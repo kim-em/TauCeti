@@ -8,18 +8,21 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Analysis.RCLike.Basic
 import TauCeti.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactly supported functions with a vanishing iterated derivative
 
-On a nontrivial space, a compactly supported `Cⁿ` function whose `n`-th iterated derivative
-vanishes identically is zero (`HasCompactSupport.eq_zero_of_iteratedFDeriv_eq_zero`). Without the
-support condition this fails for every `n ≥ 1`, since constants have vanishing derivative; without
-the smoothness condition it fails already for `n = 1`, since the indicator function of a ball has
-zero Fréchet derivative at every point in Mathlib's convention.
+On a nontrivial space, a compactly supported $`C^n` function whose $`n`-th iterated derivative
+vanishes identically is zero ({forward}`HasCompactSupport.eq_zero_of_iteratedFDeriv_eq_zero`).
+Without the support condition this fails for every $`n \ge 1`, since constants have vanishing
+derivative; without the smoothness condition it fails already for $`n = 1`, since the indicator
+function of a ball has zero Fréchet derivative at every point in Mathlib's convention.
 
-Equivalently, a nonzero compactly supported `Cⁿ` function has a point at which its `n`-th iterated
-derivative is nonzero (`HasCompactSupport.exists_iteratedFDeriv_ne_zero`).
+Equivalently, a nonzero compactly supported $`C^n` function has a point at which its $`n`-th
+iterated derivative is nonzero ({forward}`HasCompactSupport.exists_iteratedFDeriv_ne_zero`).
 -/
 
 public section
@@ -27,8 +30,8 @@ public section
 variable {𝕜 : Type*} [RCLike 𝕜] {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- A compactly supported `Cⁿ` function on a nontrivial space whose `n`-th iterated derivative
-vanishes identically is zero. -/
+/-- A compactly supported $`C^n` function on a nontrivial space whose {lean}`n`-th iterated
+derivative vanishes identically is zero. -/
 theorem HasCompactSupport.eq_zero_of_iteratedFDeriv_eq_zero [Nontrivial E] :
     ∀ {n : ℕ} {f : E → F}, ContDiff 𝕜 n f → HasCompactSupport f →
       iteratedFDeriv 𝕜 n f = 0 → f = 0
@@ -48,8 +51,8 @@ theorem HasCompactSupport.eq_zero_of_iteratedFDeriv_eq_zero [Nontrivial E] :
         fun w => by rw [hfd, zero_apply])
     exact hc.eq_zero_of_iteratedFDeriv_eq_zero (hf.of_le (by exact_mod_cast n.le_succ)) hd
 
-/-- A nonzero compactly supported `Cⁿ` function on a nontrivial space has a point at which its
-`n`-th iterated derivative is nonzero. -/
+/-- A nonzero compactly supported $`C^n` function on a nontrivial space has a point at which its
+{lean}`n`-th iterated derivative is nonzero. -/
 theorem HasCompactSupport.exists_iteratedFDeriv_ne_zero [Nontrivial E] {n : ℕ} {f : E → F}
     (hf : ContDiff 𝕜 n f) (hc : HasCompactSupport f) (h : f ≠ 0) :
     ∃ x, iteratedFDeriv 𝕜 n f x ≠ 0 := by

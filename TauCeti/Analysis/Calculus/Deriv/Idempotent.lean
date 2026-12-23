@@ -8,11 +8,13 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Algebra.Ring.Idempotent
 
+set_option doc.verso true
+
 /-!
 # Derivatives of paths of idempotents
 
-Differentiating a path of idempotents gives `P' P + P P' = P'`. In particular its
-compression `P P' P` vanishes. These identities describe tangent vectors to the space of
+Differentiating a path of idempotents gives $`P' P + P P' = P'`. In particular its
+compression $`P P' P` vanishes. These identities describe tangent vectors to the space of
 projections and give the correction term in parallel transport of their ranges.
 -/
 

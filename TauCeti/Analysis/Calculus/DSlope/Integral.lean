@@ -8,26 +8,30 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.Analysis.Calculus.DSlope
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `dslope` as a parameter integral
+# {name}`dslope` as a parameter integral
 
-For `f : 𝕜 → E` continuously differentiable on an open set containing the segment `[c, w]`
-(over `𝕜 = ℝ` or `ℂ`), the divided slope `dslope f c w` is a fundamental-theorem-of-calculus
-average of the derivative of `f` along that segment:
+For $`f : \mathbb{k} \to E` continuously differentiable on an open set containing the segment
+$`[c, w]` (over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`), the divided slope
+$`\operatorname{dslope}(f, c, w)` is a fundamental-theorem-of-calculus average of the derivative of
+$`f` along that segment:
 
-  `dslope f c w = ∫ t in 0..1, deriv f (c + t • (w - c))`.
+  {lean}`∀ {𝕜 E : Type} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedSpace 𝕜 E] (f : 𝕜 → E) (c w : 𝕜), dslope f c w = ∫ t in (0:ℝ)..1, deriv f (c + t • (w - c))`.
 
-The representation unifies the two branches of `dslope` (`deriv f c` at `c = w`, the slope
-`(w - c)⁻¹ • (f w - f c)` otherwise) into a single integral.
+The representation unifies the two branches of {name}`dslope` ($`\operatorname{deriv}(f, c)` at
+$`c = w`, the slope $`(w - c)^{-1} \cdot (f w - f c)` otherwise) into a single integral.
 
 ## Main results
 
-* `TauCeti.dslope_eq_integral_deriv` — the integral representation.
+* {forward}`TauCeti.dslope_eq_integral_deriv` — the integral representation.
 
 ## Provenance
 
-Adapted from `DslopeIntegral.lean` in the AINTLIB `LeanModularForms` development.
+Adapted from the file DslopeIntegral.lean in the AINTLIB LeanModularForms development.
 -/
 
 public section
@@ -39,9 +43,9 @@ open Set intervalIntegral
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedSpace 𝕜 E]
   [CompleteSpace E] {f : 𝕜 → E}
 
-/-- **The `dslope` integral representation.** When `f` is continuously differentiable on an open
-set `U` containing the segment `[c, w]`, `dslope f c w` equals the integral of the derivative of `f`
-along the segment. -/
+/-- *The {name}`dslope` integral representation.* When {lean}`f` is continuously differentiable on
+an open set {lean}`U` containing the segment $`[c, w]`, {lean}`dslope f c w` equals the integral of
+the derivative of {lean}`f` along the segment. -/
 theorem dslope_eq_integral_deriv {U : Set 𝕜} (hU : IsOpen U) (hf : ContDiffOn 𝕜 1 f U) {c w : 𝕜}
     (hcw : segment ℝ c w ⊆ U) :
     dslope f c w = ∫ t in (0 : ℝ)..1, deriv f (c + t • (w - c)) := by

@@ -8,53 +8,64 @@ module
 public import Mathlib.Analysis.Calculus.VectorField
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import TauCeti.Analysis.Calculus.ContDiff.Differentiable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie derivative of endomorphism fields on normed spaces
 
-The Lie derivative of an endomorphism field `A : E → E →L[𝕜] E` along a vector field `V : E → E`
-on a normed space `E` is
+The Lie derivative of an endomorphism field $`A`, a map from $`E` to the continuous $`\Bbbk`-linear
+endomorphisms of $`E`, along a vector field $`V : E \to E` on a normed space $`E` is
 
-`L_V A (x) = DA(x)(V x) + A(x) ∘ DV(x) - DV(x) ∘ A(x)`.
+$`L_V A (x) = DA(x)(V(x)) + A(x) \circ DV(x) - DV(x) \circ A(x)`.
 
-As with `TauCeti.lieDerivForm`, the definition needs no flow and is total, with junk values where
-`A` or `V` is not differentiable, and `TauCeti.lieDerivEndomorphismWithin` localizes all
-derivatives to a set `s`.
+As with
+{name (scope := "TauCeti.Analysis.Calculus.DifferentialForm.LieDeriv")}`TauCeti.lieDerivForm`, the
+definition needs no flow and is total, with junk values where $`A` or $`V` is not differentiable,
+and {forward}`TauCeti.lieDerivEndomorphismWithin` localizes all derivatives to a set $`s`.
 
-Four properties organize the calculus of `L_V A`:
+Four properties organize the calculus of $`L_V A`:
 
-* **Bracket formula** (`lieDerivEndomorphism_apply_vectorField`): on a differentiable vector field
-  `W`, `(L_V A)(W) = [V, A W] - A [V, W]`, where `[V, W] = DW · V - DV · W` is Mathlib's
-  `VectorField.lieBracket`.
-* **Derivation rule on composition** (`lieDerivEndomorphism_comp`):
-  `L_V (A ∘ B) = (L_V A) ∘ B + A ∘ (L_V B)`. In particular, if `A² = -1` near `x`, then `L_V A`
-  anticommutes with `A(x)` (`lieDerivEndomorphism_comp_add_comp_eq_zero`).
-* **Commutator identity and source-bracket sign comparison** (`lieDerivEndomorphism_lieBracket`
-  and `lieDerivEndomorphism_fderiv_sub_fderiv`): for `C²` fields `U`, `V`, `A`, Mathlib's Lie
-  bracket satisfies `L_{[U, V]} A = L_U (L_V A) - L_V (L_U A)`, whereas the opposite bracket
-  `[U, V]_RS = DU · V - DV · U = -[U, V]` used by Robbin–Salamon satisfies
-  `L_{[U, V]_RS} A = L_V (L_U A) - L_U (L_V A)`.
-* **Nijenhuis–Lie-derivative identity** (`lieDerivEndomorphism_apply_sub_apply`): when
-  `A(x)² = -1`, the derivative `DX(x)` cancels from `(L_{A X} A)(w) - A(L_X A)(w)`, leaving the
-  pointwise Nijenhuis expression of `A` evaluated on `(X x, w)`.
+* *Bracket formula*
+  ({forward (full := TauCeti.lieDerivEndomorphism_apply_vectorField)}`lieDerivEndomorphism_apply_vectorField`):
+  on a differentiable vector field $`W`, $`(L_V A)(W) = [V, A W] - A [V, W]`, where
+  $`[V, W] = DW \cdot V - DV \cdot W` is Mathlib's {name}`VectorField.lieBracket`.
+* *Derivation rule on composition*
+  ({forward (full := TauCeti.lieDerivEndomorphism_comp)}`lieDerivEndomorphism_comp`):
+  $`L_V (A \circ B) = (L_V A) \circ B + A \circ (L_V B)`. In particular, if $`A^2 = -1` near $`x`,
+  then $`L_V A` anticommutes with $`A(x)`
+  ({forward (full := TauCeti.lieDerivEndomorphism_comp_add_comp_eq_zero)}`lieDerivEndomorphism_comp_add_comp_eq_zero`).
+* *Commutator identity and source-bracket sign comparison*
+  ({forward (full := TauCeti.lieDerivEndomorphism_lieBracket)}`lieDerivEndomorphism_lieBracket` and
+  {forward (full := TauCeti.lieDerivEndomorphism_fderiv_sub_fderiv)}`lieDerivEndomorphism_fderiv_sub_fderiv`):
+  for $`C^2` fields $`U`, $`V`, $`A`, Mathlib's Lie bracket satisfies
+  $`L_{[U, V]} A = L_U (L_V A) - L_V (L_U A)`, whereas the opposite bracket
+  $`[U, V]_{\mathrm{RS}} = DU \cdot V - DV \cdot U = -[U, V]` used by Robbin–Salamon satisfies
+  $`L_{[U, V]_{\mathrm{RS}}} A = L_V (L_U A) - L_U (L_V A)`.
+* *Nijenhuis–Lie-derivative identity*
+  ({forward (full := TauCeti.lieDerivEndomorphism_apply_sub_apply)}`lieDerivEndomorphism_apply_sub_apply`):
+  when $`A(x)^2 = -1`, the derivative $`DX(x)` cancels from $`(L_{A X} A)(w) - A(L_X A)(w)`, leaving
+  the pointwise Nijenhuis expression of $`A` evaluated on $`(X(x), w)`.
 
 ## Main declarations
 
-* `TauCeti.lieDerivEndomorphismWithin`, `TauCeti.lieDerivEndomorphism`: the Lie derivative of an
-  endomorphism field within a set and on the whole space.
-* `TauCeti.lieDerivEndomorphism_apply_vectorField`: `(L_V A)(W) = [V, A W] - A [V, W]`.
-* `TauCeti.lieDerivEndomorphism_comp`: `L_V (A ∘ B) = (L_V A) ∘ B + A ∘ (L_V B)`.
-* `TauCeti.lieDerivEndomorphism_lieBracket` and
-  `TauCeti.lieDerivEndomorphism_fderiv_sub_fderiv`: the native and source-bracket commutator
-  identities.
-* `TauCeti.lieDerivEndomorphism_apply_sub_apply`: `(L_{A X} A)(w) - A(L_X A)(w)` equals the
-  Nijenhuis expression of `A` when `A(x)² = -1`.
+* {forward}`TauCeti.lieDerivEndomorphismWithin`, {forward}`TauCeti.lieDerivEndomorphism`: the Lie
+  derivative of an endomorphism field within a set and on the whole space.
+* {forward}`TauCeti.lieDerivEndomorphism_apply_vectorField`: $`(L_V A)(W) = [V, A W] - A [V, W]`.
+* {forward}`TauCeti.lieDerivEndomorphism_comp`:
+  $`L_V (A \circ B) = (L_V A) \circ B + A \circ (L_V B)`.
+* {forward}`TauCeti.lieDerivEndomorphism_lieBracket` and
+  {forward}`TauCeti.lieDerivEndomorphism_fderiv_sub_fderiv`: the native and source-bracket
+  commutator identities.
+* {forward}`TauCeti.lieDerivEndomorphism_apply_sub_apply`: $`(L_{A X} A)(w) - A(L_X A)(w)` equals
+  the Nijenhuis expression of $`A` when $`A(x)^2 = -1`.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter I, Proposition 3.2 (Lie derivative of tensor fields and bracket commutator).
-* J. W. Robbin and D. A. Salamon, *Corrigendum to A construction of the Deligne–Mumford orbifold*,
+* J. W. Robbin and D. A. Salamon, _Corrigendum to A construction of the Deligne–Mumford orbifold_,
   J. Eur. Math. Soc. 9 (2007), 901–905 (endomorphism Lie derivative and bracket convention).
 -/
 
@@ -70,15 +81,15 @@ namespace TauCeti
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {U V V₁ W : E → E} {A A₁ B : E → E →L[𝕜] E} {s : Set E} {x : E}
 
-/-- The Lie derivative within `s` at `x` of an endomorphism field `A` along a vector field `V`:
-`DA|_s(x)(V x) + A(x) ∘ DV|_s(x) - DV|_s(x) ∘ A(x)`. -/
+/-- The Lie derivative within {lean}`s` at {lean}`x` of an endomorphism field {lean}`A` along a
+vector field {lean}`V`: $`DA|_s(x)(V(x)) + A(x) \circ DV|_s(x) - DV|_s(x) \circ A(x)`. -/
 def lieDerivEndomorphismWithin (V : E → E) (A : E → E →L[𝕜] E) (s : Set E) (x : E) :
     E →L[𝕜] E :=
   fderivWithin 𝕜 A s x (V x) +
     (A x).comp (fderivWithin 𝕜 V s x) - (fderivWithin 𝕜 V s x).comp (A x)
 
-/-- The Lie derivative at `x` of an endomorphism field `A` along a vector field `V`:
-`DA(x)(V x) + A(x) ∘ DV(x) - DV(x) ∘ A(x)`. -/
+/-- The Lie derivative at {lean}`x` of an endomorphism field {lean}`A` along a vector field
+{lean}`V`: $`DA(x)(V(x)) + A(x) \circ DV(x) - DV(x) \circ A(x)`. -/
 def lieDerivEndomorphism (V : E → E) (A : E → E →L[𝕜] E) (x : E) : E →L[𝕜] E :=
   fderiv 𝕜 A x (V x) + (A x).comp (fderiv 𝕜 V x) - (fderiv 𝕜 V x).comp (A x)
 
@@ -95,12 +106,12 @@ theorem lieDerivEndomorphismWithin_univ (V : E → E) (A : E → E →L[𝕜] E)
     lieDerivEndomorphismWithin V A univ = lieDerivEndomorphism V A := by
   ext x w; simp [lieDerivEndomorphismWithin_def, lieDerivEndomorphism_def]
 
-/-- Pointwise evaluation of `lieDerivEndomorphismWithin` on a vector `w`. -/
+/-- Pointwise evaluation of {name}`lieDerivEndomorphismWithin` on a vector {lean}`w`. -/
 theorem lieDerivEndomorphismWithin_apply (V : E → E) (A : E → E →L[𝕜] E) (s : Set E) (x w : E) :
     lieDerivEndomorphismWithin V A s x w = fderivWithin 𝕜 A s x (V x) w +
       A x (fderivWithin 𝕜 V s x w) - fderivWithin 𝕜 V s x (A x w) := (rfl)
 
-/-- Pointwise evaluation of `lieDerivEndomorphism` on a vector `w`. -/
+/-- Pointwise evaluation of {name}`lieDerivEndomorphism` on a vector {lean}`w`. -/
 theorem lieDerivEndomorphism_apply (V : E → E) (A : E → E →L[𝕜] E) (x w : E) :
     lieDerivEndomorphism V A x w =
       fderiv 𝕜 A x (V x) w + A x (fderiv 𝕜 V x w) - fderiv 𝕜 V x (A x w) := (rfl)
@@ -127,13 +138,15 @@ theorem lieDerivEndomorphism_zero_left (A : E → E →L[𝕜] E) :
     lieDerivEndomorphism (0 : E → E) A = 0 := by
   rw [← lieDerivEndomorphismWithin_univ]; exact funext (lieDerivEndomorphismWithin_zero_left A univ)
 
-/-- The Lie derivative of a constant endomorphism field `A₀` is the commutator `[A₀, DV]`. -/
+/-- The Lie derivative of a constant endomorphism field {lean}`A₀` is the commutator $`[A_0, DV]`.
+-/
 theorem lieDerivEndomorphismWithin_const (V : E → E) (A₀ : E →L[𝕜] E) (s : Set E) (x : E) :
     lieDerivEndomorphismWithin V (fun _ ↦ A₀) s x =
       A₀.comp (fderivWithin 𝕜 V s x) - (fderivWithin 𝕜 V s x).comp A₀ := by
   ext w; simp [lieDerivEndomorphismWithin_apply]
 
-/-- The Lie derivative of a constant endomorphism field `A₀` is the commutator `[A₀, DV]`. -/
+/-- The Lie derivative of a constant endomorphism field {lean}`A₀` is the commutator $`[A_0, DV]`.
+-/
 theorem lieDerivEndomorphism_const (V : E → E) (A₀ : E →L[𝕜] E) (x : E) :
     lieDerivEndomorphism V (fun _ ↦ A₀) x = A₀.comp (fderiv 𝕜 V x) - (fderiv 𝕜 V x).comp A₀ := by
   simpa only [lieDerivEndomorphismWithin_univ, fderivWithin_univ] using
@@ -249,8 +262,8 @@ protected theorem _root_.Filter.EventuallyEq.lieDerivEndomorphism
   filter_upwards [hV.eventuallyEq_nhds, hA.eventuallyEq_nhds] with y hVy hAy
   exact hVy.lieDerivEndomorphism_eq hAy
 
-/-- If `V` and `A` are `C^n` at `x` with `m + 1 ≤ n`, then `lieDerivEndomorphism V A` is `C^m` at
-`x`. -/
+/-- If {lean}`V` and {lean}`A` are $`C^n` at {lean}`x` with $`m + 1 \le n`, then
+{lean}`lieDerivEndomorphism V A` is $`C^m` at {lean}`x`. -/
 theorem contDiffAt_lieDerivEndomorphism {n m : ℕ∞ω} (hV : ContDiffAt 𝕜 n V x)
     (hA : ContDiffAt 𝕜 n A x) (hmn : m + 1 ≤ n) :
     ContDiffAt 𝕜 m (lieDerivEndomorphism V A) x := by
@@ -261,8 +274,8 @@ theorem contDiffAt_lieDerivEndomorphism {n m : ℕ∞ω} (hV : ContDiffAt 𝕜 n
 
 /-! ### Bracket formula and composition derivation rule -/
 
-/-- **Bracket formula** for `lieDerivEndomorphismWithin`: evaluated on a vector field `W`,
-`(L_V A)(W) = [V, A W] - A [V, W]`. -/
+/-- *Bracket formula* for {name}`lieDerivEndomorphismWithin`: evaluated on a vector field {lean}`W`,
+$`(L_V A)(W) = [V, A W] - A [V, W]`. -/
 theorem lieDerivEndomorphismWithin_apply_vectorField (hs : UniqueDiffWithinAt 𝕜 s x)
     (hA : DifferentiableWithinAt 𝕜 A s x) (hW : DifferentiableWithinAt 𝕜 W s x) :
     lieDerivEndomorphismWithin V A s x (W x) =
@@ -271,8 +284,8 @@ theorem lieDerivEndomorphismWithin_apply_vectorField (hs : UniqueDiffWithinAt �
     add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply, map_sub]
   abel
 
-/-- **Bracket formula** for `lieDerivEndomorphism`: evaluated on a vector field `W`,
-`(L_V A)(W) = [V, A W] - A [V, W]`. -/
+/-- *Bracket formula* for {name}`lieDerivEndomorphism`: evaluated on a vector field {lean}`W`,
+$`(L_V A)(W) = [V, A W] - A [V, W]`. -/
 theorem lieDerivEndomorphism_apply_vectorField
     (hA : DifferentiableAt 𝕜 A x) (hW : DifferentiableAt 𝕜 W x) :
     lieDerivEndomorphism V A x (W x) =
@@ -281,15 +294,16 @@ theorem lieDerivEndomorphism_apply_vectorField
     lieDerivEndomorphismWithin_apply_vectorField (V := V) uniqueDiffWithinAt_univ
       hA.differentiableWithinAt hW.differentiableWithinAt
 
-/-- Specializing `lieDerivEndomorphism_apply_vectorField` to a constant vector field expresses
-`(L_V A)(x) w` purely in terms of vector-field brackets. -/
+/-- Specializing {name}`lieDerivEndomorphism_apply_vectorField` to a constant vector field expresses
+$`(L_V A)(x) w` purely in terms of vector-field brackets. -/
 theorem lieDerivEndomorphism_apply_eq_lieBracket (hA : DifferentiableAt 𝕜 A x) (w : E) :
     lieDerivEndomorphism V A x w =
       lieBracket 𝕜 V (fun y ↦ A y w) x - A x (lieBracket 𝕜 V (fun _ ↦ w) x) :=
   lieDerivEndomorphism_apply_vectorField hA (differentiableAt_const w)
 
-/-- **Derivation rule** on composition within a set:
-`L_V (A ∘ B) = (L_V A) ∘ B + A ∘ (L_V B)`. No differentiability of `V` is required. -/
+/-- *Derivation rule* on composition within a set:
+$`L_V (A \circ B) = (L_V A) \circ B + A \circ (L_V B)`. No differentiability of {lean}`V` is
+required. -/
 theorem lieDerivEndomorphismWithin_comp (hs : UniqueDiffWithinAt 𝕜 s x)
     (hA : DifferentiableWithinAt 𝕜 A s x) (hB : DifferentiableWithinAt 𝕜 B s x) :
     lieDerivEndomorphismWithin V (fun y ↦ (A y).comp (B y)) s x =
@@ -303,7 +317,7 @@ theorem lieDerivEndomorphismWithin_comp (hs : UniqueDiffWithinAt 𝕜 s x)
     ContinuousLinearMap.flip_apply, map_add, map_sub]
   abel
 
-/-- **Derivation rule** on composition: `L_V (A ∘ B) = (L_V A) ∘ B + A ∘ (L_V B)`. -/
+/-- *Derivation rule* on composition: $`L_V (A \circ B) = (L_V A) \circ B + A \circ (L_V B)`. -/
 theorem lieDerivEndomorphism_comp (hA : DifferentiableAt 𝕜 A x) (hB : DifferentiableAt 𝕜 B x) :
     lieDerivEndomorphism V (fun y ↦ (A y).comp (B y)) x =
       (lieDerivEndomorphism V A x).comp (B x) + (A x).comp (lieDerivEndomorphism V B x) := by
@@ -311,8 +325,8 @@ theorem lieDerivEndomorphism_comp (hA : DifferentiableAt 𝕜 A x) (hB : Differe
     lieDerivEndomorphismWithin_comp (V := V) uniqueDiffWithinAt_univ
       hA.differentiableWithinAt hB.differentiableWithinAt
 
-/-- If `A² = -1` on a neighborhood of `x` and `A` is differentiable at `x`, then `L_V A (x)`
-anticommutes with `A x`. -/
+/-- If $`A^2 = -1` on a neighborhood of {lean}`x` and {lean}`A` is differentiable at {lean}`x`, then
+$`L_V A (x)` anticommutes with {lean}`A x`. -/
 theorem lieDerivEndomorphism_comp_add_comp_eq_zero (hA : DifferentiableAt 𝕜 A x)
     (hsq : (fun y ↦ (A y).comp (A y)) =ᶠ[𝓝 x] fun _ ↦ -ContinuousLinearMap.id 𝕜 E) :
     (lieDerivEndomorphism V A x).comp (A x) + (A x).comp (lieDerivEndomorphism V A x) = 0 := by
@@ -323,9 +337,9 @@ theorem lieDerivEndomorphism_comp_add_comp_eq_zero (hA : DifferentiableAt 𝕜 A
 
 /-! ### Commutator identity and source-bracket sign comparison -/
 
-/-- **Commutator identity** for Mathlib's Lie bracket `[U, V] = DV · U - DU · V`:
-for `C²` vector fields `U`, `V` and endomorphism field `A` at `x`,
-`L_{[U, V]} A = L_U (L_V A) - L_V (L_U A)`. -/
+/-- *Commutator identity* for Mathlib's Lie bracket $`[U, V] = DV \cdot U - DU \cdot V`:
+for $`C^2` vector fields {lean}`U`, {lean}`V` and endomorphism field {lean}`A` at {lean}`x`,
+$`L_{[U, V]} A = L_U (L_V A) - L_V (L_U A)`. -/
 theorem lieDerivEndomorphism_lieBracket {n : ℕ∞ω} (hn : minSmoothness 𝕜 2 ≤ n)
     (hU : ContDiffAt 𝕜 n U x) (hV : ContDiffAt 𝕜 n V x) (hA : ContDiffAt 𝕜 n A x) :
     lieDerivEndomorphism (lieBracket 𝕜 U V) A x =
@@ -368,9 +382,9 @@ theorem lieDerivEndomorphism_lieBracket {n : ℕ∞ω} (hn : minSmoothness 𝕜 
     hJ_Aw, hJ_c, hstep hV, hstep hU, map_sub]
   abel
 
-/-- **Source-bracket commutator identity**: for the opposite bracket
-`[U, V]_RS(y) = DU(y)(V y) - DV(y)(U y) = -lieBracket 𝕜 U V y` used by Robbin–Salamon,
-`L_{[U, V]_RS} A = L_V (L_U A) - L_U (L_V A)`. -/
+/-- *Source-bracket commutator identity*: for the opposite bracket
+$`[U, V]_{\mathrm{RS}}(y) = DU(y)(V(y)) - DV(y)(U(y))`, the negative of {lean}`lieBracket 𝕜 U V` at
+$`y` used by Robbin–Salamon, $`L_{[U, V]_{\mathrm{RS}}} A = L_V (L_U A) - L_U (L_V A)`. -/
 theorem lieDerivEndomorphism_fderiv_sub_fderiv {n : ℕ∞ω} (hn : minSmoothness 𝕜 2 ≤ n)
     (hU : ContDiffAt 𝕜 n U x) (hV : ContDiffAt 𝕜 n V x) (hA : ContDiffAt 𝕜 n A x) :
     lieDerivEndomorphism (fun y ↦ fderiv 𝕜 U y (V y) - fderiv 𝕜 V y (U y)) A x =
@@ -382,9 +396,10 @@ theorem lieDerivEndomorphism_fderiv_sub_fderiv {n : ℕ∞ω} (hn : minSmoothnes
 
 /-! ### Nijenhuis–Lie-derivative identities -/
 
-/-- **Nijenhuis–Lie-derivative identity**: if `A x` squares to `-1`, then for every differentiable
-vector field `X`, the derivative `DX(x)` cancels out of `(L_{A X} A)(x) w - A x ((L_X A)(x) w)`,
-leaving the pointwise Nijenhuis expression of `A` on `(X x, w)`. -/
+/-- *Nijenhuis–Lie-derivative identity*: if {lean}`A x` squares to $`-1`, then for every
+differentiable vector field {lean}`X`, the derivative $`DX(x)` cancels out of
+$`(L_{A X} A)(x) w - A x ((L_X A)(x) w)`, leaving the pointwise Nijenhuis expression of {lean}`A` on
+{lean}`(X x, w)`. -/
 theorem lieDerivEndomorphism_apply_sub_apply (hA : DifferentiableAt 𝕜 A x)
     (hX : DifferentiableAt 𝕜 X x) (hsq : ∀ u, A x (A x u) = -u) (w : E) :
     lieDerivEndomorphism (fun y ↦ A y (X y)) A x w - A x (lieDerivEndomorphism X A x w) =
@@ -399,8 +414,8 @@ theorem lieDerivEndomorphism_apply_sub_apply (hA : DifferentiableAt 𝕜 A x)
   abel
 
 /-- Pointwise vector-field bracket formula for the Nijenhuis expression on a normed space: when
-`A x` squares to `-1`, the derivatives of `U` and `W` cancel out of
-`[A U, A W] - [U, W] - A [A U, W] - A [U, A W]`. -/
+{lean}`A x` squares to $`-1`, the derivatives of {lean}`U` and {lean}`W` cancel out of
+$`[A U, A W] - [U, W] - A [A U, W] - A [U, A W]`. -/
 theorem lieBracket_apply_sub_lieBracket_eq {U W : E → E} (hA : DifferentiableAt 𝕜 A x)
     (hU : DifferentiableAt 𝕜 U x) (hW : DifferentiableAt 𝕜 W x) (hsq : ∀ u, A x (A x u) = -u) :
     lieBracket 𝕜 (fun y ↦ A y (U y)) (fun y ↦ A y (W y)) x - lieBracket 𝕜 U W x -

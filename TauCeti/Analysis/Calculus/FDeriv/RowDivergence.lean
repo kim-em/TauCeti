@@ -12,34 +12,38 @@ import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
 import TauCeti.Analysis.Calculus.FDeriv.DifferenceQuotient
 import TauCeti.Analysis.Normed.Lp.PiLp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The row divergence of a matrix field
 
-For a matrix field `K : ℝⁿ → Matrix ι ι ℝ`, its row divergence is the vector field
-`gᵢ = ∑ⱼ ∂ⱼ Kᵢⱼ`, written with `fderiv` as
-`g x i = ∑ j, fderiv ℝ (fun y ↦ K y i j) x (EuclideanSpace.single j 1)`. This file records two
-facts about any field `g` given by this formula, with no differentiability assumed on `K`
-(`fderiv` is `0` where `K` is not differentiable). The field `g` is measurable, since derivatives
-are, and when the entries of `K` are `L`-Lipschitz on a neighbourhood of `x`, each partial
-derivative is bounded by `L`, so `‖g x‖ ≤ n² L`.
+For a matrix field $`K : \mathbb{R}^n \to \operatorname{Matrix}(\iota, \iota, \mathbb{R})`, its row
+divergence is the vector field $`g_i = \sum_j \partial_j K_{ij}`, written with {name}`fderiv` as
+$`g(x)_i = \sum_j \operatorname{fderiv}(\mathbb{R}, (y \mapsto K(y)_{ij}), x)(e_j)`. This file
+records two facts about any field $`g` given by this formula, with no differentiability assumed on
+$`K` ({name}`fderiv` is $`0` where $`K` is not differentiable). The field $`g` is measurable, since
+derivatives are, and when the entries of $`K` are $`L`-Lipschitz on a neighbourhood of $`x`, each
+partial derivative is bounded by $`L`, so $`\|g x\| \le n^2 L`.
 
-For a family `K : α → ℝⁿ → Matrix ι ι ℝ` of matrix fields depending on a parameter `t`, such as
-time, the row divergences of the fields `K t` should depend measurably on `(t, x)` jointly.
-Mathlib's `measurable_fderiv_with_param` gives this when `K` is jointly continuous; here `K` is only
-assumed jointly measurable. The row divergence is then replaced by the limit of the difference
-quotients `(n + 1) • (Kᵢⱼ(t, x + eⱼ / (n + 1)) - Kᵢⱼ(t, x))`, where it exists, which is jointly
-measurable (`MeasureTheory.StronglyMeasurable.limUnder`) and is the row divergence wherever `K t` is
-differentiable (Mathlib's `HasFDerivAt.lim_real`).
+For a family $`K : \alpha \to \mathbb{R}^n \to \operatorname{Matrix}(\iota, \iota, \mathbb{R})` of
+matrix fields depending on a parameter $`t`, such as time, the row divergences of the fields $`K(t)`
+should depend measurably on $`(t, x)` jointly. Mathlib's {name}`measurable_fderiv_with_param` gives
+this when $`K` is jointly continuous; here $`K` is only assumed jointly measurable. The row
+divergence is then replaced by the limit of the difference quotients
+$`(n + 1) \cdot (K_{ij}(t, x + e_j / (n + 1)) - K_{ij}(t, x))`, where it exists, which is jointly
+measurable ({name}`MeasureTheory.StronglyMeasurable.limUnder`) and is the row divergence wherever
+$`K(t)` is differentiable (Mathlib's {name}`HasFDerivAt.lim_real`).
 
 ## Main results
 
-* `TauCeti.aestronglyMeasurable_of_ae_eq_sum_fderiv`: a field that agrees almost everywhere with
-  the row divergence of a matrix field is almost everywhere strongly measurable.
-* `TauCeti.norm_le_of_eq_sum_fderiv_of_lipschitzOnWith`: the row divergence of a matrix field
-  with `L`-Lipschitz entries is bounded by `n² L`.
-* `TauCeti.exists_stronglyMeasurable_uncurry_eq_sum_fderiv`: a jointly measurable family of matrix
-  fields has a jointly measurable row divergence, with the same bound.
+* {forward}`TauCeti.aestronglyMeasurable_of_ae_eq_sum_fderiv`: a field that agrees almost everywhere
+  with the row divergence of a matrix field is almost everywhere strongly measurable.
+* {forward}`TauCeti.norm_le_of_eq_sum_fderiv_of_lipschitzOnWith`: the row divergence of a matrix
+  field with $`L`-Lipschitz entries is bounded by $`n^2 L`.
+* {forward}`TauCeti.exists_stronglyMeasurable_uncurry_eq_sum_fderiv`: a jointly measurable family of
+  matrix fields has a jointly measurable row divergence, with the same bound.
 -/
 
 public section
@@ -69,8 +73,8 @@ theorem aestronglyMeasurable_of_ae_eq_sum_fderiv {μ : Measure (EuclideanSpace �
   simp [hx i]
 
 omit [DecidableEq ι] in
-/-- A vector of `ℝⁿ` whose coordinates are sums `∑ⱼ Gᵢⱼ` of `n` terms of size at most `L` has norm
-at most `n² L`. -/
+/-- A vector of $`\mathbb{R}^n` whose coordinates are sums $`\sum_j G_{ij}` of $`n` terms of size at
+most {lean}`L` has norm at most $`n^2 L`. -/
 private theorem norm_le_of_eq_sum_of_norm_le {v : EuclideanSpace ℝ ι} {G : ι → ι → ℝ} {L : ℝ}
     (hv : ∀ i, v i = ∑ j, G i j) (hG : ∀ i j, ‖G i j‖ ≤ L) : ‖v‖ ≤ Fintype.card ι ^ 2 * L :=
   calc ‖v‖ ≤ ∑ i, ‖v i‖ := PiLp.norm_le_sum_norm _
@@ -79,9 +83,9 @@ private theorem norm_le_of_eq_sum_of_norm_le {v : EuclideanSpace ℝ ι} {G : ι
         exact (norm_sum_le _ _).trans (Finset.sum_le_sum fun j _ ↦ hG i j)
     _ = Fintype.card ι ^ 2 * L := by simp [Finset.sum_const, Finset.card_univ, sq, mul_assoc]
 
-/-- The row divergence `gᵢ = ∑ⱼ ∂ⱼ Kᵢⱼ` of a matrix field whose entries are `L`-Lipschitz on a
-neighbourhood `s` of `x` is bounded at `x` by `n² L`, since each partial derivative is bounded by
-`L`. -/
+/-- The row divergence $`g_i = \sum_j \partial_j K_{ij}` of a matrix field whose entries are
+{lean}`L`-Lipschitz on a neighbourhood {lean}`s` of {lean}`x` is bounded at {lean}`x` by $`n^2 L`,
+since each partial derivative is bounded by {lean}`L`. -/
 theorem norm_le_of_eq_sum_fderiv_of_lipschitzOnWith {L : ℝ≥0} {s : Set (EuclideanSpace ℝ ι)}
     (hK : ∀ i j, LipschitzOnWith L (fun x ↦ K x i j) s) {x : EuclideanSpace ℝ ι} (hs : s ∈ 𝓝 x)
     (hg : ∀ i, g x i = ∑ j, fderiv ℝ (fun y ↦ K y i j) x (EuclideanSpace.single j 1)) :
@@ -91,11 +95,13 @@ theorem norm_le_of_eq_sum_fderiv_of_lipschitzOnWith {L : ℝ≥0} {s : Set (Eucl
       simpa using norm_fderiv_le_of_lipschitzOn ℝ hs (hK i j)
   exact norm_le_of_eq_sum_of_norm_le hg hentry
 
-/-- **A jointly measurable row divergence of a family of matrix fields.** Let
-`K : α → ℝⁿ → Matrix ι ι ℝ` have jointly measurable entries. There is a jointly strongly measurable
-`g : α → ℝⁿ → ℝⁿ` such that `g t x` is the row divergence `gᵢ = ∑ⱼ ∂ⱼ (K t)ᵢⱼ` at every `x` at
-which the entries of `K t` are differentiable, and `‖g t x‖ ≤ n² L` whenever the entries of `K t`
-are `L`-Lipschitz on a neighbourhood of `x`. No continuity of `K` in the parameter is needed. -/
+/-- *A jointly measurable row divergence of a family of matrix fields.* Let
+$`K : \alpha \to \mathbb{R}^n \to \operatorname{Matrix}(\iota, \iota, \mathbb{R})` have jointly
+measurable entries. There is a jointly strongly measurable
+$`g : \alpha \to \mathbb{R}^n \to \mathbb{R}^n` such that $`g(t, x)` is the row divergence
+$`g_i = \sum_j \partial_j (K(t))_{ij}` at every $`x` at which the entries of $`K(t)` are
+differentiable, and $`\|g t x\| \le n^2 L` whenever the entries of $`K(t)` are $`L`-Lipschitz on a
+neighbourhood of $`x`. No continuity of {lean}`K` in the parameter is needed. -/
 theorem exists_stronglyMeasurable_uncurry_eq_sum_fderiv {α : Type*} [MeasurableSpace α]
     {K : α → EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     (hK : ∀ i j, Measurable fun p : α × EuclideanSpace ℝ ι ↦ K p.1 p.2 i j) :

@@ -9,10 +9,12 @@ public import TauCeti.Topology.Path.Extend.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Shift
 
+set_option doc.verso true
+
 /-!
 # Derivatives of extended concatenated paths
 
-Away from the joining parameter `1/2`, the derivative is twice the derivative of the
+Away from the joining parameter $`1/2`, the derivative is twice the derivative of the
 corresponding component at its rescaled parameter. No differentiability assumption is needed:
 these formulas use Mathlib's total derivative, which is zero at nondifferentiability points.
 They follow from the local concatenation identities and affine derivative composition.

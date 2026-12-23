@@ -6,20 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Calculus.DifferentialForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exterior derivative of a constant differential form
 
 A differential form on a normed space which does not depend on the base point has exterior
 derivative identically zero, within any set. This complements the linearity lemmas of
-`Mathlib/Analysis/Calculus/DifferentialForm/Basic.lean`, which cover the `0`-form case only
-(`extDerivWithin_constOfIsEmpty`), and is what makes constant two-forms on a vector space closed.
+{module}`Mathlib.Analysis.Calculus.DifferentialForm.Basic`, which cover the $`0`-form case only
+({name}`extDerivWithin_constOfIsEmpty`), and is what makes constant two-forms on a vector space
+closed.
 
 ## Main declarations
 
-* `ContinuousAlternatingMap.extDerivWithin_const` and `ContinuousAlternatingMap.extDeriv_const`:
-  the exterior derivative of a constant form vanishes.
-* `ContinuousAlternatingMap.extDeriv_const_add`: adding a constant form does not change the
+* {forward}`ContinuousAlternatingMap.extDerivWithin_const` and
+  {forward}`ContinuousAlternatingMap.extDeriv_const`: the exterior derivative of a constant form
+  vanishes.
+* {forward}`ContinuousAlternatingMap.extDeriv_const_add`: adding a constant form does not change the
   exterior derivative.
 -/
 

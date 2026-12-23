@@ -9,23 +9,27 @@ public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import TauCeti.Analysis.Calculus.Deriv.RescaledProfile
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions with Gaussian decay
 
-A function `Ψ : E → F` has Gaussian decay at rate `c` if it is smooth and each of its iterated
-derivatives, against every polynomial weight `(1 + ‖y‖)^p`, is dominated by `exp(-c ‖y‖²)`.
-This class is closed under scalar multiplication, subtraction and `Ψ ↦ (y ↦ DΨ(y) y)`.
+A function $`\Psi : E \to F` has Gaussian decay at rate $`c` if it is smooth and each of its
+iterated derivatives, against every polynomial weight $`(1 + \|y\|)^p`, is dominated by
+$`\exp(-c \|y\|^2)`. This class is closed under scalar multiplication, subtraction and
+$`\Psi \mapsto (y \mapsto D\Psi(y)\, y)`.
 
 Consequently it is stable under the time derivatives of parabolically rescaled profiles: every
-iterated derivative in `s` of `s^(-a) Ψ(s^(-1/2) x)` is again of the form
-`s^(-(a + j)) Φ(s^(-1/2) x)` with `Φ` of Gaussian decay at the same rate. This is how the time
-derivatives of the heat kernel are bounded.
+iterated derivative in $`s` of $`s^{-a} \Psi(s^{-1/2} x)` is again of the form
+$`s^{-(a + j)} \Phi(s^{-1/2} x)` with $`\Phi` of Gaussian decay at the same rate. This is how the
+time derivatives of the heat kernel are bounded.
 
 ## Main declarations
 
-* `TauCeti.GaussianDecay`: smoothness with Gaussian decay of all weighted derivatives.
-* `TauCeti.exists_gaussianDecay_iteratedDeriv_rpow_smul`: iterated time derivatives of
+* {forward}`TauCeti.GaussianDecay`: smoothness with Gaussian decay of all weighted derivatives.
+* {forward}`TauCeti.exists_gaussianDecay_iteratedDeriv_rpow_smul`: iterated time derivatives of
   parabolically rescaled profiles with Gaussian decay.
 -/
 
@@ -39,8 +43,9 @@ open scoped ContDiff
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- `Ψ` has Gaussian decay at rate `c`: it is smooth, and each of its iterated derivatives,
-against every polynomial weight `(1 + ‖y‖)^p`, is dominated by the Gaussian `exp(-c ‖y‖²)`. -/
+/-- {lean}`Ψ` has Gaussian decay at rate {lean}`c`: it is smooth, and each of its iterated
+derivatives, against every polynomial weight $`(1 + \|y\|)^p`, is dominated by the Gaussian
+$`\exp(-c \|y\|^2)`. -/
 structure GaussianDecay (c : ℝ) (Ψ : E → F) : Prop where
   /-- A function with Gaussian decay is smooth. -/
   contDiff : ContDiff ℝ ∞ Ψ
@@ -79,8 +84,8 @@ theorem sub {Ψ Φ : E → F} (hΨ : GaussianDecay c Ψ) (hΦ : GaussianDecay c 
     _ ≤ C₁ * exp (-c * ‖y‖ ^ 2) + C₂ * exp (-c * ‖y‖ ^ 2) := add_le_add (hC₁ y) (hC₂ y)
     _ = (C₁ + C₂) * exp (-c * ‖y‖ ^ 2) := by ring
 
-/-- If `Ψ` has Gaussian decay, so does `y ↦ DΨ(y) y`: the polynomial weights absorb the factor
-`y`. -/
+/-- If {lean}`Ψ` has Gaussian decay, so does $`y \mapsto D\Psi(y)\, y`: the polynomial weights
+absorb the factor $`y`. -/
 theorem fderiv_apply_self {Ψ : E → F} (hΨ : GaussianDecay c Ψ) :
     GaussianDecay c fun y => fderiv ℝ Ψ y y := by
   have hd : ContDiff ℝ ∞ (fderiv ℝ Ψ) := hΨ.contDiff.fderiv_right (by simp)

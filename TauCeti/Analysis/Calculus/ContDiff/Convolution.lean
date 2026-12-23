@@ -14,19 +14,22 @@ public import TauCeti.Analysis.Convolution.Basic
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
 import Mathlib.Topology.MetricSpace.Thickening
 import TauCeti.MeasureTheory.Function.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of convolutions with dominated kernels
 
-Mathlib differentiates a convolution `f ⋆ g` under the integral sign when one factor is `C^n`
-with compact support (`HasCompactSupport.contDiff_convolution_right`). Kernels such as the heat
-kernel are not compactly supported, but their derivatives decay fast enough to be dominated,
-uniformly over unit translates, by integrable functions: for each order `n` there is an
-integrable `φ` with `‖D^n g (z + h)‖ ≤ φ z` whenever `‖h‖ ≤ 1`. This file proves that if the
-other factor is essentially bounded, then `f ⋆ g` is as smooth as `g`, and its derivatives are
-computed by differentiating `g` under the integral. The first-order argument is that of Mathlib's
-`HasCompactSupport.hasFDerivAt_convolution_right`, with the compact-support bound replaced by the
-domination hypothesis.
+Mathlib differentiates a convolution $`f \star g` under the integral sign when one factor is $`C^n`
+with compact support ({name}`HasCompactSupport.contDiff_convolution_right`). Kernels such as the
+heat kernel are not compactly supported, but their derivatives decay fast enough to be dominated,
+uniformly over unit translates, by integrable functions: for each order $`n` there is an integrable
+$`\varphi` with $`\|D^n g (z + h)\| \le \varphi z` whenever $`\|h\| \le 1`. This file proves that if
+the other factor is essentially bounded, then $`f \star g` is as smooth as $`g`, and its derivatives
+are computed by differentiating $`g` under the integral. The first-order argument is that of
+Mathlib's {name}`HasCompactSupport.hasFDerivAt_convolution_right`, with the compact-support bound
+replaced by the domination hypothesis.
 
 The dominated results use a measure invariant under translations and negation. Translations,
 negation and open sets are measurable. The continuity theorem needs a seminormed abelian
@@ -35,76 +38,82 @@ the kernel's codomain. The convolution codomain also carries the real normed-spa
 needed for the Bochner integral. The dominated derivative statements use a second-countable
 real normed domain.
 
-The iterated derivative of `f ⋆[L, μ] g` is a convolution against the iterated derivative of `g`,
-for the bilinear map `L_n` sending `(a, B)` to the multilinear map `m ↦ L a (B m)`
-(`ContinuousLinearMap.compContinuousMultilinearMapL` composed with `L`).
+The iterated derivative of $`f \star_{L, \mu} g` is a convolution against the iterated derivative of
+$`g`, for the bilinear map $`L_n` sending $`(a, B)` to the multilinear map $`m \mapsto L(a, B(m))`
+({name}`ContinuousLinearMap.compContinuousMultilinearMapL` composed with $`L`).
 
-For an integrable left kernel `f` with compact support, the right factor `g` can be differentiated
+For an integrable left kernel $`f` with compact support, the right factor $`g` can be differentiated
 under the integral whenever open sets are measurable. At each point, continuity bounds the
-derivatives of `g` on a neighbourhood of the translated support of `f`.
+derivatives of $`g` on a neighbourhood of the translated support of $`f`.
 
-For a compactly supported `C^N` factor,
-`HasCompactSupport.iteratedFDeriv_convolution_right` computes the `n`-th derivative for `n ≤ N`
-on that factor, without a domination assumption, and
-`HasCompactSupport.iteratedFDeriv_convolution_left` does the same with the factors swapped.
-Applied to directions `v`, this is the convolution with the iterated directional derivative `∂^v`
-of that factor. When the other factor is integrable and the compactly supported factor is `C¹`,
-the `L¹`–`L∞` pairing bounds the derivative of the convolution by `‖L‖ * (∫ ‖f‖) * ⨆ ‖D g‖` (or
-symmetrically with the factors swapped), making the convolution globally Lipschitz without any
-boundedness assumption on the integrable factor or local finiteness of the measure.
+For a compactly supported $`C^N` factor,
+{forward}`HasCompactSupport.iteratedFDeriv_convolution_right` computes the $`n`-th derivative for
+$`n \le N` on that factor, without a domination assumption, and
+{forward}`HasCompactSupport.iteratedFDeriv_convolution_left` does the same with the factors swapped.
+Applied to directions $`v`, this is the convolution with the iterated directional derivative
+$`\partial^v` of that factor. When the other factor is integrable and the compactly supported factor
+is $`C^1`, the $`L^1`–$`L^\infty` pairing bounds the derivative of the convolution by
+$`\|L\| \cdot \left(\int \|f\|\right) \cdot \sup \|D g\|` (or symmetrically with the factors
+swapped), making the convolution globally Lipschitz without any boundedness assumption on the
+integrable factor or local finiteness of the measure.
 
-For a compactly supported `C¹` factor `g`, the file also records the directional form
-`∂ᵥ (f ⋆ g) = f ⋆ ∂ᵥ g` of Mathlib's rule `HasCompactSupport.hasFDerivAt_convolution_right`, in
-which the derivative is a convolution with values in `F` rather than in a space of linear maps, and
-its counterpart `∂ᵥ (f ⋆ g) = ∂ᵥ f ⋆ g` for a compactly supported `C¹` kernel `f`.
+For a compactly supported $`C^1` factor $`g`, the file also records the directional form
+$`\partial_v (f \star g) = f \star \partial_v g` of Mathlib's rule
+{name}`HasCompactSupport.hasFDerivAt_convolution_right`, in which the derivative is a convolution
+with values in $`F` rather than in a space of linear maps, and its counterpart
+$`\partial_v (f \star g) = \partial_v f \star g` for a compactly supported $`C^1` kernel $`f`.
 
-For mollification by a nonnegative compactly supported kernel `ρ` of integral `1`, the file
-records two bounds that need no regularity of the mollified function `u`. One-sided bounds on the
-forward differences of `u` in a direction pass to the directional derivative of `ρ ⋆ u`: this is
-how a nonsmooth subsolution of a Hamilton–Jacobi inequality, such as a Hopf–Lax function, becomes
-a smooth one. And a bounded `u` has a mollification with bounded derivatives of every order the
-kernel allows, hence Lipschitz.
+For mollification by a nonnegative compactly supported kernel $`\rho` of integral $`1`, the file
+records two bounds that need no regularity of the mollified function $`u`. One-sided bounds on the
+forward differences of $`u` in a direction pass to the directional derivative of $`\rho \star u`:
+this is how a nonsmooth subsolution of a Hamilton–Jacobi inequality, such as a Hopf–Lax function,
+becomes a smooth one. And a bounded $`u` has a mollification with bounded derivatives of every order
+the kernel allows, hence Lipschitz.
 
 ## Main declarations
 
-* `MeasureTheory.continuous_convolution_right_of_dominated`: continuity of `f ⋆ g`.
-* `MeasureTheory.hasFDerivAt_convolution_right_of_dominated`: `D (f ⋆ g) = f ⋆ D g`.
-* `MeasureTheory.iteratedFDeriv_convolution_right_of_dominated`: `D^n (f ⋆ g) = f ⋆ D^n g`.
-* `MeasureTheory.contDiff_convolution_right_of_dominated`,
-  `MeasureTheory.contDiff_convolution_left_of_dominated`: `f ⋆ g` is `C^N` when the smooth factor
-  is.
-* `MeasureTheory.iteratedFDeriv_convolution_left_of_dominated`: `D^n (f ⋆ g) = D^n f ⋆ g`.
-* `HasCompactSupport.hasFDerivAt_convolution_right_of_integrable`,
-  `HasCompactSupport.iteratedFDeriv_convolution_right_of_integrable`: derivatives on the right
-  for an integrable, compactly supported left kernel.
-* `HasCompactSupport.iteratedFDeriv_convolution_right`,
-  `HasCompactSupport.iteratedFDeriv_convolution_left`: `D^n (f ⋆ g) = f ⋆ D^n g` for compactly
-  supported `C^N` `g`, respectively `D^n (f ⋆ g) = D^n f ⋆ g` for compactly supported `C^N` `f`,
-  and `n ≤ N`.
-* `HasCompactSupport.norm_fderiv_convolution_right_le_of_integrable`,
-  `HasCompactSupport.norm_fderiv_convolution_left_le_of_integrable`: derivative norm bound for the
-  convolution of an integrable function and a compactly supported `C¹` factor.
-* `HasCompactSupport.lipschitzWith_convolution_right_of_integrable`,
-  `HasCompactSupport.lipschitzWith_convolution_left_of_integrable`: corresponding global Lipschitz
-  bounds.
-* `HasCompactSupport.fderiv_convolution_right_apply`: for `g` compactly supported, the
-  directional derivative `∂ᵥ (f ⋆ g) = f ⋆ ∂ᵥ g`.
-* `HasCompactSupport.fderiv_convolution_left_apply`: for `f` compactly supported, the
-  directional derivative falls on the kernel, `∂ᵥ (f ⋆ g) = ∂ᵥ f ⋆ g`.
-* `HasCompactSupport.iteratedFDeriv_convolution_right_apply`,
-  `HasCompactSupport.iteratedFDeriv_convolution_left_apply`: the iterated directional derivatives
-  `∂^v (f ⋆ g)` are `f ⋆ ∂^v g`, respectively `∂^v f ⋆ g`, on the compactly supported factor.
-* `HasCompactSupport.fderiv_fderiv_convolution_right_apply`: the same for two directional
-  derivatives, `∂ᵥ ∂ᵥ' (f ⋆ g) = f ⋆ ∂ᵥ ∂ᵥ' g`.
-* `HasCompactSupport.fderiv_convolution_left_apply_le`: mollifying by a nonnegative kernel of
-  integral `1` turns a one-sided bound `u (y + s • d) ≤ u y + s * c` on forward differences into
-  the bound `∂_d (ρ ⋆ u) ≤ c` on the directional derivative.
-* `HasCompactSupport.norm_fderiv_convolution_left_le`: the mollification of a function bounded by
-  `M` has derivative bounded by `M * ∫ ‖Dρ‖`.
-* `HasCompactSupport.norm_iteratedFDeriv_convolution_left_le`: its `n`-th derivative is bounded by
-  `M * ∫ ‖Dⁿρ‖`.
-* `HasCompactSupport.lipschitzWith_convolution_left`: so it is Lipschitz with constant
-  `M * ∫ ‖Dρ‖`.
+* {forward}`MeasureTheory.continuous_convolution_right_of_dominated`: continuity of $`f \star g`.
+* {forward}`MeasureTheory.hasFDerivAt_convolution_right_of_dominated`:
+  $`D (f \star g) = f \star D g`.
+* {forward}`MeasureTheory.iteratedFDeriv_convolution_right_of_dominated`:
+  $`D^n (f \star g) = f \star D^n g`.
+* {forward}`MeasureTheory.contDiff_convolution_right_of_dominated`,
+  {forward}`MeasureTheory.contDiff_convolution_left_of_dominated`: $`f \star g` is $`C^N` when the
+  smooth factor is.
+* {forward}`MeasureTheory.iteratedFDeriv_convolution_left_of_dominated`:
+  $`D^n (f \star g) = D^n f \star g`.
+* {forward}`HasCompactSupport.hasFDerivAt_convolution_right_of_integrable`,
+  {forward}`HasCompactSupport.iteratedFDeriv_convolution_right_of_integrable`: derivatives on the
+  right for an integrable, compactly supported left kernel.
+* {forward}`HasCompactSupport.iteratedFDeriv_convolution_right`,
+  {forward}`HasCompactSupport.iteratedFDeriv_convolution_left`: $`D^n (f \star g) = f \star D^n g`
+  for compactly supported $`C^N` $`g`, respectively $`D^n (f \star g) = D^n f \star g` for compactly
+  supported $`C^N` $`f`, and $`n \le N`.
+* {forward}`HasCompactSupport.norm_fderiv_convolution_right_le_of_integrable`,
+  {forward}`HasCompactSupport.norm_fderiv_convolution_left_le_of_integrable`: derivative norm bound
+  for the convolution of an integrable function and a compactly supported $`C^1` factor.
+* {forward}`HasCompactSupport.lipschitzWith_convolution_right_of_integrable`,
+  {forward}`HasCompactSupport.lipschitzWith_convolution_left_of_integrable`: corresponding global
+  Lipschitz bounds.
+* {forward}`HasCompactSupport.fderiv_convolution_right_apply`: for $`g` compactly supported, the
+  directional derivative $`\partial_v (f \star g) = f \star \partial_v g`.
+* {forward}`HasCompactSupport.fderiv_convolution_left_apply`: for $`f` compactly supported, the
+  directional derivative falls on the kernel, $`\partial_v (f \star g) = \partial_v f \star g`.
+* {forward}`HasCompactSupport.iteratedFDeriv_convolution_right_apply`,
+  {forward}`HasCompactSupport.iteratedFDeriv_convolution_left_apply`: the iterated directional
+  derivatives $`\partial^v (f \star g)` are $`f \star \partial^v g`, respectively
+  $`\partial^v f \star g`, on the compactly supported factor.
+* {forward}`HasCompactSupport.fderiv_fderiv_convolution_right_apply`: the same for two directional
+  derivatives, $`\partial_v \partial_{v'} (f \star g) = f \star \partial_v \partial_{v'} g`.
+* {forward}`HasCompactSupport.fderiv_convolution_left_apply_le`: mollifying by a nonnegative kernel
+  of integral $`1` turns a one-sided bound $`u(y + s \cdot d) \le u(y) + s \cdot c` on forward
+  differences into the bound $`\partial_d (\rho \star u) \le c` on the directional derivative.
+* {forward}`HasCompactSupport.norm_fderiv_convolution_left_le`: the mollification of a function
+  bounded by $`M` has derivative bounded by $`M \cdot \int \|D\rho\|`.
+* {forward}`HasCompactSupport.norm_iteratedFDeriv_convolution_left_le`: its $`n`-th derivative is
+  bounded by $`M \cdot \int \|D^n\rho\|`.
+* {forward}`HasCompactSupport.lipschitzWith_convolution_left`: so it is Lipschitz with constant
+  $`M \cdot \int \|D\rho\|`.
 -/
 
 public section
@@ -123,8 +132,9 @@ section
 variable [SeminormedAddCommGroup G] [SeminormedAddGroup E]
   [SeminormedAddGroup E'] [Norm F] (L : E → E' → F)
 
-/-- If `g` is dominated by `φ` on unit translates and `‖L a b‖ ≤ C ‖a‖ ‖b‖`, then for `x` within
-distance one of `x₀`, the convolution integrand at `x` is dominated by `C M φ (x₀ - t)`. -/
+/-- If {lean}`g` is dominated by {lean}`φ` on unit translates and $`\|L a b\| \le C \|a\| \|b\|`,
+then for {lean}`x` within distance one of {lean}`x₀`, the convolution integrand at {lean}`x` is
+dominated by $`C M \varphi (x_0 - t)`. -/
 private theorem norm_convolution_integrand_le {C : ℝ} (hC : 0 ≤ C)
     (hL : ∀ a b, ‖L a b‖ ≤ C * ‖a‖ * ‖b‖) (hgφ : ∀ z h, ‖h‖ ≤ 1 → ‖g (z + h)‖ ≤ φ z)
     {x₀ x t : G} (hx : x ∈ ball x₀ 1) (ht : ‖f t‖ ≤ M) :
@@ -270,8 +280,8 @@ end
 variable [NormedAddCommGroup G] [NormedSpace 𝕜 G] [BorelSpace G] [SFinite μ]
   [μ.IsAddLeftInvariant]
 
-/-- For a compactly supported `C^N` factor `g`, the `n`-th convolution derivative for
-`n ≤ N` is computed on `g`. The other factor need only be locally integrable. -/
+/-- For a compactly supported $`C^N` factor {lean}`g`, the {lean}`n`-th convolution derivative for
+$`n \le N` is computed on {lean}`g`. The other factor need only be locally integrable. -/
 theorem _root_.HasCompactSupport.iteratedFDeriv_convolution_right (hcg : HasCompactSupport g)
     (hf : LocallyIntegrable f μ) (hg : ContDiff 𝕜 N g) {n : ℕ} (hn : n ≤ N) :
     iteratedFDeriv 𝕜 n (f ⋆[L, μ] g) =
@@ -283,9 +293,9 @@ theorem _root_.HasCompactSupport.iteratedFDeriv_convolution_right (hcg : HasComp
     hg.iteratedFDeriv_right (by rw [add_comm]; exact_mod_cast hn)
   exact (hcg.iteratedFDeriv n).hasFDerivAt_convolution_right _ hf hgn x
 
-/-- For a compactly supported `C^N` factor `f`, the `n`-th convolution derivative for `n ≤ N` is
-computed on `f`: `D^n (f ⋆[L] g) = D^n f ⋆[L'_n] g`, where `L'_n A b = (m ↦ L (A m) b)`. The other
-factor need only be locally integrable. -/
+/-- For a compactly supported $`C^N` factor {lean}`f`, the {lean}`n`-th convolution derivative for
+$`n \le N` is computed on {lean}`f`: $`D^n (f \star_L g) = D^n f \star_{L'_n} g`, where
+$`L'_n(A, b) = (m \mapsto L(A(m), b))`. The other factor need only be locally integrable. -/
 theorem _root_.HasCompactSupport.iteratedFDeriv_convolution_left [μ.IsNegInvariant]
     (hcf : HasCompactSupport f) (hf : ContDiff 𝕜 N f) (hg : LocallyIntegrable g μ) {n : ℕ}
     (hn : n ≤ N) :
@@ -295,9 +305,9 @@ theorem _root_.HasCompactSupport.iteratedFDeriv_convolution_left [μ.IsNegInvari
   rw [← convolution_flip, hcf.iteratedFDeriv_convolution_right L.flip hg hf hn,
     ← convolution_flip]
 
-/-- **Derivative bound for convolution of an integrable function with a compactly supported `C¹`
-kernel.** If `f` is integrable and `g` is `C¹` with compact support, then
-`‖fderiv 𝕜 (f ⋆[L, μ] g) x‖ ≤ ‖L‖ * (∫ y, ‖f y‖ ∂μ) * ⨆ y, ‖fderiv 𝕜 g y‖`. -/
+/-- *Derivative bound for convolution of an integrable function with a compactly supported $`C^1`
+kernel.* If {lean}`f` is integrable and {lean}`g` is $`C^1` with compact support, then
+{lean}`‖fderiv 𝕜 (f ⋆[L, μ] g) x‖ ≤ ‖L‖ * (∫ y, ‖f y‖ ∂μ) * ⨆ y, ‖fderiv 𝕜 g y‖`. -/
 theorem _root_.HasCompactSupport.norm_fderiv_convolution_right_le_of_integrable
     (hcg : HasCompactSupport g) (hf : Integrable f μ) (hg : ContDiff 𝕜 1 g) (x : G) :
     ‖fderiv 𝕜 (f ⋆[L, μ] g) x‖ ≤ ‖L‖ * (∫ y, ‖f y‖ ∂μ) * ⨆ y, ‖fderiv 𝕜 g y‖ := by
@@ -313,9 +323,10 @@ theorem _root_.HasCompactSupport.norm_fderiv_convolution_right_le_of_integrable
           mul_le_mul (L.le_opNorm _) (le_ciSup hbdd _) (norm_nonneg _) (by positivity)
   · rw [integral_mul_const, integral_const_mul]
 
-/-- **Lipschitz bound for convolution of an integrable function with a compactly supported `C¹`
-kernel.** If `f` is integrable and `g` is `C¹` with compact support, then `f ⋆[L, μ] g` is
-globally Lipschitz with constant `‖L‖ * (∫ y, ‖f y‖ ∂μ) * ⨆ y, ‖fderiv 𝕜 g y‖`. -/
+/-- *Lipschitz bound for convolution of an integrable function with a compactly supported $`C^1`
+kernel.* If {lean}`f` is integrable and {lean}`g` is $`C^1` with compact support, then
+{lean}`f ⋆[L, μ] g` is globally Lipschitz with constant
+{lean}`‖L‖ * (∫ y, ‖f y‖ ∂μ) * ⨆ y, ‖fderiv 𝕜 g y‖`. -/
 theorem _root_.HasCompactSupport.lipschitzWith_convolution_right_of_integrable
     (hcg : HasCompactSupport g) (hf : Integrable f μ) (hg : ContDiff 𝕜 1 g) :
     LipschitzWith (‖L‖ * (∫ y, ‖f y‖ ∂μ) * ⨆ y, ‖fderiv 𝕜 g y‖).toNNReal (f ⋆[L, μ] g) := by
@@ -326,9 +337,9 @@ theorem _root_.HasCompactSupport.lipschitzWith_convolution_right_of_integrable
   exact (hcg.norm_fderiv_convolution_right_le_of_integrable L hf hg x).trans
     (Real.le_coe_toNNReal _)
 
-/-- **Derivative bound for convolution of a compactly supported `C¹` kernel with an integrable
-function.** Symmetric counterpart of
-`HasCompactSupport.norm_fderiv_convolution_right_le_of_integrable`. -/
+/-- *Derivative bound for convolution of a compactly supported $`C^1` kernel with an integrable
+function.* Symmetric counterpart of
+{name}`HasCompactSupport.norm_fderiv_convolution_right_le_of_integrable`. -/
 theorem _root_.HasCompactSupport.norm_fderiv_convolution_left_le_of_integrable [μ.IsNegInvariant]
     (hcf : HasCompactSupport f) (hf : ContDiff 𝕜 1 f) (hg : Integrable g μ) (x : G) :
     ‖fderiv 𝕜 (f ⋆[L, μ] g) x‖ ≤ ‖L‖ * (⨆ y, ‖fderiv 𝕜 f y‖) * ∫ y, ‖g y‖ ∂μ := by
@@ -336,9 +347,9 @@ theorem _root_.HasCompactSupport.norm_fderiv_convolution_left_le_of_integrable [
   simpa only [opNorm_flip, mul_right_comm] using
     hcf.norm_fderiv_convolution_right_le_of_integrable L.flip hg hf x
 
-/-- **Lipschitz bound for convolution of a compactly supported `C¹` kernel with an integrable
-function.** Symmetric counterpart of
-`HasCompactSupport.lipschitzWith_convolution_right_of_integrable`. -/
+/-- *Lipschitz bound for convolution of a compactly supported $`C^1` kernel with an integrable
+function.* Symmetric counterpart of
+{name}`HasCompactSupport.lipschitzWith_convolution_right_of_integrable`. -/
 theorem _root_.HasCompactSupport.lipschitzWith_convolution_left_of_integrable [μ.IsNegInvariant]
     (hcf : HasCompactSupport f) (hf : ContDiff 𝕜 1 f) (hg : Integrable g μ) :
     LipschitzWith (‖L‖ * (⨆ y, ‖fderiv 𝕜 f y‖) * ∫ y, ‖g y‖ ∂μ).toNNReal (f ⋆[L, μ] g) := by
@@ -357,9 +368,9 @@ section
 variable [NormedAddCommGroup G] [NormedSpace ℝ G] [OpensMeasurableSpace G] [MeasurableAdd G]
   [MeasurableNeg G] [SecondCountableTopology G] [μ.IsAddLeftInvariant] [μ.IsNegInvariant]
 
-/-- **Differentiating a convolution under the integral.** Let `f` be essentially bounded and `g`
-be `C¹` and integrable, with `D g` dominated, uniformly on unit translates, by an integrable
-function. Then `D (f ⋆ g) = f ⋆ D g`. -/
+/-- *Differentiating a convolution under the integral.* Let {lean}`f` be essentially bounded and
+{lean}`g` be $`C^1` and integrable, with $`D g` dominated, uniformly on unit translates, by an
+integrable function. Then $`D (f \star g) = f \star D g`. -/
 theorem hasFDerivAt_convolution_right_of_dominated (hf : AEStronglyMeasurable f μ)
     (hfM : ∀ᵐ t ∂μ, ‖f t‖ ≤ M) (hg : ContDiff ℝ 1 g) (hgi : Integrable g μ)
     (hφ : Integrable φ μ) (hgφ : ∀ z h, ‖h‖ ≤ 1 → ‖fderiv ℝ g (z + h)‖ ≤ φ z) (x₀ : G) :
@@ -382,10 +393,10 @@ theorem hasFDerivAt_convolution_right_of_dominated (hf : AEStronglyMeasurable f 
     (fun a B => ?_) hgφ hx ht
   exact (opNorm_comp_le _ _).trans (mul_le_mul_of_nonneg_right (L.le_opNorm a) (norm_nonneg _))
 
-/-- **Iterated derivatives of a convolution.** Let `f` be essentially bounded and `g` be `C^N`,
-with each derivative of order at most `N` dominated, uniformly on unit translates, by an
-integrable function. Then for `n ≤ N`, `D^n (f ⋆[L] g) = f ⋆[L_n] D^n g`, where
-`L_n a B = (m ↦ L a (B m))`. -/
+/-- *Iterated derivatives of a convolution.* Let {lean}`f` be essentially bounded and {lean}`g` be
+$`C^N`, with each derivative of order at most {lean}`N` dominated, uniformly on unit translates, by
+an integrable function. Then for $`n \le N`, $`D^n (f \star_L g) = f \star_{L_n} D^n g`, where
+$`L_n(a, B) = (m \mapsto L(a, B(m)))`. -/
 theorem iteratedFDeriv_convolution_right_of_dominated (hf : AEStronglyMeasurable f μ)
     (hfM : ∀ᵐ t ∂μ, ‖f t‖ ≤ M) (hg : ContDiff ℝ N g)
     (hgφ : ∀ n : ℕ, n ≤ N → ∃ φ : G → ℝ, Integrable φ μ ∧
@@ -398,9 +409,9 @@ theorem iteratedFDeriv_convolution_right_of_dominated (hf : AEStronglyMeasurable
   obtain ⟨hgn, hgi, φ, hφ, hgφn⟩ := hg.iteratedFDeriv_dominated (μ := μ) hgφ hn
   exact hasFDerivAt_convolution_right_of_dominated _ hf hfM hgn hgi hφ hgφn x
 
-/-- **Smoothness of a convolution.** Let `f` be essentially bounded and `g` be `C^N`, with each
-derivative of order at most `N` dominated, uniformly on unit translates, by an integrable
-function. Then `f ⋆ g` is `C^N`. -/
+/-- *Smoothness of a convolution.* Let {lean}`f` be essentially bounded and {lean}`g` be $`C^N`,
+with each derivative of order at most {lean}`N` dominated, uniformly on unit translates, by an
+integrable function. Then $`f \star g` is $`C^N`. -/
 theorem contDiff_convolution_right_of_dominated (hf : AEStronglyMeasurable f μ)
     (hfM : ∀ᵐ t ∂μ, ‖f t‖ ≤ M) (hg : ContDiff ℝ N g)
     (hgφ : ∀ n : ℕ, n ≤ N → ∃ φ : G → ℝ, Integrable φ μ ∧
@@ -416,7 +427,7 @@ theorem contDiff_convolution_right_of_dominated (hf : AEStronglyMeasurable f μ)
       hg.iteratedFDeriv_dominated (μ := μ) hgφ (Order.add_one_le_of_lt hm)
     exact (hasFDerivAt_convolution_right_of_dominated _ hf hfM hgn hgi hφ hgφn x).differentiableAt
 
-/-- **Smoothness of a convolution**, with the smooth factor on the left. -/
+/-- *Smoothness of a convolution*, with the smooth factor on the left. -/
 theorem contDiff_convolution_left_of_dominated (hf : ContDiff ℝ N f)
     (hfφ : ∀ n : ℕ, n ≤ N → ∃ φ : G → ℝ, Integrable φ μ ∧
       ∀ z h, ‖h‖ ≤ 1 → ‖iteratedFDeriv ℝ n f (z + h)‖ ≤ φ z)
@@ -425,8 +436,8 @@ theorem contDiff_convolution_left_of_dominated (hf : ContDiff ℝ N f)
   rw [← convolution_flip]
   exact contDiff_convolution_right_of_dominated L.flip hg hgM hf hfφ
 
-/-- **Iterated derivatives of a convolution**, with the smooth factor on the left:
-`D^n (f ⋆[L] g) = D^n f ⋆[L'_n] g`, where `L'_n A b = (m ↦ L (A m) b)`. -/
+/-- *Iterated derivatives of a convolution*, with the smooth factor on the left:
+$`D^n (f \star_L g) = D^n f \star_{L'_n} g`, where $`L'_n(A, b) = (m \mapsto L(A(m), b))`. -/
 theorem iteratedFDeriv_convolution_left_of_dominated (hf : ContDiff ℝ N f)
     (hfφ : ∀ n : ℕ, n ≤ N → ∃ φ : G → ℝ, Integrable φ μ ∧
       ∀ z h, ‖h‖ ≤ 1 → ‖iteratedFDeriv ℝ n f (z + h)‖ ≤ φ z)
@@ -442,27 +453,28 @@ end
 variable [NormedAddCommGroup G] [NormedSpace ℝ G] [BorelSpace G] [SFinite μ]
   [μ.IsAddLeftInvariant]
 
-/-- **Directional derivatives of a convolution.** If `f` is locally integrable and `g` is `C¹`
-with compact support, then the derivative of `f ⋆ g` in a direction `v` is the convolution of `f`
-with the derivative of `g` in the direction `v`. -/
+/-- *Directional derivatives of a convolution.* If {lean}`f` is locally integrable and {lean}`g` is
+$`C^1` with compact support, then the derivative of $`f \star g` in a direction {lean}`v` is the
+convolution of {lean}`f` with the derivative of {lean}`g` in the direction {lean}`v`. -/
 theorem _root_.HasCompactSupport.fderiv_convolution_right_apply (hcg : HasCompactSupport g)
     (hf : LocallyIntegrable f μ) (hg : ContDiff ℝ 1 g) (x v : G) :
     fderiv ℝ (f ⋆[L, μ] g) x v = (f ⋆[L, μ] fun y => fderiv ℝ g y v) x := by
   rw [(hcg.hasFDerivAt_convolution_right L hf hg x).fderiv,
     convolution_precompR_apply L hf (hcg.fderiv (𝕜 := ℝ)) (hg.continuous_fderiv one_ne_zero) x v]
 
-/-- **Directional derivatives of a convolution, on the kernel.** If `f` is `C¹` with compact
-support and `g` is locally integrable, then the derivative of `f ⋆ g` in a direction `v` is the
-convolution of the derivative of `f` in the direction `v` with `g`. -/
+/-- *Directional derivatives of a convolution, on the kernel.* If {lean}`f` is $`C^1` with compact
+support and {lean}`g` is locally integrable, then the derivative of $`f \star g` in a direction
+{lean}`v` is the convolution of the derivative of {lean}`f` in the direction {lean}`v` with
+{lean}`g`. -/
 theorem _root_.HasCompactSupport.fderiv_convolution_left_apply [μ.IsNegInvariant]
     (hcf : HasCompactSupport f) (hf : ContDiff ℝ 1 f) (hg : LocallyIntegrable g μ) (x v : G) :
     fderiv ℝ (f ⋆[L, μ] g) x v = ((fun y => fderiv ℝ f y v) ⋆[L, μ] g) x := by
   rw [← convolution_flip, hcf.fderiv_convolution_right_apply L.flip hg hf, convolution_flip]
 
-/-- **Iterated directional derivatives of a convolution fall on the compactly supported
-factor.** If `f` is locally integrable and `g` is `C²` with compact support, then the derivative
-in the direction `v` of the derivative of `f ⋆ g` in the direction `w` is the convolution of `f`
-with the corresponding second derivative of `g`. -/
+/-- *Iterated directional derivatives of a convolution fall on the compactly supported factor.* If
+{lean}`f` is locally integrable and {lean}`g` is $`C^2` with compact support, then the derivative in
+the direction {lean}`v` of the derivative of $`f \star g` in the direction {lean}`w` is the
+convolution of {lean}`f` with the corresponding second derivative of {lean}`g`. -/
 theorem _root_.HasCompactSupport.fderiv_fderiv_convolution_right_apply (hcg : HasCompactSupport g)
     (hf : LocallyIntegrable f μ) (hg : ContDiff ℝ 2 g) (x v w : G) :
     fderiv ℝ (fun y => fderiv ℝ (f ⋆[L, μ] g) y w) x v =
@@ -476,8 +488,8 @@ theorem _root_.HasCompactSupport.fderiv_fderiv_convolution_right_apply (hcg : Ha
   rw [h₁, hcw.fderiv_convolution_right_apply L hf hfw x v]
 
 omit [BorelSpace G] [SFinite μ] [μ.IsAddLeftInvariant] in
-/-- A convolution of multilinear-map-valued integrands, evaluated at directions `v`, is the
-integral of the integrand evaluated at `v`. -/
+/-- A convolution of multilinear-map-valued integrands, evaluated at directions {lean}`v`, is the
+integral of the integrand evaluated at {lean}`v`. -/
 private theorem convolution_apply_eq_integral {E₁ E₂ : Type*} [NormedAddCommGroup E₁]
     [NormedSpace ℝ E₁] [NormedAddCommGroup E₂] [NormedSpace ℝ E₂] {n : ℕ}
     {M : E₁ →L[ℝ] E₂ →L[ℝ] ContinuousMultilinearMap ℝ (fun _ : Fin n => G) F} {u : G → E₁}
@@ -485,9 +497,10 @@ private theorem convolution_apply_eq_integral {E₁ E₂ : Type*} [NormedAddComm
     (u ⋆[M, μ] w) x v = ∫ t, M (u t) (w (x - t)) v ∂μ := by
   rw [convolution_def, ContinuousMultilinearMap.integral_apply h]
 
-/-- **Iterated directional derivatives of a convolution.** If `f` is locally integrable and `g` is
-`C^N` with compact support, then for `n ≤ N` the `n`-th derivative of `f ⋆ g` applied to the
-directions `v` is the convolution of `f` with the corresponding iterated derivative of `g`. -/
+/-- *Iterated directional derivatives of a convolution.* If {lean}`f` is locally integrable and
+{lean}`g` is $`C^N` with compact support, then for $`n \le N` the {lean}`n`-th derivative of
+$`f \star g` applied to the directions {lean}`v` is the convolution of {lean}`f` with the
+corresponding iterated derivative of {lean}`g`. -/
 theorem _root_.HasCompactSupport.iteratedFDeriv_convolution_right_apply
     (hcg : HasCompactSupport g) (hf : LocallyIntegrable f μ) (hg : ContDiff ℝ N g) {n : ℕ}
     (hn : n ≤ N) (x : G) (v : Fin n → G) :
@@ -501,10 +514,10 @@ theorem _root_.HasCompactSupport.iteratedFDeriv_convolution_right_apply
   simp only [ContinuousLinearMap.comp_apply, compContinuousMultilinearMapL_apply,
     ContinuousLinearMap.compContinuousMultilinearMap_coe, Function.comp_apply]
 
-/-- **Iterated directional derivatives of a convolution, on the kernel.** If `f` is `C^N` with
-compact support and `g` is locally integrable, then for `n ≤ N` the `n`-th derivative of `f ⋆ g`
-applied to the directions `v` is the convolution of the corresponding iterated derivative of `f`
-with `g`. -/
+/-- *Iterated directional derivatives of a convolution, on the kernel.* If {lean}`f` is $`C^N` with
+compact support and {lean}`g` is locally integrable, then for $`n \le N` the {lean}`n`-th derivative
+of $`f \star g` applied to the directions {lean}`v` is the convolution of the corresponding iterated
+derivative of {lean}`f` with {lean}`g`. -/
 theorem _root_.HasCompactSupport.iteratedFDeriv_convolution_left_apply [μ.IsNegInvariant]
     (hcf : HasCompactSupport f) (hf : ContDiff ℝ N f) (hg : LocallyIntegrable g μ) {n : ℕ}
     (hn : n ≤ N) (x : G) (v : Fin n → G) :
@@ -523,11 +536,13 @@ section Mollifier
 
 variable [μ.IsNegInvariant] {ρ : G → ℝ}
 
-/-- **Mollifying a one-sided difference bound.** Let `ρ` be a nonnegative `C¹` compactly supported
-kernel of integral `1` and `u` a locally integrable function. If, for all small `s > 0`, the
-forward difference `u (y + s • d) - u y` is at most `s * c` at every point `y = x - z` with
-`z` in the support of `ρ`, then the derivative of the mollification `ρ ⋆ u` at `x` in the
-direction `d` is at most `c`. No regularity of `u` is needed. -/
+/-- *Mollifying a one-sided difference bound.* Let {lean}`ρ` be a nonnegative $`C^1` compactly
+supported kernel of integral $`1` and {lean}`u` a locally integrable function. If, for all small
+$`s > 0`, the forward difference $`u (y + s \cdot d) - u y` is at most $`s \cdot c` at every point
+$`y = x - z` with $`z` in the support of {lean}`ρ`, then the derivative of the mollification
+$`\rho \star u` at {lean}`x` in the direction {lean}`d` is at most {lean}`c`. No regularity of
+{lean}`u` is needed.
+-/
 theorem _root_.HasCompactSupport.fderiv_convolution_left_apply_le (hρc : HasCompactSupport ρ)
     (hρ : ContDiff ℝ 1 ρ) (hρ0 : ∀ y, 0 ≤ ρ y) (hρ1 : ∫ y, ρ y ∂μ = 1) {u : G → ℝ}
     (hu : LocallyIntegrable u μ) {x d : G} {c : ℝ}
@@ -556,8 +571,9 @@ theorem _root_.HasCompactSupport.fderiv_convolution_left_apply_le (hρc : HasCom
   linarith
 
 omit [SFinite μ] in
-/-- The mollification `ρ ⋆ u` of a function bounded by `M`, by a `C¹` compactly supported kernel
-`ρ`, has derivative bounded by `M * ∫ ‖Dρ‖`, uniformly in the point. -/
+/-- The mollification $`\rho \star u` of a function bounded by {lean}`M`, by a $`C^1` compactly
+supported kernel {lean}`ρ`, has derivative bounded by $`M \cdot \int \|D\rho\|`, uniformly in the
+point. -/
 theorem _root_.HasCompactSupport.norm_fderiv_convolution_left_le [IsFiniteMeasureOnCompacts μ]
     (hρc : HasCompactSupport ρ) (hρ : ContDiff ℝ 1 ρ) {u : G → E'} (hu : LocallyIntegrable u μ)
     (huM : ∀ y, ‖u y‖ ≤ M) (x : G) :
@@ -578,8 +594,9 @@ theorem _root_.HasCompactSupport.norm_fderiv_convolution_left_le [IsFiniteMeasur
   · rw [integral_mul_const, integral_sub_left_eq_self (fun y ↦ ‖fderiv ℝ ρ y‖) μ x]
     ring
 
-/-- The mollification `ρ ⋆ u` of a function bounded by `M`, by a `C^N` compactly supported kernel
-`ρ`, has `n`-th derivative bounded by `M * ∫ ‖Dⁿρ‖` for every `n ≤ N`, uniformly in the point. -/
+/-- The mollification $`\rho \star u` of a function bounded by {lean}`M`, by a $`C^N` compactly
+supported kernel {lean}`ρ`, has {lean}`n`-th derivative bounded by $`M \cdot \int \|D^n\rho\|` for
+every $`n \le N`, uniformly in the point. -/
 theorem _root_.HasCompactSupport.norm_iteratedFDeriv_convolution_left_le
     [IsFiniteMeasureOnCompacts μ] (hρc : HasCompactSupport ρ) (hρ : ContDiff ℝ N ρ) {n : ℕ}
     (hn : n ≤ N) {u : G → E'} (hu : LocallyIntegrable u μ) (huM : ∀ y, ‖u y‖ ≤ M) (x : G) :
@@ -601,8 +618,8 @@ theorem _root_.HasCompactSupport.norm_iteratedFDeriv_convolution_left_le
       mul_comm]
 
 omit [SFinite μ] in
-/-- The mollification `ρ ⋆ u` of a function bounded by `M`, by a `C¹` compactly supported kernel
-`ρ`, is Lipschitz with constant `M * ∫ ‖Dρ‖`. -/
+/-- The mollification $`\rho \star u` of a function bounded by {lean}`M`, by a $`C^1` compactly
+supported kernel {lean}`ρ`, is Lipschitz with constant $`M \cdot \int \|D\rho\|`. -/
 theorem _root_.HasCompactSupport.lipschitzWith_convolution_left [IsFiniteMeasureOnCompacts μ]
     (hρc : HasCompactSupport ρ) (hρ : ContDiff ℝ 1 ρ) {u : G → E'} (hu : LocallyIntegrable u μ)
     (huM : ∀ y, ‖u y‖ ≤ M) :

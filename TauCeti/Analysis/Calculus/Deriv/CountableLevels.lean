@@ -11,13 +11,15 @@ import Mathlib.Topology.Compactness.Lindelof
 import Mathlib.Topology.DiscreteSubset
 public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 
+set_option doc.verso true
+
 /-!
 # Derivatives on countably many levels
 
-A nonzero derivative isolates a point of a level set of a function on a nontrivially normed
-field. When the field is second countable, for instance `ℝ` or `ℂ`, the derivative is therefore
-nonzero at only countably many points of the preimage of any countable set of levels, so it
-vanishes almost everywhere there for any measure vanishing on singletons, even when that preimage
+A nonzero derivative isolates a point of a level set of a function on a nontrivially normed field.
+When the field is second countable, for instance $`\mathbb{R}` or $`\mathbb{C}`, the derivative is
+therefore nonzero at only countably many points of the preimage of any countable set of levels, so
+it vanishes almost everywhere there for any measure vanishing on singletons, even when that preimage
 is uncountable.
 -/
 

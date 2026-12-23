@@ -11,55 +11,64 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of iterated derivatives within a set
 
-At a point `x` with `s ∈ 𝓝 x`, the `k`-th iterated derivative within `s` of a function that is
-`C^n` with `k < n` has an ordinary derivative at `x`, namely the `(k+1)`-th iterated derivative
-within `s`. This upgrades
-Mathlib's `ContDiffWithinAt.differentiableWithinAt_iteratedDerivWithin` to a `HasDerivAt`
-statement with an explicit derivative. For a function smooth on an open set `s`, iterated
-derivatives within a smaller uniquely differentiable set agree with those within `s`, and the same
+At a point $`x` with $`s \in \mathcal{N} x`, the $`k`-th iterated derivative within $`s` of a
+function that is $`C^n` with $`k < n` has an ordinary derivative at $`x`, namely the $`(k+1)`-th
+iterated derivative within $`s`. This upgrades Mathlib's
+{name}`ContDiffWithinAt.differentiableWithinAt_iteratedDerivWithin` to a {name}`HasDerivAt`
+statement with an explicit derivative. For a function smooth on an open set $`s`, iterated
+derivatives within a smaller uniquely differentiable set agree with those within $`s`, and the same
 holds for a function smooth on any uniquely differentiable set.
 
-For a `NormedAlgebra 𝕜 𝕜'` and a `C^n` function `f : 𝕜' → E` on a set `s` with unique
-`𝕜'`-derivatives (possibly with boundary, such as a closed vertical strip in `ℂ`), this file also
-computes the `𝕜`-derivatives along affine lines `t ↦ z₀ + t • d` mapped into `s`, and shows that a
-continuous `𝕜`-linear map vanishing on `f (z₀ + t • d)` for `t ∈ I` vanishes on every
-`d ^ k • iteratedDerivWithin k f s (z₀ + x • d)` (`k ≤ n`, `x ∈ I`).
+For a normed $`\mathbb{k}`-algebra $`\mathbb{k}'` and a $`C^n` function $`f : \mathbb{k}' \to E` on
+a set $`s` with unique $`\mathbb{k}'`-derivatives (possibly with boundary, such as a closed vertical
+strip in $`\mathbb{C}`), this file also computes the $`\mathbb{k}`-derivatives along affine lines
+$`t \mapsto z_0 + t \cdot d` mapped into $`s`, and shows that a continuous $`\mathbb{k}`-linear map
+vanishing on $`f (z_0 + t \cdot d)` for $`t \in I` vanishes on every
+$`d^k \cdot \operatorname{iteratedDerivWithin}(k, f, s, z_0 + x \cdot d)` ($`k \le n`, $`x \in I`).
 
 ## Main declarations
 
-* `ContDiffWithinAt.hasDerivAt_iteratedDerivWithin`: the pointwise statement.
-* `ContDiffOn.hasDerivAt_iteratedDerivWithin`: the same, from smoothness on all of `s`.
-* `ContDiffOn.iteratedDerivWithin_eq_of_isOpen`: for a function smooth on an open set `s`, the
-  iterated derivatives within any uniquely differentiable set `t` agree with those within `s` on
-  `s ∩ t`.
-* `ContDiffOn.iteratedDerivWithin_eq_of_subset`: for a function smooth on a uniquely
-  differentiable set `t`, the iterated derivatives within a uniquely differentiable subset `s ⊆ t`
-  agree with those within `t` on `s`.
-* `ContDiffOn.hasDerivWithinAt_pow_smul_iteratedDerivWithin_add_smul`: one-step `𝕜`-derivative of
-  `t ↦ d ^ k • iteratedDerivWithin k f s (z₀ + t • d)` along a line inside `s`.
-* `ContDiffOn.iteratedDerivWithin_comp_add_smul` and `ContDiffOn.iteratedDeriv_comp_add_smul`:
-  `k`-th `𝕜`-iterated derivative of `t ↦ f (z₀ + t • d)` along a line inside `s`.
-* `ContDiffOn.map_pow_smul_iteratedDerivWithin_eq_zero`: vanishing of a continuous `𝕜`-linear map
-  on `f` along a line propagates to all `d ^ k • iteratedDerivWithin k f s` (`k ≤ n`).
-* `Filter.EventuallyEq.iteratedDerivWithin_eq_zero`: the iterated derivatives within any set of a
-  function vanishing near `x` vanish at `x`; `TauCeti.iteratedDerivWithin_eq_zero_of_lt` and
-  `TauCeti.derivWithin_eq_zero_of_lt` specialise it to real functions vanishing to the right of
-  some `M`.
-* `TauCeti.contDiffOnSubmodule 𝕜 F n s`: the functions `E → F` of class `C^n` on `s`, as a
-  submodule, with `TauCeti.mem_contDiffOnSubmodule`.
-* `TauCeti.iteratedDerivWithinₗ`: on a set `s` with unique derivatives, the `k`-th derivative within
-  `s` at `t ∈ s`, `f ↦ iteratedDerivWithin k f s t`, as a linear functional on
-  `contDiffOnSubmodule 𝕜 F n s` for `k ≤ n`, with `TauCeti.iteratedDerivWithinₗ_apply`; linear
-  algebra then applies to boundary data such as the values of `f'` and `f''` at the end points of
-  an interval.
+* {forward}`ContDiffWithinAt.hasDerivAt_iteratedDerivWithin`: the pointwise statement.
+* {forward}`ContDiffOn.hasDerivAt_iteratedDerivWithin`: the same, from smoothness on all of $`s`.
+* {forward}`ContDiffOn.iteratedDerivWithin_eq_of_isOpen`: for a function smooth on an open set $`s`,
+  the iterated derivatives within any uniquely differentiable set $`t` agree with those within $`s`
+  on $`s \cap t`.
+* {forward}`ContDiffOn.iteratedDerivWithin_eq_of_subset`: for a function smooth on a uniquely
+  differentiable set $`t`, the iterated derivatives within a uniquely differentiable subset
+  $`s \subseteq t` agree with those within $`t` on $`s`.
+* {forward}`ContDiffOn.hasDerivWithinAt_pow_smul_iteratedDerivWithin_add_smul`: one-step
+  $`\mathbb{k}`-derivative of
+  $`t \mapsto d^k \cdot \operatorname{iteratedDerivWithin}(k, f, s, z_0 + t \cdot d)` along a line
+  inside $`s`.
+* {forward}`ContDiffOn.iteratedDerivWithin_comp_add_smul` and
+  {forward}`ContDiffOn.iteratedDeriv_comp_add_smul`: $`k`-th $`\mathbb{k}`-iterated derivative of
+  $`t \mapsto f (z_0 + t \cdot d)` along a line inside $`s`.
+* {forward}`ContDiffOn.map_pow_smul_iteratedDerivWithin_eq_zero`: vanishing of a continuous
+  $`\mathbb{k}`-linear map on $`f` along a line propagates to all
+  $`d^k \cdot \operatorname{iteratedDerivWithin}(k, f, s)` ($`k \le n`).
+* {forward}`Filter.EventuallyEq.iteratedDerivWithin_eq_zero`: the iterated derivatives within any
+  set of a function vanishing near $`x` vanish at $`x`;
+  {forward}`TauCeti.iteratedDerivWithin_eq_zero_of_lt` and
+  {forward}`TauCeti.derivWithin_eq_zero_of_lt` specialise it to real functions vanishing to the
+  right of some $`M`.
+* {forward}`TauCeti.contDiffOnSubmodule`: the functions $`E \to F` of class $`C^n` on $`s`, as a
+  submodule, with {forward}`TauCeti.mem_contDiffOnSubmodule`.
+* {forward}`TauCeti.iteratedDerivWithinₗ`: on a set $`s` with unique derivatives, the $`k`-th
+  derivative within $`s` at $`t \in s`, $`f \mapsto \operatorname{iteratedDerivWithin}(k, f, s, t)`,
+  as a linear functional on {forward}`TauCeti.contDiffOnSubmodule` for $`k \le n`, with
+  {forward}`TauCeti.iteratedDerivWithinₗ_apply`; linear algebra then applies to boundary data such
+  as the values of $`f'` and $`f''` at the end points of an interval.
 
 For the plain fundamental-theorem identity on a compact interval use Mathlib's
-`intervalIntegral.integral_derivWithin_Icc_of_contDiffOn_Icc` together with
-`iteratedDerivWithin_one`.
+{name (scope := "Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff")}`intervalIntegral.integral_derivWithin_Icc_of_contDiffOn_Icc`
+together with {name}`iteratedDerivWithin_one`.
 -/
 
 public section
@@ -72,9 +81,9 @@ section Interior
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {g : 𝕜 → E} {s : Set 𝕜} {x : 𝕜} {n : ℕ∞ω} {k : ℕ}
 
-/-- If `g` is `C^n` within `s` at a point `x` with `s ∈ 𝓝 x`, then for `k < n` the `k`-th
-iterated derivative within `s` has derivative at `x` equal to the `(k+1)`-th iterated derivative
-within `s`. -/
+/-- If {lean}`g` is $`C^n` within {lean}`s` at a point {lean}`x` with {lean}`s ∈ 𝓝 x`, then for
+$`k < n` the {lean}`k`-th iterated derivative within {lean}`s` has derivative at {lean}`x` equal to
+the $`(k+1)`-th iterated derivative within {lean}`s`. -/
 theorem ContDiffWithinAt.hasDerivAt_iteratedDerivWithin (hg : ContDiffWithinAt 𝕜 n g s x)
     (hk : k < n) (hx : s ∈ 𝓝 x) :
     HasDerivAt (iteratedDerivWithin k g s) (iteratedDerivWithin (k + 1) g s x) x := by
@@ -97,16 +106,17 @@ theorem ContDiffWithinAt.hasDerivAt_iteratedDerivWithin (hg : ContDiffWithinAt �
   rw [(hev (k + 1)).eq_of_nhds]
   exact h.congr_of_eventuallyEq (hev k)
 
-/-- If `g` is `C^n` on `s` and `s ∈ 𝓝 x`, then for `k < n` the `k`-th iterated derivative within
-`s` has derivative at `x` equal to the `(k+1)`-th iterated derivative within `s`. -/
+/-- If {lean}`g` is $`C^n` on {lean}`s` and {lean}`s ∈ 𝓝 x`, then for $`k < n` the {lean}`k`-th
+iterated derivative within {lean}`s` has derivative at {lean}`x` equal to the $`(k+1)`-th iterated
+derivative within {lean}`s`. -/
 theorem ContDiffOn.hasDerivAt_iteratedDerivWithin (hg : ContDiffOn 𝕜 n g s) (hk : k < n)
     (hx : s ∈ 𝓝 x) :
     HasDerivAt (iteratedDerivWithin k g s) (iteratedDerivWithin (k + 1) g s x) x :=
   (hg x (mem_of_mem_nhds hx)).hasDerivAt_iteratedDerivWithin hk hx
 
-/-- If `g` is `C^n` on an open set `s` and `k ≤ n`, then at a point `x ∈ s` the `k`-th iterated
-derivative within any uniquely differentiable set `t ∋ x` agrees with that within `s`: both are the
-ordinary `k`-th derivative at `x`. -/
+/-- If {lean}`g` is $`C^n` on an open set {lean}`s` and $`k \le n`, then at a point $`x \in s` the
+{lean}`k`-th iterated derivative within any uniquely differentiable set $`t \ni x` agrees with that
+within {lean}`s`: both are the ordinary {lean}`k`-th derivative at {lean}`x`. -/
 theorem ContDiffOn.iteratedDerivWithin_eq_of_isOpen (hg : ContDiffOn 𝕜 n g s) (hk : k ≤ n)
     (hs : IsOpen s) {t : Set 𝕜} (ht : UniqueDiffOn 𝕜 t) (hxs : x ∈ s) (hxt : x ∈ t) :
     iteratedDerivWithin k g t x = iteratedDerivWithin k g s x := by
@@ -120,9 +130,10 @@ section Subset
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {g : 𝕜 → E} {s t : Set 𝕜} {x : 𝕜} {n : ℕ∞ω} {k : ℕ}
 
-/-- If `g` is `C^n` on a uniquely differentiable set `t` and `k ≤ n`, then at a point `x` of a
-uniquely differentiable subset `s ⊆ t` the `k`-th iterated derivatives within `s` and within `t`
-agree. This is the one-variable form of Mathlib's `iteratedFDerivWithin_subset`. -/
+/-- If {lean}`g` is $`C^n` on a uniquely differentiable set {lean}`t` and $`k \le n`, then at a
+point {lean}`x` of a uniquely differentiable subset $`s \subseteq t` the {lean}`k`-th iterated
+derivatives within {lean}`s` and within {lean}`t` agree. This is the one-variable form of Mathlib's
+{name}`iteratedFDerivWithin_subset`. -/
 theorem ContDiffOn.iteratedDerivWithin_eq_of_subset (hg : ContDiffOn 𝕜 n g t) (hk : k ≤ n)
     (hst : s ⊆ t) (hs : UniqueDiffOn 𝕜 s) (ht : UniqueDiffOn 𝕜 t) (hx : x ∈ s) :
     iteratedDerivWithin k g s x = iteratedDerivWithin k g t x := by
@@ -137,9 +148,10 @@ variable {𝕜 𝕜' E F : Type*} [NontriviallyNormedField 𝕜] [NontriviallyNo
   [NormedAlgebra 𝕜 𝕜'] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedSpace 𝕜' E]
   [IsScalarTower 𝕜 𝕜' E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- Along an affine line `t ↦ z₀ + t • d` mapping `I : Set 𝕜` into a uniquely `𝕜'`-differentiable
-set `s : Set 𝕜'`, differentiating `t ↦ d ^ k • iteratedDerivWithin k f s (z₀ + t • d)` within `I`
-yields `d ^ (k + 1) • iteratedDerivWithin (k + 1) f s (z₀ + x • d)` for any `k < n`. -/
+/-- Along an affine line $`t \mapsto z_0 + t \cdot d` mapping {lean}`I : Set 𝕜` into a uniquely
+{lean}`𝕜'`-differentiable set {lean}`s : Set 𝕜'`, differentiating
+$`t \mapsto d^k \cdot \operatorname{iteratedDerivWithin}(k, f, s, z_0 + t \cdot d)` within {lean}`I`
+yields {lean}`d ^ (k + 1) • iteratedDerivWithin (k + 1) f s (z₀ + x • d)` for any $`k < n`. -/
 theorem ContDiffOn.hasDerivWithinAt_pow_smul_iteratedDerivWithin_add_smul {f : 𝕜' → E}
     {s : Set 𝕜'} {I : Set 𝕜} {z₀ d : 𝕜'} {n : ℕ∞ω} {k : ℕ} {x : 𝕜}
     (hf : ContDiffOn 𝕜' n f s) (hs : UniqueDiffOn 𝕜' s) (hk : (k : ℕ∞ω) < n)
@@ -161,8 +173,9 @@ theorem ContDiffOn.hasDerivWithinAt_pow_smul_iteratedDerivWithin_add_smul {f : �
       |>.hasFDerivAt.comp_hasDerivWithinAt x hcomp
   simpa only [smul_smul, ← pow_succ] using hsmul
 
-/-- Formula for the `k`-th iterated derivative within `I` of `t ↦ f (z₀ + t • d)` along a line
-mapped into a uniquely `𝕜'`-differentiable set `s`. -/
+/-- Formula for the {lean}`k`-th iterated derivative within {lean}`I` of
+$`t \mapsto f (z_0 + t \cdot d)` along a line mapped into a uniquely {lean}`𝕜'`-differentiable set
+{lean}`s`. -/
 theorem ContDiffOn.iteratedDerivWithin_comp_add_smul {f : 𝕜' → E} {s : Set 𝕜'} {I : Set 𝕜}
     {z₀ d : 𝕜'} {n : ℕ∞ω} (hf : ContDiffOn 𝕜' n f s) (hs : UniqueDiffOn 𝕜' s)
     (hI : UniqueDiffOn 𝕜 I) (hmaps : MapsTo (fun t : 𝕜 => z₀ + t • d) I s) :
@@ -179,8 +192,8 @@ theorem ContDiffOn.iteratedDerivWithin_comp_add_smul {f : 𝕜' → E} {s : Set 
     exact ((hf.hasDerivWithinAt_pow_smul_iteratedDerivWithin_add_smul hs hk_lt hmaps
       hx).congr ih (ih hx)).derivWithin (hI x hx)
 
-/-- Formula for the `k`-th ordinary iterated derivative of `t ↦ f (z₀ + t • d)` along a line
-contained in a uniquely `𝕜'`-differentiable set `s`. -/
+/-- Formula for the {lean}`k`-th ordinary iterated derivative of $`t \mapsto f (z_0 + t \cdot d)`
+along a line contained in a uniquely {lean}`𝕜'`-differentiable set {lean}`s`. -/
 theorem ContDiffOn.iteratedDeriv_comp_add_smul {f : 𝕜' → E} {s : Set 𝕜'} {z₀ d : 𝕜'} {n : ℕ∞ω}
     (hf : ContDiffOn 𝕜' n f s) (hs : UniqueDiffOn 𝕜' s) (hmem : ∀ t : 𝕜, z₀ + t • d ∈ s)
     {k : ℕ} (hk : (k : ℕ∞ω) ≤ n) (x : 𝕜) :
@@ -190,10 +203,10 @@ theorem ContDiffOn.iteratedDeriv_comp_add_smul {f : 𝕜' → E} {s : Set 𝕜'}
   exact hf.iteratedDerivWithin_comp_add_smul hs uniqueDiffOn_univ (fun t _ => hmem t) hk
     (mem_univ x)
 
-/-- If a continuous `𝕜`-linear map `L : E →L[𝕜] F` vanishes on `f (z₀ + t • d)` for all `t ∈ I`,
-where `I` has unique `𝕜`-derivatives and maps into a uniquely `𝕜'`-differentiable set `s` on which
-`f` is `C^n`, then `L` vanishes on every `d ^ k • iteratedDerivWithin k f s (z₀ + x • d)` for
-`k ≤ n` and `x ∈ I`. -/
+/-- If a continuous {lean}`𝕜`-linear map {lean}`L : E →L[𝕜] F` vanishes on $`f (z_0 + t \cdot d)`
+for all $`t \in I`, where {lean}`I` has unique {lean}`𝕜`-derivatives and maps into a uniquely
+{lean}`𝕜'`-differentiable set {lean}`s` on which {lean}`f` is $`C^n`, then {lean}`L` vanishes on
+every {lean}`d ^ k • iteratedDerivWithin k f s (z₀ + x • d)` for $`k \le n` and $`x \in I`. -/
 theorem ContDiffOn.map_pow_smul_iteratedDerivWithin_eq_zero {f : 𝕜' → E} {s : Set 𝕜'} {I : Set 𝕜}
     {z₀ d : 𝕜'} {n : ℕ∞ω} (hf : ContDiffOn 𝕜' n f s) (hs : UniqueDiffOn 𝕜' s)
     (hI : UniqueDiffOn 𝕜 I) (hmaps : MapsTo (fun t : 𝕜 => z₀ + t • d) I s) (L : E →L[𝕜] F)
@@ -221,8 +234,8 @@ section EventuallyZero
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {g : 𝕜 → E} {x : 𝕜}
 
-/-- Every iterated derivative, within any set, of a function vanishing near `x` vanishes at
-`x`. -/
+/-- Every iterated derivative, within any set, of a function vanishing near {lean}`x` vanishes at
+{lean}`x`. -/
 theorem Filter.EventuallyEq.iteratedDerivWithin_eq_zero (h : g =ᶠ[𝓝 x] 0) (n : ℕ) (s : Set 𝕜) :
     iteratedDerivWithin n g s x = 0 := by
   rw [Filter.EventuallyEq.iteratedDerivWithin_eq (nhdsWithin_le_nhds h) h.self_of_nhds,
@@ -234,15 +247,15 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {g : ℝ → E} {M w : ℝ}
 
-/-- An iterated derivative within any set of a function vanishing to the right of `M` vanishes
-to the right of `M`. -/
+/-- An iterated derivative within any set of a function vanishing to the right of {lean}`M` vanishes
+to the right of {lean}`M`. -/
 theorem iteratedDerivWithin_eq_zero_of_lt (hgM : ∀ w, M < w → g w = 0) (n : ℕ) (s : Set ℝ)
     (hw : M < w) : iteratedDerivWithin n g s w = 0 :=
   Filter.EventuallyEq.iteratedDerivWithin_eq_zero
     ((eventually_gt_nhds hw).mono fun x hx ↦ hgM x hx) n s
 
-/-- The derivative within any set of a function vanishing to the right of `M` vanishes to the
-right of `M`. -/
+/-- The derivative within any set of a function vanishing to the right of {lean}`M` vanishes to the
+right of {lean}`M`. -/
 theorem derivWithin_eq_zero_of_lt (hgM : ∀ w, M < w → g w = 0) (s : Set ℝ) (hw : M < w) :
     derivWithin g s w = 0 := by
   simpa using iteratedDerivWithin_eq_zero_of_lt hgM 1 s hw
@@ -258,7 +271,7 @@ noncomputable section LinearFunctional
 variable (𝕜 : Type*) [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] (F : Type*) [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The functions `E → F` of class `C^n` on the set `s`, as a submodule. -/
+/-- The functions $`E \to F` of class $`C^n` on the set {lean}`s`, as a submodule. -/
 def contDiffOnSubmodule (n : WithTop ℕ∞) (s : Set E) : Submodule 𝕜 (E → F) where
   carrier := {f | ContDiffOn 𝕜 n f s}
   add_mem' h₁ h₂ := h₁.add h₂
@@ -267,14 +280,14 @@ def contDiffOnSubmodule (n : WithTop ℕ∞) (s : Set E) : Submodule 𝕜 (E →
 
 variable {𝕜 F}
 
-/-- Membership in `contDiffOnSubmodule` is smoothness on the set. -/
+/-- Membership in {name}`contDiffOnSubmodule` is smoothness on the set. -/
 @[simp]
 theorem mem_contDiffOnSubmodule {n : WithTop ℕ∞} {s : Set E} {f : E → F} :
     f ∈ contDiffOnSubmodule 𝕜 F n s ↔ ContDiffOn 𝕜 n f s :=
   (Iff.rfl)
 
-/-- The `k`-th derivative within `s` at `t ∈ s`, as a linear functional on the functions of class
-`C^n` on `s`, for `k ≤ n` and `s` with unique derivatives. -/
+/-- The {lean}`k`-th derivative within {lean}`s` at $`t \in s`, as a linear functional on the
+functions of class $`C^n` on {lean}`s`, for $`k \le n` and {lean}`s` with unique derivatives. -/
 def iteratedDerivWithinₗ {n : WithTop ℕ∞} {s : Set 𝕜} (hs : UniqueDiffOn 𝕜 s) {k : ℕ}
     (hk : k ≤ n) {t : 𝕜} (ht : t ∈ s) : contDiffOnSubmodule 𝕜 F n s →ₗ[𝕜] F where
   toFun f := iteratedDerivWithin k f s t
@@ -283,7 +296,8 @@ def iteratedDerivWithinₗ {n : WithTop ℕ∞} {s : Set 𝕜} (hs : UniqueDiffO
     ((mem_contDiffOnSubmodule.1 g.property t ht).of_le hk)
   map_smul' c _ := iteratedDerivWithin_const_smul_field c _
 
-/-- The value of `iteratedDerivWithinₗ` at `f` is `iteratedDerivWithin k f s t`. -/
+/-- The value of {name}`iteratedDerivWithinₗ` at {lean}`f` is
+$`\operatorname{iteratedDerivWithin}(k, f, s, t)`. -/
 @[simp]
 theorem iteratedDerivWithinₗ_apply {n : WithTop ℕ∞} {s : Set 𝕜} (hs : UniqueDiffOn 𝕜 s) {k : ℕ}
     (hk : k ≤ n) {t : 𝕜} (ht : t ∈ s) (f : contDiffOnSubmodule 𝕜 F n s) :

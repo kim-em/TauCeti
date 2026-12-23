@@ -19,77 +19,87 @@ import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Convex.Deriv
 import TauCeti.Analysis.Convex.Function.Basic
 import TauCeti.Analysis.Convex.StrictTangent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fold and pitchfork bifurcations of one-parameter families of real functions
 
-Let `F : ℝ × ℝ → ℝ` be a one-parameter family `x ↦ F (x, t)` of real functions with `F (0, 0) = 0`.
-This file describes, for all `t` near `0`, the zeros of `x ↦ F (x, t)` near `0` together with the
-signs of the derivative `∂ₓ F` at them, in the two ways in which such a zero degenerates in a
-generic one-parameter family: the fold, and, for a family that is odd in `x`, the pitchfork of its
-trivial zero.
+Let $`F : \mathbb{R} \times \mathbb{R} \to \mathbb{R}` be a one-parameter family
+$`x \mapsto F (x, t)` of real functions with $`F(0, 0) = 0`. This file describes, for all $`t` near
+$`0`, the zeros of $`x \mapsto F (x, t)` near $`0` together with the signs of the derivative
+$`\partial_x F` at them, in the two ways in which such a zero degenerates in a generic one-parameter
+family: the fold, and, for a family that is odd in $`x`, the pitchfork of its trivial zero.
 
-**The fold.** Suppose `∂ₓ F (0, 0) = 0`, `∂ₓ² F (0, 0) > 0` and `b = ∂ₜ F (0, 0) ≠ 0`. Then for
-every small `δ > 0` and every `t` near `0` (`TauCeti.eventually_fold`):
+*The fold.* Suppose $`\partial_x F(0, 0) = 0`, $`\partial_x^2 F(0, 0) > 0` and
+$`b = \partial_t F(0, 0) \ne 0`. Then for every small $`\delta > 0` and every $`t` near $`0`
+({forward}`TauCeti.eventually_fold`):
 
-* if `b t > 0`, then `F (x, t) > 0` on `(-δ, δ)`: there is no zero;
-* if `t = 0`, the only zero in `(-δ, δ)` is `0`;
-* if `b t < 0`, there are exactly two zeros `x₁ ∈ (-δ, 0)` and `x₂ ∈ (0, δ)`, and
-  `∂ₓ F (x₁, t) < 0 < ∂ₓ F (x₂, t)`.
+* if $`b t > 0`, then $`F(x, t) > 0` on $`(-\delta, \delta)`: there is no zero;
+* if $`t = 0`, the only zero in $`(-\delta, \delta)` is $`0`;
+* if $`b t < 0`, there are exactly two zeros $`x_1 \in (-\delta, 0)` and $`x_2 \in (0, \delta)`, and
+  $`\partial_x F(x_1, t) < 0 < \partial_x F(x_2, t)`.
 
 So two nondegenerate zeros of opposite signs are born or die together, and the signed count
-`∑ sign ∂ₓ F` of the zeros near `0` vanishes on both sides of `t = 0`.
+$`\sum \operatorname{sign} \partial_x F` of the zeros near $`0` vanishes on both sides of $`t = 0`.
 
-**The equivariant pitchfork.** Suppose instead that `F` is odd in `x` near `(0, 0)`,
-`F (-x, t) = -F (x, t)`, so that `x = 0` is a zero for every `t`, and that `∂ₓ F (0, 0) = 0`,
-`∂ₓ³ F (0, 0) > 0` and `b = ∂ₜ ∂ₓ F (0, 0) ≠ 0`. Then for every small `δ > 0` and every `t` near
-`0` (`TauCeti.eventually_pitchfork`):
+*The equivariant pitchfork.* Suppose instead that $`F` is odd in $`x` near $`(0, 0)`,
+$`F(-x, t) = -F(x, t)`, so that $`x = 0` is a zero for every $`t`, and that
+$`\partial_x F(0, 0) = 0`, $`\partial_x^3 F(0, 0) > 0` and
+$`b = \partial_t \partial_x F(0, 0) \ne 0`. Then for every small $`\delta > 0` and every $`t` near
+$`0` ({forward}`TauCeti.eventually_pitchfork`):
 
-* if `b t ≥ 0`, the only zero in `(-δ, δ)` is `0`, and `∂ₓ F (0, t) > 0` when `b t > 0`;
-* if `b t < 0`, then `∂ₓ F (0, t) < 0`, and the zeros in `(-δ, δ)` are exactly `-x₀, 0, x₀` for
-  some `x₀ ∈ (0, δ)`, with `∂ₓ F (-x₀, t) = ∂ₓ F (x₀, t) > 0`.
+* if $`b t \ge 0`, the only zero in $`(-\delta, \delta)` is $`0`, and $`\partial_x F(0, t) > 0` when
+  $`b t > 0`;
+* if $`b t < 0`, then $`\partial_x F(0, t) < 0`, and the zeros in $`(-\delta, \delta)` are exactly
+  $`-x_0, 0, x_0` for some $`x_0 \in (0, \delta)`, with
+  $`\partial_x F(-x_0, t) = \partial_x F(x_0, t) > 0`.
 
-The sign of `∂ₓ F` at the trivial zero `0` changes as `t` crosses `0`, and on the side where it is
-negative a single orbit `{-x₀, x₀}` of the symmetry `x ↦ -x` appears, whose two points carry the
-sign of `∂ₓ³ F (0, 0)`. The signed count of all zeros near `0` is `1` on both sides, but the signed
-count of the orbits, in which `{-x₀, x₀}` counts once, changes from `1` to `0`.
+The sign of $`\partial_x F` at the trivial zero $`0` changes as $`t` crosses $`0`, and on the side
+where it is negative a single orbit $`\{-x_0, x_0\}` of the symmetry $`x \mapsto -x` appears, whose
+two points carry the sign of $`\partial_x^3 F(0, 0)`. The signed count of all zeros near $`0` is
+$`1` on both sides, but the signed count of the orbits, in which $`\{-x_0, x_0\}` counts once,
+changes from $`1` to $`0`.
 
-For `∂ₓ² F (0, 0) < 0`, respectively `∂ₓ³ F (0, 0) < 0`, the statements apply to `-F`, which has
-the same zeros and the opposite derivatives.
+For $`\partial_x^2 F(0, 0) < 0`, respectively $`\partial_x^3 F(0, 0) < 0`, the statements apply to
+$`-F`, which has the same zeros and the opposite derivatives.
 
-These models motivate the file. In Taubes's analysis of a generic path of almost complex
-structures, a one-dimensional Lyapunov–Schmidt reduction of the normal deformation problem of a
+These models motivate the file. In Taubes's analysis of a generic path of almost complex structures,
+a one-dimensional Lyapunov–Schmidt reduction of the normal deformation problem of a
 pseudoholomorphic curve, to a kernel and cokernel of dimension one
-(`ContinuousLinearMap.FredholmPackage.obstructionMap`), is expected to produce a fold at a birth or
-death of a pair of curves of opposite determinant signs, and an odd family, odd under the deck
-transformation of a double cover, at the period doubling of a torus. In the latter case the
-trivial zero corresponds to the double cover of the torus and the orbit `{-x₀, x₀}` to a single
-embedded torus in twice its class; the resulting change in the signed count of orbits is why
-Taubes weights multiply covered tori by a series rather than by their determinant signs alone.
-Nothing in this file proves these reductions.
+({name (scope := "TauCeti.Analysis.Fredholm.NormalForm.Basic")}`ContinuousLinearMap.FredholmPackage.obstructionMap`),
+is expected to produce a fold at a birth or death of a pair of curves of opposite determinant signs,
+and an odd family, odd under the deck transformation of a double cover, at the period doubling of a
+torus. In the latter case the trivial zero corresponds to the double cover of the torus and the
+orbit $`\{-x_0, x_0\}` to a single embedded torus in twice its class; the resulting change in the
+signed count of orbits is why Taubes weights multiply covered tori by a series rather than by their
+determinant signs alone. Nothing in this file proves these reductions.
 
-The proofs are elementary. Near `(0, 0)` the relevant derivative `∂ₓ² F` (for the fold) or
-`∂ₓ³ F` (for the pitchfork) is positive, so each slice `x ↦ F (x, t)` is strictly convex on
-`[-δ, δ]` (respectively on `[0, δ]`, using `∂ₓ² F (0, t) = 0` for an odd slice). A strictly convex
-function has at most two zeros on an interval (`StrictConvexOn.eq_or_eq_of_apply_eq`), and its
-derivative is negative at the first and positive at the second. The zeros are produced by the
-intermediate value theorem, and the dependence on `t` enters only through the sign of `F (0, t)`
-(respectively `∂ₓ F (0, t)`), which is that of `b t`.
+The proofs are elementary. Near $`(0, 0)` the relevant derivative $`\partial_x^2 F` (for the fold)
+or $`\partial_x^3 F` (for the pitchfork) is positive, so each slice $`x \mapsto F (x, t)` is
+strictly convex on $`[-\delta, \delta]` (respectively on $`[0, \delta]`, using
+$`\partial_x^2 F(0, t) = 0` for an odd slice). A strictly convex function has at most two zeros on
+an interval ({name}`StrictConvexOn.eq_or_eq_of_apply_eq`), and its derivative is negative at the
+first and positive at the second. The zeros are produced by the intermediate value theorem, and the
+dependence on $`t` enters only through the sign of $`F(0, t)` (respectively $`\partial_x F(0, t)`),
+which is that of $`b t`.
 
 ## Main results
 
-* `TauCeti.eventually_fold`: the zeros near a fold point and their signs.
-* `TauCeti.eventually_setOf_eq_of_deriv_eq_zero`: the solutions of `g σ = s` near a nondegenerate
-  critical point of `g`, and the signs of `g'` at them; `TauCeti.eq_and_eq_of_setOf_eq_pair`
-  identifies the two solutions found on nested intervals.
-* `TauCeti.eventually_pitchfork`: the zeros near a pitchfork point of an odd family and their
-  signs.
+* {forward}`TauCeti.eventually_fold`: the zeros near a fold point and their signs.
+* {forward}`TauCeti.eventually_setOf_eq_of_deriv_eq_zero`: the solutions of $`g \sigma = s` near a
+  nondegenerate critical point of $`g`, and the signs of $`g'` at them;
+  {forward}`TauCeti.eq_and_eq_of_setOf_eq_pair` identifies the two solutions found on nested
+  intervals.
+* {forward}`TauCeti.eventually_pitchfork`: the zeros near a pitchfork point of an odd family and
+  their signs.
 
 ## References
 
-* M. Golubitsky and D. G. Schaeffer, *Singularities and Groups in Bifurcation Theory, Vol. I*,
+* M. Golubitsky and D. G. Schaeffer, _Singularities and Groups in Bifurcation Theory, Vol. I_,
   Applied Mathematical Sciences 51, Springer, 1985, Chapters II–III and VI.
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893.
 -/
 
@@ -104,13 +114,13 @@ namespace TauCeti
 
 variable {F : ℝ × ℝ → ℝ}
 
-/-- The `k`-th partial derivative of `F` in its first variable, as a function of the point. The
-proofs below use that `partialFst F k (x, t)` is definitionally `deriv^[k] (fun y => F (y, t)) x`
-to pass between the two forms. -/
+/-- The {lean}`k`-th partial derivative of {lean}`F` in its first variable, as a function of the
+point. The proofs below use that $`\operatorname{partialFst}(F, k, (x, t))` is definitionally
+$`\operatorname{deriv}^{[k]}(y \mapsto F(y, t))(x)` to pass between the two forms. -/
 private noncomputable def partialFst (F : ℝ × ℝ → ℝ) (k : ℕ) (p : ℝ × ℝ) : ℝ :=
   deriv^[k] (fun y => F (y, p.2)) p.1
 
-/-- Near a point where `F` is `Cⁿ`, the function `partialFst F k` is `C^(n-k)`. -/
+/-- Near a point where {lean}`F` is $`C^n`, the function {lean}`partialFst F k` is $`C^{n-k}`. -/
 private theorem eventually_contDiffAt_partialFst {n : ℕ} {p₀ : ℝ × ℝ} (hF : ContDiffAt ℝ n F p₀)
     (k : ℕ) (hk : k ≤ n) : ∀ᶠ p in 𝓝 p₀, ContDiffAt ℝ (n - k : ℕ) (partialFst F k) p :=
   (hF.eventually (by simp)).mono fun _ hp =>
@@ -118,8 +128,8 @@ private theorem eventually_contDiffAt_partialFst {n : ℕ} {p₀ : ℝ × ℝ} (
 
 /-! ### Zeros of the slices -/
 
-/-- A strictly convex function on `[0, δ]` that is odd on `(-δ, δ)`, with nonnegative derivative at
-`0`, has no zero in `(-δ, δ)` other than `0`. -/
+/-- A strictly convex function on $`[0, \delta]` that is odd on $`(-\delta, \delta)`, with
+nonnegative derivative at $`0`, has no zero in $`(-\delta, \delta)` other than $`0`. -/
 private theorem pitchfork_slice_of_nonneg {g : ℝ → ℝ} {d δ : ℝ} (hδ : 0 < δ)
     (hconv : StrictConvexOn ℝ (Icc 0 δ) g) (hodd : ∀ x ∈ Ioo (-δ) δ, g (-x) = -g x)
     (hd : HasDerivAt g d 0) (hd0 : 0 ≤ d) : {x ∈ Ioo (-δ) δ | g x = 0} = {0} := by
@@ -145,9 +155,10 @@ private theorem pitchfork_slice_of_nonneg {g : ℝ → ℝ} {d δ : ℝ} (hδ : 
   · rintro rfl
     exact ⟨h0, hg0⟩
 
-/-- A strictly convex function on `[0, δ]` that is odd on `(-δ, δ)`, with negative derivative at
-`0` and positive at `δ`, has exactly the zeros `-x₀, 0, x₀` in `(-δ, δ)`, for some `x₀ ∈ (0, δ)`,
-and its derivative at `±x₀` is positive. -/
+/-- A strictly convex function on $`[0, \delta]` that is odd on $`(-\delta, \delta)`, with negative
+derivative at $`0` and positive at {lean}`δ`, has exactly the zeros $`-x_0, 0, x_0` in
+$`(-\delta, \delta)`, for some $`x_0 \in (0, \delta)`, and its derivative at $`\pm x_0` is positive.
+-/
 private theorem pitchfork_slice_of_neg {g : ℝ → ℝ} {δ : ℝ} (hδ : 0 < δ)
     (hconv : StrictConvexOn ℝ (Icc 0 δ) g) (hodd : ∀ x ∈ Ioo (-δ) δ, ∀ᶠ y in 𝓝 x, g (-y) = -g y)
     (hd : ∀ x ∈ Icc 0 δ, DifferentiableAt ℝ g x) (hneg : deriv g 0 < 0) (hgδ : 0 < g δ) :
@@ -194,7 +205,8 @@ private theorem pitchfork_slice_of_neg {g : ℝ → ℝ} {δ : ℝ} (hδ : 0 < �
   · have h := hconv.slope_lt_of_hasDerivAt hm₀ hmx₀ hx₀pos (hd x₀ hmx₀).hasDerivAt
     rwa [slope_def_field, hg0, hgx₀, sub_self, zero_div] at h
 
-/-- The point `(x, t)` lies in the ball of radius `δ₀` about the origin when `|x|, |t| < δ₀`. -/
+/-- The point $`(x, t)` lies in the ball of radius {lean}`δ₀` about the origin when
+$`|x|, |t| < \delta_0`. -/
 private theorem mem_ball_of_abs_lt {δ₀ x t : ℝ} (hx : |x| < δ₀) (ht : |t| < δ₀) :
     ((x, t) : ℝ × ℝ) ∈ Metric.ball ((0 : ℝ), (0 : ℝ)) δ₀ := by
   rw [Metric.mem_ball, Prod.dist_eq]
@@ -202,15 +214,15 @@ private theorem mem_ball_of_abs_lt {δ₀ x t : ℝ} (hx : |x| < δ₀) (ht : |t
 
 /-! ### The fold -/
 
-/-- The facts about `F` at a point `(x, t)` of the box around a fold point. -/
+/-- The facts about {lean}`F` at a point $`(x, t)` of the box around a fold point. -/
 private structure FoldBox (F : ℝ × ℝ → ℝ) (x t : ℝ) : Prop where
   hasDerivAt_fst : HasDerivAt (fun y => F (y, t)) (fderiv ℝ F (x, t) (1, 0)) x
   hasDerivAt_snd : HasDerivAt (fun s => F (x, s)) (fderiv ℝ F (x, t) (0, 1)) t
   deriv2_pos : 0 < deriv^[2] (fun y => F (y, t)) x
   mul_deriv_snd_pos : 0 < deriv (fun s => F (0, s)) 0 * fderiv ℝ F (x, t) (0, 1)
 
-/-- Near a fold point there is a box `|x|, |t| < δ₀` on which `F` is differentiable,
-`∂ₓ² F > 0` and `b ∂ₜ F > 0`, where `b = ∂ₜ F (0, 0)`. -/
+/-- Near a fold point there is a box $`|x|, |t| < \delta_0` on which {lean}`F` is differentiable,
+$`\partial_x^2 F > 0` and $`b \, \partial_t F > 0`, where $`b = \partial_t F(0, 0)`. -/
 private theorem exists_fold_box (hF : ContDiffAt ℝ 2 F 0)
     (h₂ : 0 < iteratedDeriv 2 (fun x => F (x, 0)) 0) (hb : deriv (fun s => F (0, s)) 0 ≠ 0) :
     ∃ δ₀ > 0, ∀ {x t : ℝ}, |x| < δ₀ → |t| < δ₀ → FoldBox F x t := by
@@ -239,7 +251,7 @@ private theorem exists_fold_box (hF : ContDiffAt ℝ 2 F 0)
   have hdF := hcd.differentiableAt two_ne_zero
   exact ⟨hasDerivAt_slice_left hdF, hasDerivAt_slice_right hdF, h2pos, hbpos⟩
 
-/-- On the box around a fold point, the slices are strictly convex on `[-δ, δ]`. -/
+/-- On the box around a fold point, the slices are strictly convex on $`[-\delta, \delta]`. -/
 private theorem strictConvexOn_of_foldBox {δ₀ δ t : ℝ}
     (hbox : ∀ {x t : ℝ}, |x| < δ₀ → |t| < δ₀ → FoldBox F x t) (hδ : δ < δ₀) (ht : |t| < δ₀) :
     StrictConvexOn ℝ (Icc (-δ) δ) (fun x => F (x, t)) :=
@@ -248,11 +260,12 @@ private theorem strictConvexOn_of_foldBox {δ₀ δ t : ℝ}
     fun x hx => (hbox ((abs_le.2 (Ioo_subset_Icc_self (by rwa [interior_Icc] at hx))).trans_lt
       hδ) ht).deriv2_pos
 
-/-- **The fold.** Let `F : ℝ × ℝ → ℝ` be `C²` near the origin, with `F (0, 0) = 0`,
-`∂ₓ F (0, 0) = 0`, `∂ₓ² F (0, 0) > 0` and `b = ∂ₜ F (0, 0) ≠ 0`. Then for all small `δ > 0` and all
-`t` near `0`, the zeros of `x ↦ F (x, t)` in `(-δ, δ)` are: none if `b t > 0`; only `0` if `t = 0`;
-and exactly two, `x₁ ∈ (-δ, 0)` and `x₂ ∈ (0, δ)`, with `∂ₓ F (x₁, t) < 0 < ∂ₓ F (x₂, t)`, if
-`b t < 0`. -/
+/-- *The fold.* Let $`F : \mathbb{R} \times \mathbb{R} \to \mathbb{R}` be $`C^2` near the origin,
+with {lean}`F (0, 0) = 0`, $`\partial_x F(0, 0) = 0`, $`\partial_x^2 F(0, 0) > 0` and
+$`b = \partial_t F(0, 0) \ne 0`. Then for all small $`\delta > 0` and all $`t` near $`0`, the zeros
+of $`x \mapsto F (x, t)` in $`(-\delta, \delta)` are: none if $`b t > 0`; only $`0` if $`t = 0`; and
+exactly two, $`x_1 \in (-\delta, 0)` and $`x_2 \in (0, \delta)`, with
+$`\partial_x F(x_1, t) < 0 < \partial_x F(x_2, t)`, if $`b t < 0`. -/
 theorem eventually_fold (hF : ContDiffAt ℝ 2 F 0) (h₀ : F 0 = 0)
     (h₁ : deriv (fun x => F (x, 0)) 0 = 0) (h₂ : 0 < iteratedDeriv 2 (fun x => F (x, 0)) 0)
     (hb : deriv (fun s => F (0, s)) 0 ≠ 0) :
@@ -315,11 +328,12 @@ theorem eventually_fold (hF : ContDiffAt ℝ 2 F 0) (h₀ : F 0 = 0)
         ⟨neg_lt_zero.2 hδpos, hδpos⟩ hF0t
     exact ⟨x₁, hx₁, x₂, hx₂, hset, hd₁, hd₂⟩
 
-/-- **A nondegenerate critical point folds the nearby values.** Let `g : ℝ → ℝ` be `C²` near `0`,
-with `g' (0) = 0` and `g'' (0) ≠ 0`. Then for all small `δ > 0` and all `s` near `g 0`, the
-solutions of `g σ = s` in `(-δ, δ)` are: none if `g'' (0) (s - g 0) < 0`; only `0` if `s = g 0`;
-and exactly two, `σ₁ ∈ (-δ, 0)` and `σ₂ ∈ (0, δ)`, at which `g'` has opposite signs, if
-`0 < g'' (0) (s - g 0)`. This is `eventually_fold` for `F (σ, u) = g'' (0) (g σ - g 0 - u)`. -/
+/-- *A nondegenerate critical point folds the nearby values.* Let $`g : \mathbb{R} \to \mathbb{R}`
+be $`C^2` near $`0`, with $`g'(0) = 0` and $`g'' (0) \ne 0`. Then for all small $`\delta > 0` and
+all $`s` near {lean}`g 0`, the solutions of $`g \sigma = s` in $`(-\delta, \delta)` are: none if
+$`g''(0) (s - g(0)) < 0`; only $`0` if $`s = g(0)`; and exactly two, $`\sigma_1 \in (-\delta, 0)`
+and $`\sigma_2 \in (0, \delta)`, at which $`g'` has opposite signs, if $`0 < g''(0) (s - g(0))`.
+This is {name}`eventually_fold` for $`F (\sigma, u) = g'' (0) (g \sigma - g 0 - u)`. -/
 theorem eventually_setOf_eq_of_deriv_eq_zero {g : ℝ → ℝ} (hg : ContDiffAt ℝ 2 g 0)
     (h₁ : deriv g 0 = 0) (h₂ : iteratedDeriv 2 g 0 ≠ 0) :
     ∀ᶠ δ in 𝓝[>] 0, ∀ᶠ s in 𝓝 (g 0),
@@ -362,9 +376,10 @@ theorem eventually_setOf_eq_of_deriv_eq_zero {g : ℝ → ℝ} (hg : ContDiffAt 
     rw [hdF] at h₁ h₂'
     nlinarith [mul_neg_of_neg_of_pos h₁ h₂']
 
-/-- **The two solutions on nested intervals agree.** If `g` takes the value `s` on `(-δ₀, δ₀)`
-exactly at `x₁ < 0 < x₂`, and on the smaller interval `(-δ₁, δ₁)` exactly at `σ₁ < 0 < σ₂`, then
-`σ₁ = x₁` and `σ₂ = x₂`. -/
+/-- *The two solutions on nested intervals agree.* If {lean}`g` takes the value {lean}`s` on
+$`(-\delta_0, \delta_0)` exactly at $`x_1 < 0 < x_2`, and on the smaller interval
+$`(-\delta_1, \delta_1)` exactly at $`\sigma_1 < 0 < \sigma_2`, then $`\sigma_1 = x_1` and
+$`\sigma_2 = x_2`. -/
 theorem eq_and_eq_of_setOf_eq_pair {g : ℝ → ℝ} {s δ₀ δ₁ x₁ x₂ σ₁ σ₂ : ℝ} (hδ : δ₁ ≤ δ₀)
     (hx₁ : x₁ < 0) (hx₂ : 0 < x₂) (h₀ : {σ ∈ Ioo (-δ₀) δ₀ | g σ = s} = {x₁, x₂})
     (hσ₁ : σ₁ < 0) (hσ₂ : 0 < σ₂) (h₁ : {σ ∈ Ioo (-δ₁) δ₁ | g σ = s} = {σ₁, σ₂}) :
@@ -380,7 +395,7 @@ theorem eq_and_eq_of_setOf_eq_pair {g : ℝ → ℝ} {s δ₀ δ₁ x₁ x₂ σ
 
 /-! ### The equivariant pitchfork -/
 
-/-- The facts about `F` at a point `(x, t)` of the box around a pitchfork point. -/
+/-- The facts about {lean}`F` at a point $`(x, t)` of the box around a pitchfork point. -/
 private structure PitchforkBox (F : ℝ × ℝ → ℝ) (x t : ℝ) : Prop where
   hasDerivAt_fst : HasDerivAt (fun y => F (y, t)) (partialFst F 1 (x, t)) x
   continuousAt_snd : ContinuousAt (fun s => F (x, s)) t
@@ -392,8 +407,9 @@ private structure PitchforkBox (F : ℝ × ℝ → ℝ) (x t : ℝ) : Prop where
     0 < deriv (fun s => deriv (fun y => F (y, s)) 0) 0 * fderiv ℝ (partialFst F 1) (x, t) (0, 1)
   odd : F (-x, t) = -F (x, t)
 
-/-- Near a pitchfork point there is a box `|x|, |t| < δ₀` on which `F` is odd, its first three
-`x`-derivatives behave well, `∂ₓ³ F > 0` and `b ∂ₜ ∂ₓ F > 0`, where `b = ∂ₜ ∂ₓ F (0, 0)`. -/
+/-- Near a pitchfork point there is a box $`|x|, |t| < \delta_0` on which {lean}`F` is odd, its
+first three $`x`-derivatives behave well, $`\partial_x^3 F > 0` and
+$`b \, \partial_t \partial_x F > 0`, where $`b = \partial_t \partial_x F(0, 0)`. -/
 private theorem exists_pitchfork_box (hF : ContDiffAt ℝ 3 F 0)
     (hodd : ∀ᶠ p in 𝓝 (0 : ℝ × ℝ), F (-p.1, p.2) = -F p)
     (h₃ : 0 < iteratedDeriv 3 (fun x => F (x, 0)) 0)
@@ -435,7 +451,7 @@ private theorem exists_pitchfork_box (hF : ContDiffAt ℝ 3 F 0)
     (hasDerivAt_slice_left (hcd₂.differentiableAt one_ne_zero)).continuousAt, h3pos, hbpos,
     hoddp⟩
 
-/-- On the box around a pitchfork point, the slices are strictly convex on `[0, δ]`. -/
+/-- On the box around a pitchfork point, the slices are strictly convex on $`[0, \delta]`. -/
 private theorem strictConvexOn_of_pitchforkBox {δ₀ δ t : ℝ}
     (hbox : ∀ {x t : ℝ}, |x| < δ₀ → |t| < δ₀ → PitchforkBox F x t) (hδ : 0 < δ) (hδδ₀ : δ < δ₀)
     (ht : |t| < δ₀) : StrictConvexOn ℝ (Icc 0 δ) (fun x => F (x, t)) := by
@@ -451,12 +467,14 @@ private theorem strictConvexOn_of_pitchforkBox {δ₀ δ t : ℝ}
   filter_upwards [Ioo_mem_nhds (neg_neg_of_pos (hδ.trans hδδ₀)) (hδ.trans hδδ₀)] with y hy
   exact (hbox (abs_lt.2 hy) ht).odd
 
-/-- **The equivariant pitchfork.** Let `F : ℝ × ℝ → ℝ` be `C³` near the origin and odd in its
-first variable, `F (-x, t) = -F (x, t)`, with `∂ₓ F (0, 0) = 0`, `∂ₓ³ F (0, 0) > 0` and
-`b = ∂ₜ ∂ₓ F (0, 0) ≠ 0`. Then for all small `δ > 0` and all `t` near `0`: if `b t ≥ 0`, the only
-zero of `x ↦ F (x, t)` in `(-δ, δ)` is `0`, and `∂ₓ F (0, t) > 0` when `b t > 0`; if `b t < 0`,
-then `∂ₓ F (0, t) < 0` and the zeros in `(-δ, δ)` are exactly `-x₀, 0, x₀` for some
-`x₀ ∈ (0, δ)`, with `∂ₓ F (-x₀, t) = ∂ₓ F (x₀, t) > 0`. -/
+/-- *The equivariant pitchfork.* Let $`F : \mathbb{R} \times \mathbb{R} \to \mathbb{R}` be $`C^3`
+near the origin and odd in its first variable, $`F(-x, t) = -F(x, t)`, with
+$`\partial_x F(0, 0) = 0`, $`\partial_x^3 F(0, 0) > 0` and
+$`b = \partial_t \partial_x F(0, 0) \ne 0`. Then for all small $`\delta > 0` and all $`t` near $`0`:
+if $`b t \ge 0`, the only zero of $`x \mapsto F (x, t)` in $`(-\delta, \delta)` is $`0`, and
+$`\partial_x F(0, t) > 0` when $`b t > 0`; if $`b t < 0`, then $`\partial_x F(0, t) < 0` and the
+zeros in $`(-\delta, \delta)` are exactly $`-x_0, 0, x_0` for some $`x_0 \in (0, \delta)`, with
+$`\partial_x F(-x_0, t) = \partial_x F(x_0, t) > 0`. -/
 theorem eventually_pitchfork (hF : ContDiffAt ℝ 3 F 0)
     (hodd : ∀ᶠ p in 𝓝 (0 : ℝ × ℝ), F (-p.1, p.2) = -F p)
     (h₁ : deriv (fun x => F (x, 0)) 0 = 0) (h₃ : 0 < iteratedDeriv 3 (fun x => F (x, 0)) 0)

@@ -18,47 +18,53 @@ import Mathlib.Analysis.SpecialFunctions.NonIntegrable
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import TauCeti.Analysis.Complex.EquivRealProd
 import TauCeti.Analysis.SpecialFunctions.Complex.CircleMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Images of circles under differentiable maps
 
-The loop `θ ↦ u(z₀ + ρ e^{iθ})` traced by a map `u : ℂ → E` along the circle of radius `ρ` about
-`z₀` has speed at most `ρ ‖du‖`. Since any two points of the circle are joined by an arc of
-angle at most `π`, the image of the circle has diameter at most `π ρ` times a bound on `‖du‖`
-along it. Consequently, if `|z - z₀| ‖du(z)‖ → 0` as `z → z₀`, the images of the
-circles about `z₀` shrink to points as their radius tends to `0`.
+The loop $`\theta \mapsto u(z_0 + \rho e^{i\theta})` traced by a map $`u : \mathbb{C} \to E` along
+the circle of radius $`\rho` about $`z_0` has speed at most $`\rho \|du\|`. Since any two points of
+the circle are joined by an arc of angle at most $`\pi`, the image of the circle has diameter at
+most $`\pi \rho` times a bound on $`\|du\|` along it. Consequently, if $`|z - z_0| \|du(z)\| \to 0`
+as $`z \to z_0`, the images of the circles about $`z_0` shrink to points as their radius tends to
+$`0`.
 
-The same holds for the upper half of a circle about a point `z₀` of the real axis: its points
-are joined by arcs of angle at most `π` inside the half-circle, along which only derivatives
+The same holds for the upper half of a circle about a point $`z_0` of the real axis: its points
+are joined by arcs of angle at most $`\pi` inside the half-circle, along which only derivatives
 within the closed upper half-plane are needed.
 
-If `u` is only differentiable within a set containing the circle near a given angle, for instance
+If $`u` is only differentiable within a set containing the circle near a given angle, for instance
 a closed disc whose boundary is the circle, the velocity of the loop at that angle is still given
-by the derivative of `u` within that set.
+by the derivative of $`u` within that set.
 
 ## Main results
 
-* `TauCeti.deriv_comp_circleMap_eq_fderivWithin`: the velocity of the loop
-  `θ ↦ u(z₀ + ρ e^{iθ})` is the derivative of `u` within any set containing the nearby arc of the
-  circle, applied to the tangent vector `i ρ e^{iθ}`.
-* `TauCeti.continuous_deriv_comp_circleMap`: for `u` of class `C¹` on an open set containing the
-  circle, the velocity of the loop `θ ↦ u(z₀ + ρ e^{iθ})` is continuous.
-* `TauCeti.norm_sub_le_of_norm_fderiv_le_circle`: if `‖du‖ ≤ L` along the arc of the circle of
-  radius `ρ` about `z₀` between the angles `θ₁` and `θ₂`, then the images of its endpoints are at
-  distance at most `L ρ |θ₂ - θ₁|`.
-* `TauCeti.diam_image_sphere_le_of_norm_fderiv_le`: if `‖du‖ ≤ M` on the circle of radius `ρ`
-  about `z₀`, then the image of that circle has diameter at most `π ρ M`.
-* `TauCeti.tendsto_diam_image_sphere_nhdsGT_zero_of_tendsto`: if `u` is differentiable near
-  `z₀` (except possibly at `z₀`) and `|z - z₀| ‖du(z)‖ → 0` as `z → z₀`, then the diameter of
-  the image of the circle of radius `ρ` about `z₀` tends to `0` as `ρ → 0`.
-* `TauCeti.tendsto_diam_image_sphere_comp_equivRealProdCLM_nhdsGT_zero`: the same for a map on
-  `ℝ × ℝ`, read in the complex coordinate `Complex.equivRealProdCLM`.
-* `TauCeti.norm_sub_le_of_norm_fderiv_le_annulus`: if `‖du‖ ≤ L` on the closed annulus
-  `r₁ ≤ |z - z₀| ≤ r₂`, then any two of its points have images at distance at most
-  `L (π r₂ + (r₂ - r₁))`, joining them by an arc of a circle and a segment of a ray.
-* `TauCeti.diam_image_inter_sphere_le_of_norm_fderivWithin_le` and
-  `TauCeti.tendsto_diam_image_inter_sphere_nhdsGT_zero_of_tendsto`: the same for the upper half
-  of the circle about a point `z₀` of the real axis, for maps differentiable only within the
+* {forward}`TauCeti.deriv_comp_circleMap_eq_fderivWithin`: the velocity of the loop
+  $`\theta \mapsto u(z_0 + \rho e^{i\theta})` is the derivative of $`u` within any set containing
+  the nearby arc of the circle, applied to the tangent vector $`i \rho e^{i\theta}`.
+* {forward}`TauCeti.continuous_deriv_comp_circleMap`: for $`u` of class $`C^1` on an open set
+  containing the circle, the velocity of the loop $`\theta \mapsto u(z_0 + \rho e^{i\theta})` is
+  continuous.
+* {forward}`TauCeti.norm_sub_le_of_norm_fderiv_le_circle`: if $`\|du\| \le L` along the arc of the
+  circle of radius $`\rho` about $`z_0` between the angles $`\theta_1` and $`\theta_2`, then the
+  images of its endpoints are at distance at most $`L \rho |\theta_2 - \theta_1|`.
+* {forward}`TauCeti.diam_image_sphere_le_of_norm_fderiv_le`: if $`\|du\| \le M` on the circle of
+  radius $`\rho` about $`z_0`, then the image of that circle has diameter at most $`\pi \rho M`.
+* {forward}`TauCeti.tendsto_diam_image_sphere_nhdsGT_zero_of_tendsto`: if $`u` is differentiable
+  near $`z_0` (except possibly at $`z_0`) and $`|z - z_0| \|du(z)\| \to 0` as $`z \to z_0`, then the
+  diameter of the image of the circle of radius $`\rho` about $`z_0` tends to $`0` as $`\rho \to 0`.
+* {forward}`TauCeti.tendsto_diam_image_sphere_comp_equivRealProdCLM_nhdsGT_zero`: the same for a map
+  on $`\mathbb{R} \times \mathbb{R}`, read in the complex coordinate
+  {name}`Complex.equivRealProdCLM`.
+* {forward}`TauCeti.norm_sub_le_of_norm_fderiv_le_annulus`: if $`\|du\| \le L` on the closed annulus
+  $`r_1 \le |z - z_0| \le r_2`, then any two of its points have images at distance at most
+  $`L (\pi r_2 + (r_2 - r_1))`, joining them by an arc of a circle and a segment of a ray.
+* {forward}`TauCeti.diam_image_inter_sphere_le_of_norm_fderivWithin_le` and
+  {forward}`TauCeti.tendsto_diam_image_inter_sphere_nhdsGT_zero_of_tendsto`: the same for the upper
+  half of the circle about a point $`z_0` of the real axis, for maps differentiable only within the
   closed upper half-plane. These are the half-circles about a boundary puncture of a half-disc.
 -/
 
@@ -71,9 +77,10 @@ open scoped Real
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {u : ℂ → E} {z₀ : ℂ}
 
-/-- If `u : ℂ → E` is differentiable within a set `s` containing the arc of the circle of radius `ρ`
-about `z₀` near the angle `θ`, then the velocity at `θ` of the loop `θ ↦ u(z₀ + ρ e^{iθ})` is the
-derivative of `u` within `s` applied to the tangent vector `i ρ e^{iθ}` of the circle. -/
+/-- If $`u : \mathbb{C} \to E` is differentiable within a set {lean}`s` containing the arc of the
+circle of radius {lean}`ρ` about {lean}`z₀` near the angle {lean}`θ`, then the velocity at {lean}`θ`
+of the loop $`\theta \mapsto u(z_0 + \rho e^{i\theta})` is the derivative of {lean}`u` within
+{lean}`s` applied to the tangent vector $`i \rho e^{i\theta}` of the circle. -/
 theorem deriv_comp_circleMap_eq_fderivWithin {s : Set ℂ} {ρ θ : ℝ}
     (hs : ∀ᶠ t in 𝓝 θ, circleMap z₀ ρ t ∈ s)
     (hu : DifferentiableWithinAt ℝ u s (circleMap z₀ ρ θ)) :
@@ -81,8 +88,9 @@ theorem deriv_comp_circleMap_eq_fderivWithin {s : Set ℂ} {ρ θ : ℝ}
       fderivWithin ℝ u s (circleMap z₀ ρ θ) (circleMap 0 ρ θ * I) :=
   (hu.hasFDerivWithinAt.comp_hasDerivAt θ (hasDerivAt_circleMap z₀ ρ θ) hs).deriv
 
-/-- If `u : ℂ → E` is of class `C¹` on an open set `s` containing the circle of radius `|ρ|` about
-`z₀`, then the velocity `θ ↦ (u ∘ circleMap z₀ ρ)'(θ)` of the loop traced by `u` is continuous. -/
+/-- If $`u : \mathbb{C} \to E` is of class $`C^1` on an open set {lean}`s` containing the circle of
+radius $`|\rho|` about {lean}`z₀`, then the velocity {lean}`fun θ ↦ deriv (u ∘ circleMap z₀ ρ) θ` of
+the loop traced by {lean}`u` is continuous. -/
 theorem continuous_deriv_comp_circleMap {s : Set ℂ} {ρ : ℝ} (hs : IsOpen s)
     (hsub : sphere z₀ |ρ| ⊆ s) (hu : ContDiffOn ℝ 1 u s) :
     Continuous fun θ ↦ deriv (fun t ↦ u (circleMap z₀ ρ t)) θ := by
@@ -95,9 +103,9 @@ theorem continuous_deriv_comp_circleMap {s : Set ℂ} {ρ : ℝ} (hs : IsOpen s)
   exact ((hu.continuousOn_fderiv_of_isOpen hs le_rfl).comp_continuous
     (continuous_circleMap z₀ ρ) hmem).clm_apply (by fun_prop)
 
-/-- If `u : ℂ → E` is differentiable with `‖du‖ ≤ L` along the arc of the circle of radius
-`ρ ≥ 0` about `z₀` between the angles `θ₁` and `θ₂`, then the images of the endpoints of the arc
-are at distance at most `L ρ |θ₂ - θ₁|`. -/
+/-- If $`u : \mathbb{C} \to E` is differentiable with $`\|du\| \le L` along the arc of the circle of
+radius $`\rho \ge 0` about {lean}`z₀` between the angles {lean}`θ₁` and {lean}`θ₂`, then the images
+of the endpoints of the arc are at distance at most $`L \rho |\theta_2 - \theta_1|`. -/
 theorem norm_sub_le_of_norm_fderiv_le_circle {ρ L θ₁ θ₂ : ℝ} (hρ : 0 ≤ ρ)
     (hu : ∀ θ ∈ uIcc θ₁ θ₂, DifferentiableAt ℝ u (circleMap z₀ ρ θ))
     (hL : ∀ θ ∈ uIcc θ₁ θ₂, ‖fderiv ℝ u (circleMap z₀ ρ θ)‖ ≤ L) :
@@ -114,9 +122,10 @@ theorem norm_sub_le_of_norm_fderiv_le_circle {ρ L θ₁ θ₂ : ℝ} (hρ : 0 �
       gcongr
       exact hL θ hθ
 
-/-- Along a convex set `T` of angles, on which the arc `θ ↦ circleMap z₀ ρ θ` stays in `s` and
-`u : ℂ → E` is differentiable within `s` with `‖du‖ ≤ M`, the points of the arc at angles at most
-`π` apart have images at distance at most `π ρ M`. -/
+/-- Along a convex set {lean}`T` of angles, on which the arc {lean}`fun θ ↦ circleMap z₀ ρ θ` stays
+in {lean}`s` and $`u : \mathbb{C} \to E` is differentiable within {lean}`s` with $`\|du\| \le M`,
+the points of the arc at angles at most $`\pi` apart have images at distance at most $`\pi \rho M`.
+-/
 private theorem norm_sub_circleMap_le_pi_mul {s : Set ℂ} {T : Set ℝ} {ρ M θ φ : ℝ}
     (hT : Convex ℝ T) (hρ : 0 ≤ ρ) (hTs : MapsTo (circleMap z₀ ρ) T s)
     (hu : ∀ ψ ∈ T, DifferentiableWithinAt ℝ u s (circleMap z₀ ρ ψ))
@@ -135,10 +144,11 @@ private theorem norm_sub_circleMap_le_pi_mul {s : Set ℂ} {T : Set ℝ} {ρ M �
     _ ≤ ρ * M * π := mul_le_mul_of_nonneg_left hθφ (mul_nonneg hρ hM₀)
     _ = π * ρ * M := by ring
 
-/-- Let `s ∩ sphere z₀ ρ` be pieces of circles about `z₀` whose images have diameter at most
-`π ρ M` whenever `u` is differentiable within `s` on them with `‖du‖ ≤ M`. If `u` is
-differentiable within `s` near `z₀` (except possibly at `z₀`) and `|z - z₀| ‖du(z)‖ → 0` as
-`z → z₀` in `s`, then these diameters tend to `0` as `ρ → 0`. -/
+/-- Let $`s \cap \operatorname{sphere}(z_0, \rho)` be pieces of circles about {lean}`z₀` whose
+images have diameter at most $`\pi \rho M` whenever {lean}`u` is differentiable within {lean}`s` on
+them with $`\|du\| \le M`. If {lean}`u` is differentiable within {lean}`s` near {lean}`z₀` (except
+possibly at {lean}`z₀`) and $`|z - z_0| \|du(z)\| \to 0` as $`z \to z_0` in {lean}`s`, then these
+diameters tend to $`0` as $`\rho \to 0`. -/
 private theorem tendsto_diam_image_inter_sphere_nhdsGT_zero_of_diam_le {s : Set ℂ}
     (hdiam : ∀ ⦃ρ M : ℝ⦄, 0 < ρ → (∀ z ∈ s ∩ sphere z₀ ρ, DifferentiableWithinAt ℝ u s z) →
       (∀ z ∈ s ∩ sphere z₀ ρ, ‖fderivWithin ℝ u s z‖ ≤ M) →
@@ -164,8 +174,9 @@ private theorem tendsto_diam_image_inter_sphere_nhdsGT_zero_of_diam_le {s : Set 
     _ = π / 8 * η := by field_simp
     _ < η := by nlinarith [Real.pi_le_four]
 
-/-- If `u : ℂ → E` is differentiable on the circle of radius `ρ ≥ 0` about `z₀`, with
-`‖du‖ ≤ M` there, then the image of that circle has diameter at most `π ρ M`. -/
+/-- If $`u : \mathbb{C} \to E` is differentiable on the circle of radius $`\rho \ge 0` about
+{lean}`z₀`, with $`\|du\| \le M` there, then the image of that circle has diameter at most
+$`\pi \rho M`. -/
 theorem diam_image_sphere_le_of_norm_fderiv_le {ρ M : ℝ} (hρ : 0 ≤ ρ)
     (hu : ∀ z ∈ sphere z₀ ρ, DifferentiableAt ℝ u z)
     (hM : ∀ z ∈ sphere z₀ ρ, ‖fderiv ℝ u z‖ ≤ M) :
@@ -188,9 +199,9 @@ theorem diam_image_sphere_le_of_norm_fderiv_le {ρ M : ℝ} (hρ : 0 ≤ ρ)
     _ ≤ M * ρ * π := mul_le_mul_of_nonneg_left h (mul_nonneg hM₀ hρ)
     _ = π * ρ * M := by ring
 
-/-- If `u : ℂ → E` is differentiable near `z₀`, except possibly at `z₀`, and
-`|z - z₀| ‖du(z)‖ → 0` as `z → z₀`, then the image of the circle of radius `ρ` about `z₀` has
-diameter tending to `0` as `ρ → 0⁺`. -/
+/-- If $`u : \mathbb{C} \to E` is differentiable near {lean}`z₀`, except possibly at {lean}`z₀`, and
+$`|z - z_0| \|du(z)\| \to 0` as $`z \to z_0`, then the image of the circle of radius $`\rho` about
+{lean}`z₀` has diameter tending to $`0` as $`\rho \to 0^+`. -/
 theorem tendsto_diam_image_sphere_nhdsGT_zero_of_tendsto
     (hu : ∀ᶠ z in 𝓝[≠] z₀, DifferentiableAt ℝ u z)
     (hd : Tendsto (fun z ↦ ‖z - z₀‖ * ‖fderiv ℝ u z‖) (𝓝[≠] z₀) (𝓝 0)) :
@@ -202,10 +213,12 @@ theorem tendsto_diam_image_sphere_nhdsGT_zero_of_tendsto
     (by simpa only [← compl_eq_univ_sdiff, differentiableWithinAt_univ] using hu)
     (by simpa only [← compl_eq_univ_sdiff, fderivWithin_univ] using hd)
 
-/-- `TauCeti.tendsto_diam_image_sphere_nhdsGT_zero_of_tendsto` for a map `f` on `ℝ × ℝ` read in
-the complex coordinate `Complex.equivRealProdCLM`: if `f` is differentiable near `p`, except
-possibly at `p`, and `‖z - p‖ ‖df(z)‖ → 0` as `z → p`, then the image under `f` of the circle of
-radius `ρ` about the point with real coordinates `p` has diameter tending to `0` as `ρ → 0⁺`. -/
+/-- {name}`TauCeti.tendsto_diam_image_sphere_nhdsGT_zero_of_tendsto` for a map {lean}`f` on
+$`\mathbb{R} \times \mathbb{R}` read in the complex coordinate {name}`Complex.equivRealProdCLM`: if
+{lean}`f` is differentiable near {lean}`p`, except possibly at {lean}`p`, and
+$`\|z - p\| \|df(z)\| \to 0` as $`z \to p`, then the image under {lean}`f` of the circle of radius
+$`\rho` about the point with real coordinates {lean}`p` has diameter tending to $`0` as
+$`\rho \to 0^+`. -/
 theorem tendsto_diam_image_sphere_comp_equivRealProdCLM_nhdsGT_zero {f : ℝ × ℝ → E}
     {p : ℝ × ℝ} (hf : ∀ᶠ z in 𝓝[≠] p, DifferentiableAt ℝ f z)
     (hd : Tendsto (fun z ↦ ‖z - p‖ * ‖fderiv ℝ f z‖) (𝓝[≠] p) (𝓝 0)) :
@@ -231,11 +244,11 @@ theorem tendsto_diam_image_sphere_comp_equivRealProdCLM_nhdsGT_zero {f : ℝ × 
           (ContinuousLinearMap.opNorm_comp_le _ _) (norm_nonneg _) (by positivity)
     _ = 2 * C * (‖equivRealProdCLM w - p‖ * ‖fderiv ℝ f (equivRealProdCLM w)‖) := by ring
 
-/-- If `u : ℂ → E` is differentiable on the closed annulus `r₁ ≤ |z - z₀| ≤ r₂`, with
-`‖du‖ ≤ L` there, then any two points of the annulus have images at distance at most
-`L (π r₂ + (r₂ - r₁))`: the inner of the two points is joined to the ray through the outer one by
-an arc of its circle, of length at most `π r₂`, and then to the outer point along that ray, a
-segment of length at most `r₂ - r₁`. -/
+/-- If $`u : \mathbb{C} \to E` is differentiable on the closed annulus $`r_1 \le |z - z_0| \le r_2`,
+with $`\|du\| \le L` there, then any two points of the annulus have images at distance at most
+$`L (\pi r_2 + (r_2 - r_1))`: the inner of the two points is joined to the ray through the outer one
+by an arc of its circle, of length at most $`\pi r_2`, and then to the outer point along that ray, a
+segment of length at most $`r_2 - r_1`. -/
 theorem norm_sub_le_of_norm_fderiv_le_annulus {r₁ r₂ L : ℝ}
     (hu : ∀ z, r₁ ≤ ‖z - z₀‖ → ‖z - z₀‖ ≤ r₂ → DifferentiableAt ℝ u z)
     (hL : ∀ z, r₁ ≤ ‖z - z₀‖ → ‖z - z₀‖ ≤ r₂ → ‖fderiv ℝ u z‖ ≤ L) {w₁ w₂ : ℂ}
@@ -288,17 +301,18 @@ theorem norm_sub_le_of_norm_fderiv_le_annulus {r₁ r₂ L : ℝ}
         · exact hw₁.1
     _ = L * (π * r₂ + (r₂ - r₁)) := by ring
 
-/-- A point of the upper half of the circle of radius `ρ` about a point `z₀` of the real axis is
-`circleMap z₀ ρ θ` for an angle `θ ∈ [0, π]`, namely the argument of `z - z₀`. -/
+/-- A point of the upper half of the circle of radius {lean}`ρ` about a point {lean}`z₀` of the real
+axis is {forward_lean}`circleMap z₀ ρ θ` for an angle $`\theta \in [0, \pi]`, namely the argument of
+$`z - z_0`. -/
 theorem exists_mem_Icc_circleMap_eq_of_mem_inter_sphere (hz₀ : z₀.im = 0) {ρ : ℝ} {z : ℂ}
     (hz : z ∈ {z : ℂ | 0 ≤ z.im} ∩ sphere z₀ ρ) :
     ∃ θ ∈ Icc 0 π, circleMap z₀ ρ θ = z := by
   refine ⟨arg (z - z₀), ⟨arg_nonneg_iff.2 (by simpa [hz₀] using hz.1), arg_le_pi _⟩, ?_⟩
   rw [circleMap, ← mem_sphere_iff_norm.1 hz.2, norm_mul_exp_arg_mul_I, add_sub_cancel]
 
-/-- If `u : ℂ → E` is differentiable within the closed upper half-plane at the points of the
-upper half of the circle of radius `ρ ≥ 0` about a point `z₀` of the real axis, with
-`‖du‖ ≤ M` there, then the image of that half-circle has diameter at most `π ρ M`. -/
+/-- If $`u : \mathbb{C} \to E` is differentiable within the closed upper half-plane at the points of
+the upper half of the circle of radius $`\rho \ge 0` about a point {lean}`z₀` of the real axis, with
+$`\|du\| \le M` there, then the image of that half-circle has diameter at most $`\pi \rho M`. -/
 theorem diam_image_inter_sphere_le_of_norm_fderivWithin_le {ρ M : ℝ} (hz₀ : z₀.im = 0)
     (hρ : 0 ≤ ρ)
     (hu : ∀ z ∈ {z : ℂ | 0 ≤ z.im} ∩ sphere z₀ ρ, DifferentiableWithinAt ℝ u {z | 0 ≤ z.im} z)
@@ -320,10 +334,10 @@ theorem diam_image_inter_sphere_le_of_norm_fderivWithin_le {ρ M : ℝ} (hz₀ :
   rw [Real.norm_eq_abs, abs_le]
   constructor <;> linarith [hθ.1, hθ.2, hφ.1, hφ.2]
 
-/-- If `u : ℂ → E` is differentiable within the closed upper half-plane near a point `z₀` of the
-real axis (except possibly at `z₀`), and `|z - z₀| ‖du(z)‖ → 0` as `z → z₀` in the closed upper
-half-plane, then the diameter of the image of the upper half of the circle of radius `ρ` about
-`z₀` tends to `0` as `ρ → 0`. -/
+/-- If $`u : \mathbb{C} \to E` is differentiable within the closed upper half-plane near a point
+{lean}`z₀` of the real axis (except possibly at {lean}`z₀`), and $`|z - z_0| \|du(z)\| \to 0` as
+$`z \to z_0` in the closed upper half-plane, then the diameter of the image of the upper half of the
+circle of radius $`\rho` about {lean}`z₀` tends to $`0` as $`\rho \to 0`. -/
 theorem tendsto_diam_image_inter_sphere_nhdsGT_zero_of_tendsto (hz₀ : z₀.im = 0)
     (hu : ∀ᶠ z in 𝓝[{z | 0 ≤ z.im} \ {z₀}] z₀, DifferentiableWithinAt ℝ u {z | 0 ≤ z.im} z)
     (hd : Tendsto (fun z ↦ ‖z - z₀‖ * ‖fderivWithin ℝ u {z | 0 ≤ z.im} z‖)

@@ -13,91 +13,109 @@ import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 import TauCeti.Algebra.BigOperators.Finset.BoundedOverlap
 import TauCeti.Analysis.Normed.Module.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inhomogeneous Littlewood–Paley partition
 
-Let `φ : E → ℝ` be a smooth bump function on a real normed space, equal to `1` on
-`closedBall 0 φ.rIn` and supported in `ball 0 φ.rOut`. Keeping `φ` itself as a low-frequency piece
-and using the dyadic cutoffs `ψⱼ = φ (2^{-j} ·) - φ (2^{1-j} ·)` (`ContDiffBump.littlewoodPaley`)
-for `j ≥ 1` gives the **inhomogeneous Littlewood–Paley partition** `ψ₀ = φ, ψ₁, ψ₂, …`, which sums
-to `1` on all of `E`. Its partial sums are `∑_{j ≤ N} ψⱼ = φ (2^{-N} ·)`, each `ψ_{j+1}` is the
-rescaling `ψ₁ (2^{-j} ·)`, and pieces whose indices differ by at least a fixed `L` have disjoint
-supports, so that `∑ⱼ ψⱼ ξ ²` is bounded independently of `ξ`. The same holds for the pieces of
-the partitions of two different bump functions, so the two partitions differ only between pieces of
-nearby index. This is the partition used to decompose a tempered distribution into frequency blocks
-for Besov and Bessel-potential spaces.
+Let $`\varphi : E \to \mathbb{R}` be a smooth bump function on a real normed space, equal to $`1` on
+the closed ball {name}`Metric.closedBall` of radius {name}`ContDiffBump.rIn` of $`\varphi` around
+$`0` and supported in the ball {name}`Metric.ball` of radius {name}`ContDiffBump.rOut` of $`\varphi`
+around $`0`. Keeping $`\varphi` itself as a low-frequency piece and using the dyadic cutoffs
+$`\psi_j = \varphi (2^{-j} \cdot) - \varphi (2^{1-j} \cdot)` ({name}`ContDiffBump.littlewoodPaley`)
+for $`j \ge 1` gives the *inhomogeneous Littlewood–Paley partition*
+$`\psi_0 = \varphi, \psi_1, \psi_2, \ldots`, which sums to $`1` on all of $`E`. Its partial sums are
+$`\sum_{j \le N} \psi_j = \varphi (2^{-N} \cdot)`, each $`\psi_{j+1}` is the rescaling
+$`\psi_1 (2^{-j} \cdot)`, and pieces whose indices differ by at least a fixed $`L` have disjoint
+supports, so that $`\sum_j \psi_j(\xi)^2` is bounded independently of $`\xi`. The same holds for the
+pieces of the partitions of two different bump functions, so the two partitions differ only between
+pieces of nearby index. This is the partition used to decompose a tempered distribution into
+frequency blocks for Besov and Bessel-potential spaces.
 
-For the enlarged cutoffs `Ψⱼ = ∑_{j + 1 - L ≤ k < j + L} ψₖ`, see
-`TauCeti.Analysis.Calculus.BumpFunction.LittlewoodPaley.Enlarged`.
+For the enlarged cutoffs $`\Psi_j = \sum_{j + 1 - L \le k < j + L} \psi_k`, see
+{module -checked}`TauCeti.Analysis.Calculus.BumpFunction.LittlewoodPaley.Enlarged`.
 
 ## Main declarations
 
-* `ContDiffBump.inhomogeneousLittlewoodPaley`: the inhomogeneous partition `ψ₀ = φ, ψ₁, ψ₂, …`.
-* `ContDiffBump.hasSum_inhomogeneousLittlewoodPaley`: `∑ⱼ ψⱼ ξ = 1` for every `ξ`, so that
-  `ContDiffBump.inhomogeneousLittlewoodPaley_mul_one_sub_sum_range`: the tail `1 - ∑_{i ≤ N} ψᵢ`
-  of the partition is the finite sum `∑_{N < i < k + L} ψᵢ` on the support of `ψₖ`.
-* `ContDiffBump.sum_inhomogeneousLittlewoodPaley_range_eq_one_of_norm_le` and
-  `ContDiffBump.inhomogeneousLittlewoodPaley_eq_zero_of_lt_of_norm_le`: on the ball of radius
-  `2^N φ.rIn`, `∑_{j ≤ N} ψⱼ = 1` and `ψⱼ = 0` for `j > N`; outside the ball of radius
-  `2^N φ.rOut`, `∑_{j ≤ N} ψⱼ = 0`
-  (`ContDiffBump.sum_inhomogeneousLittlewoodPaley_range_eq_zero_of_le_norm`).
-* `ContDiffBump.inhomogeneousLittlewoodPaley_eq_ite_of_norm_eq_two_pow`: if `1 ≤ φ.rIn` and
-  `φ.rOut ≤ 2`, then at a point of norm `2^j` the piece `ψⱼ` is `1` and all others vanish.
-* `ContDiffBump.inhomogeneousLittlewoodPaley_neg`: the pieces `ψⱼ` are even.
-* `ContDiffBump.inhomogeneousLittlewoodPaley_dilate`: the partition of the dilation
-  `ContDiffBump.dilate` of `φ` is the dilation of the partition of `φ`.
-* `ContDiffBump.exists_inhomogeneousLittlewoodPaley_pos`: on a nontrivial space no piece `ψⱼ`
-  is identically zero.
-* `ContDiffBump.littlewoodPaleyOverlap`, `ContDiffBump.inhomogeneousLittlewoodPaley_mul_eq_zero`,
-  and `ContDiffBump.exists_inhomogeneousLittlewoodPaley_mul_eq_zero`: explicit overlap width and
-  finite overlap of the pieces, also between the partitions of two bump functions, and
-  `ContDiffBump.inhomogeneousLittlewoodPaley_mul_eq_zero_of_le_two_mul`: if
-  `φ.rOut ≤ 2 φ'.rIn`, then `ψⱼ ψ'ₖ = 0` for `j + 2 ≤ k`, with the symmetric single-partition
-  form `ContDiffBump.inhomogeneousLittlewoodPaley_mul_eq_zero_of_add_two_le_or_add_two_le`;
-  both follow from `ContDiffBump.inhomogeneousLittlewoodPaley_mul_eq_zero_of_le_two_pow_mul`
-  (`φ.rOut ≤ 2 ^ n φ'.rIn` gives width `n + 1`).
-* `ContDiffBump.sum_Ico_inhomogeneousLittlewoodPaley_mul` and
-  `ContDiffBump.mul_one_sub_sum_range_eq_sum_Ico`: with the overlap width `L`, only the pieces
-  `ψᵢ` with `k - L ≤ i < k + L` meet `ψₖ`, so `∑_{k - L ≤ i < k + L} ψₖ ψᵢ = ψₖ`, and the tail
-  `ψₖ (1 - ∑_{i < N} ψᵢ)` is the sum of the products `ψₖ ψᵢ` over that window with `N ≤ i`.
-* `ContDiffBump.two_pow_le_of_inhomogeneousLittlewoodPaley_add_ne_zero`: a piece `ψⱼ` translated
-  by `θ` meets only pieces `ψₖ` with `2^j ≤ c (1 + ‖θ‖) 2^k`, so that
-  `ContDiffBump.inhomogeneousLittlewoodPaley_add_mul_eq_zero`: the product `ψⱼ (ζ + θ) ψₖ ζ`
-  vanishes unless `2^|j - k| ≤ c (1 + ‖θ‖)`.
-* `ContDiffBump.hasCompactSupport_inhomogeneousLittlewoodPaley_comp_add_right` and
-  `ContDiffBump.contDiff_inhomogeneousLittlewoodPaley_comp_add_right`: the translates
-  `ψⱼ (· + θ)` are compactly supported and smooth.
-* `ContDiffBump.exists_card_filter_inhomogeneousLittlewoodPaley_ne_zero_le`: at each `ξ` at most a
-  fixed number of pieces are nonzero.
-* `ContDiffBump.exists_sum_sq_inhomogeneousLittlewoodPaley_le`: `∑ⱼ ψⱼ ξ ²` is bounded uniformly
-  in `ξ` and in the set of indices, so that it is summable
-  (`ContDiffBump.summable_inhomogeneousLittlewoodPaley_sq`) with uniformly bounded sum
-  (`ContDiffBump.exists_tsum_inhomogeneousLittlewoodPaley_sq_le`), and
-  `ContDiffBump.exists_one_le_mul_sum_sq_inhomogeneousLittlewoodPaley`: it is bounded below by a
-  positive constant.
-* `ContDiffBump.exists_one_add_norm_sq_rpow_le_of_mem_tsupport_inhomogeneousLittlewoodPaley`: on
-  the support of `ψⱼ`, `(1 + ‖ξ‖ ^ 2) ^ (t / 2) ≤ c (2^j) ^ t` with `c` independent of `j`, and
-  the reverse bound
-  `exists_rpow_le_mul_one_add_norm_sq_rpow_of_mem_tsupport_inhomogeneousLittlewoodPaley`.
-* `ContDiffBump.exists_tsum_rpow_mul_inhomogeneousLittlewoodPaley_sq_le` and
-  `exists_one_add_norm_sq_rpow_sq_le_mul_tsum_rpow_mul_inhomogeneousLittlewoodPaley_sq`:
-  the power-weighted sum of squares `∑ⱼ ((2^j)^s ψⱼ ξ)²`, summable by
-  `ContDiffBump.summable_rpow_mul_inhomogeneousLittlewoodPaley_sq`, is comparable to
-  `((1 + ‖ξ‖²)^{s/2})²`, uniformly in `ξ`. This is the pointwise statement behind
-  `B^s_{2,2} = H^{s,2}`.
-* `ContDiffBump.exists_norm_iteratedFDeriv_inhomogeneousLittlewoodPaley_le`: the uniform rescaled
-  derivative bounds for the inhomogeneous partition, and
-  `ContDiffBump.exists_norm_iteratedFDeriv_inhomogeneousLittlewoodPaley_mul_le`: their weighted
-  form `‖D^k ψⱼ ξ‖ (1 + ‖ξ‖) ^ k ≤ B`, so the pieces form a bounded family of symbols of order
-  zero; `ContDiffBump.exists_norm_iteratedFDeriv_inhomogeneousLittlewoodPaley_mul_rpow_le` is the
-  same bound with the Japanese bracket weight `(1 + ‖ξ‖ ^ 2) ^ (k / 2)`.
+* {forward}`ContDiffBump.inhomogeneousLittlewoodPaley`: the inhomogeneous partition
+  $`\psi_0 = \varphi, \psi_1, \psi_2, \ldots`.
+* {forward}`ContDiffBump.hasSum_inhomogeneousLittlewoodPaley`: $`\sum_j \psi_j(\xi) = 1` for every
+  $`\xi`, so that {forward}`ContDiffBump.inhomogeneousLittlewoodPaley_mul_one_sub_sum_range`: the
+  tail $`1 - \sum_{i \le N} \psi_i` of the partition is the finite sum
+  $`\sum_{N < i < k + L} \psi_i` on the support of $`\psi_k`.
+* {forward}`ContDiffBump.sum_inhomogeneousLittlewoodPaley_range_eq_one_of_norm_le` and
+  {forward}`ContDiffBump.inhomogeneousLittlewoodPaley_eq_zero_of_lt_of_norm_le`: on the ball of
+  radius $`2^N` times {name}`ContDiffBump.rIn` of $`\varphi`, $`\sum_{j \le N} \psi_j = 1` and
+  $`\psi_j = 0` for $`j > N`; outside the ball of radius $`2^N` times {name}`ContDiffBump.rOut` of
+  $`\varphi`, $`\sum_{j \le N} \psi_j = 0`
+  ({forward}`ContDiffBump.sum_inhomogeneousLittlewoodPaley_range_eq_zero_of_le_norm`).
+* {forward}`ContDiffBump.inhomogeneousLittlewoodPaley_eq_ite_of_norm_eq_two_pow`: if the inner
+  radius {name}`ContDiffBump.rIn` of $`\varphi` is at least $`1` and the outer radius
+  {name}`ContDiffBump.rOut` of $`\varphi` is at most $`2`, then at a point of norm $`2^j` the piece
+  $`\psi_j` is $`1` and all others vanish.
+* {forward}`ContDiffBump.inhomogeneousLittlewoodPaley_neg`: the pieces $`\psi_j` are even.
+* {forward}`ContDiffBump.inhomogeneousLittlewoodPaley_dilate`: the partition of the dilation
+  {name}`ContDiffBump.dilate` of $`\varphi` is the dilation of the partition of $`\varphi`.
+* {forward}`ContDiffBump.exists_inhomogeneousLittlewoodPaley_pos`: on a nontrivial space no piece
+  $`\psi_j` is identically zero.
+* {forward}`ContDiffBump.littlewoodPaleyOverlap`,
+  {forward}`ContDiffBump.inhomogeneousLittlewoodPaley_mul_eq_zero`, and
+  {forward}`ContDiffBump.exists_inhomogeneousLittlewoodPaley_mul_eq_zero`: explicit overlap width
+  and finite overlap of the pieces, also between the partitions of two bump functions, and
+  {forward}`ContDiffBump.inhomogeneousLittlewoodPaley_mul_eq_zero_of_le_two_mul`: if the outer
+  radius {name}`ContDiffBump.rOut` of $`\varphi` is at most $`2` times the inner radius
+  {name}`ContDiffBump.rIn` of $`\varphi'`, then $`\psi_j \psi'_k = 0` for $`j + 2 \le k`, with the
+  symmetric single-partition form
+  {forward}`ContDiffBump.inhomogeneousLittlewoodPaley_mul_eq_zero_of_add_two_le_or_add_two_le`; both
+  follow from {forward}`ContDiffBump.inhomogeneousLittlewoodPaley_mul_eq_zero_of_le_two_pow_mul`
+  (the outer radius {name}`ContDiffBump.rOut` of $`\varphi` is at most $`2^n` times the inner radius
+  {name}`ContDiffBump.rIn` of $`\varphi'` gives width $`n + 1`).
+* {forward}`ContDiffBump.sum_Ico_inhomogeneousLittlewoodPaley_mul` and
+  {forward}`ContDiffBump.mul_one_sub_sum_range_eq_sum_Ico`: with the overlap width $`L`, only the
+  pieces $`\psi_i` with $`k - L \le i < k + L` meet $`\psi_k`, so
+  $`\sum_{k - L \le i < k + L} \psi_k \psi_i = \psi_k`, and the tail
+  $`\psi_k (1 - \sum_{i < N} \psi_i)` is the sum of the products $`\psi_k \psi_i` over that window
+  with $`N \le i`.
+* {forward}`ContDiffBump.two_pow_le_of_inhomogeneousLittlewoodPaley_add_ne_zero`: a piece $`\psi_j`
+  translated by $`\theta` meets only pieces $`\psi_k` with $`2^j \le c (1 + \|\theta\|) 2^k`, so
+  that {forward}`ContDiffBump.inhomogeneousLittlewoodPaley_add_mul_eq_zero`: the product
+  $`\psi_j (\zeta + \theta) \psi_k \zeta` vanishes unless $`2^{|j - k|} \le c (1 + \|\theta\|)`.
+* {forward}`ContDiffBump.hasCompactSupport_inhomogeneousLittlewoodPaley_comp_add_right` and
+  {forward}`ContDiffBump.contDiff_inhomogeneousLittlewoodPaley_comp_add_right`: the translates
+  $`\psi_j (\cdot + \theta)` are compactly supported and smooth.
+* {forward}`ContDiffBump.exists_card_filter_inhomogeneousLittlewoodPaley_ne_zero_le`: at each $`\xi`
+  at most a fixed number of pieces are nonzero.
+* {forward}`ContDiffBump.exists_sum_sq_inhomogeneousLittlewoodPaley_le`: $`\sum_j \psi_j(\xi)^2` is
+  bounded uniformly in $`\xi` and in the set of indices, so that it is summable
+  ({forward}`ContDiffBump.summable_inhomogeneousLittlewoodPaley_sq`) with uniformly bounded sum
+  ({forward}`ContDiffBump.exists_tsum_inhomogeneousLittlewoodPaley_sq_le`), and
+  {forward}`ContDiffBump.exists_one_le_mul_sum_sq_inhomogeneousLittlewoodPaley`: it is bounded below
+  by a positive constant.
+* {forward}`ContDiffBump.exists_one_add_norm_sq_rpow_le_of_mem_tsupport_inhomogeneousLittlewoodPaley`:
+  on the support of $`\psi_j`, $`(1 + \|\xi\|^2)^{t / 2} \le c (2^j)^t` with $`c` independent of
+  $`j`, and the reverse bound
+  {forward (full := ContDiffBump.exists_rpow_le_mul_one_add_norm_sq_rpow_of_mem_tsupport_inhomogeneousLittlewoodPaley)}`exists_rpow_le_mul_one_add_norm_sq_rpow_of_mem_tsupport_inhomogeneousLittlewoodPaley`.
+* {forward}`ContDiffBump.exists_tsum_rpow_mul_inhomogeneousLittlewoodPaley_sq_le` and
+  {forward (full := ContDiffBump.exists_one_add_norm_sq_rpow_sq_le_mul_tsum_rpow_mul_inhomogeneousLittlewoodPaley_sq)}`exists_one_add_norm_sq_rpow_sq_le_mul_tsum_rpow_mul_inhomogeneousLittlewoodPaley_sq`:
+  the power-weighted sum of squares $`\sum_j ((2^j)^s \psi_j(\xi))^2`, summable by
+  {forward}`ContDiffBump.summable_rpow_mul_inhomogeneousLittlewoodPaley_sq`, is comparable to
+  $`((1 + \|\xi\|^2)^{s/2})^2`, uniformly in $`\xi`. This is the pointwise statement behind
+  $`B^s_{2,2} = H^{s,2}`.
+* {forward}`ContDiffBump.exists_norm_iteratedFDeriv_inhomogeneousLittlewoodPaley_le`: the uniform
+  rescaled derivative bounds for the inhomogeneous partition, and
+  {forward}`ContDiffBump.exists_norm_iteratedFDeriv_inhomogeneousLittlewoodPaley_mul_le`: their
+  weighted form $`\|D^k \psi_j \xi\| (1 + \|\xi\|)^k \le B`, so the pieces form a bounded family of
+  symbols of order zero;
+  {forward}`ContDiffBump.exists_norm_iteratedFDeriv_inhomogeneousLittlewoodPaley_mul_rpow_le` is the
+  same bound with the Japanese bracket weight $`(1 + \|\xi\|^2)^{k / 2}`.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces: An Introduction*, Section 6.2 (the
+* J. Bergh and J. Löfström, _Interpolation Spaces: An Introduction_, Section 6.2 (the
   inhomogeneous partition).
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Section 6.2.2.
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Section 6.2.2.
 -/
 
 public section
@@ -107,15 +125,15 @@ open scoped ContDiff
 
 namespace ContDiffBump
 
-/-- The outer radius `2^{k+1} φ.rOut` of the `(k+1)`-st dyadic annulus is `B` times its inner
-radius `2^k φ.rIn`, for `B = 2 φ.rOut / φ.rIn`. -/
+/-- The outer radius {lean}`2 ^ (k + 1) * φ.rOut` of the $`(k+1)`-st dyadic annulus is $`B` times
+its inner radius {lean}`2 ^ k * φ.rIn`, for $`B` equal to {lean}`2 * φ.rOut / φ.rIn`. -/
 theorem two_mul_rOut_div_rIn_mul {E : Type*} {c : E} (φ : ContDiffBump c) (k : ℕ) :
     2 * φ.rOut / φ.rIn * (2 ^ k * φ.rIn) = 2 ^ (k + 1) * φ.rOut := by
   field_simp [φ.rIn_pos.ne']
   ring
 
-/-- Every radius `r` is at most some dyadic dilate `2^N φ.rIn` of the inner radius, so every point
-lies in a ball on which the finite cutoffs of the partition apply. -/
+/-- Every radius {lean}`r` is at most some dyadic dilate $`2^N` times the inner radius
+{lean}`φ.rIn`, so every point lies in a ball on which the finite cutoffs of the partition apply. -/
 theorem exists_le_two_pow_mul_rIn {E : Type*} {c : E} (φ : ContDiffBump c) (r : ℝ) :
     ∃ N : ℕ, r ≤ 2 ^ N * φ.rIn := by
   obtain ⟨N, hN⟩ := pow_unbounded_of_one_lt (r / φ.rIn) (one_lt_two (α := ℝ))
@@ -127,10 +145,12 @@ section HasContDiffBump
 
 variable [HasContDiffBump E] (φ : ContDiffBump (0 : E))
 
-/-- The **inhomogeneous Littlewood–Paley partition** built from the bump function `φ`: the
-low-frequency piece `ψ₀ = φ`, and the dyadic cutoffs `ψⱼ = φ (2^{-j} ·) - φ (2^{1-j} ·)` for
-`j ≥ 1`. The piece `ψ₀` is supported in the ball of radius `φ.rOut`, each `ψⱼ` with `j ≥ 1` in
-the annulus `2^{j-1} φ.rIn ≤ ‖ξ‖ ≤ 2^j φ.rOut`, and these functions sum to `1` on all of `E`. -/
+/-- The *inhomogeneous Littlewood–Paley partition* built from the bump function {lean}`φ`: the
+low-frequency piece $`\psi_0 = \varphi`, and the dyadic cutoffs
+$`\psi_j = \varphi (2^{-j} \cdot) - \varphi (2^{1-j} \cdot)` for $`j \ge 1`. The piece $`\psi_0` is
+supported in the ball of radius {lean}`φ.rOut`, each $`\psi_j` with $`j \ge 1` in the annulus
+{lean}`2 ^ (j - 1) * φ.rIn ≤ ‖ξ‖ ∧ ‖ξ‖ ≤ 2 ^ j * φ.rOut`, and these functions sum to $`1` on all of
+{lean}`E`. -/
 noncomputable def inhomogeneousLittlewoodPaley (j : ℕ) (ξ : E) : ℝ :=
   if j = 0 then φ ξ else φ.littlewoodPaley j ξ
 
@@ -141,19 +161,19 @@ theorem inhomogeneousLittlewoodPaley_zero : φ.inhomogeneousLittlewoodPaley 0 = 
   simp [inhomogeneousLittlewoodPaley]
 
 /-- Away from the low-frequency piece, the inhomogeneous partition consists of the dyadic
-cutoffs `ψⱼ`. -/
+cutoffs $`\psi_j`. -/
 theorem inhomogeneousLittlewoodPaley_of_ne_zero {j : ℕ} (hj : j ≠ 0) :
     φ.inhomogeneousLittlewoodPaley j = φ.littlewoodPaley j := by
   funext ξ
   simp [inhomogeneousLittlewoodPaley, hj]
 
-/-- The pieces `ψ_{j+1}` of the inhomogeneous partition are the dyadic cutoffs. -/
+/-- The pieces $`\psi_{j+1}` of the inhomogeneous partition are the dyadic cutoffs. -/
 @[simp]
 theorem inhomogeneousLittlewoodPaley_succ (j : ℕ) :
     φ.inhomogeneousLittlewoodPaley (j + 1) = φ.littlewoodPaley ((j + 1 : ℕ) : ℤ) :=
   φ.inhomogeneousLittlewoodPaley_of_ne_zero j.succ_ne_zero
 
-/-- The value of `ψ_{j+1}` in terms of the bump function, with natural-number powers. -/
+/-- The value of $`\psi_{j+1}` in terms of the bump function, with natural-number powers. -/
 theorem inhomogeneousLittlewoodPaley_succ_apply (j : ℕ) (ξ : E) :
     φ.inhomogeneousLittlewoodPaley (j + 1) ξ =
       φ (((2 : ℝ) ^ (j + 1))⁻¹ • ξ) - φ (((2 : ℝ) ^ j)⁻¹ • ξ) := by
@@ -161,15 +181,15 @@ theorem inhomogeneousLittlewoodPaley_succ_apply (j : ℕ) (ξ : E) :
   push_cast
   simp [← zpow_natCast]
 
-/-- **Scaling of the dyadic pieces.** Each `ψ_{j+1}` is the first dyadic piece rescaled to
-frequency `2^j`: `ψ_{j+1} ξ = ψ₁ (2^{-j} ξ)`. -/
+/-- *Scaling of the dyadic pieces.* Each $`\psi_{j+1}` is the first dyadic piece rescaled to
+frequency $`2^j`: $`\psi_{j+1} \xi = \psi_1 (2^{-j} \xi)`. -/
 theorem inhomogeneousLittlewoodPaley_succ_apply_eq_one_apply (j : ℕ) (ξ : E) :
     φ.inhomogeneousLittlewoodPaley (j + 1) ξ =
       φ.inhomogeneousLittlewoodPaley 1 (((2 : ℝ) ^ j)⁻¹ • ξ) := by
   simp [inhomogeneousLittlewoodPaley_succ_apply, smul_smul, pow_succ, mul_comm]
 
-/-- The pieces `ψⱼ` of the inhomogeneous partition are even functions, since the bump function `φ`
-is radial. -/
+/-- The pieces $`\psi_j` of the inhomogeneous partition are even functions, since the bump function
+{lean}`φ` is radial. -/
 @[simp]
 theorem inhomogeneousLittlewoodPaley_neg (j : ℕ) (ξ : E) :
     φ.inhomogeneousLittlewoodPaley j (-ξ) = φ.inhomogeneousLittlewoodPaley j ξ := by
@@ -177,8 +197,8 @@ theorem inhomogeneousLittlewoodPaley_neg (j : ℕ) (ξ : E) :
   · simp [ContDiffBump.neg]
   · simp [inhomogeneousLittlewoodPaley_succ_apply, smul_neg, ContDiffBump.neg]
 
-/-- The pieces of the inhomogeneous partition of the dilation of `φ` by `c` are the pieces of the
-partition of `φ` evaluated at `c⁻¹ • ξ`. -/
+/-- The pieces of the inhomogeneous partition of the dilation of {lean}`φ` by {lean}`c` are the
+pieces of the partition of {lean}`φ` evaluated at $`c^{-1} \cdot \xi`. -/
 @[simp]
 theorem inhomogeneousLittlewoodPaley_dilate {c : ℝ} (hc : 0 < c) (j : ℕ) (ξ : E) :
     (φ.dilate hc).inhomogeneousLittlewoodPaley j ξ =
@@ -197,12 +217,13 @@ theorem contDiff_inhomogeneousLittlewoodPaley {n : ℕ∞} (j : ℕ) :
   · rw [inhomogeneousLittlewoodPaley_succ]
     exact φ.contDiff_littlewoodPaley _
 
-/-- The translates `ζ ↦ ψⱼ (ζ + θ)` of the pieces of the inhomogeneous partition are smooth. -/
+/-- The translates $`\zeta \mapsto \psi_j (\zeta + \theta)` of the pieces of the inhomogeneous
+partition are smooth. -/
 theorem contDiff_inhomogeneousLittlewoodPaley_comp_add_right {n : ℕ∞} (j : ℕ) (θ : E) :
     ContDiff ℝ n fun ζ ↦ φ.inhomogeneousLittlewoodPaley j (ζ + θ) :=
   (φ.contDiff_inhomogeneousLittlewoodPaley j).comp (contDiff_id.add contDiff_const)
 
-/-- Every piece `ψⱼ` vanishes outside the open ball of radius `2^j φ.rOut`. -/
+/-- Every piece $`\psi_j` vanishes outside the open ball of radius {lean}`2 ^ j * φ.rOut`. -/
 theorem inhomogeneousLittlewoodPaley_eq_zero_of_le_norm {j : ℕ} {ξ : E}
     (hξ : 2 ^ j * φ.rOut ≤ ‖ξ‖) : φ.inhomogeneousLittlewoodPaley j ξ = 0 := by
   rcases j with _ | j
@@ -211,14 +232,15 @@ theorem inhomogeneousLittlewoodPaley_eq_zero_of_le_norm {j : ℕ} {ξ : E}
   · rw [inhomogeneousLittlewoodPaley_succ]
     exact φ.littlewoodPaley_eq_zero_of_le_norm (by rwa [zpow_natCast])
 
-/-- The piece `ψ_{j+1}` vanishes on the closed ball of radius `2^j φ.rIn`. -/
+/-- The piece $`\psi_{j+1}` vanishes on the closed ball of radius {lean}`2 ^ j * φ.rIn`. -/
 theorem inhomogeneousLittlewoodPaley_succ_eq_zero_of_norm_le {j : ℕ} {ξ : E}
     (hξ : ‖ξ‖ ≤ 2 ^ j * φ.rIn) : φ.inhomogeneousLittlewoodPaley (j + 1) ξ = 0 := by
   rw [inhomogeneousLittlewoodPaley_succ]
   exact φ.littlewoodPaley_eq_zero_of_norm_le (by simpa using hξ)
 
-/-- The piece `ψ_{j+1} = φ (2^{-(j+1)} ·) - φ (2^{-j} ·)` equals one where
-`2^j φ.rOut ≤ ‖ξ‖ ≤ 2^{j+1} φ.rIn`, since there its first term is `1` and its second is `0`. -/
+/-- The piece $`\psi_{j+1} = \varphi (2^{-(j+1)} \cdot) - \varphi (2^{-j} \cdot)` equals one where
+{lean}`2 ^ j * φ.rOut ≤ ‖ξ‖ ∧ ‖ξ‖ ≤ 2 ^ (j + 1) * φ.rIn`, since there its first term is $`1` and its
+second is $`0`. -/
 theorem inhomogeneousLittlewoodPaley_succ_eq_one_of_le_norm_of_norm_le {j : ℕ} {ξ : E}
     (h₁ : 2 ^ j * φ.rOut ≤ ‖ξ‖) (h₂ : ‖ξ‖ ≤ 2 ^ (j + 1) * φ.rIn) :
     φ.inhomogeneousLittlewoodPaley (j + 1) ξ = 1 := by
@@ -231,8 +253,8 @@ theorem inhomogeneousLittlewoodPaley_succ_eq_one_of_le_norm_of_norm_le {j : ℕ}
     φ.one_of_mem_closedBall (mem_closedBall_zero_iff.2 h₂'),
     φ.zero_of_le_dist (by rwa [dist_zero_right]), sub_zero]
 
-/-- Where `2^j φ.rOut ≤ ‖ξ‖ ≤ 2^{j+1} φ.rIn`, the piece `ψ_{j+1}` equals one and every other piece
-of the inhomogeneous partition vanishes. -/
+/-- Where {lean}`2 ^ j * φ.rOut ≤ ‖ξ‖ ∧ ‖ξ‖ ≤ 2 ^ (j + 1) * φ.rIn`, the piece $`\psi_{j+1}` equals
+one and every other piece of the inhomogeneous partition vanishes. -/
 theorem inhomogeneousLittlewoodPaley_eq_ite_of_le_norm_of_norm_le {j : ℕ} {ξ : E}
     (h₁ : 2 ^ j * φ.rOut ≤ ‖ξ‖) (h₂ : ‖ξ‖ ≤ 2 ^ (j + 1) * φ.rIn) (k : ℕ) :
     φ.inhomogeneousLittlewoodPaley k ξ = if k = j + 1 then 1 else 0 := by
@@ -247,9 +269,9 @@ theorem inhomogeneousLittlewoodPaley_eq_ite_of_le_norm_of_norm_le {j : ℕ} {ξ 
       exact φ.inhomogeneousLittlewoodPaley_succ_eq_zero_of_norm_le
         (h₂.trans (by gcongr <;> first | omega | norm_num))
 
-/-- **The partition at the dyadic points.** If `1 ≤ φ.rIn` and `φ.rOut ≤ 2`, then at a point of
-norm `2^j` the piece `ψⱼ` equals `1` and every other piece vanishes: the inhomogeneous partition
-selects exactly the index `j` at the frequencies of norm `2^j`. -/
+/-- *The partition at the dyadic points.* If {lean}`1 ≤ φ.rIn` and {lean}`φ.rOut ≤ 2`, then at a
+point of norm $`2^j` the piece $`\psi_j` equals $`1` and every other piece vanishes: the
+inhomogeneous partition selects exactly the index {lean}`j` at the frequencies of norm $`2^j`. -/
 theorem inhomogeneousLittlewoodPaley_eq_ite_of_norm_eq_two_pow (hIn : 1 ≤ φ.rIn)
     (hOut : φ.rOut ≤ 2) {j : ℕ} {ξ : E} (hξ : ‖ξ‖ = 2 ^ j) (i : ℕ) :
     φ.inhomogeneousLittlewoodPaley i ξ = if i = j then 1 else 0 := by
@@ -276,8 +298,8 @@ theorem inhomogeneousLittlewoodPaley_eq_ite_of_norm_eq_two_pow (hIn : 1 ≤ φ.r
         · exact one_le_two
         · omega
 
-/-- On a nontrivial space no piece `ψⱼ` of the inhomogeneous partition is identically zero:
-`ψ₀ = φ` is positive at the origin, and `ψⱼ`, `j ≥ 1`, is a dyadic cutoff. -/
+/-- On a nontrivial space no piece $`\psi_j` of the inhomogeneous partition is identically zero:
+$`\psi_0 = \varphi` is positive at the origin, and $`\psi_j`, $`j \ge 1`, is a dyadic cutoff. -/
 theorem exists_inhomogeneousLittlewoodPaley_pos [Nontrivial E] (j : ℕ) :
     ∃ ξ, 0 < φ.inhomogeneousLittlewoodPaley j ξ := by
   rcases j with _ | j
@@ -285,13 +307,13 @@ theorem exists_inhomogeneousLittlewoodPaley_pos [Nontrivial E] (j : ℕ) :
   · rw [inhomogeneousLittlewoodPaley_succ]
     exact φ.exists_littlewoodPaley_pos _
 
-/-- The low-frequency piece `ψ₀` is supported in the closed ball of radius `φ.rOut`. -/
+/-- The low-frequency piece $`\psi_0` is supported in the closed ball of radius {lean}`φ.rOut`. -/
 theorem tsupport_inhomogeneousLittlewoodPaley_zero_subset :
     tsupport (φ.inhomogeneousLittlewoodPaley 0) ⊆ closedBall 0 φ.rOut := by
   rw [inhomogeneousLittlewoodPaley_zero, φ.tsupport_eq]
 
-/-- The piece `ψ_{j+1}` is supported in the closed annulus
-`2^j φ.rIn ≤ ‖ξ‖ ≤ 2^{j+1} φ.rOut`. -/
+/-- The piece $`\psi_{j+1}` is supported in the closed annulus
+{lean}`{ξ : E | 2 ^ j * φ.rIn ≤ ‖ξ‖ ∧ ‖ξ‖ ≤ 2 ^ (j + 1) * φ.rOut}`. -/
 theorem tsupport_inhomogeneousLittlewoodPaley_succ_subset (j : ℕ) :
     tsupport (φ.inhomogeneousLittlewoodPaley (j + 1)) ⊆
       {ξ | 2 ^ j * φ.rIn ≤ ‖ξ‖ ∧ ‖ξ‖ ≤ 2 ^ (j + 1) * φ.rOut} := by
@@ -299,8 +321,8 @@ theorem tsupport_inhomogeneousLittlewoodPaley_succ_subset (j : ℕ) :
   refine (φ.tsupport_littlewoodPaley_subset _).trans fun ξ hξ ↦ ?_
   simpa [← zpow_natCast] using hξ
 
-/-- Every piece `ψⱼ` of the inhomogeneous partition is supported in the closed ball of radius
-`2^j φ.rOut`. -/
+/-- Every piece $`\psi_j` of the inhomogeneous partition is supported in the closed ball of radius
+{lean}`2 ^ j * φ.rOut`. -/
 theorem tsupport_inhomogeneousLittlewoodPaley_subset_closedBall (j : ℕ) :
     tsupport (φ.inhomogeneousLittlewoodPaley j) ⊆ closedBall 0 (2 ^ j * φ.rOut) := by
   rcases j with _ | j
@@ -308,9 +330,9 @@ theorem tsupport_inhomogeneousLittlewoodPaley_subset_closedBall (j : ℕ) :
   · exact (φ.tsupport_inhomogeneousLittlewoodPaley_succ_subset j).trans fun ξ hξ ↦
       mem_closedBall_zero_iff.2 hξ.2
 
-/-- On the support of `ψⱼ`, the Japanese bracket `(1 + ‖ξ‖ ^ 2) ^ (1 / 2)` is comparable to `2^j`,
-so every power `(1 + ‖ξ‖ ^ 2) ^ (t / 2)` is bounded by a constant independent of `j` times
-`(2^j) ^ t`. -/
+/-- On the support of $`\psi_j`, the Japanese bracket $`(1 + \|\xi\|^2)^{1 / 2}` is comparable to
+$`2^j`, so every power $`(1 + \|\xi\|^2)^{t / 2}` is bounded by a constant independent of $`j` times
+$`(2^j)^t`. -/
 theorem exists_one_add_norm_sq_rpow_le_of_mem_tsupport_inhomogeneousLittlewoodPaley (t : ℝ) :
     ∃ c, 0 ≤ c ∧ ∀ (j : ℕ) (ξ : E), ξ ∈ tsupport (φ.inhomogeneousLittlewoodPaley j) →
       (1 + ‖ξ‖ ^ 2) ^ (t / 2) ≤ c * ((2 : ℝ) ^ j) ^ t := by
@@ -350,7 +372,7 @@ theorem exists_one_add_norm_sq_rpow_le_of_mem_tsupport_inhomogeneousLittlewoodPa
       _ ≤ max (c₁ ^ t) (c₂ ^ t) * ((2 : ℝ) ^ j) ^ t := by gcongr; exact le_max_left _ _
 
 /-- The partial sums of the inhomogeneous partition telescope:
-`∑_{j ≤ N} ψⱼ ξ = φ (2^{-N} ξ)`. -/
+$`\sum_{j \le N} \psi_j \xi = \varphi (2^{-N} \xi)`. -/
 theorem sum_inhomogeneousLittlewoodPaley_range (N : ℕ) (ξ : E) :
     ∑ j ∈ Finset.range (N + 1), φ.inhomogeneousLittlewoodPaley j ξ =
       φ (((2 : ℝ) ^ N)⁻¹ • ξ) := by
@@ -360,8 +382,8 @@ theorem sum_inhomogeneousLittlewoodPaley_range (N : ℕ) (ξ : E) :
     rw [Finset.sum_range_succ, ih, inhomogeneousLittlewoodPaley_succ_apply]
     ring
 
-/-- **Finite cutoff.** On the closed ball of radius `2^N φ.rIn`, the partial sum
-`∑_{j ≤ N} ψⱼ` is one. -/
+/-- *Finite cutoff.* On the closed ball of radius {lean}`2 ^ N * φ.rIn`, the partial sum
+$`\sum_{j \le N} \psi_j` is one. -/
 theorem sum_inhomogeneousLittlewoodPaley_range_eq_one_of_norm_le {N : ℕ} {ξ : E}
     (hξ : ‖ξ‖ ≤ 2 ^ N * φ.rIn) :
     ∑ j ∈ Finset.range (N + 1), φ.inhomogeneousLittlewoodPaley j ξ = 1 := by
@@ -370,8 +392,8 @@ theorem sum_inhomogeneousLittlewoodPaley_range_eq_one_of_norm_le {N : ℕ} {ξ :
     div_le_iff₀ (pow_pos two_pos _), mul_comm]
   exact hξ
 
-/-- **Finite cutoff.** Outside the open ball of radius `2^N φ.rOut`, the partial sum
-`∑_{j ≤ N} ψⱼ` vanishes. -/
+/-- *Finite cutoff.* Outside the open ball of radius {lean}`2 ^ N * φ.rOut`, the partial sum
+$`\sum_{j \le N} \psi_j` vanishes. -/
 theorem sum_inhomogeneousLittlewoodPaley_range_eq_zero_of_le_norm {N : ℕ} {ξ : E}
     (hξ : 2 ^ N * φ.rOut ≤ ‖ξ‖) :
     ∑ j ∈ Finset.range (N + 1), φ.inhomogeneousLittlewoodPaley j ξ = 0 := by
@@ -380,16 +402,16 @@ theorem sum_inhomogeneousLittlewoodPaley_range_eq_zero_of_le_norm {N : ℕ} {ξ 
     le_div_iff₀ (pow_pos two_pos _), mul_comm]
   exact hξ
 
-/-- **Finite cutoff.** On the closed ball of radius `2^N φ.rIn`, every piece `ψⱼ` with `N < j`
-vanishes. -/
+/-- *Finite cutoff.* On the closed ball of radius {lean}`2 ^ N * φ.rIn`, every piece $`\psi_j` with
+$`N < j` vanishes. -/
 theorem inhomogeneousLittlewoodPaley_eq_zero_of_lt_of_norm_le {N j : ℕ} (hj : N < j) {ξ : E}
     (hξ : ‖ξ‖ ≤ 2 ^ N * φ.rIn) : φ.inhomogeneousLittlewoodPaley j ξ = 0 := by
   obtain ⟨k, rfl⟩ : ∃ k, j = k + 1 := Nat.exists_eq_add_one.2 (by omega)
   exact φ.inhomogeneousLittlewoodPaley_succ_eq_zero_of_norm_le (hξ.trans
     (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ one_le_two (by omega)) φ.rIn_pos.le))
 
-/-- **The inhomogeneous Littlewood–Paley partition of unity.** For every `ξ`, `∑ⱼ ψⱼ ξ = 1`, the
-sum having only finitely many nonzero terms. -/
+/-- *The inhomogeneous Littlewood–Paley partition of unity.* For every {lean}`ξ`,
+$`\sum_j \psi_j(\xi) = 1`, the sum having only finitely many nonzero terms. -/
 theorem hasSum_inhomogeneousLittlewoodPaley (ξ : E) :
     HasSum (fun j ↦ φ.inhomogeneousLittlewoodPaley j ξ) 1 := by
   obtain ⟨N, hN⟩ := φ.exists_le_two_pow_mul_rIn ‖ξ‖
@@ -397,8 +419,9 @@ theorem hasSum_inhomogeneousLittlewoodPaley (ξ : E) :
   exact hasSum_sum_of_ne_finset_zero fun j hj =>
     φ.inhomogeneousLittlewoodPaley_eq_zero_of_lt_of_norm_le (by simpa using hj) hN
 
-/-- **The tail of the partition.** If `ψₖ ξ ψᵢ ξ = 0` for `i ≥ k + L`, then
-`ψₖ ξ (1 - ∑_{i ≤ N} ψᵢ ξ) = ψₖ ξ ∑_{N < i < k + L} ψᵢ ξ`, since the pieces sum to one. -/
+/-- *The tail of the partition.* If $`\psi_k \xi \psi_i \xi = 0` for $`i \ge k + L`, then
+$`\psi_k(\xi) (1 - \sum_{i \le N} \psi_i(\xi)) = \psi_k(\xi) \sum_{N < i < k + L} \psi_i(\xi)`,
+since the pieces sum to one. -/
 theorem inhomogeneousLittlewoodPaley_mul_one_sub_sum_range {L k : ℕ} {ξ : E}
     (hL : ∀ i, k + L ≤ i →
       φ.inhomogeneousLittlewoodPaley k ξ * φ.inhomogeneousLittlewoodPaley i ξ = 0)
@@ -427,15 +450,16 @@ theorem inhomogeneousLittlewoodPaley_mul_one_sub_sum_range {L k : ℕ} {ξ : E}
     add_sub_cancel_left]
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [HasContDiffBump E] in
-/-- Explicit overlap width between the inhomogeneous Littlewood–Paley partitions of `φ` and `φ'`:
-the smallest `n + 1` with `φ.rOut ≤ 2 ^ n * φ'.rIn`, so pieces `ψⱼ` of `φ` and `ψ'ₖ` of `φ'` have
-disjoint supports whenever `j + φ.littlewoodPaleyOverlap φ' ≤ k`
-(`inhomogeneousLittlewoodPaley_mul_eq_zero`). -/
+/-- Explicit overlap width between the inhomogeneous Littlewood–Paley partitions of {lean}`φ` and
+{lean}`φ'`: the smallest $`n + 1` with {name}`ContDiffBump.rOut` of {lean}`φ` at most $`2^n` times
+{name}`ContDiffBump.rIn` of {lean}`φ'`, so pieces $`\psi_j` of {lean}`φ` and $`\psi'_k` of
+{lean}`φ'` have disjoint supports whenever $`j + n + 1 \le k`
+({forward}`inhomogeneousLittlewoodPaley_mul_eq_zero`). -/
 noncomputable def littlewoodPaleyOverlap {c : E} (φ φ' : ContDiffBump c) : ℕ :=
   Nat.clog 2 ⌈φ.rOut / φ'.rIn⌉₊ + 1
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [HasContDiffBump E] in
-/-- Unfolding `ContDiffBump.littlewoodPaleyOverlap`. -/
+/-- Unfolding {name}`ContDiffBump.littlewoodPaleyOverlap`. -/
 theorem littlewoodPaleyOverlap_def {c : E} (φ φ' : ContDiffBump c) :
     φ.littlewoodPaleyOverlap φ' = Nat.clog 2 ⌈φ.rOut / φ'.rIn⌉₊ + 1 :=
   (rfl)
@@ -446,9 +470,9 @@ theorem littlewoodPaleyOverlap_pos {c : E} (φ φ' : ContDiffBump c) :
     0 < φ.littlewoodPaleyOverlap φ' :=
   Nat.succ_pos _
 
-/-- **Finite overlap from a dyadic ratio.** If `φ.rOut ≤ 2 ^ n φ'.rIn`, the piece `ψⱼ` of the
-partition of `φ` and the piece `ψ'ₖ` of the partition of `φ'` have disjoint supports whenever
-`j + n + 1 ≤ k`. -/
+/-- *Finite overlap from a dyadic ratio.* If {lean}`φ.rOut ≤ 2 ^ n * φ'.rIn`, the piece $`\psi_j` of
+the partition of {lean}`φ` and the piece $`\psi'_k` of the partition of {lean}`φ'` have disjoint
+supports whenever $`j + n + 1 \le k`. -/
 theorem inhomogeneousLittlewoodPaley_mul_eq_zero_of_le_two_pow_mul (φ' : ContDiffBump (0 : E))
     {n : ℕ} (hn : φ.rOut ≤ 2 ^ n * φ'.rIn) {j k : ℕ} (hjk : j + n + 1 ≤ k) (ξ : E) :
     φ.inhomogeneousLittlewoodPaley j ξ * φ'.inhomogeneousLittlewoodPaley k ξ = 0 := by
@@ -458,10 +482,10 @@ theorem inhomogeneousLittlewoodPaley_mul_eq_zero_of_le_two_pow_mul (φ' : ContDi
     (fun x h ↦ φ'.inhomogeneousLittlewoodPaley_succ_eq_zero_of_norm_le (ξ := x) (by simpa using h))
     (by omega) ξ
 
-/-- **Explicit finite overlap.** For two bump functions `φ` and `φ'`, the piece `ψⱼ` of the
-partition of `φ` and the piece `ψ'ₖ` of the partition of `φ'` have disjoint supports whenever
-`j + φ.littlewoodPaleyOverlap φ' ≤ k`. For `φ' = φ` this is the finite overlap of a single
-partition. -/
+/-- *Explicit finite overlap.* For two bump functions {lean}`φ` and {lean}`φ'`, the piece $`\psi_j`
+of the partition of {lean}`φ` and the piece $`\psi'_k` of the partition of {lean}`φ'` have disjoint
+supports whenever {lean}`j + φ.littlewoodPaleyOverlap φ' ≤ k`. For $`\varphi' = \varphi` this is the
+finite overlap of a single partition. -/
 theorem inhomogeneousLittlewoodPaley_mul_eq_zero (φ' : ContDiffBump (0 : E)) {j k : ℕ}
     (hjk : j + φ.littlewoodPaleyOverlap φ' ≤ k) (ξ : E) :
     φ.inhomogeneousLittlewoodPaley j ξ * φ'.inhomogeneousLittlewoodPaley k ξ = 0 := by
@@ -473,26 +497,28 @@ theorem inhomogeneousLittlewoodPaley_mul_eq_zero (φ' : ContDiffBump (0 : E)) {j
   rw [littlewoodPaleyOverlap_def] at hjk
   exact φ.inhomogeneousLittlewoodPaley_mul_eq_zero_of_le_two_pow_mul φ' hn (by omega) ξ
 
-/-- **Finite overlap.** For two bump functions `φ` and `φ'`, there is `L` such that the piece `ψⱼ`
-of the partition of `φ` and the piece `ψ'ₖ` of the partition of `φ'` have disjoint supports
-whenever `j + L ≤ k`. For `φ' = φ` this is the finite overlap of a single partition. -/
+/-- *Finite overlap.* For two bump functions {lean}`φ` and {lean}`φ'`, there is $`L` such that the
+piece $`\psi_j` of the partition of {lean}`φ` and the piece $`\psi'_k` of the partition of
+{lean}`φ'` have disjoint supports whenever $`j + L \le k`. For $`\varphi' = \varphi` this is the
+finite overlap of a single partition. -/
 theorem exists_inhomogeneousLittlewoodPaley_mul_eq_zero (φ' : ContDiffBump (0 : E)) :
     ∃ L : ℕ, ∀ j k : ℕ, j + L ≤ k → ∀ ξ : E,
       φ.inhomogeneousLittlewoodPaley j ξ * φ'.inhomogeneousLittlewoodPaley k ξ = 0 :=
   ⟨φ.littlewoodPaleyOverlap φ', fun _ _ hjk ξ ↦ φ.inhomogeneousLittlewoodPaley_mul_eq_zero φ' hjk ξ⟩
 
-/-- **Overlap of width two.** If `φ.rOut ≤ 2 φ'.rIn`, the piece `ψⱼ` of the partition of `φ` and the
-piece `ψ'ₖ` of the partition of `φ'` have disjoint supports whenever `j + 2 ≤ k`. For `φ' = φ`
-the hypothesis holds for a bump function equal to `1` on the ball of radius `1` and supported in
-the ball of radius `2`, and then only neighbouring pieces meet. -/
+/-- *Overlap of width two.* If {lean}`φ.rOut ≤ 2 * φ'.rIn`, the piece $`\psi_j` of the partition of
+{lean}`φ` and the piece $`\psi'_k` of the partition of {lean}`φ'` have disjoint supports whenever
+$`j + 2 \le k`. For $`\varphi' = \varphi` the hypothesis holds for a bump function equal to $`1` on
+the ball of radius $`1` and supported in the ball of radius $`2`, and then only neighbouring pieces
+meet. -/
 theorem inhomogeneousLittlewoodPaley_mul_eq_zero_of_le_two_mul
     (φ' : ContDiffBump (0 : E)) (h : φ.rOut ≤ 2 * φ'.rIn) {j k : ℕ} (hjk : j + 2 ≤ k) (ξ : E) :
     φ.inhomogeneousLittlewoodPaley j ξ * φ'.inhomogeneousLittlewoodPaley k ξ = 0 :=
   φ.inhomogeneousLittlewoodPaley_mul_eq_zero_of_le_two_pow_mul φ' (n := 1) (by rwa [pow_one])
     (by omega) ξ
 
-/-- **Only neighbouring pieces meet.** If `φ.rOut ≤ 2 φ.rIn`, then `ψⱼ ψₖ = 0` whenever
-`j + 2 ≤ k` or `k + 2 ≤ j`. -/
+/-- *Only neighbouring pieces meet.* If {lean}`φ.rOut ≤ 2 * φ.rIn`, then $`\psi_j \psi_k = 0`
+whenever $`j + 2 \le k` or $`k + 2 \le j`. -/
 theorem inhomogeneousLittlewoodPaley_mul_eq_zero_of_add_two_le_or_add_two_le
     (h : φ.rOut ≤ 2 * φ.rIn) {j k : ℕ} (hjk : j + 2 ≤ k ∨ k + 2 ≤ j) (ξ : E) :
     φ.inhomogeneousLittlewoodPaley j ξ * φ.inhomogeneousLittlewoodPaley k ξ = 0 := by
@@ -501,9 +527,9 @@ theorem inhomogeneousLittlewoodPaley_mul_eq_zero_of_add_two_le_or_add_two_le
   · rw [mul_comm]
     exact φ.inhomogeneousLittlewoodPaley_mul_eq_zero_of_le_two_mul φ h hjk ξ
 
-/-- **Finite overlap in a window.** The pieces `ψₖ` and `ψᵢ` of the partition have disjoint
-supports unless `i` lies in the window `k - L ≤ i < k + L`, for the overlap width
-`L = φ.littlewoodPaleyOverlap φ`. -/
+/-- *Finite overlap in a window.* The pieces $`\psi_k` and $`\psi_i` of the partition have disjoint
+supports unless {lean}`i` lies in the window $`k - L \le i < k + L`, for the overlap width
+$`L =` {lean}`φ.littlewoodPaleyOverlap φ`. -/
 theorem inhomogeneousLittlewoodPaley_mul_eq_zero_of_notMem_Ico {k i : ℕ}
     (hi : i ∉ Finset.Ico (k - φ.littlewoodPaleyOverlap φ) (k + φ.littlewoodPaleyOverlap φ))
     (ξ : E) : φ.inhomogeneousLittlewoodPaley k ξ * φ.inhomogeneousLittlewoodPaley i ξ = 0 := by
@@ -513,9 +539,9 @@ theorem inhomogeneousLittlewoodPaley_mul_eq_zero_of_notMem_Ico {k i : ℕ}
     exact φ.inhomogeneousLittlewoodPaley_mul_eq_zero φ (by omega) ξ
   · exact φ.inhomogeneousLittlewoodPaley_mul_eq_zero φ hi ξ
 
-/-- **The partition of unity seen by one piece.** `∑_{k - L ≤ i < k + L} ψₖ ψᵢ = ψₖ` for the overlap
-width `L = φ.littlewoodPaleyOverlap φ`: the pieces sum to one, and only those in the window meet
-`ψₖ`. -/
+/-- *The partition of unity seen by one piece.* $`\sum_{k - L \le i < k + L} \psi_k \psi_i = \psi_k`
+for the overlap width $`L =` {lean}`φ.littlewoodPaleyOverlap φ`: the pieces sum to one, and only
+those in the window meet $`\psi_k`. -/
 theorem sum_Ico_inhomogeneousLittlewoodPaley_mul (k : ℕ) (ξ : E) :
     ∑ i ∈ Finset.Ico (k - φ.littlewoodPaleyOverlap φ) (k + φ.littlewoodPaleyOverlap φ),
       φ.inhomogeneousLittlewoodPaley k ξ * φ.inhomogeneousLittlewoodPaley i ξ =
@@ -528,9 +554,10 @@ theorem sum_Ico_inhomogeneousLittlewoodPaley_mul (k : ℕ) (ξ : E) :
   rw [Finset.mem_Ico]
   omega
 
-/-- **The tail of the partition seen by one piece.** For the overlap width
-`L = φ.littlewoodPaleyOverlap φ`, `ψₖ (1 - ∑_{i < N} ψᵢ) = ∑_{k - L ≤ i < k + L, N ≤ i} ψₖ ψᵢ`: the
-pieces `ψᵢ` with `i` at least `L` away from `k` do not meet `ψₖ`. -/
+/-- *The tail of the partition seen by one piece.* For the overlap width
+$`L =` {lean}`φ.littlewoodPaleyOverlap φ`,
+$`\psi_k (1 - \sum_{i < N} \psi_i) = \sum_{k - L \le i < k + L, N \le i} \psi_k \psi_i`: the pieces
+$`\psi_i` with $`i` at least $`L` away from {lean}`k` do not meet $`\psi_k`. -/
 theorem mul_one_sub_sum_range_eq_sum_Ico (k N : ℕ) (ξ : E) :
     φ.inhomogeneousLittlewoodPaley k ξ *
         (1 - ∑ i ∈ Finset.range N, φ.inhomogeneousLittlewoodPaley i ξ) =
@@ -555,10 +582,11 @@ theorem mul_one_sub_sum_range_eq_sum_Ico (k N : ℕ) (ξ : E) :
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   split_ifs <;> first | omega | ring
 
-/-- **Translated pieces meet only pieces of comparable size.** If the translate `ψⱼ (· + θ)` and
-the piece `ψₖ` are both nonzero at `ζ`, then `2^j ≤ c (1 + ‖θ‖) 2^k` with
-`c = 2 (φ.rOut + 1) / φ.rIn`. Applied in both directions, a translation by `θ` moves the
-frequencies of `ψⱼ` only to pieces `ψₖ` with `2^|j - k| ≤ c (1 + ‖θ‖)`. -/
+/-- *Translated pieces meet only pieces of comparable size.* If the translate
+$`\psi_j (\cdot + \theta)` and the piece $`\psi_k` are both nonzero at {lean}`ζ`, then
+$`2^j \le c (1 + \|\theta\|) 2^k` with $`c =` {lean}`2 * (φ.rOut + 1) / φ.rIn`. Applied in both
+directions, a translation by {lean}`θ` moves the frequencies of $`\psi_j` only to pieces $`\psi_k`
+with $`2^{|j - k|} \le c (1 + \|\theta\|)`. -/
 theorem two_pow_le_of_inhomogeneousLittlewoodPaley_add_ne_zero {j k : ℕ} {ζ θ : E}
     (hj : φ.inhomogeneousLittlewoodPaley j (ζ + θ) ≠ 0)
     (hk : φ.inhomogeneousLittlewoodPaley k ζ ≠ 0) :
@@ -584,8 +612,9 @@ theorem two_pow_le_of_inhomogeneousLittlewoodPaley_add_ne_zero {j k : ℕ} {ζ �
     rw [pow_succ, div_mul_eq_mul_div, div_mul_eq_mul_div, le_div_iff₀ hrIn]
     nlinarith
 
-/-- **Distant translated pieces are disjoint.** The product `ψⱼ (ζ + θ) ψₖ ζ` vanishes unless
-`2^j ≤ c (1 + ‖θ‖) 2^k` and `2^k ≤ c (1 + ‖θ‖) 2^j`, with `c = 2 (φ.rOut + 1) / φ.rIn`. -/
+/-- *Distant translated pieces are disjoint.* The product $`\psi_j (\zeta + \theta) \psi_k \zeta`
+vanishes unless $`2^j \le c (1 + \|\theta\|) 2^k` and $`2^k \le c (1 + \|\theta\|) 2^j`, with
+$`c =` {lean}`2 * (φ.rOut + 1) / φ.rIn`. -/
 theorem inhomogeneousLittlewoodPaley_add_mul_eq_zero {j k : ℕ} {θ : E}
     (h : ¬((2 : ℝ) ^ j ≤ 2 * (φ.rOut + 1) / φ.rIn * (1 + ‖θ‖) * 2 ^ k ∧
       (2 : ℝ) ^ k ≤ 2 * (φ.rOut + 1) / φ.rIn * (1 + ‖θ‖) * 2 ^ j)) (ζ : E) :
@@ -596,7 +625,7 @@ theorem inhomogeneousLittlewoodPaley_add_mul_eq_zero {j k : ℕ} {θ : E}
   have hk' : φ.inhomogeneousLittlewoodPaley k (ζ + θ + -θ) ≠ 0 := by rwa [add_neg_cancel_right]
   simpa using φ.two_pow_le_of_inhomogeneousLittlewoodPaley_add_ne_zero hk' hj
 
-/-- Every piece of the inhomogeneous partition takes values in `[-1, 1]`. -/
+/-- Every piece of the inhomogeneous partition takes values in $`[-1, 1]`. -/
 theorem abs_inhomogeneousLittlewoodPaley_le_one (j : ℕ) (ξ : E) :
     |φ.inhomogeneousLittlewoodPaley j ξ| ≤ 1 := by
   rcases j with _ | j
@@ -605,8 +634,8 @@ theorem abs_inhomogeneousLittlewoodPaley_le_one (j : ℕ) (ξ : E) :
   · rw [inhomogeneousLittlewoodPaley_succ]
     exact φ.abs_littlewoodPaley_le_one _ ξ
 
-/-- **Bounded overlap.** There is `L`, depending only on `φ`, such that at every `ξ` at most `L`
-pieces of the partition are nonzero, over any finite set of indices. -/
+/-- *Bounded overlap.* There is $`L`, depending only on {lean}`φ`, such that at every $`\xi` at most
+$`L` pieces of the partition are nonzero, over any finite set of indices. -/
 theorem exists_card_filter_inhomogeneousLittlewoodPaley_ne_zero_le :
     ∃ L : ℕ, ∀ (s : Finset ℕ) (ξ : E),
       (s.filter fun j ↦ φ.inhomogeneousLittlewoodPaley j ξ ≠ 0).card ≤ L := by
@@ -614,32 +643,33 @@ theorem exists_card_filter_inhomogeneousLittlewoodPaley_ne_zero_le :
   exact ⟨L, fun s ξ ↦ card_filter_ne_zero_le_of_mul_eq_zero Nat.cast_injective
     (fun j k h ↦ hL j k (by exact_mod_cast h) ξ) s⟩
 
-/-- **Bounded sum of squares.** There is `L`, depending only on `φ`, with `∑ⱼ ψⱼ ξ ² ≤ L` for every
-`ξ`, over any finite set of indices: at each `ξ` at most `L` consecutive pieces are nonzero, and
-each lies in `[-1, 1]`. -/
+/-- *Bounded sum of squares.* There is $`L`, depending only on {lean}`φ`, with
+$`\sum_j \psi_j(\xi)^2 \le L` for every $`\xi`, over any finite set of indices: at each $`\xi` at
+most $`L` consecutive pieces are nonzero, and each lies in $`[-1, 1]`. -/
 theorem exists_sum_sq_inhomogeneousLittlewoodPaley_le :
     ∃ L : ℕ, ∀ (s : Finset ℕ) (ξ : E), ∑ j ∈ s, φ.inhomogeneousLittlewoodPaley j ξ ^ 2 ≤ L := by
   obtain ⟨L, hL⟩ := φ.exists_inhomogeneousLittlewoodPaley_mul_eq_zero φ
   exact ⟨L, fun s ξ ↦ sum_sq_le_of_mul_eq_zero Nat.cast_injective
     (fun j k h ↦ hL j k (by exact_mod_cast h) ξ) (φ.abs_inhomogeneousLittlewoodPaley_le_one · ξ) s⟩
 
-/-- At every `ξ` the squares `ψⱼ ξ ²` of the pieces are summable over `j`. -/
+/-- At every {lean}`ξ` the squares $`\psi_j(\xi)^2` of the pieces are summable over $`j`. -/
 theorem summable_inhomogeneousLittlewoodPaley_sq (ξ : E) :
     Summable fun j ↦ φ.inhomogeneousLittlewoodPaley j ξ ^ 2 := by
   obtain ⟨L, hL⟩ := φ.exists_sum_sq_inhomogeneousLittlewoodPaley_le
   exact summable_of_sum_le (fun _ ↦ sq_nonneg _) fun s ↦ hL s ξ
 
-/-- **Bounded sum of squares**, `tsum` form. There is `L`, depending only on `φ`, with
-`∑' j, ψⱼ ξ ² ≤ L` for every `ξ`. -/
+/-- *Bounded sum of squares*, {name}`tsum` form. There is $`L`, depending only on {lean}`φ`, with
+$`\sum_{j} \psi_j(\xi)^2 \le L` for every $`\xi`. -/
 theorem exists_tsum_inhomogeneousLittlewoodPaley_sq_le :
     ∃ L : ℕ, ∀ ξ : E, ∑' j, φ.inhomogeneousLittlewoodPaley j ξ ^ 2 ≤ L := by
   obtain ⟨L, hL⟩ := φ.exists_sum_sq_inhomogeneousLittlewoodPaley_le
   exact ⟨L, fun ξ ↦ Real.tsum_le_of_sum_le (fun _ ↦ sq_nonneg _) fun s ↦ hL s ξ⟩
 
-/-- **Sum of squares bounded below.** There is `L > 0`, depending only on `φ`, with
-`1 ≤ L ∑_{j ≤ N} ψⱼ ξ ²` whenever `‖ξ‖ ≤ 2^N φ.rIn`, that is, whenever the pieces of index at most
-`N` already sum to `1` at `ξ`. Together with `exists_sum_sq_inhomogeneousLittlewoodPaley_le`, the
-sum of squares of the pieces is comparable to `1`. -/
+/-- *Sum of squares bounded below.* There is $`L > 0`, depending only on {lean}`φ`, with
+$`1 \le L \sum_{j \le N} \psi_j(\xi)^2` whenever $`\|\xi\| \le 2^N` times {name}`ContDiffBump.rIn`
+of {lean}`φ`, that is, whenever the pieces of index at most $`N` already sum to $`1` at $`\xi`.
+Together with {name}`exists_sum_sq_inhomogeneousLittlewoodPaley_le`, the sum of squares of the
+pieces is comparable to $`1`. -/
 theorem exists_one_le_mul_sum_sq_inhomogeneousLittlewoodPaley :
     ∃ L : ℕ, 0 < L ∧ ∀ (N : ℕ) (ξ : E), ‖ξ‖ ≤ 2 ^ N * φ.rIn →
       1 ≤ L * ∑ j ∈ Finset.range (N + 1), φ.inhomogeneousLittlewoodPaley j ξ ^ 2 := by
@@ -662,8 +692,8 @@ theorem exists_one_le_mul_sum_sq_inhomogeneousLittlewoodPaley :
         gcongr
         exact_mod_cast (hL s ξ).trans L.le_succ
 
-/-- At every point only the pieces of index at most some `N` are nonzero, so the weighted squares
-`((2^j)^s ψⱼ ξ)²` are summable. -/
+/-- At every point only the pieces of index at most some $`N` are nonzero, so the weighted squares
+$`((2^j)^s \psi_j \xi)^2` are summable. -/
 theorem summable_rpow_mul_inhomogeneousLittlewoodPaley_sq (s : ℝ) (ξ : E) :
     Summable fun j : ℕ ↦ (((2 : ℝ) ^ j) ^ s * φ.inhomogeneousLittlewoodPaley j ξ) ^ 2 := by
   obtain ⟨N, hN⟩ := φ.exists_le_two_pow_mul_rIn ‖ξ‖
@@ -671,9 +701,9 @@ theorem summable_rpow_mul_inhomogeneousLittlewoodPaley_sq (s : ℝ) (ξ : E) :
   rw [φ.inhomogeneousLittlewoodPaley_eq_zero_of_lt_of_norm_le (by simpa using hj) hN]
   simp
 
-/-- On the support of `ψⱼ`, `(2^j)^t` is bounded by a constant independent of `j` times
-`(1 + ‖ξ‖ ^ 2) ^ (t / 2)`: the reverse of
-`exists_one_add_norm_sq_rpow_le_of_mem_tsupport_inhomogeneousLittlewoodPaley`. -/
+/-- On the support of $`\psi_j`, $`(2^j)^t` is bounded by a constant independent of $`j` times
+$`(1 + \|\xi\|^2)^{t / 2}`: the reverse of
+{name}`exists_one_add_norm_sq_rpow_le_of_mem_tsupport_inhomogeneousLittlewoodPaley`. -/
 theorem exists_rpow_le_mul_one_add_norm_sq_rpow_of_mem_tsupport_inhomogeneousLittlewoodPaley
     (t : ℝ) :
     ∃ c, 0 ≤ c ∧ ∀ (j : ℕ) (ξ : E), ξ ∈ tsupport (φ.inhomogeneousLittlewoodPaley j) →
@@ -690,8 +720,9 @@ theorem exists_rpow_le_mul_one_add_norm_sq_rpow_of_mem_tsupport_inhomogeneousLit
         gcongr
     _ = c * (1 + ‖ξ‖ ^ 2) ^ (t / 2) := by field_simp
 
-/-- **Upper bound for the power-weighted sum of squares.** There is `C`, depending only on `φ` and
-`s`, such that `∑ⱼ ((2^j)^s ψⱼ ξ)² ≤ C ((1 + ‖ξ‖²)^{s/2})²` for every `ξ`. -/
+/-- *Upper bound for the power-weighted sum of squares.* There is $`C`, depending only on {lean}`φ`
+and {lean}`s`, such that $`\sum_j ((2^j)^s \psi_j(\xi))^2 \le C ((1 + \|\xi\|^2)^{s/2})^2` for every
+$`\xi`. -/
 theorem exists_tsum_rpow_mul_inhomogeneousLittlewoodPaley_sq_le (s : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ ξ : E,
       ∑' j : ℕ, (((2 : ℝ) ^ j) ^ s * φ.inhomogeneousLittlewoodPaley j ξ) ^ 2 ≤
@@ -715,9 +746,9 @@ theorem exists_tsum_rpow_mul_inhomogeneousLittlewoodPaley_sq_le (s : ℝ) :
     _ ≤ (A * w) ^ 2 * L := by gcongr; exact hL ξ
     _ = A ^ 2 * L * w ^ 2 := by ring
 
-/-- **Lower bound for the power-weighted sum of squares.** There is `C`, depending only on `φ` and
-`s`, such that `((1 + ‖ξ‖²)^{s/2})² ≤ C ∑ⱼ ((2^j)^s ψⱼ ξ)²` for every `ξ`: the squares `ψⱼ ξ ²` sum
-to at least a positive constant. -/
+/-- *Lower bound for the power-weighted sum of squares.* There is $`C`, depending only on {lean}`φ`
+and {lean}`s`, such that $`((1 + \|\xi\|^2)^{s/2})^2 \le C \sum_j ((2^j)^s \psi_j(\xi))^2` for every
+$`\xi`: the squares $`\psi_j(\xi)^2` sum to at least a positive constant. -/
 theorem exists_one_add_norm_sq_rpow_sq_le_mul_tsum_rpow_mul_inhomogeneousLittlewoodPaley_sq
     (s : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ ξ : E,
@@ -769,8 +800,8 @@ theorem hasCompactSupport_inhomogeneousLittlewoodPaley (j : ℕ) :
     φ.inhomogeneousLittlewoodPaley_eq_zero_of_le_norm
       (not_le.1 (by simpa [mem_closedBall_zero_iff] using hξ)).le
 
-/-- The translates `ζ ↦ ψⱼ (ζ + θ)` of the pieces of the inhomogeneous partition are compactly
-supported. -/
+/-- The translates $`\zeta \mapsto \psi_j (\zeta + \theta)` of the pieces of the inhomogeneous
+partition are compactly supported. -/
 theorem hasCompactSupport_inhomogeneousLittlewoodPaley_comp_add_right (j : ℕ) (θ : E) :
     HasCompactSupport fun ζ ↦ φ.inhomogeneousLittlewoodPaley j (ζ + θ) :=
   (φ.hasCompactSupport_inhomogeneousLittlewoodPaley j).comp_homeomorph (Homeomorph.addRight θ)
@@ -789,8 +820,8 @@ theorem hasTemperateGrowth_ofReal_inhomogeneousLittlewoodPaley (j : ℕ) :
     (fun ξ ↦ (φ.inhomogeneousLittlewoodPaley j ξ : ℂ)).HasTemperateGrowth := by
   fun_prop
 
-/-- **Derivative bounds for the inhomogeneous partition.** The `k`-th derivative of `ψⱼ` is
-bounded by `B / 2^{jk}`, with `B` independent of `j`. -/
+/-- *Derivative bounds for the inhomogeneous partition.* The {lean}`k`-th derivative of $`\psi_j` is
+bounded by $`B / 2^{jk}`, with $`B` independent of $`j`. -/
 theorem exists_norm_iteratedFDeriv_inhomogeneousLittlewoodPaley_le (k : ℕ) :
     ∃ B, 0 ≤ B ∧ ∀ (j : ℕ) (ξ : E),
       ‖iteratedFDeriv ℝ k (φ.inhomogeneousLittlewoodPaley j) ξ‖ ≤ B / (2 ^ j) ^ k := by
@@ -804,9 +835,10 @@ theorem exists_norm_iteratedFDeriv_inhomogeneousLittlewoodPaley_le (k : ℕ) :
     rw [zpow_natCast]
     exact div_le_div_of_nonneg_right (le_max_left B M) (by positivity)
 
-/-- **The cutoffs are a bounded family of symbols of order zero.** The `k`-th derivative of `ψⱼ`
-satisfies `‖D^k ψⱼ ξ‖ (1 + ‖ξ‖) ^ k ≤ B` with `B` independent of `j`: the factor `2^{-jk}` from the
-derivative compensates `1 + ‖ξ‖ ≤ 2^j (1 + φ.rOut)` on the support of `ψⱼ`. -/
+/-- *The cutoffs are a bounded family of symbols of order zero.* The {lean}`k`-th derivative of
+$`\psi_j` satisfies $`\|D^k \psi_j \xi\| (1 + \|\xi\|)^k \le B` with $`B` independent of $`j`: the
+factor $`2^{-jk}` from the derivative compensates the bound of $`1 + \|\xi\|` by $`2^j` times $`1 +`
+{lean}`φ.rOut` on the support of $`\psi_j`. -/
 theorem exists_norm_iteratedFDeriv_inhomogeneousLittlewoodPaley_mul_le (k : ℕ) :
     ∃ B, 0 ≤ B ∧ ∀ (j : ℕ) (ξ : E),
       ‖iteratedFDeriv ℝ k (φ.inhomogeneousLittlewoodPaley j) ξ‖ * (1 + ‖ξ‖) ^ k ≤ B := by
@@ -829,8 +861,9 @@ theorem exists_norm_iteratedFDeriv_inhomogeneousLittlewoodPaley_mul_le (k : ℕ)
       norm_zero, zero_mul]
     positivity
 
-/-- The bound `exists_norm_iteratedFDeriv_inhomogeneousLittlewoodPaley_mul_le` with the Japanese
-bracket weight: `‖D^k ψⱼ ξ‖ (1 + ‖ξ‖ ^ 2) ^ (k / 2) ≤ B` with `B` independent of `j`. -/
+/-- The bound {name}`exists_norm_iteratedFDeriv_inhomogeneousLittlewoodPaley_mul_le` with the
+Japanese bracket weight: $`\|D^k \psi_j \xi\| (1 + \|\xi\|^2)^{k / 2} \le B` with $`B` independent
+of $`j`. -/
 theorem exists_norm_iteratedFDeriv_inhomogeneousLittlewoodPaley_mul_rpow_le (k : ℕ) :
     ∃ B, 0 ≤ B ∧ ∀ (j : ℕ) (ξ : E),
       ‖iteratedFDeriv ℝ k (φ.inhomogeneousLittlewoodPaley j) ξ‖ *

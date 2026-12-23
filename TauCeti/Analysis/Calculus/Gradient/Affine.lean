@@ -11,29 +11,34 @@ import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import Mathlib.Analysis.Normed.MulAction
 import TauCeti.Analysis.Calculus.Gradient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gradients under translations and scalings of the variable
 
-For a scalar function `f` on a Hilbert space, composing with a translation of the variable
-translates the gradient, and composing with the scaling `y ↦ c • y` scales the gradient by
-`conj c` and evaluates it at `c • x`. These are the gradient forms of Mathlib's
-`fderiv_comp_add_right`, `fderiv_comp_sub` and `fderiv_comp_smul`, and like them they need no
-differentiability hypothesis: both sides vanish where `f` is not differentiable.
+For a scalar function $`f` on a Hilbert space, composing with a translation of the variable
+translates the gradient, and composing with the scaling $`y \mapsto c \cdot y` scales the gradient
+by $`\operatorname{conj}(c)` and evaluates it at $`c \cdot x`. These are the gradient forms of
+Mathlib's {name}`fderiv_comp_add_right`, {name}`fderiv_comp_sub` and {name}`fderiv_comp_smul`, and
+like them they need no differentiability hypothesis: both sides vanish where $`f` is not
+differentiable.
 
-Together with the homogeneity `TauCeti.gradient_const_smul` they give the gradient of a rescaled
-function `y ↦ c f (a • (y - b))`, the form in which a problem instance is moved to a prescribed
-starting point and scale.
+Together with the homogeneity {name}`TauCeti.gradient_const_smul` they give the gradient of a
+rescaled function $`y \mapsto c f (a \cdot (y - b))`, the form in which a problem instance is moved
+to a prescribed starting point and scale.
 
 ## Main statements
 
-* `TauCeti.gradient_comp_add_right`: `∇ (fun y ↦ f (y + a)) x = ∇ f (x + a)`.
-* `TauCeti.gradient_comp_sub`: `∇ (fun y ↦ f (y - a)) x = ∇ f (x - a)`.
-* `TauCeti.gradient_comp_smul`: `∇ (fun y ↦ f (c • y)) x = conj c • ∇ f (c • x)`.
-* `TauCeti.gradient_mul_comp_smul_sub`:
-  `∇ (fun y ↦ c * f (a • (y - b))) x = (conj c * conj a) • ∇ f (a • (x - b))`.
-* `LipschitzWith.gradient_sq_mul_comp_inv_smul_sub`: over `ℝ`, the rescaling
-  `y ↦ s² φ(s⁻¹ (y - x₀))` keeps the Lipschitz constant of the gradient.
+* {forward}`TauCeti.gradient_comp_add_right`: $`\nabla (y \mapsto f(y + a))(x) = \nabla f(x + a)`.
+* {forward}`TauCeti.gradient_comp_sub`: $`\nabla (y \mapsto f(y - a))(x) = \nabla f(x - a)`.
+* {forward}`TauCeti.gradient_comp_smul`:
+  $`\nabla (y \mapsto f(c \cdot y))(x) = \operatorname{conj}(c) \cdot \nabla f(c \cdot x)`.
+* {forward}`TauCeti.gradient_mul_comp_smul_sub`:
+  $`\nabla (y \mapsto c \, f(a \cdot (y - b)))(x) = (\operatorname{conj}(c) \operatorname{conj}(a)) \cdot \nabla f(a \cdot (x - b))`.
+* {forward}`LipschitzWith.gradient_sq_mul_comp_inv_smul_sub`: over $`\mathbb{R}`, the rescaling
+  $`y \mapsto s^2 \varphi(s^{-1} (y - x_0))` keeps the Lipschitz constant of the gradient.
 -/
 
 public section
@@ -46,29 +51,29 @@ namespace TauCeti
 variable {𝕜 F : Type*} [RCLike 𝕜] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
   [CompleteSpace F]
 
-/-- Translating the variable translates the gradient: `∇ (fun y ↦ f (y + a)) x = ∇ f (x + a)`.
+/-- Translating the variable translates the gradient: {lean}`∇ (fun y ↦ f (y + a)) x = ∇ f (x + a)`.
 No differentiability hypothesis is needed. -/
 theorem gradient_comp_add_right (f : F → 𝕜) (a x : F) :
     ∇ (fun y ↦ f (y + a)) x = ∇ f (x + a) := by
   rw [gradient, gradient, fderiv_comp_add_right]
 
-/-- Translating the variable translates the gradient: `∇ (fun y ↦ f (y - a)) x = ∇ f (x - a)`.
+/-- Translating the variable translates the gradient: {lean}`∇ (fun y ↦ f (y - a)) x = ∇ f (x - a)`.
 No differentiability hypothesis is needed. -/
 theorem gradient_comp_sub (f : F → 𝕜) (a x : F) :
     ∇ (fun y ↦ f (y - a)) x = ∇ f (x - a) := by
   rw [gradient, gradient, fderiv_comp_sub]
 
-/-- Scaling the variable by `c` scales the gradient by `conj c`:
-`∇ (fun y ↦ f (c • y)) x = conj c • ∇ f (c • x)`. Over `ℝ` the conjugation is the identity. No
-differentiability hypothesis is needed. -/
+/-- Scaling the variable by {lean}`c` scales the gradient by {lean}`conj c`:
+{lean}`∇ (fun y ↦ f (c • y)) x = conj c • ∇ f (c • x)`. Over $`\mathbb{R}` the conjugation is the
+identity. No differentiability hypothesis is needed. -/
 theorem gradient_comp_smul (c : 𝕜) (f : F → 𝕜) (x : F) :
     ∇ (fun y ↦ f (c • y)) x = conj c • ∇ f (c • x) := by
   apply (toDual 𝕜 F).injective
   rw [toDual_gradient, fderiv_comp_smul, map_smulₛₗ, toDual_gradient, RCLike.conj_conj]
 
-/-- **The gradient of a rescaled function.** The gradient of `y ↦ c f (a • (y - b))` at `x` is
-`(conj c * conj a) • ∇ f (a • (x - b))`. Over `ℝ` the conjugations are the identity. No
-differentiability hypothesis is needed. -/
+/-- *The gradient of a rescaled function.* The gradient of $`y \mapsto c f (a \cdot (y - b))` at
+{lean}`x` is {lean}`(conj c * conj a) • ∇ f (a • (x - b))`. Over $`\mathbb{R}` the conjugations are
+the identity. No differentiability hypothesis is needed. -/
 theorem gradient_mul_comp_smul_sub (c a : 𝕜) (f : F → 𝕜) (b x : F) :
     ∇ (fun y ↦ c * f (a • (y - b))) x = (conj c * conj a) • ∇ f (a • (x - b)) := by
   have h : (fun y ↦ c * f (a • (y - b))) = c • fun y ↦ f (a • (y - b)) := by
@@ -77,8 +82,9 @@ theorem gradient_mul_comp_smul_sub (c a : 𝕜) (f : F → 𝕜) (b x : F) :
   rw [h, gradient_const_smul, gradient_comp_sub (fun z ↦ f (a • z)), gradient_comp_smul,
     smul_smul]
 
-/-- **Rescaling keeps the Lipschitz constant of the gradient.** If `∇ φ` is `L`-Lipschitz, so is
-the gradient of `y ↦ s² φ(s⁻¹ (y - x₀))`, for every `s` and `x₀`. -/
+/-- *Rescaling keeps the Lipschitz constant of the gradient.* If $`\nabla \varphi` is
+{lean}`L`-Lipschitz, so is the gradient of $`y \mapsto s^2 \varphi(s^{-1} (y - x_0))`, for every
+{lean}`s` and {lean}`x₀`. -/
 theorem _root_.LipschitzWith.gradient_sq_mul_comp_inv_smul_sub {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [CompleteSpace E] {φ : E → ℝ} {L : ℝ≥0}
     (hφ : LipschitzWith L (∇ φ)) (s : ℝ) (x₀ : E) :

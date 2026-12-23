@@ -13,17 +13,21 @@ import Mathlib.Analysis.Calculus.FDeriv.Congr
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 
+set_option doc.verso true
+
 /-!
 # The Hessian Piola identity
 
-At a point where a real function `u` is `C³`, the adjugate of its Hessian has divergence-free
-rows. For a scalar perturbation `v` that is `C²` at the point, the scalar divergence of the
-cofactor flux `adj(Hess u) ∇v` is `trace (adj(Hess u) * Hess v)`. Divergence is the trace of the
-Fréchet derivative, and the Hessian is `TauCeti.hessianOperator` in an orthonormal basis.
-The identities include singular Hessians and the zero-dimensional case.
+At a point where a real function $`u` is $`C^3`, the adjugate of its Hessian has divergence-free
+rows. For a scalar perturbation $`v` that is $`C^2` at the point, the scalar divergence of the
+cofactor flux $`\operatorname{adj}(\operatorname{Hess} u) \nabla v` is
+$`\operatorname{trace}(\operatorname{adj}(\operatorname{Hess} u) \cdot \operatorname{Hess} v)`.
+Divergence is the trace of the Fréchet derivative, and the Hessian is
+{name}`TauCeti.hessianOperator` in an orthonormal basis. The identities include singular Hessians
+and the zero-dimensional case.
 
-The row-cancellation argument is adapted from the smooth Piola theorem in the
-[KLS formalization](https://github.com/human-ai-mathematics/kls-lean/blob/65810c73f9dd7945fc646ab484cb19d673f5291d/formalization/FunctionalInequalities/Analysis/Matrix/Piola.lean).
+The row-cancellation argument is adapted from the smooth Piola theorem in the [KLS
+formalization](https://github.com/human-ai-mathematics/kls-lean/blob/65810c73f9dd7945fc646ab484cb19d673f5291d/formalization/FunctionalInequalities/Analysis/Matrix/Piola.lean).
 -/
 
 public section
@@ -36,7 +40,7 @@ namespace OrthonormalBasis
 variable {ι E : Type*} [Fintype ι] [DecidableEq ι]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-/-- At a point where a function is `C³`, the rows of its adjugate Hessian are divergence free. -/
+/-- At a point where a function is $`C^3`, the rows of its adjugate Hessian are divergence free. -/
 theorem sum_fderiv_adjugate_hessianOperator_eq_zero (b : OrthonormalBasis ι ℝ E)
     {u : E → ℝ} {x : E} (hu : ContDiffAt ℝ 3 u x) (i : ι) :
     ∑ j, fderiv ℝ (fun y ↦

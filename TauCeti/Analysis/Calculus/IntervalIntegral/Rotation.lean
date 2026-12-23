@@ -11,23 +11,27 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Probability.Distributions.Fernique
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Increments along a quarter rotation
 
-For `(x, y) ∈ E × E` and the rotation
-`R θ (x, y) = (cos θ • x + sin θ • y, -sin θ • x + cos θ • y)`
-(`ContinuousLinearMap.rotation`), the first coordinate of `R θ (x, y)` runs along a quarter
-circle from `x` (at `θ = 0`) to `y` (at `θ = π / 2`) with velocity the second coordinate. By the
-fundamental theorem of calculus, the increment of a `C¹` function `f` between `x` and `y` is
+For $`(x, y) \in E \times E` and the rotation
+$`R \theta (x, y) = (\cos \theta \cdot x + \sin \theta \cdot y, -\sin \theta \cdot x + \cos \theta \cdot y)`
+({name}`ContinuousLinearMap.rotation`), the first coordinate of $`R \theta (x, y)` runs along a
+quarter circle from $`x` (at $`\theta = 0`) to $`y` (at $`\theta = \pi / 2`) with velocity the
+second coordinate. By the fundamental theorem of calculus, the increment of a $`C^1` function $`f`
+between $`x` and $`y` is
 
-`f y - f x = ∫ θ in 0..π/2, f' (R θ (x, y)).1 (R θ (x, y)).2`.
+$`f(y) - f(x) = \int_{0}^{\pi/2} f'\big(R(\theta, (x, y))_1\big)\big(R(\theta, (x, y))_2\big) \, d\theta`.
 
 This is the interpolation identity behind the Maurey–Pisier proof of Gaussian concentration.
 
 ## Main results
 
-* `ContDiff.sub_eq_integral_fderiv_rotation`: the identity above.
+* {forward}`ContDiff.sub_eq_integral_fderiv_rotation`: the identity above.
 -/
 
 public section
@@ -37,10 +41,10 @@ open Real
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **The Gaussian interpolation identity.** The first coordinate of the rotation of `(x, y)`
-by `θ` runs from `x` (at `θ = 0`) to `y` (at `θ = π / 2`) with velocity the second coordinate,
-so the increment of a `C¹` function between `x` and `y` is the integral of its derivative along
-this quarter circle. -/
+/-- *The Gaussian interpolation identity.* The first coordinate of the rotation of $`(x, y)` by
+$`\theta` runs from $`x` (at $`\theta = 0`) to $`y` (at $`\theta = \pi / 2`) with velocity the
+second coordinate, so the increment of a $`C^1` function between $`x` and $`y` is the integral of
+its derivative along this quarter circle. -/
 theorem ContDiff.sub_eq_integral_fderiv_rotation {f : E → F} (hf : ContDiff ℝ 1 f)
     (p : E × E) :
     f p.2 - f p.1 = ∫ θ in (0)..(π / 2),

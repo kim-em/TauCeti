@@ -10,24 +10,28 @@ public import Mathlib.Analysis.Calculus.FDeriv.Add
 public import Mathlib.Topology.MetricSpace.ProperSpace.Real
 public import TauCeti.Topology.Compactness.Normed
 import Mathlib.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform derivative bounds on a strip of the plane
 
-Let `k l : ℝ × ℝ → Y` be `C¹` maps on a strip `|u.1| < r` into a real normed space. Suppose both
-have derivative `A` along the segment `{0} × [a, b]`, agree off the slab `a ≤ u.2 ≤ b`, and that
-the derivative of `l` is invariant under translation in the second coordinate. Then on a thinner
-strip both derivatives are within `ε` of `A` (`TauCeti.exists_pos_forall_norm_fderiv_sub_lt`).
+Let $`k l : \mathbb{R} \times \mathbb{R} \to Y` be $`C^1` maps on a strip $`|u_1| < r` into a real
+normed space. Suppose both have derivative $`A` along the segment $`\{0\} \times [a, b]`, agree off
+the slab $`a \le u_2 \le b`, and that the derivative of $`l` is invariant under translation in the
+second coordinate. Then on a thinner strip both derivatives are within $`\varepsilon` of $`A`
+({forward}`TauCeti.exists_pos_forall_norm_fderiv_sub_lt`).
 
 Over the compact segment this is continuity of the derivatives together with the tube lemma
-(`IsCompact.eventually_forall_of_forall_eventually`). Off the slab the derivative of `k` is that of
-`l`, which is read back at one of the ends of the segment by the translation invariance.
+({name}`IsCompact.eventually_forall_of_forall_eventually`). Off the slab the derivative of $`k` is
+that of $`l`, which is read back at one of the ends of the segment by the translation invariance.
 
-A map on `(a, b) × ℝ` whose derivative has norm at most `C` has slices that vary
-`C`-Lipschitz continuously in the first coordinate
-(`TauCeti.dist_le_mul_abs_sub_of_norm_fderiv_le`), by the mean value inequality.
+A map on $`(a, b) \times \mathbb{R}` whose derivative has norm at most $`C` has slices that vary
+$`C`-Lipschitz continuously in the first coordinate
+({forward}`TauCeti.dist_le_mul_abs_sub_of_norm_fderiv_le`), by the mean value inequality.
 
-This is the uniform estimate behind straightening a concordance near an arc: there `k` and `l` are
+This is the uniform estimate behind straightening a concordance near an arc: there $`k` and $`l` are
 the concordance and the standard strip read in coordinates, which agree near the two ends of the
 time interval.
 -/
@@ -38,10 +42,10 @@ open Set
 
 namespace TauCeti
 
-/-- **Uniform derivative bounds on a strip.** Let `k` and `l` be `C¹` on the strip `|u.1| < r`,
-equal off the slab `a ≤ u.2 ≤ b`, with derivative `A` along the segment `{0} × [a, b]`, and with
-the derivative of `l` independent of the second coordinate. Then on a thinner strip both
-derivatives are within `ε` of `A`. -/
+/-- *Uniform derivative bounds on a strip.* Let {lean}`k` and {lean}`l` be $`C^1` on the strip
+$`|u_1| < r`, equal off the slab $`a \le u_2 \le b`, with derivative {lean}`A` along the segment
+$`\{0\} \times [a, b]`, and with the derivative of {lean}`l` independent of the second coordinate.
+Then on a thinner strip both derivatives are within {lean}`ε` of {lean}`A`. -/
 theorem exists_pos_forall_norm_fderiv_sub_lt {Y : Type*} [NormedAddCommGroup Y]
     [NormedSpace ℝ Y] {k l : ℝ × ℝ → Y} {r a b ε : ℝ} {A : ℝ × ℝ →L[ℝ] Y} (hr : 0 < r)
     (hab : a ≤ b) (hε : 0 < ε) (hkC : ContDiffOn ℝ 1 k {u | |u.1| < r})
@@ -88,8 +92,9 @@ theorem exists_pos_forall_norm_fderiv_sub_lt {Y : Type*} [NormedAddCommGroup Y]
     have := (hρ₁O hu₁ b ⟨hab, le_rfl⟩).2.2
     exact ⟨this, this⟩
 
-/-- On a strip `(a, b) × ℝ` where the derivative of `u` is bounded by `C ≥ 0`, the loops depend
-`C`-Lipschitz continuously on `s` in the uniform distance. -/
+/-- On a strip $`(a, b) \times \mathbb{R}` where the derivative of {lean}`u` is bounded by
+$`C \ge 0`, the loops depend {lean}`C`-Lipschitz continuously on {lean}`s` in the uniform distance.
+-/
 theorem dist_le_mul_abs_sub_of_norm_fderiv_le {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] {u : ℝ × ℝ → V} {a b C : ℝ}
     (hu : DifferentiableOn ℝ u (Ioo a b ×ˢ univ)) (hC : ∀ z ∈ Ioo a b ×ˢ univ, ‖fderiv ℝ u z‖ ≤ C)

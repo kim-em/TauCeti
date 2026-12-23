@@ -8,16 +8,20 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.ImplicitFunction.ProdDomain
 import Mathlib.Analysis.Calculus.FDeriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular perturbations of invertible linear equations
 
-`ContinuousLinearEquiv.exists_hasStrictDerivAt_apply_add_smul_eq` solves
-`T x + ε R(ε, x) = T x₀` near `ε = 0`, and computes the strict derivative of the solution.
-Only strict differentiability of `R` at `(0, x₀)` is needed. This is useful when the perturbation
-itself depends on a previously constructed, strictly differentiable solution.
+{forward}`ContinuousLinearEquiv.exists_hasStrictDerivAt_apply_add_smul_eq` solves
+$`T x + \varepsilon R(\varepsilon, x) = T x_0` near $`\varepsilon = 0`, and computes the strict
+derivative of the solution. Only strict differentiability of $`R` at $`(0, x_0)` is needed. This is
+useful when the perturbation itself depends on a previously constructed, strictly differentiable
+solution.
 
-The proof uses Mathlib's `HasStrictFDerivAt.implicitFunctionOfProdDomain`.
+The proof uses Mathlib's {name}`HasStrictFDerivAt.implicitFunctionOfProdDomain`.
 -/
 
 public section
@@ -27,10 +31,10 @@ open scoped Topology
 
 namespace ContinuousLinearEquiv
 
-/-- A regular perturbation of an invertible linear equation: if `T : X ≃L[𝕜] Y` and `R` is
-strictly differentiable at `(0, x₀)` over a complete nontrivially normed field `𝕜`, the equation
-`T x + ε R(ε, x) = T x₀` has a solution
-`x = φ ε` for `ε` near `0`, with `φ 0 = x₀` and `φ' 0 = -T⁻¹ (R (0, x₀))`. -/
+/-- A regular perturbation of an invertible linear equation: if {lean}`T : X ≃L[𝕜] Y` and {lean}`R`
+is strictly differentiable at $`(0, x_0)` over a complete nontrivially normed field {lean}`𝕜`, the
+equation $`T x + \varepsilon R(\varepsilon, x) = T x_0` has a solution $`x = \varphi \varepsilon`
+for $`\varepsilon` near $`0`, with $`\varphi 0 = x_0` and $`\varphi' 0 = -T^{-1} (R (0, x_0))`. -/
 theorem exists_hasStrictDerivAt_apply_add_smul_eq {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     [CompleteSpace 𝕜] {X Y : Type*} [NormedAddCommGroup X]
     [NormedSpace 𝕜 X] [CompleteSpace X] [NormedAddCommGroup Y] [NormedSpace 𝕜 Y]

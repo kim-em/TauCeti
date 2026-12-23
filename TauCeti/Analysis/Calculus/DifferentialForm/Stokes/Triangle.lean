@@ -10,12 +10,14 @@ public import TauCeti.Analysis.Green.Affine.Triangle
 import TauCeti.Analysis.Normed.Module.Alternating.Complex
 import Mathlib.Analysis.Convex.Topology
 
+set_option doc.verso true
+
 /-!
 # Stokes' theorem on a triangle
 
 Green's theorem gives Stokes' theorem for a continuously differentiable one-form on
 a neighborhood of a positively oriented triangle in the complex plane. The area integral
-uses the ordered basis `(1, I)`, and the boundary uses the three directed segments.
+uses the ordered basis $`(1, I)`, and the boundary uses the three directed segments.
 
 ## References
 

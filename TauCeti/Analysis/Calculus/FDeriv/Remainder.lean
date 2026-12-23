@@ -19,70 +19,77 @@ import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
 import TauCeti.Topology.Compactness.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The punctured remainder form of the Fréchet derivative
 
-A map `f` has Fréchet derivative `L` at `x` exactly when the relative remainder
-`‖f (x + h) - f x - L h‖ / ‖h‖` tends to `0` as `h → 0` with `h ≠ 0`. This is
-Mathlib's `hasFDerivAt_iff_isLittleO_nhds_zero` with the increment `0` removed from the filter,
-which is the form in which difference quotients are usually compared. For relative derivatives
-`HasFDerivWithinAt f L s x`, `HasFDerivWithinAt.exists_ball_remainder_le` extracts the quantitative
-ball bound `‖f y - f x - L (y - x)‖ ≤ ε * ‖y - x‖` on `ball x δ ∩ s`, and
-`HasFDerivWithinAt.exists_ball_dist_le_add_one_mul` deduces the `(‖L‖ + 1)` distance bound at `x`.
-The nonlinear remainder `h ↦ f (x + h) - L h` of `f` at `x` has derivative zero at the origin
-(`HasFDerivAt.hasFDerivAt_comp_add_sub_zero`).
+A map $`f` has Fréchet derivative $`L` at $`x` exactly when the relative remainder
+$`\|f (x + h) - f x - L h\| / \|h\|` tends to $`0` as $`h \to 0` with $`h \ne 0`. This is Mathlib's
+{name}`hasFDerivAt_iff_isLittleO_nhds_zero` with the increment $`0` removed from the filter, which
+is the form in which difference quotients are usually compared. For relative derivatives
+$`\operatorname{HasFDerivWithinAt}(f, L, s, x)`,
+{forward}`HasFDerivWithinAt.exists_ball_remainder_le` extracts the quantitative ball bound
+$`\|f(y) - f(x) - L(y - x)\| \le \varepsilon \|y - x\|` on $`\operatorname{ball}(x, \delta) \cap s`,
+and {forward}`HasFDerivWithinAt.exists_ball_dist_le_add_one_mul` deduces the $`(\|L\| + 1)` distance
+bound at $`x`. The nonlinear remainder $`h \mapsto f (x + h) - L h` of $`f` at $`x` has derivative
+zero at the origin ({forward}`HasFDerivAt.hasFDerivAt_comp_add_sub_zero`).
 
-For a family of maps `F p` that is jointly `C¹` at the graph of `x`, the remainder is moreover
-small uniformly over a compact set `K` of parameters `p`, at base points `x p` depending
-continuously on `p`:
-`‖F p (x p + h) - F p (x p) - fderiv ℝ (F p) (x p) h‖ ≤ ε ‖h‖` for all `‖h‖ ≤ δ`
-(`IsCompact.exists_pos_forall_norm_sub_sub_fderiv_le`). This follows from the mean value
-inequality and the uniform continuity of the derivative at the compact graph of `x`
-(`IsCompact.exists_pos_forall_norm_fderiv_sub_le`). It is the
-form in which a time-dependent vector field is linearized along a periodic orbit.
-In particular `F p` is Lipschitz with a constant independent of `p ∈ K` on balls of a radius
-independent of `p` about `x p` (`IsCompact.exists_pos_forall_norm_sub_le_mul_norm_sub`), and so
-Lipschitz at `x p` (`IsCompact.exists_pos_forall_norm_sub_le_mul`).
+For a family of maps $`F(p)` that is jointly $`C^1` at the graph of $`x`, the remainder is moreover
+small uniformly over a compact set $`K` of parameters $`p`, at base points $`x(p)` depending
+continuously on $`p`:
+$`\|F(p)(x(p) + h) - F(p)(x(p)) - \operatorname{fderiv}_{\mathbb{R}}(F(p))(x(p))(h)\| \le \varepsilon \|h\|`
+for all $`\|h\| \le \delta` ({forward}`IsCompact.exists_pos_forall_norm_sub_sub_fderiv_le`). This
+follows from the mean value inequality and the uniform continuity of the derivative at the compact
+graph of $`x` ({forward}`IsCompact.exists_pos_forall_norm_fderiv_sub_le`). It is the form in which a
+time-dependent vector field is linearized along a periodic orbit. In particular $`F(p)` is Lipschitz
+with a constant independent of $`p \in K` on balls of a radius independent of $`p` about $`x(p)`
+({forward}`IsCompact.exists_pos_forall_norm_sub_le_mul_norm_sub`), and so Lipschitz at $`x(p)`
+({forward}`IsCompact.exists_pos_forall_norm_sub_le_mul`).
 
-For a family that is jointly `C²` at the graph of `x` the remainder is quadratic, uniformly over
-`K`, in the two-point form
-`‖F p (x p + a) - F p (x p + b) - fderiv ℝ (F p) (x p) (a - b)‖ ≤ L max ‖a‖ ‖b‖ ‖a - b‖`
-(`IsCompact.exists_pos_forall_norm_sub_sub_fderiv_sub_le_mul`). This is the bound on the nonlinear
-part of a map that a Newton iteration needs.
+For a family that is jointly $`C^2` at the graph of $`x` the remainder is quadratic, uniformly over
+$`K`, in the two-point form
+$`\|F(p)(x(p) + a) - F(p)(x(p) + b) - \operatorname{fderiv}_{\mathbb{R}}(F(p))(x(p))(a - b)\| \le L \max(\|a\|, \|b\|) \|a - b\|`
+({forward}`IsCompact.exists_pos_forall_norm_sub_sub_fderiv_sub_le_mul`). This is the bound on the
+nonlinear part of a map that a Newton iteration needs.
 
-All of these assume regularity only at the points `(p, x p)`, `p ∈ K`. Since `C^k` regularity at
-a point holds near it, it then holds on a neighbourhood of uniform radius about the compact graph,
-which is where the mean value inequality is applied.
+All of these assume regularity only at the points $`(p, x(p))`, $`p \in K`. Since $`C^k` regularity
+at a point holds near it, it then holds on a neighbourhood of uniform radius about the compact
+graph, which is where the mean value inequality is applied.
 
-If `g` has derivative `g'` within `s` and `g'` is `α`-Hölder with constant `H` on `s`, then along
-a segment from `x` to `x + w` in `s` the first-order remainder is at most `H ‖w‖^(1 + α)`
-(`HolderOnWith.norm_image_sub_sub_le_of_hasFDerivWithinAt`).
+If $`g` has derivative $`g'` within $`s` and $`g'` is $`\alpha`-Hölder with constant $`H` on $`s`,
+then along a segment from $`x` to $`x + w` in $`s` the first-order remainder is at most
+$`H \|w\|^{1 + \alpha}` ({forward}`HolderOnWith.norm_image_sub_sub_le_of_hasFDerivWithinAt`).
 
-For a map `g` whose derivative is `L`-Lipschitz on the whole space the remainder is bounded
-globally, with an explicit constant: `‖g (a + b) - g a - Dg(a) b‖ ≤ L ‖b‖²`
-(`LipschitzWith.norm_add_sub_sub_fderiv_le`, the case `α = 1`, `s = univ`), and between two points
-of a convex set on which the derivative is `L`-Lipschitz the remainder is at most `L ‖y - x‖²`
-(`LipschitzOnWith.norm_sub_sub_fderiv_le`). More generally, if
-`g` is differentiable on the closed ball of radius `‖b‖` about `a` and `‖Dg(a + w) - M‖ ≤ φ ‖w‖`
-for `‖w‖ ≤ ‖b‖`, with `M` continuous linear and `φ` monotone on `[0, ‖b‖]`, then
-`‖g (a + b) - g a - M b‖ ≤ ∫₀^‖b‖ φ` (`TauCeti.norm_add_sub_sub_le_integral`). The case
-`M = Dg(a)` bounds the remainder (`TauCeti.norm_add_sub_sub_fderiv_le_integral`), and `M = 0`
-bounds the increment `‖g (a + b) - g a‖`. A `C²` map with
-bounded second derivative has a Lipschitz derivative (`ContDiff.exists_lipschitzWith_fderiv`). If
-`g` is `C²` with `L`-Lipschitz second derivative, the remainder `p ↦ g (p + b) - g p - Dg(p) b` is
-`L ‖b‖²`-Lipschitz, because the second derivative is symmetric
-(`LipschitzWith.norm_add_sub_sub_fderiv_sub_add_sub_sub_fderiv_le`).
-These are the estimates that make superposition operators differentiable on Hölder spaces.
+For a map $`g` whose derivative is $`L`-Lipschitz on the whole space the remainder is bounded
+globally, with an explicit constant: $`\|g(a + b) - g(a) - Dg(a)\, b\| \le L \|b\|^2`
+({forward}`LipschitzWith.norm_add_sub_sub_fderiv_le`, the case $`\alpha = 1`,
+$`s = \operatorname{univ}`), and between two points of a convex set on which the derivative is
+$`L`-Lipschitz the remainder is at most $`L \|y - x\|^2`
+({forward}`LipschitzOnWith.norm_sub_sub_fderiv_le`). More generally, if $`g` is differentiable on
+the closed ball of radius $`\|b\|` about $`a` and $`\|Dg(a + w) - M\| \le \varphi(\|w\|)` for
+$`\|w\| \le \|b\|`, with $`M` continuous linear and $`\varphi` monotone on $`[0, \|b\|]`, then
+$`\|g(a + b) - g(a) - M b\| \le \int_0^{\|b\|} \varphi`
+({forward}`TauCeti.norm_add_sub_sub_le_integral`). The case $`M = Dg(a)` bounds the remainder
+({forward}`TauCeti.norm_add_sub_sub_fderiv_le_integral`), and $`M = 0` bounds the increment
+$`\|g (a + b) - g a\|`. A $`C^2` map with bounded second derivative has a Lipschitz derivative
+({forward}`ContDiff.exists_lipschitzWith_fderiv`). If $`g` is $`C^2` with $`L`-Lipschitz second
+derivative, the remainder $`p \mapsto g(p + b) - g(p) - Dg(p)\, b` is $`L \|b\|^2`-Lipschitz,
+because the second derivative is symmetric
+({forward}`LipschitzWith.norm_add_sub_sub_fderiv_sub_add_sub_sub_fderiv_le`). These are the
+estimates that make superposition operators differentiable on Hölder spaces.
 
-Strict differentiability of `f : E × F → G` at a single point `(c₀, z₀)` already gives a Lipschitz
-bound in the second variable, uniform in the first, with any constant exceeding the norm of the
-partial derivative in the second variable
-(`HasStrictFDerivAt.exists_mem_nhds_eventually_lipschitzOnWith_prodMk_of_nnNorm_lt`). When that
-partial derivative vanishes the constant can be taken arbitrarily small. In particular, for a
-`C^n` family `V c` with `C^n` base points `x c`, the remainders `z ↦ V c (x c + z) - A z` against
-the derivative `A` of `V c₀` at `x c₀` are `ε`-Lipschitz on one neighbourhood of `0` for all `c`
-near `c₀` (`ContDiffAt.exists_mem_nhds_eventually_lipschitzOnWith_comp_add_sub`). This is how the
+Strict differentiability of $`f : E \times F \to G` at a single point $`(c_0, z_0)` already gives a
+Lipschitz bound in the second variable, uniform in the first, with any constant exceeding the norm
+of the partial derivative in the second variable
+({forward}`HasStrictFDerivAt.exists_mem_nhds_eventually_lipschitzOnWith_prodMk_of_nnNorm_lt`). When
+that partial derivative vanishes the constant can be taken arbitrarily small. In particular, for a
+$`C^n` family $`V(c)` with $`C^n` base points $`x(c)`, the remainders
+$`z \mapsto V(c)(x(c) + z) - A(z)` against the derivative $`A` of $`V c_0` at $`x c_0` are
+$`\varepsilon`-Lipschitz on one neighbourhood of $`0` for all $`c` near $`c_0`
+({forward}`ContDiffAt.exists_mem_nhds_eventually_lipschitzOnWith_comp_add_sub`). This is how the
 nonlinear remainders of a family of vector fields at a family of zeros are made uniformly small.
 -/
 
@@ -96,8 +103,8 @@ namespace TauCeti
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {L : E →L[𝕜] F} {x : E}
 
-/-- The punctured remainder form of a Fréchet derivative: `f` has derivative `L` at `x` exactly
-when `‖f (x + h) - f x - L h‖ / ‖h‖ → 0` as `h → 0`, `h ≠ 0`. -/
+/-- The punctured remainder form of a Fréchet derivative: {lean}`f` has derivative {lean}`L` at
+{lean}`x` exactly when $`\|f (x + h) - f x - L h\| / \|h\| \to 0` as $`h \to 0`, $`h \ne 0`. -/
 theorem hasFDerivAt_iff_tendsto_norm_div_nhdsNE :
     HasFDerivAt f L x ↔ Tendsto (fun h ↦ ‖f (x + h) - f x - L h‖ / ‖h‖) (𝓝[≠] 0) (𝓝 0) := by
   -- The remainder vanishes at `h = 0`, so the point `0` can be removed from the filter.
@@ -109,23 +116,26 @@ theorem hasFDerivAt_iff_tendsto_norm_div_nhdsNE :
   rw [hpunct, ← Asymptotics.isLittleO_norm_norm,
     Asymptotics.isLittleO_iff_tendsto (by simp +contextual)]
 
-/-- If the linear-approximation error `‖f y - f x - L (y - x)‖` is at most `‖y - x‖`, then
-`dist (f y) (f x) ≤ (‖L‖ + 1) * dist y x`. -/
+/-- If the linear-approximation error {lean}`‖f y - f x - L (y - x)‖` is at most $`\|y - x\|`, then
+{lean}`dist (f y) (f x) ≤ (‖L‖ + 1) * dist y x`. -/
 theorem _root_.ContinuousLinearMap.dist_le_add_one_mul_of_norm_sub_le (L : E →L[𝕜] F) {y : E}
     (h : ‖f y - f x - L (y - x)‖ ≤ ‖y - x‖) :
     dist (f y) (f x) ≤ (‖L‖ + 1) * dist y x := by
   rw [dist_eq_norm, dist_eq_norm, ← sub_add_cancel (f y - f x) (L (y - x))]
   exact (norm_add_le _ _).trans (by nlinarith [L.le_opNorm (y - x), norm_nonneg L])
 
-/-- Quantitative `δ`-ball remainder bound for `HasFDerivWithinAt`: for every `ε > 0`, there
-exists `δ > 0` such that `‖f y - f x - L (y - x)‖ ≤ ε * ‖y - x‖` for all `y ∈ ball x δ ∩ s`. -/
+/-- Quantitative $`\delta`-ball remainder bound for {name}`HasFDerivWithinAt`: for every
+$`\varepsilon > 0`, there exists $`\delta > 0` such that
+$`\|f(y) - f(x) - L(y - x)\| \le \varepsilon \|y - x\|` for all
+$`y \in \operatorname{ball}(x, \delta) \cap s`. -/
 theorem _root_.HasFDerivWithinAt.exists_ball_remainder_le {s : Set E}
     (hf : HasFDerivWithinAt f L s x) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ y ∈ ball x δ, y ∈ s → ‖f y - f x - L (y - x)‖ ≤ ε * ‖y - x‖ :=
   eventually_nhds_iff_ball.mp (eventually_nhdsWithin_iff.mp (hf.isLittleO.bound hε))
 
-/-- Near a relative differentiability point, `f` satisfies `dist (f y) (f x) ≤ (‖L‖ + 1) * dist y x`
-on `ball x δ ∩ s`. -/
+/-- Near a relative differentiability point, {lean}`f` satisfies
+$`\operatorname{dist}(f(y), f(x)) \le (\|L\| + 1) \operatorname{dist}(y, x)` on
+$`\operatorname{ball}(x, \delta) \cap s`. -/
 theorem _root_.HasFDerivWithinAt.exists_ball_dist_le_add_one_mul {s : Set E}
     (hf : HasFDerivWithinAt f L s x) :
     ∃ δ > 0, ∀ y ∈ ball x δ, y ∈ s → dist (f y) (f x) ≤ (‖L‖ + 1) * dist y x := by
@@ -133,8 +143,8 @@ theorem _root_.HasFDerivWithinAt.exists_ball_dist_le_add_one_mul {s : Set E}
   exact ⟨δ, hδ, fun y hy hys =>
     L.dist_le_add_one_mul_of_norm_sub_le (by simpa only [one_mul] using hδb y hy hys)⟩
 
-/-- If `f` has derivative `L` at `x`, the nonlinear remainder `h ↦ f (x + h) - L h` of `f` at `x`
-has derivative zero at the origin. -/
+/-- If {lean}`f` has derivative {lean}`L` at {lean}`x`, the nonlinear remainder
+$`h \mapsto f (x + h) - L h` of {lean}`f` at {lean}`x` has derivative zero at the origin. -/
 theorem _root_.HasFDerivAt.hasFDerivAt_comp_add_sub_zero (hf : HasFDerivAt f L x) :
     HasFDerivAt (fun h ↦ f (x + h) - L h) (0 : E →L[𝕜] F) 0 := by
   have hfx : HasFDerivAt (fun h ↦ f (x + h)) L 0 := by
@@ -150,15 +160,15 @@ variable {P E G : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCo
   [NormedSpace ℝ E] [NormedAddCommGroup G] [NormedSpace ℝ G] {F : P → E → G} {K : Set P}
   {x : P → E}
 
-/-- The derivative of a jointly `Cⁿ` family is jointly `Cᵐ` for `m + 1 ≤ n`. -/
+/-- The derivative of a jointly $`C^n` family is jointly $`C^m` for $`m + 1 \le n`. -/
 private theorem contDiffAt_fderiv_uncurry {q : P × E} {m n : WithTop ℕ∞}
     (hF : ContDiffAt ℝ n (Function.uncurry F) q) (hmn : m + 1 ≤ n) :
     ContDiffAt ℝ m (Function.uncurry fun (p : P) (y : E) => fderiv ℝ (F p) y) q :=
   ContDiffAt.fderiv (f := fun (q : P × E) (y : E) => F q.1 y)
     (hF.comp (q, q.2) (contDiffAt_fst.fst.prodMk contDiffAt_snd)) contDiffAt_snd hmn
 
-/-- Joint `C¹` regularity at a compact graph gives differentiability of `F p` on balls of a uniform
-radius about `x p`. -/
+/-- Joint $`C^1` regularity at a compact graph gives differentiability of $`F(p)` on balls of a
+uniform radius about $`x(p)`. -/
 private theorem IsCompact.exists_pos_forall_differentiableAt (hK : IsCompact K)
     (hF : ∀ p ∈ K, ContDiffAt ℝ 1 (Function.uncurry F) (p, x p)) (hx : ContinuousOn x K) :
     ∃ r > 0, ∀ p ∈ K, ∀ y : E, ‖y - x p‖ < r → DifferentiableAt ℝ (F p) y := by
@@ -175,11 +185,12 @@ private theorem IsCompact.exists_pos_forall_differentiableAt (hK : IsCompact K)
       dist_eq_norm]⟩
   exact (hpy.comp y (contDiffAt_const.prodMk contDiffAt_id)).differentiableAt one_ne_zero
 
-/-- **Uniform continuity of the derivative at a compact family of base points.** Let
-`F : P → E → G` be jointly `C¹` at the points `(p, x p)`, where `x : P → E` is continuous on a
-compact set `K` and `p ∈ K`. For every `ε > 0` there is `δ > 0` such that
-`‖fderiv ℝ (F p) y - fderiv ℝ (F p) (x p)‖ ≤ ε` for every `p ∈ K` and every `y` with
-`‖y - x p‖ ≤ δ`. -/
+/-- *Uniform continuity of the derivative at a compact family of base points.* Let
+$`F : P \to E \to G` be jointly $`C^1` at the points $`(p, x(p))`, where $`x : P \to E` is
+continuous on a compact set {lean}`K` and $`p \in K`. For every $`\varepsilon > 0` there is
+$`\delta > 0` such that
+$`\|\operatorname{fderiv}_{\mathbb{R}}(F(p))(y) - \operatorname{fderiv}_{\mathbb{R}}(F(p))(x(p))\| \le \varepsilon`
+for every $`p \in K` and every $`y` with $`\|y - x p\| \le \delta`. -/
 theorem IsCompact.exists_pos_forall_norm_fderiv_sub_le (hK : IsCompact K)
     (hF : ∀ p ∈ K, ContDiffAt ℝ 1 (Function.uncurry F) (p, x p)) (hx : ContinuousOn x K)
     {ε : ℝ} (hε : 0 < ε) :
@@ -189,11 +200,11 @@ theorem IsCompact.exists_pos_forall_norm_fderiv_sub_le (hK : IsCompact K)
   hK.exists_pos_forall_norm_sub_le (Φ := fun q : P × E => fderiv ℝ (F q.1) q.2) hx
     (fun p hp => (contDiffAt_fderiv_uncurry (m := 0) (hF p hp) (by simp)).continuousAt) hε
 
-/-- **Uniform first-order approximation over a compact parameter set.** Let `F : P → E → G` be
-jointly `C¹` at the points `(p, x p)`, where `x : P → E` is continuous on a compact set `K` and
-`p ∈ K`. For every `ε > 0` there is `δ > 0` such that
-`‖F p (x p + h) - F p (x p) - fderiv ℝ (F p) (x p) h‖ ≤ ε ‖h‖` for every `p ∈ K` and every `h`
-with `‖h‖ ≤ δ`. -/
+/-- *Uniform first-order approximation over a compact parameter set.* Let $`F : P \to E \to G` be
+jointly $`C^1` at the points $`(p, x(p))`, where $`x : P \to E` is continuous on a compact set
+{lean}`K` and $`p \in K`. For every $`\varepsilon > 0` there is $`\delta > 0` such that
+$`\|F(p)(x(p) + h) - F(p)(x(p)) - \operatorname{fderiv}_{\mathbb{R}}(F(p))(x(p))(h)\| \le \varepsilon \|h\|`
+for every $`p \in K` and every $`h` with $`\|h\| \le \delta`. -/
 theorem IsCompact.exists_pos_forall_norm_sub_sub_fderiv_le (hK : IsCompact K)
     (hF : ∀ p ∈ K, ContDiffAt ℝ 1 (Function.uncurry F) (p, x p)) (hx : ContinuousOn x K)
     {ε : ℝ} (hε : 0 < ε) :
@@ -212,10 +223,11 @@ theorem IsCompact.exists_pos_forall_norm_sub_sub_fderiv_le (hK : IsCompact K)
   simpa using (convex_closedBall (x p) ‖h‖).norm_image_sub_le_of_norm_fderiv_le'
     (fun y hy => hdiff p hp y (by linarith [hball hy, min_le_right δ (r / 2)])) hbound hx0 hxh
 
-/-- **Uniform Lipschitz bound on balls about a compact family of base points.** Let `F : P → E → G`
-be jointly `C¹` at the points `(p, x p)`, where `x : P → E` is continuous on a compact set `K` and
-`p ∈ K`. Then there are `δ > 0` and `L` such that `‖F p (x p + a) - F p (x p + b)‖ ≤ L ‖a - b‖`
-for every `p ∈ K` and all increments `a`, `b` of norm at most `δ`. -/
+/-- *Uniform Lipschitz bound on balls about a compact family of base points.* Let
+$`F : P \to E \to G` be jointly $`C^1` at the points $`(p, x(p))`, where $`x : P \to E` is
+continuous on a compact set {lean}`K` and $`p \in K`. Then there are $`\delta > 0` and $`L` such
+that $`\|F p (x p + a) - F p (x p + b)\| \le L \|a - b\|` for every $`p \in K` and all increments
+$`a`, $`b` of norm at most $`\delta`. -/
 theorem IsCompact.exists_pos_forall_norm_sub_le_mul_norm_sub (hK : IsCompact K)
     (hF : ∀ p ∈ K, ContDiffAt ℝ 1 (Function.uncurry F) (p, x p)) (hx : ContinuousOn x K) :
     ∃ δ > 0, ∃ L, ∀ p ∈ K, ∀ a b : E, ‖a‖ ≤ δ → ‖b‖ ≤ δ →
@@ -245,10 +257,11 @@ theorem IsCompact.exists_pos_forall_norm_sub_le_mul_norm_sub (hK : IsCompact K)
   simpa [add_sub_add_left_eq_sub] using
     (convex_closedBall (x p) ρ).norm_image_sub_le_of_norm_fderiv_le hdiff' hbound hxb hxa
 
-/-- **Uniform Lipschitz bound at a compact family of base points.** Let `F : P → E → G` be jointly
-`C¹` at the points `(p, x p)`, where `x : P → E` is continuous on a compact set `K` and `p ∈ K`.
-Then there are `δ > 0` and `L` such that `‖F p y - F p (x p)‖ ≤ L ‖y - x p‖` for every `p ∈ K`
-and every `y` with `‖y - x p‖ ≤ δ`. -/
+/-- *Uniform Lipschitz bound at a compact family of base points.* Let $`F : P \to E \to G` be
+jointly $`C^1` at the points $`(p, x(p))`, where $`x : P \to E` is continuous on a compact set
+{lean}`K` and $`p \in K`. Then there are $`\delta > 0` and $`L` such that
+$`\|F p y - F p (x p)\| \le L \|y - x p\|` for every $`p \in K` and every $`y` with
+$`\|y - x p\| \le \delta`. -/
 theorem IsCompact.exists_pos_forall_norm_sub_le_mul (hK : IsCompact K)
     (hF : ∀ p ∈ K, ContDiffAt ℝ 1 (Function.uncurry F) (p, x p)) (hx : ContinuousOn x K) :
     ∃ δ > 0, ∃ L, ∀ p ∈ K, ∀ y : E, ‖y - x p‖ ≤ δ → ‖F p y - F p (x p)‖ ≤ L * ‖y - x p‖ := by
@@ -256,12 +269,13 @@ theorem IsCompact.exists_pos_forall_norm_sub_le_mul (hK : IsCompact K)
   refine ⟨δ, hδ, L, fun p hp y hy => ?_⟩
   simpa using hL p hp (y - x p) 0 hy (by simpa using hδ.le)
 
-/-- **Uniform quadratic remainder over a compact parameter set.** Let `F : P → E → G` be jointly
-`C²` at the points `(p, x p)`, where `x : P → E` is continuous on a compact set `K` and `p ∈ K`.
-Then there are `δ > 0` and `L` such that for every `p ∈ K` and all increments `a`, `b` of norm at
-most `δ`, `‖F p (x p + a) - F p (x p + b) - fderiv ℝ (F p) (x p) (a - b)‖ ≤ L max ‖a‖ ‖b‖ ‖a - b‖`.
-For `b = 0` this is the second-order Taylor estimate at `x p`; in the two-point form it is the
-Lipschitz bound on the nonlinear part of `F p` that drives a Newton iteration. -/
+/-- *Uniform quadratic remainder over a compact parameter set.* Let $`F : P \to E \to G` be jointly
+$`C^2` at the points $`(p, x(p))`, where $`x : P \to E` is continuous on a compact set {lean}`K` and
+$`p \in K`. Then there are $`\delta > 0` and $`L` such that for every $`p \in K` and all increments
+$`a`, $`b` of norm at most $`\delta`,
+$`\|F(p)(x(p) + a) - F(p)(x(p) + b) - \operatorname{fderiv}_{\mathbb{R}}(F(p))(x(p))(a - b)\| \le L \max(\|a\|, \|b\|) \|a - b\|`.
+For $`b = 0` this is the second-order Taylor estimate at $`x(p)`; in the two-point form it is the
+Lipschitz bound on the nonlinear part of $`F(p)` that drives a Newton iteration. -/
 theorem IsCompact.exists_pos_forall_norm_sub_sub_fderiv_sub_le_mul (hK : IsCompact K)
     (hF : ∀ p ∈ K, ContDiffAt ℝ 2 (Function.uncurry F) (p, x p)) (hx : ContinuousOn x K) :
     ∃ δ > 0, ∃ L, ∀ p ∈ K, ∀ a b : E, ‖a‖ ≤ δ → ‖b‖ ≤ δ →
@@ -291,10 +305,11 @@ theorem IsCompact.exists_pos_forall_norm_sub_sub_fderiv_sub_le_mul (hK : IsCompa
   simpa [add_sub_add_left_eq_sub] using
     (convex_closedBall (x p) m).norm_image_sub_le_of_norm_fderiv_le' hdiff' hbound hxb hxa
 
-/-- **Quadratic remainder at a point.** If `f : E → G` is `C²` at `x₀`, there are `δ > 0` and `L`
-such that `‖f (x₀ + a) - f (x₀ + b) - fderiv ℝ f x₀ (a - b)‖ ≤ L max ‖a‖ ‖b‖ ‖a - b‖` for all
-increments `a`, `b` of norm at most `δ`. This is
-`IsCompact.exists_pos_forall_norm_sub_sub_fderiv_sub_le_mul` for a single map. -/
+/-- *Quadratic remainder at a point.* If $`f : E \to G` is $`C^2` at {lean}`x₀`, there are
+$`\delta > 0` and $`L` such that
+$`\|f(x_0 + a) - f(x_0 + b) - \operatorname{fderiv}_{\mathbb{R}}(f)(x_0)(a - b)\| \le L \max(\|a\|, \|b\|) \|a - b\|`
+for all increments $`a`, $`b` of norm at most $`\delta`. This is
+{name}`IsCompact.exists_pos_forall_norm_sub_sub_fderiv_sub_le_mul` for a single map. -/
 theorem ContDiffAt.exists_pos_forall_norm_sub_sub_fderiv_sub_le_mul {f : E → G} {x₀ : E}
     (hf : ContDiffAt ℝ 2 f x₀) :
     ∃ δ > 0, ∃ L, ∀ a b : E, ‖a‖ ≤ δ → ‖b‖ ≤ δ →
@@ -311,14 +326,15 @@ end CompactFamily
 
 section LipschitzDerivative
 
-/-! ### Taylor remainders of maps with Hölder or Lipschitz derivatives -/
+/-! ## Taylor remainders of maps with Hölder or Lipschitz derivatives -/
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {g : E → F} {L : ℝ≥0}
 
-/-- **First-order Taylor bound for a Hölder derivative.** If `g` has derivative `g'` within `s`
-and `g'` is `α`-Hölder with constant `H` on `s`, then for a segment from `x` to `x + w` contained
-in `s`, the error of the linear approximation is at most `H ‖w‖^(1 + α)`. -/
+/-- *First-order Taylor bound for a Hölder derivative.* If {lean}`g` has derivative {lean}`g'`
+within {lean}`s` and {lean}`g'` is {lean}`α`-Hölder with constant {lean}`H` on {lean}`s`, then for a
+segment from {lean}`x` to $`x + w` contained in {lean}`s`, the error of the linear approximation is
+at most $`H \|w\|^{1 + \alpha}`. -/
 theorem HolderOnWith.norm_image_sub_sub_le_of_hasFDerivWithinAt {s : Set E}
     {g' : E → E →L[ℝ] F} {H α : ℝ≥0} (hH : HolderOnWith H α g' s)
     (hg : ∀ y ∈ s, HasFDerivWithinAt g (g' y) s y) {x w : E}
@@ -338,9 +354,9 @@ theorem HolderOnWith.norm_image_sub_sub_le_of_hasFDerivWithinAt {s : Set E}
   rw [Real.rpow_add' (norm_nonneg w) (by positivity), Real.rpow_one, mul_comm (‖w‖)]
   simpa only [add_sub_cancel_left, mul_assoc] using hmvt
 
-/-- The first-order Taylor remainder between two points of a convex set `s`, of a map
-differentiable at every point of `s` whose derivative is `L`-Lipschitz on `s`, is at most
-`L ‖y - x‖²`. -/
+/-- The first-order Taylor remainder between two points of a convex set {lean}`s`, of a map
+differentiable at every point of {lean}`s` whose derivative is {lean}`L`-Lipschitz on {lean}`s`, is
+at most $`L \|y - x\|^2`. -/
 theorem LipschitzOnWith.norm_sub_sub_fderiv_le {s : Set E} (hL : LipschitzOnWith L (fderiv ℝ g) s)
     (hg : ∀ y ∈ s, DifferentiableAt ℝ g y) (hs : Convex ℝ s) {x y : E} (hx : x ∈ s) (hy : y ∈ s) :
     ‖g y - g x - fderiv ℝ g x (y - x)‖ ≤ L * ‖y - x‖ ^ 2 := by
@@ -349,19 +365,20 @@ theorem LipschitzOnWith.norm_sub_sub_fderiv_le {s : Set E} (hL : LipschitzOnWith
     (by rw [add_sub_cancel]; exact hs.segment_subset hx hy)
   rwa [add_sub_cancel, NNReal.coe_one, one_add_one_eq_two, Real.rpow_two] at h
 
-/-- The first-order Taylor remainder of a map whose derivative is `L`-Lipschitz is at most
-`L ‖b‖²`. -/
+/-- The first-order Taylor remainder of a map whose derivative is {lean}`L`-Lipschitz is at most
+$`L \|b\|^2`. -/
 theorem LipschitzWith.norm_add_sub_sub_fderiv_le (hL : LipschitzWith L (fderiv ℝ g))
     (hg : Differentiable ℝ g) (a b : E) :
     ‖g (a + b) - g a - fderiv ℝ g a b‖ ≤ L * ‖b‖ * ‖b‖ := by
   simpa [sq, mul_assoc] using (hL.lipschitzOnWith (s := univ)).norm_sub_sub_fderiv_le
     (fun y _ ↦ hg y) convex_univ (mem_univ a) (mem_univ (a + b))
 
-/-- **The remainder of an affine approximation under a modulus.** Let `f` be differentiable at
-every point of the closed ball of radius `‖v‖` about `ω`, let `L` be a continuous linear map with
-`‖f'(ω + w) - L‖ ≤ φ ‖w‖` for `‖w‖ ≤ ‖v‖`, and let `φ` be monotone on `[0, ‖v‖]`. Then
-`‖f(ω + v) - f(ω) - L v‖ ≤ ∫₀^‖v‖ φ`. For `L = 0` this bounds the increment
-`‖f(ω + v) - f(ω)‖`. -/
+/-- *The remainder of an affine approximation under a modulus.* Let {lean}`f` be differentiable at
+every point of the closed ball of radius $`\|v\|` about {lean}`ω`, let {lean}`L` be a continuous
+linear map with $`\|f'(\omega + w) - L\| \le \varphi \|w\|` for $`\|w\| \le \|v\|`, and let
+{lean}`φ` be monotone on $`[0, \|v\|]`. Then
+$`\|f(\omega + v) - f(\omega) - L v\| \le \int_0^{\|v\|} \varphi`. For $`L = 0` this bounds the
+increment $`\|f(\omega + v) - f(\omega)\|`. -/
 theorem TauCeti.norm_add_sub_sub_le_integral {f : E → F} (ω v : E) (L : E →L[ℝ] F) {φ : ℝ → ℝ}
     (hf : ∀ w, ‖w‖ ≤ ‖v‖ → DifferentiableAt ℝ f (ω + w)) (hφ : MonotoneOn φ (Icc 0 ‖v‖))
     (hφf : ∀ w, ‖w‖ ≤ ‖v‖ → ‖fderiv ℝ f (ω + w) - L‖ ≤ φ ‖w‖) :
@@ -400,17 +417,18 @@ theorem TauCeti.norm_add_sub_sub_le_integral {f : E → F} (ω v : E) (L : E →
       (hφ.mono (uIcc_of_le hvpos.le).le).intervalIntegrable
   simpa only [R, hscale, zero_smul, add_zero, map_zero, sub_zero, sub_right_comm] using hlin
 
-/-- **The linearization remainder under a modulus for the derivative.** Let `f` be differentiable
-at every point of the closed ball of radius `‖v‖` about `ω`, with
-`‖f'(ω + w) - f'(ω)‖ ≤ φ ‖w‖` for `‖w‖ ≤ ‖v‖` and `φ` monotone on `[0, ‖v‖]`. Then
-`‖f(ω + v) - f(ω) - f'(ω) v‖ ≤ ∫₀^‖v‖ φ`. -/
+/-- *The linearization remainder under a modulus for the derivative.* Let {lean}`f` be
+differentiable at every point of the closed ball of radius $`\|v\|` about {lean}`ω`, with
+$`\|f'(\omega + w) - f'(\omega)\| \le \varphi \|w\|` for $`\|w\| \le \|v\|` and {lean}`φ` monotone
+on $`[0, \|v\|]`. Then $`\|f(\omega + v) - f(\omega) - f'(\omega) v\| \le \int_0^{\|v\|} \varphi`.
+-/
 theorem TauCeti.norm_add_sub_sub_fderiv_le_integral {f : E → F} (ω v : E) {φ : ℝ → ℝ}
     (hf : ∀ w, ‖w‖ ≤ ‖v‖ → DifferentiableAt ℝ f (ω + w)) (hφ : MonotoneOn φ (Icc 0 ‖v‖))
     (hφf : ∀ w, ‖w‖ ≤ ‖v‖ → ‖fderiv ℝ f (ω + w) - fderiv ℝ f ω‖ ≤ φ ‖w‖) :
     ‖f (ω + v) - f ω - fderiv ℝ f ω v‖ ≤ ∫ t in (0 : ℝ)..‖v‖, φ t :=
   TauCeti.norm_add_sub_sub_le_integral ω v _ hf hφ hφf
 
-/-- A `C²` map whose second iterated derivative is bounded has a Lipschitz derivative. -/
+/-- A $`C^2` map whose second iterated derivative is bounded has a Lipschitz derivative. -/
 theorem ContDiff.exists_lipschitzWith_fderiv (hg : ContDiff ℝ 2 g)
     (hb : ∃ C, ∀ y, ‖iteratedFDeriv ℝ 2 g y‖ ≤ C) : ∃ L : ℝ≥0, LipschitzWith L (fderiv ℝ g) := by
   obtain ⟨C, hC⟩ := hb
@@ -419,8 +437,8 @@ theorem ContDiff.exists_lipschitzWith_fderiv (hg : ContDiff ℝ 2 g)
   rw [← NNReal.coe_le_coe, coe_nnNorm, ← norm_iteratedFDeriv_one, norm_iteratedFDeriv_fderiv]
   exact (hC y).trans (Real.le_coe_toNNReal C)
 
-/-- For a `C²` map whose second derivative is `L`-Lipschitz, the first-order Taylor remainder
-`p ↦ g (p + b) - g p - Dg(p) b` is `L ‖b‖²`-Lipschitz. -/
+/-- For a $`C^2` map whose second derivative is {lean}`L`-Lipschitz, the first-order Taylor
+remainder $`p \mapsto g(p + b) - g(p) - Dg(p)\, b` is $`L \|b\|^2`-Lipschitz. -/
 theorem LipschitzWith.norm_add_sub_sub_fderiv_sub_add_sub_sub_fderiv_le
     (hL : LipschitzWith L (fderiv ℝ (fderiv ℝ g))) (hg : ContDiff ℝ 2 g) (a a' b : E) :
     ‖g (a + b) - g a - fderiv ℝ g a b - (g (a' + b) - g a' - fderiv ℝ g a' b)‖ ≤
@@ -450,11 +468,12 @@ variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   {f : E × F → G} {f' : E × F →L[𝕜] G} {c₀ : E} {z₀ : F}
 
-/-- **Lipschitz bound in the second variable, uniform in the first.** If `f : E × F → G` is
-strictly differentiable at `(c₀, z₀)` and `K` exceeds the norm of its partial derivative
-`f' ∘L inr` in the second variable, then on a fixed neighbourhood of `z₀` the maps `z ↦ f (c, z)`
-are `K`-Lipschitz for every `c` near `c₀`. This is the parametric form of
-`HasStrictFDerivAt.exists_lipschitzOnWith_of_nnNorm_lt`, which it applies to `f - f'`. -/
+/-- *Lipschitz bound in the second variable, uniform in the first.* If $`f : E \times F \to G` is
+strictly differentiable at $`(c_0, z_0)` and {lean}`K` exceeds the norm of its partial derivative
+{lean}`f' ∘L ContinuousLinearMap.inr 𝕜 E F` in the second variable, then on a fixed neighbourhood of
+{lean}`z₀` the maps $`z \mapsto f (c, z)` are {lean}`K`-Lipschitz for every $`c` near {lean}`c₀`.
+This is the parametric form of {name}`HasStrictFDerivAt.exists_lipschitzOnWith_of_nnNorm_lt`, which
+it applies to $`f - f'`. -/
 theorem HasStrictFDerivAt.exists_mem_nhds_eventually_lipschitzOnWith_prodMk_of_nnNorm_lt
     (hf : HasStrictFDerivAt f f' (c₀, z₀)) (K : ℝ≥0)
     (hK : ‖f' ∘L ContinuousLinearMap.inr 𝕜 E F‖₊ < K) :
@@ -486,13 +505,14 @@ variable {𝕜 Λ E F : Type*} [RCLike 𝕜] [NormedAddCommGroup Λ] [NormedSpac
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {V : Λ → E → F} {A : E →L[𝕜] F} {x : Λ → E} {c₀ : Λ} {x₀ : E} {n : WithTop ℕ∞}
 
-/-- **The remainders of a smooth family at a moving base point.** If `(c, z) ↦ V c z` is `C^n`,
-`n ≠ 0`, at `(c₀, x₀)`, the base point `x` is `C^n` at `c₀` with `x c₀ = x₀`, and `V c₀` has
-derivative `A` at `x₀`, then the remainder `(c, z) ↦ V c (x c + z) - A z` is `C^n` at `(c₀, 0)`.
-Its partial derivative in `z` vanishes there
-(`HasFDerivAt.hasFDerivAt_comp_add_sub_zero`), so for every `ε > 0` the remainders of `V c` at
-`x c` are `ε`-Lipschitz on one neighbourhood of `0` for all `c` near `c₀`
-(`HasStrictFDerivAt.exists_mem_nhds_eventually_lipschitzOnWith_prodMk_of_nnNorm_lt`). -/
+/-- *The remainders of a smooth family at a moving base point.* If $`(c, z) \mapsto V c z` is
+$`C^n`, $`n \ne 0`, at $`(c_0, x_0)`, the base point {lean}`x` is $`C^n` at {lean}`c₀` with
+{lean}`x c₀ = x₀`, and {lean}`V c₀` has derivative {lean}`A` at {lean}`x₀`, then the remainder
+$`(c, z) \mapsto V(c)(x(c) + z) - A(z)` is $`C^n` at $`(c_0, 0)`. Its partial derivative in $`z`
+vanishes there ({name}`HasFDerivAt.hasFDerivAt_comp_add_sub_zero`), so for every $`\varepsilon > 0`
+the remainders of $`V(c)` at $`x(c)` are $`\varepsilon`-Lipschitz on one neighbourhood of $`0` for
+all $`c` near {lean}`c₀`
+({name}`HasStrictFDerivAt.exists_mem_nhds_eventually_lipschitzOnWith_prodMk_of_nnNorm_lt`). -/
 theorem ContDiffAt.exists_mem_nhds_eventually_lipschitzOnWith_comp_add_sub
     (hV : ContDiffAt 𝕜 n (fun p : Λ × E ↦ V p.1 p.2) (c₀, x₀)) (hn : n ≠ 0)
     (hA : HasFDerivAt (V c₀) A x₀) (hxc₀ : x c₀ = x₀) (hx : ContDiffAt 𝕜 n x c₀) :

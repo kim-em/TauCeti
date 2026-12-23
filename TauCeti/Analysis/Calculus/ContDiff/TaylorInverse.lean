@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Calculus.ContDiff.FaaDiBruno
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recovering inverse Taylor coefficients
@@ -16,9 +19,10 @@ coefficients. If the linear term of the inner series admits a continuous right i
 gives a recursive formula for the outer coefficients from the composite. It also proves their
 continuous dependence, the algebraic input to continuity of inversion in differentiable map spaces.
 
-For a partial homeomorphism `e`, the composite of the Taylor series of `e⁻¹` with that of `e` is
-the Taylor series of the identity (`OpenPartialHomeomorph.taylorComp_ftaylorSeries_symm`), so the
-recursion recovers the Taylor coefficients of `e⁻¹` from those of `e`.
+For a partial homeomorphism $`e`, the composite of the Taylor series of $`e^{-1}` with that of $`e`
+is the Taylor series of the identity
+({forward}`OpenPartialHomeomorph.taylorComp_ftaylorSeries_symm`), so the recursion recovers the
+Taylor coefficients of $`e^{-1}` from those of $`e`.
 
 We use Mathlib's ordered-partition formulation of the Faà di Bruno formula, rather than
 power-series composition: the coefficients here represent derivatives without factorials.
@@ -142,8 +146,8 @@ theorem Filter.Tendsto.of_taylorComp
   exact ((q a).eq_taylorComp_sub_sum_comp (p a) m (A a) ha).symm
 
 /-- Composing the Taylor series of the inverse of a partial homeomorphism with that of the map
-gives, at order `k`, the `k`-th iterated derivative of the identity, at every point of the target
-where the inverse and, at the corresponding source point, the map are `C^k`. -/
+gives, at order {lean}`k`, the {lean}`k`-th iterated derivative of the identity, at every point of
+the target where the inverse and, at the corresponding source point, the map are $`C^k`. -/
 theorem OpenPartialHomeomorph.taylorComp_ftaylorSeries_symm
     {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]

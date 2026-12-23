@@ -12,36 +12,40 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local injectivity from an injective derivative within a convex set
 
-A map on a finite-dimensional normed space over `ℝ` or `ℂ` (more generally, over a field `𝕜`
-with `IsRCLikeNormedField 𝕜`) whose derivative at `x` is injective, and whose derivative is
-continuous at `x`, is injective near `x`. This file proves this *within* a convex
-set `s`, using only derivatives within `s`. The inverse function theorem is not available there,
-since `s` need not be open, but the mean value inequality is: near `x` within `s`, the map
-differs from its derivative `L` at `x` by a map with small Lipschitz constant, while `L` is
-antilipschitz.
+A map on a finite-dimensional normed space over $`\mathbb{R}` or $`\mathbb{C}` (more generally, over
+a field $`\mathbb{k}` with
+{lean}`fun (𝕜 : Type) [NontriviallyNormedField 𝕜] => IsRCLikeNormedField 𝕜`) whose derivative at
+$`x` is injective, and whose derivative is continuous at $`x`, is injective near $`x`. This file
+proves this _within_ a convex set $`s`, using only derivatives within $`s`. The inverse function
+theorem is not available there, since $`s` need not be open, but the mean value inequality is: near
+$`x` within $`s`, the map differs from its derivative $`L` at $`x` by a map with small Lipschitz
+constant, while $`L` is antilipschitz.
 
 The relative form is what applies to a manifold with boundary or corners, read in an extended
-chart, where the coordinate expression of a `C¹` map is only `C¹` within the convex range of the
+chart, where the coordinate expression of a $`C^1` map is only $`C^1` within the convex range of the
 model with corners.
 
 ## Main results
 
-* `Convex.exists_nhdsWithin_injOn_of_hasFDerivWithinAt`: a map with derivatives within a convex
-  set `s` near `x`, continuous within `s` at `x` and injective at `x`, is injective on a
-  neighbourhood of `x` within `s`.
-* `ContDiffWithinAt.exists_nhdsWithin_injOn`: the same for a map that is `C^n`, `n ≠ 0`, within
-  `s` at `x ∈ s`, with injective derivative within `s` at `x`.
-* `HasFDerivAt.antilipschitzWith`: conversely, over any nontrivially normed field and without
-  finite dimension, a map that is `K`-antilipschitz on a neighbourhood of `x` has a
-  `K`-antilipschitz, in particular injective, derivative at `x`.
+* {forward}`Convex.exists_nhdsWithin_injOn_of_hasFDerivWithinAt`: a map with derivatives within a
+  convex set $`s` near $`x`, continuous within $`s` at $`x` and injective at $`x`, is injective on a
+  neighbourhood of $`x` within $`s`.
+* {forward}`ContDiffWithinAt.exists_nhdsWithin_injOn`: the same for a map that is $`C^n`,
+  $`n \ne 0`, within $`s` at $`x \in s`, with injective derivative within $`s` at $`x`.
+* {forward}`HasFDerivAt.antilipschitzWith`: conversely, over any nontrivially normed field and
+  without finite dimension, a map that is $`K`-antilipschitz on a neighbourhood of $`x` has a
+  $`K`-antilipschitz, in particular injective, derivative at $`x`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 4, where the local injectivity of immersions is derived from the rank
   theorem on open sets.
 -/
@@ -55,10 +59,11 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 
   [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {s : Set E} {x : E} {f : E → F}
 
-/-- Let `s` be a convex set in a finite-dimensional normed space over `ℝ` or `ℂ` and `f` a map
-with derivatives `f' y` within `s` at all points `y` near `x` within `s`. If `f'` is continuous
-within `s` at `x` and `f' x` is injective, then `f` is injective on a neighbourhood of `x`
-within `s`. -/
+/-- Let {lean}`s` be a convex set in a finite-dimensional normed space over $`\mathbb{R}` or
+$`\mathbb{C}` and {lean}`f` a map with derivatives $`f'(y)` within {lean}`s` at all points $`y` near
+{lean}`x` within {lean}`s`. If {lean}`f'` is continuous within {lean}`s` at {lean}`x` and
+{lean}`f' x` is injective, then {lean}`f` is injective on a neighbourhood of {lean}`x` within
+{lean}`s`. -/
 theorem Convex.exists_nhdsWithin_injOn_of_hasFDerivWithinAt (hs : Convex ℝ s)
     {f' : E → E →L[𝕜] F} (hder : ∀ᶠ y in 𝓝[s] x, HasFDerivWithinAt f (f' y) s y)
     (hcont : ContinuousWithinAt f' s x) (hinj : Injective (f' x)) :
@@ -76,9 +81,9 @@ theorem Convex.exists_nhdsWithin_injOn_of_hasFDerivWithinAt (hs : Convex ℝ s)
   exact ((hL.domRestrict t).add_sub_lipschitzWith (g := t.domRestrict f) hlip.to_restrict
     (by gcongr; exact lt_two_mul_self hK)).injective
 
-/-- A map that is `C^n`, `n ≠ 0`, within a convex set `s` at a point `x ∈ s` where `s` has
-unique derivatives, and whose derivative within `s` at `x` is injective, is injective on a
-neighbourhood of `x` within `s`. -/
+/-- A map that is $`C^n`, $`n \ne 0`, within a convex set {lean}`s` at a point $`x \in s` where
+{lean}`s` has unique derivatives, and whose derivative within {lean}`s` at {lean}`x` is injective,
+is injective on a neighbourhood of {lean}`x` within {lean}`s`. -/
 theorem ContDiffWithinAt.exists_nhdsWithin_injOn {n : WithTop ℕ∞}
     (hf : ContDiffWithinAt 𝕜 n f s x) (hn : n ≠ 0) (hs : Convex ℝ s) (hx : x ∈ s)
     (hu : UniqueDiffWithinAt 𝕜 s x) (hinj : Injective (fderivWithin 𝕜 f s x)) :
@@ -99,9 +104,9 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {s : Set E} {x : E} {f : E → F} {f' : E →L[𝕜] F}
   {K : ℝ≥0}
 
-/-- **A map that is antilipschitz near a point has an antilipschitz derivative there.** If `f` is
-`K`-antilipschitz on a neighbourhood `s` of `x` and has derivative `f'` at `x`, then
-`‖v‖ ≤ K ‖f' v‖` for every `v`. -/
+/-- *A map that is antilipschitz near a point has an antilipschitz derivative there.* If {lean}`f`
+is {lean}`K`-antilipschitz on a neighbourhood {lean}`s` of {lean}`x` and has derivative {lean}`f'`
+at {lean}`x`, then $`\|v\| \le K \|f' v\|` for every $`v`. -/
 theorem HasFDerivAt.antilipschitzWith (hf : HasFDerivAt f f' x)
     (hK : AntilipschitzWith K (s.domRestrict f)) (hs : s ∈ 𝓝 x) : AntilipschitzWith K f' := by
   refine f'.antilipschitz_of_bound fun v ↦ ?_

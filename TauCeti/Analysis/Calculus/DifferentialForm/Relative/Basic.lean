@@ -9,16 +9,19 @@ public import TauCeti.Analysis.Calculus.DifferentialForm.CylinderHomotopy
 public import TauCeti.Analysis.Calculus.ContDiff.ContinuousAlternatingMap
 import Mathlib.Analysis.Calculus.TangentCone.Prod
 
+set_option doc.verso true
+
 /-!
 # Relative Poincaré primitives by fiber scaling
 
-On a product `E × N`, scale only the normal coordinate: `H((q, p), t) = (q, t • p)`.
-Integrating the time contraction of `H*ω` gives `fiberwisePoincareHomotopy ω`.
-This form vanishes as a full ambient tensor at every `(q, 0)`, even if `ω` does not.
-For a closed form on an open set stable under this scaling, its exterior derivative is
-`ω - r*ω`, where `r(q, p) = (q, 0)`. Thus vanishing of the restriction of `ω` to the zero
-section suffices to obtain a primitive vanishing there. This is the local product construction
-used to compare symplectic forms relative to a submanifold.
+On a product $`E \times N`, scale only the normal coordinate: $`H((q, p), t) = (q, t \cdot p)`.
+Integrating the time contraction of $`H\cdot\omega` gives
+$`\operatorname{fiberwisePoincareHomotopy}(\omega)`. This form vanishes as a full ambient tensor at
+every $`(q, 0)`, even if $`\omega` does not. For a closed form on an open set stable under this
+scaling, its exterior derivative is $`\omega - r\cdot\omega`, where $`r(q, p) = (q, 0)`. Thus
+vanishing of the restriction of $`\omega` to the zero section suffices to obtain a primitive
+vanishing there. This is the local product construction used to compare symplectic forms relative to
+a submanifold.
 
 All positive degrees and Banach coefficient spaces are allowed. The base and normal spaces
 need not be finite-dimensional or complete. Regularity and closedness are required only on
@@ -26,9 +29,9 @@ the specified set, which may be an adapted coordinate box.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Springer, 2001, §6
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Springer, 2001, §6
   (the relative Poincaré lemma).
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, §4
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, §4
   (integration along a homotopy).
 -/
 
@@ -45,12 +48,12 @@ variable {E N F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup N] [NormedSpace ℝ N]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ}
 
-/-- The flat fibre-scaling map `((q, p), t) ↦ (q, t • p)` of `E × N`, which fixes the base
-coordinate and scales the normal coordinate. -/
+/-- The flat fibre-scaling map $`((q, p), t) \mapsto (q, t \cdot p)` of $`E \times N`, which fixes
+the base coordinate and scales the normal coordinate. -/
 def fiberScaling (z : (E × N) × ℝ) : E × N := (z.1.1, z.2 • z.1.2)
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-/-- The flat fibre-scaling map sends `((q, p), t)` to `(q, t • p)`. -/
+/-- The flat fibre-scaling map sends $`((q, p), t)` to $`(q, t \cdot p)`. -/
 @[simp]
 theorem fiberScaling_apply (z : (E × N) × ℝ) : fiberScaling z = (z.1.1, z.2 • z.1.2) :=
   (rfl)
@@ -60,8 +63,8 @@ theorem contDiff_fiberScaling {r : WithTop ℕ∞} :
     ContDiff ℝ r (fiberScaling (E := E) (N := N)) :=
   contDiff_fst.fst.prodMk (contDiff_snd.smul contDiff_fst.snd)
 
-/-- The derivative of the flat fibre-scaling map at `((q, p), t)` sends `((a, b), c)` to
-`(a, t • b + c • p)`. -/
+/-- The derivative of the flat fibre-scaling map at $`((q, p), t)` sends $`((a, b), c)` to
+$`(a, t \cdot b + c \cdot p)`. -/
 theorem fderiv_fiberScaling_apply (z v : (E × N) × ℝ) :
     fderiv ℝ fiberScaling z v = (v.1.1, z.2 • v.1.2 + v.2 • z.1.2) := by
   unfold fiberScaling
@@ -69,22 +72,22 @@ theorem fderiv_fiberScaling_apply (z v : (E × N) × ℝ) :
   have h := h0.fst.fst.prodMk (h0.snd.smul h0.fst.snd)
   simpa [Pi.smul_apply] using DFunLike.congr_fun h.fderiv v
 
-/-- The pullback of a form `ω` on `E × N` along the flat fibre-scaling map, a form on the flat
-cylinder `(E × N) × ℝ`. -/
+/-- The pullback of a form {lean}`ω` on $`E \times N` along the flat fibre-scaling map, a form on
+the flat cylinder $`(E \times N) \times \mathbb{R}`. -/
 def fiberScalingPullback
     (ω : E × N → (E × N) [⋀^Fin (k + 1)]→L[ℝ] F) :
     (E × N) × ℝ → ((E × N) × ℝ) [⋀^Fin (k + 1)]→L[ℝ] F :=
   fun z ↦ (ω (fiberScaling z)).compContinuousLinearMap (fderiv ℝ fiberScaling z)
 
-/-- The pullback by fibre scaling at `z` is the form at `fiberScaling z` precomposed with the
-derivative of fibre scaling at `z`. -/
+/-- The pullback by fibre scaling at {lean}`z` is the form at {lean}`fiberScaling z` precomposed
+with the derivative of fibre scaling at {lean}`z`. -/
 theorem fiberScalingPullback_apply (ω : E × N → (E × N) [⋀^Fin (k + 1)]→L[ℝ] F)
     (z : (E × N) × ℝ) :
     fiberScalingPullback ω z =
       (ω (fiberScaling z)).compContinuousLinearMap (fderiv ℝ fiberScaling z) :=
   (rfl)
 
-/-- Integrate the time contraction of the pullback by `(q, p, t) ↦ (q, t • p)`.
+/-- Integrate the time contraction of the pullback by $`(q, p, t) \mapsto (q, t \cdot p)`.
 This relative Poincaré operator fixes the base and contracts the normal coordinate. -/
 def fiberwisePoincareHomotopy
     (ω : E × N → (E × N) [⋀^Fin (k + 1)]→L[ℝ] F) :
@@ -98,7 +101,7 @@ theorem fiberwisePoincareHomotopy_def (ω : E × N → (E × N) [⋀^Fin (k + 1)
   (rfl)
 
 /-- The relative primitive evaluated as an integral of ambient alternating tensors.
-The remaining arguments are transformed by `(v, w) ↦ (v, t • w)`. -/
+The remaining arguments are transformed by $`(v, w) \mapsto (v, t \cdot w)`. -/
 theorem fiberwisePoincareHomotopy_apply
     (ω : E × N → (E × N) [⋀^Fin (k + 1)]→L[ℝ] F) (x : E × N) :
     fiberwisePoincareHomotopy ω x =
@@ -176,8 +179,8 @@ private theorem continuousOn_fiberScalingPullback {s : Set (E × N)} {t : Set ((
     ((contDiff_fiberScaling (r := 1)).continuous_fderiv one_ne_zero)).continuousOn.clm_apply
       (hω.comp (contDiff_fiberScaling (r := 0)).continuous.continuousOn hst)
 
-/-- The relative Poincaré operator at `x` only depends on the form along the segment from
-`(x.1, 0)` to `x`. -/
+/-- The relative Poincaré operator at {lean}`x` only depends on the form along the segment from
+{lean}`(x.1, 0)` to {lean}`x`. -/
 theorem fiberwisePoincareHomotopy_congr {x : E × N}
     {ω₁ ω₂ : E × N → (E × N) [⋀^Fin (k + 1)]→L[ℝ] F}
     (h : EqOn ω₁ ω₂ (segment ℝ (x.1, 0) x)) :
@@ -207,7 +210,7 @@ theorem fiberwisePoincareHomotopy_smul (c : ℝ)
   rw [fiberwisePoincareHomotopy, h, cylinderHomotopy_smul, fiberwisePoincareHomotopy]
 
 /-- The relative Poincaré operator is additive on forms that are continuous along the segment
-from `(x.1, 0)` to `x`. -/
+from {lean}`(x.1, 0)` to {lean}`x`. -/
 theorem fiberwisePoincareHomotopy_add_apply {x : E × N}
     {ω₁ ω₂ : E × N → (E × N) [⋀^Fin (k + 1)]→L[ℝ] F}
     (h₁ : ContinuousOn ω₁ (segment ℝ (x.1, 0) x)) (h₂ : ContinuousOn ω₂ (segment ℝ (x.1, 0) x)) :
@@ -329,8 +332,8 @@ private theorem extDeriv_fiberwisePoincareHomotopy_of_convex {s : Set (E × N)} 
       ContinuousLinearMap.inl_apply, one_smul, zero_smul, add_zero]
   rfl
 
-/-- The relative Poincaré identity for a closed form: `dKω = ω - r*ω`, where
-`r(q, p) = (q, 0)`. Only the tangential restriction of `ω` occurs in the correction term. -/
+/-- The relative Poincaré identity for a closed form: $`dK\omega = \omega - r^*\omega`, where
+$`r(q, p) = (q, 0)`. Only the tangential restriction of {lean}`ω` occurs in the correction term. -/
 theorem _root_.IsOpen.extDeriv_fiberwisePoincareHomotopy {s : Set (E × N)} (hso : IsOpen s)
     {ω : E × N → (E × N) [⋀^Fin (k + 1)]→L[ℝ] F}
     (hω : ContDiffOn ℝ 1 ω s)
@@ -366,7 +369,7 @@ theorem _root_.IsOpen.extDeriv_fiberwisePoincareHomotopy_eq {s : Set (E × N)} (
     exact h
   rw [hc, sub_zero]
 
-/-- **The relative Poincaré lemma on an adapted open neighborhood.** A closed form of
+/-- *The relative Poincaré lemma on an adapted open neighborhood.* A closed form of
 positive degree whose restriction to the zero section vanishes has a primitive of the same
 regularity, vanishing there as a full ambient tensor. The neighborhood must be stable under
 scaling the normal coordinate towards zero. -/

@@ -8,14 +8,17 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import TauCeti.Topology.UniformSpace.Extension
 import Mathlib.Analysis.Calculus.FDeriv.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth extension from uniformly continuous derivatives
 
-`IsOpen.exists_contDiffOn_closure_eqOn_of_uniformContinuousOn_iteratedFDeriv` extends a smooth
-map on a convex open set to a map smooth within its closure, provided every iterated derivative
-is uniformly continuous. Continuous extensions of the jets form a Taylor series by
-`hasFDerivWithinAt_closure_of_tendsto_fderiv`.
+{forward}`IsOpen.exists_contDiffOn_closure_eqOn_of_uniformContinuousOn_iteratedFDeriv` extends a
+smooth map on a convex open set to a map smooth within its closure, provided every iterated
+derivative is uniformly continuous. Continuous extensions of the jets form a Taylor series by
+{name}`hasFDerivWithinAt_closure_of_tendsto_fderiv`.
 -/
 
 public section

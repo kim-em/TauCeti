@@ -9,35 +9,39 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 public import Mathlib.Analysis.Normed.Ring.Units
 public import Mathlib.Topology.Connected.PathConnected
 public import TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Polar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invertible elements are joined to their polar unitaries
 
-For an invertible element `x` of a unital C⋆-algebra `A`, `Units.polarUnitary x` is the unitary
-factor `u` of the polar decomposition `x = u |x|`, `|x| = √(x⋆x)`
-(`TauCeti/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Polar/Basic.lean`). This file shows
-that `u` is joined to `x` by a path of invertible elements (`Units.joined_polarUnitary`):
-`t ↦ u ((1 - t)|x| + t)` stays invertible, since `(1 - t)|x| + t` is strictly positive for
-`t ∈ [0, 1]`. This straight-line path has the same endpoints as the polar deformation
-`t ↦ x (x⋆x)^(-t/2)`.
+For an invertible element $`x` of a unital C⋆-algebra $`A`, {name}`Units.polarUnitary` of $`x` is
+the unitary factor $`u` of the polar decomposition $`x = u |x|`, $`|x| = \sqrt{x^\star x}`
+({module}`TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Polar.Basic`). This file
+shows that $`u` is joined to $`x` by a path of invertible elements
+({forward}`Units.joined_polarUnitary`): $`t \mapsto u ((1 - t)|x| + t)` stays invertible, since
+$`(1 - t)|x| + t` is strictly positive for $`t \in [0, 1]`. This straight-line path has the same
+endpoints as the polar deformation $`t \mapsto x (x^\star x)^{-t/2}`.
 
 The consequences for invertible matrices and the stable component group are in
-`TauCeti/Analysis/Matrix/GeneralLinearGroup/Polar.lean`.
+{module -checked}`TauCeti.Analysis.Matrix.GeneralLinearGroup.Polar`.
 
 ## Main results
 
-* `IsStrictlyPositive.one_sub_smul_add_smul`: `(1 - t) a + t b` is strictly positive for
-  strictly positive `a`, `b` and `t ∈ [0, 1]`.
-* `Units.joined_polarUnitary`: `x` and its polar unitary lie in one path component of `Aˣ`.
-* `Units.exists_unitary_joined`: every invertible element is joined in `Aˣ` to a unitary.
-* `IsConj.exists_mem_unitary_mul_mul_star_eq`: similar self-adjoint elements are unitarily
+* {forward}`IsStrictlyPositive.one_sub_smul_add_smul`: $`(1 - t) a + t b` is strictly positive for
+  strictly positive $`a`, $`b` and $`t \in [0, 1]`.
+* {forward}`Units.joined_polarUnitary`: $`x` and its polar unitary lie in one path component of
+  $`A^x`.
+* {forward}`Units.exists_unitary_joined`: every invertible element is joined in $`A^x` to a unitary.
+* {forward}`IsConj.exists_mem_unitary_mul_mul_star_eq`: similar self-adjoint elements are unitarily
   equivalent.
 
 ## References
 
-* B. Blackadar, *K-Theory for Operator Algebras*, 2nd ed., Cambridge University Press (1998),
+* B. Blackadar, _K-Theory for Operator Algebras_, 2nd ed., Cambridge University Press (1998),
   §8.1.
-* M. Rørdam, F. Larsen and N. Laustsen, *An Introduction to K-Theory for C⋆-Algebras*,
+* M. Rørdam, F. Larsen and N. Laustsen, _An Introduction to K-Theory for C⋆-Algebras_,
   Cambridge University Press (2000), §2.1.
 -/
 
@@ -49,8 +53,8 @@ section Polar
 
 variable {A : Type*} [CStarAlgebra A]
 
-/-- The straight-line interpolation `(1 - t) a + t b` between strictly positive `a` and `b` is
-strictly positive for `t ∈ [0, 1]`. -/
+/-- The straight-line interpolation $`(1 - t) a + t b` between strictly positive {lean}`a` and
+{lean}`b` is strictly positive for $`t \in [0, 1]`. -/
 theorem IsStrictlyPositive.one_sub_smul_add_smul [PartialOrder A] [StarOrderedRing A] {a b : A}
     (ha : IsStrictlyPositive a) (hb : IsStrictlyPositive b) (t : unitInterval) :
     IsStrictlyPositive ((1 - (t : ℝ)) • a + (t : ℝ) • b) := by
@@ -61,7 +65,7 @@ theorem IsStrictlyPositive.one_sub_smul_add_smul [PartialOrder A] [StarOrderedRi
       hb.smul ht₀⟩
 
 /-- An invertible element of a unital C⋆-algebra is joined to its polar unitary by a path of
-invertible elements: `t ↦ u ((1 - t)|x| + t)`. -/
+invertible elements: $`t \mapsto u ((1 - t)|x| + t)`. -/
 theorem Units.joined_polarUnitary [PartialOrder A] [StarOrderedRing A] (x : Aˣ) :
     Joined x (Unitary.toUnits x.polarUnitary) := by
   have ha := x.isStrictlyPositive_sqrt_star_mul
@@ -80,17 +84,18 @@ theorem Units.joined_polarUnitary [PartialOrder A] [StarOrderedRing A] (x : Aˣ)
     simp [γ]
 
 /-- Every invertible element of a unital C⋆-algebra is joined through invertible elements to a
-unitary, namely its polar unitary. Stated without `Units.polarUnitary` and an order on `A`, so
-that it applies to `CStarMatrix` without synthesizing a real functional calculus there. -/
+unitary, namely its polar unitary. Stated without {name}`Units.polarUnitary` and an order on
+{lean}`A`, so that it applies to C⋆-matrices without synthesizing a real functional calculus
+there. -/
 theorem Units.exists_unitary_joined (x : Aˣ) : ∃ v : unitary A, Joined x (Unitary.toUnits v) :=
   let : PartialOrder A := CStarAlgebra.spectralOrder A
   let : StarOrderedRing A := CStarAlgebra.spectralOrderedRing A
   ⟨_, x.joined_polarUnitary⟩
 
-/-- **Similar self-adjoint elements are unitarily equivalent.** If an invertible element of a unital
-C⋆-algebra conjugates a self-adjoint `x` to a self-adjoint `y`, then so does a unitary, namely its
-polar unitary. Stated without `Units.polarUnitary` and an order on `A`, so that it applies to
-`CStarMatrix`. -/
+/-- *Similar self-adjoint elements are unitarily equivalent.* If an invertible element of a unital
+C⋆-algebra conjugates a self-adjoint {lean}`x` to a self-adjoint {lean}`y`, then so does a unitary,
+namely its polar unitary. Stated without {name}`Units.polarUnitary` and an order on {lean}`A`, so
+that it applies to C⋆-matrices. -/
 theorem IsConj.exists_mem_unitary_mul_mul_star_eq {x y : A} (h : IsConj x y)
     (hx : IsSelfAdjoint x) (hy : IsSelfAdjoint y) : ∃ u ∈ unitary A, u * x * star u = y := by
   let _ : PartialOrder A := CStarAlgebra.spectralOrder A

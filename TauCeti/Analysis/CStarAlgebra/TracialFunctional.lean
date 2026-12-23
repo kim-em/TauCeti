@@ -19,19 +19,19 @@ set_option doc.verso true
 A *positive tracial functional* on a C⋆-algebra $`A` is a positive linear functional
 $`\tau : A \to \mathbb{C}` with $`\tau(a \cdot b) = \tau(b \cdot a)`. Like every positive functional
 on a C⋆-algebra it is bounded, but it need not have norm one. These are the functionals that pair
-with $`K_0(A)` through the unnormalized matrix trace `τ_m(p) = ∑ i, τ (p i i)`.
+with $`K_0(A)` through the unnormalized matrix trace $`\tau_m(p) = \sum_i \tau(p(i, i))`.
 
 Tracial states are the norm-one case. This file does not define its own tracial-state predicate:
 the statements below about tracial states use {name}`PositiveContinuousLinearMap.IsTracialState`, a
 positive functional of norm one satisfying $`\omega(a \cdot b) = \omega(b \cdot a)`, applied to
-`τ.toPositiveContinuousLinearMap`.
+{forward}`TauCeti.PositiveTracialFunctional.toPositiveContinuousLinearMap` of τ.
 
 Positive tracial functionals pull back along star homomorphisms: for a star homomorphism
 $`\varphi : A \to B`, of any type in {name}`NonUnitalAlgHomClass` and {name}`StarHomClass`, and a
 positive tracial functional $`\tau` of $`B`, the composite $`\tau \circ \varphi` is a positive
 tracial functional of $`A`. The composite of a tracial state with a star homomorphism need not be a
-state, for instance `(λ ↦ (λ, 0))` followed by $`(a, b) \mapsto b`, which is zero; it is one when
-$`A` and $`B` are unital and $`\varphi` is unital.
+state, for instance $`(\lambda \mapsto (\lambda, 0))` followed by $`(a, b) \mapsto b`, which is
+zero; it is one when $`A` and $`B` are unital and $`\varphi` is unital.
 
 ## Main declarations
 
@@ -60,8 +60,8 @@ $`A` and $`B` are unital and $`\varphi` is unital.
 * {forward}`TauCeti.PositiveTracialFunctional.ofMapMulComm`: a tracial bounded positive functional,
   in particular a tracial state, as a positive tracial functional.
 * {forward}`TauCeti.not_isTracialState_sndTracialFunctional_comp_inl`: the pullback of the tracial
-  state $`(a, b) \mapsto b` of $`\mathbb{C} \times \mathbb{C}` along `λ ↦ (λ, 0)` is zero, a
-  positive tracial functional that is not a state.
+  state $`(a, b) \mapsto b` of $`\mathbb{C} \times \mathbb{C}` along $`\lambda \mapsto (\lambda, 0)`
+  is zero, a positive tracial functional that is not a state.
 
 ## References
 
@@ -109,7 +109,7 @@ instance instOrderHomClass : OrderHomClass (PositiveTracialFunctional A) A ℂ w
   map_rel τ := fun {_ _} h => τ.toPositiveLinearMap.monotone h
 
 /-- The zero functional is a positive tracial functional. Its evaluation lemmas are the generic
-{name}`zero_apply` and `coe_zero`, through the {name}`IsZeroApply` instance. -/
+{name}`zero_apply` and {name}`FunLike.coe_zero`, through the {name}`IsZeroApply` instance. -/
 instance instZero : Zero (PositiveTracialFunctional A) where
   zero := ⟨0, fun _ _ => by simp⟩
 
@@ -231,7 +231,9 @@ theorem norm_apply_le_of_isTracialState {τ : PositiveTracialFunctional A}
   simpa [hτ.norm_eq_one] using τ.norm_apply_le a
 
 /-- A tracial bounded positive functional as a positive tracial functional. A tracial state
-{lean}`ω` gives `ofMapMulComm ω hω.map_mul_comm`. -/
+{lean}`ω` gives {forward (full := TauCeti.PositiveTracialFunctional.ofMapMulComm)}`ofMapMulComm`
+applied to {lean}`ω` and {name}`PositiveContinuousLinearMap.IsTracialState.map_mul_comm` of its
+tracial-state proof hω. -/
 def ofMapMulComm (ω : A →P[ℂ] ℂ) (h : ∀ a b, ω (a * b) = ω (b * a)) :
     PositiveTracialFunctional A where
   toPositiveLinearMap := ω.toPositiveLinearMap
@@ -301,15 +303,15 @@ theorem isTracialState_sndTracialFunctional :
     sndTracialFunctional.toPositiveContinuousLinearMap.IsTracialState := by
   simp [isTracialState_iff_map_one]
 
-/-- The pullback of $`(a, b) \mapsto b` along `λ ↦ (λ, 0)` is zero. -/
+/-- The pullback of $`(a, b) \mapsto b` along $`\lambda \mapsto (\lambda, 0)` is zero. -/
 theorem sndTracialFunctional_comp_inl :
     sndTracialFunctional.comp (NonUnitalStarAlgHom.inl ℂ ℂ ℂ) = 0 := by
   ext z
   simp
 
 /-- A pullback of a tracial state along a nonunital star homomorphism need not be a state: the
-pullback of $`(a, b) \mapsto b` along `λ ↦ (λ, 0)` is the zero functional. So the natural pairing
-with $`K_0` uses positive tracial functionals rather than tracial states. -/
+pullback of $`(a, b) \mapsto b` along $`\lambda \mapsto (\lambda, 0)` is the zero functional. So the
+natural pairing with $`K_0` uses positive tracial functionals rather than tracial states. -/
 theorem not_isTracialState_sndTracialFunctional_comp_inl :
     ¬ (sndTracialFunctional.comp
       (NonUnitalStarAlgHom.inl ℂ ℂ ℂ)).toPositiveContinuousLinearMap.IsTracialState := by

@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removing exceptional points of smoothness
 
-Suppose that near every point `z` a function `u` agrees, except possibly at `z` itself, with a
-function `g_z` which is `Cⁿ` at `z`. Then `u` agrees with a globally `Cⁿ` function at every point
-where `u` is continuous (`exists_contDiff_eq_of_eventuallyEq_nhdsNE`). The `Cⁿ` function takes
-the value `g_z z` at `z`; the local models are compatible because punctured neighbourhoods are
-nontrivial. A typical use is a function with logarithmic singularities at finitely many points,
-corrected by explicit singular terms: the corrected function is `Cⁿ` off the singular points, and
-near each of them it agrees off the point with a `Cⁿ` local model.
+Suppose that near every point $`z` a function $`u` agrees, except possibly at $`z` itself, with a
+function $`g_z` which is $`C^n` at $`z`. Then $`u` agrees with a globally $`C^n` function at every
+point where $`u` is continuous
+({forward (full := TauCeti.exists_contDiff_eq_of_eventuallyEq_nhdsNE)}`exists_contDiff_eq_of_eventuallyEq_nhdsNE`).
+The $`C^n` function takes the value $`g_z z` at $`z`; the local models are compatible because
+punctured neighbourhoods are nontrivial. A typical use is a function with logarithmic singularities
+at finitely many points, corrected by explicit singular terms: the corrected function is $`C^n` off
+the singular points, and near each of them it agrees off the point with a $`C^n` local model.
 -/
 
 public section
@@ -28,8 +32,8 @@ namespace TauCeti
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [∀ z : E, NeBot (𝓝[≠] z)] {n : WithTop ℕ∞} {u : E → F}
 
-/-- If near every point `z` the function `u` agrees off `z` with a function `Cⁿ` at `z`, then
-`u` agrees with a `Cⁿ` function at every point where `u` is continuous. -/
+/-- If near every point $`z` the function {lean}`u` agrees off $`z` with a function $`C^n` at $`z`,
+then {lean}`u` agrees with a $`C^n` function at every point where {lean}`u` is continuous. -/
 theorem exists_contDiff_eq_of_eventuallyEq_nhdsNE
     (hloc : ∀ z, ∃ g : E → F, ContDiffAt 𝕜 n g z ∧ u =ᶠ[𝓝[≠] z] g) :
     ∃ v : E → F, ContDiff 𝕜 n v ∧ ∀ z, ContinuousAt u z → v z = u z := by

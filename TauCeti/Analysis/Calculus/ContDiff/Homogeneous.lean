@@ -12,22 +12,25 @@ public import TauCeti.Analysis.Calculus.IteratedFDeriv.Homogeneous
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.Analysis.Calculus.ContDiff.Puncture
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity at the origin of positively homogeneous maps
 
-A degree `p` homogeneous map which is `Cᵏ` away from zero is globally `Cᵏ` when `k < p` in
+A degree $`p` homogeneous map which is $`C^k` away from zero is globally $`C^k` when $`k < p` in
 finite-dimensional sources; it vanishes at zero by homogeneity. Such maps give finite-regularity
 examples with vanishing jets at the origin and allow singular homogeneous formulas to extend
 across zero.
-More generally, punctured derivative bounds of degree `p-j` give the same extension on arbitrary
+More generally, punctured derivative bounds of degree $`p-j` give the same extension on arbitrary
 normed sources, without compactness or finite-dimensionality assumptions.
 
 Away from zero, on a real inner product space, the homogeneous extension
-`ξ ↦ ‖ξ‖ ^ m • g (‖ξ‖⁻¹ • ξ)` of a map `g` that is `C^n` off zero is `C^n`, with `C^n` dependence
-on an extra parameter (`ContDiffOn.norm_rpow_smul_comp_normalize`). In particular the Riesz
-symbol `ξ ↦ (2π‖ξ‖)^s`, the Fourier symbol of `(-Δ)^{s/2}`, is smooth off zero
-(`TauCeti.contDiffOn_ofReal_two_pi_mul_norm_rpow`).
+$`\xi \mapsto \|\xi\|^m \cdot g(\|\xi\|^{-1} \xi)` of a map $`g` that is $`C^n` off zero is $`C^n`,
+with $`C^n` dependence on an extra parameter ({forward}`ContDiffOn.norm_rpow_smul_comp_normalize`).
+In particular the Riesz symbol $`\xi \mapsto (2\pi\|\xi\|)^s`, the Fourier symbol of
+$`(-\Delta)^{s/2}`, is smooth off zero ({forward}`TauCeti.contDiffOn_ofReal_two_pi_mul_norm_rpow`).
 -/
 
 public section
@@ -56,9 +59,9 @@ theorem exists_norm_le_mul_rpow_of_homogeneous
   refine ⟨C, hC, fun x hx ↦ ?_⟩
   simpa [g, iteratedFDeriv_zero_apply] using hb 0 rfl x hx (fun i ↦ Fin.elim0 i)
 
-/-- A homogeneous map of degree greater than one has zero derivative at the origin.
-This uses only continuity away from the origin, not global differentiability; the value `f 0 = 0`
-follows from homogeneity. -/
+/-- A homogeneous map of degree greater than one has zero derivative at the origin. This uses only
+continuity away from the origin, not global differentiability; the value {lean}`f 0 = 0` follows
+from homogeneity. -/
 theorem hasFDerivAt_zero_of_homogeneous (hf : ContinuousOn f {0}ᶜ)
     (hhom : ∀ t : ℝ, 0 < t → ∀ x, f (t • x) = t ^ p • f x) (hp : 1 < p) :
     HasFDerivAt f (0 : E →L[ℝ] F) 0 := by
@@ -85,8 +88,8 @@ theorem fderiv_smul_of_homogeneous
   simpa [L, smul_smul, ht.ne', Real.rpow_sub_one, div_eq_mul_inv, mul_comm] using hh
 
 omit [ProperSpace E] in
-/-- A positively homogeneous map of degree `p > k` that is `Cᵏ` away from the origin is globally
-`Cᵏ`; it vanishes at the origin by homogeneity. The target may be infinite-dimensional and need
+/-- A positively homogeneous map of degree $`p > k` that is $`C^k` away from the origin is globally
+$`C^k`; it vanishes at the origin by homogeneity. The target may be infinite-dimensional and need
 not be complete. -/
 theorem contDiff_of_homogeneous [FiniteDimensional ℝ E] {k : ℕ}
     (hf : ContDiffOn ℝ k f {0}ᶜ)
@@ -136,8 +139,8 @@ theorem contDiff_of_homogeneous [FiniteDimensional ℝ E] {k : ℕ}
       linarith
 
 omit [ProperSpace E] in
-/-- Decay of the punctured derivatives at a rate `‖x‖^(p-j)`, with `p > k`, extends a map
-vanishing at zero to a global `Cᵏ` map. No finite-dimensionality or completeness is required. -/
+/-- Decay of the punctured derivatives at a rate $`\|x\|^{p-j}`, with $`p > k`, extends a map
+vanishing at zero to a global $`C^k` map. No finite-dimensionality or completeness is required. -/
 theorem contDiff_of_iteratedFDeriv_norm_rpow_bound {f : E → F} {k : ℕ} {p : ℝ}
     (hf : ContDiffOn ℝ k f {0}ᶜ) (h0 : f 0 = 0) (hp : (k : ℝ) < p)
     (hb : ∀ j ≤ k, ∃ C : ℝ, ∀ x ≠ 0,
@@ -190,8 +193,9 @@ theorem contDiff_of_iteratedFDeriv_norm_rpow_bound {f : E → F} {k : ℕ} {p : 
 
 end TauCeti
 
-/-- The homogeneous extension `(y, ξ) ↦ ‖ξ‖ ^ m • g (y, ‖ξ‖⁻¹ • ξ)` of degree `m` from the unit
-sphere of an inner product space is `C^n` off `ξ = 0` when `g` is. -/
+/-- The homogeneous extension {lean}`fun ((y, ξ) : Y × E) ↦ ‖ξ‖ ^ m • g (y, ‖ξ‖⁻¹ • ξ)` of degree
+{lean}`m` from the unit sphere of an inner product space is $`C^n` off $`\xi = 0` when {lean}`g` is.
+-/
 theorem ContDiffOn.norm_rpow_smul_comp_normalize {Y E F : Type*} [NormedAddCommGroup Y]
     [NormedSpace ℝ Y] [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup F]
     [NormedSpace ℝ F] {n : WithTop ℕ∞} {g : Y × E → F} (hg : ContDiffOn ℝ n g {q | q.2 ≠ 0})
@@ -210,8 +214,8 @@ theorem ContDiffOn.norm_rpow_smul_comp_normalize {Y E F : Type*} [NormedAddCommG
 
 namespace TauCeti
 
-/-- The **Riesz symbol** `ξ ↦ (2π‖ξ‖)^s` of order `s ∈ ℝ`, as a complex-valued function, is smooth
-away from the origin. -/
+/-- The *Riesz symbol* $`\xi \mapsto (2\pi\|\xi\|)^s` of order $`s \in \mathbb{R}`, as a
+complex-valued function, is smooth away from the origin. -/
 theorem contDiffOn_ofReal_two_pi_mul_norm_rpow {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] {n : WithTop ℕ∞} (s : ℝ) :
     ContDiffOn ℝ n (fun ξ : E ↦ (((2 * Real.pi * ‖ξ‖) ^ s : ℝ) : ℂ)) {0}ᶜ := fun ξ hξ ↦ by

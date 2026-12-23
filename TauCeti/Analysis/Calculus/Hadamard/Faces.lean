@@ -10,11 +10,13 @@ public import TauCeti.Analysis.Calculus.Hadamard.Hyperplane
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Topology.Algebra.Module.Baire
 
+set_option doc.verso true
+
 /-!
 # Smooth expansion over coordinate faces
 
-Given independent real linear coordinates `ℓ`, call the subspace where all coordinates
-outside `t` vanish the face indexed by `t`. Fix any continuous linear projection `π t`
+Given independent real linear coordinates $`\mathcal{l}`, call the subspace where all coordinates
+outside $`t` vanish the face indexed by $`t`. Fix any continuous linear projection $`\pi t`
 onto each face. The projections need not commute. A smooth function admits an expansion
 as a sum of the squarefree monomials in the coordinates, with the coefficient of each
 monomial depending only on the projection to its face.

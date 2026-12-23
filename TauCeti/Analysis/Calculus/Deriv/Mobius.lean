@@ -11,20 +11,25 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import TauCeti.Analysis.Calculus.Deriv.Second
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of fractional-linear maps
 
-The fractional-linear map `w ↦ (k w + l) / (m w + n)` has first and second derivatives
-`(k n - l m) / (m w + n) ^ 2` and `-2 m (k n - l m) / (m w + n) ^ 3` where `m w + n ≠ 0`, and
-these give the first two derivatives of a composite `f ∘ T` by the chain rule.
+The fractional-linear map $`w \mapsto (k w + l) / (m w + n)` has first and second derivatives
+$`(k n - l m) / (m w + n)^2` and $`-2 m (k n - l m) / (m w + n)^3` where $`m w + n \ne 0`, and
+these give the first two derivatives of a composite $`f \circ T` by the chain rule.
 
 ## Main results
 
-* `TauCeti.hasDerivAt_mul_add_div_mul_add`, `TauCeti.hasDerivAt_deriv_mul_add_div_mul_add`: the
-  first and second derivatives of the fractional-linear map `w ↦ (k w + l) / (m w + n)`.
-* `TauCeti.deriv_comp_mul_add_div_mul_add`, `TauCeti.hasDerivAt_deriv_comp_mul_add_div_mul_add`:
-  the first and second derivatives of `w ↦ f ((k w + l) / (m w + n))`.
+* {forward}`TauCeti.hasDerivAt_mul_add_div_mul_add`,
+  {forward}`TauCeti.hasDerivAt_deriv_mul_add_div_mul_add`: the first and second derivatives of the
+  fractional-linear map $`w \mapsto (k w + l) / (m w + n)`.
+* {forward}`TauCeti.deriv_comp_mul_add_div_mul_add`,
+  {forward}`TauCeti.hasDerivAt_deriv_comp_mul_add_div_mul_add`: the first and second derivatives of
+  $`w \mapsto f ((k w + l) / (m w + n))`.
 -/
 
 public section
@@ -36,8 +41,8 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {k l m n z : 𝕜}
 
-/-- The derivative of the fractional-linear map `w ↦ (k w + l) / (m w + n)` at a point `z` with
-`m z + n ≠ 0` is `(k n - l m) / (m z + n) ^ 2`. -/
+/-- The derivative of the fractional-linear map $`w \mapsto (k w + l) / (m w + n)` at a point
+{lean}`z` with $`m z + n \ne 0` is $`(k n - l m) / (m z + n)^2`. -/
 theorem hasDerivAt_mul_add_div_mul_add (hz : m * z + n ≠ 0) :
     HasDerivAt (fun w ↦ (k * w + l) / (m * w + n)) ((k * n - l * m) / (m * z + n) ^ 2) z := by
   refine ((((hasDerivAt_id z).const_mul k).add_const l).div
@@ -46,8 +51,8 @@ theorem hasDerivAt_mul_add_div_mul_add (hz : m * z + n ≠ 0) :
   field_simp
   ring
 
-/-- The derivative of the fractional-linear map `w ↦ (k w + l) / (m w + n)`, as a function, has
-derivative `-2 m (k n - l m) / (m z + n) ^ 3` at a point `z` with `m z + n ≠ 0`. -/
+/-- The derivative of the fractional-linear map $`w \mapsto (k w + l) / (m w + n)`, as a function,
+has derivative $`-2 m (k n - l m) / (m z + n)^3` at a point {lean}`z` with $`m z + n \ne 0`. -/
 theorem hasDerivAt_deriv_mul_add_div_mul_add (hz : m * z + n ≠ 0) :
     HasDerivAt (deriv fun w ↦ (k * w + l) / (m * w + n))
       (-2 * m * (k * n - l * m) / (m * z + n) ^ 3) z := by
@@ -65,20 +70,20 @@ theorem hasDerivAt_deriv_mul_add_div_mul_add (hz : m * z + n ≠ 0) :
   field_simp
   ring
 
-/-- **The chain rule through a fractional-linear map.** At a point `z` with `m z + n ≠ 0`, if `f`
-is differentiable at `T z` for `T w = (k w + l) / (m w + n)`, then the derivative of `f ∘ T` at
-`z` is `f′(T z) (k n - l m) / (m z + n) ^ 2`. -/
+/-- *The chain rule through a fractional-linear map.* At a point {lean}`z` with $`m z + n \ne 0`, if
+{lean}`f` is differentiable at $`T z` for $`T w = (k w + l) / (m w + n)`, then the derivative of
+$`f \circ T` at {lean}`z` is $`f'(T z) (k n - l m) / (m z + n)^2`. -/
 theorem deriv_comp_mul_add_div_mul_add {f : 𝕜 → 𝕜} (hz : m * z + n ≠ 0)
     (hf : DifferentiableAt 𝕜 f ((k * z + l) / (m * z + n))) :
     deriv (fun w ↦ f ((k * w + l) / (m * w + n))) z =
       deriv f ((k * z + l) / (m * z + n)) * ((k * n - l * m) / (m * z + n) ^ 2) :=
   (hf.hasDerivAt.comp z (hasDerivAt_mul_add_div_mul_add hz)).deriv
 
-/-- **The second-order chain rule through a fractional-linear map.** At a point `z` with
-`m z + n ≠ 0`, if `f` is differentiable near `T z` for `T w = (k w + l) / (m w + n)` and `f′` is
-differentiable at `T z`, then the derivative of `f ∘ T`, as a function, has derivative
-`f′′(T z) T′(z) ^ 2 + f′(T z) T′′(z)` at `z`, with `T′(z) = (k n - l m) / (m z + n) ^ 2` and
-`T′′(z) = -2 m (k n - l m) / (m z + n) ^ 3`. -/
+/-- *The second-order chain rule through a fractional-linear map.* At a point {lean}`z` with
+$`m z + n \ne 0`, if {lean}`f` is differentiable near $`T z` for $`T w = (k w + l) / (m w + n)` and
+$`f'` is differentiable at $`T z`, then the derivative of $`f \circ T`, as a function, has
+derivative $`f''(T z) T'(z)^2 + f'(T z) T''(z)` at {lean}`z`, with
+$`T'(z) = (k n - l m) / (m z + n)^2` and $`T''(z) = -2 m (k n - l m) / (m z + n)^3`. -/
 theorem hasDerivAt_deriv_comp_mul_add_div_mul_add {f : 𝕜 → 𝕜} (hz : m * z + n ≠ 0)
     (hf : ∀ᶠ w in 𝓝 ((k * z + l) / (m * z + n)), DifferentiableAt 𝕜 f w)
     (hf' : DifferentiableAt 𝕜 (deriv f) ((k * z + l) / (m * z + n))) :

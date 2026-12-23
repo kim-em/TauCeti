@@ -16,68 +16,79 @@ import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.InnerProductSpace.ConformalLinearMap
 import TauCeti.Analysis.InnerProductSpace.KulkarniNomizu
 import TauCeti.Geometry.Euclidean.Inversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Liouville's theorem on conformal maps
 
-Let `E` and `F` be real inner product spaces of the same finite dimension `n ≥ 3`, and let
-`f : E → F` be a `C³` map which is conformal at every point of a connected open set `U`. Then `f`
-is the restriction to `U` of a Möbius transformation: either a similarity
-`x ↦ r • A x + a`, or a similarity composed with the inversion `EuclideanGeometry.inversion b 1`
-in the unit sphere about a point `b ∉ U`
-(`TauCeti.exists_eq_smul_linearIsometry_add_or_inversion_of_conformalAt`). This fails in
-dimension `2`, where every holomorphic map with nonvanishing derivative is conformal.
+Let $`E` and $`F` be real inner product spaces of the same finite dimension $`n \ge 3`, and let
+$`f : E \to F` be a $`C^3` map which is conformal at every point of a connected open set $`U`. Then
+$`f` is the restriction to $`U` of a Möbius transformation: either a similarity
+$`x \mapsto r \cdot A x + a`, or a similarity composed with the inversion
+{name}`EuclideanGeometry.inversion` with center $`b` and radius $`1` in the unit sphere about a
+point $`b \notin U`
+({forward}`TauCeti.exists_eq_smul_linearIsometry_add_or_inversion_of_conformalAt`). This fails in
+dimension $`2`, where every holomorphic map with nonvanishing derivative is conformal.
 
 ## The argument
 
-Write the conformality of `f` on `U` through the *reciprocal conformal factor* `ρ > 0`:
+Write the conformality of $`f` on $`U` through the _reciprocal conformal factor_ $`\rho > 0`:
 
-`ρ(x)² ⟪Df(x) u, Df(x) v⟫ = ⟪u, v⟫`.
+$`\rho(x)^2 \langle Df(x) u, Df(x) v \rangle = \langle u, v \rangle`.
 
 Differentiating this identity and solving for the second derivative (the Koszul formula) gives, in
 every dimension,
 
-`ρ D²f(u, v) = Df(⟪u, v⟫ ∇ρ - ⟪∇ρ, u⟫ v - ⟪∇ρ, v⟫ u)`
+$`\rho\, D^2f(u, v) = Df(\langle u, v \rangle \nabla\rho - \langle \nabla\rho, u \rangle v - \langle \nabla\rho, v \rangle u)`
 
-(`TauCeti.smul_fderiv_fderiv_apply_eq_of_inner_fderiv`): the vector inside `Df` is `ρ` times the
-Christoffel symbols of the metric `ρ⁻² ⟪·, ·⟫`, which `f` carries isometrically to a flat one.
-Differentiating once more and using the symmetry of `D³f` shows that the Kulkarni–Nomizu product
-of `B = ρ Hess ρ - (‖∇ρ‖² / 2) ⟪·, ·⟫` with the inner product vanishes, which is the flatness of
-that metric. In dimension at least `3` this forces
-`B = 0` (`LinearMap.BilinForm.kulkarniNomizu_innerₗ_eq_zero_iff`), that is
+({forward}`TauCeti.smul_fderiv_fderiv_apply_eq_of_inner_fderiv`): the vector inside $`Df` is $`\rho`
+times the Christoffel symbols of the metric $`\rho^{-2} \langle \cdot, \cdot \rangle`, which $`f`
+carries isometrically to a flat one. Differentiating once more and using the symmetry of $`D^3f`
+shows that the Kulkarni–Nomizu product of
+$`B = \rho \operatorname{Hess} \rho - (\|\nabla\rho\|^2 / 2) \langle \cdot, \cdot \rangle` with the
+inner product vanishes, which is the flatness of that metric. In dimension at least $`3` this forces
+$`B = 0` ({name}`LinearMap.BilinForm.kulkarniNomizu_innerₗ_eq_zero_iff`), that is
 
-`ρ Hess ρ = (‖∇ρ‖² / 2) id`
+$`\rho \operatorname{Hess} \rho = (\|\nabla\rho\|^2 / 2) \operatorname{id}`
 
-(`TauCeti.smul_fderiv_gradient_eq_of_inner_fderiv`). The function `‖∇ρ‖² / (2 ρ)` then has zero
-derivative, so `Hess ρ` is a constant multiple `σ` of the identity and `ρ` is a quadratic
-polynomial. Positivity of `ρ` and the relation `‖∇ρ‖² = 2 σ ρ` leave two cases: `ρ` is constant,
-or `ρ = (σ / 2) ‖x - b‖²` with `σ > 0` and `b ∉ U`
-(`TauCeti.eq_const_or_eq_mul_norm_sub_sq_of_inner_fderiv`). A constant `ρ` makes `D²f` vanish, so
-`f` is a similarity (`TauCeti.exists_eq_smul_linearIsometry_add_of_inner_fderiv`). In the second
-case `f ∘ inversion b 1` has constant reciprocal conformal factor `σ / 2`, hence is a similarity
-(`TauCeti.exists_eq_smul_linearIsometry_inversion_add_of_inner_fderiv`).
+({forward}`TauCeti.smul_fderiv_gradient_eq_of_inner_fderiv`). The function
+$`\|\nabla\rho\|^2 / (2 \rho)` then has zero derivative, so $`\operatorname{Hess} \rho` is a
+constant multiple $`\sigma` of the identity and $`\rho` is a quadratic polynomial. Positivity of
+$`\rho` and the relation $`\|\nabla\rho\|^2 = 2 \sigma \rho` leave two cases: $`\rho` is constant,
+or $`\rho = (\sigma / 2) \|x - b\|^2` with $`\sigma > 0` and $`b \notin U`
+({forward}`TauCeti.eq_const_or_eq_mul_norm_sub_sq_of_inner_fderiv`). A constant $`\rho` makes
+$`D^2f` vanish, so $`f` is a similarity
+({forward}`TauCeti.exists_eq_smul_linearIsometry_add_of_inner_fderiv`). In the second case
+$`f \circ \operatorname{inversion}(b, 1)` has constant reciprocal conformal factor $`\sigma / 2`,
+hence is a similarity
+({forward}`TauCeti.exists_eq_smul_linearIsometry_inversion_add_of_inner_fderiv`).
 
-The `C³` hypothesis is what the argument needs: it uses the third derivative of `f`. The theorem
-holds for `C¹` maps by a regularity argument (Hartman), which is not formalized here.
+The $`C^3` hypothesis is what the argument needs: it uses the third derivative of $`f`. The theorem
+holds for $`C^1` maps by a regularity argument (Hartman), which is not formalized here.
 
 ## Main results
 
-* `TauCeti.smul_fderiv_fderiv_apply_eq_of_inner_fderiv`: the second derivative of a conformal map
-  in terms of the gradient of its reciprocal conformal factor.
-* `TauCeti.smul_fderiv_gradient_eq_of_inner_fderiv`: in dimension at least `3` the reciprocal
-  conformal factor satisfies `ρ Hess ρ = (‖∇ρ‖² / 2) id`.
-* `TauCeti.eq_const_or_eq_mul_norm_sub_sq_of_inner_fderiv`: hence on a connected open set the
-  reciprocal conformal factor is either constant or `(σ / 2) ‖x - b‖²`.
-* `TauCeti.exists_eq_smul_linearIsometry_add_of_inner_fderiv`: a conformal map with constant
-  conformal factor on a connected open set is a similarity.
-* `TauCeti.exists_eq_smul_linearIsometry_inversion_add_of_inner_fderiv`: a conformal map with
-  reciprocal conformal factor `(σ / 2) ‖x - b‖²` is a similarity composed with an inversion.
-* `TauCeti.exists_eq_smul_linearIsometry_add_or_inversion_of_conformalAt`: Liouville's theorem.
+* {forward}`TauCeti.smul_fderiv_fderiv_apply_eq_of_inner_fderiv`: the second derivative of a
+  conformal map in terms of the gradient of its reciprocal conformal factor.
+* {forward}`TauCeti.smul_fderiv_gradient_eq_of_inner_fderiv`: in dimension at least $`3` the
+  reciprocal conformal factor satisfies
+  $`\rho \operatorname{Hess} \rho = (\|\nabla\rho\|^2 / 2) \operatorname{id}`.
+* {forward}`TauCeti.eq_const_or_eq_mul_norm_sub_sq_of_inner_fderiv`: hence on a connected open set
+  the reciprocal conformal factor is either constant or $`(\sigma / 2) \|x - b\|^2`.
+* {forward}`TauCeti.exists_eq_smul_linearIsometry_add_of_inner_fderiv`: a conformal map with
+  constant conformal factor on a connected open set is a similarity.
+* {forward}`TauCeti.exists_eq_smul_linearIsometry_inversion_add_of_inner_fderiv`: a conformal map
+  with reciprocal conformal factor $`(\sigma / 2) \|x - b\|^2` is a similarity composed with an
+  inversion.
+* {forward}`TauCeti.exists_eq_smul_linearIsometry_add_or_inversion_of_conformalAt`: Liouville's
+  theorem.
 
 ## References
 
-* P. Hartman, *On isometries and on a theorem of Liouville*, Math. Z. 69 (1958), 202–210.
-* D. E. Blair, *Inversion Theory and Conformal Mapping*, Student Mathematical Library 9,
+* P. Hartman, _On isometries and on a theorem of Liouville_, Math. Z. 69 (1958), 202–210.
+* D. E. Blair, _Inversion Theory and Conformal Mapping_, Student Mathematical Library 9,
   American Mathematical Society (2000).
 -/
 
@@ -93,7 +104,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   {f : E → F} {ρ : E → ℝ} {U : Set E}
 
 omit [FiniteDimensional ℝ F] in
-/-- The derivative of `ρ² ⟪Df u, Df v⟫ = ⟪u, v⟫` in the direction `w`. -/
+/-- The derivative of $`\rho^2 \langle Df\, u, Df\, v \rangle = \langle u, v \rangle` in the
+direction {lean}`w`. -/
 private theorem inner_fderiv_fderiv_add_eq_zero (hf : ContDiffOn ℝ 2 f U) (hU : IsOpen U)
     (hρ : ∀ x ∈ U, ∀ u v, ρ x ^ 2 * ⟪fderiv ℝ f x u, fderiv ℝ f x v⟫ = ⟪u, v⟫)
     {x : E} (hx : x ∈ U) (hρx : DifferentiableAt ℝ ρ x) (u v w : E) :
@@ -115,11 +127,13 @@ private theorem inner_fderiv_fderiv_add_eq_zero (hf : ContDiffOn ℝ 2 f U) (hU 
   rw [real_inner_comm (fderiv ℝ (fderiv ℝ f) x w v)] at this
   linear_combination this
 
-/-- **The second derivative of a conformal map.** Let `f` be `C²` on an open set `U`, between
-spaces of the same finite dimension, with `ρ(x)² ⟪Df(x) u, Df(x) v⟫ = ⟪u, v⟫` for a positive
-function `ρ` (the reciprocal of the conformal factor). Then
-`ρ D²f(u, v) = Df(⟪u, v⟫ ∇ρ - ⟪∇ρ, u⟫ v - ⟪∇ρ, v⟫ u)`: the vector inside `Df` is `ρ` times the
-Christoffel symbols of the metric `ρ⁻² ⟪·, ·⟫`. This holds in every dimension. -/
+/-- *The second derivative of a conformal map.* Let {lean}`f` be $`C^2` on an open set {lean}`U`,
+between spaces of the same finite dimension, with
+$`\rho(x)^2 \langle Df(x) u, Df(x) v \rangle = \langle u, v \rangle` for a positive function
+{lean}`ρ` (the reciprocal of the conformal factor). Then
+$`\rho\, D^2f(u, v) = Df(\langle u, v \rangle \nabla\rho - \langle \nabla\rho, u \rangle v - \langle \nabla\rho, v \rangle u)`:
+the vector inside $`Df` is {lean}`ρ` times the Christoffel symbols of the metric
+$`\rho^{-2} \langle \cdot, \cdot \rangle`. This holds in every dimension. -/
 theorem smul_fderiv_fderiv_apply_eq_of_inner_fderiv
     (hEF : Module.finrank ℝ E = Module.finrank ℝ F) (hf : ContDiffOn ℝ 2 f U) (hU : IsOpen U)
     (hρ : ∀ x ∈ U, ∀ u v, ρ x ^ 2 * ⟪fderiv ℝ f x u, fderiv ℝ f x v⟫ = ⟪u, v⟫)
@@ -155,8 +169,8 @@ theorem smul_fderiv_fderiv_apply_eq_of_inner_fderiv
   rw [hz] at key
   exact inner_self_eq_zero.1 ((mul_eq_zero.1 key).resolve_left (by have := hρ0 x hx; positivity))
 
-/-- The derivative of the identity `smul_fderiv_fderiv_apply_eq_of_inner_fderiv` in the
-direction `w`, for a `C³` map. -/
+/-- The derivative of the identity {name}`smul_fderiv_fderiv_apply_eq_of_inner_fderiv` in the
+direction {lean}`w`, for a $`C^3` map. -/
 private theorem smul_fderiv_fderiv_fderiv_apply (hEF : Module.finrank ℝ E = Module.finrank ℝ F)
     (hf : ContDiffOn ℝ 3 f U) (hU : IsOpen U)
     (hρ : ∀ x ∈ U, ∀ u v, ρ x ^ 2 * ⟪fderiv ℝ f x u, fderiv ℝ f x v⟫ = ⟪u, v⟫)
@@ -197,13 +211,15 @@ private theorem smul_fderiv_fderiv_fderiv_apply (hEF : Module.finrank ℝ E = Mo
   simp only [map_sub, map_smul, inner_gradient_left]
   linear_combination (norm := module) this
 
-/-- The vector `⟪a, b⟫ • g - ⟪g, a⟫ • b - ⟪g, b⟫ • a`, which is `Df⁻¹ (ρ D²f(a, b))` for
-`g = ∇ρ`. -/
+/-- The vector {lean}`⟪a, b⟫ • g - ⟪g, a⟫ • b - ⟪g, b⟫ • a`, which is $`Df^{-1}(\rho\, D^2f(a, b))`
+for $`g = \nabla\rho`. -/
 private def christoffel (g a b : E) : E := ⟪a, b⟫ • g - ⟪g, a⟫ • b - ⟪g, b⟫ • a
 
 omit [FiniteDimensional ℝ E] in
-/-- The antisymmetrized derivative of the Christoffel symbols, paired with `z`, is minus the
-Kulkarni–Nomizu product of `B = p ⟪G ·, ·⟫ - (‖g‖² / 2) ⟪·, ·⟫` with the inner product. -/
+/-- The antisymmetrized derivative of the Christoffel symbols, paired with {lean}`z`, is minus the
+Kulkarni–Nomizu product of
+$`B = p \langle G \cdot, \cdot \rangle - (\|g\|^2 / 2) \langle \cdot, \cdot \rangle` with the inner
+product. -/
 private theorem inner_christoffel_sub_eq_neg_kulkarniNomizu (G : E →L[ℝ] E) (g u v w z : E)
     (p : ℝ) (hG : ⟪G w, u⟫ = ⟪G u, w⟫) :
     ⟪(christoffel g w (christoffel g u v) + p • christoffel (G w) u v -
@@ -219,9 +235,10 @@ private theorem inner_christoffel_sub_eq_neg_kulkarniNomizu (G : E →L[ℝ] E) 
   simp only [real_inner_comm]
   ring
 
-/-- Multiplying `smul_fderiv_fderiv_fderiv_apply` by `ρ` expresses `ρ² D³f(w, u, v)` as `Df` of a
-vector built from `∇ρ` and `Hess ρ`. Since `D³f` is symmetric in `w` and `u` and `Df` is injective,
-that vector is symmetric in `w` and `u`. -/
+/-- Multiplying {name}`smul_fderiv_fderiv_fderiv_apply` by {lean}`ρ` expresses
+$`\rho^2 D^3f(w, u, v)` as $`Df` of a vector built from $`\nabla\rho` and
+$`\operatorname{Hess} \rho`. Since $`D^3f` is symmetric in {lean}`w` and {lean}`u` and $`Df` is
+injective, that vector is symmetric in {lean}`w` and {lean}`u`. -/
 private theorem christoffel_comm [Nontrivial E] (hEF : Module.finrank ℝ E = Module.finrank ℝ F)
     (hf : ContDiffOn ℝ 3 f U) (hU : IsOpen U)
     (hρ : ∀ x ∈ U, ∀ u v, ρ x ^ 2 * ⟪fderiv ℝ f x u, fderiv ℝ f x v⟫ = ⟪u, v⟫)
@@ -251,10 +268,12 @@ private theorem christoffel_comm [Nontrivial E] (hEF : Module.finrank ℝ E = Mo
   apply (isConformalMap_of_sq_mul_inner (hρ x hx) (hρ0 x hx).ne').injective
   rw [← hD, ← hD, hD3]
 
-/-- **The Hessian equation of the reciprocal conformal factor.** Let `f` be `C³` on an open set
-`U` between spaces of the same finite dimension `n ≥ 3`, with `ρ(x)² ⟪Df(x) u, Df(x) v⟫ = ⟪u, v⟫`
-for a positive function `ρ`. Then `ρ Hess ρ = (‖∇ρ‖² / 2) id` on `U`. This is the flatness of the
-metric `ρ⁻² ⟪·, ·⟫`; it fails in dimension `2`. -/
+/-- *The Hessian equation of the reciprocal conformal factor.* Let {lean}`f` be $`C^3` on an open
+set {lean}`U` between spaces of the same finite dimension $`n \ge 3`, with
+$`\rho(x)^2 \langle Df(x) u, Df(x) v \rangle = \langle u, v \rangle` for a positive function
+{lean}`ρ`. Then $`\rho \operatorname{Hess} \rho = (\|\nabla\rho\|^2 / 2) \operatorname{id}` on
+{lean}`U`. This is the flatness of the metric $`\rho^{-2} \langle \cdot, \cdot \rangle`; it fails in
+dimension $`2`. -/
 theorem smul_fderiv_gradient_eq_of_inner_fderiv (hE : 3 ≤ Module.finrank ℝ E)
     (hEF : Module.finrank ℝ E = Module.finrank ℝ F) (hf : ContDiffOn ℝ 3 f U) (hU : IsOpen U)
     (hρ : ∀ x ∈ U, ∀ u v, ρ x ^ 2 * ⟪fderiv ℝ f x u, fderiv ℝ f x v⟫ = ⟪u, v⟫)
@@ -290,7 +309,7 @@ theorem smul_fderiv_gradient_eq_of_inner_fderiv (hE : 3 ≤ Module.finrank ℝ E
   linarith
 
 /-- On a connected open set, the Hessian of the reciprocal conformal factor is a constant
-multiple `σ` of the identity, and `‖∇ρ‖² = 2 σ ρ`. -/
+multiple $`\sigma` of the identity, and $`\|\nabla\rho\|^2 = 2 \sigma \rho`. -/
 private theorem exists_fderiv_gradient_eq_smul_id (hE : 3 ≤ Module.finrank ℝ E)
     (hEF : Module.finrank ℝ E = Module.finrank ℝ F)
     (hf : ContDiffOn ℝ 3 f U) (hU : IsOpen U) (hU' : IsPreconnected U)
@@ -334,10 +353,10 @@ private theorem exists_fderiv_gradient_eq_smul_id (hE : 3 ≤ Module.finrank ℝ
   field_simp at this
   linarith
 
-/-- **The reciprocal conformal factor is constant or a multiple of `‖x - b‖²`.** Under the
-hypotheses of `smul_fderiv_gradient_eq_of_inner_fderiv`, on a connected open set `U` the
-reciprocal conformal factor `ρ` is either constant, or equal to `(σ / 2) ‖x - b‖²` for some
-`σ > 0` and some point `b ∉ U`. -/
+/-- *The reciprocal conformal factor is constant or a multiple of $`\|x - b\|^2`.* Under the
+hypotheses of {name}`smul_fderiv_gradient_eq_of_inner_fderiv`, on a connected open set {lean}`U` the
+reciprocal conformal factor {lean}`ρ` is either constant, or equal to $`(\sigma / 2) \|x - b\|^2`
+for some $`\sigma > 0` and some point $`b \notin U`. -/
 theorem eq_const_or_eq_mul_norm_sub_sq_of_inner_fderiv (hE : 3 ≤ Module.finrank ℝ E)
     (hEF : Module.finrank ℝ E = Module.finrank ℝ F)
     (hf : ContDiffOn ℝ 3 f U) (hU : IsOpen U) (hU' : IsConnected U)
@@ -381,10 +400,10 @@ theorem eq_const_or_eq_mul_norm_sub_sq_of_inner_fderiv (hE : 3 ≤ Module.finran
     rw [key _ hb, sub_self, norm_zero] at this
     simp at this
 
-/-- **A conformal map with constant conformal factor is a similarity.** If `f` is `C²` on a
-connected open set `U`, between spaces of the same finite dimension, and
-`c² ⟪Df(x) u, Df(x) v⟫ = ⟪u, v⟫` on `U` for a constant `c > 0`, then `f x = c⁻¹ • A x + a` on `U`
-for a linear isometry `A` and a vector `a`. -/
+/-- *A conformal map with constant conformal factor is a similarity.* If {lean}`f` is $`C^2` on a
+connected open set {lean}`U`, between spaces of the same finite dimension, and
+$`c^2 \langle Df(x) u, Df(x) v \rangle = \langle u, v \rangle` on {lean}`U` for a constant $`c > 0`,
+then $`f x = c^{-1} \cdot A x + a` on {lean}`U` for a linear isometry $`A` and a vector $`a`. -/
 theorem exists_eq_smul_linearIsometry_add_of_inner_fderiv
     (hEF : Module.finrank ℝ E = Module.finrank ℝ F)
     (hf : ContDiffOn ℝ 2 f U) (hU : IsOpen U) (hU' : IsConnected U) {c : ℝ} (hc : 0 < c)
@@ -416,11 +435,13 @@ theorem exists_eq_smul_linearIsometry_add_of_inner_fderiv
   simp [smul_smul, inv_mul_cancel₀ hc.ne']
 
 open EuclideanGeometry in
-/-- **A conformal map with reciprocal conformal factor `(σ / 2) ‖x - b‖²` is a similarity composed
-with an inversion.** If `f` is `C²` on a connected open set `U` not containing `b`, between spaces
-of the same finite dimension, and `((σ / 2) ‖x - b‖²)² ⟪Df(x) u, Df(x) v⟫ = ⟪u, v⟫` on `U` for some
-`σ > 0`, then `f x = (σ / 2)⁻¹ • A (inversion b 1 x) + a` on `U` for a linear isometry `A` and a
-vector `a`. -/
+/-- *A conformal map with reciprocal conformal factor $`(\sigma / 2) \|x - b\|^2` is a similarity
+composed with an inversion.* If {lean}`f` is $`C^2` on a connected open set {lean}`U` not containing
+{lean}`b`, between spaces of the same finite dimension, and
+$`((\sigma / 2) \|x - b\|^2)^2 \langle Df(x) u, Df(x) v \rangle = \langle u, v \rangle` on {lean}`U`
+for some $`\sigma > 0`, then
+$`f(x) = (\sigma / 2)^{-1} \cdot A(\operatorname{inversion}(b, 1, x)) + a` on {lean}`U` for a linear
+isometry $`A` and a vector $`a`. -/
 theorem exists_eq_smul_linearIsometry_inversion_add_of_inner_fderiv
     (hEF : Module.finrank ℝ E = Module.finrank ℝ F)
     (hf : ContDiffOn ℝ 2 f U) (hU : IsOpen U) (hU' : IsConnected U) {σ : ℝ} (hσ : 0 < σ)
@@ -471,11 +492,12 @@ theorem exists_eq_smul_linearIsometry_inversion_add_of_inner_fderiv
   have := hA (inversion b 1 x) ⟨x, hx, rfl⟩
   rwa [Function.comp_apply, inversion_inversion b one_ne_zero] at this
 
-/-- **Liouville's theorem on conformal maps.** Let `E` and `F` be real inner product spaces of
-the same finite dimension `n ≥ 3`, and let `f : E → F` be `C³` and conformal at every point of a
-connected open set `U`. Then `f` is the restriction to `U` of a Möbius transformation: there are
-`r > 0`, a linear isometry `A` and a vector `a` such that either `f x = r • A x + a` on `U`, or
-`f x = r • A (inversion b 1 x) + a` on `U` for some point `b ∉ U`. -/
+/-- *Liouville's theorem on conformal maps.* Let {lean}`E` and {lean}`F` be real inner product
+spaces of the same finite dimension $`n \ge 3`, and let $`f : E \to F` be $`C^3` and conformal at
+every point of a connected open set {lean}`U`. Then {lean}`f` is the restriction to {lean}`U` of a
+Möbius transformation: there are $`r > 0`, a linear isometry $`A` and a vector $`a` such that either
+$`f x = r \cdot A x + a` on {lean}`U`, or $`f(x) = r \cdot A(\operatorname{inversion}(b, 1, x)) + a`
+on {lean}`U` for some point $`b \notin U`. -/
 theorem exists_eq_smul_linearIsometry_add_or_inversion_of_conformalAt
     (hE : 3 ≤ Module.finrank ℝ E) (hEF : Module.finrank ℝ E = Module.finrank ℝ F)
     (hf : ContDiffOn ℝ 3 f U) (hU : IsOpen U) (hU' : IsConnected U)

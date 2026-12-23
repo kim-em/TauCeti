@@ -14,10 +14,10 @@ set_option doc.verso true
 /-!
 # Trace pairings and the order of $`K_0`
 
-Let $`\tau` be a positive tracial functional on a C⋆-algebra $`A` and `τ_*` its pairing with the
+Let $`\tau` be a positive tracial functional on a C⋆-algebra $`A` and $`\tau_*` its pairing with the
 projection $`K_0`-group ({name}`TauCeti.PositiveTracialFunctional.kZeroPairing`).
 
-* `τ_*` is nonnegative on the positive cone $`K_0(A)^+`, the classes of matrix projections
+* $`\tau_*` is nonnegative on the positive cone $`K_0(A)^+`, the classes of matrix projections
   ({forward}`TauCeti.PositiveTracialFunctional.kZeroPairing_nonneg_of_mem_positiveCone`).
 * For unital $`A`, the order unit $`[1_A]` pairs to $`\tau(1)`
   ({forward}`TauCeti.PositiveTracialFunctional.kZeroPairing_orderUnit`), and the scale, the classes
@@ -63,7 +63,8 @@ variable {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 theorem kZeroPairing_orderUnit : τ.kZeroPairing (ProjectionKZero.orderUnit A) = (τ 1).re := by
   rw [ProjectionKZero.orderUnit_def, kZeroPairing_of_mk_one, Nat.cast_one, one_mul]
 
-/-- The scale pairs below the order unit: `τ_* [p] ≤ τ(1)` for a projection $`p` of {lean}`A`. -/
+/-- The scale pairs below the order unit: $`\tau_*[p] \le \tau(1)` for a projection $`p` of
+{lean}`A`. -/
 theorem kZeroPairing_le_of_mem_scale {x : ProjectionKZero A}
     (hx : x ∈ ProjectionKZero.scale A) : τ.kZeroPairing x ≤ (τ 1).re := by
   have h := τ.kZeroPairing_nonneg_of_mem_positiveCone

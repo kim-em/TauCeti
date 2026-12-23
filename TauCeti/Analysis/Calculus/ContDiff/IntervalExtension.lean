@@ -10,19 +10,23 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import TauCeti.Analysis.Calculus.IteratedDeriv.Basic
 public import Mathlib.Analysis.Calculus.SmoothSeries
 import TauCeti.Analysis.Calculus.Jet.Realization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth extension from a closed real interval
 
-Every smooth map on a closed real interval with values in a complete real
-normed space admits a globally smooth extension (`TauCeti.exists_smooth_extension_Icc`). The proof
-realizes arbitrary infinite endpoint jets by shrinking polynomial cutoffs
-(`TauCeti.exists_smooth_endpoint_jets`), then pastes matching derivatives
-(`TauCeti.smooth_pasting_of_matching_endpoint_jets`). For any finite order `n : ℕ`, finite jet
-realization (`TauCeti.exists_contDiff_finite_endpoint_jets`) and finite-order pasting
-(`TauCeti.contDiff_pasting_of_matching_endpoint_jets`) give a globally `C^n` extension without
-requiring completeness (`TauCeti.exists_contDiff_extension_Icc`).
-This supplies closed-interval endpoint representatives for variations.
+Every smooth map on a closed real interval with values in a complete real normed space admits a
+globally smooth extension ({forward}`TauCeti.exists_smooth_extension_Icc`). The proof realizes
+arbitrary infinite endpoint jets by shrinking polynomial cutoffs
+({forward}`TauCeti.exists_smooth_endpoint_jets`), then pastes matching derivatives
+({forward}`TauCeti.smooth_pasting_of_matching_endpoint_jets`). For any finite order
+$`n : \mathbb{N}`, finite jet realization ({forward}`TauCeti.exists_contDiff_finite_endpoint_jets`)
+and finite-order pasting ({forward}`TauCeti.contDiff_pasting_of_matching_endpoint_jets`) give a
+globally $`C^n` extension without requiring completeness
+({forward}`TauCeti.exists_contDiff_extension_Icc`). This supplies closed-interval endpoint
+representatives for variations.
 
 Public formalization references:
 [lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
@@ -137,8 +141,8 @@ private theorem exists_small_endpointJet (k : ℕ) (A : E) {ε : ℝ} (hε : 0 <
   exact ⟨f, hf, hfsupp, hsmall, fun m ↦
     (hnear.iteratedDeriv_eq m).trans (endpointJetPolynomial_deriv k m A)⟩
 
-/-- Any prescribed derivatives up to order `n` at `0` are realized by a smooth function on `ℝ`,
-without requiring completeness of `E`. -/
+/-- Any prescribed derivatives up to order {lean}`n` at $`0` are realized by a smooth function on
+$`\mathbb{R}`, without requiring completeness of {lean}`E`. -/
 theorem exists_contDiff_finite_endpoint_jets (n : ℕ) (A : ℕ → E) :
     ∃ p : ℝ → E, ContDiff ℝ ∞ p ∧ ∀ k ≤ n, iteratedDeriv k p 0 = A k := by
   let c : (i : Fin (n + 1)) → ℝ [×i.val]→L[ℝ] E :=
@@ -206,8 +210,8 @@ private theorem pasteEndpointDerivatives_eq_left {a b : ℝ} {f l r : ℕ → �
   ite_eq_left hx
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-/-- Matching left endpoint values at order `k` make the pasted tower agree with the middle tower
-on the closed interval. -/
+/-- Matching left endpoint values at order {lean}`k` make the pasted tower agree with the middle
+tower on the closed interval. -/
 private theorem pasteEndpointDerivatives_eq_middle {a b : ℝ} {f l r : ℕ → ℝ → E}
     {k : ℕ} (hl : l k a = f k a) {x : ℝ} (hx : x ∈ Icc a b) :
     pasteEndpointDerivatives a b f l r k x = f k x := by
@@ -217,8 +221,8 @@ private theorem pasteEndpointDerivatives_eq_middle {a b : ℝ} {f l r : ℕ → 
   · simp only [pasteEndpointDerivatives, ite_eq_right ha, ite_eq_left hx.2]
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-/-- Matching right endpoint values at order `k` make the pasted tower agree with the right tower
-on the right closed half-line. -/
+/-- Matching right endpoint values at order {lean}`k` make the pasted tower agree with the right
+tower on the right closed half-line. -/
 private theorem pasteEndpointDerivatives_eq_right {a b : ℝ} (hab : a < b)
     {f l r : ℕ → ℝ → E} {k : ℕ} (hr : r k b = f k b) {x : ℝ} (hx : b ≤ x) :
     pasteEndpointDerivatives a b f l r k x = r k x := by
@@ -229,8 +233,8 @@ private theorem pasteEndpointDerivatives_eq_right {a b : ℝ} (hab : a < b)
       using hr.symm
   · simp only [pasteEndpointDerivatives, ite_eq_right hxa, ite_eq_right hxb]
 
-/-- Matching endpoint values at orders `k` and `k + 1` make the `k`-th level of the pasted tower
-differentiable through both break points. -/
+/-- Matching endpoint values at orders {lean}`k` and $`k + 1` make the {lean}`k`-th level of the
+pasted tower differentiable through both break points. -/
 private theorem pasteEndpointDerivatives_hasDerivAt {a b : ℝ} (hab : a < b)
     (f l r : ℕ → ℝ → E) {k : ℕ}
     (hf : ∀ x ∈ Icc a b, HasDerivWithinAt (f k) (f (k + 1) x) (Icc a b) x)
@@ -276,8 +280,8 @@ private theorem pasteEndpointDerivatives_hasDerivAt {a b : ℝ} (hab : a < b)
     · rw [pasteEndpointDerivatives_eq_right hab hrb' hbx.le]
       exact (hr x).congr_of_eventuallyEq (eventuallyEq_of_mem (Ici_mem_nhds hbx) hR)
 
-/-- One-step differentiation of the pasted `iteratedDeriv` / `iteratedDerivWithin` tower below
-regularity `N`. -/
+/-- One-step differentiation of the pasted {name}`iteratedDeriv` / {name}`iteratedDerivWithin` tower
+below regularity {lean}`N`. -/
 private theorem pasteEndpointDerivatives_hasDerivAt_iteratedDeriv {N : ℕ∞ω} {a b : ℝ} (hab : a < b)
     (f l r : ℝ → E) (hf : ContDiffOn ℝ N f (Icc a b)) (hl : ContDiff ℝ N l) (hr : ContDiff ℝ N r)
     {k : ℕ} (hk : (k : ℕ∞ω) < N)
@@ -319,9 +323,9 @@ theorem smooth_pasting_of_matching_endpoint_jets {a b : ℝ} (hab : a < b)
   refine ⟨F 0, contDiff_of_derivative_tower F hF, fun _ hx ↦
     (pasteEndpointDerivatives_eq_middle (hla 0) hx).trans (by simp [iteratedDerivWithin_zero])⟩
 
-/-- Globally `C^n` functions `l` and `r` whose derivatives up to order `n` match a `C^n` function
-`f` on `[a, b]` (`a < b`) at `a` and `b` paste to a globally `C^n` representative of `f` on
-`[a, b]`. -/
+/-- Globally $`C^n` functions {lean}`l` and {lean}`r` whose derivatives up to order {lean}`n` match
+a $`C^n` function {lean}`f` on $`[a, b]` ($`a < b`) at {lean}`a` and {lean}`b` paste to a globally
+$`C^n` representative of {lean}`f` on $`[a, b]`. -/
 theorem contDiff_pasting_of_matching_endpoint_jets {n : ℕ} {a b : ℝ} (hab : a < b)
     (f l r : ℝ → E) (hf : ContDiffOn ℝ n f (Icc a b))
     (hl : ContDiff ℝ n l) (hr : ContDiff ℝ n r)
@@ -357,9 +361,9 @@ section FiniteOrder
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A `C^n` map (`n : ℕ`) from a closed real interval to a real normed space has a globally `C^n`
-extension agreeing on the interval. Finite-order extension uses endpoint Taylor polynomials and
-requires no completeness hypothesis. -/
+/-- A $`C^n` map ($`n : \mathbb{N}`) from a closed real interval to a real normed space has a
+globally $`C^n` extension agreeing on the interval. Finite-order extension uses endpoint Taylor
+polynomials and requires no completeness hypothesis. -/
 theorem exists_contDiff_extension_Icc {n : ℕ} {a b : ℝ}
     (f : ℝ → E) (hf : ContDiffOn ℝ n f (Icc a b)) :
     ∃ g : ℝ → E, ContDiff ℝ n g ∧ EqOn g f (Icc a b) := by

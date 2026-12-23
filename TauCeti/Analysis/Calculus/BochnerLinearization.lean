@@ -20,77 +20,89 @@ import Mathlib.Analysis.Convex.PathConnected
 import TauCeti.Algebra.BigOperators.Finset.Average
 import TauCeti.Analysis.Calculus.InverseFunctionTheorem
 import TauCeti.RepresentationTheory.Invariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite Bochner linearization
 
-Let a finite group `G` act on a space `X`, and let `ρ` be a continuous linear representation of
-`G` on a topological vector space `F` over a ring `𝕜` in which the order of `G` is invertible.
-The *Bochner average* of a map `c : X → F` is
-`bochnerAverage ρ c y = |G|⁻¹ • ∑ g, ρ g⁻¹ (c (g • y))`.
-It is always `G`-equivariant: `bochnerAverage ρ c (h • y) = ρ h (bochnerAverage ρ c y)`. It is
-the nonlinear analogue of the averaging of a linear map used in Maschke's theorem
-(`LinearMap.equivariantProjection`), and it fixes maps that are already equivariant.
+Let a finite group $`G` act on a space $`X`, and let $`\rho` be a continuous linear representation
+of $`G` on a topological vector space $`F` over a ring $`\mathbb{k}` in which the order of $`G` is
+invertible. The _Bochner average_ of a map $`c : X \to F` is
+$`\operatorname{bochnerAverage}(\rho, c, y) = |G|^{-1} \cdot \sum_g \rho(g^{-1})(c(g \cdot y))`. It
+is always $`G`-equivariant:
+$`\operatorname{bochnerAverage}(\rho, c, h \cdot y) = \rho(h)(\operatorname{bochnerAverage}(\rho, c, y))`.
+It is the nonlinear analogue of the averaging of a linear map used in Maschke's theorem
+({name (scope := "Mathlib.RepresentationTheory.Maschke")}`LinearMap.equivariantProjection`), and it
+fixes maps that are already equivariant.
 
-When the derivative of each `y ↦ c (g • y)` at a point is `ρ g ∘ D₀`, for a fixed linear map
-`D₀`, the Bochner average also has derivative `D₀` there. This is the situation at a fixed point
-`x` of the action when `c` is a chart centred at `x` and `ρ` is the derivative representation of
-`G` at `x` in that chart: the average then has derivative the identity at `x`, and the inverse
-function theorem turns it into a chart around `x` in which `G` acts linearly through `ρ`. This is
-Bochner's linearization theorem for finite groups, the local model of a smooth orbifold around a
-point with finite isotropy. No faithfulness of the action is assumed.
+When the derivative of each $`y \mapsto c (g \cdot y)` at a point is $`\rho g \circ D_0`, for a
+fixed linear map $`D_0`, the Bochner average also has derivative $`D_0` there. This is the situation
+at a fixed point $`x` of the action when $`c` is a chart centred at $`x` and $`\rho` is the
+derivative representation of $`G` at $`x` in that chart: the average then has derivative the
+identity at $`x`, and the inverse function theorem turns it into a chart around $`x` in which $`G`
+acts linearly through $`\rho`. This is Bochner's linearization theorem for finite groups, the local
+model of a smooth orbifold around a point with finite isotropy. No faithfulness of the action is
+assumed.
 
-The chart is constructed for an action on an arbitrary topological space `X` equipped with an
-`E`-valued open partial homeomorphism `χ` around the fixed point, with differentiability
-expressed for the conjugated maps `χ ∘ (g • ·) ∘ χ.symm`; for `X = E` one may take `χ` to be the
-identity.
+The chart is constructed for an action on an arbitrary topological space $`X` equipped with an
+$`E`-valued open partial homeomorphism $`\chi` around the fixed point, with differentiability
+expressed for the conjugated maps $`\chi \circ (g \cdot {-}) \circ \chi^{-1}`; for $`X = E` one may
+take $`\chi` to be the identity.
 
 ## Main definitions
 
-* `ContRepresentation.bochnerAverage ρ c`: the Bochner average of `c : X → F` with respect to `ρ`.
-* `TauCeti.isotropyRepresentation`: the derivative representation of `G` at a fixed point, in the
-  coordinates of a chart.
+* {forward_lean}`ContRepresentation.bochnerAverage ρ c`: the Bochner average of
+  $`c : X \to F` with respect to $`\rho`.
+* {forward}`TauCeti.isotropyRepresentation`: the derivative representation of $`G` at a fixed point,
+  in the coordinates of a chart.
 
-The Bochner chart `(χ.trans Θ).restrInvariant G` composes `χ` with a chart `Θ` of the
-Bochner average and restricts to the largest `G`-invariant open subset of its domain.
+The Bochner chart $`\operatorname{restrInvariant}(\operatorname{trans}(\chi, \Theta), G)` composes
+$`\chi` with a chart $`\Theta` of the Bochner average and restricts to the largest $`G`-invariant
+open subset of its domain.
 
 ## Main results
 
-* `ContRepresentation.bochnerAverage_smul`: the Bochner average is equivariant.
-* `ContRepresentation.bochnerAverage_eq_self`: averaging an equivariant map does not change it.
-* `ContRepresentation.bochnerAverage_apply_of_forall_smul_eq`: at a fixed point the Bochner
-  average is `Representation.averageMap` applied to the value of `c`.
-* `ContRepresentation.hasStrictFDerivAt_bochnerAverage_comp_of_intertwining`: the derivative of
-  the Bochner average when the derivatives of `c (g • ·)` intertwine with `ρ`.
-* `ContRepresentation.contDiffOn_bochnerAverage_comp`: the Bochner average is as smooth as the
-  maps `c (g • ·)`; `OpenPartialHomeomorph.contDiffOn_bochnerChart_comp_symm` is the
-  corresponding statement for the Bochner chart, and
-  `OpenPartialHomeomorph.contDiffAt_comp_bochnerChart_symm` the one for its inverse.
-* `OpenPartialHomeomorph.map_mem_bochnerChart_target`: the Bochner chart has a `ρ`-invariant
-  target. Its domain is `G`-invariant by
-  `OpenPartialHomeomorph.smul_mem_restrInvariant_source`, from
-  `TauCeti/Topology/OpenPartialHomeomorph/MulAction.lean`.
-* `OpenPartialHomeomorph.bochnerChart_smul`, `OpenPartialHomeomorph.bochnerChart_symm_map`: the
-  Bochner chart and its inverse intertwine the action of `G` with `ρ`.
-* `OpenPartialHomeomorph.exists_equivariant_chart`: Bochner linearization. Near a fixed point of
-  a finite group action whose conjugated maps have strict derivatives `σ g` for a representation
-  `σ`, there is a chart with `G`-invariant domain, centred at the point, with derivative the
-  identity, in which `g` acts as `σ g`.
-* `OpenPartialHomeomorph.map_eq_one_iff_mem_germKernel`: the derivative representation
-  detects the ineffective kernel. An element of `G` lies in the germ kernel at the fixed point,
+* {forward}`ContRepresentation.bochnerAverage_smul`: the Bochner average is equivariant.
+* {forward}`ContRepresentation.bochnerAverage_eq_self`: averaging an equivariant map does not change
+  it.
+* {forward}`ContRepresentation.bochnerAverage_apply_of_forall_smul_eq`: at a fixed point the Bochner
+  average is {name}`Representation.averageMap` applied to the value of $`c`.
+* {forward}`ContRepresentation.hasStrictFDerivAt_bochnerAverage_comp_of_intertwining`: the
+  derivative of the Bochner average when the derivatives of $`c (g \cdot \cdot)` intertwine with
+  $`\rho`.
+* {forward}`ContRepresentation.contDiffOn_bochnerAverage_comp`: the Bochner average is as smooth as
+  the maps $`c (g \cdot \cdot)`; {forward}`OpenPartialHomeomorph.contDiffOn_bochnerChart_comp_symm`
+  is the corresponding statement for the Bochner chart, and
+  {forward}`OpenPartialHomeomorph.contDiffAt_comp_bochnerChart_symm` the one for its inverse.
+* {forward}`OpenPartialHomeomorph.map_mem_bochnerChart_target`: the Bochner chart has a
+  $`\rho`-invariant target. Its domain is $`G`-invariant by
+  {name}`OpenPartialHomeomorph.smul_mem_restrInvariant_source`, from
+  {module}`TauCeti.Topology.OpenPartialHomeomorph.MulAction`.
+* {forward}`OpenPartialHomeomorph.bochnerChart_smul`,
+  {forward}`OpenPartialHomeomorph.bochnerChart_symm_map`: the Bochner chart and its inverse
+  intertwine the action of $`G` with $`\rho`.
+* {forward}`OpenPartialHomeomorph.exists_equivariant_chart`: Bochner linearization. Near a fixed
+  point of a finite group action whose conjugated maps have strict derivatives $`\sigma g` for a
+  representation $`\sigma`, there is a chart with $`G`-invariant domain, centred at the point, with
+  derivative the identity, in which $`g` acts as $`\sigma g`.
+* {forward}`OpenPartialHomeomorph.map_eq_one_iff_mem_germKernel`: the derivative representation
+  detects the ineffective kernel. An element of $`G` lies in the germ kernel at the fixed point,
   that is, acts as the identity near it, exactly when its derivative there is the identity.
-* `OpenPartialHomeomorph.exists_target_eq_sumOfConjugatesInnerSublevel`: over `ℝ`, in finite
-  dimensions, a chart in which `G` acts linearly restricts, inside any neighbourhood of a point it
-  sends to `0`, to an equivariant chart onto an invariant ball of an averaged inner product
-  (`Representation.sumOfConjugatesInnerSublevel`), with invariant preconnected domain.
+* {forward}`OpenPartialHomeomorph.exists_target_eq_sumOfConjugatesInnerSublevel`: over
+  $`\mathbb{R}`, in finite dimensions, a chart in which $`G` acts linearly restricts, inside any
+  neighbourhood of a point it sends to $`0`, to an equivariant chart onto an invariant ball of an
+  averaged inner product ({name}`Representation.sumOfConjugatesInnerSublevel`), with invariant
+  preconnected domain.
 
 ## References
 
-* S. Bochner, *Compact groups of differentiable transformations*, Ann. of Math. (2) 46 (1945),
+* S. Bochner, _Compact groups of differentiable transformations_, Ann. of Math. (2) 46 (1945),
   372–381.
-* I. Moerdijk and D. A. Pronk, *Orbifolds, sheaves and groupoids*, K-Theory 12 (1997), 3–21,
+* I. Moerdijk and D. A. Pronk, _Orbifolds, sheaves and groupoids_, K-Theory 12 (1997), 3–21,
   where this linearization gives the local charts of a proper étale groupoid.
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Cambridge Tracts in
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Cambridge Tracts in
   Mathematics 171, Cambridge University Press, 2007, Ch. 1, for linear local models of
   orbifolds, including nonfaithful ones and their ineffective kernel.
 -/
@@ -109,20 +121,20 @@ section Average
 variable {𝕜 G X F : Type*} [CommRing 𝕜] [Group G] [Fintype G] [Invertible (Fintype.card G : 𝕜)]
   [MulAction G X] [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] [IsTopologicalAddGroup F]
 
-/-- The Bochner average `|G|⁻¹ • ∑ g, ρ g⁻¹ (c (g • y))` of a map `c : X → F` with respect to a
-continuous representation `ρ` of a finite group `G` acting on `X`. It is `G`-equivariant
-(`ContRepresentation.bochnerAverage_smul`). -/
+/-- The Bochner average $`|G|^{-1} \cdot \sum_g \rho(g^{-1})(c(g \cdot y))` of a map $`c : X \to F`
+with respect to a continuous representation {lean}`ρ` of a finite group {lean}`G` acting on
+{lean}`X`. It is {lean}`G`-equivariant ({forward}`ContRepresentation.bochnerAverage_smul`). -/
 def bochnerAverage (ρ : ContRepresentation 𝕜 G F) (c : X → F) (y : X) : F :=
   ⅟(Fintype.card G : 𝕜) • ∑ g : G, ρ g⁻¹ (c (g • y))
 
 variable (ρ : ContRepresentation 𝕜 G F) (c : X → F)
 
-/-- Unfolding lemma for `ContRepresentation.bochnerAverage`. -/
+/-- Unfolding lemma for {name}`ContRepresentation.bochnerAverage`. -/
 theorem bochnerAverage_def (y : X) :
     bochnerAverage ρ c y = ⅟(Fintype.card G : 𝕜) • ∑ g : G, ρ g⁻¹ (c (g • y)) := by
   rw [bochnerAverage]
 
-/-- The Bochner average is `G`-equivariant. -/
+/-- The Bochner average is {lean}`G`-equivariant. -/
 @[simp]
 theorem bochnerAverage_smul (h : G) (y : X) :
     bochnerAverage ρ c (h • y) = ρ h (bochnerAverage ρ c y) := by
@@ -132,7 +144,7 @@ theorem bochnerAverage_smul (h : G) (y : X) :
   simp [mul_smul, ← mul_apply_eq_comp, ← map_mul]
 
 variable {ρ c} in
-/-- Averaging a map that is already `G`-equivariant does not change it. -/
+/-- Averaging a map that is already {lean}`G`-equivariant does not change it. -/
 theorem bochnerAverage_eq_self (hc : ∀ (g : G) (y : X), c (g • y) = ρ g (c y)) :
     bochnerAverage ρ c = c := by
   ext y
@@ -141,9 +153,9 @@ theorem bochnerAverage_eq_self (hc : ∀ (g : G) (y : X), c (g • y) = ρ g (c 
     exact ρ.toRepresentation.inv_self_apply g (c y)
   rw [bochnerAverage_def, Finset.sum_congr rfl fun g _ => hg g, Fintype.invOf_card_smul_sum_const]
 
-/-- At a point fixed by `G`, the Bochner average is the average of the value of `c` over the
-representation, that is, its image under `Representation.averageMap`. In particular it lies in the
-invariants of `ρ`. -/
+/-- At a point fixed by {lean}`G`, the Bochner average is the average of the value of {lean}`c` over
+the representation, that is, its image under {name}`Representation.averageMap`. In particular it
+lies in the invariants of {lean}`ρ`. -/
 theorem bochnerAverage_apply_of_forall_smul_eq {x : X} (hx : ∀ g : G, g • x = x) :
     bochnerAverage ρ c x = ρ.toRepresentation.averageMap (c x) := by
   simp only [Representation.averageMap_eq_invOf_card_smul_norm, bochnerAverage_def, hx,
@@ -151,7 +163,7 @@ theorem bochnerAverage_apply_of_forall_smul_eq {x : X} (hx : ∀ g : G, g • x 
   congr 1
   exact Fintype.sum_equiv (Equiv.inv G) _ _ fun g => by simp [ContRepresentation.toMonoidHom_apply]
 
-/-- The Bochner average along a map `f : Y → X`, as a function of the point of `Y`. -/
+/-- The Bochner average along a map $`f : Y \to X`, as a function of the point of {lean}`Y`. -/
 theorem bochnerAverage_comp_eq {Y : Type*} (f : Y → X) :
     bochnerAverage ρ c ∘ f = fun w => ⅟(Fintype.card G : 𝕜) • ∑ g : G, ρ g⁻¹ (c (g • f w)) := by
   funext w
@@ -161,7 +173,8 @@ section Regularity
 
 variable {Y : Type*} [TopologicalSpace Y] [ContinuousConstSMul 𝕜 F] {f : Y → X}
 
-/-- The Bochner average along `f : Y → X` is continuous on `s` if each `w ↦ c (g • f w)` is. -/
+/-- The Bochner average along $`f : Y \to X` is continuous on {lean}`s` if each
+$`w \mapsto c(g \cdot f(w))` is. -/
 theorem continuousOn_bochnerAverage_comp {s : Set Y}
     (hc : ∀ g : G, ContinuousOn (fun w => c (g • f w)) s) :
     ContinuousOn (bochnerAverage ρ c ∘ f) s := by
@@ -169,7 +182,8 @@ theorem continuousOn_bochnerAverage_comp {s : Set Y}
   exact (continuousOn_finsetSum Finset.univ fun g _ =>
     (ρ g⁻¹).continuous.comp_continuousOn (hc g)).const_smul _
 
-/-- The Bochner average along `f : Y → X` is continuous if each `w ↦ c (g • f w)` is. -/
+/-- The Bochner average along $`f : Y \to X` is continuous if each $`w \mapsto c(g \cdot f(w))` is.
+-/
 theorem continuous_bochnerAverage_comp (hc : ∀ g : G, Continuous fun w => c (g • f w)) :
     Continuous (bochnerAverage ρ c ∘ f) := by
   simp only [← continuousOn_univ] at hc ⊢
@@ -186,8 +200,8 @@ variable {𝕜 G X E F : Type*} [NontriviallyNormedField 𝕜] [Group G] [Fintyp
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {ρ : ContRepresentation 𝕜 G F} {c : X → F} {f : E → X} {z : E}
 
-/-- The strict derivative of the Bochner average along a map `f : E → X`, given the strict
-derivatives `D g` of the maps `w ↦ c (g • f w)`. -/
+/-- The strict derivative of the Bochner average along a map $`f : E \to X`, given the strict
+derivatives $`D(g)` of the maps $`w \mapsto c(g \cdot f(w))`. -/
 theorem hasStrictFDerivAt_bochnerAverage_comp {D : G → E →L[𝕜] F}
     (hc : ∀ g : G, HasStrictFDerivAt (fun w => c (g • f w)) (D g) z) :
     HasStrictFDerivAt (bochnerAverage ρ c ∘ f)
@@ -196,8 +210,8 @@ theorem hasStrictFDerivAt_bochnerAverage_comp {D : G → E →L[𝕜] F}
   exact (HasStrictFDerivAt.fun_sum fun g (_ : g ∈ Finset.univ) =>
     (ρ g⁻¹).hasStrictFDerivAt.comp z (hc g)).fun_const_smul _
 
-/-- The derivative of the Bochner average along a map `f : E → X`, given the derivatives `D g` of
-the maps `w ↦ c (g • f w)`. -/
+/-- The derivative of the Bochner average along a map $`f : E \to X`, given the derivatives $`D(g)`
+of the maps $`w \mapsto c(g \cdot f(w))`. -/
 theorem hasFDerivAt_bochnerAverage_comp {D : G → E →L[𝕜] F}
     (hc : ∀ g : G, HasFDerivAt (fun w => c (g • f w)) (D g) z) :
     HasFDerivAt (bochnerAverage ρ c ∘ f)
@@ -206,22 +220,24 @@ theorem hasFDerivAt_bochnerAverage_comp {D : G → E →L[𝕜] F}
   exact (HasFDerivAt.fun_sum fun g (_ : g ∈ Finset.univ) =>
     (ρ g⁻¹).hasFDerivAt.comp z (hc g)).fun_const_smul _
 
-/-- Averaging the intertwined linear maps `ρ g ∘ D₀` against `ρ g⁻¹` returns `D₀`. -/
+/-- Averaging the intertwined linear maps $`\rho g \circ D_0` against $`\rho g^{-1}` returns
+{lean}`D₀`. -/
 private theorem average_comp_intertwining (D₀ : E →L[𝕜] F) :
     ⅟(Fintype.card G : 𝕜) • ∑ g : G, (ρ g⁻¹).comp ((ρ g).comp D₀) = D₀ := by
   have hg (g : G) : (ρ g⁻¹).comp ((ρ g).comp D₀) = D₀ :=
     ContinuousLinearMap.ext fun v => ρ.toRepresentation.inv_self_apply g (D₀ v)
   rw [Finset.sum_congr rfl fun g _ => hg g, Fintype.invOf_card_smul_sum_const]
 
-/-- If the strict derivative of each `w ↦ c (g • f w)` at `z` is `ρ g ∘ D₀`, then the Bochner
-average along `f` has strict derivative `D₀` at `z`. -/
+/-- If the strict derivative of each $`w \mapsto c(g \cdot f(w))` at {lean}`z` is
+$`\rho g \circ D_0`, then the Bochner average along {lean}`f` has strict derivative {lean}`D₀` at
+{lean}`z`. -/
 theorem hasStrictFDerivAt_bochnerAverage_comp_of_intertwining {D₀ : E →L[𝕜] F}
     (hc : ∀ g : G, HasStrictFDerivAt (fun w => c (g • f w)) ((ρ g).comp D₀) z) :
     HasStrictFDerivAt (bochnerAverage ρ c ∘ f) D₀ z := by
   simpa only [average_comp_intertwining] using hasStrictFDerivAt_bochnerAverage_comp (ρ := ρ) hc
 
-/-- If the derivative of each `w ↦ c (g • f w)` at `z` is `ρ g ∘ D₀`, then the Bochner average
-along `f` has derivative `D₀` at `z`. -/
+/-- If the derivative of each $`w \mapsto c(g \cdot f(w))` at {lean}`z` is $`\rho g \circ D_0`, then
+the Bochner average along {lean}`f` has derivative {lean}`D₀` at {lean}`z`. -/
 theorem hasFDerivAt_bochnerAverage_comp_of_intertwining {D₀ : E →L[𝕜] F}
     (hc : ∀ g : G, HasFDerivAt (fun w => c (g • f w)) ((ρ g).comp D₀) z) :
     HasFDerivAt (bochnerAverage ρ c ∘ f) D₀ z := by
@@ -229,14 +245,16 @@ theorem hasFDerivAt_bochnerAverage_comp_of_intertwining {D₀ : E →L[𝕜] F}
 
 variable {n : WithTop ℕ∞}
 
-/-- The Bochner average along `f : E → X` is `C^n` at `z` if each `w ↦ c (g • f w)` is. -/
+/-- The Bochner average along $`f : E \to X` is $`C^n` at {lean}`z` if each
+$`w \mapsto c(g \cdot f(w))` is. -/
 theorem contDiffAt_bochnerAverage_comp (hc : ∀ g : G, ContDiffAt 𝕜 n (fun w => c (g • f w)) z) :
     ContDiffAt 𝕜 n (bochnerAverage ρ c ∘ f) z := by
   rw [bochnerAverage_comp_eq]
   exact (ContDiffAt.sum fun g (_ : g ∈ Finset.univ) =>
     (ρ g⁻¹).contDiff.contDiffAt.comp z (hc g)).const_smul _
 
-/-- The Bochner average along `f : E → X` is `C^n` on `s` if each `w ↦ c (g • f w)` is. -/
+/-- The Bochner average along $`f : E \to X` is $`C^n` on {lean}`s` if each
+$`w \mapsto c(g \cdot f(w))` is. -/
 theorem contDiffOn_bochnerAverage_comp {s : Set E}
     (hc : ∀ g : G, ContDiffOn 𝕜 n (fun w => c (g • f w)) s) :
     ContDiffOn 𝕜 n (bochnerAverage ρ c ∘ f) s := by
@@ -270,14 +288,14 @@ theorem bochnerChart_apply {y : X} (hy : y ∈ ((χ.trans Θ).restrInvariant G).
     _ = ρ.bochnerAverage c y := by
       rw [Function.comp_apply, χ.left_inv hy₀.1]
 
-/-- The Bochner chart intertwines the action of `G` with `ρ`. -/
+/-- The Bochner chart intertwines the action of {lean}`G` with {lean}`ρ`. -/
 theorem bochnerChart_smul {y : X} (hy : y ∈ ((χ.trans Θ).restrInvariant G).source) (g : G) :
     (χ.trans Θ).restrInvariant G (g • y) = ρ g ((χ.trans Θ).restrInvariant G y) := by
   rw [bochnerChart_apply hΘ ((χ.trans Θ).smul_mem_restrInvariant_source hy g),
     bochnerChart_apply hΘ hy,
     ContRepresentation.bochnerAverage_smul]
 
-/-- The target of the Bochner chart is invariant under `ρ`. -/
+/-- The target of the Bochner chart is invariant under {lean}`ρ`. -/
 theorem map_mem_bochnerChart_target {w : F}
     (hw : w ∈ ((χ.trans Θ).restrInvariant G).target) (g : G) :
     ρ g w ∈ ((χ.trans Θ).restrInvariant G).target := by
@@ -285,7 +303,7 @@ theorem map_mem_bochnerChart_target {w : F}
   rw [← e.right_inv hw, ← bochnerChart_smul hΘ (e.map_target hw)]
   exact e.map_source ((χ.trans Θ).smul_mem_restrInvariant_source (e.map_target hw) g)
 
-/-- The inverse of the Bochner chart intertwines `ρ` with the action of `G`. -/
+/-- The inverse of the Bochner chart intertwines {lean}`ρ` with the action of {lean}`G`. -/
 theorem bochnerChart_symm_map {w : F} (hw : w ∈ ((χ.trans Θ).restrInvariant G).target) (g : G) :
     ((χ.trans Θ).restrInvariant G).symm (ρ g w) = g • ((χ.trans Θ).restrInvariant G).symm w := by
   set e := (χ.trans Θ).restrInvariant G
@@ -303,7 +321,8 @@ variable {𝕜 G X E F : Type*} [NontriviallyNormedField 𝕜] [Group G] [Fintyp
   {D : E ≃L[𝕜] F} {z : E} {Θ : OpenPartialHomeomorph E F}
   (hΘ : EqOn Θ (ρ.bochnerAverage c ∘ χ.symm) Θ.source)
 
-/-- In the coordinates of `χ`, the Bochner chart has strict derivative `D` at the base point. -/
+/-- In the coordinates of {lean}`χ`, the Bochner chart has strict derivative {lean}`D` at the base
+point. -/
 theorem hasStrictFDerivAt_bochnerChart_comp_symm [CompleteSpace E]
     (hA : HasStrictFDerivAt (ρ.bochnerAverage c ∘ χ.symm) (D : E →L[𝕜] F) z)
     (hz : z ∈ χ.target) :
@@ -315,8 +334,8 @@ theorem hasStrictFDerivAt_bochnerChart_comp_symm [CompleteSpace E]
 
 include hΘ
 
-/-- In the coordinates of `χ`, the Bochner chart is `C^n` on any set where the maps
-`w ↦ c (g • χ.symm w)` are, intersected with the domain of the chart. -/
+/-- In the coordinates of {lean}`χ`, the Bochner chart is $`C^n` on any set where the maps
+$`w \mapsto c(g \cdot \chi^{-1}(w))` are, intersected with the domain of the chart. -/
 theorem contDiffOn_bochnerChart_comp_symm {n : WithTop ℕ∞} {s : Set E}
     (hc : ∀ g : G, ContDiffOn 𝕜 n (fun w => c (g • χ.symm w)) s) :
     ContDiffOn 𝕜 n ((χ.trans Θ).restrInvariant G ∘ χ.symm)
@@ -324,9 +343,9 @@ theorem contDiffOn_bochnerChart_comp_symm {n : WithTop ℕ∞} {s : Set E}
   ((ρ.contDiffOn_bochnerAverage_comp hc).mono inter_subset_left).congr fun _ hw =>
     bochnerChart_apply hΘ hw.2
 
-/-- In the coordinates of `χ`, the inverse of the Bochner chart is `C^n` at a point `w` of its
-target, provided that, in the coordinates of `χ`, the Bochner average is `C^n` with an invertible
-derivative at the point corresponding to `w`. -/
+/-- In the coordinates of {lean}`χ`, the inverse of the Bochner chart is $`C^n` at a point {lean}`w`
+of its target, provided that, in the coordinates of {lean}`χ`, the Bochner average is $`C^n` with an
+invertible derivative at the point corresponding to {lean}`w`. -/
 theorem contDiffAt_comp_bochnerChart_symm [CompleteSpace E] {n : WithTop ℕ∞} {w : F}
     (hw : w ∈ ((χ.trans Θ).restrInvariant G).target) {D' : E ≃L[𝕜] F}
     (hD' : HasFDerivAt (ρ.bochnerAverage c ∘ χ.symm) (D' : E →L[𝕜] F)
@@ -365,9 +384,10 @@ variable {𝕜 G X E : Type*} [NontriviallyNormedField 𝕜] [Monoid G] [Topolog
   [MulAction G X] [ContinuousConstSMul G X] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {χ : OpenPartialHomeomorph X E} {x : X}
 
-/-- The isotropy representation of `G` at a fixed point `x`, in the coordinates of a chart `χ`
-around `x`: `g` acts by the derivative at `χ x` of the conjugated map `χ ∘ (g • ·) ∘ χ.symm`.
-Multiplicativity is the chain rule at the fixed point. -/
+/-- The isotropy representation of {lean}`G` at a fixed point {lean}`x`, in the coordinates of a
+chart {lean}`χ` around {lean}`x`: $`g` acts by the derivative at {lean}`χ x` of the conjugated map
+$`\chi \circ (g \cdot {-}) \circ \chi^{-1}`. Multiplicativity is the chain rule at the fixed point.
+-/
 def isotropyRepresentation (hxχ : x ∈ χ.source) (hx : ∀ g : G, g • x = x)
     (hd : ∀ g : G, DifferentiableAt 𝕜 (χ ∘ (g • ·) ∘ χ.symm) (χ x)) :
     ContRepresentation 𝕜 G E :=
@@ -389,8 +409,8 @@ theorem isotropyRepresentation_apply (hxχ : x ∈ χ.source) (hx : ∀ g : G, g
     isotropyRepresentation hxχ hx hd g = fderiv 𝕜 (χ ∘ (g • ·) ∘ χ.symm) (χ x) :=
   (rfl)
 
-/-- If each conjugated map `χ ∘ (g • ·) ∘ χ.symm` has a strict derivative at `χ x`, then this
-strict derivative is given by the isotropy representation. -/
+/-- If each conjugated map {lean}`χ ∘ (g • ·) ∘ χ.symm` has a strict derivative at {lean}`χ x`, then
+this strict derivative is given by the isotropy representation. -/
 theorem hasStrictFDerivAt_conj_smul_isotropyRepresentation (hxχ : x ∈ χ.source)
     (hx : ∀ g : G, g • x = x)
     {L : G → E →L[𝕜] E} (hL : ∀ g : G, HasStrictFDerivAt (χ ∘ (g • ·) ∘ χ.symm) (L g) (χ x))
@@ -413,8 +433,9 @@ variable {𝕜 G X E : Type*} [NontriviallyNormedField 𝕜] [Group G] [Fintype 
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
 
 omit [CompleteSpace E] [ContinuousConstSMul G X] in
-/-- The Bochner average of `y ↦ χ y - χ x`, read in the coordinates of `χ`, has the identity as
-strict derivative at `χ x`, when the conjugated maps have strict derivatives `σ g` there. -/
+/-- The Bochner average of $`y \mapsto \chi y - \chi x`, read in the coordinates of {lean}`χ`, has
+the identity as strict derivative at {lean}`χ x`, when the conjugated maps have strict derivatives
+$`\sigma g` there. -/
 private theorem hasStrictFDerivAt_bochnerAverage_comp_symm (χ : OpenPartialHomeomorph X E) {x : X}
     (σ : ContRepresentation 𝕜 G E)
     (hσ : ∀ g : G, HasStrictFDerivAt (χ ∘ (g • ·) ∘ χ.symm) (σ g) (χ x)) :
@@ -423,14 +444,16 @@ private theorem hasStrictFDerivAt_bochnerAverage_comp_symm (χ : OpenPartialHome
   refine ContRepresentation.hasStrictFDerivAt_bochnerAverage_comp_of_intertwining fun g => ?_
   simpa using (hσ g).sub_const (χ x)
 
-/-- **Bochner linearization** for a finite group. Let `G` act on `X` fixing `x`, let `χ` be an
-`E`-valued chart around `x`, and suppose that each conjugated map `χ ∘ (g • ·) ∘ χ.symm` has strict
-derivative `σ g` at `χ x`, where `σ` is a continuous representation of `G` on `E`. Then there is a
-chart `e` around `x` with `G`-invariant domain inside that of `χ`, sending `x` to `0`, with
-derivative the identity at `x` in the coordinates of `χ`, in which `g` acts linearly as `σ g`.
-The chart is the Bochner chart of `y ↦ χ y - χ x`. When the conjugated maps are strictly
-differentiable at `χ x`, one can take `σ` to be `TauCeti.isotropyRepresentation`
-(`TauCeti.hasStrictFDerivAt_conj_smul_isotropyRepresentation`). -/
+/-- *Bochner linearization* for a finite group. Let {lean}`G` act on {lean}`X` fixing {lean}`x`, let
+{lean}`χ` be an {lean}`E`-valued chart around {lean}`x`, and suppose that each conjugated map
+$`\chi \circ (g \cdot {-}) \circ \chi^{-1}` has strict derivative $`\sigma g` at {lean}`χ x`, where
+{lean}`σ` is a continuous representation of {lean}`G` on {lean}`E`. Then there is a chart $`e`
+around {lean}`x` with {lean}`G`-invariant domain inside that of {lean}`χ`, sending {lean}`x` to
+$`0`, with derivative the identity at {lean}`x` in the coordinates of {lean}`χ`, in which $`g` acts
+linearly as $`\sigma g`. The chart is the Bochner chart of $`y \mapsto \chi y - \chi x`. When the
+conjugated maps are strictly differentiable at {lean}`χ x`, one can take {lean}`σ` to be
+{name}`TauCeti.isotropyRepresentation`
+({name}`TauCeti.hasStrictFDerivAt_conj_smul_isotropyRepresentation`). -/
 theorem exists_equivariant_chart (χ : OpenPartialHomeomorph X E) {x : X} (hxχ : x ∈ χ.source)
     (hx : ∀ g : G, g • x = x) (σ : ContRepresentation 𝕜 G E)
     (hσ : ∀ g : G, HasStrictFDerivAt (χ ∘ (g • ·) ∘ χ.symm) (σ g) (χ x)) :
@@ -453,10 +476,11 @@ theorem exists_equivariant_chart (χ : OpenPartialHomeomorph X E) {x : X} (hxχ 
   · exact hasStrictFDerivAt_bochnerChart_comp_symm hA (χ.map_source hxχ)
 
 omit [CompleteSpace E] in
-/-- **The derivative representation detects the ineffective kernel.** In the setting of
-`OpenPartialHomeomorph.exists_equivariant_chart`, an element of `G` acts as the identity near the
-fixed point `x`, that is, lies in the germ kernel `TauCeti.MulAction.germKernel G x`, exactly when
-its derivative `σ g` at `x`, in the coordinates of `χ`, is the identity. -/
+/-- *The derivative representation detects the ineffective kernel.* In the setting of
+{name}`OpenPartialHomeomorph.exists_equivariant_chart`, an element of {lean}`G` acts as the identity
+near the fixed point {lean}`x`, that is, lies in the germ kernel
+{lean}`TauCeti.MulAction.germKernel G x`, exactly when its derivative {lean}`σ g` at {lean}`x`, in
+the coordinates of {lean}`χ`, is the identity. -/
 theorem map_eq_one_iff_mem_germKernel (χ : OpenPartialHomeomorph X E) {x : X}
     (hxχ : x ∈ χ.source) (hx : ∀ g : G, g • x = x) (σ : ContRepresentation 𝕜 G E)
     (hσ : ∀ g : G, HasStrictFDerivAt (χ ∘ (g • ·) ∘ χ.symm) (σ g) (χ x)) (g : G) :
@@ -496,12 +520,13 @@ section InvariantBall
 variable {G X E : Type*} [Group G] [Fintype G] [TopologicalSpace X] [MulAction G X]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Shrinking an equivariant chart to an invariant ball.** Let `e` be a chart centred at `x`,
-with `G`-invariant domain, in which `G` acts linearly through a representation `σ` on a
-finite-dimensional real inner product space. Inside any neighbourhood `s` of `x`, the chart `e`
-restricts to a chart `e'` onto a positive strict sublevel set of the orbit-sum inner product of
-`σ`, an open convex `σ`-invariant neighbourhood of `0`. The restriction `e'` has the same
-underlying map as `e`, and its domain is `G`-invariant and preconnected. -/
+/-- *Shrinking an equivariant chart to an invariant ball.* Let {lean}`e` be a chart centred at
+{lean}`x`, with {lean}`G`-invariant domain, in which {lean}`G` acts linearly through a
+representation {lean}`σ` on a finite-dimensional real inner product space. Inside any neighbourhood
+{lean}`s` of {lean}`x`, the chart {lean}`e` restricts to a chart $`e'` onto a positive strict
+sublevel set of the orbit-sum inner product of {lean}`σ`, an open convex {lean}`σ`-invariant
+neighbourhood of $`0`. The restriction $`e'` has the same underlying map as {lean}`e`, and its
+domain is {lean}`G`-invariant and preconnected. -/
 theorem exists_target_eq_sumOfConjugatesInnerSublevel (e : OpenPartialHomeomorph X E)
     (σ : Representation ℝ G E) {x : X} (hxe : x ∈ e.source) (hex : e x = 0)
     (he : ∀ g : G, ∀ y ∈ e.source, g • y ∈ e.source ∧ e (g • y) = σ g (e y))

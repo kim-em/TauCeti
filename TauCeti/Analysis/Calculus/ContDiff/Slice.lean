@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import TauCeti.Topology.OpenPartialHomeomorph.Constructions
 
+set_option doc.verso true
+
 /-!
 # Smooth slices of local diffeomorphisms
 

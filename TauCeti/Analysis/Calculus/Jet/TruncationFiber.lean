@@ -9,11 +9,13 @@ public import TauCeti.Analysis.Calculus.Jet.Higher
 public import TauCeti.Topology.Algebra.Module.Multilinear.Symmetric
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 
+set_option doc.verso true
+
 /-!
 # Affine fibers of jet truncation in bundle coordinates
 
-Fix the order-`r` jet of a local section in a bundle chart. Its lifts to order `r + 1`
-form a torsor for the symmetric continuous multilinear maps of arity `r + 1`.
+Fix the order-$`r` jet of a local section in a bundle chart. Its lifts to order $`r + 1`
+form a torsor for the symmetric continuous multilinear maps of arity $`r + 1`.
 The top derivative identifies this fiber with its model space in the chosen coordinates.
 
 A smooth change of base and fiber variables acts affinely on these lifts. Its linear part
@@ -23,7 +25,7 @@ coordinate of an individual lift has an inhomogeneous transformation law.
 
 ## References
 
-* I. Kolář, P. W. Michor and J. Slovák, *Natural Operations in Differential Geometry*, §12.
+* I. Kolář, P. W. Michor and J. Slovák, _Natural Operations in Differential Geometry_, §12.
 -/
 
 public section
@@ -230,7 +232,7 @@ private theorem cast_affineMap_eq {a b : JetAt 𝕜 G r y} (e : a = b)
   subst b
   exact AffineMap.ext fun p ↦ Subtype.ext (h p)
 
-/-- After identifying the target fiber via `map_id`, the identity change induces the
+/-- After identifying the target fiber via {name}`map_id`, the identity change induces the
 identity affine map on lifts. -/
 @[simp]
 theorem mapAffine_id (j : JetAt 𝕜 F r x) :

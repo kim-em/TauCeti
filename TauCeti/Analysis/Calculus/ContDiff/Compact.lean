@@ -11,17 +11,20 @@ public import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Normed.Group.Bounded
 import TauCeti.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiability on compact sets
 
-Local eventual `C^n` regularity admits a common eventual threshold on a compact set
-(`IsCompact.eventually_forall_contDiffAt_of_eventually_contDiffOn`). A map that is `C^n`,
-`1 ≤ n`, at every point of a compact set has bounded derivative on it
-(`IsCompact.exists_norm_fderiv_le`). A map that is `C^n`, `2 ≤ n`, on an open set containing a
-compact set has its first two derivatives uniformly bounded on some thickening of the compact set
-inside the open set
-(`IsCompact.exists_thickening_subset_and_norm_fderiv_le_and_norm_iteratedFDeriv_le`).
+Local eventual $`C^n` regularity admits a common eventual threshold on a compact set
+({forward}`IsCompact.eventually_forall_contDiffAt_of_eventually_contDiffOn`). A map that is $`C^n`,
+$`1 \le n`, at every point of a compact set has bounded derivative on it
+({forward}`IsCompact.exists_norm_fderiv_le`). A map that is $`C^n`, $`2 \le n`, on an open set
+containing a compact set has its first two derivatives uniformly bounded on some thickening of the
+compact set inside the open set
+({forward}`IsCompact.exists_thickening_subset_and_norm_fderiv_le_and_norm_iteratedFDeriv_le`).
 
 ## References
 
@@ -38,8 +41,8 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {n : WithTop ℕ∞}
 
-/-- A compact subset admits one eventual threshold for pointwise `C^n` regularity when each
-point has an eventually `C^n` neighborhood. -/
+/-- A compact subset admits one eventual threshold for pointwise $`C^n` regularity when each
+point has an eventually $`C^n` neighborhood. -/
 theorem IsCompact.eventually_forall_contDiffAt_of_eventually_contDiffOn
     {K : Set E} {ι : Type*} {l : Filter ι} {f : ι → E → F} (hK : IsCompact K)
     (hlocal : ∀ x ∈ K, ∃ V : Set E, IsOpen V ∧ x ∈ V ∧
@@ -58,8 +61,8 @@ theorem IsCompact.eventually_forall_contDiffAt_of_eventually_contDiffOn
     exact ⟨V, mem_nhdsWithin_of_mem_nhds (hV.mem_nhds hxV),
       hVsmooth.mono fun _ hk _ hy ↦ hk.contDiffAt (hV.mem_nhds hy)⟩
 
-/-- The derivative of a map that is `C^n`, with `1 ≤ n`, at every point of a compact set `K` is
-bounded on `K` by a single constant. -/
+/-- The derivative of a map that is $`C^n`, with $`1 \le n`, at every point of a compact set
+{lean}`K` is bounded on {lean}`K` by a single constant. -/
 theorem IsCompact.exists_norm_fderiv_le {f : E → F} {K : Set E}
     (hK : IsCompact K) (hn : 1 ≤ n) (hf : ∀ x ∈ K, ContDiffAt 𝕜 n f x) :
     ∃ M : ℝ≥0, ∀ x ∈ K, ‖fderiv 𝕜 f x‖ ≤ M := by
@@ -67,10 +70,11 @@ theorem IsCompact.exists_norm_fderiv_le {f : E → F} {K : Set E}
     ((hf x hx).continuousAt_fderiv (zero_lt_one.trans_le hn).ne').continuousWithinAt
   exact ⟨M.toNNReal, fun x hx ↦ (hM x hx).trans (Real.le_coe_toNNReal M)⟩
 
-/-- **Uniform bounds on the first two derivatives near a compact set.** If `f` is `C^n`, with
-`2 ≤ n`, on an open set `Ω` containing a compact set `K`, then there are `δ > 0` and a constant
-`M` such that the `δ`-thickening of `K` lies in `Ω` and both `‖fderiv 𝕜 f‖` and
-`‖iteratedFDeriv 𝕜 2 f‖` are at most `M` on it. -/
+/-- *Uniform bounds on the first two derivatives near a compact set.* If {lean}`f` is $`C^n`, with
+$`2 \le n`, on an open set {lean}`Ω` containing a compact set {lean}`K`, then there are
+$`\delta > 0` and a constant $`M` such that the $`\delta`-thickening of {lean}`K` lies in {lean}`Ω`
+and both {lean}`fun y => ‖fderiv 𝕜 f y‖` and {lean}`fun y => ‖iteratedFDeriv 𝕜 2 f y‖` are at most
+$`M` on it. -/
 theorem IsCompact.exists_thickening_subset_and_norm_fderiv_le_and_norm_iteratedFDeriv_le
     {f : E → F} {Ω K : Set E} (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω) (hn : 2 ≤ n)
     (hf : ContDiffOn 𝕜 n f Ω) :

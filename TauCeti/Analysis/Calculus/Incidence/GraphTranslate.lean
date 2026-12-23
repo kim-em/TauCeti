@@ -12,60 +12,65 @@ import Mathlib.Topology.MetricSpace.Thickening
 import TauCeti.Analysis.Calculus.BumpFunction.DerivativeApproximation
 import TauCeti.Analysis.Normed.Operator.Surjective
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Coprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graphs transverse to a linear subspace
 
-Let `E` and `F` be finite-dimensional real normed spaces, `b : E → F` a map and `L` a linear
-subspace of `E × F`. The graph `{(x, b x)}` of `b` is transverse to `L` at a point `x` of
-incidence, `(x, b x) ∈ L`, when the tangent space of the graph and `L` together span `E × F`:
+Let $`E` and $`F` be finite-dimensional real normed spaces, $`b : E \to F` a map and $`L` a linear
+subspace of $`E \times F`. The graph $`\{(x, b x)\}` of $`b` is transverse to $`L` at a point $`x`
+of incidence, $`(x, b x) \in L`, when the tangent space of the graph and $`L` together span
+$`E \times F`:
 
-`range (id × Db(x)) ⊔ L = ⊤`.
+$`\operatorname{range}(\mathrm{id} \times Db(x)) \sqcup L = \top`.
 
 This file proves the two facts about this condition that a perturbation argument needs.
 
-* **Generic vertical translates are transverse.** If `b` is `C^n` above the Morse–Sard threshold
-  `dim L - dim F + 1 ≤ n`, then for almost every `v ∈ F`, for any additive Haar measure, the graph
-  of `b + v` is transverse to `L` at every point of incidence
-  (`TauCeti.ae_forall_range_id_prod_fderiv_sup_eq_top`). The translates form the family
-  `(x, v) ↦ (x, b x + v)`, which is universally transverse to `L`: its derivative
-  `(u, w) ↦ (u, Db(x) u + w)` is already onto `E × F`. Parametric transversality
-  (`TauCeti.ae_isRegularIncidenceParameter`) then applies to it. When `dim L ≤ dim F`, for instance
-  when `L` is the tangent plane of a submanifold of complementary or smaller dimension, `C¹`
-  suffices.
-* **Transversality over a compact set is `C¹`-open.** If the graph of `b` is transverse to `L`
-  at every point of incidence over a compact set `K`, on which `b` and `Db` are continuous, then
-  so is the graph of every map `g` with `‖g - b‖ < δ` and `‖Dg - Db‖ < δ` on `K`, for some
-  `δ > 0` (`IsCompact.exists_pos_forall_range_id_prod_fderiv_sup_eq_top`). Transversality is the
-  surjectivity of `(u, w) ↦ (u, A u) + w` from `E × L` to `E × F`, an open condition on
-  `A = Db(x)`, and incidence is a closed condition on `(x, b x)` since `L` is closed.
+* *Generic vertical translates are transverse.* If $`b` is $`C^n` above the Morse–Sard threshold
+  $`\dim L - \dim F + 1 \le n`, then for almost every $`v \in F`, for any additive Haar measure, the
+  graph of $`b + v` is transverse to $`L` at every point of incidence
+  ({forward}`TauCeti.ae_forall_range_id_prod_fderiv_sup_eq_top`). The translates form the family
+  $`(x, v) \mapsto (x, b x + v)`, which is universally transverse to $`L`: its derivative
+  $`(u, w) \mapsto (u, Db(x) u + w)` is already onto $`E \times F`. Parametric transversality
+  ({name}`TauCeti.ae_isRegularIncidenceParameter`) then applies to it. When $`\dim L \le \dim F`,
+  for instance when $`L` is the tangent plane of a submanifold of complementary or smaller
+  dimension, $`C^1` suffices.
+* *Transversality over a compact set is $`C^1`-open.* If the graph of $`b` is transverse to $`L` at
+  every point of incidence over a compact set $`K`, on which $`b` and $`Db` are continuous, then so
+  is the graph of every map $`g` with $`\|g - b\| < \delta` and $`\|Dg - Db\| < \delta` on $`K`, for
+  some $`\delta > 0` ({forward}`IsCompact.exists_pos_forall_range_id_prod_fderiv_sup_eq_top`).
+  Transversality is the surjectivity of $`(u, w) \mapsto (u, A u) + w` from $`E \times L` to
+  $`E \times F`, an open condition on $`A = Db(x)`, and incidence is a closed condition on
+  $`(x, b x)` since $`L` is closed.
 
-Together they make a compact piece of a graph transverse to `L` by an arbitrarily small vertical
-translation, and keep it transverse under every later perturbation which is small enough in `C¹`
-on that piece. A map which is only `C¹` is first smoothed on a compact set, after which no
-Morse–Sard threshold is needed: every `C¹` map is `C¹`-close on a compact set to a smooth map
-whose graph is transverse to `L`
-(`ContDiffOn.exists_contDiff_norm_sub_lt_and_range_id_prod_fderiv_sup_eq_top`).
+Together they make a compact piece of a graph transverse to $`L` by an arbitrarily small vertical
+translation, and keep it transverse under every later perturbation which is small enough in $`C^1`
+on that piece. A map which is only $`C^1` is first smoothed on a compact set, after which no
+Morse–Sard threshold is needed: every $`C^1` map is $`C^1`-close on a compact set to a smooth map
+whose graph is transverse to $`L`
+({forward}`ContDiffOn.exists_contDiff_norm_sub_lt_and_range_id_prod_fderiv_sup_eq_top`).
 
 This is the local step in the proof that transversality of stable and unstable manifolds is
-generic: in coordinates in which a level set of a stable manifold is a linear subspace `L`, the
+generic: in coordinates in which a level set of a stable manifold is a linear subspace $`L`, the
 matching level set of an unstable manifold is a graph, which a translation makes transverse to
-`L`.
+$`L`.
 
 ## Main results
 
-* `TauCeti.ae_forall_range_id_prod_fderiv_sup_eq_top`: almost every vertical translate of a
-  graph is transverse to `L`.
-* `ContDiffOn.exists_contDiff_norm_sub_lt_and_range_id_prod_fderiv_sup_eq_top`: a `C¹` map has
-  smooth `C¹`-approximations on compact sets whose graphs are transverse to `L`.
-* `IsCompact.exists_pos_forall_range_id_prod_fderiv_sup_eq_top`: transversality to `L` over a
-  compact set survives `C¹`-small perturbations.
+* {forward}`TauCeti.ae_forall_range_id_prod_fderiv_sup_eq_top`: almost every vertical translate of a
+  graph is transverse to $`L`.
+* {forward}`ContDiffOn.exists_contDiff_norm_sub_lt_and_range_id_prod_fderiv_sup_eq_top`: a $`C^1`
+  map has smooth $`C^1`-approximations on compact sets whose graphs are transverse to $`L`.
+* {forward}`IsCompact.exists_pos_forall_range_id_prod_fderiv_sup_eq_top`: transversality to $`L`
+  over a compact set survives $`C^1`-small perturbations.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
   Chapter 3, Theorems 2.1 (transversality is open) and 2.7 (parametric transversality).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2012, Theorem 6.35.
 -/
 
@@ -79,11 +84,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 namespace TauCeti
 
-/-- **Generic vertical translates of a graph are transverse to a linear subspace.** Let `b : E → F`
-be `C^n` above the Morse–Sard threshold `dim L - dim F + 1 ≤ n`, for a linear subspace `L` of
-`E × F`. For almost every `v ∈ F`, the graph of `b + v` is transverse to `L` at every point of
-incidence: whenever `(x, b x + v) ∈ L`, the tangent space `range (id × Db(x))` of the graph and
-`L` span `E × F`. -/
+/-- *Generic vertical translates of a graph are transverse to a linear subspace.* Let $`b : E \to F`
+be $`C^n` above the Morse–Sard threshold $`\dim L - \dim F + 1 \le n`, for a linear subspace
+{lean}`L` of $`E \times F`. For almost every $`v \in F`, the graph of $`b + v` is transverse to
+{lean}`L` at every point of incidence: whenever $`(x, b x + v) \in L`, the tangent space
+$`\operatorname{range}(\mathrm{id} \times Db(x))` of the graph and {lean}`L` span $`E \times F`. -/
 theorem ae_forall_range_id_prod_fderiv_sup_eq_top [MeasurableSpace F] [BorelSpace F]
     (μ : Measure F) [μ.IsAddHaarMeasure] {n : ℕ∞ω} {b : E → F} (hb : ContDiff ℝ n b)
     (L : Submodule ℝ (E × F)) (hn : ((finrank ℝ L - finrank ℝ F + 1 : ℕ) : ℕ∞ω) ≤ n) :
@@ -120,11 +125,11 @@ theorem ae_forall_range_id_prod_fderiv_sup_eq_top [MeasurableSpace F] [BorelSpac
   rw [hslice, ContinuousLinearMap.fderiv] at hreg
   simpa using hreg
 
-/-- **Smooth transverse approximation of a graph.** Let `b : E → F` be `C¹` on an open set `U`,
-let `C ⊆ U` be compact and let `L` be a linear subspace of `E × F`. For every `η > 0` there is a
-smooth map `b'`, within `η` of `b` in value and in first derivative on `C`, whose graph is
-transverse to `L` at every point of incidence. No Morse–Sard threshold is imposed on `b`: only
-`C¹` regularity is assumed. -/
+/-- *Smooth transverse approximation of a graph.* Let $`b : E \to F` be $`C^1` on an open set
+{lean}`U`, let $`C \subseteq U` be compact and let {lean}`L` be a linear subspace of $`E \times F`.
+For every $`\eta > 0` there is a smooth map $`b'`, within {lean}`η` of {lean}`b` in value and in
+first derivative on {lean}`C`, whose graph is transverse to {lean}`L` at every point of incidence.
+No Morse–Sard threshold is imposed on {lean}`b`: only $`C^1` regularity is assumed. -/
 theorem _root_.ContDiffOn.exists_contDiff_norm_sub_lt_and_range_id_prod_fderiv_sup_eq_top
     {U C : Set E} {b : E → F} (hb : ContDiffOn ℝ 1 b U) (hU : IsOpen U) (hC : IsCompact C)
     (hCU : C ⊆ U) (L : Submodule ℝ (E × F)) {η : ℝ} (hη : 0 < η) :
@@ -150,7 +155,7 @@ theorem _root_.ContDiffOn.exists_contDiff_norm_sub_lt_and_range_id_prod_fderiv_s
   · rw [fderiv_add_const]
     exact hv x hx
 
-/-- Surjectivity of `(u, w) ↦ (u, A u) + j w` is an open condition on `A`. -/
+/-- Surjectivity of $`(u, w) \mapsto (u, A u) + j w` is an open condition on $`A`. -/
 private theorem isOpen_setOf_surjective_id_prod_coprod {W : Type*} [NormedAddCommGroup W]
     [NormedSpace ℝ W] (j : W →L[ℝ] E × F) :
     IsOpen {A : E →L[ℝ] F | Surjective (((ContinuousLinearMap.id ℝ E).prod A).coprod j)} := by
@@ -164,10 +169,11 @@ private theorem isOpen_setOf_surjective_id_prod_coprod {W : Type*} [NormedAddCom
   rw [hΦ]
   exact continuous_const.add (continuous_const.clm_comp (continuous_id.clm_comp continuous_const))
 
-/-- **Transversality to a linear subspace over a compact set is `C¹`-open.** Let `b : E → F` be a
-map such that `b` and `Db` are continuous on a compact set `K`, and whose graph is transverse to a
-linear subspace `L` of `E × F` at every point of incidence over `K`. Then for some `δ > 0`, every
-map `g` with `‖g x - b x‖ < δ` and `‖Dg(x) - Db(x)‖ < δ` for `x ∈ K` has the same property. -/
+/-- *Transversality to a linear subspace over a compact set is $`C^1`-open.* Let $`b : E \to F` be a
+map such that {lean}`b` and $`Db` are continuous on a compact set {lean}`K`, and whose graph is
+transverse to a linear subspace {lean}`L` of $`E \times F` at every point of incidence over
+{lean}`K`. Then for some $`\delta > 0`, every map $`g` with $`\|g x - b x\| < \delta` and
+$`\|Dg(x) - Db(x)\| < \delta` for $`x \in K` has the same property. -/
 theorem _root_.IsCompact.exists_pos_forall_range_id_prod_fderiv_sup_eq_top {K : Set E}
     (hK : IsCompact K) {b : E → F} (hb : ContinuousOn b K) (hb' : ContinuousOn (fderiv ℝ b) K)
     {L : Submodule ℝ (E × F)}

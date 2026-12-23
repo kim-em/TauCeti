@@ -11,30 +11,33 @@ import Mathlib.Analysis.SpecialFunctions.Bernstein
 import Mathlib.Analysis.Calculus.ContDiff.Polynomial
 import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth endpoint-preserving approximation of continuous curves
 
-Every continuous map from the unit interval to a real normed space is uniformly approximated, to
-any positive tolerance, by a smooth curve on `ℝ` taking the same values at `0` and `1`. The
-approximants are Mathlib's Bernstein approximations, read as polynomial functions on all of `ℝ`,
-which is what makes their smoothness and their endpoint values immediate.
+Every continuous map from the unit interval to a real normed space is uniformly approximated, to any
+positive tolerance, by a smooth curve on $`\mathbb{R}` taking the same values at $`0` and $`1`. The
+approximants are Mathlib's Bernstein approximations, read as polynomial functions on all of
+$`\mathbb{R}`, which is what makes their smoothness and their endpoint values immediate.
 
 ## Main results
 
-* `ContinuousMap.exists_contDiff_eq_endpoints_dist_lt` — the endpoint-preserving smooth
+* {forward}`ContinuousMap.exists_contDiff_eq_endpoints_dist_lt` — the endpoint-preserving smooth
   approximation.
-* `JoinedIn.exists_contDiff_mapsTo` — two points joined by a path in an open set are joined by a
-  smooth curve that stays in the set.
+* {forward}`JoinedIn.exists_contDiff_mapsTo` — two points joined by a path in an open set are joined
+  by a smooth curve that stays in the set.
 
 These results regularize merely continuous paths, for instance the intermediate paths of a path
 homotopy, so that arguments needing differentiable curves apply to them.
 
 ## Provenance
 
-The construction and its uniform convergence are Mathlib's `bernsteinApproximation` and
-`bernsteinApproximation_uniform`; the polynomials themselves are Mathlib's `bernsteinPolynomial`.
-No formal source is vendored.
+The construction and its uniform convergence are Mathlib's {name}`bernsteinApproximation` and
+{name}`bernsteinApproximation_uniform`; the polynomials themselves are Mathlib's
+{name}`bernsteinPolynomial`. No formal source is vendored.
 -/
 
 public section
@@ -47,9 +50,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace ContinuousMap
 
-/-- Mathlib's `n`-th Bernstein approximation of `f`, read as a polynomial function on all of `ℝ`.
-Keeping the polynomial off the unit interval makes its smoothness immediate, while
-`bernsteinCurve_apply` connects it to Mathlib's uniform approximation theorem. -/
+/-- Mathlib's {lean}`n`-th Bernstein approximation of {lean}`f`, read as a polynomial function on
+all of $`\mathbb{R}`. Keeping the polynomial off the unit interval makes its smoothness immediate,
+while {forward}`ContinuousMap.bernsteinCurve_apply` connects it to Mathlib's uniform approximation
+theorem. -/
 private def bernsteinCurve (n : ℕ) (f : C(I, E)) (t : ℝ) : E :=
   ∑ k : Fin (n + 1), Polynomial.aeval t (bernsteinPolynomial ℝ n k) • f (bernstein.z k)
 
@@ -61,12 +65,14 @@ private theorem contDiff_bernsteinCurve (n : ℕ) (f : C(I, E)) :
     ContDiff ℝ ⊤ (bernsteinCurve n f) :=
   ContDiff.sum fun _ _ => (Polynomial.contDiff_aeval _ _).smul_const _
 
-/-- **Endpoint-preserving smooth approximation of a continuous path.** Every continuous map
+/-- *Endpoint-preserving smooth approximation of a continuous path.* Every continuous map
 from the unit interval to a real normed space is uniformly approximated, to any positive
-tolerance, by a smooth curve on `ℝ` with the same values at `0` and `1`.
+tolerance, by a smooth curve on $`\mathbb{R}` with the same values at $`0` and $`1`.
 
-The approximants are Mathlib's Bernstein approximations, read as polynomial functions on `ℝ`; a
-consumer needing only piecewise-`C¹` regularity gets it from `IsPiecewiseC1On.of_contDiffOn`. -/
+The approximants are Mathlib's Bernstein approximations, read as polynomial functions on
+$`\mathbb{R}`; a consumer needing only piecewise-$`C^1` regularity gets it from
+{name (scope := "TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On")}`IsPiecewiseC1On.of_contDiffOn`.
+-/
 theorem exists_contDiff_eq_endpoints_dist_lt (f : C(I, E)) {ε : ℝ} (hε : 0 < ε) :
     ∃ γ : ℝ → E, ContDiff ℝ ⊤ γ ∧ γ 0 = f 0 ∧ γ 1 = f 1 ∧ ∀ t : I, dist (γ t) (f t) < ε := by
   obtain ⟨N, hN⟩ := Metric.tendsto_atTop.mp (bernsteinApproximation_uniform f) ε hε
@@ -78,8 +84,9 @@ theorem exists_contDiff_eq_endpoints_dist_lt (f : C(I, E)) {ε : ℝ} (hε : 0 <
 
 end ContinuousMap
 
-/-- **Smoothing a path inside an open set.** Two points joined by a path in an open set `U` of a
-real normed space are joined by a smooth curve on `ℝ` that maps the unit interval into `U`. -/
+/-- *Smoothing a path inside an open set.* Two points joined by a path in an open set {lean}`U` of a
+real normed space are joined by a smooth curve on $`\mathbb{R}` that maps the unit interval into
+{lean}`U`. -/
 theorem JoinedIn.exists_contDiff_mapsTo {U : Set E} {z w : E} (h : JoinedIn U z w)
     (hU : IsOpen U) :
     ∃ γ : ℝ → E, ContDiff ℝ ⊤ γ ∧ γ 0 = z ∧ γ 1 = w ∧ Set.MapsTo γ (Set.Icc 0 1) U := by

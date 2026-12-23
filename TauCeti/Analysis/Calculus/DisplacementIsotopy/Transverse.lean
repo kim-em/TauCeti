@@ -8,61 +8,66 @@ module
 public import TauCeti.Analysis.Calculus.DisplacementIsotopy.FlowBox
 public import TauCeti.Geometry.Manifold.Diffeomorph.GraphCutoff.Transverse
 import Mathlib.Geometry.Manifold.PartitionOfUnity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Steering the exit trace of a slab into transverse position
 
-Let `v` be a time-dependent vector field on `E × F`, for finite-dimensional real normed spaces `E`
-and `F`, jointly `C^(n+1)` with `1 ≤ n` and with globally Lipschitz suspension, and let `φ` be its
-time-dependent flow. Think of the time `τ` as a level function decreasing along a gradient-like
-flow, so that the slab `τ₀ ≤ τ ≤ τ₁` is a slab of regular levels crossed by every trajectory in
-time `τ₁ - τ₀`. On the entry level `τ₀`, let a compact piece of the graph of a `C^n` map
-`b : E → F` be the trace of an unstable manifold, and let a linear subspace `L` of `E × F` be the
-trace of a stable manifold read back to the entry level by the flow, whose trace on the exit level
-`τ₁` is `φ(τ₀, τ₁) L`.
+Let $`v` be a time-dependent vector field on $`E \times F`, for finite-dimensional real normed
+spaces $`E` and $`F`, jointly $`C^{n+1}` with $`1 \le n` and with globally Lipschitz suspension, and
+let $`\varphi` be its time-dependent flow. Think of the time $`\tau` as a level function decreasing
+along a gradient-like flow, so that the slab $`\tau_0 \le \tau \le \tau_1` is a slab of regular
+levels crossed by every trajectory in time $`\tau_1 - \tau_0`. On the entry level $`\tau_0`, let a
+compact piece of the graph of a $`C^n` map $`b : E \to F` be the trace of an unstable manifold, and
+let a linear subspace $`L` of $`E \times F` be the trace of a stable manifold read back to the entry
+level by the flow, whose trace on the exit level $`\tau_1` is $`\varphi(\tau_0, \tau_1) L`.
 
-This file modifies `v` inside the slab so that, after the modification, the exit trace of the
-graph becomes transverse to the target (see *Main results* below). There are a smooth map `b'`
-whose graph is transverse to `L` and a `C^n` diffeomorphism `h` carrying the graph of `b` over the
-compact piece onto that of `b'`, as provided by
-`TauCeti.exists_contDiff_range_id_prod_fderiv_sup_eq_top_and_diffeomorph_image_graphOn_eq_graphOn`,
-and a field `v'` with the following properties.
+This file modifies $`v` inside the slab so that, after the modification, the exit trace of the graph
+becomes transverse to the target (see _Main results_ below). There are a smooth map $`b'` whose
+graph is transverse to $`L` and a $`C^n` diffeomorphism $`h` carrying the graph of $`b` over the
+compact piece onto that of $`b'`, as provided by
+{name}`TauCeti.exists_contDiff_range_id_prod_fderiv_sup_eq_top_and_diffeomorph_image_graphOn_eq_graphOn`,
+and a field $`v'` with the following properties.
 
-* `v'` is jointly `C^n`, so the modification loses one derivative of `v` and none of `b`.
-* `v'` agrees with `v` outside the open slab, and at a time `τ` it differs from `v` only at points
-  `y` whose flow-box coordinate `φ(τ, τ₀) y` lies in a prescribed neighbourhood `W` of the graph.
-* `v'` is `C¹`-close to `v`: for every `δ > 0` it can be chosen with `‖v' τ y - v τ y‖ ≤ δ` and
-  `‖D(v' τ - v τ)(y)‖ ≤ δ` everywhere.
-* An integral curve of `(1, v')` entering the slab at `(τ₀, z)` leaves it at
-  `(τ₁, φ(τ₀, τ₁) (h z))`, so the exit trace of the graph of `b` is the image under `φ(τ₀, τ₁)` of
-  the graph of `b'`. It is transverse to the exit trace `φ(τ₀, τ₁) L` of the target: at every point
-  of incidence the derivative of `φ(τ₀, τ₁)`, which is onto
-  (`TauCeti.surjective_fderiv_timeDependentFlow`), carries the tangent space of the graph of `b'`
-  and `L` to subspaces spanning `E × F`.
+* $`v'` is jointly $`C^n`, so the modification loses one derivative of $`v` and none of $`b`.
+* $`v'` agrees with $`v` outside the open slab, and at a time $`\tau` it differs from $`v` only at
+  points $`y` whose flow-box coordinate $`\varphi(\tau, \tau_0) y` lies in a prescribed
+  neighbourhood $`W` of the graph.
+* $`v'` is $`C^1`-close to $`v`: for every $`\delta > 0` it can be chosen with
+  $`\|v' \tau y - v \tau y\| \le \delta` and $`\|D(v' \tau - v \tau)(y)\| \le \delta` everywhere.
+* An integral curve of $`(1, v')` entering the slab at $`(\tau_0, z)` leaves it at
+  $`(\tau_1, \varphi(\tau_0, \tau_1) (h z))`, so the exit trace of the graph of $`b` is the image
+  under $`\varphi(\tau_0, \tau_1)` of the graph of $`b'`. It is transverse to the exit trace
+  $`\varphi(\tau_0, \tau_1) L` of the target: at every point of incidence the derivative of
+  $`\varphi(\tau_0, \tau_1)`, which is onto ({name}`TauCeti.surjective_fderiv_timeDependentFlow`),
+  carries the tangent space of the graph of $`b'` and $`L` to subspaces spanning $`E \times F`.
 
-The field `v'` is the steered field of the displacement isotopy of `h` across the slab
-(`TauCeti.timeDependentFlowBoxPushforward` of `TauCeti.displacementIsotopyGenerator`), for a
-smooth cutoff `ρ` going from `0` at `τ₀` to `1` at `τ₁`. Its smallness comes from
-`TauCeti.exists_forall_norm_timeDependentFlowBoxPushforward_displacementIsotopyGenerator_sub_le`:
-the displacement of `h` is supported in a fixed compact neighbourhood of the graph and, together
+The field $`v'` is the steered field of the displacement isotopy of $`h` across the slab
+({name}`TauCeti.timeDependentFlowBoxPushforward` of {name}`TauCeti.displacementIsotopyGenerator`),
+for a smooth cutoff $`\rho` going from $`0` at $`\tau_0` to $`1` at $`\tau_1`. Its smallness comes
+from
+{name}`TauCeti.exists_forall_norm_timeDependentFlowBoxPushforward_displacementIsotopyGenerator_sub_le`:
+the displacement of $`h` is supported in a fixed compact neighbourhood of the graph and, together
 with its Lipschitz constant, can be made as small as wanted.
 
-The regularity of `b` is only that of the field, `C^n`, and no Morse–Sard threshold is imposed on
-it: only a smooth approximation of `b` is translated against `L`. This is the local step of the
+The regularity of $`b` is only that of the field, $`C^n`, and no Morse–Sard threshold is imposed on
+it: only a smooth approximation of $`b` is translated against $`L`. This is the local step of the
 density of Morse–Smale fields by perturbations in slabs of regular levels, in which the trace of an
 unstable manifold on a level is made transverse to that of a stable manifold.
 
 ## Main results
 
-* `TauCeti.exists_range_id_prod_fderiv_sup_eq_top_and_apply_add_sub_eq_timeDependentFlow`: a
-  `C¹`-small `C^n` modification of `v` inside the slab whose transit map carries the graph of `b`
-  over a compact set to the image under the flow of a graph transverse to `L`.
+* {forward}`TauCeti.exists_range_id_prod_fderiv_sup_eq_top_and_apply_add_sub_eq_timeDependentFlow`:
+  a $`C^1`-small $`C^n` modification of $`v` inside the slab whose transit map carries the graph of
+  $`b` over a compact set to the image under the flow of a graph transverse to $`L`.
 
 ## References
 
-* S. Smale, *On gradient dynamical systems*, Ann. of Math. **74** (1961), 199–206 (modifying a
+* S. Smale, _On gradient dynamical systems_, Ann. of Math. *74* (1961), 199–206 (modifying a
   gradient-like field in a slab of regular levels to achieve transversality).
-* M. Audin and M. Damian, *Théorie de Morse et homologie de Floer*, EDP Sciences, 2010,
+* M. Audin and M. Damian, _Théorie de Morse et homologie de Floer_, EDP Sciences, 2010,
   Lemme 2.2.8 (perturbing a pseudo-gradient field in a slab of regular levels).
 -/
 
@@ -76,8 +81,9 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- For `C ≥ 0` and `δ > 0` there is `ε ∈ (0, 1)` with `C ε ≤ δ` and `C (ε + ε / (1 - ε)) ≤ δ`:
-the size of the displacement that makes the steered field `δ`-close to the field in `C¹`. -/
+/-- For $`C \ge 0` and $`\delta > 0` there is $`\varepsilon \in (0, 1)` with
+$`C \varepsilon \le \delta` and $`C (\varepsilon + \varepsilon / (1 - \varepsilon)) \le \delta`: the
+size of the displacement that makes the steered field {lean}`δ`-close to the field in $`C^1`. -/
 private theorem exists_pos_lt_one_mul_le_and_mul_add_div_le {C δ : ℝ} (hC : 0 ≤ C) (hδ : 0 < δ) :
     ∃ ε : ℝ≥0, 0 < ε ∧ ε < 1 ∧ C * ε ≤ δ ∧ C * (ε + ε / (1 - ε)) ≤ δ := by
   set e : ℝ := min (1 / 2) (δ / (3 * C + 1))
@@ -92,20 +98,22 @@ private theorem exists_pos_lt_one_mul_le_and_mul_add_div_le {C δ : ℝ} (hC : 0
   refine ⟨(⟨e, he0.le⟩ : ℝ≥0), he0, NNReal.coe_lt_coe.1 (he2.trans_lt (by norm_num)),
     (by nlinarith : C * e ≤ δ), (by nlinarith : C * (e + e / (1 - e)) ≤ δ)⟩
 
-/-- **Steering the exit trace of a slab transverse to a target.** Let `v` be a jointly `C^(n+1)`
-time-dependent field on `E × F`, `1 ≤ n`, with globally Lipschitz suspension and flow `φ`, let
-`τ₀ < τ₁`, let `b : E → F` be `C^n` on an open set `U`, `Kc ⊆ U` compact, `W` an open
-neighbourhood of the graph of `b` over `Kc`, and `L` a linear subspace of `E × F`. For every
-`δ > 0` there are a smooth map `b'` whose graph is transverse to `L` at every point of incidence,
-and whose image under `φ(τ₀, τ₁)` is transverse there to the image of `L`, a `C^n`
-diffeomorphism `h` of `E × F` carrying the graph of `b` over `Kc` onto that of `b'`, and a jointly
-`C^n` field `v'` such that
+/-- *Steering the exit trace of a slab transverse to a target.* Let {lean}`v` be a jointly
+$`C^{n+1}` time-dependent field on $`E \times F`, $`1 \le n`, with globally Lipschitz suspension and
+flow $`\varphi`, let $`\tau_0 < \tau_1`, let $`b : E \to F` be $`C^n` on an open set {lean}`U`,
+{lean}`Kc ⊆ U` compact, {lean}`W` an open neighbourhood of the graph of {lean}`b` over {lean}`Kc`,
+and {lean}`L` a linear subspace of $`E \times F`. For every $`\delta > 0` there are a smooth map
+$`b'` whose graph is transverse to {lean}`L` at every point of incidence, and whose image under
+$`\varphi(\tau_0, \tau_1)` is transverse there to the image of {lean}`L`, a $`C^n` diffeomorphism
+$`h` of $`E \times F` carrying the graph of {lean}`b` over {lean}`Kc` onto that of $`b'`, and a
+jointly $`C^n` field $`v'` such that
 
-* `v'` agrees with `v` outside the open slab `(τ₀, τ₁)`;
-* `v' τ y ≠ v τ y` only if `φ(τ, τ₀) y ∈ W`;
-* `‖v' τ y - v τ y‖ ≤ δ` and `‖D(v' τ - v τ)(y)‖ ≤ δ` for all `τ` and `y`;
-* an integral curve of the suspension `(1, v')` which is at `(τ₀, z)` at time `a` is at
-  `(τ₁, φ(τ₀, τ₁) (h z))` at time `a + (τ₁ - τ₀)`. -/
+* $`v'` agrees with {lean}`v` outside the open slab $`(\tau_0, \tau_1)`;
+* $`v' \tau y \ne v \tau y` only if $`\varphi(\tau, \tau_0) y \in W`;
+* $`\|v' \tau y - v \tau y\| \le \delta` and $`\|D(v' \tau - v \tau)(y)\| \le \delta` for all
+  $`\tau` and $`y`;
+* an integral curve of the suspension $`(1, v')` which is at $`(\tau_0, z)` at time $`a` is at
+  $`(\tau_1, \varphi(\tau_0, \tau_1) (h z))` at time $`a + (\tau_1 - \tau_0)`. -/
 theorem exists_range_id_prod_fderiv_sup_eq_top_and_apply_add_sub_eq_timeDependentFlow
     {K : ℝ≥0} {v : ℝ → E × F → E × F} (hv : LipschitzWith K (timeDependentSuspension v))
     {n : ℕ} (hn : 1 ≤ n) (hvs : ContDiff ℝ (n + 1) fun p : ℝ × (E × F) ↦ v p.1 p.2)

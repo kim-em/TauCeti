@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiability away from finitely many exceptions
@@ -14,7 +17,7 @@ A function that is differentiable on a closed interval outside a finite exceptio
 differentiable at every interior point outside that set. In particular, it supplies
 a countable differentiability exception set for the interval. A function differentiable on a
 punctured neighbourhood of a point is differentiable at every point of a punctured neighbourhood of
-it (`DifferentiableOn.eventually_differentiableAt_nhdsNE`); in particular so is a function
+it ({forward}`DifferentiableOn.eventually_differentiableAt_nhdsNE`); in particular so is a function
 differentiable on a neighbourhood of the point outside a finite set.
 -/
 
@@ -32,8 +35,8 @@ theorem DifferentiableOn.exists_countable_differentiableAt_of_finite
   exact h.differentiableAt (Filter.sdiff_mem (Icc_mem_nhds ht.1.1 ht.1.2)
     (hs.isClosed.isOpen_compl.mem_nhds ht.2))
 
-/-- A function differentiable on a punctured neighbourhood of `x` is differentiable at every point
-of a punctured neighbourhood of `x`. -/
+/-- A function differentiable on a punctured neighbourhood of {lean}`x` is differentiable at every
+point of a punctured neighbourhood of {lean}`x`. -/
 theorem DifferentiableOn.eventually_differentiableAt_nhdsNE {𝕜 : Type*}
     [NontriviallyNormedField 𝕜] {E F : Type*} [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]
     [T1Space E] [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] {f : E → F} {s : Set E} {x : E}
@@ -41,8 +44,8 @@ theorem DifferentiableOn.eventually_differentiableAt_nhdsNE {𝕜 : Type*}
     ∀ᶠ y in 𝓝[≠] x, DifferentiableAt 𝕜 f y :=
   (eventually_nhdsNE_eventually_nhds_iff.2 hs).mono fun _ hy ↦ h.differentiableAt hy
 
-/-- A function differentiable on `U \ s`, for a neighbourhood `U` of `x` and a finite `s`, is
-differentiable at every point of a punctured neighbourhood of `x`. -/
+/-- A function differentiable on {lean}`U \ s`, for a neighbourhood {lean}`U` of {lean}`x` and a
+finite {lean}`s`, is differentiable at every point of a punctured neighbourhood of {lean}`x`. -/
 theorem DifferentiableOn.eventually_differentiableAt_nhdsNE_of_finite {𝕜 : Type*}
     [NontriviallyNormedField 𝕜] {E F : Type*} [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]
     [T1Space E] [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] {f : E → F} {U s : Set E}

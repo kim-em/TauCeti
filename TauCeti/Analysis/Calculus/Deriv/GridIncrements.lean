@@ -10,47 +10,51 @@ public import TauCeti.Order.Interval.Set.RealGrid
 import Mathlib.Analysis.Asymptotics.Arith
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Algebra.Group.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform-grid increment bounds from one-sided Lipschitz oscillation
 
-If a curve `f : ℝ → E` satisfies the right-sided pointwise Lipschitz bound
-`(f · - f t) =O[𝓝[>] t] (· - t)` at `t : ℝ` (in particular, if `f` is right-differentiable at `t`),
-then for every window length `p : ℕ` and every sufficiently small mesh `h > 0`, the `p` consecutive
-uniform-grid increments immediately to the right of `t` (starting at integer index `⌊t / h⌋ + 1`)
-all have norm `O(h)`. By reflection `s ↦ f (-s)`, a dual statement holds for left-sided oscillation
-`(f · - f t) =O[𝓝[<] t] (· - t)` using the `p` consecutive grid increments immediately to the left
-of `t` (starting at integer index `⌈t / h⌉ - (p + 1)`).
+If a curve $`f : \mathbb{R} \to E` satisfies the right-sided pointwise Lipschitz bound
+$`(f \cdot - f t) =O[\mathcal{N}[>] t] (\cdot - t)` at $`t : \mathbb{R}` (in particular, if $`f` is
+right-differentiable at $`t`), then for every window length $`p : \mathbb{N}` and every sufficiently
+small mesh $`h > 0`, the $`p` consecutive uniform-grid increments immediately to the right of $`t`
+(starting at integer index $`\lfloor t / h\rfloor + 1`) all have norm $`O(h)`. By reflection
+$`s \mapsto f (-s)`, a dual statement holds for left-sided oscillation
+$`(f \cdot - f t) =O[\mathcal{N}[<] t] (\cdot - t)` using the $`p` consecutive grid increments
+immediately to the left of $`t` (starting at integer index $`\lceil t / h\rceil - (p + 1)`).
 
-Contrapositively, if inside a one-sided neighborhood `s ∈ 𝓝[>] t` (resp. `s ∈ 𝓝[<] t`) or a
-two-sided neighborhood `s ∈ 𝓝 t` every block of `p` consecutive `2⁻ⁿ`-grid increments contained in
-`s` eventually has an increment exceeding `M / 2ⁿ`, then `f` fails the corresponding one-sided
-pointwise Lipschitz bound at `t`, and in particular fails one-sided and two-sided differentiability
-at `t`.
+Contrapositively, if inside a one-sided neighborhood $`s \in \mathcal{N}[>] t` (resp.
+$`s \in \mathcal{N}[<] t`) or a two-sided neighborhood $`s \in \mathcal{N} t` every block of $`p`
+consecutive $`2^{-n}`-grid increments contained in $`s` eventually has an increment exceeding
+$`M / 2^n`, then $`f` fails the corresponding one-sided pointwise Lipschitz bound at $`t`, and in
+particular fails one-sided and two-sided differentiability at $`t`.
 
-The finite-interval variant `HasDerivWithinAt.exists_forall_exists_grid_abs_sub_le` bounds
+The finite-interval variant {forward}`HasDerivWithinAt.exists_forall_exists_grid_abs_sub_le` bounds
 the distance from a level attained with derivative zero to values on sufficiently fine grids.
 
 ## Main statements
 
-* `Asymptotics.IsBigO.exists_forall_norm_sub_le_mul_of_nhdsGT` — right-sided uniform-mesh window
-  bound from `(f · - f t) =O[𝓝[>] t] (· - t)`.
-* `Asymptotics.IsBigO.exists_forall_norm_sub_le_mul_of_nhdsLT` — left-sided uniform-mesh window
-  bound from `(f · - f t) =O[𝓝[<] t] (· - t)`.
-* `TauCeti.not_isBigO_sub_nhdsGT_of_eventually_exists_lt_norm_sub` and
-  `TauCeti.not_isBigO_sub_nhdsLT_of_eventually_exists_lt_norm_sub` — obstruction to one-sided
-  pointwise Lipschitz oscillation from local `2⁻ⁿ`-grid oscillation.
-* `TauCeti.not_differentiableWithinAt_Ici_of_eventually_exists_lt_norm_sub`,
-  `TauCeti.not_differentiableWithinAt_Iic_of_eventually_exists_lt_norm_sub`,
-  `TauCeti.not_differentiableAt_of_mem_nhdsGT_of_eventually_exists_lt_norm_sub`,
-  `TauCeti.not_differentiableAt_of_mem_nhdsLT_of_eventually_exists_lt_norm_sub`, and
-  `TauCeti.not_differentiableAt_of_eventually_exists_lt_norm_sub` — resulting non-existence of
-  one-sided and two-sided derivatives.
+* {forward}`Asymptotics.IsBigO.exists_forall_norm_sub_le_mul_of_nhdsGT` — right-sided uniform-mesh
+  window bound from $`(f \cdot - f t) =O[\mathcal{N}[>] t] (\cdot - t)`.
+* {forward}`Asymptotics.IsBigO.exists_forall_norm_sub_le_mul_of_nhdsLT` — left-sided uniform-mesh
+  window bound from $`(f \cdot - f t) =O[\mathcal{N}[<] t] (\cdot - t)`.
+* {forward}`TauCeti.not_isBigO_sub_nhdsGT_of_eventually_exists_lt_norm_sub` and
+  {forward}`TauCeti.not_isBigO_sub_nhdsLT_of_eventually_exists_lt_norm_sub` — obstruction to
+  one-sided pointwise Lipschitz oscillation from local $`2^{-n}`-grid oscillation.
+* {forward}`TauCeti.not_differentiableWithinAt_Ici_of_eventually_exists_lt_norm_sub`,
+  {forward}`TauCeti.not_differentiableWithinAt_Iic_of_eventually_exists_lt_norm_sub`,
+  {forward}`TauCeti.not_differentiableAt_of_mem_nhdsGT_of_eventually_exists_lt_norm_sub`,
+  {forward}`TauCeti.not_differentiableAt_of_mem_nhdsLT_of_eventually_exists_lt_norm_sub`, and
+  {forward}`TauCeti.not_differentiableAt_of_eventually_exists_lt_norm_sub` — resulting non-existence
+  of one-sided and two-sided derivatives.
 
 ## References
 
-* P. Mörters, Y. Peres, *Brownian Motion*, Cambridge University Press, 2010, Theorem 1.30.
-* A. Dvoretzky, P. Erdős, S. Kakutani, *Nonincrease everywhere of the Brownian motion process*,
+* P. Mörters, Y. Peres, _Brownian Motion_, Cambridge University Press, 2010, Theorem 1.30.
+* A. Dvoretzky, P. Erdős, S. Kakutani, _Nonincrease everywhere of the Brownian motion process_,
   Proc. Fourth Berkeley Symp. Math. Statist. Probab., Vol. II (1961), 103–116.
 -/
 
@@ -59,9 +63,9 @@ public section
 open Filter Set
 open scoped Topology
 
-/-- If `g` has the value `u` and derivative `0` within `[a, b]` at a point of `[a, b]`, then on
-every sufficiently fine uniform grid of `[a, b]` some grid point has a value within `ρ` times the
-reciprocal of the number of cells of `u`. -/
+/-- If {lean}`g` has the value {lean}`u` and derivative $`0` within $`[a, b]` at a point of
+$`[a, b]`, then on every sufficiently fine uniform grid of $`[a, b]` some grid point has a value
+within {lean}`ρ` times the reciprocal of the number of cells of {lean}`u`. -/
 theorem HasDerivWithinAt.exists_forall_exists_grid_abs_sub_le {g : ℝ → ℝ} {a b t u : ℝ}
     (hg : HasDerivWithinAt g 0 (Icc a b) t) (ht : t ∈ Icc a b) (hgt : g t = u)
     {ρ : ℝ} (hρ : 0 < ρ) :
@@ -103,10 +107,11 @@ section Seminormed
 
 variable {E : Type*} [SeminormedAddCommGroup E] {f : ℝ → E} {t : ℝ}
 
-/-- If `f` has bounded right-sided linear oscillation `(f · - f t) =O[𝓝[>] t] (· - t)` at `t : ℝ`,
-then for every window length `p : ℕ` there exist `K > 0` and `δ > 0` such that for every mesh
-`0 < h` with `(p + 1) * h < δ`, all `p` consecutive integer-grid increments immediately to the right
-of `t` have norm at most `K * h`. -/
+/-- If {lean}`f` has bounded right-sided linear oscillation {lean}`(f · - f t) =O[𝓝[>] t] (· - t)`
+at $`t : \mathbb{R}`, then for every window length $`p : \mathbb{N}` there exist $`K > 0` and
+$`\delta > 0` such that for every mesh $`0 < h` with $`(p + 1) \cdot h < \delta`, all {lean}`p`
+consecutive integer-grid increments immediately to the right of {lean}`t` have norm at most
+$`K \cdot h`. -/
 theorem exists_forall_norm_sub_le_mul_of_nhdsGT
     (h : (f · - f t) =O[𝓝[>] t] (· - t)) (p : ℕ) :
     ∃ K > 0, ∃ δ > 0, ∀ {h₀ : ℝ}, 0 < h₀ → ((p + 1 : ℕ) : ℝ) * h₀ < δ →
@@ -148,11 +153,12 @@ theorem exists_forall_norm_sub_le_mul_of_nhdsGT
         add_le_add (hpt (j + 1) hj) (hpt j hj.le)
     _ = 2 * ((p + 1 : ℕ) : ℝ) * C * h₀ := by ring
 
-/-- If `f` has bounded left-sided linear oscillation `(f · - f t) =O[𝓝[<] t] (· - t)` at `t : ℝ`,
-then for every window length `p : ℕ` there exist `K > 0` and `δ > 0` such that for every mesh
-`0 < h` with `(p + 1) * h < δ`, all `p` consecutive integer-grid increments from
-`(⌈t / h⌉ - (p + 1)) * h` to `(⌈t / h⌉ - 1) * h` (strictly to the left of `t`) have norm at most
-`K * h`. -/
+/-- If {lean}`f` has bounded left-sided linear oscillation {lean}`(f · - f t) =O[𝓝[<] t] (· - t)` at
+$`t : \mathbb{R}`, then for every window length $`p : \mathbb{N}` there exist $`K > 0` and
+$`\delta > 0` such that for every mesh $`0 < h` with $`(p + 1) \cdot h < \delta`, all {lean}`p`
+consecutive integer-grid increments from $`(\lceil t / h\rceil - (p + 1)) \cdot h` to
+$`(\lceil t / h\rceil - 1) \cdot h` (strictly to the left of {lean}`t`) have norm at most
+$`K \cdot h`. -/
 theorem exists_forall_norm_sub_le_mul_of_nhdsLT
     (h : (f · - f t) =O[𝓝[<] t] (· - t)) (p : ℕ) :
     ∃ K > 0, ∃ δ > 0, ∀ {h₀ : ℝ}, 0 < h₀ → ((p + 1 : ℕ) : ℝ) * h₀ < δ →
@@ -189,9 +195,9 @@ section GridOscillation
 
 variable {E : Type*}
 
-/-- If inside a right-sided neighborhood `s ∈ 𝓝[>] t` every window of `p` consecutive `2⁻ⁿ`-grid
-increments eventually contains an increment exceeding `M / 2ⁿ`, then `f` fails the right-sided
-Lipschitz bound `(f · - f t) =O[𝓝[>] t] (· - t)`. -/
+/-- If inside a right-sided neighborhood $`s \in \mathcal{N}[>] t` every window of {lean}`p`
+consecutive $`2^{-n}`-grid increments eventually contains an increment exceeding $`M / 2^n`, then
+{lean}`f` fails the right-sided Lipschitz bound {lean}`(f · - f t) =O[𝓝[>] t] (· - t)`. -/
 theorem not_isBigO_sub_nhdsGT_of_eventually_exists_lt_norm_sub
     [SeminormedAddCommGroup E] {f : ℝ → E} {p : ℕ} {t : ℝ} {s : Set ℝ} (hs : s ∈ 𝓝[>] t)
     (hosc : ∀ M : ℕ, ∀ᶠ n in atTop, ∀ m : ℤ,
@@ -235,9 +241,9 @@ theorem not_isBigO_sub_nhdsGT_of_eventually_exists_lt_norm_sub
   simp only [div_eq_mul_inv] at hj_gt
   linarith
 
-/-- If inside a left-sided neighborhood `s ∈ 𝓝[<] t` every window of `p` consecutive `2⁻ⁿ`-grid
-increments eventually contains an increment exceeding `M / 2ⁿ`, then `f` fails the left-sided
-Lipschitz bound `(f · - f t) =O[𝓝[<] t] (· - t)`. -/
+/-- If inside a left-sided neighborhood $`s \in \mathcal{N}[<] t` every window of {lean}`p`
+consecutive $`2^{-n}`-grid increments eventually contains an increment exceeding $`M / 2^n`, then
+{lean}`f` fails the left-sided Lipschitz bound {lean}`(f · - f t) =O[𝓝[<] t] (· - t)`. -/
 theorem not_isBigO_sub_nhdsLT_of_eventually_exists_lt_norm_sub
     [SeminormedAddCommGroup E] {f : ℝ → E} {p : ℕ} {t : ℝ} {s : Set ℝ} (hs : s ∈ 𝓝[<] t)
     (hosc : ∀ M : ℕ, ∀ᶠ n in atTop, ∀ m : ℤ,
@@ -274,8 +280,8 @@ theorem not_isBigO_sub_nhdsLT_of_eventually_exists_lt_norm_sub
     omega
   rwa [ha, hb, norm_sub_rev] at hj
 
-/-- Under the `2⁻ⁿ`-grid rough-path oscillation property inside a right-sided neighborhood
-`s ∈ 𝓝[>] t`, `f` has no right derivative at `t`. -/
+/-- Under the $`2^{-n}`-grid rough-path oscillation property inside a right-sided neighborhood
+$`s \in \mathcal{N}[>] t`, {lean}`f` has no right derivative at {lean}`t`. -/
 theorem not_differentiableWithinAt_Ici_of_eventually_exists_lt_norm_sub
     [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E} {p : ℕ} {t : ℝ} {s : Set ℝ}
     (hs : s ∈ 𝓝[>] t)
@@ -287,8 +293,8 @@ theorem not_differentiableWithinAt_Ici_of_eventually_exists_lt_norm_sub
   not_isBigO_sub_nhdsGT_of_eventually_exists_lt_norm_sub hs hosc
     (hd.isBigO_sub.mono (nhdsWithin_mono _ Ioi_subset_Ici_self))
 
-/-- Under the `2⁻ⁿ`-grid rough-path oscillation property inside a left-sided neighborhood
-`s ∈ 𝓝[<] t`, `f` has no left derivative at `t`. -/
+/-- Under the $`2^{-n}`-grid rough-path oscillation property inside a left-sided neighborhood
+$`s \in \mathcal{N}[<] t`, {lean}`f` has no left derivative at {lean}`t`. -/
 theorem not_differentiableWithinAt_Iic_of_eventually_exists_lt_norm_sub
     [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E} {p : ℕ} {t : ℝ} {s : Set ℝ}
     (hs : s ∈ 𝓝[<] t)
@@ -300,8 +306,8 @@ theorem not_differentiableWithinAt_Iic_of_eventually_exists_lt_norm_sub
   not_isBigO_sub_nhdsLT_of_eventually_exists_lt_norm_sub hs hosc
     (hd.isBigO_sub.mono (nhdsWithin_mono _ Iio_subset_Iic_self))
 
-/-- Under the `2⁻ⁿ`-grid rough-path oscillation property inside a right-sided neighborhood
-`s ∈ 𝓝[>] t`, `f` is not differentiable at `t`. -/
+/-- Under the $`2^{-n}`-grid rough-path oscillation property inside a right-sided neighborhood
+$`s \in \mathcal{N}[>] t`, {lean}`f` is not differentiable at {lean}`t`. -/
 theorem not_differentiableAt_of_mem_nhdsGT_of_eventually_exists_lt_norm_sub
     [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E} {p : ℕ} {t : ℝ} {s : Set ℝ}
     (hs : s ∈ 𝓝[>] t)
@@ -312,8 +318,8 @@ theorem not_differentiableAt_of_mem_nhdsGT_of_eventually_exists_lt_norm_sub
     ¬ DifferentiableAt ℝ f t := fun hd ↦
   not_differentiableWithinAt_Ici_of_eventually_exists_lt_norm_sub hs hosc hd.differentiableWithinAt
 
-/-- Under the `2⁻ⁿ`-grid rough-path oscillation property inside a left-sided neighborhood
-`s ∈ 𝓝[<] t`, `f` is not differentiable at `t`. -/
+/-- Under the $`2^{-n}`-grid rough-path oscillation property inside a left-sided neighborhood
+$`s \in \mathcal{N}[<] t`, {lean}`f` is not differentiable at {lean}`t`. -/
 theorem not_differentiableAt_of_mem_nhdsLT_of_eventually_exists_lt_norm_sub
     [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E} {p : ℕ} {t : ℝ} {s : Set ℝ}
     (hs : s ∈ 𝓝[<] t)
@@ -324,8 +330,8 @@ theorem not_differentiableAt_of_mem_nhdsLT_of_eventually_exists_lt_norm_sub
     ¬ DifferentiableAt ℝ f t := fun hd ↦
   not_differentiableWithinAt_Iic_of_eventually_exists_lt_norm_sub hs hosc hd.differentiableWithinAt
 
-/-- Under the `2⁻ⁿ`-grid rough-path oscillation property inside a neighborhood `s ∈ 𝓝 t`, `f` is
-not differentiable at `t`. -/
+/-- Under the $`2^{-n}`-grid rough-path oscillation property inside a neighborhood {lean}`s ∈ 𝓝 t`,
+{lean}`f` is not differentiable at {lean}`t`. -/
 theorem not_differentiableAt_of_eventually_exists_lt_norm_sub
     [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E} {p : ℕ} {t : ℝ} {s : Set ℝ}
     (hs : s ∈ 𝓝 t)

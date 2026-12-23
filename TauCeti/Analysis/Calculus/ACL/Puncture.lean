@@ -9,25 +9,30 @@ public import TauCeti.Analysis.Calculus.ACL.Basic
 import TauCeti.Analysis.Holder.Jet.Bounds
 import TauCeti.Analysis.InnerProductSpace.PiL2
 import TauCeti.MeasureTheory.Constructions.PiLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Maps that are locally Lipschitz off a point are `ACL`
+# Maps that are locally Lipschitz off a point are $`\mathrm{ACL}`
 
-In dimension `n ≥ 2`, a map `u : ℝⁿ → F` continuous on `Ω` and locally Lipschitz on `Ω ∖ {c}` is
-`ACL` on `Ω` (`LocallyLipschitzOn.isACLOn_of_diff_singleton`). The coordinate lines in the `i`-th
-direction through `c` form the line `c + ℝ eᵢ`, a null set since `n ≥ 2`: it lies in the
-coordinate hyperplane `{x | x j = c j}` for any `j ≠ i` (`PiLp.addHaar_setOf_apply_eq_eq_zero`);
-every other coordinate segment of a closed box in `Ω` is a compact subset of `Ω ∖ {c}`, on which
-`u` is Lipschitz, so its line function is absolutely continuous. In particular a map continuous on
-an open set `Ω` and `C¹` on `Ω ∖ {c}` is `ACL` on `Ω`. This covers radial maps such as `x ↦ |x|^a`,
-`a > 0`, which are not locally Lipschitz at the origin for `a < 1`.
+In dimension $`n \ge 2`, a map $`u : \mathbb{R}^n \to F` continuous on $`\Omega` and locally
+Lipschitz on $`\Omega \setminus \{c\}` is $`\mathrm{ACL}` on $`\Omega`
+({forward}`LocallyLipschitzOn.isACLOn_of_diff_singleton`). The coordinate lines in the $`i`-th
+direction through $`c` form the line $`c + \mathbb{R} e_i`, a null set since $`n \ge 2`: it lies in
+the coordinate hyperplane $`\{x \mid x(j) = c(j)\}` for any $`j \ne i`
+({name}`PiLp.addHaar_setOf_apply_eq_eq_zero`); every other coordinate segment of a closed box in
+$`\Omega` is a compact subset of $`\Omega \setminus \{c\}`, on which $`u` is Lipschitz, so its line
+function is absolutely continuous. In particular a map continuous on an open set $`\Omega` and
+$`C^1` on $`\Omega \setminus \{c\}` is $`\mathrm{ACL}` on $`\Omega`. This covers radial maps such as
+$`x \mapsto |x|^a`, $`a > 0`, which are not locally Lipschitz at the origin for $`a < 1`.
 
 ## Main results
 
-* `LocallyLipschitzOn.isACLOn_of_diff_singleton`: continuity on `Ω` and local Lipschitzness on
-  `Ω ∖ {c}` give `ACL` on `Ω`, for `n ≥ 2`.
-* `TauCeti.isACLOn_of_contDiffOn_diff_singleton`: continuity on an open `Ω` and `C¹` regularity on
-  `Ω ∖ {c}` give `ACL` on `Ω`, for `n ≥ 2`.
+* {forward}`LocallyLipschitzOn.isACLOn_of_diff_singleton`: continuity on $`\Omega` and local
+  Lipschitzness on $`\Omega \setminus \{c\}` give $`\mathrm{ACL}` on $`\Omega`, for $`n \ge 2`.
+* {forward}`TauCeti.isACLOn_of_contDiffOn_diff_singleton`: continuity on an open $`\Omega` and
+  $`C^1` regularity on $`\Omega \setminus \{c\}` give $`\mathrm{ACL}` on $`\Omega`, for $`n \ge 2`.
 -/
 
 public section
@@ -44,8 +49,9 @@ variable {n : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {c : EuclideanSpace ℝ (Fin n)}
 
 omit [NormedSpace ℝ F] in
-/-- **Maps that are locally Lipschitz off a point are `ACL`.** In dimension at least `2`, a map
-continuous on `Ω` and locally Lipschitz on `Ω ∖ {c}` is `ACL` on `Ω`. -/
+/-- *Maps that are locally Lipschitz off a point are $`\mathrm{ACL}`.* In dimension at least $`2`, a
+map continuous on {lean}`Ω` and locally Lipschitz on $`\Omega \setminus \{c\}` is $`\mathrm{ACL}` on
+{lean}`Ω`. -/
 theorem _root_.LocallyLipschitzOn.isACLOn_of_diff_singleton (hn : 2 ≤ n)
     (hcont : ContinuousOn u Ω) (hu : LocallyLipschitzOn (Ω \ {c}) u) : IsACLOn u Ω where
   continuousOn := hcont
@@ -68,8 +74,9 @@ theorem _root_.LocallyLipschitzOn.isACLOn_of_diff_singleton (hn : 2 ≤ n)
     refine LipschitzOnWith.absolutelyContinuousOnInterval (K := C) ?_
     simpa [uIcc_of_le (hab i).le] using hC.lineFunction fun t ht ↦ mem_image_of_mem γ ht
 
-/-- **Maps that are `C¹` off a point are `ACL`.** In dimension at least `2`, a map continuous on an
-open set `Ω` and `C¹` on `Ω ∖ {c}` is `ACL` on `Ω`. -/
+/-- *Maps that are $`C^1` off a point are $`\mathrm{ACL}`.* In dimension at least $`2`, a map
+continuous on an open set {lean}`Ω` and $`C^1` on $`\Omega \setminus \{c\}` is $`\mathrm{ACL}` on
+{lean}`Ω`. -/
 theorem isACLOn_of_contDiffOn_diff_singleton (hn : 2 ≤ n) (hΩ : IsOpen Ω)
     (hcont : ContinuousOn u Ω) (hd : ContDiffOn ℝ 1 u (Ω \ {c})) : IsACLOn u Ω :=
   (hd.locallyLipschitzOn_of_isOpen (hΩ.sdiff isClosed_singleton)).isACLOn_of_diff_singleton hn hcont

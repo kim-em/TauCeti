@@ -9,23 +9,27 @@ public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.TaylorIntegral
 import TauCeti.Analysis.Calculus.FDeriv.ConstantDirection
 import TauCeti.Analysis.Calculus.SecondDerivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions that are affine along a subspace
 
-A `C²` map `f : E → F` between normed spaces over `ℝ` or `ℂ` is affine along a direction `v`,
-that is, `f (x + t • v) = f x + t • f'(x) v` for every point `x` and every scalar `t`, exactly when
-its second derivative vanishes on the diagonal `(v, v)` everywhere
-(`TauCeti.forall_fderiv_fderiv_apply_self_eq_zero_iff_add_smul`). Along a subspace `L`, by
-polarization of the symmetric second derivative, `f` is affine along `L`, that is,
-`f (x + v) = f x + f'(x) v` for every `x` and every `v ∈ L`, exactly when its second derivative
-vanishes on `L × L` everywhere (`TauCeti.forall_fderiv_fderiv_apply_eq_zero_iff_add`).
+A $`C^2` map $`f : E \to F` between normed spaces over $`\mathbb{R}` or $`\mathbb{C}` is affine
+along a direction $`v`, that is, $`f (x + t \cdot v) = f x + t \cdot f'(x) v` for every point $`x`
+and every scalar $`t`, exactly when its second derivative vanishes on the diagonal $`(v, v)`
+everywhere ({forward}`TauCeti.forall_fderiv_fderiv_apply_self_eq_zero_iff_add_smul`). Along a
+subspace $`L`, by polarization of the symmetric second derivative, $`f` is affine along $`L`, that
+is, $`f (x + v) = f x + f'(x) v` for every $`x` and every $`v \in L`, exactly when its second
+derivative vanishes on $`L \times L` everywhere
+({forward}`TauCeti.forall_fderiv_fderiv_apply_eq_zero_iff_add`).
 
-For `E = Q × Q'` and `L = {0} × Q'` this says that `f (q, p)` is affine in `p` for each fixed `q`;
-it is the analytic input to the classification of the observables of the vertical polarization
-of a cotangent space as the functions affine in the momenta.
+For $`E = Q \times Q'` and $`L = \{0\} \times Q'` this says that $`f(q, p)` is affine in $`p` for
+each fixed $`q`; it is the analytic input to the classification of the observables of the vertical
+polarization of a cotangent space as the functions affine in the momenta.
 
-Both statements are global and need `f` to be `C²`: the totalized second derivative of a
+Both statements are global and need $`f` to be $`C^2`: the totalized second derivative of a
 function whose derivative is nowhere differentiable vanishes identically.
 -/
 
@@ -36,9 +40,9 @@ namespace TauCeti
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F}
 
-/-- **A `C²` map is affine along a direction exactly when its second derivative vanishes on that
-direction.** For `f : E → F` of class `C²` and `v : E`, `f''(x) v v = 0` for every `x` if and only
-if `f (x + t • v) = f x + t • f'(x) v` for every `x` and every scalar `t`. -/
+/-- *A $`C^2` map is affine along a direction exactly when its second derivative vanishes on that
+direction.* For $`f : E \to F` of class $`C^2` and $`v : E`, $`f''(x) v v = 0` for every $`x` if and
+only if $`f (x + t \cdot v) = f x + t \cdot f'(x) v` for every $`x` and every scalar $`t`. -/
 theorem forall_fderiv_fderiv_apply_self_eq_zero_iff_add_smul (hf : ContDiff 𝕜 2 f) (v : E) :
     (∀ x, fderiv 𝕜 (fderiv 𝕜 f) x v v = 0) ↔
       ∀ x (t : 𝕜), f (x + t • v) = f x + t • fderiv 𝕜 f x v := by
@@ -60,9 +64,10 @@ theorem forall_fderiv_fderiv_apply_self_eq_zero_iff_add_smul (hf : ContDiff 𝕜
   · exact fun h x ↦ fderiv_fderiv_apply_self_eq_zero_of_eventually_eq_add_smul hf.contDiffAt
       (Filter.Eventually.of_forall (h x))
 
-/-- **A `C²` map is affine along a subspace exactly when its second derivative vanishes on that
-subspace.** For `f : E → F` of class `C²` and a subspace `L` of `E`, `f''(x) v w = 0` for every `x`
-and all `v, w ∈ L` if and only if `f (x + v) = f x + f'(x) v` for every `x` and every `v ∈ L`. -/
+/-- *A $`C^2` map is affine along a subspace exactly when its second derivative vanishes on that
+subspace.* For $`f : E \to F` of class $`C^2` and a subspace {lean}`L` of {lean}`E`,
+$`f''(x) v w = 0` for every $`x` and all $`v, w \in L` if and only if $`f (x + v) = f x + f'(x) v`
+for every $`x` and every $`v \in L`. -/
 theorem forall_fderiv_fderiv_apply_eq_zero_iff_add (hf : ContDiff 𝕜 2 f) (L : Submodule 𝕜 E) :
     (∀ x, ∀ v ∈ L, ∀ w ∈ L, fderiv 𝕜 (fderiv 𝕜 f) x v w = 0) ↔
       ∀ x, ∀ v ∈ L, f (x + v) = f x + fderiv 𝕜 f x v := by

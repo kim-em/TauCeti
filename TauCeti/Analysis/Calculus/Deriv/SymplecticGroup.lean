@@ -10,28 +10,32 @@ public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.LinearAlgebra.SymplecticGroup
 public import TauCeti.Analysis.Calculus.Deriv.Matrix
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiating paths of symplectic matrices
 
-Differentiating `gᵀ J g = J` along a differentiable path `g` of symplectic matrices gives the
-linearized symplectic condition `g'ᵀ J g + gᵀ J g' = 0`
-(`HasDerivAt.transpose_mul_J_mul_add_transpose_mul_J_mul_eq_zero`).
+Differentiating $`g^T J g = J` along a differentiable path $`g` of symplectic matrices gives the
+linearized symplectic condition $`g'^T J g + g^T J g' = 0`
+({forward}`HasDerivAt.transpose_mul_J_mul_add_transpose_mul_J_mul_eq_zero`).
 
-The Conley–Zehnder index of an asymptotic operator `-J ∂ₜ - S(t)` is that of the path solving
-`Ψ' = J S Ψ`. A change of frame by a path `g` of symplectic matrices transforms this equation: if
-`Ψ' = J S Ψ`, then `Ψ′ = g⁻¹ Ψ P` satisfies `Ψ′' = J S′ Ψ′` with `S′ = gᵀ S g + gᵀ J g'`, for
-every constant matrix `P` (`Matrix.hasDerivAt_inv_mul_mul_of_mem_symplecticGroup`).
+The Conley–Zehnder index of an asymptotic operator $`-J \partial_t - S(t)` is that of the path
+solving $`\Psi' = J S \Psi`. A change of frame by a path $`g` of symplectic matrices transforms this
+equation: if $`\Psi' = J S \Psi`, then $`\Psi' = g^{-1} \Psi P` satisfies $`\Psi'' = J S' \Psi'`
+with $`S' = g^T S g + g^T J g'`, for every constant matrix $`P`
+({forward}`Matrix.hasDerivAt_inv_mul_mul_of_mem_symplecticGroup`).
 
-The matrix `J` is Mathlib's `Matrix.J`, and the symplectic group is defined by `A J Aᵀ = J`.
-Matrices carry the operator norm.
+The matrix $`J` is Mathlib's {name}`Matrix.J`, and the symplectic group is defined by
+$`A J A^T = J`. Matrices carry the operator norm.
 
 ## Main results
 
-* `HasDerivAt.transpose_mul_J_mul_add_transpose_mul_J_mul_eq_zero`: a path of symplectic matrices
-  satisfies `g'ᵀ J g + gᵀ J g' = 0`.
-* `Matrix.hasDerivAt_inv_mul_mul_of_mem_symplecticGroup`: the frame change transforms `Ψ' = J S Ψ`
-  into `Ψ′' = J (gᵀ S g + gᵀ J g') Ψ′`.
+* {forward}`HasDerivAt.transpose_mul_J_mul_add_transpose_mul_J_mul_eq_zero`: a path of symplectic
+  matrices satisfies $`g'^T J g + g^T J g' = 0`.
+* {forward}`Matrix.hasDerivAt_inv_mul_mul_of_mem_symplecticGroup`: the frame change transforms
+  $`\Psi' = J S \Psi` into $`\Psi'' = J (g^T S g + g^T J g') \Psi'`.
 -/
 
 public section
@@ -41,8 +45,8 @@ open scoped Topology Matrix.Norms.Operator
 
 variable {𝕜 n : Type*} [NontriviallyNormedField 𝕜] [Fintype n] [DecidableEq n]
 
-/-- **The linearized symplectic condition.** The derivative `g'` of a path `g` of symplectic
-matrices satisfies `g'ᵀ J g + gᵀ J g' = 0`, the derivative of `gᵀ J g = J`. -/
+/-- *The linearized symplectic condition.* The derivative {lean}`g'` of a path {lean}`g` of
+symplectic matrices satisfies $`g'^T J g + g^T J g' = 0`, the derivative of $`g^T J g = J`. -/
 theorem HasDerivAt.transpose_mul_J_mul_add_transpose_mul_J_mul_eq_zero
     {g : 𝕜 → Matrix (n ⊕ n) (n ⊕ n) 𝕜} {g' : Matrix (n ⊕ n) (n ⊕ n) 𝕜} {t : 𝕜}
     (hg' : HasDerivAt g g' t) (hg : ∀ᶠ s in 𝓝 t, g s ∈ symplecticGroup n 𝕜) :
@@ -57,10 +61,11 @@ theorem HasDerivAt.transpose_mul_J_mul_add_transpose_mul_J_mul_eq_zero
 
 namespace Matrix
 
-/-- **Change of frame in the equation of a Hamiltonian path.** Let `g` be a path of symplectic
-matrices with derivative `g'` at `t`, and let `Ψ` satisfy `Ψ' = J S Ψ` at `t`. Then for every
-constant matrix `P` the path `g⁻¹ Ψ P` satisfies `(g⁻¹ Ψ P)' = J S′ (g⁻¹ Ψ P)` at `t`, with
-`S′ = gᵀ S g + gᵀ J g'`. For `P = g(0)` this is the frame-changed path. -/
+/-- *Change of frame in the equation of a Hamiltonian path.* Let {lean}`g` be a path of symplectic
+matrices with derivative {lean}`g'` at {lean}`t`, and let {lean}`Ψ` satisfy $`\Psi' = J S \Psi` at
+{lean}`t`. Then for every constant matrix {lean}`P` the path $`g^{-1} \Psi P` satisfies
+$`(g^{-1} \Psi P)' = J S' (g^{-1} \Psi P)` at {lean}`t`, with $`S' = g^T S g + g^T J g'`. For
+$`P = g(0)` this is the frame-changed path. -/
 theorem hasDerivAt_inv_mul_mul_of_mem_symplecticGroup {g Ψ : 𝕜 → Matrix (n ⊕ n) (n ⊕ n) 𝕜}
     {g' S : Matrix (n ⊕ n) (n ⊕ n) 𝕜} {t : 𝕜} (hg : ∀ᶠ s in 𝓝 t, g s ∈ symplecticGroup n 𝕜)
     (hg' : HasDerivAt g g' t) (hΨ : HasDerivAt Ψ (J n 𝕜 * S * Ψ t) t)

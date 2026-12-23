@@ -30,123 +30,138 @@ import TauCeti.Analysis.LocallyConvex.SeparatingDual
 import TauCeti.Analysis.Normed.Operator.Bordered
 import TauCeti.LinearAlgebra.Eigenspace.Involution
 import TauCeti.LinearAlgebra.LinearMap.Bordered
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pitchfork bifurcations of the zeros of an equivariant family of maps
 
-Let `f s : E → F` be a one-parameter family of maps between real Banach spaces, jointly `C³` near
-`(t, 0)`, with `f s 0 = 0` for every `s` near `t`, the *trivial zero*. Let `σ` and `τ` be
-continuous linear involutions of `E` and `F` with `f s (σ x) = τ (f s x)` near `(t, 0)`. Suppose
-that the trivial zero degenerates at `s = t` in the direction of the symmetry: the kernel of
-`D = D(f t)₀` is the line through a vector `v` with `σ v = -v`, and the range of `D` is the kernel
-of a nonzero functional `φ` with `φ ∘ τ = -φ`, so that `D` is Fredholm of index zero with kernel
-and cokernel of dimension one, on which the symmetries act by `-1`. (The theorem assumes `κ ≠ 0`
-below rather than `φ ≠ 0`; the former forces the latter.) Then `(t, 0)` is a *pitchfork
-point* when
+Let $`f s : E \to F` be a one-parameter family of maps between real Banach spaces, jointly $`C^3`
+near $`(t, 0)`, with $`f(s, 0) = 0` for every $`s` near $`t`, the _trivial zero_. Let $`\sigma` and
+$`\tau` be continuous linear involutions of $`E` and $`F` with $`f(s, \sigma(x)) = \tau(f(s, x))`
+near $`(t, 0)`. Suppose that the trivial zero degenerates at $`s = t` in the direction of the
+symmetry: the kernel of $`D = D(f t)_0` is the line through a vector $`v` with $`\sigma v = -v`, and
+the range of $`D` is the kernel of a nonzero functional $`\varphi` with
+$`\varphi \circ \tau = -\varphi`, so that $`D` is Fredholm of index zero with kernel and cokernel of
+dimension one, on which the symmetries act by $`-1`. (The theorem assumes $`\kappa \ne 0` below
+rather than $`\varphi \ne 0`; the former forces the latter.) Then $`(t, 0)` is a *pitchfork point*
+when
 
-`κ = (φ (D³(f t)₀ (v, v, v)) - 3 φ (D²(f t)₀ (w, v))) · φ (∂ₛ D(f s)₀ v) ≠ 0`,
+$`\kappa = (\varphi(D^3(f t)_0 (v, v, v)) - 3 \varphi(D^2(f t)_0 (w, v))) \cdot \varphi(\partial_s D(f s)_0 v) \ne 0`,
 
-where `w` is any vector with `D w = D²(f t)₀ (v, v)`. The second factor is the transversality of
-the family. The first is the third derivative at `0` of the Lyapunov–Schmidt reduction of `f t`:
-the correction `- 3 φ (D²(f t)₀ (w, v))` accounts for the curvature of the reduced curve. It does
-not depend on the choice of `w`, which is unique up to multiples of `v`, because
-`φ (D²(f t)₀ (v, v)) = φ (D w) = 0`. This file proves that near a pitchfork point a single orbit
-`{x₀, σ x₀}` of the symmetry is born or dies
-(`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork_of_equivariant`): there is a
-neighbourhood `U` of `0` such that for `s` near `t`
+where $`w` is any vector with $`D w = D^2(f t)_0 (v, v)`. The second factor is the transversality of
+the family. The first is the third derivative at $`0` of the Lyapunov–Schmidt reduction of $`f(t)`:
+the correction $`- 3 \varphi (D^2(f t)_0 (w, v))` accounts for the curvature of the reduced curve.
+It does not depend on the choice of $`w`, which is unique up to multiples of $`v`, because
+$`\varphi (D^2(f t)_0 (v, v)) = \varphi (D w) = 0`. This file proves that near a pitchfork point a
+single orbit $`\{x_0, \sigma x_0\}` of the symmetry is born or dies
+({forward}`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork_of_equivariant`): there is a
+neighbourhood $`U` of $`0` such that for $`s` near $`t`
 
-* if `κ (s - t) ≥ 0`, then `0` is the only zero of `f s` in `U`;
-* if `κ (s - t) < 0`, then the zeros of `f s` in `U` are exactly `0`, `x₀` and `σ x₀` for some
-  `x₀` with `σ x₀ ≠ x₀`.
+* if $`\kappa (s - t) \ge 0`, then $`0` is the only zero of $`f(s)` in $`U`;
+* if $`\kappa (s - t) < 0`, then the zeros of $`f(s)` in $`U` are exactly $`0`, $`x_0` and
+  $`\sigma x_0` for some $`x_0` with $`\sigma x_0 \ne x_0`.
 
-The zeros of `f s` in `U` converge to `0` as `s` tends to `t`, so the born orbit `{x₀, σ x₀}` lies
-in any prescribed neighbourhood of `0` for `s` near `t`. This is what lets the theorem be read in
-other coordinates, as for the period doubling of fixed points in
-`TauCeti.Dynamics.PeriodicPts.PeriodDoubling.Bifurcation`.
+The zeros of $`f(s)` in $`U` converge to $`0` as $`s` tends to $`t`, so the born orbit
+$`\{x_0, \sigma x_0\}` lies in any prescribed neighbourhood of $`0` for $`s` near $`t`. This is what
+lets the theorem be read in other coordinates, as for the period doubling of fixed points in
+{module -checked}`TauCeti.Dynamics.PeriodicPts.PeriodDoubling.Bifurcation`.
 
-**Orientations in Banach spaces.** In infinite dimensions the sign of a nondegenerate zero `x`
-of `f s` is read off an orientation of the Fredholm determinant line of `D(f s)_x`. Let `o` be a
-continuous orientation (`TauCeti.IsDetLineCoherentOn`) of the determinant lines of the
-derivatives `D(f s)_x` over a neighbourhood of `(t, 0)`, and say that a zero `x` with `D(f s)_x`
-bijective has the sign with which `o (s, x)` reads in the trivialization given by bijectivity
-(`LinearMap.detLineEquivOfBijective`). Then there is a sign `ε ≠ 0` such that for `s` near `t`
-(`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork_of_isDetLineCoherentOn`)
+*Orientations in Banach spaces.* In infinite dimensions the sign of a nondegenerate zero $`x` of
+$`f(s)` is read off an orientation of the Fredholm determinant line of $`D(f s)_x`. Let $`o` be a
+continuous orientation ({name}`TauCeti.IsDetLineCoherentOn`) of the determinant lines of the
+derivatives $`D(f s)_x` over a neighbourhood of $`(t, 0)`, and say that a zero $`x` with $`D(f s)_x`
+bijective has the sign with which $`o(s, x)` reads in the trivialization given by bijectivity
+({name}`LinearMap.detLineEquivOfBijective`). Then there is a sign $`\varepsilon \ne 0` such that for
+$`s` near $`t`
+({forward}`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork_of_isDetLineCoherentOn`)
 
-* for `s ≠ t` the trivial zero is nondegenerate, of sign `ε · sign (κ (s - t))`;
-* when `κ (s - t) < 0`, the two nontrivial zeros `x₀` and `σ x₀` are nondegenerate, of sign `ε`.
+* for $`s \ne t` the trivial zero is nondegenerate, of sign
+  $`\varepsilon \cdot \operatorname{sign}(\kappa(s - t))`;
+* when $`\kappa (s - t) < 0`, the two nontrivial zeros $`x_0` and $`\sigma x_0` are nondegenerate,
+  of sign $`\varepsilon`.
 
-**Odd families of a finite-dimensional space.** When `F = E` is finite-dimensional and
-`σ = τ = -1`, so that `f s` is odd, the hypotheses on `σ`, `τ`, `v` and `φ` hold automatically,
-`D²(f t)₀ = 0` allows `w = 0`, and Jacobian signs are defined. Then there is moreover a sign
-`ε ≠ 0` (`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork`) such that
+*Odd families of a finite-dimensional space.* When $`F = E` is finite-dimensional and
+$`\sigma = \tau = -1`, so that $`f(s)` is odd, the hypotheses on $`\sigma`, $`\tau`, $`v` and
+$`\varphi` hold automatically, $`D^2(f t)_0 = 0` allows $`w = 0`, and Jacobian signs are defined.
+Then there is moreover a sign $`\varepsilon \ne 0`
+({forward}`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork`) such that
 
-* the trivial zero has Jacobian sign `sign det D(f s)₀ = ε · sign (κ (s - t))`, so it is
-  nondegenerate for `s ≠ t` and changes sign at `s = t`;
-* the two nontrivial zeros `x₀` and `-x₀` both have Jacobian sign `ε`.
+* the trivial zero has Jacobian sign
+  $`\operatorname{sign} \det D(f s)_0 = \varepsilon \cdot \operatorname{sign}(\kappa (s - t))`, so
+  it is nondegenerate for $`s \ne t` and changes sign at $`s = t`;
+* the two nontrivial zeros $`x_0` and $`-x_0` both have Jacobian sign $`\varepsilon`.
 
-So the signed count of all zeros in `U` is `ε` on both sides of `t`, while the signed count of
-the orbits, in which `{x₀, -x₀}` counts once, changes by `ε`
-(`TauCeti.exists_mem_nhds_finsum_sign_det_fderiv_eq_pitchfork`).
+So the signed count of all zeros in $`U` is $`\varepsilon` on both sides of $`t`, while the signed
+count of the orbits, in which $`\{x_0, -x_0\}` counts once, changes by $`\varepsilon`
+({forward}`TauCeti.exists_mem_nhds_finsum_sign_det_fderiv_eq_pitchfork`).
 
-This is meant as the model of the period doubling of a torus in Taubes's count of
-pseudoholomorphic curves. There the deformation problem of a doubly covered torus is expected to
-be such a family of Fredholm maps between Banach spaces of sections, equivariant under the deck
-transformation of the double cover, with the trivial zero the doubly covered torus and the orbit
-`{x₀, σ x₀}` a single embedded torus in twice its class; the change of the orbit count would then
-be what Taubes's four-twist weights of the tori account for. This file does not set up that
-deformation problem. The
-one-dimensional case is `TauCeti.eventually_pitchfork`; the fold point, where a pair of zeros of
-opposite signs is born, is `TauCeti.exists_mem_nhds_setOf_apply_eq_zero_eq_pair`.
+This is meant as the model of the period doubling of a torus in Taubes's count of pseudoholomorphic
+curves. There the deformation problem of a doubly covered torus is expected to be such a family of
+Fredholm maps between Banach spaces of sections, equivariant under the deck transformation of the
+double cover, with the trivial zero the doubly covered torus and the orbit $`\{x_0, \sigma x_0\}` a
+single embedded torus in twice its class; the change of the orbit count would then be what Taubes's
+four-twist weights of the tori account for. This file does not set up that deformation problem. The
+one-dimensional case is {name}`TauCeti.eventually_pitchfork`; the fold point, where a pair of zeros
+of opposite signs is born, is
+{name (scope := "TauCeti.Analysis.Calculus.Bifurcation.Fold")}`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_eq_pair`.
 
-The proof is a Lyapunov–Schmidt reduction to `TauCeti.eventually_pitchfork`. Choose `ℓ` with
-`ℓ v = 1` and `ℓ ∘ σ = -ℓ`, and `c` with `φ c = 1` and `τ c = -c`. The map
-`Φ (s, x) = (s, f s x - φ (f s x) • c + ℓ x • c)` has an invertible derivative at `(t, 0)`: it is
-injective because `ker D` is the line through `v`, and onto because `range D = ker φ`; by the
-open mapping theorem its inverse is continuous. The local inverse of `Φ` gives a `C³` map `X` with
-`ℓ (X s a) = a` and `f s (X s a) = h s a • c`, where `h s a = φ (f s (X s a))`, and every zero
-`x` of `f s` near `0` is `X s (ℓ x)`. By uniqueness `X s (-a) = σ (X s a)`, so `h s` is odd and
-its zeros are those of a one-dimensional odd family. Differentiating the identities defining `X`
-gives `∂ₐ X(t, 0) = v`, `∂ₐ h (t, 0) = 0`, `∂ₛ ∂ₐ h (t, 0) = φ (∂ₛ D(f s)₀ v)`, and, since the
-acceleration `∂ₐ² X (t, 0)` is `-w` up to a multiple of `v`,
-`∂ₐ³ h (t, 0) = φ (D³(f t)₀ (v, v, v)) - 3 φ (D²(f t)₀ (w, v))`. For the Jacobian signs in finite
-dimensions, with `M = D(f s) - (φ ∘ D(f s)) ⊗ c + ℓ ⊗ c` the derivative of the chart at
-`X s a`, `D(f s) = M ∘ (1 + μ ⊗ ∂ₐ X)` with `μ = φ ∘ D(f s) - ℓ`, so the matrix determinant lemma
-(`LinearMap.transvection.det`) gives
+The proof is a Lyapunov–Schmidt reduction to {name}`TauCeti.eventually_pitchfork`. Choose
+$`\mathcal{l}` with $`\mathcal{l} v = 1` and $`\mathcal{l} \circ \sigma = -\mathcal{l}`, and $`c`
+with $`\varphi c = 1` and $`\tau c = -c`. The map
+$`\Phi(s, x) = (s, f(s, x) - \varphi(f(s, x)) \cdot c + \mathcal{l}(x) \cdot c)` has an invertible
+derivative at $`(t, 0)`: it is injective because $`\ker D` is the line through $`v`, and onto
+because $`\operatorname{range} D = \ker \varphi`; by the open mapping theorem its inverse is
+continuous. The local inverse of $`\Phi` gives a $`C^3` map $`X` with $`\mathcal{l}(X(s, a)) = a`
+and $`f(s, X(s, a)) = h(s, a) \cdot c`, where $`h(s, a) = \varphi(f(s, X(s, a)))`, and every zero
+$`x` of $`f(s)` near $`0` is $`X(s, \mathcal{l}(x))`. By uniqueness $`X(s, -a) = \sigma(X(s, a))`,
+so $`h(s)` is odd and its zeros are those of a one-dimensional odd family. Differentiating the
+identities defining $`X` gives $`\partial_a X(t, 0) = v`, $`\partial_a h(t, 0) = 0`,
+$`\partial_s \partial_a h(t, 0) = \varphi(\partial_s D(f s)_0 v)`, and, since the acceleration
+$`\partial_a^2 X(t, 0)` is $`-w` up to a multiple of $`v`,
+$`\partial_a^3 h(t, 0) = \varphi(D^3(f t)_0 (v, v, v)) - 3 \varphi(D^2(f t)_0 (w, v))`. For the
+Jacobian signs in finite dimensions, with
+$`M = D(f s) - (\varphi \circ D(f s)) \otimes c + \mathcal{l} \otimes c` the derivative of the chart
+at $`X(s, a)`, $`D(f s) = M \circ (1 + \mu \otimes \partial_a X)` with
+$`\mu = \varphi \circ D(f s) - \mathcal{l}`, so the matrix determinant lemma
+({name}`LinearMap.transvection.det`) gives
 
-`det D(f s)_{X s a} = det M · ∂ₐ h (s, a)`,
+$`\det D(f s)_{X(s, a)} = \det M \cdot \partial_a h(s, a)`,
 
-and `det M` has a constant sign near `(t, 0)`. So the Jacobian signs of the zeros of `f s` are
-`ε` times the signs of `∂ₐ h` at the corresponding zeros of `h s`.
+and $`\det M` has a constant sign near $`(t, 0)`. So the Jacobian signs of the zeros of $`f(s)` are
+$`\varepsilon` times the signs of $`\partial_a h` at the corresponding zeros of $`h(s)`.
 
-In Banach spaces the orientation `o` is read in the kernel chart of `D(f t)₀` with stabilizer the
-line through `c` and kernel coordinate `ℓ`. At `X s a`, the equation `D(f s) e + w • c = 0` forces
-`∂ₐ h (s, a) · ℓ e + w = 0`, since `D(f s) (∂ₐ X) = ∂ₐ h • c` and `ℓ (∂ₐ X) = 1`. So
-multiplication by `∂ₐ h (s, a)` is a reduction of `D(f s)` at `X s a`, and the orientation sign
-there is a fixed sign times the sign of `∂ₐ h`
-(`TauCeti.IsDetLineCoherentOn.exists_eventually_sign_detLineEquivOfBijective_eq`).
+In Banach spaces the orientation $`o` is read in the kernel chart of $`D(f t)_0` with stabilizer the
+line through $`c` and kernel coordinate $`\mathcal{l}`. At $`X(s, a)`, the equation
+$`D(f s) e + w \cdot c = 0` forces $`\partial_a h(s, a) \cdot \mathcal{l} e + w = 0`, since
+$`D(f s)(\partial_a X) = \partial_a h \cdot c` and $`\mathcal{l}(\partial_a X) = 1`. So
+multiplication by $`\partial_a h(s, a)` is a reduction of $`D(f s)` at $`X(s, a)`, and the
+orientation sign there is a fixed sign times the sign of $`\partial_a h`
+({name}`TauCeti.IsDetLineCoherentOn.exists_eventually_sign_detLineEquivOfBijective_eq`).
 
 ## Main results
 
-* `TauCeti.exists_contDiffAt_apply_eq_smul_of_equivariant`: the Lyapunov–Schmidt reduction of an
-  equivariant family of maps between Banach spaces, with the parameter of the family included.
-* `TauCeti.pitchfork_coefficients_of_reduction`: the derivatives of the reduced curve and of the
-  reduced function at `(t, 0)`, which identify the pitchfork coefficients.
-* `TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork_of_equivariant`: the zeros of an
+* {forward}`TauCeti.exists_contDiffAt_apply_eq_smul_of_equivariant`: the Lyapunov–Schmidt reduction
+  of an equivariant family of maps between Banach spaces, with the parameter of the family included.
+* {forward}`TauCeti.pitchfork_coefficients_of_reduction`: the derivatives of the reduced curve and
+  of the reduced function at $`(t, 0)`, which identify the pitchfork coefficients.
+* {forward}`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork_of_equivariant`: the zeros of an
   equivariant family of maps between Banach spaces near a pitchfork point, and their convergence
   to the trivial zero.
-* `TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork_of_isDetLineCoherentOn`: their
+* {forward}`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork_of_isDetLineCoherentOn`: their
   orientations, for a continuous orientation of the determinant lines of the derivatives.
-* `TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork`: the zeros of an odd family of maps of
-  a finite-dimensional space near a pitchfork point, and their Jacobian signs.
-* `TauCeti.exists_mem_nhds_finsum_sign_det_fderiv_eq_pitchfork`: the signed counts of all zeros
-  and of the nontrivial zeros near a pitchfork point.
+* {forward}`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork`: the zeros of an odd family of
+  maps of a finite-dimensional space near a pitchfork point, and their Jacobian signs.
+* {forward}`TauCeti.exists_mem_nhds_finsum_sign_det_fderiv_eq_pitchfork`: the signed counts of all
+  zeros and of the nontrivial zeros near a pitchfork point.
 
 ## References
 
-* M. Golubitsky and D. G. Schaeffer, *Singularities and Groups in Bifurcation Theory, Vol. I*,
-  Applied Mathematical Sciences 51, Springer, 1985, Chapter VI (bifurcation with `ℤ/2`
+* M. Golubitsky and D. G. Schaeffer, _Singularities and Groups in Bifurcation Theory, Vol. I_,
+  Applied Mathematical Sciences 51, Springer, 1985, Chapter VI (bifurcation with $`\mathbb{Z}/2`
   symmetry) and Chapter VII (the Liapunov–Schmidt reduction).
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893.
 -/
 
@@ -164,12 +179,14 @@ section Reduction
 
 variable {f : ℝ → E → F}
 
-/-- **The derivative of the Lyapunov–Schmidt chart.** Let `Df : ℝ × E →L[ℝ] F` restrict to `D` on
-`0 × E`, let the kernel of `D` be the line through `v` and its range the kernel of `φ`, and let
-`ℓ v = 1` and `φ c = 1`. Then `(a, h) ↦ (a, Df (a, h) - φ (Df (a, h)) • c + ℓ h • c)` is
-bijective: writing `Df (a, h) = Df (a, 0) + D h`, its second component is
-`Df (a, 0) - φ (Df (a, 0)) • c + (D h + ℓ h • c)`, and `h ↦ D h + ℓ h • c` is bijective
-(`LinearMap.bijective_add_smulRight`). -/
+/-- *The derivative of the Lyapunov–Schmidt chart.* Let {lean}`Df : ℝ × E →L[ℝ] F` restrict to
+{lean}`D` on $`0 \times E`, let the kernel of {lean}`D` be the line through {lean}`v` and its range
+the kernel of {lean}`φ`, and let {lean}`ℓ v = 1` and {lean}`φ c = 1`. Then
+{lean}`fun ((a, h) : ℝ × E) ↦ (a, Df (a, h) - φ (Df (a, h)) • c + ℓ h • c)` is bijective: writing
+$`Df(a, h) = Df(a, 0) + D h`, its second component is
+$`Df(a, 0) - \varphi(Df(a, 0)) \cdot c + (D h + \mathcal{l}(h) \cdot c)`, and
+$`h \mapsto D h + \mathcal{l} h \cdot c` is bijective ({name}`LinearMap.bijective_add_smulRight`).
+-/
 private theorem bijective_prod_sub_add {Df : ℝ × E →L[ℝ] F} {D : E →L[ℝ] F}
     (hDf : ∀ h, Df (0, h) = D h) {v : E} (hker : LinearMap.ker (D : E →ₗ[ℝ] F) = ℝ ∙ v)
     {φ : StrongDual ℝ F}
@@ -209,8 +226,8 @@ private theorem bijective_prod_sub_add {Df : ℝ × E →L[ℝ] F} {D : E →L[�
     abel
 
 omit [NormedSpace ℝ E] in
-/-- If `uncurry X` is continuous at `(t, 0)` and `X t 0 = 0`, then `(s, a) ↦ (s, X s a)` tends to
-`(t, 0)` at `(t, 0)`. -/
+/-- If {lean}`uncurry X` is continuous at $`(t, 0)` and {lean}`X t 0 = 0`, then
+$`(s, a) \mapsto (s, X s a)` tends to $`(t, 0)` at $`(t, 0)`. -/
 private theorem tendsto_prodMk_reduction {X : ℝ → ℝ → E} (hX : ContinuousAt (uncurry X) (t, 0))
     (hX0 : X t 0 = 0) :
     Tendsto (fun p : ℝ × ℝ ↦ (p.1, X p.1 p.2)) (𝓝 (t, 0)) (𝓝 (t, 0)) := by
@@ -218,10 +235,11 @@ private theorem tendsto_prodMk_reduction {X : ℝ → ℝ → E} (hX : Continuou
     (continuousAt_fst.prodMk hX).tendsto
   rwa [hX0] at h
 
-/-- **The derivative of the reduction.** In the setting of
-`TauCeti.exists_contDiffAt_apply_eq_smul_of_equivariant`, near `(t, 0)` the function
-`a ↦ φ (f s (X s a))` has derivative `φ (D(f s) u)` at `a`, where `u` is the derivative of `X s`
-at `a`; moreover `D(f s) u = φ (D(f s) u) • c` and `ℓ u = 1`. -/
+/-- *The derivative of the reduction.* In the setting of
+{forward}`TauCeti.exists_contDiffAt_apply_eq_smul_of_equivariant`, near $`(t, 0)` the function
+$`a \mapsto \varphi(f(s, X(s, a)))` has derivative $`\varphi (D(f s) u)` at $`a`, where $`u` is the
+derivative of $`X(s)` at $`a`; moreover $`D(f s) u = \varphi (D(f s) u) \cdot c` and
+$`\mathcal{l} u = 1`. -/
 private theorem eventually_hasDerivAt_reduction (hf : ContDiffAt ℝ 3 (uncurry f) (t, 0))
     {X : ℝ → ℝ → E} (hX : ContDiffAt ℝ 3 (uncurry X) (t, 0)) (hX0 : X t 0 = 0)
     {φ : StrongDual ℝ F} {ℓ : StrongDual ℝ E} {c : F}
@@ -253,8 +271,8 @@ private theorem eventually_hasDerivAt_reduction (hf : ContDiffAt ℝ 3 (uncurry 
   exact (ℓ.hasFDerivAt.comp_hasDerivAt p.2 hXd).unique
     ((hasDerivAt_id p.2).congr_of_eventuallyEq (hsl.mono fun a ha ↦ ha.2))
 
-/-- At `(t, 0)` the reduction has velocity `v` in `a`, and `a ↦ φ (f t (X t a))` has derivative
-`0` at `0`. -/
+/-- At $`(t, 0)` the reduction has velocity {lean}`v` in $`a`, and {lean}`fun a ↦ φ (f t (X t a))`
+has derivative $`0` at $`0`. -/
 private theorem deriv_reduction (hf : ContDiffAt ℝ 3 (uncurry f) (t, 0)) {X : ℝ → ℝ → E}
     (hX : ContDiffAt ℝ 3 (uncurry X) (t, 0)) (hX0 : X t 0 = 0) {v : E}
     (hker : LinearMap.ker (fderiv ℝ (f t) 0 : E →ₗ[ℝ] F) = ℝ ∙ v) {φ : StrongDual ℝ F}
@@ -271,8 +289,8 @@ private theorem deriv_reduction (hf : ContDiffAt ℝ 3 (uncurry f) (t, 0)) {X : 
   rw [← hr, map_smul, hℓ, smul_eq_mul, mul_one] at hℓu
   rw [← hr, hℓu, one_smul]
 
-/-- **The transversality coefficient of the reduction.** The derivative in `s` at `t` of the
-`a`-derivative at `0` of `φ (f s (X s a))` is `φ (∂ₛ D(f s)₀ v)`. -/
+/-- *The transversality coefficient of the reduction.* The derivative in $`s` at {lean}`t` of the
+$`a`-derivative at $`0` of $`\varphi(f(s, X(s, a)))` is $`\varphi(\partial_s D(f s)_0 v)`. -/
 private theorem deriv_deriv_reduction (hf : ContDiffAt ℝ 3 (uncurry f) (t, 0)) {X : ℝ → ℝ → E}
     (hX : ContDiffAt ℝ 3 (uncurry X) (t, 0)) (hX0 : ∀ᶠ s in 𝓝 t, X s 0 = 0) {v : E}
     (hv : deriv (X t) 0 = v) {φ : StrongDual ℝ F} (hφ : ∀ y, φ (fderiv ℝ (f t) 0 y) = 0) :
@@ -309,12 +327,13 @@ private theorem deriv_deriv_reduction (hf : ContDiffAt ℝ 3 (uncurry f) (t, 0))
   rw [heq.deriv_eq, hR]
   exact (φ.hasFDerivAt.comp_hasDerivAt t (hA'.clm_apply hu')).deriv.trans (by simp [A, hv, hφ])
 
-/-- **The cubic coefficient of the reduction.** Let `X` be a `C³` curve through `0` with velocity
-`v`, where `v` spans the kernel of `Dg(0)`, and suppose `g ∘ X` takes values on the line through
-`c`, with `φ c = 1` and `φ ∘ Dg(0) = 0`. If `Dg(0) w = D²g(0) (v, v)`, then the third derivative
-of `φ ∘ g ∘ X` at `0` is `φ (D³g(0) (v, v, v)) - 3 φ (D²g(0) (w, v))`. This evaluates the general
-formula `TauCeti.iteratedDeriv_three_comp_of_apply_fderiv_eq_zero` at the acceleration of the
-reduced curve. -/
+/-- *The cubic coefficient of the reduction.* Let {lean}`X` be a $`C^3` curve through $`0` with
+velocity {lean}`v`, where {lean}`v` spans the kernel of $`Dg(0)`, and suppose $`g \circ X` takes
+values on the line through {lean}`c`, with {lean}`φ c = 1` and $`\varphi \circ Dg(0) = 0`. If
+$`Dg(0) w = D^2g(0) (v, v)`, then the third derivative of $`\varphi \circ g \circ X` at $`0` is
+$`\varphi (D^3g(0) (v, v, v)) - 3 \varphi (D^2g(0) (w, v))`. This evaluates the general formula
+{name}`TauCeti.iteratedDeriv_three_comp_of_apply_fderiv_eq_zero` at the acceleration of the reduced
+curve. -/
 private theorem iteratedDeriv_three_reduction {g : E → F} {X : ℝ → E} (hg : ContDiffAt ℝ 3 g 0)
     (hX : ContDiffAt ℝ 3 X 0) (hX0 : X 0 = 0) {v : E} (hv : deriv X 0 = v)
     (hker : LinearMap.ker (fderiv ℝ g 0 : E →ₗ[ℝ] F) = ℝ ∙ v) {φ : StrongDual ℝ F}
@@ -347,14 +366,15 @@ private theorem iteratedDeriv_three_reduction {g : E → F} {X : ℝ → E} (hg 
   simp only [map_sub, map_smul, sub_apply, smul_apply, ← hw, hφ, nsmul_eq_mul, smul_eq_mul]
   ring
 
-/-- **The pitchfork coefficients of the reduction.** Let `X` be a jointly `C³` map with `X s 0 = 0`
-for `s` near `t` such that, near `(t, 0)`, `f s (X s a)` lies on the line through `c` and
-`ℓ (X s a) = a`, as provided by `TauCeti.exists_contDiffAt_apply_eq_smul_of_equivariant`. Let the
-kernel of `D = D(f t)₀` be the line through `v`, let `φ` vanish on the range of `D`, and let
-`ℓ v = 1`, `φ c = 1` and `D w = D²(f t)₀ (v, v)`. Then the reduced function
-`h s a = φ (f s (X s a))` and the reduced curve satisfy `∂ₐ X (t, 0) = v`, `∂ₐ h (t, 0) = 0`,
-`∂ₛ ∂ₐ h (t, 0) = φ (∂ₛ D(f s)₀ v)` and
-`∂ₐ³ h (t, 0) = φ (D³(f t)₀ (v, v, v)) - 3 φ (D²(f t)₀ (w, v))`. -/
+/-- *The pitchfork coefficients of the reduction.* Let {lean}`X` be a jointly $`C^3` map with
+$`X(s, 0) = 0` for $`s` near {lean}`t` such that, near $`(t, 0)`, $`f(s, X(s, a))` lies on the line
+through {lean}`c` and $`\mathcal{l}(X(s, a)) = a`, as provided by
+{forward}`TauCeti.exists_contDiffAt_apply_eq_smul_of_equivariant`. Let the kernel of $`D = D(f t)_0`
+be the line through {lean}`v`, let {lean}`φ` vanish on the range of $`D`, and let {lean}`ℓ v = 1`,
+{lean}`φ c = 1` and $`D w = D^2(f t)_0 (v, v)`. Then the reduced function
+$`h(s, a) = \varphi(f(s, X(s, a)))` and the reduced curve satisfy $`\partial_a X(t, 0) = v`,
+$`\partial_a h(t, 0) = 0`, $`\partial_s \partial_a h(t, 0) = \varphi(\partial_s D(f s)_0 v)` and
+$`\partial_a^3 h(t, 0) = \varphi(D^3(f t)_0 (v, v, v)) - 3 \varphi(D^2(f t)_0 (w, v))`. -/
 theorem pitchfork_coefficients_of_reduction (hf : ContDiffAt ℝ 3 (uncurry f) (t, 0))
     {X : ℝ → ℝ → E} (hX : ContDiffAt ℝ 3 (uncurry X) (t, 0)) (hXs0 : ∀ᶠ s in 𝓝 t, X s 0 = 0)
     {v : E} (hker : LinearMap.ker (fderiv ℝ (f t) 0 : E →ₗ[ℝ] F) = ℝ ∙ v) {φ : StrongDual ℝ F}
@@ -376,7 +396,7 @@ theorem pitchfork_coefficients_of_reduction (hf : ContDiffAt ℝ 3 (uncurry f) (
     ((continuous_const.prodMk continuous_id).tendsto 0).eventually (hev.mono fun q hq ↦ hq.1)
   exact iteratedDeriv_three_reduction hf.uncurry_left hX.uncurry_left hX0 hv hker hφ hc hevt hw
 
-/-- The function `(s, a) ↦ φ (f s (X s a))` is `C³` at `(t, 0)`. -/
+/-- The function {lean}`fun ((s, a) : ℝ × ℝ) ↦ φ (f s (X s a))` is $`C^3` at $`(t, 0)`. -/
 private theorem contDiffAt_apply_reduction (hf : ContDiffAt ℝ 3 (uncurry f) (t, 0))
     {X : ℝ → ℝ → E} (hX : ContDiffAt ℝ 3 (uncurry X) (t, 0)) (hX0 : X t 0 = 0)
     (φ : StrongDual ℝ F) :
@@ -386,11 +406,12 @@ private theorem contDiffAt_apply_reduction (hf : ContDiffAt ℝ 3 (uncurry f) (t
     (ContDiffAt.comp (g := uncurry f) (f := fun q : ℝ × ℝ ↦ (q.1, uncurry X q))
       (t, (0 : ℝ)) h₁ (contDiffAt_fst.prodMk hX))
 
-/-- **The one-dimensional pitchfork of the reduction.** In the setting of
-`TauCeti.exists_contDiffAt_apply_eq_smul_of_equivariant`, with cubic coefficient
-`0 < φ (D³(f t)₀ (v, v, v)) - 3 φ (D²(f t)₀ (w, v))` and transversality coefficient
-`β = φ (∂ₛ D(f s)₀ v) ≠ 0`, the scalar family `a ↦ φ (f s (X s a))` has the zeros and derivative
-signs of `TauCeti.eventually_pitchfork` near `a = 0`, for `s` near `t`. -/
+/-- *The one-dimensional pitchfork of the reduction.* In the setting of
+{forward}`TauCeti.exists_contDiffAt_apply_eq_smul_of_equivariant`, with cubic coefficient
+$`0 < \varphi (D^3(f t)_0 (v, v, v)) - 3 \varphi (D^2(f t)_0 (w, v))` and transversality coefficient
+$`\beta = \varphi(\partial_s D(f s)_0 v) \ne 0`, the scalar family
+$`a \mapsto \varphi(f(s, X(s, a)))` has the zeros and derivative signs of
+{name}`TauCeti.eventually_pitchfork` near $`a = 0`, for $`s` near {lean}`t`. -/
 private theorem eventually_pitchfork_reduction (hf : ContDiffAt ℝ 3 (uncurry f) (t, 0))
     {σ : E →L[ℝ] E} {τ : F →L[ℝ] F}
     (hfσ : ∀ᶠ p in 𝓝 (t, (0 : E)), f p.1 (σ p.2) = τ (f p.1 p.2)) {v : E}
@@ -451,10 +472,11 @@ private theorem eventually_pitchfork_reduction (hf : ContDiffAt ℝ 3 (uncurry f
   filter_upwards [(tendsto_sub_nhds_zero_iff.2 tendsto_id).eventually hδ] with s hs
   simpa only [F, id, add_sub_cancel] using hs
 
-/-- **The zeros near `0` are the points of the reduction.** In the setting of
-`TauCeti.exists_contDiffAt_apply_eq_smul_of_equivariant`, there is `η > 0` such that for every
-`0 < δ < η` some neighbourhood `U` of `0` meets the zeros of `f s`, for `|s - t| < η`, exactly in
-the points `X s a` with `|a| < δ` and `φ (f s (X s a)) = 0`. -/
+/-- *The zeros near $`0` are the points of the reduction.* In the setting of
+{forward}`TauCeti.exists_contDiffAt_apply_eq_smul_of_equivariant`, there is $`\eta > 0` such that
+for every $`0 < \delta < \eta` some neighbourhood $`U` of $`0` meets the zeros of $`f(s)`, for
+$`|s - t| < \eta`, exactly in the points $`X(s, a)` with $`|a| < \delta` and
+$`\varphi(f(s, X(s, a))) = 0`. -/
 private theorem exists_pos_forall_setOf_apply_eq_zero_eq_image {X : ℝ → ℝ → E}
     (hX : ContinuousAt (uncurry X) (t, 0)) (hX0 : X t 0 = 0) {φ : StrongDual ℝ F}
     {ℓ : StrongDual ℝ E} {c : F}
@@ -492,12 +514,13 @@ private theorem exists_pos_forall_setOf_apply_eq_zero_eq_image {X : ℝ → ℝ 
     exact ⟨⟨hXb', by simpa [hℓX] using abs_lt.2 ha⟩, by rw [hfX, ha0, zero_smul]⟩
 
 omit [NormedSpace ℝ E] in
-/-- **The zeros of the reduction shrink.** If the zeros in `(-δ, δ)` of the scalar family
-`a ↦ φ (f s (X s a))` are those of the one-dimensional pitchfork, `{0}` or `{-a₀, 0, a₀}` with
-`a₀ ∈ (0, δ)`, for all small radii `δ`, then for a radius `δ` at which they are, its zeros `a` in
-`(-δ, δ)` have `X s a` in any given neighbourhood `V` of `0` for `s` near `t`, when `X` is
-continuous at `(t, 0)` with `X t 0 = 0`: the nontrivial zero in `(-δ, δ)` is also the nontrivial
-zero in every smaller interval. -/
+/-- *The zeros of the reduction shrink.* If the zeros in $`(-\delta, \delta)` of the scalar family
+$`a \mapsto \varphi(f(s, X(s, a)))` are those of the one-dimensional pitchfork, $`\{0\}` or
+$`\{-a_0, 0, a_0\}` with $`a_0 \in (0, \delta)`, for all small radii {lean}`δ`, then for a radius
+{lean}`δ` at which they are, its zeros $`a` in $`(-\delta, \delta)` have $`X(s, a)` in any given
+neighbourhood {lean}`V` of $`0` for $`s` near {lean}`t`, when {lean}`X` is continuous at $`(t, 0)`
+with {lean}`X t 0 = 0`: the nontrivial zero in $`(-\delta, \delta)` is also the nontrivial zero in
+every smaller interval. -/
 private theorem eventually_forall_apply_mem_of_pitchfork {X : ℝ → ℝ → E} {φ : StrongDual ℝ F}
     {β δ : ℝ} (hXc : ContinuousAt (uncurry X) (t, 0)) (hX0 : X t 0 = 0) (hδ : 0 < δ)
     (hP : ∀ᶠ δ in 𝓝[>] 0, ∀ᶠ s in 𝓝 t,
@@ -557,9 +580,10 @@ private theorem eventually_forall_apply_mem_of_pitchfork {X : ℝ → ℝ → E}
     ((Real.dist_0_eq_abs a).trans_lt (haδ'.trans (lt_of_lt_of_le hδ'.2 (min_le_right _ _)))))))
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-/-- **The zeros of `f s` shrink.** If the zeros of `f s` in `U` are the points `X s a` with
-`a ∈ (-δ, δ)` and `φ (f s (X s a)) = 0` for `s` near `t`, and these points eventually lie in `V`
-(`eventually_forall_apply_mem_of_pitchfork`), then so do the zeros of `f s` in `U`. -/
+/-- *The zeros of $`f(s)` shrink.* If the zeros of $`f(s)` in {lean}`U` are the points $`X(s, a)`
+with $`a \in (-\delta, \delta)` and $`\varphi(f(s, X(s, a))) = 0` for $`s` near {lean}`t`, and these
+points eventually lie in {lean}`V` ({name}`eventually_forall_apply_mem_of_pitchfork`), then so do
+the zeros of $`f(s)` in {lean}`U`. -/
 private theorem eventually_setOf_subset_of_forall_apply_mem {X : ℝ → ℝ → E}
     {φ : StrongDual ℝ F} {δ η : ℝ} (hη : 0 < η) {U V : Set E}
     (hUZ : ∀ s, dist s t < η →
@@ -571,14 +595,16 @@ private theorem eventually_setOf_subset_of_forall_apply_mem {X : ℝ → ℝ →
   rintro _ ⟨a, ⟨ha, ha0⟩, rfl⟩
   exact hsV a ha ha0
 
-/-- **Assembling the pitchfork.** If the scalar family `a ↦ φ (f s (X s a))` has the zeros and
-derivative signs of the one-dimensional pitchfork with coefficient `β`, and the zeros of `f s`
-near `0` are the points `X s a` with `φ (f s (X s a)) = 0`, then the zeros of `f s` near `0` are
-`0` alone if `β (s - t) ≥ 0`, and `0`, `X s a₀` and `X s (-a₀) = σ (X s a₀)` if `β (s - t) < 0`,
-with the derivative signs of the scalar family at the corresponding points. A property `Q` that
-holds near `(t, 0)` holds at the parameters of these zeros. When `X` is continuous at `(t, 0)`
-with `X t 0 = 0`, the zeros of `f s` in `U` converge to `0` as `s` tends to `t`
-(`eventually_forall_apply_mem_of_pitchfork`, `eventually_setOf_subset_of_forall_apply_mem`). -/
+/-- *Assembling the pitchfork.* If the scalar family $`a \mapsto \varphi(f(s, X(s, a)))` has the
+zeros and derivative signs of the one-dimensional pitchfork with coefficient {lean}`β`, and the
+zeros of $`f(s)` near $`0` are the points $`X(s, a)` with $`\varphi(f(s, X(s, a))) = 0`, then the
+zeros of $`f(s)` near $`0` are $`0` alone if $`\beta (s - t) \ge 0`, and $`0`, $`X s a_0` and
+$`X(s, -a_0) = \sigma(X(s, a_0))` if $`\beta (s - t) < 0`, with the derivative signs of the scalar
+family at the corresponding points. A property {lean}`Q` that holds near $`(t, 0)` holds at the
+parameters of these zeros. When {lean}`X` is continuous at $`(t, 0)` with {lean}`X t 0 = 0`, the
+zeros of $`f(s)` in $`U` converge to $`0` as $`s` tends to {lean}`t`
+({name}`eventually_forall_apply_mem_of_pitchfork`,
+{name}`eventually_setOf_subset_of_forall_apply_mem`). -/
 private theorem exists_mem_nhds_of_reduction {X : ℝ → ℝ → E} {φ : StrongDual ℝ F}
     {ℓ : StrongDual ℝ E} {σ : E →L[ℝ] E} {β : ℝ} (hβ : β ≠ 0) {Q : ℝ × ℝ → Prop}
     (hXc : ContinuousAt (uncurry X) (t, 0)) (hX0 : X t 0 = 0)
@@ -650,11 +676,11 @@ private theorem exists_mem_nhds_of_reduction {X : ℝ → ℝ → E} {φ : Stron
       simp only [mem_insert_iff, mem_singleton_iff]
       tauto
 
-/-- **The pitchfork from a reduction, for a positive cubic coefficient.** In the setting of
-`TauCeti.exists_contDiffAt_apply_eq_smul_of_equivariant`, with cubic coefficient
-`γ = φ (D³(f t)₀ (v, v, v)) - 3 φ (D²(f t)₀ (w, v)) > 0` and transversality coefficient
-`β = φ (∂ₛ D(f s)₀ v) ≠ 0`, the conclusion of `exists_mem_nhds_of_reduction` holds with `κ = γ β`
-in place of `β`. -/
+/-- *The pitchfork from a reduction, for a positive cubic coefficient.* In the setting of
+{forward}`TauCeti.exists_contDiffAt_apply_eq_smul_of_equivariant`, with cubic coefficient
+$`\gamma = \varphi (D^3(f t)_0 (v, v, v)) - 3 \varphi (D^2(f t)_0 (w, v)) > 0` and transversality
+coefficient $`\beta = \varphi(\partial_s D(f s)_0 v) \ne 0`, the conclusion of
+{name}`exists_mem_nhds_of_reduction` holds with $`\kappa = \gamma \beta` in place of $`\beta`. -/
 private theorem exists_mem_nhds_of_reduction_of_pos (hf : ContDiffAt ℝ 3 (uncurry f) (t, 0))
     {σ : E →L[ℝ] E} {τ : F →L[ℝ] F}
     (hfσ : ∀ᶠ p in 𝓝 (t, (0 : E)), f p.1 (σ p.2) = τ (f p.1 p.2)) {v : E}
@@ -707,10 +733,11 @@ private theorem exists_mem_nhds_of_reduction_of_pos (hf : ContDiffAt ℝ 3 (uncu
 
 variable [CompleteSpace E] [CompleteSpace F]
 
-/-- **The Lyapunov–Schmidt chart.** In the setting of
-`TauCeti.exists_contDiffAt_apply_eq_smul_of_equivariant`, the map
-`Φ (s, x) = (s, f s x - φ (f s x) • c + ℓ x • c)` has a `C³` local inverse `ψ` at `(t, 0)`: it fixes
-`(t, 0)`, preserves the parameter, and inverts `Φ` on both sides near `(t, 0)`. -/
+/-- *The Lyapunov–Schmidt chart.* In the setting of
+{forward}`TauCeti.exists_contDiffAt_apply_eq_smul_of_equivariant`, the map
+$`\Phi(s, x) = (s, f(s, x) - \varphi(f(s, x)) \cdot c + \mathcal{l}(x) \cdot c)` has a $`C^3` local
+inverse $`\psi` at $`(t, 0)`: it fixes $`(t, 0)`, preserves the parameter, and inverts $`\Phi` on
+both sides near $`(t, 0)`. -/
 private theorem exists_chart_inverse (hf : ContDiffAt ℝ 3 (uncurry f) (t, 0)) (h0 : f t 0 = 0)
     {v : E} (hker : LinearMap.ker (fderiv ℝ (f t) 0 : E →ₗ[ℝ] F) = ℝ ∙ v) {φ : StrongDual ℝ F}
     (hrange : LinearMap.range (fderiv ℝ (f t) 0 : E →ₗ[ℝ] F) = LinearMap.ker (φ : F →ₗ[ℝ] ℝ))
@@ -757,15 +784,17 @@ private theorem exists_chart_inverse (hf : ContDiffAt ℝ 3 (uncurry f) (t, 0)) 
   simp only [Φ, uncurry_def] at h2
   rwa [h1] at h2
 
-/-- **The Lyapunov–Schmidt reduction of an equivariant family.** Let `f s : E → F` be a family of
-maps between Banach spaces, jointly `C³` near `(t, 0)` with `f s 0 = 0` for `s` near `t` and
-`f s (σ x) = τ (f s x)` near `(t, 0)`. Let the kernel of `D = D(f t)₀` be the line through `v`,
-let the range of `D` be the kernel of `φ`, and let `ℓ v = 1`, `ℓ ∘ σ = -ℓ`, `φ c = 1` and
-`τ c = -c`. Then there is a jointly `C³` map `X` with `X s 0 = 0` for `s` near `t` such that,
-near `(t, 0)`, `X s a` is the point with `ℓ (X s a) = a` at which `f s` takes a value on the line
-through `c`, `X s (-a) = σ (X s a)`, and every zero `x` of `f s` near `0` is `X s (ℓ x)`. The
-zeros of `f s` near `0` thus correspond to the zeros of the scalar function `a ↦ φ (f s (X s a))`,
-which is odd when moreover `φ ∘ τ = -φ`. -/
+/-- *The Lyapunov–Schmidt reduction of an equivariant family.* Let $`f s : E \to F` be a family of
+maps between Banach spaces, jointly $`C^3` near $`(t, 0)` with $`f(s, 0) = 0` for $`s` near
+{lean}`t` and $`f(s, \sigma(x)) = \tau(f(s, x))` near $`(t, 0)`. Let the kernel of $`D = D(f t)_0`
+be the line through {lean}`v`, let the range of $`D` be the kernel of {lean}`φ`, and let
+{lean}`ℓ v = 1`, $`\mathcal{l} \circ \sigma = -\mathcal{l}`, {lean}`φ c = 1` and {lean}`τ c = -c`.
+Then there is a jointly $`C^3` map $`X` with $`X(s, 0) = 0` for $`s` near {lean}`t` such that, near
+$`(t, 0)`, $`X(s, a)` is the point with $`\mathcal{l}(X(s, a)) = a` at which $`f(s)` takes a value
+on the line through {lean}`c`, $`X(s, -a) = \sigma(X(s, a))`, and every zero $`x` of $`f(s)` near
+$`0` is $`X(s, \mathcal{l}(x))`. The zeros of $`f(s)` near $`0` thus correspond to the zeros of the
+scalar function $`a \mapsto \varphi(f(s, X(s, a)))`, which is odd when moreover
+$`\varphi \circ \tau = -\varphi`. -/
 theorem exists_contDiffAt_apply_eq_smul_of_equivariant (hf : ContDiffAt ℝ 3 (uncurry f) (t, 0))
     (h0 : ∀ᶠ s in 𝓝 t, f s 0 = 0) {σ : E →L[ℝ] E} {τ : F →L[ℝ] F}
     (hfσ : ∀ᶠ p in 𝓝 (t, (0 : E)), f p.1 (σ p.2) = τ (f p.1 p.2)) {v : E}
@@ -830,10 +859,11 @@ theorem exists_contDiffAt_apply_eq_smul_of_equivariant (hf : ContDiffAt ℝ 3 (u
     simp only [hz0, map_zero, zero_smul, sub_zero, zero_add] at h
     exact congrArg Prod.snd h
 
-/-- **The reduction of an equivariant family with odd normalizers.** In the setting of
-`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork_of_equivariant`, with `v ≠ 0` and `φ ≠ 0`,
-there are `c` with `φ c = 1` and `τ c = -c` and `ℓ` with `ℓ v = 1` and `ℓ ∘ σ = -ℓ`, and with
-them the reduced map `X` of `TauCeti.exists_contDiffAt_apply_eq_smul_of_equivariant`. -/
+/-- *The reduction of an equivariant family with odd normalizers.* In the setting of
+{forward}`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork_of_equivariant`, with $`v \ne 0` and
+$`\varphi \ne 0`, there are $`c` with $`\varphi c = 1` and $`\tau c = -c` and $`\mathcal{l}` with
+$`\mathcal{l} v = 1` and $`\mathcal{l} \circ \sigma = -\mathcal{l}`, and with them the reduced map
+$`X` of {name}`TauCeti.exists_contDiffAt_apply_eq_smul_of_equivariant`. -/
 private theorem exists_reduction_of_equivariant (hf : ContDiffAt ℝ 3 (uncurry f) (t, 0))
     (h0 : ∀ᶠ s in 𝓝 t, f s 0 = 0) {σ : E →L[ℝ] E} {τ : F →L[ℝ] F} (hσ : Involutive σ)
     (hτ : Involutive τ) (hfσ : ∀ᶠ p in 𝓝 (t, (0 : E)), f p.1 (σ p.2) = τ (f p.1 p.2)) {v : E}
@@ -853,10 +883,10 @@ private theorem exists_reduction_of_equivariant (hf : ContDiffAt ℝ 3 (uncurry 
   exact ⟨c, ℓ, hc, hℓ,
     exists_contDiffAt_apply_eq_smul_of_equivariant hf h0 hfσ hker hrange hℓ hℓσ hc hτc⟩
 
-/-- **The pitchfork of an equivariant family for a positive cubic coefficient.** This is
-`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork_of_equivariant` under the additional
-assumption `0 < φ (D³(f t)₀ (v, v, v)) - 3 φ (D²(f t)₀ (w, v))`; the general case applies it to
-`φ` or `-φ`. -/
+/-- *The pitchfork of an equivariant family for a positive cubic coefficient.* This is
+{forward}`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork_of_equivariant` under the additional
+assumption $`0 < \varphi (D^3(f t)_0 (v, v, v)) - 3 \varphi (D^2(f t)_0 (w, v))`; the general case
+applies it to {lean}`φ` or $`-\varphi`. -/
 private theorem exists_mem_nhds_pitchfork_of_equivariant_of_pos
     (hf : ContDiffAt ℝ 3 (uncurry f) (t, 0)) (h0 : ∀ᶠ s in 𝓝 t, f s 0 = 0)
     {σ : E →L[ℝ] E} {τ : F →L[ℝ] F} (hσ : Involutive σ) (hτ : Involutive τ)
@@ -890,24 +920,25 @@ private theorem exists_mem_nhds_pitchfork_of_equivariant_of_pos
   exact ⟨U, hU, hUV, hUs.mono fun s hs ↦ ⟨hs.2.2.2.1, fun hlt ↦
     let ⟨a₀, hne, hset, _⟩ := hs.2.2.2.2 hlt; ⟨X s a₀, hne, hset⟩⟩⟩
 
-/-- **A pitchfork of zeros at the trivial zero of an equivariant family.** Let `f s : E → F` be a
-one-parameter family of maps between real Banach spaces, jointly `C³` near `(t, 0)`, with
-`f s 0 = 0` for `s` near `t`, and let `σ` and `τ` be continuous linear involutions with
-`f s (σ x) = τ (f s x)` near `(t, 0)`. Let the kernel of `D(f t)₀` be the line through `v`, with
-`σ v = -v`, and let its range be the kernel of `φ`, with `φ ∘ τ = -φ`. Let `w` be a vector with
-`D(f t)₀ w = D²(f t)₀ (v, v)`, and suppose that
+/-- *A pitchfork of zeros at the trivial zero of an equivariant family.* Let $`f s : E \to F` be a
+one-parameter family of maps between real Banach spaces, jointly $`C^3` near $`(t, 0)`, with
+$`f(s, 0) = 0` for $`s` near {lean}`t`, and let {lean}`σ` and {lean}`τ` be continuous linear
+involutions with $`f(s, \sigma(x)) = \tau(f(s, x))` near $`(t, 0)`. Let the kernel of $`D(f t)_0` be
+the line through {lean}`v`, with {lean}`σ v = -v`, and let its range be the kernel of {lean}`φ`,
+with $`\varphi \circ \tau = -\varphi`. Let {lean}`w` be a vector with
+$`D(f t)_0 w = D^2(f t)_0 (v, v)`, and suppose that
 
-`κ = (φ (D³(f t)₀ (v, v, v)) - 3 φ (D²(f t)₀ (w, v))) · φ (∂ₛ D(f s)₀ v) ≠ 0`.
+$`\kappa = (\varphi(D^3(f t)_0 (v, v, v)) - 3 \varphi(D^2(f t)_0 (w, v))) \cdot \varphi(\partial_s D(f s)_0 v) \ne 0`.
 
-Then there is a neighbourhood `U` of `0` such that for every `s` near `t`:
+Then there is a neighbourhood $`U` of $`0` such that for every $`s` near {lean}`t`:
 
-* if `κ (s - t) ≥ 0`, then `0` is the only zero of `f s` in `U`;
-* if `κ (s - t) < 0`, then the zeros of `f s` in `U` are exactly `0`, `x₀` and `σ x₀` for some
-  `x₀` with `σ x₀ ≠ x₀`.
+* if $`\kappa (s - t) \ge 0`, then $`0` is the only zero of $`f(s)` in $`U`;
+* if $`\kappa (s - t) < 0`, then the zeros of $`f(s)` in $`U` are exactly $`0`, $`x_0` and
+  $`\sigma x_0` for some $`x_0` with $`\sigma x_0 \ne x_0`.
 
-So a single orbit `{x₀, σ x₀}` of the symmetry is born on one side of `t`. Moreover the zeros of
-`f s` in `U` converge to `0` as `s` tends to `t`: they lie in any given neighbourhood `V` of `0` for
-`s` near `t`. -/
+So a single orbit $`\{x_0, \sigma x_0\}` of the symmetry is born on one side of {lean}`t`. Moreover
+the zeros of $`f(s)` in $`U` converge to $`0` as $`s` tends to {lean}`t`: they lie in any given
+neighbourhood $`V` of $`0` for $`s` near {lean}`t`. -/
 theorem exists_mem_nhds_setOf_apply_eq_zero_pitchfork_of_equivariant
     (hf : ContDiffAt ℝ 3 (uncurry f) (t, 0)) (h0 : ∀ᶠ s in 𝓝 t, f s 0 = 0)
     {σ : E →L[ℝ] E} {τ : F →L[ℝ] F} (hσ : Involutive σ) (hτ : Involutive τ)
@@ -941,11 +972,12 @@ theorem exists_mem_nhds_setOf_apply_eq_zero_pitchfork_of_equivariant
 
 /-! ### Orientations of the zeros -/
 
-/-- **The orientation signs of the reduction.** In the setting of
-`TauCeti.exists_contDiffAt_apply_eq_smul_of_equivariant`, let `o` be a continuous orientation of
-the determinant lines of `p ↦ D(f p.1)_{p.2}` on a neighbourhood of `(t, 0)`. Near `(t, 0)`,
-`D(f s)` is bijective at `X s a` when the `a`-derivative of `φ (f s (X s a))` is nonzero, and `o`
-then reads at `(s, X s a)` with a fixed nonzero sign times the sign of that derivative. -/
+/-- *The orientation signs of the reduction.* In the setting of
+{name}`TauCeti.exists_contDiffAt_apply_eq_smul_of_equivariant`, let {lean}`o` be a continuous
+orientation of the determinant lines of $`p \mapsto D(f(p_1))_{p_2}` on a neighbourhood of
+$`(t, 0)`. Near $`(t, 0)`, $`D(f s)` is bijective at $`X(s, a)` when the $`a`-derivative of
+$`\varphi(f(s, X(s, a)))` is nonzero, and {lean}`o` then reads at $`(s, X(s, a))` with a fixed
+nonzero sign times the sign of that derivative. -/
 private theorem exists_eventually_sign_detLineEquivOfBijective_fderiv_eq
     (hf : ContDiffAt ℝ 3 (uncurry f) (t, 0)) {X : ℝ → ℝ → E}
     (hX : ContDiffAt ℝ 3 (uncurry X) (t, 0)) (hX0 : X t 0 = 0) {v : E}
@@ -997,10 +1029,10 @@ private theorem exists_eventually_sign_detLineEquivOfBijective_fderiv_eq
     simp [hw, mul_comm]
   simp [hp hb _ hK]
 
-/-- **The orientations at a pitchfork for a positive cubic coefficient.** This is
-`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork_of_isDetLineCoherentOn` under the
-additional assumption `0 < φ (D³(f t)₀ (v, v, v)) - 3 φ (D²(f t)₀ (w, v))`; the general case
-applies it to `φ` or `-φ`. -/
+/-- *The orientations at a pitchfork for a positive cubic coefficient.* This is
+{forward}`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork_of_isDetLineCoherentOn` under the
+additional assumption $`0 < \varphi (D^3(f t)_0 (v, v, v)) - 3 \varphi (D^2(f t)_0 (w, v))`; the
+general case applies it to {lean}`φ` or $`-\varphi`. -/
 private theorem exists_mem_nhds_pitchfork_of_isDetLineCoherentOn_of_pos
     (hf : ContDiffAt ℝ 3 (uncurry f) (t, 0)) (h0 : ∀ᶠ s in 𝓝 t, f s 0 = 0)
     {σ : E →L[ℝ] E} {τ : F →L[ℝ] F} (hσ : Involutive σ) (hτ : Involutive τ)
@@ -1063,27 +1095,29 @@ private theorem exists_mem_nhds_pitchfork_of_isDetLineCoherentOn_of_pos
     refine ⟨X s a₀, hne, hset, ⟨hQ₁.1 hpos.ne', by rw [hQ₁.2, sign_pos hpos, mul_one]⟩,
       hQ₂.1 (hdeq ▸ hpos.ne'), by rw [hQ₂.2, hdeq, sign_pos hpos, mul_one]⟩
 
-/-- **The orientations of the zeros at a pitchfork of an equivariant family.** Let `f s : E → F`
-be a one-parameter family of maps between real Banach spaces satisfying the hypotheses of
-`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork_of_equivariant`, with
-`κ = (φ (D³(f t)₀ (v, v, v)) - 3 φ (D²(f t)₀ (w, v))) · φ (∂ₛ D(f s)₀ v) ≠ 0`, and let `o` be a
-continuous orientation (`TauCeti.IsDetLineCoherentOn`) of the determinant lines of the
-derivatives `D(f s)_x` over a neighbourhood of `(t, 0)`. At a zero `x` with `D(f s)_x` bijective,
-the sign of `x` is the sign with which `o (s, x)` reads in the trivialization of the determinant
-line given by bijectivity (`LinearMap.detLineEquivOfBijective`). There are a sign `ε ≠ 0` and a
-neighbourhood `U` of `0` such that for every `s` near `t`:
+/-- *The orientations of the zeros at a pitchfork of an equivariant family.* Let $`f s : E \to F` be
+a one-parameter family of maps between real Banach spaces satisfying the hypotheses of
+{name}`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork_of_equivariant`, with
+$`\kappa = (\varphi(D^3(f t)_0 (v, v, v)) - 3 \varphi(D^2(f t)_0 (w, v))) \cdot \varphi(\partial_s D(f s)_0 v) \ne 0`,
+and let {lean}`o` be a continuous orientation ({name}`TauCeti.IsDetLineCoherentOn`) of the
+determinant lines of the derivatives $`D(f s)_x` over a neighbourhood of $`(t, 0)`. At a zero $`x`
+with $`D(f s)_x` bijective, the sign of $`x` is the sign with which $`o(s, x)` reads in the
+trivialization of the determinant line given by bijectivity
+({name}`LinearMap.detLineEquivOfBijective`). There are a sign $`\varepsilon \ne 0` and a
+neighbourhood $`U` of $`0` such that for every $`s` near {lean}`t`:
 
-* for `s ≠ t` the trivial zero `0` is nondegenerate, of sign `ε · sign (κ (s - t))`;
-* if `κ (s - t) ≥ 0`, then `0` is the only zero of `f s` in `U`;
-* if `κ (s - t) < 0`, then the zeros of `f s` in `U` are exactly `0`, `x₀` and `σ x₀` for some
-  `x₀` with `σ x₀ ≠ x₀`, and `x₀` and `σ x₀` are both nondegenerate, of sign `ε`, opposite to
-  that of `0`.
+* for $`s \ne t` the trivial zero $`0` is nondegenerate, of sign
+  $`\varepsilon \cdot \operatorname{sign}(\kappa(s - t))`;
+* if $`\kappa (s - t) \ge 0`, then $`0` is the only zero of $`f(s)` in $`U`;
+* if $`\kappa (s - t) < 0`, then the zeros of $`f(s)` in $`U` are exactly $`0`, $`x_0` and
+  $`\sigma x_0` for some $`x_0` with $`\sigma x_0 \ne x_0`, and $`x_0` and $`\sigma x_0` are both
+  nondegenerate, of sign $`\varepsilon`, opposite to that of $`0`.
 
-So the signed count of all zeros in `U` is `ε` on both sides of `t`, while the orbit
-`{x₀, σ x₀}` born on one side carries the sign that the trivial zero has on the other side. This
-replaces the Jacobian signs of the finite-dimensional
-`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork` by orientations of Fredholm determinant
-lines, as needed for the deformation problem of a doubly covered torus. -/
+So the signed count of all zeros in $`U` is $`\varepsilon` on both sides of {lean}`t`, while the
+orbit $`\{x_0, \sigma x_0\}` born on one side carries the sign that the trivial zero has on the
+other side. This replaces the Jacobian signs of the finite-dimensional
+{forward}`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork` by orientations of Fredholm
+determinant lines, as needed for the deformation problem of a doubly covered torus. -/
 theorem exists_mem_nhds_setOf_apply_eq_zero_pitchfork_of_isDetLineCoherentOn
     (hf : ContDiffAt ℝ 3 (uncurry f) (t, 0)) (h0 : ∀ᶠ s in 𝓝 t, f s 0 = 0)
     {σ : E →L[ℝ] E} {τ : F →L[ℝ] F} (hσ : Involutive σ) (hτ : Involutive τ)
@@ -1134,8 +1168,8 @@ section FiniteDimensional
 
 variable {f : ℝ → E → E} [FiniteDimensional ℝ E]
 
-/-- **The Jacobian sign of the reduction.** Near `(t, 0)`, the sign of `det D(f s)` at `X s a` is
-a fixed nonzero sign times the sign of the `a`-derivative of `φ (f s (X s a))`. -/
+/-- *The Jacobian sign of the reduction.* Near $`(t, 0)`, the sign of $`\det D(f s)` at $`X(s, a)`
+is a fixed nonzero sign times the sign of the $`a`-derivative of $`\varphi(f(s, X(s, a)))`. -/
 private theorem exists_eventually_sign_det_fderiv_eq (hf : ContDiffAt ℝ 3 (uncurry f) (t, 0))
     {X : ℝ → ℝ → E} (hX : ContDiffAt ℝ 3 (uncurry X) (t, 0)) (hX0 : X t 0 = 0) {v : E}
     (hker : LinearMap.ker (fderiv ℝ (f t) 0 : E →ₗ[ℝ] E) = ℝ ∙ v) {φ ℓ : StrongDual ℝ E}
@@ -1194,9 +1228,9 @@ private theorem exists_eventually_sign_det_fderiv_eq (hf : ContDiffAt ℝ 3 (unc
   congr 2
   simp [μ, A, u, hℓu]
 
-/-- **The pitchfork for a positive cubic coefficient.** This is
-`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork` under the additional assumption
-`0 < φ (D³(f t)₀ (v, v, v))`; the general case applies it to `φ` or `-φ`. -/
+/-- *The pitchfork for a positive cubic coefficient.* This is
+{forward}`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork` under the additional assumption
+$`0 < \varphi (D^3(f t)_0 (v, v, v))`; the general case applies it to {lean}`φ` or $`-\varphi`. -/
 private theorem exists_mem_nhds_pitchfork_of_pos (hf : ContDiffAt ℝ 3 (uncurry f) (t, 0))
     (hodd : ∀ᶠ p in 𝓝 (t, (0 : E)), f p.1 (-p.2) = -f p.1 p.2) {v : E}
     (hker : LinearMap.ker (fderiv ℝ (f t) 0 : E →ₗ[ℝ] E) = ℝ ∙ v) {φ : StrongDual ℝ E}
@@ -1264,21 +1298,25 @@ private theorem exists_mem_nhds_pitchfork_of_pos (hf : ContDiffAt ℝ 3 (uncurry
   · simp [hQ₁, sign_pos hpos]
   · rw [← hX', hQ₂, hdeq, sign_pos hpos, mul_one]
 
-/-- **A pitchfork of zeros at the trivial zero of an odd family.** Let `f s : E → E` be a
-one-parameter family of maps of a finite-dimensional real normed space, jointly `C³` near
-`(t, 0)` and odd near `(t, 0)`, `f s (-x) = -f s x`, so that `0` is a zero of `f s` for every
-`s` near `t`. Let the kernel of `D(f t)₀` be the line through `v`, let `φ` vanish on the range
-of `D(f t)₀`, and suppose that `κ = φ (D³(f t)₀ (v, v, v)) · φ (∂ₛ D(f s)₀ v) ≠ 0`. Then there
-are a sign `ε ≠ 0` and a neighbourhood `U` of `0` such that for every `s` near `t`:
+/-- *A pitchfork of zeros at the trivial zero of an odd family.* Let $`f s : E \to E` be a
+one-parameter family of maps of a finite-dimensional real normed space, jointly $`C^3` near
+$`(t, 0)` and odd near $`(t, 0)`, $`f(s, -x) = -f(s, x)`, so that $`0` is a zero of $`f(s)` for
+every $`s` near {lean}`t`. Let the kernel of $`D(f t)_0` be the line through {lean}`v`, let
+{lean}`φ` vanish on the range of $`D(f t)_0`, and suppose that
+$`\kappa = \varphi(D^3(f t)_0 (v, v, v)) \cdot \varphi(\partial_s D(f s)_0 v) \ne 0`. Then there are
+a sign $`\varepsilon \ne 0` and a neighbourhood $`U` of $`0` such that for every $`s` near
+{lean}`t`:
 
-* the trivial zero `0` of `f s` has Jacobian sign `ε · sign (κ (s - t))`, so it is nondegenerate
-  for `s ≠ t` and its sign changes as `s` crosses `t`;
-* if `κ (s - t) ≥ 0`, then `0` is the only zero of `f s` in `U`;
-* if `κ (s - t) < 0`, then the zeros of `f s` in `U` are exactly `0`, `x₀` and `-x₀` for some
-  `x₀ ≠ 0`, and `x₀` and `-x₀` both have Jacobian sign `ε`, opposite to that of `0`.
+* the trivial zero $`0` of $`f(s)` has Jacobian sign
+  $`\varepsilon \cdot \operatorname{sign}(\kappa(s - t))`, so it is nondegenerate for $`s \ne t` and
+  its sign changes as $`s` crosses {lean}`t`;
+* if $`\kappa (s - t) \ge 0`, then $`0` is the only zero of $`f(s)` in $`U`;
+* if $`\kappa (s - t) < 0`, then the zeros of $`f(s)` in $`U` are exactly $`0`, $`x_0` and $`-x_0`
+  for some $`x_0 \ne 0`, and $`x_0` and $`-x_0` both have Jacobian sign $`\varepsilon`, opposite to
+  that of $`0`.
 
-So a single orbit `{x₀, -x₀}` of the symmetry `x ↦ -x` is born on one side of `t`, carrying the
-sign that the trivial zero has on the other side. -/
+So a single orbit $`\{x_0, -x_0\}` of the symmetry $`x \mapsto -x` is born on one side of {lean}`t`,
+carrying the sign that the trivial zero has on the other side. -/
 theorem exists_mem_nhds_setOf_apply_eq_zero_pitchfork (hf : ContDiffAt ℝ 3 (uncurry f) (t, 0))
     (hodd : ∀ᶠ p in 𝓝 (t, (0 : E)), f p.1 (-p.2) = -f p.1 p.2) {v : E}
     (hker : LinearMap.ker (fderiv ℝ (f t) 0 : E →ₗ[ℝ] E) = ℝ ∙ v) {φ : StrongDual ℝ E}
@@ -1304,14 +1342,15 @@ theorem exists_mem_nhds_setOf_apply_eq_zero_pitchfork (hf : ContDiffAt ℝ 3 (un
     simpa only [neg_apply, neg_mul_neg] using h
   · exact exists_mem_nhds_pitchfork_of_pos hf hodd hker hφ hγ (right_ne_zero_of_mul hκ)
 
-/-- **The signed counts of zeros across a pitchfork point.** Under the hypotheses of
-`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork`, there are a sign `ε ≠ 0` and a
-neighbourhood `U` of `0` such that for every `s ≠ t` near `t` the zeros `y` of `f s` in `U`,
-counted with the signs of `det D(f s)_y`, add up to `ε`, while the nontrivial zeros `y ≠ 0` add
-up to `ε (1 - sign (κ (s - t)))`, that is to `0` if `κ (s - t) > 0` and to `2 ε` if
-`κ (s - t) < 0`. So the signed count of the orbits of `x ↦ -x`, the sign of the trivial zero plus
-half that of the nontrivial zeros, is `ε` if `κ (s - t) > 0` and `0` if `κ (s - t) < 0`: it
-changes by `ε` across `t`. -/
+/-- *The signed counts of zeros across a pitchfork point.* Under the hypotheses of
+{name}`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork`, there are a sign $`\varepsilon \ne 0`
+and a neighbourhood $`U` of $`0` such that for every $`s \ne t` near {lean}`t` the zeros $`y` of
+$`f(s)` in $`U`, counted with the signs of $`\det D(f s)_y`, add up to $`\varepsilon`, while the
+nontrivial zeros $`y \ne 0` add up to $`\varepsilon(1 - \operatorname{sign}(\kappa(s - t)))`, that
+is to $`0` if $`\kappa (s - t) > 0` and to $`2 \varepsilon` if $`\kappa (s - t) < 0`. So the signed
+count of the orbits of $`x \mapsto -x`, the sign of the trivial zero plus half that of the
+nontrivial zeros, is $`\varepsilon` if $`\kappa (s - t) > 0` and $`0` if $`\kappa (s - t) < 0`: it
+changes by $`\varepsilon` across {lean}`t`. -/
 theorem exists_mem_nhds_finsum_sign_det_fderiv_eq_pitchfork
     (hf : ContDiffAt ℝ 3 (uncurry f) (t, 0))
     (hodd : ∀ᶠ p in 𝓝 (t, (0 : E)), f p.1 (-p.2) = -f p.1 p.2) {v : E}

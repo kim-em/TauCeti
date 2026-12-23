@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 import TauCeti.Topology.UniformSpace.UniformConvergence.Bounded
 
+set_option doc.verso true
+
 /-!
 # Derivative bounds from uniform convergence
 
@@ -21,7 +23,7 @@ public section
 open Filter Set
 open scoped ContDiff
 
-/-- If the derivatives through order `k` converge uniformly on a compact set to continuous
+/-- If the derivatives through order {lean}`k` converge uniformly on a compact set to continuous
 limits, then they are eventually bounded there by a common constant. -/
 theorem IsCompact.exists_eventually_norm_iteratedFDeriv_le_of_tendstoUniformlyOn
     {𝕜 X Y ι : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]

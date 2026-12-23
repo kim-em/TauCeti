@@ -11,44 +11,49 @@ public import TauCeti.Analysis.Calculus.Clarke.Basic
 public import TauCeti.Analysis.Convex.DirectionalDerivative
 import Mathlib.Analysis.Convex.Continuous
 import TauCeti.Analysis.Convex.EffectiveDomain.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clarke's generalized gradient of smooth and of convex functions
 
-Clarke's generalized directional derivative `f°(x; v)` is an upper limit over the base points
-`y → x` and the steps `t ↓ 0`; restricting to the base point `y = x` gives a smaller upper limit.
-Hence a one-sided derivative `d` of `f` at `x` in the direction `v` satisfies `d ≤ f°(x; v)`, and
-a Fréchet derivative `f'` of `f` at `x` is a generalized gradient, with no Lipschitz hypothesis.
-If `f` is strictly differentiable at `x`, the difference quotients converge to `f' v` as
-`(y, t) → (x, 0⁺)`, so `f°(x; v) = f' v` and `f'` is the only generalized gradient
-(F. Clarke, *Functional Analysis, Calculus of Variations and Optimal Control*, GTM 264, Springer
-2013, Exercise 10.4 and Theorem 10.8, pp. 196-197).
+Clarke's generalized directional derivative $`f^\circ(x; v)` is an upper limit over the base points
+$`y \to x` and the steps $`t \downarrow 0`; restricting to the base point $`y = x` gives a smaller
+upper limit. Hence a one-sided derivative $`d` of $`f` at $`x` in the direction $`v` satisfies
+$`d \le f^\circ(x; v)`, and a Fréchet derivative $`f'` of $`f` at $`x` is a generalized gradient,
+with no Lipschitz hypothesis. If $`f` is strictly differentiable at $`x`, the difference quotients
+converge to $`f'(v)` as $`(y, t) \to (x, 0^+)`, so $`f^\circ(x; v) = f'(v)` and $`f'` is the only
+generalized gradient (F. Clarke, _Functional Analysis, Calculus of Variations and Optimal Control_,
+GTM 264, Springer 2013, Exercise 10.4 and Theorem 10.8, pp. 196-197).
 
-For a real convex function `f` continuous at `x`, `f°(x; v)` is the one-sided directional
-derivative `TauCeti.dirDeriv`, and Clarke's generalized gradient is the convex subdifferential
+For a real convex function $`f` continuous at $`x`, $`f^\circ(x; v)` is the one-sided directional
+derivative {name}`TauCeti.dirDeriv`, and Clarke's generalized gradient is the convex subdifferential
 (Clarke, Theorem 10.8, p. 197). The proof is Clarke's: the convex difference quotient
-`(f (y + t • v) - f y) / t` is nondecreasing in `t > 0`, and `f` is continuous everywhere, so
-the quotient at a fixed step `s` is continuous in `y`; a quotient at `x` below a bound `c` stays
-below `c` for every `y` near `x` and every `t ∈ (0, s]`.
+$`(f (y + t \cdot v) - f y) / t` is nondecreasing in $`t > 0`, and $`f` is continuous everywhere, so
+the quotient at a fixed step $`s` is continuous in $`y`; a quotient at $`x` below a bound $`c` stays
+below $`c` for every $`y` near $`x` and every $`t \in (0, s]`.
 
 ## Main results
 
-* `TauCeti.limsup_slope_le_clarkeDirDeriv`: the upper limit of the difference quotients at `x`
-  is at most `f°(x; v)`.
-* `TauCeti.le_clarkeDirDeriv_of_tendsto`, `HasLineDerivAt.le_clarkeDirDeriv`: a limit of the
-  difference quotients at `x` is at most `f°(x; v)`.
-* `TauCeti.mem_clarkeSubdiff_of_forall_hasLineDerivAt`, `HasFDerivAt.mem_clarkeSubdiff`: a
-  Gâteaux derivative, in particular a Fréchet derivative, is a generalized gradient.
-* `HasStrictFDerivAt.tendsto_inv_smul_clarke_slope`, `HasStrictFDerivAt.tendsto_clarke_slope`:
-  for a strict derivative `A`, the difference quotients tend to `A v` as `(y, t) → (x, 0⁺)`.
-* `HasStrictFDerivAt.clarkeDirDeriv_eq`,
-  `HasStrictFDerivAt.clarkeSubdiff_eq`: for a strict derivative `f'`, `f°(x; v) = f' v` and the
-  generalized gradient is `{f'}`.
-* `TauCeti.mem_clarkeSubdiff_of_hasFDerivAt_and_eq_of_hasStrictFDerivAt`: both statements.
-* `ConvexOn.clarkeDirDeriv_eq_dirDeriv`, `ConvexOn.clarkeSubdiff_eq_subdifferential`: for a
-  convex function continuous at `x`, `f°(x; ·)` is the directional derivative and the
-  generalized gradient is the convex subdifferential.
-* `TauCeti.clarkeSubdiff_eq_subdifferential_of_convexOn`: both statements.
+* {forward}`TauCeti.limsup_slope_le_clarkeDirDeriv`: the upper limit of the difference quotients at
+  $`x` is at most $`f^\circ(x; v)`.
+* {forward}`TauCeti.le_clarkeDirDeriv_of_tendsto`, {forward}`HasLineDerivAt.le_clarkeDirDeriv`: a
+  limit of the difference quotients at $`x` is at most $`f^\circ(x; v)`.
+* {forward}`TauCeti.mem_clarkeSubdiff_of_forall_hasLineDerivAt`,
+  {forward}`HasFDerivAt.mem_clarkeSubdiff`: a Gâteaux derivative, in particular a Fréchet
+  derivative, is a generalized gradient.
+* {forward}`HasStrictFDerivAt.tendsto_inv_smul_clarke_slope`,
+  {forward}`HasStrictFDerivAt.tendsto_clarke_slope`: for a strict derivative $`A`, the difference
+  quotients tend to $`A(v)` as $`(y, t) \to (x, 0^+)`.
+* {forward}`HasStrictFDerivAt.clarkeDirDeriv_eq`, {forward}`HasStrictFDerivAt.clarkeSubdiff_eq`: for
+  a strict derivative $`f'`, $`f^\circ(x; v) = f'(v)` and the generalized gradient is $`\{f'\}`.
+* {forward}`TauCeti.mem_clarkeSubdiff_of_hasFDerivAt_and_eq_of_hasStrictFDerivAt`: both statements.
+* {forward}`ConvexOn.clarkeDirDeriv_eq_dirDeriv`,
+  {forward}`ConvexOn.clarkeSubdiff_eq_subdifferential`: for a convex function continuous at $`x`,
+  $`f^\circ(x; \cdot)` is the directional derivative and the generalized gradient is the convex
+  subdifferential.
+* {forward}`TauCeti.clarkeSubdiff_eq_subdifferential_of_convexOn`: both statements.
 -/
 
 public section
@@ -61,8 +66,8 @@ section TopologicalVectorSpace
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] {f : E → ℝ} {x v : E}
 
-/-- The upper limit of the difference quotients `(f (x + t • v) - f x) / t` as `t ↓ 0` is at
-most Clarke's generalized directional derivative `f°(x; v)`. -/
+/-- The upper limit of the difference quotients $`(f (x + t \cdot v) - f x) / t` as
+$`t \downarrow 0` is at most Clarke's generalized directional derivative $`f^\circ(x; v)`. -/
 theorem TauCeti.limsup_slope_le_clarkeDirDeriv :
     limsup (fun t : ℝ ↦ (((f (x + t • v) - f x) / t : ℝ) : EReal)) (𝓝[>] 0) ≤
       TauCeti.clarkeDirDeriv f x v := by
@@ -72,22 +77,23 @@ theorem TauCeti.limsup_slope_le_clarkeDirDeriv :
   exact hφ.limsup_comp_le_limsup
     (u := fun p : E × ℝ ↦ (((f (p.1 + p.2 • v) - f p.1) / p.2 : ℝ) : EReal))
 
-/-- A limit `d` of the difference quotients `(f (x + t • v) - f x) / t` as `t ↓ 0` is at most
-Clarke's generalized directional derivative `f°(x; v)`. -/
+/-- A limit {lean}`d` of the difference quotients $`(f (x + t \cdot v) - f x) / t` as
+$`t \downarrow 0` is at most Clarke's generalized directional derivative $`f^\circ(x; v)`. -/
 theorem TauCeti.le_clarkeDirDeriv_of_tendsto {d : EReal}
     (h : Tendsto (fun t : ℝ ↦ (((f (x + t • v) - f x) / t : ℝ) : EReal)) (𝓝[>] 0) (𝓝 d)) :
     d ≤ TauCeti.clarkeDirDeriv f x v :=
   h.limsup_eq ▸ TauCeti.limsup_slope_le_clarkeDirDeriv
 
-/-- A line derivative `d` of `f` at `x` in the direction `v` is at most Clarke's generalized
-directional derivative `f°(x; v)`. -/
+/-- A line derivative {lean}`d` of {lean}`f` at {lean}`x` in the direction {lean}`v` is at most
+Clarke's generalized directional derivative $`f^\circ(x; v)`. -/
 theorem HasLineDerivAt.le_clarkeDirDeriv {d : ℝ} (h : HasLineDerivAt ℝ f d x v) :
     (d : EReal) ≤ TauCeti.clarkeDirDeriv f x v :=
   TauCeti.le_clarkeDirDeriv_of_tendsto <| (continuous_coe_real_ereal.tendsto d).comp <|
     h.tendsto_slope_zero_right.congr fun t ↦ by rw [smul_eq_mul, div_eq_inv_mul]
 
-/-- A Gâteaux derivative is a generalized gradient: if `f` has line derivative `f' v` at `x` in
-every direction `v`, then `f' ∈ ∂f(x)`. No Lipschitz hypothesis is needed. -/
+/-- A Gâteaux derivative is a generalized gradient: if {lean}`f` has line derivative {lean}`f' v` at
+{lean}`x` in every direction {lean}`v`, then $`f' \in \partial f(x)`. No Lipschitz hypothesis is
+needed. -/
 theorem TauCeti.mem_clarkeSubdiff_of_forall_hasLineDerivAt {f' : StrongDual ℝ E}
     (h : ∀ v, HasLineDerivAt ℝ f (f' v) x v) : f' ∈ TauCeti.clarkeSubdiff f x :=
   fun v ↦ (h v).le_clarkeDirDeriv
@@ -99,14 +105,16 @@ section Normed
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ} {x : E}
   {f' : StrongDual ℝ E}
 
-/-- **A Fréchet derivative is a generalized gradient** (Clarke, Exercise 10.4, p. 196). No
+/-- *A Fréchet derivative is a generalized gradient* (Clarke, Exercise 10.4, p. 196). No
 Lipschitz hypothesis is needed. -/
 theorem HasFDerivAt.mem_clarkeSubdiff (hf : HasFDerivAt f f' x) :
     f' ∈ TauCeti.clarkeSubdiff f x :=
   TauCeti.mem_clarkeSubdiff_of_forall_hasLineDerivAt fun v ↦ hf.hasLineDerivAt v
 
-/-- For `F` strictly differentiable at `x` with derivative `A`, the difference quotients
-`t⁻¹ • (F (y + t • v) - F y)` tend to `A v` as `y → x` and `t ↓ 0`. -/
+/-- For {lean}`F` strictly differentiable at {lean}`x` with derivative {lean}`A`, the difference
+quotients $`t^{-1} \cdot (F (y + t \cdot v) - F y)` tend to {lean}`A v` as $`y \to x` and
+$`t \downarrow 0`.
+-/
 theorem HasStrictFDerivAt.tendsto_inv_smul_clarke_slope {Y : Type*} [NormedAddCommGroup Y]
     [NormedSpace ℝ Y] {F : E → Y} {A : E →L[ℝ] Y} (hF : HasStrictFDerivAt F A x) (v : E) :
     Tendsto (fun p : E × ℝ ↦ p.2⁻¹ • (F (p.1 + p.2 • v) - F p.1)) (𝓝 x ×ˢ 𝓝[>] (0 : ℝ))
@@ -130,21 +138,22 @@ theorem HasStrictFDerivAt.tendsto_inv_smul_clarke_slope {Y : Type*} [NormedAddCo
   rw [smul_sub, inv_smul_smul₀ hp]
   abel
 
-/-- For `f` strictly differentiable at `x` with derivative `f'`, the difference quotients
-`(f (y + t • v) - f y) / t` tend to `f' v` as `y → x` and `t ↓ 0`. -/
+/-- For {lean}`f` strictly differentiable at {lean}`x` with derivative {lean}`f'`, the difference
+quotients $`(f (y + t \cdot v) - f y) / t` tend to {lean}`f' v` as $`y \to x` and $`t \downarrow 0`.
+-/
 theorem HasStrictFDerivAt.tendsto_clarke_slope (hf : HasStrictFDerivAt f f' x) (v : E) :
     Tendsto (fun p : E × ℝ ↦ (f (p.1 + p.2 • v) - f p.1) / p.2) (𝓝 x ×ˢ 𝓝[>] (0 : ℝ))
       (𝓝 (f' v)) := by
   simpa only [smul_eq_mul, div_eq_inv_mul] using hf.tendsto_inv_smul_clarke_slope v
 
-/-- For `f` strictly differentiable at `x` with derivative `f'`, Clarke's generalized directional
-derivative is `f°(x; v) = f' v` (Clarke, Theorem 10.8, p. 197). -/
+/-- For {lean}`f` strictly differentiable at {lean}`x` with derivative {lean}`f'`, Clarke's
+generalized directional derivative is $`f^\circ(x; v) = f'(v)` (Clarke, Theorem 10.8, p. 197). -/
 theorem HasStrictFDerivAt.clarkeDirDeriv_eq (hf : HasStrictFDerivAt f f' x) (v : E) :
     TauCeti.clarkeDirDeriv f x v = f' v := by
   rw [TauCeti.clarkeDirDeriv_def]
   exact ((continuous_coe_real_ereal.tendsto _).comp (hf.tendsto_clarke_slope v)).limsup_eq
 
-/-- **The generalized gradient of a strictly differentiable function** is its derivative alone
+/-- *The generalized gradient of a strictly differentiable function* is its derivative alone
 (Clarke, Theorem 10.8, p. 197). -/
 theorem HasStrictFDerivAt.clarkeSubdiff_eq (hf : HasStrictFDerivAt f f' x) :
     TauCeti.clarkeSubdiff f x = {f'} := by
@@ -163,7 +172,7 @@ theorem TauCeti.mem_clarkeSubdiff_of_hasFDerivAt_and_eq_of_hasStrictFDerivAt :
       (HasStrictFDerivAt f f' x → TauCeti.clarkeSubdiff f x = {f'}) :=
   ⟨HasFDerivAt.mem_clarkeSubdiff, HasStrictFDerivAt.clarkeSubdiff_eq⟩
 
-/-- **Clarke's derivative of a convex function** continuous at `x` is its one-sided directional
+/-- *Clarke's derivative of a convex function* continuous at {lean}`x` is its one-sided directional
 derivative (Clarke, Theorem 10.8, p. 197). -/
 theorem ConvexOn.clarkeDirDeriv_eq_dirDeriv (hf : ConvexOn ℝ univ f) (hc : ContinuousAt f x)
     (v : E) : TauCeti.clarkeDirDeriv f x v = TauCeti.dirDeriv (fun y ↦ (f y : EReal)) x v := by
@@ -191,7 +200,7 @@ theorem ConvexOn.clarkeDirDeriv_eq_dirDeriv (hf : ConvexOn ℝ univ f) (hc : Con
   simp only [F, hq] at this
   exact (this.trans_lt hp).le
 
-/-- **The generalized gradient of a convex function** continuous at `x` is its convex
+/-- *The generalized gradient of a convex function* continuous at {lean}`x` is its convex
 subdifferential (Clarke, Theorem 10.8, p. 197). -/
 theorem ConvexOn.clarkeSubdiff_eq_subdifferential (hf : ConvexOn ℝ univ f)
     (hc : ContinuousAt f x) :
@@ -201,7 +210,7 @@ theorem ConvexOn.clarkeSubdiff_eq_subdifferential (hf : ConvexOn ℝ univ f)
   rw [TauCeti.mem_subdifferential_iff_forall_le_dirDeriv, TauCeti.mem_clarkeSubdiff_iff]
   simp only [hf.clarkeDirDeriv_eq_dirDeriv hc, LinearMap.flip_apply, topDualPairing_apply]
 
-/-- For a real convex function continuous at `x`, the generalized gradient is the convex
+/-- For a real convex function continuous at {lean}`x`, the generalized gradient is the convex
 subdifferential and the generalized directional derivative is the directional derivative
 (Clarke, Theorem 10.8, p. 197). -/
 theorem TauCeti.clarkeSubdiff_eq_subdifferential_of_convexOn (hf : ConvexOn ℝ univ f)

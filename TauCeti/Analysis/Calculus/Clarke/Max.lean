@@ -12,35 +12,41 @@ import Mathlib.Data.Fintype.Order
 import TauCeti.Analysis.Calculus.Clarke.SmoothConvex
 import TauCeti.Analysis.Convex.DualHull
 import TauCeti.Topology.Order.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The max rule for Clarke's generalized gradient
 
-Let `f i`, for `i` in a finite nonempty index type, be real functions on a real normed space, all
-continuous at `x`, and let `F y = ⨆ i, f i y` be their pointwise maximum. Call `i` *active* at `x`
-when `f i x = F x`. If every active `f i` is strictly differentiable at `x` with derivative
-`f' i`, then Clarke's generalized directional derivative of `F` is the largest active derivative,
+Let $`f_i`, for $`i` in a finite nonempty index type, be real functions on a real normed space, all
+continuous at $`x`, and let $`F(y) = \max_i f(i, y)` be their pointwise maximum. Call $`i` _active_
+at $`x` when $`f(i, x) = F(x)`. If every active $`f_i` is strictly differentiable at $`x` with
+derivative $`f'(i)`, then Clarke's generalized directional derivative of $`F` is the largest active
+derivative,
 
-`F°(x; v) = max {f' i v | i active at x}`,
+$`F^\circ(x; v) = \max \{ f'(i, v) \mid i \text{ active at } x \}`,
 
-and Clarke's generalized gradient of `F` at `x` is the convex hull of the active derivatives
-(F. Clarke, *Functional Analysis, Calculus of Variations and Optimal Control*, GTM 264, Springer
-2013, Corollary 10.23, p. 206, for continuously differentiable `f i`). Inactive functions need not
-be differentiable at `x`.
+and Clarke's generalized gradient of $`F` at $`x` is the convex hull of the active derivatives
+(F. Clarke, _Functional Analysis, Calculus of Variations and Optimal Control_, GTM 264, Springer
+2013, Corollary 10.23, p. 206, for continuously differentiable $`f_i`). Inactive functions need not
+be differentiable at $`x`.
 
-For the upper bound on `F°(x; v)`: near `x` only active indices attain the maximum, so for `y`
-near `x` and an index `k` attaining the maximum at `y + t • v`,
-`F (y + t • v) - F y ≤ f k (y + t • v) - f k y`, and the difference quotients of the active `f k`
-tend to `f' k v` by strict differentiability. For the lower bound, along the base point `y = x`
-the difference quotients of `F` dominate those of each active `f i`. The generalized gradient is
-then the set of functionals dominated in every direction by some active derivative, which is
-their convex hull (`Set.Finite.mem_convexHull_image_iff_forall_exists_apply_le'`).
+For the upper bound on $`F^\circ(x; v)`: near $`x` only active indices attain the maximum, so for
+$`y` near $`x` and an index $`k` attaining the maximum at $`y + t \cdot v`,
+$`F (y + t \cdot v) - F y \le f k (y + t \cdot v) - f k y`, and the difference quotients of the
+active $`f_k` tend to $`f'(k, v)` by strict differentiability. For the lower bound, along the base
+point $`y = x` the difference quotients of $`F` dominate those of each active $`f_i`. The
+generalized gradient is then the set of functionals dominated in every direction by some active
+derivative, which is their convex hull
+({name}`Set.Finite.mem_convexHull_image_iff_forall_exists_apply_le'`).
 
 ## Main results
 
-* `TauCeti.clarkeDirDeriv_iSup_eq`: `F°(x; v)` is the largest value `f' i v` over the active `i`.
-* `TauCeti.clarkeSubdiff_iSup_eq_convexHull`: the max rule, `∂F(x)` is the convex hull of the
-  derivatives of the active functions.
+* {forward}`TauCeti.clarkeDirDeriv_iSup_eq`: $`F^\circ(x; v)` is the largest value $`f'(i, v)` over
+  the active $`i`.
+* {forward}`TauCeti.clarkeSubdiff_iSup_eq_convexHull`: the max rule, $`\partial F(x)` is the convex
+  hull of the derivatives of the active functions.
 -/
 
 public section
@@ -54,9 +60,10 @@ namespace TauCeti
 variable {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Finite ι] [Nonempty ι]
   {f : ι → E → ℝ} {f' : ι → StrongDual ℝ E} {x : E}
 
-/-- **Clarke's derivative of a finite maximum.** If finitely many functions are continuous at `x`
-and those active at `x` are strictly differentiable there, Clarke's generalized directional
-derivative of their maximum is the largest directional derivative of an active function. -/
+/-- *Clarke's derivative of a finite maximum.* If finitely many functions are continuous at
+{lean}`x` and those active at {lean}`x` are strictly differentiable there, Clarke's generalized
+directional derivative of their maximum is the largest directional derivative of an active function.
+-/
 theorem clarkeDirDeriv_iSup_eq (hc : ∀ i, ContinuousAt (f i) x)
     (hf : ∀ i, f i x = ⨆ j, f j x → HasStrictFDerivAt (f i) (f' i) x) (v : E) :
     clarkeDirDeriv (fun y ↦ ⨆ i, f i y) x v =
@@ -101,9 +108,9 @@ theorem clarkeDirDeriv_iSup_eq (hc : ∀ i, ContinuousAt (f i) x)
           linarith [hi.out]
       _ ≤ clarkeDirDeriv F x v := limsup_slope_le_clarkeDirDeriv
 
-/-- **The max rule** (Clarke, Corollary 10.23, p. 206). If finitely many functions are continuous
-at `x` and those active at `x` are strictly differentiable there, the generalized gradient of
-their maximum at `x` is the convex hull of the derivatives of the active functions. -/
+/-- *The max rule* (Clarke, Corollary 10.23, p. 206). If finitely many functions are continuous at
+{lean}`x` and those active at {lean}`x` are strictly differentiable there, the generalized gradient
+of their maximum at {lean}`x` is the convex hull of the derivatives of the active functions. -/
 theorem clarkeSubdiff_iSup_eq_convexHull (hc : ∀ i, ContinuousAt (f i) x)
     (hf : ∀ i, f i x = ⨆ j, f j x → HasStrictFDerivAt (f i) (f' i) x) :
     clarkeSubdiff (fun y ↦ ⨆ i, f i y) x = convexHull ℝ (f' '' {i | f i x = ⨆ j, f j x}) := by

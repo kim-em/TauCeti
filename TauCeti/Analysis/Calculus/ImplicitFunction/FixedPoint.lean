@@ -8,39 +8,48 @@ module
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
 public import Mathlib.Dynamics.FixedPoints.Basic
 import Mathlib.Analysis.Normed.Ring.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth dependence of fixed points on a parameter
 
-Let `Φ : E₁ × E₂ → E₂` be a family of self-maps `Φ (x, ·)` of a Banach space `E₂`, parametrized
-by a Banach space `E₁` and of class `C^n` at a point `u = (x₀, y₀)` with `Φ u = y₀`. If the fixed
-point `y₀` of `Φ (x₀, ·)` is nondegenerate, in the sense that `1 - ∂₂Φ(u)` is invertible, then the
-fixed points of `Φ (x, ·)` near `y₀` form, for `x` near `x₀`, the graph of a map `ψ` of class `C^n`
-at `x₀` (`ContDiffAt.exists_contDiffAt_and_eventually_apply_eq_iff`). This is the implicit function
-theorem `ContDiffAt.implicitFunction` for the equation `y - Φ (x, y) = 0`. On a
+Let $`\Phi : E_1 \times E_2 \to E_2` be a family of self-maps $`\Phi (x, \cdot)` of a Banach space
+$`E_2`, parametrized by a Banach space $`E_1` and of class $`C^n` at a point $`u = (x_0, y_0)` with
+$`\Phi u = y_0`. If the fixed point $`y_0` of $`\Phi (x_0, \cdot)` is nondegenerate, in the sense
+that $`1 - \partial_2 \Phi(u)` is invertible, then the fixed points of $`\Phi (x, \cdot)` near
+$`y_0` form, for $`x` near $`x_0`, the graph of a map $`\psi` of class $`C^n` at $`x_0`
+({forward}`ContDiffAt.exists_contDiffAt_and_eventually_apply_eq_iff`). This is the implicit function
+theorem {name}`ContDiffAt.implicitFunction` for the equation $`y - \Phi (x, y) = 0`. On a
 finite-dimensional manifold, where nondegeneracy is a condition on eigenvalues, the same
-continuation is `TauCeti.IsNondegenerateFixedPt.exists_contMDiffAt_fixedPt_continuation`; here the
-spaces may be infinite dimensional, as for fixed-point formulations of nonlinear elliptic equations.
+continuation is
+{name (scope := "TauCeti.Geometry.Manifold.MFDeriv.Parametric.FixedPoint")}`TauCeti.IsNondegenerateFixedPt.exists_contMDiffAt_fixedPt_continuation`;
+here the spaces may be infinite dimensional, as for fixed-point formulations of nonlinear elliptic
+equations.
 
-The hypothesis holds when `‖∂₂Φ(u)‖ < 1`, since then `1 - ∂₂Φ(u)` is inverted by its Neumann series
-(`ContDiffAt.exists_contDiffAt_and_eventually_apply_eq_iff_of_norm_lt_one`). This is the case of a
-family of contractions with constant `c < 1`, whose fixed points are therefore not only unique
-but depend on the parameter as smoothly as the family does. Any map `S` that picks out the fixed
-points of `Φ (x, ·)` near `u` therefore agrees near `x₀` with `ψ`, and is `C^n` at `x₀`
-(`ContDiffAt.contDiffAt_of_isFixedPt_of_norm_lt_one`). The derivative bound holds in particular
-when `Φ (x₀, ·)` contracts the points near `y₀` towards `y₀` with a constant `K < 1`
-(`ContDiffAt.contDiffAt_of_isFixedPt_of_norm_sub_le`), the situation of a fixed point found by the
-contraction principle, where `S x` is the unique fixed point of `Φ (x, ·)` in a ball.
+The hypothesis holds when $`\|\partial_2 \Phi(u)\| < 1`, since then $`1 - \partial_2 \Phi(u)` is
+inverted by its Neumann series
+({forward}`ContDiffAt.exists_contDiffAt_and_eventually_apply_eq_iff_of_norm_lt_one`). This is the
+case of a family of contractions with constant $`c < 1`, whose fixed points are therefore not only
+unique but depend on the parameter as smoothly as the family does. Any map $`S` that picks out the
+fixed points of $`\Phi (x, \cdot)` near $`u` therefore agrees near $`x_0` with $`\psi`, and is
+$`C^n` at $`x_0` ({forward}`ContDiffAt.contDiffAt_of_isFixedPt_of_norm_lt_one`). The derivative
+bound holds in particular when $`\Phi (x_0, \cdot)` contracts the points near $`y_0` towards $`y_0`
+with a constant $`K < 1` ({forward}`ContDiffAt.contDiffAt_of_isFixedPt_of_norm_sub_le`), the
+situation of a fixed point found by the contraction principle, where $`S(x)` is the unique fixed
+point of $`\Phi (x, \cdot)` in a ball.
 
 ## Main results
 
-* `ContDiffAt.exists_contDiffAt_and_eventually_apply_eq_iff`: a nondegenerate fixed point of a
-  `C^n` family continues to a `C^n` family of fixed points, which are all the fixed points nearby.
-* `ContDiffAt.exists_contDiffAt_and_eventually_apply_eq_iff_of_norm_lt_one`: the same when the
-  partial derivative in the fixed-point variable has norm less than one.
-* `ContDiffAt.contDiffAt_of_isFixedPt_of_norm_lt_one`,
-  `ContDiffAt.contDiffAt_of_isFixedPt_of_norm_sub_le`: a map selecting the fixed points near such
-  a fixed point is `C^n`.
+* {forward}`ContDiffAt.exists_contDiffAt_and_eventually_apply_eq_iff`: a nondegenerate fixed point
+  of a $`C^n` family continues to a $`C^n` family of fixed points, which are all the fixed points
+  nearby.
+* {forward}`ContDiffAt.exists_contDiffAt_and_eventually_apply_eq_iff_of_norm_lt_one`: the same when
+  the partial derivative in the fixed-point variable has norm less than one.
+* {forward}`ContDiffAt.contDiffAt_of_isFixedPt_of_norm_lt_one`,
+  {forward}`ContDiffAt.contDiffAt_of_isFixedPt_of_norm_sub_le`: a map selecting the fixed points
+  near such a fixed point is $`C^n`.
 -/
 
 public section
@@ -54,10 +63,11 @@ variable {𝕜 : Type*} [RCLike 𝕜]
 
 namespace ContDiffAt
 
-/-- **Smooth continuation of a nondegenerate fixed point.** Let `Φ : E₁ × E₂ → E₂` be `C^n` at
-`u`, `n ≠ 0`, with `Φ u = u.2`, and let `1 - ∂₂Φ(u)` be invertible. Then there is a map `ψ`, of
-class `C^n` at `u.1`, with `ψ u.1 = u.2`, such that near `u` the fixed points of the maps
-`Φ (x, ·)` are exactly the points `(x, ψ x)`. -/
+/-- *Smooth continuation of a nondegenerate fixed point.* Let $`\Phi : E_1 \times E_2 \to E_2` be
+$`C^n` at {lean}`u`, $`n \ne 0`, with {lean}`Φ u = u.2`, and let $`1 - \partial_2 \Phi(u)` be
+invertible. Then there is a map $`\psi`, of class $`C^n` at {lean}`u.1`, with $`\psi` mapping
+{lean}`u.1` to {lean}`u.2`, such that near {lean}`u` the fixed points of the maps $`\Phi (x, \cdot)`
+are exactly the points $`(x, \psi x)`. -/
 theorem exists_contDiffAt_and_eventually_apply_eq_iff (hΦ : ContDiffAt 𝕜 n Φ u) (hn : n ≠ 0)
     (hu : Φ u = u.2)
     (hinv : (ContinuousLinearMap.id 𝕜 E₂ - fderiv 𝕜 Φ u ∘L .inr 𝕜 E₁ E₂).IsInvertible) :
@@ -78,10 +88,11 @@ theorem exists_contDiffAt_and_eventually_apply_eq_iff (hΦ : ContDiffAt 𝕜 n �
   rw [← hv]
   simp only [hf_def, hu, sub_self, sub_eq_zero, eq_comm]
 
-/-- **Smooth continuation of the fixed point of a contraction.** Let `Φ : E₁ × E₂ → E₂` be `C^n`
-at `u`, `n ≠ 0`, with `Φ u = u.2`, and let the partial derivative `∂₂Φ(u)` have norm less than
-one. Then there is a map `ψ`, of class `C^n` at `u.1`, with `ψ u.1 = u.2`, such that near `u` the
-fixed points of the maps `Φ (x, ·)` are exactly the points `(x, ψ x)`. -/
+/-- *Smooth continuation of the fixed point of a contraction.* Let $`\Phi : E_1 \times E_2 \to E_2`
+be $`C^n` at {lean}`u`, $`n \ne 0`, with {lean}`Φ u = u.2`, and let the partial derivative
+$`\partial_2 \Phi(u)` have norm less than one. Then there is a map $`\psi`, of class $`C^n` at
+{lean}`u.1`, with $`\psi` mapping {lean}`u.1` to {lean}`u.2`, such that near {lean}`u` the fixed
+points of the maps $`\Phi (x, \cdot)` are exactly the points $`(x, \psi x)`. -/
 theorem exists_contDiffAt_and_eventually_apply_eq_iff_of_norm_lt_one (hΦ : ContDiffAt 𝕜 n Φ u)
     (hn : n ≠ 0) (hu : Φ u = u.2) (hnorm : ‖fderiv 𝕜 Φ u ∘L .inr 𝕜 E₁ E₂‖ < 1) :
     ∃ ψ : E₁ → E₂, ψ u.1 = u.2 ∧ ContDiffAt 𝕜 n ψ u.1 ∧
@@ -96,10 +107,11 @@ theorem exists_contDiffAt_and_eventually_apply_eq_iff_of_norm_lt_one (hΦ : Cont
 
 variable {x₀ : E₁} {y₀ : E₂} {S : E₁ → E₂}
 
-/-- **Smooth dependence of a fixed point on a parameter.** Let `Φ : E₁ × E₂ → E₂` be `C^n`,
-`n ≠ 0`, at `(x₀, y₀)`, where `y₀` is a fixed point of `Φ (x₀, ·)` at which the partial
-derivative of `Φ` in the second variable has norm less than `1`. If `S x` is the only fixed point
-of `Φ (x, ·)` near `y₀`, for `x` near `x₀`, then `S` is `C^n` at `x₀`. -/
+/-- *Smooth dependence of a fixed point on a parameter.* Let $`\Phi : E_1 \times E_2 \to E_2` be
+$`C^n`, $`n \ne 0`, at $`(x_0, y_0)`, where {lean}`y₀` is a fixed point of $`\Phi (x_0, \cdot)` at
+which the partial derivative of {lean}`Φ` in the second variable has norm less than $`1`. If $`S(x)`
+is the only fixed point of $`\Phi (x, \cdot)` near {lean}`y₀`, for $`x` near {lean}`x₀`, then
+{lean}`S` is $`C^n` at {lean}`x₀`. -/
 theorem contDiffAt_of_isFixedPt_of_norm_lt_one (hΦ : ContDiffAt 𝕜 n Φ (x₀, y₀)) (hn : n ≠ 0)
     (hy₀ : Function.IsFixedPt (fun y ↦ Φ (x₀, y)) y₀)
     (hlt : ‖fderiv 𝕜 Φ (x₀, y₀) ∘L .inr 𝕜 E₁ E₂‖ < 1)
@@ -114,10 +126,11 @@ theorem contDiffAt_of_isFixedPt_of_norm_lt_one (hΦ : ContDiffAt 𝕜 n Φ (x₀
   filter_upwards [hψt.eventually (hψeq.and hS)] with x hx
   exact hx.2 (hx.1.2 rfl)
 
-/-- **Smooth dependence of the fixed point of a contraction on a parameter.** Let
-`Φ : E₁ × E₂ → E₂` be `C^n`, `n ≠ 0`, at `(x₀, y₀)`, where `y₀` is a fixed point of `Φ (x₀, ·)`
-and `‖Φ (x₀, y) - y₀‖ ≤ K ‖y - y₀‖` for `y` near `y₀`, with `K < 1`. If `S x` is the only fixed
-point of `Φ (x, ·)` near `y₀`, for `x` near `x₀`, then `S` is `C^n` at `x₀`. -/
+/-- *Smooth dependence of the fixed point of a contraction on a parameter.* Let
+$`\Phi : E_1 \times E_2 \to E_2` be $`C^n`, $`n \ne 0`, at $`(x_0, y_0)`, where {lean}`y₀` is a
+fixed point of $`\Phi (x_0, \cdot)` and $`\|\Phi (x_0, y) - y_0\| \le K \|y - y_0\|` for $`y` near
+{lean}`y₀`, with $`K < 1`. If $`S(x)` is the only fixed point of $`\Phi (x, \cdot)` near {lean}`y₀`,
+for $`x` near {lean}`x₀`, then {lean}`S` is $`C^n` at {lean}`x₀`. -/
 theorem contDiffAt_of_isFixedPt_of_norm_sub_le (hΦ : ContDiffAt 𝕜 n Φ (x₀, y₀)) (hn : n ≠ 0)
     (hy₀ : Function.IsFixedPt (fun y ↦ Φ (x₀, y)) y₀) {K : ℝ} (hK : K < 1)
     (hK' : ∀ᶠ y in 𝓝 y₀, ‖Φ (x₀, y) - Φ (x₀, y₀)‖ ≤ K * ‖y - y₀‖)

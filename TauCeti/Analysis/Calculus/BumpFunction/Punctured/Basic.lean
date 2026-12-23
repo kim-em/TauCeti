@@ -8,18 +8,22 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth self-maps of a punctured space
 
-Near a nonzero point `ξ₀` of a real normed space, the identity extends to a smooth self-map of
-the whole space that never takes the value `0`
-(`TauCeti.exists_contDiff_ne_zero_eventuallyEq_id`). Precomposing with it turns a function that is
-smooth away from `0` into a smooth function on the whole space with the same germ at `ξ₀`, without
-assuming that the space carries smooth bump functions.
+Near a nonzero point $`\xi_0` of a real normed space, the identity extends to a smooth self-map of
+the whole space that never takes the value $`0`
+({forward}`TauCeti.exists_contDiff_ne_zero_eventuallyEq_id`). Precomposing with it turns a function
+that is smooth away from $`0` into a smooth function on the whole space with the same germ at
+$`\xi_0`, without assuming that the space carries smooth bump functions.
 
-The map is `ξ ↦ ξ₀ + s(ξ) • (ξ - ξ₀)`, where `s` is a smooth transition from `0` to `1` in the
-value of a norming functional of `ξ₀` (`exists_dual_vector`, `Real.smoothTransition`).
+The map is $`\xi \mapsto \xi_0 + s(\xi) \cdot (\xi - \xi_0)`, where $`s` is a smooth transition from
+$`0` to $`1` in the value of a norming functional of $`\xi_0` ({name}`exists_dual_vector`,
+{name}`Real.smoothTransition`).
 -/
 
 public section
@@ -31,7 +35,7 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **A smooth self-map of the punctured space.** Near a nonzero point `ξ₀`, the identity agrees
+/-- *A smooth self-map of the punctured space.* Near a nonzero point {lean}`ξ₀`, the identity agrees
 with a smooth self-map of the whole space that never vanishes. -/
 theorem exists_contDiff_ne_zero_eventuallyEq_id {ξ₀ : E} (hξ₀ : ξ₀ ≠ 0) :
     ∃ g : E → E, ContDiff ℝ ∞ g ∧ (∀ ξ, g ξ ≠ 0) ∧ g =ᶠ[𝓝 ξ₀] id := by

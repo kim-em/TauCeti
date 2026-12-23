@@ -21,25 +21,31 @@ import TauCeti.Analysis.Calculus.FDeriv.Comp
 import TauCeti.Analysis.Calculus.FDeriv.Adjugate
 import TauCeti.Analysis.Matrix.Normed
 import TauCeti.LinearAlgebra.Complex.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of inversion and maps precomposed with inversion
 
 Precomposition with inversion of a map out of a normed field is treated in
-`TauCeti.Analysis.Calculus.FDeriv.Comp` (`TauCeti.fderiv_comp_inv_apply`,
-`TauCeti.norm_fderiv_comp_inv`), which this file imports.
+{module}`TauCeti.Analysis.Calculus.FDeriv.Comp` ({name}`TauCeti.fderiv_comp_inv_apply`,
+{name}`TauCeti.norm_fderiv_comp_inv`), which this file imports.
 
-For an invertible finite matrix, inversion has differential `H ↦ -(A⁻¹ * H * A⁻¹)`.
-Matrices carry the operator norm, and the scalar field need not be complete.
+For an invertible finite matrix, inversion has differential
+$`H \mapsto -(A^{-1} \cdot H \cdot A^{-1})`. Matrices carry the operator norm, and the scalar field
+need not be complete.
 
-Over `ℂ` as a real plane, multiplication by `-(w ^ 2)⁻¹` commutes with `I`, so inversion preserves
-the Cauchy--Riemann equation `∂ₜu = A ∂ₛu` for an operator `A` with `A² = -1`
-(`TauCeti.fderiv_comp_inv_apply_I_eq`).
+Over $`\mathbb{C}` as a real plane, multiplication by $`-(w^2)^{-1}` commutes with $`I`, so
+inversion preserves the Cauchy--Riemann equation $`\partial_t u = A \partial_s u` for an operator
+$`A` with $`A^2 = -1` ({forward}`TauCeti.fderiv_comp_inv_apply_I_eq`).
 
-The map `w ↦ -w⁻¹` has derivative `(w ^ 2)⁻¹` at `w ≠ 0` (`TauCeti.hasDerivAt_neg_inv`). Unlike
-the inversion, over `ℂ` it maps the closed upper half-plane to itself, so it is the coordinate in
-which the end at infinity of a half-plane is read off near zero, with derivatives taken within sets
-(`TauCeti.fderivWithin_comp_neg_inv_apply`, `TauCeti.fderivWithin_comp_neg_inv_apply_I_eq`).
+The map $`w \mapsto -w^{-1}` has derivative $`(w^2)^{-1}` at $`w \ne 0`
+({forward}`TauCeti.hasDerivAt_neg_inv`). Unlike the inversion, over $`\mathbb{C}` it maps the closed
+upper half-plane to itself, so it is the coordinate in which the end at infinity of a half-plane is
+read off near zero, with derivatives taken within sets
+({forward}`TauCeti.fderivWithin_comp_neg_inv_apply`,
+{forward}`TauCeti.fderivWithin_comp_neg_inv_apply_I_eq`).
 -/
 
 public section
@@ -51,7 +57,7 @@ namespace Matrix
 
 attribute [local instance] Matrix.linftyOpTopologicalSpace
 
-/-- At an invertible matrix, inversion has differential `H ↦ -(A⁻¹ * H * A⁻¹)`.
+/-- At an invertible matrix, inversion has differential $`H \mapsto -(A^{-1} \cdot H \cdot A^{-1})`.
 No scalar completeness assumption is needed. -/
 theorem hasFDerivAt_inv {𝕜 ι : Type*} [NontriviallyNormedField 𝕜] [Fintype ι]
     [DecidableEq ι] {A : Matrix ι ι 𝕜} (hdet : IsUnit A.det) :
@@ -100,9 +106,10 @@ namespace TauCeti
 variable {𝕜 𝕜' F : Type*} [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜']
   [NormedAlgebra 𝕜 𝕜'] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Inversion preserves the Cauchy--Riemann equation.** If `u` solves `∂ₜu = A ∂ₛu` at `w⁻¹`,
-where `A` squares to `-1`, then the inverted map `w ↦ u w⁻¹` solves it at `w ≠ 0`: the
-differential of the inversion is multiplication by `-w⁻²`, which commutes with `I`. -/
+/-- *Inversion preserves the Cauchy--Riemann equation.* If {lean}`u` solves
+$`\partial_t u = A \partial_s u` at $`w^{-1}`, where {lean}`A` squares to $`-1`, then the inverted
+map $`w \mapsto u w^{-1}` solves it at $`w \ne 0`: the differential of the inversion is
+multiplication by $`-w^{-2}`, which commutes with $`I`. -/
 theorem fderiv_comp_inv_apply_I_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {u : ℂ → E} {A : E →L[ℝ] E} {w : ℂ} (hw : w ≠ 0)
     (hCR : fderiv ℝ u w⁻¹ Complex.I = A (fderiv ℝ u w⁻¹ 1)) (hA : ∀ v, A (A v) = -v) :
@@ -110,14 +117,14 @@ theorem fderiv_comp_inv_apply_I_eq {E : Type*} [NormedAddCommGroup E] [NormedSpa
   rw [fderiv_comp_inv_apply hw, fderiv_comp_inv_apply hw, mul_one]
   exact (fderiv ℝ u w⁻¹ : ℂ →ₗ[ℝ] E).apply_mul_I_eq_of_apply_I_eq (A := A) hCR hA _
 
-/-- The map `w ↦ -w⁻¹` has derivative `(w ^ 2)⁻¹` at `w ≠ 0`. -/
+/-- The map $`w \mapsto -w^{-1}` has derivative $`(w^2)^{-1}` at $`w \ne 0`. -/
 theorem hasDerivAt_neg_inv {w : 𝕜'} (hw : w ≠ 0) : HasDerivAt (fun w : 𝕜' ↦ -w⁻¹) (w ^ 2)⁻¹ w :=
   (hasDerivAt_inv hw).fun_neg.congr_deriv (neg_neg _)
 
-/-- The derivative within `s` of `w ↦ u (-w⁻¹)` at `w ≠ 0` is the derivative of `u` within `t` at
-`-w⁻¹` precomposed with multiplication by `(w ^ 2)⁻¹`, the derivative of `w ↦ -w⁻¹`, when this map
-sends `s` into `t`, `u` is differentiable within `t` at `-w⁻¹`, and `s` has unique derivatives
-at `w`. -/
+/-- The derivative within {lean}`s` of $`w \mapsto u (-w^{-1})` at $`w \ne 0` is the derivative of
+{lean}`u` within {lean}`t` at $`-w^{-1}` precomposed with multiplication by $`(w^2)^{-1}`, the
+derivative of $`w \mapsto -w^{-1}`, when this map sends {lean}`s` into {lean}`t`, {lean}`u` is
+differentiable within {lean}`t` at $`-w^{-1}`, and {lean}`s` has unique derivatives at {lean}`w`. -/
 theorem fderivWithin_comp_neg_inv_apply {u : 𝕜' → F} {s t : Set 𝕜'} {w : 𝕜'} (hw : w ≠ 0)
     (hu : DifferentiableWithinAt 𝕜 u t (-w⁻¹)) (hst : Set.MapsTo (fun w ↦ -w⁻¹) s t)
     (hs : UniqueDiffWithinAt 𝕜 s w) (h : 𝕜') :
@@ -131,11 +138,11 @@ theorem fderivWithin_comp_neg_inv_apply {u : 𝕜' → F} {s t : Set 𝕜'} {w :
   rw [hv.fderivWithin hs]
   simp [mul_comm]
 
-/-- **The map `w ↦ -w⁻¹` preserves the Cauchy--Riemann equation.** If `u` solves
-`∂ₜu = A ∂ₛu` at `-w⁻¹`, with derivatives within `t` and `A` squaring to `-1`, then
-`w ↦ u (-w⁻¹)` solves it at `w ≠ 0`, with derivatives within `s`, under the hypotheses of
-`TauCeti.fderivWithin_comp_neg_inv_apply`: the derivative of `w ↦ -w⁻¹` is multiplication by
-`(w ^ 2)⁻¹`, which commutes with `I`. -/
+/-- *The map $`w \mapsto -w^{-1}` preserves the Cauchy--Riemann equation.* If {lean}`u` solves
+$`\partial_t u = A \partial_s u` at $`-w^{-1}`, with derivatives within {lean}`t` and {lean}`A`
+squaring to $`-1`, then $`w \mapsto u (-w^{-1})` solves it at $`w \ne 0`, with derivatives within
+{lean}`s`, under the hypotheses of {name}`TauCeti.fderivWithin_comp_neg_inv_apply`: the derivative
+of $`w \mapsto -w^{-1}` is multiplication by $`(w^2)^{-1}`, which commutes with $`I`. -/
 theorem fderivWithin_comp_neg_inv_apply_I_eq {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {u : ℂ → E} {A : E →L[ℝ] E} {s t : Set ℂ} {w : ℂ} (hw : w ≠ 0)
     (hu : DifferentiableWithinAt ℝ u t (-w⁻¹)) (hst : Set.MapsTo (fun w ↦ -w⁻¹) s t)

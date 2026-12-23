@@ -13,32 +13,36 @@ import TauCeti.Analysis.Calculus.Hardy.GroundState
 import TauCeti.Analysis.InnerProductSpace.NormPow
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hardy's inequality with a logarithmic remainder
 
-For a real `C¹` function supported in a compact subset of the punctured ball of radius `R`,
-`ContDiff.hardy_log_remainder` strengthens the inverse-square Hardy inequality by adding
-`(1/4) ∫ u² / (‖x‖² log²(R / ‖x‖))` on the left. In dimension two this term alone gives a
-nontrivial lower bound on the Dirichlet energy.
-`ContDiff.hardy_log_remainder_of_forall_norm_ne_abs` proves the same inequality for every real
-`R` and every compactly supported `u` vanishing near the origin whose support misses the sphere
-`‖x‖ = |R|`, for instance on exterior domains.
+For a real $`C^1` function supported in a compact subset of the punctured ball of radius $`R`,
+{forward}`ContDiff.hardy_log_remainder` strengthens the inverse-square Hardy inequality by adding
+$`\frac{1}{4} \int \frac{u^2}{\|x\|^2 \log^2(R / \|x\|)}` on the left. In dimension two this term
+alone gives a nontrivial lower bound on the Dirichlet energy.
+{forward}`ContDiff.hardy_log_remainder_of_forall_norm_ne_abs` proves the same inequality for every
+real $`R` and every compactly supported $`u` vanishing near the origin whose support misses the
+sphere $`\|x\| = |R|`, for instance on exterior domains.
 
-The vector field form of Hardy's inequality (`ContDiff.hardy_vectorField_le`) bounds the
-integral of `(div F - ‖F‖²) u²` by the energy. The choice
-`F(x) = (b + 1/(2L)) x / ‖x‖²`, where `b = (n - 2)/2` and `L = log(R / ‖x‖)`, gives both
-weights at once. The terms linear in `1/L` cancel, leaving `(b² + 1/(4L²)) / ‖x‖²`.
-For `R = 0` the logarithmic term is `0` by the conventions of division by zero, and the
-inequality is Hardy's, by the ground state identity (`TauCeti.groundState_identity`).
+The vector field form of Hardy's inequality ({name}`ContDiff.hardy_vectorField_le`) bounds the
+integral of $`(\operatorname{div} F - \|F\|^2) u^2` by the energy. The choice
+$`F(x) = \left(b + \frac{1}{2L}\right) \frac{x}{\|x\|^2}`, where $`b = (n - 2)/2` and
+$`L = \log(R / \|x\|)`, gives both weights at once. The terms linear in $`1/L` cancel, leaving
+$`\left(b^2 + \frac{1}{4L^2}\right) / \|x\|^2`. For $`R = 0` the logarithmic term is $`0` by the
+conventions of division by zero, and the inequality is Hardy's, by the ground state identity
+({name}`TauCeti.groundState_identity`).
 
 ## References
 
-* R. L. Frank, *Sobolev inequalities and uncertainty principles in mathematical physics, part I*,
+* R. L. Frank, _Sobolev inequalities and uncertainty principles in mathematical physics, part I_,
   lecture notes, LMU Munich, 2011, Lemma 1.5 and the proof of Theorem 1.4: the ground state
-  substitution `u = ω v` for Hardy's inequality. It gives the case `R = 0` here, and it suggests
-  the field: for `L > 0`, `F = -∇ω / ω` with `ω = ‖x‖ ^ (-b) L ^ (1/2)`. The logarithmic
-  remainder itself is not taken from the notes.
+  substitution $`u = \omega v` for Hardy's inequality. It gives the case $`R = 0` here, and it
+  suggests the field: for $`L > 0`, $`F = -\nabla\omega / \omega` with
+  $`\omega = \|x\|^{-b} L^{1/2}`. The logarithmic remainder itself is not taken from the notes.
 -/
 
 public section
@@ -77,11 +81,11 @@ private theorem trace_fderiv_logHardyField_sub_norm_sq {R : ℝ} {x : E} (hx : x
 
 variable [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **Hardy's inequality with a logarithmic remainder**, for every real `R` such that the sphere
-of radius `|R|` misses the support. For a real `C¹` function with compact support away from the
-origin and from the sphere `‖x‖ = |R|`, the Dirichlet energy controls both the inverse-square term
-and the logarithmic correction with coefficient `1/4`. For `R = 0` the logarithmic term is `0` by
-the conventions of division by zero. The measure can be any additive Haar measure. -/
+/-- *Hardy's inequality with a logarithmic remainder*, for every real {lean}`R` such that the sphere
+of radius $`|R|` misses the support. For a real $`C^1` function with compact support away from the
+origin and from the sphere $`\|x\| = |R|`, the Dirichlet energy controls both the inverse-square
+term and the logarithmic correction with coefficient $`1/4`. For $`R = 0` the logarithmic term is
+$`0` by the conventions of division by zero. The measure can be any additive Haar measure. -/
 theorem _root_.ContDiff.hardy_log_remainder_of_forall_norm_ne_abs {R : ℝ} {u : E → ℝ}
     (hu : ContDiff ℝ 1 u) (hc : HasCompactSupport u) (h0 : (0 : E) ∉ tsupport u)
     (hR : ∀ x ∈ tsupport u, ‖x‖ ≠ |R|) :
@@ -132,9 +136,9 @@ theorem _root_.ContDiff.hardy_log_remainder_of_forall_norm_ne_abs {R : ℝ} {u :
     ring
   · simp [image_eq_zero_of_notMem_tsupport hx]
 
-/-- **Hardy's inequality with a logarithmic remainder.** For a real `C¹` function supported
-inside the ball of radius `R` and vanishing near the origin, the Dirichlet energy controls
-both the inverse-square term and the logarithmic correction with coefficient `1/4`.
+/-- *Hardy's inequality with a logarithmic remainder.* For a real $`C^1` function supported
+inside the ball of radius {lean}`R` and vanishing near the origin, the Dirichlet energy controls
+both the inverse-square term and the logarithmic correction with coefficient $`1/4`.
 The measure can be any additive Haar measure. -/
 theorem _root_.ContDiff.hardy_log_remainder {R : ℝ} {u : E → ℝ} (hu : ContDiff ℝ 1 u)
     (h0 : (0 : E) ∉ tsupport u) (hR : tsupport u ⊆ Metric.ball 0 R) :

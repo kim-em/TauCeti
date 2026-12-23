@@ -7,19 +7,22 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth operations on continuous multilinear maps
 
 Mathlib bundles multilinear pullback as the continuous multilinear operator
-`ContinuousMultilinearMap.compContinuousLinearMapContinuousMultilinear`.
+{name}`ContinuousMultilinearMap.compContinuousLinearMapContinuousMultilinear`.
 Applying the same continuous linear map in every input slot gives an operator-valued
-function that is smooth at every order, including the analytic order `ω`.
+function that is smooth at every order, including the analytic order $`\omega`.
 
 Flipping the arguments of a multilinear map with values in operators,
-`ContinuousMultilinearMap.flipLinear`, is the inverse of the continuous linear equivalence
-`ContinuousLinearMap.flipMultilinearEquiv`, so it preserves the regularity of a family of such
-maps (`ContDiffAt.continuousMultilinearMap_flipLinear`).
+{name}`ContinuousMultilinearMap.flipLinear`, is the inverse of the continuous linear equivalence
+{name}`ContinuousLinearMap.flipMultilinearEquiv`, so it preserves the regularity of a family of such
+maps ({forward}`ContDiffAt.continuousMultilinearMap_flipLinear`).
 -/
 
 public section
@@ -34,7 +37,7 @@ variable {𝕜 E F G ι : Type*} [NontriviallyNormedField 𝕜]
 namespace ContinuousMultilinearMap
 
 /-- Pulling back continuous multilinear maps along the same continuous linear map in every
-input slot is smooth as an operator-valued function, at every order including `ω`. -/
+input slot is smooth as an operator-valued function, at every order including $`\omega`. -/
 theorem contDiff_compContinuousLinearMapContinuousMultilinear_diagonal (n : WithTop ℕ∞) :
     ContDiff 𝕜 n (fun f : E →L[𝕜] F ↦
       compContinuousLinearMapContinuousMultilinear
@@ -45,8 +48,8 @@ theorem contDiff_compContinuousLinearMapContinuousMultilinear_diagonal (n : With
 
 end ContinuousMultilinearMap
 
-/-- Flipping the arguments of a `C^n` family of multilinear maps with values in operators gives a
-`C^n` family of operators with values in multilinear maps. -/
+/-- Flipping the arguments of a $`C^n` family of multilinear maps with values in operators gives a
+$`C^n` family of operators with values in multilinear maps. -/
 theorem ContDiffAt.continuousMultilinearMap_flipLinear {X : Type*} [NormedAddCommGroup X]
     [NormedSpace 𝕜 X] {M : ι → Type*} [∀ i, NormedAddCommGroup (M i)] [∀ i, NormedSpace 𝕜 (M i)]
     {Φ : X → ContinuousMultilinearMap 𝕜 M (F →L[𝕜] G)} {x : X} {n : ℕ∞ω}

@@ -10,27 +10,32 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Analysis.Calculus.IteratedFDeriv.RingInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds on the derivatives of the inverse of a homeomorphism
 
-Let `e` be a `C^n` homeomorphism of a Banach space `E` whose differential `L x` at every point is
-invertible with `‖(L x)⁻¹‖ ≤ b`, and whose derivatives of orders `1` to `n` are bounded by `M`.
-Then the derivatives of `e⁻¹` of orders `1` to `n` are bounded by a constant depending only on
-`n`, `b` and `M` (`TauCeti.exists_norm_iteratedFDeriv_homeomorph_symm_le`).
+Let $`e` be a $`C^n` homeomorphism of a Banach space $`E` whose differential $`L(x)` at every point
+is invertible with $`\|(L x)^{-1}\| \le b`, and whose derivatives of orders $`1` to $`n` are bounded
+by $`M`. Then the derivatives of $`e^{-1}` of orders $`1` to $`n` are bounded by a constant
+depending only on $`n`, $`b` and $`M`
+({forward}`TauCeti.exists_norm_iteratedFDeriv_homeomorph_symm_le`).
 
-The differential of `e⁻¹` is `Ring.inverse ∘ De ∘ e⁻¹`
-(`TauCeti.fderiv_homeomorph_symm_eq_ringInverse`). The derivatives of `Ring.inverse` at a unit
-are controlled by the norm of its inverse (`TauCeti.norm_iteratedFDeriv_ringInverse_le`) and
-those of `De` by those of `e`, so the chain-rule bounds for composites
-(`TauCeti.norm_iteratedFDeriv_comp_le_factorial_mul_pow`,
-`TauCeti.norm_iteratedFDeriv_comp_le_of_contDiffAt`) bound the derivative of order `j + 1` of
-`e⁻¹` by its derivatives of orders `1` to `j`; an induction on `j` gives the bound.
+The differential of $`e^{-1}` is $`\operatorname{inverse} \circ De \circ e^{-1}`
+({name}`TauCeti.fderiv_homeomorph_symm_eq_ringInverse`). The derivatives of {name}`Ring.inverse` at
+a unit are controlled by the norm of its inverse
+({name}`TauCeti.norm_iteratedFDeriv_ringInverse_le`) and those of $`De` by those of $`e`, so the
+chain-rule bounds for composites ({name}`TauCeti.norm_iteratedFDeriv_comp_le_factorial_mul_pow`,
+{name}`TauCeti.norm_iteratedFDeriv_comp_le_of_contDiffAt`) bound the derivative of order $`j + 1` of
+$`e^{-1}` by its derivatives of orders $`1` to $`j`; an induction on $`j` gives the bound.
 
 ## Main results
 
-* `TauCeti.exists_norm_iteratedFDeriv_homeomorph_symm_le`: uniform bounds on the derivatives of
-  the inverse of a homeomorphism with uniformly invertible differential and bounded derivatives.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_homeomorph_symm_le`: uniform bounds on the
+  derivatives of the inverse of a homeomorphism with uniformly invertible differential and bounded
+  derivatives.
 -/
 
 public section
@@ -42,7 +47,8 @@ namespace TauCeti
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [CompleteSpace E]
 
-/-- The bounds on the derivatives of the inverse of orders `1` to `j`, by induction on `j`. -/
+/-- The bounds on the derivatives of the inverse of orders $`1` to {lean}`j`, by induction on
+{lean}`j`. -/
 private theorem exists_norm_iteratedFDeriv_homeomorph_symm_le_aux (n : ℕ) (b M : ℝ) (j : ℕ) :
     ∃ K, ∀ (e : E ≃ₜ E) (L : E → E ≃L[𝕜] E), (∀ x, HasFDerivAt e (L x : E →L[𝕜] E) x) →
       (∀ x, ‖((L x).symm : E →L[𝕜] E)‖ ≤ b) → ContDiff 𝕜 n e →
@@ -85,11 +91,11 @@ private theorem exists_norm_iteratedFDeriv_homeomorph_symm_le_aux (n : ℕ) (b M
     · exact (pow_le_pow_left₀ (norm_nonneg _) ((hb _).trans (le_max_right _ _)) _).trans
         (pow_le_pow_right₀ (le_max_left _ _) (by omega))
 
-/-- **Bounds on the derivatives of the inverse of a homeomorphism.** There is a constant `K`,
-depending only on `n`, `b` and `M`, such that for every `C^n` homeomorphism `e` of `E` with
-differential `L x` at every `x`, where `‖(L x)⁻¹‖ ≤ b` and the derivatives of `e` of orders `1` to
-`n` are bounded by `M`, the derivatives of `e⁻¹` of orders `1` to `n` are bounded by `K`
-everywhere. -/
+/-- *Bounds on the derivatives of the inverse of a homeomorphism.* There is a constant $`K`,
+depending only on {lean}`n`, {lean}`b` and {lean}`M`, such that for every $`C^n` homeomorphism $`e`
+of {lean}`E` with differential $`L(x)` at every $`x`, where $`\|(L x)^{-1}\| \le b` and the
+derivatives of $`e` of orders $`1` to {lean}`n` are bounded by {lean}`M`, the derivatives of
+$`e^{-1}` of orders $`1` to {lean}`n` are bounded by $`K` everywhere. -/
 theorem exists_norm_iteratedFDeriv_homeomorph_symm_le (n : ℕ) (b M : ℝ) :
     ∃ K, ∀ (e : E ≃ₜ E) (L : E → E ≃L[𝕜] E), (∀ x, HasFDerivAt e (L x : E →L[𝕜] E) x) →
       (∀ x, ‖((L x).symm : E →L[𝕜] E)‖ ≤ b) → ContDiff 𝕜 n e →

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.Calculus.FDeriv.Equiv
 public import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of local diffeomorphisms of products
@@ -16,10 +19,10 @@ preserves the first coordinate, and the inverse derivative recovers the original
 from the first velocity and the transformed second velocity. These identities transport fibre
 derivatives through changes of graph coordinates that depend on the base point.
 
-For an arbitrary open partial homeomorphism `e` out of a product, the derivative of the inverse
+For an arbitrary open partial homeomorphism $`e` out of a product, the derivative of the inverse
 sends the derivative of a horizontal slice back to horizontal vectors,
-`De⁻¹ (D(e(·, p.2)) x) = (x, 0)`
-(`OpenPartialHomeomorph.fderiv_symm_apply_fderiv_slice_left_apply`).
+$`De^{-1}(D(e(\cdot, p_2))(x)) = (x, 0)`
+({forward}`OpenPartialHomeomorph.fderiv_symm_apply_fderiv_slice_left_apply`).
 -/
 
 public section
@@ -57,10 +60,11 @@ theorem fderiv_snd_symm_apply_fderiv_of_fst_eq
   rw [fderiv.snd hes, ContinuousLinearMap.comp_apply]
   exact congrArg Prod.snd h
 
-/-- **The inverse chart undoes the derivative of a horizontal slice.** At a point `p` of the
-source of an open partial homeomorphism `e` out of a product, where the slice `x ↦ e (x, p.2)` is
-differentiable at `p.1` and the inverse is differentiable at `e p`, the derivative of the inverse
-sends the derivative of the slice back to the horizontal vector: `De⁻¹ (D(e(·, p.2)) x) = (x, 0)`.
+/-- *The inverse chart undoes the derivative of a horizontal slice.* At a point {lean}`p` of the
+source of an open partial homeomorphism {lean}`e` out of a product, where the slice
+{lean}`fun x ↦ e (x, p.2)` is differentiable at {lean}`p.1` and the inverse is differentiable at
+{lean}`e p`, the derivative of the inverse sends the derivative of the slice back to the horizontal
+vector: $`De^{-1}(D(e(\cdot, p_2))(x)) = (x, 0)`.
 -/
 theorem fderiv_symm_apply_fderiv_slice_left_apply {e : OpenPartialHomeomorph (P × V) W}
     {p : P × V} (hp : p ∈ e.source) (hu : DifferentiableAt 𝕜 (fun x ↦ e (x, p.2)) p.1)

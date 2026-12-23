@@ -13,72 +13,82 @@ public import TauCeti.Analysis.Polynomial.PrescribedPowerSums
 public import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import TauCeti.Analysis.Normed.Module.Alternating.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Newton combination of the moment defects of a closed two-form
 
-Let `T` be a closed two-form on `V × ℂ`, for a complex normed space `V`, vanishing outside
-`V × K` for a compact set `K` of the closed disc of radius `R`. Its normal slices
-`μ_z = T(z, w)(∂_x, ∂_y) dx dy` have moments `M_k = ∫ wᵏ dμ_z` and mixed moments
-`Q_ℓ = ∫ w^ℓ \bar w dμ_z` (`TauCeti.sliceMoment`). Let `D = \bar∂ + ν W + μ \bar W` be a real
-Cauchy–Riemann operator on the normal line, with `(0,1)`-forms `ν(z)` and `μ(z)` on `V`, and
-`L(z, w)` the complex structure of `V × ℂ` whose holomorphic graphs solve `D`:
+Let $`T` be a closed two-form on $`V \times \mathbb{C}`, for a complex normed space $`V`, vanishing
+outside $`V \times K` for a compact set $`K` of the closed disc of radius $`R`. Its normal slices
+$`\mu_z = T(z, w)(\partial_x, \partial_y)\, dx\, dy` have moments $`M_k = \int w^k \, d\mu_z` and
+mixed moments $`Q_\ell = \int w^\ell \bar w \, d\mu_z` ({name}`TauCeti.sliceMoment`). Let
+$`D = \bar\partial + \nu W + \mu \bar W` be a real Cauchy–Riemann operator on the normal line, with
+$`(0,1)`-forms $`\nu(z)` and $`\mu(z)` on $`V`, and $`L(z, w)` the complex structure of
+$`V \times \mathbb{C}` whose holomorphic graphs solve $`D`:
 
-`L(z, w) (v, 0) = (i v, 2 i (ν(z) v w + μ(z) v \bar w))`,  `L(z, w) (0, n) = (0, i n)`.
+$`L(z, w)(v, 0) = (i v, 2 i (\nu(z) v w + \mu(z) v \bar w))`,  $`L(z, w)(0, n) = (0, i n)`.
 
-The defects of the moment equations of `D`,
+The defects of the moment equations of $`D`,
 
-`E_k = \bar∂ M_k + k M_k ν + k Q_{k-1} μ`,
+$`E_k = \bar\partial M_k + k M_k \nu + k Q_{k-1} \mu`,
 
-are fibre integrals of the part of `T` anti-invariant under `L`
-(`TauCeti.conjWirtingerDeriv_sliceMoment_pow_add_add_apply`). Write
-`Δ(z) = ∫ ‖T(z, w) - L(z, w)^* T(z, w)‖ dw` for the fibre integral of twice the norm of that
-anti-invariant part, where `L^* T (u, u') = T(L u, L u')`. This file bounds:
+are fibre integrals of the part of $`T` anti-invariant under $`L`
+({name}`TauCeti.conjWirtingerDeriv_sliceMoment_pow_add_add_apply`). Write
+$`\Delta(z) = \int \|T(z, w) - L(z, w)^* T(z, w)\| \, dw` for the fibre integral of twice the norm
+of that anti-invariant part, where $`L^* T(u, u') = T(L u, L u')`. This file bounds:
 
-* the defect of the slice moment `∫ g dμ_z` of an entire `g` with `‖g'‖ ≤ C` on `K` by `C Δ(z)`
-  (`TauCeti.norm_conjWirtingerDeriv_sliceMoment_add_add_le`), and so each defect by it,
-  `‖E_k(z)‖ ≤ k R^(k-1) Δ(z)` (`TauCeti.norm_conjWirtingerDeriv_sliceMoment_pow_add_add_le`);
-* the Newton combination `A_j = ∑_{k=1}^{j} (-1)^(k-1) b_{j-k} E_k / k` of the defects, where
-  `b_i` are the Newton coefficients of the moments, the coefficients of the monic polynomial whose
-  roots have power sums `M_1, …, M_j`. These are bounded through the moment bound
-  `TauCeti.norm_sliceMoment_le_integral_abs_mul`. If the slices over a set `S` of the base have
-  total variation `∫ |T(z, w)(∂_x, ∂_y)| dw ≤ B`, then on `S`,
-  `‖A_j(z)‖ ≤ j ((B + 1) R)^(j-1) Δ(z)`
-  (`TauCeti.norm_sum_newtonCoeff_sliceMoment_smul_le`), and the same bound holds between the
-  `Lᵖ(S)` norms of `A_j` and `Δ` (`TauCeti.eLpNorm_sum_newtonCoeff_sliceMoment_smul_le`).
+* the defect of the slice moment $`\int g \, d\mu_z` of an entire $`g` with $`\|g'\| \le C` on $`K`
+  by $`C \Delta(z)` ({forward}`TauCeti.norm_conjWirtingerDeriv_sliceMoment_add_add_le`), and so each
+  defect by it, $`\|E_k(z)\| \le k R^{k-1} \Delta(z)`
+  ({forward}`TauCeti.norm_conjWirtingerDeriv_sliceMoment_pow_add_add_le`);
+* the Newton combination $`A_j = \sum_{k=1}^j (-1)^{k-1} b_{j-k} E_k / k` of the defects, where
+  $`b_i` are the Newton coefficients of the moments, the coefficients of the monic polynomial whose
+  roots have power sums $`M_1, \ldots, M_j`. These are bounded through the moment bound
+  {name}`TauCeti.norm_sliceMoment_le_integral_abs_mul`. If the slices over a set $`S` of the base
+  have total variation $`\int |T(z, w)(\partial_x, \partial_y)| \, dw \le B`, then on $`S`,
+  $`\|A_j(z)\| \le j ((B + 1) R)^{j-1} \Delta(z)`
+  ({forward}`TauCeti.norm_sum_newtonCoeff_sliceMoment_smul_le`), and the same bound holds between
+  the $`L^p(S)` norms of $`A_j` and $`\Delta`
+  ({forward}`TauCeti.eLpNorm_sum_newtonCoeff_sliceMoment_smul_le`).
 
-The `A_j` drive the equation of the Newton coefficients: `\bar∂ b_j + j ν b_j` plus the
-`μ`-term of the elementary symmetric functions of the roots differs from `A_j` only by the
-mixed-moment errors (`TauCeti.conjWirtingerDeriv_add_esymm_erase_eq_of_newton`), and its `Lᵖ`
-norm is that of `A_j` up to these errors when the fibre measures are nearly atomic
-(`TauCeti.exists_forall_eLpNorm_conjWirtingerDeriv_add_esymm_erase_le`). The slice `μ_z` is the
-difference of the measures with densities its positive and negative parts, so this applies to the
-slices of `T`. Hence, if the slices have flux `m` and their negative parts and Newton variances are
-small enough on `S`, the remainder of the equation of the Newton coefficients is bounded in
-`Lᵖ(S)` by `j ((m + 3) R)^(j-1) ‖Δ‖_{Lᵖ(S)} + ε |S|^(1/p)`
-(`TauCeti.exists_forall_eLpNorm_conjWirtingerDeriv_add_esymm_erase_sliceMoment_le`).
+The $`A_j` drive the equation of the Newton coefficients: $`\bar\partial b_j + j \nu b_j` plus the
+$`\mu`-term of the elementary symmetric functions of the roots differs from $`A_j` only by the
+mixed-moment errors ({name}`TauCeti.conjWirtingerDeriv_add_esymm_erase_eq_of_newton`), and its
+$`L^p` norm is that of $`A_j` up to these errors when the fibre measures are nearly atomic
+({name}`TauCeti.exists_forall_eLpNorm_conjWirtingerDeriv_add_esymm_erase_le`). The slice $`\mu_z` is
+the difference of the measures with densities its positive and negative parts, so this applies to
+the slices of $`T`. Hence, if the slices have flux $`m` and their negative parts and Newton
+variances are small enough on $`S`, the remainder of the equation of the Newton coefficients is
+bounded in $`L^p(S)` by $`j ((m + 3) R)^{j-1} \|\Delta\|_{L^p(S)} + \varepsilon |S|^{1/p}`
+({forward}`TauCeti.exists_forall_eLpNorm_conjWirtingerDeriv_add_esymm_erase_sliceMoment_le`).
 
 In Taubes's analysis of Seiberg–Witten solutions concentrating along a pseudoholomorphic curve,
-`T` is the rescaled cutoff curvature form and `L` the normal linearization of the almost complex
-structure. The results here reduce the `L^{p_m}` estimate of `A_j`, and with it that of the
-remainder, to an `L^{p_m}` estimate of the fibre integral of the anti-invariant part of the
-curvature form, its failure to have type `(1,1)`. That estimate is not made here.
+$`T` is the rescaled cutoff curvature form and $`L` the normal linearization of the almost complex
+structure. The results here reduce the $`L^{p_m}` estimate of $`A_j`, and with it that of the
+remainder, to an $`L^{p_m}` estimate of the fibre integral of the anti-invariant part of the
+curvature form, its failure to have type $`(1,1)`. That estimate is not made here.
 
 ## Main results
 
-* `TauCeti.norm_conjWirtingerDeriv_sliceMoment_add_add_le`: the defect of `∫ g dμ_z` is at most
-  `C Δ(z)` when `‖g'‖ ≤ C` on `K`.
-* `TauCeti.norm_conjWirtingerDeriv_sliceMoment_pow_add_add_le`: `‖E_k(z)‖ ≤ k R^(k-1) Δ(z)`.
-* `TauCeti.norm_sum_newtonCoeff_sliceMoment_smul_le`: the pointwise bound of `A_j` by `Δ`.
-* `TauCeti.eLpNorm_sum_newtonCoeff_sliceMoment_smul_le`: the `Lᵖ` bound of `A_j` by `Δ`.
-* `TauCeti.eLpNorm_integral_norm_smul_sub_compContinuousLinearMap`: scaling `T` by `c` scales the
-  `Lᵖ` norm of `Δ` by `|c|`.
-* `TauCeti.exists_forall_eLpNorm_conjWirtingerDeriv_add_esymm_erase_sliceMoment_le`: the `Lᵖ`
-  bound of the remainder of the equation of the Newton coefficients of the slices by `Δ`.
+* {forward}`TauCeti.norm_conjWirtingerDeriv_sliceMoment_add_add_le`: the defect of
+  $`\int g \, d\mu_z` is at most $`C \Delta(z)` when $`\|g'\| \le C` on $`K`.
+* {forward}`TauCeti.norm_conjWirtingerDeriv_sliceMoment_pow_add_add_le`:
+  $`\|E_k(z)\| \le k R^{k-1} \Delta(z)`.
+* {forward}`TauCeti.norm_sum_newtonCoeff_sliceMoment_smul_le`: the pointwise bound of $`A_j` by
+  $`\Delta`.
+* {forward}`TauCeti.eLpNorm_sum_newtonCoeff_sliceMoment_smul_le`: the $`L^p` bound of $`A_j` by
+  $`\Delta`.
+* {forward}`TauCeti.eLpNorm_integral_norm_smul_sub_compContinuousLinearMap`: scaling $`T` by $`c`
+  scales the $`L^p` norm of $`\Delta` by $`|c|`.
+* {forward}`TauCeti.exists_forall_eLpNorm_conjWirtingerDeriv_add_esymm_erase_sliceMoment_le`: the
+  $`L^p` bound of the remainder of the equation of the Newton coefficients of the slices by
+  $`\Delta`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -94,8 +104,8 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   {T : V × ℂ → (V × ℂ) [⋀^Fin 2]→L[ℝ] ℝ} {K : Set ℂ} {R : ℝ}
 
-/-- The complex structures `L w` of a normal Cauchy–Riemann operator depend Lipschitz
-continuously on the fibre coordinate `w`, with constant `2 (‖ν‖ + ‖μ‖)`. -/
+/-- The complex structures {lean}`L w` of a normal Cauchy–Riemann operator depend Lipschitz
+continuously on the fibre coordinate {lean}`w`, with constant $`2 (\|\nu\| + \|\mu\|)`. -/
 private theorem norm_sub_le_of_apply_inl_eq_of_apply_inr_eq
     {L : ℂ → V × ℂ →L[ℝ] V × ℂ} {ν μ : V →L⋆[ℂ] ℂ}
     (hL₁ : ∀ w v, L w (v, 0) = (I • v, 2 * I * (ν v * w + μ v * conj w)))
@@ -126,8 +136,8 @@ private theorem norm_sub_le_of_apply_inl_eq_of_apply_inr_eq
         nlinarith [norm_nonneg ν, norm_nonneg μ, mul_le_mul_of_nonneg_left hv this,
           mul_nonneg (norm_nonneg ν) this, mul_nonneg (norm_nonneg μ) this]
 
-/-- The complex structures `L w` of a normal Cauchy–Riemann operator are Lipschitz in the fibre
-coordinate `w`, with constant `2 (‖ν‖ + ‖μ‖)`. -/
+/-- The complex structures $`L(w)` of a normal Cauchy–Riemann operator are Lipschitz in the fibre
+coordinate $`w`, with constant $`2 (\|\nu\| + \|\mu\|)`. -/
 theorem lipschitzWith_of_apply_inl_eq_of_apply_inr_eq
     {L : ℂ → V × ℂ →L[ℝ] V × ℂ} {ν μ : V →L⋆[ℂ] ℂ}
     (hL₁ : ∀ w v, L w (v, 0) = (I • v, 2 * I * (ν v * w + μ v * conj w)))
@@ -138,8 +148,8 @@ theorem lipschitzWith_of_apply_inl_eq_of_apply_inr_eq
     push_cast
     exact norm_sub_le_of_apply_inl_eq_of_apply_inr_eq hL₁ hL₂ w w'
 
-/-- A coefficient of `θ - L^* θ` on a horizontal vector `(v, 0)` and a unit vertical vector is at
-most `‖θ - L^* θ‖ ‖v‖`. -/
+/-- A coefficient of $`\theta - L^* \theta` on a horizontal vector $`(v, 0)` and a unit vertical
+vector is at most $`\|\theta - L^* \theta\| \|v\|`. -/
 private theorem abs_apply_sub_apply_le (θ : (V × ℂ) [⋀^Fin 2]→L[ℝ] ℝ) (L : V × ℂ →L[ℝ] V × ℂ)
     (v : V) {n : ℂ} (hn : ‖n‖ = 1) :
     |θ ![(v, 0), (0, n)] - θ ![L (v, 0), L (0, n)]| ≤ ‖θ - θ.compContinuousLinearMap L‖ * ‖v‖ := by
@@ -153,17 +163,19 @@ private theorem abs_apply_sub_apply_le (θ : (V × ℂ) [⋀^Fin 2]→L[ℝ] ℝ
   refine h.trans_eq ?_
   simp [Prod.norm_def, hn]
 
-/-- **The moment defects of a normal Cauchy–Riemann operator are bounded by the anti-invariant
-part.** Let `T` be a `C¹` two-form on `V × ℂ` vanishing outside `V × K`, for a compact set `K`, and
-closed at every point of the fibre over `z`. Let `ν` and `μ` be `(0,1)`-forms on `V` and `L w` the
-complex structure of `V × ℂ` whose holomorphic graphs solve `D = \bar∂ + ν W + μ \bar W`. Then for
-an entire `g` with `‖g'‖ ≤ C` on `K`, the defect of the slice moment `∫ g dμ_z` for `D` satisfies
+/-- *The moment defects of a normal Cauchy–Riemann operator are bounded by the anti-invariant part.*
+Let {lean}`T` be a $`C^1` two-form on $`V \times \mathbb{C}` vanishing outside $`V \times K`, for a
+compact set {lean}`K`, and closed at every point of the fibre over {lean}`z`. Let {lean}`ν` and
+{lean}`μ` be $`(0,1)`-forms on {lean}`V` and $`L(w)` the complex structure of $`V \times \mathbb{C}`
+whose holomorphic graphs solve $`D = \bar\partial + \nu W + \mu \bar W`. Then for an entire
+{lean}`g` with $`\|g'\| \le C` on {lean}`K`, the defect of the slice moment $`\int g \, d\mu_z` for
+$`D` satisfies
 
-`‖\bar∂ (∫ g dμ_z) + (∫ w g'(w) dμ_z) ν + (∫ \bar w g'(w) dμ_z) μ‖ ≤ C Δ(z)`,
+$`\|\bar\partial (\int g \, d\mu_z) + (\int w g'(w) \, d\mu_z) \nu + (\int \bar w g'(w) \, d\mu_z) \mu\| \le C \Delta(z)`,
 
-where `Δ(z) = ∫ ‖T(z, w) - L(w)^* T(z, w)‖ dw`, and `T(z, w) - L(w)^* T(z, w)` is twice the part of
-`T(z, w)` anti-invariant under `L w`. This is the operator-norm form of
-`TauCeti.norm_conjWirtingerDeriv_sliceMoment_add_add_apply_le`. -/
+where $`\Delta(z) = \int \|T(z, w) - L(w)^* T(z, w)\| \, dw`, and $`T(z, w) - L(w)^* T(z, w)` is
+twice the part of $`T(z, w)` anti-invariant under $`L(w)`. This is the operator-norm form of
+{name}`TauCeti.norm_conjWirtingerDeriv_sliceMoment_add_add_apply_le`. -/
 theorem norm_conjWirtingerDeriv_sliceMoment_add_add_le (hK : IsCompact K) (hTc : ContDiff ℝ 1 T)
     {g : ℂ → ℂ} (hg : Differentiable ℂ g) (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) {z : V}
     (hdT : ∀ w, extDeriv T (z, w) = 0) {L : ℂ → V × ℂ →L[ℝ] V × ℂ} (ν μ : V →L⋆[ℂ] ℂ)
@@ -199,14 +211,15 @@ theorem norm_conjWirtingerDeriv_sliceMoment_add_add_le (hK : IsCompact K) (hTc :
     rw [hD0 w hw]
     simp [hT z w hw]
 
-/-- **The moment defects of a normal Cauchy–Riemann operator are bounded by the anti-invariant
-part.** Under the hypotheses of `TauCeti.norm_conjWirtingerDeriv_sliceMoment_add_add_le`, with `K`
-in the closed disc of radius `R`, the defect `E_k = \bar∂ M_k + k M_k ν + k Q_{k-1} μ` of the
-moment equation of `D = \bar∂ + ν W + μ \bar W` at `z` satisfies
+/-- *The moment defects of a normal Cauchy–Riemann operator are bounded by the anti-invariant part.*
+Under the hypotheses of {name}`TauCeti.norm_conjWirtingerDeriv_sliceMoment_add_add_le`, with
+{lean}`K` in the closed disc of radius {lean}`R`, the defect
+$`E_k = \bar\partial M_k + k M_k \nu + k Q_{k-1} \mu` of the moment equation of
+$`D = \bar\partial + \nu W + \mu \bar W` at {lean}`z` satisfies
 
-`‖E_k(z)‖ ≤ k R^(k-1) ∫ ‖T(z, w) - L(w)^* T(z, w)‖ dw`,
+$`\|E_k(z)\| \le k R^{k-1} \int \|T(z, w) - L(w)^* T(z, w)\| \, dw`,
 
-where `T(z, w) - L(w)^* T(z, w)` is twice the part of `T(z, w)` anti-invariant under `L w`. -/
+where $`T(z, w) - L(w)^* T(z, w)` is twice the part of $`T(z, w)` anti-invariant under $`L(w)`. -/
 theorem norm_conjWirtingerDeriv_sliceMoment_pow_add_add_le (hK : IsCompact K)
     (hKR : K ⊆ closedBall 0 R) (hTc : ContDiff ℝ 1 T) (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) {z : V}
     (hdT : ∀ w, extDeriv T (z, w) = 0) {L : ℂ → V × ℂ →L[ℝ] V × ℂ} (ν μ : V →L⋆[ℂ] ℂ)
@@ -230,8 +243,8 @@ theorem norm_conjWirtingerDeriv_sliceMoment_pow_add_add_le (hK : IsCompact K)
       exact mem_closedBall_zero_iff.1 (hKR hw)
   simpa only [deriv_pow_field, hpow, hconj, hmul] using h
 
-/-- The Newton combination of quantities `E_k` with `‖E_k‖ ≤ k cᵏ⁻¹ Δ`, by coefficients
-`‖b_i‖ ≤ c^i`, is at most `j c^(j-1) Δ`, for `c ≥ 0`. -/
+/-- The Newton combination of quantities $`E_k` with $`\|E_k\| \le k c^{k-1} \Delta`, by
+coefficients $`\|b_i\| \le c^i`, is at most $`j c^{j-1} \Delta`, for $`c \ge 0`. -/
 private theorem norm_sum_smul_le {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
     {b : ℕ → ℂ} {E : ℕ → F} {c Δ : ℝ} (hc : 0 ≤ c) (j : ℕ)
     (hb : ∀ i < j, ‖b i‖ ≤ c ^ i) (hE : ∀ k ∈ Icc 1 j, ‖E k‖ ≤ k * c ^ (k - 1) * Δ) :
@@ -251,15 +264,16 @@ private theorem norm_sum_smul_le {F : Type*} [NormedAddCommGroup F] [NormedSpace
         field_simp
     _ = c ^ (j - 1) * Δ := by rw [show j - k + (k - 1) = j - 1 by omega]
 
-/-- **The Newton combination of the moment defects is bounded by the anti-invariant part.** Let
-`T` be a `C¹` two-form on `V × ℂ` vanishing outside `V × K`, for a compact set `K` of the closed
-disc of radius `R ≥ 0`, and closed at every point of the fibre over `z`, whose slice over `z` has
-total variation `∫ |T(z, w)(∂_x, ∂_y)| dw ≤ B`. Let `L(z, w)` be the complex structures whose
-holomorphic graphs solve `\bar∂ + ν(z) W + μ(z) \bar W`. Then the Newton combination
-`A_j = ∑_{k=1}^{j} (-1)^(k-1) b_{j-k} E_k / k` of the moment defects
-`E_k = \bar∂ M_k + k M_k ν + k Q_{k-1} μ` satisfies
+/-- *The Newton combination of the moment defects is bounded by the anti-invariant part.* Let
+{lean}`T` be a $`C^1` two-form on $`V \times \mathbb{C}` vanishing outside $`V \times K`, for a
+compact set {lean}`K` of the closed disc of radius $`R \ge 0`, and closed at every point of the
+fibre over {lean}`z`, whose slice over {lean}`z` has total variation
+$`\int |T(z, w)(\partial_x, \partial_y)| \, dw \le B`. Let $`L(z, w)` be the complex structures
+whose holomorphic graphs solve $`\bar\partial + \nu(z) W + \mu(z) \bar W`. Then the Newton
+combination $`A_j = \sum_{k=1}^j (-1)^{k-1} b_{j-k} E_k / k` of the moment defects
+$`E_k = \bar\partial M_k + k M_k \nu + k Q_{k-1} \mu` satisfies
 
-`‖A_j(z)‖ ≤ j ((B + 1) R)^(j-1) ∫ ‖T(z, w) - L(z, w)^* T(z, w)‖ dw`. -/
+$`\|A_j(z)\| \le j ((B + 1) R)^{j-1} \int \|T(z, w) - L(z, w)^* T(z, w)\| \, dw`. -/
 theorem norm_sum_newtonCoeff_sliceMoment_smul_le (hK : IsCompact K) (hKR : K ⊆ closedBall 0 R)
     (hR : 0 ≤ R) (hTc : ContDiff ℝ 1 T) (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) {z : V}
     (hdT : ∀ w, extDeriv T (z, w) = 0) {L : V × ℂ → V × ℂ →L[ℝ] V × ℂ}
@@ -285,18 +299,19 @@ theorem norm_sum_newtonCoeff_sliceMoment_smul_le (hK : IsCompact K) (hKR : K ⊆
       hL₁ hL₂ k).trans ?_
     gcongr
 
-/-- **The Newton combination of the moment defects in `Lᵖ`.** Let `T` be a `C¹` two-form on
-`V × ℂ` vanishing outside `V × K`, for a compact set `K` of the closed disc of radius `R ≥ 0`,
-closed along the fibres over a measurable set `S` of the base, over which its slices have total
-variation `∫ |T(z, w)(∂_x, ∂_y)| dw ≤ B`. Let `L(z, w)` be the complex structures whose
-holomorphic graphs solve `\bar∂ + ν(z) W + μ(z) \bar W`. Then for every measure `ρ` on the base and
-every `p`, the Newton combination `A_j` of the moment defects, if it is almost everywhere strongly
-measurable on `S`, satisfies
+/-- *The Newton combination of the moment defects in $`L^p`.* Let {lean}`T` be a $`C^1` two-form on
+$`V \times \mathbb{C}` vanishing outside $`V \times K`, for a compact set {lean}`K` of the closed
+disc of radius $`R \ge 0`, closed along the fibres over a measurable set {lean}`S` of the base, over
+which its slices have total variation $`\int |T(z, w)(\partial_x, \partial_y)| \, dw \le B`. Let
+$`L(z, w)` be the complex structures whose holomorphic graphs solve
+$`\bar\partial + \nu(z) W + \mu(z) \bar W`. Then for every measure {lean}`ρ` on the base and every
+{lean}`p`, the Newton combination $`A_j` of the moment defects, if it is almost everywhere strongly
+measurable on {lean}`S`, satisfies
 
-`‖A_j‖_{Lᵖ(S)} ≤ j ((B + 1) R)^(j-1) ‖z ↦ ∫ ‖T(z, w) - L(z, w)^* T(z, w)‖ dw‖_{Lᵖ(S)}`.
+$`\|A_j\|_{L^p(S)} \le j ((B + 1) R)^{j-1} \left\| z \mapsto \int \|T(z, w) - L(z, w)^* T(z, w)\| \, dw \right\|_{L^p(S)}`.
 
-So an `Lᵖ` bound on the fibre integral of the anti-invariant part of `T`, its failure to have
-type `(1,1)` for `L`, bounds `A_j` in `Lᵖ`. -/
+So an $`L^p` bound on the fibre integral of the anti-invariant part of {lean}`T`, its failure to
+have type $`(1,1)` for {lean}`L`, bounds $`A_j` in $`L^p`. -/
 theorem eLpNorm_sum_newtonCoeff_sliceMoment_smul_le [MeasurableSpace V] (hK : IsCompact K)
     (hKR : K ⊆ closedBall 0 R) (hR : 0 ≤ R) (hTc : ContDiff ℝ 1 T)
     (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) {S : Set V} (hS : MeasurableSet S)
@@ -322,8 +337,9 @@ theorem eLpNorm_sum_newtonCoeff_sliceMoment_smul_le [MeasurableSpace V] (hK : Is
   exact norm_sum_newtonCoeff_sliceMoment_smul_le hK hKR hR hTc hT (hdT z hz) (hL₁ z) (hL₂ z)
     (hB z hz) j
 
-/-- Scaling a two-form `T` on `E × ℂ` by a constant `c` scales by `|c|` the `Lᵖ` norm over the
-base of the fibre integrals of its part anti-invariant under fields `L` of linear maps. -/
+/-- Scaling a two-form {lean}`T` on $`E \times \mathbb{C}` by a constant {lean}`c` scales by $`|c|`
+the $`L^p` norm over the base of the fibre integrals of its part anti-invariant under fields
+{lean}`L` of linear maps. -/
 theorem eLpNorm_integral_norm_smul_sub_compContinuousLinearMap {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] (c : ℝ)
     (T : E × ℂ → (E × ℂ) [⋀^Fin 2]→L[ℝ] ℝ) (L : E × ℂ → E × ℂ →L[ℝ] E × ℂ) (p : ℝ≥0∞)
@@ -345,23 +361,26 @@ theorem eLpNorm_integral_norm_smul_sub_compContinuousLinearMap {E : Type*}
 
 variable [MeasurableSpace V]
 
-/-- **The remainder of the equation of the Newton coefficients of the slices of a closed form.**
-Fix a degree `m`, a radius `R ≥ 0`, a bound `Λ`, an order `0 < j ≤ m` and `ε > 0`. There is
-`δ > 0` with the following property. Let `T` be a `C¹` two-form on `V × ℂ` vanishing outside
-`V × K`, for a compact set `K` of the closed disc of radius `R`, and closed along the fibres over a
-measurable set `S` of the base, over which its slices `μ_z = T(z, w)(∂_x, ∂_y) dw` have flux `m`,
-negative part of mass at most `δ` and Newton variance `∫ |P_z|² dμ_z⁺` at most `δ`, where `P_z` is
-the Newton polynomial of degree `m` of the moments `M_k = ∫ wᵏ dμ_z`. Let `L(z, w)` be the complex
-structures whose holomorphic graphs solve `\bar∂ + ν(z) W + μ(z) \bar W`, with `‖μ‖ ≤ Λ` on `S`.
-Then for `p ≥ 1` and every measure `ρ` on the base, the remainder
-`\bar∂ b_j + j ν b_j + μ ∑_{V ∈ R_z} \bar V e_{j-1}(R_z ∖ V)` of the equation of the Newton
-coefficients `b_j` of the moments, with `R_z` the roots of `P_z`, satisfies
+/-- *The remainder of the equation of the Newton coefficients of the slices of a closed form.* Fix a
+degree {lean}`m`, a radius $`R \ge 0`, a bound {lean}`Λ`, an order $`0 < j \le m` and
+$`\varepsilon > 0`. There is $`\delta > 0` with the following property. Let $`T` be a $`C^1`
+two-form on $`V \times \mathbb{C}` vanishing outside $`V \times K`, for a compact set $`K` of the
+closed disc of radius {lean}`R`, and closed along the fibres over a measurable set $`S` of the base,
+over which its slices $`\mu_z = T(z, w)(\partial_x, \partial_y)\, dw` have flux {lean}`m`, negative
+part of mass at most $`\delta` and Newton variance $`\int |P_z|^2 \, d\mu_z^+` at most $`\delta`,
+where $`P_z` is the Newton polynomial of degree {lean}`m` of the moments
+$`M_k = \int w^k \, d\mu_z`. Let $`L(z, w)` be the complex structures whose holomorphic graphs solve
+$`\bar\partial + \nu(z) W + \mu(z) \bar W`, with $`\|\mu\| \le \Lambda` on $`S`. Then for $`p \ge 1`
+and every measure $`\rho` on the base, the remainder
+$`\bar\partial b_j + j \nu b_j + \mu \sum_{V \in R_z} \bar V e_{j-1}(R_z \setminus V)` of the
+equation of the Newton coefficients $`b_j` of the moments, with $`R_z` the roots of $`P_z`,
+satisfies
 
-`‖remainder‖_{Lᵖ(S)} ≤ j ((m + 3) R)^(j-1) ‖Δ‖_{Lᵖ(S)} + ε |S|^(1/p)`,
+$`\|\operatorname{remainder}\|_{L^p(S)} \le j ((m + 3) R)^{j-1} \|\Delta\|_{L^p(S)} + \varepsilon |S|^{1/p}`,
 
-where `Δ(z) = ∫ ‖T(z, w) - L(z, w)^* T(z, w)‖ dw` is the fibre integral of twice the part of `T`
-anti-invariant under `L`, provided the remainder and the Newton combination `A_j` of the moment
-defects are almost everywhere strongly measurable on `S`. -/
+where $`\Delta(z) = \int \|T(z, w) - L(z, w)^* T(z, w)\| \, dw` is the fibre integral of twice the
+part of $`T` anti-invariant under $`L`, provided the remainder and the Newton combination $`A_j` of
+the moment defects are almost everywhere strongly measurable on $`S`. -/
 theorem exists_forall_eLpNorm_conjWirtingerDeriv_add_esymm_erase_sliceMoment_le (m : ℕ)
     (hR : 0 ≤ R) (Λ : ℝ) {ε : ℝ} (hε : 0 < ε) {j : ℕ} (hj : 0 < j) (hjm : j ≤ m) :
     ∃ δ > 0, ∀ {T : V × ℂ → (V × ℂ) [⋀^Fin 2]→L[ℝ] ℝ} {K : Set ℂ}

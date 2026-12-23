@@ -14,34 +14,41 @@ import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Complex.RealDeriv
 import TauCeti.Analysis.Calculus.SecondDerivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real derivatives of complexified real functions
 
-Composing a real function `f` on a real normed space with the inclusion `ℝ → ℂ` does not change
-its real derivative: `D(↑f)(x) v = ↑(Df(x) v)`. No differentiability is assumed, since both
-sides vanish when `f` is not differentiable at `x`.
+Composing a real function $`f` on a real normed space with the inclusion
+$`\mathbb{R} \to \mathbb{C}` does not change its real derivative:
+$`D(\uparrow f)(x)(v) = \uparrow(Df(x)(v))`. No differentiability is assumed, since both sides
+vanish when $`f` is not differentiable at $`x`.
 
 ## Main results
 
-* `TauCeti.fderiv_ofReal_comp_apply`: the real derivative of `y ↦ (f y : ℂ)` is the
-  complexification of the real derivative of `f`.
-* `TauCeti.fderiv_ofReal_im`: the imaginary part `w ↦ (w.im : ℂ)` is its own real derivative.
-* `HasDerivAt.hasFDerivAt_comp_im`: the chain rule for a function `w ↦ φ (Im w)` of the imaginary
-  part.
-* `HasFDerivWithinAt.hasDerivAt_comp_ofReal`: a map `ℂ → F` differentiable at a real point within
-  a set containing the nearby real points, such as a closed half-plane, restricts to a map on the
-  real axis with derivative its derivative in the direction `1`.
-* `DifferentiableAt.deriv_comp_ofReal`: the derivative along the real axis of a complex
+* {forward}`TauCeti.fderiv_ofReal_comp_apply`: the real derivative of
+  $`y \mapsto (f y : \mathbb{C})` is the complexification of the real derivative of $`f`.
+* {forward}`TauCeti.fderiv_ofReal_im`: the imaginary part {lean}`fun w : ℂ ↦ (w.im : ℂ)` is its own
+  real derivative.
+* {forward}`HasDerivAt.hasFDerivAt_comp_im`: the chain rule for a function
+  $`w \mapsto \varphi(\operatorname{Im} w)` of the imaginary part.
+* {forward}`HasFDerivWithinAt.hasDerivAt_comp_ofReal`: a map $`\mathbb{C} \to F` differentiable at a
+  real point within a set containing the nearby real points, such as a closed half-plane, restricts
+  to a map on the real axis with derivative its derivative in the direction $`1`.
+* {forward}`DifferentiableAt.deriv_comp_ofReal`: the derivative along the real axis of a complex
   differentiable function is its complex derivative.
-* `DifferentiableAt.ofReal_comp`, `TauCeti.norm_fderiv_ofReal_comp_le`: `y ↦ (f y : ℂ)` is
-  differentiable where `f` is, and its real derivative has norm at most `‖Df(x)‖`.
-* `ContDiffAt.hasFDerivAt_fderiv_ofReal_comp_apply`: at a `C²` point of `f`, the complexified
-  directional derivative `y ↦ D(↑f)(y) u` has derivative `w ↦ ↑(D²f(x)(w, u))`.
-* `DifferentiableAt.fderiv_ofReal_add_ofReal_mul_I_apply`, `ContDiff.ofReal_add_ofReal_mul_I`,
-  `HasCompactSupport.ofReal_add_ofReal_mul_I`: the complex function `f + i g` assembled from real
-  functions `f, g` has derivative `Df + i Dg`, and inherits the smoothness and compact support of
-  `f` and `g`.
+* {forward}`DifferentiableAt.ofReal_comp`, {forward}`TauCeti.norm_fderiv_ofReal_comp_le`:
+  $`y \mapsto (f y : \mathbb{C})` is differentiable where $`f` is, and its real derivative has norm
+  at most $`\|Df(x)\|`.
+* {forward}`ContDiffAt.hasFDerivAt_fderiv_ofReal_comp_apply`: at a $`C^2` point of $`f`, the
+  complexified directional derivative $`y \mapsto D(\uparrow f)(y)(u)` has derivative
+  $`w \mapsto \uparrow(D^2 f(x)(w, u))`.
+* {forward}`DifferentiableAt.fderiv_ofReal_add_ofReal_mul_I_apply`,
+  {forward}`ContDiff.ofReal_add_ofReal_mul_I`, {forward}`HasCompactSupport.ofReal_add_ofReal_mul_I`:
+  the complex function $`f + i g` assembled from real functions $`f, g` has derivative $`Df + i Dg`,
+  and inherits the smoothness and compact support of $`f` and $`g`.
 -/
 
 public section
@@ -52,8 +59,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Composing a real function with the inclusion `ℝ → ℂ` does not change its real derivative.
-No differentiability is assumed: both sides vanish when `f` is not differentiable at `x`. -/
+/-- Composing a real function with the inclusion $`\mathbb{R} \to \mathbb{C}` does not change its
+real derivative. No differentiability is assumed: both sides vanish when {lean}`f` is not
+differentiable at {lean}`x`. -/
 @[simp]
 theorem fderiv_ofReal_comp_apply (f : E → ℝ) (x v : E) :
     fderiv ℝ (fun y ↦ (f y : ℂ)) x v = fderiv ℝ f x v := by
@@ -66,14 +74,16 @@ theorem fderiv_ofReal_comp_apply (f : E → ℝ) (x v : E) :
       exact hf (by simpa [Function.comp_def] using hre)
     simp [fderiv_zero_of_not_differentiableAt hf, fderiv_zero_of_not_differentiableAt hf']
 
-/-- The imaginary part, as a map `ℂ → ℂ`, is `ℝ`-linear, so it is its own derivative. -/
+/-- The imaginary part, as a map $`\mathbb{C} \to \mathbb{C}`, is $`\mathbb{R}`-linear, so it is its
+own derivative. -/
 @[simp]
 theorem fderiv_ofReal_im (z : ℂ) :
     fderiv ℝ (fun w : ℂ ↦ (w.im : ℂ)) z = ofRealCLM.comp imCLM :=
   (ofRealCLM.comp imCLM).hasFDerivAt.fderiv
 
-/-- **The chain rule for a function of the imaginary part.** If `φ` has derivative `φ'` at `Im w`,
-then `w ↦ φ (Im w)` has real derivative `v ↦ Im v • φ'` at `w`. -/
+/-- *The chain rule for a function of the imaginary part.* If {lean}`φ` has derivative {lean}`φ'` at
+$`\operatorname{Im} w`, then $`w \mapsto \varphi(\operatorname{Im} w)` has real derivative
+$`v \mapsto \operatorname{Im} v \cdot \varphi'` at {lean}`w`. -/
 theorem _root_.HasDerivAt.hasFDerivAt_comp_im {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {φ : ℝ → F} {φ' : F} {w : ℂ} (h : HasDerivAt φ φ' w.im) :
     HasFDerivAt (fun w : ℂ ↦ φ w.im) (imCLM.smulRight φ') w := by
@@ -82,10 +92,10 @@ theorem _root_.HasDerivAt.hasFDerivAt_comp_im {F : Type*} [NormedAddCommGroup F]
   ext v
   simp
 
-/-- **The derivative along the real axis.** If `u : ℂ → F` has the derivative `D` at a real point
-`x` within a set `s` containing the real points near `x`, such as a closed half-plane
-`{0 ≤ im}`, then the restriction `t ↦ u t` of `u` to the real axis has the derivative `D 1` at
-`x`. -/
+/-- *The derivative along the real axis.* If $`u : \mathbb{C} \to F` has the derivative {lean}`D` at
+a real point {lean}`x` within a set {lean}`s` containing the real points near {lean}`x`, such as a
+closed half-plane $`\{0 \le \operatorname{im}\}`, then the restriction $`t \mapsto u t` of {lean}`u`
+to the real axis has the derivative {lean}`D 1` at {lean}`x`. -/
 theorem _root_.HasFDerivWithinAt.hasDerivAt_comp_ofReal {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {u : ℂ → F} {D : ℂ →L[ℝ] F} {s : Set ℂ} {x : ℝ}
     (hu : HasFDerivWithinAt u D s x) (hs : ofReal ⁻¹' s ∈ nhds x) :
@@ -94,27 +104,28 @@ theorem _root_.HasFDerivWithinAt.hasDerivAt_comp_ofReal {F : Type*} [NormedAddCo
     simpa using (hasDerivAt_id' x).ofReal_comp.hasDerivWithinAt
   exact (hu.comp_hasDerivWithinAt x hγ fun _ ht ↦ ht).hasDerivAt hs
 
-/-- The derivative along the real axis of a complex function `w`, complex differentiable at a real
-point `x`, is its complex derivative there. -/
+/-- The derivative along the real axis of a complex function {lean}`w`, complex differentiable at a
+real point {lean}`x`, is its complex derivative there. -/
 theorem _root_.DifferentiableAt.deriv_comp_ofReal {w : ℂ → ℂ} {x : ℝ}
     (hw : DifferentiableAt ℂ w x) : deriv (fun t : ℝ ↦ w t) x = deriv w x :=
   hw.hasDerivAt.comp_ofReal.deriv
 
-/-- A real function differentiable at `x` stays differentiable at `x` after composing with the
-inclusion `ℝ → ℂ`. -/
+/-- A real function differentiable at {lean}`x` stays differentiable at {lean}`x` after composing
+with the inclusion $`\mathbb{R} \to \mathbb{C}`. -/
 theorem _root_.DifferentiableAt.ofReal_comp {f : E → ℝ} {x : E} (hf : DifferentiableAt ℝ f x) :
     DifferentiableAt ℝ (fun y ↦ (f y : ℂ)) x :=
   ofRealCLM.differentiableAt.comp x hf
 
-/-- The real derivative of `y ↦ (f y : ℂ)` has norm at most that of the real derivative of `f`. -/
+/-- The real derivative of $`y \mapsto (f y : \mathbb{C})` has norm at most that of the real
+derivative of {lean}`f`. -/
 theorem norm_fderiv_ofReal_comp_le (f : E → ℝ) (x : E) :
     ‖fderiv ℝ (fun y ↦ (f y : ℂ)) x‖ ≤ ‖fderiv ℝ f x‖ := by
   refine ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) fun w ↦ ?_
   rw [fderiv_ofReal_comp_apply, Complex.norm_real]
   exact (fderiv ℝ f x).le_opNorm w
 
-/-- At a `C²` point of a real function `f`, the complexified directional derivative
-`y ↦ D(↑f)(y) u` has derivative `w ↦ ↑(D²f(x)(w, u))`. -/
+/-- At a $`C^2` point of a real function {lean}`f`, the complexified directional derivative
+$`y \mapsto D(\uparrow f)(y)(u)` has derivative $`w \mapsto \uparrow(D^2 f(x)(w, u))`. -/
 theorem _root_.ContDiffAt.hasFDerivAt_fderiv_ofReal_comp_apply {f : E → ℝ} {x : E}
     (hf : ContDiffAt ℝ 2 f x) (u : E) :
     HasFDerivAt (fun y ↦ fderiv ℝ (fun z ↦ (f z : ℂ)) y u)
@@ -122,8 +133,8 @@ theorem _root_.ContDiffAt.hasFDerivAt_fderiv_ofReal_comp_apply {f : E → ℝ} {
   simpa only [fderiv_ofReal_comp_apply, Function.comp_def, ofRealCLM_apply] using
     ofRealCLM.hasFDerivAt.comp x (hf.hasFDerivAt_fderiv_apply le_rfl u)
 
-/-- For real functions `f, g` differentiable at `x`, the real derivative of `f + i g` is
-`Df + i Dg`. -/
+/-- For real functions $`f, g` differentiable at {lean}`x`, the real derivative of $`f + i g` is
+$`Df + i Dg`. -/
 theorem _root_.DifferentiableAt.fderiv_ofReal_add_ofReal_mul_I_apply {f g : E → ℝ} {x : E}
     (hf : DifferentiableAt ℝ f x) (hg : DifferentiableAt ℝ g x) (v : E) :
     fderiv ℝ (fun y ↦ (f y : ℂ) + (g y : ℂ) * I) x v =
@@ -132,13 +143,13 @@ theorem _root_.DifferentiableAt.fderiv_ofReal_add_ofReal_mul_I_apply {f g : E �
     fderiv_mul_const hg.ofReal_comp]
   simp [mul_comm]
 
-/-- For real `Cⁿ` functions `f, g`, the complex function `f + i g` is `Cⁿ`. -/
+/-- For real $`C^n` functions $`f, g`, the complex function $`f + i g` is $`C^n`. -/
 theorem _root_.ContDiff.ofReal_add_ofReal_mul_I {n : WithTop ℕ∞} {f g : E → ℝ}
     (hf : ContDiff ℝ n f) (hg : ContDiff ℝ n g) :
     ContDiff ℝ n fun y ↦ (f y : ℂ) + (g y : ℂ) * I :=
   (ofRealCLM.contDiff.comp hf).add ((ofRealCLM.contDiff.comp hg).mul contDiff_const)
 
-/-- For compactly supported real functions `f, g`, the complex function `f + i g` is compactly
+/-- For compactly supported real functions $`f, g`, the complex function $`f + i g` is compactly
 supported. -/
 theorem _root_.HasCompactSupport.ofReal_add_ofReal_mul_I {X : Type*} [TopologicalSpace X]
     {f g : X → ℝ} (hf : HasCompactSupport f) (hg : HasCompactSupport g) :

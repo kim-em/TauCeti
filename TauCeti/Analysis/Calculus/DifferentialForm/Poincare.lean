@@ -26,93 +26,102 @@ import TauCeti.Analysis.Convex.Topology
 import TauCeti.Analysis.Normed.Module.Alternating.Uncurry.Fin
 import TauCeti.MeasureTheory.Constructions.UnitInterval
 import Mathlib.Analysis.Calculus.TangentCone.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poincaré lemma for differential forms on star-convex sets
 
-Let `s` be an open subset of a real normed space `E`, star-convex with respect to a point `x₀`,
-and let `ω` be a `C¹` differential `(n + 1)`-form on `s` with values in a Banach space `F`. The
-*Poincaré homotopy operator* (`TauCeti.poincareHomotopy`) contracts `ω` along the rays from `x₀`:
+Let $`s` be an open subset of a real normed space $`E`, star-convex with respect to a point $`x_0`,
+and let $`\omega` be a $`C^1` differential $`(n + 1)`-form on $`s` with values in a Banach space
+$`F`. The _Poincaré homotopy operator_ ({forward}`TauCeti.poincareHomotopy`) contracts $`\omega`
+along the rays from $`x_0`:
 
-`(K ω)(x)(v₁, …, vₙ) = ∫₀¹ tⁿ ω(x₀ + t (x - x₀))(x - x₀, v₁, …, vₙ) dt`.
+$`(K \omega)(x)(v_1, \ldots, v_n) = \int_0^1 t^n \omega(x_0 + t (x - x_0))(x - x_0, v_1, \ldots, v_n)\, dt`.
 
-It satisfies the homotopy formula `d (K ω) + K (d ω) = ω` on `s`
-(`StarConvex.extDeriv_poincareHomotopy_add_poincareHomotopy_extDeriv`). Consequently every closed
-`C¹` form of positive degree on `s` is exact: if `d ω = 0` on `s`, then `K ω` is a primitive of `ω`
-(`StarConvex.extDeriv_poincareHomotopy`). The primitive is as smooth as `ω`
-(`StarConvex.contDiffOn_poincareHomotopy`) and vanishes at `x₀` (`TauCeti.poincareHomotopy_self`).
+It satisfies the homotopy formula $`d(K \omega) + K(d \omega) = \omega` on $`s`
+({forward}`StarConvex.extDeriv_poincareHomotopy_add_poincareHomotopy_extDeriv`). Consequently every
+closed $`C^1` form of positive degree on $`s` is exact: if $`d \omega = 0` on $`s`, then $`K \omega`
+is a primitive of $`\omega` ({forward}`StarConvex.extDeriv_poincareHomotopy`). The primitive is as
+smooth as $`\omega` ({forward}`StarConvex.contDiffOn_poincareHomotopy`) and vanishes at $`x_0`
+({forward}`TauCeti.poincareHomotopy_self`).
 
-The same holds relative to a convex set `s` with unique derivatives that need not be open, such as
-a closed half-ball, the image of a boundary chart of a manifold with boundary. There the
-derivatives are taken within `s`, and the homotopy formula reads
-`extDerivWithin (K ω) s + K (extDerivWithin ω s) = ω` on `s`
-(`Convex.extDerivWithin_poincareHomotopy_add_poincareHomotopy_extDerivWithin`). Differentiating
-`K ω` within `s` uses Mathlib's mean value inequality along the segments of `s`, which is why the
-relative statements ask for convexity rather than star-convexity. For a family of forms `ω q`
-depending jointly `C^r` on a parameter `q` ranging over a convex set with unique derivatives, the
-operators `K (ω q)` depend jointly `C^r` on `q` and the point
-(`Convex.contDiffOn_uncurry_poincareHomotopy`), so that a smooth family of closed forms has a
-smooth family of primitives.
+The same holds relative to a convex set $`s` with unique derivatives that need not be open, such as
+a closed half-ball, the image of a boundary chart of a manifold with boundary. There the derivatives
+are taken within $`s`, and the homotopy formula reads
+$`\operatorname{extDerivWithin}(K(\omega), s) + K(\operatorname{extDerivWithin}(\omega, s)) = \omega`
+on $`s` ({forward}`Convex.extDerivWithin_poincareHomotopy_add_poincareHomotopy_extDerivWithin`).
+Differentiating $`K \omega` within $`s` uses Mathlib's mean value inequality along the segments of
+$`s`, which is why the relative statements ask for convexity rather than star-convexity. For a
+family of forms $`\omega q` depending jointly $`C^r` on a parameter $`q` ranging over a convex set
+with unique derivatives, the operators $`K(\omega q)` depend jointly $`C^r` on $`q` and the point
+({forward}`Convex.contDiffOn_uncurry_poincareHomotopy`), so that a smooth family of closed forms has
+a smooth family of primitives.
 
-Mathlib proves the Poincaré lemma for `1`-forms on convex sets by integrating along segments
-(`Convex.exists_forall_hasFDerivAt_of_fderiv_symmetric`); this file treats forms of every
-positive degree with Mathlib's exterior derivative `extDeriv`. A smooth primitive vanishing at the
-centre of a ball is what Moser's deformation argument integrates, for instance in the proof of
-Darboux's theorem.
+Mathlib proves the Poincaré lemma for $`1`-forms on convex sets by integrating along segments
+({name (scope := "Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare")}`Convex.exists_forall_hasFDerivAt_of_fderiv_symmetric`);
+this file treats forms of every positive degree with Mathlib's exterior derivative {name}`extDeriv`.
+A smooth primitive vanishing at the centre of a ball is what Moser's deformation argument
+integrates, for instance in the proof of Darboux's theorem.
 
-The homotopy formula is the integral over `t ∈ [0, 1]` of the identity
-`d/dt (tⁿ⁺¹ ω(x₀ + t (x - x₀))) = tⁿ⁺¹ Dω(…)(x - x₀) + (n + 1) tⁿ ω(…)`, after the derivative
-term is split by the constant-coefficient Cartan formula
-`ContinuousAlternatingMap.alternatizeUncurryFin_curryLeft_comp_add_curryLeft`.
+The homotopy formula is the integral over $`t \in [0, 1]` of the identity
+$`\frac{d}{dt}\left(t^{n+1} \omega(x_0 + t (x - x_0))\right) = t^{n+1} D\omega(\ldots)(x - x_0) + (n + 1) t^n \omega(\ldots)`,
+after the derivative term is split by the constant-coefficient Cartan formula
+{name}`ContinuousAlternatingMap.alternatizeUncurryFin_curryLeft_comp_add_curryLeft`.
 
 ## Main declarations
 
-* `TauCeti.poincareHomotopy`: the Poincaré homotopy operator with centre `x₀`.
-* `TauCeti.poincareHomotopy_pullback_apply`: it commutes with pullback along a continuous linear
-  map, which moves the centre.
-* `StarConvex.compContinuousLinearMap_poincareHomotopy_eq`: centred at a fixed point of a linear
-  map, it preserves invariance of forms under that map.
-* `TauCeti.poincareHomotopy_apply_vecCons_sub_center`: it vanishes on the radial direction
-  `x - x₀`.
-* `TauCeti.norm_poincareHomotopy_le`: the sharp radial bound
-  `‖poincareHomotopy x₀ ω x‖ ≤ B * ‖x - x₀‖ / (n + 1)`.
-* `TauCeti.curryLeft_poincareHomotopy_sub_eq_zero`: `K ω` vanishes on the radial vector `x - x₀`.
-* `StarConvex.norm_poincareHomotopy_sub_le`: a Lipschitz bound for `K ω` from bounds on `ω` and
-  its Lipschitz constant.
-* `StarConvex.isLocallyBoundedOn_poincareHomotopy`,
-  `StarConvex.isLocallyBoundedOn_fderiv_poincareHomotopy`: families of forms bounded, with their
-  derivatives, on compact subsets of `s` have Poincaré homotopies bounded, with their derivatives,
-  on compact subsets of `s`.
-* `TauCeti.norm_iteratedFDeriv_pow_smul_clm_apply_lineMap_le`,
-  `TauCeti.exists_norm_iteratedFDeriv_pow_smul_clm_apply_lineMap_le`,
-  `TauCeti.exists_norm_iteratedFDeriv_intervalIntegral_pow_smul_clm_apply_lineMap_le`,
-  `TauCeti.exists_norm_iteratedFDeriv_smul_poincareHomotopy_le`: bounds on the spatial iterated
-  derivatives of radial bilinear integrands, their `[0, 1]` integrals, and
-  `y ↦ χ y • poincareHomotopy x₀ ω y`.
-* `TauCeti.poincareHomotopy_eventuallyEq_zero_of_disjoint`: vanishing on a neighbourhood of any
-  set whose segments from `x₀` miss `tsupport ω`.
-* `StarConvex.contDiffOn_poincareHomotopy`, `TauCeti.contDiff_poincareHomotopy`: it preserves
-  `C^r` regularity.
-* `TauCeti.contDiff_poincareHomotopy_apply_zero`: on a `1`-form it gives a function
-  `x ↦ (K ω)(x) ()`, as smooth as the form.
-* `StarConvex.extDeriv_poincareHomotopy_add_poincareHomotopy_extDeriv`,
-  `TauCeti.extDeriv_poincareHomotopy_add_poincareHomotopy_extDeriv`: the homotopy formula.
-* `StarConvex.poincareHomotopy_extDerivWithin_eq_sub`,
-  `StarConvex.poincareHomotopy_extDeriv_eq_sub`, `TauCeti.poincareHomotopy_extDeriv_eq_sub`: the
-  degree-zero homotopy formula `K (d f) x = f x - f x₀`.
-* `StarConvex.extDeriv_poincareHomotopy` and `StarConvex.exists_contDiffOn_forall_extDeriv_eq`: the
-  Poincaré lemma, and `StarConvex.extDeriv_poincareHomotopy_extDeriv`: `d (K (d ω)) = d ω`.
-* `Convex.contDiffOn_uncurry_poincareHomotopy`: on convex sets with unique derivatives, it
+* {forward}`TauCeti.poincareHomotopy`: the Poincaré homotopy operator with centre $`x_0`.
+* {forward}`TauCeti.poincareHomotopy_pullback_apply`: it commutes with pullback along a continuous
+  linear map, which moves the centre.
+* {forward}`StarConvex.compContinuousLinearMap_poincareHomotopy_eq`: centred at a fixed point of a
+  linear map, it preserves invariance of forms under that map.
+* {forward}`TauCeti.poincareHomotopy_apply_vecCons_sub_center`: it vanishes on the radial direction
+  $`x - x_0`.
+* {forward}`TauCeti.norm_poincareHomotopy_le`: the sharp radial bound
+  $`\|\operatorname{poincareHomotopy}(x_0, \omega, x)\| \le B \cdot \|x - x_0\| / (n + 1)`.
+* {forward}`TauCeti.curryLeft_poincareHomotopy_sub_eq_zero`: $`K \omega` vanishes on the radial
+  vector $`x - x_0`.
+* {forward}`StarConvex.norm_poincareHomotopy_sub_le`: a Lipschitz bound for $`K \omega` from bounds
+  on $`\omega` and its Lipschitz constant.
+* {forward}`StarConvex.isLocallyBoundedOn_poincareHomotopy`,
+  {forward}`StarConvex.isLocallyBoundedOn_fderiv_poincareHomotopy`: families of forms bounded, with
+  their derivatives, on compact subsets of $`s` have Poincaré homotopies bounded, with their
+  derivatives, on compact subsets of $`s`.
+* {forward}`TauCeti.norm_iteratedFDeriv_pow_smul_clm_apply_lineMap_le`,
+  {forward}`TauCeti.exists_norm_iteratedFDeriv_pow_smul_clm_apply_lineMap_le`,
+  {forward}`TauCeti.exists_norm_iteratedFDeriv_intervalIntegral_pow_smul_clm_apply_lineMap_le`,
+  {forward}`TauCeti.exists_norm_iteratedFDeriv_smul_poincareHomotopy_le`: bounds on the spatial
+  iterated derivatives of radial bilinear integrands, their $`[0, 1]` integrals, and
+  $`y \mapsto \chi(y) \cdot \operatorname{poincareHomotopy}(x_0, \omega, y)`.
+* {forward}`TauCeti.poincareHomotopy_eventuallyEq_zero_of_disjoint`: vanishing on a neighbourhood of
+  any set whose segments from $`x_0` miss $`\operatorname{tsupport}(\omega)`.
+* {forward}`StarConvex.contDiffOn_poincareHomotopy`, {forward}`TauCeti.contDiff_poincareHomotopy`:
+  it preserves $`C^r` regularity.
+* {forward}`TauCeti.contDiff_poincareHomotopy_apply_zero`: on a $`1`-form it gives a function
+  $`x \mapsto (K \omega)(x) ()`, as smooth as the form.
+* {forward}`StarConvex.extDeriv_poincareHomotopy_add_poincareHomotopy_extDeriv`,
+  {forward}`TauCeti.extDeriv_poincareHomotopy_add_poincareHomotopy_extDeriv`: the homotopy formula.
+* {forward}`StarConvex.poincareHomotopy_extDerivWithin_eq_sub`,
+  {forward}`StarConvex.poincareHomotopy_extDeriv_eq_sub`,
+  {forward}`TauCeti.poincareHomotopy_extDeriv_eq_sub`: the degree-zero homotopy formula
+  $`K(d f)(x) = f(x) - f(x_0)`.
+* {forward}`StarConvex.extDeriv_poincareHomotopy` and
+  {forward}`StarConvex.exists_contDiffOn_forall_extDeriv_eq`: the Poincaré lemma, and
+  {forward}`StarConvex.extDeriv_poincareHomotopy_extDeriv`: $`d(K(d \omega)) = d \omega`.
+* {forward}`Convex.contDiffOn_uncurry_poincareHomotopy`: on convex sets with unique derivatives, it
   depends jointly smoothly on parameters.
-* `Convex.contDiffOn_poincareHomotopy`,
-  `Convex.extDerivWithin_poincareHomotopy_add_poincareHomotopy_extDerivWithin`,
-  `Convex.extDerivWithin_poincareHomotopy` and `Convex.exists_contDiffOn_forall_extDerivWithin_eq`:
-  the relative versions on convex sets with unique derivatives.
+* {forward}`Convex.contDiffOn_poincareHomotopy`,
+  {forward}`Convex.extDerivWithin_poincareHomotopy_add_poincareHomotopy_extDerivWithin`,
+  {forward}`Convex.extDerivWithin_poincareHomotopy` and
+  {forward}`Convex.exists_contDiffOn_forall_extDerivWithin_eq`: the relative versions on convex sets
+  with unique derivatives.
 
 ## References
 
-* M. Spivak, *Calculus on Manifolds*, Theorem 4-11, whose proof uses this homotopy operator.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 17 (the Poincaré lemma).
+* M. Spivak, _Calculus on Manifolds_, Theorem 4-11, whose proof uses this homotopy operator.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 17 (the Poincaré lemma).
 -/
 
 public section
@@ -127,10 +136,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace TauCeti
 
-/-- The **Poincaré homotopy operator** with centre `x₀`: the `n`-form
-`x ↦ ∫₀¹ tⁿ ω(x₀ + t (x - x₀))(x - x₀, ·) dt` built from a differential `(n + 1)`-form `ω`.
-When `ω` is `C¹` on an open set star-convex with respect to `x₀` and takes values in a Banach
-space, it satisfies `d (K ω) + K (d ω) = ω` there. -/
+/-- The *Poincaré homotopy operator* with centre {lean}`x₀`: the {lean}`n`-form
+$`x \mapsto \int_0^1 t^n \omega(x_0 + t (x - x_0))(x - x_0, \cdot)\, dt` built from a differential
+$`(n + 1)`-form {lean}`ω`. When {lean}`ω` is $`C^1` on an open set star-convex with respect to
+{lean}`x₀` and takes values in a Banach space, it satisfies $`d(K \omega) + K(d \omega) = \omega`
+there. -/
 def poincareHomotopy (x₀ : E) (ω : E → E [⋀^Fin (n + 1)]→L[ℝ] F) (x : E) :
     E [⋀^Fin n]→L[ℝ] F :=
   ∫ t in (0 : ℝ)..1, t ^ n • (ω (lineMap x₀ x t)).curryLeft (x - x₀)
@@ -146,7 +156,8 @@ theorem poincareHomotopy_self (x₀ : E) (ω : E → E [⋀^Fin (n + 1)]→L[ℝ
     poincareHomotopy x₀ ω x₀ = 0 := by
   simp [poincareHomotopy_apply]
 
-/-- The Poincaré homotopy operator at `x` only depends on the form along the segment `[x₀, x]`. -/
+/-- The Poincaré homotopy operator at {lean}`x` only depends on the form along the segment
+$`[x_0, x]`. -/
 theorem poincareHomotopy_congr {x₀ x : E} {ω₁ ω₂ : E → E [⋀^Fin (n + 1)]→L[ℝ] F}
     (h : EqOn ω₁ ω₂ (segment ℝ x₀ x)) : poincareHomotopy x₀ ω₁ x = poincareHomotopy x₀ ω₂ x := by
   rw [poincareHomotopy_apply, poincareHomotopy_apply]
@@ -167,8 +178,8 @@ theorem poincareHomotopy_smul (x₀ : E) (c : ℝ) (ω : E → E [⋀^Fin (n + 1
   simp only [poincareHomotopy_apply, Pi.smul_apply, ContinuousAlternatingMap.curryLeft_smul,
     smul_apply, ← intervalIntegral.integral_smul, smul_comm c]
 
-/-- The integrand of the homotopy operator at `x` is interval integrable on `[0, 1]` when the
-form is continuous along the segment `[x₀, x]`. -/
+/-- The integrand of the homotopy operator at {lean}`x` is interval integrable on $`[0, 1]` when the
+form is continuous along the segment $`[x_0, x]`. -/
 private theorem intervalIntegrable_integrand {x₀ x : E} {ω : E → E [⋀^Fin (n + 1)]→L[ℝ] F}
     (hω : ContinuousOn ω (segment ℝ x₀ x)) :
     IntervalIntegrable (fun t : ℝ ↦ t ^ n • (ω (lineMap x₀ x t)).curryLeft (x - x₀))
@@ -181,7 +192,7 @@ private theorem intervalIntegrable_integrand {x₀ x : E} {ω : E → E [⋀^Fin
       (hω.comp lineMap_continuous.continuousOn hmaps))).intervalIntegrable
 
 /-- The Poincaré homotopy operator is additive on forms that are continuous along the segment
-`[x₀, x]`. -/
+$`[x_0, x]`. -/
 theorem poincareHomotopy_add_apply {x₀ x : E} {ω₁ ω₂ : E → E [⋀^Fin (n + 1)]→L[ℝ] F}
     (h₁ : ContinuousOn ω₁ (segment ℝ x₀ x)) (h₂ : ContinuousOn ω₂ (segment ℝ x₀ x)) :
     poincareHomotopy x₀ (ω₁ + ω₂) x = poincareHomotopy x₀ ω₁ x + poincareHomotopy x₀ ω₂ x := by
@@ -191,8 +202,8 @@ theorem poincareHomotopy_add_apply {x₀ x : E} {ω₁ ω₂ : E → E [⋀^Fin 
   simp only [Pi.add_apply, ContinuousAlternatingMap.curryLeft_add, add_apply,
     smul_add]
 
-/-- The Poincaré homotopy operator vanishes on the radial direction: `K ω` at `x`, contracted
-with `x - x₀`, is zero. -/
+/-- The Poincaré homotopy operator vanishes on the radial direction: $`K \omega` at {lean}`x`,
+contracted with $`x - x_0`, is zero. -/
 theorem poincareHomotopy_apply_vecCons_sub_center [CompleteSpace F] (x₀ : E)
     (ω : E → E [⋀^Fin (n + 2)]→L[ℝ] F) (x : E) (v : Fin n → E) :
     poincareHomotopy x₀ ω x (Matrix.vecCons (x - x₀) v) = 0 := by
@@ -206,8 +217,9 @@ theorem poincareHomotopy_apply_vecCons_sub_center [CompleteSpace F] (x₀ : E)
       FunLike.coe_zero, Pi.zero_apply, smul_zero, intervalIntegral.integral_zero]
   · rw [intervalIntegral.integral_undef hint, FunLike.coe_zero, Pi.zero_apply]
 
-/-- The Poincaré homotopy operator at `x` is bounded in norm by `B * ‖x - x₀‖ / (n + 1)` whenever
-the form is bounded by `B` along the segment `[x₀, x]`. -/
+/-- The Poincaré homotopy operator at {lean}`x` is bounded in norm by
+$`B \cdot \|x - x_0\| / (n + 1)` whenever the form is bounded by {lean}`B` along the segment
+$`[x_0, x]`. -/
 theorem norm_poincareHomotopy_le {x₀ x : E} {ω : E → E [⋀^Fin (n + 1)]→L[ℝ] F} {B : ℝ}
     (h : ∀ y ∈ segment ℝ x₀ x, ‖ω y‖ ≤ B) :
     ‖poincareHomotopy x₀ ω x‖ ≤ B * ‖x - x₀‖ / (n + 1) := by
@@ -233,9 +245,9 @@ theorem norm_poincareHomotopy_le {x₀ x : E} {ω : E → E [⋀^Fin (n + 1)]→
     _ = (B * ‖x - x₀‖) * ∫ t in (0 : ℝ)..1, t ^ n := intervalIntegral.integral_const_mul _ _
     _ = B * ‖x - x₀‖ / (n + 1) := by simp [integral_pow, div_eq_mul_inv]
 
-/-- **The Poincaré homotopy operator is radial.** Contracting the form `K ω` at `x` with the
-radial vector `x - x₀` gives zero, since the integrand already contains `x - x₀` in its first
-slot. -/
+/-- *The Poincaré homotopy operator is radial.* Contracting the form $`K \omega` at {lean}`x` with
+the radial vector $`x - x_0` gives zero, since the integrand already contains $`x - x_0` in its
+first slot. -/
 @[simp]
 theorem curryLeft_poincareHomotopy_sub_eq_zero (x₀ : E)
     (ω : E → E [⋀^Fin (n + 2)]→L[ℝ] F) (x : E) :
@@ -261,8 +273,8 @@ theorem curryLeft_poincareHomotopy_sub_eq_zero (x₀ : E)
   · rw [intervalIntegral.integral_undef h]
     simp
 
-/-- Pointwise `m`-th spatial derivative bound for a radial bilinear integrand
-`z ↦ t ^ k • L (f (lineMap x₀ z t)) (V z)` with `t ∈ [0, 1]`. -/
+/-- Pointwise {lean}`m`-th spatial derivative bound for a radial bilinear integrand
+$`z \mapsto t^k \cdot L(f(\operatorname{lineMap}(x_0, z, t)), V(z))` with $`t \in [0, 1]`. -/
 theorem norm_iteratedFDeriv_pow_smul_clm_apply_lineMap_le
     {G E' H : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [NormedAddCommGroup E'] [NormedSpace ℝ E']
@@ -329,10 +341,10 @@ theorem norm_iteratedFDeriv_pow_smul_clm_apply_lineMap_le
         exacts [hray_norm hjm, hM (m - j) (Nat.sub_le m j)]
     _ = (m.choose j : ℝ) * (‖L‖ * M (m - j)) * D := by ring
 
-/-- **Global derivative domination for a compactly supported radial bilinear integrand.** If `V`
-is `C^i` with compact support and `f` is `C^i`, then the spatial derivatives of
-`y ↦ t ^ k • L (f (lineMap x₀ y t)) (V y)` of order at most `i` are bounded uniformly in
-`t ∈ [0, 1]` and `z : E`. -/
+/-- *Global derivative domination for a compactly supported radial bilinear integrand.* If {lean}`V`
+is $`C^i` with compact support and {lean}`f` is $`C^i`, then the spatial derivatives of
+$`y \mapsto t^k \cdot L(f(\operatorname{lineMap}(x_0, y, t)), V(y))` of order at most {lean}`i` are
+bounded uniformly in $`t \in [0, 1]` and $`z : E`. -/
 theorem exists_norm_iteratedFDeriv_pow_smul_clm_apply_lineMap_le
     {G E' H : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [NormedAddCommGroup E'] [NormedSpace ℝ E']
@@ -385,10 +397,12 @@ theorem exists_norm_iteratedFDeriv_pow_smul_clm_apply_lineMap_le
     rw [hu0, norm_zero]
     exact (mul_nonneg (hA0 hm) hDf0).trans hm_le
 
-/-- **Spatial derivative bound for a compactly supported radial bilinear interval integral.**
-If `V` is `C^i` with compact support, there exists `A ≥ 0` such that for every `C^i` map `f` whose
-derivatives of order at most `i` are bounded by `B` along `[x₀, x]`, the `i`-th derivative of
-`y ↦ ∫ t in 0..1, t ^ k • L (f (lineMap x₀ y t)) (V y)` at `x` has norm at most `A * B`. -/
+/-- *Spatial derivative bound for a compactly supported radial bilinear interval integral.* If
+{lean}`V` is $`C^i` with compact support, there exists $`A \ge 0` such that for every $`C^i` map
+$`f` whose derivatives of order at most {lean}`i` are bounded by $`B` along $`[x_0, x]`, the
+{lean}`i`-th derivative of
+$`y \mapsto \int_0^1 t^k \cdot L(f(\operatorname{lineMap}(x_0, y, t)), V(y))\, dt` at $`x` has norm
+at most $`A \cdot B`. -/
 theorem exists_norm_iteratedFDeriv_intervalIntegral_pow_smul_clm_apply_lineMap_le
     {G E' H : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [NormedAddCommGroup E'] [NormedSpace ℝ E']
@@ -445,10 +459,11 @@ theorem exists_norm_iteratedFDeriv_intervalIntegral_pow_smul_clm_apply_lineMap_l
         hf ht' (fun j hj ↦ hB j hj _ (lineMap_mem_segment ℝ x₀ x ht'))
   simpa using intervalIntegral.norm_integral_le_of_norm_le_const hle
 
-/-- For a compactly supported `C^i` scalar function `χ`, there exists a constant `A ≥ 0` such that
-for every `C^i` differential `(k + 1)`-form `ω` whose derivatives of order at most `i` are bounded
-by `B` along the segment `[x₀, x]`, the `i`-th derivative of `y ↦ χ y • poincareHomotopy x₀ ω y`
-at `x` has norm at most `A * B`. -/
+/-- For a compactly supported $`C^i` scalar function {lean}`χ`, there exists a constant $`A \ge 0`
+such that for every $`C^i` differential $`(k + 1)`-form $`\omega` whose derivatives of order at most
+{lean}`i` are bounded by $`B` along the segment $`[x_0, x]`, the {lean}`i`-th derivative of
+$`y \mapsto \chi(y) \cdot \operatorname{poincareHomotopy}(x_0, \omega, y)` at $`x` has norm at most
+$`A \cdot B`. -/
 theorem exists_norm_iteratedFDeriv_smul_poincareHomotopy_le
     (x₀ : E) (k : ℕ) {χ : E → ℝ} {i : ℕ} (hχ : ContDiff ℝ i χ)
     (hχc : HasCompactSupport χ) :
@@ -472,9 +487,9 @@ theorem exists_norm_iteratedFDeriv_smul_poincareHomotopy_le
   rw [heq]
   exact hA hω hB
 
-/-- If the topological support of `ω` is disjoint from every segment `[x₀, x]` for `x ∈ s`, then
-`poincareHomotopy x₀ ω` vanishes on a neighbourhood of `s`, with no compactness assumption on `s`
-or `tsupport ω`. -/
+/-- If the topological support of {lean}`ω` is disjoint from every segment $`[x_0, x]` for
+$`x \in s`, then {lean}`poincareHomotopy x₀ ω` vanishes on a neighbourhood of {lean}`s`, with no
+compactness assumption on {lean}`s` or {lean}`tsupport ω`. -/
 theorem poincareHomotopy_eventuallyEq_zero_of_disjoint {x₀ : E} {s : Set E}
     {ω : E → E [⋀^Fin (n + 1)]→L[ℝ] F}
     (h : Disjoint (tsupport ω) (⋃ x ∈ s, segment ℝ x₀ x)) :
@@ -484,10 +499,10 @@ theorem poincareHomotopy_eventuallyEq_zero_of_disjoint {x₀ : E} {s : Set E}
     image_eq_zero_of_notMem_tsupport (hy.notMem_of_mem_right hz), poincareHomotopy_zero,
     Pi.zero_apply]
 
-/-- **Naturality of the Poincaré homotopy operator.** Contracting the pullback of a form along a
-continuous linear map `A` along the rays from `y₀` is the same as pulling back the contraction of
-the form along the rays from `A y₀`. In particular, if `A` fixes the centre, the operator commutes
-with pullback along `A`. -/
+/-- *Naturality of the Poincaré homotopy operator.* Contracting the pullback of a form along a
+continuous linear map {lean}`A` along the rays from {lean}`y₀` is the same as pulling back the
+contraction of the form along the rays from {lean}`A y₀`. In particular, if {lean}`A` fixes the
+centre, the operator commutes with pullback along {lean}`A`. -/
 theorem poincareHomotopy_pullback_apply {E' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [CompleteSpace (E [⋀^Fin n]→L[ℝ] F)] [CompleteSpace (E' [⋀^Fin n]→L[ℝ] F)]
     (A : E →L[ℝ] E') {y₀ x : E} {ω : E' → E' [⋀^Fin (n + 1)]→L[ℝ] F}
@@ -501,9 +516,9 @@ theorem poincareHomotopy_pullback_apply {E' : Type*} [NormedAddCommGroup E']
     ← ContinuousLinearMap.intervalIntegral_comp_comm _ (intervalIntegrable_integrand hω)]
   simp [hline]
 
-/-- The integrand of the homotopy operator of a family of forms `ω q` is as smooth as the family,
-jointly in the parameter `q`, the point `x` and the time `t`, on the set of triples with
-`(q, x₀ + t (x - x₀)) ∈ W`. -/
+/-- The integrand of the homotopy operator of a family of forms $`\omega q` is as smooth as the
+family, jointly in the parameter $`q`, the point {lean}`x` and the time $`t`, on the set of triples
+with $`(q, x_0 + t (x - x_0)) \in W`. -/
 private theorem contDiffOn_uncurry_integrand {P : Type*} [NormedAddCommGroup P]
     [NormedSpace ℝ P] {x₀ : E} {W : Set (P × E)} {ω : P → E → E [⋀^Fin (n + 1)]→L[ℝ] F}
     {r : WithTop ℕ∞} (hω : ContDiffOn ℝ r (Function.uncurry ω) W) :
@@ -519,8 +534,8 @@ private theorem contDiffOn_uncurry_integrand {P : Type*} [NormedAddCommGroup P]
       (((contDiff_snd.comp contDiff_fst).sub contDiff_const).contDiffOn)
 
 /-- The integrand of the homotopy operator is as smooth as the form, on the set of pairs
-`(x, t)` with `x₀ + t (x - x₀) ∈ s`. This is the constant family case of
-`contDiffOn_uncurry_integrand`. -/
+$`(x, t)` with $`x_0 + t (x - x_0) \in s`. This is the constant family case of
+{name}`contDiffOn_uncurry_integrand`. -/
 private theorem contDiffOn_integrand {x₀ : E} {s : Set E} {ω : E → E [⋀^Fin (n + 1)]→L[ℝ] F}
     {r : WithTop ℕ∞} (hω : ContDiffOn ℝ r ω s) :
     ContDiffOn ℝ r (fun p : E × ℝ ↦ (ω (lineMap x₀ p.1 p.2)).curryLeft (p.1 - x₀))
@@ -534,9 +549,9 @@ private theorem contDiffOn_integrand {x₀ : E} {s : Set E} {ω : E → E [⋀^F
     (s := {p : E × ℝ | lineMap x₀ p.1 p.2 ∈ s}) fun _ hp ↦ ⟨mem_univ _, hp⟩
   exact h
 
-/-- The partial derivative in `x` of the integrand of the homotopy operator at a parameter `t`,
-within a set `u` that `x' ↦ x₀ + t (x' - x₀)` maps into a set `v` on which `ω` has derivative
-`ω'` at `x₀ + t (x - x₀)`. -/
+/-- The partial derivative in {lean}`x` of the integrand of the homotopy operator at a parameter
+{lean}`t`, within a set {lean}`u` that $`x' \mapsto x_0 + t (x' - x_0)` maps into a set {lean}`v` on
+which {lean}`ω` has derivative {lean}`ω'` at $`x_0 + t (x - x_0)`. -/
 private theorem hasFDerivWithinAt_integrand {x₀ : E} {u v : Set E}
     {ω : E → E [⋀^Fin (n + 1)]→L[ℝ] F} {ω' : E →L[ℝ] E [⋀^Fin (n + 1)]→L[ℝ] F} {x : E} {t : ℝ}
     (hω : HasFDerivWithinAt ω ω' v (lineMap x₀ x t))
@@ -563,10 +578,10 @@ namespace StarConvex
 
 variable {x₀ : E} {s : Set E} {ω : E → E [⋀^Fin (n + 1)]→L[ℝ] F}
 
-/-- **The Poincaré homotopy operator preserves invariance.** Let `A` be a continuous linear map
-fixing `x₀` and mapping a set `s`, star-convex with respect to `x₀`, into itself. If a form `ω`,
-continuous on `s`, satisfies `A^* ω = ω` on `s`, then so does its Poincaré homotopy operator
-centred at `x₀`. -/
+/-- *The Poincaré homotopy operator preserves invariance.* Let {lean}`A` be a continuous linear map
+fixing {lean}`x₀` and mapping a set {lean}`s`, star-convex with respect to {lean}`x₀`, into itself.
+If a form {lean}`ω`, continuous on {lean}`s`, satisfies $`A^* \omega = \omega` on {lean}`s`, then so
+does its Poincaré homotopy operator centred at {lean}`x₀`. -/
 theorem compContinuousLinearMap_poincareHomotopy_eq (hs : StarConvex ℝ x₀ s)
     (hωc : ContinuousOn ω s) {A : E →L[ℝ] E} (hAx₀ : A x₀ = x₀) (hAs : MapsTo A s s)
     (hω : ∀ y ∈ s, (ω (A y)).compContinuousLinearMap A = ω y) {x : E} (hx : x ∈ s) :
@@ -586,7 +601,7 @@ theorem compContinuousLinearMap_poincareHomotopy_eq (hs : StarConvex ℝ x₀ s)
     _ = poincareHomotopy x₀ ω x :=
         poincareHomotopy_congr fun y hy ↦ hω y (hs.segment_subset hx hy)
 
-/-- The Poincaré homotopy operator of a `C^r` form on an open star-convex set is `C^r` there. -/
+/-- The Poincaré homotopy operator of a $`C^r` form on an open star-convex set is $`C^r` there. -/
 theorem contDiffOn_poincareHomotopy (hs : StarConvex ℝ x₀ s) (hso : IsOpen s) {r : ℕ∞}
     (hω : ContDiffOn ℝ r ω s) : ContDiffOn ℝ r (poincareHomotopy x₀ ω) s := by
   have hpow : Integrable (fun t : I ↦ (t : ℝ) ^ n) volume :=
@@ -599,13 +614,14 @@ theorem contDiffOn_poincareHomotopy (hs : StarConvex ℝ x₀ s) (hso : IsOpen s
       fun x _ ↦ ?_
   rw [poincareHomotopy_apply, intervalIntegral_eq_integral_unitInterval]
 
-/-- **Lipschitz bound for the Poincaré homotopy operator.** If `ω` is bounded by `B` and
-`L`-Lipschitz on a set `s` star-convex with respect to `x₀`, then for `x, y ∈ s`
+/-- *Lipschitz bound for the Poincaré homotopy operator.* If {lean}`ω` is bounded by {lean}`B` and
+{lean}`L`-Lipschitz on a set {lean}`s` star-convex with respect to {lean}`x₀`, then for
+$`x, y \in s`
 
-`‖K ω x - K ω y‖ ≤ (L ‖x - x₀‖ / (n + 2) + B / (n + 1)) ‖x - y‖`.
+$`\|K \omega x - K \omega y\| \le (L \|x - x_0\| / (n + 2) + B / (n + 1)) \|x - y\|`.
 
-The points `x₀ + t (x - x₀)` and `x₀ + t (y - x₀)` at which the integrands are evaluated differ by
-`t (x - y)`. -/
+The points $`x_0 + t (x - x_0)` and $`x_0 + t (y - x_0)` at which the integrands are evaluated
+differ by $`t(x - y)`. -/
 theorem norm_poincareHomotopy_sub_le (hs : StarConvex ℝ x₀ s) {B : ℝ} {L : NNReal}
     (hB : ∀ z ∈ s, ‖ω z‖ ≤ B) (hL : LipschitzOnWith L ω s) {x y : E} (hx : x ∈ s) (hy : y ∈ s) :
     ‖poincareHomotopy x₀ ω x - poincareHomotopy x₀ ω y‖ ≤
@@ -649,9 +665,9 @@ theorem norm_poincareHomotopy_sub_le (hs : StarConvex ℝ x₀ s) {B : ℝ} {L :
   field_simp
   ring
 
-/-- **Local bounds for the Poincaré homotopy operator.** If a family of forms is bounded on each
-compact subset of a set `s` star-convex with respect to `x₀`, uniformly in the index, then so is
-the family of their Poincaré homotopies with centre `x₀`. -/
+/-- *Local bounds for the Poincaré homotopy operator.* If a family of forms is bounded on each
+compact subset of a set {lean}`s` star-convex with respect to {lean}`x₀`, uniformly in the index,
+then so is the family of their Poincaré homotopies with centre {lean}`x₀`. -/
 theorem isLocallyBoundedOn_poincareHomotopy (hs : StarConvex ℝ x₀ s) {ι : Type*}
     {f : ι → E → E [⋀^Fin (n + 1)]→L[ℝ] F} (hf : IsLocallyBoundedOn f s) :
     IsLocallyBoundedOn (fun i ↦ poincareHomotopy x₀ (f i)) s := by
@@ -667,11 +683,12 @@ theorem isLocallyBoundedOn_poincareHomotopy (hs : StarConvex ℝ x₀ s) {ι : T
   gcongr
 
 open Metric in
-/-- **Local derivative bounds for the Poincaré homotopy operator.** If a family of differentiable
-forms on an open set `s` star-convex with respect to `x₀` is bounded, together with its
-derivatives, on each compact subset of `s`, uniformly in the index, then so are the derivatives of
-their Poincaré homotopies with centre `x₀`. Near a point `x` the homotopies are Lipschitz on the
-cone over a small ball about `x` (`StarConvex.norm_poincareHomotopy_sub_le`). -/
+/-- *Local derivative bounds for the Poincaré homotopy operator.* If a family of differentiable
+forms on an open set {lean}`s` star-convex with respect to {lean}`x₀` is bounded, together with its
+derivatives, on each compact subset of {lean}`s`, uniformly in the index, then so are the
+derivatives of their Poincaré homotopies with centre {lean}`x₀`. Near a point $`x` the homotopies
+are Lipschitz on the cone over a small ball about $`x`
+({name}`StarConvex.norm_poincareHomotopy_sub_le`). -/
 theorem isLocallyBoundedOn_fderiv_poincareHomotopy [ProperSpace E] (hs : StarConvex ℝ x₀ s)
     (hso : IsOpen s) {ι : Type*} {f : ι → E → E [⋀^Fin (n + 1)]→L[ℝ] F}
     (hf : ∀ i, DifferentiableOn ℝ (f i) s) (hfb : IsLocallyBoundedOn f s)
@@ -710,7 +727,7 @@ theorem isLocallyBoundedOn_fderiv_poincareHomotopy [ProperSpace E] (hs : StarCon
 
 variable [CompleteSpace F]
 
-/-- The exterior derivative of the Poincaré homotopy operator, as an integral over `[0, 1]`. -/
+/-- The exterior derivative of the Poincaré homotopy operator, as an integral over $`[0, 1]`. -/
 private theorem extDeriv_poincareHomotopy_eq (hs : StarConvex ℝ x₀ s) (hso : IsOpen s)
     (hω : ContDiffOn ℝ 1 ω s) {x : E} (hx : x ∈ s) :
     extDeriv (poincareHomotopy x₀ ω) x =
@@ -759,8 +776,8 @@ private theorem extDeriv_poincareHomotopy_eq (hs : StarConvex ℝ x₀ s) (hso :
           (mapsTo_univ _ _))).fderiv]
         simp
 
-/-- The fundamental theorem of calculus for `t ↦ tⁿ⁺¹ ω(x₀ + t (x - x₀))` on `[0, 1]`, for a
-form `C¹` on a star-convex set with unique derivatives. -/
+/-- The fundamental theorem of calculus for $`t \mapsto t^{n+1} \omega(x_0 + t (x - x_0))` on
+$`[0, 1]`, for a form $`C^1` on a star-convex set with unique derivatives. -/
 private theorem integral_pow_smul_fderivWithin_add_eq (hs : StarConvex ℝ x₀ s)
     (hsu : UniqueDiffOn ℝ s) (hω : ContDiffOn ℝ 1 ω s) {x : E} (hx : x ∈ s) :
     ∫ t in (0 : ℝ)..1, (t ^ (n + 1) • fderivWithin ℝ ω s (lineMap x₀ x t) (x - x₀) +
@@ -795,7 +812,7 @@ private theorem integral_pow_smul_fderivWithin_add_eq (hs : StarConvex ℝ x₀ 
   simp
 
 /-- The homotopy formula with the exterior derivative of the homotopy operator replaced by its
-integral expression, for a form `C¹` on a star-convex set with unique derivatives. -/
+integral expression, for a form $`C^1` on a star-convex set with unique derivatives. -/
 private theorem integral_add_poincareHomotopy_extDerivWithin_eq (hs : StarConvex ℝ x₀ s)
     (hsu : UniqueDiffOn ℝ s) (hω : ContDiffOn ℝ 1 ω s) {x : E} (hx : x ∈ s) :
     (∫ t in (0 : ℝ)..1, t ^ n •
@@ -836,8 +853,8 @@ private theorem integral_add_poincareHomotopy_extDerivWithin_eq (hs : StarConvex
   rw [← Nat.cast_smul_eq_nsmul ℝ]
   linear_combination (norm := module) t ^ (n + 1) • key
 
-/-- **The homotopy formula** `d (K ω) + K (d ω) = ω` for the Poincaré homotopy operator `K` of a
-`C¹` form on an open set star-convex with respect to the centre of `K`. -/
+/-- *The homotopy formula* $`d(K \omega) + K(d \omega) = \omega` for the Poincaré homotopy operator
+$`K` of a $`C^1` form on an open set star-convex with respect to the centre of $`K`. -/
 theorem extDeriv_poincareHomotopy_add_poincareHomotopy_extDeriv (hs : StarConvex ℝ x₀ s)
     (hso : IsOpen s) (hω : ContDiffOn ℝ 1 ω s) {x : E} (hx : x ∈ s) :
     extDeriv (poincareHomotopy x₀ ω) x + poincareHomotopy x₀ (extDeriv ω) x = ω x := by
@@ -847,8 +864,8 @@ theorem extDeriv_poincareHomotopy_add_poincareHomotopy_extDeriv (hs : StarConvex
   rw [extDeriv_poincareHomotopy_eq hs hso hω hx, hK]
   exact integral_add_poincareHomotopy_extDerivWithin_eq hs hso.uniqueDiffOn hω hx
 
-/-- **The Poincaré lemma.** On an open set star-convex with respect to `x₀`, the Poincaré
-homotopy operator with centre `x₀` of a closed `C¹` form is a primitive of it. -/
+/-- *The Poincaré lemma.* On an open set star-convex with respect to {lean}`x₀`, the Poincaré
+homotopy operator with centre {lean}`x₀` of a closed $`C^1` form is a primitive of it. -/
 theorem extDeriv_poincareHomotopy (hs : StarConvex ℝ x₀ s) (hso : IsOpen s)
     (hω : ContDiffOn ℝ 1 ω s) (hclosed : ∀ y ∈ s, extDeriv ω y = 0) {x : E} (hx : x ∈ s) :
     extDeriv (poincareHomotopy x₀ ω) x = ω x := by
@@ -857,18 +874,18 @@ theorem extDeriv_poincareHomotopy (hs : StarConvex ℝ x₀ s) (hso : IsOpen s)
       poincareHomotopy_zero, Pi.zero_apply]
   simpa [h0] using hs.extDeriv_poincareHomotopy_add_poincareHomotopy_extDeriv hso hω hx
 
-/-- The Poincaré homotopy of an exact form `d ω`, for `ω` of class `C²` on an open star-convex set,
-is a primitive of `d ω` there: `d (K (d ω)) = d ω`. So `ω - K (d ω)` is closed; in degree one it is
-the gauge change `dθ` that puts an abelian connection `ω` into the radial gauge `K (d ω)`, with the
-same curvature. -/
+/-- The Poincaré homotopy of an exact form $`d \omega`, for {lean}`ω` of class $`C^2` on an open
+star-convex set, is a primitive of $`d \omega` there: $`d(K(d \omega)) = d \omega`. So
+$`\omega - K(d \omega)` is closed; in degree one it is the gauge change $`d\theta` that puts an
+abelian connection {lean}`ω` into the radial gauge $`K(d \omega)`, with the same curvature. -/
 theorem extDeriv_poincareHomotopy_extDeriv (hs : StarConvex ℝ x₀ s) (hso : IsOpen s)
     {ω : E → E [⋀^Fin n]→L[ℝ] F} (hω : ContDiffOn ℝ 2 ω s) {x : E} (hx : x ∈ s) :
     extDeriv (poincareHomotopy x₀ (extDeriv ω)) x = extDeriv ω x :=
   hs.extDeriv_poincareHomotopy hso (contDiffOn_extDeriv hω hso (by norm_num))
     (fun y hy ↦ extDeriv_extDeriv_apply (hω.contDiffAt (hso.mem_nhds hy)) (by simp)) hx
 
-/-- **The Poincaré lemma.** A closed `C^r` form, `r ≥ 1`, on an open star-convex set is the
-exterior derivative of a `C^r` form, which can be chosen to vanish at the centre. -/
+/-- *The Poincaré lemma.* A closed $`C^r` form, $`r \ge 1`, on an open star-convex set is the
+exterior derivative of a $`C^r` form, which can be chosen to vanish at the centre. -/
 theorem exists_contDiffOn_forall_extDeriv_eq (hs : StarConvex ℝ x₀ s) (hso : IsOpen s) {r : ℕ∞}
     (hr : 1 ≤ r) (hω : ContDiffOn ℝ r ω s) (hclosed : ∀ y ∈ s, extDeriv ω y = 0) :
     ∃ α : E → E [⋀^Fin n]→L[ℝ] F, ContDiffOn ℝ r α s ∧ α x₀ = 0 ∧
@@ -876,8 +893,9 @@ theorem exists_contDiffOn_forall_extDeriv_eq (hs : StarConvex ℝ x₀ s) (hso :
   ⟨poincareHomotopy x₀ ω, hs.contDiffOn_poincareHomotopy hso hω, poincareHomotopy_self x₀ ω,
     fun _ hx ↦ hs.extDeriv_poincareHomotopy hso (hω.of_le (by exact_mod_cast hr)) hclosed hx⟩
 
-/-- **The homotopy formula in degree zero**, `K (d f) x = f x - f x₀` for a `0`-form `f` that is
-`C¹` on a star-convex set `s` with unique derivatives, with exterior derivative within `s`. -/
+/-- *The homotopy formula in degree zero*, $`K(d f)(x) = f(x) - f(x_0)` for a $`0`-form $`f` that is
+$`C^1` on a star-convex set {lean}`s` with unique derivatives, with exterior derivative within
+{lean}`s`. -/
 theorem poincareHomotopy_extDerivWithin_eq_sub (hs : StarConvex ℝ x₀ s) (hsu : UniqueDiffOn ℝ s)
     {ω : E → E [⋀^Fin 0]→L[ℝ] F} (hω : ContDiffOn ℝ 1 ω s) {x : E} (hx : x ∈ s) :
     poincareHomotopy x₀ (extDerivWithin ω s) x = ω x - ω x₀ := by
@@ -889,8 +907,8 @@ theorem poincareHomotopy_extDerivWithin_eq_sub (hs : StarConvex ℝ x₀ s) (hsu
   ext v
   simp [extDerivWithin, ContinuousAlternatingMap.alternatizeUncurryFin_apply]
 
-/-- **The homotopy formula in degree zero**, `K (d f) x = f x - f x₀` for a `0`-form `f` that is
-`C¹` on an open set star-convex with respect to `x₀`. -/
+/-- *The homotopy formula in degree zero*, $`K(d f)(x) = f(x) - f(x_0)` for a $`0`-form $`f` that is
+$`C^1` on an open set star-convex with respect to {lean}`x₀`. -/
 theorem poincareHomotopy_extDeriv_eq_sub (hs : StarConvex ℝ x₀ s) (hso : IsOpen s)
     {ω : E → E [⋀^Fin 0]→L[ℝ] F} (hω : ContDiffOn ℝ 1 ω s) {x : E} (hx : x ∈ s) :
     poincareHomotopy x₀ (extDeriv ω) x = ω x - ω x₀ := by
@@ -902,17 +920,18 @@ end StarConvex
 
 /-! ### Convex sets that need not be open
 
-On a convex set `s` with unique derivatives, such as a closed half-ball (the image of a boundary
-chart), derivatives are taken within `s` and the exterior derivative is `extDerivWithin`. -/
+On a convex set $`s` with unique derivatives, such as a closed half-ball (the image of a boundary
+chart), derivatives are taken within $`s` and the exterior derivative is {name}`extDerivWithin`. -/
 
 namespace Convex
 
 variable {x₀ : E} {s : Set E} {ω : E → E [⋀^Fin (n + 1)]→L[ℝ] F}
 
-/-- **The Poincaré homotopy operator depends smoothly on parameters.** Let `ω q` be a family of
-forms indexed by a convex set `t` with unique derivatives in a normed space `P`, jointly `C^r` on
-`t ×ˢ s` for a convex set `s` with unique derivatives containing `x₀`. Then the Poincaré homotopy
-operators `poincareHomotopy x₀ (ω q)` are jointly `C^r` in `(q, x)` on `t ×ˢ s`. -/
+/-- *The Poincaré homotopy operator depends smoothly on parameters.* Let $`\omega q` be a family of
+forms indexed by a convex set {lean}`t` with unique derivatives in a normed space {lean}`P`, jointly
+$`C^r` on {lean}`t ×ˢ s` for a convex set {lean}`s` with unique derivatives containing {lean}`x₀`.
+Then the Poincaré homotopy operators $`\operatorname{poincareHomotopy}(x_0, \omega(q))` are jointly
+$`C^r` in $`(q, x)` on {lean}`t ×ˢ s`. -/
 theorem contDiffOn_uncurry_poincareHomotopy {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {t : Set P} {ω : P → E → E [⋀^Fin (n + 1)]→L[ℝ] F} (ht : Convex ℝ t) (htu : UniqueDiffOn ℝ t)
     (hs : Convex ℝ s) (hsu : UniqueDiffOn ℝ s) (hx₀ : x₀ ∈ s) {r : ℕ∞}
@@ -930,8 +949,8 @@ theorem contDiffOn_uncurry_poincareHomotopy {P : Type*} [NormedAddCommGroup P] [
     fun x hx τ ↦ ⟨hx, τ.property⟩).congr fun x _ ↦ ?_
   rw [poincareHomotopy_apply, intervalIntegral_eq_integral_unitInterval]
 
-/-- The Poincaré homotopy operator of a `C^r` form on a convex set with unique derivatives, with
-centre in that set, is `C^r` there. -/
+/-- The Poincaré homotopy operator of a $`C^r` form on a convex set with unique derivatives, with
+centre in that set, is $`C^r` there. -/
 theorem contDiffOn_poincareHomotopy (hs : Convex ℝ s) (hsu : UniqueDiffOn ℝ s) (hx₀ : x₀ ∈ s)
     {r : ℕ∞} (hω : ContDiffOn ℝ r ω s) : ContDiffOn ℝ r (poincareHomotopy x₀ ω) s := by
   -- The constant family over the parameter space `ℝ`, restricted to the parameter `0`.
@@ -944,7 +963,7 @@ theorem contDiffOn_poincareHomotopy (hs : Convex ℝ s) (hsu : UniqueDiffOn ℝ 
 variable [CompleteSpace F]
 
 /-- The exterior derivative within a convex set of the Poincaré homotopy operator, as an
-integral over `[0, 1]`. -/
+integral over $`[0, 1]`. -/
 private theorem extDerivWithin_poincareHomotopy_eq (hs : Convex ℝ s) (hsu : UniqueDiffOn ℝ s)
     (hx₀ : x₀ ∈ s) (hω : ContDiffOn ℝ 1 ω s) {x : E} (hx : x ∈ s) :
     extDerivWithin (poincareHomotopy x₀ ω) s x =
@@ -1001,9 +1020,9 @@ private theorem extDerivWithin_poincareHomotopy_eq (hs : Convex ℝ s) (hsu : Un
         refine integral_congr_ae (ae_of_all _ fun t ↦ ?_)
         simp [D, L]
 
-/-- **The homotopy formula** `d (K ω) + K (d ω) = ω`, with exterior derivatives within `s`, for
-the Poincaré homotopy operator `K` of a `C¹` form on a convex set `s` with unique derivatives,
-whose centre lies in `s`. -/
+/-- *The homotopy formula* $`d(K \omega) + K(d \omega) = \omega`, with exterior derivatives within
+{lean}`s`, for the Poincaré homotopy operator $`K` of a $`C^1` form on a convex set {lean}`s` with
+unique derivatives, whose centre lies in {lean}`s`. -/
 theorem extDerivWithin_poincareHomotopy_add_poincareHomotopy_extDerivWithin (hs : Convex ℝ s)
     (hsu : UniqueDiffOn ℝ s) (hx₀ : x₀ ∈ s) (hω : ContDiffOn ℝ 1 ω s) {x : E} (hx : x ∈ s) :
     extDerivWithin (poincareHomotopy x₀ ω) s x + poincareHomotopy x₀ (extDerivWithin ω s) x =
@@ -1011,7 +1030,7 @@ theorem extDerivWithin_poincareHomotopy_add_poincareHomotopy_extDerivWithin (hs 
   rw [extDerivWithin_poincareHomotopy_eq hs hsu hx₀ hω hx]
   exact (hs.starConvex hx₀).integral_add_poincareHomotopy_extDerivWithin_eq hsu hω hx
 
-/-- **The relative Poincaré lemma.** On a convex set with unique derivatives, the Poincaré
+/-- *The relative Poincaré lemma.* On a convex set with unique derivatives, the Poincaré
 homotopy operator, centred in the set, of a form closed within the set is a primitive of it
 within the set. -/
 theorem extDerivWithin_poincareHomotopy (hs : Convex ℝ s) (hsu : UniqueDiffOn ℝ s)
@@ -1024,8 +1043,8 @@ theorem extDerivWithin_poincareHomotopy (hs : Convex ℝ s) (hsu : UniqueDiffOn 
   simpa [h0] using
     hs.extDerivWithin_poincareHomotopy_add_poincareHomotopy_extDerivWithin hsu hx₀ hω hx
 
-/-- **The relative Poincaré lemma.** A `C^r` form, `r ≥ 1`, closed within a convex set with unique
-derivatives is the exterior derivative within the set of a `C^r` form, which can be chosen to
+/-- *The relative Poincaré lemma.* A $`C^r` form, $`r \ge 1`, closed within a convex set with unique
+derivatives is the exterior derivative within the set of a $`C^r` form, which can be chosen to
 vanish at any given point of the set. The set need not be open: a closed half-ball, the image of
 a boundary chart, is allowed. -/
 theorem exists_contDiffOn_forall_extDerivWithin_eq (hs : Convex ℝ s) (hsu : UniqueDiffOn ℝ s)
@@ -1041,13 +1060,13 @@ end Convex
 
 namespace TauCeti
 
-/-- The Poincaré homotopy operator of a form that is `C^r` on all of `E` is `C^r`. -/
+/-- The Poincaré homotopy operator of a form that is $`C^r` on all of {lean}`E` is $`C^r`. -/
 theorem contDiff_poincareHomotopy {r : ℕ∞} (x₀ : E) {ω : E → E [⋀^Fin (n + 1)]→L[ℝ] F}
     (hω : ContDiff ℝ r ω) : ContDiff ℝ r (poincareHomotopy x₀ ω) :=
   contDiffOn_univ.1 ((starConvex_univ x₀).contDiffOn_poincareHomotopy isOpen_univ hω.contDiffOn)
 
-/-- The function `x ↦ (K ω)(x) ()` given by the Poincaré homotopy operator of a `1`-form `ω` that
-is `C^r` on all of `E` is `C^r`. -/
+/-- The function $`x \mapsto (K \omega)(x) ()` given by the Poincaré homotopy operator of a
+$`1`-form {lean}`ω` that is $`C^r` on all of {lean}`E` is $`C^r`. -/
 theorem contDiff_poincareHomotopy_apply_zero {r : ℕ∞} (x₀ : E) {ω : E → E [⋀^Fin 1]→L[ℝ] F}
     (hω : ContDiff ℝ r ω) : ContDiff ℝ r fun x ↦ poincareHomotopy x₀ ω x 0 :=
   (ContinuousAlternatingMap.apply ℝ E F (0 : Fin 0 → E)).contDiff.comp
@@ -1055,15 +1074,16 @@ theorem contDiff_poincareHomotopy_apply_zero {r : ℕ∞} (x₀ : E) {ω : E →
 
 variable [CompleteSpace F]
 
-/-- **The homotopy formula** `d (K ω) + K (d ω) = ω` for a form that is `C¹` on all of `E`. -/
+/-- *The homotopy formula* $`d(K \omega) + K(d \omega) = \omega` for a form that is $`C^1` on all of
+{lean}`E`. -/
 theorem extDeriv_poincareHomotopy_add_poincareHomotopy_extDeriv (x₀ : E)
     {ω : E → E [⋀^Fin (n + 1)]→L[ℝ] F} (hω : ContDiff ℝ 1 ω) (x : E) :
     extDeriv (poincareHomotopy x₀ ω) x + poincareHomotopy x₀ (extDeriv ω) x = ω x :=
   (starConvex_univ x₀).extDeriv_poincareHomotopy_add_poincareHomotopy_extDeriv isOpen_univ
     hω.contDiffOn (mem_univ x)
 
-/-- **The homotopy formula in degree zero**, `K (d f) x = f x - f x₀` for a `0`-form `f` that is
-`C¹` on all of `E`. -/
+/-- *The homotopy formula in degree zero*, $`K(d f)(x) = f(x) - f(x_0)` for a $`0`-form $`f` that is
+$`C^1` on all of {lean}`E`. -/
 theorem poincareHomotopy_extDeriv_eq_sub (x₀ : E) {ω : E → E [⋀^Fin 0]→L[ℝ] F}
     (hω : ContDiff ℝ 1 ω) (x : E) :
     poincareHomotopy x₀ (extDeriv ω) x = ω x - ω x₀ :=

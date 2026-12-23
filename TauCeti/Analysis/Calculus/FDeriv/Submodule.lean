@@ -11,30 +11,34 @@ import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Const
 import Mathlib.Analysis.Calculus.FDeriv.Linear
 import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of maps into a closed subspace
 
 For maps between topological vector spaces over a nontrivially normed field, if the increments
-`f y - f x` lie in a closed subspace `S` for `y` near `x`, that is, if `f` takes its values in the
-affine subspace `f x + S` near `x`, then its derivative at `x` takes values in `S`. This is what
-shows that the Lie bracket of two vector fields tangent to a fixed subspace is again tangent to it.
+$`f(y) - f(x)` lie in a closed subspace $`S` for $`y` near $`x`, that is, if $`f` takes its values
+in the affine subspace $`f(x) + S` near $`x`, then its derivative at $`x` takes values in $`S`. This
+is what shows that the Lie bracket of two vector fields tangent to a fixed subspace is again tangent
+to it.
 
-The general form `HasFDerivWithinAt.apply_mem_of_eventually_sub_mem` only asks for the increments
-to lie in `S` for `y` near `x` within a set `s`, and concludes that the derivative within `s` maps
-the tangent cone of `s` at `x` into `S`. A variant asks only for the increments along a direction
-`v` in which the set contains a segment through `x`.
+The general form {forward}`HasFDerivWithinAt.apply_mem_of_eventually_sub_mem` only asks for the
+increments to lie in $`S` for $`y` near $`x` within a set $`s`, and concludes that the derivative
+within $`s` maps the tangent cone of $`s` at $`x` into $`S`. A variant asks only for the increments
+along a direction $`v` in which the set contains a segment through $`x`.
 
 Dually, a map vanishing on a subspace near one of its points has derivative vanishing on that
 subspace.
 
-In the normed setting, `IsClosed.differentiableAt_submodule_iff` shows that a map into a closed
-submodule is differentiable at a point if and only if its composition with the subtype inclusion is
-differentiable there.
+In the normed setting, {forward}`IsClosed.differentiableAt_submodule_iff` shows that a map into a
+closed submodule is differentiable at a point if and only if its composition with the subtype
+inclusion is differentiable there.
 
-Between complete inner product spaces, if `f` maps a neighbourhood of `x` into a subspace `V`,
-then the adjoint of its derivative at `x` vanishes on `Vᗮ`
-(`TauCeti.adjoint_fderiv_apply_eq_zero_of_eventually_mem`).
+Between complete inner product spaces, if $`f` maps a neighbourhood of $`x` into a subspace $`V`,
+then the adjoint of its derivative at $`x` vanishes on $`V^\perp`
+({forward}`TauCeti.adjoint_fderiv_apply_eq_zero_of_eventually_mem`).
 -/
 
 public section
@@ -50,8 +54,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [ContinuousAdd F] [ContinuousSMul 𝕜 F]
   {f : E → F} {f' : E →L[𝕜] F} {x : E} {S : Submodule 𝕜 F}
 
-/-- If `f` has derivative `f'` within `s` at `x` and its increments `f y - f x` lie in the closed
-subspace `S` for `y` near `x` within `s`, then `f'` maps the tangent cone of `s` at `x` into `S`. -/
+/-- If {lean}`f` has derivative {lean}`f'` within {lean}`s` at {lean}`x` and its increments
+$`f(y) - f(x)` lie in the closed subspace {lean}`S` for $`y` near {lean}`x` within {lean}`s`, then
+{lean}`f'` maps the tangent cone of {lean}`s` at {lean}`x` into {lean}`S`. -/
 theorem _root_.HasFDerivWithinAt.apply_mem_of_eventually_sub_mem {s : Set E} {v : E}
     (hf : HasFDerivWithinAt f f' s x) (hS : IsClosed (S : Set F))
     (hfS : ∀ᶠ y in 𝓝[s] x, f y - f x ∈ S) (hv : v ∈ tangentConeAt 𝕜 s x) : f' v ∈ S := by
@@ -62,24 +67,24 @@ theorem _root_.HasFDerivWithinAt.apply_mem_of_eventually_sub_mem {s : Set E} {v 
   filter_upwards [hd.eventually hfS] with n hn
   exact S.smul_mem (c n) hn
 
-/-- If `f` has derivative `f'` at `x` and its increments `f y - f x` lie in the closed subspace `S`
-for `y` near `x`, then `f'` takes values in `S`. -/
+/-- If {lean}`f` has derivative {lean}`f'` at {lean}`x` and its increments $`f(y) - f(x)` lie in the
+closed subspace {lean}`S` for $`y` near {lean}`x`, then {lean}`f'` takes values in {lean}`S`. -/
 theorem _root_.HasFDerivAt.apply_mem_of_eventually_sub_mem (hf : HasFDerivAt f f' x)
     (hS : IsClosed (S : Set F)) (hfS : ∀ᶠ y in 𝓝 x, f y - f x ∈ S) (v : E) : f' v ∈ S :=
   (hf.hasFDerivWithinAt (s := Set.univ)).apply_mem_of_eventually_sub_mem hS
     (nhdsWithin_le_nhds hfS) (by simp)
 
-/-- If the increments `f y - f x` lie in the closed subspace `S` for `y` near `x`, then the
-derivative of `f` at `x` takes values in `S`. -/
+/-- If the increments $`f(y) - f(x)` lie in the closed subspace {lean}`S` for $`y` near {lean}`x`,
+then the derivative of {lean}`f` at {lean}`x` takes values in {lean}`S`. -/
 theorem fderiv_apply_mem_of_eventually_sub_mem (hS : IsClosed (S : Set F))
     (hfS : ∀ᶠ y in 𝓝 x, f y - f x ∈ S) (v : E) : fderiv 𝕜 f x v ∈ S := by
   by_cases hf : DifferentiableAt 𝕜 f x
   · exact hf.hasFDerivAt.apply_mem_of_eventually_sub_mem hS hfS v
   · simp [fderiv_zero_of_not_differentiableAt hf, S.zero_mem]
 
-/-- If `f` has derivative `f'` at `x` within `s`, the segment `x + t • v` lies in `s` for small
-`t`, and the increments `f (x + t • v) - f x` lie in the closed subspace `S` for small `t`, then
-`f' v ∈ S`. -/
+/-- If {lean}`f` has derivative {lean}`f'` at {lean}`x` within {lean}`s`, the segment
+$`x + t \cdot v` lies in {lean}`s` for small $`t`, and the increments $`f (x + t \cdot v) - f x` lie
+in the closed subspace {lean}`S` for small $`t`, then {lean}`f' v ∈ S`. -/
 theorem _root_.HasFDerivWithinAt.apply_mem_of_eventually_add_smul_sub_mem {s : Set E} {v : E}
     (hf : HasFDerivWithinAt f f' s x) (hS : IsClosed (S : Set F))
     (hs : ∀ᶠ t : 𝕜 in 𝓝 0, x + t • v ∈ s) (hfS : ∀ᶠ t : 𝕜 in 𝓝 0, f (x + t • v) - f x ∈ S) :
@@ -92,8 +97,8 @@ theorem _root_.HasFDerivWithinAt.apply_mem_of_eventually_add_smul_sub_mem {s : S
   refine hS.mem_of_tendsto (hf.lim hd (hs.filter_mono nhdsWithin_le_nhds) hcd) ?_
   exact (hfS.filter_mono nhdsWithin_le_nhds).mono fun t ht ↦ S.smul_mem _ ht
 
-/-- If `f` vanishes on the subspace `S` near a point `x ∈ S` and has derivative `f'` at `x`, then
-`f'` vanishes on `S`. -/
+/-- If {lean}`f` vanishes on the subspace {lean}`S` near a point $`x \in S` and has derivative
+{lean}`f'` at {lean}`x`, then {lean}`f'` vanishes on {lean}`S`. -/
 theorem _root_.HasFDerivAt.apply_eq_zero_of_eventually_eq_zero [T2Space F] {S : Submodule 𝕜 E}
     (hf : HasFDerivAt f f' x) (hx : x ∈ S) (hfS : ∀ᶠ y in 𝓝[(S : Set E)] x, f y = 0) {v : E}
     (hv : v ∈ S) : f' v = 0 := by
@@ -111,8 +116,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {S : Submodule 𝕜 F} {f : E → S} {a : E}
 
-/-- A map into a closed submodule `S` is differentiable at `a` if and only if its composition with
-the subtype inclusion is differentiable at `a`. -/
+/-- A map into a closed submodule {lean}`S` is differentiable at {lean}`a` if and only if its
+composition with the subtype inclusion is differentiable at {lean}`a`. -/
 theorem _root_.IsClosed.differentiableAt_submodule_iff (hS : IsClosed (S : Set F)) :
     DifferentiableAt 𝕜 f a ↔ DifferentiableAt 𝕜 (fun x ↦ (f x : F)) a := by
   refine ⟨fun hf ↦ S.subtypeL.differentiableAt.comp a hf, fun hg ↦ ?_⟩
@@ -134,8 +139,8 @@ namespace TauCeti
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [CompleteSpace E] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
-/-- If `f` maps a neighbourhood of `x` into a subspace `V`, then the adjoint of its derivative at
-`x` vanishes on `Vᗮ`. -/
+/-- If {lean}`f` maps a neighbourhood of {lean}`x` into a subspace {lean}`V`, then the adjoint of
+its derivative at {lean}`x` vanishes on {lean}`Vᗮ`. -/
 theorem adjoint_fderiv_apply_eq_zero_of_eventually_mem {V : Submodule 𝕜 F} {f : E → F} {x : E}
     (hf : ∀ᶠ y in 𝓝 x, f y ∈ V) {η : F} (hη : η ∈ Vᗮ) : (fderiv 𝕜 f x).adjoint η = 0 := by
   -- `Df(x)` takes values in the closure of `V`, which `η` is orthogonal to.

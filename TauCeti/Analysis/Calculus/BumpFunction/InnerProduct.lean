@@ -6,21 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of bump test functions on inner product spaces
 
-For functions `θ` on an inner product space over `𝕜` (`ℝ` or `ℂ`) and `ψ` on `𝕜` (typically
-smooth bumps on real spaces), a vector `w` and a function `f`, the test function
-`x ↦ θ x * (ψ (f x) * ⟪w, x⟫)` is the product of a localisation in space, a localisation in the
-values of `f` and a linear function. Its derivative in a direction along which `f` is stationary
-does not see `ψ'`.
+For functions $`\theta` on an inner product space over $`\mathbb{k}` ($`\mathbb{R}` or
+$`\mathbb{C}`) and $`\psi` on $`\mathbb{k}` (typically smooth bumps on real spaces), a vector $`w`
+and a function $`f`, the test function
+$`x \mapsto \theta(x) \cdot (\psi(f(x)) \cdot \langle w, x\rangle)` is the product of a localisation
+in space, a localisation in the values of $`f` and a linear function. Its derivative in a direction
+along which $`f` is stationary does not see $`\psi'`.
 
 ## Main results
 
-* `TauCeti.fderiv_mul_comp_mul_inner_apply`: for any functions differentiable at the point, over
-  any `RCLike` field `𝕜`.
-* `ContDiffBump.fderiv_mul_comp_mul_inner_apply`: its form for bumps on a real inner product space.
+* {forward}`TauCeti.fderiv_mul_comp_mul_inner_apply`: for any functions differentiable at the point,
+  over any {name}`RCLike` field $`\mathbb{k}`.
+* {forward}`ContDiffBump.fderiv_mul_comp_mul_inner_apply`: its form for bumps on a real inner
+  product space.
 -/
 
 public section
@@ -29,10 +34,13 @@ open scoped InnerProductSpace RealInnerProductSpace
 
 namespace TauCeti
 
-/-- **The derivative of a localized linear test function.** For functions `θ : E → 𝕜` and
-`ψ : 𝕜 → 𝕜`, a vector `w` and a function `f`, with `θ` differentiable at `p`, `f` differentiable at
-`p` and `ψ` differentiable at `f p`, the derivative at `p` of `x ↦ θ x * (ψ (f x) * ⟪w, x⟫_𝕜)` in a
-direction `v` with `Df(p) v = 0` is `(θ p ⟪w, v⟫_𝕜 + ⟪w, p⟫_𝕜 Dθ(p) v) ψ (f p)`. -/
+/-- *The derivative of a localized linear test function.* For functions $`\theta : E \to \mathbb{k}`
+and $`\psi : \mathbb{k} \to \mathbb{k}`, a vector {lean}`w` and a function {lean}`f`, with {lean}`θ`
+differentiable at {lean}`p`, {lean}`f` differentiable at {lean}`p` and {lean}`ψ` differentiable at
+{lean}`f p`, the derivative at {lean}`p` of {lean}`fun x ↦ θ x * (ψ (f x) * ⟪w, x⟫_𝕜)` in a
+direction {lean}`v` with $`Df(p)\,v = 0` is
+$`(\theta(p)\,\langle w, v\rangle_{\mathbb{k}} + \langle w, p\rangle_{\mathbb{k}}\, D\theta(p)\,v)\,\psi(f(p))`.
+-/
 theorem fderiv_mul_comp_mul_inner_apply {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] {θ : E → 𝕜} {ψ : 𝕜 → 𝕜} (w : E) {f : E → 𝕜} {p v : E}
     (hθ : DifferentiableAt 𝕜 θ p) (hψ : DifferentiableAt 𝕜 ψ (f p))
@@ -50,9 +58,9 @@ theorem fderiv_mul_comp_mul_inner_apply {𝕜 E : Type*} [RCLike 𝕜] [NormedAd
 
 end TauCeti
 
-/-- **The derivative of a bump test function.** The case of
-`TauCeti.fderiv_mul_comp_mul_inner_apply` in which `𝕜 = ℝ`, `θ` is a bump on `E` and `ψ` a bump
-on `ℝ`. -/
+/-- *The derivative of a bump test function.* The case of
+{name}`TauCeti.fderiv_mul_comp_mul_inner_apply` in which $`\mathbb{k} = \mathbb{R}`, {lean}`θ` is a
+bump on {lean}`E` and {lean}`ψ` a bump on $`\mathbb{R}`. -/
 theorem ContDiffBump.fderiv_mul_comp_mul_inner_apply {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [HasContDiffBump E] {z : E} (θ : ContDiffBump z) {c : ℝ}
     (ψ : ContDiffBump c) (w : E) {f : E → ℝ} {p v : E} (hf : DifferentiableAt ℝ f p)

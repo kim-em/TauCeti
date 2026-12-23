@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Calculus.ContDiff.Compactness
 import TauCeti.Analysis.Calculus.IteratedFDeriv.PointwiseConvergence
 
+set_option doc.verso true
+
 /-!
 # Compactness of smooth bilinear coefficients
 

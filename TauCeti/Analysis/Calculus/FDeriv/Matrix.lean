@@ -26,55 +26,61 @@ import Mathlib.Analysis.Calculus.FDeriv.Pi
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
 import TauCeti.Analysis.Calculus.Deriv.Matrix
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of matrix-vector products and matrix products
 
-For a matrix field `A`, a vector field `v`, and specified coordinate directions `e i`,
-the sum of the directional derivatives of the components of `A *ᵥ v` is the trace contraction
-of `A` with the directional Jacobian of `v`, plus the column-divergence term of `A` applied to
-`v`. In particular, the latter term vanishes when every column has zero directional divergence.
+For a matrix field $`A`, a vector field $`v`, and specified coordinate directions $`e(i)`,
+the sum of the directional derivatives of the components of $`A v` is the trace contraction
+of $`A` with the directional Jacobian of $`v`, plus the column-divergence term of $`A` applied to
+$`v`. In particular, the latter term vanishes when every column has zero directional divergence.
 
-The field and the directions may be defined on any normed vector space over a nontrivially
-normed field. Neither completeness nor independence of the directions is required. Entrywise
-differentiability of a rectangular matrix field `M : E → Matrix κ ι 𝕜` also implies
-differentiability of the induced continuous-linear-map family `x ↦ (M x).mulVecCLM`
-(`Matrix.differentiableWithinAt_mulVecCLM`, `Matrix.differentiableAt_mulVecCLM`,
-`Matrix.differentiableOn_mulVecCLM`, `Matrix.differentiable_mulVecCLM`), and hence of the
-matrix-vector product with a differentiable vector field (`Matrix.differentiableAt_mulVec`),
-whose derivative in any direction obeys the product rule (`Matrix.fderiv_mulVec_apply`).
-Differentiability of a matrix-valued function of two variables at a point gives
-differentiability of its entries in each variable separately
-(`Matrix.differentiableAt_entry_fst`, `Matrix.differentiableAt_entry_snd`). When `M x` is
-symmetric, the two vector-derivative terms in the directional derivative of the quadratic form
-`y ↦ ⟪u y, M y u y⟫` agree (`Matrix.IsSymm.fderiv_dotProduct_mulVec_self_apply`).
-Over `RCLike 𝕜`, the real entrywise derivative of a family of Hermitian matrices is Hermitian in
-every direction (`Matrix.isHermitian_fderiv_apply`). For the elementwise norm, the entries of the
-self-adjoint part `(X + Xᴴ) / 2` of a matrix are smooth real-linear functions of `X`
-(`Matrix.contDiff_selfAdjointPart_apply`, `Matrix.fderiv_selfAdjointPart_apply`). The
-entries of a matrix in the real vector space of Hermitian matrices are real-linear functions of
-it, hence their own derivatives (`Matrix.hasFDerivAt_selfAdjoint_apply`), so the matrix of these
-derivatives in a direction `H` is `H` (`Matrix.of_fderiv_selfAdjoint_apply_eq`).
+The field and the directions may be defined on any normed vector space over a nontrivially normed
+field. Neither completeness nor independence of the directions is required. Entrywise
+differentiability of a rectangular matrix field
+$`M \colon E \to \operatorname{Matrix}(\kappa, \iota, \Bbbk)` also implies differentiability of the
+induced continuous-linear-map family $`x \mapsto` {name}`Matrix.mulVecCLM` of $`M(x)`
+({forward}`Matrix.differentiableWithinAt_mulVecCLM`, {forward}`Matrix.differentiableAt_mulVecCLM`,
+{forward}`Matrix.differentiableOn_mulVecCLM`, {forward}`Matrix.differentiable_mulVecCLM`), and hence
+of the matrix-vector product with a differentiable vector field
+({forward}`Matrix.differentiableAt_mulVec`), whose derivative in any direction obeys the product
+rule ({forward}`Matrix.fderiv_mulVec_apply`). Differentiability of a matrix-valued function of two
+variables at a point gives differentiability of its entries in each variable separately
+({forward}`Matrix.differentiableAt_entry_fst`, {forward}`Matrix.differentiableAt_entry_snd`). When
+$`M(x)` is symmetric, the two vector-derivative terms in the directional derivative of the quadratic
+form $`y \mapsto \langle u(y), M(y) u(y) \rangle` agree
+({forward}`Matrix.IsSymm.fderiv_dotProduct_mulVec_self_apply`). Over {forward_lean}`RCLike 𝕜`, the
+real entrywise derivative of a family of Hermitian matrices is Hermitian in every direction
+({forward}`Matrix.isHermitian_fderiv_apply`). For the elementwise norm, the entries of the
+self-adjoint part $`(X + X^{\mathsf{H}}) / 2` of a matrix are smooth real-linear functions of $`X`
+({forward}`Matrix.contDiff_selfAdjointPart_apply`, {forward}`Matrix.fderiv_selfAdjointPart_apply`).
+The entries of a matrix in the real vector space of Hermitian matrices are real-linear functions of
+it, hence their own derivatives ({forward}`Matrix.hasFDerivAt_selfAdjoint_apply`), so the matrix of
+these derivatives in a direction $`H` is $`H` ({forward}`Matrix.of_fderiv_selfAdjoint_apply_eq`).
 
-Over a complete nontrivially normed field, a family of finite matrices `y ↦ M y` induces a
-differentiable family of continuous linear maps `y ↦ (Matrix.toLin' (M y)).toContinuousLinearMap`
-within a set, at a point, or on a domain if and only if every matrix entry `y ↦ M y i j` is
-differentiable (`TauCeti.differentiableWithinAt_toContinuousLinearMap_toLin'`,
-`TauCeti.differentiableAt_toContinuousLinearMap_toLin'`,
-`TauCeti.differentiableOn_toContinuousLinearMap_toLin'`,
-`TauCeti.differentiable_toContinuousLinearMap_toLin'`).
+Over a complete nontrivially normed field, a family of finite matrices $`y \mapsto M y` induces a
+differentiable family of continuous linear maps $`y \mapsto` {name}`LinearMap.toContinuousLinearMap`
+of {name}`Matrix.toLin'` applied to $`M(y)` within a set, at a point, or on a domain if and only if
+every matrix entry $`y \mapsto M y i j` is differentiable
+({forward}`TauCeti.differentiableWithinAt_toContinuousLinearMap_toLin'`,
+{forward}`TauCeti.differentiableAt_toContinuousLinearMap_toLin'`,
+{forward}`TauCeti.differentiableOn_toContinuousLinearMap_toLin'`,
+{forward}`TauCeti.differentiable_toContinuousLinearMap_toLin'`).
 
-For a constant matrix `M`, a map that agrees near `x` with `M *ᵥ f + b` has derivative `M f'(x)`
-at `x` (`HasFDerivAt.of_eventuallyEq_mulVec_add`). Conversely, if the derivatives of two `C¹`
-maps `A` and `A'` on an open preconnected set differ at each point by an integer matrix, and the
-derivative of `A` is injective, then `A' = M A + b` for a constant integer matrix `M`
-(`TauCeti.exists_eq_mulVec_add_of_forall_exists_fderiv_eq`).
+For a constant matrix $`M`, a map that agrees near $`x` with $`M f + b` has derivative $`M f'(x)`
+at $`x` ({forward}`HasFDerivAt.of_eventuallyEq_mulVec_add`). Conversely, if the derivatives of two
+$`C^1` maps $`A` and $`A'` on an open preconnected set differ at each point by an integer matrix,
+and the derivative of $`A` is injective, then $`A' = M A + b` for a constant integer matrix $`M`
+({forward}`TauCeti.exists_eq_mulVec_add_of_forall_exists_fderiv_eq`).
 
 The product of two differentiable rectangular matrix families is differentiable
-(`DifferentiableAt.matrix_mul`).
+({forward}`DifferentiableAt.matrix_mul`).
 
-Evaluating a differentiable family of continuous bilinear forms on two fixed indexed families
-of vectors gives a differentiable matrix field (`DifferentiableAt.toMatrix₂Aux_toBilinForm`).
+Evaluating a differentiable family of continuous bilinear forms on two fixed indexed families of
+vectors gives a differentiable matrix field ({forward}`DifferentiableAt.toMatrix₂Aux_toBilinForm`).
 -/
 
 public section
@@ -99,8 +105,9 @@ namespace Matrix
 variable {ι E 𝕜 : Type*} [Fintype ι] [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- If every entry of `M : E → Matrix κ ι 𝕜` is differentiable within `s` at `x`, then the
-induced operator family `y ↦ (M y).mulVecCLM` is differentiable within `s` at `x`. -/
+/-- If every entry of {lean}`M : E → Matrix κ ι 𝕜` is differentiable within {lean}`s` at {lean}`x`,
+then the induced operator family {lean}`fun y ↦ (M y).mulVecCLM` is differentiable within {lean}`s`
+at {lean}`x`. -/
 theorem differentiableWithinAt_mulVecCLM {κ : Type*} [Finite κ]
     {M : E → Matrix κ ι 𝕜} {s : Set E} {x : E}
     (hM : ∀ i j, DifferentiableWithinAt 𝕜 (fun y ↦ M y i j) s x) :
@@ -115,8 +122,8 @@ theorem differentiableWithinAt_mulVecCLM {κ : Type*} [Finite κ]
   exact DifferentiableWithinAt.fun_sum fun i _ ↦ DifferentiableWithinAt.fun_sum fun j _ ↦
     (hM i j).smul_const _
 
-/-- If every entry of `M : E → Matrix κ ι 𝕜` is differentiable at `x`, then the induced operator
-family `y ↦ (M y).mulVecCLM` is differentiable at `x`. -/
+/-- If every entry of {lean}`M : E → Matrix κ ι 𝕜` is differentiable at {lean}`x`, then the induced
+operator family {lean}`fun y ↦ (M y).mulVecCLM` is differentiable at {lean}`x`. -/
 theorem differentiableAt_mulVecCLM {κ : Type*} [Finite κ]
     {M : E → Matrix κ ι 𝕜} {x : E}
     (hM : ∀ i j, DifferentiableAt 𝕜 (fun y ↦ M y i j) x) :
@@ -124,8 +131,9 @@ theorem differentiableAt_mulVecCLM {κ : Type*} [Finite κ]
   differentiableWithinAt_univ.mp <|
     differentiableWithinAt_mulVecCLM fun i j ↦ (hM i j).differentiableWithinAt
 
-/-- If every entry of `M : E → Matrix κ ι 𝕜` and every component of `v : E → ι → 𝕜` is
-differentiable at `x`, then `y ↦ M y *ᵥ v y` is differentiable at `x`. -/
+/-- If every entry of {lean}`M : E → Matrix κ ι 𝕜` and every component of
+$`v : E \to \iota \to \mathbb{k}` is differentiable at {lean}`x`, then {lean}`fun y ↦ M y *ᵥ v y` is
+differentiable at {lean}`x`. -/
 theorem differentiableAt_mulVec {κ : Type*} [Finite κ]
     {M : E → Matrix κ ι 𝕜} {v : E → ι → 𝕜} {x : E}
     (hM : ∀ i j, DifferentiableAt 𝕜 (fun y ↦ M y i j) x) (hv : DifferentiableAt 𝕜 v x) :
@@ -133,10 +141,10 @@ theorem differentiableAt_mulVec {κ : Type*} [Finite κ]
   cases nonempty_fintype κ
   simpa only [mulVecCLM_apply] using (differentiableAt_mulVecCLM hM).clm_apply hv
 
-/-- **Directional product rule for `mulVec`.** If every entry of `M : E → Matrix κ ι 𝕜` and the
-vector field `v` are differentiable at `x`, then the derivative of `y ↦ M y *ᵥ v y` in the
-direction `d` is the matrix of directional entry derivatives applied to `v x`, plus `M x` applied
-to the directional derivative of `v`. -/
+/-- *Directional product rule for {name}`mulVec`.* If every entry of {lean}`M : E → Matrix κ ι 𝕜`
+and the vector field {lean}`v` are differentiable at {lean}`x`, then the derivative of
+{lean}`fun y ↦ M y *ᵥ v y` in the direction {lean}`d` is the matrix of directional entry derivatives
+applied to {lean}`v x`, plus {lean}`M x` applied to the directional derivative of {lean}`v`. -/
 theorem fderiv_mulVec_apply {κ : Type*} [Finite κ]
     {M : E → Matrix κ ι 𝕜} {v : E → ι → 𝕜} {x : E}
     (hM : ∀ i j, DifferentiableAt 𝕜 (fun y ↦ M y i j) x) (hv : DifferentiableAt 𝕜 v x)
@@ -153,9 +161,11 @@ theorem fderiv_mulVec_apply {κ : Type*} [Finite κ]
       (A' := of fun i j ↦ fderiv 𝕜 (fun y ↦ M y i j) x d) hMd hvd
   exact ((differentiableAt_mulVec hM hv).hasFDerivAt.hasLineDerivAt d).unique hline
 
-/-- **Directional derivative of a symmetric quadratic form.** If every entry of
-`M : E → Matrix ι ι 𝕜` and the vector field `u` are differentiable at `x` and `M x` is symmetric,
-the derivative of `y ↦ ⟪u y, M y u y⟫` in the direction `d` is `⟪u, (∂_d M) u⟫ + 2⟪u, M ∂_d u⟫`. -/
+/-- *Directional derivative of a symmetric quadratic form.* If every entry of
+{lean}`M : E → Matrix ι ι 𝕜` and the vector field {lean}`u` are differentiable at {lean}`x` and
+{lean}`M x` is symmetric, the derivative of $`y \mapsto \langle u(y), M(y) u(y) \rangle` in the
+direction {lean}`d` is $`\langle u, (\partial_d M) u \rangle + 2 \langle u, M \partial_d u \rangle`.
+-/
 theorem IsSymm.fderiv_dotProduct_mulVec_self_apply {M : E → Matrix ι ι 𝕜} {u : E → ι → 𝕜}
     {x : E} (hS : (M x).IsSymm) (hM : ∀ i j, DifferentiableAt 𝕜 (fun y ↦ M y i j) x)
     (hu : DifferentiableAt 𝕜 u x) (d : E) :
@@ -214,16 +224,16 @@ theorem sum_fderiv_mulVec_eq_trace_of_sum_fderiv_eq_zero
   rw [sum_fderiv_mulVec_eq_trace_add A v e x hA hv]
   simp only [hdiv, mul_zero, Finset.sum_const_zero, add_zero]
 
-/-- If every entry of `M : E → Matrix κ ι 𝕜` is differentiable on `s`, then the induced operator
-family `y ↦ (M y).mulVecCLM` is differentiable on `s`. -/
+/-- If every entry of {lean}`M : E → Matrix κ ι 𝕜` is differentiable on {lean}`s`, then the induced
+operator family {lean}`fun y ↦ (M y).mulVecCLM` is differentiable on {lean}`s`. -/
 theorem differentiableOn_mulVecCLM {κ : Type*} [Finite κ]
     {M : E → Matrix κ ι 𝕜} {s : Set E}
     (hM : ∀ i j, DifferentiableOn 𝕜 (fun y ↦ M y i j) s) :
     DifferentiableOn 𝕜 (fun y ↦ (M y).mulVecCLM) s :=
   fun x hx ↦ differentiableWithinAt_mulVecCLM fun i j ↦ hM i j x hx
 
-/-- If every entry of `M : E → Matrix κ ι 𝕜` is differentiable everywhere, then the induced
-operator family `y ↦ (M y).mulVecCLM` is differentiable everywhere. -/
+/-- If every entry of {lean}`M : E → Matrix κ ι 𝕜` is differentiable everywhere, then the induced
+operator family {lean}`fun y ↦ (M y).mulVecCLM` is differentiable everywhere. -/
 theorem differentiable_mulVecCLM {κ : Type*} [Finite κ]
     {M : E → Matrix κ ι 𝕜}
     (hM : ∀ i j, Differentiable 𝕜 (fun y ↦ M y i j)) :
@@ -237,8 +247,8 @@ namespace Matrix
 variable {ι κ E F 𝕜 : Type*} [Finite κ] [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- If a matrix-valued function `M` of two variables is differentiable in `(x, y)` at `(x₀, y₀)`,
-each of its entries is differentiable in `x` at `x₀` with `y = y₀` fixed. -/
+/-- If a matrix-valued function {lean}`M` of two variables is differentiable in $`(x, y)` at
+$`(x_0, y_0)`, each of its entries is differentiable in $`x` at {lean}`x₀` with $`y = y_0` fixed. -/
 theorem differentiableAt_entry_fst {M : E → F → Matrix ι κ 𝕜} {x₀ : E} {y₀ : F}
     (hM : DifferentiableAt 𝕜 (fun p : E × F ↦ of.symm (M p.1 p.2)) (x₀, y₀)) (i : ι) (j : κ) :
     DifferentiableAt 𝕜 (fun x ↦ M x y₀ i j) x₀ := by
@@ -246,8 +256,8 @@ theorem differentiableAt_entry_fst {M : E → F → Matrix ι κ 𝕜} {x₀ : E
   have hg : DifferentiableAt 𝕜 (fun x : E ↦ (x, y₀)) x₀ := by fun_prop
   exact (differentiableAt_pi.1 (differentiableAt_pi.1 hM i) j).comp x₀ hg
 
-/-- If a matrix-valued function `M` of two variables is differentiable in `(x, y)` at `(x₀, y₀)`,
-each of its entries is differentiable in `y` at `y₀` with `x = x₀` fixed. -/
+/-- If a matrix-valued function {lean}`M` of two variables is differentiable in $`(x, y)` at
+$`(x_0, y_0)`, each of its entries is differentiable in $`y` at {lean}`y₀` with $`x = x_0` fixed. -/
 theorem differentiableAt_entry_snd {M : E → F → Matrix ι κ 𝕜} {x₀ : E} {y₀ : F}
     (hM : DifferentiableAt 𝕜 (fun p : E × F ↦ of.symm (M p.1 p.2)) (x₀, y₀)) (i : ι) (j : κ) :
     DifferentiableAt 𝕜 (fun y ↦ M x₀ y i j) y₀ := by
@@ -276,8 +286,8 @@ section SelfAdjointPart
 
 open scoped Matrix.Norms.Elementwise ContDiff
 
-/-- The `(a, b)` entry of the self-adjoint part `(X + Xᴴ) / 2` of a matrix `X`, as a continuous
-real-linear functional. -/
+/-- The $`(a, b)` entry of the self-adjoint part $`(X + X^{\mathsf{H}}) / 2` of a matrix $`X`, as a
+continuous real-linear functional. -/
 private noncomputable def selfAdjointPartEntry (a b : n) : Matrix n n 𝕜 →L[ℝ] 𝕜 :=
   ContinuousLinearMap.proj b ∘L ContinuousLinearMap.proj a ∘L
     (selfAdjoint.submodule ℝ (Matrix n n 𝕜)).subtypeL ∘L selfAdjointPartL ℝ (Matrix n n 𝕜)
@@ -287,15 +297,15 @@ private theorem coe_selfAdjointPartEntry (a b : n) :
       fun X : Matrix n n 𝕜 ↦ (selfAdjointPart ℝ X : Matrix n n 𝕜) a b :=
   rfl
 
-/-- Each entry of the self-adjoint part `(X + Xᴴ) / 2` is a smooth function of `X`, for the
-elementwise norm on matrices. -/
+/-- Each entry of the self-adjoint part $`(X + X^{\mathsf{H}}) / 2` is a smooth function of $`X`,
+for the elementwise norm on matrices. -/
 theorem contDiff_selfAdjointPart_apply [Fintype n] {k : ℕ∞ω} (a b : n) :
     ContDiff ℝ k (fun X : Matrix n n 𝕜 ↦ (selfAdjointPart ℝ X : Matrix n n 𝕜) a b) := by
   rw [← coe_selfAdjointPartEntry]
   exact (selfAdjointPartEntry (𝕜 := 𝕜) a b).contDiff
 
-/-- Each entry of the self-adjoint part `(X + Xᴴ) / 2` is real-linear in `X`, so it is its own
-derivative, for the elementwise norm on matrices. -/
+/-- Each entry of the self-adjoint part $`(X + X^{\mathsf{H}}) / 2` is real-linear in {lean}`X`, so
+it is its own derivative, for the elementwise norm on matrices. -/
 theorem fderiv_selfAdjointPart_apply (a b : n) (X V : Matrix n n 𝕜) :
     fderiv ℝ (fun Y : Matrix n n 𝕜 ↦ (selfAdjointPart ℝ Y : Matrix n n 𝕜) a b) X V =
       (selfAdjointPart ℝ V : Matrix n n 𝕜) a b := by
@@ -303,7 +313,7 @@ theorem fderiv_selfAdjointPart_apply (a b : n) (X V : Matrix n n 𝕜) :
 
 end SelfAdjointPart
 
-/-- The `(a, b)` entry of a Hermitian matrix is real-linear in the matrix, so it is its own
+/-- The $`(a, b)` entry of a Hermitian matrix is real-linear in the matrix, so it is its own
 derivative on the real vector space of Hermitian matrices, with the entrywise topology. -/
 theorem hasFDerivAt_selfAdjoint_apply [Finite n] (a b : n)
     (A : selfAdjoint.submodule ℝ (Matrix n n 𝕜)) :
@@ -313,8 +323,8 @@ theorem hasFDerivAt_selfAdjoint_apply [Finite n] (a b : n)
   (LinearMap.toContinuousLinearMap
     (entryLinearMap ℝ 𝕜 a b ∘ₗ (selfAdjoint.submodule ℝ (Matrix n n 𝕜)).subtype)).hasFDerivAt
 
-/-- The matrix of entrywise derivatives at `A` in the direction `H` of a Hermitian matrix is `H`,
-on the real vector space of Hermitian matrices with the entrywise topology. -/
+/-- The matrix of entrywise derivatives at {lean}`A` in the direction {lean}`H` of a Hermitian
+matrix is {lean}`H`, on the real vector space of Hermitian matrices with the entrywise topology. -/
 theorem of_fderiv_selfAdjoint_apply_eq [Finite n] (A H : selfAdjoint.submodule ℝ (Matrix n n 𝕜)) :
     (of fun a b ↦ fderiv ℝ (fun B : selfAdjoint.submodule ℝ (Matrix n n 𝕜) ↦
       (B : Matrix n n 𝕜) a b) A H) = H :=
@@ -326,8 +336,9 @@ theorem of_fderiv_selfAdjoint_apply_eq [Finite n] (A H : selfAdjoint.submodule �
 end Matrix
 
 open Matrix Topology in
-/-- If `g = M *ᵥ f + b` near `x` for a constant matrix `M` and a constant vector `b`, and `f` has
-derivative `f'` at `x`, then `g` has derivative `M f'` at `x`. -/
+/-- If $`g = M f + b` near {lean}`x` for a constant matrix {lean}`M` and a constant vector
+{lean}`b`, and {lean}`f` has derivative {lean}`f'` at {lean}`x`, then {lean}`g` has derivative
+$`M f'` at {lean}`x`. -/
 theorem HasFDerivAt.of_eventuallyEq_mulVec_add {ι κ E 𝕜 : Type*} [Fintype ι] [DecidableEq ι]
     [Finite κ] [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] [NormedAddCommGroup E]
     [NormedSpace 𝕜 E]
@@ -349,8 +360,9 @@ section DifferentiableToLin
 variable {ι κ E 𝕜 : Type*} [Fintype ι] [DecidableEq ι] [Finite κ]
   [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- A family of finite matrices induces a continuous-linear-map family differentiable within `s` at
-`x` if and only if each matrix entry is differentiable within `s` at `x`. -/
+/-- A family of finite matrices induces a continuous-linear-map family differentiable within
+{lean}`s` at {lean}`x` if and only if each matrix entry is differentiable within {lean}`s` at
+{lean}`x`. -/
 theorem differentiableWithinAt_toContinuousLinearMap_toLin'
     {M : E → Matrix κ ι 𝕜} {s : Set E} {x : E} :
     DifferentiableWithinAt 𝕜 (fun y ↦ (Matrix.toLin' (M y)).toContinuousLinearMap) s x ↔
@@ -364,8 +376,8 @@ theorem differentiableWithinAt_toContinuousLinearMap_toLin'
     simp only [LinearMap.coe_toContinuousLinearMap']
     exact DifferentiableWithinAt.fun_sum fun j _ ↦ (h i j).mul_const (v j)
 
-/-- A family of finite matrices induces a continuous-linear-map family differentiable at `x` if and
-only if each matrix entry is differentiable at `x`. -/
+/-- A family of finite matrices induces a continuous-linear-map family differentiable at {lean}`x`
+if and only if each matrix entry is differentiable at {lean}`x`. -/
 theorem differentiableAt_toContinuousLinearMap_toLin'
     {M : E → Matrix κ ι 𝕜} {x : E} :
     DifferentiableAt 𝕜 (fun y ↦ (Matrix.toLin' (M y)).toContinuousLinearMap) x ↔
@@ -373,8 +385,8 @@ theorem differentiableAt_toContinuousLinearMap_toLin'
   simp_rw [← differentiableWithinAt_univ]
   exact differentiableWithinAt_toContinuousLinearMap_toLin'
 
-/-- A family of finite matrices induces a continuous-linear-map family differentiable on `s` if and
-only if each matrix entry is differentiable on `s`. -/
+/-- A family of finite matrices induces a continuous-linear-map family differentiable on {lean}`s`
+if and only if each matrix entry is differentiable on {lean}`s`. -/
 theorem differentiableOn_toContinuousLinearMap_toLin'
     {M : E → Matrix κ ι 𝕜} {s : Set E} :
     DifferentiableOn 𝕜 (fun y ↦ (Matrix.toLin' (M y)).toContinuousLinearMap) s ↔
@@ -396,10 +408,11 @@ end DifferentiableToLin
 
 variable {ι : Type*} [Fintype ι] {D : Set (ι → ℝ)} {A A' : (ι → ℝ) → ι → ℝ}
 
-/-- **Derivatives related by integer matrices force an integral affine relation.** Let `A` and `A'`
-be `C¹` maps on an open preconnected set `D`, with the derivative of `A` injective on `D`. If at
-each point `c ∈ D` the derivative of `A'` is `M_c` times that of `A` for some integer matrix `M_c`,
-then `M_c` does not depend on `c`, and `A' = M A + b` on `D` for some constant `b`. -/
+/-- *Derivatives related by integer matrices force an integral affine relation.* Let {lean}`A` and
+{lean}`A'` be $`C^1` maps on an open preconnected set {lean}`D`, with the derivative of {lean}`A`
+injective on {lean}`D`. If at each point $`c \in D` the derivative of {lean}`A'` is $`M_c` times
+that of {lean}`A` for some integer matrix $`M_c`, then $`M_c` does not depend on $`c`, and
+$`A' = M A + b` on {lean}`D` for some constant $`b`. -/
 theorem exists_eq_mulVec_add_of_forall_exists_fderiv_eq (hDo : IsOpen D) (hD : IsPreconnected D)
     (hA : ContDiffOn ℝ 1 A D) (hA' : ContDiffOn ℝ 1 A' D)
     (hinj : ∀ c ∈ D, Injective (fderiv ℝ A c))

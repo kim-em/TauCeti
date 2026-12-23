@@ -7,18 +7,21 @@ module
 
 public import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.MeasureTheory.Function.Gluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost everywhere equality tested by smooth cutoffs
 
-On a finite-dimensional real normed space, two functions agree almost everywhere on an open set `U`
-as soon as their products with every smooth cutoff of compact support in `U` agree almost
-everywhere (`IsOpen.ae_eq_restrict_of_forall_contDiff_smul_ae_eq`). The functions take values in
-any type on which `ℝ` acts, for instance a real vector space. Near each point of `U` some
-cutoff equals `1`, and countably many such neighbourhoods cover `U`.
+On a finite-dimensional real normed space, two functions agree almost everywhere on an open set $`U`
+as soon as their products with every smooth cutoff of compact support in $`U` agree almost
+everywhere ({forward}`IsOpen.ae_eq_restrict_of_forall_contDiff_smul_ae_eq`). The functions take
+values in any type on which $`\mathbb{R}` acts, for instance a real vector space. Near each point of
+$`U` some cutoff equals $`1`, and countably many such neighbourhoods cover $`U`.
 
 This is how a statement about functions multiplied by cutoffs, such as the commutation of a trace
-operator with smooth multiplication, becomes a statement about the functions themselves on `U`.
+operator with smooth multiplication, becomes a statement about the functions themselves on $`U`.
 -/
 
 public section
@@ -32,9 +35,9 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimension
   [MeasurableSpace X] [OpensMeasurableSpace X] {μ : Measure X} {U : Set X}
   {G : Type*} [MulAction ℝ G]
 
-/-- **Equality almost everywhere on an open set, tested by cutoffs.** Two functions agree almost
-everywhere on an open set `U` once their products with every smooth cutoff of compact support in
-`U` agree almost everywhere. -/
+/-- *Equality almost everywhere on an open set, tested by cutoffs.* Two functions agree almost
+everywhere on an open set {lean}`U` once their products with every smooth cutoff of compact support
+in {lean}`U` agree almost everywhere. -/
 theorem _root_.IsOpen.ae_eq_restrict_of_forall_contDiff_smul_ae_eq (hU : IsOpen U) {g h : X → G}
     (H : ∀ ψ : X → ℝ, ContDiff ℝ ∞ ψ → HasCompactSupport ψ → tsupport ψ ⊆ U →
       (fun x => ψ x • g x) =ᵐ[μ] fun x => ψ x • h x) :

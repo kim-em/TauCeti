@@ -12,11 +12,13 @@ public import Mathlib.Analysis.Asymptotics.Lemmas
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import TauCeti.Topology.ContinuousMap.Bounded.Normed
 
+set_option doc.verso true
+
 /-!
 # Differentiating bounded continuous functions in the supremum norm
 
 A uniform bound on the second pointwise time derivative controls the Taylor remainder in
-supremum norm. Consequently a compactly supported `C²` function on space-time defines a
+supremum norm. Consequently a compactly supported $`C^2` function on space-time defines a
 differentiable curve of bounded continuous functions, whose derivative is its time partial.
 The target need not be complete, and the general lifting theorem permits an empty index space.
 
@@ -65,7 +67,7 @@ theorem hasDerivAt_of_bounded_second_derivative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The curve of time slices of a compactly supported `C²` function is differentiable in the
+/-- The curve of time slices of a compactly supported $`C^2` function is differentiable in the
 supremum norm, with derivative equal to its actual time partial. -/
 theorem hasDerivAt_compactSlice {f : E × ℝ → F} (hf : ContDiff ℝ 2 f)
     (hc : HasCompactSupport f) (t : ℝ) :

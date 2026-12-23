@@ -12,24 +12,33 @@ import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.Analysis.Calculus.BumpFunction.Normed
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smooth bumps for the measure `dx/x`
+# Smooth bumps for the measure $`dx/x`
 
-For every `R > 1` there is a `C^∞` function `ν : ℝ → ℝ` with `ν ≥ 0`, support in `[R⁻¹, R]`,
-`∫_{(0,∞)} ν(x) dx/x = 1` and `ν(x⁻¹) = ν(x)` for `x > 0`
-(`TauCeti.exists_smooth_symmetric_bump`). Such a function is a bump for the multiplicative Haar
-measure `dx/x` on `(0, ∞)`, invariant under the inversion `x ↦ x⁻¹`, so its smoothed cutoffs at
-every scale `ε > 0` take the value `1/2` at `1` (`TauCeti.smoothCutoff_one_eq_half_of_symm`).
+For every $`R > 1` there is a $`C^{\infty}` function $`\nu : \mathbb{R} \to \mathbb{R}` with
+$`\nu \ge 0`, support in $`[R^{-1}, R]`, $`\int_{(0,\infty)} \nu(x) dx/x = 1` and
+$`\nu(x^{-1}) = \nu(x)` for $`x > 0` ({forward}`TauCeti.exists_smooth_symmetric_bump`). Such a
+function is a bump for the multiplicative Haar measure $`dx/x` on $`(0, \infty)`, invariant under
+the inversion $`x \mapsto x^{-1}`, so its smoothed cutoffs at every scale $`\varepsilon > 0` take
+the value $`1/2` at $`1`
+({name (scope := "TauCeti.Analysis.MellinTransform.SmoothCutoff")}`TauCeti.smoothCutoff_one_eq_half_of_symm`).
 
 ## References
 
-* A. Kontorovich, T. Tao et al., *PrimeNumberTheoremAnd*,
-  <https://github.com/AlexKontorovich/PrimeNumberTheoremAnd>, file
-  `PrimeNumberTheoremAnd/SmoothExistence.lean` at revision
-  `a4fb6989b07e9c76b511807ae93e33e25b820e9b`: `SmoothExistence` is the statement without the
-  inversion symmetry, for `R = 2`. The function here is instead Mathlib's normalized bump
-  `ContDiffBump.normed` on `ℝ`, pulled back along `Real.log`.
+* A. Kontorovich, T. Tao et al., _PrimeNumberTheoremAnd_,
+  {url}`https://github.com/AlexKontorovich/PrimeNumberTheoremAnd`, file
+  [PrimeNumberTheoremAnd/SmoothExistence.lean][SmoothExistence] at revision
+  [a4fb6989b07e9c76b511807ae93e33e25b820e9b][PrimeNumberTheoremAnd-a4fb698]: the lemma
+  SmoothExistence is the statement without the inversion symmetry, for $`R = 2`. The function here
+  is instead Mathlib's normalized bump {name}`ContDiffBump.normed` on $`\mathbb{R}`, pulled back
+  along {name}`Real.log`.
+
+[SmoothExistence]: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/a4fb6989b07e9c76b511807ae93e33e25b820e9b/PrimeNumberTheoremAnd/SmoothExistence.lean
+[PrimeNumberTheoremAnd-a4fb698]: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/a4fb6989b07e9c76b511807ae93e33e25b820e9b
 -/
 
 public section
@@ -39,8 +48,8 @@ open scoped ContDiff Topology
 
 namespace TauCeti
 
-/-- For every `R > 1` there is a `C^∞` function `ν ≥ 0` supported in `[R⁻¹, R]`, of `dx/x`-mass
-`1` on `(0, ∞)`, with `ν x⁻¹ = ν x` for every `x > 0`. -/
+/-- For every $`R > 1` there is a $`C^{\infty}` function $`\nu \ge 0` supported in $`[R^{-1}, R]`,
+of $`dx/x`-mass $`1` on $`(0, \infty)`, with $`\nu x^{-1} = \nu x` for every $`x > 0`. -/
 theorem exists_smooth_symmetric_bump {R : ℝ} (hR : 1 < R) :
     ∃ ν : ℝ → ℝ, ContDiff ℝ ∞ ν ∧ (∀ x, 0 ≤ ν x) ∧ Function.support ν ⊆ Icc R⁻¹ R ∧
       ∫ x in Ioi 0, ν x / x = 1 ∧ ∀ x > 0, ν x⁻¹ = ν x := by

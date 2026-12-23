@@ -8,12 +8,16 @@ module
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Order.Filter.Germ.Basic
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated-derivative jets of germs
 
-For germs on a nontrivially normed field, `Filter.Germ.iteratedDerivJet` is the unscaled `n`-jet
-`(f(a), f'(a), …, f⁽ⁿ⁻¹⁾(a))` of a germ at `a`, computed on any representative `f`.
+For germs on a nontrivially normed field, {forward}`Filter.Germ.iteratedDerivJet` is the unscaled
+$`n`-jet $`(f(a), f'(a), \ldots, f^{(n-1)}(a))` of a germ at $`a`, computed on any representative
+$`f`.
 -/
 
 public section
@@ -25,8 +29,8 @@ namespace Filter.Germ
 variable {𝕜 F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {a : 𝕜}
 
-/-- The unscaled `n`-jet `(f(a), f'(a), …, f⁽ⁿ⁻¹⁾(a))` of a germ at `a`, computed on any
-representative `f`. No factorials enter it. -/
+/-- The unscaled {lean}`n`-jet $`(f(a), f'(a), \ldots, f^{(n-1)}(a))` of a germ at {lean}`a`,
+computed on any representative $`f`. No factorials enter it. -/
 noncomputable def iteratedDerivJet (n : ℕ) (φ : Germ (𝓝 a) F) : Fin n → F :=
   φ.liftOn (fun f j ↦ iteratedDeriv j f a) fun _ _ h ↦ funext fun j ↦ h.iteratedDeriv_eq j
 

@@ -10,38 +10,42 @@ public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Asymptotics.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform Leibniz bounds for bilinear expressions
 
-Mathlib's Leibniz bound `ContinuousLinearMap.norm_iteratedFDerivWithin_le_of_bilinear` controls
-the `k`-th derivative of `y ↦ B (f y) (g y)` by a binomial sum over the derivatives of `f` and
-`g`. It holds at any point near which `f` and `g` are smooth enough, with no global regularity
-(`ContinuousLinearMap.norm_iteratedFDeriv_le_of_bilinear_of_contDiffAt`), and so gives
-asymptotic bounds along any filter on which `f` and `g` are eventually smooth
-(`ContinuousLinearMap.isBigO_iteratedFDeriv_of_bilinear_of_contDiffAt`), for instance power
-bounds `‖y‖ ^ (ℓ - i)` and `‖y‖ ^ (m - i)`, whose orders add
-(`ContinuousLinearMap.isBigO_iteratedFDeriv_of_bilinear_rpow`). When all derivatives
-of `f` of order at most `k` are bounded by `M₁` and those of `g` by `M₂`, the sum collapses to
-`‖B‖ * 2 ^ k * M₁ * M₂`
-(`ContinuousLinearMap.norm_iteratedFDeriv_le_of_bilinear_of_forall_le`). The constant
-`‖B‖ * 2 ^ k` depends only on `B` and `k`, which gives one constant serving every function and
-every order at most `k` (`TauCeti.exists_norm_iteratedFDeriv_bilinear_le`).
+Mathlib's Leibniz bound {name}`ContinuousLinearMap.norm_iteratedFDerivWithin_le_of_bilinear`
+controls the $`k`-th derivative of $`y \mapsto B(f(y), g(y))` by a binomial sum over the derivatives
+of $`f` and $`g`. It holds at any point near which $`f` and $`g` are smooth enough, with no global
+regularity ({forward}`ContinuousLinearMap.norm_iteratedFDeriv_le_of_bilinear_of_contDiffAt`), and so
+gives asymptotic bounds along any filter on which $`f` and $`g` are eventually smooth
+({forward}`ContinuousLinearMap.isBigO_iteratedFDeriv_of_bilinear_of_contDiffAt`), for instance power
+bounds $`\|y\|^{\mathcal{l} - i}` and $`\|y\|^{m - i}`, whose orders add
+({forward}`ContinuousLinearMap.isBigO_iteratedFDeriv_of_bilinear_rpow`). When all derivatives of
+$`f` of order at most $`k` are bounded by $`M_1` and those of $`g` by $`M_2`, the sum collapses to
+$`\|B\| \cdot 2^k \cdot M_1 \cdot M_2`
+({forward}`ContinuousLinearMap.norm_iteratedFDeriv_le_of_bilinear_of_forall_le`). The constant
+$`\|B\| \cdot 2^k` depends only on $`B` and $`k`, which gives one constant serving every function
+and every order at most $`k` ({forward}`TauCeti.exists_norm_iteratedFDeriv_bilinear_le`).
 
 The constant-bound estimate and its difference form below hold within a domain with unique
-derivatives (`ContinuousLinearMap.norm_iteratedFDerivWithin_le_of_bilinear_of_forall_le` and
-`ContinuousLinearMap.norm_iteratedFDerivWithin_sub_le_of_bilinear`); the whole-space forms are
-their special case on `univ`.
+derivatives ({forward}`ContinuousLinearMap.norm_iteratedFDerivWithin_le_of_bilinear_of_forall_le`
+and {forward}`ContinuousLinearMap.norm_iteratedFDerivWithin_sub_le_of_bilinear`); the whole-space
+forms are their special case on {name (full := Set.univ)}`univ`.
 
-Applied to differences, the same bound shows that the `k`-th derivative of `B (f y) (g y)` at a
-point depends continuously on the derivatives of order at most `k` of `f` and `g` there
-(`ContinuousLinearMap.norm_iteratedFDeriv_sub_le_of_bilinear`). For maps `f τ`, `g τ` depending on
-a parameter `τ`, it follows that if the derivatives of order at most `k` at `x` are differentiable
-in `τ`, then so is the `k`-th derivative of `B (f τ y) (g τ y)` at `x`, with the derivative given by
-the product rule (`ContinuousLinearMap.hasDerivWithinAt_iteratedFDeriv_of_bilinear`). This is how
-a time derivative passes through the spatial derivatives of a product of space-time functions.
-Its proof takes derivatives of first-order Taylor remainders `f τ - f t - (τ - t) • f'` termwise
-(`TauCeti.iteratedFDeriv_sub_sub_const_smul_apply`).
+Applied to differences, the same bound shows that the $`k`-th derivative of $`B(f(y), g(y))` at a
+point depends continuously on the derivatives of order at most $`k` of $`f` and $`g` there
+({forward}`ContinuousLinearMap.norm_iteratedFDeriv_sub_le_of_bilinear`). For maps $`f \tau`,
+$`g \tau` depending on a parameter $`\tau`, it follows that if the derivatives of order at most $`k`
+at $`x` are differentiable in $`\tau`, then so is the $`k`-th derivative of
+$`B(f(\tau, y), g(\tau, y))` at $`x`, with the derivative given by the product rule
+({forward}`ContinuousLinearMap.hasDerivWithinAt_iteratedFDeriv_of_bilinear`). This is how a time
+derivative passes through the spatial derivatives of a product of space-time functions. Its proof
+takes derivatives of first-order Taylor remainders $`f \tau - f t - (\tau - t) \cdot f'` termwise
+({forward}`TauCeti.iteratedFDeriv_sub_sub_const_smul_apply`).
 -/
 
 public section
@@ -52,10 +56,11 @@ variable {𝕜 E X Y Z : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGro
   [NormedAddCommGroup X] [NormedSpace 𝕜 X] [NormedAddCommGroup Y] [NormedSpace 𝕜 Y]
   [NormedAddCommGroup Z] [NormedSpace 𝕜 Z]
 
-/-- **The Leibniz bound at a point.** If `f` and `g` are `C^N` at `x`, the `n`-th derivative of
-`y ↦ B (f y) (g y)` at `x`, for `n ≤ N`, is bounded by the binomial sum of the derivatives of `f`
-and `g` at `x`. This is the local form of `ContinuousLinearMap.norm_iteratedFDeriv_le_of_bilinear`,
-which asks for global smoothness. -/
+/-- *The Leibniz bound at a point.* If {lean}`f` and {lean}`g` are $`C^N` at {lean}`x`, the
+{lean}`n`-th derivative of $`y \mapsto B(f(y), g(y))` at {lean}`x`, for $`n \le N`, is bounded by
+the binomial sum of the derivatives of {lean}`f` and {lean}`g` at {lean}`x`. This is the local form
+of {name}`ContinuousLinearMap.norm_iteratedFDeriv_le_of_bilinear`, which asks for global smoothness.
+-/
 theorem ContinuousLinearMap.norm_iteratedFDeriv_le_of_bilinear_of_contDiffAt
     (B : X →L[𝕜] Y →L[𝕜] Z) {f : E → X} {g : E → Y} {x : E} {N : ℕ∞ω}
     (hf : ContDiffAt 𝕜 N f x) (hg : ContDiffAt 𝕜 N g x) {n : ℕ} (hn : n ≤ N) :
@@ -70,9 +75,10 @@ theorem ContinuousLinearMap.norm_iteratedFDeriv_le_of_bilinear_of_contDiffAt
   simpa only [iteratedFDerivWithin_of_isOpen _ ht hxt] using h
 
 open Asymptotics in
-/-- **Asymptotic Leibniz bound.** Along a filter `l` on which `f` and `g` are eventually `C^N`, if
-for `i ≤ n` the `i`-th derivatives of `f` and `g` are `O(ρ₁ i)` and `O(ρ₂ i)`, and every product
-`ρ₁ i * ρ₂ (n - i)` is `O(ρ)`, then the `n`-th derivative of `y ↦ B (f y) (g y)` is `O(ρ)`. -/
+/-- *Asymptotic Leibniz bound.* Along a filter {lean}`l` on which {lean}`f` and {lean}`g` are
+eventually $`C^N`, if for $`i \le n` the $`i`-th derivatives of {lean}`f` and {lean}`g` are
+$`O(\rho_1 i)` and $`O(\rho_2 i)`, and every product $`\rho_1(i) \cdot \rho_2(n - i)` is $`O(\rho)`,
+then the {lean}`n`-th derivative of $`y \mapsto B(f(y), g(y))` is $`O(\rho)`. -/
 theorem ContinuousLinearMap.isBigO_iteratedFDeriv_of_bilinear_of_contDiffAt
     (B : X →L[𝕜] Y →L[𝕜] Z) {f : E → X} {g : E → Y} {N : ℕ∞ω} {l : Filter E}
     (hf : ∀ᶠ y in l, ContDiffAt 𝕜 N f y) (hg : ∀ᶠ y in l, ContDiffAt 𝕜 N g y) {n : ℕ}
@@ -93,8 +99,9 @@ theorem ContinuousLinearMap.isBigO_iteratedFDeriv_of_bilinear_of_contDiffAt
   exact (B.norm_iteratedFDeriv_le_of_bilinear_of_contDiffAt hfy hgy hn).trans (le_abs_self _)
 
 open Asymptotics in
-/-- The exponents in the Leibniz rule for power bounds add up, along any filter: the product of
-the bounds `‖y‖ ^ (ℓ - i)` and `‖y‖ ^ (m - (n - i))` is at most `‖y‖ ^ (ℓ + m - n)`. -/
+/-- The exponents in the Leibniz rule for power bounds add up, along any filter: the product of the
+bounds $`\|y\|^{\mathcal{l} - i}` and $`\|y\|^{m - (n - i)}` is at most
+$`\|y\|^{\mathcal{l} + m - n}`. -/
 private theorem isBigO_rpow_mul_rpow (l : Filter E) (ℓ m : ℝ) {n i : ℕ} (hi : i ≤ n) :
     (fun y : E ↦ ‖y‖ ^ (ℓ - i) * ‖y‖ ^ (m - (n - i : ℕ))) =O[l] fun y ↦ ‖y‖ ^ (ℓ + m - n) := by
   have he : ℓ - i + (m - (n - i : ℕ)) = ℓ + m - n := by
@@ -105,10 +112,10 @@ private theorem isBigO_rpow_mul_rpow (l : Filter E) (ℓ m : ℝ) {n i : ℕ} (h
   exact Real.le_rpow_add (norm_nonneg y) _ _
 
 open Asymptotics in
-/-- **The Leibniz rule for power bounds.** Along a filter `l` on which `f` and `g` are eventually
-`C^N`, if for `i ≤ n ≤ N` the `i`-th derivatives of `f` and `g` are `O(‖y‖ ^ (ℓ - i))` and
-`O(‖y‖ ^ (m - i))`, then the `n`-th derivative of `y ↦ B (f y) (g y)` is
-`O(‖y‖ ^ (ℓ + m - n))`. -/
+/-- *The Leibniz rule for power bounds.* Along a filter {lean}`l` on which {lean}`f` and {lean}`g`
+are eventually $`C^N`, if for $`i \le n \le N` the $`i`-th derivatives of {lean}`f` and {lean}`g`
+are $`O(\|y\|^{\mathcal{l} - i})` and $`O(\|y\|^{m - i})`, then the {lean}`n`-th derivative of
+$`y \mapsto B(f(y), g(y))` is $`O(\|y\|^{\mathcal{l} + m - n})`. -/
 theorem ContinuousLinearMap.isBigO_iteratedFDeriv_of_bilinear_rpow
     (B : X →L[𝕜] Y →L[𝕜] Z) {l : Filter E} {f : E → X} {g : E → Y} {N : ℕ∞ω}
     (hf : ∀ᶠ y in l, ContDiffAt 𝕜 N f y) (hg : ∀ᶠ y in l, ContDiffAt 𝕜 N g y) {ℓ m : ℝ} {n : ℕ}
@@ -141,8 +148,8 @@ theorem ContinuousLinearMap.norm_iteratedFDerivWithin_le_of_bilinear_of_forall_l
         Nat.cast_ofNat]
       ring
 
-/-- The Leibniz rule at a point where `f` and `g` are `C^k`, with all derivatives of order at most
-`k` of `f` and `g` there bounded by constants. -/
+/-- The Leibniz rule at a point where {lean}`f` and {lean}`g` are $`C^k`, with all derivatives of
+order at most {lean}`k` of {lean}`f` and {lean}`g` there bounded by constants. -/
 theorem ContinuousLinearMap.norm_iteratedFDeriv_le_of_bilinear_of_forall_le
     (B : X →L[𝕜] Y →L[𝕜] Z) {f : E → X} {g : E → Y} {x : E} {k : ℕ}
     (hf : ContDiffAt 𝕜 k f x) (hg : ContDiffAt 𝕜 k g x) {M₁ M₂ : ℝ}
@@ -158,7 +165,7 @@ theorem ContinuousLinearMap.norm_iteratedFDeriv_le_of_bilinear_of_forall_le
       (fun i hi ↦ by simpa only [iteratedFDerivWithin_of_isOpen _ ht hxt] using h₂ i hi)
 
 /-- The evaluated composition of two bilinear-map families satisfies a Leibniz bound
-in terms of uniform bounds for the derivatives of each family through order `k`. -/
+in terms of uniform bounds for the derivatives of each family through order {lean}`k`. -/
 theorem ContDiffAt.norm_iteratedFDeriv_bilinear_comp_apply_le
     {W : Type*} [NormedAddCommGroup W] [NormedSpace 𝕜 W]
     {V : Type*} [NormedAddCommGroup V] [NormedSpace 𝕜 V]
@@ -193,9 +200,10 @@ theorem ContDiffAt.norm_iteratedFDeriv_bilinear_comp_apply_le
       exact ContinuousLinearMap.norm_id_le
     _ = _ := by ring
 
-/-- The difference of the order-`n` Leibniz derivatives within a domain is bounded by
-`‖B‖ 2ⁿ (δ₁ N + M δ₂)` when the two families of derivative differences have bounds `δ₁` and
-`δ₂`, and the derivatives of `g₁` and `f₂` have bounds `N` and `M` through order `n`. -/
+/-- The difference of the order-{lean}`n` Leibniz derivatives within a domain is bounded by
+$`\|B\| 2^n (\delta_1 N + M \delta_2)` when the two families of derivative differences have bounds
+{lean}`δ₁` and {lean}`δ₂`, and the derivatives of {lean}`g₁` and {lean}`f₂` have bounds {lean}`N`
+and {lean}`M` through order {lean}`n`. -/
 theorem ContinuousLinearMap.norm_iteratedFDerivWithin_sub_le_of_bilinear
     (B : X →L[𝕜] Y →L[𝕜] Z) {D : Set E} (hD : UniqueDiffOn 𝕜 D) {x : E} (hx : x ∈ D)
     {f₁ f₂ : E → X} {g₁ g₂ : E → Y} {n : ℕ}
@@ -237,10 +245,11 @@ theorem ContinuousLinearMap.norm_iteratedFDerivWithin_sub_le_of_bilinear
     _ ≤ ‖B‖ * 2 ^ n * δ₁ * N + ‖B‖ * 2 ^ n * M * δ₂ := add_le_add h₁ h₂
     _ = _ := by ring
 
-/-- **The Leibniz rule for differences.** At a point `x`, the `n`-th derivatives of
-`y ↦ B (f₁ y) (g₁ y)` and `y ↦ B (f₂ y) (g₂ y)` differ by at most `‖B‖ 2ⁿ (δ₁ N + M δ₂)` when the
-derivatives at `x` of order at most `n` of `f₁ - f₂` are bounded by `δ₁`, those of `g₁ - g₂` by
-`δ₂`, those of `g₁` by `N` and those of `f₂` by `M`. -/
+/-- *The Leibniz rule for differences.* At a point {lean}`x`, the {lean}`n`-th derivatives of
+{lean}`fun y ↦ B (f₁ y) (g₁ y)` and {lean}`fun y ↦ B (f₂ y) (g₂ y)` differ by at most
+$`\|B\| 2^n (\delta_1 N + M \delta_2)` when the derivatives at {lean}`x` of order at most {lean}`n`
+of $`f_1 - f_2` are bounded by {lean}`δ₁`, those of $`g_1 - g_2` by {lean}`δ₂`, those of {lean}`g₁`
+by {lean}`N` and those of {lean}`f₂` by {lean}`M`. -/
 theorem ContinuousLinearMap.norm_iteratedFDeriv_sub_le_of_bilinear (B : X →L[𝕜] Y →L[𝕜] Z)
     {f₁ f₂ : E → X} {g₁ g₂ : E → Y} {n : ℕ} (hf₁ : ContDiff 𝕜 n f₁) (hf₂ : ContDiff 𝕜 n f₂)
     (hg₁ : ContDiff 𝕜 n g₁) (hg₂ : ContDiff 𝕜 n g₂) {x : E} {M N δ₁ δ₂ : ℝ}
@@ -257,16 +266,17 @@ theorem ContinuousLinearMap.norm_iteratedFDeriv_sub_le_of_bilinear (B : X →L[�
       (fun i hi ↦ by simpa only [iteratedFDerivWithin_univ] using hM i hi)
       (fun i hi ↦ by simpa only [iteratedFDerivWithin_univ] using hδ₂ i hi)
 
-/-- A first-order Taylor remainder `h τ - h t - (τ - t) h'` of `Cⁿ` maps is `Cⁿ`. -/
+/-- A first-order Taylor remainder $`h \tau - h t - (\tau - t) h'` of $`C^n` maps is $`C^n`. -/
 private theorem contDiff_taylor_remainder {V : Type*} [NormedAddCommGroup V] [NormedSpace 𝕜 V]
     {h : 𝕜 → E → V} {h' : E → V} {n : ℕ∞ω} (hh : ∀ τ, ContDiff 𝕜 n (h τ)) (hh' : ContDiff 𝕜 n h')
     (t τ : 𝕜) : ContDiff 𝕜 n (h τ - h t - (τ - t) • h') :=
   ((hh τ).sub (hh t)).sub (hh'.const_smul _)
 
-/-- The algebra behind `ContinuousLinearMap.hasDerivWithinAt_iteratedFDeriv_of_bilinear`: the
-first-order Taylor remainder in `τ` of the `n`-th derivative at `x` of `B (f τ y) (g τ y)` is the
-`n`-th derivative of `B φ (g τ) + B (f t) ψ + (τ - t) B f' (g τ - g t)`, where `φ` and `ψ` are the
-first-order Taylor remainders of `f` and `g`. -/
+/-- The algebra behind {forward}`ContinuousLinearMap.hasDerivWithinAt_iteratedFDeriv_of_bilinear`:
+the first-order Taylor remainder in {lean}`τ` of the {lean}`n`-th derivative at {lean}`x` of
+$`B(f(\tau, y), g(\tau, y))` is the {lean}`n`-th derivative of
+$`B(\varphi, g(\tau)) + B(f(t), \psi) + (\tau - t) B(f', g(\tau) - g(t))`, where $`\varphi` and
+$`\psi` are the first-order Taylor remainders of {lean}`f` and {lean}`g`. -/
 private theorem ContinuousLinearMap.iteratedFDeriv_bilinear_taylor_eq
     (B : X →L[𝕜] Y →L[𝕜] Z) {f : 𝕜 → E → X} {g : 𝕜 → E → Y} {f' : E → X} {g' : E → Y} {t τ : 𝕜}
     {x : E} {n : ℕ} (hf : ∀ τ, ContDiff 𝕜 n (f τ)) (hg : ∀ τ, ContDiff 𝕜 n (g τ))
@@ -312,9 +322,9 @@ private theorem ContinuousLinearMap.iteratedFDeriv_bilinear_taylor_eq
     iteratedFDeriv_add_apply (hB hφ (hg τ)).contDiffAt (hB (hf t) hψ).contDiffAt,
     iteratedFDeriv_const_smul_apply (hB hf' hgs).contDiffAt]
 
-/-- The `i`-th derivative of `f - g - c • h` is `D^i f - D^i g - c • D^i h`; for instance, the
-derivatives of a first-order Taylor remainder are the first-order Taylor remainders of the
-derivatives. -/
+/-- The {lean}`i`-th derivative of $`f - g - c \cdot h` is $`D^i f - D^i g - c \cdot D^i h`; for
+instance, the derivatives of a first-order Taylor remainder are the first-order Taylor remainders of
+the derivatives. -/
 theorem TauCeti.iteratedFDeriv_sub_sub_const_smul_apply {V : Type*} [NormedAddCommGroup V]
     [NormedSpace 𝕜 V] {f g h : E → V} {c : 𝕜} {x : E} {i : ℕ} (hf : ContDiffAt 𝕜 i f x)
     (hg : ContDiffAt 𝕜 i g x) (hh : ContDiffAt 𝕜 i h x) :
@@ -324,9 +334,10 @@ theorem TauCeti.iteratedFDeriv_sub_sub_const_smul_apply {V : Type*} [NormedAddCo
     iteratedFDeriv_sub_apply hf hg,
     iteratedFDeriv_const_smul_apply hh]
 
-/-- The bound behind `ContinuousLinearMap.hasDerivWithinAt_iteratedFDeriv_of_bilinear`: the
-first-order Taylor remainder in `τ` of the `n`-th derivative at `x` of `B (f τ y) (g τ y)` is
-controlled by the remainders and sizes of the derivatives of order at most `n` of the factors. -/
+/-- The bound behind {forward}`ContinuousLinearMap.hasDerivWithinAt_iteratedFDeriv_of_bilinear`: the
+first-order Taylor remainder in {lean}`τ` of the {lean}`n`-th derivative at {lean}`x` of
+$`B(f(\tau, y), g(\tau, y))` is controlled by the remainders and sizes of the derivatives of order
+at most {lean}`n` of the factors. -/
 private theorem ContinuousLinearMap.norm_iteratedFDeriv_bilinear_taylor_le
     (B : X →L[𝕜] Y →L[𝕜] Z) {f : 𝕜 → E → X} {g : 𝕜 → E → Y} {f' : E → X} {g' : E → Y} {t τ : 𝕜}
     {x : E} {n : ℕ} (hf : ∀ τ, ContDiff 𝕜 n (f τ)) (hg : ∀ τ, ContDiff 𝕜 n (g τ))
@@ -385,12 +396,13 @@ private theorem ContinuousLinearMap.norm_iteratedFDeriv_bilinear_taylor_le
     _ = _ := by ring
 
 open Asymptotics Filter Topology in
-/-- **Differentiating the Leibniz rule in a parameter.** Let `f τ` and `g τ` be `Cⁿ` maps
-depending on a parameter `τ`, and suppose that at `t`, within `s`, the derivatives at `x` of order
-at most `n` of `f τ` and `g τ` have derivatives in `τ` the corresponding derivatives of `f'` and
-`g'`. Then the `n`-th derivative at `x` of `y ↦ B (f τ y) (g τ y)` has derivative in `τ` given by
-the product rule: the sum of the `n`-th derivatives at `x` of `y ↦ B (f' y) (g t y)` and of
-`y ↦ B (f t y) (g' y)`. -/
+/-- *Differentiating the Leibniz rule in a parameter.* Let $`f \tau` and $`g \tau` be $`C^n` maps
+depending on a parameter $`\tau`, and suppose that at {lean}`t`, within {lean}`s`, the derivatives
+at {lean}`x` of order at most {lean}`n` of $`f \tau` and $`g \tau` have derivatives in $`\tau` the
+corresponding derivatives of {lean}`f'` and {lean}`g'`. Then the {lean}`n`-th derivative at
+{lean}`x` of $`y \mapsto B(f(\tau, y), g(\tau, y))` has derivative in $`\tau` given by the product
+rule: the sum of the {lean}`n`-th derivatives at {lean}`x` of $`y \mapsto B (f' y) (g t y)` and of
+{lean}`fun y ↦ B (f t y) (g' y)`. -/
 theorem ContinuousLinearMap.hasDerivWithinAt_iteratedFDeriv_of_bilinear (B : X →L[𝕜] Y →L[𝕜] Z)
     {f : 𝕜 → E → X} {g : 𝕜 → E → Y} {f' : E → X} {g' : E → Y} {s : Set 𝕜} {t : 𝕜} {x : E}
     {n : ℕ} (hf : ∀ τ, ContDiff 𝕜 n (f τ)) (hg : ∀ τ, ContDiff 𝕜 n (g τ))
@@ -431,8 +443,8 @@ theorem ContinuousLinearMap.hasDerivWithinAt_iteratedFDeriv_of_bilinear (B : X �
 namespace TauCeti
 
 variable (E) in
-/-- The Leibniz rule at a point, as a bound with a constant depending only on `B` and `k`, valid
-for all derivatives of order at most `k`. -/
+/-- The Leibniz rule at a point, as a bound with a constant depending only on {lean}`B` and
+{lean}`k`, valid for all derivatives of order at most {lean}`k`. -/
 theorem exists_norm_iteratedFDeriv_bilinear_le (B : X →L[𝕜] Y →L[𝕜] Z) (k : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ (f : E → X) (g : E → Y) (U : Set E) (x : E), IsOpen U → x ∈ U →
       ContDiffOn 𝕜 k f U → ContDiffOn 𝕜 k g U → ∀ M₁ M₂ : ℝ,

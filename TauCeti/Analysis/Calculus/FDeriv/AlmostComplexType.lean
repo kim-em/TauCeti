@@ -10,19 +10,22 @@ public import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Linear
 import Mathlib.Analysis.Calculus.FDeriv.Add
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Derivatives of families of forms of type `(p,q)`
+# Derivatives of families of forms of type $`(p,q)`
 
-Let `J` be a fixed continuous real-linear endomorphism of a real normed space `E`. A form has type
-`(p,q)` for `J` when its derivation along `J` is multiplication by `(p - q) * I`. Since this
+Let $`J` be a fixed continuous real-linear endomorphism of a real normed space $`E`. A form has type
+$`(p,q)` for $`J` when its derivation along $`J` is multiplication by $`(p - q) \cdot I`. Since this
 derivation is continuous linear on forms, differentiating the type equation of a family of forms
-of type `(p,q)` shows that its derivative consists of forms of type `(p,q)` again.
+of type $`(p,q)` shows that its derivative consists of forms of type $`(p,q)` again.
 
 ## Main declarations
 
-* `ContinuousAlternatingMap.isOfType_fderivWithin`: derivatives of families of forms of type
-  `(p,q)` have type `(p,q)`.
+* {forward}`ContinuousAlternatingMap.isOfType_fderivWithin`: derivatives of families of forms of
+  type $`(p,q)` have type $`(p,q)`.
 -/
 
 public section
@@ -34,8 +37,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace ContinuousAlternatingMap
 
-/-- For a fixed endomorphism `J`, the derivative within `s` of a family of forms which have type
-`(p,q)` near `z` within `s` consists of forms of type `(p,q)`. -/
+/-- For a fixed endomorphism {lean}`J`, the derivative within {lean}`s` of a family of forms which
+have type $`(p,q)` near {lean}`z` within {lean}`s` consists of forms of type $`(p,q)`. -/
 theorem isOfType_fderivWithin {J : E →L[ℝ] E} {p q : ℕ} {Θ : E → E [⋀^Fin k]→L[ℝ] F}
     {s : Set E} {z : E} (hs : UniqueDiffWithinAt ℝ s z) (hz : z ∈ s)
     (hΘ : ∀ᶠ y in 𝓝[s] z, (Θ y).IsOfType J p q) (v : E) :

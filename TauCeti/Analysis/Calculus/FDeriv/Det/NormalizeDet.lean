@@ -11,19 +11,24 @@ public import TauCeti.Topology.Algebra.Module.Determinant
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.Analysis.Calculus.FDeriv.Det.Basic
 import TauCeti.Analysis.Normed.Operator.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of a path normalized to determinant one
 
-Along a differentiable path `Γ` of positive determinant in a finite-dimensional real inner product
-space, Jacobi's formula `(det Γ)' = det Γ · tr (Γ' Γ⁻¹)` shows that the normalized path
-`G = (det Γ)^(-1/n) Γ` (`ContinuousLinearMap.normalizeDet`) solves the linear equation `G' = Y G`
-for the trace-free part `Y = Γ' Γ⁻¹ - (1 / n) tr (Γ' Γ⁻¹) 1` of the logarithmic derivative of `Γ`.
+Along a differentiable path $`\Gamma` of positive determinant in a finite-dimensional real inner
+product space, Jacobi's formula $`(\det \Gamma)' = \det \Gamma \cdot tr (\Gamma' \Gamma^{-1})` shows
+that the normalized path $`G = (\det \Gamma)^{-1/n} \Gamma`
+({name}`ContinuousLinearMap.normalizeDet`) solves the linear equation $`G' = Y G` for the trace-free
+part $`Y = \Gamma' \Gamma^{-1} - (1 / n) tr (\Gamma' \Gamma^{-1}) 1` of the logarithmic derivative
+of $`\Gamma`.
 
 ## Main results
 
-* `HasDerivAt.normalizeDet`: the normalized path solves `G' = Y G` for the trace-free part `Y` of
-  the logarithmic derivative.
+* {forward}`HasDerivAt.normalizeDet`: the normalized path solves $`G' = Y G` for the trace-free part
+  $`Y` of the logarithmic derivative.
 -/
 
 public section
@@ -32,9 +37,10 @@ open ContinuousLinearMap TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Normalizing a path to determinant one.** Along a path `Γ` of positive determinant, the
-normalized path `(det Γ)^(-1/n) Γ` solves the linear equation `G' = Y G` for the trace-free part
-`Y` of the logarithmic derivative `Γ' Γ⁻¹` of `Γ`, by Jacobi's formula. -/
+/-- *Normalizing a path to determinant one.* Along a path {lean}`Γ` of positive determinant, the
+normalized path $`(\det \Gamma)^{-1/n} \Gamma` solves the linear equation $`G' = Y G` for the
+trace-free part $`Y` of the logarithmic derivative $`\Gamma' \Gamma^{-1}` of {lean}`Γ`, by Jacobi's
+formula. -/
 theorem HasDerivAt.normalizeDet {Γ : ℝ → E →L[ℝ] E} {Γ' : E →L[ℝ] E} {t : ℝ}
     (hΓ : HasDerivAt Γ Γ' t) (hpos : 0 < (Γ t).det) :
     HasDerivAt (fun t ↦ normalizeDet (Γ t))

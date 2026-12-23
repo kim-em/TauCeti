@@ -32,126 +32,146 @@ import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.InnerProductSpace.TwoDim
 import TauCeti.Data.Fin.VecNotation
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments of the normal slices of a closed two-form
 
-Let `T` be a two-form on a product `E × ℂ`, thought of as a tubular neighbourhood of a
-pseudoholomorphic curve with base coordinate `z ∈ E` and complex normal coordinate `w ∈ ℂ`.
-Its restriction to the normal fibre `{z} × ℂ` is the signed measure
-`μ_z = T(z, w)(∂_x, ∂_y) dx dy`, the *normal slice* of `T` at `z`, where `w = x + i y`. For a
-weight `g : ℂ → F` the slice moment is
+Let $`T` be a two-form on a product $`E \times \mathbb{C}`, thought of as a tubular neighbourhood of
+a pseudoholomorphic curve with base coordinate $`z \in E` and complex normal coordinate
+$`w \in \mathbb{C}`. Its restriction to the normal fibre $`\{z\} \times \mathbb{C}` is the signed
+measure $`\mu_z = T(z, w)(\partial_x, \partial_y)\, dx\, dy`, the _normal slice_ of $`T` at $`z`,
+where $`w = x + i y`. For a weight $`g : \mathbb{C} \to F` the slice moment is
 
-`sliceMoment T g z = ∫ g dμ_z = ∫_ℂ T(z, w)(∂_x, ∂_y) g(w) dx dy`
+$`\operatorname{sliceMoment}(T, g, z) = \int g\, d\mu_z = \int_{\mathbb{C}} T(z, w)(\partial_x, \partial_y)\, g(w)\, dx\, dy`
 
-(`TauCeti.sliceMoment`). The moments `M_k(z) = ∫ wᵏ dμ_z` and the mixed moments
-`Q_ℓ(z) = ∫ w^ℓ \bar w dμ_z` are the cases `g = wᵏ` and `g = w^ℓ \bar w`. In Taubes's analysis
-of Seiberg–Witten solutions near a pseudoholomorphic curve, `T` is the rescaled cutoff
-curvature current, and the Newton coefficients of the `M_k` are the coefficients of the monic
-polynomial whose roots locate the branches of the limiting curve
-(`TauCeti.hasFDerivAt_of_newton`, `TauCeti.conjWirtingerDeriv_add_eq_sum_of_newton`).
+({forward}`TauCeti.sliceMoment`). The moments $`M_k(z) = \int w^k\, d\mu_z` and the mixed moments
+$`Q_\ell(z) = \int w^\ell \bar w\, d\mu_z` are the cases $`g = w^k` and $`g = w^\ell \bar w`. In
+Taubes's analysis of Seiberg–Witten solutions near a pseudoholomorphic curve, $`T` is the rescaled
+cutoff curvature current, and the Newton coefficients of the $`M_k` are the coefficients of the
+monic polynomial whose roots locate the branches of the limiting curve
+({name (scope := "TauCeti.Analysis.Calculus.FDeriv.NewtonIdentities")}`TauCeti.hasFDerivAt_of_newton`,
+{name (scope := "TauCeti.Analysis.Complex.Wirtinger.NewtonIdentities")}`TauCeti.conjWirtingerDeriv_add_eq_sum_of_newton`).
 
-Suppose that `T` vanishes on `E × (ℂ \ K)` for a compact set `K`. Then:
+Suppose that $`T` vanishes on $`E \times (\mathbb{C} \setminus K)` for a compact set $`K`. Then:
 
-* if `T` and `g` are `Cⁿ`, so is `sliceMoment T g` (`TauCeti.contDiff_sliceMoment`);
-* if `T` and `g` are `C¹` and `T` is closed at every point of the fibre over `z`, the derivative
-  of the slice moment is the fibre integral of `dg ∧ T`, with no boundary term:
+* if $`T` and $`g` are $`C^n`, so is $`\operatorname{sliceMoment}(T, g)`
+  ({forward}`TauCeti.contDiff_sliceMoment`);
+* if $`T` and $`g` are $`C^1` and $`T` is closed at every point of the fibre over $`z`, the
+  derivative of the slice moment is the fibre integral of $`dg \land T`, with no boundary term:
 
-  `D (sliceMoment T g)(z) v = ∫_ℂ (T(z, w)(v, ∂_x) ∂_y g(w) - T(z, w)(v, ∂_y) ∂_x g(w)) dx dy`
+  $`D(\operatorname{sliceMoment}(T, g))(z)\, v = \int_{\mathbb{C}} \left(T(z, w)(v, \partial_x)\, \partial_y g(w) - T(z, w)(v, \partial_y)\, \partial_x g(w)\right) dx\, dy`
 
-  (`TauCeti.fderiv_sliceMoment_apply`). Here `v` is a base direction, lifted horizontally to
-  `(v, 0)`. It suffices that `T` is `C¹` over `U × ℂ` and vanishes over `U × (ℂ \ K)` for an open
-  set `U` of base points containing `z` (`TauCeti.fderiv_sliceMoment_apply_of_contDiffOn`), as for
-  a form on a manifold read in a chart. For `g = wᵏ` this is `dM_k = π_*(k w^(k-1) dw ∧ T)`
-  (`TauCeti.fderiv_sliceMoment_pow_apply`).
+  ({forward}`TauCeti.fderiv_sliceMoment_apply`). Here $`v` is a base direction, lifted horizontally
+  to $`(v, 0)`. It suffices that $`T` is $`C^1` over $`U \times \mathbb{C}` and vanishes over
+  $`U \times (\mathbb{C} \setminus K)` for an open set $`U` of base points containing $`z`
+  ({forward}`TauCeti.fderiv_sliceMoment_apply_of_contDiffOn`), as for a form on a manifold read in a
+  chart. For $`g = w^k` this is $`dM_k = \pi_*(k w^{k-1}\, dw \wedge T)`
+  ({forward}`TauCeti.fderiv_sliceMoment_pow_apply`).
 
-For continuous `T` the slice `μ_z` is the difference of the measures with densities its positive
-and negative parts (`TauCeti.integral_withDensity_sub_integral_withDensity_eq_sliceMoment`), which
-give no mass to the complement of a disc containing `K`
-(`TauCeti.withDensity_slice_compl_closedBall_eq_zero`). These measures are finite
-(`TauCeti.isFiniteMeasure_withDensity_slice`), their masses differ by the flux of the slice
-(`TauCeti.measureReal_withDensity_sub_measureReal_withDensity_eq_integral`), and they integrate
-weights against the positive and negative parts of the density
-(`TauCeti.integral_withDensity_slice`, `TauCeti.measureReal_withDensity_slice`). This is the form
-in which results on pairs of finite measures, such as the compact moment lemma
-(`TauCeti.exists_forall_norm_integral_sub_sum_roots_le`), apply to slices.
+For continuous $`T` the slice $`\mu_z` is the difference of the measures with densities its positive
+and negative parts
+({forward}`TauCeti.integral_withDensity_sub_integral_withDensity_eq_sliceMoment`), which give no
+mass to the complement of a disc containing $`K`
+({forward}`TauCeti.withDensity_slice_compl_closedBall_eq_zero`). These measures are finite
+({forward}`TauCeti.isFiniteMeasure_withDensity_slice`), their masses differ by the flux of the slice
+({forward}`TauCeti.measureReal_withDensity_sub_measureReal_withDensity_eq_integral`), and they
+integrate weights against the positive and negative parts of the density
+({forward}`TauCeti.integral_withDensity_slice`, {forward}`TauCeti.measureReal_withDensity_slice`).
+This is the form in which results on pairs of finite measures, such as the compact moment lemma
+({name (scope := "TauCeti.MeasureTheory.Measure.NewtonMoments")}`TauCeti.exists_forall_norm_integral_sub_sum_roots_le`),
+apply to slices.
 
-For any two-form `T`, any weight `g` and `a ≠ 0`, pulling `T` back by the fibre dilation
-`Φ_a (z, w) = (z, a w)` rescales the weight: `∫ g dμ_z(Φ_a^* T) = ∫ g(a⁻¹ w) dμ_z(T)`
-(`TauCeti.sliceMoment_compContinuousLinearMap_prodMap_smul`). So the flux `∫ dμ_z` is unchanged
-and the moments `M_k` scale by `a⁻ᵏ`.
+For any two-form $`T`, any weight $`g` and $`a \ne 0`, pulling $`T` back by the fibre dilation
+$`\Phi_a (z, w) = (z, a w)` rescales the weight:
+$`\int g\, d\mu_z(\Phi_a^* T) = \int g(a^{-1} w)\, d\mu_z(T)`
+({forward}`TauCeti.sliceMoment_compContinuousLinearMap_prodMap_smul`). So the flux $`\int d\mu_z` is
+unchanged and the moments $`M_k` scale by $`a^{-k}`.
 
-More generally, a change of normal frame `Φ (z, w) = (z, f z * w)` by a function `f : E → ℂ`
-pulls `T` back to `TauCeti.normalFramePullback f T`. Over a point `z` where `f` is real
-differentiable and `f z ≠ 0`, only multiplication by `f z` on the normal fibre enters, and it
-scales planar measure by `‖f z‖ ^ 2`, so `∫ g dμ_z(Φ^* T) = ∫ g((f z)⁻¹ w) dμ_z(T)`
-(`TauCeti.sliceMoment_normalFramePullback`). In the normal frame `W' = g W`, that is for
-`f = g⁻¹`, the moments become `gᵏ M_k` and the mixed moments `g^ℓ \bar g Q_ℓ`
-(`TauCeti.sliceMoment_normalFramePullback_inv_pow`,
-`TauCeti.sliceMoment_normalFramePullback_inv_pow_mul_conj`). These are the frame laws of the
-moments that the frame laws of their Newton coefficients and moment defects consume.
+More generally, a change of normal frame $`\Phi(z, w) = (z, f(z) \cdot w)` by a function
+$`f : E \to \mathbb{C}` pulls $`T` back to $`\Phi^* T`
+({forward}`TauCeti.normalFramePullback` of $`f` and $`T`). Over a point $`z` where $`f` is real
+differentiable and $`f z \ne 0`, only multiplication by $`f(z)` on the normal fibre enters,
+and it scales planar measure by $`\|f z\|^2`, so
+$`\int g\, d\mu_z(\Phi^* T) = \int g((f(z))^{-1} w)\, d\mu_z(T)`
+({forward}`TauCeti.sliceMoment_normalFramePullback`). In the normal frame $`W' = g W`, that is for
+$`f = g^{-1}`, the moments become $`g^k M_k` and the mixed moments $`g^\ell \bar g Q_\ell`
+({forward}`TauCeti.sliceMoment_normalFramePullback_inv_pow`,
+{forward}`TauCeti.sliceMoment_normalFramePullback_inv_pow_mul_conj`). These are the frame laws of
+the moments that the frame laws of their Newton coefficients and moment defects consume.
 
-Further results concern the flux `M₀(z) = ∫ dμ_z` and the pairing of `T` with forms pulled back
-from the base, when `E` is two-dimensional with basis `b`:
+Further results concern the flux $`M_0(z) = \int d\mu_z` and the pairing of $`T` with forms pulled
+back from the base, when $`E` is two-dimensional with basis $`b`:
 
-* if `T` is `C¹` and closed, the slice moment of a constant weight, in particular the flux, does
-  not depend on the base point (`TauCeti.sliceMoment_const_eq_sliceMoment_const`), and the same
-  holds over a connected open set of base points over which `T` is `C¹` and closed
-  (`TauCeti.sliceMoment_const_eq_sliceMoment_const_of_isPreconnected`);
-* for any continuous `T` and a compactly supported base two-form `β`, the integral of `T ∧ π^*β`
-  over `E × ℂ` is `∫ M₀ β` (`TauCeti.integral_wedge_compContinuousLinearMap_fst`);
-* if moreover `T` is `C¹` and closed, then for a compactly supported `C¹` one-form `η` on
-  `E × ℂ`, `∫ T ∧ (c π^*β + dη) = c M₀ ∫ β`
-  (`TauCeti.integral_wedge_smul_compContinuousLinearMap_fst_add_extDeriv`): closedness makes the
-  flux constant and kills the exact term. When `β` is the area form of the curve and
-  `c π^*β + dη` tames the almost complex structure, this is the product-chart form of the pairing
-  `T(Ω) = c m area(C)` of a closed current of transverse flux `m` with a taming form; the global
-  identity over a σ-compact preconnected surface with trivial normal line is
-  `TauCeti.integralTopForm_wedge_smul_mpullback_fst_add_mextDerivₗ`.
+* if $`T` is $`C^1` and closed, the slice moment of a constant weight, in particular the flux, does
+  not depend on the base point ({forward}`TauCeti.sliceMoment_const_eq_sliceMoment_const`), and the
+  same holds over a connected open set of base points over which $`T` is $`C^1` and closed
+  ({forward}`TauCeti.sliceMoment_const_eq_sliceMoment_const_of_isPreconnected`);
+* for any continuous $`T` and a compactly supported base two-form $`\beta`, the integral of
+  $`T \wedge \pi^*\beta` over $`E \times \mathbb{C}` is $`\int M_0 \beta`
+  ({forward}`TauCeti.integral_wedge_compContinuousLinearMap_fst`);
+* if moreover $`T` is $`C^1` and closed, then for a compactly supported $`C^1` one-form $`\eta` on
+  $`E \times \mathbb{C}`, $`\int T \wedge (c\, \pi^*\beta + d\eta) = c M_0 \int \beta`
+  ({forward}`TauCeti.integral_wedge_smul_compContinuousLinearMap_fst_add_extDeriv`): closedness
+  makes the flux constant and kills the exact term. When $`\beta` is the area form of the curve and
+  $`c\, \pi^*\beta + d\eta` tames the almost complex structure, this is the product-chart form of
+  the pairing $`T(\Omega) = c\, m \operatorname{area}(C)` of a closed current of transverse flux
+  $`m` with a taming form; the global identity over a σ-compact preconnected surface with trivial
+  normal line is
+  {name (scope := "TauCeti.Geometry.Manifold.DeRham.Integration.FiberFlux")}`TauCeti.integralTopForm_wedge_smul_mpullback_fst_add_mextDerivₗ`.
 
-Top-degree coefficients on `E × ℂ` are taken on the product frame `(b₀, 0), (b₁, 0), (0, 1),
-(0, i)`, `(b.prod Complex.basisOneI).reindex finSumFinEquiv`, and integrated against its Haar
-measure, the product of the Haar measure of `b` and Lebesgue measure on `ℂ`.
+Top-degree coefficients on $`E \times \mathbb{C}` are taken on the product frame
+$`(b_0, 0), (b_1, 0), (0, 1), (0, i)`, the product {name}`Module.Basis.prod` of $`b` and
+{name}`Complex.basisOneI` reindexed ({name}`Module.Basis.reindex`) along {name}`finSumFinEquiv`, and
+integrated against its Haar measure, the product of the Haar measure of $`b` and Lebesgue measure on
+$`\mathbb{C}`.
 
-Now let the base be a complex normed space `V`, so that `V × ℂ` has the complex structure of
-multiplication by `i`, and let the weight `g` be entire. Then `D (sliceMoment T g)(z) v` is the
-fibre integral `π_*(g'(w) dw ∧ T)` (`TauCeti.fderiv_sliceMoment_apply_of_differentiable`), and the
-conjugate Wirtinger derivative of the slice moment is the same fibre integral with `T` replaced by
-its part `T⁻(u, u') = (T(u, u') - T(i u, i u')) / 2` anti-invariant under the complex structure
-(`TauCeti.conjWirtingerDeriv_sliceMoment_apply`, with the norm bound
-`TauCeti.norm_conjWirtingerDeriv_sliceMoment_apply_le`). For `g = wᵏ` this computes the defects
-`E_k = \bar∂ M_k` of the moment equations of `TauCeti.conjWirtingerDeriv_add_eq_sum_of_newton` for
-the normal Cauchy–Riemann operator `\bar∂` of the product structure: they are controlled by the
-failure of `T` to have type `(1,1)`, and only by it. Hence:
+Now let the base be a complex normed space $`V`, so that $`V \times \mathbb{C}` has the complex
+structure of multiplication by $`i`, and let the weight $`g` be entire. Then
+$`D(\operatorname{sliceMoment}(T, g))(z)\, v` is the fibre integral $`\pi_*(g'(w)\, dw \wedge T)`
+({forward}`TauCeti.fderiv_sliceMoment_apply_of_differentiable`), and the conjugate Wirtinger
+derivative of the slice moment is the same fibre integral with $`T` replaced by its part
+$`T^-(u, u') = (T(u, u') - T(i u, i u')) / 2` anti-invariant under the complex structure
+({forward}`TauCeti.conjWirtingerDeriv_sliceMoment_apply`, with the norm bound
+{forward}`TauCeti.norm_conjWirtingerDeriv_sliceMoment_apply_le`). For $`g = w^k` this computes the
+defects $`E_k = \bar\partial M_k` of the moment equations of
+{name (scope := "TauCeti.Analysis.Complex.Wirtinger.NewtonIdentities")}`TauCeti.conjWirtingerDeriv_add_eq_sum_of_newton`
+for the normal Cauchy–Riemann operator $`\bar\partial` of the product structure: they are controlled
+by the failure of $`T` to have type $`(1,1)`, and only by it. Hence:
 
-* if `T` is closed and of type `(1,1)`, that is `T(i u, i u') = T(u, u')`, every slice moment of an
-  entire weight is holomorphic on the base (`TauCeti.differentiable_sliceMoment`);
-* if moreover the slice density `T(z, w)(∂_x, ∂_y)` is bounded, Liouville's theorem makes every such
-  slice moment independent of the base point (`TauCeti.sliceMoment_eq_sliceMoment_of_abs_le`), and
-  with the moments `M_k` their Newton coefficients are constant. This is the analogue for closed
-  forms of the base independence of a confined holomorphic divisor
-  (`Differentiable.exists_forall_analyticOrderAt_eq_count`).
+* if $`T` is closed and of type $`(1,1)`, that is $`T(i u, i u') = T(u, u')`, every slice moment of
+  an entire weight is holomorphic on the base ({forward}`TauCeti.differentiable_sliceMoment`);
+* if moreover the slice density $`T(z, w)(\partial_x, \partial_y)` is bounded, Liouville's theorem
+  makes every such slice moment independent of the base point
+  ({forward}`TauCeti.sliceMoment_eq_sliceMoment_of_abs_le`), and with the moments $`M_k` their
+  Newton coefficients are constant. This is the analogue for closed forms of the base independence
+  of a confined holomorphic divisor
+  ({name (scope := "TauCeti.Analysis.Complex.TransverseDivisor")}`Differentiable.exists_forall_analyticOrderAt_eq_count`).
 
-More generally, let `D = \bar∂ + ν W + μ \bar W` be a real Cauchy–Riemann operator on the normal
-line, with `(0,1)`-forms `ν` and `μ` on `V`, such as the normal operator of a pseudoholomorphic
-curve, and let `L w` be the complex structure of `V × ℂ` at `(z, w)` whose holomorphic graphs solve
-`D`, `L w (v, 0) = (i v, 2 i (ν(v) w + μ(v) \bar w))` and `L w (0, n) = (0, i n)`. Then the defects
-`E_k = \bar∂ M_k + k M_k ν + k Q_{k-1} μ` of the moment equations of `D` are the fibre integrals
-`π_*(k w^(k-1) dw ∧ T⁻)`, where now `T⁻` is the part of `T` anti-invariant under `L w`
-(`TauCeti.conjWirtingerDeriv_sliceMoment_add_add_apply`,
-`TauCeti.conjWirtingerDeriv_sliceMoment_pow_add_add_apply`, with the norm bound
-`TauCeti.norm_conjWirtingerDeriv_sliceMoment_add_add_apply_le`). The coefficients `ν` and `μ` are
-absorbed exactly; if `T` is invariant under `L w` along the fibre, the moments solve the moment
-equations of `D` (`TauCeti.conjWirtingerDeriv_sliceMoment_add_add_eq_zero`).
+More generally, let $`D = \bar\partial + \nu W + \mu \bar W` be a real Cauchy–Riemann operator on
+the normal line, with $`(0,1)`-forms $`\nu` and $`\mu` on $`V`, such as the normal operator of a
+pseudoholomorphic curve, and let $`L(w)` be the complex structure of $`V \times \mathbb{C}` at
+$`(z, w)` whose holomorphic graphs solve $`D`, $`L(w)(v, 0) = (i v, 2 i (\nu(v) w + \mu(v) \bar w))`
+and $`L(w)(0, n) = (0, i n)`. Then the defects $`E_k = \bar\partial M_k + k M_k \nu + k Q_{k-1} \mu`
+of the moment equations of $`D` are the fibre integrals $`\pi_*(k w^{k-1}\, dw \wedge T^-)`, where
+now $`T^-` is the part of $`T` anti-invariant under $`L(w)`
+({forward}`TauCeti.conjWirtingerDeriv_sliceMoment_add_add_apply`,
+{forward}`TauCeti.conjWirtingerDeriv_sliceMoment_pow_add_add_apply`, with the norm bound
+{forward}`TauCeti.norm_conjWirtingerDeriv_sliceMoment_add_add_apply_le`). The coefficients $`\nu`
+and $`\mu` are absorbed exactly; if $`T` is invariant under $`L(w)` along the fibre, the moments
+solve the moment equations of $`D`
+({forward}`TauCeti.conjWirtingerDeriv_sliceMoment_add_add_eq_zero`).
 
 The derivative formula comes from differentiating under the integral sign and the closedness
-`dT = 0`, which trades the base derivative of the slice density for fibre derivatives of the
-mixed components `T(v, ∂_x)` and `T(v, ∂_y)`; integrating these by parts over the fibre moves
-the derivatives onto `g`, and the compact support in the fibre leaves no boundary term.
+$`dT = 0`, which trades the base derivative of the slice density for fibre derivatives of the mixed
+components $`T(v, \partial_x)` and $`T(v, \partial_y)`; integrating these by parts over the fibre
+moves the derivatives onto $`g`, and the compact support in the fibre leaves no boundary term.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -166,8 +186,10 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {T : E × ℂ → (E × ℂ) [⋀^Fin 2]→L[ℝ] ℝ} {g : ℂ → F} {K : Set ℂ}
 
-/-- The moment `∫ g dμ_z` of the normal slice `μ_z = T(z, w)(∂_x, ∂_y) dx dy` of a two-form `T` on
-`E × ℂ` over the base point `z`, for a weight `g` on the normal fibre `ℂ`. -/
+/-- The moment $`\int g\, d\mu_z` of the normal slice
+$`\mu_z = T(z, w)(\partial_x, \partial_y)\, dx\, dy` of a two-form {lean}`T` on
+$`E \times \mathbb{C}` over the base point {lean}`z`, for a weight {lean}`g` on the normal fibre
+$`\mathbb{C}`. -/
 def sliceMoment (T : E × ℂ → (E × ℂ) [⋀^Fin 2]→L[ℝ] ℝ) (g : ℂ → F) (z : E) : F :=
   ∫ w, T (z, w) ![(0, 1), (0, I)] • g w
 
@@ -175,21 +197,22 @@ def sliceMoment (T : E × ℂ → (E × ℂ) [⋀^Fin 2]→L[ℝ] ℝ) (g : ℂ 
 theorem sliceMoment_def (T : E × ℂ → (E × ℂ) [⋀^Fin 2]→L[ℝ] ℝ) (g : ℂ → F) (z : E) :
     sliceMoment T g z = ∫ w, T (z, w) ![(0, 1), (0, I)] • g w := (rfl)
 
-/-- A slice moment is linear in the weight: scaling the weight by a constant `c` scales the
-moment by `c`. -/
+/-- A slice moment is linear in the weight: scaling the weight by a constant {lean}`c` scales the
+moment by {lean}`c`. -/
 theorem sliceMoment_smul {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 F]
     [SMulCommClass ℝ 𝕜 F] (T : E × ℂ → (E × ℂ) [⋀^Fin 2]→L[ℝ] ℝ) (g : ℂ → F) (c : 𝕜) (z : E) :
     sliceMoment T (fun w ↦ c • g w) z = c • sliceMoment T g z := by
   simp only [sliceMoment_def, smul_comm _ c, integral_smul]
 
-/-- The slice moment over a base point `z` whose fibre meets the support of `T` only over `K`
-integrates over `K` only. -/
+/-- The slice moment over a base point {lean}`z` whose fibre meets the support of {lean}`T` only
+over {lean}`K` integrates over {lean}`K` only. -/
 private theorem sliceMoment_eq_setIntegral {z : E} (hT : ∀ w ∉ K, T (z, w) = 0) (g : ℂ → F) :
     sliceMoment T g z = ∫ w in K, T (z, w) ![(0, 1), (0, I)] • g w :=
   (setIntegral_eq_integral_of_forall_compl_eq_zero fun w hw ↦ by simp [hT w hw]).symm
 
-/-- A form vanishing over `U × (ℂ \ K)`, for an open set `U` and a closed set `K`, has vanishing
-derivative there, since that open set misses its topological support. -/
+/-- A form vanishing over $`U \times (\mathbb{C} \setminus K)`, for an open set {lean}`U` and a
+closed set {lean}`K`, has vanishing derivative there, since that open set misses its topological
+support. -/
 private theorem fderiv_eq_zero_of_notMem (hK : IsClosed K) {U : Set E} (hU : IsOpen U)
     (hT : ∀ z ∈ U, ∀ w ∉ K, T (z, w) = 0) {z : E} (hz : z ∈ U) {w : ℂ} (hw : w ∉ K) :
     fderiv ℝ T (z, w) = 0 :=
@@ -197,7 +220,7 @@ private theorem fderiv_eq_zero_of_notMem (hK : IsClosed K) {U : Set E} (hU : IsO
     eventually_of_mem (prod_mem_nhds (hU.mem_nhds hz) (hK.isOpen_compl.mem_nhds hw))
       fun x hx ↦ hT x.1 hx.1 x.2 hx.2
 
-/-- The derivative of a coefficient of `T` along the normal fibre over `z`. -/
+/-- The derivative of a coefficient of {lean}`T` along the normal fibre over {lean}`z`. -/
 private theorem hasFDerivAt_coeff_fiber {z : E} {w : ℂ} (hTd : DifferentiableAt ℝ T (z, w))
     (A : Fin 2 → E × ℂ) :
     HasFDerivAt (fun w' ↦ T (z, w') A) ((ContinuousAlternatingMap.apply ℝ (E × ℂ) ℝ A).comp
@@ -205,7 +228,8 @@ private theorem hasFDerivAt_coeff_fiber {z : E} {w : ℂ} (hTd : DifferentiableA
   (ContinuousAlternatingMap.apply ℝ (E × ℂ) ℝ A).hasFDerivAt.comp w
     (hTd.hasFDerivAt.comp w (hasFDerivAt_prodMk_right z w))
 
-/-- The derivative of a coefficient of `T` along the base, at a fixed fibre coordinate `w`. -/
+/-- The derivative of a coefficient of {lean}`T` along the base, at a fixed fibre coordinate
+{lean}`w`. -/
 private theorem hasFDerivAt_coeff_base {z : E} {w : ℂ} (hTd : DifferentiableAt ℝ T (z, w))
     (A : Fin 2 → E × ℂ) :
     HasFDerivAt (fun z' ↦ T (z', w) A) ((ContinuousAlternatingMap.apply ℝ (E × ℂ) ℝ A).comp
@@ -213,8 +237,8 @@ private theorem hasFDerivAt_coeff_base {z : E} {w : ℂ} (hTd : DifferentiableAt
   (ContinuousAlternatingMap.apply ℝ (E × ℂ) ℝ A).hasFDerivAt.comp z
     (hTd.hasFDerivAt.comp z (hasFDerivAt_prodMk_left z w))
 
-/-- **Smoothness of slice moments.** If `T` vanishes over the complement of a compact set and `T`
-and `g` are `Cⁿ`, then the slice moment `z ↦ ∫ g dμ_z` is `Cⁿ`. -/
+/-- *Smoothness of slice moments.* If {lean}`T` vanishes over the complement of a compact set and
+{lean}`T` and {lean}`g` are $`C^n`, then the slice moment $`z \mapsto \int g\, d\mu_z` is $`C^n`. -/
 theorem contDiff_sliceMoment {n : ℕ∞} (hK : IsCompact K) (hTc : ContDiff ℝ n T)
     (hg : ContDiff ℝ n g) (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) :
     ContDiff ℝ n (sliceMoment T g) := by
@@ -223,9 +247,9 @@ theorem contDiff_sliceMoment {n : ℕ∞} (hK : IsCompact K) (hTc : ContDiff ℝ
     (((ContinuousAlternatingMap.apply ℝ (E × ℂ) ℝ _).contDiff.comp hTc).smul
       (hg.comp contDiff_snd))
 
-/-- The closedness `dT = 0` at a point, evaluated on a base direction `(v, 0)` and the fibre frame
-`(∂_x, ∂_y)`: the base derivative of the slice density is a sum of fibre derivatives of the mixed
-coefficients. -/
+/-- The closedness $`dT = 0` at a point, evaluated on a base direction $`(v, 0)` and the fibre frame
+$`(\partial_x, \partial_y)`: the base derivative of the slice density is a sum of fibre derivatives
+of the mixed coefficients. -/
 private theorem fderiv_apply_base_eq {x : E × ℂ} (hdT : extDeriv T x = 0) (v : E) :
     fderiv ℝ T x (v, 0) ![(0, 1), (0, I)] =
       fderiv ℝ T x (0, 1) ![(v, 0), (0, I)] - fderiv ℝ T x (0, I) ![(v, 0), (0, 1)] := by
@@ -233,19 +257,19 @@ private theorem fderiv_apply_base_eq {x : E × ℂ} (hdT : extDeriv T x = 0) (v 
   rw [hdT, FunLike.coe_zero, Pi.zero_apply] at h
   linear_combination -h
 
-/-- A coefficient of a continuous `T` is continuous along the fibre. -/
+/-- A coefficient of a continuous {lean}`T` is continuous along the fibre. -/
 theorem continuous_apply_prodMk_right (hTc : Continuous T) (z : E) (A : Fin 2 → E × ℂ) :
     Continuous fun w ↦ T (z, w) A :=
   (ContinuousAlternatingMap.apply ℝ (E × ℂ) ℝ A).continuous.comp
     (hTc.comp (Continuous.prodMk_right z))
 
-/-- A continuous function vanishing off a compact set is integrable on `ℂ`. -/
+/-- A continuous function vanishing off a compact set is integrable on $`\mathbb{C}`. -/
 private theorem integrable_of_vanishing {G : Type*} [NormedAddCommGroup G] {f : ℂ → G}
     (hK : IsCompact K) (hf : Continuous f) (h : ∀ w ∉ K, f w = 0) : Integrable f :=
   hf.integrable_of_hasCompactSupport (HasCompactSupport.intro hK h)
 
-/-- A fibre derivative of a coefficient of `T`, weighted by `g`, is integrable on the fibre over a
-point of an open set `U` over which `T` is `C¹`. -/
+/-- A fibre derivative of a coefficient of {lean}`T`, weighted by {lean}`g`, is integrable on the
+fibre over a point of an open set {lean}`U` over which {lean}`T` is $`C^1`. -/
 private theorem integrable_fderiv_coeff_smul (hK : IsCompact K) {U : Set E} (hU : IsOpen U)
     (hTc : ContDiffOn ℝ 1 T (U ×ˢ univ)) (hg : Continuous g)
     (hT : ∀ z ∈ U, ∀ w ∉ K, T (z, w) = 0) {z : E} (hz : z ∈ U) (A : Fin 2 → E × ℂ) (u : ℂ) :
@@ -256,8 +280,8 @@ private theorem integrable_fderiv_coeff_smul (hK : IsCompact K) {U : Set E} (hU 
       continuous_const)).smul hg) fun w hw ↦ by
     simp [fderiv_eq_zero_of_notMem hK.isClosed hU hT hz hw]
 
-/-- A coefficient of `T`, weighted by a continuous `g`, is integrable on the fibre over a point of
-a set `U` over which `T` is continuous. -/
+/-- A coefficient of {lean}`T`, weighted by a continuous {lean}`g`, is integrable on the fibre over
+a point of a set {lean}`U` over which {lean}`T` is continuous. -/
 private theorem integrable_coeff_smul_of_continuousOn {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] {g : ℂ → G} (hK : IsCompact K) {U : Set E}
     (hTc : ContinuousOn T (U ×ˢ univ)) (hg : Continuous g)
@@ -267,7 +291,7 @@ private theorem integrable_coeff_smul_of_continuousOn {G : Type*} [NormedAddComm
     (hTc.comp_continuous (Continuous.prodMk_right z) fun w ↦ ⟨hz, mem_univ w⟩)).smul hg)
     fun w hw ↦ by simp [hT z hz w hw]
 
-/-- A coefficient of `T`, weighted by a continuous `g`, is integrable on the fibre. -/
+/-- A coefficient of {lean}`T`, weighted by a continuous {lean}`g`, is integrable on the fibre. -/
 private theorem integrable_coeff_smul {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {g : ℂ → G} (hK : IsCompact K) (hTc : ContDiff ℝ 1 T) (hg : Continuous g)
     (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) (z : E) (A : Fin 2 → E × ℂ) :
@@ -275,8 +299,8 @@ private theorem integrable_coeff_smul {G : Type*} [NormedAddCommGroup G] [Normed
   integrable_coeff_smul_of_continuousOn hK hTc.continuous.continuousOn hg (fun z _ ↦ hT z)
     (mem_univ z) A
 
-/-- **Integration by parts along a fibre.** A fibre derivative of a coefficient of `T`, weighted
-by `g`, integrates to minus the coefficient weighted by the derivative of `g`. -/
+/-- *Integration by parts along a fibre.* A fibre derivative of a coefficient of {lean}`T`, weighted
+by {lean}`g`, integrates to minus the coefficient weighted by the derivative of {lean}`g`. -/
 private theorem integral_fderiv_coeff_smul (hK : IsCompact K) {U : Set E} (hU : IsOpen U)
     (hTc : ContDiffOn ℝ 1 T (U ×ˢ univ)) (hg : ContDiff ℝ 1 g)
     (hT : ∀ z ∈ U, ∀ w ∉ K, T (z, w) = 0) {z : E} (hz : z ∈ U) (A : Fin 2 → E × ℂ) (u : ℂ) :
@@ -299,8 +323,8 @@ private theorem integral_fderiv_coeff_smul (hK : IsCompact K) {U : Set E} (hU : 
   simp only [hfd] at h
   rw [h, neg_neg]
 
-/-- Over an open set `U` over which `T` is `C¹`, the slice moment is differentiable, with
-derivative the integral over `K` of the base derivative of the weighted slice density. -/
+/-- Over an open set {lean}`U` over which {lean}`T` is $`C^1`, the slice moment is differentiable,
+with derivative the integral over {lean}`K` of the base derivative of the weighted slice density. -/
 private theorem hasFDerivAt_sliceMoment (hK : IsCompact K) {U : Set E} (hU : IsOpen U)
     (hTc : ContDiffOn ℝ 1 T (U ×ˢ univ)) (hg : ContDiff ℝ 1 g)
     (hT : ∀ z ∈ U, ∀ w ∉ K, T (z, w) = 0) {z : E} (hz : z ∈ U) :
@@ -315,15 +339,16 @@ private theorem hasFDerivAt_sliceMoment (hK : IsCompact K) {U : Set E} (hU : IsO
     hK.measure_lt_top.ne subset_rfl hf).congr_of_eventuallyEq ?_
   filter_upwards [hU.mem_nhds hz] with z' hz' using sliceMoment_eq_setIntegral (hT z' hz') g
 
-/-- **The derivative of a slice moment.** Let `T` be a two-form on `E × ℂ` which is `C¹` over
-`U × ℂ` for an open set `U` of base points and vanishes over `U × (ℂ \ K)` for a compact set `K`,
-and let `g` be `C¹`. At a point `z` of `U` such that `T` is closed at every point of the fibre over
-`z`, the derivative of the slice moment `∫ g dμ_z` in the direction of a base vector `v` is the
-fibre integral of `dg ∧ T` evaluated on `(v, 0)`:
+/-- *The derivative of a slice moment.* Let {lean}`T` be a two-form on $`E \times \mathbb{C}` which
+is $`C^1` over $`U \times \mathbb{C}` for an open set {lean}`U` of base points and vanishes over
+$`U \times (\mathbb{C} \setminus K)` for a compact set {lean}`K`, and let {lean}`g` be $`C^1`. At a
+point {lean}`z` of {lean}`U` such that {lean}`T` is closed at every point of the fibre over
+{lean}`z`, the derivative of the slice moment $`\int g\, d\mu_z` in the direction of a base vector
+{lean}`v` is the fibre integral of $`dg \land T` evaluated on $`(v, 0)`:
 
-`D (sliceMoment T g)(z) v = ∫ (T(z, w)(v, ∂_x) ∂_y g(w) - T(z, w)(v, ∂_y) ∂_x g(w)) dw`.
+$`D(\operatorname{sliceMoment}(T, g))(z)\, v = \int \left(T(z, w)(v, \partial_x)\, \partial_y g(w) - T(z, w)(v, \partial_y)\, \partial_x g(w)\right) dw`.
 
-There is no boundary term, since `T` has compact support in the fibre. -/
+There is no boundary term, since {lean}`T` has compact support in the fibre. -/
 theorem fderiv_sliceMoment_apply_of_contDiffOn (hK : IsCompact K) {U : Set E} (hU : IsOpen U)
     (hTc : ContDiffOn ℝ 1 T (U ×ˢ univ)) (hg : ContDiff ℝ 1 g)
     (hT : ∀ z ∈ U, ∀ w ∉ K, T (z, w) = 0) {z : E} (hz : z ∈ U)
@@ -357,14 +382,15 @@ theorem fderiv_sliceMoment_apply_of_contDiffOn (hK : IsCompact K) {U : Set E} (h
     integral_fderiv_coeff_smul hK hU hTc hg hT hz, integral_fderiv_coeff_smul hK hU hTc hg hT hz]
   abel
 
-/-- **The derivative of a slice moment.** Let `T` be a `C¹` two-form on `E × ℂ` vanishing over the
-complement of a compact set `K`, closed at every point of the fibre over `z`, and let `g` be `C¹`.
-In the direction of a base vector `v`, the derivative of the slice moment `∫ g dμ_z` is the fibre
-integral of `dg ∧ T` evaluated on `(v, 0)`:
+/-- *The derivative of a slice moment.* Let {lean}`T` be a $`C^1` two-form on $`E \times \mathbb{C}`
+vanishing over the complement of a compact set {lean}`K`, closed at every point of the fibre over
+{lean}`z`, and let {lean}`g` be $`C^1`. In the direction of a base vector {lean}`v`, the derivative
+of the slice moment $`\int g\, d\mu_z` is the fibre integral of $`dg \land T` evaluated on
+$`(v, 0)`:
 
-`D (sliceMoment T g)(z) v = ∫ (T(z, w)(v, ∂_x) ∂_y g(w) - T(z, w)(v, ∂_y) ∂_x g(w)) dw`.
+$`D(\operatorname{sliceMoment}(T, g))(z)\, v = \int \left(T(z, w)(v, \partial_x)\, \partial_y g(w) - T(z, w)(v, \partial_y)\, \partial_x g(w)\right) dw`.
 
-There is no boundary term, since `T` has compact support in the fibre. -/
+There is no boundary term, since {lean}`T` has compact support in the fibre. -/
 theorem fderiv_sliceMoment_apply (hK : IsCompact K) (hTc : ContDiff ℝ 1 T) (hg : ContDiff ℝ 1 g)
     (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) {z : E} (hdT : ∀ w, extDeriv T (z, w) = 0) (v : E) :
     fderiv ℝ (sliceMoment T g) z v = ∫ w, (T (z, w) ![(v, 0), (0, 1)] • fderiv ℝ g w I -
@@ -372,13 +398,13 @@ theorem fderiv_sliceMoment_apply (hK : IsCompact K) (hTc : ContDiff ℝ 1 T) (hg
   fderiv_sliceMoment_apply_of_contDiffOn hK isOpen_univ hTc.contDiffOn hg (fun z _ ↦ hT z)
     (mem_univ z) hdT v
 
-/-- **The derivative of a holomorphic slice moment.** Under the hypotheses of
-`TauCeti.fderiv_sliceMoment_apply`, for an entire weight `g : ℂ → ℂ` the derivative of the slice
-moment `∫ g dμ_z` along a base vector `v` is
+/-- *The derivative of a holomorphic slice moment.* Under the hypotheses of
+{name}`TauCeti.fderiv_sliceMoment_apply`, for an entire weight $`g : \mathbb{C} \to \mathbb{C}` the
+derivative of the slice moment $`\int g\, d\mu_z` along a base vector {lean}`v` is
 
-`D (sliceMoment T g)(z) v = ∫ g'(w) (i T(z, w)(v, ∂_x) - T(z, w)(v, ∂_y)) dw`,
+$`D(\operatorname{sliceMoment}(T, g))(z)\, v = \int g'(w) \left(i\, T(z, w)(v, \partial_x) - T(z, w)(v, \partial_y)\right) dw`,
 
-the fibre integral `π_*(g'(w) dw ∧ T)` evaluated on `(v, 0)`. -/
+the fibre integral $`\pi_*(g'(w)\, dw \wedge T)` evaluated on $`(v, 0)`. -/
 theorem fderiv_sliceMoment_apply_of_differentiable (hK : IsCompact K) (hTc : ContDiff ℝ 1 T)
     {g : ℂ → ℂ} (hg : Differentiable ℂ g) (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) {z : E}
     (hdT : ∀ w, extDeriv T (z, w) = 0) (v : E) :
@@ -391,12 +417,12 @@ theorem fderiv_sliceMoment_apply_of_differentiable (hK : IsCompact K) (hTc : Con
     smul_eq_mul, real_smul]
   ring
 
-/-- **The derivative of the moments `M_k`.** Under the hypotheses of
-`TauCeti.fderiv_sliceMoment_apply`, the moment `M_k(z) = ∫ wᵏ dμ_z` has derivative
+/-- *The derivative of the moments $`M_k`.* Under the hypotheses of
+{name}`TauCeti.fderiv_sliceMoment_apply`, the moment $`M_k(z) = \int w^k\, d\mu_z` has derivative
 
-`D M_k(z) v = ∫ k w^(k-1) (i T(z, w)(v, ∂_x) - T(z, w)(v, ∂_y)) dw`,
+$`D M_k(z)\, v = \int k w^{k-1} \left(i\, T(z, w)(v, \partial_x) - T(z, w)(v, \partial_y)\right) dw`,
 
-the fibre integral `π_*(k w^(k-1) dw ∧ T)` evaluated on `(v, 0)`. -/
+the fibre integral $`\pi_*(k w^{k-1}\, dw \wedge T)` evaluated on $`(v, 0)`. -/
 theorem fderiv_sliceMoment_pow_apply (hK : IsCompact K) (hTc : ContDiff ℝ 1 T)
     (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) {z : E} (hdT : ∀ w, extDeriv T (z, w) = 0) (k : ℕ)
     (v : E) :
@@ -405,9 +431,10 @@ theorem fderiv_sliceMoment_pow_apply (hK : IsCompact K) (hTc : ContDiff ℝ 1 T)
   simp only [fderiv_sliceMoment_apply_of_differentiable hK hTc (differentiable_pow k) hT hdT v,
     deriv_pow_field]
 
-/-- **A bound for slice moments.** A slice moment is bounded by the bounds of the slice density
-and the weight: if `T` vanishes over the complement of the compact set `K`,
-`|T(z, w)(∂_x, ∂_y)| ≤ C` and `‖g(w)‖ ≤ B` for `w ∈ K`, then `‖∫ g dμ_z‖ ≤ C B vol(K)`. -/
+/-- *A bound for slice moments.* A slice moment is bounded by the bounds of the slice density and
+the weight: if {lean}`T` vanishes over the complement of the compact set {lean}`K`,
+$`|T(z, w)(\partial_x, \partial_y)| \le C` and $`\|g(w)\| \le B` for $`w \in K`, then
+$`\left\|\int g\, d\mu_z\right\| \le C B \operatorname{vol}(K)`. -/
 theorem norm_sliceMoment_le {B C : ℝ} (hK : IsCompact K) (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0)
     {z : E} (hC : ∀ w ∈ K, |T (z, w) ![(0, 1), (0, I)]| ≤ C) (hB : ∀ w ∈ K, ‖g w‖ ≤ B) :
     ‖sliceMoment T g z‖ ≤ C * B * volume.real K := by
@@ -416,9 +443,9 @@ theorem norm_sliceMoment_le {B C : ℝ} (hK : IsCompact K) (hT : ∀ z, ∀ w �
   rw [norm_smul, Real.norm_eq_abs]
   exact mul_le_mul (hC w hw) (hB w hw) (norm_nonneg _) ((abs_nonneg _).trans (hC w hw))
 
-/-- **The moments of a slice are bounded by its total variation.** If `T` vanishes outside `E × K`
-for a compact set `K` and `‖g(w)‖ ≤ C` for `w ∈ K`, then the moment `∫ g dμ_z` is at most
-`(∫ |T(z, w)(∂_x, ∂_y)| dw) C`. -/
+/-- *The moments of a slice are bounded by its total variation.* If {lean}`T` vanishes outside
+$`E \times K` for a compact set {lean}`K` and $`\|g(w)\| \le C` for $`w \in K`, then the moment
+$`\int g\, d\mu_z` is at most $`\left(\int |T(z, w)(\partial_x, \partial_y)|\, dw\right) C`. -/
 theorem norm_sliceMoment_le_integral_abs_mul {C : ℝ} (hK : IsCompact K) (hTc : Continuous T)
     (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) (z : E) (hC : ∀ w ∈ K, ‖g w‖ ≤ C) :
     ‖sliceMoment T g z‖ ≤ (∫ w, |T (z, w) ![(0, 1), (0, I)]|) * C := by
@@ -431,9 +458,9 @@ theorem norm_sliceMoment_le_integral_abs_mul {C : ℝ} (hK : IsCompact K) (hTc :
     exact mul_le_mul_of_nonneg_left (hC w hw) (abs_nonneg _)
   · simp [hT z w hw]
 
-/-- A continuous function of the slice density of a continuous form `T` vanishing outside `E × K`,
-for a compact `K`, weighted by a continuous `g`, is integrable along each fibre if it vanishes where
-the density does. -/
+/-- A continuous function of the slice density of a continuous form {lean}`T` vanishing outside
+$`E \times K`, for a compact {lean}`K`, weighted by a continuous {lean}`g`, is integrable along each
+fibre if it vanishes where the density does. -/
 theorem integrable_comp_slice_smul {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     (hK : IsCompact K) (hTc : Continuous T) (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) (z : E)
     {f : ℝ → ℝ} (hf : Continuous f) (hf0 : f 0 = 0) {g : ℂ → G} (hg : Continuous g) :
@@ -441,15 +468,16 @@ theorem integrable_comp_slice_smul {G : Type*} [NormedAddCommGroup G] [NormedSpa
   ((hf.comp (continuous_apply_prodMk_right hTc z _)).smul hg).integrable_of_hasCompactSupport
     (HasCompactSupport.intro hK fun w hw ↦ by simp [hT z w hw, hf0])
 
-/-- `TauCeti.integrable_comp_slice_smul` with the weight `1`. -/
+/-- {name}`TauCeti.integrable_comp_slice_smul` with the weight $`1`. -/
 theorem integrable_comp_slice (hK : IsCompact K) (hTc : Continuous T)
     (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) (z : E) {f : ℝ → ℝ} (hf : Continuous f) (hf0 : f 0 = 0) :
     Integrable fun w ↦ f (T (z, w) ![(0, 1), (0, I)]) := by
   simpa only [smul_eq_mul, mul_one] using
     integrable_comp_slice_smul hK hTc hT z hf hf0 (continuous_const (y := (1 : ℝ)))
 
-/-- **The total variation of a slice.** A slice `T(z, w)(∂_x, ∂_y) dw` of flux `m` whose negative
-part has mass at most `δ` has total variation at most `m + 2 δ`. -/
+/-- *The total variation of a slice.* A slice $`T(z, w)(\partial_x, \partial_y)\, dw` of flux
+{lean}`m` whose negative part has mass at most {lean}`δ` has total variation at most
+$`m + 2 \delta`. -/
 theorem integral_abs_slice_le (hK : IsCompact K) (hTc : Continuous T)
     (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) (z : E) {m δ : ℝ}
     (hm : ∫ w, T (z, w) ![(0, 1), (0, I)] = m)
@@ -465,8 +493,9 @@ theorem integral_abs_slice_le (hK : IsCompact K) (hTc : Continuous T)
       (by simp)).const_mul 2), integral_const_mul, hm]
   linarith
 
-/-- The measure with density `f(T(z, w)(∂_x, ∂_y))`, for a continuous `f`, integrates a weight
-`g` as the fibre integral of `max (f (T(z, w)(∂_x, ∂_y))) 0 • g w`. -/
+/-- The measure with density $`f(T(z, w)(\partial_x, \partial_y))`, for a continuous {lean}`f`,
+integrates a weight {lean}`g` as the fibre integral of
+$`\max(f(T(z, w)(\partial_x, \partial_y)), 0) \cdot g(w)`. -/
 theorem integral_withDensity_slice (hTc : Continuous T) (z : E) {f : ℝ → ℝ} (hf : Continuous f)
     (g : ℂ → F) :
     ∫ w, g w ∂volume.withDensity (fun w ↦ ENNReal.ofReal (f (T (z, w) ![(0, 1), (0, I)]))) =
@@ -474,26 +503,27 @@ theorem integral_withDensity_slice (hTc : Continuous T) (z : E) {f : ℝ → ℝ
   MeasureTheory.integral_withDensity_ofReal_eq_integral_max_smul
     (hf.comp (continuous_apply_prodMk_right hTc z _)).aemeasurable g
 
-/-- The measure with density `f(T(z, w)(∂_x, ∂_y))` has total mass
-`∫ max (f (T(z, w)(∂_x, ∂_y))) 0 dw`, for a continuous `f`. -/
+/-- The measure with density $`f(T(z, w)(\partial_x, \partial_y))` has total mass
+$`\int \max(f(T(z, w)(\partial_x, \partial_y)), 0)\, dw`, for a continuous {lean}`f`. -/
 theorem measureReal_withDensity_slice (hTc : Continuous T) (z : E) {f : ℝ → ℝ}
     (hf : Continuous f) :
     (volume.withDensity fun w ↦ ENNReal.ofReal (f (T (z, w) ![(0, 1), (0, I)]))).real univ =
       ∫ w, max (f (T (z, w) ![(0, 1), (0, I)])) 0 := by
   simpa using integral_withDensity_slice hTc z hf (fun _ ↦ (1 : ℝ))
 
-/-- The measure with density `f(T(z, w)(∂_x, ∂_y))`, for a continuous `f` with `f 0 = 0`, is
-finite when `T` is continuous and vanishes outside `E × K` for a compact `K`. -/
+/-- The measure with density $`f(T(z, w)(\partial_x, \partial_y))`, for a continuous {lean}`f` with
+{lean}`f 0 = 0`, is finite when {lean}`T` is continuous and vanishes outside $`E \times K` for a
+compact {lean}`K`. -/
 theorem isFiniteMeasure_withDensity_slice (hK : IsCompact K) (hTc : Continuous T)
     (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) (z : E) {f : ℝ → ℝ} (hf : Continuous f) (hf0 : f 0 = 0) :
     IsFiniteMeasure
       (volume.withDensity fun w ↦ ENNReal.ofReal (f (T (z, w) ![(0, 1), (0, I)]))) :=
   isFiniteMeasure_withDensity_ofReal (integrable_comp_slice hK hTc hT z hf hf0).hasFiniteIntegral
 
-/-- **A slice as a difference of measures.** The slice `μ_z = T(z, w)(∂_x, ∂_y) dw` of a
-continuous form `T` vanishing outside `E × K` is the difference of the measures with densities its
-positive and negative parts: the integral of a continuous weight `g` against them is the slice
-moment `∫ g dμ_z`. -/
+/-- *A slice as a difference of measures.* The slice $`\mu_z = T(z, w)(\partial_x, \partial_y)\, dw`
+of a continuous form {lean}`T` vanishing outside $`E \times K` is the difference of the measures
+with densities its positive and negative parts: the integral of a continuous weight {lean}`g`
+against them is the slice moment $`\int g\, d\mu_z`. -/
 theorem integral_withDensity_sub_integral_withDensity_eq_sliceMoment (hK : IsCompact K)
     (hTc : Continuous T) (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) (z : E) (hg : Continuous g) :
     ∫ w, g w ∂volume.withDensity (fun w ↦ ENNReal.ofReal (T (z, w) ![(0, 1), (0, I)])) -
@@ -510,8 +540,9 @@ theorem integral_withDensity_sub_integral_withDensity_eq_sliceMoment (hK : IsCom
     sliceMoment_def]
   simp only [← sub_smul, max_zero_sub_eq_self]
 
-/-- **The flux of a slice as a difference of masses.** The masses of the measures with densities
-the positive and negative parts of the slice `μ_z` differ by its flux `∫ T(z, w)(∂_x, ∂_y) dw`. -/
+/-- *The flux of a slice as a difference of masses.* The masses of the measures with densities the
+positive and negative parts of the slice $`\mu_z` differ by its flux
+$`\int T(z, w)(\partial_x, \partial_y)\, dw`. -/
 theorem measureReal_withDensity_sub_measureReal_withDensity_eq_integral (hK : IsCompact K)
     (hTc : Continuous T) (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) (z : E) :
     (volume.withDensity fun w ↦ ENNReal.ofReal (T (z, w) ![(0, 1), (0, I)])).real univ -
@@ -521,8 +552,8 @@ theorem measureReal_withDensity_sub_measureReal_withDensity_eq_integral (hK : Is
     (continuous_const (y := (1 : ℝ)))
   simpa [sliceMoment_def] using this
 
-/-- The measure with density `f(T(z, w)(∂_x, ∂_y))`, for `f 0 = 0`, gives no mass to the
-complement of a closed disc outside which `T` vanishes. -/
+/-- The measure with density $`f(T(z, w)(\partial_x, \partial_y))`, for {lean}`f 0 = 0`, gives no
+mass to the complement of a closed disc outside which {lean}`T` vanishes. -/
 theorem withDensity_slice_compl_closedBall_eq_zero {R : ℝ} (hKR : K ⊆ Metric.closedBall 0 R)
     (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) (z : E) {f : ℝ → ℝ} (hf0 : f 0 = 0) :
     volume.withDensity (fun w ↦ ENNReal.ofReal (f (T (z, w) ![(0, 1), (0, I)])))
@@ -534,11 +565,11 @@ theorem withDensity_slice_compl_closedBall_eq_zero {R : ℝ} (hKR : K ⊆ Metric
 
 /-! ### Dilation of the normal fibres -/
 
-/-- **Slice moments under a dilation of the normal fibres.** Pulling a two-form `T` back by the
-fibre dilation `Φ_a (z, w) = (z, a w)`, `a ≠ 0`, rescales the weights of its slice moments:
-`∫ g dμ_z(Φ_a^* T) = ∫ g(a⁻¹ w) dμ_z(T)`. In particular the flux `M₀ = ∫ dμ_z` is unchanged,
-and the moments `M_k = ∫ wᵏ dμ_z` of `Φ_a^* T` are `a⁻ᵏ` times those of `T`.
-No regularity of `T` or `g` is needed. -/
+/-- *Slice moments under a dilation of the normal fibres.* Pulling a two-form {lean}`T` back by the
+fibre dilation $`\Phi_a (z, w) = (z, a w)`, $`a \ne 0`, rescales the weights of its slice moments:
+$`\int g\, d\mu_z(\Phi_a^* T) = \int g(a^{-1} w)\, d\mu_z(T)`. In particular the flux
+$`M_0 = \int d\mu_z` is unchanged, and the moments $`M_k = \int w^k\, d\mu_z` of $`\Phi_a^* T` are
+$`a^{-k}` times those of {lean}`T`. No regularity of {lean}`T` or {lean}`g` is needed. -/
 theorem sliceMoment_compContinuousLinearMap_prodMap_smul (T : E × ℂ → (E × ℂ) [⋀^Fin 2]→L[ℝ] ℝ)
     (g : ℂ → F) {a : ℝ} (ha : a ≠ 0) (z : E) :
     sliceMoment (fun x ↦ (T (x.1, a • x.2)).compContinuousLinearMap
@@ -561,29 +592,32 @@ theorem sliceMoment_compContinuousLinearMap_prodMap_smul (T : E × ℂ → (E ×
 
 /-! ### A change of normal frame -/
 
-/-- The pullback of a two-form `T` on `E × ℂ` by the change of normal frame
-`Φ (y, w) = (y, f y * w)`, for `f : E → ℂ`. For a nowhere vanishing `f`, this is `T` read in the
-normal coordinate `w` with `f y * w` the old one; so `T` written in the normal frame `W' = g W` is
-`normalFramePullback (fun y ↦ (g y)⁻¹) T`. -/
+/-- The pullback of a two-form {lean}`T` on $`E \times \mathbb{C}` by the change of normal frame
+$`\Phi(y, w) = (y, f(y) \cdot w)`, for $`f : E \to \mathbb{C}`. For a nowhere vanishing {lean}`f`,
+this is {lean}`T` read in the normal coordinate $`w` with $`f(y) \cdot w` the old one; so {lean}`T`
+written in the normal frame $`W' = g W` is
+$`\operatorname{normalFramePullback}(y \mapsto (g(y))^{-1}, T)`. -/
 def normalFramePullback (f : E → ℂ) (T : E × ℂ → (E × ℂ) [⋀^Fin 2]→L[ℝ] ℝ) :
     E × ℂ → (E × ℂ) [⋀^Fin 2]→L[ℝ] ℝ :=
   fun x ↦ (T (x.1, f x.1 * x.2)).compContinuousLinearMap
     (fderiv ℝ (fun y : E × ℂ ↦ (y.1, f y.1 * y.2)) x)
 
-/-- The value of `TauCeti.normalFramePullback f T` at `x` is the value of `T` at `Φ x` composed
-with the derivative of `Φ (y, w) = (y, f y * w)` at `x`. -/
+/-- The value of {lean}`TauCeti.normalFramePullback f T` at {lean}`x` is the value of {lean}`T` at
+$`\Phi x` composed with the derivative of $`\Phi(y, w) = (y, f(y) \cdot w)` at {lean}`x`. -/
 theorem normalFramePullback_apply (f : E → ℂ) (T : E × ℂ → (E × ℂ) [⋀^Fin 2]→L[ℝ] ℝ)
     (x : E × ℂ) :
     normalFramePullback f T x = (T (x.1, f x.1 * x.2)).compContinuousLinearMap
       (fderiv ℝ (fun y : E × ℂ ↦ (y.1, f y.1 * y.2)) x) :=
   (rfl)
 
-/-- **Slice moments in a new normal frame.** Let `f` be real differentiable at `z` with
-`f z ≠ 0`, and pull a two-form `T` on `E × ℂ` back by the change of normal frame
-`Φ (y, w) = (y, f y * w)`. Over `z` the slice of `Φ^* T` is the image of the slice of `T` under
-`w ↦ (f z)⁻¹ w`: `∫ g dμ_z(Φ^* T) = ∫ g((f z)⁻¹ w) dμ_z(T)`. Only the fibre derivative
-`n ↦ f z * n` of `Φ` enters, so the derivative of `f` does not appear. A constant real `f` gives
-the fibre dilation of `TauCeti.sliceMoment_compContinuousLinearMap_prodMap_smul`. -/
+/-- *Slice moments in a new normal frame.* Let {lean}`f` be real differentiable at {lean}`z` with
+{lean}`f z ≠ 0`, and pull a two-form {lean}`T` on $`E \times \mathbb{C}` back by the change of
+normal frame $`\Phi(y, w) = (y, f(y) \cdot w)`. Over {lean}`z` the slice of $`\Phi^* T` is the image
+of the slice of {lean}`T` under $`w \mapsto (f z)^{-1} w`:
+$`\int g\, d\mu_z(\Phi^* T) = \int g((f(z))^{-1} w)\, d\mu_z(T)`. Only the fibre derivative
+{lean}`fun n : ℂ ↦ f z * n` of $`\Phi` enters, so the derivative of {lean}`f` does not appear. A
+constant real {lean}`f` gives the fibre dilation of
+{name}`TauCeti.sliceMoment_compContinuousLinearMap_prodMap_smul`. -/
 theorem sliceMoment_normalFramePullback (T : E × ℂ → (E × ℂ) [⋀^Fin 2]→L[ℝ] ℝ) (g : ℂ → F)
     {f : E → ℂ} {z : E} (hf : DifferentiableAt ℝ f z) (hfz : f z ≠ 0) :
     sliceMoment (normalFramePullback f T) g z = sliceMoment T (fun w ↦ g ((f z)⁻¹ * w)) z := by
@@ -607,9 +641,9 @@ theorem sliceMoment_normalFramePullback (T : E × ℂ → (E × ℂ) [⋀^Fin 2]
   rw [integral_smul, hcov, smul_smul, mul_inv_cancel₀ (pow_ne_zero 2 (norm_ne_zero_iff.2 hfz)),
     one_smul]
 
-/-- **Moments in a new normal frame.** In the normal frame `W' = g W`, with `g` real
-differentiable at `z` and `g z ≠ 0`, the moment `M_k = ∫ Wᵏ dμ_z` of a two-form over `z` becomes
-`(g z)ᵏ M_k`. -/
+/-- *Moments in a new normal frame.* In the normal frame $`W' = g W`, with {lean}`g` real
+differentiable at {lean}`z` and {lean}`g z ≠ 0`, the moment $`M_k = \int W^k\, d\mu_z` of a two-form
+over {lean}`z` becomes $`(g z)^k M_k`. -/
 theorem sliceMoment_normalFramePullback_inv_pow (T : E × ℂ → (E × ℂ) [⋀^Fin 2]→L[ℝ] ℝ)
     {g : E → ℂ} {z : E} (hg : DifferentiableAt ℝ g z) (hgz : g z ≠ 0) (k : ℕ) :
     sliceMoment (normalFramePullback (fun y ↦ (g y)⁻¹) T) (· ^ k) z =
@@ -619,9 +653,10 @@ theorem sliceMoment_normalFramePullback_inv_pow (T : E × ℂ → (E × ℂ) [�
   simp only [smul_eq_mul, mul_pow]
 
 open scoped ComplexConjugate in
-/-- **Mixed moments in a new normal frame.** In the normal frame `W' = g W`, with `g` real
-differentiable at `z` and `g z ≠ 0`, the mixed moment `Q_ℓ = ∫ W^ℓ \bar W dμ_z` of a two-form
-over `z` becomes `(g z)^ℓ \bar{g z} Q_ℓ`. -/
+/-- *Mixed moments in a new normal frame.* In the normal frame $`W' = g W`, with {lean}`g` real
+differentiable at {lean}`z` and {lean}`g z ≠ 0`, the mixed moment
+$`Q_\ell = \int W^\ell \bar W\, d\mu_z` of a two-form over {lean}`z` becomes
+$`(g(z))^\ell\, \overline{g(z)}\, Q_\ell`. -/
 theorem sliceMoment_normalFramePullback_inv_pow_mul_conj (T : E × ℂ → (E × ℂ) [⋀^Fin 2]→L[ℝ] ℝ)
     {g : E → ℂ} {z : E} (hg : DifferentiableAt ℝ g z) (hgz : g z ≠ 0) (ℓ : ℕ) :
     sliceMoment (normalFramePullback (fun y ↦ (g y)⁻¹) T) (fun w ↦ w ^ ℓ * conj w) z =
@@ -634,11 +669,12 @@ theorem sliceMoment_normalFramePullback_inv_pow_mul_conj (T : E × ℂ → (E ×
 
 /-! ### The flux of a closed form and its pairing with base forms -/
 
-/-- **The fibre flux of a closed form is constant over a connected set of base points.** Let `U` be
-an open preconnected set of base points and `T` a two-form on `E × ℂ` which is `C¹` and closed
-over `U × ℂ` and vanishes over `U × (ℂ \ K)` for a compact set `K`. Then the slice moment of a
-constant weight, for instance the flux `M₀(z) = ∫ dμ_z`, takes the same value over every point of
-`U`. -/
+/-- *The fibre flux of a closed form is constant over a connected set of base points.* Let {lean}`U`
+be an open preconnected set of base points and {lean}`T` a two-form on $`E \times \mathbb{C}` which
+is $`C^1` and closed over $`U \times \mathbb{C}` and vanishes over
+$`U \times (\mathbb{C} \setminus K)` for a compact set {lean}`K`. Then the slice moment of a
+constant weight, for instance the flux $`M_0(z) = \int d\mu_z`, takes the same value over every
+point of {lean}`U`. -/
 theorem sliceMoment_const_eq_sliceMoment_const_of_isPreconnected (hK : IsCompact K) {U : Set E}
     (hU : IsOpen U) (hU' : IsPreconnected U) (hTc : ContDiffOn ℝ 1 T (U ×ˢ univ))
     (hT : ∀ z ∈ U, ∀ w ∉ K, T (z, w) = 0) (hdT : ∀ x ∈ U ×ˢ univ, extDeriv T x = 0) (c : F)
@@ -651,19 +687,21 @@ theorem sliceMoment_const_eq_sliceMoment_const_of_isPreconnected (hK : IsCompact
     (fun w ↦ hdT _ ⟨hy, mem_univ w⟩) v]
   simp
 
-/-- **The fibre flux of a closed form is constant.** If `T` is a closed `C¹` two-form on `E × ℂ`
-vanishing over the complement of a compact set `K`, then the slice moment of a constant weight,
-for instance the flux `M₀(z) = ∫ dμ_z`, takes the same value over every base point. -/
+/-- *The fibre flux of a closed form is constant.* If {lean}`T` is a closed $`C^1` two-form on
+$`E \times \mathbb{C}` vanishing over the complement of a compact set {lean}`K`, then the slice
+moment of a constant weight, for instance the flux $`M_0(z) = \int d\mu_z`, takes the same value
+over every base point. -/
 theorem sliceMoment_const_eq_sliceMoment_const (hK : IsCompact K) (hTc : ContDiff ℝ 1 T)
     (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) (hdT : ∀ x, extDeriv T x = 0) (c : F) (z z' : E) :
     sliceMoment T (fun _ ↦ c) z = sliceMoment T (fun _ ↦ c) z' :=
   sliceMoment_const_eq_sliceMoment_const_of_isPreconnected hK isOpen_univ isPreconnected_univ
     hTc.contDiffOn (fun z _ ↦ hT z) (fun x _ ↦ hdT x) c (mem_univ z) (mem_univ z')
 
-/-- The value of `θ ∧ π^*β` on the product frame `(b₀, 0), (b₁, 0), (0, 1), (0, i)` is
-`θ((0, 1), (0, i))` times the value of `β` on `b`; when `θ` is a value of a two-form `T`, the first
-factor is the slice density of `T`. Every other way of distributing the four vectors gives `β` a
-fibre vector, on which the pullback vanishes. -/
+/-- The value of $`\theta \wedge \pi^*\beta` on the product frame
+$`(b_0, 0), (b_1, 0), (0, 1), (0, i)` is $`\theta((0, 1), (0, i))` times the value of {lean}`β` on
+{lean}`b`; when {lean}`θ` is a value of a two-form $`T`, the first factor is the slice density of
+$`T`. Every other way of distributing the four vectors gives {lean}`β` a fibre vector, on which the
+pullback vanishes. -/
 theorem wedge_compContinuousLinearMap_fst_apply (b : Module.Basis (Fin 2) ℝ E)
     (θ : (E × ℂ) [⋀^Fin 2]→L[ℝ] ℝ) (β : E [⋀^Fin 2]→L[ℝ] ℝ) :
     θ.wedge (β.compContinuousLinearMap (ContinuousLinearMap.fst ℝ E ℂ))
@@ -684,8 +722,8 @@ theorem wedge_compContinuousLinearMap_fst_apply (b : Module.Basis (Fin 2) ℝ E)
     ContinuousAlternatingMap.pairedWedge_mul_apply_two_two, hb]
   simp [Matrix.comp_vec2, h₀, h₁]
 
-/-- The coefficient of `T ∧ π^*β` on the product frame has compact support when `T` vanishes
-outside a compact set of the fibre and `β` has compact support. -/
+/-- The coefficient of $`T \wedge \pi^*\beta` on the product frame has compact support when
+{lean}`T` vanishes outside a compact set of the fibre and {lean}`β` has compact support. -/
 private theorem hasCompactSupport_mul_apply (hK : IsCompact K) (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0)
     {β : E → E [⋀^Fin 2]→L[ℝ] ℝ} (hβc : HasCompactSupport β) (v : Fin 2 → E) :
     HasCompactSupport fun x : E × ℂ ↦ T x ![(0, 1), (0, I)] * β x.1 v := by
@@ -695,12 +733,12 @@ private theorem hasCompactSupport_mul_apply (hK : IsCompact K) (hT : ∀ z, ∀ 
   · simp [image_eq_zero_of_notMem_tsupport hx]
   · simp [hT x.1 x.2 hx]
 
-/-- **The pairing of a two-form with a pulled-back base form.** Let `T` be a continuous two-form
-on `E × ℂ` vanishing over the complement of a compact set `K` of the fibre, and `β` a compactly
-supported continuous two-form on a two-dimensional base `E` with basis `b`. Then the integral of
-`T ∧ π^*β` is the integral over the base of the flux `M₀(z) = ∫ dμ_z` of `T` times `β`. Top-degree
-coefficients are taken on the product frame `(b₀, 0), (b₁, 0), (0, 1), (0, i)` and integrated
-against its Haar measure. -/
+/-- *The pairing of a two-form with a pulled-back base form.* Let {lean}`T` be a continuous two-form
+on $`E \times \mathbb{C}` vanishing over the complement of a compact set {lean}`K` of the fibre, and
+{lean}`β` a compactly supported continuous two-form on a two-dimensional base {lean}`E` with basis
+{lean}`b`. Then the integral of $`T \wedge \pi^*\beta` is the integral over the base of the flux
+$`M_0(z) = \int d\mu_z` of {lean}`T` times {lean}`β`. Top-degree coefficients are taken on the
+product frame $`(b_0, 0), (b_1, 0), (0, 1), (0, i)` and integrated against its Haar measure. -/
 theorem integral_wedge_compContinuousLinearMap_fst [MeasurableSpace E] [BorelSpace E]
     (b : Module.Basis (Fin 2) ℝ E) (hK : IsCompact K) (hTc : Continuous T)
     (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) {β : E → E [⋀^Fin 2]→L[ℝ] ℝ} (hβ : Continuous β)
@@ -720,19 +758,21 @@ theorem integral_wedge_compContinuousLinearMap_fst [MeasurableSpace E] [BorelSpa
   simp [f, sliceMoment_def, integral_mul_const]
 
 open ContinuousAlternatingMap in
-/-- **The pairing of a closed two-form with `c π^*β + dη`.** Let `T` be a closed `C¹` two-form on
-`E × ℂ` vanishing over the complement of a compact set `K` of the fibre, so that its flux
-`m = ∫ dμ_z` does not depend on the base point `z₀`
-(`TauCeti.sliceMoment_const_eq_sliceMoment_const`). For a compactly supported continuous base
-two-form `β` and a compactly supported `C¹` one-form `η` on `E × ℂ`,
+/-- *The pairing of a closed two-form with $`c\, \pi^*\beta + d\eta`.* Let {lean}`T` be a closed
+$`C^1` two-form on $`E \times \mathbb{C}` vanishing over the complement of a compact set {lean}`K`
+of the fibre, so that its flux $`m = \int d\mu_z` does not depend on the base point {lean}`z₀`
+({name}`TauCeti.sliceMoment_const_eq_sliceMoment_const`). For a compactly supported continuous base
+two-form {lean}`β` and a compactly supported $`C^1` one-form {lean}`η` on $`E \times \mathbb{C}`,
 
-`∫ T ∧ (c π^*β + dη) = c m ∫ β`.
+$`\int T \wedge (c\, \pi^*\beta + d\eta) = c\, m \int \beta`.
 
-The exact term integrates to zero because `T` is closed. In a tube around a pseudoholomorphic curve
-`C` with `β` its area form and `c π^*β + dη` a taming form, this is the product-chart form of the
-identity `T(Ω) = c m area(C)` for a closed current of transverse flux `m`; the global identity over
-a σ-compact preconnected surface with trivial normal line is
-`TauCeti.integralTopForm_wedge_smul_mpullback_fst_add_mextDerivₗ`. -/
+The exact term integrates to zero because {lean}`T` is closed. In a tube around a pseudoholomorphic
+curve $`C` with {lean}`β` its area form and $`c\, \pi^*\beta + d\eta` a taming form, this is the
+product-chart form of the identity $`T(\Omega) = c\, m \operatorname{area}(C)` for a closed current
+of transverse flux $`m`; the global identity over a σ-compact preconnected surface with trivial
+normal line is
+{name (scope := "TauCeti.Geometry.Manifold.DeRham.Integration.FiberFlux")}`TauCeti.integralTopForm_wedge_smul_mpullback_fst_add_mextDerivₗ`.
+-/
 theorem integral_wedge_smul_compContinuousLinearMap_fst_add_extDeriv [MeasurableSpace E]
     [BorelSpace E] (b : Module.Basis (Fin 2) ℝ E) (hK : IsCompact K) (hTc : ContDiff ℝ 1 T)
     (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) (hdT : ∀ x, extDeriv T x = 0)
@@ -771,25 +811,26 @@ theorem integral_wedge_smul_compContinuousLinearMap_fst_add_extDeriv [Measurable
     integral_const_mul]
   ring
 
-/-! ### Holomorphic slice moments of forms of type `(1,1)` -/
+/-! ### Holomorphic slice moments of forms of type $`(1,1)` -/
 
 section Holomorphic
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   {T : V × ℂ → (V × ℂ) [⋀^Fin 2]→L[ℝ] ℝ} {g : ℂ → ℂ}
 
-/-- **The conjugate Wirtinger derivative of a holomorphic slice moment.** Let `T` be a `C¹`
-two-form on `V × ℂ`, for a complex normed space `V`, vanishing over the complement of a compact
-set `K` and closed at every point of the fibre over `z`, and let `g` be entire. Then
+/-- *The conjugate Wirtinger derivative of a holomorphic slice moment.* Let {lean}`T` be a $`C^1`
+two-form on $`V \times \mathbb{C}`, for a complex normed space {lean}`V`, vanishing over the
+complement of a compact set {lean}`K` and closed at every point of the fibre over {lean}`z`, and let
+{lean}`g` be entire. Then
 
-`\bar∂ (sliceMoment T g)(z) v = ∫ g'(w) (i T⁻(z, w)(v, ∂_x) - T⁻(z, w)(v, ∂_y)) dw`,
+$`\bar\partial(\operatorname{sliceMoment}(T, g))(z)\, v = \int g'(w) \left(i\, T^-(z, w)(v, \partial_x) - T^-(z, w)(v, \partial_y)\right) dw`,
 
-where `T⁻(u, u') = (T(u, u') - T(i u, i u')) / 2` is the part of `T` anti-invariant under the
-complex structure of `V × ℂ`. This is the formula of
-`TauCeti.fderiv_sliceMoment_apply_of_differentiable` with `T` replaced by `T⁻`: the `J`-invariant
-part, the `(1,1)` part of `T`, does not contribute.
-Written out, `T⁻(z, w)(v, ∂_x) = (T(z, w)(v, ∂_x) - T(z, w)(i v, ∂_y)) / 2` and
-`T⁻(z, w)(v, ∂_y) = (T(z, w)(v, ∂_y) + T(z, w)(i v, ∂_x)) / 2`. -/
+where $`T^-(u, u') = (T(u, u') - T(i u, i u')) / 2` is the part of {lean}`T` anti-invariant under
+the complex structure of $`V \times \mathbb{C}`. This is the formula of
+{name}`TauCeti.fderiv_sliceMoment_apply_of_differentiable` with {lean}`T` replaced by $`T^-`: the
+$`J`-invariant part, the $`(1,1)` part of {lean}`T`, does not contribute. Written out,
+$`T^-(z, w)(v, \partial_x) = (T(z, w)(v, \partial_x) - T(z, w)(i v, \partial_y)) / 2` and
+$`T^-(z, w)(v, \partial_y) = (T(z, w)(v, \partial_y) + T(z, w)(i v, \partial_x)) / 2`. -/
 theorem conjWirtingerDeriv_sliceMoment_apply (hK : IsCompact K) (hTc : ContDiff ℝ 1 T)
     (hg : Differentiable ℂ g) (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) {z : V}
     (hdT : ∀ w, extDeriv T (z, w) = 0) (v : V) :
@@ -813,11 +854,12 @@ theorem conjWirtingerDeriv_sliceMoment_apply (hK : IsCompact K) (hTc : ContDiff 
   push_cast
   linear_combination (deriv g w * T (z, w) ![(I • v, 0), (0, 1)] / 2) * I_sq
 
-/-- **A bound for the conjugate Wirtinger derivative of a holomorphic slice moment.** Under the
-hypotheses of `TauCeti.conjWirtingerDeriv_sliceMoment_apply`, `‖\bar∂ (sliceMoment T g)(z) v‖` is
-at most the fibre integral of `‖g'(w)‖ (|T⁻(z, w)(v, ∂_x)| + |T⁻(z, w)(v, ∂_y)|)`, where `T⁻` is the
-part of `T` anti-invariant under the complex structure of `V × ℂ`. So the slice moments are
-nearly holomorphic where `T` is nearly of type `(1,1)`. -/
+/-- *A bound for the conjugate Wirtinger derivative of a holomorphic slice moment.* Under the
+hypotheses of {name}`TauCeti.conjWirtingerDeriv_sliceMoment_apply`,
+$`\|\bar\partial(\operatorname{sliceMoment}(T, g))(z)\, v\|` is at most the fibre integral of
+$`\|g'(w)\| \left(|T^-(z, w)(v, \partial_x)| + |T^-(z, w)(v, \partial_y)|\right)`, where $`T^-` is
+the part of {lean}`T` anti-invariant under the complex structure of $`V \times \mathbb{C}`. So the
+slice moments are nearly holomorphic where {lean}`T` is nearly of type $`(1,1)`. -/
 theorem norm_conjWirtingerDeriv_sliceMoment_apply_le (hK : IsCompact K) (hTc : ContDiff ℝ 1 T)
     (hg : Differentiable ℂ g) (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) {z : V}
     (hdT : ∀ w, extDeriv T (z, w) = 0) (v : V) :
@@ -835,11 +877,11 @@ theorem norm_conjWirtingerDeriv_sliceMoment_apply_le (hK : IsCompact K) (hTc : C
   refine (norm_sub_le _ _).trans_eq ?_
   simp only [norm_mul, norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs]
 
-/-- **Slice moments of a form of type `(1,1)` are holomorphic at a point.** If, in addition to
-the hypotheses of `TauCeti.conjWirtingerDeriv_sliceMoment_apply`, the form `T` is invariant under
-the complex structure of `V × ℂ` along the fibre over `z`, `T(i u, i u') = T(u, u')`, then the
-slice moment `∫ g dμ_z` of every entire weight `g` has vanishing conjugate Wirtinger derivative
-at `z`. -/
+/-- *Slice moments of a form of type $`(1,1)` are holomorphic at a point.* If, in addition to the
+hypotheses of {name}`TauCeti.conjWirtingerDeriv_sliceMoment_apply`, the form {lean}`T` is invariant
+under the complex structure of $`V \times \mathbb{C}` along the fibre over {lean}`z`,
+$`T(i u, i u') = T(u, u')`, then the slice moment $`\int g\, d\mu_z` of every entire weight
+{lean}`g` has vanishing conjugate Wirtinger derivative at {lean}`z`. -/
 theorem conjWirtingerDeriv_sliceMoment_eq_zero (hK : IsCompact K) (hTc : ContDiff ℝ 1 T)
     (hg : Differentiable ℂ g) (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) {z : V}
     (hdT : ∀ w, extDeriv T (z, w) = 0)
@@ -860,8 +902,8 @@ theorem conjWirtingerDeriv_sliceMoment_eq_zero (hK : IsCompact K) (hTc : ContDif
   push_cast
   ring
 
-/-- **Slice moments of a form of type `(1,1)` are complex differentiable at a point**, under the
-hypotheses of `TauCeti.conjWirtingerDeriv_sliceMoment_eq_zero`. -/
+/-- *Slice moments of a form of type $`(1,1)` are complex differentiable at a point*, under the
+hypotheses of {name}`TauCeti.conjWirtingerDeriv_sliceMoment_eq_zero`. -/
 theorem differentiableAt_sliceMoment (hK : IsCompact K) (hTc : ContDiff ℝ 1 T)
     (hg : Differentiable ℂ g) (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) {z : V}
     (hdT : ∀ w, extDeriv T (z, w) = 0)
@@ -871,22 +913,23 @@ theorem differentiableAt_sliceMoment (hK : IsCompact K) (hTc : ContDiff ℝ 1 T)
     ((contDiff_sliceMoment hK hTc (hg.contDiff.restrict_scalars ℝ) hT).differentiable
       one_ne_zero z)).2 (conjWirtingerDeriv_sliceMoment_eq_zero hK hTc hg hT hdT hJ)
 
-/-- **Slice moments of a closed form of type `(1,1)` are holomorphic.** Let `T` be a closed `C¹`
-two-form on `V × ℂ`, invariant under the complex structure of `V × ℂ` and vanishing over the
-complement of a compact set `K` of the fibre. Then for every entire weight `g` the slice moment
-`z ↦ ∫ g dμ_z` is complex differentiable on `V`; in particular so are the moments
-`M_k(z) = ∫ wᵏ dμ_z`. -/
+/-- *Slice moments of a closed form of type $`(1,1)` are holomorphic.* Let {lean}`T` be a closed
+$`C^1` two-form on $`V \times \mathbb{C}`, invariant under the complex structure of
+$`V \times \mathbb{C}` and vanishing over the complement of a compact set {lean}`K` of the fibre.
+Then for every entire weight {lean}`g` the slice moment $`z \mapsto \int g\, d\mu_z` is complex
+differentiable on {lean}`V`; in particular so are the moments $`M_k(z) = \int w^k\, d\mu_z`. -/
 theorem differentiable_sliceMoment (hK : IsCompact K) (hTc : ContDiff ℝ 1 T)
     (hg : Differentiable ℂ g) (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) (hdT : ∀ x, extDeriv T x = 0)
     (hJ : ∀ x, ∀ u u' : V × ℂ, T x ![I • u, I • u'] = T x ![u, u']) :
     Differentiable ℂ (sliceMoment T g) := fun _ ↦
   differentiableAt_sliceMoment hK hTc hg hT (fun _ ↦ hdT _) fun _ ↦ hJ _
 
-/-- **Liouville's theorem for slice moments.** Let `T` be a closed `C¹` two-form on `V × ℂ`,
-invariant under the complex structure of `V × ℂ`, vanishing over the complement of a compact set
-`K` of the fibre, and with bounded slice density `|T(z, w)(∂_x, ∂_y)| ≤ C`. Then every slice moment
-`∫ g dμ_z` of an entire weight `g` is independent of the base point `z`. In particular the moments
-`M_k(z) = ∫ wᵏ dμ_z`, and with them the Newton coefficients of the slices, are constant. -/
+/-- *Liouville's theorem for slice moments.* Let {lean}`T` be a closed $`C^1` two-form on
+$`V \times \mathbb{C}`, invariant under the complex structure of $`V \times \mathbb{C}`, vanishing
+over the complement of a compact set {lean}`K` of the fibre, and with bounded slice density
+$`|T(z, w)(\partial_x, \partial_y)| \le C`. Then every slice moment $`\int g\, d\mu_z` of an entire
+weight {lean}`g` is independent of the base point {lean}`z`. In particular the moments
+$`M_k(z) = \int w^k\, d\mu_z`, and with them the Newton coefficients of the slices, are constant. -/
 theorem sliceMoment_eq_sliceMoment_of_abs_le (hK : IsCompact K) (hTc : ContDiff ℝ 1 T)
     (hg : Differentiable ℂ g) (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) (hdT : ∀ x, extDeriv T x = 0)
     (hJ : ∀ x, ∀ u u' : V × ℂ, T x ![I • u, I • u'] = T x ![u, u']) {C : ℝ}
@@ -902,17 +945,17 @@ theorem sliceMoment_eq_sliceMoment_of_abs_le (hK : IsCompact K) (hTc : ContDiff 
 
 open scoped ComplexConjugate
 
-/-- A real endomorphism `L` of `V × ℂ` acting on the vertical directions by multiplication by `i`
-sends `∂_x` to `∂_y` and `∂_y` to `-∂_x`. -/
+/-- A real endomorphism {lean}`L` of $`V \times \mathbb{C}` acting on the vertical directions by
+multiplication by $`i` sends $`\partial_x` to $`\partial_y` and $`\partial_y` to $`-\partial_x`. -/
 private theorem apply_zero_one_and_apply_zero_I {L : V × ℂ →L[ℝ] V × ℂ}
     (hL₂ : ∀ n, L (0, n) = (0, I * n)) : L (0, 1) = (0, I) ∧ L (0, I) = (0, -1) := by
   simp [hL₂]
 
-/-- The pointwise identity behind `TauCeti.conjWirtingerDeriv_sliceMoment_add_add_apply`. Let `L`
-be a real endomorphism of `V × ℂ` with `L (0, n) = (0, i n)` and `L (v, 0) = (i v, c)`. The
-integrand of `TauCeti.conjWirtingerDeriv_sliceMoment_apply`, built from the part of `θ`
-anti-invariant under multiplication by `i`, is the same expression for the part anti-invariant
-under `L`, plus `(i / 2) c θ(∂_x, ∂_y)`. -/
+/-- The pointwise identity behind {forward}`TauCeti.conjWirtingerDeriv_sliceMoment_add_add_apply`.
+Let {lean}`L` be a real endomorphism of $`V \times \mathbb{C}` with $`L(0, n) = (0, i n)` and
+$`L(v, 0) = (i v, c)`. The integrand of {name}`TauCeti.conjWirtingerDeriv_sliceMoment_apply`, built
+from the part of {lean}`θ` anti-invariant under multiplication by $`i`, is the same expression for
+the part anti-invariant under {lean}`L`, plus $`(i / 2)\, c\, \theta(\partial_x, \partial_y)`. -/
 private theorem antiInvariant_eq_add (θ : (V × ℂ) [⋀^Fin 2]→L[ℝ] ℝ) (L : V × ℂ →L[ℝ] V × ℂ)
     {v : V} {c : ℂ} (hL₁ : L (v, 0) = (I • v, c)) (hL₂ : ∀ n, L (0, n) = (0, I * n)) :
     I * (((θ ![(v, 0), (0, 1)] - θ ![(I • v, 0), (0, I)]) / 2 : ℝ) : ℂ) -
@@ -942,23 +985,24 @@ private theorem antiInvariant_eq_add (θ : (V × ℂ) [⋀^Fin 2]→L[ℝ] ℝ) 
   linear_combination (I * θ ![(0, 1), (0, I)] / 2) * Complex.re_add_im c -
     ((θ ![(0, 1), (0, I)] : ℂ) * c.im / 2) * I_sq
 
-/-- **The moment defects of a normal Cauchy–Riemann operator as fibre integrals.** Let `T` be a
-`C¹` two-form on `V × ℂ` vanishing over the complement of a compact set `K` and closed at every
-point of the fibre over `z`, and let `g` be entire. Let `ν` and `μ` be `(0,1)`-forms on `V`, the
-coefficients of the real Cauchy–Riemann operator `D = \bar∂ + ν W + μ \bar W` on the normal line,
-and let `L w` be the complex structure of `V × ℂ` at `(z, w)` whose holomorphic graphs solve
-`D`:
+/-- *The moment defects of a normal Cauchy–Riemann operator as fibre integrals.* Let {lean}`T` be a
+$`C^1` two-form on $`V \times \mathbb{C}` vanishing over the complement of a compact set {lean}`K`
+and closed at every point of the fibre over {lean}`z`, and let {lean}`g` be entire. Let {lean}`ν`
+and {lean}`μ` be $`(0,1)`-forms on {lean}`V`, the coefficients of the real Cauchy–Riemann operator
+$`D = \bar\partial + \nu W + \mu \bar W` on the normal line, and let $`L(w)` be the complex
+structure of $`V \times \mathbb{C}` at $`(z, w)` whose holomorphic graphs solve $`D`:
 
-`L w (v, 0) = (i v, 2 i (ν(v) w + μ(v) \bar w))`,  `L w (0, n) = (0, i n)`.
+$`L(w)(v, 0) = (i v, 2 i (\nu(v) w + \mu(v) \bar w))`,  $`L(w)(0, n) = (0, i n)`.
 
-Then the defect of the slice moment `∫ g dμ_z` for `D`,
-`\bar∂ (∫ g dμ_z) + (∫ w g'(w) dμ_z) ν + (∫ \bar w g'(w) dμ_z) μ`, is the fibre integral of
-`g'(w) dw ∧ T⁻`, where `T⁻(u, u') = (T(u, u') - T(L w u, L w u')) / 2` is the part of `T`
-anti-invariant under `L w`:
+Then the defect of the slice moment $`\int g\, d\mu_z` for $`D`,
+$`\bar\partial\left(\int g\, d\mu_z\right) + \left(\int w\, g'(w)\, d\mu_z\right) \nu + \left(\int \bar w\, g'(w)\, d\mu_z\right) \mu`,
+is the fibre integral of $`g'(w) dw \land T^-`, where
+$`T^-(u, u') = (T(u, u') - T(L w u, L w u')) / 2` is the part of {lean}`T` anti-invariant under
+$`L(w)`:
 
-`= ∫ g'(w) (i T⁻(z, w)((v, 0), ∂_x) - T⁻(z, w)((v, 0), ∂_y)) dw`.
+$`= \int g'(w) \left(i\, T^-(z, w)((v, 0), \partial_x) - T^-(z, w)((v, 0), \partial_y)\right) dw`.
 
-For `ν = μ = 0` this is `TauCeti.conjWirtingerDeriv_sliceMoment_apply`. -/
+For $`\nu = \mu = 0` this is {name}`TauCeti.conjWirtingerDeriv_sliceMoment_apply`. -/
 theorem conjWirtingerDeriv_sliceMoment_add_add_apply (hK : IsCompact K) (hTc : ContDiff ℝ 1 T)
     (hg : Differentiable ℂ g) (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) {z : V}
     (hdT : ∀ w, extDeriv T (z, w) = 0) {L : ℂ → V × ℂ →L[ℝ] V × ℂ} (ν μ : V →L⋆[ℂ] ℂ)
@@ -991,18 +1035,21 @@ theorem conjWirtingerDeriv_sliceMoment_add_add_apply (hK : IsCompact K) (hTc : C
     linear_combination (deriv g w * T (z, w) ![(0, 1), (0, I)] * (ν v * w + μ v * conj w)) * I_sq
   · exact hP.add (hX _ h₁ _)
 
-/-- **The moment equations of a normal Cauchy–Riemann operator, with their defects as fibre
-integrals.** Under the hypotheses of `TauCeti.conjWirtingerDeriv_sliceMoment_add_add_apply`, the
-moments `M_k = ∫ wᵏ dμ_z` and mixed moments `Q_ℓ = ∫ w^ℓ \bar w dμ_z` have the defect
+/-- *The moment equations of a normal Cauchy–Riemann operator, with their defects as fibre
+integrals.* Under the hypotheses of {name}`TauCeti.conjWirtingerDeriv_sliceMoment_add_add_apply`,
+the moments $`M_k = \int w^k\, d\mu_z` and mixed moments $`Q_\ell = \int w^\ell \bar w\, d\mu_z`
+have the defect
 
-`E_k = \bar∂ M_k + k M_k ν + k Q_{k-1} μ`
+$`E_k = \bar\partial M_k + k M_k \nu + k Q_{k-1} \mu`
 
-of the moment equation of `D = \bar∂ + ν W + μ \bar W`, and
+of the moment equation of $`D = \bar\partial + \nu W + \mu \bar W`, and
 
-`E_k(v) = ∫ k w^(k-1) (i T⁻(z, w)((v, 0), ∂_x) - T⁻(z, w)((v, 0), ∂_y)) dw`,
+$`E_k(v) = \int k w^{k-1} \left(i\, T^-(z, w)((v, 0), \partial_x) - T^-(z, w)((v, 0), \partial_y)\right) dw`,
 
-where `T⁻` is the part of `T` anti-invariant under the complex structure `L w`. These `E_k` are
-the inputs of `TauCeti.conjWirtingerDeriv_add_eq_sum_of_newton`. -/
+where $`T^-` is the part of {lean}`T` anti-invariant under the complex structure $`L(w)`. These
+$`E_k` are the inputs of
+{name (scope := "TauCeti.Analysis.Complex.Wirtinger.NewtonIdentities")}`TauCeti.conjWirtingerDeriv_add_eq_sum_of_newton`.
+-/
 theorem conjWirtingerDeriv_sliceMoment_pow_add_add_apply (hK : IsCompact K)
     (hTc : ContDiff ℝ 1 T) (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) {z : V}
     (hdT : ∀ w, extDeriv T (z, w) = 0) {L : ℂ → V × ℂ →L[ℝ] V × ℂ} (ν μ : V →L⋆[ℂ] ℂ)
@@ -1024,12 +1071,14 @@ theorem conjWirtingerDeriv_sliceMoment_pow_add_add_apply (hK : IsCompact K)
   simp only [deriv_pow_field, hpow, hconj] at h
   simpa only [← smul_eq_mul, sliceMoment_smul] using h
 
-/-- **A bound for the moment defects of a normal Cauchy–Riemann operator.** Under the hypotheses
-of `TauCeti.conjWirtingerDeriv_sliceMoment_add_add_apply`, the defect of the slice moment
-`∫ g dμ_z` for `D = \bar∂ + ν W + μ \bar W` is at most the fibre integral of
-`‖g'(w)‖ (|T⁻(z, w)((v, 0), ∂_x)| + |T⁻(z, w)((v, 0), ∂_y)|)`, where `T⁻` is the part of `T`
-anti-invariant under the complex structure `L w` whose holomorphic graphs solve `D`. So the
-moments nearly solve the moment equations of `D` where `T` is nearly of type `(1,1)` for `L`. -/
+/-- *A bound for the moment defects of a normal Cauchy–Riemann operator.* Under the hypotheses of
+{name}`TauCeti.conjWirtingerDeriv_sliceMoment_add_add_apply`, the defect of the slice moment
+$`\int g\, d\mu_z` for $`D = \bar\partial + \nu W + \mu \bar W` is at most the fibre integral of
+$`\|g'(w)\| \left(|T^-(z, w)((v, 0), \partial_x)| + |T^-(z, w)((v, 0), \partial_y)|\right)`, where
+$`T^-` is the part of {lean}`T` anti-invariant under the complex structure $`L(w)` whose holomorphic
+graphs solve $`D`. So the moments nearly solve the moment equations of $`D` where {lean}`T` is
+nearly of type $`(1,1)` for {lean}`L`.
+-/
 theorem norm_conjWirtingerDeriv_sliceMoment_add_add_apply_le (hK : IsCompact K)
     (hTc : ContDiff ℝ 1 T) (hg : Differentiable ℂ g) (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) {z : V}
     (hdT : ∀ w, extDeriv T (z, w) = 0) {L : ℂ → V × ℂ →L[ℝ] V × ℂ} (ν μ : V →L⋆[ℂ] ℂ)
@@ -1063,16 +1112,17 @@ theorem norm_conjWirtingerDeriv_sliceMoment_add_add_apply_le (hK : IsCompact K)
   refine (norm_sub_le _ _).trans_eq ?_
   simp only [norm_mul, norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs]
 
-/-- **The moments of a form of type `(1,1)` solve the moment equations exactly.** If, in addition
-to the hypotheses of `TauCeti.conjWirtingerDeriv_sliceMoment_add_add_apply`, the form `T` is
-invariant under the complex structure `L w` along the fibre over `z`, then the slice moment
-`∫ g dμ_z` satisfies the moment equation of `D = \bar∂ + ν W + μ \bar W` at `z`:
+/-- *The moments of a form of type $`(1,1)` solve the moment equations exactly.* If, in addition to
+the hypotheses of {name}`TauCeti.conjWirtingerDeriv_sliceMoment_add_add_apply`, the form {lean}`T`
+is invariant under the complex structure $`L(w)` along the fibre over {lean}`z`, then the slice
+moment $`\int g\, d\mu_z` satisfies the moment equation of $`D = \bar\partial + \nu W + \mu \bar W`
+at {lean}`z`:
 
-`\bar∂ (∫ g dμ_z) + (∫ w g'(w) dμ_z) ν + (∫ \bar w g'(w) dμ_z) μ = 0`.
+$`\bar\partial\left(\int g\, d\mu_z\right) + \left(\int w\, g'(w)\, d\mu_z\right) \nu + \left(\int \bar w\, g'(w)\, d\mu_z\right) \mu = 0`.
 
-For `g = wᵏ` this is `\bar∂ M_k + k M_k ν + k Q_{k-1} μ = 0`
-(`TauCeti.conjWirtingerDeriv_sliceMoment_pow_add_add_apply`), and for `ν = μ = 0` it is
-`TauCeti.conjWirtingerDeriv_sliceMoment_eq_zero`. -/
+For $`g = w^k` this is $`\bar\partial M_k + k M_k \nu + k Q_{k-1} \mu = 0`
+({name}`TauCeti.conjWirtingerDeriv_sliceMoment_pow_add_add_apply`), and for $`\nu = \mu = 0` it is
+{name}`TauCeti.conjWirtingerDeriv_sliceMoment_eq_zero`. -/
 theorem conjWirtingerDeriv_sliceMoment_add_add_eq_zero (hK : IsCompact K) (hTc : ContDiff ℝ 1 T)
     (hg : Differentiable ℂ g) (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) {z : V}
     (hdT : ∀ w, extDeriv T (z, w) = 0) {L : ℂ → V × ℂ →L[ℝ] V × ℂ} (ν μ : V →L⋆[ℂ] ℂ)

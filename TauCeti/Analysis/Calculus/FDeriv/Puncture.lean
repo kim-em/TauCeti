@@ -10,6 +10,9 @@ public import TauCeti.Topology.MetricSpace.RadialLimit
 public import TauCeti.Analysis.Calculus.FDeriv.CircleMap
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous extension across a puncture from finite radial length
@@ -18,37 +21,37 @@ A continuous map on a punctured ball extends continuously across its centre if i
 images shrink and the derivative along one radius is integrable. The radial derivative is
 assumed integrable on the entire open radial interval, rather than merely locally integrable;
 the latter would not force a limit. Completeness is needed only for the target. More generally,
-the same holds within a closed set `s` containing the radius, using only the parts of the spheres
-inside `s` (`TauCeti.exists_continuousOn_update_inter_of_integrableOn_radial_deriv`); the
-whole-space statement is its case `s = univ`.
+the same holds within a closed set $`s` containing the radius, using only the parts of the spheres
+inside $`s` ({forward}`TauCeti.exists_continuousOn_update_inter_of_integrableOn_radial_deriv`); the
+whole-space statement is its case {forward_lean (ns := TauCeti)}`s = Set.univ`.
 
-For a map from the complex plane, the angular hypothesis follows from sublinear derivative
-blow-up: `‖z - a‖ * ‖du(z)‖ → 0`. The original value of `u` at the puncture is unrestricted;
-the extension replaces it with the limiting value `q` using `Function.update`; off the
-puncture the extension has the derivative of `u` (`TauCeti.fderiv_update_of_ne`). The same holds
-at a point `a` of the real axis for a map on the punctured closed upper half-disc, differentiable
-within the closed upper half-plane: this is the case where `s` is that half-plane, so the
-half-circles about `a` replace the circles, and the radius is the one along the real axis
-(`TauCeti.exists_continuousOn_update_inter_of_integrableOn_radial_deriv_of_tendsto`).
+For a map from the complex plane, the angular hypothesis follows from sublinear derivative blow-up:
+$`\|z - a\| \cdot \|du(z)\| \to 0`. The original value of $`u` at the puncture is unrestricted; the
+extension replaces it with the limiting value $`q` using {name}`Function.update`; off the puncture
+the extension has the derivative of $`u` ({forward}`TauCeti.fderiv_update_of_ne`). The same holds at
+a point $`a` of the real axis for a map on the punctured closed upper half-disc, differentiable
+within the closed upper half-plane: this is the case where $`s` is that half-plane, so the
+half-circles about $`a` replace the circles, and the radius is the one along the real axis
+({forward}`TauCeti.exists_continuousOn_update_inter_of_integrableOn_radial_deriv_of_tendsto`).
 
-The finite radial length itself follows from a power bound `‖du(z)‖ ≤ C ‖z - a‖ ^ (β - 1)` with
-`β > 0` on the derivative within a set containing the radius
-(`TauCeti.integrableOn_deriv_radial_of_norm_fderivWithin_le_rpow`).
+The finite radial length itself follows from a power bound $`\|du(z)\| \le C \|z - a\|^{\beta - 1}`
+with $`\beta > 0` on the derivative within a set containing the radius
+({forward}`TauCeti.integrableOn_deriv_radial_of_norm_fderivWithin_le_rpow`).
 
 These are the metric and one-dimensional calculus ingredients of continuous removal of
 singularities. They do not assert differentiability of the extension. The central inputs are
-`TauCeti.exists_tendsto_nhdsGT_of_hasDerivAt_of_integrableOn_Ioo`,
-`TauCeti.tendsto_nhdsWithin_diff_of_tendsto_radial_of_tendsto_diam_image_inter_sphere`, and
-`TauCeti.tendsto_diam_image_sphere_nhdsGT_zero_of_tendsto`, together with its half-plane form
-`TauCeti.tendsto_diam_image_inter_sphere_nhdsGT_zero_of_tendsto`.
+{name}`TauCeti.exists_tendsto_nhdsGT_of_hasDerivAt_of_integrableOn_Ioo`,
+{name}`TauCeti.tendsto_nhdsWithin_diff_of_tendsto_radial_of_tendsto_diam_image_inter_sphere`, and
+{name}`TauCeti.tendsto_diam_image_sphere_nhdsGT_zero_of_tendsto`, together with its half-plane form
+{name}`TauCeti.tendsto_diam_image_inter_sphere_nhdsGT_zero_of_tendsto`.
 
-Conversely, on a nontrivial normed space every map can be changed at a point so that its
-derivative there vanishes (`TauCeti.exists_fderiv_update_eq_zero`): a derivative read at every
-point can be made to ignore an isolated point where the map is not controlled.
+Conversely, on a nontrivial normed space every map can be changed at a point so that its derivative
+there vanishes ({forward}`TauCeti.exists_fderiv_update_eq_zero`): a derivative read at every point
+can be made to ignore an isolated point where the map is not controlled.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Section 4.5 (the radial and angular steps in removal of singularities).
 -/
 
@@ -65,8 +68,9 @@ theorem fderiv_update_of_ne {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [N
     fderiv 𝕜 (Function.update f x₀ y) x = fderiv 𝕜 f x :=
   EventuallyEq.fderiv_eq ((eventually_ne_nhds h).mono fun _ hw ↦ Function.update_of_ne hw _ _)
 
-/-- **Changing a map at one point can make its derivative there vanish.** On a nontrivial normed
-space `E`, every map `f` can be changed at `x₀` so that its Fréchet derivative there is `0`. -/
+/-- *Changing a map at one point can make its derivative there vanish.* On a nontrivial normed space
+{lean}`E`, every map {lean}`f` can be changed at {lean}`x₀` so that its Fréchet derivative there is
+$`0`. -/
 theorem exists_fderiv_update_eq_zero {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [Nontrivial E] [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] [DecidableEq E] (f : E → F) (x₀ : E) :
@@ -87,10 +91,10 @@ variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
 
 open Classical in
-/-- A map continuous on the part of a punctured ball inside a closed set `s` has a continuous
-extension at the centre within `s` if the images of the parts of small spheres inside `s` shrink
-and the derivative along one ray in `s`, in any nonzero direction, is integrable. Compactness of
-spheres is used to ensure boundedness of their images. -/
+/-- A map continuous on the part of a punctured ball inside a closed set {lean}`s` has a continuous
+extension at the centre within {lean}`s` if the images of the parts of small spheres inside
+{lean}`s` shrink and the derivative along one ray in {lean}`s`, in any nonzero direction, is
+integrable. Compactness of spheres is used to ensure boundedness of their images. -/
 theorem exists_continuousOn_update_inter_of_integrableOn_radial_deriv [ProperSpace E]
     {s : Set E} {u : E → V} {a v : E} {R : ℝ} (hs : IsClosed s) (hv : v ≠ 0) (hR : 0 < R)
     (hray : MapsTo (fun t : ℝ ↦ a + t • v) (Ioo 0 R) s)
@@ -163,11 +167,12 @@ theorem exists_continuousOn_update_of_integrableOn_radial_deriv_of_tendsto
       (by simpa only [Complex.real_smul, mul_one] using hr)
       (by simpa only [Complex.real_smul, mul_one] using hint) hdiam
 
-/-- **Finite radial length from a power bound on the derivative.** Let the open radius
-`t ↦ a + t • v`, `0 < t < ε`, in a unit direction `v` lie in `s`, and let `u` be differentiable
-within `s` at the points of `s` in the punctured ball `B_ε(a) \ {a}`. If the derivative within `s`
-there satisfies `‖du(z)‖ ≤ C ‖z - a‖ ^ (β - 1)` with `β > 0`, then the speed of `u` along the
-radius is integrable on `(0, ε)`. For `s = univ` this is the interior case. -/
+/-- *Finite radial length from a power bound on the derivative.* Let the open radius
+$`t \mapsto a + t \cdot v`, $`0 < t < \varepsilon`, in a unit direction {lean}`v` lie in {lean}`s`,
+and let {lean}`u` be differentiable within {lean}`s` at the points of {lean}`s` in the punctured
+ball $`B_\varepsilon(a) \setminus \{a\}`. If the derivative within {lean}`s` there satisfies
+$`\|du(z)\| \le C \|z - a\|^{\beta - 1}` with $`\beta > 0`, then the speed of {lean}`u` along the
+radius is integrable on $`(0, \varepsilon)`. For {lean}`s = univ` this is the interior case. -/
 theorem integrableOn_deriv_radial_of_norm_fderivWithin_le_rpow
     {s : Set E} {u : E → V} {a v : E} {ε C β : ℝ} (hβ : 0 < β) (hv : ‖v‖ = 1)
     (hs : MapsTo (fun t : ℝ ↦ a + t • v) (Ioo 0 ε) s)
@@ -200,13 +205,14 @@ theorem integrableOn_deriv_radial_of_norm_fderivWithin_le_rpow
     _ ≤ C * t ^ (β - 1) := by simpa only [hnorm t ht.1] using hC _ (hmem t ht)
 
 open Classical in
-/-- **Continuous extension across a boundary puncture.** Let `a` be a point of the real axis and
-let `u` be differentiable within the closed upper half-plane at the points of the punctured
-half-disc `{0 ≤ im z} ∩ B_R(a) \ {a}`. If the speed of `u` along the real radius
-`t ↦ u (a + t)` is integrable on `(0, R)` and the derivative within the half-plane blows up
-strictly slower than inverse distance, `‖z - a‖ ‖du(z)‖ → 0`, then `u` converges as `z → a` within
-the half-plane, and updating `u` at `a` to its limit gives a map continuous on the half-disc
-`{0 ≤ im z} ∩ B_R(a)`. The original value of `u` at `a` is unrestricted. -/
+/-- *Continuous extension across a boundary puncture.* Let {lean}`a` be a point of the real axis and
+let {lean}`u` be differentiable within the closed upper half-plane at the points of the punctured
+half-disc $`\{0 \le \operatorname{im} z\} \cap B_R(a) \setminus \{a\}`. If the speed of {lean}`u`
+along the real radius $`t \mapsto u (a + t)` is integrable on $`(0, R)` and the derivative within
+the half-plane blows up strictly slower than inverse distance, $`\|z - a\| \|du(z)\| \to 0`, then
+{lean}`u` converges as $`z \to a` within the half-plane, and updating {lean}`u` at {lean}`a` to its
+limit gives a map continuous on the half-disc $`\{0 \le \operatorname{im} z\} \cap B_R(a)`. The
+original value of {lean}`u` at {lean}`a` is unrestricted. -/
 theorem exists_continuousOn_update_inter_of_integrableOn_radial_deriv_of_tendsto
     {u : ℂ → V} {a : ℂ} {R : ℝ} (ha : a.im = 0) (hR : 0 < R)
     (hu : ∀ z ∈ {z : ℂ | 0 ≤ z.im} ∩ (ball a R \ {a}),

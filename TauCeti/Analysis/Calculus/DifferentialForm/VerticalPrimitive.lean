@@ -11,14 +11,16 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 
+set_option doc.verso true
+
 /-!
 # Vertical primitives on a disk
 
 Integrating a continuous Banach-valued coefficient vertically from a horizontal diameter
 gives a right inverse to differentiation in the imaginary direction. The fixed-interval
-formula lets us apply `ContDiffOn.parametric_intervalIntegral` on the disk itself,
+formula lets us apply {name}`ContDiffOn.parametric_intervalIntegral` on the disk itself,
 so the coefficient need only be regular inside the disk. This constructs the coefficient
-of a primitive of a planar two-form in the order `dy ∧ dx`.
+of a primitive of a planar two-form in the order $`dy \land dx`.
 -/
 
 public section
@@ -31,7 +33,8 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 namespace TauCeti
 
-/-- The oriented vertical integral from height `b` to `z.im` at fixed real coordinate. -/
+/-- The oriented vertical integral from height {lean}`b` to {lean}`z.im` at fixed real coordinate.
+-/
 noncomputable def planarVerticalPrimitive (f : ℂ → F) (b : ℝ) (z : ℂ) : F :=
   ∫ t in b..z.im, f (z.re + t * Complex.I)
 
@@ -82,7 +85,7 @@ theorem _root_.ContDiffOn.planarVerticalPrimitive {n : ℕ∞}
   refine (hh.contDiffOn.smul hi).congr fun z _ ↦ ?_
   exact planarVerticalPrimitive_eq_smul_integral f a.im z
 
-/-- The derivative along the vertical line through `z` recovers the coefficient.
+/-- The derivative along the vertical line through {lean}`z` recovers the coefficient.
 Only continuity is required for this partial derivative. -/
 theorem _root_.ContinuousOn.hasDerivAt_planarVerticalPrimitive [CompleteSpace F]
     (hf : ContinuousOn f (ball a r)) (hz : z ∈ ball a r) :

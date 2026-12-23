@@ -10,15 +10,20 @@ public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.Trace
 import Mathlib.Analysis.Calculus.FDeriv.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of rank-one operators
 
-For differentiable maps `f` and `g` into real inner product spaces, the rank-one operator
-`f ⊗ g = rankOne ℝ f g` has derivative `D(f ⊗ g) v = f ⊗ Dg v + Df v ⊗ g`
-(`DifferentiableAt.fderiv_rankOne_apply`). For a differentiable field `u` on a real inner
-product space, the divergence of `u ⊗ u` along any orthonormal basis is `(u · ∇) u + (div u) u`
-(`DifferentiableAt.sum_fderiv_rankOne_self_apply`); for a divergence-free field it is the
+For differentiable maps $`f` and $`g` into real inner product spaces, the rank-one operator
+$`f \otimes g = \operatorname{rankOne}(\mathbb{R}, f, g)` has derivative
+$`D(f \otimes g)(v) = f \otimes Dg(v) + Df(v) \otimes g`
+({forward}`DifferentiableAt.fderiv_rankOne_apply`). For a differentiable field $`u` on a real inner
+product space, the divergence of $`u \otimes u` along any orthonormal basis is
+$`(u \cdot \nabla)(u) + (\operatorname{div}(u))(u)`
+({forward}`DifferentiableAt.sum_fderiv_rankOne_self_apply`); for a divergence-free field it is the
 convective term.
 -/
 
@@ -29,8 +34,9 @@ open scoped InnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- **The derivative of a rank-one operator.** If `f` and `g` are differentiable at `x`, then
-`D(f ⊗ g) v = f ⊗ Dg v + Df v ⊗ g` at `x`, where `f ⊗ g = rankOne ℝ f g`. -/
+/-- *The derivative of a rank-one operator.* If {lean}`f` and {lean}`g` are differentiable at
+{lean}`x`, then $`D(f \otimes g)(v) = f \otimes Dg(v) + Df(v) \otimes g` at {lean}`x`, where
+$`f \otimes g = \operatorname{rankOne}(\mathbb{R}, f, g)`. -/
 theorem DifferentiableAt.fderiv_rankOne_apply {X G H : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] [NormedAddCommGroup G] [InnerProductSpace ℝ G] [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] {f : X → G} {g : X → H} {x : X} (hf : DifferentiableAt ℝ f x)
@@ -41,9 +47,10 @@ theorem DifferentiableAt.fderiv_rankOne_apply {X G H : Type*} [NormedAddCommGrou
     hg.hasFDerivAt).fderiv]
   simp
 
-/-- **The divergence of `u ⊗ u`.** If `u` is differentiable at `x`, then for every orthonormal
-basis `b` the divergence `∑ₖ D(u ⊗ u)(bₖ) bₖ` of `u ⊗ u = rankOne ℝ u u` at `x` is
-`(u · ∇) u + (div u) u`. -/
+/-- *The divergence of $`u \otimes u`.* If {lean}`u` is differentiable at {lean}`x`, then for every
+orthonormal basis {lean}`b` the divergence $`\sum_k D(u \otimes u)(b_k)(b_k)` of
+$`u \otimes u = \operatorname{rankOne}(\mathbb{R}, u, u)` at {lean}`x` is
+$`(u \cdot \nabla)(u) + (\operatorname{div}(u))(u)`. -/
 theorem DifferentiableAt.sum_fderiv_rankOne_self_apply {ι : Type*} [Fintype ι] {u : E → E}
     {x : E} (hu : DifferentiableAt ℝ u x) (b : OrthonormalBasis ι ℝ E) :
     ∑ k, fderiv ℝ (fun y ↦ rankOne ℝ (u y) (u y)) x (b k) (b k) =

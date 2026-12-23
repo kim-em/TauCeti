@@ -9,44 +9,53 @@ public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Order.LiminfLimsup
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 import TauCeti.Analysis.Normed.Operator.Norming
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative condition number and Rice's formula
 
-The relative condition number of a map `F` between seminormed groups at a point `x` measures the
-largest relative change of `F (x + h)` over relative perturbations `‖h‖ ≤ ε ‖x‖`:
-`relativeCondition F x` is the limit superior, as `ε → 0⁺`, of
-`sup_{‖h‖ ≤ ε ‖x‖} ‖F (x + h) - F x‖ / (ε ‖F x‖)`, in `ℝ≥0∞` (Higham, (3.2)). When `F x = 0`
-every quotient is the junk value `0` of a division by zero, so the condition number is `0`.
+The relative condition number of a map $`F` between seminormed groups at a point $`x` measures the
+largest relative change of $`F(x + h)` over relative perturbations $`\|h\| \le \varepsilon \|x\|`:
+{forward}`TauCeti.relativeCondition` applied to $`F` and $`x` is the limit superior, as
+$`\varepsilon \to 0^+`, of
+$`\sup_{\|h\| \le \varepsilon \|x\|} \|F (x + h) - F x\| / (\varepsilon \|F x\|)`, in
+$`\mathbb{R}\ge0\infty` (Higham, (3.2)). When $`F(x) = 0` every quotient is the junk value $`0` of a
+division by zero, so the condition number is $`0`.
 
-Rice's formula (Higham, Theorem 3.1) computes it for a Fréchet differentiable map: if `F` has
-derivative `L` at `x`, over a densely normed field `𝕜` such as `ℝ` or `ℂ`, the largest relative
-change converges and the relative condition number is `‖L‖ ‖x‖ / ‖F x‖`. The remainder of the
-derivative is `o(ε)` on the ball of radius `ε ‖x‖`, and the supremum of `‖L h‖` over that ball is
-`ε ‖x‖ ‖L‖` up to an arbitrarily small relative error; this needs scalars of norm arbitrarily
-close to `ε ‖x‖`, which a densely normed field provides (over `ℚ_p` the supremum oscillates).
+Rice's formula (Higham, Theorem 3.1) computes it for a Fréchet differentiable map: if $`F` has
+derivative $`L` at $`x`, over a densely normed field $`\mathbb{k}` such as $`\mathbb{R}` or
+$`\mathbb{C}`, the largest relative change converges and the relative condition number is
+$`\|L\| \|x\| / \|F x\|`. The remainder of the derivative is $`o(\varepsilon)` on the ball of radius
+$`\varepsilon \|x\|`, and the supremum of $`\|L h\|` over that ball is $`\varepsilon \|x\| \|L\|` up
+to an arbitrarily small relative error; this needs scalars of norm arbitrarily close to
+$`\varepsilon \|x\|`, which a densely normed field provides (over $`\mathbb{Q}_p` the supremum
+oscillates).
 
 ## Main definitions
 
-* `TauCeti.relativeCondition F x`: the relative condition number of `F` at `x`.
+* {forward}`TauCeti.relativeCondition` applied to $`F` and $`x`: the relative condition number of
+  $`F` at $`x`.
 
 ## Main results
 
-* `TauCeti.relativeCondition_eq_zero_of_norm_eq_zero`: the condition number is `0` when `‖F x‖ = 0`.
-* `TauCeti.relativeCondition_zero_right`: the condition number at `x = 0` is `0`, since the ball
-  `‖h‖ ≤ 0` contains only `h = 0`.
-* `TauCeti.relativeCondition_eq`: **Rice's formula**, `‖L‖ ‖x‖ / ‖F x‖`, with the convergence of
-  the largest relative change.
+* {forward}`TauCeti.relativeCondition_eq_zero_of_norm_eq_zero`: the condition number is $`0` when
+  $`\|F x\| = 0`.
+* {forward}`TauCeti.relativeCondition_zero_right`: the condition number at $`x = 0` is $`0`, since
+  the ball $`\|h\| \le 0` contains only $`h = 0`.
+* {forward}`TauCeti.relativeCondition_eq`: *Rice's formula*, $`\|L\| \|x\| / \|F x\|`, with the
+  convergence of the largest relative change.
 
 ## References
 
-* N. J. Higham, *Functions of Matrices: Theory and Computation*, SIAM, 2008, (3.2), p. 55, and
+* N. J. Higham, _Functions of Matrices: Theory and Computation_, SIAM, 2008, (3.2), p. 55, and
   (3.7) and Theorem 3.1, p. 56.
 
-The estimates follow the absolute condition number of B. Braams, `lean-NASC`
-(<https://github.com/bjbraams/lean-NASC>), file `NASC/Conditioning/Perturbation.lean`
-(`HasFDerivAt.absoluteConditionNumber_eq`), adapted with AI assistance to the relative condition
-number and its limit superior.
+The estimates follow the absolute condition number of B. Braams, lean-NASC
+({url}`https://github.com/bjbraams/lean-NASC`), file NASC/Conditioning/Perturbation.lean
+(its theorem computing the absolute condition number of a differentiable map), adapted with AI
+assistance to the relative condition number and its limit superior.
 -/
 
 public section
@@ -56,9 +65,10 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The relative condition number of a map `F` at `x`: the limit superior as `ε → 0⁺` of the
-largest relative change `‖F (x + h) - F x‖ / (ε ‖F x‖)` over `‖h‖ ≤ ε ‖x‖`, in `ℝ≥0∞`. When
-`‖F x‖ = 0` every quotient is the junk value `0`, and so is the condition number. -/
+/-- The relative condition number of a map {lean}`F` at {lean}`x`: the limit superior as
+$`\varepsilon \to 0^+` of the largest relative change $`\|F (x + h) - F x\| / (\varepsilon \|F x\|)`
+over $`\|h\| \le \varepsilon \|x\|`, in $`\mathbb{R}\ge0\infty`. When {lean}`‖F x‖ = 0` every
+quotient is the junk value $`0`, and so is the condition number. -/
 noncomputable def relativeCondition {E G : Type*} [SeminormedAddCommGroup E]
     [SeminormedAddCommGroup G] (F : E → G) (x : E) : ℝ≥0∞ :=
   limsup (fun ε : ℝ => ⨆ (h : E) (_ : ‖h‖ ≤ ε * ‖x‖),
@@ -74,14 +84,14 @@ theorem relativeCondition_def [SeminormedAddCommGroup E] (F : E → G) (x : E) :
       ENNReal.ofReal (‖F (x + h) - F x‖ / (ε * ‖F x‖))) (𝓝[>] 0) :=
   (rfl)
 
-/-- When `‖F x‖ = 0`, every relative change is the junk value `0` of a division by zero, and the
-relative condition number is `0`. -/
+/-- When {lean}`‖F x‖ = 0`, every relative change is the junk value $`0` of a division by zero, and
+the relative condition number is $`0`. -/
 theorem relativeCondition_eq_zero_of_norm_eq_zero [SeminormedAddCommGroup E] {F : E → G} {x : E}
     (hx : ‖F x‖ = 0) : relativeCondition F x = 0 := by
   simp [relativeCondition_def, hx]
 
-/-- At `x = 0` the relative condition number is `0`: the ball `‖h‖ ≤ ε ‖x‖` contains only
-`h = 0`. -/
+/-- At $`x = 0` the relative condition number is $`0`: the ball $`\|h\| \le \varepsilon \|x\|`
+contains only $`h = 0`. -/
 @[simp]
 theorem relativeCondition_zero_right [NormedAddCommGroup E] (F : E → G) :
     relativeCondition F 0 = 0 := by
@@ -92,8 +102,9 @@ end Basic
 variable {𝕜 E G : Type*} [DenselyNormedField 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup G] [NormedSpace 𝕜 G] {F : E → G} {L : E →L[𝕜] G} {x : E}
 
-/-- For `F` with derivative `L` at `x` and every `η > 0`, the largest relative change at small
-`ε > 0` lies between `(‖L‖ - η) ‖x‖ / ‖F x‖` and `(‖L‖ + η) ‖x‖ / ‖F x‖`. -/
+/-- For {lean}`F` with derivative {lean}`L` at {lean}`x` and every $`\eta > 0`, the largest relative
+change at small $`\varepsilon > 0` lies between $`(\|L\| - \eta) \|x\| / \|F x\|` and
+$`(\|L\| + \eta) \|x\| / \|F x\|`. -/
 private theorem eventually_le_iSup_and_iSup_le (hF : HasFDerivAt F L x) {η : ℝ} (hη : 0 < η) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ),
       ENNReal.ofReal ((‖L‖ - η) * ‖x‖ / ‖F x‖) ≤ (⨆ (h : E) (_ : ‖h‖ ≤ ε * ‖x‖),
@@ -135,11 +146,12 @@ private theorem eventually_le_iSup_and_iSup_le (hF : HasFDerivAt F L x) {η : �
     rw [← mul_div_mul_left ((‖L‖ + η) * ‖x‖) _ hε.ne']
     exact div_le_div_of_nonneg_right key (by positivity)
 
-/-- **Rice's formula** (Higham, Theorem 3.1). Over a densely normed field `𝕜`, such as `ℝ` or
-`ℂ`, if `F` has Fréchet derivative `L` at `x`, the largest relative change
-`sup_{‖h‖ ≤ ε ‖x‖} ‖F (x + h) - F x‖ / (ε ‖F x‖)` converges as `ε → 0⁺`, and the relative
-condition number is `‖L‖ ‖x‖ / ‖F x‖`. When `‖F x‖ = 0` both sides are the junk value `0` of a
-division by zero. -/
+/-- *Rice's formula* (Higham, Theorem 3.1). Over a densely normed field {lean}`𝕜`, such as
+$`\mathbb{R}` or $`\mathbb{C}`, if {lean}`F` has Fréchet derivative {lean}`L` at {lean}`x`, the
+largest relative change
+$`\sup_{\|h\| \le \varepsilon \|x\|} \|F (x + h) - F x\| / (\varepsilon \|F x\|)` converges as
+$`\varepsilon \to 0^+`, and the relative condition number is $`\|L\| \|x\| / \|F x\|`. When
+{lean}`‖F x‖ = 0` both sides are the junk value $`0` of a division by zero. -/
 theorem relativeCondition_eq (hF : HasFDerivAt F L x) :
     Tendsto (fun ε : ℝ => ⨆ (h : E) (_ : ‖h‖ ≤ ε * ‖x‖),
         ENNReal.ofReal (‖F (x + h) - F x‖ / (ε * ‖F x‖))) (𝓝[>] 0)

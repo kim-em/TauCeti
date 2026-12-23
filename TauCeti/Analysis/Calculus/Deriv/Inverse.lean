@@ -13,33 +13,36 @@ import Mathlib.Analysis.Calculus.LocalExtr.Rolle
 import Mathlib.Topology.Order.MonotoneContinuity
 import TauCeti.Order.Monotone.InvFunOn
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of inverses of real functions
 
-Let `f : ℝ → ℝ` be continuous and strictly monotone on a neighbourhood `s` of `x`, with nonzero
-derivative `f'` at `x`. Then `f '' s` is a neighbourhood of `f x`
-(`StrictMonoOn.image_mem_nhds`), so the inverse
-`invFunOn f s` is continuous at `f x` and has derivative `f'⁻¹` there
-(`StrictMonoOn.hasDerivAt_invFunOn`).
+Let $`f : \mathbb{R} \to \mathbb{R}` be continuous and strictly monotone on a neighbourhood $`s` of
+$`x`, with nonzero derivative $`f'` at $`x`. Then $`f '' s` is a neighbourhood of $`f(x)`
+({name}`StrictMonoOn.image_mem_nhds`), so the inverse $`\operatorname{invFunOn}(f, s)` is continuous
+at $`f(x)` and has derivative $`f'^{-1}` there ({forward}`StrictMonoOn.hasDerivAt_invFunOn`).
 
-A surjective real function whose derivative never vanishes has a differentiable two-sided
-inverse (`Function.Surjective.exists_inverse_hasDerivAt`). This applies in either orientation.
+A surjective real function whose derivative never vanishes has a differentiable two-sided inverse
+({forward}`Function.Surjective.exists_inverse_hasDerivAt`). This applies in either orientation.
 
-A differentiable function `f : ℝ → ℝ` with a differentiable left inverse has a derivative that
-never vanishes, by the chain rule. By Darboux's theorem it keeps one sign, so it is positive
-everywhere as soon as it is positive at one point (`Function.LeftInverse.deriv_pos`). For a map
-`x ↦ x + d x` inverted by `x ↦ x + d' x` this says `0 < 1 + deriv d x` everywhere as soon as it
-holds at one point (`Function.LeftInverse.one_add_deriv_pos`).
+A differentiable function $`f : \mathbb{R} \to \mathbb{R}` with a differentiable left inverse has a
+derivative that never vanishes, by the chain rule. By Darboux's theorem it keeps one sign, so it is
+positive everywhere as soon as it is positive at one point
+({forward}`Function.LeftInverse.deriv_pos`). For a map $`x \mapsto x + d x` inverted by
+$`x \mapsto x + d' x` this says $`0 < 1 + \operatorname{deriv}(d, x)` everywhere as soon as it holds
+at one point ({forward}`Function.LeftInverse.one_add_deriv_pos`).
 -/
 
 public section
 
 open Filter Function Set Topology
 
-/-- The inverse `invFunOn f s` of a function `f : ℝ → ℝ` that is continuous and strictly monotone
-on a neighbourhood `s` of `x`, with nonzero derivative `f'` at `x`, has derivative `f'⁻¹` at
-`f x`. -/
+/-- The inverse {lean}`invFunOn f s` of a function $`f : \mathbb{R} \to \mathbb{R}` that is
+continuous and strictly monotone on a neighbourhood {lean}`s` of {lean}`x`, with nonzero derivative
+{lean}`f'` at {lean}`x`, has derivative $`f'^{-1}` at {lean}`f x`. -/
 theorem StrictMonoOn.hasDerivAt_invFunOn {f : ℝ → ℝ} {s : Set ℝ} {f' x : ℝ}
     (hf : StrictMonoOn f s) (hcont : ContinuousOn f s) (hs : s ∈ 𝓝 x) (hderiv : HasDerivAt f f' x)
     (hf' : f' ≠ 0) : HasDerivAt (Function.invFunOn f s) f'⁻¹ (f x) := by
@@ -54,7 +57,7 @@ theorem StrictMonoOn.hasDerivAt_invFunOn {f : ℝ → ℝ} {s : Set ℝ} {f' x :
     rw [hinv hy]
 
 /-- A surjective real function with nowhere vanishing derivative has a two-sided inverse with
-derivative `1 / f' (g y)` at each `y`. Rolle's theorem gives injectivity in either orientation. -/
+derivative $`1 / f'(g(y))` at each $`y`. Rolle's theorem gives injectivity in either orientation. -/
 theorem Function.Surjective.exists_inverse_hasDerivAt {f f' : ℝ → ℝ} (hs : Surjective f)
     (hf : ∀ x, HasDerivAt f (f' x) x) (hne : ∀ x, f' x ≠ 0) :
     ∃ g : ℝ → ℝ, LeftInverse g f ∧ RightInverse g f ∧ ∀ y, HasDerivAt g (f' (g y))⁻¹ y := by
@@ -70,10 +73,10 @@ theorem Function.Surjective.exists_inverse_hasDerivAt {f f' : ℝ → ℝ} (hs :
     (Continuous.continuous_symm_of_orderTopology (e := e) hc).continuousAt
     (hf _) (hne _) (Eventually.of_forall e.rightInverse_symm)
 
-/-- A differentiable real function `f` with a differentiable left inverse `g` has positive
-derivative everywhere as soon as its derivative is positive at one point: the chain rule for
-`g ∘ f = id` shows that the derivative of `f` never vanishes, and by Darboux's theorem it keeps its
-sign. -/
+/-- A differentiable real function {lean}`f` with a differentiable left inverse {lean}`g` has
+positive derivative everywhere as soon as its derivative is positive at one point: the chain rule
+for $`g \circ f = id` shows that the derivative of {lean}`f` never vanishes, and by Darboux's
+theorem it keeps its sign. -/
 theorem Function.LeftInverse.deriv_pos {f g : ℝ → ℝ} (hgf : LeftInverse g f)
     (hf : Differentiable ℝ f) (hg : Differentiable ℝ g) {x₀ : ℝ} (h₀ : 0 < deriv f x₀) (x : ℝ) :
     0 < deriv f x := by
@@ -90,8 +93,9 @@ theorem Function.LeftInverse.deriv_pos {f g : ℝ → ℝ} (hgf : LeftInverse g 
   · exact absurd h₀ (h x₀ (mem_univ _)).not_gt
   · exact h x (mem_univ _)
 
-/-- If `x ↦ x + d x` is inverted on the left by `x ↦ x + d' x`, for differentiable real functions
-`d` and `d'`, then `0 < 1 + deriv d x` everywhere as soon as this holds at one point. -/
+/-- If $`x \mapsto x + d x` is inverted on the left by $`x \mapsto x + d' x`, for differentiable
+real functions {lean}`d` and {lean}`d'`, then {lean}`0 < 1 + deriv d x` everywhere as soon as this
+holds at one point. -/
 theorem Function.LeftInverse.one_add_deriv_pos {d d' : ℝ → ℝ}
     (hinv : LeftInverse (fun x ↦ x + d' x) fun x ↦ x + d x) (hd : Differentiable ℝ d)
     (hd' : Differentiable ℝ d') {x₀ : ℝ} (h₀ : 0 < 1 + deriv d x₀) (x : ℝ) :

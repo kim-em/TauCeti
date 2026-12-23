@@ -11,68 +11,76 @@ public import TauCeti.Analysis.Calculus.ContDiff.UniformOn
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Analysis.Calculus.MeanValue
 public import TauCeti.Topology.ContinuousMap.Bounded.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiability of superposition operators on bounded continuous functions
 
-Let `G : X → Y` be a map between normed spaces over `ℝ` or `ℂ`. Postcomposition with `G`, when `G`
-is Lipschitz, is the *superposition* (or *Nemytskii*) operator `f ↦ G ∘ f` on bounded continuous
-functions, `BoundedContinuousFunction.comp G hG : (α →ᵇ X) → (α →ᵇ Y)`, for the sup norm. This
-file shows that it is continuously differentiable, and indeed `C^n`, wherever `G` is, in the
-following uniform sense. The results are also stated for an operator `Θ` that is only *given* near
-`f₀` by `Θ f t = G (f t)`, which needs no global hypothesis on `G`.
+Let $`G : X \to Y` be a map between normed spaces over $`\mathbb{R}` or $`\mathbb{C}`.
+Postcomposition with $`G`, when $`G` is Lipschitz, is the _superposition_ (or _Nemytskii_) operator
+$`f \mapsto G \circ f` on bounded continuous functions, {name}`BoundedContinuousFunction.comp`
+applied to $`G` and a proof $`h_G` that it is Lipschitz, a map from $`\alpha \to^b X` to
+$`\alpha \to^b Y`, for the sup norm. This file shows that it is continuously differentiable, and
+indeed $`C^n`, wherever $`G` is, in the following uniform sense. The results are also stated for an
+operator $`\Theta` that is only _given_ near $`f_0` by $`\Theta(f)(t) = G(f(t))`, which needs
+no global hypothesis on $`G`.
 
-Suppose that `G` has derivative `G' x` at every point `x` of a set `s`, that
-`G' : X → (X →L[𝕜] Y)` is uniformly continuous on `s`, and that the values of `f₀` stay a fixed
-distance `δ > 0` inside `s`. Nothing is assumed about `G'` off `s`. Then the superposition
-operator is differentiable at `f₀`, and its derivative is pointwise application of the family of
-derivatives, `h ↦ (t ↦ G' (f₀ t) (h t))`, that is `applyCLM Φ` for the bounded continuous family
-`Φ t = G' (f₀ t)`; the Lipschitz constant of `G` bounds `G'` on `s`, so this family is bounded.
-The derivative is moreover strict, and the operator is `C¹` near `f₀`. The same holds at order
-`n`: if `G` is uniformly `C^n` on `s` (`TauCeti.UniformContDiffOn`), a superposition operator is
-`C^n` near `f₀`; its derivative at `f` is `applyCLM` of the family `t ↦ G' (f t)`.
+Suppose that $`G` has derivative $`G'(x)` at every point $`x` of a set $`s`, that $`G'`, a map from
+$`X` to the continuous $`\Bbbk`-linear maps from $`X` to $`Y`, is uniformly continuous on $`s`, and
+that the values of $`f_0` stay a fixed distance $`\delta > 0` inside $`s`. Nothing is assumed about
+$`G'` off $`s`. Then the superposition operator is differentiable at $`f_0`, and its derivative is
+pointwise application of the family of derivatives, $`h \mapsto (t \mapsto G'(f_0(t))(h(t)))`, that
+is $`\operatorname{applyCLM}(\Phi)` for the bounded continuous family $`\Phi(t) = G'(f_0(t))`; the
+Lipschitz constant of $`G` bounds $`G'` on $`s`, so this family is bounded. The derivative is
+moreover strict, and the operator is $`C^1` near $`f_0`. The same holds at order $`n`: if $`G` is
+uniformly $`C^n` on $`s` ({name}`TauCeti.UniformContDiffOn`), a superposition operator is $`C^n`
+near $`f_0`; its derivative at $`f` is {name (full := BoundedContinuousFunction.applyCLM)}`applyCLM`
+of the family $`t \mapsto G'(f(t))`.
 
-Uniform continuity of `G'` is what makes the remainder estimate hold with one constant at all
-the points `f₀ t` at once; nothing makes the range of `f₀` compact, for instance for curves on
-`[0, ∞)`. The distance `δ` allows `G` to be differentiable only on part of its domain, as when a
-smooth map is cut off outside a ball by a merely Lipschitz retraction.
+Uniform continuity of $`G'` is what makes the remainder estimate hold with one constant at all the
+points $`f_0 t` at once; nothing makes the range of $`f_0` compact, for instance for curves on
+$`[0, \infty)`. The distance $`\delta` allows $`G` to be differentiable only on part of its domain,
+as when a smooth map is cut off outside a ball by a merely Lipschitz retraction.
 
 This is the differentiability input to the Lyapunov--Perron construction of stable manifolds.
 Its integral operator acts on bounded continuous curves through the superposition by the
-nonlinearity of the differential equation, and the implicit function theorem turns a `C^n`
-operator into `C^n` dependence of its fixed points on parameters.
+nonlinearity of the differential equation, and the implicit function theorem turns a $`C^n`
+operator into $`C^n` dependence of its fixed points on parameters.
 
 ## Main declarations
 
-* `BoundedContinuousFunction.exists_eq_comp`: along a function with values in `s`, the
-  derivatives `t ↦ G' (f t)` form a bounded continuous family.
-* `BoundedContinuousFunction.hasFDerivAt_of_forall_apply_eq`: an operator given near `f₀` by
-  `Θ f t = G (f t)` is differentiable at `f₀` (its continuity is
-  `BoundedContinuousFunction.continuousAt_of_forall_apply_eq`).
-* `BoundedContinuousFunction.hasFDerivAt_comp`: the superposition operator is differentiable at
-  `f₀`, with derivative `h ↦ (t ↦ G' (f₀ t) (h t))`.
-* `BoundedContinuousFunction.hasStrictFDerivAt_comp`: the derivative is strict.
-* `BoundedContinuousFunction.contDiffAt_comp`: the superposition operator is `C¹` near `f₀`.
-* `BoundedContinuousFunction.contDiff_comp`: when `G` is differentiable everywhere with a
-  derivative uniformly continuous on bounded sets, the superposition operator is `C¹`.
-* `BoundedContinuousFunction.contDiffAt_of_forall_apply_eq`: for `n : ℕ`, an operator that is
-  given near `f₀` by `f ↦ G ∘ f` with `G` uniformly `C^n` on `s` (`TauCeti.UniformContDiffOn`) is
-  `C^n` at `f₀`.
-  `BoundedContinuousFunction.contDiffAt_comp_of_uniformContDiffOn` is the case of
-  `BoundedContinuousFunction.comp`.
-* `BoundedContinuousFunction.contDiffAt_prod_comp_of_uniformContDiffOn`: for a family `H c` of
-  maps with a common Lipschitz constant, uniformly `C^n` in `(c, x)`, the parametric superposition
-  `(c, f) ↦ H c ∘ f` is jointly `C^n`.
-* `BoundedContinuousFunction.exists_contDiffAt_forall_apply_eq`: for `G` of class `C^n`, a
-  superposition operator near a function whose values stay inside a compact set is `C^n` there.
-* `BoundedContinuousFunction.exists_contDiff_apply_eq`: for `G` smooth on a product of proper
-  spaces and `ρ` continuous with values in a ball, `c ↦ (t ↦ G (c, ρ t))` is a smooth family of
-  bounded continuous functions.
+* {forward}`BoundedContinuousFunction.exists_eq_comp`: along a function with values in $`s`, the
+  derivatives $`t \mapsto G'(f(t))` form a bounded continuous family.
+* {forward}`BoundedContinuousFunction.hasFDerivAt_of_forall_apply_eq`: an operator given near $`f_0`
+  by $`\Theta(f)(t) = G(f(t))` is differentiable at $`f_0` (its continuity is
+  {name}`BoundedContinuousFunction.continuousAt_of_forall_apply_eq`).
+* {forward}`BoundedContinuousFunction.hasFDerivAt_comp`: the superposition operator is
+  differentiable at $`f_0`, with derivative $`h \mapsto (t \mapsto G'(f_0(t))(h(t)))`.
+* {forward}`BoundedContinuousFunction.hasStrictFDerivAt_comp`: the derivative is strict.
+* {forward}`BoundedContinuousFunction.contDiffAt_comp`: the superposition operator is $`C^1` near
+  $`f_0`.
+* {forward}`BoundedContinuousFunction.contDiff_comp`: when $`G` is differentiable everywhere with a
+  derivative uniformly continuous on bounded sets, the superposition operator is $`C^1`.
+* {forward}`BoundedContinuousFunction.contDiffAt_of_forall_apply_eq`: for $`n : \mathbb{N}`, an
+  operator that is given near $`f_0` by $`f \mapsto G \circ f` with $`G` uniformly $`C^n` on $`s`
+  ({name}`TauCeti.UniformContDiffOn`) is $`C^n` at $`f_0`.
+  {forward}`BoundedContinuousFunction.contDiffAt_comp_of_uniformContDiffOn` is the case of
+  {name}`BoundedContinuousFunction.comp`.
+* {forward}`BoundedContinuousFunction.contDiffAt_prod_comp_of_uniformContDiffOn`: for a family
+  $`H(c)` of maps with a common Lipschitz constant, uniformly $`C^n` in $`(c, x)`, the parametric
+  superposition $`(c, f) \mapsto H c \circ f` is jointly $`C^n`.
+* {forward}`BoundedContinuousFunction.exists_contDiffAt_forall_apply_eq`: for $`G` of class $`C^n`,
+  a superposition operator near a function whose values stay inside a compact set is $`C^n` there.
+* {forward}`BoundedContinuousFunction.exists_contDiff_apply_eq`: for $`G` smooth on a product of
+  proper spaces and $`\rho` continuous with values in a ball, $`c \mapsto (t \mapsto G(c, \rho(t)))`
+  is a smooth family of bounded continuous functions.
 
 ## References
 
-* J. Appell and P. P. Zabrejko, *Nonlinear Superposition Operators*, Cambridge Tracts in
-  Mathematics **95**, Cambridge University Press, 1990.
+* J. Appell and P. P. Zabrejko, _Nonlinear Superposition Operators_, Cambridge Tracts in
+  Mathematics *95*, Cambridge University Press, 1990.
 -/
 
 public section
@@ -88,9 +96,9 @@ variable {α 𝕜 X Y : Type*} [TopologicalSpace α] [NontriviallyNormedField �
   {Φ : α →ᵇ (X →L[𝕜] Y)}
 
 open scoped Classical in
-/-- The superposition `t ↦ H (f t)` along a function `f` with values in `s`, as a bounded
-continuous function when `H` is continuous on `s` and bounded by `C` there, and `0` otherwise. It
-is used for the family of derivatives `t ↦ G' (f t)`. -/
+/-- The superposition {lean}`fun t ↦ H (f t)` along a function {lean}`f` with values in {lean}`s`,
+as a bounded continuous function when {lean}`H` is continuous on {lean}`s` and bounded by {name}`C`
+there, and $`0` otherwise. It is used for the family of derivatives $`t \mapsto G'(f(t))`. -/
 private noncomputable def derivFamily {Z : Type*} [NormedAddCommGroup Z] {H : X → Z} {C : ℝ}
     (hH : ContinuousOn H s) (hC : ∀ x ∈ s, ‖H x‖ ≤ C) (f : α →ᵇ X) : α →ᵇ Z :=
   if hf : ∀ t, f t ∈ s then
@@ -103,10 +111,10 @@ private theorem derivFamily_apply {Z : Type*} [NormedAddCommGroup Z] {H : X → 
     derivFamily hH hC f t = H (f t) := by
   simp [derivFamily, hf]
 
-/-- Along a function `f` with values in `s`, the derivatives `t ↦ G' (f t)` form a bounded
-continuous family: they are bounded by the Lipschitz constant of `G`. This supplies the family `Φ`
-in `BoundedContinuousFunction.hasFDerivAt_comp` and
-`BoundedContinuousFunction.hasStrictFDerivAt_comp`. -/
+/-- Along a function {lean}`f` with values in {lean}`s`, the derivatives $`t \mapsto G'(f(t))` form
+a bounded continuous family: they are bounded by the Lipschitz constant of {lean}`G`. This supplies
+the family $`\Phi` in {forward}`BoundedContinuousFunction.hasFDerivAt_comp` and
+{forward}`BoundedContinuousFunction.hasStrictFDerivAt_comp`. -/
 theorem exists_eq_comp (hG : LipschitzWith C G) (hGs : ∀ x ∈ s, HasFDerivAt G (G' x) x)
     (hG' : ContinuousOn G' s) {f : α →ᵇ X} (hf : ∀ t, f t ∈ s) :
     ∃ Φ : α →ᵇ (X →L[𝕜] Y), ∀ t, Φ t = G' (f t) :=
@@ -117,10 +125,12 @@ variable [IsRCLikeNormedField 𝕜]
 
 variable {Θ : (α →ᵇ X) → α →ᵇ Y}
 
-/-- **A locally defined superposition operator is differentiable.** The statement of
-`BoundedContinuousFunction.hasFDerivAt_comp` for an operator `Θ` that is merely given, on the ball
-of radius `δ` about `f₀`, by `Θ f t = G (f t)`. No global bound on `G` is needed, because `Θ` takes
-values in bounded continuous functions by assumption. -/
+/-- *A locally defined superposition operator is differentiable.* The statement of
+{forward}`BoundedContinuousFunction.hasFDerivAt_comp` for an operator {lean}`Θ` that is merely
+given, on the ball of radius {lean}`δ` about {lean}`f₀`, by $`\Theta(f)(t) = G(f(t))`. No global
+bound on {lean}`G` is needed, because {lean}`Θ` takes values in bounded continuous functions by
+assumption.
+-/
 theorem hasFDerivAt_of_forall_apply_eq (hGs : ∀ x ∈ s, HasFDerivAt G (G' x) x)
     (hG' : UniformContinuousOn G' s) (hδ : 0 < δ) (hf₀ : ∀ t, ball (f₀ t) δ ⊆ s)
     (hΘ : ∀ f ∈ ball f₀ δ, ∀ t, Θ f t = G (f t)) (hΦ : ∀ t, Φ t = G' (f₀ t)) :
@@ -148,18 +158,19 @@ theorem hasFDerivAt_of_forall_apply_eq (hGs : ∀ x ∈ s, HasFDerivAt G (G' x) 
   simpa using key.trans (mul_le_mul_of_nonneg_left (norm_coe_le_norm h t) hc.le)
 
 
-/-- **The derivative of a superposition operator.** Let `G` be Lipschitz, with derivative `G' x`
-at every point `x` of `s`, where `G'` is uniformly continuous on `s`. If the values of `f₀` stay a
-distance `δ > 0` inside `s`, then `f ↦ G ∘ f` is differentiable at `f₀` for the sup norm, with
-derivative `h ↦ (t ↦ G' (f₀ t) (h t))`, that is `applyCLM Φ` for the bounded continuous family
-`Φ t = G' (f₀ t)`. -/
+/-- *The derivative of a superposition operator.* Let {lean}`G` be Lipschitz, with derivative
+$`G'(x)` at every point $`x` of {lean}`s`, where {lean}`G'` is uniformly continuous on {lean}`s`. If
+the values of {lean}`f₀` stay a distance $`\delta > 0` inside {lean}`s`, then $`f \mapsto G \circ f`
+is differentiable at {lean}`f₀` for the sup norm, with derivative
+$`h \mapsto (t \mapsto G'(f_0(t))(h(t)))`, that is {lean}`applyCLM Φ` for the bounded continuous
+family $`\Phi(t) = G'(f_0(t))`. -/
 theorem hasFDerivAt_comp (hG : LipschitzWith C G) (hGs : ∀ x ∈ s, HasFDerivAt G (G' x) x)
     (hG' : UniformContinuousOn G' s) (hδ : 0 < δ) (hf₀ : ∀ t, ball (f₀ t) δ ⊆ s)
     (hΦ : ∀ t, Φ t = G' (f₀ t)) : HasFDerivAt (comp G hG) (applyCLM Φ) f₀ :=
   hasFDerivAt_of_forall_apply_eq hGs hG' hδ hf₀ (fun _ _ _ ↦ rfl) hΦ
 
 /-- The superposition operator is differentiable at every function whose values stay a positive
-distance inside `s`. -/
+distance inside {lean}`s`. -/
 private theorem hasFDerivAt_fderiv_comp (hG : LipschitzWith C G)
     (hGs : ∀ x ∈ s, HasFDerivAt G (G' x) x) (hG' : UniformContinuousOn G' s) (hδ : 0 < δ)
     (hf₀ : ∀ t, ball (f₀ t) δ ⊆ s) : HasFDerivAt (comp G hG) (fderiv 𝕜 (comp G hG) f₀) f₀ :=
@@ -167,7 +178,7 @@ private theorem hasFDerivAt_fderiv_comp (hG : LipschitzWith C G)
   (hasFDerivAt_comp hG hGs hG' hδ hf₀ hΦ).differentiableAt.hasFDerivAt
 
 /-- The derivative of the superposition operator is continuous at every function whose values
-stay a positive distance inside a set where `G'` is uniformly continuous. -/
+stay a positive distance inside a set where {lean}`G'` is uniformly continuous. -/
 private theorem continuousAt_fderiv_comp (hG : LipschitzWith C G)
     (hGs : ∀ x ∈ s, HasFDerivAt G (G' x) x) (hG' : UniformContinuousOn G' s) (hδ : 0 < δ)
     (hf₀ : ∀ t, ball (f₀ t) δ ⊆ s) : ContinuousAt (fderiv 𝕜 (comp G hG)) f₀ := by
@@ -182,9 +193,9 @@ private theorem continuousAt_fderiv_comp (hG : LipschitzWith C G)
   exact (hasFDerivAt_comp hG hGs hG' (half_pos hδ) hfs fun t ↦ derivFamily_apply _ _
     (fun t ↦ hfs t (mem_ball_self (half_pos hδ))) t).fderiv.symm
 
-/-- **Strict differentiability of a superposition operator.** Under the hypotheses of
-`BoundedContinuousFunction.hasFDerivAt_comp`, the derivative
-`h ↦ (t ↦ G' (f₀ t) (h t))` of `f ↦ G ∘ f` at `f₀` is strict. -/
+/-- *Strict differentiability of a superposition operator.* Under the hypotheses of
+{name}`BoundedContinuousFunction.hasFDerivAt_comp`, the derivative
+$`h \mapsto (t \mapsto G'(f_0(t))(h(t)))` of $`f \mapsto G \circ f` at {lean}`f₀` is strict. -/
 theorem hasStrictFDerivAt_comp (hG : LipschitzWith C G) (hGs : ∀ x ∈ s, HasFDerivAt G (G' x) x)
     (hG' : UniformContinuousOn G' s) (hδ : 0 < δ) (hf₀ : ∀ t, ball (f₀ t) δ ⊆ s)
     (hΦ : ∀ t, Φ t = G' (f₀ t)) : HasStrictFDerivAt (comp G hG) (applyCLM Φ) f₀ := by
@@ -253,9 +264,10 @@ private theorem contDiffAt_of_uniformContDiffOn_aux {Z : Type (max u v)}
     exact contDiffAt_of_uniformContDiffOn_step hG hδ hf₀ hΘ
       (fun G' hG'n {_} {_} hδ' hf₀' hΘ' ↦ ih hG'n hδ' hf₀' hΘ')
 
-/-- **Superposition operators are `C^n`.** Let `G` be uniformly `C^n` on `s`. If the values of `f₀`
-stay a distance `δ > 0` inside `s` and `Θ` agrees with the superposition `f ↦ G ∘ f` on the ball
-of radius `δ` about `f₀`, then `Θ` is `C^n` at `f₀` for the sup norm. -/
+/-- *Superposition operators are $`C^n`.* Let {lean}`G` be uniformly $`C^n` on {lean}`s`. If the
+values of {lean}`f₀` stay a distance $`\delta > 0` inside {lean}`s` and {lean}`Θ` agrees with the
+superposition $`f \mapsto G \circ f` on the ball of radius {lean}`δ` about {lean}`f₀`, then
+{lean}`Θ` is $`C^n` at {lean}`f₀` for the sup norm. -/
 theorem contDiffAt_of_forall_apply_eq {n : ℕ} (hG : TauCeti.UniformContDiffOn 𝕜 n G s)
     (hδ : 0 < δ) (hf₀ : ∀ t, ball (f₀ t) δ ⊆ s) (hΘ : ∀ f ∈ ball f₀ δ, ∀ t, Θ f t = G (f t)) :
     ContDiffAt 𝕜 n Θ f₀ := by
@@ -270,8 +282,9 @@ theorem contDiffAt_of_forall_apply_eq {n : ℕ} (hG : TauCeti.UniformContDiffOn 
       (fun G' hG'n {_} {_} hδ' hf₀' hΘ' ↦
         contDiffAt_of_uniformContDiffOn_aux hG'n hδ' hf₀' hΘ')
 
-/-- **A superposition operator is `C^n`.** Let `G` be Lipschitz and uniformly `C^n` on `s`. If the
-values of `f₀` stay a distance `δ > 0` inside `s`, then `f ↦ G ∘ f` is `C^n` at `f₀`. -/
+/-- *A superposition operator is $`C^n`.* Let {lean}`G` be Lipschitz and uniformly $`C^n` on
+{lean}`s`. If the values of {lean}`f₀` stay a distance $`\delta > 0` inside {lean}`s`, then
+$`f \mapsto G \circ f` is $`C^n` at {lean}`f₀`. -/
 theorem contDiffAt_comp_of_uniformContDiffOn (hG : LipschitzWith C G) {n : ℕ}
     (hGn : TauCeti.UniformContDiffOn 𝕜 n G s) (hδ : 0 < δ) (hf₀ : ∀ t, ball (f₀ t) δ ⊆ s) :
     ContDiffAt 𝕜 n (comp G hG) f₀ :=
@@ -279,19 +292,21 @@ theorem contDiffAt_comp_of_uniformContDiffOn (hG : LipschitzWith C G) {n : ℕ}
 
 variable {G' : X → X →L[𝕜] Y}
 
-/-- **A superposition operator is `C¹`.** Let `G` be Lipschitz, with derivative `G' x` at every
-point `x` of `s`, where `G'` is uniformly continuous on `s`. If the values of `f₀` stay a distance
-`δ > 0` inside `s`, then the map `f ↦ G ∘ f` is continuously differentiable at `f₀`. -/
+/-- *A superposition operator is $`C^1`.* Let {lean}`G` be Lipschitz, with derivative $`G'(x)` at
+every point $`x` of {lean}`s`, where {lean}`G'` is uniformly continuous on {lean}`s`. If the values
+of {lean}`f₀` stay a distance $`\delta > 0` inside {lean}`s`, then the map $`f \mapsto G \circ f` is
+continuously differentiable at {lean}`f₀`. -/
 theorem contDiffAt_comp (hG : LipschitzWith C G) (hGs : ∀ x ∈ s, HasFDerivAt G (G' x) x)
     (hG' : UniformContinuousOn G' s) (hδ : 0 < δ) (hf₀ : ∀ t, ball (f₀ t) δ ⊆ s) :
     ContDiffAt 𝕜 1 (comp G hG) f₀ := by
   exact contDiffAt_comp_of_uniformContDiffOn hG (hG.uniformContDiffOn_one hGs hG') hδ hf₀
 
-/-- **A superposition operator is `C¹`, global form.** If `G` is Lipschitz and differentiable
-everywhere, with a derivative `G'` that is uniformly continuous on every ball about `0`, then
-`f ↦ G ∘ f` is continuously differentiable on the bounded continuous functions. Since each
-bounded continuous `f₀` takes values in a ball, uniform continuity of `G'` on bounded sets
-suffices; it holds for instance when `X` is finite-dimensional and `G'` is continuous. -/
+/-- *A superposition operator is $`C^1`, global form.* If {lean}`G` is Lipschitz and differentiable
+everywhere, with a derivative {lean}`G'` that is uniformly continuous on every ball about $`0`, then
+$`f \mapsto G \circ f` is continuously differentiable on the bounded continuous functions. Since
+each bounded continuous $`f_0` takes values in a ball, uniform continuity of {lean}`G'` on bounded
+sets suffices; it holds for instance when {lean}`X` is finite-dimensional and {lean}`G'` is
+continuous. -/
 theorem contDiff_comp (hG : LipschitzWith C G) (hGs : ∀ x, HasFDerivAt G (G' x) x)
     (hG' : ∀ r, UniformContinuousOn G' (ball 0 r)) :
     ContDiff 𝕜 1 (comp G hG : (α →ᵇ X) → α →ᵇ Y) :=
@@ -299,10 +314,11 @@ theorem contDiff_comp (hG : LipschitzWith C G) (hGs : ∀ x, HasFDerivAt G (G' x
     contDiffAt_comp hG (fun x _ ↦ hGs x) (hG' (‖f₀‖ + 1)) one_pos fun t ↦
       ball_subset_ball' <| by rw [dist_zero_right]; linarith [norm_coe_le_norm f₀ t]
 
-/-- **Superposition by a parametrized family is jointly `C^n`.** Let `H c` be a Lipschitz map
-for every parameter `c`, with a common constant, and suppose that `(c, x) ↦ H c x` is uniformly
-`C^n` on a set `u` (`TauCeti.UniformContDiffOn`). If the points `(c₀, f₀ t)` stay a distance
-`δ > 0` inside `u`, then `(c, f) ↦ H c ∘ f` is `C^n` at `(c₀, f₀)` for the sup norm. -/
+/-- *Superposition by a parametrized family is jointly $`C^n`.* Let $`H(c)` be a Lipschitz map for
+every parameter $`c`, with a common constant, and suppose that $`(c, x) \mapsto H c x` is uniformly
+$`C^n` on a set {lean}`u` ({name}`TauCeti.UniformContDiffOn`). If the points $`(c_0, f_0 t)` stay a
+distance $`\delta > 0` inside {lean}`u`, then $`(c, f) \mapsto H c \circ f` is $`C^n` at
+$`(c_0, f_0)` for the sup norm. -/
 theorem contDiffAt_prod_comp_of_uniformContDiffOn {Λ : Type*} [NormedAddCommGroup Λ]
     [NormedSpace 𝕜 Λ] {H : Λ → X → Y} (hH : ∀ c, LipschitzWith C (H c)) {n : ℕ}
     {u : Set (Λ × X)} (hHn : TauCeti.UniformContDiffOn 𝕜 n (fun p : Λ × X ↦ H p.1 p.2) u)
@@ -358,10 +374,10 @@ open scoped ContDiff
 
 variable {α 𝕜 : Type*} [TopologicalSpace α] [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜]
 
-/-- **Superposition by a `C^n` map near a function with values in a compact set.** If `G` is `C^n`
-and the values of `f₀` stay a distance `δ > 0` inside a compact set `K`, then an operator on the
-bounded continuous functions that is the superposition `f ↦ G ∘ f` on the ball of radius `δ` about
-`f₀` is `C^n` at `f₀`. -/
+/-- *Superposition by a $`C^n` map near a function with values in a compact set.* If {lean}`G` is
+$`C^n` and the values of {lean}`f₀` stay a distance $`\delta > 0` inside a compact set {lean}`K`,
+then an operator on the bounded continuous functions that is the superposition
+$`f \mapsto G \circ f` on the ball of radius {lean}`δ` about {lean}`f₀` is $`C^n` at {lean}`f₀`. -/
 theorem exists_contDiffAt_forall_apply_eq {X Y : Type*} [NormedAddCommGroup X] [NormedSpace 𝕜 X]
     [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] {G : X → Y} {n : ℕ} (hG : ContDiff 𝕜 n G)
     {K : Set X} (hK : IsCompact K) {f₀ : α →ᵇ X} {δ : ℝ} (hδ : 0 < δ)
@@ -378,9 +394,10 @@ variable {X Y Z : Type*} [NormedAddCommGroup X] [NormedSpace 𝕜 X] [ProperSpac
   [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] [ProperSpace Y] [NormedAddCommGroup Z]
   [NormedSpace 𝕜 Z]
 
-/-- **Smooth families of bounded continuous functions.** Let `G : X × Y → Z` be smooth, for proper
-spaces `X` and `Y`, and let `ρ : α → Y` be continuous with values in the closed ball of radius `R`.
-Then `c ↦ (t ↦ G (c, ρ t))` is a smooth family of bounded continuous functions for the sup norm. -/
+/-- *Smooth families of bounded continuous functions.* Let $`G : X \times Y \to Z` be smooth, for
+proper spaces {lean}`X` and {lean}`Y`, and let $`\rho : \alpha \to Y` be continuous with values in
+the closed ball of radius {lean}`R`. Then $`c \mapsto (t \mapsto G(c, \rho(t)))` is a smooth family
+of bounded continuous functions for the sup norm. -/
 theorem exists_contDiff_apply_eq {G : X × Y → Z} (hG : ContDiff 𝕜 ∞ G) {ρ : α → Y}
     (hρ : Continuous ρ) {R : ℝ} (hρR : ∀ t, ‖ρ t‖ ≤ R) :
     ∃ Ψ : X → α →ᵇ Z, ContDiff 𝕜 ∞ Ψ ∧ ∀ c t, Ψ c t = G (c, ρ t) := by

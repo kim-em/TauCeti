@@ -7,21 +7,24 @@ module
 
 public import TauCeti.Analysis.Calculus.InverseFunctionTheorem
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Charts out of a product
 
-Let `g : E × F → G` be a map out of a product. Its derivative at a point splits into the
-derivatives of its two slices, `Dg (x, y) = D(g(·, y)) x + D(g(x, ·)) y`, so the inverse function
-theorem applies to `g` as soon as this split tangent map is bijective.
+Let $`g : E \times F \to G` be a map out of a product. Its derivative at a point splits into the
+derivatives of its two slices, $`Dg(x, y) = D(g(\cdot, y))(x) + D(g(x, \cdot))(y)`, so the inverse
+function theorem applies to $`g` as soon as this split tangent map is bijective.
 
 ## Main results
 
-* `ContDiffOn.exists_openPartialHomeomorph_of_bijective_coprod`: a `C^ℓ` map (`1 ≤ ℓ`) on an open
-  set `S ∋ p₀` of a product of Banach spaces, whose tangent map
-  `(x, y) ↦ D(g(·, p₀.2)) x + W y` is bijective, where `W` is the derivative of the slice
-  `g(p₀.1, ·)`, restricts to a partial homeomorphism around `p₀` with source in `S`, which is `C^ℓ`
-  with `C^ℓ` inverse.
+* {forward}`ContDiffOn.exists_openPartialHomeomorph_of_bijective_coprod`: a $`C^{\mathcal{l}}` map
+  ($`1 \le \mathcal{l}`) on an open set $`S \ni p_0` of a product of Banach spaces, whose tangent
+  map $`(x, y) \mapsto D(g(\cdot, (p_0)_2))(x) + W(y)` is bijective, where $`W` is the derivative of
+  the slice $`g((p_0)_1, \cdot)`, restricts to a partial homeomorphism around $`p_0` with source in
+  $`S`, which is $`C^{\mathcal{l}}` with $`C^{\mathcal{l}}` inverse.
 -/
 
 public noncomputable section
@@ -35,11 +38,12 @@ variable {𝕂 : Type*} [RCLike 𝕂] {E F G : Type*} [NormedAddCommGroup E] [No
   [CompleteSpace E] [NormedAddCommGroup F] [NormedSpace 𝕂 F] [CompleteSpace F]
   [NormedAddCommGroup G] [NormedSpace 𝕂 G] [CompleteSpace G]
 
-/-- **The inverse function theorem out of a product.** Let `g` be `C^ℓ` on an open set `S ∋ p₀`,
-with `1 ≤ ℓ`, let the slice `y ↦ g (p₀.1, y)` have derivative `W` at `p₀.2`, and let the tangent
-map `(x, y) ↦ Dₛ x + W y` be bijective, where `Dₛ` is the derivative at `p₀.1` of the slice
-`x ↦ g (x, p₀.2)`. Then `g` restricts to a partial homeomorphism around `p₀` with source in `S`,
-which is `C^ℓ` with `C^ℓ` inverse. -/
+/-- *The inverse function theorem out of a product.* Let {lean}`g` be $`C^{\mathcal{l}}` on an open
+set $`S \ni p_0`, with $`1 \le \mathcal{l}`, let the slice {lean}`fun y ↦ g (p₀.1, y)` have
+derivative {lean}`W` at {lean}`p₀.2`, and let the tangent map $`(x, y) \mapsto D_s x + W y` be
+bijective, where $`D_s` is the derivative at {lean}`p₀.1` of the slice {lean}`fun x ↦ g (x, p₀.2)`.
+Then {lean}`g` restricts to a partial homeomorphism around {lean}`p₀` with source in {lean}`S`,
+which is $`C^{\mathcal{l}}` with $`C^{\mathcal{l}}` inverse. -/
 theorem ContDiffOn.exists_openPartialHomeomorph_of_bijective_coprod {g : E × F → G}
     {S : Set (E × F)} {p₀ : E × F} {ℓ : ℕ∞ω} (hg : ContDiffOn 𝕂 ℓ g S) (hS : IsOpen S)
     (hp₀ : p₀ ∈ S) (hℓ : 1 ≤ ℓ) {W : F →L[𝕂] G} (hW : HasFDerivAt (fun y ↦ g (p₀.1, y)) W p₀.2)

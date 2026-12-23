@@ -15,56 +15,62 @@ import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.FDeriv.Remainder
 import TauCeti.Analysis.Calculus.Taylor.Basic
 import TauCeti.LinearAlgebra.LinearMap.Coprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximate solutions of every finite order of a family of equations
 
-Let `F : ℝ × E → G` be a family of equations `F (h, x) = 0` in a small parameter `h`, with a
-solution `x₀` at `h = 0`. When the derivative `Λ` of `x ↦ F (0, x)` at `x₀` is onto, the solution
-can be continued to every finite order in `h`: for each `N`, if `F` is `C^(N+1)` at `(0, x₀)`, there
-is a polynomial profile `x(h) = x₀ + ∑_{i < N} h^(i+1) xᵢ` with residual `F (h, x(h)) = O(h^(N+1))`
-(`TauCeti.exists_isBigO_pow_of_surjective`). No complement of the kernel of `Λ` and no continuity
-of a right inverse is needed, and neither `E` nor `G` need be complete: only finitely many
-coefficients are chosen, each a preimage under `Λ`.
+Let $`F : \mathbb{R} \times E \to G` be a family of equations $`F(h, x) = 0` in a small parameter
+$`h`, with a solution $`x_0` at $`h = 0`. When the derivative $`\Lambda` of $`x \mapsto F (0, x)` at
+$`x_0` is onto, the solution can be continued to every finite order in $`h`: for each $`N`, if $`F`
+is $`C^{N+1}` at $`(0, x_0)`, there is a polynomial profile $`x(h) = x_0 + \sum_{i < N} h^{i+1} x_i`
+with residual $`F (h, x(h)) = O(h^{N+1})` ({forward}`TauCeti.exists_isBigO_pow_of_surjective`). No
+complement of the kernel of $`\Lambda` and no continuity of a right inverse is needed, and neither
+$`E` nor $`G` need be complete: only finitely many coefficients are chosen, each a preimage under
+$`\Lambda`.
 
-The profile is built one order at a time. If the profile of order `N` has residual
-`Φ(h) = O(h^(N+1))`, Taylor's theorem identifies its leading coefficient,
-`Φ(h) = h^(N+1) c + O(h^(N+2))` with `c = Φ^(N+1)(0) / (N+1)!`
-(`TauCeti.isBigO_sub_pow_smul_iteratedDeriv`), because a polynomial of degree `≤ N` that is
-`O(h^(N+1))` vanishes (`TauCeti.eq_zero_of_isBigO_sum_pow_smul`). The correction
-`h^(N+1) y` with `Λ y = -c` cancels that coefficient: since `F` is `C²`, the residual changes by
-`h^(N+1) Λ y` up to a remainder bounded by the size `O(h)` of the profile's displacement times the
-size `O(h^(N+1))` of the correction (`TauCeti.isBigO_sub_sub_pow_smul_fderiv`, from the uniform
-quadratic remainder `ContDiffAt.exists_pos_forall_norm_sub_sub_fderiv_sub_le_mul`).
+The profile is built one order at a time. If the profile of order $`N` has residual
+$`\Phi(h) = O(h^{N+1})`, Taylor's theorem identifies its leading coefficient,
+$`\Phi(h) = h^{N+1} c + O(h^{N+2})` with $`c = \Phi^{N+1}(0) / (N+1)!`
+({name}`TauCeti.isBigO_sub_pow_smul_iteratedDeriv`), because a polynomial of degree $`\le N` that is
+$`O(h^{N+1})` vanishes
+({name (scope := "TauCeti.Analysis.Asymptotics.TruncatedPowerSeries")}`TauCeti.eq_zero_of_isBigO_sum_pow_smul`).
+The correction $`h^{N+1} y` with $`\Lambda y = -c` cancels that coefficient: since $`F` is $`C^2`,
+the residual changes by $`h^{N+1} \Lambda y` up to a remainder bounded by the size $`O(h)` of the
+profile's displacement times the size $`O(h^{N+1})` of the correction
+({forward}`TauCeti.isBigO_sub_sub_pow_smul_fderiv`, from the uniform quadratic remainder
+{name}`ContDiffAt.exists_pos_forall_norm_sub_sub_fderiv_sub_le_mul`).
 
-**The slow-first recursion.** In Taubes's construction of approximate Seiberg–Witten solutions near
-a pseudoholomorphic curve, the unknown splits into a slow variable `σ` (a divisor of vortex
-zeros) and a fast variable `u`, and the target into a fast and a slow part through a fixed map
-`P` and its complement `1 - P`. The derivative is block triangular in the following sense: the
-fast column `∂_u F` reaches the whole fast part `P y`, and the slow column `∂_σ F`, read in the
-slow part, reaches the whole slow part `y - P y`. Each order is then solved slow first: the slow
-correction `τ` cancels the slow part of the coefficient, and the fast correction `g` cancels the
-fast part of the coefficient as changed by `τ`
-(`LinearMap.surjective_coprod_of_forall_exists_eq`). This gives profiles in both variables to every
-finite order (`TauCeti.exists_isBigO_pow_of_forall_exists_eq`). For an equation
-`S(h, σ, f) = 0` with `S(0, σ, 0) = 0` and fast variable `f = O(h)`, these statements apply to the
-normalized equation `F(h, σ, u) = h⁻¹ S(h, σ, h u)`, once it is extended across `h = 0` to a map
-that is `C^(N+1)` at the base point.
+*The slow-first recursion.* In Taubes's construction of approximate Seiberg–Witten solutions near a
+pseudoholomorphic curve, the unknown splits into a slow variable $`\sigma` (a divisor of vortex
+zeros) and a fast variable $`u`, and the target into a fast and a slow part through a fixed map $`P`
+and its complement $`1 - P`. The derivative is block triangular in the following sense: the fast
+column $`\partial_u F` reaches the whole fast part $`P(y)`, and the slow column
+$`\partial_\sigma F`, read in the slow part, reaches the whole slow part $`y - P(y)`. Each order is
+then solved slow first: the slow correction $`\tau` cancels the slow part of the coefficient, and
+the fast correction $`g` cancels the fast part of the coefficient as changed by $`\tau`
+({name}`LinearMap.surjective_coprod_of_forall_exists_eq`). This gives profiles in both variables to
+every finite order ({forward}`TauCeti.exists_isBigO_pow_of_forall_exists_eq`). For an equation
+$`S(h, \sigma, f) = 0` with $`S(0, \sigma, 0) = 0` and fast variable $`f = O(h)`, these statements
+apply to the normalized equation $`F(h, \sigma, u) = h^{-1} S(h, \sigma, h u)`, once it is extended
+across $`h = 0` to a map that is $`C^{N+1}` at the base point.
 
 ## Main results
 
-* `TauCeti.isBigO_sub_sub_pow_smul_fderiv`: correcting a curve through `x₀` by `h^(j+1) y` changes
-  the residual by `h^(j+1) Λ y + O(h^(j+2))`.
-* `TauCeti.exists_isBigO_pow_of_surjective`: polynomial profiles with residual `O(h^(N+1))` when
-  the derivative in the unknown is onto.
-* `TauCeti.exists_isBigO_pow_of_forall_exists_eq`: profiles of every finite order for a slow and a
-  fast variable, under the slow-first hypotheses.
+* {forward}`TauCeti.isBigO_sub_sub_pow_smul_fderiv`: correcting a curve through $`x_0` by
+  $`h^{j+1} y` changes the residual by $`h^{j+1} \Lambda y + O(h^{j+2})`.
+* {forward}`TauCeti.exists_isBigO_pow_of_surjective`: polynomial profiles with residual
+  $`O(h^{N+1})` when the derivative in the unknown is onto.
+* {forward}`TauCeti.exists_isBigO_pow_of_forall_exists_eq`: profiles of every finite order for a
+  slow and a fast variable, under the slow-first hypotheses.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
-* C. H. Taubes, *GR = SW: Counting curves and connections*, J. Differential Geom. 52 (1999),
+* C. H. Taubes, _GR = SW: Counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609.
 -/
 
@@ -80,7 +86,7 @@ section Profile
 variable {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup G]
   [NormedSpace ℝ G]
 
-/-- The base solution has residual `F (h, x₀) = O(h)`. -/
+/-- The base solution has residual $`F (h, x_0) = O(h)`. -/
 private theorem isBigO_apply_zero_pow_one {F : ℝ × E → G} {x₀ : E}
     (hF : DifferentiableAt ℝ F (0, x₀)) (h₀ : F (0, x₀) = 0) :
     (fun h : ℝ ↦ F (h, x₀)) =O[𝓝 0] fun h ↦ h ^ 1 := by
@@ -91,9 +97,10 @@ private theorem isBigO_apply_zero_pow_one {F : ℝ × E → G} {x₀ : E}
   · intro h
     simp [h₀]
 
-/-- **The linearized change of the residual.** Let `F` be `C²` at `(0, x₀)` and let `X` be a curve
-through `x₀` at `h = 0`, differentiable there. Correcting `X` by `h^(j+1) y` changes the residual
-by `h^(j+1) Λ y`, where `Λ` is the derivative of `x ↦ F (0, x)` at `x₀`, up to `O(h^(j+2))`. -/
+/-- *The linearized change of the residual.* Let {lean}`F` be $`C^2` at $`(0, x_0)` and let
+{lean}`X` be a curve through {lean}`x₀` at $`h = 0`, differentiable there. Correcting {lean}`X` by
+$`h^{j+1} y` changes the residual by $`h^{j+1} \Lambda y`, where $`\Lambda` is the derivative of
+$`x \mapsto F (0, x)` at {lean}`x₀`, up to $`O(h^{j+2})`. -/
 theorem isBigO_sub_sub_pow_smul_fderiv {F : ℝ × E → G} {x₀ : E}
     (hF : ContDiffAt ℝ 2 F (0, x₀)) {X : ℝ → E} (hX : DifferentiableAt ℝ X 0) (hX0 : X 0 = x₀)
     (j : ℕ) (y : E) :
@@ -142,9 +149,9 @@ theorem isBigO_sub_sub_pow_smul_fderiv {F : ℝ × E → G} {x₀ : E}
         · exact max_le_add_of_nonneg (norm_nonneg _) (norm_nonneg _)
     _ = |L| * ‖y‖ * ((‖a h‖ + ‖b h‖) * ‖h ^ (j + 1)‖) := by ring
 
-/-- **One order of the approximate solution.** If the profile `X` has residual `O(h^(N+1))`, the
-correction `h^(N+1) y`, where `y` is a preimage under the slice derivative of minus the leading
-coefficient of the residual, gives a residual `O(h^(N+2))`. -/
+/-- *One order of the approximate solution.* If the profile {lean}`X` has residual $`O(h^{N+1})`,
+the correction $`h^{N+1} y`, where {lean}`y` is a preimage under the slice derivative of minus the
+leading coefficient of the residual, gives a residual $`O(h^{N+2})`. -/
 private theorem isBigO_add_pow_smul {F : ℝ × E → G} {x₀ : E} {N : ℕ}
     (hF : ContDiffAt ℝ (N + 2) F (0, x₀)) {X : ℝ → E} (hX : ContDiff ℝ (N + 2) X)
     (hX0 : X 0 = x₀) (hXres : (fun h ↦ F (h, X h)) =O[𝓝 0] fun h ↦ h ^ (N + 1)) {y : E}
@@ -165,9 +172,10 @@ private theorem isBigO_add_pow_smul {F : ℝ × E → G} {x₀ : E} {N : ℕ}
   rw [hy, smul_neg]
   abel
 
-/-- **Approximate implicit function theorem.** Let `F (0, x₀) = 0`, and let the derivative of
-`x ↦ F (0, x)` at `x₀` be onto. If `F` is `C^(N+1)` at `(0, x₀)`, there is a polynomial profile
-`x(h) = x₀ + ∑_{i < N} h^(i+1) xᵢ` along which `F (h, x(h)) = O(h^(N+1))` as `h → 0`. -/
+/-- *Approximate implicit function theorem.* Let {lean}`F (0, x₀) = 0`, and let the derivative of
+$`x \mapsto F (0, x)` at {lean}`x₀` be onto. If {lean}`F` is $`C^{N+1}` at $`(0, x_0)`, there is a
+polynomial profile $`x(h) = x_0 + \sum_{i < N} h^{i+1} x_i` along which $`F (h, x(h)) = O(h^{N+1})`
+as $`h \to 0`. -/
 theorem exists_isBigO_pow_of_surjective {F : ℝ × E → G} {x₀ : E} {n : WithTop ℕ∞} {N : ℕ}
     (hF : ContDiffAt ℝ n F (0, x₀)) (hN : N + 1 ≤ n) (h₀ : F (0, x₀) = 0)
     (hsurj : Function.Surjective (fderiv ℝ (fun x ↦ F (0, x)) x₀)) :
@@ -200,13 +208,14 @@ section SlowFirstProfile
 variable {C D Y : Type*} [NormedAddCommGroup C] [NormedSpace ℝ C] [NormedAddCommGroup D]
   [NormedSpace ℝ D] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/-- **Profiles of every finite order by the slow-first recursion.** Let `F (0, (σ₀, u₀)) = 0` for
-a slow variable `σ ∈ C` and a fast variable `u ∈ D`, and let `P : Y → Y` be a linear map splitting
-the target into a fast part `P y` and a slow part `y - P y`. Suppose that the fast partial
-derivative `∂_u F` at `(0, (σ₀, u₀))` reaches every fast part, and that the slow partial derivative
-`∂_σ F`, read in the slow part, reaches every slow part. If `F` is `C^(N+1)` at `(0, (σ₀, u₀))`,
-there are polynomial profiles `σ(h) = σ₀ + ∑_{i < N} h^(i+1) σᵢ` and
-`u(h) = u₀ + ∑_{i < N} h^(i+1) uᵢ` along which `F (h, (σ(h), u(h))) = O(h^(N+1))` as `h → 0`. -/
+/-- *Profiles of every finite order by the slow-first recursion.* Let {lean}`F (0, (σ₀, u₀)) = 0`
+for a slow variable $`\sigma \in C` and a fast variable $`u \in D`, and let $`P : Y \to Y` be a
+linear map splitting the target into a fast part $`P(y)` and a slow part $`y - P(y)`. Suppose that
+the fast partial derivative $`\partial_u F` at $`(0, (\sigma_0, u_0))` reaches every fast part, and
+that the slow partial derivative $`\partial_\sigma F`, read in the slow part, reaches every slow
+part. If {lean}`F` is $`C^{N+1}` at $`(0, (\sigma_0, u_0))`, there are polynomial profiles
+$`\sigma(h) = \sigma_0 + \sum_{i < N} h^{i+1} \sigma_i` and $`u(h) = u_0 + \sum_{i < N} h^{i+1} u_i`
+along which $`F (h, (\sigma(h), u(h))) = O(h^{N+1})` as $`h \to 0`. -/
 theorem exists_isBigO_pow_of_forall_exists_eq {F : ℝ × (C × D) → Y} {σ₀ : C} {u₀ : D}
     {n : WithTop ℕ∞} {N : ℕ} (hF : ContDiffAt ℝ n F (0, (σ₀, u₀))) (hN : N + 1 ≤ n)
     (h₀ : F (0, (σ₀, u₀)) = 0) (P : Y →ₗ[ℝ] Y)

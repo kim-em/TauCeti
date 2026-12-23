@@ -15,15 +15,20 @@ import TauCeti.Analysis.Calculus.Taylor.Pairing.Basic
 import TauCeti.Analysis.Normed.Module.Basic
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.Lp.Integral.ClosedBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of iterated-gradient fields
 
-Orthonormal-basis integral expansions (`TauCeti.setIntegral_clm_apply_eq_sum_evalTupleL_rankOne`,
-`TauCeti.setIntegral_fullContractL_sub_mul_eq_sum`), spatial Fréchet differentiation
-(`TauCeti.fderiv_setIntegral_fullContractL_sub_mul_eq`), and uniform `Lᵖ → L^∞` diameter and
-chunkiness bounds (`TauCeti.norm_setIntegral_fullContractL_sub_mul_le`) for `IteratedGradient`
-fields, without Sobolev or weak-derivative hypotheses.
+Orthonormal-basis integral expansions
+({forward}`TauCeti.setIntegral_clm_apply_eq_sum_evalTupleL_rankOne`,
+{forward}`TauCeti.setIntegral_fullContractL_sub_mul_eq_sum`), spatial Fréchet differentiation
+({forward}`TauCeti.fderiv_setIntegral_fullContractL_sub_mul_eq`), and uniform $`L^p \to L^{\infty}`
+diameter and chunkiness bounds ({forward}`TauCeti.norm_setIntegral_fullContractL_sub_mul_le`) for
+{forward_lean (ns := TauCeti)}`IteratedGradient` fields, without Sobolev or weak-derivative
+hypotheses.
 -/
 
 public section
@@ -40,7 +45,7 @@ section
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [MeasurableSpace E] [OpensMeasurableSpace E]
 
-/-- **Orthonormal-basis integral expansion for operator-valued pairings of iterated gradients.** -/
+/-- *Orthonormal-basis integral expansion for operator-valued pairings of iterated gradients.* -/
 theorem setIntegral_clm_apply_eq_sum_evalTupleL_rankOne
     {F ι : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) {μ : Measure E} {s : Set E} (m : ℕ)
@@ -93,7 +98,7 @@ theorem setIntegral_fullContractL_sub_mul_eq_sum
   dsimp only [Φ]; simp only [smul_apply, smul_eq_mul, fullContractL_rankOne, Function.comp_apply]
   ring
 
-/-- Spatial Fréchet derivative of a shifted full-contraction integral expanded along `b`. -/
+/-- Spatial Fréchet derivative of a shifted full-contraction integral expanded along {lean}`b`. -/
 theorem fderiv_setIntegral_fullContractL_sub_mul_eq
     {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E) {μ : Measure E} {s : Set E} (m : ℕ)
     {G : E → IteratedGradient E m} (hG : LocallyIntegrableOn G s μ)
@@ -141,7 +146,8 @@ theorem fderiv_setIntegral_fullContractL_sub_mul_eq
 
 end
 
-/-- **Uniform `Lᵖ(Ω) → L^∞(closure Ω)` diameter and chunkiness bound for contracted fields.** -/
+/-- *Uniform $`L^p(\Omega) \to L^{\infty}(\operatorname{closure}(\Omega))` diameter and chunkiness
+bound for contracted fields.* -/
 theorem norm_setIntegral_fullContractL_sub_mul_le
     {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]

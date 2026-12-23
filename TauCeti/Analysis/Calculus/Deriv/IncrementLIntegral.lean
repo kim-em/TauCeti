@@ -12,25 +12,28 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import TauCeti.Analysis.ODE.Gronwall.InnerDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Taylor remainder bounded by the lower integral of the second derivative
 
-If a curve `f : ℝ → E` in a real normed space has derivative `f'` and `f'` has derivative
-`f''` on `[a, b]`, then
+If a curve $`f : \mathbb{R} \to E` in a real normed space has derivative $`f'` and $`f'` has
+derivative $`f''` on $`[a, b]`, then
 
-`‖f b - f a - (b - a) f'(b)‖ ≤ (b - a) ∫ₐᵇ ‖f''‖`
+$`\|f(b) - f(a) - (b - a) f'(b)\| \le (b - a) \int_a^b \|f''\|`
 
-(`TauCeti.eNorm_sub_sub_smul_le_mul_lintegral`). This is the consistency error of a backward
-difference quotient, the local truncation error of the backward Euler method. The bound is in
-`ℝ≥0∞` with a lower Lebesgue integral, so `f''` need be neither continuous, measurable nor
-integrable.
+({forward}`TauCeti.eNorm_sub_sub_smul_le_mul_lintegral`). This is the consistency error of a
+backward difference quotient, the local truncation error of the backward Euler method. The bound is
+in $`\mathbb{R}\ge0\infty` with a lower Lebesgue integral, so $`f''` need be neither continuous,
+measurable nor integrable.
 
 ## Proof route
 
-The Taylor remainder `f x - f a - (x - a) f'(x)` vanishes at `a` and has derivative
-`-(x - a) f''(x)`, of norm at most `(b - a) ‖f''(x)‖`, and its increment is bounded by the lower
-integral of the norm of its derivative (`TauCeti.enorm_sub_le_lintegral_of_hasDerivWithinAt`).
+The Taylor remainder $`f(x) - f(a) - (x - a) f'(x)` vanishes at $`a` and has derivative
+$`-(x - a) f''(x)`, of norm at most $`(b - a) \|f''(x)\|`, and its increment is bounded by the lower
+integral of the norm of its derivative ({name}`TauCeti.enorm_sub_le_lintegral_of_hasDerivWithinAt`).
 -/
 
 public section
@@ -42,9 +45,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **The Taylor remainder at the right end point.** If `f` has derivative `f'` and `f'` has
-derivative `f''` within `[a, b]` at every point of `[a, b]`, then
-`‖f b - f a - (b - a) f'(b)‖ ≤ (b - a) ∫ₐᵇ ‖f''‖`. -/
+/-- *The Taylor remainder at the right end point.* If {lean}`f` has derivative {lean}`f'` and
+{lean}`f'` has derivative {lean}`f''` within $`[a, b]` at every point of $`[a, b]`, then
+$`\|f(b) - f(a) - (b - a) f'(b)\| \le (b - a) \int_a^b \|f''\|`. -/
 theorem eNorm_sub_sub_smul_le_mul_lintegral {f f' f'' : ℝ → E} {a b : ℝ} (hab : a ≤ b)
     (hf : ∀ x ∈ Icc a b, HasDerivWithinAt f (f' x) (Icc a b) x)
     (hf' : ∀ x ∈ Icc a b, HasDerivWithinAt f' (f'' x) (Icc a b) x) :

@@ -16,85 +16,99 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.FDerivApply
 import TauCeti.Analysis.Calculus.ParametricFDeriv
 import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Iterated coordinate derivatives on `ℝⁿ`
+# Iterated coordinate derivatives on $`\mathbb{R}^n`
 
-For a function `f : ℝⁿ → A` and a word `α = [j₁, …, jₖ]` of coordinate indices,
-`TauCeti.coordinateDeriv α f = ∂_{j₁} ⋯ ∂_{jₖ} f` is the iterated partial derivative, the
-innermost derivative being taken in the direction of the last letter. Multi-index estimates
-such as the symbol estimates `‖∂_x^α ∂_ξ^β a(x, ξ)‖ ≤ C ⟨ξ⟩^(m - |β|)` of pseudodifferential
-calculus are stated with this operation, the length of the word being the order of the
-derivative.
+For a function $`f : \mathbb{R}^n \to A` and a word $`\alpha = [j_1, \ldots, j_k]` of coordinate
+indices, $`\operatorname{coordinateDeriv}(\alpha, f) = \partial_{j_1} \cdots \partial_{j_k} f` is
+the iterated partial derivative, the innermost derivative being taken in the direction of the last
+letter. Multi-index estimates such as the symbol estimates
+$`\|\partial_x^\alpha \partial_\xi^\beta a(x, \xi)\| \le C \langle\xi\rangle^{m - |\beta|}` of
+pseudodifferential calculus are stated with this operation, the length of the word being the order
+of the derivative.
 
-For a smooth function, `coordinateDeriv α f x` is the `k`-th Fréchet derivative evaluated on the
-corresponding standard basis vectors (`TauCeti.coordinateDeriv_eq_iteratedFDeriv`), so it is
-bounded by the norm of `iteratedFDeriv`; conversely the norm of the `k`-th Fréchet derivative is
-at most the sum of the norms of the coordinate derivatives along the words of length `k`
-(`TauCeti.norm_iteratedFDeriv_le_sum_coordinateDeriv`), which gives a Leibniz bound for
-products with a scalar function (`TauCeti.norm_coordinateDeriv_smul_le`). It is additive and
-homogeneous in `f`. Smoothness is preserved, also jointly in an additional parameter
-(`ContDiff.coordinateDeriv_snd`, `ContDiff.coordinateDeriv_fst`). For a smooth function of two
-variables, iterated coordinate derivatives in the two variables commute
-(`TauCeti.coordinateDeriv_coordinateDeriv_comm`), and so do two coordinate derivatives of a `C²`
-function of one variable (`TauCeti.coordinateDeriv_pair_comm`), by the symmetry of second
-derivatives.
+For a smooth function, $`\operatorname{coordinateDeriv}(\alpha, f, x)` is the $`k`-th Fréchet
+derivative evaluated on the corresponding standard basis vectors
+({forward}`TauCeti.coordinateDeriv_eq_iteratedFDeriv`), so it is bounded by the norm of
+{name}`iteratedFDeriv`; conversely the norm of the $`k`-th Fréchet derivative is at most the sum of
+the norms of the coordinate derivatives along the words of length $`k`
+({forward}`TauCeti.norm_iteratedFDeriv_le_sum_coordinateDeriv`), which gives a Leibniz bound for
+products with a scalar function ({forward}`TauCeti.norm_coordinateDeriv_smul_le`). It is additive
+and homogeneous in $`f`. Smoothness is preserved, also jointly in an additional parameter
+({forward}`ContDiff.coordinateDeriv_snd`, {forward}`ContDiff.coordinateDeriv_fst`). For a smooth
+function of two variables, iterated coordinate derivatives in the two variables commute
+({forward}`TauCeti.coordinateDeriv_coordinateDeriv_comm`), and so do two coordinate derivatives of a
+$`C^2` function of one variable ({forward}`TauCeti.coordinateDeriv_pair_comm`), by the symmetry of
+second derivatives.
 
-For a function `a(x, ξ)` of a position and a frequency, `TauCeti.mixedDeriv α β a x ξ` is the
-mixed derivative `∂_x^α ∂_ξ^β a(x, ξ)`, taking the frequency derivatives first. It is linear in
-smooth `a`. The germ and cutoff lemmas are in `TauCeti.Analysis.Calculus.CoordinateDeriv.Locality`.
-For smooth `a` the order of the two kinds of derivatives does not matter
-(`TauCeti.mixedDeriv_eq_coordinateDeriv_snd`). Conversely, the full Fréchet derivatives of a
-function on `ℝⁿ × ℝⁿ` are bounded by its mixed derivatives
-(`TauCeti.norm_iteratedFDeriv_le_sum_mixedDeriv`).
+For a function $`a(x, \xi)` of a position and a frequency,
+$`\operatorname{mixedDeriv}(\alpha, \beta, a, x, \xi)` is the mixed derivative
+$`\partial_x^\alpha \partial_\xi^\beta a(x, \xi)`, taking the frequency derivatives first. It is
+linear in smooth $`a`. The germ and cutoff lemmas are in
+{module -checked}`TauCeti.Analysis.Calculus.CoordinateDeriv.Locality`. For smooth $`a` the order of
+the two kinds of derivatives does not matter ({forward}`TauCeti.mixedDeriv_eq_coordinateDeriv_snd`).
+Conversely, the full Fréchet derivatives of a function on $`\mathbb{R}^n \times \mathbb{R}^n` are
+bounded by its mixed derivatives ({forward}`TauCeti.norm_iteratedFDeriv_le_sum_mixedDeriv`).
 
-Both satisfy the general Leibniz rule for a continuous bilinear map `B`: the derivative of
-`x ↦ B (f x) (g x)` along a word `α` is the sum, over the pairs `(s, t)` of complementary subwords
-of `α` (`α.sublists'.revzip`), of `B (∂^s f x) (∂^t g x)`
-(`ContinuousLinearMap.coordinateDeriv_of_bilinear`,
-`ContinuousLinearMap.mixedDeriv_of_bilinear`). This is what gives the product estimates of the
-symbol calculus. Its first-order case for a pointwise composition of continuous linear maps is
-`TauCeti.coordinateDeriv_singleton_clm_comp`.
+Both satisfy the general Leibniz rule for a continuous bilinear map $`B`: the derivative of
+$`x \mapsto B(f(x), g(x))` along a word $`\alpha` is the sum, over the pairs $`(s, t)` of
+complementary subwords of $`\alpha` ({forward_lean}`(α : List (Fin n)).sublists'.revzip`), of
+$`B(\partial^s f(x), \partial^t g(x))` ({forward}`ContinuousLinearMap.coordinateDeriv_of_bilinear`,
+{forward}`ContinuousLinearMap.mixedDeriv_of_bilinear`). This is what gives the product estimates of
+the symbol calculus. Its first-order case for a pointwise composition of continuous linear maps is
+{forward}`TauCeti.coordinateDeriv_singleton_clm_comp`.
 
 ## Main declarations
 
-* `TauCeti.CoordinateSpace n`: the Euclidean space `ℝⁿ = EuclideanSpace ℝ (Fin n)`.
-* `TauCeti.coordinateDeriv`: the iterated coordinate derivative along a word of indices.
-* `TauCeti.coordinateDeriv_eq_iteratedFDeriv`: its comparison with `iteratedFDeriv`.
-* `TauCeti.norm_iteratedFDeriv_le_sum_coordinateDeriv`,
-  `TauCeti.norm_iteratedFDeriv_succ_le_sum_coordinateDeriv`: the converse estimates, bounding a
-  Fréchet derivative by coordinate derivatives, or by Fréchet derivatives of the first partial
-  derivatives; `TauCeti.norm_iteratedFDeriv_coordinateDeriv_le`: conversely, a Fréchet
-  derivative of a first partial derivative is bounded by the next Fréchet derivative.
-* `ContDiff.coordinateDeriv_snd`: joint smoothness of partial derivatives in the second variable.
-* `TauCeti.coordinateDeriv_coordinateDeriv_comm`: partial derivatives in different variables
-  commute; `TauCeti.coordinateDeriv_pair_comm`: so do two partial derivatives in one variable.
-* `TauCeti.mixedDeriv`: the mixed position-frequency derivative `∂_x^α ∂_ξ^β`.
-* `TauCeti.mixedDeriv_eq_iteratedFDerivAlong`, `TauCeti.iteratedFDerivAlong_map_mixedDirection`:
-  mixed derivatives are the iterated directional derivatives `TauCeti.iteratedFDerivAlong` along
-  words of position and frequency directions (`TauCeti.mixedDirection`), in any interleaving for
-  smooth functions.
-* `TauCeti.mixedDeriv_eq_iteratedFDeriv`, `TauCeti.mixedDeriv_eq_iteratedFDeriv_append`: its
-  comparison with `iteratedFDeriv` on the directions `TauCeti.mixedDirections`.
-* `TauCeti.norm_iteratedFDeriv_append_le`: the derivative of order `k₁ + k₂` on `k₁` position and
-  `k₂` frequency directions is bounded by the mixed derivatives with `k₁` position and `k₂`
-  frequency derivatives.
-* `TauCeti.mixedDeriv_comp_prodMap`: the chain rule for mixed derivatives of `a ∘ (P × Q)` with
-  linear maps `P` and `Q`, also between spaces of different dimensions, and
-  `TauCeti.exists_bound_mixedDeriv_comp_prodMap`: the resulting symbol-type estimates with the
-  weight `⟨Q ξ⟩`, with one constant for all `P` and `Q` of bounded norm.
-* `TauCeti.mixedDeriv_comp_add_smul`: a frequency dilation `ξ + t v` multiplies a mixed derivative
-  by `t` for each frequency direction.
-* `TauCeti.exists_bound_mixedDeriv_comp_snd`: symbol-type estimates for a position-independent
-  function from estimates of the Fréchet derivatives of its profile.
-* `ContinuousLinearMap.coordinateDeriv_of_bilinear`, `ContinuousLinearMap.mixedDeriv_of_bilinear`:
-  the Leibniz rules.
-* `ContinuousLinearMap.apply_eq_sum_single`, `ContinuousLinearMap.opNorm_le_of_apply_eq_sum`:
-  a continuous linear map on `ℝⁿ` (or on `ℝⁿ × ℝⁿ`) in terms of its values on the standard basis.
-* `TauCeti.fderiv_apply_eq_sum_coordinateDeriv`: the derivative of a function of a position and a
-  frequency in terms of its first-order coordinate derivatives in the two variables.
-* `TauCeti.norm_mixedDeriv_comp_snd_smul_le`: the Leibniz bound for the product `ψ(ξ) a(x, ξ)`
-  with a frequency cutoff.
+* {forward_lean}`TauCeti.CoordinateSpace n`: the Euclidean space $`\mathbb{R}^n`, that is
+  {forward_lean}`EuclideanSpace ℝ (Fin n)`.
+* {forward}`TauCeti.coordinateDeriv`: the iterated coordinate derivative along a word of indices.
+* {forward}`TauCeti.coordinateDeriv_eq_iteratedFDeriv`: its comparison with {name}`iteratedFDeriv`.
+* {forward}`TauCeti.norm_iteratedFDeriv_le_sum_coordinateDeriv`,
+  {forward}`TauCeti.norm_iteratedFDeriv_succ_le_sum_coordinateDeriv`: the converse estimates,
+  bounding a Fréchet derivative by coordinate derivatives, or by Fréchet derivatives of the first
+  partial derivatives; {forward}`TauCeti.norm_iteratedFDeriv_coordinateDeriv_le`: conversely, a
+  Fréchet derivative of a first partial derivative is bounded by the next Fréchet derivative.
+* {forward}`ContDiff.coordinateDeriv_snd`: joint smoothness of partial derivatives in the second
+  variable.
+* {forward}`TauCeti.coordinateDeriv_coordinateDeriv_comm`: partial derivatives in different
+  variables commute; {forward}`TauCeti.coordinateDeriv_pair_comm`: so do two partial derivatives in
+  one variable.
+* {forward}`TauCeti.mixedDeriv`: the mixed position-frequency derivative
+  $`\partial_x^\alpha \partial_\xi^\beta`.
+* {forward}`TauCeti.mixedDeriv_eq_iteratedFDerivAlong`,
+  {forward}`TauCeti.iteratedFDerivAlong_map_mixedDirection`: mixed derivatives are the iterated
+  directional derivatives {name}`TauCeti.iteratedFDerivAlong` along words of position and frequency
+  directions ({forward}`TauCeti.mixedDirection`), in any interleaving for smooth functions.
+* {forward}`TauCeti.mixedDeriv_eq_iteratedFDeriv`,
+  {forward}`TauCeti.mixedDeriv_eq_iteratedFDeriv_append`: its comparison with {name}`iteratedFDeriv`
+  on the directions {forward}`TauCeti.mixedDirections`.
+* {forward}`TauCeti.norm_iteratedFDeriv_append_le`: the derivative of order $`k_1 + k_2` on $`k_1`
+  position and $`k_2` frequency directions is bounded by the mixed derivatives with $`k_1` position
+  and $`k_2` frequency derivatives.
+* {forward}`TauCeti.mixedDeriv_comp_prodMap`: the chain rule for mixed derivatives of
+  $`a \circ (P \times Q)` with linear maps $`P` and $`Q`, also between spaces of different
+  dimensions, and {forward}`TauCeti.exists_bound_mixedDeriv_comp_prodMap`: the resulting symbol-type
+  estimates with the weight $`\langle Q \xi\rangle`, with one constant for all $`P` and $`Q` of
+  bounded norm.
+* {forward}`TauCeti.mixedDeriv_comp_add_smul`: a frequency dilation $`\xi + t v` multiplies a mixed
+  derivative by $`t` for each frequency direction.
+* {forward}`TauCeti.exists_bound_mixedDeriv_comp_snd`: symbol-type estimates for a
+  position-independent function from estimates of the Fréchet derivatives of its profile.
+* {forward}`ContinuousLinearMap.coordinateDeriv_of_bilinear`,
+  {forward}`ContinuousLinearMap.mixedDeriv_of_bilinear`: the Leibniz rules.
+* {forward}`ContinuousLinearMap.apply_eq_sum_single`,
+  {forward}`ContinuousLinearMap.opNorm_le_of_apply_eq_sum`: a continuous linear map on
+  $`\mathbb{R}^n` (or on $`\mathbb{R}^n \times \mathbb{R}^n`) in terms of its values on the standard
+  basis.
+* {forward}`TauCeti.fderiv_apply_eq_sum_coordinateDeriv`: the derivative of a function of a position
+  and a frequency in terms of its first-order coordinate derivatives in the two variables.
+* {forward}`TauCeti.norm_mixedDeriv_comp_snd_smul_le`: the Leibniz bound for the product
+  $`\psi(\xi) a(x, \xi)` with a frequency cutoff.
 -/
 
 public section
@@ -105,13 +119,14 @@ open scoped ContDiff
 
 namespace TauCeti
 
-/-- The Euclidean coordinate space `ℝⁿ`, the model space of the charts of an `n`-manifold. -/
+/-- The Euclidean coordinate space $`\mathbb{R}^n`, the model space of the charts of an
+{lean}`n`-manifold. -/
 abbrev CoordinateSpace (n : ℕ) := EuclideanSpace ℝ (Fin n)
 
 variable {n : ℕ} {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
 
-/-- The iterated coordinate derivative `∂_{j₁} ⋯ ∂_{jₖ} f` along the word `[j₁, …, jₖ]`. The
-derivative in the direction of the last index is taken first. -/
+/-- The iterated coordinate derivative $`\partial_{j_1} \cdots \partial_{j_k} f` along the word
+$`[j_1, \ldots, j_k]`. The derivative in the direction of the last index is taken first. -/
 def coordinateDeriv (indices : List (Fin n)) (f : CoordinateSpace n → A) :
     CoordinateSpace n → A :=
   match indices with
@@ -127,7 +142,7 @@ theorem coordinateDeriv_cons (j : Fin n) (js : List (Fin n)) (f : CoordinateSpac
       fderiv ℝ (coordinateDeriv js f) x (EuclideanSpace.single j 1) := (rfl)
 
 /-- The coordinate derivative along a single index is the derivative in that coordinate direction:
-`∂ⱼ f x = Df(x) eⱼ`. -/
+$`\partial_j f(x) = Df(x) e_j`. -/
 theorem coordinateDeriv_singleton (j : Fin n) (f : CoordinateSpace n → A) (x : CoordinateSpace n) :
     coordinateDeriv [j] f x = fderiv ℝ f x (EuclideanSpace.single j 1) := (rfl)
 
@@ -140,8 +155,8 @@ theorem coordinateDeriv_append (α β : List (Fin n)) (f : CoordinateSpace n →
     funext x
     rw [List.cons_append, coordinateDeriv_cons, coordinateDeriv_cons, ih]
 
-/-- Differentiating the derivative of `f` in the coordinate direction `j` along a word is
-differentiating `f` along the word extended by `j`. -/
+/-- Differentiating the derivative of {lean}`f` in the coordinate direction {lean}`j` along a word
+is differentiating {lean}`f` along the word extended by {lean}`j`. -/
 theorem coordinateDeriv_eq_append_singleton {f g : CoordinateSpace n → A} (w : List (Fin n))
     (j : Fin n) (h : ∀ y, g y = fderiv ℝ f y (EuclideanSpace.single j 1)) :
     coordinateDeriv w g = coordinateDeriv (w ++ [j]) f := by
@@ -150,8 +165,8 @@ theorem coordinateDeriv_eq_append_singleton {f g : CoordinateSpace n → A} (w :
   funext y
   rw [h, coordinateDeriv_cons, coordinateDeriv_nil]
 
-/-- Coordinate derivatives along a word of length `k` of a `C^N` function are `C^m` whenever
-`m + k ≤ N`. -/
+/-- Coordinate derivatives along a word of length $`k` of a $`C^N` function are $`C^m` whenever
+$`m + k \le N`. -/
 theorem _root_.ContDiff.coordinateDeriv_of_le {N m : WithTop ℕ∞} {f : CoordinateSpace n → A}
     (hf : ContDiff ℝ N f) (α : List (Fin n)) (hm : m + α.length ≤ N) :
     ContDiff ℝ m (coordinateDeriv α f) := by
@@ -166,7 +181,7 @@ theorem _root_.ContDiff.coordinateDeriv {f : CoordinateSpace n → A} (hf : Cont
     (α : List (Fin n)) : ContDiff ℝ ∞ (coordinateDeriv α f) :=
   hf.coordinateDeriv_of_le α (by simp)
 
-/-- A coordinate derivative of a `C^k` function along a word of length `k` is its `k`-th Fréchet
+/-- A coordinate derivative of a $`C^k` function along a word of length $`k` is its $`k`-th Fréchet
 derivative, evaluated on the standard basis vectors named by the word, in the same order. -/
 theorem coordinateDeriv_eq_iteratedFDeriv (α : List (Fin n)) {f : CoordinateSpace n → A}
     (hf : ContDiff ℝ α.length f) (x : CoordinateSpace n) :
@@ -184,8 +199,8 @@ theorem coordinateDeriv_eq_iteratedFDeriv (α : List (Fin n)) {f : CoordinateSpa
     exact (iteratedFDeriv_succ_apply_left (𝕜 := ℝ) (f := f) (x := x) (n := js.length)
       fun i => EuclideanSpace.single ((j :: js).get i) 1).symm
 
-/-- A coordinate derivative of a `C^k` function along a word of length `k` is bounded by the norm
-of its `k`-th Fréchet derivative. -/
+/-- A coordinate derivative of a $`C^k` function along a word of length $`k` is bounded by the norm
+of its $`k`-th Fréchet derivative. -/
 theorem norm_coordinateDeriv_le (α : List (Fin n)) {f : CoordinateSpace n → A}
     (hf : ContDiff ℝ α.length f) (x : CoordinateSpace n) :
     ‖coordinateDeriv α f x‖ ≤ ‖iteratedFDeriv ℝ α.length f x‖ := by
@@ -193,8 +208,9 @@ theorem norm_coordinateDeriv_le (α : List (Fin n)) {f : CoordinateSpace n → A
   refine ((iteratedFDeriv ℝ α.length f x).le_opNorm _).trans (le_of_eq ?_)
   simp
 
-/-- The coordinate derivative along the word `[r 0, …, r (k - 1)]` of a `C^k` function is its
-`k`-th Fréchet derivative evaluated on the standard basis vectors `e_{r 0}, …, e_{r (k - 1)}`. -/
+/-- The coordinate derivative along the word $`[r 0, \ldots, r (k - 1)]` of a $`C^k` function is its
+{lean}`k`-th Fréchet derivative evaluated on the standard basis vectors
+$`e_{r 0}, \ldots, e_{r (k - 1)}`. -/
 theorem coordinateDeriv_ofFn_eq_iteratedFDeriv {k : ℕ} (r : Fin k → Fin n)
     {f : CoordinateSpace n → A} (hf : ContDiff ℝ k f) (x : CoordinateSpace n) :
     coordinateDeriv (List.ofFn r) f x =
@@ -209,9 +225,9 @@ theorem coordinateDeriv_ofFn_eq_iteratedFDeriv {k : ℕ} (r : Fin k → Fin n)
   congr 1 with i
   rw [hl, Fin.cast_eq_self]
 
-/-- A continuous multilinear map has norm at most the sum of the norms of its values on tuples
-from a finite family `e`, if every vector `v` is the combination `∑ d, c d v • e d` with
-coefficients of norm `‖c d v‖ ≤ ‖v‖`. -/
+/-- A continuous multilinear map has norm at most the sum of the norms of its values on tuples from
+a finite family {lean}`e`, if every vector $`v` is the combination $`\sum_d c(d, v) \cdot e(d)` with
+coefficients of norm $`\|c d v\| \le \|v\|`. -/
 private theorem norm_le_sum_of_forall_eq_sum_smul {X ι : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] [Fintype ι] {k : ℕ} (M : ContinuousMultilinearMap ℝ (fun _ : Fin k => X) A)
     (e : ι → X) (c : ι → X → ℝ) (hc : ∀ d v, ‖c d v‖ ≤ ‖v‖)
@@ -227,8 +243,8 @@ private theorem norm_le_sum_of_forall_eq_sum_smul {X ι : Type*} [NormedAddCommG
   calc ‖c (w i) (v i)‖ ≤ ‖v i‖ := hc _ _
     _ = ‖∑ d, c d (v i) • e d‖ := by rw [← hsum]
 
-/-- A continuous multilinear map on `ℝⁿ` has norm at most the sum of the norms of its values on
-tuples of standard basis vectors. -/
+/-- A continuous multilinear map on $`\mathbb{R}^n` has norm at most the sum of the norms of its
+values on tuples of standard basis vectors. -/
 theorem _root_.ContinuousMultilinearMap.norm_le_sum_single {k : ℕ}
     (M : ContinuousMultilinearMap ℝ (fun _ : Fin k => CoordinateSpace n) A) :
     ‖M‖ ≤ ∑ r : Fin k → Fin n, ‖M fun i => EuclideanSpace.single (r i) 1‖ :=
@@ -237,9 +253,9 @@ theorem _root_.ContinuousMultilinearMap.norm_le_sum_single {k : ℕ}
       simpa [EuclideanSpace.basisFun_repr, EuclideanSpace.basisFun_apply] using
         ((EuclideanSpace.basisFun (Fin n) ℝ).sum_repr v).symm
 
-/-- Conversely to `TauCeti.norm_coordinateDeriv_le`, the `k`-th Fréchet derivative of a `C^k`
-function is bounded by the sum of the norms of its coordinate derivatives along the words of
-length `k`. -/
+/-- Conversely to {name}`TauCeti.norm_coordinateDeriv_le`, the {lean}`k`-th Fréchet derivative of a
+$`C^k` function is bounded by the sum of the norms of its coordinate derivatives along the words of
+length {lean}`k`. -/
 theorem norm_iteratedFDeriv_le_sum_coordinateDeriv {k : ℕ} {f : CoordinateSpace n → A}
     (hf : ContDiff ℝ k f) (x : CoordinateSpace n) :
     ‖iteratedFDeriv ℝ k f x‖ ≤ ∑ r : Fin k → Fin n, ‖coordinateDeriv (List.ofFn r) f x‖ := by
@@ -255,9 +271,9 @@ theorem _root_.ContinuousLinearMap.coordinateDeriv_comp_left {B : Type*} [Normed
     coordinateDeriv_eq_iteratedFDeriv α hf, L.iteratedFDeriv_comp_left hf.contDiffAt le_rfl,
     ContinuousLinearMap.compContinuousMultilinearMap_coe, Function.comp_apply]
 
-/-- The Leibniz bound for a coordinate derivative along a word of length `k` of the product
-`ψ • g` of a `C^k` scalar function and a `C^k` function, in terms of the Fréchet derivatives of `ψ`
-and the coordinate derivatives of `g`. -/
+/-- The Leibniz bound for a coordinate derivative along a word of length $`k` of the product
+$`\psi \cdot g` of a $`C^k` scalar function and a $`C^k` function, in terms of the Fréchet
+derivatives of {lean}`ψ` and the coordinate derivatives of {lean}`g`. -/
 theorem norm_coordinateDeriv_smul_le (α : List (Fin n)) {ψ : CoordinateSpace n → ℝ}
     {g : CoordinateSpace n → A} (hψ : ContDiff ℝ α.length ψ) (hg : ContDiff ℝ α.length g)
     (x : CoordinateSpace n) :
@@ -270,8 +286,9 @@ theorem norm_coordinateDeriv_smul_le (α : List (Fin n)) {ψ : CoordinateSpace n
   exact norm_iteratedFDeriv_le_sum_coordinateDeriv
     (hg.of_le (by exact_mod_cast Nat.sub_le _ _)) x
 
-/-- The `(k + 1)`-st Fréchet derivative of a smooth function is bounded by the `k`-th Fréchet
-derivatives of its first partial derivatives: `‖D^(k+1) f x‖ ≤ ∑ⱼ ‖D^k (∂ⱼ f) x‖`. -/
+/-- The $`(k + 1)`-st Fréchet derivative of a smooth function is bounded by the {lean}`k`-th Fréchet
+derivatives of its first partial derivatives:
+$`\|D^{k+1} f(x)\| \le \sum_j \|D^k (\partial_j f)(x)\|`. -/
 theorem norm_iteratedFDeriv_succ_le_sum_coordinateDeriv {k : ℕ} {f : CoordinateSpace n → A}
     (hf : ContDiff ℝ (k + 1) f) (x : CoordinateSpace n) :
     ‖iteratedFDeriv ℝ (k + 1) f x‖ ≤ ∑ j, ‖iteratedFDeriv ℝ k (coordinateDeriv [j] f) x‖ := by
@@ -294,8 +311,10 @@ theorem norm_iteratedFDeriv_succ_le_sum_coordinateDeriv {k : ℕ} {f : Coordinat
   refine ((T j).norm_iteratedFDeriv_comp_left (hdf j).contDiffAt le_rfl).trans ?_
   exact mul_le_of_le_one_left (norm_nonneg _) (hT j)
 
-/-- The `k`-th Fréchet derivative of a first partial derivative of a `C^(k+1)` function is bounded
-by the `(k + 1)`-st Fréchet derivative of the function: `‖D^k (∂ⱼ f) x‖ ≤ ‖D^(k+1) f x‖`. -/
+/-- The {lean}`k`-th Fréchet derivative of a first partial derivative of a $`C^{k+1}` function is
+bounded by the $`(k + 1)`-st Fréchet derivative of the function:
+$`\|D^k (\partial_j f)(x)\| \le \|D^{k+1} f(x)\|`.
+-/
 theorem norm_iteratedFDeriv_coordinateDeriv_le {k : ℕ} {f : CoordinateSpace n → A}
     (hf : ContDiff ℝ (k + 1) f) (j : Fin n) (x : CoordinateSpace n) :
     ‖iteratedFDeriv ℝ k (coordinateDeriv [j] f) x‖ ≤ ‖iteratedFDeriv ℝ (k + 1) f x‖ := by
@@ -333,7 +352,7 @@ theorem coordinateDeriv_neg (α : List (Fin n)) (f : CoordinateSpace n → A) :
     rw [coordinateDeriv_cons, ih, fderiv_neg, neg_apply, Pi.neg_apply,
       coordinateDeriv_cons]
 
-/-- Coordinate derivatives along a word of length `k` of a difference of `C^k` functions are the
+/-- Coordinate derivatives along a word of length $`k` of a difference of $`C^k` functions are the
 difference of the coordinate derivatives. -/
 theorem coordinateDeriv_sub (α : List (Fin n)) {f g : CoordinateSpace n → A}
     (hf : ContDiff ℝ α.length f) (hg : ContDiff ℝ α.length g) :
@@ -350,7 +369,7 @@ theorem coordinateDeriv_zero (α : List (Fin n)) :
     funext x
     rw [coordinateDeriv_cons, ih, fderiv_zero, Pi.zero_apply, Pi.zero_apply, zero_apply]
 
-/-- Coordinate derivatives of a finite sum of `C^k` functions, along a word of length `k`, are the
+/-- Coordinate derivatives of a finite sum of $`C^k` functions, along a word of length $`k`, are the
 sum of the coordinate derivatives. -/
 theorem coordinateDeriv_sum {ι : Type*} {s : Finset ι} (α : List (Fin n))
     {f : ι → CoordinateSpace n → A} (hf : ∀ i ∈ s, ContDiff ℝ α.length (f i)) :
@@ -363,8 +382,8 @@ theorem coordinateDeriv_sum {ι : Type*} {s : Finset ι} (α : List (Fin n))
     iteratedFDeriv_sum_apply fun i hi => (hf i hi).contDiffAt, sum_apply]
   exact Finset.sum_congr rfl fun i hi => (coordinateDeriv_eq_iteratedFDeriv α (hf i hi) x).symm
 
-/-- Coordinate derivatives of a finite sum, indexed by a list, of `C^k` functions, along a word of
-length `k`, are the sum of the coordinate derivatives. -/
+/-- Coordinate derivatives of a finite sum, indexed by a list, of $`C^k` functions, along a word of
+length $`k`, are the sum of the coordinate derivatives. -/
 theorem coordinateDeriv_list_sum {ι : Type*} {L : List ι} (α : List (Fin n))
     {f : ι → CoordinateSpace n → A} (hf : ∀ i ∈ L, ContDiff ℝ α.length (f i))
     (x : CoordinateSpace n) :
@@ -403,7 +422,8 @@ theorem coordinateDeriv_const (c : A) {α : List (Fin n)} (hα : α ≠ []) :
     iteratedFDeriv_const_of_ne (n := (j :: js).length) (List.length_pos_of_ne_nil hα).ne',
     Pi.zero_apply, Pi.zero_apply, zero_apply]
 
-/-- The first coordinate derivatives of a continuous linear map are constant: `∂ⱼ L = L eⱼ`. -/
+/-- The first coordinate derivatives of a continuous linear map are constant:
+$`\partial_j L = L(e_j)`. -/
 theorem _root_.ContinuousLinearMap.coordinateDeriv_singleton (L : CoordinateSpace n →L[ℝ] A)
     (j : Fin n) : coordinateDeriv [j] L = fun _ => L (EuclideanSpace.single j 1) := by
   funext x
@@ -421,28 +441,30 @@ theorem _root_.ContinuousLinearMap.coordinateDeriv_eq_zero_of_two_le_length
   rw [List.concat_eq_append, coordinateDeriv_append, L.coordinateDeriv_singleton,
     coordinateDeriv_const _ hα']
 
-/-- The function `y ↦ yⱼ • c` is the continuous linear map `(proj j).smulRight c`. -/
+/-- The function $`y \mapsto y_j \cdot c` is the continuous linear map
+{lean}`(EuclideanSpace.proj j : CoordinateSpace n →L[ℝ] ℝ).smulRight c`. -/
 private theorem coord_smul_eq_smulRight (c : A) (j : Fin n) :
     (fun y : CoordinateSpace n => y j • c) =
       ⇑((EuclideanSpace.proj j : CoordinateSpace n →L[ℝ] ℝ).smulRight c) := by
   funext y
   rw [ContinuousLinearMap.smulRight_apply, PiLp.proj_apply]
 
-/-- The first coordinate derivatives of `y ↦ yⱼ • c` are constant: `∂ₗ (yⱼ • c) = (eₗ)ⱼ • c`. -/
+/-- The first coordinate derivatives of $`y \mapsto y_j \cdot c` are constant:
+$`\partial_l (y_j \cdot c) = (e_l)_j \cdot c`. -/
 theorem coordinateDeriv_singleton_coord_smul (c : A) (j l : Fin n) :
     coordinateDeriv [l] (fun y : CoordinateSpace n => y j • c) =
       fun _ => (EuclideanSpace.single l (1 : ℝ) : CoordinateSpace n) j • c := by
   rw [coord_smul_eq_smulRight, ContinuousLinearMap.coordinateDeriv_singleton,
     ContinuousLinearMap.smulRight_apply, PiLp.proj_apply]
 
-/-- The coordinate derivatives of order at least two of `y ↦ yⱼ • c` vanish. -/
+/-- The coordinate derivatives of order at least two of $`y \mapsto y_j \cdot c` vanish. -/
 theorem coordinateDeriv_coord_smul_eq_zero_of_two_le_length (c : A) (j : Fin n)
     {α : List (Fin n)} (hα : 2 ≤ α.length) :
     coordinateDeriv α (fun y : CoordinateSpace n => y j • c) = 0 := by
   rw [coord_smul_eq_smulRight]
   exact ContinuousLinearMap.coordinateDeriv_eq_zero_of_two_le_length _ hα
 
-/-- Two coordinate derivatives of a `C²` function commute, by the symmetry of its second
+/-- Two coordinate derivatives of a $`C^2` function commute, by the symmetry of its second
 derivative. -/
 theorem coordinateDeriv_pair_comm {f : CoordinateSpace n → A} (hf : ContDiff ℝ 2 f)
     (j l : Fin n) (x : CoordinateSpace n) :
@@ -453,8 +475,8 @@ theorem coordinateDeriv_pair_comm {f : CoordinateSpace n → A} (hf : ContDiff �
     congrFun (iteratedFDerivAlong_swap (𝕜 := ℝ) hf (EuclideanSpace.single j 1)
       (EuclideanSpace.single l 1) [] le_rfl) x
 
-/-- Partial coordinate derivatives in the second variable, along a word of length `k`, of a `C^N`
-function of two variables are jointly `C^m` whenever `m + k ≤ N`. -/
+/-- Partial coordinate derivatives in the second variable, along a word of length $`k`, of a $`C^N`
+function of two variables are jointly $`C^m` whenever $`m + k \le N`. -/
 theorem _root_.ContDiff.coordinateDeriv_snd_of_le {P : Type*} [NormedAddCommGroup P]
     [NormedSpace ℝ P] {N m : WithTop ℕ∞} {g : P × CoordinateSpace n → A} (hg : ContDiff ℝ N g)
     (α : List (Fin n)) (hm : m + α.length ≤ N) :
@@ -519,8 +541,9 @@ theorem coordinateDeriv_coordinateDeriv_comm {G : CoordinateSpace n × Coordinat
     exact congrArg (fun F => fderiv ℝ F x _) (funext ih)
 
 
-/-- The mixed derivative `∂_x^α ∂_ξ^β a(x, ξ)` of a function of a position `x` and a frequency
-`ξ`: first the frequency derivatives along `β`, then the position derivatives along `α`. -/
+/-- The mixed derivative $`\partial_x^\alpha \partial_\xi^\beta a(x, \xi)` of a function of a
+position {lean}`x` and a frequency {lean}`ξ`: first the frequency derivatives along {lean}`β`, then
+the position derivatives along {lean}`α`. -/
 def mixedDeriv (α β : List (Fin n)) (a : CoordinateSpace n × CoordinateSpace n → A)
     (x ξ : CoordinateSpace n) : A :=
   coordinateDeriv α (fun y => coordinateDeriv β (fun η => a (y, η)) ξ) x
@@ -549,16 +572,16 @@ theorem _root_.ContDiff.mixedDeriv {a : CoordinateSpace n × CoordinateSpace n �
     ContDiff ℝ ∞ fun p : CoordinateSpace n × CoordinateSpace n => mixedDeriv α β a p.1 p.2 :=
   ((ha.coordinateDeriv_snd β).coordinateDeriv_fst α)
 
-/-- The mixed derivative of the frequency derivative `∂_{ξ_j} a` is a mixed derivative of `a`
-with one more frequency derivative. -/
+/-- The mixed derivative of the frequency derivative $`\partial_{\xi_j} a` is a mixed derivative of
+{lean}`a` with one more frequency derivative. -/
 theorem mixedDeriv_coordinateDeriv_snd (α β : List (Fin n)) (j : Fin n)
     (a : CoordinateSpace n × CoordinateSpace n → A) (x ξ : CoordinateSpace n) :
     mixedDeriv α β (fun p => coordinateDeriv [j] (fun η => a (p.1, η)) p.2) x ξ =
       mixedDeriv α (β ++ [j]) a x ξ := by
   simp only [mixedDeriv_def, coordinateDeriv_append]
 
-/-- The mixed derivative of the position derivative `∂_{x_j} a` of a smooth function is a mixed
-derivative of `a` with one more position derivative. -/
+/-- The mixed derivative of the position derivative $`\partial_{x_j} a` of a smooth function is a
+mixed derivative of {lean}`a` with one more position derivative. -/
 theorem mixedDeriv_coordinateDeriv_fst {a : CoordinateSpace n × CoordinateSpace n → A}
     (ha : ContDiff ℝ ∞ a) (α β : List (Fin n)) (j : Fin n) (x ξ : CoordinateSpace n) :
     mixedDeriv α β (fun p => coordinateDeriv [j] (fun y => a (y, p.2)) p.1) x ξ =
@@ -582,8 +605,9 @@ theorem mixedDeriv_nil_comp_fst (f : CoordinateSpace n → A) (α : List (Fin n)
     mixedDeriv α [] (fun p => f p.1) x ξ = coordinateDeriv α f x := by
   simp only [mixedDeriv_def, coordinateDeriv_nil]
 
-/-- The coordinate direction of `ℝⁿ × ℝⁿ` named by a letter: `Sum.inl j` is the `j`-th position
-direction `(eⱼ, 0)` and `Sum.inr j` the `j`-th frequency direction `(0, eⱼ)`. -/
+/-- The coordinate direction of $`\mathbb{R}^n \times \mathbb{R}^n` named by a letter:
+{forward_lean}`Sum.inl j` is the $`j`-th position direction $`(e_j, 0)` and
+{forward_lean}`Sum.inr j` the $`j`-th frequency direction $`(0, e_j)`. -/
 def mixedDirection : Fin n ⊕ Fin n → CoordinateSpace n × CoordinateSpace n :=
   Sum.elim (fun j => (EuclideanSpace.single j 1, 0)) fun j => (0, EuclideanSpace.single j 1)
 
@@ -595,8 +619,9 @@ theorem mixedDirection_inl (j : Fin n) :
 theorem mixedDirection_inr (j : Fin n) :
     mixedDirection (Sum.inr j) = (0, EuclideanSpace.single j 1) := (rfl)
 
-/-- The directions of the mixed derivative `∂_x^α ∂_ξ^β` in `ℝⁿ × ℝⁿ`: the standard basis vectors
-of the position space named by `α`, followed by those of the frequency space named by `β`. -/
+/-- The directions of the mixed derivative $`\partial_x^\alpha \partial_\xi^\beta` in
+$`\mathbb{R}^n \times \mathbb{R}^n`: the standard basis vectors of the position space named by
+{lean}`α`, followed by those of the frequency space named by {lean}`β`. -/
 def mixedDirections (α β : List (Fin n)) : List (CoordinateSpace n × CoordinateSpace n) :=
   (α.map Sum.inl ++ β.map Sum.inr).map mixedDirection
 
@@ -620,15 +645,16 @@ theorem length_mixedDirections (α β : List (Fin n)) :
     (mixedDirections α β).length = α.length + β.length := by
   simp [mixedDirections_def]
 
-/-- The directions of `∂_x^α ∂_ξ^β` are unit vectors. -/
+/-- The directions of $`\partial_x^\alpha \partial_\xi^\beta` are unit vectors. -/
 theorem prod_norm_mixedDirections (α β : List (Fin n)) :
     ∏ i, ‖(mixedDirections α β).get i‖ = 1 := by
   refine (Fin.prod_univ_fun_getElem (mixedDirections α β) Norm.norm).trans ?_
   simp [mixedDirections_def, Function.comp_def, Prod.norm_def, PiLp.norm_single]
 
-/-- The mixed derivative of a `C^(|α| + |β|)` function is its Fréchet derivative of order
-`|α| + |β|`, evaluated on the standard basis vectors of the position space named by `α`, followed
-by those of the frequency space named by `β` (`TauCeti.mixedDirections`). -/
+/-- The mixed derivative of a $`C^{|\alpha| + |\beta|}` function is its Fréchet derivative of order
+$`|\alpha| + |\beta|`, evaluated on the standard basis vectors of the position space named by
+{lean}`α`, followed by those of the frequency space named by {lean}`β`
+({name}`TauCeti.mixedDirections`). -/
 theorem mixedDeriv_eq_iteratedFDeriv (α β : List (Fin n))
     {a : CoordinateSpace n × CoordinateSpace n → A} (ha : ContDiff ℝ (α.length + β.length) a)
     (x ξ : CoordinateSpace n) :
@@ -682,10 +708,10 @@ theorem mixedDeriv_eq_iteratedFDeriv (α β : List (Fin n))
     rw [← funext fun y => ih y (by simp only [List.length_cons] at hN; omega)]
     simp only [mixedDeriv_def, coordinateDeriv_cons]
 
-/-- The mixed derivative of a `C^(|α| + |β|)` function is its Fréchet derivative of order
-`|α| + |β|`, evaluated on the standard basis vectors of the position space named by `α`, followed
-by those of the frequency space named by `β`, in the `Fin.append` form of the estimates for
-derivatives in position and frequency directions. -/
+/-- The mixed derivative of a $`C^{|\alpha| + |\beta|}` function is its Fréchet derivative of order
+$`|\alpha| + |\beta|`, evaluated on the standard basis vectors of the position space named by
+{lean}`α`, followed by those of the frequency space named by {lean}`β`, in the {name}`Fin.append`
+form of the estimates for derivatives in position and frequency directions. -/
 theorem mixedDeriv_eq_iteratedFDeriv_append (α β : List (Fin n))
     {a : CoordinateSpace n × CoordinateSpace n → A} (ha : ContDiff ℝ (α.length + β.length) a)
     (x ξ : CoordinateSpace n) :
@@ -705,8 +731,8 @@ theorem mixedDeriv_eq_iteratedFDeriv_append (α β : List (Fin n))
   refine Fin.addCases (fun i => ?_) (fun i => ?_) i <;>
     simp [mixedDirections_def, List.getElem_append_left, List.getElem_append_right]
 
-/-- A mixed derivative of a `C^(|α| + |β|)` function is bounded by the norm of its Fréchet
-derivative of order `|α| + |β|`. -/
+/-- A mixed derivative of a $`C^{|\alpha| + |\beta|}` function is bounded by the norm of its Fréchet
+derivative of order $`|\alpha| + |\beta|`. -/
 theorem norm_mixedDeriv_le (α β : List (Fin n)) {a : CoordinateSpace n × CoordinateSpace n → A}
     (ha : ContDiff ℝ (α.length + β.length) a) (x ξ : CoordinateSpace n) :
     ‖mixedDeriv α β a x ξ‖ ≤ ‖iteratedFDeriv ℝ (α.length + β.length) a (x, ξ)‖ := by
@@ -715,9 +741,9 @@ theorem norm_mixedDeriv_le (α β : List (Fin n)) {a : CoordinateSpace n × Coor
         ∏ i, ‖(mixedDirections α β).get i‖ := ContinuousMultilinearMap.le_opNorm _ _
     _ = _ := by rw [prod_norm_mixedDirections, mul_one]
 
-/-- The mixed derivative along the words `[r₁ 0, …]` and `[r₂ 0, …]` of a `C^(k₁ + k₂)` function
-is its Fréchet derivative of order `k₁ + k₂`, evaluated on the position directions `(e_{r₁ i}, 0)`
-followed by the frequency directions `(0, e_{r₂ i})`. -/
+/-- The mixed derivative along the words $`[r_1 0, \ldots]` and $`[r_2 0, \ldots]` of a
+$`C^{k_1 + k_2}` function is its Fréchet derivative of order $`k_1 + k_2`, evaluated on the position
+directions $`(e_{r_1 i}, 0)` followed by the frequency directions $`(0, e_{r_2 i})`. -/
 theorem mixedDeriv_ofFn_eq_iteratedFDeriv_append
     {a : CoordinateSpace n × CoordinateSpace n → A} {k₁ k₂ : ℕ} (r₁ : Fin k₁ → Fin n)
     (r₂ : Fin k₂ → Fin n) (ha : ContDiff ℝ (k₁ + k₂) a) (x ξ : CoordinateSpace n) :
@@ -739,10 +765,12 @@ theorem mixedDeriv_ofFn_eq_iteratedFDeriv_append
   rintro l₁ l₂ rfl rfl h₁ h₂
   simp only [h₁, h₂, Fin.cast_eq_self]
 
-/-- **Anisotropic bound on a derivative.** The Fréchet derivative of order `k₁ + k₂` of a function
-on `ℝⁿ × ℝⁿ`, evaluated on `k₁` position directions `(u i, 0)` followed by `k₂` frequency directions
-`(0, w i)`, is at most `∏ ‖u i‖ ∏ ‖w i‖` times the sum of the norms of its mixed derivatives with
-`k₁` position and `k₂` frequency derivatives. -/
+/-- *Anisotropic bound on a derivative.* The Fréchet derivative of order $`k_1 + k_2` of a function
+on $`\mathbb{R}^n \times \mathbb{R}^n`, evaluated on {lean}`k₁` position directions $`(u(i), 0)`
+followed by {lean}`k₂` frequency directions $`(0, w(i))`, is at most
+$`\prod \|u(i)\| \prod \|w(i)\|` times the sum of the norms of its mixed derivatives with {lean}`k₁`
+position and {lean}`k₂` frequency derivatives.
+-/
 theorem norm_iteratedFDeriv_append_le {a : CoordinateSpace n × CoordinateSpace n → A}
     {k₁ k₂ : ℕ} (ha : ContDiff ℝ (k₁ + k₂) a)
     (u : Fin k₁ → CoordinateSpace n) (w : Fin k₂ → CoordinateSpace n) (x ξ : CoordinateSpace n) :
@@ -773,10 +801,11 @@ theorem norm_iteratedFDeriv_append_le {a : CoordinateSpace n × CoordinateSpace 
   gcongr
   exact N.norm_le_sum_single.trans_eq (by simp only [hterm])
 
-/-- **Chain rule for mixed derivatives.** For linear maps `P` and `Q` from `ℝᴺ` to `ℝⁿ` and a
-`C^(|α| + |β|)` function `a` on `ℝⁿ × ℝⁿ`, the mixed derivative `∂_x^α ∂_ξ^β` of `a ∘ (P × Q)` is
-the Fréchet derivative of `a` at `(P x, Q ξ)`, evaluated on the images `(P e_{α i}, 0)` and
-`(0, Q e_{β i})` of the directions. -/
+/-- *Chain rule for mixed derivatives.* For linear maps {lean}`P` and {lean}`Q` from $`\mathbb{R}^N`
+to $`\mathbb{R}^n` and a $`C^{|\alpha| + |\beta|}` function {lean}`a` on
+$`\mathbb{R}^n \times \mathbb{R}^n`, the mixed derivative $`\partial_x^\alpha \partial_\xi^\beta` of
+$`a \circ (P \times Q)` is the Fréchet derivative of {lean}`a` at {lean}`(P x, Q ξ)`, evaluated on
+the images $`(P e_{\alpha i}, 0)` and $`(0, Q e_{\beta i})` of the directions. -/
 theorem mixedDeriv_comp_prodMap {N : ℕ} {a : CoordinateSpace n × CoordinateSpace n → A}
     (P Q : CoordinateSpace N →L[ℝ] CoordinateSpace n) {α β : List (Fin N)}
     (ha : ContDiff ℝ (α.length + β.length) a) (x ξ : CoordinateSpace N) :
@@ -792,12 +821,13 @@ theorem mixedDeriv_comp_prodMap {N : ℕ} {a : CoordinateSpace n × CoordinateSp
   funext j
   refine Fin.addCases (fun i => ?_) (fun i => ?_) j <;> simp
 
-/-- **Symbol-type estimates under linear maps.** Let `0 ≤ c`. For linear maps `P` and `Q` from
-`ℝᴺ` to `ℝⁿ` with `‖P‖ ≤ c` and `‖Q‖ ≤ c`, estimates
-`‖∂_y^{α'} ∂_η^{β'} a(P x, η)‖ ≤ C α' β' ⟨η⟩ ^ (m - |β'|)` at the position `P x` give
-`‖∂_x^α ∂_ξ^β (a ∘ (P × Q))(x, ξ)‖ ≤ B ⟨Q ξ⟩ ^ (m - |β|)`, with `B` depending only on `c`, the
-words and the constants `C`. The weight is that of `Q ξ`; when `Q` is invertible it is comparable
-to that of `ξ`. -/
+/-- *Symbol-type estimates under linear maps.* Let $`0 \le c`. For linear maps $`P` and $`Q` from
+$`\mathbb{R}^N` to $`\mathbb{R}^n` with $`\|P\| \le c` and $`\|Q\| \le c`, estimates
+$`\|\partial_y^{\alpha'} \partial_\eta^{\beta'} a(P x, \eta)\| \le C(\alpha', \beta') \langle\eta\rangle^{m - |\beta'|}`
+at the position $`P x` give
+$`\|\partial_x^\alpha \partial_\xi^\beta (a \circ (P \times Q))(x, \xi)\| \le B \langle Q \xi\rangle^{m - |\beta|}`,
+with $`B` depending only on {lean}`c`, the words and the constants {lean}`C`. The weight is that of
+$`Q \xi`; when $`Q` is invertible it is comparable to that of $`\xi`. -/
 theorem exists_bound_mixedDeriv_comp_prodMap {N : ℕ} {a : CoordinateSpace n × CoordinateSpace n → A}
     {α β : List (Fin N)} (ha : ContDiff ℝ (α.length + β.length) a) {c : ℝ} (hc : 0 ≤ c)
     (C : List (Fin n) → List (Fin n) → ℝ) (m : ℝ) :
@@ -831,10 +861,11 @@ theorem exists_bound_mixedDeriv_comp_prodMap {N : ℕ} {a : CoordinateSpace n ×
   gcongr
   exacts [hprod P hP α, hprod Q hQ β]
 
-/-- **Mixed derivatives under a frequency dilation.** Dilating the frequency by `t` about `ξ`
-multiplies a mixed derivative by `t` for each frequency direction: the mixed derivative
-`∂_y^α ∂_v^β` at `(0, 0)` of `(y, v) ↦ a(x + y, ξ + t v)` is `t ^ |β|` times
-`∂_x^α ∂_ξ^β a(x, ξ)`. -/
+/-- *Mixed derivatives under a frequency dilation.* Dilating the frequency by {lean}`t` about
+{lean}`ξ` multiplies a mixed derivative by {lean}`t` for each frequency direction: the mixed
+derivative $`\partial_y^\alpha \partial_v^\beta` at $`(0, 0)` of
+$`(y, v) \mapsto a(x + y, \xi + t v)` is {lean}`t ^ β.length` times
+$`\partial_x^\alpha \partial_\xi^\beta a(x, \xi)`. -/
 theorem mixedDeriv_comp_add_smul {a : CoordinateSpace n × CoordinateSpace n → A}
     {α β : List (Fin n)} (ha : ContDiff ℝ (α.length + β.length) a) (x ξ : CoordinateSpace n)
     (t : ℝ) :
@@ -863,10 +894,10 @@ theorem mixedDeriv_comp_add_smul {a : CoordinateSpace n × CoordinateSpace n →
   simp only [ContinuousLinearMap.coe_id', id_eq, map_zero, Prod.mk_zero_zero, add_zero] at hv ⊢
   rw [hv, ContinuousMultilinearMap.map_smul_univ, hprod]
 
-/-- **Undoing a frequency dilation.** Up to the factor `t ^ |β|`, the mixed derivative
-`∂_x^α ∂_ξ^β a` at `(x, ξ)` is the mixed derivative at `(0, 0)` of the dilation
-`(y, v) ↦ a(x + y, ξ + t v)`, so for `t ≥ 0` it is bounded by the Fréchet derivative of order
-`|α| + |β|` of the dilation there. -/
+/-- *Undoing a frequency dilation.* Up to the factor {lean}`t ^ β.length`, the mixed derivative
+$`\partial_x^\alpha \partial_\xi^\beta a` at $`(x, \xi)` is the mixed derivative at $`(0, 0)` of the
+dilation $`(y, v) \mapsto a(x + y, \xi + t v)`, so for $`t \ge 0` it is bounded by the Fréchet
+derivative of order $`|\alpha| + |\beta|` of the dilation there. -/
 theorem pow_mul_norm_mixedDeriv_le_norm_iteratedFDeriv_comp_add_smul
     {a : CoordinateSpace n × CoordinateSpace n → A} {α β : List (Fin n)}
     (ha : ContDiff ℝ (α.length + β.length) a) (x ξ : CoordinateSpace n) {t : ℝ} (ht : 0 ≤ t) :
@@ -892,10 +923,12 @@ theorem mixedDeriv_nil_comp_snd (f : CoordinateSpace n → A) (β : List (Fin n)
     mixedDeriv [] β (fun p => f p.2) x ξ = coordinateDeriv β f ξ := by
   simp only [mixedDeriv_def, coordinateDeriv_nil]
 
-/-- Frequency-only symbol estimates: if the `|β|`-th derivative of a `C^|β|` function `f` on `ℝⁿ`
-satisfies `‖D^|β| f(ξ)‖ ≤ C ⟨ξ⟩^(m - |β|)`, then the mixed derivative `∂_x^α ∂_ξ^β` of the
-position-independent function `(x, ξ) ↦ f ξ` satisfies the same estimate, with a nonnegative
-constant independent of the position. -/
+/-- Frequency-only symbol estimates: if the $`|\beta|`-th derivative of a $`C^{|\beta|}` function
+{lean}`f` on $`\mathbb{R}^n` satisfies
+$`\|D^{|\beta|} f(\xi)\| \le C \langle\xi\rangle^{m - |\beta|}`, then the mixed derivative
+$`\partial_x^\alpha \partial_\xi^\beta` of the position-independent function
+$`(x, \xi) \mapsto f \xi` satisfies the same estimate, with a nonnegative constant independent of
+the position. -/
 theorem exists_bound_mixedDeriv_comp_snd {f : CoordinateSpace n → A} {β : List (Fin n)}
     (hf : ContDiff ℝ β.length f) {m : ℝ}
     (hbound : ∃ C, ∀ ξ, ‖iteratedFDeriv ℝ β.length f ξ‖ ≤
@@ -929,17 +962,18 @@ theorem coordinateDeriv_eq_iteratedFDerivAlong (α : List (Fin n)) (f : Coordina
 
 variable {a : CoordinateSpace n × CoordinateSpace n → A}
 
-/-- The mixed derivative `∂_x^α ∂_ξ^β` of a `C^(|α| + |β|)` function is the iterated directional
-derivative along its directions `TauCeti.mixedDirections α β`. -/
+/-- The mixed derivative $`\partial_x^\alpha \partial_\xi^\beta` of a $`C^{|\alpha| + |\beta|}`
+function is the iterated directional derivative along its directions
+{lean}`TauCeti.mixedDirections α β`. -/
 theorem mixedDeriv_eq_iteratedFDerivAlong (α β : List (Fin n))
     (ha : ContDiff ℝ (α.length + β.length) a) (x ξ : CoordinateSpace n) :
     mixedDeriv α β a x ξ = iteratedFDerivAlong ℝ (mixedDirections α β) a (x, ξ) := by
   rw [mixedDeriv_eq_iteratedFDeriv α β ha, ← iteratedFDerivAlong_ofFn_eq_iteratedFDeriv
     (by simpa using ha), List.ofFn_get]
 
-/-- The iterated directional derivative of a `C^|w|` function along any word `w` of position and
-frequency directions is the mixed derivative along its position letters and its frequency
-letters, whatever their interleaving. -/
+/-- The iterated directional derivative of a $`C^{|w|}` function along any word {lean}`w` of
+position and frequency directions is the mixed derivative along its position letters and its
+frequency letters, whatever their interleaving. -/
 theorem iteratedFDerivAlong_map_mixedDirection (w : List (Fin n ⊕ Fin n))
     (ha : ContDiff ℝ w.length a) (p : CoordinateSpace n × CoordinateSpace n) :
     iteratedFDerivAlong ℝ (w.map mixedDirection) a p =
@@ -959,8 +993,9 @@ theorem iteratedFDerivAlong_map_mixedDirection (w : List (Fin n ⊕ Fin n))
   rw [mixedDeriv_eq_iteratedFDerivAlong _ _ (by exact_mod_cast hlen ▸ ha), mixedDirections,
     (hperm.map mixedDirection).iteratedFDerivAlong_eq ha (by simp)]
 
-/-- A continuous multilinear map on `ℝⁿ × ℝⁿ` has norm at most the sum of the norms of its values
-on tuples of the position and frequency basis vectors `TauCeti.mixedDirection`. -/
+/-- A continuous multilinear map on $`\mathbb{R}^n \times \mathbb{R}^n` has norm at most the sum of
+the norms of its values on tuples of the position and frequency basis vectors
+{name}`TauCeti.mixedDirection`. -/
 theorem _root_.ContinuousMultilinearMap.norm_le_sum_mixedDirection {k : ℕ}
     (M : ContinuousMultilinearMap ℝ (fun _ : Fin k => CoordinateSpace n × CoordinateSpace n) A) :
     ‖M‖ ≤ ∑ w : Fin k → Fin n ⊕ Fin n, ‖M fun i => mixedDirection (w i)‖ := by
@@ -977,8 +1012,9 @@ theorem _root_.ContinuousMultilinearMap.norm_le_sum_mixedDirection {k : ℕ}
     rw [Fintype.sum_sum_type]
     ext <;> simp [c, Prod.fst_sum, Prod.snd_sum, ← h₁, ← h₂]
 
-/-- The `k`-th Fréchet derivative of a `C^k` function on `ℝⁿ × ℝⁿ` is bounded by the sum of the
-norms of its mixed derivatives along the words of length `k` in position and frequency letters. -/
+/-- The {lean}`k`-th Fréchet derivative of a $`C^k` function on $`\mathbb{R}^n \times \mathbb{R}^n`
+is bounded by the sum of the norms of its mixed derivatives along the words of length {lean}`k` in
+position and frequency letters. -/
 theorem norm_iteratedFDeriv_le_sum_mixedDeriv {k : ℕ} (ha : ContDiff ℝ k a)
     (p : CoordinateSpace n × CoordinateSpace n) :
     ‖iteratedFDeriv ℝ k a p‖ ≤ ∑ w : Fin k → Fin n ⊕ Fin n,
@@ -1087,16 +1123,16 @@ theorem mixedDeriv_sum {ι : Type*} {s : Finset ι}
 
 variable {α β : List (Fin n)} {x ξ : CoordinateSpace n} {C D w : ℝ}
 
-/-- Bounds `C * w` and `D * w` on mixed derivatives of smooth `a` and `b` add to a bound on the
-mixed derivative of `a + b`. -/
+/-- Bounds $`C \cdot w` and $`D \cdot w` on mixed derivatives of smooth {lean}`a` and {lean}`b` add
+to a bound on the mixed derivative of $`a + b`. -/
 theorem norm_mixedDeriv_add_le (ha : ContDiff ℝ ∞ a) (hb : ContDiff ℝ ∞ b)
     (haC : ‖mixedDeriv α β a x ξ‖ ≤ C * w) (hbD : ‖mixedDeriv α β b x ξ‖ ≤ D * w) :
     ‖mixedDeriv α β (a + b) x ξ‖ ≤ (C + D) * w := by
   rw [mixedDeriv_add ha hb, add_mul]
   exact (norm_add_le _ _).trans (add_le_add haC hbD)
 
-/-- A bound `C * w` on a mixed derivative of `a` gives the bound `(‖c‖ * C) * w` on the
-mixed derivative of `c • a`. -/
+/-- A bound $`C \cdot w` on a mixed derivative of {lean}`a` gives the bound
+$`(\|c\| \cdot C) \cdot w` on the mixed derivative of $`c \cdot a`. -/
 theorem norm_mixedDeriv_smul_le {𝕜 : Type*} [NormedField 𝕜] [NormedSpace 𝕜 A]
     [SMulCommClass ℝ 𝕜 A] (c : 𝕜) (haC : ‖mixedDeriv α β a x ξ‖ ≤ C * w) :
     ‖mixedDeriv α β (c • a) x ξ‖ ≤ (‖c‖ * C) * w := by
@@ -1110,7 +1146,7 @@ section Leibniz
 variable {F G H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G]
   [NormedSpace ℝ G] [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/-- The first-order product rule for a coordinate derivative of `x ↦ B (f x) (g x)`. -/
+/-- The first-order product rule for a coordinate derivative of $`x \mapsto B(f(x), g(x))`. -/
 private theorem fderiv_bilinear_single (B : F →L[ℝ] G →L[ℝ] H) {f : CoordinateSpace n → F}
     {g : CoordinateSpace n → G} {x : CoordinateSpace n} (hf : DifferentiableAt ℝ f x)
     (hg : DifferentiableAt ℝ g x) (j : Fin n) :
@@ -1119,9 +1155,10 @@ private theorem fderiv_bilinear_single (B : F →L[ℝ] G →L[ℝ] H) {f : Coor
   rw [B.fderiv_of_bilinear hf hg]
   simp [coordinateDeriv_cons]
 
-/-- The **Leibniz rule** for coordinate derivatives: for a continuous bilinear map `B` and `C^k`
-functions `f` and `g`, the derivative of `x ↦ B (f x) (g x)` along a word `α` of length `k` is the
-sum, over the pairs `(s, t)` of complementary subwords of `α`, of `B (∂^s f x) (∂^t g x)`. -/
+/-- The *Leibniz rule* for coordinate derivatives: for a continuous bilinear map {lean}`B` and
+$`C^k` functions {lean}`f` and {lean}`g`, the derivative of $`x \mapsto B(f(x), g(x))` along a word
+{lean}`α` of length $`k` is the sum, over the pairs $`(s, t)` of complementary subwords of
+{lean}`α`, of $`B(\partial^s f(x), \partial^t g(x))`. -/
 theorem _root_.ContinuousLinearMap.coordinateDeriv_of_bilinear (B : F →L[ℝ] G →L[ℝ] H)
     {f : CoordinateSpace n → F} {g : CoordinateSpace n → G} {α : List (Fin n)}
     (hf : ContDiff ℝ α.length f) (hg : ContDiff ℝ α.length g) (x : CoordinateSpace n) :
@@ -1157,10 +1194,12 @@ theorem _root_.ContinuousLinearMap.coordinateDeriv_of_bilinear (B : F →L[ℝ] 
       List.revzip_sublists'_cons, List.map_append, List.map_map, List.sum_append,
       Function.comp_def, Prod.map_fst, Prod.map_snd, id_eq]
 
-/-- The **Leibniz rule** for mixed derivatives: for a continuous bilinear map `B` and `C^k`
-functions `a` and `b`, where `k` is the total length of the words `α` and `β`, the mixed derivative
-`∂_x^α ∂_ξ^β` of `p ↦ B (a p) (b p)` is the sum, over the pairs `(s, s')` of complementary subwords
-of `α` and `(t, t')` of `β`, of `B (∂_x^s ∂_ξ^t a) (∂_x^s' ∂_ξ^t' b)`. -/
+/-- The *Leibniz rule* for mixed derivatives: for a continuous bilinear map {lean}`B` and $`C^k`
+functions {lean}`a` and {lean}`b`, where $`k` is the total length of the words {lean}`α` and
+{lean}`β`, the mixed derivative $`\partial_x^\alpha \partial_\xi^\beta` of
+{lean}`fun p => B (a p) (b p)` is the sum, over the pairs $`(s, s')` of complementary subwords of
+{lean}`α` and $`(t, t')` of {lean}`β`, of
+$`B(\partial_x^s \partial_\xi^t a, \partial_x^{s'} \partial_\xi^{t'} b)`. -/
 theorem _root_.ContinuousLinearMap.mixedDeriv_of_bilinear (B : F →L[ℝ] G →L[ℝ] H)
     {a : CoordinateSpace n × CoordinateSpace n → F} {b : CoordinateSpace n × CoordinateSpace n → G}
     {α β : List (Fin n)} (ha : ContDiff ℝ (α.length + β.length) a)
@@ -1197,7 +1236,8 @@ theorem _root_.ContinuousLinearMap.mixedDeriv_of_bilinear (B : F →L[ℝ] G →
   exact List.map_congr_left fun t ht => B.coordinateDeriv_of_bilinear (hsa t ht) (hsb t ht) x
 
 /-- The first-order Leibniz rule for a coordinate derivative of a pointwise composition of
-continuous linear maps, the case `α = [j]` of `ContinuousLinearMap.coordinateDeriv_of_bilinear`. -/
+continuous linear maps, the case $`\alpha = [j]` of
+{name}`ContinuousLinearMap.coordinateDeriv_of_bilinear`. -/
 theorem coordinateDeriv_singleton_clm_comp {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     [NormedAlgebra ℝ 𝕜] {E₁ E₂ E₃ : Type*} [NormedAddCommGroup E₁] [NormedSpace 𝕜 E₁]
     [NormedAddCommGroup E₂] [NormedSpace 𝕜 E₂] [NormedAddCommGroup E₃] [NormedSpace 𝕜 E₃]
@@ -1211,7 +1251,8 @@ theorem coordinateDeriv_singleton_clm_comp {𝕜 : Type*} [NontriviallyNormedFie
   simpa [List.revzip, add_comm] using h
 
 /-- The first-order Leibniz rule for a coordinate derivative of a field of continuous linear maps
-applied to a function: `∂ⱼ (y ↦ c y (w y)) = (∂ⱼ c) w + c (∂ⱼ w)`. -/
+applied to a function: $`\partial_j (y \mapsto c(y)(w(y))) = (\partial_j c)(w) + c(\partial_j w)`.
+-/
 theorem coordinateDeriv_singleton_clm_apply {c : CoordinateSpace n → F →L[ℝ] G}
     {w : CoordinateSpace n → F} {x : CoordinateSpace n} (hc : DifferentiableAt ℝ c x)
     (hw : DifferentiableAt ℝ w x) (j : Fin n) :
@@ -1226,14 +1267,14 @@ section Prod
 
 /-! ### Derivatives of functions of a position and a frequency -/
 
-/-- A continuous linear map on `ℝⁿ` is determined by its values on the standard basis. -/
+/-- A continuous linear map on $`\mathbb{R}^n` is determined by its values on the standard basis. -/
 theorem _root_.ContinuousLinearMap.apply_eq_sum_single (L : CoordinateSpace n →L[ℝ] A)
     (h : CoordinateSpace n) : L h = ∑ j, h j • L (EuclideanSpace.single j 1) := by
   conv_lhs => rw [← (EuclideanSpace.basisFun (Fin n) ℝ).sum_repr h]
   simp
 
-/-- A continuous linear map on `ℝⁿ × ℝⁿ` given by coordinates has norm at most the sum of the
-norms of its values on the standard basis. -/
+/-- A continuous linear map on $`\mathbb{R}^n \times \mathbb{R}^n` given by coordinates has norm at
+most the sum of the norms of its values on the standard basis. -/
 theorem _root_.ContinuousLinearMap.opNorm_le_of_apply_eq_sum
     (L : CoordinateSpace n × CoordinateSpace n →L[ℝ] A) (X Ξ : Fin n → A)
     (hL : ∀ v, L v = ∑ j, v.1 j • X j + ∑ j, v.2 j • Ξ j) :
@@ -1249,9 +1290,9 @@ theorem _root_.ContinuousLinearMap.opNorm_le_of_apply_eq_sum
         · exact norm_snd_le v
     _ = _ := by ring
 
-/-- The derivative of a function of a position and a frequency, differentiable at `p`, in the
-direction `v` is the sum of its coordinate derivatives in the position and in the frequency,
-weighted by the coordinates of `v`. -/
+/-- The derivative of a function of a position and a frequency, differentiable at {lean}`p`, in the
+direction {lean}`v` is the sum of its coordinate derivatives in the position and in the frequency,
+weighted by the coordinates of {lean}`v`. -/
 theorem fderiv_apply_eq_sum_coordinateDeriv
     {f : CoordinateSpace n × CoordinateSpace n → A} {p : CoordinateSpace n × CoordinateSpace n}
     (hf : DifferentiableAt ℝ f p) (v : CoordinateSpace n × CoordinateSpace n) :
@@ -1271,16 +1312,16 @@ theorem fderiv_apply_eq_sum_coordinateDeriv
   · simpa using ((fderiv ℝ f p).comp (ContinuousLinearMap.inl ℝ _ _)).apply_eq_sum_single v.1
   · simpa using ((fderiv ℝ f p).comp (ContinuousLinearMap.inr ℝ _ _)).apply_eq_sum_single v.2
 
-/-- A coordinate derivative in the position of a function differentiable at `p` is its derivative
-in the direction `(e_j, 0)`. -/
+/-- A coordinate derivative in the position of a function differentiable at {lean}`p` is its
+derivative in the direction $`(e_j, 0)`. -/
 theorem coordinateDeriv_fst_eq_fderiv {f : CoordinateSpace n × CoordinateSpace n → A}
     {p : CoordinateSpace n × CoordinateSpace n} (hf : DifferentiableAt ℝ f p) (j : Fin n) :
     coordinateDeriv [j] (fun x ↦ f (x, p.2)) p.1 = fderiv ℝ f p (EuclideanSpace.single j 1, 0) := by
   rw [fderiv_apply_eq_sum_coordinateDeriv hf]
   simp
 
-/-- A coordinate derivative in the frequency of a function differentiable at `p` is its
-derivative in the direction `(0, e_j)`. -/
+/-- A coordinate derivative in the frequency of a function differentiable at {lean}`p` is its
+derivative in the direction $`(0, e_j)`. -/
 theorem coordinateDeriv_snd_eq_fderiv {f : CoordinateSpace n × CoordinateSpace n → A}
     {p : CoordinateSpace n × CoordinateSpace n} (hf : DifferentiableAt ℝ f p) (j : Fin n) :
     coordinateDeriv [j] (fun ξ ↦ f (p.1, ξ)) p.2 = fderiv ℝ f p (0, EuclideanSpace.single j 1) := by
@@ -1295,9 +1336,9 @@ section Cutoff
 
 variable {ψ : CoordinateSpace n → ℝ} {a : CoordinateSpace n × CoordinateSpace n → A}
 
-/-- The Leibniz bound for a mixed derivative of the product `ψ(ξ) a(x, ξ)` of a smooth function of
-the frequency alone and a smooth function of the position and the frequency, in terms of the
-derivatives of `ψ` at `ξ` and the mixed derivatives of `a` at `(x, ξ)`. -/
+/-- The Leibniz bound for a mixed derivative of the product $`\psi(\xi) a(x, \xi)` of a smooth
+function of the frequency alone and a smooth function of the position and the frequency, in terms of
+the derivatives of {lean}`ψ` at {lean}`ξ` and the mixed derivatives of {lean}`a` at $`(x, \xi)`. -/
 theorem norm_mixedDeriv_comp_snd_smul_le (hψ : ContDiff ℝ ∞ ψ) (ha : ContDiff ℝ ∞ a)
     (α β : List (Fin n)) (x ξ : CoordinateSpace n) :
     ‖mixedDeriv α β (fun p => ψ p.2 • a p) x ξ‖ ≤
@@ -1318,10 +1359,13 @@ theorem norm_mixedDeriv_comp_snd_smul_le (hψ : ContDiff ℝ ∞ ψ) (ha : ContD
     (hg.of_le (by exact_mod_cast le_top)) ξ).trans_eq ?_
   simp only [mixedDeriv_eq_coordinateDeriv_snd ha]
 
-/-- **Symbol estimates for a product with a frequency cutoff.** Let `B i` bound
-`‖D^i ψ ξ‖ ⟨ξ⟩ ^ i`. If the mixed derivatives `∂ₓ^α ∂_ξ^w a` at `(x, ξ)` are bounded by
-`D w ⟨ξ⟩ ^ (m - |w|)`, then by the Leibniz rule `∂ₓ^α ∂_ξ^β (ψ(ξ) a(x, ξ))` is bounded by
-`C ⟨ξ⟩ ^ (m - |β|)`, where `C = ∑ᵢ (|β| choose i) B i ∑_{|w| = |β| - i} D w`. -/
+/-- *Symbol estimates for a product with a frequency cutoff.* Let $`B(i)` bound
+$`\|D^i \psi \xi\| \langle\xi\rangle^i`. If the mixed derivatives
+$`\partial_x^\alpha \partial_\xi^w a` at $`(x, \xi)` are bounded by
+$`D w \langle\xi\rangle^{m - |w|}`, then by the Leibniz rule
+$`\partial_x^\alpha \partial_\xi^\beta (\psi(\xi) a(x, \xi))` is bounded by
+$`C \langle\xi\rangle^{m - |\beta|}`, where
+$`C = \sum_i \binom{|\beta|}{i} B(i) \sum_{|w| = |\beta| - i} D(w)`. -/
 theorem norm_mixedDeriv_comp_snd_smul_le_mul_rpow_weight (hψ : ContDiff ℝ ∞ ψ)
     (ha : ContDiff ℝ ∞ a) {α : List (Fin n)} {x ξ : CoordinateSpace n}
     {m : ℝ} {B : ℕ → ℝ}

@@ -15,58 +15,62 @@ import TauCeti.Analysis.Calculus.ParametricIntegral.Basic
 import TauCeti.LinearAlgebra.Multilinear.Basis
 import TauCeti.MeasureTheory.Integral.Prod.Basic
 import TauCeti.MeasureTheory.Measure.Comap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mollified discs
 
-Let `σ : ℂ → E` be a `C¹` map into a finite-dimensional real normed space and `D` a closed disc
-in `ℂ`. The disc `σ|D` pairs with a continuous two-form `Θ` on `E` through
+Let $`\sigma : \mathbb{C} \to E` be a $`C^1` map into a finite-dimensional real normed space and
+$`D` a closed disc in $`\mathbb{C}`. The disc $`\sigma|D` pairs with a continuous two-form $`\Theta`
+on $`E` through
 
-`∫_D σ^* Θ = ∫_D Θ(σ z)(∂ₛσ z, ∂ₜσ z) dz`,
+$`\int_D \sigma^* \Theta = \int_D \Theta(\sigma(z))(\partial_s\sigma(z), \partial_t\sigma(z))\, dz`,
 
-where `∂ₛσ z = Dσ(z) 1` and `∂ₜσ z = Dσ(z) i`. Averaging this pairing over the translated discs
-`σ + p` against a weight `ρ(p)` turns it into the pairing of `Θ` with a field of tensors, the
-**mollified disc**
+where $`\partial_s\sigma(z) = D\sigma(z)(1)` and $`\partial_t\sigma(z) = D\sigma(z)(i)`. Averaging
+this pairing over the translated discs $`\sigma + p` against a weight $`\rho(p)` turns it into the
+pairing of $`\Theta` with a field of tensors, the *mollified disc*
 
-`ξ(y) = ∫_D ρ(y - σ z) (∂ₛσ z ⊗ ∂ₜσ z) dz`.
+$`\xi(y) = \int_D \rho(y - \sigma(z)) (\partial_s\sigma(z) \otimes \partial_t\sigma(z))\, dz`.
 
-On a basis `b` of `E` with coordinates `b*_j`, the field `ξ` has the scalar coefficients
+On a basis $`b` of $`E` with coordinates $`b^*_j`, the field $`\xi` has the scalar coefficients
 
-`ξ_s(y) = ∫_D ρ(y - σ z) b*_{s 0}(∂ₛσ z) b*_{s 1}(∂ₜσ z) dz`
+$`\xi_s(y) = \int_D \rho(y - \sigma(z))\, b^*_{s(0)}(\partial_s\sigma(z))\, b^*_{s(1)}(\partial_t\sigma(z))\, dz`
 
-(`TauCeti.discMollification b ρ σ z₀ r s`), one for each pair of basis indices `s`, and the
-averaging identity reads
+({forward_lean (ns := TauCeti)}`TauCeti.discMollification b ρ σ z₀ r s`), one for each pair of
+basis indices $`s`, and the averaging identity reads
 
-`∫_E ρ(p) ∫_D Θ(σ z + p)(∂ₛσ z, ∂ₜσ z) dz dp = ∑ s, ∫_E ξ_s(y) Θ(y)(b (s 0), b (s 1)) dy`
+$`\int_E \rho(p) \int_D \Theta(\sigma(z) + p)(\partial_s\sigma(z), \partial_t\sigma(z))\, dz\, dp = \sum_s \int_E \xi_s(y)\, \Theta(y)(b(s(0)), b(s(1)))\, dy`
 
-(`TauCeti.integral_mul_setIntegral_add_eq_sum_integral_discMollification_mul`), for every
-continuous `Θ`, continuous compactly supported `ρ` and additive Haar measure on `E`. It is
-Fubini's theorem combined with the translation invariance of the Haar measure and the expansion
-of `Θ(y)` in coordinates (`MultilinearMap.apply_eq_sum_prod_repr_smul`).
+({forward}`TauCeti.integral_mul_setIntegral_add_eq_sum_integral_discMollification_mul`), for every
+continuous $`\Theta`, continuous compactly supported $`\rho` and additive Haar measure on $`E`. It
+is Fubini's theorem combined with the translation invariance of the Haar measure and the expansion
+of $`\Theta(y)` in coordinates ({name}`MultilinearMap.apply_eq_sum_prod_repr_smul`).
 
-The coefficients are as regular as the weight, whatever the regularity of `σ` beyond `C¹`
-(`TauCeti.contDiff_discMollification`), and they are supported in `supp ρ + σ(D)`
-(`TauCeti.tsupport_discMollification_subset`). So for a smooth compactly supported `ρ` they are
-smooth compactly supported test functions. This is how the pairings of a disc with a sequence of
-two-forms are controlled by the convergence of the coefficients `Θ(y)(v, w)` of these forms as
-distributions: when the pairing is the same for all the translated discs `σ + p` with `p` in the
-support of a weight of integral `1`, it equals a finite sum of pairings of coefficients of the
-forms with fixed test functions. The translations `p ↦ σ + p` are the flows of the constant
-vector fields, which span every tangent space, so in a chart they supply a submersive family of
-discs through `σ`.
+The coefficients are as regular as the weight, whatever the regularity of $`\sigma` beyond $`C^1`
+({forward}`TauCeti.contDiff_discMollification`), and they are supported in
+$`\operatorname{supp}(\rho) + \sigma(D)` ({forward}`TauCeti.tsupport_discMollification_subset`). So
+for a smooth compactly supported $`\rho` they are smooth compactly supported test functions. This is
+how the pairings of a disc with a sequence of two-forms are controlled by the convergence of the
+coefficients $`\Theta(y)(v, w)` of these forms as distributions: when the pairing is the same for
+all the translated discs $`\sigma + p` with $`p` in the support of a weight of integral $`1`, it
+equals a finite sum of pairings of coefficients of the forms with fixed test functions. The
+translations $`p \mapsto \sigma + p` are the flows of the constant vector fields, which span every
+tangent space, so in a chart they supply a submersive family of discs through $`\sigma`.
 
 ## Main results
 
-* `TauCeti.discMollification`: the coefficients `ξ_s` of the mollified disc.
-* `TauCeti.contDiff_discMollification`, `TauCeti.hasCompactSupport_discMollification`:
-  regularity and support.
-* `TauCeti.integral_mul_setIntegral_add_eq_sum_integral_discMollification_mul`: the averaging
-  identity.
+* {forward}`TauCeti.discMollification`: the coefficients $`\xi_s` of the mollified disc.
+* {forward}`TauCeti.contDiff_discMollification`,
+  {forward}`TauCeti.hasCompactSupport_discMollification`: regularity and support.
+* {forward}`TauCeti.integral_mul_setIntegral_add_eq_sum_integral_discMollification_mul`: the
+  averaging identity.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.2 (regularization of currents by convolution).
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §1.
+* H. Federer, _Geometric Measure Theory_, §4.1.2 (regularization of currents by convolution).
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §1.
 -/
 public section
 
@@ -80,24 +84,27 @@ namespace TauCeti
 variable {E κ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {b : Module.Basis κ ℝ E}
   {ρ : E → ℝ} {σ : ℂ → E} {z₀ : ℂ} {r : ℝ}
 
-/-- The coefficients of the **mollified disc** `ξ(y) = ∫_D ρ(y - σ z) (∂ₛσ z ⊗ ∂ₜσ z) dz` of a disc
-`σ : ℂ → E` restricted to the closed disc `D` of radius `r` about `z₀`, with weight `ρ`, on the
-basis `b`: the coefficient of `b (s 0) ⊗ b (s 1)` at `y` is
-`∫_D ρ(y - σ z) b*_{s 0}(∂ₛσ z) b*_{s 1}(∂ₜσ z) dz`, where `∂ₛσ z = Dσ(z) 1`,
-`∂ₜσ z = Dσ(z) i` and `b*_j` is the `j`-th coordinate of `b`. -/
+/-- The coefficients of the *mollified disc*
+$`\xi(y) = \int_D \rho(y - \sigma(z)) (\partial_s\sigma(z) \otimes \partial_t\sigma(z))\, dz` of a
+disc $`\sigma : \mathbb{C} \to E` restricted to the closed disc $`D` of radius {lean}`r` about
+{lean}`z₀`, with weight {lean}`ρ`, on the basis {lean}`b`: the coefficient of
+$`b (s 0) \otimes b (s 1)` at {lean}`y` is
+$`\int_D \rho(y - \sigma(z))\, b^*_{s(0)}(\partial_s\sigma(z))\, b^*_{s(1)}(\partial_t\sigma(z))\, dz`,
+where $`\partial_s\sigma(z) = D\sigma(z)(1)`, $`\partial_t\sigma(z) = D\sigma(z)(i)` and $`b^*_j` is
+the $`j`-th coordinate of {lean}`b`. -/
 def discMollification (b : Module.Basis κ ℝ E) (ρ : E → ℝ) (σ : ℂ → E) (z₀ : ℂ) (r : ℝ)
     (s : Fin 2 → κ) (y : E) : ℝ :=
   ∫ z in closedBall z₀ r,
     ρ (y - σ z) * (b.repr (fderiv ℝ σ z 1) (s 0) * b.repr (fderiv ℝ σ z I) (s 1))
 
-/-- The defining formula of `TauCeti.discMollification`. -/
+/-- The defining formula of {name}`TauCeti.discMollification`. -/
 theorem discMollification_def (b : Module.Basis κ ℝ E) (ρ : E → ℝ) (σ : ℂ → E) (z₀ : ℂ) (r : ℝ)
     (s : Fin 2 → κ) (y : E) :
     discMollification b ρ σ z₀ r s y = ∫ z in closedBall z₀ r,
       ρ (y - σ z) * (b.repr (fderiv ℝ σ z 1) (s 0) * b.repr (fderiv ℝ σ z I) (s 1)) :=
   (rfl)
 
-/-- The mollified disc vanishes outside `supp ρ + σ(D)`. -/
+/-- The mollified disc vanishes outside $`\operatorname{supp}(\rho) + \sigma(D)`. -/
 theorem discMollification_eq_zero {y : E} (hy : y ∉ tsupport ρ + σ '' closedBall z₀ r)
     (s : Fin 2 → κ) : discMollification b ρ σ z₀ r s y = 0 := by
   rw [discMollification_def]
@@ -105,7 +112,8 @@ theorem discMollification_eq_zero {y : E} (hy : y ∉ tsupport ρ + σ '' closed
   rw [image_eq_zero_of_notMem_tsupport fun h ↦
     hy ⟨y - σ z, h, σ z, mem_image_of_mem σ hz, sub_add_cancel y (σ z)⟩, zero_mul]
 
-/-- The mollified disc of a compactly supported weight is supported in `supp ρ + σ(D)`. -/
+/-- The mollified disc of a compactly supported weight is supported in
+$`\operatorname{supp}(\rho) + \sigma(D)`. -/
 theorem tsupport_discMollification_subset (hρ : HasCompactSupport ρ) (hσ : Continuous σ)
     (s : Fin 2 → κ) :
     tsupport (discMollification b ρ σ z₀ r s) ⊆ tsupport ρ + σ '' closedBall z₀ r :=
@@ -120,7 +128,8 @@ theorem hasCompactSupport_discMollification (hρ : HasCompactSupport ρ) (hσ : 
 
 variable [FiniteDimensional ℝ E]
 
-/-- The coordinates of the tangent vectors `∂ₛσ`, `∂ₜσ` of a `C¹` disc are continuous. -/
+/-- The coordinates of the tangent vectors $`\partial_s\sigma`, $`\partial_t\sigma` of a $`C^1` disc
+are continuous. -/
 private theorem continuous_repr_fderiv_mul (hσ : ContDiff ℝ 1 σ) (s : Fin 2 → κ) :
     Continuous fun z ↦ b.repr (fderiv ℝ σ z 1) (s 0) * b.repr (fderiv ℝ σ z I) (s 1) := by
   have hD := hσ.continuous_fderiv one_ne_zero
@@ -128,8 +137,8 @@ private theorem continuous_repr_fderiv_mul (hσ : ContDiff ℝ 1 σ) (s : Fin 2 
   exact ((b.coord (s 0)).continuous_of_finiteDimensional.comp (hD.clm_apply continuous_const)).mul
     ((b.coord (s 1)).continuous_of_finiteDimensional.comp (hD.clm_apply continuous_const))
 
-/-- **Regularity of the mollified disc.** The mollified disc of a `C¹` disc with a `C^n` weight is
-`C^n`. -/
+/-- *Regularity of the mollified disc.* The mollified disc of a $`C^1` disc with a $`C^n` weight is
+$`C^n`. -/
 theorem contDiff_discMollification {n : ℕ∞} (hρ : ContDiff ℝ n ρ) (hσ : ContDiff ℝ 1 σ)
     (s : Fin 2 → κ) : ContDiff ℝ n (discMollification b ρ σ z₀ r s) := by
   let D := closedBall z₀ r
@@ -152,14 +161,14 @@ theorem contDiff_discMollification {n : ℕ∞} (hρ : ContDiff ℝ n ρ) (hσ :
 
 variable [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [Fintype κ]
 
-/-- **The averaging identity for a mollified disc.** For a continuous two-form `Θ`, a continuous
-compactly supported weight `ρ`, a `C¹` disc `σ`, a basis `b` and an additive Haar measure `μ` on
-`E`, averaging the pairings of `Θ` with the translated discs `σ + p` against `ρ(p)` gives the
-pairing of `Θ` with the mollified disc:
+/-- *The averaging identity for a mollified disc.* For a continuous two-form {lean}`Θ`, a continuous
+compactly supported weight {lean}`ρ`, a $`C^1` disc {lean}`σ`, a basis {lean}`b` and an additive
+Haar measure {lean}`μ` on {lean}`E`, averaging the pairings of {lean}`Θ` with the translated discs
+$`\sigma + p` against $`\rho(p)` gives the pairing of {lean}`Θ` with the mollified disc:
 
-`∫ ρ(p) ∫_D Θ(σ z + p)(∂ₛσ z, ∂ₜσ z) dz dp = ∑ s, ∫ ξ_s(y) Θ(y)(b (s 0), b (s 1)) dy`,
+$`\int \rho(p) \int_D \Theta(\sigma(z) + p)(\partial_s\sigma(z), \partial_t\sigma(z))\, dz\, dp = \sum_s \int \xi_s(y)\, \Theta(y)(b(s(0)), b(s(1)))\, dy`,
 
-where `ξ_s` are the coefficients `TauCeti.discMollification b ρ σ z₀ r s`. -/
+where $`\xi_s` is the coefficient {lean}`TauCeti.discMollification b ρ σ z₀ r` at $`s`. -/
 theorem integral_mul_setIntegral_add_eq_sum_integral_discMollification_mul
     [μ.IsAddHaarMeasure] {Θ : E → E [⋀^Fin 2]→L[ℝ] ℝ} (hΘ : Continuous Θ) (hρ : Continuous ρ)
     (hρc : HasCompactSupport ρ) (hσ : ContDiff ℝ 1 σ) :

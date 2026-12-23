@@ -8,23 +8,27 @@ module
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.EMetricSpace.Lipschitz
 import Mathlib.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sequential difference quotients
 
-For a function `f` from a real normed space to a real normed space, a point `x` and a direction
-`v`, the difference quotients `(n + 1) • (f (x + v / (n + 1)) - f x)`, `n : ℕ`, sample the
-directional derivative of `f` at `x` along the sequence of steps `1 / (n + 1)`. Being a countable
-family, they keep measurability in parameters: a limit of them is measurable where a derivative need
-not obviously be.
+For a function $`f` from a real normed space to a real normed space, a point $`x` and a direction
+$`v`, the difference quotients $`(n + 1) \cdot (f (x + v / (n + 1)) - f x)`, $`n : \mathbb{N}`,
+sample the directional derivative of $`f` at $`x` along the sequence of steps $`1 / (n + 1)`. Being
+a countable family, they keep measurability in parameters: a limit of them is measurable where a
+derivative need not obviously be.
 
-At a point of differentiability they converge to `Df(x) v`: this is Mathlib's
-`HasFDerivAt.lim_real` composed with `n ↦ n + 1`.
+At a point of differentiability they converge to $`Df(x)\, v`: this is Mathlib's
+{name (scope := "Mathlib.Analysis.Calculus.FDeriv.Equiv")}`HasFDerivAt.lim_real` composed with
+$`n \mapsto n + 1`.
 
 ## Main results
 
-* `LipschitzOnWith.norm_le_of_tendsto_natCast_add_one_smul_sub`: a limit of the difference
-  quotients along `v` of a function `L`-Lipschitz near `x` has norm at most `L ‖v‖`.
+* {forward}`LipschitzOnWith.norm_le_of_tendsto_natCast_add_one_smul_sub`: a limit of the difference
+  quotients along $`v` of a function $`L`-Lipschitz near $`x` has norm at most $`L \|v\|`.
 -/
 
 public section
@@ -35,9 +39,9 @@ open scoped NNReal Topology
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {f : E → F} {x : E}
 
-/-- A limit of the difference quotients `(n + 1) • (f (x + v / (n + 1)) - f x)` along a vector
-`v`, of a function `f` that is `L`-Lipschitz on a neighbourhood `s` of `x`, has norm at most
-`L ‖v‖`. -/
+/-- A limit of the difference quotients $`(n + 1) \cdot (f (x + v / (n + 1)) - f x)` along a vector
+{lean}`v`, of a function {lean}`f` that is {lean}`L`-Lipschitz on a neighbourhood {lean}`s` of
+{lean}`x`, has norm at most $`L \|v\|`. -/
 theorem LipschitzOnWith.norm_le_of_tendsto_natCast_add_one_smul_sub {L : ℝ≥0} {s : Set E}
     (hf : LipschitzOnWith L f s) (hs : s ∈ 𝓝 x) {v : E} {c : F}
     (hc : Tendsto (fun n : ℕ ↦ ((n : ℝ) + 1) • (f (x + ((n : ℝ) + 1)⁻¹ • v) - f x)) atTop

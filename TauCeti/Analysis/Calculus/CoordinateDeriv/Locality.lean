@@ -6,12 +6,15 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Calculus.CoordinateDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locality of mixed coordinate derivatives
 
 Two functions that agree near a position-frequency pair have the same mixed coordinate derivatives
-there (`Filter.EventuallyEq.mixedDeriv_eq`). In particular, an indicator preserves mixed
+there ({forward}`Filter.EventuallyEq.mixedDeriv_eq`). In particular, an indicator preserves mixed
 derivatives in the interior of its set. Multiplication by a position or frequency cutoff makes
 every mixed derivative vanish outside the cutoff's topological support. These statements hold
 without smoothness assumptions on the functions or cutoffs.
@@ -24,7 +27,7 @@ namespace TauCeti
 variable {n : ℕ} {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
   {a b : CoordinateSpace n × CoordinateSpace n → A}
 
-/-- Mixed derivatives at `(x, ξ)` only depend on the germ of the function at `(x, ξ)`. -/
+/-- Mixed derivatives at $`(x, \xi)` only depend on the germ of the function at $`(x, \xi)`. -/
 theorem _root_.Filter.EventuallyEq.mixedDeriv_eq {x ξ : CoordinateSpace n}
     (h : a =ᶠ[nhds (x, ξ)] b) (α β : List (Fin n)) :
     mixedDeriv α β a x ξ = mixedDeriv α β b x ξ := by
@@ -38,16 +41,17 @@ theorem _root_.Filter.EventuallyEq.mixedDeriv_eq {x ξ : CoordinateSpace n}
     exact (hy'.coordinateDeriv β).eq_of_nhds
   rw [mixedDeriv_def, mixedDeriv_def, (h'.coordinateDeriv α).eq_of_nhds]
 
-/-- Mixed derivatives at `x` only depend on the values at positions near `x`: if `a` and `b` agree
-for all frequencies at all positions near `x`, then so do all their mixed derivatives at `x`. -/
+/-- Mixed derivatives at {lean}`x` only depend on the values at positions near {lean}`x`: if
+{lean}`a` and {lean}`b` agree for all frequencies at all positions near {lean}`x`, then so do all
+their mixed derivatives at {lean}`x`. -/
 theorem mixedDeriv_congr_of_eventually {x : CoordinateSpace n}
     (h : ∀ᶠ y in nhds x, ∀ η, a (y, η) = b (y, η)) (α β : List (Fin n)) (ξ : CoordinateSpace n) :
     mixedDeriv α β a x ξ = mixedDeriv α β b x ξ := by
   apply Filter.EventuallyEq.mixedDeriv_eq _ α β
   exact (continuous_fst.continuousAt.eventually h).mono fun p hp => hp p.2
 
-/-- If `a` vanishes for all frequencies at all positions near `x`, then so do all its mixed
-derivatives at `x`. -/
+/-- If {lean}`a` vanishes for all frequencies at all positions near {lean}`x`, then so do all its
+mixed derivatives at {lean}`x`. -/
 theorem mixedDeriv_eq_zero_of_eventually {x : CoordinateSpace n}
     (h : ∀ᶠ y in nhds x, ∀ η, a (y, η) = 0) (α β : List (Fin n)) (ξ : CoordinateSpace n) :
     mixedDeriv α β a x ξ = 0 :=
@@ -63,8 +67,8 @@ theorem mixedDeriv_indicator_of_mem_nhds {U : Set (CoordinateSpace n × Coordina
 
 variable {R : Type*} [Zero R] [SMulWithZero R A]
 
-/-- Away from the support of a position cutoff `ψ`, every mixed derivative of `ψ(x) a(x, ξ)`
-vanishes. -/
+/-- Away from the support of a position cutoff {lean}`ψ`, every mixed derivative of
+$`\psi(x) a(x, \xi)` vanishes. -/
 theorem mixedDeriv_comp_fst_smul_eq_zero_of_notMem_tsupport {ψ : CoordinateSpace n → R}
     {x : CoordinateSpace n} (hx : x ∉ tsupport ψ) (α β : List (Fin n)) (ξ : CoordinateSpace n) :
     mixedDeriv α β (fun p => ψ p.1 • a p) x ξ = 0 := by
@@ -73,7 +77,7 @@ theorem mixedDeriv_comp_fst_smul_eq_zero_of_notMem_tsupport {ψ : CoordinateSpac
   simp [hy]
 
 /-- Outside the support of a frequency cutoff, all mixed derivatives of its product with
-`a` vanish. -/
+{lean}`a` vanish. -/
 theorem mixedDeriv_comp_snd_smul_eq_zero_of_notMem_tsupport {ψ : CoordinateSpace n → R}
     (α β : List (Fin n)) (x : CoordinateSpace n) {ξ : CoordinateSpace n} (hξ : ξ ∉ tsupport ψ) :
     mixedDeriv α β (fun p => ψ p.2 • a p) x ξ = 0 := by

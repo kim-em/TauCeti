@@ -9,36 +9,42 @@ public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import TauCeti.LinearAlgebra.Matrix.Rank.Pencil
 import Mathlib.Analysis.Calculus.LocalExtr.LineDeriv
 import TauCeti.Analysis.Calculus.FDeriv.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lefschetz–Whitehead rank estimate
 
-Let `g, h : E → F` be maps into a finite-dimensional space and consider the swept map
-`(y, t) ↦ g y + t • h y`, which moves the point `g y` along the line through it in the direction
-`h y`. Its derivative at `(x, t)` sends `(e, s)` to `g' e + t • h' e + s • h x`, so its range is
-`range (g' + t • h') ⊔ 𝕜 ∙ h x`: a pencil in `t`, together with the fixed line spanned by
-`h x`. If the swept map has rank at most `p` at `(x, t)` for infinitely many `t`, for instance
-for all `t` near `0`, then the rank bound passes to the direction of the pencil
-(`LinearMap.finrank_range_sup_le_of_infinite`). When `h x` is transverse to the range of `h'`,
-the line `𝕜 ∙ h x` contributes one more dimension, so `h` has rank at most `p - 1` at `x`.
+Let $`g, h : E \to F` be maps into a finite-dimensional space and consider the swept map
+$`(y, t) \mapsto g y + t \cdot h y`, which moves the point $`g(y)` along the line through it in the
+direction $`h(y)`. Its derivative at $`(x, t)` sends $`(e, s)` to
+$`g' e + t \cdot h' e + s \cdot h x`, so its range is
+$`\operatorname{range}(g' + t \cdot h') \sqcup \mathbb{k} \cdot h(x)`: a pencil in $`t`, together
+with the fixed line spanned by $`h(x)`. If the swept map has rank at most $`p` at $`(x, t)` for
+infinitely many $`t`, for instance for all $`t` near $`0`, then the rank bound passes to the
+direction of the pencil ({name}`LinearMap.finrank_range_sup_le_of_infinite`). When $`h(x)` is
+transverse to the range of $`h'`, the line $`\mathbb{k} \cdot h x` contributes one more dimension,
+so $`h` has rank at most $`p - 1` at $`x`.
 
-This is Lemma 2 of Łojasiewicz's triangulation of semianalytic sets, where `h` takes values in an
-`(m - 1)`-dimensional submanifold `S` of an `m`-dimensional space with `u ∉ T_u S` for `u ∈ S`.
-The range of `h'` lies in the tangent space of `S` at `h x`, so the transversality hypothesis
-`h x ∉ range h'` used here is implied by the one in the source. In Łojasiewicz's Lemma 3,
-directions are represented by unit vectors and `S` is the unit sphere; then transversality holds
-because the derivative of a map of constant nonzero norm is orthogonal to its value.
+This is Lemma 2 of Łojasiewicz's triangulation of semianalytic sets, where $`h` takes values in an
+$`(m - 1)`-dimensional submanifold $`S` of an $`m`-dimensional space with $`u \notin T_u S` for
+$`u \in S`. The range of $`h'` lies in the tangent space of $`S` at $`h(x)`, so the transversality
+hypothesis $`h(x) \notin \operatorname{range}(h')` used here is implied by the one in the source. In
+Łojasiewicz's Lemma 3, directions are represented by unit vectors and $`S` is the unit sphere; then
+transversality holds because the derivative of a map of constant nonzero norm is orthogonal to its
+value.
 
 ## Main results
 
-* `HasFDerivAt.finrank_range_lt_of_infinite`: the Lefschetz–Whitehead rank estimate for a
-  direction field `h` with `h x ∉ range h'`.
-* `HasFDerivAt.finrank_range_lt_of_infinite_of_isLocalExtr_norm`: the same for a nonzero
-  direction field whose norm has a local extremum at `x`, such as a map into the unit sphere.
+* {forward}`HasFDerivAt.finrank_range_lt_of_infinite`: the Lefschetz–Whitehead rank estimate for a
+  direction field $`h` with $`h(x) \notin \operatorname{range}(h')`.
+* {forward}`HasFDerivAt.finrank_range_lt_of_infinite_of_isLocalExtr_norm`: the same for a nonzero
+  direction field whose norm has a local extremum at $`x`, such as a map into the unit sphere.
 
 ## References
 
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Ann. Scuola Norm. Sup. Pisa (3) 18
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Ann. Scuola Norm. Sup. Pisa (3) 18
   (1964), 449–474, §2, Lemma 2.
 -/
 
@@ -55,8 +61,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {g h : E → F} {g' h' : E →L[𝕜] F} {x : E}
 
-/-- The derivative of the swept map `(y, t) ↦ g y + t • h y` at `(x, t)` sends `(e, s)` to
-`g' e + t • h' e + s • h x`. -/
+/-- The derivative of the swept map $`(y, t) \mapsto g y + t \cdot h y` at $`(x, t)` sends $`(e, s)`
+to $`g' e + t \cdot h' e + s \cdot h x`. -/
 private theorem sweep (hg : HasFDerivAt g g' x) (hh : HasFDerivAt h h' x) (t : 𝕜) :
     HasFDerivAt (fun q : E × 𝕜 ↦ g q.1 + q.2 • h q.1)
       ((g' + t • h').coprod (ContinuousLinearMap.toSpanSingleton 𝕜 (h x))) (x, t) := by
@@ -67,10 +73,11 @@ private theorem sweep (hg : HasFDerivAt g g' x) (hh : HasFDerivAt h h' x) (t : �
 
 variable [FiniteDimensional 𝕜 F]
 
-/-- **The Lefschetz–Whitehead rank estimate.** Let `g` and `h` be differentiable at `x`, with
-`h x` outside the range of the derivative `h'` of `h`. If the swept map
-`(y, t) ↦ g y + t • h y` has rank at most `p` at `(x, t)` for infinitely many `t`, for instance
-for every `t` near `0`, then `h` has rank less than `p` at `x`. -/
+/-- *The Lefschetz–Whitehead rank estimate.* Let {lean}`g` and {lean}`h` be differentiable at
+{lean}`x`, with {lean}`h x` outside the range of the derivative {lean}`h'` of {lean}`h`. If the
+swept map $`(y, t) \mapsto g y + t \cdot h y` has rank at most {lean}`p` at $`(x, t)` for infinitely
+many $`t`, for instance for every $`t` near $`0`, then {lean}`h` has rank less than {lean}`p` at
+{lean}`x`. -/
 theorem finrank_range_lt_of_infinite (hh : HasFDerivAt h h' x) (hg : HasFDerivAt g g' x)
     (hx : h x ∉ LinearMap.range (h' : E →ₗ[𝕜] F)) {p : ℕ}
     (hp : {t : 𝕜 | finrank 𝕜 (LinearMap.range
@@ -89,11 +96,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {g h : E → F} {g' h' : E →L[ℝ] F} {x : E}
 
-/-- **The Lefschetz–Whitehead rank estimate for unit directions.** Let `g` and `h` be
-differentiable at `x`, where `h x ≠ 0` and `‖h‖` has a local extremum at `x`, for instance when
-`h` is a map into the unit sphere. If the swept map `(y, t) ↦ g y + t • h y` has rank at most
-`p` at `(x, t)` for infinitely many `t`, then `h` has rank less than `p` at `x`. The norm on `F`
-need not come from an inner product. -/
+/-- *The Lefschetz–Whitehead rank estimate for unit directions.* Let {lean}`g` and {lean}`h` be
+differentiable at {lean}`x`, where {lean}`h x ≠ 0` and $`\|h\|` has a local extremum at {lean}`x`,
+for instance when {lean}`h` is a map into the unit sphere. If the swept map
+$`(y, t) \mapsto g y + t \cdot h y` has rank at most {lean}`p` at $`(x, t)` for infinitely many
+$`t`, then {lean}`h` has rank less than {lean}`p` at {lean}`x`. The norm on {lean}`F` need not come
+from an inner product. -/
 theorem finrank_range_lt_of_infinite_of_isLocalExtr_norm (hh : HasFDerivAt h h' x)
     (hg : HasFDerivAt g g' x) (hn : IsLocalExtr (fun y ↦ ‖h y‖) x) (h0 : h x ≠ 0) {p : ℕ}
     (hp : {t : ℝ | finrank ℝ (LinearMap.range

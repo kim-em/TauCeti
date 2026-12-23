@@ -10,61 +10,70 @@ public import Mathlib.Analysis.Normed.Operator.Banach
 public import TauCeti.Analysis.Calculus.NormalExtension.Chart
 public import TauCeti.LinearAlgebra.TotallyReal.Frame
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Charts adapted to a totally real parametrization
 
-Let `γ : V → W` parametrize a submanifold of a normed space `W` and let `J` be a field of
-endomorphisms of `W` with `J² = -1` along `γ`. The adapted normal extension
-`Φ (x, y) = γ x + J (γ x) (Dγ x y)` of `TauCeti.adaptedNormalExtension` has derivative
-`(v, w) ↦ Dγ x v + J (γ x) (Dγ x w)` along the zero section. Between complete spaces, this file
-shows that this derivative is invertible exactly when `Dγ x` is injective with maximal totally
-real image; over `ℝ` or `ℂ` it then inverts `Φ` near such a point. The inverse `ψ = Φ⁻¹` is
-the chart of McDuff–Salamon Exercise B.4.10 in the model case `M = W`, `L = γ (V)`.
+Let $`\gamma : V \to W` parametrize a submanifold of a normed space $`W` and let $`J` be a field of
+endomorphisms of $`W` with $`J^2 = -1` along $`\gamma`. The adapted normal extension
+$`\Phi(x, y) = \gamma(x) + J(\gamma(x))(D\gamma(x)(y))` of {name}`TauCeti.adaptedNormalExtension`
+has derivative $`(v, w) \mapsto D\gamma(x)(v) + J(\gamma(x))(D\gamma(x)(w))` along the zero section.
+Between complete spaces, this file shows that this derivative is invertible exactly when
+$`D\gamma(x)` is injective with maximal totally real image; over $`\mathbb{R}` or $`\mathbb{C}` it
+then inverts $`\Phi` near such a point. The inverse $`\psi = \Phi^{-1}` is the chart of
+McDuff–Salamon Exercise B.4.10 in the model case $`M = W`, $`L = \gamma (V)`.
 
-The chart is packaged as an `OpenPartialHomeomorph (V × V) W` whose underlying map is `Φ`; the
-coordinates on `V × V` are the model coordinates, with the zero section `V × {0}` playing the
-role of `ℝⁿ ⊆ ℂⁿ` and `(v, w) ↦ (-w, v)` the role of multiplication by `i`. Every property
-below the existence statements is stated for an arbitrary such partial homeomorphism, so a
-consumer may shrink the chart freely, and over an arbitrary nontrivially normed field.
+The chart is packaged as an {name}`OpenPartialHomeomorph` from $`V \times V` to $`W` whose
+underlying map is $`\Phi`; the coordinates on $`V \times V` are the model coordinates, with the zero
+section $`V \times \{0\}` playing the role of $`\mathbb{R}^n \subseteq \mathbb{C}^n` and
+$`(v, w) \mapsto (-w, v)` the role of multiplication by $`i`. Every property below the existence
+statements is stated for an arbitrary such partial homeomorphism, so a consumer may shrink the chart
+freely, and over an arbitrary nontrivially normed field.
 
-* Flattening: the chart sends the zero section of its source onto the parametrized
-  submanifold, and nothing else in its source onto it. When `γ` induces the topology of the open
-  parameter set `U`, as an embedding does, the chart can be shrunk so that the zero section of
-  its source goes onto all of `γ (U)` inside its target: `ψ (γ (U)) = ψ (target) ∩ (V × {0})`.
-* Intertwining: along the submanifold, the derivative of `ψ` turns `J` into the standard
+* Flattening: the chart sends the zero section of its source onto the parametrized submanifold, and
+  nothing else in its source onto it. When $`\gamma` induces the topology of the open parameter set
+  $`U`, as an embedding does, the chart can be shrunk so that the zero section of its source goes
+  onto all of $`\gamma (U)` inside its target:
+  $`\psi(\gamma(U)) = \psi(\operatorname{target}) \cap (V \times \{0\})`.
+* Intertwining: along the submanifold, the derivative of $`\psi` turns $`J` into the standard
   structure.
-* Pushforward: the field `e.pullbackEnd J p = Dψ (e p) ∘ J (e p) ∘ De p`, the structure
-  `ψ_* J` in model coordinates, is `C^n` whenever the chart is `C^(n+1)` and `J` is `C^n`
-  (`OpenPartialHomeomorph.contDiffOn_pullbackEnd`); so for a `C^ℓ` structure and a
-  `C^(ℓ+1)` parametrization it is `C^(ℓ-1)`. It equals the standard structure on the zero
-  section.
+* Pushforward: the field $`p \mapsto D\psi(e(p)) \circ J(e(p)) \circ De(p)`, given by
+  {name}`OpenPartialHomeomorph.pullbackEnd` of $`e` and $`J`, the structure $`\psi_* J` in model
+  coordinates, is $`C^n` whenever the chart is $`C^{n+1}` and $`J` is $`C^n`
+  ({name}`OpenPartialHomeomorph.contDiffOn_pullbackEnd`); so for a $`C^{\mathcal{l}}` structure and
+  a $`C^{\mathcal{l}+1}` parametrization it is $`C^{\mathcal{l}-1}`. It equals the standard
+  structure on the zero section.
 
 The inverse function step and the inversion of the parametrization are the cases for the adapted
 extension of the general normal-extension chart results in
-`TauCeti.Analysis.Calculus.NormalExtension.Chart`.
+{module}`TauCeti.Analysis.Calculus.NormalExtension.Chart`.
 
 ## Main declarations
 
-* `TauCeti.isInvertible_fderiv_adaptedNormalExtension_zero_iff`: the derivative of the adapted
-  extension on the zero section is invertible exactly for maximal totally real tangent spaces.
-* `TauCeti.exists_adaptedChart`: the inverse function theorem for the adapted extension, with a
-  `C^ℓ` inverse on the whole target; a case of `TauCeti.exists_normalExtensionChart`.
-* `TauCeti.exists_adaptedChart_of_isInducing`: for an embedded submanifold, an adapted chart
-  that flattens all of `γ (U)` inside its target.
-* `OpenPartialHomeomorph.isImage_of_coe_eq_normalExtension`,
-  `OpenPartialHomeomorph.isImage_image_of_coe_eq_normalExtension`: flattening, for any chart
-  whose underlying map is a normal extension.
-* `OpenPartialHomeomorph.fderiv_symm_apply_of_coe_eq_adaptedNormalExtension`: intertwining.
-* `OpenPartialHomeomorph.pullbackEnd_of_coe_eq_normalExtension`: for any chart whose underlying
-  map is a normal extension, the pulled-back structure on the zero section is any endomorphism
-  intertwined with it by the derivative there.
-* `OpenPartialHomeomorph.pullbackEnd_of_coe_eq_adaptedNormalExtension`: the pushed-forward
+* {forward}`TauCeti.isInvertible_fderiv_adaptedNormalExtension_zero_iff`: the derivative of the
+  adapted extension on the zero section is invertible exactly for maximal totally real tangent
+  spaces.
+* {forward}`TauCeti.exists_adaptedChart`: the inverse function theorem for the adapted extension,
+  with a $`C^{\mathcal{l}}` inverse on the whole target; a case of
+  {name}`TauCeti.exists_normalExtensionChart`.
+* {forward}`TauCeti.exists_adaptedChart_of_isInducing`: for an embedded submanifold, an adapted
+  chart that flattens all of $`\gamma (U)` inside its target.
+* {forward}`OpenPartialHomeomorph.isImage_of_coe_eq_normalExtension`,
+  {forward}`OpenPartialHomeomorph.isImage_image_of_coe_eq_normalExtension`: flattening, for any
+  chart whose underlying map is a normal extension.
+* {forward}`OpenPartialHomeomorph.fderiv_symm_apply_of_coe_eq_adaptedNormalExtension`: intertwining.
+* {forward}`OpenPartialHomeomorph.pullbackEnd_of_coe_eq_normalExtension`: for any chart whose
+  underlying map is a normal extension, the pulled-back structure on the zero section is any
+  endomorphism intertwined with it by the derivative there.
+* {forward}`OpenPartialHomeomorph.pullbackEnd_of_coe_eq_adaptedNormalExtension`: the pushed-forward
   structure is standard on the zero section.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Exercise B.4.10.
 -/
 
@@ -80,10 +89,10 @@ section Invertible
 variable {𝕜 V W : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup V] [NormedSpace 𝕜 V]
   [NormedAddCommGroup W] [NormedSpace 𝕜 W] {γ : V → W} {J : W → W →L[𝕜] W}
 
-/-- **The derivative of the adapted extension on the zero section is invertible exactly at
-maximal totally real points.** For an injective tangent map `Dγ x` and `J² = -1` at `γ x`,
-the derivative of the adapted extension at `(x, 0)` is invertible if and only if the image of
-`Dγ x` is maximal totally real for `J (γ x)`. -/
+/-- *The derivative of the adapted extension on the zero section is invertible exactly at maximal
+totally real points.* For an injective tangent map $`D\gamma(x)` and $`J^2 = -1` at {lean}`γ x`, the
+derivative of the adapted extension at $`(x, 0)` is invertible if and only if the image of
+$`D\gamma(x)` is maximal totally real for {lean}`J (γ x)`. -/
 theorem isInvertible_fderiv_adaptedNormalExtension_zero_iff [CompleteSpace V] [CompleteSpace W]
     {x : V} (hγ : ContDiffAt 𝕜 1 γ x) (hJ : ContinuousAt J (γ x))
     (hsq : ∀ v, J (γ x) (J (γ x) v) = -v) (hinj : Function.Injective (fderiv 𝕜 γ x)) :
@@ -110,11 +119,12 @@ section Chart
 variable {𝕜 V W : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [NormedSpace 𝕜 V]
   [NormedAddCommGroup W] [NormedSpace 𝕜 W] {γ : V → W} {J : W → W →L[𝕜] W}
 
-/-- **Adapted charts exist.** Let `γ` be `C^(ℓ+1)` on an open `U` and `J` be `C^ℓ` on an open `Ω`
-containing `γ (U)`, with `1 ≤ ℓ`. If at `x₀ ∈ U` the tangent map `Dγ x₀` is injective with
-image maximal totally real for `J (γ x₀)`, and `J (γ x₀)² = -1`, then the adapted extension
-restricts to a partial homeomorphism around `(x₀, 0)` with source in `U × V`, target in `Ω`,
-and which is `C^ℓ` with `C^ℓ` inverse. Its inverse is the adapted chart. -/
+/-- *Adapted charts exist.* Let {lean}`γ` be $`C^{\mathcal{l}+1}` on an open {lean}`U` and {lean}`J`
+be $`C^{\mathcal{l}}` on an open {lean}`Ω` containing $`\gamma (U)`, with $`1 \le \mathcal{l}`. If
+at $`x_0 \in U` the tangent map $`D\gamma(x_0)` is injective with image maximal totally real for
+{lean}`J (γ x₀)`, and $`J (\gamma x_0)^2 = -1`, then the adapted extension restricts to a partial
+homeomorphism around $`(x_0, 0)` with source in $`U \times V`, target in {lean}`Ω`, and which is
+$`C^{\mathcal{l}}` with $`C^{\mathcal{l}}` inverse. Its inverse is the adapted chart. -/
 theorem exists_adaptedChart [CompleteSpace V] [CompleteSpace W] {U : Set V} {Ω : Set W}
     {x₀ : V} {ℓ : ℕ∞ω} (hU : IsOpen U) (hΩ : IsOpen Ω) (hx₀ : x₀ ∈ U) (hℓ : 1 ≤ ℓ)
     (hγ : ContDiffOn 𝕜 (ℓ + 1) γ U) (hJ : ContDiffOn 𝕜 ℓ J Ω) (hγΩ : MapsTo γ U Ω)
@@ -146,15 +156,15 @@ variable {𝕜 V E W : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
 
 
 /-- A chart given by a normal extension sends the zero section of its source into its target
-along `γ`. -/
+along {lean}`γ`. -/
 theorem mem_target_of_coe_eq_normalExtension
     (he : ⇑e = TauCeti.normalExtension γ A) {x : V} (hx : (x, 0) ∈ e.source) :
     γ x ∈ e.target := by
   rw [← TauCeti.normalExtension_zero γ A x, ← he]
   exact e.map_source hx
 
-/-- **Flattening.** A point of the source of a chart given by a normal extension is sent into
-the parametrized piece `γ {x | (x, 0) ∈ e.source}` exactly when it lies on the zero section. -/
+/-- *Flattening.* A point of the source of a chart given by a normal extension is sent into the
+parametrized piece {lean}`γ '' {x | (x, 0) ∈ e.source}` exactly when it lies on the zero section. -/
 theorem isImage_of_coe_eq_normalExtension (he : ⇑e = TauCeti.normalExtension γ A) :
     e.IsImage {p | p.2 = 0} (γ '' {x | (x, 0) ∈ e.source}) := by
   intro p hp
@@ -169,10 +179,10 @@ theorem isImage_of_coe_eq_normalExtension (he : ⇑e = TauCeti.normalExtension �
       exact hp
     · rw [hp', he, TauCeti.normalExtension_zero]
 
-/-- **Flattening of the whole parametrized piece.** If the source of a chart given by a normal
-extension lies over `U` and every point `γ x` of its target with `x ∈ U` comes from the zero
-section of its source, then a point of the source is sent into `γ (U)` exactly when it lies on
-the zero section. -/
+/-- *Flattening of the whole parametrized piece.* If the source of a chart given by a normal
+extension lies over {lean}`U` and every point $`\gamma x` of its target with $`x \in U` comes from
+the zero section of its source, then a point of the source is sent into $`\gamma (U)` exactly when
+it lies on the zero section. -/
 theorem isImage_image_of_coe_eq_normalExtension
     (he : ⇑e = TauCeti.normalExtension γ A) {U : Set V} (hsU : e.source ⊆ U ×ˢ univ)
     (hU : ∀ x ∈ U, γ x ∈ e.target → (x, 0) ∈ e.source) :
@@ -190,9 +200,9 @@ theorem isImage_image_of_coe_eq_normalExtension
     refine ⟨p.1, (hsU hp).1, ?_⟩
     rw [hp', he, TauCeti.normalExtension_zero]
 
-/-- **The pulled-back structure on the zero section.** If the derivative `Dγ x ⊕ A x` of a chart
-given by a normal extension at `(x, 0)` intertwines an endomorphism `S` of the model with
-`J (γ x)`, the structure `J` read in the chart at `(x, 0)` is `S`. -/
+/-- *The pulled-back structure on the zero section.* If the derivative {lean}`Dγ.coprod (A x)` of a
+chart given by a normal extension at $`(x, 0)` intertwines an endomorphism {lean}`S` of the model
+with {lean}`J (γ x)`, the structure {lean}`J` read in the chart at $`(x, 0)` is {lean}`S`. -/
 theorem pullbackEnd_of_coe_eq_normalExtension [NormedSpace 𝕜 V] {J : W → W →L[𝕜] W}
     {S : V × E →L[𝕜] V × E} (he : ⇑e = TauCeti.normalExtension γ A) {x : V}
     (hx : (x, 0) ∈ e.source) {Dγ : V →L[𝕜] W} (hγ : HasFDerivAt γ Dγ x) (hA : ContinuousAt A x)
@@ -212,8 +222,8 @@ variable {𝕜 V W : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup V
   [NormedAddCommGroup W] [NormedSpace 𝕜 W] {γ : V → W} {J : W → W →L[𝕜] W}
   {e : OpenPartialHomeomorph (V × V) W}
 
-/-- **Intertwining.** Along the parametrized submanifold, the derivative of an adapted chart
-turns `J` into the standard structure `(v, w) ↦ (-w, v)`, provided `J² = -1` there. -/
+/-- *Intertwining.* Along the parametrized submanifold, the derivative of an adapted chart turns
+{lean}`J` into the standard structure $`(v, w) \mapsto (-w, v)`, provided $`J^2 = -1` there. -/
 theorem fderiv_symm_apply_of_coe_eq_adaptedNormalExtension
     (he : ⇑e = TauCeti.adaptedNormalExtension γ J) {x : V} (hx : (x, 0) ∈ e.source)
     (hγ : ContDiffAt 𝕜 1 γ x) (hJ : ContinuousAt J (γ x))
@@ -234,9 +244,9 @@ theorem fderiv_symm_apply_of_coe_eq_adaptedNormalExtension
   rw [← he, Prod.mk.eta, hright] at hint
   rw [← hint, hleft]
 
-/-- **The pushed-forward structure is standard on the zero section.** At a point `(x, 0)` of
-the source of an adapted chart where `J² = -1`, the pulled-back structure is
-`(v, w) ↦ (-w, v)`. -/
+/-- *The pushed-forward structure is standard on the zero section.* At a point $`(x, 0)` of
+the source of an adapted chart where $`J^2 = -1`, the pulled-back structure is
+$`(v, w) \mapsto (-w, v)`. -/
 theorem pullbackEnd_of_coe_eq_adaptedNormalExtension
     (he : ⇑e = TauCeti.adaptedNormalExtension γ J) {x : V} (hx : (x, 0) ∈ e.source)
     (hγ : ContDiffAt 𝕜 1 γ x) (hJ : ContinuousAt J (γ x))
@@ -260,10 +270,11 @@ section Embedded
 variable {𝕜 V W : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [NormedSpace 𝕜 V]
   [NormedAddCommGroup W] [NormedSpace 𝕜 W] {γ : V → W} {J : W → W →L[𝕜] W}
 
-/-- **Adapted charts along an embedded totally real submanifold.** If moreover `γ` induces the
-topology of `U`, as an embedding restricted to `U` does, the chart of `TauCeti.exists_adaptedChart`
-can be chosen so that its zero section goes onto all of `γ (U)` inside its target: a point of
-its source is sent into `γ (U)` exactly when it lies on the zero section. -/
+/-- *Adapted charts along an embedded totally real submanifold.* If moreover {lean}`γ` induces the
+topology of {lean}`U`, as an embedding restricted to {lean}`U` does, the chart of
+{name}`TauCeti.exists_adaptedChart` can be chosen so that its zero section goes onto all of
+$`\gamma (U)` inside its target: a point of its source is sent into $`\gamma (U)` exactly when it
+lies on the zero section. -/
 theorem exists_adaptedChart_of_isInducing [CompleteSpace V] [CompleteSpace W] {U : Set V}
     {Ω : Set W} {x₀ : V} {ℓ : ℕ∞ω} (hU : IsOpen U) (hΩ : IsOpen Ω) (hx₀ : x₀ ∈ U) (hℓ : 1 ≤ ℓ)
     (hγ : ContDiffOn 𝕜 (ℓ + 1) γ U) (hJ : ContDiffOn 𝕜 ℓ J Ω) (hγΩ : MapsTo γ U Ω)
@@ -305,8 +316,8 @@ end Embedded
 
 /-! ### Examples: the flat case and the complex line -/
 
-/-- **No loss of regularity in the flat case.** For the real locus `V × {0}` of `V × V` with
-the standard structure, every adapted chart is the identity and pulls the standard structure
+/-- *No loss of regularity in the flat case.* For the real locus $`V \times \{0\}` of $`V \times V`
+with the standard structure, every adapted chart is the identity and pulls the standard structure
 back to itself on its whole source. -/
 theorem pullbackEnd_of_coe_eq_adaptedNormalExtension_inl {𝕜 V : Type*}
     [NontriviallyNormedField 𝕜] [NormedAddCommGroup V] [NormedSpace 𝕜 V]
@@ -325,9 +336,9 @@ theorem pullbackEnd_of_coe_eq_adaptedNormalExtension_inl {𝕜 V : Type*}
   rw [OpenPartialHomeomorph.pullbackEnd_apply, hep, hsymm.fderiv_eq, he, fderiv_id]
   simp
 
-/-- **The totally real hypothesis is needed.** For the complex line `ℂ × {0}` in `ℂ²` with
-multiplication by `i`, the adapted extension has non-invertible derivative everywhere on the
-zero section: `(i, -1)` lies in its kernel. -/
+/-- *The totally real hypothesis is needed.* For the complex line $`\mathbb{C} \times \{0\}` in
+$`\mathbb{C}^2` with multiplication by $`i`, the adapted extension has non-invertible derivative
+everywhere on the zero section: $`(i, -1)` lies in its kernel. -/
 theorem not_isInvertible_fderiv_adaptedNormalExtension_complexLine (x : ℂ) :
     ¬ (fderiv ℝ (adaptedNormalExtension (ContinuousLinearMap.inl ℝ ℂ ℂ)
       (fun _ ↦ Complex.I • ContinuousLinearMap.id ℝ (ℂ × ℂ))) (x, 0)).IsInvertible := by
@@ -337,10 +348,11 @@ theorem not_isInvertible_fderiv_adaptedNormalExtension_complexLine (x : ℂ) :
   have h0 := h.bijective.1 (a₁ := (Complex.I, -1)) (a₂ := 0) (by ext <;> simp)
   simpa using congrArg Prod.snd h0
 
-/-- **The rank drop for the complex line.** For the complex line `ℂ × {0}` in `ℂ²` with
-multiplication by `i`, the derivative of the adapted extension at a point `(x, 0)` of the zero
-section is `(v, w) ↦ (v + i w, 0)`. Its range is the line `ℂ × {0}` itself, of real dimension `2`
-rather than `4`: the normal directions `J ∂ⱼγ` repeat the tangent directions `∂ⱼγ`. -/
+/-- *The rank drop for the complex line.* For the complex line $`\mathbb{C} \times \{0\}` in
+$`\mathbb{C}^2` with multiplication by $`i`, the derivative of the adapted extension at a point
+$`(x, 0)` of the zero section is $`(v, w) \mapsto (v + i w, 0)`. Its range is the line
+$`\mathbb{C} \times \{0\}` itself, of real dimension $`2` rather than $`4`: the normal directions
+$`J \partial_j \gamma` repeat the tangent directions $`\partial_j \gamma`. -/
 theorem finrank_range_fderiv_adaptedNormalExtension_complexLine (x : ℂ) :
     Module.finrank ℝ (LinearMap.range (fderiv ℝ (adaptedNormalExtension
       (ContinuousLinearMap.inl ℝ ℂ ℂ) (fun _ ↦ Complex.I • ContinuousLinearMap.id ℝ (ℂ × ℂ)))

@@ -12,46 +12,50 @@ import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.MeasureTheory.Measure.OpenPos
 import Mathlib.Tactic.Linarith
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parametric incidence transversality in finite dimensions
 
-Let `F : E × P → V` be a parametrized family of maps and `j : W → V` a target map between
+Let $`F : E \times P \to V` be a parametrized family of maps and $`j : W \to V` a target map between
 finite-dimensional real normed spaces. Specializing the Morse--Sard level-set theorems
-`TauCeti.addHaar_setOf_not_isRegularParameterOn_eq_zero` and
-`TauCeti.dense_setOf_isRegularParameterOn` from
-`TauCeti.Analysis.Fredholm.LevelSet.FiniteDimensional` to `TauCeti.incidenceEquation F j` at level
-`0` shows that if `F` and `j` are `C^n` above the Morse--Sard threshold
-`finrank ℝ E + finrank ℝ W - finrank ℝ V + 1 ≤ n` and the total derivative of
-`incidenceEquation F j` is surjective along the incidence locus inside `U ⊆ (E × W) × P`, then the
-parameters `p : P` failing incidence regularity on `U` form a set of additive Haar measure zero, and
-the regular parameters are dense in `P`. Countable intersections of full-measure sets extend this
-to simultaneous transversality (and low-dimensional avoidance) against countable families of target
-maps.
+{name}`TauCeti.addHaar_setOf_not_isRegularParameterOn_eq_zero` and
+{name}`TauCeti.dense_setOf_isRegularParameterOn` from
+{module}`TauCeti.Analysis.Fredholm.LevelSet.FiniteDimensional` to
+$`\operatorname{incidenceEquation}(F, j)` at level $`0` shows that if $`F` and $`j` are $`C^n` above
+the Morse--Sard threshold
+$`\operatorname{finrank}(\mathbb{R}, E) + \operatorname{finrank}(\mathbb{R}, W) - \operatorname{finrank}(\mathbb{R}, V) + 1 \le n`
+and the total derivative of $`\operatorname{incidenceEquation}(F, j)` is surjective along the
+incidence locus inside $`U \subseteq (E \times W) \times P`, then the parameters $`p : P` failing
+incidence regularity on $`U` form a set of additive Haar measure zero, and the regular parameters
+are dense in $`P`. Countable intersections of full-measure sets extend this to simultaneous
+transversality (and low-dimensional avoidance) against countable families of target maps.
 
 ## Main results
 
-* `TauCeti.addHaar_setOf_not_isRegularIncidenceParameterOn_eq_zero`,
-  `TauCeti.ae_isRegularIncidenceParameterOn`, and
-  `TauCeti.dense_setOf_isRegularIncidenceParameterOn`: localized measure-zero, almost-everywhere,
-  and density theorems for regular incidence parameters on `U`.
-* `TauCeti.addHaar_setOf_not_isRegularIncidenceParameter_eq_zero`,
-  `TauCeti.ae_isRegularIncidenceParameter`, and
-  `TauCeti.dense_setOf_isRegularIncidenceParameter`: global `C^n` forms.
-* `TauCeti.ae_forall_isRegularIncidenceParameterOn`,
-  `TauCeti.dense_setOf_forall_isRegularIncidenceParameterOn`, and
-  `TauCeti.ae_forall_disjoint_range_of_finrank_lt`: simultaneous generic transversality and
+* {forward}`TauCeti.addHaar_setOf_not_isRegularIncidenceParameterOn_eq_zero`,
+  {forward}`TauCeti.ae_isRegularIncidenceParameterOn`, and
+  {forward}`TauCeti.dense_setOf_isRegularIncidenceParameterOn`: localized measure-zero,
+  almost-everywhere, and density theorems for regular incidence parameters on $`U`.
+* {forward}`TauCeti.addHaar_setOf_not_isRegularIncidenceParameter_eq_zero`,
+  {forward}`TauCeti.ae_isRegularIncidenceParameter`, and
+  {forward}`TauCeti.dense_setOf_isRegularIncidenceParameter`: global $`C^n` forms.
+* {forward}`TauCeti.ae_forall_isRegularIncidenceParameterOn`,
+  {forward}`TauCeti.dense_setOf_forall_isRegularIncidenceParameterOn`, and
+  {forward}`TauCeti.ae_forall_disjoint_range_of_finrank_lt`: simultaneous generic transversality and
   dimension-counting avoidance for countable families of incidence problems.
-* `TauCeti.isRegularIncidenceParameter_sq_add_zero_iff`: characterizes regular parameters of the
-  quadratic family `(x, p) ↦ x ^ 2 + p` on `ℝ` against the origin (`p ≠ 0`), accompanied by
-  concrete point-evaluation and identity-target examples.
+* {forward}`TauCeti.isRegularIncidenceParameter_sq_add_zero_iff`: characterizes regular parameters
+  of the quadratic family $`(x, p) \mapsto x^2 + p` on $`\mathbb{R}` against the origin
+  ($`p \ne 0`), accompanied by concrete point-evaluation and identity-target examples.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2012, Chapter 6, Theorem 6.35 (Parametric Transversality Theorem).
-* V. Guillemin, A. Pollack, *Differential Topology*, Prentice-Hall, 1974, Chapter 2 §3.
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
+* V. Guillemin, A. Pollack, _Differential Topology_, Prentice-Hall, 1974, Chapter 2 §3.
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
   Chapter 3, Theorem 2.7.
 -/
 
@@ -70,12 +74,13 @@ variable {E W V P : Type*}
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 
-/-- **Generic incidence parameters on a subset `U` (measure form).** Let `F : E × P → V` and
-`j : W → V` be maps between finite-dimensional real normed spaces, and `U ⊆ (E × W) × P` any set.
-If at every incidence point `z = ((x, y), p) ∈ U` with `F (x, p) = j y`, `F` is `C^n` at `(x, p)`,
-`j` is `C^n` at `y`, and the total derivative of `incidenceEquation F j` at `z` is surjective, with
-`finrank ℝ E + finrank ℝ W - finrank ℝ V + 1 ≤ n`, then the parameters not regular on `U` have
-additive Haar measure zero. -/
+/-- *Generic incidence parameters on a subset {lean}`U` (measure form).* Let $`F : E \times P \to V`
+and $`j : W \to V` be maps between finite-dimensional real normed spaces, and
+$`U \subseteq (E \times W) \times P` any set. If at every incidence point $`z = ((x, y), p) \in U`
+with $`F(x, p) = j(y)`, {lean}`F` is $`C^n` at $`(x, p)`, {lean}`j` is $`C^n` at $`y`, and the total
+derivative of {lean}`incidenceEquation F j` at $`z` is surjective, with
+{lean}`finrank ℝ E + finrank ℝ W - finrank ℝ V + 1 ≤ n`, then the parameters not regular on
+{lean}`U` have additive Haar measure zero. -/
 theorem addHaar_setOf_not_isRegularIncidenceParameterOn_eq_zero
     [MeasurableSpace P] [BorelSpace P] (μ : Measure P) [IsAddHaarMeasure μ]
     {F : E × P → V} {j : W → V} {U : Set ((E × W) × P)} {n : ℕ∞ω}
@@ -92,7 +97,8 @@ theorem addHaar_setOf_not_isRegularIncidenceParameterOn_eq_zero
       (fun z hzU hz0 ↦ (hF z hzU hz0).incidenceEquation (hj z hzU hz0))
       htotal hn'
 
-/-- Almost every parameter for additive Haar measure is a regular incidence parameter on `U`. -/
+/-- Almost every parameter for additive Haar measure is a regular incidence parameter on {lean}`U`.
+-/
 theorem ae_isRegularIncidenceParameterOn
     [MeasurableSpace P] [BorelSpace P] (μ : Measure P) [IsAddHaarMeasure μ]
     {F : E × P → V} {j : W → V} {U : Set ((E × W) × P)} {n : ℕ∞ω}
@@ -104,7 +110,8 @@ theorem ae_isRegularIncidenceParameterOn
     ∀ᵐ p ∂μ, IsRegularIncidenceParameterOn F j U p :=
   ae_iff.2 (addHaar_setOf_not_isRegularIncidenceParameterOn_eq_zero μ hF hj htotal hn)
 
-/-- The parameters that are regular on `U` are dense in `P` (needing no measurable space on `P`). -/
+/-- The parameters that are regular on {lean}`U` are dense in {lean}`P` (needing no measurable space
+on {lean}`P`). -/
 theorem dense_setOf_isRegularIncidenceParameterOn
     {F : E × P → V} {j : W → V} {U : Set ((E × W) × P)} {n : ℕ∞ω}
     (hF : ∀ z ∈ U, incidenceEquation F j z = 0 → ContDiffAt ℝ n F (z.1.1, z.2))
@@ -120,10 +127,10 @@ theorem dense_setOf_isRegularIncidenceParameterOn
       (fun z hzU hz0 ↦ (hF z hzU hz0).incidenceEquation (hj z hzU hz0))
       htotal hn'
 
-/-- **Generic incidence parameters (global `C^n` measure form).** Under universal transversality for
-`C^n` maps between finite-dimensional real normed spaces satisfying the Morse--Sard threshold
-`finrank ℝ E + finrank ℝ W - finrank ℝ V + 1 ≤ n`, the parameters whose slice is not transverse to
-`j` have additive Haar measure zero. -/
+/-- *Generic incidence parameters (global $`C^n` measure form).* Under universal transversality for
+$`C^n` maps between finite-dimensional real normed spaces satisfying the Morse--Sard threshold
+{lean}`finrank ℝ E + finrank ℝ W - finrank ℝ V + 1 ≤ n`, the parameters whose slice is not
+transverse to {lean}`j` have additive Haar measure zero. -/
 theorem addHaar_setOf_not_isRegularIncidenceParameter_eq_zero
     [MeasurableSpace P] [BorelSpace P] (μ : Measure P) [IsAddHaarMeasure μ]
     {F : E × P → V} {j : W → V} {n : ℕ∞ω}
@@ -137,7 +144,7 @@ theorem addHaar_setOf_not_isRegularIncidenceParameter_eq_zero
       (fun _ _ _ ↦ hF.contDiffAt) (fun _ _ _ ↦ hj.contDiffAt)
       (fun z _ ↦ htotal z) hn
 
-/-- Almost every parameter for additive Haar measure has a slice transverse to `j`. -/
+/-- Almost every parameter for additive Haar measure has a slice transverse to {lean}`j`. -/
 theorem ae_isRegularIncidenceParameter
     [MeasurableSpace P] [BorelSpace P] (μ : Measure P) [IsAddHaarMeasure μ]
     {F : E × P → V} {j : W → V} {n : ℕ∞ω}
@@ -148,8 +155,8 @@ theorem ae_isRegularIncidenceParameter
     ∀ᵐ p ∂μ, IsRegularIncidenceParameter F j p :=
   ae_iff.2 (addHaar_setOf_not_isRegularIncidenceParameter_eq_zero μ hF hj htotal hn)
 
-/-- The regular incidence parameters of a universally transverse `C^n` family above the Morse--Sard
-threshold are dense in `P`. -/
+/-- The regular incidence parameters of a universally transverse $`C^n` family above the Morse--Sard
+threshold are dense in {lean}`P`. -/
 theorem dense_setOf_isRegularIncidenceParameter
     {F : E × P → V} {j : W → V} {n : ℕ∞ω}
     (hF : ContDiff ℝ n F) (hj : ContDiff ℝ n j)
@@ -173,9 +180,9 @@ variable {ι P : Type*} [Countable ι]
   [∀ i, NormedAddCommGroup (W i)] [∀ i, NormedSpace ℝ (W i)] [∀ i, FiniteDimensional ℝ (W i)]
   [∀ i, NormedAddCommGroup (V i)] [∀ i, NormedSpace ℝ (V i)] [∀ i, FiniteDimensional ℝ (V i)]
 
-/-- **Simultaneous generic transversality for a countable family of incidence problems.** Almost
-every parameter `p : P` (for additive Haar measure) is simultaneously regular on `U i` for
-`F i : E i × P → V i` against `j i : W i → V i` for all `i : ι`. -/
+/-- *Simultaneous generic transversality for a countable family of incidence problems.* Almost
+every parameter $`p : P` (for additive Haar measure) is simultaneously regular on $`U(i)` for
+$`F i : E i \times P \to V i` against $`j i : W i \to V i` for all $`i : \iota`. -/
 theorem ae_forall_isRegularIncidenceParameterOn
     [MeasurableSpace P] [BorelSpace P] (μ : Measure P) [IsAddHaarMeasure μ]
     {F : ∀ i, E i × P → V i} {j : ∀ i, W i → V i}
@@ -191,8 +198,8 @@ theorem ae_forall_isRegularIncidenceParameterOn
   ae_all_iff.2 fun i ↦
     ae_isRegularIncidenceParameterOn μ (hF i) (hj i) (htotal i) (hn i)
 
-/-- Parameters simultaneously regular on `U i` for `F i : E i × P → V i` against a countable family
-`j i : W i → V i` are dense in `P`. -/
+/-- Parameters simultaneously regular on $`U(i)` for $`F i : E i \times P \to V i` against a
+countable family $`j i : W i \to V i` are dense in {lean}`P`. -/
 theorem dense_setOf_forall_isRegularIncidenceParameterOn
     {F : ∀ i, E i × P → V i} {j : ∀ i, W i → V i}
     {U : ∀ i, Set ((E i × W i) × P)} {n : ι → ℕ∞ω}
@@ -208,11 +215,12 @@ theorem dense_setOf_forall_isRegularIncidenceParameterOn
   exact Measure.dense_of_ae (μ := (addHaar : Measure P))
     (ae_forall_isRegularIncidenceParameterOn addHaar hF hj htotal hn)
 
-/-- **Simultaneous generic avoidance of a countable family of low-dimensional targets.** When
-`finrank ℝ (E i) + finrank ℝ (W i) < finrank ℝ (V i)` for every `i`, `C¹` regularity at incidence
-points already meets the Morse--Sard threshold
-`finrank ℝ (E i) + finrank ℝ (W i) - finrank ℝ (V i) + 1 = 1`, so almost every parameter `p` gives
-slices `x ↦ F i (x, p)` whose images miss `range (j i)` for all `i`. -/
+/-- *Simultaneous generic avoidance of a countable family of low-dimensional targets.* When
+$`\operatorname{finrank}(\mathbb{R}, E(i)) + \operatorname{finrank}(\mathbb{R}, W(i)) < \operatorname{finrank}(\mathbb{R}, V(i))`
+for every $`i`, $`C^1` regularity at incidence points already meets the Morse--Sard threshold
+$`\operatorname{finrank}(\mathbb{R}, E(i)) + \operatorname{finrank}(\mathbb{R}, W(i)) - \operatorname{finrank}(\mathbb{R}, V(i)) + 1 = 1`,
+so almost every parameter $`p` gives slices $`x \mapsto F i (x, p)` whose images miss
+{name}`Set.range` of $`j(i)` for all $`i`. -/
 theorem ae_forall_disjoint_range_of_finrank_lt
     [MeasurableSpace P] [BorelSpace P] (μ : Measure P) [IsAddHaarMeasure μ]
     {F : ∀ i, E i × P → V i} {j : ∀ i, W i → V i}
@@ -234,10 +242,10 @@ end CountableFamily
 
 section Examples
 
-/-- For the quadratic family `F(x, p) = x ^ 2 + p` on `ℝ` against the point `0 : Unit → ℝ`, a
-parameter `p : ℝ` is regular if and only if `p ≠ 0`: at `p = 0` the unique solution `x = 0` is
-degenerate, for `p < 0` the two roots `±√(-p)` have nonzero derivative `2 x`, and for `p > 0` the
-fibre is empty. -/
+/-- For the quadratic family $`F(x, p) = x^2 + p` on $`\mathbb{R}` against the point
+{lean}`0 : Unit → ℝ`, a parameter $`p : \mathbb{R}` is regular if and only if $`p \ne 0`: at
+$`p = 0` the unique solution $`x = 0` is degenerate, for $`p < 0` the two roots $`\pm\sqrt{-p}` have
+nonzero derivative $`2 x`, and for $`p > 0` the fibre is empty. -/
 theorem isRegularIncidenceParameter_sq_add_zero_iff (p : ℝ) :
     IsRegularIncidenceParameter (fun z : ℝ × ℝ ↦ z.1 ^ 2 + z.2) (fun _ : Unit ↦ (0 : ℝ)) p ↔
       p ≠ 0 := by

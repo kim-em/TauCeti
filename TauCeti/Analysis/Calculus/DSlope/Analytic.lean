@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.Calculus.DSlope.Basic
 import TauCeti.Analysis.Analytic.Constructions
 import TauCeti.Analysis.Analytic.MultiIndex.CoordinateDivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic coordinate divided differences
@@ -18,18 +21,21 @@ arbitrary sets. On the hyperplane the divided difference takes the coordinate-sl
 
 ## Main results
 
-* `AnalyticWithinAt.sub_update_of_dslope_update`: analyticity of the divided difference
+* {forward}`AnalyticWithinAt.sub_update_of_dslope_update`: analyticity of the divided difference
   implies analyticity of its numerator, with no completeness or hyperplane restriction.
-* `TauCeti.analyticWithinAt_dslope_update_iff_of_ne`,
-  `TauCeti.analyticAt_dslope_update_iff_of_ne`, `TauCeti.analyticOn_dslope_update_iff_of_ne`,
-  and `TauCeti.analyticOnNhd_dslope_update_iff_of_ne`: analyticity away from the base hyperplane.
-* `TauCeti.analyticAt_dslope_update_iff` and `TauCeti.analyticOnNhd_dslope_update_iff`:
-  numerator criteria with complete target, including the base hyperplane and arbitrary sets.
-* `TauCeti.analyticAt_dslope_update`: the combined coordinate divided-difference theorem.
-* `AnalyticOnNhd.dslope_update`: coordinate divided differences preserve neighborhood
+* {forward}`TauCeti.analyticWithinAt_dslope_update_iff_of_ne`,
+  {forward}`TauCeti.analyticAt_dslope_update_iff_of_ne`,
+  {forward}`TauCeti.analyticOn_dslope_update_iff_of_ne`, and
+  {forward}`TauCeti.analyticOnNhd_dslope_update_iff_of_ne`: analyticity away from the base
+  hyperplane.
+* {forward}`TauCeti.analyticAt_dslope_update_iff` and
+  {forward}`TauCeti.analyticOnNhd_dslope_update_iff`: numerator criteria with complete target,
+  including the base hyperplane and arbitrary sets.
+* {forward}`TauCeti.analyticAt_dslope_update`: the combined coordinate divided-difference theorem.
+* {forward}`AnalyticOnNhd.dslope_update`: coordinate divided differences preserve neighborhood
   analyticity when the function is analytic near both the source and updated points.
-* `AnalyticAt.dslope_fst`: the divided difference in the first variable of a function on
-  `𝕜 × 𝕜`.
+* {forward}`AnalyticAt.dslope_fst`: the divided difference in the first variable of a function on
+  $`\mathbb{k} \times \mathbb{k}`.
 -/
 
 public section
@@ -125,8 +131,8 @@ theorem TauCeti.analyticOnNhd_dslope_update_iff [CompleteSpace F] (i : ι) (ζ :
       AnalyticOnNhd 𝕜 (fun z ↦ f z - f (Function.update z i ζ)) s := by
   simp only [AnalyticOnNhd, analyticAt_dslope_update_iff i ζ]
 
-/-- With complete target, a coordinate divided difference is analytic if `f` is analytic at the
-point and at the corresponding updated point. At a hyperplane point its value is the
+/-- With complete target, a coordinate divided difference is analytic if {lean}`f` is analytic at
+the point and at the corresponding updated point. At a hyperplane point its value is the
 coordinate-slice derivative. -/
 @[fun_prop]
 theorem TauCeti.analyticAt_dslope_update [CompleteSpace F] (i : ι) (ζ : 𝕜)
@@ -146,9 +152,10 @@ theorem AnalyticOnNhd.dslope_update [CompleteSpace F] {s t : Set (ι → 𝕜)}
   intro x hx
   exact TauCeti.analyticAt_dslope_update i ζ (hf x hx) (ht _ (hupdate hx))
 
-/-- With complete target, the divided difference in the first variable of a function on `𝕜 × 𝕜`
-analytic at `p` and at `(c, p.2)` is analytic at `p`: `TauCeti.analyticAt_dslope_update`
-transported to `𝕜 × 𝕜`. -/
+/-- With complete target, the divided difference in the first variable of a function on
+$`\mathbb{k} \times \mathbb{k}` analytic at {lean}`p` and at {lean}`(c, p.2)` is analytic at
+{lean}`p`: {name}`TauCeti.analyticAt_dslope_update` transported to $`\mathbb{k} \times \mathbb{k}`.
+-/
 theorem AnalyticAt.dslope_fst [CompleteSpace F] {g : 𝕜 × 𝕜 → F} {c : 𝕜} {p : 𝕜 × 𝕜}
     (hp : AnalyticAt 𝕜 g p) (hc : AnalyticAt 𝕜 g (c, p.2)) :
     AnalyticAt 𝕜 (fun q : 𝕜 × 𝕜 ↦ dslope (fun w ↦ g (w, q.2)) c q.1) p := by

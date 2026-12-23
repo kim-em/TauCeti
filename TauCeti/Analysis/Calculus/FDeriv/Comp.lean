@@ -15,87 +15,101 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 import Mathlib.Tactic.Abel
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives under composition and changes of coordinates
 
-By the chain rule, the differential of `f ∘ φ` at `b` is the differential of `f` at `φ b`
-precomposed with that of `φ` at `b`. When the latter is invertible, one vanishes exactly when the
-other does, so criticality does not depend on the coordinates. When `φ` is `C¹`, its differential
-is locally bounded, so near a point the differential of `f ∘ φ` is at most a fixed multiple of that
-of `f`, and estimates bounding a function by its differential survive changes of coordinates. If
-moreover the differential of `φ` has a continuous right inverse at the point, as for a submersion,
-the differential of `f` is near the point at most a fixed multiple of that of `f ∘ φ`, so estimates
-bounding a function from above by its differential, such as Łojasiewicz's gradient inequality,
-pass from `f` to `f ∘ φ`.
+By the chain rule, the differential of $`f \circ \varphi` at $`b` is the differential of $`f` at
+$`\varphi b` precomposed with that of $`\varphi` at $`b`. When the latter is invertible, one
+vanishes exactly when the other does, so criticality does not depend on the coordinates. When
+$`\varphi` is $`C^1`, its differential is locally bounded, so near a point the differential of
+$`f \circ \varphi` is at most a fixed multiple of that of $`f`, and estimates bounding a function by
+its differential survive changes of coordinates. If moreover the differential of $`\varphi` has a
+continuous right inverse at the point, as for a submersion, the differential of $`f` is near the
+point at most a fixed multiple of that of $`f \circ \varphi`, so estimates bounding a function from
+above by its differential, such as Łojasiewicz's gradient inequality, pass from $`f` to
+$`f \circ \varphi`.
 
-If a map `φ` fixes a point `x` and `f ∘ φ = ψ ∘ f` near `x`, then the chain rule applied to both
-sides shows that the derivatives intertwine as well: `f' ∘ φ' = ψ' ∘ f'`, where `f'`, `φ'` and `ψ'`
-are the derivatives of `f` at `x`, of `φ` at `x` and of `ψ` at `f x`. For instance, the
-linearization of a map commuting with a symmetry at a symmetric point commutes with the linearized
-symmetry, so the symmetry preserves its kernel and its range. In the case `ψ = id`, where `φ`
-preserves the germ of `f`, the derivative of `f` is unchanged by precomposition with that of `φ`.
+If a map $`\varphi` fixes a point $`x` and $`f \circ \varphi = \psi \circ f` near $`x`, then the
+chain rule applied to both sides shows that the derivatives intertwine as well:
+$`f' \circ \varphi' = \psi' \circ f'`, where $`f'`, $`\varphi'` and $`\psi'` are the derivatives of
+$`f` at $`x`, of $`\varphi` at $`x` and of $`\psi` at $`f(x)`. For instance, the linearization of a
+map commuting with a symmetry at a symmetric point commutes with the linearized symmetry, so the
+symmetry preserves its kernel and its range. In the case $`\psi = id`, where $`\varphi` preserves
+the germ of $`f`, the derivative of $`f` is unchanged by precomposition with that of $`\varphi`.
 
-For precomposition with an affine change of variables `w ↦ c + a • w`, or with the
-multiplication `w ↦ c • w` by a fixed scalar `c` of a division semiring `𝕜'` over which the domain
-`E` is a module, the chain rule holds as an identity between values of `fderiv` for every `f`,
-differentiable or not: if `f` is not differentiable at the image `c + a • w`, respectively
-`c • w`, of the point `w`, both sides are `0`, the value of `fderiv` at points of
-nondifferentiability. For the latter, the map `w ↦ c • w` must be continuous and commute with the
-scalars `𝕜`; for instance, for `f` on `ℂ`,
-`fderiv ℝ (fun w ↦ f (c * w)) w v = fderiv ℝ f (c * w) (c * v)`.
+For precomposition with an affine change of variables $`w \mapsto c + a \cdot w`, or with the
+multiplication $`w \mapsto c \cdot w` by a fixed scalar $`c` of a division semiring $`\mathbb{k}'`
+over which the domain $`E` is a module, the chain rule holds as an identity between values of
+{name}`fderiv` for every $`f`, differentiable or not: if $`f` is not differentiable at the image
+$`c + a \cdot w`, respectively $`c \cdot w`, of the point $`w`, both sides are $`0`, the value of
+{name}`fderiv` at points of nondifferentiability. For the latter, the map $`w \mapsto c \cdot w`
+must be continuous and commute with the scalars $`\mathbb{k}`; for instance, for $`f` on
+$`\mathbb{C}`,
+$`\operatorname{fderiv}(\mathbb{R}, w \mapsto f(c w), w, v) = \operatorname{fderiv}(\mathbb{R}, f, c w, c v)`.
 
 ## Main results
 
-* `HasFDerivAt.comp_eq_comp_of_eventuallyEq`: the derivative of an equivariant map at a fixed point
-  intertwines the derivatives of the symmetries.
-* `HasFDerivAt.comp_eq_of_eventuallyEq`: invariance of a germ at a fixed point implies invariance
-  of its derivative.
-* `HasFDerivAt.injective_of_eventuallyEq_id`: a map with a differentiable local left inverse has
-  injective derivative.
-* `HasFDerivAt.comp_self_of_apply_eq`: at a fixed point `x` of `f`, the second iterate `f ∘ f` has
-  derivative `f' ∘ f'`.
-* `HasFDerivAt.iterate_two_mul_of_iterate`: at a fixed point `x` of `f^[n]`, where `f^[n]` has
-  derivative `f'`, the iterate `f^[2 * n]` has derivative `f' ∘ f'`.
-* `TauCeti.differentiableAt_iterate`: an iterate is differentiable at a point where the map is
-  differentiable along its orbit.
-* `TauCeti.differentiableAt_iterate_iterate_apply`: every iterate is differentiable at every point
-  of an orbit along which the map is differentiable.
-* `TauCeti.fderiv_comp_eq_zero_iff_of_isInvertible`: `b` is a critical point of `f ∘ φ` exactly
-  when `φ b` is a critical point of `f`, if the differential of `φ` at `b` is invertible.
-* `TauCeti.ker_fderiv_comp_of_injective`: postcomposing `f` with a map whose differential at
-  `f x` is injective does not change the kernel of the differential of `f` at `x`.
-* `TauCeti.exists_norm_fderiv_comp_le_mul_norm_fderiv`: near a point where `φ` is `C¹`, the
-  differential of `f ∘ φ` is at most a fixed multiple of that of `f`.
-* `TauCeti.exists_norm_fderiv_le_mul_norm_fderiv_comp`: conversely, if moreover the differential
-  of `φ` there has a continuous right inverse, the differential of `f` is at most a fixed multiple
-  of that of `f ∘ φ`.
-* `TauCeti.eventually_fderiv_eq_zero_iff_of_eventuallyEq_comp`: hence near such a point `y` is a
-  critical point of `f ∘ φ` exactly when `φ y` is a critical point of `f`.
-* `ContinuousLinearMap.fderiv_comp_right_of_rightInverse`,
-  `ContinuousLinearMap.fderiv_comp_left_of_leftInverse`: the chain rule for precomposition with a
-  split surjection and postcomposition with a split injection, with no differentiability
+* {forward}`HasFDerivAt.comp_eq_comp_of_eventuallyEq`: the derivative of an equivariant map at a
+  fixed point intertwines the derivatives of the symmetries.
+* {forward}`HasFDerivAt.comp_eq_of_eventuallyEq`: invariance of a germ at a fixed point implies
+  invariance of its derivative.
+* {forward}`HasFDerivAt.injective_of_eventuallyEq_id`: a map with a differentiable local left
+  inverse has injective derivative.
+* {forward}`HasFDerivAt.comp_self_of_apply_eq`: at a fixed point $`x` of $`f`, the second iterate
+  $`f \circ f` has derivative $`f' \circ f'`.
+* {forward}`HasFDerivAt.iterate_two_mul_of_iterate`: at a fixed point $`x` of $`f^n`, where $`f^n`
+  has derivative $`f'`, the iterate {forward_lean}`f^[2 * n]` has derivative $`f' \circ f'`.
+* {forward}`TauCeti.differentiableAt_iterate`: an iterate is differentiable at a point where the map
+  is differentiable along its orbit.
+* {forward}`TauCeti.differentiableAt_iterate_iterate_apply`: every iterate is differentiable at
+  every point of an orbit along which the map is differentiable.
+* {forward}`TauCeti.fderiv_comp_eq_zero_iff_of_isInvertible`: $`b` is a critical point of
+  $`f \circ \varphi` exactly when $`\varphi b` is a critical point of $`f`, if the differential of
+  $`\varphi` at $`b` is invertible.
+* {forward}`TauCeti.ker_fderiv_comp_of_injective`: postcomposing $`f` with a map whose differential
+  at $`f(x)` is injective does not change the kernel of the differential of $`f` at $`x`.
+* {forward}`TauCeti.exists_norm_fderiv_comp_le_mul_norm_fderiv`: near a point where $`\varphi` is
+  $`C^1`, the differential of $`f \circ \varphi` is at most a fixed multiple of that of $`f`.
+* {forward}`TauCeti.exists_norm_fderiv_le_mul_norm_fderiv_comp`: conversely, if moreover the
+  differential of $`\varphi` there has a continuous right inverse, the differential of $`f` is at
+  most a fixed multiple of that of $`f \circ \varphi`.
+* {forward}`TauCeti.eventually_fderiv_eq_zero_iff_of_eventuallyEq_comp`: hence near such a point
+  $`y` is a critical point of $`f \circ \varphi` exactly when $`\varphi y` is a critical point of
+  $`f`.
+* {forward}`ContinuousLinearMap.fderiv_comp_right_of_rightInverse`,
+  {forward}`ContinuousLinearMap.fderiv_comp_left_of_leftInverse`: the chain rule for precomposition
+  with a split surjection and postcomposition with a split injection, with no differentiability
   assumption.
-* `ContinuousLinearMap.hasFDerivAt_comp_left_iff_of_isEmbedding`,
-  `ContinuousLinearMap.comp_comp_eq_of_hasFDerivAt_comp_left`: postcomposition with an embedding
-  `Φ` turns the derivatives of `k` into those of `Φ ∘ k`, and every derivative of `Φ ∘ k` arises
-  this way when `Φ` is a split injection.
-* `TauCeti.norm_fderiv_comp_smul`, `TauCeti.norm_fderiv_comp_smul_sub`: precomposition with
-  `w ↦ a • w` scales the norm of a Fréchet derivative, and the distance between two of them, by
-  `|a|`.
-* `TauCeti.fderiv_comp_add_smul`: `fderiv 𝕜` of `w ↦ f (c + a • w)` at `w` is `a` times
-  `fderiv 𝕜 f (c + a • w)`, for every `f`.
-* `TauCeti.fderivWithin_comp_add_smul`: the same identity for derivatives within sets, when
-  `w ↦ c + a • w` maps `s` into `t` and `f` is differentiable within `t` at `c + a • w`.
-* `TauCeti.fderiv_comp_neg`: the derivative of the reflection `w ↦ f (-w)` at `z` is minus the
-  derivative of `f` at `-z`, for every `f`.
-* `TauCeti.fderiv_comp_smul_apply`: `fderiv 𝕜 (fun w ↦ f (c • w)) x v` equals
-  `fderiv 𝕜 f (c • x) (c • v)`, for every `f` and a scalar `c` of a division semiring `𝕜'` over
-  which `E` is a module, with each `w ↦ c • w` continuous and commuting with `𝕜`.
-* `TauCeti.fderiv_comp_inv_apply`, `TauCeti.norm_fderiv_comp_inv`: for a map `u` out of a normed
-  field `𝕜'` over `𝕜` and `w ≠ 0`, the derivative of `w ↦ u w⁻¹` at `w` is the derivative of `u`
-  at `w⁻¹` precomposed with multiplication by `-(w ^ 2)⁻¹`, and its norm is that of `fderiv 𝕜 u w⁻¹`
-  divided by `‖w‖ ^ 2`, with no differentiability assumption on `u`.
+* {forward}`ContinuousLinearMap.hasFDerivAt_comp_left_iff_of_isEmbedding`,
+  {forward}`ContinuousLinearMap.comp_comp_eq_of_hasFDerivAt_comp_left`: postcomposition with an
+  embedding $`\Phi` turns the derivatives of $`k` into those of $`\Phi \circ k`, and every
+  derivative of $`\Phi \circ k` arises this way when $`\Phi` is a split injection.
+* {forward}`TauCeti.norm_fderiv_comp_smul`, {forward}`TauCeti.norm_fderiv_comp_smul_sub`:
+  precomposition with $`w \mapsto a \cdot w` scales the norm of a Fréchet derivative, and the
+  distance between two of them, by $`|a|`.
+* {forward}`TauCeti.fderiv_comp_add_smul`: $`\operatorname{fderiv}(\mathbb{k})` of
+  $`w \mapsto f (c + a \cdot w)` at $`w` is $`a` times
+  $`\operatorname{fderiv}(\mathbb{k}, f, c + a \cdot w)`, for every $`f`.
+* {forward}`TauCeti.fderivWithin_comp_add_smul`: the same identity for derivatives within sets, when
+  $`w \mapsto c + a \cdot w` maps $`s` into $`t` and $`f` is differentiable within $`t` at
+  $`c + a \cdot w`.
+* {forward}`TauCeti.fderiv_comp_neg`: the derivative of the reflection $`w \mapsto f (-w)` at $`z`
+  is minus the derivative of $`f` at $`-z`, for every $`f`.
+* {forward}`TauCeti.fderiv_comp_smul_apply`:
+  $`\operatorname{fderiv}(\mathbb{k}, w \mapsto f(c \cdot w), x, v)` equals
+  $`\operatorname{fderiv}(\mathbb{k}, f, c \cdot x, c \cdot v)`, for every $`f` and a scalar $`c` of
+  a division semiring $`\mathbb{k}'` over which $`E` is a module, with each $`w \mapsto c \cdot w`
+  continuous and commuting with $`\mathbb{k}`.
+* {forward}`TauCeti.fderiv_comp_inv_apply`, {forward}`TauCeti.norm_fderiv_comp_inv`: for a map $`u`
+  out of a normed field $`\mathbb{k}'` over $`\mathbb{k}` and $`w \ne 0`, the derivative of
+  $`w \mapsto u w^{-1}` at $`w` is the derivative of $`u` at $`w^{-1}` precomposed with
+  multiplication by $`-(w^2)^{-1}`, and its norm is that of
+  $`\operatorname{fderiv}(\mathbb{k}, u, w^{-1})` divided by $`\|w\|^2`, with no differentiability
+  assumption on $`u`.
 -/
 
 public section
@@ -105,9 +119,10 @@ namespace TauCeti
 variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- **Derivatives of equivariant maps.** If `φ` fixes `x` and `f ∘ φ = ψ ∘ f` near `x`, then the
-derivative `f'` of `f` at `x` intertwines the derivative `φ'` of `φ` at `x` with the derivative
-`ψ'` of `ψ` at `f x`: `f' ∘ φ' = ψ' ∘ f'`. -/
+/-- *Derivatives of equivariant maps.* If {lean}`φ` fixes {lean}`x` and
+$`f \circ \varphi = \psi \circ f` near {lean}`x`, then the derivative {lean}`f'` of {lean}`f` at
+{lean}`x` intertwines the derivative {lean}`φ'` of {lean}`φ` at {lean}`x` with the derivative
+{lean}`ψ'` of {lean}`ψ` at {lean}`f x`: $`f' \circ \varphi' = \psi' \circ f'`. -/
 theorem _root_.HasFDerivAt.comp_eq_comp_of_eventuallyEq {f : E → F} {f' : E →L[𝕜] F}
     {φ : E → E} {φ' : E →L[𝕜] E} {ψ : F → F} {ψ' : F →L[𝕜] F} {x : E} (hf : HasFDerivAt f f' x)
     (hφ : HasFDerivAt φ φ' x) (hψ : HasFDerivAt ψ ψ' (f x)) (hfix : φ x = x)
@@ -115,16 +130,16 @@ theorem _root_.HasFDerivAt.comp_eq_comp_of_eventuallyEq {f : E → F} {f' : E �
   have hfφ : HasFDerivAt f f' (φ x) := by rwa [hfix]
   exact (hfφ.comp x hφ).unique ((hψ.comp x hf).congr_of_eventuallyEq h)
 
-/-- If a map fixes `x` and preserves the germ of `f` there, its derivative preserves the
-derivative of `f` by precomposition. -/
+/-- If a map fixes {lean}`x` and preserves the germ of {lean}`f` there, its derivative preserves the
+derivative of {lean}`f` by precomposition. -/
 theorem _root_.HasFDerivAt.comp_eq_of_eventuallyEq {f : E → F} {f' : E →L[𝕜] F}
     {φ : E → E} {φ' : E →L[𝕜] E} {x : E} (hf : HasFDerivAt f f' x)
     (hφ : HasFDerivAt φ φ' x) (hfix : φ x = x)
     (hinv : f ∘ φ =ᶠ[nhds x] f) : f'.comp φ' = f' :=
   (hf.comp_eq_comp_of_eventuallyEq hφ (hasFDerivAt_id _) hfix hinv).trans f'.id_comp
 
-/-- If `g ∘ f` is the identity near `x` and `g` is differentiable at `f x`, the derivative of `f`
-at `x` is injective. -/
+/-- If $`g \circ f` is the identity near {lean}`x` and {lean}`g` is differentiable at {lean}`f x`,
+the derivative of {lean}`f` at {lean}`x` is injective. -/
 theorem _root_.HasFDerivAt.injective_of_eventuallyEq_id {f : E → F} {g : F → E}
     {f' : E →L[𝕜] F} {g' : F →L[𝕜] E} {x : E} (hf : HasFDerivAt f f' x)
     (hg : HasFDerivAt g g' (f x)) (hgf : g ∘ f =ᶠ[nhds x] id) : Function.Injective f' := by
@@ -132,24 +147,25 @@ theorem _root_.HasFDerivAt.injective_of_eventuallyEq_id {f : E → F} {g : F →
   exact Function.LeftInverse.injective fun a => by
     simpa using congrArg (fun L : E →L[𝕜] E => L a) hcomp
 
-/-- **The chain rule for a second iterate at a fixed point.** If `f` fixes `x` and has derivative
-`f'` there, then `f ∘ f` has derivative `f' ∘ f'` at `x`. This is the case `n = 2` of
-`HasFDerivAt.iterate`, written with composition rather than iterates and powers. -/
+/-- *The chain rule for a second iterate at a fixed point.* If {lean}`f` fixes {lean}`x` and has
+derivative {lean}`f'` there, then $`f \circ f` has derivative $`f' \circ f'` at {lean}`x`. This is
+the case $`n = 2` of {name}`HasFDerivAt.iterate`, written with composition rather than iterates and
+powers. -/
 theorem _root_.HasFDerivAt.comp_self_of_apply_eq {f : E → E} {f' : E →L[𝕜] E} {x : E}
     (hf : HasFDerivAt f f' x) (hx : f x = x) : HasFDerivAt (f ∘ f) (f' ∘L f') x :=
   (hx.symm ▸ hf).comp x hf
 
-/-- **The chain rule for a doubled iterate at a periodic point.** If `f^[n]` fixes `x` and has
-derivative `f'` there, then `f^[2 * n]` has derivative `f' ∘ f'` at `x`. -/
+/-- *The chain rule for a doubled iterate at a periodic point.* If $`f^n` fixes {lean}`x` and has
+derivative {lean}`f'` there, then {lean}`f^[2 * n]` has derivative $`f' \circ f'` at {lean}`x`. -/
 theorem _root_.HasFDerivAt.iterate_two_mul_of_iterate {f : E → E} {f' : E →L[𝕜] E} {x : E}
     {n : ℕ} (hf : HasFDerivAt f^[n] f' x) (hx : f^[n] x = x) :
     HasFDerivAt f^[2 * n] (f' ∘L f') x := by
   rw [two_mul, Function.iterate_add]
   exact hf.comp_self_of_apply_eq hx
 
-/-- **Iterates are differentiable along differentiable orbits.** If `f` is differentiable at the
-first `n` points `f^[j] x`, `j < n`, of the orbit of `x`, then `f^[n]` is differentiable at `x`.
-Unlike `DifferentiableAt.iterate`, the point `x` need not be fixed. -/
+/-- *Iterates are differentiable along differentiable orbits.* If {lean}`f` is differentiable at the
+first {lean}`n` points $`f^j x`, $`j < n`, of the orbit of {lean}`x`, then $`f^n` is differentiable
+at {lean}`x`. Unlike {name}`DifferentiableAt.iterate`, the point {lean}`x` need not be fixed. -/
 theorem differentiableAt_iterate {f : E → E} {x : E} :
     ∀ {n : ℕ}, (∀ j < n, DifferentiableAt 𝕜 f (f^[j] x)) → DifferentiableAt 𝕜 f^[n] x
   | 0, _ => differentiableAt_id
@@ -157,16 +173,16 @@ theorem differentiableAt_iterate {f : E → E} {x : E} :
     rw [Function.iterate_succ']
     exact (h n (by omega)).comp x (differentiableAt_iterate fun j hj ↦ h j (by omega))
 
-/-- **Iterates are differentiable along a differentiable orbit.** If `f` is differentiable at every
-point `f^[j] x` of the orbit of `x`, then every iterate `f^[k]` is differentiable at every point
-`f^[i] x` of that orbit. -/
+/-- *Iterates are differentiable along a differentiable orbit.* If {lean}`f` is differentiable at
+every point $`f^j x` of the orbit of {lean}`x`, then every iterate $`f^k` is differentiable at every
+point $`f^i x` of that orbit. -/
 theorem differentiableAt_iterate_iterate_apply {f : E → E} {x : E}
     (h : ∀ j, DifferentiableAt 𝕜 f (f^[j] x)) (k i : ℕ) : DifferentiableAt 𝕜 f^[k] (f^[i] x) :=
   differentiableAt_iterate fun j _ ↦ by rw [← Function.iterate_add_apply]; exact h (j + i)
 
-/-- **Criticality does not depend on the coordinates.** If `f` is differentiable at `φ b` and
-the differential of `φ` at `b` is invertible, then `b` is a critical
-point of `f ∘ φ` exactly when `φ b` is a critical point of `f`. -/
+/-- *Criticality does not depend on the coordinates.* If {lean}`f` is differentiable at {lean}`φ b`
+and the differential of {lean}`φ` at {lean}`b` is invertible, then {lean}`b` is a critical point of
+$`f \circ \varphi` exactly when {lean}`φ b` is a critical point of {lean}`f`. -/
 theorem fderiv_comp_eq_zero_iff_of_isInvertible {f : E → G} {φ : F → E} {b : F}
     (hf : DifferentiableAt 𝕜 f (φ b)) (hinv : (fderiv 𝕜 φ b).IsInvertible) :
     fderiv 𝕜 (f ∘ φ) b = 0 ↔ fderiv 𝕜 f (φ b) = 0 := by
@@ -177,19 +193,20 @@ theorem fderiv_comp_eq_zero_iff_of_isInvertible {f : E → G} {φ : F → E} {b 
   rw [fderiv_comp (x := b) hf hφ, ← he]
   exact ContinuousLinearMap.comp_continuousLinearEquiv_eq_zero_iff _ e
 
-/-- **Reparametrizing the values keeps the kernel.** If `g` is differentiable at `f x` with
-injective differential there, the differential of `g ∘ f` at `x` has the same kernel as that of
-`f`. -/
+/-- *Reparametrizing the values keeps the kernel.* If {lean}`g` is differentiable at {lean}`f x`
+with injective differential there, the differential of $`g \circ f` at {lean}`x` has the same kernel
+as that of {lean}`f`. -/
 theorem ker_fderiv_comp_of_injective {g : F → G} {f : E → F} {x : E}
     (hg : DifferentiableAt 𝕜 g (f x)) (hD : Function.Injective (fderiv 𝕜 g (f x)))
     (hf : DifferentiableAt 𝕜 f x) : (fderiv 𝕜 (g ∘ f) x).ker = (fderiv 𝕜 f x).ker := by
   rw [fderiv_comp x hg hf]
   exact LinearMap.ker_comp_of_ker_eq_bot _ (LinearMap.ker_eq_bot.2 hD)
 
-/-- **A change of coordinates distorts the differential by a locally bounded factor.** If `g`
-agrees near `x` with `f ∘ φ`, where `φ` is differentiable near `x` with derivative continuous at
-`x`, and `f` is differentiable at `φ y` for `y` near `x`, then near `x` the differential of `g` at
-`y` has norm at most a fixed multiple of that of `f` at `φ y`. -/
+/-- *A change of coordinates distorts the differential by a locally bounded factor.* If {lean}`g`
+agrees near {lean}`x` with $`f \circ \varphi`, where {lean}`φ` is differentiable near {lean}`x` with
+derivative continuous at {lean}`x`, and {lean}`f` is differentiable at $`\varphi y` for $`y` near
+{lean}`x`, then near {lean}`x` the differential of {lean}`g` at $`y` has norm at most a fixed
+multiple of that of {lean}`f` at $`\varphi y`. -/
 theorem exists_norm_fderiv_comp_le_mul_norm_fderiv {f : E → G} {φ : F → E} {g : F → G} {x : F}
     (hg : g =ᶠ[nhds x] f ∘ φ) (hφ : ∀ᶠ y in nhds x, DifferentiableAt 𝕜 φ y)
     (hφ' : ContinuousAt (fderiv 𝕜 φ) x) (hf : ∀ᶠ y in nhds x, DifferentiableAt 𝕜 f (φ y)) :
@@ -204,12 +221,13 @@ theorem exists_norm_fderiv_comp_le_mul_norm_fderiv {f : E → G} {φ : F → E} 
         rw [mul_comm]
         exact mul_le_mul_of_nonneg_right hKy (norm_nonneg _)
 
-/-- **A submersive change of coordinates distorts the differential by a locally bounded factor.**
-If `g` agrees near `x` with `f ∘ φ`, where `φ` is differentiable near `x` with derivative continuous
-at `x` and having a continuous right inverse `R` there, then near `x` the differential of `f` at
-`φ y` has norm at most a fixed multiple of that of `g` at `y`. No differentiability of `f` is
-needed: where `f` is not differentiable at `φ y`, its differential there is `0`. This is the
-reverse of `TauCeti.exists_norm_fderiv_comp_le_mul_norm_fderiv`. -/
+/-- *A submersive change of coordinates distorts the differential by a locally bounded factor.* If
+{lean}`g` agrees near {lean}`x` with $`f \circ \varphi`, where {lean}`φ` is differentiable near
+{lean}`x` with derivative continuous at {lean}`x` and having a continuous right inverse {lean}`R`
+there, then near {lean}`x` the differential of {lean}`f` at $`\varphi y` has norm at most a fixed
+multiple of that of {lean}`g` at $`y`. No differentiability of {lean}`f` is needed: where {lean}`f`
+is not differentiable at $`\varphi y`, its differential there is $`0`. This is the reverse of
+{name}`TauCeti.exists_norm_fderiv_comp_le_mul_norm_fderiv`. -/
 theorem exists_norm_fderiv_le_mul_norm_fderiv_comp {f : E → G} {φ : F → E} {g : F → G} {x : F}
     {R : E →L[𝕜] F} (hg : g =ᶠ[nhds x] f ∘ φ) (hφ : ∀ᶠ y in nhds x, DifferentiableAt 𝕜 φ y)
     (hφ' : ContinuousAt (fderiv 𝕜 φ) x) (hR : fderiv 𝕜 φ x ∘L R = .id 𝕜 E) :
@@ -240,10 +258,11 @@ theorem exists_norm_fderiv_le_mul_norm_fderiv_comp {f : E → G} {φ : F → E} 
     linarith [ContinuousLinearMap.opNorm_comp_le A (L - fderiv 𝕜 φ x)]
   nlinarith [norm_nonneg A, norm_nonneg R, norm_nonneg (A ∘L L)]
 
-/-- **Critical points correspond under a submersive change of coordinates.** If `g` agrees near `x`
-with `f ∘ φ`, where `φ` is differentiable near `x` with derivative continuous at `x` and having a
-continuous right inverse `R` there, and `f` is differentiable near `φ x`, then near `x` the point
-`y` is a critical point of `g` exactly when `φ y` is a critical point of `f`. -/
+/-- *Critical points correspond under a submersive change of coordinates.* If {lean}`g` agrees near
+{lean}`x` with $`f \circ \varphi`, where {lean}`φ` is differentiable near {lean}`x` with derivative
+continuous at {lean}`x` and having a continuous right inverse {lean}`R` there, and {lean}`f` is
+differentiable near {lean}`φ x`, then near {lean}`x` the point $`y` is a critical point of {lean}`g`
+exactly when $`\varphi y` is a critical point of {lean}`f`. -/
 theorem eventually_fderiv_eq_zero_iff_of_eventuallyEq_comp {f : E → G} {φ : F → E} {g : F → G}
     {x : F} {R : E →L[𝕜] F} (hg : g =ᶠ[nhds x] f ∘ φ) (hφ : ∀ᶠ y in nhds x, DifferentiableAt 𝕜 φ y)
     (hφ' : ContinuousAt (fderiv 𝕜 φ) x) (hR : fderiv 𝕜 φ x ∘L R = .id 𝕜 E)
@@ -273,17 +292,19 @@ theorem norm_fderiv_comp_smul_sub {E F : Type*} [NormedAddCommGroup E] [NormedSp
       |a| * ‖fderiv ℝ f (a • x) - fderiv ℝ g (a • y)‖ := by
   rw [_root_.fderiv_comp_smul, _root_.fderiv_comp_smul, ← smul_sub, norm_smul, Real.norm_eq_abs]
 
-/-- **The chain rule for an affine change of variables.** `fderiv 𝕜` of `w ↦ f (c + a • w)` at
-`w` is `a` times `fderiv 𝕜 f (c + a • w)`. Like `fderiv_comp_smul`, this holds for every `f`: if
-`f` is not differentiable at `c + a • w`, both sides are `0`. -/
+/-- *The chain rule for an affine change of variables.* $`\operatorname{fderiv}(\mathbb{k})` of
+$`w \mapsto f (c + a \cdot w)` at {lean}`w` is {lean}`a` times {lean}`fderiv 𝕜 f (c + a • w)`. Like
+{name}`fderiv_comp_smul`, this holds for every {lean}`f`: if {lean}`f` is not differentiable at
+$`c + a \cdot w`, both sides are $`0`. -/
 theorem fderiv_comp_add_smul (f : E → F) (c : E) (a : 𝕜) (w : E) :
     fderiv 𝕜 (fun w ↦ f (c + a • w)) w = a • fderiv 𝕜 f (c + a • w) := by
   rw [_root_.fderiv_comp_smul (f := fun y ↦ f (c + y)), fderiv_comp_add_left]
 
-/-- **The chain rule for an affine change of variables within a set.** If `w ↦ c + a • w` maps
-`s` into `t`, `s` has unique derivatives at `w` and `f` is differentiable within `t` at
-`c + a • w`, then the derivative within `s` of `w ↦ f (c + a • w)` at `w` is `a` times the
-derivative within `t` of `f` at `c + a • w`. -/
+/-- *The chain rule for an affine change of variables within a set.* If $`w \mapsto c + a \cdot w`
+maps {lean}`s` into {lean}`t`, {lean}`s` has unique derivatives at {lean}`w` and {lean}`f` is
+differentiable within {lean}`t` at $`c + a \cdot w`, then the derivative within {lean}`s` of
+$`w \mapsto f (c + a \cdot w)` at {lean}`w` is {lean}`a` times the derivative within {lean}`t` of
+{lean}`f` at $`c + a \cdot w`. -/
 theorem fderivWithin_comp_add_smul {f : E → F} {s t : Set E} {c : E} {a : 𝕜} {w : E}
     (hf : DifferentiableWithinAt 𝕜 f t (c + a • w)) (hs : Set.MapsTo (fun w ↦ c + a • w) s t)
     (hw : UniqueDiffWithinAt 𝕜 s w) :
@@ -294,21 +315,23 @@ theorem fderivWithin_comp_add_smul {f : E → F} {s t : Set E} {c : E} {a : 𝕜
   rw [hg.hasFDerivWithinAt.fderivWithin hw, ContinuousLinearMap.comp_smul,
     ContinuousLinearMap.comp_id]
 
-/-- The derivative of the reflection `w ↦ f (-w)` at `z` is minus the derivative of `f` at `-z`.
-Like `fderiv_comp_smul`, this holds for every `f`. -/
+/-- The derivative of the reflection $`w \mapsto f (-w)` at {lean}`z` is minus the derivative of
+{lean}`f` at $`-z`. Like {name}`fderiv_comp_smul`, this holds for every {lean}`f`. -/
 theorem fderiv_comp_neg (f : E → F) (z : E) :
     fderiv 𝕜 (fun w ↦ f (-w)) z = -fderiv 𝕜 f (-z) := by
   simpa only [neg_one_smul] using _root_.fderiv_comp_smul (f := f) (x := z) (-1 : 𝕜)
 
-/-- **The chain rule for precomposition with a scalar multiplication.** Let `𝕜'` be a division
-semiring and `E` a `𝕜'`-module such that multiplication `w ↦ c • w` by each fixed scalar `c : 𝕜'`
-is continuous and commutes with the action of `𝕜`. Then `fderiv 𝕜 (fun w ↦ f (c • w)) x` sends `v`
-to `fderiv 𝕜 f (c • x) (c • v)`. Multiplication by `c` is `𝕜`-linear and, unless `c = 0`,
-invertible, so this holds for every `f`, with no norm or additive inverses on `𝕜'`: if `f` is not
-differentiable at `c • x`, both sides are `0`, the value of `fderiv` at points of
-nondifferentiability. When `𝕜' = 𝕜` and the action is the given normed-space action, this is the
-pointwise form of `fderiv_comp_smul`; for `𝕜 = ℝ` and `𝕜' = ℂ` it computes the real `fderiv` of
-`w ↦ f (c * w)` on `ℂ`, and for `𝕜' = ℝ≥0` it covers nonnegative dilations. -/
+/-- *The chain rule for precomposition with a scalar multiplication.* Let {lean}`𝕜'` be a division
+semiring and {lean}`E` a {lean}`𝕜'`-module such that multiplication $`w \mapsto c \cdot w` by each
+fixed scalar $`c : \mathbb{k}'` is continuous and commutes with the action of {lean}`𝕜`. Then
+{lean}`fderiv 𝕜 (fun w ↦ f (c • w)) x` sends {lean}`v` to {lean}`fderiv 𝕜 f (c • x) (c • v)`.
+Multiplication by {lean}`c` is {lean}`𝕜`-linear and, unless $`c = 0`, invertible, so this holds for
+every {lean}`f`, with no norm or additive inverses on {lean}`𝕜'`: if {lean}`f` is not differentiable
+at $`c \cdot x`, both sides are $`0`, the value of {name}`fderiv` at points of nondifferentiability.
+When $`\mathbb{k}' = \mathbb{k}` and the action is the given normed-space action, this is the
+pointwise form of {name}`fderiv_comp_smul`; for $`\mathbb{k} = \mathbb{R}` and
+$`\mathbb{k}' = \mathbb{C}` it computes the real {name}`fderiv` of $`w \mapsto f(c w)` on
+$`\mathbb{C}`, and for $`\mathbb{k}' = \mathbb{R}\ge0` it covers nonnegative dilations. -/
 theorem fderiv_comp_smul_apply {𝕜' : Type*} [DivisionSemiring 𝕜'] [Module 𝕜' E]
     [ContinuousConstSMul 𝕜' E] [SMulCommClass 𝕜' 𝕜 E] (f : E → F) (c : 𝕜') (x v : E) :
     fderiv 𝕜 (fun w ↦ f (c • w)) x v = fderiv 𝕜 f (c • x) (c • v) := by
@@ -322,8 +345,8 @@ section CompInv
 
 variable {𝕜' : Type*} [NontriviallyNormedField 𝕜'] [NormedAlgebra 𝕜 𝕜']
 
-/-- The derivative of `w ↦ u w⁻¹` at `w ≠ 0` is the derivative of `u` at `w⁻¹` precomposed with
-multiplication by `-(w ^ 2)⁻¹`. -/
+/-- The derivative of $`w \mapsto u w^{-1}` at $`w \ne 0` is the derivative of {lean}`u` at
+$`w^{-1}` precomposed with multiplication by $`-(w^2)^{-1}`. -/
 theorem fderiv_comp_inv_apply {u : 𝕜' → F} {w : 𝕜'} (hw : w ≠ 0) (h : 𝕜') :
     fderiv 𝕜 (fun w ↦ u w⁻¹) w h = fderiv 𝕜 u w⁻¹ (-(w ^ 2)⁻¹ * h) := by
   by_cases hu : DifferentiableAt 𝕜 u w⁻¹
@@ -343,9 +366,9 @@ theorem fderiv_comp_inv_apply {u : 𝕜' → F} {w : 𝕜'} (hw : w ≠ 0) (h : 
       simpa [Function.comp_def] using hv.comp w⁻¹ hinv
     simp [fderiv_zero_of_not_differentiableAt hu, fderiv_zero_of_not_differentiableAt hv]
 
-/-- The operator norm of the derivative of `w ↦ u w⁻¹` at `w ≠ 0` is that of the derivative of `u`
-at `w⁻¹`, divided by `‖w‖ ^ 2`: the derivative of the inversion multiplies every vector by
-`-(w ^ 2)⁻¹`, which scales all norms by the same factor. -/
+/-- The operator norm of the derivative of $`w \mapsto u w^{-1}` at $`w \ne 0` is that of the
+derivative of {lean}`u` at $`w^{-1}`, divided by $`\|w\|^2`: the derivative of the inversion
+multiplies every vector by $`-(w^2)^{-1}`, which scales all norms by the same factor. -/
 theorem norm_fderiv_comp_inv {u : 𝕜' → F} {w : 𝕜'} (hw : w ≠ 0) :
     ‖fderiv 𝕜 (fun w ↦ u w⁻¹) w‖ = ‖fderiv 𝕜 u w⁻¹‖ / ‖w‖ ^ 2 := by
   have hc0 : -(w ^ 2)⁻¹ ≠ 0 := by simp [hw]
@@ -367,9 +390,9 @@ theorem norm_fderiv_comp_inv {u : 𝕜' → F} {w : 𝕜'} (hw : w ≠ 0) :
 
 end CompInv
 
-/-- For a continuous linear map `g` with a continuous linear right inverse `s`, the derivative of
-`h ∘ g` at `x` is the derivative of `h` at `g x` composed with `g`, for every `h` (no
-differentiability assumption). -/
+/-- For a continuous linear map {lean}`g` with a continuous linear right inverse {lean}`s`, the
+derivative of $`h \circ g` at {lean}`x` is the derivative of {lean}`h` at {lean}`g x` composed with
+{lean}`g`, for every {lean}`h` (no differentiability assumption). -/
 theorem _root_.ContinuousLinearMap.fderiv_comp_right_of_rightInverse (g : G →L[𝕜] E) (s : E →L[𝕜] G)
     (hgs : Function.RightInverse s g) (h : E → F) (x : G) :
     fderiv 𝕜 (h ∘ g) x = (fderiv 𝕜 h (g x)).comp g := by
@@ -386,9 +409,9 @@ theorem _root_.ContinuousLinearMap.fderiv_comp_right_of_rightInverse (g : G →L
     rw [fderiv_zero_of_not_differentiableAt hnd, fderiv_zero_of_not_differentiableAt hd]
     simp
 
-/-- For a continuous linear map `Φ` with a continuous linear left inverse `Ψ`, the derivative of
-`Φ ∘ k` at `y` is `Φ` composed with the derivative of `k` at `y`, for every `k` (no
-differentiability assumption). -/
+/-- For a continuous linear map {lean}`Φ` with a continuous linear left inverse {lean}`Ψ`, the
+derivative of $`\Phi \circ k` at {lean}`y` is {lean}`Φ` composed with the derivative of {lean}`k` at
+{lean}`y`, for every {lean}`k` (no differentiability assumption). -/
 theorem _root_.ContinuousLinearMap.fderiv_comp_left_of_leftInverse {X : Type*}
     [NormedAddCommGroup X] [NormedSpace 𝕜 X]
     (Φ : E →L[𝕜] F) (Ψ : F →L[𝕜] E) (hΨΦ : Function.LeftInverse Ψ Φ) (k : X → E) (y : X) :
@@ -404,8 +427,8 @@ theorem _root_.ContinuousLinearMap.fderiv_comp_left_of_leftInverse {X : Type*}
     rw [fderiv_zero_of_not_differentiableAt hnd, fderiv_zero_of_not_differentiableAt hd]
     simp
 
-/-- For a continuous linear map `Φ` that is an embedding, `Φ ∘ k` has derivative `Φ ∘ k'` at `y`
-exactly when `k` has derivative `k'` at `y`. -/
+/-- For a continuous linear map {lean}`Φ` that is an embedding, $`\Phi \circ k` has derivative
+$`\Phi \circ k'` at {lean}`y` exactly when {lean}`k` has derivative {lean}`k'` at {lean}`y`. -/
 theorem _root_.ContinuousLinearMap.hasFDerivAt_comp_left_iff_of_isEmbedding {X : Type*}
     [NormedAddCommGroup X] [NormedSpace 𝕜 X] (Φ : E →L[𝕜] F) (hΦ : Topology.IsEmbedding Φ)
     {k : X → E} {k' : X →L[𝕜] E} {y : X} :
@@ -413,9 +436,9 @@ theorem _root_.ContinuousLinearMap.hasFDerivAt_comp_left_iff_of_isEmbedding {X :
   ⟨fun h ↦ HasFDerivAt.of_comp_of_isEmbedding (hΦ.isInducing.continuousAt_iff.mpr h.continuousAt)
     Φ.hasFDerivAt hΦ h .rfl, fun h ↦ Φ.hasFDerivAt.comp y h⟩
 
-/-- For a continuous linear map `Φ` with a continuous linear left inverse `Ψ`, every derivative
-`D` of `Φ ∘ k` takes values in the range of `Φ`: it is `Φ` composed with the derivative `Ψ ∘ D`
-of `k`. -/
+/-- For a continuous linear map {lean}`Φ` with a continuous linear left inverse {lean}`Ψ`, every
+derivative {lean}`D` of $`\Phi \circ k` takes values in the range of {lean}`Φ`: it is {lean}`Φ`
+composed with the derivative $`\Psi \circ D` of {lean}`k`. -/
 theorem _root_.ContinuousLinearMap.comp_comp_eq_of_hasFDerivAt_comp_left {X : Type*}
     [NormedAddCommGroup X] [NormedSpace 𝕜 X]
     (Φ : E →L[𝕜] F) (Ψ : F →L[𝕜] E) (hΨΦ : Function.LeftInverse Ψ Φ) {k : X → E}
@@ -437,11 +460,12 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {G₁ G₂ : Type*} [NormedAddCommGroup G₁] [NormedSpace 𝕜 G₁]
   [NormedAddCommGroup G₂] [NormedSpace 𝕜 G₂]
 
-/-- A critical point of a map yields a critical point of its slice along a level set of a
-functional `φ`. Precisely, let `(φ, ρ)` be jointly injective on `F`, let `γ` parametrize a family of
-points along which `φ ∘ f` is locally constant, and let `φ ∘ Df` be nonzero at `γ z`. If
-`ρ ∘ f ∘ γ` has surjective derivative at `z`, then `Df` is surjective at `γ z`; equivalently, if
-`γ z` is critical for `f`, then `z` is critical for the slice `ρ ∘ f ∘ γ`. -/
+/-- A critical point of a map yields a critical point of its slice along a level set of a functional
+{lean}`φ`. Precisely, let $`(\varphi, \rho)` be jointly injective on {lean}`F`, let {lean}`γ`
+parametrize a family of points along which $`\varphi \circ f` is locally constant, and let
+$`\varphi \circ Df` be nonzero at {lean}`γ z`. If $`\rho \circ f \circ \gamma` has surjective
+derivative at {lean}`z`, then $`Df` is surjective at {lean}`γ z`; equivalently, if {lean}`γ z` is
+critical for {lean}`f`, then {lean}`z` is critical for the slice $`\rho \circ f \circ \gamma`. -/
 theorem surjective_fderiv_of_surjective_fderiv_comp {f : E → F} {γ : G₁ → E} {z : G₁} {c : 𝕜}
     (φ : F →L[𝕜] 𝕜) (ρ : F →L[𝕜] G₂) (hφρ : Injective fun w ↦ (φ w, ρ w))
     (hγ : DifferentiableAt 𝕜 γ z) (hf : DifferentiableAt 𝕜 f (γ z))

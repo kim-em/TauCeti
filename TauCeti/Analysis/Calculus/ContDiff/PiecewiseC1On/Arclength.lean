@@ -12,30 +12,36 @@ import TauCeti.Analysis.Calculus.ContDiff.ClosedInterval
 import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On.AbsolutelyContinuous
 import TauCeti.Order.Interval.Finite
 import TauCeti.Topology.MetricSpace.Arclength.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The arclength parametrization of a piecewise `C¹` curve
+# The arclength parametrization of a piecewise $`C^1` curve
 
-Let `γ` be piecewise `C¹` on `[a, b]`, with values in a real normed space, with `deriv γ t = 0` for
-only finitely many `t ∈ [a, b]`. Such `t` include every point where `γ` is not differentiable, such
-as a corner, since there `deriv γ` is `0` by convention; `a` and `b` are among them exactly when
-`deriv γ` vanishes there. At each such `t` let the unit tangent `‖γ'‖⁻¹ • γ'` have a limit from the
-right if `t < b`, and from the left if `a < t`. Then its natural parameterization
-`naturalParameterization γ (Icc a b) a` is piecewise `C¹` on the length interval
-(`IsPiecewiseC1On.isPiecewiseC1On_naturalParameterization`), with speed one: off a finite set of
-breakpoints, on every nondegenerate closed piece with no breakpoint inside, it is `C¹` and its
-derivative within the piece has norm one
-(`IsPiecewiseC1On.exists_breakpoints_naturalParameterization`). Since `γ` is its natural
-parameterization composed with its cumulative variation on `[a, b]`
-(`LocallyBoundedVariationOn.naturalParameterization_variationOnFromTo`), a curve that stops, such as
-`t ↦ t³` at `0`, is thus a piecewise `C¹` curve with speed one composed with a monotone change of
-parameter. The arclength is computed on the ordered interval `Set.Icc a b`, from `a`: for `b < a`
-that interval is empty and the length interval is the point `0`, so the results then say nothing
-about the curve run backwards from `a` to `b`.
+Let $`\gamma` be piecewise $`C^1` on $`[a, b]`, with values in a real normed space, with
+$`\operatorname{deriv}(\gamma, t) = 0` for only finitely many $`t \in [a, b]`. Such $`t` include
+every point where $`\gamma` is not differentiable, such as a corner, since there
+$`\operatorname{deriv}(\gamma)` is $`0` by convention; $`a` and $`b` are among them exactly when
+$`\operatorname{deriv}(\gamma)` vanishes there. At each such $`t` let the unit tangent
+$`\|\gamma'\|^{-1} \cdot \gamma'` have a limit from the right if $`t < b`, and from the left if
+$`a < t`. Then its natural parameterization
+$`\operatorname{naturalParameterization}(\gamma, [a, b], a)` is piecewise $`C^1` on the length
+interval
+({forward (full := TauCeti.IsPiecewiseC1On.isPiecewiseC1On_naturalParameterization)}`IsPiecewiseC1On.isPiecewiseC1On_naturalParameterization`),
+with speed one: off a finite set of breakpoints, on every nondegenerate closed piece with no
+breakpoint inside, it is $`C^1` and its derivative within the piece has norm one
+({forward (full := TauCeti.IsPiecewiseC1On.exists_breakpoints_naturalParameterization)}`IsPiecewiseC1On.exists_breakpoints_naturalParameterization`).
+Since $`\gamma` is its natural parameterization composed with its cumulative variation on $`[a, b]`
+({name}`LocallyBoundedVariationOn.naturalParameterization_variationOnFromTo`), a curve that stops,
+such as $`t \mapsto t^3` at $`0`, is thus a piecewise $`C^1` curve with speed one composed with a
+monotone change of parameter. The arclength is computed on the ordered interval $`[a, b]`, from
+$`a`: for $`b < a` that interval is empty and the length interval is the point $`0`, so the results
+then say nothing about the curve run backwards from $`a` to $`b`.
 
-The proof works on the pieces of `[a, b]` between consecutive breakpoints and zeros of `deriv γ`,
-on the image of each of which the natural parameterization is `C¹` with speed one
-(`LocallyBoundedVariationOn.contDiffOn_naturalParameterization`).
+The proof works on the pieces of $`[a, b]` between consecutive breakpoints and zeros of
+$`\operatorname{deriv}(\gamma)`, on the image of each of which the natural parameterization is
+$`C^1` with speed one ({name}`LocallyBoundedVariationOn.contDiffOn_naturalParameterization`).
 -/
 
 public section
@@ -46,9 +52,11 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {γ : ℝ → E} {a b : ℝ}
 
-/-- At a point `e` of a `C¹` piece `[q, q']`, `q < q'`, the unit tangent `‖γ'‖⁻¹ • γ'` has a limit
-along `l`: if `deriv γ e = 0`, by `h`; otherwise `γ` is differentiable at `e`, and `hlim` gives the
-unit vector of the derivative as the limit. -/
+/-- At a point {lean}`e` of a $`C^1` piece $`[q, q']`, $`q < q'`, the unit tangent
+$`\|\gamma'\|^{-1} \cdot \gamma'` has a limit along {lean}`l`: if {lean}`deriv γ e = 0`, by
+{lean}`h`; otherwise {lean}`γ` is differentiable at {lean}`e`, and {lean}`hlim` gives the unit
+vector of the derivative as the limit.
+-/
 private theorem exists_tendsto_unitTangent {q q' e : ℝ} {l : Filter ℝ} (hqq' : q < q')
     (he : e ∈ Icc q q')
     (hlim : derivWithin γ (Icc q q') e ≠ 0 → Tendsto (fun t ↦ ‖deriv γ t‖⁻¹ • deriv γ t) l
@@ -61,14 +69,15 @@ private theorem exists_tendsto_unitTangent {q q' e : ℝ} {l : Filter ℝ} (hqq'
     (uniqueDiffOn_Icc hqq' e he)] at h0
   exact ⟨_, hlim h0⟩
 
-/-- **The arclength parametrization of a curve with limiting directions.** Let `γ` be piecewise
-`C¹` on `[a, b]`, with `deriv γ t = 0` for only finitely many `t ∈ [a, b]`, among them every point
-where `γ` is not differentiable. At each such `t` let the unit tangent `‖γ'‖⁻¹ • γ'` have a limit
-from the right if `t < b`, and from the left if `a < t`. Then its natural parameterization, the
-arclength being computed on `Set.Icc a b` from `a`, is piecewise `C¹` on the length interval
-`[0, L]`, with speed one: there is a finite set of breakpoints in `(0, L)` such that on every
-nondegenerate closed interval in `[0, L]` with no breakpoint inside, it is `C¹` and its derivative
-within the interval has norm one. For `b < a` the length interval is the point `0`. -/
+/-- *The arclength parametrization of a curve with limiting directions.* Let {lean}`γ` be piecewise
+$`C^1` on $`[a, b]`, with $`\operatorname{deriv}(\gamma, t) = 0` for only finitely many
+$`t \in [a, b]`, among them every point where {lean}`γ` is not differentiable. At each such $`t` let
+the unit tangent $`\|\gamma'\|^{-1} \cdot \gamma'` have a limit from the right if $`t < b`, and from
+the left if $`a < t`. Then its natural parameterization, the arclength being computed on
+{lean}`Set.Icc a b` from {lean}`a`, is piecewise $`C^1` on the length interval $`[0, L]`, with speed
+one: there is a finite set of breakpoints in $`(0, L)` such that on every nondegenerate closed
+interval in $`[0, L]` with no breakpoint inside, it is $`C^1` and its derivative within the interval
+has norm one. For $`b < a` the length interval is the point $`0`. -/
 theorem IsPiecewiseC1On.exists_breakpoints_naturalParameterization (hγ : IsPiecewiseC1On γ a b)
     (hZ : {t ∈ Icc a b | deriv γ t = 0}.Finite)
     (hright : ∀ t ∈ Ico a b, deriv γ t = 0 →
@@ -130,10 +139,11 @@ theorem IsPiecewiseC1On.exists_breakpoints_naturalParameterization (hγ : IsPiec
     (hCD.differentiableOn one_ne_zero t (hcdsub ht))]
   exact h1 t (hcdsub ht)
 
-/-- **The arclength parametrization of a curve with limiting directions is piecewise `C¹`.** Under
-the hypotheses of `IsPiecewiseC1On.exists_breakpoints_naturalParameterization`, the natural
-parameterization of `γ`, the arclength being computed on `Set.Icc a b` from `a`, is piecewise `C¹`
-on the length interval `[0, L]`; for `b < a` that interval is the point `0`. -/
+/-- *The arclength parametrization of a curve with limiting directions is piecewise $`C^1`.* Under
+the hypotheses of {name}`IsPiecewiseC1On.exists_breakpoints_naturalParameterization`, the natural
+parameterization of {lean}`γ`, the arclength being computed on {lean}`Set.Icc a b` from {lean}`a`,
+is piecewise $`C^1` on the length interval $`[0, L]`; for $`b < a` that interval is the point $`0`.
+-/
 theorem IsPiecewiseC1On.isPiecewiseC1On_naturalParameterization (hγ : IsPiecewiseC1On γ a b)
     (hZ : {t ∈ Icc a b | deriv γ t = 0}.Finite)
     (hright : ∀ t ∈ Ico a b, deriv γ t = 0 →

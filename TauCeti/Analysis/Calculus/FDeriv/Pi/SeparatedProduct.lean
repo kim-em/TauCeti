@@ -10,30 +10,38 @@ public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Analysis.Calculus.FDeriv.Pi
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 import TauCeti.Analysis.Calculus.SecondDerivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial derivatives of a separated product of blocks
 
-For a finite family of functions `φ k : E → 𝔸`, the *separated product*
-`z ↦ ∏ k, φ k (z k)` on `κ → E` depends on each block `z k ∈ E` of variables through one
-factor only. Its partial derivatives along the block directions `Pi.single i v` are therefore
-products in which the factors of the differentiated blocks are replaced by their derivatives.
+For a finite family of functions $`\varphi k : E \to \mathbb{A}`, the _separated product_
+$`z \mapsto \prod_k \varphi(k)(z(k))` on $`\kappa \to E` depends on each block $`z k \in E` of
+variables through one factor only. Its partial derivatives along the block directions
+{name}`Pi.single` of $`i` and $`v` are therefore products in which the factors of the differentiated
+blocks are replaced by their derivatives.
 
-This generalises `TauCeti.fderiv_prod_comp_eval_apply_single`, where each block is a single
-scalar variable, to blocks in an arbitrary normed space `E`, and it gives the second partial
-derivatives.
+This generalises
+{name (scope := "TauCeti.Analysis.Calculus.FDeriv.Pi.Basic")}`TauCeti.fderiv_prod_comp_eval_apply_single`,
+where each block is a single scalar variable, to blocks in an arbitrary normed space $`E`, and it
+gives the second partial derivatives.
 
 ## Main statements
 
-* `TauCeti.fderiv_prod_comp_eval_apply_single_eq_mul_prod_erase`: the first partial derivative
-  along `Pi.single i v` is `Dφᵢ(yᵢ) v * ∏ k ≠ i, φ k (y k)`.
-* `TauCeti.fderiv_fderiv_prod_comp_eval_apply_single_single_eq_mul_prod_erase`: for distinct
-  blocks `i ≠ j`, the mixed second partial derivative along `Pi.single i v` and `Pi.single j w` is
-  `Dφᵢ(yᵢ) v * Dφⱼ(yⱼ) w * ∏ k ≠ i, j, φ k (y k)`.
-* `TauCeti.fderiv_fderiv_prod_comp_eval_apply_single_self_eq_mul_prod_erase`: within one block,
-  the second partial derivative is `D²φᵢ(yᵢ)(v, w) * ∏ k ≠ i, φ k (y k)`.
-* `TauCeti.fderiv_fderiv_prod_comp_eval_apply_single_single_self`: for scalar blocks, twice in its
-  `i`-th variable the product replaces `φ i` by `φ i''`.
+* {forward}`TauCeti.fderiv_prod_comp_eval_apply_single_eq_mul_prod_erase`: the first partial
+  derivative along {name}`Pi.single` of $`i` and $`v` is
+  $`D\varphi_i(y_i)(v) \cdot \prod_{k \ne i} \varphi(k)(y(k))`.
+* {forward}`TauCeti.fderiv_fderiv_prod_comp_eval_apply_single_single_eq_mul_prod_erase`: for
+  distinct blocks $`i \ne j`, the mixed second partial derivative along
+  {name}`Pi.single` of $`i` and $`v` and {name}`Pi.single` of $`j` and $`w` is
+  $`D\varphi_i(y_i)(v) \cdot D\varphi_j(y_j)(w) \cdot \prod_{k \ne i, j} \varphi(k)(y(k))`.
+* {forward}`TauCeti.fderiv_fderiv_prod_comp_eval_apply_single_self_eq_mul_prod_erase`: within one
+  block, the second partial derivative is
+  $`D^2\varphi_i(y_i)(v, w) \cdot \prod_{k \ne i} \varphi(k)(y(k))`.
+* {forward}`TauCeti.fderiv_fderiv_prod_comp_eval_apply_single_single_self`: for scalar blocks, twice
+  in its $`i`-th variable the product replaces $`\varphi i` by $`\varphi i''`.
 -/
 
 public section
@@ -46,9 +54,10 @@ variable {𝕜 κ E 𝔸 : Type*} [NontriviallyNormedField 𝕜] [Fintype κ] [D
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedCommRing 𝔸] [NormedAlgebra 𝕜 𝔸]
   {φ : κ → E → 𝔸} {y : κ → E}
 
-/-- **The partial derivative of a separated product of blocks.** Differentiating
-`z ↦ ∏ k, φ k (z k)` along the direction `Pi.single i v` of the `i`-th block differentiates the
-`i`-th factor along `v` and keeps the others. -/
+/-- *The partial derivative of a separated product of blocks.* Differentiating
+$`z \mapsto \prod_k \varphi(k)(z(k))` along the direction {lean}`(Pi.single i v : κ → E)`
+of the {lean}`i`-th block differentiates the {lean}`i`-th factor along {lean}`v` and keeps the
+others. -/
 theorem fderiv_prod_comp_eval_apply_single_eq_mul_prod_erase
     (hφ : ∀ k, DifferentiableAt 𝕜 (φ k) (y k)) (i : κ) (v : E) :
     fderiv 𝕜 (fun z : κ → E ↦ ∏ k, φ k (z k)) y (Pi.single i v) =
@@ -62,9 +71,10 @@ theorem fderiv_prod_comp_eval_apply_single_eq_mul_prod_erase
   rw [Finset.sum_eq_single_of_mem i (Finset.mem_univ i) fun k _ hki ↦ by
     simp [Pi.single_eq_of_ne hki], Pi.single_eq_same, mul_comm]
 
-/-- The second partial derivative of a separated product of blocks along `Pi.single i v` and
-`Pi.single j w`, written as a separated product: first the `j`-th factor is differentiated along
-`w`, then the `i`-th factor of the result along `v`. -/
+/-- The second partial derivative of a separated product of blocks along
+{lean}`(Pi.single i v : κ → E)` and {lean}`(Pi.single j w : κ → E)`, written as a separated product:
+first the {lean}`j`-th factor is differentiated along {lean}`w`, then the {lean}`i`-th factor of the
+result along {lean}`v`. -/
 private theorem fderiv_fderiv_prod_comp_eval_apply_single_single_eq_prod_update
     (hφ : ∀ k, ContDiffAt 𝕜 2 (φ k) (y k)) (i j : κ) (v w : E) :
     fderiv 𝕜 (fderiv 𝕜 (fun z : κ → E ↦ ∏ k, φ k (z k))) y (Pi.single i v) (Pi.single j w) =
@@ -92,10 +102,10 @@ private theorem fderiv_fderiv_prod_comp_eval_apply_single_single_eq_prod_update
   rw [← fderiv_clm_apply_const_apply (hP.hasFDerivAt_fderiv le_rfl).differentiableAt,
     hpartial.fderiv_eq, fderiv_prod_comp_eval_apply_single_eq_mul_prod_erase hd i v]
 
-/-- **The mixed second partial derivative of a separated product of blocks.** For distinct blocks
-`i ≠ j`, differentiating `z ↦ ∏ k, φ k (z k)` along `Pi.single i v` and `Pi.single j w`
-differentiates the `i`-th factor along `v` and the `j`-th factor along `w`, and keeps the
-others. -/
+/-- *The mixed second partial derivative of a separated product of blocks.* For distinct blocks
+$`i \ne j`, differentiating $`z \mapsto \prod_k \varphi(k)(z(k))` along
+{lean}`(Pi.single i v : κ → E)` and {lean}`(Pi.single j w : κ → E)` differentiates the {lean}`i`-th
+factor along {lean}`v` and the {lean}`j`-th factor along {lean}`w`, and keeps the others. -/
 theorem fderiv_fderiv_prod_comp_eval_apply_single_single_eq_mul_prod_erase
     (hφ : ∀ k, ContDiffAt 𝕜 2 (φ k) (y k)) {i j : κ} (hij : i ≠ j) (v w : E) :
     fderiv 𝕜 (fderiv 𝕜 (fun z : κ → E ↦ ∏ k, φ k (z k))) y (Pi.single i v) (Pi.single j w) =
@@ -107,9 +117,10 @@ theorem fderiv_fderiv_prod_comp_eval_apply_single_single_eq_mul_prod_erase
   congr 2
   exact Finset.prod_congr rfl fun k hk ↦ by rw [update_of_ne (Finset.ne_of_mem_erase hk)]
 
-/-- **The second partial derivative of a separated product within one block.** Differentiating
-`z ↦ ∏ k, φ k (z k)` twice along directions `Pi.single i v` and `Pi.single i w` of the same block
-replaces the `i`-th factor by its second derivative along `v` and `w`. -/
+/-- *The second partial derivative of a separated product within one block.* Differentiating
+$`z \mapsto \prod_k \varphi(k)(z(k))` twice along directions {lean}`(Pi.single i v : κ → E)` and
+{lean}`(Pi.single i w : κ → E)` of the same block replaces the {lean}`i`-th factor by its second
+derivative along {lean}`v` and {lean}`w`. -/
 theorem fderiv_fderiv_prod_comp_eval_apply_single_self_eq_mul_prod_erase
     (hφ : ∀ k, ContDiffAt 𝕜 2 (φ k) (y k)) (i : κ) (v w : E) :
     fderiv 𝕜 (fderiv 𝕜 (fun z : κ → E ↦ ∏ k, φ k (z k))) y (Pi.single i v) (Pi.single i w) =
@@ -119,9 +130,9 @@ theorem fderiv_fderiv_prod_comp_eval_apply_single_self_eq_mul_prod_erase
   congr 1
   exact Finset.prod_congr rfl fun k hk ↦ by rw [update_of_ne (Finset.ne_of_mem_erase hk)]
 
-/-- **The pure second partial derivative of a separated product.** At a point at which every
-factor is twice continuously differentiable, differentiating `z ↦ ∏ k, φ k (z k)` twice in the
-`i`-th variable replaces the factor `φ i` by its second derivative. -/
+/-- *The pure second partial derivative of a separated product.* At a point at which every factor is
+twice continuously differentiable, differentiating $`z \mapsto \prod_k \varphi(k)(z(k))` twice in
+the {lean}`i`-th variable replaces the factor {lean}`φ i` by its second derivative. -/
 theorem fderiv_fderiv_prod_comp_eval_apply_single_single_self {φ : κ → 𝕜 → 𝔸} {y : κ → 𝕜}
     (hφ : ∀ k, ContDiffAt 𝕜 2 (φ k) (y k)) (i : κ) :
     fderiv 𝕜 (fderiv 𝕜 (fun z : κ → 𝕜 ↦ ∏ k, φ k (z k))) y (Pi.single i 1) (Pi.single i 1) =

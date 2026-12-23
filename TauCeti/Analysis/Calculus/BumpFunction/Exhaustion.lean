@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth cutoffs exhausting a space
@@ -13,10 +16,11 @@ public import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 Whole-space estimates are often proved for compactly supported functions first and then passed to
 general functions by multiplying with cutoffs that equal one on larger and larger balls. The error
 terms are controlled by the gradients of the cutoffs, so the cutoffs should have gradients tending
-to zero. In a proper real inner product space there are smooth compactly supported cutoffs `ψ k`
-with values in `[0, 1]` and `‖∇ψ k‖ ≤ c / (k + 1)` which equal one at every point for all large `k`
-(`TauCeti.exists_seq_contDiff_cutoff_eventually_eq_one`). They are the cutoffs of
-`TauCeti.exists_forall_contDiff_cutoff_ball` between the balls of radii `k + 1` and `2 (k + 1)`.
+to zero. In a proper real inner product space there are smooth compactly supported cutoffs $`\psi k`
+with values in $`[0, 1]` and $`\|\nabla\psi k\| \le c / (k + 1)` which equal one at every point for
+all large $`k` ({forward}`TauCeti.exists_seq_contDiff_cutoff_eventually_eq_one`). They are the
+cutoffs of {name}`TauCeti.exists_forall_contDiff_cutoff_ball` between the balls of radii $`k + 1`
+and $`2(k + 1)`.
 -/
 
 public section
@@ -29,9 +33,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [ProperSpace E]
 
-/-- **Smooth cutoffs exhausting the space.** There are smooth compactly supported functions `ψ k`
-with values in `[0, 1]` and gradient at most `c / (k + 1)` which equal one at every point for all
-large `k`. -/
+/-- *Smooth cutoffs exhausting the space.* There are smooth compactly supported functions $`\psi k`
+with values in $`[0, 1]` and gradient at most $`c / (k + 1)` which equal one at every point for all
+large $`k`. -/
 theorem exists_seq_contDiff_cutoff_eventually_eq_one :
     ∃ (c : ℝ) (ψ : ℕ → E → ℝ), (∀ k, ContDiff ℝ ∞ (ψ k)) ∧ (∀ k, HasCompactSupport (ψ k)) ∧
       (∀ k x, ψ k x ∈ Icc 0 1) ∧ (∀ k x, ‖∇ (ψ k) x‖ ≤ c / (k + 1)) ∧

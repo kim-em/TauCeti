@@ -8,42 +8,51 @@ module
 public import Mathlib.Algebra.Group.EvenFunction
 public import Mathlib.Analysis.Calculus.DSlope
 import TauCeti.Analysis.Calculus.Deriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Elementary facts about `dslope`
+# Elementary facts about {name}`dslope`
 
-Elementary divided-slope facts. Away from its base point `dslope` is the plain difference quotient,
-so most of these are statements about a normed field and its norm. The product rule, germ
+Elementary divided-slope facts. Away from its base point {name}`dslope` is the plain difference
+quotient, so most of these are statements about a normed field and its norm. The product rule, germ
 congruence, and coordinate factorization also use the derivative at the base point.
 
 ## Main results
 
-* `TauCeti.sub_inv_smul_eq_dslope_add_sub_inv_smul`: off the base point `a`, the Cauchy kernel
-  `(b - a)⁻¹ • f b` is `dslope f a b` plus the polar part `(b - a)⁻¹ • f a`.
-* `Function.Odd.even_dslope_zero`: the divided difference at `0` of an odd function is even.
-* `TauCeti.dslope_comm`: `dslope` is symmetric in its two point arguments.
-* `TauCeti.norm_dslope_eq_one_of_norm_sub_map_eq`: a map that moves two points exactly as far
-  apart as they already are has unimodular difference quotient between them. This is the
+* {forward}`TauCeti.sub_inv_smul_eq_dslope_add_sub_inv_smul`: off the base point $`a`, the Cauchy
+  kernel $`(b - a)^{-1} \cdot f b` is $`\operatorname{dslope}(f, a, b)` plus the polar part
+  $`(b - a)^{-1} \cdot f a`.
+* {forward}`Function.Odd.even_dslope_zero`: the divided difference at $`0` of an odd function is
+  even.
+* {forward}`TauCeti.dslope_comm`: {name}`dslope` is symmetric in its two point arguments.
+* {forward}`TauCeti.norm_dslope_eq_one_of_norm_sub_map_eq`: a map that moves two points exactly as
+  far apart as they already are has unimodular difference quotient between them. This is the
   hypothesis the equality case of Schwarz's lemma
-  (`Complex.affine_of_mapsTo_ball_of_norm_dslope_eq_div`) takes, and the two Tau Ceti consumers of
-  that equality case — the Schwarz--Pick rigidity theorem and the classification of the disc
-  rotations — reach it by exactly this route, at base point `0`.
-* `TauCeti.eventually_mul_norm_sub_le_norm_sub`: for every `c < ‖deriv f a‖`, near `a` the
-  increment `‖f w - f a‖` is at least `c * ‖w - a‖`.
-* `TauCeti.sum_add_pow_sub_smul_iterate_dslope`: Taylor's formula with divided-difference
-  remainder, `f b = Σ_{j<n} (b - a)^j • c_j + (b - a)^n • q_n b`, where `c_j` is the value at `a`
-  of the `j`-th iterated divided difference `(swap dslope a)^[j] f` and `q_n` is the `n`-th one.
-  For an analytic `f` the `c_j` are its Taylor coefficients at `a` and `q_n` is analytic.
-* `TauCeti.sub_mul_sub_smul_dslope_dslope_of_zero`: a function vanishing at two distinct points
-  `a` and `b` is `(z - a) (z - b)` times its double divided difference `dslope (dslope f a) b`.
-* `TauCeti.dslope_mul`: the product rule for divided differences.
-* `TauCeti.dslope_neg`: the divided difference of `-f` is the negative of that of `f`.
-* `TauCeti.dslope_const`, `TauCeti.dslope_id`: the divided differences of a constant and of the
-  identity are `0` and `1`.
-* `TauCeti.dslope_add`: divided differences of functions differentiable at the base point add.
-* `Filter.EventuallyEq.dslope`: divided differences at `a` of functions with the same germ at `a`
-  have the same germ at `a`.
-* `TauCeti.eventuallyEq_dslope_update_of_factorization`: a local coordinate factorization
+  ({name (scope := "Mathlib.Analysis.Complex.Schwarz")}`Complex.affine_of_mapsTo_ball_of_norm_dslope_eq_div`)
+  takes, and the two Tau Ceti consumers of that equality case — the Schwarz--Pick rigidity theorem
+  and the classification of the disc rotations — reach it by exactly this route, at base point $`0`.
+* {forward}`TauCeti.eventually_mul_norm_sub_le_norm_sub`: for every
+  $`c < \|\operatorname{deriv}(f, a)\|`, near $`a` the increment $`\|f w - f a\|` is at least
+  $`c \cdot \|w - a\|`.
+* {forward}`TauCeti.sum_add_pow_sub_smul_iterate_dslope`: Taylor's formula with divided-difference
+  remainder, $`f b = \Sigma_{j<n} (b - a)^j \cdot c_j + (b - a)^n \cdot q_n b`, where $`c_j` is the
+  value at $`a` of the $`j`-th iterated divided difference
+  $`(\operatorname{swap}(\operatorname{dslope}, a))^{[j]}(f)` and $`q_n` is the $`n`-th one. For an
+  analytic $`f` the $`c_j` are its Taylor coefficients at $`a` and $`q_n` is analytic.
+* {forward}`TauCeti.sub_mul_sub_smul_dslope_dslope_of_zero`: a function vanishing at two distinct
+  points $`a` and $`b` is $`(z - a)(z - b)` times its double divided difference
+  $`\operatorname{dslope}(\operatorname{dslope}(f, a), b)`.
+* {forward}`TauCeti.dslope_mul`: the product rule for divided differences.
+* {forward}`TauCeti.dslope_neg`: the divided difference of $`-f` is the negative of that of $`f`.
+* {forward}`TauCeti.dslope_const`, {forward}`TauCeti.dslope_id`: the divided differences of a
+  constant and of the identity are $`0` and $`1`.
+* {forward}`TauCeti.dslope_add`: divided differences of functions differentiable at the base point
+  add.
+* {forward}`Filter.EventuallyEq.dslope`: divided differences at $`a` of functions with the same germ
+  at $`a` have the same germ at $`a`.
+* {forward}`TauCeti.eventuallyEq_dslope_update_of_factorization`: a local coordinate factorization
   identifies the coordinate divided difference with its factor.
 -/
 
@@ -59,15 +68,15 @@ theorem eq_const_add_sub_smul_dslope {𝕜 E : Type*} [NontriviallyNormedField �
   funext z
   exact eq_add_of_sub_eq' (sub_smul_dslope f a z).symm
 
-/-- **The Cauchy kernel split through the divided difference.** Off the base point,
-`(b - a)⁻¹ • f b = dslope f a b + (b - a)⁻¹ • f a`: the divided difference is the regular part of
-the kernel and `(b - a)⁻¹ • f a` its polar part. -/
+/-- *The Cauchy kernel split through the divided difference.* Off the base point,
+{lean}`(b - a)⁻¹ • f b = dslope f a b + (b - a)⁻¹ • f a`: the divided difference is the regular part
+of the kernel and {lean}`(b - a)⁻¹ • f a` its polar part. -/
 theorem sub_inv_smul_eq_dslope_add_sub_inv_smul {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] (f : 𝕜 → E) {a b : 𝕜} (h : b ≠ a) :
     (b - a)⁻¹ • f b = dslope f a b + (b - a)⁻¹ • f a := by
   rw [dslope_of_ne f h, slope_def_module, smul_sub, sub_add_cancel]
 
-/-- `dslope` is symmetric in its two point arguments: off the diagonal both sides are the same
+/-- {name}`dslope` is symmetric in its two point arguments: off the diagonal both sides are the same
 difference quotient, and on the diagonal they coincide trivially. -/
 theorem dslope_comm {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] (f : 𝕜 → E) (a b : 𝕜) : dslope f a b = dslope f b a := by
@@ -75,11 +84,11 @@ theorem dslope_comm {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCo
   · rfl
   · rw [dslope_of_ne f h, dslope_of_ne f h.symm, slope_comm]
 
-/-- **A map preserving the distance between two points has unit difference quotient between
-them.** For `y ≠ x` with `‖g y - g x‖ = ‖y - x‖`, the difference quotient `dslope g x y` is
+/-- *A map preserving the distance between two points has unit difference quotient between them.*
+For $`y \ne x` with {lean}`‖g y - g x‖ = ‖y - x‖`, the difference quotient {lean}`dslope g x y` is
 unimodular.
 
-No differentiability is involved: away from the base point `dslope` is the plain difference
+No differentiability is involved: away from the base point {name}`dslope` is the plain difference
 quotient. -/
 lemma norm_dslope_eq_one_of_norm_sub_map_eq {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {g : 𝕜 → E} {x y : 𝕜} (hxy : y ≠ x)
@@ -87,9 +96,9 @@ lemma norm_dslope_eq_one_of_norm_sub_map_eq {𝕜 E : Type*} [NontriviallyNormed
   rw [dslope_of_ne _ hxy, slope_def_module, norm_smul, norm_inv, hnorm,
     inv_mul_cancel₀ (norm_ne_zero_iff.mpr (sub_ne_zero.mpr hxy))]
 
-/-- **A local lower bound on increments.** For every `c < ‖deriv f a‖`, near `a` the increment
-`‖f w - f a‖` is at least `c * ‖w - a‖`. If `f` is not differentiable at `a`, then
-`deriv f a = 0`, so `c < 0` and the bound is trivial. -/
+/-- *A local lower bound on increments.* For every {lean}`c < ‖deriv f a‖`, near {lean}`a` the
+increment $`\|f w - f a\|` is at least $`c \cdot \|w - a\|`. If {lean}`f` is not differentiable at
+{lean}`a`, then {lean}`deriv f a = 0`, so $`c < 0` and the bound is trivial. -/
 theorem eventually_mul_norm_sub_le_norm_sub {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f : 𝕜 → E} {a : 𝕜} {c : ℝ}
     (hc : c < ‖deriv f a‖) :
@@ -105,10 +114,12 @@ theorem eventually_mul_norm_sub_le_norm_sub {𝕜 E : Type*} [NontriviallyNormed
   rw [← sub_smul_dslope f a w, norm_smul, mul_comm]
   exact mul_le_mul_of_nonneg_left hw.le (norm_nonneg _)
 
-/-- **Taylor's formula with divided-difference remainder.** For every function `f` and every `n`,
-`f b = Σ_{j<n} (b - a)^j • c_j + (b - a)^n • q_n b`, where `c_j = (swap dslope a)^[j] f a` and
-`q_n = (swap dslope a)^[n] f`. This is `n` applications of `f b = f a + (b - a) • dslope f a b`.
-When the `c_j` vanish this is Mathlib's `pow_sub_smul_iterate_dslope_of_zero`. -/
+/-- *Taylor's formula with divided-difference remainder.* For every function {lean}`f` and every
+{lean}`n`, $`f b = \Sigma_{j<n} (b - a)^j \cdot c_j + (b - a)^n \cdot q_n b`, where
+$`c_j = (\operatorname{swap}(\operatorname{dslope}, a))^{[j]}(f)(a)` and
+$`q_n = (\operatorname{swap}(\operatorname{dslope}, a))^{[n]}(f)`. This is {lean}`n` applications of
+{lean}`f b = f a + (b - a) • dslope f a b`. When the $`c_j` vanish this is Mathlib's
+{name}`pow_sub_smul_iterate_dslope_of_zero`. -/
 theorem sum_add_pow_sub_smul_iterate_dslope {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] (f : 𝕜 → E) (a b : 𝕜) (n : ℕ) :
     ∑ j ∈ Finset.range n, (b - a) ^ j • (Function.swap dslope a)^[j] f a +
@@ -121,10 +132,11 @@ theorem sum_add_pow_sub_smul_iterate_dslope {𝕜 E : Type*} [NontriviallyNormed
     rw [add_right_comm, ← smul_add, ih]
     exact eq_sub_iff_add_eq.1 (sub_smul_dslope f a b)
 
-/-- **Factoring out two zeros.** A function vanishing at two distinct points `a` and `b` is
-`(z - a) (z - b)` times its double divided difference `dslope (dslope f a) b`. That divided
-difference is continuous when `f` is continuous and differentiable at `a` and `b`
-(`TauCeti.continuous_dslope_dslope`). -/
+/-- *Factoring out two zeros.* A function vanishing at two distinct points {lean}`a` and {lean}`b`
+is $`(z - a)(z - b)` times its double divided difference {lean}`dslope (dslope f a) b`. That divided
+difference is continuous when {lean}`f` is continuous and differentiable at {lean}`a` and {lean}`b`
+({name (scope := "TauCeti.Analysis.Calculus.DSlope.Continuous")}`TauCeti.continuous_dslope_dslope`).
+-/
 theorem sub_mul_sub_smul_dslope_dslope_of_zero {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f : 𝕜 → E} {a b : 𝕜} (ha : f a = 0) (hb : f b = 0)
     (hab : a ≠ b) (z : 𝕜) : ((z - a) * (z - b)) • dslope (dslope f a) b z = f z := by
@@ -132,8 +144,9 @@ theorem sub_mul_sub_smul_dslope_dslope_of_zero {𝕜 E : Type*} [NontriviallyNor
     rw [dslope_of_ne f hab.symm, slope_def_module, ha, hb, sub_zero, smul_zero]
   rw [mul_smul, sub_smul_dslope_of_zero h₁, sub_smul_dslope_of_zero ha]
 
-/-- **Product rule for divided differences.** If `f` and `g` are differentiable at `a`, then
-`dslope (f * g) a b = f a * dslope g a b + dslope f a b * g b` for every `b`. -/
+/-- *Product rule for divided differences.* If {lean}`f` and {lean}`g` are differentiable at
+{lean}`a`, then {lean}`dslope (f * g) a b = f a * dslope g a b + dslope f a b * g b` for every
+{lean}`b`. -/
 theorem dslope_mul {𝕜 A : Type*} [NontriviallyNormedField 𝕜] [NormedRing A] [NormedAlgebra 𝕜 A]
     {f g : 𝕜 → A} {a : 𝕜} (hf : DifferentiableAt 𝕜 f a) (hg : DifferentiableAt 𝕜 g a) (b : 𝕜) :
     dslope (f * g) a b = f a * dslope g a b + dslope f a b * g b := by
@@ -144,7 +157,7 @@ theorem dslope_mul {𝕜 A : Type*} [NontriviallyNormedField 𝕜] [NormedRing A
     congr 1
     noncomm_ring
 
-/-- The divided difference of `-f` is the negative of the divided difference of `f`. -/
+/-- The divided difference of $`-f` is the negative of the divided difference of {lean}`f`. -/
 @[simp]
 theorem dslope_neg {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] (f : 𝕜 → E) (a : 𝕜) : dslope (-f) a = -dslope f a := by
@@ -163,15 +176,15 @@ theorem dslope_const {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddC
   · rw [dslope_same, deriv_const, Pi.zero_apply]
   · rw [dslope_of_ne _ hb, slope_def_module, sub_self, smul_zero, Pi.zero_apply]
 
-/-- The divided difference of the identity is `1`. -/
+/-- The divided difference of the identity is $`1`. -/
 @[simp]
 theorem dslope_id {𝕜 : Type*} [NontriviallyNormedField 𝕜] (a b : 𝕜) : dslope id a b = 1 := by
   rcases eq_or_ne b a with rfl | hb
   · rw [dslope_same, deriv_id]
   · rw [dslope_of_ne _ hb, slope_def_field, id, id, div_self (sub_ne_zero.2 hb)]
 
-/-- **Additivity of divided differences.** If `f` and `g` are differentiable at `a`, then
-`dslope (f + g) a b = dslope f a b + dslope g a b` for every `b`. -/
+/-- *Additivity of divided differences.* If {lean}`f` and {lean}`g` are differentiable at {lean}`a`,
+then {lean}`dslope (f + g) a b = dslope f a b + dslope g a b` for every {lean}`b`. -/
 theorem dslope_add {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] {f g : 𝕜 → E} {a : 𝕜} (hf : DifferentiableAt 𝕜 f a)
     (hg : DifferentiableAt 𝕜 g a) (b : 𝕜) :
@@ -182,7 +195,8 @@ theorem dslope_add {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCom
     congr 1
     abel
 
-/-- Divided differences at `a` of functions with the same germ at `a` have the same germ at `a`. -/
+/-- Divided differences at {lean}`a` of functions with the same germ at {lean}`a` have the same germ
+at {lean}`a`. -/
 theorem _root_.Filter.EventuallyEq.dslope {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f g : 𝕜 → E} {a : 𝕜} (h : f =ᶠ[nhds a] g) :
     dslope f a =ᶠ[nhds a] dslope g a := by
@@ -231,7 +245,7 @@ theorem eventuallyEq_dslope_update_of_factorization {𝕜 ι F : Type*}
 
 end TauCeti
 
-/-- The divided difference at `0` of an odd function is even. -/
+/-- The divided difference at $`0` of an odd function is even. -/
 theorem Function.Odd.even_dslope_zero {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f : 𝕜 → E}
     (hf : Function.Odd f) : Function.Even (dslope f 0) := by

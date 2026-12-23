@@ -23,59 +23,65 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Comparison
 import TauCeti.Geometry.Symplectic.Complex.InnerProductSpace
 import TauCeti.Geometry.Symplectic.AlmostComplex.Determinant
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted differential of a real function
 
-Given an almost complex structure `J` on a finite-dimensional real normed space, the twisted
-differential of a real function `f` is the one-form `d^c_J f = -(1/2) df ∘ J`.
+Given an almost complex structure $`J` on a finite-dimensional real normed space, the twisted
+differential of a real function $`f` is the one-form $`d^c_J f = -(1/2) df \circ J`.
 
 ## Main definitions
 
-* `TauCeti.AlmostComplexStructure.twistedDifferential J f`: the one-form `d^c_J f = -(1/2) df ∘ J`.
+* {forward}`TauCeti.AlmostComplexStructure.twistedDifferential` applied to $`J` and $`f`: the
+  one-form $`d^c_J f = -(1/2) df \circ J`.
 
 ## Main results
 
-* `TauCeti.AlmostComplexStructure.twistedDifferential_comp`: the chain rule
-  `d^c_J (H ∘ f) = H'(f) • d^c_J f`.
-* `TauCeti.AlmostComplexStructure.twistedDifferential_add`,
-  `TauCeti.AlmostComplexStructure.twistedDifferential_const_smul`: linearity.
-* `TauCeti.AlmostComplexStructure.extDeriv_twistedDifferential_apply`: the second-derivative
-  formula `d d^c_J f (v, w) = (D²f(w, J v) - D²f(v, J w)) / 2`.
-* `TauCeti.AlmostComplexStructure.sum_extDeriv_twistedDifferential_apply_eq_laplacian`: for an
-  orthogonal `J` and an orthonormal basis `(eᵢ)`, `∑ᵢ d d^c_J f (eᵢ, J eᵢ) = Δ f`. For the
-  standard structure on `ℂ` this is `d d^c f = (Δ f / 2) dx ∧ dy`.
-* `TauCeti.AlmostComplexStructure.laplacian_comp_add_re_smul_add_im_smul`: along a `J`-complex line
-  `z ↦ y + Re z • n + Im z • J n`, the Laplacian of the restriction of `f` is
-  `2 d d^c_J f (n, J n)`.
-* `TauCeti.AlmostComplexStructure.abs_le_add_mul_sq_div_two_of_abs_extDeriv_twistedDifferential_le`:
-  for orthogonal `J` and a unit vector `n`, a `C²` function with `|d d^c_J f (n, J n)| ≤ C`
-  everywhere and `|f| ≤ ε` wherever the component of its argument along `span {n, J n}` has norm
-  at least `R` is bounded by `ε + C R² / 2`.
-* `TauCeti.AlmostComplexStructure.integral_twistedDifferential_wedge_eq`: integration by parts.
-  For a compactly supported form `η` of complementary degree,
-  `∫ d^c_J g ∧ η = (1 / 2) ∫ g d((-J)^* η)`, where `((-J)^* η)(x)(v₁, …, vₘ) =
-  η(x)(-J v₁, …, -J vₘ)` precomposes each value of `η` with `-J` and keeps the base point fixed.
-  Precomposing the integrand with `J` in each fibre moves `J` from `dg` onto `η` at the cost of
-  `det J = 1` (`TauCeti.AlmostComplexStructure.det_toLinearMap`), and then `g` absorbs the
-  derivative. The right side involves `g` but not its
-  derivative.
-* `TauCeti.AlmostComplexStructure.exists_abs_integral_twistedDifferential_wedge_le`: the
-  resulting bound of `∫ d^c_J g ∧ η` by a constant times `sup ‖Dη‖ ∫_K |g|`.
+* {forward}`TauCeti.AlmostComplexStructure.twistedDifferential_comp`: the chain rule
+  $`d^c_J (H \circ f) = H'(f) \cdot d^c_J f`.
+* {forward}`TauCeti.AlmostComplexStructure.twistedDifferential_add`,
+  {forward}`TauCeti.AlmostComplexStructure.twistedDifferential_const_smul`: linearity.
+* {forward}`TauCeti.AlmostComplexStructure.extDeriv_twistedDifferential_apply`: the
+  second-derivative formula $`d d^c_J f (v, w) = (D^2f(w, J v) - D^2f(v, J w)) / 2`.
+* {forward}`TauCeti.AlmostComplexStructure.sum_extDeriv_twistedDifferential_apply_eq_laplacian`: for
+  an orthogonal $`J` and an orthonormal basis $`(e_i)`, $`\sum_i d d^c_J f (e_i, J e_i) = \Delta f`.
+  For the standard structure on $`\mathbb{C}` this is $`d d^c f = (\Delta f / 2) dx \land dy`.
+* {forward}`TauCeti.AlmostComplexStructure.laplacian_comp_add_re_smul_add_im_smul`: along a
+  $`J`-complex line $`z \mapsto y + \operatorname{Re} z \cdot n + \operatorname{Im} z \cdot J n`,
+  the Laplacian of the restriction of $`f` is $`2 d d^c_J f (n, J n)`.
+* {forward}`TauCeti.AlmostComplexStructure.abs_le_add_mul_sq_div_two_of_abs_extDeriv_twistedDifferential_le`:
+  for orthogonal $`J` and a unit vector $`n`, a $`C^2` function with $`|d d^c_J f (n, J n)| \le C`
+  everywhere and $`|f| \le \varepsilon` wherever the component of its argument along
+  $`\operatorname{span}\{n, J n\}` has norm at least $`R` is bounded by $`\varepsilon + C R^2 / 2`.
+* {forward}`TauCeti.AlmostComplexStructure.integral_twistedDifferential_wedge_eq`: integration by
+  parts. For a compactly supported form $`\eta` of complementary degree,
+  $`\int d^c_J g \land \eta = (1 / 2) \int g \, d((-J)^* \eta)`, where
+  $`((-J)^* \eta)(x)(v_1, \ldots, v_m) = \eta(x)(-J v_1, \ldots, -J v_m)` precomposes each value of
+  $`\eta` with $`-J` and keeps the base point fixed. Precomposing the integrand with $`J` in each
+  fibre moves $`J` from $`dg` onto $`\eta` at the cost of $`\det J = 1`
+  ({name}`TauCeti.AlmostComplexStructure.det_toLinearMap`), and then $`g` absorbs the derivative.
+  The right side involves $`g` but not its derivative.
+* {forward}`TauCeti.AlmostComplexStructure.exists_abs_integral_twistedDifferential_wedge_le`: the
+  resulting bound of $`\int d^c_J g \land \eta` by a constant times $`\sup \|D\eta\| \int_K |g|`.
 
-**A varying almost complex structure.** In a chart adapted to a pseudoholomorphic curve, or after
-pulling back by a nonlinear map, the almost complex structure is a `C¹` family `x ↦ J x` rather than
-a constant, and the twisted differential is taken at each point for the structure there,
-`x ↦ d^c_(J x) g (x)`. Integration by parts holds in the same form.
+*A varying almost complex structure.* In a chart adapted to a pseudoholomorphic curve, or after
+pulling back by a nonlinear map, the almost complex structure is a $`C^1` family $`x \mapsto J x`
+rather than a constant, and the twisted differential is taken at each point for the structure there,
+$`x \mapsto d^c_{J x} g (x)`. Integration by parts holds in the same form.
 
-* `TauCeti.AlmostComplexStructure.integral_twistedDifferential_wedge_eq_of_contDiff`:
-  `∫ d^c_(J x) g ∧ η = (1 / 2) ∫ g d((-J)^* η)` with `((-J)^* η)(x) = η(x)(-J(x) ·, …)`.
-* `TauCeti.AlmostComplexStructure.exists_abs_integral_twistedDifferential_wedge_le_of_contDiff`:
-  the bound of `∫ d^c_(J x) g ∧ η` by a constant depending only on the basis times
-  `(M ^ m sup ‖Dη‖ + m M ^ (m - 1) M' sup ‖η‖) ∫_K |g|`, where `M` and `M'` bound `‖J‖` and `‖DJ‖`
-  on `K`. The derivative of `J` enters multiplied by `sup ‖η‖`, with no derivative of `η`.
+* {forward}`TauCeti.AlmostComplexStructure.integral_twistedDifferential_wedge_eq_of_contDiff`:
+  $`\int d^c_{J(x)} g \land \eta = (1 / 2) \int g \, d((-J)^* \eta)` with
+  $`((-J)^* \eta)(x) = \eta(x)(-J(x) \cdot, \ldots)`.
+* {forward}`TauCeti.AlmostComplexStructure.exists_abs_integral_twistedDifferential_wedge_le_of_contDiff`:
+  the bound of $`\int d^c_{J(x)} g \land \eta` by a constant depending only on the basis times
+  $`(M^m \sup \|D\eta\| + m M^{m - 1} M' \sup \|\eta\|) \int_K |g|`, where $`M` and $`M'` bound
+  $`\|J\|` and $`\|DJ\|` on $`K`. The derivative of $`J` enters multiplied by $`\sup \|\eta\|`, with
+  no derivative of $`\eta`.
 
-The statements for a constant `J` are the case of a constant family.
+The statements for a constant $`J` are the case of a constant family.
 -/
 
 public section
@@ -89,7 +95,7 @@ namespace TauCeti.AlmostComplexStructure
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   (J : AlmostComplexStructure E)
 
-/-- The twisted differential `d^c_J f = -(1/2) df ∘ J` of a real function `f`. -/
+/-- The twisted differential $`d^c_J f = -(1/2) df \circ J` of a real function {lean}`f`. -/
 def twistedDifferential (f : E → ℝ) (x : E) : E [⋀^Fin 1]→L[ℝ] ℝ :=
   ofSubsingletonLIE (0 : Fin 1)
     ((-2⁻¹ : ℝ) • (fderiv ℝ f x).comp (LinearMap.toContinuousLinearMap J.toLinearMap))
@@ -116,8 +122,8 @@ theorem twistedDifferential_const (c : ℝ) : J.twistedDifferential (Function.co
 theorem twistedDifferential_zero : J.twistedDifferential (0 : E → ℝ) = 0 :=
   J.twistedDifferential_fun_const 0
 
-/-- **Chain rule for the twisted differential.** If `H` has derivative `h'` at `f x`, then
-`d^c_J (H ∘ f) = h' • d^c_J f` at `x`. -/
+/-- *Chain rule for the twisted differential.* If {lean}`H` has derivative {lean}`h'` at
+{lean}`f x`, then $`d^c_J (H \circ f) = h' \cdot d^c_J f` at {lean}`x`. -/
 theorem twistedDifferential_comp {H : ℝ → ℝ} {h' : ℝ} {f : E → ℝ} {x : E}
     (hH : HasDerivAt H h' (f x)) (hf : DifferentiableAt ℝ f x) :
     J.twistedDifferential (H ∘ f) x = h' • J.twistedDifferential f x := by
@@ -140,21 +146,21 @@ theorem twistedDifferential_const_smul (c : ℝ) (f : E → ℝ) (x : E) :
   simp [fderiv_const_smul_field]
   ring
 
-/-- The twisted differential of a function that is `C^m` at a point is `C^n` at that point, for
-`n + 1 ≤ m`. -/
+/-- The twisted differential of a function that is $`C^m` at a point is $`C^n` at that point, for
+$`n + 1 \le m`. -/
 theorem contDiffAt_twistedDifferential {m n : WithTop ℕ∞} {f : E → ℝ} {x : E}
     (hf : ContDiffAt ℝ m f x) (hnm : n + 1 ≤ m) : ContDiffAt ℝ n (J.twistedDifferential f) x := by
   unfold twistedDifferential
   exact (ofSubsingletonLIE (𝕜 := ℝ) (E := E) (F := ℝ) (0 : Fin 1)).contDiff.contDiffAt.comp x
     (((hf.fderiv_right hnm).clm_comp contDiffAt_const).const_smul _)
 
-/-- The twisted differential of a `C^m` function is `C^n`, for `n + 1 ≤ m`. -/
+/-- The twisted differential of a $`C^m` function is $`C^n`, for $`n + 1 \le m`. -/
 theorem contDiff_twistedDifferential {m n : WithTop ℕ∞} {f : E → ℝ} (hf : ContDiff ℝ m f)
     (hnm : n + 1 ≤ m) : ContDiff ℝ n (J.twistedDifferential f) :=
   contDiff_iff_contDiffAt.2 fun _ ↦ J.contDiffAt_twistedDifferential hf.contDiffAt hnm
 
-/-- **The exterior derivative of the twisted differential.**
-`d d^c_J f (v, w) = (D²f(w, J v) - D²f(v, J w)) / 2`. -/
+/-- *The exterior derivative of the twisted differential.*
+$`d d^c_J f (v, w) = (D^2f(w, J v) - D^2f(v, J w)) / 2`. -/
 theorem extDeriv_twistedDifferential_apply (f : E → ℝ) (x v w : E) :
     extDeriv (J.twistedDifferential f) x ![v, w] =
       2⁻¹ * (fderiv ℝ (fderiv ℝ f) x w (J v) - fderiv ℝ (fderiv ℝ f) x v (J w)) := by
@@ -193,8 +199,8 @@ theorem extDeriv_twistedDifferential_apply (f : E → ℝ) (x v w : E) :
 
 /-! ### Integration by parts for a varying almost complex structure -/
 
-/-- The twisted differential of a `C¹` function for a continuous family of almost complex
-structures, `x ↦ d^c_(J x) f (x)`, is continuous. -/
+/-- The twisted differential of a $`C^1` function for a continuous family of almost complex
+structures, $`x \mapsto d^c_{J x} f (x)`, is continuous. -/
 theorem continuous_twistedDifferential_of_continuous {J : E → AlmostComplexStructure E}
     (hJ : Continuous fun x ↦ LinearMap.toContinuousLinearMap (J x).toLinearMap) {f : E → ℝ}
     (hf : ContDiff ℝ 1 f) : Continuous fun x ↦ (J x).twistedDifferential f x := by
@@ -203,13 +209,13 @@ theorem continuous_twistedDifferential_of_continuous {J : E → AlmostComplexStr
     (((hf.continuous_fderiv one_ne_zero).clm_comp hJ).const_smul (-2⁻¹ : ℝ))
 
 open MeasureTheory in
-/-- **Integration by parts for the twisted differential of a varying almost complex structure.**
-Let `J` be a `C¹` family of almost complex structures. For a `C¹` function `g` and a compactly
-supported `C¹` form `η` of degree `m` on a space of dimension `1 + m`,
-`∫ d^c_(J x) g ∧ η = (1 / 2) ∫ g d((-J)^* η)`, the top-degree coefficients being taken on a
-basis `b` and integrated against its Haar measure. Here `(-J)^* η` is the form
-`x ↦ η(x)(-J(x) v₁, …, -J(x) vₘ)`, which precomposes each value of `η` with the inverse `-J(x)` of
-`J(x)` and keeps the base point fixed. -/
+/-- *Integration by parts for the twisted differential of a varying almost complex structure.* Let
+{lean}`J` be a $`C^1` family of almost complex structures. For a $`C^1` function {lean}`g` and a
+compactly supported $`C^1` form {lean}`η` of degree {lean}`m` on a space of dimension $`1 + m`,
+$`\int d^c_{J(x)} g \land \eta = (1 / 2) \int g \, d((-J)^* \eta)`, the top-degree coefficients
+being taken on a basis {lean}`b` and integrated against its Haar measure. Here $`(-J)^* \eta` is the
+form $`x \mapsto \eta(x)(-J(x) v_1, \ldots, -J(x) v_m)`, which precomposes each value of {lean}`η`
+with the inverse $`-J(x)` of $`J(x)` and keeps the base point fixed. -/
 theorem integral_twistedDifferential_wedge_eq_of_contDiff [MeasurableSpace E] [BorelSpace E]
     {m : ℕ} (b : Module.Basis (Fin (1 + m)) ℝ E) {J : E → AlmostComplexStructure E}
     (hJ : ContDiff ℝ 1 fun x ↦ LinearMap.toContinuousLinearMap (J x).toLinearMap) {g : E → ℝ}
@@ -261,13 +267,13 @@ theorem integral_twistedDifferential_wedge_eq_of_contDiff [MeasurableSpace E] [B
   ring
 
 open MeasureTheory in
-/-- **Integration by parts for the twisted differential.** For a C1 function `g` and a compactly
-supported C1 form `η` of degree `m` on a space of dimension `1 + m`,
-`∫ d^c_J g ∧ η = (1 / 2) ∫ g d((-J)^* η)`, the top-degree coefficients being taken on a basis
-`b` and integrated against its Haar measure. Here `(-J)^* η` is the form
-`x ↦ η(x)(-J v₁, …, -J vₘ)`, which precomposes each value of `η` with the inverse `-J` of `J` and
-keeps the base point fixed. This is the case of a constant family in
-`TauCeti.AlmostComplexStructure.integral_twistedDifferential_wedge_eq_of_contDiff`. -/
+/-- *Integration by parts for the twisted differential.* For a C1 function {lean}`g` and a compactly
+supported C1 form {lean}`η` of degree {lean}`m` on a space of dimension $`1 + m`,
+$`\int d^c_J g \land \eta = (1 / 2) \int g \, d((-J)^* \eta)`, the top-degree coefficients being
+taken on a basis {lean}`b` and integrated against its Haar measure. Here $`(-J)^* \eta` is the form
+$`x \mapsto \eta(x)(-J v_1, \ldots, -J v_m)`, which precomposes each value of {lean}`η` with the
+inverse $`-J` of {lean}`J` and keeps the base point fixed. This is the case of a constant family in
+{name}`TauCeti.AlmostComplexStructure.integral_twistedDifferential_wedge_eq_of_contDiff`. -/
 theorem integral_twistedDifferential_wedge_eq [MeasurableSpace E] [BorelSpace E] {m : ℕ}
     (b : Module.Basis (Fin (1 + m)) ℝ E) {g : E → ℝ} {η : E → E [⋀^Fin m]→L[ℝ] ℝ}
     (hg : ContDiff ℝ 1 g) (hη : ContDiff ℝ 1 η) (hc : HasCompactSupport η) :
@@ -278,16 +284,16 @@ theorem integral_twistedDifferential_wedge_eq [MeasurableSpace E] [BorelSpace E]
   integral_twistedDifferential_wedge_eq_of_contDiff b (J := fun _ ↦ J) contDiff_const hg hη hc
 
 open MeasureTheory in
-/-- **The integral of `d^c_J g ∧ η` for a varying almost complex structure.** There is a constant
-`C`, depending only on the basis `b`, with the following property. Let `J` be a `C¹` family of
-almost complex structures, `g` a `C¹` function with `|g| ≤ G` on a compact set `K`, and `η` a `C¹`
-form of degree `m` supported in `K`, and on `K` let `‖J‖ ≤ M`, `‖DJ‖ ≤ M'`, `‖η‖ ≤ A₀` and
-`‖Dη‖ ≤ A`. Then
+/-- *The integral of $`d^c_J g \land \eta` for a varying almost complex structure.* There is a
+constant $`C`, depending only on the basis {lean}`b`, with the following property. Let $`J` be a
+$`C^1` family of almost complex structures, $`g` a $`C^1` function with $`|g| \le G` on a compact
+set $`K`, and $`\eta` a $`C^1` form of degree {lean}`m` supported in $`K`, and on $`K` let
+$`\|J\| \le M`, $`\|DJ\| \le M'`, $`\|\eta\| \le A_0` and $`\|D\eta\| \le A`. Then
 
-`|∫ d^c_(J x) g ∧ η| ≤ C (M ^ m A + m M ^ (m - 1) M' A₀) ∫_K G`.
+$`\left|\int d^c_{J(x)} g \land \eta\right| \le C (M^m A + m M^{m - 1} M' A_0) \int_K G`.
 
-Integration by parts moves the derivative from `g` onto `(-J)^* η`, whose derivative is bounded
-by `M ^ m A + m M ^ (m - 1) M' A₀`: the second term comes from the derivative of `J`. -/
+Integration by parts moves the derivative from $`g` onto $`(-J)^* \eta`, whose derivative is bounded
+by $`M^m A + m M^{m - 1} M' A_0`: the second term comes from the derivative of $`J`. -/
 theorem exists_abs_integral_twistedDifferential_wedge_le_of_contDiff [MeasurableSpace E]
     [BorelSpace E] {m : ℕ} (b : Module.Basis (Fin (1 + m)) ℝ E) :
     ∃ C, 0 ≤ C ∧ ∀ ⦃J : E → AlmostComplexStructure E⦄ ⦃g : E → ℝ⦄
@@ -353,11 +359,12 @@ theorem exists_abs_integral_twistedDifferential_wedge_le_of_contDiff [Measurable
         ring
 
 open MeasureTheory in
-/-- The integral of `d^c_J g ∧ η`, for a C1 function `g` with `|g| ≤ G` on a compact set `K` and
-a C1 form `η` supported in `K` with `‖Dη‖ ≤ A`, is at most a constant depending only on `J` and
-the basis `b` times `A ∫_K G`. Integration by parts moves the derivative from `g` onto `η`. This
-is the case of a constant family in
-`TauCeti.AlmostComplexStructure.exists_abs_integral_twistedDifferential_wedge_le_of_contDiff`. -/
+/-- The integral of $`d^c_J g \land \eta`, for a C1 function $`g` with $`|g| \le G` on a compact set
+$`K` and a C1 form $`\eta` supported in $`K` with $`\|D\eta\| \le A`, is at most a constant
+depending only on {lean}`J` and the basis {lean}`b` times $`A \int_K G`. Integration by parts moves
+the derivative from $`g` onto $`\eta`. This is the case of a constant family in
+{name}`TauCeti.AlmostComplexStructure.exists_abs_integral_twistedDifferential_wedge_le_of_contDiff`.
+-/
 theorem exists_abs_integral_twistedDifferential_wedge_le [MeasurableSpace E] [BorelSpace E]
     {m : ℕ} (b : Module.Basis (Fin (1 + m)) ℝ E) :
     ∃ C, 0 ≤ C ∧ ∀ ⦃g : E → ℝ⦄ ⦃η : E → E [⋀^Fin m]→L[ℝ] ℝ⦄ ⦃K : Set E⦄ ⦃G : E → ℝ⦄
@@ -376,7 +383,7 @@ theorem exists_abs_integral_twistedDifferential_wedge_le [MeasurableSpace E] [Bo
           (fun _ _ ↦ by simp) (fun x _ ↦ hA₀ x) (fun x _ ↦ hηA x)
     _ = _ := by ring
 
-/-! ### The Laplacian as the `J`-trace of `d d^c_J` -/
+/-! ### The Laplacian as the $`J`-trace of $`d d^c_J` -/
 
 section Laplacian
 
@@ -385,9 +392,11 @@ open scoped RealInnerProductSpace
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The `J`-trace of `d d^c_J f` is the Laplacian of `f`.** For an orthogonal almost complex
-structure `J` and an orthonormal basis `(eᵢ)`, `∑ᵢ d d^c_J f (eᵢ, J eᵢ) = Δ f`. Each term is
-`(D²f(eᵢ, eᵢ) + D²f(J eᵢ, J eᵢ)) / 2`, and `(J eᵢ)` is again an orthonormal basis. -/
+/-- *The {lean}`J`-trace of $`d d^c_J f` is the Laplacian of {lean}`f`.* For an orthogonal almost
+complex structure {lean}`J` and an orthonormal basis $`(e_i)`,
+$`\sum_i d d^c_J f (e_i, J e_i) = \Delta f`. Each term is
+$`(D^2f(e_i, e_i) + D^2f(J e_i, J e_i)) / 2`, and $`(J e_i)` is again an orthonormal basis.
+-/
 theorem sum_extDeriv_twistedDifferential_apply_eq_laplacian (J : AlmostComplexStructure V)
     (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫) (f : V → ℝ) (x : V)
     {ι : Type*} [Fintype ι] (e : OrthonormalBasis ι ℝ V) :
@@ -405,9 +414,11 @@ theorem sum_extDeriv_twistedDifferential_apply_eq_laplacian (J : AlmostComplexSt
   simp only [Finset.sum_neg_distrib]
   ring
 
-/-- **The Laplacian along a `J`-complex line.** For a `C²` function `f`, a point `y` and a vector
-`n`, the restriction `z ↦ f (y + Re z • n + Im z • J n)` of `f` to the complex line through `y`
-spanned by `n` has Laplacian `2 d d^c_J f (n, J n)`. No metric on `E` is needed. -/
+/-- *The Laplacian along a {lean}`J`-complex line.* For a $`C^2` function {lean}`f`, a point
+{lean}`y` and a vector {lean}`n`, the restriction
+$`z \mapsto f(y + \operatorname{Re} z \cdot n + \operatorname{Im} z \cdot J n)` of {lean}`f` to the
+complex line through {lean}`y` spanned by {lean}`n` has Laplacian $`2 d d^c_J f (n, J n)`. No metric
+on {lean}`E` is needed. -/
 theorem laplacian_comp_add_re_smul_add_im_smul {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] (J : AlmostComplexStructure E) {f : E → ℝ}
     (hf : ContDiff ℝ 2 f) (y n : E) (z : ℂ) :
@@ -429,11 +440,11 @@ theorem laplacian_comp_add_re_smul_add_im_smul {E : Type*} [NormedAddCommGroup E
   simp [laplacian_eq_iteratedFDeriv_complexPlane, hD, J.extDeriv_twistedDifferential_apply, hLz,
     add_comm]
 
-/-- **A bound along complex lines.** Let `J` be orthogonal, `n` a unit vector and `K` the complex
-line spanned by `n` and `J n`. If a `C²` function `f` has `|d d^c_J f (n, J n)| ≤ C` everywhere
-and `|f| ≤ ε` wherever its argument has component along `K` of norm at least `R ≥ 0`, then
-`|f| ≤ ε + C R² / 2` everywhere. No bound along the directions complementary to `K` is
-assumed. -/
+/-- *A bound along complex lines.* Let {lean}`J` be orthogonal, {lean}`n` a unit vector and $`K` the
+complex line spanned by {lean}`n` and {lean}`J n`. If a $`C^2` function {lean}`f` has
+$`|d d^c_J f (n, J n)| \le C` everywhere and $`|f| \le \varepsilon` wherever its argument has
+component along $`K` of norm at least $`R \ge 0`, then $`|f| \le \varepsilon + C R^2 / 2`
+everywhere. No bound along the directions complementary to $`K` is assumed. -/
 theorem abs_le_add_mul_sq_div_two_of_abs_extDeriv_twistedDifferential_le
     (J : AlmostComplexStructure V) (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫) {n : V} (hn : ‖n‖ = 1)
     {f : V → ℝ} (hf : ContDiff ℝ 2 f) {C ε R : ℝ} (hR : 0 ≤ R)

@@ -13,38 +13,43 @@ import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.JointImplicitFunction
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth families of diffeomorphisms have jointly smooth inverses
 
-Let `g : P × E → F` be `C^n`, with `1 ≤ n`, on an open set `S` of the product of a Banach space `P`
-of parameters and a Banach space `E`. Suppose each slice `x ↦ g (p, x)` is injective on the
-slice `{x | (p, x) ∈ S}` of `S`, with invertible derivative at every point of `S`. The inverse
-function theorem then inverts the slices smoothly in the parameter as well: the map
-`(p, y) ↦ (x ↦ g (p, x))⁻¹ y` is `C^n` on the image of `S` under `(p, x) ↦ (p, g (p, x))`
-(`ContDiffOn.parametric_invFunOn`). When the slices with parameter in an open set `Ω` are
-bijections, this gives that `(p, y) ↦ (x ↦ g (p, x))⁻¹ y` is `C^n` on `Ω ×ˢ univ`
-(`ContDiffOn.parametric_invFun`). When `E` and `F` are finite-dimensional of the same dimension,
-an injective slice derivative is invertible (`ContDiffOn.parametric_invFunOn_of_injective_fderiv`,
-`ContDiffOn.parametric_invFun_of_injective_fderiv`).
+Let $`g : P \times E \to F` be $`C^n`, with $`1 \le n`, on an open set $`S` of the product of a
+Banach space $`P` of parameters and a Banach space $`E`. Suppose each slice $`x \mapsto g (p, x)` is
+injective on the slice $`\{x \mid (p, x) \in S\}` of $`S`, with invertible derivative at every point
+of $`S`. The inverse function theorem then inverts the slices smoothly in the parameter as well: the
+map $`(p, y) \mapsto (x \mapsto g (p, x))^{-1} y` is $`C^n` on the image of $`S` under
+$`(p, x) \mapsto (p, g (p, x))` ({forward}`ContDiffOn.parametric_invFunOn`). When the slices with
+parameter in an open set $`\Omega` are bijections, this gives that
+$`(p, y) \mapsto (x \mapsto g (p, x))^{-1} y` is $`C^n` on $`\Omega \times F`
+({forward}`ContDiffOn.parametric_invFun`). When $`E` and $`F` are finite-dimensional of the same
+dimension, an injective slice derivative is invertible
+({forward}`ContDiffOn.parametric_invFunOn_of_injective_fderiv`,
+{forward}`ContDiffOn.parametric_invFun_of_injective_fderiv`).
 
-Near each point `(p, g (p, x))` with `(p, x) ∈ S`, the inverses of the slices agree with the joint
-implicit function of `g` at `(p, x)`, which solves `g (p', ψ (p', y)) = y` and is `C^n`
-(`HasStrictFDerivAt.contDiffAt_jointImplicitFunctionOfProdDomain`). The agreement is the local
+Near each point $`(p, g(p, x))` with $`(p, x) \in S`, the inverses of the slices agree with the
+joint implicit function of $`g` at $`(p, x)`, which solves $`g (p', \psi (p', y)) = y` and is $`C^n`
+({name}`HasStrictFDerivAt.contDiffAt_jointImplicitFunctionOfProdDomain`). The agreement is the local
 uniqueness of the joint implicit function
-(`HasStrictFDerivAt.eventuallyEq_jointImplicitFunctionOfProdDomain`), since the inverses undo
-`g` on the open set `S`.
+({name}`HasStrictFDerivAt.eventuallyEq_jointImplicitFunctionOfProdDomain`), since the inverses undo
+$`g` on the open set $`S`.
 
 ## Main results
 
-* `ContDiffOn.parametric_invFunOn`: the inverses of a `C^n` family of injective maps between
-  Banach spaces with invertible derivatives, on an open set, are jointly `C^n` in the parameter
-  and the point.
-* `ContDiffOn.parametric_invFun`: the same for a family of bijections indexed by an open set of
-  parameters.
-* `ContDiffOn.parametric_invFunOn_of_injective_fderiv`,
-  `ContDiffOn.parametric_invFun_of_injective_fderiv`: the same for finite-dimensional spaces of
-  the same dimension, assuming only that the derivatives are injective.
+* {forward}`ContDiffOn.parametric_invFunOn`: the inverses of a $`C^n` family of injective maps
+  between Banach spaces with invertible derivatives, on an open set, are jointly $`C^n` in the
+  parameter and the point.
+* {forward}`ContDiffOn.parametric_invFun`: the same for a family of bijections indexed by an open
+  set of parameters.
+* {forward}`ContDiffOn.parametric_invFunOn_of_injective_fderiv`,
+  {forward}`ContDiffOn.parametric_invFun_of_injective_fderiv`: the same for finite-dimensional
+  spaces of the same dimension, assuming only that the derivatives are injective.
 -/
 
 public section
@@ -57,12 +62,12 @@ variable {𝕂 : Type*} [RCLike 𝕂] {n : WithTop ℕ∞} {P E F : Type*} [Norm
   [NormedSpace 𝕂 P] [CompleteSpace P] [NormedAddCommGroup E] [NormedSpace 𝕂 E]
   [NormedAddCommGroup F] [NormedSpace 𝕂 F] {Ω : Set P}
 
-/-- **Smooth families of local diffeomorphisms have jointly smooth inverses.** Let
-`g : P × E → F` be `C^n` on an open set `S` of `P × E`, with `P` and `E` Banach spaces and
-`1 ≤ n`, such that every slice `x ↦ g (p, x)` is injective on `{x | (p, x) ∈ S}` and has
-invertible derivative at every `x` with `(p, x) ∈ S`. Then the inverses of the slices on these
-sets, `(p, y) ↦ (x ↦ g (p, x))⁻¹ y`, form a `C^n` function on the image of `S` under
-`(p, x) ↦ (p, g (p, x))`. -/
+/-- *Smooth families of local diffeomorphisms have jointly smooth inverses.* Let
+$`g : P \times E \to F` be $`C^n` on an open set {lean}`S` of $`P \times E`, with {lean}`P` and
+{lean}`E` Banach spaces and $`1 \le n`, such that every slice $`x \mapsto g (p, x)` is injective on
+$`\{x \mid (p, x) \in S\}` and has invertible derivative at every {lean}`x` with $`(p, x) \in S`.
+Then the inverses of the slices on these sets, $`(p, y) \mapsto (x \mapsto g (p, x))^{-1} y`, form a
+$`C^n` function on the image of {lean}`S` under $`(p, x) \mapsto (p, g (p, x))`. -/
 theorem ContDiffOn.parametric_invFunOn [CompleteSpace E] {g : P × E → F} {S : Set (P × E)}
     (hg : ContDiffOn 𝕂 n g S) (hS : IsOpen S) (hn : 1 ≤ n)
     (hinj : ∀ p, InjOn (fun x ↦ g (p, x)) (Prod.mk p ⁻¹' S))
@@ -86,11 +91,11 @@ theorem ContDiffOn.parametric_invFunOn [CompleteSpace E] {g : P × E → F} {S :
   filter_upwards [hS.mem_nhds hq] with v hv
   exact (hinj v.1).leftInvOn_invFunOn (x := v.2) hv
 
-/-- **Smooth families of diffeomorphisms have jointly smooth inverses.** Let `g : P × E → F` be
-`C^n` on `Ω ×ˢ univ`, with `Ω` open in the Banach space `P`, `E` a Banach space and `1 ≤ n`, such
-that for every `p ∈ Ω` the slice `x ↦ g (p, x)` is a bijection with invertible derivative
-everywhere. Then the inverses of the slices, `(p, y) ↦ (x ↦ g (p, x))⁻¹ y`, form a `C^n` function
-on `Ω ×ˢ univ`. -/
+/-- *Smooth families of diffeomorphisms have jointly smooth inverses.* Let $`g : P \times E \to F`
+be $`C^n` on {lean}`Ω ×ˢ univ`, with {lean}`Ω` open in the Banach space {lean}`P`, {lean}`E` a
+Banach space and $`1 \le n`, such that for every $`p \in \Omega` the slice $`x \mapsto g (p, x)` is
+a bijection with invertible derivative everywhere. Then the inverses of the slices,
+$`(p, y) \mapsto (x \mapsto g (p, x))^{-1} y`, form a $`C^n` function on {lean}`Ω ×ˢ univ`. -/
 theorem ContDiffOn.parametric_invFun [CompleteSpace E] {g : P × E → F}
     (hg : ContDiffOn 𝕂 n g (Ω ×ˢ univ)) (hΩ : IsOpen Ω) (hn : 1 ≤ n)
     (hbij : ∀ p ∈ Ω, Bijective fun x ↦ g (p, x))
@@ -108,9 +113,9 @@ theorem ContDiffOn.parametric_invFun [CompleteSpace E] {g : P × E → F}
     (invFunOn_eq (f := fun x ↦ g (q.1, x)) (s := Prod.mk q.1 ⁻¹' (Ω ×ˢ univ))
       ⟨x, ⟨hq.1, mem_univ x⟩, hx⟩).symm
 
-/-- **Smooth families of local diffeomorphisms of a finite-dimensional space have jointly smooth
-inverses.** A variant of `ContDiffOn.parametric_invFunOn` for finite-dimensional `E` and `F` of the
-same dimension, where an injective slice derivative is automatically invertible. -/
+/-- *Smooth families of local diffeomorphisms of a finite-dimensional space have jointly smooth
+inverses.* A variant of {name}`ContDiffOn.parametric_invFunOn` for finite-dimensional {lean}`E` and
+{lean}`F` of the same dimension, where an injective slice derivative is automatically invertible. -/
 theorem ContDiffOn.parametric_invFunOn_of_injective_fderiv [FiniteDimensional 𝕂 E]
     [FiniteDimensional 𝕂 F] {g : P × E → F} {S : Set (P × E)} (hg : ContDiffOn 𝕂 n g S)
     (hS : IsOpen S) (hn : 1 ≤ n) (hinj : ∀ p, InjOn (fun x ↦ g (p, x)) (Prod.mk p ⁻¹' S))
@@ -122,9 +127,9 @@ theorem ContDiffOn.parametric_invFunOn_of_injective_fderiv [FiniteDimensional �
   hg.parametric_invFunOn hS hn hinj fun q hq ↦
     (ContinuousLinearMap.isInvertible_iff_injective_of_finrank_eq hdim).2 (hinjd q hq)
 
-/-- **Smooth families of diffeomorphisms of a finite-dimensional space have jointly smooth
-inverses.** A variant of `ContDiffOn.parametric_invFun` for finite-dimensional `E` and `F` of the
-same dimension, where an injective slice derivative is automatically invertible. -/
+/-- *Smooth families of diffeomorphisms of a finite-dimensional space have jointly smooth inverses.*
+A variant of {name}`ContDiffOn.parametric_invFun` for finite-dimensional {lean}`E` and {lean}`F` of
+the same dimension, where an injective slice derivative is automatically invertible. -/
 theorem ContDiffOn.parametric_invFun_of_injective_fderiv [FiniteDimensional 𝕂 E]
     [FiniteDimensional 𝕂 F] {g : P × E → F} (hg : ContDiffOn 𝕂 n g (Ω ×ˢ univ)) (hΩ : IsOpen Ω)
     (hn : 1 ≤ n) (hbij : ∀ p ∈ Ω, Bijective fun x ↦ g (p, x))

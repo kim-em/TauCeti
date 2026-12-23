@@ -8,36 +8,41 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform positivity after a boundary zero
 
-Let `φ : E × ℝ → ℝ` be a family of real functions of a time `t`, indexed by a parameter `s` in a
-real normed space. Suppose that `φ (s, a) = 0` for all `s` near `s₀`, that `φ` is `C¹` at
-`(s₀, a)`, and that its partial derivative in `t` at `(s₀, a)` is positive. Then there is a common
-`τ > 0` such that `φ (s, t) > 0` for all `s` near `s₀` and all `t ∈ (a, a + τ]`. The partial
-derivative in `t` stays positive near `(s₀, a)` by continuity of the derivative, so each `φ (s, ·)`
-is strictly increasing on `[a, a + τ]` by the mean value theorem.
+Let $`\varphi : E \times \mathbb{R} \to \mathbb{R}` be a family of real functions of a time $`t`,
+indexed by a parameter $`s` in a real normed space. Suppose that $`\varphi (s, a) = 0` for all $`s`
+near $`s_0`, that $`\varphi` is $`C^1` at $`(s_0, a)`, and that its partial derivative in $`t` at
+$`(s_0, a)` is positive. Then there is a common $`\tau > 0` such that $`\varphi (s, t) > 0` for all
+$`s` near $`s_0` and all $`t \in (a, a + \tau]`. The partial derivative in $`t` stays positive near
+$`(s_0, a)` by continuity of the derivative, so each $`\varphi (s, \cdot)` is strictly increasing on
+$`[a, a + \tau]` by the mean value theorem.
 
-For instance, if `φ (s, t)` is a defining function of a domain evaluated along a family of curves
-starting on the boundary at `t = a`, this says that all the curves of the family close to the
-central one enter the domain at once and stay inside on a common initial time interval.
+For instance, if $`\varphi (s, t)` is a defining function of a domain evaluated along a family of
+curves starting on the boundary at $`t = a`, this says that all the curves of the family close to
+the central one enter the domain at once and stay inside on a common initial time interval.
 
-If moreover `φ (s₀, ·)` is positive on all of `(a, b]` and `φ` is continuous at the points
-`(s₀, t)`, then `φ (s, ·)` is positive on all of `(a, b]` for every `s` near `s₀`: the initial
-interval is handled as above, and the rest of `[a, b]` by compactness. In the example above,
-when the central curve stays in the interior of the domain after leaving the boundary, so do
-all the nearby curves of the family, up to time `b`.
+If moreover $`\varphi (s_0, \cdot)` is positive on all of $`(a, b]` and $`\varphi` is continuous at
+the points $`(s_0, t)`, then $`\varphi (s, \cdot)` is positive on all of $`(a, b]` for every $`s`
+near $`s_0`: the initial interval is handled as above, and the rest of $`[a, b]` by compactness. In
+the example above, when the central curve stays in the interior of the domain after leaving the
+boundary, so do all the nearby curves of the family, up to time $`b`.
 
 ## Main results
 
-* `TauCeti.eventually_pos_on_initial_interval_of_partial_deriv_pos`: positivity on `(a, a + τ]`.
-* `TauCeti.eventually_nonneg_on_initial_interval_of_partial_deriv_pos`: nonnegativity on
-  `[a, a + τ]`.
-* `TauCeti.eventually_pos_on_Ioc_of_partial_deriv_pos`: positivity on `(a, b]`, when it holds
-  for `φ (s₀, ·)`.
-* `TauCeti.eventually_nonneg_on_Icc_of_partial_deriv_pos`: nonnegativity on `[a, b]`, when
-  `φ (s₀, ·)` is positive on `(a, b]`.
+* {forward}`TauCeti.eventually_pos_on_initial_interval_of_partial_deriv_pos`: positivity on
+  $`(a, a + \tau]`.
+* {forward}`TauCeti.eventually_nonneg_on_initial_interval_of_partial_deriv_pos`: nonnegativity on
+  $`[a, a + \tau]`.
+* {forward}`TauCeti.eventually_pos_on_Ioc_of_partial_deriv_pos`: positivity on $`(a, b]`, when it
+  holds for $`\varphi (s_0, \cdot)`.
+* {forward}`TauCeti.eventually_nonneg_on_Icc_of_partial_deriv_pos`: nonnegativity on $`[a, b]`, when
+  $`\varphi (s_0, \cdot)` is positive on $`(a, b]`.
 -/
 
 public section
@@ -50,9 +55,10 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {φ : E × ℝ → ℝ} {s₀ : E}
   {a b : ℝ}
 
-/-- If `φ (s, a) = 0` for all `s` near `s₀`, `φ` is `C¹` at `(s₀, a)` and its partial derivative
-in the second variable is positive there, then for some `τ > 0`, with `a + τ ≤ b`, the function
-`φ (s, ·)` is positive on `(a, a + τ]` for all `s` near `s₀`. -/
+/-- If $`\varphi (s, a) = 0` for all $`s` near {lean}`s₀`, {lean}`φ` is $`C^1` at $`(s_0, a)` and
+its partial derivative in the second variable is positive there, then for some $`\tau > 0`, with
+$`a + \tau \le b`, the function $`\varphi (s, \cdot)` is positive on $`(a, a + \tau]` for all $`s`
+near {lean}`s₀`. -/
 theorem eventually_pos_on_initial_interval_of_partial_deriv_pos (hab : a < b)
     (hφ : ContDiffAt ℝ 1 φ (s₀, a)) (hpos : 0 < fderiv ℝ φ (s₀, a) (0, 1))
     (hzero : ∀ᶠ s in 𝓝 s₀, φ (s, a) = 0) :
@@ -90,9 +96,10 @@ theorem eventually_pos_on_initial_interval_of_partial_deriv_pos (hab : a < b)
     exact (hlocal s hs u hu').2
   simpa only [hs0] using hmono (left_mem_Icc.mpr (by linarith)) (Ioc_subset_Icc_self ht) ht.1
 
-/-- If `φ (s, a) = 0` for all `s` near `s₀`, `φ` is `C¹` at `(s₀, a)` and its partial derivative
-in the second variable is positive there, then for some `τ > 0`, with `a + τ ≤ b`, the function
-`φ (s, ·)` is nonnegative on `[a, a + τ]` for all `s` near `s₀`. -/
+/-- If $`\varphi (s, a) = 0` for all $`s` near {lean}`s₀`, {lean}`φ` is $`C^1` at $`(s_0, a)` and
+its partial derivative in the second variable is positive there, then for some $`\tau > 0`, with
+$`a + \tau \le b`, the function $`\varphi (s, \cdot)` is nonnegative on $`[a, a + \tau]` for all
+$`s` near {lean}`s₀`. -/
 theorem eventually_nonneg_on_initial_interval_of_partial_deriv_pos (hab : a < b)
     (hφ : ContDiffAt ℝ 1 φ (s₀, a)) (hpos : 0 < fderiv ℝ φ (s₀, a) (0, 1))
     (hzero : ∀ᶠ s in 𝓝 s₀, φ (s, a) = 0) :
@@ -105,10 +112,10 @@ theorem eventually_nonneg_on_initial_interval_of_partial_deriv_pos (hab : a < b)
   · exact hs0.ge
   · exact (hs t ⟨hat, ht.2⟩).le
 
-/-- If `φ (s, a) = 0` for all `s` near `s₀`, `φ` is `C¹` at `(s₀, a)` and its partial derivative
-in the second variable is positive there, and if `φ (s₀, ·)` is positive on `(a, b]` with `φ`
-continuous at every `(s₀, t)` for `t ∈ (a, b]`, then `φ (s, ·)` is positive on `(a, b]` for all
-`s` near `s₀`. -/
+/-- If $`\varphi (s, a) = 0` for all $`s` near {lean}`s₀`, {lean}`φ` is $`C^1` at $`(s_0, a)` and
+its partial derivative in the second variable is positive there, and if $`\varphi (s_0, \cdot)` is
+positive on $`(a, b]` with {lean}`φ` continuous at every $`(s_0, t)` for $`t \in (a, b]`, then
+$`\varphi (s, \cdot)` is positive on $`(a, b]` for all $`s` near {lean}`s₀`. -/
 theorem eventually_pos_on_Ioc_of_partial_deriv_pos
     (hφ : ContDiffAt ℝ 1 φ (s₀, a)) (hpos : 0 < fderiv ℝ φ (s₀, a) (0, 1))
     (hzero : ∀ᶠ s in 𝓝 s₀, φ (s, a) = 0) (hcont : ∀ t ∈ Ioc a b, ContinuousAt φ (s₀, t))
@@ -125,10 +132,10 @@ theorem eventually_pos_on_Ioc_of_partial_deriv_pos
   · exact hinit t ⟨ht.1, hta⟩
   · exact hfar t ⟨hta.le, ht.2⟩
 
-/-- If `φ (s, a) = 0` for all `s` near `s₀`, `φ` is `C¹` at `(s₀, a)` and its partial derivative
-in the second variable is positive there, and if `φ (s₀, ·)` is positive on `(a, b]` with `φ`
-continuous at every `(s₀, t)` for `t ∈ (a, b]`, then `φ (s, ·)` is nonnegative on `[a, b]` for
-all `s` near `s₀`. -/
+/-- If $`\varphi (s, a) = 0` for all $`s` near {lean}`s₀`, {lean}`φ` is $`C^1` at $`(s_0, a)` and
+its partial derivative in the second variable is positive there, and if $`\varphi (s_0, \cdot)` is
+positive on $`(a, b]` with {lean}`φ` continuous at every $`(s_0, t)` for $`t \in (a, b]`, then
+$`\varphi (s, \cdot)` is nonnegative on $`[a, b]` for all $`s` near {lean}`s₀`. -/
 theorem eventually_nonneg_on_Icc_of_partial_deriv_pos
     (hφ : ContDiffAt ℝ 1 φ (s₀, a)) (hpos : 0 < fderiv ℝ φ (s₀, a) (0, 1))
     (hzero : ∀ᶠ s in 𝓝 s₀, φ (s, a) = 0) (hcont : ∀ t ∈ Ioc a b, ContinuousAt φ (s₀, t))

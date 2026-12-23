@@ -15,26 +15,31 @@ import TauCeti.Analysis.Calculus.ContDiff.Convolution
 import TauCeti.Analysis.Convolution.Oscillation
 import TauCeti.MeasureTheory.Measure.Haar.Prod.Basic
 import TauCeti.Topology.Algebra.Support.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Space-time mollification
 
-Let `E` be a finite-dimensional inner product space. A bump `θ` on `ℝ` and a bump `η` on `E`
-give the space-time mollifier `κ(s, y) = θ(s) η(y)` (`TauCeti.spaceTimeMollifier`), normalized
-for `volume`. Convolving a continuous time-dependent field `v : ℝ → E → E` with `κ` on `ℝ × E`
-gives its space-time mollification `w = κ ⋆ v` (`TauCeti.spaceTimeMollify`).
+Let $`E` be a finite-dimensional inner product space. A bump $`\theta` on $`\mathbb{R}` and a bump
+$`\eta` on $`E` give the space-time mollifier $`\kappa(s, y) = \theta(s) \eta(y)`
+({forward}`TauCeti.spaceTimeMollifier`), normalized for
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume`. Convolving a continuous time-dependent
+field $`v : \mathbb{R} \to E \to E` with $`\kappa` on $`\mathbb{R} \times E` gives its space-time
+mollification $`w = \kappa \star v` ({forward}`TauCeti.spaceTimeMollify`).
 
-The mollification is smooth and globally Lipschitz. It keeps a uniform bound on `v`, stays within
-`B` of `v` at `(t, x)` when `v` oscillates by at most `B` on the support of `κ` around `(t, x)`,
-and its time slices are Lipschitz with any constant common to the spatial mollifications
-`η ⋆ v s`.
+The mollification is smooth and globally Lipschitz. It keeps a uniform bound on $`v`, stays within
+$`B` of $`v` at $`(t, x)` when $`v` oscillates by at most $`B` on the support of $`\kappa` around
+$`(t, x)`, and its time slices are Lipschitz with any constant common to the spatial mollifications
+$`\eta \star v(s)`.
 
 ## Main declarations
 
-* `TauCeti.spaceTimeMollifier`: the product mollifier `θ(s) η(y)`.
-* `TauCeti.spaceTimeMollify`: mollification in time and space.
-* `TauCeti.norm_spaceTimeMollify_sub_le`: the mollified field stays close to the field.
-* `TauCeti.lipschitzWith_spaceTimeMollify_apply`: the time slices are Lipschitz.
+* {forward}`TauCeti.spaceTimeMollifier`: the product mollifier $`\theta(s) \eta(y)`.
+* {forward}`TauCeti.spaceTimeMollify`: mollification in time and space.
+* {forward}`TauCeti.norm_spaceTimeMollify_sub_le`: the mollified field stays close to the field.
+* {forward}`TauCeti.lipschitzWith_spaceTimeMollify_apply`: the time slices are Lipschitz.
 -/
 
 public section
@@ -49,7 +54,7 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- The space-time mollifier `κ(s, y) = θ(s) η(y)`. -/
+/-- The space-time mollifier $`\kappa(s, y) = \theta(s) \eta(y)`. -/
 def spaceTimeMollifier (θ : ContDiffBump (0 : ℝ)) (η : ContDiffBump (0 : E)) : ℝ × E → ℝ :=
   fun p ↦ θ.normed volume p.1 * η.normed volume p.2
 
@@ -78,7 +83,8 @@ lemma integrable_spaceTimeMollifier : Integrable (spaceTimeMollifier θ η) :=
   (contDiff_spaceTimeMollifier θ η (n := 0)).continuous.integrable_of_hasCompactSupport
     (hasCompactSupport_spaceTimeMollifier θ η)
 
-/-- Outside `(-θ.rOut, θ.rOut) × ball 0 η.rOut` the space-time mollifier vanishes. -/
+/-- Outside {lean}`Set.Ioo (-θ.rOut) θ.rOut ×ˢ Metric.ball (0 : E) η.rOut` the space-time mollifier
+vanishes. -/
 lemma spaceTimeMollifier_eq_zero {p : ℝ × E} (hp : θ.rOut ≤ |p.1| ∨ η.rOut ≤ ‖p.2‖) :
     spaceTimeMollifier θ η p = 0 := by
   simp only [spaceTimeMollifier_apply, mul_eq_zero]
@@ -92,12 +98,12 @@ lemma spaceTimeMollifier_eq_zero {p : ℝ × E} (hp : θ.rOut ≤ |p.1| ∨ η.r
 
 variable {v : ℝ → E → E}
 
-/-- The space-time mollification `w = κ ⋆ v` of a time-dependent field, as a function of
-`(t, x)`. -/
+/-- The space-time mollification $`w = \kappa \star v` of a time-dependent field, as a function of
+$`(t, x)`. -/
 def spaceTimeMollify (v : ℝ → E → E) : ℝ × E → E :=
   spaceTimeMollifier θ η ⋆[lsmul ℝ ℝ, volume] fun p : ℝ × E ↦ v p.1 p.2
 
-/-- The definition of `TauCeti.spaceTimeMollify`, as a rewriting rule. -/
+/-- The definition of {name}`TauCeti.spaceTimeMollify`, as a rewriting rule. -/
 theorem spaceTimeMollify_def (v : ℝ → E → E) :
     spaceTimeMollify θ η v =
       spaceTimeMollifier θ η ⋆[lsmul ℝ ℝ, volume] fun p : ℝ × E ↦ v p.1 p.2 := by
@@ -122,7 +128,7 @@ lemma integrable_spaceTimeMollifier_smul (hv : Continuous fun p : ℝ × E ↦ v
     (lsmul ℝ ℝ) (contDiff_spaceTimeMollifier θ η (n := 0)).continuous hv.locallyIntegrable
       (μ := volume) z).integrable
 
-/-- The mollification of a field bounded by `V` is bounded by `V`. -/
+/-- The mollification of a field bounded by {lean}`V` is bounded by {lean}`V`. -/
 lemma norm_spaceTimeMollify_le {V : ℝ} (hV : ∀ t x, ‖v t x‖ ≤ V) (p : ℝ × E) :
     ‖spaceTimeMollify θ η v p‖ ≤ V := by
   rw [spaceTimeMollify_def, convolution_def]
@@ -134,8 +140,8 @@ lemma norm_spaceTimeMollify_le {V : ℝ} (hV : ∀ t x, ‖v t x‖ ≤ V) (p : 
             exact mul_le_mul_of_nonneg_left (hV _ _) (spaceTimeMollifier_nonneg θ η q))
     _ = V := by rw [integral_mul_const, integral_spaceTimeMollifier, one_mul]
 
-/-- **The mollified field stays close to the field.** If `‖v (t - s) (x - y) - v t x‖ ≤ B` on the
-support of the mollifier, then `‖w (t, x) - v t x‖ ≤ B`. -/
+/-- *The mollified field stays close to the field.* If $`\|v (t - s) (x - y) - v t x\| \le B` on the
+support of the mollifier, then $`\|w (t, x) - v t x\| \le B`. -/
 lemma norm_spaceTimeMollify_sub_le (hv : Continuous fun p : ℝ × E ↦ v p.1 p.2) {t : ℝ} {x : E}
     {B : ℝ} (hB : ∀ s y, |s| < θ.rOut → ‖y‖ < η.rOut → ‖v (t - s) (x - y) - v t x‖ ≤ B) :
     ‖spaceTimeMollify θ η v (t, x) - v t x‖ ≤ B := by
@@ -163,8 +169,8 @@ lemma norm_spaceTimeMollify_sub_le (hv : Continuous fun p : ℝ × E ↦ v p.1 p
           simp
     _ = B := by rw [integral_mul_const, integral_spaceTimeMollifier, one_mul]
 
-/-- **The mollified field is Lipschitz in space** with the Lipschitz constant of the spatial
-mollifications `η ⋆ v s`. -/
+/-- *The mollified field is Lipschitz in space* with the Lipschitz constant of the spatial
+mollifications $`\eta \star v(s)`. -/
 lemma lipschitzWith_spaceTimeMollify_apply (hv : Continuous fun p : ℝ × E ↦ v p.1 p.2)
     {L : ℝ≥0} (hL : ∀ s, LipschitzWith L (η.normed volume ⋆[lsmul ℝ ℝ, volume] v s)) (t : ℝ) :
     LipschitzWith L fun x ↦ spaceTimeMollify θ η v (t, x) := by

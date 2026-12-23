@@ -13,6 +13,9 @@ public import TauCeti.Topology.ContinuousMap.Ascoli
 public import TauCeti.Analysis.Calculus.Equicontinuity
 import TauCeti.Order.Filter.AtTopBot
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth subsequences from local derivative bounds
@@ -26,28 +29,28 @@ may depend on the compact set and derivative order.
 This is the local analytic extraction used for coordinate metrics in pointed smooth
 compactness. No geometric atlas, curvature estimate or geometric limit is constructed here.
 
-The ball specialization below originates in Giada Franz's `ForTauCeti` formalization.
+The ball specialization below originates in Giada Franz's ForTauCeti formalization.
 It packages the local derivative bounds and convergence using smaller closed balls, as needed
 when extracting smooth limits of local graphing functions.
 
 The same conclusion holds when, instead of bounds, every subsequence has for each order a further
 subsequence converging in that order: a diagonal extraction
-(`TauCeti.extraction_forall_of_antitone`) makes one subsequence converge in every order, and the
-limits are the derivatives of one smooth map
-(`IsOpen.exists_smooth_of_locallyUniform_jet_limits`).
+({name}`TauCeti.extraction_forall_of_antitone`) makes one subsequence converge in every order, and
+the limits are the derivatives of one smooth map
+({name}`IsOpen.exists_smooth_of_locallyUniform_jet_limits`).
 
 ## Main results
 
-* `IsOpen.exists_strictMono_tendstoUniformlyOn_iteratedFDeriv`: simultaneous convergence
+* {forward}`IsOpen.exists_strictMono_tendstoUniformlyOn_iteratedFDeriv`: simultaneous convergence
   of every derivative to those of one smooth limit on every compact subset.
-* `IsOpen.exists_strictMono_forall_tendstoLocallyUniformlyOn_iteratedFDeriv`: diagonal
+* {forward}`IsOpen.exists_strictMono_forall_tendstoLocallyUniformlyOn_iteratedFDeriv`: diagonal
   extraction of a subsequence converging in every order from subsequences converging in each.
-* `TauCeti.exists_subseq_tendstoUniformlyOn_iteratedFDeriv`: the ball specialization, with
+* {forward}`TauCeti.exists_subseq_tendstoUniformlyOn_iteratedFDeriv`: the ball specialization, with
   bounds and convergence on every smaller closed ball.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 5.6 and
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 5.6 and
   Proposition 5.14.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
@@ -193,10 +196,11 @@ open TauCeti
 variable {𝕜 D F : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜]
   [NormedAddCommGroup D] [NormedSpace 𝕜 D] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Diagonal extraction in all derivatives.** Let the maps `f j` be smooth on an open set `Ω`.
-If for every order `m`, every subsequence of the `f j` has a further subsequence whose derivatives
-of order `m` converge locally uniformly on `Ω`, then one subsequence converges locally uniformly on
-`Ω` in the derivatives of every order to those of a single map, smooth on `Ω`. -/
+/-- *Diagonal extraction in all derivatives.* Let the maps $`f(j)` be smooth on an open set
+{lean}`Ω`. If for every order $`m`, every subsequence of the $`f(j)` has a further subsequence whose
+derivatives of order $`m` converge locally uniformly on {lean}`Ω`, then one subsequence converges
+locally uniformly on {lean}`Ω` in the derivatives of every order to those of a single map, smooth on
+{lean}`Ω`. -/
 theorem exists_strictMono_forall_tendstoLocallyUniformlyOn_iteratedFDeriv {Ω : Set D}
     (hΩ : IsOpen Ω) {f : ℕ → D → F} (hf : ∀ j, ContDiffOn 𝕜 ∞ (f j) Ω)
     (h : ∀ (m : ℕ) (ψ : ℕ → ℕ), StrictMono ψ → ∃ ψ' : ℕ → ℕ, StrictMono ψ' ∧
@@ -227,11 +231,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 
-/-- **Arzelà–Ascoli for smooth functions on a ball.** If smooth functions `f_i` on `B_R(p)` have,
-for every order `k` and every `r < R`, `k`-th derivatives bounded on `closedBall p r`
-uniformly in `i`,
-then a subsequence converges smoothly on compact subsets of the ball to a smooth function `g`:
-`D^k f_(φ i) → D^k g` uniformly on every `closedBall p r` with `r < R`, for every `k`. -/
+/-- *Arzelà–Ascoli for smooth functions on a ball.* If smooth functions $`f_i` on $`B_R(p)` have,
+for every order $`k` and every $`r < R`, $`k`-th derivatives bounded on
+$`\operatorname{closedBall}(p, r)` uniformly in $`i`, then a subsequence converges smoothly on
+compact subsets of the ball to a smooth function $`g`: $`D^k f_{\varphi i} \to D^k g` uniformly on
+every $`\operatorname{closedBall}(p, r)` with $`r < R`, for every $`k`. -/
 theorem exists_subseq_tendstoUniformlyOn_iteratedFDeriv {f : ℕ → E → F} {p : E} {R : ℝ}
     (hf : ∀ i, ContDiffOn ℝ ∞ (f i) (ball p R))
     (hbd : ∀ k : ℕ, ∀ r < R, ∃ C, ∀ i, ∀ x ∈ closedBall p r,

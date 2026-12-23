@@ -11,18 +11,22 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import TauCeti.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.InnerProductSpace.RelativeNormBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second-order bounds from a linear approximation of the gradient
 
-If the gradient of a real function `f` is approximated on a convex set by a fixed continuous
-linear map `H`, in the sense of Mathlib's `ApproximatesLinearOn`, then `f` is bounded there by its
-second-order model with the quadratic term `⟪H d, d⟫ / 2`. The map `H` need not be symmetric and
-need not be a Hessian of `f`.
+If the gradient of a real function $`f` is approximated on a convex set by a fixed continuous linear
+map $`H`, in the sense of Mathlib's {name}`ApproximatesLinearOn`, then $`f` is bounded there by its
+second-order model with the quadratic term $`\langle H(d), d\rangle / 2`. The map $`H` need not be
+symmetric and need not be a Hessian of $`f`.
 
 ## Main statements
 
-* `ApproximatesLinearOn.le_add_inner_gradient_add_inner_div_two`: the second-order upper bound.
+* {forward}`ApproximatesLinearOn.le_add_inner_gradient_add_inner_div_two`: the second-order upper
+  bound.
 -/
 
 public section
@@ -31,9 +35,11 @@ open scoped Gradient InnerProductSpace NNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-/-- **Second-order upper bound from a gradient estimate.** Let `f` be differentiable at every point
-of a convex set `s`, on which `‖∇ f y - ∇ f z - H (y - z)‖ ≤ ε ‖y - z‖`. Then
-`f y ≤ f z + ⟪∇ f z, y - z⟫ + ⟪H (y - z), y - z⟫ / 2 + ε / 2 * ‖y - z‖²` for `y`, `z` in `s`. -/
+/-- *Second-order upper bound from a gradient estimate.* Let {lean}`f` be differentiable at every
+point of a convex set {lean}`s`, on which
+$`\|\nabla f y - \nabla f z - H (y - z)\| \le \varepsilon \|y - z\|`. Then
+$`f(y) \le f(z) + \langle \nabla f(z), y - z\rangle + \langle H(y - z), y - z\rangle / 2 + \varepsilon / 2 \cdot \|y - z\|^2`
+for {lean}`y`, {lean}`z` in {lean}`s`. -/
 theorem ApproximatesLinearOn.le_add_inner_gradient_add_inner_div_two {f : E → ℝ} {H : E →L[ℝ] E}
     {s : Set E} {ε : ℝ≥0} (hH : ApproximatesLinearOn (∇ f) H s ε) (hs : Convex ℝ s)
     (hf : ∀ x ∈ s, DifferentiableAt ℝ f x) {y z : E} (hy : y ∈ s) (hz : z ∈ s) :

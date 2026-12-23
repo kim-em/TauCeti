@@ -7,25 +7,28 @@ module
 
 public import TauCeti.Analysis.Calculus.DifferentialForm.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential one-form of a function
 
-For a function `f : V → F` between normed spaces over a nontrivially normed field `𝕜`, its
-Fréchet differential defines an `F`-valued one-form `df` on `V`, which is the exterior derivative
-of `f` viewed as a zero-form. This file proves that `df` is closed at every point where the
-second derivative of `f` is symmetric, a pointwise statement under weaker hypotheses than the
-`C²` condition (analyticity over fields other than `ℝ` and `ℂ`) used by Mathlib's
-`extDeriv_extDeriv_apply`.
+For a function $`f : V \to F` between normed spaces over a nontrivially normed field $`\mathbb{k}`,
+its Fréchet differential defines an $`F`-valued one-form $`df` on $`V`, which is the exterior
+derivative of $`f` viewed as a zero-form. This file proves that $`df` is closed at every point where
+the second derivative of $`f` is symmetric, a pointwise statement under weaker hypotheses than the
+$`C^2` condition (analyticity over fields other than $`\mathbb{R}` and $`\mathbb{C}`) used by
+Mathlib's {name}`extDeriv_extDeriv_apply`.
 
 ## Main declarations
 
-* `TauCeti.differentialOneForm`: the one-form associated to the Fréchet differential of a
+* {forward}`TauCeti.differentialOneForm`: the one-form associated to the Fréchet differential of a
   function.
-* `TauCeti.differentialOneForm_eq_extDeriv`: this one-form is the exterior derivative of the
-  associated zero-form.
-* `TauCeti.extDeriv_differentialOneForm_apply_eq_zero`: the differential one-form is closed
-  wherever the second derivative of `f` is symmetric.
+* {forward}`TauCeti.differentialOneForm_eq_extDeriv`: this one-form is the exterior derivative of
+  the associated zero-form.
+* {forward}`TauCeti.extDeriv_differentialOneForm_apply_eq_zero`: the differential one-form is closed
+  wherever the second derivative of $`f` is symmetric.
 -/
 
 public section
@@ -40,23 +43,24 @@ variable {𝕜 V F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup V
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 variable (𝕜) in
-/-- The one-form `df` associated to the Fréchet differential of a function `f : V → F`. -/
+/-- The one-form $`df` associated to the Fréchet differential of a function $`f : V \to F`. -/
 def differentialOneForm (f : V → F) : V → V [⋀^Fin 1]→L[𝕜] F :=
   fun x ↦ ofSubsingletonLIE (0 : Fin 1) (fderiv 𝕜 f x)
 
-/-- The one-form `df` at `x` is the Fréchet differential of `f` at `x`, viewed as a one-form. -/
+/-- The one-form $`df` at $`x` is the Fréchet differential of {lean}`f` at $`x`, viewed as a
+one-form. -/
 lemma differentialOneForm_def (f : V → F) :
     differentialOneForm 𝕜 f = fun x ↦ ofSubsingletonLIE (0 : Fin 1) (fderiv 𝕜 f x) :=
   (rfl)
 
-/-- Evaluating the one-form `df` on a one-element family of vectors agrees with evaluating the
+/-- Evaluating the one-form $`df` on a one-element family of vectors agrees with evaluating the
 Fréchet differential on its only vector. -/
 @[simp]
 lemma differentialOneForm_apply (f : V → F) (x : V) (v : Fin 1 → V) :
     differentialOneForm 𝕜 f x v = fderiv 𝕜 f x (v 0) := by
   simp [differentialOneForm_def]
 
-/-- The one-form `df` is the exterior derivative of the zero-form associated to `f`. -/
+/-- The one-form $`df` is the exterior derivative of the zero-form associated to {lean}`f`. -/
 lemma differentialOneForm_eq_extDeriv (f : V → F) :
     differentialOneForm 𝕜 f =
       extDeriv (fun x ↦ constOfIsEmpty 𝕜 V (Fin 0) (f x)) := by
@@ -64,15 +68,17 @@ lemma differentialOneForm_eq_extDeriv (f : V → F) :
   rw [extDeriv_constOfIsEmpty]
   simp [differentialOneForm_def]
 
-/-- The differential one-form is differentiable at `x` exactly when the derivative of `f` is. -/
+/-- The differential one-form is differentiable at {lean}`x` exactly when the derivative of
+{lean}`f` is. -/
 @[simp]
 lemma differentiableAt_differentialOneForm_iff {f : V → F} {x : V} :
     DifferentiableAt 𝕜 (differentialOneForm 𝕜 f) x ↔ DifferentiableAt 𝕜 (fderiv 𝕜 f) x :=
   (ofSubsingletonLIE (𝕜 := 𝕜) (E := V) (F := F) (0 : Fin 1)).comp_differentiableAt_iff
 
-/-- The derivative of `df` is the second derivative of `f`, transported along the identification
-of continuous linear maps with one-forms. This holds whether or not `fderiv 𝕜 f` is
-differentiable, since `df` is `fderiv 𝕜 f` composed with a linear isometry equivalence. -/
+/-- The derivative of $`df` is the second derivative of {lean}`f`, transported along the
+identification of continuous linear maps with one-forms. This holds whether or not
+{lean}`fderiv 𝕜 f` is differentiable, since $`df` is {lean}`fderiv 𝕜 f` composed with a linear
+isometry equivalence. -/
 lemma fderiv_differentialOneForm (f : V → F) (x : V) :
     fderiv 𝕜 (differentialOneForm 𝕜 f) x =
       (ofSubsingletonLIE (𝕜 := 𝕜) (E := V) (F := F) (0 : Fin 1) : _ →L[𝕜] _).comp
@@ -80,8 +86,8 @@ lemma fderiv_differentialOneForm (f : V → F) (x : V) :
   rw [differentialOneForm_def]
   exact LinearIsometryEquiv.comp_fderiv _
 
-/-- The exterior derivative of `df` vanishes at every point where the second derivative of `f` is
-symmetric; no differentiability of `df` is needed. -/
+/-- The exterior derivative of $`df` vanishes at every point where the second derivative of
+{lean}`f` is symmetric; no differentiability of $`df` is needed. -/
 lemma extDeriv_differentialOneForm_apply_eq_zero {f : V → F} {x : V}
     (hf : IsSymmSndFDerivAt 𝕜 f x) :
     extDeriv (differentialOneForm 𝕜 f) x = 0 := by
@@ -92,16 +98,16 @@ lemma extDeriv_differentialOneForm_apply_eq_zero {f : V → F} {x : V}
   conv_lhs => rw [hv, extDeriv_apply_pair, fderiv_differentialOneForm]
   simp [hf.eq (v 0) (v 1)]
 
-/-- If `f` is `C^n` and `m + 1 ≤ n`, then its differential one-form is `C^m`. -/
+/-- If {lean}`f` is $`C^n` and $`m + 1 \le n`, then its differential one-form is $`C^m`. -/
 lemma contDiff_differentialOneForm {f : V → F} {m n : WithTop ℕ∞}
     (hf : ContDiff 𝕜 n f) (hmn : m + 1 ≤ n) :
     ContDiff 𝕜 m (differentialOneForm 𝕜 f) :=
   (ofSubsingletonLIE (𝕜 := 𝕜) (E := V) (F := F) (0 : Fin 1)).contDiff.comp
     (hf.fderiv_right hmn)
 
-/-- The one-form `df` of a `C^n` function is closed when `minSmoothness 𝕜 2 ≤ n`: over `ℝ` or `ℂ`
-(more generally, an `IsRCLikeNormedField`) this asks for `f` to be `C²`, and over any other field
-for `f` to be analytic. -/
+/-- The one-form $`df` of a $`C^n` function is closed when {lean}`minSmoothness 𝕜 2 ≤ n`: over
+$`\mathbb{R}` or $`\mathbb{C}` (more generally, an {name}`IsRCLikeNormedField`) this asks for
+{lean}`f` to be $`C^2`, and over any other field for {lean}`f` to be analytic. -/
 lemma extDeriv_differentialOneForm_eq_zero {f : V → F} {n : WithTop ℕ∞} (hf : ContDiff 𝕜 n f)
     (hn : minSmoothness 𝕜 2 ≤ n) :
     extDeriv (differentialOneForm 𝕜 f) = 0 :=

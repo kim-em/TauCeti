@@ -8,27 +8,32 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Topology.Order.OrderClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of a clamped function
 
-For a continuous real function `w` and `η > 0`, Lean's totalized `fderiv` of the clamped function
-`max 0 (min w η)` equals `fderiv w` on the open band `{0 < w < η}` and zero everywhere else
-(`TauCeti.fderiv_max_min_eq_indicator`). No differentiability of `w` is assumed: on the band the
-clamped function agrees with `w` nearby, and off the closed band it is locally constant. On the two
-levels `0` and `η` the clamped function attains a local extremum, so its `fderiv` is zero there
-either because it is differentiable with zero derivative or because `fderiv` is zero by
-convention at a point of non-differentiability; the identity does not assert differentiability
-there, and the clamped function is in general not differentiable at those levels. Likewise, for any
-`w : E → ℝ` and `c : ℝ` (with no continuity hypothesis), `fderiv` of the lower clamp `max w c`
-equals `fderiv w` on `{w > c}` and zero elsewhere (`TauCeti.fderiv_max_const_eq_indicator`).
+For a continuous real function $`w` and $`\eta > 0`, Lean's totalized {name}`fderiv` of the clamped
+function $`\max 0 (\min w \eta)` equals $`\operatorname{fderiv}(w)` on the open band
+$`\{0 < w < \eta\}` and zero everywhere else ({forward}`TauCeti.fderiv_max_min_eq_indicator`). No
+differentiability of $`w` is assumed: on the band the clamped function agrees with $`w` nearby, and
+off the closed band it is locally constant. On the two levels $`0` and $`\eta` the clamped function
+attains a local extremum, so its {name}`fderiv` is zero there either because it is differentiable
+with zero derivative or because {name}`fderiv` is zero by convention at a point of
+non-differentiability; the identity does not assert differentiability there, and the clamped
+function is in general not differentiable at those levels. Likewise, for any $`w : E \to \mathbb{R}`
+and $`c : \mathbb{R}` (with no continuity hypothesis), {name}`fderiv` of the lower clamp
+$`\max(w, c)` equals $`\operatorname{fderiv}(w)` on $`\{w > c\}` and zero elsewhere
+({forward}`TauCeti.fderiv_max_const_eq_indicator`).
 
-Clamped functions of this form are the standard test functions for integration by parts against
-the indicator of a superlevel set. The clamped function differs from `η` times the indicator of
-`{w > 0}` by at most `η`, and only on the band `{0 < w < η}`
-(`TauCeti.abs_mul_indicator_sub_max_min_le`), for any real function `w` on any type. Against a
-real weight `d`, the error is at most `η |d|` on the band
-(`TauCeti.norm_mul_sub_clamp_le_indicator`).
+Clamped functions of this form are the standard test functions for integration by parts against the
+indicator of a superlevel set. The clamped function differs from $`\eta` times the indicator of
+$`\{w > 0\}` by at most $`\eta`, and only on the band $`\{0 < w < \eta\}`
+({forward}`TauCeti.abs_mul_indicator_sub_max_min_le`), for any real function $`w` on any type.
+Against a real weight $`d`, the error is at most $`\eta |d|` on the band
+({forward}`TauCeti.norm_mul_sub_clamp_le_indicator`).
 -/
 
 public section
@@ -37,8 +42,8 @@ open Filter Set
 
 namespace TauCeti
 
-/-- The clamped function `max 0 (min w η)` differs from `η` times the indicator of `{w > 0}`
-by at most `η`, and only on the band `{0 < w < η}`. -/
+/-- The clamped function $`\max 0 (\min w \eta)` differs from {lean}`η` times the indicator of
+$`\{w > 0\}` by at most {lean}`η`, and only on the band $`\{0 < w < \eta\}`. -/
 theorem abs_mul_indicator_sub_max_min_le {X : Type*} {w : X → ℝ} {η : ℝ} (hη : 0 ≤ η)
     (x : X) :
     |η * {x | 0 < w x}.indicator 1 x - max 0 (min (w x) η)| ≤
@@ -57,9 +62,9 @@ theorem abs_mul_indicator_sub_max_min_le {X : Type*} {w : X → ℝ} {η : ℝ} 
       rw [indicator_of_mem (s := {x | 0 < w x}) h, Pi.one_apply, mul_one, min_eq_right hηx,
         max_eq_right hη, sub_self, abs_zero]
 
-/-- The clamped function `max 0 (min w η)` agrees with `η 1_{w > 0}` off the shell `{0 < w < η}`
-and differs from it by at most `η` on the shell; so against any `d` the error is at most
-`η |d|` on the shell and zero off it. -/
+/-- The clamped function $`\max 0 (\min w \eta)` agrees with $`\eta 1_{w > 0}` off the shell
+$`\{0 < w < \eta\}` and differs from it by at most {lean}`η` on the shell; so against any {lean}`d`
+the error is at most $`\eta |d|` on the shell and zero off it. -/
 theorem norm_mul_sub_clamp_le_indicator {X : Type*} {w : X → ℝ} {η : ℝ} (hη : 0 ≤ η)
     (d : ℝ) (x : X) :
     ‖d * (η * {x | 0 < w x}.indicator 1 x - max 0 (min (w x) η))‖ ≤
@@ -71,9 +76,10 @@ theorem norm_mul_sub_clamp_le_indicator {X : Type*} {w : X → ℝ} {η : ℝ} (
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Lean's totalized `fderiv` of the clamped function `max 0 (min w η)` is `fderiv w` on
-`{0 < w < η}` and zero elsewhere. At the levels `0` and `η` this is an identity for `fderiv` only:
-it does not assert that the clamped function is differentiable there, and in general it is not. -/
+/-- Lean's totalized {name}`fderiv` of the clamped function $`\max 0 (\min w \eta)` is
+$`\operatorname{fderiv}(w)` on $`\{0 < w < \eta\}` and zero elsewhere. At the levels $`0` and
+{lean}`η` this is an identity for {name}`fderiv` only: it does not assert that the clamped function
+is differentiable there, and in general it is not. -/
 theorem fderiv_max_min_eq_indicator {w : E → ℝ} (hw : Continuous w) {η : ℝ} (hη : 0 < η)
     (x : E) :
     fderiv ℝ (fun y => max 0 (min (w y) η)) x = (w ⁻¹' Ioo 0 η).indicator (fderiv ℝ w) x := by
@@ -101,8 +107,9 @@ theorem fderiv_max_min_eq_indicator {w : E → ℝ} (hw : Continuous w) {η : �
     filter_upwards [hw.continuousAt.eventually (lt_mem_nhds h')] with y hy
     rw [min_eq_right hy.le, max_eq_right hη.le]
 
-/-- Lean's totalized `fderiv` of the lower-clamped function `max w c` equals `fderiv w` on
-`{w > c}` and zero elsewhere, with no continuity or differentiability hypothesis on `w`. -/
+/-- Lean's totalized {name}`fderiv` of the lower-clamped function $`\max(w, c)` equals
+$`\operatorname{fderiv}(w)` on $`\{w > c\}` and zero elsewhere, with no continuity or
+differentiability hypothesis on {lean}`w`. -/
 theorem fderiv_max_const_eq_indicator (w : E → ℝ) (c : ℝ) (x : E) :
     fderiv ℝ (fun y ↦ max (w y) c) x = (w ⁻¹' Ioi c).indicator (fderiv ℝ w) x := by
   rcases le_or_gt (w x) c with hxc | hcx

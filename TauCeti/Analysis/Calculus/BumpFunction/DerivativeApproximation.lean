@@ -9,33 +9,36 @@ public import TauCeti.Analysis.Calculus.BumpFunction.Convolution
 public import TauCeti.Analysis.Calculus.BumpFunction.FiniteDimension
 import TauCeti.Analysis.Calculus.FDeriv.Smul
 import TauCeti.Analysis.Calculus.MeanValue.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth approximation with uniform control of derivatives
 
-A compactly supported `C^N` function can be approximated by compactly supported smooth
-functions, uniformly in every derivative of order at most `N`. The supports of all the
+A compactly supported $`C^N` function can be approximated by compactly supported smooth
+functions, uniformly in every derivative of order at most $`N`. The supports of all the
 approximants lie in one compact subset of any prescribed open neighborhood of the original
-support. On a compact subset of an open domain the same conclusion holds for `C^N` data
+support. On a compact subset of an open domain the same conclusion holds for $`C^N` data
 without a global support assumption.
 
-In particular, for `N = 2` this supplies smooth approximations of a twice continuously
+In particular, for $`N = 2` this supplies smooth approximations of a twice continuously
 differentiable function with simultaneous control of its value, gradient and Hessian on a
 localized state region. No third derivative of the original function is required.
 
-A `C¹` map whose derivative is bounded is, together with its derivative, the pointwise limit of
-smooth compactly supported maps whose values are bounded by `‖f x‖ + 1` and whose derivatives are
-bounded uniformly (`ContDiff.exists_seq_contDiff_hasCompactSupport_tendsto_fderiv`). Such
+A $`C^1` map whose derivative is bounded is, together with its derivative, the pointwise limit of
+smooth compactly supported maps whose values are bounded by $`\|f x\| + 1` and whose derivatives are
+bounded uniformly ({forward}`ContDiff.exists_seq_contDiff_hasCompactSupport_tendsto_fderiv`). Such
 approximants have temperate growth, so this is how a statement proved for smooth functions of
-temperate growth passes, by dominated convergence, to `C¹` functions with bounded derivative.
+temperate growth passes, by dominated convergence, to $`C^1` functions with bounded derivative.
 
 The construction combines normalized-bump uniform approximation with
-`ContDiffBump.iteratedFDeriv_normed_convolution` and the compactly supported extension
-`ContDiffOn.exists_contDiff_eventuallyEq_on_isCompact`.
+{name}`ContDiffBump.iteratedFDeriv_normed_convolution` and the compactly supported extension
+{name}`ContDiffOn.exists_contDiff_eventuallyEq_on_isCompact`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Appendix C.4 (mollifiers).
+* L. C. Evans, _Partial Differential Equations_, Appendix C.4 (mollifiers).
 -/
 
 public section
@@ -54,8 +57,8 @@ section Measure
 
 variable [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- Shrinking normalized-bump mollifications of compactly supported `C^N` data converge
-uniformly in each derivative of order at most `N`. -/
+/-- Shrinking normalized-bump mollifications of compactly supported $`C^N` data converge
+uniformly in each derivative of order at most {lean}`N`. -/
 theorem HasCompactSupport.tendstoUniformly_iteratedFDeriv_normed_convolution
     (hfc : HasCompactSupport f) (hf : ContDiff ℝ N f)
     {ι : Type*} {l : Filter ι} {ρ : ι → ContDiffBump (0 : E)}
@@ -72,7 +75,7 @@ theorem HasCompactSupport.tendstoUniformly_iteratedFDeriv_normed_convolution
 
 end Measure
 
-/-- Compactly supported `C^N` data admit smooth approximants converging uniformly in all
+/-- Compactly supported $`C^N` data admit smooth approximants converging uniformly in all
 available derivatives, with a common compact support inside any prescribed open neighborhood
 of their support. -/
 theorem ContDiff.exists_contDiff_hasCompactSupport_tendstoUniformly_iteratedFDeriv
@@ -94,10 +97,10 @@ theorem ContDiff.exists_contDiff_hasCompactSupport_tendstoUniformly_iteratedFDer
     exact hfc.tendstoUniformly_iteratedFDeriv_normed_convolution hf
       (ContDiffBump.tendsto_rOut_shrinking hδ) hk
 
-/-- On a compact subset of an open domain, `C^N` data have smooth approximants converging
-uniformly in every derivative through order `N`. All approximants have support in one compact
+/-- On a compact subset of an open domain, $`C^N` data have smooth approximants converging
+uniformly in every derivative through order {lean}`N`. All approximants have support in one compact
 subset of the domain. The derivatives of the datum are ordinary, not within derivatives,
-since the datum is `C^N` on an open neighborhood. -/
+since the datum is $`C^N` on an open neighborhood. -/
 theorem ContDiffOn.exists_contDiff_hasCompactSupport_tendstoUniformlyOn_iteratedFDeriv
     {U K : Set E} (hf : ContDiffOn ℝ N f U) (hU : IsOpen U) (hK : IsCompact K)
     (hKU : K ⊆ U) :
@@ -113,8 +116,8 @@ theorem ContDiffOn.exists_contDiff_hasCompactSupport_tendstoUniformlyOn_iterated
   exact (hlim k hk).tendstoUniformlyOn.congr_right fun x hx ↦
     ((heq x hx).iteratedFDeriv ℝ k).eq_of_nhds
 
-/-- **`C¹` smoothing on a compact set.** On a compact subset of an open domain, a map which is `C¹`
-on the domain is within `ε` of a smooth map, both in value and in first derivative. -/
+/-- *$`C^1` smoothing on a compact set.* On a compact subset of an open domain, a map which is
+$`C^1` on the domain is within {lean}`ε` of a smooth map, both in value and in first derivative. -/
 theorem ContDiffOn.exists_contDiff_norm_sub_lt_and_norm_fderiv_sub_lt {U K : Set E}
     (hf : ContDiffOn ℝ 1 f U) (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U) {ε : ℝ}
     (hε : 0 < ε) :
@@ -138,8 +141,8 @@ theorem ContDiffOn.exists_contDiff_norm_sub_lt_and_norm_fderiv_sub_lt {U K : Set
   · have := hn1 x hx
     rwa [h1, h1, LinearIsometryEquiv.dist_map, dist_comm, dist_eq_norm] at this
 
-/-- Smooth maps `1 / (n + 1)`-close to a `C¹` map `f` with `‖f′‖ ≤ C`, in value and derivative, on
-the closed ball of radius `2 (n + 1)`, together with the resulting bounds there. -/
+/-- Smooth maps $`1 / (n + 1)`-close to a $`C^1` map {lean}`f` with $`\|f'\| \le C`, in value and
+derivative, on the closed ball of radius $`2 (n + 1)`, together with the resulting bounds there. -/
 private theorem ContDiff.exists_seq_contDiff_close_on_closedBall (hf : ContDiff ℝ 1 f) {C : ℝ}
     (hC : ∀ x, ‖fderiv ℝ f x‖ ≤ C) :
     ∃ h : ℕ → E → F, (∀ n, ContDiff ℝ ∞ (h n)) ∧ ∀ (n : ℕ) x, ‖x‖ ≤ 2 * (n + 1) →
@@ -167,11 +170,11 @@ private theorem ContDiff.exists_seq_contDiff_close_on_closedBall (hf : ContDiff 
   · linarith [norm_sub_norm_le (fderiv ℝ (h n) x) (fderiv ℝ f x), hC x]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace F] in
-/-- The derivative bound, uniform in `n`, for the cut-off smoothings of
-`ContDiff.exists_seq_contDiff_hasCompactSupport_tendsto_fderiv`. The cutoff `χ` takes values in
-`[0, 1]`, vanishes off the ball of radius `2 (n + 1)` and has derivative at most `c / (n + 1)`,
-while on that ball `‖h x‖ ≤ B + A (n + 1)` and `‖h′ x‖ ≤ D`. The growth of `h` is then offset by
-the decay of `χ′`, so `‖(χ • h)′‖ ≤ D + c (B + A)`. -/
+/-- The derivative bound, uniform in {lean}`n`, for the cut-off smoothings of
+{forward}`ContDiff.exists_seq_contDiff_hasCompactSupport_tendsto_fderiv`. The cutoff {lean}`χ` takes
+values in $`[0, 1]`, vanishes off the ball of radius $`2 (n + 1)` and has derivative at most
+$`c / (n + 1)`, while on that ball $`\|h x\| \le B + A (n + 1)` and $`\|h' x\| \le D`. The growth of
+{lean}`h` is then offset by the decay of $`\chi'`, so $`\|(\chi \cdot h)'\| \le D + c (B + A)`. -/
 private theorem norm_fderiv_cutoff_smul_le {χ : E → ℝ} {χ' : E → E →L[ℝ] ℝ} {h : E → F} {n : ℕ}
     {c A B D : ℝ} (hB : 0 ≤ B) (hχ01 : ∀ x, 0 ≤ χ x ∧ χ x ≤ 1)
     (hχ0 : ∀ x, 2 * ((n : ℝ) + 1) < ‖x‖ → χ x = 0) (hχd : ∀ x, HasFDerivAt χ (χ' x) x)
@@ -210,10 +213,10 @@ private theorem norm_fderiv_cutoff_smul_le {χ : E → ℝ} {χ' : E → E →L[
       (Nat.cast_nonneg n : (0 : ℝ) ≤ n)] : 0 ≤ (B + A) * ((n : ℝ) + 1)) hn
     exact add_nonneg ((norm_nonneg _).trans hD) (mul_nonneg hc hBA)
 
-/-- **Smooth compactly supported approximation of a `C¹` map with bounded derivative.** A `C¹`
-map `f` on a finite-dimensional space with `‖f′‖ ≤ C` is the pointwise limit, together with its
-derivative, of smooth compactly supported maps `g n` with `‖g n x‖ ≤ ‖f x‖ + 1` and derivatives
-bounded by a constant `C'` independent of `n`. -/
+/-- *Smooth compactly supported approximation of a $`C^1` map with bounded derivative.* A $`C^1` map
+{lean}`f` on a finite-dimensional space with $`\|f'\| \le C` is the pointwise limit, together with
+its derivative, of smooth compactly supported maps $`g(n)` with $`\|g n x\| \le \|f x\| + 1` and
+derivatives bounded by a constant $`C'` independent of $`n`. -/
 theorem ContDiff.exists_seq_contDiff_hasCompactSupport_tendsto_fderiv (hf : ContDiff ℝ 1 f)
     {C : ℝ} (hC : ∀ x, ‖fderiv ℝ f x‖ ≤ C) :
     ∃ (g : ℕ → E → F) (C' : ℝ), (∀ n, ContDiff ℝ ∞ (g n) ∧ HasCompactSupport (g n)) ∧

@@ -14,67 +14,73 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Analysis.Calculus.ContDiff.Even
 import TauCeti.Analysis.Complex.Circle.Basic
 import TauCeti.Analysis.Sobolev.Trace.Reflection.Seeley
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth functions of squares, and smooth functions invariant under a torus
 
-A smooth function `f (p, x)` of a parameter `p` and a real variable `x` which is even in `x` is a
-smooth function of `(p, x²)`: there is a `C^∞` function `g` with `g (p, x²) = f (p, x)`
-(`ContDiff.exists_contDiff_apply_sq_eq`). This is Whitney's theorem on smooth even functions, with
-smooth dependence on parameters. Unlike the finite-order version
-`Function.Even.exists_contDiff_apply_sq_eq`, which loses half of the derivatives, nothing is lost
-in the smooth category.
+A smooth function $`f(p, x)` of a parameter $`p` and a real variable $`x` which is even in $`x` is a
+smooth function of $`(p, x^2)`: there is a $`C^{\infty}` function $`g` with $`g (p, x^2) = f (p, x)`
+({forward}`ContDiff.exists_contDiff_apply_sq_eq`). This is Whitney's theorem on smooth even
+functions, with smooth dependence on parameters. Unlike the finite-order version
+{name}`Function.Even.exists_contDiff_apply_sq_eq`, which loses half of the derivatives, nothing is
+lost in the smooth category.
 
-Applying it to one coordinate after the other, a smooth function `h (p, x)` of `x : ι → ℝ`,
-for a finite type `ι`, which depends only on the absolute values `|x i|`, is a smooth function
-of `(p, (x i ^ 2)ᵢ)` (`ContDiff.exists_contDiff_apply_pi_sq_eq`). A function on `ι → ℂ` invariant
-under the standard action of the torus `ι → Circle`, `(c • z) i = c i * z i`, restricts to such
-a function on the real points. This gives **Schwarz's theorem for the standard torus action**: a
-smooth function `f (p, z)` invariant under the torus in `z` is a smooth function of
-`(p, (‖z i‖ ^ 2)ᵢ)` (`ContDiff.exists_contDiff_apply_norm_sq_eq`). Up to the factor `1 / 2`, the
-functions `‖z i‖ ^ 2` are the components of the moment map of the standard torus action on
-`ι → ℂ`, so a torus-invariant smooth function on the local model `(ι → ℂ) × P` of a toric
-manifold near a face of its moment polytope is a smooth function of the moment map and the
-parameters. This is the smoothness needed to write an equivariant symplectomorphism of such a local
-model which preserves the moment map as a moment twist by the gradient of a smooth function of the
-moment map, also at the points with nontrivial stabilizers.
+Applying it to one coordinate after the other, a smooth function $`h(p, x)` of
+$`x : \iota \to \mathbb{R}`, for a finite type $`\iota`, which depends only on the absolute values
+$`|x(i)|`, is a smooth function of $`(p, (x i^2)_i)`
+({forward}`ContDiff.exists_contDiff_apply_pi_sq_eq`). A function on $`\iota \to \mathbb{C}`
+invariant under the standard action of the torus {forward_lean}`ι → Circle`,
+$`(c \cdot z)(i) = c(i) \cdot z(i)`, restricts to such a function on the real points. This gives
+*Schwarz's theorem for the standard torus action*: a smooth function $`f(p, z)` invariant under the
+torus in $`z` is a smooth function of $`(p, (\|z i\|^2)_i)`
+({forward}`ContDiff.exists_contDiff_apply_norm_sq_eq`). Up to the factor $`1 / 2`, the functions
+$`\|z i\|^2` are the components of the moment map of the standard torus action on
+$`\iota \to \mathbb{C}`, so a torus-invariant smooth function on the local model
+$`(\iota \to \mathbb{C}) \times P` of a toric manifold near a face of its moment polytope is a
+smooth function of the moment map and the parameters. This is the smoothness needed to write an
+equivariant symplectomorphism of such a local model which preserves the moment map as a moment twist
+by the gradient of a smooth function of the moment map, also at the points with nontrivial
+stabilizers.
 
 ## Proof
 
-For `t > 0` put `G (p, t) = f (p, √t)`. Write `∂ₓ f (p, x) = x • D (p, x)` by Hadamard division
-(`ContDiff.exists_contDiff_eq_smul_of_odd`), which applies since `∂ₓ f` is odd in `x`; then `D` is
-smooth and even. For `t > 0` the chain rule gives
+For $`t > 0` put $`G (p, t) = f (p, \sqrt{t})`. Write $`\partial_x f(p, x) = x \cdot D(p, x)` by
+Hadamard division ({name}`ContDiff.exists_contDiff_eq_smul_of_odd`), which applies since
+$`\partial_x f` is odd in $`x`; then $`D` is smooth and even. For $`t > 0` the chain rule gives
 
-`∂ₜ G (p, t) = D (p, √t) / 2` and `∂ₚ G (p, t) = (∂ₚ f) (p, √t)`.
+$`\partial_t G(p, t) = D(p, \sqrt{t}) / 2` and $`\partial_p G(p, t) = (\partial_p f)(p, \sqrt{t})`.
 
-Both right-hand sides are of the same form as `G`, for the smooth even functions `D / 2` and
-`∂ₚ f`, so they are continuous up to `t = 0`, and Mathlib's
-`hasFDerivWithinAt_closure_of_tendsto_fderiv` makes them the derivative of `G` within the closed
-half-space `t ≥ 0`. By induction on `n`, with the target space varying, `G` is `C^n` on the closed
-half-space for every `n`. Seeley's extension
-(`TauCeti.HalfSpaceExtension.exists_contDiff_eqOn_Ici_prod`) extends it to a smooth function on the
-whole space, and `G (p, x²) = f (p, |x|) = f (p, x)`.
+Both right-hand sides are of the same form as $`G`, for the smooth even functions $`D / 2` and
+$`\partial_p f`, so they are continuous up to $`t = 0`, and Mathlib's
+{name}`hasFDerivWithinAt_closure_of_tendsto_fderiv` makes them the derivative of $`G` within the
+closed half-space $`t \ge 0`. By induction on $`n`, with the target space varying, $`G` is $`C^n` on
+the closed half-space for every $`n`. Seeley's extension
+({name}`TauCeti.HalfSpaceExtension.exists_contDiff_eqOn_Ici_prod`) extends it to a smooth function
+on the whole space, and $`G (p, x^2) = f (p, |x|) = f (p, x)`.
 
-In several variables, after the coordinates of a finite set `s` have been squared, the next
-coordinate `i` is squared by the one-variable theorem, applied to the even part in `x i` of the
+In several variables, after the coordinates of a finite set $`s` have been squared, the next
+coordinate $`i` is squared by the one-variable theorem, applied to the even part in $`x(i)` of the
 function obtained so far, with all other coordinates as parameters.
 
 ## Main results
 
-* `ContDiff.exists_contDiff_apply_sq_eq`: a smooth function even in the real variable is a smooth
-  function of the square of that variable, with smooth dependence on a parameter.
-* `ContDiff.exists_contDiff_apply_pi_sq_eq`: a smooth function of finitely many real variables
-  depending only on their absolute values is a smooth function of their squares.
-* `ContDiff.exists_contDiff_apply_norm_sq_eq`: a smooth function on `ι → ℂ` invariant under the
-  standard torus is a smooth function of the squared norms of the coordinates.
+* {forward}`ContDiff.exists_contDiff_apply_sq_eq`: a smooth function even in the real variable is a
+  smooth function of the square of that variable, with smooth dependence on a parameter.
+* {forward}`ContDiff.exists_contDiff_apply_pi_sq_eq`: a smooth function of finitely many real
+  variables depending only on their absolute values is a smooth function of their squares.
+* {forward}`ContDiff.exists_contDiff_apply_norm_sq_eq`: a smooth function on $`\iota \to \mathbb{C}`
+  invariant under the standard torus is a smooth function of the squared norms of the coordinates.
 
 ## References
 
-* H. Whitney, *Differentiable even functions*, Duke Math. J. **10** (1943), 159–160.
-* G. W. Schwarz, *Smooth functions invariant under the action of a compact Lie group*, Topology
-  **14** (1975), 63–68.
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*, Bull. Soc.
-  Math. France **116** (1988), 315–339 (smooth invariant functions on the local models of toric
+* H. Whitney, _Differentiable even functions_, Duke Math. J. *10* (1943), 159–160.
+* G. W. Schwarz, _Smooth functions invariant under the action of a compact Lie group_, Topology
+  *14* (1975), 63–68.
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_, Bull. Soc.
+  Math. France *116* (1988), 315–339 (smooth invariant functions on the local models of toric
   manifolds).
 -/
 
@@ -95,8 +101,8 @@ section Even
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] {f : P × ℝ → G}
 
-/-- The derivative of a function even in its real variable, read at `(p, x)`, is the derivative at
-`(p, -x)` composed with the reflection `(v, t) ↦ (v, -t)`. -/
+/-- The derivative of a function even in its real variable, read at $`(p, x)`, is the derivative at
+$`(p, -x)` composed with the reflection $`(v, t) \mapsto (v, -t)`. -/
 private theorem fderiv_apply_eq_fderiv_neg_apply (hf : Differentiable ℝ f)
     (heven : ∀ p x, f (p, -x) = f (p, x)) (p : P) (x : ℝ) (v : P) (t : ℝ) :
     fderiv ℝ f (p, x) (v, t) = fderiv ℝ f (p, -x) (v, -t) := by
@@ -120,9 +126,9 @@ private theorem fderiv_apply_inr_neg (hf : Differentiable ℝ f)
   rw [fderiv_apply_eq_fderiv_neg_apply hf heven p x 0 1, ← map_neg]
   simp
 
-/-- **Hadamard division of the odd derivative.** For a smooth function even in its real variable,
-`∂ₓ f (p, x) = x • D (p, x)` with `D` smooth and even in `x`
-(`ContDiff.exists_contDiff_eq_smul_of_odd`). -/
+/-- *Hadamard division of the odd derivative.* For a smooth function even in its real variable,
+$`\partial_x f(p, x) = x \cdot D(p, x)` with $`D` smooth and even in $`x`
+({name}`ContDiff.exists_contDiff_eq_smul_of_odd`). -/
 private theorem exists_contDiff_fderiv_apply_eq_smul [CompleteSpace G] (hf : ContDiff ℝ ∞ f)
     (heven : ∀ p x, f (p, -x) = f (p, x)) :
     ∃ D : P × ℝ → G, ContDiff ℝ ∞ D ∧ (∀ p x, D (p, -x) = D (p, x)) ∧
@@ -138,27 +144,28 @@ end Even
 
 section Sqrt
 
-/-- The open half-space `t > 0` of `P × ℝ` is convex. -/
+/-- The open half-space $`t > 0` of $`P \times \mathbb{R}` is convex. -/
 private theorem convex_univ_prod_Ioi : Convex ℝ (univ ×ˢ Ioi (0 : ℝ) : Set (P × ℝ)) :=
   convex_univ.prod (convex_Ioi 0)
 
 omit [NormedSpace ℝ P] in
-/-- The closure of the open half-space `t > 0` is the closed half-space `t ≥ 0`. -/
+/-- The closure of the open half-space $`t > 0` is the closed half-space $`t \ge 0`. -/
 private theorem closure_univ_prod_Ioi :
     closure (univ ×ˢ Ioi (0 : ℝ) : Set (P × ℝ)) = univ ×ˢ Ici 0 := by
   rw [closure_prod_eq, closure_univ, closure_Ioi]
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] {f : P × ℝ → G}
 
-/-- The candidate derivative of `(p, t) ↦ f (p, √t)`: the derivative in the parameter is that of
-`f` at `(p, √t)`, and the derivative in `t` is `D (p, √t) / 2`. -/
+/-- The candidate derivative of $`(p, t) \mapsto f (p, \sqrt{t})`: the derivative in the parameter
+is that of {lean}`f` at $`(p, \sqrt{t})`, and the derivative in $`t` is $`D (p, \sqrt{t}) / 2`. -/
 private noncomputable def sqrtDeriv (f : P × ℝ → G) (D : P × ℝ → G) (q : P × ℝ) :
     P × ℝ →L[ℝ] G :=
   ((fderiv ℝ f (q.1, √q.2)).comp (ContinuousLinearMap.inl ℝ P ℝ)).comp
       (ContinuousLinearMap.fst ℝ P ℝ) +
     (ContinuousLinearMap.snd ℝ P ℝ).smulRight ((2 : ℝ)⁻¹ • D (q.1, √q.2))
 
-/-- On the open half-space, `(p, t) ↦ f (p, √t)` has the derivative `sqrtDeriv f D`. -/
+/-- On the open half-space, $`(p, t) \mapsto f (p, \sqrt{t})` has the derivative
+{lean}`sqrtDeriv f D`. -/
 private theorem hasFDerivAt_sqrt (hf : Differentiable ℝ f) {D : P × ℝ → G}
     (hD : ∀ p x, fderiv ℝ f (p, x) (0, 1) = x • D (p, x)) {q : P × ℝ} (hq : 0 < q.2) :
     HasFDerivAt (fun q : P × ℝ ↦ f (q.1, √q.2)) (sqrtDeriv f D q) q := by
@@ -179,8 +186,8 @@ private theorem hasFDerivAt_sqrt (hf : Differentiable ℝ f) {D : P × ℝ → G
   congr 2
   field_simp
 
-/-- Within the closed half-space, `(p, t) ↦ f (p, √t)` has the derivative `sqrtDeriv f D`, also
-at the boundary points `t = 0`. -/
+/-- Within the closed half-space, $`(p, t) \mapsto f (p, \sqrt{t})` has the derivative
+{lean}`sqrtDeriv f D`, also at the boundary points $`t = 0`. -/
 private theorem hasFDerivWithinAt_sqrt (hf : ContDiff ℝ ∞ f) {D : P × ℝ → G} (hDc : Continuous D)
     (hD : ∀ p x, fderiv ℝ f (p, x) (0, 1) = x • D (p, x)) (q : P × ℝ) :
     HasFDerivWithinAt (fun q : P × ℝ ↦ f (q.1, √q.2)) (sqrtDeriv f D q) (univ ×ˢ Ici 0) q := by
@@ -199,9 +206,10 @@ private theorem hasFDerivWithinAt_sqrt (hf : ContDiff ℝ ∞ f) {D : P × ℝ �
   filter_upwards [self_mem_nhdsWithin] with y hy
   exact ((hasFDerivAt_sqrt hdiff hD hy.2).fderiv).symm
 
-/-- `(p, t) ↦ f (p, √t)` is `C^n` on the closed half-space `t ≥ 0`, for every smooth `f` even in
-its real variable. The target space varies in the induction: the derivative in the parameter
-takes values in `P →L[ℝ] G`, so the statement is made for targets in the universe of that space. -/
+/-- $`(p, t) \mapsto f (p, \sqrt{t})` is $`C^n` on the closed half-space $`t \ge 0`, for every
+smooth {lean}`f` even in its real variable. The target space varies in the induction: the derivative
+in the parameter takes values in {lean}`P →L[ℝ] G`, so the statement is made for targets in the
+universe of that space. -/
 private theorem contDiffOn_sqrt_aux (n : ℕ) :
     ∀ {G : Type max u v} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
       {f : P × ℝ → G}, ContDiff ℝ ∞ f → (∀ p x, f (p, -x) = f (p, x)) →
@@ -233,8 +241,8 @@ private theorem contDiffOn_sqrt_aux (n : ℕ) :
       ih (f := fun q ↦ (2 : ℝ)⁻¹ • D q) (hD.const_smul _) fun p x ↦ by rw [hDeven]
     exact (hP.clm_comp contDiffOn_const).add (contDiffOn_const.smulRight hX)
 
-/-- `(p, t) ↦ f (p, √t)` is smooth on the closed half-space `t ≥ 0`, for every smooth `f` even in
-its real variable. -/
+/-- $`(p, t) \mapsto f (p, \sqrt{t})` is smooth on the closed half-space $`t \ge 0`, for every
+smooth {lean}`f` even in its real variable. -/
 private theorem contDiffOn_sqrt {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [CompleteSpace F] {f : P × ℝ → F} (hf : ContDiff ℝ ∞ f)
     (heven : ∀ p x, f (p, -x) = f (p, x)) :
@@ -257,8 +265,8 @@ open TauCeti
 variable {P : Type u} [NormedAddCommGroup P] [NormedSpace ℝ P]
   {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **Whitney's theorem on smooth even functions, with parameters.** A smooth function `f (p, x)`
-which is even in the real variable `x` is a smooth function of `(p, x²)`. -/
+/-- *Whitney's theorem on smooth even functions, with parameters.* A smooth function $`f(p, x)`
+which is even in the real variable $`x` is a smooth function of $`(p, x^2)`. -/
 theorem ContDiff.exists_contDiff_apply_sq_eq {f : P × ℝ → F} (hf : ContDiff ℝ ∞ f)
     (heven : ∀ p x, f (p, -x) = f (p, x)) :
     ∃ g : P × ℝ → F, ContDiff ℝ ∞ g ∧ ∀ p x, g (p, x ^ 2) = f (p, x) := by
@@ -272,8 +280,8 @@ theorem ContDiff.exists_contDiff_apply_sq_eq {f : P × ℝ → F} (hf : ContDiff
   simp only [hg₀eq hx, sqrt_sq_eq_abs]
   rcases abs_choice x with h | h <;> simp [h, heven]
 
-/-- Squaring one coordinate: for a smooth `g (p, y)` and a coordinate `i`, the even part of `g` in
-`y i` is a smooth function of `(p, y)` with `y i` replaced by its square. -/
+/-- Squaring one coordinate: for a smooth $`g(p, y)` and a coordinate {lean}`i`, the even part of
+{lean}`g` in $`y(i)` is a smooth function of $`(p, y)` with $`y(i)` replaced by its square. -/
 private theorem exists_contDiff_apply_update_sq_eq {ι : Type w} [Fintype ι] [DecidableEq ι]
     {g : P × (ι → ℝ) → F} (hg : ContDiff ℝ ∞ g) (i : ι) :
     ∃ g' : P × (ι → ℝ) → F, ContDiff ℝ ∞ g' ∧ ∀ p y t,
@@ -296,9 +304,9 @@ private theorem exists_contDiff_apply_update_sq_eq {ι : Type w} [Fintype ι] [D
   refine ⟨fun q ↦ g' (q, q.2 i), hg'.comp (contDiff_id.prodMk (by fun_prop)), fun p y t ↦ ?_⟩
   simp [hg'e, e]
 
-/-- **Smooth functions of finitely many squares, with parameters.** A smooth function `h (p, x)`
-of finitely many real variables `x : ι → ℝ` which only depends on their absolute values `|x i|`
-is a smooth function of `(p, (x i ^ 2)ᵢ)`. -/
+/-- *Smooth functions of finitely many squares, with parameters.* A smooth function $`h(p, x)` of
+finitely many real variables $`x : \iota \to \mathbb{R}` which only depends on their absolute values
+$`|x(i)|` is a smooth function of $`(p, (x i^2)_i)`. -/
 theorem ContDiff.exists_contDiff_apply_pi_sq_eq {ι : Type w} [Fintype ι] {h : P × (ι → ℝ) → F}
     (hh : ContDiff ℝ ∞ h) (habs : ∀ p x y, (∀ i, |x i| = |y i|) → h (p, x) = h (p, y)) :
     ∃ g : P × (ι → ℝ) → F, ContDiff ℝ ∞ g ∧ ∀ p x, g (p, fun i ↦ x i ^ 2) = h (p, x) := by
@@ -330,10 +338,10 @@ theorem ContDiff.exists_contDiff_apply_pi_sq_eq {ι : Type w} [Fintype ι] {h : 
       rcases eq_or_ne j i with rfl | hj <;> simp [*]]
     module
 
-/-- **Schwarz's theorem for the standard torus action, with parameters.** A smooth function
-`f (p, z)` of finitely many complex variables `z : ι → ℂ` which is invariant under the torus
-`ι → Circle`, acting by `(c • z) i = c i * z i`, is a smooth function of
-`(p, (‖z i‖ ^ 2)ᵢ)`. -/
+/-- *Schwarz's theorem for the standard torus action, with parameters.* A smooth function $`f(p, z)`
+of finitely many complex variables $`z : \iota \to \mathbb{C}` which is invariant under the torus
+{lean}`ι → Circle`, acting by $`(c \cdot z)(i) = c(i) \cdot z(i)`, is a smooth function of
+$`(p, (\|z i\|^2)_i)`. -/
 theorem ContDiff.exists_contDiff_apply_norm_sq_eq {ι : Type w} [Fintype ι]
     {f : P × (ι → ℂ) → F} (hf : ContDiff ℝ ∞ f)
     (hinv : ∀ p (c : ι → Circle) z, f (p, c • z) = f (p, z)) :

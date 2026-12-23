@@ -14,6 +14,8 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Add
 
+set_option doc.verso true
+
 /-!
 # Finite-order Stirling expansion of Euler differentiation
 
@@ -27,8 +29,8 @@ It converts Euler operators in differential equations and q-series into ordinary
 
 This construction generalizes the original formalization in
 [PR #58967](https://github.com/TauCetiProject/TauCeti/pull/58967), specifically its
-`TauCeti/Analysis/ODE/Complex/EulerOperator.lean` and
-`TauCeti/Combinatorics/Enumerative/Stirling.lean` modules. The Euler operator and Stirling expansion
+TauCeti/Analysis/ODE/Complex/EulerOperator.lean and
+TauCeti/Combinatorics/Enumerative/Stirling.lean modules. The Euler operator and Stirling expansion
 are extracted here into reusable calculus and combinatorics APIs.
 
 -/
@@ -52,8 +54,8 @@ private lemma hasDerivAt_stirling_term {f : 𝕜 → F} {q : 𝕜} {j l : ℕ}
   simpa only [Nat.cast_smul_eq_nsmul] using
     ((hasDerivAt_pow l q).fun_smul hd).fun_const_smul (Nat.stirlingSecond j l : 𝕜)
 
-/-- If `ContDiffAt 𝕜 j f q`, the j-th Euler iterate equals
-`∑ l ∈ Finset.range (j + 1), Nat.stirlingSecond j l • (q ^ l • iteratedDeriv l f q)`.
+/-- If {lean}`ContDiffAt 𝕜 j f q`, the j-th Euler iterate equals
+{lean}`∑ l ∈ Finset.range (j + 1), Nat.stirlingSecond j l • (q ^ l • iteratedDeriv l f q)`.
 The coefficients are Stirling numbers of the second kind. -/
 theorem eulerDeriv_iterate_eq_sum_stirlingSecond_smul_pow_smul_iteratedDeriv
     {f : 𝕜 → F} {q : 𝕜} (j : ℕ) (hf : ContDiffAt 𝕜 j f q) :

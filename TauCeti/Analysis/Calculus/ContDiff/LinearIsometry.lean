@@ -7,23 +7,28 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import TauCeti.Analysis.Calculus.ContDiff.FTaylorSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness through a closed linear isometric inclusion
 
-For finite orders and `∞`, smoothness can be checked after composing with a linear
+For finite orders and $`\infty`, smoothness can be checked after composing with a linear
 isometry whose range is closed. Derivatives remain in the closed range and hence lift,
 with their norms and continuity preserved. This gives the smooth alternating-map
 pullback needed for differential-form coordinate changes without a characteristic
-restriction. The analytic order `ω` is not covered by this criterion.
+restriction. The analytic order $`\omega` is not covered by this criterion.
 
-The main result `LinearIsometry.comp_contDiffOn_iff` states this criterion for `ContDiffOn` on
-sets of unique differentiability, and `LinearIsometry.comp_contDiff_iff` is its global case.
-`LinearIsometry.comp_contDiffWithinAt_iff` is the pointwise version at a point of a set of unique
-differentiability, the form used in manifold charts, and `LinearIsometry.comp_contDiffAt_iff` is
-its case on the whole space. `ContDiffOn.of_subtypeVal_comp`, `ContDiff.of_subtypeVal_comp`,
-`ContDiffWithinAt.of_subtypeVal_comp` and `ContDiffAt.of_subtypeVal_comp` specialize these
-criteria to maps into a closed submodule through `Subtype.val`.
+The main result {forward}`LinearIsometry.comp_contDiffOn_iff` states this criterion for
+{name}`ContDiffOn` on sets of unique differentiability, and
+{forward}`LinearIsometry.comp_contDiff_iff` is its global case.
+{forward}`LinearIsometry.comp_contDiffWithinAt_iff` is the pointwise version at a point of a set of
+unique differentiability, the form used in manifold charts, and
+{forward}`LinearIsometry.comp_contDiffAt_iff` is its case on the whole space.
+{forward}`ContDiffOn.of_subtypeVal_comp`, {forward}`ContDiff.of_subtypeVal_comp`,
+{forward}`ContDiffWithinAt.of_subtypeVal_comp` and {forward}`ContDiffAt.of_subtypeVal_comp`
+specialize these criteria to maps into a closed submodule through {name}`Subtype.val`.
 -/
 
 public section
@@ -51,7 +56,7 @@ theorem LinearIsometry.comp_contDiffOn_iff (i : E →ₗᵢ[𝕜] F)
   · intro hf
     exact i.contDiff.comp_contDiffOn hf
 
-/-- For finite orders and `∞`, a closed linear isometric inclusion reflects smoothness.
+/-- For finite orders and $`\infty`, a closed linear isometric inclusion reflects smoothness.
 No completeness assumption is needed. -/
 theorem LinearIsometry.comp_contDiff_iff (i : E →ₗᵢ[𝕜] F)
     (hi : IsClosed (range i)) {f : D → E} {n : ℕ∞} :
@@ -66,8 +71,8 @@ theorem ContDiffOn.of_subtypeVal_comp {S : Submodule 𝕜 F} (hS : IsClosed (S :
     (hf : ContDiffOn 𝕜 n (Subtype.val ∘ f) s) : ContDiffOn 𝕜 n f s :=
   (S.subtypeₗᵢ.comp_contDiffOn_iff (by simpa using hS) hs).1 hf
 
-/-- For finite orders and `∞`, smoothness is reflected by inclusion into an ambient normed space
-for maps with values in a closed submodule. -/
+/-- For finite orders and $`\infty`, smoothness is reflected by inclusion into an ambient normed
+space for maps with values in a closed submodule. -/
 theorem ContDiff.of_subtypeVal_comp {S : Submodule 𝕜 F} (hS : IsClosed (S : Set F))
     {f : D → S} {n : ℕ∞} (hf : ContDiff 𝕜 n (Subtype.val ∘ f)) : ContDiff 𝕜 n f :=
   (S.subtypeₗᵢ.comp_contDiff_iff (by simpa using hS)).1 hf
@@ -100,7 +105,7 @@ theorem LinearIsometry.comp_contDiffAt_iff (i : E →ₗᵢ[𝕜] F)
   simpa only [contDiffWithinAt_univ] using
     i.comp_contDiffWithinAt_iff (f := f) (n := n) hi uniqueDiffOn_univ (mem_univ x)
 
-/-- For finite orders and `∞`, smoothness at a point is reflected by inclusion into an ambient
+/-- For finite orders and $`\infty`, smoothness at a point is reflected by inclusion into an ambient
 normed space for maps with values in a closed submodule. -/
 theorem ContDiffAt.of_subtypeVal_comp {S : Submodule 𝕜 F} (hS : IsClosed (S : Set F))
     {f : D → S} {x : D} {n : ℕ∞} (hf : ContDiffAt 𝕜 n (Subtype.val ∘ f) x) :

@@ -10,49 +10,54 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import TauCeti.Analysis.Calculus.IteratedDeriv.Leibniz
 import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Wronskian of a symmetric square
 
-For functions `f`, `g` of one variable that are `C²` at `x`, with values in a normed commutative
-algebra, the Wronskian of `f²`, `f g` and `g²`, the determinant of the matrix of their values and
-first two derivatives at `x`, is twice the cube of the Wronskian `f g' - f' g` of `f` and `g`.
-This is a polynomial identity in the values of `f`, `g` and their first two derivatives, through
-the second-order product rule `(f g)'' = f'' g + 2 f' g' + f g''`; no differential equation is
-involved.
+For functions $`f`, $`g` of one variable that are $`C^2` at $`x`, with values in a normed
+commutative algebra, the Wronskian of $`f^2`, $`f g` and $`g^2`, the determinant of the matrix of
+their values and first two derivatives at $`x`, is twice the cube of the Wronskian $`f g' - f' g` of
+$`f` and $`g`. This is a polynomial identity in the values of $`f`, $`g` and their first two
+derivatives, through the second-order product rule $`(f g)'' = f'' g + 2 f' g' + f g''`; no
+differential equation is involved.
 
-When `f`, `g` take values in the scalar field `𝕜`, `2 ≠ 0` in `𝕜` and `f g' - f' g ≠ 0` at
-`x`, the matrix is invertible, so a linear combination of `f²`, `f g` and `g²` takes any
-prescribed value and first two derivatives at `x`.
+When $`f`, $`g` take values in the scalar field $`\mathbb{k}`, $`2 \ne 0` in $`\mathbb{k}` and
+$`f g' - f' g \ne 0` at $`x`, the matrix is invertible, so a linear combination of $`f^2`, $`f g`
+and $`g^2` takes any prescribed value and first two derivatives at $`x`.
 
-Independently of this identity, if `f` and `g` take values in a normed field and are
-differentiable at a point where `f g' - f' g` does not vanish, then `f²`, `f g` and `g²` are
+Independently of this identity, if $`f` and $`g` take values in a normed field and are
+differentiable at a point where $`f g' - f' g` does not vanish, then $`f^2`, $`f g` and $`g^2` are
 linearly independent, in every characteristic.
 
-For two solutions `f`, `g` of a second-order equation `w'' = q w` with differentiable `q`, the
-products `f²`, `f g`, `g²` solve the symmetric-square equation `w''' - 4 q w' - 2 q' w = 0`, and
-the identity computes the Wronskian of these product solutions; for Airy's equation this is
-DLMF 9.11.2. That the products span all solutions is a separate statement, proved in
-`TauCeti.Analysis.SpecialFunctions.Airy.ProductEquation` for entire solutions of Airy's equation
-whose Wronskian at the origin is nonzero.
+For two solutions $`f`, $`g` of a second-order equation $`w'' = q w` with differentiable $`q`, the
+products $`f^2`, $`f g`, $`g^2` solve the symmetric-square equation $`w''' - 4 q w' - 2 q' w = 0`,
+and the identity computes the Wronskian of these product solutions; for Airy's equation this is DLMF
+9.11.2. That the products span all solutions is a separate statement, proved in
+{module -checked}`TauCeti.Analysis.SpecialFunctions.Airy.ProductEquation` for entire solutions of
+Airy's equation whose Wronskian at the origin is nonzero.
 
 ## Main results
 
-* `TauCeti.det_iteratedDeriv_sq_mul_sq`: `𝒲{f², f g, g²} = 2 (f g' - f' g)³`, through the
-  second-order product rule `TauCeti.iteratedDeriv_two_fun_mul`.
-* `TauCeti.exists_iteratedDeriv_sq_mul_sq_combination_eq`: for `f g : 𝕜 → 𝕜`, if `2 ≠ 0`, `f`,
-  `g` are `C²` at `x` and `f g' - f' g ≠ 0` there, a combination of `f²`, `f g` and `g²` takes
-  any prescribed value and first two derivatives at `x`.
-* `TauCeti.linearIndependent_sq_mul_sq`: if `f`, `g` are differentiable at a point where
-  `f g' - f' g ≠ 0`, then `f²`, `f g` and `g²` are linearly independent.
+* {forward}`TauCeti.det_iteratedDeriv_sq_mul_sq`:
+  $`\mathcal{W}\{f^2, f g, g^2\} = 2 (f g' - f' g)^3`, through the second-order product rule
+  {name}`TauCeti.iteratedDeriv_two_fun_mul`.
+* {forward}`TauCeti.exists_iteratedDeriv_sq_mul_sq_combination_eq`: for
+  $`f g : \mathbb{k} \to \mathbb{k}`, if $`2 \ne 0`, $`f`, $`g` are $`C^2` at $`x` and
+  $`f g' - f' g \ne 0` there, a combination of $`f^2`, $`f g` and $`g^2` takes any prescribed value
+  and first two derivatives at $`x`.
+* {forward}`TauCeti.linearIndependent_sq_mul_sq`: if $`f`, $`g` are differentiable at a point where
+  $`f g' - f' g \ne 0`, then $`f^2`, $`f g` and $`g^2` are linearly independent.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, 9.11.2, <https://dlmf.nist.gov/9.11.E2>.
+* NIST Digital Library of Mathematical Functions, 9.11.2, {url}`https://dlmf.nist.gov/9.11.E2`.
 
-The determinant identity generalizes `airy_product_wronskian` in the lean-DLMF project
-(<https://github.com/bjbraams/lean-DLMF>), file `DLMF/Airy/Products.lean`, which proves the case
-of Airy functions; the linear independence is new.
+The determinant identity generalizes the source's Airy product Wronskian theorem in the lean-DLMF
+project ({url}`https://github.com/bjbraams/lean-DLMF`), file Products.lean in the DLMF/Airy
+directory, which proves the case of Airy functions; the linear independence is new.
 -/
 
 public section
@@ -67,9 +72,9 @@ section CommRing
 
 variable {A : Type*} [NormedCommRing A] [NormedAlgebra 𝕜 A] {f g : 𝕜 → A}
 
-/-- For `f`, `g` that are `C²` at `x`, the Wronskian of `f²`, `f g` and `g²` at `x`, the
-determinant of the matrix of their values and first two derivatives, is
-`2 (f g' - f' g)³`. -/
+/-- For {lean}`f`, {lean}`g` that are $`C^2` at {lean}`x`, the Wronskian of $`f^2`, $`f g` and
+$`g^2` at {lean}`x`, the determinant of the matrix of their values and first two derivatives, is
+$`2 (f g' - f' g)^3`. -/
 theorem det_iteratedDeriv_sq_mul_sq (hf : ContDiffAt 𝕜 2 f x) (hg : ContDiffAt 𝕜 2 g x) :
     (Matrix.of fun i j : Fin 3 => iteratedDeriv i
       (![fun t => f t ^ 2, fun t => f t * g t, fun t => g t ^ 2] j) x).det =
@@ -85,10 +90,11 @@ theorem det_iteratedDeriv_sq_mul_sq (hf : ContDiffAt 𝕜 2 f x) (hg : ContDiffA
 
 end CommRing
 
-/-- **Matching initial values.** Suppose `2 ≠ 0` in `𝕜`. If `f g : 𝕜 → 𝕜` are `C²` at `x` and
-their Wronskian `f g' - f' g` does not vanish at `x`, then for every prescribed value, first and
-second derivative at `x`, given as `v : Fin 3 → 𝕜`, some linear combination of `f²`, `f g` and
-`g²` takes them at `x`. -/
+/-- *Matching initial values.* Suppose $`2 \ne 0` in {lean}`𝕜`. If
+$`f g : \mathbb{k} \to \mathbb{k}` are $`C^2` at {lean}`x` and their Wronskian $`f g' - f' g` does
+not vanish at {lean}`x`, then for every prescribed value, first and second derivative at {lean}`x`,
+given as {lean}`v : Fin 3 → 𝕜`, some linear combination of $`f^2`, $`f g` and $`g^2` takes them at
+{lean}`x`. -/
 theorem exists_iteratedDeriv_sq_mul_sq_combination_eq [NeZero (2 : 𝕜)] {f g : 𝕜 → 𝕜}
     (hf : ContDiffAt 𝕜 2 f x) (hg : ContDiffAt 𝕜 2 g x)
     (hW : f x * deriv g x - deriv f x * g x ≠ 0) (v : Fin 3 → 𝕜) :
@@ -113,8 +119,9 @@ theorem exists_iteratedDeriv_sq_mul_sq_combination_eq [NeZero (2 : 𝕜)] {f g :
     MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op, Matrix.transpose_apply, Matrix.of_apply,
     mul_comm]
 
-/-- If `f`, `g` are differentiable at `x` and their Wronskian `f g' - f' g` does not vanish at
-`x`, then `f²`, `f g` and `g²` are linearly independent. This holds in every characteristic. -/
+/-- If {lean}`f`, {lean}`g` are differentiable at {lean}`x` and their Wronskian $`f g' - f' g` does
+not vanish at {lean}`x`, then $`f^2`, $`f g` and $`g^2` are linearly independent. This holds in
+every characteristic. -/
 theorem linearIndependent_sq_mul_sq {K : Type*} [NormedField K] [NormedAlgebra 𝕜 K]
     {f g : 𝕜 → K} (hf : DifferentiableAt 𝕜 f x) (hg : DifferentiableAt 𝕜 g x)
     (hW : f x * deriv g x - deriv f x * g x ≠ 0) :

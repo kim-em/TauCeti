@@ -9,15 +9,18 @@ public import TauCeti.Analysis.Calculus.DifferentialForm.Relative.Basic
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.TangentCone.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First jets of relative Poincaré primitives
 
-The relative Poincaré operator `fiberwisePoincareHomotopy` integrates contraction with the
-normal coordinate on `E × N`. If the input form is continuous and vanishes as a full ambient
-tensor at `(q, 0)`, its primitive has zero value and zero Fréchet derivative there. Continuity
-at that single point suffices: contraction contributes a factor `‖p‖`, while the input form
-tends to zero uniformly along the shrinking normal segment.
+The relative Poincaré operator {name}`TauCeti.fiberwisePoincareHomotopy` integrates contraction with
+the normal coordinate on $`E \times N`. If the input form is continuous and vanishes as a full
+ambient tensor at $`(q, 0)`, its primitive has zero value and zero Fréchet derivative there.
+Continuity at that single point suffices: contraction contributes a factor $`\|p\|`, while the input
+form tends to zero uniformly along the shrinking normal segment.
 
 For closed forms on an adapted open set this gives a relative primitive of the same
 regularity with zero first jet along the zero section. Full ambient vanishing is essential;
@@ -25,23 +28,25 @@ vanishing of the tangential pullback alone only guarantees the value of the prim
 The zero first jet is the input to the relative Moser argument that preserves the ambient
 differential along a fixed submanifold.
 
-The construction is the existing `fiberwisePoincareHomotopy`; no new primitive is chosen.
-Neither finite dimensionality nor completeness of the base and normal spaces is needed.
+The construction is the existing {name}`TauCeti.fiberwisePoincareHomotopy`; no new primitive is
+chosen. Neither finite dimensionality nor completeness of the base and normal spaces is needed.
 
-The same holds for the cylinder homotopy operator `TauCeti.cylinderHomotopy` along any homotopy
-which is stationary at a point, not only along fibre scaling: if a `C¹` map `Φ` on `s × [0, 1]` is
-constant, equal to `c`, along `{x₀} × [0, 1]`, and a form `ω` is differentiable at `c` and vanishes
-there, the cylinder homotopy operator of the pullback of `ω` along `Φ` has zero first jet at `x₀`
-(`TauCeti.hasFDerivAt_cylinderHomotopy_pullback_of_forall_apply_eq`). Here the factor `‖y - x₀‖`
-comes from `ω (Φ (y, t))` rather than from the contraction, and the time derivative of `Φ` tends to
-zero uniformly on the compact time interval. This is the chart form of the homotopy primitive along
-the fibre scaling of an associated bundle `G ×_K Z`, which has no vector bundle structure.
+The same holds for the cylinder homotopy operator {name}`TauCeti.cylinderHomotopy` along any
+homotopy which is stationary at a point, not only along fibre scaling: if a $`C^1` map $`\Phi` on
+$`s \times [0, 1]` is constant, equal to $`c`, along $`\{x_0\} \times [0, 1]`, and a form $`\omega`
+is differentiable at $`c` and vanishes there, the cylinder homotopy operator of the pullback of
+$`\omega` along $`\Phi` has zero first jet at $`x_0`
+({forward}`TauCeti.hasFDerivAt_cylinderHomotopy_pullback_of_forall_apply_eq`). Here the factor
+$`\|y - x_0\|` comes from $`\omega (\Phi (y, t))` rather than from the contraction, and the time
+derivative of $`\Phi` tends to zero uniformly on the compact time interval. This is the chart form
+of the homotopy primitive along the fibre scaling of an associated bundle $`G \times_K Z`, which has
+no vector bundle structure.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Springer, 2001, §§6–7
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Springer, 2001, §§6–7
   (relative Poincaré primitives and Moser's argument).
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, §4
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, §4
   (integration along the scaling homotopy).
 -/
 
@@ -101,8 +106,8 @@ section Stationary
 
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
 
-/-- A map on `s × [0, 1]` which is constant along the time segment `{x₀} × [0, 1]` has zero time
-derivative there, within `s × [0, 1]`. -/
+/-- A map on $`s \times [0, 1]` which is constant along the time segment $`\{x_0\} \times [0, 1]`
+has zero time derivative there, within $`s \times [0, 1]`. -/
 private theorem fderivWithin_apply_zero_one_eq_zero_of_forall_eq {Φ : E × ℝ → E'} {s : Set E}
     {x₀ : E} {c : E'} (hx₀ : x₀ ∈ s) (hΦ : DifferentiableOn ℝ Φ (s ×ˢ Icc 0 1))
     (hΦx₀ : ∀ t ∈ Icc (0 : ℝ) 1, Φ (x₀, t) = c) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
@@ -116,9 +121,9 @@ private theorem fderivWithin_apply_zero_one_eq_zero_of_forall_eq {Φ : E × ℝ 
   exact (uniqueDiffOn_Icc zero_lt_one t ht).eq_deriv _ h₁ h₂
 
 omit [NormedSpace ℝ E] in
-/-- A function continuous on `s × [0, 1]`, for an open neighbourhood `s` of `x₀`, which is smaller
-than `a` in norm along the time segment `{x₀} × [0, 1]`, stays smaller than `a` along the
-segments `{y} × [0, 1]` for all `y` near `x₀`. -/
+/-- A function continuous on $`s \times [0, 1]`, for an open neighbourhood {lean}`s` of {lean}`x₀`,
+which is smaller than {lean}`a` in norm along the time segment $`\{x_0\} \times [0, 1]`, stays
+smaller than {lean}`a` along the segments $`\{y\} \times [0, 1]` for all $`y` near {lean}`x₀`. -/
 private theorem eventually_forall_Icc_norm_lt {X : Type*} [SeminormedAddCommGroup X]
     {G : E × ℝ → X} {s : Set E} {x₀ : E} (hs : IsOpen s) (hx₀ : x₀ ∈ s)
     (hG : ContinuousOn G (s ×ˢ Icc 0 1)) {a : ℝ} (ha : ∀ t ∈ Icc (0 : ℝ) 1, ‖G (x₀, t)‖ < a) :
@@ -132,10 +137,11 @@ private theorem eventually_forall_Icc_norm_lt {X : Type*} [SeminormedAddCommGrou
     with z hz hzs hzt
   exact hz ⟨hzs, hzt⟩
 
-/-- A `C¹` map on `s × [0, 1]`, for an open neighbourhood `s` of `x₀`, which is constant, equal to
-`c`, along the time segment `{x₀} × [0, 1]`, is Lipschitz in the space variable near `x₀`,
-uniformly in time: its spatial derivative and `‖Φ (y, t) - c‖ / ‖y - x₀‖` are bounded by a common
-`L` for all `y` in a ball around `x₀`. -/
+/-- A $`C^1` map on $`s \times [0, 1]`, for an open neighbourhood {lean}`s` of {lean}`x₀`, which is
+constant, equal to {lean}`c`, along the time segment $`\{x_0\} \times [0, 1]`, is Lipschitz in the
+space variable near {lean}`x₀`, uniformly in time: its spatial derivative and
+$`\|\Phi (y, t) - c\| / \|y - x_0\|` are bounded by a common $`L` for all $`y` in a ball around
+{lean}`x₀`. -/
 private theorem exists_forall_norm_sub_le_of_forall_apply_eq {Φ : E × ℝ → E'} {s : Set E}
     {x₀ : E} {c : E'} (hs : IsOpen s) (hx₀ : x₀ ∈ s) (hΦ : ContDiffOn ℝ 1 Φ (s ×ˢ Icc 0 1))
     (hΦx₀ : ∀ t ∈ Icc (0 : ℝ) 1, Φ (x₀, t) = c) :
@@ -164,11 +170,12 @@ private theorem exists_forall_norm_sub_le_of_forall_apply_eq {Φ : E × ℝ → 
     ((hasFDerivAt_prodMk_left z t).hasFDerivWithinAt)
     (show MapsTo (fun y ↦ (y, t)) (Metric.ball x₀ r) K from fun w hw ↦ ⟨(hrL w hw).1, ht⟩)
 
-/-- **The cylinder homotopy operator along a stationary homotopy has zero first jet.** Let `Φ` be
-a `C¹` map on `s × [0, 1]`, for an open neighbourhood `s` of `x₀`, which is constant, equal to `c`,
-along the time segment `{x₀} × [0, 1]`, and let `ω` be a form differentiable at `c` and vanishing
-there. Then the cylinder homotopy operator of the pullback `p ↦ ω (Φ p) ∘ DΦ p`, with `DΦ` the
-derivative of `Φ` within `s × [0, 1]`, has zero Fréchet derivative at `x₀`. -/
+/-- *The cylinder homotopy operator along a stationary homotopy has zero first jet.* Let {lean}`Φ`
+be a $`C^1` map on $`s \times [0, 1]`, for an open neighbourhood {lean}`s` of {lean}`x₀`, which is
+constant, equal to {lean}`c`, along the time segment $`\{x_0\} \times [0, 1]`, and let {lean}`ω` be
+a form differentiable at {lean}`c` and vanishing there. Then the cylinder homotopy operator of the
+pullback $`p \mapsto \omega(\Phi(p)) \circ D\Phi(p)`, with $`D\Phi` the derivative of {lean}`Φ`
+within $`s \times [0, 1]`, has zero Fréchet derivative at {lean}`x₀`. -/
 theorem hasFDerivAt_cylinderHomotopy_pullback_of_forall_apply_eq {Φ : E × ℝ → E'} {s : Set E}
     {x₀ : E} {c : E'} {ω : E' → E' [⋀^Fin (k + 1)]→L[ℝ] F} (hs : IsOpen s) (hx₀ : x₀ ∈ s)
     (hΦ : ContDiffOn ℝ 1 Φ (s ×ˢ Icc 0 1)) (hΦx₀ : ∀ t ∈ Icc (0 : ℝ) 1, Φ (x₀, t) = c)

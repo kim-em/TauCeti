@@ -8,48 +8,51 @@ module
 public import TauCeti.Analysis.Calculus.ContDiff.FaaDiBruno
 public import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 public import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `C^n` convergence of families of maps
+# $`C^n` convergence of families of maps
 
-A family `f i` of maps converges to `f₀` in `C^n` near `x₀`, along a filter `l` on the
-indices, when every derivative of order at most `n` converges *continuously*: `D^k f i x` tends
-to `D^k f₀ x₀` as `i → l` and `x → x₀` jointly (`TauCeti.TendstoContDiffAt`). On an open set
-on which the derivatives of the limit are continuous, continuous convergence at every point is
-the same as locally uniform convergence of each derivative of order at most `n`
-(`TauCeti.tendstoContDiffAt_iff_tendstoLocallyUniformlyOn`), which in finite dimensions is
-uniform convergence on compact sets: this is the usual meaning of "`f i → f₀` in `C^n`".
+A family $`f i` of maps converges to $`f_0` in $`C^n` near $`x_0`, along a filter $`l` on the
+indices, when every derivative of order at most $`n` converges _continuously_: $`D^k f i x` tends to
+$`D^k f_0 x_0` as $`i \to l` and $`x \to x_0` jointly ({forward}`TauCeti.TendstoContDiffAt`). On an
+open set on which the derivatives of the limit are continuous, continuous convergence at every point
+is the same as locally uniform convergence of each derivative of order at most $`n`
+({forward}`TauCeti.tendstoContDiffAt_iff_tendstoLocallyUniformlyOn`), which in finite dimensions is
+uniform convergence on compact sets: this is the usual meaning of "$`f i \to f_0` in $`C^n`".
 
-The continuous form composes well. Through the Faà di Bruno formula, `C^n` convergence is
-preserved by composition of two converging families (`TauCeti.TendstoContDiffAt.comp`), and it
-holds componentwise for pairs (`TauCeti.TendstoContDiffAt.prodMk`). In locally uniform form,
-composing with a fixed `C^n` map preserves `C^n` convergence on open sets
-(`TauCeti.tendstoLocallyUniformlyOn_iteratedFDeriv_comp`).
+The continuous form composes well. Through the Faà di Bruno formula, $`C^n` convergence is preserved
+by composition of two converging families ({forward}`TauCeti.TendstoContDiffAt.comp`), and it holds
+componentwise for pairs ({forward}`TauCeti.TendstoContDiffAt.prodMk`). In locally uniform form,
+composing with a fixed $`C^n` map preserves $`C^n` convergence on open sets
+({forward}`TauCeti.tendstoLocallyUniformlyOn_iteratedFDeriv_comp`).
 
 ## Main declarations
 
-* `TauCeti.TendstoContDiffAt`: continuous convergence of all derivatives of order at most `n`,
-  characterized by `TauCeti.tendstoContDiffAt_iff`; at `n = ∞`, by
-  `TauCeti.tendstoContDiffAt_infty`.
-* `TauCeti.TendstoContDiffAt.tendsto`, `TauCeti.TendstoContDiffAt.tendsto_fderiv`: convergence
-  of the values and of the first derivatives; `TauCeti.TendstoContDiffAt.tendsto_apply`:
-  convergence of the values at the base point.
-* `TauCeti.TendstoContDiffAt.fderiv_right`: `C^n` convergence of a family gives `C^m`
-  convergence of its first derivatives for `m + 1 ≤ n`.
-* `ContDiffAt.tendstoContDiffAt_const`: a constant family converges to its value.
-* `TauCeti.TendstoContDiffAt.comp`, `TauCeti.TendstoContDiffAt.prodMk`: stability under
-  composition and pairing; `TauCeti.TendstoContDiffAt.comp_of_contDiffOn` and
-  `TauCeti.TendstoContDiffAt.prodMk_of_contDiffOn` take the regularity side conditions from
-  `C^n` regularity on open sets.
-* `TauCeti.TendstoContDiffAt.comp_tendsto`: reindexing along a convergent parameter map.
-* `TauCeti.tendstoLocallyUniformlyOn_iteratedFDeriv_comp`: composing a family converging in `C^n`
-  on an open set with a fixed `C^n` map.
-* `TauCeti.TendstoContDiffAt.comp_prodMk_of_contDiffOn`: precomposing a converging family with a
-  fixed map and postcomposing with a fixed `C^n` map of the point and the value.
-* `TauCeti.tendstoContDiffAt_iff_tendstoLocallyUniformlyOn`: the comparison with locally uniform
-  convergence of the derivatives.
-* `TauCeti.eventually_forall_norm_comp_sub_add_norm_fderiv_comp_sub_le`: `C¹` convergence on an
-  open set, read through a fixed `C¹` map, is uniform on compact sets.
+* {forward}`TauCeti.TendstoContDiffAt`: continuous convergence of all derivatives of order at most
+  $`n`, characterized by {forward}`TauCeti.tendstoContDiffAt_iff`; at $`n = \infty`, by
+  {forward}`TauCeti.tendstoContDiffAt_infty`.
+* {forward}`TauCeti.TendstoContDiffAt.tendsto`, {forward}`TauCeti.TendstoContDiffAt.tendsto_fderiv`:
+  convergence of the values and of the first derivatives;
+  {forward}`TauCeti.TendstoContDiffAt.tendsto_apply`: convergence of the values at the base point.
+* {forward}`TauCeti.TendstoContDiffAt.fderiv_right`: $`C^n` convergence of a family gives $`C^m`
+  convergence of its first derivatives for $`m + 1 \le n`.
+* {forward}`ContDiffAt.tendstoContDiffAt_const`: a constant family converges to its value.
+* {forward}`TauCeti.TendstoContDiffAt.comp`, {forward}`TauCeti.TendstoContDiffAt.prodMk`: stability
+  under composition and pairing; {forward}`TauCeti.TendstoContDiffAt.comp_of_contDiffOn` and
+  {forward}`TauCeti.TendstoContDiffAt.prodMk_of_contDiffOn` take the regularity side conditions from
+  $`C^n` regularity on open sets.
+* {forward}`TauCeti.TendstoContDiffAt.comp_tendsto`: reindexing along a convergent parameter map.
+* {forward}`TauCeti.tendstoLocallyUniformlyOn_iteratedFDeriv_comp`: composing a family converging in
+  $`C^n` on an open set with a fixed $`C^n` map.
+* {forward}`TauCeti.TendstoContDiffAt.comp_prodMk_of_contDiffOn`: precomposing a converging family
+  with a fixed map and postcomposing with a fixed $`C^n` map of the point and the value.
+* {forward}`TauCeti.tendstoContDiffAt_iff_tendstoLocallyUniformlyOn`: the comparison with locally
+  uniform convergence of the derivatives.
+* {forward}`TauCeti.eventually_forall_norm_comp_sub_add_norm_fderiv_comp_sub_le`: $`C^1` convergence
+  on an open set, read through a fixed $`C^1` map, is uniform on compact sets.
 -/
 
 public section
@@ -65,12 +68,12 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {ι : Type*} {l : Filter ι} {n m : ℕ∞}
 
 variable (𝕜) in
-/-- **`C^n` convergence of a family of maps at a point.** For `n : ℕ∞`, `f i → f₀` in `C^n` at
-`x₀` along `l` when, for every finite order `k ≤ n` (every `k` when `n = ∞`), the derivative
-`D^k f i x` tends to `D^k f₀ x₀` as `i → l` and `x → x₀` jointly. Holding at every point of an
-open set on which the derivatives of `f₀` of order at most `n` are continuous, this is locally
-uniform convergence of the derivatives of order at most `n` there
-(`TauCeti.tendstoContDiffAt_iff_tendstoLocallyUniformlyOn`). -/
+/-- *$`C^n` convergence of a family of maps at a point.* For {lean}`n : ℕ∞`, $`f i \to f_0` in
+$`C^n` at {lean}`x₀` along {lean}`l` when, for every finite order $`k \le n` (every $`k` when
+$`n = \infty`), the derivative $`D^k f i x` tends to $`D^k f_0 x_0` as $`i \to l` and $`x \to x_0`
+jointly. Holding at every point of an open set on which the derivatives of {lean}`f₀` of order at
+most {lean}`n` are continuous, this is locally uniform convergence of the derivatives of order at
+most {lean}`n` there ({forward}`TauCeti.tendstoContDiffAt_iff_tendstoLocallyUniformlyOn`). -/
 def TendstoContDiffAt (n : ℕ∞) (f : ι → E → F) (f₀ : E → F) (l : Filter ι) (x₀ : E) :
     Prop :=
   ∀ k : ℕ, (k : ℕ∞) ≤ n →
@@ -81,39 +84,40 @@ namespace TendstoContDiffAt
 
 variable {f : ι → E → F} {f₀ : E → F} {x₀ : E}
 
-/-- Unfolding `TendstoContDiffAt`: every derivative of order at most `n` converges continuously. -/
+/-- Unfolding {name}`TendstoContDiffAt`: every derivative of order at most {lean}`n` converges
+continuously. -/
 theorem _root_.TauCeti.tendstoContDiffAt_iff :
     TendstoContDiffAt 𝕜 n f f₀ l x₀ ↔ ∀ k : ℕ, (k : ℕ∞) ≤ n → Tendsto
       (fun p : ι × E ↦ iteratedFDeriv 𝕜 k (f p.1) p.2) (l ×ˢ 𝓝 x₀)
       (𝓝 (iteratedFDeriv 𝕜 k f₀ x₀)) :=
   Iff.rfl
 
-/-- The derivatives of order `k ≤ n` converge continuously. -/
+/-- The derivatives of order $`k \le n` converge continuously. -/
 theorem tendsto_iteratedFDeriv (h : TendstoContDiffAt 𝕜 n f f₀ l x₀) {k : ℕ}
     (hk : (k : ℕ∞) ≤ n) : Tendsto (fun p : ι × E ↦ iteratedFDeriv 𝕜 k (f p.1) p.2) (l ×ˢ 𝓝 x₀)
       (𝓝 (iteratedFDeriv 𝕜 k f₀ x₀)) :=
   h k hk
 
-/-- `C^n` convergence implies `C^m` convergence for `m ≤ n`. -/
+/-- $`C^n` convergence implies $`C^m` convergence for $`m \le n`. -/
 theorem of_le (h : TendstoContDiffAt 𝕜 n f f₀ l x₀) (hmn : m ≤ n) :
     TendstoContDiffAt 𝕜 m f f₀ l x₀ :=
   fun k hk ↦ h k (hk.trans hmn)
 
-/-- `C^n` convergence depends only on the members of the family eventually along `l`. -/
+/-- $`C^n` convergence depends only on the members of the family eventually along {lean}`l`. -/
 theorem congr (h : TendstoContDiffAt 𝕜 n f f₀ l x₀) {g : ι → E → F}
     (hfg : ∀ᶠ i in l, f i = g i) : TendstoContDiffAt 𝕜 n g f₀ l x₀ := by
   refine fun k hk ↦ (h k hk).congr' ?_
   filter_upwards [tendsto_fst.eventually hfg] with p hp
   rw [hp]
 
-/-- `C^n` convergence is preserved by any convergent change of parameter. -/
+/-- $`C^n` convergence is preserved by any convergent change of parameter. -/
 theorem comp_tendsto {κ : Type*} {σ : κ → ι} {l' : Filter κ}
     (h : TendstoContDiffAt 𝕜 n f f₀ l x₀) (hσ : Tendsto σ l' l) :
     TendstoContDiffAt 𝕜 n (f ∘ σ) f₀ l' x₀ :=
   tendstoContDiffAt_iff.2 fun _ hk ↦ (h.tendsto_iteratedFDeriv hk).comp (hσ.prodMap tendsto_id)
 
-/-- `C^n` convergence at `x₀` depends only on the members of the family, eventually along `l`,
-and on the limit, on a fixed neighbourhood of `x₀`. -/
+/-- $`C^n` convergence at {lean}`x₀` depends only on the members of the family, eventually along
+{lean}`l`, and on the limit, on a fixed neighbourhood of {lean}`x₀`. -/
 theorem congr_of_eqOn (h : TendstoContDiffAt 𝕜 n f f₀ l x₀) {g : ι → E → F} {g₀ : E → F}
     {s : Set E} (hs : s ∈ 𝓝 x₀) (hfg : ∀ᶠ i in l, EqOn (f i) (g i) s) (hfg₀ : EqOn f₀ g₀ s) :
     TendstoContDiffAt 𝕜 n g g₀ l x₀ := by
@@ -124,8 +128,8 @@ theorem congr_of_eqOn (h : TendstoContDiffAt 𝕜 n f f₀ l x₀) {g : ι → E
     tendsto_snd.eventually (eventually_mem_nhds_iff.2 hs)] with p hp hps
   exact ((eventuallyEq_of_mem hps hp).iteratedFDeriv 𝕜 k).eq_of_nhds
 
-/-- `C^n` convergence at `x₀` depends only on the family eventually along `l ×ˢ 𝓝 x₀` and on the
-limit near `x₀`. -/
+/-- $`C^n` convergence at {lean}`x₀` depends only on the family eventually along {lean}`l ×ˢ 𝓝 x₀`
+and on the limit near {lean}`x₀`. -/
 theorem congr_of_eventuallyEq (h : TendstoContDiffAt 𝕜 n f f₀ l x₀) {g : ι → E → F}
     {g₀ : E → F} (hfg : (fun p : ι × E ↦ f p.1 p.2) =ᶠ[l ×ˢ 𝓝 x₀] fun p ↦ g p.1 p.2)
     (hfg₀ : f₀ =ᶠ[𝓝 x₀] g₀) : TendstoContDiffAt 𝕜 n g g₀ l x₀ := by
@@ -140,12 +144,12 @@ theorem tendsto (h : TendstoContDiffAt 𝕜 n f f₀ l x₀) :
     LinearIsometryEquiv.apply_symm_apply] using
     ((continuousMultilinearCurryFin0 𝕜 E F).continuous.tendsto _).comp (h 0 zero_le)
 
-/-- The values at `x₀` converge. -/
+/-- The values at {lean}`x₀` converge. -/
 theorem tendsto_apply (h : TendstoContDiffAt 𝕜 n f f₀ l x₀) :
     Tendsto (fun i ↦ f i x₀) l (𝓝 (f₀ x₀)) :=
   h.tendsto.comp (tendsto_id.prodMk tendsto_const_nhds)
 
-/-- `C^0` convergence is continuous convergence of the values. -/
+/-- $`C^0` convergence is continuous convergence of the values. -/
 theorem _root_.TauCeti.tendstoContDiffAt_zero_iff :
     TendstoContDiffAt 𝕜 0 f f₀ l x₀ ↔
       Tendsto (fun p : ι × E ↦ f p.1 p.2) (l ×ˢ 𝓝 x₀) (𝓝 (f₀ x₀)) := by
@@ -154,19 +158,19 @@ theorem _root_.TauCeti.tendstoContDiffAt_zero_iff :
   simpa only [iteratedFDeriv_zero_eq_comp, Function.comp_def] using
     ((continuousMultilinearCurryFin0 𝕜 E F).symm.continuous.tendsto _).comp h
 
-/-- `C^∞` convergence is `C^n` convergence for every finite `n`. -/
+/-- $`C^{\infty}` convergence is $`C^n` convergence for every finite $`n`. -/
 theorem _root_.TauCeti.tendstoContDiffAt_infty :
     TendstoContDiffAt 𝕜 ⊤ f f₀ l x₀ ↔ ∀ n : ℕ, TendstoContDiffAt 𝕜 n f f₀ l x₀ :=
   ⟨fun h _ ↦ h.of_le le_top, fun h k _ ↦ h k k le_rfl⟩
 
-/-- For `1 ≤ n`, the first derivatives converge continuously. -/
+/-- For $`1 \le n`, the first derivatives converge continuously. -/
 theorem tendsto_fderiv (h : TendstoContDiffAt 𝕜 n f f₀ l x₀) (hn : 1 ≤ n) :
     Tendsto (fun p : ι × E ↦ fderiv 𝕜 (f p.1) p.2) (l ×ˢ 𝓝 x₀) (𝓝 (fderiv 𝕜 f₀ x₀)) := by
   simpa only [Function.comp_def, continuousMultilinearCurryFin1_iteratedFDeriv_one] using
     ((continuousMultilinearCurryFin1 𝕜 E F).continuous.tendsto _).comp (h 1 (by exact_mod_cast hn))
 
-/-- `C^n` convergence of a family gives `C^m` convergence of the family of first derivatives
-whenever `m + 1 ≤ n`. -/
+/-- $`C^n` convergence of a family gives $`C^m` convergence of the family of first derivatives
+whenever $`m + 1 \le n`. -/
 theorem fderiv_right (h : TendstoContDiffAt 𝕜 n f f₀ l x₀) (hmn : m + 1 ≤ n) :
     TendstoContDiffAt 𝕜 m (fun i ↦ _root_.fderiv 𝕜 (f i)) (_root_.fderiv 𝕜 f₀) l x₀ := by
   rw [tendstoContDiffAt_iff]
@@ -184,16 +188,17 @@ theorem fderiv_right (h : TendstoContDiffAt 𝕜 n f f₀ l x₀) (hmn : m + 1 �
 
 end TendstoContDiffAt
 
-/-- **A constant family converges in `C^n`** at every point where it is `C^n`. -/
+/-- *A constant family converges in $`C^n`* at every point where it is $`C^n`. -/
 theorem _root_.ContDiffAt.tendstoContDiffAt_const {f₀ : E → F} {x₀ : E}
     (hf : ContDiffAt 𝕜 n f₀ x₀) :
     TendstoContDiffAt 𝕜 n (fun _ : ι ↦ f₀) f₀ l x₀ :=
   fun k hk ↦ ((hf.continuousAt_iteratedFDeriv (by exact_mod_cast hk)).tendsto).comp tendsto_snd
 
-/-- **`C^n` convergence is preserved by composition.** If `g i → g₀` in `C^n` at `f₀ x₀` and
-`f i → f₀` in `C^n` at `x₀`, all of them `C^n` near the relevant points, then
-`g i ∘ f i → g₀ ∘ f₀` in `C^n` at `x₀`. This is the Faà di Bruno formula: the `k`-th derivative
-of a composite is a fixed continuous expression in the derivatives of order at most `k`. -/
+/-- *$`C^n` convergence is preserved by composition.* If $`g i \to g_0` in $`C^n` at {lean}`f₀ x₀`
+and $`f i \to f_0` in $`C^n` at {lean}`x₀`, all of them $`C^n` near the relevant points, then
+$`g i \circ f i \to g_0 \circ f_0` in $`C^n` at {lean}`x₀`. This is the Faà di Bruno formula: the
+{lean}`k`-th derivative of a composite is a fixed continuous expression in the derivatives of order
+at most {lean}`k`. -/
 theorem TendstoContDiffAt.comp {g : ι → F → G} {g₀ : F → G} {f : ι → E → F} {f₀ : E → F}
     {x₀ : E} (hg : TendstoContDiffAt 𝕜 n g g₀ l (f₀ x₀)) (hf : TendstoContDiffAt 𝕜 n f f₀ l x₀)
     (hgd : ∀ᶠ p in l ×ˢ 𝓝 x₀, ContDiffAt 𝕜 n (g p.1) (f p.1 p.2))
@@ -213,10 +218,10 @@ theorem TendstoContDiffAt.comp {g : ι → F → G} {g₀ : F → G} {f : ι →
   filter_upwards [hgd, hfd] with p hgp hfp
   exact (iteratedFDeriv_comp hgp hfp hk').symm
 
-/-- **`C^n` convergence is preserved by composition on open windows.** This is
-`TauCeti.TendstoContDiffAt.comp` with its regularity side conditions supplied by `C^n`
-regularity on open sets `S` and `T`; the limit and eventually every member of the inner family
-must map `S` into `T`. -/
+/-- *$`C^n` convergence is preserved by composition on open windows.* This is
+{name}`TauCeti.TendstoContDiffAt.comp` with its regularity side conditions supplied by $`C^n`
+regularity on open sets {lean}`S` and {lean}`T`; the limit and eventually every member of the inner
+family must map {lean}`S` into {lean}`T`. -/
 theorem TendstoContDiffAt.comp_of_contDiffOn {S : Set E} {T : Set F} (hS : IsOpen S)
     (hT : IsOpen T) {f : ι → E → F} {g : ι → F → G} {f₀ : E → F} {g₀ : F → G} {x₀ : E}
     (hx : x₀ ∈ S) (hf₀ : ContDiffOn 𝕜 n f₀ S) (hg₀ : ContDiffOn 𝕜 n g₀ T) (hM : MapsTo f₀ S T)
@@ -233,7 +238,7 @@ theorem TendstoContDiffAt.comp_of_contDiffOn {S : Set E} {T : Set F} (hS : IsOpe
     ((hg₀ _ (hM hx)).contDiffAt (hT.mem_nhds (hM hx)))
     ((hf₀ _ hx).contDiffAt (hS.mem_nhds hx))
 
-/-- **`C^n` convergence of pairs.** Two families converging in `C^n` at `x₀` give a converging
+/-- *$`C^n` convergence of pairs.* Two families converging in $`C^n` at {lean}`x₀` give a converging
 family of pairs. -/
 theorem TendstoContDiffAt.prodMk {f : ι → E → F} {f₀ : E → F} {g : ι → E → G} {g₀ : E → G}
     {x₀ : E} (hf : TendstoContDiffAt 𝕜 n f f₀ l x₀) (hg : TendstoContDiffAt 𝕜 n g g₀ l x₀)
@@ -249,8 +254,9 @@ theorem TendstoContDiffAt.prodMk {f : ι → E → F} {f₀ : E → F} {g : ι �
   filter_upwards [hfd, hgd] with p hfp hgp
   exact (iteratedFDeriv_prodMk hfp hgp hk').symm
 
-/-- **`C^n` convergence of pairs on an open window.** This is `TauCeti.TendstoContDiffAt.prodMk`
-with its regularity side conditions supplied by `C^n` regularity on an open set `S`. -/
+/-- *$`C^n` convergence of pairs on an open window.* This is
+{name}`TauCeti.TendstoContDiffAt.prodMk` with its regularity side conditions supplied by $`C^n`
+regularity on an open set {lean}`S`. -/
 theorem TendstoContDiffAt.prodMk_of_contDiffOn {S : Set E} (hS : IsOpen S)
     {f : ι → E → F} {g : ι → E → G} {f₀ : E → F} {g₀ : E → G} {x₀ : E} (hx : x₀ ∈ S)
     (hf₀ : ContDiffOn 𝕜 n f₀ S) (hg₀ : ContDiffOn 𝕜 n g₀ S)
@@ -263,10 +269,10 @@ theorem TendstoContDiffAt.prodMk_of_contDiffOn {S : Set E} (hS : IsOpen S)
     ((hSx.and (tendsto_fst.eventually hg)).mono fun q h ↦ (h.2 _ h.1).contDiffAt (hS.mem_nhds h.1))
     ((hf₀ _ hx).contDiffAt (hS.mem_nhds hx)) ((hg₀ _ hx).contDiffAt (hS.mem_nhds hx))
 
-/-- **`C^n` convergence on an open set is locally uniform convergence of the derivatives.** If
-the derivatives of order at most `n` of `f₀` are continuous on an open set `s`, then `f i → f₀`
-in `C^n` at every point of `s` exactly when each of these derivatives of `f i` converges locally
-uniformly on `s` to that of `f₀`. -/
+/-- *$`C^n` convergence on an open set is locally uniform convergence of the derivatives.* If the
+derivatives of order at most {lean}`n` of {lean}`f₀` are continuous on an open set {lean}`s`, then
+$`f i \to f_0` in $`C^n` at every point of {lean}`s` exactly when each of these derivatives of
+$`f i` converges locally uniformly on {lean}`s` to that of {lean}`f₀`. -/
 theorem tendstoContDiffAt_iff_tendstoLocallyUniformlyOn {f : ι → E → F} {f₀ : E → F} {s : Set E}
     (hs : IsOpen s) (hf₀ : ∀ k : ℕ, (k : ℕ∞) ≤ n → ContinuousOn (iteratedFDeriv 𝕜 k f₀) s) :
     (∀ x ∈ s, TendstoContDiffAt 𝕜 n f f₀ l x) ↔
@@ -278,10 +284,11 @@ theorem tendstoContDiffAt_iff_tendstoLocallyUniformlyOn {f : ι → E → F} {f�
   · exact (hs.tendstoLocallyUniformlyOn_iff_forall_tendsto_of_continuousOn (hf₀ k hk)).1
       (h k hk) x hx
 
-/-- **Composing a `C^n`-convergent family with a fixed map.** Let `f i → f₀` in `C^n` on an open
-set `s`, in the sense that each derivative of order at most `n` converges locally uniformly on `s`,
-with `f₀` and eventually every `f i` of class `C^n` on `s`. If `g` is `C^n` on an open set `t` and
-maps `t` into `s`, then `f i ∘ g → f₀ ∘ g` in `C^n` on `t`. -/
+/-- *Composing a $`C^n`-convergent family with a fixed map.* Let $`f i \to f_0` in $`C^n` on an open
+set {lean}`s`, in the sense that each derivative of order at most {lean}`n` converges locally
+uniformly on {lean}`s`, with {lean}`f₀` and eventually every $`f i` of class $`C^n` on {lean}`s`. If
+{lean}`g` is $`C^n` on an open set {lean}`t` and maps {lean}`t` into {lean}`s`, then
+$`f i \circ g \to f_0 \circ g` in $`C^n` on {lean}`t`. -/
 theorem tendstoLocallyUniformlyOn_iteratedFDeriv_comp {f : ι → F → G} {f₀ : F → G} {g : E → F}
     {s : Set F} {t : Set E} (hs : IsOpen s) (ht : IsOpen t) (hgst : MapsTo g t s)
     (hf : ∀ᶠ i in l, ContDiffOn 𝕜 n (f i) s) (hf₀ : ContDiffOn 𝕜 n f₀ s) (hg : ContDiffOn 𝕜 n g t)
@@ -301,11 +308,11 @@ theorem tendstoLocallyUniformlyOn_iteratedFDeriv_comp {f : ι → F → G} {f₀
     exact hp.contDiffAt (hs.mem_nhds (hgst hpt))
   · filter_upwards [tendsto_snd.eventually hnx] with p hpt using hg.contDiffAt (ht.mem_nhds hpt)
 
-/-- **Composing a `C^n`-convergent family with fixed smooth maps.** Precompose a converging family
-by a fixed map `r`, then apply a fixed `C^n` map `g` to the original point and the family value.
-The precomposition only needs to be `C^n` on an open domain `S` that it maps into the open set `T`
-where the family is `C^n`. This gives joint derivative convergence for charts rebuilt from a
-converging family through fixed smooth coordinate changes. -/
+/-- *Composing a $`C^n`-convergent family with fixed smooth maps.* Precompose a converging family by
+a fixed map {lean}`r`, then apply a fixed $`C^n` map {lean}`g` to the original point and the family
+value. The precomposition only needs to be $`C^n` on an open domain {lean}`S` that it maps into the
+open set {lean}`T` where the family is $`C^n`. This gives joint derivative convergence for charts
+rebuilt from a converging family through fixed smooth coordinate changes. -/
 theorem TendstoContDiffAt.comp_prodMk_of_contDiffOn {W : Type*} [NormedAddCommGroup W]
     [NormedSpace 𝕜 W] {f : ι → F → G} {f₀ : F → G} {S : Set E} {T : Set F} {x : E}
     {r : E → F} {g : E × G → W} (h : TendstoContDiffAt 𝕜 n f f₀ l (r x))
@@ -331,8 +338,8 @@ theorem TendstoContDiffAt.comp_prodMk_of_contDiffOn {W : Type*} [NormedAddCommGr
     (hcomp.mono fun _ hq ↦ contDiffAt_id.prodMk hq) hg.contDiffAt
     (contDiffAt_id.prodMk (h₀x.comp x hrx))
 
-/-- Precomposing with a fixed `C^n` map into an open set preserves locally uniform convergence
-of the derivatives through order `n`. -/
+/-- Precomposing with a fixed $`C^n` map into an open set preserves locally uniform convergence
+of the derivatives through order {lean}`n`. -/
 theorem tendstoLocallyUniformly_iteratedFDeriv_comp
     {s : Set F} (hs : IsOpen s) {f : ι → F → G} {f₀ : F → G} {g : E → F}
     (hf : ∀ i, ContDiffOn 𝕜 n (f i) s) (hf₀ : ContDiffOn 𝕜 n f₀ s)
@@ -345,11 +352,12 @@ theorem tendstoLocallyUniformly_iteratedFDeriv_comp
     (tendstoLocallyUniformlyOn_iteratedFDeriv_comp hs isOpen_univ hgs
       (Eventually.of_forall hf) hf₀ hg.contDiffOn hconv k hk)
 
-/-- **`C¹` convergence read through a fixed map, uniformly on a compact set.** If `f i → f₀` in
-`C¹` locally uniformly on an open set `s`, with `f₀` and every `f i` differentiable on `s`, and `g`
-is a `C¹` map sending a compact set `K` into `s`, then `f i ∘ g → f₀ ∘ g` in `C¹` uniformly on `K`:
-for every `ε > 0`, eventually `‖f i (g x) - f₀ (g x)‖ + ‖D(f i ∘ g)(x) - D(f₀ ∘ g)(x)‖ ≤ ε` for
-all `x ∈ K`. -/
+/-- *$`C^1` convergence read through a fixed map, uniformly on a compact set.* If $`f i \to f_0` in
+$`C^1` locally uniformly on an open set {lean}`s`, with {lean}`f₀` and every $`f i` differentiable
+on {lean}`s`, and {lean}`g` is a $`C^1` map sending a compact set {lean}`K` into {lean}`s`, then
+$`f i \circ g \to f_0 \circ g` in $`C^1` uniformly on {lean}`K`: for every $`\varepsilon > 0`,
+eventually $`\|f i (g x) - f_0 (g x)\| + \|D(f i \circ g)(x) - D(f_0 \circ g)(x)\| \le \varepsilon`
+for all $`x \in K`. -/
 theorem eventually_forall_norm_comp_sub_add_norm_fderiv_comp_sub_le {f : ι → F → G}
     {f₀ : F → G} {g : E → F} {s : Set F} (hs : IsOpen s) (hf : ∀ i, DifferentiableOn 𝕜 (f i) s)
     (hf₀ : DifferentiableOn 𝕜 f₀ s) (hg : ContDiff 𝕜 1 g)

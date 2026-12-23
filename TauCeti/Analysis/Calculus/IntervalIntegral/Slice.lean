@@ -15,28 +15,35 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.ParametricIntegral.Basic
 import TauCeti.MeasureTheory.Integral.Rectangle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interval integrals along the slices of a map of two variables
 
-For a map `ξ` of two variables `(s, t)`, these are calculus facts about the slices
-`t ↦ ξ(s, t)` and their interval integrals in `t`, used for maps on the cylinder that have
-period `T` in `t`, together with the splitting of the integral of `‖ξ‖²` over a rectangle
-`[a₁, b₁] × [a, b]` off a function of `s` when every slice of the rest integrates to zero.
+For a map $`\xi` of two variables $`(s, t)`, these are calculus facts about the slices
+$`t \mapsto \xi(s, t)` and their interval integrals in $`t`, used for maps on the cylinder that have
+period $`T` in $`t`, together with the splitting of the integral of $`\|\xi\|^2` over a rectangle
+$`[a_1, b_1] \times [a, b]` off a function of $`s` when every slice of the rest integrates to zero.
 
 ## Main declarations
 
-* `TauCeti.integral_fderiv_apply_zero_one_eq_zero`: the `t`-derivative of a `C¹` map of period
-  `T` in `t` integrates to zero over a period.
-* `TauCeti.hasDerivAt_intervalIntegral_inner`: the derivative of `s ↦ ∫ₐᵇ ⟪ξ(s, t), η(s, t)⟫ dt`
-  for `C¹` maps `ξ` and `η`, computed under the integral sign.
-* `TauCeti.hasDerivAt_intervalIntegral_norm_sq`: the derivative `∫ₐᵇ 2 ⟪ξ, ∂s ξ⟫ dt` of the slice
-  energy `s ↦ ∫ₐᵇ ‖ξ(s, t)‖² dt` of a `C¹` map.
-* `TauCeti.hasDerivAt_intervalIntegral_two_mul_inner_fderiv`: for a `C²` map, the derivative
-  `∫ₐᵇ 2 (⟪ξ, ∂s² ξ⟫ + ‖∂s ξ‖²) dt` of `s ↦ ∫ₐᵇ 2 ⟪ξ, ∂s ξ⟫ dt`, the second derivative of the
+* {forward}`TauCeti.integral_fderiv_apply_zero_one_eq_zero`: the $`t`-derivative of a $`C^1` map of
+  period $`T` in $`t` integrates to zero over a period.
+* {forward}`TauCeti.hasDerivAt_intervalIntegral_inner`: the derivative of
+  $`s \mapsto \int_a^b \langle \xi(s, t), \eta(s, t) \rangle \, dt` for $`C^1` maps $`\xi` and
+  $`\eta`, computed under the integral sign.
+* {forward}`TauCeti.hasDerivAt_intervalIntegral_norm_sq`: the derivative
+  $`\int_a^b 2 \langle \xi, \partial_s \xi \rangle \, dt` of the slice energy
+  $`s \mapsto \int_a^b \|\xi(s, t)\|^2 \, dt` of a $`C^1` map.
+* {forward}`TauCeti.hasDerivAt_intervalIntegral_two_mul_inner_fderiv`: for a $`C^2` map, the
+  derivative $`\int_a^b 2 (\langle \xi, \partial_s^2 \xi \rangle + \|\partial_s \xi\|^2) \, dt` of
+  $`s \mapsto \int_a^b 2 \langle \xi, \partial_s \xi \rangle \, dt`, the second derivative of the
   slice energy.
-* `TauCeti.setIntegral_norm_add_sq_eq`: over a rectangle `[a₁, b₁] × [a, b]`,
-  `∫ ‖m(s) + w‖² = (b - a) ∫ₛ ‖m‖² + ∫ ‖w‖²` when every slice of `w` integrates to zero.
+* {forward}`TauCeti.setIntegral_norm_add_sq_eq`: over a rectangle $`[a_1, b_1] \times [a, b]`,
+  $`\int \|m(s) + w\|^2 = (b - a) \int_s \|m\|^2 + \int \|w\|^2` when every slice of $`w` integrates
+  to zero.
 -/
 
 public section
@@ -46,8 +53,8 @@ open scoped RealInnerProductSpace
 
 namespace TauCeti
 
-/-- The `t`-derivative of a `C¹` map of period `T` in `t` integrates to zero over a period:
-`∫₀ᵀ ∂t f(s, t) dt = 0`. -/
+/-- The $`t`-derivative of a $`C^1` map of period {lean}`T` in $`t` integrates to zero over a
+period: $`\int_0^T \partial_t f(s, t) \, dt = 0`. -/
 theorem integral_fderiv_apply_zero_one_eq_zero {E W : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup W] [NormedSpace ℝ W] [CompleteSpace W]
     {f : E × ℝ → W} (hf : ContDiff ℝ 1 f) {T : ℝ} (hper : ∀ s t, f (s, t + T) = f (s, t))
@@ -57,9 +64,11 @@ theorem integral_fderiv_apply_zero_one_eq_zero {E W : Type*} [NormedAddCommGroup
     ((continuous_fderiv_apply_slice_right hf s (0, 1)).intervalIntegrable _ _)]
   simpa using congrArg (· - f (s, 0)) (hper s 0)
 
-/-- **Differentiating an integral of inner products along slices.** For `C¹` maps `ξ` and `η`, the
-function `s ↦ ∫ₐᵇ ⟪ξ(s, t), η(s, t)⟫ dt` has derivative
-`∫ₐᵇ (⟪∂s ξ(s, t), η(s, t)⟫ + ⟪ξ(s, t), ∂s η(s, t)⟫) dt`. -/
+/-- *Differentiating an integral of inner products along slices.* For $`C^1` maps {lean}`ξ` and
+{lean}`η`, the function $`s \mapsto \int_a^b \langle \xi(s, t), \eta(s, t) \rangle \, dt` has
+derivative
+$`\int_a^b (\langle \partial_s \xi(s, t), \eta(s, t) \rangle + \langle \xi(s, t), \partial_s \eta(s, t) \rangle) \, dt`.
+-/
 theorem hasDerivAt_intervalIntegral_inner {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] {ξ η : ℝ × ℝ → V} (hξ : ContDiff ℝ 1 ξ) (hη : ContDiff ℝ 1 η)
     (a b s : ℝ) :
@@ -72,8 +81,9 @@ theorem hasDerivAt_intervalIntegral_inner {V : Type*} [NormedAddCommGroup V]
   rw [fderiv_inner_apply ℝ (hξ.differentiable one_ne_zero (s, t))
     (hη.differentiable one_ne_zero (s, t)), add_comm]
 
-/-- **The derivative of the slice energy.** For a `C¹` map `ξ`, the slice energy
-`s ↦ ∫ₐᵇ ‖ξ(s, t)‖² dt` has derivative `∫ₐᵇ 2 ⟪ξ(s, t), ∂s ξ(s, t)⟫ dt`. -/
+/-- *The derivative of the slice energy.* For a $`C^1` map {lean}`ξ`, the slice energy
+$`s \mapsto \int_a^b \|\xi(s, t)\|^2 \, dt` has derivative
+$`\int_a^b 2 \langle \xi(s, t), \partial_s \xi(s, t) \rangle \, dt`. -/
 theorem hasDerivAt_intervalIntegral_norm_sq {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] {ξ : ℝ × ℝ → V} (hξ : ContDiff ℝ 1 ξ) (a b s : ℝ) :
     HasDerivAt (fun s ↦ ∫ t in a..b, ‖ξ (s, t)‖ ^ 2)
@@ -84,9 +94,10 @@ theorem hasDerivAt_intervalIntegral_norm_sq {V : Type*} [NormedAddCommGroup V]
   simp only [real_inner_comm (ξ (s, t))]
   ring
 
-/-- **The second derivative of the slice energy.** For a `C²` map `ξ`, the function
-`s ↦ ∫ₐᵇ 2 ⟪ξ(s, t), ∂s ξ(s, t)⟫ dt` has derivative
-`∫ₐᵇ 2 (⟪ξ(s, t), ∂s² ξ(s, t)⟫ + ‖∂s ξ(s, t)‖²) dt`. -/
+/-- *The second derivative of the slice energy.* For a $`C^2` map {lean}`ξ`, the function
+$`s \mapsto \int_a^b 2 \langle \xi(s, t), \partial_s \xi(s, t) \rangle \, dt` has derivative
+$`\int_a^b 2 (\langle \xi(s, t), \partial_s^2 \xi(s, t) \rangle + \|\partial_s \xi(s, t)\|^2) \, dt`.
+-/
 theorem hasDerivAt_intervalIntegral_two_mul_inner_fderiv {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] {ξ : ℝ × ℝ → V} (hξ : ContDiff ℝ 2 ξ) (a b s : ℝ) :
     HasDerivAt (fun s ↦ ∫ t in a..b, 2 * ⟪ξ (s, t), fderiv ℝ ξ (s, t) (1, 0)⟫)
@@ -100,10 +111,10 @@ theorem hasDerivAt_intervalIntegral_two_mul_inner_fderiv {V : Type*} [NormedAddC
   simp only [real_inner_self_eq_norm_sq]
   ring
 
-/-- **Splitting off a function of the first variable.** If every slice `t ↦ w(s, t)` of the
-continuous map `w` into a real inner product space has integral zero over `[a, b]`, then for every
-continuous `m`, over the rectangle `[a₁, b₁] × [a, b]` with `a ≤ b`,
-`∫ ‖m(s) + w(s, t)‖² = (b - a) ∫ₛ ‖m(s)‖² + ∫ ‖w‖²`. -/
+/-- *Splitting off a function of the first variable.* If every slice $`t \mapsto w(s, t)` of the
+continuous map {lean}`w` into a real inner product space has integral zero over $`[a, b]`, then for
+every continuous {lean}`m`, over the rectangle $`[a_1, b_1] \times [a, b]` with $`a \le b`,
+$`\int \|m(s) + w(s, t)\|^2 = (b - a) \int_s \|m(s)\|^2 + \int \|w\|^2`. -/
 theorem setIntegral_norm_add_sq_eq {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [CompleteSpace V] {m : ℝ → V} {w : ℝ × ℝ → V} {a₁ b₁ a b : ℝ} (hab : a ≤ b)
     (hm : Continuous m) (hw : Continuous w) (hw0 : ∀ s, ∫ t in Icc a b, w (s, t) = 0) :

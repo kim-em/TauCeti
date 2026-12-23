@@ -13,37 +13,44 @@ import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.Analysis.Normed.Operator.Mul
 import TauCeti.Analysis.Calculus.FDeriv.Mul
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of ring inverses
 
-Let `R` be a normed algebra over `𝕜` in which geometric series of small elements are summable, for
-instance a complete one. For an affine family `y ↦ a + Λ y` with `Λ : E →L[𝕜] R`, the ring inverse
-`f y = (a + Λ y)⁻¹` has derivative `h ↦ -f y (Λ h) f y` at every point where `a + Λ y` is a unit
-(`HasFDerivAt.ringInverse`), and its second derivative there has norm at most
-`2 ‖Λ‖² ‖(a + Λ y)⁻¹‖³`, since it is `(h, k) ↦ f y (Λ h) f y (Λ k) f y + f y (Λ k) f y (Λ h) f y`.
-Invertibility is needed only at the evaluation point, because the units of `R` form an open set.
+Let $`R` be a normed algebra over $`\mathbb{k}` in which geometric series of small elements are
+summable, for instance a complete one. For an affine family $`y \mapsto a + \Lambda y` with a
+continuous $`\mathbb{k}`-linear map $`\Lambda` from $`E` to $`R`, the ring inverse
+$`f y = (a + \Lambda y)^{-1}` has derivative $`h \mapsto -f(y)\,\Lambda(h)\,f(y)` at every point
+where $`a + \Lambda y` is a unit ({name}`HasFDerivAt.ringInverse`), and its second derivative there
+has norm at most $`2 \|\Lambda\|^2 \|(a + \Lambda y)^{-1}\|^3`, since it is
+$`(h, k) \mapsto f(y)\,\Lambda(h)\,f(y)\,\Lambda(k)\,f(y) + f(y)\,\Lambda(k)\,f(y)\,\Lambda(h)\,f(y)`.
+Invertibility is needed only at the evaluation point, because the units of $`R` form an open set.
 
-For a Hermitian matrix family `A + Λ y` and a nonreal `z`, the resolvent `(A + Λ y - z)⁻¹` has
-norm at most `|Im z|⁻¹`, so the bound is uniform in `y`. Such uniform bounds on second
-derivatives are what Gaussian interpolation, as in
-`TauCeti.Probability.hasDerivAt_integral_multivariateGaussian_interpolate`, needs to compare the
-expected resolvent traces of random matrices with Gaussian entries of different covariances.
+For a Hermitian matrix family $`A + \Lambda y` and a nonreal $`z`, the resolvent
+$`(A + \Lambda y - z)^{-1}` has norm at most $`|\operatorname{Im} z|^{-1}`, so the bound is uniform
+in $`y`. Such uniform bounds on second derivatives are what Gaussian interpolation, as in
+{name (scope := "TauCeti.Probability.Distributions.Gaussian.Interpolation")}`TauCeti.Probability.hasDerivAt_integral_multivariateGaussian_interpolate`,
+needs to compare the expected resolvent traces of random matrices with Gaussian entries of different
+covariances.
 
-The inverse itself has derivatives of every order controlled by its value: at a unit `x`, the
-`m`-th derivative of `Ring.inverse` has norm at most `m ! ‖x⁻¹‖ ^ (m + 1)`
-(`TauCeti.norm_iteratedFDeriv_ringInverse_le`). Its derivative `h ↦ -x⁻¹ h x⁻¹` is a bilinear
-expression in the inverse, so the Leibniz rule bounds the derivative of order `m + 1` by
-`∑ᵢ (m choose i) (i ! ‖x⁻¹‖ ^ (i + 1)) ((m - i) ! ‖x⁻¹‖ ^ (m - i + 1)) = (m + 1) ! ‖x⁻¹‖ ^ (m + 2)`.
-The bound is uniform over the units with inverses of bounded norm, which is what estimates of
-the derivatives of an inverse map `f⁻¹`, whose derivative is `(Df ∘ f⁻¹)⁻¹`, need.
+The inverse itself has derivatives of every order controlled by its value: at a unit $`x`, the
+$`m`-th derivative of {name}`Ring.inverse` has norm at most $`m! \, \|x^{-1}\|^{m + 1}`
+({forward}`TauCeti.norm_iteratedFDeriv_ringInverse_le`). Its derivative
+$`h \mapsto -x^{-1} h x^{-1}` is a bilinear expression in the inverse, so the Leibniz rule bounds
+the derivative of order $`m + 1` by
+$`\sum_i \binom{m}{i} \left(i! \, \|x^{-1}\|^{i + 1}\right) \left((m - i)! \, \|x^{-1}\|^{m - i + 1}\right) = (m + 1)! \, \|x^{-1}\|^{m + 2}`.
+The bound is uniform over the units with inverses of bounded norm, which is what estimates of the
+derivatives of an inverse map $`f^{-1}`, whose derivative is $`(Df \circ f^{-1})^{-1}`, need.
 
 ## Main results
 
-* `TauCeti.norm_iteratedFDeriv_two_ringInverse_add_le`: the second derivative has norm at most
-  `2 ‖Λ‖² ‖(a + Λ y)⁻¹‖³`.
-* `TauCeti.norm_iteratedFDeriv_ringInverse_le`: the `m`-th derivative of `Ring.inverse` at a unit
-  `x` has norm at most `m ! ‖x⁻¹‖ ^ (m + 1)`.
+* {forward}`TauCeti.norm_iteratedFDeriv_two_ringInverse_add_le`: the second derivative has norm at
+  most $`2 \|\Lambda\|^2 \|(a + \Lambda y)^{-1}\|^3`.
+* {forward}`TauCeti.norm_iteratedFDeriv_ringInverse_le`: the $`m`-th derivative of
+  {name}`Ring.inverse` at a unit $`x` has norm at most $`m! \, \|x^{-1}\|^{m + 1}`.
 -/
 
 public section
@@ -57,8 +64,9 @@ namespace TauCeti
 variable {𝕜 E R : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedRing R] [NormedAlgebra 𝕜 R] [HasSummableGeomSeries R]
 
-/-- **Second derivative of an inverse along an affine family.** At a point where `a + Λ x` is a
-unit, the second derivative of `y ↦ (a + Λ y)⁻¹` has norm at most `2 ‖Λ‖² ‖(a + Λ x)⁻¹‖³`. -/
+/-- *Second derivative of an inverse along an affine family.* At a point where {lean}`a + Λ x` is a
+unit, the second derivative of $`y \mapsto (a + \Lambda y)^{-1}` has norm at most
+$`2 \|\Lambda\|^2 \|(a + \Lambda x)^{-1}\|^3`. -/
 theorem norm_iteratedFDeriv_two_ringInverse_add_le (a : R) (Λ : E →L[𝕜] R) {x : E}
     (hx : IsUnit (a + Λ x)) :
     ‖iteratedFDeriv 𝕜 2 (fun y ↦ Ring.inverse (a + Λ y)) x‖ ≤
@@ -90,8 +98,8 @@ theorem norm_iteratedFDeriv_two_ringInverse_add_le (a : R) (Λ : E →L[𝕜] R)
     _ ≤ (‖f x‖ * (‖f x‖ ^ 2 * ‖Λ‖ * ‖h‖) + ‖f x‖ ^ 2 * ‖Λ‖ * ‖h‖ * ‖f x‖) * ‖Λ‖ := by gcongr
     _ = 2 * ‖Λ‖ ^ 2 * ‖f x‖ ^ 3 * ‖h‖ := by ring
 
-/-- The Leibniz bound for the derivatives of `fderiv Ring.inverse`, which is
-`y ↦ (h ↦ -y⁻¹ h y⁻¹)` on the units: a bilinear expression in the inverse. -/
+/-- The Leibniz bound for the derivatives of {lean}`fderiv 𝕜 (Ring.inverse : R → R)`, which is
+$`y \mapsto (h \mapsto -y^{-1} h y^{-1})` on the units: a bilinear expression in the inverse. -/
 private theorem norm_iteratedFDeriv_fderiv_ringInverse_le (m : ℕ) (x : Rˣ) :
     ‖iteratedFDeriv 𝕜 m (fderiv 𝕜 (Ring.inverse : R → R)) x‖ ≤
       ∑ i ∈ Finset.range (m + 1), (m.choose i : ℝ) *
@@ -122,8 +130,8 @@ private theorem norm_iteratedFDeriv_fderiv_ringInverse_le (m : ℕ) (x : Rˣ) :
   simp_rw [iteratedFDerivWithin_of_isOpen _ hU hx]
   exact mul_le_of_le_one_left (Finset.sum_nonneg fun i _ ↦ by positivity) hB
 
-/-- **Derivatives of the ring inverse.** At a unit `x`, the `m`-th derivative of `Ring.inverse`
-has norm at most `m ! ‖x⁻¹‖ ^ (m + 1)`. -/
+/-- *Derivatives of the ring inverse.* At a unit {lean}`x`, the {lean}`m`-th derivative of
+{name}`Ring.inverse` has norm at most $`m! \, \|x^{-1}\|^{m + 1}`. -/
 theorem norm_iteratedFDeriv_ringInverse_le (m : ℕ) (x : Rˣ) :
     ‖iteratedFDeriv 𝕜 m (Ring.inverse : R → R) x‖ ≤ m ! * ‖(↑x⁻¹ : R)‖ ^ (m + 1) := by
   induction m using Nat.strong_induction_on with

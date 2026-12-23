@@ -6,30 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of an indicator function
 
-Cutting a `Cⁿ` function `f` off along a set `s` keeps it `Cⁿ` when the cut happens where `f` is
-already zero: if the topological support of `f` misses the frontier of `s`, the indicator
-`s.indicator f` is `Cⁿ`. Near a point of the interior of `s` it is `f`, near a point outside the
-closure of `s` it is `0`, and near a point outside `tsupport f` both `f` and the indicator vanish.
-This is the smooth counterpart of Mathlib's `continuous_indicator`.
+Cutting a $`C^n` function $`f` off along a set $`s` keeps it $`C^n` when the cut happens where $`f`
+is already zero: if the topological support of $`f` misses the frontier of $`s`, the indicator
+{name}`Set.indicator` of $`s` and $`f` is $`C^n`. Near a point of the interior of $`s` it is $`f`,
+near a point outside the closure of $`s` it is $`0`, and near a point outside
+$`\operatorname{tsupport}(f)` both $`f` and the indicator vanish. This is the smooth counterpart of
+Mathlib's {name (scope := "Mathlib.Topology.Algebra.Indicator")}`continuous_indicator`.
 
-It is how a smooth compactly supported function on the whole space whose support stays away from
-the frontier of an open set `Ω` is turned into a test function supported in `Ω`. Conversely, a
-function that is `Cⁿ` on an open set `U` and vanishes on `U` off a closed subset of `U` extends by
-zero to a `Cⁿ` function on the whole space. In particular a function that is `Cⁿ` on an open set
-containing its topological support is `Cⁿ` on the whole space.
+It is how a smooth compactly supported function on the whole space whose support stays away from the
+frontier of an open set $`\Omega` is turned into a test function supported in $`\Omega`. Conversely,
+a function that is $`C^n` on an open set $`U` and vanishes on $`U` off a closed subset of $`U`
+extends by zero to a $`C^n` function on the whole space. In particular a function that is $`C^n` on
+an open set containing its topological support is $`C^n` on the whole space.
 
 ## Main declarations
 
-* `ContDiff.indicator_of_disjoint_frontier`: the indicator of a `Cⁿ` function along a set whose
-  frontier misses its support is `Cⁿ`.
-* `ContDiffOn.contDiff_indicator_of_isClosed`: the extension by zero off an open set `U` of a
-  function that is `Cⁿ` on `U` and vanishes on `U` off a closed subset of `U` is `Cⁿ`.
-* `ContDiffOn.contDiff_of_tsupport_subset`: a function that is `Cⁿ` on an open set containing its
-  topological support is `Cⁿ`.
+* {forward}`ContDiff.indicator_of_disjoint_frontier`: the indicator of a $`C^n` function along a set
+  whose frontier misses its support is $`C^n`.
+* {forward}`ContDiffOn.contDiff_indicator_of_isClosed`: the extension by zero off an open set $`U`
+  of a function that is $`C^n` on $`U` and vanishes on $`U` off a closed subset of $`U` is $`C^n`.
+* {forward}`ContDiffOn.contDiff_of_tsupport_subset`: a function that is $`C^n` on an open set
+  containing its topological support is $`C^n`.
 -/
 
 public section
@@ -40,8 +44,8 @@ open scoped Topology
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : WithTop ℕ∞} {s : Set E} {f : E → F}
 
-/-- **Smoothness of an indicator.** If `f` is `Cⁿ` and its topological support misses the
-frontier of `s`, then `s.indicator f` is `Cⁿ`. -/
+/-- *Smoothness of an indicator.* If {lean}`f` is $`C^n` and its topological support misses the
+frontier of {lean}`s`, then {lean}`s.indicator f` is $`C^n`. -/
 theorem ContDiff.indicator_of_disjoint_frontier (hf : ContDiff 𝕜 n f)
     (hs : Disjoint (tsupport f) (frontier s)) : ContDiff 𝕜 n (s.indicator f) := by
   refine contDiff_iff_contDiffAt.2 fun x => ?_
@@ -63,8 +67,9 @@ theorem ContDiff.indicator_of_disjoint_frontier (hf : ContDiff 𝕜 n f)
     exact (contDiffAt_const (c := (0 : F))).congr_of_eventuallyEq <|
       (notMem_tsupport_iff_eventuallyEq.1 hx).mono fun y hy => indicator_apply_eq_zero.2 fun _ => hy
 
-/-- **Extension by zero.** If `f` is `Cⁿ` on an open set `U` and vanishes on `U` off a closed set
-`K ⊆ U`, then its extension by zero `U.indicator f` is `Cⁿ` on the whole space. -/
+/-- *Extension by zero.* If {lean}`f` is $`C^n` on an open set {lean}`U` and vanishes on {lean}`U`
+off a closed set $`K \subseteq U`, then its extension by zero {lean}`U.indicator f` is $`C^n` on the
+whole space. -/
 theorem ContDiffOn.contDiff_indicator_of_isClosed {U K : Set E} (hf : ContDiffOn 𝕜 n f U)
     (hU : IsOpen U) (hK : IsClosed K) (hKU : K ⊆ U) (hfK : U ∩ Function.support f ⊆ K) :
     ContDiff 𝕜 n (U.indicator f) := by
@@ -78,8 +83,8 @@ theorem ContDiffOn.contDiff_indicator_of_isClosed {U K : Set E} (hf : ContDiffOn
       mem_of_superset (hK.isOpen_compl.mem_nhds fun h => hx (hKU h)) fun y hy =>
         indicator_apply_eq_zero.2 fun hyU => Function.notMem_support.1 fun h => hy (hfK ⟨hyU, h⟩)
 
-/-- **Smoothness near the support suffices.** A function that is `Cⁿ` on an open set `U`
-containing its topological support is `Cⁿ` on the whole space, with no condition off `U`. -/
+/-- *Smoothness near the support suffices.* A function that is $`C^n` on an open set {lean}`U`
+containing its topological support is $`C^n` on the whole space, with no condition off {lean}`U`. -/
 theorem ContDiffOn.contDiff_of_tsupport_subset {U : Set E} (hf : ContDiffOn 𝕜 n f U)
     (hU : IsOpen U) (h : tsupport f ⊆ U) : ContDiff 𝕜 n f :=
   indicator_eq_self.2 ((subset_tsupport f).trans h) ▸ hf.contDiff_indicator_of_isClosed hU

@@ -9,23 +9,28 @@ public import TauCeti.Analysis.Calculus.ACL.Fubini
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Gluing
 import TauCeti.Data.Fin.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.AddMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Locality of `ACL` and `ACL^p` maps
+# Locality of $`\mathrm{ACL}` and $`\mathrm{ACL}^p` maps
 
-A map which is `ACL` near every point of a set `Ω ⊆ ℝⁿ` is `ACL` on `Ω`
-(`TauCeti.isACLOn_of_locally_isACLOn`), and likewise for `ACL^p`
-(`TauCeti.isACLpOn_of_locally_isACLpOn`). Together with `TauCeti.IsACLOn.mono` and
-`TauCeti.IsACLpOn.mono`, this shows that `ACL` and `ACL^p` are local properties.
+A map which is $`\mathrm{ACL}` near every point of a set $`\Omega \subseteq \mathbb{R}^n` is
+$`\mathrm{ACL}` on $`\Omega` ({forward}`TauCeti.isACLOn_of_locally_isACLOn`), and likewise for
+$`\mathrm{ACL}^p` ({forward}`TauCeti.isACLpOn_of_locally_isACLpOn`). Together with
+{name}`TauCeti.IsACLOn.mono` and {name}`TauCeti.IsACLpOn.mono`, this shows that $`\mathrm{ACL}` and
+$`\mathrm{ACL}^p` are local properties.
 
-The proof for a closed box `Q = Π_j [a_j, b_j] ⊆ Ω` and a direction `i` cuts `Q` into a uniform
-grid with `N` cells per side, fine enough (by the Lebesgue number lemma) that each cell lies in an
-open set on whose intersection with `Ω` the map is `ACL`. On each grid box the line functions are
-absolutely continuous on its `i`-th edge through almost every point. The line function through a
-point depends only on the coordinates other than the `i`-th, so by Fubini over the common face
-(`TauCeti.ae_restrict_coordinateBox_iff_of_face`) the same holds through almost every point of
-each grid box in the same column. Gluing the `N` edges of a column
-(`AbsolutelyContinuousOnInterval.of_subdivision`) gives absolute continuity on `[aᵢ, bᵢ]`.
+The proof for a closed box $`Q = \Pi_j [a_j, b_j] \subseteq \Omega` and a direction $`i` cuts $`Q`
+into a uniform grid with $`N` cells per side, fine enough (by the Lebesgue number lemma) that each
+cell lies in an open set on whose intersection with $`\Omega` the map is $`\mathrm{ACL}`. On each
+grid box the line functions are absolutely continuous on its $`i`-th edge through almost every
+point. The line function through a point depends only on the coordinates other than the $`i`-th, so
+by Fubini over the common face ({name}`TauCeti.ae_restrict_coordinateBox_iff_of_face`) the same
+holds through almost every point of each grid box in the same column. Gluing the $`N` edges of a
+column ({name}`AbsolutelyContinuousOnInterval.of_subdivision`) gives absolute continuity on
+$`[a_i, b_i]`.
 -/
 
 public section
@@ -39,10 +44,11 @@ namespace TauCeti
 
 variable {n : ℕ} {F : Type*} [NormedAddCommGroup F]
 
-/-- **A fine grid.** If every point of a closed box `Q = Π_j [a_j, b_j]` with `a_j < b_j` for all
-`j` has an open neighbourhood `U` such that `u` is `ACL` on `Q ∩ U`, then for some `N > 0` each cell
-`Π_j [a_j + β_j w_j, a_j + (β_j + 1) w_j]`, `w_j = (b_j - a_j) / N`, `β_j < N`, of the uniform grid
-lies in a set on which `u` is `ACL`. -/
+/-- *A fine grid.* If every point of a closed box $`Q = \Pi_j [a_j, b_j]` with $`a_j < b_j` for all
+$`j` has an open neighbourhood $`U` such that {lean}`u` is $`\mathrm{ACL}` on $`Q \cap U`, then for
+some $`N > 0` each cell $`\Pi_j [a_j + \beta_j w_j, a_j + (\beta_j + 1) w_j]`,
+$`w_j = (b_j - a_j) / N`, $`\beta_j < N`, of the uniform grid lies in a set on which {lean}`u` is
+$`\mathrm{ACL}`. -/
 private theorem exists_grid_of_locally_isACLOn {u : EuclideanSpace ℝ (Fin (n + 1)) → F}
     {a b : Fin (n + 1) → ℝ} (hab : ∀ j, a j < b j)
     (h : ∀ x ∈ coordinateBox a b, ∃ U, IsOpen U ∧ x ∈ U ∧ IsACLOn u (coordinateBox a b ∩ U)) :
@@ -91,10 +97,10 @@ private theorem exists_grid_of_locally_isACLOn {u : EuclideanSpace ℝ (Fin (n +
     constructor <;> nlinarith [hwδ j, this.1, this.2]
   simpa using hx hz'
 
-/-- **Locality of the line condition.** If every point of a closed box `Q = Π_j [a_j, b_j]` with
-`a_j < b_j` for all `j` has an open neighbourhood `U` such that `u` is `ACL` on `Q ∩ U`, then, in
-each direction `i`, the line function of `u` is absolutely continuous on `[aᵢ, bᵢ]` through almost
-every point of `Q`. -/
+/-- *Locality of the line condition.* If every point of a closed box $`Q = \Pi_j [a_j, b_j]` with
+$`a_j < b_j` for all $`j` has an open neighbourhood $`U` such that {lean}`u` is $`\mathrm{ACL}` on
+$`Q \cap U`, then, in each direction {lean}`i`, the line function of {lean}`u` is absolutely
+continuous on $`[a_i, b_i]` through almost every point of $`Q`. -/
 theorem ae_absolutelyContinuousOnInterval_lineFunction_of_locally_isACLOn
     {u : EuclideanSpace ℝ (Fin (n + 1)) → F} {a b : Fin (n + 1) → ℝ} (hab : ∀ j, a j < b j)
     (h : ∀ x ∈ coordinateBox a b, ∃ U, IsOpen U ∧ x ∈ U ∧ IsACLOn u (coordinateBox a b ∩ U))
@@ -148,8 +154,9 @@ theorem ae_absolutelyContinuousOnInterval_lineFunction_of_locally_isACLOn
     exact mem_iUnion.2 ⟨β, mem_coordinateBox.2 fun j ↦ by simpa [hlo, hhi] using hβ j⟩
   exact ae_restrict_of_ae_restrict_of_subset hcover ((ae_restrict_iUnion_iff _ _).2 hcell_ae)
 
-/-- **Locality of `ACL`.** If every point of `Ω ⊆ ℝⁿ` has an open neighbourhood `U` such that `u`
-is `ACL` on `Ω ∩ U`, then `u` is `ACL` on `Ω`. -/
+/-- *Locality of $`\mathrm{ACL}`.* If every point of $`\Omega \subseteq \mathbb{R}^n` has an open
+neighbourhood $`U` such that {lean}`u` is $`\mathrm{ACL}` on $`\Omega \cap U`, then {lean}`u` is
+$`\mathrm{ACL}` on {lean}`Ω`. -/
 theorem isACLOn_of_locally_isACLOn {u : EuclideanSpace ℝ (Fin n) → F}
     {Ω : Set (EuclideanSpace ℝ (Fin n))}
     (h : ∀ x ∈ Ω, ∃ U, IsOpen U ∧ x ∈ U ∧ IsACLOn u (Ω ∩ U)) : IsACLOn u Ω where
@@ -164,8 +171,9 @@ theorem isACLOn_of_locally_isACLOn {u : EuclideanSpace ℝ (Fin n) → F}
         (fun x hx ↦ (h x (hQ hx)).imp fun _ ⟨hUo, hxU, hU⟩ ↦
           ⟨hUo, hxU, hU.mono (inter_subset_inter_left _ hQ)⟩) i
 
-/-- **Locality of `ACL^p`.** If every point of `Ω ⊆ ℝⁿ` has an open neighbourhood `U` such that `u`
-is `ACL^p` on `Ω ∩ U`, then `u` is `ACL^p` on `Ω`. -/
+/-- *Locality of $`\mathrm{ACL}^p`.* If every point of $`\Omega \subseteq \mathbb{R}^n` has an open
+neighbourhood $`U` such that {lean}`u` is $`\mathrm{ACL}^p` on $`\Omega \cap U`, then {lean}`u` is
+$`\mathrm{ACL}^p` on {lean}`Ω`. -/
 theorem isACLpOn_of_locally_isACLpOn [NormedSpace ℝ F] {u : EuclideanSpace ℝ (Fin n) → F}
     {p : ℝ≥0∞} {Ω : Set (EuclideanSpace ℝ (Fin n))}
     (h : ∀ x ∈ Ω, ∃ U, IsOpen U ∧ x ∈ U ∧ IsACLpOn u p (Ω ∩ U)) : IsACLpOn u p Ω where

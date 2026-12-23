@@ -6,30 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.ContinuousAlternatingMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of continuous alternating maps
 
 ## Applied to vectors, one of which vanishes
 
-Let `f : E → F [⋀^ι]→L[𝕜] G` and `g : ι → E → F` be differentiable at `x`. Mathlib's
-`fderiv_continuousAlternatingMap_apply_apply` expands the derivative of
-`z ↦ f z (g · z)` at `x` by the Leibniz rule into one term differentiating `f` and one term for
-each `g i`. If `g i₀ x = 0`, every term which still evaluates an alternating map on the vector
-`g i₀ x` vanishes, and only the term differentiating `g i₀` survives
-(`TauCeti.fderiv_continuousAlternatingMap_apply_apply_of_eq_zero`).
+Let $`f` from $`E` to the continuous $`\Bbbk`-linear alternating maps from $`F^\iota` to $`G` and
+$`g : \iota \to E \to F` be differentiable at $`x`. Mathlib's
+{name}`fderiv_continuousAlternatingMap_apply_apply` expands the derivative of
+$`z \mapsto f z (g \cdot z)` at $`x` by the Leibniz rule into one term differentiating $`f` and one
+term for each $`g(i)`. If $`g i_0 x = 0`, every term which still evaluates an alternating map on the
+vector $`g i_0 x` vanishes, and only the term differentiating $`g i_0` survives
+({forward}`TauCeti.fderiv_continuousAlternatingMap_apply_apply_of_eq_zero`).
 
-This is how, for a two-form `σ` and vector fields `X`, `Y` with `X x = 0`, the derivative of
-`σ(X, Y)` at `x` is `σ_x(DX, Y)`: it computes the Hessian of a function at a critical point through
-its Hamiltonian vector field.
+This is how, for a two-form $`\sigma` and vector fields $`X`, $`Y` with $`X(x) = 0`, the derivative
+of $`\sigma(X, Y)` at $`x` is $`\sigma_x(DX, Y)`: it computes the Hessian of a function at a
+critical point through its Hamiltonian vector field.
 
 ## Pulled back along a varying map
 
-For a family `y ↦ (f y).compContinuousLinearMap (g y)` pulled back along a varying map, the norm
-of its derivative is bounded by those of `f`, `g` and their derivatives
-(`TauCeti.norm_fderiv_continuousAlternatingMapCompContinuousLinearMap_le`), using the bound
-`ContinuousAlternatingMap.norm_fderivCompContinuousLinearMap_le` on the derivative of
-`g ↦ f.compContinuousLinearMap g`.
+For a family {name}`ContinuousAlternatingMap.compContinuousLinearMap` $`(f(y), g(y))` as a function
+of $`y` pulled back along a varying map, the norm of its derivative is bounded by those of $`f`,
+$`g` and their derivatives
+({forward}`TauCeti.norm_fderiv_continuousAlternatingMapCompContinuousLinearMap_le`), using the bound
+{forward}`ContinuousAlternatingMap.norm_fderivCompContinuousLinearMap_le` on the derivative of
+$`g \mapsto f \circ g`.
 -/
 
 public section
@@ -42,8 +47,8 @@ variable {𝕜 ι E F G : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGr
   [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup G]
   [NormedSpace 𝕜 G] [Finite ι] [DecidableEq ι]
 
-/-- **Leibniz rule at a zero of one of the vectors.** If `g i₀` vanishes at `x`, the derivative at
-`x` of `z ↦ f z (g · z)` only differentiates `g i₀`. -/
+/-- *Leibniz rule at a zero of one of the vectors.* If {lean}`g i₀` vanishes at {lean}`x`, the
+derivative at {lean}`x` of $`z \mapsto f z (g \cdot z)` only differentiates {lean}`g i₀`. -/
 theorem fderiv_continuousAlternatingMap_apply_apply_of_eq_zero {f : E → F [⋀^ι]→L[𝕜] G}
     {g : ι → E → F} {x : E} {i₀ : ι} (hf : DifferentiableAt 𝕜 f x)
     (hg : ∀ i, DifferentiableAt 𝕜 (g i) x) (h₀ : g i₀ x = 0) (w : E) :
@@ -61,9 +66,9 @@ variable {𝕜 ι E F G : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGr
   [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup G]
   [NormedSpace 𝕜 G] [Fintype ι] [DecidableEq ι]
 
-/-- **The derivative of pulling back along a linear map.** The derivative
-`f.fderivCompContinuousLinearMap g` of `g ↦ f.compContinuousLinearMap g` at `g` has norm at most
-`k ‖g‖ ^ (k - 1) ‖f‖`, where `k` is the number of arguments. -/
+/-- *The derivative of pulling back along a linear map.* The derivative
+{lean}`f.fderivCompContinuousLinearMap g` of $`g \mapsto f \circ g` at {lean}`g` has norm
+at most $`k \|g\|^{k - 1} \|f\|`, where $`k` is the number of arguments. -/
 theorem norm_fderivCompContinuousLinearMap_le (f : F [⋀^ι]→L[𝕜] G) (g : E →L[𝕜] F) :
     ‖f.fderivCompContinuousLinearMap g‖ ≤
       Fintype.card ι * ‖g‖ ^ (Fintype.card ι - 1) * ‖f‖ := by
@@ -85,10 +90,11 @@ variable {𝕜 ι E F G X : Type*} [NontriviallyNormedField 𝕜] [NormedAddComm
   [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup G]
   [NormedSpace 𝕜 G] [Fintype ι] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
 
-/-- **The derivative of a pulled-back family of alternating maps.** If `f` and `g` are
-differentiable at `x`, the derivative at `x` of `y ↦ (f y).compContinuousLinearMap (g y)`, the
-pullback of `f y` along `g y`, has norm at most
-`‖g x‖ ^ k ‖Df x‖ + k ‖g x‖ ^ (k - 1) ‖f x‖ ‖Dg x‖`, where `k` is the number of arguments. -/
+/-- *The derivative of a pulled-back family of alternating maps.* If {lean}`f` and {lean}`g` are
+differentiable at {lean}`x`, the derivative at {lean}`x` of $`y \mapsto f(y) \circ g(y)`, the
+pullback of $`f(y)` along $`g(y)`, has norm at most
+$`\|g(x)\|^k \|Df(x)\| + k \|g(x)\|^{k - 1} \|f(x)\| \|Dg(x)\|`, where $`k` is the number of
+arguments. -/
 theorem norm_fderiv_continuousAlternatingMapCompContinuousLinearMap_le
     {f : X → F [⋀^ι]→L[𝕜] G} {g : X → E →L[𝕜] F} {x : X} (hf : DifferentiableAt 𝕜 f x)
     (hg : DifferentiableAt 𝕜 g x) :

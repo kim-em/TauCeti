@@ -13,6 +13,8 @@ import Mathlib.Analysis.Calculus.FDeriv.Const
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
+set_option doc.verso true
+
 /-!
 # Integrals of derivatives of Lipschitz functions applied to vector fields
 

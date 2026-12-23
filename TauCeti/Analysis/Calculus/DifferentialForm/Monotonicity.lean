@@ -22,62 +22,70 @@ import TauCeti.Analysis.Calculus.DifferentialForm.Integral
 import TauCeti.Analysis.InnerProductSpace.HodgeStar.AlternatingForm
 import TauCeti.Analysis.Normed.Group.CompactSupport
 import TauCeti.Analysis.Normed.Module.Alternating.Wedge.Uncurry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monotonicity identity for closed two-forms on a Hermitian four-space
 
-Let `V` be a four-dimensional real inner product space with an orthogonal complex structure `J`,
-oriented as a complex space, and let `ω` be its Kähler form, `ω(u, w) = ⟪J u, w⟫`
-(`TauCeti.AlmostComplexStructure.kahlerForm`). For a closed two-form `F` on `V` and a radial
-cutoff `x ↦ φ(‖x‖²)`, this file proves
+Let $`V` be a four-dimensional real inner product space with an orthogonal complex structure $`J`,
+oriented as a complex space, and let $`\omega` be its Kähler form,
+$`\omega(u, w) = \langle J u, w \rangle` ({name}`TauCeti.AlmostComplexStructure.kahlerForm`). For a
+closed two-form $`F` on $`V` and a radial cutoff $`x \mapsto \varphi(\|x\|^2)`, this file proves
 
-`∫ φ(‖x‖²) ⟪ω, F⟫ = ∫ φ'(‖x‖²) (F(x, J x) - ‖x‖² ⟪ω, F⟫)`
+$`\int \varphi(\|x\|^2) \langle \omega, F \rangle = \int \varphi'(\|x\|^2) (F(x, J x) - \|x\|^2 \langle \omega, F \rangle)`
 
-(`TauCeti.integral_mul_inner_kahlerForm_eq`), where `⟪ω, F⟫` is the inner product of two-forms,
-so that `F ∧ ω = ⟪ω, F⟫ vol`. This is the integrated form of Stokes' theorem on balls behind
-Taubes's monotonicity formula for the defect energy of large-parameter Seiberg–Witten solutions.
-The radial primitive `λₓ(v) = ω(x, v) / 2` of `ω` (`ContinuousLinearMap.liouvilleFormCLM`) has
-`dλ = ω`, and integration by parts moves the derivative onto the cutoff:
-`∫ φ(‖x‖²) dλ ∧ F = ∫ λ ∧ d(φ(‖x‖²) F) = ∫ λ ∧ dφ(‖x‖²) ∧ F` for closed `F`. With
-`dφ(‖x‖²) = 2 φ'(‖x‖²) ⟪x, ·⟫` the four-form on the right is
-`φ'(‖x‖²) (J x)^♭ ∧ x^♭ ∧ F = φ'(‖x‖²) ⟪⋆(J x ∧ x), F⟫ vol`, and
-`⋆(x ∧ J x) = ‖x‖² ω - x ∧ J x` (`TauCeti.AlmostComplexStructure.hodgeStar_ιMulti_apply`): for
-a unit vector `x` the star is the complex line orthogonal to `x` and `J x`.
+({forward}`TauCeti.integral_mul_inner_kahlerForm_eq`), where $`\langle \omega, F \rangle` is the
+inner product of two-forms, so that
+$`F \wedge \omega = \langle \omega, F \rangle \operatorname{vol}`. This is the integrated form of
+Stokes' theorem on balls behind Taubes's monotonicity formula for the defect energy of
+large-parameter Seiberg–Witten solutions. The radial primitive $`\lambda_x(v) = \omega(x, v) / 2` of
+$`\omega` ({name}`ContinuousLinearMap.liouvilleFormCLM`) has $`d\lambda = \omega`, and integration
+by parts moves the derivative onto the cutoff:
+$`\int \varphi(\|x\|^2) \, d\lambda \wedge F = \int \lambda \wedge d(\varphi(\|x\|^2) F) = \int \lambda \wedge d\varphi(\|x\|^2) \wedge F`
+for closed $`F`. With $`d\varphi(\|x\|^2) = 2 \varphi'(\|x\|^2) \langle x, \cdot \rangle` the
+four-form on the right is
+$`\varphi'(\|x\|^2) (J x)^\flat \wedge x^\flat \wedge F = \varphi'(\|x\|^2) \langle \star(J x \wedge x), F \rangle \operatorname{vol}`,
+and $`\star(x \wedge J x) = \|x\|^2 \omega - x \wedge J x`
+({name}`TauCeti.AlmostComplexStructure.hodgeStar_ιMulti_apply`): for a unit vector $`x` the star is
+the complex line orthogonal to $`x` and $`J x`.
 
-As `φ` approaches the indicator of `[0, σ²]`, the left side tends to `∫_{B_σ} ⟪ω, F⟫` and the
-right side to `σ / 2` times the integral over the sphere `∂B_σ` of `F(u, J u)`, for `u` a unit
-vector spanning, with `J u`, the complex line orthogonal to the radial one. The value `F(u, J u)`
-is the Hermitian part `B(u, u)` of `F` (`TauCeti.AlmostComplexStructure.hermitianForm`), at most
-`⟪ω, F⟫ / 2 + ‖F⁻‖ / √2` for the anti-self-dual part `F⁻`
-(`TauCeti.AlmostComplexStructure.abs_hermitianForm_apply_self_sub_le`). Hence, for a cutoff
-nonincreasing on `[0, ∞)` (`TauCeti.integral_mul_inner_kahlerForm_le`),
+As $`\varphi` approaches the indicator of $`[0, \sigma^2]`, the left side tends to
+$`\int_{B_\sigma} \langle \omega, F \rangle` and the right side to $`\sigma / 2` times the integral
+over the sphere $`\partial B_{\sigma}` of $`F(u, J u)`, for $`u` a unit vector spanning, with
+$`J u`, the complex line orthogonal to the radial one. The value $`F(u, J u)` is the Hermitian part
+$`B(u, u)` of $`F` ({name}`TauCeti.AlmostComplexStructure.hermitianForm`), at most
+$`\langle \omega, F \rangle / 2 + \|F^-\| / \sqrt{2}` for the anti-self-dual part $`F^-`
+({name}`TauCeti.AlmostComplexStructure.abs_hermitianForm_apply_self_sub_le`). Hence, for a cutoff
+nonincreasing on $`[0, \infty)` ({forward}`TauCeti.integral_mul_inner_kahlerForm_le`),
 
-`∫ φ(‖x‖²) ⟪ω, F⟫ ≤ ∫ (-φ'(‖x‖²)) ‖x‖² (⟪ω, F⟫ / 2 + ‖F⁻‖ / √2)`.
+$`\int \varphi(\|x\|^2) \langle \omega, F \rangle \le \int (-\varphi'(\|x\|^2)) \|x\|^2 (\langle \omega, F \rangle / 2 + \|F^-\| / \sqrt{2})`.
 
-For the real curvature `F = i F_a` of a large-parameter Seiberg–Witten solution in a flat chart,
-`⟪ω, F⟫ / 2` is `(r / 8) (1 - |α|² + |β|²)` up to the forcing term
-(`TauCeti.SeibergWitten.inner_div_two_eq_of_add_hodgeStar_eq`). Taubes's coarse estimates for
-the anti-self-dual part `F⁻`, which are not formalized here, then bound the right side by the
-defect energy. The resulting differential inequality for the defect energy `E(σ)` of the balls
-`B_σ` is the hypothesis
-`E(σ) ≤ (σ / 2) (1 + C σ) (1 + C₁ r^(-1/2)) E'(σ) + K σ⁴`
-of `TauCeti.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_ae_le`, where the factor
-`1 + C σ` accounts for the curvature of the metric. This file proves the flat-chart (`C = 0`)
-cutoff analogue of that inequality before the anti-self-dual estimates are applied; neither those
-estimates nor the passage from cutoffs to balls is made here.
+For the real curvature $`F = i F_a` of a large-parameter Seiberg–Witten solution in a flat chart,
+$`\langle \omega, F \rangle / 2` is $`(r / 8) (1 - |\alpha|^2 + |\beta|^2)` up to the forcing term
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.Curvature")}`TauCeti.SeibergWitten.inner_div_two_eq_of_add_hodgeStar_eq`).
+Taubes's coarse estimates for the anti-self-dual part $`F^-`, which are not formalized here, then
+bound the right side by the defect energy. The resulting differential inequality for the defect
+energy $`E(\sigma)` of the balls $`B_{\sigma}` is the hypothesis
+$`E(\sigma) \le (\sigma / 2) (1 + C \sigma) (1 + C_1 r^{-1/2}) E'(\sigma) + K \sigma^4` of
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Covering")}`TauCeti.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_ae_le`,
+where the factor $`1 + C \sigma` accounts for the curvature of the metric. This file proves the
+flat-chart ($`C = 0`) cutoff analogue of that inequality before the anti-self-dual estimates are
+applied; neither those estimates nor the passage from cutoffs to balls is made here.
 
-Integrals are against the volume of `V`; the orientation of `V` is the one of a positively
-oriented unitary frame `e`, `J e₀ = e₁`, `J e₂ = e₃`.
+Integrals are against the volume of $`V`; the orientation of $`V` is the one of a positively
+oriented unitary frame $`e`, $`J e_0 = e_1`, $`J e_2 = e_3`.
 
 ## Main results
 
-* `TauCeti.integral_mul_inner_kahlerForm_eq`: the monotonicity identity.
-* `TauCeti.integral_mul_inner_kahlerForm_le`: the monotonicity inequality for nonincreasing
+* {forward}`TauCeti.integral_mul_inner_kahlerForm_eq`: the monotonicity identity.
+* {forward}`TauCeti.integral_mul_inner_kahlerForm_le`: the monotonicity inequality for nonincreasing
   cutoffs.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -94,8 +102,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 namespace AlmostComplexStructure
 
-/-- **The radial primitive of the Kähler form**: for an orthogonal `J`, the one-form
-`λₓ(v) = ω(x, v) / 2 = ⟪J x, v⟫ / 2` (`ContinuousLinearMap.liouvilleFormCLM`) has `dλ = ω`. -/
+/-- *The radial primitive of the Kähler form*: for an orthogonal {lean}`J`, the one-form
+$`\lambda_x(v) = \omega(x, v) / 2 = \langle J x, v \rangle / 2`
+({name}`ContinuousLinearMap.liouvilleFormCLM`) has $`d\lambda = \omega`. -/
 theorem extDeriv_liouvilleFormCLM_symplecticForm {J : AlmostComplexStructure V}
     (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫) (x : V) :
     extDeriv (ContinuousLinearMap.liouvilleFormCLM
@@ -120,12 +129,12 @@ open AlmostComplexStructure
 variable [MeasurableSpace V] [BorelSpace V]
 
 include h₀ h₂ in
-/-- **The monotonicity identity.** For a closed `C¹` two-form `F` on a Hermitian four-space and
-a compactly supported `C¹` function `φ`,
+/-- *The monotonicity identity.* For a closed $`C^1` two-form {lean}`F` on a Hermitian four-space
+and a compactly supported $`C^1` function {lean}`φ`,
 
-`∫ φ(‖x‖²) ⟪ω, F⟫ = ∫ φ'(‖x‖²) (F(x, J x) - ‖x‖² ⟪ω, F⟫)`,
+$`\int \varphi(\|x\|^2) \langle \omega, F \rangle = \int \varphi'(\|x\|^2) (F(x, J x) - \|x\|^2 \langle \omega, F \rangle)`,
 
-where `ω` is the Kähler form and `F` is paired with `ω` as a two-vector. -/
+where $`\omega` is the Kähler form and {lean}`F` is paired with $`\omega` as a two-vector. -/
 theorem integral_mul_inner_kahlerForm_eq {F : V → V [⋀^Fin 2]→L[ℝ] ℝ} (hF : ContDiff ℝ 1 F)
     (hdF : ∀ x, extDeriv F x = 0) {φ : ℝ → ℝ} (hφ : ContDiff ℝ 1 φ)
     (hφc : HasCompactSupport φ) :
@@ -184,13 +193,13 @@ theorem integral_mul_inner_kahlerForm_eq {F : V → V [⋀^Fin 2]→L[ℝ] ℝ} 
       smul_eq_mul, wedge_wedge_ofSubsingleton_innerSL_apply h₀ h₂ hkl]
 
 include h₀ h₂ hkl he in
-/-- **The monotonicity inequality.** For a closed `C¹` two-form `F` on a Hermitian four-space and
-a compactly supported `C¹` function `φ` nonincreasing on `[0, ∞)`,
+/-- *The monotonicity inequality.* For a closed $`C^1` two-form {lean}`F` on a Hermitian four-space
+and a compactly supported $`C^1` function {lean}`φ` nonincreasing on $`[0, \infty)`,
 
-`∫ φ(‖x‖²) ⟪ω, F⟫ ≤ ∫ (-φ'(‖x‖²)) ‖x‖² (⟪ω, F⟫ / 2 + ‖F⁻‖ / √2)`,
+$`\int \varphi(\|x\|^2) \langle \omega, F \rangle \le \int (-\varphi'(\|x\|^2)) \|x\|^2 (\langle \omega, F \rangle / 2 + \|F^-\| / \sqrt{2})`,
 
-where `ω` is the Kähler form, `F` is paired with `ω` as a two-vector and
-`F⁻ = (F - ⋆F) / 2` is its anti-self-dual part. -/
+where $`\omega` is the Kähler form, {lean}`F` is paired with $`\omega` as a two-vector and
+$`F^- = (F - \star F) / 2` is its anti-self-dual part. -/
 theorem integral_mul_inner_kahlerForm_le {F : V → V [⋀^Fin 2]→L[ℝ] ℝ} (hF : ContDiff ℝ 1 F)
     (hdF : ∀ x, extDeriv F x = 0) {φ : ℝ → ℝ} (hφ : ContDiff ℝ 1 φ)
     (hφc : HasCompactSupport φ) (hφ' : ∀ t, 0 ≤ t → deriv φ t ≤ 0) :

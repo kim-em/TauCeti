@@ -11,52 +11,62 @@ import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import TauCeti.Analysis.SpecialFunctions.Integrals.HalfLineRational
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.SpecialFunctions.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euclidean Abel transform of a radial profile
 
-The Abel transform of a function `f` on `(0, ∞)` is
-`𝒜f(x) = 2 ∫_x^∞ r (r² - x²)^(-1/2) f(r) dr`. It is the projection onto a line of the radial
-function `y ↦ f(|y|)` on the Euclidean plane: the substitution `r² = s² + x²` gives
-`𝒜f(x) = 2 ∫_0^∞ f(√(s² + x²)) ds`, the integral of `f(|·|)` along the line at distance `|x|` from
-the origin. The Abel transform of real hyperbolic space, `TauCeti.abelTransform`, has another
-kernel.
+The Abel transform of a function $`f` on $`(0, \infty)` is
+$`\mathcal{A}f(x) = 2 \int_x^\infty r (r^2 - x^2)^{-1/2} f(r) \, dr`. It is the projection onto a
+line of the radial function $`y \mapsto f(|y|)` on the Euclidean plane: the substitution
+$`r^2 = s^2 + x^2` gives $`\mathcal{A}f(x) = 2 \int_0^\infty f(\sqrt{s^2 + x^2}) \, ds`, the
+integral of $`f(|\cdot|)` along the line at distance $`|x|` from the origin. The Abel transform of
+real hyperbolic space,
+{name (scope := "TauCeti.Geometry.Hyperbolic.AbelTransform.Basic")}`TauCeti.abelTransform`, has
+another kernel.
 
-The classical definition is for `x > 0`. In Mathlib's convention the real power of exponent `-1/2`
-of a nonpositive number is `0`, so for `x < 0` the part `r ≤ |x|` of the range of integration does
-not contribute and the transform is an even function on `ℝ`. No integrability is assumed below:
-where the integral diverges the transform is `0` by convention, and the identities hold with that
-value.
+The classical definition is for $`x > 0`. In Mathlib's convention the real power of exponent $`-1/2`
+of a nonpositive number is $`0`, so for $`x < 0` the part $`r \le |x|` of the range of integration
+does not contribute and the transform is an even function on $`\mathbb{R}`. No integrability is
+assumed below: where the integral diverges the transform is $`0` by convention, and the identities
+hold with that value.
 
 ## Main definitions
 
-* `TauCeti.euclideanAbelTransform`: the Abel transform `𝒜f`.
+* {forward}`TauCeti.euclideanAbelTransform`: the Abel transform $`\mathcal{A}f`.
 
 ## Main results
 
-* `TauCeti.euclideanAbelTransform_eq_integral_sqrt`: `𝒜f(x) = 2 ∫_0^∞ f(√(s² + x²)) ds`.
-* `TauCeti.euclideanAbelTransform_congr`: `𝒜f(x)` depends only on the values of `f` on `(|x|, ∞)`.
-* `TauCeti.euclideanAbelTransform_eq_integral_Ioi`: for `0 ≤ r ≤ x`, `𝒜f(x)` as an integral over
-  `(r, ∞)` against `s f(s)`.
-* `TauCeti.euclideanAbelTransform_neg`, `TauCeti.euclideanAbelTransform_const_smul`: `𝒜f` is even,
-  and `𝒜` commutes with scalar multiplication.
-* `TauCeti.euclideanAbelTransform_exp_neg_mul_sq`: `𝒜[e^(-b r²)](x) = √(π / b) e^(-b x²)`, and its
-  case `b = π`, `TauCeti.euclideanAbelTransform_gaussian`: `e^(-π r²)` is a fixed point.
-* `TauCeti.euclideanAbelTransform_indicator`: the indicator of `[0, a)` has the transform
-  `2 √(a² - x²)`, the length of the chord of the disc of radius `a` at distance `|x|` from the
-  centre, which is `0` for `|x| ≥ a`.
-* `TauCeti.euclideanAbelTransform_inv_sq_add_sq`: `𝒜[(a² + r²)⁻¹](x) = π / √(a² + x²)`.
+* {forward}`TauCeti.euclideanAbelTransform_eq_integral_sqrt`:
+  $`\mathcal{A}f(x) = 2 \int_0^\infty f(\sqrt{s^2 + x^2}) \, ds`.
+* {forward}`TauCeti.euclideanAbelTransform_congr`: $`\mathcal{A}f(x)` depends only on the values of
+  $`f` on $`(|x|, \infty)`.
+* {forward}`TauCeti.euclideanAbelTransform_eq_integral_Ioi`: for $`0 \le r \le x`,
+  $`\mathcal{A}f(x)` as an integral over $`(r, \infty)` against $`s f(s)`.
+* {forward}`TauCeti.euclideanAbelTransform_neg`,
+  {forward}`TauCeti.euclideanAbelTransform_const_smul`: $`\mathcal{A}f` is even, and $`\mathcal{A}`
+  commutes with scalar multiplication.
+* {forward}`TauCeti.euclideanAbelTransform_exp_neg_mul_sq`:
+  $`\mathcal{A}[e^{-b r^2}](x) = \sqrt{\pi / b} e^{-b x^2}`, and its case $`b = \pi`,
+  {forward}`TauCeti.euclideanAbelTransform_gaussian`: $`e^{-\pi r^2}` is a fixed point.
+* {forward}`TauCeti.euclideanAbelTransform_indicator`: the indicator of $`[0, a)` has the transform
+  $`2 \sqrt{a^2 - x^2}`, the length of the chord of the disc of radius $`a` at distance $`|x|` from
+  the centre, which is $`0` for $`|x| \ge a`.
+* {forward}`TauCeti.euclideanAbelTransform_inv_sq_add_sq`:
+  $`\mathcal{A}[(a^2 + r^2)^{-1}](x) = \pi / \sqrt{a^2 + x^2}`.
 
 ## References
 
-* S. R. Deans, *Radon and Abel transforms*, in A. D. Poularikas (ed.), *The Transforms and
+* S. R. Deans, _Radon and Abel transforms_, in A. D. Poularikas (ed.), *The Transforms and
   Applications Handbook*, 3rd ed., CRC Press, 2010, Chapter 8, (8.118c), p. 8-24, and
   (8.130)–(8.134), pp. 8-28–8-29.
-* R. N. Bracewell, *The Fourier Transform and Its Applications*, 2nd ed., McGraw-Hill, 1978,
+* R. N. Bracewell, _The Fourier Transform and Its Applications_, 2nd ed., McGraw-Hill, 1978,
   Chapter 12, pp. 262–265.
-* Adapted from B. Braams, `lean-SFIT` (<https://github.com/bjbraams/lean-SFIT>),
-  `SFIT/FractionalIntegral/AbelTransform.lean` (`abelTransform_gaussian`, `abelTransform_indicator`,
-  `abelTransform_inv_sq_add_sq`).
+* Adapted from B. Braams, lean-SFIT ({url}`https://github.com/bjbraams/lean-SFIT`), the file
+  SFIT/FractionalIntegral/AbelTransform.lean (abelTransform\_gaussian, abelTransform\_indicator,
+  abelTransform\_inv\_sq\_add\_sq).
 -/
 
 public section
@@ -68,20 +78,21 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The **Abel transform** of a radial profile `f`,
-`𝒜f(x) = 2 ∫_x^∞ r (r² - x²)^(-1/2) f(r) dr`. It is meant for `x > 0` and is `0` by convention
-where the integral diverges. -/
+/-- The *Abel transform* of a radial profile {lean}`f`,
+$`\mathcal{A}f(x) = 2 \int_x^\infty r (r^2 - x^2)^{-1/2} f(r) \, dr`. It is meant for $`x > 0` and
+is $`0` by convention where the integral diverges. -/
 noncomputable def euclideanAbelTransform (f : ℝ → F) (x : ℝ) : F :=
   (2 : ℝ) • ∫ r in Ioi x, (r * (r ^ 2 - x ^ 2) ^ (-(1 / 2 : ℝ))) • f r
 
-/-- The defining formula of `TauCeti.euclideanAbelTransform`. -/
+/-- The defining formula of {name}`TauCeti.euclideanAbelTransform`. -/
 theorem euclideanAbelTransform_def (f : ℝ → F) (x : ℝ) :
     euclideanAbelTransform f x =
       (2 : ℝ) • ∫ r in Ioi x, (r * (r ^ 2 - x ^ 2) ^ (-(1 / 2 : ℝ))) • f r :=
   (rfl)
 
-/-- The Abel transform at `x` is the integral of `f(|·|)` along a line at distance `|x|` from the
-origin of the plane: `𝒜f(x) = 2 ∫_0^∞ f(√(s² + x²)) ds`, for every real `x`. -/
+/-- The Abel transform at {lean}`x` is the integral of $`f(|\cdot|)` along a line at distance $`|x|`
+from the origin of the plane: $`\mathcal{A}f(x) = 2 \int_0^\infty f(\sqrt{s^2 + x^2}) \, ds`, for
+every real {lean}`x`. -/
 theorem euclideanAbelTransform_eq_integral_sqrt (f : ℝ → F) (x : ℝ) :
     euclideanAbelTransform f x = (2 : ℝ) • ∫ s in Ioi 0, f √(s ^ 2 + x ^ 2) := by
   -- the weight vanishes for `x < r ≤ |x|`
@@ -112,7 +123,8 @@ theorem euclideanAbelTransform_eq_integral_sqrt (f : ℝ → F) (x : ℝ) :
     field_simp
   simp only [smul_smul, hweight, one_smul]
 
-/-- The Abel transform at `x` depends only on the values of the function on `(|x|, ∞)`. -/
+/-- The Abel transform at {lean}`x` depends only on the values of the function on $`(|x|, \infty)`.
+-/
 theorem euclideanAbelTransform_congr {f g : ℝ → F} {x : ℝ} (h : EqOn f g (Ioi |x|)) :
     euclideanAbelTransform f x = euclideanAbelTransform g x := by
   rw [euclideanAbelTransform_eq_integral_sqrt, euclideanAbelTransform_eq_integral_sqrt]
@@ -136,8 +148,9 @@ theorem euclideanAbelTransform_const_smul {𝕜 : Type*} [NormedDivisionRing �
       (map_real_smul (DistribSMul.toAddMonoidHom F c) (continuous_const_smul c) r v).symm⟩
   simp only [euclideanAbelTransform_eq_integral_sqrt, integral_smul, smul_comm (2 : ℝ) c]
 
-/-- For `0 ≤ r ≤ x` the Abel transform is an integral over `(r, ∞)`,
-`𝒜f(x) = 2 ∫_r^∞ (s² - x²)^(-1/2) s f(s) ds`, since `√(s² - x²) = 0` for `r < s ≤ x`. -/
+/-- For $`0 \le r \le x` the Abel transform is an integral over $`(r, \infty)`,
+$`\mathcal{A}f(x) = 2 \int_r^\infty (s^2 - x^2)^{-1/2} s f(s) \, ds`, since $`\sqrt{s^2 - x^2} = 0`
+for $`r < s \le x`. -/
 theorem euclideanAbelTransform_eq_integral_Ioi {r x : ℝ} (hr : 0 ≤ r) (hrx : r ≤ x)
     (f : ℝ → F) :
     euclideanAbelTransform f x = (2 : ℝ) • ∫ s in Ioi r, (√(s ^ 2 - x ^ 2))⁻¹ • (s • f s) := by
@@ -152,8 +165,8 @@ theorem euclideanAbelTransform_eq_integral_Ioi {r x : ℝ} (hr : 0 ≤ r) (hrx :
 
 /-! ### Transform pairs -/
 
-/-- The Abel transform of a Gaussian: `𝒜[e^(-b r²)](x) = √(π / b) e^(-b x²)`. For `b ≤ 0` the
-integral diverges and both sides are `0` by convention. -/
+/-- The Abel transform of a Gaussian: $`\mathcal{A}[e^{-b r^2}](x) = \sqrt{\pi / b} e^{-b x^2}`. For
+$`b \le 0` the integral diverges and both sides are $`0` by convention. -/
 theorem euclideanAbelTransform_exp_neg_mul_sq (b x : ℝ) :
     euclideanAbelTransform (fun r ↦ Real.exp (-b * r ^ 2)) x =
       √(π / b) * Real.exp (-b * x ^ 2) := by
@@ -164,14 +177,14 @@ theorem euclideanAbelTransform_exp_neg_mul_sq (b x : ℝ) :
     smul_eq_mul]
   ring
 
-/-- The Gaussian `e^(-π r²)` is a fixed point of the Abel transform. -/
+/-- The Gaussian $`e^{-\pi r^2}` is a fixed point of the Abel transform. -/
 theorem euclideanAbelTransform_gaussian (x : ℝ) :
     euclideanAbelTransform (fun r ↦ Real.exp (-(π * r ^ 2))) x = Real.exp (-(π * x ^ 2)) := by
   simpa [Real.pi_ne_zero] using euclideanAbelTransform_exp_neg_mul_sq π x
 
-/-- The Abel transform of the indicator of `[0, a)`, `a ≥ 0`, is `2 √(a² - x²)`, the length of the
-chord of the disc of radius `a` at distance `|x|` from its centre. For `|x| ≥ a` it is `0`, since
-`Real.sqrt` vanishes on nonpositive numbers. -/
+/-- The Abel transform of the indicator of $`[0, a)`, $`a \ge 0`, is $`2 \sqrt{a^2 - x^2}`, the
+length of the chord of the disc of radius {lean}`a` at distance $`|x|` from its centre. For
+$`|x| \ge a` it is $`0`, since {name}`Real.sqrt` vanishes on nonpositive numbers. -/
 theorem euclideanAbelTransform_indicator {a : ℝ} (ha : 0 ≤ a) (x : ℝ) :
     euclideanAbelTransform ((Ico 0 a).indicator fun _ ↦ (1 : ℝ)) x = 2 * √(a ^ 2 - x ^ 2) := by
   have h : EqOn (fun s : ℝ ↦ (Ico 0 a).indicator (fun _ ↦ (1 : ℝ)) √(s ^ 2 + x ^ 2))
@@ -186,8 +199,8 @@ theorem euclideanAbelTransform_indicator {a : ℝ} (ha : 0 ≤ a) (x : ℝ) :
     Real.volume_real_Ioo_of_le (Real.sqrt_nonneg _)]
   simp
 
-/-- The Abel transform of `(a² + r²)⁻¹` is `π / √(a² + x²)`. For `a = x = 0` the integral diverges
-and both sides are `0` by convention. -/
+/-- The Abel transform of $`(a^2 + r^2)^{-1}` is $`\pi / \sqrt{a^2 + x^2}`. For $`a = x = 0` the
+integral diverges and both sides are $`0` by convention. -/
 theorem euclideanAbelTransform_inv_sq_add_sq (a x : ℝ) :
     euclideanAbelTransform (fun r ↦ (a ^ 2 + r ^ 2)⁻¹) x = π / √(a ^ 2 + x ^ 2) := by
   have h (s : ℝ) : (a ^ 2 + √(s ^ 2 + x ^ 2) ^ 2)⁻¹ = (s ^ 2 + √(a ^ 2 + x ^ 2) ^ 2)⁻¹ := by

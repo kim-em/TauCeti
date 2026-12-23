@@ -7,21 +7,27 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Total derivative and derivative of a function of one variable
 
-For a function `f : 𝕜 → F`, the total derivative `fderiv 𝕜 f x` is
-`toSpanSingleton 𝕜 (deriv f x)`, so it vanishes exactly when `deriv f x` does.
+For a function $`f : \mathbb{k} \to F`, the total derivative
+$`\operatorname{fderiv}(\mathbb{k}, f, x)` is
+$`\operatorname{toSpanSingleton}(\mathbb{k}, \operatorname{deriv}(f, x))`, so it vanishes exactly
+when $`\operatorname{deriv}(f, x)` does.
 
-For a map from `ℝ` with a right derivative, the linear-approximation error and the displacement
-from the base point admit bounds on a common right interval. These bounds allow comparison of
-nearby secants using the derivative.
+For a map from $`\mathbb{R}` with a right derivative, the linear-approximation error and the
+displacement from the base point admit bounds on a common right interval. These bounds allow
+comparison of nearby secants using the derivative.
 
 ## Main results
 
-* `TauCeti.fderiv_eq_zero_iff_deriv_eq_zero`: `fderiv 𝕜 f x = 0` if and only if `deriv f x = 0`.
-* `HasDerivWithinAt.exists_pos_norm_sub_smul_le_and_norm_sub_le`: a right derivative gives
+* {forward}`TauCeti.fderiv_eq_zero_iff_deriv_eq_zero`:
+  $`\operatorname{fderiv}(\mathbb{k}, f, x) = 0` if and only if $`\operatorname{deriv}(f, x) = 0`.
+* {forward}`HasDerivWithinAt.exists_pos_norm_sub_smul_le_and_norm_sub_le`: a right derivative gives
   simultaneous bounds on the linear-approximation error and the displacement.
 -/
 
@@ -30,7 +36,8 @@ public section
 namespace TauCeti
 
 /-- The total derivative of a function of one variable vanishes exactly when its derivative does,
-since `fderiv 𝕜 f x` is `toSpanSingleton 𝕜 (deriv f x)`. -/
+since {lean}`fderiv 𝕜 f x` is
+$`\operatorname{toSpanSingleton}(\mathbb{k}, \operatorname{deriv}(f, x))`. -/
 theorem fderiv_eq_zero_iff_deriv_eq_zero {𝕜 F : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : 𝕜 → F} {x : 𝕜} :
     fderiv 𝕜 f x = 0 ↔ deriv f x = 0 := by
@@ -45,7 +52,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- For every positive error tolerance, a right derivative gives a common right interval on
 which the linear-approximation error is bounded by the tolerance times the parameter increment
-and the displacement is bounded by `(‖v‖ + ε) * (s - x)`.
+and the displacement is bounded by $`(\|v\| + \varepsilon) \cdot (s - x)`.
 
 Adapted from Ayush Khaitan's Meeks–Yau corner formalization. -/
 theorem HasDerivWithinAt.exists_pos_norm_sub_smul_le_and_norm_sub_le {γ : ℝ → E} {v : E} {x ε : ℝ}

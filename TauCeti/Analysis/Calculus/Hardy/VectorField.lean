@@ -9,13 +9,16 @@ public import TauCeti.Analysis.Calculus.LineDeriv.Divergence
 import Mathlib.Analysis.Calculus.FDeriv.Pow
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.Topology.Algebra.Module.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector field form of Hardy's inequality
 
-`ContDiff.hardy_vectorField_le` bounds the integral of `(div F - ‖F‖²) u²` by the Dirichlet
-energy of `u`. Integration by parts against `u²` reduces the estimate to a pointwise
-bound on the mixed term `-2 u Du(F)`.
+{forward}`ContDiff.hardy_vectorField_le` bounds the integral of
+$`(\operatorname{div} F - \|F\|^2) u^2` by the Dirichlet energy of $`u`. Integration by parts
+against $`u^2` reduces the estimate to a pointwise bound on the mixed term $`-2 u \, Du(F)`.
 -/
 
 public section
@@ -25,9 +28,9 @@ open MeasureTheory TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **Vector field form of Hardy's inequality.** The potential `div F - ‖F‖²` gives a lower
-bound on the Dirichlet energy of a compactly supported real `C¹` function. The vector field
-only needs to be `C¹` at points of the topological support. -/
+/-- *Vector field form of Hardy's inequality.* The potential $`\operatorname{div} F - \|F\|^2` gives
+a lower bound on the Dirichlet energy of a compactly supported real $`C^1` function. The vector
+field only needs to be $`C^1` at points of the topological support. -/
 theorem ContDiff.hardy_vectorField_le {u : E → ℝ} {F : E → E} (hu : ContDiff ℝ 1 u)
     (hc : HasCompactSupport u) (hF : ∀ x ∈ tsupport u, ContDiffAt ℝ 1 F x) :
     ∫ x, (LinearMap.trace ℝ E (fderiv ℝ F x : E →ₗ[ℝ] E) - ‖F x‖ ^ 2) * u x ^ 2 ∂μ ≤

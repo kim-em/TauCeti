@@ -14,65 +14,76 @@ import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.ContDiff.FTaylorSeries
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity, smoothness, and algebra of the Faà di Bruno composition
 
-The `m`-th coefficient of `q.taylorComp p` is a finite sum, over the ordered partitions of `m`,
-of continuous multilinear expressions in the coefficients of `q` and `p` of order at most `m`.
-It depends only on `q 0, …, q m` and `p 1, …, p m` (`FormalMultilinearSeries.taylorComp_congr`),
-depends continuously and smoothly on those finitely many coefficients (`Filter.Tendsto.taylorComp`,
-`ContDiffWithinAt.taylorComp`, `ContDiffOn.taylorComp`, `ContDiffAt.taylorComp`), distributes over
-sums and products (`FormalMultilinearSeries.add_taylorComp`,
-`FormalMultilinearSeries.prod_taylorComp`), admits `FormalMultilinearSeries.id` as a two-sided unit
-(`FormalMultilinearSeries.taylorComp_id`, `FormalMultilinearSeries.id_taylorComp`), postcomposes
-along the formal Taylor series of continuous linear maps
-(`ContinuousLinearMap.ftaylorSeries_taylorComp`), preserves slot symmetry
-(`FormalMultilinearSeries.taylorComp_comp_perm`), and is associative across arbitrary formal
-multilinear series (`FormalMultilinearSeries.taylorComp_assoc`).
+The $`m`-th coefficient of $`\operatorname{taylorComp}(q, p)` is a finite sum, over the ordered
+partitions of $`m`, of continuous multilinear expressions in the coefficients of $`q` and $`p` of
+order at most $`m`. It depends only on $`q 0, \ldots, q m` and $`p 1, \ldots, p m`
+({forward}`FormalMultilinearSeries.taylorComp_congr`), depends continuously and smoothly on those
+finitely many coefficients ({forward}`Filter.Tendsto.taylorComp`,
+{forward}`ContDiffWithinAt.taylorComp`, {forward}`ContDiffOn.taylorComp`,
+{forward}`ContDiffAt.taylorComp`), distributes over sums and products
+({forward}`FormalMultilinearSeries.add_taylorComp`,
+{forward}`FormalMultilinearSeries.prod_taylorComp`), admits {name}`FormalMultilinearSeries.id` as a
+two-sided unit ({forward}`FormalMultilinearSeries.taylorComp_id`,
+{forward}`FormalMultilinearSeries.id_taylorComp`), postcomposes along the formal Taylor series of
+continuous linear maps ({forward}`ContinuousLinearMap.ftaylorSeries_taylorComp`), preserves slot
+symmetry ({forward}`FormalMultilinearSeries.taylorComp_comp_perm`), and is associative across
+arbitrary formal multilinear series ({forward}`FormalMultilinearSeries.taylorComp_assoc`).
 
-For `0 < m`, the single-block partition `OrderedFinpartition.single m` is the unique ordered
-partition of length `1`, and every other partition has strictly smaller parts
-(`OrderedFinpartition.partSize_lt_of_ne_single`) and length at least `2`
-(`OrderedFinpartition.one_lt_length_of_ne_single`). Consequently, an outer series vanishing in
-orders `2` through `m` reduces `q.taylorComp p m` to its linear term
-(`FormalMultilinearSeries.taylorComp_of_eq_zero`), and when two inner series agree in orders `1`
-through `m - 1`, all nonlinear partition terms cancel in the `m`-th composite coefficient
-(`FormalMultilinearSeries.taylorComp_sub_taylorComp_of_eq_lt_right`). Dually, using the singleton
-partition `OrderedFinpartition.atomic m` (`OrderedFinpartition.length_lt_of_ne_atomic`), when two
-outer series agree in orders `1` through `m - 1`, their composite difference reduces to the atomic
-term (`FormalMultilinearSeries.taylorComp_sub_taylorComp_of_eq_lt_left`). An ordered partition is
-uniquely determined by its unordered family of block ranges
-(`OrderedFinpartition.eq_of_forall_exists_range_emb_eq`), so permutations of `Fin n` act on
-`OrderedFinpartition n` via pushforward (`OrderedFinpartition.mapPerm`,
-`OrderedFinpartition.permEquiv`).
+For $`0 < m`, the single-block partition {forward_lean}`OrderedFinpartition.single m` is the unique
+ordered partition of length $`1`, and every other partition has strictly smaller parts
+({forward}`OrderedFinpartition.partSize_lt_of_ne_single`) and length at least $`2`
+({forward}`OrderedFinpartition.one_lt_length_of_ne_single`). Consequently, an outer series vanishing
+in orders $`2` through $`m` reduces the order-$`m` coefficient of
+{name}`FormalMultilinearSeries.taylorComp` of $`q` and $`p` to its linear term
+({forward}`FormalMultilinearSeries.taylorComp_of_eq_zero`), and when two inner series agree in
+orders $`1` through $`m - 1`, all nonlinear partition terms cancel in the $`m`-th composite
+coefficient ({forward}`FormalMultilinearSeries.taylorComp_sub_taylorComp_of_eq_lt_right`). Dually,
+using the singleton partition {forward_lean}`OrderedFinpartition.atomic m`
+({forward}`OrderedFinpartition.length_lt_of_ne_atomic`), when two outer series agree in orders $`1`
+through $`m - 1`, their composite difference reduces to the atomic term
+({forward}`FormalMultilinearSeries.taylorComp_sub_taylorComp_of_eq_lt_left`). An ordered partition
+is uniquely determined by its unordered family of block ranges
+({forward}`OrderedFinpartition.eq_of_forall_exists_range_emb_eq`), so permutations of
+{forward_lean}`Fin n` act on {forward_lean}`OrderedFinpartition n` via pushforward
+({forward}`OrderedFinpartition.mapPerm`, {forward}`OrderedFinpartition.permEquiv`).
 
-The inductive step in `FormalMultilinearSeries.taylorComp_assoc` splits ordered partitions of
-`m + 1` via `OrderedFinpartition.extendEquiv` and differentiates along lines in formal series
-space; the partition-extension term matching in `curryLeftSeries_taylorComp` is adapted from
-`faaDiBruno_aux1`, `faaDiBruno_aux2`, and `HasFTaylorSeriesUpToOn.comp` in
-`Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno` (Sébastien Gouëzel).
+The inductive step in {forward}`FormalMultilinearSeries.taylorComp_assoc` splits ordered partitions
+of $`m + 1` via {name}`OrderedFinpartition.extendEquiv` and differentiates along lines in formal
+series space; the partition-extension term matching in
+{forward}`FormalMultilinearSeries.curryLeftSeries_taylorComp` is adapted from
+{name (scope := "Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno")}`faaDiBruno_aux1`,
+{name (scope := "Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno")}`faaDiBruno_aux2`, and
+{name}`HasFTaylorSeriesUpToOn.comp` in {module}`Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno`
+(Sébastien Gouëzel).
 
-The same expansion bounds the norm of the `m`-th coefficient
-(`FormalMultilinearSeries.norm_taylorComp_le`): if the coefficients of `p` of orders `1` through
-`m` have norm at most `B`, it is at most `max 1 B ^ m` times the sum, over the ordered partitions
-`c` of `m`, of `‖q c.length‖`. For a composite `g ∘ f` this bounds the `m`-th derivative by the
-derivatives of `g` of order at most `m` (`ContDiffAt.norm_iteratedFDeriv_comp_le_sum`), keeping
-track of each order separately, as needed for changes of variables in Sobolev spaces. In
-particular, a `Cᵐ` function on a proper space composed with a `Cᵐ` map that is bounded together
-with its derivatives of order at most `m` has a bounded `m`-th derivative
-(`ContDiff.exists_norm_iteratedFDeriv_comp_le`).
+The same expansion bounds the norm of the $`m`-th coefficient
+({forward}`FormalMultilinearSeries.norm_taylorComp_le`): if the coefficients of $`p` of orders $`1`
+through $`m` have norm at most $`B`, it is at most $`\max 1 B^m` times the sum, over the ordered
+partitions $`c` of $`m`, of $`\|q(\operatorname{length}(c))\|`. For a composite $`g \circ f` this
+bounds the $`m`-th derivative by the derivatives of $`g` of order at most $`m`
+({forward}`ContDiffAt.norm_iteratedFDeriv_comp_le_sum`), keeping track of each order separately, as
+needed for changes of variables in Sobolev spaces. In particular, a $`C^m` function on a proper
+space composed with a $`C^m` map that is bounded together with its derivatives of order at most $`m`
+has a bounded $`m`-th derivative ({forward}`ContDiff.exists_norm_iteratedFDeriv_comp_le`).
 
-Both bounds hold with derivatives measured in units of a length scale `h ≥ 0`: if
-`h ^ (k - 1) * ‖p k‖ ≤ B` for `1 ≤ k ≤ m`, then `h ^ m * ‖q.taylorComp p m‖` is at most
-`max 1 B ^ m` times the sum of `h ^ c.length * ‖q c.length‖`
-(`FormalMultilinearSeries.pow_mul_norm_taylorComp_le`,
-`ContDiffAt.pow_mul_norm_iteratedFDeriv_comp_le_sum`), because the parts of an ordered partition
-of `m` have sizes adding up to `m`. This is the form needed for changes of charts in semiclassical
-Sobolev norms, where a chart at scale `h` has `h ^ (k - 1) * ‖Dᵏ f‖` bounded rather than `‖Dᵏ f‖`.
-In particular, if `h ^ k * ‖Dᵏ g‖ ≤ A` for `k ≤ m`, then
-`h ^ m * ‖Dᵐ (g ∘ f)‖ ≤ max 1 B ^ m * #{ordered partitions of m} * A`
-(`ContDiffAt.pow_mul_norm_iteratedFDeriv_comp_le`).
+Both bounds hold with derivatives measured in units of a length scale $`h \ge 0`: if
+$`h^{k-1} \|p(k)\| \le B` for $`1 \le k \le m`, then $`h^m \|\operatorname{taylorComp}(q, p, m)\|`
+is at most $`\max 1 B^m` times the sum of
+$`h^{\operatorname{length}(c)} \|q(\operatorname{length}(c))\|`
+({forward}`FormalMultilinearSeries.pow_mul_norm_taylorComp_le`,
+{forward}`ContDiffAt.pow_mul_norm_iteratedFDeriv_comp_le_sum`), because the parts of an ordered
+partition of $`m` have sizes adding up to $`m`. This is the form needed for changes of charts in
+semiclassical Sobolev norms, where a chart at scale $`h` has $`h^{k-1} \|D^k f\|` bounded rather
+than $`\|D^k f\|`. In particular, if $`h^k \|D^k g\| \le A` for $`k \le m`, then
+$`h^m \|D^m (g \circ f)\| \le \max(1, B)^m \cdot \#\{\text{ordered partitions of } m\} \cdot A`
+({forward}`ContDiffAt.pow_mul_norm_iteratedFDeriv_comp_le`).
 -/
 
 public section
@@ -107,7 +118,7 @@ theorem length_lt_of_ne_atomic {n : ℕ} (c : OrderedFinpartition n) (hc : c ≠
     c.length < n :=
   lt_of_le_of_ne c.length_le fun h ↦ hc (c.length_eq_iff.mp h)
 
-/-- The single-block ordered partition of `Fin n` for `0 < n`. -/
+/-- The single-block ordered partition of {lean}`Fin n` for $`0 < n`. -/
 def single (n : ℕ) (hn : 0 < n) : OrderedFinpartition n where
   length := 1
   partSize _ := n
@@ -130,8 +141,8 @@ theorem single_emb (n : ℕ) (hn : 0 < n) (i : Fin (single n hn).length)
     (j : Fin ((single n hn).partSize i)) :
     (single n hn).emb i j = j.cast (single_partSize n hn i) := (rfl)
 
-/-- For `0 < n`, an ordered partition of `Fin n` equals `OrderedFinpartition.single n hn` if and
-only if it has a single part. -/
+/-- For $`0 < n`, an ordered partition of {lean}`Fin n` equals
+{lean}`OrderedFinpartition.single n hn` if and only if it has a single part. -/
 theorem eq_single_iff_length {n : ℕ} (hn : 0 < n) {c : OrderedFinpartition n} :
     c = single n hn ↔ c.length = 1 := by
   refine ⟨fun h ↦ h ▸ rfl, fun hl ↦ ?_⟩
@@ -142,14 +153,14 @@ theorem eq_single_iff_length {n : ℕ} (hn : 0 < n) {c : OrderedFinpartition n} 
   exact OrderedFinpartition.ext (y := single n hn) rfl (heq_of_eq rfl)
     (heq_of_eq <| funext fun i ↦ by rw [Subsingleton.elim i 0]; exact (hm 0).eq_id)
 
-/-- Every partition of a positive `n` other than `OrderedFinpartition.single n hn` has at least two
-parts. -/
+/-- Every partition of a positive {lean}`n` other than {lean}`OrderedFinpartition.single n hn` has
+at least two parts. -/
 theorem one_lt_length_of_ne_single {n : ℕ} (hn : 0 < n) {c : OrderedFinpartition n}
     (hc : c ≠ single n hn) : 1 < c.length := by
   have := c.length_pos hn; have : c.length ≠ 1 := mt (c.eq_single_iff_length hn).mpr hc; omega
 
-/-- Every part of a partition other than `OrderedFinpartition.single n hn` has size strictly less
-than `n`. -/
+/-- Every part of a partition other than {lean}`OrderedFinpartition.single n hn` has size strictly
+less than {lean}`n`. -/
 theorem partSize_lt_of_ne_single {n : ℕ} (hn : 0 < n) {c : OrderedFinpartition n}
     (hc : c ≠ single n hn) (i : Fin c.length) : c.partSize i < n := by
   refine lt_of_le_of_ne (c.partSize_le i) fun hi ↦ hc ((c.eq_single_iff_length hn).mpr ?_)
@@ -159,8 +170,8 @@ theorem partSize_lt_of_ne_single {n : ℕ} (hn : 0 < n) {c : OrderedFinpartition
     (Finset.mem_univ i) (Finset.mem_univ j) (Ne.symm hji)
   have := c.partSize_pos j; rw [c.sum_partSize] at hle; omega
 
-/-- Two ordered partitions of `Fin n` are equal if every block of the first has the same range as
-some block of the second. -/
+/-- Two ordered partitions of {lean}`Fin n` are equal if every block of the first has the same range
+as some block of the second. -/
 theorem eq_of_forall_exists_range_emb_eq {n : ℕ} {c₁ c₂ : OrderedFinpartition n}
     (h : ∀ i, ∃ j, Set.range (c₁.emb i) = Set.range (c₂.emb j)) : c₁ = c₂ := by
   choose f hf using h
@@ -215,8 +226,8 @@ private theorem permMax_injective {n : ℕ} (c : OrderedFinpartition n) (σ : Eq
     (range_permEmb c σ i₁ ▸ ⟨_, rfl⟩ : permMax c σ i₁ ∈ σ '' Set.range (c.emb i₁))
     (range_permEmb c σ i₂ ▸ ⟨_, h.symm⟩ : permMax c σ i₁ ∈ σ '' Set.range (c.emb i₂))
 
-/-- Push forward an ordered partition of `Fin n` along a permutation `σ`, sorting each mapped block
-and reordering the blocks by increasing maximum element. -/
+/-- Push forward an ordered partition of {lean}`Fin n` along a permutation {lean}`σ`, sorting each
+mapped block and reordering the blocks by increasing maximum element. -/
 def mapPerm {n : ℕ} (c : OrderedFinpartition n) (σ : Equiv.Perm (Fin n)) :
     OrderedFinpartition n where
   length := c.length
@@ -239,8 +250,8 @@ def mapPerm {n : ℕ} (c : OrderedFinpartition n) (σ : Equiv.Perm (Fin n)) :
 theorem mapPerm_length {n : ℕ} (c : OrderedFinpartition n) (σ : Equiv.Perm (Fin n)) :
     (c.mapPerm σ).length = c.length := (rfl)
 
-/-- The blocks of `c.mapPerm σ` are the `σ`-images of the blocks of `c`, matched by a bijection of
-part indices that preserves part sizes. -/
+/-- The blocks of {lean}`c.mapPerm σ` are the {lean}`σ`-images of the blocks of {lean}`c`, matched
+by a bijection of part indices that preserves part sizes. -/
 theorem exists_equiv_mapPerm {n : ℕ} (c : OrderedFinpartition n) (σ : Equiv.Perm (Fin n)) :
     ∃ π : Fin (c.mapPerm σ).length ≃ Fin c.length,
       ∀ i, (c.mapPerm σ).partSize i = c.partSize (π i) ∧
@@ -252,8 +263,8 @@ theorem mapPerm_one {n : ℕ} (c : OrderedFinpartition n) : c.mapPerm 1 = c :=
   let ⟨π, hπ⟩ := c.exists_equiv_mapPerm 1
   eq_of_forall_exists_range_emb_eq fun i ↦ ⟨π i, by simpa using (hπ i).2⟩
 
-/-- Pushing forward an ordered partition successively along `σ` and `τ` equals pushing forward
-along `τ * σ`. -/
+/-- Pushing forward an ordered partition successively along {lean}`σ` and {lean}`τ` equals pushing
+forward along $`\tau \cdot \sigma`. -/
 theorem mapPerm_mapPerm {n : ℕ} (c : OrderedFinpartition n) (σ τ : Equiv.Perm (Fin n)) :
     (c.mapPerm σ).mapPerm τ = c.mapPerm (τ * σ) := by
   obtain ⟨π₁, hπ₁⟩ := (c.mapPerm σ).exists_equiv_mapPerm τ
@@ -272,7 +283,8 @@ theorem mapPerm_symm_mapPerm {n : ℕ} (c : OrderedFinpartition n) (σ : Equiv.P
     (c.mapPerm σ.symm).mapPerm σ = c := by
   rw [mapPerm_mapPerm, ← Equiv.Perm.inv_def, mul_inv_cancel, mapPerm_one]
 
-/-- Action of a permutation `σ : Equiv.Perm (Fin n)` as a bijection on `OrderedFinpartition n`. -/
+/-- Action of a permutation {lean}`σ : Equiv.Perm (Fin n)` as a bijection on
+{lean}`OrderedFinpartition n`. -/
 def permEquiv {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     OrderedFinpartition n ≃ OrderedFinpartition n where
   toFun c := c.mapPerm σ
@@ -304,9 +316,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   {H : Type*} [NormedAddCommGroup H] [NormedSpace 𝕜 H]
 
-/-- The `m`-th coefficient of the Taylor composition `q.taylorComp p` is continuous in the
-coefficients of `q` of order at most `m` and of `p` of orders `1` through `m` (the constant
-coefficient of `p` does not enter). -/
+/-- The {lean}`m`-th coefficient of the Taylor composition
+{name}`FormalMultilinearSeries.taylorComp` of $`q` and $`p` is continuous in the coefficients of
+{lean}`q` of order at most {lean}`m` and of {lean}`p` of orders $`1` through {lean}`m` (the constant
+coefficient of {lean}`p` does not enter). -/
 theorem Filter.Tendsto.taylorComp {α : Type*} {l : Filter α}
     {q : α → FormalMultilinearSeries 𝕜 F G} {p : α → FormalMultilinearSeries 𝕜 E F}
     {q₀ : FormalMultilinearSeries 𝕜 F G} {p₀ : FormalMultilinearSeries 𝕜 E F} {m : ℕ}
@@ -320,8 +333,9 @@ theorem Filter.Tendsto.taylorComp {α : Type*} {l : Filter α}
     tendsto_pi_nhds.2 fun i ↦ hp _ (c.partSize_pos i) (c.partSize_le i)
   exact (continuous_eval.tendsto _).comp (hB.prodMk_nhds hP)
 
-/-- The `m`-th coefficient of `y ↦ (q y).taylorComp (p y)` is `C^n` within `s` at `x` whenever the
-coefficients `y ↦ q y k` (`k ≤ m`) and `y ↦ p y k` (`1 ≤ k ≤ m`) are `C^n` within `s` at `x`. -/
+/-- The {lean}`m`-th coefficient of {lean}`fun y ↦ (q y).taylorComp (p y)` is $`C^n` within
+{lean}`s` at {lean}`x` whenever the coefficients $`y \mapsto q y k` ($`k \le m`) and
+$`y \mapsto p y k` ($`1 \le k \le m`) are $`C^n` within {lean}`s` at {lean}`x`. -/
 theorem ContDiffWithinAt.taylorComp {M : Type*} [NormedAddCommGroup M] [NormedSpace 𝕜 M]
     {n : ℕ∞ω} {s : Set M} {x : M}
     {q : M → FormalMultilinearSeries 𝕜 F G} {p : M → FormalMultilinearSeries 𝕜 E F} {m : ℕ}
@@ -334,8 +348,9 @@ theorem ContDiffWithinAt.taylorComp {M : Type*} [NormedAddCommGroup M] [NormedSp
     ((hq c.length c.length_le).prodMk
       (contDiffWithinAt_pi.mpr fun i ↦ hp _ (c.partSize_pos i) (c.partSize_le i)))
 
-/-- The `m`-th coefficient of `x ↦ (q x).taylorComp (p x)` is `C^n` on `s` whenever the
-coefficients `x ↦ q x k` (`k ≤ m`) and `x ↦ p x k` (`1 ≤ k ≤ m`) are `C^n` on `s`. -/
+/-- The {lean}`m`-th coefficient of {lean}`fun x ↦ (q x).taylorComp (p x)` is $`C^n` on {lean}`s`
+whenever the coefficients $`x \mapsto q x k` ($`k \le m`) and $`x \mapsto p x k` ($`1 \le k \le m`)
+are $`C^n` on {lean}`s`. -/
 theorem ContDiffOn.taylorComp {M : Type*} [NormedAddCommGroup M] [NormedSpace 𝕜 M]
     {n : ℕ∞ω} {s : Set M}
     {q : M → FormalMultilinearSeries 𝕜 F G} {p : M → FormalMultilinearSeries 𝕜 E F} {m : ℕ}
@@ -345,7 +360,7 @@ theorem ContDiffOn.taylorComp {M : Type*} [NormedAddCommGroup M] [NormedSpace �
   fun x hx ↦ ContDiffWithinAt.taylorComp (fun k hk ↦ hq k hk x hx)
     (fun k hk₁ hk₂ ↦ hp k hk₁ hk₂ x hx)
 
-/-- Pointwise version of `ContDiffWithinAt.taylorComp`. -/
+/-- Pointwise version of {name}`ContDiffWithinAt.taylorComp`. -/
 theorem ContDiffAt.taylorComp {M : Type*} [NormedAddCommGroup M] [NormedSpace 𝕜 M]
     {n : ℕ∞ω} {x : M}
     {q : M → FormalMultilinearSeries 𝕜 F G} {p : M → FormalMultilinearSeries 𝕜 E F} {m : ℕ}
@@ -358,7 +373,8 @@ theorem ContDiffAt.taylorComp {M : Type*} [NormedAddCommGroup M] [NormedSpace �
 
 namespace FormalMultilinearSeries
 
-/-- The `m`-th coefficient of `q.taylorComp p` depends only on `q 0, …, q m` and `p 1, …, p m`. -/
+/-- The {lean}`m`-th coefficient of $`\operatorname{taylorComp}(q, p)` depends only on
+$`q 0, \ldots, q m` and $`p 1, \ldots, p m`. -/
 theorem taylorComp_congr {q₁ q₂ : FormalMultilinearSeries 𝕜 F G}
     {p₁ p₂ : FormalMultilinearSeries 𝕜 E F} {m : ℕ}
     (hq : ∀ k ≤ m, q₁ k = q₂ k) (hp : ∀ k, 1 ≤ k → k ≤ m → p₁ k = p₂ k) :
@@ -394,7 +410,7 @@ theorem compAlongOrderedFinpartition_atomic (q : FormalMultilinearSeries 𝕜 F 
   exact congrArg (q m) (funext fun i ↦ congrArg (p 1) (funext fun j ↦ by
     rw [Subsingleton.elim j 0]; simp))
 
-/-- The single-block partition term of Taylor composition postcomposes the `m`-th inner
+/-- The single-block partition term of Taylor composition postcomposes the {lean}`m`-th inner
 coefficient with the linear outer coefficient. -/
 @[simp]
 theorem compAlongOrderedFinpartition_single (q : FormalMultilinearSeries 𝕜 F G)
@@ -442,8 +458,8 @@ theorem prod_taylorComp (q₁ : FormalMultilinearSeries 𝕜 F G)
     (by simp [FormalMultilinearSeries.taylorComp, compAlongOrderedFinpartition_apply, sum_apply,
       Prod.snd_sum])
 
-/-- If an outer formal multilinear series vanishes in all orders `2 ≤ k ≤ m`, then for `0 < m` only
-the single-block partition contributes to `q.taylorComp p m`. -/
+/-- If an outer formal multilinear series vanishes in all orders $`2 \le k \le m`, then for $`0 < m`
+only the single-block partition contributes to {lean}`q.taylorComp p m`. -/
 theorem taylorComp_of_eq_zero {q : FormalMultilinearSeries 𝕜 F G}
     (p : FormalMultilinearSeries 𝕜 E F) {m : ℕ} (hm : 0 < m)
     (hq : ∀ k, 2 ≤ k → k ≤ m → q k = 0) :
@@ -459,8 +475,8 @@ theorem taylorComp_of_eq_zero {q : FormalMultilinearSeries 𝕜 F G}
       hq c.length (c.one_lt_length_of_ne_single hm hc) c.length_le]
   · simp
 
-/-- Composing a formal multilinear series on the right with `FormalMultilinearSeries.id` leaves it
-unchanged. -/
+/-- Composing a formal multilinear series on the right with {name}`FormalMultilinearSeries.id`
+leaves it unchanged. -/
 @[simp]
 theorem taylorComp_id (p : FormalMultilinearSeries 𝕜 E F) (x : E) :
     p.taylorComp (FormalMultilinearSeries.id 𝕜 E x) = p := by
@@ -482,8 +498,8 @@ theorem taylorComp_id (p : FormalMultilinearSeries 𝕜 E F) (x : E) :
       simp [OrderedFinpartition.applyOrderedFinpartition_apply, id_apply_of_one_lt _ _ _ hi]
   · simp
 
-/-- Composing `FormalMultilinearSeries.id` on the left with a formal multilinear series `p` gives
-`p` (with constant term matching `p 0 v₀`). -/
+/-- Composing {name}`FormalMultilinearSeries.id` on the left with a formal multilinear series
+{lean}`p` gives {lean}`p` (with constant term matching {lean}`p 0 v₀`). -/
 @[simp]
 theorem id_taylorComp (p : FormalMultilinearSeries 𝕜 E F) (v₀ : Fin 0 → E) :
     (FormalMultilinearSeries.id 𝕜 F (p 0 v₀)).taylorComp p = p := by
@@ -493,8 +509,9 @@ theorem id_taylorComp (p : FormalMultilinearSeries 𝕜 E F) (v₀ : Fin 0 → E
   · rw [taylorComp_of_eq_zero p hm fun k hk _ ↦ id_apply_of_one_lt 𝕜 F (p 0 v₀) hk]
     exact ContinuousMultilinearMap.ext fun _ ↦ by simp
 
-/-- Composing the formal Taylor series of a continuous linear map `L` on the left with a formal
-multilinear series `p` postcomposes every term of `p` with `L`, provided `L y = L (p 0 v₀)`. -/
+/-- Composing the formal Taylor series of a continuous linear map {lean}`L` on the left with a
+formal multilinear series {lean}`p` postcomposes every term of {lean}`p` with {lean}`L`, provided
+{lean}`L y = L (p 0 v₀)`. -/
 theorem _root_.ContinuousLinearMap.ftaylorSeries_taylorComp (L : F →L[𝕜] G)
     (p : FormalMultilinearSeries 𝕜 E F) {y : F} {v₀ : Fin 0 → E} (hy : L y = L (p 0 v₀)) :
     (ftaylorSeries 𝕜 L y).taylorComp p = L.compFormalMultilinearSeries p := by
@@ -507,8 +524,8 @@ theorem _root_.ContinuousLinearMap.ftaylorSeries_taylorComp (L : F →L[𝕜] G)
     exact ContinuousMultilinearMap.ext fun _ ↦ by
       simp [TauCeti.ftaylorSeries_apply, TauCeti.continuousMultilinearCurryFin1_iteratedFDeriv_one]
 
-/-- Composing the formal Taylor series of `Prod.fst` with a product series `p.prod q` recovers
-`p`, regardless of the second coordinate of the base point. -/
+/-- Composing the formal Taylor series of {name}`Prod.fst` with a product series {lean}`p.prod q`
+recovers {lean}`p`, regardless of the second coordinate of the base point. -/
 theorem ftaylorSeries_fst_taylorComp_prod (p : FormalMultilinearSeries 𝕜 E F)
     (q : FormalMultilinearSeries 𝕜 E G) (v₀ : Fin 0 → E) (y : G) :
     (ftaylorSeries 𝕜 (Prod.fst : F × G → F) (p 0 v₀, y)).taylorComp (p.prod q) = p := by
@@ -517,8 +534,8 @@ theorem ftaylorSeries_fst_taylorComp_prod (p : FormalMultilinearSeries 𝕜 E F)
   simp only [ContinuousLinearMap.coe_fst'] at h
   exact h.trans (funext fun _ ↦ ContinuousMultilinearMap.ext fun _ ↦ by simp)
 
-/-- Composing the formal Taylor series of `Prod.snd` with a product series `p.prod q` recovers
-`q`, regardless of the first coordinate of the base point. -/
+/-- Composing the formal Taylor series of {name}`Prod.snd` with a product series {lean}`p.prod q`
+recovers {lean}`q`, regardless of the first coordinate of the base point. -/
 theorem ftaylorSeries_snd_taylorComp_prod (p : FormalMultilinearSeries 𝕜 E F)
     (q : FormalMultilinearSeries 𝕜 E G) (x : F) (v₀ : Fin 0 → E) :
     (ftaylorSeries 𝕜 (Prod.snd : F × G → G) (x, q 0 v₀)).taylorComp (p.prod q) = q := by
@@ -527,9 +544,9 @@ theorem ftaylorSeries_snd_taylorComp_prod (p : FormalMultilinearSeries 𝕜 E F)
   simp only [ContinuousLinearMap.coe_snd'] at h
   exact h.trans (funext fun _ ↦ ContinuousMultilinearMap.ext fun _ ↦ by simp)
 
-/-- When two inner formal multilinear series agree in all positive orders strictly below `m`,
-all nonlinear partition terms in `q.taylorComp p₁ m - q.taylorComp p₂ m` cancel, leaving only the
-single-block term. -/
+/-- When two inner formal multilinear series agree in all positive orders strictly below {lean}`m`,
+all nonlinear partition terms in {lean}`q.taylorComp p₁ m - q.taylorComp p₂ m` cancel, leaving only
+the single-block term. -/
 theorem taylorComp_sub_taylorComp_of_eq_lt_right (q : FormalMultilinearSeries 𝕜 F G)
     {p₁ p₂ : FormalMultilinearSeries 𝕜 E F} {m : ℕ} (hm : 0 < m)
     (hp : ∀ k, 1 ≤ k → k < m → p₁ k = p₂ k) :
@@ -549,9 +566,9 @@ theorem taylorComp_sub_taylorComp_of_eq_lt_right (q : FormalMultilinearSeries �
   exact ContinuousMultilinearMap.ext fun v ↦
     (map_sub (continuousMultilinearCurryFin1 𝕜 F G (q 1)) (p₁ m v) (p₂ m v)).symm
 
-/-- When two outer formal multilinear series agree in all positive orders strictly below `m`, all
-non-atomic partition terms in `q₁.taylorComp p m - q₂.taylorComp p m` cancel, leaving only the
-singleton partition term. -/
+/-- When two outer formal multilinear series agree in all positive orders strictly below {lean}`m`,
+all non-atomic partition terms in {lean}`q₁.taylorComp p m - q₂.taylorComp p m` cancel, leaving only
+the singleton partition term. -/
 theorem taylorComp_sub_taylorComp_of_eq_lt_left {q₁ q₂ : FormalMultilinearSeries 𝕜 F G}
     (p : FormalMultilinearSeries 𝕜 E F) {m : ℕ} (hq : ∀ k, 1 ≤ k → k < m → q₁ k = q₂ k) :
     q₁.taylorComp p m - q₂.taylorComp p m =
@@ -572,9 +589,9 @@ theorem taylorComp_sub_taylorComp_of_eq_lt_left {q₁ q₂ : FormalMultilinearSe
     compAlongOrderedFinpartition_atomic]
   exact ContinuousMultilinearMap.ext fun _ ↦ by simp
 
-/-- Faà di Bruno composition preserves slot symmetry: if every coefficient of `q` and `p` in orders
-`2` through `m` is invariant under slot permutations, then `(q.taylorComp p) m` is invariant under
-slot permutations. -/
+/-- Faà di Bruno composition preserves slot symmetry: if every coefficient of {lean}`q` and
+{lean}`p` in orders $`2` through {lean}`m` is invariant under slot permutations, then
+{lean}`(q.taylorComp p) m` is invariant under slot permutations. -/
 theorem taylorComp_comp_perm (q : FormalMultilinearSeries 𝕜 F G)
     (p : FormalMultilinearSeries 𝕜 E F) {m : ℕ}
     (hq : ∀ k, 2 ≤ k → k ≤ m → ∀ (w : Fin k → F) (π : Equiv.Perm (Fin k)), q k (w ∘ π) = q k w)
@@ -698,11 +715,14 @@ private theorem taylorCompDeriv_taylorComp_right
   rw [hQ0] at h2
   exact (h1.congr_of_eventuallyEq (Filter.Eventually.of_forall fun t ↦ (ih (Q t)).symm)).unique h2
 
-/-- Left-currying a Taylor composite splits into left-currying the outer series and
-differentiating the inner series (`taylorCompDeriv`). The partition-extension term matching via
-`OrderedFinpartition.extendEquiv` (`extendLeft` and `extendMiddle`) is adapted from
-`faaDiBruno_aux1`, `faaDiBruno_aux2`, and `HasFTaylorSeriesUpToOn.comp` in
-`Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno` (Sébastien Gouëzel). -/
+/-- Left-currying a Taylor composite splits into left-currying the outer series and differentiating
+the inner series ({name}`taylorCompDeriv`). The partition-extension term matching via
+{name}`OrderedFinpartition.extendEquiv` ({forward_lean (ns := OrderedFinpartition)}`extendLeft` and
+{forward_lean (ns := OrderedFinpartition)}`extendMiddle`) is adapted from
+{name (scope := "Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno")}`faaDiBruno_aux1`,
+{name (scope := "Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno")}`faaDiBruno_aux2`, and
+{name}`HasFTaylorSeriesUpToOn.comp` in {module}`Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno`
+(Sébastien Gouëzel). -/
 private theorem curryLeftSeries_taylorComp (q : FormalMultilinearSeries 𝕜 F G)
     (p : FormalMultilinearSeries 𝕜 E F) (e : E) :
     curryLeftSeries (q.taylorComp p) e =
@@ -741,7 +761,7 @@ private theorem curryLeftSeries_taylorComp (q : FormalMultilinearSeries 𝕜 F G
     · simp only [hij, ↓reduceDIte, ne_eq, not_false_eq_true, Function.update_of_ne]
       exact FormalMultilinearSeries.congr _ (by simp [hij]) (by simp)
 
-/-- **Associativity of Faà di Bruno composition.** Formal Taylor composition of formal multilinear
+/-- *Associativity of Faà di Bruno composition.* Formal Taylor composition of formal multilinear
 series is associative, with no symmetry or convergence hypotheses. -/
 theorem taylorComp_assoc (r : FormalMultilinearSeries 𝕜 G H)
     (q : FormalMultilinearSeries 𝕜 F G) (p : FormalMultilinearSeries 𝕜 E F) :
@@ -777,13 +797,14 @@ theorem taylorComp_assoc (r : FormalMultilinearSeries 𝕜 G H)
       _ = curryLeftSeries (r.taylorComp (q.taylorComp p)) e m := by
           rw [curryLeftSeries_taylorComp r (q.taylorComp p) e, hp1, add_apply]
 
-/-- **A weighted norm bound for the Faà di Bruno composition.** Let `h ≥ 0`. If the coefficients
-of `p` of orders `1` through `m` satisfy `h ^ (k - 1) * ‖p k‖ ≤ B`, then
-`h ^ m * ‖q.taylorComp p m‖` is at most `max 1 B ^ m` times the sum, over the ordered partitions
-`c` of `m`, of `h ^ c.length * ‖q c.length‖`. The weights balance because the parts of `c` have
-sizes adding up to `m`: `h ^ m = h ^ c.length * ∏ᵢ h ^ (c.partSize i - 1)`. For a composite
-`g ∘ f` this is the chain rule in units of a length scale `h`, and at `h = 1` it is
-`FormalMultilinearSeries.norm_taylorComp_le`. -/
+/-- *A weighted norm bound for the Faà di Bruno composition.* Let $`h \ge 0`. If the coefficients of
+{lean}`p` of orders $`1` through {lean}`m` satisfy $`h^{k-1} \|p(k)\| \le B`, then
+{lean}`h ^ m * ‖q.taylorComp p m‖` is at most {lean}`max 1 B ^ m` times the sum, over the ordered
+partitions $`c` of {lean}`m`, of $`h^{\operatorname{length}(c)} \|q(\operatorname{length}(c))\|`.
+The weights balance because the parts of $`c` have sizes adding up to {lean}`m`:
+$`h^m = h^{\operatorname{length}(c)} \prod_i h^{\operatorname{partSize}(c, i) - 1}`. For a composite
+$`g \circ f` this is the chain rule in units of a length scale {lean}`h`, and at $`h = 1` it is
+{forward}`FormalMultilinearSeries.norm_taylorComp_le`. -/
 theorem pow_mul_norm_taylorComp_le (q : FormalMultilinearSeries 𝕜 F G)
     (p : FormalMultilinearSeries 𝕜 E F) {m : ℕ} {h B : ℝ} (hh : 0 ≤ h)
     (hp : ∀ k, 1 ≤ k → k ≤ m → h ^ (k - 1) * ‖p k‖ ≤ B) :
@@ -817,9 +838,10 @@ theorem pow_mul_norm_taylorComp_le (q : FormalMultilinearSeries 𝕜 F G)
         exact hB.trans (pow_le_pow_right₀ (le_max_left _ _) c.length_le)
     _ = max 1 B ^ m * (h ^ c.length * ‖q c.length‖) := mul_comm _ _
 
-/-- **A norm bound for the Faà di Bruno composition.** If the coefficients of `p` of orders `1`
-through `m` have norm at most `B`, then the `m`-th coefficient of `q.taylorComp p` has norm at
-most `max 1 B ^ m` times the sum, over the ordered partitions `c` of `m`, of `‖q c.length‖`. -/
+/-- *A norm bound for the Faà di Bruno composition.* If the coefficients of {lean}`p` of orders $`1`
+through {lean}`m` have norm at most {lean}`B`, then the {lean}`m`-th coefficient of
+{lean}`q.taylorComp p` has norm at most {lean}`max 1 B ^ m` times the sum, over the ordered
+partitions $`c` of {lean}`m`, of $`\|q(\operatorname{length}(c))\|`. -/
 theorem norm_taylorComp_le (q : FormalMultilinearSeries 𝕜 F G)
     (p : FormalMultilinearSeries 𝕜 E F) {m : ℕ} {B : ℝ}
     (hp : ∀ k, 1 ≤ k → k ≤ m → ‖p k‖ ≤ B) :
@@ -828,8 +850,8 @@ theorem norm_taylorComp_le (q : FormalMultilinearSeries 𝕜 F G)
 
 end FormalMultilinearSeries
 
-/-- Up to the order of smoothness, composing the formal Taylor series of `g ∘ f` with `p` agrees
-with nested Taylor composition via Faà di Bruno and associativity. -/
+/-- Up to the order of smoothness, composing the formal Taylor series of $`g \circ f` with {lean}`p`
+agrees with nested Taylor composition via Faà di Bruno and associativity. -/
 theorem ContDiffAt.ftaylorSeries_comp_taylorComp {M : Type*} [NormedAddCommGroup M]
     [NormedSpace 𝕜 M] {n : ℕ∞ω} {g : F → G} {f : E → F} {x : E}
     (hg : ContDiffAt 𝕜 n g (f x)) (hf : ContDiffAt 𝕜 n f x)
@@ -842,7 +864,7 @@ theorem ContDiffAt.ftaylorSeries_comp_taylorComp {M : Type*} [NormedAddCommGroup
     (fun _ _ _ ↦ rfl)
 
 /-- Up to the order of smoothness, composing the formal Taylor series of a pair map
-`y ↦ (f y, g y)` with `p` is the product of the individual Taylor compositions. -/
+$`y \mapsto (f y, g y)` with {lean}`p` is the product of the individual Taylor compositions. -/
 theorem ContDiffAt.ftaylorSeries_prodMk_taylorComp {M : Type*} [NormedAddCommGroup M]
     [NormedSpace 𝕜 M] {n : ℕ∞ω} {f : E → F} {g : E → G} {x : E}
     (hf : ContDiffAt 𝕜 n f x) (hg : ContDiffAt 𝕜 n g x)
@@ -854,13 +876,15 @@ theorem ContDiffAt.ftaylorSeries_prodMk_taylorComp {M : Type*} [NormedAddCommGro
     (fun k hk ↦ iteratedFDeriv_prodMk hf hg ((Nat.cast_le.mpr hk).trans hm))
     (fun _ _ _ ↦ rfl)
 
-/-- **A weighted norm bound for the derivatives of a composite.** Let `h ≥ 0`. If `g` is `Cᵐ` at
-`f x`, `f` is `Cᵐ` at `x`, and the derivatives of `f` at `x` of orders `1` through `m` satisfy
-`h ^ (k - 1) * ‖Dᵏ f x‖ ≤ B`, then `h ^ m * ‖Dᵐ (g ∘ f) x‖` is at most `max 1 B ^ m` times the sum,
-over the ordered partitions `c` of `m`, of `h ^ c.length * ‖D^(c.length) g (f x)‖`. Read with
-derivatives measured in units of the length scale `h`, this says that a map whose derivatives
-are bounded at that scale changes the scaled derivatives of `g` by a factor depending only on `m`
-and `B`. -/
+/-- *A weighted norm bound for the derivatives of a composite.* Let $`h \ge 0`. If {lean}`g` is
+$`C^m` at {lean}`f x`, {lean}`f` is $`C^m` at {lean}`x`, and the derivatives of {lean}`f` at
+{lean}`x` of orders $`1` through {lean}`m` satisfy $`h^{k-1} \|D^k f(x)\| \le B`, then
+$`h^m \|D^m (g \circ f)(x)\|` is at most {lean}`max 1 B ^ m` times the sum, over the ordered
+partitions $`c` of {lean}`m`, of
+$`h^{\operatorname{length}(c)} \|D^{\operatorname{length}(c)} g(f(x))\|`. Read with derivatives
+measured in units of the length scale {lean}`h`, this says that a map whose derivatives are bounded
+at that scale changes the scaled derivatives of {lean}`g` by a factor depending only on {lean}`m`
+and {lean}`B`. -/
 theorem ContDiffAt.pow_mul_norm_iteratedFDeriv_comp_le_sum {g : F → G} {f : E → F} {x : E}
     {m : ℕ} (hg : ContDiffAt 𝕜 m g (f x)) (hf : ContDiffAt 𝕜 m f x) {h B : ℝ} (hh : 0 ≤ h)
     (hB : ∀ k, 1 ≤ k → k ≤ m → h ^ (k - 1) * ‖iteratedFDeriv 𝕜 k f x‖ ≤ B) :
@@ -870,13 +894,14 @@ theorem ContDiffAt.pow_mul_norm_iteratedFDeriv_comp_le_sum {g : F → G} {f : E 
   rw [iteratedFDeriv_comp hg hf le_rfl]
   exact FormalMultilinearSeries.pow_mul_norm_taylorComp_le _ _ hh hB
 
-/-- **A uniform weighted norm bound for the derivatives of a composite.** Let `h ≥ 0`. If `g` is
-`Cᵐ` at `f x`, `f` is `Cᵐ` at `x`, the derivatives of `f` at `x` of orders `1` through `m` satisfy
-`h ^ (k - 1) * ‖Dᵏ f x‖ ≤ B`, and the derivatives of `g` at `f x` of orders at most `m` satisfy
-`h ^ k * ‖Dᵏ g (f x)‖ ≤ A`, then
-`h ^ m * ‖Dᵐ (g ∘ f) x‖ ≤ max 1 B ^ m * #{ordered partitions of m} * A`. So scaled derivative
-bounds on `g` are carried through a map with derivatives bounded at the same scale, with a factor
-depending only on `m` and `B`. -/
+/-- *A uniform weighted norm bound for the derivatives of a composite.* Let $`h \ge 0`. If {lean}`g`
+is $`C^m` at {lean}`f x`, {lean}`f` is $`C^m` at {lean}`x`, the derivatives of {lean}`f` at
+{lean}`x` of orders $`1` through {lean}`m` satisfy $`h^{k-1} \|D^k f(x)\| \le B`, and the
+derivatives of {lean}`g` at {lean}`f x` of orders at most {lean}`m` satisfy
+$`h^k \|D^k g(f(x))\| \le A`, then
+$`h^m \|D^m (g \circ f)(x)\| \le \max(1, B)^m \cdot \#\{\text{ordered partitions of } m\} \cdot A`.
+So scaled derivative bounds on {lean}`g` are carried through a map with derivatives bounded at the
+same scale, with a factor depending only on {lean}`m` and {lean}`B`. -/
 theorem ContDiffAt.pow_mul_norm_iteratedFDeriv_comp_le {g : F → G} {f : E → F} {x : E}
     {m : ℕ} (hg : ContDiffAt 𝕜 m g (f x)) (hf : ContDiffAt 𝕜 m f x) {h A B : ℝ} (hh : 0 ≤ h)
     (hB : ∀ k, 1 ≤ k → k ≤ m → h ^ (k - 1) * ‖iteratedFDeriv 𝕜 k f x‖ ≤ B)
@@ -888,10 +913,12 @@ theorem ContDiffAt.pow_mul_norm_iteratedFDeriv_comp_le {g : F → G} {f : E → 
   exact mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun c _ ↦ hA _ c.length_le)
     (pow_nonneg (zero_le_one.trans (le_max_left _ _)) _)
 
-/-- **A norm bound for the derivatives of a composite.** If `g` is `Cᵐ` at `f x`, `f` is `Cᵐ` at
-`x`, and the derivatives of `f` at `x` of orders `1` through `m` have norm at most `B`, then the
-`m`-th derivative of `g ∘ f` at `x` has norm at most `max 1 B ^ m` times the sum, over the ordered
-partitions `c` of `m`, of the norms of the derivatives of `g` at `f x` of order `c.length ≤ m`. -/
+/-- *A norm bound for the derivatives of a composite.* If {lean}`g` is $`C^m` at {lean}`f x`,
+{lean}`f` is $`C^m` at {lean}`x`, and the derivatives of {lean}`f` at {lean}`x` of orders $`1`
+through {lean}`m` have norm at most {lean}`B`, then the {lean}`m`-th derivative of $`g \circ f` at
+{lean}`x` has norm at most {lean}`max 1 B ^ m` times the sum, over the ordered partitions $`c` of
+{lean}`m`, of the norms of the derivatives of {lean}`g` at {lean}`f x` of order
+$`\operatorname{length}(c) \le m`. -/
 theorem ContDiffAt.norm_iteratedFDeriv_comp_le_sum {g : F → G} {f : E → F} {x : E} {m : ℕ}
     (hg : ContDiffAt 𝕜 m g (f x)) (hf : ContDiffAt 𝕜 m f x) {B : ℝ}
     (hB : ∀ k, 1 ≤ k → k ≤ m → ‖iteratedFDeriv 𝕜 k f x‖ ≤ B) :
@@ -900,9 +927,10 @@ theorem ContDiffAt.norm_iteratedFDeriv_comp_le_sum {g : F → G} {f : E → F} {
   rw [iteratedFDeriv_comp hg hf le_rfl]
   exact FormalMultilinearSeries.norm_taylorComp_le _ _ hB
 
-/-- **Composites with bounded derivatives.** Let `f` be `Cᵐ`, bounded, with bounded derivatives
-of order at most `m`, and let `g` be `Cᵐ` on a proper space. Then the `m`-th derivative of `g ∘ f`
-is bounded: the derivatives of `g` are bounded on the compact ball containing the range of `f`. -/
+/-- *Composites with bounded derivatives.* Let {lean}`f` be $`C^m`, bounded, with bounded
+derivatives of order at most {lean}`m`, and let {lean}`g` be $`C^m` on a proper space. Then the
+{lean}`m`-th derivative of $`g \circ f` is bounded: the derivatives of {lean}`g` are bounded on the
+compact ball containing the range of {lean}`f`. -/
 theorem ContDiff.exists_norm_iteratedFDeriv_comp_le [ProperSpace F] {g : F → G} {f : E → F}
     {m : ℕ} (hg : ContDiff 𝕜 m g) (hf : ContDiff 𝕜 m f)
     (hb : ∀ n ≤ m, ∃ C, ∀ x, ‖iteratedFDeriv 𝕜 n f x‖ ≤ C) :

@@ -15,87 +15,95 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.FDerivApply
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Symmetric
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Multilinear
 import TauCeti.GroupTheory.Perm.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed iterated derivatives along a subspace and its orthogonal complement
 
-Let `E` be a real inner product space and `V` a subspace of `E` with an orthogonal projection.
-Near a submanifold, after choosing a tube, `V` plays the role of the normal directions and its
-orthogonal complement `Vᗮ` that of the tangent, or horizontal, directions. This file contains the
-pointwise calculus of derivatives split along this decomposition; the mixed semiclassical Sobolev
-norms built from it are in `TauCeti.Analysis.Sobolev.Semiclassical.Mixed`.
+Let $`E` be a real inner product space and $`V` a subspace of $`E` with an orthogonal projection.
+Near a submanifold, after choosing a tube, $`V` plays the role of the normal directions and its
+orthogonal complement $`V^\perp` that of the tangent, or horizontal, directions. This file contains
+the pointwise calculus of derivatives split along this decomposition; the mixed semiclassical
+Sobolev norms built from it are in {module -checked}`TauCeti.Analysis.Sobolev.Semiclassical.Mixed`.
 
-**Mixed derivatives.** For `a ≤ n`, the mixed derivative of order `(a, n - a)` of `f` at `x` is
-the `n`-th derivative `Dⁿ f x` restricted to horizontal vectors in its first `a` slots and to
-normal vectors in the remaining `n - a`:
+*Mixed derivatives.* For $`a \le n`, the mixed derivative of order $`(a, n - a)` of $`f` at $`x` is
+the $`n`-th derivative $`D^n f x` restricted to horizontal vectors in its first $`a` slots and to
+normal vectors in the remaining $`n - a`:
 
-`∂^{a, n - a} f x (m) = Dⁿ f x (P_{Vᗮ} m₀, …, P_{Vᗮ} m_{a-1}, P_V m_a, …, P_V m_{n-1})`
+$`\partial^{a, n - a} f(x)(m) = D^n f(x)(P_{V^\perp} m_0, \ldots, P_{V^\perp} m_{a-1}, P_V m_a, \ldots, P_V m_{n-1})`
 
-(`Submodule.mixedIteratedFDeriv`). It is bounded by the full derivative
-(`Submodule.norm_mixedIteratedFDeriv_le`). Conversely, by the symmetry of iterated derivatives and
-the expansion of each argument into its horizontal and normal parts, the full derivative of a
-`Cⁿ` function is bounded by its mixed derivatives,
-`‖Dⁿ f x‖ ≤ ∑_{a ≤ n} (n choose a) ‖∂^{a, n - a} f x‖`
-(`Submodule.norm_iteratedFDeriv_le_sum_choose_mul_norm_mixedIteratedFDeriv`).
+({forward}`Submodule.mixedIteratedFDeriv`). It is bounded by the full derivative
+({forward}`Submodule.norm_mixedIteratedFDeriv_le`). Conversely, by the symmetry of iterated
+derivatives and the expansion of each argument into its horizontal and normal parts, the full
+derivative of a $`C^n` function is bounded by its mixed derivatives,
+$`\|D^n f(x)\| \le \sum_{a \le n} \binom{n}{a} \|\partial^{a, n - a} f(x)\|`
+({forward}`Submodule.norm_iteratedFDeriv_le_sum_choose_mul_norm_mixedIteratedFDeriv`).
 
-**The normal dilation.** Under the normal dilation `Submodule.normalDilation V t`, which fixes
-`Vᗮ` and multiplies `V` by `t` (`TauCeti.Analysis.InnerProductSpace.Projection.NormalDilation`),
-the mixed derivative of order `(a, n - a)` gains the factor `t ^ (n - a)`: each normal derivative
-contributes a factor `t`, each horizontal one none
-(`Submodule.mixedIteratedFDeriv_comp_normalDilation`, and
-`Submodule.mixedIteratedFDeriv_comp_normalDilation_of_ne_zero`, which needs no smoothness). So
-bounds `h ^ (i - a) ‖∂^{a, i - a} g‖ ≤ B` at the scale `h` become, after the normal dilation by
-`h`, unscaled bounds `‖Dⁱ (g ∘ normalDilation V h)‖ ≤ 2ⁱ B`
-(`Submodule.norm_iteratedFDeriv_comp_normalDilation_le`). Conversely, a cutoff profile
-`y ↦ η (normalDilation V h⁻¹ (y - x))` satisfies such bounds at the scale `h`, with `B` a bound
-on the derivatives of `η`
-(`Submodule.pow_mul_norm_mixedIteratedFDeriv_comp_normalDilation_inv_sub_le`).
+*The normal dilation.* Under the normal dilation {name}`Submodule.normalDilation` of $`V` and $`t`,
+which fixes $`V^\perp` and multiplies $`V` by $`t`
+({module}`TauCeti.Analysis.InnerProductSpace.Projection.NormalDilation`), the mixed derivative of
+order $`(a, n - a)` gains the factor $`t^{n - a}`: each normal derivative contributes a factor $`t`,
+each horizontal one none ({forward}`Submodule.mixedIteratedFDeriv_comp_normalDilation`, and
+{forward}`Submodule.mixedIteratedFDeriv_comp_normalDilation_of_ne_zero`, which needs no smoothness).
+So bounds $`h^{i - a} \|\partial^{a, i - a} g\| \le B` at the scale $`h` become, after the normal
+dilation by $`h`, unscaled bounds $`\|D^i (g \circ \operatorname{normalDilation}(V, h))\| \le 2^i B`
+({forward}`Submodule.norm_iteratedFDeriv_comp_normalDilation_le`). Conversely, a cutoff profile
+$`y \mapsto \eta(\operatorname{normalDilation}(V, h^{-1})(y - x))` satisfies such bounds at the
+scale $`h`, with $`B` a bound on the derivatives of $`\eta`
+({forward}`Submodule.pow_mul_norm_mixedIteratedFDeriv_comp_normalDilation_inv_sub_le`).
 
-**Linearity.** Mixed derivatives commute with negation and scalar multiplication, and with sums
-of functions of class `Cⁿ` (`Submodule.mixedIteratedFDeriv_neg`,
-`Submodule.mixedIteratedFDeriv_const_smul`, `Submodule.mixedIteratedFDeriv_add`,
-`Submodule.mixedIteratedFDeriv_sum`). Left composition with a linear isometry equivalence, such as
-complex conjugation, preserves their norms (`Submodule.norm_mixedIteratedFDeriv_comp_left`).
+*Linearity.* Mixed derivatives commute with negation and scalar multiplication, and with sums of
+functions of class $`C^n` ({forward}`Submodule.mixedIteratedFDeriv_neg`,
+{forward}`Submodule.mixedIteratedFDeriv_const_smul`, {forward}`Submodule.mixedIteratedFDeriv_add`,
+{forward}`Submodule.mixedIteratedFDeriv_sum`). Left composition with a linear isometry equivalence,
+such as complex conjugation, preserves their norms
+({forward}`Submodule.norm_mixedIteratedFDeriv_comp_left`).
 
-**Isometries and the whole space.** Right composition with a linear isometry equivalence `L`
-reads the mixed derivatives along `V` as those along the image `L V`
-(`Submodule.mixedIteratedFDeriv_comp_right`). When every direction is normal, `V = ⊤`, the mixed
-derivative of order `(0, n)` is the full derivative and those with a horizontal slot vanish
-(`Submodule.mixedIteratedFDeriv_top_zero`, `Submodule.mixedIteratedFDeriv_top_eq_zero_of_pos`).
+*Isometries and the whole space.* Right composition with a linear isometry equivalence $`L` reads
+the mixed derivatives along $`V` as those along the image $`L V`
+({forward}`Submodule.mixedIteratedFDeriv_comp_right`). When every direction is normal, $`V = \top`,
+the mixed derivative of order $`(0, n)` is the full derivative and those with a horizontal slot
+vanish ({forward}`Submodule.mixedIteratedFDeriv_top_zero`,
+{forward}`Submodule.mixedIteratedFDeriv_top_eq_zero_of_pos`).
 
-**Derivatives.** A normal derivative `∂_v f`, `v ∈ V`, raises the normal order of a mixed
-derivative by one (`Submodule.mixedIteratedFDeriv_fderiv_apply_of_mem`), and a horizontal
-derivative `∂_e f`, `e ∈ Vᗮ`, raises the horizontal order by one
-(`Submodule.mixedIteratedFDeriv_fderiv_apply_of_mem_orthogonal`). Conversely, the mixed derivatives
-of order `n + 1` are bounded by those of order `n` of the first derivatives along orthonormal
-bases `(bᵢ)` of `V` and `(cₗ)` of `Vᗮ`: expanding the last slot in the basis,
-`‖∂^{a, n + 1 - a} f x‖ ≤ ∑ᵢ ‖∂^{a, n - a} (∂_{bᵢ} f) x‖` for `a ≤ n`, and
-`‖∂^{n + 1, 0} f x‖ ≤ ∑ₗ ‖∂^{n, 0} (∂_{cₗ} f) x‖`
-(`Submodule.norm_mixedIteratedFDeriv_succ_le_sum_of_le`,
-`Submodule.norm_mixedIteratedFDeriv_succ_succ_le_sum`).
+*Derivatives.* A normal derivative $`\partial_v f`, $`v \in V`, raises the normal order of a mixed
+derivative by one ({forward}`Submodule.mixedIteratedFDeriv_fderiv_apply_of_mem`), and a horizontal
+derivative $`\partial_e f`, $`e \in V^\perp`, raises the horizontal order by one
+({forward}`Submodule.mixedIteratedFDeriv_fderiv_apply_of_mem_orthogonal`). Conversely, the mixed
+derivatives of order $`n + 1` are bounded by those of order $`n` of the first derivatives along
+orthonormal bases $`(b_i)` of $`V` and $`(c_l)` of $`V^\perp`: expanding the last slot in the basis,
+$`\|\partial^{a, n + 1 - a} f(x)\| \le \sum_i \|\partial^{a, n - a} (\partial_{b_i} f)(x)\|` for
+$`a \le n`, and $`\|\partial^{n + 1, 0} f(x)\| \le \sum_l \|\partial^{n, 0} (\partial_{c_l} f)(x)\|`
+({forward}`Submodule.norm_mixedIteratedFDeriv_succ_le_sum_of_le`,
+{forward}`Submodule.norm_mixedIteratedFDeriv_succ_succ_le_sum`).
 
 ## Main definitions
 
-* `Submodule.mixedIteratedFDeriv V n a f x`: the mixed derivative of order `(a, n - a)`.
+* {forward}`Submodule.mixedIteratedFDeriv` applied to $`V`, $`n`, $`a`, $`f` and $`x`: the mixed
+  derivative of order $`(a, n - a)`.
 
 ## Main results
 
-* `Submodule.mixedIteratedFDeriv_comp_normalDilation`: the mixed derivative of order
-  `(a, n - a)` of `f ∘ normalDilation V t` is `t ^ (n - a)` times that of `f`.
-* `Submodule.norm_iteratedFDeriv_le_sum_choose_mul_norm_mixedIteratedFDeriv`: the full derivative is
-  bounded by the mixed ones.
-* `Submodule.norm_iteratedFDeriv_comp_normalDilation_le`: bounds on the mixed derivatives, with a
-  factor `t` for each normal derivative, bound the derivatives of `f ∘ normalDilation V t`.
-* `Submodule.mixedIteratedFDeriv_fderiv_apply_of_mem`,
-  `Submodule.mixedIteratedFDeriv_fderiv_apply_of_mem_orthogonal`: normal and horizontal
+* {forward}`Submodule.mixedIteratedFDeriv_comp_normalDilation`: the mixed derivative of order
+  $`(a, n - a)` of $`f \circ \operatorname{normalDilation}(V, t)` is $`t^{n - a}` times that of
+  $`f`.
+* {forward}`Submodule.norm_iteratedFDeriv_le_sum_choose_mul_norm_mixedIteratedFDeriv`: the full
+  derivative is bounded by the mixed ones.
+* {forward}`Submodule.norm_iteratedFDeriv_comp_normalDilation_le`: bounds on the mixed derivatives,
+  with a factor $`t` for each normal derivative, bound the derivatives of
+  $`f \circ \operatorname{normalDilation}(V, t)`.
+* {forward}`Submodule.mixedIteratedFDeriv_fderiv_apply_of_mem`,
+  {forward}`Submodule.mixedIteratedFDeriv_fderiv_apply_of_mem_orthogonal`: normal and horizontal
   derivatives raise the normal and horizontal orders.
-* `Submodule.norm_mixedIteratedFDeriv_succ_le_sum_of_le`,
-  `Submodule.norm_mixedIteratedFDeriv_succ_succ_le_sum`: the mixed derivatives of order `n + 1`
-  are bounded by those of order `n` of the derivatives along orthonormal bases.
+* {forward}`Submodule.norm_mixedIteratedFDeriv_succ_le_sum_of_le`,
+  {forward}`Submodule.norm_mixedIteratedFDeriv_succ_succ_le_sum`: the mixed derivatives of order
+  $`n + 1` are bounded by those of order $`n` of the derivatives along orthonormal bases.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -113,10 +121,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-! ### Mixed derivatives -/
 
-/-- The **mixed derivative** of order `(a, n - a)` of `f` at `x`: the `n`-th derivative of `f` at
-`x` with its first `a` arguments projected to the horizontal subspace `Vᗮ` and its remaining
-`n - a` arguments projected to the normal subspace `V`. For `a ≥ n` every argument is horizontal.
-Its norm is the norm of `Dⁿ f x` on `a` horizontal and `n - a` normal vectors. -/
+/-- The *mixed derivative* of order $`(a, n - a)` of {lean}`f` at {lean}`x`: the {lean}`n`-th
+derivative of {lean}`f` at {lean}`x` with its first {lean}`a` arguments projected to the horizontal
+subspace {lean}`Vᗮ` and its remaining $`n - a` arguments projected to the normal subspace {lean}`V`.
+For $`a \ge n` every argument is horizontal. Its norm is the norm of $`D^n f x` on {lean}`a`
+horizontal and $`n - a` normal vectors. -/
 def mixedIteratedFDeriv (n a : ℕ) (f : E → F) (x : E) :
     ContinuousMultilinearMap ℝ (fun _ : Fin n ↦ E) F :=
   (iteratedFDeriv ℝ n f x).compContinuousLinearMap fun i ↦
@@ -147,7 +156,7 @@ theorem norm_mixedIteratedFDeriv_le (n a : ℕ) (f : E → F) (x : E) :
   · exact Vᗮ.starProjection_norm_le
   · exact V.starProjection_norm_le
 
-/-- The mixed derivatives of a function of class `Cⁿ` depend continuously on the point. -/
+/-- The mixed derivatives of a function of class $`C^n` depend continuously on the point. -/
 theorem continuous_mixedIteratedFDeriv {n : ℕ} {f : E → F} (hf : ContDiff ℝ n f) (a : ℕ) :
     Continuous (V.mixedIteratedFDeriv n a f) :=
   (ContinuousMultilinearMap.compContinuousLinearMapL fun i : Fin n ↦
@@ -166,8 +175,9 @@ theorem mixedIteratedFDeriv_neg (n a : ℕ) (f : E → F) :
   ext x m
   simp [iteratedFDeriv_neg_apply]
 
-/-- Mixed derivatives are homogeneous: `∂^{a, n - a} (c • f) = c • ∂^{a, n - a} f`, with no
-smoothness assumption on `f`. -/
+/-- Mixed derivatives are homogeneous:
+$`\partial^{a, n - a} (c \cdot f) = c \cdot \partial^{a, n - a} f`, with no smoothness assumption on
+{lean}`f`. -/
 theorem mixedIteratedFDeriv_const_smul (n a : ℕ) (c : ℝ) (f : E → F) :
     V.mixedIteratedFDeriv n a (c • f) = c • V.mixedIteratedFDeriv n a f := by
   rcases eq_or_ne c 0 with rfl | hc
@@ -177,7 +187,7 @@ theorem mixedIteratedFDeriv_const_smul (n a : ℕ) (c : ℝ) (f : E → F) :
     (ContinuousLinearEquiv.smulLeft (R₁ := ℝ) (Units.mk0 c hc)).iteratedFDeriv_comp_left
   simp [hD]
 
-/-- Mixed derivatives are additive on functions of class `Cⁿ`. -/
+/-- Mixed derivatives are additive on functions of class $`C^n`. -/
 theorem mixedIteratedFDeriv_add {n : ℕ} {f g : E → F} (hf : ContDiff ℝ n f)
     (hg : ContDiff ℝ n g) (a : ℕ) :
     V.mixedIteratedFDeriv n a (f + g) =
@@ -185,7 +195,7 @@ theorem mixedIteratedFDeriv_add {n : ℕ} {f g : E → F} (hf : ContDiff ℝ n f
   ext x m
   simp [iteratedFDeriv_add_apply hf.contDiffAt hg.contDiffAt]
 
-/-- Mixed derivatives commute with finite sums of functions of class `Cⁿ`. -/
+/-- Mixed derivatives commute with finite sums of functions of class $`C^n`. -/
 theorem mixedIteratedFDeriv_sum {ι : Type*} (s : Finset ι) {n : ℕ} {f : ι → E → F}
     (hf : ∀ i ∈ s, ContDiff ℝ n (f i)) (a : ℕ) :
     V.mixedIteratedFDeriv n a (fun x ↦ ∑ i ∈ s, f i x) =
@@ -215,9 +225,10 @@ theorem norm_mixedIteratedFDeriv_comp_left {G : Type*} [NormedAddCommGroup G]
   rw [hcomp]
   exact LinearIsometry.norm_compContinuousMultilinearMap g.toLinearIsometry _
 
-/-- **Mixed derivatives under a linear isometry.** For a linear isometry equivalence
-`L : E ≃ₗᵢ[ℝ] E'`, the mixed derivatives of `f ∘ L` along `V` are those of `f` along the image
-`L V`, read through `L` in every slot, since `L` carries `V` and `Vᗮ` onto `L V` and `(L V)ᗮ`. -/
+/-- *Mixed derivatives under a linear isometry.* For a linear isometry equivalence
+{lean}`L : E ≃ₗᵢ[ℝ] E'`, the mixed derivatives of $`f \circ L` along {lean}`V` are those of
+{lean}`f` along the image $`L V`, read through {lean}`L` in every slot, since {lean}`L` carries
+{lean}`V` and {lean}`Vᗮ` onto $`L V` and $`(L V)^\perp`. -/
 theorem mixedIteratedFDeriv_comp_right {E' : Type*} [NormedAddCommGroup E']
     [InnerProductSpace ℝ E'] (L : E ≃ₗᵢ[ℝ] E')
     [(V.map (L.toLinearEquiv : E →ₗ[ℝ] E')).HasOrthogonalProjection] (n a : ℕ) (f : E' → F)
@@ -240,16 +251,16 @@ theorem mixedIteratedFDeriv_comp_right {E' : Type*} [NormedAddCommGroup E']
   · simp [starProjection_orthogonal_val, hP]
   · simp [hP]
 
-/-- Along the whole space `⊤`, every direction is normal: the mixed derivative of order `(0, n)` is
-the full derivative. -/
+/-- Along the whole space {lean}`(⊤ : Submodule ℝ E)`, every direction is normal: the mixed
+derivative of order $`(0, n)` is the full derivative. -/
 @[simp]
 theorem mixedIteratedFDeriv_top_zero (n : ℕ) (f : E → F) (x : E) :
     (⊤ : Submodule ℝ E).mixedIteratedFDeriv n 0 f x = iteratedFDeriv ℝ n f x := by
   ext m
   simp [mixedIteratedFDeriv_apply, starProjection_top]
 
-/-- Along the whole space `⊤` there are no horizontal directions: a mixed derivative of positive
-order with a horizontal slot vanishes. -/
+/-- Along the whole space {lean}`(⊤ : Submodule ℝ E)` there are no horizontal directions: a mixed
+derivative of positive order with a horizontal slot vanishes. -/
 theorem mixedIteratedFDeriv_top_eq_zero_of_pos {n a : ℕ} (hn : 0 < n) (ha : 0 < a) (f : E → F)
     (x : E) : (⊤ : Submodule ℝ E).mixedIteratedFDeriv n a f x = 0 := by
   ext m
@@ -257,7 +268,7 @@ theorem mixedIteratedFDeriv_top_eq_zero_of_pos {n a : ℕ} (hn : 0 < n) (ha : 0 
   exact ContinuousMultilinearMap.map_coord_zero _ ⟨0, hn⟩ (by simp [ha])
 
 /-- Dilating the arguments of a multilinear map in the slots of a mixed derivative of order
-`(a, n - a)` gives the factor `t ^ (n - a)`: the `n - a` normal slots each contribute `t`. -/
+$`(a, n - a)` gives the factor $`t^{n - a}`: the $`n - a` normal slots each contribute {lean}`t`. -/
 private theorem map_normalDilation_mixed {n : ℕ}
     (M : ContinuousMultilinearMap ℝ (fun _ : Fin n ↦ E) F) (a : ℕ) (t : ℝ) (m : Fin n → E) :
     M (fun i ↦ V.normalDilation t
@@ -276,9 +287,10 @@ private theorem map_normalDilation_mixed {n : ℕ}
   split_ifs <;> simp only [one_smul, normalDilation_starProjection_orthogonal,
     normalDilation_starProjection]
 
-/-- **Mixed derivatives under the normal dilation.** For `f` of class `Cⁿ`, the mixed derivative
-of order `(a, n - a)` of `f ∘ normalDilation V t` is `t ^ (n - a)` times that of `f` at the
-dilated point: each normal derivative contributes a factor `t`, each horizontal one none. -/
+/-- *Mixed derivatives under the normal dilation.* For {lean}`f` of class $`C^n`, the mixed
+derivative of order $`(a, n - a)` of {lean}`f ∘ normalDilation V t` is $`t^{n - a}` times that of
+{lean}`f` at the dilated point: each normal derivative contributes a factor {lean}`t`, each
+horizontal one none. -/
 theorem mixedIteratedFDeriv_comp_normalDilation {n : ℕ} {f : E → F} (hf : ContDiff ℝ n f)
     (a : ℕ) (t : ℝ) (x : E) :
     V.mixedIteratedFDeriv n a (f ∘ V.normalDilation t) x =
@@ -288,9 +300,10 @@ theorem mixedIteratedFDeriv_comp_normalDilation {n : ℕ} {f : E → F} (hf : Co
     ContinuousMultilinearMap.compContinuousLinearMap_apply, smul_apply,
     mixedIteratedFDeriv_apply, map_normalDilation_mixed]
 
-/-- **Mixed derivatives under an invertible normal dilation.** For `t ≠ 0` and any `f`, with no
-smoothness assumption, the mixed derivative of order `(a, n - a)` of `f ∘ normalDilation V t` is
-`t ^ (n - a)` times that of `f` composed with the dilation. -/
+/-- *Mixed derivatives under an invertible normal dilation.* For $`t \ne 0` and any {lean}`f`, with
+no smoothness assumption, the mixed derivative of order $`(a, n - a)` of
+{lean}`f ∘ normalDilation V t` is $`t^{n - a}` times that of {lean}`f` composed with the dilation.
+-/
 theorem mixedIteratedFDeriv_comp_normalDilation_of_ne_zero (n a : ℕ) (f : E → F) {t : ℝ}
     (ht : t ≠ 0) :
     V.mixedIteratedFDeriv n a (f ∘ V.normalDilation t) =
@@ -303,11 +316,12 @@ theorem mixedIteratedFDeriv_comp_normalDilation_of_ne_zero (n a : ℕ) (f : E �
     normalDilationEquiv_apply, Pi.smul_apply, Function.comp_apply, smul_apply,
     mixedIteratedFDeriv_apply, map_normalDilation_mixed]
 
-/-- **The profile of a localization has mixed semiclassical bounds.** For `h > 0` and a function
-`η` whose derivatives through order `j` are bounded by `B`, the profile
-`y ↦ η (N_{h⁻¹} (y - x))`, with `N_t = normalDilation V t`, of the localization about any centre
-`x` satisfies `h ^ (n - a) ‖∂^{a, n - a} (η (N_{h⁻¹} (· - x)))‖ ≤ B` for `a ≤ n ≤ j`: each normal
-derivative of the profile carries a factor `h⁻¹`, which the weight `h` cancels. -/
+/-- *The profile of a localization has mixed semiclassical bounds.* For $`h > 0` and a function
+{lean}`η` whose derivatives through order {lean}`j` are bounded by {lean}`B`, the profile
+$`y \mapsto \eta (N_{h^{-1}} (y - x))`, with $`N_t = \operatorname{normalDilation}(V, t)`, of the
+localization about any centre {lean}`x` satisfies
+$`h^{n - a} \|\partial^{a, n - a} (\eta(N_{h^{-1}}(\cdot - x)))\| \le B` for $`a \le n \le j`: each
+normal derivative of the profile carries a factor $`h^{-1}`, which the weight {lean}`h` cancels. -/
 theorem pow_mul_norm_mixedIteratedFDeriv_comp_normalDilation_inv_sub_le {j : ℕ} {h B : ℝ}
     {η : E → F} (hh : 0 < h) (hB : ∀ n ≤ j, ∀ y, ‖iteratedFDeriv ℝ n η y‖ ≤ B) (x : E) :
     ∀ n ≤ j, ∀ a ≤ n, ∀ y, h ^ (n - a) *
@@ -322,11 +336,11 @@ theorem pow_mul_norm_mixedIteratedFDeriv_comp_normalDilation_inv_sub_le {j : ℕ
   rw [← mul_assoc, ← mul_pow, mul_inv_cancel₀ hh.ne', one_pow, one_mul]
   exact (V.norm_mixedIteratedFDeriv_le n a η _).trans (hB n hn _)
 
-/-- **The full derivative is bounded by the mixed derivatives.** For `f` of class `Cⁿ` at `x`,
-`‖Dⁿ f x‖ ≤ ∑_{a ≤ n} (n choose a) ‖∂^{a, n - a} f x‖`. Splitting every argument into its horizontal
-and normal parts expands `Dⁿ f x` into `2ⁿ` terms; by the symmetry of `Dⁿ f x`, the term whose
-arguments indexed by a set `S` are horizontal is a value of the mixed derivative of order
-`(#S, n - #S)`. -/
+/-- *The full derivative is bounded by the mixed derivatives.* For {lean}`f` of class $`C^n` at
+{lean}`x`, $`\|D^n f(x)\| \le \sum_{a \le n} \binom{n}{a} \|\partial^{a, n - a} f(x)\|`. Splitting
+every argument into its horizontal and normal parts expands $`D^n f x` into $`2^n` terms; by the
+symmetry of $`D^n f x`, the term whose arguments indexed by a set $`S` are horizontal is a value of
+the mixed derivative of order {forward_lean}`(#S, n - #S)`. -/
 theorem norm_iteratedFDeriv_le_sum_choose_mul_norm_mixedIteratedFDeriv {n : ℕ} {f : E → F}
     {x : E} (hf : ContDiffAt ℝ n f x) :
     ‖iteratedFDeriv ℝ n f x‖ ≤
@@ -361,11 +375,12 @@ theorem norm_iteratedFDeriv_le_sum_choose_mul_norm_mixedIteratedFDeriv {n : ℕ}
     Fintype.card_fin]
   simp only [nsmul_eq_mul]
 
-/-- **Derivatives of a normally dilated field from its mixed derivatives.** For `f` of class `Cⁿ`
-and `t ≥ 0`, if `t ^ (n - a) ‖∂^{a, n - a} f (normalDilation V t x)‖ ≤ B` for every `a ≤ n`, then
-`‖Dⁿ (f ∘ normalDilation V t) x‖ ≤ 2ⁿ B`: bounds on the mixed derivatives in which each normal
-derivative costs a factor `t` bound the derivatives of the field read in the normal coordinate
-rescaled by `t`. -/
+/-- *Derivatives of a normally dilated field from its mixed derivatives.* For {lean}`f` of class
+$`C^n` and $`t \ge 0`, if
+$`t^{n - a} \|\partial^{a, n - a} f(\operatorname{normalDilation}(V, t)(x))\| \le B` for every
+$`a \le n`, then $`\|D^n (f \circ \operatorname{normalDilation}(V, t))(x)\| \le 2^n B`: bounds on
+the mixed derivatives in which each normal derivative costs a factor {lean}`t` bound the derivatives
+of the field read in the normal coordinate rescaled by {lean}`t`. -/
 theorem norm_iteratedFDeriv_comp_normalDilation_le {n : ℕ} {f : E → F} (hf : ContDiff ℝ n f)
     {t B : ℝ} (ht : 0 ≤ t) {x : E}
     (hB : ∀ a ≤ n, t ^ (n - a) * ‖V.mixedIteratedFDeriv n a f (V.normalDilation t x)‖ ≤ B) :
@@ -382,9 +397,10 @@ theorem norm_iteratedFDeriv_comp_normalDilation_le {n : ℕ} {f : E → F} (hf :
     _ = 2 ^ n * B := by
         rw [← sum_mul, ← Nat.cast_sum, Nat.sum_range_choose, Nat.cast_pow, Nat.cast_ofNat]
 
-/-- **A normal derivative raises the normal order.** For `a ≤ n`, `f` of class `Cⁿ⁺¹` at `x` and a
-normal vector `v ∈ V`, the mixed derivative of order `(a, n - a)` of the derivative of `f` along
-`v` is the mixed derivative of order `(a, n + 1 - a)` of `f` with `v` in its last slot. -/
+/-- *A normal derivative raises the normal order.* For $`a \le n`, {lean}`f` of class $`C^{n+1}` at
+{lean}`x` and a normal vector $`v \in V`, the mixed derivative of order $`(a, n - a)` of the
+derivative of {lean}`f` along {lean}`v` is the mixed derivative of order $`(a, n + 1 - a)` of
+{lean}`f` with {lean}`v` in its last slot. -/
 theorem mixedIteratedFDeriv_fderiv_apply_of_mem {n a : ℕ} (ha : a ≤ n) {f : E → F} {x : E}
     (hf : ContDiffAt ℝ (n + 1) f x) {v : E} (hv : v ∈ V) (m : Fin n → E) :
     V.mixedIteratedFDeriv n a (fun y ↦ fderiv ℝ f y v) x m =
@@ -397,10 +413,11 @@ theorem mixedIteratedFDeriv_fderiv_apply_of_mem {n a : ℕ} (ha : a ≤ n) {f : 
   · simp [show ¬n < a by omega, starProjection_eq_self_iff.2 hv]
   · simp
 
-/-- **A horizontal derivative raises the horizontal order.** For `a ≤ n`, `f` of class `Cⁿ⁺¹` at
-`x` and a horizontal vector `e ∈ Vᗮ`, the mixed derivative of order `(a, n - a)` of the derivative
-of `f` along `e` is the mixed derivative of order `(a + 1, n - a)` of `f` with `e` inserted in
-slot `a`, the last horizontal slot. -/
+/-- *A horizontal derivative raises the horizontal order.* For $`a \le n`, {lean}`f` of class
+$`C^{n+1}` at {lean}`x` and a horizontal vector {lean}`e ∈ Vᗮ`, the mixed derivative of order
+$`(a, n - a)` of the derivative of {lean}`f` along {lean}`e` is the mixed derivative of order
+$`(a + 1, n - a)` of {lean}`f` with {lean}`e` inserted in slot {lean}`a`, the last horizontal slot.
+-/
 theorem mixedIteratedFDeriv_fderiv_apply_of_mem_orthogonal {n a : ℕ} (ha : a ≤ n) {f : E → F}
     {x : E} (hf : ContDiffAt ℝ (n + 1) f x) {e : E} (he : e ∈ Vᗮ) (m : Fin n → E) :
     V.mixedIteratedFDeriv n a (fun y ↦ fderiv ℝ f y e) x m =
@@ -428,7 +445,8 @@ theorem mixedIteratedFDeriv_fderiv_apply_of_mem_orthogonal {n a : ℕ} (ha : a �
       simp [w, hk]
 
 /-- The mixed derivatives of a normal derivative:
-`‖∂^{a, n - a} (∂_v f) x‖ ≤ ‖v‖ ‖∂^{a, n + 1 - a} f x‖` for `a ≤ n` and `v ∈ V`. -/
+$`\|\partial^{a, n - a} (\partial_v f)(x)\| \le \|v\| \|\partial^{a, n + 1 - a} f(x)\|` for
+$`a \le n` and $`v \in V`. -/
 theorem norm_mixedIteratedFDeriv_fderiv_apply_le_of_mem {n a : ℕ} (ha : a ≤ n) {f : E → F}
     {x : E} (hf : ContDiffAt ℝ (n + 1) f x) {v : E} (hv : v ∈ V) :
     ‖V.mixedIteratedFDeriv n a (fun y ↦ fderiv ℝ f y v) x‖ ≤
@@ -441,7 +459,8 @@ theorem norm_mixedIteratedFDeriv_fderiv_apply_le_of_mem {n a : ℕ} (ha : a ≤ 
   ring
 
 /-- The mixed derivatives of a horizontal derivative:
-`‖∂^{a, n - a} (∂_e f) x‖ ≤ ‖e‖ ‖∂^{a + 1, n - a} f x‖` for `a ≤ n` and `e ∈ Vᗮ`. -/
+$`\|\partial^{a, n - a} (\partial_e f)(x)\| \le \|e\| \|\partial^{a + 1, n - a} f(x)\|` for
+$`a \le n` and {lean}`e ∈ Vᗮ`. -/
 theorem norm_mixedIteratedFDeriv_fderiv_apply_le_of_mem_orthogonal {n a : ℕ} (ha : a ≤ n)
     {f : E → F} {x : E} (hf : ContDiffAt ℝ (n + 1) f x) {e : E} (he : e ∈ Vᗮ) :
     ‖V.mixedIteratedFDeriv n a (fun y ↦ fderiv ℝ f y e) x‖ ≤
@@ -453,9 +472,10 @@ theorem norm_mixedIteratedFDeriv_fderiv_apply_le_of_mem_orthogonal {n a : ℕ} (
   simp only [Fin.insertNth_apply_same, Fin.insertNth_apply_succAbove]
   ring
 
-/-- **A mixed derivative with a normal last slot is bounded by the normal derivatives.** For
-`a ≤ n`, `f` of class `Cⁿ⁺¹` at `x` and an orthonormal basis `b` of `V`,
-`‖∂^{a, n + 1 - a} f x‖ ≤ ∑ᵢ ‖∂^{a, n - a} (∂_{bᵢ} f) x‖`. -/
+/-- *A mixed derivative with a normal last slot is bounded by the normal derivatives.* For
+$`a \le n`, {lean}`f` of class $`C^{n+1}` at {lean}`x` and an orthonormal basis {lean}`b` of
+{lean}`V`,
+$`\|\partial^{a, n + 1 - a} f(x)\| \le \sum_i \|\partial^{a, n - a} (\partial_{b_i} f)(x)\|`. -/
 theorem norm_mixedIteratedFDeriv_succ_le_sum_of_le {ι : Type*} [Fintype ι] {n a : ℕ} (ha : a ≤ n)
     {f : E → F} {x : E} (hf : ContDiffAt ℝ (n + 1) f x) (b : OrthonormalBasis ι ℝ V) :
     ‖V.mixedIteratedFDeriv (n + 1) a f x‖ ≤
@@ -469,9 +489,9 @@ theorem norm_mixedIteratedFDeriv_succ_le_sum_of_le {ι : Type*} [Fintype ι] {n 
   · simp [show ¬n < a by omega, starProjection_eq_self_iff.2 (V.starProjection_apply_mem _)]
   · simp [Fin.init]
 
-/-- **The horizontal mixed derivative is bounded by the horizontal derivatives.** For `f` of class
-`Cⁿ⁺¹` at `x` and an orthonormal basis `c` of `Vᗮ`,
-`‖∂^{n + 1, 0} f x‖ ≤ ∑ₗ ‖∂^{n, 0} (∂_{cₗ} f) x‖`. -/
+/-- *The horizontal mixed derivative is bounded by the horizontal derivatives.* For {lean}`f` of
+class $`C^{n+1}` at {lean}`x` and an orthonormal basis {lean}`c` of {lean}`Vᗮ`,
+$`\|\partial^{n + 1, 0} f(x)\| \le \sum_l \|\partial^{n, 0} (\partial_{c_l} f)(x)\|`. -/
 theorem norm_mixedIteratedFDeriv_succ_succ_le_sum {κ : Type*} [Fintype κ] {n : ℕ} {f : E → F}
     {x : E} (hf : ContDiffAt ℝ (n + 1) f x) (c : OrthonormalBasis κ ℝ Vᗮ) :
     ‖V.mixedIteratedFDeriv (n + 1) (n + 1) f x‖ ≤

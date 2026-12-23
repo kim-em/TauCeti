@@ -15,70 +15,76 @@ import TauCeti.Analysis.Normed.Module.Alternating.Uncurry.Fin
 import TauCeti.MeasureTheory.Constructions.UnitInterval
 import TauCeti.Topology.Algebra.Module.Alternating.Basic
 import Mathlib.Analysis.Calculus.TangentCone.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homotopy operator on a cylinder over a subset of a normed space
 
-Let `ω : E × ℝ → (E × ℝ) [⋀^Fin (n + 1)]→L[ℝ] F` be a differential `(n + 1)`-form on the product
-of a real normed space `E` with the time line. The *cylinder homotopy operator*
-(`TauCeti.cylinderHomotopy`) contracts `ω` with the unit time vector `∂ₜ = (0, 1)` and integrates
-the result over the time interval `[0, 1]`:
+Let $`\omega`, sending each point of $`E \times \mathbb{R}` to a continuous alternating
+$`(n + 1)`-linear map from $`E \times \mathbb{R}` to $`F`, be a differential $`(n + 1)`-form on the
+product of a real normed space $`E` with the time line. The _cylinder homotopy operator_
+({forward}`TauCeti.cylinderHomotopy`) contracts $`\omega` with the unit time vector
+$`\partial_t = (0, 1)` and integrates the result over the time interval $`[0, 1]`:
 
-`(h ω)(x)(v₁, …, vₙ) = ∫₀¹ ω(x, t)(∂ₜ, v₁, …, vₙ) dt`,
+$`(h \omega)(x)(v_1, \ldots, v_n) = \int_0^1 \omega(x, t)(\partial_t, v_1, \ldots, v_n)\,dt`,
 
-where each `vᵢ ∈ E` is viewed in `E × ℝ` through `ContinuousLinearMap.inl`. Writing
-`ιₜ^* ω = x ↦ (ω (x, t)).compContinuousLinearMap (.inl ℝ E ℝ)` for the pullback of `ω` along the
-slice `x ↦ (x, t)`, the operator satisfies the cochain-homotopy identity
+where each $`v_i \in E` is viewed in $`E \times \mathbb{R}` through {name}`ContinuousLinearMap.inl`.
+Writing $`\iota_t^* \omega = x \mapsto` {name}`ContinuousAlternatingMap.compContinuousLinearMap` of
+$`\omega(x, t)` and {name}`ContinuousLinearMap.inl` for the pullback of $`\omega` along the slice
+$`x \mapsto (x, t)`, the operator satisfies the cochain-homotopy identity
 
-`d (h ω) + h (d ω) = ι₁^* ω - ι₀^* ω`.
+$`d(h \omega) + h(d \omega) = \iota_1^* \omega - \iota_0^* \omega`.
 
-Everything is relative to a cylinder `s ×ˢ Icc 0 1`: the form only needs to be `C¹` on it, and the
-exterior derivatives are taken within it (and within `s` for `h ω`). The base `s` is a convex set
-with unique derivatives that need not be open, such as a closed half-ball, the local shape of the
-image of a boundary chart of a manifold with boundary; the time direction always has boundary.
-Convexity is what Mathlib's mean value inequality needs to differentiate under the integral
-within `s`. In degree zero the identity reduces to the fundamental theorem of calculus
-`h (d f) = ι₁^* f - ι₀^* f` (`TauCeti.cylinderHomotopy_extDerivWithin_eq_sub`), which needs no
-convexity.
+Everything is relative to a cylinder $`s \times [0, 1]`: the form only needs to be $`C^1` on it, and
+the exterior derivatives are taken within it (and within $`s` for $`h \omega`). The base $`s` is a
+convex set with unique derivatives that need not be open, such as a closed half-ball, the local
+shape of the image of a boundary chart of a manifold with boundary; the time direction always has
+boundary. Convexity is what Mathlib's mean value inequality needs to differentiate under the
+integral within $`s`. In degree zero the identity reduces to the fundamental theorem of calculus
+$`h(d f) = \iota_1^* f - \iota_0^* f` ({forward}`TauCeti.cylinderHomotopy_extDerivWithin_eq_sub`),
+which needs no convexity.
 
-The proof differentiates under the integral sign and uses the fundamental theorem of calculus in
-the time variable. Pointwise, the derivative terms combine through the constant-coefficient Cartan
-formula `ContinuousAlternatingMap.alternatizeUncurryFin_curryLeft_comp_add_curryLeft` for the
-vector `∂ₜ`, pulled back along `inl` by
-`ContinuousAlternatingMap.alternatizeUncurryFin_compContinuousLinearMap`, into the time derivative
-of `ιₜ^* ω`.
+The proof differentiates under the integral sign and uses the fundamental theorem of calculus in the
+time variable. Pointwise, the derivative terms combine through the constant-coefficient Cartan
+formula {name}`ContinuousAlternatingMap.alternatizeUncurryFin_curryLeft_comp_add_curryLeft` for the
+vector $`\partial_t`, pulled back along {name (full := ContinuousLinearMap.inl)}`inl` by
+{name}`ContinuousAlternatingMap.alternatizeUncurryFin_compContinuousLinearMap`, into the time
+derivative of $`\iota_t^* \omega`.
 
-This is the chart-level form of the homotopy operator on forms on `M × [0, 1]` for a manifold `M`
-with or without boundary, the analytic input for homotopy invariance of de Rham cohomology. It is
-proved directly, without Stokes' theorem on the manifold with corners `M × [0, 1]`.
+This is the chart-level form of the homotopy operator on forms on $`M \times [0, 1]` for a manifold
+$`M` with or without boundary, the analytic input for homotopy invariance of de Rham cohomology. It
+is proved directly, without Stokes' theorem on the manifold with corners $`M \times [0, 1]`.
 
 ## Main declarations
 
-* `TauCeti.cylinderHomotopy`: the cylinder homotopy operator.
-* `Convex.contDiffOn_cylinderHomotopy`, `TauCeti.contDiff_cylinderHomotopy`: it preserves `C^r`
-  regularity.
-* `Convex.extDerivWithin_cylinderHomotopy_add_cylinderHomotopy_extDerivWithin`: the
-  cochain-homotopy identity `d (h ω) + h (d ω) = ι₁^* ω - ι₀^* ω`.
-* `Convex.extDerivWithin_cylinderHomotopy`: for a closed form, `ι₁^* ω - ι₀^* ω = d (h ω)`.
-* `TauCeti.cylinderHomotopy_extDerivWithin_eq_sub`: the degree-zero case
-  `h (d f) = ι₁^* f - ι₀^* f`.
-* `TauCeti.extDeriv_cylinderHomotopy_add_cylinderHomotopy_extDeriv`,
-  `TauCeti.cylinderHomotopy_extDeriv_eq_sub`: the same identities for forms `C¹` on all of
-  `E × ℝ`, with exterior derivatives on the whole spaces.
-* `TauCeti.support_cylinderHomotopy_subset`, `TauCeti.tsupport_cylinderHomotopy_subset`,
-  `TauCeti.norm_cylinderHomotopy_le`, `TauCeti.norm_iteratedFDeriv_cylinderHomotopy_le`: support
-  and sup-norm bounds for `h ω` and its derivatives, which make `h` continuous on compactly
-  supported smooth forms.
-* `TauCeti.norm_cylinderHomotopy_pullback_le`: the bound `B A L ^ n` for `h (Φ^* ω)`, in terms of
-  bounds `B` for `ω` and `A`, `L` for the time and space parts of the derivative of `Φ`, or of any
-  family of linear maps in its place.
+* {forward}`TauCeti.cylinderHomotopy`: the cylinder homotopy operator.
+* {forward}`Convex.contDiffOn_cylinderHomotopy`, {forward}`TauCeti.contDiff_cylinderHomotopy`: it
+  preserves $`C^r` regularity.
+* {forward}`Convex.extDerivWithin_cylinderHomotopy_add_cylinderHomotopy_extDerivWithin`: the
+  cochain-homotopy identity $`d(h \omega) + h(d \omega) = \iota_1^* \omega - \iota_0^* \omega`.
+* {forward}`Convex.extDerivWithin_cylinderHomotopy`: for a closed form,
+  $`\iota_1^* \omega - \iota_0^* \omega = d(h \omega)`.
+* {forward}`TauCeti.cylinderHomotopy_extDerivWithin_eq_sub`: the degree-zero case
+  $`h(d f) = \iota_1^* f - \iota_0^* f`.
+* {forward}`TauCeti.extDeriv_cylinderHomotopy_add_cylinderHomotopy_extDeriv`,
+  {forward}`TauCeti.cylinderHomotopy_extDeriv_eq_sub`: the same identities for forms $`C^1` on all
+  of $`E \times \mathbb{R}`, with exterior derivatives on the whole spaces.
+* {forward}`TauCeti.support_cylinderHomotopy_subset`,
+  {forward}`TauCeti.tsupport_cylinderHomotopy_subset`, {forward}`TauCeti.norm_cylinderHomotopy_le`,
+  {forward}`TauCeti.norm_iteratedFDeriv_cylinderHomotopy_le`: support and sup-norm bounds for
+  $`h \omega` and its derivatives, which make $`h` continuous on compactly supported smooth forms.
+* {forward}`TauCeti.norm_cylinderHomotopy_pullback_le`: the bound $`B A L^n` for
+  $`h(\Phi^* \omega)`, in terms of bounds $`B` for $`\omega` and $`A`, $`L` for the time and space
+  parts of the derivative of $`\Phi`, or of any family of linear maps in its place.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 17, section Homotopy
-  Invariance, whose homotopy operator on `M × [0, 1]` is the manifold version of this one.
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, §4 (the homotopy
-  operator `K` of the Poincaré lemma, integration along the fibre of `M × ℝ → M`).
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 17, section Homotopy
+  Invariance, whose homotopy operator on $`M \times [0, 1]` is the manifold version of this one.
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, §4 (the homotopy
+  operator $`K` of the Poincaré lemma, integration along the fibre of $`M \times \mathbb{R} \to M`).
 -/
 
 public section
@@ -93,10 +99,12 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace TauCeti
 
-/-- The **cylinder homotopy operator**: the `n`-form `x ↦ ∫₀¹ ω(x, t)((0, 1), ·) dt` on `E` built
-from a differential `(n + 1)`-form `ω` on `E × ℝ`, with the arguments in `E` included into `E × ℝ`
-by `ContinuousLinearMap.inl`. For a `C¹` form with values in a Banach space it satisfies
-`d (h ω) + h (d ω) = ι₁^* ω - ι₀^* ω`, where `ιₜ` is the slice `x ↦ (x, t)`. -/
+/-- The *cylinder homotopy operator*: the {lean}`n`-form
+$`x \mapsto \int_0^1 \omega(x, t)((0, 1), \cdot)\,dt` on {lean}`E` built from a differential
+$`(n + 1)`-form {lean}`ω` on $`E \times \mathbb{R}`, with the arguments in {lean}`E` included into
+$`E \times \mathbb{R}` by {name}`ContinuousLinearMap.inl`. For a $`C^1` form with values in a Banach
+space it satisfies $`d(h \omega) + h(d \omega) = \iota_1^* \omega - \iota_0^* \omega`, where
+$`\iota_t` is the slice $`x \mapsto (x, t)`. -/
 def cylinderHomotopy (ω : E × ℝ → (E × ℝ) [⋀^Fin (n + 1)]→L[ℝ] F) (x : E) :
     E [⋀^Fin n]→L[ℝ] F :=
   ∫ t in (0 : ℝ)..1, ((ω (x, t)).curryLeft (0, 1)).compContinuousLinearMap (.inl ℝ E ℝ)
@@ -106,8 +114,9 @@ theorem cylinderHomotopy_apply (ω : E × ℝ → (E × ℝ) [⋀^Fin (n + 1)]�
       ∫ t in (0 : ℝ)..1, ((ω (x, t)).curryLeft (0, 1)).compContinuousLinearMap (.inl ℝ E ℝ) :=
   (rfl)
 
-/-- The contraction with `(0, 1)` followed by the pullback along `inl`, as a continuous linear
-map; the cylinder homotopy operator integrates it over time. -/
+/-- The contraction with $`(0, 1)` followed by the pullback along
+{name (full := ContinuousLinearMap.inl)}`inl`, as a continuous linear map; the cylinder homotopy
+operator integrates it over time. -/
 private def contractInl : ((E × ℝ) [⋀^Fin (n + 1)]→L[ℝ] F) →L[ℝ] E [⋀^Fin n]→L[ℝ] F :=
   ContinuousAlternatingMap.compContinuousLinearMapCLM (.inl ℝ E ℝ) ∘L
     ContinuousAlternatingMap.curryLeftFlipL (0, 1)
@@ -131,8 +140,8 @@ private theorem cylinderHomotopy_eq_integral_unitInterval
   simp only [cylinderHomotopy_apply, intervalIntegral_eq_integral_unitInterval, one_smul,
     contractInl_apply]
 
-/-- The cylinder homotopy operator at `x` only depends on the form along the segment
-`{x} × [0, 1]`. -/
+/-- The cylinder homotopy operator at {lean}`x` only depends on the form along the segment
+$`\{x\} \times [0, 1]`. -/
 theorem cylinderHomotopy_congr {x : E} {ω₁ ω₂ : E × ℝ → (E × ℝ) [⋀^Fin (n + 1)]→L[ℝ] F}
     (h : ∀ t ∈ Icc (0 : ℝ) 1, ω₁ (x, t) = ω₂ (x, t)) :
     cylinderHomotopy ω₁ x = cylinderHomotopy ω₂ x := by
@@ -140,9 +149,9 @@ theorem cylinderHomotopy_congr {x : E} {ω₁ ω₂ : E × ℝ → (E × ℝ) [�
   refine intervalIntegral.integral_congr fun t ht ↦ ?_
   simp only [h t (by rwa [uIcc_of_le zero_le_one] at ht)]
 
-/-- Evaluated on vectors `v₁, …, vₙ` of `E`, the cylinder homotopy operator is the time integral
-`∫₀¹ ω(x, t)(∂ₜ, (v₁, 0), …, (vₙ, 0)) dt`, for a form integrable along the segment
-`{x} × [0, 1]`. -/
+/-- Evaluated on vectors $`v_1, \ldots, v_n` of {lean}`E`, the cylinder homotopy operator is the
+time integral $`\int_0^1 \omega(x, t)(\partial_t, (v_1, 0), \ldots, (v_n, 0))\,dt`, for a form
+integrable along the segment $`\{x\} \times [0, 1]`. -/
 theorem cylinderHomotopy_apply_apply [CompleteSpace F]
     {ω : E × ℝ → (E × ℝ) [⋀^Fin (n + 1)]→L[ℝ] F} {x : E}
     (hω : IntervalIntegrable (fun t ↦ ω (x, t)) volume 0 1) (v : Fin n → E) :
@@ -169,8 +178,9 @@ theorem cylinderHomotopy_smul (c : ℝ) (ω : E × ℝ → (E × ℝ) [⋀^Fin (
   simp only [cylinderHomotopy_apply, Pi.smul_apply, ← contractInl_apply, map_smul,
     intervalIntegral.integral_smul]
 
-/-- The integrand `t ↦ ω(x, t)(∂ₜ, (·, 0), …, (·, 0))` of the cylinder homotopy operator is
-interval integrable for a form that is continuous along the segment `{x} × [0, 1]`. -/
+/-- The integrand $`t \mapsto \omega(x, t)(\partial_t, (\cdot, 0), \ldots, (\cdot, 0))` of the
+cylinder homotopy operator is interval integrable for a form that is continuous along the segment
+$`\{x\} \times [0, 1]`. -/
 theorem intervalIntegrable_curryLeft_inl_of_continuousOn {x : E}
     {ω : E × ℝ → (E × ℝ) [⋀^Fin (n + 1)]→L[ℝ] F} (hω : ContinuousOn ω ({x} ×ˢ Icc 0 1)) :
     IntervalIntegrable (fun t ↦ ((ω (x, t)).curryLeft (0, 1)).compContinuousLinearMap (.inl ℝ E ℝ))
@@ -182,7 +192,7 @@ theorem intervalIntegrable_curryLeft_inl_of_continuousOn {x : E}
     (hω.comp (continuous_const.prodMk continuous_id).continuousOn fun t ht ↦ ⟨rfl, ht⟩)
 
 /-- The cylinder homotopy operator is additive on forms that are continuous along the segment
-`{x} × [0, 1]`. -/
+$`\{x\} \times [0, 1]`. -/
 theorem cylinderHomotopy_add_apply {x : E} {ω₁ ω₂ : E × ℝ → (E × ℝ) [⋀^Fin (n + 1)]→L[ℝ] F}
     (h₁ : ContinuousOn ω₁ ({x} ×ˢ Icc 0 1)) (h₂ : ContinuousOn ω₂ ({x} ×ˢ Icc 0 1)) :
     cylinderHomotopy (ω₁ + ω₂) x = cylinderHomotopy ω₁ x + cylinderHomotopy ω₂ x := by
@@ -192,7 +202,7 @@ theorem cylinderHomotopy_add_apply {x : E} {ω₁ ω₂ : E × ℝ → (E × ℝ
     (by simpa only [← contractInl_apply] using intervalIntegrable_curryLeft_inl_of_continuousOn h₂)
 
 /-- The cylinder homotopy operator is supported over the part of the support of the form that lies
-in `E × [0, 1]`. -/
+in $`E \times [0, 1]`. -/
 theorem support_cylinderHomotopy_subset (ω : E × ℝ → (E × ℝ) [⋀^Fin (n + 1)]→L[ℝ] F) :
     Function.support (cylinderHomotopy ω) ⊆
       Prod.fst '' (Function.support ω ∩ univ ×ˢ Icc 0 1) := by
@@ -203,7 +213,7 @@ theorem support_cylinderHomotopy_subset (ω : E × ℝ → (E × ℝ) [⋀^Fin (
   exact Function.notMem_support.1 fun hs ↦ h ⟨(x, t), ⟨hs, mem_univ _, ht⟩, rfl⟩
 
 /-- The cylinder homotopy operator of a compactly supported form is topologically supported over
-the part of the topological support of the form that lies in `E × [0, 1]`. -/
+the part of the topological support of the form that lies in $`E \times [0, 1]`. -/
 theorem tsupport_cylinderHomotopy_subset {ω : E × ℝ → (E × ℝ) [⋀^Fin (n + 1)]→L[ℝ] F}
     (hω : HasCompactSupport ω) :
     tsupport (cylinderHomotopy ω) ⊆ Prod.fst '' (tsupport ω ∩ univ ×ˢ Icc 0 1) :=
@@ -211,8 +221,9 @@ theorem tsupport_cylinderHomotopy_subset {ω : E × ℝ → (E × ℝ) [⋀^Fin 
       (image_mono (inter_subset_inter_left _ (subset_tsupport _))))
     ((hω.inter_right (isClosed_univ.prod isClosed_Icc)).image continuous_fst).isClosed
 
-/-- The contraction with `(0, 1)` followed by the pullback along `inl` does not increase norms,
-for the sup norm on `E × ℝ`. -/
+/-- The contraction with $`(0, 1)` followed by the pullback along
+{name (full := ContinuousLinearMap.inl)}`inl` does not increase norms, for the sup norm on
+$`E \times \mathbb{R}`. -/
 private theorem norm_contractInl_le_one : ‖contractInl (E := E) (F := F) (n := n)‖ ≤ 1 := by
   refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun α ↦ ?_
   rw [contractInl_apply, one_mul]
@@ -227,8 +238,8 @@ private theorem norm_contractInl_le_one : ‖contractInl (E := E) (F := F) (n :=
         exact α.curryLeft.le_opNorm _
     _ = ‖α‖ := by simp [ContinuousAlternatingMap.norm_curryLeft]
 
-/-- The cylinder homotopy operator at `x` is bounded by any bound for the form along the segment
-`{x} × [0, 1]`, for the sup norm on `E × ℝ`. -/
+/-- The cylinder homotopy operator at {lean}`x` is bounded by any bound for the form along the
+segment $`\{x\} \times [0, 1]`, for the sup norm on $`E \times \mathbb{R}`. -/
 theorem norm_cylinderHomotopy_le {ω : E × ℝ → (E × ℝ) [⋀^Fin (n + 1)]→L[ℝ] F} {x : E} {B : ℝ}
     (h : ∀ t ∈ Icc (0 : ℝ) 1, ‖ω (x, t)‖ ≤ B) : ‖cylinderHomotopy ω x‖ ≤ B := by
   have hle : ∀ t ∈ Ι (0 : ℝ) 1, ‖contractInl (ω (x, t))‖ ≤ B := fun t ht ↦ by
@@ -241,13 +252,15 @@ theorem norm_cylinderHomotopy_le {ω : E × ℝ → (E × ℝ) [⋀^Fin (n + 1)]
   simp only [← contractInl_apply]
   exact hI
 
-/-- **The cylinder homotopy operator of a pullback**: let `Φ : E × ℝ → E'`, let `D p` be a linear
-map `E × ℝ →L[ℝ] E'` at each point `p`, such as the derivative of `Φ` (possibly within a set), and
-let `ω` be a form on `E'` with `‖ω (Φ (x, t))‖ ≤ B` for `t ∈ [0, 1]`. If `‖D (x, t) (0, 1)‖ ≤ A` and
-the spatial part `D (x, t) ∘ inl` has operator norm at most `L` along `{x} × [0, 1]`, then the
-cylinder homotopy operator of the pullback `p ↦ ω (Φ p) ∘ D p` is bounded by `B A L ^ n` at `x`.
-Only one argument of the pulled-back form sees the time direction, which gives this bound rather
-than the one from the full norm of `D`. -/
+/-- *The cylinder homotopy operator of a pullback*: let $`\Phi : E \times \mathbb{R} \to E'`, let
+$`D(p)` be a linear map {lean}`E × ℝ →L[ℝ] E'` at each point $`p`, such as the derivative of
+{lean}`Φ` (possibly within a set), and let {lean}`ω` be a form on {lean}`E'` with
+$`\|\omega (\Phi (x, t))\| \le B` for $`t \in [0, 1]`. If $`\|D (x, t) (0, 1)\| \le A` and the
+spatial part $`D(x, t) \circ \operatorname{inl}` has operator norm at most {lean}`L` along
+$`\{x\} \times [0, 1]`, then the cylinder homotopy operator of the pullback
+{lean}`fun p ↦ (ω (Φ p)).compContinuousLinearMap (D p)` is bounded by $`B A L^n` at {lean}`x`. Only
+one argument of the pulled-back form sees the time direction, which gives this bound rather than the
+one from the full norm of {lean}`D`. -/
 theorem norm_cylinderHomotopy_pullback_le {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     {Φ : E × ℝ → E'} {D : E × ℝ → E × ℝ →L[ℝ] E'} {ω : E' → E' [⋀^Fin (n + 1)]→L[ℝ] F} {x : E}
     {A B L : ℝ} (hω : ∀ t ∈ Icc (0 : ℝ) 1, ‖ω (Φ (x, t))‖ ≤ B)
@@ -283,7 +296,8 @@ theorem norm_cylinderHomotopy_pullback_le {E' : Type*} [NormedAddCommGroup E'] [
   simp only [← contractInl_apply]
   exact hI
 
-/-- The `i`-th derivative of a time slice of `x ↦ contractInl (ω (x, t))`, explicitly. -/
+/-- The {lean}`i`-th derivative of a time slice of {lean}`fun x ↦ contractInl (ω (x, t))`,
+explicitly. -/
 private theorem iteratedFDeriv_contractInl_comp {r : WithTop ℕ∞}
     {ω : E × ℝ → (E × ℝ) [⋀^Fin (n + 1)]→L[ℝ] F} (hω : ContDiff ℝ r ω) {i : ℕ} (hi : i ≤ r)
     (t : ℝ) (x : E) :
@@ -302,9 +316,9 @@ private theorem iteratedFDeriv_contractInl_comp {r : WithTop ℕ∞}
     iteratedFDeriv_comp_add_right]
   simp
 
-/-- The derivatives of the cylinder homotopy operator of a compactly supported `C^r` form are
-bounded by those of the form: if `‖Dⁱ ω (x, t)‖ ≤ B` for `t ∈ [0, 1]` and `i ≤ r`, then
-`‖Dⁱ (h ω) x‖ ≤ B`, for the sup norm on `E × ℝ`. -/
+/-- The derivatives of the cylinder homotopy operator of a compactly supported $`C^r` form are
+bounded by those of the form: if $`\|D^i \omega (x, t)\| \le B` for $`t \in [0, 1]` and $`i \le r`,
+then $`\|D^i (h \omega) x\| \le B`, for the sup norm on $`E \times \mathbb{R}`. -/
 theorem norm_iteratedFDeriv_cylinderHomotopy_le {r : WithTop ℕ∞}
     {ω : E × ℝ → (E × ℝ) [⋀^Fin (n + 1)]→L[ℝ] F} (hω : ContDiff ℝ r ω)
     (hc : HasCompactSupport ω) {i : ℕ} (hi : i ≤ r) {x : E} {B : ℝ}
@@ -350,8 +364,9 @@ theorem norm_iteratedFDeriv_cylinderHomotopy_le {r : WithTop ℕ∞}
   rw [heq, hderiv]
   simpa using intervalIntegral.norm_integral_le_of_norm_le_const hle
 
-/-- The fundamental theorem of calculus along the segment `{x} × [0, 1]`: integrating the time
-derivative of the slice pullbacks `ιₜ^* ω` recovers `ι₁^* ω - ι₀^* ω`. -/
+/-- The fundamental theorem of calculus along the segment $`\{x\} \times [0, 1]`: integrating the
+time derivative of the slice pullbacks $`\iota_t^* \omega` recovers
+$`\iota_1^* \omega - \iota_0^* \omega`. -/
 private theorem integral_fderivWithin_apply_eq_sub {m : ℕ} [CompleteSpace F] {s : Set E}
     (hsu : UniqueDiffOn ℝ s) {ω : E × ℝ → (E × ℝ) [⋀^Fin m]→L[ℝ] F}
     (hω : ContDiffOn ℝ 1 ω (s ×ˢ Icc 0 1)) {x : E} (hx : x ∈ s) :
@@ -381,9 +396,9 @@ private theorem integral_fderivWithin_apply_eq_sub {m : ℕ} [CompleteSpace F] {
         hcurve.continuousOn hmaps)).intervalIntegrable_of_Icc zero_le_one
   exact intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le zero_le_one hcont hderiv hint
 
-/-- **The cylinder homotopy identity in degree zero**, the fundamental theorem of calculus
-`h (d f) = ι₁^* f - ι₀^* f` for a `C¹` function `f` on the cylinder `s ×ˢ Icc 0 1`, viewed as a
-`0`-form. -/
+/-- *The cylinder homotopy identity in degree zero*, the fundamental theorem of calculus
+$`h(d f) = \iota_1^* f - \iota_0^* f` for a $`C^1` function $`f` on the cylinder
+{lean}`s ×ˢ Icc 0 1`, viewed as a $`0`-form. -/
 theorem cylinderHomotopy_extDerivWithin_eq_sub [CompleteSpace F] {s : Set E}
     (hsu : UniqueDiffOn ℝ s) {ω : E × ℝ → (E × ℝ) [⋀^Fin 0]→L[ℝ] F}
     (hω : ContDiffOn ℝ 1 ω (s ×ˢ Icc 0 1)) {x : E} (hx : x ∈ s) :
@@ -403,8 +418,8 @@ namespace Convex
 
 variable {s : Set E} {ω : E × ℝ → (E × ℝ) [⋀^Fin (n + 1)]→L[ℝ] F}
 
-/-- The cylinder homotopy operator of a form that is `C^r` on the cylinder `s ×ˢ Icc 0 1` over a
-convex set `s` with unique derivatives is `C^r` on `s`. -/
+/-- The cylinder homotopy operator of a form that is $`C^r` on the cylinder {lean}`s ×ˢ Icc 0 1`
+over a convex set {lean}`s` with unique derivatives is $`C^r` on {lean}`s`. -/
 theorem contDiffOn_cylinderHomotopy (hs : Convex ℝ s) (hsu : UniqueDiffOn ℝ s) {r : ℕ∞}
     (hω : ContDiffOn ℝ r ω (s ×ˢ Icc 0 1)) : ContDiffOn ℝ r (cylinderHomotopy ω) s := by
   rw [cylinderHomotopy_eq_integral_unitInterval]
@@ -415,8 +430,8 @@ theorem contDiffOn_cylinderHomotopy (hs : Convex ℝ s) (hsu : UniqueDiffOn ℝ 
 
 variable [CompleteSpace F]
 
-/-- The exterior derivative within a convex set `s` of the cylinder homotopy operator, as an
-integral over `[0, 1]`. -/
+/-- The exterior derivative within a convex set {lean}`s` of the cylinder homotopy operator, as an
+integral over $`[0, 1]`. -/
 private theorem extDerivWithin_cylinderHomotopy_eq (hs : Convex ℝ s) (hsu : UniqueDiffOn ℝ s)
     (hω : ContDiffOn ℝ 1 ω (s ×ˢ Icc 0 1)) {x : E} (hx : x ∈ s) :
     extDerivWithin (cylinderHomotopy ω) s x =
@@ -456,10 +471,11 @@ private theorem extDerivWithin_cylinderHomotopy_eq (hs : Convex ℝ s) (hsu : Un
           (ContinuousAlternatingMap.alternatizeUncurryFinCLM ℝ E F (n := n)) hint).symm
     _ = _ := by rw [intervalIntegral_eq_integral_unitInterval]
 
-/-- **The cylinder homotopy identity** `d (h ω) + h (d ω) = ι₁^* ω - ι₀^* ω`, with exterior
-derivatives within `s` and within the cylinder `s ×ˢ Icc 0 1`, for a form `C¹` on the cylinder
-over a convex set `s` with unique derivatives. Here `ιₜ^* ω` is the pullback of `ω` along the
-slice `x ↦ (x, t)`. -/
+/-- *The cylinder homotopy identity*
+$`d(h \omega) + h(d \omega) = \iota_1^* \omega - \iota_0^* \omega`, with exterior derivatives within
+{lean}`s` and within the cylinder {lean}`s ×ˢ Icc 0 1`, for a form $`C^1` on the cylinder over a
+convex set {lean}`s` with unique derivatives. Here $`\iota_t^* \omega` is the pullback of {lean}`ω`
+along the slice $`x \mapsto (x, t)`. -/
 theorem extDerivWithin_cylinderHomotopy_add_cylinderHomotopy_extDerivWithin (hs : Convex ℝ s)
     (hsu : UniqueDiffOn ℝ s) (hω : ContDiffOn ℝ 1 ω (s ×ˢ Icc 0 1)) {x : E} (hx : x ∈ s) :
     extDerivWithin (cylinderHomotopy ω) s x +
@@ -500,10 +516,10 @@ theorem extDerivWithin_cylinderHomotopy_add_cylinderHomotopy_extDerivWithin (hs 
     ContinuousAlternatingMap.alternatizeUncurryFinCLM_apply, contractInl_apply, contractInl_def]
   exact key
 
-/-- **Closed forms on a cylinder.** For a form `C¹` on the cylinder `s ×ˢ Icc 0 1` over a convex
-set `s` with unique derivatives and closed within the cylinder, the difference of its slice
-pullbacks `ι₁^* ω - ι₀^* ω` is the exterior derivative within `s` of its cylinder homotopy
-operator. -/
+/-- *Closed forms on a cylinder.* For a form $`C^1` on the cylinder {lean}`s ×ˢ Icc 0 1` over a
+convex set {lean}`s` with unique derivatives and closed within the cylinder, the difference of its
+slice pullbacks $`\iota_1^* \omega - \iota_0^* \omega` is the exterior derivative within {lean}`s`
+of its cylinder homotopy operator. -/
 theorem extDerivWithin_cylinderHomotopy (hs : Convex ℝ s) (hsu : UniqueDiffOn ℝ s)
     (hω : ContDiffOn ℝ 1 ω (s ×ˢ Icc 0 1))
     (hclosed : ∀ p ∈ s ×ˢ Icc (0 : ℝ) 1, extDerivWithin ω (s ×ˢ Icc 0 1) p = 0) {x : E}
@@ -521,16 +537,18 @@ end Convex
 
 namespace TauCeti
 
-/-- The cylinder homotopy operator of a form that is `C^r` on all of `E × ℝ` is `C^r`. -/
+/-- The cylinder homotopy operator of a form that is $`C^r` on all of $`E \times \mathbb{R}` is
+$`C^r`. -/
 theorem contDiff_cylinderHomotopy {r : ℕ∞} {ω : E × ℝ → (E × ℝ) [⋀^Fin (n + 1)]→L[ℝ] F}
     (hω : ContDiff ℝ r ω) : ContDiff ℝ r (cylinderHomotopy ω) :=
   contDiffOn_univ.1 (convex_univ.contDiffOn_cylinderHomotopy uniqueDiffOn_univ hω.contDiffOn)
 
 variable [CompleteSpace F]
 
-/-- **The cylinder homotopy identity** `d (h ω) + h (d ω) = ι₁^* ω - ι₀^* ω` for a form that is
-`C¹` on all of `E × ℝ`, with exterior derivatives on the whole spaces. Here `ιₜ^* ω` is the
-pullback of `ω` along the slice `x ↦ (x, t)`. -/
+/-- *The cylinder homotopy identity*
+$`d(h \omega) + h(d \omega) = \iota_1^* \omega - \iota_0^* \omega` for a form that is $`C^1` on all
+of $`E \times \mathbb{R}`, with exterior derivatives on the whole spaces. Here $`\iota_t^* \omega`
+is the pullback of {lean}`ω` along the slice $`x \mapsto (x, t)`. -/
 theorem extDeriv_cylinderHomotopy_add_cylinderHomotopy_extDeriv
     {ω : E × ℝ → (E × ℝ) [⋀^Fin (n + 1)]→L[ℝ] F} (hω : ContDiff ℝ 1 ω) (x : E) :
     extDeriv (cylinderHomotopy ω) x + cylinderHomotopy (extDeriv ω) x =
@@ -542,8 +560,8 @@ theorem extDeriv_cylinderHomotopy_add_cylinderHomotopy_extDeriv
     fun t ht ↦ (hω.differentiable one_ne_zero _).extDerivWithin
       ((uniqueDiffOn_univ.prod uniqueDiffOn_Icc_zero_one) _ ⟨mem_univ x, ht⟩)] at h
 
-/-- **The cylinder homotopy identity in degree zero**, `h (d f) = ι₁^* f - ι₀^* f` for a function
-`f` that is `C¹` on all of `E × ℝ`, viewed as a `0`-form. -/
+/-- *The cylinder homotopy identity in degree zero*, $`h(d f) = \iota_1^* f - \iota_0^* f` for a
+function $`f` that is $`C^1` on all of $`E \times \mathbb{R}`, viewed as a $`0`-form. -/
 theorem cylinderHomotopy_extDeriv_eq_sub {ω : E × ℝ → (E × ℝ) [⋀^Fin 0]→L[ℝ] F}
     (hω : ContDiff ℝ 1 ω) (x : E) :
     cylinderHomotopy (extDeriv ω) x =

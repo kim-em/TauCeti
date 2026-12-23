@@ -10,23 +10,27 @@ import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import TauCeti.LinearAlgebra.Basis.Basic
 import TauCeti.MeasureTheory.Function.SpecialFunctions.GramSchmidt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurable oriented frames on images of regular parametrizations
 
-For an injective continuous parametrization `f : ℝᵏ → V` of a measurable set `s` with injective
-derivative at every point of `s`, normalized Gram–Schmidt applied to the derivative images of the
-standard basis gives an orthonormal frame at each point of the image `f '' s`. The frame spans the
-derivative range, and its orientation is that of the derivative: a `k`-form evaluated on the
-derivative images of the standard basis is the Jacobian `normDet` times its value on the frame.
+For an injective continuous parametrization $`f : \mathbb{R}^k \to V` of a measurable set $`s` with
+injective derivative at every point of $`s`, normalized Gram–Schmidt applied to the derivative
+images of the standard basis gives an orthonormal frame at each point of the image $`f '' s`. The
+frame spans the derivative range, and its orientation is that of the derivative: a $`k`-form
+evaluated on the derivative images of the standard basis is the Jacobian
+{name (full := LinearMap.normDet)}`normDet` times its value on the frame.
 
-Gram–Schmidt preserves measurable families, and the Lusin–Souslin theorem makes `f` a measurable
-embedding of `s`, so the frame descends to a measurable function on the ambient space.
+Gram–Schmidt preserves measurable families, and the Lusin–Souslin theorem makes $`f` a measurable
+embedding of $`s`, so the frame descends to a measurable function on the ambient space.
 
 ## Main results
 
-* `TauCeti.exists_measurable_oriented_frame_of_continuousOn`: a measurable orthonormal frame on
-  the image of a regular parametrization, with the derivative's span and orientation.
+* {forward}`TauCeti.exists_measurable_oriented_frame_of_continuousOn`: a measurable orthonormal
+  frame on the image of a regular parametrization, with the derivative's span and orientation.
 -/
 
 public section

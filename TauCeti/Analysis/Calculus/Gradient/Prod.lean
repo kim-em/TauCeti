@@ -16,33 +16,42 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Analysis.Calculus.FDeriv.Comp
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.InnerProductSpace.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gradients on products
 
-On the Euclidean product `WithLp 2 (E × F)` of two inner product spaces, a function
-`y ↦ f y.fst` of the first factor alone has gradient `(∇f(y.fst), 0)`, and a function
-`y ↦ g y.snd` of the second factor alone has gradient `(0, ∇g(y.snd))`.
+On the Euclidean product {forward_lean}`WithLp 2 (E × F)` of two inner product spaces, a function
+$`y \mapsto f(\operatorname{fst}(y))` of the first factor alone has gradient
+$`(\nabla f(\operatorname{fst}(y)), 0)`, and a function $`y \mapsto g(\operatorname{snd}(y))` of the
+second factor alone has gradient $`(0, \nabla g(\operatorname{snd}(y)))`.
 
-For a scalar function `f` on `D × E`, with `E` a Hilbert space, the gradient of the
-second-variable slice `y ↦ f (a, y)` is the Riesz representative of the derivative of `f`
-restricted to the second factor. Over `ℝ`, the field of these slice gradients is continuous when
-`f` is `C¹`, and differentiable at every point near which `f` is differentiable and at which the
-derivative of `f` is differentiable, with derivative read off the second derivative of `f`.
+For a scalar function $`f` on $`D \times E`, with $`E` a Hilbert space, the gradient of the
+second-variable slice $`y \mapsto f (a, y)` is the Riesz representative of the derivative of $`f`
+restricted to the second factor. Over $`\mathbb{R}`, the field of these slice gradients is
+continuous when $`f` is $`C^1`, and differentiable at every point near which $`f` is differentiable
+and at which the derivative of $`f` is differentiable, with derivative read off the second
+derivative of $`f`.
 
 ## Main statements
 
-* `HasGradientAt.comp_fst`, `TauCeti.gradient_comp_fst`: the gradient of `y ↦ f y.fst`.
-* `HasGradientAt.comp_snd`, `TauCeti.gradient_comp_snd`: the gradient of `y ↦ g y.snd`.
-* `TauCeti.gradient_slice_right`: `∇ (fun y ↦ f (a, y)) b = (toDual 𝕜 E).symm (df(a, b) ∘ inr)`.
-* `TauCeti.continuous_gradient_slice_right`: the gradients of the second-variable slices of a
-  `C¹` function of two variables are continuous in both variables.
-* `TauCeti.hasFDerivAt_gradient_slice_right`: the derivative of
-  `q ↦ ∇ (fun y ↦ f (q.1, y)) q.2` at `p` is `X ↦ (toDual ℝ E).symm (f'' X ∘ inr)`, where `f''`
-  is the derivative of `fderiv ℝ f` at `p`.
-* `TauCeti.hasFDerivAt_norm_gradient_slice_right`: where the slice gradient `g` at `p` is
-  nonzero, the derivative of `q ↦ ‖∇ (fun y ↦ f (q.1, y)) q.2‖` at `p` is
-  `X ↦ ‖g‖⁻¹ f'' X (0, g)`.
+* {forward}`HasGradientAt.comp_fst`, {forward}`TauCeti.gradient_comp_fst`: the gradient of
+  $`y \mapsto f(\operatorname{fst}(y))`.
+* {forward}`HasGradientAt.comp_snd`, {forward}`TauCeti.gradient_comp_snd`: the gradient of
+  $`y \mapsto g(\operatorname{snd}(y))`.
+* {forward}`TauCeti.gradient_slice_right`:
+  $`\nabla (y \mapsto f(a, y))(b) = \operatorname{toDual}_{\Bbbk, E}^{-1}(df(a, b) \circ \operatorname{inr})`.
+* {forward}`TauCeti.continuous_gradient_slice_right`: the gradients of the second-variable slices of
+  a $`C^1` function of two variables are continuous in both variables.
+* {forward}`TauCeti.hasFDerivAt_gradient_slice_right`: the derivative of
+  $`q \mapsto \nabla (y \mapsto f(q_1, y))(q_2)` at $`p` is
+  $`X \mapsto \operatorname{toDual}_{\mathbb{R}, E}^{-1}(f''(X) \circ \operatorname{inr})`, where
+  $`f''` is the derivative of $`\operatorname{fderiv}(\mathbb{R}, f)` at $`p`.
+* {forward}`TauCeti.hasFDerivAt_norm_gradient_slice_right`: where the slice gradient $`g` at $`p` is
+  nonzero, the derivative of $`q \mapsto \lVert \nabla (y \mapsto f(q_1, y))(q_2) \rVert` at $`p` is
+  $`X \mapsto \lVert g \rVert^{-1} f''(X)(0, g)`.
 -/
 
 public section
@@ -57,8 +66,8 @@ section EuclideanProd
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [CompleteSpace E] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
-/-- A function of the first factor of `WithLp 2 (E × F)` with gradient `f'` at `y.fst` has
-gradient `(f', 0)` at `y`. -/
+/-- A function of the first factor of {lean}`WithLp 2 (E × F)` with gradient {lean}`f'` at
+{lean}`y.fst` has gradient $`(f', 0)` at {lean}`y`. -/
 theorem _root_.HasGradientAt.comp_fst {f : E → 𝕜} {f' : E} {y : WithLp 2 (E × F)}
     (hf : HasGradientAt f f' y.fst) :
     HasGradientAt (fun y : WithLp 2 (E × F) ↦ f y.fst) (WithLp.toLp 2 (f', 0)) y := by
@@ -67,8 +76,8 @@ theorem _root_.HasGradientAt.comp_fst {f : E → 𝕜} {f' : E} {y : WithLp 2 (E
   ext v
   simp [WithLp.prod_inner_apply]
 
-/-- A function of the second factor of `WithLp 2 (E × F)` with gradient `g'` at `y.snd` has
-gradient `(0, g')` at `y`. -/
+/-- A function of the second factor of {lean}`WithLp 2 (E × F)` with gradient {lean}`g'` at
+{lean}`y.snd` has gradient $`(0, g')` at {lean}`y`. -/
 theorem _root_.HasGradientAt.comp_snd {g : F → 𝕜} {g' : F} {y : WithLp 2 (E × F)}
     (hg : HasGradientAt g g' y.snd) :
     HasGradientAt (fun y : WithLp 2 (E × F) ↦ g y.snd) (WithLp.toLp 2 (0, g')) y := by
@@ -77,8 +86,8 @@ theorem _root_.HasGradientAt.comp_snd {g : F → 𝕜} {g' : F} {y : WithLp 2 (E
   ext v
   simp [WithLp.prod_inner_apply]
 
-/-- The gradient of a function of the first factor of `WithLp 2 (E × F)` is
-`(∇f(y.fst), 0)`. -/
+/-- The gradient of a function of the first factor of {lean}`WithLp 2 (E × F)` is
+$`(\nabla f(\operatorname{fst}(y)), 0)`. -/
 theorem gradient_comp_fst (f : E → 𝕜) (y : WithLp 2 (E × F)) :
     ∇ (fun y : WithLp 2 (E × F) ↦ f y.fst) y = WithLp.toLp 2 (∇ f y.fst, 0) := by
   have h := (WithLp.fstL 2 𝕜 E F).fderiv_comp_right_of_rightInverse
@@ -89,8 +98,8 @@ theorem gradient_comp_fst (f : E → 𝕜) (y : WithLp 2 (E × F)) :
   rw [inner_gradient_left, h, WithLp.prod_inner_apply]
   simp [inner_gradient_left]
 
-/-- The gradient of a function of the second factor of `WithLp 2 (E × F)` is
-`(0, ∇g(y.snd))`. -/
+/-- The gradient of a function of the second factor of {lean}`WithLp 2 (E × F)` is
+$`(0, \nabla g(\operatorname{snd}(y)))`. -/
 theorem gradient_comp_snd (g : F → 𝕜) (y : WithLp 2 (E × F)) :
     ∇ (fun y : WithLp 2 (E × F) ↦ g y.snd) y = WithLp.toLp 2 (0, ∇ g y.snd) := by
   have h := (WithLp.sndL 2 𝕜 E F).fderiv_comp_right_of_rightInverse
@@ -103,8 +112,9 @@ theorem gradient_comp_snd (g : F → 𝕜) (y : WithLp 2 (E × F)) :
 
 end EuclideanProd
 
-/-- The gradient of the second-variable slice `y ↦ f (a, y)` of a function differentiable at
-`(a, b)` is the Riesz representative of the derivative of `f` restricted to the second factor. -/
+/-- The gradient of the second-variable slice $`y \mapsto f (a, y)` of a function differentiable at
+$`(a, b)` is the Riesz representative of the derivative of {lean}`f` restricted to the second
+factor. -/
 theorem gradient_slice_right {𝕜 D E : Type*} [RCLike 𝕜] [NormedAddCommGroup D]
     [NormedSpace 𝕜 D] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
     {f : D × E → 𝕜} {a : D} {b : E} (hf : DifferentiableAt 𝕜 f (a, b)) :
@@ -112,17 +122,20 @@ theorem gradient_slice_right {𝕜 D E : Type*} [RCLike 𝕜] [NormedAddCommGrou
       (toDual 𝕜 E).symm ((fderiv 𝕜 f (a, b)).comp (ContinuousLinearMap.inr 𝕜 D E)) := by
   rw [gradient, fderiv_slice_right hf]
 
-/-- Over `ℝ`, the gradient `∇ (f a) y` of the second-variable slices of a `C¹` function of `(a, y)`
-is continuous in `(a, y)`, as is the derivative (`TauCeti.continuous_fderiv_slice_right`). -/
+/-- Over $`\mathbb{R}`, the gradient $`\nabla (f a) y` of the second-variable slices of a $`C^1`
+function of $`(a, y)` is continuous in $`(a, y)`, as is the derivative
+({name}`TauCeti.continuous_fderiv_slice_right`). -/
 theorem continuous_gradient_slice_right {D E : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] {f : D → E → ℝ}
     (hf : ContDiff ℝ 1 fun p : D × E ↦ f p.1 p.2) :
     Continuous fun p : D × E ↦ ∇ (f p.1) p.2 :=
   (toDual ℝ E).symm.continuous.comp (continuous_fderiv_slice_right hf)
 
-/-- Over `ℝ`, if `f` is differentiable near `p` and `fderiv ℝ f` has derivative `f''` at `p`, the
-field `q ↦ ∇ (fun y ↦ f (q.1, y)) q.2` of second-variable slice gradients has derivative
-`X ↦ (toDual ℝ E).symm (f'' X ∘ inr)` at `p`. -/
+/-- Over $`\mathbb{R}`, if {lean}`f` is differentiable near {lean}`p` and {lean}`fderiv ℝ f` has
+derivative {lean}`f''` at {lean}`p`, the field $`q \mapsto \nabla (y \mapsto f(q_1, y))(q_2)` of
+second-variable slice gradients has derivative
+$`X \mapsto \operatorname{toDual}_{\mathbb{R}, E}^{-1}(f''(X) \circ \operatorname{inr})` at
+{lean}`p`. -/
 theorem hasFDerivAt_gradient_slice_right {D E : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] {f : D × E → ℝ}
     {f'' : D × E →L[ℝ] D × E →L[ℝ] ℝ} {p : D × E} (hf : ∀ᶠ q in 𝓝 p, DifferentiableAt ℝ f q)
@@ -137,10 +150,11 @@ theorem hasFDerivAt_gradient_slice_right {D E : Type*} [NormedAddCommGroup D] [N
     hR).congr_of_eventuallyEq (hf.mono fun q hq ↦ ?_)
   simp [R, gradient_slice_right (a := q.1) (b := q.2) hq]
 
-/-- Over `ℝ`, if `f` is differentiable near `p`, `fderiv ℝ f` has derivative `f''` at `p` and the
-slice gradient `g = ∇ (fun y ↦ f (p.1, y)) p.2` is nonzero, the norm
-`q ↦ ‖∇ (fun y ↦ f (q.1, y)) q.2‖` of the field of second-variable slice gradients has derivative
-`X ↦ ‖g‖⁻¹ f'' X (0, g)` at `p`. -/
+/-- Over $`\mathbb{R}`, if {lean}`f` is differentiable near {lean}`p`, {lean}`fderiv ℝ f` has
+derivative {lean}`f''` at {lean}`p` and the slice gradient $`g` = {lean}`∇ (fun y ↦ f (p.1, y)) p.2`
+is nonzero, the norm $`q \mapsto \lVert \nabla (y \mapsto f(q_1, y))(q_2) \rVert` of the field of
+second-variable slice gradients has derivative $`X \mapsto \lVert g \rVert^{-1} f''(X)(0, g)` at
+{lean}`p`. -/
 theorem hasFDerivAt_norm_gradient_slice_right {D E : Type*} [NormedAddCommGroup D]
     [NormedSpace ℝ D] [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
     {f : D × E → ℝ} {f'' : D × E →L[ℝ] D × E →L[ℝ] ℝ} {p : D × E}

@@ -10,42 +10,48 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.DerivativeTest
 import Mathlib.Topology.Order.IntermediateValue
 import TauCeti.Topology.Maps.DomRestrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open projections of zero sets with a nonvanishing vertical derivative
 
-Write points of a cylinder `X × ℝ` as `(u, t)`, with base point `u` and height `t`. Let `F` be a
-real function, continuous near a point `x`, which vanishes at `x` and whose restriction to the
-vertical line through `x` has a nonzero derivative at `x`. Then `F` takes values of opposite signs
-at two heights just below and just above `x`, hence also over every base point near the base
-point of `x`; by the intermediate value theorem, the vertical segment over each such base point
-meets the zero set of `F`. So the projection to the base of any neighbourhood of `x` in the zero
-set of `F` is a neighbourhood of the base point of `x`
-(`TauCeti.image_fst_inter_setOf_eq_zero_mem_nhds`). This is a purely topological form of the
-implicit function theorem: no differentiability in the base direction, and no uniqueness of the
+Write points of a cylinder $`X \times \mathbb{R}` as $`(u, t)`, with base point $`u` and height
+$`t`. Let $`F` be a real function, continuous near a point $`x`, which vanishes at $`x` and whose
+restriction to the vertical line through $`x` has a nonzero derivative at $`x`. Then $`F` takes
+values of opposite signs at two heights just below and just above $`x`, hence also over every base
+point near the base point of $`x`; by the intermediate value theorem, the vertical segment over each
+such base point meets the zero set of $`F`. So the projection to the base of any neighbourhood of
+$`x` in the zero set of $`F` is a neighbourhood of the base point of $`x`
+({forward}`TauCeti.image_fst_inter_setOf_eq_zero_mem_nhds`). This is a purely topological form of
+the implicit function theorem: no differentiability in the base direction, and no uniqueness of the
 vertical zero, is needed.
 
-Following Łojasiewicz, a set `Z ⊆ X × ℝ` has *property (P)* when the projection of each of its
-relatively open subsets to the base is open, that is, when `Z.domRestrict Prod.fst` is an open map.
-Now let `F₀, F₁, …, F_q` be functions on an open set `U ⊆ X × ℝ`, each of `F₀, …, F_{q-1}`
-continuous on `U` and with vertical derivative the next one, and suppose that `F_q` vanishes
-nowhere on `U`. Then the set of points of `U` at which one of `F₀, …, F_{q-1}` vanishes has
-property (P) (`TauCeti.isOpenMap_domRestrict_fst_setOf_exists_eq_zero`). Indeed, at each of its
-points `x`, the last of these functions vanishing at `x` has a nonvanishing vertical derivative
-there. Applied to the successive vertical derivatives of a real analytic function, this gives
-Łojasiewicz's lemma on hypersurfaces with property (P)
-(`AnalyticAt.exists_isOpenMap_domRestrict_fst_setOf_mul_eq_zero`).
+Following Łojasiewicz, a set $`Z \subseteq X \times \mathbb{R}` has _property (P)_ when the
+projection of each of its relatively open subsets to the base is open, that is, when the restriction
+of {name}`Prod.fst` to $`Z` (via {name}`Set.domRestrict`) is an open map. Now let
+$`F_0, F_1, \ldots, F_q` be functions on an open set $`U \subseteq X \times \mathbb{R}`, each of
+$`F_0, \ldots, F_{q-1}` continuous on $`U` and with vertical derivative the next one, and suppose
+that $`F_q` vanishes nowhere on $`U`. Then the set of points of $`U` at which one of
+$`F_0, \ldots, F_{q-1}` vanishes has property (P)
+({forward}`TauCeti.isOpenMap_domRestrict_fst_setOf_exists_eq_zero`). Indeed, at each of its points
+$`x`, the last of these functions vanishing at $`x` has a nonvanishing vertical derivative there.
+Applied to the successive vertical derivatives of a real analytic function, this gives Łojasiewicz's
+lemma on hypersurfaces with property (P)
+({name (scope := "TauCeti.Analysis.Analytic.ZeroSet.Projection")}`TauCeti.AnalyticAt.exists_isOpenMap_domRestrict_fst_setOf_mul_eq_zero`).
 
 ## Main results
 
-* `TauCeti.image_fst_inter_setOf_eq_zero_mem_nhds`: near a zero with nonvanishing vertical
+* {forward}`TauCeti.image_fst_inter_setOf_eq_zero_mem_nhds`: near a zero with nonvanishing vertical
   derivative, the zero set projects onto a neighbourhood of the base point.
-* `TauCeti.isOpenMap_domRestrict_fst_setOf_exists_eq_zero`: the set where some function of a chain
-  of successive vertical derivatives ending in a nonvanishing function vanishes has property (P).
+* {forward}`TauCeti.isOpenMap_domRestrict_fst_setOf_exists_eq_zero`: the set where some function of
+  a chain of successive vertical derivatives ending in a nonvanishing function vanishes has property
+  (P).
 
 ## References
 
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore di
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore di
   Pisa (3) 18 (1964), 449–474, §2 (property (P)).
 -/
 
@@ -57,10 +63,11 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- **Zeros with a nonvanishing vertical derivative persist over nearby base points.** Let
-`F : X × ℝ → ℝ` be continuous near `x` and vanish at `x`, and let the restriction of `F` to the
-vertical line through `x` have a nonzero derivative at `x`. Then for every neighbourhood `G` of
-`x`, the projection to the base of the zeros of `F` in `G` is a neighbourhood of `x.1`. -/
+/-- *Zeros with a nonvanishing vertical derivative persist over nearby base points.* Let
+$`F : X \times \mathbb{R} \to \mathbb{R}` be continuous near {lean}`x` and vanish at {lean}`x`, and
+let the restriction of {lean}`F` to the vertical line through {lean}`x` have a nonzero derivative at
+{lean}`x`. Then for every neighbourhood {lean}`G` of {lean}`x`, the projection to the base of the
+zeros of {lean}`F` in {lean}`G` is a neighbourhood of {lean}`x.1`. -/
 theorem image_fst_inter_setOf_eq_zero_mem_nhds {F : X × ℝ → ℝ} {F' : ℝ} {x : X × ℝ}
     (hF : ∀ᶠ y in 𝓝 x, ContinuousAt F y) (hx : F x = 0)
     (hd : HasDerivAt (fun t ↦ F (x.1, t)) F' x.2) (hF' : F' ≠ 0) {G : Set (X × ℝ)}
@@ -112,11 +119,11 @@ theorem image_fst_inter_setOf_eq_zero_mem_nhds {F : X × ℝ → ℝ} {F' : ℝ}
   obtain ⟨τ, hτ, hτ0⟩ := hIVT h0
   exact ⟨(u, τ), ⟨(hUT ⟨hu, hsegment hτ⟩).1, hτ0⟩, rfl⟩
 
-/-- **Property (P) for a chain of vertical derivatives.** Let `F 0, F 1, …, F q` be functions on an
-open set `U ⊆ X × ℝ` such that, for `k < q`, `F k` is continuous on `U` and has vertical derivative
-`F (k + 1)` at every point of `U`, and such that `F q` vanishes nowhere on `U`. Then the projection
-to the base of every relatively open subset of the set of points of `U` at which some `F k` with
-`k < q` vanishes is open. -/
+/-- *Property (P) for a chain of vertical derivatives.* Let $`F 0, F 1, \ldots, F q` be functions on
+an open set $`U \subseteq X \times \mathbb{R}` such that, for $`k < q`, $`F(k)` is continuous on
+{lean}`U` and has vertical derivative $`F(k + 1)` at every point of {lean}`U`, and such that
+{lean}`F q` vanishes nowhere on {lean}`U`. Then the projection to the base of every relatively open
+subset of the set of points of {lean}`U` at which some $`F(k)` with $`k < q` vanishes is open. -/
 theorem isOpenMap_domRestrict_fst_setOf_exists_eq_zero {F : ℕ → X × ℝ → ℝ} {q : ℕ}
     {U : Set (X × ℝ)} (hU : IsOpen U) (hc : ∀ k < q, ContinuousOn (F k) U)
     (hd : ∀ k < q, ∀ x ∈ U, HasDerivAt (fun t ↦ F k (x.1, t)) (F (k + 1) x) x.2)

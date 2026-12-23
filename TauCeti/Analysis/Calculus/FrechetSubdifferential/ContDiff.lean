@@ -16,49 +16,60 @@ import TauCeti.Analysis.Calculus.ModulusMajorant
 import TauCeti.Analysis.InnerProductSpace.EuclideanDist
 import TauCeti.Topology.Order.LocalExtr
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Exact `C¹` and approximate smooth contacts for Fréchet differentials
+# Exact $`C^1` and approximate smooth contacts for Fréchet differentials
 
-On a finite-dimensional real normed space `V`, an element `p` of the Fréchet superdifferential
-`D⁺u(x)` is the derivative at `x` of a `C¹` function `φ` on all of `V` that touches `u` from above
-at `x` strictly: `φ x = u x` and `u y < φ y` for `y ≠ x` near `x`. Conversely, if `u - φ` has a
-local maximum at `x` for a function `φ` differentiable at `x`, then `fderiv ℝ φ x ∈ D⁺u(x)`
-(`TauCeti.mem_frechetSuperdifferential_iff_exists_isLocalMax`). No regularity of `u` is assumed.
+On a finite-dimensional real normed space $`V`, an element $`p` of the Fréchet superdifferential
+$`D^+u(x)` is the derivative at $`x` of a $`C^1` function $`\varphi` on all of $`V` that touches
+$`u` from above at $`x` strictly: $`\varphi x = u x` and $`u y < \varphi y` for $`y \ne x` near
+$`x`. Conversely, if $`u - \varphi` has a local maximum at $`x` for a function $`\varphi`
+differentiable at $`x`, then $`\operatorname{fderiv}(\mathbb{R}, \varphi, x) \in D^+u(x)`
+({name}`TauCeti.mem_frechetSuperdifferential_iff_exists_isLocalMax`). No regularity of $`u` is
+assumed.
 
 This is the form of the test-function characterization in which the viscosity predicates of
-first-order equations can be tested by `C¹` functions only (Evans, §10.1.2, Lemma;
+first-order equations can be tested by $`C^1` functions only (Evans, §10.1.2, Lemma;
 Crandall–Evans–Lions, Proposition 1.1).
 
-The construction works in coordinates `w : Fin n → ℝ` with the sup norm, where the defect
-`G w = u (x + w) - u x - p w` satisfies `G w ≤ ‖w‖ ρ(‖w‖)` for the monotone modulus
-`ρ r = sup {G w / ‖w‖ | 0 < ‖w‖ ≤ r}`, which tends to `0` at `0`. Averaging twice,
-`ρ₁ r = r⁻¹ ∫_r^{2r} ρ` is continuous with `ρ ≤ ρ₁`, and `σ r = ∫_r^{2r} ρ₁` is `C¹` with
-`r ρ(r) ≤ σ r`. The test function adds `∑ i, (σ (w i) + σ (-w i) + w i ^ 2)`, which is `C¹`
-because every summand is, and which dominates `σ ‖w‖ + ‖w‖ ^ 2` at a coordinate of maximal
-modulus.
+The construction works in coordinates $`w : \operatorname{Fin}(n) \to \mathbb{R}` with the sup norm,
+where the defect $`G(w) = u(x + w) - u(x) - p(w)` satisfies $`G w \le \|w\| \rho(\|w\|)` for the
+monotone modulus $`\rho(r) = \sup \{ G(w) / \|w\| \mid 0 < \|w\| \le r \}`, which tends to $`0` at
+$`0`. Averaging twice, $`\rho_1 r = r^{-1} \int_r^{2r} \rho` is continuous with $`\rho \le \rho_1`,
+and $`\sigma r = \int_r^{2r} \rho_1` is $`C^1` with $`r \rho(r) \le \sigma r`. The test function
+adds $`\sum_i (\sigma(w(i)) + \sigma(-w(i)) + w(i)^2)`, which is $`C^1` because every summand is,
+and which dominates $`\sigma \|w\| + \|w\|^2` at a coordinate of maximal modulus.
 
 ## Main statements
 
-* `TauCeti.mem_frechetSuperdifferential_iff_exists_contDiff` — `p ∈ D⁺u(x)` exactly when some
-  `C¹` function `φ` on `V` with `fderiv ℝ φ x = p` touches `u` strictly from above at `x`;
-* `TauCeti.mem_frechetSubdifferential_iff_exists_contDiff` — the same for `D⁻u(x)`, touching from
-  below.
-* `TauCeti.exists_contDiff_infty_upper_contact` and `TauCeti.exists_contDiff_infty_lower_contact`:
-  smooth strict contacts at nearby points approximate either differential, assuming upper or lower
-  semicontinuity, respectively.
+* {forward}`TauCeti.mem_frechetSuperdifferential_iff_exists_contDiff` — $`p \in D^+u(x)` exactly
+  when some $`C^1` function $`\varphi` on $`V` with
+  $`\operatorname{fderiv}(\mathbb{R}, \varphi, x) = p` touches $`u` strictly from above at $`x`;
+* {forward}`TauCeti.mem_frechetSubdifferential_iff_exists_contDiff` — the same for $`D^-u(x)`,
+  touching from below.
+* {forward}`TauCeti.exists_contDiff_infty_upper_contact` and
+  {forward}`TauCeti.exists_contDiff_infty_lower_contact`: smooth strict contacts at nearby points
+  approximate either differential, assuming upper or lower semicontinuity, respectively.
 
 The nearby smooth upper contact is adapted from PDEAtlas (https://github.com/lean-dojo/PDEAtlas,
-commit `69b65dd`, Apache-2.0), `exists_contDiff_upper_contact` in
-`PDE/Analysis/Calculus/SmoothContact.lean`. The lower contact follows by negation.
+commit [69b65dd][PDEAtlas-69b65dd], Apache-2.0), the source's lemma on the existence of a smooth
+upper contact in [PDE/Analysis/Calculus/SmoothContact.lean][SmoothContact]. The lower contact
+follows by negation.
 
-The refinement in which `φ` is also `C^∞` on `V \ {x}` is not in this file.
+The refinement in which $`\varphi` is also $`C^{\infty}` on $`V \setminus \{x\}` is not in this
+file.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., AMS, 2010, §10.1.2, Lemma.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., AMS, 2010, §10.1.2, Lemma.
 * M. G. Crandall, L. C. Evans, P.-L. Lions, *Some properties of viscosity solutions of
   Hamilton–Jacobi equations*, Trans. Amer. Math. Soc. 282 (1984), Proposition 1.1.
+
+[PDEAtlas-69b65dd]: https://github.com/lean-dojo/PDEAtlas/tree/69b65dd04186182aa355898ce14a82f2ba3a8834
+[SmoothContact]: https://github.com/lean-dojo/PDEAtlas/blob/69b65dd04186182aa355898ce14a82f2ba3a8834/PDE/Analysis/Calculus/SmoothContact.lean
 -/
 
 public section
@@ -73,10 +84,11 @@ open scoped Topology ContDiff
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {u : V → ℝ} {x : V} {p : V →L[ℝ] ℝ}
 
-/-- **Test-function characterization by `C¹` functions**: on a finite-dimensional space, `p` lies
-in the Fréchet superdifferential of `u` at `x` exactly when it is the derivative at `x` of a `C¹`
-function `φ` on `V` that touches `u` strictly from above at `x`: `φ x = u x` and `u y < φ y` for
-every `y ≠ x` near `x`. In particular `u - φ` has a strict local maximum at `x`. -/
+/-- *Test-function characterization by $`C^1` functions*: on a finite-dimensional space, {lean}`p`
+lies in the Fréchet superdifferential of {lean}`u` at {lean}`x` exactly when it is the derivative at
+{lean}`x` of a $`C^1` function $`\varphi` on {lean}`V` that touches {lean}`u` strictly from above at
+{lean}`x`: $`\varphi x = u x` and $`u y < \varphi y` for every $`y \ne x` near {lean}`x`. In
+particular $`u - \varphi` has a strict local maximum at {lean}`x`. -/
 theorem mem_frechetSuperdifferential_iff_exists_contDiff :
     p ∈ frechetSuperdifferential u x ↔
       ∃ φ : V → ℝ, ContDiff ℝ 1 φ ∧ fderiv ℝ φ x = p ∧ φ x = u x ∧
@@ -126,9 +138,10 @@ theorem mem_frechetSuperdifferential_iff_exists_contDiff :
     exact (isLocalMax_sub_of_eventually_lt hφu hlt).mem_frechetSuperdifferential
       ((hφ.differentiable one_ne_zero) x).hasFDerivAt
 
-/-- **Test-function characterization by `C¹` functions**: on a finite-dimensional space, `p` lies
-in the Fréchet subdifferential of `u` at `x` exactly when it is the derivative at `x` of a `C¹`
-function `φ` on `V` that touches `u` strictly from below at `x`. -/
+/-- *Test-function characterization by $`C^1` functions*: on a finite-dimensional space, {lean}`p`
+lies in the Fréchet subdifferential of {lean}`u` at {lean}`x` exactly when it is the derivative at
+{lean}`x` of a $`C^1` function $`\varphi` on {lean}`V` that touches {lean}`u` strictly from below at
+{lean}`x`. -/
 theorem mem_frechetSubdifferential_iff_exists_contDiff :
     p ∈ frechetSubdifferential u x ↔
       ∃ φ : V → ℝ, ContDiff ℝ 1 φ ∧ fderiv ℝ φ x = p ∧ φ x = u x ∧
@@ -142,8 +155,8 @@ theorem mem_frechetSubdifferential_iff_exists_contDiff :
 
 variable {Ω : Set V}
 
-/-- For `p ∈ D⁺u(x₀)` and `u` upper semicontinuous on an open set `Ω ∋ x₀`, the estimates used
-below hold on a closed Euclidean ball around `x₀`. -/
+/-- For $`p \in D^+u(x_0)` and {lean}`u` upper semicontinuous on an open set $`\Omega \ni x_0`, the
+estimates used below hold on a closed Euclidean ball around {lean}`x₀`. -/
 private theorem exists_closedBall_estimates (hΩ : IsOpen Ω) (hu : UpperSemicontinuousOn u Ω)
     {x₀ : V} (hx₀ : x₀ ∈ Ω) {p : V →L[ℝ] ℝ} (hp : p ∈ frechetSuperdifferential u x₀) {η δ : ℝ}
     (hη : 0 < η) (hδ : 0 < δ) :
@@ -162,10 +175,10 @@ private theorem exists_closedBall_estimates (hΩ : IsOpen Ω) (hu : UpperSemicon
     with z hzΩ hzp hzc hzd hzpc
   exact ⟨hzΩ, by simpa only [map_sub] using hzp, hzc, hzd, hzpc⟩
 
-/-- If `u` is upper semicontinuous on the closed Euclidean ball `K` of radius `r` around `x₀` and
-lies below `u x₀ + p (z - x₀) + η ‖z - x₀‖` on `K`, then `u - ψ` attains its maximum over `K`
-inside the open ball, for the paraboloid `ψ z = p (z - x₀) + (2η / r) ‖z - x₀‖²`; norms are taken
-in `toEuclidean`. -/
+/-- If {lean}`u` is upper semicontinuous on the closed Euclidean ball $`K` of radius {lean}`r`
+around {lean}`x₀` and lies below $`u x_0 + p (z - x_0) + \eta \|z - x_0\|` on $`K`, then $`u - \psi`
+attains its maximum over $`K` inside the open ball, for the paraboloid
+$`\psi(z) = p(z - x_0) + (2\eta / r) \|z - x_0\|^2`; norms are taken in {name}`toEuclidean`. -/
 private theorem exists_isMaxOn_sub_paraboloid {x₀ : V} {p : V →L[ℝ] ℝ} {η r : ℝ} (hη : 0 < η)
     (hr : 0 < r) (hu : UpperSemicontinuousOn u (Euclidean.closedBall x₀ r))
     (hup : ∀ z ∈ Euclidean.closedBall x₀ r,
@@ -188,8 +201,9 @@ private theorem exists_isMaxOn_sub_paraboloid {x₀ : V} {p : V →L[ℝ] ℝ} {
   have : 2 * η / r * r ^ 2 = 2 * η * r := by field_simp
   linarith [mul_pos hη hr]
 
-/-- If `y` maximizes `u - ψ` over a neighbourhood of `y`, then `ψ + ‖· - y‖²`, shifted by a
-constant, lies strictly above `u` at every `z ≠ y` near `y`; the norm is taken in `toEuclidean`. -/
+/-- If {lean}`y` maximizes $`u - \psi` over a neighbourhood of {lean}`y`, then
+$`\psi + \|\cdot - y\|^2`, shifted by a constant, lies strictly above {lean}`u` at every $`z \ne y`
+near {lean}`y`; the norm is taken in {name}`toEuclidean`. -/
 private theorem eventually_lt_of_isMaxOn {ψ : V → ℝ} {K : Set V} {y : V} (hK : K ∈ 𝓝 y)
     (hmax : IsMaxOn (fun z ↦ u z + -ψ z) K y) :
     ∀ᶠ z in 𝓝[≠] y, u z < ψ z + ‖toEuclidean z - toEuclidean y‖ ^ 2 + (u y - ψ y) := by
@@ -199,8 +213,9 @@ private theorem eventually_lt_of_isMaxOn {ψ : V → ℝ} {K : Set V} {y : V} (h
     pow_pos (norm_pos_iff.2 (sub_ne_zero.2 (toEuclidean.injective.ne hzy))) 2
   linarith
 
-/-- The derivative at `y` of `p (· - x₀) + c ‖· - x₀‖² + ‖· - y‖²`, plus a constant, lies within
-`2 c ‖toEuclidean‖ ‖y - x₀‖` of `p`; the norms of points are taken in `toEuclidean`. -/
+/-- The derivative at {lean}`y` of $`p(\cdot - x_0) + c \|\cdot - x_0\|^2 + \|\cdot - y\|^2`, plus a
+constant, lies within $`2 c \|\operatorname{toEuclidean}\| \|y - x_0\|` of {lean}`p`; the norms of
+points are taken in {name}`toEuclidean`. -/
 private theorem norm_fderiv_paraboloid_sub_le (p : V →L[ℝ] ℝ) {c : ℝ} (hc : 0 ≤ c) (x₀ y : V)
     (k : ℝ) :
     ‖fderiv ℝ (fun z ↦ p (z - x₀) + c * ‖toEuclidean z - toEuclidean x₀‖ ^ 2 +
@@ -224,9 +239,9 @@ private theorem norm_fderiv_paraboloid_sub_le (p : V →L[ℝ] ℝ) {c : ℝ} (h
   refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg zero_le_two hc)
   exact (ContinuousLinearMap.opNorm_comp_le _ _).trans_eq (by rw [innerSL_apply_norm])
 
-/-- An element `p` of `D⁺u(x₀)`, for `u` upper semicontinuous on an open set `Ω ∋ x₀`, is the limit
-of derivatives of `C^∞` functions touching `u` strictly from above at points `y → x₀` of `Ω` with
-`u y → u x₀`. -/
+/-- An element {lean}`p` of $`D^+u(x_0)`, for {lean}`u` upper semicontinuous on an open set
+$`\Omega \ni x_0`, is the limit of derivatives of $`C^{\infty}` functions touching {lean}`u`
+strictly from above at points $`y \to x_0` of {lean}`Ω` with $`u y \to u x_0`. -/
 theorem exists_contDiff_infty_upper_contact (hΩ : IsOpen Ω) (hu : UpperSemicontinuousOn u Ω)
     {x₀ : V} (hx₀ : x₀ ∈ Ω) {p : V →L[ℝ] ℝ} (hp : p ∈ frechetSuperdifferential u x₀) {δ : ℝ}
     (hδ : 0 < δ) :

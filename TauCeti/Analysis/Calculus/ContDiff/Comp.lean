@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of iterates
 
-The iterate of a map which is `Cⁿ` along an orbit is `Cⁿ` at its starting point
-(`TauCeti.contDiffAt_iterate`), as in the differentiable case `TauCeti.differentiableAt_iterate`.
-The starting point need not be fixed.
+The iterate of a map which is $`C^n` along an orbit is $`C^n` at its starting point
+({forward}`TauCeti.contDiffAt_iterate`), as in the differentiable case
+{name (scope := "TauCeti.Analysis.Calculus.FDeriv.Comp")}`TauCeti.differentiableAt_iterate`. The
+starting point need not be fixed.
 
 ## Main results
 
-* `TauCeti.contDiffAt_iterate`: iterates are `Cⁿ` along `Cⁿ` orbits.
+* {forward}`TauCeti.contDiffAt_iterate`: iterates are $`C^n` along $`C^n` orbits.
 -/
 
 public section
@@ -25,8 +29,9 @@ variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] 
 
 namespace TauCeti
 
-/-- **Iterates are `Cⁿ` along `Cⁿ` orbits.** If `f` is `Cⁿ` at the first `k` points `f^[j] x`,
-`j < k`, of the orbit of `x`, then `f^[k]` is `Cⁿ` at `x`. The point `x` need not be fixed. -/
+/-- *Iterates are $`C^n` along $`C^n` orbits.* If {lean}`f` is $`C^n` at the first {lean}`k` points
+$`f^j x`, $`j < k`, of the orbit of {lean}`x`, then $`f^k` is $`C^n` at {lean}`x`. The point
+{lean}`x` need not be fixed. -/
 theorem contDiffAt_iterate {n : WithTop ℕ∞} {f : E → E} {x : E} :
     ∀ {k : ℕ}, (∀ j < k, ContDiffAt 𝕜 n f (f^[j] x)) → ContDiffAt 𝕜 n f^[k] x
   | 0, _ => contDiffAt_id

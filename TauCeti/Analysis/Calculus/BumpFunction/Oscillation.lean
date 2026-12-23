@@ -15,40 +15,49 @@ import Mathlib.Analysis.Normed.Operator.NormedSpace
 import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import TauCeti.Analysis.Calculus.LineDeriv.IntegrationByParts
 import TauCeti.Analysis.Convolution.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smoothing at scale `ε` with derivative bounds from the oscillation
+# Smoothing at scale $`\varepsilon` with derivative bounds from the oscillation
 
-Let `E` be a finite-dimensional real normed space and `F` a real Banach space. If a continuous
-map `g : E → F` oscillates by at most `w` on every ball of radius `ε`, that is
-`‖g x - g y‖ ≤ w` whenever `dist x y < ε`, then mollifying `g` at scale `ε` gives a smooth map
-`h` with
+Let $`E` be a finite-dimensional real normed space and $`F` a real Banach space. If a continuous map
+$`g : E \to F` oscillates by at most $`w` on every ball of radius $`\varepsilon`, that is
+$`\|g x - g y\| \le w` whenever $`\operatorname{dist} x y < \varepsilon`, then mollifying $`g` at
+scale $`\varepsilon` gives a smooth map $`h` with
 
-`‖h - g‖ ≤ w`, `‖Dh‖ ≤ C w / ε` and `‖D²h‖ ≤ C w / ε²`,
+$`\|h - g\| \le w`, $`\|Dh\| \le C w / \varepsilon` and $`\|D^2h\| \le C w / \varepsilon^2`,
 
-where `C` depends only on `E` and `F`
-(`TauCeti.exists_contDiff_norm_sub_le_and_norm_fderiv_le`). No bound on the size of `g` is used:
-the derivatives of `h` are controlled by the oscillation of `g` alone. If `ω` is a modulus of
-continuity of `g`, the choice `w = ω(ε)` gives the familiar bounds `ω(ε)`, `C ω(ε) / ε` and
-`C ω(ε) / ε²`. These are the bounds used to compare a solution of a second-order equation with
-the mollification of its data: the operator applied to the mollification is of size
-`ω(ε) / ε²`, which a time of order `ε²` turns into `ω(ε)`.
+where $`C` depends only on $`E` and $`F`
+({forward}`TauCeti.exists_contDiff_norm_sub_le_and_norm_fderiv_le`). No bound on the size of $`g` is
+used: the derivatives of $`h` are controlled by the oscillation of $`g` alone. If $`\omega` is a
+modulus of continuity of $`g`, the choice $`w = \omega(\varepsilon)` gives the familiar bounds
+$`\omega(\varepsilon)`, $`C \omega(\varepsilon) / \varepsilon` and
+$`C \omega(\varepsilon) / \varepsilon^2`. These are the bounds used to compare a solution of a
+second-order equation with the mollification of its data: the operator applied to the mollification
+is of size $`\omega(\varepsilon) / \varepsilon^2`, which a time of order $`\varepsilon^2` turns into
+$`\omega(\varepsilon)`.
 
 ## The argument
 
-At scale `1`, take `h = ψ ⋆ g` for a smooth nonnegative kernel `ψ` of integral `1` supported in
-`ball 0 1`. Then `‖h - g‖ ≤ w` because `h x` is an average of values of `g` on `ball x 1`
-(`dist_convolution_le`). The derivatives of `h` are the convolutions of `g` with the derivatives
-of `ψ` (`HasCompactSupport.hasFDerivAt_convolution_left`), which have integral zero
-(`TauCeti.integral_fderiv_eq_zero_of_hasCompactSupport`), so they are bounded by the oscillation
-of `g` on `ball x 1` (`MeasureTheory.norm_convolution_le_of_integral_eq_zero`). The general scale
-follows by applying this to `y ↦ g (ε • y)` and composing with `x ↦ ε⁻¹ • x`, which multiplies
-the first and second derivatives by `ε⁻¹` and `ε⁻²` (`fderiv_comp_smul`).
+At scale $`1`, take $`h = \psi \star g` for a smooth nonnegative kernel $`\psi` of integral $`1`
+supported in $`\operatorname{ball}(0, 1)`. Then $`\|h - g\| \le w` because $`h(x)` is an average of
+values of $`g` on $`\operatorname{ball}(x, 1)`
+({name (full := MeasureTheory.dist_convolution_le)}`dist_convolution_le`). The derivatives of $`h`
+are the convolutions of $`g` with the derivatives of $`\psi`
+({name}`HasCompactSupport.hasFDerivAt_convolution_left`), which have integral zero
+({name}`TauCeti.integral_fderiv_eq_zero_of_hasCompactSupport`), so they are bounded by the
+oscillation of $`g` on $`\operatorname{ball}(x, 1)`
+({name}`MeasureTheory.norm_convolution_le_of_integral_eq_zero`). The general scale follows by
+applying this to $`y \mapsto g (\varepsilon \cdot y)` and composing with
+$`x \mapsto \varepsilon^{-1} \cdot x`, which multiplies the first and second derivatives by
+$`\varepsilon^{-1}` and $`\varepsilon^{-2}` ({name}`fderiv_comp_smul`).
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Appendix C.4 (mollifiers).
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes (2004),
+* L. C. Evans, _Partial Differential Equations_, Appendix C.4 (mollifiers).
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes (2004),
   Chapter 4 (approximation of uniformly continuous initial data).
 -/
 
@@ -64,26 +73,28 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- A local shortcut for the norm on `F`-valued gradients. Without these shortcuts, instance search
-for the operator norms of `(lsmul ℝ ℝ).precompL E` and of its `precompL`, whose codomains are spaces
-of maps into gradients and Hessians, fails: the norm instance on such a space only arises as a
-nested instance problem during unification. -/
+/-- A local shortcut for the norm on {lean}`F`-valued gradients. Without these shortcuts, instance
+search for the operator norms of {lean}`(lsmul ℝ ℝ : ℝ →L[ℝ] F →L[ℝ] F).precompL E` and of its
+{name}`precompL`, whose codomains are spaces of maps into gradients and Hessians, fails: the norm
+instance on such a space only arises as a nested instance problem during unification. -/
 private local instance instNormedAddCommGroupGradient : NormedAddCommGroup (E →L[ℝ] F) :=
   inferInstance
 
-/-- A local shortcut for scalar operations on `F`-valued gradients, needed for the same reason. -/
+/-- A local shortcut for scalar operations on {lean}`F`-valued gradients, needed for the same
+reason. -/
 private local instance instNormedSpaceGradient : NormedSpace ℝ (E →L[ℝ] F) :=
   inferInstance
 
-/-- A local shortcut for the norm on `F`-valued Hessians, needed for the same reason. -/
+/-- A local shortcut for the norm on {lean}`F`-valued Hessians, needed for the same reason. -/
 private local instance instNormedAddCommGroupHessian : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] F) :=
   inferInstance
 
-/-- A local shortcut for scalar operations on `F`-valued Hessians, needed for the same reason. -/
+/-- A local shortcut for scalar operations on {lean}`F`-valued Hessians, needed for the same reason.
+-/
 private local instance instNormedSpaceHessian : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] F) :=
   inferInstance
 
-/-- The smoothing estimate at scale `1`. -/
+/-- The smoothing estimate at scale $`1`. -/
 private theorem exists_contDiff_norm_sub_le_and_norm_fderiv_le_of_dist_lt_one :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (g : E → F) (w : ℝ), Continuous g →
       (∀ x y, dist x y < 1 → ‖g x - g y‖ ≤ w) →
@@ -141,12 +152,15 @@ private theorem exists_contDiff_norm_sub_le_and_norm_fderiv_le_of_dist_lt_one :
       hg.aestronglyMeasurable (hosc x)).trans ?_
     nlinarith
 
-/-- **Smoothing at scale `ε` with derivative bounds from the oscillation.** There is a constant
-`C`, depending only on `E` and `F`, with the following property. Let `ε > 0` and let
-`g : E → F` be continuous with `‖g x - g y‖ ≤ w` whenever `dist x y < ε`. Then there is a smooth
-`h : E → F` with `‖h x - g x‖ ≤ w`, `‖Dh x‖ ≤ C w / ε` and `‖D²h x‖ ≤ C w / ε²` for every `x`.
+/-- *Smoothing at scale $`\varepsilon` with derivative bounds from the oscillation.* There is a
+constant $`C`, depending only on {lean}`E` and {lean}`F`, with the following property. Let
+$`\varepsilon > 0` and let $`g : E \to F` be continuous with $`\|g x - g y\| \le w` whenever
+$`\operatorname{dist} x y < \varepsilon`. Then there is a smooth $`h : E \to F` with
+$`\|h x - g x\| \le w`, $`\|Dh x\| \le C w / \varepsilon` and $`\|D^2h x\| \le C w / \varepsilon^2`
+for every $`x`.
 
-No bound on `g` itself is assumed. For a modulus of continuity `ω` of `g`, take `w = ω(ε)`. -/
+No bound on $`g` itself is assumed. For a modulus of continuity $`\omega` of $`g`, take
+$`w = \omega(\varepsilon)`. -/
 theorem exists_contDiff_norm_sub_le_and_norm_fderiv_le :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {ε : ℝ}, 0 < ε → ∀ (g : E → F) (w : ℝ), Continuous g →
       (∀ x y, dist x y < ε → ‖g x - g y‖ ≤ w) →

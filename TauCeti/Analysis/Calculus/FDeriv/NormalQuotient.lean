@@ -7,31 +7,35 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.LinearAlgebra.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal quotient maps induced by differentials
 
-The normal fiber of a map `u` at `x` is the quotient by the actual derivative image
-`range (du x)`. The differential of any target map `Φ` carries this image into
-`range (d(Φ ∘ u) x)`, so it induces the map of normal quotients `normalFDerivMap`, built with
-`Submodule.mapQ`. It does not require `u` to be immersive or `Φ` to be invertible.
+The normal fiber of a map $`u` at $`x` is the quotient by the actual derivative image
+$`\operatorname{range}(du(x))`. The differential of any target map $`\Phi` carries this image into
+$`\operatorname{range}(d(\Phi \circ u)(x))`, so it induces the map of normal quotients
+{forward (full := TauCeti.normalFDerivMap)}`normalFDerivMap`, built with {name}`Submodule.mapQ`. It
+does not require $`u` to be immersive or $`\Phi` to be invertible.
 
-Precomposing with a source map `ψ` goes the other way: the derivative image of `u ∘ ψ` at `y`
-lies in that of `u` at `ψ y`, with equality when `dψ y` is surjective. So the normal fiber of
-`u ∘ ψ` maps onto that of `u` by `Submodule.factor`, and the two are identified by
-`Submodule.quotEquivOfEq` when `ψ` is a submersion at `y`, for instance a local
-reparametrization.
+Precomposing with a source map $`\psi` goes the other way: the derivative image of $`u \circ \psi`
+at $`y` lies in that of $`u` at $`\psi y`, with equality when $`d\psi(y)` is surjective. So the
+normal fiber of $`u \circ \psi` maps onto that of $`u` by {name}`Submodule.factor`, and the two are
+identified by {name}`Submodule.quotEquivOfEq` when $`\psi` is a submersion at $`y`, for instance a
+local reparametrization.
 
 ## Main results
 
-* `TauCeti.normalFDerivMap_id`, `TauCeti.normalFDerivMap_comp`: functoriality in the target
-  map.
-* `TauCeti.normalFDerivMap_injective`, `TauCeti.normalFDerivMap_surjective`,
-  `TauCeti.normalFDerivMap_bijective`: the induced map inherits injectivity, surjectivity and
-  bijectivity from the differential of the target map.
-* `TauCeti.range_fderiv_comp_le_range_fderiv`, `TauCeti.range_fderiv_comp_eq_range_fderiv`:
-  precomposition with a source map shrinks the derivative image, and preserves it when the
-  differential of the source map is surjective.
+* {forward}`TauCeti.normalFDerivMap_id`, {forward}`TauCeti.normalFDerivMap_comp`: functoriality in
+  the target map.
+* {forward}`TauCeti.normalFDerivMap_injective`, {forward}`TauCeti.normalFDerivMap_surjective`,
+  {forward}`TauCeti.normalFDerivMap_bijective`: the induced map inherits injectivity, surjectivity
+  and bijectivity from the differential of the target map.
+* {forward}`TauCeti.range_fderiv_comp_le_range_fderiv`,
+  {forward}`TauCeti.range_fderiv_comp_eq_range_fderiv`: precomposition with a source map shrinks the
+  derivative image, and preserves it when the differential of the source map is surjective.
 -/
 
 public section
@@ -45,8 +49,8 @@ variable {𝕜 U V W : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup V] [NormedSpace 𝕜 V]
   [NormedAddCommGroup W] [NormedSpace 𝕜 W]
 
-/-- The differential of any target map carries the derivative image of `u` into that of
-`Φ ∘ u`. No differentiability is needed: otherwise one of the derivatives is zero. -/
+/-- The differential of any target map carries the derivative image of {lean}`u` into that of
+$`\Phi \circ u`. No differentiability is needed: otherwise one of the derivatives is zero. -/
 theorem range_fderiv_le_comap_range_fderiv_comp (u : U → V) (Φ : V → W) (x : U) :
     (fderiv 𝕜 u x).toLinearMap.range ≤
       (fderiv 𝕜 (Φ ∘ u) x).toLinearMap.range.comap (fderiv 𝕜 Φ (u x)).toLinearMap := by
@@ -58,21 +62,22 @@ theorem range_fderiv_le_comap_range_fderiv_comp (u : U → V) (Φ : V → W) (x 
   · simp [fderiv_zero_of_not_differentiableAt hΦ]
 
 variable (𝕜) in
-/-- The map of normal quotients `V ⧸ range (du x) → W ⧸ range (d(Φ ∘ u) x)` induced by the
-differential of a target map `Φ`. -/
+/-- The map of normal quotients
+$`V / \operatorname{range}(du(x)) \to W / \operatorname{range}(d(\Phi \circ u)(x))` induced by the
+differential of a target map {lean}`Φ`. -/
 def normalFDerivMap (u : U → V) (Φ : V → W) (x : U) :
     (V ⧸ (fderiv 𝕜 u x).toLinearMap.range) →ₗ[𝕜]
       W ⧸ (fderiv 𝕜 (Φ ∘ u) x).toLinearMap.range :=
   (fderiv 𝕜 u x).toLinearMap.range.mapQ _ (fderiv 𝕜 Φ (u x)).toLinearMap
     (range_fderiv_le_comap_range_fderiv_comp u Φ x)
 
-/-- The induced normal map is the quotient map `Submodule.mapQ` of the differential. -/
+/-- The induced normal map is the quotient map {name}`Submodule.mapQ` of the differential. -/
 theorem normalFDerivMap_def (u : U → V) (Φ : V → W) (x : U) :
     normalFDerivMap 𝕜 u Φ x =
       (fderiv 𝕜 u x).toLinearMap.range.mapQ _ (fderiv 𝕜 Φ (u x)).toLinearMap
         (range_fderiv_le_comap_range_fderiv_comp u Φ x) := (rfl)
 
-/-- The induced normal map sends the class of `w` to the class of `dΦ (u x) w`. -/
+/-- The induced normal map sends the class of {lean}`w` to the class of $`d\Phi(u(x))(w)`. -/
 @[simp]
 theorem normalFDerivMap_mk (u : U → V) (Φ : V → W) (x : U) (w : V) :
     normalFDerivMap 𝕜 u Φ x (Submodule.Quotient.mk w) =
@@ -138,8 +143,9 @@ section Source
 
 variable {U' : Type*} [NormedAddCommGroup U'] [NormedSpace 𝕜 U']
 
-/-- The derivative image of `u ∘ ψ` at `y` lies in the derivative image of `u` at `ψ y`. Both
-maps must be differentiable: otherwise `fderiv` is zero on one side only. -/
+/-- The derivative image of $`u \circ \psi` at {lean}`y` lies in the derivative image of {lean}`u`
+at {lean}`ψ y`. Both maps must be differentiable: otherwise {name}`fderiv` is zero on one side only.
+-/
 theorem range_fderiv_comp_le_range_fderiv (u : U → V) (ψ : U' → U) (y : U')
     (hu : DifferentiableAt 𝕜 u (ψ y)) (hψ : DifferentiableAt 𝕜 ψ y) :
     (fderiv 𝕜 (u ∘ ψ) y).toLinearMap.range ≤ (fderiv 𝕜 u (ψ y)).toLinearMap.range := by

@@ -15,14 +15,16 @@ set_option doc.verso true
 # The pairing of positive tracial functionals with $`K_0`
 
 Let $`\tau` be a positive tracial functional on a C⋆-algebra $`A`. Its unnormalized matrix trace
-`τ_m(p) = ∑ i, τ (p i i)` takes the same value on Murray–von Neumann equivalent matrix projections
-of any sizes: if `vᴴ v = p` and `v vᴴ = q`, both traces are `∑ i k, τ (star (v k i) * v k i)`, by
-the trace property of $`\tau` for rectangular matrices ({name}`Matrix.sum_map_mul_comm`). It is
-additive under block sum and nonnegative, so it induces an additive pairing `τ_* : K₀(A) →+ ℝ` on
-the projection $`K_0`-group ({forward}`TauCeti.PositiveTracialFunctional.kZeroPairing`), the real
+$`\tau_m(p) = \sum_i \tau(p_{ii})` takes the same value on Murray–von Neumann equivalent matrix
+projections of any sizes: if $`v^{\mathsf{H}} v = p` and $`v v^{\mathsf{H}} = q`, both traces are
+$`\sum_{i, k} \tau(\operatorname{star}(v_{ki}) \cdot v_{ki})`, by the trace property of $`\tau` for
+rectangular matrices ({name}`Matrix.sum_map_mul_comm`). It is additive under block sum and
+nonnegative, so it induces an additive pairing $`\tau_* : K_0(A) \to \mathbb{R}`, an additive map,
+on the projection $`K_0`-group ({forward}`TauCeti.PositiveTracialFunctional.kZeroPairing`), the real
 part of the trace pairing {name}`TauCeti.ProjectionKZero.tracePairing` of $`\tau` as a tracial
 additive map. The pairing is positive on classes of projections and natural: for a star homomorphism
-$`\varphi : A \to B` and a positive tracial functional $`\tau` on $`B`, `(τ ∘ φ)_* = τ_* ∘ φ_*`.
+$`\varphi : A \to B` and a positive tracial functional $`\tau` on $`B`,
+$`(\tau \circ \varphi)_* = \tau_* \circ \varphi_*`.
 
 For unital $`A` the projection $`K_0`-group is the operator $`K_0`-group, and the identity matrix of
 size $`k` pairs to $`k \cdot \tau(1)`, which is $`k` for a tracial state. The unnormalized matrix
@@ -30,16 +32,18 @@ trace is used, so the pairing does not depend on the size in which a projection 
 
 ## Main definitions
 
-* `TauCeti.PositiveTracialFunctional.kZeroPairing τ`: the pairing `τ_* : K₀(A) →+ ℝ`.
+* {forward}`TauCeti.PositiveTracialFunctional.kZeroPairing` $`\tau`:
+  the pairing $`\tau_* : K_0(A) \to \mathbb{R}`, an additive map,.
 
 ## Main statements
 
-* {forward}`TauCeti.PositiveTracialFunctional.coe_kZeroPairing_of_mk`: `τ_* [p] = ∑ i, τ (p i i)`.
-* {forward}`TauCeti.PositiveTracialFunctional.kZeroPairing_of_mk_nonneg`: `0 ≤ τ_* [p]`.
+* {forward}`TauCeti.PositiveTracialFunctional.coe_kZeroPairing_of_mk`:
+  $`\tau_*[p] = \sum_i \tau(p_{ii})`.
+* {forward}`TauCeti.PositiveTracialFunctional.kZeroPairing_of_mk_nonneg`: $`0 \le \tau_*[p]`.
 * {forward}`TauCeti.PositiveTracialFunctional.kZeroPairing_comp`: naturality,
-  `(τ ∘ φ)_* = τ_* ∘ φ_*`.
-* {forward}`TauCeti.PositiveTracialFunctional.kZeroPairing_of_mk_one`: `τ_* [1ₖ] = k * τ 1` for
-  unital $`A`.
+  $`(\tau \circ \varphi)_* = \tau_* \circ \varphi_*`.
+* {forward}`TauCeti.PositiveTracialFunctional.kZeroPairing_of_mk_one`:
+  $`\tau_*[1_k] = k \cdot \tau(1)` for unital $`A`.
 
 ## References
 
@@ -64,8 +68,9 @@ variable {A B : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRi
 theorem sum_map_nonneg {p : Matrix m m A} (hp : IsStarProjection p) : 0 ≤ ∑ i, τ (p i i) :=
   Finset.sum_nonneg fun i _ ↦ τ.toPositiveLinearMap.map_nonneg (hp.diag_nonneg i)
 
-/-- The *trace pairing* `τ_* : K₀(A) →+ ℝ` of a positive tracial functional with the projection
-$`K_0`-group, induced by the unnormalized matrix trace `τ_m(p) = ∑ i, τ (p i i)`. -/
+/-- The *trace pairing* $`\tau_* : K_0(A) \to \mathbb{R}`, an additive map, of a positive tracial
+functional with the projection $`K_0`-group, induced by the unnormalized matrix trace
+$`\tau_m(p) = \sum_i \tau(p_{ii})`. -/
 noncomputable def kZeroPairing : ProjectionKZero A →+ ℝ :=
   Complex.reAddGroupHom.comp (ProjectionKZero.tracePairing (τ : A →+ ℂ) τ.map_mul_comm)
 
@@ -84,7 +89,7 @@ theorem kZeroPairing_of_mk {p : Matrix m m A} (hp : IsStarProjection p) :
   simp
 
 /-- The unnormalized matrix trace of a projection is real, and it is the trace pairing:
-`τ_* [p] = ∑ i, τ (p i i)`. -/
+$`\tau_*[p] = \sum_i \tau(p_{ii})`. -/
 theorem coe_kZeroPairing_of_mk {p : Matrix m m A} (hp : IsStarProjection p) :
     (τ.kZeroPairing (GrothendieckAddGroup.of (ProjectionMonoid.mk p hp)) : ℂ) =
       ∑ i, τ (p i i) := by
@@ -99,7 +104,7 @@ theorem kZeroPairing_of_mk_nonneg {p : Matrix m m A} (hp : IsStarProjection p) :
 
 /-- *Naturality.* For a star homomorphism $`\varphi : A \to B` and a positive tracial functional
 {lean}`τ` on {lean}`B`, the pairing of $`\tau \circ \varphi` is the pairing of {lean}`τ` composed
-with `φ_* : K₀(A) → K₀(B)`. -/
+with $`\varphi_* : K_0(A) \to K_0(B)`. -/
 theorem kZeroPairing_comp {F : Type*} [FunLike F A B] [NonUnitalAlgHomClass F ℂ A B]
     [StarHomClass F A B] (τ : PositiveTracialFunctional B) (φ : F) :
     (τ.comp φ).kZeroPairing =

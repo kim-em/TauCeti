@@ -8,14 +8,18 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Analysis.Calculus.IteratedGradient.Contraction
 import Mathlib.Analysis.Normed.Operator.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank-one iterated gradients and orthonormal basis expansion
 
-Every `G : TauCeti.IteratedGradient E k` over a finite-dimensional real inner product space expands
-along an orthonormal basis into rank-one iterated gradients `TauCeti.IteratedGradient.rankOne`
-weighted by the tuple evaluation functionals `TauCeti.IteratedGradient.evalTupleL`
-(`TauCeti.IteratedGradient.eq_sum_evalTupleL_rankOne`).
+Every $`G \in \operatorname{IteratedGradient}(E, k)` (a {name}`TauCeti.IteratedGradient`) over a
+finite-dimensional real inner product space expands along an orthonormal basis into rank-one
+iterated gradients {forward}`TauCeti.IteratedGradient.rankOne` weighted by the tuple evaluation
+functionals {forward}`TauCeti.IteratedGradient.evalTupleL`
+({forward}`TauCeti.IteratedGradient.eq_sum_evalTupleL_rankOne`).
 -/
 
 public section
@@ -28,8 +32,8 @@ open scoped InnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The rank-one iterated gradient built from `v : Fin (k + 1) → E`: `v 0` at index `0`, and
-`w ↦ ⟪v (Fin.last (k + 1)), w⟫_ℝ • rankOne k (Fin.init v)` at index `k + 1`. -/
+/-- The rank-one iterated gradient built from {forward_lean}`(v : Fin (k + 1) → E)`: $`v(0)` at
+index $`0`, and `w ↦ ⟪v (Fin.last (k + 1)), w⟫_ℝ • rankOne k (Fin.init v)` at index $`k + 1`. -/
 def rankOne : (k : ℕ) → (Fin (k + 1) → E) → IteratedGradient E k
   | 0, v => v 0
   | k + 1, v => (innerSL ℝ (v (Fin.last (k + 1)))).smulRight (rankOne k (Fin.init v))
@@ -40,11 +44,13 @@ def rankOne : (k : ℕ) → (Fin (k + 1) → E) → IteratedGradient E k
     rankOne (k + 1) v = (innerSL ℝ (v (Fin.last (k + 1)))).smulRight (rankOne k (Fin.init v)) :=
   (rfl)
 
-/-- Appending `w` via `Fin.snoc` tensors `rankOne k v` on the outer slot with `innerSL ℝ w`. -/
+/-- Appending {lean}`w` via {name}`Fin.snoc` tensors {lean}`rankOne k v` on the outer slot with
+{lean}`innerSL ℝ w`. -/
 theorem rankOne_snoc (k : ℕ) (v : Fin (k + 1) → E) (w : E) :
     rankOne (k + 1) (Fin.snoc v w) = (innerSL ℝ w).smulRight (rankOne k v) := by simp [rankOne_succ]
 
-/-- Full contraction of `rankOne k v` along `h` is the product `∏ l, ⟪v l, h⟫_ℝ`. -/
+/-- Full contraction of {lean}`rankOne k v` along {lean}`h` is the product {lean}`∏ l, ⟪v l, h⟫_ℝ`.
+-/
 @[simp] theorem fullContractL_rankOne : ∀ (k : ℕ) (h : E) (v : Fin (k + 1) → E),
     fullContractL k h (rankOne k v) = ∏ l : Fin (k + 1), ⟪v l, h⟫_ℝ
   | 0, _, _ => by simp [real_inner_comm]
@@ -64,7 +70,7 @@ theorem rankOne_snoc (k : ℕ) (v : Fin (k + 1) → E) (w : E) :
       conv_rhs => rw [Fin.prod_univ_castSucc]
       simp only [Fin.init_def, mul_comm]
 
-/-- Evaluate an iterated gradient successively on `v k, …, v 1` and pair with `v 0`. -/
+/-- Evaluate an iterated gradient successively on $`v k, \ldots, v 1` and pair with $`v(0)`. -/
 def evalTupleL : (k : ℕ) → (Fin (k + 1) → E) → IteratedGradient E k →L[ℝ] ℝ
   | 0, v => innerSL ℝ (v 0)
   | k + 1, v => (evalTupleL k (Fin.init v)).comp
@@ -76,14 +82,16 @@ def evalTupleL : (k : ℕ) → (Fin (k + 1) → E) → IteratedGradient E k →L
     evalTupleL (k + 1) v = (evalTupleL k (Fin.init v)).comp
       (ContinuousLinearMap.apply ℝ (IteratedGradient E k) (v (Fin.last (k + 1)))) := (rfl)
 
-/-- Evaluating `evalTupleL (k + 1) (Fin.snoc v x)` on `G` applies `G` to `x` first. -/
+/-- Evaluating {lean}`evalTupleL (k + 1) (Fin.snoc v x)` on {lean}`G` applies {lean}`G` to {lean}`x`
+first. -/
 theorem evalTupleL_snoc_apply (k : ℕ) (v : Fin (k + 1) → E) (x : E)
     (G : IteratedGradient E (k + 1)) :
     evalTupleL (k + 1) (Fin.snoc v x) G = evalTupleL k v (G x) := by
   rw [evalTupleL_succ, Fin.init_snoc, Fin.snoc_last, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.apply_apply]
 
-/-- Evaluating `evalTupleL k u` on `rankOne k v` gives the product `∏ l, ⟪u l, v l⟫_ℝ`. -/
+/-- Evaluating {lean}`evalTupleL k u` on {lean}`rankOne k v` gives the product
+{lean}`∏ l, ⟪u l, v l⟫_ℝ`. -/
 @[simp] theorem evalTupleL_rankOne : ∀ (k : ℕ) (u v : Fin (k + 1) → E),
     evalTupleL k u (rankOne k v) = ∏ l : Fin (k + 1), ⟪u l, v l⟫_ℝ
   | 0, _, _ => by simp
@@ -95,12 +103,13 @@ theorem evalTupleL_snoc_apply (k : ℕ) (v : Fin (k + 1) → E) (x : E)
       conv_rhs => rw [Fin.prod_univ_castSucc]
       simp only [Fin.init_def, mul_comm]
 
-/-- Evaluating along `fun _ => h` recovers `fullContractL k h`. -/
+/-- Evaluating along {lean}`fun _ => h` recovers {lean}`fullContractL k h`. -/
 @[simp] theorem evalTupleL_const : ∀ (k : ℕ) (h : E), evalTupleL k (fun _ => h) = fullContractL k h
   | 0, _ => by simp
   | k + 1, h => by simp [Fin.init_def, evalTupleL_const k h]
 
-/-- Pointwise bound for `evalTupleL` in terms of `‖G‖` and the product of the direction norms. -/
+/-- Pointwise bound for {name}`evalTupleL` in terms of $`\|G\|` and the product of the direction
+norms. -/
 theorem norm_evalTupleL_apply_le : ∀ (k : ℕ) (v : Fin (k + 1) → E) (G : IteratedGradient E k),
     ‖evalTupleL k v G‖ ≤ ‖G‖ * ∏ l : Fin (k + 1), ‖v l‖
   | 0, v, G => by
@@ -114,7 +123,8 @@ theorem norm_evalTupleL_apply_le : ∀ (k : ℕ) (v : Fin (k + 1) → E) (G : It
       conv_rhs => rw [Fin.prod_univ_castSucc]
       simp only [Fin.init_def]; ring
 
-/-- The operator norm of `evalTupleL k v` is the product of the norms of its direction vectors. -/
+/-- The operator norm of {lean}`evalTupleL k v` is the product of the norms of its direction
+vectors. -/
 @[simp] theorem norm_evalTupleL (k : ℕ) (v : Fin (k + 1) → E) :
     ‖evalTupleL k v‖ = ∏ l : Fin (k + 1), ‖v l‖ := by
   refine le_antisymm
@@ -131,8 +141,8 @@ theorem norm_evalTupleL_apply_le : ∀ (k : ℕ) (v : Fin (k + 1) → E) (G : It
     exact le_of_mul_le_mul_right
       (by simpa only [hval, norm_rankOne] using (evalTupleL k v).le_opNorm (rankOne k v)) hpos
 
-/-- Every `G : IteratedGradient E k` expands along a finite orthonormal basis `b` into rank-one
-iterated gradients weighted by `evalTupleL`. -/
+/-- Every {lean}`G : IteratedGradient E k` expands along a finite orthonormal basis {lean}`b` into
+rank-one iterated gradients weighted by {name}`evalTupleL`. -/
 theorem eq_sum_evalTupleL_rankOne {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E) :
     ∀ (k : ℕ) (G : IteratedGradient E k),
       G = ∑ I : Fin (k + 1) → ι, evalTupleL k (b ∘ I) G • rankOne k (b ∘ I)

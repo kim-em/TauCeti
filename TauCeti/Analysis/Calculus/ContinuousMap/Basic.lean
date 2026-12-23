@@ -13,6 +13,9 @@ public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.ContinuousMap.Interval
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import TauCeti.Topology.ContinuousMap.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Calculus on spaces of continuous maps
@@ -22,18 +25,19 @@ for constructing and differentiating Picard residuals.
 
 ## Main results
 
-* `ContinuousMap.applyContinuousLinearMap`: pointwise application of a continuous family of
+* {forward}`ContinuousMap.applyContinuousLinearMap`: pointwise application of a continuous family of
   continuous linear maps, as a bounded bilinear operator.
-* `ContinuousMap.smulContinuousLinearMap`: pointwise multiplication by a continuous scalar
+* {forward}`ContinuousMap.smulContinuousLinearMap`: pointwise multiplication by a continuous scalar
   function, as a bounded bilinear operator.
-* `ContinuousMap.intervalIntegralOperator` and `ContinuousMap.unitIntervalIntegral`: the Volterra
-  integral operator on continuous paths over a compact real interval and over the unit interval.
-* `ContinuousMap.hasFDerivAt_of_apply`: pointwise differentiation of a parameter family in
+* {forward}`ContinuousMap.intervalIntegralOperator` and
+  {forward}`ContinuousMap.unitIntervalIntegral`: the Volterra integral operator on continuous paths
+  over a compact real interval and over the unit interval.
+* {forward}`ContinuousMap.hasFDerivAt_of_apply`: pointwise differentiation of a parameter family in
   the uniform norm, given continuity of its derivative family in that norm;
-  `ContinuousMap.hasDerivAt_of_apply` is the form for curves.
-* `ContinuousMap.hasDerivAt_apply`: conversely, a parameter family differentiable in the uniform
-  norm is differentiable at every point, and continuous
-  (`ContinuousMap.continuous_of_forall_hasDerivAt`).
+  {forward}`ContinuousMap.hasDerivAt_of_apply` is the form for curves.
+* {forward}`ContinuousMap.hasDerivAt_apply`: conversely, a parameter family differentiable in the
+  uniform norm is differentiable at every point, and continuous
+  ({forward}`ContinuousMap.continuous_of_forall_hasDerivAt`).
 -/
 
 public section
@@ -74,7 +78,8 @@ def applyContinuousLinearMap :
         mul_le_mul (norm_coe_le_norm A x) (norm_coe_le_norm f x)
           (norm_nonneg _) (norm_nonneg _)
 
-/-- Evaluating `applyContinuousLinearMap A f` at `x` applies `A x` to `f x`. -/
+/-- Evaluating {lean}`applyContinuousLinearMap A f` at {lean}`x` applies {lean}`A x` to {lean}`f x`.
+-/
 @[simp]
 theorem applyContinuousLinearMap_apply (A : C(K, E →L[𝕜] F)) (f : C(K, E)) (x : K) :
     applyContinuousLinearMap A f x = A x (f x) := by
@@ -94,12 +99,14 @@ def smulContinuousLinearMap : C(K, 𝕜) →L[𝕜] C(K, E) →L[𝕜] C(K, E) :
     rw [one_mul]
     exact norm_smul_le g f
 
-/-- `smulContinuousLinearMap g f` is the action `g • f` of `C(K, 𝕜)` on `C(K, E)`. -/
+/-- {lean}`smulContinuousLinearMap g f` is the action $`g \cdot f` of $`C(K, \mathbb{k})` on
+$`C(K, E)`. -/
 theorem smulContinuousLinearMap_apply_eq_smul (g : C(K, 𝕜)) (f : C(K, E)) :
     smulContinuousLinearMap g f = g • f := by
   simp [smulContinuousLinearMap]
 
-/-- Evaluating `smulContinuousLinearMap g f` at `x` multiplies `f x` by `g x`. -/
+/-- Evaluating {lean}`smulContinuousLinearMap g f` at {lean}`x` multiplies {lean}`f x` by
+{lean}`g x`. -/
 @[simp]
 theorem smulContinuousLinearMap_apply (g : C(K, 𝕜)) (f : C(K, E)) (x : K) :
     smulContinuousLinearMap g f x = g x • f x := by
@@ -181,14 +188,14 @@ def intervalIntegralOperator (a b : ℝ) (hab : a ≤ b) :
         rw [abs_of_nonneg (sub_nonneg.mpr t.property.1), mul_comm (b - a)]
         exact mul_le_mul_of_nonneg_left (sub_le_sub_right t.property.2 a) (norm_nonneg f)
 
-/-- The Volterra integral operator on `[a, b]` has operator norm at most the interval length. -/
+/-- The Volterra integral operator on $`[a, b]` has operator norm at most the interval length. -/
 theorem norm_intervalIntegralOperator_le (a b : ℝ) (hab : a ≤ b) :
     ‖intervalIntegralOperator (E := E) a b hab‖ ≤ b - a := by
   rw [intervalIntegralOperator]
   exact LinearMap.mkContinuous_norm_le _ (sub_nonneg.mpr hab) _
 
-/-- Evaluating the Volterra operator at `t` integrates the input's constant extension from the left
-endpoint to `t`. -/
+/-- Evaluating the Volterra operator at {lean}`t` integrates the input's constant extension from the
+left endpoint to {lean}`t`. -/
 @[simp]
 theorem intervalIntegralOperator_apply (a b : ℝ) (hab : a ≤ b)
     (f : C(Set.Icc a b, E)) (t : Set.Icc a b) :
@@ -211,8 +218,8 @@ theorem norm_unitIntervalIntegral_le_one :
   simpa only [unitIntervalIntegral, sub_zero] using
     norm_intervalIntegralOperator_le (E := E) 0 1 zero_le_one
 
-/-- Evaluating the Volterra operator at `t` integrates the input's constant extension from zero
-to `t`. -/
+/-- Evaluating the Volterra operator at {lean}`t` integrates the input's constant extension from
+zero to {lean}`t`. -/
 @[simp]
 theorem unitIntervalIntegral_apply (f : C(Set.Icc (0 : ℝ) 1, E))
     (t : Set.Icc (0 : ℝ) 1) :

@@ -12,26 +12,33 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The commutator of an iterated derivative with multiplication by a scalar function
 
-For a scalar function `V : W → ℝ` and a function `g : W → G`, the commutator
+For a scalar function $`V : W \to \mathbb{R}` and a function $`g : W \to G`, the commutator
 
-`Cₖ = Dᵏ (V • g) - V • Dᵏ g`
+$`C_k = D^k (V \cdot g) - V \cdot D^k g`
 
-of the derivative of order `k` with multiplication by `V` involves only the derivatives of `g` of
-order below `k`. It satisfies the recursion `Cₖ₊₁ = D Cₖ + D V ⊗ Dᵏ g`, up to the currying
-isometry, so along any filter its derivatives are `O(ρ)` once those of `g` are `O(ρ)` and those of
-`V` are bounded. This is the commutator met when differentiating a screened equation
-`Δ g = V • g + Φ`: the derivative `Dᵏ g` solves the same equation with forcing `Cₖ + Dᵏ Φ`.
+of the derivative of order $`k` with multiplication by $`V` involves only the derivatives of $`g` of
+order below $`k`. It satisfies the recursion $`C_{k+1} = D C_k + D V \otimes D^k g`, up to the
+currying isometry, so along any filter its derivatives are $`O(\rho)` once those of $`g` are
+$`O(\rho)` and those of $`V` are bounded. This is the commutator met when differentiating a screened
+equation $`\Delta g = V \cdot g + \Phi`: the derivative $`D^k g` solves the same equation with
+forcing $`C_k + D^k \Phi`.
 
 ## Main results
 
-* `TauCeti.iteratedFDerivSmulCommutator`: the commutator `Dᵏ (V • g) - V • Dᵏ g`.
-* `TauCeti.iteratedFDerivSmulCommutator_succ`: the recursion `Cₖ₊₁ = D Cₖ + D V ⊗ Dᵏ g`.
-* `TauCeti.isBigO_iteratedFDeriv_iteratedFDerivSmulCommutator`: the derivatives of the
-  commutators are `O(ρ)` along any filter when those of `g` are `O(ρ)` and those of `V` bounded.
+* {forward}`TauCeti.iteratedFDerivSmulCommutator`: the commutator
+  $`D^k (V \cdot g) - V \cdot D^k g`.
+* {forward}`TauCeti.iteratedFDerivSmulCommutator_succ`: the recursion
+  $`C_{k+1} = D C_k + D V \otimes D^k g`.
+* {forward}`TauCeti.isBigO_iteratedFDeriv_iteratedFDerivSmulCommutator`: the derivatives of the
+  commutators are $`O(\rho)` along any filter when those of $`g` are $`O(\rho)` and those of $`V`
+  bounded.
 -/
 
 public section
@@ -46,14 +53,14 @@ open scoped ContDiff
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- The commutator `Dᵏ (V • g) - V • Dᵏ g` of the derivative of order `k` with multiplication by
-a scalar function `V`. It involves only derivatives of `g` of order below `k`
-(`TauCeti.isBigO_iteratedFDeriv_iteratedFDerivSmulCommutator`). -/
+/-- The commutator $`D^k (V \cdot g) - V \cdot D^k g` of the derivative of order {lean}`k` with
+multiplication by a scalar function {lean}`V`. It involves only derivatives of {lean}`g` of order
+below {lean}`k` ({forward}`TauCeti.isBigO_iteratedFDeriv_iteratedFDerivSmulCommutator`). -/
 def iteratedFDerivSmulCommutator (V : W → ℝ) (g : W → G) (k : ℕ) (x : W) :
     W [×k]→L[ℝ] G :=
   iteratedFDeriv ℝ k (fun y ↦ V y • g y) x - V x • iteratedFDeriv ℝ k g x
 
-/-- The value of the commutator `Dᵏ (V • g) - V • Dᵏ g` at a point. -/
+/-- The value of the commutator $`D^k (V \cdot g) - V \cdot D^k g` at a point. -/
 theorem iteratedFDerivSmulCommutator_apply (V : W → ℝ) (g : W → G) (k : ℕ) (x : W) :
     iteratedFDerivSmulCommutator V g k x =
       iteratedFDeriv ℝ k (fun y ↦ V y • g y) x - V x • iteratedFDeriv ℝ k g x :=
@@ -71,7 +78,7 @@ theorem contDiff_iteratedFDerivSmulCommutator {V : W → ℝ} {g : W → G} (hV 
   ext m
   simp [iteratedFDerivSmulCommutator]
 
-/-- The recursion `Cₖ₊₁ = D Cₖ + D V ⊗ Dᵏ g`, up to the currying isometry. -/
+/-- The recursion $`C_{k+1} = D C_k + D V \otimes D^k g`, up to the currying isometry. -/
 theorem iteratedFDerivSmulCommutator_succ {V : W → ℝ} {g : W → G}
     (hV : ContDiff ℝ ∞ V) (hg : ContDiff ℝ ∞ g) (k : ℕ) :
     iteratedFDerivSmulCommutator V g (k + 1) = (continuousMultilinearCurryLeftEquiv ℝ
@@ -99,9 +106,9 @@ theorem iteratedFDerivSmulCommutator_succ {V : W → ℝ} {g : W → G}
     hD, map_add, map_smul]
   abel
 
-/-- Along any filter, the commutators `Cₖ` are `O(ρ)` with their derivatives, as long as the
-derivatives of `g` of order at most `n` are `O(ρ)` and those of `V` of order at most `n + 1` are
-bounded, where `j + k ≤ n + 1`. -/
+/-- Along any filter, the commutators $`C_k` are $`O(\rho)` with their derivatives, as long as the
+derivatives of {lean}`g` of order at most {lean}`n` are $`O(\rho)` and those of {lean}`V` of order
+at most $`n + 1` are bounded, where $`j + k \le n + 1`. -/
 theorem isBigO_iteratedFDeriv_iteratedFDerivSmulCommutator {V : W → ℝ} {g : W → G}
     {l : Filter W} {ρ : W → ℝ} (hV : ContDiff ℝ ∞ V) (hg : ContDiff ℝ ∞ g) {n : ℕ}
     (hgn : ∀ i ≤ n, iteratedFDeriv ℝ i g =O[l] ρ)

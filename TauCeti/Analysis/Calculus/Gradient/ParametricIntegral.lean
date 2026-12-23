@@ -7,19 +7,22 @@ module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.Calculus.ParametricIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gradients of parametric integrals
 
-A real integral `x ↦ ∫ F x a ∂μ` depending on a parameter `x` in a real Hilbert space has gradient
-`∫ ∇ₓF x₀ a ∂μ` at `x₀` when the gradients of the integrands are dominated by an integrable
-function near `x₀`. This is Mathlib's dominated differentiation under the integral sign,
-`hasFDerivAt_integral_of_dominated_of_fderiv_le`, read through the Riesz isometry
-`InnerProductSpace.toDual`, which commutes with the integral.
+A real integral $`x \mapsto \int F(x, a) \, d\mu` depending on a parameter $`x` in a real Hilbert
+space has gradient $`\int \nabla_x F(x_0, a) \, d\mu` at $`x_0` when the gradients of the integrands
+are dominated by an integrable function near $`x_0`. This is Mathlib's dominated differentiation
+under the integral sign, {name}`hasFDerivAt_integral_of_dominated_of_fderiv_le`, read through the
+Riesz isometry {name}`InnerProductSpace.toDual`, which commutes with the integral.
 
 ## Main statements
 
-* `TauCeti.hasGradientAt_integral_of_dominated_of_gradient_le`.
+* {forward}`TauCeti.hasGradientAt_integral_of_dominated_of_gradient_le`.
 -/
 
 public section
@@ -33,11 +36,12 @@ namespace TauCeti
 variable {E α : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   [MeasurableSpace α] {μ : Measure α}
 
-/-- **Differentiation under the integral sign**, gradient form: if the integrands `F x` are
-almost everywhere strongly measurable near `x₀`, `F x₀` is integrable, and for almost every `a`
-the function `x ↦ F x a` has gradient `F' x a` at every point of a neighbourhood `s` of `x₀`,
-with `‖F' x a‖ ≤ bound a` there for an integrable `bound`, then the integral `x ↦ ∫ F x a ∂μ` has
-gradient `∫ F' x₀ a ∂μ` at `x₀`. -/
+/-- *Differentiation under the integral sign*, gradient form: if the integrands $`F(x)` are almost
+everywhere strongly measurable near {lean}`x₀`, {lean}`F x₀` is integrable, and for almost every
+$`a` the function $`x \mapsto F x a` has gradient $`F'(x, a)` at every point of a neighbourhood
+{lean}`s` of {lean}`x₀`, with $`\|F'(x, a)\| \le \operatorname{bound}(a)` there for an integrable
+{lean}`bound`, then the integral $`x \mapsto \int F(x, a) \, d\mu` has gradient
+{lean}`∫ a, F' x₀ a ∂μ` at {lean}`x₀`. -/
 theorem hasGradientAt_integral_of_dominated_of_gradient_le {F : E → α → ℝ} {F' : E → α → E}
     {x₀ : E} {s : Set E} {bound : α → ℝ} (hs : s ∈ 𝓝 x₀)
     (hF_meas : ∀ᶠ x in 𝓝 x₀, AEStronglyMeasurable (F x) μ) (hF_int : Integrable (F x₀) μ)

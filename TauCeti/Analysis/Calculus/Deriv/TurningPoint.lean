@@ -11,32 +11,36 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Topology.Instances.Sign
 import TauCeti.Analysis.Calculus.Deriv.Slope
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Oscillation between two turning points
 
-Let `x, p : ℝ → ℝ` describe a motion with one degree of freedom: the position `x` moves with
-velocity `c p` for a constant `c > 0`, and the momentum `p` is continuous. While `p` keeps a sign,
-the position is strictly monotone (`TauCeti.strictMonoOn_Icc_of_forall_hasDerivAt_mul`,
-`TauCeti.strictAntiOn_Icc_of_forall_hasDerivAt_mul`). If `x` stays in `[a, b]` and the elapsed time
-along every monotone stretch is the quadrature `∫ g` between the positions reached, for some
-nonnegative `g` integrable on `[a, b]`, then every time interval on which `p` does not vanish lasts
-at most `∫_a^b g` (`TauCeti.sub_le_integral_of_forall_hasDerivAt_mul`).
+Let $`x, p : \mathbb{R} \to \mathbb{R}` describe a motion with one degree of freedom: the position
+$`x` moves with velocity $`c p` for a constant $`c > 0`, and the momentum $`p` is continuous. While
+$`p` keeps a sign, the position is strictly monotone
+({forward}`TauCeti.strictMonoOn_Icc_of_forall_hasDerivAt_mul`,
+{forward}`TauCeti.strictAntiOn_Icc_of_forall_hasDerivAt_mul`). If $`x` stays in $`[a, b]` and the
+elapsed time along every monotone stretch is the quadrature $`\int g` between the positions reached,
+for some nonnegative $`g` integrable on $`[a, b]`, then every time interval on which $`p` does not
+vanish lasts at most $`\int_a^b g` ({forward}`TauCeti.sub_le_integral_of_forall_hasDerivAt_mul`).
 
-Suppose moreover that `x` stays in `[a, b]`, that `p` vanishes exactly when `x` is at a turning
-point `a` or `b`, that `p` has a positive derivative whenever `x = a` and a negative one whenever
-`x = b`, and that every time interval on which `p` does not vanish lasts at most `L`. Then the
-motion oscillates between the turning points:
+Suppose moreover that $`x` stays in $`[a, b]`, that $`p` vanishes exactly when $`x` is at a turning
+point $`a` or $`b`, that $`p` has a positive derivative whenever $`x = a` and a negative one
+whenever $`x = b`, and that every time interval on which $`p` does not vanish lasts at most $`L`.
+Then the motion oscillates between the turning points:
 
-* from `a` the position rises to `b`, with `p > 0` meanwhile
-  (`TauCeti.exists_gt_eq_and_forall_pos_of_forall_hasDerivAt_mul`);
-* from `b` it falls to `a`, with `p < 0` meanwhile
-  (`TauCeti.exists_gt_eq_and_forall_neg_of_forall_hasDerivAt_mul`);
-* after any time `t`, it reaches `a` before the time `t + 1 + 2 L`
-  (`TauCeti.exists_mem_Ioo_eq_of_forall_hasDerivAt_mul`).
+* from $`a` the position rises to $`b`, with $`p > 0` meanwhile
+  ({forward}`TauCeti.exists_gt_eq_and_forall_pos_of_forall_hasDerivAt_mul`);
+* from $`b` it falls to $`a`, with $`p < 0` meanwhile
+  ({forward}`TauCeti.exists_gt_eq_and_forall_neg_of_forall_hasDerivAt_mul`);
+* after any time $`t`, it reaches $`a` before the time $`t + 1 + 2 L`
+  ({forward}`TauCeti.exists_mem_Ioo_eq_of_forall_hasDerivAt_mul`).
 
 This is the common core of the oscillation of the radius of a motion in a central potential well
-and of the height of the spherical pendulum, where the bound `L` is the time quadrature between the
+and of the height of the spherical pendulum, where the bound $`L` is the time quadrature between the
 turning points.
 -/
 
@@ -49,8 +53,8 @@ namespace TauCeti
 
 variable {x p : ℝ → ℝ} {c a b L : ℝ}
 
-/-- While `p` is positive on `(s, t)`, a position `x` with velocity `c p`, `c > 0`, increases
-strictly on `[s, t]`. -/
+/-- While {lean}`p` is positive on $`(s, t)`, a position {lean}`x` with velocity $`c p`, $`c > 0`,
+increases strictly on $`[s, t]`. -/
 theorem strictMonoOn_Icc_of_forall_hasDerivAt_mul (hc : 0 < c) {s t : ℝ}
     (hx : ∀ u ∈ Icc s t, HasDerivAt x (c * p u) u) (hp : ∀ u ∈ Ioo s t, 0 < p u) :
     StrictMonoOn x (Icc s t) :=
@@ -60,8 +64,8 @@ theorem strictMonoOn_Icc_of_forall_hasDerivAt_mul (hc : 0 < c) {s t : ℝ}
       rw [(hx u (Ioo_subset_Icc_self hu)).deriv]
       exact mul_pos hc (hp u hu)
 
-/-- While `p` is negative on `(s, t)`, a position `x` with velocity `c p`, `c > 0`, decreases
-strictly on `[s, t]`. -/
+/-- While {lean}`p` is negative on $`(s, t)`, a position {lean}`x` with velocity $`c p`, $`c > 0`,
+decreases strictly on $`[s, t]`. -/
 theorem strictAntiOn_Icc_of_forall_hasDerivAt_mul (hc : 0 < c) {s t : ℝ}
     (hx : ∀ u ∈ Icc s t, HasDerivAt x (c * p u) u) (hp : ∀ u ∈ Ioo s t, p u < 0) :
     StrictAntiOn x (Icc s t) :=
@@ -80,11 +84,11 @@ variable (hc : 0 < c) (hx : ∀ t, HasDerivAt x (c * p t) t) (hp : Continuous p)
   (hL : ∀ s t, s ≤ t → (∀ u ∈ Ioo s t, p u ≠ 0) → t - s ≤ L)
 
 include hc hx hp hmem in
-/-- **Passages are short.** Let `x` move with velocity `c p`, `c > 0`, with `p` continuous and `x`
-in `[a, b]`, and let `g` be nonnegative and integrable on `[a, b]`. Suppose that the elapsed time
-along a stretch where `p > 0` is `∫_{x(s)}^{x(t)} g`, and along a stretch where `p < 0` it is
-`∫_{x(t)}^{x(s)} g`. Then every time interval on which `p` does not vanish lasts at most
-`∫_a^b g`. -/
+/-- *Passages are short.* Let {lean}`x` move with velocity $`c p`, $`c > 0`, with {lean}`p`
+continuous and {lean}`x` in $`[a, b]`, and let {lean}`g` be nonnegative and integrable on $`[a, b]`.
+Suppose that the elapsed time along a stretch where $`p > 0` is $`\int_{x(s)}^{x(t)} g`, and along a
+stretch where $`p < 0` it is $`\int_{x(t)}^{x(s)} g`. Then every time interval on which {lean}`p`
+does not vanish lasts at most $`\int_a^b g`. -/
 theorem sub_le_integral_of_forall_hasDerivAt_mul {g : ℝ → ℝ} (hg : IntervalIntegrable g volume a b)
     (hg₀ : ∀ y ∈ Icc a b, 0 ≤ g y)
     (hrise : ∀ s t, s ≤ t → (∀ u ∈ Ioo s t, 0 < p u) → t - s = ∫ y in x s..x t, g y)
@@ -120,7 +124,7 @@ private theorem nonneg_of_forall_sub_le : 0 ≤ L := by
   simpa using hL 0 0 le_rfl (by simp)
 
 include hmem hne in
-/-- Where `p` vanishes, the position is a turning point. -/
+/-- Where {lean}`p` vanishes, the position is a turning point. -/
 private theorem eq_or_eq_of_eq_zero {t : ℝ} (h : p t = 0) : x t = a ∨ x t = b := by
   have hnot := mt (hne t).2 (not_not.2 h)
   rcases (hmem t).1.eq_or_lt with h' | h'
@@ -128,8 +132,8 @@ private theorem eq_or_eq_of_eq_zero {t : ℝ} (h : p t = 0) : x t = a ∨ x t = 
   · exact Or.inr (le_antisymm (hmem t).2 (not_lt.1 fun h'' ↦ hnot ⟨h', h''⟩))
 
 include hne in
-/-- If `p` vanishes exactly when `x` is outside `(a, b)`, then `p` vanishes whenever `x` is at one
-of the turning points `a` or `b`. -/
+/-- If {lean}`p` vanishes exactly when {lean}`x` is outside $`(a, b)`, then {lean}`p` vanishes
+whenever {lean}`x` is at one of the turning points {lean}`a` or {lean}`b`. -/
 theorem eq_zero_of_eq_or_eq_of_forall_ne_zero_iff {t : ℝ} (h : x t = a ∨ x t = b) : p t = 0 :=
   not_not.1 fun hpt ↦ by
     have := (hne t).1 hpt
@@ -137,8 +141,8 @@ theorem eq_zero_of_eq_or_eq_of_forall_ne_zero_iff {t : ℝ} (h : x t = a ∨ x t
     exacts [this.1.false, this.2.false]
 
 include hp hL in
-/-- **The next zero.** If `σ p` is positive just after `t₁`, then `p` vanishes at a later time `t₂`,
-and `σ p` is positive in between. -/
+/-- *The next zero.* If $`\sigma p` is positive just after {lean}`t₁`, then {lean}`p` vanishes at a
+later time $`t_2`, and $`\sigma p` is positive in between. -/
 private theorem exists_next_zero {σ t₁ : ℝ} (hσ : σ ≠ 0) (hpos : ∀ᶠ u in 𝓝[>] t₁, 0 < σ * p u) :
     ∃ t₂, t₁ < t₂ ∧ p t₂ = 0 ∧ ∀ u ∈ Ioo t₁ t₂, 0 < σ * p u := by
   have hL₀ := nonneg_of_forall_sub_le hL
@@ -151,10 +155,11 @@ private theorem exists_next_zero {σ t₁ : ℝ} (hσ : σ ≠ 0) (hpos : ∀ᶠ
   exact ⟨t₂, h₁₂, (mul_eq_zero.1 hf₂).resolve_left hσ, hpos'⟩
 
 include hc hx hp hmem hne ha hL in
-/-- **From the lower turning point to the upper one.** Let `x` move with velocity `c p`, `c > 0`,
-with `p` continuous, `x` in `[a, b]`, `p` vanishing exactly when `x ∈ {a, b}`, `p` with positive
-derivative whenever `x = a`, and passages with `p ≠ 0` lasting at most `L`. If `x t₁ = a`, then `x`
-reaches `b` at a later time `t₂`, with `p` positive in between. -/
+/-- *From the lower turning point to the upper one.* Let {lean}`x` move with velocity $`c p`,
+$`c > 0`, with {lean}`p` continuous, {lean}`x` in $`[a, b]`, {lean}`p` vanishing exactly when
+$`x \in \{a, b\}`, {lean}`p` with positive derivative whenever $`x = a`, and passages with
+$`p \ne 0` lasting at most {lean}`L`. If {lean}`x t₁ = a`, then {lean}`x` reaches {lean}`b` at a
+later time $`t_2`, with {lean}`p` positive in between. -/
 theorem exists_gt_eq_and_forall_pos_of_forall_hasDerivAt_mul {t₁ : ℝ} (h₁ : x t₁ = a) :
     ∃ t₂, t₁ < t₂ ∧ x t₂ = b ∧ ∀ u ∈ Ioo t₁ t₂, 0 < p u := by
   obtain ⟨d, hd, hpd⟩ := ha t₁ h₁
@@ -168,10 +173,10 @@ theorem exists_gt_eq_and_forall_pos_of_forall_hasDerivAt_mul {t₁ : ℝ} (h₁ 
   simp only [h₁, h₂, lt_self_iff_false] at this
 
 include hc hx hp hmem hne hb hL in
-/-- **From the upper turning point to the lower one.** Under the hypotheses of
-`TauCeti.exists_gt_eq_and_forall_pos_of_forall_hasDerivAt_mul`, with `p` having negative derivative
-whenever `x = b` instead, if `x t₂ = b`, then `x` reaches `a` at a later time `t₃`, with `p`
-negative in between. -/
+/-- *From the upper turning point to the lower one.* Under the hypotheses of
+{name}`TauCeti.exists_gt_eq_and_forall_pos_of_forall_hasDerivAt_mul`, with {lean}`p` having negative
+derivative whenever $`x = b` instead, if {lean}`x t₂ = b`, then {lean}`x` reaches {lean}`a` at a
+later time $`t_3`, with {lean}`p` negative in between. -/
 theorem exists_gt_eq_and_forall_neg_of_forall_hasDerivAt_mul {t₂ : ℝ} (h₂ : x t₂ = b) :
     ∃ t₃, t₂ < t₃ ∧ x t₃ = a ∧ ∀ u ∈ Ioo t₂ t₃, p u < 0 := by
   obtain ⟨d, hd, hpd⟩ := hb t₂ h₂
@@ -185,9 +190,9 @@ theorem exists_gt_eq_and_forall_neg_of_forall_hasDerivAt_mul {t₂ : ℝ} (h₂ 
   simp only [h₂, h₃, lt_self_iff_false] at this
 
 include hc hx hp hmem hne hb hL in
-/-- **The motion reaches the lower turning point.** Under the hypotheses of
-`TauCeti.exists_gt_eq_and_forall_neg_of_forall_hasDerivAt_mul`, after any time `t` the position `x`
-reaches `a` before the time `t + 1 + 2 L`. -/
+/-- *The motion reaches the lower turning point.* Under the hypotheses of
+{name}`TauCeti.exists_gt_eq_and_forall_neg_of_forall_hasDerivAt_mul`, after any time {lean}`t` the
+position {lean}`x` reaches {lean}`a` before the time $`t + 1 + 2 L`. -/
 theorem exists_mem_Ioo_eq_of_forall_hasDerivAt_mul (t : ℝ) :
     ∃ s ∈ Ioo t (t + 1 + 2 * L), x s = a := by
   have hL₀ := nonneg_of_forall_sub_le hL

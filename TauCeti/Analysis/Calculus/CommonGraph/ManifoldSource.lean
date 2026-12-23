@@ -8,28 +8,31 @@ module
 public import TauCeti.Analysis.Calculus.CommonGraph.Basic
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 public import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graph presentations of maps out of manifolds
 
-Let `E` be a Banach space and `N` a manifold with boundary or corners modelled on a Banach space.
-A map `Φ : N → E × ℝ`, `C^n` near `y₀` with `1 ≤ n`, whose horizontal derivative
-`v ↦ (dΦ_{y₀} v).1` is bijective at an interior point `y₀`, is near `y₀` the graph of a `C^n`
-height over an open set of `E`: by the inverse function theorem on manifolds, the horizontal
-component of `Φ` is a local
-diffeomorphism at `y₀`, and the height is the vertical component of `Φ` composed with its local
-inverse. This is `TauCeti.exists_isGraphPresentation_of_isInteriorPoint`.
+Let $`E` be a Banach space and $`N` a manifold with boundary or corners modelled on a Banach space.
+A map $`\Phi : N \to E \times \mathbb{R}`, $`C^n` near $`y_0` with $`1 \le n`, whose horizontal
+derivative $`v \mapsto (d\Phi_{y_0}(v))_1` is bijective at an interior point $`y_0`, is near $`y_0`
+the graph of a $`C^n` height over an open set of $`E`: by the inverse function theorem on manifolds,
+the horizontal component of $`\Phi` is a local diffeomorphism at $`y_0`, and the height is the
+vertical component of $`\Phi` composed with its local inverse. This is
+{forward}`TauCeti.exists_isGraphPresentation_of_isInteriorPoint`.
 
 For two maps at a common contact point, a transverse defining function orders their graph
 heights when one image lies locally on one side of the other.
 
 ## Main declarations
 
-* `TauCeti.exists_isGraphPresentation_of_isInteriorPoint`: the local graph presentation of a
-  map out of a manifold at an interior point with bijective horizontal derivative, inside a
-  given open set on which the map is smooth.
-* `TauCeti.exists_common_isGraphPresentation_le_of_isInteriorPoint`: an ordered common graph
-  presentation for two maps that touch at interior points.
+* {forward}`TauCeti.exists_isGraphPresentation_of_isInteriorPoint`: the local graph presentation of
+  a map out of a manifold at an interior point with bijective horizontal derivative, inside a given
+  open set on which the map is smooth.
+* {forward}`TauCeti.exists_common_isGraphPresentation_le_of_isInteriorPoint`: an ordered common
+  graph presentation for two maps that touch at interior points.
 -/
 
 public section
@@ -46,10 +49,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
   [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] {n : ℕ∞ω} [IsManifold J n N]
 
-/-- **Local graph presentation of a map out of a manifold.** Let `Φ : N → E × ℝ` be `C^n`
-on an open set `U`, `1 ≤ n`, and `y₀ ∈ U` an interior point of `N` at which the horizontal
-derivative is bijective. Then `Φ` maps an open neighbourhood `V ⊆ U` of `y₀` bijectively onto
-the graph of a height `u`, `C^n` on the open image `D` of `V` in `E`. -/
+/-- *Local graph presentation of a map out of a manifold.* Let $`\Phi : N \to E \times \mathbb{R}`
+be $`C^n` on an open set {lean}`U`, $`1 \le n`, and $`y_0 \in U` an interior point of {lean}`N` at
+which the horizontal derivative is bijective. Then {lean}`Φ` maps an open neighbourhood
+$`V \subseteq U` of {lean}`y₀` bijectively onto the graph of a height $`u`, $`C^n` on the open image
+$`D` of $`V` in {lean}`E`. -/
 theorem exists_isGraphPresentation_of_isInteriorPoint {Φ : N → WithLp 2 (E × ℝ)}
     {U : Set N} {y₀ : N} (hn : 1 ≤ n) (hU : IsOpen U) (hy₀U : y₀ ∈ U)
     (hΦ : ContMDiffOn J 𝓘(ℝ, WithLp 2 (E × ℝ)) n Φ U) (hy₀ : J.IsInteriorPoint y₀)
@@ -113,14 +117,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
   {N₂ : Type*} [TopologicalSpace N₂] [ChartedSpace H₂ N₂]
   {n : ℕ∞ω} [IsManifold J₁ n N₁] [IsManifold J₂ n N₂]
 
-/-- **Common graph presentation of two touching maps out of manifolds.** Let `Φ₁ : N₁ → E × ℝ`
-and `Φ₂ : N₂ → E × ℝ` be `C^n` on open sets `Uᵢ`, `1 ≤ n`, with bijective horizontal derivatives
-at interior points `yᵢ ∈ Uᵢ`, and `Φ₁(y₁) = Φ₂(y₂)`. Suppose `ρ` is strictly differentiable
-at the contact
-point with derivative positive on the vertical direction. Near `y₁`, `Φ₁` takes values in
-`{ρ ≤ 0}`. Near `y₂`, `Φ₂` takes values in `{ρ ≥ 0}`. Then there is an open set `D` containing
-the horizontal coordinate of the contact point, and open neighbourhoods `Vᵢ ⊆ Uᵢ` of `yᵢ`
-on which `Φᵢ` parametrizes the graph of a `C^n` height `uᵢ` over `D`, with `u₁ ≤ u₂` on `D`. -/
+/-- *Common graph presentation of two touching maps out of manifolds.* Let
+$`\Phi_1 : N_1 \to E \times \mathbb{R}` and $`\Phi_2 : N_2 \to E \times \mathbb{R}` be $`C^n` on
+open sets $`U_i`, $`1 \le n`, with bijective horizontal derivatives at interior points
+$`y_i \in U_i`, and $`\Phi_1(y_1) = \Phi_2(y_2)`. Suppose {lean}`ρ` is strictly differentiable at
+the contact point with derivative positive on the vertical direction. Near {lean}`y₁`, {lean}`Φ₁`
+takes values in $`\{\rho \le 0\}`. Near {lean}`y₂`, {lean}`Φ₂` takes values in $`\{\rho \ge 0\}`.
+Then there is an open set $`D` containing the horizontal coordinate of the contact point, and open
+neighbourhoods $`V_i \subseteq U_i` of $`y_i` on which $`\Phi_i` parametrizes the graph of a $`C^n`
+height $`u_i` over $`D`, with $`u_1 \le u_2` on $`D`. -/
 theorem exists_common_isGraphPresentation_le_of_isInteriorPoint
     {Φ₁ : N₁ → WithLp 2 (E × ℝ)} {Φ₂ : N₂ → WithLp 2 (E × ℝ)} {y₁ : N₁} {y₂ : N₂}
     {U₁ : Set N₁} {U₂ : Set N₂} (hn : 1 ≤ n) (hU₁ : IsOpen U₁) (hU₂ : IsOpen U₂)

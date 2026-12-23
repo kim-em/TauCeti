@@ -6,22 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth dependence of iterated derivatives on parameters
 
-If `f : X → E → F` is jointly `C^n` near `(x₀, g x₀)` and `g` is `C^m` at `x₀`, then the iterated
-derivative `x ↦ D^i (f x) (g x)` of order `i` in the second variable, evaluated along `g`, is
-`C^m` at `x₀` as soon as `m + i ≤ n`. This is the iterated form of Mathlib's `ContDiffAt.fderiv`,
-the case `i = 1`. It applies, for instance, when both the function being differentiated and the
-point of evaluation move with a parameter, as for the derivatives at `x` of a function built from
-data attached to `x`.
+If $`f : X \to E \to F` is jointly $`C^n` near $`(x_0, g x_0)` and $`g` is $`C^m` at $`x_0`, then
+the iterated derivative $`x \mapsto D^i (f(x))(g(x))` of order $`i` in the second variable,
+evaluated along $`g`, is $`C^m` at $`x_0` as soon as $`m + i \le n`. This is the iterated form of
+Mathlib's {name}`ContDiffAt.fderiv`, the case $`i = 1`. It applies, for instance, when both the
+function being differentiated and the point of evaluation move with a parameter, as for the
+derivatives at $`x` of a function built from data attached to $`x`.
 
 ## Main results
 
-* `ContDiffAt.iteratedFDeriv_snd`: the iterated derivative `(x, w) ↦ D^i (f x) w` in the second
-  variable is jointly `C^m`.
-* `ContDiffAt.iteratedFDeriv`: the parametric iterated derivative is `C^m`.
+* {forward}`ContDiffAt.iteratedFDeriv_snd`: the iterated derivative $`(x, w) \mapsto D^i (f(x))(w)`
+  in the second variable is jointly $`C^m`.
+* {forward}`ContDiffAt.iteratedFDeriv`: the parametric iterated derivative is $`C^m`.
 -/
 
 public section
@@ -33,8 +36,8 @@ variable {𝕜 X E F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup X] [NormedSpace 𝕜 X] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n m : ℕ∞ω}
 
-/-- The iterated derivative in the second variable of a jointly `C^n` map is jointly `C^m`, when
-`m + i ≤ n`. -/
+/-- The iterated derivative in the second variable of a jointly $`C^n` map is jointly $`C^m`, when
+$`m + i \le n`. -/
 protected theorem ContDiffAt.iteratedFDeriv_snd {f : X → E → F} {p : X × E}
     (hf : ContDiffAt 𝕜 n (uncurry f) p) {i : ℕ} (hmn : m + i ≤ n) :
     ContDiffAt 𝕜 m (fun q : X × E ↦ iteratedFDeriv 𝕜 i (f q.1) q.2) p := by
@@ -53,9 +56,9 @@ protected theorem ContDiffAt.iteratedFDeriv_snd {f : X → E → F} {p : X × E}
         (hih.comp (p, p.2) (contDiff_fst.fst.prodMk contDiff_snd).contDiffAt) contDiffAt_snd le_rfl
     exact (LinearIsometryEquiv.contDiff _).contDiffAt.comp p hd
 
-/-- **Iterated derivatives depending on a parameter.** If `f : X → E → F` is jointly `C^n` at
-`(x₀, g x₀)` and `g` is `C^m` at `x₀`, then `x ↦ D^i (f x) (g x)` is `C^m` at `x₀`, provided
-`m + i ≤ n`. -/
+/-- *Iterated derivatives depending on a parameter.* If $`f : X \to E \to F` is jointly $`C^n` at
+{lean}`(x₀, g x₀)` and {lean}`g` is $`C^m` at {lean}`x₀`, then $`x \mapsto D^i (f(x))(g(x))` is
+$`C^m` at {lean}`x₀`, provided $`m + i \le n`. -/
 protected theorem ContDiffAt.iteratedFDeriv {f : X → E → F} {g : X → E} {x₀ : X} {i : ℕ}
     (hf : ContDiffAt 𝕜 n (uncurry f) (x₀, g x₀)) (hg : ContDiffAt 𝕜 m g x₀) (hmn : m + i ≤ n) :
     ContDiffAt 𝕜 m (fun x ↦ iteratedFDeriv 𝕜 i (f x) (g x)) x₀ :=

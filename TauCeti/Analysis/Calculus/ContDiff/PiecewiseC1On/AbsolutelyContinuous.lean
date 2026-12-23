@@ -9,23 +9,27 @@ public import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On
 public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Order.Interval.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Absolute continuity of piecewise `C¹` curves
+# Absolute continuity of piecewise $`C^1` curves
 
-A piecewise `C¹` curve in a real normed space is Lipschitz on its compact parameter interval, and
-hence absolutely continuous. The derivative is bounded by `IsPiecewiseC1On.isBounded_image_deriv`;
-the mean value inequality bounds the increment across each `C¹` piece, and the triangle inequality
+A piecewise $`C^1` curve in a real normed space is Lipschitz on its compact parameter interval, and
+hence absolutely continuous. The derivative is bounded by
+{name (full := TauCeti.IsPiecewiseC1On.isBounded_image_deriv)}`IsPiecewiseC1On.isBounded_image_deriv`;
+the mean value inequality bounds the increment across each $`C^1` piece, and the triangle inequality
 glues these bounds across the finitely many breakpoints.
 
 ## Main results
 
-* `TauCeti.IsPiecewiseC1On.exists_lipschitzOnWith` — a piecewise `C¹` curve is Lipschitz on
-  `[[a, b]]`.
-* `TauCeti.IsPiecewiseC1On.absolutelyContinuousOnInterval` — a piecewise `C¹` curve is absolutely
-  continuous on `[[a, b]]`.
-* `TauCeti.IsPiecewiseC1On.boundedVariationOn_Icc` — a piecewise `C¹` curve has bounded variation
-  on `Icc a b`.
+* {forward}`TauCeti.IsPiecewiseC1On.exists_lipschitzOnWith` — a piecewise $`C^1` curve is Lipschitz
+  on $`[[a, b]]`.
+* {forward}`TauCeti.IsPiecewiseC1On.absolutelyContinuousOnInterval` — a piecewise $`C^1` curve is
+  absolutely continuous on $`[[a, b]]`.
+* {forward}`TauCeti.IsPiecewiseC1On.boundedVariationOn_Icc` — a piecewise $`C^1` curve has bounded
+  variation on {forward_lean (ns := TauCeti)}`Set.Icc (a : ℝ) b`.
 -/
 
 public section
@@ -37,7 +41,7 @@ open scoped NNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {γ : ℝ → E} {a b : ℝ}
 
-/-- A piecewise `C¹` curve is Lipschitz on its compact parameter interval, including across its
+/-- A piecewise $`C^1` curve is Lipschitz on its compact parameter interval, including across its
 breakpoints. -/
 theorem IsPiecewiseC1On.exists_lipschitzOnWith (hγ : IsPiecewiseC1On γ a b) :
     ∃ K : ℝ≥0, LipschitzOnWith K γ (uIcc a b) := by
@@ -74,13 +78,13 @@ theorem IsPiecewiseC1On.exists_lipschitzOnWith (hγ : IsPiecewiseC1On γ a b) :
   · rw [dist_comm, dist_comm x, Real.dist_eq, abs_of_nonpos (sub_nonpos.2 hxy), neg_sub]
     exact hinc hxy (Icc_subset_uIcc.trans (uIcc_subset_uIcc hy hx))
 
-/-- Every piecewise `C¹` curve is absolutely continuous on its parameter interval. -/
+/-- Every piecewise $`C^1` curve is absolutely continuous on its parameter interval. -/
 theorem IsPiecewiseC1On.absolutelyContinuousOnInterval (hγ : IsPiecewiseC1On γ a b) :
     AbsolutelyContinuousOnInterval γ a b := by
   obtain ⟨K, hK⟩ := hγ.exists_lipschitzOnWith
   exact hK.absolutelyContinuousOnInterval
 
-/-- A piecewise `C¹` curve has bounded variation on `Icc a b`. -/
+/-- A piecewise $`C^1` curve has bounded variation on {lean}`Icc a b`. -/
 theorem IsPiecewiseC1On.boundedVariationOn_Icc (hγ : IsPiecewiseC1On γ a b) :
     BoundedVariationOn γ (Icc a b) :=
   hγ.absolutelyContinuousOnInterval.boundedVariationOn.mono Icc_subset_uIcc

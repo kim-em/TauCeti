@@ -13,29 +13,34 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.Topology.Order.MonotoneContinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The time change of a positive periodic speed
 
-Let `h : ℝ → ℝ` be continuous, positive and `T`-periodic with `T > 0`. The new time
-`θ t = ∫₀ᵗ 1 / h` is a strictly increasing homeomorphism of `ℝ` fixing `0`, and it is additive
-along the period: `θ (t + T) = θ t + θ T`. Its inverse `ψ` therefore shifts by `T` along the
-period `θ T`, and has derivative `h ∘ ψ`. This is the change of time which turns an integral
-curve of a vector field `X` into one of `h • X`.
+Let $`h : \mathbb{R} \to \mathbb{R}` be continuous, positive and $`T`-periodic with $`T > 0`. The
+new time $`\theta(t) = \int_0^t 1 / h` is a strictly increasing homeomorphism of $`\mathbb{R}`
+fixing $`0`, and it is additive along the period: $`\theta (t + T) = \theta t + \theta T`. Its
+inverse $`\psi` therefore shifts by $`T` along the period $`\theta T`, and has derivative
+$`h \circ \psi`. This is the change of time which turns an integral curve of a vector field $`X`
+into one of $`h \cdot X`.
 
 ## Main results
 
-* `Function.Periodic.exists_homeomorph_hasDerivAt_of_pos`: the inverse time change `ψ`, with
-  its normalization, its period shift and its derivative.
+* {forward}`Function.Periodic.exists_homeomorph_hasDerivAt_of_pos`: the inverse time change $`\psi`,
+  with its normalization, its period shift and its derivative.
 -/
 
 public section
 
 namespace Function
 
-/-- **The time change of a positive periodic speed.** For a continuous, positive function `h`
-of positive period `T`, the inverse `ψ` of `θ t = ∫₀ᵗ 1 / h` is a homeomorphism of `ℝ` fixing
-`0`, which shifts by `T` along the period `θ T` of the new time and has derivative `h ∘ ψ`. -/
+/-- *The time change of a positive periodic speed.* For a continuous, positive function {lean}`h` of
+positive period {lean}`T`, the inverse $`\psi` of $`\theta(t) = \int_0^t 1 / h` is a homeomorphism
+of $`\mathbb{R}` fixing $`0`, which shifts by {lean}`T` along the period $`\theta T` of the new time
+and has derivative $`h \circ \psi`. -/
 theorem Periodic.exists_homeomorph_hasDerivAt_of_pos {h : ℝ → ℝ} {T : ℝ} (hhT : Periodic h T)
     (hT : 0 < T) (hh : Continuous h) (hpos : ∀ t, 0 < h t) :
     ∃ ψ : ℝ ≃ₜ ℝ, ψ 0 = 0 ∧ (∃ T', T' ≠ 0 ∧ ∀ s, ψ (s + T') = ψ s + T) ∧

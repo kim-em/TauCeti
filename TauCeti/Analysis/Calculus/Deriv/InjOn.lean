@@ -9,13 +9,16 @@ public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.LocalExtr.Rolle
 
+set_option doc.verso true
+
 /-!
 # Injectivity from a half-plane constraint on the derivative
 
-A function `f : 𝕜 → 𝕜` on a convex set, with `𝕜` either `ℝ` or `ℂ`, is injective if a fixed
-rotation of its derivative has strictly positive real part. For `𝕜 = ℂ` this is an analytic
-univalence criterion that does not require control of the boundary curve. Along the segment
-between two points, the real part of the rotated difference quotient is strictly increasing.
+A function $`f : \mathbb{k} \to \mathbb{k}` on a convex set, with $`\mathbb{k}` either $`\mathbb{R}`
+or $`\mathbb{C}`, is injective if a fixed rotation of its derivative has strictly positive real
+part. For $`\mathbb{k} = \mathbb{C}` this is an analytic univalence criterion that does not require
+control of the boundary curve. Along the segment between two points, the real part of the rotated
+difference quotient is strictly increasing.
 
 The criterion is commonly called the Noshiro--Warschawski criterion. Here the derivative
 condition itself implies differentiability, so the domain need not be open.
@@ -30,7 +33,7 @@ open RCLike Set
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- **Noshiro--Warschawski criterion.** A function on a convex set is injective if a fixed
+/-- *Noshiro--Warschawski criterion.* A function on a convex set is injective if a fixed
 multiple of its derivative has strictly positive real part throughout the set. -/
 theorem Convex.injOn_of_re_mul_deriv_pos {U : Set 𝕜} (hU : Convex ℝ U) {f : 𝕜 → 𝕜} (c : 𝕜)
     (hf : ∀ z ∈ U, 0 < re (c * deriv f z)) : InjOn f U := by

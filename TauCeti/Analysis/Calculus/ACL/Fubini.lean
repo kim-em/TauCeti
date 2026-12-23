@@ -9,40 +9,46 @@ public import TauCeti.Analysis.Calculus.ACL.Basic
 public import TauCeti.MeasureTheory.Measure.Haar.EuclideanSpace
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `ACL` maps through the faces of a box
+# ACL maps through the faces of a box
 
-Let `Q = Π_j [a_j, b_j]` be a closed coordinate box in `ℝⁿ⁺¹` and `i` a coordinate. A property `P`
-of points of `ℝⁿ⁺¹` that depends only on the coordinates other than the `i`-th holds at almost
-every point of `Q` exactly when it holds at the points of `Q` over almost every point of the face
-`Π_{j ≠ i} [a_j, b_j]`, for the `n`-dimensional measure, provided `aᵢ < bᵢ`
-(`TauCeti.ae_restrict_coordinateBox_iff_ae_face`). The proof splits off the `i`-th coordinate
-with Fubini's theorem (`MeasureTheory.volume_preserving_piFinSuccAbove`): the exceptional set in
-`Q` is the product of `[aᵢ, bᵢ]` with the exceptional set in the face, and the product measure of
-a product set is the product of the measures, with no measurability assumption. The splitting is
-the volume-preserving measurable equivalence `TauCeti.euclideanSpaceEquivProd i : ℝⁿ⁺¹ ≃ ℝ × ℝⁿ`
-(`TauCeti.measurePreserving_euclideanSpaceEquivProd`), from
-`TauCeti.MeasureTheory.Measure.Haar.EuclideanSpace`.
-Consequently two boxes with the same sides in every direction but the `i`-th, both nondegenerate
-in the `i`-th direction, have the same almost-everywhere statements for such a property
-(`TauCeti.ae_restrict_coordinateBox_iff_of_face`).
+Let $`Q = \Pi_j [a_j, b_j]` be a closed coordinate box in $`\mathbb{R}^{n+1}` and $`i` a coordinate.
+A property $`P` of points of $`\mathbb{R}^{n+1}` that depends only on the coordinates other than the
+$`i`-th holds at almost every point of $`Q` exactly when it holds at the points of $`Q` over almost
+every point of the face $`\Pi_{j \ne i} [a_j, b_j]`, for the $`n`-dimensional measure, provided
+$`a_i < b_i` ({forward}`TauCeti.ae_restrict_coordinateBox_iff_ae_face`). The proof splits off the
+$`i`-th coordinate with Fubini's theorem ({name}`MeasureTheory.volume_preserving_piFinSuccAbove`):
+the exceptional set in $`Q` is the product of $`[a_i, b_i]` with the exceptional set in the face,
+and the product measure of a product set is the product of the measures, with no measurability
+assumption. The splitting is the volume-preserving measurable equivalence
+$`\operatorname{euclideanSpaceEquivProd}(i) : \mathbb{R}^{n+1} \simeq \mathbb{R} \times \mathbb{R}^n`
+({name}`TauCeti.measurePreserving_euclideanSpaceEquivProd`), from
+{module}`TauCeti.MeasureTheory.Measure.Haar.EuclideanSpace`. Consequently two boxes with the same
+sides in every direction but the $`i`-th, both nondegenerate in the $`i`-th direction, have the same
+almost-everywhere statements for such a property
+({forward}`TauCeti.ae_restrict_coordinateBox_iff_of_face`).
 
-The line function of `u` through `x` in the `i`-th direction is such a property of `x`, so the
-condition of `TauCeti.IsACLOn` is equivalent to the classical one of Martio, Rickman and Väisälä:
-for every box and every `i`, the line function is absolutely continuous on the segment through
-almost every point of the face (`TauCeti.ae_absolutelyContinuousOnInterval_lineFunction_iff`,
-`TauCeti.isACLOn_iff_ae_face`).
+The line function of $`u` through $`x` in the $`i`-th direction is such a property of $`x`, so the
+condition of {name}`TauCeti.IsACLOn` is equivalent to the classical one of Martio, Rickman and
+Väisälä: for every box and every $`i`, the line function is absolutely continuous on the segment
+through almost every point of the face
+({forward}`TauCeti.ae_absolutelyContinuousOnInterval_lineFunction_iff`,
+{forward}`TauCeti.isACLOn_iff_ae_face`).
 
-For a measurable property no such dependence is needed: the coordinates
-`((x_j)_{j ≠ i}, xᵢ)` carry the volume on the box to the product of the volumes on the face and on
-`[aᵢ, bᵢ]` (`TauCeti.map_restrict_coordinateBox`), so an almost-everywhere statement on the box is
-one along almost every segment through almost every point of the face
-(`TauCeti.ae_ae_of_ae_restrict_coordinateBox`, `TauCeti.ae_restrict_coordinateBox_of_ae_ae`).
+For a measurable property no such dependence is needed: the coordinates $`((x_j)_{j \ne i}, x_i)`
+carry the volume on the box to the product of the volumes on the face and on $`[a_i, b_i]`
+({forward}`TauCeti.map_restrict_coordinateBox`), so an almost-everywhere statement on the box is one
+along almost every segment through almost every point of the face
+({forward}`TauCeti.ae_ae_of_ae_restrict_coordinateBox`,
+{forward}`TauCeti.ae_restrict_coordinateBox_of_ae_ae`).
 
 ## References
 
-* O. Martio, S. Rickman, J. Väisälä, *Definitions for quasiregular mappings*,
+* O. Martio, S. Rickman, J. Väisälä, _Definitions for quasiregular mappings_,
   Ann. Acad. Sci. Fenn. Ser. A I 448 (1969), Definition 2.16.
 -/
 
@@ -56,10 +62,11 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- **Fubini for the faces of a box.** Let `P` be a property of points of `ℝⁿ⁺¹` that depends
-only on the coordinates other than the `i`-th. If `aᵢ < bᵢ`, then `P` holds at almost every point
-of the box `Π_j [a_j, b_j]` iff, for almost every `y` in the face `Π_{j ≠ i} [a_j, b_j]`, it holds
-at the point with `i`-th coordinate `t₀` and the other coordinates `y`, for any fixed `t₀`. -/
+/-- *Fubini for the faces of a box.* Let {lean}`P` be a property of points of $`\mathbb{R}^{n+1}`
+that depends only on the coordinates other than the {lean}`i`-th. If $`a_i < b_i`, then {lean}`P`
+holds at almost every point of the box $`\Pi_j [a_j, b_j]` iff, for almost every $`y` in the face
+$`\Pi_{j \ne i} [a_j, b_j]`, it holds at the point with {lean}`i`-th coordinate {lean}`t₀` and the
+other coordinates $`y`, for any fixed {lean}`t₀`. -/
 theorem ae_restrict_coordinateBox_iff_ae_face {a b : Fin (n + 1) → ℝ} {i : Fin (n + 1)}
     (hab : a i < b i) {P : EuclideanSpace ℝ (Fin (n + 1)) → Prop}
     (hP : ∀ x (t : ℝ), P (x + (t - x i) • EuclideanSpace.single i 1) ↔ P x) (t₀ : ℝ) :
@@ -83,9 +90,10 @@ theorem ae_restrict_coordinateBox_iff_ae_face {a b : Fin (n + 1) → ℝ} {i : F
     Measure.restrict_apply' measurableSet_Icc, hvol]
   simp [not_le.2 hab, B, face]
 
-/-- **Fubini across a common face.** Two boxes with the same sides in every direction but the
-`i`-th, both nondegenerate in that direction (`aᵢ < bᵢ` and `a'ᵢ < b'ᵢ`), have, for a property `P`
-depending only on the coordinates other than the `i`-th, the same almost-everywhere statements. -/
+/-- *Fubini across a common face.* Two boxes with the same sides in every direction but the
+{lean}`i`-th, both nondegenerate in that direction ($`a_i < b_i` and $`a'_i < b'_i`), have, for a
+property {lean}`P` depending only on the coordinates other than the {lean}`i`-th, the same
+almost-everywhere statements. -/
 theorem ae_restrict_coordinateBox_iff_of_face {a b a' b' : Fin (n + 1) → ℝ}
     {i : Fin (n + 1)} (hab : a i < b i) (hab' : a' i < b' i) (ha : ∀ j ≠ i, a' j = a j)
     (hb : ∀ j ≠ i, b' j = b j) {P : EuclideanSpace ℝ (Fin (n + 1)) → Prop}
@@ -100,10 +108,10 @@ theorem ae_restrict_coordinateBox_iff_of_face {a b a' b' : Fin (n + 1) → ℝ}
     funext fun k ↦ hb _ (Fin.succAbove_ne i k)
   rw [h₁, h₂]
 
-/-- **Line functions through the faces of a box.** If `aᵢ < bᵢ`, the line function of `u` in the
-`i`-th direction is absolutely continuous on `[aᵢ, bᵢ]` through almost every point of the box
-`Π_j [a_j, b_j]` iff it is so through almost every point of the face `Π_{j ≠ i} [a_j, b_j]`,
-placed at any fixed `i`-th coordinate `t₀`. -/
+/-- *Line functions through the faces of a box.* If $`a_i < b_i`, the line function of {lean}`u` in
+the {lean}`i`-th direction is absolutely continuous on $`[a_i, b_i]` through almost every point of
+the box $`\Pi_j [a_j, b_j]` iff it is so through almost every point of the face
+$`\Pi_{j \ne i} [a_j, b_j]`, placed at any fixed {lean}`i`-th coordinate {lean}`t₀`. -/
 theorem ae_absolutelyContinuousOnInterval_lineFunction_iff {F : Type*} [NormedAddCommGroup F]
     (u : EuclideanSpace ℝ (Fin (n + 1)) → F) {a b : Fin (n + 1) → ℝ} {i : Fin (n + 1)}
     (hab : a i < b i) (t₀ : ℝ) :
@@ -115,10 +123,11 @@ theorem ae_absolutelyContinuousOnInterval_lineFunction_iff {F : Type*} [NormedAd
   ae_restrict_coordinateBox_iff_ae_face hab
     (fun x t ↦ by rw [lineFunction_add_smul_single]) t₀
 
-/-- **The classical form of `ACL`.** A map is `ACL` on `Ω ⊆ ℝⁿ⁺¹` iff it is continuous on `Ω` and,
-for every closed coordinate box `Π_j [a_j, b_j] ⊆ Ω` with `a_j < b_j` and every `i`, its line
-function in the `i`-th direction is absolutely continuous on `[aᵢ, bᵢ]` through almost every point
-of the face `Π_{j ≠ i} [a_j, b_j]`, placed at `i`-th coordinate `aᵢ`. -/
+/-- *The classical form of ACL.* A map is ACL on $`\Omega \subseteq \mathbb{R}^{n+1}` iff it is
+continuous on {lean}`Ω` and, for every closed coordinate box $`\Pi_j [a_j, b_j] \subseteq \Omega`
+with $`a_j < b_j` and every $`i`, its line function in the $`i`-th direction is absolutely
+continuous on $`[a_i, b_i]` through almost every point of the face $`\Pi_{j \ne i} [a_j, b_j]`,
+placed at $`i`-th coordinate $`a_i`. -/
 theorem isACLOn_iff_ae_face {F : Type*} [NormedAddCommGroup F]
     {u : EuclideanSpace ℝ (Fin (n + 1)) → F} {Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))} :
     IsACLOn u Ω ↔ ContinuousOn u Ω ∧ ∀ a b : Fin (n + 1) → ℝ, (∀ j, a j < b j) →
@@ -131,16 +140,16 @@ theorem isACLOn_iff_ae_face {F : Type*} [NormedAddCommGroup F]
       (hu.ae_absolutelyContinuousOnInterval a b hab hQ i)⟩, fun ⟨hc, h⟩ ↦ ⟨hc, fun a b hab hQ i ↦
     (ae_absolutelyContinuousOnInterval_lineFunction_iff u (hab i) (a i)).2 (h a b hab hQ i)⟩⟩
 
-/-- The coordinates `(x_j)_{j ≠ i}` of a point `x` of `ℝⁿ⁺¹`, its projection to the face
-orthogonal to the `i`-th basis vector, depend smoothly on `x`. -/
+/-- The coordinates $`(x_j)_{j \ne i}` of a point $`x` of $`\mathbb{R}^{n+1}`, its projection to the
+face orthogonal to the {lean}`i`-th basis vector, depend smoothly on $`x`. -/
 theorem contDiff_removeNth_ofLp (i : Fin (n + 1)) {k : WithTop ℕ∞} :
     ContDiff ℝ k fun x : EuclideanSpace ℝ (Fin (n + 1)) ↦ i.removeNth (WithLp.ofLp x) :=
   contDiff_pi.2 fun j ↦ by
     simpa [Fin.removeNth] using (EuclideanSpace.proj (𝕜 := ℝ) (i.succAbove j)).contDiff
 
-/-- The line function of `f` in the `i`-th direction through the point with `i`-th coordinate
-`t₀` and remaining coordinates `y` is `t ↦ f` at the point with `i`-th coordinate `t` and remaining
-coordinates `y`. -/
+/-- The line function of {lean}`f` in the {lean}`i`-th direction through the point with {lean}`i`-th
+coordinate {lean}`t₀` and remaining coordinates {lean}`y` is $`t \mapsto f` at the point with
+{lean}`i`-th coordinate $`t` and remaining coordinates {lean}`y`. -/
 theorem lineFunction_toLp_insertNth {F : Type*} (f : EuclideanSpace ℝ (Fin (n + 1)) → F)
     (i : Fin (n + 1)) (y : Fin n → ℝ) (t₀ : ℝ) :
     lineFunction f (WithLp.toLp 2 (i.insertNth t₀ y)) i =
@@ -149,9 +158,9 @@ theorem lineFunction_toLp_insertNth {F : Type*} (f : EuclideanSpace ℝ (Fin (n 
   rw [lineFunction_apply, euclideanSpaceEquivProd_symm_apply,
     EuclideanSpace.toLp_insertNth_eq_add_sub_smul_single i t₀ t y]
 
-/-- Over a point `y` of the face `Π_{j ≠ i} [a_j, b_j]`, the cut-off of `f` to the box, read along
-the segment through `y` in the `i`-th direction, is the cut-off of `t ↦ f(t, y)` to the side
-`[aᵢ, bᵢ]`. -/
+/-- Over a point {lean}`y` of the face $`\Pi_{j \ne i} [a_j, b_j]`, the cut-off of {lean}`f` to the
+box, read along the segment through {lean}`y` in the {lean}`i`-th direction, is the cut-off of
+$`t \mapsto f(t, y)` to the side $`[a_i, b_i]`. -/
 theorem indicator_coordinateBox_euclideanSpaceEquivProd_symm {M : Type*} [Zero M]
     {a b : Fin (n + 1) → ℝ} {i : Fin (n + 1)} {y : Fin n → ℝ}
     (hy : y ∈ Icc (fun k ↦ a (i.succAbove k)) (fun k ↦ b (i.succAbove k)))
@@ -166,9 +175,9 @@ theorem indicator_coordinateBox_euclideanSpaceEquivProd_symm {M : Type*} [Zero M
     rw [euclideanSpaceEquivProd_symm_apply, toLp_insertNth_mem_coordinateBox_iff]
     exact fun h ↦ ht h.1
 
-/-- **Fubini's theorem on a box.** The coordinates `((x_j)_{j ≠ i}, xᵢ)` of a point of the box
-`Π_j [a_j, b_j]` carry its volume to the product of the volumes of the face `Π_{j ≠ i} [a_j, b_j]`
-and of the side `[aᵢ, bᵢ]`. -/
+/-- *Fubini's theorem on a box.* The coordinates $`((x_j)_{j \ne i}, x_i)` of a point of the box
+$`\Pi_j [a_j, b_j]` carry its volume to the product of the volumes of the face
+$`\Pi_{j \ne i} [a_j, b_j]` and of the side $`[a_i, b_i]`. -/
 theorem map_restrict_coordinateBox (a b : Fin (n + 1) → ℝ) (i : Fin (n + 1)) :
     (volume.restrict (coordinateBox a b)).map
         ((euclideanSpaceEquivProd i).trans MeasurableEquiv.prodComm) =
@@ -185,9 +194,9 @@ theorem map_restrict_coordinateBox (a b : Fin (n + 1) → ℝ) (i : Fin (n + 1))
   rw [Measure.prod_restrict, ← hmp.map_eq,
     Measure.restrict_map e.measurable (measurableSet_Icc.prod measurableSet_Icc), hpre]
 
-/-- **Fubini's theorem on a box, almost everywhere.** A property holding at almost every point of
-the box `Π_j [a_j, b_j]` holds, over almost every point `y` of the face `Π_{j ≠ i} [a_j, b_j]`, at
-almost every point of the segment through `y` in the `i`-th direction. -/
+/-- *Fubini's theorem on a box, almost everywhere.* A property holding at almost every point of the
+box $`\Pi_j [a_j, b_j]` holds, over almost every point $`y` of the face $`\Pi_{j \ne i} [a_j, b_j]`,
+at almost every point of the segment through $`y` in the {lean}`i`-th direction. -/
 theorem ae_ae_of_ae_restrict_coordinateBox {a b : Fin (n + 1) → ℝ} (i : Fin (n + 1))
     {P : EuclideanSpace ℝ (Fin (n + 1)) → Prop}
     (h : ∀ᵐ x ∂volume.restrict (coordinateBox a b), P x) :
@@ -200,10 +209,10 @@ theorem ae_ae_of_ae_restrict_coordinateBox {a b : Fin (n + 1) → ℝ} (i : Fin 
   simpa only [e, euclideanSpaceEquivProd_trans_prodComm_symm_apply] using
     Measure.ae_ae_of_ae_prod this
 
-/-- **Fubini's theorem on a box, almost everywhere, conversely.** A measurable property holding,
-over almost every point `y` of the face `Π_{j ≠ i} [a_j, b_j]`, at almost every point of the
-segment through `y` in the `i`-th direction, holds at almost every point of the box
-`Π_j [a_j, b_j]`. -/
+/-- *Fubini's theorem on a box, almost everywhere, conversely.* A measurable property holding,
+over almost every point $`y` of the face $`\Pi_{j \ne i} [a_j, b_j]`, at almost every point of the
+segment through $`y` in the {lean}`i`-th direction, holds at almost every point of the box
+$`\Pi_j [a_j, b_j]`. -/
 theorem ae_restrict_coordinateBox_of_ae_ae {a b : Fin (n + 1) → ℝ} {i : Fin (n + 1)}
     {P : EuclideanSpace ℝ (Fin (n + 1)) → Prop} (hP : MeasurableSet {x | P x})
     (h : ∀ᵐ y ∂volume.restrict (Icc (fun k ↦ a (i.succAbove k)) (fun k ↦ b (i.succAbove k))),

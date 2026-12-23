@@ -9,41 +9,48 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.FDeriv.Remainder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `C²` maps vanishing on both axes
+# $`C^2` maps vanishing on both axes
 
-A map `g : E₁ × E₂ → F` that is `C²` at `0` and vanishes on both axes near `0` is bounded near
-`0` by a multiple of the product of the norms of the coordinates:
-`‖g (p, q)‖ ≤ C ‖p‖ ‖q‖`. For `‖q‖ ≤ ‖p‖` this is the two-point quadratic remainder bound
-`ContDiffAt.exists_pos_forall_norm_sub_sub_fderiv_sub_le_mul` between `(p, q)` and `(p, 0)`, since
-`g (p, 0) = 0` and the derivative of `g` at `0` vanishes on the second axis (it is the derivative of
-the slice `q ↦ g (0, q)`, `TauCeti.fderiv_slice_right`, which is `0` near `0`); the other case is
-symmetric.
+A map $`g : E_1 \times E_2 \to F` that is $`C^2` at $`0` and vanishes on both axes near $`0` is
+bounded near $`0` by a multiple of the product of the norms of the coordinates:
+$`\|g (p, q)\| \le C \|p\| \|q\|`. For $`\|q\| \le \|p\|` this is the two-point quadratic remainder
+bound {name}`ContDiffAt.exists_pos_forall_norm_sub_sub_fderiv_sub_le_mul` between $`(p, q)` and
+$`(p, 0)`, since $`g(p, 0) = 0` and the derivative of $`g` at $`0` vanishes on the second axis (it
+is the derivative of the slice $`q \mapsto g (0, q)`, {name}`TauCeti.fderiv_slice_right`, which is
+$`0` near $`0`); the other case is symmetric.
 
-Applied to `m x - x.1 - x.2`, this says that a `C²` map `m : E × E → E` with `m (p, 0) = p` and
-`m (0, q) = q` near `0`, such as a group law written in a chart, satisfies
-`‖m (p, q) - p - q‖ ≤ C ‖p‖ ‖q‖` near `0`. For the law `(p, q) ↦ φ (ψ p + ψ q)` transported by
-maps `φ : G → E` and `ψ : E → G` with `ψ 0 = 0` and `φ ∘ ψ = id` near `0`, the axis conditions
-hold automatically. A law that is analytic at `0` with values in a complete space is `C²` there
-(`AnalyticAt.contDiffAt`, and `ContDiffAt.restrict_scalars` for a complex law).
+Applied to $`m(x) - x_1 - x_2`, this says that a $`C^2` map $`m : E \times E \to E` with
+$`m(p, 0) = p` and $`m(0, q) = q` near $`0`, such as a group law written in a chart, satisfies
+$`\|m (p, q) - p - q\| \le C \|p\| \|q\|` near $`0`. For the law
+$`(p, q) \mapsto \varphi(\psi(p) + \psi(q))` transported by maps $`\varphi : G \to E` and
+$`\psi : E \to G` with $`\psi 0 = 0` and $`\varphi \circ \psi = id` near $`0`, the axis conditions
+hold automatically. A law that is analytic at $`0` with values in a complete space is $`C^2` there
+({name}`AnalyticAt.contDiffAt`, and {name}`ContDiffAt.restrict_scalars` for a complex law).
 
 ## Main results
 
-* `ContDiffAt.exists_norm_le_mul_norm_mul_norm`: a `C²` map vanishing on both axes near `0` is
-  `O(‖p‖ ‖q‖)` near `0`.
-* `ContDiffAt.exists_norm_sub_sub_le_mul_norm_mul_norm`: a `C²` map `m` with `m (p, 0) = p` and
-  `m (0, q) = q` near `0` satisfies `‖m (p, q) - p - q‖ ≤ C ‖p‖ ‖q‖` near `0`.
-* `ContDiffAt.exists_norm_comp_add_sub_sub_le_mul_norm_mul_norm`: the same bound for the law
-  `(p, q) ↦ φ (ψ p + ψ q)` in a chart.
+* {forward}`ContDiffAt.exists_norm_le_mul_norm_mul_norm`: a $`C^2` map vanishing on both axes near
+  $`0` is $`O(\|p\| \|q\|)` near $`0`.
+* {forward}`ContDiffAt.exists_norm_sub_sub_le_mul_norm_mul_norm`: a $`C^2` map $`m` with
+  $`m(p, 0) = p` and $`m(0, q) = q` near $`0` satisfies $`\|m (p, q) - p - q\| \le C \|p\| \|q\|`
+  near $`0`.
+* {forward}`ContDiffAt.exists_norm_comp_add_sub_sub_le_mul_norm_mul_norm`: the same bound for the
+  law $`(p, q) \mapsto \varphi(\psi(p) + \psi(q))` in a chart.
 
 ## References
 
-* The folder `grh` of https://github.com/lsernau/grh-lean at commit
+* The folder grh of https://github.com/lsernau/grh-lean at commit
   72fead102f663d5c7a407964a13dc0cf9d977207, file
-  `src/Lib/Shimura/Uniformisation/LieExponential.lean` (`New.exists_lie_exponential`): the
-  exponential of a compact commutative group with one chart at `0` in which the group law is
-  analytic.
+  src/Lib/Shimura/Uniformisation/LieExponential.lean
+  ([New.exists_lie_exponential][LieExponential-266]): the exponential of a compact commutative
+  group with one chart at $`0` in which the group law is analytic.
+
+[LieExponential-266]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Uniformisation/LieExponential.lean#L266
 -/
 
 public section
@@ -54,8 +61,8 @@ open scoped Topology
 variable {E₁ E₂ F : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [NormedAddCommGroup E₂]
   [NormedSpace ℝ E₂] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- A map `g : E₁ × E₂ → F` that is `C²` at `0` and vanishes on both axes near `0` satisfies
-`‖g (p, q)‖ ≤ C ‖p‖ ‖q‖` near `0`, for some constant `C`. -/
+/-- A map $`g : E_1 \times E_2 \to F` that is $`C^2` at $`0` and vanishes on both axes near $`0`
+satisfies $`\|g (p, q)\| \le C \|p\| \|q\|` near $`0`, for some constant $`C`. -/
 theorem ContDiffAt.exists_norm_le_mul_norm_mul_norm {g : E₁ × E₂ → F}
     (hg : ContDiffAt ℝ 2 g 0) (h₁ : ∀ᶠ p in 𝓝 (0 : E₁), g (p, 0) = 0)
     (h₂ : ∀ᶠ q in 𝓝 (0 : E₂), g (0, q) = 0) :
@@ -97,8 +104,8 @@ theorem ContDiffAt.exists_norm_le_mul_norm_mul_norm {g : E₁ × E₂ → F}
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A map `m : E × E → E` that is `C²` at `0`, with `m (p, 0) = p` and `m (0, q) = q` near `0`,
-satisfies `‖m (p, q) - p - q‖ ≤ C ‖p‖ ‖q‖` near `0`, for some constant `C`. -/
+/-- A map $`m : E \times E \to E` that is $`C^2` at $`0`, with $`m(p, 0) = p` and $`m(0, q) = q`
+near $`0`, satisfies $`\|m (p, q) - p - q\| \le C \|p\| \|q\|` near $`0`, for some constant $`C`. -/
 theorem ContDiffAt.exists_norm_sub_sub_le_mul_norm_mul_norm {m : E × E → E}
     (hm : ContDiffAt ℝ 2 m 0) (h₁ : ∀ᶠ p in 𝓝 (0 : E), m (p, 0) = p)
     (h₂ : ∀ᶠ q in 𝓝 (0 : E), m (0, q) = q) :
@@ -106,9 +113,11 @@ theorem ContDiffAt.exists_norm_sub_sub_le_mul_norm_mul_norm {m : E × E → E}
   ((hm.sub contDiffAt_fst).sub contDiffAt_snd).exists_norm_le_mul_norm_mul_norm
     (h₁.mono fun p hp ↦ by simp [hp]) (h₂.mono fun q hq ↦ by simp [hq])
 
-/-- **The group law in a chart.** Let `φ : G → E` and `ψ : E → G` satisfy `ψ 0 = 0` and
-`φ (ψ p) = p` near `0`. If the law `(p, q) ↦ φ (ψ p + ψ q)` is `C²` at `0`, then
-`‖φ (ψ p + ψ q) - p - q‖ ≤ C ‖p‖ ‖q‖` near `0`, for some constant `C`. -/
+/-- *The group law in a chart.* Let $`\varphi : G \to E` and $`\psi : E \to G` satisfy
+{lean}`ψ 0 = 0` and $`\varphi(\psi(p)) = p` near $`0`. If the law
+$`(p, q) \mapsto \varphi(\psi(p) + \psi(q))` is $`C^2` at $`0`, then
+$`\|\varphi (\psi p + \psi q) - p - q\| \le C \|p\| \|q\|` near $`0`, for some constant $`C`.
+-/
 theorem ContDiffAt.exists_norm_comp_add_sub_sub_le_mul_norm_mul_norm {G : Type*} [AddZeroClass G]
     {φ : G → E} {ψ : E → G} (hm : ContDiffAt ℝ 2 (fun x : E × E ↦ φ (ψ x.1 + ψ x.2)) 0)
     (hψ0 : ψ 0 = 0) (hφψ : ∀ᶠ p in 𝓝 (0 : E), φ (ψ p) = p) :

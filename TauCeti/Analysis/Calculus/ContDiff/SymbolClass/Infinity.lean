@@ -13,53 +13,70 @@ import TauCeti.Analysis.Calculus.FDeriv.Add
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Topology.MetricSpace.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symbol classes at infinity
 
-A map `f` from a real normed space `E` is a **symbol of order `ℓ` and regularity `k` at
-infinity** (`TauCeti.IsSymbolAtInfinity k ℓ f`) when it is `Cᵏ` outside a bounded set and, for
-every `j ≤ k`, its `j`-th derivative is `O(‖x‖ ^ (ℓ - j))` as `x → ∞`: a symbol of order `ℓ` and
-regularity `k` along the cobounded filter in the sense of `TauCeti.IsSymbolAlong`. For
-`ℓ = -t < 0` this is the class `O_k(‖x‖ ^ (-t))` of asymptotically Euclidean geometry: the
-coefficients `g_ij - δ_ij` of an asymptotically Euclidean end of order `t` are
-`O₂(‖x‖ ^ (-t))`, and so are the coefficients of the inverse metric and the volume density,
-which differ from their Euclidean values by smooth functions of `g_ij - δ_ij`.
+A map $`f` from a real normed space $`E` is a *symbol of order $`\mathcal{l}` and regularity $`k` at
+infinity* ({forward}`TauCeti.IsSymbolAtInfinity`) when it is $`C^k` outside a bounded set and, for
+every $`j \le k`, its $`j`-th derivative is $`O(\|x\|^{\mathcal{l} - j})` as $`x \to \infty`: a
+symbol of order $`\mathcal{l}` and regularity $`k` along the cobounded filter in the sense of
+{name}`TauCeti.IsSymbolAlong`. For $`\mathcal{l} = -t < 0` this is the class $`O_k(\|x\|^{-t})` of
+asymptotically Euclidean geometry: the coefficients $`g_{ij} - \delta_{ij}` of an asymptotically
+Euclidean end of order $`t` are $`O_2(\|x\|^{-t})`, and so are the coefficients of the inverse
+metric and the volume density, which differ from their Euclidean values by smooth functions of
+$`g_{ij} - \delta_{ij}`.
 
-These classes form a graded calculus, the bookkeeping by which decay rates are propagated
-through algebraic and analytic operations on the metric coefficients. Sums, linear images,
-constants, products (which add orders), lower regularity and differentiation (which lowers the
-order and the regularity by one) are the filter-independent rules of `TauCeti.IsSymbolAlong`
-(`IsSymbolAlong.add`, `IsSymbolAlong.sum`, `IsSymbolAlong.continuousLinearMap_comp`,
-`TauCeti.isSymbolAlong_const`, `IsSymbolAlong.bilinear`, `IsSymbolAlong.of_le`,
-`TauCeti.isSymbolAlong_add_one_iff`, …). This file adds the rules particular to infinity:
+These classes form a graded calculus, the bookkeeping by which decay rates are propagated through
+algebraic and analytic operations on the metric coefficients. Sums, linear images, constants,
+products (which add orders), lower regularity and differentiation (which lowers the order and the
+regularity by one) are the filter-independent rules of {name}`TauCeti.IsSymbolAlong`
+({name (full := TauCeti.IsSymbolAlong.add)}`IsSymbolAlong.add`,
+{name (full := TauCeti.IsSymbolAlong.sum)}`IsSymbolAlong.sum`,
+{name (full := TauCeti.IsSymbolAlong.continuousLinearMap_comp)}`IsSymbolAlong.continuousLinearMap_comp`,
+{name}`TauCeti.isSymbolAlong_const`,
+{name (full := TauCeti.IsSymbolAlong.bilinear)}`IsSymbolAlong.bilinear`,
+{name (full := TauCeti.IsSymbolAlong.of_le)}`IsSymbolAlong.of_le`,
+{name}`TauCeti.isSymbolAlong_add_one_iff`, …). This file adds the rules particular to infinity:
 
-* passage to larger orders (`IsSymbolAtInfinity.mono`), limits of maps of negative order
-  (`IsSymbolAtInfinity.tendsto_zero`, `IsSymbolAtInfinity.tendsto_of_sub`), and differentiation
-  with the regularity counted in `ℕ` (`IsSymbolAtInfinity.fderiv`, its form
-  `IsSymbolAtInfinity.fderiv_of_sub` for `f - c`, and its converse
-  `TauCeti.isSymbolAtInfinity_add_one_iff`), and differentiability near infinity
-  (`IsSymbolAtInfinity.eventually_differentiableAt`);
-* on a proper space, global bounds by powers of `1 + ‖x‖` on the derivatives of a symbol that is
-  `Cᵏ` everywhere (`IsSymbolAtInfinity.exists_norm_iteratedFDeriv_le`);
-* **composition with a map smooth at the limit**: if `f - c` has negative order `ℓ` and `G` is
-  `Cᵏ` at `c`, then `G ∘ f` has order `0` (`IsSymbolAtInfinity.comp_of_contDiffAt`), and if `G`
-  is moreover `C^(max k 1)` at `c`, then `G ∘ f - G c` has order `ℓ`
-  (`IsSymbolAtInfinity.comp_sub`);
-* **inversion**: in a complete normed algebra, if `a - 1` has negative order `ℓ`, then so does
-  `Ring.inverse a - 1` (`IsSymbolAtInfinity.ringInverse_sub_one`).
+* passage to larger orders
+  ({forward (full := TauCeti.IsSymbolAtInfinity.mono)}`IsSymbolAtInfinity.mono`), limits of maps of
+  negative order
+  ({forward (full := TauCeti.IsSymbolAtInfinity.tendsto_zero)}`IsSymbolAtInfinity.tendsto_zero`,
+  {forward (full := TauCeti.IsSymbolAtInfinity.tendsto_of_sub)}`IsSymbolAtInfinity.tendsto_of_sub`),
+  and differentiation with the regularity counted in $`\mathbb{N}`
+  ({forward (full := TauCeti.IsSymbolAtInfinity.fderiv)}`IsSymbolAtInfinity.fderiv`, its form
+  {forward (full := TauCeti.IsSymbolAtInfinity.fderiv_of_sub)}`IsSymbolAtInfinity.fderiv_of_sub` for
+  $`f - c`, and its converse {forward}`TauCeti.isSymbolAtInfinity_add_one_iff`), and
+  differentiability near infinity
+  ({forward (full := TauCeti.IsSymbolAtInfinity.eventually_differentiableAt)}`IsSymbolAtInfinity.eventually_differentiableAt`);
+* on a proper space, global bounds by powers of $`1 + \|x\|` on the derivatives of a symbol that is
+  $`C^k` everywhere
+  ({forward (full := TauCeti.IsSymbolAtInfinity.exists_norm_iteratedFDeriv_le)}`IsSymbolAtInfinity.exists_norm_iteratedFDeriv_le`);
+* *composition with a map smooth at the limit*: if $`f - c` has negative order $`\mathcal{l}` and
+  $`G` is $`C^k` at $`c`, then $`G \circ f` has order $`0`
+  ({forward (full := TauCeti.IsSymbolAtInfinity.comp_of_contDiffAt)}`IsSymbolAtInfinity.comp_of_contDiffAt`),
+  and if $`G` is moreover $`C^{\max k 1}` at $`c`, then $`G \circ f - G c` has order $`\mathcal{l}`
+  ({forward (full := TauCeti.IsSymbolAtInfinity.comp_sub)}`IsSymbolAtInfinity.comp_sub`);
+* *inversion*: in a complete normed algebra, if $`a - 1` has negative order $`\mathcal{l}`, then so
+  does {forward_lean}`Ring.inverse a - 1`
+  ({forward (full := TauCeti.IsSymbolAtInfinity.ringInverse_sub_one)}`IsSymbolAtInfinity.ringInverse_sub_one`).
 
-The bounds are only asked for along the cobounded filter: they concern large `‖x‖` and say nothing
-about a bounded region. The order `ℓ` is any real number, and the regularity `k` is finite, as
-for the `C²` coefficients of an asymptotically Euclidean end; the punctured analogue at a point,
-with all derivatives, is `TauCeti.IsPuncturedSymbol`.
+The bounds are only asked for along the cobounded filter: they concern large $`\|x\|` and say
+nothing about a bounded region. The order $`\mathcal{l}` is any real number, and the regularity $`k`
+is finite, as for the $`C^2` coefficients of an asymptotically Euclidean end; the punctured analogue
+at a point, with all derivatives, is
+{name (scope := "TauCeti.Analysis.Calculus.ContDiff.SymbolClass.Puncture")}`TauCeti.IsPuncturedSymbol`.
 
 ## References
 
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §8 and §9
-  (the classes `O_k(r ^ (-t))` of asymptotically flat metrics).
-* R. Bartnik, *The mass of an asymptotically flat manifold*, Comm. Pure Appl. Math. 39 (1986),
-  §1 (weighted `Cᵏ` spaces).
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §8 and §9
+  (the classes $`O_k(r^{-t})` of asymptotically flat metrics).
+* R. Bartnik, _The mass of an asymptotically flat manifold_, Comm. Pure Appl. Math. 39 (1986),
+  §1 (weighted $`C^k` spaces).
 -/
 
 public section
@@ -73,24 +90,25 @@ variable {E F G : Type*} [NormedAddCommGroup E] [NormedAddCommGroup F] [NormedAd
 
 variable [NormedSpace ℝ E] [NormedSpace ℝ F] [NormedSpace ℝ G]
 
-/-- A map `f` is a **symbol of order `ℓ` and regularity `k` at infinity** if it is `Cᵏ` near
-infinity and, for every `j ≤ k`, its `j`-th derivative is `O(‖x‖ ^ (ℓ - j))` as `x → ∞`: a symbol
-of order `ℓ` and regularity `k` along the cobounded filter. For `ℓ = -t` this is the class
-`O_k(‖x‖ ^ (-t))` of maps decaying at rate `t` together with their derivatives up to order `k`,
-each derivative gaining a further factor `‖x‖⁻¹`. -/
+/-- A map {lean}`f` is a *symbol of order {lean}`ℓ` and regularity {lean}`k` at infinity* if it is
+$`C^k` near infinity and, for every $`j \le k`, its $`j`-th derivative is
+$`O(\|x\|^{\mathcal{l} - j})` as $`x \to \infty`: a symbol of order {lean}`ℓ` and regularity
+{lean}`k` along the cobounded filter. For $`\mathcal{l} = -t` this is the class $`O_k(\|x\|^{-t})`
+of maps decaying at rate $`t` together with their derivatives up to order {lean}`k`, each derivative
+gaining a further factor $`\|x\|^{-1}`. -/
 abbrev IsSymbolAtInfinity (k : ℕ) (ℓ : ℝ) (f : E → F) : Prop :=
   IsSymbolAlong (cobounded E) k ℓ f
 
-/-- The defining properties of a symbol at infinity: `Cᵏ` regularity near infinity and the
-bounds `D^j f = O(‖x‖ ^ (ℓ - j))` for `j ≤ k`. -/
+/-- The defining properties of a symbol at infinity: $`C^k` regularity near infinity and the
+bounds $`D^j f = O(\|x\|^{\mathcal{l} - j})` for $`j \le k`. -/
 theorem isSymbolAtInfinity_iff {k : ℕ} {ℓ : ℝ} {f : E → F} :
     IsSymbolAtInfinity k ℓ f ↔ (∀ᶠ x in cobounded E, ContDiffAt ℝ k f x) ∧
       ∀ j ≤ k, iteratedFDeriv ℝ j f =O[cobounded E] fun x ↦ ‖x‖ ^ (ℓ - j) :=
   isSymbolAlong_iff.trans (and_congr (by norm_cast) (forall_congr' fun _ ↦ by norm_cast))
 
-/-- **Differentiation rule at infinity.** A map is a symbol of order `ℓ` and regularity `k + 1` at
-infinity exactly when it is `C^(k + 1)` near infinity, `O(‖x‖ ^ ℓ)`, and its derivative is a symbol
-of order `ℓ - 1` and regularity `k`. -/
+/-- *Differentiation rule at infinity.* A map is a symbol of order {lean}`ℓ` and regularity $`k + 1`
+at infinity exactly when it is $`C^{k + 1}` near infinity, $`O(\|x\|^{\mathcal{l}})`, and its
+derivative is a symbol of order $`\mathcal{l} - 1` and regularity {lean}`k`. -/
 theorem isSymbolAtInfinity_add_one_iff {k : ℕ} {ℓ : ℝ} {f : E → F} :
     IsSymbolAtInfinity (k + 1) ℓ f ↔ (∀ᶠ x in cobounded E, ContDiffAt ℝ (k + 1) f x) ∧
       (f =O[cobounded E] fun x ↦ ‖x‖ ^ ℓ) ∧ IsSymbolAtInfinity k (ℓ - 1) (fderiv ℝ f) := by
@@ -104,18 +122,18 @@ namespace IsSymbolAtInfinity
 
 variable {k : ℕ} {ℓ m : ℝ} {f f₁ : E → F}
 
-/-- A symbol of regularity `k` at infinity is `Cᵏ` near infinity. -/
+/-- A symbol of regularity {lean}`k` at infinity is $`C^k` near infinity. -/
 theorem eventually_contDiffAt (hf : IsSymbolAtInfinity k ℓ f) :
     ∀ᶠ x in cobounded E, ContDiffAt ℝ k f x :=
   (isSymbolAtInfinity_iff.1 hf).1
 
-/-- The `j`-th derivative of a symbol of order `ℓ` at infinity is `O(‖x‖ ^ (ℓ - j))`, for `j` at
-most the regularity. -/
+/-- The {lean}`j`-th derivative of a symbol of order {lean}`ℓ` at infinity is
+$`O(\|x\|^{\mathcal{l} - j})`, for {lean}`j` at most the regularity. -/
 theorem isBigO_iteratedFDeriv (hf : IsSymbolAtInfinity k ℓ f) {j : ℕ} (hj : j ≤ k) :
     iteratedFDeriv ℝ j f =O[cobounded E] fun x ↦ ‖x‖ ^ (ℓ - j) :=
   (isSymbolAtInfinity_iff.1 hf).2 j hj
 
-/-- A symbol of negative order tends to `0` at infinity. -/
+/-- A symbol of negative order tends to $`0` at infinity. -/
 theorem tendsto_zero (hf : IsSymbolAtInfinity k ℓ f) (hℓ : ℓ < 0) :
     Tendsto f (cobounded E) (𝓝 0) := by
   refine hf.isBigO.trans_tendsto ?_
@@ -123,7 +141,8 @@ theorem tendsto_zero (hf : IsSymbolAtInfinity k ℓ f) (hℓ : ℓ < 0) :
   simp only [neg_neg] at h
   exact h
 
-/-- If `f - c` is a symbol of negative order at infinity, then `f` tends to `c` at infinity. -/
+/-- If $`f - c` is a symbol of negative order at infinity, then {lean}`f` tends to {lean}`c` at
+infinity. -/
 theorem tendsto_of_sub {c : F} (hf : IsSymbolAtInfinity k ℓ fun x ↦ f x - c) (hℓ : ℓ < 0) :
     Tendsto f (cobounded E) (𝓝 c) := by
   simpa using (hf.tendsto_zero hℓ).add_const c
@@ -133,7 +152,7 @@ theorem congr (hf : IsSymbolAtInfinity k ℓ f) (h : f =ᶠ[cobounded E] f₁) :
     IsSymbolAtInfinity k ℓ f₁ :=
   hf.congr_of_eventually_nhds (Metric.eventually_cobounded_eventually_nhds.2 h)
 
-/-- A symbol of order `ℓ` at infinity has every larger order. -/
+/-- A symbol of order {lean}`ℓ` at infinity has every larger order. -/
 theorem mono (hf : IsSymbolAtInfinity k ℓ f) (h : ℓ ≤ m) : IsSymbolAtInfinity k m f :=
   isSymbolAlong_iff.2 ⟨IsSymbolAlong.eventually_contDiffAt hf, fun _ hj ↦
     (IsSymbolAlong.isBigO_iteratedFDeriv hf hj).trans
@@ -145,8 +164,8 @@ protected theorem fderiv (hf : IsSymbolAtInfinity (k + 1) ℓ f) :
     IsSymbolAtInfinity k (ℓ - 1) (fderiv ℝ f) :=
   IsSymbolAlong.fderiv (by exact_mod_cast hf)
 
-/-- If `f - c` is a symbol of order `ℓ` and regularity `k + 1` at infinity, then the derivative of
-`f` is a symbol of order `ℓ - 1` and regularity `k`. -/
+/-- If $`f - c` is a symbol of order {lean}`ℓ` and regularity $`k + 1` at infinity, then the
+derivative of {lean}`f` is a symbol of order $`\mathcal{l} - 1` and regularity {lean}`k`. -/
 theorem fderiv_of_sub {c : F} (hf : IsSymbolAtInfinity (k + 1) ℓ fun x ↦ f x - c) :
     IsSymbolAtInfinity k (ℓ - 1) (fderiv ℝ f) := by
   simpa only [fderiv_sub_const_fun] using hf.fderiv
@@ -157,9 +176,10 @@ theorem eventually_differentiableAt (hf : IsSymbolAtInfinity k ℓ f) (hk : 1 �
   hf.eventually_contDiffAt.mono fun _ hx ↦
     hx.differentiableAt (by exact_mod_cast Nat.one_le_iff_ne_zero.1 hk)
 
-/-- **Global bounds on a symbol at infinity.** On a proper space, the derivatives of a symbol of
-order `ℓ` at infinity that is `Cᵏ` everywhere satisfy `‖D^j f(x)‖ ≤ C (1 + ‖x‖) ^ (ℓ - j)` at every
-point, including the bounded region on which being a symbol imposes no bound. -/
+/-- *Global bounds on a symbol at infinity.* On a proper space, the derivatives of a symbol of order
+{lean}`ℓ` at infinity that is $`C^k` everywhere satisfy
+$`\|D^j f(x)\| \le C (1 + \|x\|)^{\mathcal{l} - j}` at every point, including the bounded region on
+which being a symbol imposes no bound. -/
 theorem exists_norm_iteratedFDeriv_le [ProperSpace E] (hf : IsSymbolAtInfinity k ℓ f)
     (hfc : ContDiff ℝ k f) {j : ℕ} (hj : j ≤ k) :
     ∃ C, ∀ x, ‖iteratedFDeriv ℝ j f x‖ ≤ C * (1 + ‖x‖) ^ (ℓ - j) := by
@@ -199,8 +219,8 @@ section Composition
 
 variable {k : ℕ} {ℓ : ℝ} {f : E → F} {c : F} {g : F → G}
 
-/-- The regularity facts behind the composition rule: near infinity, `g` is `Cᵏ` at `f x` and
-`f` is `Cᵏ` at `x`. -/
+/-- The regularity facts behind the composition rule: near infinity, {lean}`g` is $`C^k` at $`f(x)`
+and {lean}`f` is $`C^k` at $`x`. -/
 private theorem eventually_contDiffAt_comp (hf : IsSymbolAtInfinity k ℓ fun x ↦ f x - c)
     (hℓ : ℓ < 0) (hg : ContDiffAt ℝ k g c) :
     ∀ᶠ x in cobounded E, ContDiffAt ℝ k g (f x) ∧ ContDiffAt ℝ k f x := by
@@ -208,10 +228,11 @@ private theorem eventually_contDiffAt_comp (hf : IsSymbolAtInfinity k ℓ fun x 
     hf.eventually_contDiffAt] with x hgx hfx
   exact ⟨hgx, by simpa using hfx.add (contDiffAt_const (c := c))⟩
 
-/-- The derivative bounds of `(D^j g) ∘ f` at order `n + 1`: the derivative of `(D^j g) ∘ f` is
-the bilinear expression `(D^{j+1} g ∘ f) ∘ Df`, and `Df` has order `ℓ - 1`, so if the derivatives
-of `D^{j+1} g ∘ f` of order `i ≤ n` are `O(‖x‖ ^ (-i))`, then the derivative of `(D^j g) ∘ f` of
-order `n + 1` is `O(‖x‖ ^ (ℓ - (n + 1)))`. -/
+/-- The derivative bounds of $`(D^j g) \circ f` at order $`n + 1`: the derivative of
+$`(D^j g) \circ f` is the bilinear expression $`(D^{j+1} g \circ f) \circ Df`, and $`Df` has order
+$`\mathcal{l} - 1`, so if the derivatives of $`D^{j+1} g \circ f` of order $`i \le n` are
+$`O(\|x\|^{-i})`, then the derivative of $`(D^j g) \circ f` of order $`n + 1` is
+$`O(\|x\|^{\mathcal{l} - (n + 1)})`. -/
 private theorem isBigO_iteratedFDeriv_comp_succ (hf : IsSymbolAtInfinity k ℓ fun x ↦ f x - c)
     (hℓ : ℓ < 0) (hg : ContDiffAt ℝ k g c) {j n : ℕ} (hjn : n + j + 1 ≤ k)
     (hlow : ∀ i ≤ n, iteratedFDeriv ℝ i (fun x ↦ iteratedFDeriv ℝ (j + 1) g (f x))
@@ -242,8 +263,9 @@ private theorem isBigO_iteratedFDeriv_comp_succ (hf : IsSymbolAtInfinity k ℓ f
       (by exact_mod_cast (by omega : n + (j + 1) ≤ k))).comp x
       (hx.2.of_le (by exact_mod_cast (by omega : n ≤ k)))
 
-/-- The derivative bounds of `(D^j g) ∘ f` at order `0`, for all `j` at once, by induction on the
-derivative order: the derivatives of order `i` with `i + j ≤ k` are `O(‖x‖ ^ (-i))`. -/
+/-- The derivative bounds of $`(D^j g) \circ f` at order $`0`, for all {lean}`j` at once, by
+induction on the derivative order: the derivatives of order {lean}`i` with $`i + j \le k` are
+$`O(\|x\|^{-i})`. -/
 private theorem isBigO_iteratedFDeriv_comp (hf : IsSymbolAtInfinity k ℓ fun x ↦ f x - c)
     (hℓ : ℓ < 0) (hg : ContDiffAt ℝ k g c) (n : ℕ) :
     ∀ j i : ℕ, i ≤ n → i + j ≤ k → iteratedFDeriv ℝ i (fun x ↦ iteratedFDeriv ℝ j g (f x))
@@ -272,10 +294,10 @@ private theorem isBigO_iteratedFDeriv_comp (hf : IsSymbolAtInfinity k ℓ fun x 
 
 namespace IsSymbolAtInfinity
 
-/-- **Composition with a map smooth at the limit.** If `f - c` is a symbol of negative order at
-infinity and regularity `k`, and `g` is `Cᵏ` at `c`, then `g ∘ f` is a symbol of order `0` and
-regularity `k`: it is bounded near infinity, and its derivative of order `j ≤ k` is
-`O(‖x‖ ^ (-j))`. -/
+/-- *Composition with a map smooth at the limit.* If $`f - c` is a symbol of negative order at
+infinity and regularity {lean}`k`, and {lean}`g` is $`C^k` at {lean}`c`, then $`g \circ f` is a
+symbol of order $`0` and regularity {lean}`k`: it is bounded near infinity, and its derivative of
+order $`j \le k` is $`O(\|x\|^{-j})`. -/
 theorem comp_of_contDiffAt (hf : IsSymbolAtInfinity k ℓ fun x ↦ f x - c) (hℓ : ℓ < 0)
     (hg : ContDiffAt ℝ k g c) : IsSymbolAtInfinity k 0 fun x ↦ g (f x) := by
   refine isSymbolAtInfinity_iff.2 ⟨(eventually_contDiffAt_comp hf hℓ hg).mono
@@ -284,9 +306,10 @@ theorem comp_of_contDiffAt (hf : IsSymbolAtInfinity k ℓ fun x ↦ f x - c) (h�
   simp_rw [norm_iteratedFDeriv_iteratedFDeriv_zero_comp] at h
   exact h.of_norm_left.congr' EventuallyEq.rfl (Eventually.of_forall fun x ↦ by simp)
 
-/-- **Composition with a map smooth at the limit, with decay.** If `f - c` is a symbol of
-negative order `ℓ` at infinity and regularity `k`, and `g` is `C^(max k 1)` at `c` (so at least
-`C¹`), then `g ∘ f - g c` is a symbol of order `ℓ` and regularity `k`. -/
+/-- *Composition with a map smooth at the limit, with decay.* If $`f - c` is a symbol of negative
+order {lean}`ℓ` at infinity and regularity {lean}`k`, and {lean}`g` is $`C^{\max k 1}` at {lean}`c`
+(so at least $`C^1`), then $`g \circ f - g c` is a symbol of order {lean}`ℓ` and regularity
+{lean}`k`. -/
 theorem comp_sub (hf : IsSymbolAtInfinity k ℓ fun x ↦ f x - c) (hℓ : ℓ < 0)
     (hg : ContDiffAt ℝ (max k 1 : ℕ) g c) : IsSymbolAtInfinity k ℓ fun x ↦ g (f x) - g c := by
   have hgk : ContDiffAt ℝ k g c := hg.of_le (by exact_mod_cast le_max_left k 1)
@@ -312,9 +335,9 @@ end Composition
 
 /-! ### Inversion -/
 
-/-- **Inversion of symbols at infinity.** In a complete normed algebra, if `a - 1` is a symbol of
-negative order `ℓ` at infinity, then so is `Ring.inverse a - 1`. Since `a x` tends to `1`, it is
-a unit near infinity, where `Ring.inverse (a x)` is its inverse. -/
+/-- *Inversion of symbols at infinity.* In a complete normed algebra, if $`a - 1` is a symbol of
+negative order {lean}`ℓ` at infinity, then so is {lean}`Ring.inverse a - 1`. Since $`a(x)` tends to
+$`1`, it is a unit near infinity, where {name}`Ring.inverse` of $`a(x)` is its inverse. -/
 theorem IsSymbolAtInfinity.ringInverse_sub_one {k : ℕ} {ℓ : ℝ} {A : Type*} [NormedRing A]
     [NormedAlgebra ℝ A] [CompleteSpace A] {a : E → A} (ha : IsSymbolAtInfinity k ℓ fun x ↦ a x - 1)
     (hℓ : ℓ < 0) : IsSymbolAtInfinity k ℓ fun x ↦ Ring.inverse (a x) - 1 := by

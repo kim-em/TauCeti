@@ -7,13 +7,17 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Analysis.Calculus.Deriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curves which are an affine line outside a compact set
 
-A curve `f : ℝ → F` which agrees with the affine line `s ↦ p + s • e` for `|s| ≥ R` has velocity
-`e` at every parameter with `|s| > R` (`TauCeti.hasDerivAt_of_eq_line`). Such curves are the
-arcs fixed near infinity which isotopies of arcs move.
+A curve $`f : \mathbb{R} \to F` which agrees with the affine line $`s \mapsto p + s \cdot e` for
+$`|s| \ge R` has velocity $`e` at every parameter with $`|s| > R`
+({forward}`TauCeti.hasDerivAt_of_eq_line`). Such curves are the arcs fixed near infinity which
+isotopies of arcs move.
 -/
 
 public section
@@ -24,7 +28,8 @@ open Filter
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- A map which is the affine line `s ↦ p + s • e` for `|s| ≥ R` has velocity `e` for `|s| > R`. -/
+/-- A map which is the affine line $`s \mapsto p + s \cdot e` for $`|s| \ge R` has velocity
+{lean}`e` for $`|s| > R`. -/
 theorem hasDerivAt_of_eq_line {f : ℝ → F} {p e : F} {R : ℝ}
     (hline : ∀ s, R ≤ |s| → f s = p + s • e) {s : ℝ} (hs : R < |s|) : HasDerivAt f e s := by
   have hl : HasDerivAt (fun s : ℝ => p + s • e) e s := by

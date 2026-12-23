@@ -9,31 +9,37 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import TauCeti.Topology.Baire.BaireOne
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.SpecificLimits.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives are of the first Baire class
 
-The derivative of a differentiable function `f : 𝕜 → E` on a nontrivially normed field, with
-values in a normed space, is the pointwise limit of the continuous difference quotients
-`(c ^ n)⁻¹ • (f (x + c ^ n) - f x)`, for any `c` with `0 < ‖c‖ < 1`, so it is of the first
-Baire class. By Baire's continuity theorem `TauCeti.IsBaireOne.setOf_continuousAt_mem_residual`,
-its points of continuity form a residual set.
+The derivative of a differentiable function $`f : \mathbb{k} \to E` on a nontrivially normed field,
+with values in a normed space, is the pointwise limit of the continuous difference quotients
+$`(c^n)^{-1} \cdot (f (x + c^n) - f x)`, for any $`c` with $`0 < \|c\| < 1`, so it is of the first
+Baire class. By Baire's continuity theorem
+{name}`TauCeti.IsBaireOne.setOf_continuousAt_mem_residual`, its points of continuity form a residual
+set.
 
 ## Main results
 
-* `Differentiable.isBaireOne_deriv`: the derivative of a differentiable function is of the
+* {forward}`Differentiable.isBaireOne_deriv`: the derivative of a differentiable function is of the
   first Baire class.
-* `Differentiable.setOf_continuousAt_deriv_mem_residual`: the derivative of a differentiable
-  function is continuous on a residual set.
+* {forward}`Differentiable.setOf_continuousAt_deriv_mem_residual`: the derivative of a
+  differentiable function is continuous on a residual set.
 
 ## References
 
-* A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156,
+* A. S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156,
   Springer, 1995, Exercise (24.17), p. 194.
 
-The difference-quotient approximation follows `CKMA.DifferentiableOn.isBaireOneOn_deriv` in the
-`lean-CKMA` project (https://github.com/bjbraams/lean-CKMA), file
-`CKMA/Analysis/Real/Baire.lean`.
+The difference-quotient approximation follows the source's lemma that the derivative of a function
+differentiable on a set is of Baire class one there in the
+[bjbraams/lean-CKMA](https://github.com/bjbraams/lean-CKMA) project
+(https://github.com/bjbraams/lean-CKMA), file
+[CKMA/Analysis/Real/Baire.lean](https://github.com/bjbraams/lean-CKMA/blob/main/CKMA/Analysis/Real/Baire.lean).
 -/
 
 public section
@@ -42,9 +48,9 @@ open Filter Topology
 
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- The derivative of a differentiable function `f : 𝕜 → E` is of the first Baire class: it is
-the pointwise limit of the continuous difference quotients `(c ^ n)⁻¹ • (f (x + c ^ n) - f x)`,
-where `0 < ‖c‖ < 1`. -/
+/-- The derivative of a differentiable function $`f : \mathbb{k} \to E` is of the first Baire class:
+it is the pointwise limit of the continuous difference quotients
+$`(c^n)^{-1} \cdot (f (x + c^n) - f x)`, where $`0 < \|c\| < 1`. -/
 theorem Differentiable.isBaireOne_deriv {f : 𝕜 → E} (hf : Differentiable 𝕜 f) :
     TauCeti.IsBaireOne (deriv f) := by
   obtain ⟨c, hc0, hc1⟩ := NormedField.exists_norm_lt_one 𝕜
@@ -57,8 +63,8 @@ theorem Differentiable.isBaireOne_deriv {f : 𝕜 → E} (hf : Differentiable �
   have hc := hf.continuous
   fun_prop
 
-/-- The derivative of a differentiable function `f : 𝕜 → E` is continuous on a residual set,
-by Baire's continuity theorem. -/
+/-- The derivative of a differentiable function $`f : \mathbb{k} \to E` is continuous on a residual
+set, by Baire's continuity theorem. -/
 theorem Differentiable.setOf_continuousAt_deriv_mem_residual {f : 𝕜 → E}
     (hf : Differentiable 𝕜 f) : {x | ContinuousAt (deriv f) x} ∈ residual 𝕜 :=
   hf.isBaireOne_deriv.setOf_continuousAt_mem_residual

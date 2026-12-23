@@ -8,18 +8,24 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Analysis.Calculus.FDeriv.Prod
 public import Mathlib.Analysis.Calculus.Deriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of a function of time and a function of space
 
-Space-time test functions are often products `χ(t) ζ(x)` on `ℝ × E`, or products `χ(t) G(t, x)`
-of a cutoff in time with a space-time function. This file records their derivative in a
-space-time direction `(1, w)`. Their supports are in `TauCeti.Topology.Algebra.Support.Prod`.
+Space-time test functions are often products $`\chi(t) \zeta(x)` on $`\mathbb{R} \times E`, or
+products $`\chi(t) G(t, x)` of a cutoff in time with a space-time function. This file records their
+derivative in a space-time direction $`(1, w)`. Their supports are in
+{module -checked}`TauCeti.Topology.Algebra.Support.Prod`.
 
 ## Main declarations
 
-* `TauCeti.fderiv_fst_mul_snd_apply`: the derivative of `χ(t) ζ(x)` in the direction `(1, w)`.
-* `TauCeti.fderiv_fst_mul_apply`: the derivative of `χ(t) G(t, x)` in the direction `(1, w)`.
+* {forward}`TauCeti.fderiv_fst_mul_snd_apply`: the derivative of $`\chi(t) \zeta(x)` in the
+  direction $`(1, w)`.
+* {forward}`TauCeti.fderiv_fst_mul_apply`: the derivative of $`\chi(t) G(t, x)` in the direction
+  $`(1, w)`.
 -/
 
 public section
@@ -30,7 +36,7 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The space-time derivative of `χ(t) ζ(x)` in the direction `(1, w)`. -/
+/-- The space-time derivative of $`\chi(t) \zeta(x)` in the direction $`(1, w)`. -/
 theorem fderiv_fst_mul_snd_apply {χ : ℝ → ℝ} {ζ : E → ℝ} {t : ℝ} {x : E}
     (hχ : DifferentiableAt ℝ χ t) (hζ : DifferentiableAt ℝ ζ x) (w : E) :
     fderiv ℝ (fun p : ℝ × E ↦ χ p.1 * ζ p.2) (t, x) (1, w) =
@@ -47,7 +53,7 @@ theorem fderiv_fst_mul_snd_apply {χ : ℝ → ℝ} {ζ : E → ℝ} {t : ℝ} {
     smul_eq_mul, deriv]
   ring
 
-/-- The space-time derivative of `χ(t) G(t, x)` in the direction `(1, w)`. -/
+/-- The space-time derivative of $`\chi(t) G(t, x)` in the direction $`(1, w)`. -/
 theorem fderiv_fst_mul_apply {χ : ℝ → ℝ} {G : ℝ × E → ℝ} {t : ℝ} {x : E}
     (hχ : DifferentiableAt ℝ χ t) (hG : DifferentiableAt ℝ G (t, x)) (w : E) :
     fderiv ℝ (fun p : ℝ × E ↦ χ p.1 * G p) (t, x) (1, w) =

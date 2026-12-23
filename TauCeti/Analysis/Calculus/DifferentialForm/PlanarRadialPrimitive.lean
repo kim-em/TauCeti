@@ -8,19 +8,22 @@ module
 public import Mathlib.MeasureTheory.Integral.CurveIntegral.Basic
 import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
 import TauCeti.Analysis.Complex.OperatorNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The planar radial primitive
 
-`TauCeti.planarRadialPrimitive` integrates the coordinate one-form `P dx + Q dy` along
+{forward}`TauCeti.planarRadialPrimitive` integrates the coordinate one-form $`P\,dx + Q\,dy` along
 straight segments from a fixed base point. It gives an explicit potential normalized
 to zero at that point. On an open convex set, in particular on a disk, its real
-derivative is `P dx + Q dy` when the two cross-partials agree.
+derivative is $`P\,dx + Q\,dy` when the two cross-partials agree.
 
-`TauCeti.curveIntegral_segment_eq_planarRadialPrimitive` connects the coordinate
+{forward}`TauCeti.curveIntegral_segment_eq_planarRadialPrimitive` connects the coordinate
 formula to Mathlib's segment curve integral, whose convex-set derivative theorem
-yields `TauCeti.planarRadialPrimitive_hasFDerivAt` and the disk specialization
-`TauCeti.planarRadialPrimitive_hasFDerivAt_of_mem_ball`.
+yields {forward}`TauCeti.planarRadialPrimitive_hasFDerivAt` and the disk specialization
+{forward}`TauCeti.planarRadialPrimitive_hasFDerivAt_of_mem_ball`.
 -/
 
 public section
@@ -33,7 +36,8 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The coordinate radial integral of `P dx + Q dy` from the base point `a` to `z`. -/
+/-- The coordinate radial integral of $`P\,dx + Q\,dy` from the base point {lean}`a` to {lean}`z`.
+-/
 def planarRadialPrimitive (P Q : ℂ → V) (a z : ℂ) : V :=
   (z - a).re • (∫ t : ℝ in (0)..1, P (a + t • (z - a))) +
     (z - a).im • (∫ t : ℝ in (0)..1, Q (a + t • (z - a)))
@@ -46,13 +50,13 @@ theorem planarRadialPrimitive_def (P Q : ℂ → V) (a z : ℂ) :
         (z - a).im • (∫ t : ℝ in (0)..1, Q (a + t • (z - a))) := by
   rw [planarRadialPrimitive]
 
-/-- The radial integral of `P dx + Q dy` vanishes at its base point `a`. -/
+/-- The radial integral of $`P\,dx + Q\,dy` vanishes at its base point {lean}`a`. -/
 @[simp] theorem planarRadialPrimitive_self (P Q : ℂ → V) (a : ℂ) :
     planarRadialPrimitive P Q a a = 0 := by
   simp only [planarRadialPrimitive_def, sub_self, Complex.zero_re, Complex.zero_im, zero_smul,
     add_zero]
 
-/-- For coefficients continuous along the segment, the segment integral of `P dx + Q dy`
+/-- For coefficients continuous along the segment, the segment integral of $`P\,dx + Q\,dy`
 equals its coordinate radial integral. -/
 theorem curveIntegral_segment_eq_planarRadialPrimitive {P Q : ℂ → V} {a z : ℂ}
     (hP : ContinuousOn P (segment ℝ a z)) (hQ : ContinuousOn Q (segment ℝ a z)) :
@@ -70,8 +74,8 @@ theorem curveIntegral_segment_eq_planarRadialPrimitive {P Q : ℂ → V} {a z : 
     Complex.imCLM_apply, hline, ← intervalIntegral.integral_smul]
   exact intervalIntegral.integral_add ((hInt P hP).smul _) ((hInt Q hQ).smul _)
 
-/-- On an open convex set containing the base point `a`, the coordinate radial integral
-of differentiable coefficients `P` and `Q` has derivative `P dx + Q dy` if their
+/-- On an open convex set containing the base point {lean}`a`, the coordinate radial integral
+of differentiable coefficients {lean}`P` and {lean}`Q` has derivative $`P\,dx + Q\,dy` if their
 cross-partials agree. -/
 theorem planarRadialPrimitive_hasFDerivAt [CompleteSpace V] {P Q : ℂ → V} {a z : ℂ} {s : Set ℂ}
     (hs : Convex ℝ s) (hso : IsOpen s) (ha : a ∈ s)
@@ -109,8 +113,8 @@ theorem planarRadialPrimitive_hasFDerivAt [CompleteSpace V] {P Q : ℂ → V} {a
       expand (fderiv ℝ P x) v, expand (fderiv ℝ Q x) v, hclosed x hx]
     module
 
-/-- On `ball a r`, the coordinate radial integral of differentiable coefficients `P` and `Q`
-has derivative `P dx + Q dy` if their cross-partials agree. -/
+/-- On {lean}`ball a r`, the coordinate radial integral of differentiable coefficients {lean}`P` and
+{lean}`Q` has derivative $`P\,dx + Q\,dy` if their cross-partials agree. -/
 theorem planarRadialPrimitive_hasFDerivAt_of_mem_ball [CompleteSpace V]
     {P Q : ℂ → V} {a z : ℂ} {r : ℝ}
     (hP : DifferentiableOn ℝ P (ball a r)) (hQ : DifferentiableOn ℝ Q (ball a r))

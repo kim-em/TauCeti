@@ -15,38 +15,45 @@ import Mathlib.Analysis.Calculus.ContDiff.Polynomial
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import TauCeti.Analysis.Calculus.Deriv.Polynomial
 import TauCeti.Analysis.Calculus.LocalExtr.Rolle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The error of Hermite interpolation
 
-Let `f` be `N` times continuously differentiable on `[a, b]`, and let `p` be a real polynomial of
-degree less than `N = m₁ + ⋯ + m_r` whose derivatives of order less than `mᵢ` agree with those of
-`f` at distinct nodes `xᵢ ∈ [a, b]`: `p` interpolates `f` in the sense of Hermite, prescribing
-values and derivatives at each node. Then at every `x ∈ [a, b]` the error is
-`f(x) - p(x) = f⁽ᴺ⁾(ξ) / N! · (x - x₁)^{m₁} ⋯ (x - x_r)^{m_r}` for some `ξ ∈ [a, b]`
-(`TauCeti.exists_sub_eval_eq_hermite`). With a single node of multiplicity `N`, `p` is the Taylor
-polynomial of `f` and this is the Lagrange form of the remainder; with simple nodes it is the error
-formula of Lagrange interpolation.
+Let $`f` be $`N` times continuously differentiable on $`[a, b]`, and let $`p` be a real polynomial
+of degree less than $`N = m_1 + \cdots + m_r` whose derivatives of order less than $`m_i` agree with
+those of $`f` at distinct nodes $`x_i \in [a, b]`: $`p` interpolates $`f` in the sense of Hermite,
+prescribing values and derivatives at each node. Then at every $`x \in [a, b]` the error is
+$`f(x) - p(x) = f^{(N)}(\xi) / N! \cdot (x - x_1)^{m_1} \cdots (x - x_r)^{m_r}` for some
+$`\xi \in [a, b]` ({forward}`TauCeti.exists_sub_eval_eq_hermite`). With a single node of
+multiplicity $`N`, $`p` is the Taylor polynomial of $`f` and this is the Lagrange form of the
+remainder; with simple nodes it is the error formula of Lagrange interpolation.
 
-For two nodes `a ≠ b` of multiplicity `2` the interpolant is the cubic Hermite interpolant
-`Polynomial.hermiteCubic`, and the error is `f(x) - p(x) = f⁽⁴⁾(ξ) / 24 · (x - a)² (x - b)²`
-(`TauCeti.exists_sub_eval_hermiteCubic_eq`); on `[0, 1]` this is `f⁽⁴⁾(ξ) / 24 · x² (x - 1)²`.
-Since `|(x - a)(x - b)| ≤ (b - a)² / 4` on `[a, b]`, the error is at most `M (b - a)⁴ / 384` when
-`|f⁽⁴⁾| ≤ M` there (`TauCeti.abs_sub_eval_hermiteCubic_le`).
+For two nodes $`a \ne b` of multiplicity $`2` the interpolant is the cubic Hermite interpolant
+{name}`Polynomial.hermiteCubic`, and the error is
+$`f(x) - p(x) = f^{(4)}(\xi) / 24 \cdot (x - a)^2 (x - b)^2`
+({forward}`TauCeti.exists_sub_eval_hermiteCubic_eq`); on $`[0, 1]` this is
+$`f^{(4)}(\xi) / 24 \cdot x^2 (x - 1)^2`. Since $`|(x - a)(x - b)| \le (b - a)^2 / 4` on $`[a, b]`,
+the error is at most $`M (b - a)^4 / 384` when $`|f^{(4)}| \le M` there
+({forward}`TauCeti.abs_sub_eval_hermiteCubic_le`).
 
-Derivatives of `f` are taken within `[a, b]`. The proof applies Rolle's theorem with
-multiplicities (`TauCeti.exists_iteratedDerivWithin_eq_zero`) to
-`f - p - c · ∏ᵢ (X - xᵢ)^{mᵢ}`, where the constant `c` makes this function vanish at `x`.
+Derivatives of $`f` are taken within $`[a, b]`. The proof applies Rolle's theorem with
+multiplicities ({name}`TauCeti.exists_iteratedDerivWithin_eq_zero`) to
+$`f - p - c \cdot \prod_i (X - x_i)^{m_i}`, where the constant $`c` makes this function vanish at
+$`x`.
 
 ## Main results
 
-* `TauCeti.exists_sub_eval_eq_hermite`: the error formula of Hermite interpolation.
-* `TauCeti.exists_sub_eval_hermiteCubic_eq`, `TauCeti.abs_sub_eval_hermiteCubic_le`: the error of
-  cubic Hermite interpolation and its uniform bound.
+* {forward}`TauCeti.exists_sub_eval_eq_hermite`: the error formula of Hermite interpolation.
+* {forward}`TauCeti.exists_sub_eval_hermiteCubic_eq`,
+  {forward}`TauCeti.abs_sub_eval_hermiteCubic_le`: the error of cubic Hermite interpolation and its
+  uniform bound.
 
 ## References
 
-* C. Hermite, *Sur la formule d'interpolation de Lagrange*, J. Reine Angew. Math. 84 (1878).
+* C. Hermite, _Sur la formule d'interpolation de Lagrange_, J. Reine Angew. Math. 84 (1878).
 -/
 
 public section
@@ -55,9 +62,10 @@ open Finset Polynomial
 
 namespace TauCeti
 
-/-- If a polynomial `q` agrees with `f` at a point `x ∈ [a, b]` and its derivatives of order
-`k < m i` agree with those of `f` at distinct nodes `v i ∈ [a, b]` other than `x` (or `m i = 0`),
-then the `N`-th derivatives of `f` and `q` agree somewhere in `[a, b]`, for `N = ∑ i ∈ s, m i`. -/
+/-- If a polynomial {lean}`q` agrees with {lean}`f` at a point $`x \in [a, b]` and its derivatives
+of order $`k < m(i)` agree with those of {lean}`f` at distinct nodes $`v i \in [a, b]` other than
+{lean}`x` (or $`m(i) = 0`), then the $`N`-th derivatives of {lean}`f` and {lean}`q` agree somewhere
+in $`[a, b]`, for $`N = \sum_{i \in s} m(i)`. -/
 private theorem exists_iteratedDerivWithin_eq_eval_iterate_derivative {ι : Type*} {s : Finset ι}
     {v : ι → ℝ} (hv : Set.InjOn v s) (m : ι → ℕ) {a b : ℝ} (hab : a < b)
     (hvab : ∀ i ∈ s, v i ∈ Set.Icc a b) {f : ℝ → ℝ}
@@ -103,11 +111,12 @@ private theorem exists_iteratedDerivWithin_eq_eval_iterate_derivative {ι : Type
       exact Nat.lt_succ_of_le (sum_filter_ne_zero s).ge) hzero
   exact ⟨ξ, hξ, sub_eq_zero.mp ((hg _ le_rfl ξ hξ).symm.trans hξ0)⟩
 
-/-- **The error of Hermite interpolation.** Let `N = ∑ i ∈ s, m i`, let the nodes `v i`, `i ∈ s`,
-be distinct points of `[a, b]`, let `f` be `N` times continuously differentiable on `[a, b]`, and
-let `p` be a polynomial of degree less than `N` whose derivatives of order `k < m i` agree with
-those of `f` (within `[a, b]`) at `v i`. Then for every `x ∈ [a, b]` there is `ξ ∈ [a, b]` with
-`f x - p x = f⁽ᴺ⁾(ξ) / N! * ∏ i ∈ s, (x - v i) ^ m i`. -/
+/-- *The error of Hermite interpolation.* Let $`N = \sum_{i \in s} m(i)`, let the nodes $`v(i)`,
+$`i \in s`, be distinct points of $`[a, b]`, let {lean}`f` be $`N` times continuously differentiable
+on $`[a, b]`, and let {lean}`p` be a polynomial of degree less than $`N` whose derivatives of order
+$`k < m(i)` agree with those of {lean}`f` (within $`[a, b]`) at $`v(i)`. Then for every
+$`x \in [a, b]` there is $`\xi \in [a, b]` with
+$`f(x) - p(x) = f^{(N)}(\xi) / N! \cdot \prod_{i \in s} (x - v(i))^{m(i)}`. -/
 theorem exists_sub_eval_eq_hermite {ι : Type*} {s : Finset ι} {v : ι → ℝ}
     (hv : Set.InjOn v s) (m : ι → ℕ) {a b : ℝ} (hvab : ∀ i ∈ s, v i ∈ Set.Icc a b) {f : ℝ → ℝ}
     (hf : ContDiffOn ℝ (∑ i ∈ s, m i : ℕ) f (Set.Icc a b)) {p : ℝ[X]}
@@ -168,10 +177,10 @@ theorem exists_sub_eval_eq_hermite {ι : Type*} {s : Finset ι} {v : ι → ℝ}
   have hN! : (N.factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr N.factorial_ne_zero
   exact ⟨ξ, hξ, by rw [hξq, mul_div_cancel_right₀ _ hN!, div_mul_cancel₀ _ h0]⟩
 
-/-- **The error of cubic Hermite interpolation.** If `f` is four times continuously
-differentiable on `[a, b]` and `p` is the cubic Hermite interpolant of the values and derivatives
-(within `[a, b]`) of `f` at `a` and `b`, then for every `x ∈ [a, b]` there is `ξ ∈ [a, b]` with
-`f x - p x = f⁽⁴⁾(ξ) / 24 * (x - a) ^ 2 * (x - b) ^ 2`. -/
+/-- *The error of cubic Hermite interpolation.* If {lean}`f` is four times continuously
+differentiable on $`[a, b]` and $`p` is the cubic Hermite interpolant of the values and derivatives
+(within $`[a, b]`) of {lean}`f` at {lean}`a` and {lean}`b`, then for every $`x \in [a, b]` there is
+$`\xi \in [a, b]` with $`f(x) - p(x) = f^{(4)}(\xi) / 24 \cdot (x - a)^2 \cdot (x - b)^2`. -/
 theorem exists_sub_eval_hermiteCubic_eq {a b : ℝ} {f : ℝ → ℝ}
     (hf : ContDiffOn ℝ 4 f (Set.Icc a b)) {x : ℝ} (hx : x ∈ Set.Icc a b) :
     ∃ ξ ∈ Set.Icc a b, f x - (hermiteCubic a b (f a) (derivWithin f (Set.Icc a b) a) (f b)
@@ -196,9 +205,10 @@ theorem exists_sub_eval_hermiteCubic_eq {a b : ℝ} {f : ℝ → ℝ}
   rw [h, h4]
   norm_num [Fin.prod_univ_two, Nat.factorial]
 
-/-- **The uniform error bound of cubic Hermite interpolation.** If `f` is four times continuously
-differentiable on `[a, b]` with `|f⁽⁴⁾| ≤ M` there, then its cubic Hermite interpolant `p` at `a`
-and `b` satisfies `|f x - p x| ≤ M (b - a) ^ 4 / 384` for every `x ∈ [a, b]`. -/
+/-- *The uniform error bound of cubic Hermite interpolation.* If {lean}`f` is four times
+continuously differentiable on $`[a, b]` with $`|f^{(4)}| \le M` there, then its cubic Hermite
+interpolant $`p` at {lean}`a` and {lean}`b` satisfies $`|f x - p x| \le M (b - a)^4 / 384` for every
+$`x \in [a, b]`. -/
 theorem abs_sub_eval_hermiteCubic_le {a b : ℝ} {f : ℝ → ℝ}
     (hf : ContDiffOn ℝ 4 f (Set.Icc a b)) {M : ℝ}
     (hM : ∀ y ∈ Set.Icc a b, |iteratedDerivWithin 4 f (Set.Icc a b) y| ≤ M) {x : ℝ}

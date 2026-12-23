@@ -15,51 +15,56 @@ import TauCeti.Topology.ContinuousMap.Ascoli
 import TauCeti.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
 import TauCeti.Topology.UniformSpace.UniformConvergence.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equicontinuity from bounds on derivatives
 
-A family of differentiable maps on an open subset of a proper real normed space is
-equicontinuous if its derivatives are uniformly bounded on each compact subset. The
-mean-value inequality supplies a common Lipschitz bound on a small ball around each point.
-This criterion is useful when applying Arzelà–Ascoli to families controlled by interior
-estimates, without requiring a global bound on the derivatives. The same holds up to the
-boundary of a closed convex set `s`, for maps on `s ∩ Ω` with `Ω` open whose derivatives within
-`s` are bounded on compact subsets of `s ∩ Ω`
-(`TauCeti.equicontinuousOn_inter_of_forall_isCompact_norm_fderivWithin_le`), the form needed for
-estimates up to the boundary of a half-space.
+A family of differentiable maps on an open subset of a proper real normed space is equicontinuous if
+its derivatives are uniformly bounded on each compact subset. The mean-value inequality supplies a
+common Lipschitz bound on a small ball around each point. This criterion is useful when applying
+Arzelà–Ascoli to families controlled by interior estimates, without requiring a global bound on the
+derivatives. The same holds up to the boundary of a closed convex set $`s`, for maps on
+$`s \cap \Omega` with $`\Omega` open whose derivatives within $`s` are bounded on compact subsets of
+$`s \cap \Omega`
+({forward}`TauCeti.equicontinuousOn_inter_of_forall_isCompact_norm_fderivWithin_le`), the form
+needed for estimates up to the boundary of a half-space.
 
-Applied to the derivatives themselves, Arzelà–Ascoli gives convergence in `C¹`
-(`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_fderiv`): if `uₙ → v` pointwise on an open
-subset of a finite-dimensional space, with values in a finite-dimensional space, and the
-derivatives `Duₙ` are equicontinuous and bounded at each point, then along a subsequence
-`Duₙ → Dv` locally uniformly, and `v` is `C¹`. Equicontinuity of the derivatives is what interior
-estimates for second derivatives provide.
+Applied to the derivatives themselves, Arzelà–Ascoli gives convergence in $`C^1`
+({forward}`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_fderiv`): if $`u_n \to v` pointwise
+on an open subset of a finite-dimensional space, with values in a finite-dimensional space, and the
+derivatives $`Du_n` are equicontinuous and bounded at each point, then along a subsequence
+$`Du_n \to Dv` locally uniformly, and $`v` is $`C^1`. Equicontinuity of the derivatives is what
+interior estimates for second derivatives provide.
 
-Iterating the `C¹` statement gives **Arzelà–Ascoli in `Cᵏ`**
-(`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_iteratedFDeriv`): if the derivatives of
-order at most `k + 1` of the `uₙ` are bounded on each compact subset of `Ω`, uniformly in `n`,
-then along a subsequence the `uₙ` converge to a `Cᵏ` map together with their derivatives of order
-at most `k`, locally uniformly on `Ω`. Locally uniform convergence of the derivatives of order `0`
-is that of the maps themselves (`TauCeti.tendstoLocallyUniformlyOn_iteratedFDeriv_zero_iff`, and
-on the whole space `TauCeti.tendstoLocallyUniformly_iteratedFDeriv_zero_iff`), and locally uniform
-convergence of the derivatives of orders at most `ℓ` of `C^ℓ` maps bounds them on compact sets
-uniformly along the sequence
-(`TauCeti.exists_forall_norm_iteratedFDeriv_le_of_tendstoLocallyUniformly`).
+Iterating the $`C^1` statement gives *Arzelà–Ascoli in $`C^k`*
+({forward}`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_iteratedFDeriv`): if the derivatives
+of order at most $`k + 1` of the $`u_n` are bounded on each compact subset of $`\Omega`, uniformly
+in $`n`, then along a subsequence the $`u_n` converge to a $`C^k` map together with their
+derivatives of order at most $`k`, locally uniformly on $`\Omega`. Locally uniform convergence of
+the derivatives of order $`0` is that of the maps themselves
+({forward}`TauCeti.tendstoLocallyUniformlyOn_iteratedFDeriv_zero_iff`, and on the whole space
+{forward}`TauCeti.tendstoLocallyUniformly_iteratedFDeriv_zero_iff`), and locally uniform convergence
+of the derivatives of orders at most $`\mathcal{l}` of $`C^{\mathcal{l}}` maps bounds them on
+compact sets uniformly along the sequence
+({forward}`TauCeti.exists_forall_norm_iteratedFDeriv_le_of_tendstoLocallyUniformly`).
 
 On an open subset of a locally compact domain, uniform convergence of the derivatives
-of order `0` on every compact subset gives locally uniform convergence of the maps
-(`IsOpen.tendstoLocallyUniformlyOn_of_forall_isCompact_iteratedFDeriv_zero`).
+of order $`0` on every compact subset gives locally uniform convergence of the maps
+({forward}`IsOpen.tendstoLocallyUniformlyOn_of_forall_isCompact_iteratedFDeriv_zero`).
 
-For `1`-periodic curves on `ℝ`, a bound on the velocities over one period suffices: such curves in
-a compact set are uniformly Lipschitz, so a subsequence converges uniformly on `ℝ` to a continuous
-`1`-periodic curve (`TauCeti.exists_strictMono_tendstoUniformly_of_periodic_of_norm_deriv_le`).
+For $`1`-periodic curves on $`\mathbb{R}`, a bound on the velocities over one period suffices: such
+curves in a compact set are uniformly Lipschitz, so a subsequence converges uniformly on
+$`\mathbb{R}` to a continuous $`1`-periodic curve
+({forward}`TauCeti.exists_strictMono_tendstoUniformly_of_periodic_of_norm_deriv_le`).
 
 For maps on a convex set parametrized by the plane through a Lipschitz map, such as a closed
-half-plane of `ℂ`, a bound on the derivatives on growing balls, with values in a compact set, gives
-a subsequence converging pointwise on the set
-(`TauCeti.exists_subseq_tendsto_of_norm_fderivWithin_le`, and on the whole space
-`TauCeti.exists_subseq_tendsto_of_norm_fderiv_le`).
+half-plane of $`\mathbb{C}`, a bound on the derivatives on growing balls, with values in a compact
+set, gives a subsequence converging pointwise on the set
+({forward}`TauCeti.exists_subseq_tendsto_of_norm_fderivWithin_le`, and on the whole space
+{forward}`TauCeti.exists_subseq_tendsto_of_norm_fderiv_le`).
 -/
 
 public section
@@ -69,7 +74,7 @@ open scoped NNReal
 
 namespace TauCeti
 
-/-- Locally uniform convergence of the derivatives of order `0` is locally uniform convergence of
+/-- Locally uniform convergence of the derivatives of order $`0` is locally uniform convergence of
 the maps themselves. -/
 theorem tendstoLocallyUniformlyOn_iteratedFDeriv_zero_iff {𝕜 E F ι : Type*}
     [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F]
@@ -94,9 +99,9 @@ theorem _root_.IsOpen.tendstoLocallyUniformlyOn_of_forall_isCompact_iteratedFDer
   tendstoLocallyUniformlyOn_iteratedFDeriv_zero_iff.1
     ((tendstoLocallyUniformlyOn_iff_forall_isCompact hs).2 fun K hKs hK ↦ h K hK hKs)
 
-/-- Locally uniform convergence of the derivatives of order `0` on the whole space is locally
-uniform convergence of the maps themselves: the case `s = univ` of
-`TauCeti.tendstoLocallyUniformlyOn_iteratedFDeriv_zero_iff`. -/
+/-- Locally uniform convergence of the derivatives of order $`0` on the whole space is locally
+uniform convergence of the maps themselves: the case {forward_lean}`s = univ` of
+{name}`TauCeti.tendstoLocallyUniformlyOn_iteratedFDeriv_zero_iff`. -/
 theorem tendstoLocallyUniformly_iteratedFDeriv_zero_iff {𝕜 E F ι : Type*}
     [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] {u : ι → E → F} {v : E → F} {l : Filter ι} :
@@ -104,9 +109,10 @@ theorem tendstoLocallyUniformly_iteratedFDeriv_zero_iff {𝕜 E F ι : Type*}
       TendstoLocallyUniformly u v l := by
   simp only [← tendstoLocallyUniformlyOn_univ, tendstoLocallyUniformlyOn_iteratedFDeriv_zero_iff]
 
-/-- **Uniform `C^ℓ` bounds from `C^ℓ` convergence.** If maps `u n` of class `C^ℓ` have derivatives
-of orders at most `ℓ` converging locally uniformly, then on every compact set `K` those
-derivatives are bounded uniformly in `n` and in the order. -/
+/-- *Uniform $`C^{\mathcal{l}}` bounds from $`C^{\mathcal{l}}` convergence.* If maps $`u(n)` of
+class $`C^{\mathcal{l}}` have derivatives of orders at most {lean}`ℓ` converging locally uniformly,
+then on every compact set {lean}`K` those derivatives are bounded uniformly in $`n` and in the
+order. -/
 theorem exists_forall_norm_iteratedFDeriv_le_of_tendstoLocallyUniformly {𝕜 E F : Type*}
     [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] {ℓ : ℕ} {u : ℕ → E → F} {v : E → F} (hu : ∀ n, ContDiff 𝕜 ℓ (u n))
@@ -126,10 +132,11 @@ theorem exists_forall_norm_iteratedFDeriv_le_of_tendstoLocallyUniformly {𝕜 E 
 variable {E F ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {Ω : Set E} {u : ι → E → F}
 
-/-- **Equicontinuity up to the boundary of a closed convex set.** Let `s` be a closed convex set
-and `Ω` an open set. Maps differentiable on `s ∩ Ω` whose derivatives within `s` are bounded on
-each compact subset of `s ∩ Ω`, uniformly in the index, are equicontinuous on `s ∩ Ω`, up to the
-boundary of `s`. No compactness or completeness assumption on the target is needed. -/
+/-- *Equicontinuity up to the boundary of a closed convex set.* Let {lean}`s` be a closed convex set
+and {lean}`Ω` an open set. Maps differentiable on $`s \cap \Omega` whose derivatives within
+{lean}`s` are bounded on each compact subset of $`s \cap \Omega`, uniformly in the index, are
+equicontinuous on $`s \cap \Omega`, up to the boundary of {lean}`s`. No compactness or completeness
+assumption on the target is needed. -/
 theorem equicontinuousOn_inter_of_forall_isCompact_norm_fderivWithin_le {s : Set E}
     (hs : Convex ℝ s) (hsc : IsClosed s) (hΩ : IsOpen Ω)
     (hu : ∀ i, DifferentiableOn ℝ (u i) (s ∩ Ω))
@@ -163,9 +170,10 @@ theorem equicontinuousOn_inter_of_forall_isCompact_norm_fderivWithin_le {s : Set
   exact (hLip i).dist_le_mul _ ⟨x.property.1, mem_closedBall_self (by positivity)⟩ _
     ⟨y.property.1, ball_subset_closedBall hy⟩
 
-/-- Uniform bounds on derivatives on compact subsets of an open set imply equicontinuity
-there. No compactness or completeness assumption on the target is needed. This is the case
-`s = univ` of `TauCeti.equicontinuousOn_inter_of_forall_isCompact_norm_fderivWithin_le`. -/
+/-- Uniform bounds on derivatives on compact subsets of an open set imply equicontinuity there. No
+compactness or completeness assumption on the target is needed. This is the case
+{forward_lean}`s = univ` of
+{name}`TauCeti.equicontinuousOn_inter_of_forall_isCompact_norm_fderivWithin_le`. -/
 theorem equicontinuousOn_of_forall_isCompact_norm_fderiv_le
     (hΩ : IsOpen Ω) (hu : ∀ i, DifferentiableOn ℝ (u i) Ω)
     (hb : ∀ C, IsCompact C → C ⊆ Ω → ∃ M, ∀ i, ∀ x ∈ C, ‖fderiv ℝ (u i) x‖ ≤ M) :
@@ -173,10 +181,11 @@ theorem equicontinuousOn_of_forall_isCompact_norm_fderiv_le
   simpa using equicontinuousOn_inter_of_forall_isCompact_norm_fderivWithin_le convex_univ
     isClosed_univ hΩ (by simpa using hu) (by simpa [fderivWithin_univ] using hb)
 
-/-- **Arzelà–Ascoli in `C¹`.** Let `uₙ` be differentiable on an open subset `Ω` of a
+/-- *Arzelà–Ascoli in $`C^1`.* Let $`u_n` be differentiable on an open subset {lean}`Ω` of a
 finite-dimensional space, with values in a finite-dimensional space, and converge pointwise on
-`Ω` to `v`. If the derivatives `Duₙ` are equicontinuous on `Ω` and bounded at each point, then
-`v` is `C¹` on `Ω` and, along a subsequence, `Duₙ → Dv` locally uniformly on `Ω`. -/
+{lean}`Ω` to {lean}`v`. If the derivatives $`Du_n` are equicontinuous on {lean}`Ω` and bounded at
+each point, then {lean}`v` is $`C^1` on {lean}`Ω` and, along a subsequence, $`Du_n \to Dv` locally
+uniformly on {lean}`Ω`. -/
 theorem exists_strictMono_tendstoLocallyUniformlyOn_fderiv [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ F] {u : ℕ → E → F} {v : E → F} (hΩ : IsOpen Ω)
     (hu : ∀ n, DifferentiableOn ℝ (u n) Ω) (hequi : EquicontinuousOn (fun n ↦ fderiv ℝ (u n)) Ω)
@@ -199,7 +208,8 @@ theorem exists_strictMono_tendstoLocallyUniformlyOn_fderiv [FiniteDimensional �
     ⟨fun x hx ↦ (hderiv x hx).differentiableAt.differentiableWithinAt, by simp,
       contDiffOn_zero.2 (hGc.congr hfd)⟩
 
-/-- The case `k = 0` of `TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_iteratedFDeriv`. -/
+/-- The case $`k = 0` of
+{forward}`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_iteratedFDeriv`. -/
 private theorem exists_strictMono_tendstoLocallyUniformlyOn_iteratedFDeriv_zero
     [FiniteDimensional ℝ F] {u : ℕ → E → F} (hΩ : IsOpen Ω)
     (hu : ∀ n, ContDiffOn ℝ 1 (u n) Ω)
@@ -221,10 +231,11 @@ private theorem exists_strictMono_tendstoLocallyUniformlyOn_iteratedFDeriv_zero
   exact ⟨φ, hφ, v, hconv.continuousOn (Eventually.of_forall fun n ↦
     hequi.continuousOn (φ n)).frequently, tendstoLocallyUniformlyOn_iteratedFDeriv_zero_iff.2 hconv⟩
 
-/-- The inductive step of `TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_iteratedFDeriv`:
-if the derivatives of order `k` of the `uₙ` converge to those of a `Cᵏ` map `v`, and the
-derivatives of order `k + 1` and `k + 2` are bounded on compact sets, then along a further
-subsequence the derivatives of order `k + 1` converge to those of `v`, which is `C^(k+1)`. -/
+/-- The inductive step of
+{forward}`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_iteratedFDeriv`: if the derivatives of
+order {lean}`k` of the $`u_n` converge to those of a $`C^k` map {lean}`v`, and the derivatives of
+order $`k + 1` and $`k + 2` are bounded on compact sets, then along a further subsequence the
+derivatives of order $`k + 1` converge to those of {lean}`v`, which is $`C^{k+1}`. -/
 private theorem exists_strictMono_tendstoLocallyUniformlyOn_iteratedFDeriv_succ
     [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] {u : ℕ → E → F} {v : E → F} (hΩ : IsOpen Ω)
     {k : ℕ} (hu : ∀ n, ContDiffOn ℝ (k + 2) (u n) Ω)
@@ -269,11 +280,11 @@ private theorem exists_strictMono_tendstoLocallyUniformlyOn_iteratedFDeriv_succ
   · simp only [iteratedFDeriv_succ_eq_comp_left]
     exact e.symm.isometry.uniformContinuous.comp_tendstoLocallyUniformlyOn hconvk
 
-/-- **Arzelà–Ascoli in `Cᵏ`.** Let `uₙ` be `C^(k+1)` on an open subset `Ω` of a
+/-- *Arzelà–Ascoli in $`C^k`.* Let $`u_n` be $`C^{k+1}` on an open subset {lean}`Ω` of a
 finite-dimensional space, with values in a finite-dimensional space, and suppose that on each
-compact subset of `Ω` their derivatives of order at most `k + 1` are bounded uniformly in `n`.
-Then along a subsequence the `uₙ` converge to a map `v` that is `Cᵏ` on `Ω`, together with their
-derivatives of order at most `k`, locally uniformly on `Ω`. -/
+compact subset of {lean}`Ω` their derivatives of order at most $`k + 1` are bounded uniformly in
+$`n`. Then along a subsequence the $`u_n` converge to a map $`v` that is $`C^k` on {lean}`Ω`,
+together with their derivatives of order at most {lean}`k`, locally uniformly on {lean}`Ω`. -/
 theorem exists_strictMono_tendstoLocallyUniformlyOn_iteratedFDeriv [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ F] {u : ℕ → E → F} (hΩ : IsOpen Ω) (k : ℕ)
     (hu : ∀ n, ContDiffOn ℝ (k + 1) (u n) Ω)
@@ -303,9 +314,10 @@ theorem exists_strictMono_tendstoLocallyUniformlyOn_iteratedFDeriv [FiniteDimens
     · exact (hconv j hj).comp_tendsto hψ.tendsto_atTop
     · exact hlast
 
-/-- **Periodic Arzelà–Ascoli for curves of bounded velocity.** A sequence of `1`-periodic curves
-`u n` in a compact set `K`, whose derivatives `u' n` are bounded on `[0, 1]` uniformly in `n`, has
-a subsequence converging uniformly on `ℝ` to a continuous `1`-periodic curve. -/
+/-- *Periodic Arzelà–Ascoli for curves of bounded velocity.* A sequence of $`1`-periodic curves
+$`u(n)` in a compact set {lean}`K`, whose derivatives $`u'(n)` are bounded on $`[0, 1]` uniformly in
+$`n`, has a subsequence converging uniformly on $`\mathbb{R}` to a continuous $`1`-periodic curve.
+-/
 theorem exists_strictMono_tendstoUniformly_of_periodic_of_norm_deriv_le {K : Set F}
     (hK : IsCompact K) {u u' : ℕ → ℝ → F} (hper : ∀ n, Function.Periodic (u n) 1)
     (huK : ∀ n t, u n t ∈ K) (hu : ∀ n t, HasDerivAt (u n) (u' n t) t) {B : ℝ}
@@ -322,10 +334,11 @@ theorem exists_strictMono_tendstoUniformly_of_periodic_of_norm_deriv_le {K : Set
     (fun t ht ↦ hB n t ⟨ht₁.1.trans ht.1, ht.2.le.trans ht₂.2⟩) t₂ ⟨h₁₂, le_rfl⟩
 
 omit [ProperSpace E] in
-/-- **Arzelà–Ascoli from a derivative bound on a parametrized convex set.** Let `s` be a convex set,
-the range of a Lipschitz map `Q : ℝ × ℝ → E`. Maps that are eventually differentiable on the
-pieces `ball (Q 0) ρₙ ∩ s`, with values there in a compact set and derivatives within `s` of norm
-at most `M`, where `ρₙ → ∞`, have a subsequence converging pointwise on `s`. -/
+/-- *Arzelà–Ascoli from a derivative bound on a parametrized convex set.* Let {lean}`s` be a convex
+set, the range of a Lipschitz map $`Q : \mathbb{R} \times \mathbb{R} \to E`. Maps that are
+eventually differentiable on the pieces $`\operatorname{ball}(Q(0), \rho_n) \cap s`, with values
+there in a compact set and derivatives within {lean}`s` of norm at most {lean}`M`, where
+$`\rho_n \to \infty`, have a subsequence converging pointwise on {lean}`s`. -/
 theorem exists_subseq_tendsto_of_norm_fderivWithin_le {K : Set F} (hK : IsCompact K) {s : Set E}
     (hs : Convex ℝ s) {Q : ℝ × ℝ → E} {C : ℝ≥0} (hQ : LipschitzWith C Q) (hQs : range Q = s)
     {v : ℕ → E → F} {ρ : ℕ → ℝ} (hρ : Tendsto ρ atTop atTop) {M : ℝ}
@@ -349,11 +362,12 @@ theorem exists_subseq_tendsto_of_norm_fderivWithin_le {K : Set F} (hK : IsCompac
     exact le_max_of_le_left (hbd w (hsub hw))
 
 omit [ProperSpace E] in
-/-- **Arzelà–Ascoli from a derivative bound on growing balls.** Let `Q : ℝ × ℝ → E` be a
-Lipschitz surjection. Maps that are eventually differentiable on the balls `ball (Q 0) ρₙ`, with
-values there in a compact set and derivatives of norm at most `M`, where `ρₙ → ∞`, have a
-subsequence converging pointwise. This is the case `s = univ` of
-`TauCeti.exists_subseq_tendsto_of_norm_fderivWithin_le`. -/
+/-- *Arzelà–Ascoli from a derivative bound on growing balls.* Let
+$`Q : \mathbb{R} \times \mathbb{R} \to E` be a Lipschitz surjection. Maps that are eventually
+differentiable on the balls $`\operatorname{ball}(Q(0), \rho_n)`, with values there in a compact set
+and derivatives of norm at most {lean}`M`, where $`\rho_n \to \infty`, have a subsequence converging
+pointwise. This is the case {forward_lean}`s = univ` of
+{name}`TauCeti.exists_subseq_tendsto_of_norm_fderivWithin_le`. -/
 theorem exists_subseq_tendsto_of_norm_fderiv_le {K : Set F} (hK : IsCompact K) {Q : ℝ × ℝ → E}
     {C : ℝ≥0} (hQ : LipschitzWith C Q) (hQs : Function.Surjective Q) {v : ℕ → E → F}
     {ρ : ℕ → ℝ} (hρ : Tendsto ρ atTop atTop) {M : ℝ}

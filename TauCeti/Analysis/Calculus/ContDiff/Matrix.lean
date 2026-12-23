@@ -14,41 +14,46 @@ public import TauCeti.Analysis.Calculus.ContDiff.BoundedDerivatives
 public import TauCeti.LinearAlgebra.Matrix.UpperEntries
 import Mathlib.LinearAlgebra.Matrix.Bilinear
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of determinants, adjugates and products
 
 The determinant of a square matrix is a polynomial in its entries, so a matrix-valued map whose
-entries are `C^n` has a `C^n` determinant. This is the `C^n` counterpart of Mathlib's
-`Continuous.matrix_det`, and holds at every regularity, including analytic regularity, globally
-(`ContDiff.matrix_det`), on a set (`ContDiffOn.matrix_det`) and at a point
-(`ContDiffAt.matrix_det`); for analytic entries the determinant is analytic
-(`AnalyticAt.matrix_det`). Likewise analytic entries give analytic entries of products
-(`AnalyticAt.matrix_mul_apply`) and matrix-vector products (`AnalyticAt.matrix_mulVec_apply`), of
-adjugates (`AnalyticAt.matrix_adjugate`) and, where the determinant does not vanish, of inverses
-over a normed field (`AnalyticAt.matrix_inv_apply`), and likewise `C^n` entries give `C^n` entries
-of inverses there (`ContDiffOn.matrix_inv_apply`, `ContDiffAt.matrix_inv_apply`) and of products
-`M⁻¹ * P` (`ContDiffOn.matrix_inv_mul_apply`, `ContDiffAt.matrix_inv_mul_apply`). Filling in a
-symmetric matrix from its upper-triangular entries is analytic
-(`AnalyticAt.matrix_ofUpperEntries_apply`, `Matrix.analyticAt_ofUpperEntries`). Conversely, a
-matrix-valued map that is analytic for the elementwise norm has analytic entries
-(`AnalyticAt.matrix_apply`).
+entries are $`C^n` has a $`C^n` determinant. This is the $`C^n` counterpart of Mathlib's
+{name}`Continuous.matrix_det`, and holds at every regularity, including analytic regularity,
+globally ({forward}`ContDiff.matrix_det`), on a set ({forward}`ContDiffOn.matrix_det`) and at a
+point ({forward}`ContDiffAt.matrix_det`); for analytic entries the determinant is analytic
+({forward}`AnalyticAt.matrix_det`). Likewise analytic entries give analytic entries of products
+({forward}`AnalyticAt.matrix_mul_apply`) and matrix-vector products
+({forward}`AnalyticAt.matrix_mulVec_apply`), of adjugates ({forward}`AnalyticAt.matrix_adjugate`)
+and, where the determinant does not vanish, of inverses over a normed field
+({forward}`AnalyticAt.matrix_inv_apply`), and likewise $`C^n` entries give $`C^n` entries of
+inverses there ({forward}`ContDiffOn.matrix_inv_apply`, {forward}`ContDiffAt.matrix_inv_apply`) and
+of products $`M^{-1} \cdot P` ({forward}`ContDiffOn.matrix_inv_mul_apply`,
+{forward}`ContDiffAt.matrix_inv_mul_apply`). Filling in a symmetric matrix from its upper-triangular
+entries is analytic ({forward}`AnalyticAt.matrix_ofUpperEntries_apply`,
+{forward}`Matrix.analyticAt_ofUpperEntries`). Conversely, a matrix-valued map that is analytic for
+the elementwise norm has analytic entries ({forward}`AnalyticAt.matrix_apply`).
 
-Each entry of the adjugate is the determinant of a matrix whose entries are entries of the
-original matrix or constants, so the adjugate of such a map again has `C^n` entries
-(`ContDiff.matrix_adjugate`, `ContDiffOn.matrix_adjugate` and `ContDiffAt.matrix_adjugate`), the
-`C^n` counterpart of Mathlib's `Continuous.matrix_adjugate`.
+Each entry of the adjugate is the determinant of a matrix whose entries are entries of the original
+matrix or constants, so the adjugate of such a map again has $`C^n` entries
+({forward}`ContDiff.matrix_adjugate`, {forward}`ContDiffOn.matrix_adjugate` and
+{forward}`ContDiffAt.matrix_adjugate`), the $`C^n` counterpart of Mathlib's
+{name}`Continuous.matrix_adjugate`.
 
 The Leibniz expansion of the determinant also bounds its iterated derivatives by those of the
-entries (`TauCeti.norm_iteratedFDeriv_det_le`), and likewise for the entries of the adjugate
-(`TauCeti.norm_iteratedFDeriv_adjugate_apply_le`). Dividing by a determinant through the adjugate
-is how a cutoff is divided by an invertible matrix symbol, as in microlocal elliptic regularity
-for systems.
+entries ({forward}`TauCeti.norm_iteratedFDeriv_det_le`), and likewise for the entries of the
+adjugate ({forward}`TauCeti.norm_iteratedFDeriv_adjugate_apply_le`). Dividing by a determinant
+through the adjugate is how a cutoff is divided by an invertible matrix symbol, as in microlocal
+elliptic regularity for systems.
 
 Matrix multiplication on arrays of entries is a continuous bilinear map
-(`TauCeti.matrixMulCLM`), so the product of two matrix-valued maps that are smooth with bounded
-derivatives entrywise is again smooth with bounded derivatives entrywise
-(`TauCeti.matrix_mul_mem_smoothBoundedDerivatives`).
+({forward}`TauCeti.matrixMulCLM`), so the product of two matrix-valued maps that are smooth with
+bounded derivatives entrywise is again smooth with bounded derivatives entrywise
+({forward}`TauCeti.matrix_mul_mem_smoothBoundedDerivatives`).
 -/
 
 public section
@@ -57,34 +62,34 @@ variable {𝕜 E 𝔸 ι : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommG
   [NormedCommRing 𝔸] [NormedAlgebra 𝕜 𝔸] [Fintype ι] [DecidableEq ι] {n : WithTop ℕ∞}
   {s : Set E}
 
-/-- A matrix-valued map whose entries are `C^n` on a set has a determinant that is `C^n` there. -/
+/-- A matrix-valued map whose entries are $`C^n` on a set has a determinant that is $`C^n` there. -/
 theorem ContDiffOn.matrix_det {M : E → Matrix ι ι 𝔸}
     (hM : ∀ i j, ContDiffOn 𝕜 n (fun x ↦ M x i j) s) :
     ContDiffOn 𝕜 n (fun x ↦ (M x).det) s := by
   simp_rw [Matrix.det_apply']
   exact ContDiffOn.sum fun σ _ ↦ contDiffOn_const.mul (contDiffOn_prod fun i _ ↦ hM _ _)
 
-/-- A matrix-valued map whose entries are `C^n` at a point has a determinant which is `C^n` there.
+/-- A matrix-valued map whose entries are $`C^n` at a point has a determinant which is $`C^n` there.
 -/
 theorem ContDiffAt.matrix_det {M : E → Matrix ι ι 𝔸} {x : E}
     (hM : ∀ i j, ContDiffAt 𝕜 n (fun y ↦ M y i j) x) : ContDiffAt 𝕜 n (fun y ↦ (M y).det) x := by
   simp_rw [Matrix.det_apply']
   exact ContDiffAt.sum fun σ _ ↦ contDiffAt_const.mul (contDiffAt_prod fun i _ ↦ hM _ _)
 
-/-- A matrix-valued map with `C^n` entries has a `C^n` determinant. -/
+/-- A matrix-valued map with $`C^n` entries has a $`C^n` determinant. -/
 theorem ContDiff.matrix_det {M : E → Matrix ι ι 𝔸} (hM : ∀ i j, ContDiff 𝕜 n fun x ↦ M x i j) :
     ContDiff 𝕜 n fun x ↦ (M x).det :=
   contDiffOn_univ.1 (ContDiffOn.matrix_det fun i j ↦ (hM i j).contDiffOn)
 
 /-- A matrix-valued map whose entries are analytic at a point has a determinant which is analytic
-there, the analytic counterpart of `ContDiffAt.matrix_det`. No completeness is needed. -/
+there, the analytic counterpart of {name}`ContDiffAt.matrix_det`. No completeness is needed. -/
 theorem AnalyticAt.matrix_det {M : E → Matrix ι ι 𝔸} {x : E}
     (hM : ∀ i j, AnalyticAt 𝕜 (fun y ↦ M y i j) x) : AnalyticAt 𝕜 (fun y ↦ (M y).det) x := by
   simp_rw [Matrix.det_apply']
   exact Finset.analyticAt_fun_sum _ fun σ _ ↦
     analyticAt_const.mul (Finset.analyticAt_fun_prod _ fun i _ ↦ hM _ _)
 
-/-- A matrix-valued map whose entries are `C^n` on a set has an adjugate whose entries are `C^n`
+/-- A matrix-valued map whose entries are $`C^n` on a set has an adjugate whose entries are $`C^n`
 there. -/
 theorem ContDiffOn.matrix_adjugate {M : E → Matrix ι ι 𝔸}
     (hM : ∀ i j, ContDiffOn 𝕜 n (fun x ↦ M x i j) s) (i j : ι) :
@@ -96,7 +101,7 @@ theorem ContDiffOn.matrix_adjugate {M : E → Matrix ι ι 𝔸}
   · exact contDiffOn_const
   · exact hM k l
 
-/-- A matrix-valued map whose entries are `C^n` at a point has an adjugate whose entries are `C^n`
+/-- A matrix-valued map whose entries are $`C^n` at a point has an adjugate whose entries are $`C^n`
 there. -/
 theorem ContDiffAt.matrix_adjugate {M : E → Matrix ι ι 𝔸} {x : E}
     (hM : ∀ i j, ContDiffAt 𝕜 n (fun y ↦ M y i j) x) (i j : ι) :
@@ -108,14 +113,14 @@ theorem ContDiffAt.matrix_adjugate {M : E → Matrix ι ι 𝔸} {x : E}
   · exact contDiffAt_const
   · exact hM k l
 
-/-- A matrix-valued map with `C^n` entries has an adjugate with `C^n` entries. -/
+/-- A matrix-valued map with $`C^n` entries has an adjugate with $`C^n` entries. -/
 theorem ContDiff.matrix_adjugate {M : E → Matrix ι ι 𝔸}
     (hM : ∀ i j, ContDiff 𝕜 n fun x ↦ M x i j) (i j : ι) :
     ContDiff 𝕜 n fun x ↦ (M x).adjugate i j :=
   contDiffOn_univ.1 (ContDiffOn.matrix_adjugate (fun i j ↦ (hM i j).contDiffOn) i j)
 
 /-- A matrix-valued map whose entries are analytic at a point has an adjugate whose entries are
-analytic there, the analytic counterpart of `ContDiffAt.matrix_adjugate`. -/
+analytic there, the analytic counterpart of {name}`ContDiffAt.matrix_adjugate`. -/
 theorem AnalyticAt.matrix_adjugate {M : E → Matrix ι ι 𝔸} {x : E}
     (hM : ∀ i j, AnalyticAt 𝕜 (fun y ↦ M y i j) x) (i j : ι) :
     AnalyticAt 𝕜 (fun y ↦ (M y).adjugate i j) x := by
@@ -154,24 +159,24 @@ theorem AnalyticAt.matrix_inv_apply {𝕝 : Type*} [NormedField 𝕝] [NormedAlg
   simp only [Matrix.inv_def, Ring.inverse_eq_inv', Matrix.smul_apply, smul_eq_mul]
   exact ((AnalyticAt.matrix_det hM).inv hdet).mul (AnalyticAt.matrix_adjugate hM i j)
 
-/-- The inverse of a matrix-valued map whose entries are `C^n` on a set, and whose determinant does
-not vanish there, has entries that are `C^n` there. -/
+/-- The inverse of a matrix-valued map whose entries are $`C^n` on a set, and whose determinant does
+not vanish there, has entries that are $`C^n` there. -/
 theorem ContDiffOn.matrix_inv_apply {𝕝 : Type*} [NormedField 𝕝] [NormedAlgebra 𝕜 𝕝]
     {M : E → Matrix ι ι 𝕝} (hM : ∀ i j, ContDiffOn 𝕜 n (fun x ↦ M x i j) s)
     (hdet : ∀ x ∈ s, (M x).det ≠ 0) (i j : ι) : ContDiffOn 𝕜 n (fun x ↦ (M x)⁻¹ i j) s := by
   simp only [Matrix.inv_def, Ring.inverse_eq_inv', Matrix.smul_apply, smul_eq_mul]
   exact ((ContDiffOn.matrix_det hM).inv hdet).mul (ContDiffOn.matrix_adjugate hM i j)
 
-/-- The inverse of a matrix-valued map whose entries are `C^n` at a point, and whose value there
-is invertible, has entries that are `C^n` there. -/
+/-- The inverse of a matrix-valued map whose entries are $`C^n` at a point, and whose value there
+is invertible, has entries that are $`C^n` there. -/
 theorem ContDiffAt.matrix_inv_apply {𝕝 : Type*} [NormedField 𝕝] [NormedAlgebra 𝕜 𝕝]
     {M : E → Matrix ι ι 𝕝} {x : E} (hM : ∀ i j, ContDiffAt 𝕜 n (fun y ↦ M y i j) x)
     (hdet : (M x).det ≠ 0) (i j : ι) : ContDiffAt 𝕜 n (fun y ↦ (M y)⁻¹ i j) x := by
   simp only [Matrix.inv_def, Ring.inverse_eq_inv', Matrix.smul_apply, smul_eq_mul]
   exact ((ContDiffAt.matrix_det hM).inv hdet).mul (ContDiffAt.matrix_adjugate hM i j)
 
-/-- For matrix-valued maps `M` and `P` whose entries are `C^n` on a set, where the determinant of
-`M` does not vanish, the entries of `M⁻¹ * P` are `C^n` there. -/
+/-- For matrix-valued maps {lean}`M` and {lean}`P` whose entries are $`C^n` on a set, where the
+determinant of {lean}`M` does not vanish, the entries of $`M^{-1} \cdot P` are $`C^n` there. -/
 theorem ContDiffOn.matrix_inv_mul_apply {𝕝 κ : Type*} [NormedField 𝕝] [NormedAlgebra 𝕜 𝕝]
     {M : E → Matrix ι ι 𝕝} {P : E → Matrix ι κ 𝕝}
     (hM : ∀ i j, ContDiffOn 𝕜 n (fun x ↦ M x i j) s)
@@ -180,8 +185,8 @@ theorem ContDiffOn.matrix_inv_mul_apply {𝕝 κ : Type*} [NormedField 𝕝] [No
   simp only [Matrix.mul_apply]
   exact ContDiffOn.sum fun k _ ↦ (ContDiffOn.matrix_inv_apply hM hdet i k).mul (hP k j)
 
-/-- For matrix-valued maps `M` and `P` whose entries are `C^n` at a point, where `M` has nonzero
-determinant, the entries of `M⁻¹ * P` are `C^n` there. -/
+/-- For matrix-valued maps {lean}`M` and {lean}`P` whose entries are $`C^n` at a point, where
+{lean}`M` has nonzero determinant, the entries of $`M^{-1} \cdot P` are $`C^n` there. -/
 theorem ContDiffAt.matrix_inv_mul_apply {𝕝 κ : Type*} [NormedField 𝕝] [NormedAlgebra 𝕜 𝕝]
     {M : E → Matrix ι ι 𝕝} {P : E → Matrix ι κ 𝕝} {x : E}
     (hM : ∀ i j, ContDiffAt 𝕜 n (fun y ↦ M y i j) x)
@@ -200,7 +205,7 @@ theorem AnalyticAt.matrix_ofUpperEntries_apply {F : Type*} [NormedAddCommGroup F
   split_ifs <;> exact (ContinuousLinearMap.proj (R := 𝕜) _).analyticAt _ |>.comp hf
 
 open scoped Matrix.Norms.Elementwise in
-/-- The map `Matrix.ofUpperEntries`, filling in a symmetric matrix from its upper-triangular
+/-- The map {name}`Matrix.ofUpperEntries`, filling in a symmetric matrix from its upper-triangular
 entries, is analytic (for the entrywise sup norm on matrices). -/
 theorem Matrix.analyticAt_ofUpperEntries {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     {p : ℕ} (u : TauCeti.upperTriangle p → F) :
@@ -209,7 +214,7 @@ theorem Matrix.analyticAt_ofUpperEntries {F : Type*} [NormedAddCommGroup F] [Nor
 
 open scoped Matrix.Norms.Elementwise in
 /-- The entries of a matrix-valued map that is analytic at a point, for the elementwise (sup)
-norm on matrices (`Matrix.Norms.Elementwise`), are analytic there. -/
+norm on matrices ({lit}`open scoped Matrix.Norms.Elementwise`), are analytic there. -/
 theorem AnalyticAt.matrix_apply {F m o : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     [Fintype m] [Fintype o] {M : E → Matrix m o F} {x : E} (hM : AnalyticAt 𝕜 M x) (i : m)
     (j : o) : AnalyticAt 𝕜 (fun y ↦ M y i j) x :=
@@ -219,10 +224,11 @@ namespace TauCeti
 
 variable [NormOneClass 𝔸]
 
-/-- **Derivative bounds for a determinant.** If the derivatives of order at most `k ≤ n` at `y` of
-the `C^n` entries `M x i j` of a matrix-valued map are bounded by `C i j`, then those of its
-determinant are bounded by `∑ σ, 2 ^ (k * card ι) ∏ i, C (σ i) i`, following the Leibniz expansion
-of the determinant. -/
+/-- *Derivative bounds for a determinant.* If the derivatives of order at most $`k \le n` at
+{lean}`y` of the $`C^n` entries $`M(x, i, j)` of a matrix-valued map are bounded by $`C(i, j)`, then
+those of its determinant are bounded by
+{lean}`∑ σ : Equiv.Perm ι, 2 ^ (k * Fintype.card ι) * ∏ i, C (σ i) i`, following the Leibniz
+expansion of the determinant. -/
 theorem norm_iteratedFDeriv_det_le {M : E → Matrix ι ι 𝔸}
     (hM : ∀ i j, ContDiff 𝕜 n fun x ↦ M x i j) {k : ℕ} (hk : k ≤ n) {C : ι → ι → ℝ} {y : E}
     (hC : ∀ i j, ∀ l ≤ k, ‖iteratedFDeriv 𝕜 l (fun x ↦ M x i j) y‖ ≤ C i j) :
@@ -242,10 +248,11 @@ theorem norm_iteratedFDeriv_det_le {M : E → Matrix ι ι 𝔸}
     (fun i _ ↦ hC (σ i) i) l hl
   rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with hσ | hσ <;> simpa [hσ] using h
 
-/-- **Derivative bounds for an adjugate.** If the derivatives of order at most `k ≤ n` at `y` of
-the `C^n` entries of a matrix-valued map are bounded by `X`, then those of every entry of its
-adjugate are bounded by `(card ι)! 2 ^ (k * card ι) X ^ (card ι - 1)`: each term of the Leibniz
-expansion of an entry of the adjugate has one constant factor. -/
+/-- *Derivative bounds for an adjugate.* If the derivatives of order at most $`k \le n` at {lean}`y`
+of the $`C^n` entries of a matrix-valued map are bounded by {lean}`X`, then those of every entry of
+its adjugate are bounded by
+$`(\operatorname{card} \iota)! 2^{k \cdot \operatorname{card} \iota} X^{\operatorname{card} \iota - 1}`:
+each term of the Leibniz expansion of an entry of the adjugate has one constant factor. -/
 theorem norm_iteratedFDeriv_adjugate_apply_le {M : E → Matrix ι ι 𝔸}
     (hM : ∀ i j, ContDiff 𝕜 n fun x ↦ M x i j) {k : ℕ} (hk : k ≤ n) {X : ℝ} {y : E}
     (hX : ∀ i j, ∀ l ≤ k, ‖iteratedFDeriv 𝕜 l (fun x ↦ M x i j) y‖ ≤ X) (i j : ι) :
@@ -293,7 +300,7 @@ theorem matrixMulCLM_apply (a : l → m → 𝕜) (b : m → o → 𝕜) :
     matrixMulCLM 𝕜 l m o a b = of.symm (of a * of b) := by
   simp [matrixMulCLM]
 
-/-- **Products of matrix fields with bounded derivatives.** If two matrix-valued maps are smooth
+/-- *Products of matrix fields with bounded derivatives.* If two matrix-valued maps are smooth
 with bounded derivatives entrywise, so is their product. -/
 theorem matrix_mul_mem_smoothBoundedDerivatives {f : E → Matrix l m 𝕜} {g : E → Matrix m o 𝕜}
     (hf : (fun x ↦ of.symm (f x)) ∈ smoothBoundedDerivatives 𝕜 E (l → m → 𝕜))

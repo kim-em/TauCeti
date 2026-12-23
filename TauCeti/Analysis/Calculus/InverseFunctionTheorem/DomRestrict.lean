@@ -14,26 +14,31 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import TauCeti.Analysis.Calculus.InverseFunctionTheorem
 import TauCeti.Logic.Equiv.PartialEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps with invertible derivative on an open set are open there
 
-Mathlib's `isOpenMap_of_hasStrictFDerivAt_equiv` says that a map with an invertible strict
-derivative at every point is an open map. This file proves the local version: if `f` has an
-invertible strict derivative at every point of an open set `s`, then its restriction
-`s.domRestrict f` is an open map
-(`TauCeti.isOpenMap_domRestrict_of_hasStrictFDerivAt_of_isInvertible`). Together with injectivity
-on `s`, this is what `OpenPartialHomeomorph.ofContinuousOpenRestrict` needs to make `f` an open
-partial homeomorphism with source `s`. Over `ℝ` or `ℂ`, a map that is `C^n`, `n ≠ 0`, on an open
-set `s`, injective there and with invertible derivative at every point of `s` is therefore an open
-partial homeomorphism with source `s` and `C^n` inverse
-(`ContDiffOn.exists_openPartialHomeomorph_source_eq`). Its image `f '' s` is then open
-(`ContDiffOn.isOpen_image_of_isInvertible`), and the inverse `invFunOn f s` is `C^n` there
-(`ContDiffOn.contDiffOn_invFunOn`). If such a map sends a set `S ⊇ s` bijectively onto itself
-and is the identity on a neighbourhood of the points of `S` outside `s`, then `invFunOn f S` is
-`C^n` on all of `S` (`ContDiffOn.contDiffOn_invFunOn_of_bijOn`). Pointwise, the inverse
-`invFunOn f s` of a map injective on a neighbourhood `s` of `x`, with invertible strict derivative
-`f'` at `x`, has strict derivative `f'⁻¹` at `f x` (`HasStrictFDerivAt.hasStrictFDerivAt_invFunOn`).
+Mathlib's {name}`isOpenMap_of_hasStrictFDerivAt_equiv` says that a map with an invertible strict
+derivative at every point is an open map. This file proves the local version: if $`f` has an
+invertible strict derivative at every point of an open set $`s`, then its restriction
+{name}`Set.domRestrict` of $`s` and $`f` is an open map
+({forward}`TauCeti.isOpenMap_domRestrict_of_hasStrictFDerivAt_of_isInvertible`). Together with
+injectivity on $`s`, this is what {name}`OpenPartialHomeomorph.ofContinuousOpenRestrict` needs to
+make $`f` an open partial homeomorphism with source $`s`. Over $`\mathbb{R}` or $`\mathbb{C}`, a map
+that is $`C^n`, $`n \ne 0`, on an open set $`s`, injective there and with invertible derivative at
+every point of $`s` is therefore an open partial homeomorphism with source $`s` and $`C^n` inverse
+({forward}`ContDiffOn.exists_openPartialHomeomorph_source_eq`). Its image $`f '' s` is then open
+({forward}`ContDiffOn.isOpen_image_of_isInvertible`), and the inverse
+$`\operatorname{invFunOn}(f, s)` is $`C^n` there ({forward}`ContDiffOn.contDiffOn_invFunOn`). If
+such a map sends a set $`S \supseteq s` bijectively onto itself and is the identity on a
+neighbourhood of the points of $`S` outside $`s`, then $`\operatorname{invFunOn}(f, S)` is $`C^n` on
+all of $`S` ({forward}`ContDiffOn.contDiffOn_invFunOn_of_bijOn`). Pointwise, the inverse
+$`\operatorname{invFunOn}(f, s)` of a map injective on a neighbourhood $`s` of $`x`, with invertible
+strict derivative $`f'` at $`x`, has strict derivative $`f'^{-1}` at $`f(x)`
+({forward}`HasStrictFDerivAt.hasStrictFDerivAt_invFunOn`).
 -/
 
 public section
@@ -46,8 +51,8 @@ namespace TauCeti
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace E]
 
-/-- If a map has an invertible strict derivative at every point of an open set `s`, its restriction
-to `s` is an open map. -/
+/-- If a map has an invertible strict derivative at every point of an open set {lean}`s`, its
+restriction to {lean}`s` is an open map. -/
 theorem isOpenMap_domRestrict_of_hasStrictFDerivAt_of_isInvertible {f : E → F}
     {f' : E → E →L[𝕜] F} {s : Set E} (hs : IsOpen s) (hf : ∀ x ∈ s, HasStrictFDerivAt f (f' x) x)
     (hinv : ∀ x ∈ s, (f' x).IsInvertible) : IsOpenMap (s.domRestrict f) := by
@@ -65,9 +70,9 @@ section StrictFDeriv
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace E]
 
-/-- **The derivative of the inverse of a map injective near a point.** If `f` has an invertible
-strict derivative `f'` at `x` and is injective on a neighbourhood `s` of `x`, then its inverse
-`invFunOn f s` has strict derivative `f'⁻¹` at `f x`. -/
+/-- *The derivative of the inverse of a map injective near a point.* If {lean}`f` has an invertible
+strict derivative {lean}`f'` at {lean}`x` and is injective on a neighbourhood {lean}`s` of
+{lean}`x`, then its inverse {lean}`invFunOn f s` has strict derivative $`f'^{-1}` at {lean}`f x`. -/
 theorem HasStrictFDerivAt.hasStrictFDerivAt_invFunOn {f : E → F} {f' : E ≃L[𝕜] F} {s : Set E}
     {x : E} (hf : HasStrictFDerivAt f (f' : E →L[𝕜] F) x) (hs : s ∈ 𝓝 x) (hinj : InjOn f s) :
     HasStrictFDerivAt (invFunOn f s) (f'.symm : F →L[𝕜] E) (f x) :=
@@ -80,10 +85,10 @@ section RCLike
 variable {𝕂 E F : Type*} [RCLike 𝕂] [NormedAddCommGroup E] [NormedSpace 𝕂 E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace 𝕂 F]
 
-/-- **An injective map with invertible derivative on an open set is a chart there.** A map `f`
-that is `C^n`, `n ≠ 0`, on an open set `s`, injective on `s` and with invertible derivative at
-every point of `s`, restricts to an open partial homeomorphism with source `s` whose inverse is
-`C^n` on its target. -/
+/-- *An injective map with invertible derivative on an open set is a chart there.* A map {lean}`f`
+that is $`C^n`, $`n \ne 0`, on an open set {lean}`s`, injective on {lean}`s` and with invertible
+derivative at every point of {lean}`s`, restricts to an open partial homeomorphism with source
+{lean}`s` whose inverse is $`C^n` on its target. -/
 theorem ContDiffOn.exists_openPartialHomeomorph_source_eq {n : WithTop ℕ∞} {f : E → F}
     {s : Set E} (hf : ContDiffOn 𝕂 n f s) (hn : n ≠ 0) (hs : IsOpen s) (hinj : InjOn f s)
     (hinv : ∀ x ∈ s, (fderiv 𝕂 f x).IsInvertible) :
@@ -94,9 +99,9 @@ theorem ContDiffOn.exists_openPartialHomeomorph_source_eq {n : WithTop ℕ∞} {
     hf.continuousOn hopen hs
   exact ⟨e, rfl, rfl, e.contDiffOn_symm_of_isInvertible_fderiv hf hinv⟩
 
-/-- **A map with invertible derivative on an open set maps it onto an open set.** If `f` is `C^n`,
-`n ≠ 0`, on an open set `s`, with invertible derivative at every point of `s`, then `f '' s` is
-open. -/
+/-- *A map with invertible derivative on an open set maps it onto an open set.* If {lean}`f` is
+$`C^n`, $`n \ne 0`, on an open set {lean}`s`, with invertible derivative at every point of
+{lean}`s`, then $`f '' s` is open. -/
 theorem ContDiffOn.isOpen_image_of_isInvertible {n : WithTop ℕ∞} {f : E → F} {s : Set E}
     (hf : ContDiffOn 𝕂 n f s) (hn : n ≠ 0) (hs : IsOpen s)
     (hinv : ∀ x ∈ s, (fderiv 𝕂 f x).IsInvertible) : IsOpen (f '' s) := by
@@ -104,9 +109,9 @@ theorem ContDiffOn.isOpen_image_of_isInvertible {n : WithTop ℕ∞} {f : E → 
   exact (TauCeti.isOpenMap_domRestrict_of_hasStrictFDerivAt_of_isInvertible hs
     (fun x hx ↦ (hf.contDiffAt (hs.mem_nhds hx)).hasStrictFDerivAt_fderiv hn) hinv).isOpen_range
 
-/-- **The inverse of an injective map with invertible derivative is `C^n`.** If `f` is `C^n`,
-`n ≠ 0`, on an open set `s`, injective on `s` and with invertible derivative at every point of
-`s`, then its inverse `invFunOn f s` is `C^n` on `f '' s`. -/
+/-- *The inverse of an injective map with invertible derivative is $`C^n`.* If {lean}`f` is $`C^n`,
+$`n \ne 0`, on an open set {lean}`s`, injective on {lean}`s` and with invertible derivative at every
+point of {lean}`s`, then its inverse {lean}`invFunOn f s` is $`C^n` on $`f '' s`. -/
 theorem ContDiffOn.contDiffOn_invFunOn {n : WithTop ℕ∞} {f : E → F} {s : Set E}
     (hf : ContDiffOn 𝕂 n f s) (hn : n ≠ 0) (hs : IsOpen s) (hinj : InjOn f s)
     (hinv : ∀ x ∈ s, (fderiv 𝕂 f x).IsInvertible) :
@@ -115,10 +120,11 @@ theorem ContDiffOn.contDiffOn_invFunOn {n : WithTop ℕ∞} {f : E → F} {s : S
   rw [e.image_source_eq_target]
   exact hsymm.congr fun y hy ↦ (e.toPartialEquiv.eqOn_symm_invFunOn hy).symm
 
-/-- **The inverse of a self-bijection that is the identity near the boundary is `C^n`.** Let `h`
-map a set `S` bijectively onto itself, and let `S` be covered by an open set `s ⊆ S` and an open
-set `U`. If `h` is `C^n`, `n ≠ 0`, on `s` with invertible derivative at every point of `s`, and is
-the identity at the points of `S` in `U`, then its inverse `invFunOn h S` is `C^n` on `S`. -/
+/-- *The inverse of a self-bijection that is the identity near the boundary is $`C^n`.* Let
+{lean}`h` map a set {lean}`S` bijectively onto itself, and let {lean}`S` be covered by an open set
+$`s \subseteq S` and an open set {lean}`U`. If {lean}`h` is $`C^n`, $`n \ne 0`, on {lean}`s` with
+invertible derivative at every point of {lean}`s`, and is the identity at the points of {lean}`S` in
+{lean}`U`, then its inverse {lean}`invFunOn h S` is $`C^n` on {lean}`S`. -/
 theorem ContDiffOn.contDiffOn_invFunOn_of_bijOn {n : WithTop ℕ∞} {h : E → E} {S s U : Set E}
     (hh : ContDiffOn 𝕂 n h s) (hn : n ≠ 0) (hs : IsOpen s) (hsS : s ⊆ S) (hU : IsOpen U)
     (hcover : S ⊆ s ∪ U) (hbij : BijOn h S S) (hinv : ∀ x ∈ s, (fderiv 𝕂 h x).IsInvertible)

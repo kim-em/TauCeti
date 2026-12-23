@@ -11,23 +11,27 @@ public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import TauCeti.Analysis.InnerProductSpace.LinearIsometry.ApplyEq
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An adapted chart for two touching hypersurfaces
 
-Let `E` be a finite-dimensional real inner product space and `P = E × ℝ` with the `L²` product
-norm. Consider two immersed hypersurfaces through a point `p` of `P`: the second lies on the side
-`{0 ≤ ρ}` of a function `ρ` with nonzero derivative at `p`, and the first lies in `{ρ ≤ 0}`.
-Contact and one-sidedness force both tangent hyperplanes to be the kernel of `dρ_p`. After a
-linear isometry of `P` sending a vector on which `dρ_p` is positive to the vertical direction, this
-common tangent hyperplane is no longer vertical, and both hypersurfaces become graphs of ordered
-`Cᵏ` heights over one common open set of `E`, inheriting the regularity of the parametrizations.
+Let $`E` be a finite-dimensional real inner product space and $`P = E \times \mathbb{R}` with the
+$`L^2` product norm. Consider two immersed hypersurfaces through a point $`p` of $`P`: the second
+lies on the side $`\{0 \le \rho\}` of a function $`\rho` with nonzero derivative at $`p`, and the
+first lies in $`\{\rho \le 0\}`. Contact and one-sidedness force both tangent hyperplanes to be the
+kernel of $`d\rho_p`. After a linear isometry of $`P` sending a vector on which $`d\rho_p` is
+positive to the vertical direction, this common tangent hyperplane is no longer vertical, and both
+hypersurfaces become graphs of ordered $`C^k` heights over one common open set of $`E`, inheriting
+the regularity of the parametrizations.
 
 ## Main declarations
 
-* `TauCeti.exists_linearIsometryEquiv_common_isGraphPresentation_le`: two touching immersed
-  hypersurfaces, one on the side `{ρ ≤ 0}` of the other, are graphs of ordered `Cᵏ` heights
-  over a common open set after a linear isometry of the ambient space.
+* {forward}`TauCeti.exists_linearIsometryEquiv_common_isGraphPresentation_le`: two touching immersed
+  hypersurfaces, one on the side $`\{\rho \le 0\}` of the other, are graphs of ordered $`C^k`
+  heights over a common open set after a linear isometry of the ambient space.
 -/
 
 public section
@@ -42,9 +46,9 @@ variable {E F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 variable [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The horizontal derivative of `R ∘ f` is bijective when `f` is an immersion of the right
-dimension, tangent to the kernel of `ρ'`, and `R` maps a vector on which `ρ'` is positive to a
-vertical vector. -/
+/-- The horizontal derivative of $`R \circ f` is bijective when {lean}`f` is an immersion of the
+right dimension, tangent to the kernel of {lean}`ρ'`, and {lean}`R` maps a vector on which
+{lean}`ρ'` is positive to a vertical vector. -/
 private theorem bijective_fderiv_fst [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     (hdim : finrank ℝ F = finrank ℝ E) {f : F → WithLp 2 (E × ℝ)} {a : F}
     (hinj : Injective (fderiv ℝ f a)) {ρ' : WithLp 2 (E × ℝ) →L[ℝ] ℝ}
@@ -80,13 +84,15 @@ private theorem bijective_fderiv_fst [FiniteDimensional ℝ E] [FiniteDimensiona
   rw [← hT]
   exact ⟨hTinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).mp hTinj⟩
 
-/-- **A common graph chart for two touching hypersurfaces.** Let `f₁` and `f₂` be maps into `E ×
-ℝ`, `Cᵏ` for `k ≠ 0` on open sets `U₁` and `U₂` of spaces of dimension `dim E`, immersive at `a₁
-∈ U₁` and `a₂ ∈ U₂`, with `f₁ a₁ = f₂ a₂ = p`. Assume that `f₂` takes values in `{0 ≤ ρ}` for a
-function `ρ` strictly differentiable at `p` with nonzero derivative, and that `f₁` takes values
-in `{ρ ≤ 0}`. Then, after a linear isometry `R` of `E × ℝ`, there are an open set `D` containing
-the base point of `R p` and open neighbourhoods `Vᵢ ⊆ Uᵢ` of `aᵢ` such that `R ∘ fᵢ` maps `Vᵢ`
-bijectively onto the graph of a `Cᵏ` height `uᵢ` over `D`, and `u₁ ≤ u₂` on `D`. -/
+/-- *A common graph chart for two touching hypersurfaces.* Let {lean}`f₁` and {lean}`f₂` be maps
+into {lean}`E × ℝ`, $`C^k` for $`k \ne 0` on open sets {lean}`U₁` and {lean}`U₂` of spaces of
+dimension $`\dim E`, immersive at {lean}`a₁ ∈ U₁` and $`a_2 \in U_2`, with $`f_1 a_1 = f_2 a_2 = p`.
+Assume that {lean}`f₂` takes values in $`\{0 \le \rho\}` for a function {lean}`ρ` strictly
+differentiable at $`p` with nonzero derivative, and that {lean}`f₁` takes values in
+$`\{\rho \le 0\}`. Then, after a linear isometry $`R` of $`E \times \mathbb{R}`, there are an open
+set $`D` containing the base point of $`R(p)` and open neighbourhoods $`V_i \subseteq U_i` of $`a_i`
+such that $`R \circ f_i` maps $`V_i` bijectively onto the graph of a $`C^k` height $`u_i` over $`D`,
+and $`u_1 \le u_2` on $`D`. -/
 theorem exists_linearIsometryEquiv_common_isGraphPresentation_le [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ F] [FiniteDimensional ℝ G] (hdim₁ : finrank ℝ F = finrank ℝ E)
     (hdim₂ : finrank ℝ G = finrank ℝ E) {f₁ : F → WithLp 2 (E × ℝ)}

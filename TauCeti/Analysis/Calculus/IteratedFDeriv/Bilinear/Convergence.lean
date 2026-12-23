@@ -13,13 +13,15 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Bilinear.Basic
 import TauCeti.Analysis.Calculus.IteratedFDeriv.PointwiseConvergence
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
 
+set_option doc.verso true
+
 /-!
 # Uniform convergence of derivatives of bilinear expressions on compact patches
 
 On a common domain with unique derivatives, the within-domain derivatives of a
 bilinear expression are controlled by the Leibniz estimate. Applying it to the
 difference of two bilinear expressions gives uniform derivative convergence on
-compact subsets of the domain. The application to `dv ∘ J` keeps the derivatives
+compact subsets of the domain. The application to $`dv \circ J` keeps the derivatives
 on the original domain, including at a flat boundary.
 
 Bilinear pullback identities also pass to the limit when the coefficients, maps, and first
@@ -28,7 +30,7 @@ are evaluated at moving points.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 5.11.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 5.11.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -44,8 +46,8 @@ variable {𝕜 E X Y Z : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup Y] [NormedSpace 𝕜 Y]
   [NormedAddCommGroup Z] [NormedSpace 𝕜 Z]
 
-/-- Uniform convergence of the derivatives of two families through order `n` on a compact
-subset of a domain with unique derivatives implies uniform convergence of the order-`n`
+/-- Uniform convergence of the derivatives of two families through order {lean}`n` on a compact
+subset of a domain with unique derivatives implies uniform convergence of the order-{lean}`n`
 derivatives of their pointwise bilinear composition. -/
 theorem ContinuousLinearMap.tendstoUniformlyOn_iteratedFDerivWithin_bilinear_of_isCompact
     (B : X →L[𝕜] Y →L[𝕜] Z)
@@ -95,9 +97,10 @@ theorem ContinuousLinearMap.tendstoUniformlyOn_iteratedFDerivWithin_bilinear_of_
 
 namespace TauCeti
 
-/-- Uniform derivatives of `v` through order `n+1` and of `J` through order `n` on a compact
-patch give uniform order-`n` convergence of the pointwise continuous-linear compositions
-`(fderivWithin 𝕜 v D).comp J`. Derivatives are taken within the common domain. -/
+/-- Uniform derivatives of {lean}`v` through order $`n+1` and of {lean}`J` through order {lean}`n`
+on a compact patch give uniform order-{lean}`n` convergence of the pointwise continuous-linear
+compositions {lean}`fun i x => (fderivWithin 𝕜 (v i) D x).comp (J i x)`. Derivatives are taken
+within the common domain. -/
 theorem tendstoUniformlyOn_iteratedFDerivWithin_fderivWithin_clm_comp_of_isCompact
     {F G : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     [NormedAddCommGroup G] [NormedSpace 𝕜 G]

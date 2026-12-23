@@ -19,38 +19,46 @@ import TauCeti.Analysis.Normed.Module.FiniteDimension
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
 import TauCeti.MeasureTheory.Group.Prod
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shear along a direction preserves volume
 
-For a measurable function `γ` on a finite-dimensional real normed space `E`, invariant under
-translation along a vector `ν`, the shear `TauCeti.shearAlong γ ν z = z + γ z • ν` is a bijection
-of `E` whose inverse is the shear by `-γ`, and it preserves every additive Haar measure
-(`TauCeti.measurePreserving_shearAlong`). No differentiability or continuity of `γ` is needed: in
-linear coordinates `E ≃ E' × ℝ` sending `ν` to `(0, 1)`, the shear is the skew product
-`(x, t) ↦ (x, t + γ' x)`, which translates each line parallel to `ν`, and Lebesgue measure on each
-such line is translation invariant. For a unit vector `ν` in an inner product space the shear
-therefore maps the measure on the half-space `{0 < ⟪y, ν⟫}` to the measure on the region
-`{γ x < ⟪x, ν⟫}` above the graph of `γ` (`TauCeti.measurePreserving_shearAlong_restrict`).
+For a measurable function $`\gamma` on a finite-dimensional real normed space $`E`, invariant under
+translation along a vector $`\nu`, the shear
+$`\operatorname{shearAlong}(\gamma, \nu)(z) = z + \gamma(z) \nu` is a bijection of $`E` whose
+inverse is the shear by $`-\gamma`, and it preserves every additive Haar measure
+({forward}`TauCeti.measurePreserving_shearAlong`). No differentiability or continuity of $`\gamma`
+is needed: in linear coordinates $`E \simeq E' \times \mathbb{R}` sending $`\nu` to $`(0, 1)`, the
+shear is the skew product $`(x, t) \mapsto (x, t + \gamma' x)`, which translates each line parallel
+to $`\nu`, and Lebesgue measure on each such line is translation invariant. For a unit vector $`\nu`
+in an inner product space the shear therefore maps the measure on the half-space
+$`\{0 < \langle y, \nu \rangle\}` to the measure on the region
+$`\{\gamma(x) < \langle x, \nu \rangle\}` above the graph of $`\gamma`
+({forward}`TauCeti.measurePreserving_shearAlong_restrict`).
 
-This is what makes precomposition with the shear that flattens the region above a graph an
-isometry of the Lebesgue spaces. Pointwise bounds between a function on one side of the shear and
-the composite of another with the shear therefore transfer to `L^q` norms on sets and their
-preimages (`TauCeti.eLpNorm_restrict_le_of_ae_norm_comp_shearAlong_le`,
-`TauCeti.memLp_and_eLpNorm_restrict_le_of_ae_norm_le_comp_shearAlong`, and
-`TauCeti.memLp_and_eLpNorm_le_of_eq_adjoint_shearAlong` for fields transformed by `DΦ*`), and
-similarly for scalar integrals and averages over ball intersections
-(`TauCeti.integrableOn_comp_shearAlong_and_setIntegral_le`,
-`TauCeti.setAverage_le_of_le_mul_comp_shearAlong_add`). For a Lipschitz `γ` the
-shear and its inverse are Lipschitz (`TauCeti.lipschitzWith_shearAlong`), so precomposition with
-the shear is also bounded on the Sobolev space `W^{1,p}`, with the chain rule for the weak gradient
-(`TauCeti.W1p.compShearAlongEquivL`, on an inner product space). With
-`E = EuclideanSpace ℝ (Fin n)`, `ν` a standard basis vector and `γ` a Lipschitz function of the
-other coordinates, this covers the shear that moves one coordinate by a Lipschitz function of the
-others. Graph flattening `(t, y) ↦ (t - γ y, y)` of `ℝ × E` is itself such a shear, along the normal
-direction `(1, 0)` (`TauCeti.coe_graphFlattening_eq_shearAlong`). For a Lipschitz `γ` the volume
-preservation matches the change-of-variables formula: by Rademacher's theorem the Jacobian
-determinant of the shear is `1` almost everywhere (`TauCeti.ae_det_fderiv_shearAlong_eq_one`).
+This is what makes precomposition with the shear that flattens the region above a graph an isometry
+of the Lebesgue spaces. Pointwise bounds between a function on one side of the shear and the
+composite of another with the shear therefore transfer to $`L^q` norms on sets and their preimages
+({forward}`TauCeti.eLpNorm_restrict_le_of_ae_norm_comp_shearAlong_le`,
+{forward}`TauCeti.memLp_and_eLpNorm_restrict_le_of_ae_norm_le_comp_shearAlong`, and
+{forward}`TauCeti.memLp_and_eLpNorm_le_of_eq_adjoint_shearAlong` for fields transformed by
+$`D\Phi^*`), and similarly for scalar integrals and averages over ball intersections
+({forward}`TauCeti.integrableOn_comp_shearAlong_and_setIntegral_le`,
+{forward}`TauCeti.setAverage_le_of_le_mul_comp_shearAlong_add`). For a Lipschitz $`\gamma` the shear
+and its inverse are Lipschitz ({name}`TauCeti.lipschitzWith_shearAlong`), so precomposition with the
+shear is also bounded on the Sobolev space $`W^{1,p}`, with the chain rule for the weak gradient
+({name (scope := "TauCeti.Analysis.Sobolev.W1p.Shear")}`TauCeti.W1p.compShearAlongEquivL`, on an
+inner product space). With {forward_lean}`E = EuclideanSpace ℝ (Fin n)`, $`\nu` a standard basis
+vector and $`\gamma` a Lipschitz function of the other coordinates, this covers the shear that moves
+one coordinate by a Lipschitz function of the others. Graph flattening
+$`(t, y) \mapsto (t - \gamma y, y)` of $`\mathbb{R} \times E` is itself such a shear, along the
+normal direction $`(1, 0)` ({forward}`TauCeti.coe_graphFlattening_eq_shearAlong`). For a Lipschitz
+$`\gamma` the volume preservation matches the change-of-variables formula: by Rademacher's theorem
+the Jacobian determinant of the shear is $`1` almost everywhere
+({forward}`TauCeti.ae_det_fderiv_shearAlong_eq_one`).
 -/
 
 public section
@@ -65,8 +73,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- **The shear along a direction preserves volume.** If `γ` is measurable and invariant under
-translation along `ν`, the shear `z ↦ z + γ z • ν` preserves every additive Haar measure. -/
+/-- *The shear along a direction preserves volume.* If {lean}`γ` is measurable and invariant under
+translation along {lean}`ν`, the shear $`z \mapsto z + \gamma z \cdot \nu` preserves every additive
+Haar measure. -/
 theorem measurePreserving_shearAlong (μ : Measure E) [μ.IsAddHaarMeasure]
     (hγ : Measurable γ) (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x) :
     MeasurePreserving (shearAlong γ ν) μ μ := by
@@ -105,9 +114,10 @@ theorem measurePreserving_shearAlong (μ : Measure E) [μ.IsAddHaarMeasure]
     funext hshear]
   exact hLs.comp (hS.comp hL')
 
-/-- **Lipschitz shears have Jacobian determinant one.** If `γ` is Lipschitz and invariant along
-`ν`, the derivative of the shear `shearAlong γ ν` has determinant `1` almost everywhere: at every
-point where `γ` is differentiable, which is almost every point by Rademacher's theorem. -/
+/-- *Lipschitz shears have Jacobian determinant one.* If {lean}`γ` is Lipschitz and invariant along
+{lean}`ν`, the derivative of the shear {lean}`shearAlong γ ν` has determinant $`1` almost
+everywhere: at every point where {lean}`γ` is differentiable, which is almost every point by
+Rademacher's theorem. -/
 theorem ae_det_fderiv_shearAlong_eq_one (μ : Measure E) [μ.IsAddHaarMeasure] {K : ℝ≥0}
     (hγ : LipschitzWith K γ) (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x) :
     ∀ᵐ x ∂μ, (fderiv ℝ (shearAlong γ ν) x).det = 1 := by
@@ -120,9 +130,10 @@ section Lp
 variable {F F' : Type*} [NormedAddCommGroup F] [NormedAddCommGroup F'] {μ : Measure E}
   [μ.IsAddHaarMeasure]
 
-/-- **Norms through the shear, from the curved side.** If `‖f (Φ y)‖ ≤ c ‖g y‖` almost everywhere
-on a set `t` containing `Φ⁻¹(S)`, for the shear `Φ = shearAlong γ ν`, then
-`‖f‖_{L^q(S)} ≤ c ‖g‖_{L^q(t)}`, since `Φ` preserves every additive Haar measure. -/
+/-- *Norms through the shear, from the curved side.* If $`\|f (\Phi y)\| \le c \|g y\|` almost
+everywhere on a set {lean}`t` containing $`\Phi^{-1}(S)`, for the shear
+$`\Phi = \operatorname{shearAlong}(\gamma, \nu)`, then $`\|f\|_{L^q(S)} \le c \|g\|_{L^q(t)}`, since
+$`\Phi` preserves every additive Haar measure. -/
 theorem eLpNorm_restrict_le_of_ae_norm_comp_shearAlong_le (hγ : Measurable γ)
     (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x) {f : E → F} {g : E → F'} {S t : Set E}
     (hS : MeasurableSet S) (hSt : shearAlong γ ν ⁻¹' S ⊆ t)
@@ -135,10 +146,10 @@ theorem eLpNorm_restrict_le_of_ae_norm_comp_shearAlong_le (hγ : Measurable γ)
     (ae_restrict_of_ae_restrict_of_subset hSt hfg) q).trans
       (mul_le_mul_right (eLpNorm_mono_measure _ (Measure.restrict_mono hSt le_rfl)) _)
 
-/-- **Norms through the shear, from the flat side.** If `‖g y‖ ≤ c ‖f (Φ y)‖` almost everywhere
-on a set `t` contained in `Φ⁻¹(S)`, for the shear `Φ = shearAlong γ ν`, and `f ∈ L^q(S)`, then
-`g ∈ L^q(t)` and `‖g‖_{L^q(t)} ≤ c ‖f‖_{L^q(S)}`, since `Φ` preserves every additive Haar
-measure. -/
+/-- *Norms through the shear, from the flat side.* If $`\|g y\| \le c \|f (\Phi y)\|` almost
+everywhere on a set {lean}`t` contained in $`\Phi^{-1}(S)`, for the shear
+$`\Phi = \operatorname{shearAlong}(\gamma, \nu)`, and $`f \in L^q(S)`, then $`g \in L^q(t)` and
+$`\|g\|_{L^q(t)} \le c \|f\|_{L^q(S)}`, since $`\Phi` preserves every additive Haar measure. -/
 theorem memLp_and_eLpNorm_restrict_le_of_ae_norm_le_comp_shearAlong
     (hγ : Measurable γ) (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x) {f : E → F} {g : E → F'}
     {S t : Set E} (hS : MeasurableSet S) (htS : t ⊆ shearAlong γ ν ⁻¹' S) {q : ℝ≥0∞}
@@ -154,10 +165,11 @@ theorem memLp_and_eLpNorm_restrict_le_of_ae_norm_le_comp_shearAlong
 
 end Lp
 
-/-- **Fields in `Lᵖ` under the adjoint derivative of a shear.** If `h = DΦ* (g ∘ Φ)` almost
-everywhere for the shear `Φ = shearAlong γ ν` with `‖ν‖ ≤ 1`, `γ` differentiable and invariant
-along `ν` with `‖Dγ‖ ≤ K`, and `g ∈ Lᵖ(μ)`, then `h ∈ Lᵖ(μ)` and
-`‖g‖_{Lᵖ(μ)} ≤ (1 + K) ‖h‖_{Lᵖ(μ)}`, since `Φ` preserves every additive Haar measure. -/
+/-- *Fields in $`L^p` under the adjoint derivative of a shear.* If $`h = D\Phi^*(g \circ \Phi)`
+almost everywhere for the shear $`\Phi = \operatorname{shearAlong}(\gamma, \nu)` with
+$`\|\nu\| \le 1`, {lean}`γ` differentiable and invariant along {lean}`ν` with $`\|D\gamma\| \le K`,
+and $`g \in L^p(\mu)`, then $`h \in L^p(\mu)` and $`\|g\|_{L^p(\mu)} \le (1 + K) \|h\|_{L^p(\mu)}`,
+since $`\Phi` preserves every additive Haar measure. -/
 theorem memLp_and_eLpNorm_le_of_eq_adjoint_shearAlong {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     {μ : Measure E} [μ.IsAddHaarMeasure] {γ : E → ℝ} {ν : E} {K : ℝ≥0} (hν : ‖ν‖ ≤ 1)
@@ -193,10 +205,12 @@ open Metric
 
 variable {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **Ball-intersection integrals through the shear.** If the shear `Φ = shearAlong γ ν`, for a
-`K`-Lipschitz height `γ` invariant along `ν` with `‖ν‖ ≤ 1`, carries `H` into `Ω` and `f ≥ 0` a.e.
-is integrable on `B(Φ c, (1 + K) r) ∩ Ω`, then `f ∘ Φ` is integrable on `B(c, r) ∩ H` with
-`∫_{B(c, r) ∩ H} f ∘ Φ ≤ ∫_{B(Φ c, (1 + K) r) ∩ Ω} f`. -/
+/-- *Ball-intersection integrals through the shear.* If the shear
+$`\Phi = \operatorname{shearAlong}(\gamma, \nu)`, for a {lean}`K`-Lipschitz height {lean}`γ`
+invariant along {lean}`ν` with $`\|\nu\| \le 1`, carries {lean}`H` into {lean}`Ω` and $`f \ge 0`
+a.e. is integrable on $`B(\Phi c, (1 + K) r) \cap \Omega`, then $`f \circ \Phi` is integrable on
+$`B(c, r) \cap H` with
+$`\int_{B(c, r) \cap H} f \circ \Phi \le \int_{B(\Phi c, (1 + K) r) \cap \Omega} f`. -/
 theorem integrableOn_comp_shearAlong_and_setIntegral_le (hν : ‖ν‖ ≤ 1) {K : ℝ≥0}
     (hγ : LipschitzWith K γ) (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x) {Ω H : Set E}
     (hpre : H ⊆ shearAlong γ ν ⁻¹' Ω) (c : E) (r : ℝ) {f : E → ℝ}
@@ -229,12 +243,14 @@ theorem integrableOn_comp_shearAlong_and_setIntegral_le (hν : ‖ν‖ ≤ 1) {
           (Filter.Eventually.of_forall hmaps)
     _ = ∫ x in S', f x ∂μ := hmp0.setIntegral_preimage_emb e.measurableEmbedding f S'
 
-/-- **Averages through the shear.** Let the shear `Φ = shearAlong γ ν`, for a `K`-Lipschitz height
-`γ` invariant along `ν` with `‖ν‖ ≤ 1`, carry `H` into `Ω`, and let `B(c, r) ∩ H` have at least
-half the measure of `B(c, r)`, as a half-ball centred in the closed half-space does. Let `f ≥ 0`
-a.e. be integrable on `B(Φ c, (1 + K) r) ∩ Ω`, and let `0 ≤ g y ≤ α f (Φ y) + κ` a.e. on
-`B(c, r) ∩ H`, with `α ≥ 0`. Then
-`⨍_{B(c, r) ∩ H} g ≤ 2 α (1 + K)^(finrank ℝ E) ⨍_{B(Φ c, (1 + K) r) ∩ Ω} f + κ`. -/
+/-- *Averages through the shear.* Let the shear $`\Phi = \operatorname{shearAlong}(\gamma, \nu)`,
+for a {lean}`K`-Lipschitz height {lean}`γ` invariant along {lean}`ν` with $`\|\nu\| \le 1`, carry
+{lean}`H` into {lean}`Ω`, and let $`B(c, r) \cap H` have at least half the measure of $`B(c, r)`, as
+a half-ball centred in the closed half-space does. Let $`f \ge 0` a.e. be integrable on
+$`B(\Phi c, (1 + K) r) \cap \Omega`, and let $`0 \le g(y) \le \alpha f(\Phi(y)) + \kappa` a.e. on
+$`B(c, r) \cap H`, with $`\alpha \ge 0`. Then
+$`⨍_{B(c, r) \cap H} g \le 2 \alpha (1 + K)^{\operatorname{finrank}_{\mathbb{R}} E} ⨍_{B(\Phi(c), (1 + K) r) \cap \Omega} f + \kappa`.
+-/
 theorem setAverage_le_of_le_mul_comp_shearAlong_add (hν : ‖ν‖ ≤ 1) {K : ℝ≥0}
     (hγ : LipschitzWith K γ) (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x) {Ω H : Set E}
     (hpre : H ⊆ shearAlong γ ν ⁻¹' Ω) {c : E} {r : ℝ} (hr : 0 < r)
@@ -285,10 +301,10 @@ theorem setAverage_le_of_le_mul_comp_shearAlong_add (hν : ‖ν‖ ≤ 1) {K : 
 
 end Integral
 
-/-- **The shear flattens the measure above a graph.** For a unit vector `ν` and a measurable `γ`
-invariant along `ν`, the shear `shearAlong γ ν` maps an additive Haar measure restricted to the
-half-space `{0 < ⟪y, ν⟫}` to its restriction to the region `{γ x < ⟪x, ν⟫}` above the graph of
-`γ`. -/
+/-- *The shear flattens the measure above a graph.* For a unit vector {lean}`ν` and a measurable
+{lean}`γ` invariant along {lean}`ν`, the shear {lean}`shearAlong γ ν` maps an additive Haar measure
+restricted to the half-space $`\{0 < \langle y, \nu \rangle\}` to its restriction to the region
+$`\{\gamma(x) < \langle x, \nu \rangle\}` above the graph of {lean}`γ`. -/
 theorem measurePreserving_shearAlong_restrict {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     {γ : E → ℝ} {ν : E} (μ : Measure E) [μ.IsAddHaarMeasure] (hν : ‖ν‖ = 1)
@@ -299,8 +315,9 @@ theorem measurePreserving_shearAlong_restrict {E : Type*} [NormedAddCommGroup E]
   exact (measurePreserving_shearAlong μ hγ hγν).restrict_preimage
     (measurableSet_lt hγ (continuous_id.inner continuous_const).measurable)
 
-/-- **Graph flattening is a shear.** The map `(t, y) ↦ (t - γ y, y)` of `ℝ × E` is the shear along
-the normal direction `(1, 0)` by the height `x ↦ -γ x.snd`, which is invariant along `(1, 0)`. -/
+/-- *Graph flattening is a shear.* The map $`(t, y) \mapsto (t - \gamma y, y)` of
+$`\mathbb{R} \times E` is the shear along the normal direction $`(1, 0)` by the height
+{lean}`fun x : WithLp 2 (ℝ × E) ↦ -γ x.snd`, which is invariant along $`(1, 0)`. -/
 theorem coe_graphFlattening_eq_shearAlong {E : Type*} [TopologicalSpace E] [AddCommGroup E]
     [Module ℝ E] (γ : E → ℝ) (hγ : Continuous γ) :
     ⇑(graphFlattening γ hγ) =

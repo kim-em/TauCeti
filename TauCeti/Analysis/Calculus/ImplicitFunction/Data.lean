@@ -7,28 +7,36 @@ module
 
 public import Mathlib.Analysis.Calculus.Implicit
 public import TauCeti.Topology.OpenPartialHomeomorph.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Charts on level sets from implicit-function data
 
-Mathlib's `ImplicitFunctionData` packages two strictly differentiable maps `leftFun : E → F` and
-`rightFun : E → G` at a point `pt` whose derivatives are surjective with complementary kernels,
-and `ImplicitFunctionData.toOpenPartialHomeomorph` is the local homeomorphism
-`x ↦ (leftFun x, rightFun x)` near `pt`. Restricting it to the level set `{x | leftFun x = c}`
-through `pt` shows that `rightFun` is a chart of that level set at `pt`
-(`ImplicitFunctionData.levelSetChart`).
+Mathlib's {name}`ImplicitFunctionData` packages two strictly differentiable maps
+{name (full := ImplicitFunctionData.leftFun)}`leftFun` $`: E \to F` and
+{name (full := ImplicitFunctionData.rightFun)}`rightFun` $`: E \to G` at a point
+{name (full := ImplicitFunctionData.pt)}`pt` whose derivatives are surjective with complementary
+kernels, and {name}`ImplicitFunctionData.toOpenPartialHomeomorph` is the local homeomorphism
+$`x \mapsto (\operatorname{leftFun}(x), \operatorname{rightFun}(x))` near
+{name (full := ImplicitFunctionData.pt)}`pt`. Restricting it to the level set
+$`\{x \mid \operatorname{leftFun}(x) = c\}` through {name (full := ImplicitFunctionData.pt)}`pt`
+shows that {name (full := ImplicitFunctionData.rightFun)}`rightFun` is a chart of that level set at
+{name (full := ImplicitFunctionData.pt)}`pt` ({forward}`ImplicitFunctionData.levelSetChart`).
 
 ## Main declarations
 
-* `ImplicitFunctionData.levelSetChart`: on a level set of the left function of implicit-function
-  data, the right function as an open partial homeomorphism whose source contains the base point.
+* {forward}`ImplicitFunctionData.levelSetChart`: on a level set of the left function of
+  implicit-function data, the right function as an open partial homeomorphism whose source contains
+  the base point.
 -/
 
 public section
 
 namespace ImplicitFunctionData
 
-/-- `Prod.snd` undoes inserting a constant first coordinate. -/
+/-- {name}`Prod.snd` undoes inserting a constant first coordinate. -/
 private theorem leftInvOn_snd_mk {F G : Type*} (c : F) (s : Set G) :
     Set.LeftInvOn (Prod.snd : F × G → G) (fun g ↦ (c, g)) s :=
   fun _ _ ↦ rfl
@@ -39,36 +47,38 @@ variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup G] [NormedSpace 𝕜 G] [CompleteSpace G]
   (φ : ImplicitFunctionData 𝕜 E F G) {c : F} (hc : φ.leftFun φ.pt = c)
 
-/-- A point of the slice `{c} × G` of the target is the image of a point of the level set. -/
+/-- A point of the slice $`\{c\} \times G` of the target is the image of a point of the level set.
+-/
 private theorem leftFun_symm_mk {g : G} (hg : (c, g) ∈ φ.toOpenPartialHomeomorph.target) :
     φ.toOpenPartialHomeomorph.symm (c, g) ∈ {x | φ.leftFun x = c} := by
   have h := congrArg Prod.fst (φ.toOpenPartialHomeomorph.right_inv hg)
   rwa [φ.toOpenPartialHomeomorph_apply] at h
 
 /-- On the level set, reinserting the constant first coordinate recovers the value of
-`ImplicitFunctionData.toOpenPartialHomeomorph`. -/
+{name}`ImplicitFunctionData.toOpenPartialHomeomorph`. -/
 private theorem mk_snd_toOpenPartialHomeomorph {x : E} (hx : x ∈ {x | φ.leftFun x = c}) :
     (c, (φ.toOpenPartialHomeomorph x).2) = φ.toOpenPartialHomeomorph x := by
   rw [φ.toOpenPartialHomeomorph_apply, hx.out]
 
-/-- **Implicit function theorem on a level set.** The chart of the level set
-`{x | φ.leftFun x = c}` through the base point given by the right function: Mathlib's
-`ImplicitFunctionData.toOpenPartialHomeomorph`, `x ↦ (leftFun x, rightFun x)`, restricted to the
-level set, on which its first component is constantly `c`. -/
+/-- *Implicit function theorem on a level set.* The chart of the level set
+{lean}`{x | φ.leftFun x = c}` through the base point given by the right function: Mathlib's
+{name}`ImplicitFunctionData.toOpenPartialHomeomorph`,
+$`x \mapsto (\operatorname{leftFun}(x), \operatorname{rightFun}(x))`, restricted to the level set,
+on which its first component is constantly {lean}`c`. -/
 noncomputable def levelSetChart : OpenPartialHomeomorph {x | φ.leftFun x = c} G :=
   φ.toOpenPartialHomeomorph.subtypeCoord {x | φ.leftFun x = c} ⟨⟨φ.pt, hc⟩⟩ (fun g ↦ (c, g))
     Prod.snd φ.leftFun_symm_mk (fun _ hx ↦ φ.mk_snd_toOpenPartialHomeomorph hx)
     (leftInvOn_snd_mk c _) (continuous_const.prodMk continuous_id) continuous_snd.continuousOn
 
 /-- The source of the level-set chart is the source of
-`ImplicitFunctionData.toOpenPartialHomeomorph`, seen inside the level set. -/
+{name}`ImplicitFunctionData.toOpenPartialHomeomorph`, seen inside the level set. -/
 theorem levelSetChart_source :
     (φ.levelSetChart hc).source = Subtype.val ⁻¹' φ.toOpenPartialHomeomorph.source := by
   unfold levelSetChart
   apply OpenPartialHomeomorph.subtypeCoord_source
 
-/-- The target of the level-set chart is the slice `{c} × G` of the target of
-`ImplicitFunctionData.toOpenPartialHomeomorph`, read in `G`. -/
+/-- The target of the level-set chart is the slice $`\{c\} \times G` of the target of
+{name}`ImplicitFunctionData.toOpenPartialHomeomorph`, read in {lean}`G`. -/
 theorem levelSetChart_target :
     (φ.levelSetChart hc).target = (fun g ↦ (c, g)) ⁻¹' φ.toOpenPartialHomeomorph.target := by
   unfold levelSetChart
@@ -82,7 +92,7 @@ theorem levelSetChart_apply (x : {x | φ.leftFun x = c}) :
   rw [OpenPartialHomeomorph.subtypeCoord_apply, φ.toOpenPartialHomeomorph_apply]
 
 /-- On its target, the inverse of the level-set chart is the inverse of
-`ImplicitFunctionData.toOpenPartialHomeomorph`, read on the slice `{c} × G`. -/
+{name}`ImplicitFunctionData.toOpenPartialHomeomorph`, read on the slice $`\{c\} \times G`. -/
 theorem coe_levelSetChart_symm_apply {g : G} (hg : g ∈ (φ.levelSetChart hc).target) :
     ((φ.levelSetChart hc).symm g : E) = φ.toOpenPartialHomeomorph.symm (c, g) := by
   rw [levelSetChart_target] at hg

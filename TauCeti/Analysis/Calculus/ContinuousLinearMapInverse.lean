@@ -12,68 +12,77 @@ import TauCeti.Algebra.Ring.Invertible
 import TauCeti.Analysis.Normed.Operator.ApproximateInverse
 import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverting and differentiating continuous linear maps
 
 This file collects facts about inverting and differentiating continuous linear maps, and about ring
 inverses in a general normed algebra. The first is a perturbation criterion: a map differing from a
-continuous linear equivalence `L` by less than `‖L⁻¹‖⁻¹` in operator norm is again invertible, by a
-Neumann series. The second packages the derivative of a differentiable inverse family of continuous
-linear maps at an invertible base point, including its action on a varying vector; that is the
-analytic input for differentiating a vector-field pullback along a parametric family. For families
-on a general domain, with values in the `𝕜'`-linear maps and differentiated over a subfield `𝕜`, it
-gives the smoothness of the inverse family and the derivative formula `∂ᵥ(f⁻¹) = -f⁻¹ (∂ᵥ f) f⁻¹`.
-The last part works in an arbitrary normed algebra: it shows that the ring inverse of a `C^n`
-family of units is `C^n`, and computes the velocity `Z * C - C * Z` of a family that intertwines a
-curve through `1` with the constant `C`; the latter involves no inversion.
+continuous linear equivalence $`L` by less than $`\|L^{-1}\|^{-1}` in operator norm is again
+invertible, by a Neumann series. The second packages the derivative of a differentiable inverse
+family of continuous linear maps at an invertible base point, including its action on a varying
+vector; that is the analytic input for differentiating a vector-field pullback along a parametric
+family. For families on a general domain, with values in the $`\mathbb{k}'`-linear maps and
+differentiated over a subfield $`\mathbb{k}`, it gives the smoothness of the inverse family and the
+derivative formula $`\partial_v(f^{-1}) = -f^{-1} (\partial_v f) f^{-1}`. The last part works in an
+arbitrary normed algebra: it shows that the ring inverse of a $`C^n` family of units is $`C^n`, and
+computes the velocity $`Z \cdot C - C \cdot Z` of a family that intertwines a curve through $`1`
+with the constant $`C`; the latter involves no inversion.
 
 ## Main results
 
-* `ContinuousLinearMap.isInvertible_of_norm_sub_lt` and
-  `ContinuousLinearMap.isInvertible_of_norm_sub_le_half`: a continuous linear map closer to an
-  invertible one than the reciprocal norm of its inverse — or than half of it — is itself
+* {forward}`ContinuousLinearMap.isInvertible_of_norm_sub_lt` and
+  {forward}`ContinuousLinearMap.isInvertible_of_norm_sub_le_half`: a continuous linear map closer to
+  an invertible one than the reciprocal norm of its inverse — or than half of it — is itself
   invertible.
-* `ContinuousLinearMap.isInvertible_of_mul_norm_sub_lt`: the perturbation criterion phrased through
-  an a priori estimate `‖x‖ ≤ C * ‖L x‖`, `C * ‖M - L‖ < 1`, as used in the method of
-  continuity.
-* `ContinuousLinearMap.IsInvertible.of_mul_norm_sub_lt` and
-  `ContinuousLinearMap.IsInvertible.norm_inverse_le_of_mul_norm_sub_lt`: if `‖A⁻¹‖ ≤ M` and
-  `M * ‖B - A‖ < 1`, then `B` is invertible with `‖B⁻¹‖ ≤ M / (1 - M * ‖B - A‖)`.
-* `HasStrictFDerivAt.exists_continuousLinearEquiv_id_add`: `y ↦ y + f y` has an invertible strict
-  derivative where `f` has a strict derivative of norm less than one.
-* `HasDerivAt.clm_inverse`: differentiates `(A t)⁻¹`.
-* `HasDerivAt.clm_inverse_apply`: differentiates `(A t)⁻¹ (w t)`.
-* `ContDiffWithinAt.clm_inverse`, `ContDiffAt.clm_inverse`, `ContDiffOn.clm_inverse`,
-  `ContDiff.clm_inverse`: the inverse of a `C^n` family of maps between Banach spaces, on any
-  domain, is `C^n` where the family is invertible.
-* `DifferentiableAt.clm_inverse_of_completeSpace`: the inverse of a differentiable family between
-  Banach spaces, on any domain, is differentiable at an invertible base point.
-* `HasFDerivAt.clm_inverse`, `HasFDerivAt.clm_inverse_of_completeSpace`,
-  `DifferentiableAt.fderiv_clm_inverse`: the derivative `∂ᵥ(f⁻¹) = -f⁻¹ (∂ᵥ f) f⁻¹` of an inverse
-  family along a direction.
-* `HasFDerivWithinAt.clm_inverse`, `DifferentiableWithinAt.fderivWithin_clm_inverse`: the same
-  formula within a set with unique derivatives, with no completeness assumption.
-* `TauCeti.norm_fderiv_le_of_comp_eq_id`: the bound `‖dg‖ ≤ D B' D` on the derivative of a
-  pointwise two-sided inverse `g` of `f`, from `‖g‖ ≤ D` and `‖df‖ ≤ B'`.
-* `TauCeti.contDiffOn_of_comp_eq_id`: a pointwise two-sided inverse of a `C^n` family on a set is
-  `C^n` on that set.
-* `HasDerivAt.clm_inverse_of_completeSpace`: the Banach-space specialization for a one-variable
-  inverse family.
-* `TauCeti.hasDerivAt_of_comp_eq_id`: the derivative `g' = -g A' g` of a pointwise two-sided
-  inverse `g` of a one-variable family `A` near the base point.
-* `HasDerivAt.clm_inverse_apply_of_completeSpace`: the Banach-space specialization acting on a
-  vector curve.
-* `DifferentiableAt.of_clm_apply_of_isInvertible`: recover a differentiable vector curve from its
-  image under a differentiable family of operators invertible at the evaluation point.
-* `ContDiffAt.inverse` and `ContDiff.inverse`: the ring inverse of a `C^n` family of units
-  is `C^n`; `ContinuousAt.ringInverse` is the continuous version, on any topological domain.
-* `TauCeti.iteratedDeriv_ringInverse_add_smul`: all derivatives of the ring inverse of an
+* {forward}`ContinuousLinearMap.isInvertible_of_mul_norm_sub_lt`: the perturbation criterion phrased
+  through an a priori estimate $`\|x\| \le C \cdot \|L x\|`, $`C \cdot \|M - L\| < 1`, as used in
+  the method of continuity.
+* {forward}`ContinuousLinearMap.IsInvertible.of_mul_norm_sub_lt` and
+  {forward}`ContinuousLinearMap.IsInvertible.norm_inverse_le_of_mul_norm_sub_lt`: if
+  $`\|A^{-1}\| \le M` and $`M \cdot \|B - A\| < 1`, then $`B` is invertible with
+  $`\|B^{-1}\| \le M / (1 - M \cdot \|B - A\|)`.
+* {forward}`HasStrictFDerivAt.exists_continuousLinearEquiv_id_add`: $`y \mapsto y + f y` has an
+  invertible strict derivative where $`f` has a strict derivative of norm less than one.
+* {forward}`HasDerivAt.clm_inverse`: differentiates $`(A t)^{-1}`.
+* {forward}`HasDerivAt.clm_inverse_apply`: differentiates $`(A t)^{-1} (w t)`.
+* {forward}`ContDiffWithinAt.clm_inverse`, {forward}`ContDiffAt.clm_inverse`,
+  {forward}`ContDiffOn.clm_inverse`, {forward}`ContDiff.clm_inverse`: the inverse of a $`C^n` family
+  of maps between Banach spaces, on any domain, is $`C^n` where the family is invertible.
+* {forward}`DifferentiableAt.clm_inverse_of_completeSpace`: the inverse of a differentiable family
+  between Banach spaces, on any domain, is differentiable at an invertible base point.
+* {forward}`HasFDerivAt.clm_inverse`, {forward}`HasFDerivAt.clm_inverse_of_completeSpace`,
+  {forward}`DifferentiableAt.fderiv_clm_inverse`: the derivative
+  $`\partial_v(f^{-1}) = -f^{-1} (\partial_v f) f^{-1}` of an inverse family along a direction.
+* {forward}`HasFDerivWithinAt.clm_inverse`,
+  {forward}`DifferentiableWithinAt.fderivWithin_clm_inverse`: the same formula within a set with
+  unique derivatives, with no completeness assumption.
+* {forward}`TauCeti.norm_fderiv_le_of_comp_eq_id`: the bound $`\|dg\| \le D B' D` on the derivative
+  of a pointwise two-sided inverse $`g` of $`f`, from $`\|g\| \le D` and $`\|df\| \le B'`.
+* {forward}`TauCeti.contDiffOn_of_comp_eq_id`: a pointwise two-sided inverse of a $`C^n` family on a
+  set is $`C^n` on that set.
+* {forward}`HasDerivAt.clm_inverse_of_completeSpace`: the Banach-space specialization for a
+  one-variable inverse family.
+* {forward}`TauCeti.hasDerivAt_of_comp_eq_id`: the derivative $`g' = -g A' g` of a pointwise
+  two-sided inverse $`g` of a one-variable family $`A` near the base point.
+* {forward}`HasDerivAt.clm_inverse_apply_of_completeSpace`: the Banach-space specialization acting
+  on a vector curve.
+* {forward}`DifferentiableAt.of_clm_apply_of_isInvertible`: recover a differentiable vector curve
+  from its image under a differentiable family of operators invertible at the evaluation point.
+* {forward}`ContDiffAt.inverse` and {forward}`ContDiff.inverse`: the ring inverse of a $`C^n` family
+  of units is $`C^n`; {forward}`ContinuousAt.ringInverse` is the continuous version, on any
+  topological domain.
+* {forward}`TauCeti.iteratedDeriv_ringInverse_add_smul`: all derivatives of the ring inverse of an
   affine pencil, at any parameter where the pencil is a unit;
-  `TauCeti.iteratedDeriv_ringInverse_one_sub_smul` is the commutative form for `1 - r • P`, and
-  `TauCeti.iteratedDeriv_succ_smul_ringInverse_one_sub_smul` gives those of `r • (1 - r • P)⁻¹`.
-* `DifferentiableAt.deriv_eq_mul_sub_mul_of_mul_eq_mul`: a family `K` with `K t * P t = P t * C`
-  and `P` of velocity `Z` through `1` has velocity `Z * C - C * Z` at that point.
+  {forward}`TauCeti.iteratedDeriv_ringInverse_one_sub_smul` is the commutative form for
+  $`1 - r \cdot P`, and {forward}`TauCeti.iteratedDeriv_succ_smul_ringInverse_one_sub_smul` gives
+  those of $`r \cdot (1 - r \cdot P)^{-1}`.
+* {forward}`DifferentiableAt.deriv_eq_mul_sub_mul_of_mul_eq_mul`: a family $`K` with
+  $`K(t) \cdot P(t) = P(t) \cdot C` and $`P` of velocity $`Z` through $`1` has velocity
+  $`Z \cdot C - C \cdot Z` at that point.
 
 -/
 
@@ -89,9 +98,9 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
 
 section Perturbation
 
-/-- A continuous linear map that differs from a continuous linear equivalence `L` by less than
-`‖L⁻¹‖⁻¹` in operator norm is itself invertible: `L⁻¹A` is close enough to `1` to be a unit of the
-Banach algebra of endomorphisms of `E`. -/
+/-- A continuous linear map that differs from a continuous linear equivalence {lean}`L` by less than
+$`\|L^{-1}\|^{-1}` in operator norm is itself invertible: $`L^{-1}A` is close enough to $`1` to be a
+unit of the Banach algebra of endomorphisms of {lean}`E`. -/
 theorem ContinuousLinearMap.isInvertible_of_norm_sub_lt [CompleteSpace E]
     (L : E ≃L[𝕜] F) {A : E →L[𝕜] F}
     (h : ‖A - (L : E →L[𝕜] F)‖₊ < ‖(L.symm : F →L[𝕜] E)‖₊⁻¹) : A.IsInvertible := by
@@ -109,8 +118,9 @@ theorem ContinuousLinearMap.isInvertible_of_norm_sub_lt [CompleteSpace E]
   refine (opNorm_comp_le _ _).trans_lt ?_
   rwa [← lt_inv_mul_iff₀ hpos, mul_one]
 
-/-- A continuous linear map within `‖L⁻¹‖⁻¹ / 2` of a continuous linear equivalence `L` is
-invertible. This is the shape in which Mathlib's inverse function theorem supplies the estimate. -/
+/-- A continuous linear map within $`\|L^{-1}\|^{-1} / 2` of a continuous linear equivalence
+{lean}`L` is invertible. This is the shape in which Mathlib's inverse function theorem supplies the
+estimate. -/
 theorem ContinuousLinearMap.isInvertible_of_norm_sub_le_half [CompleteSpace E]
     (L : E ≃L[𝕜] F) {A : E →L[𝕜] F}
     (h : ‖A - (L : E →L[𝕜] F)‖₊ ≤ ‖(L.symm : F →L[𝕜] E)‖₊⁻¹ / 2) : A.IsInvertible := by
@@ -119,9 +129,9 @@ theorem ContinuousLinearMap.isInvertible_of_norm_sub_le_half [CompleteSpace E]
     exact h ▸ ContinuousLinearMap.isInvertible_equiv
   · exact ContinuousLinearMap.isInvertible_of_norm_sub_lt L (h.trans_lt (NNReal.half_lt_self h0))
 
-/-- **Invertibility is stable under perturbations small against an a priori estimate.** Let `E`
-be a Banach space and `L : E →L[𝕜] F` surjective with `‖x‖ ≤ C * ‖L x‖`. Then every
-`M : E →L[𝕜] F` with `C * ‖M - L‖ < 1` is invertible. -/
+/-- *Invertibility is stable under perturbations small against an a priori estimate.* Let {lean}`E`
+be a Banach space and {lean}`L : E →L[𝕜] F` surjective with {lean}`∀ x, ‖x‖ ≤ C * ‖L x‖`. Then every
+{lean}`M : E →L[𝕜] F` with $`C \cdot \|M - L\| < 1` is invertible. -/
 theorem ContinuousLinearMap.isInvertible_of_mul_norm_sub_lt [CompleteSpace E]
     {L M : E →L[𝕜] F} {C : ℝ} (hL : Function.Surjective L) (hC : ∀ x, ‖x‖ ≤ C * ‖L x‖)
     (hM : C * ‖M - L‖ < 1) : M.IsInvertible := by
@@ -143,8 +153,8 @@ theorem ContinuousLinearMap.isInvertible_of_mul_norm_sub_lt [CompleteSpace E]
   calc ‖M - e‖ < C⁻¹ := by simpa using (lt_inv_mul_iff₀ hC0).2 hM
     _ ≤ ‖(e.symm : F →L[𝕜] E)‖⁻¹ := inv_anti₀ hsymm0 hsymm
 
-/-- A continuous linear map `B` with `M * ‖B - A‖ < 1`, where `M` bounds the inverse of an
-invertible `A`, is invertible. -/
+/-- A continuous linear map {lean}`B` with $`M \cdot \|B - A\| < 1`, where {lean}`M` bounds the
+inverse of an invertible {lean}`A`, is invertible. -/
 theorem ContinuousLinearMap.IsInvertible.of_mul_norm_sub_lt [CompleteSpace E] {A B : E →L[𝕜] F}
     (hA : A.IsInvertible) {M : ℝ} (hM : ‖A.inverse‖ ≤ M) (h : M * ‖B - A‖ < 1) :
     B.IsInvertible := by
@@ -155,10 +165,10 @@ theorem ContinuousLinearMap.IsInvertible.of_mul_norm_sub_lt [CompleteSpace E] {A
     _ ≤ ‖(e.symm : F →L[𝕜] E)‖ * ‖e x‖ := le_opNorm _ _
     _ ≤ M * ‖e x‖ := by gcongr
 
-/-- **The Neumann bound for the inverse of a perturbation.** If `‖A⁻¹‖ ≤ M` for an invertible
-`A` and `M * ‖B - A‖ < 1`, then `B` is invertible
-(`ContinuousLinearMap.IsInvertible.of_mul_norm_sub_lt`) and
-`‖B⁻¹‖ ≤ M / (1 - M * ‖B - A‖)`. -/
+/-- *The Neumann bound for the inverse of a perturbation.* If $`\|A^{-1}\| \le M` for an invertible
+{lean}`A` and $`M \cdot \|B - A\| < 1`, then {lean}`B` is invertible
+({name}`ContinuousLinearMap.IsInvertible.of_mul_norm_sub_lt`) and
+$`\|B^{-1}\| \le M / (1 - M \cdot \|B - A\|)`. -/
 theorem ContinuousLinearMap.IsInvertible.norm_inverse_le_of_mul_norm_sub_lt [CompleteSpace E]
     {A B : E →L[𝕜] F} (hA : A.IsInvertible) {M : ℝ} (hM : ‖A.inverse‖ ≤ M)
     (h : M * ‖B - A‖ < 1) : ‖B.inverse‖ ≤ M / (1 - M * ‖B - A‖) := by
@@ -180,9 +190,9 @@ theorem ContinuousLinearMap.IsInvertible.norm_inverse_le_of_mul_norm_sub_lt [Com
   rw [div_mul_eq_mul_div, le_div_iff₀ hδ]
   nlinarith [mul_le_mul_of_nonneg_left hAx hM0]
 
-/-- A strict derivative of norm less than one is a small perturbation of the identity: if `f` has
-strict derivative `f'` at `x` with `‖f'‖ < 1`, then `y ↦ y + f y` has an invertible strict
-derivative at `x`, namely `1 + f'`. -/
+/-- A strict derivative of norm less than one is a small perturbation of the identity: if {lean}`f`
+has strict derivative {lean}`f'` at {lean}`x` with $`\|f'\| < 1`, then $`y \mapsto y + f y` has an
+invertible strict derivative at {lean}`x`, namely $`1 + f'`. -/
 theorem HasStrictFDerivAt.exists_continuousLinearEquiv_id_add [CompleteSpace E] {f : E → E}
     {f' : E →L[𝕜] E} {x : E} (hf : HasStrictFDerivAt f f' x) (hf' : ‖f'‖ < 1) :
     ∃ L : E ≃L[𝕜] E, HasStrictFDerivAt (fun y ↦ y + f y) (L : E →L[𝕜] E) x := by
@@ -198,37 +208,37 @@ section ScalarTower
 
 /-! ### Inverse families on a general domain
 
-Here the family takes values in the `𝕜'`-linear maps `G →L[𝕜'] H` and is differentiated over a
-subfield `𝕜`, for instance the complex-linear maps between complex Banach spaces differentiated
-over `ℝ`. -/
+Here the family takes values in the continuous $`\mathbb{k}'`-linear maps $`G \to H` and is
+differentiated over a subfield $`\mathbb{k}`, for instance the complex-linear maps between complex
+Banach spaces differentiated over $`\mathbb{R}`. -/
 
 variable {𝕜' G H : Type*} [NontriviallyNormedField 𝕜'] [NormedAlgebra 𝕜 𝕜']
   [NormedAddCommGroup G] [NormedSpace 𝕜' G] [NormedSpace 𝕜 G] [IsScalarTower 𝕜 𝕜' G]
   [NormedAddCommGroup H] [NormedSpace 𝕜' H] [NormedSpace 𝕜 H] [IsScalarTower 𝕜 𝕜' H]
   {f : E → G →L[𝕜'] H} {s : Set E} {x : E} {n : WithTop ℕ∞}
 
-/-- The inverse of a `C^n` family of continuous linear maps between Banach spaces is `C^n` within
+/-- The inverse of a $`C^n` family of continuous linear maps between Banach spaces is $`C^n` within
 any set at an invertible base point. -/
 theorem ContDiffWithinAt.clm_inverse [CompleteSpace G] (hf : ContDiffWithinAt 𝕜 n f s x)
     (hx : (f x).IsInvertible) : ContDiffWithinAt 𝕜 n (fun y => (f y).inverse) s x :=
   ((hx.contDiffAt_map_inverse (𝕜 := 𝕜')).restrict_scalars 𝕜).comp_contDiffWithinAt x hf
 
-/-- The inverse of a `C^n` family of continuous linear maps between Banach spaces is `C^n` at an
+/-- The inverse of a $`C^n` family of continuous linear maps between Banach spaces is $`C^n` at an
 invertible base point. -/
 theorem ContDiffAt.clm_inverse [CompleteSpace G] (hf : ContDiffAt 𝕜 n f x)
     (hx : (f x).IsInvertible) :
     ContDiffAt 𝕜 n (fun y => (f y).inverse) x :=
   ((hx.contDiffAt_map_inverse (𝕜 := 𝕜')).restrict_scalars 𝕜).comp x hf
 
-/-- The inverse of a family of continuous linear maps between Banach spaces is `C^n` on every
-set on which the family is `C^n` and invertible. -/
+/-- The inverse of a family of continuous linear maps between Banach spaces is $`C^n` on every
+set on which the family is $`C^n` and invertible. -/
 theorem ContDiffOn.clm_inverse [CompleteSpace G] (hf : ContDiffOn 𝕜 n f s)
     (hinv : ∀ y ∈ s, (f y).IsInvertible) :
     ContDiffOn 𝕜 n (fun y => (f y).inverse) s :=
   fun y hy => (hf y hy).clm_inverse (hinv y hy)
 
-/-- The inverse of a `C^n` family of continuous linear maps between Banach spaces that is invertible
-everywhere is `C^n`. -/
+/-- The inverse of a $`C^n` family of continuous linear maps between Banach spaces that is
+invertible everywhere is $`C^n`. -/
 theorem ContDiff.clm_inverse [CompleteSpace G] (hf : ContDiff 𝕜 n f)
     (hinv : ∀ y, (f y).IsInvertible) :
     ContDiff 𝕜 n (fun y => (f y).inverse) :=
@@ -236,7 +246,7 @@ theorem ContDiff.clm_inverse [CompleteSpace G] (hf : ContDiff 𝕜 n f)
 
 /-- The derivative within a set with unique derivatives of an inverse family of continuous linear
 maps, assuming the family is invertible at the base point and the inverse family is differentiable
-within the set there: `D(f⁻¹)(v) = -f⁻¹ (f' v) f⁻¹`. -/
+within the set there: $`D(f^{-1})(v) = -f^{-1} (f' v) f^{-1}`. -/
 theorem HasFDerivWithinAt.clm_inverse {f' : E →L[𝕜] G →L[𝕜'] H}
     (hf : HasFDerivWithinAt f f' s x) (hs : UniqueDiffWithinAt 𝕜 s x) (hx : (f x).IsInvertible)
     (hinvx : DifferentiableWithinAt 𝕜 (fun y => (f y).inverse) s x) :
@@ -265,7 +275,7 @@ theorem HasFDerivWithinAt.clm_inverse {f' : E →L[𝕜] G →L[𝕜'] H}
 
 /-- The derivative of an inverse family of continuous linear maps, assuming the family is
 invertible at the base point and the inverse family is differentiable there:
-`D(f⁻¹)(v) = -f⁻¹ (f' v) f⁻¹`. -/
+$`D(f^{-1})(v) = -f^{-1} (f' v) f^{-1}`. -/
 theorem HasFDerivAt.clm_inverse {f' : E →L[𝕜] G →L[𝕜'] H} (hf : HasFDerivAt f f' x)
     (hx : (f x).IsInvertible) (hinvx : DifferentiableAt 𝕜 (fun y => (f y).inverse) x) :
     HasFDerivAt (fun y => (f y).inverse)
@@ -276,8 +286,9 @@ theorem HasFDerivAt.clm_inverse {f' : E →L[𝕜] G →L[𝕜'] H} (hf : HasFDe
     hinvx.differentiableWithinAt)
 
 /-- The derivative within a set with unique derivatives of an inverse family of continuous linear
-maps along a direction `v`, where the family is invertible at the base point and the inverse family
-is differentiable within the set there: `∂ᵥ(f⁻¹) = -f⁻¹ (∂ᵥ f) f⁻¹`. No completeness is needed. -/
+maps along a direction {lean}`v`, where the family is invertible at the base point and the inverse
+family is differentiable within the set there:
+$`\partial_v(f^{-1}) = -f^{-1} (\partial_v f) f^{-1}`. No completeness is needed. -/
 theorem DifferentiableWithinAt.fderivWithin_clm_inverse (hf : DifferentiableWithinAt 𝕜 f s x)
     (hs : UniqueDiffWithinAt 𝕜 s x) (hx : (f x).IsInvertible)
     (hinvx : DifferentiableWithinAt 𝕜 (fun y => (f y).inverse) s x) (v : E) :
@@ -294,7 +305,7 @@ theorem DifferentiableAt.clm_inverse_of_completeSpace [CompleteSpace G]
     |>.comp x hf
 
 /-- The derivative of the inverse of a differentiable family of continuous linear maps between
-Banach spaces at an invertible base point: `D(f⁻¹)(v) = -f⁻¹ (f' v) f⁻¹`. -/
+Banach spaces at an invertible base point: $`D(f^{-1})(v) = -f^{-1} (f' v) f^{-1}`. -/
 theorem HasFDerivAt.clm_inverse_of_completeSpace [CompleteSpace G] {f' : E →L[𝕜] G →L[𝕜'] H}
     (hf : HasFDerivAt f f' x) (hx : (f x).IsInvertible) :
     HasFDerivAt (fun y => (f y).inverse)
@@ -303,16 +314,18 @@ theorem HasFDerivAt.clm_inverse_of_completeSpace [CompleteSpace G] {f' : E →L[
           (f x).inverse).comp f'))) x :=
   hf.clm_inverse hx (hf.differentiableAt.clm_inverse_of_completeSpace hx)
 
-/-- The derivative of the inverse of a family of continuous linear maps between Banach spaces at
-an invertible base point, along a direction `v`: `∂ᵥ(f⁻¹) = -f⁻¹ (∂ᵥ f) f⁻¹`. -/
+/-- The derivative of the inverse of a family of continuous linear maps between Banach spaces at an
+invertible base point, along a direction {lean}`v`:
+$`\partial_v(f^{-1}) = -f^{-1} (\partial_v f) f^{-1}`. -/
 theorem DifferentiableAt.fderiv_clm_inverse [CompleteSpace G] (hf : DifferentiableAt 𝕜 f x)
     (hx : (f x).IsInvertible) (v : E) :
     fderiv 𝕜 (fun y => (f y).inverse) x v =
       -((f x).inverse.comp ((fderiv 𝕜 f x v).comp (f x).inverse)) := by
   simp [(hf.hasFDerivAt.clm_inverse_of_completeSpace hx).fderiv]
 
-/-- The derivative of a pointwise two-sided inverse `g` of a family `f` of continuous linear maps
-is `dg = -g (df) g`, so it is bounded by `D B' D` at a point where `‖g‖ ≤ D` and `‖df‖ ≤ B'`. -/
+/-- The derivative of a pointwise two-sided inverse {lean}`g` of a family {lean}`f` of continuous
+linear maps is $`dg = -g (df) g`, so it is bounded by {lean}`D * B' * D` at a point where
+$`\|g\| \le D` and $`\|df\| \le B'`. -/
 theorem TauCeti.norm_fderiv_le_of_comp_eq_id {g : E → H →L[𝕜'] G} {D B' : ℝ}
     (hf : DifferentiableAt 𝕜 f x) (hg : DifferentiableAt 𝕜 g x) (hgB : ‖g x‖ ≤ D)
     (hf'B : ‖fderiv 𝕜 f x‖ ≤ B') (hgf : ∀ y, (g y).comp (f y) = ContinuousLinearMap.id 𝕜' G)
@@ -334,8 +347,8 @@ theorem TauCeti.norm_fderiv_le_of_comp_eq_id {g : E → H →L[𝕜'] G} {D B' :
         exact ((fderiv 𝕜 f x).le_opNorm e).trans (by gcongr)
     _ = D * B' * D * ‖e‖ := by ring
 
-/-- A pointwise two-sided inverse `g` of a `C^n` family `f` of continuous linear maps between
-Banach spaces is `C^n` on every set on which it inverts `f`. -/
+/-- A pointwise two-sided inverse {lean}`g` of a $`C^n` family {lean}`f` of continuous linear maps
+between Banach spaces is $`C^n` on every set on which it inverts {lean}`f`. -/
 theorem TauCeti.contDiffOn_of_comp_eq_id [CompleteSpace G] {g : E → H →L[𝕜'] G}
     (hf : ContDiffOn 𝕜 n f s) (hgf : ∀ y ∈ s, (g y).comp (f y) = ContinuousLinearMap.id 𝕜' G)
     (hfg : ∀ y ∈ s, (f y).comp (g y) = ContinuousLinearMap.id 𝕜' H) : ContDiffOn 𝕜 n g s :=
@@ -384,8 +397,9 @@ theorem HasDerivAt.clm_inverse_of_completeSpace [CompleteSpace E]
       (-((A t₀).inverse.comp (A'.comp (A t₀).inverse))) t₀ := by
   simpa using (hA.hasFDerivAt.clm_inverse_of_completeSpace hA0Inv).hasDerivAt
 
-/-- The derivative of a pointwise two-sided inverse `g` of a family `A` of continuous linear maps
-between Banach spaces, where `g` inverts `A` near `t₀`: `g' = -g A' g`. -/
+/-- The derivative of a pointwise two-sided inverse {lean}`g` of a family {lean}`A` of continuous
+linear maps between Banach spaces, where {lean}`g` inverts {lean}`A` near {lean}`t₀`:
+$`g' = -g A' g`. -/
 theorem TauCeti.hasDerivAt_of_comp_eq_id [CompleteSpace E] {g : 𝕜 → F →L[𝕜] E}
     (hA : HasDerivAt A A' t₀)
     (hgA : ∀ᶠ t in 𝓝 t₀, (g t).comp (A t) = ContinuousLinearMap.id 𝕜 E)
@@ -412,7 +426,7 @@ section RingInverse
 variable {R : Type*} [NormedRing R] [NormedAlgebra 𝕜 R] [HasSummableGeomSeries R]
   {X : Type*} [NormedAddCommGroup X] [NormedSpace 𝕜 X] {n : WithTop ℕ∞}
 
-/-- The ring inverse of a `C^n` family is `C^n` at a point where the family takes a unit value. -/
+/-- The ring inverse of a $`C^n` family is $`C^n` at a point where the family takes a unit value. -/
 theorem ContDiffAt.inverse {f : X → R} {x : X} (hf : ContDiffAt 𝕜 n f x)
     (hfx : IsUnit (f x)) : ContDiffAt 𝕜 n (fun y => Ring.inverse (f y)) x := by
   obtain ⟨u, hu⟩ := hfx
@@ -427,12 +441,12 @@ theorem ContinuousAt.ringInverse {Y : Type*} [TopologicalSpace Y] {f : Y → R} 
     ContinuousAt (fun y' => Ring.inverse (f y')) y :=
   (NormedRing.inverse_continuousAt hfy.unit).comp_of_eq hf hfy.unit_spec.symm
 
-/-- The ring inverse of a `C^n` family of units is `C^n`. -/
+/-- The ring inverse of a $`C^n` family of units is $`C^n`. -/
 theorem ContDiff.inverse {f : X → R} (hf : ContDiff 𝕜 n f) (hfu : ∀ x, IsUnit (f x)) :
     ContDiff 𝕜 n (fun y => Ring.inverse (f y)) :=
   contDiff_iff_contDiffAt.2 fun x => hf.contDiffAt.inverse (hfu x)
 
-/-- The ring inverse is `C^n` on a set where the family is `C^n` and takes unit values. -/
+/-- The ring inverse is $`C^n` on a set where the family is $`C^n` and takes unit values. -/
 theorem ContDiffOn.inverse {f : X → R} {s : Set X} (hf : ContDiffOn 𝕜 n f s)
     (hfu : ∀ x ∈ s, IsUnit (f x)) : ContDiffOn 𝕜 n (fun x ↦ Ring.inverse (f x)) s := by
   intro x hx
@@ -485,9 +499,9 @@ theorem TauCeti.iteratedDeriv_ringInverse_add_smul (a b : R) (k : ℕ) {t : 𝕜
     simp only [pow_succ, Nat.factorial_succ, Nat.cast_mul, Nat.cast_add, Nat.cast_one]
     ring
 
-/-- `∂_r^j (1 - r P)⁻¹ = j! P ^ j ((1 - r P)⁻¹) ^ (j + 1)` where `1 - r P` is a unit: the
-commutative form of `TauCeti.iteratedDeriv_ringInverse_add_smul`, as `P` commutes with
-`(1 - r P)⁻¹`. -/
+/-- $`\partial_r^j (1 - r P)^{-1} = j! P^j ((1 - r P)^{-1})^{j + 1}` where $`1 - r P` is a unit: the
+commutative form of {name}`TauCeti.iteratedDeriv_ringInverse_add_smul`, as {lean}`P` commutes with
+$`(1 - r P)^{-1}`. -/
 theorem TauCeti.iteratedDeriv_ringInverse_one_sub_smul (P : R) (j : ℕ) {r : 𝕜}
     (hr : IsUnit (1 - r • P)) :
     iteratedDeriv j (fun s : 𝕜 => Ring.inverse (1 - s • P)) r =
@@ -501,9 +515,10 @@ theorem TauCeti.iteratedDeriv_ringInverse_one_sub_smul (P : R) (j : ℕ) {r : �
   rw [iteratedDeriv_ringInverse_add_smul 1 (-P) j hr, neg_mul, ← hI]
   rcases Nat.even_or_odd j with h | h <;> simp [h.neg_one_pow, h.neg_pow]
 
-/-- `∂_r^(j + 1) (r (1 - r P)⁻¹) = (j + 1)! P ^ j ((1 - r P)⁻¹) ^ (j + 2)` where `1 - r P` is a
-unit. By Leibniz's rule it is `r ∂_r^(j + 1) (1 - r P)⁻¹ + (j + 1) ∂_r^j (1 - r P)⁻¹`, and
-`1 + r P (1 - r P)⁻¹ = (1 - r P)⁻¹`; for `j = 0` the derivative is `((1 - r P)⁻¹) ^ 2`. -/
+/-- $`\partial_r^{j + 1} (r (1 - r P)^{-1}) = (j + 1)! P^j ((1 - r P)^{-1})^{j + 2}` where
+$`1 - r P` is a unit. By Leibniz's rule it is
+$`r \partial_r^{j + 1} (1 - r P)^{-1} + (j + 1) \partial_r^j (1 - r P)^{-1}`, and
+$`1 + r P (1 - r P)^{-1} = (1 - r P)^{-1}`; for $`j = 0` the derivative is $`((1 - r P)^{-1})^2`. -/
 theorem TauCeti.iteratedDeriv_succ_smul_ringInverse_one_sub_smul (P : R) (j : ℕ) {r : 𝕜}
     (hr : IsUnit (1 - r • P)) :
     iteratedDeriv (j + 1) (fun s : 𝕜 => s • Ring.inverse (1 - s • P)) r =
@@ -551,8 +566,9 @@ theorem TauCeti.iteratedDeriv_succ_smul_ringInverse_one_sub_smul (P : R) (j : �
   module
 
 omit [HasSummableGeomSeries R] in
-/-- If `K t * P t = P t * C` for all `t`, `P t₀ = 1`, `P` has derivative `Z` at `t₀` and `K` is
-differentiable at `t₀`, then `K` has derivative `Z * C - C * Z` at `t₀`. -/
+/-- If $`K(t) \cdot P(t) = P(t) \cdot C` for all $`t`, {lean}`P t₀ = 1`, {lean}`P` has derivative
+{lean}`Z` at {lean}`t₀` and {lean}`K` is differentiable at {lean}`t₀`, then {lean}`K` has derivative
+$`Z \cdot C - C \cdot Z` at {lean}`t₀`. -/
 theorem DifferentiableAt.deriv_eq_mul_sub_mul_of_mul_eq_mul {P K : 𝕜 → R} {Z C : R} {t₀ : 𝕜}
     (hK : DifferentiableAt 𝕜 K t₀) (hP : HasDerivAt P Z t₀) (hKP : ∀ t, K t * P t = P t * C)
     (hP0 : P t₀ = 1) : deriv K t₀ = Z * C - C * Z := by

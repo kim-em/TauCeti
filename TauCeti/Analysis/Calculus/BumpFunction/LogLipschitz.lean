@@ -19,27 +19,33 @@ import TauCeti.Analysis.Calculus.ContDiff.Convolution
 import TauCeti.Analysis.Calculus.LineDeriv.IntegrationByParts
 import TauCeti.Analysis.Convolution.Oscillation
 import TauCeti.Analysis.SpecialFunctions.Log.PosLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mollifying log-Lipschitz fields
 
-Let `E` be a finite-dimensional real normed space with an additive Haar measure `μ`, and let
-`f : E → F` be log-Lipschitz with constant `C` (`TauCeti.LogLipschitzWith`): at distances
-`r ≤ 1`, `‖f x - f y‖ ≤ C ℓ(r)` with `ℓ(r) = r (1 + log⁺ r⁻¹)`. Mollifying `f` with a
-`μ`-normalized bump `η` of radii `η.rIn` and `η.rOut = 2 η.rIn ≤ 1` gives a Lipschitz map with
-constant `C K₁ (1 + log⁺ η.rIn⁻¹)`
-(`TauCeti.lipschitzWith_normed_convolution_of_logLipschitzWith`). Here
-`K₁ = ∫ ‖y‖ ‖D η₀ y‖ dμ(y)` is the first moment of the derivative of the reference bump `η₀` of
-radii `1` and `2` (`TauCeti.mollifierMoment`); it bounds the first moment of the derivative of every
-bump with `η.rOut = 2 η.rIn`, by scaling. The mollification is within `3 C √η.rOut` of `f`
-(`TauCeti.dist_normed_convolution_le_of_logLipschitzWith`).
+Let $`E` be a finite-dimensional real normed space with an additive Haar measure $`\mu`, and let
+$`f : E \to F` be log-Lipschitz with constant $`C` ({name}`TauCeti.LogLipschitzWith`): at distances
+$`r \le 1`, $`\|f x - f y\| \le C \mathcal{l}(r)` with $`\mathcal{l}(r) = r (1 + \log^+ r^{-1})`.
+Mollifying $`f` with a $`\mu`-normalized bump $`\eta` of radii $`\operatorname{rIn}(\eta)` and
+$`\operatorname{rOut}(\eta) = 2 \operatorname{rIn}(\eta) \le 1` gives a Lipschitz map with constant
+$`C K_1 (1 + \log^+ \operatorname{rIn}(\eta)^{-1})`
+({forward}`TauCeti.lipschitzWith_normed_convolution_of_logLipschitzWith`). Here
+$`K_1 = \int \|y\| \, \|D \eta_0(y)\| \, d\mu(y)` is the first moment of the derivative of the
+reference bump $`\eta_0` of radii $`1` and $`2` ({forward}`TauCeti.mollifierMoment`); it bounds the
+first moment of the derivative of every bump with
+$`\operatorname{rOut}(\eta) = 2 \operatorname{rIn}(\eta)`, by scaling. The mollification is within
+$`3 C \sqrt{\operatorname{rOut}(\eta)}` of $`f`
+({forward}`TauCeti.dist_normed_convolution_le_of_logLipschitzWith`).
 
 ## Main declarations
 
-* `TauCeti.mollifierMoment`: the first moment of the derivative of the reference bump.
-* `TauCeti.lipschitzWith_normed_convolution_of_logLipschitzWith`: the Lipschitz constant of a
-  mollified log-Lipschitz field.
-* `TauCeti.dist_normed_convolution_le_of_logLipschitzWith`: the distance of a mollified
+* {forward}`TauCeti.mollifierMoment`: the first moment of the derivative of the reference bump.
+* {forward}`TauCeti.lipschitzWith_normed_convolution_of_logLipschitzWith`: the Lipschitz constant of
+  a mollified log-Lipschitz field.
+* {forward}`TauCeti.dist_normed_convolution_le_of_logLipschitzWith`: the distance of a mollified
   log-Lipschitz field to the field.
 -/
 
@@ -59,13 +65,14 @@ section Bump
 
 variable [HasContDiffBump E]
 
-/-- The first moment `∫ ‖y‖ ‖D η₀ y‖ dμ(y)` of the derivative of the reference bump `η₀` of radii
-`1` and `2`, normalized with respect to `μ`. It controls the Lipschitz constants of mollified
-log-Lipschitz fields (`TauCeti.lipschitzWith_normed_convolution_of_logLipschitzWith`). -/
+/-- The first moment $`\int \|y\| \, \|D \eta_0(y)\| \, d\mu(y)` of the derivative of the reference
+bump $`\eta_0` of radii $`1` and $`2`, normalized with respect to {lean}`μ`. It controls the
+Lipschitz constants of mollified log-Lipschitz fields
+({forward}`TauCeti.lipschitzWith_normed_convolution_of_logLipschitzWith`). -/
 def mollifierMoment (μ : Measure E) : ℝ :=
   ∫ y, ‖y‖ * ‖fderiv ℝ ((⟨1, 2, one_pos, one_lt_two⟩ : ContDiffBump (0 : E)).normed μ) y‖ ∂μ
 
-/-- The definition of `TauCeti.mollifierMoment`, as a rewriting rule. -/
+/-- The definition of {name}`TauCeti.mollifierMoment`, as a rewriting rule. -/
 theorem mollifierMoment_def (μ : Measure E) : mollifierMoment μ =
     ∫ y, ‖y‖ * ‖fderiv ℝ ((⟨1, 2, one_pos, one_lt_two⟩ : ContDiffBump (0 : E)).normed μ) y‖ ∂μ :=
   by rw [mollifierMoment]
@@ -79,8 +86,10 @@ end Bump
 variable [FiniteDimensional ℝ E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
   [CompleteSpace F]
 
-/-- **The first moment of the derivative of a mollifier.** Every normalized bump `η` with
-`η.rOut = 2 η.rIn` satisfies `∫ ‖y‖ |∂ᵥ η y| dμ(y) ≤ K₁ ‖v‖`, `K₁ = mollifierMoment μ`. -/
+/-- *The first moment of the derivative of a mollifier.* Every normalized bump {lean}`η` with
+$`\operatorname{rOut}(\eta) = 2 \operatorname{rIn}(\eta)` satisfies
+$`\int \|y\| \, |\partial_v \eta(y)| \, d\mu(y) \le K_1 \|v\|`,
+$`K_1 = \operatorname{mollifierMoment}(\mu)`. -/
 theorem _root_.ContDiffBump.integral_norm_mul_norm_fderiv_normed_le (η : ContDiffBump (0 : E))
     (hη : η.rOut = 2 * η.rIn) (v : E) :
     ∫ y, ‖y‖ * ‖fderiv ℝ (η.normed μ) y v‖ ∂μ ≤ mollifierMoment μ * ‖v‖ := by
@@ -110,7 +119,7 @@ theorem _root_.ContDiffBump.integral_norm_mul_norm_fderiv_normed_le (η : ContDi
       rw [mul_assoc]; exact mul_le_mul_of_nonneg_left (le_opNorm _ _) (norm_nonneg _)
 
 /-- The directional derivative of a mollification:
-`∂ᵥ (η ⋆ f) x = ∫ ∂ᵥη(y) (f (x - y) - f x) dμ(y)`. -/
+$`\partial_v (\eta \star f)(x) = \int \partial_v \eta(y) \, (f(x - y) - f(x)) \, d\mu(y)`. -/
 theorem fderiv_normed_convolution_apply_eq_integral {f : E → F} (hf : Continuous f)
     (η : ContDiffBump (0 : E)) (x v : E) :
     fderiv ℝ (η.normed μ ⋆[lsmul ℝ ℝ, μ] f) x v =
@@ -124,9 +133,11 @@ theorem fderiv_normed_convolution_apply_eq_integral {f : E → F} (hf : Continuo
   rw [hηc.fderiv_convolution_left_apply (lsmul ℝ ℝ) hη1 (hf.locallyIntegrable (μ := μ)) x v, h]
   simp only [lsmul_apply]
 
-/-- **Mollifying a log-Lipschitz field gives a Lipschitz field.** If `f` is `C`-log-Lipschitz,
-then for every normalized bump `η` with `η.rOut = 2 η.rIn ≤ 1` the mollification `η ⋆ f` is
-Lipschitz with constant `C K₁ (1 + log⁺ η.rIn⁻¹)`, `K₁ = mollifierMoment μ`. -/
+/-- *Mollifying a log-Lipschitz field gives a Lipschitz field.* If {lean}`f` is
+{lean}`C`-log-Lipschitz, then for every normalized bump {lean}`η` with
+$`\operatorname{rOut}(\eta) = 2 \operatorname{rIn}(\eta) \le 1` the mollification $`\eta \star f` is
+Lipschitz with constant $`C K_1 (1 + \log^+ \operatorname{rIn}(\eta)^{-1})`,
+$`K_1 = \operatorname{mollifierMoment}(\mu)`. -/
 theorem lipschitzWith_normed_convolution_of_logLipschitzWith {f : E → F} {C : ℝ≥0}
     (hf : LogLipschitzWith C f) (η : ContDiffBump (0 : E)) (hη : η.rOut = 2 * η.rIn)
     (hη₁ : η.rOut ≤ 1) :
@@ -180,8 +191,8 @@ theorem lipschitzWith_normed_convolution_of_logLipschitzWith {f : E → F} {C : 
           (by positivity)
     _ = L * ‖v‖ := by ring
 
-/-- A normalized bump of outer radius `r ≤ 1` moves a `C`-log-Lipschitz map by at most
-`3 C √r`. -/
+/-- A normalized bump of outer radius $`r \le 1` moves a {lean}`C`-log-Lipschitz map by at most
+$`3 C \sqrt{r}`. -/
 theorem dist_normed_convolution_le_of_logLipschitzWith {f : E → F} {C : ℝ≥0}
     (hf : LogLipschitzWith C f) (η : ContDiffBump (0 : E)) (hη : η.rOut ≤ 1) (x : E) :
     dist ((η.normed μ ⋆[lsmul ℝ ℝ, μ] f) x) (f x) ≤ 3 * C * √η.rOut :=

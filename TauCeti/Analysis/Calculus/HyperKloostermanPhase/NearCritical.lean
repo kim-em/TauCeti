@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Calculus.HyperKloostermanPhase.Basic
 import Mathlib.Analysis.Analytic.Constructions
 import TauCeti.Analysis.RCLike.PowSeparation
 
+set_option doc.verso true
+
 /-!
 # The hyper-Kloosterman phase near a critical point
 
@@ -18,9 +20,10 @@ particular critical point, not merely to the set of critical points. These are t
 bounds used to apply stationary phase.
 
 The uniform estimate corresponds to L. Alpöge's
-`Formalism.FourierDecayAlt.G.PhaseFunctionNearCritical` in
-`Formalism/HermitianCurvature/StatementG.lean` of the Dirichlet L-function formalization
-(<https://github.com/leanprover-community/riemann-hypothesis>).
+Formalism.FourierDecayAlt.G.PhaseFunctionNearCritical in the file
+[Formalism/HermitianCurvature/StatementG.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/main/Formalism/HermitianCurvature/StatementG.lean)
+of the Dirichlet L-function formalization
+({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -44,8 +47,8 @@ theorem analyticOnNhd_hyperKloostermanPhase {𝕜 : Type*} [NontriviallyNormedFi
   rw [heq]
   exact hs.add ((analyticAt_const (v := D)).div hp (prod_ne_zero_iff.mpr fun i _ ↦ hx i))
 
-/-- A bound for the phase throughout the closed polydisc of radius `‖z‖ / 2` around the diagonal
-point with coordinate `z`. -/
+/-- A bound for the phase throughout the closed polydisc of radius $`\|z\| / 2` around the diagonal
+point with coordinate {lean}`z`. -/
 theorem norm_hyperKloostermanPhase_pow_succ_le {𝕜 : Type*} [NormedField 𝕜] {z : 𝕜}
     {x : ι → 𝕜} (hx : ‖x - fun _ ↦ z‖ ≤ ‖z‖ / 2) :
     ‖hyperKloostermanPhase (z ^ (Fintype.card ι + 1)) x‖ ≤
@@ -77,8 +80,8 @@ theorem norm_hyperKloostermanPhase_pow_succ_le {𝕜 : Type*} [NormedField 𝕜]
   rw [hyperKloostermanPhase_apply]
   linarith [(norm_add_le _ _).trans (add_le_add hsum hquot)]
 
-/-- Within radius `‖z‖ / (10 (n + 1))` of the diagonal critical point with coordinate `z`,
-the distance to that point is at most `7 ‖z‖` times the sup norm of the gradient. -/
+/-- Within radius $`\|z\| / (10 (n + 1))` of the diagonal critical point with coordinate {lean}`z`,
+the distance to that point is at most $`7 \|z\|` times the sup norm of the gradient. -/
 theorem norm_sub_le_mul_norm_hyperKloostermanPhaseGrad {z : ℂ} {x : ι → ℂ}
     (hx : ‖x - fun _ ↦ z‖ ≤ ‖z‖ / (10 * (Fintype.card ι + 1))) :
     ‖x - fun _ ↦ z‖ ≤

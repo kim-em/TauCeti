@@ -11,20 +11,23 @@ public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
 public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Analysis.Calculus.FDeriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The classical gradient matrix
 
-`TauCeti.classicalGradMatrix` records the derivative of a map on Euclidean space as a
+{forward}`TauCeti.classicalGradMatrix` records the derivative of a map on Euclidean space as a
 function of a component and a coordinate. This indexing lets a bilinear form on matrices
-act directly on gradients. `HasFDerivAt.classicalGradMatrix_eq` computes the matrix from
+act directly on gradients. {forward}`HasFDerivAt.classicalGradMatrix_eq` computes the matrix from
 a known derivative. For a constant map it is zero. The support and topological support lie in
 the topological support of the map, so the gradient preserves compact support. We give
 rules for addition, negation, subtraction and scaling by constants or functions, and prove
-continuity on open sets for `Cⁿ` maps with finitely many components and `1 ≤ n`, so that a
-continuous function vanishing at `0` of the gradient of a compactly supported such map is
+continuity on open sets for $`C^n` maps with finitely many components and $`1 \le n`, so that a
+continuous function vanishing at $`0` of the gradient of a compactly supported such map is
 integrable.
-At a point of differentiability, `DifferentiableAt.classicalGradMatrix_apply` expresses
+At a point of differentiability, {forward}`DifferentiableAt.classicalGradMatrix_apply` expresses
 each entry as a partial derivative of the corresponding component.
 -/
 
@@ -47,8 +50,8 @@ theorem classicalGradMatrix_apply (u : EuclideanSpace 𝕜 ι → κ → 𝕜) (
     (q : κ × ι) :
     classicalGradMatrix u x q = fderiv 𝕜 u x (EuclideanSpace.basisFun ι 𝕜 q.2) q.1 := (rfl)
 
-/-- If `u` has derivative `f'` at `x`, its gradient matrix has the images of the coordinate
-vectors under `f'` as columns. -/
+/-- If {lean}`u` has derivative {lean}`f'` at {lean}`x`, its gradient matrix has the images of the
+coordinate vectors under {lean}`f'` as columns. -/
 theorem _root_.HasFDerivAt.classicalGradMatrix_eq {f' : EuclideanSpace 𝕜 ι →L[𝕜] (κ → 𝕜)}
     (h : HasFDerivAt u f' x) :
     classicalGradMatrix u x = fun q ↦ f' (EuclideanSpace.basisFun ι 𝕜 q.2) q.1 := by
@@ -125,8 +128,8 @@ theorem _root_.DifferentiableAt.classicalGradMatrix_apply (hu : DifferentiableAt
   rw [TauCeti.classicalGradMatrix_apply, fderiv_apply hu, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.proj_apply]
 
-/-- If `g` and `u` are differentiable at `x`, the gradient of `g • u` there is `g x` times
-the gradient of `u` plus a term of rank at most one. -/
+/-- If {lean}`g` and {lean}`u` are differentiable at {lean}`x`, the gradient of $`g \cdot u` there
+is {lean}`g x` times the gradient of {lean}`u` plus a term of rank at most one. -/
 theorem _root_.DifferentiableAt.classicalGradMatrix_smul {g : EuclideanSpace 𝕜 ι → 𝕜}
     (hg : DifferentiableAt 𝕜 g x) (hu : DifferentiableAt 𝕜 u x) :
     classicalGradMatrix (g • u) x = g x • classicalGradMatrix u x +
@@ -141,7 +144,7 @@ theorem _root_.DifferentiableAt.classicalGradMatrix_smul {g : EuclideanSpace �
   simp only [Pi.smul_apply', Pi.smul_apply, smul_eq_mul,
     fderiv_fun_mul hg (differentiableAt_pi.mp hu q.1), add_apply, smul_apply]
 
-/-- A `Cⁿ` map of order at least one on an open set has a continuous gradient matrix there. -/
+/-- A $`C^n` map of order at least one on an open set has a continuous gradient matrix there. -/
 theorem _root_.ContDiffOn.continuousOn_classicalGradMatrix_of_isOpen [Fintype κ]
     {n : WithTop ℕ∞} {Ω : Set (EuclideanSpace 𝕜 ι)} (hu : ContDiffOn 𝕜 n u Ω)
     (hΩ : IsOpen Ω) (hn : 1 ≤ n) :
@@ -159,7 +162,7 @@ theorem _root_.ContDiff.continuous_classicalGradMatrix [Fintype κ] {n : WithTop
     (ENat.one_le_iff_ne_zero_withTop.mpr hn))
 
 open MeasureTheory in
-/-- A continuous function, vanishing at `0`, of the classical gradient of a compactly supported
+/-- A continuous function, vanishing at $`0`, of the classical gradient of a compactly supported
 continuously differentiable map is integrable. -/
 theorem _root_.ContDiff.integrable_comp_classicalGradMatrix [Fintype κ] {n : WithTop ℕ∞}
     {F : Type*} [NormedAddCommGroup F] {μ : Measure (EuclideanSpace 𝕜 ι)}

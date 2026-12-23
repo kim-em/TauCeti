@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.SecondDerivative
 
+set_option doc.verso true
+
 /-!
 # Endpoint bilinear pairings
 
@@ -21,15 +23,15 @@ coefficient-variation term.
 The statements allow arbitrary normed spaces over a nontrivially normed field, and bilinear
 pairings with values in a normed space. Pointwise differentiability of the map and its derivative
 suffices for time differentiation.
-Symmetry requires `C²` over real or complex fields and
-analyticity over other fields, as expressed by `minSmoothness`. Real scalar-valued pairings
+Symmetry requires $`C^2` over real or complex fields and
+analyticity over other fields, as expressed by {name}`minSmoothness`. Real scalar-valued pairings
 supply the
 coordinate Gram evolution used in reduced-volume Jacobian comparison. Constructing the geometric
 endpoint map and proving its terminal covector identity are separate obligations.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Proposition 6.81.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Proposition 6.81.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -73,7 +75,7 @@ theorem _root_.DifferentiableAt.hasDerivAt_endpoint_bilinear_pairing
     (hD (k, 0))
 
 /-- Differentiating an endpoint covector identity gives the mixed endpoint derivative paired
-with `v`, together with the coefficient-variation term. -/
+with {lean}`v`, together with the coefficient-variation term. -/
 theorem _root_.ContDiffAt.fderiv_fderiv_eq_of_endpoint_pairing
     {E : X × 𝕜 → Y} {B : Y → Y →L[𝕜] Y →L[𝕜] Z} {l : Y → Z}
     {z : X × 𝕜} (hE : ContDiffAt 𝕜 (minSmoothness 𝕜 2) E z)

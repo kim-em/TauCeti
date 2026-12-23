@@ -9,38 +9,44 @@ public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import TauCeti.Analysis.Calculus.Clarke.Calculus
 public import TauCeti.Analysis.Calculus.Clarke.SmoothConvex
 import Mathlib.Analysis.Convex.Continuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular functions in the sense of Clarke
 
-A real function `f` on a real normed space is *regular* at `x` (in the sense of Clarke) when it is
-Lipschitz near `x` and, in every direction `v`, its one-sided directional derivative
-`lim_{t ↓ 0} (f (x + t • v) - f x) / t` exists and equals Clarke's generalized directional
-derivative `f°(x; v)` (F. Clarke, *Functional Analysis, Calculus of Variations and Optimal
-Control*, GTM 264, Springer 2013, Definition 10.12, p. 199). For a regular function the upper
-limit defining `f°(x; v)` is attained along the base point `y = x`.
+A real function $`f` on a real normed space is _regular_ at $`x` (in the sense of Clarke) when it is
+Lipschitz near $`x` and, in every direction $`v`, its one-sided directional derivative
+$`\lim_{t \downarrow 0} (f(x + t \cdot v) - f(x)) / t` exists and equals Clarke's generalized
+directional derivative $`f^\circ(x; v)` (F. Clarke, *Functional Analysis, Calculus of Variations and
+Optimal Control*, GTM 264, Springer 2013, Definition 10.12, p. 199). For a regular function the
+upper limit defining $`f^\circ(x; v)` is attained along the base point $`y = x`.
 
 Strictly differentiable functions, in particular continuously differentiable ones, are regular, and
-so are convex functions continuous at `x`; on the other hand `-‖·‖` is not regular at `0`, since its
-one-sided derivative in a direction `v ≠ 0` is `-‖v‖` while its generalized directional derivative
-is `‖v‖`. Regularity is what turns the inclusion of the sum rule into an equality: for `f` and `g`
-regular at `x`, `(f + g)°(x; ·) = f°(x; ·) + g°(x; ·)`, the sum `f + g` is regular at `x`, and
-`∂(f + g)(x) = ∂f(x) + ∂g(x)` (Clarke, Theorem 10.13, p. 200).
+so are convex functions continuous at $`x`; on the other hand $`-\|\cdot\|` is not regular at $`0`,
+since its one-sided derivative in a direction $`v \ne 0` is $`-\|v\|` while its generalized
+directional derivative is $`\|v\|`. Regularity is what turns the inclusion of the sum rule into an
+equality: for $`f` and $`g` regular at $`x`,
+$`(f + g)^\circ(x; \cdot) = f^\circ(x; \cdot) + g^\circ(x; \cdot)`, the sum $`f + g` is regular at
+$`x`, and $`\partial(f + g)(x) = \partial f(x) + \partial g(x)` (Clarke, Theorem 10.13, p. 200).
 
 ## Main definitions
 
-* `TauCeti.ClarkeRegularAt f x`: `f` is regular at `x` in the sense of Clarke.
+* {forward}`TauCeti.ClarkeRegularAt` $`f` $`x`: $`f` is regular at $`x` in the sense of Clarke.
 
 ## Main results
 
-* `HasStrictFDerivAt.clarkeRegularAt`, `ContDiffAt.clarkeRegularAt`: strictly differentiable and
-  continuously differentiable functions are regular.
-* `ConvexOn.clarkeRegularAt`: a convex function continuous at `x` is regular at `x`.
-* `TauCeti.not_clarkeRegularAt_neg_norm`, `TauCeti.not_clarkeRegularAt_neg_abs`: `-‖·‖` is not
-  regular at `0` in a nontrivial space; in particular `-|·|` is not regular at `0` on `ℝ`.
-* `TauCeti.ClarkeRegularAt.clarkeDirDeriv_add`, `TauCeti.ClarkeRegularAt.add`,
-  `TauCeti.ClarkeRegularAt.clarkeSubdiff_add`: for `f` and `g` regular at `x`, Clarke's derivative
-  of `f + g` is the sum of theirs, `f + g` is regular, and equality holds in the sum rule.
+* {forward}`HasStrictFDerivAt.clarkeRegularAt`, {forward}`ContDiffAt.clarkeRegularAt`: strictly
+  differentiable and continuously differentiable functions are regular.
+* {forward}`ConvexOn.clarkeRegularAt`: a convex function continuous at $`x` is regular at $`x`.
+* {forward}`TauCeti.not_clarkeRegularAt_neg_norm`, {forward}`TauCeti.not_clarkeRegularAt_neg_abs`:
+  $`-\|\cdot\|` is not regular at $`0` in a nontrivial space; in particular $`-|\cdot|` is not
+  regular at $`0` on $`\mathbb{R}`.
+* {forward}`TauCeti.ClarkeRegularAt.clarkeDirDeriv_add`, {forward}`TauCeti.ClarkeRegularAt.add`,
+  {forward}`TauCeti.ClarkeRegularAt.clarkeSubdiff_add`: for $`f` and $`g` regular at $`x`, Clarke's
+  derivative of $`f + g` is the sum of theirs, $`f + g` is regular, and equality holds in the sum
+  rule.
 -/
 
 public section
@@ -56,10 +62,10 @@ section Seminormed
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] {f g : E → ℝ} {x : E}
 
-/-- A real function `f` is *regular* at `x` in the sense of Clarke (Clarke, Definition 10.12,
-p. 199) when it is Lipschitz near `x` and, in every direction `v`, the one-sided difference
-quotients `(f (x + t • v) - f x) / t` converge, as `t ↓ 0`, to Clarke's generalized directional
-derivative `f°(x; v)`. -/
+/-- A real function {lean}`f` is _regular_ at {lean}`x` in the sense of Clarke (Clarke, Definition
+10.12, p. 199) when it is Lipschitz near {lean}`x` and, in every direction $`v`, the one-sided
+difference quotients $`(f (x + t \cdot v) - f x) / t` converge, as $`t \downarrow 0`, to Clarke's
+generalized directional derivative $`f^\circ(x; v)`. -/
 @[mk_iff]
 structure ClarkeRegularAt (f : E → ℝ) (x : E) : Prop where
   /-- A regular function is Lipschitz near the point. -/
@@ -68,8 +74,8 @@ structure ClarkeRegularAt (f : E → ℝ) (x : E) : Prop where
   tendsto_slope : ∀ v, Tendsto (fun t : ℝ => (((f (x + t • v) - f x) / t : ℝ) : EReal))
     (𝓝[>] 0) (𝓝 (clarkeDirDeriv f x v))
 
-/-- For `f` regular at `x`, the one-sided difference quotients converge in `ℝ` to the real number
-`f°(x; v)`. -/
+/-- For {lean}`f` regular at {lean}`x`, the one-sided difference quotients converge in $`\mathbb{R}`
+to the real number $`f^\circ(x; v)`. -/
 theorem ClarkeRegularAt.tendsto_slope_toReal (hf : ClarkeRegularAt f x) (v : E) :
     Tendsto (fun t : ℝ => (f (x + t • v) - f x) / t) (𝓝[>] 0)
       (𝓝 (clarkeDirDeriv f x v).toReal) := by
@@ -77,8 +83,8 @@ theorem ClarkeRegularAt.tendsto_slope_toReal (hf : ClarkeRegularAt f x) (v : E) 
   rw [← EReal.tendsto_coe, coe_toReal_clarkeDirDeriv hU hfU]
   exact hf.tendsto_slope v
 
-/-- For `f` and `g` regular at `x`, the one-sided difference quotients of `f + g` converge to
-`f°(x; v) + g°(x; v)`. -/
+/-- For {lean}`f` and {lean}`g` regular at {lean}`x`, the one-sided difference quotients of $`f + g`
+converge to $`f^\circ(x; v) + g^\circ(x; v)`. -/
 private theorem ClarkeRegularAt.tendsto_slope_add (hf : ClarkeRegularAt f x)
     (hg : ClarkeRegularAt g x) (v : E) :
     Tendsto (fun t : ℝ => ((((f + g) (x + t • v) - (f + g) x) / t : ℝ) : EReal)) (𝓝[>] 0)
@@ -88,8 +94,8 @@ private theorem ClarkeRegularAt.tendsto_slope_add (hf : ClarkeRegularAt f x)
   simp only [Pi.add_apply]
   ring
 
-/-- For `f` and `g` regular at `x`, Clarke's derivative of `f + g` is the sum of theirs:
-`(f + g)°(x; v) = f°(x; v) + g°(x; v)`. -/
+/-- For {lean}`f` and {lean}`g` regular at {lean}`x`, Clarke's derivative of $`f + g` is the sum of
+theirs: $`(f + g)^\circ(x; v) = f^\circ(x; v) + g^\circ(x; v)`. -/
 theorem ClarkeRegularAt.clarkeDirDeriv_add (hf : ClarkeRegularAt f x) (hg : ClarkeRegularAt g x)
     (v : E) : clarkeDirDeriv (f + g) x v = clarkeDirDeriv f x v + clarkeDirDeriv g x v := by
   obtain ⟨Kf, Uf, hUf, hfU⟩ := hf.lipschitz
@@ -99,8 +105,8 @@ theorem ClarkeRegularAt.clarkeDirDeriv_add (hf : ClarkeRegularAt f x) (hg : Clar
     at hsum
   exact le_antisymm (clarkeDirDeriv_add_le_add hUf hfU g v) (le_clarkeDirDeriv_of_tendsto hsum)
 
-/-- For `f` and `g` regular at `x`, the sum `f + g` is regular at `x` (Clarke, Theorem 10.13,
-p. 200). -/
+/-- For {lean}`f` and {lean}`g` regular at {lean}`x`, the sum $`f + g` is regular at {lean}`x`
+(Clarke, Theorem 10.13, p. 200). -/
 theorem ClarkeRegularAt.add (hf : ClarkeRegularAt f x) (hg : ClarkeRegularAt g x) :
     ClarkeRegularAt (f + g) x := by
   obtain ⟨Kf, Uf, hUf, hfU⟩ := hf.lipschitz
@@ -111,8 +117,8 @@ theorem ClarkeRegularAt.add (hf : ClarkeRegularAt f x) (hg : ClarkeRegularAt g x
   rwa [EReal.coe_add, coe_toReal_clarkeDirDeriv hUf hfU v, coe_toReal_clarkeDirDeriv hUg hgU v,
     ← hf.clarkeDirDeriv_add hg] at hsum
 
-/-- **Equality in the sum rule** (Clarke, Theorem 10.13, p. 200): for `f` and `g` regular at `x`,
-`∂(f + g)(x) = ∂f(x) + ∂g(x)`. -/
+/-- *Equality in the sum rule* (Clarke, Theorem 10.13, p. 200): for {lean}`f` and {lean}`g` regular
+at {lean}`x`, $`\partial(f + g)(x) = \partial f(x) + \partial g(x)`. -/
 theorem ClarkeRegularAt.clarkeSubdiff_add (hf : ClarkeRegularAt f x)
     (hg : ClarkeRegularAt g x) :
     clarkeSubdiff (f + g) x = clarkeSubdiff f x + clarkeSubdiff g x := by
@@ -128,8 +134,8 @@ section Normed
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ} {x : E}
 
-/-- A function strictly differentiable at `x` is regular at `x` (Clarke, p. 199, for continuously
-differentiable functions). -/
+/-- A function strictly differentiable at {lean}`x` is regular at {lean}`x` (Clarke, p. 199, for
+continuously differentiable functions). -/
 theorem _root_.HasStrictFDerivAt.clarkeRegularAt {f' : StrongDual ℝ E}
     (hf : HasStrictFDerivAt f f' x) : ClarkeRegularAt f x := by
   refine ⟨hf.exists_lipschitzOnWith, fun v => ?_⟩
@@ -138,12 +144,13 @@ theorem _root_.HasStrictFDerivAt.clarkeRegularAt {f' : StrongDual ℝ E}
   exact (hf.hasFDerivAt.hasLineDerivAt v).tendsto_slope_zero_right.congr fun t => by
     rw [smul_eq_mul, div_eq_inv_mul]
 
-/-- A function continuously differentiable near `x` is regular at `x` (Clarke, p. 199). -/
+/-- A function continuously differentiable near {lean}`x` is regular at {lean}`x` (Clarke, p. 199).
+-/
 theorem _root_.ContDiffAt.clarkeRegularAt {n : WithTop ℕ∞} (hf : ContDiffAt ℝ n f x)
     (hn : n ≠ 0) : ClarkeRegularAt f x :=
   (hf.hasStrictFDerivAt_fderiv hn).clarkeRegularAt
 
-/-- A convex function continuous at `x` is regular at `x` (Clarke, p. 199). -/
+/-- A convex function continuous at {lean}`x` is regular at {lean}`x` (Clarke, p. 199). -/
 theorem _root_.ConvexOn.clarkeRegularAt (hf : ConvexOn ℝ univ f) (hc : ContinuousAt f x) :
     ClarkeRegularAt f x := by
   refine ⟨?_, fun v => ?_⟩
@@ -154,9 +161,9 @@ theorem _root_.ConvexOn.clarkeRegularAt (hf : ConvexOn ℝ univ f) (hc : Continu
   · rw [hf.clarkeDirDeriv_eq_dirDeriv hc]
     exact hf.tendsto_slope_dirDeriv x v
 
-/-- In a nontrivial normed space, `-‖·‖` is not regular at `0`: its one-sided derivative in a
-direction `v ≠ 0` is `-‖v‖`, while its generalized directional derivative there is at least
-`‖v‖`. -/
+/-- In a nontrivial normed space, $`-\|\cdot\|` is not regular at $`0`: its one-sided derivative in
+a direction $`v \ne 0` is $`-\|v\|`, while its generalized directional derivative there is at least
+$`\|v\|`. -/
 theorem not_clarkeRegularAt_neg_norm [Nontrivial E] :
     ¬ ClarkeRegularAt (fun y : E => -‖y‖) 0 := by
   intro h
@@ -185,7 +192,7 @@ theorem not_clarkeRegularAt_neg_norm [Nontrivial E] :
   rw [← heq, EReal.coe_le_coe_iff] at hle
   linarith [norm_pos_iff.2 hv]
 
-/-- `-|·|` is not regular at `0` (Clarke, p. 199). -/
+/-- $`-|\cdot|` is not regular at $`0` (Clarke, p. 199). -/
 theorem not_clarkeRegularAt_neg_abs : ¬ ClarkeRegularAt (fun y : ℝ => -|y|) 0 := by
   simpa only [Real.norm_eq_abs] using not_clarkeRegularAt_neg_norm (E := ℝ)
 

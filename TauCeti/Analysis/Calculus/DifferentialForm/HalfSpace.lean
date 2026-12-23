@@ -8,12 +8,14 @@ module
 public import TauCeti.MeasureTheory.Integral.DivergenceTheorem.HalfSpace
 public import TauCeti.Analysis.Calculus.DifferentialForm.Coordinates
 
+set_option doc.verso true
+
 /-!
 # Stokes' theorem on a coordinate half-space
 
 The actual exterior derivative of a compactly supported form integrates to its outward-first
 boundary coefficient. The sign is minus in every dimension because the outward normal is
-`-e₀` and is placed first. No regularity outside the closed half-space is required.
+$`-e_0` and is placed first. No regularity outside the closed half-space is required.
 -/
 
 public section
@@ -24,7 +26,7 @@ open MeasureTheory Set
 
 namespace ContDiffOn
 
-/-- Flat half-space Stokes for a compactly supported form that is `C¹` only on the half-space.
+/-- Flat half-space Stokes for a compactly supported form that is $`C^1` only on the half-space.
 The actual exterior derivative and boundary coefficient are both integrable. -/
 theorem integral_extDerivWithin_coordinate_halfSpace {n : ℕ}
     {ω : (Fin (n + 1) → ℝ) → (Fin (n + 1) → ℝ) [⋀^Fin n]→L[ℝ] ℝ}

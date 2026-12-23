@@ -6,21 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth maps twisted along two translations
 
-Let `p` and `q` be vectors of a normed space `E` and `ε₁`, `ε₂` scalars. The `C^n` maps
-`u : E → F` with `u (z + p) = ε₁ • u z` and `u (z + q) = ε₂ • u z` form a submodule of `E → F`
-(`TauCeti.doublyTwistedContDiff`). For `E = ℝ × ℝ`, generators `p`, `q` of a lattice and signs
-`ε₁`, `ε₂`, these are the `C^n` maps on the plane that descend to sections of the flat line bundle
-on the torus `E / (ℤ p + ℤ q)` twisted by the real sign character with values `ε₁`, `ε₂` on the
-generators.
+Let $`p` and $`q` be vectors of a normed space $`E` and $`\varepsilon_1`, $`\varepsilon_2` scalars.
+The $`C^n` maps $`u : E \to F` with $`u (z + p) = \varepsilon_1 \cdot u z` and
+$`u (z + q) = \varepsilon_2 \cdot u z` form a submodule of $`E \to F`
+({forward}`TauCeti.doublyTwistedContDiff`). For $`E = \mathbb{R} \times \mathbb{R}`, generators
+$`p`, $`q` of a lattice and signs $`\varepsilon_1`, $`\varepsilon_2`, these are the $`C^n` maps on
+the plane that descend to sections of the flat line bundle on the torus
+$`E / (\mathbb{Z} p + \mathbb{Z} q)` twisted by the real sign character with values
+$`\varepsilon_1`, $`\varepsilon_2` on the generators.
 
 ## Main declarations
 
-* `TauCeti.doublyTwistedContDiff 𝕜 F n p q ε₁ ε₂`: the `C^n` maps twisted by `ε₁` along `p` and
-  by `ε₂` along `q`.
+* {forward}`TauCeti.doublyTwistedContDiff` 𝕜 F n p q ε₁ ε₂ (applied to $`\Bbbk`, $`F`, $`n`, $`p`,
+  $`q`, $`\varepsilon_1`, $`\varepsilon_2`): the $`C^n` maps twisted by $`\varepsilon_1` along $`p`
+  and by $`\varepsilon_2` along $`q`.
 -/
 
 public section
@@ -30,8 +36,9 @@ namespace TauCeti
 variable (𝕜 : Type*) [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] (F : Type*) [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The `C^n` maps `u : E → F` twisted by the scalar `ε₁` along `p` and by the scalar `ε₂` along
-`q`: `u (z + p) = ε₁ • u z` and `u (z + q) = ε₂ • u z`. -/
+/-- The $`C^n` maps $`u : E \to F` twisted by the scalar {lean}`ε₁` along {lean}`p` and by the
+scalar {lean}`ε₂` along {lean}`q`: $`u (z + p) = \varepsilon_1 \cdot u z` and
+$`u (z + q) = \varepsilon_2 \cdot u z`. -/
 def doublyTwistedContDiff (n : WithTop ℕ∞) (p q : E) (ε₁ ε₂ : 𝕜) : Submodule 𝕜 (E → F) where
   carrier := {u | ContDiff 𝕜 n u ∧ (∀ z, u (z + p) = ε₁ • u z) ∧ ∀ z, u (z + q) = ε₂ • u z}
   add_mem' {u v} hu hv := ⟨hu.1.add hv.1, fun z => by simp [hu.2.1 z, hv.2.1 z],

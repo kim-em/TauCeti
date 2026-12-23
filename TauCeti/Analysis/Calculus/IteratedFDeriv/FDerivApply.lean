@@ -16,51 +16,59 @@ import TauCeti.Analysis.Calculus.ContDiff.FDeriv.Apply
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Prod
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated derivatives of a directional derivative
 
-For a sufficiently smooth map `f`, the `i`-th iterated derivative of the directional derivative
-`y ↦ Df(y) v` is the derivative of the `i`-th iterated derivative of `f` in the direction `v`:
+For a sufficiently smooth map $`f`, the $`i`-th iterated derivative of the directional derivative
+$`y \mapsto Df(y)(v)` is the derivative of the $`i`-th iterated derivative of $`f` in the direction
+$`v`:
 
-`Dⁱ (y ↦ Df(y) v) (x) = D(Dⁱ f)(x) v`.
+$`D^i(y \mapsto Df(y)(v))(x) = D(D^i f)(x)(v)`.
 
-The two sides place the direction `v` in the last and in the first slot of `D^{i+1} f`
+The two sides place the direction $`v` in the last and in the first slot of $`D^{i+1} f`
 respectively, so the identity is a consequence of the symmetry of second derivatives. It is the
 form in which a fixed directional derivative commutes with all higher derivatives.
 
 As an application, every derivative of the first-order Taylor remainder
-`z ↦ f (z - h) - f z + Df(z) h` of a compactly supported `C^{i+1}` map is `o(‖h‖)` uniformly on the
-whole space. This controls every derivative of the difference quotients of translates of a
-compactly supported smooth function at once. The same holds for the first-order Taylor remainder
-`x ↦ g (p + h, x) - g (p, x) - Dg(p, x) (h, 0)` of a compactly supported map `g` on a product in
-its first variable, with derivatives taken in the second: this controls the difference quotients
-of a smooth family of compactly supported functions with respect to a parameter.
+$`z \mapsto f(z - h) - f(z) + Df(z)(h)` of a compactly supported $`C^{i+1}` map is $`o(\|h\|)`
+uniformly on the whole space. This controls every derivative of the difference quotients of
+translates of a compactly supported smooth function at once. The same holds for the first-order
+Taylor remainder $`x \mapsto g(p + h, x) - g(p, x) - Dg(p, x)(h, 0)` of a compactly supported map
+$`g` on a product in its first variable, with derivatives taken in the second: this controls the
+difference quotients of a smooth family of compactly supported functions with respect to a
+parameter.
 
 ## Main declarations
 
-* `ContDiff.iteratedFDeriv_fderiv_apply`: `Dⁱ (y ↦ Df(y) v) = D(Dⁱ f)(·) v`.
-* `ContDiff.norm_iteratedFDeriv_fderiv_apply_le`: `‖Dⁱ (y ↦ Df(y) v)‖ ≤ ‖D^{i+1} f‖ ‖v‖`.
-* `ContDiff.norm_iteratedFDeriv_fderiv_apply_le_of_forall_le`: a bound on the derivatives of `f`
-  up to order `k + 1` bounds those of `y ↦ Df(y) v` up to order `k`.
-* `ContDiff.exists_bound_iteratedFDeriv_fderiv_apply`: the same with a separate bound for each
-  order.
-* `ContDiff.norm_iteratedFDeriv_clm_fderiv_apply_le`,
-  `ContDiff.norm_iteratedFDeriv_clm_fderiv_comp_apply_le`: bounds on the derivatives of
-  `y ↦ A (Df(y) v)` and, by Faà di Bruno's formula, of `x ↦ A (Df(φ x) v)`, from bounds on the
-  derivatives of positive order of `f` and `φ`.
-* `ContDiff.ofReal_fderiv_apply`, `ContDiff.norm_iteratedFDeriv_ofReal_fderiv_apply_le`: the
-  directional derivative `y ↦ DΦ(y) v` of a real function `Φ`, viewed as a complex function, is
-  smooth, with derivatives bounded by those of `Φ`.
-* `ContDiffAt.iteratedFDeriv_fderiv_apply_eq_iteratedFDeriv_snoc`: the pointwise form
-  `Dⁱ (y ↦ Df(y) v) (x) m = D^{i+1} f (x) (m, v)`, with `v` in the last slot.
-* `ContDiff.holderWith_iteratedFDeriv_fderiv_apply`: if `D^{k+1} f` is `r`-Hölder with constant
-  `H`, then `D^k (y ↦ Df(y) v)` is `r`-Hölder with constant `H ‖v‖`.
-* `TauCeti.tsupport_sub_sub_add_fderiv_subset`: the support of the first-order Taylor remainder.
-* `HasCompactSupport.exists_norm_iteratedFDeriv_sub_sub_add_fderiv_le`: the uniform estimate on
-  the derivatives of the first-order Taylor remainder.
-* `HasCompactSupport.exists_norm_iteratedFDeriv_prod_right_sub_sub_le`: the same estimate for the
-  Taylor remainder in a parameter.
+* {forward}`ContDiff.iteratedFDeriv_fderiv_apply`: $`D^i(y \mapsto Df(y)(v)) = D(D^i f)(\cdot)(v)`.
+* {forward}`ContDiff.norm_iteratedFDeriv_fderiv_apply_le`:
+  $`\|D^i(y \mapsto Df(y)(v))\| \le \|D^{i+1} f\| \, \|v\|`.
+* {forward}`ContDiff.norm_iteratedFDeriv_fderiv_apply_le_of_forall_le`: a bound on the derivatives
+  of $`f` up to order $`k + 1` bounds those of $`y \mapsto Df(y)(v)` up to order $`k`.
+* {forward}`ContDiff.exists_bound_iteratedFDeriv_fderiv_apply`: the same with a separate bound for
+  each order.
+* {forward}`ContDiff.norm_iteratedFDeriv_clm_fderiv_apply_le`,
+  {forward}`ContDiff.norm_iteratedFDeriv_clm_fderiv_comp_apply_le`: bounds on the derivatives of
+  $`y \mapsto A(Df(y)(v))` and, by Faà di Bruno's formula, of $`x \mapsto A(Df(\varphi(x))(v))`,
+  from bounds on the derivatives of positive order of $`f` and $`\varphi`.
+* {forward}`ContDiff.ofReal_fderiv_apply`,
+  {forward}`ContDiff.norm_iteratedFDeriv_ofReal_fderiv_apply_le`: the directional derivative
+  $`y \mapsto D\Phi(y)(v)` of a real function $`\Phi`, viewed as a complex function, is smooth, with
+  derivatives bounded by those of $`\Phi`.
+* {forward}`ContDiffAt.iteratedFDeriv_fderiv_apply_eq_iteratedFDeriv_snoc`: the pointwise form
+  $`D^i(y \mapsto Df(y)(v))(x)(m) = D^{i+1} f(x)(m, v)`, with $`v` in the last slot.
+* {forward}`ContDiff.holderWith_iteratedFDeriv_fderiv_apply`: if $`D^{k+1} f` is $`r`-Hölder with
+  constant $`H`, then $`D^k(y \mapsto Df(y)(v))` is $`r`-Hölder with constant $`H \|v\|`.
+* {forward}`TauCeti.tsupport_sub_sub_add_fderiv_subset`: the support of the first-order Taylor
+  remainder.
+* {forward}`HasCompactSupport.exists_norm_iteratedFDeriv_sub_sub_add_fderiv_le`: the uniform
+  estimate on the derivatives of the first-order Taylor remainder.
+* {forward}`HasCompactSupport.exists_norm_iteratedFDeriv_prod_right_sub_sub_le`: the same estimate
+  for the Taylor remainder in a parameter.
 -/
 
 public section
@@ -68,9 +76,10 @@ public section
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Iterated derivatives commute with a directional derivative.** For a map which is
-`C^{minSmoothness 𝕜 (i + 1)}` (so `C^{i+1}` over `ℝ` or `ℂ`), the `i`-th iterated derivative of
-`y ↦ Df(y) v` is the derivative of `Dⁱ f` in the direction `v`. -/
+/-- *Iterated derivatives commute with a directional derivative.* For a map which is
+$`C^{\operatorname{minSmoothness}(\mathbb{k}, i + 1)}` (so $`C^{i+1}` over $`\mathbb{R}` or
+$`\mathbb{C}`), the {lean}`i`-th iterated derivative of $`y \mapsto Df(y)(v)` is the derivative of
+$`D^i f` in the direction {lean}`v`. -/
 theorem ContDiff.iteratedFDeriv_fderiv_apply {n : WithTop ℕ∞} {f : E → F} (hf : ContDiff 𝕜 n f)
     {i : ℕ} (hi : minSmoothness 𝕜 (i + 1) ≤ n) (v x : E) :
     iteratedFDeriv 𝕜 i (fun y ↦ fderiv 𝕜 f y v) x = fderiv 𝕜 (iteratedFDeriv 𝕜 i f) x v := by
@@ -107,16 +116,17 @@ theorem ContDiff.iteratedFDeriv_fderiv_apply {n : WithTop ℕ∞} {f : E → F} 
     rw [TauCeti.fderiv_clm_apply_const_apply hD]
     exact (hg.contDiffAt (x := x)).isSymmSndFDerivAt le_rfl w v
 
-/-- The `i`-th iterated derivative of a directional derivative `y ↦ Df(y) v` is bounded by the
-`(i + 1)`-th iterated derivative of `f`: `‖Dⁱ (y ↦ Df(y) v) (x)‖ ≤ ‖D^{i+1} f (x)‖ ‖v‖`. -/
+/-- The {lean}`i`-th iterated derivative of a directional derivative $`y \mapsto Df(y)(v)` is
+bounded by the $`(i + 1)`-th iterated derivative of {lean}`f`:
+$`\|D^i(y \mapsto Df(y)(v))(x)\| \le \|D^{i+1} f(x)\| \, \|v\|`. -/
 theorem ContDiff.norm_iteratedFDeriv_fderiv_apply_le {n : WithTop ℕ∞} {f : E → F}
     (hf : ContDiff 𝕜 n f) {i : ℕ} (hi : minSmoothness 𝕜 (i + 1) ≤ n) (v x : E) :
     ‖iteratedFDeriv 𝕜 i (fun y ↦ fderiv 𝕜 f y v) x‖ ≤ ‖iteratedFDeriv 𝕜 (i + 1) f x‖ * ‖v‖ :=
   ((hf.of_le (le_minSmoothness.trans hi)).contDiffOn.norm_iteratedFDeriv_fderiv_apply_le
     isOpen_univ v le_rfl (Set.mem_univ x)).trans_eq (mul_comm _ _)
 
-/-- A uniform bound `C` on the iterated derivatives of `f` up to order `k + 1` bounds those of a
-directional derivative `y ↦ Df(y) v` up to order `k` by `C ‖v‖`. -/
+/-- A uniform bound {lean}`C` on the iterated derivatives of {lean}`f` up to order $`k + 1` bounds
+those of a directional derivative $`y \mapsto Df(y)(v)` up to order {lean}`k` by $`C \|v\|`. -/
 theorem ContDiff.norm_iteratedFDeriv_fderiv_apply_le_of_forall_le {n : WithTop ℕ∞} {f : E → F}
     (hf : ContDiff 𝕜 n f) {k : ℕ} (hk : minSmoothness 𝕜 (k + 1) ≤ n) {C : ℝ}
     (hC : ∀ i ≤ k + 1, ∀ x, ‖iteratedFDeriv 𝕜 i f x‖ ≤ C) (v : E) :
@@ -124,8 +134,8 @@ theorem ContDiff.norm_iteratedFDeriv_fderiv_apply_le_of_forall_le {n : WithTop �
   (hf.norm_iteratedFDeriv_fderiv_apply_le ((minSmoothness_monotone (by gcongr)).trans hk) v x).trans
     (mul_le_mul_of_nonneg_right (hC (i + 1) (by omega) x) (norm_nonneg v))
 
-/-- Bounds on the iterated derivatives of `f` up to order `k + 1`, one for each order, give bounds
-on those of a directional derivative `y ↦ Df(y) v` up to order `k`. -/
+/-- Bounds on the iterated derivatives of {lean}`f` up to order $`k + 1`, one for each order, give
+bounds on those of a directional derivative $`y \mapsto Df(y)(v)` up to order {lean}`k`. -/
 theorem ContDiff.exists_bound_iteratedFDeriv_fderiv_apply {n : WithTop ℕ∞} {f : E → F}
     (hf : ContDiff 𝕜 n f) {k : ℕ} (hk : minSmoothness 𝕜 (k + 1) ≤ n)
     (hbd : ∀ i ≤ k + 1, ∃ C, ∀ x, ‖iteratedFDeriv 𝕜 i f x‖ ≤ C) (v : E) :
@@ -135,8 +145,9 @@ theorem ContDiff.exists_bound_iteratedFDeriv_fderiv_apply {n : WithTop ℕ∞} {
   exact ⟨C * ‖v‖, fun x ↦ (hf.norm_iteratedFDeriv_fderiv_apply_le
     ((minSmoothness_monotone (by gcongr)).trans hk) v x).trans (by gcongr; exact hC x)⟩
 
-/-- A uniform bound `L` on the iterated derivatives of `f` of orders `1` to `k + 1` bounds those of
-`y ↦ A (Df(y) v)` up to order `k` by `‖A‖ L ‖v‖`, for a continuous linear map `A`. -/
+/-- A uniform bound {lean}`L` on the iterated derivatives of {lean}`f` of orders $`1` to $`k + 1`
+bounds those of $`y \mapsto A(Df(y)(v))` up to order {lean}`k` by $`\|A\| L \|v\|`, for a continuous
+linear map {lean}`A`. -/
 theorem ContDiff.norm_iteratedFDeriv_clm_fderiv_apply_le {G : Type*} [NormedAddCommGroup G]
     [NormedSpace 𝕜 G] {n : WithTop ℕ∞} {f : E → F} (hf : ContDiff 𝕜 n f) {k : ℕ}
     (hk : minSmoothness 𝕜 (k + 1) ≤ n) (A : F →L[𝕜] G) {L : ℝ}
@@ -150,10 +161,10 @@ theorem ContDiff.norm_iteratedFDeriv_clm_fderiv_apply_le {G : Type*} [NormedAddC
   exact (hf.norm_iteratedFDeriv_fderiv_apply_le ((minSmoothness_monotone (by gcongr)).trans hk)
     v x).trans (mul_le_mul_of_nonneg_right (hL (i + 1) (by omega) (by omega) x) (norm_nonneg v))
 
-/-- **Faà di Bruno's bound for a directional derivative along a map.** Uniform bounds `K` on the
-iterated derivatives of `φ` of orders `1` to `k` and `L` on those of `f` of orders `1` to `k + 1`
-bound those of `x ↦ A (Df(φ x) v)` up to order `k` by `k! ‖A‖ L ‖v‖ max(1, K)ᵏ`, for a continuous
-linear map `A`. -/
+/-- *Faà di Bruno's bound for a directional derivative along a map.* Uniform bounds {lean}`K` on the
+iterated derivatives of {lean}`φ` of orders $`1` to {lean}`k` and {lean}`L` on those of {lean}`f` of
+orders $`1` to $`k + 1` bound those of $`x \mapsto A(Df(\varphi(x))(v))` up to order {lean}`k` by
+$`k! \|A\| L \|v\| \max(1, K)^k`, for a continuous linear map {lean}`A`. -/
 theorem ContDiff.norm_iteratedFDeriv_clm_fderiv_comp_apply_le {D G : Type*}
     [NormedAddCommGroup D] [NormedSpace 𝕜 D] [NormedAddCommGroup G] [NormedSpace 𝕜 G]
     {n : WithTop ℕ∞} {f : E → F} {φ : D → E} (hf : ContDiff 𝕜 n f) (hφ : ContDiff 𝕜 n φ) {k : ℕ}
@@ -180,14 +191,15 @@ section OfReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {n m : WithTop ℕ∞} {Φ : E → ℝ}
 
-/-- The directional derivative `y ↦ DΦ(y) v` of a `C^n` real function `Φ`, viewed as a complex
-function, is `C^m` for `m + 1 ≤ n`. -/
+/-- The directional derivative $`y \mapsto D\Phi(y)(v)` of a $`C^n` real function {lean}`Φ`, viewed
+as a complex function, is $`C^m` for $`m + 1 \le n`. -/
 theorem ContDiff.ofReal_fderiv_apply (hΦ : ContDiff ℝ n Φ) (hmn : m + 1 ≤ n) (v : E) :
     ContDiff ℝ m fun y ↦ ((fderiv ℝ Φ y v : ℝ) : ℂ) :=
   Complex.ofRealCLM.contDiff.comp ((hΦ.fderiv_right hmn).clm_apply contDiff_const)
 
-/-- The derivatives of the directional derivative `y ↦ DΦ(y) v` of a real function `Φ`, viewed as
-a complex function, are bounded by those of `Φ`: `‖Dⁱ (y ↦ DΦ(y) v) (x)‖ ≤ ‖D^{i+1} Φ (x)‖ ‖v‖`. -/
+/-- The derivatives of the directional derivative $`y \mapsto D\Phi(y)(v)` of a real function
+{lean}`Φ`, viewed as a complex function, are bounded by those of {lean}`Φ`:
+$`\|D^i(y \mapsto D\Phi(y)(v))(x)\| \le \|D^{i+1} \Phi(x)\| \, \|v\|`. -/
 theorem ContDiff.norm_iteratedFDeriv_ofReal_fderiv_apply_le (hΦ : ContDiff ℝ n Φ) {i : ℕ}
     (hi : i + 1 ≤ n) (v x : E) :
     ‖iteratedFDeriv ℝ i (fun y ↦ ((fderiv ℝ Φ y v : ℝ) : ℂ)) x‖ ≤
@@ -201,7 +213,7 @@ theorem ContDiff.norm_iteratedFDeriv_ofReal_fderiv_apply_le (hΦ : ContDiff ℝ 
 
 end OfReal
 
-/-- At a point where a bilinear-map family is `C^{k+1}`, evaluating its directional derivative
+/-- At a point where a bilinear-map family is $`C^{k+1}`, evaluating its directional derivative
 on fixed vectors costs the product of the three vector norms. -/
 theorem ContDiffAt.norm_iteratedFDeriv_fderiv_apply_apply_apply_le
     {X Y : Type*} [NormedAddCommGroup X] [NormedSpace 𝕜 X]
@@ -223,11 +235,11 @@ theorem ContDiffAt.norm_iteratedFDeriv_fderiv_apply_apply_apply_le
         (mul_le_mul_of_nonneg_left h₁ (norm_nonneg v))) (norm_nonneg w))
     _ = _ := by ring
 
-/-- **The innermost derivative of an iterated derivative.** If `f` is `C^{k+1}` at `x`, the `k`-th
-iterated derivative of the directional derivative `y ↦ Df(y) v` at `x` is the `(k + 1)`-th
-iterated derivative of `f` at `x` with `v` in the last slot. Unlike
-`ContDiff.iteratedFDeriv_fderiv_apply`, this needs smoothness only at `x` and no symmetry of
-derivatives. -/
+/-- *The innermost derivative of an iterated derivative.* If {lean}`f` is $`C^{k+1}` at {lean}`x`,
+the {lean}`k`-th iterated derivative of the directional derivative $`y \mapsto Df(y)(v)` at
+{lean}`x` is the $`(k + 1)`-th iterated derivative of {lean}`f` at {lean}`x` with {lean}`v` in the
+last slot. Unlike {name}`ContDiff.iteratedFDeriv_fderiv_apply`, this needs smoothness only at
+{lean}`x` and no symmetry of derivatives. -/
 theorem ContDiffAt.iteratedFDeriv_fderiv_apply_eq_iteratedFDeriv_snoc {f : E → F} {x : E}
     {k : ℕ} (hf : ContDiffAt 𝕜 (k + 1) f x) (v : E) (m : Fin k → E) :
     iteratedFDeriv 𝕜 k (fun y ↦ fderiv 𝕜 f y v) x m =
@@ -240,9 +252,9 @@ theorem ContDiffAt.iteratedFDeriv_fderiv_apply_eq_iteratedFDeriv_snoc {f : E →
   simp
 
 open scoped NNReal in
-/-- **Hölder continuity passes to a directional derivative.** If `f` is `C^{k+1}` and its
-`(k + 1)`-th iterated derivative is `r`-Hölder with constant `H`, then the `k`-th iterated
-derivative of `y ↦ Df(y) v` is `r`-Hölder with constant `H ‖v‖₊`. -/
+/-- *Hölder continuity passes to a directional derivative.* If {lean}`f` is $`C^{k+1}` and its
+$`(k + 1)`-th iterated derivative is {lean}`r`-Hölder with constant {lean}`H`, then the {lean}`k`-th
+iterated derivative of $`y \mapsto Df(y)(v)` is {lean}`r`-Hölder with constant {lean}`H * ‖v‖₊`. -/
 theorem ContDiff.holderWith_iteratedFDeriv_fderiv_apply {f : E → F} {k : ℕ}
     (hf : ContDiff 𝕜 (k + 1) f) {H r : ℝ≥0} (hH : HolderWith H r (iteratedFDeriv 𝕜 (k + 1) f))
     (v : E) : HolderWith (H * ‖v‖₊) r (iteratedFDeriv 𝕜 k fun y ↦ fderiv 𝕜 f y v) := by
@@ -267,8 +279,8 @@ theorem ContDiff.holderWith_iteratedFDeriv_fderiv_apply {f : E → F} {k : ℕ}
 
 namespace TauCeti
 
-/-- The first-order Taylor remainder `z ↦ f (z - h) - f z + Df(z) h` is supported in every closed
-`δ`-thickening of the support of `f` with `‖h‖ ≤ δ`. -/
+/-- The first-order Taylor remainder $`z \mapsto f(z - h) - f(z) + Df(z)(h)` is supported in every
+closed {lean}`δ`-thickening of the support of {lean}`f` with $`\|h\| \le \delta`. -/
 theorem tsupport_sub_sub_add_fderiv_subset (f : E → F) {h : E} {δ : ℝ} (hh : ‖h‖ ≤ δ) :
     (tsupport fun z ↦ f (z - h) - f z + fderiv 𝕜 f z h) ⊆ Metric.cthickening δ (tsupport f) := by
   refine closure_minimal (Function.support_subset_iff'.2 fun z hz ↦ ?_) Metric.isClosed_cthickening
@@ -281,9 +293,10 @@ theorem tsupport_sub_sub_add_fderiv_subset (f : E → F) {h : E} {δ : ℝ} (hh 
 
 end TauCeti
 
-/-- **Uniform first-order Taylor estimate for all derivatives.** If `f` is `C^{i+1}` with compact
-support, then the `i`-th derivative of the first-order Taylor remainder
-`z ↦ f (z - h) - f z + Df(z) h` is `o(‖h‖)` as `h → 0`, uniformly on the whole space. -/
+/-- *Uniform first-order Taylor estimate for all derivatives.* If {lean}`f` is $`C^{i+1}` with
+compact support, then the {lean}`i`-th derivative of the first-order Taylor remainder
+$`z \mapsto f(z - h) - f(z) + Df(z)(h)` is $`o(\|h\|)` as $`h \to 0`, uniformly on the whole space.
+-/
 theorem HasCompactSupport.exists_norm_iteratedFDeriv_sub_sub_add_fderiv_le
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
     [NormedSpace ℝ F] {n : WithTop ℕ∞} {f : E → F} (hfc : HasCompactSupport f)
@@ -314,10 +327,10 @@ theorem HasCompactSupport.exists_norm_iteratedFDeriv_sub_sub_add_fderiv_le
     (by rwa [Metric.mem_ball, dist_eq_norm, sub_sub_cancel_left, norm_neg])
   simpa only [sub_sub_cancel_left, map_neg, sub_neg_eq_add, norm_neg] using hmv
 
-/-- **Uniform first-order Taylor estimate in a parameter.** If `g : P × E → F` is `C^{i+1}` with
-compact support, then the `i`-th derivative in the second variable of the first-order Taylor
-remainder `x ↦ g (p + h, x) - g (p, x) - Dg(p, x) (h, 0)` in the first variable is `o(‖h‖)` as
-`h → 0`, uniformly on the whole space. -/
+/-- *Uniform first-order Taylor estimate in a parameter.* If $`g : P \times E \to F` is $`C^{i+1}`
+with compact support, then the {lean}`i`-th derivative in the second variable of the first-order
+Taylor remainder $`x \mapsto g(p + h, x) - g(p, x) - Dg(p, x)(h, 0)` in the first variable is
+$`o(\|h\|)` as $`h \to 0`, uniformly on the whole space. -/
 theorem HasCompactSupport.exists_norm_iteratedFDeriv_prod_right_sub_sub_le
     {P E F : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] {n : WithTop ℕ∞}

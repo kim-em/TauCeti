@@ -14,14 +14,16 @@ import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.MeanValue
 
+set_option doc.verso true
+
 /-!
 # Differentiable maps with constant derivative in one direction
 
-If a differentiable map `f` has the same derivative `w` in the direction `v` at every point,
-then it moves along every line `t ↦ p + t • v` by the affine amount `t • w`; this holds over
-`ℝ` and `ℂ` (any `RCLike` field). For a function of one variable, taking `v = 1` says that a
-function whose `deriv` is constant is affine. Dually, a map which is even along a real line has
-zero derivative in that direction.
+If a differentiable map $`f` has the same derivative $`w` in the direction $`v` at every point, then
+it moves along every line $`t \mapsto p + t \cdot v` by the affine amount $`t \cdot w`; this holds
+over $`\mathbb{R}` and $`\mathbb{C}` (any {name}`RCLike` field). For a function of one variable,
+taking $`v = 1` says that a function whose {name}`deriv` is constant is affine. Dually, a map which
+is even along a real line has zero derivative in that direction.
 -/
 
 public section
@@ -33,8 +35,8 @@ section RCLike
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- A differentiable map whose derivative in the direction `v` is `w` at every point satisfies
-`f (p + t • v) = f p + t • w`. -/
+/-- A differentiable map whose derivative in the direction {lean}`v` is {lean}`w` at every point
+satisfies {lean}`f (p + t • v) = f p + t • w`. -/
 theorem apply_add_smul_eq_of_fderiv_apply_eq {f : E → F} (hf : Differentiable 𝕜 f) {v : E} {w : F}
     (hd : ∀ q, fderiv 𝕜 f q v = w) (p : E) (t : 𝕜) : f (p + t • v) = f p + t • w := by
   have hl (s : 𝕜) : HasDerivAt (fun s : 𝕜 => f (p + s • v) - s • w) 0 s := by
@@ -55,8 +57,8 @@ end RCLike
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- The derivative of a function in a direction along which it is even vanishes: the function
-`t ↦ f (x + t • v)` has the same value at `t` and `-t`. If `f` is not differentiable at `x`, then
-`fderiv` is zero by convention. -/
+$`t \mapsto f (x + t \cdot v)` has the same value at $`t` and $`-t`. If {lean}`f` is not
+differentiable at {lean}`x`, then {name}`fderiv` is zero by convention. -/
 theorem fderiv_apply_eq_zero_of_apply_add_smul_neg {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] {f : E → G} {x : E} (v : E)
     (h : ∀ t : ℝ, f (x + t • v) = f (x + (-t) • v)) : fderiv ℝ f x v = 0 := by

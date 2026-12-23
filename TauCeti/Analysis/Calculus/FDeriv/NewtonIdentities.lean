@@ -7,35 +7,38 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
 import TauCeti.RingTheory.MvPolynomial.Symmetric.NewtonIdentities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of the Newton coefficients of a family of moments
 
-Let `M₁, M₂, … : E → 𝔸` be differentiable functions, for instance the moments `M_k(z) = ∫ Wᵏ dμ_z`
-of a smooth family of measures, and let `b₀ = 1, b₁, b₂, …` be their Newton coefficients, defined
-pointwise by Newton's recursion
+Let $`M_1, M_2, \ldots : E \to \mathbb{A}` be differentiable functions, for instance the moments
+$`M_k(z) = \int W^k \, d\mu_z` of a smooth family of measures, and let $`b_0 = 1, b_1, b_2, \ldots`
+be their Newton coefficients, defined pointwise by Newton's recursion
 
-`j b_j = ∑_{k=1}^{j} (-1)^(k-1) b_{j-k} M_k`.
+$`j b_j = \sum_{k=1}^j (-1)^{k-1} b_{j-k} M_k`.
 
-When the `M_k` are the power sums of a multiset of points, the `b_j` are its elementary symmetric
+When the $`M_k` are the power sums of a multiset of points, the $`b_j` are its elementary symmetric
 functions, the coefficients of the monic polynomial with those points as roots. This file shows
-that the `b_j` are differentiable and computes their derivative:
+that the $`b_j` are differentiable and computes their derivative:
 
-`D b_j = ∑_{k=1}^{j} (-1)^(k-1) (b_{j-k} / k) D M_k`.
+$`D b_j = \sum_{k=1}^j (-1)^{k-1} (b_{j-k} / k) D M_k`.
 
-The algebra is `TauCeti.newton_variation_eq_sum`, applied to the derivatives at a point, which
-live in the torsion-free `𝔸`-module `E →L[𝕜] 𝔸`. Only a neighbourhood of the point matters, so
-the recursion is assumed near it.
+The algebra is {name}`TauCeti.newton_variation_eq_sum`, applied to the derivatives at a point, which
+live in the torsion-free $`\mathbb{A}`-module the space of continuous $`\Bbbk`-linear maps from $`E`
+to $`\mathbb{A}`. Only a neighbourhood of the point matters, so the recursion is assumed near it.
 
 ## Main results
 
-* `TauCeti.differentiableAt_of_newton`: the Newton coefficients of differentiable functions are
-  differentiable.
-* `TauCeti.hasFDerivAt_of_newton`: their derivative.
+* {forward}`TauCeti.differentiableAt_of_newton`: the Newton coefficients of differentiable functions
+  are differentiable.
+* {forward}`TauCeti.hasFDerivAt_of_newton`: their derivative.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -49,8 +52,9 @@ variable {𝕜 𝔸 E : Type*} [NontriviallyNormedField 𝕜] [NormedField 𝔸]
   [NormedAlgebra 𝕜 𝔸] [NormedAddCommGroup E] [NormedSpace 𝕜 E] {b M : ℕ → E → 𝔸} {x : E}
   {j : ℕ}
 
-/-- The Newton coefficients `b_j` of functions `M_k` differentiable at `x`, defined near `x` by
-`b₀ = 1` and `i b_i = ∑_{k=1}^{i} (-1)^(k-1) b_{i-k} M_k`, are differentiable at `x`. -/
+/-- The Newton coefficients $`b_j` of functions $`M_k` differentiable at {lean}`x`, defined near
+{lean}`x` by $`b_0 = 1` and $`i b_i = \sum_{k=1}^i (-1)^{k-1} b_{i-k} M_k`, are differentiable at
+{lean}`x`. -/
 theorem differentiableAt_of_newton (hb₀ : b 0 =ᶠ[𝓝 x] 1)
     (hb : ∀ i ≤ j, ∀ᶠ y in 𝓝 x,
       (i : 𝔸) * b i y = ∑ k ∈ Icc 1 i, (-1) ^ (k - 1) * b (i - k) y * M k y)
@@ -73,11 +77,11 @@ theorem differentiableAt_of_newton (hb₀ : b 0 =ᶠ[𝓝 x] 1)
   dsimp only
   rw [← hy, inv_mul_cancel_left₀ hj']
 
-/-- **The derivative of the Newton coefficients.** If `M_k` is differentiable at `x` for
-`1 ≤ k ≤ j`, and near `x` the functions `b_i` satisfy `b₀ = 1` and Newton's recursion
-`i b_i = ∑_{k=1}^{i} (-1)^(k-1) b_{i-k} M_k` for `i ≤ j`, then
+/-- *The derivative of the Newton coefficients.* If $`M_k` is differentiable at {lean}`x` for
+$`1 \le k \le j`, and near {lean}`x` the functions $`b_i` satisfy $`b_0 = 1` and Newton's recursion
+$`i b_i = \sum_{k=1}^i (-1)^{k-1} b_{i-k} M_k` for $`i \le j`, then
 
-`D b_j(x) = ∑_{k=1}^{j} (-1)^(k-1) (b_{j-k}(x) / k) D M_k(x)`. -/
+$`D b_j(x) = \sum_{k=1}^j (-1)^{k-1} (b_{j-k}(x) / k) D M_k(x)`. -/
 theorem hasFDerivAt_of_newton (hb₀ : b 0 =ᶠ[𝓝 x] 1)
     (hb : ∀ i ≤ j, ∀ᶠ y in 𝓝 x,
       (i : 𝔸) * b i y = ∑ k ∈ Icc 1 i, (-1) ^ (k - 1) * b (i - k) y * M k y)

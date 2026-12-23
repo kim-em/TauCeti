@@ -11,21 +11,23 @@ import TauCeti.Analysis.CStarAlgebra.Representation.Compression
 import TauCeti.Analysis.CStarAlgebra.Representation.GNS
 import Mathlib.Analysis.CStarAlgebra.Hom
 
+set_option doc.verso true
+
 /-!
-# Universal C*-seminorms of star algebras
+# Universal C\*-seminorms of star algebras
 
 For a complex star algebra whose Hilbert-space representation seminorms are bounded above,
-their supremum is the least bound for representations into C*-algebras in any universe.
+their supremum is the least bound for representations into C\*-algebras in any universe.
 Compression to small invariant subspaces removes the universe restriction, and the faithful
-Gelfand–Naimark representation handles arbitrary C*-algebra targets.
+Gelfand–Naimark representation handles arbitrary C\*-algebra targets.
 
 This applies to star algebras with uniformly bounded representations, such as free group
 algebras and the compact quantum coordinate algebra.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*,
-  II.8.3.1–II.8.3.2, for universal C*-algebras on generators and relations.
+* B. Blackadar, _Operator Algebras: Theory of C\*-Algebras and von Neumann Algebras_,
+  II.8.3.1–II.8.3.2, for universal C\*-algebras on generators and relations.
 -/
 
 public noncomputable section
@@ -50,7 +52,7 @@ theorem mem_representationSeminorms_iff {p : Seminorm ℂ A} :
         p = (normSeminorm ℂ (H →L[ℂ] H)).comp (ρ : A →ₗ[ℂ] (H →L[ℂ] H)) :=
   Iff.rfl
 
-/-- The supremum of representation seminorms. Its universal bounds and C*-laws require
+/-- The supremum of representation seminorms. Its universal bounds and C\*-laws require
 that the representation seminorms be bounded above. -/
 def universalSeminorm : Seminorm ℂ A :=
   sSup (representationSeminorms A)
@@ -86,7 +88,7 @@ theorem norm_le_universalSeminorm {H : Type*} [NormedAddCommGroup H]
   rw [← ρ.apply_compression_apply V hV, V.norm_map, V.norm_map]
   exact (ρ.compression V hV x).le_of_opNorm_le hK η
 
-/-- The universal seminorm bounds star homomorphisms into C*-algebras in every universe. -/
+/-- The universal seminorm bounds star homomorphisms into C\*-algebras in every universe. -/
 theorem norm_apply_le_universalSeminorm {B : Type*} [CStarAlgebra B]
     (φ : A →⋆ₐ[ℂ] B) (x : A) : ‖φ x‖ ≤ universalSeminorm A x := by
   obtain ⟨H, _, _, _, π, hπ⟩ := exists_faithful_representation B
@@ -114,7 +116,7 @@ theorem universalSeminorm_one_le : universalSeminorm A 1 ≤ 1 :=
     rw [map_one]
     exact CStarRing.norm_le_one_of_mem_unitary (one_mem (unitary (H →L[ℂ] H)))
 
-/-- A representation into a nontrivial C*-algebra ensures that the unit has seminorm one. -/
+/-- A representation into a nontrivial C\*-algebra ensures that the unit has seminorm one. -/
 theorem universalSeminorm_one {B : Type*} [CStarAlgebra B] [Nontrivial B]
     (φ : A →⋆ₐ[ℂ] B) : universalSeminorm A 1 = 1 :=
   le_antisymm (universalSeminorm_one_le hA) (by
@@ -139,7 +141,7 @@ theorem universalSeminorm_star (x : A) :
     universalSeminorm A (star x) = universalSeminorm A x :=
   Seminorm.sSup_star hA (fun _ ⟨_, _, _, _, ρ, hp⟩ x => by simp [hp, map_star]) x
 
-/-- The universal seminorm satisfies the C*-identity. -/
+/-- The universal seminorm satisfies the C\*-identity. -/
 theorem universalSeminorm_star_mul_self (x : A) :
     universalSeminorm A (star x * x) = universalSeminorm A x * universalSeminorm A x :=
   Seminorm.sSup_star_mul_self hA (fun _ ⟨_, _, _, _, ρ, hp⟩ x => by

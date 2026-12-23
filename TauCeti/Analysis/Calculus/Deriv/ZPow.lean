@@ -7,21 +7,24 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.ZPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of integer powers and reciprocal powers
 
-This file extends `Mathlib.Analysis.Calculus.Deriv.ZPow` with the derivative rule
-`HasDerivAt.const_div_pow` for `y ↦ c / f y ^ m`, giving derivative
-`-(m : 𝕜) * c * f' / f x ^ (m + 1)` whenever `f` has derivative `f'` at `x` and `f x ≠ 0`, and
-with the derivative `TauCeti.hasDerivAt_neg_zpow` of `y ↦ (-y) ^ m`, which is
-`-(m * (-x) ^ (m - 1))` under the hypothesis of Mathlib's `hasDerivAt_zpow`.
+This file extends {module}`Mathlib.Analysis.Calculus.Deriv.ZPow` with the derivative rule
+{forward}`HasDerivAt.const_div_pow` for $`y \mapsto c / f y^m`, giving derivative
+$`-(m : \mathbb{k}) \cdot c \cdot f' / f(x)^{m + 1}` whenever $`f` has derivative $`f'` at $`x` and
+$`f x \ne 0`, and with the derivative {forward}`TauCeti.hasDerivAt_neg_zpow` of $`y \mapsto (-y)^m`,
+which is $`-(m \cdot (-x)^{m - 1})` under the hypothesis of Mathlib's {name}`hasDerivAt_zpow`.
 -/
 
 public section
 
-/-- If `f` has derivative `f'` at `x` and `f x ≠ 0`, then `y ↦ c / f y ^ m` has derivative
-`-(m : 𝕜) * c * f' / f x ^ (m + 1)` at `x`. -/
+/-- If {lean}`f` has derivative {lean}`f'` at {lean}`x` and {lean}`f x ≠ 0`, then
+$`y \mapsto c / f y^m` has derivative {lean}`-(m : 𝕜) * c * f' / f x ^ (m + 1)` at {lean}`x`. -/
 theorem HasDerivAt.const_div_pow {𝕜' 𝕜 : Type*} [NontriviallyNormedField 𝕜']
     [NontriviallyNormedField 𝕜] [NormedAlgebra 𝕜' 𝕜] {f : 𝕜' → 𝕜} {f' : 𝕜} {x : 𝕜'}
     (hf : HasDerivAt f f' x) (hfx : f x ≠ 0) (c : 𝕜) (m : ℕ) :
@@ -36,7 +39,8 @@ theorem HasDerivAt.const_div_pow {𝕜' 𝕜 : Type*} [NontriviallyNormedField �
 
 namespace TauCeti
 
-/-- The derivative of `y ↦ (-y) ^ m` at `x` is `-(m * (-x) ^ (m - 1))`, when `x ≠ 0` or `0 ≤ m`. -/
+/-- The derivative of $`y \mapsto (-y)^m` at {lean}`x` is $`-(m \cdot (-x)^{m - 1})`, when
+$`x \ne 0` or $`0 \le m`. -/
 theorem hasDerivAt_neg_zpow {𝕜 : Type*} [NontriviallyNormedField 𝕜] (m : ℤ) {x : 𝕜}
     (h : x ≠ 0 ∨ 0 ≤ m) : HasDerivAt (fun y : 𝕜 ↦ (-y) ^ m) (-(m * (-x) ^ (m - 1))) x := by
   have hd := (hasDerivAt_zpow m (-x) (h.imp_left neg_ne_zero.mpr)).comp x (hasDerivAt_neg x)

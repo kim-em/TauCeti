@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import TauCeti.Analysis.Holder.Interpolation
 
+set_option doc.verso true
+
 /-!
 # Hölder control and locally uniform derivative limits
 
@@ -17,12 +19,14 @@ This Cauchy conclusion does not require a complete codomain. If the derivatives 
 already have a limit, that limit is the derivative of the limiting function; this identification
 needs neither finite dimensionality nor completeness.
 
-Combining these results in a complete codomain gives pointwise convergence to the derivative.
-An eventual derivative norm bound at a fixed point also passes to the limit. All families are
-indexed by arbitrary nontrivial filters, allowing small nonzero difference-quotient parameters.
-These first-derivative results supply the C¹ and C² upgrades in `ContDiff/HessianLimit.lean`.
+Combining these results in a complete codomain gives pointwise convergence to the derivative. An
+eventual derivative norm bound at a fixed point also passes to the limit. All families are indexed
+by arbitrary nontrivial filters, allowing small nonzero difference-quotient parameters. These
+first-derivative results supply the C¹ and C² upgrades in
+{module -checked}`TauCeti.Analysis.Calculus.ContDiff.HessianLimit`.
 
-The proofs are adapted from the [KLS formalization](https://github.com/human-ai-mathematics/kls-lean/blob/e60bc39b18ef691263c66e2dba8d64726f18060d/formalization/FunctionalInequalities/Analysis/IteratedDerivative/QuotientLimit.lean).
+The proofs are adapted from the [KLS
+formalization](https://github.com/human-ai-mathematics/kls-lean/blob/e60bc39b18ef691263c66e2dba8d64726f18060d/formalization/FunctionalInequalities/Analysis/IteratedDerivative/QuotientLimit.lean).
 -/
 
 public section

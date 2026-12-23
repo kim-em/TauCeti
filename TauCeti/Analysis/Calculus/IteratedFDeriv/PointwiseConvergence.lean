@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 
+set_option doc.verso true
+
 /-!
 # Pointwise convergence of iterated derivatives
 

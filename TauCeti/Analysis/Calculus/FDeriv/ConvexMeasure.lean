@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Congr
 public import TauCeti.Analysis.Convex.Measure
 
+set_option doc.verso true
+
 /-!
 # Within derivatives on convex sets up to Haar-null sets
 

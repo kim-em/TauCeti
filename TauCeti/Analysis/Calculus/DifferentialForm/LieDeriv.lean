@@ -9,40 +9,47 @@ public import Mathlib.Analysis.Calculus.DifferentialForm.Basic
 public import Mathlib.Analysis.Calculus.VectorField
 import Mathlib.Analysis.Calculus.FDeriv.ContinuousAlternatingMap
 import TauCeti.Analysis.Normed.Module.Alternating.Uncurry.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie derivative of differential forms on normed spaces
 
-The Lie derivative of a differential form `ω : E → E [⋀^Fin k]→L[𝕜] F` along a vector field
-`V : E → E` is
+The Lie derivative of a differential form $`\omega`, a map from $`E` to continuous alternating
+$`k`-linear maps on $`E` with values in $`F` (indexed by {name}`Fin` $`k`, over $`𝕜`) along a vector
+field $`V : E \to E` is
 
-`L_V ω (x) (v₀, …, vₖ₋₁) = Dω(x)(V x)(v₀, …, vₖ₋₁) + ∑ i, ω(x)(v₀, …, DV(x) vᵢ, …, vₖ₋₁)`.
+$`L_V \omega(x)(v_0, \ldots, v_{k-1}) = D\omega(x)(V(x))(v_0, \ldots, v_{k-1}) + \sum_i \omega(x)(v_0, \ldots, DV(x)(v_i), \ldots, v_{k-1})`.
 
-The second term is the action of `DV(x)` on `ω(x)` as a derivation, which is Mathlib's
-derivative of `g ↦ (ω x).compContinuousLinearMap g` at the identity,
-`ContinuousAlternatingMap.fderivCompContinuousLinearMap`. The definition needs no flow and is
-total, with junk values where `ω` or `V` is not differentiable; the within-set version takes
+The second term is the action of $`DV(x)` on $`\omega(x)` as a derivation, which is Mathlib's
+derivative of $`g \mapsto \omega(x) \circ g` at the identity,
+{name}`ContinuousAlternatingMap.fderivCompContinuousLinearMap`. The definition needs no flow and is
+total, with junk values where $`\omega` or $`V` is not differentiable; the within-set version takes
 derivatives within an arbitrary set, so it applies to chart ranges with boundary or corners.
 
 Two characterizations follow.
 
-* Evaluated on vector fields, `L_V ω (X₀, …, Xₖ₋₁)` is the derivative of `ω (X₀, …, Xₖ₋₁)`
-  along `V` minus the terms `ω (X₀, …, [V, Xᵢ], …, Xₖ₋₁)` [Lee, Cor. 12.33].
-* **Cartan's formula** `L_V = ι_V ∘ d + d ∘ ι_V` [Lee, Thm. 14.35], where the interior product
-  `ι_V` is Mathlib's `ContinuousAlternatingMap.curryLeft`. In degree zero only the first term
-  occurs.
+* Evaluated on vector fields, $`L_V \omega (X_0, \ldots, X_{k-1})` is the derivative of
+  $`\omega (X_0, \ldots, X_{k-1})` along $`V` minus the terms
+  $`\omega (X_0, \ldots, [V, X_i], \ldots, X_{k-1})` \[Lee, Cor. 12.33\].
+* *Cartan's formula* $`L_V = \iota_V \circ d + d \circ \iota_V` \[Lee, Thm. 14.35\], where the
+  interior product $`\iota_V` is Mathlib's {name}`ContinuousAlternatingMap.curryLeft`. In degree
+  zero only the first term occurs.
 
 ## Main declarations
 
-* `TauCeti.lieDerivFormWithin`, `TauCeti.lieDerivForm`: the Lie derivative of a form.
-* `TauCeti.lieDerivFormWithin_add`, `TauCeti.lieDerivFormWithin_smul`: linearity in the form.
-* `TauCeti.lieDerivFormWithin_add_left`: additivity in the vector field.
-* `TauCeti.lieDerivFormWithin_apply_vectorField`: the bracket formula.
-* `TauCeti.lieDerivFormWithin_eq_curryLeft_extDerivWithin_add`: Cartan's formula.
+* {forward}`TauCeti.lieDerivFormWithin`, {forward}`TauCeti.lieDerivForm`: the Lie derivative of a
+  form.
+* {forward}`TauCeti.lieDerivFormWithin_add`, {forward}`TauCeti.lieDerivFormWithin_smul`: linearity
+  in the form.
+* {forward}`TauCeti.lieDerivFormWithin_add_left`: additivity in the vector field.
+* {forward}`TauCeti.lieDerivFormWithin_apply_vectorField`: the bracket formula.
+* {forward}`TauCeti.lieDerivFormWithin_eq_curryLeft_extDerivWithin_add`: Cartan's formula.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Corollary 12.33 and Theorem 14.35.
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Corollary 12.33 and Theorem 14.35.
 -/
 
 public section
@@ -57,15 +64,15 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {k : ℕ} {V : E → E} {s : Set E} {x : E}
 
-/-- The Lie derivative within `s` at `x` of a differential form `ω` along a vector field `V`:
-the derivative of `ω` in the direction `V x`, plus the action of the derivative of `V` on `ω x`
-as a derivation. -/
+/-- The Lie derivative within {lean}`s` at {lean}`x` of a differential form {lean}`ω` along a vector
+field {lean}`V`: the derivative of {lean}`ω` in the direction {lean}`V x`, plus the action of the
+derivative of {lean}`V` on {lean}`ω x` as a derivation. -/
 def lieDerivFormWithin (V : E → E) (ω : E → E [⋀^Fin k]→L[𝕜] F) (s : Set E) (x : E) :
     E [⋀^Fin k]→L[𝕜] F :=
   fderivWithin 𝕜 ω s x (V x) +
     (ω x).fderivCompContinuousLinearMap (.id 𝕜 E) (fderivWithin 𝕜 V s x)
 
-/-- The Lie derivative of a differential form `ω` along a vector field `V`. -/
+/-- The Lie derivative of a differential form {lean}`ω` along a vector field {lean}`V`. -/
 def lieDerivForm (V : E → E) (ω : E → E [⋀^Fin k]→L[𝕜] F) (x : E) : E [⋀^Fin k]→L[𝕜] F :=
   fderiv 𝕜 ω x (V x) + (ω x).fderivCompContinuousLinearMap (.id 𝕜 E) (fderiv 𝕜 V x)
 
@@ -174,9 +181,9 @@ theorem lieDerivForm_add_left {W : E → E} (ω : E → E [⋀^Fin k]→L[𝕜] 
     lieDerivFormWithin_add_left ω uniqueDiffWithinAt_univ hV.differentiableWithinAt
       hW.differentiableWithinAt
 
-/-- **The bracket formula** for the Lie derivative of a form within a set: evaluated on vector
-fields `X₀, …, Xₖ₋₁`, it is the derivative of `ω (X₀, …, Xₖ₋₁)` along `V` minus the evaluations
-of `ω` with one field `Xᵢ` replaced by the bracket `[V, Xᵢ]`. -/
+/-- *The bracket formula* for the Lie derivative of a form within a set: evaluated on vector fields
+$`X_0, \ldots, X_{k-1}`, it is the derivative of $`\omega (X_0, \ldots, X_{k-1})` along {lean}`V`
+minus the evaluations of {lean}`ω` with one field $`X_i` replaced by the bracket $`[V, X_i]`. -/
 theorem lieDerivFormWithin_apply_vectorField {ω : E → E [⋀^Fin k]→L[𝕜] F} (X : Fin k → E → E)
     (hω : DifferentiableWithinAt 𝕜 ω s x) (hX : ∀ i, DifferentiableWithinAt 𝕜 (X i) s x)
     (hs : UniqueDiffWithinAt 𝕜 s x) :
@@ -189,9 +196,9 @@ theorem lieDerivFormWithin_apply_vectorField {ω : E → E [⋀^Fin k]→L[𝕜]
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [lieBracketWithin, (ω x).map_update_sub, sub_sub_cancel]
 
-/-- **The bracket formula** for the Lie derivative of a form: evaluated on vector fields
-`X₀, …, Xₖ₋₁`, it is the derivative of `ω (X₀, …, Xₖ₋₁)` along `V` minus the evaluations of `ω`
-with one field `Xᵢ` replaced by the bracket `[V, Xᵢ]`. -/
+/-- *The bracket formula* for the Lie derivative of a form: evaluated on vector fields
+$`X_0, \ldots, X_{k-1}`, it is the derivative of $`\omega (X_0, \ldots, X_{k-1})` along {lean}`V`
+minus the evaluations of {lean}`ω` with one field $`X_i` replaced by the bracket $`[V, X_i]`. -/
 theorem lieDerivForm_apply_vectorField {ω : E → E [⋀^Fin k]→L[𝕜] F} (X : Fin k → E → E)
     (hω : DifferentiableAt 𝕜 ω x) (hX : ∀ i, DifferentiableAt 𝕜 (X i) x) :
     lieDerivForm V ω x (X · x) =
@@ -201,8 +208,8 @@ theorem lieDerivForm_apply_vectorField {ω : E → E [⋀^Fin k]→L[𝕜] F} (X
     lieDerivFormWithin_apply_vectorField (V := V) X hω.differentiableWithinAt
       (fun i ↦ (hX i).differentiableWithinAt) uniqueDiffWithinAt_univ
 
-/-- **Cartan's formula** within a set, `L_V ω = ι_V dω + d (ι_V ω)`, where the interior product
-`ι_V` inserts `V` into the first slot. -/
+/-- *Cartan's formula* within a set, $`L_V \omega = \iota_V d\omega + d(\iota_V \omega)`, where the
+interior product $`\iota_V` inserts {lean}`V` into the first slot. -/
 theorem lieDerivFormWithin_eq_curryLeft_extDerivWithin_add {ω : E → E [⋀^Fin (k + 1)]→L[𝕜] F}
     (hω : DifferentiableWithinAt 𝕜 ω s x) (hV : DifferentiableWithinAt 𝕜 V s x)
     (hs : UniqueDiffWithinAt 𝕜 s x) :
@@ -229,8 +236,8 @@ theorem lieDerivFormWithin_eq_curryLeft_extDerivWithin_add {ω : E → E [⋀^Fi
     ← alternatizeUncurryFin_curryLeft_comp_add_curryLeft (fderivWithin 𝕜 ω s x) (V x)]
   abel
 
-/-- **Cartan's formula** `L_V ω = ι_V dω + d (ι_V ω)`, where the interior product `ι_V` inserts
-`V` into the first slot. -/
+/-- *Cartan's formula* $`L_V \omega = \iota_V d\omega + d(\iota_V \omega)`, where the interior
+product $`\iota_V` inserts {lean}`V` into the first slot. -/
 theorem lieDerivForm_eq_curryLeft_extDeriv_add {ω : E → E [⋀^Fin (k + 1)]→L[𝕜] F}
     (hω : DifferentiableAt 𝕜 ω x) (hV : DifferentiableAt 𝕜 V x) :
     lieDerivForm V ω x =
@@ -239,7 +246,7 @@ theorem lieDerivForm_eq_curryLeft_extDeriv_add {ω : E → E [⋀^Fin (k + 1)]�
     lieDerivFormWithin_eq_curryLeft_extDerivWithin_add (V := V) hω.differentiableWithinAt
       hV.differentiableWithinAt uniqueDiffWithinAt_univ
 
-/-- Cartan's formula in degree zero, `L_V f = ι_V df`, holds for every function and vector
+/-- Cartan's formula in degree zero, $`L_V f = \iota_V df`, holds for every function and vector
 field. -/
 theorem lieDerivFormWithin_eq_curryLeft_extDerivWithin (V : E → E)
     (ω : E → E [⋀^Fin 0]→L[𝕜] F) (s : Set E) (x : E) :
@@ -247,7 +254,7 @@ theorem lieDerivFormWithin_eq_curryLeft_extDerivWithin (V : E → E)
   ext v
   simp [lieDerivFormWithin_apply, extDerivWithin, alternatizeUncurryFin_apply]
 
-/-- Cartan's formula in degree zero, `L_V f = ι_V df`, holds for every function and vector
+/-- Cartan's formula in degree zero, $`L_V f = \iota_V df`, holds for every function and vector
 field. -/
 theorem lieDerivForm_eq_curryLeft_extDeriv (V : E → E) (ω : E → E [⋀^Fin 0]→L[𝕜] F) (x : E) :
     lieDerivForm V ω x = (extDeriv ω x).curryLeft (V x) := by

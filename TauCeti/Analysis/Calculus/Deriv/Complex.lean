@@ -10,13 +10,16 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Linear
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real coordinate slices of complex-domain functions
 
 A real Fréchet derivative determines the derivatives of the horizontal and vertical slices, and
-the horizontal real-parameter shift `t ↦ (t : ℂ) + z` has derivative `1`
-(`TauCeti.hasDerivAt_ofReal_add`).
+the horizontal real-parameter shift $`t \mapsto (t : \mathbb{C}) + z` has derivative $`1`
+({forward}`TauCeti.hasDerivAt_ofReal_add`).
 -/
 
 public section
@@ -48,7 +51,8 @@ end HasFDerivAt
 
 namespace TauCeti
 
-/-- The horizontal real-parameter shift `t ↦ (t : ℂ) + z` has derivative `1` at every `u : ℝ`. -/
+/-- The horizontal real-parameter shift $`t \mapsto (t : \mathbb{C}) + z` has derivative $`1` at
+every $`u : \mathbb{R}`. -/
 theorem hasDerivAt_ofReal_add (u : ℝ) (z : ℂ) :
     HasDerivAt (fun t : ℝ ↦ (t : ℂ) + z) 1 u := by
   simpa using (Complex.ofRealCLM.hasDerivAt (x := u)).add_const z

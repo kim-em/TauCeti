@@ -12,6 +12,8 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.FDeriv.Linear
 
+set_option doc.verso true
+
 /-!
 # Derivatives of plane coordinate lines
 

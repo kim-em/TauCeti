@@ -9,18 +9,23 @@ public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of homogeneous polynomials above their degree
 
-A continuous `k`-multilinear map `f`, restricted to the diagonal, is the homogeneous polynomial
-`x ↦ f (x, …, x)` of degree `k`. Its iterated derivatives of every order above `k` vanish
-identically (`ContinuousMultilinearMap.iteratedFDeriv_comp_diagonal_eq_zero`). The basic example is
-the product `x ↦ ∏ⱼ ℓⱼ x` of `k` continuous linear maps with values in a normed commutative
-algebra (`TauCeti.iteratedFDeriv_prod_eq_zero`), such as the symbol `∏ⱼ i ⟪ξ, vⱼ⟫` of the
-directional derivative `∂_{v₁} ⋯ ∂_{vₖ}`, which is a polynomial of degree `k` in the frequency `ξ`.
-At its degree, the `k`-th derivative of the power `x ↦ (L x) ^ k` of a continuous linear form `L`
-takes the value `k! ∏ᵢ L mᵢ` on `(m₁, …, mₖ)` (`TauCeti.iteratedFDeriv_pow_apply`).
+A continuous $`k`-multilinear map $`f`, restricted to the diagonal, is the homogeneous polynomial
+$`x \mapsto f (x, \ldots, x)` of degree $`k`. Its iterated derivatives of every order above $`k`
+vanish identically ({forward}`ContinuousMultilinearMap.iteratedFDeriv_comp_diagonal_eq_zero`). The
+basic example is the product $`x \mapsto \prod_j \ell_j(x)` of $`k` continuous linear maps with
+values in a normed commutative algebra ({forward}`TauCeti.iteratedFDeriv_prod_eq_zero`), such as the
+symbol $`\prod_j i \langle \xi, v_j \rangle` of the directional derivative
+$`\partial_{v_1} \cdots \partial_{v_k}`, which is a polynomial of degree $`k` in the frequency
+$`\xi`. At its degree, the $`k`-th derivative of the power $`x \mapsto (L x)^k` of a continuous
+linear form $`L` takes the value $`k! \prod_i L(m_i)` on $`(m_1, \ldots, m_k)`
+({forward}`TauCeti.iteratedFDeriv_pow_apply`).
 -/
 
 public section
@@ -30,9 +35,9 @@ open scoped ContDiff
 variable {𝕜 E F A : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Derivatives of a homogeneous polynomial above its degree vanish.** The restriction
-`x ↦ f (x, …, x)` of a continuous `k`-multilinear map `f` to the diagonal has vanishing iterated
-derivatives of every order `N > k`. -/
+/-- *Derivatives of a homogeneous polynomial above its degree vanish.* The restriction
+$`x \mapsto f (x, \ldots, x)` of a continuous {lean}`k`-multilinear map {lean}`f` to the diagonal
+has vanishing iterated derivatives of every order $`N > k`. -/
 theorem ContinuousMultilinearMap.iteratedFDeriv_comp_diagonal_eq_zero {k N : ℕ}
     (f : ContinuousMultilinearMap 𝕜 (fun _ : Fin k ↦ E) F) (hN : k < N) :
     iteratedFDeriv 𝕜 N (fun x ↦ f fun _ ↦ x) = 0 := by
@@ -53,18 +58,18 @@ namespace TauCeti
 
 variable [NormedCommRing A] [NormedAlgebra 𝕜 A]
 
-/-- **Derivatives of a product of linear maps above its degree vanish.** The product
-`x ↦ ∏ⱼ ℓⱼ x` of `k` continuous linear maps `ℓⱼ : E →L[𝕜] A` into a normed commutative algebra
-has vanishing iterated derivatives of every order `N > k`. -/
+/-- *Derivatives of a product of linear maps above its degree vanish.* The product
+$`x \mapsto \prod_j \ell_j(x)` of {lean}`k` continuous linear maps $`\ell_j` in {lean}`E →L[𝕜] A`
+into a normed commutative algebra has vanishing iterated derivatives of every order $`N > k`. -/
 theorem iteratedFDeriv_prod_eq_zero {k N : ℕ} (ℓ : Fin k → E →L[𝕜] A) (hN : k < N) :
     iteratedFDeriv 𝕜 N (fun x ↦ ∏ j, ℓ j x) = 0 := by
   have h := ((ContinuousMultilinearMap.mkPiAlgebra 𝕜 (Fin k) A).compContinuousLinearMap
     ℓ).iteratedFDeriv_comp_diagonal_eq_zero hN
   simpa using h
 
-/-- **The top derivative of a power of a linear form.** The `k`-th derivative of
-`x ↦ (L x) ^ k`, for a continuous linear form `L`, takes the value `k! ∏ᵢ L mᵢ` on
-`(m₁, …, mₖ)`, at every point. -/
+/-- *The top derivative of a power of a linear form.* The {lean}`k`-th derivative of
+$`x \mapsto (L x)^k`, for a continuous linear form {lean}`L`, takes the value $`k! \prod_i L(m_i)`
+on $`(m_1, \ldots, m_k)`, at every point. -/
 theorem iteratedFDeriv_pow_apply (L : E →L[𝕜] 𝕜) (k : ℕ) (x : E) (m : Fin k → E) :
     iteratedFDeriv 𝕜 k (fun x ↦ L x ^ k) x m = k.factorial * ∏ i, L (m i) := by
   have h := L.iteratedFDeriv_comp_right (f := fun t : 𝕜 ↦ t ^ k) (n := ∞) (by fun_prop) x

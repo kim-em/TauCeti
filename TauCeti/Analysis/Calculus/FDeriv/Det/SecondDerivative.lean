@@ -12,6 +12,8 @@ import TauCeti.Analysis.Calculus.Deriv.Matrix
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
+set_option doc.verso true
+
 /-!
 # Second derivative of the determinant and its square root
 
@@ -20,9 +22,9 @@ first derivatives near the parameter and a second derivative at that parameter. 
 formula holds over any nontrivially normed field, without completeness; the square-root formula
 is real and requires positive determinant at the parameter.
 
-At the identity, a `C²` matrix curve satisfies
-`(det A)'' = tr A'' + (tr A')² - tr ((A')²)` and
-`(√(det A))'' = (1 / 2) * tr A'' - (1 / 2) * tr ((A')²) + (1 / 4) * (tr A')²`.
+At the identity, a $`C^2` matrix curve satisfies
+$`(\det A)'' = tr A'' + (tr A')^2 - tr ((A')^2)` and
+$`(\sqrt{\det A})'' = (1 / 2) \cdot tr A'' - (1 / 2) \cdot tr ((A')^2) + (1 / 4) \cdot (tr A')^2`.
 Applied to a metric Gram matrix curve in an orthonormal frame at the base parameter,
 these formulas supply the matrix-calculus input to the second variation of volume.
 -/
@@ -59,7 +61,7 @@ theorem hasDerivAt_deriv_det {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   simp only [neg_mul, trace_add, trace_neg, Matrix.mul_assoc]
   ring
 
-/-- The second derivative of the determinant along a `C²` matrix curve through the identity. -/
+/-- The second derivative of the determinant along a $`C^2` matrix curve through the identity. -/
 theorem hasDerivAt_deriv_det_of_eq_one {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {A : 𝕜 → Matrix ι ι 𝕜} {a : 𝕜}
     (hA : ContDiffAt 𝕜 2 A a) (hA_one : A a = 1) :

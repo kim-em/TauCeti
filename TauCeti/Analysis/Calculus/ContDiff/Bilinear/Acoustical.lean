@@ -8,11 +8,14 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 public import TauCeti.LinearAlgebra.BilinearForm.Lorentzian.Acoustical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of acoustical forms
 
-`ContDiffOn.acousticalForm` transfers the joint regularity of a speed and velocity field
+{forward}`ContDiffOn.acousticalForm` transfers the joint regularity of a speed and velocity field
 to the associated continuous bilinear forms. The spatial form is fixed, and no positivity
 assumption on the speed is needed.
 -/
@@ -22,8 +25,8 @@ public section
 open LinearMap.BilinForm
 open scoped ContDiff
 
-/-- The acoustical form of a `Cⁿ` speed and velocity field over a fixed spatial form is
-a `Cⁿ` field of continuous bilinear forms. This regularity also holds at zero speed. -/
+/-- The acoustical form of a $`C^n` speed and velocity field over a fixed spatial form is
+a $`C^n` field of continuous bilinear forms. This regularity also holds at zero speed. -/
 theorem ContDiffOn.acousticalForm {X E : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {n : ℕ∞ω}
     {κ : X → ℝ × E} {D : Set X} (hκ : ContDiffOn ℝ n κ D) (h : LinearMap.BilinForm ℝ E) :

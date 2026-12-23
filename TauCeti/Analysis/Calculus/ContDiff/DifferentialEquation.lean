@@ -7,20 +7,21 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 
+set_option doc.verso true
+
 /-!
 # Regularity of total differential equations
 
-A differentiable solution of `Df x = V (x, f x)` gains one derivative over the regularity
+A differentiable solution of $`Df(x) = V(x, f(x))` gains one derivative over the regularity
 of the joint right-hand side. For an equation affine in the first derivative, a solution
-with differentiable `f` and `Df` is `C^(n+2)` when the coefficients are `C^n` on an open set.
+with differentiable $`f` and $`Df` is $`C^{n+2}` when the coefficients are $`C^n` on an open set.
 Both finite order and smooth coefficients are covered, over arbitrary nontrivially normed
 fields and normed spaces.
 
 ## References
 
-* The coordinate bootstrap in
-  `PoincareMT.LeviCivitaData.contDiffOn_of_C2_hessian_eq_smooth_mul_metric` in the public
-  formalizations https://github.com/frenzymath/lean-eval-submissions and
+* The coordinate bootstrap for Levi-Civita data (a $`C^2` function whose Hessian is a smooth
+  multiple of the metric is smooth) in the public formalizations https://github.com/frenzymath/lean-eval-submissions and
   https://github.com/frenzymath/PoincareConjecture.
 -/
 
@@ -34,7 +35,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- A solution of a `C^n` total differential equation is `C^(n+1)` on an arbitrary set.
+/-- A solution of a $`C^n` total differential equation is $`C^{n+1}` on an arbitrary set.
 The coefficients need only be regular along a set containing its graph. -/
 theorem contDiffOn_succ_of_hasFDerivWithinAt_comp {n : ℕ∞} {U : Set E}
     {f : E → F} {S : Set (E × F)}
@@ -55,8 +56,8 @@ theorem contDiffOn_succ_of_hasFDerivWithinAt_comp {n : ℕ∞} {U : Set E}
           (contDiffOn_id.prodMk (ih (hmn.trans le_self_add))) hgraph) x hx⟩
   exact_mod_cast contDiffOn_iff_forall_nat_le.mpr key
 
-/-- Prescribed second derivatives with a `C^n` affine dependence on `Df` give
-`C^(n+2)` regularity. -/
+/-- Prescribed second derivatives with a $`C^n` affine dependence on $`Df` give
+$`C^{n+2}` regularity. -/
 theorem contDiffOn_add_two_of_fderiv_fderiv_eq {n : ℕ∞} {U : Set E} (hU : IsOpen U)
     {f : E → F} {A : E → E →L[𝕜] E →L[𝕜] F} {Γ : E → E →L[𝕜] E →L[𝕜] E}
     (hf : DifferentiableOn 𝕜 f U) (hdf : DifferentiableOn 𝕜 (fderiv 𝕜 f) U)

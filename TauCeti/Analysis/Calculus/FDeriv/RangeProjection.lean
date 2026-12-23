@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Measurable
 public import TauCeti.MeasureTheory.Function.SpecialFunctions.Projection
 
+set_option doc.verso true
+
 /-!
 # Measurable projections onto derivative ranges
 
@@ -20,7 +22,7 @@ On the regular points of a Lipschitz parametrization these projections describe 
 tangent planes. Measurability here is on the parameter space; identifying planes on overlapping
 charts and descending them to the image are separate geometric statements.
 
-The proof combines Mathlib's `measurable_fderiv` with measurability of finite-rank range
+The proof combines Mathlib's {name}`measurable_fderiv` with measurability of finite-rank range
 projections.
 -/
 

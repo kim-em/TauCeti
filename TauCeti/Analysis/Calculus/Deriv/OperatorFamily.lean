@@ -8,24 +8,28 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Normed.Operator.Basic
 import Mathlib.Analysis.Asymptotics.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiating a curve pushed through an operator family
 
-Mathlib's `HasDerivWithinAt.clm_apply` differentiates `y ↦ T y (u y)` when the operator family
-`T` is differentiable in operator norm. Families of evolution operators, such as the propagators
-of the wave or heat equations, are usually only strongly differentiable, and only on a dense
-domain. This file proves the product rule under the weaker hypotheses that are actually
-available: `T` is locally bounded in operator norm, `y ↦ T y v` is continuous at `x` for the
-derivative `v = u'` of the curve, and `y ↦ T y (u x)` is differentiable at `x` for the one point
-`u x` of the curve. Then `y ↦ T y (u y)` has derivative `d + T x u'`, where `d` is the derivative
-of `y ↦ T y (u x)`.
+Mathlib's {name (scope := "Mathlib.Analysis.Calculus.Deriv.Mul")}`HasDerivWithinAt.clm_apply`
+differentiates $`y \mapsto T(y)(u(y))` when the operator family $`T` is differentiable in operator
+norm. Families of evolution operators, such as the propagators of the wave or heat equations, are
+usually only strongly differentiable, and only on a dense domain. This file proves the product rule
+under the weaker hypotheses that are actually available: $`T` is locally bounded in operator norm,
+$`y \mapsto T y v` is continuous at $`x` for the derivative $`v = u'` of the curve, and
+$`y \mapsto T(y)(u(x))` is differentiable at $`x` for the one point $`u(x)` of the curve. Then
+$`y \mapsto T(y)(u(y))` has derivative $`d + T(x)(u')`, where $`d` is the derivative of
+$`y \mapsto T(y)(u(x))`.
 
 ## Main results
 
-* `HasDerivWithinAt.clm_apply_of_tendsto`: the product rule for a locally bounded, strongly
+* {forward}`HasDerivWithinAt.clm_apply_of_tendsto`: the product rule for a locally bounded, strongly
   continuous operator family.
-* `TauCeti.differentiable_clm_apply_of_locallyBounded`: differentiability for a strongly
+* {forward}`TauCeti.differentiable_clm_apply_of_locallyBounded`: differentiability for a strongly
   differentiable, locally norm-bounded operator family applied to a differentiable curve.
 -/
 
@@ -38,9 +42,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E F : Type*} [NormedAddC
   [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {T : 𝕜 → E →L[𝕜] F} {u : 𝕜 → E} {u' : E} {d : F} {s : Set 𝕜} {x : 𝕜} {M : ℝ}
 
-/-- **The product rule for strongly continuous operator families.** If `T` is bounded in operator
-norm near `x`, `y ↦ T y u'` is continuous at `x`, `u` has derivative `u'` and `y ↦ T y (u x)` has
-derivative `d` at `x`, then `y ↦ T y (u y)` has derivative `d + T x u'` at `x`. -/
+/-- *The product rule for strongly continuous operator families.* If {lean}`T` is bounded in
+operator norm near {lean}`x`, $`y \mapsto T y u'` is continuous at {lean}`x`, {lean}`u` has
+derivative {lean}`u'` and $`y \mapsto T(y)(u(x))` has derivative {lean}`d` at {lean}`x`, then
+$`y \mapsto T(y)(u(y))` has derivative {lean}`d + T x u'` at {lean}`x`. -/
 theorem HasDerivWithinAt.clm_apply_of_tendsto (hT : HasDerivWithinAt (fun y ↦ T y (u x)) d s x)
     (hu : HasDerivWithinAt u u' s x) (hTu' : Tendsto (fun y ↦ T y u') (𝓝[s] x) (𝓝 (T x u')))
     (hM : ∀ᶠ y in 𝓝[s] x, ‖T y‖ ≤ M) :

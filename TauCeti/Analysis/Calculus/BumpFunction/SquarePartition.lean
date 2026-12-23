@@ -7,32 +7,38 @@ module
 
 public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partitions of unity by squares around separated points
 
-Localization formulas of IMS type split a quadratic form along functions `J₀, J₁, …, J_N` whose
-squares, rather than the functions themselves, sum to one: then `∑ₐ Jₐ A Jₐ` differs from `A` only
-by the commutator terms `∑ₐ |∇Jₐ|²` for a second-order operator `A`. This file constructs such a
-partition adapted to finitely many points `p` of a finite-dimensional real normed space at mutual
-distance at least `2 r`: one smooth function `J p` for each point, nonzero only on the ball of
-radius `r` around it, and a smooth function `J₀` that vanishes on the balls of radius `ρ < r`
-around the points and is constant outside a compact set.
+Localization formulas of IMS type split a quadratic form along functions $`J_0, J_1, \ldots, J_N`
+whose squares, rather than the functions themselves, sum to one: then $`\sum_a J_a A J_a` differs
+from $`A` only by the commutator terms $`\sum_a |\nabla J_a|^2` for a second-order operator $`A`.
+This file constructs such a partition adapted to finitely many points $`p` of a finite-dimensional
+real normed space at mutual distance at least $`2 r`: one smooth function $`J(p)` for each point,
+nonzero only on the ball of radius $`r` around it, and a smooth function $`J_0` that vanishes on the
+balls of radius $`\rho < r` around the points and is constant outside a compact set.
 
-The construction takes smooth bumps `θ p`, equal to one on `closedBall p ρ` and supported in
-`ball p r`, and sets `J p = sin (π θ p / 2)` and `J₀ = cos (π ∑ₚ θ p / 2)`. As the balls are
-disjoint, at most one `θ p` is nonzero at each point, and `sin² + cos² = 1` gives
-`J₀² + ∑ₚ (J p)² = 1`. For a single ball, `TauCeti.exists_contDiff_angle_cutoff` gives the
-two-function version `cos² θ + sin² θ = 1` with gradients as small as required.
+The construction takes smooth bumps $`\theta p`, equal to one on
+$`\operatorname{closedBall}(p, \rho)` and supported in $`\operatorname{ball}(p, r)`, and sets
+$`J(p) = \sin(\pi \theta(p) / 2)` and $`J_0 = \cos(\pi \sum_p \theta(p) / 2)`. As the balls are
+disjoint, at most one $`\theta p` is nonzero at each point, and $`\sin^2 + \cos^2 = 1` gives
+$`J_0^2 + \sum_p J(p)^2 = 1`. For a single ball,
+{name (scope := "TauCeti.Analysis.Calculus.BumpFunction.Cutoff")}`TauCeti.exists_contDiff_angle_cutoff`
+gives the two-function version $`\cos^2 \theta + \sin^2 \theta = 1` with gradients as small as
+required.
 
 ## Main results
 
-* `TauCeti.exists_sq_add_sum_sq_eq_one`: a smooth partition of unity by squares subordinate to
-  balls around finitely many separated points.
+* {forward}`TauCeti.exists_sq_add_sum_sq_eq_one`: a smooth partition of unity by squares subordinate
+  to balls around finitely many separated points.
 
 ## References
 
-* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, *Schrödinger Operators*, Texts and
+* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, _Schrödinger Operators_, Texts and
   Monographs in Physics, Springer (1987), Chapter 3 (the IMS localization formula) and
   Chapter 11 (its partition of unity around the critical points of a Morse function).
 -/
@@ -46,11 +52,11 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **A partition of unity by squares around separated points.** Let `P` be a finite set of points
-at mutual distance at least `2 r`, and `0 < ρ < r`. There are smooth functions `J₀` and `J p`,
-`p ∈ P`, with `J₀² + ∑ₚ (J p)² = 1`, such that `J p` vanishes outside the ball of radius `r`
-around `p` and has compact support, and `J₀` vanishes on the closed balls of radius `ρ` around the
-points of `P` and has compactly supported derivative. -/
+/-- *A partition of unity by squares around separated points.* Let {lean}`P` be a finite set of
+points at mutual distance at least $`2 r`, and $`0 < \rho < r`. There are smooth functions $`J_0`
+and $`J(p)`, $`p \in P`, with $`J_0^2 + \sum_p J(p)^2 = 1`, such that $`J(p)` vanishes outside the
+ball of radius {lean}`r` around $`p` and has compact support, and $`J_0` vanishes on the closed
+balls of radius {lean}`ρ` around the points of {lean}`P` and has compactly supported derivative. -/
 theorem exists_sq_add_sum_sq_eq_one {P : Finset E} {ρ r : ℝ} (hρ : 0 < ρ) (hρr : ρ < r)
     (hP : ∀ p ∈ P, ∀ q ∈ P, p ≠ q → 2 * r ≤ dist p q) :
     ∃ (J₀ : E → ℝ) (J : E → E → ℝ), ContDiff ℝ ∞ J₀ ∧ (∀ p, ContDiff ℝ ∞ (J p)) ∧

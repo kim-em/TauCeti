@@ -27,69 +27,82 @@ import TauCeti.Analysis.Calculus.TangentCone.Basic
 import TauCeti.Analysis.RCLike.OperatorNorm
 import TauCeti.MeasureTheory.Constructions.HaarToSphere
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability of the applied derivative and of derivative energy densities
 
-The derivative of a `C¹` function with compact support is continuous and compactly supported,
-hence bounded. So along a strongly measurable family of points `G`, the derivative applied to an
-integrable family of vectors `Z` is integrable: it is dominated by a constant times `‖Z‖`. No
-finiteness of the measure is needed. Likewise, a directional derivative of a scalar `C¹` function
+The derivative of a $`C^1` function with compact support is continuous and compactly supported,
+hence bounded. So along a strongly measurable family of points $`G`, the derivative applied to an
+integrable family of vectors $`Z` is integrable: it is dominated by a constant times $`\|Z\|`. No
+finiteness of the measure is needed. Likewise, a directional derivative of a scalar $`C^1` function
 with compact support scales a locally integrable function to an integrable one.
 
-Over any nontrivially normed field, squared norms of the derivative of a `C¹` map in two given
+Over any nontrivially normed field, squared norms of the derivative of a $`C^1` map in two given
 directions, and cutoff-weighted versions of them, are integrable when the map or the cutoff has
-compact support. A weighted squared defect `c z * ‖fderiv w z e₁ + A z (fderiv w z e₂)‖ ^ 2` is
-integrable when it vanishes off a compact set on which `c` and `A` are continuous, so they need
+compact support. A weighted squared defect
+$`c(z) \cdot \|\operatorname{fderiv}(w, z, e_1) + A(z)(\operatorname{fderiv}(w, z, e_2))\|^2` is
+integrable when it vanishes off a compact set on which $`c` and $`A` are continuous, so they need
 not be continuous elsewhere.
 
-Integrability of the squared norm of the derivative implies integrability of the squared norm of
-the derivative applied to any fixed vector. Conversely, for a map out of an `RCLike` field that
-satisfies a Cauchy--Riemann equation `∂ₜu = A (∂ₛu)` with `‖A‖` bounded, integrability of the
-squared norm of the real-direction derivative `∂ₛu` implies integrability of `‖du‖²`.
-Precomposing with a measure-preserving continuous linear equivalence does not change whether
-the squared norm of the derivative is integrable.
+Integrability of the squared norm of the derivative implies integrability of the squared norm of the
+derivative applied to any fixed vector. Conversely, for a map out of an {name}`RCLike` field that
+satisfies a Cauchy--Riemann equation $`\partial_t u = A(\partial_s u)` with $`\|A\|` bounded,
+integrability of the squared norm of the real-direction derivative $`\partial_s u` implies
+integrability of $`\|du\|^2`. Precomposing with a measure-preserving continuous linear equivalence
+does not change whether the squared norm of the derivative is integrable.
 
-For a map which is `C¹` up to the boundary of a closed ball in a finite-dimensional real space,
+For a map which is $`C^1` up to the boundary of a closed ball in a finite-dimensional real space,
 every continuous function of its derivative is integrable on the open ball, for any measure finite
 on compact sets, since the derivative extends continuously to the closed ball.
 
-On a Euclidean product `ℝ × V`, the derivative of such a function in a fixed direction is also
-integrable on the product of a half-line with `V`. On any product `X × Y`, the derivatives in the
-first variable of the slices of a compactly supported `C¹` function, applied to a fixed vector,
-have integrable squared norm for any measure finite on compact sets.
+On a Euclidean product $`\mathbb{R} \times V`, the derivative of such a function in a fixed
+direction is also integrable on the product of a half-line with $`V`. On any product $`X \times Y`,
+the derivatives in the first variable of the slices of a compactly supported $`C^1` function,
+applied to a fixed vector, have integrable squared norm for any measure finite on compact sets.
 
 ## Main results
 
-* `TauCeti.integrable_fderiv_apply`: for `f` of class `C¹` with compact support, an a.e. strongly
-  measurable `G` and an integrable `Z`, the map `x ↦ fderiv 𝕜 f (G x) (Z x)` is integrable.
-* `TauCeti.integrable_fderiv_apply_of_tsupport_subset`: the same when `Z` is only integrable after
-  cutting off to the points `x` with `G x` in a set `K` containing the topological support of `f`.
-* `MeasureTheory.LocallyIntegrable.integrable_fderiv_smul`: for `φ` of class `C¹` with compact
-  support and a locally integrable `g`, the map `x ↦ fderiv 𝕜 φ x v • g x` is integrable.
-* `TauCeti.integrable_cutoff_fderiv_sq_mul_norm_sq`,
-  `TauCeti.integrable_norm_fderiv_sq_add`, `TauCeti.integrable_cutoff_sq_mul_norm_fderiv_sq`,
-  `TauCeti.integrable_mul_norm_defect_sq`: integrability of the derivative energy densities
+* {forward}`TauCeti.integrable_fderiv_apply`: for $`f` of class $`C^1` with compact support, an a.e.
+  strongly measurable $`G` and an integrable $`Z`, the map
+  $`x \mapsto \operatorname{fderiv}(\mathbb{k}, f, G(x), Z(x))` is integrable.
+* {forward}`TauCeti.integrable_fderiv_apply_of_tsupport_subset`: the same when $`Z` is only
+  integrable after cutting off to the points $`x` with $`G(x)` in a set $`K` containing the
+  topological support of $`f`.
+* {forward}`MeasureTheory.LocallyIntegrable.integrable_fderiv_smul`: for $`\varphi` of class $`C^1`
+  with compact support and a locally integrable $`g`, the map
+  $`x \mapsto \operatorname{fderiv}(\mathbb{k}, \varphi, x, v) \cdot g(x)` is integrable.
+* {forward}`TauCeti.integrable_cutoff_fderiv_sq_mul_norm_sq`,
+  {forward}`TauCeti.integrable_norm_fderiv_sq_add`,
+  {forward}`TauCeti.integrable_cutoff_sq_mul_norm_fderiv_sq`,
+  {forward}`TauCeti.integrable_mul_norm_defect_sq`: integrability of the derivative energy densities
   in two directions.
-* `TauCeti.integrable_norm_fderiv_apply_sq`: integrability of `‖fderiv 𝕜 u z v‖ ^ 2` from
-  integrability of `‖fderiv 𝕜 u z‖ ^ 2`.
-* `LipschitzWith.memLp_norm_fderiv`,
-  `LipschitzWith.integrable_norm_fderiv_sq`: `Lᵖ` and squared-energy integrability of
-  `‖fderiv 𝕜 u‖` for a compactly supported Lipschitz map.
-* `TauCeti.mul_integral_pow_mul_deriv_comp_smul_sq_le_integral_norm_fderiv_sq`: the weighted
-  one-dimensional Dirichlet energy of a compactly supported Lipschitz radial function along a unit
-  ray is bounded above by the full-space Dirichlet energy `∫ x, ‖fderiv ℝ v x‖ ^ 2 ∂μ`.
-* `TauCeti.integrableOn_norm_fderiv_sq_of_apply_I_eq`: integrability of `‖fderiv ℝ u z‖ ^ 2` from
-  integrability of `‖fderiv ℝ u z 1‖ ^ 2` under a Cauchy--Riemann equation.
-* `TauCeti.integrableOn_ball_comp_fderiv_of_contDiffOn`: for a map that is `C¹` on a closed ball,
-  continuous functions of its derivative are integrable on the open ball.
-* `ContinuousLinearEquiv.integrable_norm_fderiv_comp_sq_iff`: integrability of
-  `‖fderiv (u ∘ e)‖ ^ 2` for a measure-preserving continuous linear equivalence `e` is that of
-  `‖fderiv u‖ ^ 2`.
-* `TauCeti.integrable_fderiv_apply_prod`: the directional derivative of a compactly supported
-  `C¹` function on `ℝ × V` is integrable on the product of `Ioi a` with `V`.
-* `TauCeti.integrable_norm_fderiv_slice_left_apply_sq`: the derivatives of the first-variable
-  slices of a compactly supported `C¹` function on a product have integrable squared norm.
+* {forward}`TauCeti.integrable_norm_fderiv_apply_sq`: integrability of
+  $`\|\operatorname{fderiv}(\mathbb{k}, u, z, v)\|^2` from integrability of
+  $`\|\operatorname{fderiv}(\mathbb{k}, u, z)\|^2`.
+* {forward}`LipschitzWith.memLp_norm_fderiv`,
+  {forward}`LipschitzWith.integrable_norm_fderiv_sq`: $`L^p` and squared-energy integrability of
+  $`\|\operatorname{fderiv}(\mathbb{k}, u)\|` for a compactly supported Lipschitz map.
+* {forward}`TauCeti.mul_integral_pow_mul_deriv_comp_smul_sq_le_integral_norm_fderiv_sq`: the
+  weighted one-dimensional Dirichlet energy of a compactly supported Lipschitz radial function along
+  a unit ray is bounded above by the full-space Dirichlet energy
+  $`\int \|\operatorname{fderiv}(\mathbb{R}, v, x)\|^2 \, d\mu`.
+* {forward}`TauCeti.integrableOn_norm_fderiv_sq_of_apply_I_eq`: integrability of
+  $`\|\operatorname{fderiv}(\mathbb{R}, u, z)\|^2` from integrability of
+  $`\|\operatorname{fderiv}(\mathbb{R}, u, z, 1)\|^2` under a Cauchy--Riemann equation.
+* {forward}`TauCeti.integrableOn_ball_comp_fderiv_of_contDiffOn`: for a map that is $`C^1` on a
+  closed ball, continuous functions of its derivative are integrable on the open ball.
+* {forward}`ContinuousLinearEquiv.integrable_norm_fderiv_comp_sq_iff`: integrability of
+  $`\|\operatorname{fderiv}(u \circ e)\|^2` for a measure-preserving continuous linear equivalence
+  $`e` is that of $`\|\operatorname{fderiv}(u)\|^2`.
+* {forward}`TauCeti.integrable_fderiv_apply_prod`: the directional derivative of a compactly
+  supported $`C^1` function on $`\mathbb{R} \times V` is integrable on the product of
+  {name}`Set.Ioi` $`a` with $`V`.
+* {forward}`TauCeti.integrable_norm_fderiv_slice_left_apply_sq`: the derivatives of the
+  first-variable slices of a compactly supported $`C^1` function on a product have integrable
+  squared norm.
 -/
 
 public section
@@ -102,9 +115,9 @@ namespace TauCeti
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The derivative of a `C¹` compactly supported function, evaluated along an a.e. strongly
-measurable family of points `G` and applied to an integrable family of vectors `Z`, is integrable:
-it is bounded by a constant times `‖Z‖`. -/
+/-- The derivative of a $`C^1` compactly supported function, evaluated along an a.e. strongly
+measurable family of points {lean}`G` and applied to an integrable family of vectors {lean}`Z`, is
+integrable: it is bounded by a constant times $`\|Z\|`. -/
 theorem integrable_fderiv_apply {α : Type*} [MeasurableSpace α] {μ : Measure α} {f : E → F}
     (hf : ContDiff 𝕜 1 f) (hfc : HasCompactSupport f) {G : α → E} (hG : AEStronglyMeasurable G μ)
     {Z : α → E} (hZ : Integrable Z μ) :
@@ -116,10 +129,11 @@ theorem integrable_fderiv_apply {α : Type*} [MeasurableSpace α] {μ : Measure 
       (by fun_prop) (hDf.comp_aestronglyMeasurable hG) hZ.1)
     (.of_forall fun x ↦ (fderiv 𝕜 f _).le_of_opNorm_le (hC _) _)
 
-/-- The derivative of a `C¹` compactly supported function `f`, evaluated along an a.e. strongly
-measurable family of points `G` and applied to a family of vectors `Z`, is integrable as soon as
-`Z` is integrable after cutting off to the points `x` with `G x ∈ K`, for a set `K` containing the
-topological support of `f`: off `K` the derivative vanishes. -/
+/-- The derivative of a $`C^1` compactly supported function {lean}`f`, evaluated along an a.e.
+strongly measurable family of points {lean}`G` and applied to a family of vectors {lean}`Z`, is
+integrable as soon as {lean}`Z` is integrable after cutting off to the points $`x` with
+$`G x \in K`, for a set {lean}`K` containing the topological support of {lean}`f`: off {lean}`K` the
+derivative vanishes. -/
 theorem integrable_fderiv_apply_of_tsupport_subset {α : Type*} [MeasurableSpace α]
     {μ : Measure α} {f : E → F} (hf : ContDiff 𝕜 1 f)
     (hfc : HasCompactSupport f) {K : Set E} (hfK : tsupport f ⊆ K) {G : α → E}
@@ -132,7 +146,7 @@ theorem integrable_fderiv_apply_of_tsupport_subset {α : Type*} [MeasurableSpace
       · simp [hxK]
       · simp [hxK, fderiv_of_notMem_tsupport 𝕜 fun h ↦ hxK (hfK h)])
 
-/-- A directional derivative of a scalar `C¹` function with compact support scales a locally
+/-- A directional derivative of a scalar $`C^1` function with compact support scales a locally
 integrable function to an integrable one. -/
 theorem _root_.MeasureTheory.LocallyIntegrable.integrable_fderiv_smul [MeasurableSpace E]
     [OpensMeasurableSpace E] {μ : Measure E} {g : E → F} (hg : LocallyIntegrable g μ)
@@ -147,7 +161,7 @@ section Energy
 variable [MeasurableSpace E] [OpensMeasurableSpace E] {μ : Measure E}
   [IsFiniteMeasureOnCompacts μ]
 
-/-- The cutoff-derivative error density of a `C¹` cutoff with compact support is integrable
+/-- The cutoff-derivative error density of a $`C^1` cutoff with compact support is integrable
 against the squared norm of a continuous map. -/
 theorem integrable_cutoff_fderiv_sq_mul_norm_sq [NormedSpace ℝ E] {u : E → F} {χ : E → ℝ}
     (hu : Continuous u) (hχ : ContDiff ℝ 1 χ) (hc : HasCompactSupport χ) (e₁ e₂ : E) :
@@ -157,7 +171,7 @@ theorem integrable_cutoff_fderiv_sq_mul_norm_sq [NormedSpace ℝ E] {u : E → F
     (hc.fderiv ℝ).mono <| Function.support_subset_iff'.2 fun z hz ↦ by
       simp [Function.notMem_support.1 hz]
 
-/-- The derivative energy of a compactly supported `C¹` map is integrable, in two directions. -/
+/-- The derivative energy of a compactly supported $`C^1` map is integrable, in two directions. -/
 theorem integrable_norm_fderiv_sq_add {w : E → F} (hw : ContDiff 𝕜 1 w) (hc : HasCompactSupport w)
     (e₁ e₂ : E) :
     Integrable (fun z ↦ ‖fderiv 𝕜 w z e₁‖ ^ 2 + ‖fderiv 𝕜 w z e₂‖ ^ 2) μ := by
@@ -166,7 +180,7 @@ theorem integrable_norm_fderiv_sq_add {w : E → F} (hw : ContDiff 𝕜 1 w) (hc
     (hc.fderiv 𝕜).mono <| Function.support_subset_iff'.2 fun z hz ↦ by
       simp [Function.notMem_support.1 hz]
 
-/-- A cutoff-weighted derivative energy density of a `C¹` map is integrable when the weight has
+/-- A cutoff-weighted derivative energy density of a $`C^1` map is integrable when the weight has
 compact support. -/
 theorem integrable_cutoff_sq_mul_norm_fderiv_sq {u : E → F} {χ : E → ℝ} (hu : ContDiff 𝕜 1 u)
     (hχ : Continuous χ) (hc : HasCompactSupport χ) (e₁ e₂ : E) :
@@ -175,8 +189,9 @@ theorem integrable_cutoff_sq_mul_norm_fderiv_sq {u : E → F} {χ : E → ℝ} (
   refine Continuous.integrable_of_hasCompactSupport (by fun_prop) <|
     hc.mono <| Function.support_subset_iff'.2 fun z hz ↦ by simp [Function.notMem_support.1 hz]
 
-/-- A weighted squared defect `c z * ‖fderiv 𝕜 w z e₁ + A z (fderiv 𝕜 w z e₂)‖ ^ 2` of a `C¹` map
-is integrable once it vanishes off a compact set on which the coefficients are continuous. -/
+/-- A weighted squared defect {lean}`fun z ↦ c z * ‖fderiv 𝕜 w z e₁ + A z (fderiv 𝕜 w z e₂)‖ ^ 2` of
+a $`C^1` map is integrable once it vanishes off a compact set on which the coefficients are
+continuous. -/
 theorem integrable_mul_norm_defect_sq (e₁ e₂ : E) {w : E → F} {c : E → ℝ} {A : E → F →L[𝕜] F}
     {S : Set E} (hw : ContDiff 𝕜 1 w) (hc : ContinuousOn c S) (hS : IsCompact S)
     (hA : ContinuousOn A S)
@@ -189,8 +204,8 @@ theorem integrable_mul_norm_defect_sq (e₁ e₂ : E) {w : E → F} {c : E → �
       (hA.clm_apply (hdw.clm_apply continuousOn_const))).norm.pow 2)).integrableOn_compact hS
 
 /-- If the squared norm of the derivative of a map into a complete space is integrable, then so is
-the squared norm of the derivative applied to any fixed vector `v`: it is bounded by
-`‖v‖ ^ 2 * ‖fderiv 𝕜 u z‖ ^ 2`. -/
+the squared norm of the derivative applied to any fixed vector {lean}`v`: it is bounded by
+{lean}`fun z ↦ ‖v‖ ^ 2 * ‖fderiv 𝕜 u z‖ ^ 2`. -/
 theorem integrable_norm_fderiv_apply_sq [CompleteSpace F] {ν : Measure E} {u : E → F}
     (h : Integrable (fun z ↦ ‖fderiv 𝕜 u z‖ ^ 2) ν) (v : E) :
     Integrable (fun z ↦ ‖fderiv 𝕜 u z v‖ ^ 2) ν := by
@@ -202,8 +217,8 @@ theorem integrable_norm_fderiv_apply_sq [CompleteSpace F] {ν : Measure E} {u : 
   gcongr
   exact (fderiv 𝕜 u z).le_opNorm v
 
-/-- The operator norm of the Fréchet derivative of a compactly supported `K`-Lipschitz map into
-a complete space belongs to `Lᵖ` for every `p ∈ [0, ∞]`. -/
+/-- The operator norm of the Fréchet derivative of a compactly supported {lean}`K`-Lipschitz map
+into a complete space belongs to $`L^p` for every $`p \in [0, \infty]`. -/
 theorem _root_.LipschitzWith.memLp_norm_fderiv [CompleteSpace F] {p : ℝ≥0∞} {K : ℝ≥0} {u : E → F}
     (hu : LipschitzWith K u) (hsupp : HasCompactSupport u) :
     MemLp (fun x ↦ ‖fderiv 𝕜 u x‖) p μ := by
@@ -214,7 +229,7 @@ theorem _root_.LipschitzWith.memLp_norm_fderiv [CompleteSpace F] {p : ℝ≥0∞
   rw [Real.norm_of_nonneg (norm_nonneg _)]
   exact norm_fderiv_le_of_lipschitz 𝕜 hu
 
-/-- The squared operator norm of the Fréchet derivative of a compactly supported `K`-Lipschitz
+/-- The squared operator norm of the Fréchet derivative of a compactly supported {lean}`K`-Lipschitz
 map into a complete space is integrable. -/
 theorem _root_.LipschitzWith.integrable_norm_fderiv_sq [CompleteSpace F] {K : ℝ≥0} {u : E → F}
     (hu : LipschitzWith K u) (hsupp : HasCompactSupport u) :
@@ -229,10 +244,10 @@ end Energy
 
 section Radial
 
-/-- For a compactly supported `K`-Lipschitz radial real function `v : E → ℝ` on a finite-dimensional
-real inner product space with an additive Haar measure `μ`, the weighted one-dimensional Dirichlet
-energy along a unit ray `r ↦ v (r • e₀)` on `(0, ∞)` is bounded above by the full-space
-Dirichlet energy `∫ x, ‖fderiv ℝ v x‖ ^ 2 ∂μ`. -/
+/-- For a compactly supported {lean}`K`-Lipschitz radial real function $`v : E \to \mathbb{R}` on a
+finite-dimensional real inner product space with an additive Haar measure {lean}`μ`, the weighted
+one-dimensional Dirichlet energy along a unit ray $`r \mapsto v (r \cdot e_0)` on $`(0, \infty)` is
+bounded above by the full-space Dirichlet energy {lean}`∫ x, ‖fderiv ℝ v x‖ ^ 2 ∂μ`. -/
 theorem mul_integral_pow_mul_deriv_comp_smul_sq_le_integral_norm_fderiv_sq
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
@@ -281,9 +296,10 @@ section CauchyRiemann
 variable {K : Type*} [RCLike K] [MeasurableSpace K] [OpensMeasurableSpace K] {G : Type*}
   [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
 
-/-- **Energy from the real-direction energy.** If `u : K → G` out of an `RCLike` field satisfies the
-Cauchy--Riemann equation `∂ₜu = A z (∂ₛu)` on a measurable set `s`, with `‖A z‖ ≤ M` there, and
-`‖∂ₛu‖²` is integrable on `s`, then so is `‖du‖²`: it is bounded by `(1 + M)² ‖∂ₛu‖²`. -/
+/-- *Energy from the real-direction energy.* If $`u : K \to G` out of an {name}`RCLike` field
+satisfies the Cauchy--Riemann equation $`\partial_t u = A(z)(\partial_s u)` on a measurable set
+{lean}`s`, with $`\|A z\| \le M` there, and $`\|\partial_s u\|^2` is integrable on {lean}`s`, then
+so is $`\|du\|^2`: it is bounded by $`(1 + M)^2 \|\partial_s u\|^2`. -/
 theorem integrableOn_norm_fderiv_sq_of_apply_I_eq {ν : Measure K} {u : K → G}
     {A : K → G →L[ℝ] G} {M : ℝ} {s : Set K} (hs : MeasurableSet s)
     (hCR : ∀ z ∈ s, fderiv ℝ u z RCLike.I = A z (fderiv ℝ u z 1)) (hA : ∀ z ∈ s, ‖A z‖ ≤ M)
@@ -304,9 +320,10 @@ variable {H V W : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimen
   [MeasurableSpace H] [OpensMeasurableSpace H] [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup W]
 
-/-- If `u` is `C¹` on the closed ball `‖z - z₀‖ ≤ b` of a finite-dimensional real space, then for
-every continuous `F` the function `z ↦ F (Du z)` is integrable on the open ball for any measure
-finite on compact sets: the differential of `u` extends continuously to the closed ball. -/
+/-- If {lean}`u` is $`C^1` on the closed ball $`\|z - z_0\| \le b` of a finite-dimensional real
+space, then for every continuous {lean}`F` the function $`z \mapsto F(Du(z))` is integrable on the
+open ball for any measure finite on compact sets: the differential of {lean}`u` extends continuously
+to the closed ball. -/
 theorem integrableOn_ball_comp_fderiv_of_contDiffOn {μ : Measure H} [IsFiniteMeasureOnCompacts μ]
     {F : (H →L[ℝ] V) → W} (hF : Continuous F) {u : H → V} {z₀ : H} {b : ℝ}
     (hu : ContDiffOn ℝ 1 u (Metric.closedBall z₀ b)) :
@@ -328,9 +345,10 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G] [CompleteSpace 
   [MeasurableSpace E] [BorelSpace E] [MeasurableSpace F] [BorelSpace F]
   {μ : Measure E} {ν : Measure F}
 
-/-- Precomposing a map with a measure-preserving continuous linear equivalence `e` does not change
-whether the squared norm of its derivative is integrable: the two derivatives differ by
-composition with `e` or with its inverse, which change norms by at most `‖e‖` and `‖e.symm‖`. -/
+/-- Precomposing a map with a measure-preserving continuous linear equivalence {lean}`e` does not
+change whether the squared norm of its derivative is integrable: the two derivatives differ by
+composition with {lean}`e` or with its inverse, which change norms by at most $`\|e\|` and
+$`\|e^{-1}\|`. -/
 theorem _root_.ContinuousLinearEquiv.integrable_norm_fderiv_comp_sq_iff (e : E ≃L[𝕜] F)
     (he : MeasurePreserving e μ ν) {u : F → G} :
     Integrable (fun w ↦ ‖fderiv 𝕜 (u ∘ e) w‖ ^ 2) μ ↔
@@ -367,8 +385,8 @@ section Prod
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V]
 
-/-- The directional derivative of a compactly supported `C¹` function is integrable on the
-product of `Ioi a` with `V`. -/
+/-- The directional derivative of a compactly supported $`C^1` function is integrable on the
+product of {lean}`Ioi a` with {lean}`V`. -/
 theorem integrable_fderiv_apply_prod {g : WithLp 2 (ℝ × V) → ℝ} (hg : ContDiff ℝ 1 g)
     (hgc : HasCompactSupport g) (a : ℝ) (d : WithLp 2 (ℝ × V)) :
     Integrable (fun z : ℝ × V ↦ fderiv ℝ g (WithLp.toLp 2 z) d)
@@ -382,10 +400,10 @@ theorem integrable_fderiv_apply_prod {g : WithLp 2 (ℝ × V) → ℝ} (hg : Con
   rw [Measure.restrict_prod_eq_prod_univ]
   exact hprod.integrableOn
 
-/-- The derivatives in the first variable of the slices `x ↦ Ξ (x, y)` of a compactly supported
-`C¹` function `Ξ` on a product, applied to a fixed vector `d`, have integrable squared norm for any
-measure finite on compact sets: they are the values of the continuous compactly supported function
-`p ↦ dΞ p (d, 0)`. -/
+/-- The derivatives in the first variable of the slices $`x \mapsto \Xi (x, y)` of a compactly
+supported $`C^1` function {lean}`Ξ` on a product, applied to a fixed vector {lean}`d`, have
+integrable squared norm for any measure finite on compact sets: they are the values of the
+continuous compactly supported function $`p \mapsto d\Xi(p)(d, 0)`. -/
 theorem integrable_norm_fderiv_slice_left_apply_sq {X Y : Type*} [NormedAddCommGroup X]
     [NormedSpace 𝕜 X] [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] [MeasurableSpace X]
     [MeasurableSpace Y] [OpensMeasurableSpace (X × Y)] {ρ : Measure (X × Y)}

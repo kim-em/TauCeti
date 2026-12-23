@@ -9,15 +9,19 @@ public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Pow
 import TauCeti.Analysis.Normed.Ring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of a power in a normed algebra
 
-In a normed algebra `𝔸` over a nontrivially normed field `𝕜`, the derivative of `w ↦ wⁿ` at `x`
-is `v ↦ ∑_{j < n} xʲ v xⁿ⁻¹⁻ʲ` (`TauCeti.fderiv_pow_ring_apply`), so its operator norm is at most
-`n ‖x‖ⁿ⁻¹` (`TauCeti.norm_fderiv_pow_le`). The algebra need not be commutative or complete, and
-the bound does not need `‖1‖ = 1`. With `𝕜 = ℝ` and `𝔸 = ℂ` this bounds the real derivative of a
-complex power.
+In a normed algebra $`\mathbb{A}` over a nontrivially normed field $`\mathbb{k}`, the derivative of
+$`w \mapsto w^n` at $`x` is $`v \mapsto \sum_{j < n} x^j v x^{n-1-j}`
+({forward}`TauCeti.fderiv_pow_ring_apply`), so its operator norm is at most $`n \|x\|^{n-1}`
+({forward}`TauCeti.norm_fderiv_pow_le`). The algebra need not be commutative or complete, and the
+bound does not need $`\|1\| = 1`. With $`\mathbb{k} = \mathbb{R}` and $`\mathbb{A} = \mathbb{C}`
+this bounds the real derivative of a complex power.
 -/
 
 public section
@@ -28,7 +32,8 @@ namespace TauCeti
 
 variable {𝕜 𝔸 : Type*} [NontriviallyNormedField 𝕜] [NormedRing 𝔸] [NormedAlgebra 𝕜 𝔸]
 
-/-- The derivative of `w ↦ wⁿ` at `x` in a normed algebra is `v ↦ ∑_{j < n} xʲ v xⁿ⁻¹⁻ʲ`. -/
+/-- The derivative of $`w \mapsto w^n` at {lean}`x` in a normed algebra is
+$`v \mapsto \sum_{j < n} x^j v x^{n-1-j}`. -/
 theorem fderiv_pow_ring_apply (n : ℕ) (x v : 𝔸) :
     fderiv 𝕜 (fun w : 𝔸 ↦ w ^ n) x v = ∑ j ∈ range n, x ^ j * v * x ^ (n - 1 - j) := by
   rw [fderiv_pow_ring', ← sum_range_reflect]
@@ -39,8 +44,8 @@ theorem fderiv_pow_ring_apply (n : ℕ) (x v : 𝔸) :
   rw [mem_range] at hj
   rw [Nat.sub_sub_self (by omega : j ≤ n - 1)]
 
-/-- The derivative of `w ↦ wⁿ` at `z` in a normed algebra has norm at most `n ‖z‖ⁿ⁻¹`, also
-when `‖1‖ ≠ 1`. -/
+/-- The derivative of $`w \mapsto w^n` at {lean}`z` in a normed algebra has norm at most
+$`n \|z\|^{n-1}`, also when $`\|1\| \ne 1`. -/
 theorem norm_fderiv_pow_le (n : ℕ) (z : 𝔸) :
     ‖fderiv 𝕜 (fun w : 𝔸 ↦ w ^ n) z‖ ≤ n * ‖z‖ ^ (n - 1) := by
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v ↦ ?_
@@ -60,7 +65,7 @@ theorem norm_fderiv_pow_le (n : ℕ) (z : 𝔸) :
         norm_sum_le_of_le _ hterm
     _ = n * ‖z‖ ^ (n - 1) * ‖v‖ := by rw [sum_const, card_range, nsmul_eq_mul, mul_assoc]
 
-/-- The derivative of the term `c yⁿ` has norm at most `n ‖c‖ ‖x‖ⁿ⁻¹`. -/
+/-- The derivative of the term $`c y^n` has norm at most $`n \|c\| \|x\|^{n-1}`. -/
 theorem norm_smul_fderiv_pow_le (c : 𝕜) (n : ℕ) (x : 𝔸) :
     ‖c • fderiv 𝕜 (fun y : 𝔸 ↦ y ^ n) x‖ ≤ (n : ℝ) * ‖c‖ * ‖x‖ ^ (n - 1) := by
   rw [norm_smul, mul_comm (n : ℝ), mul_assoc]

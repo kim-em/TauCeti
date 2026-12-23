@@ -13,6 +13,8 @@ import TauCeti.Analysis.Calculus.ContDiff.FTaylorSeries
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
 import TauCeti.Topology.UniformSpace.UniformConvergence.Terminal
 
+set_option doc.verso true
+
 /-!
 # Smooth terminal values from spatial derivatives
 
@@ -22,7 +24,7 @@ The limiting Taylor series constructs a smooth value at the terminal time.
 
 ## References
 
-* John Morgan and Gang Tian, *Ricci Flow and the Poincaré Conjecture*,
+* John Morgan and Gang Tian, _Ricci Flow and the Poincaré Conjecture_,
   Clay Mathematics Monographs 3, 2007.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture

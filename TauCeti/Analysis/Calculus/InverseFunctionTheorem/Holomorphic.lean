@@ -13,21 +13,26 @@ import TauCeti.Analysis.Calculus.ApproximatesLinearOn.Basic
 import TauCeti.Analysis.Calculus.ContinuousLinearMapInverse
 import TauCeti.Analysis.Complex.Taylor.CauchyEstimate
 import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A uniform inverse chart for bounded holomorphic maps
 
-Let `E` be a nontrivial complex Banach space and `f` a holomorphic map on `ball 0 R` with
-`f 0 = 0`, derivative the identity at `0`, and `‖f‖ ≤ M`. The holomorphic inverse function theorem
-inverts `f` near `0`; `TauCeti.exists_bounded_analytic_inverse_chart` makes this quantitative and
-uniform: the radius `ρ` of the chart depends only on `R` and `M`, not on `f`.
+Let $`E` be a nontrivial complex Banach space and $`f` a holomorphic map on
+$`\operatorname{ball}(0, R)` with $`f(0) = 0`, derivative the identity at $`0`, and $`\|f\| \le M`.
+The holomorphic inverse function theorem inverts $`f` near $`0`;
+{forward}`TauCeti.exists_bounded_analytic_inverse_chart` makes this quantitative and uniform: the
+radius $`\rho` of the chart depends only on $`R` and $`M`, not on $`f`.
 
-On `ball 0 ρ` the map `f` is a partial homeomorphism whose target contains `ball 0 (ρ / 4)`.
-Its inverse is holomorphic there, bounded by `ρ`, with identity derivative at `0`, and
-`‖f x‖ ≤ 3 / 2 * ‖x‖` on the source. The proof bounds the second derivative of `f` by the Cauchy
-estimate `TauCeti.exists_norm_iteratedFDeriv_le_of_analyticOnNhd_ball`, so the derivative stays
-within `1 / 2` of the identity on `ball 0 ρ`. Then `f` approximates the identity there and
-`ApproximatesLinearOn.toOpenPartialHomeomorph` provides the inverse.
+On $`\operatorname{ball}(0, \rho)` the map $`f` is a partial homeomorphism whose target contains
+$`\operatorname{ball}(0, \rho / 4)`. Its inverse is holomorphic there, bounded by $`\rho`, with
+identity derivative at $`0`, and $`\|f(x)\| \le 3 / 2 \cdot \|x\|` on the source. The proof bounds
+the second derivative of $`f` by the Cauchy estimate
+{name}`TauCeti.exists_norm_iteratedFDeriv_le_of_analyticOnNhd_ball`, so the derivative stays within
+$`1 / 2` of the identity on $`\operatorname{ball}(0, \rho)`. Then $`f` approximates the identity
+there and {name}`ApproximatesLinearOn.toOpenPartialHomeomorph` provides the inverse.
 -/
 
 public section

@@ -15,50 +15,59 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Analysis.PSeries.Shifted
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
 import TauCeti.Topology.Algebra.InfiniteSum.PiProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A smooth partition of unity by integer translates
 
-This file constructs a smooth function `χ = TauCeti.latticeBump n` on `ℝⁿ` whose integer
-translates form a partition of unity: `∑_{j ∈ ℤⁿ} χ(x - j) = 1` for every `x`
-(`TauCeti.hasSum_latticeBump_sub`), with `0 ≤ χ ≤ 1` and `χ(x) = 0` unless every coordinate of
-`x` lies in `(-1, 1)`. All translates are the same function moved around, so every derivative
-bound for `χ` holds uniformly for the whole family. This is what makes such a partition useful
-for decomposing operators into pieces localized at unit scale, as in the proof of the
-Calderón–Vaillancourt theorem, where the estimates for each piece must be independent of where
+This file constructs a smooth function $`\chi` = {forward_lean}`TauCeti.latticeBump n` on
+$`\mathbb{R}^n` whose integer translates form a partition of unity:
+$`\sum_{j \in \mathbb{Z}^n} \chi(x - j) = 1` for every $`x`
+({forward}`TauCeti.hasSum_latticeBump_sub`), with $`0 \le \chi \le 1` and $`\chi(x) = 0` unless
+every coordinate of $`x` lies in $`(-1, 1)`. All translates are the same function moved around, so
+every derivative bound for $`\chi` holds uniformly for the whole family. This is what makes such a
+partition useful for decomposing operators into pieces localized at unit scale, as in the proof of
+the Calderón–Vaillancourt theorem, where the estimates for each piece must be independent of where
 it sits.
 
 The construction is a product of one-dimensional bumps
-`TauCeti.latticeBump₁ t = ψ(t + 1) - ψ(t)` for the smooth transition function `ψ` from `0` to
-`1` on `[0, 1]` (`Real.smoothTransition`); their integer translates telescope to `1`.
+$`\operatorname{latticeBump}_1(t) = \psi(t + 1) - \psi(t)` for the smooth transition function
+$`\psi` from $`0` to $`1` on $`[0, 1]` ({name}`Real.smoothTransition`); their integer translates
+telescope to $`1`.
 
 ## Main declarations
 
-* `TauCeti.latticeBump n`: the smooth function `χ(x) = ∏ᵢ latticeBump₁ (xᵢ)`.
-* `TauCeti.hasSum_latticeBump_sub`: `∑_{j ∈ ℤⁿ} χ(x - j) = 1`.
-* `TauCeti.abs_lt_one_of_latticeBump_ne_zero`: `χ(x) ≠ 0` implies `|xᵢ| < 1` for every `i`.
-* `TauCeti.tsupport_latticeBump_subset`: `χ` is supported in the closed ball of radius `√n`.
-* `TauCeti.abs_le_one_of_mem_tsupport_latticeBump`: `χ` is supported in the closed cube
-  `[-1, 1]ⁿ`.
-* `TauCeti.abs_sub_le_one_of_latticeBump_mul_ne_zero`: two integer translates of `χ` overlap only
-  if their centres differ by at most one in every coordinate.
-* `TauCeti.card_filter_sub_latticePoint_mem_tsupport_le`: a point lies in the closed supports of
-  at most `3ⁿ` translates of `χ`.
-* `TauCeti.exists_finset_forall_latticeBump_sub_eq_zero`: only finitely many translates of `χ`
-  meet a bounded set, and `TauCeti.sum_latticeBump_sub_eq_one_of_forall_notMem`: a finite sum of
-  translates containing all those not vanishing at a point is `1` there.
-* `TauCeti.latticeWeight`: the summable weight `∏ᵢ (1 + |dᵢ|)⁻²` on `ℤⁿ`, which dominates the
-  lattice sums of `(1 + ‖x - j‖²)⁻ⁿ` uniformly in `x`
-  (`TauCeti.tsum_one_add_norm_sub_latticePoint_sq_pow_inv_le`). Moving `x` by at most one
-  changes these weights by at most the factor `4ⁿ`
-  (`TauCeti.one_add_norm_sub_latticePoint_sq_pow_inv_le_of_dist_le_one`).
-* `TauCeti.contDiff_latticeBump_sub`, `TauCeti.hasTemperateGrowth_latticeBump_sub`: the
-  translates `χ(· - j)` are smooth and of temperate growth, and
-  `TauCeti.exists_norm_iteratedFDeriv_latticeBump_sub_le` bounds their derivatives independently
-  of `j`.
-* `TauCeti.norm_iteratedFDeriv_sum_latticeBump_sub_le`: the finite sums of translates of `χ` have
-  derivatives bounded independently of the set of translates; so do these sums minus `1`
-  (`TauCeti.norm_iteratedFDeriv_sum_latticeBump_sub_sub_one_le`).
+* {forward_lean}`TauCeti.latticeBump n`: the smooth function
+  $`\chi(x) = \prod_i \operatorname{latticeBump}_1(x_i)`.
+* {forward}`TauCeti.hasSum_latticeBump_sub`: $`\sum_{j \in \mathbb{Z}^n} \chi(x - j) = 1`.
+* {forward}`TauCeti.abs_lt_one_of_latticeBump_ne_zero`: $`\chi(x) \ne 0` implies $`|x_i| < 1` for
+  every $`i`.
+* {forward}`TauCeti.tsupport_latticeBump_subset`: $`\chi` is supported in the closed ball of radius
+  $`\sqrt{n}`.
+* {forward}`TauCeti.abs_le_one_of_mem_tsupport_latticeBump`: $`\chi` is supported in the closed cube
+  $`[-1, 1]^n`.
+* {forward}`TauCeti.abs_sub_le_one_of_latticeBump_mul_ne_zero`: two integer translates of $`\chi`
+  overlap only if their centres differ by at most one in every coordinate.
+* {forward}`TauCeti.card_filter_sub_latticePoint_mem_tsupport_le`: a point lies in the closed
+  supports of at most $`3^n` translates of $`\chi`.
+* {forward}`TauCeti.exists_finset_forall_latticeBump_sub_eq_zero`: only finitely many translates of
+  $`\chi` meet a bounded set, and {forward}`TauCeti.sum_latticeBump_sub_eq_one_of_forall_notMem`: a
+  finite sum of translates containing all those not vanishing at a point is $`1` there.
+* {forward}`TauCeti.latticeWeight`: the summable weight $`\prod_i (1 + |d_i|)^{-2}` on
+  $`\mathbb{Z}^n`, which dominates the lattice sums of $`(1 + \|x - j\|^2)^{-n}` uniformly in $`x`
+  ({forward}`TauCeti.tsum_one_add_norm_sub_latticePoint_sq_pow_inv_le`). Moving $`x` by at most one
+  changes these weights by at most the factor $`4^n`
+  ({forward}`TauCeti.one_add_norm_sub_latticePoint_sq_pow_inv_le_of_dist_le_one`).
+* {forward}`TauCeti.contDiff_latticeBump_sub`,
+  {forward}`TauCeti.hasTemperateGrowth_latticeBump_sub`: the translates $`\chi(\cdot - j)` are
+  smooth and of temperate growth, and
+  {forward}`TauCeti.exists_norm_iteratedFDeriv_latticeBump_sub_le` bounds their derivatives
+  independently of $`j`.
+* {forward}`TauCeti.norm_iteratedFDeriv_sum_latticeBump_sub_le`: the finite sums of translates of
+  $`\chi` have derivatives bounded independently of the set of translates; so do these sums minus
+  $`1` ({forward}`TauCeti.norm_iteratedFDeriv_sum_latticeBump_sub_sub_one_le`).
 -/
 
 public section
@@ -69,8 +78,8 @@ namespace TauCeti
 
 /-! ### The one-dimensional bump -/
 
-/-- The one-dimensional bump `ψ(t + 1) - ψ(t)` built from the smooth transition function `ψ`.
-Its integer translates sum to one (`TauCeti.hasSum_latticeBump₁_sub`). -/
+/-- The one-dimensional bump $`\psi(t + 1) - \psi(t)` built from the smooth transition function
+$`\psi`. Its integer translates sum to one ({forward}`TauCeti.hasSum_latticeBump₁_sub`). -/
 noncomputable def latticeBump₁ (t : ℝ) : ℝ :=
   smoothTransition (t + 1) - smoothTransition t
 
@@ -99,8 +108,8 @@ theorem latticeBump₁_eq_zero_of_one_le_abs {t : ℝ} (ht : 1 ≤ |t|) : lattic
 theorem abs_lt_one_of_latticeBump₁_ne_zero {t : ℝ} (ht : latticeBump₁ t ≠ 0) : |t| < 1 :=
   lt_of_not_ge fun h ↦ ht (latticeBump₁_eq_zero_of_one_le_abs h)
 
-/-- At each `t`, the integer translates `latticeBump₁ (t - k)` vanish except for `k = ⌊t⌋` and
-`k = ⌊t⌋ + 1`, and those two sum to one. -/
+/-- At each {lean}`t`, the integer translates {lean}`latticeBump₁ (t - k)` vanish except for
+$`k = \lfloor t\rfloor` and $`k = \lfloor t\rfloor + 1`, and those two sum to one. -/
 private theorem latticeBump₁_sub_eq_zero (t : ℝ) {k : ℤ}
     (hk : k ∉ ({⌊t⌋, ⌊t⌋ + 1} : Finset ℤ)) : latticeBump₁ (t - k) = 0 := by
   simp only [mem_insert, mem_singleton, not_or] at hk
@@ -134,12 +143,12 @@ theorem hasSum_latticeBump₁_sub (t : ℝ) : HasSum (fun k : ℤ ↦ latticeBum
   rw [← sum_latticeBump₁_sub t]
   exact hasSum_sum_of_ne_finset_zero fun k hk ↦ latticeBump₁_sub_eq_zero t hk
 
-/-! ### The bump on `ℝⁿ` -/
+/-! ### The bump on $`\mathbb{R}^n` -/
 
 variable (n : ℕ)
 
-/-- The smooth function `χ(x) = ∏ᵢ latticeBump₁ (xᵢ)` on `ℝⁿ`, whose integer translates form a
-partition of unity (`TauCeti.hasSum_latticeBump_sub`). -/
+/-- The smooth function $`\chi(x) = \prod_i \operatorname{latticeBump}_1(x_i)` on $`\mathbb{R}^n`,
+whose integer translates form a partition of unity ({forward}`TauCeti.hasSum_latticeBump_sub`). -/
 noncomputable def latticeBump (x : EuclideanSpace ℝ (Fin n)) : ℝ :=
   ∏ i, latticeBump₁ (x i)
 
@@ -159,7 +168,7 @@ theorem latticeBump_nonneg (x : EuclideanSpace ℝ (Fin n)) : 0 ≤ latticeBump 
 theorem latticeBump_le_one (x : EuclideanSpace ℝ (Fin n)) : latticeBump n x ≤ 1 :=
   prod_le_one₀ (fun _ _ ↦ latticeBump₁_nonneg _) fun _ _ ↦ latticeBump₁_le_one _
 
-/-- The bump vanishes unless every coordinate lies in `(-1, 1)`. -/
+/-- The bump vanishes unless every coordinate lies in $`(-1, 1)`. -/
 theorem abs_lt_one_of_latticeBump_ne_zero {x : EuclideanSpace ℝ (Fin n)}
     (hx : latticeBump n x ≠ 0) (i : Fin n) : |x i| < 1 :=
   abs_lt_one_of_latticeBump₁_ne_zero (prod_ne_zero_iff.1 hx i (mem_univ i))
@@ -177,7 +186,7 @@ private theorem norm_lt_of_latticeBump_ne_zero {x : EuclideanSpace ℝ (Fin n)}
         exact abs_lt_one_of_latticeBump_ne_zero hx i
     _ = n := by simp
 
-/-- The bump is supported in the closed ball of radius `√n` about the origin. -/
+/-- The bump is supported in the closed ball of radius $`\sqrt{n}` about the origin. -/
 theorem tsupport_latticeBump_subset :
     tsupport (latticeBump n) ⊆ Metric.closedBall 0 √n := by
   refine closure_minimal (fun x hx ↦ ?_) Metric.isClosed_closedBall
@@ -201,8 +210,8 @@ theorem hasTemperateGrowth_latticeBump_sub (j : Fin n → ℤ) :
   (hasCompactSupport_latticeBump.comp_homeomorph
     (Homeomorph.subRight (latticePoint j))).hasTemperateGrowth (contDiff_latticeBump_sub j)
 
-/-- A translate `χ(x - c)` of the bump is nonzero only on the closed ball of radius `√n` about
-`c`. -/
+/-- A translate $`\chi(x - c)` of the bump is nonzero only on the closed ball of radius $`\sqrt{n}`
+about {lean}`c`. -/
 theorem mem_closedBall_of_latticeBump_sub_ne_zero {x c : EuclideanSpace ℝ (Fin n)}
     (h : latticeBump n (x - c) ≠ 0) : x ∈ Metric.closedBall c √n := by
   have := tsupport_latticeBump_subset (subset_tsupport _ h)
@@ -240,7 +249,7 @@ theorem latticeBump_mul_eq_zero_of_one_lt_abs {j j' : Fin n → ℤ} {i : Fin n}
     latticeBump n (x - latticePoint j) * latticeBump n (x - latticePoint j') = 0 :=
   by_contra fun h' ↦ (abs_sub_le_one_of_latticeBump_mul_ne_zero h' i).not_gt h
 
-/-- The bump is supported in the closed cube `[-1, 1]ⁿ`: every coordinate of a point of its
+/-- The bump is supported in the closed cube $`[-1, 1]^n`: every coordinate of a point of its
 closed support has absolute value at most one. -/
 theorem abs_le_one_of_mem_tsupport_latticeBump {x : EuclideanSpace ℝ (Fin n)}
     (hx : x ∈ tsupport (latticeBump n)) (i : Fin n) : |x i| ≤ 1 := by
@@ -254,9 +263,9 @@ theorem abs_le_one_of_mem_tsupport_latticeBump {x : EuclideanSpace ℝ (Fin n)}
   exact closure_minimal hsub hcl hx i
 
 open Classical in
-/-- **The integer translates of the bump have overlap at most `3ⁿ`**: a point lies in the closed
-supports of at most `3ⁿ` of the translates `χ(· - j)`, since each coordinate of such a `j` is one
-of the three integers nearest to the corresponding coordinate of the point. -/
+/-- *The integer translates of the bump have overlap at most $`3^n`*: a point lies in the closed
+supports of at most $`3^n` of the translates $`\chi(\cdot - j)`, since each coordinate of such a
+$`j` is one of the three integers nearest to the corresponding coordinate of the point. -/
 theorem card_filter_sub_latticePoint_mem_tsupport_le (s : Finset (Fin n → ℤ))
     (x : EuclideanSpace ℝ (Fin n)) :
     #{j ∈ s | x - latticePoint j ∈ tsupport (latticeBump n)} ≤ 3 ^ n := by
@@ -277,8 +286,8 @@ theorem card_filter_sub_latticePoint_mem_tsupport_le (s : Finset (Fin n → ℤ)
         have h3 (a : ℤ) : (a + 1 + 1 - (a - 1)).toNat = 3 := by omega
         simp [Fintype.card_piFinset, Int.card_Icc, h3]
 
-/-- **The integer translates of `latticeBump n` form a partition of unity:**
-`∑_{j ∈ ℤⁿ} χ(x - j) = 1`. -/
+/-- *The integer translates of {lean}`latticeBump n` form a partition of unity:*
+$`\sum_{j \in \mathbb{Z}^n} \chi(x - j) = 1`. -/
 theorem hasSum_latticeBump_sub (x : EuclideanSpace ℝ (Fin n)) :
     HasSum (fun j : Fin n → ℤ ↦ latticeBump n (x - latticePoint j)) 1 := by
   classical
@@ -292,8 +301,9 @@ theorem hasSum_latticeBump_sub (x : EuclideanSpace ℝ (Fin n)) :
   obtain ⟨i, hi⟩ : ∃ i, j i ∉ t i := by simpa [Fintype.mem_piFinset] using hj
   exact prod_eq_zero (mem_univ i) (by simpa using latticeBump₁_sub_eq_zero (x i) hi)
 
-/-- If a set `s` contains every lattice point of norm less than `R`, then the translate of
-`latticeBump n` centred at a lattice point outside `s` vanishes on the ball of radius `R - √n`. -/
+/-- If a set {lean}`s` contains every lattice point of norm less than {lean}`R`, then the translate
+of {lean}`latticeBump n` centred at a lattice point outside {lean}`s` vanishes on the ball of radius
+$`R - \sqrt{n}`. -/
 theorem latticeBump_sub_eq_zero_of_notMem {s : Set (Fin n → ℤ)} {R : ℝ}
     (hs : ∀ j, ‖latticePoint j‖ < R → j ∈ s) {y : EuclideanSpace ℝ (Fin n)} (hy : ‖y‖ + √n < R)
     {j : Fin n → ℤ} (hj : j ∉ s) : latticeBump n (y - latticePoint j) = 0 := by
@@ -305,8 +315,8 @@ theorem latticeBump_sub_eq_zero_of_notMem {s : Set (Fin n → ℤ)} {R : ℝ}
     _ ≤ ‖y‖ + ‖y - latticePoint j‖ := norm_sub_le _ _
     _ < R := by linarith
 
-/-- **Finitely many integer translates of the bump meet a bounded set**: there is a finite set
-`s` of lattice points such that `χ(x - j) = 0` for every `x` in the set and every `j ∉ s`. -/
+/-- *Finitely many integer translates of the bump meet a bounded set*: there is a finite set $`s` of
+lattice points such that $`\chi(x - j) = 0` for every $`x` in the set and every $`j \notin s`. -/
 theorem exists_finset_forall_latticeBump_sub_eq_zero {K : Set (EuclideanSpace ℝ (Fin n))}
     (hK : Bornology.IsBounded K) :
     ∃ s : Finset (Fin n → ℤ), ∀ x ∈ K, ∀ j ∉ s, latticeBump n (x - latticePoint j) = 0 := by
@@ -315,15 +325,15 @@ theorem exists_finset_forall_latticeBump_sub_eq_zero {K : Set (EuclideanSpace �
     latticeBump_sub_eq_zero_of_notMem (s := {p | ‖latticePoint p‖ ≤ R + √n + 1})
       (fun _ hp ↦ hp.le) (by linarith [hR x hx]) (by simpa using hj)⟩
 
-/-- A finite sum of integer translates of `latticeBump n` containing every translate that does not
-vanish at `y` sums to `1` at `y`. -/
+/-- A finite sum of integer translates of {lean}`latticeBump n` containing every translate that does
+not vanish at {lean}`y` sums to $`1` at {lean}`y`. -/
 theorem sum_latticeBump_sub_eq_one_of_forall_notMem {s : Finset (Fin n → ℤ)}
     {y : EuclideanSpace ℝ (Fin n)} (hs : ∀ j ∉ s, latticeBump n (y - latticePoint j) = 0) :
     ∑ j ∈ s, latticeBump n (y - latticePoint j) = 1 :=
   ((hasSum_latticeBump_sub y).unique (hasSum_sum_of_ne_finset_zero hs)).symm
 
-/-- A finite sum of integer translates of `latticeBump n` that contains every lattice point of
-norm less than `R` sums to `1` on the ball of radius `R - √n`. -/
+/-- A finite sum of integer translates of {lean}`latticeBump n` that contains every lattice point of
+norm less than {lean}`R` sums to $`1` on the ball of radius $`R - \sqrt{n}`. -/
 theorem sum_latticeBump_sub_eq_one {s : Finset (Fin n → ℤ)} {R : ℝ}
     (hs : ∀ j, ‖latticePoint j‖ < R → j ∈ s) {y : EuclideanSpace ℝ (Fin n)} (hy : ‖y‖ + √n < R) :
     ∑ j ∈ s, latticeBump n (y - latticePoint j) = 1 :=
@@ -332,8 +342,9 @@ theorem sum_latticeBump_sub_eq_one {s : Finset (Fin n → ℤ)} {R : ℝ}
 
 /-! ### A summable weight on the lattice -/
 
-/-- The weight `∏ᵢ (1 + |dᵢ|)⁻²` on `ℤⁿ`, which is summable (`TauCeti.summable_latticeWeight`).
-It dominates the sums over the lattice of functions decaying like `(1 + ‖x - j‖)⁻²ⁿ`. -/
+/-- The weight $`\prod_i (1 + |d_i|)^{-2}` on $`\mathbb{Z}^n`, which is summable
+({forward}`TauCeti.summable_latticeWeight`). It dominates the sums over the lattice of functions
+decaying like $`(1 + \|x - j\|)^{-2n}`. -/
 noncomputable def latticeWeight (d : Fin n → ℤ) : ℝ :=
   ∏ i, ((1 + |(d i : ℝ)|) ^ 2)⁻¹
 
@@ -350,8 +361,9 @@ theorem summable_latticeWeight : Summable (latticeWeight (n := n)) := by
   rw [Real.rpow_neg (by positivity)]
   norm_cast
 
-/-- Decay like `(1 + ‖x - j‖²)⁻ⁿ` around a point `x` of `ℝⁿ` is dominated by the lattice weight of
-the displacement of `j` from the integer part `⌊x⌋` of `x`. -/
+/-- Decay like $`(1 + \|x - j\|^2)^{-n}` around a point {lean}`x` of $`\mathbb{R}^n` is dominated by
+the lattice weight of the displacement of {lean}`j` from the integer part $`\lfloor x\rfloor` of
+{lean}`x`. -/
 theorem one_add_norm_sub_latticePoint_sq_pow_inv_le (x : EuclideanSpace ℝ (Fin n))
     (j : Fin n → ℤ) :
     ((1 + ‖x - latticePoint j‖ ^ 2) ^ n)⁻¹ ≤ 8 ^ n * latticeWeight (fun i ↦ ⌊x i⌋ - j i) := by
@@ -378,8 +390,8 @@ theorem one_add_norm_sub_latticePoint_sq_pow_inv_le (x : EuclideanSpace ℝ (Fin
     div_le_div_iff₀ hy hP, one_mul]
   exact hprod
 
-/-- Within distance one of `x`, the weight `(1 + ‖y - j‖²)⁻ⁿ` is at most `4ⁿ` times its value
-at `x`. -/
+/-- Within distance one of {lean}`x`, the weight $`(1 + \|y - j\|^2)^{-n}` is at most $`4^n` times
+its value at {lean}`x`. -/
 theorem one_add_norm_sub_latticePoint_sq_pow_inv_le_of_dist_le_one
     {x y : EuclideanSpace ℝ (Fin n)} (hy : dist y x ≤ 1) (j : Fin n → ℤ) :
     ((1 + ‖y - latticePoint j‖ ^ 2) ^ n)⁻¹ ≤ 4 ^ n * ((1 + ‖x - latticePoint j‖ ^ 2) ^ n)⁻¹ := by
@@ -396,15 +408,15 @@ theorem one_add_norm_sub_latticePoint_sq_pow_inv_le_of_dist_le_one
   have h := one_add_norm_sq_rpow_le_of_norm_sub_le_one hyx (-(2 * n : ℝ))
   rwa [e, e, h4] at h
 
-/-- The lattice sums of `(1 + ‖x - j‖²)⁻ⁿ` converge. -/
+/-- The lattice sums of $`(1 + \|x - j\|^2)^{-n}` converge. -/
 theorem summable_one_add_norm_sub_latticePoint_sq_pow_inv (x : EuclideanSpace ℝ (Fin n)) :
     Summable fun j : Fin n → ℤ ↦ ((1 + ‖x - latticePoint j‖ ^ 2) ^ n)⁻¹ :=
   Summable.of_nonneg_of_le (fun _ ↦ by positivity)
     (one_add_norm_sub_latticePoint_sq_pow_inv_le x)
     (((Equiv.subLeft fun i ↦ ⌊x i⌋).summable_iff.2 summable_latticeWeight).mul_left _)
 
-/-- On the unit ball about `x`, the weights `(1 + ‖y - j‖²)⁻ⁿ` are bounded by a summable family
-of the lattice points `j`. -/
+/-- On the unit ball about {lean}`x`, the weights $`(1 + \|y - j\|^2)^{-n}` are bounded by a
+summable family of the lattice points $`j`. -/
 theorem exists_summable_forall_one_add_norm_sub_latticePoint_sq_pow_inv_le
     (x : EuclideanSpace ℝ (Fin n)) : ∃ v : (Fin n → ℤ) → ℝ, Summable v ∧
       ∀ j, ∀ y ∈ Metric.ball x 1, ((1 + ‖y - latticePoint j‖ ^ 2) ^ n)⁻¹ ≤ v j :=
@@ -413,7 +425,7 @@ theorem exists_summable_forall_one_add_norm_sub_latticePoint_sq_pow_inv_le
     fun j _ hy ↦ one_add_norm_sub_latticePoint_sq_pow_inv_le_of_dist_le_one
       (Metric.mem_ball.1 hy).le j⟩
 
-/-- The lattice sums of `(1 + ‖x - j‖²)⁻ⁿ` are bounded independently of `x`. -/
+/-- The lattice sums of $`(1 + \|x - j\|^2)^{-n}` are bounded independently of {lean}`x`. -/
 theorem tsum_one_add_norm_sub_latticePoint_sq_pow_inv_le (x : EuclideanSpace ℝ (Fin n)) :
     ∑' j : Fin n → ℤ, ((1 + ‖x - latticePoint j‖ ^ 2) ^ n)⁻¹ ≤
       8 ^ n * ∑' d : Fin n → ℤ, latticeWeight d := by
@@ -426,14 +438,14 @@ theorem tsum_one_add_norm_sub_latticePoint_sq_pow_inv_le (x : EuclideanSpace ℝ
 
 /-! ### Derivatives of the translates -/
 
-/-- The derivatives of `latticeBump n` are bounded. -/
+/-- The derivatives of {lean}`latticeBump n` are bounded. -/
 theorem exists_norm_iteratedFDeriv_latticeBump_le (k : ℕ) :
     ∃ B, ∀ y, ‖iteratedFDeriv ℝ k (latticeBump n) y‖ ≤ B :=
   let ⟨B, _, hB⟩ := hasCompactSupport_latticeBump.exists_bound_iteratedFDeriv
     (contDiff_latticeBump (n := n)) k
   ⟨B, hB k le_rfl⟩
 
-/-- The integer translates of `latticeBump n` have derivatives bounded independently of the
+/-- The integer translates of {lean}`latticeBump n` have derivatives bounded independently of the
 translation. -/
 theorem exists_norm_iteratedFDeriv_latticeBump_sub_le (k : ℕ) :
     ∃ B, ∀ (j : Fin n → ℤ) (y : EuclideanSpace ℝ (Fin n)),
@@ -441,8 +453,8 @@ theorem exists_norm_iteratedFDeriv_latticeBump_sub_le (k : ℕ) :
   obtain ⟨B, hB⟩ := exists_norm_iteratedFDeriv_latticeBump_le (n := n) k
   exact ⟨B, fun j y ↦ by rw [iteratedFDeriv_comp_sub]; exact hB _⟩
 
-/-- A derivative of the translate of `latticeBump n` to the lattice point `j` is bounded by the
-weight `(1 + ‖y - j‖²)⁻ⁿ`, with a constant independent of `j`. -/
+/-- A derivative of the translate of {lean}`latticeBump n` to the lattice point {lean}`j` is bounded
+by the weight $`(1 + \|y - j\|^2)^{-n}`, with a constant independent of {lean}`j`. -/
 theorem norm_iteratedFDeriv_latticeBump_sub_le {k : ℕ} {B : ℝ}
     (hB : ∀ y, ‖iteratedFDeriv ℝ k (latticeBump n) y‖ ≤ B) (j : Fin n → ℤ)
     (y : EuclideanSpace ℝ (Fin n)) :
@@ -467,8 +479,8 @@ theorem norm_iteratedFDeriv_latticeBump_sub_le {k : ℕ} {B : ℝ}
   · rw [Function.notMem_support.1 fun h ↦ hy (support_iteratedFDeriv_subset k h), norm_zero]
     positivity
 
-/-- The finite sums of translates of `latticeBump n` have derivatives bounded independently of the
-finite set of lattice points. -/
+/-- The finite sums of translates of {lean}`latticeBump n` have derivatives bounded independently of
+the finite set of lattice points. -/
 theorem norm_iteratedFDeriv_sum_latticeBump_sub_le {k : ℕ} {B : ℝ}
     (hB : ∀ y, ‖iteratedFDeriv ℝ k (latticeBump n) y‖ ≤ B) (s : Finset (Fin n → ℤ))
     (y : EuclideanSpace ℝ (Fin n)) :
@@ -484,7 +496,7 @@ theorem norm_iteratedFDeriv_sum_latticeBump_sub_le {k : ℕ} {B : ℝ}
   exact ((summable_one_add_norm_sub_latticePoint_sq_pow_inv y).sum_le_tsum s
     fun _ _ ↦ by positivity).trans (tsum_one_add_norm_sub_latticePoint_sq_pow_inv_le y)
 
-/-- The finite sums of translates of `latticeBump n`, minus `1`, have derivatives bounded
+/-- The finite sums of translates of {lean}`latticeBump n`, minus $`1`, have derivatives bounded
 independently of the finite set of lattice points. -/
 theorem norm_iteratedFDeriv_sum_latticeBump_sub_sub_one_le {k : ℕ} {B : ℝ}
     (hB : ∀ y, ‖iteratedFDeriv ℝ k (latticeBump n) y‖ ≤ B) (s : Finset (Fin n → ℤ))

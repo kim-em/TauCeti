@@ -13,6 +13,9 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import TauCeti.Analysis.Normed.Operator.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of continuous-linear-map applications
@@ -20,73 +23,75 @@ import TauCeti.Analysis.Normed.Operator.Bilinear
 This file records a zero-value rule for differentiating the pointwise application of a varying
 continuous linear map. At a zero of the vector-valued argument, the variation of the operator
 contributes nothing to the derivative, so the operator-valued map need only be continuous. It also
-records the derivative of the pairing `(x, φ) ↦ φ x` of a space with its continuous linear maps
-(in particular with its continuous dual), the derivative of the application of a varying continuous
-linear map to a fixed vector (or of a varying bilinear map to two fixed vectors, together with the
-second derivative of the latter), the product rule for a varying bilinear map applied to two varying
-vectors, and the fact that the derivative of a field of bilinear maps symmetric on a pair of vectors
-preserves that symmetry. If an endomorphism field has locally constant square on a fixed vector, its
-derivative anticommutes with its value on that vector; in particular each derivative of a family
-squaring to `-1` anticommutes with it. A continuous linear map vanishing on a function near a point
-(within a set of unique differentiability, or in a neighborhood) vanishes on its derivative there.
-Finally, a family of continuous linear maps out of a finite-dimensional space has a derivative along
-a filter, is differentiable within a set or at a point, or has a given scalar derivative within a
-set or at a point, exactly when each of its evaluations does; this is how derivatives of families of
-linear and bilinear maps are tested on vectors. Composing a family of continuous linear maps on the
-left with a fixed one, or pulling back a family of bilinear maps along fixed trial maps, commutes
-with scalar derivatives along any filter on seminormed spaces. An injective operator also recovers a
-vanishing vector derivative when the position derivative and the derivative of the corresponding
-affine expression vanish.
+records the derivative of the pairing $`(x, \varphi) \mapsto \varphi x` of a space with its
+continuous linear maps (in particular with its continuous dual), the derivative of the application
+of a varying continuous linear map to a fixed vector (or of a varying bilinear map to two fixed
+vectors, together with the second derivative of the latter), the product rule for a varying bilinear
+map applied to two varying vectors, and the fact that the derivative of a field of bilinear maps
+symmetric on a pair of vectors preserves that symmetry. If an endomorphism field has locally
+constant square on a fixed vector, its derivative anticommutes with its value on that vector; in
+particular each derivative of a family squaring to $`-1` anticommutes with it. A continuous linear
+map vanishing on a function near a point (within a set of unique differentiability, or in a
+neighborhood) vanishes on its derivative there. Finally, a family of continuous linear maps out of a
+finite-dimensional space has a derivative along a filter, is differentiable within a set or at a
+point, or has a given scalar derivative within a set or at a point, exactly when each of its
+evaluations does; this is how derivatives of families of linear and bilinear maps are tested on
+vectors. Composing a family of continuous linear maps on the left with a fixed one, or pulling back
+a family of bilinear maps along fixed trial maps, commutes with scalar derivatives along any filter
+on seminormed spaces. An injective operator also recovers a vanishing vector derivative when the
+position derivative and the derivative of the corresponding affine expression vanish.
 
 ## Main declarations
 
-* `HasFDerivWithinAt.clm_apply_of_eq_zero`: the derivative of `y ↦ c y (u y)` at a zero of
-  `u`, assuming only continuity of `c`, on seminormed spaces.
-* `TauCeti.hasFDerivAt_pairing`: the derivative of the evaluation pairing `(x, φ) ↦ φ x` of a
-  seminormed space with its continuous linear maps, in particular with its continuous dual.
-* `TauCeti.fderiv_clm_apply_const_apply`: the derivative of `y ↦ c y v` in the direction `w` is
-  `Dc(w) v`, so its norm is at most `‖Dc‖ ‖v‖` (`TauCeti.norm_fderiv_clm_apply_const_le`);
-  `TauCeti.fderiv_clm_apply_const_apply₂` is the form for fields of bilinear maps,
-  and `TauCeti.fderiv_fderiv_clm_apply_const_apply₂` is its second-derivative analogue.
-* `TauCeti.fderiv_bilin_apply`: the product rule for `y ↦ c y (A y) (B y)`.
-* `HasDerivWithinAt.clm_apply_self`, `HasDerivAt.clm_apply_self`: the derivative of a
-  time-dependent bilinear map evaluated along the diagonal of a curve when it is symmetric on the
-  curve value and velocity.
-* `TauCeti.clm_apply_fderivWithin_eq_zero`, `TauCeti.clm_apply_fderiv_eq_zero`: a continuous linear
-  map that vanishes on `g` near a point (within a set of unique differentiability, or in a
-  neighborhood) vanishes on the derivative of `g` there.
-* `TauCeti.fderivWithin_apply_apply_comm`, `TauCeti.fderiv_apply_apply_comm`: the derivative,
-  within a set of unique differentiability or not, of a field of bilinear maps that commutes on a
-  pair of vectors near a point commutes on that pair there.
-* `TauCeti.fderiv_apply_apply_eq_neg_of_eventually_const`,
-  `TauCeti.fderiv_apply_apply_eq_neg_of_eventually_sq`: each derivative of a family of continuous
-  linear maps whose square is locally constant on a vector (in particular, squaring to `-1`)
-  anticommutes with its value there.
-* `TauCeti.hasFDerivAtFilter_clm_apply`: a family of continuous linear maps out of a
+* {forward}`HasFDerivWithinAt.clm_apply_of_eq_zero`: the derivative of $`y \mapsto c(y)(u(y))` at a
+  zero of $`u`, assuming only continuity of $`c`, on seminormed spaces.
+* {forward}`TauCeti.hasFDerivAt_pairing`: the derivative of the evaluation pairing
+  $`(x, \varphi) \mapsto \varphi x` of a seminormed space with its continuous linear maps, in
+  particular with its continuous dual.
+* {forward}`TauCeti.fderiv_clm_apply_const_apply`: the derivative of $`y \mapsto c y v` in the
+  direction $`w` is $`Dc(w)(v)`, so its norm is at most $`\|Dc\| \|v\|`
+  ({forward}`TauCeti.norm_fderiv_clm_apply_const_le`);
+  {forward}`TauCeti.fderiv_clm_apply_const_apply₂` is the form for fields of bilinear maps, and
+  {forward}`TauCeti.fderiv_fderiv_clm_apply_const_apply₂` is its second-derivative analogue.
+* {forward}`TauCeti.fderiv_bilin_apply`: the product rule for $`y \mapsto c(y)(A(y))(B(y))`.
+* {forward}`HasDerivWithinAt.clm_apply_self`, {forward}`HasDerivAt.clm_apply_self`: the derivative
+  of a time-dependent bilinear map evaluated along the diagonal of a curve when it is symmetric on
+  the curve value and velocity.
+* {forward}`TauCeti.clm_apply_fderivWithin_eq_zero`, {forward}`TauCeti.clm_apply_fderiv_eq_zero`: a
+  continuous linear map that vanishes on $`g` near a point (within a set of unique
+  differentiability, or in a neighborhood) vanishes on the derivative of $`g` there.
+* {forward}`TauCeti.fderivWithin_apply_apply_comm`, {forward}`TauCeti.fderiv_apply_apply_comm`: the
+  derivative, within a set of unique differentiability or not, of a field of bilinear maps that
+  commutes on a pair of vectors near a point commutes on that pair there.
+* {forward}`TauCeti.fderiv_apply_apply_eq_neg_of_eventually_const`,
+  {forward}`TauCeti.fderiv_apply_apply_eq_neg_of_eventually_sq`: each derivative of a family of
+  continuous linear maps whose square is locally constant on a vector (in particular, squaring to
+  $`-1`) anticommutes with its value there.
+* {forward}`TauCeti.hasFDerivAtFilter_clm_apply`: a family of continuous linear maps out of a
   finite-dimensional space has a Fréchet derivative along a filter exactly when each evaluation
   does.
-* `TauCeti.differentiableWithinAt_clm_apply`, `TauCeti.differentiableAt_clm_apply`,
-  `TauCeti.hasDerivAtFilter_clm_apply`, `TauCeti.hasDerivWithinAt_clm_apply`,
-  `TauCeti.hasDerivAt_clm_apply`, and their bilinear forms
-  `TauCeti.differentiableWithinAt_clm_apply₂`, `TauCeti.differentiableAt_clm_apply₂`,
-  `TauCeti.hasDerivWithinAt_clm_apply₂`, `TauCeti.hasDerivAt_clm_apply₂`: differentiability and
-  scalar derivative criteria for families of linear and bilinear maps out of finite-dimensional
-  spaces, tested on fixed vectors.
-* `HasDerivAtFilter.const_clm_comp`, `HasDerivWithinAt.const_clm_comp`,
-  `HasDerivAt.const_clm_comp`: composing a family of continuous linear maps on the left with a
-  fixed continuous linear map composes its derivative with that map, on seminormed spaces.
-* `HasDerivAtFilter.bilinearComp`, `HasDerivWithinAt.bilinearComp`, `HasDerivAt.bilinearComp`:
-  pulling back a family of bilinear maps along fixed trial maps pulls back its derivative,
-  including when the spaces are only seminormed.
-* `TauCeti.deriv_eq_zero_of_injective_of_deriv_clm_apply_add_eq_zero`,
-  `TauCeti.deriv_eq_zero_of_injective_of_deriv_clm_apply_eq_zero`,
-  `TauCeti.deriv_eq_zero_of_apply_self_ne_zero_of_deriv_clm_apply_add_eq_zero`: recover a zero
-  derivative through an injective (or diagonally nonvanishing) operator when its parameter
+* {forward}`TauCeti.differentiableWithinAt_clm_apply`,
+  {forward}`TauCeti.differentiableAt_clm_apply`, {forward}`TauCeti.hasDerivAtFilter_clm_apply`,
+  {forward}`TauCeti.hasDerivWithinAt_clm_apply`, {forward}`TauCeti.hasDerivAt_clm_apply`, and their
+  bilinear forms {forward}`TauCeti.differentiableWithinAt_clm_apply₂`,
+  {forward}`TauCeti.differentiableAt_clm_apply₂`, {forward}`TauCeti.hasDerivWithinAt_clm_apply₂`,
+  {forward}`TauCeti.hasDerivAt_clm_apply₂`: differentiability and scalar derivative criteria for
+  families of linear and bilinear maps out of finite-dimensional spaces, tested on fixed vectors.
+* {forward}`HasDerivAtFilter.const_clm_comp`, {forward}`HasDerivWithinAt.const_clm_comp`,
+  {forward}`HasDerivAt.const_clm_comp`: composing a family of continuous linear maps on the left
+  with a fixed continuous linear map composes its derivative with that map, on seminormed spaces.
+* {forward}`HasDerivAtFilter.bilinearComp`, {forward}`HasDerivWithinAt.bilinearComp`,
+  {forward}`HasDerivAt.bilinearComp`: pulling back a family of bilinear maps along fixed trial maps
+  pulls back its derivative, including when the spaces are only seminormed.
+* {forward}`TauCeti.deriv_eq_zero_of_injective_of_deriv_clm_apply_add_eq_zero`,
+  {forward}`TauCeti.deriv_eq_zero_of_injective_of_deriv_clm_apply_eq_zero`,
+  {forward}`TauCeti.deriv_eq_zero_of_apply_self_ne_zero_of_deriv_clm_apply_add_eq_zero`: recover a
+  zero derivative through an injective (or diagonally nonvanishing) operator when its parameter
   derivative vanishes.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Proposition 6.30.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Proposition 6.30.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -104,8 +109,8 @@ variable {𝕜 E F G F' : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup G] [NormedSpace 𝕜 G]
   [SeminormedAddCommGroup F'] [NormedSpace 𝕜 F']
 
-/-- At a zero of `u`, the variation of `c` is multiplied by `u y = O(y - z)`, so it contributes
-nothing to the derivative. All spaces need only seminorms. -/
+/-- At a zero of {lean}`u`, the variation of {lean}`c` is multiplied by $`u(y) = O(y - z)`, so it
+contributes nothing to the derivative. All spaces need only seminorms. -/
 theorem HasFDerivWithinAt.clm_apply_of_eq_zero {c : E → F →L[𝕜] F'} {u : E → F}
     {u' : E →L[𝕜] F} {s : Set E} {z : E}
     (hc : ContinuousWithinAt c s z) (hu : HasFDerivWithinAt u u' s z) (hu0 : u z = 0) :
@@ -125,9 +130,10 @@ theorem HasFDerivWithinAt.clm_apply_of_eq_zero {c : E → F →L[𝕜] F'} {u : 
     sub_zero, sub_apply, hu0, map_zero]
   abel
 
-/-- The derivative of the evaluation pairing `(x, φ) ↦ φ x` between a seminormed space and its
-continuous linear maps into `F` at `(x, φ)` is `(δx, δφ) ↦ φ δx + δφ x`. For `F = 𝕜` this is the
-pairing of a space with its continuous dual. -/
+/-- The derivative of the evaluation pairing $`(x, \varphi) \mapsto \varphi x` between a seminormed
+space and its continuous linear maps into {lean}`F` at $`(x, \varphi)` is
+$`(\delta x, \delta\varphi) \mapsto \varphi(\delta x) + \delta\varphi(x)`. For $`F = \mathbb{k}`
+this is the pairing of a space with its continuous dual. -/
 theorem TauCeti.hasFDerivAt_pairing (z : E × (E →L[𝕜] F)) :
     HasFDerivAt (fun z : E × (E →L[𝕜] F) ↦ z.2 z.1)
       (z.2.comp (ContinuousLinearMap.fst 𝕜 E (E →L[𝕜] F)) +
@@ -149,8 +155,9 @@ theorem TauCeti.hasFDerivAt_pairing (z : E × (E →L[𝕜] F)) :
     map_sub, sub_apply]
   abel
 
-/-- Composing a family of continuous linear maps on the left with a fixed continuous linear map `g`
-composes its derivative with `g` along any filter. All spaces need only seminorms. -/
+/-- Composing a family of continuous linear maps on the left with a fixed continuous linear map
+{lean}`g` composes its derivative with {lean}`g` along any filter. All spaces need only seminorms.
+-/
 theorem HasDerivAtFilter.const_clm_comp {c : 𝕜 → E →L[𝕜] F} {c' : E →L[𝕜] F} {l : Filter (𝕜 × 𝕜)}
     (hc : HasDerivAtFilter c c' l) (g : F →L[𝕜] G) :
     HasDerivAtFilter (fun r ↦ g.comp (c r)) (g.comp c') l := by
@@ -158,16 +165,16 @@ theorem HasDerivAtFilter.const_clm_comp {c : 𝕜 → E →L[𝕜] F} {c' : E �
     ((ContinuousLinearMap.compL 𝕜 E F G g).comp_hasFDerivAtFilter
       hc.hasFDerivAtFilter).hasDerivAtFilter
 
-/-- Composing a family of continuous linear maps on the left with a fixed continuous linear map `g`
-composes its derivative with `g` within a set. All spaces need only seminorms. -/
+/-- Composing a family of continuous linear maps on the left with a fixed continuous linear map
+{lean}`g` composes its derivative with {lean}`g` within a set. All spaces need only seminorms. -/
 theorem HasDerivWithinAt.const_clm_comp {c : 𝕜 → E →L[𝕜] F} {c' : E →L[𝕜] F} {s : Set 𝕜} {t : 𝕜}
     (hc : HasDerivWithinAt c c' s t) (g : F →L[𝕜] G) :
     HasDerivWithinAt (fun r ↦ g.comp (c r)) (g.comp c') s t :=
   HasDerivAtFilter.const_clm_comp hc g
 
 /-- Composing a family of continuous linear maps on the left with a fixed continuous linear map
-`g` composes its derivative with `g`: the derivative form of `Continuous.const_clm_comp`. All
-spaces need only seminorms. -/
+{lean}`g` composes its derivative with {lean}`g`: the derivative form of
+{name}`Continuous.const_clm_comp`. All spaces need only seminorms. -/
 theorem HasDerivAt.const_clm_comp {c : 𝕜 → E →L[𝕜] F} {c' : E →L[𝕜] F} {t : 𝕜}
     (hc : HasDerivAt c c' t) (g : F →L[𝕜] G) :
     HasDerivAt (fun s ↦ g.comp (c s)) (g.comp c') t :=
@@ -217,8 +224,9 @@ variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜]
   [AddCommGroup G] [Module 𝕜 G] [TopologicalSpace G] [ContinuousAdd G] [ContinuousSMul 𝕜 G]
   [T2Space G]
 
-/-- If a continuous linear map `L` vanishes on `g` within `s` near `x`, where `s` has unique
-derivatives at `x`, then `L` vanishes on every directional derivative of `g` within `s` at `x`. -/
+/-- If a continuous linear map {lean}`L` vanishes on {lean}`g` within {lean}`s` near {lean}`x`,
+where {lean}`s` has unique derivatives at {lean}`x`, then {lean}`L` vanishes on every directional
+derivative of {lean}`g` within {lean}`s` at {lean}`x`. -/
 theorem clm_apply_fderivWithin_eq_zero {L : F →L[𝕜] G} {g : E → F} {s : Set E} {x : E}
     (hs : UniqueDiffWithinAt 𝕜 s x) (hL : ∀ᶠ y in 𝓝[s] x, L (g y) = 0) (w : E) :
     L (fderivWithin 𝕜 g s x w) = 0 := by
@@ -237,8 +245,8 @@ theorem clm_apply_fderivWithin_eq_zero {L : F →L[𝕜] G} {g : E → F} {s : S
     (hasFDerivWithinAt_const (𝕜 := 𝕜) (0 : G) x s).congr_of_eventuallyEq hL hLx
   simpa using congrArg (· w) (hs.eq h1 h2)
 
-/-- If a continuous linear map `L` vanishes on `g` near `x`, then `L` vanishes on every directional
-derivative of `g` at `x`. -/
+/-- If a continuous linear map {lean}`L` vanishes on {lean}`g` near {lean}`x`, then {lean}`L`
+vanishes on every directional derivative of {lean}`g` at {lean}`x`. -/
 theorem clm_apply_fderiv_eq_zero {L : F →L[𝕜] G} {g : E → F} {x : E}
     (hL : ∀ᶠ y in 𝓝 x, L (g y) = 0) (w : E) : L (fderiv 𝕜 g x w) = 0 := by
   rw [← fderivWithin_univ]
@@ -254,25 +262,26 @@ variable {𝕜 E F F' G : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup F'] [NormedSpace 𝕜 F']
   [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- Differentiating `y ↦ c y v` for a fixed vector `v` in the direction `w` gives the derivative
-of `c` in the direction `w`, applied to `v`. -/
+/-- Differentiating $`y \mapsto c y v` for a fixed vector {lean}`v` in the direction {lean}`w` gives
+the derivative of {lean}`c` in the direction {lean}`w`, applied to {lean}`v`. -/
 theorem fderiv_clm_apply_const_apply {c : E → F →L[𝕜] G} {x : E} (hc : DifferentiableAt 𝕜 c x)
     (v : F) (w : E) :
     fderiv 𝕜 (fun y ↦ c y v) x w = fderiv 𝕜 c x w v := by
   simpa [Function.comp_def] using
     congrArg (· w) ((ContinuousLinearMap.apply 𝕜 G v).fderiv_comp_left hc)
 
-/-- Differentiating `y ↦ c y v w` for a field `c` of bilinear maps and fixed vectors `v` and `w`
-in the direction `u` gives the derivative of `c` in the direction `u`, applied to `v` and `w`. -/
+/-- Differentiating $`y \mapsto c y v w` for a field {lean}`c` of bilinear maps and fixed vectors
+{lean}`v` and {lean}`w` in the direction {lean}`u` gives the derivative of {lean}`c` in the
+direction {lean}`u`, applied to {lean}`v` and {lean}`w`. -/
 theorem fderiv_clm_apply_const_apply₂ {c : E → F →L[𝕜] F' →L[𝕜] G} {x : E}
     (hc : DifferentiableAt 𝕜 c x) (v : F) (w : F') (u : E) :
     fderiv 𝕜 (fun y ↦ c y v w) x u = fderiv 𝕜 c x u v w := by
   let L := (ContinuousLinearMap.apply 𝕜 G w).comp (ContinuousLinearMap.apply 𝕜 (F' →L[𝕜] G) v)
   simpa [L, Function.comp_def] using congrArg (· u) (L.fderiv_comp_left hc)
 
-/-- If a field `c` of bilinear maps commutes on fixed vectors `v, w` on a set `s` near a point `x`
-at which `s` has unique derivatives, then so does each directional derivative of `c` within `s` at
-`x`. -/
+/-- If a field {lean}`c` of bilinear maps commutes on fixed vectors $`v, w` on a set {lean}`s` near
+a point {lean}`x` at which {lean}`s` has unique derivatives, then so does each directional
+derivative of {lean}`c` within {lean}`s` at {lean}`x`. -/
 theorem fderivWithin_apply_apply_comm {c : E → F →L[𝕜] F →L[𝕜] G} {s : Set E} {x : E} {v w : F}
     (hs : UniqueDiffWithinAt 𝕜 s x)
     (hc : ∀ᶠ y in 𝓝[s] x, c y v w = c y w v) (u : E) :
@@ -283,8 +292,8 @@ theorem fderivWithin_apply_apply_comm {c : E → F →L[𝕜] F →L[𝕜] G} {s
   have hL : ∀ᶠ y in 𝓝[s] x, L (c y) = 0 := hc.mono fun y hy ↦ sub_eq_zero.mpr hy
   exact sub_eq_zero.mp (by simpa [L] using clm_apply_fderivWithin_eq_zero hs hL u)
 
-/-- If a field `c` of bilinear maps commutes on fixed vectors `v, w` near `x`, then so does each
-directional derivative of `c` at `x`. -/
+/-- If a field {lean}`c` of bilinear maps commutes on fixed vectors $`v, w` near {lean}`x`, then so
+does each directional derivative of {lean}`c` at {lean}`x`. -/
 theorem fderiv_apply_apply_comm {c : E → F →L[𝕜] F →L[𝕜] G} {x : E} {v w : F}
     (hc : ∀ᶠ y in 𝓝 x, c y v w = c y w v) (u : E) :
     fderiv 𝕜 c x u v w = fderiv 𝕜 c x u w v := by
@@ -301,7 +310,8 @@ variable {𝕜 E F F' G : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup F'] [NormedSpace 𝕜 F']
   [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- The derivative of `y ↦ c y v` for a fixed vector `v` has norm at most `‖D c(x)‖ ‖v‖`. -/
+/-- The derivative of $`y \mapsto c y v` for a fixed vector {lean}`v` has norm at most
+$`\|D c(x)\| \|v\|`. -/
 theorem norm_fderiv_clm_apply_const_le {c : E → F →L[𝕜] G} {x : E}
     (hc : DifferentiableAt 𝕜 c x) (v : F) :
     ‖fderiv 𝕜 (fun y ↦ c y v) x‖ ≤ ‖fderiv 𝕜 c x‖ * ‖v‖ := by
@@ -309,8 +319,9 @@ theorem norm_fderiv_clm_apply_const_le {c : E → F →L[𝕜] G} {x : E}
   rw [fderiv_clm_apply_const_apply hc v w, mul_right_comm]
   exact ((fderiv 𝕜 c x w).le_opNorm v).trans (by gcongr; exact (fderiv 𝕜 c x).le_opNorm w)
 
-/-- The second derivative of `y ↦ c y v w`, for a field `c` of bilinear maps and fixed vectors `v`
-and `w`, is the second derivative of `c` applied to `v` and `w`. -/
+/-- The second derivative of $`y \mapsto c y v w`, for a field {lean}`c` of bilinear maps and fixed
+vectors {lean}`v` and {lean}`w`, is the second derivative of {lean}`c` applied to {lean}`v` and
+{lean}`w`. -/
 theorem fderiv_fderiv_clm_apply_const_apply₂ {c : E → F →L[𝕜] F' →L[𝕜] G} {x : E}
     (hc : ∀ᶠ y in 𝓝 x, DifferentiableAt 𝕜 c y) (hdc : DifferentiableAt 𝕜 (fderiv 𝕜 c) x)
     (v : F) (w : F') (a b : E) :
@@ -334,7 +345,8 @@ variable {𝕜 E F G F' : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
 
-/-- The derivative of `y ↦ c y (A y) (B y)` for a field `c` of bilinear maps: the product rule. -/
+/-- The derivative of $`y \mapsto c(y)(A(y))(B(y))` for a field {lean}`c` of bilinear maps: the
+product rule. -/
 theorem fderiv_bilin_apply {c : E → F →L[𝕜] G →L[𝕜] F'} {A : E → F} {B : E → G} {x : E}
     (hc : DifferentiableAt 𝕜 c x) (hA : DifferentiableAt 𝕜 A x) (hB : DifferentiableAt 𝕜 B x)
     (u : E) :
@@ -384,10 +396,10 @@ theorem fderiv_apply_apply_eq_neg_of_eventually_const
     exact eq_neg_of_add_eq_zero_right hzero
   · simp [fderiv_zero_of_not_differentiableAt hd]
 
-/-- **Derivatives of a square-minus-one family anticommute with it.** If `J y` squares to `-1` for
-`y` near `x`, differentiating `J ∘ J = -1` gives `J' u (J v) = -J (J' u v)` for the derivative
-`J'` of `J` at `x`. Where `J` is not differentiable its derivative is zero, and the identity is
-trivial. -/
+/-- *Derivatives of a square-minus-one family anticommute with it.* If $`J(y)` squares to $`-1` for
+$`y` near {lean}`x`, differentiating $`J \circ J = -1` gives $`J'(u)(J(v)) = -J(J'(u)(v))` for the
+derivative $`J'` of {lean}`J` at {lean}`x`. Where {lean}`J` is not differentiable its derivative is
+zero, and the identity is trivial. -/
 theorem fderiv_apply_apply_eq_neg_of_eventually_sq {J : E → F →L[𝕜] F} {x : E}
     (hJsq : ∀ᶠ y in 𝓝 x, ∀ w, J y (J y w) = -w) (u : E) (v : F) :
     fderiv 𝕜 J x u (J x v) = -J x (fderiv 𝕜 J x u v) :=
@@ -398,9 +410,10 @@ section DerivEqZero
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace 𝕜 H]
 
 /-- If the position derivative and the derivative of the affine expression
-`G (a ·) (ξ ·) + P (a ·)` vanish, injectivity of `G (a t)` forces `deriv ξ t = 0`.
-The position `a` and vector `ξ` may take values in different normed spaces. Where `ξ` is not
-differentiable at `t`, `deriv ξ t = 0` holds trivially. -/
+$`G (a \cdot) (\xi \cdot) + P (a \cdot)` vanish, injectivity of {lean}`G (a t)` forces
+{lean}`deriv ξ t = 0`. The position {lean}`a` and vector {lean}`ξ` may take values in different
+normed spaces. Where {lean}`ξ` is not differentiable at {lean}`t`, {lean}`deriv ξ t = 0` holds
+trivially. -/
 theorem deriv_eq_zero_of_injective_of_deriv_clm_apply_add_eq_zero
     {a : 𝕜 → F} {ξ : 𝕜 → E} {G : F → E →L[𝕜] H}
     {P : F → H} {t : 𝕜}
@@ -428,7 +441,7 @@ theorem deriv_eq_zero_of_injective_of_deriv_clm_apply_add_eq_zero
   apply hGinj
   rw [map_zero, ← hRP.deriv, hzero]
 
-/-- The unshifted version for `G (a ·) (ξ ·)`, assuming `G (a t)` is injective. -/
+/-- The unshifted version for $`G (a \cdot) (\xi \cdot)`, assuming {lean}`G (a t)` is injective. -/
 theorem deriv_eq_zero_of_injective_of_deriv_clm_apply_eq_zero
     {a : 𝕜 → F} {ξ : 𝕜 → E} {G : F → E →L[𝕜] H} {t : 𝕜}
     (ha : DifferentiableAt 𝕜 a t)
@@ -439,8 +452,8 @@ theorem deriv_eq_zero_of_injective_of_deriv_clm_apply_eq_zero
     (P := fun _ ↦ 0) ha hG (differentiableAt_const _) hGinj ha0
   simpa only [add_zero] using hzero
 
-/-- Nonvanishing diagonal values of `G (a t)` suffice to recover the zero vector derivative
-from the zero derivative of the affine expression `G (a ·) (ξ ·) + P (a ·)`. -/
+/-- Nonvanishing diagonal values of {lean}`G (a t)` suffice to recover the zero vector derivative
+from the zero derivative of the affine expression $`G (a \cdot) (\xi \cdot) + P (a \cdot)`. -/
 theorem deriv_eq_zero_of_apply_self_ne_zero_of_deriv_clm_apply_add_eq_zero
     {a : 𝕜 → F} {ξ : 𝕜 → E} {G : F → E →L[𝕜] E →L[𝕜] H}
     {P : F → E →L[𝕜] H} {t : 𝕜}
@@ -464,14 +477,18 @@ variable {𝕜 F F' G : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace �
   [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
   [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- The `i`-th basis vector of `F` induced by `ContinuousLinearEquiv.ofFinrankEq`. -/
+/-- The {lean}`i`-th basis vector of {lean}`F` induced by {name}`ContinuousLinearEquiv.ofFinrankEq`.
+-/
 private noncomputable def clmBasisVec (𝕜 F : Type*) [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensional 𝕜 F]
     (i : Fin (Module.finrank 𝕜 F)) : F :=
   (ContinuousLinearEquiv.ofFinrankEq (Module.finrank_fin_fun 𝕜).symm).symm (Pi.single i 1)
 
-/-- Continuous linear equivalence identifying `F →L[𝕜] G` with `Fin (finrank 𝕜 F) → G` by
-evaluating at the basis vectors `clmBasisVec`, as in Mathlib's `contDiffWithinAt_clm_apply`. -/
+/-- Continuous linear equivalence identifying {lean}`F →L[𝕜] G` with
+{lean}`Fin (Module.finrank 𝕜 F) → G` by evaluating at the basis vectors {name}`clmBasisVec`, as in
+Mathlib's
+{name (scope := "Mathlib.Analysis.Calculus.ContDiff.FiniteDimension")}`contDiffWithinAt_clm_apply`.
+-/
 private noncomputable def clmEquivPi [FiniteDimensional 𝕜 F] :
     (F →L[𝕜] G) ≃L[𝕜] Fin (Module.finrank 𝕜 F) → G :=
   ((ContinuousLinearEquiv.ofFinrankEq (Module.finrank_fin_fun 𝕜).symm).arrowCongr
@@ -500,9 +517,9 @@ private theorem hasFDerivAtFilter_clmEquivPi_iff {E : Type*} [AddCommGroup E] [M
   simpa [Function.comp_def, ← ContinuousLinearMap.comp_assoc] using
     e.symm.toContinuousLinearMap.comp_hasFDerivAtFilter he
 
-/-- A family of continuous linear maps out of a finite-dimensional space has derivative `c'` along
-a filter `L` exactly when its evaluation at each fixed vector `v` has derivative
-`(ContinuousLinearMap.apply 𝕜 G v).comp c'` along `L`. -/
+/-- A family of continuous linear maps out of a finite-dimensional space has derivative {lean}`c'`
+along a filter {lean}`L` exactly when its evaluation at each fixed vector $`v` has derivative
+$`\operatorname{apply}(v) \circ c'` along {lean}`L`. -/
 theorem hasFDerivAtFilter_clm_apply {E : Type*} [AddCommGroup E] [Module 𝕜 E]
     [TopologicalSpace E] [FiniteDimensional 𝕜 F]
     {c : E → F →L[𝕜] G} {c' : E →L[𝕜] F →L[𝕜] G} {L : Filter (E × E)} :
@@ -539,9 +556,9 @@ theorem differentiableAt_clm_apply {E : Type*} [AddCommGroup E] [Module 𝕜 E] 
   simpa only [differentiableWithinAt_univ] using
     differentiableWithinAt_clm_apply (c := c) (s := univ) (x := x)
 
-/-- A family of continuous linear maps out of a finite-dimensional space, depending on a scalar,
-has derivative `c'` along a filter `L` exactly when its evaluation at each fixed vector `v` has
-derivative `c' v` along `L`. -/
+/-- A family of continuous linear maps out of a finite-dimensional space, depending on a scalar, has
+derivative {lean}`c'` along a filter {lean}`L` exactly when its evaluation at each fixed vector $`v`
+has derivative $`c'(v)` along {lean}`L`. -/
 theorem hasDerivAtFilter_clm_apply [FiniteDimensional 𝕜 F]
     {c : 𝕜 → F →L[𝕜] G} {c' : F →L[𝕜] G} {L : Filter (𝕜 × 𝕜)} :
     HasDerivAtFilter c c' L ↔ ∀ v, HasDerivAtFilter (fun r ↦ c r v) (c' v) L := by
@@ -554,15 +571,16 @@ theorem hasDerivAtFilter_clm_apply [FiniteDimensional 𝕜 F]
   exact hasFDerivAtFilter_clm_apply
 
 /-- A family of continuous linear maps out of a finite-dimensional space, depending on a scalar,
-has derivative `c'` within a set exactly when its evaluation at each fixed vector `v` has
-derivative `c' v` within that set. -/
+has derivative {lean}`c'` within a set exactly when its evaluation at each fixed vector $`v` has
+derivative $`c'(v)` within that set. -/
 theorem hasDerivWithinAt_clm_apply [FiniteDimensional 𝕜 F]
     {c : 𝕜 → F →L[𝕜] G} {c' : F →L[𝕜] G} {s : Set 𝕜} {t : 𝕜} :
     HasDerivWithinAt c c' s t ↔ ∀ v, HasDerivWithinAt (fun r ↦ c r v) (c' v) s t :=
   hasDerivAtFilter_clm_apply
 
-/-- A family of continuous linear maps out of a finite-dimensional space, depending on a scalar,
-has derivative `c'` exactly when its evaluation at each fixed vector `v` has derivative `c' v`. -/
+/-- A family of continuous linear maps out of a finite-dimensional space, depending on a scalar, has
+derivative {lean}`c'` exactly when its evaluation at each fixed vector $`v` has derivative $`c'(v)`.
+-/
 theorem hasDerivAt_clm_apply [FiniteDimensional 𝕜 F] {c : 𝕜 → F →L[𝕜] G}
     {c' : F →L[𝕜] G} {t : 𝕜} :
     HasDerivAt c c' t ↔ ∀ v, HasDerivAt (fun s ↦ c s v) (c' v) t :=
@@ -586,8 +604,8 @@ theorem differentiableAt_clm_apply₂ {E : Type*} [AddCommGroup E] [Module 𝕜 
   differentiableAt_clm_apply.trans (forall_congr' fun _ ↦ differentiableAt_clm_apply)
 
 /-- A family of continuous bilinear maps on finite-dimensional spaces, depending on a scalar, has
-derivative `c'` within a set exactly when its evaluation at each fixed pair `(v, w)` has
-derivative `c' v w` within that set. -/
+derivative {lean}`c'` within a set exactly when its evaluation at each fixed pair $`(v, w)` has
+derivative $`c'(v)(w)` within that set. -/
 theorem hasDerivWithinAt_clm_apply₂ [FiniteDimensional 𝕜 F]
     [FiniteDimensional 𝕜 F'] {c : 𝕜 → F →L[𝕜] F' →L[𝕜] G} {c' : F →L[𝕜] F' →L[𝕜] G}
     {s : Set 𝕜} {t : 𝕜} :
@@ -595,8 +613,8 @@ theorem hasDerivWithinAt_clm_apply₂ [FiniteDimensional 𝕜 F]
   hasDerivWithinAt_clm_apply.trans (forall_congr' fun _ ↦ hasDerivWithinAt_clm_apply)
 
 /-- A family of continuous bilinear maps on finite-dimensional spaces, depending on a scalar, has
-derivative `c'` exactly when its evaluation at each fixed pair `(v, w)` has derivative
-`c' v w`. -/
+derivative {lean}`c'` exactly when its evaluation at each fixed pair $`(v, w)` has derivative
+$`c'(v)(w)`. -/
 theorem hasDerivAt_clm_apply₂ [FiniteDimensional 𝕜 F]
     [FiniteDimensional 𝕜 F'] {c : 𝕜 → F →L[𝕜] F' →L[𝕜] G} {c' : F →L[𝕜] F' →L[𝕜] G} {t : 𝕜} :
     HasDerivAt c c' t ↔ ∀ v w, HasDerivAt (fun s ↦ c s v w) (c' v w) t :=

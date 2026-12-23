@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Topology.MetricSpace.Antilipschitz
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
+set_option doc.verso true
+
 /-!
 # Tangent cones containing differentiable images
 

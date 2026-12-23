@@ -18,6 +18,9 @@ import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.Deriv.Abs
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness and derivatives of the determinant
@@ -26,44 +29,51 @@ The determinant of a square matrix over a nontrivially normed field is a continu
 map of its rows. Its differential at every matrix, including singular matrices, is the sum of
 row replacements, or equivalently Jacobi's adjugate formula:
 
-`D det (A) H = trace (adjugate A * H)`.
+$`D\det(A)(H) = \operatorname{trace}(\operatorname{adjugate}(A) \cdot H)`.
 
-At an invertible matrix this is `det A * trace (A⁻¹ * H)`, and at the identity it is `trace H`.
-The matrix determinant is smooth, the matrix index may be empty, and none of the matrix
-results require the field to be complete. The determinant of a continuous linear endomorphism
-of a normed space is also smooth, and in finite dimension its derivative at an invertible `A` with
-inverse `B` is `H ↦ det A * trace (B ∘ H)`; these results assume a complete field.
+At an invertible matrix this is $`\det A \cdot \operatorname{trace}(A^{-1} \cdot H)`, and at the
+identity it is {tactic}`trace H`. The matrix determinant is smooth, the matrix index may be empty,
+and none of the matrix results require the field to be complete. The determinant of a continuous
+linear endomorphism of a normed space is also smooth, and in finite dimension its derivative at an
+invertible $`A` with inverse $`B` is $`H \mapsto \det A \cdot \operatorname{trace}(B \circ H)`;
+these results assume a complete field.
 
-The multilinear proof generalizes the real determinant calculus in the
-[KLS formalization](https://github.com/human-ai-mathematics/kls-lean/blob/9cde7938fc09cd017519c7c8a498bee99c12f717/formalization/FunctionalInequalities/Analysis/Matrix/DeterminantDerivative.lean).
-It uses `ContinuousMultilinearMap.hasFDerivAt` and the algebraic identity
-`Matrix.sum_det_updateRow_eq_trace_adjugate_mul`.
+The multilinear proof generalizes the real determinant calculus in the [KLS
+formalization](https://github.com/human-ai-mathematics/kls-lean/blob/9cde7938fc09cd017519c7c8a498bee99c12f717/formalization/FunctionalInequalities/Analysis/Matrix/DeterminantDerivative.lean).
+It uses {name}`ContinuousMultilinearMap.hasFDerivAt` and the algebraic identity
+{name}`Matrix.sum_det_updateRow_eq_trace_adjugate_mul`.
 
-The normed structure on matrices is Mathlib's `L∞` operator norm, available through
-`open scoped Matrix.Norms.Operator`.
+The normed structure on matrices is Mathlib's $`L^\infty` operator norm, available through
+{syntax command}`open scoped Matrix.Norms.Operator`.
 
 ## Main results
 
-* `Matrix.contDiff_det`: the matrix determinant is smooth without scalar completeness.
-* `ContinuousLinearMap.contDiff_det`: the determinant of a continuous linear endomorphism
-  of a normed space is smooth over a complete field (it is the constant `1` in infinite
+* {forward}`Matrix.contDiff_det`: the matrix determinant is smooth without scalar completeness.
+* {forward}`ContinuousLinearMap.contDiff_det`: the determinant of a continuous linear endomorphism
+  of a normed space is smooth over a complete field (it is the constant $`1` in infinite
   dimension).
-* `ContinuousLinearMap.contDiff_coordDet`: the determinant `ContinuousLinearMap.coordDet` of an
-  operator between finite-dimensional spaces of equal rank is smooth in the operator.
-* `ContinuousLinearMap.hasFDerivAt_det_one`, `ContinuousLinearMap.hasFDerivAt_det_of_comp_eq_one`:
-  Jacobi's formula for the determinant of continuous endomorphisms of a finite-dimensional space.
-* `ContDiff.det_fderiv`: the Jacobian determinant of a smooth family of maps is smooth, with one
-  derivative fewer.
-* `ContDiff.mul_abs_det`: `f(w) |det D(w)|` is smooth when `D(w)` is invertible on the support
-  of `f`.
-* `Matrix.differentiable_det`: the determinant is differentiable at every matrix.
-* `Matrix.fderiv_det_eq_sum_updateRow`: its differential is the sum of row replacements.
-* `Matrix.fderiv_det_comp_eq_sum_updateRow`: the row-replacement chain rule for `det ∘ A`.
-* `Matrix.fderiv_det_updateRow`: the row-replacement formula for a field with one row fixed.
-* `Matrix.fderiv_det_apply_adjugate`: Jacobi's formula, including singular matrices.
-* `Matrix.hasDerivAt_det_one_add_smul`: `t ↦ det (1 + t • B)` has derivative `trace B` at `0`.
-* `Matrix.hasFDerivAt_det_one`: the derivative at the identity is the trace.
-* `Matrix.hasFDerivAt_det`, `Matrix.fderiv_det_apply`: the inverse form at an invertible matrix.
+* {forward}`ContinuousLinearMap.contDiff_coordDet`: the determinant
+  {name}`ContinuousLinearMap.coordDet` of an operator between finite-dimensional spaces of equal
+  rank is smooth in the operator.
+* {forward}`ContinuousLinearMap.hasFDerivAt_det_one`,
+  {forward}`ContinuousLinearMap.hasFDerivAt_det_of_comp_eq_one`: Jacobi's formula for the
+  determinant of continuous endomorphisms of a finite-dimensional space.
+* {forward}`ContDiff.det_fderiv`: the Jacobian determinant of a smooth family of maps is smooth,
+  with one derivative fewer.
+* {forward}`ContDiff.mul_abs_det`: $`f(w) \lvert \det D(w) \rvert` is smooth when $`D(w)` is
+  invertible on the support of $`f`.
+* {forward}`Matrix.differentiable_det`: the determinant is differentiable at every matrix.
+* {forward}`Matrix.fderiv_det_eq_sum_updateRow`: its differential is the sum of row replacements.
+* {forward}`Matrix.fderiv_det_comp_eq_sum_updateRow`: the row-replacement chain rule for
+  $`\det \circ A`.
+* {forward}`Matrix.fderiv_det_updateRow`: the row-replacement formula for a field with one row
+  fixed.
+* {forward}`Matrix.fderiv_det_apply_adjugate`: Jacobi's formula, including singular matrices.
+* {forward}`Matrix.hasDerivAt_det_one_add_smul`: $`t \mapsto \det (1 + t \cdot B)` has derivative
+  {tactic}`trace B` at $`0`.
+* {forward}`Matrix.hasFDerivAt_det_one`: the derivative at the identity is the trace.
+* {forward}`Matrix.hasFDerivAt_det`, {forward}`Matrix.fderiv_det_apply`: the inverse form at an
+  invertible matrix.
 -/
 
 public section
@@ -103,10 +113,11 @@ theorem fderiv_det_eq_sum_updateRow (A H : Matrix n n 𝕜) :
     ContinuousMultilinearMap.linearDeriv_apply]
   exact Finset.sum_congr rfl fun _ _ => rfl
 
-/-- **The chain rule for the determinant, by rows.** For a matrix field `A : E → n → n → 𝕜`
-whose entries are differentiable at `x`, the differential of `y ↦ det (A y)` at `x` in direction
-`v` is the sum over the rows `k` of the determinants of `A x` with row `k` replaced by its
-derivative. No completeness assumption is needed. -/
+/-- *The chain rule for the determinant, by rows.* For a matrix field
+$`A : E \to n \to n \to \mathbb{k}` whose entries are differentiable at {lean}`x`, the differential
+of $`y \mapsto \det(A(y))` at {lean}`x` in direction {lean}`v` is the sum over the rows $`k` of the
+determinants of {lean}`A x` with row $`k` replaced by its derivative. No completeness assumption is
+needed. -/
 theorem fderiv_det_comp_eq_sum_updateRow
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     (A : E → n → n → 𝕜) (x : E)
@@ -180,12 +191,12 @@ theorem fderiv_det_updateRow
     funext l
     simp only [B, h, ite_false]
 
-/-- **Jacobi's adjugate formula**, valid at singular as well as invertible matrices. -/
+/-- *Jacobi's adjugate formula*, valid at singular as well as invertible matrices. -/
 theorem fderiv_det_apply_adjugate (A H : Matrix n n 𝕜) :
     fderiv 𝕜 det A H = trace (A.adjugate * H) := by
   rw [fderiv_det_eq_sum_updateRow, sum_det_updateRow_eq_trace_adjugate_mul]
 
-/-- **Jacobi's inverse formula**, evaluated on a direction at an invertible matrix. -/
+/-- *Jacobi's inverse formula*, evaluated on a direction at an invertible matrix. -/
 theorem fderiv_det_apply {A : Matrix n n 𝕜} (hA : IsUnit A.det) (H : Matrix n n 𝕜) :
     fderiv 𝕜 det A H = A.det * trace (A⁻¹ * H) := by
   rw [fderiv_det_apply_adjugate,
@@ -202,8 +213,8 @@ theorem hasFDerivAt_det_one :
     exact ((congrFun (ContinuousLinearMap.coe_mk' (traceLinearMap n 𝕜 𝕜)
       continuous_id.matrix_trace) H).trans (traceLinearMap_apply n 𝕜 𝕜 H)).symm
 
-/-- The determinant along the line through the identity in the direction `B` has derivative
-`trace B` at the identity. -/
+/-- The determinant along the line through the identity in the direction {lean}`B` has derivative
+{lean}`trace B` at the identity. -/
 theorem hasDerivAt_det_one_add_smul (B : Matrix n n 𝕜) :
     HasDerivAt (fun t : 𝕜 => det (1 + t • B)) (trace B) 0 := by
   have h := hasFDerivAt_det_one.comp_hasDerivAt_of_eq (0 : 𝕜)
@@ -212,8 +223,8 @@ theorem hasDerivAt_det_one_add_smul (B : Matrix n n 𝕜) :
   -- The continuous trace map is built from `traceLinearMap`, so it applies to `B` as `trace B`.
   exact h
 
-/-- **Jacobi's inverse formula.** At a matrix with invertible determinant, the differential is
-`H ↦ det A * trace (A⁻¹ * H)`. -/
+/-- *Jacobi's inverse formula.* At a matrix with invertible determinant, the differential is
+$`H \mapsto \det A \cdot \operatorname{trace}(A^{-1} \cdot H)`. -/
 theorem hasFDerivAt_det {A : Matrix n n 𝕜} (hA : IsUnit A.det) :
     HasFDerivAt (det : Matrix n n 𝕜 → 𝕜)
       (A.det • (⟨traceLinearMap n 𝕜 𝕜, continuous_id.matrix_trace⟩ : Matrix n n 𝕜 →L[𝕜] 𝕜).comp
@@ -240,7 +251,7 @@ variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
 
 omit [FiniteDimensional 𝕜 E] in
 /-- The determinant of an endomorphism of a normed space is smooth. Over an infinite-dimensional
-space it is the constant `1` by convention. -/
+space it is the constant $`1` by convention. -/
 @[fun_prop]
 theorem contDiff_det {r : ℕ∞ω} :
     ContDiff 𝕜 r (fun f : E →L[𝕜] E ↦ LinearMap.det (f : E →ₗ[𝕜] E)) := by
@@ -252,7 +263,7 @@ theorem contDiff_det {r : ℕ∞ω} :
   exact (det_toMatrixCLM _ f).symm
 
 omit [FiniteDimensional 𝕜 E] in
-/-- The coordinate determinant `ContinuousLinearMap.coordDet` of operators `F₁ → F'` is a
+/-- The coordinate determinant {name}`ContinuousLinearMap.coordDet` of operators $`F_1 \to F'` is a
 polynomial in their matrix entries, hence smooth. -/
 theorem contDiff_coordDet {F₁ F' : Type*} [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁]
     [FiniteDimensional 𝕜 F₁] [NormedAddCommGroup F'] [NormedSpace 𝕜 F'] [FiniteDimensional 𝕜 F']
@@ -262,7 +273,8 @@ theorem contDiff_coordDet {F₁ F' : Type*} [NormedAddCommGroup F₁] [NormedSpa
   exact (Module.finBasis 𝕜 F').continuousDet.toContinuousMultilinearMap.contDiff.comp
     (pi fun j ↦ apply 𝕜 F' (Module.finBasis 𝕜 F₁ (Fin.cast h.symm j))).contDiff
 
-/-- **Jacobi's formula at the identity.** The derivative of `f ↦ det f` at `1` is the trace. -/
+/-- *Jacobi's formula at the identity.* The derivative of $`f \mapsto \det f` at $`1` is the trace.
+-/
 theorem hasFDerivAt_det_one :
     HasFDerivAt (fun f : E →L[𝕜] E ↦ LinearMap.det (f : E →ₗ[𝕜] E)) (TauCeti.traceCLM 𝕜 E) 1 := by
   let b := Module.finBasis 𝕜 E
@@ -279,8 +291,8 @@ theorem hasFDerivAt_det_one :
   refine (congrArg Matrix.trace (toMatrixCLM_apply b H)).trans ?_
   rw [TauCeti.traceCLM_apply, LinearMap.trace_eq_matrix_trace 𝕜 b]
 
-/-- **Jacobi's formula at an invertible endomorphism.** If `A ∘ B = 1`, the derivative of
-`f ↦ det f` at `A` is `H ↦ det A * trace (B ∘ H)`. -/
+/-- *Jacobi's formula at an invertible endomorphism.* If $`A \circ B = 1`, the derivative of
+$`f \mapsto \det f` at {lean}`A` is $`H \mapsto \det A \cdot \operatorname{trace}(B \circ H)`. -/
 theorem hasFDerivAt_det_of_comp_eq_one {A B : E →L[𝕜] E} (hAB : A ∘L B = 1) :
     HasFDerivAt (fun f : E →L[𝕜] E ↦ LinearMap.det (f : E →ₗ[𝕜] E))
       (LinearMap.det (A : E →ₗ[𝕜] E) • (TauCeti.traceCLM 𝕜 E).comp (compL 𝕜 E E E B)) A := by
@@ -304,9 +316,9 @@ theorem hasFDerivAt_det_of_comp_eq_one {A B : E →L[𝕜] E} (hAB : A ∘L B = 
 
 end ContinuousLinearMap
 
-/-- The Jacobian determinant `x ↦ det D(f x)(g x)` of a family of maps `f x` of a normed space,
-jointly `C^m` in the parameter and the point and evaluated along a `C^n` map `g` with
-`n + 1 ≤ m`, is `C^n`. -/
+/-- The Jacobian determinant $`x \mapsto \det D(f x)(g x)` of a family of maps $`f(x)` of a normed
+space, jointly $`C^m` in the parameter and the point and evaluated along a $`C^n` map {lean}`g` with
+$`n + 1 \le m`, is $`C^n`. -/
 protected theorem ContDiff.det_fderiv {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
     [CompleteSpace 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] {f : F → E → E} {g : F → E} {m n : WithTop ℕ∞}
@@ -314,9 +326,10 @@ protected theorem ContDiff.det_fderiv {𝕜 E F : Type*} [NontriviallyNormedFiel
     ContDiff 𝕜 n fun x ↦ LinearMap.det (fderiv 𝕜 (f x) (g x) : E →ₗ[𝕜] E) :=
   ContinuousLinearMap.contDiff_det.comp (hf.fderiv hg hnm)
 
-/-- The product `f(w) |det D(w)|` of a smooth function `f` with the absolute determinant of a smooth
-family `D` of endomorphisms of a real normed space is smooth if `D(w)` is invertible on the support
-of `f`: near the support the determinant does not vanish, and away from it the product is `0`. -/
+/-- The product $`f(w) \lvert \det D(w) \rvert` of a smooth function {lean}`f` with the absolute
+determinant of a smooth family {lean}`D` of endomorphisms of a real normed space is smooth if
+$`D(w)` is invertible on the support of {lean}`f`: near the support the determinant does not vanish,
+and away from it the product is $`0`. -/
 theorem ContDiff.mul_abs_det {X F : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ∞} {f : X → ℝ} {D : X → F →L[ℝ] F}
     (hf : ContDiff ℝ n f) (hD : ContDiff ℝ n D) (hfD : ∀ w ∈ tsupport f, IsUnit (D w)) :

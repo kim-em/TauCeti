@@ -6,22 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integral powers of a `C^n` function
+# Integral powers of a $`C^n` function
 
-Mathlib provides `ContDiffAt.pow` for natural powers and `ContDiffAt.inv` for the inverse of a
-nonvanishing function, but no lemma for an integral power. This file supplies the missing
-combination for functions valued in a normed division algebra `𝕜'` over `𝕜`: an integral power of
-`f` is as smooth as `f` is, either away from a zero of `f` or for a nonnegative exponent. The
-hypothesis is the one carried by Mathlib's `DifferentiableAt.zpow`.
+Mathlib provides {name}`ContDiffAt.pow` for natural powers and {name}`ContDiffAt.inv` for the
+inverse of a nonvanishing function, but no lemma for an integral power. This file supplies the
+missing combination for functions valued in a normed division algebra $`\mathbb{k}'` over
+$`\mathbb{k}`: an integral power of $`f` is as smooth as $`f` is, either away from a zero of $`f` or
+for a nonnegative exponent. The hypothesis is the one carried by Mathlib's
+{name (scope := "Mathlib.Analysis.Calculus.Deriv.ZPow")}`DifferentiableAt.zpow`.
 
 ## Main results
 
-* `ContDiffWithinAt.zpow`: `fun z ↦ f z ^ (m : ℤ)` is `C^n` within a set at a point where
-  `f` is `C^n` and either `f` does not vanish or `m` is nonnegative.
-* `ContDiffAt.zpow`, `ContDiffOn.zpow` and `ContDiff.zpow`: the remaining members of the family,
-  with the hypotheses of `DifferentiableOn.zpow` and `Differentiable.zpow`.
+* {forward}`ContDiffWithinAt.zpow`: $`z \mapsto f(z)^{m}` with $`m \in \mathbb{Z}` is $`C^n` within
+  a set at a point where $`f` is $`C^n` and either $`f` does not vanish or $`m` is nonnegative.
+* {forward}`ContDiffAt.zpow`, {forward}`ContDiffOn.zpow` and {forward}`ContDiff.zpow`: the remaining
+  members of the family, with the hypotheses of
+  {name (scope := "Mathlib.Analysis.Calculus.Deriv.ZPow")}`DifferentiableOn.zpow` and
+  {name (scope := "Mathlib.Analysis.Calculus.Deriv.ZPow")}`Differentiable.zpow`.
 -/
 
 public section
@@ -30,7 +36,7 @@ variable {𝕜 E 𝕜' : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGro
   [NormedDivisionRing 𝕜'] [NormedAlgebra 𝕜 𝕜'] {f : E → 𝕜'} {s : Set E} {x : E} {m : ℤ}
   {n : WithTop ℕ∞}
 
-/-- An integral power of a `C^n` function is `C^n` within a set at a point where the function does
+/-- An integral power of a $`C^n` function is $`C^n` within a set at a point where the function does
 not vanish, and also, whatever the value there, for a nonnegative exponent. -/
 @[fun_prop]
 theorem ContDiffWithinAt.zpow (hf : ContDiffWithinAt 𝕜 n f s x) (h : f x ≠ 0 ∨ 0 ≤ m) :
@@ -43,21 +49,21 @@ theorem ContDiffWithinAt.zpow (hf : ContDiffWithinAt 𝕜 n f s x) (h : f x ≠ 
   · obtain rfl : i = 0 := by omega
     simp [contDiffWithinAt_const]
 
-/-- An integral power of a `C^n` function is `C^n` at a point where the function does not vanish,
+/-- An integral power of a $`C^n` function is $`C^n` at a point where the function does not vanish,
 and also, whatever the value there, for a nonnegative exponent. -/
 @[fun_prop]
 theorem ContDiffAt.zpow (hf : ContDiffAt 𝕜 n f x) (h : f x ≠ 0 ∨ 0 ≤ m) :
     ContDiffAt 𝕜 n (fun z ↦ f z ^ m) x :=
   hf.contDiffWithinAt.zpow h
 
-/-- An integral power of a `C^n` function is `C^n` on a set where the function does not vanish,
+/-- An integral power of a $`C^n` function is $`C^n` on a set where the function does not vanish,
 and also, whatever its values there, for a nonnegative exponent. -/
 @[fun_prop]
 theorem ContDiffOn.zpow (hf : ContDiffOn 𝕜 n f s) (h : (∀ z ∈ s, f z ≠ 0) ∨ 0 ≤ m) :
     ContDiffOn 𝕜 n (fun z ↦ f z ^ m) s :=
   fun z hz ↦ (hf z hz).zpow (h.imp_left fun h ↦ h z hz)
 
-/-- An integral power of a `C^n` function is `C^n` if the function does not vanish, and also,
+/-- An integral power of a $`C^n` function is $`C^n` if the function does not vanish, and also,
 whatever its values, for a nonnegative exponent. -/
 @[fun_prop]
 theorem ContDiff.zpow (hf : ContDiff 𝕜 n f) (h : (∀ z, f z ≠ 0) ∨ 0 ≤ m) :

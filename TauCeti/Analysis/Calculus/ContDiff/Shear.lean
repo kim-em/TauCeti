@@ -8,22 +8,27 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Shear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shear charts of a normed space
 
-Given a linear homeomorphism `A : V × W ≃L[𝕜] Y` and a map `g : V → W` which is `C^m` on an open
-set, the shear `(u, w) ↦ (u, w - g u)` of the graph of `g` is a partial homeomorphism of `Y`,
-`C^m` with `C^m` inverse, once read through `A`.
+Given a linear homeomorphism $`A` from $`V \times W` to $`Y` (a continuous $`\Bbbk`-linear
+equivalence) and a map $`g : V \to W` which is $`C^m` on an open set, the shear
+$`(u, w) \mapsto (u, w - g u)` of the graph of $`g` is a partial homeomorphism of $`Y`, $`C^m` with
+$`C^m` inverse, once read through $`A`.
 
 ## Main declarations
 
-* `ContinuousLinearEquiv.exists_contDiffOn_shear`: the existence of such a shear chart, with its
-  explicit formula and source.
-* `ContDiffOn.exists_contDiffOn_graphShear`: the shear `z ↦ (z.1, z.2 - g z.1)` of `V × W` itself,
-  moving the graph of `g` to the zero section.
-* `HasFDerivAt.shear`: the nonlinear shear `(a, v) ↦ (a + α v, v)` has as derivative the linear
-  shear `ContinuousLinearMap.shearEquiv` along the derivative of `α`.
+* {forward}`ContinuousLinearEquiv.exists_contDiffOn_shear`: the existence of such a shear chart,
+  with its explicit formula and source.
+* {forward}`ContDiffOn.exists_contDiffOn_graphShear`: the shear $`z \mapsto (z_1, z_2 - g(z_1))` of
+  $`V \times W` itself, moving the graph of $`g` to the zero section.
+* {forward}`HasFDerivAt.shear`: the nonlinear shear $`(a, v) \mapsto (a + \alpha v, v)` has as
+  derivative the linear shear {name}`ContinuousLinearMap.shearEquiv` along the derivative of
+  $`\alpha`.
 -/
 
 public section
@@ -36,10 +41,11 @@ variable {𝕜 V W Y : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedAddCommGroup W] [NormedSpace 𝕜 W]
   [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] {m : ℕ∞ω}
 
-/-- **A shear chart of a normed space**: given a linear homeomorphism `A : V × W ≃ Y`, a basepoint
-`c₀` and a map `g : V → W` which is `C^m` on an open set `U`, there is a partial homeomorphism of
-`Y`, `C^m` with `C^m` inverse, which sends `x` to `A (u, w - g u)`, where `(u, w) = A⁻¹ (x - c₀)`,
-and whose source is the set of points with `u ∈ U`. -/
+/-- *A shear chart of a normed space*: given a linear homeomorphism $`A : V \times W \simeq Y`, a
+basepoint {lean}`c₀` and a map $`g : V \to W` which is $`C^m` on an open set {lean}`U`, there is a
+partial homeomorphism of {lean}`Y`, $`C^m` with $`C^m` inverse, which sends $`x` to
+$`A(u, w - g(u))`, where $`(u, w) = A^{-1} (x - c_0)`, and whose source is the set of points with
+$`u \in U`. -/
 theorem exists_contDiffOn_shear (A : (V × W) ≃L[𝕜] Y) (c₀ : Y) {U : Set V}
     (hU : IsOpen U) {g : V → W} (hg : ContDiffOn 𝕜 m g U) :
     ∃ Ψ : OpenPartialHomeomorph Y Y, ContDiffOn 𝕜 m Ψ Ψ.source ∧ ContDiffOn 𝕜 m Ψ.symm Ψ.target ∧
@@ -92,9 +98,10 @@ namespace ContDiffOn
 variable {𝕜 V W : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedAddCommGroup W] [NormedSpace 𝕜 W] {m : ℕ∞ω}
 
-/-- **The graph shear**: if `g : V → W` is `C^m` on an open set `U`, the shear
-`z ↦ (z.1, z.2 - g z.1)` of `V × W` is a partial homeomorphism, `C^m` with `C^m` inverse, whose
-source is the set of points over `U`. It moves the graph of `g` over `U` to the zero section. -/
+/-- *The graph shear*: if $`g : V \to W` is $`C^m` on an open set {lean}`U`, the shear
+{lean}`fun z : V × W => (z.1, z.2 - g z.1)` of $`V \times W` is a partial homeomorphism, $`C^m` with
+$`C^m` inverse, whose source is the set of points over {lean}`U`. It moves the graph of {lean}`g`
+over {lean}`U` to the zero section. -/
 theorem exists_contDiffOn_graphShear {U : Set V} {g : V → W} (hg : ContDiffOn 𝕜 m g U)
     (hU : IsOpen U) :
     ∃ Ψ : OpenPartialHomeomorph (V × W) (V × W), ContDiffOn 𝕜 m Ψ Ψ.source ∧
@@ -111,8 +118,9 @@ namespace HasFDerivAt
 variable {𝕜 P Q : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup P] [NormedSpace 𝕜 P] [NormedAddCommGroup Q] [NormedSpace 𝕜 Q]
 
-/-- **The derivative of a shear.** If `α : Q → P` has derivative `L` at `p.2`, the nonlinear
-shear `(a, v) ↦ (a + α v, v)` of `P × Q` has the linear shear along `L` as derivative at `p`. -/
+/-- *The derivative of a shear.* If $`\alpha : Q \to P` has derivative {lean}`L` at {lean}`p.2`, the
+nonlinear shear $`(a, v) \mapsto (a + \alpha v, v)` of $`P \times Q` has the linear shear along
+{lean}`L` as derivative at {lean}`p`. -/
 theorem shear {α : Q → P} {L : Q →L[𝕜] P} {p : P × Q} (hα : HasFDerivAt α L p.2) :
     HasFDerivAt (fun p : P × Q ↦ (p.1 + α p.2, p.2)) (L.shearEquiv : P × Q →L[𝕜] P × Q) p :=
   ((hasFDerivAt_fst.add (hα.comp p hasFDerivAt_snd)).prodMk hasFDerivAt_snd).congr_fderiv

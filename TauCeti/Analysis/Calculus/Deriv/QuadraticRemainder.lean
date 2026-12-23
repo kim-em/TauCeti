@@ -11,29 +11,32 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Mathlib.Analysis.Asymptotics.Lemmas
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Analysis.Calculus.Deriv.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic remainders at a corner
 
-Suppose `K(t) = C - D |t| + o(|t|)` near `0` and `K` is twice continuously differentiable on
-`(0, 1]` with bounded second derivative there. Then `K 0 = C`, the linear expansion of `K` at
-`0⁺` has a quadratic remainder, `|K(t) - (C - D t)| ≤ A t²` on `[0, 1]`, and the second
-differences of `K` on `[0, 1]` with step `h` are at most `A h²`, for one constant `A`
-(`TauCeti.exists_sq_bounds_of_isLittleO_of_contDiffOn`). Such covariances, with a corner at the
-origin, arise for stationary processes whose paths are continuous but not differentiable.
+Suppose $`K(t) = C - D |t| + o(|t|)` near $`0` and $`K` is twice continuously differentiable on
+$`(0, 1]` with bounded second derivative there. Then $`K(0) = C`, the linear expansion of $`K` at
+$`0^+` has a quadratic remainder, $`|K(t) - (C - D t)| \le A t^2` on $`[0, 1]`, and the second
+differences of $`K` on $`[0, 1]` with step $`h` are at most $`A h^2`, for one constant $`A`
+({forward}`TauCeti.exists_sq_bounds_of_isLittleO_of_contDiffOn`). Such covariances, with a corner at
+the origin, arise for stationary processes whose paths are continuous but not differentiable.
 
-The remainder bound comes from a dyadic summation (`TauCeti.abs_le_mul_sq_of_abs_div_sub_div_le`):
-if `φ s / s → 0` as `s → 0⁺` and consecutive dyadic slopes satisfy
-`|φ (2 s) / (2 s) - φ s / s| ≤ M s`, then `|φ t| ≤ M t²` on `(0, 1]`. For
-`φ s = K s - (C - D s)` the left side is a second difference of `K` divided by `2 s`, which
-`TauCeti.abs_add_sub_two_mul_add_le` bounds.
+The remainder bound comes from a dyadic summation
+({forward}`TauCeti.abs_le_mul_sq_of_abs_div_sub_div_le`): if $`\varphi s / s \to 0` as $`s \to 0^+`
+and consecutive dyadic slopes satisfy $`|\varphi (2 s) / (2 s) - \varphi s / s| \le M s`, then
+$`|\varphi t| \le M t^2` on $`(0, 1]`. For $`\varphi s = K s - (C - D s)` the left side is a second
+difference of $`K` divided by $`2 s`, which {name}`TauCeti.abs_add_sub_two_mul_add_le` bounds.
 
 ## Main results
 
-* `TauCeti.abs_le_mul_sq_of_abs_div_sub_div_le`: dyadic increments of `φ s / s` of size `M s`,
-  together with `φ s / s → 0`, give `|φ t| ≤ M t²`.
-* `TauCeti.exists_sq_bounds_of_isLittleO_of_contDiffOn`: `K 0 = C` and the quadratic remainder
-  bounds above.
+* {forward}`TauCeti.abs_le_mul_sq_of_abs_div_sub_div_le`: dyadic increments of $`\varphi s / s` of
+  size $`M s`, together with $`\varphi s / s \to 0`, give $`|\varphi t| \le M t^2`.
+* {forward}`TauCeti.exists_sq_bounds_of_isLittleO_of_contDiffOn`: $`K(0) = C` and the quadratic
+  remainder bounds above.
 -/
 
 public section
@@ -43,8 +46,9 @@ open Set (Icc Ioc)
 
 namespace TauCeti
 
-/-- If `φ s / s → 0` as `s → 0⁺` and `|φ (2 s) / (2 s) - φ s / s| ≤ M s` for `0 < s ≤ 1 / 2`, then
-`|φ t| ≤ M t²` for `0 < t ≤ 1`: sum the increments of `φ s / s` over the points `t / 2 ^ k`. -/
+/-- If $`\varphi s / s \to 0` as $`s \to 0^+` and $`|\varphi (2 s) / (2 s) - \varphi s / s| \le M s`
+for $`0 < s \le 1 / 2`, then $`|\varphi t| \le M t^2` for $`0 < t \le 1`: sum the increments of
+$`\varphi s / s` over the points $`t / 2^k`. -/
 theorem abs_le_mul_sq_of_abs_div_sub_div_le {φ : ℝ → ℝ} {M : ℝ}
     (hlim : Tendsto (fun s ↦ φ s / s) (𝓝[>] 0) (𝓝 0))
     (hstep : ∀ s, 0 < s → 2 * s ≤ 1 → |φ (2 * s) / (2 * s) - φ s / s| ≤ M * s)
@@ -73,10 +77,10 @@ theorem abs_le_mul_sq_of_abs_div_sub_div_le {φ : ℝ → ℝ} {M : ℝ}
   rw [abs_div, abs_of_pos ht0, div_le_iff₀ ht0] at hρ
   exact hρ.trans_eq (by ring)
 
-/-- **Expansion at the origin.** If `K(t) = C - D |t| + o(|t|)` and `K` is twice
-continuously differentiable on `(0, 1]` with bounded second derivative there, then `K 0 = C`,
-`|K(t) - (C - D t)| ≤ A t²` on `[0, 1]` and `|K(x + h) - 2 K(x) + K(x - h)| ≤ A h²` whenever
-`0 ≤ x - h` and `x + h ≤ 1`, for one constant `A`. -/
+/-- *Expansion at the origin.* If $`K(t) = C - D |t| + o(|t|)` and {lean}`K` is twice continuously
+differentiable on $`(0, 1]` with bounded second derivative there, then {lean}`K 0 = C`,
+$`|K(t) - (C - D t)| \le A t^2` on $`[0, 1]` and $`|K(x + h) - 2 K(x) + K(x - h)| \le A h^2`
+whenever $`0 \le x - h` and $`x + h \le 1`, for one constant $`A`. -/
 theorem exists_sq_bounds_of_isLittleO_of_contDiffOn {K : ℝ → ℝ} {C D : ℝ}
     (hK : (fun t ↦ K t - (C - D * |t|)) =o[𝓝 0] fun t ↦ t)
     (hK2 : ContDiffOn ℝ 2 K (Ioc 0 1))

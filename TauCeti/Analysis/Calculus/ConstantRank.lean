@@ -15,77 +15,83 @@ import TauCeti.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Normed.Module.ContinuousInverse
 import TauCeti.LinearAlgebra.LinearMap.PseudoInverse
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.IdempotentRange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The constant rank theorem
 
-Let `f : E → F` be a `C^n` map, `1 ≤ n`, on an open subset `s` of a finite-dimensional space `E`
-over `ℝ` or `ℂ`, with values in a Banach space `F`, and let `a ∈ s`. If the rank of the derivative
-of `f` does not exceed its rank at `a` anywhere on `s` (for instance if the rank is constant on
-`s`), then near `a` and `f a` there are `C^n` coordinates, tangent to the identity, in which `f`
-*is its own derivative* `L = Df(a)`:
-`ψ (f x) = L (φ x)` for every `x` near `a`.
+Let $`f : E \to F` be a $`C^n` map, $`1 \le n`, on an open subset $`s` of a finite-dimensional space
+$`E` over $`\mathbb{R}` or $`\mathbb{C}`, with values in a Banach space $`F`, and let $`a \in s`. If
+the rank of the derivative of $`f` does not exceed its rank at $`a` anywhere on $`s` (for instance
+if the rank is constant on $`s`), then near $`a` and $`f(a)` there are $`C^n` coordinates, tangent
+to the identity, in which $`f` _is its own derivative_ $`L = Df(a)`: $`\psi(f(x)) = L(\varphi(x))`
+for every $`x` near $`a`.
 
-Choosing a basis of `E` adapted to `ker L` and a basis of `F` extending a basis of the range of
-`L`, the linear map `L` reads `(u, v) ↦ (u, 0)`, which is the classical normal form of a map of
-constant rank. The derivative of a `C^1` map at nearby points can only have larger rank, so on a
-small enough neighbourhood the hypothesis is equivalent to the rank being constant. This is the
+Choosing a basis of $`E` adapted to $`\ker L` and a basis of $`F` extending a basis of the range of
+$`L`, the linear map $`L` reads $`(u, v) \mapsto (u, 0)`, which is the classical normal form of a
+map of constant rank. The derivative of a $`C^1` map at nearby points can only have larger rank, so
+on a small enough neighbourhood the hypothesis is equivalent to the rank being constant. This is the
 local form underlying the rank theorem for maps between manifolds.
 
-Since `ψ` is injective near `f a`, the level set of `f` through `a` is, near `a`, the preimage
-under the chart `φ` of the linear subspace `ker L`; this gives the level sets of a constant rank map
-their local structure of submanifolds of dimension `dim E - rank L`.
+Since $`\psi` is injective near $`f(a)`, the level set of $`f` through $`a` is, near $`a`, the
+preimage under the chart $`\varphi` of the linear subspace $`\ker L`; this gives the level sets of a
+constant rank map their local structure of submanifolds of dimension
+$`\dim E - \operatorname{rank} L`.
 
 The same holds for analytic maps from a Banach space to a finite-dimensional space over a complete
-nontrivially normed field of characteristic zero, such as `ℚ_p`, with analytic charts with analytic
-inverses.
-Characteristic zero is essential: over a field of characteristic `p`, the map `z ↦ z ^ p` has
-derivative zero everywhere, hence constant rank `0`, but is not locally constant. The target is
-finite-dimensional because a finite-dimensional subspace of a Banach space over a nonarchimedean
-field need not have a closed complement, so the derivative need not have a continuous
-pseudo-inverse.
+nontrivially normed field of characteristic zero, such as $`\mathbb{Q}_p`, with analytic charts with
+analytic inverses. Characteristic zero is essential: over a field of characteristic $`p`, the map
+$`z \mapsto z^p` has derivative zero everywhere, hence constant rank $`0`, but is not locally
+constant. The target is finite-dimensional because a finite-dimensional subspace of a Banach space
+over a nonarchimedean field need not have a closed complement, so the derivative need not have a
+continuous pseudo-inverse.
 
 ## Main results
 
-* `ContDiffOn.exists_openPartialHomeomorph_comp_eq_fderiv_comp`: the constant rank theorem. Near
-  `a` and `f a` there are charts `φ` and `ψ`, `C^n` with `C^n` inverses, sending `a` and `f a` to
-  `0` with derivative the identity there, such that `ψ ∘ f = Df(a) ∘ φ` near `a`.
-* `ContDiffOn.exists_openPartialHomeomorph_apply_eq_iff_mem_ker`: near `a`, the level set of `f`
-  through `a` is the preimage under a chart `φ` of the kernel of `Df(a)`.
-* `AnalyticOnNhd.exists_openPartialHomeomorph_comp_eq_fderiv_comp`: the analytic constant rank
-  theorem over a complete field of characteristic zero, with analytic charts.
-* `AnalyticOnNhd.exists_openPartialHomeomorph_apply_eq_iff_mem_ker`: the analytic level set
+* {forward}`ContDiffOn.exists_openPartialHomeomorph_comp_eq_fderiv_comp`: the constant rank theorem.
+  Near $`a` and $`f(a)` there are charts $`\varphi` and $`\psi`, $`C^n` with $`C^n` inverses,
+  sending $`a` and $`f(a)` to $`0` with derivative the identity there, such that
+  $`\psi \circ f = Df(a) \circ \varphi` near $`a`.
+* {forward}`ContDiffOn.exists_openPartialHomeomorph_apply_eq_iff_mem_ker`: near $`a`, the level set
+  of $`f` through $`a` is the preimage under a chart $`\varphi` of the kernel of $`Df(a)`.
+* {forward}`AnalyticOnNhd.exists_openPartialHomeomorph_comp_eq_fderiv_comp`: the analytic constant
+  rank theorem over a complete field of characteristic zero, with analytic charts.
+* {forward}`AnalyticOnNhd.exists_openPartialHomeomorph_apply_eq_iff_mem_ker`: the analytic level set
   version.
 
 ## Implementation notes
 
-Let `T` be a continuous pseudo-inverse of `L = Df(a)` (`L ∘ T ∘ L = L`). Then `P = L ∘ T` is a
-projection onto the range of `L` and `Q = 1 - T ∘ L` is a projection onto `ker L`. The first chart
-is `φ x = T (f x - f a) + Q (x - a)`, whose derivative at `a` is the identity; it satisfies
-`L (φ x) = P (f x - f a)`. In this chart `g z = f (φ⁻¹ z) - f a` satisfies `P ∘ g = L`, so the
-derivative of `g` maps `E` onto the range of `L` after projecting with `P`; as it has rank at most
-`rank L`, its kernel is that of `L` (`HasFDerivAt.apply_eq_zero_iff_of_comp_eventuallyEq`).
-Hence, by the mean value theorem along segments parallel to `ker L`
-(`TauCeti.apply_add_eq_of_fderiv_apply_eq_zero`), near `0` the value `g z` only depends on the
-component of `z` in `range (T ∘ L)` for the decomposition `E = range (T ∘ L) ⊕ ker L`, and the
-second chart `ψ w = (w - f a) - (1 - P) (g (c w))`, where
-`c = T ∘ L ∘ T (· - f a)`, removes the component of `f` transverse to the range of `L`.
+Let $`T` be a continuous pseudo-inverse of $`L = Df(a)` ($`L \circ T \circ L = L`). Then
+$`P = L \circ T` is a projection onto the range of $`L` and $`Q = 1 - T \circ L` is a projection
+onto $`\ker L`. The first chart is $`\varphi(x) = T(f(x) - f(a)) + Q(x - a)`, whose derivative at
+$`a` is the identity; it satisfies $`L(\varphi(x)) = P(f(x) - f(a))`. In this chart
+$`g(z) = f(\varphi^{-1}(z)) - f(a)` satisfies $`P \circ g = L`, so the derivative of $`g` maps $`E`
+onto the range of $`L` after projecting with $`P`; as it has rank at most $`\operatorname{rank} L`,
+its kernel is that of $`L` ({name}`HasFDerivAt.apply_eq_zero_iff_of_comp_eventuallyEq`). Hence, by
+the mean value theorem along segments parallel to $`\ker L`
+({name}`TauCeti.apply_add_eq_of_fderiv_apply_eq_zero`), near $`0` the value $`g(z)` only depends on
+the component of $`z` in $`\operatorname{range}(T \circ L)` for the decomposition
+$`E = \operatorname{range}(T \circ L) \oplus \ker L`, and the second chart
+$`\psi(w) = (w - f(a)) - (1 - P)(g(c(w)))`, where $`c = T \circ L \circ T(\cdot - f(a))`, removes
+the component of $`f` transverse to the range of $`L`.
 
-In the analytic case, `T` is any linear pseudo-inverse, continuous because `F` is
+In the analytic case, $`T` is any linear pseudo-inverse, continuous because $`F` is
 finite-dimensional, the charts come from the analytic inverse function theorem
-(`AnalyticAt.exists_openPartialHomeomorph`), and the mean value theorem, unavailable over
-nonarchimedean fields, is replaced by the power series of `g` at `0`: in characteristic zero, an
-analytic function stationary along `ker L` factors through the projection `T ∘ L` on a
-neighbourhood of `0`, where `‖(T ∘ L) z‖ₑ + ‖z - (T ∘ L) z‖ₑ` is below the radius of convergence
-(`HasFPowerSeriesOnBall.apply_proj_eq_of_fderiv_apply_eq_zero`).
+({name}`AnalyticAt.exists_openPartialHomeomorph`), and the mean value theorem, unavailable over
+nonarchimedean fields, is replaced by the power series of $`g` at $`0`: in characteristic zero, an
+analytic function stationary along $`\ker L` factors through the projection $`T \circ L` on a
+neighbourhood of $`0`, where $`\|(T \circ L)(z)\|_e + \|z - (T \circ L)(z)\|_e` is below the radius
+of convergence ({name}`HasFPowerSeriesOnBall.apply_proj_eq_of_fderiv_apply_eq_zero`).
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Theorem 4.12 (the rank theorem).
-* S. Lang, *Fundamentals of Differential Geometry*, Graduate Texts in Mathematics 191, Springer,
+* S. Lang, _Fundamentals of Differential Geometry_, Graduate Texts in Mathematics 191, Springer,
   1999, Chapter I, §5 (the constant rank theorem in Banach spaces).
-* P. Schneider, *p-Adic Lie Groups*, Grundlehren der mathematischen Wissenschaften 344, Springer,
+* P. Schneider, _p-Adic Lie Groups_, Grundlehren der mathematischen Wissenschaften 344, Springer,
   2011, §5, Corollary 5.8 and Proposition 5.9, and §9, Proposition 9.3 (the analytic setting).
 -/
 
@@ -100,9 +106,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The first chart of the constant rank theorem is tangent to the identity: if `T` is a
-pseudo-inverse of the derivative `L` of `f` at `a`, then `x ↦ T (f x - f a) + (1 - T ∘ L) (x - a)`
-has derivative the identity at `a`. -/
+/-- The first chart of the constant rank theorem is tangent to the identity: if {lean}`T` is a
+pseudo-inverse of the derivative {lean}`L` of {lean}`f` at {lean}`a`, then
+{lean}`fun x ↦ T (f x - f a) + (1 - T ∘L L) (x - a)` has derivative the identity at {lean}`a`. -/
 private theorem HasFDerivAt.add_sub_comp_pseudoInverse {f : E → F} {L : E →L[𝕜] F}
     {T : F →L[𝕜] E} {a : E} (hf : HasFDerivAt f L a) :
     HasFDerivAt (fun x ↦ T (f x - f a) + (ContinuousLinearMap.id 𝕜 E - T ∘L L) (x - a))
@@ -113,9 +119,10 @@ private theorem HasFDerivAt.add_sub_comp_pseudoInverse {f : E → F} {L : E →L
   ext v
   simp
 
-/-- The second chart of the constant rank theorem is tangent to the identity: if `T` is a
-pseudo-inverse of `L` and `g` has derivative `L` at `0`, then
-`w ↦ (w - b) - (1 - L ∘ T) (g (T (L (T (w - b)))))` has derivative the identity at `b`. -/
+/-- The second chart of the constant rank theorem is tangent to the identity: if {lean}`T` is a
+pseudo-inverse of {lean}`L` and {lean}`g` has derivative {lean}`L` at $`0`, then
+$`w \mapsto (w - b) - (1 - L \circ T) (g (T (L (T (w - b)))))` has derivative the identity at
+{lean}`b`. -/
 private theorem hasFDerivAt_sub_sub_comp_pseudoInverse {g : E → F} {L : E →L[𝕜] F}
     {T : F →L[𝕜] E} (hT : L ∘L T ∘L L = L) (hg : HasFDerivAt g L 0) (b : F) :
     HasFDerivAt (fun w ↦ (w - b) - (ContinuousLinearMap.id 𝕜 F - L ∘L T)
@@ -130,8 +137,9 @@ private theorem hasFDerivAt_sub_sub_comp_pseudoInverse {g : E → F} {L : E →L
   ext w
   simp [hT']
 
-/-- If a local homeomorphism `Φ` has derivative the identity at `a` and sends `a` to `0`, then in
-the chart `Φ` the map `z ↦ f (Φ⁻¹ z) - f a` has at `0` the derivative `L` of `f` at `a`. -/
+/-- If a local homeomorphism {lean}`Φ` has derivative the identity at {lean}`a` and sends {lean}`a`
+to $`0`, then in the chart {lean}`Φ` the map $`z \mapsto f(\Phi^{-1}(z)) - f(a)` has at $`0` the
+derivative {lean}`L` of {lean}`f` at {lean}`a`. -/
 private theorem hasFDerivAt_comp_symm_sub {f : E → F} {L : E →L[𝕜] F} {a : E}
     {Φ : OpenPartialHomeomorph E E} (h0 : 0 ∈ Φ.target) (hΦa : Φ.symm 0 = a)
     (hΦ : HasFDerivAt Φ (ContinuousLinearMap.id 𝕜 E) a) (hf : HasFDerivAt f L a) :
@@ -142,10 +150,11 @@ private theorem hasFDerivAt_comp_symm_sub {f : E → F} {L : E →L[𝕜] F} {a 
   rw [← hΦa] at hf
   simpa using (hf.comp 0 hsymm).sub_const (f a)
 
-/-- In a first chart `Φ` of the constant rank theorem, with `L ∘ Φ = L ∘ T (f - f a)` for a
-pseudo-inverse `T` of `L`, the map `z ↦ f (Φ⁻¹ z) - f a` is stationary along `ker L` at every
-point of the target where `Df` has rank at most that of `L`: its composite with the projection
-`L ∘ T` is `L`, and projecting the range of its derivative does not lower its dimension. -/
+/-- In a first chart {lean}`Φ` of the constant rank theorem, with
+$`L \circ \Phi = L \circ T(f - f(a))` for a pseudo-inverse {lean}`T` of {lean}`L`, the map
+$`z \mapsto f(\Phi^{-1}(z)) - f(a)` is stationary along $`\ker L` at every point of the target where
+$`Df` has rank at most that of {lean}`L`: its composite with the projection $`L \circ T` is
+{lean}`L`, and projecting the range of its derivative does not lower its dimension. -/
 private theorem fderiv_comp_symm_apply_eq_zero {f : E → F}
     {L : E →L[𝕜] F} {T : F →L[𝕜] E} {a : E} {Φ : OpenPartialHomeomorph E E}
     (hLΦ : ∀ x, L (Φ x) = L (T (f x - f a))) {z : E} (hz : z ∈ Φ.target)
@@ -169,20 +178,20 @@ private theorem fderiv_comp_symm_apply_eq_zero {f : E → F}
     rw [← hLΦ, Φ.right_inv hw]
   · exact (Submodule.finrank_mono hle).trans hrank
 
-/-- The first chart of the constant rank theorem only changes `f` along `ker L`: if `T` is a
-pseudo-inverse of `L`, then `L (T w + (1 - T ∘ L) u) = L (T w)`. -/
+/-- The first chart of the constant rank theorem only changes $`f` along $`\ker L`: if {lean}`T` is
+a pseudo-inverse of {lean}`L`, then {lean}`L (T w + (1 - T ∘L L) u) = L (T w)`. -/
 private theorem apply_add_sub_comp_pseudoInverse {L : E →L[𝕜] F} {T : F →L[𝕜] E}
     (hT : L ∘L T ∘L L = L) (w : F) (u : E) :
     L (T w + (ContinuousLinearMap.id 𝕜 E - T ∘L L) u) = L (T w) := by
   have hT' (v : E) : L (T (L v)) = L v := by simpa using congr($hT v)
   simp [hT']
 
-/-- **Shrinking the charts of the constant rank theorem.** Let
-`Φ x = T (f x - f a) + (1 - T ∘ L) (x - a)` and
-`Ψ w = (w - f a) - (1 - L ∘ T) (g (T (L (T (w - f a)))))`, where `g z = f (Φ⁻¹ z) - f a`, be the
-two charts, and let `U` be an open neighbourhood of `Φ a` on which `g` factors through `T ∘ L`.
-Then on an open neighbourhood `V` of `a`, `f` maps `V` to the source of `Ψ` and
-`Ψ (f x) = L (Φ x)`. -/
+/-- *Shrinking the charts of the constant rank theorem.* Let
+$`\Phi(x) = T(f(x) - f(a)) + (1 - T \circ L)(x - a)` and
+$`\Psi(w) = (w - f(a)) - (1 - L \circ T)(g(T(L(T(w - f(a))))))`, where
+$`g(z) = f(\Phi^{-1}(z)) - f(a)`, be the two charts, and let {lean}`U` be an open neighbourhood of
+{lean}`Φ a` on which $`g` factors through $`T \circ L`. Then on an open neighbourhood $`V` of
+{lean}`a`, {lean}`f` maps $`V` to the source of {lean}`Ψ` and $`\Psi(f(x)) = L(\Phi(x))`. -/
 private theorem exists_isOpen_apply_eq_apply {f : E → F} {L : E →L[𝕜] F} {T : F →L[𝕜] E} {a : E}
     {s : Set E} {Φ : OpenPartialHomeomorph E E} {Ψ : OpenPartialHomeomorph F F}
     (hT : L ∘L T ∘L L = L) (hf : ContinuousOn f s) (hΦs : Φ.source ⊆ s) (ha : a ∈ Φ.source)
@@ -203,8 +212,8 @@ private theorem exists_isOpen_apply_eq_apply {f : E → F} {L : E →L[𝕜] F} 
   rw [hΨ, hcx, hgU _ hxU, Φ.left_inv hxΦ, hΦ, apply_add_sub_comp_pseudoInverse hT]
   simp
 
-/-- In charts `φ` and `ψ` in which `f` is the linear map `L`, the level set of `f` through `a` is
-the preimage of `ker L` under `φ`. -/
+/-- In charts {lean}`φ` and {lean}`ψ` in which {lean}`f` is the linear map {lean}`L`, the level set
+of {lean}`f` through {lean}`a` is the preimage of $`\ker L` under {lean}`φ`. -/
 private theorem apply_eq_iff_mem_ker_of_apply_eq_apply {f : E → F} {L : E →L[𝕜] F} {a : E}
     {φ : OpenPartialHomeomorph E E} {ψ : OpenPartialHomeomorph F F} (ha : a ∈ φ.source)
     (hψa : ψ (f a) = 0) (hmaps : MapsTo f φ.source ψ.source)
@@ -224,12 +233,13 @@ variable {𝕂 : Type*} [RCLike 𝕂]
 variable [FiniteDimensional 𝕂 E] [CompleteSpace F] {n : WithTop ℕ∞} {f : E → F} {s : Set E}
   {a : E}
 
-/-- **The constant rank theorem.** Let `f` be `C^n`, `1 ≤ n`, on an open subset `s` of a
-finite-dimensional space, with values in a Banach space, and assume that the rank of `Df` on `s`
-never exceeds its rank at `a ∈ s` (for instance, that it is constant on `s`). Then there are
-charts `φ` of `E` near `a` and `ψ` of `F` near `f a`, `C^n` with `C^n` inverses, sending `a` and
-`f a` to `0` with derivative the identity there, in which `f` is its derivative `L = Df(a)`:
-`ψ (f x) = L (φ x)` for every `x` in the source of `φ`, a neighbourhood of `a` inside `s`. -/
+/-- *The constant rank theorem.* Let {lean}`f` be $`C^n`, $`1 \le n`, on an open subset {lean}`s` of
+a finite-dimensional space, with values in a Banach space, and assume that the rank of $`Df` on
+{lean}`s` never exceeds its rank at $`a \in s` (for instance, that it is constant on {lean}`s`).
+Then there are charts $`\varphi` of {lean}`E` near {lean}`a` and $`\psi` of {lean}`F` near
+{lean}`f a`, $`C^n` with $`C^n` inverses, sending {lean}`a` and {lean}`f a` to $`0` with derivative
+the identity there, in which {lean}`f` is its derivative $`L = Df(a)`: $`\psi(f(x)) = L(\varphi(x))`
+for every $`x` in the source of $`\varphi`, a neighbourhood of {lean}`a` inside {lean}`s`. -/
 theorem ContDiffOn.exists_openPartialHomeomorph_comp_eq_fderiv_comp (hf : ContDiffOn 𝕂 n f s)
     (hs : IsOpen s) (ha : a ∈ s) (hn : 1 ≤ n)
     (hrank : ∀ x ∈ s, finrank 𝕂 (LinearMap.range (fderiv 𝕂 f x).toLinearMap) ≤
@@ -317,10 +327,11 @@ theorem ContDiffOn.exists_openPartialHomeomorph_comp_eq_fderiv_comp (hf : ContDi
     hφ₀s.mono fun x hx ↦ hΦ₀s hx.1, hΦ₀symm.mono fun z hz ↦ hz.1, hψ₀a, hψ₀d,
     hψ₀C.mono hΨW, hΨsymm, fun x hx ↦ hVΨ hx.2, fun x hx ↦ hVf x hx.2⟩
 
-/-- **Level sets of a map of constant rank.** Under the hypotheses of the constant rank theorem,
-there is a chart `φ` of `E` near `a`, inside `s`, `C^n` with `C^n` inverse, sending `a` to `0`
-with derivative the identity there, in which the level set of `f` through `a` is the kernel of
-`Df(a)`: for `x` in the source of `φ`, `f x = f a` exactly when `φ x ∈ ker Df(a)`. -/
+/-- *Level sets of a map of constant rank.* Under the hypotheses of the constant rank theorem, there
+is a chart $`\varphi` of {lean}`E` near {lean}`a`, inside {lean}`s`, $`C^n` with $`C^n` inverse,
+sending {lean}`a` to $`0` with derivative the identity there, in which the level set of {lean}`f`
+through {lean}`a` is the kernel of $`Df(a)`: for $`x` in the source of $`\varphi`, $`f(x) = f(a)`
+exactly when $`\varphi(x) \in \ker Df(a)`. -/
 theorem ContDiffOn.exists_openPartialHomeomorph_apply_eq_iff_mem_ker (hf : ContDiffOn 𝕂 n f s)
     (hs : IsOpen s) (ha : a ∈ s) (hn : 1 ≤ n)
     (hrank : ∀ x ∈ s, finrank 𝕂 (LinearMap.range (fderiv 𝕂 f x).toLinearMap) ≤
@@ -343,13 +354,14 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] [Cha
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensional 𝕜 F]
   {f : E → F} {s : Set E} {a : E}
 
-/-- **The analytic constant rank theorem.** Let `f` be analytic on an open subset `s` of a Banach
-space over a complete field of characteristic zero, with values in a finite-dimensional space, and
-assume that the rank of `Df` on `s` never exceeds its rank at
-`a ∈ s` (for instance, that it is constant on `s`). Then there are charts `φ` of `E` near `a` and
-`ψ` of `F` near `f a`, analytic with analytic inverses, sending `a` and `f a` to `0` with
-derivative the identity there, in which `f` is its derivative `L = Df(a)`:
-`ψ (f x) = L (φ x)` for every `x` in the source of `φ`, a neighbourhood of `a` inside `s`. -/
+/-- *The analytic constant rank theorem.* Let {lean}`f` be analytic on an open subset {lean}`s` of a
+Banach space over a complete field of characteristic zero, with values in a finite-dimensional
+space, and assume that the rank of $`Df` on {lean}`s` never exceeds its rank at $`a \in s` (for
+instance, that it is constant on {lean}`s`). Then there are charts $`\varphi` of {lean}`E` near
+{lean}`a` and $`\psi` of {lean}`F` near {lean}`f a`, analytic with analytic inverses, sending
+{lean}`a` and {lean}`f a` to $`0` with derivative the identity there, in which {lean}`f` is its
+derivative $`L = Df(a)`: $`\psi(f(x)) = L(\varphi(x))` for every $`x` in the source of $`\varphi`, a
+neighbourhood of {lean}`a` inside {lean}`s`. -/
 theorem AnalyticOnNhd.exists_openPartialHomeomorph_comp_eq_fderiv_comp (hf : AnalyticOnNhd 𝕜 f s)
     (hs : IsOpen s) (ha : a ∈ s)
     (hrank : ∀ x ∈ s, finrank 𝕜 (LinearMap.range (fderiv 𝕜 f x).toLinearMap) ≤
@@ -442,11 +454,11 @@ theorem AnalyticOnNhd.exists_openPartialHomeomorph_comp_eq_fderiv_comp (hf : Ana
     hΦ₀A.mono fun x hx ↦ hx.1, hΦ₀symm.mono fun z hz ↦ hz.1, hψ₀a, hψ₀d,
     hΨA, hΨsymm, fun x hx ↦ hVΨ hx.2, fun x hx ↦ hVf x hx.2⟩
 
-/-- **Level sets of an analytic map of constant rank.** Under the hypotheses of the analytic
-constant rank theorem, there is a chart `φ` of `E` near `a`, inside `s`, analytic with analytic
-inverse, sending `a` to `0` with derivative the identity there, in which the level set of `f`
-through `a` is the kernel of `Df(a)`: for `x` in the source of `φ`, `f x = f a` exactly when
-`φ x ∈ ker Df(a)`. -/
+/-- *Level sets of an analytic map of constant rank.* Under the hypotheses of the analytic constant
+rank theorem, there is a chart $`\varphi` of {lean}`E` near {lean}`a`, inside {lean}`s`, analytic
+with analytic inverse, sending {lean}`a` to $`0` with derivative the identity there, in which the
+level set of {lean}`f` through {lean}`a` is the kernel of $`Df(a)`: for $`x` in the source of
+$`\varphi`, $`f(x) = f(a)` exactly when $`\varphi(x) \in \ker Df(a)`. -/
 theorem AnalyticOnNhd.exists_openPartialHomeomorph_apply_eq_iff_mem_ker
     (hf : AnalyticOnNhd 𝕜 f s) (hs : IsOpen s) (ha : a ∈ s)
     (hrank : ∀ x ∈ s, finrank 𝕜 (LinearMap.range (fderiv 𝕜 f x).toLinearMap) ≤

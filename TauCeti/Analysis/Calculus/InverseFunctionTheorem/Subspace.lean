@@ -9,17 +9,20 @@ public import Mathlib.Analysis.Calculus.FDeriv.Equiv
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local injectivity along a subspace
 
-A map `f` whose derivative `f'` at `a` is injective on a finite-dimensional subspace `Q` takes the
-value `f a` at no other point of the affine subspace `a + Q` near `a`
-(`HasFDerivAt.eventually_eq_of_sub_mem_of_apply_eq`). The derivative need not be injective on the
-whole space, and `f` need not be injective near `a`: this only says that the fibre of `f` through
-`a` meets `a + Q` in an isolated point. It follows from Mathlib's `HasFDerivAt.eventually_ne`
-applied to the restriction of `f` to `a + Q`, whose derivative is antilipschitz as an injective
-linear map on a finite-dimensional space.
+A map $`f` whose derivative $`f'` at $`a` is injective on a finite-dimensional subspace $`Q` takes
+the value $`f(a)` at no other point of the affine subspace $`a + Q` near $`a`
+({forward}`HasFDerivAt.eventually_eq_of_sub_mem_of_apply_eq`). The derivative need not be injective
+on the whole space, and $`f` need not be injective near $`a`: this only says that the fibre of $`f`
+through $`a` meets $`a + Q` in an isolated point. It follows from Mathlib's
+{name}`HasFDerivAt.eventually_ne` applied to the restriction of $`f` to $`a + Q`, whose derivative
+is antilipschitz as an injective linear map on a finite-dimensional space.
 -/
 
 public section
@@ -29,9 +32,9 @@ open Filter Topology
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Local injectivity along a subspace.** If `f` has derivative `f'` at `a` and `f'` is injective
-on a finite-dimensional subspace `Q`, then near `a` the only point `v` with `v - a ∈ Q` and
-`f v = f a` is `a` itself. -/
+/-- *Local injectivity along a subspace.* If {lean}`f` has derivative {lean}`f'` at {lean}`a` and
+{lean}`f'` is injective on a finite-dimensional subspace {lean}`Q`, then near {lean}`a` the only
+point $`v` with $`v - a \in Q` and $`f(v) = f(a)` is {lean}`a` itself. -/
 theorem HasFDerivAt.eventually_eq_of_sub_mem_of_apply_eq {f : E → F} {f' : E →L[𝕜] F} {a : E}
     (hf : HasFDerivAt f f' a) {Q : Submodule 𝕜 E} [FiniteDimensional 𝕜 Q]
     (hQ : ∀ q ∈ Q, f' q = 0 → q = 0) :

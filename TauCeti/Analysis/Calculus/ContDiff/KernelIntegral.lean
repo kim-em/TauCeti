@@ -12,30 +12,38 @@ public import Mathlib.Analysis.Normed.Operator.NormedSpace
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompContinuousLinearEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness and Taylor series of separated translation-kernel integrals
 
-Let `(α, μ)` be an arbitrary measure space, `W` a real normed space, and `K : W → F` a kernel that
-is `C^∞` away from `0` and has every iterated derivative bounded outside each ball around `0`. Given
-an `AEStronglyMeasurable` map `φ : α → W` separated almost everywhere from `q₀` by `δ > 0`, an
-integrable weight `w : α → G`, and a continuous bilinear pairing `B : F →L[ℝ] G →L[ℝ] E` into a
-real normed space `E` (with no completeness assumption on `E` and no topological or compactness
-assumption on `α`), the separated integral
+Let $`(\alpha, \mu)` be an arbitrary measure space, $`W` a real normed space, and $`K : W \to F` a
+kernel that is $`C^{\infty}` away from $`0` and has every iterated derivative bounded outside each
+ball around $`0`. Given an {name}`MeasureTheory.AEStronglyMeasurable` map $`\varphi : \alpha \to W`
+separated almost everywhere from $`q_0` by $`\delta > 0`, an integrable weight $`w : \alpha \to G`,
+and a continuous bilinear pairing $`B`, a continuous $`\mathbb{R}`-linear map from $`F` to the
+continuous $`\mathbb{R}`-linear maps from $`G` to $`E`, into a real normed space $`E` (with no
+completeness assumption on $`E` and no topological or compactness assumption on $`\alpha`), the
+separated integral
 
-`y ↦ ∫ z, B (K (φ z - y)) (w z) ∂μ`
+$`y \mapsto \int B(K(\varphi(z) - y))(w(z)) \, d\mu(z)`
 
-admits the integrated spatial jets as an infinite Taylor series on `Metric.ball q₀ δ`
-(`TauCeti.hasFTaylorSeriesUpToOn_integral_bilin_kernel_sub`). In particular it is `C^∞` on
-`Metric.ball q₀ δ` (`TauCeti.contDiffOn_integral_bilin_kernel_sub`), and every iterated Fréchet
-derivative commutes with the Bochner integral (`TauCeti.iteratedFDeriv_integral_bilin_kernel_sub`),
-with integrand given and bounded pointwise by `TauCeti.iteratedFDeriv_bilin_kernel_sub` and
-`TauCeti.norm_iteratedFDeriv_bilin_kernel_sub_le`.
+admits the integrated spatial jets as an infinite Taylor series on
+$`\operatorname{ball}(q_0, \delta)`
+({forward}`TauCeti.hasFTaylorSeriesUpToOn_integral_bilin_kernel_sub`). In particular it is
+$`C^{\infty}` on $`\operatorname{ball}(q_0, \delta)`
+({forward}`TauCeti.contDiffOn_integral_bilin_kernel_sub`), and every iterated Fréchet derivative
+commutes with the Bochner integral ({forward}`TauCeti.iteratedFDeriv_integral_bilin_kernel_sub`),
+with integrand given and bounded pointwise by {forward}`TauCeti.iteratedFDeriv_bilin_kernel_sub` and
+{forward}`TauCeti.norm_iteratedFDeriv_bilin_kernel_sub_le`.
 
-To verify strong measurability of the spatial jets without assuming finite dimensionality or
-second countability of `W` or `F`, we multiply `D^k K` by a continuous radial ramp vanishing inside
-`Metric.ball 0 (ρ / 2)` and equal to `1` outside `Metric.ball 0 ρ`, making the cut-off jet globally
-continuous on `W` while leaving it unchanged almost everywhere on the separated integration domain.
+To verify strong measurability of the spatial jets without assuming finite dimensionality or second
+countability of $`W` or $`F`, we multiply $`D^k K` by a continuous radial ramp vanishing inside
+{forward_lean}`Metric.ball 0 (ρ / 2)` and equal to $`1` outside {forward_lean}`Metric.ball 0 ρ`,
+making the cut-off jet globally continuous on $`W` while leaving it unchanged almost everywhere on
+the separated integration domain.
 -/
 
 public section
@@ -53,8 +61,9 @@ variable {α W F G E : Type*} [MeasurableSpace α] {μ : Measure α}
   [NormedAddCommGroup G] [NormedSpace ℝ G]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Away from the pole `z`, the `k`-th iterated Fréchet derivative of `p ↦ B (K (z - p)) c` is
-`(-1) ^ k • iteratedFDeriv ℝ k K (z - y)` postcomposed with `B.flip c`. -/
+/-- Away from the pole {lean}`z`, the {lean}`k`-th iterated Fréchet derivative of
+$`p \mapsto B (K (z - p)) c` is {lean}`(-1) ^ k • iteratedFDeriv ℝ k K (z - y)` postcomposed with
+{lean}`B.flip c`. -/
 theorem iteratedFDeriv_bilin_kernel_sub
     (B : F →L[ℝ] G →L[ℝ] E) {K : W → F} (hK : ∀ x ≠ (0 : W), ContDiffAt ℝ ∞ K x)
     {z y : W} (hne : z ≠ y) (c : G) (k : ℕ) :
@@ -75,8 +84,8 @@ theorem iteratedFDeriv_bilin_kernel_sub
     iteratedFDeriv_comp_add_left]
   simp [sub_eq_add_neg]
 
-/-- Operator-norm bound for the `k`-th iterated Fréchet derivative of `p ↦ B (K (z - p)) c` away
-from the pole `z`. -/
+/-- Operator-norm bound for the {lean}`k`-th iterated Fréchet derivative of
+$`p \mapsto B (K (z - p)) c` away from the pole {lean}`z`. -/
 theorem norm_iteratedFDeriv_bilin_kernel_sub_le
     (B : F →L[ℝ] G →L[ℝ] E) {K : W → F} (hK : ∀ x ≠ (0 : W), ContDiffAt ℝ ∞ K x)
     {z y : W} (hne : z ≠ y) (c : G) (k : ℕ) :
@@ -106,8 +115,8 @@ theorem norm_iteratedFDeriv_bilin_kernel_sub_le
         exact mul_le_mul_of_nonneg_right hflip (norm_nonneg _)
     _ = ‖B‖ * ‖iteratedFDeriv ℝ k K (z - y)‖ * ‖c‖ := by ring
 
-/-- Strong measurability of the `k`-th spatial jet of `p ↦ B (K (φ z - p)) (w z)` at `y ∈ ball q₀ δ`
-using a continuous radial ramp to excise the pole `0`. -/
+/-- Strong measurability of the {lean}`k`-th spatial jet of $`p \mapsto B(K(\varphi(z) - p))(w(z))`
+at {lean}`y ∈ ball q₀ δ` using a continuous radial ramp to excise the pole $`0`. -/
 private theorem aestronglyMeasurable_iteratedFDeriv_bilin_kernel_sub
     (B : F →L[ℝ] G →L[ℝ] E) {K : W → F} (hK : ∀ x ≠ (0 : W), ContDiffAt ℝ ∞ K x)
     {φ : α → W} (hφ : AEStronglyMeasurable φ μ)
@@ -162,8 +171,8 @@ private theorem aestronglyMeasurable_iteratedFDeriv_bilin_kernel_sub
   ext v
   simp [L, g, hχ1]
 
-/-- On `Metric.ball q₀ δ`, the integrated spatial jets form an infinite Taylor series for the
-separated translation-kernel integral `y ↦ ∫ z, B (K (φ z - y)) (w z) ∂μ`. -/
+/-- On {lean}`Metric.ball q₀ δ`, the integrated spatial jets form an infinite Taylor series for the
+separated translation-kernel integral $`y \mapsto \int B(K(\varphi(z) - y))(w(z)) \, d\mu(z)`. -/
 theorem hasFTaylorSeriesUpToOn_integral_bilin_kernel_sub
     (B : F →L[ℝ] G →L[ℝ] E) {K : W → F} (hK : ∀ x ≠ (0 : W), ContDiffAt ℝ ∞ K x)
     (hK_bd : ∀ (k : ℕ) {ρ : ℝ}, 0 < ρ → ∃ C : ℝ, ∀ x : W, ρ ≤ ‖x‖ → ‖iteratedFDeriv ℝ k K x‖ ≤ C)
@@ -215,7 +224,8 @@ theorem hasFTaylorSeriesUpToOn_integral_bilin_kernel_sub
       (WithTop.coe_lt_coe.2 (ENat.natCast_lt_top m)) y hyr).hasFDerivAt
       (isOpen_ball.mem_nhds hyr)).hasFDerivWithinAt
 
-/-- Smoothness on `Metric.ball q₀ δ` of `y ↦ ∫ z, B (K (φ z - y)) (w z) ∂μ`. -/
+/-- Smoothness on {lean}`Metric.ball q₀ δ` of
+$`y \mapsto \int B(K(\varphi(z) - y))(w(z)) \, d\mu(z)`. -/
 theorem contDiffOn_integral_bilin_kernel_sub
     (B : F →L[ℝ] G →L[ℝ] E) {K : W → F} (hK : ∀ x ≠ (0 : W), ContDiffAt ℝ ∞ K x)
     (hK_bd : ∀ (k : ℕ) {ρ : ℝ}, 0 < ρ → ∃ C : ℝ, ∀ x : W, ρ ≤ ‖x‖ → ‖iteratedFDeriv ℝ k K x‖ ≤ C)
@@ -226,7 +236,8 @@ theorem contDiffOn_integral_bilin_kernel_sub
   (hasFTaylorSeriesUpToOn_integral_bilin_kernel_sub B hK hK_bd hφ hw hδ).contDiffOn.of_le
     (WithTop.coe_le_coe.2 le_top)
 
-/-- Pointwise smoothness at `q ∈ Metric.ball q₀ δ` of `y ↦ ∫ z, B (K (φ z - y)) (w z) ∂μ`. -/
+/-- Pointwise smoothness at {lean}`q ∈ Metric.ball q₀ δ` of
+$`y \mapsto \int B(K(\varphi(z) - y))(w(z)) \, d\mu(z)`. -/
 theorem contDiffAt_integral_bilin_kernel_sub
     (B : F →L[ℝ] G →L[ℝ] E) {K : W → F} (hK : ∀ x ≠ (0 : W), ContDiffAt ℝ ∞ K x)
     (hK_bd : ∀ (k : ℕ) {ρ : ℝ}, 0 < ρ → ∃ C : ℝ, ∀ x : W, ρ ≤ ‖x‖ → ‖iteratedFDeriv ℝ k K x‖ ≤ C)
@@ -238,8 +249,8 @@ theorem contDiffAt_integral_bilin_kernel_sub
   (contDiffOn_integral_bilin_kernel_sub B hK hK_bd hφ hw hδ q hq).contDiffAt
     (isOpen_ball.mem_nhds hq)
 
-/-- Every iterated Fréchet derivative on `Metric.ball q₀ δ` of `y ↦ ∫ z, B (K (φ z - y)) (w z) ∂μ`
-commutes with the Bochner integral. -/
+/-- Every iterated Fréchet derivative on {lean}`Metric.ball q₀ δ` of
+$`y \mapsto \int B(K(\varphi(z) - y))(w(z)) \, d\mu(z)` commutes with the Bochner integral. -/
 theorem iteratedFDeriv_integral_bilin_kernel_sub
     (B : F →L[ℝ] G →L[ℝ] E) {K : W → F} (hK : ∀ x ≠ (0 : W), ContDiffAt ℝ ∞ K x)
     (hK_bd : ∀ (k : ℕ) {ρ : ℝ}, 0 < ρ → ∃ C : ℝ, ∀ x : W, ρ ≤ ‖x‖ → ‖iteratedFDeriv ℝ k K x‖ ≤ C)

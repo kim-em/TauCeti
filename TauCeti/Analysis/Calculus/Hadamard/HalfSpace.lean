@@ -13,21 +13,27 @@ import Mathlib.Analysis.Normed.Module.Convex
 import TauCeti.Analysis.Calculus.IntervalIntegral.ParametricPrimitive
 import TauCeti.Analysis.Calculus.ParametricIntegral.Segment
 import TauCeti.Analysis.Calculus.TangentCone.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hadamard division on a half-space
 
-Let `ℓ` be a continuous linear functional on a real normed space `E` and `v` a vector with
-`ℓ v = 1`, so that `{ℓ ≥ 0}` is a closed half-space with boundary hyperplane `{ℓ = 0}`; it has
-unique derivatives (`ContinuousLinearMap.uniqueDiffOn_halfSpace`). A function `f` that is `C^(k+1)`
-on `{ℓ ≥ 0}` near a point `q` of the hyperplane and vanishes on the hyperplane there is divisible by
-`ℓ`: near `q`, `f = ℓ • g` on the half-space for a function `g` that is `C^k` on the half-space
-(`TauCeti.exists_contDiffOn_eq_smul_of_eq_zero`). The quotient is the average
-`g y = ∫₀¹ ∂_v f(y - (1 - τ) ℓ(y) v) dτ` of the derivative of `f` in the direction `v` along the
-segment from the foot `y - ℓ(y) v` on the hyperplane to `y`. These segments stay in the half-space,
-so only the derivative of `f` within the half-space enters, and no smooth extension of `f` across
-the hyperplane is needed. This is Hadamard's lemma (`ContDiff.sub_eq_hadamardFactor_apply`) in a
-form that applies in the half-space charts of a manifold with boundary.
+Let $`\mathcal{l}` be a continuous linear functional on a real normed space $`E` and $`v` a vector
+with $`\mathcal{l} v = 1`, so that $`\{\mathcal{l} \ge 0\}` is a closed half-space with boundary
+hyperplane $`\{\mathcal{l} = 0\}`; it has unique derivatives
+({name}`ContinuousLinearMap.uniqueDiffOn_halfSpace`). A function $`f` that is $`C^{k+1}` on
+$`\{\mathcal{l} \ge 0\}` near a point $`q` of the hyperplane and vanishes on the hyperplane there is
+divisible by $`\mathcal{l}`: near $`q`, $`f = \mathcal{l} \cdot g` on the half-space for a function
+$`g` that is $`C^k` on the half-space ({forward}`TauCeti.exists_contDiffOn_eq_smul_of_eq_zero`). The
+quotient is the average $`g(y) = \int_0^1 \partial_v f(y - (1 - \tau) \mathcal{l}(y) v) \, d\tau` of
+the derivative of $`f` in the direction $`v` along the segment from the foot $`y - \mathcal{l}(y) v`
+on the hyperplane to $`y`. These segments stay in the half-space, so only the derivative of $`f`
+within the half-space enters, and no smooth extension of $`f` across the hyperplane is needed. This
+is Hadamard's lemma
+({name (scope := "TauCeti.Analysis.Calculus.Hadamard.Basic")}`ContDiff.sub_eq_hadamardFactor_apply`)
+in a form that applies in the half-space charts of a manifold with boundary.
 -/
 
 public section
@@ -42,8 +48,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
 
 namespace TauCeti
 
-/-- Radii for Hadamard division: for `w ∈ ball q δ` and `0 ≤ a < ε`, the foot `w - ℓ(w) v` of `w`
-moved by `a v` lies in `{ℓ ≥ 0} ∩ ball q r`, and `ℓ < ε` on `ball q δ`. -/
+/-- Radii for Hadamard division: for $`w \in \operatorname{ball}(q, \delta)` and
+$`0 \le a < \varepsilon`, the foot $`w - \mathcal{l}(w) v` of $`w` moved by $`a v` lies in
+$`\{\mathcal{l} \ge 0\} \cap \operatorname{ball}(q, r)`, and $`\mathcal{l} < \varepsilon` on
+$`\operatorname{ball}(q, \delta)`. -/
 private theorem exists_radii_mapsTo {ℓ : E →L[ℝ] ℝ} {v : E} (hv : ℓ v = 1) {q : E}
     (hq : ℓ q = 0) {r : ℝ} (hr : 0 < r) :
     ∃ δ > 0, ∃ ε > 0, (∀ y ∈ ball q δ, ℓ y < ε) ∧
@@ -86,9 +94,11 @@ private theorem exists_radii_mapsTo {ℓ : E →L[ℝ] ℝ} {v : E} (hv : ℓ v 
     _ = δ * C := by ring
     _ < r := hδC
 
-/-- **Hadamard's lemma along the segment from the foot.** If `f` is `C¹` on a convex set `S` with
-unique derivatives containing `y` and its foot `y - ℓ(y) v`, and `f` vanishes at the foot, then
-`f y = ℓ(y) • ∫₀¹ ∂_v f(y - ℓ(y) v + τ ℓ(y) v) dτ`, with the derivative taken within `S`. -/
+/-- *Hadamard's lemma along the segment from the foot.* If {lean}`f` is $`C^1` on a convex set
+{lean}`S` with unique derivatives containing {lean}`y` and its foot $`y - \mathcal{l}(y) v`, and
+{lean}`f` vanishes at the foot, then
+$`f(y) = \mathcal{l}(y) \cdot \int_0^1 \partial_v f(y - \mathcal{l}(y) v + \tau \mathcal{l}(y) v) \, d\tau`,
+with the derivative taken within {lean}`S`. -/
 private theorem eq_smul_intervalIntegral_fderivWithin {ℓ : E →L[ℝ] ℝ} {v : E} {S : Set E}
     (hSc : Convex ℝ S) (hSu : UniqueDiffOn ℝ S) {f : E → F} (hf : ContDiffOn ℝ 1 f S) {y : E}
     (hy : y ∈ S) (hc : y - ℓ y • v ∈ S) (h0 : f (y - ℓ y • v) = 0) :
@@ -104,8 +114,8 @@ private theorem eq_smul_intervalIntegral_fderivWithin {ℓ : E →L[ℝ] ℝ} {v
   simp only [map_smul]
   simp [lineMap_apply, hyc, smul_smul, add_comm]
 
-/-- Hadamard division on a half-space, at a point `q` of the boundary hyperplane, given a vector
-`v` with `ℓ v = 1`. -/
+/-- Hadamard division on a half-space, at a point {lean}`q` of the boundary hyperplane, given a
+vector {lean}`v` with {lean}`ℓ v = 1`. -/
 private theorem exists_contDiffOn_eq_smul_of_apply_eq_zero {k : ℕ∞} {ℓ : E →L[ℝ] ℝ} {v : E}
     (hv : ℓ v = 1) {q : E} (hq : ℓ q = 0) {s : Set E} (hs : s ∈ 𝓝 q) {f : E → F}
     (hf : ContDiffOn ℝ (k + 1) f ({y | 0 ≤ ℓ y} ∩ s)) (h0 : ∀ y ∈ s, ℓ y = 0 → f y = 0) :
@@ -149,9 +159,10 @@ private theorem exists_contDiffOn_eq_smul_of_apply_eq_zero {k : ℕ∞} {ℓ : E
     exact eq_smul_intervalIntegral_fderivWithin hSc hSu (hfS.of_le le_add_self) hyS hc
       (h0 _ (hrs hc.2) (by simp [hv]))
 
-/-- **Hadamard division on a half-space.** If `f` is `C^(k+1)` on the half-space `{ℓ ≥ 0}` near
-`q` and vanishes on the hyperplane `{ℓ = 0}` near `q`, then on the half-space near `q`,
-`f = ℓ • g` for a function `g` that is `C^k` on the half-space. -/
+/-- *Hadamard division on a half-space.* If {lean}`f` is $`C^{k+1}` on the half-space
+$`\{\mathcal{l} \ge 0\}` near {lean}`q` and vanishes on the hyperplane $`\{\mathcal{l} = 0\}` near
+{lean}`q`, then on the half-space near {lean}`q`, $`f = \mathcal{l} \cdot g` for a function $`g`
+that is $`C^k` on the half-space. -/
 theorem exists_contDiffOn_eq_smul_of_eq_zero {k : ℕ∞} {ℓ : E →L[ℝ] ℝ} {q : E} {s : Set E}
     (hs : s ∈ 𝓝 q) {f : E → F} (hf : ContDiffOn ℝ (k + 1) f ({y | 0 ≤ ℓ y} ∩ s))
     (h0 : ∀ y ∈ s, ℓ y = 0 → f y = 0) :

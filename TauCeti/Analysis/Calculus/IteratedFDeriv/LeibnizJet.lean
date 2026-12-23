@@ -13,60 +13,66 @@ import Mathlib.Analysis.Calculus.FDeriv.Prod
 import Mathlib.Analysis.Normed.Operator.Mul
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Mul
 import TauCeti.Analysis.Normed.Module.Multilinear.Curry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Leibniz rule on jets of multilinear maps
 
-Let `B : F →L G →L H` be a continuous bilinear map. A *jet* of order `n` with values in `F` is a
-family `J = (J₀, …, Jₙ)` of continuous multilinear maps `Jᵢ : E [×i]→L F`, for instance the
-iterated derivatives `Dⁱ f (x)` of a map `f : E → F` at a point. This file constructs the
-continuous bilinear map `ContinuousLinearMap.leibnizJet B E n`, from the `F`-valued and the
-`G`-valued jets of order `n` to `E [×n]→L H`, which computes the `n`-th derivative of
-`y ↦ B (f y) (g y)` from the jets of `f` and `g`: for `C^n` maps `f` and `g`, and `m ≤ n`,
+Let $`B : F \to L G \to L H` be a continuous bilinear map. A _jet_ of order $`n` with values in $`F`
+is a family $`J = (J_0, \ldots, J_n)` of continuous multilinear maps $`J_i : E [\times i]\to L F`,
+for instance the iterated derivatives $`D^i f (x)` of a map $`f : E \to F` at a point. This file
+constructs the continuous bilinear map {forward}`ContinuousLinearMap.leibnizJet` applied to $`B`,
+$`E` and $`n`, from the $`F`-valued and the $`G`-valued jets of order $`n` to
+$`E [\times n]\to L H`, which computes the $`n`-th derivative of $`y \mapsto B(f(y), g(y))` from the
+jets of $`f` and $`g`: for $`C^n` maps $`f` and $`g`, and $`m \le n`,
 
-`Dᵐ (y ↦ B (f y) (g y)) (x) = leibnizJet B E m (D^• f (x)) (D^• g (x))`
+$`D^m (y \mapsto B(f(y), g(y)))(x) = \operatorname{leibnizJet}(B, E, m, D^\bullet f(x), D^\bullet g(x))`
 
-(`ContinuousLinearMap.iteratedFDeriv_bilinear_eq_leibnizJet`). It is defined by the recursion
-behind the Leibniz rule: `leibnizJet B E 0 J K = B J₀ K₀`, and `leibnizJet B E (n + 1) J K`,
-curried on the left at `h`, is
+({forward}`ContinuousLinearMap.iteratedFDeriv_bilinear_eq_leibnizJet`). It is defined by the
+recursion behind the Leibniz rule: $`\operatorname{leibnizJet}(B, E, 0, J, K) = B(J_0, K_0)`, and
+$`\operatorname{leibnizJet}(B, E, n + 1, J, K)`, curried on the left at $`h`, is
 
-`leibnizJet B E n (∂ₕ J) (init K) + leibnizJet B E n (init J) (∂ₕ K)`,
+$`\operatorname{leibnizJet}(B, E, n, \partial_h J, \operatorname{init} K) + \operatorname{leibnizJet}(B, E, n, \operatorname{init} J, \partial_h K)`,
 
-where `init` forgets the top entry of a jet (`TauCeti.jetInit`) and `∂ₕ` shifts it down by one,
-`(∂ₕ J)ᵢ = Jᵢ₊₁ (h, ·)` (`TauCeti.jetShift`). Its norm is at most `2ⁿ ‖B‖`
-(`ContinuousLinearMap.norm_leibnizJet_le`).
+where {attr}`init` forgets the top entry of a jet ({forward}`TauCeti.jetInit`) and $`\partial_h`
+shifts it down by one, $`(\partial_h J)_i = J_{i+1}(h, \cdot)` ({forward}`TauCeti.jetShift`). Its
+norm is at most $`2^n \|B\|` ({forward}`ContinuousLinearMap.norm_leibnizJet_le`).
 
 The point of having the derivative as a bilinear function of the jets, rather than only as an
 iterated derivative, is that it applies to families of multilinear maps that are not known to be
-derivatives of anything in some of the variables. If `f y = (fᵢ y)ᵢ` is a family of jets whose
-entries of order at most `n` have derivative `D fᵢ (x) h = fᵢ₊₁ (x) (h, ·)` at `x`, and likewise
-for `g`, then `y ↦ leibnizJet B E n (init (f y)) (init (g y))` has derivative
-`leibnizJet B E (n + 1) (f x) (g x)` at `x`, curried on the left
-(`ContinuousLinearMap.hasFDerivAt_leibnizJet`). Since `leibnizJet B E n` is bilinear and
-continuous, derivatives in any other variable, such as time in a parabolic Hölder space, pass
-through it by the product rule.
+derivatives of anything in some of the variables. If $`f y = (f_i y)_i` is a family of jets whose
+entries of order at most $`n` have derivative $`D f_i (x) h = f_{i+1} (x) (h, \cdot)` at $`x`, and
+likewise for $`g`, then
+$`y \mapsto \operatorname{leibnizJet}(B, E, n, \operatorname{init}(f(y)), \operatorname{init}(g(y)))`
+has derivative $`\operatorname{leibnizJet}(B, E, n + 1, f(x), g(x))` at $`x`, curried on the left
+({forward}`ContinuousLinearMap.hasFDerivAt_leibnizJet`). Since $`\operatorname{leibnizJet}(B, E, n)`
+is bilinear and continuous, derivatives in any other variable, such as time in a parabolic Hölder
+space, pass through it by the product rule.
 
 ## Main declarations
 
-* `TauCeti.jetInit`, `TauCeti.jetShift`: forgetting the top entry of a jet, and shifting a jet
-  down by one in a direction `h`.
-* `TauCeti.Jet`: a scope of shortcut instances for spaces of jets and of continuous linear maps
-  between them, to be opened by files working with jets.
-* `ContinuousLinearMap.leibnizJet`: the Leibniz map from the jets of two maps to the derivatives
-  of their bilinear product.
-* `ContinuousLinearMap.curryLeft_leibnizJet_succ`: its defining recursion.
-* `ContinuousLinearMap.norm_leibnizJet_le`: the bound `‖leibnizJet B E n‖ ≤ 2ⁿ ‖B‖`.
-* `ContinuousLinearMap.hasFDerivAt_leibnizJet`: differentiating `leibnizJet B E n` along
-  families of jets.
-* `ContinuousLinearMap.iteratedFDeriv_bilinear_eq_leibnizJet`: the Leibniz rule
-  `Dⁿ (B (f, g)) = leibnizJet B E n (D^• f) (D^• g)`.
-* `ContinuousLinearMap.leibnizJet_succ_apply_const_of_forall_lt_eq_zero`: if `J₀ = 0` and the
-  entries of `K` of order below `n` vanish, then on the diagonal
-  `leibnizJet B E (n + 1) J K (h, …, h) = (n + 1) • B (J₁ h) (Kₙ (h, …, h))`.
-* `TauCeti.iteratedFDeriv_prod_smul_apply_const`: a product `f₁ ⋯ fᵣ • u` of `r` functions
-  vanishing at `x` with a map `u` vanishes to order `r` at `x`
-  (`TauCeti.iteratedFDeriv_prod_smul_eq_zero_of_lt`), and its derivative of order `r` there is
-  `r! • (∏ᵢ Dfᵢ(x) h) • u x` on the diagonal `(h, …, h)`.
+* {forward}`TauCeti.jetInit`, {forward}`TauCeti.jetShift`: forgetting the top entry of a jet, and
+  shifting a jet down by one in a direction $`h`.
+* {syntax command}`open scoped TauCeti.Jet`: a scope of shortcut instances for spaces of jets and
+  of continuous linear maps between them, to be opened by files working with jets.
+* {forward}`ContinuousLinearMap.leibnizJet`: the Leibniz map from the jets of two maps to the
+  derivatives of their bilinear product.
+* {forward}`ContinuousLinearMap.curryLeft_leibnizJet_succ`: its defining recursion.
+* {forward}`ContinuousLinearMap.norm_leibnizJet_le`: the bound
+  $`\|\operatorname{leibnizJet}(B, E, n)\| \le 2^n \|B\|`.
+* {forward}`ContinuousLinearMap.hasFDerivAt_leibnizJet`: differentiating
+  $`\operatorname{leibnizJet}(B, E, n)` along families of jets.
+* {forward}`ContinuousLinearMap.iteratedFDeriv_bilinear_eq_leibnizJet`: the Leibniz rule
+  $`D^n (B(f, g)) = \operatorname{leibnizJet}(B, E, n, D^\bullet f, D^\bullet g)`.
+* {forward}`ContinuousLinearMap.leibnizJet_succ_apply_const_of_forall_lt_eq_zero`: if $`J_0 = 0` and
+  the entries of $`K` of order below $`n` vanish, then on the diagonal
+  $`\operatorname{leibnizJet}(B, E, n + 1, J, K)(h, \ldots, h) = (n + 1) \cdot B(J_1(h), K_n(h, \ldots, h))`.
+* {forward}`TauCeti.iteratedFDeriv_prod_smul_apply_const`: a product $`f_1 \cdots f_r \cdot u` of
+  $`r` functions vanishing at $`x` with a map $`u` vanishes to order $`r` at $`x`
+  ({name}`TauCeti.iteratedFDeriv_prod_smul_eq_zero_of_lt`), and its derivative of order $`r` there
+  is $`r! \cdot \left(\prod_i Df_i(x)(h)\right) \cdot u(x)` on the diagonal $`(h, \ldots, h)`.
 -/
 
 public section
@@ -114,7 +120,7 @@ open scoped TauCeti.Jet
 namespace TauCeti
 
 variable (𝕜 E F) in
-/-- The jet `(J₀, …, Jₙ)` of order `n + 1` with its top entry forgotten. -/
+/-- The jet $`(J_0, \ldots, J_n)` of order $`n + 1` with its top entry forgotten. -/
 def jetInit (n : ℕ) :
     ((i : Fin (n + 2)) → E [×i]→L[𝕜] F) →L[𝕜] ((i : Fin (n + 1)) → E [×i]→L[𝕜] F) :=
   ContinuousLinearMap.pi fun i ↦ ContinuousLinearMap.proj i.castSucc
@@ -124,16 +130,16 @@ theorem jetInit_apply (n : ℕ) (J : (i : Fin (n + 2)) → E [×i]→L[𝕜] F) 
     jetInit 𝕜 E F n J i = J i.castSucc :=
   (rfl)
 
-/-- Forgetting the top entry of the jet `(φ i)ᵢ` of a family indexed by all orders `i : ℕ` gives
-its jet one order lower. -/
+/-- Forgetting the top entry of the jet $`(\varphi i)_i` of a family indexed by all orders
+$`i : \mathbb{N}` gives its jet one order lower. -/
 theorem jetInit_fun_coe (n : ℕ) (φ : (i : ℕ) → E [×i]→L[𝕜] F) :
     jetInit 𝕜 E F n (fun i : Fin (n + 2) ↦ φ i) = fun i : Fin (n + 1) ↦ φ i :=
   -- The entry `φ (i.castSucc : ℕ)` is `φ (i : ℕ)`, since `Fin.val_castSucc` holds by definition;
   -- `simp` cannot rewrite the index, on which the type of `φ` depends.
   funext fun i ↦ jetInit_apply n _ i
 
-/-- The shift of a jet of order `n + 1` in a direction `h`: the jet of order `n` with entries
-`Jᵢ₊₁ (h, ·)`, the first variable of `Jᵢ₊₁` being set to `h`. -/
+/-- The shift of a jet of order $`n + 1` in a direction $`h`: the jet of order {lean}`n` with
+entries $`J_{i+1} (h, \cdot)`, the first variable of $`J_{i+1}` being set to $`h`. -/
 private def jetShiftAux (n : ℕ) :
     ((i : Fin (n + 2)) → E [×i]→L[𝕜] F) →ₗ[𝕜] E →ₗ[𝕜] ((i : Fin (n + 1)) → E [×i]→L[𝕜] F) :=
   LinearMap.mk₂ 𝕜 (fun J h i ↦ (J i.succ).curryLeft h)
@@ -143,9 +149,9 @@ private def jetShiftAux (n : ℕ) :
     (fun _ _ _ ↦ by ext; simp)
 
 variable (𝕜 E F) in
-/-- The shift of a jet of order `n + 1` in a direction `h`: the jet of order `n` with entries
-`Jᵢ₊₁ (h, ·)`. For the jet of iterated derivatives of a map, this is the jet of the derivative in
-the direction `h`. -/
+/-- The shift of a jet of order $`n + 1` in a direction $`h`: the jet of order {lean}`n` with
+entries $`J_{i+1} (h, \cdot)`. For the jet of iterated derivatives of a map, this is the jet of the
+derivative in the direction $`h`. -/
 def jetShift (n : ℕ) :
     ((i : Fin (n + 2)) → E [×i]→L[𝕜] F) →L[𝕜] E →L[𝕜] ((i : Fin (n + 1)) → E [×i]→L[𝕜] F) :=
   (jetShiftAux n).mkContinuous₂ 1 fun J h ↦ by
@@ -169,25 +175,25 @@ theorem norm_jetInit_apply_le (n : ℕ) (J : (i : Fin (n + 2)) → E [×i]→L[�
     ‖jetInit 𝕜 E F n J‖ ≤ ‖J‖ :=
   (pi_norm_le_iff_of_nonneg (norm_nonneg J)).2 fun i ↦ norm_le_pi_norm J i.castSucc
 
-/-- The shift has norm at most `1`. -/
+/-- The shift has norm at most $`1`. -/
 theorem norm_jetShift_le (n : ℕ) : ‖jetShift 𝕜 E F n‖ ≤ 1 :=
   LinearMap.mkContinuous₂_norm_le _ zero_le_one _
 
-/-- The shift of a jet in a direction `h` is bounded by `‖J‖ ‖h‖`. -/
+/-- The shift of a jet in a direction {lean}`h` is bounded by $`\|J\| \|h\|`. -/
 theorem norm_jetShift_apply_apply_le (n : ℕ) (J : (i : Fin (n + 2)) → E [×i]→L[𝕜] F) (h : E) :
     ‖jetShift 𝕜 E F n J h‖ ≤ ‖J‖ * ‖h‖ :=
   ((jetShift 𝕜 E F n).le_opNorm₂ J h).trans (by
     gcongr
     exact mul_le_of_le_one_left (norm_nonneg J) (norm_jetShift_le n))
 
-/-- As a continuous linear map in the direction, the shift of `J` is the family of the entries
-`Jᵢ₊₁`, curried on the left. -/
+/-- As a continuous linear map in the direction, the shift of {lean}`J` is the family of the entries
+$`J_{i+1}`, curried on the left. -/
 theorem jetShift_apply_eq_pi (n : ℕ) (J : (i : Fin (n + 2)) → E [×i]→L[𝕜] F) :
     jetShift 𝕜 E F n J = ContinuousLinearMap.pi fun i ↦ (J i.succ).curryLeft :=
   ContinuousLinearMap.ext fun h ↦ funext fun i ↦ by simp
 
-/-- If the entries of `K` of order below `k + 1` vanish, then so do the entries of order below `k`
-of its shift `∂ₕ K`. -/
+/-- If the entries of {lean}`K` of order below $`k + 1` vanish, then so do the entries of order
+below {lean}`k` of its shift $`\partial_h K`. -/
 theorem jetShift_apply_eq_zero_of_forall_lt {n k : ℕ} {K : (i : Fin (n + 2)) → E [×i]→L[𝕜] F}
     (hK : ∀ i : Fin (n + 2), i.val < k + 1 → K i = 0) (h : E) {i : Fin (n + 1)}
     (hi : i.val < k) : jetShift 𝕜 E F n K h i = 0 := by
@@ -195,7 +201,8 @@ theorem jetShift_apply_eq_zero_of_forall_lt {n k : ℕ} {K : (i : Fin (n + 2)) �
   ext
   simp
 
-/-- The shift of a jet in a direction `h`, at order zero, is its entry of order one at `h`. -/
+/-- The shift of a jet in a direction {lean}`h`, at order zero, is its entry of order one at
+{lean}`h`. -/
 theorem jetShift_apply_zero_apply {n : ℕ} (J : (i : Fin (n + 2)) → E [×i]→L[𝕜] F)
     (h : E) : jetShift 𝕜 E F n J h 0 0 = J 1 fun _ ↦ h := by
   rw [jetShift_apply, ContinuousMultilinearMap.curryLeft_apply]
@@ -209,7 +216,7 @@ namespace ContinuousLinearMap
 
 variable (B : F →L[𝕜] G →L[𝕜] H)
 
-/-- The order-zero Leibniz map `(J, K) ↦ B J₀ K₀`. -/
+/-- The order-zero Leibniz map $`(J, K) \mapsto B J_0 K_0`. -/
 private def leibnizJetZero :
     ((i : Fin 1) → E [×i]→L[𝕜] F) →L[𝕜] ((i : Fin 1) → E [×i]→L[𝕜] G) →L[𝕜] E [×0]→L[𝕜] H :=
   (LinearMap.mk₂ 𝕜
@@ -228,7 +235,7 @@ private def leibnizJetZero :
     · exact norm_le_pi_norm K 0
 
 /-- The inner linear map of the recursion step, before uncurrying:
-`h ↦ L (∂ₕ J) (init K) + L (init J) (∂ₕ K)`. -/
+$`h \mapsto L(\partial_h J, \operatorname{init} K) + L(\operatorname{init} J, \partial_h K)`. -/
 private def leibnizJetStep {n : ℕ}
     (L : ((i : Fin (n + 1)) → E [×i]→L[𝕜] F) →L[𝕜] ((i : Fin (n + 1)) → E [×i]→L[𝕜] G) →L[𝕜]
       E [×n]→L[𝕜] H)
@@ -262,9 +269,10 @@ private theorem norm_leibnizJetStep_le {n : ℕ}
       (norm_jetShift_apply_apply_le n K h) (norm_nonneg _) (by positivity))
   nlinarith [h₁, h₂, norm_nonneg L, norm_nonneg J, norm_nonneg K, norm_nonneg h]
 
-/-- The Leibniz map of order `n`: the continuous bilinear map sending the jets of order `n` of two
-maps `f` and `g` at a point to the `n`-th derivative of `y ↦ B (f y) (g y)` there
-(`ContinuousLinearMap.iteratedFDeriv_bilinear_eq_leibnizJet`). -/
+/-- The Leibniz map of order {lean}`n`: the continuous bilinear map sending the jets of order
+{lean}`n` of two maps $`f` and $`g` at a point to the {lean}`n`-th derivative of
+$`y \mapsto B(f(y), g(y))` there
+({forward}`ContinuousLinearMap.iteratedFDeriv_bilinear_eq_leibnizJet`). -/
 def leibnizJet (E : Type*) [NormedAddCommGroup E] [NormedSpace 𝕜 E] :
     (n : ℕ) → ((i : Fin (n + 1)) → E [×i]→L[𝕜] F) →L[𝕜]
       ((i : Fin (n + 1)) → E [×i]→L[𝕜] G) →L[𝕜] E [×n]→L[𝕜] H
@@ -298,15 +306,16 @@ def leibnizJet (E : Type*) [NormedAddCommGroup E] [NormedSpace 𝕜 E] :
       simp only [LinearMap.mk₂_apply, LinearIsometryEquiv.norm_map]
       exact norm_leibnizJetStep_le _ J K
 
-/-- The Leibniz map of order zero is `(J, K) ↦ B J₀ K₀`. -/
+/-- The Leibniz map of order zero is $`(J, K) \mapsto B J_0 K_0`. -/
 @[simp]
 theorem leibnizJet_zero_apply_apply (J : (i : Fin 1) → E [×i]→L[𝕜] F)
     (K : (i : Fin 1) → E [×i]→L[𝕜] G) (v : Fin 0 → E) :
     leibnizJet B E 0 J K v = B (J 0 0) (K 0 0) :=
   (rfl)
 
-/-- **The Leibniz recursion.** The Leibniz map of order `n + 1`, curried on the left at `h`, is
-`leibnizJet B E n (∂ₕ J) (init K) + leibnizJet B E n (init J) (∂ₕ K)`. -/
+/-- *The Leibniz recursion.* The Leibniz map of order $`n + 1`, curried on the left at {lean}`h`, is
+$`\operatorname{leibnizJet}(B, E, n, \partial_h J, \operatorname{init} K) + \operatorname{leibnizJet}(B, E, n, \operatorname{init} J, \partial_h K)`.
+-/
 @[simp]
 theorem curryLeft_leibnizJet_succ {n : ℕ} (J : (i : Fin (n + 2)) → E [×i]→L[𝕜] F)
     (K : (i : Fin (n + 2)) → E [×i]→L[𝕜] G) (h : E) :
@@ -320,7 +329,7 @@ theorem curryLeft_leibnizJet_succ {n : ℕ} (J : (i : Fin (n + 2)) → E [×i]�
       (leibnizJetStep (leibnizJet B E n) J K)) h = _
   rw [LinearIsometryEquiv.apply_symm_apply, leibnizJetStep_apply]
 
-/-- The Leibniz map of order `n` has norm at most `2ⁿ ‖B‖`. -/
+/-- The Leibniz map of order {lean}`n` has norm at most $`2^n \|B\|`. -/
 theorem norm_leibnizJet_le (n : ℕ) : ‖leibnizJet B E n‖ ≤ 2 ^ n * ‖B‖ := by
   induction n with
   | zero =>
@@ -332,10 +341,11 @@ theorem norm_leibnizJet_le (n : ℕ) : ‖leibnizJet B E n‖ ≤ 2 ^ n * ‖B�
     rw [pow_succ]
     nlinarith [norm_nonneg B]
 
-/-- **Differentiating the Leibniz map along jets.** Let `f, g : E → jets of order n + 1` be such
-that each entry of order at most `n` has derivative `D fᵢ (x) h = fᵢ₊₁ (x) (h, ·)`, and likewise
-for `g`. Then `y ↦ leibnizJet B E n (init (f y)) (init (g y))` has derivative
-`leibnizJet B E (n + 1) (f x) (g x)`, curried on the left. -/
+/-- *Differentiating the Leibniz map along jets.* Let $`f, g : E \to` jets of order $`n + 1` be such
+that each entry of order at most {lean}`n` has derivative $`D f_i (x) h = f_{i+1} (x) (h, \cdot)`,
+and likewise for {lean}`g`. Then
+$`y \mapsto \operatorname{leibnizJet}(B, E, n, \operatorname{init}(f(y)), \operatorname{init}(g(y)))`
+has derivative {lean}`leibnizJet B E (n + 1) (f x) (g x)`, curried on the left. -/
 theorem hasFDerivAt_leibnizJet {n : ℕ} {f : E → (i : Fin (n + 2)) → E [×i]→L[𝕜] F}
     {g : E → (i : Fin (n + 2)) → E [×i]→L[𝕜] G} {x : E}
     (hf : ∀ i : Fin (n + 1), HasFDerivAt (fun y ↦ f y i.castSucc) (f x i.succ).curryLeft x)
@@ -351,9 +361,9 @@ theorem hasFDerivAt_leibnizJet {n : ℕ} {f : E → (i : Fin (n + 2)) → E [×i
   rw [curryLeft_leibnizJet_succ, add_comm]
   simp only [add_apply, precompR_apply, precompL_apply, compL_apply, comp_apply]
 
-/-- **The Leibniz rule.** For `n` times continuously differentiable maps `f` and `g`, the `m`-th
-derivative of `y ↦ B (f y) (g y)`, `m ≤ n`, is the Leibniz map of order `m` applied to the jets
-`(Dⁱ f (x))ᵢ` and `(Dⁱ g (x))ᵢ`. -/
+/-- *The Leibniz rule.* For {lean}`n` times continuously differentiable maps {lean}`f` and
+{lean}`g`, the {lean}`m`-th derivative of $`y \mapsto B(f(y), g(y))`, $`m \le n`, is the Leibniz map
+of order {lean}`m` applied to the jets $`(D^i f (x))_i` and $`(D^i g (x))_i`. -/
 theorem iteratedFDeriv_bilinear_eq_leibnizJet {n : WithTop ℕ∞} {f : E → F} {g : E → G}
     (hf : ContDiff 𝕜 n f) (hg : ContDiff 𝕜 n g) {m : ℕ} (hm : m ≤ n) (x : E) :
     iteratedFDeriv 𝕜 m (fun y ↦ B (f y) (g y)) x =
@@ -384,9 +394,9 @@ theorem iteratedFDeriv_bilinear_eq_leibnizJet {n : WithTop ℕ∞} {f : E → F}
 
 /-! ### Jets vanishing below a given order -/
 
-/-- If the entries of `K` of order below `n` vanish, then on the diagonal the Leibniz map of order
-`n` is `B J₀ (Kₙ (h, …, h))`: every other term of the Leibniz rule differentiates `K` fewer than
-`n` times. -/
+/-- If the entries of {lean}`K` of order below {lean}`n` vanish, then on the diagonal the Leibniz
+map of order {lean}`n` is $`B J_0 (K_n (h, \ldots, h))`: every other term of the Leibniz rule
+differentiates {lean}`K` fewer than {lean}`n` times. -/
 theorem leibnizJet_apply_const_of_forall_lt_eq_zero {n : ℕ}
     (J : (i : Fin (n + 1)) → E [×i]→L[𝕜] F) {K : (i : Fin (n + 1)) → E [×i]→L[𝕜] G}
     (hK : ∀ i : Fin (n + 1), i.val < n → K i = 0) (h : E) :
@@ -404,10 +414,10 @@ theorem leibnizJet_apply_const_of_forall_lt_eq_zero {n : ℕ}
     -- `init J` at order `0` is `J 0`, and `∂ₕ K` at order `n` is `K (n + 1)` curried at `h`.
     exact congrArg (B (J 0 0)) (ContinuousMultilinearMap.apply_const_eq_curryLeft _ h).symm
 
-/-- **The leading term of the Leibniz rule.** If `J₀ = 0` and the entries of `K` of order below
-`n` vanish, then on the diagonal the Leibniz map of order `n + 1` is
-`(n + 1) • B (J₁ h) (Kₙ (h, …, h))`: the only surviving terms differentiate `J` once and `K`
-`n` times, and there are `n + 1` of them. -/
+/-- *The leading term of the Leibniz rule.* If $`J_0 = 0` and the entries of {lean}`K` of order
+below {lean}`n` vanish, then on the diagonal the Leibniz map of order $`n + 1` is
+$`(n + 1) \cdot B(J_1(h), K_n(h, \ldots, h))`: the only surviving terms differentiate {lean}`J` once
+and {lean}`K` {lean}`n` times, and there are $`n + 1` of them. -/
 theorem leibnizJet_succ_apply_const_of_forall_lt_eq_zero {n : ℕ}
     {J : (i : Fin (n + 2)) → E [×i]→L[𝕜] F} {K : (i : Fin (n + 2)) → E [×i]→L[𝕜] G}
     (hJ : J 0 = 0) (hK : ∀ i : Fin (n + 2), i.val < n → K i = 0) (h : E) :
@@ -444,9 +454,10 @@ namespace TauCeti
 
 /-! ### Products of functions vanishing at a point -/
 
-/-- **The first nonvanishing derivative of a product.** If `f x = 0` and the derivatives of `g` of
-order below `n` vanish at `x`, then the derivative of order `n + 1` of `f • g` at `x` is, on the
-diagonal, `(n + 1) • (Df(x) h • Dⁿg(x) (h, …, h))`. -/
+/-- *The first nonvanishing derivative of a product.* If {lean}`f x = 0` and the derivatives of
+{lean}`g` of order below {lean}`n` vanish at {lean}`x`, then the derivative of order $`n + 1` of
+$`f \cdot g` at {lean}`x` is, on the diagonal,
+$`(n + 1) \cdot (Df(x)(h) \cdot D^n g(x)(h, \ldots, h))`. -/
 theorem iteratedFDeriv_smul_apply_const_of_eq_zero {n : ℕ} {f : E → 𝕜} {g : E → F}
     (hf : ContDiff 𝕜 (n + 1) f) (hg : ContDiff 𝕜 (n + 1) g) {x : E} (hfx : f x = 0)
     (hgx : ∀ i < n, iteratedFDeriv 𝕜 i g x = 0) (h : E) :
@@ -461,9 +472,9 @@ theorem iteratedFDeriv_smul_apply_const_of_eq_zero {n : ℕ} {f : E → 𝕜} {g
     (fun i hi ↦ hgx i hi), Fin.val_one, iteratedFDeriv_one_apply, Fin.val_castSucc, Fin.val_last,
     ContinuousLinearMap.lsmul_apply]
 
-/-- **The first nonvanishing derivative of a product of vanishing functions.** If `f₁, …, fᵣ`
-vanish at `x`, the derivative of order `r` of `f₁ ⋯ fᵣ • u` at `x` is, on the diagonal,
-`r! • (∏ᵢ Dfᵢ(x) h) • u x`. -/
+/-- *The first nonvanishing derivative of a product of vanishing functions.* If $`f_1, \ldots, f_r`
+vanish at {lean}`x`, the derivative of order {lean}`r` of $`f_1 \cdots f_r \cdot u` at {lean}`x` is,
+on the diagonal, $`r! \cdot \left(\prod_i Df_i(x)(h)\right) \cdot u(x)`. -/
 theorem iteratedFDeriv_prod_smul_apply_const {r : ℕ} {f : Fin r → E → 𝕜} {u : E → F}
     (hf : ∀ i, ContDiff 𝕜 r (f i)) (hu : ContDiff 𝕜 r u) {x : E} (hfx : ∀ i, f i x = 0)
     (h : E) :

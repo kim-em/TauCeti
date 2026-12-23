@@ -7,22 +7,26 @@ module
 
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of limits under dominated convergence of the derivatives
 
-Let `f i : ℝ → F` be differentiable curves in a Banach space with continuous derivatives `f' i`,
-converging pointwise to `y` along a countably generated filter. If the derivatives converge
-pointwise to a continuous `g` and are eventually bounded on each interval `[-T, T]`, then `y` is
-differentiable with derivative `g` (`TauCeti.hasDerivAt_of_tendsto_of_norm_le`).
+Let $`f i : \mathbb{R} \to F` be differentiable curves in a Banach space with continuous derivatives
+$`f' i`, converging pointwise to $`y` along a countably generated filter. If the derivatives
+converge pointwise to a continuous $`g` and are eventually bounded on each interval $`[-T, T]`, then
+$`y` is differentiable with derivative $`g` ({forward}`TauCeti.hasDerivAt_of_tendsto_of_norm_le`).
 
-Each curve is the integral of its derivative, `f i t - f i 0 = ∫₀ᵗ f' i`. By dominated convergence
-these integrals converge to `∫₀ᵗ g`, so `y t - y 0 = ∫₀ᵗ g`, and the fundamental theorem of
-calculus differentiates the right side. Unlike Mathlib's `hasDerivAt_of_tendstoUniformly` and its
-variants, the derivatives need not converge uniformly on any set. This is the form in which the
-derivative passes to the limit along a subsequence of solutions of `x' = X_n(t, x)` extracted by
-the Arzelà–Ascoli theorem: the fields along the solutions converge pointwise, and boundedly, to
-the limit field along the limit curve.
+Each curve is the integral of its derivative, $`f_i(t) - f_i(0) = \int_0^t f'_i`. By dominated
+convergence these integrals converge to $`\int_0^t g`, so $`y(t) - y(0) = \int_0^t g`, and the
+fundamental theorem of calculus differentiates the right side. Unlike Mathlib's
+{name (scope := "Mathlib.Analysis.Calculus.UniformLimitsDeriv")}`hasDerivAt_of_tendstoUniformly` and
+its variants, the derivatives need not converge uniformly on any set. This is the form in which the
+derivative passes to the limit along a subsequence of solutions of $`x' = X_n(t, x)` extracted by
+the Arzelà–Ascoli theorem: the fields along the solutions converge pointwise, and boundedly, to the
+limit field along the limit curve.
 -/
 
 public section
@@ -34,10 +38,10 @@ namespace TauCeti
 variable {ι F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
   {l : Filter ι} [l.IsCountablyGenerated] [l.NeBot] {f f' : ι → ℝ → F} {y g : ℝ → F}
 
-/-- **A pointwise limit of curves whose derivatives converge boundedly.** Let `f i` be curves with
-continuous derivatives `f' i`, converging pointwise to `y`. If the derivatives converge pointwise
-to a continuous `g`, and are eventually bounded on each interval `[-T, T]` by a constant, then `y`
-has derivative `g`. -/
+/-- *A pointwise limit of curves whose derivatives converge boundedly.* Let $`f i` be curves with
+continuous derivatives $`f' i`, converging pointwise to {lean}`y`. If the derivatives converge
+pointwise to a continuous {lean}`g`, and are eventually bounded on each interval $`[-T, T]` by a
+constant, then {lean}`y` has derivative {lean}`g`. -/
 theorem hasDerivAt_of_tendsto_of_norm_le (hf : ∀ i t, HasDerivAt (f i) (f' i t) t)
     (hf' : ∀ i, Continuous (f' i)) (hfy : ∀ t, Tendsto (fun i ↦ f i t) l (𝓝 (y t)))
     (hf'g : ∀ t, Tendsto (fun i ↦ f' i t) l (𝓝 (g t)))

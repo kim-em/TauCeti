@@ -11,55 +11,61 @@ public import TauCeti.Analysis.Calculus.FDeriv.Pi.Basic
 public import Mathlib.Analysis.Normed.Module.DoubleDual
 import TauCeti.Analysis.Calculus.BumpFunction.FiniteDimension
 import TauCeti.Analysis.Normed.Module.Dual.Reflexive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gradient fields on star-convex sets
 
-A covector field `L : E → E →L[ℝ] F` is the gradient of a function `S : E → F` on a set `D` when
-`dS = L` on `D`, that is `S` has derivative `L c` at every `c ∈ D`. The one-form
-`β = ofSubsingletonLIE 0 ∘ L` has exterior derivative
+A covector field $`L` from $`E` to the continuous $`\mathbb{R}`-linear maps from $`E` to $`F` is the
+gradient of a function $`S : E \to F` on a set $`D` when $`dS = L` on $`D`, that is $`S` has
+derivative $`L(c)` at every $`c \in D`. The one-form
+$`\beta = \operatorname{ofSubsingletonLIE}(0) \circ L` has exterior derivative
 
-`dβ(v, w) = dL(v)(w) - dL(w)(v)`
+$`d\beta(v, w) = dL(v)(w) - dL(w)(v)`
 
-(`TauCeti.extDeriv_ofSubsingletonLIE_apply_pair`). On an open star-convex set, a closed `Cʳ`
-covector field, `r ≥ 1`, is the gradient of a `Cʳ⁺¹` function
-(`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_extDeriv_eq_zero`), by the Poincaré lemma
-`StarConvex.exists_contDiffOn_forall_extDeriv_eq`. Equivalently, a `Cʳ` covector field with
-symmetric derivative is a gradient
-(`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_symmetric`). Closedness along a
-subset `C ⊆ D` star-convex with respect to the same centre already makes `L` the gradient of a
-function smooth on `D` at the points of `C`
-(`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_extDeriv_eq_zero_of_subset`,
-`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_symmetric_of_subset`), since the
-correction term of the homotopy formula at `c` only sees `dβ` on the segment from the centre to
-`c`; `C` need not be open, as for a field whose derivative is only known to be symmetric on the
+({name}`TauCeti.extDeriv_ofSubsingletonLIE_apply_pair`). On an open star-convex set, a closed $`C^r`
+covector field, $`r \ge 1`, is the gradient of a $`C^{r+1}` function
+({forward}`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_extDeriv_eq_zero`), by the Poincaré
+lemma {name}`StarConvex.exists_contDiffOn_forall_extDeriv_eq`. Equivalently, a $`C^r` covector field
+with symmetric derivative is a gradient
+({forward}`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_symmetric`). Closedness along a
+subset $`C \subseteq D` star-convex with respect to the same centre already makes $`L` the gradient
+of a function smooth on $`D` at the points of $`C`
+({forward}`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_extDeriv_eq_zero_of_subset`,
+{forward}`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_symmetric_of_subset`), since the
+correction term of the homotopy formula at $`c` only sees $`d\beta` on the segment from the centre
+to $`c`; $`C` need not be open, as for a field whose derivative is only known to be symmetric on the
 part of a ball in a closed orthant. Mathlib's
-`Convex.exists_forall_hasFDerivWithinAt_of_fderivWithin_symmetric` gives a primitive on a convex
-set `C` with derivative only within `C`; here the primitive is smooth on the open set `D` and has
-derivative `L c` at the points of `C`. Mathlib's
-`Convex.exists_forall_hasFDerivAt_of_fderiv_symmetric` gives a potential on convex sets for a
-covector field that is only differentiable. The star-convex version here instead needs `L` to be
-`Cʳ` with `r ≥ 1`, and it also shows that the potential is `Cʳ⁺¹`.
+{name (scope := "Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare")}`Convex.exists_forall_hasFDerivWithinAt_of_fderivWithin_symmetric`
+gives a primitive on a convex set $`C` with derivative only within $`C`; here the primitive is
+smooth on the open set $`D` and has derivative $`L(c)` at the points of $`C`. Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare")}`Convex.exists_forall_hasFDerivAt_of_fderiv_symmetric`
+gives a potential on convex sets for a covector field that is only differentiable. The star-convex
+version here instead needs $`L` to be $`C^r` with $`r \ge 1`, and it also shows that the potential
+is $`C^{r+1}`.
 
-In coordinates on `ι → ℝ`, the gradient field of `h : (ι → ℝ) → (ι → ℝ)` is the one-form
-`∑ⱼ hⱼ dcⱼ`, with value `v ↦ h ⬝ v` (`TauCeti.sum_smul_proj_apply`). Its derivative is
-`(v, w) ↦ dh(v) ⬝ w` (`TauCeti.fderiv_sum_smul_proj_apply`).
-So the derivative of a differentiable gradient field is symmetric, `∂ⱼ hᵢ = ∂ᵢ hⱼ`
-(`TauCeti.fderiv_dotProduct_comm_of_eventually_hasFDerivAt`), by Mathlib's
-`second_derivative_symmetric_of_eventually_of_real`, and conversely on an open star-convex set
-(`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_dotProduct_comm`).
+In coordinates on $`\iota \to \mathbb{R}`, the gradient field of
+$`h : (\iota \to \mathbb{R}) \to (\iota \to \mathbb{R})` is the one-form $`\sum_j h_j \, dc_j`, with
+value $`v \mapsto h \cdot v` ({name}`TauCeti.sum_smul_proj_apply`). Its derivative is
+$`(v, w) \mapsto dh(v) \cdot w` ({forward}`TauCeti.fderiv_sum_smul_proj_apply`). So the derivative
+of a differentiable gradient field is symmetric, $`\partial_j h_i = \partial_i h_j`
+({forward}`TauCeti.fderiv_dotProduct_comm_of_eventually_hasFDerivAt`), by Mathlib's
+{name}`second_derivative_symmetric_of_eventually_of_real`, and conversely on an open star-convex set
+({forward}`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_dotProduct_comm`).
 
-On the dual `E*` of a finite-dimensional space, write a gradient as `dF(c) = b ↦ b (k c)` for a
-map `k : E* → E`. A smooth such gradient on an open set `W` can be cut off to a gradient on all of
-`E*` which agrees with it near a closed subset of `W` and vanishes outside a closed subset of `W`
-(`TauCeti.exists_contDiff_forall_hasFDerivAt_eqOn_of_isClosed`), by cutting off the potential `F`
-(`ContDiffOn.exists_contDiff_eventuallyEq_on_isClosed`). Translating the argument of such a
-gradient `k = ∇F` gives the gradient of the translate of `F`
-(`TauCeti.contDiffOn_and_hasFDerivAt_comp_sub`).
+On the dual $`E^*` of a finite-dimensional space, write a gradient as $`dF(c) = b \mapsto b(k(c))`
+for a map $`k : E^* \to E`. A smooth such gradient on an open set $`W` can be cut off to a gradient
+on all of $`E^*` which agrees with it near a closed subset of $`W` and vanishes outside a closed
+subset of $`W` ({forward}`TauCeti.exists_contDiff_forall_hasFDerivAt_eqOn_of_isClosed`), by cutting
+off the potential $`F` ({name}`ContDiffOn.exists_contDiff_eventuallyEq_on_isClosed`). Translating
+the argument of such a gradient $`k = \nabla F` gives the gradient of the translate of $`F`
+({forward}`TauCeti.contDiffOn_and_hasFDerivAt_comp_sub`).
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 11 (closed and exact covector fields) and Chapter 17 (the Poincaré
   lemma).
 -/
@@ -72,9 +78,10 @@ open scoped ContDiff
 
 namespace TauCeti
 
-/-- **Covector fields with symmetric derivative have closed one-forms.** If `L : E → E →L[𝕜] F`
-is differentiable at `x` with symmetric derivative there, `dL(v)(w) = dL(w)(v)`, then the one-form
-`ofSubsingletonLIE 0 ∘ L` has exterior derivative zero at `x`. -/
+/-- *Covector fields with symmetric derivative have closed one-forms.* If {lean}`L : E → E →L[𝕜] F`
+is differentiable at {lean}`x` with symmetric derivative there,
+$`\operatorname{dL}(v)(w) = \operatorname{dL}(w)(v)`, then the one-form
+$`\operatorname{ofSubsingletonLIE}(0) \circ L` has exterior derivative zero at {lean}`x`. -/
 theorem extDeriv_ofSubsingletonLIE_eq_zero {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     {L : E → E →L[𝕜] F} {x : E} (hL : DifferentiableAt 𝕜 L x)
@@ -89,8 +96,9 @@ theorem extDeriv_ofSubsingletonLIE_eq_zero {𝕜 E F : Type*} [NontriviallyNorme
 
 variable {ι : Type*} [Fintype ι] {h : (ι → ℝ) → ι → ℝ} {c : ι → ℝ}
 
-/-- **The derivative of a coordinate one-form.** The covector field `∑ⱼ hⱼ dcⱼ` of a map
-`h : (ι → ℝ) → (ι → ℝ)` differentiable at `c` has derivative `(v, w) ↦ dh(v) ⬝ w` at `c`. -/
+/-- *The derivative of a coordinate one-form.* The covector field $`\sum_j h_j \, dc_j` of a map
+$`h : (\iota \to \mathbb{R}) \to (\iota \to \mathbb{R})` differentiable at {lean}`c` has derivative
+$`(v, w) \mapsto dh(v) \cdot w` at {lean}`c`. -/
 theorem fderiv_sum_smul_proj_apply (hh : DifferentiableAt ℝ h c) (v w : ι → ℝ) :
     fderiv ℝ (fun c ↦ ∑ j, h c j • (proj j : (ι → ℝ) →L[ℝ] ℝ)) c v w =
       fderiv ℝ h c v ⬝ᵥ w := by
@@ -101,10 +109,10 @@ theorem fderiv_sum_smul_proj_apply (hh : DifferentiableAt ℝ h c) (v w : ι →
       (hasFDerivAt_pi'.1 hh.hasFDerivAt j).smul_const (proj j : (ι → ℝ) →L[ℝ] ℝ)
   simp [hd.fderiv, dotProduct]
 
-/-- **Gradient fields have symmetric derivatives.** If `dS = ∑ⱼ hⱼ dcⱼ` near `c` and `h` is
-differentiable at `c`, then the derivative of `h` at `c` is symmetric: `dh(v) ⬝ w = dh(w) ⬝ v`,
-that is `∂ⱼ hᵢ = ∂ᵢ hⱼ`. This is Mathlib's `second_derivative_symmetric_of_eventually_of_real`
-in coordinates. -/
+/-- *Gradient fields have symmetric derivatives.* If $`dS = \sum_j h_j \, dc_j` near {lean}`c` and
+{lean}`h` is differentiable at {lean}`c`, then the derivative of {lean}`h` at {lean}`c` is
+symmetric: $`dh(v) \cdot w = dh(w) \cdot v`, that is $`\partial_j h_i = \partial_i h_j`. This is
+Mathlib's {name}`second_derivative_symmetric_of_eventually_of_real` in coordinates. -/
 theorem fderiv_dotProduct_comm_of_eventually_hasFDerivAt {S : (ι → ℝ) → ℝ}
     (hh : DifferentiableAt ℝ h c)
     (hS : ∀ᶠ c' in 𝓝 c, HasFDerivAt S (∑ j, h c' j • (proj j : (ι → ℝ) →L[ℝ] ℝ)) c')
@@ -119,11 +127,12 @@ section Cutoff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Cutting off a gradient.** Let `F` be a function on an open set `W` of the dual `E*` of a
-finite-dimensional space whose differential at `c ∈ W` is `b ↦ b (k c)` for a smooth `k : E* → E`
-on `W`, and let `K ⊆ W` be closed. Then there are a smooth `k' : E* → E` and a function `F'` on all
-of `E*` with differential `b ↦ b (k' c)` at every `c`, such that `k' = k` on an open neighbourhood
-`O` of `K` and `k'` vanishes outside a closed subset `D` of `W`. -/
+/-- *Cutting off a gradient.* Let {lean}`F` be a function on an open set {lean}`W` of the dual
+$`E^*` of a finite-dimensional space whose differential at $`c \in W` is $`b \mapsto b(k(c))` for a
+smooth $`k : E^* \to E` on {lean}`W`, and let $`K \subseteq W` be closed. Then there are a smooth
+$`k' : E^* \to E` and a function $`F'` on all of $`E^*` with differential $`b \mapsto b (k' c)` at
+every $`c`, such that $`k' = k` on an open neighbourhood $`O` of {lean}`K` and $`k'` vanishes
+outside a closed subset $`D` of {lean}`W`. -/
 theorem exists_contDiff_forall_hasFDerivAt_eqOn_of_isClosed {W K : Set (StrongDual ℝ E)}
     (hW : IsOpen W) (hK : IsClosed K) (hKW : K ⊆ W) {k : StrongDual ℝ E → E}
     {F : StrongDual ℝ E → ℝ} (hk : ContDiffOn ℝ ∞ k W)
@@ -156,9 +165,9 @@ theorem exists_contDiff_forall_hasFDerivAt_eqOn_of_isClosed {W K : Set (StrongDu
 
 end Cutoff
 
-/-- **Translating a gradient.** If `k = ∇F` is smooth on `V`, then `c ↦ k (c - d)` is smooth and
-is the gradient of the smooth function `c ↦ F (c - d)` on every set `W` mapped into `V` by
-`c ↦ c - d`. -/
+/-- *Translating a gradient.* If $`k = \nabla F` is smooth on {lean}`V`, then $`c \mapsto k (c - d)`
+is smooth and is the gradient of the smooth function $`c \mapsto F (c - d)` on every set {lean}`W`
+mapped into {lean}`V` by $`c \mapsto c - d`. -/
 theorem contDiffOn_and_hasFDerivAt_comp_sub {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {V W : Set (StrongDual ℝ E)} {d : StrongDual ℝ E}
     (hWV : MapsTo (fun c ↦ c - d) W V) {k : StrongDual ℝ E → E} {F : StrongDual ℝ E → ℝ}
@@ -181,12 +190,13 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
   {D : Set E} {c₀ : E} {L : E → E →L[ℝ] F} {r : ℕ∞}
 
-/-- **Covector fields closed along a star-convex subset are gradients there.** Let `D` be an open
-set, star-convex with respect to `c₀`, let `C ⊆ D` be star-convex with respect to `c₀`, and let
-`L : E → E →L[ℝ] F` be `Cʳ` on `D`, `r ≥ 1`, with one-form closed at the points of `C`:
-`d(ofSubsingletonLIE 0 ∘ L) = 0` on `C`. Then there is a `Cʳ` function `S` on `D` with `dS = L` at
-every point of `C`. The set `C` need not be open, so this also applies to fields that are closed
-only on a closed region with boundary, such as the part of a ball in a closed orthant. -/
+/-- *Covector fields closed along a star-convex subset are gradients there.* Let {lean}`D` be an
+open set, star-convex with respect to {lean}`c₀`, let $`C \subseteq D` be star-convex with respect
+to {lean}`c₀`, and let {lean}`L : E → E →L[ℝ] F` be $`C^r` on {lean}`D`, $`r \ge 1`, with one-form
+closed at the points of {lean}`C`: $`d(\operatorname{ofSubsingletonLIE}(0) \circ L) = 0` on
+{lean}`C`. Then there is a $`C^r` function $`S` on {lean}`D` with $`dS = L` at every point of
+{lean}`C`. The set {lean}`C` need not be open, so this also applies to fields that are closed only
+on a closed region with boundary, such as the part of a ball in a closed orthant. -/
 theorem exists_contDiffOn_forall_hasFDerivAt_of_extDeriv_eq_zero_of_subset
     (hD : StarConvex ℝ c₀ D) (hDo : IsOpen D) {C : Set E} (hC : StarConvex ℝ c₀ C) (hCD : C ⊆ D)
     (hr : 1 ≤ r) (hL : ContDiffOn ℝ r L D)
@@ -220,10 +230,10 @@ theorem exists_contDiffOn_forall_hasFDerivAt_of_extDeriv_eq_zero_of_subset
   rw [← hder]
   exact ((hS.differentiableOn hr' c (hCD hc)).differentiableAt (hDo.mem_nhds (hCD hc))).hasFDerivAt
 
-/-- **Closed covector fields on star-convex sets are exact.** Let `D` be an open set, star-convex
-with respect to `c₀`, and let `L : E → E →L[ℝ] F` be `Cʳ` on `D`, `r ≥ 1`, with closed one-form:
-`d(ofSubsingletonLIE 0 ∘ L) = 0` on `D`. Then `L` is the gradient of a `Cʳ⁺¹` function `S` on
-`D`: `dS = L`. -/
+/-- *Closed covector fields on star-convex sets are exact.* Let {lean}`D` be an open set,
+star-convex with respect to {lean}`c₀`, and let {lean}`L : E → E →L[ℝ] F` be $`C^r` on {lean}`D`,
+$`r \ge 1`, with closed one-form: $`d(\operatorname{ofSubsingletonLIE}(0) \circ L) = 0` on
+{lean}`D`. Then {lean}`L` is the gradient of a $`C^{r+1}` function $`S` on {lean}`D`: $`dS = L`. -/
 theorem exists_contDiffOn_forall_hasFDerivAt_of_extDeriv_eq_zero (hD : StarConvex ℝ c₀ D)
     (hDo : IsOpen D) (hr : 1 ≤ r) (hL : ContDiffOn ℝ r L D)
     (hdL : ∀ c ∈ D, extDeriv (fun y ↦ ofSubsingletonLIE (0 : Fin 1) (L y)) c = 0) :
@@ -236,11 +246,12 @@ theorem exists_contDiffOn_forall_hasFDerivAt_of_extDeriv_eq_zero (hD : StarConve
     ⟨fun c hcD ↦ (hSL c hcD).differentiableAt.differentiableWithinAt, by simp,
       hL.congr fun c hcD ↦ (hSL c hcD).fderiv⟩, hSL⟩
 
-/-- **Covector fields with symmetric derivative along a star-convex subset are gradients there.**
-Let `D` be an open set, star-convex with respect to `c₀`, let `C ⊆ D` be star-convex with respect
-to `c₀`, and let `L : E → E →L[ℝ] F` be `Cʳ` on `D`, `r ≥ 1`, with symmetric derivative at the
-points of `C`: `dL(v)(w) = dL(w)(v)`. Then there is a `Cʳ` function `S` on `D` with `dS = L` at
-every point of `C`. -/
+/-- *Covector fields with symmetric derivative along a star-convex subset are gradients there.* Let
+{lean}`D` be an open set, star-convex with respect to {lean}`c₀`, let $`C \subseteq D` be
+star-convex with respect to {lean}`c₀`, and let {lean}`L : E → E →L[ℝ] F` be $`C^r` on {lean}`D`,
+$`r \ge 1`, with symmetric derivative at the points of {lean}`C`:
+$`\operatorname{dL}(v)(w) = \operatorname{dL}(w)(v)`. Then there is a $`C^r` function $`S` on
+{lean}`D` with $`dS = L` at every point of {lean}`C`. -/
 theorem exists_contDiffOn_forall_hasFDerivAt_of_fderiv_symmetric_of_subset
     (hD : StarConvex ℝ c₀ D) (hDo : IsOpen D) {C : Set E} (hC : StarConvex ℝ c₀ C) (hCD : C ⊆ D)
     (hr : 1 ≤ r) (hL : ContDiffOn ℝ r L D)
@@ -251,11 +262,14 @@ theorem exists_contDiffOn_forall_hasFDerivAt_of_fderiv_symmetric_of_subset
     fun c hc ↦ TauCeti.extDeriv_ofSubsingletonLIE_eq_zero
       ((hL.differentiableOn hr' c (hCD hc)).differentiableAt (hDo.mem_nhds (hCD hc))) (hsym c hc)
 
-/-- **Covector fields with symmetric derivative on star-convex sets are gradients.** Let `D` be an
-open set, star-convex with respect to `c₀`, and let `L : E → E →L[ℝ] F` be `Cʳ` on `D`, `r ≥ 1`,
-with symmetric derivative: `dL(v)(w) = dL(w)(v)` on `D`. Then `L` is the gradient of a `Cʳ⁺¹`
-function `S` on `D`: `dS = L`. For convex `D`, the existence of `S` is Mathlib's
-`Convex.exists_forall_hasFDerivAt_of_fderiv_symmetric`. -/
+/-- *Covector fields with symmetric derivative on star-convex sets are gradients.* Let {lean}`D` be
+an open set, star-convex with respect to {lean}`c₀`, and let {lean}`L : E → E →L[ℝ] F` be $`C^r` on
+{lean}`D`, $`r \ge 1`, with symmetric derivative:
+$`\operatorname{dL}(v)(w) = \operatorname{dL}(w)(v)` on {lean}`D`. Then {lean}`L` is the gradient of
+a $`C^{r+1}` function $`S` on {lean}`D`: $`dS = L`. For convex {lean}`D`, the existence of $`S` is
+Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare")}`Convex.exists_forall_hasFDerivAt_of_fderiv_symmetric`.
+-/
 theorem exists_contDiffOn_forall_hasFDerivAt_of_fderiv_symmetric (hD : StarConvex ℝ c₀ D)
     (hDo : IsOpen D) (hr : 1 ≤ r) (hL : ContDiffOn ℝ r L D)
     (hsym : ∀ c ∈ D, ∀ v w, fderiv ℝ L c v w = fderiv ℝ L c w v) :
@@ -270,11 +284,12 @@ end General
 
 variable {ι : Type*} [Fintype ι] {h : (ι → ℝ) → ι → ℝ}
 
-/-- **Closed coordinate one-forms on star-convex sets are exact.** Let `D` be an open set,
-star-convex with respect to `c₀`, and let `h : (ι → ℝ) → (ι → ℝ)` be `Cʳ` on `D`, `r ≥ 1`, with
-symmetric derivative: `dh(v) ⬝ w = dh(w) ⬝ v` on `D`. Then `h` is the gradient of a `Cʳ⁺¹`
-function `S` on `D`: `dS = ∑ⱼ hⱼ dcⱼ`. This is
-`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_symmetric` in coordinates. -/
+/-- *Closed coordinate one-forms on star-convex sets are exact.* Let {lean}`D` be an open set,
+star-convex with respect to {lean}`c₀`, and let
+$`h : (\iota \to \mathbb{R}) \to (\iota \to \mathbb{R})` be $`C^r` on {lean}`D`, $`r \ge 1`, with
+symmetric derivative: $`dh(v) \cdot w = dh(w) \cdot v` on {lean}`D`. Then {lean}`h` is the gradient
+of a $`C^{r+1}` function $`S` on {lean}`D`: $`dS = \sum_j h_j \, dc_j`. This is
+{name}`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_symmetric` in coordinates. -/
 theorem exists_contDiffOn_forall_hasFDerivAt_of_fderiv_dotProduct_comm {D : Set (ι → ℝ)}
     {c₀ : ι → ℝ} (hD : StarConvex ℝ c₀ D) (hDo : IsOpen D) {r : ℕ∞} (hr : 1 ≤ r)
     (hh : ContDiffOn ℝ r h D)
@@ -289,12 +304,14 @@ theorem exists_contDiffOn_forall_hasFDerivAt_of_fderiv_dotProduct_comm {D : Set 
   rw [TauCeti.fderiv_sum_smul_proj_apply hhd, TauCeti.fderiv_sum_smul_proj_apply hhd,
     hsym c hcD]
 
-/-- **Coordinate one-forms closed along a star-convex subset are gradients there.** Let `D` be an
-open set, star-convex with respect to `c₀`, let `C ⊆ D` be star-convex with respect to `c₀`, and
-let `h : (ι → ℝ) → (ι → ℝ)` be `Cʳ` on `D`, `r ≥ 1`, with symmetric derivative at the points of
-`C`: `dh(v) ⬝ w = dh(w) ⬝ v`. Then there is a `Cʳ` function `S` on `D` with `dS = ∑ⱼ hⱼ dcⱼ` at
-every point of `C`. This is
-`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_symmetric_of_subset` in coordinates. -/
+/-- *Coordinate one-forms closed along a star-convex subset are gradients there.* Let {lean}`D` be
+an open set, star-convex with respect to {lean}`c₀`, let $`C \subseteq D` be star-convex with
+respect to {lean}`c₀`, and let $`h : (\iota \to \mathbb{R}) \to (\iota \to \mathbb{R})` be $`C^r` on
+{lean}`D`, $`r \ge 1`, with symmetric derivative at the points of {lean}`C`:
+$`dh(v) \cdot w = dh(w) \cdot v`. Then there is a $`C^r` function $`S` on {lean}`D` with
+$`dS = \sum_j h_j \, dc_j` at every point of {lean}`C`. This is
+{name}`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_symmetric_of_subset` in
+coordinates. -/
 theorem exists_contDiffOn_forall_hasFDerivAt_of_fderiv_dotProduct_comm_of_subset
     {D C : Set (ι → ℝ)} {c₀ : ι → ℝ} (hD : StarConvex ℝ c₀ D) (hDo : IsOpen D)
     (hC : StarConvex ℝ c₀ C) (hCD : C ⊆ D) {r : ℕ∞} (hr : 1 ≤ r) (hh : ContDiffOn ℝ r h D)

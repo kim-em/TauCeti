@@ -11,36 +11,45 @@ import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 import TauCeti.Analysis.Calculus.Clarke.SmoothConvex
 import TauCeti.Analysis.Convex.Cone.Extension
 import TauCeti.Topology.Instances.EReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chain rule for Clarke's generalized gradient
 
-Let `F : E → Y` be strictly differentiable at `x` with derivative `A`, and let `g : Y → ℝ` be
-Lipschitz near `F x`. Every generalized gradient of `g ∘ F` at `x` is `ζ ∘ A` for a generalized
-gradient `ζ` of `g` at `F x`, and equality holds when `A` is surjective between Banach spaces
-(F. Clarke, *Functional Analysis, Calculus of Variations and Optimal Control*, GTM 264, Springer
-2013, Theorem 10.19, p. 202, stated there for `F` continuously differentiable near `x`).
+Let $`F : E \to Y` be strictly differentiable at $`x` with derivative $`A`, and let
+$`g : Y \to \mathbb{R}` be Lipschitz near $`F(x)`. Every generalized gradient of $`g \circ F` at
+$`x` is $`\zeta \circ A` for a generalized gradient $`\zeta` of $`g` at $`F(x)`, and equality holds
+when $`A` is surjective between Banach spaces (F. Clarke, _Functional Analysis, Calculus of
+Variations and Optimal Control_, GTM 264, Springer 2013, Theorem 10.19, p. 202, stated there for
+$`F` continuously differentiable near $`x`).
 
-The proof is Clarke's, using `F` only through its strict differentiability: as `y → x` and
-`t ↓ 0`, the point `F (y + t • v)` is `F y + t • A v` up to `o(t)`, so the difference quotient of
-`g ∘ F` at `(y, t)` in the direction `v` is that of `g` at `(F y, t)` in the direction `A v`, up to
-a term tending to `0`. Hence `(g ∘ F)°(x; v)` is the upper limit of the quotients of `g` in the
-direction `A v` along the filter `map F (𝓝 x) ×ˢ 𝓝[>] 0`. Since `map F (𝓝 x) ≤ 𝓝 (F x)`, this
-gives `(g ∘ F)°(x; v) ≤ g°(F x; A v)`, with equality when `F` maps neighbourhoods of `x` onto
-neighbourhoods of `F x`, which is the case for a surjective `A` between Banach spaces by the open
-mapping theorem (`HasStrictFDerivAt.map_nhds_eq_of_surj`). The inclusion of the generalized
-gradients then follows by the Hahn–Banach theorem: a linear functional below `g°(F x; A ·)` is
-the pullback along `A` of one below `g°(F x; ·)`
-(`TauCeti.exists_linearMap_le_sublinear_comp_eq`).
+The proof is Clarke's, using $`F` only through its strict differentiability: as $`y \to x` and
+$`t \downarrow 0`, the point $`F (y + t \cdot v)` is $`F y + t \cdot A v` up to $`o(t)`, so the
+difference quotient of $`g \circ F` at $`(y, t)` in the direction $`v` is that of $`g` at
+$`(F(y), t)` in the direction $`A(v)`, up to a term tending to $`0`. Hence
+$`(g \circ F)^\circ(x; v)` is the upper limit of the quotients of $`g` in the direction $`A(v)`
+along the filter $`\operatorname{map}(F, \mathcal{N}(x)) \times \mathcal{N}_{>}(0)`. Since
+$`\operatorname{map}(F, \mathcal{N}(x)) \le \mathcal{N}(F(x))`, this gives
+$`(g \circ F)^\circ(x; v) \le g^\circ(F(x); A(v))`, with equality when $`F` maps neighbourhoods of
+$`x` onto neighbourhoods of $`F(x)`, which is the case for a surjective $`A` between Banach spaces
+by the open mapping theorem ({name}`HasStrictFDerivAt.map_nhds_eq_of_surj`). The inclusion of the
+generalized gradients then follows by the Hahn–Banach theorem: a linear functional below
+$`g^\circ(F(x); A(\cdot))` is the pullback along $`A` of one below $`g^\circ(F(x); \cdot)`
+({name}`TauCeti.exists_linearMap_le_sublinear_comp_eq`).
 
 ## Main results
 
-* `HasStrictFDerivAt.clarkeDirDeriv_comp_le`, `HasStrictFDerivAt.clarkeDirDeriv_comp_eq`:
-  `(g ∘ F)°(x; v) ≤ g°(F x; A v)`, with equality when `map F (𝓝 x) = 𝓝 (F x)`.
-* `HasStrictFDerivAt.clarkeSubdiff_comp_subset`, `HasStrictFDerivAt.clarkeSubdiff_comp_eq`: the
-  generalized gradients of `g ∘ F` at `x` are among the `ζ ∘ A` for generalized gradients `ζ` of
-  `g` at `F x`, and are all of them when `map F (𝓝 x) = 𝓝 (F x)`.
-* `HasStrictFDerivAt.clarkeSubdiff_comp_subset_and_eq`: the chain rule, with equality for a
+* {forward}`HasStrictFDerivAt.clarkeDirDeriv_comp_le`,
+  {forward}`HasStrictFDerivAt.clarkeDirDeriv_comp_eq`:
+  $`(g \circ F)^\circ(x; v) \le g^\circ(F(x); A(v))`, with equality when
+  $`\operatorname{map}(F, \mathcal{N}(x)) = \mathcal{N}(F(x))`.
+* {forward}`HasStrictFDerivAt.clarkeSubdiff_comp_subset`,
+  {forward}`HasStrictFDerivAt.clarkeSubdiff_comp_eq`: the generalized gradients of $`g \circ F` at
+  $`x` are among the $`\zeta \circ A` for generalized gradients $`\zeta` of $`g` at $`F(x)`, and are
+  all of them when $`\operatorname{map}(F, \mathcal{N}(x)) = \mathcal{N}(F(x))`.
+* {forward}`HasStrictFDerivAt.clarkeSubdiff_comp_subset_and_eq`: the chain rule, with equality for a
   surjective derivative between Banach spaces (Clarke, Theorem 10.19, p. 202).
 -/
 
@@ -56,8 +65,9 @@ namespace HasStrictFDerivAt
 variable {E Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup Y]
   [NormedSpace ℝ Y] {F : E → Y} {A : E →L[ℝ] Y} {g : Y → ℝ} {x : E} {K : ℝ≥0} {U : Set Y}
 
-/-- The difference quotient of `g ∘ F` at `(y, t)` in the direction `v` differs from that of `g`
-at `(F y, t)` in the direction `A v` by a term tending to `0` as `y → x` and `t ↓ 0`. -/
+/-- The difference quotient of $`g \circ F` at $`(y, t)` in the direction {lean}`v` differs from
+that of {lean}`g` at $`(F(y), t)` in the direction {lean}`A v` by a term tending to $`0` as
+$`y \to x` and $`t \downarrow 0`. -/
 private theorem tendsto_clarke_slope_comp_sub (hF : HasStrictFDerivAt F A x) (hU : U ∈ 𝓝 (F x))
     (hg : LipschitzOnWith K g U) (v : E) :
     Tendsto (fun p : E × ℝ => (g (F (p.1 + p.2 • v)) - g (F p.1)) / p.2 -
@@ -86,8 +96,8 @@ private theorem tendsto_clarke_slope_comp_sub (hF : HasStrictFDerivAt F A x) (hU
     sub_sub_sub_cancel_right]
   linarith
 
-/-- `(g ∘ F)°(x; v)` is the upper limit of the difference quotients of `g` in the direction `A v`
-along `map F (𝓝 x) ×ˢ 𝓝[>] 0`. -/
+/-- $`(g \circ F)^\circ(x; v)` is the upper limit of the difference quotients of {lean}`g` in the
+direction {lean}`A v` along {lean}`map F (𝓝 x) ×ˢ 𝓝[>] 0`. -/
 private theorem clarkeDirDeriv_comp_eq_limsup (hF : HasStrictFDerivAt F A x) (hU : U ∈ 𝓝 (F x))
     (hg : LipschitzOnWith K g U) (v : E) :
     clarkeDirDeriv (g ∘ F) x v =
@@ -108,24 +118,28 @@ private theorem clarkeDirDeriv_comp_eq_limsup (hF : HasStrictFDerivAt F A x) (hU
   rw [clarkeDirDeriv_def, key, EReal.limsup_add_of_right_tendsto hD (.inr (EReal.coe_ne_top 0))
     (.inr (EReal.coe_ne_bot 0)), EReal.coe_zero, add_zero, limsup_comp, prod_map_left]
 
-/-- **The chain rule for Clarke's derivative**: for `F` strictly differentiable at `x` with
-derivative `A` and `g` Lipschitz near `F x`, `(g ∘ F)°(x; v) ≤ g°(F x; A v)`. -/
+/-- *The chain rule for Clarke's derivative*: for {lean}`F` strictly differentiable at {lean}`x`
+with derivative {lean}`A` and {lean}`g` Lipschitz near {lean}`F x`,
+$`(g \circ F)^\circ(x; v) \le g^\circ(F(x); A(v))`.
+-/
 theorem clarkeDirDeriv_comp_le (hF : HasStrictFDerivAt F A x) (hU : U ∈ 𝓝 (F x))
     (hg : LipschitzOnWith K g U) (v : E) :
     clarkeDirDeriv (g ∘ F) x v ≤ clarkeDirDeriv g (F x) (A v) := by
   rw [clarkeDirDeriv_comp_eq_limsup hF hU hg, clarkeDirDeriv_def]
   exact limsup_le_limsup_of_le (prod_mono hF.continuousAt.tendsto le_rfl)
 
-/-- For `F` strictly differentiable at `x` with derivative `A` and mapping neighbourhoods of `x`
-onto neighbourhoods of `F x`, and `g` Lipschitz near `F x`, `(g ∘ F)°(x; v) = g°(F x; A v)`. -/
+/-- For {lean}`F` strictly differentiable at {lean}`x` with derivative {lean}`A` and mapping
+neighbourhoods of {lean}`x` onto neighbourhoods of {lean}`F x`, and {lean}`g` Lipschitz near
+{lean}`F x`, $`(g \circ F)^\circ(x; v) = g^\circ(F(x); A(v))`. -/
 theorem clarkeDirDeriv_comp_eq (hF : HasStrictFDerivAt F A x) (hmap : map F (𝓝 x) = 𝓝 (F x))
     (hU : U ∈ 𝓝 (F x)) (hg : LipschitzOnWith K g U) (v : E) :
     clarkeDirDeriv (g ∘ F) x v = clarkeDirDeriv g (F x) (A v) := by
   rw [clarkeDirDeriv_comp_eq_limsup hF hU hg, hmap, clarkeDirDeriv_def]
 
-/-- **The chain rule for Clarke's gradient**: for `F` strictly differentiable at `x` with
-derivative `A` and `g` Lipschitz near `F x`, every generalized gradient of `g ∘ F` at `x` is
-`ζ ∘ A` for a generalized gradient `ζ` of `g` at `F x`. -/
+/-- *The chain rule for Clarke's gradient*: for {lean}`F` strictly differentiable at {lean}`x` with
+derivative {lean}`A` and {lean}`g` Lipschitz near {lean}`F x`, every generalized gradient of
+$`g \circ F` at {lean}`x` is $`\zeta \circ A` for a generalized gradient $`\zeta` of {lean}`g` at
+{lean}`F x`. -/
 theorem clarkeSubdiff_comp_subset (hF : HasStrictFDerivAt F A x)
     (hg : ∃ K : ℝ≥0, ∃ U ∈ 𝓝 (F x), LipschitzOnWith K g U) :
     clarkeSubdiff (g ∘ F) x ⊆ (fun ζ : StrongDual ℝ Y => ζ.comp A) '' clarkeSubdiff g (F x) := by
@@ -140,9 +154,10 @@ theorem clarkeSubdiff_comp_subset (hF : HasStrictFDerivAt F A x)
     fun w => by rw [hφ]; exact EReal.coe_le_coe_iff.2 (hℓ w)
   exact ⟨η, hη, ContinuousLinearMap.ext fun v => by simpa using LinearMap.congr_fun hcomp v⟩
 
-/-- For `F` strictly differentiable at `x` with derivative `A` and mapping neighbourhoods of `x`
-onto neighbourhoods of `F x`, and `g` Lipschitz near `F x`, the generalized gradients of `g ∘ F`
-at `x` are exactly the `ζ ∘ A` for generalized gradients `ζ` of `g` at `F x`. -/
+/-- For {lean}`F` strictly differentiable at {lean}`x` with derivative {lean}`A` and mapping
+neighbourhoods of {lean}`x` onto neighbourhoods of {lean}`F x`, and {lean}`g` Lipschitz near
+{lean}`F x`, the generalized gradients of $`g \circ F` at {lean}`x` are exactly the $`\zeta \circ A`
+for generalized gradients $`\zeta` of {lean}`g` at {lean}`F x`. -/
 theorem clarkeSubdiff_comp_eq (hF : HasStrictFDerivAt F A x) (hmap : map F (𝓝 x) = 𝓝 (F x))
     (hg : ∃ K : ℝ≥0, ∃ U ∈ 𝓝 (F x), LipschitzOnWith K g U) :
     clarkeSubdiff (g ∘ F) x = (fun ζ : StrongDual ℝ Y => ζ.comp A) '' clarkeSubdiff g (F x) := by
@@ -152,10 +167,11 @@ theorem clarkeSubdiff_comp_eq (hF : HasStrictFDerivAt F A x) (hmap : map F (𝓝
   rw [hF.clarkeDirDeriv_comp_eq hmap hU hgU]
   exact hη (A v)
 
-/-- **Clarke's chain rule** (Clarke, Theorem 10.19, p. 202): on Banach spaces, for `F` strictly
-differentiable at `x` with derivative `A` and `g` Lipschitz near `F x`, every generalized gradient
-of `g ∘ F` at `x` is `ζ ∘ A` for a generalized gradient `ζ` of `g` at `F x`, and every such
-`ζ ∘ A` is one when `A` is surjective. -/
+/-- *Clarke's chain rule* (Clarke, Theorem 10.19, p. 202): on Banach spaces, for {lean}`F` strictly
+differentiable at {lean}`x` with derivative {lean}`A` and {lean}`g` Lipschitz near {lean}`F x`,
+every generalized gradient of $`g \circ F` at {lean}`x` is $`\zeta \circ A` for a generalized
+gradient $`\zeta` of {lean}`g` at {lean}`F x`, and every such $`\zeta \circ A` is one when {lean}`A`
+is surjective. -/
 theorem clarkeSubdiff_comp_subset_and_eq [CompleteSpace E] [CompleteSpace Y]
     (hF : HasStrictFDerivAt F A x) (hg : ∃ K : ℝ≥0, ∃ U ∈ 𝓝 (F x), LipschitzOnWith K g U) :
     clarkeSubdiff (g ∘ F) x ⊆ (fun ζ : StrongDual ℝ Y => ζ.comp A) '' clarkeSubdiff g (F x) ∧

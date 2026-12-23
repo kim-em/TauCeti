@@ -14,6 +14,8 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 import TauCeti.Analysis.Calculus.FDeriv.Remainder
 import TauCeti.Analysis.Normed.Module.Convex
 
+set_option doc.verso true
+
 /-!
 # First jets with a quadratic inward correction
 
@@ -32,7 +34,7 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The affine transverse jet, with a quadratic correction towards the given point `y`. -/
+/-- The affine transverse jet, with a quadratic correction towards the given point {lean}`y`. -/
 def inwardFirstJet (f : ℝ × ℝ → E) (C : ℝ) (y : E) (φ : ℝ → ℝ) (u t : ℝ) : E :=
   (1 - C * (u * φ t) ^ 2) •
       (f (0, t) + (u * φ t) • fderiv ℝ f (0, t) (1, 0)) +

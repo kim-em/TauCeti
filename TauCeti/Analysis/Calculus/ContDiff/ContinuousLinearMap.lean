@@ -7,24 +7,30 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Analysis.Calculus.ContDiff.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of operator families: coproducts, products and moving operators
 
-The coproduct `(f x).coprod (g x)` of two `C^n` families of continuous linear maps is `C^n`
-(`ContDiffAt.continuousLinearMapCoprod`, `ContDiffOn.continuousLinearMapCoprod`), the smooth
-analogue of Mathlib's `ContinuousAt.continuousLinearMapCoprod`. Likewise the operator
-`ContinuousLinearMap.pi (f x)` into a finite product, with `C^n` components `f x i`, is `C^n`
-(`ContDiffAt.continuousLinearMapPi`).
+The coproduct $`\operatorname{coprod}(f(x), g(x))` of two $`C^n` families of continuous linear maps
+is $`C^n` ({forward}`ContDiffAt.continuousLinearMapCoprod`,
+{forward}`ContDiffOn.continuousLinearMapCoprod`), the smooth analogue of Mathlib's
+{name}`ContinuousAt.continuousLinearMapCoprod`. Likewise the operator {name}`ContinuousLinearMap.pi`
+applied to $`f(x)` into a finite product, with $`C^n` components $`f(x)(i)`, is $`C^n`
+({forward}`ContDiffAt.continuousLinearMapPi`).
 
-Along maps `σ` and `γ`, the derivative of `y ↦ F (σ y) (γ y)` is `F (σ x)` applied to the
-derivative of `γ`, plus a commutator term from the motion of the operator. For a family `F` that is
-`C¹` near a compact set `S`, this term is bounded by `C ‖∂σ‖ ‖γ‖` whenever `σ x ∈ S`
-(`IsCompact.exists_forall_norm_fderiv_clm_apply_sub_le`).
+Along maps $`\sigma` and $`\gamma`, the derivative of $`y \mapsto F(\sigma(y))(\gamma(y))` is
+$`F(\sigma(x))` applied to the derivative of $`\gamma`, plus a commutator term from the motion of
+the operator. For a family $`F` that is $`C^1` near a compact set $`S`, this term is bounded by
+$`C \|\partial\sigma\| \|\gamma\|` whenever $`\sigma x \in S`
+({forward}`IsCompact.exists_forall_norm_fderiv_clm_apply_sub_le`).
 
-If a family `K` of left inverses of a family `L` is differentiable, differentiating
-`K y (L y v) = v` gives the derivative of `K` on the range of `L x`:
-`K' a (L x v) = -K x (L' a v)` (`HasFDerivAt.apply_apply_eq_neg_of_eventually_comp_eq_id`).
+If a family $`K` of left inverses of a family $`L` is differentiable, differentiating
+$`K(y)(L(y)(v)) = v` gives the derivative of $`K` on the range of $`L(x)`:
+$`K'(a)(L(x)(v)) = -K(x)(L'(a)(v))`
+({forward}`HasFDerivAt.apply_apply_eq_neg_of_eventually_comp_eq_id`).
 -/
 
 public section
@@ -66,11 +72,12 @@ theorem ContDiffAt.continuousLinearMapPi {ι : Type*} [Fintype ι] {F' : ι → 
   rw [hsum]
   exact ContDiffAt.sum fun i _ ↦ contDiffAt_const.clm_comp (hf i)
 
-/-- **The commutator of a moving operator family is bounded on a compact window.** Let
-`F : X → E →L[𝕜] G` be `C^n`, with `1 ≤ n`, at every point of a compact set `S`. There is a
-constant `C` such that for all maps `σ : Y → X` and `γ : Y → E` differentiable at `x` with
-`σ x ∈ S`, the derivative of `y ↦ F (σ y) (γ y)` in a direction `d` differs from `F (σ x)` applied
-to the derivative of `γ` by at most `C ‖∂_d σ‖ ‖γ x‖`. -/
+/-- *The commutator of a moving operator family is bounded on a compact window.* Let
+{lean}`F : X → E →L[𝕜] G` be $`C^n`, with $`1 \le n`, at every point of a compact set {lean}`S`.
+There is a constant $`C` such that for all maps $`\sigma : Y \to X` and $`\gamma : Y \to E`
+differentiable at $`x` with $`\sigma x \in S`, the derivative of
+$`y \mapsto F(\sigma(y))(\gamma(y))` in a direction $`d` differs from $`F(\sigma(x))` applied to the
+derivative of $`\gamma` by at most $`C \|\partial_d \sigma\| \|\gamma(x)\|`. -/
 theorem IsCompact.exists_forall_norm_fderiv_clm_apply_sub_le {Y : Type*} [NormedAddCommGroup Y]
     [NormedSpace 𝕜 Y] {F : X → E →L[𝕜] G} {S : Set X} {n : WithTop ℕ∞} (hS : IsCompact S)
     (hn : 1 ≤ n) (hF : ∀ c ∈ S, ContDiffAt 𝕜 n F c) :
@@ -95,9 +102,9 @@ theorem IsCompact.exists_forall_norm_fderiv_clm_apply_sub_le {Y : Type*} [Normed
         gcongr
         exact hC _ hσS
 
-/-- **The derivative of a family of left inverses on the range.** Let `K y` be a left inverse of
-`L y` for `y` near `x`, with `K` and `L` differentiable at `x`. Differentiating
-`K y (L y v) = v` gives `K' a (L x v) = -K x (L' a v)`. -/
+/-- *The derivative of a family of left inverses on the range.* Let $`K(y)` be a left inverse of
+$`L(y)` for $`y` near {lean}`x`, with {lean}`K` and {lean}`L` differentiable at {lean}`x`.
+Differentiating $`K(y)(L(y)(v)) = v` gives {lean}`K' a (L x v) = -K x (L' a v)`. -/
 theorem HasFDerivAt.apply_apply_eq_neg_of_eventually_comp_eq_id {K : X → F →L[𝕜] E}
     {L : X → E →L[𝕜] F} {K' : X →L[𝕜] F →L[𝕜] E} {L' : X →L[𝕜] E →L[𝕜] F} {x : X}
     (hK : HasFDerivAt K K' x) (hL : HasFDerivAt L L' x)

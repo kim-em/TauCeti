@@ -12,6 +12,8 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 import TauCeti.Analysis.Calculus.DerivativeTest
 import TauCeti.LinearAlgebra.Matrix.PosSemidef
 
+set_option doc.verso true
+
 /-!
 # Derivatives of positive semidefinite quadratic forms at a null direction
 
@@ -22,7 +24,7 @@ vector variations satisfy a nonnegativity inequality.
 
 ## References
 
-* B. Chow et al., *The Ricci Flow: Techniques and Applications, Part II*, §15.4.5.
+* B. Chow et al., _The Ricci Flow: Techniques and Applications, Part II_, §15.4.5.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

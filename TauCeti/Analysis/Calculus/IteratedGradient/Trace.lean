@@ -8,22 +8,27 @@ module
 public import TauCeti.Analysis.Calculus.IteratedGradient.Basic
 public import Mathlib.LinearAlgebra.Trace
 public import TauCeti.Analysis.Matrix.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace of a second-order iterated gradient along a linear isometry
 
-A second-order iterated gradient `A : E →L[ℝ] E` is an endomorphism, and its trace is the
-Laplacian when `A` is a Hessian. Pulling `A` back along a linear isometry `e : E ≃ₗᵢ[ℝ] E'`
-(`LinearIsometryEquiv.iteratedGradientCongr`) conjugates it by `e`, so the trace does not change
-(`LinearIsometryEquiv.trace_iteratedGradientCongr_symm_one`). This is the invariance of the
-Laplacian under isometries, at the level of the Hessian fields that weak second derivatives
-take values in. More generally, for an endomorphism `B` of `E`, the trace of `B` composed with
-the pullback of `A` along `e` is that of `(e B e⁻¹) ∘ A`
-(`LinearIsometryEquiv.trace_comp_iteratedGradientCongr_symm_one`): a constant coefficient
-operator `tr (B ∘ D²u)` transforms by conjugating its coefficient. In coordinates, for a linear
-isometry `e : ℝⁿ ≃ V` and a matrix `A`, the contraction `∑ᵢⱼ Aᵢⱼ ⟪H' eᵢ, eⱼ⟫` of the pullback `H'`
-of `H` along `e` is the trace of `(e A e⁻¹) ∘ H`
-(`LinearIsometryEquiv.contraction_iteratedGradientCongr_symm_one`).
+A second-order iterated gradient $`A`, a continuous $`\mathbb{R}`-linear map from $`E` to $`E`, is
+an endomorphism, and its trace is the Laplacian when $`A` is a Hessian. Pulling $`A` back along a
+linear isometry $`e`, a real linear isometric equivalence from $`E` to $`E'`
+({name}`LinearIsometryEquiv.iteratedGradientCongr`) conjugates it by $`e`, so the trace does not
+change ({forward}`LinearIsometryEquiv.trace_iteratedGradientCongr_symm_one`). This is the invariance
+of the Laplacian under isometries, at the level of the Hessian fields that weak second derivatives
+take values in. More generally, for an endomorphism $`B` of $`E`, the trace of $`B` composed with
+the pullback of $`A` along $`e` is that of $`(e B e^{-1}) \circ A`
+({forward}`LinearIsometryEquiv.trace_comp_iteratedGradientCongr_symm_one`): a constant coefficient
+operator $`tr (B \circ D^2u)` transforms by conjugating its coefficient. In coordinates, for a
+linear isometry $`e : \mathbb{R}^n \simeq V` and a matrix $`A`, the contraction
+$`\sum_{i,j} A_{ij} \langle H'(e_i), e_j \rangle` of the pullback $`H'` of $`H` along $`e` is the
+trace of $`(e A e^{-1}) \circ H`
+({forward}`LinearIsometryEquiv.contraction_iteratedGradientCongr_symm_one`).
 -/
 
 public section
@@ -33,8 +38,9 @@ namespace LinearIsometryEquiv
 variable {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup E']
   [NormedSpace ℝ E'] (e : E ≃ₗᵢ[ℝ] E')
 
-/-- The pullback of a second-order iterated gradient `A` along a linear isometry `e` is a conjugate
-of it, so its composite with an endomorphism `B` has the trace of `(e B e⁻¹) ∘ A`. -/
+/-- The pullback of a second-order iterated gradient {lean}`A` along a linear isometry {lean}`e` is
+a conjugate of it, so its composite with an endomorphism {lean}`B` has the trace of
+$`(e B e^{-1}) \circ A`. -/
 theorem trace_comp_iteratedGradientCongr_symm_one (B : E →L[ℝ] E)
     (A : TauCeti.IteratedGradient E' 1) :
     LinearMap.trace ℝ E (B ∘L (e.iteratedGradientCongr 1).symm A : E →L[ℝ] E) =
@@ -53,8 +59,9 @@ theorem trace_iteratedGradientCongr_symm_one (A : TauCeti.IteratedGradient E' 1)
       LinearMap.trace ℝ E' (A : E' →ₗ[ℝ] E') := by
   simpa using trace_comp_iteratedGradientCongr_symm_one e (ContinuousLinearMap.id ℝ E) A
 
-/-- The contraction with a matrix `A` of the pullback of an endomorphism `H` of `V` along a linear
-isometry `e : ℝⁿ ≃ V` is the trace of the conjugated operator `e ∘ A ∘ e⁻¹` composed with `H`. -/
+/-- The contraction with a matrix {lean}`A` of the pullback of an endomorphism {lean}`H` of
+{lean}`V` along a linear isometry $`e : \mathbb{R}^n \simeq V` is the trace of the conjugated
+operator $`e \circ A \circ e^{-1}` composed with {lean}`H`. -/
 theorem contraction_iteratedGradientCongr_symm_one {n : ℕ} {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] (e : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] V)
     (A : Matrix (Fin n) (Fin n) ℝ) (H : TauCeti.IteratedGradient V 1) :

@@ -14,21 +14,26 @@ import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.MeasureTheory.Measure.Haar.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability of ordinary derivatives
 
-For a `K`-Lipschitz map `f : ℝ → F` vanishing on `[R, ∞)` with `0 ≤ R`, the weighted squared
-derivative `r ↦ r ^ k * ‖deriv f r‖ ^ 2` (and `r ↦ r ^ k * (deriv f r) ^ 2` when `F = ℝ`)
-is integrable on `(0, ∞)`. An a.e.-strongly measurable function differentiable at a point `x`
-satisfies Dini's condition there: its difference quotient at `x` is integrable near `x`.
+For a $`K`-Lipschitz map $`f : \mathbb{R} \to F` vanishing on $`[R, \infty)` with $`0 \le R`, the
+weighted squared derivative $`r \mapsto r^k \cdot \|\operatorname{deriv}(f)(r)\|^2` (and
+$`r \mapsto r^k \cdot \operatorname{deriv}(f)(r)^2` when $`F = \mathbb{R}`) is integrable on
+$`(0, \infty)`. An a.e.-strongly measurable function differentiable at a point $`x` satisfies Dini's
+condition there: its difference quotient at $`x` is integrable near $`x`.
 
 ## Main results
 
-* `LipschitzWith.integrableOn_pow_mul_norm_deriv_sq`: `Ioi 0`-integrability of
-  `r ^ k * ‖deriv f r‖ ^ 2` for a Lipschitz map vanishing on `[R, ∞)`.
-* `LipschitzWith.integrableOn_pow_mul_deriv_sq`: scalar version for `f : ℝ → ℝ`.
-* `DifferentiableAt.exists_intervalIntegrable_inv_smul_sub`: Dini's condition at a point of
+* {forward}`LipschitzWith.integrableOn_pow_mul_norm_deriv_sq`: {lean}`Set.Ioi (0 : ℝ)`-integrability
+  of $`r^k \cdot \|\operatorname{deriv}(f)(r)\|^2` for a Lipschitz map vanishing on $`[R, \infty)`.
+* {forward}`LipschitzWith.integrableOn_pow_mul_deriv_sq`: scalar version for
+  $`f : \mathbb{R} \to \mathbb{R}`.
+* {forward}`DifferentiableAt.exists_intervalIntegrable_inv_smul_sub`: Dini's condition at a point of
   differentiability.
 -/
 
@@ -39,8 +44,9 @@ open scoped NNReal Topology
 
 namespace TauCeti
 
-/-- For a `K`-Lipschitz map `f : ℝ → F` into a complete space vanishing on `[R, ∞)` with
-`0 ≤ R`, the weighted squared derivative `r ↦ r ^ k * ‖deriv f r‖ ^ 2` is integrable on `(0, ∞)`. -/
+/-- For a {lean}`K`-Lipschitz map $`f : \mathbb{R} \to F` into a complete space vanishing on
+$`[R, \infty)` with $`0 \le R`, the weighted squared derivative
+$`r \mapsto r^k \cdot \|\operatorname{deriv}(f)(r)\|^2` is integrable on $`(0, \infty)`. -/
 theorem _root_.LipschitzWith.integrableOn_pow_mul_norm_deriv_sq {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [CompleteSpace F] {k : ℕ} {K : ℝ≥0} {f : ℝ → F} (hf : LipschitzWith K f)
     {R : ℝ} (hR : 0 ≤ R) (hfR : ∀ r ≥ R, f r = 0) :
@@ -63,17 +69,19 @@ theorem _root_.LipschitzWith.integrableOn_pow_mul_norm_deriv_sq {F : Type*} [Nor
   rw [← Ioc_union_Ioi_eq_Ioi hR]
   exact hIoc.union hIoi
 
-/-- For a `K`-Lipschitz real function `f : ℝ → ℝ` vanishing on `[R, ∞)` with `0 ≤ R`, the
-weighted squared derivative `r ↦ r ^ k * (deriv f r) ^ 2` is integrable on `(0, ∞)`. -/
+/-- For a {lean}`K`-Lipschitz real function $`f : \mathbb{R} \to \mathbb{R}` vanishing on
+$`[R, \infty)` with $`0 \le R`, the weighted squared derivative
+$`r \mapsto r^k \cdot \operatorname{deriv}(f)(r)^2` is integrable on $`(0, \infty)`. -/
 theorem _root_.LipschitzWith.integrableOn_pow_mul_deriv_sq {k : ℕ} {K : ℝ≥0} {f : ℝ → ℝ}
     (hf : LipschitzWith K f) {R : ℝ} (hR : 0 ≤ R) (hfR : ∀ r ≥ R, f r = 0) :
     IntegrableOn (fun r : ℝ ↦ r ^ k * (deriv f r) ^ 2) (Ioi 0) := by
   simpa only [Real.norm_eq_abs, sq_abs] using
     hf.integrableOn_pow_mul_norm_deriv_sq (k := k) hR hfR
 
-/-- **Dini's condition at a point of differentiability.** If `f : ℝ → E` is a.e. strongly
-measurable and differentiable at `x`, then the difference quotient `v ↦ v⁻¹ • (f (x - v) - f x)`
-is integrable on `[-δ, δ]` for some `δ > 0`, since it converges as `v → 0`. -/
+/-- *Dini's condition at a point of differentiability.* If $`f : \mathbb{R} \to E` is a.e. strongly
+measurable and differentiable at {lean}`x`, then the difference quotient
+$`v \mapsto v^{-1} \cdot (f (x - v) - f x)` is integrable on $`[-\delta, \delta]` for some
+$`\delta > 0`, since it converges as $`v \to 0`. -/
 theorem _root_.DifferentiableAt.exists_intervalIntegrable_inv_smul_sub {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E} {x : ℝ} (hf : DifferentiableAt ℝ f x)
     (hm : AEStronglyMeasurable f volume) :

@@ -13,51 +13,59 @@ import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Normed.Operator.Prod
 import TauCeti.Analysis.Calculus.FDeriv.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated derivatives of compositions with linear and affine maps
 
-If `f` is `C^k` at `g x` for a continuous affine map `g`, then
-`ContinuousAffineMap.iteratedFDeriv_comp_right` computes the `k`-th derivative of
-`f ∘ g` at `x` from that of `f` at `g x` by applying `g.contLinear` to each argument.
-This transports higher-derivative bounds, such as self-concordance, under affine substitution.
+If $`f` is $`C^k` at $`g(x)` for a continuous affine map $`g`, then
+{forward}`ContinuousAffineMap.iteratedFDeriv_comp_right` computes the $`k`-th derivative of
+$`f \circ g` at $`x` from that of $`f` at $`g(x)` by applying {name}`ContinuousAffineMap.contLinear`
+of $`g` to each argument. This transports higher-derivative bounds, such as self-concordance, under
+affine substitution.
 
-Precomposing a function with a continuous linear map `g` multiplies the norm of its `i`-th
-iterated derivative by at most `‖g‖ ^ i`. This is the norm form of Mathlib's
-`ContinuousLinearMap.iteratedFDeriv_comp_right`; for a linear isometry equivalence the norm is
-preserved (`LinearIsometryEquiv.norm_iteratedFDeriv_comp_right`).
+Precomposing a function with a continuous linear map $`g` multiplies the norm of its $`i`-th
+iterated derivative by at most $`\|g\|^i`. This is the norm form of Mathlib's
+{name}`ContinuousLinearMap.iteratedFDeriv_comp_right`; for a linear isometry equivalence the norm is
+preserved ({name}`LinearIsometryEquiv.norm_iteratedFDeriv_comp_right`).
 
-For a continuous linear map `g` with a continuous linear right inverse `s`, no differentiability of
-the function is needed: precomposition with `g` acts on the iterated derivatives by precomposition
-in every slot (`ContinuousLinearMap.iteratedFDeriv_comp_right_of_rightInverse`). Precomposing that
-in every slot with `s` recovers the original derivative, so Mathlib's bound
-`ContinuousMultilinearMap.norm_compContinuousLinearMap_le`, applied with `g` and with `s`, bounds
-each of the two norms by the other times `‖g‖ ^ i` or `‖s‖ ^ i`. When `g` and `s` both have norm at
-most one the norms agree (`ContinuousLinearMap.norm_iteratedFDeriv_comp_right_of_rightInverse`).
-The projections of a product and the inclusions of its factors are such a pair, so reading a
-function on one factor of a product preserves the norms of its iterated derivatives
-(`Prod.norm_iteratedFDeriv_comp_fst`, `Prod.norm_iteratedFDeriv_comp_snd`).
+For a continuous linear map $`g` with a continuous linear right inverse $`s`, no differentiability
+of the function is needed: precomposition with $`g` acts on the iterated derivatives by
+precomposition in every slot
+({forward}`ContinuousLinearMap.iteratedFDeriv_comp_right_of_rightInverse`). Precomposing that in
+every slot with $`s` recovers the original derivative, so Mathlib's bound
+{name}`ContinuousMultilinearMap.norm_compContinuousLinearMap_le`, applied with $`g` and with $`s`,
+bounds each of the two norms by the other times $`\|g\|^i` or $`\|s\|^i`. When $`g` and $`s` both
+have norm at most one the norms agree
+({forward}`ContinuousLinearMap.norm_iteratedFDeriv_comp_right_of_rightInverse`). The projections of
+a product and the inclusions of its factors are such a pair, so reading a function on one factor of
+a product preserves the norms of its iterated derivatives
+({forward}`Prod.norm_iteratedFDeriv_comp_fst`, {forward}`Prod.norm_iteratedFDeriv_comp_snd`).
 
 For a function of one variable, postcomposition with a continuous linear map commutes with the
-iterated derivative `iteratedDeriv`. This is the one-variable form of Mathlib's
-`ContinuousLinearMap.iteratedFDeriv_comp_left`, used for instance to test identities between
+iterated derivative {name}`iteratedDeriv`. This is the one-variable form of Mathlib's
+{name}`ContinuousLinearMap.iteratedFDeriv_comp_left`, used for instance to test identities between
 iterated derivatives of vector-valued functions against continuous linear functionals.
 
 A continuous linear map itself has vanishing iterated derivatives of every order at least two
-(`ContinuousLinearMap.iteratedFDeriv_add_two`), and its iterated derivatives of positive order have
-norm at most its own norm (`ContinuousLinearMap.norm_iteratedFDeriv_le_norm`). In particular the
-projections of a product have iterated derivatives of positive order of norm at most one
-(`TauCeti.norm_iteratedFDeriv_fst_le_one`, `TauCeti.norm_iteratedFDeriv_snd_le_one`).
+({forward}`ContinuousLinearMap.iteratedFDeriv_add_two`), and its iterated derivatives of positive
+order have norm at most its own norm ({forward}`ContinuousLinearMap.norm_iteratedFDeriv_le_norm`).
+In particular the projections of a product have iterated derivatives of positive order of norm at
+most one ({forward}`TauCeti.norm_iteratedFDeriv_fst_le_one`,
+{forward}`TauCeti.norm_iteratedFDeriv_snd_le_one`).
 
-The `k`-th derivative of a finite sum `x ↦ ∑ l ∈ u, A l (g l x)` of postcompositions with
-continuous linear maps is bounded pointwise by `∑ l ∈ u, ‖A l‖ ‖Dᵏ g l x‖`
-(`TauCeti.norm_iteratedFDeriv_sum_comp_left_le`).
+The $`k`-th derivative of a finite sum $`x \mapsto \sum_{l \in u} A(l)(g(l)(x))` of postcompositions
+with continuous linear maps is bounded pointwise by
+$`\sum_{l \in u} \lVert A(l) \rVert \, \lVert D^k g(l)(x) \rVert`
+({forward}`TauCeti.norm_iteratedFDeriv_sum_comp_left_le`).
 
-A covector field `L : E → E →L[𝕜] F`, read on a product `E × G` as the field of one-forms
-`w ↦ L w.1 ∘ pr₁`, is `Cⁿ` when `L` is (`TauCeti.contDiff_ofSubsingleton_comp_fst`), and its
-iterated derivatives have norm at most those of `L`
-(`TauCeti.norm_iteratedFDeriv_ofSubsingleton_comp_fst_le`), since precomposition with `pr₁` has
-norm at most one.
+A covector field $`L` from $`E` to the continuous $`\Bbbk`-linear maps from $`E` to $`F`, read on a
+product $`E \times G` as the field of one-forms $`w \mapsto L(w_1) \circ \mathrm{pr}_1`, is $`C^n`
+when $`L` is ({forward}`TauCeti.contDiff_ofSubsingleton_comp_fst`), and its iterated derivatives
+have norm at most those of $`L` ({forward}`TauCeti.norm_iteratedFDeriv_ofSubsingleton_comp_fst_le`),
+since precomposition with $`pr_1` has norm at most one.
 -/
 
 public section
@@ -70,8 +78,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   {n : WithTop ℕ∞}
 
-/-- Precomposition with a continuous linear map `g` multiplies the norm of the `i`-th iterated
-derivative by at most `‖g‖ ^ i`. -/
+/-- Precomposition with a continuous linear map {lean}`g` multiplies the norm of the {lean}`i`-th
+iterated derivative by at most $`\|g\|^i`. -/
 theorem norm_iteratedFDeriv_comp_right_le (g : G →L[𝕜] E) {f : E → F} (hf : ContDiff 𝕜 n f)
     (x : G) {i : ℕ} (hi : i ≤ n) :
     ‖iteratedFDeriv 𝕜 i (f ∘ g) x‖ ≤ ‖iteratedFDeriv 𝕜 i f (g x)‖ * ‖g‖ ^ i := by
@@ -79,11 +87,13 @@ theorem norm_iteratedFDeriv_comp_right_le (g : G →L[𝕜] E) {f : E → F} (hf
   exact ((iteratedFDeriv 𝕜 i f (g x)).norm_compContinuousLinearMap_le _).trans_eq
     (by rw [Fin.prod_const])
 
-/-- **Iterated derivatives under precomposition with a split surjection.** If a continuous linear
-map `g` has a continuous linear right inverse `s`, the `i`-th derivative of `f ∘ g` at `x` is the
-`i`-th derivative of `f` at `g x` precomposed with `g` in every slot. Unlike
-`ContinuousLinearMap.iteratedFDeriv_comp_right`, no differentiability of `f` is needed; the
-case of a continuous linear equivalence is `ContinuousLinearEquiv.iteratedFDeriv_comp_right`. -/
+/-- *Iterated derivatives under precomposition with a split surjection.* If a continuous linear map
+{lean}`g` has a continuous linear right inverse {lean}`s`, the {lean}`i`-th derivative of
+$`f \circ g` at {lean}`x` is the {lean}`i`-th derivative of {lean}`f` at {lean}`g x` precomposed
+with {lean}`g` in every slot. Unlike {name}`ContinuousLinearMap.iteratedFDeriv_comp_right`, no
+differentiability of {lean}`f` is needed; the case of a continuous linear equivalence is
+{name (scope := "TauCeti.Analysis.Calculus.IteratedFDeriv.CompContinuousLinearEquiv")}`ContinuousLinearEquiv.iteratedFDeriv_comp_right`.
+-/
 theorem iteratedFDeriv_comp_right_of_rightInverse (g : G →L[𝕜] E) (s : E →L[𝕜] G)
     (hgs : Function.RightInverse s g) (f : E → F) (x : G) {i : ℕ} :
     iteratedFDeriv 𝕜 i (f ∘ g) x =
@@ -110,8 +120,8 @@ theorem iteratedFDeriv_comp_right_of_rightInverse (g : G →L[𝕜] E) (s : E �
     -- `Fin.tail`
     rfl
 
-/-- Precomposition with a continuous linear map `g` that has a continuous linear right inverse
-multiplies the norm of the `i`-th iterated derivative by at most `‖g‖ ^ i`, with no
+/-- Precomposition with a continuous linear map {lean}`g` that has a continuous linear right inverse
+multiplies the norm of the {lean}`i`-th iterated derivative by at most $`\|g\|^i`, with no
 differentiability assumption. -/
 theorem norm_iteratedFDeriv_comp_right_le_of_rightInverse (g : G →L[𝕜] E) (s : E →L[𝕜] G)
     (hgs : Function.RightInverse s g) (f : E → F) (x : G) (i : ℕ) :
@@ -120,9 +130,9 @@ theorem norm_iteratedFDeriv_comp_right_le_of_rightInverse (g : G →L[𝕜] E) (
   exact ((iteratedFDeriv 𝕜 i f (g x)).norm_compContinuousLinearMap_le _).trans_eq
     (by rw [Fin.prod_const])
 
-/-- If a continuous linear map `g` has a continuous linear right inverse `s`, the norm of the
-`i`-th iterated derivative of `f` at `g x` is at most that of `f ∘ g` at `x` times `‖s‖ ^ i`, with
-no differentiability assumption. -/
+/-- If a continuous linear map {lean}`g` has a continuous linear right inverse {lean}`s`, the norm
+of the {lean}`i`-th iterated derivative of {lean}`f` at {lean}`g x` is at most that of $`f \circ g`
+at {lean}`x` times $`\|s\|^i`, with no differentiability assumption. -/
 theorem norm_iteratedFDeriv_le_norm_comp_right_mul_of_rightInverse (g : G →L[𝕜] E)
     (s : E →L[𝕜] G) (hgs : Function.RightInverse s g) (f : E → F) (x : G) (i : ℕ) :
     ‖iteratedFDeriv 𝕜 i f (g x)‖ ≤ ‖iteratedFDeriv 𝕜 i (f ∘ g) x‖ * ‖s‖ ^ i := by
@@ -136,9 +146,9 @@ theorem norm_iteratedFDeriv_le_norm_comp_right_mul_of_rightInverse (g : G →L[�
     _ ≤ _ := ((M.compContinuousLinearMap _).norm_compContinuousLinearMap_le _).trans_eq
         (by rw [Fin.prod_const])
 
-/-- Precomposition with a continuous linear map `g` of norm at most one that has a continuous
-linear right inverse `s` of norm at most one preserves the norm of the `i`-th iterated derivative,
-with no differentiability assumption. -/
+/-- Precomposition with a continuous linear map {lean}`g` of norm at most one that has a continuous
+linear right inverse {lean}`s` of norm at most one preserves the norm of the {lean}`i`-th iterated
+derivative, with no differentiability assumption. -/
 theorem norm_iteratedFDeriv_comp_right_of_rightInverse (g : G →L[𝕜] E) (s : E →L[𝕜] G)
     (hgs : Function.RightInverse s g) (hg : ‖g‖ ≤ 1) (hs : ‖s‖ ≤ 1) (f : E → F) (x : G)
     (i : ℕ) : ‖iteratedFDeriv 𝕜 i (f ∘ g) x‖ = ‖iteratedFDeriv 𝕜 i f (g x)‖ :=
@@ -148,8 +158,8 @@ theorem norm_iteratedFDeriv_comp_right_of_rightInverse (g : G →L[𝕜] E) (s :
     ((g.norm_iteratedFDeriv_le_norm_comp_right_mul_of_rightInverse s hgs f x i).trans
       (mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) hs)))
 
-/-- Postcomposition with a continuous linear map `g` commutes with the `i`-th iterated derivative
-of a function of one variable that is `C^i` at the point. -/
+/-- Postcomposition with a continuous linear map {lean}`g` commutes with the {lean}`i`-th iterated
+derivative of a function of one variable that is $`C^i` at the point. -/
 theorem iteratedDeriv_comp_left (g : F →L[𝕜] G) {f : 𝕜 → F} {x : 𝕜} (hf : ContDiffAt 𝕜 n f x)
     {i : ℕ} (hi : i ≤ n) : iteratedDeriv i (g ∘ f) x = g (iteratedDeriv i f x) := by
   simp [iteratedDeriv_eq_iteratedFDeriv, g.iteratedFDeriv_comp_left hf hi]
@@ -163,8 +173,8 @@ theorem iteratedFDeriv_add_two (g : E →L[𝕜] F) (j : ℕ) (x : E) :
   rw [h, iteratedFDeriv_succ_const]
   simp
 
-/-- A continuous linear map `g` has iterated derivatives of every positive order of norm at most
-`‖g‖`. -/
+/-- A continuous linear map {lean}`g` has iterated derivatives of every positive order of norm at
+most $`\|g\|`. -/
 theorem norm_iteratedFDeriv_le_norm (g : E →L[𝕜] F) {k : ℕ} (hk : 1 ≤ k) (x : E) :
     ‖iteratedFDeriv 𝕜 k g x‖ ≤ ‖g‖ := by
   obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le' hk
@@ -183,8 +193,8 @@ variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- At a point where `f` is `C^n`, the derivative of its affine precomposition of order `k ≤ n`
-is the derivative of `f` pulled back in each argument by the linear part. -/
+/-- At a point where {lean}`f` is $`C^n`, the derivative of its affine precomposition of order
+$`k \le n` is the derivative of {lean}`f` pulled back in each argument by the linear part. -/
 theorem ContinuousAffineMap.iteratedFDeriv_comp_right (g : E →ᴬ[𝕜] F) {f : F → G}
     {x : E} {n : WithTop ℕ∞} (hf : ContDiffAt 𝕜 n f (g x)) {k : ℕ} (hk : k ≤ n) :
     iteratedFDeriv 𝕜 k (f ∘ g) x =
@@ -249,9 +259,10 @@ theorem norm_iteratedFDeriv_snd_le_one {k : ℕ} (hk : 1 ≤ k) (p : E × G) :
   rw [ContinuousLinearMap.coe_snd'] at h
   exact h.trans (ContinuousLinearMap.norm_snd_le 𝕜 E G)
 
-/-- The `k`-th derivative of a finite sum `x ↦ ∑ l ∈ u, A l (g l x)` of postcompositions with
-continuous linear maps is bounded at `x` by `∑ l ∈ u, ‖A l‖ ‖Dᵏ g l x‖`, when each `g l` is `Cᵏ`
-at `x`. -/
+/-- The {lean}`k`-th derivative of a finite sum $`x \mapsto \sum_{l \in u} A(l)(g(l)(x))` of
+postcompositions with continuous linear maps is bounded at {lean}`x` by
+$`\sum_{l \in u} \lVert A(l) \rVert \, \lVert D^k g(l)(x) \rVert`, when each $`g(l)` is $`C^k` at
+{lean}`x`. -/
 theorem norm_iteratedFDeriv_sum_comp_left_le {ι : Type*} (u : Finset ι) (A : ι → F →L[𝕜] G)
     {g : ι → E → F} {x : E} {k : ℕ} (hg : ∀ l ∈ u, ContDiffAt 𝕜 k (g l) x) :
     ‖iteratedFDeriv 𝕜 k (fun x ↦ ∑ l ∈ u, A l (g l x)) x‖ ≤
@@ -262,8 +273,8 @@ theorem norm_iteratedFDeriv_sum_comp_left_le {ι : Type*} (u : Finset ι) (A : �
   exact (norm_sum_le _ _).trans
     (Finset.sum_le_sum fun l hl ↦ (A l).norm_iteratedFDeriv_comp_left (hg l hl) le_rfl)
 
-/-- A `Cⁿ` covector field `L` on `E`, read on `E × G` as the field of one-forms
-`w ↦ L w.1 ∘ pr₁`, is `Cⁿ`. -/
+/-- A $`C^n` covector field {lean}`L` on {lean}`E`, read on $`E \times G` as the field of one-forms
+$`w \mapsto L(w_1) \circ \mathrm{pr}_1`, is $`C^n`. -/
 theorem contDiff_ofSubsingleton_comp_fst {ι : Type*} [Fintype ι] [Subsingleton ι] (i : ι)
     {L : E → E →L[𝕜] F} (hL : ContDiff 𝕜 n L) :
     ContDiff 𝕜 n (fun w : E × G ↦ ContinuousAlternatingMap.ofSubsingleton 𝕜 (E × G) F i
@@ -272,8 +283,9 @@ theorem contDiff_ofSubsingleton_comp_fst {ι : Type*} [Fintype ι] [Subsingleton
     (((ContinuousLinearMap.compL 𝕜 (E × G) E F).flip
       (ContinuousLinearMap.fst 𝕜 E G)).contDiff.comp (hL.comp contDiff_fst))
 
-/-- A covector field `L` on `E` that is `Cᵐ` at `z.1`, read on `E × G` as the field of one-forms
-`w ↦ L w.1 ∘ pr₁`, has `m`-th iterated derivative at `z` of norm at most that of `L` at `z.1`. -/
+/-- A covector field {lean}`L` on {lean}`E` that is $`C^m` at {lean}`z.1`, read on $`E \times G` as
+the field of one-forms $`w \mapsto L(w_1) \circ \mathrm{pr}_1`, has {lean}`m`-th iterated derivative
+at {lean}`z` of norm at most that of {lean}`L` at {lean}`z.1`. -/
 theorem norm_iteratedFDeriv_ofSubsingleton_comp_fst_le {ι : Type*} [Fintype ι] [Subsingleton ι]
     (i : ι) {L : E → E →L[𝕜] F} {z : E × G} {m : ℕ} (hL : ContDiffAt 𝕜 m L z.1) :
     ‖iteratedFDeriv 𝕜 m (fun w : E × G ↦ ContinuousAlternatingMap.ofSubsingleton 𝕜 (E × G) F i

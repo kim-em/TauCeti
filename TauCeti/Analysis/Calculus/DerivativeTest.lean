@@ -20,74 +20,83 @@ import Mathlib.Topology.Instances.Sign
 import TauCeti.Analysis.Calculus.Deriv.Second
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Necessary and strict derivative tests
 
 This file records necessary versions of Mathlib's sufficient second-derivative tests. At a local
-maximum of a continuous real-valued function, the value `deriv (deriv g) t₀` is nonpositive; at a
-local minimum it is nonnegative. On a real normed space the same holds for every diagonal entry
-`fderiv ℝ (fderiv ℝ f) x w w` of the Hessian of a function differentiable near a local extremum.
-At either kind of extremum,
-a direction with zero diagonal Hessian value lies in the kernel of the Hessian.
+maximum of a continuous real-valued function, the value
+$`\operatorname{deriv}(\operatorname{deriv}(g), t_0)` is nonpositive; at a local minimum it is
+nonnegative. On a real normed space the same holds for every diagonal entry
+$`\operatorname{fderiv}(\mathbb{R}, \operatorname{fderiv}(\mathbb{R}, f), x, w, w)` of the Hessian
+of a function differentiable near a local extremum. At either kind of extremum, a direction with
+zero diagonal Hessian value lies in the kernel of the Hessian.
 
 It also strengthens the conclusion of Mathlib's sufficient second-derivative test: at a critical
-point `x₀` with `deriv (deriv f) x₀ > 0` the function has a *strict* local minimum,
-`f x₀ < f x` for `x ≠ x₀` near `x₀`, and dually for `deriv (deriv f) x₀ < 0`. Strictness is what
-the stability of an equilibrium at a minimum of the energy needs. This goes through a strict
-version of Mathlib's first-derivative test `isLocalMin_of_sign_deriv`. When `deriv f` is continuous
-on an order-connected set `I`, vanishes at `α ∈ I` with `0 < deriv (deriv f) α`, and vanishes
-nowhere else on `I`, connectedness propagates the local sign of `deriv f` to all of `I`; when `f`
-is also continuous on `I`, this yields global strict antitonicity to the left of `α` and strict
-monotonicity to the right of `α`.
+point $`x_0` with $`\operatorname{deriv}(\operatorname{deriv}(f), x_0) > 0` the function has a
+_strict_ local minimum, $`f x_0 < f x` for $`x \ne x_0` near $`x_0`, and dually for
+$`\operatorname{deriv}(\operatorname{deriv}(f), x_0) < 0`. Strictness is what the stability of an
+equilibrium at a minimum of the energy needs. This goes through a strict version of Mathlib's
+first-derivative test {name}`isLocalMin_of_sign_deriv`. When $`\operatorname{deriv}(f)` is
+continuous on an order-connected set $`I`, vanishes at $`\alpha \in I` with
+$`0 < \operatorname{deriv}(\operatorname{deriv}(f), \alpha)`, and vanishes nowhere else on $`I`,
+connectedness propagates the local sign of $`\operatorname{deriv}(f)` to all of $`I`; when $`f` is
+also continuous on $`I`, this yields global strict antitonicity to the left of $`\alpha` and strict
+monotonicity to the right of $`\alpha`.
 
-It also records the one-sided first-derivative tests at an endpoint: a function with a local
-maximum on `Iic a` at `a` (a maximum *from the left*) has nonnegative left derivative there, and
-dually for minima and for maxima and minima from the right on `Ici a`. The maximum from the left
-is the time-direction step of the parabolic maximum principle, where the maximum may sit on the
-top of the space-time cylinder. The same test along the inward ray `t ↦ x - t • e` turns a lower
-bound on difference quotients into a lower bound on a directional derivative, which is the last
-step of Hopf's boundary-point lemma.
+It also records the one-sided first-derivative tests at an endpoint: a function with a local maximum
+on {name}`Set.Iic` $`a` at $`a` (a maximum _from the left_) has nonnegative left derivative there,
+and dually for minima and for maxima and minima from the right on {name}`Set.Ici` $`a`. The maximum
+from the left is the time-direction step of the parabolic maximum principle, where the maximum may
+sit on the top of the space-time cylinder. The same test along the inward ray
+$`t \mapsto x - t \cdot e` turns a lower bound on difference quotients into a lower bound on a
+directional derivative, which is the last step of Hopf's boundary-point lemma.
 
 The finite-dimensional strict second-derivative test is adapted from Giada Franz's
 ForTauCeti formalization, with topology compatibility repairs by Riccardo Brasca.
 
 ## Main declarations
 
-* `IsLocalMaxOn.hasDerivWithinAt_Iic_nonneg`: the left derivative at a maximum from the left is
-  nonnegative.
-* `IsLocalMinOn.hasDerivWithinAt_Iic_nonpos`, `IsLocalMaxOn.hasDerivWithinAt_Ici_nonpos`,
-  `IsLocalMinOn.hasDerivWithinAt_Ici_nonneg`: the dual endpoint tests.
-* `TauCeti.eventually_lt_of_sign_deriv`: the strict first-derivative test.
-* `TauCeti.eventually_nhdsGT_lt_of_deriv_pos`: its right-hand half, for a function with positive
-  derivative just to the right of `x₀`.
-* `TauCeti.eventually_lt_of_deriv_deriv_pos`, `TauCeti.eventually_gt_of_deriv_deriv_neg`: the
-  strict second-derivative tests.
-* `ContDiffAt.min_deriv_deriv_le_of_eventually`: a local comparison by a minimum implies the
-  corresponding comparison of second derivatives.
-* `ContDiffAt.deriv_deriv_nonpos_of_forall_min_le`: a symmetric local comparison against
+* {forward}`IsLocalMaxOn.hasDerivWithinAt_Iic_nonneg`: the left derivative at a maximum from the
+  left is nonnegative.
+* {forward}`IsLocalMinOn.hasDerivWithinAt_Iic_nonpos`,
+  {forward}`IsLocalMaxOn.hasDerivWithinAt_Ici_nonpos`,
+  {forward}`IsLocalMinOn.hasDerivWithinAt_Ici_nonneg`: the dual endpoint tests.
+* {forward}`TauCeti.eventually_lt_of_sign_deriv`: the strict first-derivative test.
+* {forward}`TauCeti.eventually_nhdsGT_lt_of_deriv_pos`: its right-hand half, for a function with
+  positive derivative just to the right of $`x_0`.
+* {forward}`TauCeti.eventually_lt_of_deriv_deriv_pos`,
+  {forward}`TauCeti.eventually_gt_of_deriv_deriv_neg`: the strict second-derivative tests.
+* {forward}`ContDiffAt.min_deriv_deriv_le_of_eventually`: a local comparison by a minimum implies
+  the corresponding comparison of second derivatives.
+* {forward}`ContDiffAt.deriv_deriv_nonpos_of_forall_min_le`: a symmetric local comparison against
   the tangent line forces a nonpositive second derivative.
-* `TauCeti.sign_deriv_eq_sign_sub`, `TauCeti.strictAntiOn_Iic_of_deriv_ne_zero`,
-  `TauCeti.strictMonoOn_Ici_of_deriv_ne_zero`: global sign of `deriv f` and strict monotonicity on
-  each side of a unique nondegenerate critical point on an order-connected set.
-* `ContDiffAt.eventually_lt_of_fderiv_eq_zero_of_fderiv_fderiv_pos`: the strict test for a
+* {forward}`TauCeti.sign_deriv_eq_sign_sub`, {forward}`TauCeti.strictAntiOn_Iic_of_deriv_ne_zero`,
+  {forward}`TauCeti.strictMonoOn_Ici_of_deriv_ne_zero`: global sign of $`\operatorname{deriv}(f)`
+  and strict monotonicity on each side of a unique nondegenerate critical point on an
+  order-connected set.
+* {forward}`ContDiffAt.eventually_lt_of_fderiv_eq_zero_of_fderiv_fderiv_pos`: the strict test for a
   positive-definite Hessian on a finite-dimensional real normed space.
-* `TauCeti.deriv_deriv_nonpos_of_isLocalMax`: the local-maximum version.
-* `TauCeti.deriv_deriv_nonneg_of_isLocalMin`: the local-minimum version.
-* `TauCeti.fderiv_fderiv_self_nonpos_of_isLocalMax` /
-  `TauCeti.fderiv_fderiv_self_nonneg_of_isLocalMin`: the Hessian is negative (resp. positive)
-  semidefinite on the diagonal at a local maximum (resp. minimum).
-* `IsLocalMin.isPosSemidef_fderiv_fderiv`: the Hessian is positive semidefinite.
-* `IsLocalExtr.fderiv_fderiv_apply_self_eq_zero_iff`: zero diagonal directions are precisely
-  the kernel directions at either kind of local extremum.
-* `TauCeti.hasDerivAt_zero_of_isLocalExtr_of_fderiv_eq`: a vanishing derivative from
+* {forward}`TauCeti.deriv_deriv_nonpos_of_isLocalMax`: the local-maximum version.
+* {forward}`TauCeti.deriv_deriv_nonneg_of_isLocalMin`: the local-minimum version.
+* {forward}`TauCeti.fderiv_fderiv_self_nonpos_of_isLocalMax` /
+  {forward}`TauCeti.fderiv_fderiv_self_nonneg_of_isLocalMin`: the Hessian is negative (resp.
+  positive) semidefinite on the diagonal at a local maximum (resp. minimum).
+* {forward}`IsLocalMin.isPosSemidef_fderiv_fderiv`: the Hessian is positive semidefinite.
+* {forward}`IsLocalExtr.fderiv_fderiv_apply_self_eq_zero_iff`: zero diagonal directions are
+  precisely the kernel directions at either kind of local extremum.
+* {forward}`TauCeti.hasDerivAt_zero_of_isLocalExtr_of_fderiv_eq`: a vanishing derivative from
   coupled partial-derivative identities at a local extremum.
-* `TauCeti.le_fderiv_of_le_sub`: a lower bound `g t ≤ f x - f (x - t • e)` for small `t > 0`
-  bounds the directional derivative `fderiv ℝ f x e` below by the right derivative of `g` at `0`.
+* {forward}`TauCeti.le_fderiv_of_le_sub`: a lower bound $`g t \le f x - f (x - t \cdot e)` for small
+  $`t > 0` bounds the directional derivative $`\operatorname{fderiv}(\mathbb{R}, f, x, e)` below by
+  the right derivative of $`g` at $`0`.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Proposition 6.30.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Proposition 6.30.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -98,8 +107,8 @@ namespace TauCeti
 
 open Topology
 
-/-- **Necessary second-derivative test.** At a local maximum of a continuous function
-`g : ℝ → ℝ`, the value `deriv (deriv g) t₀` is nonpositive. -/
+/-- *Necessary second-derivative test.* At a local maximum of a continuous function
+$`g : \mathbb{R} \to \mathbb{R}`, the value {lean}`deriv (deriv g) t₀` is nonpositive. -/
 theorem deriv_deriv_nonpos_of_isLocalMax {g : ℝ → ℝ} {t₀ : ℝ}
     (hg : ContinuousAt g t₀) (hmax : IsLocalMax g t₀) :
     deriv (deriv g) t₀ ≤ 0 := by
@@ -117,8 +126,8 @@ theorem deriv_deriv_nonpos_of_isLocalMax {g : ℝ → ℝ} {t₀ : ℝ}
     rw [hderiv.deriv_eq]; simp
   linarith
 
-/-- **Necessary second-derivative test, minimum version.** At a local minimum of a continuous
-function `g : ℝ → ℝ`, the value `deriv (deriv g) t₀` is nonnegative. -/
+/-- *Necessary second-derivative test, minimum version.* At a local minimum of a continuous
+function $`g : \mathbb{R} \to \mathbb{R}`, the value {lean}`deriv (deriv g) t₀` is nonnegative. -/
 theorem deriv_deriv_nonneg_of_isLocalMin {g : ℝ → ℝ} {t₀ : ℝ}
     (hg : ContinuousAt g t₀) (hmin : IsLocalMin g t₀) :
     0 ≤ deriv (deriv g) t₀ := by
@@ -126,9 +135,9 @@ theorem deriv_deriv_nonneg_of_isLocalMin {g : ℝ → ℝ} {t₀ : ℝ}
   simpa using this
 
 open Filter in
-/-- At a local minimum of `a² * u` with `a s ≠ 0`, the reduced first derivative
-`a s * deriv u s + 2 * deriv a s * u s` vanishes and the reduced second derivative
-`a s ^ 2 * u₂ + (2 * a s * a₂ - 6 * (deriv a s) ^ 2) * u s` is nonnegative. -/
+/-- At a local minimum of $`a^2 \cdot u` with {lean}`a s ≠ 0`, the reduced first derivative
+{lean}`a s * deriv u s + 2 * deriv a s * u s` vanishes and the reduced second derivative
+{lean}`a s ^ 2 * u₂ + (2 * a s * a₂ - 6 * (deriv a s) ^ 2) * u s` is nonnegative. -/
 theorem first_and_second_order_conditions_of_isLocalMin_sq_mul {a u : ℝ → ℝ} {s a₂ u₂ : ℝ}
     (ha : ∀ᶠ t in 𝓝 s, DifferentiableAt ℝ a t)
     (hu : ∀ᶠ t in 𝓝 s, DifferentiableAt ℝ u t)
@@ -168,8 +177,8 @@ theorem first_and_second_order_conditions_of_isLocalMin_sq_mul {a u : ℝ → �
 
 open Filter in
 /-- The reduced first and second derivative conditions for a local minimum of
-`χ(q(s))² * u(s)`, using local differentiability of the outer function and its
-second derivative at `q s₀`. -/
+$`\chi(q(s))^2 \cdot u(s)`, using local differentiability of the outer function and its
+second derivative at {lean}`q s₀`. -/
 theorem first_and_second_order_conditions_of_isLocalMin_sq_comp_mul
     {χ q u : ℝ → ℝ} {s₀ χ₂ q₁ q₂ u₁ u₂ : ℝ}
     (hχ : ∀ᶠ y in 𝓝 (q s₀), DifferentiableAt ℝ χ y)
@@ -203,8 +212,9 @@ theorem first_and_second_order_conditions_of_isLocalMin_sq_comp_mul
   · linear_combination χ (q s₀) * hfirst
   · nlinarith only [hsecond]
 
-/-- **One-sided first-derivative test.** If `f : ℝ → ℝ` has a local maximum on `Iic a` at `a`,
-that is a maximum from the left, then its left derivative at `a` is nonnegative. -/
+/-- *One-sided first-derivative test.* If $`f : \mathbb{R} \to \mathbb{R}` has a local maximum on
+{name}`Set.Iic` $`a` at {lean}`a`, that is a maximum from the left, then its left derivative at
+{lean}`a` is nonnegative. -/
 theorem _root_.IsLocalMaxOn.hasDerivWithinAt_Iic_nonneg {f : ℝ → ℝ} {f' a : ℝ}
     (h : IsLocalMaxOn f (Set.Iic a) a) (hf : HasDerivWithinAt f f' (Set.Iic a) a) : 0 ≤ f' := by
   have hy : (-1 : ℝ) ∈ posTangentConeAt (Set.Iic a) a :=
@@ -213,15 +223,16 @@ theorem _root_.IsLocalMaxOn.hasDerivWithinAt_Iic_nonneg {f : ℝ → ℝ} {f' a 
       exact Set.Icc_subset_Iic_self
   simpa using h.hasFDerivWithinAt_nonpos hf.hasFDerivWithinAt hy
 
-/-- **One-sided first-derivative test, minimum version.** If `f : ℝ → ℝ` has a local minimum on
-`Iic a` at `a`, then its left derivative at `a` is nonpositive. -/
+/-- *One-sided first-derivative test, minimum version.* If $`f : \mathbb{R} \to \mathbb{R}` has a
+local minimum on {name}`Set.Iic` $`a` at {lean}`a`, then its left derivative at {lean}`a` is
+nonpositive. -/
 theorem _root_.IsLocalMinOn.hasDerivWithinAt_Iic_nonpos {f : ℝ → ℝ} {f' a : ℝ}
     (h : IsLocalMinOn f (Set.Iic a) a) (hf : HasDerivWithinAt f f' (Set.Iic a) a) : f' ≤ 0 := by
   simpa using h.neg.hasDerivWithinAt_Iic_nonneg hf.neg
 
-/-- **One-sided first-derivative test on the right.** If `f : ℝ → ℝ` has a local maximum on
-`Ici a` at `a`, that is a maximum from the right, then its right derivative at `a` is
-nonpositive. -/
+/-- *One-sided first-derivative test on the right.* If $`f : \mathbb{R} \to \mathbb{R}` has a local
+maximum on {name}`Set.Ici` $`a` at {lean}`a`, that is a maximum from the right, then its right
+derivative at {lean}`a` is nonpositive. -/
 theorem _root_.IsLocalMaxOn.hasDerivWithinAt_Ici_nonpos {f : ℝ → ℝ} {f' a : ℝ}
     (h : IsLocalMaxOn f (Set.Ici a) a) (hf : HasDerivWithinAt f f' (Set.Ici a) a) : f' ≤ 0 := by
   have hy : (1 : ℝ) ∈ posTangentConeAt (Set.Ici a) a :=
@@ -230,15 +241,16 @@ theorem _root_.IsLocalMaxOn.hasDerivWithinAt_Ici_nonpos {f : ℝ → ℝ} {f' a 
       exact Set.Icc_subset_Ici_self
   simpa using h.hasFDerivWithinAt_nonpos hf.hasFDerivWithinAt hy
 
-/-- **One-sided first-derivative test on the right, minimum version.** If `f : ℝ → ℝ` has a
-local minimum on `Ici a` at `a`, then its right derivative at `a` is nonnegative. -/
+/-- *One-sided first-derivative test on the right, minimum version.* If
+$`f : \mathbb{R} \to \mathbb{R}` has a local minimum on {name}`Set.Ici` $`a` at {lean}`a`, then its
+right derivative at {lean}`a` is nonnegative. -/
 theorem _root_.IsLocalMinOn.hasDerivWithinAt_Ici_nonneg {f : ℝ → ℝ} {f' a : ℝ}
     (h : IsLocalMinOn f (Set.Ici a) a) (hf : HasDerivWithinAt f f' (Set.Ici a) a) : 0 ≤ f' := by
   simpa using h.neg.hasDerivWithinAt_Ici_nonpos hf.neg
 
-/-- **Strict first-derivative test, right-hand half.** If `f : ℝ → ℝ` is continuous at `x₀`
-and has positive derivative just to the right of `x₀`, then `f x₀ < f x` just to the right of
-`x₀`. -/
+/-- *Strict first-derivative test, right-hand half.* If $`f : \mathbb{R} \to \mathbb{R}` is
+continuous at {lean}`x₀` and has positive derivative just to the right of {lean}`x₀`, then
+$`f x_0 < f x` just to the right of {lean}`x₀`. -/
 theorem eventually_nhdsGT_lt_of_deriv_pos {f : ℝ → ℝ} {x₀ : ℝ} (hc : ContinuousAt f x₀)
     (hf : ∀ᶠ x in 𝓝[>] x₀, 0 < deriv f x) : ∀ᶠ x in 𝓝[>] x₀, f x₀ < f x := by
   obtain ⟨b, hb, hsub⟩ := mem_nhdsGT_iff_exists_Ioo_subset.1 hf
@@ -254,10 +266,10 @@ theorem eventually_nhdsGT_lt_of_deriv_pos {f : ℝ → ℝ} {x₀ : ℝ} (hc : C
   filter_upwards [Ioo_mem_nhdsGT hb] with x hx
   exact hmono ⟨le_rfl, hb⟩ ⟨hx.1.le, hx.2⟩ hx.1
 
-/-- **Strict first-derivative test.** If `f : ℝ → ℝ` is continuous at `x₀` and, near `x₀`, the
-derivative of `f` has the sign of `x - x₀`, then `x₀` is a strict local minimum of `f`:
-`f x₀ < f x` for every `x ≠ x₀` close to `x₀`. This strengthens Mathlib's
-`isLocalMin_of_sign_deriv`. -/
+/-- *Strict first-derivative test.* If $`f : \mathbb{R} \to \mathbb{R}` is continuous at {lean}`x₀`
+and, near {lean}`x₀`, the derivative of {lean}`f` has the sign of $`x - x_0`, then {lean}`x₀` is a
+strict local minimum of {lean}`f`: $`f x_0 < f x` for every $`x \ne x_0` close to {lean}`x₀`. This
+strengthens Mathlib's {name}`isLocalMin_of_sign_deriv`. -/
 theorem eventually_lt_of_sign_deriv {f : ℝ → ℝ} {x₀ : ℝ} (hc : ContinuousAt f x₀)
     (hf : ∀ᶠ x in 𝓝[≠] x₀, SignType.sign (deriv f x) = SignType.sign (x - x₀)) :
     ∀ᶠ x in 𝓝[≠] x₀, f x₀ < f x := by
@@ -275,23 +287,24 @@ theorem eventually_lt_of_sign_deriv {f : ℝ → ℝ} {x₀ : ℝ} (hc : Continu
     with x hx
   simpa using hx
 
-/-- **Strict second-derivative test.** If `deriv f x₀ = 0` and `deriv (deriv f) x₀ > 0` for a
-function `f : ℝ → ℝ` continuous at `x₀`, then `x₀` is a strict local minimum of `f`:
-`f x₀ < f x` for every `x ≠ x₀` close to `x₀`. -/
+/-- *Strict second-derivative test.* If {lean}`deriv f x₀ = 0` and {lean}`deriv (deriv f) x₀ > 0`
+for a function $`f : \mathbb{R} \to \mathbb{R}` continuous at {lean}`x₀`, then {lean}`x₀` is a
+strict local minimum of {lean}`f`: $`f x_0 < f x` for every $`x \ne x_0` close to {lean}`x₀`. -/
 theorem eventually_lt_of_deriv_deriv_pos {f : ℝ → ℝ} {x₀ : ℝ} (hf : 0 < deriv (deriv f) x₀)
     (hd : deriv f x₀ = 0) (hc : ContinuousAt f x₀) : ∀ᶠ x in 𝓝[≠] x₀, f x₀ < f x :=
   eventually_lt_of_sign_deriv hc <| nhdsWithin_le_nhds <|
     eventually_nhdsWithin_sign_eq_of_deriv_pos hf hd
 
-/-- **Strict second-derivative test, maximum version.** If `deriv f x₀ = 0` and
-`deriv (deriv f) x₀ < 0` for a function `f : ℝ → ℝ` continuous at `x₀`, then `x₀` is a strict
-local maximum of `f`. -/
+/-- *Strict second-derivative test, maximum version.* If {lean}`deriv f x₀ = 0` and
+{lean}`deriv (deriv f) x₀ < 0` for a function $`f : \mathbb{R} \to \mathbb{R}` continuous at
+{lean}`x₀`, then {lean}`x₀` is a strict local maximum of {lean}`f`. -/
 theorem eventually_gt_of_deriv_deriv_neg {f : ℝ → ℝ} {x₀ : ℝ} (hf : deriv (deriv f) x₀ < 0)
     (hd : deriv f x₀ = 0) (hc : ContinuousAt f x₀) : ∀ᶠ x in 𝓝[≠] x₀, f x < f x₀ := by
   simpa using eventually_lt_of_deriv_deriv_pos (f := (-f ·)) (by simpa) (by simpa) hc.neg
 
-/-- If `min (a σ - a x₀) (b σ - b x₀) ≤ v σ - v x₀` near `x₀`, for functions that are
-`C²` at `x₀` with the same derivative there, then `min (a'' x₀) (b'' x₀) ≤ v'' x₀`. -/
+/-- If {lean}`∀ σ, min (a σ - a x₀) (b σ - b x₀) ≤ v σ - v x₀` near {lean}`x₀`, for functions that
+are $`C^2` at {lean}`x₀` with the same derivative there, then
+$`\min (a'' x_0) (b'' x_0) \le v'' x_0`. -/
 theorem _root_.ContDiffAt.min_deriv_deriv_le_of_eventually {a b v : ℝ → ℝ} {x₀ : ℝ}
     (ha : ContDiffAt ℝ 2 a x₀)
     (hb : ContDiffAt ℝ 2 b x₀) (hv : ContDiffAt ℝ 2 v x₀)
@@ -315,8 +328,8 @@ theorem _root_.ContDiffAt.min_deriv_deriv_le_of_eventually {a b v : ℝ → ℝ}
     (lt_min_iff.1 hlt).2).and (h.filter_mono nhdsWithin_le_nhds))).exists
   exact (lt_min h1 h2).not_ge h3
 
-/-- If `min (g (x₀ - τ) + τ * g' x₀) (g (x₀ + τ) - τ * g' x₀) ≤ g x₀` for all small `τ ≥ 0`,
-where `g` is `C²` at `x₀`, then `g'' x₀ ≤ 0`. -/
+/-- If $`\min(g(x_0 - \tau) + \tau \cdot g'(x_0), g(x_0 + \tau) - \tau \cdot g'(x_0)) \le g(x_0)`
+for all small $`\tau \ge 0`, where {lean}`g` is $`C^2` at {lean}`x₀`, then $`g'' x_0 \le 0`. -/
 theorem _root_.ContDiffAt.deriv_deriv_nonpos_of_forall_min_le {g : ℝ → ℝ} {x₀ : ℝ}
     (hg : ContDiffAt ℝ 2 g x₀) {δ : ℝ} (hδ : 0 < δ) (h : ∀ τ, 0 ≤ τ → τ < δ →
       min (g (x₀ - τ) + τ * deriv g x₀) (g (x₀ + τ) - τ * deriv g x₀) ≤ g x₀) :
@@ -358,9 +371,10 @@ theorem _root_.ContDiffAt.deriv_deriv_nonpos_of_forall_min_le {g : ℝ → ℝ} 
   rw [hneg, deriv_deriv_comp_mul_left, mul_zero, hG2] at key
   simpa using key
 
-/-- **Global sign of `deriv f` around a unique critical point.** On an order-connected set `I`, if
-`deriv f` is continuous on `I`, vanishes at `α ∈ I` with `0 < deriv (deriv f) α`, and vanishes
-nowhere else on `I`, then `deriv f t` has the sign of `t - α` at every `t ∈ I`. -/
+/-- *Global sign of {lean}`deriv f` around a unique critical point.* On an order-connected set
+{lean}`I`, if {lean}`deriv f` is continuous on {lean}`I`, vanishes at $`\alpha \in I` with
+{lean}`0 < deriv (deriv f) α`, and vanishes nowhere else on {lean}`I`, then {lean}`deriv f t` has
+the sign of $`t - \alpha` at every $`t \in I`. -/
 theorem sign_deriv_eq_sign_sub {f : ℝ → ℝ} {I : Set ℝ} {α t : ℝ} (hord : Set.OrdConnected I)
     (hα : α ∈ I) (hf' : ContinuousOn (deriv f) I) (hfα : deriv f α = 0)
     (hf'' : 0 < deriv (deriv f) α) (hne : ∀ u ∈ I, u ≠ α → deriv f u ≠ 0) (ht : t ∈ I) :
@@ -383,8 +397,9 @@ theorem sign_deriv_eq_sign_sub {f : ℝ → ℝ} {I : Set ℝ} {α t : ℝ} (hor
       (fun z hz => hne z hz.1 hz.2.ne') ⟨ht, hgt⟩ huI, hu_sign,
       sign_pos (sub_pos.mpr hαu), sign_pos (sub_pos.mpr hgt)]
 
-/-- On an order-connected set `I`, a continuous function `f` with continuous derivative vanishing
-only at `α ∈ I` and satisfying `0 < deriv (deriv f) α` is strictly decreasing on `I ∩ (-∞, α]`. -/
+/-- On an order-connected set {lean}`I`, a continuous function {lean}`f` with continuous derivative
+vanishing only at $`\alpha \in I` and satisfying {lean}`0 < deriv (deriv f) α` is strictly
+decreasing on $`I \cap (-\infty, \alpha]`. -/
 theorem strictAntiOn_Iic_of_deriv_ne_zero {f : ℝ → ℝ} {I : Set ℝ} {α : ℝ}
     (hord : Set.OrdConnected I) (hα : α ∈ I) (hf : ContinuousOn f I)
     (hf' : ContinuousOn (deriv f) I) (hfα : deriv f α = 0) (hf'' : 0 < deriv (deriv f) α)
@@ -396,8 +411,9 @@ theorem strictAntiOn_Iic_of_deriv_ne_zero {f : ℝ → ℝ} {I : Set ℝ} {α : 
   have hsign := sign_deriv_eq_sign_sub hord hα hf' hfα hf'' hne (interior_subset ht.1)
   rwa [sign_neg (sub_neg.mpr ht.2), sign_eq_neg_one_iff] at hsign
 
-/-- On an order-connected set `I`, a continuous function `f` with continuous derivative vanishing
-only at `α ∈ I` and satisfying `0 < deriv (deriv f) α` is strictly increasing on `I ∩ [α, ∞)`. -/
+/-- On an order-connected set {lean}`I`, a continuous function {lean}`f` with continuous derivative
+vanishing only at $`\alpha \in I` and satisfying {lean}`0 < deriv (deriv f) α` is strictly
+increasing on $`I \cap [\alpha, \infty)`. -/
 theorem strictMonoOn_Ici_of_deriv_ne_zero {f : ℝ → ℝ} {I : Set ℝ} {α : ℝ}
     (hord : Set.OrdConnected I) (hα : α ∈ I) (hf : ContinuousOn f I)
     (hf' : ContinuousOn (deriv f) I) (hfα : deriv f α = 0) (hf'' : 0 < deriv (deriv f) α)
@@ -413,8 +429,8 @@ section NormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ} {x : E}
 
-/-- At a local minimum of a function differentiable near `x`, every diagonal Hessian entry
-is nonnegative. If the first derivative is not differentiable at `x`, the Hessian is zero by
+/-- At a local minimum of a function differentiable near {lean}`x`, every diagonal Hessian entry
+is nonnegative. If the first derivative is not differentiable at {lean}`x`, the Hessian is zero by
 Mathlib's convention for the totalized derivative. -/
 theorem fderiv_fderiv_self_nonneg_of_isLocalMin
     (hf : ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ f y) (hmin : IsLocalMin f x)
@@ -436,7 +452,7 @@ theorem fderiv_fderiv_self_nonneg_of_isLocalMin
     rwa [hsecond] at h
   · simp [fderiv_zero_of_not_differentiableAt hD]
 
-/-- At a local maximum of a function differentiable near `x`, every diagonal Hessian entry
+/-- At a local maximum of a function differentiable near {lean}`x`, every diagonal Hessian entry
 is nonpositive. -/
 theorem fderiv_fderiv_self_nonpos_of_isLocalMax
     (hf : ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ f y) (hmax : IsLocalMax f x)
@@ -481,9 +497,9 @@ theorem _root_.IsLocalExtr.fderiv_fderiv_apply_self_eq_zero_iff (hextr : IsLocal
     rw [fderiv_fderiv_neg] at heq
     simpa only [neg_apply, neg_eq_zero] using heq
 
-/-- **Difference quotients bound the directional derivative.** Let `f` be differentiable at `x`,
-and let `g` vanish at `0` and have right derivative `κ` there. If `g t ≤ f x - f (x - t • e)` for
-`0 < t ≤ δ`, then `κ ≤ fderiv ℝ f x e`. -/
+/-- *Difference quotients bound the directional derivative.* Let {lean}`f` be differentiable at
+{lean}`x`, and let {lean}`g` vanish at $`0` and have right derivative {lean}`κ` there. If
+$`g t \le f x - f (x - t \cdot e)` for $`0 < t \le \delta`, then {lean}`κ ≤ fderiv ℝ f x e`. -/
 theorem le_fderiv_of_le_sub {g : ℝ → ℝ} {e : E} {κ δ : ℝ} (hδ : 0 < δ)
     (hf : DifferentiableAt ℝ f x) (hg : HasDerivWithinAt g κ (Set.Ici 0) 0) (hg0 : g 0 = 0)
     (hle : ∀ t ∈ Set.Ioc 0 δ, g t ≤ f x - f (x - t • e)) :
@@ -511,9 +527,10 @@ open Filter
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- At a local extremum `(r, x)` of `C`, suppose its horizontal partial is `R t (u t)`
-and its vertical partial is `R t` near `r`. If `u t → 0`, differentiability of the first
-derivative of `C` implies that `R` has derivative zero at `r`. -/
+/-- At a local extremum $`(r, x)` of {lean}`C`, suppose its horizontal partial is
+{lean}`fun t => R t (u t)` and its vertical partial is {lean}`fun t => R t` near {lean}`r`. If
+$`u t \to 0`, differentiability of the first derivative of {lean}`C` implies that {lean}`R` has
+derivative zero at {lean}`r`. -/
 theorem hasDerivAt_zero_of_isLocalExtr_of_fderiv_eq
     {C : ℝ × E → ℝ} {u : ℝ → E} {R : ℝ → E →L[ℝ] ℝ} {r : ℝ} {x : E}
     (hC : ∀ᶠ p in 𝓝 (r, x), DifferentiableAt ℝ C p)
@@ -580,8 +597,8 @@ open scoped ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **The second derivative test.** Let `f` be `C²` at `a`, with `f'(a) = 0` and `f''(a)`
-positive definite. Then `f(a) < f(y)` for all `y ≠ a` close to `a`. -/
+/-- *The second derivative test.* Let {lean}`f` be $`C^2` at {lean}`a`, with $`f'(a) = 0` and
+$`f''(a)` positive definite. Then $`f(a) < f(y)` for all $`y \ne a` close to {lean}`a`. -/
 theorem eventually_lt_of_fderiv_eq_zero_of_fderiv_fderiv_pos {f : E → ℝ} {a : E}
     (hf : ContDiffAt ℝ 2 f a) (hd : fderiv ℝ f a = 0)
     (hpos : ∀ v, v ≠ 0 → 0 < fderiv ℝ (fderiv ℝ f) a v v) :

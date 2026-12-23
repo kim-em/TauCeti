@@ -10,26 +10,31 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.IteratedFDeriv.FDerivApply
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated derivatives of directional derivatives in an orthonormal basis
 
-The derivatives of the coordinate `x ↦ (b.repr (Dg(x) v))ᵢ` of a directional derivative in an
-orthonormal basis `b` are bounded by those of `g` of one order higher. These coordinates are the
-coefficients of the chain rule for composition with `g`, and the bound feeds the Sobolev estimates
-for changes of variables.
+The derivatives of the coordinate $`x \mapsto (\operatorname{repr}_b(Dg(x)(v)))_i` of a directional
+derivative in an orthonormal basis $`b` are bounded by those of $`g` of one order higher. These
+coordinates are the coefficients of the chain rule for composition with $`g`, and the bound feeds
+the Sobolev estimates for changes of variables.
 
 ## Main declarations
 
-* `ContDiff.norm_iteratedFDeriv_basis_repr_fderiv_apply_le`: the derivatives of the chain-rule
-  coefficient `x ↦ (b.repr (Dg(x) v))ᵢ` in an orthonormal basis are bounded by those of `g`.
+* {forward}`ContDiff.norm_iteratedFDeriv_basis_repr_fderiv_apply_le`: the derivatives of the
+  chain-rule coefficient $`x \mapsto (\operatorname{repr}_b(Dg(x)(v)))_i` in an orthonormal basis
+  are bounded by those of $`g`.
 -/
 
 public section
 
-/-- The derivatives of the coordinate `x ↦ (b.repr (Dg(x) v))ᵢ` of a directional derivative in an
-orthonormal basis `b`, the coefficient of the chain rule for composition with `g`, are bounded by
-those of `g`: `‖Dⁿ (x ↦ (b.repr (Dg(x) v))ᵢ)(x)‖ ≤ ‖D^{n+1} g(x)‖ ‖v‖`. -/
+/-- The derivatives of the coordinate $`x \mapsto (\operatorname{repr}_b(Dg(x)(v)))_i` of a
+directional derivative in an orthonormal basis {lean}`b`, the coefficient of the chain rule for
+composition with {lean}`g`, are bounded by those of {lean}`g`:
+$`\|D^n (x \mapsto (\operatorname{repr}_b(Dg(x)(v)))_i)(x)\| \le \|D^{n+1} g(x)\| \, \|v\|`. -/
 theorem ContDiff.norm_iteratedFDeriv_basis_repr_fderiv_apply_le {E F ι : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [Fintype ι] {g : E → F} {N : WithTop ℕ∞} (hg : ContDiff ℝ N g) {n : ℕ} (hn : n + 1 ≤ N)

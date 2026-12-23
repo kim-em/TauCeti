@@ -9,21 +9,25 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of a time-dependent map along a curve
 
-Let `f : ℝ → E → F` be a time-dependent map and `c` a curve in `E`. The chain rule
-`d/dt f(t, c(t)) = ∂ₜf(t, c(t)) + D_x f(t, c(t)) c'(t)` is usually derived from the joint
-differentiability of `f` at `(t, c(t))`. This file proves it when the spatial derivative of `f` is
-jointly continuous at `(t, c(t))` and the time derivative merely exists at fixed position `c(t)`.
-The time derivatives may be taken within a set, for instance one-sided at the endpoints of an
-interval. For a velocity field `f = u` and a particle trajectory `c`, this is the material
-derivative `∂ₜu + (u · ∇)u`.
+Let $`f : \mathbb{R} \to E \to F` be a time-dependent map and $`c` a curve in $`E`. The chain rule
+$`\frac{d}{dt} f(t, c(t)) = \partial_t f(t, c(t)) + D_x f(t, c(t))\, c'(t)` is usually derived from
+the joint differentiability of $`f` at $`(t, c(t))`. This file proves it when the spatial derivative
+of $`f` is jointly continuous at $`(t, c(t))` and the time derivative merely exists at fixed
+position $`c(t)`. The time derivatives may be taken within a set, for instance one-sided at the
+endpoints of an interval. For a velocity field $`f = u` and a particle trajectory $`c`, this is the
+material derivative $`\partial_t u + (u \cdot \nabla) u`.
 
 ## Main results
 
-* `TauCeti.hasDerivWithinAt_comp_curve_of_continuousWithinAt`: the chain rule along a curve.
+* {forward}`TauCeti.hasDerivWithinAt_comp_curve_of_continuousWithinAt`: the chain rule along a
+  curve.
 -/
 
 public section
@@ -35,10 +39,11 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- **The chain rule along a curve.** Let `c` be a curve with derivative `c'` at `t` within `s`.
-Suppose that `f(·, c t)` has derivative `d` at `t` within `s`, and that, for times in `s` near `t`
-and points near `c t`, `f` has spatial derivative `f'`, which is continuous at `(t, c t)`. Then
-`τ ↦ f τ (c τ)` has derivative `d + f' t (c t) c'` at `t` within `s`. -/
+/-- *The chain rule along a curve.* Let {lean}`c` be a curve with derivative {lean}`c'` at {lean}`t`
+within {lean}`s`. Suppose that $`f(\cdot, c t)` has derivative {lean}`d` at {lean}`t` within
+{lean}`s`, and that, for times in {lean}`s` near {lean}`t` and points near {lean}`c t`, {lean}`f`
+has spatial derivative {lean}`f'`, which is continuous at {lean}`(t, c t)`. Then
+{lean}`fun τ ↦ f τ (c τ)` has derivative {lean}`d + f' t (c t) c'` at {lean}`t` within {lean}`s`. -/
 theorem hasDerivWithinAt_comp_curve_of_continuousWithinAt {f : ℝ → E → F}
     {f' : ℝ → E → E →L[ℝ] F} {c : ℝ → E} {c' : E} {d : F} {s : Set ℝ} {t : ℝ}
     (hc : HasDerivWithinAt c c' s t)

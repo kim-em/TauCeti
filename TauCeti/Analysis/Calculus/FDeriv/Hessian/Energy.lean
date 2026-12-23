@@ -12,20 +12,25 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompactSupport
 import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Inner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positivity of the Hessian energy
 
-The Hessian energy of a function `φ` on a finite-dimensional real inner product space is
-`∫ ‖D²φ‖_HS² dμ`, with the pointwise Hilbert–Schmidt norm of the Hessian operator. On a space of
-positive dimension, a nonzero compactly supported `C²` function has a nonzero second derivative at
-some point. Its Hessian is continuous with compact support, so its Hessian energy is positive.
+The Hessian energy of a function $`\varphi` on a finite-dimensional real inner product space is
+$`\int \|D^2\varphi\|_{HS}^2 \, d\mu`, with the pointwise Hilbert–Schmidt norm of the Hessian
+operator. On a space of positive dimension, a nonzero compactly supported $`C^2` function has a
+nonzero second derivative at some point. Its Hessian is continuous with compact support, so its
+Hessian energy is positive.
 
 ## Main statements
 
-* `ContDiff.integral_sq_hilbertSchmidtNorm_hessianOperator_pos`: on a space of positive
-  dimension, a nonzero compactly supported `C²` function `φ` has `0 < ∫ ‖D²φ‖_HS² dμ` for every
-  measure `μ` that is positive on open sets and finite on compact sets.
+* {forward}`ContDiff.integral_sq_hilbertSchmidtNorm_hessianOperator_pos`: on a space of positive
+  dimension, a nonzero compactly supported $`C^2` function $`\varphi` has
+  $`0 < \int \|D^2\varphi\|_{HS}^2 \, d\mu` for every measure $`\mu` that is positive on open sets
+  and finite on compact sets.
 -/
 
 public section
@@ -39,10 +44,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [Nontrivial E] [MeasurableSpace E] [OpensMeasurableSpace E] {μ : Measure E}
   [μ.IsOpenPosMeasure] [IsFiniteMeasureOnCompacts μ] {φ : E → ℝ}
 
-/-- **The Hessian energy of a nonzero test function is positive.** On a space of positive
-dimension, a nonzero compactly supported `C²` function `φ` has `0 < ∫ ‖D²φ‖_HS² dμ`, with the
-pointwise Hilbert–Schmidt norm, for every measure `μ` that is positive on open sets and finite on
-compact sets. -/
+/-- *The Hessian energy of a nonzero test function is positive.* On a space of positive dimension, a
+nonzero compactly supported $`C^2` function {lean}`φ` has $`0 < \int \|D^2\varphi\|_{HS}^2 \, d\mu`,
+with the pointwise Hilbert–Schmidt norm, for every measure {lean}`μ` that is positive on open sets
+and finite on compact sets. -/
 theorem integral_sq_hilbertSchmidtNorm_hessianOperator_pos (hφ : ContDiff ℝ 2 φ)
     (hc : HasCompactSupport φ) (hne : φ ≠ 0) :
     0 < ∫ x, (hessianOperator φ x).hilbertSchmidtNorm ^ 2 ∂μ := by

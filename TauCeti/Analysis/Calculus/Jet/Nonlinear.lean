@@ -8,25 +8,27 @@ module
 public import TauCeti.Analysis.Calculus.Jet.FirstOrder
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 
+set_option doc.verso true
+
 /-!
 # Nonlinear first-jet coordinate changes
 
-In local bundle coordinates a first jet is a value `v` and a derivative `A`.
-If `h` changes the base coordinates and `g(x, v)` changes the fibre coordinates,
-the new section is `x ↦ g(x, s(h(x)))`. The map `firstJetCoordChange` implements
-its value and derivative, allowing nonlinear, base-dependent fibre changes.
+In local bundle coordinates a first jet is a value $`v` and a derivative $`A`. If $`h` changes the
+base coordinates and $`g(x, v)` changes the fibre coordinates, the new section is
+$`x \mapsto g(x, s(h(x)))`. The map {forward}`TauCeti.firstJetCoordChange` implements its value and
+derivative, allowing nonlinear, base-dependent fibre changes.
 
 We prove the chain rule on actual sections, the identity and cocycle laws, and
 smoothness on open chart domains. For a fixed value the change in derivatives
-is affine: differences transform by the vertical derivative of `g` and the
-base derivative of `h`. In particular this does not select a zero derivative
+is affine: differences transform by the vertical derivative of $`g` and the
+base derivative of $`h`. In particular this does not select a zero derivative
 independently of coordinates. These are local coordinate results, not a
 construction of the global jet bundle.
 
 ## References
 
-* Ian M. Anderson, *The Variational Bicomplex*, Chapter 1, §A, for local jet coordinates.
-* Kolář, Michor and Slovák, *Natural Operations in Differential Geometry*,
+* Ian M. Anderson, _The Variational Bicomplex_, Chapter 1, §A, for local jet coordinates.
+* Kolář, Michor and Slovák, _Natural Operations in Differential Geometry_,
   Chapter 12, for jets of fibred manifolds and their coordinate transformations.
 -/
 

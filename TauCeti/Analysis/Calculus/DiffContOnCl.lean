@@ -7,18 +7,22 @@ module
 
 public import Mathlib.Analysis.Calculus.DiffContOnCl
 public import Mathlib.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps that are differentiable on a domain and continuous on its closure
 
-Precomposing with multiplication by a scalar `a` with `‖a‖ ≤ 1` preserves being differentiable on
-the ball `ball 0 R` and continuous on its closure (`DiffContOnCl.comp_const_mul`).
+Precomposing with multiplication by a scalar $`a` with $`\|a\| \le 1` preserves being differentiable
+on the ball $`\operatorname{ball}(0, R)` and continuous on its closure
+({forward}`DiffContOnCl.comp_const_mul`).
 
-A map `Φ : E → Π i, F' i` is differentiable on `s` and continuous on `closure s` exactly when each
-coordinate is (`TauCeti.diffContOnCl_pi`). The assembly lemma
-`TauCeti.forall_exists_diffContOnCl_iff` uses this to combine coordinatewise solutions of a
-boundary problem, given as restrictions of such maps to a set `t` and subject to a pointwise
-condition on a set `b`, into one solution with values in `ι → F`.
+A map $`\Phi : E \to \Pi i, F' i` is differentiable on $`s` and continuous on
+$`\operatorname{closure}(s)` exactly when each coordinate is ({forward}`TauCeti.diffContOnCl_pi`).
+The assembly lemma {forward}`TauCeti.forall_exists_diffContOnCl_iff` uses this to combine
+coordinatewise solutions of a boundary problem, given as restrictions of such maps to a set $`t` and
+subject to a pointwise condition on a set $`b`, into one solution with values in $`\iota \to F`.
 -/
 
 public section
@@ -30,8 +34,8 @@ open Set
 variable {𝕜 E F ι : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- A map to a finite product is differentiable on `s` and continuous on `closure s` exactly when
-each coordinate is. -/
+/-- A map to a finite product is differentiable on {lean}`s` and continuous on {lean}`closure s`
+exactly when each coordinate is. -/
 theorem diffContOnCl_pi [Fintype ι] {F' : ι → Type*} [∀ i, NormedAddCommGroup (F' i)]
     [∀ i, NormedSpace 𝕜 (F' i)] {Φ : E → Π i, F' i} {s : Set E} :
     DiffContOnCl 𝕜 Φ s ↔ ∀ i, DiffContOnCl 𝕜 (fun x => Φ x i) s :=
@@ -39,10 +43,10 @@ theorem diffContOnCl_pi [Fintype ι] {F' : ι → Type*} [∀ i, NormedAddCommGr
     fun h => ⟨differentiableOn_pi.mpr fun i => (h i).differentiableOn,
       continuousOn_pi.mpr fun i => (h i).continuousOn⟩⟩
 
-/-- Coordinatewise solutions assemble into one map to `ι → F`: a map `g` on `t` has each
-coordinate the restriction of a function differentiable on `s`, continuous on its closure and
-satisfying the condition `P i w` at the points `w ∈ b`, exactly when `g` itself is the restriction
-of such a map `E → ι → F`. -/
+/-- Coordinatewise solutions assemble into one map to $`\iota \to F`: a map {lean}`g` on {lean}`t`
+has each coordinate the restriction of a function differentiable on {lean}`s`, continuous on its
+closure and satisfying the condition $`P(i, w)` at the points $`w \in b`, exactly when {lean}`g`
+itself is the restriction of such a map $`E \to \iota \to F`. -/
 theorem forall_exists_diffContOnCl_iff [Fintype ι] {s t b : Set E} (P : ι → E → F → Prop)
     (g : t → ι → F) :
     (∀ i, ∃ u : E → F, DiffContOnCl 𝕜 u s ∧ (∀ w ∈ b, P i w (u w)) ∧
@@ -60,8 +64,8 @@ theorem forall_exists_diffContOnCl_iff [Fintype ι] {s t b : Set E} (P : ι → 
 
 end TauCeti
 
-/-- Precomposing with multiplication by `a`, for `‖a‖ ≤ 1`, preserves being differentiable on the
-ball `ball 0 R` and continuous on its closure. -/
+/-- Precomposing with multiplication by {lean}`a`, for $`\|a\| \le 1`, preserves being
+differentiable on the ball $`\operatorname{ball}(0, R)` and continuous on its closure. -/
 theorem DiffContOnCl.comp_const_mul {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f : 𝕜 → E} {R : ℝ}
     (hf : DiffContOnCl 𝕜 f (Metric.ball 0 R)) {a : 𝕜} (ha : ‖a‖ ≤ 1) :

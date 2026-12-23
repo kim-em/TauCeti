@@ -6,37 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Calculus.ACL.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Operations on `ACL` and `ACL^p` maps
+# Operations on $`\mathrm{ACL}` and $`\mathrm{ACL}^p` maps
 
-Let `Ω ⊆ ℝⁿ` and let `F`, `F'` be normed groups. The class of maps `u : ℝⁿ → F` that are `ACL` on
-`Ω` (`TauCeti.IsACLOn`) is stable under the pointwise operations, since the line function of a
-combination is the combination of the line functions (`TauCeti.lineFunction_add`, ...) and
-absolute continuity on an interval is stable under them:
+Let $`\Omega \subseteq \mathbb{R}^n` and let $`F`, $`F'` be normed groups. The class of maps
+$`u : \mathbb{R}^n \to F` that are $`\mathrm{ACL}` on $`\Omega` ({name}`TauCeti.IsACLOn`) is stable
+under the pointwise operations, since the line function of a combination is the combination of the
+line functions ({name}`TauCeti.lineFunction_add`, ...) and absolute continuity on an interval is
+stable under them:
 
-* sums, negatives and differences (`TauCeti.IsACLOn.add`, `TauCeti.IsACLOn.neg`,
-  `TauCeti.IsACLOn.sub`), and finite sums (`TauCeti.IsACLOn.sum`);
-* multiplication by a constant scalar (`TauCeti.IsACLOn.const_smul`), and by a scalar `ACL` map
-  (`TauCeti.IsACLOn.smul`), with scalars in a normed ring; hence linear combinations;
-* composition with maps `F → F'` Lipschitz on a set containing `u '' Ω`
-  (`LipschitzOnWith.comp_isACLOn`) or Lipschitz everywhere (`LipschitzWith.comp_isACLOn`), in
-  particular with continuous (semi)linear maps (`ContinuousLinearMap.comp_isACLOn`) and
-  isometries.
+* sums, negatives and differences ({forward}`TauCeti.IsACLOn.add`, {forward}`TauCeti.IsACLOn.neg`,
+  {forward}`TauCeti.IsACLOn.sub`), and finite sums ({forward}`TauCeti.IsACLOn.sum`);
+* multiplication by a constant scalar ({forward}`TauCeti.IsACLOn.const_smul`), and by a scalar
+  $`\mathrm{ACL}` map ({forward}`TauCeti.IsACLOn.smul`), with scalars in a normed ring; hence linear
+  combinations;
+* composition with maps $`F \to F'` Lipschitz on a set containing $`u '' \Omega`
+  ({forward}`LipschitzOnWith.comp_isACLOn`) or Lipschitz everywhere
+  ({forward}`LipschitzWith.comp_isACLOn`), in particular with continuous (semi)linear maps
+  ({forward}`ContinuousLinearMap.comp_isACLOn`) and isometries.
 
-Constant maps, in particular the zero map, are `ACL` on every set (`TauCeti.isACLOn_const`,
-`TauCeti.isACLOn_zero`).
+Constant maps, in particular the zero map, are $`\mathrm{ACL}` on every set
+({forward}`TauCeti.isACLOn_const`, {forward}`TauCeti.isACLOn_zero`).
 
-For `F`, `F'` real normed spaces, the operations that commute with the formal derivative pointwise
-(`TauCeti.formalDeriv_const`, `TauCeti.formalDeriv_zero`, `TauCeti.formalDeriv_const_smul`,
-`TauCeti.formalDeriv_neg`, `ContinuousLinearEquiv.comp_formalDeriv`) also preserve the class
-`ACL^p` (`TauCeti.IsACLpOn`): constant maps, in particular the zero map
-(`TauCeti.isACLpOn_const`, `TauCeti.isACLpOn_zero`), multiplication by a real constant
-(`TauCeti.IsACLpOn.const_smul`), negation (`TauCeti.IsACLpOn.neg`) and composition with a
-continuous linear equivalence (`ContinuousLinearEquiv.comp_isACLpOn`). For sums and compositions
-with continuous linear maps that are not equivalences, the closure of `ACL^p` needs the
-almost-everywhere existence of the partial derivatives of an `ACL` map into a finite-dimensional
-space.
+For $`F`, $`F'` real normed spaces, the operations that commute with the formal derivative pointwise
+({name}`TauCeti.formalDeriv_const`, {name}`TauCeti.formalDeriv_zero`,
+{name}`TauCeti.formalDeriv_const_smul`, {name}`TauCeti.formalDeriv_neg`,
+{name}`ContinuousLinearEquiv.comp_formalDeriv`) also preserve the class $`\mathrm{ACL}^p`
+({name}`TauCeti.IsACLpOn`): constant maps, in particular the zero map
+({forward}`TauCeti.isACLpOn_const`, {forward}`TauCeti.isACLpOn_zero`), multiplication by a real
+constant ({forward}`TauCeti.IsACLpOn.const_smul`), negation ({forward}`TauCeti.IsACLpOn.neg`) and
+composition with a continuous linear equivalence ({forward}`ContinuousLinearEquiv.comp_isACLpOn`).
+For sums and compositions with continuous linear maps that are not equivalences, the closure of
+$`\mathrm{ACL}^p` needs the almost-everywhere existence of the partial derivatives of an
+$`\mathrm{ACL}` map into a finite-dimensional space.
 -/
 
 public section
@@ -51,15 +57,15 @@ namespace TauCeti
 variable {n : ℕ} {F F' : Type*} [NormedAddCommGroup F] [NormedAddCommGroup F']
   {u v : EuclideanSpace ℝ (Fin n) → F} {Ω : Set (EuclideanSpace ℝ (Fin n))}
 
-/-- Constant maps are `ACL` on every set. -/
+/-- Constant maps are $`\mathrm{ACL}` on every set. -/
 theorem isACLOn_const (c : F) : IsACLOn (fun _ : EuclideanSpace ℝ (Fin n) ↦ c) Ω :=
   (LocallyLipschitz.const c).locallyLipschitzOn.isACLOn
 
-/-- The zero map is `ACL` on every set. -/
+/-- The zero map is $`\mathrm{ACL}` on every set. -/
 theorem isACLOn_zero : IsACLOn (0 : EuclideanSpace ℝ (Fin n) → F) Ω :=
   isACLOn_const 0
 
-/-- The sum of two maps `ACL` on `Ω` is `ACL` on `Ω`. -/
+/-- The sum of two maps $`\mathrm{ACL}` on {lean}`Ω` is $`\mathrm{ACL}` on {lean}`Ω`. -/
 theorem IsACLOn.add (hu : IsACLOn u Ω) (hv : IsACLOn v Ω) : IsACLOn (u + v) Ω where
   continuousOn := hu.continuousOn.add hv.continuousOn
   ae_absolutelyContinuousOnInterval a b hab hQ i := by
@@ -68,7 +74,7 @@ theorem IsACLOn.add (hu : IsACLOn u Ω) (hv : IsACLOn v Ω) : IsACLOn (u + v) Ω
     rw [lineFunction_add]
     exact hux.add hvx
 
-/-- The negative of a map `ACL` on `Ω` is `ACL` on `Ω`. -/
+/-- The negative of a map $`\mathrm{ACL}` on {lean}`Ω` is $`\mathrm{ACL}` on {lean}`Ω`. -/
 theorem IsACLOn.neg (hu : IsACLOn u Ω) : IsACLOn (-u) Ω where
   continuousOn := hu.continuousOn.neg
   ae_absolutelyContinuousOnInterval a b hab hQ i := by
@@ -76,11 +82,11 @@ theorem IsACLOn.neg (hu : IsACLOn u Ω) : IsACLOn (-u) Ω where
     rw [lineFunction_neg]
     exact hux.neg
 
-/-- The difference of two maps `ACL` on `Ω` is `ACL` on `Ω`. -/
+/-- The difference of two maps $`\mathrm{ACL}` on {lean}`Ω` is $`\mathrm{ACL}` on {lean}`Ω`. -/
 theorem IsACLOn.sub (hu : IsACLOn u Ω) (hv : IsACLOn v Ω) : IsACLOn (u - v) Ω := by
   simpa [sub_eq_add_neg] using hu.add hv.neg
 
-/-- A finite sum of maps `ACL` on `Ω` is `ACL` on `Ω`. -/
+/-- A finite sum of maps $`\mathrm{ACL}` on {lean}`Ω` is $`\mathrm{ACL}` on {lean}`Ω`. -/
 theorem IsACLOn.sum {ι : Type*} {s : Finset ι} {w : ι → EuclideanSpace ℝ (Fin n) → F}
     (hw : ∀ k ∈ s, IsACLOn (w k) Ω) : IsACLOn (∑ k ∈ s, w k) Ω := by
   classical
@@ -91,7 +97,7 @@ theorem IsACLOn.sum {ι : Type*} {s : Finset ι} {w : ι → EuclideanSpace ℝ 
     exact (hw k (Finset.mem_insert_self k s)).add
       (ih fun j hj ↦ hw j (Finset.mem_insert_of_mem hj))
 
-/-- A constant multiple of a map `ACL` on `Ω` is `ACL` on `Ω`. -/
+/-- A constant multiple of a map $`\mathrm{ACL}` on {lean}`Ω` is $`\mathrm{ACL}` on {lean}`Ω`. -/
 theorem IsACLOn.const_smul {M : Type*} [SeminormedRing M] [Module M F] [NormSMulClass M F]
     (hu : IsACLOn u Ω) (c : M) : IsACLOn (c • u) Ω where
   continuousOn := hu.continuousOn.const_smul c
@@ -100,7 +106,8 @@ theorem IsACLOn.const_smul {M : Type*} [SeminormedRing M] [Module M F] [NormSMul
     rw [lineFunction_const_smul]
     exact hux.const_smul c
 
-/-- The product of a scalar map `ACL` on `Ω` and a map `ACL` on `Ω` is `ACL` on `Ω`. -/
+/-- The product of a scalar map $`\mathrm{ACL}` on {lean}`Ω` and a map $`\mathrm{ACL}` on {lean}`Ω`
+is $`\mathrm{ACL}` on {lean}`Ω`. -/
 theorem IsACLOn.smul {M : Type*} [NormedRing M] [Module M F] [NormSMulClass M F]
     {g : EuclideanSpace ℝ (Fin n) → M} (hg : IsACLOn g Ω) (hu : IsACLOn u Ω) :
     IsACLOn (g • u) Ω where
@@ -111,8 +118,8 @@ theorem IsACLOn.smul {M : Type*} [NormedRing M] [Module M F] [NormSMulClass M F]
     rw [lineFunction_smul]
     exact hgx.smul hux
 
-/-- The composition of a map `ACL` on `Ω` with a map Lipschitz on a set containing `u '' Ω` is
-`ACL` on `Ω`. -/
+/-- The composition of a map $`\mathrm{ACL}` on {lean}`Ω` with a map Lipschitz on a set containing
+$`u '' \Omega` is $`\mathrm{ACL}` on {lean}`Ω`. -/
 theorem _root_.LipschitzOnWith.comp_isACLOn {L : F → F'} {K : ℝ≥0} {t : Set F}
     (hL : LipschitzOnWith K L t) (hut : MapsTo u Ω t) (hu : IsACLOn u Ω) :
     IsACLOn (L ∘ u) Ω where
@@ -126,50 +133,53 @@ theorem _root_.LipschitzOnWith.comp_isACLOn {L : F → F'} {K : ℝ≥0} {t : Se
     rw [lineFunction_apply]
     exact hut (hQ (add_sub_smul_single_mem_coordinateBox hx hs))
 
-/-- The composition of a map `ACL` on `Ω` with a Lipschitz map is `ACL` on `Ω`. -/
+/-- The composition of a map $`\mathrm{ACL}` on {lean}`Ω` with a Lipschitz map is $`\mathrm{ACL}` on
+{lean}`Ω`. -/
 theorem _root_.LipschitzWith.comp_isACLOn {L : F → F'} {K : ℝ≥0} (hL : LipschitzWith K L)
     (hu : IsACLOn u Ω) : IsACLOn (L ∘ u) Ω :=
   hL.lipschitzOnWith.comp_isACLOn (mapsTo_univ u Ω) hu
 
-/-- The composition of a map `ACL` on `Ω` with a continuous semilinear map is `ACL` on `Ω`. -/
+/-- The composition of a map $`\mathrm{ACL}` on {lean}`Ω` with a continuous semilinear map is
+$`\mathrm{ACL}` on {lean}`Ω`. -/
 theorem _root_.ContinuousLinearMap.comp_isACLOn {𝕜 𝕜' : Type*} [NontriviallyNormedField 𝕜]
     [NontriviallyNormedField 𝕜'] {σ : 𝕜 →+* 𝕜'} [RingHomIsometric σ] [NormedSpace 𝕜 F]
     [NormedSpace 𝕜' F'] (L : F →SL[σ] F') (hu : IsACLOn u Ω) :
     IsACLOn (L ∘ u) Ω :=
   L.lipschitzWith.comp_isACLOn hu
 
-/-! ### `ACL^p` maps -/
+/-! ## $`\mathrm{ACL}^p` maps -/
 
 section ACLp
 
 variable [NormedSpace ℝ F] [NormedSpace ℝ F'] {p : ENNReal}
 
-/-- Constant maps are `ACL^p` on every set, for every exponent. -/
+/-- Constant maps are $`\mathrm{ACL}^p` on every set, for every exponent. -/
 theorem isACLpOn_const (c : F) : IsACLpOn (fun _ : EuclideanSpace ℝ (Fin n) ↦ c) p Ω where
   isACLOn := isACLOn_const c
   memLp_formalDeriv _ _ _ := by
     rw [formalDeriv_const]
     exact MemLp.zero (ε := EuclideanSpace ℝ (Fin n) →L[ℝ] F)
 
-/-- The zero map is `ACL^p` on every set, for every exponent. -/
+/-- The zero map is $`\mathrm{ACL}^p` on every set, for every exponent. -/
 theorem isACLpOn_zero : IsACLpOn (0 : EuclideanSpace ℝ (Fin n) → F) p Ω :=
   isACLpOn_const 0
 
-/-- A real multiple of an `ACL^p` map is `ACL^p`. -/
+/-- A real multiple of an $`\mathrm{ACL}^p` map is $`\mathrm{ACL}^p`. -/
 theorem IsACLpOn.const_smul (hu : IsACLpOn u p Ω) (c : ℝ) : IsACLpOn (c • u) p Ω where
   isACLOn := hu.isACLOn.const_smul c
   memLp_formalDeriv K hKΩ hK := by
     rw [formalDeriv_const_smul]
     exact (hu.memLp_formalDeriv K hKΩ hK).const_smul c
 
-/-- The negative of an `ACL^p` map is `ACL^p`. -/
+/-- The negative of an $`\mathrm{ACL}^p` map is $`\mathrm{ACL}^p`. -/
 theorem IsACLpOn.neg (hu : IsACLpOn u p Ω) : IsACLpOn (-u) p Ω where
   isACLOn := hu.isACLOn.neg
   memLp_formalDeriv K hKΩ hK := by
     rw [formalDeriv_neg]
     exact (hu.memLp_formalDeriv K hKΩ hK).neg
 
-/-- The composition of an `ACL^p` map with a continuous linear equivalence is `ACL^p`. -/
+/-- The composition of an $`\mathrm{ACL}^p` map with a continuous linear equivalence is
+$`\mathrm{ACL}^p`. -/
 theorem _root_.ContinuousLinearEquiv.comp_isACLpOn (L : F ≃L[ℝ] F') (hu : IsACLpOn u p Ω) :
     IsACLpOn (L ∘ u) p Ω where
   isACLOn := (L : F →L[ℝ] F').comp_isACLOn hu.isACLOn

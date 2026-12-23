@@ -10,36 +10,42 @@ public import Mathlib.Topology.UniformSpace.UniformConvergence
 import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Prod
 import TauCeti.Topology.UniformSpace.HeineCantor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Convergence in `Cⁱ` of the slices of a smooth map
+# Convergence in $`C^i` of the slices of a smooth map
 
-Let `f : P × E → F` be `C^i` on an open set `D` containing `{a₀} × K` for a compact `K`. Its slices
-`x ↦ f (a, x)` then converge to `x ↦ f (a₀, x)` together with their first `i` derivatives,
-uniformly on `K`, as `a → a₀`: the derivatives of the slices are the partial derivatives of `f`
-(`ContDiffAt.iteratedFDeriv_prod_right`), which are jointly continuous, and joint continuity along
-`{a₀} × K` gives uniform convergence on `K` (`IsCompact.tendstoUniformlyOn_of_continuousAt`).
+Let $`f : P \times E \to F` be $`C^i` on an open set $`D` containing $`\{a_0\} \times K` for a
+compact $`K`. Its slices $`x \mapsto f (a, x)` then converge to $`x \mapsto f (a_0, x)` together
+with their first $`i` derivatives, uniformly on $`K`, as $`a \to a_0`: the derivatives of the slices
+are the partial derivatives of $`f` ({name}`ContDiffAt.iteratedFDeriv_prod_right`), which are
+jointly continuous, and joint continuity along $`\{a_0\} \times K` gives uniform convergence on $`K`
+({name}`IsCompact.tendstoUniformlyOn_of_continuousAt`).
 
-The statement is phrased for a family `g a` that only agrees with the slices of `f` on `D`. This is
-how it is used for rescaled families: `g a` is defined for every parameter but is a singular
-expression in `a`, such as a quotient by `a`, and Hadamard's lemma rewrites it as the slice of a
-map `f` that is smooth in `(a, x)` jointly, including at `a = a₀`.
+The statement is phrased for a family $`g(a)` that only agrees with the slices of $`f` on $`D`. This
+is how it is used for rescaled families: $`g(a)` is defined for every parameter but is a singular
+expression in $`a`, such as a quotient by $`a`, and Hadamard's lemma rewrites it as the slice of a
+map $`f` that is smooth in $`(a, x)` jointly, including at $`a = a_0`.
 
-If `f` has one more derivative, the convergence has rate `O(‖a - a₀‖)`: the `i`-th derivatives of
-the slices are the values of a map `Φ` that is `C¹` on `D`, the derivative of `Φ` is bounded near
-the compact set `{a₀} × K`, and the mean value inequality along the segment from `(a₀, x)` to
-`(a, x)` bounds the difference of the slices at `x` by that bound times `‖a - a₀‖`. This is stated
-over `ℝ`, where the mean value inequality holds.
+If $`f` has one more derivative, the convergence has rate $`O(\|a - a_0\|)`: the $`i`-th derivatives
+of the slices are the values of a map $`\Phi` that is $`C^1` on $`D`, the derivative of $`\Phi` is
+bounded near the compact set $`\{a_0\} \times K`, and the mean value inequality along the segment
+from $`(a_0, x)` to $`(a, x)` bounds the difference of the slices at $`x` by that bound times
+$`\|a - a_0\|`. This is stated over $`\mathbb{R}`, where the mean value inequality holds.
 
 ## Main results
 
-* `ContDiffOn.tendstoUniformlyOn_iteratedFDeriv_slice`: the `i`-th derivatives of `g a` converge
-  uniformly on `K` to those of `x ↦ f (a₀, x)` along any filter `l ≤ 𝓝 a₀`.
-* `ContDiffOn.exists_forall_norm_iteratedFDeriv_slice_sub_le`: if `f` is `C^(i+1)`, they converge
-  at rate `O(‖a - a₀‖)`, uniformly on `K`.
-* `TauCeti.norm_iteratedFDeriv_slice_sub_le`: the global form with an explicit constant. If the
-  derivatives of order at most `N + 1` of a `C^(N+1)` map `a` on `P × E` are bounded by `S`, then
-  the derivatives of order `j ≤ N` of `y ↦ a (x, y) - a (0, y)` are bounded by `S * ‖x‖`.
+* {forward}`ContDiffOn.tendstoUniformlyOn_iteratedFDeriv_slice`: the $`i`-th derivatives of $`g(a)`
+  converge uniformly on $`K` to those of $`x \mapsto f (a_0, x)` along any filter
+  $`l \le \mathcal{N} a_0`.
+* {forward}`ContDiffOn.exists_forall_norm_iteratedFDeriv_slice_sub_le`: if $`f` is $`C^{i+1}`, they
+  converge at rate $`O(\|a - a_0\|)`, uniformly on $`K`.
+* {forward}`TauCeti.norm_iteratedFDeriv_slice_sub_le`: the global form with an explicit constant. If
+  the derivatives of order at most $`N + 1` of a $`C^{N+1}` map $`a` on $`P \times E` are bounded by
+  $`S`, then the derivatives of order $`j \le N` of $`y \mapsto a (x, y) - a (0, y)` are bounded by
+  $`S \cdot \|x\|`.
 -/
 
 public section
@@ -55,10 +61,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Uniform convergence of the derivatives of slices.** Let `f` be `C^i` on an open set
-`D ⊆ P × E` containing `{a₀} × K` for a compact `K`, and let `g a` agree with the slice
-`x ↦ f (a, x)` wherever `(a, x) ∈ D`, for `a` eventually along a filter `l ≤ 𝓝 a₀`. Then the
-`i`-th derivatives of `g a` converge to those of `x ↦ f (a₀, x)` uniformly on `K` along `l`. -/
+/-- *Uniform convergence of the derivatives of slices.* Let {lean}`f` be $`C^i` on an open set
+$`D \subseteq P \times E` containing $`\{a_0\} \times K` for a compact {lean}`K`, and let $`g(a)`
+agree with the slice $`x \mapsto f (a, x)` wherever $`(a, x) \in D`, for $`a` eventually along a
+filter {lean}`l ≤ 𝓝 a₀`. Then the {lean}`i`-th derivatives of $`g(a)` converge to those of
+$`x \mapsto f (a_0, x)` uniformly on {lean}`K` along {lean}`l`. -/
 theorem tendstoUniformlyOn_iteratedFDeriv_slice {f : P × E → F} {D : Set (P × E)} {i : ℕ}
     (hf : ContDiffOn 𝕜 i f D) (hD : IsOpen D) {a₀ : P} {K : Set E} (hK : IsCompact K)
     (hKD : ∀ x ∈ K, (a₀, x) ∈ D) {l : Filter P} (hl : l ≤ 𝓝 a₀) {g : P → E → F}
@@ -97,11 +104,12 @@ variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **The rate of convergence of the derivatives of slices.** Let `f` be `C^(i+1)` on an open set
-`D ⊆ P × E` containing `{a₀} × K` for a compact `K`, and let `g a` agree with the slice
-`x ↦ f (a, x)` wherever `(a, x) ∈ D`, for `a` eventually along a filter `l ≤ 𝓝 a₀`. Then there is
-a constant `C` such that, for `a` eventually along `l`, the `i`-th derivatives of `g a` differ from
-those of `x ↦ f (a₀, x)` by at most `C ‖a - a₀‖` at every point of `K`. -/
+/-- *The rate of convergence of the derivatives of slices.* Let {lean}`f` be $`C^{i+1}` on an open
+set $`D \subseteq P \times E` containing $`\{a_0\} \times K` for a compact {lean}`K`, and let
+$`g(a)` agree with the slice $`x \mapsto f (a, x)` wherever $`(a, x) \in D`, for $`a` eventually
+along a filter {lean}`l ≤ 𝓝 a₀`. Then there is a constant $`C` such that, for $`a` eventually along
+{lean}`l`, the {lean}`i`-th derivatives of $`g(a)` differ from those of $`x \mapsto f (a_0, x)` by
+at most $`C \|a - a_0\|` at every point of {lean}`K`. -/
 theorem exists_forall_norm_iteratedFDeriv_slice_sub_le {f : P × E → F} {D : Set (P × E)} {i : ℕ}
     (hf : ContDiffOn ℝ (i + 1) f D) (hD : IsOpen D) {a₀ : P} {K : Set E} (hK : IsCompact K)
     (hKD : ∀ x ∈ K, (a₀, x) ∈ D) {l : Filter P} (hl : l ≤ 𝓝 a₀) {g : P → E → F}
@@ -165,10 +173,10 @@ end ContDiffOn
 
 namespace TauCeti
 
-/-- **Lipschitz dependence of the derivatives of slices, with explicit constant.** If the
-derivatives of order at most `N + 1` of a `C^(N+1)` map `a : P × E → V` are bounded by `S`
-everywhere, then for `j ≤ N` the `j`-th derivative of `y ↦ a (x, y) - a (0, y)` is bounded by
-`S * ‖x‖`. -/
+/-- *Lipschitz dependence of the derivatives of slices, with explicit constant.* If the derivatives
+of order at most $`N + 1` of a $`C^{N+1}` map $`a : P \times E \to V` are bounded by {lean}`S`
+everywhere, then for $`j \le N` the {lean}`j`-th derivative of $`y \mapsto a (x, y) - a (0, y)` is
+bounded by $`S \cdot \|x\|`. -/
 theorem norm_iteratedFDeriv_slice_sub_le {P E V : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup V] [NormedSpace ℝ V]
     {a : P × E → V} {N j : ℕ} (ha : ContDiff ℝ (N + 1 : ℕ) a) {S : ℝ}

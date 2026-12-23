@@ -17,6 +17,8 @@ import TauCeti.Analysis.InnerProductSpace.NormDet.Basic
 import TauCeti.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Analysis.Calculus.Deriv.Slope
 
+set_option doc.verso true
+
 /-!
 # Differentiability of norm determinant powers
 

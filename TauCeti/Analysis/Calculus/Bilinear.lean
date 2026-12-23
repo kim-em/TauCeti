@@ -12,60 +12,69 @@ public import TauCeti.Analysis.Normed.Operator.Bilinear
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 import TauCeti.Analysis.Calculus.SecondDerivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of maps built from a continuous bilinear map
 
-The quadratic map `z ↦ B z z` attached to a continuous bilinear map `B : E →L[𝕜] E →L[𝕜] F` is
-smooth, with derivative at `y` the polarization `B.flip y + B y` of `B` evaluated at `y`; since
-that derivative is linear in `y`, the second derivative is the constant continuous linear map
-`B.flip + B`. This is the derivative computation behind the local model of a nondegenerate
-critical point, but it depends on nothing beyond the bilinear chain rule
-`ContinuousLinearMap.hasStrictFDerivAt_of_bilinear` and the smoothness of bounded bilinear maps.
+The quadratic map $`z \mapsto B z z` attached to a continuous bilinear map
+$`B \colon E \to_{L[\Bbbk]} E \to_{L[\Bbbk]} F` is smooth, with derivative at $`y` the
+polarization $`B(\cdot, y) + B(y, \cdot)` of $`B` evaluated at $`y`; since that derivative is
+linear in $`y`, the second derivative is the constant continuous linear map
+{name}`ContinuousLinearMap.flip` of $`B`, plus $`B`. This is the derivative computation
+behind the local model of a nondegenerate critical point, but it depends on nothing beyond the
+bilinear chain rule {name}`ContinuousLinearMap.hasStrictFDerivAt_of_bilinear` and the smoothness of
+bounded bilinear maps.
 
-The same chain rule differentiates the pairing `y ↦ B (u y) (∂_w u y)` of a `C²` map `u` with one
-of its directional derivatives, the one-form `x ↦ B x` pulled back along `u` and evaluated in the
-direction `w`; its derivative involves the second derivative of `u`. Along a curve, it shows that a
-pairing `s ↦ B (u s) (v s)` which is constant has vanishing derivative `B u' v + B u v'`.
+The same chain rule differentiates the pairing $`y \mapsto B(u(y), \partial_w u(y))` of a $`C^2` map
+$`u` with one of its directional derivatives, the one-form $`x \mapsto B x` pulled back along $`u`
+and evaluated in the direction $`w`; its derivative involves the second derivative of $`u`. Along a
+curve, it shows that a pairing $`s \mapsto B(u(s), v(s))` which is constant has vanishing derivative
+$`B(u', v) + B(u, v')`.
 
 ## Main results
 
-* `ContinuousLinearMap.contDiff_apply_self`: `z ↦ B z z` is `C^n` for every `n`, and its
-  corollary `ContinuousLinearMap.differentiable_apply_self`.
-* `ContinuousLinearMap.hasStrictFDerivAt_apply_self`: `z ↦ B z z` is strictly
-  differentiable at `y`, with derivative the polarization of `B` evaluated at `y`.
-* `ContinuousLinearMap.hasFDerivAt_apply_self`, and its `fderiv` form
-  `ContinuousLinearMap.fderiv_apply_self`.
-* `ContinuousLinearMap.hasFDerivAt_apply_self_div_two_of_symm`: for a symmetric scalar form `B`,
-  the quadratic function `z ↦ B z z / 2` has derivative `B y` at `y`, and its `fderiv` form
-  `ContinuousLinearMap.fderiv_apply_self_div_two_of_symm`.
-* `ContinuousLinearMap.fderiv_fderiv_apply_self`: the second derivative of `z ↦ B z z` is
-  the constant `B.flip + B`.
-* `ContinuousLinearMap.hasFDerivAt_bilinear_fderiv_apply`: the derivative of
-  `y ↦ B (u y) (∂_w u y)` at a point where `u` is `C²`.
-* `ContinuousLinearMap.contDiffAt_bilinear_fderiv_apply`: `y ↦ B (u y) (∂_w u y)` is `C^n` at a
-  point where `u` is `C^(n+1)`.
-* `ContinuousLinearMap.apply_add_apply_eq_zero_of_const`: if `s ↦ B (u s) (v s)` is constant, then
-  `B u' (v t) + B (u t) v' = 0`.
-* `ContinuousLinearMap.contDiff_precomp_comp`: the pullback `(v, w) ↦ B (L v) (L w)` of a
-  continuous bilinear map `B` along a continuous linear map `L` depends smoothly on `(B, L)`.
-* `ContDiffOn.clm_bilinearComp`: the pullback `B x (L₁ x ·) (L₂ x ·)` of a smooth family of
-  bilinear maps along smooth families of linear maps is smooth.
-* `DifferentiableAt.clm_bilinearComp`: a bilinear pullback of differentiable families is
+* {forward}`ContinuousLinearMap.contDiff_apply_self`: $`z \mapsto B z z` is $`C^n` for every $`n`,
+  and its corollary {forward}`ContinuousLinearMap.differentiable_apply_self`.
+* {forward}`ContinuousLinearMap.hasStrictFDerivAt_apply_self`: $`z \mapsto B z z` is strictly
+  differentiable at $`y`, with derivative the polarization of $`B` evaluated at $`y`.
+* {forward}`ContinuousLinearMap.hasFDerivAt_apply_self`, and its {name}`fderiv` form
+  {forward}`ContinuousLinearMap.fderiv_apply_self`.
+* {forward}`ContinuousLinearMap.hasFDerivAt_apply_self_div_two_of_symm`: for a symmetric scalar form
+  $`B`, the quadratic function $`z \mapsto B z z / 2` has derivative $`B(y)` at $`y`, and its
+  {name}`fderiv` form {forward}`ContinuousLinearMap.fderiv_apply_self_div_two_of_symm`.
+* {forward}`ContinuousLinearMap.fderiv_fderiv_apply_self`: the second derivative of
+  $`z \mapsto B z z` is the constant {name}`ContinuousLinearMap.flip` of $`B`, plus $`B`.
+* {forward}`ContinuousLinearMap.hasFDerivAt_bilinear_fderiv_apply`: the derivative of
+  $`y \mapsto B(u(y), \partial_w u(y))` at a point where $`u` is $`C^2`.
+* {forward}`ContinuousLinearMap.contDiffAt_bilinear_fderiv_apply`:
+  $`y \mapsto B(u(y), \partial_w u(y))` is $`C^n` at a point where $`u` is $`C^{n+1}`.
+* {forward}`ContinuousLinearMap.apply_add_apply_eq_zero_of_const`: if $`s \mapsto B(u(s), v(s))` is
+  constant, then $`B(u', v(t)) + B(u(t), v') = 0`.
+* {forward}`ContinuousLinearMap.contDiff_precomp_comp`: the pullback $`(v, w) \mapsto B(L(v), L(w))`
+  of a continuous bilinear map $`B` along a continuous linear map $`L` depends smoothly on
+  $`(B, L)`.
+* {forward}`ContDiffOn.clm_bilinearComp`: the pullback $`B(x, L_1(x, \cdot), L_2(x, \cdot))` of a
+  smooth family of bilinear maps along smooth families of linear maps is smooth.
+* {forward}`DifferentiableAt.clm_bilinearComp`: a bilinear pullback of differentiable families is
   differentiable at the point.
-* `DifferentiableAt.fderiv_apply_of_bilinear_pullback`: differentiating the pullback of a varying
-  bilinear form by the derivative of a map produces two Hessian terms.
-* `ContinuousLinearMap.continuous_bilinearComp`: `B.bilinearComp L₁ L₂` is jointly continuous in
-  `(B, L₁, L₂)`, and its family form `ContinuousAt.clm_bilinearComp`.
-* `ContinuousLinearMap.iteratedFDeriv_pullbackBilinL_comp`: the iterated derivatives of a family
-  of bilinear maps, read along `u` and pulled back along `u`, are those of the family, taken in
-  the directions of the images under `u` and pulled back along `u`.
-* `ContinuousLinearMap.apply_self_fderiv_eq_of_eventuallyEq`: a local map fixing zero and
+* {forward}`DifferentiableAt.fderiv_apply_of_bilinear_pullback`: differentiating the pullback of a
+  varying bilinear form by the derivative of a map produces two Hessian terms.
+* {forward}`ContinuousLinearMap.continuous_bilinearComp`: $`(v, w) \mapsto B(L_1(v), L_2(w))` is
+  jointly continuous in $`(B, L_1, L_2)`, and its family form
+  {forward}`ContinuousAt.clm_bilinearComp`.
+* {forward}`ContinuousLinearMap.iteratedFDeriv_pullbackBilinL_comp`: the iterated derivatives of a
+  family of bilinear maps, read along $`u` and pulled back along $`u`, are those of the family,
+  taken in the directions of the images under $`u` and pulled back along $`u`.
+* {forward}`ContinuousLinearMap.apply_self_fderiv_eq_of_eventuallyEq`: a local map fixing zero and
   preserving quadratic functions has a derivative preserving those quadratic functions.
-* `ContinuousAt.hasFDerivAt_clm_apply_zero`: evaluating a family `A q` of continuous linear maps,
-  continuous at `p`, on a vector `x` is differentiable at `(0, p)`, with no differentiability in
-  `q`. For instance, the tube `(u, t) ↦ γ t + A t u` around a curve `γ`, built from a merely
-  continuous frame `A t` of normal vectors, is differentiable along the curve.
+* {forward}`ContinuousAt.hasFDerivAt_clm_apply_zero`: evaluating a family $`A(q)` of continuous
+  linear maps, continuous at $`p`, on a vector $`x` is differentiable at $`(0, p)`, with no
+  differentiability in $`q`. For instance, the tube $`(u, t) \mapsto \gamma t + A t u` around a
+  curve $`\gamma`, built from a merely continuous frame $`A(t)` of normal vectors, is differentiable
+  along the curve.
 
 ## References
 
@@ -84,8 +93,8 @@ variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
   {n : WithTop ℕ∞}
 
 
-/-- Differentiate `w ↦ B w.1 w.2 w.2` on `E × F`, where `B` varies differentiably within
-`t` at `p.1` and is evaluated twice on the second coordinate. -/
+/-- Differentiate {lean}`fun w : E × F ↦ B w.1 w.2 w.2` on $`E \times F`, where {lean}`B` varies
+differentiably within {lean}`t` at {lean}`p.1` and is evaluated twice on the second coordinate. -/
 theorem _root_.HasFDerivWithinAt.comp_fst_clm_apply_snd_self {B : E → F →L[𝕜] F →L[𝕜] G}
     {B' : E →L[𝕜] F →L[𝕜] F →L[𝕜] G}
     {s : Set (E × F)} {t : Set E} {p : E × F} (hB : HasFDerivWithinAt B B' t p.1)
@@ -97,22 +106,27 @@ theorem _root_.HasFDerivWithinAt.comp_fst_clm_apply_snd_self {B : E → F →L[�
   ((hB.comp p hasFDerivWithinAt_fst hs).clm_apply hasFDerivWithinAt_snd).clm_apply
     hasFDerivWithinAt_snd
 
-/-- The map `z ↦ B z z` attached to a continuous bilinear map `B` is `C^n` for every `n`. -/
+/-- The map $`z \mapsto B z z` attached to a continuous bilinear map {lean}`B` is $`C^n` for every
+{lean}`n`. -/
 theorem _root_.ContinuousLinearMap.contDiff_apply_self (B : E →L[𝕜] E →L[𝕜] F) : ContDiff 𝕜 n
     (fun z ↦ B z z) :=
   B.isBoundedBilinearMap.contDiff.comp₂ contDiff_id contDiff_id
 
-/-- The map `z ↦ B z z` attached to a continuous bilinear map `B` is differentiable. -/
+/-- The map $`z \mapsto B z z` attached to a continuous bilinear map {lean}`B` is differentiable. -/
 theorem _root_.ContinuousLinearMap.differentiable_apply_self (B : E →L[𝕜] E →L[𝕜] F) :
     Differentiable 𝕜 (fun z ↦ B z z) :=
   (ContinuousLinearMap.contDiff_apply_self (n := 1) B).differentiable one_ne_zero
 
-/-- A symmetric continuous form that is linear over `𝕜` in its first argument and linear over
-`𝕜'` in its second is `𝕜'`-bilinear, so its diagonal is differentiable over `𝕜'`.
-Adapted from `New.differentiable_of_symm` in
-`src/Lib/Shimura/ComplexTheta/AppellHumbertData.lean` in grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC). -/
+/-- A symmetric continuous form that is linear over {lean}`𝕜` in its first argument and linear over
+{lean}`𝕜'` in its second is {lean}`𝕜'`-bilinear, so its diagonal is differentiable over {lean}`𝕜'`.
+Adapted from the source's lemma New.differentiable_of_symm in
+[src/Lib/Shimura/ComplexTheta/AppellHumbertData.lean][AppellHumbertData] in grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC).
+
+[AppellHumbertData]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ComplexTheta/AppellHumbertData.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+-/
 theorem _root_.ContinuousLinearMap.differentiable_apply_self_of_symm
     {𝕜' : Type*} [NontriviallyNormedField 𝕜'] [NormedAlgebra 𝕜 𝕜']
     [NormedSpace 𝕜' E] [NormedSpace 𝕜' F] [IsScalarTower 𝕜 𝕜' F]
@@ -123,8 +137,9 @@ theorem _root_.ContinuousLinearMap.differentiable_apply_self_of_symm
     rw [hQ (c • u) v, map_smul, hQ v u, _root_.smul_apply]
   exact ({ Q with map_smul' := h_smul } : E →L[𝕜'] E →L[𝕜'] F).differentiable_apply_self
 
-/-- The map `z ↦ B z z` attached to a continuous bilinear map `B` is strictly differentiable at
-`y`, with derivative the polarization of `B` evaluated at `y`. -/
+/-- The map $`z \mapsto B z z` attached to a continuous bilinear map {lean}`B` is strictly
+differentiable at {lean}`y`, with derivative the polarization of {lean}`B` evaluated at {lean}`y`.
+-/
 theorem _root_.ContinuousLinearMap.hasStrictFDerivAt_apply_self (B : E →L[𝕜] E →L[𝕜] F) (y : E) :
     HasStrictFDerivAt (fun z ↦ B z z) (B.flip y + B y) y := by
   have h : HasStrictFDerivAt (fun z ↦ B z z)
@@ -135,20 +150,20 @@ theorem _root_.ContinuousLinearMap.hasStrictFDerivAt_apply_self (B : E →L[𝕜
   ext v
   simp [add_comm]
 
-/-- The map `z ↦ B z z` attached to a continuous bilinear map `B` is differentiable at `y`, with
-derivative the polarization of `B` evaluated at `y`. -/
+/-- The map $`z \mapsto B z z` attached to a continuous bilinear map {lean}`B` is differentiable at
+{lean}`y`, with derivative the polarization of {lean}`B` evaluated at {lean}`y`. -/
 theorem _root_.ContinuousLinearMap.hasFDerivAt_apply_self (B : E →L[𝕜] E →L[𝕜] F) (y : E) :
     HasFDerivAt (fun z ↦ B z z) (B.flip y + B y) y :=
   (ContinuousLinearMap.hasStrictFDerivAt_apply_self B y).hasFDerivAt
 
-/-- At `y`, the differential of `z ↦ B z z` is `B.flip y + B y`. -/
+/-- At {lean}`y`, the differential of $`z \mapsto B z z` is {lean}`B.flip y + B y`. -/
 @[simp]
 theorem _root_.ContinuousLinearMap.fderiv_apply_self (B : E →L[𝕜] E →L[𝕜] F) (y : E) :
     fderiv 𝕜 (fun z ↦ B z z) y = B.flip y + B y :=
   (ContinuousLinearMap.hasFDerivAt_apply_self B y).fderiv
 
-/-- For a symmetric continuous bilinear form `B` over a field of characteristic zero, the
-quadratic function `z ↦ B z z / 2` has derivative `B y` at `y`. -/
+/-- For a symmetric continuous bilinear form {lean}`B` over a field of characteristic zero, the
+quadratic function $`z \mapsto B z z / 2` has derivative {lean}`B y` at {lean}`y`. -/
 theorem _root_.ContinuousLinearMap.hasFDerivAt_apply_self_div_two_of_symm [CharZero 𝕜]
     (B : E →L[𝕜] E →L[𝕜] 𝕜) (hB : ∀ v w, B v w = B w v) (y : E) :
     HasFDerivAt (fun z ↦ B z z / 2) (B y) y := by
@@ -158,15 +173,15 @@ theorem _root_.ContinuousLinearMap.hasFDerivAt_apply_self_div_two_of_symm [CharZ
     simp [hB v y]
     ring
 
-/-- For a symmetric continuous bilinear form `B` over a field of characteristic zero, the
-differential of `z ↦ B z z / 2` at `y` is `B y`. -/
+/-- For a symmetric continuous bilinear form {lean}`B` over a field of characteristic zero, the
+differential of $`z \mapsto B z z / 2` at {lean}`y` is {lean}`B y`. -/
 @[simp]
 theorem _root_.ContinuousLinearMap.fderiv_apply_self_div_two_of_symm [CharZero 𝕜]
     (B : E →L[𝕜] E →L[𝕜] 𝕜) (hB : ∀ v w, B v w = B w v) (y : E) :
     fderiv 𝕜 (fun z ↦ B z z / 2) y = B y :=
   (B.hasFDerivAt_apply_self_div_two_of_symm hB y).fderiv
 
-/-- The second derivative of `z ↦ B z z` is the constant `B.flip + B`. -/
+/-- The second derivative of $`z \mapsto B z z` is the constant {lean}`B.flip + B`. -/
 @[simp]
 theorem _root_.ContinuousLinearMap.fderiv_fderiv_apply_self (B : E →L[𝕜] E →L[𝕜] F) (y : E) :
     fderiv 𝕜 (fderiv 𝕜 fun z ↦ B z z) y = B.flip + B := by
@@ -176,8 +191,8 @@ theorem _root_.ContinuousLinearMap.fderiv_fderiv_apply_self (B : E →L[𝕜] E 
   rw [hEq]
   exact (B.flip + B).fderiv
 
-/-- The derivative of `y ↦ B (u y) (∂_w u y)` in the direction `v`, at a point where `u` is `C²`,
-is `B (u) (∂_v ∂_w u) + B (∂_v u) (∂_w u)`. -/
+/-- The derivative of $`y \mapsto B(u(y), \partial_w u(y))` in the direction $`v`, at a point where
+{lean}`u` is $`C^2`, is $`B(u, \partial_v \partial_w u) + B(\partial_v u, \partial_w u)`. -/
 theorem _root_.ContinuousLinearMap.hasFDerivAt_bilinear_fderiv_apply (B : F →L[𝕜] F →L[𝕜] G)
     {u : E → F} {z : E} (hu : ContDiffAt 𝕜 2 u z) (w : E) :
     HasFDerivAt (fun y ↦ B (u y) (fderiv 𝕜 u y w))
@@ -186,15 +201,16 @@ theorem _root_.ContinuousLinearMap.hasFDerivAt_bilinear_fderiv_apply (B : F →L
   B.hasFDerivAt_of_bilinear (hu.differentiableAt (by norm_num)).hasFDerivAt
     (hu.hasFDerivAt_fderiv_apply le_rfl w)
 
-/-- If `u` is `C^(n+1)` at `z`, then `y ↦ B (u y) (∂_w u y)` is `C^n` at `z`. -/
+/-- If {lean}`u` is $`C^{n+1}` at {lean}`z`, then $`y \mapsto B(u(y), \partial_w u(y))` is $`C^n` at
+{lean}`z`. -/
 theorem _root_.ContinuousLinearMap.contDiffAt_bilinear_fderiv_apply (B : F →L[𝕜] F →L[𝕜] G)
     {u : E → F} {z : E} (hu : ContDiffAt 𝕜 (n + 1) u z) (w : E) :
     ContDiffAt 𝕜 n (fun y ↦ B (u y) (fderiv 𝕜 u y w)) z :=
   (B.contDiff.contDiffAt.comp z (hu.of_le le_self_add)).clm_apply
     ((hu.fderiv_right le_rfl).clm_apply contDiffAt_const)
 
-/-- If the pairing `s ↦ B (u s) (v s)` of two curves is constant, its derivative
-`B u' (v t) + B (u t) v'` vanishes. -/
+/-- If the pairing $`s \mapsto B(u(s), v(s))` of two curves is constant, its derivative
+{lean}`B u' (v t) + B (u t) v'` vanishes. -/
 theorem _root_.ContinuousLinearMap.apply_add_apply_eq_zero_of_const (B : E →L[𝕜] F →L[𝕜] G)
     {u : 𝕜 → E} {v : 𝕜 → F} {u' : E} {v' : F} {t : 𝕜} (hu : HasDerivAt u u' t)
     (hv : HasDerivAt v v' t) {c : G} (h : ∀ s, B (u s) (v s) = c) :
@@ -203,8 +219,8 @@ theorem _root_.ContinuousLinearMap.apply_add_apply_eq_zero_of_const (B : E →L[
   rw [funext h, add_comm] at hd
   exact hd.unique (hasDerivAt_const t c)
 
-/-- The pullback `(v, w) ↦ B (L v) (L w)` of a continuous bilinear map `B` along a continuous linear
-map `L` is `C^n` as a function of the pair `(B, L)`. -/
+/-- The pullback $`(v, w) \mapsto B(L(v), L(w))` of a continuous bilinear map $`B` along a
+continuous linear map $`L` is $`C^n` as a function of the pair $`(B, L)`. -/
 theorem _root_.ContinuousLinearMap.contDiff_precomp_comp :
     ContDiff 𝕜 n fun p : (F →L[𝕜] F →L[𝕜] G) × (E →L[𝕜] F) ↦
       (ContinuousLinearMap.precomp G p.2).comp (p.1.comp p.2) := by
@@ -217,8 +233,8 @@ theorem _root_.ContinuousLinearMap.contDiff_precomp_comp :
   exact ((ContinuousLinearMap.compL 𝕜 E F G).flip.contDiff.comp contDiff_snd).clm_comp
     (contDiff_fst.clm_comp contDiff_snd)
 
-/-- The pullback `(v, w) ↦ B x (L₁ x v) (L₂ x w)` of a `C^n` family of continuous bilinear maps
-along two `C^n` families of continuous linear maps is `C^n`. -/
+/-- The pullback $`(v, w) \mapsto B(x, L_1(x, v), L_2(x, w))` of a $`C^n` family of continuous
+bilinear maps along two $`C^n` families of continuous linear maps is $`C^n`. -/
 theorem _root_.ContDiffOn.clm_bilinearComp {P E₁ E₂ F₁ F₂ : Type*} [NormedAddCommGroup P]
     [NormedSpace 𝕜 P] [NormedAddCommGroup E₁] [NormedSpace 𝕜 E₁] [NormedAddCommGroup E₂]
     [NormedSpace 𝕜 E₂] [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁] [NormedAddCommGroup F₂]
@@ -249,7 +265,7 @@ theorem _root_.DifferentiableAt.clm_bilinearComp {P E₁ E₂ F₁ F₂ : Type*}
   -- Both sides evaluate `B y` at `L₁ y u` and `L₂ y v`.
   rfl
 
-/-- The derivative of a bilinear pullback by `fderiv 𝕜 f` includes the derivatives of the
+/-- The derivative of a bilinear pullback by {lean}`fderiv 𝕜 f` includes the derivatives of the
 bilinear form and of each of its two vector arguments. -/
 theorem _root_.DifferentiableAt.fderiv_apply_of_bilinear_pullback
     {B : E → E →L[𝕜] E →L[𝕜] G} {C : F → F →L[𝕜] F →L[𝕜] G}
@@ -277,8 +293,8 @@ theorem _root_.DifferentiableAt.fderiv_apply_of_bilinear_pullback
   simpa only [Function.comp_apply, ContinuousLinearMap.comp_apply,
     fderiv_clm_apply_const_apply hD] using hprod
 
-/-- The pullback `(v, w) ↦ B (L₁ v) (L₂ w)` of a continuous bilinear map `B` along two continuous
-linear maps `L₁`, `L₂` is jointly continuous in `(B, L₁, L₂)`. -/
+/-- The pullback $`(v, w) \mapsto B(L_1(v), L_2(w))` of a continuous bilinear map $`B` along two
+continuous linear maps $`L_1`, $`L_2` is jointly continuous in $`(B, L_1, L_2)`. -/
 theorem _root_.ContinuousLinearMap.continuous_bilinearComp {E₁ E₂ F₁ F₂ : Type*}
     [NormedAddCommGroup E₁] [NormedSpace 𝕜 E₁] [NormedAddCommGroup E₂] [NormedSpace 𝕜 E₂]
     [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁] [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂] :
@@ -288,8 +304,9 @@ theorem _root_.ContinuousLinearMap.continuous_bilinearComp {E₁ E₂ F₁ F₂ 
     (contDiff_fst.comp contDiff_snd).contDiffOn
     (contDiff_snd.comp contDiff_snd).contDiffOn)).continuous
 
-/-- The pullback `(v, w) ↦ B x (L₁ x v) (L₂ x w)` of a family of continuous bilinear maps along two
-families of continuous linear maps, all continuous at `x₀`, is continuous at `x₀`. -/
+/-- The pullback $`(v, w) \mapsto B(x, L_1(x, v), L_2(x, w))` of a family of continuous bilinear
+maps along two families of continuous linear maps, all continuous at {lean}`x₀`, is continuous at
+{lean}`x₀`. -/
 theorem _root_.ContinuousAt.clm_bilinearComp {X E₁ E₂ F₁ F₂ : Type*} [TopologicalSpace X]
     [NormedAddCommGroup E₁] [NormedSpace 𝕜 E₁] [NormedAddCommGroup E₂] [NormedSpace 𝕜 E₂]
     [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁] [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]
@@ -308,9 +325,9 @@ private local instance : NormedSpace 𝕜 (E →L[𝕜] G) := ContinuousLinearMa
 private local instance : NormedAddCommGroup (F →L[𝕜] G) := ContinuousLinearMap.toNormedAddCommGroup
 private local instance : NormedSpace 𝕜 (F →L[𝕜] G) := ContinuousLinearMap.toNormedSpace
 
-/-- The iterated derivatives of a family `B` of bilinear maps, read along a continuous linear map
-`u` and pulled back along `u`, are those of `B` at the image point, taken in the directions of the
-images under `u` and pulled back along `u`. -/
+/-- The iterated derivatives of a family {lean}`B` of bilinear maps, read along a continuous linear
+map {lean}`u` and pulled back along {lean}`u`, are those of {lean}`B` at the image point, taken in
+the directions of the images under {lean}`u` and pulled back along {lean}`u`. -/
 theorem _root_.ContinuousLinearMap.iteratedFDeriv_pullbackBilinL_comp
     {B : F → F →L[𝕜] F →L[𝕜] G} {U : Set F} (hU : IsOpen U) (hB : ContDiffOn 𝕜 n B U)
     (u : E →L[𝕜] F) {z : E} (hz : u z ∈ U) {m : ℕ} (hm : m ≤ n) :
@@ -326,9 +343,9 @@ theorem _root_.ContinuousLinearMap.iteratedFDeriv_pullbackBilinL_comp
 
 end PullbackBilin
 
-/-- If a family `A` of continuous linear maps is continuous at `p`, then `(x, q) ↦ A q x` is
-differentiable at `(0, p)`, with derivative `(x, q) ↦ A p x`. No differentiability in `q` is
-needed. -/
+/-- If a family {lean}`A` of continuous linear maps is continuous at {lean}`p`, then
+$`(x, q) \mapsto A q x` is differentiable at $`(0, p)`, with derivative $`(x, q) \mapsto A p x`. No
+differentiability in $`q` is needed. -/
 theorem _root_.ContinuousAt.hasFDerivAt_clm_apply_zero {P : Type*} [NormedAddCommGroup P]
     [NormedSpace 𝕜 P] {A : P → E →L[𝕜] F} {p : P} (hA : ContinuousAt A p) :
     HasFDerivAt (fun q : E × P ↦ A q.2 q.1) ((A p).comp (ContinuousLinearMap.fst 𝕜 E P))

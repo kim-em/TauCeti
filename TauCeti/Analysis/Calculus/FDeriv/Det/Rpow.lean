@@ -13,12 +13,15 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Real powers of the absolute determinant
 
-At a nonsingular real matrix, the logarithmic derivative of `|det J| ^ r` is
-`r * trace (J' * J⁻¹)`. Differentiating this identity once more gives the scalar differential
-inequality for a determinant density root under a symmetric matrix Riccati equation.
+At a nonsingular real matrix, the logarithmic derivative of $`|\det J|^r` is
+$`r \cdot \operatorname{trace}(J' \cdot J^{-1})`. Differentiating this identity once more gives the
+scalar differential inequality for a determinant density root under a symmetric matrix Riccati
+equation.
 
 These statements concern actual matrix curves and their derivatives. A geometric application
 must separately identify the Jacobi matrix, its symmetry and its curvature trace bound.

@@ -8,66 +8,73 @@ module
 public import TauCeti.Analysis.Calculus.ContDiff.Bounds
 public import TauCeti.Analysis.Calculus.FDeriv.Prod
 public import TauCeti.Analysis.Calculus.Hadamard.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parameter families of approximate solutions of every finite order
 
-Let `F : P × ℝ × E → G` be a family of equations `F (p, h, x) = 0` in a parameter `p` and a small
-variable `h`, with a solution `x₀ p` at `h = 0` for every `p`. Suppose the partial derivative of
-`x ↦ F (p, 0, x)` at `x₀ p` has a right inverse `R p` of class `C^(k + N)` in `p`, and that `F`
-and `x₀` are of class `C^(k + N + 1)`. Then the solution can be continued to every finite order `N`
-in `h`, with `C^k` dependence on the parameter: there are `C^k` coefficients `yᵢ : P → E` such that
-the polynomial profile `X (p, h) = x₀ p + ∑_{i < N} h^(i+1) • yᵢ p` has residual
+Let $`F : P \times \mathbb{R} \times E \to G` be a family of equations $`F(p, h, x) = 0` in a
+parameter $`p` and a small variable $`h`, with a solution $`x_0 p` at $`h = 0` for every $`p`.
+Suppose the partial derivative of $`x \mapsto F (p, 0, x)` at $`x_0 p` has a right inverse $`R(p)`
+of class $`C^{k + N}` in $`p`, and that $`F` and $`x_0` are of class $`C^{k + N + 1}`. Then the
+solution can be continued to every finite order $`N` in $`h`, with $`C^k` dependence on the
+parameter: there are $`C^k` coefficients $`y_i : P \to E` such that the polynomial profile
+$`X (p, h) = x_0 p + \sum_{i < N} h^{i+1} \cdot y_i p` has residual
 
-`F (p, h, X (p, h)) = h^(N+1) • Q (p, h)`
+$`F (p, h, X (p, h)) = h^{N+1} \cdot Q (p, h)`
 
-for a function `Q` that is jointly `C^k` in `p` and `h`
-(`TauCeti.exists_contDiff_forall_eq_pow_smul_of_fderiv_rightInverse`). This is the parametric
-form of `TauCeti.exists_isBigO_pow_of_surjective`, which works at a single parameter and only gives
-`F (h, X h) = O(h^(N+1))`.
+for a function $`Q` that is jointly $`C^k` in $`p` and $`h`
+({forward}`TauCeti.exists_contDiff_forall_eq_pow_smul_of_fderiv_rightInverse`). This is the
+parametric form of
+{name (scope := "TauCeti.Analysis.Calculus.ImplicitFunction.Approximate.Basic")}`TauCeti.exists_isBigO_pow_of_surjective`,
+which works at a single parameter and only gives $`F(h, X(h)) = O(h^{N+1})`.
 
-**The derivative ledger.** The statement keeps track of finitely many derivatives. If `F` and `x₀`
-are `C^(k + N + 1)` and `R` is `C^(k + N)`, the coefficients and the quotient `Q` are `C^k`: each
-order of the profile costs one derivative. A residual written as `h^(N+1)` times a `C^k` function
-is the natural output for uniform estimates. On a compact set `K` of parameters and for
-`|h| ≤ h₀`, the residual and its derivatives in `p` through order `k` are bounded by
-`C |h|^(N+1)`, with `C` depending only on `K`, `h₀` and the order of the derivative
-(`ContDiff.exists_forall_norm_iteratedFDeriv_le_mul_pow_of_eq_pow_smul` for a given residual
-identity, `TauCeti.exists_forall_norm_iteratedFDeriv_le_mul_pow_of_fderiv_rightInverse`,
-`TauCeti.exists_forall_norm_le_mul_pow_of_fderiv_rightInverse`). An estimate
-`F (p, h, X (p, h)) = O(h^(N+1))` at each `p` separately would give neither the uniformity in `p`
-nor the bounds on derivatives in `p`.
+*The derivative ledger.* The statement keeps track of finitely many derivatives. If $`F` and $`x_0`
+are $`C^{k + N + 1}` and $`R` is $`C^{k + N}`, the coefficients and the quotient $`Q` are $`C^k`:
+each order of the profile costs one derivative. A residual written as $`h^{N+1}` times a $`C^k`
+function is the natural output for uniform estimates. On a compact set $`K` of parameters and for
+$`|h| \le h_0`, the residual and its derivatives in $`p` through order $`k` are bounded by
+$`C |h|^{N+1}`, with $`C` depending only on $`K`, $`h_0` and the order of the derivative
+({name}`ContDiff.exists_forall_norm_iteratedFDeriv_le_mul_pow_of_eq_pow_smul` for a given residual
+identity, {forward}`TauCeti.exists_forall_norm_iteratedFDeriv_le_mul_pow_of_fderiv_rightInverse`,
+{forward}`TauCeti.exists_forall_norm_le_mul_pow_of_fderiv_rightInverse`). An estimate
+$`F (p, h, X (p, h)) = O(h^{N+1})` at each $`p` separately would give neither the uniformity in $`p`
+nor the bounds on derivatives in $`p`.
 
-**The construction.** It is one order at a time and uses only Hadamard division in `h`
-(`ContDiff.exists_contDiff_sub_eq_smul`) and the averaged derivative
-(`ContDiff.sub_eq_hadamardFactor_apply`), with no Taylor coefficients. At order `0`, dividing
-`F (p, h, x₀ p)` by `h` gives the quotient. If the profile `X` of order `N` has residual
-`h^(N+1) • Q`, the correction `h^(N+1) • z` with `z p = -R p (Q (p, 0))` changes the residual by
-`h^(N+1) • H (p, h)`, where `H (p, h)` is the averaged derivative of `F` between the two profiles
-applied to `(0, 0, z p)`. At `h = 0` the two profiles agree, so `H (p, 0)` is the derivative of
-`F` at `(p, 0, x₀ p)` applied to `(0, 0, z p)`, which is `-Q (p, 0)`. The new residual is
-therefore `h^(N+1) • ((Q (p, h) - Q (p, 0)) + (H (p, h) - H (p, 0)))`, and both differences are
-divisible by `h`.
+*The construction.* It is one order at a time and uses only Hadamard division in $`h`
+({name}`ContDiff.exists_contDiff_sub_eq_smul`) and the averaged derivative
+({name}`ContDiff.sub_eq_hadamardFactor_apply`), with no Taylor coefficients. At order $`0`, dividing
+$`F(p, h, x_0(p))` by $`h` gives the quotient. If the profile $`X` of order $`N` has residual
+$`h^{N+1} \cdot Q`, the correction $`h^{N+1} \cdot z` with $`z(p) = -R(p)(Q(p, 0))` changes the
+residual by $`h^{N+1} \cdot H (p, h)`, where $`H(p, h)` is the averaged derivative of $`F` between
+the two profiles applied to $`(0, 0, z(p))`. At $`h = 0` the two profiles agree, so $`H(p, 0)` is
+the derivative of $`F` at $`(p, 0, x_0 p)` applied to $`(0, 0, z(p))`, which is $`-Q(p, 0)`. The new
+residual is therefore $`h^{N+1} \cdot ((Q (p, h) - Q (p, 0)) + (H (p, h) - H (p, 0)))`, and both
+differences are divisible by $`h`.
 
 In Taubes's construction of
-approximate Seiberg–Witten solutions near a pseudoholomorphic curve, `p` ranges over a compact
+approximate Seiberg–Witten solutions near a pseudoholomorphic curve, $`p` ranges over a compact
 window of divisors of vortex zeros and the right inverses are those of the linearized vortex
 equations, which depend smoothly on the divisor.
 
 ## Main results
 
-* `TauCeti.exists_contDiff_forall_eq_pow_smul_of_fderiv_rightInverse`: profiles of every finite
-  order with `C^k` coefficients whose residual is `h^(N+1)` times a jointly `C^k` function.
-* `TauCeti.exists_forall_norm_iteratedFDeriv_le_mul_pow_of_fderiv_rightInverse`: the residual and
-  its derivatives in the parameter are `O(|h|^(N+1))` uniformly on compact sets of parameters.
-* `TauCeti.exists_forall_norm_le_mul_pow_of_fderiv_rightInverse`: the residual is `O(|h|^(N+1))`
-  uniformly on compact sets of parameters, with continuous coefficients.
+* {forward}`TauCeti.exists_contDiff_forall_eq_pow_smul_of_fderiv_rightInverse`: profiles of every
+  finite order with $`C^k` coefficients whose residual is $`h^{N+1}` times a jointly $`C^k`
+  function.
+* {forward}`TauCeti.exists_forall_norm_iteratedFDeriv_le_mul_pow_of_fderiv_rightInverse`: the
+  residual and its derivatives in the parameter are $`O(|h|^{N+1})` uniformly on compact sets of
+  parameters.
+* {forward}`TauCeti.exists_forall_norm_le_mul_pow_of_fderiv_rightInverse`: the residual is
+  $`O(|h|^{N+1})` uniformly on compact sets of parameters, with continuous coefficients.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
-* C. H. Taubes, *GR = SW: Counting curves and connections*, J. Differential Geom. 52 (1999),
+* C. H. Taubes, _GR = SW: Counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609.
 -/
 
@@ -80,7 +87,7 @@ namespace TauCeti
 variable {P E G : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup E]
   [NormedSpace ℝ E] [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
 
-/-- The base order: dividing `F (p, h, x₀ p)` by `h`. -/
+/-- The base order: dividing $`F(p, h, x_0(p))` by $`h`. -/
 private theorem exists_contDiff_eq_pow_one_smul {k : ℕ∞} {F : P × ℝ × E → G} {x₀ : P → E}
     (hF : ContDiff ℝ (k + 1 : ℕ∞) F) (hx₀ : ContDiff ℝ (k + 1 : ℕ∞) x₀)
     (h₀ : ∀ p, F (p, 0, x₀ p) = 0) :
@@ -90,9 +97,10 @@ private theorem exists_contDiff_eq_pow_one_smul {k : ℕ∞} {F : P × ℝ × E 
   refine ⟨Q, hQ, fun p h ↦ ?_⟩
   simpa [h₀] using hQe p h
 
-/-- **The correction of one order.** Let the profile `X` have residual `h^(N+1) • Q`, and let
-`z p` be a vertical direction on which the derivative of `F` at `(p, 0, X (p, 0))` is `-Q (p, 0)`.
-Then the corrected profile `X + h^(N+1) • z` has residual `h^(N+2) • Q'`, losing one derivative. -/
+/-- *The correction of one order.* Let the profile {lean}`X` have residual $`h^{N+1} \cdot Q`, and
+let $`z(p)` be a vertical direction on which the derivative of {lean}`F` at $`(p, 0, X(p, 0))` is
+$`-Q(p, 0)`. Then the corrected profile $`X + h^{N+1} \cdot z` has residual $`h^{N+2} \cdot Q'`,
+losing one derivative. -/
 private theorem exists_contDiff_eq_pow_succ_smul {k : ℕ∞} {N : ℕ} {F : P × ℝ × E → G}
     {X : P × ℝ → E} {z : P → E} {Q : P × ℝ → G} (hF : ContDiff ℝ (k + 1 + 1 : ℕ∞) F)
     (hX : ContDiff ℝ (k + 1 : ℕ∞) X) (hz : ContDiff ℝ (k + 1 : ℕ∞) z)
@@ -128,11 +136,12 @@ private theorem exists_contDiff_eq_pow_succ_smul {k : ℕ∞} {N : ℕ} {F : P �
   rw [hH0] at e₃
   linear_combination (norm := module) e₁ + h ^ (N + 1) • e₂ + h ^ (N + 1) • e₃
 
-/-- **`C^k` families of approximate solutions of every finite order.** Let `F (p, 0, x₀ p) = 0`
-for every parameter `p`, and let `R p` be a right inverse of the partial derivative of
-`x ↦ F (p, 0, x)` at `x₀ p`. If `F` and `x₀` are `C^(k + N + 1)` and `R` is `C^(k + N)`, there are
-`C^k` coefficients `yᵢ` and a `C^k` function `Q` such that along the profile
-`x₀ p + ∑_{i < N} h^(i+1) • yᵢ p` the residual is `h^(N+1) • Q (p, h)`, for all `p` and `h`. -/
+/-- *$`C^k` families of approximate solutions of every finite order.* Let $`F(p, 0, x_0(p)) = 0` for
+every parameter $`p`, and let $`R(p)` be a right inverse of the partial derivative of
+$`x \mapsto F (p, 0, x)` at $`x_0 p`. If {lean}`F` and {lean}`x₀` are $`C^{k + N + 1}` and {lean}`R`
+is $`C^{k + N}`, there are $`C^k` coefficients $`y_i` and a $`C^k` function $`Q` such that along the
+profile $`x_0 p + \sum_{i < N} h^{i+1} \cdot y_i p` the residual is $`h^{N+1} \cdot Q (p, h)`, for
+all $`p` and $`h`. -/
 theorem exists_contDiff_forall_eq_pow_smul_of_fderiv_rightInverse {k : ℕ∞} {N : ℕ}
     {F : P × ℝ × E → G} {x₀ : P → E} {R : P → G →L[ℝ] E} (hF : ContDiff ℝ (k + N + 1 : ℕ∞) F)
     (hx₀ : ContDiff ℝ (k + N + 1 : ℕ∞) x₀) (hR : ContDiff ℝ (k + N : ℕ∞) R)
@@ -181,14 +190,15 @@ theorem exists_contDiff_forall_eq_pow_smul_of_fderiv_rightInverse {k : ℕ∞} {
         sum_congr rfl fun i hi ↦ by rw [Function.update_of_ne (mem_range.1 hi).ne]]
       exact hFQ' p h
 
-/-- **Uniform estimates for `C^k` families of approximate solutions.** Under the hypotheses of
-`TauCeti.exists_contDiff_forall_eq_pow_smul_of_fderiv_rightInverse`, there are `C^k` coefficients
-`yᵢ` such that, on every compact set `K` of parameters and for `|h| ≤ h₀`, the derivatives in `p`
-through order `k` of the residual along the profile `x₀ p + ∑_{i < N} h^(i+1) • yᵢ p` are at most
-`C |h|^(N+1)`, with `C` depending only on the order, `K` and `h₀`. To have these bounds together
-with the residual identity for the same coefficients, apply
-`ContDiff.exists_forall_norm_iteratedFDeriv_le_mul_pow_of_eq_pow_smul` to the output of
-`TauCeti.exists_contDiff_forall_eq_pow_smul_of_fderiv_rightInverse`. -/
+/-- *Uniform estimates for $`C^k` families of approximate solutions.* Under the hypotheses of
+{name}`TauCeti.exists_contDiff_forall_eq_pow_smul_of_fderiv_rightInverse`, there are $`C^k`
+coefficients $`y_i` such that, on every compact set $`K` of parameters and for $`|h| \le h_0`, the
+derivatives in $`p` through order {lean}`k` of the residual along the profile
+$`x_0 p + \sum_{i < N} h^{i+1} \cdot y_i p` are at most $`C |h|^{N+1}`, with $`C` depending only on
+the order, $`K` and {lean}`h₀`. To have these bounds together with the residual identity for the
+same coefficients, apply
+{name}`ContDiff.exists_forall_norm_iteratedFDeriv_le_mul_pow_of_eq_pow_smul` to the output of
+{name}`TauCeti.exists_contDiff_forall_eq_pow_smul_of_fderiv_rightInverse`. -/
 theorem exists_forall_norm_iteratedFDeriv_le_mul_pow_of_fderiv_rightInverse {k : ℕ∞} {N : ℕ}
     {F : P × ℝ × E → G} {x₀ : P → E} {R : P → G →L[ℝ] E} (hF : ContDiff ℝ (k + N + 1 : ℕ∞) F)
     (hx₀ : ContDiff ℝ (k + N + 1 : ℕ∞) x₀) (hR : ContDiff ℝ (k + N : ℕ∞) R)
@@ -203,11 +213,12 @@ theorem exists_forall_norm_iteratedFDeriv_le_mul_pow_of_fderiv_rightInverse {k :
   exact ⟨y, hy, fun j hj K hK h₀ ↦ hQ.exists_forall_norm_iteratedFDeriv_le_mul_pow_of_eq_pow_smul
     (f := fun q ↦ F (q.1, q.2, x₀ q.1 + ∑ i ∈ range N, q.2 ^ (i + 1) • y i q.1)) hFQ hj hK h₀⟩
 
-/-- **Uniform residual of a continuous family of approximate solutions.** Let `F (p, 0, x₀ p) = 0`
-for every `p`, and let `R p` be a right inverse of the partial derivative of `x ↦ F (p, 0, x)` at
-`x₀ p`. If `F` and `x₀` are `C^(N+1)` and `R` is `C^N`, there are continuous coefficients `yᵢ`
-such that, on every compact set `K` of parameters and for `|h| ≤ h₀`, the residual along the
-profile `x₀ p + ∑_{i < N} h^(i+1) • yᵢ p` is at most `C |h|^(N+1)`. -/
+/-- *Uniform residual of a continuous family of approximate solutions.* Let $`F(p, 0, x_0(p)) = 0`
+for every $`p`, and let $`R(p)` be a right inverse of the partial derivative of
+$`x \mapsto F (p, 0, x)` at $`x_0 p`. If {lean}`F` and {lean}`x₀` are $`C^{N+1}` and {lean}`R` is
+$`C^N`, there are continuous coefficients $`y_i` such that, on every compact set $`K` of parameters
+and for $`|h| \le h_0`, the residual along the profile $`x_0 p + \sum_{i < N} h^{i+1} \cdot y_i p`
+is at most $`C |h|^{N+1}`. -/
 theorem exists_forall_norm_le_mul_pow_of_fderiv_rightInverse {N : ℕ} {F : P × ℝ × E → G}
     {x₀ : P → E} {R : P → G →L[ℝ] E} (hF : ContDiff ℝ (N + 1) F) (hx₀ : ContDiff ℝ (N + 1) x₀)
     (hR : ContDiff ℝ N R) (h₀ : ∀ p, F (p, 0, x₀ p) = 0)

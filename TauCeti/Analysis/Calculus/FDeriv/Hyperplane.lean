@@ -11,34 +11,40 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.FDeriv.Extend
 import Mathlib.Analysis.Normed.Module.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiability across a hyperplane
 
-Let `ℓ` be a nonzero continuous linear functional on a real normed space `E`, so that `ker ℓ` is
-a closed hyperplane separating the open half-spaces `{ℓ > 0}` and `{ℓ < 0}`. A function that is
-continuous on the part of an open set `B` in the closed half-space `{ℓ ≥ 0}`, differentiable at
-the points of `B` with `ℓ > 0`, and whose derivative there extends continuously to `B ∩ {ℓ ≥ 0}`,
-has the extended derivative within `{ℓ ≥ 0}` at every point of `B ∩ {ℓ ≥ 0}`
-(`TauCeti.hasFDerivWithinAt_setOf_nonneg_of_hasFDerivAt`). Gluing the two sides, a function that is
-continuous on `B`, differentiable at the points of `B` off the hyperplane, and whose derivative
-there extends continuously to all of `B`, is differentiable on `B`, with the extended derivative
-(`TauCeti.hasFDerivAt_of_forall_ne_zero_hasFDerivAt`). Iterating, if the first and second
-derivatives off the hyperplane extend continuously, the function is `C²` on `B`
-(`TauCeti.contDiffOn_two_of_forall_ne_zero_hasFDerivAt`).
+Let $`\mathcal{l}` be a nonzero continuous linear functional on a real normed space $`E`, so that
+$`\ker \mathcal{l}` is a closed hyperplane separating the open half-spaces $`\{\ell > 0\}` and
+$`\{\ell < 0\}`. A function that is continuous on the part of an open set $`B` in the closed
+half-space $`\{\ell \ge 0\}`, differentiable at the points of $`B` with $`\mathcal{l} > 0`, and
+whose derivative there extends continuously to $`B \cap \{\ell \ge 0\}`, has the extended derivative
+within $`\{\ell \ge 0\}` at every point of $`B \cap \{\ell \ge 0\}`
+({forward}`TauCeti.hasFDerivWithinAt_setOf_nonneg_of_hasFDerivAt`). Gluing the two sides, a function
+that is continuous on $`B`, differentiable at the points of $`B` off the hyperplane, and whose
+derivative there extends continuously to all of $`B`, is differentiable on $`B`, with the extended
+derivative ({forward}`TauCeti.hasFDerivAt_of_forall_ne_zero_hasFDerivAt`). Iterating, if the first
+and second derivatives off the hyperplane extend continuously, the function is $`C^2` on $`B`
+({forward}`TauCeti.contDiffOn_two_of_forall_ne_zero_hasFDerivAt`).
 
 This is how functions defined piecewise on the two sides of a flat boundary, such as odd or even
 reflections, are shown to be smooth across it: only the matching of the one-sided limits of the
 derivatives on the hyperplane has to be checked.
 
-The one-sided statement applies Mathlib's `hasFDerivWithinAt_closure_of_tendsto_fderiv` on the open
-half-ball `B(x, r) ∩ {ℓ > 0}`, which is convex, and whose closure contains `B(x, r) ∩ {ℓ ≥ 0}`.
+The one-sided statement applies Mathlib's {name}`hasFDerivWithinAt_closure_of_tendsto_fderiv` on the
+open half-ball $`B(x, r) \cap \{\ell > 0\}`, which is convex, and whose closure contains
+$`B(x, r) \cap \{\ell \ge 0\}`.
 
-Separately, a map that sends the hyperplane `ρ = 0` into a hyperplane `σ = 0` and has positive
-transverse derivative `σ (Df v)` in a direction `v` with `ρ v = 1` sends each side to the
-corresponding side: on an open convex set containing the segment from a point to its projection
-on the hyperplane, `σ ∘ f ≥ 0` exactly when `ρ ≥ 0`, and `σ ∘ f = 0` exactly when `ρ = 0`
-(`TauCeti.transverse_nonneg_and_eq_zero_iff_of_mem_convex`).
+Separately, a map that sends the hyperplane $`\rho = 0` into a hyperplane $`\sigma = 0` and has
+positive transverse derivative $`\sigma(Df(v))` in a direction $`v` with $`\rho v = 1` sends each
+side to the corresponding side: on an open convex set containing the segment from a point to its
+projection on the hyperplane, $`\sigma \circ f \ge 0` exactly when $`\rho \ge 0`, and
+$`\sigma \circ f = 0` exactly when $`\rho = 0`
+({forward}`TauCeti.transverse_nonneg_and_eq_zero_iff_of_mem_convex`).
 -/
 
 public section
@@ -52,8 +58,8 @@ namespace TauCeti
 variable {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup G]
   [NormedSpace ℝ G] {ℓ : E →L[ℝ] ℝ}
 
-/-- A point of the hyperplane `ker ℓ` in a ball lies in the closure of each of the two open
-half-balls. -/
+/-- A point of the hyperplane $`\ker \mathcal{l}` in a ball lies in the closure of each of the two
+open half-balls. -/
 private theorem mem_closure_ball_inter_of_apply_eq_zero {x y e : E} {r : ℝ} (hy : y ∈ ball x r)
     (he : 0 < ℓ e) (hy0 : ℓ y = 0) :
     y ∈ closure (ball x r ∩ {z | 0 < ℓ z}) := by
@@ -68,10 +74,11 @@ private theorem mem_closure_ball_inter_of_apply_eq_zero {x y e : E} {r : ℝ} (h
   simp only [mem_ofPred_eq, map_add, map_smul, hy0, smul_eq_mul, zero_add]
   exact mul_pos ht0 he
 
-/-- **Differentiability up to a hyperplane.** Let `ℓ ≠ 0` and let `B` be open. If `f` and `f'` are
-continuous on the part `B ∩ {ℓ ≥ 0}` of `B` in the closed half-space, and `f` has derivative
-`f' x` at every point `x` of `B` with `ℓ x > 0`, then `f` has derivative `f' x` within the closed
-half-space `{ℓ ≥ 0}` at every point `x` of `B` in it. -/
+/-- *Differentiability up to a hyperplane.* Let $`\mathcal{l} \ne 0` and let {lean}`B` be open. If
+{lean}`f` and {lean}`f'` are continuous on the part $`B \cap \{\ell \ge 0\}` of {lean}`B` in the
+closed half-space, and {lean}`f` has derivative {lean}`f' x` at every point {lean}`x` of {lean}`B`
+with {lean}`ℓ x > 0`, then {lean}`f` has derivative {lean}`f' x` within the closed half-space
+$`\{\ell \ge 0\}` at every point {lean}`x` of {lean}`B` in it. -/
 theorem hasFDerivWithinAt_setOf_nonneg_of_hasFDerivAt (hℓ : ℓ ≠ 0) {B : Set E} (hB : IsOpen B)
     {f : E → G} {f' : E → E →L[ℝ] G} (hf : ContinuousOn f (B ∩ {x | 0 ≤ ℓ x}))
     (hf' : ContinuousOn f' (B ∩ {x | 0 ≤ ℓ x})) (hd : ∀ x ∈ B, 0 < ℓ x → HasFDerivAt f (f' x) x)
@@ -107,9 +114,10 @@ theorem hasFDerivWithinAt_setOf_nonneg_of_hasFDerivAt (hℓ : ℓ ≠ 0) {B : Se
   · exact mem_closure_ball_inter_of_apply_eq_zero hy.2 he hy0.symm
   · exact subset_closure ⟨hy.2, hy0⟩
 
-/-- **Differentiability across a hyperplane.** Let `ℓ ≠ 0`. If `f` is continuous on an open set
-`B`, has derivative `f' x` at every point `x` of `B` off the hyperplane `ℓ x = 0`, and `f'` is
-continuous on `B`, then `f` has derivative `f' x` at every point of `B`. -/
+/-- *Differentiability across a hyperplane.* Let $`\mathcal{l} \ne 0`. If {lean}`f` is continuous on
+an open set {lean}`B`, has derivative {lean}`f' x` at every point {lean}`x` of {lean}`B` off the
+hyperplane {lean}`ℓ x = 0`, and {lean}`f'` is continuous on {lean}`B`, then {lean}`f` has derivative
+{lean}`f' x` at every point of {lean}`B`. -/
 theorem hasFDerivAt_of_forall_ne_zero_hasFDerivAt (hℓ : ℓ ≠ 0) {B : Set E} (hB : IsOpen B)
     {f : E → G} {f' : E → E →L[ℝ] G} (hf : ContinuousOn f B) (hf' : ContinuousOn f' B)
     (hd : ∀ x ∈ B, ℓ x ≠ 0 → HasFDerivAt f (f' x) x) {x : E} (hx : x ∈ B) :
@@ -130,10 +138,11 @@ theorem hasFDerivAt_of_forall_ne_zero_hasFDerivAt (hℓ : ℓ ≠ 0) {B : Set E}
   · exact Or.inl (by simpa using hy)
   · exact Or.inr (by simpa using hy)
 
-/-- **`C²` across a hyperplane.** Let `ℓ ≠ 0`. If `f` is continuous on an open set `B`, and off
-the hyperplane `ℓ x = 0` it has derivative `f₁ x` and `f₁` has derivative `f₂ x`, where `f₁` and
-`f₂` are continuous on all of `B`, then `f` is `C²` on `B`, with first derivative `f₁` and second
-derivative `f₂` at every point of `B`. -/
+/-- *$`C^2` across a hyperplane.* Let $`\mathcal{l} \ne 0`. If {lean}`f` is continuous on an open
+set {lean}`B`, and off the hyperplane $`\mathcal{l} x = 0` it has derivative $`f_1 x` and {lean}`f₁`
+has derivative $`f_2 x`, where {lean}`f₁` and {lean}`f₂` are continuous on all of {lean}`B`, then
+{lean}`f` is $`C^2` on {lean}`B`, with first derivative {lean}`f₁` and second derivative {lean}`f₂`
+at every point of {lean}`B`. -/
 theorem contDiffOn_two_of_forall_ne_zero_hasFDerivAt (hℓ : ℓ ≠ 0) {B : Set E} (hB : IsOpen B)
     {f : E → G} {f₁ : E → E →L[ℝ] G} {f₂ : E → E →L[ℝ] E →L[ℝ] G} (hf : ContinuousOn f B)
     (hf₁ : ContinuousOn f₁ B) (hf₂ : ContinuousOn f₂ B)
@@ -158,10 +167,11 @@ theorem contDiffOn_two_of_forall_ne_zero_hasFDerivAt (hℓ : ℓ ≠ 0) {B : Set
   exact hf₂.congr fun x hx ↦ (hd₂ x hx).fderiv
 
 
-/-- Let `f` be differentiable on an open convex set `s`, send the zero set of `ρ` in `s` into
-the zero set of `σ`, and have positive transverse derivative `σ (Df v)` on `s`, where
-`ρ v = 1`. If `x` and its projection `x - ρ x • v` lie in `s`, then `σ (f x) ≥ 0` exactly
-when `ρ x ≥ 0`, and `σ (f x) = 0` exactly when `ρ x = 0`. -/
+/-- Let {lean}`f` be differentiable on an open convex set {lean}`s`, send the zero set of {lean}`ρ`
+in {lean}`s` into the zero set of {lean}`σ`, and have positive transverse derivative
+$`\sigma(Df(v))` on {lean}`s`, where {lean}`ρ v = 1`. If {lean}`x` and its projection
+{lean}`x - ρ x • v` lie in {lean}`s`, then {lean}`σ (f x) ≥ 0` exactly when {lean}`ρ x ≥ 0`, and
+{lean}`σ (f x) = 0` exactly when {lean}`ρ x = 0`. -/
 theorem transverse_nonneg_and_eq_zero_iff_of_mem_convex
     {ρ : E →L[ℝ] ℝ} {σ : G →L[ℝ] ℝ} {v x : E} (hv : ρ v = 1)
     {s : Set E} (hs : IsOpen s) (hconv : Convex ℝ s)

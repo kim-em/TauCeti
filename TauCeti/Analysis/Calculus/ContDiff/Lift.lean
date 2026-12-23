@@ -11,13 +11,15 @@ import TauCeti.Analysis.Calculus.IteratedDeriv.Leibniz
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear
 import TauCeti.Analysis.Normed.Operator.LinearIsometry
 
+set_option doc.verso true
+
 /-!
 # Lifting smooth quotients through linear maps
 
-Suppose that multiplying a smooth map `g` by a power of a nonzero linear form over a
+Suppose that multiplying a smooth map $`g` by a power of a nonzero linear form over a
 field of characteristic zero gives a map with a smooth lift through a continuous linear
-map `J`. Differentiating transversely to the kernel of the form recovers a preimage of
-each value of `g`. If `J` is a linear isometry, the lift of `g` is smooth even when the range
+map $`J`. Differentiating transversely to the kernel of the form recovers a preimage of
+each value of $`g`. If $`J` is a linear isometry, the lift of $`g` is smooth even when the range
 is not closed. In particular this applies to quotients constructed in the completion of a
 normed space.
 -/
@@ -31,9 +33,10 @@ universe u v w
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
   {E : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {v : E} {m : ℕ}
 
-/-- Let `ℓ` be a nonzero linear form and `g` be `C^m` at `x`. If `y ↦ ℓ y ^ m • g y` agrees
-near `x` with `J ∘ f` for some `f` that is `C^m` at `x`, then `g x` lies in the range of `J`,
-even when `ℓ x = 0`. -/
+/-- Let {lean}`ℓ` be a nonzero linear form and {lean}`g` be $`C^m` at {lean}`x`. If
+$`y \mapsto \mathcal{l} y^m \cdot g y` agrees near {lean}`x` with $`J \circ f` for some {lean}`f`
+that is $`C^m` at {lean}`x`, then {lean}`g x` lies in the range of {lean}`J`, even when
+{lean}`ℓ x = 0`. -/
 theorem ContinuousLinearMap.exists_lift_of_pow_smul {F G : Type*}
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup G] [NormedSpace 𝕜 G]
     (J : F →L[𝕜] G) {ℓ : E →L[𝕜] 𝕜} (hv : ℓ v = 1) {f : E → F} {g : E → G}

@@ -15,11 +15,11 @@ set_option doc.verso true
 # Projections of $`M_n(B)` under the matrix amplification of a densely defined trace
 
 Let $`\tau` be a densely defined trace on a C⋆-algebra $`B` and $`\tau_n(x) = \Sigma_i \tau(x_{ii})`
-its matrix amplification to `M_n(B) = CStarMatrix n n B` ({name}`TauCeti.matrixTrace`). Since
-$`\tau_n` is again a densely defined trace ({name}`TauCeti.IsTrace.isTrace_matrixTrace`,
-{name}`TauCeti.IsTrace.isDenselyDefined_matrixTrace`), every projection $`e` of $`M_n(B)` has finite
-amplified trace $`\tau_n(e) < \infty` and lies in the domain
-$`\mathfrak{m}_{\tau_n} = M_n(\mathfrak{m}_{\tau})`, so all its entries lie in
+its matrix amplification to $`M_n(B)` = {forward_lean (ns := TauCeti)}`CStarMatrix n n B`
+({name}`TauCeti.matrixTrace`). Since $`\tau_n` is again a densely defined trace
+({name}`TauCeti.IsTrace.isTrace_matrixTrace`, {name}`TauCeti.IsTrace.isDenselyDefined_matrixTrace`),
+every projection $`e` of $`M_n(B)` has finite amplified trace $`\tau_n(e) < \infty` and lies in the
+domain $`\mathfrak{m}_{\tau_n} = M_n(\mathfrak{m}_{\tau})`, so all its entries lie in
 $`\mathfrak{m}_{\tau}` (Thomsen \[WTK\], Lemma 4.11, with Lemma 3.1 (f)).
 
 ## Main results

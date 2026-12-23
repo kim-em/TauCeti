@@ -10,33 +10,42 @@ public import Mathlib.Analysis.Calculus.DSlope
 public import Mathlib.Analysis.Complex.Liouville
 public import Mathlib.Analysis.Complex.RemovableSingularity
 public import TauCeti.Analysis.Calculus.DSlope.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Joint continuity of `dslope`
+# Joint continuity of {name}`dslope`
 
-For `f : 𝕜 → E` continuously differentiable on an open set `U` (over `𝕜 = ℝ` or `ℂ`), the divided
-slope `(c, w) ↦ dslope f c w` is jointly continuous on `U ×ˢ U`: off the diagonal it is the
-difference quotient, and at a diagonal point strict differentiability of `f` makes the nearby
-difference quotients converge to the derivative. For holomorphic `f` this yields, via Cauchy's
-estimate, a bound on `‖deriv (dslope f c) w‖` uniform for `c` in a compact set and `w` near a point.
-These are the analytic inputs Dixon's proof of the homology Cauchy theorem needs about the map
-`(c, w) ↦ dslope f c w`.
+For $`f : \mathbb{k} \to E` continuously differentiable on an open set $`U` (over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`), the divided slope
+$`(c, w) \mapsto \operatorname{dslope}(f, c, w)` is jointly continuous on {forward_lean}`U ×ˢ U`:
+off the diagonal it is the difference quotient, and at a diagonal point strict differentiability of
+$`f` makes the nearby difference quotients converge to the derivative. For holomorphic $`f` this
+yields, via Cauchy's estimate, a bound on
+$`\|\operatorname{deriv}(\operatorname{dslope}(f, c), w)\|` uniform for $`c` in a compact set and
+$`w` near a point. These are the analytic inputs Dixon's proof of the homology Cauchy theorem needs
+about the map $`(c, w) \mapsto \operatorname{dslope}(f, c, w)`.
 
 ## Main results
 
-* `TauCeti.continuousOn_dslope_prod` — joint continuity of `(c, w) ↦ dslope f c w` on `U ×ˢ U`.
-* `TauCeti.continuousOn_dslope_first_arg` — continuity of `c ↦ dslope f c w₀` on a set `U`, for
-  `f` continuous on `U` and differentiable at `w₀` (over any nontrivially normed field).
-* `TauCeti.continuous_dslope_dslope` — continuity of the double divided difference
-  `dslope (dslope f a) b` for `f` continuous and differentiable at the distinct points `a`, `b`.
-* `TauCeti.dslope_dslope_dslope_zero_apply` — closed form of the third divided difference at `0`
-  in terms of the limit of the second one, with no continuity hypothesis.
-* `TauCeti.deriv_dslope_bounded_on_compact` — for holomorphic `f`, a uniform bound on
-  `‖deriv (dslope f c) w‖` for `c` in a compact subset of `U` and `w` near a point of `U`.
+* {forward}`TauCeti.continuousOn_dslope_prod` — joint continuity of
+  $`(c, w) \mapsto \operatorname{dslope}(f, c, w)` on {forward_lean}`U ×ˢ U`.
+* {forward}`TauCeti.continuousOn_dslope_first_arg` — continuity of
+  $`c \mapsto \operatorname{dslope}(f, c, w_0)` on a set $`U`, for $`f` continuous on $`U` and
+  differentiable at $`w_0` (over any nontrivially normed field).
+* {forward}`TauCeti.continuous_dslope_dslope` — continuity of the double divided difference
+  $`\operatorname{dslope}(\operatorname{dslope}(f, a), b)` for $`f` continuous and differentiable at
+  the distinct points $`a`, $`b`.
+* {forward}`TauCeti.dslope_dslope_dslope_zero_apply` — closed form of the third divided difference
+  at $`0` in terms of the limit of the second one, with no continuity hypothesis.
+* {forward}`TauCeti.deriv_dslope_bounded_on_compact` — for holomorphic $`f`, a uniform bound on
+  $`\|\operatorname{deriv}(\operatorname{dslope}(f, c), w)\|` for $`c` in a compact subset of $`U`
+  and $`w` near a point of $`U`.
 
 ## Provenance
 
-Adapted from `DslopeIntegral.lean` in the AINTLIB `LeanModularForms` development.
+Adapted from the file DslopeIntegral.lean in the AINTLIB LeanModularForms development.
 -/
 
 public section
@@ -50,8 +59,8 @@ section NontriviallyNormedField
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {f : 𝕜 → E}
 
-/-- **Continuity of `c ↦ dslope f c w₀` on `U`** for `f` continuous on `U` and differentiable
-at `w₀`. -/
+/-- *Continuity of $`c \mapsto \operatorname{dslope}(f, c, w_0)` on {lean}`U`* for {lean}`f`
+continuous on {lean}`U` and differentiable at {lean}`w₀`. -/
 theorem continuousOn_dslope_first_arg {U : Set 𝕜} {w₀ : 𝕜}
     (hf : ContinuousOn f U) (hd : DifferentiableAt 𝕜 f w₀) :
     ContinuousOn (fun c ↦ dslope f c w₀) U := by
@@ -61,8 +70,9 @@ theorem continuousOn_dslope_first_arg {U : Set 𝕜} {w₀ : 𝕜}
   · exact (continuousAt_dslope_same.2 hd).continuousWithinAt
   · exact (continuousWithinAt_dslope_of_ne hne).2 (hf c hc)
 
-/-- **Continuity of the double divided difference.** For `f` continuous and differentiable at the
-two distinct points `a` and `b`, the divided difference `dslope (dslope f a) b` is continuous. -/
+/-- *Continuity of the double divided difference.* For {lean}`f` continuous and differentiable at
+the two distinct points {lean}`a` and {lean}`b`, the divided difference
+{lean}`dslope (dslope f a) b` is continuous. -/
 theorem continuous_dslope_dslope {a b : 𝕜} (hf : Continuous f) (ha : DifferentiableAt 𝕜 f a)
     (hb : DifferentiableAt 𝕜 f b) (hab : a ≠ b) : Continuous (dslope (dslope f a) b) := by
   have h₁ : Continuous (dslope f a) := continuous_iff_continuousAt.2 fun z ↦ by
@@ -74,11 +84,11 @@ theorem continuous_dslope_dslope {a b : 𝕜} (hf : Continuous f) (ha : Differen
   · exact continuousAt_dslope_same.2 ((differentiableAt_dslope_of_ne hab.symm).2 hb)
   · exact (continuousAt_dslope_of_ne hz).2 h₁.continuousAt
 
-/-- Closed form of the third divided difference at `0`: if
-`(q w - q 0 - M * w) / w ^ 2` tends to `C` as `w` tends to `0`, then the third divided difference of
-`q` at `w ≠ 0` is `(q w - q 0 - M * w - C * w ^ 2) / w ^ 3`. The limit identifies the value `C` of
-the second divided difference at `0`, which is the derivative of the first one, and forces `q` to
-have derivative `M` at `0`. -/
+/-- Closed form of the third divided difference at $`0`: if {lean}`(q w - q 0 - M * w) / w ^ 2`
+tends to {lean}`C` as {lean}`w` tends to $`0`, then the third divided difference of {lean}`q` at
+$`w \ne 0` is {lean}`(q w - q 0 - M * w - C * w ^ 2) / w ^ 3`. The limit identifies the value
+{lean}`C` of the second divided difference at $`0`, which is the derivative of the first one, and
+forces {lean}`q` to have derivative {lean}`M` at $`0`. -/
 theorem dslope_dslope_dslope_zero_apply {q : 𝕜 → 𝕜} {M C : 𝕜}
     (hlim : Tendsto (fun w => (q w - q 0 - M * w) / w ^ 2) (𝓝[≠] (0 : 𝕜)) (𝓝 C)) {w : 𝕜}
     (hw : w ≠ 0) :
@@ -116,8 +126,8 @@ section RCLike
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f : 𝕜 → E}
 
-/-- **Joint continuity of `(c, w) ↦ dslope f c w` on `U ×ˢ U`** for `f` continuously
-differentiable on an open set `U`. -/
+/-- *Joint continuity of $`(c, w) \mapsto \operatorname{dslope}(f, c, w)` on {lean}`U ×ˢ U`* for
+{lean}`f` continuously differentiable on an open set {lean}`U`. -/
 theorem continuousOn_dslope_prod {U : Set 𝕜} (hU : IsOpen U) (hf : ContDiffOn 𝕜 1 f U) :
     ContinuousOn (fun p : 𝕜 × 𝕜 ↦ dslope f p.1 p.2) (U ×ˢ U) := by
   rintro ⟨c₀, w₀⟩ ⟨hc₀, hw₀⟩
@@ -163,9 +173,10 @@ section Complex
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E] {f : ℂ → E}
 
-/-- **Uniform bound on `deriv (dslope f c) w`.** For `f` complex differentiable on an open set `U`,
-with `c` ranging over a compact subset of `U` and `w` over a small ball around a point `w₀ ∈ U`,
-the norm `‖deriv (dslope f c) w‖` is bounded by a single constant. -/
+/-- *Uniform bound on $`\operatorname{deriv}(\operatorname{dslope}(f, c), w)`.* For {lean}`f`
+complex differentiable on an open set {lean}`U`, with $`c` ranging over a compact subset of
+{lean}`U` and $`w` over a small ball around a point $`w_0 \in U`, the norm
+$`\|\operatorname{deriv}(\operatorname{dslope}(f, c), w)\|` is bounded by a single constant. -/
 theorem deriv_dslope_bounded_on_compact {U : Set ℂ} (hU : IsOpen U)
     (hf : DifferentiableOn ℂ f U) {K : Set ℂ} (hK : IsCompact K) (hKU : K ⊆ U) {w₀ : ℂ}
     (hw₀ : w₀ ∈ U) :

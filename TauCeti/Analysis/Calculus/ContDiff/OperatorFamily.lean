@@ -13,41 +13,46 @@ import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.FDeriv.Partial
 import TauCeti.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Families of operators that are smooth pointwise with bounded derivatives
 
-Let `Φ : E → Λ →L[𝕜] F` be a family of continuous linear maps on a normed space `Λ`, and `U` an
-open subset of `E`. Suppose that for every `f : Λ` the function `y ↦ Φ y f` is `C^k` on `U`, and
-that its derivatives of order at most `k` are bounded by `C * ‖f‖` near each point of `U`, with a
-constant `C` independent of `f`. Such a family need not be `C^k` as a map into the operator space
-`Λ →L[𝕜] F`, but it loses at most one derivative, and none at all once the operator is applied:
+Let $`\Phi`, a map from $`E` to the continuous $`\Bbbk`-linear maps from $`\Lambda` to $`F`, be a
+family of continuous linear maps on a normed space $`\Lambda`, and $`U` an open subset of $`E`.
+Suppose that for every $`f : \Lambda` the function $`y \mapsto \Phi y f` is $`C^k` on $`U`, and that
+its derivatives of order at most $`k` are bounded by $`C \cdot \|f\|` near each point of $`U`, with
+a constant $`C` independent of $`f`. Such a family need not be $`C^k` as a map into the operator
+space of continuous $`\Bbbk`-linear maps from $`\Lambda` to $`F`, but it loses at most one
+derivative, and none at all once the operator is applied:
 
-* `TauCeti.contDiffOn_of_forall_norm_iteratedFDeriv_le`: if the hypotheses hold to order `k + 1`,
-  then `Φ` is `C^k` on `U` for the operator norm;
-* `TauCeti.contDiffOn_apply_of_forall_norm_iteratedFDeriv_le`: if they hold to order `k`, then
-  `(f, y) ↦ Φ y f` is `C^k` on `Λ × U`.
+* {forward}`TauCeti.contDiffOn_of_forall_norm_iteratedFDeriv_le`: if the hypotheses hold to order
+  $`k + 1`, then $`\Phi` is $`C^k` on $`U` for the operator norm;
+* {forward}`TauCeti.contDiffOn_apply_of_forall_norm_iteratedFDeriv_le`: if they hold to order $`k`,
+  then $`(f, y) \mapsto \Phi y f` is $`C^k` on $`\Lambda \times U`.
 
-The motivating example is the evaluation map of a Banach space `Λ` of `C^k` functions, with
-`Φ y f = f y`: for the `C^k` norm, `y ↦ (f ↦ f y)` is in general only `C^(k - 1)` into the dual
-space, since the `k`th derivatives of the unit ball of `Λ` are not equicontinuous, yet the
-evaluation map `(f, y) ↦ f y` is jointly `C^k`. This is the regularity of evaluation used to make
-universal sections over spaces of `C^k` maps, such as `(f, x) ↦ df_x` on a compact manifold,
-smooth enough for the Sard–Smale theorem.
+The motivating example is the evaluation map of a Banach space $`\Lambda` of $`C^k` functions, with
+$`\Phi y f = f y`: for the $`C^k` norm, $`y \mapsto (f \mapsto f y)` is in general only $`C^{k - 1}`
+into the dual space, since the $`k`th derivatives of the unit ball of $`\Lambda` are not
+equicontinuous, yet the evaluation map $`(f, y) \mapsto f y` is jointly $`C^k`. This is the
+regularity of evaluation used to make universal sections over spaces of $`C^k` maps, such as
+$`(f, x) \mapsto df_x` on a compact manifold, smooth enough for the Sard–Smale theorem.
 
-Both statements are proved by induction on `k`, the second using the first. The derivatives of
-the maps `y ↦ Φ y f` form a family of the same kind, with one derivative fewer. Joint
+Both statements are proved by induction on $`k`, the second using the first. The derivatives of the
+maps $`y \mapsto \Phi y f` form a family of the same kind, with one derivative fewer. Joint
 differentiability comes from the criterion of continuous partial derivatives,
-`hasStrictFDerivAt_uncurry_coprod`: the partial derivative in `f` is `Φ y`, which is continuous
-for the operator norm by the first statement one order lower, and the partial derivative in `y`
-is the derivative family, jointly continuous by the second statement applied to it.
-Operator-norm estimates come from the mean value inequality applied to each `y ↦ Φ y f`
-separately (`Convex.norm_sub_sub_flip_le_of_norm_hasFDerivWithin_sub_le`).
+{name}`hasStrictFDerivAt_uncurry_coprod`: the partial derivative in $`f` is $`\Phi y`, which is
+continuous for the operator norm by the first statement one order lower, and the partial derivative
+in $`y` is the derivative family, jointly continuous by the second statement applied to it.
+Operator-norm estimates come from the mean value inequality applied to each $`y \mapsto \Phi y f`
+separately ({name}`Convex.norm_sub_sub_flip_le_of_norm_hasFDerivWithin_sub_le`).
 
 ## References
 
-* R. Abraham and J. Robbin, *Transversal mappings and flows*, W. A. Benjamin, 1967, Chapter II
-  (the evaluation map of a space of `C^k` maps is `C^k`).
+* R. Abraham and J. Robbin, _Transversal mappings and flows_, W. A. Benjamin, 1967, Chapter II
+  (the evaluation map of a space of $`C^k` maps is $`C^k`).
 -/
 
 public section
@@ -65,8 +70,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {F : Type v} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 open scoped Classical in
-/-- The derivatives `fderiv 𝕜 (fun z ↦ Φ z f) y`, as a continuous linear map of `f`, when each of
-them exists and they are bounded by a multiple of `‖f‖`; otherwise `0`. -/
+/-- The derivatives {lean}`fun f ↦ fderiv 𝕜 (fun z ↦ Φ z f) y`, as a continuous linear map of $`f`,
+when each of them exists and they are bounded by a multiple of $`\|f\|`; otherwise $`0`. -/
 private noncomputable def derivFamily (Φ : E → Λ →L[𝕜] F) (y : E) : Λ →L[𝕜] E →L[𝕜] F :=
   if h : (∀ f, DifferentiableAt 𝕜 (fun z ↦ Φ z f) y) ∧
       ∃ C, ∀ f, ‖fderiv 𝕜 (fun z ↦ Φ z f) y‖ ≤ C * ‖f‖ then
@@ -89,8 +94,9 @@ private theorem derivFamily_apply {Φ : E → Λ →L[𝕜] F} {y : E}
   · exact LinearMap.mkContinuousOfExistsBound_apply _ h.2 f
   · exact absurd ⟨hd, hb⟩ h
 
-/-- The hypotheses of the main theorems at order `k`: every `y ↦ Φ y f` is `C^k` on `U`, and its
-derivatives of order at most `k` are bounded by `C * ‖f‖` near each point of `U`. -/
+/-- The hypotheses of the main theorems at order {lean}`k`: every $`y \mapsto \Phi y f` is $`C^k` on
+{lean}`U`, and its derivatives of order at most {lean}`k` are bounded by $`C \cdot \|f\|` near each
+point of {lean}`U`. -/
 private def PointwiseContDiffOn (k : ℕ) (U : Set E) (Φ : E → Λ →L[𝕜] F) : Prop :=
   (∀ f, ContDiffOn 𝕜 k (fun y ↦ Φ y f) U) ∧
     ∀ m ≤ k, ∀ y ∈ U, ∃ C, ∀ᶠ z in 𝓝 y, ∀ f,
@@ -100,7 +106,8 @@ private theorem PointwiseContDiffOn.mono {k l : ℕ} {U : Set E} {Φ : E → Λ 
     (h : PointwiseContDiffOn k U Φ) (hlk : l ≤ k) : PointwiseContDiffOn l U Φ :=
   ⟨fun f ↦ (h.1 f).of_le (by exact_mod_cast hlk), fun m hm ↦ h.2 m (hm.trans hlk)⟩
 
-/-- At a point of `U`, each `y ↦ Φ y f` has the derivative family as its derivative. -/
+/-- At a point of {lean}`U`, each $`y \mapsto \Phi y f` has the derivative family as its derivative.
+-/
 private theorem PointwiseContDiffOn.hasFDerivAt {k : ℕ} {U : Set E} {Φ : E → Λ →L[𝕜] F}
     (h : PointwiseContDiffOn (k + 1) U Φ) (hU : IsOpen U) {y : E} (hy : y ∈ U) (f : Λ) :
     HasFDerivAt (fun z ↦ Φ z f) (derivFamily Φ y f) y := by
@@ -110,8 +117,8 @@ private theorem PointwiseContDiffOn.hasFDerivAt {k : ℕ} {U : Set E} {Φ : E �
   refine derivFamily_apply hd ⟨C, fun g ↦ ?_⟩ f ▸ (hd f).hasFDerivAt
   exact norm_iteratedFDeriv_one (𝕜 := 𝕜) (fun z ↦ Φ z g) ▸ hC.self_of_nhds g
 
-/-- The derivative family of a family satisfying the hypotheses at order `k + 1` satisfies them
-at order `k`. -/
+/-- The derivative family of a family satisfying the hypotheses at order $`k + 1` satisfies them
+at order {lean}`k`. -/
 private theorem PointwiseContDiffOn.deriv {k : ℕ} {U : Set E} {Φ : E → Λ →L[𝕜] F}
     (h : PointwiseContDiffOn (k + 1) U Φ) (hU : IsOpen U) :
     PointwiseContDiffOn k U (derivFamily Φ) := by
@@ -125,8 +132,8 @@ private theorem PointwiseContDiffOn.deriv {k : ℕ} {U : Set E} {Φ : E → Λ �
   rw [(heq.iteratedFDeriv (𝕜 := 𝕜) m).self_of_nhds, norm_iteratedFDeriv_fderiv]
   exact hz f
 
-/-- Order zero of `contDiffOn_apply_of_forall_norm_iteratedFDeriv_le`: the map `(f, y) ↦ Φ y f`
-is continuous. -/
+/-- Order zero of {forward}`contDiffOn_apply_of_forall_norm_iteratedFDeriv_le`: the map
+$`(f, y) \mapsto \Phi y f` is continuous. -/
 private theorem PointwiseContDiffOn.continuousOn_apply {U : Set E} {Φ : E → Λ →L[𝕜] F}
     (h : PointwiseContDiffOn 0 U Φ) (hU : IsOpen U) :
     ContinuousOn (fun p : Λ × E ↦ Φ p.2 p.1) (univ ×ˢ U) := by
@@ -153,8 +160,8 @@ private theorem PointwiseContDiffOn.continuousOn_apply {U : Set E} {Φ : E → �
 
 variable [IsRCLikeNormedField 𝕜]
 
-/-- Order zero of `contDiffOn_of_forall_norm_iteratedFDeriv_le`: the family is continuous for the
-operator norm. -/
+/-- Order zero of {forward}`contDiffOn_of_forall_norm_iteratedFDeriv_le`: the family is continuous
+for the operator norm. -/
 private theorem PointwiseContDiffOn.continuousOn {U : Set E} {Φ : E → Λ →L[𝕜] F}
     (h : PointwiseContDiffOn 1 U Φ) (hU : IsOpen U) : ContinuousOn Φ U := by
   intro y hy
@@ -179,8 +186,10 @@ private theorem PointwiseContDiffOn.continuousOn {U : Set E} {Φ : E → Λ →L
     (eventually_of_mem (Metric.ball_mem_nhds y hr) hlip) ?_
   simpa using (tendsto_norm_sub_self y).const_mul (max C 0)
 
-/-! The two inductions replace the target `G` by `E →L[𝕜] G`, so they are stated for a target in
-a universe that absorbs that of `E`. The main theorems lift an arbitrary target with `ULift`. -/
+/-! The two inductions replace the target $`G` by the space of continuous $`\Bbbk`-linear maps from
+$`E` to $`G`, so they are stated for a target in a universe that absorbs that of $`E`. The main
+theorems lift an arbitrary target with {name}`ULift`.
+-/
 
 private theorem PointwiseContDiffOn.contDiffOn {k : ℕ} {U : Set E}
     {G : Type (max u w)} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
@@ -241,10 +250,11 @@ private theorem PointwiseContDiffOn.contDiffOn_apply {k : ℕ} {U : Set E}
     refine ContinuousLinearMap.ext fun v ↦ ?_
     simp [(hstrict p hp).hasFDerivAt.fderiv]
 
-/-- **Operator-norm regularity of a pointwise smooth family.** Let `Φ y : Λ →L[𝕜] F` be a family
-of continuous linear maps on an open set `U`. If every `y ↦ Φ y f` is `C^(k + 1)` on `U`, and near
-each point of `U` its derivatives of order at most `k + 1` are bounded by `C * ‖f‖` for a constant
-`C` independent of `f`, then `Φ` is `C^k` on `U` for the operator norm. -/
+/-- *Operator-norm regularity of a pointwise smooth family.* Let {lean}`fun y ↦ (Φ y : Λ →L[𝕜] F)`
+be a family of continuous linear maps on an open set {lean}`U`. If every $`y \mapsto \Phi y f` is
+$`C^{k + 1}` on {lean}`U`, and near each point of {lean}`U` its derivatives of order at most
+$`k + 1` are bounded by $`C \cdot \|f\|` for a constant $`C` independent of $`f`, then {lean}`Φ` is
+$`C^k` on {lean}`U` for the operator norm. -/
 theorem contDiffOn_of_forall_norm_iteratedFDeriv_le {Φ : E → Λ →L[𝕜] F} {U : Set E}
     (hU : IsOpen U) {k : ℕ} (hΦ : ∀ f, ContDiffOn 𝕜 (k + 1) (fun y ↦ Φ y f) U)
     (hbd : ∀ m ≤ k + 1, ∀ y ∈ U, ∃ C, ∀ᶠ z in 𝓝 y, ∀ f,
@@ -261,13 +271,15 @@ theorem contDiffOn_of_forall_norm_iteratedFDeriv_le {Φ : E → Λ →L[𝕜] F}
   ext f
   simp
 
-/-- **Joint regularity of a pointwise smooth family of operators.** Let `Φ y : Λ →L[𝕜] F` be a
-family of continuous linear maps on an open set `U`. If every `y ↦ Φ y f` is `C^k` on `U`, and near
-each point of `U` its derivatives of order at most `k` are bounded by `C * ‖f‖` for a constant `C`
-independent of `f`, then `(f, y) ↦ Φ y f` is `C^k` on `Λ × U`.
+/-- *Joint regularity of a pointwise smooth family of operators.* Let
+{lean}`fun y ↦ (Φ y : Λ →L[𝕜] F)` be a family of continuous linear maps on an open set {lean}`U`. If
+every $`y \mapsto \Phi y f` is $`C^k` on {lean}`U`, and near each point of {lean}`U` its derivatives
+of order at most {lean}`k` are bounded by $`C \cdot \|f\|` for a constant $`C` independent of $`f`,
+then $`(f, y) \mapsto \Phi y f` is $`C^k` on $`\Lambda \times U`.
 
-For the evaluation map of a space of `C^k` functions, `Φ y f = f y`, this says that evaluation is
-jointly `C^k`, although `y ↦ Φ y` is in general only `C^(k - 1)` for the operator norm. -/
+For the evaluation map of a space of $`C^k` functions, $`\Phi y f = f y`, this says that evaluation
+is jointly $`C^k`, although $`y \mapsto \Phi y` is in general only $`C^{k - 1}` for the operator
+norm. -/
 theorem contDiffOn_apply_of_forall_norm_iteratedFDeriv_le {Φ : E → Λ →L[𝕜] F} {U : Set E}
     (hU : IsOpen U) {k : ℕ} (hΦ : ∀ f, ContDiffOn 𝕜 k (fun y ↦ Φ y f) U)
     (hbd : ∀ m ≤ k, ∀ y ∈ U, ∃ C, ∀ᶠ z in 𝓝 y, ∀ f,

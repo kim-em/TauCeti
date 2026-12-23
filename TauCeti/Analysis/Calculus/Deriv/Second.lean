@@ -16,80 +16,91 @@ import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 import TauCeti.Analysis.SpecialFunctions.Exp.Deriv
 import TauCeti.Analysis.SpecialFunctions.Log.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second derivatives of functions of one variable
 
-Computations of the second derivative `deriv (deriv f)` of a function of one variable.
+Computations of the second derivative $`\operatorname{deriv}(\operatorname{deriv}(f))` of a function
+of one variable.
 
-The `n`-th iterated derivative of `fun x ↦ f (c * x)` is `c ^ n` times the `n`-th iterated
-derivative of `f` at `c * x`; in particular its second derivative is `c ^ 2` times the second
-derivative of `f` at `c * x`. As for `deriv_comp_mul_left`, no differentiability of `f` is needed,
-since Mathlib's derivative is `0` wherever it is undefined. Mathlib's
-`iteratedDeriv_comp_const_smul` states the same formula under a `ContDiff` hypothesis.
+The $`n`-th iterated derivative of $`x \mapsto f(c \cdot x)` is $`c^n` times the $`n`-th iterated
+derivative of $`f` at $`c \cdot x`; in particular its second derivative is $`c^2` times the second
+derivative of $`f` at $`c \cdot x`. As for {name}`deriv_comp_mul_left`, no differentiability of $`f`
+is needed, since Mathlib's derivative is $`0` wherever it is undefined. Mathlib's
+{name}`iteratedDeriv_comp_const_smul` states the same formula under a {name}`ContDiff` hypothesis.
 
-The second derivative of a quadratic polynomial `a + b s + c s ^ 2` is the constant `2 c`, and
-the affine line `t ↦ a + t • b` has constant derivative `b` and vanishing second derivative.
+The second derivative of a quadratic polynomial $`a + b s + c s^2` is the constant $`2 c`, and the
+affine line $`t \mapsto a + t \cdot b` has constant derivative $`b` and vanishing second derivative.
 
-The second derivative of the square root of a quadratic polynomial `Q s = a + b s + c s ^ 2` is
-computed where `Q` is positive. Since `2 Q Q'' - Q' ^ 2` is the constant `4 a c - b ^ 2`, it is
-`(4 a c - b ^ 2) / (4 Q √Q)`; at `0` this is `(4 a c - b ^ 2) / (4 a √a)`.
+The second derivative of the square root of a quadratic polynomial $`Q s = a + b s + c s^2` is
+computed where $`Q` is positive. Since $`2 Q Q'' - Q'^2` is the constant $`4 a c - b^2`, it is
+$`(4 a c - b^2) / (4 Q \sqrt{Q})`; at $`0` this is $`(4 a c - b^2) / (4 a \sqrt{a})`.
 
-Under the change of variables `x = e^y` the operators `x d/dx` and `x² d²/dx²` become `d/dy` and
-`d²/dy² - d/dy`: for `v` twice differentiable at `log x`, `x (v ∘ log)'(x) = v'(log x)` and
-`x² (v ∘ log)''(x) = v''(log x) - v'(log x)`, and conversely
-`(f ∘ exp)''(y) = e^y f'(e^y) + e^{2y} f''(e^y)`. These turn equations of Euler type, whose
-coefficients `x` and `x²` degenerate at `0`, into equations with constant coefficients.
+Under the change of variables $`x = e^y` the operators $`x \, d/dx` and $`x^2 d^2/dx^2` become
+$`d/dy` and $`d^2/dy^2 - d/dy`: for $`v` twice differentiable at $`\log x`,
+$`x (v \circ \log)'(x) = v'(\log x)` and $`x^2 (v \circ \log)''(x) = v''(\log x) - v'(\log x)`, and
+conversely $`(f \circ \exp)''(y) = e^y f'(e^y) + e^{2y} f''(e^y)`. These turn equations of Euler
+type, whose coefficients $`x` and $`x^2` degenerate at $`0`, into equations with constant
+coefficients.
 
-If `f′ = f ℓ` near a point `z` and `ℓ` has derivative `ℓ′` at `z`, then `f′` has derivative
-`f(z) (ℓ(z) ^ 2 + ℓ′)` at `z`.
+If $`f' = f \mathcal{l}` near a point $`z` and $`\mathcal{l}` has derivative $`\mathcal{l}'` at
+$`z`, then $`f'` has derivative $`f(z) (\mathcal{l}(z)^2 + \mathcal{l}')` at $`z`.
 
-For `p` and `φ` differentiable near `z` and `F` differentiable near `φ z`, the product and chain
-rules give `(p · (F ∘ φ))′ = p′ · (F ∘ φ) + p · (F′ ∘ φ) · φ′` on a neighbourhood of `z`; if also
-`p′`, `φ′` are differentiable at `z` and `F′` at `φ z`, then
+For $`p` and $`\varphi` differentiable near $`z` and $`F` differentiable near $`\varphi z`, the
+product and chain rules give
+$`(p \cdot (F \circ \varphi))' = p' \cdot (F \circ \varphi) + p \cdot (F' \circ \varphi) \cdot \varphi'`
+on a neighbourhood of $`z`; if also $`p'`, $`\varphi'` are differentiable at $`z` and $`F'` at
+$`\varphi z`, then
 
-`(p · (F ∘ φ))′′ = p′′ · (F ∘ φ) + 2 p′ · (F′ ∘ φ) · φ′ + p · ((F′′ ∘ φ) · φ′ ^ 2 + (F′ ∘ φ) · φ′′)`
+$`(p \cdot (F \circ \varphi))'' = p'' \cdot (F \circ \varphi) + 2 p' \cdot (F' \circ \varphi) \cdot \varphi' + p \cdot ((F'' \circ \varphi) \cdot \varphi'^2 + (F' \circ \varphi) \cdot \varphi'')`
 
-at `z`. These formulas transform a linear second-order differential equation under a change of
-dependent variable `w = p · u` combined with a change of independent variable `ζ = φ(z)`. Over a
-complete field they hold in particular when `p`, `φ` are analytic at `z` and `F` at `φ z`.
+at $`z`. These formulas transform a linear second-order differential equation under a change of
+dependent variable $`w = p \cdot u` combined with a change of independent variable
+$`\zeta = \varphi(z)`. Over a complete field they hold in particular when $`p`, $`\varphi` are
+analytic at $`z` and $`F` at $`\varphi z`.
 
 ## Main results
 
-* `TauCeti.deriv_deriv_eq_of_hasDerivAt`: identify `deriv (deriv φ) t` from `HasDerivAt φ (φ' τ) τ`
-  near `t` and `HasDerivAt φ' v t`.
-* `TauCeti.iteratedDeriv_comp_mul_left`: the iterated derivatives of `fun x ↦ f (c * x)`, and
-  `TauCeti.deriv_deriv_comp_mul_left` its second derivative.
-* `TauCeti.deriv_deriv_fun_add`, `TauCeti.deriv_deriv_fun_sub`: the second derivative of a sum and
-  of a difference of functions that are `C²` at the point.
-* `TauCeti.deriv_deriv_linearCombination_eq_zero`: linear combinations of `C²` solutions of a
-  linear second-order equation at a point are solutions.
-* `TauCeti.hasDerivAt_deriv_sum_of_eventuallyEq`: the second derivative of a function locally
-  equal to a finite sum.
-* `TauCeti.deriv_deriv_quadratic`: the second derivative of `s ↦ a + b s + c s ^ 2`.
-* `TauCeti.deriv_const_add_smul`, `TauCeti.iteratedDeriv_two_const_add_smul`: the first and
-  second derivatives of the affine line `t ↦ a + t • b`.
-* `TauCeti.deriv_deriv_sqrt_quadratic`: the second derivative of `s ↦ √(a + b s + c s ^ 2)`, and
-  `TauCeti.deriv_deriv_sqrt_quadratic_zero` its value at `0`.
-* `TauCeti.sq_mul_deriv_deriv_comp_log`, `TauCeti.deriv_deriv_comp_exp`: the second derivatives
-  under the change of variables `x = e^y`.
-* `TauCeti.hasDerivAt_deriv_of_eventually_hasDerivAt_mul`: the second derivative of `f` from a
-  logarithmic derivative `ℓ` of `f`.
-* `TauCeti.deriv_mul_comp_eventuallyEq`, `TauCeti.hasDerivAt_deriv_mul_comp`: the first
-  derivative of `p · (F ∘ φ)` near a point and its second derivative at the point, with the
-  analytic special cases `AnalyticAt.deriv_mul_comp_eventuallyEq`,
-  `AnalyticAt.hasDerivAt_deriv_mul_comp`.
-* `TauCeti.deriv_deriv_comp_of_comp_eventuallyEq_id`: the second-order chain rule through a
-  local right inverse: if `h` and `w` are `C²` at `g ζ`, `g` is `C²` at `ζ`, and
-  `h ∘ g = id` near `ζ`, then `u = w ∘ g` satisfies
-  `h′(g ζ)² u′′(ζ) + h′′(g ζ) u′(ζ) = w′′(g ζ)`.
-* `TauCeti.hasDerivAt_deriv_comp`: the pointwise second-order chain rule for `F ∘ φ` with
-  `φ : 𝕜 → 𝕜'` and `F : 𝕜' → E`, which needs the second derivatives of `F` and `φ` only at the
-  point and does not require continuous second derivatives.
+* {forward}`TauCeti.deriv_deriv_eq_of_hasDerivAt`: identify
+  $`\operatorname{deriv}(\operatorname{deriv}(\varphi), t)` from $`\varphi` having derivative
+  $`\varphi'(\tau)` at $`\tau` near $`t` and $`\varphi'` having derivative $`v` at $`t`.
+* {forward}`TauCeti.iteratedDeriv_comp_mul_left`: the iterated derivatives of
+  $`x \mapsto f(c \cdot x)`, and {forward}`TauCeti.deriv_deriv_comp_mul_left` its second derivative.
+* {forward}`TauCeti.deriv_deriv_fun_add`, {forward}`TauCeti.deriv_deriv_fun_sub`: the second
+  derivative of a sum and of a difference of functions that are $`C^2` at the point.
+* {forward}`TauCeti.deriv_deriv_linearCombination_eq_zero`: linear combinations of $`C^2` solutions
+  of a linear second-order equation at a point are solutions.
+* {forward}`TauCeti.hasDerivAt_deriv_sum_of_eventuallyEq`: the second derivative of a function
+  locally equal to a finite sum.
+* {forward}`TauCeti.deriv_deriv_quadratic`: the second derivative of $`s \mapsto a + b s + c s^2`.
+* {forward}`TauCeti.deriv_const_add_smul`, {forward}`TauCeti.iteratedDeriv_two_const_add_smul`: the
+  first and second derivatives of the affine line $`t \mapsto a + t \cdot b`.
+* {forward}`TauCeti.deriv_deriv_sqrt_quadratic`: the second derivative of
+  $`s \mapsto \sqrt{a + b s + c s^2}`, and {forward}`TauCeti.deriv_deriv_sqrt_quadratic_zero` its
+  value at $`0`.
+* {forward}`TauCeti.sq_mul_deriv_deriv_comp_log`, {forward}`TauCeti.deriv_deriv_comp_exp`: the
+  second derivatives under the change of variables $`x = e^y`.
+* {forward}`TauCeti.hasDerivAt_deriv_of_eventually_hasDerivAt_mul`: the second derivative of $`f`
+  from a logarithmic derivative $`\mathcal{l}` of $`f`.
+* {forward}`TauCeti.deriv_mul_comp_eventuallyEq`, {forward}`TauCeti.hasDerivAt_deriv_mul_comp`: the
+  first derivative of $`p \cdot (F \circ \varphi)` near a point and its second derivative at the
+  point, with the analytic special cases {forward}`AnalyticAt.deriv_mul_comp_eventuallyEq`,
+  {forward}`AnalyticAt.hasDerivAt_deriv_mul_comp`.
+* {forward}`TauCeti.deriv_deriv_comp_of_comp_eventuallyEq_id`: the second-order chain rule through a
+  local right inverse: if $`h` and $`w` are $`C^2` at $`g \zeta`, $`g` is $`C^2` at $`\zeta`, and
+  $`h \circ g = id` near $`\zeta`, then $`u = w \circ g` satisfies
+  $`h'(g \zeta)^2 u''(\zeta) + h''(g \zeta) u'(\zeta) = w''(g \zeta)`.
+* {forward}`TauCeti.hasDerivAt_deriv_comp`: the pointwise second-order chain rule for
+  $`F \circ \varphi` with $`\varphi : \mathbb{k} \to \mathbb{k}'` and $`F : \mathbb{k}' \to E`,
+  which needs the second derivatives of $`F` and $`\varphi` only at the point and does not require
+  continuous second derivatives.
 
-The derivatives of `p · (F ∘ φ)` are adapted from the lean-DLMF project
-(<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/Hypergeometric/FurtherTransformations/Quadratic.lean`.
+The derivatives of $`p \cdot (F \circ \varphi)` are adapted from the lean-DLMF project
+({url}`https://github.com/bjbraams/lean-DLMF`), file
+DLMF/Hypergeometric/FurtherTransformations/Quadratic.lean.
 -/
 
 public section
@@ -102,16 +113,17 @@ section CompMul
 
 variable {𝕜 F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- Identify the second derivative of `φ` at `t` from its derivative near `t` and the
-derivative of that function at `t`. -/
+/-- Identify the second derivative of {lean}`φ` at {lean}`t` from its derivative near {lean}`t` and
+the derivative of that function at {lean}`t`. -/
 theorem deriv_deriv_eq_of_hasDerivAt {φ φ' : 𝕜 → F} {t : 𝕜} {v : F}
     (h : ∀ᶠ τ in 𝓝 t, HasDerivAt φ (φ' τ) τ) (h' : HasDerivAt φ' v t) : deriv (deriv φ) t = v := by
   have hφ : deriv φ =ᶠ[𝓝 t] φ' := h.mono fun τ hτ ↦ hτ.deriv
   rw [hφ.deriv_eq]
   exact h'.deriv
 
-/-- The `n`-th iterated derivative of `fun x ↦ f (c * x)` is
-`fun x ↦ c ^ n • iteratedDeriv n f (c * x)`, with no differentiability assumption on `f`. -/
+/-- The {lean}`n`-th iterated derivative of {lean}`fun x ↦ f (c * x)` is
+{lean}`fun x ↦ c ^ n • iteratedDeriv n f (c * x)`, with no differentiability assumption on
+{lean}`f`. -/
 theorem iteratedDeriv_comp_mul_left (n : ℕ) (c : 𝕜) (f : 𝕜 → F) :
     iteratedDeriv n (f <| c * ·) = fun x ↦ c ^ n • iteratedDeriv n f (c * x) := by
   induction n with
@@ -121,8 +133,8 @@ theorem iteratedDeriv_comp_mul_left (n : ℕ) (c : 𝕜) (f : 𝕜 → F) :
     rw [iteratedDeriv_succ, ih, deriv_fun_const_smul_field, deriv_comp_mul_left,
       iteratedDeriv_succ, smul_smul, pow_succ]
 
-/-- The second derivative of `fun x ↦ f (c * x)` at `x` is `c ^ 2 • deriv (deriv f) (c * x)`,
-with no differentiability assumption on `f`. -/
+/-- The second derivative of {lean}`fun x ↦ f (c * x)` at {lean}`x` is
+{lean}`c ^ 2 • deriv (deriv f) (c * x)`, with no differentiability assumption on {lean}`f`. -/
 theorem deriv_deriv_comp_mul_left (c : 𝕜) (f : 𝕜 → F) (x : 𝕜) :
     deriv (deriv (f <| c * ·)) x = c ^ 2 • deriv (deriv f) (c * x) := by
   simpa only [iteratedDeriv_succ (n := 1), iteratedDeriv_one] using
@@ -135,20 +147,21 @@ section AddSub
 variable {𝕜 F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {f g : 𝕜 → F} {x : 𝕜}
 
-/-- The second derivative of a sum of functions that are `C²` at `x`: Mathlib's
-`iteratedDeriv_fun_add` at order two, written with `deriv`. -/
+/-- The second derivative of a sum of functions that are $`C^2` at {lean}`x`: Mathlib's
+{name}`iteratedDeriv_fun_add` at order two, written with {name}`deriv`. -/
 theorem deriv_deriv_fun_add (hf : ContDiffAt 𝕜 2 f x) (hg : ContDiffAt 𝕜 2 g x) :
     deriv (deriv fun y ↦ f y + g y) x = deriv (deriv f) x + deriv (deriv g) x := by
   simpa only [iteratedDeriv_succ, iteratedDeriv_zero] using iteratedDeriv_fun_add hf hg
 
-/-- The second derivative of a difference of functions that are `C²` at `x`: Mathlib's
-`iteratedDeriv_fun_sub` at order two, written with `deriv`. -/
+/-- The second derivative of a difference of functions that are $`C^2` at {lean}`x`: Mathlib's
+{name}`iteratedDeriv_fun_sub` at order two, written with {name}`deriv`. -/
 theorem deriv_deriv_fun_sub (hf : ContDiffAt 𝕜 2 f x) (hg : ContDiffAt 𝕜 2 g x) :
     deriv (deriv fun y ↦ f y - g y) x = deriv (deriv f) x - deriv (deriv g) x := by
   simpa only [iteratedDeriv_succ, iteratedDeriv_zero] using iteratedDeriv_fun_sub hf hg
 
-/-- Linear combinations of solutions of a linear second-order equation: if `u` and `v` are `C²`
-at `x` and both satisfy `A w'' + B w' + C w = 0` at `x`, then so does `a u + b v`. -/
+/-- Linear combinations of solutions of a linear second-order equation: if {lean}`u` and {lean}`v`
+are $`C^2` at {lean}`x` and both satisfy $`A w'' + B w' + C w = 0` at {lean}`x`, then so does
+$`a u + b v`. -/
 theorem deriv_deriv_linearCombination_eq_zero {u v : 𝕜 → 𝕜} (hu : ContDiffAt 𝕜 2 u x)
     (hv : ContDiffAt 𝕜 2 v x) {A B C : 𝕜}
     (hu' : A * deriv^[2] u x + B * deriv u x + C * u x = 0)
@@ -167,9 +180,9 @@ theorem deriv_deriv_linearCombination_eq_zero {u v : 𝕜 → 𝕜} (hu : ContDi
   rw [h1, h2]
   linear_combination a * hu' + b * hv'
 
-/-- If `f` agrees near `u` with a finite sum `∑ i ∈ t, g i`, each `g i` is differentiable near
-`u`, and each `deriv (g i)` has derivative `d i` at `u`, then `deriv f` has derivative
-`∑ i ∈ t, d i` at `u`. -/
+/-- If {lean}`f` agrees near {lean}`u` with a finite sum {lean}`∑ i ∈ t, g i`, each $`g(i)` is
+differentiable near {lean}`u`, and each $`\operatorname{deriv}(g(i))` has derivative $`d(i)` at
+{lean}`u`, then {lean}`deriv f` has derivative {lean}`∑ i ∈ t, d i` at {lean}`u`. -/
 theorem hasDerivAt_deriv_sum_of_eventuallyEq {ι : Type*} {t : Finset ι} {g : ι → 𝕜 → F}
     {d : ι → F} {u : 𝕜} (heq : f =ᶠ[𝓝 u] fun s ↦ ∑ i ∈ t, g i s)
     (hd₁ : ∀ i ∈ t, ∀ᶠ s in 𝓝 u, DifferentiableAt 𝕜 (g i) s)
@@ -186,7 +199,8 @@ section Quadratic
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
-/-- The derivative of a quadratic polynomial `a + b * s + c * s ^ 2` at `t` is `b + 2 * c * t`. -/
+/-- The derivative of a quadratic polynomial $`a + b \cdot s + c \cdot s^2` at {lean}`t` is
+$`b + 2 \cdot c \cdot t`. -/
 theorem hasDerivAt_quadratic (a b c t : 𝕜) :
     HasDerivAt (fun s ↦ a + b * s + c * s ^ 2) (b + 2 * c * t) t := by
   have h := HasDerivAt.add (HasDerivAt.const_add a (HasDerivAt.const_mul b (hasDerivAt_id t)))
@@ -197,7 +211,8 @@ theorem hasDerivAt_quadratic (a b c t : 𝕜) :
   · simp only [mul_one, Nat.cast_ofNat, Nat.add_one_sub_one, pow_one]
     ring
 
-/-- The second derivative of a quadratic polynomial `a + b * s + c * s ^ 2` is `2 * c`. -/
+/-- The second derivative of a quadratic polynomial $`a + b \cdot s + c \cdot s^2` is $`2 \cdot c`.
+-/
 theorem deriv_deriv_quadratic (a b c t : 𝕜) :
     deriv (deriv fun s ↦ a + b * s + c * s ^ 2) t = 2 * c := by
   have h : deriv (fun s ↦ a + b * s + c * s ^ 2) = fun s ↦ b + 2 * c * s :=
@@ -220,11 +235,11 @@ section AffineLine
 
 variable {𝕜 F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The derivative of the affine line `t ↦ a + t • b` is constantly `b`. -/
+/-- The derivative of the affine line $`t \mapsto a + t \cdot b` is constantly {lean}`b`. -/
 theorem deriv_const_add_smul (a b : F) : deriv (fun t : 𝕜 ↦ a + t • b) = fun _ ↦ b :=
   funext fun t ↦ by simpa using (((hasDerivAt_id t).smul_const b).const_add a).deriv
 
-/-- The second derivative of the affine line `t ↦ a + t • b` vanishes. -/
+/-- The second derivative of the affine line $`t \mapsto a + t \cdot b` vanishes. -/
 @[simp]
 theorem iteratedDeriv_two_const_add_smul (a b : F) :
     iteratedDeriv 2 (fun t : 𝕜 ↦ a + t • b) = 0 := by
@@ -237,8 +252,9 @@ section LogDeriv
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
-/-- If `f′ = f · ℓ` near `z`, so that `ℓ` is a logarithmic derivative of `f` there, and `ℓ` has
-derivative `ℓ′` at `z`, then `f′` has derivative `f(z) (ℓ(z) ^ 2 + ℓ′)` at `z`. -/
+/-- If $`f' = f \cdot \mathcal{l}` near {lean}`z`, so that {lean}`ℓ` is a logarithmic derivative of
+{lean}`f` there, and {lean}`ℓ` has derivative $`\mathcal{l}'` at {lean}`z`, then $`f'` has
+derivative $`f(z) (\mathcal{l}(z)^2 + \mathcal{l}')` at {lean}`z`. -/
 theorem hasDerivAt_deriv_of_eventually_hasDerivAt_mul {f ℓ : 𝕜 → 𝕜} {ℓ' z : 𝕜}
     (hf : ∀ᶠ w in 𝓝 z, HasDerivAt f (f w * ℓ w) w) (hℓ : HasDerivAt ℓ ℓ' z) :
     HasDerivAt (deriv f) (f z * (ℓ z ^ 2 + ℓ')) z := by
@@ -252,9 +268,10 @@ section MulComp
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {p φ F : 𝕜 → 𝕜} {z : 𝕜}
 
-/-- The derivative of `p · (F ∘ φ)` near a point `z` near which `p` and `φ` are differentiable
-and `F` is differentiable at the values of `φ`: it agrees on a neighbourhood of `z` with
-`p′ · (F ∘ φ) + p · (F′ ∘ φ) · φ′`. -/
+/-- The derivative of $`p \cdot (F \circ \varphi)` near a point {lean}`z` near which {lean}`p` and
+{lean}`φ` are differentiable and {lean}`F` is differentiable at the values of {lean}`φ`: it agrees
+on a neighbourhood of {lean}`z` with
+$`p' \cdot (F \circ \varphi) + p \cdot (F' \circ \varphi) \cdot \varphi'`. -/
 theorem deriv_mul_comp_eventuallyEq (hp : ∀ᶠ w in 𝓝 z, DifferentiableAt 𝕜 p w)
     (hφ : ∀ᶠ w in 𝓝 z, DifferentiableAt 𝕜 φ w) (hF : ∀ᶠ w in 𝓝 z, DifferentiableAt 𝕜 F (φ w)) :
     deriv (fun w ↦ p w * F (φ w)) =ᶠ[𝓝 z]
@@ -262,10 +279,11 @@ theorem deriv_mul_comp_eventuallyEq (hp : ∀ᶠ w in 𝓝 z, DifferentiableAt �
   filter_upwards [hp, hφ, hF] with w h1 h2 h3
   exact (h1.hasDerivAt.mul (h3.hasDerivAt.comp w h2.hasDerivAt)).deriv
 
-/-- The derivative of `p · (F ∘ φ)`, as a function, has derivative
-`p′′ · F(φ) + 2 p′ · F′(φ) · φ′ + p · (F′′(φ) · φ′ ^ 2 + F′(φ) · φ′′)` at a point `z`, when `p`,
-`φ` are differentiable near `z`, `F` is differentiable at the values of `φ` near `z`, and `p′`,
-`φ′` are differentiable at `z` and `F′` at `φ z`. -/
+/-- The derivative of $`p \cdot (F \circ \varphi)`, as a function, has derivative
+$`p'' \cdot F(\varphi) + 2 p' \cdot F'(\varphi) \cdot \varphi' + p \cdot (F''(\varphi) \cdot \varphi'^2 + F'(\varphi) \cdot \varphi'')`
+at a point {lean}`z`, when {lean}`p`, {lean}`φ` are differentiable near {lean}`z`, {lean}`F` is
+differentiable at the values of {lean}`φ` near {lean}`z`, and $`p'`, $`\varphi'` are differentiable
+at {lean}`z` and $`F'` at {lean}`φ z`. -/
 theorem hasDerivAt_deriv_mul_comp (hp : ∀ᶠ w in 𝓝 z, DifferentiableAt 𝕜 p w)
     (hφ : ∀ᶠ w in 𝓝 z, DifferentiableAt 𝕜 φ w) (hF : ∀ᶠ w in 𝓝 z, DifferentiableAt 𝕜 F (φ w))
     (hp' : DifferentiableAt 𝕜 (deriv p) z) (hφ' : DifferentiableAt 𝕜 (deriv φ) z)
@@ -289,9 +307,9 @@ section RightInverse
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
-/-- **The second-order chain rule through a right-inverse branch.** If `h` and `w` are `C²`
-at `g ζ`, `g` is `C²` at `ζ`, and `h ∘ g = id` near `ζ`, then `u = w ∘ g` satisfies
-`h′(g ζ)² u′′(ζ) + h′′(g ζ) u′(ζ) = w′′(g ζ)`. -/
+/-- *The second-order chain rule through a right-inverse branch.* If {lean}`h` and {lean}`w` are
+$`C^2` at {lean}`g ζ`, {lean}`g` is $`C^2` at {lean}`ζ`, and $`h \circ g = id` near {lean}`ζ`, then
+$`u = w \circ g` satisfies $`h'(g \zeta)^2 u''(\zeta) + h''(g \zeta) u'(\zeta) = w''(g \zeta)`. -/
 theorem deriv_deriv_comp_of_comp_eventuallyEq_id {h g w : 𝕜 → 𝕜} {ζ : 𝕜}
     (hh : ContDiffAt 𝕜 2 h (g ζ)) (hg : ContDiffAt 𝕜 2 g ζ) (hw : ContDiffAt 𝕜 2 w (g ζ))
     (hhg : h ∘ g =ᶠ[𝓝 ζ] id) :
@@ -322,11 +340,13 @@ variable {𝕜 𝕜' E : Type*} [NontriviallyNormedField 𝕜] [NontriviallyNorm
   [NormedAlgebra 𝕜 𝕜'] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedSpace 𝕜' E]
   [IsScalarTower 𝕜 𝕜' E] {φ : 𝕜 → 𝕜'} {F : 𝕜' → E} {z : 𝕜}
 
-/-- **The pointwise second-order chain rule**: `(F ∘ φ)′` has derivative
-`φ′(z) ^ 2 • F′′(φ z) + φ′′(z) • F′(φ z)` at `z`, when `φ` is differentiable near `z`, `F` is
-differentiable at the values of `φ` near `z`, `φ′` is differentiable at `z` and `F′` at `φ z`.
-The maps `φ : 𝕜 → 𝕜'` and `F : 𝕜' → E` may be differentiated over different fields.
-Unlike `iteratedDeriv_comp_two`, this rule needs second derivatives only at the point. -/
+/-- *The pointwise second-order chain rule*: $`(F \circ \varphi)'` has derivative
+$`\varphi'(z)^2 \cdot F''(\varphi z) + \varphi''(z) \cdot F'(\varphi z)` at {lean}`z`, when
+{lean}`φ` is differentiable near {lean}`z`, {lean}`F` is differentiable at the values of {lean}`φ`
+near {lean}`z`, $`\varphi'` is differentiable at {lean}`z` and $`F'` at {lean}`φ z`. The maps
+$`\varphi : \mathbb{k} \to \mathbb{k}'` and $`F : \mathbb{k}' \to E` may be differentiated over
+different fields. Unlike {name}`iteratedDeriv_comp_two`, this rule needs second derivatives only at
+the point. -/
 theorem hasDerivAt_deriv_comp (hφ : ∀ᶠ w in 𝓝 z, DifferentiableAt 𝕜 φ w)
     (hF : ∀ᶠ w in 𝓝 z, DifferentiableAt 𝕜' F (φ w)) (hφ' : DifferentiableAt 𝕜 (deriv φ) z)
     (hF' : DifferentiableAt 𝕜' (deriv F) (φ z)) :
@@ -343,8 +363,8 @@ theorem hasDerivAt_deriv_comp (hφ : ∀ᶠ w in 𝓝 z, DifferentiableAt 𝕜 �
 end CompSecond
 
 /-- The second derivative of the square root of a quadratic polynomial
-`Q s = a + b * s + c * s ^ 2` at a point `t` where `Q` is positive is
-`(4 * a * c - b ^ 2) / (4 * Q t * √(Q t))`. -/
+$`Q(s) = a + b \cdot s + c \cdot s^2` at a point {lean}`t` where $`Q` is positive is
+$`(4 a c - b^2) / (4 Q(t) \sqrt{Q(t)})`. -/
 theorem deriv_deriv_sqrt_quadratic {a b c t : ℝ} (ht : 0 < a + b * t + c * t ^ 2) :
     deriv (deriv fun s ↦ √(a + b * s + c * s ^ 2)) t =
       (4 * a * c - b ^ 2) / (4 * (a + b * t + c * t ^ 2) * √(a + b * t + c * t ^ 2)) := by
@@ -365,8 +385,9 @@ theorem deriv_deriv_sqrt_quadratic {a b c t : ℝ} (ht : 0 < a + b * t + c * t ^
   rw [hsq]
   ring
 
-/-- The second derivative at `0` of the square root of a quadratic polynomial
-`a + b * s + c * s ^ 2` with `0 < a` is `(4 * a * c - b ^ 2) / (4 * a * √a)`. -/
+/-- The second derivative at $`0` of the square root of a quadratic polynomial
+$`a + b \cdot s + c \cdot s^2` with $`0 < a` is
+$`(4 \cdot a \cdot c - b^2) / (4 \cdot a \cdot \sqrt{a})`. -/
 theorem deriv_deriv_sqrt_quadratic_zero {a b c : ℝ} (ha : 0 < a) :
     deriv (deriv fun s ↦ √(a + b * s + c * s ^ 2)) 0 = (4 * a * c - b ^ 2) / (4 * a * √a) := by
   simpa using deriv_deriv_sqrt_quadratic (b := b) (c := c) (t := 0) (by simpa using ha)
@@ -375,8 +396,8 @@ section LogExp
 
 variable {f v : ℝ → ℝ} {x y : ℝ}
 
-/-- Under the change of variables `x = e^y` the operator `x² d²/dx²` is `d²/dy² - d/dy`:
-`x² (v ∘ log)''(x) = v''(log x) - v'(log x)` for `x ≠ 0`. -/
+/-- Under the change of variables $`x = e^y` the operator $`x^2 d^2/dx^2` is $`d^2/dy^2 - d/dy`:
+$`x^2 (v \circ \log)''(x) = v''(\log x) - v'(\log x)` for $`x \ne 0`. -/
 theorem sq_mul_deriv_deriv_comp_log (hv' : DifferentiableAt ℝ (deriv v) (log x)) (hx : x ≠ 0) :
     x ^ 2 * deriv (deriv fun x ↦ v (log x)) x = deriv (deriv v) (log x) - deriv v (log x) := by
   have hev : deriv (fun x ↦ v (log x)) =ᶠ[𝓝 x] fun x ↦ deriv v (log x) / x := by
@@ -389,7 +410,8 @@ theorem sq_mul_deriv_deriv_comp_log (hv' : DifferentiableAt ℝ (deriv v) (log x
   rw [hev.deriv_eq, h.deriv]
   field_simp
 
-/-- The second derivative of `f ∘ exp`: `(f ∘ exp)''(y) = e^y f'(e^y) + e^{2y} f''(e^y)`. -/
+/-- The second derivative of $`f \circ \exp`:
+$`(f \circ \exp)''(y) = e^y f'(e^y) + e^{2y} f''(e^y)`. -/
 theorem deriv_deriv_comp_exp (hf' : DifferentiableAt ℝ (deriv f) (exp y)) :
     deriv (deriv fun y ↦ f (exp y)) y =
       exp y * deriv f (exp y) + exp y ^ 2 * deriv (deriv f) (exp y) := by
@@ -409,8 +431,9 @@ namespace AnalyticAt
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {p φ F : 𝕜 → 𝕜} {z : 𝕜}
 
-/-- The derivative of `p · (F ∘ φ)` near a point `z` where `p` and `φ` are analytic and `F` is
-analytic at `φ z`: it agrees on a neighbourhood of `z` with `p′ · (F ∘ φ) + p · (F′ ∘ φ) · φ′`. -/
+/-- The derivative of $`p \cdot (F \circ \varphi)` near a point {lean}`z` where {lean}`p` and
+{lean}`φ` are analytic and {lean}`F` is analytic at {lean}`φ z`: it agrees on a neighbourhood of
+{lean}`z` with $`p' \cdot (F \circ \varphi) + p \cdot (F' \circ \varphi) \cdot \varphi'`. -/
 theorem deriv_mul_comp_eventuallyEq (hp : AnalyticAt 𝕜 p z) (hφ : AnalyticAt 𝕜 φ z)
     (hF : AnalyticAt 𝕜 F (φ z)) :
     deriv (fun w ↦ p w * F (φ w)) =ᶠ[𝓝 z]
@@ -419,9 +442,10 @@ theorem deriv_mul_comp_eventuallyEq (hp : AnalyticAt 𝕜 p z) (hφ : AnalyticAt
     (hφ.eventually_analyticAt.mono fun _ h ↦ h.differentiableAt)
     (hφ.continuousAt.eventually (hF.eventually_analyticAt.mono fun _ h ↦ h.differentiableAt))
 
-/-- The derivative of `p · (F ∘ φ)`, as a function, has derivative
-`p′′ · F(φ) + 2 p′ · F′(φ) · φ′ + p · (F′′(φ) · φ′ ^ 2 + F′(φ) · φ′′)` at a point `z` where `p`
-and `φ` are analytic and `F` is analytic at `φ z`. -/
+/-- The derivative of $`p \cdot (F \circ \varphi)`, as a function, has derivative
+$`p'' \cdot F(\varphi) + 2 p' \cdot F'(\varphi) \cdot \varphi' + p \cdot (F''(\varphi) \cdot \varphi'^2 + F'(\varphi) \cdot \varphi'')`
+at a point {lean}`z` where {lean}`p` and {lean}`φ` are analytic and {lean}`F` is analytic at
+{lean}`φ z`. -/
 theorem hasDerivAt_deriv_mul_comp (hp : AnalyticAt 𝕜 p z) (hφ : AnalyticAt 𝕜 φ z)
     (hF : AnalyticAt 𝕜 F (φ z)) :
     HasDerivAt (deriv fun w ↦ p w * F (φ w))

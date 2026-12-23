@@ -22,73 +22,91 @@ import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Flat
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Homogeneous
 import TauCeti.Analysis.InnerProductSpace.NormPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symbol classes at a puncture
 
-A map `f` from a real normed space `E` is a **punctured symbol of order `ℓ`**
-(`TauCeti.IsPuncturedSymbol ℓ f`) when it is smooth on a punctured neighbourhood of `0` and,
-for every `j`, its `j`-th derivative is `O(‖z‖ ^ (ℓ - j))` as `z → 0`, `z ≠ 0`: a symbol of order
-`ℓ` and regularity `∞` along `𝓝[≠] 0` in the sense of `TauCeti.IsSymbolAlong`. On the punctured
-disc these are the functions behaving like a homogeneous function of degree `ℓ` together with
-all their derivatives: on `ℂ`, `z ↦ z ^ k` has order `k` for every integer `k`
-(`TauCeti.isPuncturedSymbol_zpow`). No smoothness at `0` itself is required, and the order is
-any real number.
+A map $`f` from a real normed space $`E` is a *punctured symbol of order $`\mathcal{l}`*
+({forward_lean}`TauCeti.IsPuncturedSymbol ℓ f`) when it is smooth on a punctured neighbourhood of
+$`0` and, for every $`j`, its $`j`-th derivative is $`O(\|z\|^{\mathcal{l} - j})` as $`z \to 0`,
+$`z \ne 0`: a
+symbol of order $`\mathcal{l}` and regularity $`\infty` along $`\mathcal{N}[\ne] 0` in the sense of
+{name}`TauCeti.IsSymbolAlong`. On the punctured disc these are the functions behaving like a
+homogeneous function of degree $`\mathcal{l}` together with all their derivatives: on $`\mathbb{C}`,
+$`z \mapsto z^k` has order $`k` for every integer $`k` ({forward}`TauCeti.isPuncturedSymbol_zpow`).
+No smoothness at $`0` itself is required, and the order is any real number.
 
-These classes are the bookkeeping device of the local analysis of pseudoholomorphic curves
-near a critical point or a point of intersection, where one keeps track of the order of
-vanishing of coefficients through products, derivatives, inverses and changes of coordinates.
-They form a graded calculus. Sums, linear images, constants, continuous linear maps and products,
-where products add orders, are the filter-independent rules of `TauCeti.IsSymbolAlong`
-(`IsSymbolAlong.add`, `IsSymbolAlong.continuousLinearMap_comp`, `TauCeti.isSymbolAlong_const`,
-`ContinuousLinearMap.isSymbolAlong`, `IsSymbolAlong.bilinear`, `IsSymbolAlong.mul`,
-`IsSymbolAlong.pow`, …). This file adds the rules particular to the puncture:
+These classes are the bookkeeping device of the local analysis of pseudoholomorphic curves near a
+critical point or a point of intersection, where one keeps track of the order of vanishing of
+coefficients through products, derivatives, inverses and changes of coordinates. They form a graded
+calculus. Sums, linear images, constants, continuous linear maps and products, where products add
+orders, are the filter-independent rules of {name}`TauCeti.IsSymbolAlong`
+({name (full := TauCeti.IsSymbolAlong.add)}`IsSymbolAlong.add`,
+{name (full := TauCeti.IsSymbolAlong.continuousLinearMap_comp)}`IsSymbolAlong.continuousLinearMap_comp`,
+{name}`TauCeti.isSymbolAlong_const`, {name}`ContinuousLinearMap.isSymbolAlong`,
+{name (full := TauCeti.IsSymbolAlong.bilinear)}`IsSymbolAlong.bilinear`,
+{name (full := TauCeti.IsSymbolAlong.mul)}`IsSymbolAlong.mul`,
+{name (full := TauCeti.IsSymbolAlong.pow)}`IsSymbolAlong.pow`, …). This file adds the rules
+particular to the puncture:
 
-* restrictions to smaller orders (`IsPuncturedSymbol.mono`);
-* **differentiation lowers the order by one** (`IsPuncturedSymbol.fderiv`);
-* **inverses negate the order**: a symbol `f` of order `ℓ` with values in a normed division
-  algebra and with `‖f z‖ ≥ c ‖z‖ ^ ℓ` has an inverse `z ↦ (f z)⁻¹` of order `-ℓ`
-  (`IsPuncturedSymbol.inv`);
-* **composition with a reparametrization preserves the order**: if `g` has order `ℓ` and `φ` has
-  order `1` with `‖φ z‖ ≥ c ‖z‖`, then `g ∘ φ` has order `ℓ` (`IsPuncturedSymbol.comp`);
-* **composition with a smooth map**: if `φ` has order `ℓ ≥ 0` and `g` is smooth with bounded
-  derivatives along the image of `φ`, then `g ∘ φ` has order `0`
-  (`IsPuncturedSymbol.comp_left`), and order `ℓ` when moreover `g ∘ φ = O(‖z‖ ^ ℓ)`
-  (`IsPuncturedSymbol.comp_left_of_isBigO`).
+* restrictions to smaller orders
+  ({forward (full := TauCeti.IsPuncturedSymbol.mono)}`IsPuncturedSymbol.mono`);
+* *differentiation lowers the order by one*
+  ({forward (full := TauCeti.IsPuncturedSymbol.fderiv)}`IsPuncturedSymbol.fderiv`);
+* *inverses negate the order*: a symbol $`f` of order $`\mathcal{l}` with values in a normed
+  division algebra and with $`\|f z\| \ge c \|z\|^{\mathcal{l}}` has an inverse
+  $`z \mapsto (f z)^{-1}` of order $`-\mathcal{l}`
+  ({forward (full := TauCeti.IsPuncturedSymbol.inv)}`IsPuncturedSymbol.inv`);
+* *composition with a reparametrization preserves the order*: if $`g` has order $`\mathcal{l}` and
+  $`\varphi` has order $`1` with $`\|\varphi z\| \ge c \|z\|`, then $`g \circ \varphi` has order
+  $`\mathcal{l}` ({forward (full := TauCeti.IsPuncturedSymbol.comp)}`IsPuncturedSymbol.comp`);
+* *composition with a smooth map*: if $`\varphi` has order $`\mathcal{l} \ge 0` and $`g` is smooth
+  with bounded derivatives along the image of $`\varphi`, then $`g \circ \varphi` has order $`0`
+  ({forward (full := TauCeti.IsPuncturedSymbol.comp_left)}`IsPuncturedSymbol.comp_left`), and order
+  $`\mathcal{l}` when moreover $`g \circ \varphi = O(\|z\|^{\mathcal{l}})`
+  ({forward (full := TauCeti.IsPuncturedSymbol.comp_left_of_isBigO)}`IsPuncturedSymbol.comp_left_of_isBigO`).
 
 The last three are proved by induction on the order of the derivative: the derivative of
-`(f z)⁻¹` is a bilinear expression in `(f z)⁻¹`, `(f z)⁻¹` and `Df z`, and the derivative of
-`(D^j g) ∘ φ` is a bilinear expression in `(D^{j+1} g) ∘ φ` and `Dφ`, so the product rule at
-lower derivative orders controls the next order.
+$`(f z)^{-1}` is a bilinear expression in $`(f z)^{-1}`, $`(f z)^{-1}` and $`Df(z)`, and the
+derivative of $`(D^j g) \circ \varphi` is a bilinear expression in $`(D^{j+1} g) \circ \varphi` and
+$`D\varphi`, so the product rule at lower derivative orders controls the next order.
 
-**Examples.** Besides constants, continuous linear maps and the integer powers on `ℂ`, a map
-smooth near `0` whose derivatives of order less than `n` vanish at `0` has order `n`
-(`TauCeti.isPuncturedSymbol_of_iteratedFDeriv_eq_zero`). On a proper space, a map smooth away
-from `0` and positively homogeneous of degree `ℓ` has order `ℓ`
-(`TauCeti.isPuncturedSymbol_of_homogeneous`); in particular, on a proper real inner product
-space, so does `z ↦ ‖z‖ ^ ℓ` (`TauCeti.isPuncturedSymbol_norm_rpow`).
+*Examples.* Besides constants, continuous linear maps and the integer powers on $`\mathbb{C}`, a map
+smooth near $`0` whose derivatives of order less than $`n` vanish at $`0` has order $`n`
+({forward}`TauCeti.isPuncturedSymbol_of_iteratedFDeriv_eq_zero`). On a proper space, a map smooth
+away from $`0` and positively homogeneous of degree $`\mathcal{l}` has order $`\mathcal{l}`
+({forward}`TauCeti.isPuncturedSymbol_of_homogeneous`); in particular, on a proper real inner product
+space, so does $`z \mapsto \|z\|^{\mathcal{l}}` ({forward}`TauCeti.isPuncturedSymbol_norm_rpow`).
 
-**Removability at the puncture.** Nothing is asked of a symbol at `0`, but a symbol vanishing at
-`0` is as regular across the puncture as its order allows:
+*Removability at the puncture.* Nothing is asked of a symbol at $`0`, but a symbol vanishing at
+$`0` is as regular across the puncture as its order allows:
 
-* of positive order it is continuous at `0` (`IsPuncturedSymbol.continuousAt`), of order `ℓ > 1`
-  it is differentiable at `0` with derivative `0` (`IsPuncturedSymbol.hasFDerivAt`), and of order
-  `ℓ > k` it is `Cᵏ` at `0` and on a neighbourhood of `0` (`IsPuncturedSymbol.contDiffAt`,
-  `IsPuncturedSymbol.eventually_nhds_contDiffAt`);
-* it is `α`-Hölder on a ball about `0` for every `α ≤ min ℓ 1`
-  (`IsPuncturedSymbol.exists_holderOnWith`), and `C¹` with `α`-Hölder derivative for every
-  `0 < α ≤ 1` with `α + 1 ≤ ℓ` (`IsPuncturedSymbol.exists_contDiffOn_holderOnWith_fderiv`). In
-  particular a symbol of order `ℓ ≥ 2` is `C^{1,1}` near `0`, hence, for a symbol on the plane
-  with values in a finite-dimensional space, locally `W^{2,∞}`
-  (`TauCeti.IsPuncturedSymbol.exists_memWkpLoc_two`).
+* of positive order it is continuous at $`0`
+  ({forward (full := TauCeti.IsPuncturedSymbol.continuousAt)}`IsPuncturedSymbol.continuousAt`), of
+  order $`\mathcal{l} > 1` it is differentiable at $`0` with derivative $`0`
+  ({forward (full := TauCeti.IsPuncturedSymbol.hasFDerivAt)}`IsPuncturedSymbol.hasFDerivAt`), and of
+  order $`\mathcal{l} > k` it is $`C^k` at $`0` and on a neighbourhood of $`0`
+  ({forward (full := TauCeti.IsPuncturedSymbol.contDiffAt)}`IsPuncturedSymbol.contDiffAt`,
+  {forward (full := TauCeti.IsPuncturedSymbol.eventually_nhds_contDiffAt)}`IsPuncturedSymbol.eventually_nhds_contDiffAt`);
+* it is $`\alpha`-Hölder on a ball about $`0` for every $`\alpha \le \min \mathcal{l} 1`
+  ({forward (full := TauCeti.IsPuncturedSymbol.exists_holderOnWith)}`IsPuncturedSymbol.exists_holderOnWith`),
+  and $`C^1` with $`\alpha`-Hölder derivative for every $`0 < \alpha \le 1` with
+  $`\alpha + 1 \le \mathcal{l}`
+  ({forward (full := TauCeti.IsPuncturedSymbol.exists_contDiffOn_holderOnWith_fderiv)}`IsPuncturedSymbol.exists_contDiffOn_holderOnWith_fderiv`).
+  In particular a symbol of order $`\mathcal{l} \ge 2` is $`C^{1,1}` near $`0`, hence, for a symbol
+  on the plane with values in a finite-dimensional space, locally $`W^{2,\infty}`
+  ({name (scope := "TauCeti.Analysis.Sobolev.Local.PuncturedSymbol")}`TauCeti.IsPuncturedSymbol.exists_memWkpLoc_two`).
 
 So symbols of order at least two, such as the deviations of coefficients from their values at a
-critical point, can serve as `C^{1,α}` coefficients of elliptic equations across the puncture.
+critical point, can serve as $`C^{1,\alpha}` coefficients of elliptic equations across the puncture.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix E (the Micallef–White theorem on the local
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix E (the Micallef–White theorem on the local
   behaviour of pseudoholomorphic curves, whose proof tracks functions on the punctured disc by
   derivative bounds of this kind).
 -/
@@ -114,7 +132,7 @@ private theorem eventually_norm_le_one : ∀ᶠ z in 𝓝[≠] (0 : E), ‖z‖ 
     filter_upwards [Metric.closedBall_mem_nhds (0 : E) one_pos] with z hz
     simpa using hz
 
-/-- Near `0`, a power of the norm is dominated by every power with a smaller exponent. -/
+/-- Near $`0`, a power of the norm is dominated by every power with a smaller exponent. -/
 private theorem isBigO_rpow_of_le {a b : ℝ} (h : b ≤ a) :
     (fun z : E ↦ ‖z‖ ^ a) =O[𝓝[≠] (0 : E)] fun z ↦ ‖z‖ ^ b := by
   refine IsBigO.of_bound 1 ?_
@@ -124,15 +142,15 @@ private theorem isBigO_rpow_of_le {a b : ℝ} (h : b ≤ a) :
 
 variable [NormedSpace ℝ E] [NormedSpace ℝ F] [NormedSpace ℝ G] [NormedSpace ℝ H]
 
-/-- A map `f` is a **punctured symbol of order `ℓ`** at `0` if it is smooth on a punctured
-neighbourhood of `0` and its `j`-th derivative is `O(‖z‖ ^ (ℓ - j))` as `z → 0` with `z ≠ 0`, for
-every `j`: a symbol of order `ℓ` and regularity `∞` along `𝓝[≠] 0`. Nothing is asked of `f` at
-`0` itself. -/
+/-- A map {lean}`f` is a *punctured symbol of order {lean}`ℓ`* at $`0` if it is smooth on a
+punctured neighbourhood of $`0` and its $`j`-th derivative is $`O(\|z\|^{\mathcal{l} - j})` as
+$`z \to 0` with $`z \ne 0`, for every $`j`: a symbol of order {lean}`ℓ` and regularity $`\infty`
+along $`\mathcal{N}[\ne] 0`. Nothing is asked of {lean}`f` at $`0` itself. -/
 abbrev IsPuncturedSymbol (ℓ : ℝ) (f : E → F) : Prop :=
   IsSymbolAlong (𝓝[≠] (0 : E)) ⊤ ℓ f
 
-/-- The defining properties of a punctured symbol: smoothness on a punctured neighbourhood of `0`
-and the bounds `D^j f = O(‖z‖ ^ (ℓ - j))` for every `j`. -/
+/-- The defining properties of a punctured symbol: smoothness on a punctured neighbourhood of $`0`
+and the bounds $`D^j f = O(\|z\|^{\mathcal{l} - j})` for every $`j`. -/
 theorem isPuncturedSymbol_iff {ℓ : ℝ} {f : E → F} :
     IsPuncturedSymbol ℓ f ↔ (∀ᶠ z in 𝓝[≠] (0 : E), ContDiffAt ℝ ∞ f z) ∧
       ∀ j : ℕ, iteratedFDeriv ℝ j f =O[𝓝[≠] (0 : E)] fun z ↦ ‖z‖ ^ (ℓ - j) :=
@@ -144,12 +162,13 @@ namespace IsPuncturedSymbol
 
 variable {ℓ m : ℝ} {f f₁ : E → F}
 
-/-- The `j`-th derivative of a punctured symbol of order `ℓ` is `O(‖z‖ ^ (ℓ - j))`. -/
+/-- The {lean}`j`-th derivative of a punctured symbol of order {lean}`ℓ` is
+$`O(\|z\|^{\mathcal{l} - j})`. -/
 theorem isBigO_iteratedFDeriv (hf : IsPuncturedSymbol ℓ f) (j : ℕ) :
     iteratedFDeriv ℝ j f =O[𝓝[≠] (0 : E)] fun z ↦ ‖z‖ ^ (ℓ - j) :=
   IsSymbolAlong.isBigO_iteratedFDeriv hf le_top
 
-/-- A punctured symbol of positive order tends to `0` at the puncture. -/
+/-- A punctured symbol of positive order tends to $`0` at the puncture. -/
 theorem tendsto_zero (hf : IsPuncturedSymbol ℓ f) (hℓ : 0 < ℓ) :
     Tendsto f (𝓝[≠] (0 : E)) (𝓝 0) := by
   refine hf.isBigO.trans_tendsto ?_
@@ -157,13 +176,13 @@ theorem tendsto_zero (hf : IsPuncturedSymbol ℓ f) (hℓ : 0 < ℓ) :
     (continuous_norm.rpow_const fun _ ↦ Or.inr hℓ.le).continuousAt
   simpa [Real.zero_rpow hℓ.ne'] using hc.tendsto.mono_left nhdsWithin_le_nhds
 
-/-- Being a punctured symbol only depends on the map on a punctured neighbourhood of `0`. -/
+/-- Being a punctured symbol only depends on the map on a punctured neighbourhood of $`0`. -/
 theorem congr (hf : IsPuncturedSymbol ℓ f) (h : f =ᶠ[𝓝[≠] (0 : E)] f₁) :
     IsPuncturedSymbol ℓ f₁ :=
   hf.congr_of_eventually_nhds
     ((eventually_nhdsWithin_eventually_nhds_iff_of_isOpen isOpen_compl_singleton).2 h)
 
-/-- A punctured symbol of order `ℓ` has every smaller order. -/
+/-- A punctured symbol of order {lean}`ℓ` has every smaller order. -/
 theorem mono (hf : IsPuncturedSymbol ℓ f) (h : m ≤ ℓ) : IsPuncturedSymbol m f :=
   isPuncturedSymbol_iff.2 ⟨hf.eventually_contDiffAt,
     fun j ↦ (hf.isBigO_iteratedFDeriv j).trans (isBigO_rpow_of_le (by linarith))⟩
@@ -175,7 +194,7 @@ protected theorem fderiv (hf : IsPuncturedSymbol ℓ f) :
 
 end IsPuncturedSymbol
 
-/-- The identity is a punctured symbol of order `1`. -/
+/-- The identity is a punctured symbol of order $`1`. -/
 theorem isPuncturedSymbol_id : IsPuncturedSymbol 1 fun z : E ↦ z :=
   (ContinuousLinearMap.id ℝ E).isSymbolAlong
 
@@ -185,14 +204,16 @@ section Inverse
 
 variable {ℓ : ℝ} {R : Type*} [NormedDivisionRing R] [NormedAlgebra ℝ R] {f : E → R}
 
-/-- Inversion is smooth wherever `f` is smooth and nonzero: `ContDiffAt.zpow` at exponent `-1`. -/
+/-- Inversion is smooth wherever {lean}`f` is smooth and nonzero: {name}`ContDiffAt.zpow` at
+exponent $`-1`. -/
 private theorem eventually_contDiffAt_inv
     (hf : ∀ᶠ z in 𝓝[≠] (0 : E), ContDiffAt ℝ ∞ f z ∧ f z ≠ 0) :
     ∀ᶠ z in 𝓝[≠] (0 : E), ContDiffAt ℝ ∞ (fun z ↦ (f z)⁻¹) z :=
   hf.mono fun _ hz ↦ by simpa using hz.1.zpow (m := -1) (Or.inl hz.2)
 
-/-- Near every point of a punctured neighbourhood where `f` is smooth and invertible, the
-derivative of `f⁻¹` is the bilinear expression `-(f⁻¹ ⬝ f⁻¹) ∘ Df` in `f⁻¹ ⊗ f⁻¹` and `Df`. -/
+/-- Near every point of a punctured neighbourhood where {lean}`f` is smooth and invertible, the
+derivative of $`f^{-1}` is the bilinear expression $`-(f^{-1} \cdot f^{-1}) \circ Df` in
+$`f^{-1} \otimes f^{-1}` and $`Df`. -/
 private theorem eventually_fderiv_inv_eventuallyEq
     (hf : ∀ᶠ z in 𝓝[≠] (0 : E), ContDiffAt ℝ ∞ f z ∧ f z ≠ 0) :
     ∀ᶠ z in 𝓝[≠] (0 : E), fderiv ℝ (fun z ↦ (f z)⁻¹) =ᶠ[𝓝 z] fun y ↦
@@ -205,9 +226,9 @@ private theorem eventually_fderiv_inv_eventuallyEq
   rw [← Function.comp_def, ((hasFDerivAt_inv' hy.2).comp y hfd).fderiv]
   simp [ContinuousLinearMap.neg_comp]
 
-/-- The derivative bounds of `f⁻¹`, by induction on the derivative order: the derivative of
-`f⁻¹` is a bilinear expression in `f⁻¹ ⊗ f⁻¹` and `Df`, whose derivatives of order `k` are
-controlled by those of `f⁻¹` of order at most `k`. -/
+/-- The derivative bounds of $`f^{-1}`, by induction on the derivative order: the derivative of
+$`f^{-1}` is a bilinear expression in $`f^{-1} \otimes f^{-1}` and $`Df`, whose derivatives of order
+$`k` are controlled by those of $`f^{-1}` of order at most $`k`. -/
 private theorem isBigO_iteratedFDeriv_inv (hf : IsPuncturedSymbol ℓ f) {c : ℝ} (hc : 0 < c)
     (hlow : ∀ᶠ z in 𝓝[≠] (0 : E), c * ‖z‖ ^ ℓ ≤ ‖f z‖)
     (hne : ∀ᶠ z in 𝓝[≠] (0 : E), ContDiffAt ℝ ∞ f z ∧ f z ≠ 0) (n : ℕ) :
@@ -244,9 +265,9 @@ private theorem isBigO_iteratedFDeriv_inv (hf : IsPuncturedSymbol ℓ f) {c : �
       exact isBigO_iteratedFDeriv_succ_rpow_of_eventuallyEq
         (eventually_fderiv_inv_eventuallyEq hne) hprod (by ring)
 
-/-- **The inverse of a punctured symbol.** If `f` has order `ℓ`, with values in a normed
-division algebra, and `‖f z‖ ≥ c ‖z‖ ^ ℓ` near `0` for some `c > 0`, then `z ↦ (f z)⁻¹` is a
-punctured symbol of order `-ℓ`. -/
+/-- *The inverse of a punctured symbol.* If {lean}`f` has order {lean}`ℓ`, with values in a normed
+division algebra, and $`\|f z\| \ge c \|z\|^{\mathcal{l}}` near $`0` for some $`c > 0`, then
+$`z \mapsto (f z)^{-1}` is a punctured symbol of order $`-\mathcal{l}`. -/
 theorem IsPuncturedSymbol.inv (hf : IsPuncturedSymbol ℓ f) {c : ℝ} (hc : 0 < c)
     (hlow : ∀ᶠ z in 𝓝[≠] (0 : E), c * ‖z‖ ^ ℓ ≤ ‖f z‖) :
     IsPuncturedSymbol (-ℓ) fun z ↦ (f z)⁻¹ := by
@@ -258,8 +279,8 @@ theorem IsPuncturedSymbol.inv (hf : IsPuncturedSymbol ℓ f) {c : ℝ} (hc : 0 <
 
 end Inverse
 
-/-- On a normed division algebra, such as `ℂ`, the power `z ↦ z ^ k` is a punctured symbol of
-order `k` for every integer `k`. -/
+/-- On a normed division algebra, such as $`\mathbb{C}`, the power $`z \mapsto z^k` is a punctured
+symbol of order {lean}`k` for every integer {lean}`k`. -/
 theorem isPuncturedSymbol_zpow {𝕜 : Type*} [NormedDivisionRing 𝕜] [NormedAlgebra ℝ 𝕜] (k : ℤ) :
     IsPuncturedSymbol (k : ℝ) fun z : 𝕜 ↦ z ^ k := by
   have hpow (n : ℕ) : IsPuncturedSymbol (n : ℝ) fun z : 𝕜 ↦ z ^ n := by
@@ -276,8 +297,8 @@ section Composition
 
 variable {ℓ : ℝ} {g : F → G} {φ : E → F}
 
-/-- A punctured symbol of order `1` bounded below by `c ‖z‖` maps punctured neighbourhoods of `0`
-to punctured neighbourhoods of `0`. -/
+/-- A punctured symbol of order $`1` bounded below by $`c \|z\|` maps punctured neighbourhoods of
+$`0` to punctured neighbourhoods of $`0`. -/
 private theorem tendsto_nhdsNE_of_le (hφ : IsPuncturedSymbol 1 φ) {c : ℝ} (hc : 0 < c)
     (hlow : ∀ᶠ z in 𝓝[≠] (0 : E), c * ‖z‖ ≤ ‖φ z‖) :
     Tendsto φ (𝓝[≠] (0 : E)) (𝓝[≠] (0 : F)) := by
@@ -285,9 +306,10 @@ private theorem tendsto_nhdsNE_of_le (hφ : IsPuncturedSymbol 1 φ) {c : ℝ} (h
   filter_upwards [hlow, eventually_norm_pos] with z hz hz0
   exact norm_pos_iff.1 (lt_of_lt_of_le (mul_pos hc hz0) hz)
 
-/-- The chain rule for `(D^j g) ∘ φ`: near every point of a punctured neighbourhood where `g` is
-smooth at `φ z` and `φ` is smooth at `z`, its derivative is the bilinear expression
-`(D^{j+1} g ∘ φ) ∘ Dφ`, read through the currying of the first variable. -/
+/-- The chain rule for $`(D^j g) \circ \varphi`: near every point of a punctured neighbourhood where
+{lean}`g` is smooth at $`\varphi z` and {lean}`φ` is smooth at $`z`, its derivative is the bilinear
+expression $`(D^{j+1} g \circ \varphi) \circ D\varphi`, read through the currying of the first
+variable. -/
 private theorem eventually_fderiv_comp_eventuallyEq
     (hs : ∀ᶠ z in 𝓝[≠] (0 : E), ContDiffAt ℝ ∞ g (φ z) ∧ ContDiffAt ℝ ∞ φ z) (j : ℕ) :
     ∀ᶠ z in 𝓝[≠] (0 : E), fderiv ℝ (fun z ↦ iteratedFDeriv ℝ j g (φ z)) =ᶠ[𝓝 z] fun y ↦
@@ -302,11 +324,12 @@ private theorem eventually_fderiv_comp_eventuallyEq
     (hy.1.iteratedFDeriv_right (m := 1) (i := j) (by simp)).differentiableAt one_ne_zero
   exact fderiv_iteratedFDeriv_comp hgd (hy.2.differentiableAt (by simp))
 
-/-- The derivative bounds of `(D^j g) ∘ φ`, for all `j` at once, from those of derivative order
-`0`, by induction on the derivative order: the derivative of `(D^j g) ∘ φ` is a bilinear
-expression in `(D^{j+1} g) ∘ φ` and `Dφ`. If `(D^j g) ∘ φ` is `O(‖z‖ ^ a j)` for every `j`, and
-`φ` has order `p` with `a j ≤ a (j + 1) + p`, then the `i`-th derivative of `(D^j g) ∘ φ` is
-`O(‖z‖ ^ (a j - i))`. -/
+/-- The derivative bounds of $`(D^j g) \circ \varphi`, for all {lean}`j` at once, from those of
+derivative order $`0`, by induction on the derivative order: the derivative of
+$`(D^j g) \circ \varphi` is a bilinear expression in $`(D^{j+1} g) \circ \varphi` and $`D\varphi`.
+If $`(D^j g) \circ \varphi` is $`O(\|z\|^a j)` for every {lean}`j`, and {lean}`φ` has order
+{lean}`p` with {lean}`a j ≤ a (j + 1) + p`, then the {lean}`i`-th derivative of
+$`(D^j g) \circ \varphi` is $`O(\|z\|^{a j - i})`. -/
 private theorem isBigO_iteratedFDeriv_comp_of_isBigO {p : ℝ} {a : ℕ → ℝ}
     (hs : ∀ᶠ z in 𝓝[≠] (0 : E), ContDiffAt ℝ ∞ g (φ z) ∧ ContDiffAt ℝ ∞ φ z)
     (hφ : IsPuncturedSymbol p φ) (ha : ∀ j, a j ≤ a (j + 1) + p)
@@ -341,8 +364,8 @@ private theorem isBigO_iteratedFDeriv_comp_of_isBigO {p : ℝ} {a : ℕ → ℝ}
         (eventually_fderiv_comp_eventuallyEq hs j) hprod (b := a (j + 1) + p) (by ring)).trans
         (isBigO_rpow_of_le (by linarith [ha j]))
 
-/-- A bound on the derivatives of `(D^0 g) ∘ φ` is one on those of `g ∘ φ`, since their norms
-agree (`TauCeti.norm_iteratedFDeriv_iteratedFDeriv_zero_comp`). -/
+/-- A bound on the derivatives of $`(D^0 g) \circ \varphi` is one on those of $`g \circ \varphi`,
+since their norms agree ({name}`TauCeti.norm_iteratedFDeriv_iteratedFDeriv_zero_comp`). -/
 private theorem isBigO_iteratedFDeriv_comp_of_iteratedFDeriv_zero {ρ : E → ℝ} {i : ℕ}
     (h : iteratedFDeriv ℝ i (fun z ↦ iteratedFDeriv ℝ 0 g (φ z)) =O[𝓝[≠] (0 : E)] ρ) :
     iteratedFDeriv ℝ i (fun z ↦ g (φ z)) =O[𝓝[≠] (0 : E)] ρ := by
@@ -350,9 +373,9 @@ private theorem isBigO_iteratedFDeriv_comp_of_iteratedFDeriv_zero {ρ : E → �
   simp_rw [norm_iteratedFDeriv_iteratedFDeriv_zero_comp] at h'
   exact h'.of_norm_left
 
-/-- **Composition with a reparametrization.** If `g` is a punctured symbol of order `ℓ` and
-`φ` is a punctured symbol of order `1` with `‖φ z‖ ≥ c ‖z‖` near `0` for some `c > 0`, then
-`g ∘ φ` is a punctured symbol of order `ℓ`. -/
+/-- *Composition with a reparametrization.* If {lean}`g` is a punctured symbol of order {lean}`ℓ`
+and {lean}`φ` is a punctured symbol of order $`1` with $`\|\varphi z\| \ge c \|z\|` near $`0` for
+some $`c > 0`, then $`g \circ \varphi` is a punctured symbol of order {lean}`ℓ`. -/
 theorem IsPuncturedSymbol.comp (hg : IsPuncturedSymbol ℓ g) (hφ : IsPuncturedSymbol 1 φ) {c : ℝ}
     (hc : 0 < c) (hlow : ∀ᶠ z in 𝓝[≠] (0 : E), c * ‖z‖ ≤ ‖φ z‖) :
     IsPuncturedSymbol ℓ fun z ↦ g (φ z) := by
@@ -377,10 +400,10 @@ theorem IsPuncturedSymbol.comp (hg : IsPuncturedSymbol ℓ g) (hφ : IsPunctured
 
 /-! ### Composition with a smooth map -/
 
-/-- **Composition with a smooth map, keeping the order.** Let `φ` be a punctured symbol of
-order `ℓ ≥ 0`, and let `g` be smooth along the image of `φ` near `0`, with derivatives of
-positive order bounded along it. If `g ∘ φ` is `O(‖z‖ ^ ℓ)`, then `g ∘ φ` is a punctured symbol
-of order `ℓ`. -/
+/-- *Composition with a smooth map, keeping the order.* Let {lean}`φ` be a punctured symbol of order
+$`\mathcal{l} \ge 0`, and let {lean}`g` be smooth along the image of {lean}`φ` near $`0`, with
+derivatives of positive order bounded along it. If $`g \circ \varphi` is $`O(\|z\|^{\mathcal{l}})`,
+then $`g \circ \varphi` is a punctured symbol of order {lean}`ℓ`. -/
 theorem IsPuncturedSymbol.comp_left_of_isBigO (hφ : IsPuncturedSymbol ℓ φ) (hℓ : 0 ≤ ℓ)
     (hg : ∀ᶠ z in 𝓝[≠] (0 : E), ContDiffAt ℝ ∞ g (φ z))
     (hgb : ∀ j : ℕ,
@@ -400,9 +423,9 @@ theorem IsPuncturedSymbol.comp_left_of_isBigO (hφ : IsPuncturedSymbol ℓ φ) (
     | zero => exact IsBigO.of_norm_left (by simpa [norm_iteratedFDeriv_zero] using h0.norm_left)
     | succ j => simpa using hgb j
 
-/-- **Composition with a smooth map.** If `φ` is a punctured symbol of order `ℓ ≥ 0` and `g` is
-smooth along the image of `φ` near `0`, with all its derivatives bounded along it, then `g ∘ φ`
-is a punctured symbol of order `0`. -/
+/-- *Composition with a smooth map.* If {lean}`φ` is a punctured symbol of order
+$`\mathcal{l} \ge 0` and {lean}`g` is smooth along the image of {lean}`φ` near $`0`, with all its
+derivatives bounded along it, then $`g \circ \varphi` is a punctured symbol of order $`0`. -/
 theorem IsPuncturedSymbol.comp_left (hφ : IsPuncturedSymbol ℓ φ) (hℓ : 0 ≤ ℓ)
     (hg : ∀ᶠ z in 𝓝[≠] (0 : E), ContDiffAt ℝ ∞ g (φ z))
     (hgb : ∀ j : ℕ, (fun z ↦ iteratedFDeriv ℝ j g (φ z)) =O[𝓝[≠] (0 : E)] fun _ ↦ (1 : ℝ)) :
@@ -420,8 +443,8 @@ open Function
 
 variable {ℓ : ℝ} {f : E → F}
 
-/-- **Smooth maps vanishing to order `n`.** A map smooth on a neighbourhood of `0` whose
-derivatives of order less than `n` vanish at `0` is a punctured symbol of order `n`. -/
+/-- *Smooth maps vanishing to order {lean}`n`.* A map smooth on a neighbourhood of $`0` whose
+derivatives of order less than {lean}`n` vanish at $`0` is a punctured symbol of order {lean}`n`. -/
 theorem isPuncturedSymbol_of_iteratedFDeriv_eq_zero {n : ℕ}
     (hf : ∀ᶠ z in 𝓝 (0 : E), ContDiffAt ℝ ∞ f z) (hzero : ∀ i < n, iteratedFDeriv ℝ i f 0 = 0) :
     IsPuncturedSymbol n f := by
@@ -453,8 +476,8 @@ theorem isPuncturedSymbol_of_iteratedFDeriv_eq_zero {n : ℕ}
     refine ((hbdd k).mono nhdsWithin_le_nhds).trans ?_
     simpa using isBigO_rpow_of_le (E := E) (a := 0) (b := n - k) (by simpa using hnk)
 
-/-- **Homogeneous maps.** On a proper space, a map smooth away from `0` and positively homogeneous
-of degree `ℓ` away from `0` is a punctured symbol of order `ℓ`. -/
+/-- *Homogeneous maps.* On a proper space, a map smooth away from $`0` and positively homogeneous
+of degree {lean}`ℓ` away from $`0` is a punctured symbol of order {lean}`ℓ`. -/
 theorem isPuncturedSymbol_of_homogeneous [ProperSpace E] (hf : ContDiffOn ℝ ∞ f {0}ᶜ)
     (hhom : ∀ t : ℝ, 0 < t → ∀ x ≠ 0, f (t • x) = t ^ ℓ • f x) : IsPuncturedSymbol ℓ f := by
   classical
@@ -482,8 +505,8 @@ theorem isPuncturedSymbol_of_homogeneous [ProperSpace E] (hf : ContDiffOn ℝ �
   rw [hscale, Real.norm_of_nonneg (by positivity), mul_comm M]
   exact mul_le_mul_of_nonneg_left (hM k le_rfl _ hu) (by positivity)
 
-/-- On a proper real inner product space, the power `z ↦ ‖z‖ ^ ℓ` of the norm is a punctured
-symbol of order `ℓ`. -/
+/-- On a proper real inner product space, the power $`z \mapsto \|z\|^{\mathcal{l}}` of the norm is
+a punctured symbol of order {lean}`ℓ`. -/
 theorem isPuncturedSymbol_norm_rpow {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [ProperSpace E] (ℓ : ℝ) : IsPuncturedSymbol ℓ fun z : E ↦ ‖z‖ ^ ℓ :=
   isPuncturedSymbol_of_homogeneous (fun x hx ↦
@@ -501,27 +524,28 @@ namespace IsPuncturedSymbol
 
 variable {ℓ : ℝ} {f : E → F}
 
-/-- Points near `0` other than `0` itself are points of smoothness of a punctured symbol, read on
+/-- Points near $`0` other than $`0` itself are points of smoothness of a punctured symbol, read on
 the full neighbourhood filter. -/
 private theorem eventually_nhds_contDiffAt_of_ne (hf : IsPuncturedSymbol ℓ f) :
     ∀ᶠ z in 𝓝 (0 : E), z ≠ 0 → ContDiffAt ℝ ∞ f z :=
   eventually_nhdsWithin_iff.1 hf.eventually_contDiffAt
 
-/-- A punctured symbol of positive order which vanishes at `0` is continuous at `0`. -/
+/-- A punctured symbol of positive order which vanishes at $`0` is continuous at $`0`. -/
 theorem continuousAt (hf : IsPuncturedSymbol ℓ f) (hℓ : 0 < ℓ) (h0 : f 0 = 0) :
     ContinuousAt f 0 := by
   rw [continuousAt_iff_punctured_nhds, h0]
   exact hf.tendsto_zero hℓ
 
-/-- A punctured symbol of order `ℓ > 1` which vanishes at `0` is differentiable at `0`, with
-derivative `0`. -/
+/-- A punctured symbol of order $`\mathcal{l} > 1` which vanishes at $`0` is differentiable at $`0`,
+with derivative $`0`. -/
 theorem hasFDerivAt (hf : IsPuncturedSymbol ℓ f) (hℓ : 1 < ℓ) (h0 : f 0 = 0) :
     HasFDerivAt f (0 : E →L[ℝ] F) 0 :=
   hasFDerivAt_zero_of_isBigO_rpow h0 (by simpa using hf.isBigO) hℓ
 
 universe u v in
-/-- `IsPuncturedSymbol.contDiffAt` for a codomain in a universe at least that of `E`, where the
-induction on `k`, which passes from `f` to `fderiv ℝ f`, stays in one universe. -/
+/-- {forward}`IsPuncturedSymbol.contDiffAt` for a codomain in a universe at least that of {lean}`E`,
+where the induction on {lean}`k`, which passes from {lean}`f` to {lean}`fderiv ℝ f`, stays in one
+universe. -/
 private theorem contDiffAt_aux {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] (k : ℕ) :
     ∀ {F : Type max u v} [NormedAddCommGroup F] [NormedSpace ℝ F] {ℓ : ℝ} {f : E → F},
       IsPuncturedSymbol ℓ f → (k : ℝ) < ℓ → f 0 = 0 → ContDiffAt ℝ k f 0 := by
@@ -544,7 +568,8 @@ private theorem contDiffAt_aux {E : Type u} [NormedAddCommGroup E] [NormedSpace 
     · rwa [hD.fderiv]
     · exact ((hz hz0).differentiableAt (by simp)).hasFDerivAt
 
-/-- **Removability.** A punctured symbol of order `ℓ > k` which vanishes at `0` is `Cᵏ` at `0`.
+/-- *Removability.* A punctured symbol of order $`\mathcal{l} > k` which vanishes at $`0` is $`C^k`
+at $`0`.
 -/
 theorem contDiffAt.{u, v} {E : Type u} {F : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {f : E → F} {k : ℕ} (hf : IsPuncturedSymbol ℓ f)
@@ -557,7 +582,8 @@ theorem contDiffAt.{u, v} {E : Type u} {F : Type v} [NormedAddCommGroup E] [Norm
   exact e.symm.comp_contDiffAt_iff.1 (by simpa only [ContinuousLinearEquiv.coe_coe,
     Function.comp_def] using h)
 
-/-- A punctured symbol of order `ℓ > k` which vanishes at `0` is `Cᵏ` on a neighbourhood of `0`. -/
+/-- A punctured symbol of order $`\mathcal{l} > k` which vanishes at $`0` is $`C^k` on a
+neighbourhood of $`0`. -/
 theorem eventually_nhds_contDiffAt {k : ℕ} (hf : IsPuncturedSymbol ℓ f) (hk : (k : ℝ) < ℓ)
     (h0 : f 0 = 0) : ∀ᶠ z in 𝓝 (0 : E), ContDiffAt ℝ k f z := by
   filter_upwards [hf.eventually_nhds_contDiffAt_of_ne] with z hz
@@ -566,7 +592,7 @@ theorem eventually_nhds_contDiffAt {k : ℕ} (hf : IsPuncturedSymbol ℓ f) (hk 
   · exact (hz hz0).of_le (by exact_mod_cast le_top)
 
 /-- The constants of a punctured symbol on a ball: differentiability off the centre and the bounds
-`‖f z‖ ≤ A ‖z‖ ^ ℓ` and `‖Df z‖ ≤ B ‖z‖ ^ (ℓ - 1)`. -/
+$`\|f z\| \le A \|z\|^{\mathcal{l}}` and $`\|Df(z)\| \le B \|z\|^{\mathcal{l} - 1}`. -/
 private theorem exists_ball_bounds (hf : IsPuncturedSymbol ℓ f) :
     ∃ r > 0, ∃ A B : ℝ≥0, ∀ z ∈ Metric.ball (0 : E) r, z ≠ 0 →
       DifferentiableAt ℝ f z ∧ ‖f z‖ ≤ A * ‖z‖ ^ ℓ ∧ ‖fderiv ℝ f z‖ ≤ B * ‖z‖ ^ (ℓ - 1) := by
@@ -582,8 +608,8 @@ private theorem exists_ball_bounds (hf : IsPuncturedSymbol ℓ f) :
   rw [Real.coe_toNNReal _ hA, Real.coe_toNNReal _ hB]
   exact ⟨h1.differentiableAt (by simp), h2, h3⟩
 
-/-- **Hölder continuity across the puncture.** A punctured symbol of order `ℓ` which vanishes at
-`0` is `α`-Hölder on a ball about `0` for every exponent `α ≤ min ℓ 1`. -/
+/-- *Hölder continuity across the puncture.* A punctured symbol of order {lean}`ℓ` which vanishes at
+$`0` is {lean}`α`-Hölder on a ball about $`0` for every exponent {lean}`α ≤ min ℓ 1`. -/
 theorem exists_holderOnWith (hf : IsPuncturedSymbol ℓ f) {α : ℝ≥0} (hαℓ : (α : ℝ) ≤ ℓ)
     (hα1 : α ≤ 1) (h0 : f 0 = 0) :
     ∃ C : ℝ≥0, ∃ r > 0, HolderOnWith C α f (Metric.ball (0 : E) r) := by
@@ -592,10 +618,11 @@ theorem exists_holderOnWith (hf : IsPuncturedSymbol ℓ f) {α : ℝ≥0} (hα�
     (fun z hz hz0 ↦ (hbd z hz hz0).1) (fun z hz hz0 ↦ (hbd z hz hz0).2.1)
     (fun z hz hz0 ↦ (hbd z hz hz0).2.2)⟩
 
-/-- **`C^{1,α}` regularity across the puncture.** A punctured symbol of order `ℓ` which vanishes
-at `0` is `C¹` on a ball about `0`, with `α`-Hölder derivative, for every exponent
-`0 < α ≤ 1` with `α + 1 ≤ ℓ`. For `ℓ ≥ 2` this applies with `α = 1`: the derivative is Lipschitz
-on the ball, so the symbol is `C^{1,1}` there. -/
+/-- *$`C^{1,\alpha}` regularity across the puncture.* A punctured symbol of order {lean}`ℓ` which
+vanishes at $`0` is $`C^1` on a ball about $`0`, with {lean}`α`-Hölder derivative, for every
+exponent $`0 < \alpha \le 1` with $`\alpha + 1 \le \mathcal{l}`. For $`\mathcal{l} \ge 2` this
+applies with $`\alpha = 1`: the derivative is Lipschitz on the ball, so the symbol is $`C^{1,1}`
+there. -/
 theorem exists_contDiffOn_holderOnWith_fderiv (hf : IsPuncturedSymbol ℓ f) {α : ℝ≥0}
     (hα : 0 < α) (hαℓ : (α : ℝ) + 1 ≤ ℓ) (hα1 : α ≤ 1) (h0 : f 0 = 0) :
     ∃ r > 0, ContDiffOn ℝ 1 f (Metric.ball (0 : E) r) ∧

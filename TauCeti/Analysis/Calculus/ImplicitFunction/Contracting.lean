@@ -9,32 +9,36 @@ public import TauCeti.Analysis.Calculus.ParametricFDeriv
 public import TauCeti.Analysis.Normed.Operator.Spectrum
 public import TauCeti.Topology.MetricSpace.Contracting
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiating the fixed point of a family of contractions
 
-Let `Φ : P × X → X` have uniformly contracting slices on a complete normed space `X`.
-`TauCeti.fixedPointMap Φ hc` maps each parameter to the fixed point of its slice.
-The derivative formula needs only joint differentiability at the point in question.
-For smooth local continuation see `TauCeti.Analysis.Calculus.ImplicitFunction.FixedPoint`.
+Let $`\Phi : P \times X \to X` have uniformly contracting slices on a complete normed space $`X`.
+$`\operatorname{fixedPointMap}(\Phi, hc)` maps each parameter to the fixed point of its slice. The
+derivative formula needs only joint differentiability at the point in question. For smooth local
+continuation see {module -checked}`TauCeti.Analysis.Calculus.ImplicitFunction.FixedPoint`.
 
 The affine approximation to the fixed point has a residual of smaller order than the
 parameter increment. Mathlib's a posteriori estimate
-`ContractingWith.dist_fixedPoint_le` then controls the error by this residual.
+{name}`ContractingWith.dist_fixedPoint_le` then controls the error by this residual.
 The derivative and hypergradient formulas follow Grazzi, Franceschi, Pontil and Salzo,
 [On the Iteration Complexity of Hypergradient Computation](https://arxiv.org/abs/2006.16218),
 Lemma 2.2 and Theorem A.1, here without continuity of the derivative.
 
 ## Main results
 
-* `TauCeti.hasFDerivAt_fixedPointMap`: the derivative of the fixed point is
-  `(1 - ∂₂Φ)⁻¹ ∘ ∂₁Φ`.
-* `TauCeti.norm_fderiv_fixedPointMap_le`: for a contraction of constant `q`, the norm of
-  this derivative is at most `‖∂₁Φ‖ / (1 - q)`.
-* `TauCeti.hasFDerivAt_comp_fixedPointMap` gives the derivative of a possibly vector-valued
-  outer objective `t ↦ E (t, fixedPointMap Φ hc t)` as `∂₁E + ∂₂E ∘ (1 - ∂₂Φ)⁻¹ ∘ ∂₁Φ`.
-* `TauCeti.hasFDerivAt_comp_fixedPointMap_of_comp_eq` gives the adjoint form. For a scalar
-  objective it suffices to solve one equation for a continuous linear functional on `X`.
+* {forward}`TauCeti.hasFDerivAt_fixedPointMap`: the derivative of the fixed point is
+  $`(1 - \partial_2 \Phi)^{-1} \circ \partial_1 \Phi`.
+* {forward}`TauCeti.norm_fderiv_fixedPointMap_le`: for a contraction of constant $`q`, the norm of
+  this derivative is at most $`\|\partial_1 \Phi\| / (1 - q)`.
+* {forward}`TauCeti.hasFDerivAt_comp_fixedPointMap` gives the derivative of a possibly vector-valued
+  outer objective $`t \mapsto E(t, \operatorname{fixedPointMap}(\Phi, hc, t))` as
+  $`\partial_1 E + \partial_2 E \circ (1 - \partial_2 \Phi)^{-1} \circ \partial_1 \Phi`.
+* {forward}`TauCeti.hasFDerivAt_comp_fixedPointMap_of_comp_eq` gives the adjoint form. For a scalar
+  objective it suffices to solve one equation for a continuous linear functional on $`X`.
 -/
 
 public section
@@ -47,8 +51,9 @@ variable {𝕜 P X : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup X] [NormedSpace 𝕜 X]
   {q : ℝ≥0}
 
-/-- The linearization of the residual `x ↦ x - f x` of a contraction is invertible wherever
-`f` is differentiable. At other points `fderiv` is zero, so the operator below is the identity. -/
+/-- The linearization of the residual $`x \mapsto x - f x` of a contraction is invertible wherever
+{lean}`f` is differentiable. At other points {name}`fderiv` is zero, so the operator below is the
+identity. -/
 theorem ContractingWith.isInvertible_one_sub_fderiv [HasSummableGeomSeries (X →L[𝕜] X)]
     {f : X → X} (hf : ContractingWith q f) (x : X) : (1 - fderiv 𝕜 f x).IsInvertible :=
   isInvertible_iff_isUnit.mpr <| IsUnit.one_sub_of_norm_lt_one <|
@@ -67,7 +72,7 @@ theorem ContractingWith.isInvertible_one_sub_spatialFDeriv [HasSummableGeomSerie
   · simp [spatialFDeriv_def, fderiv_zero_of_not_differentiableAt hΦ, one_def, isInvertible_id]
 
 /-- For a contracting slice, the inverse of the identity minus the spatial derivative
-has norm at most `1 / (1 - q)` at every point. -/
+has norm at most $`1 / (1 - q)` at every point. -/
 theorem ContractingWith.norm_inverse_one_sub_spatialFDeriv_le
     (hc : ContractingWith q fun y ↦ Φ (t, y)) (x : X) :
     ‖(1 - spatialFDeriv (𝕜 := 𝕜) Φ x t).inverse‖ ≤ (1 - (q : ℝ))⁻¹ := by
@@ -82,9 +87,9 @@ variable [CompleteSpace X] (hc : ∀ t, ContractingWith q fun x ↦ Φ (t, x))
 
 -- The residual argument follows the proof of `hasFDerivAt_fixedPointMap` in
 -- https://github.com/TauCetiProject/TauCeti/commit/a8a60292ca3cd94ea854d307f3757bb1cc5c6c3d
-/-- **Derivative of a parametrized fixed point.** If the slices are uniformly contracting
-and `Φ` is differentiable at the fixed point, then the fixed point depends differentiably
-on the parameter. Its derivative solves `D = ∂₁Φ + ∂₂Φ ∘ D`. -/
+/-- *Derivative of a parametrized fixed point.* If the slices are uniformly contracting
+and {lean}`Φ` is differentiable at the fixed point, then the fixed point depends differentiably
+on the parameter. Its derivative solves $`D = \partial_1 \Phi + \partial_2 \Phi \circ D`. -/
 theorem hasFDerivAt_fixedPointMap (hΦ : DifferentiableAt 𝕜 Φ (t, fixedPointMap Φ hc t)) :
     HasFDerivAt (fixedPointMap Φ hc)
       ((1 - spatialFDeriv (𝕜 := 𝕜) Φ (fixedPointMap Φ hc t) t).inverse ∘L
@@ -134,7 +139,7 @@ theorem fderiv_fixedPointMap (hΦ : DifferentiableAt 𝕜 Φ (t, fixedPointMap �
   (hasFDerivAt_fixedPointMap hc hΦ).fderiv
 
 /-- The sensitivity of the fixed point is bounded by the norm of the parameter derivative
-of the family times the amplification factor `1 / (1 - q)`. -/
+of the family times the amplification factor $`1 / (1 - q)`. -/
 theorem norm_fderiv_fixedPointMap_le (hΦ : DifferentiableAt 𝕜 Φ (t, fixedPointMap Φ hc t)) :
     ‖fderiv 𝕜 (fixedPointMap Φ hc) t‖ ≤
       ‖fderiv 𝕜 Φ (t, fixedPointMap Φ hc t) ∘L .inl 𝕜 P X‖ / (1 - (q : ℝ)) := by
@@ -144,7 +149,7 @@ theorem norm_fderiv_fixedPointMap_le (hΦ : DifferentiableAt 𝕜 Φ (t, fixedPo
 
 variable {Y : Type*} [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] {E : P × X → Y}
 
-/-- **Fixed-point hypergradient.** The derivative of the outer objective along the inner
+/-- *Fixed-point hypergradient.* The derivative of the outer objective along the inner
 solution is its parameter derivative plus its weight derivative applied to the sensitivity
 of the fixed point. All partial derivatives are evaluated at the solution. -/
 theorem hasFDerivAt_comp_fixedPointMap (hΦ : DifferentiableAt 𝕜 Φ (t, fixedPointMap Φ hc t))
@@ -158,8 +163,9 @@ theorem hasFDerivAt_comp_fixedPointMap (hΦ : DifferentiableAt 𝕜 Φ (t, fixed
   exact HasFDerivAt.superposition (A := fun x w ↦ E (x, w)) hE.hasFDerivAt
     (hasFDerivAt_fixedPointMap hc hΦ)
 
-/-- **Adjoint form of the fixed-point hypergradient.** Any solution `v` of the equation
-`v ∘ (1 - ∂₂Φ) = ∂₂E` yields the hypergradient as `∂₁E + v ∘ ∂₁Φ`. -/
+/-- *Adjoint form of the fixed-point hypergradient.* Any solution {lean}`v` of the equation
+$`v \circ (1 - \partial_2 \Phi) = \partial_2 E` yields the hypergradient as
+$`\partial_1 E + v \circ \partial_1 \Phi`. -/
 theorem hasFDerivAt_comp_fixedPointMap_of_comp_eq
     (hΦ : DifferentiableAt 𝕜 Φ (t, fixedPointMap Φ hc t))
     (hE : DifferentiableAt 𝕜 E (t, fixedPointMap Φ hc t)) {v : X →L[𝕜] Y}

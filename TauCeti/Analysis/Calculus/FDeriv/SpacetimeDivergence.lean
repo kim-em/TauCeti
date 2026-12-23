@@ -10,23 +10,28 @@ public import Mathlib.Analysis.Calculus.TangentCone.Defs
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spacetime divergence of a transported density
 
-On the Galilean spacetime `ℝ × ℝⁿ`, a scalar field `f` and a velocity field `v` define the
-spacetime divergence `∂ₜ f + div (f v)` of the current `(f, f v)`. When `f` and `v` are
-differentiable, it equals `B f + f div v`, where `B = ∂ₜ + v · ∇` is the material derivative along
-`v`. This identity relates the conservative and material forms of a transport equation.
+On the Galilean spacetime $`\mathbb{R} \times \mathbb{R}^n`, a scalar field $`f` and a velocity
+field $`v` define the spacetime divergence $`\partial_t f + \operatorname{div}(f v)` of the current
+$`(f, f v)`. When $`f` and $`v` are differentiable, it equals $`B f + f \operatorname{div} v`, where
+$`B = \partial_t + v \cdot \nabla` is the material derivative along $`v`. This identity relates the
+conservative and material forms of a transport equation.
 
-All derivatives are taken within a set `D` of spacetime at a point of unique differentiability, so
+All derivatives are taken within a set $`D` of spacetime at a point of unique differentiability, so
 that the identity also holds up to the boundary of, for instance, a relatively open subset of a
-half-space. The material derivative of `f` at `q` is its derivative within `D` applied to the
-spacetime vector `(1, v(q))`.
+half-space. The material derivative of $`f` at $`q` is its derivative within $`D` applied to the
+spacetime vector $`(1, v(q))`.
 
 ## Main results
 
-* `TauCeti.fderivWithin_add_sum_fderivWithin_mul_eq`: `∂ₜ f + div (f v) = B f + f div v`.
+* {forward}`TauCeti.fderivWithin_add_sum_fderivWithin_mul_eq`:
+  $`\partial_t f + \operatorname{div}(f v) = B f + f \operatorname{div} v`.
 -/
 
 public section
@@ -35,10 +40,11 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- **Conservative and material forms of a transported density.** For a scalar field `f` and a
-velocity field `v` on spacetime, both differentiable within `D` at `q`,
-`∂ₜ f + div (f v) = B f + f div v`, where `B = ∂ₜ + v · ∇` is the material derivative along `v`
-and all derivatives are taken within `D`. -/
+/-- *Conservative and material forms of a transported density.* For a scalar field {lean}`f` and a
+velocity field {lean}`v` on spacetime, both differentiable within {lean}`D` at {lean}`q`,
+$`\partial_t f + \operatorname{div}(f v) = B f + f \operatorname{div} v`, where
+$`B = \partial_t + v \cdot \nabla` is the material derivative along {lean}`v` and all derivatives
+are taken within {lean}`D`. -/
 theorem fderivWithin_add_sum_fderivWithin_mul_eq {D : Set (ℝ × EuclideanSpace ℝ (Fin n))}
     {q : ℝ × EuclideanSpace ℝ (Fin n)} (hD : UniqueDiffWithinAt ℝ D q)
     {f : ℝ × EuclideanSpace ℝ (Fin n) → ℝ}

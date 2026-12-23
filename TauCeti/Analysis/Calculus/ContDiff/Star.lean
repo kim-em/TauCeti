@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.CStarAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Smooth maps and the star operation
 

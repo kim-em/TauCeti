@@ -11,19 +11,23 @@ public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.FDeriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps affine in finitely many parameters
 
-For maps `S, N₁, …, N_k : X → Y` between normed spaces, consider the map
-`(x, l) ↦ S x + ∑ lᵢ • Nᵢ x` on `X × (ι → 𝕜)`, which is affine in the parameter `l`. Such maps
-arise as parametric sections of a family of equations perturbed by finitely many variations.
-This file records their regularity:
+For maps $`S, N_1, \ldots, N_k : X \to Y` between normed spaces, consider the map
+$`(x, l) \mapsto S(x) + \sum_i l_i \cdot N_i(x)` on $`X \times (\iota \to \mathbb{k})`, which is
+affine in the parameter $`l`. Such maps arise as parametric sections of a family of equations
+perturbed by finitely many variations. This file records their regularity:
 
-* `HasStrictFDerivAt.add_sum_smul_snd`: if `S` and the `Nᵢ` are strictly differentiable at `x₀`
-  with derivatives `S'` and `Tᵢ`, the map is strictly differentiable at `(x₀, l₀)` with derivative
-  `(h, μ) ↦ (S' + ∑ l₀ᵢ • Tᵢ) h + ∑ μᵢ • Nᵢ x₀`;
-* `ContDiff.add_sum_smul_snd`: if `S` and the `Nᵢ` are `Cⁿ`, so is the map.
+* {forward}`HasStrictFDerivAt.add_sum_smul_snd`: if $`S` and the $`N_i` are strictly differentiable
+  at $`x_0` with derivatives $`S'` and $`T_i`, the map is strictly differentiable at $`(x_0, l_0)`
+  with derivative
+  $`(h, \mu) \mapsto (S' + \sum_i l_{0,i} \cdot T_i)(h) + \sum_i \mu_i \cdot N_i(x_0)`;
+* {forward}`ContDiff.add_sum_smul_snd`: if $`S` and the $`N_i` are $`C^n`, so is the map.
 -/
 
 public section
@@ -31,10 +35,10 @@ public section
 variable {𝕜 X Y ι : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
   [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] [Fintype ι] {S : X → Y} {N : ι → X → Y}
 
-/-- **Strict derivative of a map affine in finitely many parameters.** If `S` and each `Nᵢ` are
-strictly differentiable at `x₀`, with derivatives `S'` and `Tᵢ`, then `(x, l) ↦ S x + ∑ lᵢ • Nᵢ x`
-is strictly differentiable at `(x₀, l₀)`, with derivative `(h, μ) ↦ (S' + ∑ l₀ᵢ • Tᵢ) h +
-∑ μᵢ • Nᵢ x₀`. -/
+/-- *Strict derivative of a map affine in finitely many parameters.* If {lean}`S` and each $`N_i`
+are strictly differentiable at {lean}`x₀`, with derivatives {lean}`S'` and $`T_i`, then
+$`(x, l) \mapsto S(x) + \sum_i l_i \cdot N_i(x)` is strictly differentiable at $`(x_0, l_0)`, with
+derivative $`(h, \mu) \mapsto (S' + \sum_i l_{0,i} \cdot T_i)(h) + \sum_i \mu_i \cdot N_i(x_0)`. -/
 theorem HasStrictFDerivAt.add_sum_smul_snd [CompleteSpace 𝕜] {S' : X →L[𝕜] Y}
     {T : ι → X →L[𝕜] Y} {x₀ : X} (l₀ : ι → 𝕜) (hS : HasStrictFDerivAt S S' x₀)
     (hN : ∀ i, HasStrictFDerivAt (N i) (T i) x₀) :
@@ -53,8 +57,8 @@ theorem HasStrictFDerivAt.add_sum_smul_snd [CompleteSpace 𝕜] {S' : X →L[�
   refine ContinuousLinearMap.ext fun ⟨h, m⟩ ↦ ?_
   simp [Fintype.linearCombination_apply, Finset.sum_add_distrib, add_assoc]
 
-/-- **Smoothness of a map affine in finitely many parameters.** If `S` and each `Nᵢ` are `Cⁿ`,
-then so is `(x, l) ↦ S x + ∑ lᵢ • Nᵢ x`. -/
+/-- *Smoothness of a map affine in finitely many parameters.* If {lean}`S` and each $`N_i` are
+$`C^n`, then so is $`(x, l) \mapsto S(x) + \sum_i l_i \cdot N_i(x)`. -/
 theorem ContDiff.add_sum_smul_snd {n : WithTop ℕ∞} (hS : ContDiff 𝕜 n S)
     (hN : ∀ i, ContDiff 𝕜 n (N i)) :
     ContDiff 𝕜 n fun y : X × (ι → 𝕜) ↦ S y.1 + ∑ i, y.2 i • N i y.1 :=

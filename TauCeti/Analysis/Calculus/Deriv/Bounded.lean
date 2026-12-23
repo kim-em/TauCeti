@@ -7,18 +7,22 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundedness near an endpoint from a bounded derivative
 
-A function on the reals whose derivative is bounded just to the right of `a` stays bounded as the
-variable tends to `a` from the right: the mean value inequality bounds it on a short interval
-`(a, b)` on which the derivative bound holds.
+A function on the reals whose derivative is bounded just to the right of $`a` stays bounded as the
+variable tends to $`a` from the right: the mean value inequality bounds it on a short interval
+$`(a, b)` on which the derivative bound holds.
 
 ## Main results
 
-* `TauCeti.exists_norm_le_of_norm_hasDerivWithin_le`: if `f' = g` on a right neighbourhood of `a`
-  and `‖g‖` is eventually bounded there, then `‖f t‖` is eventually bounded as `t → a⁺`.
+* {forward}`TauCeti.exists_norm_le_of_norm_hasDerivWithin_le`: if $`f' = g` on a right neighbourhood
+  of $`a` and $`\|g\|` is eventually bounded there, then $`\|f t\|` is eventually bounded as
+  $`t \to a^+`.
 -/
 
 public section
@@ -28,9 +32,10 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- **Boundedness near `a⁺` from a bounded derivative.** If `f : ℝ → E` has derivative `g u`
-within `(a, ∞)` at every `u` in a right neighbourhood of `a`, and `‖g u‖ ≤ C` there, then `‖f t‖`
-is eventually bounded as `t` tends to `a` from the right. -/
+/-- *Boundedness near $`a^+` from a bounded derivative.* If $`f : \mathbb{R} \to E` has derivative
+$`g(u)` within $`(a, \infty)` at every $`u` in a right neighbourhood of {lean}`a`, and
+$`\|g u\| \le C` there, then $`\|f t\|` is eventually bounded as $`t` tends to {lean}`a` from the
+right. -/
 theorem exists_norm_le_of_norm_hasDerivWithin_le {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {f g : ℝ → E} {a C : ℝ}
     (hf : ∀ᶠ u in 𝓝[>] a, HasDerivWithinAt f (g u) (Set.Ioi a) u)

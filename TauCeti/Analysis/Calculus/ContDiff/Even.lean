@@ -13,55 +13,61 @@ import Mathlib.Analysis.Real.Sqrt
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.Calculus.Deriv.Parity
 import TauCeti.Analysis.Calculus.Hadamard.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Whitney's theorem on differentiable even functions
 
-An even function `e : ℝ → F` of class `C^{2k}` is a function of `x²` of class `C^k`: there is
-`E : ℝ → F` of class `C^k` with `e x = E (x²)` for every `x`
-(`Function.Even.exists_contDiff_apply_sq_eq`). Likewise an odd function of class `C^{2k + 1}` is
-`x • E (x²)` with `E` of class `C^k` (`Function.Odd.exists_contDiff_eq_smul_apply_sq`). Half of
-the derivatives are lost, and this is sharp: `|x| ^ 3` is even and of class `C²`, while no
-function equal to `y ^ (3 / 2)` on `[0, ∞)` is of class `C²` at `0`. The function `E` is
-determined on `[0, ∞)`, where `E y = e (√y)`, but not on the negative half-line.
+An even function $`e : \mathbb{R} \to F` of class $`C^{2k}` is a function of $`x^2` of class $`C^k`:
+there is $`E : \mathbb{R} \to F` of class $`C^k` with $`e x = E (x^2)` for every $`x`
+({forward}`Function.Even.exists_contDiff_apply_sq_eq`). Likewise an odd function of class
+$`C^{2k + 1}` is $`x \cdot E (x^2)` with $`E` of class $`C^k`
+({forward}`Function.Odd.exists_contDiff_eq_smul_apply_sq`). Half of the derivatives are lost, and
+this is sharp: $`|x|^3` is even and of class $`C^2`, while no function equal to $`y^{3 / 2}` on
+$`[0, \infty)` is of class $`C^2` at $`0`. The function $`E` is determined on $`[0, \infty)`, where
+$`E y = e (\sqrt{y})`, but not on the negative half-line.
 
 Whitney used this to prove normal forms near folds. In a one-parameter family of functions near a
-birth–death point, where a pair of critical points near `±r` exists for the parameter values
-`s = r²`, it turns quantities depending evenly on `r` into differentiable functions of `s`.
+birth–death point, where a pair of critical points near $`\pm r` exists for the parameter values
+$`s = r^2`, it turns quantities depending evenly on $`r` into differentiable functions of $`s`.
 
 ## Proof
 
-An odd function `g` of class `C^{k + 1}` vanishes at `0`, so Hadamard division
-(`ContDiff.exists_contDiff_sub_eq_smul`) writes it as `g x = x • D x` with `D` of class `C^k`,
-and `D` is even, since `x • D (-x) = x • D x` for `x ≠ 0`
-(`Function.Odd.exists_contDiff_eq_smul`). The same holds with smooth dependence on a parameter
-(`ContDiff.exists_contDiff_eq_smul_of_odd`).
+An odd function $`g` of class $`C^{k + 1}` vanishes at $`0`, so Hadamard division
+({name}`ContDiff.exists_contDiff_sub_eq_smul`) writes it as $`g x = x \cdot D x` with $`D` of class
+$`C^k`, and $`D` is even, since $`x \cdot D (-x) = x \cdot D x` for $`x \ne 0`
+({forward}`Function.Odd.exists_contDiff_eq_smul`). The same holds with smooth dependence on a
+parameter ({forward}`ContDiff.exists_contDiff_eq_smul_of_odd`).
 
-For an even `e` of class `C^{2k + 2}`, the derivative `e'` is odd, so `e' x = x • D x` with `D`
-even of class `C^{2k}`. By induction `D x / 2 = G (x²)` for some `G` of class `C^k`, and
+For an even $`e` of class $`C^{2k + 2}`, the derivative $`e'` is odd, so $`e' x = x \cdot D x` with
+$`D` even of class $`C^{2k}`. By induction $`D x / 2 = G (x^2)` for some $`G` of class $`C^k`, and
 
-`E y = e 0 + ∫₀^y G`
+$`E(y) = e(0) + \int_0^y G`
 
-has derivative `G`, so it is of class `C^{k + 1}`. The function `x ↦ E (x²) - e x` vanishes at `0`
-and has derivative `2x • G (x²) - e' x = x • D x - e' x = 0`, so it vanishes identically. The
-start of the induction is `E = e ∘ √`, using `√(x²) = |x|` and the evenness of `e`.
+has derivative $`G`, so it is of class $`C^{k + 1}`. The function $`x \mapsto E (x^2) - e x`
+vanishes at $`0` and has derivative $`2x \cdot G (x^2) - e' x = x \cdot D x - e' x = 0`, so it
+vanishes identically. The start of the induction is $`E = e \circ \sqrt{\cdot}`, using
+$`\sqrt{x^2} = |x|` and the evenness of $`e`.
 
 ## Main results
 
-* `ContDiff.exists_contDiff_eq_smul_of_odd`: a `C^{k + 1}` function `g (p, x)` odd in `x` is
-  `x • D (p, x)` with `D` even in `x` and `C^k`.
-* `Function.Odd.exists_contDiff_eq_smul`: an odd `C^{k + 1}` function is `x • D x` with `D` even
-  and `C^k`.
-* `Function.Even.exists_contDiff_apply_sq_eq`: an even `C^{2k}` function is `E (x²)` with `E` of
-  class `C^k` (Whitney).
-* `Function.Odd.exists_contDiff_eq_smul_apply_sq`: an odd `C^{2k + 1}` function is `x • E (x²)`
-  with `E` of class `C^k`.
-* `ContDiff.exists_contDiff_eq_apply_sq_add_pow_smul_apply_sq`: a `C^{2k + 3}` function with
-  `f'(0) = 0` is `C (x²) + x³ • W (x²)` with `C` of class `C^{k + 1}` and `W` of class `C^k`.
+* {forward}`ContDiff.exists_contDiff_eq_smul_of_odd`: a $`C^{k + 1}` function $`g(p, x)` odd in $`x`
+  is $`x \cdot D (p, x)` with $`D` even in $`x` and $`C^k`.
+* {forward}`Function.Odd.exists_contDiff_eq_smul`: an odd $`C^{k + 1}` function is $`x \cdot D x`
+  with $`D` even and $`C^k`.
+* {forward}`Function.Even.exists_contDiff_apply_sq_eq`: an even $`C^{2k}` function is $`E (x^2)`
+  with $`E` of class $`C^k` (Whitney).
+* {forward}`Function.Odd.exists_contDiff_eq_smul_apply_sq`: an odd $`C^{2k + 1}` function is
+  $`x \cdot E (x^2)` with $`E` of class $`C^k`.
+* {forward}`ContDiff.exists_contDiff_eq_apply_sq_add_pow_smul_apply_sq`: a $`C^{2k + 3}` function
+  with $`f'(0) = 0` is $`C (x^2) + x^3 \cdot W (x^2)` with $`C` of class $`C^{k + 1}` and $`W` of
+  class $`C^k`.
 
 ## References
 
-* H. Whitney, *Differentiable even functions*, Duke Math. J. **10** (1943), 159–160.
+* H. Whitney, _Differentiable even functions_, Duke Math. J. *10* (1943), 159–160.
 -/
 
 public section
@@ -70,9 +76,9 @@ open Real
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **Hadamard division of an odd function, with parameters.** A function `g (p, x)` of class
-`C^{k + 1}` which is odd in the real variable `x` is `x • D (p, x)` for a function `D` of class
-`C^k` which is even in `x`, for every `k : ℕ∞`. -/
+/-- *Hadamard division of an odd function, with parameters.* A function $`g(p, x)` of class
+$`C^{k + 1}` which is odd in the real variable $`x` is $`x \cdot D (p, x)` for a function $`D` of
+class $`C^k` which is even in $`x`, for every {lean}`k : ℕ∞`. -/
 theorem ContDiff.exists_contDiff_eq_smul_of_odd {P : Type*} [NormedAddCommGroup P]
     [NormedSpace ℝ P] {k : ℕ∞} {g : P × ℝ → F} (hg : ContDiff ℝ (k + 1 : ℕ∞) g)
     (hodd : ∀ p x, g (p, -x) = -g (p, x)) :
@@ -89,8 +95,8 @@ theorem ContDiff.exists_contDiff_eq_smul_of_odd {P : Type*} [NormedAddCommGroup 
     dsimp only
     rw [← hgD, hodd, hgD, neg_smul]
 
-/-- An odd function of class `C^{k + 1}` is `x • D x` for an even function `D` of class `C^k`,
-for every `k : ℕ∞`. -/
+/-- An odd function of class $`C^{k + 1}` is $`x \cdot D x` for an even function $`D` of class
+$`C^k`, for every {lean}`k : ℕ∞`. -/
 theorem Function.Odd.exists_contDiff_eq_smul {k : ℕ∞} {g : ℝ → F} (hodd : g.Odd)
     (hg : ContDiff ℝ (k + 1 : ℕ∞) g) :
     ∃ D : ℝ → F, ContDiff ℝ k D ∧ D.Even ∧ ∀ x, g x = x • D x := by
@@ -98,8 +104,9 @@ theorem Function.Odd.exists_contDiff_eq_smul {k : ℕ∞} {g : ℝ → F} (hodd 
     (g := g ∘ Prod.snd) (by simpa using hg.comp contDiff_snd) fun _ x ↦ hodd x
   exact ⟨fun x ↦ D (0, x), hD.comp (by fun_prop), fun x ↦ hDeven 0 x, fun x ↦ hdiv 0 x⟩
 
-/-- **Whitney's theorem on even functions.** An even function `e : ℝ → F` of class `C^{2k}` is a
-function of `x²` of class `C^k`: `e x = E (x ^ 2)` for some `E` of class `C^k`. -/
+/-- *Whitney's theorem on even functions.* An even function $`e : \mathbb{R} \to F` of class
+$`C^{2k}` is a function of $`x^2` of class $`C^k`: $`e x = E (x^2)` for some $`E` of class $`C^k`.
+-/
 theorem Function.Even.exists_contDiff_apply_sq_eq {k : ℕ} {e : ℝ → F} (heven : e.Even)
     (he : ContDiff ℝ (2 * k : ℕ) e) :
     ∃ E : ℝ → F, ContDiff ℝ k E ∧ ∀ x, E (x ^ 2) = e x := by
@@ -144,8 +151,8 @@ theorem Function.Even.exists_contDiff_apply_sq_eq {k : ℕ} {e : ℝ → F} (hev
         (fun x ↦ (hφ x).deriv) x 0
       simpa [sub_eq_zero, hE] using hconst
 
-/-- An odd function `g : ℝ → F` of class `C^{2k + 1}` is `x • E (x ^ 2)` for some `E` of class
-`C^k`. -/
+/-- An odd function $`g : \mathbb{R} \to F` of class $`C^{2k + 1}` is $`x \cdot E (x^2)` for some
+$`E` of class $`C^k`. -/
 theorem Function.Odd.exists_contDiff_eq_smul_apply_sq {k : ℕ} {g : ℝ → F} (hodd : g.Odd)
     (hg : ContDiff ℝ (2 * k + 1 : ℕ) g) :
     ∃ E : ℝ → F, ContDiff ℝ k E ∧ ∀ x, g x = x • E (x ^ 2) := by
@@ -154,11 +161,11 @@ theorem Function.Odd.exists_contDiff_eq_smul_apply_sq {k : ℕ} {g : ℝ → F} 
   obtain ⟨E, hE, hED⟩ := hDeven.exists_contDiff_apply_sq_eq hD
   exact ⟨E, hE, fun x ↦ by rw [hdiv x, hED x]⟩
 
-/-- **A function with a critical point at `0`, split into even and odd parts.** A function
-`f : ℝ → F` of class `C^{2k + 3}` with `f'(0) = 0` is `C (x²) + x³ • W (x²)` with `C` of class
-`C^{k + 1}` and `W` of class `C^k`. The even part `(f x + f (-x)) / 2` is `C (x²)` and the odd part
-`(f x - f (-x)) / 2` is `x • E (x²)` (Whitney), and `E (0)`, the derivative of the odd part at `0`,
-vanishes, so `E y = y • W y`. -/
+/-- *A function with a critical point at $`0`, split into even and odd parts.* A function
+$`f : \mathbb{R} \to F` of class $`C^{2k + 3}` with $`f'(0) = 0` is $`C (x^2) + x^3 \cdot W (x^2)`
+with $`C` of class $`C^{k + 1}` and $`W` of class $`C^k`. The even part $`(f(x) + f(-x)) / 2` is
+$`C (x^2)` and the odd part $`(f(x) - f(-x)) / 2` is $`x \cdot E (x^2)` (Whitney), and $`E(0)`, the
+derivative of the odd part at $`0`, vanishes, so $`E y = y \cdot W y`. -/
 theorem ContDiff.exists_contDiff_eq_apply_sq_add_pow_smul_apply_sq {k : ℕ} {f : ℝ → F}
     (hf : ContDiff ℝ (2 * k + 3 : ℕ) f) (hf0 : deriv f 0 = 0) :
     ∃ C W : ℝ → F, ContDiff ℝ (k + 1 : ℕ) C ∧ ContDiff ℝ k W ∧

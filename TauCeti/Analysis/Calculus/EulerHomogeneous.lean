@@ -10,31 +10,34 @@ public import Mathlib.Analysis.Calculus.Deriv.Inv
 public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions satisfying Euler's identity of degree one
 
-Let `v` map between real normed spaces, be differentiable on a ball `B_r(0)`, and satisfy
-Euler's identity of degree one, `v(y) = Dv(y) y`. Along each ray, `t ↦ t⁻¹ • v(ty)` is then
-constant on `(0, 1]`, so `v` is positively homogeneous of degree one on the ball, and it is
-linear there with slope `Dv(0)`. In particular, if also `Dv(0) = 0`, then `v = 0` on the ball.
+Let $`v` map between real normed spaces, be differentiable on a ball $`B_r(0)`, and satisfy Euler's
+identity of degree one, $`v(y) = Dv(y)\,y`. Along each ray, $`t \mapsto t^{-1} \cdot v(ty)` is then
+constant on $`(0, 1]`, so $`v` is positively homogeneous of degree one on the ball, and it is linear
+there with slope $`Dv(0)`. In particular, if also $`Dv(0) = 0`, then $`v = 0` on the ball.
 
-For a graph `x_(n+1) = v(x)` through the origin, `v(y) - Dv(y) y` is, up to a positive factor,
+For a graph $`x_{n+1} = v(x)` through the origin, $`v(y) - Dv(y)\,y` is, up to a positive factor,
 the normal component of the position vector; this file therefore shows that a graph which is a
 cone near its vertex, smooth at the vertex, is a hyperplane.
 
-Conversely, a function that is positively homogeneous of degree one along the ray through `x`
-satisfies Euler's identity `Df(x) x = f(x)` at `x`, by Mathlib's
-`HasFDerivAt.apply_self_eq_smul_of_eventuallyEq`.
+Conversely, a function that is positively homogeneous of degree one along the ray through $`x`
+satisfies Euler's identity $`Df(x)\,x = f(x)` at $`x`, by Mathlib's
+{name}`HasFDerivAt.apply_self_eq_smul_of_eventuallyEq`.
 
 ## Main results
 
-* `TauCeti.eq_fderiv_apply_of_forall_eq_fderiv_apply`: `v(y) = Dv(0) y`.
-* `TauCeti.eq_zero_of_forall_eq_fderiv_apply`: the case `Dv(0) = 0`.
-* `TauCeti.exists_ne_fderiv_apply_of_iteratedFDeriv_two_ne_zero`: if `D²v(0) ≠ 0`, Euler's
-  identity fails somewhere in every ball around `0`.
-* `HasFDerivAt.apply_self_eq_of_eventually_homogeneous`: Euler's identity `f' x = f x` for a
-  function with `f (t • x) = t • f x` for `t` near `1`.
+* {forward}`TauCeti.eq_fderiv_apply_of_forall_eq_fderiv_apply`: $`v(y) = Dv(0)\,y`.
+* {forward}`TauCeti.eq_zero_of_forall_eq_fderiv_apply`: the case $`Dv(0) = 0`.
+* {forward}`TauCeti.exists_ne_fderiv_apply_of_iteratedFDeriv_two_ne_zero`: if $`D^2v(0) \ne 0`,
+  Euler's identity fails somewhere in every ball around $`0`.
+* {forward}`HasFDerivAt.apply_self_eq_of_eventually_homogeneous`: Euler's identity $`f'(x) = f(x)`
+  for a function with $`f (t \cdot x) = t \cdot f x` for $`t` near $`1`.
 -/
 
 public section
@@ -46,8 +49,8 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Euler's identity of degree one forces linearity.** If `v` is differentiable on `B_r(0)`,
-`v(y) = Dv(y) y` on `B_r(0)`, then `v(y) = Dv(0) y` on `B_r(0)`. -/
+/-- *Euler's identity of degree one forces linearity.* If {lean}`v` is differentiable on $`B_r(0)`,
+$`v(y) = Dv(y)\,y` on $`B_r(0)`, then $`v(y) = Dv(0)\,y` on $`B_r(0)`. -/
 theorem eq_fderiv_apply_of_forall_eq_fderiv_apply {v : E → F} {r : ℝ}
     (hv : DifferentiableOn ℝ v (ball 0 r))
     (heuler : ∀ y ∈ ball (0 : E) r, v y = fderiv ℝ v y y) {y : E} (hy : y ∈ ball (0 : E) r) :
@@ -93,9 +96,9 @@ theorem eq_fderiv_apply_of_forall_eq_fderiv_apply {v : E → F} {r : ℝ}
   have heq := tendsto_nhds_unique hlim' hlim
   simpa [h] using heq
 
-/-- **A cone through the origin which is flat at the vertex vanishes.** If `v` is differentiable
-on `B_r(0)`, `Dv(0) = 0` and `v(y) = Dv(y) y` on `B_r(0)`, then `v = 0` on
-`B_r(0)`. -/
+/-- *A cone through the origin which is flat at the vertex vanishes.* If {lean}`v` is differentiable
+on $`B_r(0)`, $`Dv(0) = 0` and $`v(y) = Dv(y)\,y` on $`B_r(0)`, then $`v = 0` on
+$`B_r(0)`. -/
 theorem eq_zero_of_forall_eq_fderiv_apply {v : E → F} {r : ℝ}
     (hv : DifferentiableOn ℝ v (ball 0 r)) (hdv0 : fderiv ℝ v 0 = 0)
     (heuler : ∀ y ∈ ball (0 : E) r, v y = fderiv ℝ v y y) {y : E} (hy : y ∈ ball (0 : E) r) :
@@ -103,8 +106,8 @@ theorem eq_zero_of_forall_eq_fderiv_apply {v : E → F} {r : ℝ}
   rw [eq_fderiv_apply_of_forall_eq_fderiv_apply hv heuler hy, hdv0]
   rfl
 
-/-- **A graph which is curved at the vertex is not a cone.** If `r > 0`, `v` is differentiable on
-`B_r(0)` and `D²v(0) ≠ 0`, then `v(y) ≠ Dv(y) y` for some `y ∈ B_r(0)`. -/
+/-- *A graph which is curved at the vertex is not a cone.* If $`r > 0`, {lean}`v` is differentiable
+on $`B_r(0)` and $`D^2v(0) \ne 0`, then $`v(y) \ne Dv(y)\,y` for some $`y \in B_r(0)`. -/
 theorem exists_ne_fderiv_apply_of_iteratedFDeriv_two_ne_zero {v : E → F} {r : ℝ} (hr : 0 < r)
     (hv : DifferentiableOn ℝ v (ball 0 r))
     (h2 : iteratedFDeriv ℝ 2 v 0 ≠ 0) : ∃ y ∈ ball (0 : E) r, v y ≠ fderiv ℝ v y y := by
@@ -120,8 +123,8 @@ theorem exists_ne_fderiv_apply_of_iteratedFDeriv_two_ne_zero {v : E → F} {r : 
   ext m
   simp [iteratedFDeriv_two_apply, hlin]
 
-/-- **Euler's identity of degree one.** If `f` has derivative `f'` at `x` and
-`f (t • x) = t • f x` for `t` near `1`, then `f' x = f x`. -/
+/-- *Euler's identity of degree one.* If {lean}`f` has derivative {lean}`f'` at {lean}`x` and
+$`f (t \cdot x) = t \cdot f x` for $`t` near $`1`, then {lean}`f' x = f x`. -/
 theorem _root_.HasFDerivAt.apply_self_eq_of_eventually_homogeneous {𝕜 E' F' : Type*}
     [NontriviallyNormedField 𝕜] [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] [NormedAddCommGroup F']
     [NormedSpace 𝕜 F'] {f : E' → F'} {f' : E' →L[𝕜] F'} {x : E'} (hd : HasFDerivAt f f' x)

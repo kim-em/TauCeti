@@ -10,44 +10,50 @@ public import TauCeti.Analysis.Calculus.ContDiff.TaylorInverse
 public import TauCeti.Analysis.Calculus.ContDiff.TendstoAt
 public import TauCeti.Analysis.Calculus.FDeriv.Equiv
 public import TauCeti.Analysis.Calculus.InverseFunctionTheorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inverse function theorem for converging families
 
-Let `Φ i → Φ₀` in `C^n` near `x₀`, with `1 ≤ n` and `D Φ₀ (x₀)` invertible. The inverse
-function theorem applies to every `Φ i` with `i` close enough to the limit with *uniform*
-constants: on a fixed ball `B` around `x₀` each `Φ i` approximates the linear map `D Φ₀ (x₀)`
-with the same constant, so all these maps restrict to partial homeomorphisms with the common
-source `B`, whose targets all contain a fixed neighbourhood `T` of `Φ₀ (x₀)`. On `T` the local
-inverses converge to the inverse of `Φ₀` in `C^n`
-(`TauCeti.exists_openPartialHomeomorph_tendstoContDiffAt_symm`).
+Let $`\Phi i \to \Phi_0` in $`C^n` near $`x_0`, with $`1 \le n` and $`D \Phi_0 (x_0)` invertible.
+The inverse function theorem applies to every $`\Phi i` with $`i` close enough to the limit with
+_uniform_ constants: on a fixed ball $`B` around $`x_0` each $`\Phi i` approximates the linear map
+$`D \Phi_0 (x_0)` with the same constant, so all these maps restrict to partial homeomorphisms with
+the common source $`B`, whose targets all contain a fixed neighbourhood $`T` of $`\Phi_0 (x_0)`. On
+$`T` the local inverses converge to the inverse of $`\Phi_0` in $`C^n`
+({forward}`TauCeti.exists_openPartialHomeomorph_tendstoContDiffAt_symm`).
 
 The order-zero convergence comes from the uniform antilipschitz bound of the approximation
-(`TauCeti.tendsto_symm_of_approximatesLinearOn`).
-Higher derivatives of the inverses are then recovered from the Faà di Bruno formula for
-`(Φ i)⁻¹ ∘ Φ i = id`, whose singleton-partition term is the only one that involves the top
-derivative of the inverse (`TauCeti.TendstoContDiffAt.symm`); this is the argument by which
-inversion is continuous in `C^n` topologies.
+({forward}`TauCeti.tendsto_symm_of_approximatesLinearOn`). Higher derivatives of the inverses are
+then recovered from the Faà di Bruno formula for $`(\Phi i)^{-1} \circ \Phi i = id`, whose
+singleton-partition term is the only one that involves the top derivative of the inverse
+({forward}`TauCeti.TendstoContDiffAt.symm`); this is the argument by which inversion is continuous
+in $`C^n` topologies.
 
-The regularity `n : ℕ∞` may be `∞`: the common source is chosen from the first derivatives
-alone, and the inverses then converge in `C^n`
-(`TauCeti.TendstoContDiffAt.symm_of_approximatesLinearOn`).
+The regularity $`n` of type {name}`ENat` may be $`\infty`: the common source is chosen from the
+first derivatives alone, and the inverses then converge in $`C^n`
+({forward}`TauCeti.TendstoContDiffAt.symm_of_approximatesLinearOn`).
 
 ## Main declarations
 
-* `TauCeti.TendstoContDiffAt.tendsto_fderiv_symm`: if partial homeomorphisms converge in `C^n`
-  with `1 ≤ n` and their inverses converge continuously, the derivatives of the inverses converge.
-* `TauCeti.TendstoContDiffAt.symm`: if partial homeomorphisms converge in `C^n` and their
-  inverses converge continuously, the inverses converge in `C^n`.
-* `TauCeti.tendsto_symm_of_approximatesLinearOn`: partial homeomorphisms approximating one linear
-  equivalence with one constant have continuously converging inverses when they converge
+* {forward}`TauCeti.TendstoContDiffAt.tendsto_fderiv_symm`: if partial homeomorphisms converge in
+  $`C^n` with $`1 \le n` and their inverses converge continuously, the derivatives of the inverses
+  converge.
+* {forward}`TauCeti.TendstoContDiffAt.symm`: if partial homeomorphisms converge in $`C^n` and their
+  inverses converge continuously, the inverses converge in $`C^n`.
+* {forward}`TauCeti.tendsto_symm_of_approximatesLinearOn`: partial homeomorphisms approximating one
+  linear equivalence with one constant have continuously converging inverses when they converge
   continuously.
-* `Continuous.symm_of_forall_approximatesLinearOn`: a jointly continuous family of homeomorphisms
-  approximating one linear equivalence with one constant has jointly continuous inverses.
-* `TauCeti.exists_openPartialHomeomorph_tendstoContDiffAt_symm`: the inverse function theorem
-  with a common domain and `C^n` convergence of the local inverses.
-* `TauCeti.TendstoContDiffAt.symm_of_approximatesLinearOn`: `C^n` convergence (for `n : ℕ∞`) of
-  the inverses of a family approximating one linear equivalence on a common source.
+* {forward}`Continuous.symm_of_forall_approximatesLinearOn`: a jointly continuous family of
+  homeomorphisms approximating one linear equivalence with one constant has jointly continuous
+  inverses.
+* {forward}`TauCeti.exists_openPartialHomeomorph_tendstoContDiffAt_symm`: the inverse function
+  theorem with a common domain and $`C^n` convergence of the local inverses.
+* {forward}`TauCeti.TendstoContDiffAt.symm_of_approximatesLinearOn`: $`C^n` convergence (for
+  $`n \in \mathbb{N} \cup \{\infty\}`) of the inverses of a family approximating one linear
+  equivalence on a common source.
 -/
 
 public section
@@ -62,11 +68,13 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {ι : Type*} {l : Filter ι} {n : ℕ∞}
 
-/-- **Convergence of the derivatives of inverses.** Let `e i` be partial homeomorphisms converging
-in `C^n`, with `1 ≤ n`, to `e₀` at `e₀⁻¹ (y₀)`, whose inverses converge continuously at `y₀`. If
-`e i` and its inverse are differentiable at the relevant points near `y₀`, and so are `e₀` and its
-inverse, then the derivatives of the inverses converge continuously to that of `e₀⁻¹` at `y₀`:
-they are the inverses of the converging derivatives of the `e i`. -/
+/-- *Convergence of the derivatives of inverses.* Let $`e(i)` be partial homeomorphisms converging
+in $`C^n`, with $`1 \le n`, to {lean}`e₀` at $`e_0^{-1} (y_0)`, whose inverses converge continuously
+at {lean}`y₀`. If $`e(i)` and its inverse are differentiable at the relevant points near {lean}`y₀`,
+and so are {lean}`e₀` and its inverse, then the derivatives of the inverses converge continuously to
+that of $`e_0^{-1}` at {lean}`y₀`: they are the inverses of the converging derivatives of the
+$`e(i)`.
+-/
 theorem TendstoContDiffAt.tendsto_fderiv_symm [CompleteSpace E] {e : ι → OpenPartialHomeomorph E F}
     {e₀ : OpenPartialHomeomorph E F} {y₀ : F}
     (he : TendstoContDiffAt 𝕜 n (fun i ↦ ⇑(e i)) e₀ l (e₀.symm y₀)) (hy₀ : y₀ ∈ e₀.target)
@@ -88,9 +96,9 @@ theorem TendstoContDiffAt.tendsto_fderiv_symm [CompleteSpace E] {e : ι → Open
   exact ContinuousLinearMap.inverse_eq ((e p.1).fderiv_comp_fderiv_symm hp.1 hp.2.1 hp.2.2)
     ((e p.1).fderiv_symm_comp_fderiv hp.1 hp.2.1 hp.2.2)
 
-/-- **`C^n` convergence of inverses.** Let `e i` be partial homeomorphisms converging in `C^n`
-to `e₀` at `e₀⁻¹ (y₀)`, with `e i` and its inverse `C^n` near the relevant points. If the
-inverses converge continuously at `y₀`, then they converge in `C^n` at `y₀`. -/
+/-- *$`C^n` convergence of inverses.* Let $`e(i)` be partial homeomorphisms converging in $`C^n` to
+{lean}`e₀` at $`e_0^{-1} (y_0)`, with $`e(i)` and its inverse $`C^n` near the relevant points. If
+the inverses converge continuously at {lean}`y₀`, then they converge in $`C^n` at {lean}`y₀`. -/
 theorem TendstoContDiffAt.symm [CompleteSpace E] {e : ι → OpenPartialHomeomorph E F}
     {e₀ : OpenPartialHomeomorph E F} {y₀ : F} (hy₀ : y₀ ∈ e₀.target)
     (he : TendstoContDiffAt 𝕜 n (fun i ↦ ⇑(e i)) e₀ l (e₀.symm y₀))
@@ -138,11 +146,12 @@ theorem TendstoContDiffAt.symm [CompleteSpace E] {e : ι → OpenPartialHomeomor
     · simpa only [ftaylorSeries, continuousMultilinearCurryFin1_iteratedFDeriv_one] using
         e₀.fderiv_comp_fderiv_symm hy₀ (hd₀.differentiableAt hn') (hds₀.differentiableAt hn')
 
-/-- **Continuous convergence of inverses.** Let the partial homeomorphisms `e i` eventually
-approximate one continuous linear equivalence `L`, with one constant `c` below `‖L⁻¹‖⁻¹`, on a set
-`s` containing their sources, and let `e₀.source ⊆ s`. If the maps `e i` converge continuously to
-`y₀ ∈ e₀.target` at `e₀⁻¹ (y₀)`, and the points near `y₀` eventually lie in the targets of the
-`e i`, then the inverses `(e i)⁻¹` converge continuously to `e₀⁻¹` at `y₀`. -/
+/-- *Continuous convergence of inverses.* Let the partial homeomorphisms $`e(i)` eventually
+approximate one continuous linear equivalence {lean}`L`, with one constant {lean}`c` below
+$`\|L^{-1}\|^{-1}`, on a set {lean}`s` containing their sources, and let {lean}`e₀.source ⊆ s`. If
+the maps $`e(i)` converge continuously to {lean}`y₀ ∈ e₀.target` at $`e_0^{-1} (y_0)`, and the
+points near {lean}`y₀` eventually lie in the targets of the $`e(i)`, then the inverses $`(e i)^{-1}`
+converge continuously to $`e_0^{-1}` at {lean}`y₀`. -/
 theorem tendsto_symm_of_approximatesLinearOn {e : ι → OpenPartialHomeomorph E F}
     {e₀ : OpenPartialHomeomorph E F} {L : E ≃L[𝕜] F} {s : Set E} {c : ℝ≥0} {y₀ : F}
     (hc : Subsingleton E ∨ c < ‖(L.symm : F →L[𝕜] E)‖₊⁻¹)
@@ -174,11 +183,11 @@ theorem tendsto_symm_of_approximatesLinearOn {e : ι → OpenPartialHomeomorph E
         dist_triangle _ _ _
     _ ≤ _ := by gcongr
 
-/-- **Inverses of a family of maps approximating one linear equivalence.** If the maps `g p` of a
+/-- *Inverses of a family of maps approximating one linear equivalence.* If the maps $`g(p)` of a
 family of homeomorphisms, jointly continuous in the point and the parameter, all approximate the
-linear equivalence `A` on the whole space with a constant `c < ‖A⁻¹‖₊⁻¹`, then their inverses are
-jointly continuous too. Indeed the `g p` are uniformly antilipschitz, so their inverses converge
-continuously (`TauCeti.tendsto_symm_of_approximatesLinearOn`). -/
+linear equivalence {lean}`A` on the whole space with a constant $`c < \|A^{-1}\|_+^{-1}`, then their
+inverses are jointly continuous too. Indeed the $`g(p)` are uniformly antilipschitz, so their
+inverses converge continuously ({name}`TauCeti.tendsto_symm_of_approximatesLinearOn`). -/
 theorem _root_.Continuous.symm_of_forall_approximatesLinearOn {P : Type*} [TopologicalSpace P]
     {g : P → E ≃ₜ F} (hg : Continuous fun q : E × P ↦ g q.2 q.1) {A : E ≃L[𝕜] F} {c : ℝ≥0}
     (hgA : ∀ p, ApproximatesLinearOn (g p) (A : E →L[𝕜] F) univ c)
@@ -204,10 +213,10 @@ variable {𝕜 : Type*} [RCLike 𝕜]
   {ι : Type*} {l : Filter ι} {n : ℕ∞}
 
 omit [CompleteSpace E] in
-/-- If `Φ i → Φ₀` in `C^n` at `x₀ ∈ s`, with `1 ≤ n`, the maps `C^n` on the open set `s`, and
-`D Φ₀ (x₀) = L` invertible, then there are one constant `c` below `‖L⁻¹‖⁻¹` and one ball around
-`x₀` inside `s` on which `Φ₀` and, eventually along `l`, every `Φ i` approximate `L` with
-constant `c`. -/
+/-- If $`\Phi i \to \Phi_0` in $`C^n` at $`x_0 \in s`, with $`1 \le n`, the maps $`C^n` on the open
+set {lean}`s`, and $`D \Phi_0 (x_0) = L` invertible, then there are one constant $`c` below
+$`\|L^{-1}\|^{-1}` and one ball around {lean}`x₀` inside {lean}`s` on which {lean}`Φ₀` and,
+eventually along {lean}`l`, every $`\Phi i` approximate {lean}`L` with constant $`c`. -/
 private theorem exists_ball_approximatesLinearOn {Φ : ι → E → F} {Φ₀ : E → F} {s : Set E}
     {x₀ : E} (hs : IsOpen s) (hx₀ : x₀ ∈ s) (hn : 1 ≤ n)
     (hΦ : ∀ᶠ i in l, ContDiffOn 𝕜 n (Φ i) s) (hΦ₀ : ContDiffOn 𝕜 n Φ₀ s)
@@ -254,11 +263,12 @@ private theorem exists_ball_approximatesLinearOn {Φ : ι → E → F} {Φ₀ : 
   filter_upwards [hΦ, hpa] with i h1 h2
   exact happrox (Φ i) h1 fun x hx ↦ hpab h2 (hrb x hx).1.1
 
-/-- **`C^n` convergence of the inverses of a family with a common source.** Let `e₀` be `C^n` with
-`C^n` inverse, and let eventually all `e i` approximate one continuous linear equivalence `L` on
-the source of `e₀`, with one constant `c` below `‖L⁻¹‖⁻¹`, have that source, be `C^n` with `C^n`
-inverses, and have targets containing a neighbourhood `T` of a point `y ∈ e₀.target`. If
-`e i → e₀` in `C^n` at `e₀⁻¹ (y)`, then `(e i)⁻¹ → e₀⁻¹` in `C^n` at `y`. -/
+/-- *$`C^n` convergence of the inverses of a family with a common source.* Let {lean}`e₀` be $`C^n`
+with $`C^n` inverse, and let eventually all $`e(i)` approximate one continuous linear equivalence
+{lean}`L` on the source of {lean}`e₀`, with one constant {lean}`c` below $`\|L^{-1}\|^{-1}`, have
+that source, be $`C^n` with $`C^n` inverses, and have targets containing a neighbourhood {lean}`T`
+of a point {lean}`y ∈ e₀.target`. If $`e i \to e_0` in $`C^n` at $`e_0^{-1} (y)`, then
+$`(e i)^{-1} \to e_0^{-1}` in $`C^n` at {lean}`y`. -/
 theorem TendstoContDiffAt.symm_of_approximatesLinearOn
     {e : ι → OpenPartialHomeomorph E F} {e₀ : OpenPartialHomeomorph E F} {L : E ≃L[𝕜] F}
     {c : ℝ≥0} {T : Set F} {y : F} (hc : Subsingleton E ∨ c < ‖(L.symm : F →L[𝕜] E)‖₊⁻¹)
@@ -285,12 +295,13 @@ theorem TendstoContDiffAt.symm_of_approximatesLinearOn
   exact ⟨hpt, hic.contDiffAt ((e p.1).open_source.mem_nhds ((e p.1).map_target hpt)),
     hics.contDiffAt ((e p.1).open_target.mem_nhds hpt)⟩
 
-/-- **The inverse function theorem for a converging family.** Let `Φ i → Φ₀` in `C^n` at every
-point of an open set `s`, for `n : ℕ∞` (possibly `∞`) with `1 ≤ n`, with `Φ₀` and eventually all
-`Φ i` of class `C^n` on `s`, and let `D Φ₀` be invertible at `x₀ ∈ s`. Then `Φ₀` and, eventually
-along `l`, all the `Φ i` restrict to partial homeomorphisms with one common source inside `s`,
-whose targets contain a common open neighbourhood `T` of `Φ₀ (x₀)` and whose inverses are `C^n` on
-their targets. On `T` the inverses converge to the inverse of `Φ₀` in `C^n`. -/
+/-- *The inverse function theorem for a converging family.* Let $`\Phi i \to \Phi_0` in $`C^n` at
+every point of an open set {lean}`s`, for {lean}`n : ℕ∞` (possibly $`\infty`) with $`1 \le n`, with
+{lean}`Φ₀` and eventually all $`\Phi i` of class $`C^n` on {lean}`s`, and let $`D \Phi_0` be
+invertible at $`x_0 \in s`. Then {lean}`Φ₀` and, eventually along {lean}`l`, all the $`\Phi i`
+restrict to partial homeomorphisms with one common source inside {lean}`s`, whose targets contain a
+common open neighbourhood $`T` of {lean}`Φ₀ (x₀)` and whose inverses are $`C^n` on their targets. On
+$`T` the inverses converge to the inverse of {lean}`Φ₀` in $`C^n`. -/
 theorem exists_openPartialHomeomorph_tendstoContDiffAt_symm {Φ : ι → E → F} {Φ₀ : E → F}
     {s : Set E} {x₀ : E} (hs : IsOpen s) (hx₀ : x₀ ∈ s) (hn : 1 ≤ n)
     (hΦ : ∀ᶠ i in l, ContDiffOn 𝕜 n (Φ i) s) (hΦ₀ : ContDiffOn 𝕜 n Φ₀ s)

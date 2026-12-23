@@ -16,50 +16,55 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 import TauCeti.Analysis.Calculus.MeanValue
 import TauCeti.Topology.MetricSpace.Pseudo.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed space-time partial derivatives
 
-Let `u : E → ℝ → F` be a function of a space variable `y` in a real normed space `E` and of a
-time variable `t` in a convex set `s ⊆ ℝ`, such as a closed interval `[a, b]`. Time derivatives
-are taken within `s`, so that at an endpoint of an interval they are one-sided. This file proves
-the theorem of Schwarz and Peano on mixed partial derivatives in this setting: if one of the two
-iterated partial derivatives `∂ₜ D_y u` and `D_y ∂ₜ u` exists and is jointly continuous, then the
-other one exists and the two agree. Only the existence of the first partial derivatives and the
-joint continuity of the given mixed derivative at the point are assumed; no joint
-differentiability of `u` is needed.
+Let $`u : E \to \mathbb{R} \to F` be a function of a space variable $`y` in a real normed space $`E`
+and of a time variable $`t` in a convex set $`s \subseteq \mathbb{R}`, such as a closed interval
+$`[a, b]`. Time derivatives are taken within $`s`, so that at an endpoint of an interval they are
+one-sided. This file proves the theorem of Schwarz and Peano on mixed partial derivatives in this
+setting: if one of the two iterated partial derivatives $`\partial_t D_y u` and $`D_y \partial_t u`
+exists and is jointly continuous, then the other one exists and the two agree. Only the existence of
+the first partial derivatives and the joint continuity of the given mixed derivative at the point
+are assumed; no joint differentiability of $`u` is needed.
 
-* `TauCeti.hasFDerivAt_timeDeriv_of_continuousWithinAt`: if `∂ₜ D_y u` is jointly continuous at
-  `(x, t)` and `u(y, ·)` has a time derivative `g y` at `t` for `y` near `x`, then `g` is
-  differentiable at `x`, with derivative `∂ₜ D_y u (x, t)`.
-* `TauCeti.hasDerivWithinAt_spatialDeriv_of_continuousWithinAt`: if `D_y ∂ₜ u` is jointly
-  continuous at `(x, t)`, then the spatial derivative `D_y u (x, ·)` has time derivative
-  `D_y ∂ₜ u (x, t)` within `s` at `t`.
+* {forward}`TauCeti.hasFDerivAt_timeDeriv_of_continuousWithinAt`: if $`\partial_t D_y u` is jointly
+  continuous at $`(x, t)` and $`u(y, \cdot)` has a time derivative $`g(y)` at $`t` for $`y` near
+  $`x`, then $`g` is differentiable at $`x`, with derivative $`\partial_t D_y u(x, t)`.
+* {forward}`TauCeti.hasDerivWithinAt_spatialDeriv_of_continuousWithinAt`: if $`D_y \partial_t u` is
+  jointly continuous at $`(x, t)`, then the spatial derivative $`D_y u (x, \cdot)` has time
+  derivative $`D_y \partial_t u(x, t)` within $`s` at $`t`.
 
 Iterating these one-step statements shows that all orders of a family of mixed derivatives agree.
-Index the candidate mixed derivatives by a family `Q r y t`, where `Q r y t n` stands for the
-`n`-multilinear map `∂ₜ^r D_y^n u (y, t)`, and the admissible orders `(r, n)` by a lower set
-`I ⊆ ℕ × ℕ`; for parabolic problems of order `k` this is `{(r, n) | 2 r + n ≤ k}`. Spatial
-derivatives are related as in `HasFTaylorSeriesUpTo`, through `curryLeft`.
+Index the candidate mixed derivatives by a family $`Q(r, y, t)`, where $`Q(r, y, t, n)` stands for
+the $`n`-multilinear map $`\partial_t^r D_y^n u(y, t)`, and the admissible orders $`(r, n)` by a
+lower set $`I \subseteq \mathbb{N} \times \mathbb{N}`; for parabolic problems of order $`k` this is
+$`\{(r, n) \mid 2 r + n \le k\}`. Spatial derivatives are related as in
+{name}`HasFTaylorSeriesUpTo`, through
+{name (full := ContinuousMultilinearMap.curryLeft)}`curryLeft`.
 
-* `TauCeti.hasFDerivAt_mixedDeriv_of_isLowerSet`: if `Q 0` is related to itself by spatial
-  derivatives, each `Q (r + 1)` is the time derivative of `Q r`, and the mixed derivatives are
-  jointly continuous, then every `Q r` is related to itself by spatial derivatives.
-* `TauCeti.hasDerivWithinAt_mixedDeriv_of_isLowerSet`: conversely, if every `Q r` is related to
-  itself by spatial derivatives, `Q (r + 1) y t 0` is the time derivative of `Q r y t 0`, and the
-  mixed derivatives are jointly continuous, then `Q (r + 1) y t n` is the time derivative of
-  `Q r y t n` for every admissible `n`.
+* {forward}`TauCeti.hasFDerivAt_mixedDeriv_of_isLowerSet`: if $`Q(0)` is related to itself by
+  spatial derivatives, each $`Q(r + 1)` is the time derivative of $`Q(r)`, and the mixed derivatives
+  are jointly continuous, then every $`Q(r)` is related to itself by spatial derivatives.
+* {forward}`TauCeti.hasDerivWithinAt_mixedDeriv_of_isLowerSet`: conversely, if every $`Q(r)` is
+  related to itself by spatial derivatives, $`Q(r + 1, y, t, 0)` is the time derivative of
+  $`Q(r, y, t, 0)`, and the mixed derivatives are jointly continuous, then $`Q(r + 1, y, t, n)` is
+  the time derivative of $`Q(r, y, t, n)` for every admissible $`n`.
 
-In either case the family `Q` satisfies both the spatial and the temporal derivative relations at
-every admissible order, so every ordering of `r` time derivatives and `n` spatial derivatives
-exists and equals `Q r y t n`, including the one-sided time derivatives at the endpoints of an
+In either case the family $`Q` satisfies both the spatial and the temporal derivative relations at
+every admissible order, so every ordering of $`r` time derivatives and $`n` spatial derivatives
+exists and equals $`Q(r, y, t, n)`, including the one-sided time derivatives at the endpoints of an
 interval. This is the form in which spaces of functions with continuous mixed space-time
 derivatives, such as parabolic Hölder spaces, are described independently of the order of
 differentiation.
 
 ## References
 
-* W. Rudin, *Principles of Mathematical Analysis*, 3rd ed., Theorem 9.41 (the two-variable form
+* W. Rudin, _Principles of Mathematical Analysis_, 3rd ed., Theorem 9.41 (the two-variable form
   with the classical proof).
 -/
 
@@ -75,13 +80,15 @@ open scoped Topology
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Peano's theorem on mixed partial derivatives**, differentiating a time derivative in space.
-Let `u : E → ℝ → F`, let `s ⊆ ℝ` be convex, and let `t ∈ s` be a point at which derivatives within
-`s` are unique. Suppose that near `x` in space and near `t` within `s`, the spatial derivative of
-`u(·, τ)` at `y` is `v(y, τ)`, and that `v(y, ·)` has time derivative `w(y, τ)` within `s`, with
-`w` jointly continuous at `(x, t)`. If `g y` is the time derivative of `u(y, ·)` within `s` at `t`
-for every `y` near `x`, then `g` is differentiable at `x` with derivative `w(x, t)`: the spatial
-derivative of `∂ₜu` exists and equals `∂ₜ D_y u`. -/
+/-- *Peano's theorem on mixed partial derivatives*, differentiating a time derivative in space. Let
+$`u : E \to \mathbb{R} \to F`, let $`s \subseteq \mathbb{R}` be convex, and let $`t \in s` be a
+point at which derivatives within {lean}`s` are unique. Suppose that near {lean}`x` in space and
+near {lean}`t` within {lean}`s`, the spatial derivative of $`u(\cdot, \tau)` at $`y` is
+$`v(y, \tau)`, and that $`v(y, \cdot)` has time derivative $`w(y, \tau)` within {lean}`s`, with
+{lean}`w` jointly continuous at $`(x, t)`. If $`g(y)` is the time derivative of $`u(y, \cdot)`
+within {lean}`s` at {lean}`t` for every $`y` near {lean}`x`, then {lean}`g` is differentiable at
+{lean}`x` with derivative $`w(x, t)`: the spatial derivative of $`\partial_t u` exists and equals
+$`\partial_t D_y u`. -/
 theorem hasFDerivAt_timeDeriv_of_continuousWithinAt {u : E → ℝ → F}
     {v w : E → ℝ → E →L[ℝ] F} {g : E → F} {s : Set ℝ} {x : E} {t : ℝ} (hs : Convex ℝ s)
     (ht : t ∈ s) (hst : UniqueDiffWithinAt ℝ s t)
@@ -127,12 +134,13 @@ theorem hasFDerivAt_timeDeriv_of_continuousWithinAt {u : E → ℝ → F}
   · filter_upwards [hg] with y hy
     exact hasDerivWithinAt_iff_tendsto_slope.1 hy
 
-/-- **Peano's theorem on mixed partial derivatives**, differentiating a spatial derivative in
-time. Let `u : E → ℝ → F`, let `s ⊆ ℝ` be convex, and let `t ∈ s`. Suppose that `v τ` is the
-spatial derivative of `u(·, τ)` at `x` for `τ ∈ s` near `t`, and that near `x` in space and near
-`t` within `s`, `u(y, ·)` has time derivative `g(y, τ)` within `s`, whose spatial derivative is
-`w(y, τ)`, with `w` jointly continuous at `(x, t)`. Then `v` has time derivative `w(x, t)` within
-`s` at `t`: the time derivative of `D_y u` exists and equals `D_y ∂ₜu`. -/
+/-- *Peano's theorem on mixed partial derivatives*, differentiating a spatial derivative in time.
+Let $`u : E \to \mathbb{R} \to F`, let $`s \subseteq \mathbb{R}` be convex, and let $`t \in s`.
+Suppose that $`v \tau` is the spatial derivative of $`u(\cdot, \tau)` at {lean}`x` for $`\tau \in s`
+near {lean}`t`, and that near {lean}`x` in space and near {lean}`t` within {lean}`s`, $`u(y, \cdot)`
+has time derivative $`g(y, \tau)` within {lean}`s`, whose spatial derivative is $`w(y, \tau)`, with
+{lean}`w` jointly continuous at $`(x, t)`. Then {lean}`v` has time derivative $`w(x, t)` within
+{lean}`s` at {lean}`t`: the time derivative of $`D_y u` exists and equals $`D_y \partial_t u`. -/
 theorem hasDerivWithinAt_spatialDeriv_of_continuousWithinAt {u : E → ℝ → F}
     {v : ℝ → E →L[ℝ] F} {g : E → ℝ → F} {w : E → ℝ → E →L[ℝ] F} {s : Set ℝ} {x : E} {t : ℝ}
     (hs : Convex ℝ s) (ht : t ∈ s) (hv : ∀ᶠ τ in 𝓝[s] t, HasFDerivAt (u · τ) (v τ) x)
@@ -176,16 +184,21 @@ section Iterated
 
 variable {Q : ℕ → E → ℝ → FormalMultilinearSeries ℝ E F} {s : Set ℝ} {I : Set (ℕ × ℕ)}
 
-/-- **Mixed derivatives with time derivatives taken last.** Let `I ⊆ ℕ × ℕ` be a lower set of
-orders, and let `s ⊆ ℝ` be a convex set on which derivatives within `s` are unique, such as a
-nondegenerate closed interval. Suppose that
+/-- *Mixed derivatives with time derivatives taken last.* Let
+$`I \subseteq \mathbb{N} \times \mathbb{N}` be a lower set of orders, and let
+$`s \subseteq \mathbb{R}` be a convex set on which derivatives within {lean}`s` are unique, such as
+a nondegenerate closed interval. Suppose that
 
-* `Q 0 y t (n + 1)` is the spatial derivative of `Q 0 · t n` whenever `(0, n + 1) ∈ I`;
-* `Q (r + 1) y t n` is the time derivative within `s` of `Q r y · n` whenever `(r + 1, n) ∈ I`;
-* the mixed derivatives `Q (r + 1) · · (n + 1)` are jointly continuous on `univ ×ˢ s`.
+* {lean}`Q 0 y t (n + 1)` is the spatial derivative of $`Q 0 \cdot t n` whenever
+  $`(0, n + 1) \in I`;
+* {lean}`Q (r + 1) y t n` is the time derivative within {lean}`s` of $`Q r y \cdot n` whenever
+  $`(r + 1, n) \in I`;
+* the mixed derivatives $`Q (r + 1) \cdot \cdot (n + 1)` are jointly continuous on
+  {lean}`univ ×ˢ s`.
 
-Then `Q r y t (n + 1)` is the spatial derivative of `Q r · t n` whenever `(r, n + 1) ∈ I`. Thus if
-`Q r y t n` is `∂ₜ^r D_y^n u`, it is also `D_y^n ∂ₜ^r u`. -/
+Then {lean}`Q r y t (n + 1)` is the spatial derivative of $`Q r \cdot t n` whenever
+$`(r, n + 1) \in I`. Thus if {lean}`Q r y t n` is $`\partial_t^r D_y^n u`, it is also
+$`D_y^n \partial_t^r u`. -/
 theorem hasFDerivAt_mixedDeriv_of_isLowerSet (hI : IsLowerSet I) (hs : Convex ℝ s)
     (hs' : UniqueDiffOn ℝ s)
     (hx : ∀ n, (0, n + 1) ∈ I → ∀ t ∈ s, ∀ y,
@@ -218,15 +231,20 @@ theorem hasFDerivAt_mixedDeriv_of_isLowerSet (hI : IsLowerSet I) (hs : Convex �
       exact (L.hasFDerivAt (F := E →L[ℝ] E [×n]→L[ℝ] F)).comp_hasDerivWithinAt p.2
         (ht r (n + 1) hrn p.1 p.2 hp.2)
 
-/-- **Mixed derivatives with spatial derivatives taken last.** Let `I ⊆ ℕ × ℕ` be a lower set of
-orders, and let `s ⊆ ℝ` be convex. Suppose that
+/-- *Mixed derivatives with spatial derivatives taken last.* Let
+$`I \subseteq \mathbb{N} \times \mathbb{N}` be a lower set of orders, and let
+$`s \subseteq \mathbb{R}` be convex. Suppose that
 
-* `Q r y t (n + 1)` is the spatial derivative of `Q r · t n` whenever `(r, n + 1) ∈ I`;
-* `Q (r + 1) y t 0` is the time derivative within `s` of `Q r y · 0` whenever `(r + 1, 0) ∈ I`;
-* the mixed derivatives `Q (r + 1) · · (n + 1)` are jointly continuous on `univ ×ˢ s`.
+* {lean}`Q r y t (n + 1)` is the spatial derivative of $`Q r \cdot t n` whenever
+  $`(r, n + 1) \in I`;
+* {lean}`Q (r + 1) y t 0` is the time derivative within {lean}`s` of $`Q r y \cdot 0` whenever
+  $`(r + 1, 0) \in I`;
+* the mixed derivatives $`Q (r + 1) \cdot \cdot (n + 1)` are jointly continuous on
+  {lean}`univ ×ˢ s`.
 
-Then `Q (r + 1) y t n` is the time derivative within `s` of `Q r y · n` whenever `(r + 1, n) ∈ I`.
-Thus if `Q r y t n` is `D_y^n ∂ₜ^r u`, it is also `∂ₜ^r D_y^n u`. -/
+Then {lean}`Q (r + 1) y t n` is the time derivative within {lean}`s` of $`Q r y \cdot n` whenever
+$`(r + 1, n) \in I`. Thus if {lean}`Q r y t n` is $`D_y^n \partial_t^r u`, it is also
+$`\partial_t^r D_y^n u`. -/
 theorem hasDerivWithinAt_mixedDeriv_of_isLowerSet (hI : IsLowerSet I) (hs : Convex ℝ s)
     (hx : ∀ r n, (r, n + 1) ∈ I → ∀ t ∈ s, ∀ y,
       HasFDerivAt (Q r · t n) (Q r y t (n + 1)).curryLeft y)

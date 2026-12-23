@@ -15,32 +15,38 @@ import TauCeti.Analysis.Complex.EquivRealProd
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.MeasureTheory.Integral.PolarCoord
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithmic cutoffs in the plane
 
 A point of the plane has capacity zero: there are smooth compactly supported functions
-`χ_n : ℝ × ℝ → [0, 1]`, equal to `1` on discs exhausting the plane, whose Dirichlet energies
-`∫ ‖dχ_n‖²` tend to `0` (`TauCeti.exists_seq_contDiff_cutoff_tendsto_integral_sq_norm_fderiv`).
-Equivalently, the plane is parabolic, and the constant function `1` is a limit of compactly
-supported functions in the homogeneous Sobolev norm `‖dχ‖_{L²}`. This is the reason why the
-compactly supported sections are dense in `W^{1,2}` of a closed surface punctured at finitely many
-points, and why the constant sections of the Riemann sphere lie in the completion of the compactly
-supported sections of the plane.
+$`\chi_n : \mathbb{R} \times \mathbb{R} \to [0, 1]`, equal to $`1` on discs exhausting the plane,
+whose Dirichlet energies $`\int \|d\chi_n\|^2` tend to $`0`
+({forward}`TauCeti.exists_seq_contDiff_cutoff_tendsto_integral_sq_norm_fderiv`). Equivalently, the
+plane is parabolic, and the constant function $`1` is a limit of compactly supported functions in
+the homogeneous Sobolev norm $`\|d\chi\|_{L^2}`. This is the reason why the compactly supported
+sections are dense in $`W^{1,2}` of a closed surface punctured at finitely many points, and why the
+constant sections of the Riemann sphere lie in the completion of the compactly supported sections of
+the plane.
 
-The cutoffs are logarithmic: `χ_n(w) = σ(2 - log (1 + |w|²) / (n + 1))` for the smooth transition
-`σ` from `0` to `1` (`Real.smoothTransition`), with `w` the point of `ℂ` with real coordinates
-`z`. It equals `1` where `log (1 + |w|²) ≤ n + 1` and `0` where `|w| ≥ e^(n + 1)`. Its derivative
-is of order `n⁻¹ |w| / (1 + |w|²)`, so its energy density is at most a constant times
-`n⁻² (1 + |w|²)⁻¹` on the disc `|w| ≤ e^(n + 1)`, whose integral is `π log (1 + e^(2 (n + 1)))`
-(`TauCeti.setIntegral_closedBall_inv_one_add_sq_norm`), of order `n`. Hence the energy of `χ_n`
-is of order `n⁻¹`. No cutoff of a fixed profile rescaled to larger discs works: the Dirichlet
-energy is invariant under dilations of the plane. The radial profile `TauCeti.logCutoffProfile` is
-the corresponding cutoff around a puncture of a surface.
+The cutoffs are logarithmic: $`\chi_n(w) = \sigma(2 - \log(1 + |w|^2) / (n + 1))` for the smooth
+transition $`\sigma` from $`0` to $`1` ({name}`Real.smoothTransition`), with $`w` the point of
+$`\mathbb{C}` with real coordinates $`z`. It equals $`1` where $`\log(1 + |w|^2) \le n + 1` and $`0`
+where $`|w| \ge e^{n + 1}`. Its derivative is of order $`n^{-1} |w| / (1 + |w|^2)`, so its energy
+density is at most a constant times $`n^{-2} (1 + |w|^2)^{-1}` on the disc $`|w| \le e^{n + 1}`,
+whose integral is $`\pi \log (1 + e^{2 (n + 1)})`
+({name}`TauCeti.setIntegral_closedBall_inv_one_add_sq_norm`), of order $`n`. Hence the energy of
+$`\chi_n` is of order $`n^{-1}`. No cutoff of a fixed profile rescaled to larger discs works: the
+Dirichlet energy is invariant under dilations of the plane. The radial profile
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Surface.LogCutoff.Profile")}`TauCeti.logCutoffProfile`
+is the corresponding cutoff around a puncture of a surface.
 
 ## References
 
-* L. C. Evans and R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised ed.,
+* L. C. Evans and R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised ed.,
   CRC Press, 2015, Section 4.7, on capacity.
 -/
 
@@ -53,8 +59,9 @@ open Complex (equivRealProdCLM)
 
 namespace TauCeti
 
-/-- The logarithmic cutoff `χ_n(w) = σ(2 - log (1 + |w|²) / (n + 1))`, for the smooth transition
-`σ` from `0` to `1`: it is `1` on `|w|² ≤ e^(n + 1) - 1` and `0` on `|w|² ≥ e^(2 (n + 1)) - 1`. -/
+/-- The logarithmic cutoff $`\chi_n(w) = \sigma(2 - \log(1 + |w|^2) / (n + 1))`, for the smooth
+transition $`\sigma` from $`0` to $`1`: it is $`1` on $`|w|^2 \le e^{n + 1} - 1` and $`0` on
+$`|w|^2 \ge e^{2 (n + 1)} - 1`. -/
 private def logCutoff (n : ℕ) (z : ℝ × ℝ) : ℝ :=
   Real.smoothTransition (2 - ((n : ℝ) + 1)⁻¹ * Real.log (1 + ‖equivRealProdCLM.symm z‖ ^ 2))
 
@@ -92,7 +99,7 @@ private theorem logCutoff_nonneg (n : ℕ) (z : ℝ × ℝ) : 0 ≤ logCutoff n 
 private theorem logCutoff_le_one (n : ℕ) (z : ℝ × ℝ) : logCutoff n z ≤ 1 :=
   Real.smoothTransition.le_one _
 
-/-- Off the disc `|w| ≤ e^(n + 1)` the logarithmic cutoff `χ_n` and its derivative vanish. -/
+/-- Off the disc $`|w| \le e^{n + 1}` the logarithmic cutoff $`\chi_n` and its derivative vanish. -/
 private theorem deriv_smoothTransition_logCutoff_eq_zero {n : ℕ} {z : ℝ × ℝ}
     (hz : Real.exp (n + 1) < ‖equivRealProdCLM.symm z‖) :
     deriv Real.smoothTransition
@@ -114,9 +121,9 @@ private theorem hasCompactSupport_logCutoff (n : ℕ) : HasCompactSupport (logCu
   HasCompactSupport.intro (isCompact_setOf_norm_equivRealProdCLM_symm_le (Real.exp (n + 1)))
     fun _ hz ↦ (deriv_smoothTransition_logCutoff_eq_zero (not_le.1 hz)).2
 
-/-- **The energy of the logarithmic cutoffs.** With `L` a bound of the derivative of the smooth
-transition, `‖dχ_n‖²` is at most `16 L² / (n + 1)²` times the indicator of the disc
-`|w| ≤ e^(n + 1)` times `(1 + |w|²)⁻¹`. -/
+/-- *The energy of the logarithmic cutoffs.* With {lean}`L` a bound of the derivative of the smooth
+transition, $`\|d\chi_n\|^2` is at most $`16 L^2 / (n + 1)^2` times the indicator of the disc
+$`|w| \le e^{n + 1}` times $`(1 + |w|^2)^{-1}`. -/
 private theorem sq_norm_fderiv_logCutoff_le {L : ℝ}
     (hL : ∀ τ, ‖deriv Real.smoothTransition τ‖ ≤ L) (n : ℕ) (z : ℝ × ℝ) :
     ‖fderiv ℝ (logCutoff n) z‖ ^ 2 ≤ 16 * L ^ 2 / ((n : ℝ) + 1) ^ 2 *
@@ -164,7 +171,7 @@ private theorem sq_norm_fderiv_logCutoff_le {L : ℝ}
         linarith
     _ = _ := by rw [mul_one]
 
-/-- **The energy of the logarithmic cutoffs tends to zero.** This is the statement that a point has
+/-- *The energy of the logarithmic cutoffs tends to zero.* This is the statement that a point has
 capacity zero in dimension two. -/
 private theorem tendsto_integral_sq_norm_fderiv_logCutoff :
     Tendsto (fun n : ℕ ↦ ∫ z, ‖fderiv ℝ (logCutoff n) z‖ ^ 2) atTop (𝓝 0) := by
@@ -212,10 +219,10 @@ private theorem tendsto_integral_sq_norm_fderiv_logCutoff :
 
 
 open scoped ContDiff in
-/-- **A point has capacity zero in the plane.** There are smooth compactly supported functions
-`χ_n : ℝ × ℝ → [0, 1]` such that every point has `χ_n = 1` there for all large `n`, and whose
-Dirichlet energies `∫ ‖dχ_n‖²` tend to `0`. They are the logarithmic cutoffs
-`χ_n(w) = σ(2 - log (1 + |w|²) / (n + 1))`. -/
+/-- *A point has capacity zero in the plane.* There are smooth compactly supported functions
+$`\chi_n : \mathbb{R} \times \mathbb{R} \to [0, 1]` such that every point has $`\chi_n = 1` there
+for all large $`n`, and whose Dirichlet energies $`\int \|d\chi_n\|^2` tend to $`0`. They are the
+logarithmic cutoffs $`\chi_n(w) = \sigma(2 - \log(1 + |w|^2) / (n + 1))`. -/
 theorem exists_seq_contDiff_cutoff_tendsto_integral_sq_norm_fderiv :
     ∃ χ : ℕ → ℝ × ℝ → ℝ, (∀ n, ContDiff ℝ ∞ (χ n)) ∧ (∀ n, HasCompactSupport (χ n)) ∧
       (∀ n z, χ n z ∈ Icc (0 : ℝ) 1) ∧ (∀ z, ∀ᶠ n in atTop, χ n z = 1) ∧

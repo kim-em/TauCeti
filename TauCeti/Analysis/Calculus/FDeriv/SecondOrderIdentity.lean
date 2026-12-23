@@ -11,26 +11,33 @@ public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiating identities of operator families twice
 
-Let `T : X → E →L[𝕜] F` and `S : X → Y →L[𝕜] E` be families of continuous linear maps that are
-`C²` at `x₀`. If `T x (S x y) = c` for `x` near `x₀`, then differentiating once near `x₀` and once
-more at `x₀` expresses `T x₀` applied to the second derivative of `S` through the derivatives of
-`T` and the lower derivatives of `S`. Over `ℝ`, an orthogonality relation
-`⟪ι (S x y), ι (R x f)⟫ = 0` holding near `x₀`, for a fixed continuous linear map `ι` into an inner
-product space, differentiates twice in the same way to a relation among four pairings.
+Let $`T`, a map from $`X` to the continuous $`\Bbbk`-linear maps from $`E` to $`F`, and $`S`, a map
+from $`X` to the continuous $`\Bbbk`-linear maps from $`Y` to $`E`, be families of continuous linear
+maps that are $`C^2` at $`x_0`. If $`T(x)(S(x)(y)) = c` for $`x` near $`x_0`, then differentiating
+once near $`x_0` and once more at $`x_0` expresses $`T x_0` applied to the second derivative of $`S`
+through the derivatives of $`T` and the lower derivatives of $`S`. Over $`\mathbb{R}`, an
+orthogonality relation $`\langle \iota(S(x)(y)), \iota(R(x)(f)) \rangle = 0` holding near $`x_0`,
+for a fixed continuous linear map $`\iota` into an inner product space, differentiates twice in the
+same way to a relation among four pairings.
 
-These are the second-order forms of `TauCeti.fderiv_apply_apply_eq_neg_of_eventually_const`.
-Second derivatives are written as derivatives of first derivatives applied to fixed vectors, such
-as `fderiv 𝕜 (fun x ↦ fderiv 𝕜 S x v y) x₀ w`, which take values in `E`.
+These are the second-order forms of {name}`TauCeti.fderiv_apply_apply_eq_neg_of_eventually_const`.
+Second derivatives are written as derivatives of first derivatives applied to fixed vectors, such as
+$`\operatorname{fderiv}_{\Bbbk}(x \mapsto \operatorname{fderiv}_{\Bbbk}(S)(x)(v)(y))(x_0)(w)`, which
+take values in $`E`.
 
 ## Main results
 
-* `TauCeti.apply_fderiv_fun_fderiv_apply_of_eventually`: differentiating `T x (S x y) = c` twice.
-* `TauCeti.inner_fderiv_fun_fderiv_of_eventually`: differentiating
-  `⟪ι (S x y), ι (R x f)⟫ = 0` twice.
+* {forward}`TauCeti.apply_fderiv_fun_fderiv_apply_of_eventually`: differentiating
+  $`T(x)(S(x)(y)) = c` twice.
+* {forward}`TauCeti.inner_fderiv_fun_fderiv_of_eventually`: differentiating
+  $`\langle \iota(S(x)(y)), \iota(R(x)(f)) \rangle = 0` twice.
 -/
 
 public section
@@ -44,10 +51,10 @@ variable {𝕜 E F X Y : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [NormedAddCommGroup X] [NormedSpace 𝕜 X] [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] {x₀ : X}
 
-/-- **Differentiating `T x (S x y) = c` twice.** If `T x (S x y) = c` for `x` near `x₀`, for
-families `T` and `S` of continuous linear maps that are `C²` at `x₀`, then
-`T x₀ S'' = -(T'' (S x₀ y) + T'_v (S'_w y) + T'_w (S'_v y))`, where `S''` and `T''` are the
-derivatives along `w` of `x ↦ S'_v(x) y` and `x ↦ T'_v(x)`. -/
+/-- *Differentiating $`T(x)(S(x)(y)) = c` twice.* If $`T(x)(S(x)(y)) = c` for $`x` near {lean}`x₀`,
+for families {lean}`T` and {lean}`S` of continuous linear maps that are $`C^2` at {lean}`x₀`, then
+$`T(x_0)(S'') = -(T''(S(x_0)(y)) + T'_v(S'_w(y)) + T'_w(S'_v(y)))`, where $`S''` and $`T''` are the
+derivatives along {lean}`w` of $`x \mapsto S'_v(x) y` and $`x \mapsto T'_v(x)`. -/
 theorem apply_fderiv_fun_fderiv_apply_of_eventually {T : X → E →L[𝕜] F} {S : X → Y →L[𝕜] E}
     (hT : ContDiffAt 𝕜 2 T x₀) (hS : ContDiffAt 𝕜 2 S x₀) (y : Y) {c : F}
     (h : ∀ᶠ x in 𝓝 x₀, T x (S x y) = c) (v w : X) :
@@ -81,12 +88,13 @@ theorem apply_fderiv_fun_fderiv_apply_of_eventually {T : X → E →L[𝕜] F} {
   rw [← this]
   abel
 
-/-- **Differentiating an orthogonality relation twice.** If `⟪ι (S x y), ι (R x f)⟫ = 0` for `x`
-near `x₀`, for families `S` and `R` of real continuous linear maps that are `C²` at `x₀` and a
-continuous linear map `ι` into a real inner product space, then
-`⟪ι S'', ι (R x₀ f)⟫ + ⟪ι (S'_v y), ι (R'_w f)⟫ + ⟪ι (S'_w y), ι (R'_v f)⟫ + ⟪ι (S x₀ y), ι R''⟫`
-vanishes, where `S''` and `R''` are the derivatives along `w` of `x ↦ S'_v(x) y` and
-`x ↦ R'_v(x) f`. -/
+/-- *Differentiating an orthogonality relation twice.* If
+$`\langle \iota(S(x)(y)), \iota(R(x)(f)) \rangle = 0` for $`x` near {lean}`x₀`, for families
+{lean}`S` and {lean}`R` of real continuous linear maps that are $`C^2` at {lean}`x₀` and a
+continuous linear map {lean}`ι` into a real inner product space, then
+$`\langle \iota(S''), \iota(R(x_0)(f)) \rangle + \langle \iota(S'_v(y)), \iota(R'_w(f)) \rangle + \langle \iota(S'_w(y)), \iota(R'_v(f)) \rangle + \langle \iota(S(x_0)(y)), \iota(R'') \rangle`
+vanishes, where $`S''` and $`R''` are the derivatives along {lean}`w` of $`x \mapsto S'_v(x) y` and
+$`x \mapsto R'_v(x) f`. -/
 theorem inner_fderiv_fun_fderiv_of_eventually {E H X Y Y' : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup H] [InnerProductSpace ℝ H] [NormedAddCommGroup X]
     [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup Y']

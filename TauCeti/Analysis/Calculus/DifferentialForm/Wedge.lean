@@ -10,6 +10,9 @@ public import TauCeti.Analysis.Normed.Module.Alternating.Wedge.Specializations
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Analysis.Calculus.DifferentialForm.Basic
 import TauCeti.Analysis.Normed.Module.Alternating.Wedge.Uncurry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness and differentiation of paired wedges
@@ -20,16 +23,16 @@ the first term vanishes. The relative statements apply to arbitrary sets, includ
 of manifolds with boundary or corners.
 
 For a fixed pairing, alternatizing this derivative gives the Leibniz rule for the exterior
-derivative, `d (φ ∧ ψ) = dφ ∧ ψ + (-1) ^ k • φ ∧ dψ` for a `k`-form `φ`
-(`TauCeti.extDerivWithin_pairedWedge`).
+derivative, $`d(\varphi \wedge \psi) = d\varphi \wedge \psi + (-1)^k \, \varphi \wedge d\psi` for a
+$`k`-form $`\varphi` ({forward}`TauCeti.extDerivWithin_pairedWedge`).
 
-The construction uses `ContinuousAlternatingMap.pairedWedgeCLM` and Mathlib's calculus of
-application of continuous linear maps; `ContDiff.wedge` specializes the regularity statement to
-the real wedge of real-valued forms. A paired wedge with a compactly supported second factor is
-compactly supported (`HasCompactSupport.pairedWedge_left`, `HasCompactSupport.wedge_left`).
-These results provide the coefficient calculus for wedge products of smooth bundle-valued forms.
-The wedge normalization follows John M. Lee, *Introduction to Smooth Manifolds*, second edition,
-Chapter 14.
+The construction uses {name}`ContinuousAlternatingMap.pairedWedgeCLM` and Mathlib's calculus of
+application of continuous linear maps; {forward}`ContDiff.wedge` specializes the regularity
+statement to the real wedge of real-valued forms. A paired wedge with a compactly supported second
+factor is compactly supported ({forward}`HasCompactSupport.pairedWedge_left`,
+{forward}`HasCompactSupport.wedge_left`). These results provide the coefficient calculus for wedge
+products of smooth bundle-valued forms. The wedge normalization follows John M. Lee, _Introduction
+to Smooth Manifolds_, second edition, Chapter 14.
 -/
 
 public section
@@ -49,7 +52,7 @@ variable {X E F₁ F₂ F₃ : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   {μ : X → F₁ →L[ℝ] F₂ →L[ℝ] F₃}
   {φ : X → E [⋀^Fin k]→L[ℝ] F₁} {ψ : X → E [⋀^Fin l]→L[ℝ] F₂}
 
-/-- The paired wedge of `C^n` families and a `C^n` pairing is `C^n` within a set at a point. -/
+/-- The paired wedge of $`C^n` families and a $`C^n` pairing is $`C^n` within a set at a point. -/
 @[fun_prop] theorem _root_.ContDiffWithinAt.pairedWedge
     (hμ : ContDiffWithinAt ℝ n μ s x) (hφ : ContDiffWithinAt ℝ n φ s x)
     (hψ : ContDiffWithinAt ℝ n ψ s x) :
@@ -72,26 +75,26 @@ variable {X E F₁ F₂ F₃ : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     ((W.contDiff.comp_contDiffWithinAt hμ).clm_apply
       hφ).clm_apply hψ
 
-/-- The paired wedge preserves `C^n` regularity on an arbitrary set. -/
+/-- The paired wedge preserves $`C^n` regularity on an arbitrary set. -/
 @[fun_prop] theorem _root_.ContDiffOn.pairedWedge
     (hμ : ContDiffOn ℝ n μ s) (hφ : ContDiffOn ℝ n φ s) (hψ : ContDiffOn ℝ n ψ s) :
     ContDiffOn ℝ n (fun y ↦ pairedWedge (μ y) (μ y).continuous₂ (φ y) (ψ y)) s :=
   fun x hx ↦ (hμ x hx).pairedWedge (hφ x hx) (hψ x hx)
 
-/-- The paired wedge preserves `C^n` regularity at a point. -/
+/-- The paired wedge preserves $`C^n` regularity at a point. -/
 @[fun_prop] theorem _root_.ContDiffAt.pairedWedge
     (hμ : ContDiffAt ℝ n μ x) (hφ : ContDiffAt ℝ n φ x) (hψ : ContDiffAt ℝ n ψ x) :
     ContDiffAt ℝ n (fun y ↦ pairedWedge (μ y) (μ y).continuous₂ (φ y) (ψ y)) x := by
   rw [← contDiffWithinAt_univ] at hμ hφ hψ ⊢
   exact hμ.pairedWedge hφ hψ
 
-/-- The paired wedge of `C^n` families and a `C^n` pairing is `C^n`. -/
+/-- The paired wedge of $`C^n` families and a $`C^n` pairing is $`C^n`. -/
 @[fun_prop] theorem _root_.ContDiff.pairedWedge
     (hμ : ContDiff ℝ n μ) (hφ : ContDiff ℝ n φ) (hψ : ContDiff ℝ n ψ) :
     ContDiff ℝ n (fun y ↦ pairedWedge (μ y) (μ y).continuous₂ (φ y) (ψ y)) :=
   contDiff_iff_contDiffAt.mpr fun _ ↦ hμ.contDiffAt.pairedWedge hφ.contDiffAt hψ.contDiffAt
 
-/-- The real wedge of `C^n` families of real-valued forms is `C^n`. -/
+/-- The real wedge of $`C^n` families of real-valued forms is $`C^n`. -/
 @[fun_prop] theorem _root_.ContDiff.wedge {φ : X → E [⋀^Fin k]→L[ℝ] ℝ}
     {ψ : X → E [⋀^Fin l]→L[ℝ] ℝ} (hφ : ContDiff ℝ n φ) (hψ : ContDiff ℝ n ψ) :
     ContDiff ℝ n fun y ↦ wedge (φ y) (ψ y) := by
@@ -99,7 +102,7 @@ variable {X E F₁ F₂ F₃ : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 omit [NormedSpace ℝ X] in
 /-- The paired wedge of a family of forms with a compactly supported family is compactly
-supported, as for `HasCompactSupport.mul_left`. -/
+supported, as for {name}`HasCompactSupport.mul_left`. -/
 theorem _root_.HasCompactSupport.pairedWedge_left (hψ : HasCompactSupport ψ) :
     HasCompactSupport fun y ↦ pairedWedge (μ y) (μ y).continuous₂ (φ y) (ψ y) :=
   hψ.mono fun _ hx h ↦ hx (by simp [h])
@@ -266,8 +269,9 @@ variable {E F₁ F₂ F₃ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {φ : E → E [⋀^Fin k]→L[ℝ] F₁} {ψ : E → E [⋀^Fin l]→L[ℝ] F₂}
 
 /-- The Leibniz rule for the exterior derivative of a paired wedge within a set:
-`d (φ ∧ ψ) = dφ ∧ ψ + (-1) ^ k • φ ∧ dψ` for a `k`-form `φ` and a fixed continuous bilinear
-pairing. The degrees `k + 1 + l` and `k + (l + 1)` are identified with `k + l + 1` by `Fin.cast`. -/
+$`d(\varphi \wedge \psi) = d\varphi \wedge \psi + (-1)^k \, \varphi \wedge d\psi` for a
+{lean}`k`-form {lean}`φ` and a fixed continuous bilinear pairing. The degrees $`k + 1 + l` and
+$`k + (l + 1)` are identified with $`k + l + 1` by {name}`Fin.cast`. -/
 theorem extDerivWithin_pairedWedge (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) (hs : UniqueDiffWithinAt ℝ s x)
     (hφ : DifferentiableWithinAt ℝ φ s x) (hψ : DifferentiableWithinAt ℝ ψ s x)
     (v : Fin (k + l + 1) → E) :
@@ -288,8 +292,8 @@ theorem extDerivWithin_pairedWedge (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) (hs
     alternatizeUncurryFin_pairedWedgeCLM_comp_apply, extDerivWithin, extDerivWithin]
 
 /-- The Leibniz rule for the exterior derivative of a paired wedge:
-`d (φ ∧ ψ) = dφ ∧ ψ + (-1) ^ k • φ ∧ dψ` for a `k`-form `φ` and a fixed continuous bilinear
-pairing. -/
+$`d(\varphi \wedge \psi) = d\varphi \wedge \psi + (-1)^k \, \varphi \wedge d\psi` for a
+{lean}`k`-form {lean}`φ` and a fixed continuous bilinear pairing. -/
 theorem extDeriv_pairedWedge (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) (hφ : DifferentiableAt ℝ φ x)
     (hψ : DifferentiableAt ℝ ψ x) (v : Fin (k + l + 1) → E) :
     extDeriv (fun y ↦ pairedWedge μ μ.continuous₂ (φ y) (ψ y)) x v =

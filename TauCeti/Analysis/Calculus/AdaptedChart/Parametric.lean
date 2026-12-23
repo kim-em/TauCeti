@@ -6,45 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Calculus.AdaptedChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adapted charts depending on a parameter
 
-Let `γ : V → W` parametrize a submanifold of a normed space `W` and let `J (z, ·)` be a field of
-endomorphisms of `W` depending on a parameter `z ∈ P`, with `J (z, ·)² = -1` along `γ`. The
-parametric adapted extension
-`Φ ((z, x), y) = (z, γ x + J (z, γ x) (Dγ x y))`
-is the adapted normal extension of `TauCeti.adaptedNormalExtension` for `J (z, ·)`, carried
-along with the parameter. It is itself a normal extension, of the parametrization
-`(z, x) ↦ (z, γ x)` of `P × γ (V)` by the frame `y ↦ (0, J (z, γ x) (Dγ x y))`. When `J` is `C^ℓ`
-jointly in `(z, w)` and the image of `Dγ x₀` is maximal totally real for `J (z₀, γ x₀)`, the
-inverse function theorem inverts `Φ` near `((z₀, x₀), 0)` with a `C^ℓ` inverse, jointly in the
-parameter (`TauCeti.exists_parametricAdaptedChart`). This is McDuff–Salamon Exercise B.4.10
-with parameters: a family of adapted charts `ψ_z` depending `C^ℓ` on `z`, each adapted to
-`J (z, ·)`.
+Let $`\gamma : V \to W` parametrize a submanifold of a normed space $`W` and let $`J (z, \cdot)` be
+a field of endomorphisms of $`W` depending on a parameter $`z \in P`, with $`J (z, \cdot)^2 = -1`
+along $`\gamma`. The parametric adapted extension
+$`\Phi((z, x), y) = (z, \gamma(x) + J(z, \gamma(x))(D\gamma(x)(y)))` is the adapted normal extension
+of {name}`TauCeti.adaptedNormalExtension` for $`J (z, \cdot)`, carried along with the parameter. It
+is itself a normal extension, of the parametrization $`(z, x) \mapsto (z, \gamma x)` of
+$`P \times \gamma (V)` by the frame $`y \mapsto (0, J(z, \gamma(x))(D\gamma(x)(y)))`. When $`J` is
+$`C^{\mathcal{l}}` jointly in $`(z, w)` and the image of $`D\gamma(x_0)` is maximal totally real for
+$`J(z_0, \gamma(x_0))`, the inverse function theorem inverts $`\Phi` near $`((z_0, x_0), 0)` with a
+$`C^{\mathcal{l}}` inverse, jointly in the parameter
+({forward}`TauCeti.exists_parametricAdaptedChart`). This is McDuff–Salamon Exercise B.4.10 with
+parameters: a family of adapted charts $`\psi_z` depending $`C^{\mathcal{l}}` on $`z`, each adapted
+to $`J (z, \cdot)`.
 
 The chart preserves the parameter, in both directions
-(`OpenPartialHomeomorph.fst_fst_symm_of_coe_eq_parametricAdaptedNormalExtension`). Flattening is
-`OpenPartialHomeomorph.isImage_of_coe_eq_normalExtension` for the normal extension above. The
-structure is carried along by the endomorphism field `(z, w) ↦ id × J (z, w)`
-(`ContinuousLinearMap.prodMap`), acting as the identity on the parameter and as `J (z, w)` on
-`W`; pulled back by the chart, it is the identity on the parameter and the standard structure
-`(v, w) ↦ (-w, v)` on `V × V`, along the zero section
-(`OpenPartialHomeomorph.pullbackEnd_prodMap_of_coe_eq_parametricAdaptedNormalExtension`), and it
-is `C^(ℓ-1)` by `OpenPartialHomeomorph.contDiffOn_pullbackEnd`.
+({forward}`OpenPartialHomeomorph.fst_fst_symm_of_coe_eq_parametricAdaptedNormalExtension`).
+Flattening is {name}`OpenPartialHomeomorph.isImage_of_coe_eq_normalExtension` for the normal
+extension above. The structure is carried along by the endomorphism field
+$`(z, w) \mapsto id \times J (z, w)` ({name}`ContinuousLinearMap.prodMap`), acting as the identity
+on the parameter and as $`J(z, w)` on $`W`; pulled back by the chart, it is the identity on the
+parameter and the standard structure $`(v, w) \mapsto (-w, v)` on $`V \times V`, along the zero
+section
+({forward}`OpenPartialHomeomorph.pullbackEnd_prodMap_of_coe_eq_parametricAdaptedNormalExtension`),
+and it is $`C^{\mathcal{l}-1}` by {name}`OpenPartialHomeomorph.contDiffOn_pullbackEnd`.
 
 ## Main declarations
 
-* `TauCeti.parametricAdaptedNormalExtension`: the adapted extension carried along a parameter.
-* `TauCeti.exists_parametricAdaptedChart`: the inverse function theorem for it.
-* `TauCeti.parametricAdaptedNormalExtension_inl`: in the flat model with the standard structure
-  it is the identity, up to the grouping of the coordinates.
-* `OpenPartialHomeomorph.pullbackEnd_prodMap_of_coe_eq_parametricAdaptedNormalExtension`:
+* {forward}`TauCeti.parametricAdaptedNormalExtension`: the adapted extension carried along a
+  parameter.
+* {forward}`TauCeti.exists_parametricAdaptedChart`: the inverse function theorem for it.
+* {forward}`TauCeti.parametricAdaptedNormalExtension_inl`: in the flat model with the standard
+  structure it is the identity, up to the grouping of the coordinates.
+* {forward}`OpenPartialHomeomorph.pullbackEnd_prodMap_of_coe_eq_parametricAdaptedNormalExtension`:
   along the zero section the pulled-back structure is standard.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Exercise B.4.10.
 -/
 
@@ -61,8 +67,9 @@ variable {𝕜 P V W : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
   [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedAddCommGroup W] [NormedSpace 𝕜 W]
 
 /-- The adapted normal extension carried along a parameter:
-`((z, x), y) ↦ (z, γ x + J (z, γ x) (Dγ x y))`. It is the normal extension of the parametrization
-`(z, x) ↦ (z, γ x)` by the frame `y ↦ (0, J (z, γ x) (Dγ x y))`. -/
+$`((z, x), y) \mapsto (z, \gamma(x) + J(z, \gamma(x))(D\gamma(x)(y)))`. It is the normal extension
+of the parametrization $`(z, x) \mapsto (z, \gamma x)` by the frame
+$`y \mapsto (0, J(z, \gamma(x))(D\gamma(x)(y)))`. -/
 def parametricAdaptedNormalExtension (γ : V → W) (J : P × W → W →L[𝕜] W) :
     (P × V) × V → P × W :=
   normalExtension (Prod.map id γ)
@@ -76,7 +83,7 @@ theorem parametricAdaptedNormalExtension_eq_normalExtension (γ : V → W)
         ((J (Prod.map id γ q)).comp (fderiv 𝕜 γ q.2))) := by
   rw [parametricAdaptedNormalExtension]
 
-/-- The parametric adapted extension is the adapted extension for `J (z, ·)` in the second
+/-- The parametric adapted extension is the adapted extension for $`J (z, \cdot)` in the second
 component, and keeps the parameter in the first. -/
 @[simp]
 theorem parametricAdaptedNormalExtension_apply (γ : V → W) (J : P × W → W →L[𝕜] W)
@@ -87,8 +94,8 @@ theorem parametricAdaptedNormalExtension_apply (γ : V → W) (J : P × W → W 
   simp [parametricAdaptedNormalExtension_eq_normalExtension, normalExtension_apply,
     adaptedNormalExtension_apply]
 
-/-- In the flat model `V ⊆ V × V` with the standard structure at every parameter, the parametric
-adapted extension forgets nothing: it is `((z, x), y) ↦ (z, (x, y))`. -/
+/-- In the flat model $`V \subseteq V \times V` with the standard structure at every parameter, the
+parametric adapted extension forgets nothing: it is $`((z, x), y) \mapsto (z, (x, y))`. -/
 @[simp]
 theorem parametricAdaptedNormalExtension_inl :
     parametricAdaptedNormalExtension (ContinuousLinearMap.inl 𝕜 V V)
@@ -105,12 +112,14 @@ variable {𝕜 P V W : Type*} [RCLike 𝕜] [NormedAddCommGroup P] [NormedSpace 
   [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedAddCommGroup W] [NormedSpace 𝕜 W]
   {γ : V → W} {J : P × W → W →L[𝕜] W}
 
-/-- **Parametric adapted charts exist.** Let `γ` be `C^(ℓ+1)` on an open `U` and `J` be `C^ℓ`
-jointly in `(z, w)` on an open `Ω ⊆ P × W` containing `(z, γ x)` for `z` in an open `Z` and
-`x ∈ U`, with `1 ≤ ℓ`. If at `x₀ ∈ U` the tangent map `Dγ x₀` is injective with image maximal
-totally real for `J (z₀, γ x₀)`, `z₀ ∈ Z`, and `J (z₀, γ x₀)² = -1`, then the parametric adapted
-extension restricts to a partial homeomorphism around `((z₀, x₀), 0)` with source in
-`(Z × U) × V`, target in `Ω`, and which is `C^ℓ` with `C^ℓ` inverse. -/
+/-- *Parametric adapted charts exist.* Let {lean}`γ` be $`C^{\mathcal{l}+1}` on an open {lean}`U`
+and {lean}`J` be $`C^{\mathcal{l}}` jointly in $`(z, w)` on an open $`\Omega \subseteq P \times W`
+containing $`(z, \gamma x)` for $`z` in an open {lean}`Z` and $`x \in U`, with $`1 \le \mathcal{l}`.
+If at $`x_0 \in U` the tangent map $`D\gamma(x_0)` is injective with image maximal totally real for
+{lean}`J (z₀, γ x₀)`, $`z_0 \in Z`, and $`J (z_0, \gamma x_0)^2 = -1`, then the parametric adapted
+extension restricts to a partial homeomorphism around $`((z_0, x_0), 0)` with source in
+$`(Z \times U) \times V`, target in {lean}`Ω`, and which is $`C^{\mathcal{l}}` with
+$`C^{\mathcal{l}}` inverse. -/
 theorem exists_parametricAdaptedChart [CompleteSpace P] [CompleteSpace V] [CompleteSpace W]
     {Z : Set P} {U : Set V} {Ω : Set (P × W)} {z₀ : P} {x₀ : V} {ℓ : ℕ∞ω} (hZ : IsOpen Z)
     (hU : IsOpen U) (hΩ : IsOpen Ω) (hz₀ : z₀ ∈ Z) (hx₀ : x₀ ∈ U) (hℓ : 1 ≤ ℓ)
@@ -168,18 +177,18 @@ variable {𝕜 P V W : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
   [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedAddCommGroup W] [NormedSpace 𝕜 W]
   {γ : V → W} {J : P × W → W →L[𝕜] W} {e : OpenPartialHomeomorph ((P × V) × V) (P × W)}
 
-/-- **The parametric chart preserves the parameter.** -/
+/-- *The parametric chart preserves the parameter.* -/
 theorem fst_fst_symm_of_coe_eq_parametricAdaptedNormalExtension
     (he : ⇑e = TauCeti.parametricAdaptedNormalExtension γ J) {q : P × W} (hq : q ∈ e.target) :
     (e.symm q).1.1 = q.1 := by
   have h := congrArg Prod.fst (e.right_inv hq)
   rwa [he, TauCeti.parametricAdaptedNormalExtension_apply] at h
 
-/-- **The pulled-back structure is standard on the zero section.** At a point `((z, x), 0)` of
-the source of a parametric adapted chart where `J (z, ·)² = -1` at `γ x`, the field
-`(z, w) ↦ id × J (z, w)`, acting as the identity on the parameter and as `J (z, w)` on `W`, pulled
-back by the chart is the identity on the parameter and the standard structure `(v, w) ↦ (-w, v)`
-on `V × V`. -/
+/-- *The pulled-back structure is standard on the zero section.* At a point $`((z, x), 0)` of the
+source of a parametric adapted chart where $`J (z, \cdot)^2 = -1` at {lean}`γ x`, the field
+$`(z, w) \mapsto id \times J (z, w)`, acting as the identity on the parameter and as $`J(z, w)` on
+{lean}`W`, pulled back by the chart is the identity on the parameter and the standard structure
+$`(v, w) \mapsto (-w, v)` on $`V \times V`. -/
 theorem pullbackEnd_prodMap_of_coe_eq_parametricAdaptedNormalExtension
     (he : ⇑e = TauCeti.parametricAdaptedNormalExtension γ J) {z : P} {x : V}
     (hx : ((z, x), 0) ∈ e.source) (hγ : ContDiffAt 𝕜 1 γ x) (hJ : ContinuousAt J (z, γ x))

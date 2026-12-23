@@ -8,35 +8,42 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.GroupTheory.Perm.Fin
 import TauCeti.Analysis.Normed.Module.Multilinear.Curry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetry of higher iterated derivatives
 
-Over `ℝ` or `ℂ`, the `k`-th iterated derivative of a map which is `C^k` at a point is a
-symmetric multilinear map there: permuting its arguments does not change its value. Over other
-fields the same holds for analytic maps. As in Mathlib's `ContDiffAt.isSymmSndFDerivAt`, both
-cases are covered by the hypothesis `minSmoothness 𝕜 k ≤ n` on a map which is `C^n` at the point.
+Over $`\mathbb{R}` or $`\mathbb{C}`, the $`k`-th iterated derivative of a map which is $`C^k` at a
+point is a symmetric multilinear map there: permuting its arguments does not change its value. Over
+other fields the same holds for analytic maps. As in Mathlib's {name}`ContDiffAt.isSymmSndFDerivAt`,
+both cases are covered by the hypothesis $`\operatorname{minSmoothness}(\mathbb{k}, k) \le n` on a
+map which is $`C^n` at the point.
 
-Mathlib proves the second-order statement for `C^2` maps (`ContDiffAt.isSymmSndFDerivAt`) and the
-statement of every order for analytic maps (`ContDiffAt.iteratedFDeriv_comp_perm`). The general
-case is deduced from the second-order one by induction on `k`. Every permutation of `Fin (k + 2)`
-is a product of the transposition of the first two arguments, which is the symmetry of a second
-derivative of the `k`-th derivative, and of permutations fixing the first argument, which act
-on the `k + 1` arguments of the derivative of the `k`-th derivative and are handled by the
-inductive hypothesis at all points near the base point.
+Mathlib proves the second-order statement for $`C^2` maps ({name}`ContDiffAt.isSymmSndFDerivAt`) and
+the statement of every order for analytic maps ({name}`ContDiffAt.iteratedFDeriv_comp_perm`). The
+general case is deduced from the second-order one by induction on $`k`. Every permutation of
+{forward_lean}`Fin (k + 2)` is a product of the transposition of the first two arguments, which is
+the symmetry of a second derivative of the $`k`-th derivative, and of permutations fixing the first
+argument, which act on the $`k + 1` arguments of the derivative of the $`k`-th derivative and are
+handled by the inductive hypothesis at all points near the base point.
 
-The hypothesis is local: only `C^k` regularity near the point is needed, not on the whole space.
-For maps which are `C^k` everywhere over `ℝ` or `ℂ`, the symmetry also follows from
-`List.Perm.iteratedFDerivAlong_eq` in `TauCeti.Analysis.Calculus.IteratedFDeriv.DirectionList`.
-The local form is what identifies the finite jets of local sections, which are smooth only near
-the point, with tuples of symmetric multilinear maps.
+The hypothesis is local: only $`C^k` regularity near the point is needed, not on the whole space.
+For maps which are $`C^k` everywhere over $`\mathbb{R}` or $`\mathbb{C}`, the symmetry also follows
+from
+{name (scope := "TauCeti.Analysis.Calculus.IteratedFDeriv.DirectionList")}`List.Perm.iteratedFDerivAlong_eq`
+in {module -checked}`TauCeti.Analysis.Calculus.IteratedFDeriv.DirectionList`. The local form is what
+identifies the finite jets of local sections, which are smooth only near the point, with tuples of
+symmetric multilinear maps.
 
 ## Main results
 
-* `ContinuousMultilinearMap.fderiv_apply_comp_perm_of_eventually`: the derivative of a family of
-  multilinear maps which are invariant under a permutation near a point is invariant at the point.
-* `ContDiffAt.iteratedFDeriv_comp_perm_of_minSmoothness_le`: permuting the arguments of the
-  `k`-th iterated derivative of a map which is `C^k` at a point (analytic over other fields) does
+* {forward}`ContinuousMultilinearMap.fderiv_apply_comp_perm_of_eventually`: the derivative of a
+  family of multilinear maps which are invariant under a permutation near a point is invariant at
+  the point.
+* {forward}`ContDiffAt.iteratedFDeriv_comp_perm_of_minSmoothness_le`: permuting the arguments of the
+  $`k`-th iterated derivative of a map which is $`C^k` at a point (analytic over other fields) does
   not change its value.
 -/
 
@@ -65,8 +72,8 @@ theorem ContinuousMultilinearMap.fderiv_apply_comp_perm_of_eventually {X ι : Ty
     ContinuousMultilinearMap.domDomCongr_apply] at hd
   exact hd
 
-/-- A permutation fixing the first argument preserves the `k + 1`-st iterated derivative when the
-`k`-th iterated derivative is symmetric near the point. -/
+/-- A permutation fixing the first argument preserves the $`k + 1`-st iterated derivative when the
+{lean}`k`-th iterated derivative is symmetric near the point. -/
 private theorem iteratedFDeriv_succ_comp_perm_of_apply_zero {k : ℕ}
     (hk : ∀ᶠ y in 𝓝 x, ∀ (v : Fin k → E) (σ : Perm (Fin k)),
       iteratedFDeriv 𝕜 k f y (v ∘ σ) = iteratedFDeriv 𝕜 k f y v)
@@ -83,8 +90,8 @@ private theorem iteratedFDeriv_succ_comp_perm_of_apply_zero {k : ℕ}
   exact ContinuousMultilinearMap.fderiv_apply_comp_perm_of_eventually e
     (hk.mono fun y hy v ↦ hy v e) _ _
 
-/-- The transposition of the first two arguments preserves the `k + 2`-nd iterated derivative
-of a map whose `k`-th iterated derivative has a symmetric second derivative. -/
+/-- The transposition of the first two arguments preserves the $`k + 2`-nd iterated derivative
+of a map whose {lean}`k`-th iterated derivative has a symmetric second derivative. -/
 private theorem iteratedFDeriv_comp_swap_zero_one {k : ℕ}
     (hf : IsSymmSndFDerivAt 𝕜 (iteratedFDeriv 𝕜 k f) x) (v : Fin (k + 2) → E) :
     iteratedFDeriv 𝕜 (k + 2) f x (v ∘ swap 0 1) = iteratedFDeriv 𝕜 (k + 2) f x v := by
@@ -105,8 +112,8 @@ private theorem iteratedFDeriv_comp_swap_zero_one {k : ℕ}
   rw [key, key, htail, Function.comp_apply, Function.comp_apply, swap_apply_left,
     swap_apply_right, hf]
 
-/-- Over `ℝ` or `ℂ`, the `k`-th iterated derivative of a map which is `C^k` at a point is
-symmetric there. Over other fields, the same holds for analytic maps. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, the {lean}`k`-th iterated derivative of a map which is
+$`C^k` at a point is symmetric there. Over other fields, the same holds for analytic maps. -/
 theorem ContDiffAt.iteratedFDeriv_comp_perm_of_minSmoothness_le {n : ℕ∞ω} {k : ℕ}
     (hf : ContDiffAt 𝕜 n f x) (hk : minSmoothness 𝕜 k ≤ n) (v : Fin k → E)
     (σ : Perm (Fin k)) :

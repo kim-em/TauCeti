@@ -8,22 +8,26 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Topology.Algebra.InfiniteSum.Defs
 public import Mathlib.Topology.Algebra.Monoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Termwise differentiation of locally finite sums
 
-If the supports of a family of functions `φ k : 𝕜 → F` form a locally finite family, then near
-each point the sum `y ↦ ∑ᶠ k, φ k y` is a finite sum, so it may be differentiated termwise
-(`LocallyFinite.hasSum_deriv_finsum`).
+If the supports of a family of functions $`\varphi k : \mathbb{k} \to F` form a locally finite
+family, then near each point the sum $`y \mapsto \sum^{\mathrm{f}}_{k} \varphi k(y)` is a finite
+sum, so it may be differentiated termwise ({forward}`LocallyFinite.hasSum_deriv_finsum`).
 -/
 
 public section
 
 open Filter Topology
 
-/-- **Termwise differentiation of a locally finite sum.** If the supports of the functions `φ k`
-form a locally finite family and every `φ k` is differentiable at `x`, then the derivative of
-`y ↦ ∑ᶠ k, φ k y` at `x` is the sum of the derivatives of the `φ k` at `x`. -/
+/-- *Termwise differentiation of a locally finite sum.* If the supports of the functions
+$`\varphi k` form a locally finite family and every $`\varphi k` is differentiable at {lean}`x`,
+then the derivative of $`y \mapsto \sum^{\mathrm{f}}_{k} \varphi k(y)` at {lean}`x` is the sum of
+the derivatives of the $`\varphi k` at {lean}`x`. -/
 theorem LocallyFinite.hasSum_deriv_finsum {ι 𝕜 F : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] {φ : ι → 𝕜 → F}
     (hlf : LocallyFinite fun k ↦ Function.support (φ k)) {x : 𝕜}

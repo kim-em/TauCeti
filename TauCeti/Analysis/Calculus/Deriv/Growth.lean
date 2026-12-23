@@ -17,44 +17,52 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Topology.Algebra.Order.Field
 import Mathlib.Topology.Order.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear growth from a convergent derivative
 
-If the derivative of a function `f` of one real variable tends to `c` at `+∞`, then `f` grows like
-`x • c`: `x⁻¹ • f x → c` (`TauCeti.tendsto_inv_smul_atTop_of_tendsto_deriv`). This is the `∞ / ∞`
-form of l'Hôpital's rule with denominator `x`, which Mathlib's `HasDerivAt.lhopital_zero_atTop`
-(a `0 / 0` statement) does not cover. The local counterpart at a point, integrating a little-o
-bound on the derivative, is Mathlib's `Convex.isLittleO_pow_succ_real`.
+If the derivative of a function $`f` of one real variable tends to $`c` at $`+\infty`, then $`f`
+grows like $`x \cdot c`: $`x^{-1} \cdot f x \to c`
+({forward}`TauCeti.tendsto_inv_smul_atTop_of_tendsto_deriv`). This is the $`\infty / \infty` form of
+l'Hôpital's rule with denominator $`x`, which Mathlib's
+{name (scope := "Mathlib.Analysis.Calculus.LHopital")}`HasDerivAt.lhopital_zero_atTop` (a $`0 / 0`
+statement) does not cover. The local counterpart at a point, integrating a little-o bound on the
+derivative, is Mathlib's {name}`Convex.isLittleO_pow_succ_real`.
 
-In particular a real function whose derivative tends to a positive limit at `+∞` tends to `+∞`
-(`TauCeti.tendsto_atTop_atTop_of_tendsto_deriv`); if its derivative also tends to a negative limit
-at `-∞`, it is bounded below (`TauCeti.bddBelow_range_of_tendsto_deriv`). A function which
-converges at `+∞` and whose derivative converges there has derivative tending to `0`
-(`TauCeti.eq_zero_of_tendsto_of_tendsto_deriv`). For a solution of an autonomous equation
-`x' = F x` with continuous `F`, this says that a limit of the solution at `+∞` or at `-∞` is a zero
-of `F` (`TauCeti.apply_eq_zero_of_tendsto_atTop_of_hasDerivAt`,
-`TauCeti.apply_eq_zero_of_tendsto_atBot_of_hasDerivAt`).
+In particular a real function whose derivative tends to a positive limit at $`+\infty` tends to
+$`+\infty` ({forward}`TauCeti.tendsto_atTop_atTop_of_tendsto_deriv`); if its derivative also tends
+to a negative limit at $`-\infty`, it is bounded below
+({forward}`TauCeti.bddBelow_range_of_tendsto_deriv`). A function which converges at $`+\infty` and
+whose derivative converges there has derivative tending to $`0`
+({forward}`TauCeti.eq_zero_of_tendsto_of_tendsto_deriv`). For a solution of an autonomous equation
+$`x' = F(x)` with continuous $`F`, this says that a limit of the solution at $`+\infty` or at
+$`-\infty` is a zero of $`F` ({forward}`TauCeti.apply_eq_zero_of_tendsto_atTop_of_hasDerivAt`,
+{forward}`TauCeti.apply_eq_zero_of_tendsto_atBot_of_hasDerivAt`).
 
-A function whose derivative tends to `b` at `+∞` outgrows every line of smaller slope:
-`c x - f x → -∞` for `c < b` (`TauCeti.tendsto_mul_sub_atTop_atBot_of_tendsto_deriv`). So a
-continuous function, differentiable near both ends, whose derivative tends to `a` at `-∞` and to
-`b` at `+∞` lies above `c x` up to a constant for every `a < c < b`
-(`TauCeti.exists_forall_mul_sub_le_of_tendsto_deriv`), as a decay weight `δ |s|` does for
-`|c| < δ`.
+A function whose derivative tends to $`b` at $`+\infty` outgrows every line of smaller slope:
+$`c x - f x \to -\infty` for $`c < b`
+({forward}`TauCeti.tendsto_mul_sub_atTop_atBot_of_tendsto_deriv`). So a continuous function,
+differentiable near both ends, whose derivative tends to $`a` at $`-\infty` and to $`b` at
+$`+\infty` lies above $`c x` up to a constant for every $`a < c < b`
+({forward}`TauCeti.exists_forall_mul_sub_le_of_tendsto_deriv`), as a decay weight $`\delta |s|` does
+for $`|c| < \delta`.
 
-More generally, the comparison form of the `∞ / ∞` rule holds for any real denominator: if
-`g → +∞` with `g' ≥ 0` eventually, and `f' = o(g')`, then `f = o(g)`
-(`TauCeti.isLittleO_atTop_of_hasDerivAt`), and likewise as `x` tends to the right end of any
-interval (`TauCeti.isLittleO_map_val_atTop_of_hasDerivAt`). It compares a function with an
-explicit primitive of a dominant integrand, as in the asymptotics of `∫ˣ e^{2ξ} ξ' (1 + o(1))`,
-where only the derivatives are known in closed form. The proof is the mean value inequality with
-variable bound (`image_norm_le_of_norm_deriv_right_le_deriv_boundary'`). The linear-growth
-statement above is derived from it with `g x = x`, applied to `f x - x • c`.
+More generally, the comparison form of the $`\infty / \infty` rule holds for any real denominator:
+if $`g \to +\infty` with $`g' \ge 0` eventually, and $`f' = o(g')`, then $`f = o(g)`
+({forward}`TauCeti.isLittleO_atTop_of_hasDerivAt`), and likewise as $`x` tends to the right end of
+any interval ({forward}`TauCeti.isLittleO_map_val_atTop_of_hasDerivAt`). It compares a function with
+an explicit primitive of a dominant integrand, as in the asymptotics of
+$`\int^x e^{2\xi} \xi' (1 + o(1))`, where only the derivatives are known in closed form. The proof
+is the mean value inequality with variable bound
+({name}`image_norm_le_of_norm_deriv_right_le_deriv_boundary'`). The linear-growth statement above is
+derived from it with $`g(x) = x`, applied to $`f x - x \cdot c`.
 
-At a singular endpoint, if `r^(n+1) • f' r → 0` as `r → 0⁺` for a positive integer `n`, then
-`r^n • f r → 0` (`TauCeti.tendsto_pow_smul_nhdsGT_zero_of_hasDerivAt`). This follows by
-comparing `f (1/t)` with `t^n` at `+∞`.
+At a singular endpoint, if $`r^{n+1} \cdot f' r \to 0` as $`r \to 0^+` for a positive integer $`n`,
+then $`r^n \cdot f r \to 0` ({forward}`TauCeti.tendsto_pow_smul_nhdsGT_zero_of_hasDerivAt`). This
+follows by comparing $`f(1/t)` with $`t^n` at $`+\infty`.
 -/
 
 public section
@@ -65,12 +73,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f f' : ℝ → 
 
 namespace TauCeti
 
-/-- **L'Hôpital's rule for little-o at the right end of an interval.** Let `s` be an
-order-connected set of reals and let `l` be the filter `x → sup s` within `s`, the image of
-`atTop` on the subtype `s`. Let `f` take values in a real normed space and let `g` be real, with
-derivatives `f'` and `g'` eventually along `l`. If `g → +∞`, `g' ≥ 0` eventually and
-`f' = o(g')` along `l`, then `f = o(g)` along `l`. For `s = (a, b)` the filter `l` is `𝓝[<] b`
-(`Filter.map_coe_Ioo_atTop`), and for `s = (a, ∞)` it is `atTop` (`Filter.map_val_Ioi_atTop`). -/
+/-- *L'Hôpital's rule for little-o at the right end of an interval.* Let {lean}`s` be an
+order-connected set of reals and let $`l` be the filter $`x \to \sup s` within {lean}`s`, the image
+of {name}`atTop` on the subtype {lean}`s`. Let {lean}`f` take values in a real normed space and let
+{lean}`g` be real, with derivatives {lean}`f'` and {lean}`g'` eventually along $`l`. If
+$`g \to +\infty`, $`g' \ge 0` eventually and $`f' = o(g')` along $`l`, then $`f = o(g)` along $`l`.
+For $`s = (a, b)` the filter $`l` is $`\mathcal{N}[<] b` (a Mathlib lemma in
+{module -checked}`Mathlib.Topology.Order.AtTopBotIxx`), and for $`s = (a, \infty)` it is
+{name}`atTop` ({name}`Filter.map_val_Ioi_atTop`). -/
 theorem isLittleO_map_val_atTop_of_hasDerivAt {s : Set ℝ} (hs : s.OrdConnected) {g g' : ℝ → ℝ}
     (hf : ∀ᶠ x in map ((↑) : s → ℝ) atTop, HasDerivAt f (f' x) x)
     (hg : ∀ᶠ x in map ((↑) : s → ℝ) atTop, HasDerivAt g (g' x) x)
@@ -110,9 +120,9 @@ theorem isLittleO_map_val_atTop_of_hasDerivAt {s : Set ℝ} (hs : s.OrdConnected
   have h5 : c / 2 * (2 / c * ‖f x₀‖) = ‖f x₀‖ := by field_simp
   nlinarith [h1, h2, h3, h4, h5, abs_nonneg (g x₀)]
 
-/-- **L'Hôpital's rule for little-o at `+∞`.** Let `f` take values in a real normed space and let
-`g` be real, with derivatives `f'` and `g'` eventually. If `g → +∞`, `g' ≥ 0` eventually and
-`f' = o(g')`, then `f = o(g)`. -/
+/-- *L'Hôpital's rule for little-o at $`+\infty`.* Let {lean}`f` take values in a real normed space
+and let {lean}`g` be real, with derivatives {lean}`f'` and {lean}`g'` eventually. If
+$`g \to +\infty`, $`g' \ge 0` eventually and $`f' = o(g')`, then $`f = o(g)`. -/
 theorem isLittleO_atTop_of_hasDerivAt {g g' : ℝ → ℝ} (hf : ∀ᶠ x in atTop, HasDerivAt f (f' x) x)
     (hg : ∀ᶠ x in atTop, HasDerivAt g (g' x) x) (hg₀ : ∀ᶠ x in atTop, 0 ≤ g' x)
     (hgt : Tendsto g atTop atTop) (hfg : f' =o[atTop] g') : f =o[atTop] g := by
@@ -123,8 +133,8 @@ theorem isLittleO_atTop_of_hasDerivAt {g g' : ℝ → ℝ} (hf : ∀ᶠ x in atT
     (by rwa [h]) (by rwa [h]) (by rwa [h])
   rwa [h] at this
 
-/-- If `r^(n+1) f'(r) → 0` as `r → 0⁺` for a positive integer `n`, then `r^n f(r) → 0`.
-No differentiability at the endpoint is needed. -/
+/-- If $`r^{n+1} f'(r) \to 0` as $`r \to 0^+` for a positive integer {lean}`n`, then
+$`r^n f(r) \to 0`. No differentiability at the endpoint is needed. -/
 theorem tendsto_pow_smul_nhdsGT_zero_of_hasDerivAt {n : ℕ} (hn : 0 < n)
     (hf : ∀ᶠ r in 𝓝[>] (0 : ℝ), HasDerivAt f (f' r) r)
     (h : Tendsto (fun r ↦ r ^ (n + 1) • f' r) (𝓝[>] (0 : ℝ)) (𝓝 0)) :
@@ -153,8 +163,8 @@ theorem tendsto_pow_smul_nhdsGT_zero_of_hasDerivAt {n : ℕ} (hn : 0 < n)
   simpa [Function.comp_def, inv_pow] using
     hsmall.tendsto_inv_smul_nhds_zero.comp tendsto_inv_nhdsGT_zero
 
-/-- **Linear growth from a convergent derivative.** If the derivative of `f` tends to `c` at
-`+∞`, then `x⁻¹ • f x` tends to `c`. -/
+/-- *Linear growth from a convergent derivative.* If the derivative of {lean}`f` tends to {lean}`c`
+at $`+\infty`, then $`x^{-1} \cdot f x` tends to {lean}`c`. -/
 theorem tendsto_inv_smul_atTop_of_tendsto_deriv {c : E}
     (hf : ∀ᶠ x in atTop, HasDerivAt f (f' x) x) (hf' : Tendsto f' atTop (𝓝 c)) :
     Tendsto (fun x ↦ x⁻¹ • f x) atTop (𝓝 c) := by
@@ -171,8 +181,8 @@ theorem tendsto_inv_smul_atTop_of_tendsto_deriv {c : E}
   filter_upwards [eventually_gt_atTop 0] with x hx
   simp [smul_sub, smul_smul, inv_mul_cancel₀ hx.ne']
 
-/-- **A derivative with a positive limit makes the function tend to `+∞`.** If the derivative of a
-real function `g` tends to `c > 0` at `+∞`, then `g` tends to `+∞`. -/
+/-- *A derivative with a positive limit makes the function tend to $`+\infty`.* If the derivative of
+a real function {lean}`g` tends to $`c > 0` at $`+\infty`, then {lean}`g` tends to $`+\infty`. -/
 theorem tendsto_atTop_atTop_of_tendsto_deriv {g g' : ℝ → ℝ} {c : ℝ} (hc : 0 < c)
     (hg : ∀ᶠ x in atTop, HasDerivAt g (g' x) x) (hg' : Tendsto g' atTop (𝓝 c)) :
     Tendsto g atTop atTop := by
@@ -182,9 +192,9 @@ theorem tendsto_atTop_atTop_of_tendsto_deriv {g g' : ℝ → ℝ} {c : ℝ} (hc 
   filter_upwards [eventually_ne_atTop 0] with x hx
   simp [mul_inv_cancel_left₀ hx]
 
-/-- **A derivative with limits of opposite signs bounds the function below.** If the derivative of
-a real function `g` tends to `a < 0` at `-∞` and to `b > 0` at `+∞`, then `g` tends to `+∞` at both
-ends, so it is bounded below. -/
+/-- *A derivative with limits of opposite signs bounds the function below.* If the derivative of a
+real function {lean}`g` tends to $`a < 0` at $`-\infty` and to $`b > 0` at $`+\infty`, then
+{lean}`g` tends to $`+\infty` at both ends, so it is bounded below. -/
 theorem bddBelow_range_of_tendsto_deriv {g g' : ℝ → ℝ} {a b : ℝ} (ha : a < 0) (hb : 0 < b)
     (hg : ∀ x, HasDerivAt g (g' x) x) (hbot : Tendsto g' atBot (𝓝 a))
     (htop : Tendsto g' atTop (𝓝 b)) : BddBelow (range g) := by
@@ -200,9 +210,9 @@ theorem bddBelow_range_of_tendsto_deriv {g g' : ℝ → ℝ} {a b : ℝ} (ha : a
     (continuous_iff_continuousAt.2 fun x ↦ (hg x).continuousAt).exists_forall_le hcocompact
   exact ⟨g x, by rintro _ ⟨y, rfl⟩; exact hx y⟩
 
-/-- **A convergent function has derivative tending to `0`, if the derivative converges.** If `f`
-converges at `+∞` and its derivative tends to `c`, then `c = 0`: otherwise `f` would grow like
-`x • c`. -/
+/-- *A convergent function has derivative tending to $`0`, if the derivative converges.* If
+{lean}`f` converges at $`+\infty` and its derivative tends to {lean}`c`, then $`c = 0`: otherwise
+{lean}`f` would grow like $`x \cdot c`. -/
 theorem eq_zero_of_tendsto_of_tendsto_deriv {c L : E}
     (hf : ∀ᶠ x in atTop, HasDerivAt f (f' x) x) (hf' : Tendsto f' atTop (𝓝 c))
     (hL : Tendsto f atTop (𝓝 L)) : c = 0 := by
@@ -210,15 +220,17 @@ theorem eq_zero_of_tendsto_of_tendsto_deriv {c L : E}
     simpa using tendsto_inv_atTop_zero.smul hL
   exact tendsto_nhds_unique (tendsto_inv_smul_atTop_of_tendsto_deriv hf hf') h0
 
-/-- **A limit at `+∞` of a solution of an autonomous equation is an equilibrium.** If `x' = F x`
-near `+∞` and `x` tends to `L` at `+∞`, where `F` is continuous at `L`, then `F L = 0`. -/
+/-- *A limit at $`+\infty` of a solution of an autonomous equation is an equilibrium.* If
+$`x' = F(x)` near $`+\infty` and {lean}`x` tends to {lean}`L` at $`+\infty`, where {lean}`F` is
+continuous at {lean}`L`, then {lean}`F L = 0`. -/
 theorem apply_eq_zero_of_tendsto_atTop_of_hasDerivAt {F : E → E} {x : ℝ → E} {L : E}
     (hF : ContinuousAt F L) (hx : ∀ᶠ t in atTop, HasDerivAt x (F (x t)) t)
     (hL : Tendsto x atTop (𝓝 L)) : F L = 0 :=
   eq_zero_of_tendsto_of_tendsto_deriv hx (hF.tendsto.comp hL) hL
 
-/-- **A limit at `-∞` of a solution of an autonomous equation is an equilibrium.** If `x' = F x`
-near `-∞` and `x` tends to `L` at `-∞`, where `F` is continuous at `L`, then `F L = 0`. -/
+/-- *A limit at $`-\infty` of a solution of an autonomous equation is an equilibrium.* If
+$`x' = F(x)` near $`-\infty` and {lean}`x` tends to {lean}`L` at $`-\infty`, where {lean}`F` is
+continuous at {lean}`L`, then {lean}`F L = 0`. -/
 theorem apply_eq_zero_of_tendsto_atBot_of_hasDerivAt {F : E → E} {x : ℝ → E} {L : E}
     (hF : ContinuousAt F L) (hx : ∀ᶠ t in atBot, HasDerivAt x (F (x t)) t)
     (hL : Tendsto x atBot (𝓝 L)) : F L = 0 := by
@@ -228,8 +240,9 @@ theorem apply_eq_zero_of_tendsto_atBot_of_hasDerivAt {F : E → E} {x : ℝ → 
   filter_upwards [tendsto_neg_atTop_atBot.eventually hx] with t ht
   simpa [Function.comp_def] using ht.scomp t (hasDerivAt_neg t)
 
-/-- **A function whose slope tends to `b` outgrows every line of smaller slope.** If the derivative
-of `f` tends to `b` at `+∞` and `c < b`, then `c x - f x` tends to `-∞`. -/
+/-- *A function whose slope tends to {lean}`b` outgrows every line of smaller slope.* If the
+derivative of {lean}`f` tends to {lean}`b` at $`+\infty` and $`c < b`, then
+{lean}`fun x ↦ c * x - f x` tends to $`-\infty`. -/
 theorem tendsto_mul_sub_atTop_atBot_of_tendsto_deriv {f : ℝ → ℝ} {b c : ℝ}
     (hf : ∀ᶠ x in atTop, HasDerivAt f (deriv f x) x) (hb : Tendsto (deriv f) atTop (𝓝 b))
     (hcb : c < b) : Tendsto (fun x ↦ c * x - f x) atTop atBot := by
@@ -241,12 +254,13 @@ theorem tendsto_mul_sub_atTop_atBot_of_tendsto_deriv {f : ℝ → ℝ} {b c : �
   simp only [id_eq]
   field_simp
 
-/-- **A function with convergent slopes lies above every line of intermediate slope, up to a
-constant.** If a continuous `f` is differentiable near `-∞` and near `+∞`, and its derivative tends
-to `a` at `-∞` and to `b` at `+∞`, then for every `c` with `a < c < b` the function
-`x ↦ c x - f x` is bounded above, since it tends to `-∞` at both ends. Corners on a compact set, as
-for `|x|`, are allowed. For a weight `w` with slopes `-δ` and `δ`, such as `δ |s|`, this says that
-`exp (c s - w s)` is bounded for `|c| < δ`. -/
+/-- *A function with convergent slopes lies above every line of intermediate slope, up to a
+constant.* If a continuous {lean}`f` is differentiable near $`-\infty` and near $`+\infty`, and its
+derivative tends to {lean}`a` at $`-\infty` and to {lean}`b` at $`+\infty`, then for every {lean}`c`
+with $`a < c < b` the function $`x \mapsto c x - f x` is bounded above, since it tends to $`-\infty`
+at both ends. Corners on a compact set, as for $`|x|`, are allowed. For a weight $`w` with slopes
+$`-\delta` and $`\delta`, such as $`\delta |s|`, this says that $`\exp(c(s) - w(s))` is bounded for
+$`|c| < \delta`. -/
 theorem exists_forall_mul_sub_le_of_tendsto_deriv {f : ℝ → ℝ} (hf : Continuous f)
     (hfbot : ∀ᶠ x in atBot, HasDerivAt f (deriv f x) x)
     (hftop : ∀ᶠ x in atTop, HasDerivAt f (deriv f x) x) {a b c : ℝ}

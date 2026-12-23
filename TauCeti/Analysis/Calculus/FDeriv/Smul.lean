@@ -10,6 +10,9 @@ public import Mathlib.Topology.Algebra.Module.Determinant
 public import Mathlib.LinearAlgebra.Trace
 import TauCeti.Analysis.Asymptotics.Lemmas
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directional derivative estimates for scalar multiplication
@@ -20,35 +23,37 @@ below bounds the sum of the squared derivative norms in two arbitrary directions
 cutoff energy estimates. It requires differentiability only at the point where the estimate is
 evaluated.
 
-A product `c • f` of two factors that vanish at a point and are Lipschitz near it, in the sense
+A product $`c \cdot f` of two factors that vanish at a point and are Lipschitz near it, in the sense
 of the difference estimate satisfied by strictly differentiable maps, is strictly differentiable
 there with derivative zero. Neither factor needs to be differentiable: this applies, for
 instance, to a norm, which is Lipschitz but need not be differentiable. As in Mathlib's Leibniz
-rule `fderiv_smul`, the scalar factor may take values in a normed ring acting on the codomain,
+rule {name}`fderiv_smul`, the scalar factor may take values in a normed ring acting on the codomain,
 not only in the base field.
 
 At a zero of a differentiable scalar factor, continuity of the vector factor suffices for
 Fréchet differentiability of their product, including scalars in a normed algebra.
 
-The dilation `x ↦ a • x` has derivative `a • id` at every point, hence derivative norm
-`‖a‖ ‖id‖` and Jacobian determinant `a ^ n`, where `n` is the dimension.
+The dilation $`x \mapsto a \cdot x` has derivative $`a \cdot id` at every point, hence derivative
+norm $`\|a\| \|id\|` and Jacobian determinant $`a^n`, where $`n` is the dimension.
 
 ## Main results
 
-* `HasFDerivWithinAt.smul_of_eq_zero` and `HasFDerivAt.smul_of_eq_zero`: the scalar-multiplication
-  rule at a zero of the scalar factor, with only continuity of the vector factor.
-* `TauCeti.fderiv_smul_apply`: the Leibniz rule for the derivative of a scalar multiple, applied to
-  a direction.
-* `TauCeti.norm_fderiv_fun_smul_le`: the Leibniz estimate for the norm of the derivative of a
-  scalar multiple.
-* `TauCeti.cutoff_sq_mul_norm_fderiv_sq_le`: the two-direction cutoff derivative estimate.
-* `TauCeti.trace_fderiv_smul` and `TauCeti.trace_fderiv_smul_const`: the Leibniz rule
-  `div (χ φ) = χ div φ + Dχ φ` for the divergence `tr (D ·)` of a vector field multiplied by a
-  scalar function.
-* `TauCeti.hasStrictFDerivAt_smul_of_isBigO_sub`: a product of two Lipschitz factors vanishing
-  at a point is strictly differentiable there, with derivative zero.
-* `TauCeti.fderiv_const_smul_id`, `TauCeti.norm_fderiv_const_smul_id`,
-  `TauCeti.det_fderiv_const_smul_id`: the derivative of a dilation, its norm and its determinant.
+* {forward}`HasFDerivWithinAt.smul_of_eq_zero` and {forward}`HasFDerivAt.smul_of_eq_zero`: the
+  scalar-multiplication rule at a zero of the scalar factor, with only continuity of the vector
+  factor.
+* {forward}`TauCeti.fderiv_smul_apply`: the Leibniz rule for the derivative of a scalar multiple,
+  applied to a direction.
+* {forward}`TauCeti.norm_fderiv_fun_smul_le`: the Leibniz estimate for the norm of the derivative of
+  a scalar multiple.
+* {forward}`TauCeti.cutoff_sq_mul_norm_fderiv_sq_le`: the two-direction cutoff derivative estimate.
+* {forward}`TauCeti.trace_fderiv_smul` and {forward}`TauCeti.trace_fderiv_smul_const`: the Leibniz
+  rule $`\operatorname{div}(\chi \varphi) = \chi \operatorname{div} \varphi + D\chi\, \varphi` for
+  the divergence $`tr (D \cdot)` of a vector field multiplied by a scalar function.
+* {forward}`TauCeti.hasStrictFDerivAt_smul_of_isBigO_sub`: a product of two Lipschitz factors
+  vanishing at a point is strictly differentiable there, with derivative zero.
+* {forward}`TauCeti.fderiv_const_smul_id`, {forward}`TauCeti.norm_fderiv_const_smul_id`,
+  {forward}`TauCeti.det_fderiv_const_smul_id`: the derivative of a dilation, its norm and its
+  determinant.
 -/
 
 public section
@@ -85,15 +90,16 @@ theorem _root_.HasFDerivAt.smul_of_eq_zero {c : E → 𝕜'} {c' : E →L[𝕜] 
   rw [← hasFDerivWithinAt_univ]
   exact hc.hasFDerivWithinAt.smul_of_eq_zero hf.continuousWithinAt hc0
 
-/-- **The Leibniz rule for the directional derivative of a scalar multiple.** The derivative of
-`c • f` at `x` in the direction `e` is `c x` times that of `f`, plus that of `c` times `f x`. -/
+/-- *The Leibniz rule for the directional derivative of a scalar multiple.* The derivative of
+$`c \cdot f` at {lean}`x` in the direction {lean}`e` is {lean}`c x` times that of {lean}`f`, plus
+that of {lean}`c` times {lean}`f x`. -/
 theorem fderiv_smul_apply {c : E → 𝕜'} {f : E → F} {x : E} (hc : DifferentiableAt 𝕜 c x)
     (hf : DifferentiableAt 𝕜 f x) (e : E) :
     fderiv 𝕜 (c • f) x e = c x • fderiv 𝕜 f x e + fderiv 𝕜 c x e • f x := by
   simp [fderiv_smul hc hf]
 
-/-- **The Leibniz estimate.** The derivative of a scalar multiple `c • f` at `x` is bounded by
-`‖c x‖ ‖Df(x)‖ + ‖Dc(x)‖ ‖f x‖`. -/
+/-- *The Leibniz estimate.* The derivative of a scalar multiple $`c \cdot f` at {lean}`x` is bounded
+by $`\|c(x)\| \|Df(x)\| + \|Dc(x)\| \|f(x)\|`. -/
 theorem norm_fderiv_fun_smul_le {c : E → 𝕜} {f : E → F} {x : E}
     (hc : DifferentiableAt 𝕜 c x) (hf : DifferentiableAt 𝕜 f x) :
     ‖fderiv 𝕜 (fun y => c y • f y) x‖ ≤ ‖c x‖ * ‖fderiv 𝕜 f x‖ + ‖fderiv 𝕜 c x‖ * ‖f x‖ := by
@@ -108,18 +114,19 @@ section Dilation
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
   [NormedSpace 𝕜 E]
 
-/-- The derivative of the dilation `x ↦ a • x` is `a • id` at every point. -/
+/-- The derivative of the dilation $`x \mapsto a \cdot x` is $`a \cdot id` at every point. -/
 theorem fderiv_const_smul_id (a : 𝕜) (x : E) :
     fderiv 𝕜 (fun x : E => a • x) x = a • ContinuousLinearMap.id 𝕜 E := by
   simp only [fderiv_fun_const_smul differentiableAt_fun_id, fderiv_fun_id]
 
-/-- The derivative of the dilation `x ↦ a • x` has norm `‖a‖ ‖id‖` at every point. -/
+/-- The derivative of the dilation $`x \mapsto a \cdot x` has norm $`\|a\| \|id\|` at every point.
+-/
 theorem norm_fderiv_const_smul_id (a : 𝕜) (x : E) :
     ‖fderiv 𝕜 (fun x : E => a • x) x‖ = ‖a‖ * ‖ContinuousLinearMap.id 𝕜 E‖ := by
   rw [fderiv_const_smul_id, norm_smul]
 
-/-- The Jacobian determinant of the dilation `x ↦ a • x` is `a ^ n` at every point, where `n` is
-the dimension. -/
+/-- The Jacobian determinant of the dilation $`x \mapsto a \cdot x` is $`a^n` at every point, where
+$`n` is the dimension. -/
 theorem det_fderiv_const_smul_id (a : 𝕜) (x : E) :
     (fderiv 𝕜 (fun x : E => a • x) x).det = a ^ Module.finrank 𝕜 E := by
   simp [fderiv_const_smul_id, ContinuousLinearMap.det, LinearMap.det_smul]
@@ -154,15 +161,17 @@ section Divergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Leibniz rule for the divergence**: `div (χ φ) = χ div φ + Dχ φ`, where the divergence of a
-vector field is the trace of its Fréchet derivative. -/
+/-- *Leibniz rule for the divergence*:
+$`\operatorname{div}(\chi \varphi) = \chi \operatorname{div} \varphi + D\chi\, \varphi`, where the
+divergence of a vector field is the trace of its Fréchet derivative. -/
 theorem trace_fderiv_smul {χ : E → ℝ} {φ : E → E} {x : E} (hχ : DifferentiableAt ℝ χ x)
     (hφ : DifferentiableAt ℝ φ x) :
     LinearMap.trace ℝ E (fderiv ℝ (fun y => χ y • φ y) x : E →ₗ[ℝ] E) =
       χ x * LinearMap.trace ℝ E (fderiv ℝ φ x : E →ₗ[ℝ] E) + fderiv ℝ χ x (φ x) := by
   simp [fderiv_fun_smul hχ hφ, LinearMap.trace_smulRight]
 
-/-- **Divergence of a scalar function times a constant vector**: `div (χ v) = Dχ v`. -/
+/-- *Divergence of a scalar function times a constant vector*:
+$`\operatorname{div}(\chi v) = D\chi\, v`. -/
 theorem trace_fderiv_smul_const {χ : E → ℝ} {x : E} (hχ : DifferentiableAt ℝ χ x) (v : E) :
     LinearMap.trace ℝ E (fderiv ℝ (fun y => χ y • v) x : E →ₗ[ℝ] E) = fderiv ℝ χ x v := by
   simpa using trace_fderiv_smul hχ (differentiableAt_const v)
@@ -173,8 +182,9 @@ section Strict
 
 open Asymptotics Filter Topology
 
-/-- The difference estimate `u y - u y' = O(y - y')` near `(x, x)` of a strictly differentiable
-map gives continuity at `x`: fixing `y' = x` leaves `dist (u y) (u x) = O(dist y x)`. -/
+/-- The difference estimate $`u(y) - u(y') = O(y - y')` near $`(x, x)` of a strictly differentiable
+map gives continuity at {lean}`x`: fixing $`y' = x` leaves
+$`\operatorname{dist}(u(y), u(x)) = O(\operatorname{dist}(y, x))`. -/
 private theorem continuousAt_of_isBigO_sub_sub {X Y : Type*} [SeminormedAddCommGroup X]
     [SeminormedAddCommGroup Y] {u : X → Y} {x : X}
     (hu : (fun p : X × X ↦ u p.1 - u p.2) =O[𝓝 (x, x)] fun p ↦ p.1 - p.2) :
@@ -187,10 +197,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E F : Type*} [NormedAddC
   [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {R : Type*} [NormedRing R]
   [Module R F] [IsBoundedSMul R F]
 
-/-- A product `c • f` of two factors that vanish at `x` and satisfy the difference estimate of a
-strictly differentiable map near `x` is strictly differentiable at `x`, with derivative zero.
-Neither factor needs to be differentiable, and the scalar factor `c` may take values in any normed
-ring acting boundedly on the codomain of `f`. -/
+/-- A product $`c \cdot f` of two factors that vanish at {lean}`x` and satisfy the difference
+estimate of a strictly differentiable map near {lean}`x` is strictly differentiable at {lean}`x`,
+with derivative zero. Neither factor needs to be differentiable, and the scalar factor {lean}`c` may
+take values in any normed ring acting boundedly on the codomain of {lean}`f`. -/
 theorem hasStrictFDerivAt_smul_of_isBigO_sub {c : E → R} {f : E → F} {x : E}
     (hc : (fun p : E × E ↦ c p.1 - c p.2) =O[𝓝 (x, x)] fun p ↦ p.1 - p.2)
     (hf : (fun p : E × E ↦ f p.1 - f p.2) =O[𝓝 (x, x)] fun p ↦ p.1 - p.2)

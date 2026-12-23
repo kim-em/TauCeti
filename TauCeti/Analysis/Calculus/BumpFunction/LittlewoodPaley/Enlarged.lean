@@ -8,43 +8,49 @@ module
 public import TauCeti.Analysis.Calculus.BumpFunction.LittlewoodPaley.Inhomogeneous
 import TauCeti.Algebra.BigOperators.Finset.BoundedOverlap
 import TauCeti.Data.Nat.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Enlarged Littlewood–Paley cutoffs
 
-For a smooth bump function `φ : E → ℝ` and its inhomogeneous Littlewood–Paley partition
-`ψ₀ = φ, ψ₁, ψ₂, …` (`ContDiffBump.inhomogeneousLittlewoodPaley`), the **enlarged Littlewood–Paley
-cutoff** of width `L` at scale `j` is the sum
+For a smooth bump function $`\varphi : E \to \mathbb{R}` and its inhomogeneous Littlewood–Paley
+partition $`\psi_0 = \varphi, \psi_1, \psi_2, \ldots`
+({name}`ContDiffBump.inhomogeneousLittlewoodPaley`), the *enlarged Littlewood–Paley cutoff* of width
+$`L` at scale $`j` is the sum
 
-`Ψⱼ = ∑_{j + 1 - L ≤ k < j + L} ψₖ`
+$`\Psi_j = \sum_{j + 1 - L \le k < j + L} \psi_k`
 
-of the pieces whose indices lie within `L` of `j`. When pieces whose indices differ by at least `L`
-have disjoint supports, `Ψⱼ` is a smooth cutoff equal to `1` on the support of `ψⱼ` (and even on a
-neighbourhood of the annulus carrying `ψⱼ`, for a slightly larger width), supported in a slightly
-larger ball or annulus, taking values in `[-1, 1]`, with bounded sums of squares and the same
-rescaled derivative bounds `O(2^{-jk})`. It localizes Fourier multipliers and pseudodifferential
-operators to the frequencies of a single block.
+of the pieces whose indices lie within $`L` of $`j`. When pieces whose indices differ by at least
+$`L` have disjoint supports, $`\Psi_j` is a smooth cutoff equal to $`1` on the support of $`\psi_j`
+(and even on a neighbourhood of the annulus carrying $`\psi_j`, for a slightly larger width),
+supported in a slightly larger ball or annulus, taking values in $`[-1, 1]`, with bounded sums of
+squares and the same rescaled derivative bounds $`O(2^{-jk})`. It localizes Fourier multipliers and
+pseudodifferential operators to the frequencies of a single block.
 
 ## Main declarations
 
-* `ContDiffBump.enlargedLittlewoodPaley`: the enlarged cutoffs `Ψⱼ`, sums of the neighbouring
-  pieces.
-* `ContDiffBump.enlargedLittlewoodPaley_mul_inhomogeneousLittlewoodPaley`: `Ψⱼ ψⱼ = ψⱼ`.
-* `ContDiffBump.enlargedLittlewoodPaley_eq_one` and
-  `ContDiffBump.exists_tsupport_enlargedLittlewoodPaley_sub_one_subset`: for a width depending only
-  on `φ`, `Ψⱼ` is `1` on a neighbourhood of the annulus carrying `ψⱼ`.
-* `ContDiffBump.exists_one_add_norm_sq_le_of_mem_tsupport_enlargedLittlewoodPaley` and
-  `ContDiffBump.exists_one_add_norm_sq_rpow_le_of_mem_tsupport_enlargedLittlewoodPaley`: on the
-  support of `Ψⱼ`, `1 + ‖ξ‖ ^ 2` is comparable to `4^j` uniformly in `j`.
-* `ContDiffBump.abs_enlargedLittlewoodPaley_le_one` and
-  `ContDiffBump.exists_sum_sq_enlargedLittlewoodPaley_le`: the enlarged cutoffs take values in
-  `[-1, 1]` and have bounded sums of squares.
-* `ContDiffBump.exists_norm_iteratedFDeriv_enlargedLittlewoodPaley_le`: the uniform rescaled
-  derivative bounds for the enlarged cutoffs.
+* {forward}`ContDiffBump.enlargedLittlewoodPaley`: the enlarged cutoffs $`\Psi_j`, sums of the
+  neighbouring pieces.
+* {forward}`ContDiffBump.enlargedLittlewoodPaley_mul_inhomogeneousLittlewoodPaley`:
+  $`\Psi_j \psi_j = \psi_j`.
+* {forward}`ContDiffBump.enlargedLittlewoodPaley_eq_one` and
+  {forward}`ContDiffBump.exists_tsupport_enlargedLittlewoodPaley_sub_one_subset`: for a width
+  depending only on $`\varphi`, $`\Psi_j` is $`1` on a neighbourhood of the annulus carrying
+  $`\psi_j`.
+* {forward}`ContDiffBump.exists_one_add_norm_sq_le_of_mem_tsupport_enlargedLittlewoodPaley` and
+  {forward}`ContDiffBump.exists_one_add_norm_sq_rpow_le_of_mem_tsupport_enlargedLittlewoodPaley`: on
+  the support of $`\Psi_j`, $`1 + \|\xi\|^2` is comparable to $`4^j` uniformly in $`j`.
+* {forward}`ContDiffBump.abs_enlargedLittlewoodPaley_le_one` and
+  {forward}`ContDiffBump.exists_sum_sq_enlargedLittlewoodPaley_le`: the enlarged cutoffs take values
+  in $`[-1, 1]` and have bounded sums of squares.
+* {forward}`ContDiffBump.exists_norm_iteratedFDeriv_enlargedLittlewoodPaley_le`: the uniform
+  rescaled derivative bounds for the enlarged cutoffs.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces: An Introduction*, Section 6.2.
+* J. Bergh and J. Löfström, _Interpolation Spaces: An Introduction_, Section 6.2.
 * H. Bahouri, J.-Y. Chemin, R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Section 2.2.
 -/
@@ -62,24 +68,26 @@ section HasContDiffBump
 
 variable [HasContDiffBump E] (φ : ContDiffBump (0 : E))
 
-/-- The **enlarged Littlewood–Paley cutoff** `Ψⱼ = ∑_{j + 1 - L ≤ k < j + L} ψₖ`, the sum of the
-pieces of the inhomogeneous partition whose indices are within `L` of `j`. It is supported in the
-ball of radius `2^{j+L} φ.rOut`, and for `j ≥ L` outside the ball of radius `2^{j-L} φ.rIn`. When
-the pieces whose indices differ by at least `L` have disjoint supports, as for the `L` of
-`exists_inhomogeneousLittlewoodPaley_mul_eq_zero φ`, it equals `1` on the support of `ψⱼ`
-(`enlargedLittlewoodPaley_mul_inhomogeneousLittlewoodPaley`), so that the Fourier multiplier
-`Δ'ⱼ` by `Ψⱼ` satisfies `Δ'ⱼ Δⱼ = Δⱼ`. -/
+/-- The *enlarged Littlewood–Paley cutoff* $`\Psi_j = \sum_{j + 1 - L \le k < j + L} \psi_k`, the
+sum of the pieces of the inhomogeneous partition whose indices are within {lean}`L` of {lean}`j`. It
+is supported in the ball of radius {lean}`2 ^ (j + L) * φ.rOut`, and for $`j \ge L` outside the ball
+of radius {lean}`2 ^ (j - L) * φ.rIn`. When the pieces whose indices differ by at least {lean}`L`
+have disjoint supports, as for the {lean}`L` of
+{lean}`exists_inhomogeneousLittlewoodPaley_mul_eq_zero φ`, it equals $`1` on the support of
+$`\psi_j` ({forward}`enlargedLittlewoodPaley_mul_inhomogeneousLittlewoodPaley`), so that the Fourier
+multiplier $`\Delta'_j` by $`\Psi_j` satisfies $`\Delta'_j \Delta_j = \Delta_j`. -/
 noncomputable def enlargedLittlewoodPaley (L j : ℕ) (ξ : E) : ℝ :=
   ∑ k ∈ Finset.Ico (j + 1 - L) (j + L), φ.inhomogeneousLittlewoodPaley k ξ
 
-/-- Unfolding `ContDiffBump.enlargedLittlewoodPaley`. -/
+/-- Unfolding {name}`ContDiffBump.enlargedLittlewoodPaley`. -/
 theorem enlargedLittlewoodPaley_apply (L j : ℕ) (ξ : E) :
     φ.enlargedLittlewoodPaley L j ξ =
       ∑ k ∈ Finset.Ico (j + 1 - L) (j + L), φ.inhomogeneousLittlewoodPaley k ξ :=
   (rfl)
 
-/-- **The enlarged cutoff is `1` on the support of `ψⱼ`.** If the pieces of the inhomogeneous
-partition whose indices differ by at least `L` have disjoint supports, then `Ψⱼ ψⱼ = ψⱼ`. -/
+/-- *The enlarged cutoff is $`1` on the support of $`\psi_j`.* If the pieces of the inhomogeneous
+partition whose indices differ by at least {lean}`L` have disjoint supports, then
+$`\Psi_j \psi_j = \psi_j`. -/
 theorem enlargedLittlewoodPaley_mul_inhomogeneousLittlewoodPaley {L : ℕ}
     (hL : ∀ j k : ℕ, j + L ≤ k → ∀ ξ : E,
       φ.inhomogeneousLittlewoodPaley j ξ * φ.inhomogeneousLittlewoodPaley k ξ = 0)
@@ -101,7 +109,8 @@ theorem contDiff_enlargedLittlewoodPaley {n : ℕ∞} (L j : ℕ) :
   simp_rw [funext (φ.enlargedLittlewoodPaley_apply L j)]
   exact ContDiff.sum fun k _ ↦ φ.contDiff_inhomogeneousLittlewoodPaley k
 
-/-- The enlarged cutoff `Ψⱼ` vanishes outside the open ball of radius `2^{j+L} φ.rOut`. -/
+/-- The enlarged cutoff $`\Psi_j` vanishes outside the open ball of radius
+{lean}`2 ^ (j + L) * φ.rOut`. -/
 theorem enlargedLittlewoodPaley_eq_zero_of_le_norm {L j : ℕ} {ξ : E}
     (hξ : 2 ^ (j + L) * φ.rOut ≤ ‖ξ‖) : φ.enlargedLittlewoodPaley L j ξ = 0 := by
   rw [enlargedLittlewoodPaley_apply]
@@ -112,8 +121,8 @@ theorem enlargedLittlewoodPaley_eq_zero_of_le_norm {L j : ℕ} {ξ : E}
   · exact one_le_two
   · exact (Finset.mem_Ico.1 hk).2.le
 
-/-- For `j ≥ L`, the enlarged cutoff `Ψⱼ` vanishes on the closed ball of radius
-`2^{j-L} φ.rIn`. -/
+/-- For $`j \ge L`, the enlarged cutoff $`\Psi_j` vanishes on the closed ball of radius
+{lean}`2 ^ (j - L) * φ.rIn`. -/
 theorem enlargedLittlewoodPaley_eq_zero_of_norm_le {L j : ℕ} (hLj : L ≤ j) {ξ : E}
     (hξ : ‖ξ‖ ≤ 2 ^ (j - L) * φ.rIn) : φ.enlargedLittlewoodPaley L j ξ = 0 := by
   rw [enlargedLittlewoodPaley_apply]
@@ -127,22 +136,24 @@ theorem enlargedLittlewoodPaley_eq_zero_of_norm_le {L j : ℕ} (hLj : L ≤ j) {
   · have := (Finset.mem_Ico.1 hk).1
     omega
 
-/-- The enlarged cutoff `Ψⱼ` is supported in the closed ball of radius `2^{j+L} φ.rOut`. -/
+/-- The enlarged cutoff $`\Psi_j` is supported in the closed ball of radius
+{lean}`2 ^ (j + L) * φ.rOut`. -/
 theorem tsupport_enlargedLittlewoodPaley_subset (L j : ℕ) :
     tsupport (φ.enlargedLittlewoodPaley L j) ⊆ closedBall 0 (2 ^ (j + L) * φ.rOut) :=
   closure_minimal (fun _ hξ ↦ mem_closedBall_zero_iff.2 (not_lt.1 fun h ↦
     hξ (φ.enlargedLittlewoodPaley_eq_zero_of_le_norm h.le))) isClosed_closedBall
 
-/-- For `j ≥ L`, the enlarged cutoff `Ψⱼ` is supported where `2^{j-L} φ.rIn ≤ ‖ξ‖`. -/
+/-- For $`j \ge L`, the enlarged cutoff $`\Psi_j` is supported where $`\|\xi\| \ge`
+{lean}`2 ^ (j - L) * φ.rIn`. -/
 theorem tsupport_enlargedLittlewoodPaley_subset_of_le {L j : ℕ} (hLj : L ≤ j) :
     tsupport (φ.enlargedLittlewoodPaley L j) ⊆ {ξ | 2 ^ (j - L) * φ.rIn ≤ ‖ξ‖} :=
   closure_minimal (fun _ hξ ↦ not_lt.1 fun h ↦
     hξ (φ.enlargedLittlewoodPaley_eq_zero_of_norm_le hLj h.le))
     (isClosed_le continuous_const continuous_norm)
 
-/-- The enlarged cutoff `Ψₖ` of width `L₀ + 3` is `1` on the annulus
-`2^k φ.rIn / 4 < ‖ξ‖ < 2^{k+1} φ.rOut` (on the ball `‖ξ‖ < 2 φ.rOut` for `k = 0`), as soon as
-`φ.rOut < 2^{L₀} φ.rIn`. -/
+/-- The enlarged cutoff $`\Psi_k` of width $`L_0 + 3` is $`1` on the annulus
+{lean}`2 ^ k * φ.rIn / 4 < ‖ξ‖ ∧ ‖ξ‖ < 2 ^ (k + 1) * φ.rOut` (on the ball {lean}`‖ξ‖ < 2 * φ.rOut`
+for $`k = 0`), as soon as {lean}`φ.rOut < 2 ^ L₀ * φ.rIn`. -/
 theorem enlargedLittlewoodPaley_eq_one {L₀ : ℕ} (hL₀ : φ.rOut < 2 ^ L₀ * φ.rIn) {k : ℕ}
     {ξ : E} (hup : ‖ξ‖ < 2 ^ (k + 1) * φ.rOut)
     (hlow : k ≠ 0 → 2 ^ k * φ.rIn / 4 < ‖ξ‖) : φ.enlargedLittlewoodPaley (L₀ + 3) k ξ = 1 := by
@@ -168,9 +179,10 @@ theorem enlargedLittlewoodPaley_eq_one {L₀ : ℕ} (hL₀ : φ.rOut < 2 ^ L₀ 
     _ = 2 ^ (j + L₀ + 3) * φ.rIn / 4 := by ring
     _ ≤ ‖ξ‖ := (hlow (by omega)).le
 
-/-- **The enlarged cutoff is `1` near the support of `ψₖ`**, for a width `L` depending only on
-`φ`: `Ψₖ - 1` is supported in the union of the complement of the closed ball of radius
-`2^k φ.rOut` and, for `k ≥ 1`, the open ball of radius `2^k φ.rIn / 2`. -/
+/-- *The enlarged cutoff is $`1` near the support of $`\psi_k`*, for a width $`L` depending only on
+{lean}`φ`: $`\Psi_k - 1` is supported in the union of the complement of the closed ball of radius
+$`2^k` times {lean}`φ.rOut` and, for $`k \ge 1`, the open ball of radius half of $`2^k` times
+{lean}`φ.rIn`. -/
 theorem exists_tsupport_enlargedLittlewoodPaley_sub_one_subset :
     ∃ L : ℕ, ∀ k, tsupport (fun ξ ↦ φ.enlargedLittlewoodPaley L k ξ - 1) ⊆
       (closedBall 0 (2 ^ k * φ.rOut))ᶜ ∪ {ξ | k ≠ 0 ∧ ‖ξ‖ < 2 ^ k * φ.rIn / 2} := by
@@ -207,8 +219,8 @@ theorem exists_tsupport_enlargedLittlewoodPaley_sub_one_subset :
   intro hξU
   exact hξ (by simp [h1 ξ hξU])
 
-/-- On the support of the enlarged cutoff `Ψⱼ`, the Japanese bracket is comparable to `2^j`:
-`a 4^j ≤ 1 + ‖ξ‖ ^ 2 ≤ b 4^j` with `a > 0` and `b` independent of `j`. -/
+/-- On the support of the enlarged cutoff $`\Psi_j`, the Japanese bracket is comparable to $`2^j`:
+$`a 4^j \le 1 + \|\xi\|^2 \le b 4^j` with $`a > 0` and $`b` independent of $`j`. -/
 theorem exists_one_add_norm_sq_le_of_mem_tsupport_enlargedLittlewoodPaley (L : ℕ) :
     ∃ a b : ℝ, 0 < a ∧ ∀ (j : ℕ), ∀ ξ ∈ tsupport (φ.enlargedLittlewoodPaley L j),
       a * (2 ^ j) ^ 2 ≤ 1 + ‖ξ‖ ^ 2 ∧ 1 + ‖ξ‖ ^ 2 ≤ b * (2 ^ j) ^ 2 := by
@@ -245,9 +257,9 @@ theorem exists_one_add_norm_sq_le_of_mem_tsupport_enlargedLittlewoodPaley (L : �
           rw [pow_add]
           ring
 
-/-- On the support of the enlarged cutoff `Ψⱼ`, every power `(1 + ‖ξ‖ ^ 2) ^ (t / 2)` is bounded by
-a constant independent of `j` times `(2^j) ^ t`, as on the support of `ψⱼ`
-(`exists_one_add_norm_sq_rpow_le_of_mem_tsupport_inhomogeneousLittlewoodPaley`). -/
+/-- On the support of the enlarged cutoff $`\Psi_j`, every power $`(1 + \|\xi\|^2)^{t / 2}` is
+bounded by a constant independent of $`j` times $`(2^j)^t`, as on the support of $`\psi_j`
+({name}`exists_one_add_norm_sq_rpow_le_of_mem_tsupport_inhomogeneousLittlewoodPaley`). -/
 theorem exists_one_add_norm_sq_rpow_le_of_mem_tsupport_enlargedLittlewoodPaley (L : ℕ) (t : ℝ) :
     ∃ c, 0 ≤ c ∧ ∀ (j : ℕ) (ξ : E), ξ ∈ tsupport (φ.enlargedLittlewoodPaley L j) →
       (1 + ‖ξ‖ ^ 2) ^ (t / 2) ≤ c * ((2 : ℝ) ^ j) ^ t := by
@@ -273,8 +285,9 @@ theorem exists_one_add_norm_sq_rpow_le_of_mem_tsupport_enlargedLittlewoodPaley (
       _ = a ^ (t / 2) * ((2 ^ j) ^ 2) ^ (t / 2) := Real.mul_rpow ha.le hN.le
       _ ≤ _ := by gcongr; exact le_max_left _ _
 
-/-- Every enlarged cutoff `Ψⱼ` takes values in `[-1, 1]`: it is the difference
-`φ (2^{1-j-L} ξ) - φ (2^{L-j} ξ)` of two values of `φ`, the second one absent for `j < L`. -/
+/-- Every enlarged cutoff $`\Psi_j` takes values in $`[-1, 1]`: it is the difference
+$`\varphi (2^{1-j-L} \xi) - \varphi (2^{L-j} \xi)` of two values of {lean}`φ`, the second one absent
+for $`j < L`. -/
 theorem abs_enlargedLittlewoodPaley_le_one (L j : ℕ) (ξ : E) :
     |φ.enlargedLittlewoodPaley L j ξ| ≤ 1 := by
   -- The partial sums `∑_{k < N} ψₖ` of the partition take values in `[0, 1]`.
@@ -293,10 +306,10 @@ theorem abs_enlargedLittlewoodPaley_le_one (L j : ℕ) (ξ : E) :
   · rw [Finset.Ico_eq_empty (by omega), Finset.sum_empty, abs_zero]
     exact zero_le_one
 
-/-- **Bounded sum of squares of the enlarged cutoffs.** For every width `L` there is `L'` with
-`∑ⱼ Ψⱼ ξ ² ≤ L'` for every `ξ`, over any finite set of indices: if the pieces whose indices differ
-by at least `L₀` have disjoint supports, then `Ψⱼ Ψₖ = 0` for `k ≥ j + 2L + L₀`, and every `Ψⱼ`
-lies in `[-1, 1]`. -/
+/-- *Bounded sum of squares of the enlarged cutoffs.* For every width {lean}`L` there is $`L'` with
+$`\sum_j \Psi_j(\xi)^2 \le L'` for every $`\xi`, over any finite set of indices: if the pieces whose
+indices differ by at least $`L_0` have disjoint supports, then $`\Psi_j \Psi_k = 0` for
+$`k \ge j + 2L + L_0`, and every $`\Psi_j` lies in $`[-1, 1]`. -/
 theorem exists_sum_sq_enlargedLittlewoodPaley_le (L : ℕ) :
     ∃ L' : ℕ, ∀ (s : Finset ℕ) (ξ : E), ∑ j ∈ s, φ.enlargedLittlewoodPaley L j ξ ^ 2 ≤ L' := by
   obtain ⟨L₀, hL₀⟩ := φ.exists_inhomogeneousLittlewoodPaley_mul_eq_zero φ
@@ -334,8 +347,8 @@ theorem hasTemperateGrowth_ofReal_enlargedLittlewoodPaley (L j : ℕ) :
     (fun ξ ↦ (φ.enlargedLittlewoodPaley L j ξ : ℂ)).HasTemperateGrowth := by
   fun_prop
 
-/-- **Derivative bounds for the enlarged cutoffs.** The `k`-th derivative of `Ψⱼ` is bounded by
-`B / 2^{jk}`, with `B` independent of `j`. -/
+/-- *Derivative bounds for the enlarged cutoffs.* The {lean}`k`-th derivative of $`\Psi_j` is
+bounded by $`B / 2^{jk}`, with $`B` independent of $`j`. -/
 theorem exists_norm_iteratedFDeriv_enlargedLittlewoodPaley_le (L k : ℕ) :
     ∃ B, 0 ≤ B ∧ ∀ (j : ℕ) (ξ : E),
       ‖iteratedFDeriv ℝ k (φ.enlargedLittlewoodPaley L j) ξ‖ ≤ B / (2 ^ j) ^ k := by

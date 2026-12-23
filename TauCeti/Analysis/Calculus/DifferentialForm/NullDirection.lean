@@ -9,36 +9,41 @@ public import Mathlib.Analysis.Calculus.DifferentialForm.Basic
 public import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Calculus.DifferentialForm.Const
 import TauCeti.Analysis.Calculus.DifferentialForm.LieDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed differential forms are constant along their null directions
 
-Let `ω` be a differential form of positive degree on a normed space `E`. A vector `w` is a
-*null direction* of `ω` at `y` when `ω_y(w, v₁, …, vₖ) = 0` for all `vᵢ`. If `w` is a null
-direction of `ω` at every point near `x` and `dω_x = 0`, then `ω` does not change to first order
-in the direction `w`: `Dω_x(w) = 0` (`TauCeti.fderiv_apply_eq_zero_of_extDeriv_eq_zero`).
-Indeed, for the constant vector field `w`, Cartan's formula `L_w ω = ι_w dω + d ι_w ω`
-(`TauCeti.lieDerivForm_eq_curryLeft_extDeriv_add`) has left side `Dω_x(w)`, the term `ι_w dω`
-vanishes at `x`, and `ι_w ω` vanishes near `x`, so its exterior derivative vanishes at `x`.
+Let $`\omega` be a differential form of positive degree on a normed space $`E`. A vector $`w` is a
+_null direction_ of $`\omega` at $`y` when $`\omega_y(w, v_1, \ldots, v_k) = 0` for all $`v_i`. If
+$`w` is a null direction of $`\omega` at every point near $`x` and $`d\omega_x = 0`, then $`\omega`
+does not change to first order in the direction $`w`: $`D\omega_x(w) = 0`
+({forward}`TauCeti.fderiv_apply_eq_zero_of_extDeriv_eq_zero`). Indeed, for the constant vector field
+$`w`, Cartan's formula $`L_w \omega = \iota_w d\omega + d \iota_w \omega`
+({name}`TauCeti.lieDerivForm_eq_curryLeft_extDeriv_add`) has left side $`D\omega_x(w)`, the term
+$`\iota_w d\omega` vanishes at $`x`, and $`\iota_w \omega` vanishes near $`x`, so its exterior
+derivative vanishes at $`x`.
 
-Integrating along segments: if `ω` is closed on an open convex set `s`, and every vector of a
-subspace `K` is a null direction of `ω` at every point of `s`, then `ω` takes the same value at
-two points of `s` whose difference lies in `K`
-(`Convex.eq_of_extDeriv_eq_zero_of_sub_mem`). In submersion charts, where `K` is the kernel of the
-projection, this says that a closed form whose null directions contain the vertical vectors is
-locally constant along the fibres; that is the local step in descending such forms to the base of
-a submersion with connected fibres.
+Integrating along segments: if $`\omega` is closed on an open convex set $`s`, and every vector of a
+subspace $`K` is a null direction of $`\omega` at every point of $`s`, then $`\omega` takes the same
+value at two points of $`s` whose difference lies in $`K`
+({forward}`Convex.eq_of_extDeriv_eq_zero_of_sub_mem`). In submersion charts, where $`K` is the
+kernel of the projection, this says that a closed form whose null directions contain the vertical
+vectors is locally constant along the fibres; that is the local step in descending such forms to the
+base of a submersion with connected fibres.
 
 ## Main results
 
-* `TauCeti.fderiv_apply_eq_zero_of_extDeriv_eq_zero`: a closed form does not change to first
-  order along a direction that is null for it near the point.
-* `Convex.eq_of_extDeriv_eq_zero_of_sub_mem`: on an open convex set, a closed form is constant
-  along a subspace of null directions.
+* {forward}`TauCeti.fderiv_apply_eq_zero_of_extDeriv_eq_zero`: a closed form does not change to
+  first order along a direction that is null for it near the point.
+* {forward}`Convex.eq_of_extDeriv_eq_zero_of_sub_mem`: on an open convex set, a closed form is
+  constant along a subspace of null directions.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Proposition 14.32 (the coordinate formula for the exterior derivative) and
   Theorem 14.35 (Cartan's formula).
 -/
@@ -53,10 +58,10 @@ namespace TauCeti
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {k : ℕ}
 
-/-- **A closed form does not change along its null directions.** If `w` is a null direction of
-the differential form `ω` at every point near `x`, that is `ω_y(w, v₁, …) = 0`, and the exterior
-derivative of `ω` vanishes at `x`, then the derivative of `ω` at `x` in the direction `w` is
-zero. -/
+/-- *A closed form does not change along its null directions.* If {lean}`w` is a null direction of
+the differential form {lean}`ω` at every point near {lean}`x`, that is
+$`\omega_y(w, v_1, \ldots) = 0`, and the exterior derivative of {lean}`ω` vanishes at {lean}`x`,
+then the derivative of {lean}`ω` at {lean}`x` in the direction {lean}`w` is zero. -/
 theorem fderiv_apply_eq_zero_of_extDeriv_eq_zero {ω : E → E [⋀^Fin (k + 1)]→L[𝕜] F} {x w : E}
     (hω : DifferentiableAt 𝕜 ω x) (hd : extDeriv ω x = 0)
     (hw : ∀ᶠ y in 𝓝 x, ∀ v : Fin k → E, ω y (Fin.cons w v) = 0) :
@@ -75,10 +80,10 @@ end TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {k : ℕ} {ω : E → E [⋀^Fin (k + 1)]→L[ℝ] F}
 
-/-- **A closed form is constant along a subspace of null directions.** Let `ω` be a differential
-form, differentiable and closed on an open convex set `s`, such that every vector of a subspace `K`
-is a null direction of `ω` at every point of `s`. Then `ω` takes the same value at any two points
-of `s` whose difference lies in `K`. -/
+/-- *A closed form is constant along a subspace of null directions.* Let {lean}`ω` be a differential
+form, differentiable and closed on an open convex set {lean}`s`, such that every vector of a
+subspace {lean}`K` is a null direction of {lean}`ω` at every point of {lean}`s`. Then {lean}`ω`
+takes the same value at any two points of {lean}`s` whose difference lies in {lean}`K`. -/
 theorem Convex.eq_of_extDeriv_eq_zero_of_sub_mem {s : Set E} (hsc : Convex ℝ s) (hs : IsOpen s)
     (hω : DifferentiableOn ℝ ω s) (hd : ∀ x ∈ s, extDeriv ω x = 0) {K : Submodule ℝ E}
     (hK : ∀ x ∈ s, ∀ w ∈ K, ∀ v : Fin k → E, ω x (Fin.cons w v) = 0) {x y : E} (hx : x ∈ s)

@@ -8,23 +8,28 @@ module
 public import TauCeti.Analysis.Calculus.ACL.Basic
 import Mathlib.Topology.GDelta.MetrizableSpace
 import TauCeti.Topology.UrysohnsLemma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurability of the formal derivative on an open set
 
-Let `Ω ⊆ ℝⁿ` be open and `F` a real Banach space. If `u : ℝⁿ → F` is continuous on `Ω`, its formal
-derivative `u'` (`TauCeti.formalDeriv`) is almost everywhere strongly measurable on `Ω` for every
-measure on `ℝⁿ` (`ContinuousOn.aestronglyMeasurable_formalDeriv`); in particular this holds for
-every map `ACL` on `Ω` (`TauCeti.IsACLOn.aestronglyMeasurable_formalDeriv`). This generalises
-`Continuous.stronglyMeasurable_formalDeriv` from maps continuous on all of `ℝⁿ` to maps
-continuous on an open set.
+Let $`\Omega \subseteq \mathbb{R}^n` be open and $`F` a real Banach space. If
+$`u : \mathbb{R}^n \to F` is continuous on $`\Omega`, its formal derivative $`u'`
+({name}`TauCeti.formalDeriv`) is almost everywhere strongly measurable on $`\Omega` for every
+measure on $`\mathbb{R}^n` ({forward}`ContinuousOn.aestronglyMeasurable_formalDeriv`); in particular
+this holds for every map ACL ({name}`TauCeti.IsACLOn`) on $`\Omega`
+({forward}`TauCeti.IsACLOn.aestronglyMeasurable_formalDeriv`). This generalises
+{name}`Continuous.stronglyMeasurable_formalDeriv` from maps continuous on all of $`\mathbb{R}^n` to
+maps continuous on an open set.
 
-The proof writes `Ω` as the union of countably many open sets `Vₖ` whose closures lie in `Ω`
-(`Disjoint.hasSeparatingCover_closed_gdelta_right`, as `Ωᶜ` is closed and hence Gδ). On the
-closure of `Vₖ`, `u` agrees with a map continuous on all of `ℝⁿ`, its product with a Urysohn cutoff
-(`ContinuousOn.exists_continuous_eqOn_of_isClosed`, which holds in any normal space). The formal
-derivatives of the two maps agree on `Vₖ` because the formal derivative depends only on germs
-(`Filter.EventuallyEq.formalDeriv_eq`).
+The proof writes $`\Omega` as the union of countably many open sets $`V_k` whose closures lie in
+$`\Omega` ({name}`Disjoint.hasSeparatingCover_closed_gdelta_right`, as $`\Omega^c` is closed and
+hence Gδ). On the closure of $`V_k`, $`u` agrees with a map continuous on all of $`\mathbb{R}^n`,
+its product with a Urysohn cutoff ({name}`ContinuousOn.exists_continuous_eqOn_of_isClosed`, which
+holds in any normal space). The formal derivatives of the two maps agree on $`V_k` because the
+formal derivative depends only on germs ({name}`Filter.EventuallyEq.formalDeriv_eq`).
 -/
 
 public section
@@ -39,8 +44,9 @@ variable {n : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {u : EuclideanSpace ℝ (Fin n) → F} {Ω : Set (EuclideanSpace ℝ (Fin n))}
   {μ : Measure (EuclideanSpace ℝ (Fin n))}
 
-/-- **Measurability of the formal derivative.** If `u` is continuous on an open set `Ω`, the formal
-derivative of `u` is almost everywhere strongly measurable on `Ω` with respect to any measure. -/
+/-- *Measurability of the formal derivative.* If {lean}`u` is continuous on an open set {lean}`Ω`,
+the formal derivative of {lean}`u` is almost everywhere strongly measurable on {lean}`Ω` with
+respect to any measure. -/
 theorem _root_.ContinuousOn.aestronglyMeasurable_formalDeriv [CompleteSpace F]
     (hu : ContinuousOn u Ω) (hΩ : IsOpen Ω) :
     AEStronglyMeasurable (formalDeriv u) (μ.restrict Ω) := by
@@ -61,8 +67,8 @@ theorem _root_.ContinuousOn.aestronglyMeasurable_formalDeriv [CompleteSpace F]
   exact (hg.stronglyMeasurable_formalDeriv.aestronglyMeasurable).congr
     ((ae_restrict_mem (hV k).1.measurableSet).mono heq)
 
-/-- The formal derivative of a map `ACL` on an open set `Ω` is almost everywhere strongly
-measurable on `Ω` with respect to any measure. -/
+/-- The formal derivative of a map ACL ({name}`TauCeti.IsACLOn`) on an open set {lean}`Ω` is almost
+everywhere strongly measurable on {lean}`Ω` with respect to any measure. -/
 theorem IsACLOn.aestronglyMeasurable_formalDeriv [CompleteSpace F] (hu : IsACLOn u Ω)
     (hΩ : IsOpen Ω) : AEStronglyMeasurable (formalDeriv u) (μ.restrict Ω) :=
   hu.continuousOn.aestronglyMeasurable_formalDeriv hΩ

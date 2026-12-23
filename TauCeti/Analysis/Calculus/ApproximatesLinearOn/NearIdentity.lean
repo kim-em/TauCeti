@@ -16,34 +16,38 @@ import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Calculus.ContDiff.Cutoff
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Geometry.Manifold.Diffeomorph.Perturbation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Families of maps near the identity as families of homeomorphisms
 
-Let `F (x, p)` be a family of maps of a finite-dimensional real normed space `E`, depending on a
-parameter `p` in another finite-dimensional real normed space, smooth jointly in `(x, p)` on an
-open set, and equal to the identity near a compact set `L` at the parameter `p₀`. For parameters
-near `p₀` the maps `F (·, p)` are then close to the identity on `L`, together with their
-derivatives. This file replaces them by a family of global homeomorphisms `κ p` of `E`, defined
-for every parameter (`TauCeti.exists_homeomorph_family_eq_of_eventually_eq_id`):
+Let $`F(x, p)` be a family of maps of a finite-dimensional real normed space $`E`, depending on a
+parameter $`p` in another finite-dimensional real normed space, smooth jointly in $`(x, p)` on an
+open set, and equal to the identity near a compact set $`L` at the parameter $`p_0`. For parameters
+near $`p_0` the maps $`F (\cdot, p)` are then close to the identity on $`L`, together with their
+derivatives. This file replaces them by a family of global homeomorphisms $`\kappa p` of $`E`,
+defined for every parameter ({forward}`TauCeti.exists_homeomorph_family_eq_of_eventually_eq_id`):
 
-* `κ p` agrees with `F (·, p)` on `L` for every `p` near `p₀`;
-* `(x, p) ↦ κ p x` is smooth, every `(κ p)⁻¹` is smooth, and `(z, p) ↦ (κ p)⁻¹ z` is continuous;
-* every `κ p` moves points by at most a prescribed `ε > 0`;
-* every derivative of every `κ p` is invertible, and so is every averaged derivative
-  `∫₀¹ Dκ_p(y + t (x - y)) dt` (`hadamardFactor`).
+* $`\kappa p` agrees with $`F (\cdot, p)` on $`L` for every $`p` near $`p_0`;
+* $`(x, p) \mapsto \kappa p x` is smooth, every $`(\kappa p)^{-1}` is smooth, and
+  $`(z, p) \mapsto (\kappa p)^{-1} z` is continuous;
+* every $`\kappa p` moves points by at most a prescribed $`\varepsilon > 0`;
+* every derivative of every $`\kappa p` is invertible, and so is every averaged derivative
+  $`\int_0^1 D\kappa_p(y + t (x - y)) \, dt` ({name}`hadamardFactor`).
 
 This is how a smooth family of changes of coordinates between open sets, such as the transition
 maps of charts moved by a smooth group action near a fixed group element, is fed to theorems
 stated for families of global homeomorphisms.
 
-The construction is `κ p x = x + θ(p) χ(x) (F (x, p) - x)`, with smooth cutoffs `χ` equal to `1`
-on `L` and `θ` equal to `1` near `p₀`. By compactness of the support of `χ`, the deviation
-`χ(x) (F (x, p) - x)` and its derivative in `x` are uniformly small for `p` near `p₀`, where `θ`
-is supported. A perturbation of the identity by a map that is `1 / 2`-Lipschitz is a homeomorphism
-(`LipschitzWith.idAddHomeomorph`), with smooth inverse when the perturbation is smooth
-(`LipschitzWith.contDiff_idAddHomeomorph_symm`), and inverses depending continuously on the
-parameter (`LipschitzWith.continuous_idAddHomeomorph_symm`).
+The construction is $`\kappa p x = x + \theta(p) \chi(x) (F (x, p) - x)`, with smooth cutoffs
+$`\chi` equal to $`1` on $`L` and $`\theta` equal to $`1` near $`p_0`. By compactness of the support
+of $`\chi`, the deviation $`\chi(x) (F (x, p) - x)` and its derivative in $`x` are uniformly small
+for $`p` near $`p_0`, where $`\theta` is supported. A perturbation of the identity by a map that is
+$`1 / 2`-Lipschitz is a homeomorphism ({name}`LipschitzWith.idAddHomeomorph`), with smooth inverse
+when the perturbation is smooth ({name}`LipschitzWith.contDiff_idAddHomeomorph_symm`), and inverses
+depending continuously on the parameter ({name}`LipschitzWith.continuous_idAddHomeomorph_symm`).
 -/
 
 public section
@@ -59,9 +63,9 @@ variable {E P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 namespace TauCeti
 
 omit [FiniteDimensional ℝ P] in
-/-- The deviation `χ(x) (F (x, p) - x)` from the identity, cut off by `χ` equal to `1` on `L`: it is
-smooth for `p` in an open neighbourhood `V` of `p₀`, equals `F (x, p) - x` on `L`, vanishes at
-`p₀` and vanishes off a compact set `K`. -/
+/-- The deviation $`\chi(x) (F (x, p) - x)` from the identity, cut off by $`\chi` equal to $`1` on
+{lean}`L`: it is smooth for $`p` in an open neighbourhood $`V` of {lean}`p₀`, equals $`F(x, p) - x`
+on {lean}`L`, vanishes at {lean}`p₀` and vanishes off a compact set $`K`. -/
 private theorem exists_contDiffAt_cutoff_deviation {F : E × P → E} {O : Set (E × P)}
     (hO : IsOpen O) (hF : ContDiffOn ℝ ∞ F O) {L : Set E} (hL : IsCompact L) {p₀ : P}
     (hLO : ∀ x ∈ L, (x, p₀) ∈ O) (hF₀ : ∀ᶠ x in 𝓝ˢ L, F (x, p₀) = x) :
@@ -97,8 +101,9 @@ private theorem exists_contDiffAt_cutoff_deviation {F : E × P → E} {O : Set (
     · simp [hχK x hx]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ P] in
-/-- A family `G (x, p)` smooth for `p` near `p₀`, vanishing at `p₀` and off a compact set of `x`, is
-small together with its derivative in `x`, uniformly in `x`, for `p` near `p₀`. -/
+/-- A family $`G(x, p)` smooth for $`p` near {lean}`p₀`, vanishing at {lean}`p₀` and off a compact
+set of $`x`, is small together with its derivative in $`x`, uniformly in $`x`, for $`p` near
+{lean}`p₀`. -/
 private theorem eventually_forall_norm_le_and_norm_fderiv_le {G : E × P → E} {V : Set P}
     (hV : IsOpen V) {p₀ : P} (hp₀ : p₀ ∈ V) (hG : ∀ q, q.2 ∈ V → ContDiffAt ℝ ∞ G q)
     {K : Set E} (hK : IsCompact K) (hG₀ : ∀ x, G (x, p₀) = 0) (hGK : ∀ p, ∀ x ∉ K, G (x, p) = 0)
@@ -133,11 +138,12 @@ private theorem eventually_forall_norm_le_and_norm_fderiv_le {G : E × P → E} 
   · exact ⟨(hp x hx).1.le, (hp x hx).2.le⟩
   · simp [hGK p x hx, hDK p x hx, hε.le]
 
-/-- **A smooth perturbation of the identity.** Under the hypotheses of
-`TauCeti.exists_homeomorph_family_eq_of_eventually_eq_id`, there are a neighbourhood `W` of `p₀`
-and a smooth `h : E × P → E` equal to `F (x, p) - x` for `x ∈ L` and `p ∈ W`, of norm at most `ε`
-and with derivative in `x` of norm at most `1 / 2` everywhere: the deviation of
-`exists_contDiffAt_cutoff_deviation` cut off in `p` near `p₀`. -/
+/-- *A smooth perturbation of the identity.* Under the hypotheses of
+{forward}`TauCeti.exists_homeomorph_family_eq_of_eventually_eq_id`, there are a neighbourhood $`W`
+of {lean}`p₀` and a smooth $`h : E \times P \to E` equal to $`F(x, p) - x` for $`x \in L` and
+$`p \in W`, of norm at most {lean}`ε` and with derivative in $`x` of norm at most $`1 / 2`
+everywhere: the deviation of {name}`exists_contDiffAt_cutoff_deviation` cut off in $`p` near
+{lean}`p₀`. -/
 private theorem exists_contDiff_perturbation {F : E × P → E} {O : Set (E × P)}
     (hO : IsOpen O) (hF : ContDiffOn ℝ ∞ F O) {L : Set E} (hL : IsCompact L) {p₀ : P}
     (hLO : ∀ x ∈ L, (x, p₀) ∈ O) (hF₀ : ∀ᶠ x in 𝓝ˢ L, F (x, p₀) = x) {ε : ℝ} (hε : 0 < ε) :
@@ -177,13 +183,14 @@ private theorem exists_contDiff_perturbation {F : E × P → E} {O : Set (E × P
       exact (mul_le_of_le_one_left (norm_nonneg _) (hθI p).2).trans ((hV'sub hp).1 x).2
     · simp [hθ0 p hp]
 
-/-- **A family of maps near the identity agrees with a family of homeomorphisms.** Let `F` be
-smooth on an open set `O` of `E × P`, let `L` be a compact subset of `E` with `L × {p₀} ⊆ O`, and
-assume `F (x, p₀) = x` for `x` near `L`. For every `ε > 0` there are a neighbourhood `W` of `p₀`
-and homeomorphisms `κ p` of `E`, for all `p : P`, such that `(x, p) ↦ κ p x` is smooth, every
-`(κ p)⁻¹` is smooth, `(z, p) ↦ (κ p)⁻¹ z` is continuous, `κ p = F (·, p)` on `L` for `p ∈ W`,
-every `κ p` moves points by at most `ε`, and all derivatives and averaged derivatives of every
-`κ p` are invertible. -/
+/-- *A family of maps near the identity agrees with a family of homeomorphisms.* Let {lean}`F` be
+smooth on an open set {lean}`O` of $`E \times P`, let {lean}`L` be a compact subset of {lean}`E`
+with {lean}`L ×ˢ {p₀} ⊆ O`, and assume $`F (x, p_0) = x` for $`x` near {lean}`L`. For every
+$`\varepsilon > 0` there are a neighbourhood $`W` of {lean}`p₀` and homeomorphisms $`\kappa p` of
+{lean}`E`, for all $`p : P`, such that $`(x, p) \mapsto \kappa p x` is smooth, every
+$`(\kappa p)^{-1}` is smooth, $`(z, p) \mapsto (\kappa p)^{-1} z` is continuous,
+$`\kappa p = F (\cdot, p)` on {lean}`L` for $`p \in W`, every $`\kappa p` moves points by at most
+{lean}`ε`, and all derivatives and averaged derivatives of every $`\kappa p` are invertible. -/
 theorem exists_homeomorph_family_eq_of_eventually_eq_id {F : E × P → E} {O : Set (E × P)}
     (hO : IsOpen O) (hF : ContDiffOn ℝ ∞ F O) {L : Set E} (hL : IsCompact L) {p₀ : P}
     (hLO : ∀ x ∈ L, (x, p₀) ∈ O) (hF₀ : ∀ᶠ x in 𝓝ˢ L, F (x, p₀) = x) {ε : ℝ} (hε : 0 < ε) :

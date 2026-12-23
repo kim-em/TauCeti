@@ -26,105 +26,118 @@ import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition.Radial
 import TauCeti.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth cutoffs for compact subsets
 
-This module provides smooth, compactly supported cutoffs for compact subsets of a
-finite-dimensional real normed space. The cutoff is equal to one on a neighborhood of the compact
-set and has topological support in a prescribed open set, which is the localization step used for
-compact exhaustions in domain arguments; between the sublevel sets `{ν ≤ a}` and `{ν ≥ b}` of a
-continuous function with compact sublevel set `{ν ≤ a}` it gives a cutoff whose derivative vanishes
-where `ν > b` (`IsCompact.exists_contDiff_cutoff_sublevel`), and its complement `1 - ψ` is a
-cutoff onto `{ν ≥ b}` vanishing near `{ν ≤ a}` (`IsCompact.exists_contDiff_cutoff_superlevel`).
-A compact set covered by open sets
-carries a finite smooth partition of unity by nonnegative compactly supported functions, each with
+This module provides smooth, compactly supported cutoffs for compact subsets of a finite-dimensional
+real normed space. The cutoff is equal to one on a neighborhood of the compact set and has
+topological support in a prescribed open set, which is the localization step used for compact
+exhaustions in domain arguments; between the sublevel sets $`\{\nu \le a\}` and $`\{\nu \ge b\}` of
+a continuous function with compact sublevel set $`\{\nu \le a\}` it gives a cutoff whose derivative
+vanishes where $`\nu > b` ({forward}`IsCompact.exists_contDiff_cutoff_sublevel`), and its complement
+$`1 - \psi` is a cutoff onto $`\{\nu \ge b\}` vanishing near $`\{\nu \le a\}`
+({forward}`IsCompact.exists_contDiff_cutoff_superlevel`). A compact set covered by open sets carries
+a finite smooth partition of unity by nonnegative compactly supported functions, each with
 topological support in a member of the cover, whose sum is at most one everywhere and one on the
-compact set (`IsCompact.exists_contDiff_tsupport_subset_finset_sum_eq_one`). Taking differences of
-consecutive cutoffs along a compact exhaustion gives a nonnegative decomposition of unity of an
-open set by compactly supported smooth functions, with partial sums at most one, together with
-cutoffs equal to one on their supports which are locally finite in the open set
-(`IsOpen.exists_contDiff_decomposition_cutoff`); this is the gluing device for global
-approximation on a domain. Multiplying by a cutoff turns a
-function which is `C^k` on an open set containing its support into a `C^k` function on the whole
-space (`ContDiffOn.contDiff_smul_of_tsupport_subset`). In particular a function `C^k` on `U × G`
-agrees, at positions near a compact subset of `U`, with a function `C^k` on the whole product
-which keeps its periods in the second coordinate
-(`ContDiffOn.exists_contDiff_eventually_eq_prod_univ`). On a set where the cutoff is one nearby the
-`Lᵖ` norm of the derivative of a function is at most that of its cut-off version
-(`TauCeti.eLpNorm_fderiv_restrict_le_of_subset_interior`), and a `C¹` cutoff supported in `P`
-multiplies a map dominated with its derivative by a jet `J` into a map whose derivative is bounded
-in `Lᵖ` by `J` on `P` (`TauCeti.eLpNorm_fderiv_smul_le_of_tsupport_subset`). Locally finite sums
-of smooth functions are smooth (`Finset.contDiffAt_tsum_of_eventually_eq_zero`). In particular the
-integer translates `(x, t) ↦ f (x, t + n)` of a compactly supported map are locally finite
-(`TauCeti.exists_finset_eventually_eq_zero_add_intCast`), so its periodization `Σₙ f (x, t + n)`
-is `C^k` when `f` is (`TauCeti.contDiff_tsum_add_intCast`); it has period one in `t`
-(`TauCeti.periodic_tsum_add_intCast`), and when `f` is supported in `E × (0, 1)` it vanishes for
-`x` outside a compact set and agrees with `f` near `E × (0, 1)`
-(`TauCeti.exists_contDiff_periodic_eventuallyEq`). A compactly supported `C¹`
-function is bounded and Hölder continuous with every exponent at most one
-(`ContDiff.exists_holderWith_and_norm_le_of_hasCompactSupport`); for a `C³` function one constant
-bounds it, its first two derivatives and their Hölder constants uniformly over all translates
-(`ContDiff.exists_forall_holderWith_translate_and_norm_le_of_hasCompactSupport`). In particular,
-for radii `ρ < R` the translates of one cutoff give cutoffs between `closedBall x₀ ρ` and
-`ball x₀ R` about every centre `x₀` with such a common constant
-(`TauCeti.exists_forall_contDiff_cutoff_holderWith_and_norm_le`).
+compact set ({forward}`IsCompact.exists_contDiff_tsupport_subset_finset_sum_eq_one`). Taking
+differences of consecutive cutoffs along a compact exhaustion gives a nonnegative decomposition of
+unity of an open set by compactly supported smooth functions, with partial sums at most one,
+together with cutoffs equal to one on their supports which are locally finite in the open set
+({forward}`IsOpen.exists_contDiff_decomposition_cutoff`); this is the gluing device for global
+approximation on a domain. Multiplying by a cutoff turns a function which is $`C^k` on an open set
+containing its support into a $`C^k` function on the whole space
+({forward}`ContDiffOn.contDiff_smul_of_tsupport_subset`). In particular a function $`C^k` on
+$`U \times G` agrees, at positions near a compact subset of $`U`, with a function $`C^k` on the
+whole product which keeps its periods in the second coordinate
+({forward}`ContDiffOn.exists_contDiff_eventually_eq_prod_univ`). On a set where the cutoff is one
+nearby the $`L^p` norm of the derivative of a function is at most that of its cut-off version
+({forward}`TauCeti.eLpNorm_fderiv_restrict_le_of_subset_interior`), and a $`C^1` cutoff supported in
+$`P` multiplies a map dominated with its derivative by a jet $`J` into a map whose derivative is
+bounded in $`L^p` by $`J` on $`P` ({forward}`TauCeti.eLpNorm_fderiv_smul_le_of_tsupport_subset`).
+Locally finite sums of smooth functions are smooth
+({name}`Finset.contDiffAt_tsum_of_eventually_eq_zero`). In particular the integer translates
+$`(x, t) \mapsto f (x, t + n)` of a compactly supported map are locally finite
+({forward}`TauCeti.exists_finset_eventually_eq_zero_add_intCast`), so its periodization
+$`\Sigma_n f (x, t + n)` is $`C^k` when $`f` is ({forward}`TauCeti.contDiff_tsum_add_intCast`); it
+has period one in $`t` ({forward}`TauCeti.periodic_tsum_add_intCast`), and when $`f` is supported in
+$`E \times (0, 1)` it vanishes for $`x` outside a compact set and agrees with $`f` near
+$`E \times (0, 1)` ({forward}`TauCeti.exists_contDiff_periodic_eventuallyEq`). A compactly supported
+$`C^1` function is bounded and Hölder continuous with every exponent at most one
+({forward}`ContDiff.exists_holderWith_and_norm_le_of_hasCompactSupport`); for a $`C^3` function one
+constant bounds it, its first two derivatives and their Hölder constants uniformly over all
+translates
+({forward}`ContDiff.exists_forall_holderWith_translate_and_norm_le_of_hasCompactSupport`). In
+particular, for radii $`\rho < R` the translates of one cutoff give cutoffs between
+$`\operatorname{closedBall}(x_0, \rho)` and $`\operatorname{ball}(x_0, R)` about every centre $`x_0`
+with such a common constant
+({forward}`TauCeti.exists_forall_contDiff_cutoff_holderWith_and_norm_le`).
 
-The cutoff of a compact set also comes in a form that is eventually equal to one near every point
-of the set (`IsCompact.exists_contDiff_cutoff_eventuallyEq_one`) and in a form whose value and
-gradient are bounded by a common constant (`IsCompact.exists_contDiff_cutoff_with_bounds`; for a
-given compactly supported `C¹` function, `ContDiff.exists_abs_le_and_norm_gradient_le`). Through a
-continuous map `κ`, a compactly supported `φ` has such a cutoff `θ` with `θ ∘ κ = 1` near the
-support of `φ` (`HasCompactSupport.exists_contDiff_eventually_comp_eq_one`). A bilinear
-product `L (f x) (g x)` is globally `C^k` when `g` is supported inside an open set on which `f` and
-`g` are `C^k` (`ContinuousLinearMap.contDiff_of_tsupport_subset_right`), and satisfies the usual
-derivative rule when `g` is differentiable and `f` is differentiable on that set
-(`ContinuousLinearMap.fderiv_of_tsupport_subset_right`). A compact set disjoint from a closed set
-has a smooth compactly supported Urysohn function, equal to one exactly on the compact set and
-vanishing on the closed one (`IsCompact.exists_contDiff_hasCompactSupport_eq_one_iff`).
+The cutoff of a compact set also comes in a form that is eventually equal to one near every point of
+the set ({forward}`IsCompact.exists_contDiff_cutoff_eventuallyEq_one`) and in a form whose value and
+gradient are bounded by a common constant ({forward}`IsCompact.exists_contDiff_cutoff_with_bounds`;
+for a given compactly supported $`C^1` function,
+{forward}`ContDiff.exists_abs_le_and_norm_gradient_le`). Through a continuous map $`\kappa`, a
+compactly supported $`\varphi` has such a cutoff $`\theta` with $`\theta \circ \kappa = 1` near the
+support of $`\varphi` ({forward}`HasCompactSupport.exists_contDiff_eventually_comp_eq_one`). A
+bilinear product $`L(f(x), g(x))` is globally $`C^k` when $`g` is supported inside an open set on
+which $`f` and $`g` are $`C^k` ({forward}`ContinuousLinearMap.contDiff_of_tsupport_subset_right`),
+and satisfies the usual derivative rule when $`g` is differentiable and $`f` is differentiable on
+that set ({forward}`ContinuousLinearMap.fderiv_of_tsupport_subset_right`). A compact set disjoint
+from a closed set has a smooth compactly supported Urysohn function, equal to one exactly on the
+compact set and vanishing on the closed one
+({forward}`IsCompact.exists_contDiff_hasCompactSupport_eq_one_iff`).
 
-It also provides radial cutoffs between two concentric closed balls of radii `r < R` whose gradient
-is at most `c / (R - r)` and whose second derivative is at most `c / (R - r)²` for a universal
-constant `c`, the quantitative form needed by iteration arguments over families of balls with
+It also provides radial cutoffs between two concentric closed balls of radii $`r < R` whose gradient
+is at most $`c / (R - r)` and whose second derivative is at most $`c / (R - r)^2` for a universal
+constant $`c`, the quantitative form needed by iteration arguments over families of balls with
 shrinking gaps; on a proper space the outer closed ball can be replaced by an open one, with compact
-support (`TauCeti.exists_forall_contDiff_cutoff_ball`). With such a cutoff of small gradient, an
-angle `θ` rising from `0` to `π / 2` across an annulus gives the IMS-type partition
-`cos² θ + sin² θ = 1` with gradients at most a prescribed `ε`
-(`TauCeti.exists_contDiff_angle_cutoff`). On the line, a smooth cutoff of the identity equals `s` on
-`[-r, r]` and vanishes outside `(-R, R)` (`TauCeti.exists_contDiff_cutoff_id`); in any normed space
-with smooth bumps, a smooth map into `ball x ε` is the identity on `closedBall x r` and constant
-outside `ball x ε` (`TauCeti.exists_contDiff_cutoff_self`). On an inner product
-space, a smooth, even, compactly supported cutoff equals one on the annulus `r ≤ ‖ξ‖ ≤ R` and
-vanishes on the ball of radius `r / 2` (`TauCeti.exists_contDiff_cutoff_annulus`). Smooth plateaus
-supported in `[c - r - 1, c + r + 1]` have `L²` mass at least `2 r` and derivative energy bounded
-independently of `c` and `r` (`TauCeti.exists_forall_contDiff_plateau`). The squared gradient of a
-function supported in a closed ball with bounded gradient there has integral at most the squared
-bound times the volume of the ball
-(`TauCeti.setIntegral_norm_gradient_sq_le_of_tsupport_subset_closedBall`).
+support ({forward}`TauCeti.exists_forall_contDiff_cutoff_ball`). With such a cutoff of small
+gradient, an angle $`\theta` rising from $`0` to $`\pi / 2` across an annulus gives the IMS-type
+partition $`\cos^2 \theta + \sin^2 \theta = 1` with gradients at most a prescribed $`\varepsilon`
+({forward}`TauCeti.exists_contDiff_angle_cutoff`). On the line, a smooth cutoff of the identity
+equals $`s` on $`[-r, r]` and vanishes outside $`(-R, R)`
+({forward}`TauCeti.exists_contDiff_cutoff_id`); in any normed space with smooth bumps, a smooth map
+into $`\operatorname{ball}(x, \varepsilon)` is the identity on $`\operatorname{closedBall}(x, r)`
+and constant outside $`\operatorname{ball}(x, \varepsilon)`
+({forward}`TauCeti.exists_contDiff_cutoff_self`). On an inner product space, a smooth, even,
+compactly supported cutoff equals one on the annulus $`r \le \|\xi\| \le R` and vanishes on the ball
+of radius $`r / 2` ({forward}`TauCeti.exists_contDiff_cutoff_annulus`). Smooth plateaus supported in
+$`[c - r - 1, c + r + 1]` have $`L^2` mass at least $`2 r` and derivative energy bounded
+independently of $`c` and $`r` ({forward}`TauCeti.exists_forall_contDiff_plateau`). The squared
+gradient of a function supported in a closed ball with bounded gradient there has integral at most
+the squared bound times the volume of the ball
+({forward}`TauCeti.setIntegral_norm_gradient_sq_le_of_tsupport_subset_closedBall`).
 
-On a finite-dimensional real normed space, for a constant `C` depending only on the space, every
-ball of radius `r` has a cutoff that is one on it and zero beyond radius `2 r`, with derivative of
-norm at most `C r⁻¹` (`TauCeti.exists_cutoff_fderiv_bound`); on the balls of radius `n + 1` these
-form smooth compactly supported cutoffs tending to one pointwise with derivatives of norm
-`O(1 / n)` (`TauCeti.exists_expanding_cutoff`). For a cutoff `χ` equal to one on the
-closed ball of radius `R` and zero beyond radius `2 R`, with `‖Dχ‖ ≤ A` everywhere, and data `u`
-with `‖x‖ ‖u x‖ ≤ M` for `R ≤ ‖x‖ ≤ 2 R` and `0 ≤ M`, the product `‖Dχ x‖ ‖u x‖` is at most
-`A (M / R)` on the closed ball of radius `2 R` and vanishes outside it
-(`TauCeti.norm_fderiv_mul_norm_le_indicator`).
+On a finite-dimensional real normed space, for a constant $`C` depending only on the space, every
+ball of radius $`r` has a cutoff that is one on it and zero beyond radius $`2 r`, with derivative of
+norm at most $`C r^{-1}` ({forward}`TauCeti.exists_cutoff_fderiv_bound`); on the balls of radius
+$`n + 1` these form smooth compactly supported cutoffs tending to one pointwise with derivatives of
+norm $`O(1 / n)` ({forward}`TauCeti.exists_expanding_cutoff`). For a cutoff $`\chi` equal to one on
+the closed ball of radius $`R` and zero beyond radius $`2 R`, with $`\|D\chi\| \le A` everywhere,
+and data $`u` with $`\|x\| \|u x\| \le M` for $`R \le \|x\| \le 2 R` and $`0 \le M`, the product
+$`\|D\chi(x)\| \|u(x)\|` is at most $`A(M / R)` on the closed ball of radius $`2 R` and vanishes
+outside it ({forward}`TauCeti.norm_fderiv_mul_norm_le_indicator`).
 
-Finally, the space-time cut-offs `(t, x) ↦ χ (s • x) * φ (t, x)` of a function `φ` vanishing outside
-a time interval, for a bump `χ` and a small scale `s`, have compact support
-(`ContDiffBump.hasCompactSupport_cutoff_mul`). Where `φ` is differentiable at `q`, the derivative
-at `q` applied to `(1, w)` is `χ (s • q.2) * φ' (1, w) + φ q * χ' (s • w)`
-(`ContDiffBump.fderiv_cutoff_mul_apply`), where `φ'` and `χ'` are the derivatives at `q` and at
-`s • q.2`. For `‖s‖ ≤ 1` and bounds `C`, `B`, `D` on `‖φ'‖`, `‖φ q‖` and `‖χ'‖`, this expression,
-which is defined without any differentiability, has norm at most `(C + B * D) * (1 + ‖w‖)`
-(`ContDiffBump.norm_cutoff_fderiv_le`). With `φ' (1, w)` and `φ q` replaced by arbitrary reals
-`c` and `d`, it tends to `c` as `s → 0` (`ContDiffBump.tendsto_cutoff_fderiv_add`).
+Finally, the space-time cut-offs $`(t, x) \mapsto \chi(s \cdot x) \cdot \varphi(t, x)` of a function
+$`\varphi` vanishing outside a time interval, for a bump $`\chi` and a small scale $`s`, have
+compact support ({forward}`ContDiffBump.hasCompactSupport_cutoff_mul`). Where $`\varphi` is
+differentiable at $`q`, the derivative at $`q` applied to $`(1, w)` is
+$`\chi(s \cdot q_2) \cdot \varphi'(1, w) + \varphi(q) \cdot \chi'(s \cdot w)`
+({forward}`ContDiffBump.fderiv_cutoff_mul_apply`), where $`\varphi'` and $`\chi'` are the
+derivatives at $`q` and at $`s \cdot q_2`. For $`\|s\| \le 1` and bounds $`C`, $`B`, $`D` on
+$`\|\varphi'\|`, $`\|\varphi q\|` and $`\|\chi'\|`, this expression, which is defined without any
+differentiability, has norm at most $`(C + B \cdot D) \cdot (1 + \|w\|)`
+({forward}`ContDiffBump.norm_cutoff_fderiv_le`). With $`\varphi' (1, w)` and $`\varphi q` replaced
+by arbitrary reals $`c` and $`d`, it tends to $`c` as $`s \to 0`
+({forward}`ContDiffBump.tendsto_cutoff_fderiv_add`).
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §5.2.
+* L. C. Evans, _Partial Differential Equations_, §5.2.
 -/
 
 public section
@@ -139,7 +152,7 @@ variable {E : Type*} [NormedAddCommGroup E]
 /-- A compact set contained in an open set admits a smooth cutoff equal to one on a neighborhood
 of the compact set.
 
-The cutoff takes values in `[0, 1]`, has compact support, and its topological support is contained
+The cutoff takes values in $`[0, 1]`, has compact support, and its topological support is contained
 in the prescribed open set. -/
 theorem _root_.IsCompact.exists_contDiff_cutoff [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {K U : Set E} (hK : IsCompact K) (hU : IsOpen U)
@@ -174,10 +187,10 @@ theorem _root_.IsCompact.exists_contDiff_cutoff [NormedSpace ℝ E] [FiniteDimen
   exact ⟨ψ, hψ_smooth, hψ_range, hψ_eq_one_nhds, hψ_compact, hψ_tsupp⟩
 
 /-- A compact set contained in an open set admits a smooth cutoff that is eventually equal to one
-near every point of the compact set: the form of `IsCompact.exists_contDiff_cutoff` that is used
-pointwise.
+near every point of the compact set: the form of {name}`IsCompact.exists_contDiff_cutoff` that is
+used pointwise.
 
-The cutoff takes values in `[0, 1]`, has compact support, and its topological support is contained
+The cutoff takes values in $`[0, 1]`, has compact support, and its topological support is contained
 in the prescribed open set. -/
 theorem _root_.IsCompact.exists_contDiff_cutoff_eventuallyEq_one [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {K U : Set E} (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) :
@@ -187,10 +200,10 @@ theorem _root_.IsCompact.exists_contDiff_cutoff_eventuallyEq_one [NormedSpace �
   obtain ⟨ψ, hψ, hr, h1, hc, hs⟩ := hK.exists_contDiff_cutoff hU hKU
   exact ⟨ψ, hψ, hr, fun x hx => mem_interior_iff_mem_nhds.1 (h1 hx), hc, hs⟩
 
-/-- **A cutoff seen through a continuous map.** For a compactly supported `φ` on `X` and a
-continuous `κ : X → E`, there is a smooth compactly supported `θ` on `E` with `θ ∘ κ = 1` near
-every point of the support of `φ`: a function on `E` that is composed with `κ` and multiplied by
-`φ` may be cut off by `θ`. -/
+/-- *A cutoff seen through a continuous map.* For a compactly supported {lean}`φ` on {lean}`X` and a
+continuous $`\kappa : X \to E`, there is a smooth compactly supported $`\theta` on {lean}`E` with
+$`\theta \circ \kappa = 1` near every point of the support of {lean}`φ`: a function on {lean}`E`
+that is composed with {lean}`κ` and multiplied by {lean}`φ` may be cut off by $`\theta`. -/
 theorem _root_.HasCompactSupport.exists_contDiff_eventually_comp_eq_one [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {X α : Type*} [TopologicalSpace X] [Zero α] {φ : X → α}
     (hφ : HasCompactSupport φ) {κ : X → E} (hκ : Continuous κ) :
@@ -200,9 +213,9 @@ theorem _root_.HasCompactSupport.exists_contDiff_eventually_comp_eq_one [NormedS
     (hφ.isCompact.image hκ).exists_contDiff_cutoff_eventuallyEq_one isOpen_univ (subset_univ _)
   exact ⟨θ, hθ, hθc, fun x hx ↦ (hκ.tendsto x).eventually (hθ1 _ (mem_image_of_mem κ hx))⟩
 
-/-- **A smooth Urysohn function for a compact set.** If the compact set `s` is disjoint from the
-closed set `t`, there is a compactly supported `C^n` function with values in `[0, 1]` that is equal
-to `1` exactly on `s` and vanishes on `t`. -/
+/-- *A smooth Urysohn function for a compact set.* If the compact set {lean}`s` is disjoint from the
+closed set {lean}`t`, there is a compactly supported $`C^n` function with values in $`[0, 1]` that
+is equal to $`1` exactly on {lean}`s` and vanishes on {lean}`t`. -/
 theorem _root_.IsCompact.exists_contDiff_hasCompactSupport_eq_one_iff [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {n : ℕ∞} {s t : Set E} (hs : IsCompact s) (ht : IsClosed t)
     (hst : Disjoint s t) :
@@ -218,9 +231,10 @@ theorem _root_.IsCompact.exists_contDiff_hasCompactSupport_eq_one_iff [NormedSpa
   · rw [← notMem_support, hfs]
     exact fun h => h.2 hy
 
-/-- **A cutoff between concentric balls with bounded derivatives.** For `r < R` there is a smooth
-`χ` with topological support in `ball 0 R`, equal to `1` near every point of `closedBall 0 r`,
-whose derivatives of order at most `N` are bounded everywhere by a single constant `D`. -/
+/-- *A cutoff between concentric balls with bounded derivatives.* For $`r < R` there is a smooth
+$`\chi` with topological support in $`\operatorname{ball}(0, R)`, equal to $`1` near every point of
+$`\operatorname{closedBall}(0, r)`, whose derivatives of order at most {lean}`N` are bounded
+everywhere by a single constant $`D`. -/
 theorem exists_contDiff_cutoff_closedBall_ball_with_bounds [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] (N : ℕ) {r R : ℝ} (hrR : r < R) :
     ∃ χ : E → ℝ, ∃ D : ℝ, 0 ≤ D ∧ ContDiff ℝ ∞ χ ∧ tsupport χ ⊆ Metric.ball 0 R ∧
@@ -240,10 +254,10 @@ theorem exists_contDiff_cutoff_closedBall_ball_with_bounds [NormedSpace ℝ E]
       norm_zero]
     exact hD
 
-/-- **A cutoff between sublevel sets.** Let `ν : E → ℝ` be continuous with compact sublevel set
-`{ν ≤ a}`, and let `a < b`. There is a smooth function `ψ` with values in `[0, 1]`, equal to `1`
-near every point where `ν ≤ a` and to `0` near every point where `ν ≥ b`, whose derivative
-vanishes wherever `ν > b`. -/
+/-- *A cutoff between sublevel sets.* Let $`\nu : E \to \mathbb{R}` be continuous with compact
+sublevel set $`\{\nu \le a\}`, and let $`a < b`. There is a smooth function $`\psi` with values in
+$`[0, 1]`, equal to $`1` near every point where $`\nu \le a` and to $`0` near every point where
+$`\nu \ge b`, whose derivative vanishes wherever $`\nu > b`. -/
 theorem _root_.IsCompact.exists_contDiff_cutoff_sublevel [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {ν : E → ℝ} {a b : ℝ} (hK : IsCompact {x | ν x ≤ a}) (hν : Continuous ν) (hab : a < b) :
     ∃ ψ : E → ℝ, ContDiff ℝ ∞ ψ ∧ (∀ x, ψ x ∈ Icc 0 1) ∧
@@ -258,11 +272,11 @@ theorem _root_.IsCompact.exists_contDiff_cutoff_sublevel [NormedSpace ℝ E] [Fi
   rw [(hψ0 x hx.le).fderiv_eq]
   simp
 
-/-- **A cutoff between superlevel sets.** Let `ν : E → ℝ` be continuous with compact sublevel set
-`{ν ≤ a}`, and let `a < b`. There is a smooth function `β` with values in `[0, 1]`, equal to `0`
-near every point where `ν ≤ a` and to `1` near every point where `ν ≥ b`, whose derivative
-vanishes wherever `ν > b`. It is `1 - ψ` for the cutoff `ψ` of
-`IsCompact.exists_contDiff_cutoff_sublevel`. -/
+/-- *A cutoff between superlevel sets.* Let $`\nu : E \to \mathbb{R}` be continuous with compact
+sublevel set $`\{\nu \le a\}`, and let $`a < b`. There is a smooth function $`\beta` with values in
+$`[0, 1]`, equal to $`0` near every point where $`\nu \le a` and to $`1` near every point where
+$`\nu \ge b`, whose derivative vanishes wherever $`\nu > b`. It is $`1 - \psi` for the cutoff
+$`\psi` of {name}`IsCompact.exists_contDiff_cutoff_sublevel`. -/
 theorem _root_.IsCompact.exists_contDiff_cutoff_superlevel [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {ν : E → ℝ} {a b : ℝ} (hK : IsCompact {x | ν x ≤ a})
     (hν : Continuous ν) (hab : a < b) :
@@ -276,11 +290,11 @@ theorem _root_.IsCompact.exists_contDiff_cutoff_superlevel [NormedSpace ℝ E]
     fun x hx ↦ (hψ0 x hx).mono fun y h ↦ by simp [h], fun x hx ↦ ?_⟩
   rw [fderiv_const_sub, hψK x hx, neg_zero]
 
-/-- **A finite smooth partition of unity on a compact set.** A compact subset `K` of a
-finite-dimensional real normed space covered by open sets `U i` carries smooth, compactly
-supported, nonnegative functions `χ i`, subordinate to the cover (`tsupport (χ i) ⊆ U i`), and a
-finite set `s` of indices such that `∑ i ∈ s, χ i` is at most one everywhere and equal to one on
-`K`. -/
+/-- *A finite smooth partition of unity on a compact set.* A compact subset {lean}`K` of a
+finite-dimensional real normed space covered by open sets $`U(i)` carries smooth, compactly
+supported, nonnegative functions $`\chi i`, subordinate to the cover
+($`\operatorname{tsupport}(\chi(i)) \subseteq U(i)`), and a finite set $`s` of indices such that
+$`\sum_{i \in s} \chi(i)` is at most one everywhere and equal to one on {lean}`K`. -/
 theorem _root_.IsCompact.exists_contDiff_tsupport_subset_finset_sum_eq_one [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {ι : Type*} {K : Set E} {U : ι → Set E} (hK : IsCompact K)
     (hU : ∀ i, IsOpen (U i)) (hKU : K ⊆ ⋃ i, U i) :
@@ -333,7 +347,7 @@ theorem _root_.IsCompact.exists_contDiff_cutoff_with_bounds [InnerProductSpace �
     exact (hC ⟨x, rfl⟩).trans (le_max_right _ _)
   exact ⟨ψ, M, hψ, hψ_range, hψ_one_nhds, hψ_cpt, hψ_ts, hM0, hψM, hgradψM⟩
 
-/-- A compactly supported `C¹` function and its gradient are bounded by a common nonnegative
+/-- A compactly supported $`C^1` function and its gradient are bounded by a common nonnegative
 constant. -/
 theorem _root_.ContDiff.exists_abs_le_and_norm_gradient_le [InnerProductSpace ℝ E]
     [CompleteSpace E] {ψ : E → ℝ} (hψ : ContDiff ℝ 1 ψ) (hcpt : HasCompactSupport ψ) :
@@ -347,7 +361,7 @@ theorem _root_.ContDiff.exists_abs_le_and_norm_gradient_le [InnerProductSpace �
   · rw [_root_.gradient, LinearIsometryEquiv.norm_map]
     exact (hD ⟨x, rfl⟩).trans ((le_max_right _ _).trans (le_max_right _ _))
 
-/-- A bilinear product is globally `C^k` when both factors are locally `C^k` on an open set
+/-- A bilinear product is globally $`C^k` when both factors are locally $`C^k` on an open set
 containing the topological support of the second factor. The first factor is unrestricted
 outside that open set. -/
 theorem _root_.ContinuousLinearMap.contDiff_of_tsupport_subset_right {𝕜 A B G : Type*}
@@ -366,9 +380,9 @@ theorem _root_.ContinuousLinearMap.contDiff_of_tsupport_subset_right {𝕜 A B G
       simp [hy]
     exact contDiffAt_const.congr_of_eventuallyEq h0
 
-/-- The usual bilinear derivative rule holds globally when the second factor `g` is
-differentiable everywhere and supported inside the open set `s` where the first factor `f` is
-differentiable. Outside `s` all terms vanish. -/
+/-- The usual bilinear derivative rule holds globally when the second factor {lean}`g` is
+differentiable everywhere and supported inside the open set {lean}`s` where the first factor
+{lean}`f` is differentiable. Outside {lean}`s` all terms vanish. -/
 theorem _root_.ContinuousLinearMap.fderiv_of_tsupport_subset_right {𝕜 A B G : Type*}
     [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 E]
     [NormedAddCommGroup A] [NormedSpace 𝕜 A] [NormedAddCommGroup B] [NormedSpace 𝕜 B]
@@ -388,9 +402,9 @@ theorem _root_.ContinuousLinearMap.fderiv_of_tsupport_subset_right {𝕜 A B G :
       image_eq_zero_of_notMem_tsupport hnot]
     simp
 
-/-- A product `ψ • g` is `C^k` on the whole space when `ψ` and `g` are `C^k` on an open set `s`
-containing the topological support of `ψ`: this is how a cutoff `ψ` globalizes a function given
-on `s`. -/
+/-- A product $`\psi \cdot g` is $`C^k` on the whole space when {lean}`ψ` and {lean}`g` are $`C^k`
+on an open set {lean}`s` containing the topological support of {lean}`ψ`: this is how a cutoff
+{lean}`ψ` globalizes a function given on {lean}`s`. -/
 theorem _root_.ContDiffOn.contDiff_smul_of_tsupport_subset {𝕜 F : Type*}
     [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     {k : WithTop ℕ∞} {ψ : E → 𝕜} {g : E → F} {s : Set E}
@@ -399,9 +413,9 @@ theorem _root_.ContDiffOn.contDiff_smul_of_tsupport_subset {𝕜 F : Type*}
   contDiffOn_univ.1 <| TauCeti.contDiffOn_smul_of_tsupport_subset hψ
     (hg.mono Set.inter_subset_right) hs hψs
 
-/-- A function `C^k` on `U ×ˢ univ`, for an open set `U`, agrees with a function `C^k` on the
-whole product at every point `(y, η)` with `y` near a compact set `K ⊆ U`, for all `η`. The
-function on the whole product keeps every period of `f` in `η`. -/
+/-- A function $`C^k` on {lean}`U ×ˢ univ`, for an open set {lean}`U`, agrees with a function $`C^k`
+on the whole product at every point $`(y, \eta)` with $`y` near a compact set $`K \subseteq U`, for
+all $`\eta`. The function on the whole product keeps every period of {lean}`f` in $`\eta`. -/
 theorem _root_.ContDiffOn.exists_contDiff_eventually_eq_prod_univ [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {G F : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ∞} {f : E × G → F} {K U : Set E}
@@ -418,8 +432,8 @@ theorem _root_.ContDiffOn.exists_contDiff_eventually_eq_prod_univ [NormedSpace �
   filter_upwards [hψone x hx] with y hy η
   rw [hy, one_smul]
 
-/-- On a measurable set `K` where the cutoff `χ` is one nearby, `D u = D (χ u)`, so the `Lᵖ` norm
-of `D u` on `K` is at most that of `D (χ u)` on the whole space. -/
+/-- On a measurable set {lean}`K` where the cutoff {lean}`χ` is one nearby, $`D u = D(\chi u)`, so
+the $`L^p` norm of $`D u` on {lean}`K` is at most that of $`D(\chi u)` on the whole space. -/
 theorem eLpNorm_fderiv_restrict_le_of_subset_interior [NormedSpace ℝ E] [MeasurableSpace E]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {μ : MeasureTheory.Measure E}
     {χ : E → ℝ} {u : E → F} {K : Set E} (hK : MeasurableSet K)
@@ -436,10 +450,11 @@ theorem eLpNorm_fderiv_restrict_le_of_subset_interior [NormedSpace ℝ E] [Measu
   exact MeasureTheory.eLpNorm_mono_measure _ MeasureTheory.Measure.restrict_le_self
 
 open MeasureTheory in
-/-- **The derivative of a cut-off map in `Lᵖ`.** Let `χ` be a `C¹` cutoff with `|χ| ≤ 1` and
-`‖Dχ‖ ≤ C` whose topological support lies in a measurable set `P`, and let `u` be a `C¹` map
-dominated by a jet `J`, in the sense that `‖u‖ ≤ ‖J‖` and `‖Du‖ ≤ c ‖J‖`. Then the derivative of
-`χ u` is bounded in `Lᵖ(μ)` by `C + c` times the `Lᵖ(P)` norm of `J`. -/
+/-- *The derivative of a cut-off map in $`L^p`.* Let {lean}`χ` be a $`C^1` cutoff with
+$`|\chi| \le 1` and $`\|D\chi\| \le C` whose topological support lies in a measurable set {lean}`P`,
+and let {lean}`u` be a $`C^1` map dominated by a jet {lean}`J`, in the sense that $`\|u\| \le \|J\|`
+and $`\|D u\| \le c \|J\|`. Then the derivative of $`\chi u` is bounded in $`L^p(\mu)` by $`C + c`
+times the $`L^p(P)` norm of {lean}`J`. -/
 theorem eLpNorm_fderiv_smul_le_of_tsupport_subset [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [OpensMeasurableSpace E] {F G : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [NormedAddCommGroup G] {μ : Measure E} {χ : E → ℝ} {C c : ℝ}
@@ -471,8 +486,8 @@ theorem eLpNorm_fderiv_smul_le_of_tsupport_subset [NormedSpace ℝ E] [FiniteDim
     ((hχ.smul hu).continuous_fderiv one_ne_zero).aestronglyMeasurable
     (Filter.Eventually.of_forall hpt) p
 
-/-- A compactly supported `C¹` function is bounded, and Hölder continuous with every exponent
-`α ≤ 1`, with one constant `C` for both: it is Lipschitz and of bounded oscillation. -/
+/-- A compactly supported $`C^1` function is bounded, and Hölder continuous with every exponent
+$`\alpha \le 1`, with one constant $`C` for both: it is Lipschitz and of bounded oscillation. -/
 theorem _root_.ContDiff.exists_holderWith_and_norm_le_of_hasCompactSupport [NormedSpace ℝ E]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {φ : E → F} (hφ : ContDiff ℝ 1 φ)
     (hc : HasCompactSupport φ) {α : ℝ≥0} (hα : α ≤ 1) :
@@ -491,9 +506,9 @@ theorem _root_.ContDiff.exists_holderWith_and_norm_le_of_hasCompactSupport [Norm
   exact ⟨_, h₀.of_le_of_le (holderWith_one.2 hK) zero_le hα,
     fun x => (hB' x).trans (by exact_mod_cast le_max_left _ _)⟩
 
-/-- A compactly supported `C³` function has one constant `Z` which bounds it and its first and
-second derivatives, together with their `α`-Hölder constants for an exponent `α ≤ 1`, for all of
-its translates `x ↦ φ (x - x₀)` at once. -/
+/-- A compactly supported $`C^3` function has one constant $`Z` which bounds it and its first and
+second derivatives, together with their {lean}`α`-Hölder constants for an exponent $`\alpha \le 1`,
+for all of its translates $`x \mapsto \varphi (x - x_0)` at once. -/
 theorem _root_.ContDiff.exists_forall_holderWith_translate_and_norm_le_of_hasCompactSupport
     [NormedSpace ℝ E] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {φ : E → F}
     (hφ : ContDiff ℝ 3 φ) (hc : HasCompactSupport φ) {α : ℝ≥0} (hα : α ≤ 1) :
@@ -528,10 +543,11 @@ theorem _root_.ContDiff.exists_forall_holderWith_translate_and_norm_le_of_hasCom
     ⟨(b₀ _).trans (by exact_mod_cast hle₀), (b₁ _).trans (by exact_mod_cast hle₁),
       (b₂ _).trans (by exact_mod_cast hle₂)⟩⟩
 
-/-- For radii `ρ < R` and an exponent `α ≤ 1` there are smooth cutoffs `ζ x₀`, one about every
-centre `x₀`, each equal to one on a neighbourhood of `closedBall x₀ ρ` and supported in
-`ball x₀ R`, with one constant `Z` which bounds all of them and their first two derivatives,
-together with their `α`-Hölder constants. They are the translates of one cutoff about the origin. -/
+/-- For radii $`\rho < R` and an exponent $`\alpha \le 1` there are smooth cutoffs $`\zeta x_0`, one
+about every centre $`x_0`, each equal to one on a neighbourhood of
+$`\operatorname{closedBall}(x_0, \rho)` and supported in $`\operatorname{ball}(x_0, R)`, with one
+constant $`Z` which bounds all of them and their first two derivatives, together with their
+{lean}`α`-Hölder constants. They are the translates of one cutoff about the origin. -/
 theorem exists_forall_contDiff_cutoff_holderWith_and_norm_le [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {ρ R : ℝ} (hρR : ρ < R) {α : ℝ≥0} (hα : α ≤ 1) :
     ∃ (ζ : E → E → ℝ) (Z : ℝ≥0), ∀ x₀ : E, ContDiff ℝ ∞ (ζ x₀) ∧
@@ -578,9 +594,9 @@ theorem _root_.CompactExhaustion.exists_contDiff_cutoff [NormedSpace ℝ E]
         (image_mono interior_subset))
   exact hK.exists_contDiff_cutoff hU hKU
 
-/-- Prepending the zero function to a sequence of cutoffs `eta n`, where `eta n` is one near `L n`
-and supported in `V (n + 1)`, gives cutoffs `eta' n` that are one near `L m` for every `m < n` and
-supported in `V n`. -/
+/-- Prepending the zero function to a sequence of cutoffs $`\operatorname{eta}(n)`, where
+$`\operatorname{eta}(n)` is one near $`L(n)` and supported in $`V(n + 1)`, gives cutoffs
+$`\operatorname{eta}'(n)` that are one near $`L(m)` for every $`m < n` and supported in $`V(n)`. -/
 private theorem exists_cutoffs_shift [NormedSpace ℝ E] {L V : ℕ → Set E} {eta : ℕ → E → ℝ}
     (heta : ∀ n, ContDiff ℝ ∞ (eta n)) (heta_range : ∀ n, range (eta n) ⊆ Icc 0 1)
     (heta_one : ∀ n, L n ⊆ interior (eta n ⁻¹' {1})) (heta_cpt : ∀ n, HasCompactSupport (eta n))
@@ -602,14 +618,15 @@ private theorem exists_cutoffs_shift [NormedSpace ℝ E] {L V : ℕ → Set E} {
   · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_lt hmn
     exact (hLmono (by omega)).trans (heta_one (m + k))
 
-/-- A point in the interior of the preimage of `{1}` is mapped to `1`. -/
+/-- A point in the interior of the preimage of $`\{1\}` is mapped to $`1`. -/
 private theorem eq_one_of_mem_interior {X : Type*} [TopologicalSpace X] {f : X → ℝ} {y : X}
     (h : y ∈ interior (f ⁻¹' {1})) : f y = 1 := by
   simpa only [mem_preimage, mem_singleton_iff] using interior_subset h
 
-/-- Differences `zeta j = eta' (j + 1) - eta' j` of cutoffs `eta' n`, where `eta' 0 = 0` and
-`eta' n` is one near `L m` for `m < n` and supported in `V n`, are smooth, compactly supported and
-nonnegative, telescope to `eta' N`, and have support in `V (j + 1)` away from `L (j - 1)`. -/
+/-- Differences $`\operatorname{zeta}(j) = \operatorname{eta}'(j + 1) - \operatorname{eta}'(j)` of
+cutoffs $`\operatorname{eta}'(n)`, where {lean}`eta' 0 = 0` and $`\operatorname{eta}'(n)` is one
+near $`L(m)` for $`m < n` and supported in $`V(n)`, are smooth, compactly supported and nonnegative,
+telescope to $`\operatorname{eta}'(N)`, and have support in $`V(j + 1)` away from $`L(j - 1)`. -/
 private theorem exists_telescoping_cutoff_differences [NormedSpace ℝ E] {L V : ℕ → Set E}
     {eta' : ℕ → E → ℝ}
     (hL0 : L 0 = ∅) (hVL : ∀ n, V n ⊆ L n)
@@ -655,9 +672,10 @@ private theorem exists_telescoping_cutoff_differences [NormedSpace ℝ E] {L V :
   · simp only [zeta, image_eq_zero_of_notMem_tsupport hx, sub_zero]
     exact (heta'_range (j + 1) x).1
 
-/-- The data of a compact exhaustion of an open set `U` of a finite-dimensional space, as sets `L n`
-(compact) and `V n ⊆ L n` (open), together with cutoffs `eta' n` with `eta' 0 = 0` that are one
-near `L m` for `m < n` and supported in `V n`. -/
+/-- The data of a compact exhaustion of an open set {lean}`U` of a finite-dimensional space, as sets
+$`L(n)` (compact) and $`V n \subseteq L n` (open), together with cutoffs $`\operatorname{eta}'(n)`
+with $`\operatorname{eta}'(0) = 0` that are one near $`L(m)` for $`m < n` and supported in $`V(n)`.
+-/
 private theorem exists_exhaustion_cutoffs [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {U : Set E} (hU : IsOpen U) :
     ∃ (L V : ℕ → Set E) (eta' : ℕ → E → ℝ), L 0 = ∅ ∧ (∀ n, IsCompact (L n)) ∧
@@ -691,16 +709,17 @@ private theorem exists_exhaustion_cutoffs [NormedSpace ℝ E] [FiniteDimensional
   exact ⟨L, V, eta', hL0, hLcpt, hVopen, hVL, hLmono, hVsub, hcover, heta'0, heta'_smooth,
     heta'_cpt, heta'_range, heta'_ts, heta'_one⟩
 
-/-- **A smooth decomposition of unity of an open set, with cutoffs.** Every open set `U` of a
-finite-dimensional real normed space carries smooth compactly supported functions `ζ j` and
-`χ j`, `j : ℕ`, with topological supports in `U`, such that `χ j = 1` on the topological support
-of `ζ j`, and every point of `U` has a neighbourhood on which `χ j` vanishes and
-`∑ j ∈ Finset.range N, ζ j = 1` for all large `j` and `N`. The functions `ζ j` are nonnegative
-and every partial sum `∑ j ∈ Finset.range N, ζ j` is at most one.
+/-- *A smooth decomposition of unity of an open set, with cutoffs.* Every open set {lean}`U` of a
+finite-dimensional real normed space carries smooth compactly supported functions $`\zeta j` and
+$`\chi j`, $`j : \mathbb{N}`, with topological supports in {lean}`U`, such that $`\chi j = 1` on the
+topological support of $`\zeta j`, and every point of {lean}`U` has a neighbourhood on which
+$`\chi j` vanishes and $`\sum_{j < N} \zeta j = 1` for all large $`j` and $`N`. The functions
+$`\zeta j` are nonnegative and every partial sum $`\sum_{j < N} \zeta j` is at most one.
 
-So `(ζ j)` is a decomposition of unity of `U` by test functions on `U`, and the cutoffs `χ j` form
-a family which is locally finite in `U`. Neither family is locally finite at the frontier of `U`.
-The functions `ζ j` are differences of consecutive cutoffs along a compact exhaustion of `U`. -/
+So $`(\zeta j)` is a decomposition of unity of {lean}`U` by test functions on {lean}`U`, and the
+cutoffs $`\chi j` form a family which is locally finite in {lean}`U`. Neither family is locally
+finite at the frontier of {lean}`U`. The functions $`\zeta j` are differences of consecutive cutoffs
+along a compact exhaustion of {lean}`U`. -/
 theorem _root_.IsOpen.exists_contDiff_decomposition_cutoff [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {U : Set E} (hU : IsOpen U) :
     ∃ ζ χ : ℕ → E → ℝ,
@@ -734,8 +753,8 @@ theorem _root_.IsOpen.exists_contDiff_decomposition_cutoff [NormedSpace ℝ E]
     exact eq_one_of_mem_interior (heta'_one n N (by omega) (hVL n hy))
 
 open Filter in
-/-- **The integer translates of a compactly supported map are locally finite.** Near any point,
-all but finitely many of the translates `(x, t) ↦ g (x, t + n)`, `n ∈ ℤ`, vanish. -/
+/-- *The integer translates of a compactly supported map are locally finite.* Near any point, all
+but finitely many of the translates $`(x, t) \mapsto g (x, t + n)`, $`n \in \mathbb{Z}`, vanish. -/
 theorem exists_finset_eventually_eq_zero_add_intCast {X Y : Type*} [TopologicalSpace X] [Zero Y]
     {g : X × ℝ → Y} (hg : HasCompactSupport g) (z : X × ℝ) :
     ∃ S : Finset ℤ, ∀ᶠ w in 𝓝 z, ∀ n ∉ S, g (w.1, w.2 + n) = 0 := by
@@ -749,7 +768,7 @@ theorem exists_finset_eventually_eq_zero_add_intCast {X Y : Type*} [TopologicalS
   simp only [mem_preimage, mem_Ioo] at hw
   refine Finset.mem_Icc.2 ⟨Int.floor_le_iff.2 ?_, Int.le_ceil_iff.2 ?_⟩ <;> linarith [hwn.1, hwn.2]
 
-/-- **The periodization in the last coordinate of a compactly supported `C^k` map is `C^k`.** -/
+/-- *The periodization in the last coordinate of a compactly supported $`C^k` map is $`C^k`.* -/
 theorem contDiff_tsum_add_intCast [NormedSpace ℝ E] {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {k : WithTop ℕ∞} {f : E × ℝ → F} (hf : ContDiff ℝ k f)
     (hc : HasCompactSupport f) : ContDiff ℝ k fun z : E × ℝ ↦ ∑' n : ℤ, f (z.1, z.2 + n) :=
@@ -758,7 +777,7 @@ theorem contDiff_tsum_add_intCast [NormedSpace ℝ E] {F : Type*} [NormedAddComm
     exact S.contDiffAt_tsum_of_eventually_eq_zero
       (fun n _ ↦ (hf.comp (contDiff_fst.prodMk (contDiff_snd.add contDiff_const))).contDiffAt) hS
 
-/-- **The periodization in the last coordinate has period one**: shifting `t` by one shifts the
+/-- *The periodization in the last coordinate has period one*: shifting $`t` by one shifts the
 summation index. -/
 theorem periodic_tsum_add_intCast {X Y : Type*} [AddCommMonoid Y] [TopologicalSpace Y]
     (f : X × ℝ → Y) (x : X) : Periodic (fun t : ℝ ↦ ∑' n : ℤ, f (x, t + n)) 1 := fun t ↦ by
@@ -767,9 +786,9 @@ theorem periodic_tsum_add_intCast {X Y : Type*} [AddCommMonoid Y] [TopologicalSp
   ring_nf
 
 open Filter in
-/-- **Periodization in the last coordinate.** The periodization `Σₙ f (x, t + n)` of a `C^k` map
-`f` compactly supported in `E × (0, 1)` is a `C^k` map of period one in `t`, which vanishes for
-`x` outside a compact set and agrees with `f` near `E × (0, 1)`. -/
+/-- *Periodization in the last coordinate.* The periodization $`\Sigma_n f (x, t + n)` of a $`C^k`
+map {lean}`f` compactly supported in $`E \times (0, 1)` is a $`C^k` map of period one in $`t`, which
+vanishes for $`x` outside a compact set and agrees with {lean}`f` near $`E \times (0, 1)`. -/
 theorem exists_contDiff_periodic_eventuallyEq [NormedSpace ℝ E] {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {k : WithTop ℕ∞} {f : E × ℝ → F} (hf : ContDiff ℝ k f)
     (hc : HasCompactSupport f) (hU : tsupport f ⊆ univ ×ˢ Ioo 0 1) :
@@ -796,9 +815,10 @@ theorem exists_contDiff_periodic_eventuallyEq [NormedSpace ℝ E] {F : Type*} [N
     have h₂' : n < 1 := by exact_mod_cast h₂
     omega
 
-/-- The radial profile `Real.smoothTransition ((R ^ 2 - ‖x - x₀‖ ^ 2) / (R ^ 2 - r ^ 2))` is a
-smooth function with values in `[0, 1]`, equal to one on `closedBall x₀ r` and with topological
-support in `closedBall x₀ R`. -/
+/-- The radial profile
+{lean}`fun x : E => Real.smoothTransition ((R ^ 2 - ‖x - x₀‖ ^ 2) / (R ^ 2 - r ^ 2))` is a smooth
+function with values in $`[0, 1]`, equal to one on $`\operatorname{closedBall}(x_0, r)` and with
+topological support in $`\operatorname{closedBall}(x_0, R)`. -/
 private theorem smoothTransition_radial_cutoff [InnerProductSpace ℝ E] {r R : ℝ} (hr : 0 ≤ r)
     (hrR : r < R) (x₀ : E) :
     ContDiff ℝ ∞ (fun x : E => Real.smoothTransition ((R ^ 2 - ‖x - x₀‖ ^ 2) / (R ^ 2 - r ^ 2))) ∧
@@ -832,16 +852,18 @@ private theorem smoothTransition_radial_cutoff [InnerProductSpace ℝ E] {r R : 
     rw [Metric.mem_closedBall, dist_eq_norm]
     nlinarith [norm_nonneg (x - x₀), (le_div_iff₀ hD0).1 hx']
 
-/-- **Radial cutoffs with quantitative derivative bounds.** There is a universal constant `c`
-such that for every centre `x₀` and radii `0 ≤ r < R`, some smooth `ψ` with values in `[0, 1]`
-equals one on `closedBall x₀ r`, has topological support in `closedBall x₀ R`, and satisfies
+/-- *Radial cutoffs with quantitative derivative bounds.* There is a universal constant $`c` such
+that for every centre $`x_0` and radii $`0 \le r < R`, some smooth $`\psi` with values in $`[0, 1]`
+equals one on $`\operatorname{closedBall}(x_0, r)`, has topological support in
+$`\operatorname{closedBall}(x_0, R)`, and satisfies
 
-`‖∇ψ x‖ ≤ c / (R - r)` and `‖D(∇ψ) x‖ ≤ c / (R - r)²` for every `x`.
+$`\|\nabla\psi x\| \le c / (R - r)` and $`\|D(\nabla\psi) x\| \le c / (R - r)^2` for every $`x`.
 
-The inverse dependence on the gap `R - r` is what iteration arguments over families of balls with
+The inverse dependence on the gap $`R - r` is what iteration arguments over families of balls with
 geometrically shrinking gaps need; the second-derivative bound is what localizing a second-order
-equation needs. The cutoff is `Real.smoothTransition ((R² - ‖x - x₀‖²) / (R² - r²))`, and `c` is
-determined by bounds for the first two derivatives of `Real.smoothTransition`. -/
+equation needs. The cutoff is
+$`\operatorname{smoothTransition}((R^2 - \|x - x_0\|^2) / (R^2 - r^2))`, and $`c` is determined by
+bounds for the first two derivatives of {name}`Real.smoothTransition`. -/
 theorem exists_forall_contDiff_cutoff_closedBall [InnerProductSpace ℝ E] [CompleteSpace E] :
     ∃ c : ℝ, 0 ≤ c ∧ ∀ (x₀ : E) {r R : ℝ}, 0 ≤ r → r < R →
       ∃ ψ : E → ℝ, ContDiff ℝ ∞ ψ ∧ range ψ ⊆ Icc 0 1 ∧ EqOn ψ 1 (Metric.closedBall x₀ r) ∧
@@ -916,11 +938,11 @@ theorem exists_forall_contDiff_cutoff_closedBall [InnerProductSpace ℝ E] [Comp
       _ ≤ 2 * L₁ * (1 / (R - r) ^ 2) + 4 * L₂ * (1 / (R - r) ^ 2) := by gcongr
       _ = (2 * L₁ + 4 * L₂) / (R - r) ^ 2 := by ring
 
-/-- **Smooth cutoffs between a closed ball and a larger open ball.** There is a universal `c ≥ 0`
-such that for `0 ≤ r < R` some smooth `ψ` with values in `[0, 1]` equals `1` on the closed ball
-of radius `r`, has compact topological support inside the open ball of radius `R`, and has
-gradient at most `c / (R - r)`. This is `TauCeti.exists_forall_contDiff_cutoff_closedBall` with
-the outer radius `(r + R) / 2`. -/
+/-- *Smooth cutoffs between a closed ball and a larger open ball.* There is a universal $`c \ge 0`
+such that for $`0 \le r < R` some smooth $`\psi` with values in $`[0, 1]` equals $`1` on the closed
+ball of radius $`r`, has compact topological support inside the open ball of radius $`R`, and has
+gradient at most $`c / (R - r)`. This is {name}`TauCeti.exists_forall_contDiff_cutoff_closedBall`
+with the outer radius $`(r + R) / 2`. -/
 theorem exists_forall_contDiff_cutoff_ball [InnerProductSpace ℝ E] [ProperSpace E] :
     ∃ c : ℝ, 0 ≤ c ∧ ∀ (x₀ : E) {r R : ℝ}, 0 ≤ r → r < R →
       ∃ ψ : E → ℝ, ContDiff ℝ ∞ ψ ∧ HasCompactSupport ψ ∧ range ψ ⊆ Icc 0 1 ∧
@@ -934,11 +956,12 @@ theorem exists_forall_contDiff_cutoff_ball [InnerProductSpace ℝ E] [ProperSpac
   rw [show (r + R) / 2 - r = (R - r) / 2 by ring]
   field_simp
 
-/-- **Radial cutoffs with small gradient.** For `0 ≤ r` and `0 < ε` there is `R₂ > r`, depending
-only on `r` and `ε`, such that for every centre `x₀` some smooth `ψ` with values in `[0, 1]`
-equals one on `closedBall x₀ r`, has topological support in `closedBall x₀ R₂`, and has derivative
-at most `ε`. It is a cutoff from `exists_forall_contDiff_cutoff_closedBall` with a gap large enough
-to make its gradient small. -/
+/-- *Radial cutoffs with small gradient.* For $`0 \le r` and $`0 < \varepsilon` there is $`R_2 > r`,
+depending only on {lean}`r` and {lean}`ε`, such that for every centre $`x_0` some smooth $`\psi`
+with values in $`[0, 1]` equals one on $`\operatorname{closedBall}(x_0, r)`, has topological support
+in $`\operatorname{closedBall}(x_0, R_2)`, and has derivative at most {lean}`ε`. It is a cutoff from
+{name}`exists_forall_contDiff_cutoff_closedBall` with a gap large enough to make its gradient small.
+-/
 theorem exists_contDiff_cutoff_closedBall_norm_fderiv_le [InnerProductSpace ℝ E] [CompleteSpace E]
     {r ε : ℝ} (hr : 0 ≤ r) (hε : 0 < ε) :
     ∃ R₂ > r, ∀ x₀ : E, ∃ ψ : E → ℝ, ContDiff ℝ ∞ ψ ∧ range ψ ⊆ Icc 0 1 ∧
@@ -959,12 +982,13 @@ theorem exists_contDiff_cutoff_closedBall_norm_fderiv_le [InnerProductSpace ℝ 
   nlinarith
 
 open Real in
-/-- **A slowly rising angle.** For `0 ≤ R` and `0 < ε`, some smooth `θ` vanishes on the closed
-ball of radius `R`, equals `π / 2` near every point outside a larger ball of radius `R₂`, and has
-gradient at most `ε`. Then `cos θ` and `sin θ` form a partition of unity in the sense of squares
-whose gradients are at most `ε`, as used in IMS-type localization. The angle is
-`π / 2 * (1 - ψ)` for a radial cutoff `ψ` from `exists_contDiff_cutoff_closedBall_norm_fderiv_le`
-with gradient at most `2 ε / π`. -/
+/-- *A slowly rising angle.* For $`0 \le R` and $`0 < \varepsilon`, some smooth $`\theta` vanishes
+on the closed ball of radius {lean}`R`, equals $`\pi / 2` near every point outside a larger ball of
+radius $`R_2`, and has gradient at most {lean}`ε`. Then $`\cos \theta` and $`\sin \theta` form a
+partition of unity in the sense of squares whose gradients are at most {lean}`ε`, as used in
+IMS-type localization. The angle is $`\pi / 2 \cdot (1 - \psi)` for a radial cutoff $`\psi` from
+{name}`exists_contDiff_cutoff_closedBall_norm_fderiv_le` with gradient at most
+$`2 \varepsilon / \pi`. -/
 theorem exists_contDiff_angle_cutoff [InnerProductSpace ℝ E] [CompleteSpace E] {R ε : ℝ}
     (hR : 0 ≤ R) (hε : 0 < ε) :
     ∃ R₂ > R, ∃ θ : E → ℝ, ContDiff ℝ ∞ θ ∧ (∀ z, ‖z‖ ≤ R → θ z = 0) ∧
@@ -988,8 +1012,8 @@ theorem exists_contDiff_angle_cutoff [InnerProductSpace ℝ E] [CompleteSpace E]
     calc π / 2 * ‖fderiv ℝ ψ z‖ ≤ π / 2 * (2 * ε / π) := by gcongr; exact hψd z
       _ = ε := by field_simp
 
-/-- A function `θ₀` on the line with derivative at most `ε`, composed with `Φ - s₀` for a
-differentiable `Φ` with gradient at most one, has gradient at most `ε`. -/
+/-- A function {lean}`θ₀` on the line with derivative at most {lean}`ε`, composed with $`\Phi - s_0`
+for a differentiable {lean}`Φ` with gradient at most one, has gradient at most {lean}`ε`. -/
 theorem norm_fderiv_comp_sub_le [NormedSpace ℝ E] {θ₀ : ℝ → ℝ} {Φ : E → ℝ} {ε : ℝ} (s₀ : ℝ)
     (hθ₀ : Differentiable ℝ θ₀) (hΦ : Differentiable ℝ Φ) (hθ₀d : ∀ t, ‖fderiv ℝ θ₀ t‖ ≤ ε)
     (hΦd : ∀ z, ‖fderiv ℝ Φ z‖ ≤ 1) (z : E) :
@@ -1002,9 +1026,10 @@ theorem norm_fderiv_comp_sub_le [NormedSpace ℝ E] {θ₀ : ℝ → ℝ} {Φ : 
   simpa using mul_le_mul (hθ₀d _) (hΦd z) (norm_nonneg _) ((norm_nonneg _).trans (hθ₀d 0))
 
 open Real in
-/-- An angle cutoff `θ₀` with gradient at most `ε` that equals `π / 2` near every `t` with
-`R₂ < |t|`, composed with `Φ - s₀` for a differentiable `Φ` with gradient at most one, has
-gradient at most `ε` and equals `π / 2` near every `z` with `R₂ < Φ z - s₀`. -/
+/-- An angle cutoff {lean}`θ₀` with gradient at most {lean}`ε` that equals $`\pi / 2` near every
+$`t` with $`R_2 < |t|`, composed with $`\Phi - s_0` for a differentiable {lean}`Φ` with gradient at
+most one, has gradient at most {lean}`ε` and equals $`\pi / 2` near every $`z` with
+$`R_2 < \Phi z - s_0`. -/
 theorem norm_fderiv_comp_sub_le_and_eventuallyEq [NormedSpace ℝ E] {θ₀ : ℝ → ℝ} {Φ : E → ℝ}
     {ε R₂ : ℝ} (s₀ : ℝ) (hθ₀ : Differentiable ℝ θ₀) (hΦ : Differentiable ℝ Φ)
     (hθ₀out : ∀ t, R₂ < ‖t‖ → θ₀ =ᶠ[𝓝 t] fun _ ↦ π / 2)
@@ -1014,11 +1039,12 @@ theorem norm_fderiv_comp_sub_le_and_eventuallyEq [NormedSpace ℝ E] {θ₀ : �
   ⟨norm_fderiv_comp_sub_le s₀ hθ₀ hΦ hθ₀d hΦd, fun z hz ↦
     ((hΦ z).sub_const s₀).continuousAt.eventually (hθ₀out _ (hz.trans_le (le_abs_self _)))⟩
 
-/-- **A cutoff along a function.** For `0 ≤ r` and `0 < ε` there is `R₂ > r` with the following
-property. For every smooth `Φ` with gradient at most one and every `s₀`, some smooth `b` with
-values in `[0, 1]` and gradient at most `ε` equals one where `|Φ - s₀| ≤ r` and vanishes near
-every point where `R₂ < |Φ - s₀|`. It is `ψ (Φ - s₀)` for a cutoff `ψ` on the line from
-`exists_contDiff_cutoff_closedBall_norm_fderiv_le`; `R₂` depends only on `r` and `ε`. -/
+/-- *A cutoff along a function.* For $`0 \le r` and $`0 < \varepsilon` there is $`R_2 > r` with the
+following property. For every smooth $`\Phi` with gradient at most one and every $`s_0`, some smooth
+$`b` with values in $`[0, 1]` and gradient at most {lean}`ε` equals one where $`|\Phi - s_0| \le r`
+and vanishes near every point where $`R_2 < |\Phi - s_0|`. It is $`\psi (\Phi - s_0)` for a cutoff
+$`\psi` on the line from {name}`exists_contDiff_cutoff_closedBall_norm_fderiv_le`; $`R_2` depends
+only on {lean}`r` and {lean}`ε`. -/
 theorem exists_contDiff_cutoff_comp_sub [NormedSpace ℝ E] {r ε : ℝ} (hr : 0 ≤ r) (hε : 0 < ε) :
     ∃ R₂ > r, ∀ {Φ : E → ℝ}, ContDiff ℝ ∞ Φ → (∀ z, ‖fderiv ℝ Φ z‖ ≤ 1) → ∀ s₀ : ℝ,
       ∃ b : E → ℝ, ContDiff ℝ ∞ b ∧ (∀ z, 0 ≤ b z ∧ b z ≤ 1) ∧
@@ -1038,10 +1064,11 @@ theorem exists_contDiff_cutoff_comp_sub [NormedSpace ℝ E] {r ε : ℝ} (hr : 0
   simp only [Metric.mem_closedBall, Real.dist_eq, sub_zero] at this
   linarith
 
-/-- **A smooth cutoff of the identity on the line.** For `r < R`, some smooth `k : ℝ → ℝ`
-equals the identity on `[-r, r]`, vanishes for `|s| ≥ R`, and has derivative `1` on `(-r, r)`.
-For `0 < r` it is `s ↦ χ s * s` for a smooth bump `χ` equal to one on `[-r, r]` and supported in
-`[-R, R]`; for `r ≤ 0` the constraints on `(-r, r)` are vacuous or trivial and `k = 0` serves. -/
+/-- *A smooth cutoff of the identity on the line.* For $`r < R`, some smooth
+$`k : \mathbb{R} \to \mathbb{R}` equals the identity on $`[-r, r]`, vanishes for $`|s| \ge R`, and
+has derivative $`1` on $`(-r, r)`. For $`0 < r` it is $`s \mapsto \chi(s) \cdot s` for a smooth bump
+$`\chi` equal to one on $`[-r, r]` and supported in $`[-R, R]`; for $`r \le 0` the constraints on
+$`(-r, r)` are vacuous or trivial and $`k = 0` serves. -/
 theorem exists_contDiff_cutoff_id {r R : ℝ} (hrR : r < R) :
     ∃ k : ℝ → ℝ, ContDiff ℝ ∞ k ∧ (∀ s, |s| ≤ r → k s = s) ∧ (∀ s, R ≤ |s| → k s = 0) ∧
       ∀ s, |s| < r → HasDerivAt k 1 s := by
@@ -1064,10 +1091,10 @@ theorem exists_contDiff_cutoff_id {r R : ℝ} (hrR : r < R) :
     exact hsmall x hx.le
 
 open Metric in
-/-- **A smooth cutoff of the identity into a ball.** For `0 < r < ε`, some smooth `c : E → E` maps
-`E` into `ball x ε`, is the identity on `closedBall x r`, and equals `x` outside `ball x ε`. It is
-`y ↦ x + χ y • (y - x)` for a smooth bump `χ` equal to one on `closedBall x r` and supported in
-`closedBall x ε`. -/
+/-- *A smooth cutoff of the identity into a ball.* For $`0 < r < \varepsilon`, some smooth
+$`c : E \to E` maps {lean}`E` into {lean}`ball x ε`, is the identity on {lean}`closedBall x r`, and
+equals {lean}`x` outside {lean}`ball x ε`. It is $`y \mapsto x + \chi y \cdot (y - x)` for a smooth
+bump $`\chi` equal to one on {lean}`closedBall x r` and supported in {lean}`closedBall x ε`. -/
 theorem exists_contDiff_cutoff_self [NormedSpace ℝ E] [HasContDiffBump E] (x : E) {r ε : ℝ}
     (hr : 0 < r) (hrε : r < ε) :
     ∃ c : E → E, ContDiff ℝ ∞ c ∧ (∀ y, c y ∈ ball x ε) ∧ (∀ y ∈ closedBall x r, c y = y) ∧
@@ -1083,9 +1110,9 @@ theorem exists_contDiff_cutoff_self [NormedSpace ℝ E] [HasContDiffBump E] (x :
   · simpa [hout y hy] using mem_ball_self (x := x) (hr.trans hrε)
 
 open Metric in
-/-- **A smooth cutoff of an annulus.** For `0 < r` and any `R`, some smooth, even, compactly
-supported `χ : E → ℝ` equals `1` on the annulus `r ≤ ‖ξ‖ ≤ R` and vanishes on the ball of radius
-`r / 2`. It is a bump function of `‖ξ‖²`. -/
+/-- *A smooth cutoff of an annulus.* For $`0 < r` and any {lean}`R`, some smooth, even, compactly
+supported $`\chi : E \to \mathbb{R}` equals $`1` on the annulus $`r \le \|\xi\| \le R` and vanishes
+on the ball of radius $`r / 2`. It is a bump function of $`\|\xi\|^2`. -/
 theorem exists_contDiff_cutoff_annulus [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {r : ℝ}
     (hr : 0 < r) (R : ℝ) :
     ∃ χ : E → ℝ, ContDiff ℝ ∞ χ ∧ HasCompactSupport χ ∧ (∀ ξ, ‖ξ‖ < r / 2 → χ ξ = 0) ∧
@@ -1126,12 +1153,14 @@ theorem exists_contDiff_cutoff_annulus [InnerProductSpace ℝ E] [FiniteDimensio
     constructor <;> linarith
 
 open MeasureTheory Metric in
-/-- **Smooth plateaus on the line with uniformly bounded derivative.** There is a constant `C`
-such that around every centre `c` and for every radius `0 ≤ r`, some smooth `ψ : ℝ → ℝ` has
-topological support in `closedBall c (r + 1)` and satisfies `2 r ≤ ∫ ψ²` and `∫ ψ'² ≤ C`. The
-`L²` mass of the plateau grows with `r` while the energy of its derivative stays bounded, which is
-what escaping approximate kernels of first-order operators need. The plateau is the radial cutoff
-`TauCeti.exists_forall_contDiff_cutoff_closedBall` between radii `r` and `r + 1`. -/
+/-- *Smooth plateaus on the line with uniformly bounded derivative.* There is a constant $`C` such
+that around every centre $`c` and for every radius $`0 \le r`, some smooth
+$`\psi : \mathbb{R} \to \mathbb{R}` has topological support in
+$`\operatorname{closedBall}(c, r + 1)` and satisfies $`2 r \le \int \psi^2` and
+$`\int \psi'^2 \le C`. The $`L^2` mass of the plateau grows with $`r` while the energy of its
+derivative stays bounded, which is what escaping approximate kernels of first-order operators need.
+The plateau is the radial cutoff {name}`TauCeti.exists_forall_contDiff_cutoff_closedBall` between
+radii $`r` and $`r + 1`. -/
 theorem exists_forall_contDiff_plateau : ∃ C : ℝ, ∀ (c : ℝ) {r : ℝ}, 0 ≤ r → ∃ ψ : ℝ → ℝ,
     ContDiff ℝ ∞ ψ ∧ tsupport ψ ⊆ closedBall c (r + 1) ∧
       2 * r ≤ ∫ s, ψ s ^ 2 ∧ ∫ s, deriv ψ s ^ 2 ≤ C := by
@@ -1166,8 +1195,8 @@ theorem exists_forall_contDiff_plateau : ∃ C : ℝ, ∀ (c : ℝ) {r : ℝ}, 0
       ring
 
 open MeasureTheory Metric in
-/-- A function whose gradient is at most `K` on a closed ball and vanishes off it has
-`∫_s ‖∇ψ‖² ≤ K² |B|` over every set `s`, where `B` is the closed ball. -/
+/-- A function whose gradient is at most {lean}`K` on a closed ball and vanishes off it has
+$`\int_s \|\nabla\psi\|^2 \le K^2 |B|` over every set {lean}`s`, where $`B` is the closed ball. -/
 theorem setIntegral_norm_gradient_sq_le_of_tsupport_subset_closedBall
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     {mu : Measure E} [IsFiniteMeasureOnCompacts mu] {s : Set E} {ψ : E → ℝ} {x₀ : E} {R K : ℝ}
@@ -1183,10 +1212,11 @@ open Metric
 
 variable [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Cutoff functions.** There is `C ≥ 0`, depending only on `E`, such that for every `c` and
-`r > 0` there is a smooth function `ρ : E → ℝ` with values in `[0, 1]`, equal to `1` on the closed
-ball of radius `r` about `c` and to `0` off the closed ball of radius `2 r`, whose derivative has
-norm at most `C * r⁻¹`, is continuous, and vanishes off the closed ball of radius `2 r`. -/
+/-- *Cutoff functions.* There is $`C \ge 0`, depending only on {lean}`E`, such that for every $`c`
+and $`r > 0` there is a smooth function $`\rho : E \to \mathbb{R}` with values in $`[0, 1]`, equal
+to $`1` on the closed ball of radius $`r` about $`c` and to $`0` off the closed ball of radius
+$`2 r`, whose derivative has norm at most $`C \cdot r^{-1}`, is continuous, and vanishes off the
+closed ball of radius $`2 r`. -/
 theorem exists_cutoff_fderiv_bound :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (c : E) (r : ℝ), 0 < r → ∃ (ρ : E → ℝ) (ρ' : E → E →L[ℝ] ℝ),
       (∀ n : ℕ∞, ContDiff ℝ n ρ) ∧ (∀ x, 0 ≤ ρ x ∧ ρ x ≤ 1) ∧ (∀ x ∈ closedBall c r, ρ x = 1) ∧
@@ -1223,10 +1253,10 @@ theorem exists_cutoff_fderiv_bound :
     exact hx
 
 open Filter in
-/-- **Expanding cutoffs.** There are smooth compactly supported functions `χ n : E → ℝ` with
-`|χ n| ≤ 1`, tending to `1` pointwise as `n → ∞`, whose derivatives are bounded by constants
-`C n → 0`: the cutoffs of `TauCeti.exists_cutoff_fderiv_bound` about the origin of radius `n + 1`,
-with `C n = C / (n + 1)`. -/
+/-- *Expanding cutoffs.* There are smooth compactly supported functions $`\chi n : E \to \mathbb{R}`
+with $`|\chi n| \le 1`, tending to $`1` pointwise as $`n \to \infty`, whose derivatives are bounded
+by constants $`C n \to 0`: the cutoffs of {name}`TauCeti.exists_cutoff_fderiv_bound` about the
+origin of radius $`n + 1`, with $`C(n) = C / (n + 1)`. -/
 theorem exists_expanding_cutoff :
     ∃ (χ : ℕ → E → ℝ) (C : ℕ → ℝ), Tendsto C atTop (𝓝 0) ∧
       (∀ n, ContDiff ℝ ∞ (χ n) ∧ HasCompactSupport (χ n) ∧
@@ -1253,10 +1283,10 @@ open Metric
 
 variable {G : Type*} [NormedSpace ℝ E] [NormedAddCommGroup G]
 
-/-- **Cutoff derivative against decaying data.** Let `χ` equal `1` on the closed ball of radius
-`R` about the origin and `0` outside radius `2 R`, with `‖Dχ‖ ≤ A`. If `‖x‖ ‖u x‖ ≤ M` for
-`R ≤ ‖x‖ ≤ 2 R`, then `‖Dχ‖ ‖u‖` is at most `A (M / R)` on the closed ball of radius `2 R` and
-vanishes outside it. -/
+/-- *Cutoff derivative against decaying data.* Let {lean}`χ` equal $`1` on the closed ball of radius
+{lean}`R` about the origin and $`0` outside radius $`2 R`, with $`\|D\chi\| \le A`. If
+$`\|x\| \|u x\| \le M` for $`R \le \|x\| \le 2 R`, then $`\|D\chi\| \|u\|` is at most $`A(M / R)` on
+the closed ball of radius $`2 R` and vanishes outside it. -/
 theorem norm_fderiv_mul_norm_le_indicator {χ : E → ℝ} {u : E → G} {R A M : ℝ}
     (hM : 0 ≤ M) (hχ1 : ∀ x ∈ closedBall (0 : E) R, χ x = 1)
     (hχ0 : ∀ x, 2 * R < dist x 0 → χ x = 0) (hA : ∀ x, ‖fderiv ℝ χ x‖ ≤ A)
@@ -1320,8 +1350,9 @@ namespace ContDiffBump
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The space-time cut-off `(t, x) ↦ χ (s • x) * φ (t, x)` of a function vanishing outside the time
-interval `(a, b)` has compact support, for every nonzero scale `s`. -/
+/-- The space-time cut-off $`(t, x) \mapsto \chi(s \cdot x) \cdot \varphi(t, x)` of a function
+vanishing outside the time interval $`(a, b)` has compact support, for every nonzero scale
+{lean}`s`. -/
 theorem hasCompactSupport_cutoff_mul [FiniteDimensional ℝ E] {a b : ℝ} {φ : ℝ × E → ℝ}
     (χ : ContDiffBump (0 : E)) {s : ℝ} (hs : s ≠ 0)
     (hzero : ∀ q : ℝ × E, q.1 ∉ Ioo a b → φ q = 0) :
@@ -1341,8 +1372,8 @@ theorem hasCompactSupport_cutoff_mul [FiniteDimensional ℝ E] {a b : ℝ} {φ :
 
 variable [HasContDiffBump E]
 
-/-- The derivative of a space-time cut-off `(t, x) ↦ χ (s • x) * φ (t, x)` at `q`, applied to
-`(1, w)`. -/
+/-- The derivative of a space-time cut-off $`(t, x) \mapsto \chi(s \cdot x) \cdot \varphi(t, x)` at
+{lean}`q`, applied to $`(1, w)`. -/
 theorem fderiv_cutoff_mul_apply {φ : ℝ × E → ℝ} {q : ℝ × E} (hφd : DifferentiableAt ℝ φ q)
     (χ : ContDiffBump (0 : E)) (s : ℝ) (w : E) :
     fderiv ℝ (fun p : ℝ × E ↦ χ (s • p.2) * φ p) q (1, w) =
@@ -1355,13 +1386,14 @@ theorem fderiv_cutoff_mul_apply {φ : ℝ × E → ℝ} {q : ℝ × E} (hφd : D
   simp
 
 /-- The bound on the expression
-`χ (s • q.2) * fderiv ℝ φ q (1, w) + φ q * fderiv ℝ χ (s • q.2) (s • w)`, which
-`ContDiffBump.fderiv_cutoff_mul_apply` identifies with the derivative at `q`, applied to `(1, w)`,
-of the cut-off `(t, x) ↦ χ (s • x) * φ (t, x)` when `φ` is differentiable at `q`. The statement
-itself assumes no differentiability: the cut-off does not increase the derivative of `φ`, whose
-norm is at most `C`, and the derivative of `χ`, applied to `s • w`, contributes at most
-`B * D * (1 + ‖w‖)`, where `B` bounds `φ` and `D` bounds the derivative of `χ` (for `‖s‖ ≤ 1`); so
-the bound is `(C + B * D) * (1 + ‖w‖)`. -/
+{lean}`χ (s • q.2) * fderiv ℝ φ q (1, w) + φ q * fderiv ℝ χ (s • q.2) (s • w)`, which
+{name}`ContDiffBump.fderiv_cutoff_mul_apply` identifies with the derivative at {lean}`q`, applied to
+$`(1, w)`, of the cut-off $`(t, x) \mapsto \chi(s \cdot x) \cdot \varphi(t, x)` when {lean}`φ` is
+differentiable at {lean}`q`. The statement itself assumes no differentiability: the cut-off does not
+increase the derivative of {lean}`φ`, whose norm is at most {lean}`C`, and the derivative of
+{lean}`χ`, applied to $`s \cdot w`, contributes at most $`B \cdot D \cdot (1 + \|w\|)`, where
+{lean}`B` bounds {lean}`φ` and {lean}`D` bounds the derivative of {lean}`χ` (for $`\|s\| \le 1`); so
+the bound is $`(C + B \cdot D) \cdot (1 + \|w\|)`. -/
 theorem norm_cutoff_fderiv_le (χ : ContDiffBump (0 : E)) {φ : ℝ × E → ℝ} {C D B : ℝ}
     {q : ℝ × E} (hC : ‖fderiv ℝ φ q‖ ≤ C) {s : ℝ} (hD : ‖fderiv ℝ χ (s • q.2)‖ ≤ D)
     (hB : ‖φ q‖ ≤ B) (hs : ‖s‖ ≤ 1) (w : E) :
@@ -1376,8 +1408,9 @@ theorem norm_cutoff_fderiv_le (χ : ContDiffBump (0 : E)) {φ : ℝ × E → ℝ
       (by simpa only [Real.norm_of_nonneg χ.nonneg] using χ.le_one) hB hC hD
       (norm_prod_le_iff.2 ⟨by simp, by simp⟩) hsw
 
-/-- As the scale `s i` tends to `0` along a filter `l`, the cut-off factor `χ (s i • x)` tends to
-`1` and the derivative term `fderiv ℝ χ (s i • x) (s i • w)` to `0`. -/
+/-- As the scale $`s(i)` tends to $`0` along a filter {lean}`l`, the cut-off factor
+$`\chi(s(i) \cdot x)` tends to $`1` and the derivative term
+$`\operatorname{fderiv}(\mathbb{R}, \chi, s(i) \cdot x, s(i) \cdot w)` to $`0`. -/
 theorem tendsto_cutoff_fderiv_add (χ : ContDiffBump (0 : E)) {ι : Type*} {l : Filter ι}
     {s : ι → ℝ} (hs : Filter.Tendsto s l (𝓝 0)) (x w : E) (c d : ℝ) :
     Filter.Tendsto (fun i ↦ χ (s i • x) * c + d * fderiv ℝ χ (s i • x) (s i • w)) l

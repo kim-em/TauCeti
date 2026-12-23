@@ -12,47 +12,60 @@ public import TauCeti.Analysis.Calculus.Jet.Nonlinear
 import TauCeti.Analysis.Calculus.ContDiff.FTaylorSeries
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Analysis.Calculus.IteratedFDeriv.DirectionList
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonlinear higher-order jet coordinate changes
 
-In local bundle coordinates an `r`-jet at a base point is represented by a tuple
-`j : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F` of value and derivative data through order `r`, where
-`j 0 0` is the field value. If `h : E' → E` changes base coordinates and `g : E' × F → G` changes
-fibre coordinates (possibly nonlinearly and depending on the base point), a local section `s`
-transforms into `y ↦ g (y, s (h y))`.
+In local bundle coordinates an $`r`-jet at a base point is represented by a tuple
+`j : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F` of value and derivative data through order $`r`, where
+$`j(0)(0)` is the field value. If $`h : E' \to E` changes base coordinates and
+$`g : E' \times F \to G` changes fibre coordinates (possibly nonlinearly and depending on the base
+point), a local section $`s` transforms into $`y \mapsto g(y, s(h(y)))`.
 
-We package `j` into its unnormalized formal Taylor series `TauCeti.jetFTaylorSeries` (without
-factorial denominators, matching `ftaylorSeries`, in contrast to the factorial-normalized power
-series `TauCeti.finiteJetSeries` in `Realization.lean`) and define `TauCeti.jetCoordChange` by
-Faà di Bruno composition along the graph formal series `(FormalMultilinearSeries.id 𝕜 E' x).prod
-((jetFTaylorSeries r j).taylorComp (ftaylorSeries 𝕜 h x))`.
+We package $`j` into its unnormalized formal Taylor series {forward}`TauCeti.jetFTaylorSeries`
+(without factorial denominators, matching {name}`ftaylorSeries`, in contrast to the
+factorial-normalized power series
+{name (scope := "TauCeti.Analysis.Calculus.Jet.Realization")}`TauCeti.finiteJetSeries` in
+{module -checked}`TauCeti.Analysis.Calculus.Jet.Realization`) and define
+{forward}`TauCeti.jetCoordChange` by Faà di Bruno composition along the graph formal series the
+pairing of {name}`FormalMultilinearSeries.id` at $`x` with the
+{name}`FormalMultilinearSeries.taylorComp` composition of {forward}`TauCeti.jetFTaylorSeries` (for
+$`r` and $`j`) with {name}`ftaylorSeries` of $`h` at $`x`.
 
 The main results are:
 
-* `TauCeti.firstJetCoordChange_eq_jetCoordChange`: compatibility with `TauCeti.firstJetCoordChange`
-  at order `1`;
-* `TauCeti.jetTruncate_jetCoordChange`: naturality with respect to jet truncation `jetTruncate`;
-* `TauCeti.jetCoordChange_iteratedFDeriv`: the higher-order chain rule on `C^r` local sections;
-* `TauCeti.jetCoordChange_clm_apply_zero`: a fibre-linear coordinate change fixes the zero jet;
-* `TauCeti.jetCoordChange_id`, `TauCeti.jetCoordChange_comp`, `TauCeti.jetCoordChange_inverse`:
-  identity, cocycle, and local germ-inverse laws for arbitrary jet tuples;
-* `TauCeti.jetCoordChange_comp_perm`: preservation of slot symmetry over any nontrivially normed
-  field;
-* `TauCeti.jetCoordChange_sub_of_eq_lt`, `TauCeti.jetCoordChange_last_sub`, and
-  `TauCeti.jetCoordChange_jetSnoc_last_eq`: when two jets agree strictly below a positive order, all
-  nonlinear partition terms cancel and their difference at that order transforms linearly by the
-  vertical derivative of `g` and the base derivative of `h` (exhibiting the affine bundle model
-  `J^{r+1}E → J^rE`);
-* `TauCeti.jetCoordChange_last_bijective` and `TauCeti.jetCoordChange_last_symmetric_bijective`:
-  bijectivity of the top-order transition over a fixed lower `r`-jet;
-* `TauCeti.contDiffAt_jetCoordChange` and `TauCeti.contDiffOn_jetCoordChange`: `C^m` smoothness
-  pointwise and on open bundle-chart domains when `h` and `g` are `C^n` with `m + r ≤ n`.
+* {forward}`TauCeti.firstJetCoordChange_eq_jetCoordChange`: compatibility with
+  {name}`TauCeti.firstJetCoordChange` at order $`1`;
+* {forward}`TauCeti.jetTruncate_jetCoordChange`: naturality with respect to jet truncation
+  {forward (full := TauCeti.jetTruncate)}`jetTruncate`;
+* {forward}`TauCeti.jetCoordChange_iteratedFDeriv`: the higher-order chain rule on $`C^r` local
+  sections;
+* {forward}`TauCeti.jetCoordChange_clm_apply_zero`: a fibre-linear coordinate change fixes the zero
+  jet;
+* {forward}`TauCeti.jetCoordChange_id`, {forward}`TauCeti.jetCoordChange_comp`,
+  {forward}`TauCeti.jetCoordChange_inverse`: identity, cocycle, and local germ-inverse laws for
+  arbitrary jet tuples;
+* {forward}`TauCeti.jetCoordChange_comp_perm`: preservation of slot symmetry over any nontrivially
+  normed field;
+* {forward}`TauCeti.jetCoordChange_sub_of_eq_lt`, {forward}`TauCeti.jetCoordChange_last_sub`, and
+  {forward}`TauCeti.jetCoordChange_jetSnoc_last_eq`: when two jets agree strictly below a positive
+  order, all nonlinear partition terms cancel and their difference at that order transforms linearly
+  by the vertical derivative of $`g` and the base derivative of $`h` (exhibiting the affine bundle
+  model $`J^{r+1}E \to J^rE`);
+* {forward}`TauCeti.jetCoordChange_last_bijective` and
+  {forward}`TauCeti.jetCoordChange_last_symmetric_bijective`: bijectivity of the top-order
+  transition over a fixed lower $`r`-jet;
+* {forward}`TauCeti.contDiffAt_jetCoordChange` and {forward}`TauCeti.contDiffOn_jetCoordChange`:
+  $`C^m` smoothness pointwise and on open bundle-chart domains when $`h` and $`g` are $`C^n` with
+  $`m + r \le n`.
 
 ## References
 
-* Ian M. Anderson, *The Variational Bicomplex*, Chapter 1, §A.
-* Ivan Kolář, Peter W. Michor and Jan Slovák, *Natural Operations in Differential Geometry*,
+* Ian M. Anderson, _The Variational Bicomplex_, Chapter 1, §A.
+* Ivan Kolář, Peter W. Michor and Jan Slovák, _Natural Operations in Differential Geometry_,
   Chapter 12.
 -/
 
@@ -75,7 +88,8 @@ variable {𝕜 E E' E'' F G H : Type*} [NontriviallyNormedField 𝕜]
 
 /-! ### Truncation, top-order extension, and unnormalized formal Taylor series of jet tuples -/
 
-/-- Truncate an `r₂`-jet coordinate tuple to an `r₁`-jet coordinate tuple for `r₁ ≤ r₂`. -/
+/-- Truncate an {lean}`r₂`-jet coordinate tuple to an {lean}`r₁`-jet coordinate tuple for
+$`r_1 \le r_2`. -/
 def jetTruncate {r₁ r₂ : ℕ} (hle : r₁ ≤ r₂)
     (j : (i : Fin (r₂ + 1)) → E [×i.val]→L[𝕜] F) :
     (i : Fin (r₁ + 1)) → E [×i.val]→L[𝕜] F :=
@@ -104,7 +118,8 @@ theorem jetTruncate_trans {r₁ r₂ r₃ : ℕ} (h₁₂ : r₁ ≤ r₂) (h₂
     (j : (i : Fin (r₃ + 1)) → E [×i.val]→L[𝕜] F) :
     jetTruncate h₁₂ (jetTruncate h₂₃ j) = jetTruncate (h₁₂.trans h₂₃) j := (rfl)
 
-/-- Append a top-order `(r + 1)`-multilinear map `A` to a lower `r`-jet tuple `j₀`. -/
+/-- Append a top-order $`(r + 1)`-multilinear map {lean}`A` to a lower {lean}`r`-jet tuple
+{lean}`j₀`. -/
 def jetSnoc {r : ℕ} (j₀ : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F)
     (A : E [×(r + 1)]→L[𝕜] F) : (i : Fin (r + 2)) → E [×i.val]→L[𝕜] F :=
   Fin.snoc (α := fun i : Fin (r + 2) ↦ E [×i.val]→L[𝕜] F) j₀ A
@@ -133,16 +148,20 @@ theorem jetTruncate_jetSnoc {r : ℕ} (j₀ : (i : Fin (r + 1)) → E [×i.val]�
     (A : E [×(r + 1)]→L[𝕜] F) : jetTruncate (Nat.le_succ r) (jetSnoc j₀ A) = j₀ :=
   funext (jetSnoc_castSucc j₀ A)
 
-/-- Jet truncation `jetTruncate hle` is `C^n` on coordinate tuples for every `n : ℕ∞ω`. -/
+/-- Jet truncation
+{lean}`(jetTruncate hle : ((i : Fin (r₂ + 1)) → E [×i.val]→L[𝕜] F) → (i : Fin (r₁ + 1)) → E [×i.val]→L[𝕜] F)`
+is $`C^n` on coordinate tuples for every {lean}`n : ℕ∞ω`. -/
 theorem contDiff_jetTruncate {r₁ r₂ : ℕ} (hle : r₁ ≤ r₂) {n : ℕ∞ω} :
     ContDiff 𝕜 n
       (jetTruncate hle : ((i : Fin (r₂ + 1)) → E [×i.val]→L[𝕜] F) →
         (i : Fin (r₁ + 1)) → E [×i.val]→L[𝕜] F) :=
   contDiff_pi.mpr fun i ↦ contDiff_apply 𝕜 _ (i.castLE (Nat.add_le_add_right hle 1))
 
-/-- The unnormalized formal derivative series of an `r`-jet tuple `j`, equal to `j i` in orders
-`i ≤ r` and `0` above `r`. Unlike `TauCeti.finiteJetSeries`, no factorial factors are inserted, so
-this matches `ftaylorSeries` under `FormalMultilinearSeries.taylorComp`. -/
+/-- The unnormalized formal derivative series of an {lean}`r`-jet tuple {lean}`j`, equal to $`j(i)`
+in orders $`i \le r` and $`0` above {lean}`r`. Unlike
+{name (scope := "TauCeti.Analysis.Calculus.Jet.Realization")}`TauCeti.finiteJetSeries`, no factorial
+factors are inserted, so this matches {name}`ftaylorSeries` under
+{name}`FormalMultilinearSeries.taylorComp`. -/
 def jetFTaylorSeries (r : ℕ) (j : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F) :
     FormalMultilinearSeries 𝕜 E F :=
   fun n ↦ if h : n < r + 1 then j ⟨n, h⟩ else 0
@@ -176,9 +195,10 @@ theorem jetFTaylorSeries_iteratedFDeriv (r : ℕ) (s : E → F) (x : E) {n : ℕ
 
 /-! ### Nonlinear higher-order jet coordinate changes -/
 
-/-- Transform an `r`-jet coordinate tuple `j` along a base map `h : E' → E` and a possibly
-nonlinear, base-dependent fibre map `g : E' × F → G` at `x : E'`. This implements the derivatives
-through order `r` of the transformed section `y ↦ g (y, s (h y))` via Faà di Bruno composition. -/
+/-- Transform an {lean}`r`-jet coordinate tuple {lean}`j` along a base map $`h : E' \to E` and a
+possibly nonlinear, base-dependent fibre map $`g : E' \times F \to G` at $`x : E'`. This implements
+the derivatives through order {lean}`r` of the transformed section $`y \mapsto g(y, s(h(y)))` via
+Faà di Bruno composition. -/
 def jetCoordChange (r : ℕ) (h : E' → E) (g : E' × F → G) (x : E')
     (j : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F) :
     (i : Fin (r + 1)) → E' [×i.val]→L[𝕜] G :=
@@ -186,7 +206,8 @@ def jetCoordChange (r : ℕ) (h : E' → E) (g : E' × F → G) (x : E')
     ((FormalMultilinearSeries.id 𝕜 E' x).prod
       ((jetFTaylorSeries r j).taylorComp (ftaylorSeries 𝕜 h x)))) i.val
 
-/-- Unfold `jetCoordChange` at order `i` into its Faà di Bruno formal series expression. -/
+/-- Unfold {name}`jetCoordChange` at order {lean}`i` into its Faà di Bruno formal series expression.
+-/
 theorem jetCoordChange_apply (r : ℕ) (h : E' → E) (g : E' × F → G) (x : E')
     (j : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F) (i : Fin (r + 1)) :
     jetCoordChange r h g x j i = ((ftaylorSeries 𝕜 g (x, j 0 0)).taylorComp
@@ -212,8 +233,8 @@ theorem jetCoordChange_one_apply {r : ℕ} (hr : 1 ≤ r) (h : E' → E) (g : E'
   simp [TauCeti.ftaylorSeries_apply, FormalMultilinearSeries.id_apply_one,
     iteratedFDeriv_one_apply, jetFTaylorSeries_apply_of_lt r j (Nat.lt_succ_of_le hr)]
 
-/-- At order `1`, `TauCeti.jetCoordChange` agrees with `TauCeti.firstJetCoordChange` under currying
-of order-zero and order-one multilinear maps. -/
+/-- At order $`1`, {name}`TauCeti.jetCoordChange` agrees with {name}`TauCeti.firstJetCoordChange`
+under currying of order-zero and order-one multilinear maps. -/
 theorem firstJetCoordChange_eq_jetCoordChange (h : E' → E) (g : E' × F → G) (x : E')
     (j : (i : Fin 2) → E [×i.val]→L[𝕜] F) :
     firstJetCoordChange h g x (j 0 0, continuousMultilinearCurryFin1 𝕜 E F (j 1)) =
@@ -245,8 +266,9 @@ theorem jetTruncate_jetCoordChange {r₁ r₂ : ℕ} (hle : r₁ ≤ r₂)
     (fun _ hm ↦ (jetFTaylorSeries_jetTruncate hle j
       (hm.trans (hk.trans (Nat.le_of_lt_succ i.isLt)))).symm) (fun _ _ _ ↦ rfl)
 
-/-- **Higher-order chain rule on local sections.** Transforming the `r`-jet of a `C^r` section `s`
-by `jetCoordChange` gives the `r`-jet of the transformed section `y ↦ g (y, s (h y))`. -/
+/-- *Higher-order chain rule on local sections.* Transforming the {lean}`r`-jet of a $`C^r` section
+{lean}`s` by {name}`jetCoordChange` gives the {lean}`r`-jet of the transformed section
+$`y \mapsto g(y, s(h(y)))`. -/
 theorem jetCoordChange_iteratedFDeriv {r : ℕ} {h : E' → E} {g : E' × F → G} {s : E → F} {x : E'}
     (hh : ContDiffAt 𝕜 r h x) (hs : ContDiffAt 𝕜 r s (h x))
     (hg : ContDiffAt 𝕜 r g (x, s (h x))) :
@@ -273,8 +295,8 @@ theorem jetCoordChange_iteratedFDeriv {r : ℕ} {h : E' → E} {g : E' × F → 
     (fun _ hm ↦ jetFTaylorSeries_iteratedFDeriv r s (h x) (hm.trans (hk.trans hi_le)))
     (fun _ _ _ ↦ rfl)
 
-/-- A fibre-linear change of coordinates `(z, v) ↦ g z v` sends the zero jet to zero, as soon as
-`h` and `g` are `C^r` at `x`. -/
+/-- A fibre-linear change of coordinates $`(z, v) \mapsto g z v` sends the zero jet to zero, as soon
+as {lean}`h` and {lean}`g` are $`C^r` at {lean}`x`. -/
 theorem jetCoordChange_clm_apply_zero {r : ℕ} {h : E' → E} {g : E' → F →L[𝕜] G} {x : E'}
     (hh : ContDiffAt 𝕜 r h x) (hg : ContDiffAt 𝕜 r g x) :
     jetCoordChange r h (fun p : E' × F ↦ g p.1 p.2) x
@@ -286,7 +308,7 @@ theorem jetCoordChange_clm_apply_zero {r : ℕ} {h : E' → E} {g : E' → F →
     map_zero] at h0
   exact h0
 
-/-- Identity base and fibre coordinate changes act as the identity on all `r`-jet tuples. -/
+/-- Identity base and fibre coordinate changes act as the identity on all {lean}`r`-jet tuples. -/
 @[simp]
 theorem jetCoordChange_id (r : ℕ) (x : E) (j : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F) :
     jetCoordChange r (id : E → E) (Prod.snd : E × F → F) x j = j := by
@@ -297,7 +319,7 @@ theorem jetCoordChange_id (r : ℕ) (x : E) (j : (i : Fin (r + 1)) → E [×i.va
   rw [jetFTaylorSeries_zero] at hsnd
   exact (congrFun hsnd i.val).trans (jetFTaylorSeries_apply r j i)
 
-/-- Common Faà di Bruno series normal form for the two sides of `jetCoordChange_comp`. -/
+/-- Common Faà di Bruno series normal form for the two sides of {forward}`jetCoordChange_comp`. -/
 private def jetCoordChangeCompSeries (r : ℕ) (h : E' → E) (k : E'' → E')
     (g : E' × F → G) (l : E'' × G → H) (y : E'')
     (j : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F) :
@@ -374,9 +396,9 @@ private theorem jetCoordChange_comp_rhs {r : ℕ} {h : E' → E} {k : E'' → E'
     hk.ftaylorSeries_comp_taylorComp (f := Prod.fst) contDiffAt_fst Q hn_r,
     hfstQ, FormalMultilinearSeries.taylorComp_id, hsndQ]
 
-/-- **Cocycle law for nonlinear higher-order jet coordinate changes.** Composing two nonlinear
+/-- *Cocycle law for nonlinear higher-order jet coordinate changes.* Composing two nonlinear
 bundle coordinate changes agrees with the coordinate change of the composite base and fibre maps,
-with no symmetry or characteristic assumptions on the jet tuple `j`. -/
+with no symmetry or characteristic assumptions on the jet tuple {lean}`j`. -/
 theorem jetCoordChange_comp {r : ℕ} {h : E' → E} {k : E'' → E'}
     {g : E' × F → G} {l : E'' × G → H} {y : E''}
     (j : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F)
@@ -387,7 +409,7 @@ theorem jetCoordChange_comp {r : ℕ} {h : E' → E} {k : E'' → E'}
   funext fun i ↦
     (jetCoordChange_comp_lhs j hh hk i).trans (jetCoordChange_comp_rhs j hk hg hl i).symm
 
-/-- Coordinate maps that are inverse as germs induce inverse transformations of `r`-jets. -/
+/-- Coordinate maps that are inverse as germs induce inverse transformations of {lean}`r`-jets. -/
 theorem jetCoordChange_inverse {r : ℕ} {h : E' → E} {k : E → E'}
     {g : E' × F → G} {l : E × G → F} {x : E}
     (j : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F)
@@ -401,8 +423,9 @@ theorem jetCoordChange_inverse {r : ℕ} {h : E' → E} {k : E → E'}
 
 /-! ### Symmetry preservation -/
 
-/-- Over any nontrivially normed field, `jetCoordChange` preserves slot symmetry of `r`-jets
-whenever `h` and `g` have smoothness at least `minSmoothness 𝕜 r`. -/
+/-- Over any nontrivially normed field, {name}`jetCoordChange` preserves slot symmetry of
+{lean}`r`-jets whenever {lean}`h` and {lean}`g` have smoothness at least {lean}`minSmoothness 𝕜 r`.
+-/
 theorem jetCoordChange_comp_perm {r : ℕ} {n : ℕ∞ω}
     {h : E' → E} {g : E' × F → G} {x : E'}
     {j : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F}
@@ -425,8 +448,8 @@ theorem jetCoordChange_comp_perm {r : ℕ} {n : ℕ∞ω}
           ((minSmoothness_monotone (Nat.cast_le.mpr (hm.trans (hk.trans hi_le)))).trans hn) w π)
         u τ)) v σ
 
-/-- Over `ℝ` or `ℂ` (`IsRCLikeNormedField 𝕜`), `C^r` coordinate maps preserve slot symmetry of
-`r`-jets. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}` ({lean}`IsRCLikeNormedField 𝕜`), $`C^r` coordinate maps
+preserve slot symmetry of {lean}`r`-jets. -/
 theorem jetCoordChange_comp_perm_of_isRCLikeNormedField [IsRCLikeNormedField 𝕜] {r : ℕ}
     {h : E' → E} {g : E' × F → G} {x : E'}
     {j : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F}
@@ -438,10 +461,11 @@ theorem jetCoordChange_comp_perm_of_isRCLikeNormedField [IsRCLikeNormedField �
 
 /-! ### Top-order affine structure -/
 
-/-- When two `r`-jet tuples agree in all orders strictly below a positive order `i`, all nonlinear
-Faà di Bruno partition terms cancel at `i`, and their difference transforms linearly by the
-vertical derivative `(fderiv 𝕜 g (x, j₁ 0 0)).comp (inr 𝕜 E' F)` and precomposition in every slot
-with `fderiv 𝕜 h x`. No differentiability hypotheses are needed on `h` or `g`. -/
+/-- When two {lean}`r`-jet tuples agree in all orders strictly below a positive order {lean}`i`, all
+nonlinear Faà di Bruno partition terms cancel at {lean}`i`, and their difference transforms linearly
+by the vertical derivative {lean}`(fderiv 𝕜 g (x, j₁ 0 0)).comp (inr 𝕜 E' F)` and precomposition in
+every slot with {lean}`fderiv 𝕜 h x`. No differentiability hypotheses are needed on {lean}`h` or
+{lean}`g`. -/
 theorem jetCoordChange_sub_of_eq_lt {r : ℕ} (h : E' → E) (g : E' × F → G) (x : E')
     {j₁ j₂ : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F} {i : Fin (r + 1)} (hi : 0 < i.val)
     (hj : ∀ k : Fin (r + 1), k.val < i.val → j₁ k = j₂ k) :
@@ -476,9 +500,9 @@ theorem jetCoordChange_sub_of_eq_lt {r : ℕ} (h : E' → E) (g : E' × F → G)
     ContinuousMultilinearMap.prod_apply, Prod.mk_sub_mk, sub_self]
   rw [← _root_.sub_apply, hinner]
 
-/-- **Affine bundle transition at top order.** If two `(r + 1)`-jets have the same `r`-jet
-truncation, their top-order difference transforms linearly by the vertical derivative of `g` and
-the base derivative of `h`; all lower-order inhomogeneous terms cancel. -/
+/-- *Affine bundle transition at top order.* If two $`(r + 1)`-jets have the same {lean}`r`-jet
+truncation, their top-order difference transforms linearly by the vertical derivative of {lean}`g`
+and the base derivative of {lean}`h`; all lower-order inhomogeneous terms cancel. -/
 theorem jetCoordChange_last_sub {r : ℕ} (h : E' → E) (g : E' × F → G) (x : E')
     {j₁ j₂ : (i : Fin (r + 2)) → E [×i.val]→L[𝕜] F}
     (hj : jetTruncate (Nat.le_succ r) j₁ = jetTruncate (Nat.le_succ r) j₂) :
@@ -491,8 +515,9 @@ theorem jetCoordChange_last_sub {r : ℕ} (h : E' → E) (g : E' × F → G) (x 
     have hk' : k.val < r + 1 := by simpa using hk
     simpa using congrFun hj ⟨k.val, hk'⟩
 
-/-- Over a fixed lower `r`-jet `j₀`, the top-order coordinate of `jetCoordChange` on `jetSnoc j₀ A`
-equals its linear action on `A` plus the inhomogeneous term at `A = 0`. -/
+/-- Over a fixed lower {lean}`r`-jet {lean}`j₀`, the top-order coordinate of {name}`jetCoordChange`
+on {lean}`jetSnoc j₀ A` equals its linear action on {lean}`A` plus the inhomogeneous term at
+$`A = 0`. -/
 theorem jetCoordChange_jetSnoc_last_eq {r : ℕ} (h : E' → E) (g : E' × F → G) (x : E')
     (j₀ : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F) (A : E [×(r + 1)]→L[𝕜] F) :
     jetCoordChange (r + 1) h g x (jetSnoc j₀ A) (Fin.last (r + 1)) =
@@ -503,9 +528,9 @@ theorem jetCoordChange_jetSnoc_last_eq {r : ℕ} (h : E' → E) (g : E' × F →
   rw [jetSnoc_zero_apply, jetSnoc_last, jetSnoc_last, sub_zero] at hd
   exact sub_eq_iff_eq_add.mp hd
 
-/-- Over a fixed lower `r`-jet `j₀`, if the vertical derivative of `g` and the base derivative of
-`h` are invertible continuous linear maps, the affine map on the top-order multilinear coordinate
-is bijective. -/
+/-- Over a fixed lower {lean}`r`-jet {lean}`j₀`, if the vertical derivative of {lean}`g` and the
+base derivative of {lean}`h` are invertible continuous linear maps, the affine map on the top-order
+multilinear coordinate is bijective. -/
 theorem jetCoordChange_last_bijective {r : ℕ} (h : E' → E) (g : E' × F → G) (x : E')
     (j₀ : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F) (a : F ≃L[𝕜] G) (c : E' ≃L[𝕜] E)
     (ha : (fderiv 𝕜 g (x, j₀ 0 0)).comp (inr 𝕜 E' F) = a.toContinuousLinearMap)
@@ -521,8 +546,8 @@ theorem jetCoordChange_last_bijective {r : ℕ} (h : E' → E) (g : E' × F → 
   rw [jetCoordChange_jetSnoc_last_eq h g x j₀ A, ha, hc]
   simp [e]
 
-/-- Appending a slot-symmetric top-order multilinear map to a slot-symmetric `r`-jet yields a
-slot-symmetric `(r + 1)`-jet. -/
+/-- Appending a slot-symmetric top-order multilinear map to a slot-symmetric {lean}`r`-jet yields a
+slot-symmetric $`(r + 1)`-jet. -/
 theorem jetSnoc_comp_perm {r : ℕ}
     {j₀ : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F} {A : E [×(r + 1)]→L[𝕜] F}
     (hj₀ : ∀ i (v : Fin i.val → E) (σ : Equiv.Perm (Fin i.val)), j₀ i (v ∘ σ) = j₀ i v)
@@ -531,8 +556,8 @@ theorem jetSnoc_comp_perm {r : ℕ}
     jetSnoc j₀ A i (v ∘ σ) = jetSnoc j₀ A i v :=
   Fin.lastCases (by simpa using hA) (fun k ↦ by simpa using hj₀ k) i v σ
 
-/-- Over a fixed slot-symmetric `r`-jet `j₀`, `jetCoordChange` sends any slot-symmetric top-order
-multilinear map `A` to a slot-symmetric top-order multilinear map. -/
+/-- Over a fixed slot-symmetric {lean}`r`-jet {lean}`j₀`, {name}`jetCoordChange` sends any
+slot-symmetric top-order multilinear map {lean}`A` to a slot-symmetric top-order multilinear map. -/
 theorem jetCoordChange_jetSnoc_last_comp_perm {r : ℕ} {n : ℕ∞ω}
     {h : E' → E} {g : E' × F → G} {x : E'}
     {j₀ : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F} {A : E [×(r + 1)]→L[𝕜] F}
@@ -546,10 +571,10 @@ theorem jetCoordChange_jetSnoc_last_comp_perm {r : ℕ} {n : ℕ∞ω}
   jetCoordChange_comp_perm hn hh (by simpa only [jetSnoc_zero_apply] using hg)
     (jetSnoc_comp_perm hj₀ hA) (Fin.last (r + 1)) v σ
 
-/-- Over any nontrivially normed field, if `h` and `g` have smoothness at least
-`minSmoothness 𝕜 (r + 1)` and invertible base and vertical derivatives, then over a fixed symmetric
-lower `r`-jet `j₀` the induced affine map on symmetric `(r + 1)`-multilinear maps (the model fibre
-of `J^{r+1}E → J^rE`) is bijective. -/
+/-- Over any nontrivially normed field, if {lean}`h` and {lean}`g` have smoothness at least
+{lean}`minSmoothness 𝕜 (r + 1)` and invertible base and vertical derivatives, then over a fixed
+symmetric lower {lean}`r`-jet {lean}`j₀` the induced affine map on symmetric $`(r + 1)`-multilinear
+maps (the model fibre of $`J^{r+1}E \to J^rE`) is bijective. -/
 theorem jetCoordChange_last_symmetric_bijective {r : ℕ} {n : ℕ∞ω}
     {h : E' → E} {g : E' × F → G} {x : E'}
     {j₀ : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F}
@@ -583,9 +608,10 @@ theorem jetCoordChange_last_symmetric_bijective {r : ℕ} {n : ℕ∞ω}
 
 /-! ### Smoothness on bundle-chart domains -/
 
-/-- Smooth base and nonlinear fibre maps induce `C^m` transitions of `r`-jet coordinates at any
-point `p₀` where `h` is `C^n` at `p₀.1` and `g` is `C^n` at `(p₀.1, p₀.2 0 0)` with `m + r ≤ n`
-(the `r`-jet transition consumes `r` derivatives). -/
+/-- Smooth base and nonlinear fibre maps induce $`C^m` transitions of {lean}`r`-jet coordinates at
+any point {lean}`p₀` where {lean}`h` is $`C^n` at {lean}`p₀.1` and {lean}`g` is $`C^n` at
+{lean}`(p₀.1, p₀.2 0 0)` with $`m + r \le n` (the {lean}`r`-jet transition consumes {lean}`r`
+derivatives). -/
 theorem contDiffAt_jetCoordChange {r : ℕ} {n m : ℕ∞ω} {h : E' → E} {g : E' × F → G}
     {p₀ : E' × ((i : Fin (r + 1)) → E [×i.val]→L[𝕜] F)}
     (hh : ContDiffAt 𝕜 n h p₀.1) (hg : ContDiffAt 𝕜 n g (p₀.1, p₀.2 0 0)) (hmn : m + r ≤ n) :
@@ -615,9 +641,9 @@ theorem contDiffAt_jetCoordChange {r : ℕ} {n m : ℕ∞ω} {h : E' → E} {g :
   · exact contDiffAt_const
   · exact contDiffAt_const
 
-/-- Smooth base and nonlinear fibre maps induce `C^m` transitions of `r`-jet coordinates on open
-bundle-chart domains whenever `h` and `g` are `C^n` with `m + r ≤ n` (the `r`-jet transition
-consumes `r` derivatives). -/
+/-- Smooth base and nonlinear fibre maps induce $`C^m` transitions of {lean}`r`-jet coordinates on
+open bundle-chart domains whenever {lean}`h` and {lean}`g` are $`C^n` with $`m + r \le n` (the
+{lean}`r`-jet transition consumes {lean}`r` derivatives). -/
 theorem contDiffOn_jetCoordChange {r : ℕ} {n m : ℕ∞ω} {u : Set E'} {v : Set (E' × F)}
     {h : E' → E} {g : E' × F → G} (hu : IsOpen u) (hv : IsOpen v)
     (hh : ContDiffOn 𝕜 n h u) (hg : ContDiffOn 𝕜 n g v) (hmn : m + r ≤ n) :

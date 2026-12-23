@@ -13,31 +13,37 @@ import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Analysis.Calculus.FDeriv.Det.Basic
 import TauCeti.Topology.Algebra.Module.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithm of the determinant near the identity
 
-For an endomorphism `A` of a finite-dimensional real normed space, `det (1 + h A)` is close to
-`1` for small `h`, and Jacobi's formula at the identity gives
+For an endomorphism $`A` of a finite-dimensional real normed space, $`\det(1 + h(A))` is close to
+$`1` for small $`h`, and Jacobi's formula at the identity gives
 
-`log |det (1 + h A)| = h tr A + o(h)`
+$`\log |\det(1 + h A)| = h \operatorname{tr} A + o(h)`
 
-(`ContinuousLinearMap.hasDerivAt_log_abs_det_one_add_smul`). This file records this expansion and
-its integrated form: for a finite measure `μ` and an essentially bounded family `A x`, the function
-`h ↦ ∫ log |det (1 + h A x)| dμ(x)` has derivative `∫ tr (A x) dμ(x)` at `0`
-(`TauCeti.hasDerivAt_integral_log_abs_det_one_add_smul`). For small `h` the determinant stays
-away from zero by `ContinuousLinearMap.det_one_add_ne_zero`, so the logarithm is smooth there.
+({forward}`ContinuousLinearMap.hasDerivAt_log_abs_det_one_add_smul`). This file records this
+expansion and its integrated form: for a finite measure $`\mu` and an essentially bounded family
+$`A(x)`, the function $`h \mapsto \int \log |\det(1 + h A(x))| \, d\mu(x)` has derivative
+$`\int \operatorname{tr}(A(x)) \, d\mu(x)` at $`0`
+({forward}`TauCeti.hasDerivAt_integral_log_abs_det_one_add_smul`). For small $`h` the determinant
+stays away from zero by {name}`ContinuousLinearMap.det_one_add_ne_zero`, so the logarithm is smooth
+there.
 
-The integrated expansion is the linearization of the Jacobian of a perturbation `x ↦ x + h v(x)`
-of the identity by a vector field with bounded derivative `A = Dv`: by the change of variables
-formula, such a map changes the entropy of a measure by `-∫ log |det (1 + h Dv)|`, and the
-derivative at `h = 0` is minus the integral of the divergence `tr Dv`.
+The integrated expansion is the linearization of the Jacobian of a perturbation
+$`x \mapsto x + h v(x)` of the identity by a vector field with bounded derivative $`A = Dv`: by the
+change of variables formula, such a map changes the entropy of a measure by
+$`-\int \log |\det(1 + h Dv)|`, and the derivative at $`h = 0` is minus the integral of the
+divergence $`\operatorname{tr} Dv`.
 
 ## Main results
 
-* `ContinuousLinearMap.hasDerivAt_log_abs_det_one_add_smul`: the derivative of
-  `h ↦ log |det (1 + h A)|` at `0` is `tr A`.
-* `TauCeti.hasDerivAt_integral_log_abs_det_one_add_smul`: the integrated form, for a finite
+* {forward}`ContinuousLinearMap.hasDerivAt_log_abs_det_one_add_smul`: the derivative of
+  $`h \mapsto \log |\det(1 + h A)|` at $`0` is $`\operatorname{tr} A`.
+* {forward}`TauCeti.hasDerivAt_integral_log_abs_det_one_add_smul`: the integrated form, for a finite
   measure and an essentially bounded family of endomorphisms.
 -/
 
@@ -50,8 +56,9 @@ namespace ContinuousLinearMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Jacobi's formula for `log det` at the identity.** For an endomorphism `A` of a
-finite-dimensional real normed space, `h ↦ log |det (1 + h A)|` has derivative `tr A` at `0`. -/
+/-- *Jacobi's formula for $`\log \det` at the identity.* For an endomorphism {lean}`A` of a
+finite-dimensional real normed space, $`h \mapsto \log |\det(1 + h A)|` has derivative
+$`\operatorname{tr} A` at $`0`. -/
 theorem hasDerivAt_log_abs_det_one_add_smul (A : E →L[ℝ] E) :
     HasDerivAt (fun h : ℝ ↦ Real.log |(1 + h • A).det|) (LinearMap.trace ℝ E (A : E →ₗ[ℝ] E))
       0 := by
@@ -69,9 +76,10 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- The case of `TauCeti.hasDerivAt_integral_log_abs_det_one_add_smul` for a finite measure `ν` on
-the endomorphisms themselves, concentrated on a ball of radius `L`: on that compact ball and for
-`|h| < 1 / (|L| + 1)` the integrand `(h, B) ↦ log det (1 + h B)` is jointly `C¹`. -/
+/-- The case of {forward}`TauCeti.hasDerivAt_integral_log_abs_det_one_add_smul` for a finite measure
+{lean}`ν` on the endomorphisms themselves, concentrated on a ball of radius {lean}`L`: on that
+compact ball and for $`|h| < 1 / (|L| + 1)` the integrand $`(h, B) \mapsto \log \det(1 + h B)` is
+jointly $`C^1`. -/
 private theorem hasDerivAt_integral_log_abs_det_one_add_smul_of_ae_norm_le
     [MeasurableSpace (E →L[ℝ] E)] [BorelSpace (E →L[ℝ] E)] {ν : Measure (E →L[ℝ] E)}
     [IsFiniteMeasure ν] {L : ℝ} (hL : ∀ᵐ B ∂ν, ‖B‖ ≤ L) :
@@ -119,9 +127,10 @@ private theorem hasDerivAt_integral_log_abs_det_one_add_smul_of_ae_norm_le
   simp only [ContinuousLinearMap.smulRight_apply, one_apply_eq_self, one_smul] at h
   simpa only [F, Real.log_abs] using h
 
-/-- **Differentiating `∫ log |det (1 + h A x)|`.** For a finite measure `μ` and an essentially
-bounded strongly measurable family `A x` of endomorphisms of `E`, the function
-`h ↦ ∫ log |det (1 + h A x)| dμ(x)` has derivative `∫ tr (A x) dμ(x)` at `0`. -/
+/-- *Differentiating $`\int \log |\det(1 + h A(x))|`.* For a finite measure {lean}`μ` and an
+essentially bounded strongly measurable family $`A(x)` of endomorphisms of {lean}`E`, the function
+$`h \mapsto \int \log |\det(1 + h A(x))| \, d\mu(x)` has derivative
+$`\int \operatorname{tr}(A(x)) \, d\mu(x)` at $`0`. -/
 theorem hasDerivAt_integral_log_abs_det_one_add_smul {α : Type*} [MeasurableSpace α]
     {μ : Measure α} [IsFiniteMeasure μ] {A : α → E →L[ℝ] E} (hA : AEStronglyMeasurable A μ)
     {L : ℝ} (hL : ∀ᵐ x ∂μ, ‖A x‖ ≤ L) :

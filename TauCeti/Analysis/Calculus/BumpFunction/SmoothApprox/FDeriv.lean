@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Calculus.BumpFunction.SmoothApprox.Basic
 
 import TauCeti.Analysis.Sobolev.Mollification.Lipschitz
 import TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity.Basic
+
+set_option doc.verso true
 /-!
 # Smooth approximation with almost-everywhere derivative convergence
 

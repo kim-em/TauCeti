@@ -11,22 +11,26 @@ import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.RCLike.Basic
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Exterior derivatives of pullbacks by `C¹` maps
+# Exterior derivatives of pullbacks by $`C^1` maps
 
-Let `Y : E → F` be a map and `A : E → F →L[ℝ] G` a one-form along `Y`. The pullback of `A` is the
-one-form `y ↦ A y ∘ DY(y)` on `E`. When `Y` is `C²`, the symmetry of `D²Y` shows that the exterior
-derivative of the pullback is the antisymmetric part of `(h, k) ↦ DA(h) (DY k)`. When `Y` is only
-`C¹`, the pullback need not be differentiable. This file proves the following substitute: if the
-pullback differs from a differentiable one-form `V` by an exact form, then the antisymmetric parts
-of `DA(h) (DY k)` and of `DV(h) k` agree.
+Let $`Y : E \to F` be a map and $`A` from $`E` to continuous $`\mathbb{R}`-linear maps from $`F` to
+$`G` a one-form along $`Y`. The pullback of $`A` is the one-form $`y \mapsto A(y) \circ DY(y)` on
+$`E`. When $`Y` is $`C^2`, the symmetry of $`D^2Y` shows that the exterior derivative of the
+pullback is the antisymmetric part of $`(h, k) \mapsto DA(h)(DY(k))`. When $`Y` is only $`C^1`, the
+pullback need not be differentiable. This file proves the following substitute: if the pullback
+differs from a differentiable one-form $`V` by an exact form, then the antisymmetric parts of
+$`DA(h)(DY(k))` and of $`DV(h)(k)` agree.
 
-This is the form needed for the flow of a vector field which is only `C¹`.
+This is the form needed for the flow of a vector field which is only $`C^1`.
 
 ## Main results
 
-* `TauCeti.sub_eq_sub_of_hasFDerivAt_comp_sub`: the exterior derivatives agree.
+* {forward}`TauCeti.sub_eq_sub_of_hasFDerivAt_comp_sub`: the exterior derivatives agree.
 -/
 
 public section
@@ -38,10 +42,10 @@ namespace TauCeti
 variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- **The exterior derivative of a pullback by a `C¹` map.** Let `Y` be differentiable near `x`
-with derivative `Y'` continuous at `x`, and let `A` and `V` be differentiable at `x`. If
-`A y ∘ Y' y - V y` is the derivative of a function `Q` at every `y` near `x`, then
-`A'(h) (Y'(x) k) - A'(k) (Y'(x) h) = V'(h) k - V'(k) h`. -/
+/-- *The exterior derivative of a pullback by a $`C^1` map.* Let {lean}`Y` be differentiable near
+{lean}`x` with derivative {lean}`Y'` continuous at {lean}`x`, and let {lean}`A` and {lean}`V` be
+differentiable at {lean}`x`. If $`A y \circ Y' y - V y` is the derivative of a function {lean}`Q` at
+every $`y` near {lean}`x`, then {lean}`A' h (Y' x k) - A' k (Y' x h) = V' h k - V' k h`. -/
 theorem sub_eq_sub_of_hasFDerivAt_comp_sub {Y : E → F} {Y' : E → E →L[ℝ] F}
     {A : E → F →L[ℝ] G} {A' : E →L[ℝ] F →L[ℝ] G} {V : E → E →L[ℝ] G} {V' : E →L[ℝ] E →L[ℝ] G}
     {Q : E → G} {x : E} (hQ : ∀ᶠ y in 𝓝 x, HasFDerivAt Q (A y ∘L Y' y - V y) y)

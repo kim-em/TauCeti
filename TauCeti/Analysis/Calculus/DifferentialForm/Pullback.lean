@@ -7,11 +7,13 @@ module
 
 public import TauCeti.Analysis.Calculus.DifferentialForm.Basic
 
+set_option doc.verso true
+
 /-!
 # Local naturality of the exterior derivative within a set
 
 The exterior derivative commutes with pullback when the map sends the source set into the target
-set locally at the point. This version of Mathlib's `extDerivWithin_pullback` lets coordinate
+set locally at the point. This version of Mathlib's {name}`extDerivWithin_pullback` lets coordinate
 changes be used only on their chart overlaps, without conditions on their total extensions.
 
 The source set can have boundary: it need only have unique derivatives and accumulate at the
@@ -19,7 +21,7 @@ point from its interior. The latter condition guarantees symmetry of the second 
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 14.
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 14.
 -/
 
 public section

@@ -19,8 +19,8 @@ Let $`\tau` be a densely defined trace on a C⋆-algebra $`B` ({name}`TauCeti.Is
 every projection $`e \in B` lies in the finite part $`\mathfrak{m}_{\tau}^+`
 ({forward}`TauCeti.IsTrace.mem_finitePart_of_isStarProjection`), so it has finite trace and lies in
 the domain $`\mathfrak{m}_{\tau}`. Choose $`p \in \mathfrak{m}_{\tau}^+` with $`\|p - e\| < 1/2`.
-Conjugating by $`e` gives $`e p e \ge (1 - \|p - e\|) e \ge e/2`, and `e p e = (b e)⋆(b e)` lies in
-$`\mathfrak{m}_{\tau}^+` when `p = b⋆b` with $`b \in \mathfrak{n}_{\tau}`. Since
+Conjugating by $`e` gives $`e p e \ge (1 - \|p - e\|) e \ge e/2`, and $`e p e = (b e)^{\star}(b e)`
+lies in $`\mathfrak{m}_{\tau}^+` when $`p = b^{\star} b` with $`b \in \mathfrak{n}_{\tau}`. Since
 $`\mathfrak{m}_{\tau}^+` is hereditary, $`e/2 \in \mathfrak{m}_{\tau}^+`, hence
 $`e \in \mathfrak{m}_{\tau}^+`.
 

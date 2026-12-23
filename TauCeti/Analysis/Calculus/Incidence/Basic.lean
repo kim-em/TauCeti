@@ -10,44 +10,52 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 import TauCeti.Analysis.Calculus.FDeriv.Basic
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Coprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Incidence equations and transverse parameters
 
-For a family `F : E × P → V` and a map `j : W → V`, the incidence equation is
-`TauCeti.incidenceEquation F j ((x, y), p) = F (x, p) - j y = 0`. Regularity
-(`TauCeti.IsRegularIncidenceParameter` globally, `TauCeti.IsRegularIncidenceParameterOn` on a
-subset `U ⊆ (E × W) × P`) restricts the joint Fréchet derivative of the incidence equation at
-`((x, y), p)` to the source directions `E × W`, requiring surjectivity at every incidence point.
-Because surjectivity of a restricted Fréchet derivative implies differentiability, regularity at an
-incidence point automatically implies differentiability of `F` and `j` there and agrees with slice
-transversality: the source linearization is `(u, v) ↦ d_x F(x, p) u - dj(y) v`, equivalently the
-ranges of `fderiv ℝ (fun x' ↦ F (x', p)) x` and `fderiv ℝ j y` together span `V`.
+For a family $`F : E \times P \to V` and a map $`j : W \to V`, the incidence equation is
+$`\operatorname{incidenceEquation}(F, j, ((x, y), p)) = F(x, p) - j(y) = 0`. Regularity
+({forward}`TauCeti.IsRegularIncidenceParameter` globally,
+{forward}`TauCeti.IsRegularIncidenceParameterOn` on a subset $`U \subseteq (E \times W) \times P`)
+restricts the joint Fréchet derivative of the incidence equation at $`((x, y), p)` to the source
+directions $`E \times W`, requiring surjectivity at every incidence point. Because surjectivity of a
+restricted Fréchet derivative implies differentiability, regularity at an incidence point
+automatically implies differentiability of $`F` and $`j` there and agrees with slice transversality:
+the source linearization is $`(u, v) \mapsto d_x F(x, p) u - dj(y) v`, equivalently the ranges of
+$`\operatorname{fderiv}(\mathbb{R}, x' \mapsto F(x', p), x)` and
+$`\operatorname{fderiv}(\mathbb{R}, j, y)` together span $`V`.
 
 These equations express transversality to a map, without requiring its image to be closed or
-embedded. If the sources `E` and `W` are finite-dimensional and either
-`Module.finrank ℝ E + Module.finrank ℝ W < Module.finrank ℝ V` or `V` is infinite-dimensional,
-regularity implies disjointness of the two images without any differentiability hypotheses.
+embedded. If the sources $`E` and $`W` are finite-dimensional and either
+$`\operatorname{finrank}_{\mathbb{R}}(E) + \operatorname{finrank}_{\mathbb{R}}(W) < \operatorname{finrank}_{\mathbb{R}}(V)`
+or $`V` is infinite-dimensional, regularity implies disjointness of the two images without any
+differentiability hypotheses.
 
 ## Main declarations
 
-* `TauCeti.incidenceEquation`: `((x, y), p) ↦ F (x, p) - j y`, with continuity, smoothness, and
-  derivative rules over arbitrary nontrivially normed fields, plus the universal transversality
-  criterion `TauCeti.surjective_fderiv_incidenceEquation_iff_surjective_coprod`.
-* `TauCeti.IsRegularIncidenceParameter` and `TauCeti.IsRegularIncidenceParameterOn`: global and
-  subset-localized incidence regularity, with union/monotonicity/open-congruence lemmas and
-  slice-transversality criteria (`TauCeti.isRegularIncidenceParameterOn_iff_surjective_coprod`,
-  `TauCeti.isRegularIncidenceParameterOn_iff_range_sup_eq_top`, and
-  `TauCeti.isRegularIncidenceParameter_iff_surjective_coprod`).
-* `TauCeti.IsRegularIncidenceParameterOn.ne_of_finrank_lt`,
-  `TauCeti.IsRegularIncidenceParameter.disjoint_range`,
-  `TauCeti.IsRegularIncidenceParameterOn.ne_of_not_finiteDimensional`, and
-  `TauCeti.IsRegularIncidenceParameter.disjoint_range_of_not_finiteDimensional`: dimension-counting
-  avoidance.
+* {forward}`TauCeti.incidenceEquation`: $`((x, y), p) \mapsto F (x, p) - j y`, with continuity,
+  smoothness, and derivative rules over arbitrary nontrivially normed fields, plus the universal
+  transversality criterion
+  {forward}`TauCeti.surjective_fderiv_incidenceEquation_iff_surjective_coprod`.
+* {forward}`TauCeti.IsRegularIncidenceParameter` and
+  {forward}`TauCeti.IsRegularIncidenceParameterOn`: global and subset-localized incidence
+  regularity, with union/monotonicity/open-congruence lemmas and slice-transversality criteria
+  ({forward}`TauCeti.isRegularIncidenceParameterOn_iff_surjective_coprod`,
+  {forward}`TauCeti.isRegularIncidenceParameterOn_iff_range_sup_eq_top`, and
+  {forward}`TauCeti.isRegularIncidenceParameter_iff_surjective_coprod`).
+* {forward}`TauCeti.IsRegularIncidenceParameterOn.ne_of_finrank_lt`,
+  {forward}`TauCeti.IsRegularIncidenceParameter.disjoint_range`,
+  {forward}`TauCeti.IsRegularIncidenceParameterOn.ne_of_not_finiteDimensional`, and
+  {forward}`TauCeti.IsRegularIncidenceParameter.disjoint_range_of_not_finiteDimensional`:
+  dimension-counting avoidance.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2012, Chapter 6.
 -/
 
@@ -64,7 +72,7 @@ section Equation
 
 variable [AddGroup V]
 
-/-- The equation whose zeros are the incidences of a parametrized map with `j`.
+/-- The equation whose zeros are the incidences of a parametrized map with {lean}`j`.
 The source variables precede the parameter. -/
 def incidenceEquation (F : E × P → V) (j : W → V) : (E × W) × P → V :=
   fun z ↦ F (z.1.1, z.2) - j z.1.2
@@ -252,7 +260,7 @@ theorem differentiable_incidenceEquation_iff {F : E × P → V} {j : W → V} :
     fun y ↦ (differentiableAt_incidenceEquation_iff.1 (h ((0, y), 0))).2⟩,
     fun h ↦ h.1.incidenceEquation h.2⟩
 
-/-- The incidence equation has differentiability order `n` at a point exactly when the family
+/-- The incidence equation has differentiability order {lean}`n` at a point exactly when the family
 and the map have that order at the corresponding points. -/
 @[simp]
 theorem contDiffAt_incidenceEquation_iff {n : ℕ∞ω} {F : E × P → V} {j : W → V}
@@ -273,7 +281,7 @@ theorem contDiffAt_incidenceEquation_iff {n : ℕ∞ω} {F : E × P → V} {j : 
     rw [hj]
     exact contDiffAt_const.sub (h.comp (f := fun w : W ↦ ((x, w), p)) y (by fun_prop))
 
-/-- The incidence equation has differentiability order `n` exactly when its two maps do. -/
+/-- The incidence equation has differentiability order {lean}`n` exactly when its two maps do. -/
 @[simp]
 theorem contDiff_incidenceEquation_iff {n : ℕ∞ω} {F : E × P → V} {j : W → V} :
     ContDiff 𝕜 n (incidenceEquation F j) ↔ ContDiff 𝕜 n F ∧ ContDiff 𝕜 n j := by
@@ -295,7 +303,7 @@ theorem fderiv_incidenceEquation_apply
   rw [add_right_comm, ← map_add]
   simp
 
-/-- The source derivative is `(u, v) ↦ D_x F (x, p) u - D j y v`. -/
+/-- The source derivative is $`(u, v) \mapsto D_x F (x, p) u - D j y v`. -/
 theorem fderiv_incidenceEquation_comp_inl
     {F : E × P → V} {j : W → V} {x : E} {y : W} {p : P}
     (hF : DifferentiableAt 𝕜 F (x, p)) (hj : DifferentiableAt 𝕜 j y) :
@@ -324,9 +332,11 @@ theorem fderiv_incidenceEquation_comp_inr
     simp [fderiv_zero_of_not_differentiableAt hF, fderiv_zero_of_not_differentiableAt h]
 
 omit [NormedAddCommGroup P] [NormedSpace 𝕜 P] in
-/-- Fréchet derivative of the fixed-parameter map `xy ↦ incidenceEquation F j (xy, p)` at `(x, y)`:
-given derivatives `DFx` of the slice `x' ↦ F (x', p)` at `x` and `Dj` of `j` at `y`, it equals
-`DFx.coprod (-Dj)`. Neither a norm on `P` nor joint differentiability of `F` is needed. -/
+/-- Fréchet derivative of the fixed-parameter map
+{lean}`fun xy : E × W ↦ incidenceEquation F j (xy, p)` at $`(x, y)`: given derivatives {lean}`DFx`
+of the slice $`x' \mapsto F (x', p)` at {lean}`x` and {lean}`Dj` of {lean}`j` at {lean}`y`, it
+equals {lean}`DFx.coprod (-Dj)`. Neither a norm on {lean}`P` nor joint differentiability of
+{lean}`F` is needed. -/
 theorem hasFDerivAt_incidenceEquation_slice {F : E × P → V} {j : W → V}
     {DFx : E →L[𝕜] V} {Dj : W →L[𝕜] V} {x : E} {y : W} {p : P}
     (hFx : HasFDerivAt (fun x' ↦ F (x', p)) DFx x) (hj : HasFDerivAt j Dj y) :
@@ -340,8 +350,10 @@ theorem hasFDerivAt_incidenceEquation_slice {F : E × P → V} {j : W → V}
   exact hFx.comp_fst_add_comp_snd hj.neg
 
 omit [NormedAddCommGroup P] [NormedSpace 𝕜 P] in
-/-- Fréchet derivative of the fixed-parameter map `xy ↦ incidenceEquation F j (xy, p)` at `(x, y)`
-when the slice `x' ↦ F (x', p)` is differentiable at `x` and `j` is differentiable at `y`. -/
+/-- Fréchet derivative of the fixed-parameter map
+{lean}`fun xy : E × W ↦ incidenceEquation F j (xy, p)` at $`(x, y)` when the slice
+$`x' \mapsto F (x', p)` is differentiable at {lean}`x` and {lean}`j` is differentiable at {lean}`y`.
+-/
 theorem fderiv_incidenceEquation_slice {F : E × P → V} {j : W → V}
     {x : E} {y : W} {p : P}
     (hFx : DifferentiableAt 𝕜 (fun x' ↦ F (x', p)) x) (hj : DifferentiableAt 𝕜 j y) :
@@ -349,10 +361,10 @@ theorem fderiv_incidenceEquation_slice {F : E × P → V} {j : W → V}
       (fderiv 𝕜 (fun x' ↦ F (x', p)) x).coprod (-fderiv 𝕜 j y) :=
   (hasFDerivAt_incidenceEquation_slice hFx.hasFDerivAt hj.hasFDerivAt).fderiv
 
-/-- **Universal transversality criterion (coproduct form).** When `F` is differentiable at `(x, p)`
-and `j` is differentiable at `y`, the total derivative of `TauCeti.incidenceEquation F j` at
-`((x, y), p)` is surjective if and only if `(fderiv 𝕜 F (x, p)).coprod (-fderiv 𝕜 j y)` is
-surjective. -/
+/-- *Universal transversality criterion (coproduct form).* When {lean}`F` is differentiable at
+$`(x, p)` and {lean}`j` is differentiable at {lean}`y`, the total derivative of
+{lean}`TauCeti.incidenceEquation F j` at $`((x, y), p)` is surjective if and only if
+{lean}`(fderiv 𝕜 F (x, p)).coprod (-fderiv 𝕜 j y)` is surjective. -/
 theorem surjective_fderiv_incidenceEquation_iff_surjective_coprod {F : E × P → V} {j : W → V}
     {x : E} {y : W} {p : P}
     (hF : DifferentiableAt 𝕜 F (x, p)) (hj : DifferentiableAt 𝕜 j y) :
@@ -368,8 +380,9 @@ theorem surjective_fderiv_incidenceEquation_iff_surjective_coprod {F : E × P �
     refine ⟨((u, v), q), ?_⟩
     simpa [fderiv_incidenceEquation_apply hF hj, sub_eq_add_neg] using hw
 
-/-- Universal transversality at `((x, y), p)` holds automatically whenever `j` is differentiable at
-`y` and the parameter derivative `q ↦ fderiv 𝕜 F (x, p) (0, q)` is surjective. -/
+/-- Universal transversality at $`((x, y), p)` holds automatically whenever {lean}`j` is
+differentiable at {lean}`y` and the parameter derivative
+{lean}`fun q : P ↦ fderiv 𝕜 F (x, p) (0, q)` is surjective. -/
 theorem surjective_fderiv_incidenceEquation_of_surjective_comp_inr {F : E × P → V}
     {j : W → V} {x : E} {y : W} {p : P}
     (hj : DifferentiableAt 𝕜 j y)
@@ -388,8 +401,8 @@ variable [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup P] [NormedSpace ℝ P]
 
 /-- Incidence regularity requires the joint Fréchet derivative of the incidence equation,
-restricted to the source directions `E × W`, to be surjective at every incidence point.
-It agrees with slice transversality when `F` and `j` are differentiable there. -/
+restricted to the source directions $`E \times W`, to be surjective at every incidence point.
+It agrees with slice transversality when {lean}`F` and {lean}`j` are differentiable there. -/
 def IsRegularIncidenceParameter (F : E × P → V) (j : W → V) (p : P) : Prop :=
   IsRegularParameter (incidenceEquation F j) 0 p
 
@@ -398,20 +411,20 @@ theorem isRegularIncidenceParameter_iff {F : E × P → V} {j : W → V} {p : P}
     IsRegularIncidenceParameter F j p ↔ IsRegularParameter (incidenceEquation F j) 0 p :=
   (Iff.rfl)
 
-/-- Subset-localized variant of `TauCeti.IsRegularIncidenceParameter`: regularity of `p` is
-required only at incidence points `((x, y), p) ∈ U`. -/
+/-- Subset-localized variant of {name}`TauCeti.IsRegularIncidenceParameter`: regularity of {lean}`p`
+is required only at incidence points $`((x, y), p) \in U`. -/
 def IsRegularIncidenceParameterOn (F : E × P → V) (j : W → V)
     (U : Set ((E × W) × P)) (p : P) : Prop :=
   IsRegularParameterOn (incidenceEquation F j) U 0 p
 
-/-- Regular incidence parameters on `U` are precisely the regular parameters on `U` of the zero
-equation. -/
+/-- Regular incidence parameters on {lean}`U` are precisely the regular parameters on {lean}`U` of
+the zero equation. -/
 theorem isRegularIncidenceParameterOn_iff {F : E × P → V} {j : W → V}
     {U : Set ((E × W) × P)} {p : P} :
     IsRegularIncidenceParameterOn F j U p ↔ IsRegularParameterOn (incidenceEquation F j) U 0 p :=
   (Iff.rfl)
 
-/-- Incidence regularity on `univ` coincides with global incidence regularity. -/
+/-- Incidence regularity on {name}`univ` coincides with global incidence regularity. -/
 @[simp]
 theorem isRegularIncidenceParameterOn_univ {F : E × P → V} {j : W → V} {p : P} :
     IsRegularIncidenceParameterOn F j univ p ↔ IsRegularIncidenceParameter F j p :=
@@ -452,15 +465,16 @@ theorem IsRegularIncidenceParameter.isRegularIncidenceParameterOn {F : E × P �
     IsRegularIncidenceParameterOn F j U p :=
   IsRegularParameter.isRegularParameterOn h
 
-/-- On an open subset `U ⊆ (E × W) × P`, `TauCeti.IsRegularIncidenceParameterOn` depends only on
-the values of `incidenceEquation F j` on `U`. -/
+/-- On an open subset $`U \subseteq (E \times W) \times P`,
+{name}`TauCeti.IsRegularIncidenceParameterOn` depends only on the values of
+{lean}`incidenceEquation F j` on {lean}`U`. -/
 theorem _root_.IsOpen.isRegularIncidenceParameterOn_congr {F F' : E × P → V} {j j' : W → V}
     {U : Set ((E × W) × P)} (hU : IsOpen U) {p : P}
     (hEq : EqOn (incidenceEquation F j) (incidenceEquation F' j') U) :
     IsRegularIncidenceParameterOn F j U p ↔ IsRegularIncidenceParameterOn F' j' U p :=
   hU.isRegularParameterOn_congr hEq
 
-/-- At an incidence point in `U` of a slice regular on `U`, the family and the map are
+/-- At an incidence point in {lean}`U` of a slice regular on {lean}`U`, the family and the map are
 differentiable. -/
 theorem IsRegularIncidenceParameterOn.differentiableAt
     {F : E × P → V} {j : W → V} {U : Set ((E × W) × P)} {p : P} {x : E} {y : W}
@@ -477,7 +491,7 @@ theorem IsRegularIncidenceParameter.differentiableAt
     DifferentiableAt ℝ F (x, p) ∧ DifferentiableAt ℝ j y :=
   h.isRegularIncidenceParameterOn.differentiableAt (mem_univ _) hxy
 
-/-- At an incidence point in `U`, regularity on `U` gives surjectivity of the source
+/-- At an incidence point in {lean}`U`, regularity on {lean}`U` gives surjectivity of the source
 linearization. -/
 theorem IsRegularIncidenceParameterOn.surjective
     {F : E × P → V} {j : W → V} {U : Set ((E × W) × P)} {p : P} {x : E} {y : W}
@@ -495,8 +509,8 @@ theorem IsRegularIncidenceParameter.surjective
     Surjective (((fderiv ℝ F (x, p)).comp (.inl ℝ E P)).coprod (-fderiv ℝ j y)) :=
   h.isRegularIncidenceParameterOn.surjective (mem_univ _) hxy
 
-/-- For maps differentiable at incidence points in `U`, regular incidence on `U` is surjectivity of
-the difference of their source derivatives there. -/
+/-- For maps differentiable at incidence points in {lean}`U`, regular incidence on {lean}`U` is
+surjectivity of the difference of their source derivatives there. -/
 theorem isRegularIncidenceParameterOn_iff_surjective
     {F : E × P → V} {j : W → V} {U : Set ((E × W) × P)} {p : P}
     (hF : ∀ x y, ((x, y), p) ∈ U → F (x, p) = j y → DifferentiableAt ℝ F (x, p))
@@ -523,9 +537,9 @@ theorem isRegularIncidenceParameter_iff_surjective
     isRegularIncidenceParameterOn_iff_surjective (fun x y _ ↦ hF x y) (fun x y _ ↦ hj x y)]
   simp
 
-/-- At an incidence point `((x, y), p) ∈ U` of a slice regular on `U`, the slice-derivative
-coproduct `(fderiv ℝ (fun x' ↦ F (x', p)) x).coprod (-fderiv ℝ j y)` is surjective (requiring no
-differentiability hypotheses on `F` or `j`). -/
+/-- At an incidence point $`((x, y), p) \in U` of a slice regular on {lean}`U`, the slice-derivative
+coproduct {lean}`(fderiv ℝ (fun x' ↦ F (x', p)) x).coprod (-fderiv ℝ j y)` is surjective (requiring
+no differentiability hypotheses on {lean}`F` or {lean}`j`). -/
 theorem IsRegularIncidenceParameterOn.surjective_coprod {F : E × P → V} {j : W → V}
     {U : Set ((E × W) × P)} {p : P} (hp : IsRegularIncidenceParameterOn F j U p)
     {x : E} {y : W} (hU : ((x, y), p) ∈ U) (hEq : F (x, p) = j y) :
@@ -533,18 +547,19 @@ theorem IsRegularIncidenceParameterOn.surjective_coprod {F : E × P → V} {j : 
   rw [fderiv_slice_left (hp.differentiableAt hU hEq).1]
   exact hp.surjective hU hEq
 
-/-- At an incidence pair `(x, y)` of a regular slice, the slice-derivative coproduct
-`(fderiv ℝ (fun x' ↦ F (x', p)) x).coprod (-fderiv ℝ j y)` is surjective. -/
+/-- At an incidence pair $`(x, y)` of a regular slice, the slice-derivative coproduct
+{lean}`(fderiv ℝ (fun x' ↦ F (x', p)) x).coprod (-fderiv ℝ j y)` is surjective. -/
 theorem IsRegularIncidenceParameter.surjective_coprod {F : E × P → V} {j : W → V}
     {p : P} (hp : IsRegularIncidenceParameter F j p)
     {x : E} {y : W} (hEq : F (x, p) = j y) :
     Surjective ((fderiv ℝ (fun x' ↦ F (x', p)) x).coprod (-fderiv ℝ j y)) :=
   hp.isRegularIncidenceParameterOn.surjective_coprod (mem_univ _) hEq
 
-/-- **Slice-transversality criterion on `U` (coproduct form).** Assuming differentiability of `F`
-and `j` only at incidence points in `U`, `p` is regular on `U` if and only if
-`(fderiv ℝ (fun x' ↦ F (x', p)) x).coprod (-fderiv ℝ j y)` is surjective at every incidence point
-`((x, y), p) ∈ U`. -/
+/-- *Slice-transversality criterion on {lean}`U` (coproduct form).* Assuming differentiability of
+{lean}`F` and {lean}`j` only at incidence points in {lean}`U`, {lean}`p` is regular on {lean}`U` if
+and only if the coproduct of $`\operatorname{fderiv}(\mathbb{R}, x' \mapsto F(x', p), x)` and
+$`-\operatorname{fderiv}(\mathbb{R}, j, y)` is surjective at every incidence point
+$`((x, y), p) \in U`. -/
 theorem isRegularIncidenceParameterOn_iff_surjective_coprod {F : E × P → V} {j : W → V}
     {U : Set ((E × W) × P)} {p : P}
     (hF : ∀ x y, ((x, y), p) ∈ U → F (x, p) = j y → DifferentiableAt ℝ F (x, p))
@@ -556,10 +571,11 @@ theorem isRegularIncidenceParameterOn_iff_surjective_coprod {F : E × P → V} {
   congr! 4 with x y hU hEq
   rw [fderiv_slice_left (hF x y hU hEq)]
 
-/-- **Slice-transversality criterion on `U` (subspace-sum form).** Assuming differentiability of
-`F` and `j` only at incidence points in `U`, `p` is regular on `U` if and only if the ranges of
-`fderiv ℝ (fun x' ↦ F (x', p)) x` and `fderiv ℝ j y` together span `V` at every incidence point
-`((x, y), p) ∈ U`. -/
+/-- *Slice-transversality criterion on {lean}`U` (subspace-sum form).* Assuming differentiability of
+{lean}`F` and {lean}`j` only at incidence points in {lean}`U`, {lean}`p` is regular on {lean}`U` if
+and only if the ranges of $`\operatorname{fderiv}(\mathbb{R}, x' \mapsto F(x', p), x)` and
+$`\operatorname{fderiv}(\mathbb{R}, j, y)` together span {lean}`V` at every incidence point
+$`((x, y), p) \in U`. -/
 theorem isRegularIncidenceParameterOn_iff_range_sup_eq_top {F : E × P → V} {j : W → V}
     {U : Set ((E × W) × P)} {p : P}
     (hF : ∀ x y, ((x, y), p) ∈ U → F (x, p) = j y → DifferentiableAt ℝ F (x, p))
@@ -571,10 +587,10 @@ theorem isRegularIncidenceParameterOn_iff_range_sup_eq_top {F : E × P → V} {j
   congr! 4 with x y _ _
   exact ContinuousLinearMap.surjective_coprod_neg_iff _ _
 
-/-- **Global slice-transversality criterion (coproduct form).** Assuming differentiability of `F`
-and `j` at incidence points, `p` is a regular incidence parameter if and only if
-`(fderiv ℝ (fun x' ↦ F (x', p)) x).coprod (-fderiv ℝ j y)` is surjective whenever
-`F (x, p) = j y`. -/
+/-- *Global slice-transversality criterion (coproduct form).* Assuming differentiability of
+{lean}`F` and {lean}`j` at incidence points, {lean}`p` is a regular incidence parameter if and only
+if the coproduct of $`\operatorname{fderiv}(\mathbb{R}, x' \mapsto F(x', p), x)` and
+$`-\operatorname{fderiv}(\mathbb{R}, j, y)` is surjective whenever $`F(x, p) = j(y)`. -/
 theorem isRegularIncidenceParameter_iff_surjective_coprod {F : E × P → V} {j : W → V} {p : P}
     (hF : ∀ x y, F (x, p) = j y → DifferentiableAt ℝ F (x, p))
     (hj : ∀ x y, F (x, p) = j y → DifferentiableAt ℝ j y) :
@@ -585,7 +601,8 @@ theorem isRegularIncidenceParameter_iff_surjective_coprod {F : E × P → V} {j 
     isRegularIncidenceParameterOn_iff_surjective_coprod (fun x y _ ↦ hF x y) (fun x y _ ↦ hj x y)]
   simp
 
-/-- Any parameter whose slice misses `range j` inside `U` is vacuously regular on `U`. -/
+/-- Any parameter whose slice misses {lean}`range j` inside {lean}`U` is vacuously regular on
+{lean}`U`. -/
 theorem isRegularIncidenceParameterOn_of_forall_ne {F : E × P → V} {j : W → V}
     {U : Set ((E × W) × P)} {p : P}
     (hne : ∀ x y, ((x, y), p) ∈ U → F (x, p) ≠ j y) :
@@ -594,7 +611,7 @@ theorem isRegularIncidenceParameterOn_of_forall_ne {F : E × P → V} {j : W →
   rintro ⟨x, y⟩ hU hEq
   exact (hne x y hU (incidenceEquation_eq_zero.1 hEq)).elim
 
-/-- A slice which misses the image of `j` is a regular incidence slice. -/
+/-- A slice which misses the image of {lean}`j` is a regular incidence slice. -/
 theorem isRegularIncidenceParameter_of_disjoint_range
     {F : E × P → V} {j : W → V} {p : P}
     (h : Disjoint (range fun x ↦ F (x, p)) (range j)) :
@@ -603,9 +620,10 @@ theorem isRegularIncidenceParameter_of_disjoint_range
     isRegularIncidenceParameterOn_of_forall_ne fun x y _ hxy ↦
       Set.disjoint_left.1 h ⟨x, rfl⟩ ⟨y, hxy.symm⟩
 
-/-- **Dimension-counting avoidance on a set `U`.** When `E` and `W` are finite-dimensional and
-`Module.finrank ℝ E + Module.finrank ℝ W < Module.finrank ℝ V`, a parameter `p` that is regular on
-`U` admits no incidence points in `U`. No differentiability of `F` or `j` is required. -/
+/-- *Dimension-counting avoidance on a set {lean}`U`.* When {lean}`E` and {lean}`W` are
+finite-dimensional and {lean}`Module.finrank ℝ E + Module.finrank ℝ W < Module.finrank ℝ V`, a
+parameter {lean}`p` that is regular on {lean}`U` admits no incidence points in {lean}`U`. No
+differentiability of {lean}`F` or {lean}`j` is required. -/
 theorem IsRegularIncidenceParameterOn.ne_of_finrank_lt [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ W] {F : E × P → V} {j : W → V} {U : Set ((E × W) × P)} {p : P}
     (h : IsRegularIncidenceParameterOn F j U p)
@@ -619,8 +637,8 @@ theorem IsRegularIncidenceParameterOn.ne_of_finrank_lt [FiniteDimensional ℝ E]
   rw [Module.finrank_prod] at hd
   exact (not_le_of_gt hdim) hd
 
-/-- When the sources `E` and `W` are finite-dimensional and the sum of their
-`Module.finrank`s is below the target `Module.finrank`, a regular slice has no incidence
+/-- When the sources {lean}`E` and {lean}`W` are finite-dimensional and the sum of their
+{name}`Module.finrank`s is below the target {name}`Module.finrank`, a regular slice has no incidence
 points. This inequality applies only to finite-dimensional targets. No differentiability
 hypotheses are needed for this implication. -/
 theorem IsRegularIncidenceParameter.disjoint_range [FiniteDimensional ℝ E]
@@ -632,18 +650,19 @@ theorem IsRegularIncidenceParameter.disjoint_range [FiniteDimensional ℝ E]
   rintro _ ⟨x, rfl⟩ ⟨y, hy⟩
   exact h.isRegularIncidenceParameterOn.ne_of_finrank_lt hdim (mem_univ _) hy.symm
 
-/-- When the sources `E` and `W` are finite-dimensional and the sum of their
-`Module.finrank`s is below the target `Module.finrank`, regular incidence is equivalent to
-avoidance. The inequality requires a finite-dimensional target. -/
+/-- When the sources {lean}`E` and {lean}`W` are finite-dimensional and the sum of their
+{name}`Module.finrank`s is below the target {name}`Module.finrank`, regular incidence is equivalent
+to avoidance. The inequality requires a finite-dimensional target. -/
 theorem isRegularIncidenceParameter_iff_disjoint_range [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ W] {F : E × P → V} {j : W → V} {p : P}
     (hdim : Module.finrank ℝ E + Module.finrank ℝ W < Module.finrank ℝ V) :
     IsRegularIncidenceParameter F j p ↔ Disjoint (range fun x ↦ F (x, p)) (range j) :=
   ⟨fun h ↦ h.disjoint_range hdim, isRegularIncidenceParameter_of_disjoint_range⟩
 
-/-- **Infinite-dimensional avoidance on a set `U`.** When `E` and `W` are finite-dimensional and
-`V` is infinite-dimensional, a parameter `p` that is regular on `U` admits no incidence points in
-`U`. No differentiability of `F` or `j` is required. -/
+/-- *Infinite-dimensional avoidance on a set {lean}`U`.* When {lean}`E` and {lean}`W` are
+finite-dimensional and {lean}`V` is infinite-dimensional, a parameter {lean}`p` that is regular on
+{lean}`U` admits no incidence points in {lean}`U`. No differentiability of {lean}`F` or {lean}`j` is
+required. -/
 theorem IsRegularIncidenceParameterOn.ne_of_not_finiteDimensional [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ W] {F : E × P → V} {j : W → V} {U : Set ((E × W) × P)} {p : P}
     (h : IsRegularIncidenceParameterOn F j U p) (hV : ¬ FiniteDimensional ℝ V)
@@ -654,8 +673,9 @@ theorem IsRegularIncidenceParameterOn.ne_of_not_finiteDimensional [FiniteDimensi
     (incidenceEquation_eq_zero.2 hxy)
   exact hV (Module.Finite.of_surjective _ hs)
 
-/-- When `E` and `W` are finite-dimensional and `V` is infinite-dimensional, a regular slice
-likewise misses `range j`, with no differentiability hypotheses on `F` or `j`. -/
+/-- When {lean}`E` and {lean}`W` are finite-dimensional and {lean}`V` is infinite-dimensional, a
+regular slice likewise misses {lean}`range j`, with no differentiability hypotheses on {lean}`F` or
+{lean}`j`. -/
 theorem IsRegularIncidenceParameter.disjoint_range_of_not_finiteDimensional
     [FiniteDimensional ℝ E] [FiniteDimensional ℝ W]
     {F : E × P → V} {j : W → V} {p : P}
@@ -665,9 +685,9 @@ theorem IsRegularIncidenceParameter.disjoint_range_of_not_finiteDimensional
   rintro _ ⟨x, rfl⟩ ⟨y, hy⟩
   exact h.isRegularIncidenceParameterOn.ne_of_not_finiteDimensional hV (mem_univ _) hy.symm
 
-/-- When `F` is differentiable at every incidence point in `U`, surjectivity of the derivative of
-`j` there suffices for transverse incidence on `U`, without any rank condition on the source
-derivative of `F`. -/
+/-- When {lean}`F` is differentiable at every incidence point in {lean}`U`, surjectivity of the
+derivative of {lean}`j` there suffices for transverse incidence on {lean}`U`, without any rank
+condition on the source derivative of {lean}`F`. -/
 theorem isRegularIncidenceParameterOn_of_surjective_fderiv
     {F : E × P → V} {j : W → V} {U : Set ((E × W) × P)} {p : P}
     (hF : ∀ x y, ((x, y), p) ∈ U → F (x, p) = j y → DifferentiableAt ℝ F (x, p))
@@ -679,9 +699,9 @@ theorem isRegularIncidenceParameterOn_of_surjective_fderiv
   obtain ⟨w, hw⟩ := hs x y hU hxy (-v)
   exact ⟨(0, w), by simp [hw, ← Prod.zero_eq_mk]⟩
 
-/-- When `F` is differentiable at every incidence point, surjectivity of the derivative of `j`
-there suffices for transverse incidence, without any rank condition on the source derivative
-of `F`. This includes the identity map, even for a singular source slice. -/
+/-- When {lean}`F` is differentiable at every incidence point, surjectivity of the derivative of
+{lean}`j` there suffices for transverse incidence, without any rank condition on the source
+derivative of {lean}`F`. This includes the identity map, even for a singular source slice. -/
 theorem isRegularIncidenceParameter_of_surjective_fderiv
     {F : E × P → V} {j : W → V} {p : P}
     (hF : ∀ x y, F (x, p) = j y → DifferentiableAt ℝ F (x, p))

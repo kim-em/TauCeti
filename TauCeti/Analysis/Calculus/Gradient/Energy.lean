@@ -7,11 +7,14 @@ module
 
 public import TauCeti.Analysis.Calculus.Gradient.Matrix
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic energies of classical gradients
 
-`ContinuousLinearMap.classicalGradMatrix_sin_smul_add_cos_smul_self` adds the energies of
+{forward}`ContinuousLinearMap.classicalGradMatrix_sin_smul_add_cos_smul_self` adds the energies of
 a differentiable map modulated by the sine and cosine of a linear phase. The mixed terms
 cancel, leaving the original energy and the energy of a matrix of rank at most one.
 No symmetry is required.
@@ -21,8 +24,8 @@ public section
 
 open TauCeti
 
-/-- For a map differentiable at `y`, adding the gradient energies of its sine and cosine
-modulations by a linear phase `L` cancels the mixed terms for any continuous bilinear map. -/
+/-- For a map differentiable at {lean}`y`, adding the gradient energies of its sine and cosine
+modulations by a linear phase {lean}`L` cancels the mixed terms for any continuous bilinear map. -/
 theorem ContinuousLinearMap.classicalGradMatrix_sin_smul_add_cos_smul_self
     {ι κ E : Type*} [Fintype ι] [NormedAddCommGroup E] [NormedSpace ℝ E]
     {φ : EuclideanSpace ℝ ι → κ → ℝ}

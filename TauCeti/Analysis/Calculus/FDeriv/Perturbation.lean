@@ -11,85 +11,90 @@ import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Topology.MetricSpace.Lebesgue
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Normed.Group.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `C¹`-small perturbations of compositions and iterates
+# $`C^1`-small perturbations of compositions and iterates
 
-Let `f₁ : E → F` and `f₂ : F → G` be differentiable maps of normed spaces, and let `K` be a
-compact set. If `g₁` is `C¹`-close to `f₁` on `K`, meaning that its values and its derivatives
-are uniformly close to those of `f₁` there, and `g₂` is `C¹`-close to `f₂` on a neighbourhood of
-`f₁ '' K`, then `g₂ ∘ g₁` is `C¹`-close to `f₂ ∘ f₁` on `K`
-(`IsCompact.exists_pos_forall_differentiableAt_comp_and_norm_sub_le`). Only the derivative of
-`f₁` has to be continuous on `K`, and only the value and the derivative of `f₂` have to be
-continuous at the points of `f₁ '' K`: by compactness they are then uniformly continuous at these
-sets (`IsCompact.exists_pos_forall_mem_and_dist_lt`), which controls the error made by evaluating
-`f₂` and its derivative at `g₁ x` instead of `f₁ x`.
+Let $`f_1 : E \to F` and $`f_2 : F \to G` be differentiable maps of normed spaces, and let $`K` be a
+compact set. If $`g_1` is $`C^1`-close to $`f_1` on $`K`, meaning that its values and its
+derivatives are uniformly close to those of $`f_1` there, and $`g_2` is $`C^1`-close to $`f_2` on a
+neighbourhood of $`f_1 '' K`, then $`g_2 \circ g_1` is $`C^1`-close to $`f_2 \circ f_1` on $`K`
+({forward}`IsCompact.exists_pos_forall_differentiableAt_comp_and_norm_sub_le`). Only the derivative
+of $`f_1` has to be continuous on $`K`, and only the value and the derivative of $`f_2` have to be
+continuous at the points of $`f_1 '' K`: by compactness they are then uniformly continuous at these
+sets ({name}`IsCompact.exists_pos_forall_mem_and_dist_lt`), which controls the error made by
+evaluating $`f_2` and its derivative at $`g_1 x` instead of $`f_1 x`.
 
-Iterating, if `f : E → E` is `C¹` near the first `k` points of the orbits of the points of `K`,
-then every map `g` which is `C¹`-close enough to `f` on a given neighbourhood `U` of these orbit
-points has its `k`-th iterate `C¹`-close to `f^[k]` on `K`
-(`IsCompact.exists_pos_forall_differentiableAt_iterate_and_norm_sub_le`). This is one ingredient
-in showing that conditions on the iterates of a map, such as nondegeneracy of all its periodic
-points of period at most `k` in a compact set, are open in the `C¹` topology, as a Baire argument
-making all periodic points of a map nondegenerate up to a period cutoff needs. The other
-ingredients, persistence of nondegenerate fixed points under `C¹`-small perturbations (applied to
-`f^[k]` and `g^[k]`) and control of the periodic points of `g` in the compact set, are not proved
-in this file.
+Iterating, if $`f : E \to E` is $`C^1` near the first $`k` points of the orbits of the points of
+$`K`, then every map $`g` which is $`C^1`-close enough to $`f` on a given neighbourhood $`U` of
+these orbit points has its $`k`-th iterate $`C^1`-close to $`f^k` on $`K`
+({forward}`IsCompact.exists_pos_forall_differentiableAt_iterate_and_norm_sub_le`). This is one
+ingredient in showing that conditions on the iterates of a map, such as nondegeneracy of all its
+periodic points of period at most $`k` in a compact set, are open in the $`C^1` topology, as a Baire
+argument making all periodic points of a map nondegenerate up to a period cutoff needs. The other
+ingredients, persistence of nondegenerate fixed points under $`C^1`-small perturbations (applied to
+$`f^k` and $`g^k`) and control of the periodic points of $`g` in the compact set, are not proved in
+this file.
 
-The induction uses that `f^[k]` is `C¹` along the orbit (`TauCeti.contDiffAt_iterate`).
+The induction uses that $`f^k` is $`C^1` along the orbit ({name}`TauCeti.contDiffAt_iterate`).
 
-Local perturbations are compositions `f ∘ ψ` with a map `ψ` that is the identity outside a compact
-set `S`. If `f` is `C¹` at the points of `S` and `ψ` is `C¹`-close enough to the identity on `S`,
-then `f ∘ ψ` is `C¹`-close to `f` at every point, not only on `S`
-(`IsCompact.exists_pos_forall_norm_comp_sub_le`). Likewise a strict bound `∂ᵥ f < φ` on a
-directional derivative, with `φ` continuous, survives adding a function supported in a compact set
-whose derivative in the direction `v` is small enough
-(`IsCompact.exists_pos_forall_fderiv_add_apply_lt`), and so does adding a small combination
-`∑ cᵢ hᵢ` of finitely many compactly supported `C¹` functions supported where the bound holds
-(`TauCeti.exists_pos_forall_fderiv_add_sum_apply_lt`).
+Local perturbations are compositions $`f \circ \psi` with a map $`\psi` that is the identity outside
+a compact set $`S`. If $`f` is $`C^1` at the points of $`S` and $`\psi` is $`C^1`-close enough to
+the identity on $`S`, then $`f \circ \psi` is $`C^1`-close to $`f` at every point, not only on $`S`
+({forward}`IsCompact.exists_pos_forall_norm_comp_sub_le`). Likewise a strict bound
+$`\partial_v f < \varphi` on a directional derivative, with $`\varphi` continuous, survives adding a
+function supported in a compact set whose derivative in the direction $`v` is small enough
+({forward}`IsCompact.exists_pos_forall_fderiv_add_apply_lt`), and so does adding a small combination
+$`\sum c_i h_i` of finitely many compactly supported $`C^1` functions supported where the bound
+holds ({forward}`TauCeti.exists_pos_forall_fderiv_add_sum_apply_lt`).
 
-Perturbations are often built as compositions `g ∘ ψ` with maps `ψ` close to the identity in `C¹`
-(`TauCeti.IsNearId`). Such maps compose with an explicit bound (`TauCeti.IsNearId.comp`), and a
-`C¹`-open condition on `g` holds for `g ∘ ψ` once `ψ` is close enough to the identity
-(`TauCeti.eventually_forall_isNearId_comp`). Closeness in value and derivative at every point
-satisfies the triangle inequality (`TauCeti.norm_sub_and_norm_fderiv_sub_le_of_add_le`), so the
-`C¹` distances of successive perturbations add up.
+Perturbations are often built as compositions $`g \circ \psi` with maps $`\psi` close to the
+identity in $`C^1` ({forward}`TauCeti.IsNearId`). Such maps compose with an explicit bound
+({forward}`TauCeti.IsNearId.comp`), and a $`C^1`-open condition on $`g` holds for $`g \circ \psi`
+once $`\psi` is close enough to the identity ({forward}`TauCeti.eventually_forall_isNearId_comp`).
+Closeness in value and derivative at every point satisfies the triangle inequality
+({forward}`TauCeti.norm_sub_and_norm_fderiv_sub_le_of_add_le`), so the $`C^1` distances of
+successive perturbations add up.
 
-For a family of maps depending `C¹` on a parameter, an open condition on the derivative that holds
+For a family of maps depending $`C^1` on a parameter, an open condition on the derivative that holds
 on a compact set at one parameter value persists for nearby parameters
-(`IsCompact.eventually_forall_fderiv_mem`).
+({forward}`IsCompact.eventually_forall_fderiv_mem`).
 
 ## Main results
 
-* `IsCompact.exists_pos_forall_differentiableAt_comp_and_norm_sub_le`: composition of `C¹`-close
-  maps.
-* `IsCompact.exists_pos_forall_differentiableAt_iterate_and_norm_sub_le`: iterates of `C¹`-close
-  maps.
-* `TauCeti.IsNearId`: closeness to the identity in `C¹`, with its composition law
-  `TauCeti.IsNearId.comp`.
-* `ContinuousLinearEquiv.norm_apply_apply_symm_sub_le`,
-  `ContinuousLinearEquiv.norm_fderiv_comp_comp_symm_sub_id_le`: conjugating by a linear
+* {forward}`IsCompact.exists_pos_forall_differentiableAt_comp_and_norm_sub_le`: composition of
+  $`C^1`-close maps.
+* {forward}`IsCompact.exists_pos_forall_differentiableAt_iterate_and_norm_sub_le`: iterates of
+  $`C^1`-close maps.
+* {forward}`TauCeti.IsNearId`: closeness to the identity in $`C^1`, with its composition law
+  {forward}`TauCeti.IsNearId.comp`.
+* {forward}`ContinuousLinearEquiv.norm_apply_apply_symm_sub_le`,
+  {forward}`ContinuousLinearEquiv.norm_fderiv_comp_comp_symm_sub_id_le`: conjugating by a linear
   equivalence scales the closeness to the identity in value and derivative.
-* `TauCeti.eventually_forall_isNearId_comp`: `C¹`-open conditions on `g` hold for `g ∘ ψ` with `ψ`
-  close enough to the identity.
-* `IsCompact.eventually_forall_norm_iterate_sub_le`: iterates of maps `C¹`-close everywhere.
-* `IsCompact.exists_pos_forall_norm_comp_sub_le`: composition with a compactly supported
-  `C¹`-small perturbation of the identity.
-* `IsCompact.exists_pos_forall_fderiv_add_apply_lt`: strict bounds on a directional derivative
-  survive compactly supported perturbations.
-* `TauCeti.exists_pos_forall_fderiv_add_sum_apply_lt`: strict bounds on a directional derivative
-  survive small combinations of compactly supported variations.
-* `TauCeti.norm_sub_and_norm_fderiv_sub_le_of_add_le`: the triangle inequality for closeness in
-  value and derivative at every point.
-* `IsCompact.eventually_forall_fderiv_mem`: open conditions on the derivatives of a `C¹` family
-  on a compact set persist for nearby parameters.
+* {forward}`TauCeti.eventually_forall_isNearId_comp`: $`C^1`-open conditions on $`g` hold for
+  $`g \circ \psi` with $`\psi` close enough to the identity.
+* {forward}`IsCompact.eventually_forall_norm_iterate_sub_le`: iterates of maps $`C^1`-close
+  everywhere.
+* {forward}`IsCompact.exists_pos_forall_norm_comp_sub_le`: composition with a compactly supported
+  $`C^1`-small perturbation of the identity.
+* {forward}`IsCompact.exists_pos_forall_fderiv_add_apply_lt`: strict bounds on a directional
+  derivative survive compactly supported perturbations.
+* {forward}`TauCeti.exists_pos_forall_fderiv_add_sum_apply_lt`: strict bounds on a directional
+  derivative survive small combinations of compactly supported variations.
+* {forward}`TauCeti.norm_sub_and_norm_fderiv_sub_le_of_add_le`: the triangle inequality for
+  closeness in value and derivative at every point.
+* {forward}`IsCompact.eventually_forall_fderiv_mem`: open conditions on the derivatives of a $`C^1`
+  family on a compact set persist for nearby parameters.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
-  Chapter 2, for the continuity of composition in the `C¹` topologies.
-* R. C. Robinson, *Generic properties of conservative systems*, Amer. J. Math. 92 (1970),
-  562–603, for the use of `C¹`-openness of conditions on iterates in the genericity of
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
+  Chapter 2, for the continuity of composition in the $`C^1` topologies.
+* R. C. Robinson, _Generic properties of conservative systems_, Amer. J. Math. 92 (1970),
+  562–603, for the use of $`C^1`-openness of conditions on iterates in the genericity of
   nondegenerate periodic points.
 -/
 
@@ -100,13 +105,15 @@ open ContinuousLinearMap Filter Metric Set Topology
 variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- **Compositions of `C¹`-close maps are `C¹`-close.** Let `K` be compact, let `f₁` be
-differentiable on `K` with derivative continuous on `K`, and let `f₂` be differentiable at the
-points of `f₁ '' K` with derivative continuous there. For every `ε > 0` and every neighbourhood `U`
-of `f₁ '' K` there is `δ > 0` with the following property. If `g₁` is differentiable at the points
-of `K` and `δ`-close to `f₁` there in value and derivative, and `g₂` is differentiable at the
-points of `U` and `δ`-close to `f₂` there in value and derivative, then at every point of `K` the
-composition `g₂ ∘ g₁` is differentiable and `ε`-close to `f₂ ∘ f₁` in value and derivative. -/
+/-- *Compositions of $`C^1`-close maps are $`C^1`-close.* Let {lean}`K` be compact, let {lean}`f₁`
+be differentiable on {lean}`K` with derivative continuous on {lean}`K`, and let {lean}`f₂` be
+differentiable at the points of $`f_1 '' K` with derivative continuous there. For every
+$`\varepsilon > 0` and every neighbourhood {lean}`U` of $`f_1 '' K` there is $`\delta > 0` with the
+following property. If $`g_1` is differentiable at the points of {lean}`K` and $`\delta`-close to
+{lean}`f₁` there in value and derivative, and $`g_2` is differentiable at the points of {lean}`U`
+and $`\delta`-close to {lean}`f₂` there in value and derivative, then at every point of {lean}`K`
+the composition $`g_2 \circ g_1` is differentiable and {lean}`ε`-close to $`f_2 \circ f_1` in value
+and derivative. -/
 theorem IsCompact.exists_pos_forall_differentiableAt_comp_and_norm_sub_le {K : Set E}
     (hK : IsCompact K) {f₁ : E → F} {f₂ : F → G}
     (hf₁ : ∀ x ∈ K, DifferentiableAt 𝕜 f₁ x) (hf₁' : ContinuousOn (fderiv 𝕜 f₁) K)
@@ -171,12 +178,12 @@ theorem IsCompact.exists_pos_forall_differentiableAt_comp_and_norm_sub_le {K : S
       _ = δ * A + τ * B := by simp only [A, B]; ring
       _ ≤ ε := by linarith
 
-/-- **Iterates of `C¹`-close maps are `C¹`-close.** Let `K` be compact and let `f` be `C¹` at the
-first `k` points `f^[j] x`, `j < k`, of the orbit of every `x ∈ K`. For every `ε > 0` and every
-neighbourhood `U` of these orbit points there is `δ > 0` with the following property. If `g` is
-differentiable at the points of `U` and `δ`-close to `f` there in value and derivative, then at
-every point of `K` the iterate `g^[k]` is differentiable and `ε`-close to `f^[k]` in value and
-derivative. -/
+/-- *Iterates of $`C^1`-close maps are $`C^1`-close.* Let {lean}`K` be compact and let {lean}`f` be
+$`C^1` at the first {lean}`k` points $`f^j x`, $`j < k`, of the orbit of every $`x \in K`. For every
+$`\varepsilon > 0` and every neighbourhood {lean}`U` of these orbit points there is $`\delta > 0`
+with the following property. If $`g` is differentiable at the points of {lean}`U` and
+$`\delta`-close to {lean}`f` there in value and derivative, then at every point of {lean}`K` the
+iterate $`g^k` is differentiable and {lean}`ε`-close to $`f^k` in value and derivative. -/
 theorem IsCompact.exists_pos_forall_differentiableAt_iterate_and_norm_sub_le {K : Set E}
     (hK : IsCompact K) {f : E → E} {k : ℕ} (hf : ∀ j < k, ∀ x ∈ K, ContDiffAt 𝕜 1 f (f^[j] x))
     {ε : ℝ} (hε : 0 < ε) {U : Set E} (hU : U ∈ 𝓝ˢ (⋃ j < k, f^[j] '' K)) :
@@ -212,11 +219,12 @@ theorem IsCompact.exists_pos_forall_differentiableAt_iterate_and_norm_sub_le {K 
       (fun x hx ↦ (hk x hx).2.2) hg (fun y hy ↦ (hg₀ y hy).trans (min_le_left _ _))
       (fun y hy ↦ (hg₁ y hy).trans (min_le_left _ _)) x hx
 
-/-- **Iterates of maps `C¹`-close everywhere.** Let `K` be compact and let `f` be `C¹`. For every
-`ε > 0` and all small enough `δ > 0`, every differentiable map `g` that is `δ`-close to `f` in
-value and derivative at every point has its iterate `g^[k]` `ε`-close to `f^[k]` on `K`. This is
-the global form of `IsCompact.exists_pos_forall_differentiableAt_iterate_and_norm_sub_le`, stated
-as an eventual property so that several such conditions on `δ` can be combined. -/
+/-- *Iterates of maps $`C^1`-close everywhere.* Let {lean}`K` be compact and let {lean}`f` be
+$`C^1`. For every $`\varepsilon > 0` and all small enough $`\delta > 0`, every differentiable map
+$`g` that is $`\delta`-close to {lean}`f` in value and derivative at every point has its iterate
+$`g^k` {lean}`ε`-close to $`f^k` on {lean}`K`. This is the global form of
+{name}`IsCompact.exists_pos_forall_differentiableAt_iterate_and_norm_sub_le`, stated as an eventual
+property so that several such conditions on $`\delta` can be combined. -/
 theorem IsCompact.eventually_forall_norm_iterate_sub_le {K : Set E} (hK : IsCompact K) {f : E → E}
     (hf : ContDiff 𝕜 1 f) (k : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ g : E → E, Differentiable 𝕜 g → (∀ y, ‖g y - f y‖ ≤ δ) →
@@ -227,11 +235,12 @@ theorem IsCompact.eventually_forall_norm_iterate_sub_le {K : Set E} (hK : IsComp
   exact (h g (fun y _ ↦ hg y) (fun y _ ↦ (h₀ y).trans hδ'.2.le)
     (fun y _ ↦ (h₁ y).trans hδ'.2.le) x hx).2.1
 
-/-- **Compactly supported `C¹`-small perturbations of the identity.** Let `S` be compact and let
-`f` be `C¹` at the points of `S`. For every `ε > 0` there is `δ > 0` with the following property.
-If `ψ` is the identity outside `S`, differentiable at the points of `S` and `δ`-close to the
-identity there in value and derivative, then `f ∘ ψ` is `ε`-close to `f` in value and derivative
-at every point. -/
+/-- *Compactly supported $`C^1`-small perturbations of the identity.* Let {lean}`S` be compact and
+let {lean}`f` be $`C^1` at the points of {lean}`S`. For every $`\varepsilon > 0` there is
+$`\delta > 0` with the following property. If $`\psi` is the identity outside {lean}`S`,
+differentiable at the points of {lean}`S` and $`\delta`-close to the identity there in value and
+derivative, then $`f \circ \psi` is {lean}`ε`-close to {lean}`f` in value and derivative at every
+point. -/
 theorem IsCompact.exists_pos_forall_norm_comp_sub_le {S : Set E} (hS : IsCompact S) {f : E → F}
     (hf : ∀ x ∈ S, ContDiffAt 𝕜 1 f x) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ ψ : E → E, (∀ x ∉ S, ψ x = x) → (∀ x ∈ S, DifferentiableAt 𝕜 ψ x) →
@@ -257,10 +266,11 @@ theorem IsCompact.exists_pos_forall_norm_comp_sub_le {S : Set E} (hS : IsCompact
     rw [hψS x hx, hev.fderiv_eq]
     simp [hε.le]
 
-/-- **Strict bounds on a directional derivative survive compactly supported perturbations.** Let
-`f` be `C¹`, `φ` continuous and `v` a direction with `∂ᵥ f < φ` on a set `S`, and let `K ⊆ S` be
-compact. There is `ε > 0` such that for every differentiable `k` supported in `K` whose derivative
-in the direction `v` is less than `ε` in absolute value, `∂ᵥ (f + k) < φ` still holds on `S`. -/
+/-- *Strict bounds on a directional derivative survive compactly supported perturbations.* Let
+{lean}`f` be $`C^1`, {lean}`φ` continuous and {lean}`v` a direction with $`\partial_v f < \varphi`
+on a set {lean}`S`, and let $`K \subseteq S` be compact. There is $`\varepsilon > 0` such that for
+every differentiable $`k` supported in {lean}`K` whose derivative in the direction {lean}`v` is less
+than $`\varepsilon` in absolute value, $`\partial_v (f + k) < \varphi` still holds on {lean}`S`. -/
 theorem IsCompact.exists_pos_forall_fderiv_add_apply_lt [NormedSpace ℝ E] {K : Set E}
     (hK : IsCompact K) {f φ : E → ℝ} (hf : ContDiff ℝ 1 f) (hφ : Continuous φ) {v : E}
     {S : Set E} (hlt : ∀ z ∈ S, fderiv ℝ f z v < φ z) (hKS : K ⊆ S) :
@@ -281,10 +291,11 @@ theorem IsCompact.exists_pos_forall_fderiv_add_apply_lt [NormedSpace ℝ E] {K :
   · rw [fderiv_of_notMem_tsupport ℝ fun h ↦ hzK (hkK h), zero_apply, add_zero]
     exact hlt z hz
 
-/-- **Open conditions on the derivative persist in a `C¹` family.** Let `f x : F → G` be a family
-of maps, jointly `C¹` in the parameter `x` and the variable. If the derivative of `f x₀` lies in an
-open set `s` at every point of a compact set `K`, then so does the derivative of `f x` for every
-parameter `x` close enough to `x₀`: the partial derivative is continuous in `(x, z)`. -/
+/-- *Open conditions on the derivative persist in a $`C^1` family.* Let $`f x : F \to G` be a family
+of maps, jointly $`C^1` in the parameter $`x` and the variable. If the derivative of {lean}`f x₀`
+lies in an open set {lean}`s` at every point of a compact set {lean}`K`, then so does the derivative
+of $`f(x)` for every parameter $`x` close enough to {lean}`x₀`: the partial derivative is continuous
+in $`(x, z)`. -/
 theorem IsCompact.eventually_forall_fderiv_mem {f : E → F → G} {K : Set F} (hK : IsCompact K)
     (hf : ContDiff 𝕜 1 (Function.uncurry f)) {s : Set (F →L[𝕜] G)} (hs : IsOpen s) {x₀ : E}
     (h₀ : ∀ z ∈ K, fderiv 𝕜 (f x₀) z ∈ s) :
@@ -298,8 +309,9 @@ theorem IsCompact.eventually_forall_fderiv_mem {f : E → F → G} {K : Set F} (
 
 /-! ### Conjugation by a linear equivalence -/
 
-/-- **Displacement of a conjugate.** If `ψ` moves no point by more than `a`, its conjugate
-`e ∘ ψ ∘ e⁻¹` by a continuous linear equivalence `e` moves no point by more than `‖e‖ a`. -/
+/-- *Displacement of a conjugate.* If {lean}`ψ` moves no point by more than {lean}`a`, its conjugate
+$`e \circ \psi \circ e^{-1}` by a continuous linear equivalence {lean}`e` moves no point by more
+than $`\|e\| a`. -/
 theorem ContinuousLinearEquiv.norm_apply_apply_symm_sub_le (e : E ≃L[𝕜] F) {ψ : E → E} {a : ℝ}
     (h : ∀ w, ‖ψ w - w‖ ≤ a) (z : F) : ‖e (ψ (e.symm z)) - z‖ ≤ ‖(e : E →L[𝕜] F)‖ * a := by
   calc ‖e (ψ (e.symm z)) - z‖ = ‖(e : E →L[𝕜] F) (ψ (e.symm z) - e.symm z)‖ := by
@@ -307,9 +319,9 @@ theorem ContinuousLinearEquiv.norm_apply_apply_symm_sub_le (e : E ≃L[𝕜] F) 
     _ ≤ ‖(e : E →L[𝕜] F)‖ * a :=
         ((e : E →L[𝕜] F).le_opNorm _).trans (mul_le_mul_of_nonneg_left (h _) (norm_nonneg _))
 
-/-- **Derivative of a conjugate.** If the derivative of `ψ` is within `b` of the identity
-everywhere, the derivative of its conjugate `e ∘ ψ ∘ e⁻¹` by a continuous linear equivalence `e` is
-within `‖e‖ b ‖e⁻¹‖` of the identity everywhere. -/
+/-- *Derivative of a conjugate.* If the derivative of {lean}`ψ` is within {lean}`b` of the identity
+everywhere, the derivative of its conjugate $`e \circ \psi \circ e^{-1}` by a continuous linear
+equivalence {lean}`e` is within $`\|e\| b \|e^{-1}\|` of the identity everywhere. -/
 theorem ContinuousLinearEquiv.norm_fderiv_comp_comp_symm_sub_id_le (e : E ≃L[𝕜] F) {ψ : E → E}
     {b : ℝ} (h : ∀ w, ‖fderiv 𝕜 ψ w - ContinuousLinearMap.id 𝕜 E‖ ≤ b) (z : F) :
     ‖fderiv 𝕜 (e ∘ ψ ∘ e.symm) z - ContinuousLinearMap.id 𝕜 F‖ ≤
@@ -327,10 +339,11 @@ theorem ContinuousLinearEquiv.norm_fderiv_comp_comp_symm_sub_id_le (e : E ≃L[�
 
 namespace TauCeti
 
-/-- **Small combinations of compactly supported variations keep a strict derivative bound.** Let
-`f` be `C¹`, `φ` continuous and `v` a direction with `∂ᵥ f < φ` on a set `S`, and let
-`h₁, …, hₘ` be compactly supported `C¹` functions supported in `S`. There is `ε > 0` such that
-`∂ᵥ (f + ∑ cᵢ hᵢ) < φ` on `S` whenever every `|cᵢ| ≤ ε`. -/
+/-- *Small combinations of compactly supported variations keep a strict derivative bound.* Let
+{lean}`f` be $`C^1`, {lean}`φ` continuous and {lean}`v` a direction with $`\partial_v f < \varphi`
+on a set {lean}`S`, and let $`h_1, \ldots, h_m` be compactly supported $`C^1` functions supported in
+{lean}`S`. There is $`\varepsilon > 0` such that $`\partial_v (f + \sum c_i h_i) < \varphi` on
+{lean}`S` whenever every $`|c_i| \le \varepsilon`. -/
 theorem exists_pos_forall_fderiv_add_sum_apply_lt [NormedSpace ℝ E] {f φ : E → ℝ}
     (hf : ContDiff ℝ 1 f) (hφ : Continuous φ) {v : E} {S : Set E}
     (hlt : ∀ z ∈ S, fderiv ℝ f z v < φ z) {m : ℕ} {h : Fin m → E → ℝ}
@@ -382,9 +395,9 @@ theorem exists_pos_forall_fderiv_add_sum_apply_lt [NormedSpace ℝ E] {f φ : E 
           ((div_lt_one hden).2 (lt_add_one _)) hε₀
       _ = ε₀ := mul_one ε₀
 
-/-- **Closeness in value and derivative satisfies the triangle inequality.** If `f₁` is within
-`a` of `f₀` and `f₂` within `b` of `f₁`, in value and derivative at every point, then `f₂` is
-within any `c ≥ a + b` of `f₀`. -/
+/-- *Closeness in value and derivative satisfies the triangle inequality.* If {lean}`f₁` is within
+{lean}`a` of {lean}`f₀` and {lean}`f₂` within {lean}`b` of {lean}`f₁`, in value and derivative at
+every point, then {lean}`f₂` is within any $`c \ge a + b` of {lean}`f₀`. -/
 theorem norm_sub_and_norm_fderiv_sub_le_of_add_le {f₀ f₁ f₂ : E → F} {a b c : ℝ}
     (h₁₀ : ∀ y, ‖f₁ y - f₀ y‖ ≤ a) (h₁₁ : ∀ y, ‖fderiv 𝕜 f₁ y - fderiv 𝕜 f₀ y‖ ≤ a)
     (h₂₀ : ∀ y, ‖f₂ y - f₁ y‖ ≤ b) (h₂₁ : ∀ y, ‖fderiv 𝕜 f₂ y - fderiv 𝕜 f₁ y‖ ≤ b)
@@ -395,35 +408,37 @@ theorem norm_sub_and_norm_fderiv_sub_le_of_add_le {f₀ f₁ f₂ : E → F} {a 
     fun y ↦ (norm_sub_le_norm_sub_add_norm_sub _ (fderiv 𝕜 f₁ y) _).trans
       ((add_comm a b ▸ add_le_add (h₂₁ y) (h₁₁ y)).trans habc)⟩
 
-/-! ### Maps close to the identity in `C¹` -/
+/-! ### Maps close to the identity in $`C^1` -/
 
-/-- A self-map `ψ` is `η`-close to the identity in `C¹`: it is differentiable, moves no point by
-more than `η`, and its derivative is within `η` of the identity everywhere. -/
+/-- A self-map {lean}`ψ` is {lean}`η`-close to the identity in $`C^1`: it is differentiable, moves
+no point by more than {lean}`η`, and its derivative is within {lean}`η` of the identity everywhere.
+-/
 structure IsNearId (𝕜 : Type*) [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] (η : ℝ) (ψ : E → E) : Prop where
-  /-- A map close to the identity in `C¹` is differentiable. -/
+  /-- A map close to the identity in $`C^1` is differentiable. -/
   differentiable : Differentiable 𝕜 ψ
-  /-- A map `η`-close to the identity in `C¹` moves no point by more than `η`. -/
+  /-- A map {lean}`η`-close to the identity in $`C^1` moves no point by more than {lean}`η`. -/
   norm_sub_le (w : E) : ‖ψ w - w‖ ≤ η
-  /-- The derivative of a map `η`-close to the identity in `C¹` is within `η` of the identity. -/
+  /-- The derivative of a map {lean}`η`-close to the identity in $`C^1` is within {lean}`η` of the
+  identity. -/
   norm_fderiv_sub_id_le (w : E) : ‖fderiv 𝕜 ψ w - ContinuousLinearMap.id 𝕜 E‖ ≤ η
 
-/-- The identity is `η`-close to itself in `C¹` for every `η ≥ 0`. -/
+/-- The identity is {lean}`η`-close to itself in $`C^1` for every $`\eta \ge 0`. -/
 theorem isNearId_id {η : ℝ} (hη : 0 ≤ η) : IsNearId 𝕜 η (id : E → E) :=
   ⟨differentiable_id, by simpa using hη, by simpa [fderiv_id] using hη⟩
 
-/-- The bound of a map close to the identity in `C¹` is nonnegative. -/
+/-- The bound of a map close to the identity in $`C^1` is nonnegative. -/
 theorem IsNearId.nonneg {η : ℝ} {ψ : E → E} (h : IsNearId 𝕜 η ψ) : 0 ≤ η :=
   (norm_nonneg _).trans (h.norm_sub_le 0)
 
-/-- Closeness to the identity in `C¹` is monotone in the bound. -/
+/-- Closeness to the identity in $`C^1` is monotone in the bound. -/
 theorem IsNearId.mono {η η' : ℝ} {ψ : E → E} (h : IsNearId 𝕜 η ψ) (hη : η ≤ η') :
     IsNearId 𝕜 η' ψ :=
   ⟨h.differentiable, fun w ↦ (h.norm_sub_le w).trans hη,
     fun w ↦ (h.norm_fderiv_sub_id_le w).trans hη⟩
 
-/-- The composition of a map `a`-close to the identity in `C¹` with one `b`-close to it is
-`(a + b + a * b)`-close to it. -/
+/-- The composition of a map {lean}`a`-close to the identity in $`C^1` with one {lean}`b`-close to
+it is $`(a + b + a \cdot b)`-close to it. -/
 theorem IsNearId.comp {a b : ℝ} {Ψ ψ : E → E} (hΨ : IsNearId 𝕜 a Ψ) (hψ : IsNearId 𝕜 b ψ) :
     IsNearId 𝕜 (a + b + a * b) (Ψ ∘ ψ) := by
   have ha : 0 ≤ a := hΨ.nonneg
@@ -454,8 +469,9 @@ theorem IsNearId.comp {a b : ℝ} {Ψ ψ : E → E} (hΨ : IsNearId 𝕜 a Ψ) (
       _ ≤ a * (1 + b) + b := by gcongr; exacts [hΨ₁ _, hψ₁ w]
       _ = a + b + a * b := by ring
 
-/-- A conclusion about the maps `C¹`-close to a `C¹` map `g` on a compact set `U` holds for the
-compositions `g ∘ ψ` with every `ψ` close enough to the identity in `C¹`. -/
+/-- A conclusion about the maps $`C^1`-close to a $`C^1` map {lean}`g` on a compact set {lean}`U`
+holds for the compositions $`g \circ \psi` with every $`\psi` close enough to the identity in
+$`C^1`. -/
 theorem eventually_forall_isNearId_comp {g : E → E} (hg : ContDiff 𝕜 1 g) {U : Set E}
     (hU : IsCompact U) {Q : (E → E) → Prop}
     (h : ∃ δ > 0, ∀ g' : E → E, (∀ y ∈ U, DifferentiableAt 𝕜 g' y) →

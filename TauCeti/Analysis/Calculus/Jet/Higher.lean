@@ -11,51 +11,62 @@ public import TauCeti.Analysis.Calculus.Jet.Equivalence
 public import TauCeti.Analysis.Calculus.Jet.HigherOrder
 public import TauCeti.Analysis.Calculus.Jet.Realization
 public import TauCeti.Analysis.Calculus.Jet.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite jets of local sections in a bundle chart
 
-`TauCeti.JetAt 𝕜 F r x` is the set of jets of order `r` at `x` of local sections with fibre `F`:
-maps smooth near `x`, identified when they have the same value and the same derivatives through
-order `r` at `x` (`TauCeti.SameJetAt`). Representatives need only be smooth near `x`, so a section
-defined on a chart domain is used through an arbitrary extension.
+{forward}`TauCeti.JetAt` 𝕜 F r x is the set of jets of order $`r` at $`x` of local sections with
+fibre $`F`: maps smooth near $`x`, identified when they have the same value and the same derivatives
+through order $`r` at $`x` ({name}`TauCeti.SameJetAt`). Representatives need only be smooth near
+$`x`, so a section defined on a chart domain is used through an arbitrary extension.
 
-The coordinates of a jet are its derivative tuple `(f x, Df(x), …, Dʳf(x))`, indexed by
-`Fin (r + 1)`, and they determine the jet. A jet of order `r` truncates to a jet of every lower
-order; truncations compose, and order-zero jets are field values. A base change `h` together
-with a base-dependent, possibly nonlinear, fibre change `g` maps the jet of `s` to the jet of
-`y ↦ g (y, s (h y))`. These maps satisfy the identity, composition and inverse laws and commute
-with truncation, which is the chart independence of the jet bundle at the level of a single
-fibre. On coordinates they act by the higher-order chain rule `TauCeti.jetCoordChange`.
+The coordinates of a jet are its derivative tuple $`(f(x), Df(x), \ldots, D^r f(x))`, indexed by
+{forward_lean}`Fin (r + 1)`, and they determine the jet. A jet of order $`r` truncates to a jet of
+every lower order; truncations compose, and order-zero jets are field values. A base change $`h`
+together with a base-dependent, possibly nonlinear, fibre change $`g` maps the jet of $`s` to the
+jet of $`y \mapsto g(y, s(h(y)))`. These maps satisfy the identity, composition and inverse laws and
+commute with truncation, which is the chart independence of the jet bundle at the level of a single
+fibre. On coordinates they act by the higher-order chain rule {name}`TauCeti.jetCoordChange`.
 
-Over `ℝ` or `ℂ` the derivative tuple of a jet consists of symmetric multilinear maps, and every
-symmetric tuple is the derivative tuple of exactly one jet, realized by its Taylor polynomial
-(`TauCeti.finiteJetPolynomial`). Thus `JetAt.coordinatesEquiv` identifies the jets in a chart with
-symmetric tuples, the fibre coordinates of the jet bundle, and every jet is realized by a
+Over $`\mathbb{R}` or $`\mathbb{C}` the derivative tuple of a jet consists of symmetric multilinear
+maps, and every symmetric tuple is the derivative tuple of exactly one jet, realized by its Taylor
+polynomial ({name}`TauCeti.finiteJetPolynomial`). Thus
+{forward (full := TauCeti.JetAt.coordinatesEquiv)}`JetAt.coordinatesEquiv` identifies the jets in a
+chart with symmetric tuples, the fibre coordinates of the jet bundle, and every jet is realized by a
 globally smooth section whose graph stays in any prescribed neighborhood
-(`JetAt.exists_section_eventually_mem`). The coordinate identification depends
-on the chart; no vector-space structure is selected on the quotient itself. For order one the
-quotient is `TauCeti.FirstJetAt`, with its explicit first-order transformation law.
+({forward (full := TauCeti.JetAt.exists_section_eventually_mem)}`JetAt.exists_section_eventually_mem`).
+The coordinate identification depends on the chart; no vector-space structure is selected on the
+quotient itself. For order one the quotient is {name}`TauCeti.FirstJetAt`, with its explicit
+first-order transformation law.
 
 ## Main definitions and results
 
-* `TauCeti.JetAt`: jets of order `r` at a point of local sections smooth near that point.
-* `TauCeti.JetAt.mk_eq_mk_iff`: two sections define the same jet exactly when they have the same
-  jet in the sense of `TauCeti.SameJetAt`.
-* `TauCeti.JetAt.truncate`: truncation to lower order, with `JetAt.truncate_truncate`.
-* `TauCeti.JetAt.map`: the transformation of jets by a nonlinear change of bundle coordinates,
-  with `JetAt.map_mk`, `JetAt.coordinates_map`, `JetAt.map_congr`, `JetAt.map_id`,
-  `JetAt.map_comp`, `JetAt.coordinates_map_inverse` and `JetAt.truncate_map`.
-* `TauCeti.JetAt.coordinatesEquiv`: over `ℝ` or `ℂ`, jets correspond to symmetric derivative
-  tuples.
-* `TauCeti.JetAt.zeroEquiv` and `TauCeti.JetAt.firstJetAtEquiv`: jets of order zero are values,
-  and jets of order one are first jets, with the same transformation law
-  (`JetAt.firstJetAtEquiv_map`).
+* {forward}`TauCeti.JetAt`: jets of order $`r` at a point of local sections smooth near that point.
+* {forward}`TauCeti.JetAt.mk_eq_mk_iff`: two sections define the same jet exactly when they have the
+  same jet in the sense of {name}`TauCeti.SameJetAt`.
+* {forward}`TauCeti.JetAt.truncate`: truncation to lower order, with
+  {forward (full := TauCeti.JetAt.truncate_truncate)}`JetAt.truncate_truncate`.
+* {forward}`TauCeti.JetAt.map`: the transformation of jets by a nonlinear change of bundle
+  coordinates, with {forward (full := TauCeti.JetAt.map_mk)}`JetAt.map_mk`,
+  {forward (full := TauCeti.JetAt.coordinates_map)}`JetAt.coordinates_map`,
+  {forward (full := TauCeti.JetAt.map_congr)}`JetAt.map_congr`,
+  {forward (full := TauCeti.JetAt.map_id)}`JetAt.map_id`,
+  {forward (full := TauCeti.JetAt.map_comp)}`JetAt.map_comp`,
+  {forward (full := TauCeti.JetAt.coordinates_map_inverse)}`JetAt.coordinates_map_inverse` and
+  {forward (full := TauCeti.JetAt.truncate_map)}`JetAt.truncate_map`.
+* {forward}`TauCeti.JetAt.coordinatesEquiv`: over $`\mathbb{R}` or $`\mathbb{C}`, jets correspond to
+  symmetric derivative tuples.
+* {forward}`TauCeti.JetAt.zeroEquiv` and {forward}`TauCeti.JetAt.firstJetAtEquiv`: jets of order
+  zero are values, and jets of order one are first jets, with the same transformation law
+  ({forward (full := TauCeti.JetAt.firstJetAtEquiv_map)}`JetAt.firstJetAtEquiv_map`).
 
 ## References
 
-* Ian M. Anderson, *The Variational Bicomplex*, Chapter 1, §A.
-* Kolář, Michor and Slovák, *Natural Operations in Differential Geometry*, Chapter 12.
+* Ian M. Anderson, _The Variational Bicomplex_, Chapter 1, §A.
+* Kolář, Michor and Slovák, _Natural Operations in Differential Geometry_, Chapter 12.
 -/
 
 public section
@@ -74,9 +85,9 @@ variable {𝕜 E E' E'' F G H : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   [NormedAddCommGroup H] [NormedSpace 𝕜 H]
 
-/-- Jets of order `r` at `x` of local smooth sections in a bundle chart with fibre `F`.
-Only the germ near `x` must be smooth. Two sections are identified when their values and
-derivatives through order `r` agree at `x`. -/
+/-- Jets of order {lean}`r` at {lean}`x` of local smooth sections in a bundle chart with fibre
+{lean}`F`. Only the germ near {lean}`x` must be smooth. Two sections are identified when their
+values and derivatives through order {lean}`r` agree at {lean}`x`. -/
 def JetAt (𝕜 : Type*) {E : Type*} (F : Type*) [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     (r : ℕ) (x : E) :=
@@ -92,7 +103,7 @@ private theorem rel_iff {x : E} {s t : {s : E → F // ContDiffAt 𝕜 ∞ s x}}
     (SameJetAt.setoid 𝕜 F r x).comap Subtype.val s t ↔ SameJetAt 𝕜 r x s.val t.val := by
   rw [Setoid.comap_rel, SameJetAt.setoid_apply]
 
-/-- The jet of order `r` of a section smooth near `x`. -/
+/-- The jet of order {lean}`r` of a section smooth near {lean}`x`. -/
 def mk {x : E} (s : E → F) (hs : ContDiffAt 𝕜 ∞ s x) : JetAt 𝕜 F r x :=
   Quotient.mk'' ⟨s, hs⟩
 
@@ -120,8 +131,8 @@ theorem mk_eq_mk_of_eventuallyEq {x : E} {s t : E → F}
     (mk s hs : JetAt 𝕜 F r x) = mk t ht :=
   (mk_eq_mk_iff hs ht).2 h.sameJetAt
 
-/-- Universal property of jets: a function of local sections smooth near `x` which depends only
-on their jets of order `r` descends to `JetAt 𝕜 F r x`. -/
+/-- Universal property of jets: a function of local sections smooth near {lean}`x` which depends
+only on their jets of order {lean}`r` descends to {lean}`JetAt 𝕜 F r x`. -/
 def lift {α : Sort*} {x : E} (f : ∀ s : E → F, ContDiffAt 𝕜 ∞ s x → α)
     (hf : ∀ (s t : E → F) (hs : ContDiffAt 𝕜 ∞ s x) (ht : ContDiffAt 𝕜 ∞ t x),
       SameJetAt 𝕜 r x s t → f s hs = f t ht) :
@@ -137,7 +148,7 @@ theorem lift_mk {α : Sort*} {x : E} (f : ∀ s : E → F, ContDiffAt 𝕜 ∞ s
     lift f hf (mk s hs) = f s hs :=
   (rfl)
 
-/-- The derivative tuple `(s x, Ds(x), …, Dʳs(x))` of a jet in the selected chart. -/
+/-- The derivative tuple $`(s(x), Ds(x), \ldots, D^r s(x))` of a jet in the selected chart. -/
 def coordinates {x : E} : JetAt 𝕜 F r x → (i : Fin (r + 1)) → E [×i]→L[𝕜] F :=
   Quotient.lift (fun s ↦ fun i : Fin (r + 1) ↦ iteratedFDeriv 𝕜 i s.val x)
     fun _ _ h ↦ funext fun i ↦ (rel_iff.mp h).iteratedFDeriv_eq (Nat.lt_succ_iff.mp i.isLt)
@@ -184,7 +195,7 @@ theorem value_surjective (x : E) :
 
 /-! ### Truncation -/
 
-/-- Truncation of a jet of order `r` to a jet of lower order `m`. -/
+/-- Truncation of a jet of order {lean}`r` to a jet of lower order {lean}`m`. -/
 def truncate {x : E} (hmr : m ≤ r) : JetAt 𝕜 F r x → JetAt 𝕜 F m x :=
   Quotient.map' id fun _ _ h ↦ rel_iff.2 ((rel_iff.1 h).of_le hmr)
 
@@ -239,7 +250,7 @@ theorem zeroEquiv_symm_apply {x : E} (v : F) :
     (zeroEquiv x).symm v = (mk (fun _ ↦ v) contDiffAt_const : JetAt 𝕜 F 0 x) :=
   (rfl)
 
-/-- Jets of order one are the first jets of `TauCeti.FirstJetAt`, which have an explicit
+/-- Jets of order one are the first jets of {name}`TauCeti.FirstJetAt`, which have an explicit
 first-order transformation law. -/
 def firstJetAtEquiv (x : E) : JetAt 𝕜 F 1 x ≃ FirstJetAt 𝕜 F x where
   toFun := Quotient.lift (fun s ↦ FirstJetAt.mk s.val s.property) fun _ _ h ↦
@@ -309,10 +320,11 @@ private theorem rep_apply {x : E} (j : JetAt 𝕜 F r x) : rep j x = value j := 
   rw [value_mk]
 
 open Classical in
-/-- Transform the jet of `s` at `h x` into the jet of `y ↦ g (y, s (h y))` at `x`, for a base
-change `h` and a base-dependent, possibly nonlinear, fibre change `g`. This is well defined
-when `h` is smooth at `x` and `g` is smooth at `(x, value j)`, by `JetAt.map_mk`; otherwise it
-is the jet of a constant section with the transformed value. -/
+/-- Transform the jet of $`s` at {lean}`h x` into the jet of $`y \mapsto g(y, s(h(y)))` at
+{lean}`x`, for a base change {lean}`h` and a base-dependent, possibly nonlinear, fibre change
+{lean}`g`. This is well defined when {lean}`h` is smooth at {lean}`x` and {lean}`g` is smooth at
+{lean}`(x, value j)`, by {forward}`JetAt.map_mk`; otherwise it is the jet of a constant section with
+the transformed value. -/
 def map {x : E'} (h : E' → E) (g : E' × F → G) (j : JetAt 𝕜 F r (h x)) : JetAt 𝕜 G r x :=
   if hc : ContDiffAt 𝕜 ∞ h x ∧ ContDiffAt 𝕜 ∞ g (x, value j) then
     mk (fun y ↦ g (y, rep j (h y))) ((rep_apply j ▸ hc.2).comp x
@@ -337,7 +349,7 @@ theorem map_mk {x : E'} (h : E' → E) (g : E' × F → G) (s : E → F)
     ((by simpa only [hrep.apply_eq] using hg : ContDiffAt 𝕜 ∞ g _).of_le hr)
 
 /-- For smooth changes of bundle coordinates, a transformed jet has the coordinates given by the
-higher-order chain rule `TauCeti.jetCoordChange`. -/
+higher-order chain rule {name}`TauCeti.jetCoordChange`. -/
 @[simp]
 theorem coordinates_map {x : E'} (h : E' → E) (g : E' × F → G) (j : JetAt 𝕜 F r (h x))
     (hh : ContDiffAt 𝕜 ∞ h x) (hg : ContDiffAt 𝕜 ∞ g (x, value j)) :
@@ -431,7 +443,8 @@ theorem truncate_map {x : E'} (hmr : m ≤ r) (h : E' → E) (g : E' × F → G)
     simp
 
 /-- For smooth changes of bundle coordinates, the order-one jet map is the first-jet map
-`TauCeti.FirstJetAt.map`, with its explicit transformation law `FirstJetAt.coordinates_map`. -/
+{name}`TauCeti.FirstJetAt.map`, with its explicit transformation law
+{name}`FirstJetAt.coordinates_map`. -/
 theorem firstJetAtEquiv_map {x : E'} (h : E' → E) (g : E' × F → G) (j : JetAt 𝕜 F 1 (h x))
     (hh : ContDiffAt 𝕜 ∞ h x) (hg : ContDiffAt 𝕜 ∞ g (x, value j)) :
     firstJetAtEquiv x (map h g j) = FirstJetAt.map h g (firstJetAtEquiv (h x) j) := by
@@ -442,7 +455,7 @@ theorem firstJetAtEquiv_map {x : E'} (h : E' → E) (g : E' × F → G) (j : Jet
 
 /-! ### Symmetric coordinates -/
 
-/-- Over `ℝ` or `ℂ`, the coordinates of a jet are symmetric multilinear maps. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, the coordinates of a jet are symmetric multilinear maps. -/
 theorem coordinates_comp_perm [IsRCLikeNormedField 𝕜] {x : E} (j : JetAt 𝕜 F r x)
     (i : Fin (r + 1)) (v : Fin i → E) (σ : Equiv.Perm (Fin i)) :
     coordinates j i (v ∘ σ) = coordinates j i v := by
@@ -461,9 +474,9 @@ theorem coordinates_mk_finiteJetPolynomial [CharZero 𝕜] {x : E}
   funext i
   exact iteratedFDeriv_finiteJetPolynomial_self r A x i (hA i)
 
-/-- Over `ℝ` or `ℂ`, the coordinates identify the jets in a chart with the tuples of symmetric
-multilinear maps (`TauCeti.symmetricJets`), the fibre coordinates of the jet bundle. The inverse
-sends a tuple to the jet of its Taylor polynomial. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, the coordinates identify the jets in a chart with the
+tuples of symmetric multilinear maps ({name}`TauCeti.symmetricJets`), the fibre coordinates of the
+jet bundle. The inverse sends a tuple to the jet of its Taylor polynomial. -/
 def coordinatesEquiv [IsRCLikeNormedField 𝕜] (r : ℕ) (x : E) :
     JetAt 𝕜 F r x ≃ symmetricJets 𝕜 E F r :=
   letI : RCLike 𝕜 := IsRCLikeNormedField.rclike 𝕜
@@ -487,8 +500,8 @@ theorem coe_coordinatesEquiv [IsRCLikeNormedField 𝕜] {x : E} (j : JetAt 𝕜 
     (coordinatesEquiv r x j : (i : Fin (r + 1)) → E [×i]→L[𝕜] F) = coordinates j :=
   (rfl)
 
-/-- Every jet over `ℝ` or `ℂ` is the jet of the Taylor polynomial of its coordinates, an
-analytic section defined on the whole chart. -/
+/-- Every jet over $`\mathbb{R}` or $`\mathbb{C}` is the jet of the Taylor polynomial of its
+coordinates, an analytic section defined on the whole chart. -/
 theorem mk_finiteJetPolynomial_coordinates [IsRCLikeNormedField 𝕜] {x : E}
     (j : JetAt 𝕜 F r x) :
     mk (finiteJetPolynomial r (coordinates j) x)
@@ -505,8 +518,8 @@ theorem value_coordinatesEquiv_symm [IsRCLikeNormedField 𝕜] {x : E}
     value ((coordinatesEquiv r x).symm A) = A.val 0 0 := by
   rw [value, coordinates_coordinatesEquiv_symm]
 
-/-- Over `ℝ` or `ℂ`, every jet is the jet of a globally smooth section whose graph stays near `x`
-in any prescribed neighborhood of `(x, value j)`. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, every jet is the jet of a globally smooth section whose
+graph stays near {lean}`x` in any prescribed neighborhood of {lean}`(x, value j)`. -/
 theorem exists_section_eventually_mem [IsRCLikeNormedField 𝕜] {x : E} (j : JetAt 𝕜 F r x)
     {u : Set (E × F)} (hu : u ∈ 𝓝 (x, value j)) :
     ∃ (s : E → F) (hs : ContDiff 𝕜 ∞ s), mk s hs.contDiffAt = j ∧ ∀ᶠ y in 𝓝 x, (y, s y) ∈ u := by
@@ -515,7 +528,7 @@ theorem exists_section_eventually_mem [IsRCLikeNormedField 𝕜] {x : E} (j : Je
     (coordinates_comp_perm j) x hu
   exact ⟨s, hs.of_le (by simp), coordinates_injective (funext hsj), hsu⟩
 
-/-- Over `ℝ` or `ℂ`, every jet is the jet of a globally smooth section. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, every jet is the jet of a globally smooth section. -/
 theorem exists_section [IsRCLikeNormedField 𝕜] {x : E} (j : JetAt 𝕜 F r x) :
     ∃ (s : E → F) (hs : ContDiff 𝕜 ∞ s), mk s hs.contDiffAt = j :=
   let ⟨s, hs, hsj, _⟩ := exists_section_eventually_mem j Filter.univ_mem

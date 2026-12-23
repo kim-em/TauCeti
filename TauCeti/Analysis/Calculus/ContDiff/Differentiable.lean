@@ -8,42 +8,50 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Differentiability of `C^n` maps
+# Differentiability of $`C^n` maps
 
-Because `ContDiffWithinAt 𝕜 1 f s x` propagates to a `𝓝[insert x s] x`-neighborhood
-(`ContDiffWithinAt.eventually`) and implies `DifferentiableWithinAt`, any map that is `C^n` at (or
-within `s` at) `x` with `1 ≤ n` is differentiable near `x`. Lowering to order `1` first avoids the
-`n ≠ ∞` restriction of `ContDiffAt.eventually`, so both `n = ∞` and `n = ω` are covered. On an
-open set, the iterated derivatives of order `m < n` of a `C^n` map are differentiable.
+Because $`\operatorname{ContDiffWithinAt}(\Bbbk, 1, f, s, x)` propagates to a
+$`\mathcal{N}[\operatorname{insert}(x, s)]\, x`-neighborhood ({name}`ContDiffWithinAt.eventually`)
+and implies {name}`DifferentiableWithinAt`, any map that is $`C^n` at (or within $`s` at) $`x` with
+$`1 \le n` is differentiable near $`x`. Lowering to order $`1` first avoids the $`n \ne \infty`
+restriction of {name}`ContDiffAt.eventually`, so both $`n = \infty` and $`n = \omega` are covered.
+On an open set, the iterated derivatives of order $`m < n` of a $`C^n` map are differentiable.
 
-Conversely, strict differentiability everywhere gives `C¹`: if `f` has strict derivative `f' x₀`
-at `x₀`, then `f - f' x₀` is `ε`-Lipschitz near `x₀` for every `ε > 0`, so its derivative
-`f' x - f' x₀` at every nearby point `x` has norm at most `ε`. Over `ℝ` or `ℂ`, a `C¹` map is
-strictly differentiable everywhere (`ContDiffAt.hasStrictFDerivAt`), so for these fields the two
-notions agree.
+Conversely, strict differentiability everywhere gives $`C^1`: if $`f` has strict derivative
+$`f' x_0` at $`x_0`, then $`f - f' x_0` is $`\varepsilon`-Lipschitz near $`x_0` for every
+$`\varepsilon > 0`, so its derivative $`f' x - f' x_0` at every nearby point $`x` has norm at most
+$`\varepsilon`. Over $`\mathbb{R}` or $`\mathbb{C}`, a $`C^1` map is strictly differentiable
+everywhere
+({name (scope := "Mathlib.Analysis.Calculus.ContDiff.RCLike")}`ContDiffAt.hasStrictFDerivAt`), so
+for these fields the two notions agree.
 
 ## Main declarations
 
-* `ContDiffWithinAt.eventually_differentiableWithinAt`: `C^n` within `s` at `x` (`1 ≤ n`) implies
-  `DifferentiableWithinAt` eventually in `𝓝[insert x s] x`.
-* `ContDiffAt.eventually_differentiableAt`: `C^n` at `x` (`1 ≤ n`) implies `DifferentiableAt`
-  eventually in `𝓝 x`.
-* `ContDiffAt.differentiableAt_deriv_two`: the derivative of a function of one variable that is
-  `C²` at `x` is differentiable at `x`.
-* `ContDiffAt.continuousAt_deriv`: the derivative of a function of one variable that is `C^n` at
-  `x`, with `n ≠ 0`, is continuous at `x`.
-* `ContDiffOn.differentiableOn_iteratedFDeriv_of_isOpen`: a map `C^n` on an open set has
-  differentiable iterated derivatives of order `m < n` there.
-* `ContDiffOn.continuousOn_fderivWithin_of_inter`: the derivative within a set of unique
-  differentiability `s` of a `C¹` map on `s ∩ O`, for `O` open, is continuous on `s ∩ O`.
-* `ContDiffOn.exists_eventually_norm_fderiv_le`: a `C¹` map on a set of unique differentiability
-  `s` has a locally bounded derivative at the interior points of `s`.
-* `HasStrictFDerivAt.continuousAt_of_eventually_hasFDerivAt`: a derivative field that is the
-  strict derivative at `x` is continuous at `x`.
-* `TauCeti.contDiff_one_of_forall_hasStrictFDerivAt`: a map that is strictly differentiable at
-  every point is `C¹`.
+* {forward}`ContDiffWithinAt.eventually_differentiableWithinAt`: $`C^n` within $`s` at $`x`
+  ($`1 \le n`) implies {name}`DifferentiableWithinAt` eventually in
+  $`\mathcal{N}[\operatorname{insert}(x, s)]\, x`.
+* {forward}`ContDiffAt.eventually_differentiableAt`: $`C^n` at $`x` ($`1 \le n`) implies
+  {name}`DifferentiableAt` eventually in $`\mathcal{N} x`.
+* {forward}`ContDiffAt.differentiableAt_deriv_two`: the derivative of a function of one variable
+  that is $`C^2` at $`x` is differentiable at $`x`.
+* {forward}`ContDiffAt.continuousAt_deriv`: the derivative of a function of one variable that is
+  $`C^n` at $`x`, with $`n \ne 0`, is continuous at $`x`.
+* {forward}`ContDiffOn.differentiableOn_iteratedFDeriv_of_isOpen`: a map $`C^n` on an open set has
+  differentiable iterated derivatives of order $`m < n` there.
+* {forward}`ContDiffOn.continuousOn_fderivWithin_of_inter`: the derivative within a set of unique
+  differentiability $`s` of a $`C^1` map on $`s \cap O`, for $`O` open, is continuous on
+  $`s \cap O`.
+* {forward}`ContDiffOn.exists_eventually_norm_fderiv_le`: a $`C^1` map on a set of unique
+  differentiability $`s` has a locally bounded derivative at the interior points of $`s`.
+* {forward}`HasStrictFDerivAt.continuousAt_of_eventually_hasFDerivAt`: a derivative field that is
+  the strict derivative at $`x` is continuous at $`x`.
+* {forward}`TauCeti.contDiff_one_of_forall_hasStrictFDerivAt`: a map that is strictly differentiable
+  at every point is $`C^1`.
 -/
 
 public section
@@ -55,47 +63,51 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {n : ℕ∞ω} {f : E → F} {s : Set E} {x : E}
 
-/-- If `f` is `C^n` within `s` at `x` with `1 ≤ n`, then `f` is differentiable within `s` at all
-points in a `𝓝[insert x s] x`-neighborhood of `x`. -/
+/-- If {lean}`f` is $`C^n` within {lean}`s` at {lean}`x` with $`1 \le n`, then {lean}`f` is
+differentiable within {lean}`s` at all points in a {lean}`𝓝[insert x s] x`-neighborhood of
+{lean}`x`. -/
 theorem ContDiffWithinAt.eventually_differentiableWithinAt
     (hf : ContDiffWithinAt 𝕜 n f s x) (hn : 1 ≤ n) :
     ∀ᶠ y in 𝓝[insert x s] x, DifferentiableWithinAt 𝕜 f s y :=
   ((hf.of_le hn).eventually (by simp)).mono fun _ hy ↦ hy.differentiableWithinAt one_ne_zero
 
-/-- If `f` is `C^n` at `x` with `1 ≤ n`, then `f` is differentiable on a neighborhood of `x`. -/
+/-- If {lean}`f` is $`C^n` at {lean}`x` with $`1 \le n`, then {lean}`f` is differentiable on a
+neighborhood of {lean}`x`. -/
 theorem ContDiffAt.eventually_differentiableAt (hf : ContDiffAt 𝕜 n f x) (hn : 1 ≤ n) :
     ∀ᶠ y in 𝓝 x, DifferentiableAt 𝕜 f y :=
   ((hf.of_le hn).eventually (by simp)).mono fun _ hy ↦ hy.differentiableAt_one
 
-/-- The derivative of a function of one variable that is `C²` at `x` is differentiable at `x`. -/
+/-- The derivative of a function of one variable that is $`C^2` at {lean}`x` is differentiable at
+{lean}`x`. -/
 theorem ContDiffAt.differentiableAt_deriv_two {f : 𝕜 → F} {x : 𝕜} (hf : ContDiffAt 𝕜 2 f x) :
     DifferentiableAt 𝕜 (deriv f) x :=
   (hf.derivWithin (m := 1) (by norm_num)).differentiableAt (by norm_num)
 
-/-- The derivative of a function of one variable that is `C^n` at `x`, with `n ≠ 0`, is continuous
-at `x`. -/
+/-- The derivative of a function of one variable that is $`C^n` at {lean}`x`, with $`n \ne 0`, is
+continuous at {lean}`x`. -/
 theorem ContDiffAt.continuousAt_deriv {f : 𝕜 → F} {x : 𝕜} (hf : ContDiffAt 𝕜 n f x) (hn : n ≠ 0) :
     ContinuousAt (deriv f) x := by
   simpa only [fderiv_apply_one_eq_deriv] using
     (hf.continuousAt_fderiv hn).clm_apply (continuousAt_const (y := (1 : 𝕜)))
 
-/-- A map that is `C^n` on an open set has differentiable iterated derivatives of every order
-`m < n` there. -/
+/-- A map that is $`C^n` on an open set has differentiable iterated derivatives of every order
+$`m < n` there. -/
 theorem ContDiffOn.differentiableOn_iteratedFDeriv_of_isOpen {m : ℕ} (hf : ContDiffOn 𝕜 n f s)
     (hmn : m < n) (hs : IsOpen s) : DifferentiableOn 𝕜 (iteratedFDeriv 𝕜 m f) s :=
   (hf.differentiableOn_iteratedFDerivWithin hmn hs.uniqueDiffOn).congr fun _ hx ↦
     (iteratedFDerivWithin_of_isOpen m hs hx).symm
 
-/-- If `f` is `C¹` on the part `s ∩ O` of a set of unique differentiability `s` in an open set `O`,
-its derivative within `s` is continuous on `s ∩ O`. -/
+/-- If {lean}`f` is $`C^1` on the part $`s \cap O` of a set of unique differentiability {lean}`s` in
+an open set {lean}`O`, its derivative within {lean}`s` is continuous on $`s \cap O`. -/
 theorem ContDiffOn.continuousOn_fderivWithin_of_inter {O : Set E} (hf : ContDiffOn 𝕜 n f (s ∩ O))
     (hs : UniqueDiffOn 𝕜 s) (hO : IsOpen O) (hn : 1 ≤ n) :
     ContinuousOn (fderivWithin 𝕜 f s) (s ∩ O) :=
   (hf.continuousOn_fderivWithin (hs.inter hO) hn).congr
     fun _ hz ↦ (fderivWithin_inter (hO.mem_nhds hz.2)).symm
 
-/-- A map `C^n` (`1 ≤ n`) on a set of unique differentiability `s` is, near each point of `s`,
-differentiable with a uniformly bounded derivative at the interior points of `s`. -/
+/-- A map $`C^n` ($`1 \le n`) on a set of unique differentiability {lean}`s` is, near each point of
+{lean}`s`, differentiable with a uniformly bounded derivative at the interior points of {lean}`s`.
+-/
 theorem ContDiffOn.exists_eventually_norm_fderiv_le (hf : ContDiffOn 𝕜 n f s)
     (hs : UniqueDiffOn 𝕜 s) (hn : 1 ≤ n) (hx : x ∈ s) :
     ∃ B, 0 ≤ B ∧ ∀ᶠ y in 𝓝[s] x, y ∈ interior s →
@@ -109,8 +121,9 @@ theorem ContDiffOn.exists_eventually_norm_fderiv_le (hf : ContDiffOn 𝕜 n f s)
   rw [← fderivWithin_of_mem_nhds hsy]
   exact hy.le
 
-/-- **A strict derivative is continuous at its point.** If `f` has derivative `f' x` at every `x`
-near `x₀`, and `f' x₀` is its strict derivative at `x₀`, then `f'` is continuous at `x₀`. -/
+/-- *A strict derivative is continuous at its point.* If {lean}`f` has derivative {lean}`f' x` at
+every {lean}`x` near $`x_0`, and $`f' x_0` is its strict derivative at $`x_0`, then {lean}`f'` is
+continuous at $`x_0`. -/
 theorem HasStrictFDerivAt.continuousAt_of_eventually_hasFDerivAt {f' : E → E →L[𝕜] F}
     (hf : HasStrictFDerivAt f (f' x) x) (hf' : ∀ᶠ y in 𝓝 x, HasFDerivAt f (f' y) y) :
     ContinuousAt f' x := by
@@ -124,8 +137,8 @@ theorem HasStrictFDerivAt.continuousAt_of_eventually_hasFDerivAt {f' : E → E �
 
 namespace TauCeti
 
-/-- **Strict differentiability everywhere gives `C¹`.** A map with strict derivative `f' x` at
-every point `x` is `C¹`. -/
+/-- *Strict differentiability everywhere gives $`C^1`.* A map with strict derivative $`f'(x)` at
+every point $`x` is $`C^1`. -/
 theorem contDiff_one_of_forall_hasStrictFDerivAt {f' : E → E →L[𝕜] F}
     (hf : ∀ x, HasStrictFDerivAt f (f' x) x) : ContDiff 𝕜 1 f :=
   contDiff_one_iff_hasFDerivAt.2 ⟨f', continuous_iff_continuousAt.2 fun x ↦

@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
+set_option doc.verso true
+
 /-!
 # Affine changes of time in integrals of iterated derivatives
 
@@ -19,9 +21,10 @@ public section
 
 namespace TauCeti
 
-/-- For `u` of class `C^m`, `k` times the oriented integral over `[b, c]` of the squared
-norm of the `m`th derivative of `s ↦ u (a + k * s)` equals `k^(2m)` times the oriented
-integral over `[a + k * b, a + k * c]` of the squared norm of the `m`th derivative of `u`. -/
+/-- For {lean}`u` of class $`C^m`, {lean}`k` times the oriented integral over $`[b, c]` of the
+squared norm of the {lean}`m`th derivative of {lean}`fun s ↦ u (a + k * s)` equals $`k^{2m}` times
+the oriented integral over $`[a + k \cdot b, a + k \cdot c]` of the squared norm of the {lean}`m`th
+derivative of {lean}`u`. -/
 theorem mul_integral_norm_iteratedDeriv_comp_add_mul_sq
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (m : ℕ) {u : ℝ → E}
     (hu : ContDiff ℝ m u) (a k b c : ℝ) :

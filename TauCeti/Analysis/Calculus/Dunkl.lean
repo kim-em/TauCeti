@@ -14,24 +14,28 @@ import TauCeti.Analysis.Calculus.FDeriv.Mul
 import TauCeti.Analysis.Calculus.FDeriv.Smul
 import TauCeti.Analysis.Calculus.Hadamard.Basic
 import TauCeti.LinearAlgebra.Pi.Swap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Type-A Dunkl operators on functions
 
-For smooth `f` the reflection term `(f(x) - f(sᵢⱼ x)) / (xᵢ - xⱼ)` has a removable singularity:
-on the reflecting hyperplane its value is the difference of two partial derivatives.
-`TauCeti.swapDividedDiff` includes this value, so that `TauCeti.dunklFun` can be
+For smooth $`f` the reflection term $`(f(x) - f(s_{ij} x)) / (x_i - x_j)` has a removable
+singularity: on the reflecting hyperplane its value is the difference of two partial derivatives.
+{forward}`TauCeti.swapDividedDiff` includes this value, so that {forward}`TauCeti.dunklFun` can be
 iterated without deleting the hyperplanes from the domain.
 
-* `ContDiffOn.dunklFun` gives the real `Cᵐ⁺¹ → Cᵐ` mapping property, including `m = ∞`.
-* `AnalyticOnNhd.dunklFun` gives the analytic mapping property, in particular on complex
+* {forward}`ContDiffOn.dunklFun` gives the real $`C^{m+1} \to C^m` mapping property, including
+  $`m = \infty`.
+* {forward}`AnalyticOnNhd.dunklFun` gives the analytic mapping property, in particular on complex
   domains. Neither result requires the segment between a point and its reflection to stay
   inside the domain.
-* `TauCeti.dunklFun_mul_of_invariant` gives the product rule with a symmetric factor.
+* {forward}`TauCeti.dunklFun_mul_of_invariant` gives the product rule with a symmetric factor.
 
 For the operator and its normalization see M. Rösler, *Dunkl operators: theory and
-applications*, §2. We use `ContDiff.contDiff_hadamardFactor_uncurry_of_succ` locally
-in the smooth case and `AnalyticAt.exists_eventuallyEq_smul` in the analytic case.
+applications*, §2. We use {name}`ContDiff.contDiff_hadamardFactor_uncurry_of_succ` locally
+in the smooth case and {name}`AnalyticAt.exists_eventuallyEq_smul` in the analytic case.
 -/
 
 public section
@@ -46,8 +50,8 @@ variable {ι 𝕜 : Type*} [DecidableEq ι] [NontriviallyNormedField 𝕜]
   {i j : ι} {f g : (ι → 𝕜) → 𝕜} {x : ι → 𝕜}
 
 open Classical in
-/-- The divided difference for the transposition `(i j)`, with the directional derivative
-along `eᵢ - eⱼ` on the reflecting hyperplane. -/
+/-- The divided difference for the transposition $`(i\ j)`, with the directional derivative
+along $`e_i - e_j` on the reflecting hyperplane. -/
 def swapDividedDiff (i j : ι) (f : (ι → 𝕜) → 𝕜) (x : ι → 𝕜) : 𝕜 :=
   if x i = x j then fderiv 𝕜 f x (Pi.single i 1 - Pi.single j 1)
   else (f x - f (x ∘ Equiv.swap i j)) / (x i - x j)
@@ -157,7 +161,8 @@ theorem swapDividedDiff_eq_zero_of_invariant
   · simp [swapDividedDiff_of_eq h, fderiv_zero_of_not_differentiableAt hf]
   · simp [swapDividedDiff_of_ne h, hs.eq_of_nhds]
 
-/-- A factor invariant under the transposition near `x` pulls out of the divided difference. -/
+/-- A factor invariant under the transposition near {lean}`x` pulls out of the divided difference.
+-/
 theorem swapDividedDiff_mul_of_invariant (hf : DifferentiableAt 𝕜 f x)
     (hg : DifferentiableAt 𝕜 g x) (hs : (fun y ↦ f (y ∘ Equiv.swap i j)) =ᶠ[𝓝 x] f) :
     swapDividedDiff i j (f * g) x = f x * swapDividedDiff i j g x := by
@@ -197,7 +202,7 @@ theorem _root_.AnalyticAt.swapDividedDiff {K : Type*} [RCLike K] {F : (ι → K)
   exact (swapDividedDiff_eq_of_eventuallyEq hij hy.differentiableAt hGy.continuousAt hey).symm
 
 /-- A real divided difference loses at most one derivative on an open set preserved
-by the transposition. The order `m` may be infinite. -/
+by the transposition. The order {lean}`m` may be infinite. -/
 theorem _root_.ContDiffOn.swapDividedDiff {m : ℕ∞} {U : Set (ι → ℝ)} {F : (ι → ℝ) → ℝ}
     (hf : ContDiffOn ℝ (m + 1) F U) (hU : IsOpen U)
     (hs : MapsTo (fun y ↦ y ∘ Equiv.swap i j) U U) :
@@ -232,11 +237,11 @@ theorem _root_.ContDiffOn.swapDividedDiff {m : ℕ∞} {U : Set (ι → ℝ)} {F
     filter_upwards [hδ.continuous.continuousAt.eventually_ne (sub_ne_zero.mpr h)] with y hy
     exact swapDividedDiff_of_ne (sub_ne_zero.mp hy)
 
-/-- The type-A Dunkl operator with multiplicity `k`. The `j = i` summand vanishes. -/
+/-- The type-A Dunkl operator with multiplicity {lean}`k`. The $`j = i` summand vanishes. -/
 def dunklFun (k : 𝕜) (i : ι) (f : (ι → 𝕜) → 𝕜) (x : ι → 𝕜) : 𝕜 :=
   fderiv 𝕜 f x (Pi.single i 1) + k * ∑ j, swapDividedDiff i j f x
 
-/-- The partial derivative and the regularized reflection sum defining `dunklFun`. -/
+/-- The partial derivative and the regularized reflection sum defining {name}`dunklFun`. -/
 theorem dunklFun_apply (k : 𝕜) (i : ι) (f : (ι → 𝕜) → 𝕜) (x : ι → 𝕜) :
     dunklFun k i f x = fderiv 𝕜 f x (Pi.single i 1) + k * ∑ j, swapDividedDiff i j f x :=
   (rfl)
@@ -247,8 +252,8 @@ theorem dunklFun_zero (i : ι) (f : (ι → 𝕜) → 𝕜) (x : ι → 𝕜) :
     dunklFun 0 i f x = fderiv 𝕜 f x (Pi.single i 1) := by
   simp [dunklFun_apply]
 
-/-- On a function locally invariant under every transposition through `i`, the Dunkl operator
-is the ordinary partial derivative in coordinate `i`. -/
+/-- On a function locally invariant under every transposition through {lean}`i`, the Dunkl operator
+is the ordinary partial derivative in coordinate {lean}`i`. -/
 theorem dunklFun_of_invariant (k : 𝕜) (i : ι)
     (hs : ∀ j, (fun y ↦ f (y ∘ Equiv.swap i j)) =ᶠ[𝓝 x] f) :
     dunklFun k i f x = fderiv 𝕜 f x (Pi.single i 1) := by
@@ -280,7 +285,8 @@ theorem dunklFun_sub (k : 𝕜) (i : ι) (hf : DifferentiableAt 𝕜 f x)
     dunklFun k i (f - g) x = dunklFun k i f x - dunklFun k i g x := by
   rw [sub_eq_add_neg, dunklFun_add k i hf hg.neg, dunklFun_neg, Pi.neg_apply, sub_eq_add_neg]
 
-/-- The real Dunkl operator takes `Cᵐ⁺¹` functions to `Cᵐ` functions on an invariant open set. -/
+/-- The real Dunkl operator takes $`C^{m+1}` functions to $`C^m` functions on an invariant open set.
+-/
 theorem _root_.ContDiffOn.dunklFun {m : ℕ∞} {U : Set (ι → ℝ)} {F : (ι → ℝ) → ℝ}
     (hf : ContDiffOn ℝ (m + 1) F U) (hU : IsOpen U) (k : ℝ) (i : ι)
     (hs : ∀ j, MapsTo (fun y ↦ y ∘ Equiv.swap i j) U U) :
@@ -290,8 +296,8 @@ theorem _root_.ContDiffOn.dunklFun {m : ℕ∞} {U : Set (ι → ℝ)} {F : (ι 
   exact (hd.clm_apply contDiffOn_const).add (contDiffOn_const.mul
     (ContDiffOn.sum fun j _ ↦ hf.swapDividedDiff hU (hs j)))
 
-/-- The Dunkl operator in coordinate `i` preserves analyticity on any set `U` mapped
-into itself by every transposition `(i j)`. The set `U` need not be open. -/
+/-- The Dunkl operator in coordinate {lean}`i` preserves analyticity on any set {lean}`U` mapped
+into itself by every transposition $`(i\ j)`. The set {lean}`U` need not be open. -/
 theorem _root_.AnalyticOnNhd.dunklFun {K : Type*} [RCLike K] {U : Set (ι → K)}
     {F : (ι → K) → K} (hf : AnalyticOnNhd K F U) (k : K) (i : ι)
     (hs : ∀ j, MapsTo (fun y ↦ y ∘ Equiv.swap i j) U U) :
@@ -305,7 +311,7 @@ theorem _root_.AnalyticOnNhd.dunklFun {K : Type*} [RCLike K] {U : Set (ι → K)
   exact hd.fun_add (analyticAt_const.fun_mul hr)
 
 /-- The product rule when the first factor is invariant under the transpositions through
-`i` near `x`. The ordinary partial derivative acts on that factor. -/
+{lean}`i` near {lean}`x`. The ordinary partial derivative acts on that factor. -/
 theorem dunklFun_mul_of_invariant (k : 𝕜) (i : ι) (hf : DifferentiableAt 𝕜 f x)
     (hg : DifferentiableAt 𝕜 g x)
     (hs : ∀ j, (fun y ↦ f (y ∘ Equiv.swap i j)) =ᶠ[𝓝 x] f) :

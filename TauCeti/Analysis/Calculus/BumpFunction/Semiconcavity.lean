@@ -11,6 +11,8 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Analysis.Normed.Module.Convex
 import TauCeti.Analysis.Calculus.BumpFunction.SmoothApprox.Basic
 
+set_option doc.verso true
+
 /-!
 # Smooth approximation preserving uniform concavity
 
@@ -20,7 +22,7 @@ at points of the smaller set is required.
 
 A single buffered-domain mollification construction gives smooth approximations with the
 original Lipschitz constant, arbitrary strict uniform error and the original concavity modulus
-on the smaller domain; applied to `-f`, it gives smooth approximations of convex Lipschitz
+on the smaller domain; applied to $`-f`, it gives smooth approximations of convex Lipschitz
 functions that stay convex on the smaller domain. McShane extension handles data defined only on
 the larger domain.
 For signed strong concavity, the pointwise second-derivative criterion gives classical Hessian
@@ -44,7 +46,7 @@ section Convolution
 variable [MeasurableSpace E] {μ : Measure E}
 
 /-- Nonnegative integral-one convolution preserves a uniform concavity modulus wherever
-its translated sampling points lie in the original domain. Existence is needed only on `s`. -/
+its translated sampling points lie in the original domain. Existence is needed only on {lean}`s`. -/
 theorem UniformConcaveOn.convolution_lsmul {ρ f : E → ℝ} {ψ : ℝ → ℝ} {s T : Set E}
     (hconc : UniformConcaveOn T ψ f) (hρ0 : ∀ t, 0 ≤ ρ t) (hρ1 : ∫ t, ρ t ∂μ = 1)
     (hs : Convex ℝ s) (hf : ∀ x ∈ s, ConvolutionExistsAt ρ f x (lsmul ℝ ℝ) μ)

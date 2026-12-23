@@ -11,39 +11,44 @@ public import Mathlib.Analysis.Calculus.FDeriv.Pi
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import TauCeti.Analysis.Calculus.FDeriv.Pi.Basic
 import TauCeti.Analysis.Calculus.SecondDerivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of a diagonal quadratic form
 
-Over a nontrivially normed field `𝕜` and for a finite index type `ι`, the diagonal quadratic
-function `x ↦ ∑ᵢ aᵢ xᵢ² / 2` on `ι → 𝕜` is named `TauCeti.diagonalQuadratic`. Over `ℝ` and up to an
-additive constant, this is the normal form of a function at a nondegenerate critical point given by
-the Morse lemma. When `2 ≠ 0` in `𝕜`, its derivative at `x` is `v ↦ ∑ᵢ aᵢ xᵢ vᵢ`, so its partial
-derivatives are `aᵢ xᵢ`; over `ℝ` its second derivative is the diagonal bilinear form
-`(v, w) ↦ ∑ᵢ aᵢ vᵢ wᵢ`. Its nondegenerate critical points and Morse index are computed in
-`TauCeti.Analysis.Calculus.Morse.Pi`.
+Over a nontrivially normed field $`\mathbb{k}` and for a finite index type $`\iota`, the diagonal
+quadratic function $`x \mapsto \sum_i a_i x_i^2 / 2` on $`\iota \to \mathbb{k}` is named
+{forward}`TauCeti.diagonalQuadratic`. Over $`\mathbb{R}` and up to an additive constant, this is the
+normal form of a function at a nondegenerate critical point given by the Morse lemma. When
+$`2 \ne 0` in $`\mathbb{k}`, its derivative at $`x` is $`v \mapsto \sum_i a_i x_i v_i`, so its
+partial derivatives are $`a_i x_i`; over $`\mathbb{R}` its second derivative is the diagonal
+bilinear form $`(v, w) \mapsto \sum_i a_i v_i w_i`. Its nondegenerate critical points and Morse
+index are computed in {module -checked}`TauCeti.Analysis.Calculus.Morse.Pi`.
 
 ## Main definitions
 
-* `TauCeti.diagonalQuadratic`: the diagonal quadratic function `∑ᵢ aᵢ xᵢ² / 2`.
+* {forward}`TauCeti.diagonalQuadratic`: the diagonal quadratic function $`\sum_i a_i x_i^2 / 2`.
 
 ## Main results
 
-* `TauCeti.hasFDerivAt_sum_sq`: the derivative of `∑ᵢ xᵢ²` is `v ↦ ∑ᵢ 2 xᵢ vᵢ`.
-* `TauCeti.hasFDerivAt_diagonalQuadratic`: the derivative of `∑ᵢ aᵢ xᵢ² / 2` is
-  `v ↦ ∑ᵢ aᵢ xᵢ vᵢ`.
-* `TauCeti.deriv_mul_sq_div_two`, `TauCeti.deriv_deriv_mul_sq_div_two`: the first and second
-  derivatives `c y` and `c` of a summand `y ↦ c y² / 2`.
-* `TauCeti.deriv_sq_div_two`: over any nontrivially normed field, `y ↦ y² / 2` has derivative
-  `y`.
-* `TauCeti.fderiv_diagonalQuadratic_apply_single`: the partial derivatives of
-  `∑ᵢ aᵢ xᵢ² / 2` are `aᵢ xᵢ`.
-* `TauCeti.fderiv_fderiv_diagonalQuadratic_apply`: its second derivative is diagonal.
-* `TauCeti.fderiv_fderiv_diagonalQuadratic_apply_single_single`: its second partial derivatives
-  are `aᵢ δᵢⱼ`.
-* `TauCeti.fderiv_diagonalQuadratic_comp_sub_apply_single` and
-  `TauCeti.fderiv_fderiv_diagonalQuadratic_comp_sub_apply_single`: the first and second partial
-  derivatives of the translated model `y ↦ ∑ᵢ aᵢ (yᵢ - pᵢ)² / 2`.
+* {forward}`TauCeti.hasFDerivAt_sum_sq`: the derivative of $`\sum_i x_i^2` is
+  $`v \mapsto \sum_i 2 x_i v_i`.
+* {forward}`TauCeti.hasFDerivAt_diagonalQuadratic`: the derivative of $`\sum_i a_i x_i^2 / 2` is
+  $`v \mapsto \sum_i a_i x_i v_i`.
+* {forward}`TauCeti.deriv_mul_sq_div_two`, {forward}`TauCeti.deriv_deriv_mul_sq_div_two`: the first
+  and second derivatives $`c y` and $`c` of a summand $`y \mapsto c y^2 / 2`.
+* {forward}`TauCeti.deriv_sq_div_two`: over any nontrivially normed field, $`y \mapsto y^2 / 2` has
+  derivative $`y`.
+* {forward}`TauCeti.fderiv_diagonalQuadratic_apply_single`: the partial derivatives of
+  $`\sum_i a_i x_i^2 / 2` are $`a_i x_i`.
+* {forward}`TauCeti.fderiv_fderiv_diagonalQuadratic_apply`: its second derivative is diagonal.
+* {forward}`TauCeti.fderiv_fderiv_diagonalQuadratic_apply_single_single`: its second partial
+  derivatives are $`a_i \delta_{ij}`.
+* {forward}`TauCeti.fderiv_diagonalQuadratic_comp_sub_apply_single` and
+  {forward}`TauCeti.fderiv_fderiv_diagonalQuadratic_comp_sub_apply_single`: the first and second
+  partial derivatives of the translated model $`y \mapsto \sum_i a_i (y_i - p_i)^2 / 2`.
 -/
 
 public section
@@ -58,8 +63,8 @@ section Field
 
 variable {𝕜 ι : Type*} [NontriviallyNormedField 𝕜] [Fintype ι]
 
-/-- The **diagonal quadratic function** `∑ᵢ aᵢ xᵢ² / 2` on `𝕜^ι`, whose Hessian is diagonal with
-eigenvalues `aᵢ`. -/
+/-- The *diagonal quadratic function* $`\sum_i a_i x_i^2 / 2` on $`\mathbb{k}^{\iota}`, whose
+Hessian is diagonal with eigenvalues $`a_i`. -/
 noncomputable def diagonalQuadratic (a : ι → 𝕜) (x : ι → 𝕜) : 𝕜 :=
   ∑ i, a i * x i ^ 2 / 2
 
@@ -72,7 +77,8 @@ theorem contDiff_diagonalQuadratic (a : ι → 𝕜) {n : WithTop ℕ∞} :
   unfold diagonalQuadratic
   fun_prop
 
-/-- The sum of squares `∑ᵢ xᵢ²` on `𝕜^ι` has derivative `v ↦ ∑ᵢ 2 xᵢ vᵢ` at `x`. -/
+/-- The sum of squares $`\sum_i x_i^2` on $`\mathbb{k}^{\iota}` has derivative
+$`v \mapsto \sum_i 2 x_i v_i` at {lean}`x`. -/
 theorem hasFDerivAt_sum_sq (x : ι → 𝕜) :
     HasFDerivAt (fun y : ι → 𝕜 ↦ ∑ i, y i ^ 2)
       (∑ i, (2 * x i) • ContinuousLinearMap.proj (R := 𝕜) (φ := fun _ : ι ↦ 𝕜) i) x := by
@@ -80,7 +86,9 @@ theorem hasFDerivAt_sum_sq (x : ι → 𝕜) :
   convert (hasFDerivAt_apply (𝕜 := 𝕜) i x).pow 2 using 1
   simp
 
-/-- The diagonal quadratic function `∑ᵢ aᵢ xᵢ² / 2` has derivative `v ↦ ∑ᵢ aᵢ xᵢ vᵢ` at `x`. -/
+/-- The diagonal quadratic function $`\sum_i a_i x_i^2 / 2` has derivative
+$`v \mapsto \sum_i a_i x_i v_i` at {lean}`x`.
+-/
 theorem hasFDerivAt_diagonalQuadratic [NeZero (2 : 𝕜)] (a x : ι → 𝕜) :
     HasFDerivAt (diagonalQuadratic a)
       (∑ i, (a i * x i) • ContinuousLinearMap.proj (R := 𝕜) (φ := fun _ : ι ↦ 𝕜) i) x := by
@@ -94,7 +102,7 @@ theorem hasFDerivAt_diagonalQuadratic [NeZero (2 : 𝕜)] (a x : ι → 𝕜) :
   ext v
   simp [Finset.mul_sum, mul_left_comm (2 : 𝕜)⁻¹, mul_assoc, two_ne_zero]
 
-/-- The derivative of `y ↦ y² / 2` is `y`. -/
+/-- The derivative of $`y \mapsto y^2 / 2` is $`y`. -/
 theorem deriv_sq_div_two [NeZero (2 : 𝕜)] : deriv (fun y : 𝕜 ↦ y ^ 2 / 2) = fun y ↦ y :=
   funext fun y ↦ ((hasDerivAt_pow 2 y).div_const 2).deriv.trans <| by
     simp [mul_div_cancel_left₀ y (NeZero.ne (2 : 𝕜))]
@@ -104,26 +112,26 @@ end Field
 variable {ι : Type*} [Fintype ι]
 
 /-- The summands of a diagonal quadratic function, as functions of one variable, have derivative
-`c y`. -/
+$`c y`. -/
 theorem deriv_mul_sq_div_two (c y : ℝ) : deriv (fun y : ℝ ↦ c * y ^ 2 / 2) y = c * y := by
   have h := ((hasDerivAt_pow 2 y).const_mul c).div_const 2
   rw [h.deriv]
   ring
 
-/-- The second derivative of `y ↦ c * y² / 2` is `c`. -/
+/-- The second derivative of $`y \mapsto c \cdot y^2 / 2` is {lean}`c`. -/
 @[simp]
 theorem deriv_deriv_mul_sq_div_two (c y : ℝ) :
     deriv (deriv fun y : ℝ ↦ c * y ^ 2 / 2) y = c := by
   rw [funext (deriv_mul_sq_div_two c)]
   simp
 
-/-- The partial derivatives of `∑ᵢ aᵢ xᵢ² / 2` are `aᵢ xᵢ`. -/
+/-- The partial derivatives of $`\sum_i a_i x_i^2 / 2` are $`a_i x_i`. -/
 @[simp]
 theorem fderiv_diagonalQuadratic_apply_single [DecidableEq ι] (a x : ι → ℝ) (i : ι) :
     fderiv ℝ (diagonalQuadratic a) x (Pi.single i 1) = a i * x i := by
   simp [(hasFDerivAt_diagonalQuadratic a x).fderiv, Pi.single_apply]
 
-/-- The Hessian of `∑ᵢ aᵢ xᵢ² / 2` is the diagonal form `∑ᵢ aᵢ vᵢ wᵢ`. -/
+/-- The Hessian of $`\sum_i a_i x_i^2 / 2` is the diagonal form $`\sum_i a_i v_i w_i`. -/
 @[simp]
 theorem fderiv_fderiv_diagonalQuadratic_apply (a x v w : ι → ℝ) :
     fderiv ℝ (fderiv ℝ (diagonalQuadratic a)) x v w = ∑ i, a i * v i * w i := by
@@ -131,8 +139,8 @@ theorem fderiv_fderiv_diagonalQuadratic_apply (a x v w : ι → ℝ) :
   rw [fderiv_fderiv_sum_comp_eval_apply (φ := fun i y ↦ a i * y ^ 2 / 2) fun i ↦ by fun_prop]
   simp [deriv_deriv_mul_sq_div_two]
 
-/-- The Hessian of `∑ᵢ aᵢ xᵢ² / 2` in the coordinate directions `i`, `j` is the diagonal entry `aᵢ`
-when `i = j` and `0` otherwise. -/
+/-- The Hessian of $`\sum_i a_i x_i^2 / 2` in the coordinate directions {lean}`i`, {lean}`j` is the
+diagonal entry $`a_i` when $`i = j` and $`0` otherwise. -/
 theorem fderiv_fderiv_diagonalQuadratic_apply_single_single [DecidableEq ι] (a x : ι → ℝ)
     (i j : ι) :
     fderiv ℝ (fderiv ℝ (diagonalQuadratic a)) x (Pi.single i 1) (Pi.single j 1) =
@@ -147,14 +155,15 @@ theorem fderiv_fderiv_diagonalQuadratic_apply_single_single [DecidableEq ι] (a 
     · simp [hk, h]
     · simp [hk]
 
-/-- The partial derivatives of the translated quadratic model `y ↦ ∑ᵢ aᵢ (yᵢ - pᵢ)² / 2` are
-`aᵢ (xᵢ - pᵢ)`. -/
+/-- The partial derivatives of the translated quadratic model
+$`y \mapsto \sum_i a_i (y_i - p_i)^2 / 2` are $`a_i (x_i - p_i)`. -/
 @[simp]
 theorem fderiv_diagonalQuadratic_comp_sub_apply_single [DecidableEq ι] (a p x : ι → ℝ) (i : ι) :
     fderiv ℝ (fun y ↦ diagonalQuadratic a (y - p)) x (Pi.single i 1) = a i * (x i - p i) := by
   rw [fderiv_comp_sub, fderiv_diagonalQuadratic_apply_single, Pi.sub_apply]
 
-/-- The Hessian of the translated quadratic model `y ↦ ∑ᵢ aᵢ (yᵢ - pᵢ)² / 2` is `diag(a)`. -/
+/-- The Hessian of the translated quadratic model $`y \mapsto \sum_i a_i (y_i - p_i)^2 / 2` is
+$`\operatorname{diag}(a)`. -/
 @[simp]
 theorem fderiv_fderiv_diagonalQuadratic_comp_sub_apply_single [DecidableEq ι] (a p x : ι → ℝ)
     (i j : ι) :

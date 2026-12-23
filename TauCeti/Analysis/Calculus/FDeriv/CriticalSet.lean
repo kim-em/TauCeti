@@ -7,19 +7,22 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import TauCeti.Analysis.Normed.Operator.Surjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of the critical points
 
 A point is critical for a map when its Fréchet derivative there fails to be surjective. Since
 surjectivity onto a finite-dimensional space is an open condition on continuous linear maps
-(`TauCeti.isOpen_setOf_surjective`), the critical points in a compact set, where the derivative is
-continuous, form a compact set, and so does their image.
+({name}`TauCeti.isOpen_setOf_surjective`), the critical points in a compact set, where the
+derivative is continuous, form a compact set, and so does their image.
 
 ## Main results
 
-* `IsCompact.image_inter_setOf_not_surjective_fderiv`: the image of the critical points of `f`
-  lying in a compact set `K` on which `f` and `Df` are continuous is compact.
+* {forward}`IsCompact.image_inter_setOf_not_surjective_fderiv`: the image of the critical points of
+  $`f` lying in a compact set $`K` on which $`f` and $`Df` are continuous is compact.
 -/
 
 public section
@@ -32,8 +35,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensional 𝕜 F]
 
-/-- The image of the critical points of `f` lying in a compact set `K` on which `f` and `Df` are
-continuous is compact, since the critical points form a closed set. -/
+/-- The image of the critical points of {lean}`f` lying in a compact set {lean}`K` on which
+{lean}`f` and $`Df` are continuous is compact, since the critical points form a closed set. -/
 theorem image_inter_setOf_not_surjective_fderiv {f : E → F} {K : Set E}
     (hK : IsCompact K) (hf : ContinuousOn f K) (hf' : ContinuousOn (fderiv 𝕜 f) K) :
     IsCompact (f '' ({x | ¬ Surjective (fderiv 𝕜 f x)} ∩ K)) := by

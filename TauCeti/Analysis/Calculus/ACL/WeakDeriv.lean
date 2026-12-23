@@ -11,39 +11,45 @@ import TauCeti.Analysis.Calculus.ACL.Fubini
 import TauCeti.Analysis.Sobolev.WeakDeriv.AbsolutelyContinuous
 import TauCeti.Analysis.Sobolev.WeakDeriv.Local
 import TauCeti.MeasureTheory.Measure.Haar.EuclideanSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `ACL` maps are weakly differentiable
+# ACL maps are weakly differentiable
 
-Let `Ω ⊆ ℝⁿ` be open and `F` a finite-dimensional real normed space. If `u : ℝⁿ → F` is `ACL` on
-`Ω` (`TauCeti.IsACLOn`) and its `i`-th partial derivative `∂ᵢu = lineDeriv ℝ u · eᵢ` is locally
-integrable on `Ω`, then `∂ᵢu` is the weak derivative of `u` on `Ω` in the direction `eᵢ`
-(`TauCeti.IsACLOn.hasWeakLineDerivOn_lineDeriv`). Consequently, an `ACL` map whose formal
-derivative `u'` (`TauCeti.formalDeriv`) is locally integrable on `Ω` has `u'` as its weak
-derivative on `Ω` (`TauCeti.IsACLOn.hasWeakFDerivOn_formalDeriv`); in particular, for `1 ≤ p`, an
-`ACL^p` map (`TauCeti.IsACLpOn`) has its formal derivative as a weak derivative that lies in `L^p`
-on every compact subset of `Ω` (`TauCeti.IsACLpOn.hasWeakFDerivOn_formalDeriv`). This is one half
-of the identification of the continuous `ACL^p` maps with the continuous maps whose weak
-derivative is locally `L^p`.
+Let $`\Omega \subseteq \mathbb{R}^n` be open and $`F` a finite-dimensional real normed space. If
+$`u : \mathbb{R}^n \to F` is ACL on $`\Omega` ({name}`TauCeti.IsACLOn`) and its $`i`-th partial
+derivative $`\partial_i u = \operatorname{lineDeriv}(\mathbb{R}, u, \cdot, e_i)` is locally
+integrable on $`\Omega`, then $`\partial_i u` is the weak derivative of $`u` on $`\Omega` in the
+direction $`e_i` ({forward}`TauCeti.IsACLOn.hasWeakLineDerivOn_lineDeriv`). Consequently, an ACL map
+whose formal derivative $`u'` ({name}`TauCeti.formalDeriv`) is locally integrable on $`\Omega` has
+$`u'` as its weak derivative on $`\Omega` ({forward}`TauCeti.IsACLOn.hasWeakFDerivOn_formalDeriv`);
+in particular, for $`1 \le p`, an $`\mathrm{ACL}^p` map ({name}`TauCeti.IsACLpOn`) has its formal
+derivative as a weak derivative that lies in $`L^p` on every compact subset of $`\Omega`
+({forward}`TauCeti.IsACLpOn.hasWeakFDerivOn_formalDeriv`). This is one half of the identification of
+the continuous $`\mathrm{ACL}^p` maps with the continuous maps whose weak derivative is locally
+$`L^p`.
 
-The proof is local. Every point of `Ω` lies in an open box `Π_j (a_j, b_j)` whose closure lies in
-`Ω` (`IsOpen.exists_coordinateBox_subset`), and weak derivatives can be checked near each point
-(`TauCeti.hasWeakLineDerivOn_iff_locally`). For a test function `φ` supported in such a box,
-Fubini's theorem in the coordinates splitting off the `i`-th one
-(`TauCeti.integral_eq_integral_euclideanSpaceEquivProd_symm`) writes both sides of the weak identity
-`∫ ∂ᵢφ • u = -∫ φ • ∂ᵢu` as iterated integrals, first along the lines parallel to `eᵢ`. Over almost
-every point of the face of the box, the restriction of `u` to the line is absolutely continuous on
-`[aᵢ, bᵢ]` (`TauCeti.ae_absolutelyContinuousOnInterval_lineFunction_iff`), so integration by
-parts along the line
-(`AbsolutelyContinuousOnInterval.integral_lineDeriv_smul_eq_neg_integral_smul_lineDeriv`) gives
-the identity of the inner integrals. Over the points outside the face, `φ` vanishes on the whole
-line and both inner integrals are `0`.
+The proof is local. Every point of $`\Omega` lies in an open box $`\Pi_j (a_j, b_j)` whose closure
+lies in $`\Omega` ({name}`IsOpen.exists_coordinateBox_subset`), and weak derivatives can be checked
+near each point ({name}`TauCeti.hasWeakLineDerivOn_iff_locally`). For a test function $`\varphi`
+supported in such a box, Fubini's theorem in the coordinates splitting off the $`i`-th one
+({name}`TauCeti.integral_eq_integral_euclideanSpaceEquivProd_symm`) writes both sides of the weak
+identity $`\int \partial_i \varphi \bullet u = -\int \varphi \bullet \partial_i u` as iterated
+integrals, first along the lines parallel to $`e_i`. Over almost every point of the face of the box,
+the restriction of $`u` to the line is absolutely continuous on $`[a_i, b_i]`
+({name}`TauCeti.ae_absolutelyContinuousOnInterval_lineFunction_iff`), so integration by parts along
+the line
+({name}`AbsolutelyContinuousOnInterval.integral_lineDeriv_smul_eq_neg_integral_smul_lineDeriv`)
+gives the identity of the inner integrals. Over the points outside the face, $`\varphi` vanishes on
+the whole line and both inner integrals are $`0`.
 
 ## References
 
-* J. Väisälä, *Lectures on n-dimensional quasiconformal mappings*, Lecture Notes in Math. 229,
+* J. Väisälä, _Lectures on n-dimensional quasiconformal mappings_, Lecture Notes in Math. 229,
   Springer, 1971, Chapter 3.
-* S. Rickman, *Quasiregular mappings*, Ergeb. Math. Grenzgeb. (3) 26, Springer, 1993,
+* S. Rickman, _Quasiregular mappings_, Ergeb. Math. Grenzgeb. (3) 26, Springer, 1993,
   Chapter I.
 -/
 
@@ -58,9 +64,11 @@ namespace TauCeti
 
 variable {n : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- **The weak identity in a box.** Let `u` be `ACL` on `Ω`, let `Q = Π_j [a_j, b_j] ⊆ Ω` with
-`aⱼ < bⱼ`, and let `V` be an open set inside the open box `Π_j (a_j, b_j)` on which `∂ᵢu` is
-locally integrable. Then `∫ ∂ᵢφ • u = -∫ φ • ∂ᵢu` for every test function `φ` on `V`. -/
+/-- *The weak identity in a box.* Let {lean}`u` be ACL on {lean}`Ω`, let
+$`Q = \Pi_j [a_j, b_j] \subseteq \Omega` with $`a_j < b_j`, and let {lean}`V` be an open set inside
+the open box $`\Pi_j (a_j, b_j)` on which $`\partial_i u` is locally integrable. Then
+$`\int \partial_i \varphi \bullet u = -\int \varphi \bullet \partial_i u` for every test function
+{lean}`φ` on {lean}`V`. -/
 private theorem IsACLOn.integral_lineDeriv_smul_eq_neg_of_subset_box {m : ℕ}
     {u : EuclideanSpace ℝ (Fin (m + 1)) → F} {Ω : Set (EuclideanSpace ℝ (Fin (m + 1)))}
     (hu : IsACLOn u Ω) {a b : Fin (m + 1) → ℝ} (hab : ∀ j, a j < b j)
@@ -113,10 +121,11 @@ private theorem IsACLOn.integral_lineDeriv_smul_eq_neg_of_subset_box {m : ℕ}
       simp only [lineDeriv, add_assoc, ← add_smul, hφ0, deriv_const']
     simp [hφ0, hφ0']
 
-/-- **`ACL` maps are weakly differentiable along the coordinate directions.** Let `u : ℝⁿ → F`,
-with `F` finite-dimensional, be `ACL` on the open set `Ω`. If its `i`-th partial derivative
-`∂ᵢu = lineDeriv ℝ u · eᵢ` is locally integrable on `Ω`, it is the weak derivative of `u` on `Ω`
-in the direction `eᵢ`. -/
+/-- *ACL maps are weakly differentiable along the coordinate directions.* Let
+$`u : \mathbb{R}^n \to F`, with {lean}`F` finite-dimensional, be ACL on the open set {lean}`Ω`. If
+its {lean}`i`-th partial derivative
+$`\partial_i u = \operatorname{lineDeriv}(\mathbb{R}, u, \cdot, e_i)` is locally integrable on
+{lean}`Ω`, it is the weak derivative of {lean}`u` on {lean}`Ω` in the direction $`e_i`. -/
 theorem IsACLOn.hasWeakLineDerivOn_lineDeriv {u : EuclideanSpace ℝ (Fin n) → F}
     {Ω : Opens (EuclideanSpace ℝ (Fin n))} (hu : IsACLOn u Ω) (i : Fin n)
     (hi : LocallyIntegrableOn (fun x ↦ lineDeriv ℝ u x (EuclideanSpace.single i 1)) Ω volume) :
@@ -138,9 +147,10 @@ theorem IsACLOn.hasWeakLineDerivOn_lineDeriv {u : EuclideanSpace ℝ (Fin n) →
     hu.integral_lineDeriv_smul_eq_neg_of_subset_box hab hQ (fun y hy ↦ (hV y).1 hy) i
       (hi.mono_set hVΩ)⟩⟩
 
-/-- **`ACL` maps with locally integrable formal derivative are weakly differentiable.** Let
-`u : ℝⁿ → F`, with `F` finite-dimensional, be `ACL` on the open set `Ω`. If its formal derivative
-`u'` is locally integrable on `Ω`, then `u'` is the weak derivative of `u` on `Ω`. -/
+/-- *ACL maps with locally integrable formal derivative are weakly differentiable.* Let
+$`u : \mathbb{R}^n \to F`, with {lean}`F` finite-dimensional, be ACL on the open set {lean}`Ω`. If
+its formal derivative $`u'` is locally integrable on {lean}`Ω`, then $`u'` is the weak derivative of
+{lean}`u` on {lean}`Ω`. -/
 theorem IsACLOn.hasWeakFDerivOn_formalDeriv {u : EuclideanSpace ℝ (Fin n) → F}
     {Ω : Opens (EuclideanSpace ℝ (Fin n))} (hu : IsACLOn u Ω)
     (hDu : LocallyIntegrableOn (formalDeriv u) Ω volume) :
@@ -154,9 +164,10 @@ theorem IsACLOn.hasWeakFDerivOn_formalDeriv {u : EuclideanSpace ℝ (Fin n) → 
     formalDeriv_apply_single] at hi ⊢
   exact hu.hasWeakLineDerivOn_lineDeriv i hi
 
-/-- **`ACL^p` maps are weakly differentiable**, for `1 ≤ p`. Let `u : ℝⁿ → F`, with `F`
-finite-dimensional, be `ACL^p` on the open set `Ω`. Then its formal derivative `u'`, which lies in
-`L^p` on every compact subset of `Ω`, is the weak derivative of `u` on `Ω`. -/
+/-- *$`\mathrm{ACL}^p` maps are weakly differentiable*, for $`1 \le p`. Let
+$`u : \mathbb{R}^n \to F`, with {lean}`F` finite-dimensional, be $`\mathrm{ACL}^p` on the open set
+{lean}`Ω`. Then its formal derivative $`u'`, which lies in $`L^p` on every compact subset of
+{lean}`Ω`, is the weak derivative of {lean}`u` on {lean}`Ω`. -/
 theorem IsACLpOn.hasWeakFDerivOn_formalDeriv {u : EuclideanSpace ℝ (Fin n) → F} {p : ℝ≥0∞}
     {Ω : Opens (EuclideanSpace ℝ (Fin n))} (hu : IsACLpOn u p Ω) (hp : 1 ≤ p) :
     HasWeakFDerivOn volume Ω u (formalDeriv u) :=

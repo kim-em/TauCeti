@@ -9,29 +9,34 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.ContDiff.FDeriv.Apply
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth functions with bounded derivatives
 
 The smooth functions with globally bounded derivatives of each order form a vector subspace
-`TauCeti.smoothBoundedDerivatives` of `E → F`. Each derivative has its own bound; no common bound
-across orders is required. It contains the constant maps
-(`TauCeti.const_mem_smoothBoundedDerivatives`) and is closed under derivatives in a fixed direction
-(`TauCeti.fderiv_apply_mem_smoothBoundedDerivatives`) and under continuous bilinear maps, by the
-Leibniz rule (`ContinuousLinearMap.mem_smoothBoundedDerivatives_of_bilinear`).
+{forward}`TauCeti.smoothBoundedDerivatives` of $`E \to F`. Each derivative has its own bound; no
+common bound across orders is required. It contains the constant maps
+({forward}`TauCeti.const_mem_smoothBoundedDerivatives`) and is closed under derivatives in a fixed
+direction ({forward}`TauCeti.fderiv_apply_mem_smoothBoundedDerivatives`) and under continuous
+bilinear maps, by the Leibniz rule
+({forward}`ContinuousLinearMap.mem_smoothBoundedDerivatives_of_bilinear`).
 
-On a set `s`, the predicate `TauCeti.BddDerivOn 𝕜 k f s` asks that `f` be `Cᵏ` on `s` with its
-derivatives of order at most `k` bounded on `s` by one constant. On an open set it passes to
-directional derivatives, one order lower (`TauCeti.BddDerivOn.fderiv_apply`), and to scalar
-multiples and finite sums; on any set it survives adding a constant. A function that is `Cᵏ` on a
-set of unique differentiability containing the compact closure of an open set `s` has this property
-on `s` (`ContDiffOn.bddDerivOn_of_isCompact_closure`), and a compactly supported `Cᵏ` function has
-it on every set (`HasCompactSupport.bddDerivOn`).
+On a set $`s`, the predicate {forward_lean}`TauCeti.BddDerivOn 𝕜 k f s` asks that $`f` be $`C^k` on
+$`s` with its derivatives of order at most $`k` bounded on $`s` by one constant. On an open set it
+passes to directional derivatives, one order lower ({forward}`TauCeti.BddDerivOn.fderiv_apply`), and
+to scalar multiples and finite sums; on any set it survives adding a constant. A function that is
+$`C^k` on a set of unique differentiability containing the compact closure of an open set $`s` has
+this property on $`s` ({forward}`ContDiffOn.bddDerivOn_of_isCompact_closure`), and a compactly
+supported $`C^k` function has it on every set ({forward}`HasCompactSupport.bddDerivOn`).
 
 ## Main declarations
 
-* `TauCeti.smoothBoundedDerivatives`: smooth functions with globally bounded derivatives.
-* `TauCeti.BddDerivOn`: `Cᵏ` on a set, with derivatives of order at most `k` bounded there.
+* {forward}`TauCeti.smoothBoundedDerivatives`: smooth functions with globally bounded derivatives.
+* {forward}`TauCeti.BddDerivOn`: $`C^k` on a set, with derivatives of order at most $`k` bounded
+  there.
 -/
 
 public section
@@ -44,7 +49,7 @@ variable (𝕜 E F : Type*) [NontriviallyNormedField 𝕜]
 namespace TauCeti
 
 /-- Smooth functions whose derivatives of every order are globally bounded, as a subspace of
-`E → F`. The bounds may depend on the derivative order. -/
+$`E \to F`. The bounds may depend on the derivative order. -/
 def smoothBoundedDerivatives : Submodule 𝕜 (E → F) where
   carrier := {f | ContDiff 𝕜 ∞ f ∧ ∀ m : ℕ, ∃ C : ℝ, ∀ x : E, ‖iteratedFDeriv 𝕜 m f x‖ ≤ C}
   zero_mem' := ⟨contDiff_const, fun m => ⟨0, by simp⟩⟩
@@ -82,8 +87,8 @@ theorem const_mem_smoothBoundedDerivatives (c : F) :
   (mem_smoothBoundedDerivatives 𝕜 E F).2
     ⟨contDiff_const, fun m ↦ ⟨‖c‖, norm_iteratedFDeriv_const_le m c⟩⟩
 
-/-- The derivative in a fixed direction `v` of a smooth map with bounded derivatives is smooth with
-bounded derivatives. -/
+/-- The derivative in a fixed direction {lean}`v` of a smooth map with bounded derivatives is smooth
+with bounded derivatives. -/
 theorem fderiv_apply_mem_smoothBoundedDerivatives {f : E → F}
     (hf : f ∈ smoothBoundedDerivatives 𝕜 E F) (v : E) :
     (fun x ↦ fderiv 𝕜 f x v) ∈ smoothBoundedDerivatives 𝕜 E F := by
@@ -103,40 +108,42 @@ variable {𝕜 E F}
 variable {s : Set E} {k l : ℕ} {f : E → F}
 
 variable (𝕜) in
-/-- `f` is `Cᵏ` on `s`, and its derivatives of order at most `k` are bounded on `s` by a common
-constant. -/
+/-- {lean}`f` is $`C^k` on {lean}`s`, and its derivatives of order at most {lean}`k` are bounded on
+{lean}`s` by a common constant. -/
 def BddDerivOn (k : ℕ) (f : E → F) (s : Set E) : Prop :=
   ContDiffOn 𝕜 k f s ∧ ∃ C : ℝ, ∀ i ≤ k, ∀ x ∈ s, ‖iteratedFDeriv 𝕜 i f x‖ ≤ C
 
-/-- Unfolding `TauCeti.BddDerivOn`. -/
+/-- Unfolding {name}`TauCeti.BddDerivOn`. -/
 theorem bddDerivOn_iff : BddDerivOn 𝕜 k f s ↔
     ContDiffOn 𝕜 k f s ∧ ∃ C : ℝ, ∀ i ≤ k, ∀ x ∈ s, ‖iteratedFDeriv 𝕜 i f x‖ ≤ C :=
   Iff.rfl
 
-/-- A function with bounded derivatives up to order `k` on `s` is `Cᵏ` on `s`. -/
+/-- A function with bounded derivatives up to order {lean}`k` on {lean}`s` is $`C^k` on {lean}`s`.
+-/
 theorem BddDerivOn.contDiffOn (h : BddDerivOn 𝕜 k f s) : ContDiffOn 𝕜 k f s :=
   h.1
 
-/-- The derivatives of order at most `k` have a common bound on `s`. -/
+/-- The derivatives of order at most {lean}`k` have a common bound on {lean}`s`. -/
 theorem BddDerivOn.exists_bound (h : BddDerivOn 𝕜 k f s) :
     ∃ C : ℝ, ∀ i ≤ k, ∀ x ∈ s, ‖iteratedFDeriv 𝕜 i f x‖ ≤ C :=
   h.2
 
-/-- A function with bounded derivatives up to order `k` on `s` is bounded on `s`. -/
+/-- A function with bounded derivatives up to order {lean}`k` on {lean}`s` is bounded on {lean}`s`.
+-/
 theorem BddDerivOn.exists_norm_le (h : BddDerivOn 𝕜 k f s) : ∃ M : ℝ, ∀ x ∈ s, ‖f x‖ ≤ M :=
   h.2.imp fun _ hC x hx => by simpa only [norm_iteratedFDeriv_zero] using hC 0 k.zero_le x hx
 
-/-- Bounded derivatives on `s` are bounded on every subset of `s`. -/
+/-- Bounded derivatives on {lean}`s` are bounded on every subset of {lean}`s`. -/
 theorem BddDerivOn.mono {t : Set E} (h : BddDerivOn 𝕜 k f s) (hts : t ⊆ s) :
     BddDerivOn 𝕜 k f t :=
   ⟨h.1.mono hts, h.2.imp fun _ hC i hi x hx => hC i hi x (hts hx)⟩
 
-/-- Bounded derivatives up to order `k` are bounded up to every order `l ≤ k`. -/
+/-- Bounded derivatives up to order {lean}`k` are bounded up to every order $`l \le k`. -/
 theorem BddDerivOn.of_le (h : BddDerivOn 𝕜 k f s) (hl : l ≤ k) : BddDerivOn 𝕜 l f s :=
   ⟨h.1.of_le (by exact_mod_cast hl), h.2.imp fun _ hC i hi => hC i (hi.trans hl)⟩
 
 /-- On an open set, a directional derivative of a function with bounded derivatives up to order
-`k + 1` has bounded derivatives up to order `k`. -/
+$`k + 1` has bounded derivatives up to order {lean}`k`. -/
 theorem BddDerivOn.fderiv_apply (hs : IsOpen s) (h : BddDerivOn 𝕜 (k + 1) f s) (v : E) :
     BddDerivOn 𝕜 k (fun y => fderiv 𝕜 f y v) s := by
   obtain ⟨C, hC⟩ := h.2
@@ -181,7 +188,7 @@ end BddDerivOn
 
 end TauCeti
 
-/-- **Leibniz rule for bounded derivatives.** A continuous bilinear map applied to two smooth maps
+/-- *Leibniz rule for bounded derivatives.* A continuous bilinear map applied to two smooth maps
 with bounded derivatives is smooth with bounded derivatives. -/
 theorem ContinuousLinearMap.mem_smoothBoundedDerivatives_of_bilinear {𝕜 E F G H : Type*}
     [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F]
@@ -201,8 +208,8 @@ theorem ContinuousLinearMap.mem_smoothBoundedDerivatives_of_bilinear {𝕜 E F G
   · exact (hCf i x).trans (le_max_left _ _)
   · exact (hCg (m - i) x).trans (le_max_left _ _)
 
-/-- **Bounded derivatives from compact support.** The derivatives of order at most `k` of a
-compactly supported `Cᵏ` function are bounded on every set. -/
+/-- *Bounded derivatives from compact support.* The derivatives of order at most {lean}`k` of a
+compactly supported $`C^k` function are bounded on every set. -/
 theorem HasCompactSupport.bddDerivOn {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     {f : E → F} {k : ℕ} (hf : HasCompactSupport f) (hf' : ContDiff 𝕜 k f) (s : Set E) :
@@ -210,9 +217,9 @@ theorem HasCompactSupport.bddDerivOn {𝕜 E F : Type*} [NontriviallyNormedField
   obtain ⟨C, -, hC⟩ := hf.exists_bound_iteratedFDeriv_of_contDiff hf'
   exact ⟨hf'.contDiffOn, C, fun i hi x _ => hC i hi x⟩
 
-/-- **Bounded derivatives from compact closure.** If `f` is `Cᵏ` on a set `U` of unique
-differentiability containing the compact closure of an open set `s`, then the derivatives of `f`
-of order at most `k` are bounded on `s`. -/
+/-- *Bounded derivatives from compact closure.* If {lean}`f` is $`C^k` on a set {lean}`U` of unique
+differentiability containing the compact closure of an open set {lean}`s`, then the derivatives of
+{lean}`f` of order at most {lean}`k` are bounded on {lean}`s`. -/
 theorem ContDiffOn.bddDerivOn_of_isCompact_closure {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     {f : E → F} {U s : Set E} {k : ℕ} (hf : ContDiffOn 𝕜 k f U) (hU : UniqueDiffOn 𝕜 U)

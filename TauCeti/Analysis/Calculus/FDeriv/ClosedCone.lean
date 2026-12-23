@@ -6,29 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of maps whose increments lie in a closed cone
 
-Let `C` be a closed subset of a real topological vector space, stable under multiplication by
-positive scalars. If the increments `ψ y - ψ z` of a map `ψ` lie in `C` for `y` near `z`, then
-every value `ψ' v` of the derivative `ψ'` of `ψ` at `z` lies in `C`: it is the limit of the
-difference quotients `t⁻¹ • (ψ (z + t • v) - ψ z)` as `t → 0⁺`.
+Let $`C` be a closed subset of a real topological vector space, stable under multiplication by
+positive scalars. If the increments $`\psi y - \psi z` of a map $`\psi` lie in $`C` for $`y` near
+$`z`, then every value $`\psi' v` of the derivative $`\psi'` of $`\psi` at $`z` lies in $`C`: it is
+the limit of the difference quotients $`t^{-1} \cdot (\psi (z + t \cdot v) - \psi z)` as
+$`t \to 0^+`.
 
-Within a set `s`, the derivative takes positive tangent directions of `s` into `C` when the
-increments lie in `C` near `z` within `s`.
+Within a set $`s`, the derivative takes positive tangent directions of $`s` into $`C` when the
+increments lie in $`C` near $`z` within $`s`.
 
 For example, a differentiable map whose image is a Lipschitz graph over a subspace has derivative
 values in the corresponding cone. The proofs adapt the closed-subspace results
-`HasFDerivWithinAt.apply_mem_of_eventually_sub_mem` and
-`HasFDerivAt.apply_mem_of_eventually_sub_mem` to closed cones.
+{name (scope := "TauCeti.Analysis.Calculus.FDeriv.Submodule")}`HasFDerivWithinAt.apply_mem_of_eventually_sub_mem`
+and
+{name (scope := "TauCeti.Analysis.Calculus.FDeriv.Submodule")}`HasFDerivAt.apply_mem_of_eventually_sub_mem`
+to closed cones.
 
 ## Main results
 
-* `HasFDerivWithinAt.apply_mem_of_eventually_sub_mem_of_smul_mem`: the derivative maps positive
-  tangent directions into the cone.
-* `HasFDerivAt.apply_mem_of_eventually_sub_mem_of_smul_mem`: the derivative takes values in the
-  cone.
+* {forward}`HasFDerivWithinAt.apply_mem_of_eventually_sub_mem_of_smul_mem`: the derivative maps
+  positive tangent directions into the cone.
+* {forward}`HasFDerivAt.apply_mem_of_eventually_sub_mem_of_smul_mem`: the derivative takes values in
+  the cone.
 -/
 
 public section
@@ -41,9 +47,9 @@ variable {G : Type*} [AddCommGroup G] [Module ℝ G] [TopologicalSpace G]
   {F : Type*} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F]
   [ContinuousAdd F] [ContinuousSMul ℝ F]
 
-/-- If a map has derivative `ψ'` within `s` at `z` and its increments lie in a closed set `C`
-stable under positive scaling near `z` within `s`, then `ψ'` maps positive tangent directions
-of `s` at `z` into `C`. -/
+/-- If a map has derivative {lean}`ψ'` within {lean}`s` at {lean}`z` and its increments lie in a
+closed set {lean}`C` stable under positive scaling near {lean}`z` within {lean}`s`, then {lean}`ψ'`
+maps positive tangent directions of {lean}`s` at {lean}`z` into {lean}`C`. -/
 theorem HasFDerivWithinAt.apply_mem_of_eventually_sub_mem_of_smul_mem {ψ : G → F}
     {ψ' : G →L[ℝ] F} {s : Set G} {z v : G} (hψ : HasFDerivWithinAt ψ ψ' s z)
     {C : Set F} (hC : IsClosed C) (h : ∀ᶠ y in 𝓝[s] z, ψ y - ψ z ∈ C)
@@ -57,9 +63,9 @@ theorem HasFDerivWithinAt.apply_mem_of_eventually_sub_mem_of_smul_mem {ψ : G �
   refine hC.mem_of_tendsto (hψ.lim hd₀ hds hcd) ?_
   exact (hd.eventually h).mono fun n hn ↦ hsmul₀ (c n).coe_nonneg hn
 
-/-- **The derivative of a map with increments in a closed cone.** Let `C` be a closed set stable
-under multiplication by positive scalars. If `ψ y - ψ z ∈ C` for `y` near `z` and `ψ` has
-derivative `ψ'` at `z`, then `ψ' v ∈ C` for every `v`. -/
+/-- *The derivative of a map with increments in a closed cone.* Let {lean}`C` be a closed set stable
+under multiplication by positive scalars. If $`\psi y - \psi z \in C` for $`y` near {lean}`z` and
+{lean}`ψ` has derivative {lean}`ψ'` at {lean}`z`, then {lean}`ψ' v ∈ C` for every {lean}`v`. -/
 theorem HasFDerivAt.apply_mem_of_eventually_sub_mem_of_smul_mem {ψ : G → F} {ψ' : G →L[ℝ] F} {z : G}
     (hψ : HasFDerivAt ψ ψ' z) {C : Set F} (hC : IsClosed C)
     (h : ∀ᶠ y in 𝓝 z, ψ y - ψ z ∈ C) (hsmul : ∀ t : ℝ, 0 < t → ∀ w ∈ C, t • w ∈ C) (v : G) :

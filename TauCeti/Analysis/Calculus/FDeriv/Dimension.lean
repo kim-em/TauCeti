@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Analysis.Calculus.FDeriv.Congr
 import Mathlib.Analysis.Calculus.FDeriv.Linear
 import TauCeti.LinearAlgebra.Dimension.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimension obstructions to surjective derivatives
@@ -18,9 +21,9 @@ If the source has smaller finite dimension than the target, every derivative is 
 so every source point is critical. This linear-algebraic obstruction holds for topological
 modules over any nontrivially normed field, without differentiability assumptions.
 
-Rank also controls kernels: `HasFDerivAt.apply_eq_zero_iff_of_comp_eventuallyEq` shows that if
-`P ∘ g` agrees near `z` with a continuous linear map `L` and the derivative of `g` at `z` has rank
-at most that of `L`, then this derivative has the same kernel as `L`.
+Rank also controls kernels: {forward}`HasFDerivAt.apply_eq_zero_iff_of_comp_eventuallyEq` shows that
+if $`P \circ g` agrees near $`z` with a continuous linear map $`L` and the derivative of $`g` at
+$`z` has rank at most that of $`L`, then this derivative has the same kernel as $`L`.
 -/
 
 public section
@@ -58,9 +61,10 @@ variable [ContinuousAdd E] [ContinuousSMul 𝕜 E]
   {G : Type*} [AddCommGroup G] [Module 𝕜 G] [TopologicalSpace G] [ContinuousAdd G]
   [ContinuousSMul 𝕜 G] [T2Space G]
 
-/-- If `P ∘ g` agrees near `z` with a continuous linear map `L`, and the derivative `D` of `g` at
-`z` has finite rank at most that of `L`, then `D` and `L` have the same kernel: projecting the
-range of `D` with `P` does not lower its dimension, so it does not enlarge its kernel. -/
+/-- If $`P \circ g` agrees near {lean}`z` with a continuous linear map {lean}`L`, and the derivative
+{lean}`D` of {lean}`g` at {lean}`z` has finite rank at most that of {lean}`L`, then {lean}`D` and
+{lean}`L` have the same kernel: projecting the range of {lean}`D` with {lean}`P` does not lower its
+dimension, so it does not enlarge its kernel. -/
 theorem HasFDerivAt.apply_eq_zero_iff_of_comp_eventuallyEq {g : E → F} {D : E →L[𝕜] F}
     [FiniteDimensional 𝕜 (LinearMap.range D.toLinearMap)]
     {P : F →L[𝕜] G} {L : E →L[𝕜] G} {z : E} (hg : HasFDerivAt g D z)

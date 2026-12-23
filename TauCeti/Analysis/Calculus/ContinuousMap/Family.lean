@@ -7,37 +7,47 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import TauCeti.Analysis.Calculus.ContinuousMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Superposition by a family of maps on continuous maps
 
-Let `K` be a compact space and `v : K × E → F` a continuous map, a family of maps `v(t, ·)`
-indexed by the points `t` of `K`. The superposition operator
+Let $`K` be a compact space and $`v : K \times E \to F` a continuous map, a family of maps
+$`v(t, \cdot)` indexed by the points $`t` of $`K`. The superposition operator
 
-`f ↦ (t ↦ v(t, f(t)))`, `C(K, E) → C(K, F)`,
+$`f \mapsto (t \mapsto v(t, f(t)))`, $`C(K, E) \to C(K, F)`,
 
-with the uniform norm, is written `fun f ↦ v.comp ((ContinuousMap.id K).prodMk f)`. Such operators
-arise when a nonlinear differential operator with variable coefficients is evaluated along a
-curve, for instance the time-dependent vector field `X_t(γ(t))` along a loop `γ`.
+with the uniform norm, is written
+{lean}`fun {K E F : Type} [TopologicalSpace K] [TopologicalSpace E] [TopologicalSpace F] (v : C(K × E, F)) (f : C(K, E)) ↦ v.comp ((ContinuousMap.id K).prodMk f)`.
+Such operators arise when a nonlinear differential operator with variable coefficients is evaluated
+along a curve, for instance the time-dependent vector field $`X_t(\gamma(t))` along a loop
+$`\gamma`.
 
-The operator is continuous for any continuous `v : K × E → Y`, as soon as `(K, E)` is a locally
-compact pair, for instance for compact `K` and normed `E` (`ContinuousMap.continuous_comp_prodMk`).
-If each `v(t, ·)` has derivative `D(t, x)` at every point `x`, for a continuous family
-`D : K × E → (E →L F)`, then the operator is continuously differentiable, and its derivative at
-`f` is pointwise application of the derivatives along `f`, `h ↦ (t ↦ D(t, f(t)) h(t))`
-(`ContinuousMap.hasFDerivAt_comp_prodMk`, `ContinuousMap.hasStrictFDerivAt_comp_prodMk`,
-`ContinuousMap.contDiff_comp_prodMk`), which depends continuously on `f` in operator norm
-(`ContinuousMap.continuous_applyContinuousLinearMap_comp_prodMk`). The remainder estimate is the
-mean value inequality at each point `t`, on the convex set of values at `t` of a ball around `f`;
-the continuity of `f ↦ (t ↦ D(t, f(t)))` in the uniform norm makes it uniform in `t`.
+The operator is continuous for any continuous $`v : K \times E \to Y`, as soon as $`(K, E)` is a
+locally compact pair, for instance for compact $`K` and normed $`E`
+({forward}`ContinuousMap.continuous_comp_prodMk`). If each $`v(t, \cdot)` has derivative $`D(t, x)`
+at every point $`x`, for a continuous family $`D : K \times E \to (E \to L F)`, then the operator is
+continuously differentiable, and its derivative at $`f` is pointwise application of the derivatives
+along $`f`, $`h \mapsto (t \mapsto D(t, f(t)) h(t))`
+({forward}`ContinuousMap.hasFDerivAt_comp_prodMk`,
+{forward}`ContinuousMap.hasStrictFDerivAt_comp_prodMk`,
+{forward}`ContinuousMap.contDiff_comp_prodMk`), which depends continuously on $`f` in operator norm
+({forward}`ContinuousMap.continuous_applyContinuousLinearMap_comp_prodMk`). The remainder estimate
+is the mean value inequality at each point $`t`, on the convex set of values at $`t` of a ball
+around $`f`; the continuity of $`f \mapsto (t \mapsto D(t, f(t)))` in the uniform norm makes it
+uniform in $`t`.
 
-The autonomous case, `v(t, x) = v(x)`, is `ContinuousMap.hasFDerivAt_postcomp`; the same operator
-on bounded continuous functions over a noncompact domain needs uniform hypotheses on the family
-(`BoundedContinuousFunction.hasFDerivAt_diagCLM_comp`).
+The autonomous case, $`v(t, x) = v(x)`, is
+{name (scope := "TauCeti.Analysis.Calculus.ContinuousMap.Local")}`ContinuousMap.hasFDerivAt_postcomp`;
+the same operator on bounded continuous functions over a noncompact domain needs uniform hypotheses
+on the family
+({name (scope := "TauCeti.Analysis.Calculus.FDeriv.BoundedContinuousFunction.Family")}`BoundedContinuousFunction.hasFDerivAt_diagCLM_comp`).
 
 ## References
 
-* J. Appell and P. P. Zabrejko, *Nonlinear Superposition Operators*, Cambridge Tracts in
+* J. Appell and P. P. Zabrejko, _Nonlinear Superposition Operators_, Cambridge Tracts in
   Mathematics 95, Cambridge University Press, 1990.
 -/
 
@@ -47,10 +57,11 @@ open Filter Metric Set Topology
 
 namespace ContinuousMap
 
-/-- **Superposition by a continuous family is continuous.** For a continuous map
-`w : K × E → Y`, the operator `f ↦ (t ↦ w(t, f(t)))` on `C(K, E)`, with the compact-open
-topology, is continuous. This holds whenever `(K, E)` is a locally compact pair, for instance
-when `K` is locally compact, or compact with `E` an `R₁` space such as a normed space. -/
+/-- *Superposition by a continuous family is continuous.* For a continuous map
+$`w : K \times E \to Y`, the operator $`f \mapsto (t \mapsto w(t, f(t)))` on $`C(K, E)`, with the
+compact-open topology, is continuous. This holds whenever $`(K, E)` is a locally compact pair, for
+instance when {lean}`K` is locally compact, or compact with {lean}`E` an $`R_1` space such as a
+normed space. -/
 theorem continuous_comp_prodMk {K E Y : Type*} [TopologicalSpace K] [TopologicalSpace E]
     [LocallyCompactPair K E] [TopologicalSpace Y] (w : C(K × E, Y)) :
     Continuous fun f : C(K, E) ↦ w.comp ((ContinuousMap.id K).prodMk f) :=
@@ -61,9 +72,9 @@ variable {K : Type*} [TopologicalSpace K] [CompactSpace K]
   {E F : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **The derivative of superposition by a family.** If each `v(t, ·)` has derivative `D(t, x)`
-at every `x`, for a continuous family `D`, then `f ↦ (t ↦ v(t, f(t)))` has derivative
-`h ↦ (t ↦ D(t, f(t)) h(t))` at every `f`. -/
+/-- *The derivative of superposition by a family.* If each $`v(t, \cdot)` has derivative $`D(t, x)`
+at every $`x`, for a continuous family {lean}`D`, then $`f \mapsto (t \mapsto v(t, f(t)))` has
+derivative $`h \mapsto (t \mapsto D(t, f(t)) h(t))` at every {lean}`f`. -/
 theorem hasFDerivAt_comp_prodMk {v : C(K × E, F)} {D : C(K × E, E →L[𝕜] F)}
     (hv : ∀ t x, HasFDerivAt (fun y ↦ v (t, y)) (D (t, x)) x) (f : C(K, E)) :
     HasFDerivAt (fun g : C(K, E) ↦ v.comp ((ContinuousMap.id K).prodMk g))
@@ -91,15 +102,15 @@ theorem hasFDerivAt_comp_prodMk {v : C(K × E, F)} {D : C(K × E, E →L[𝕜] F
   simpa [ev] using h.trans (mul_le_mul_of_nonneg_left hgf hc.le)
 
 omit [IsRCLikeNormedField 𝕜] in
-/-- The derivatives `h ↦ (t ↦ D(t, f(t)) h(t))` of superposition by a family depend continuously
-on `f`, in operator norm. -/
+/-- The derivatives $`h \mapsto (t \mapsto D(t, f(t)) h(t))` of superposition by a family depend
+continuously on $`f`, in operator norm. -/
 theorem continuous_applyContinuousLinearMap_comp_prodMk (D : C(K × E, E →L[𝕜] F)) :
     Continuous fun f : C(K, E) ↦
       applyContinuousLinearMap (D.comp ((ContinuousMap.id K).prodMk f)) :=
   applyContinuousLinearMap.continuous.comp (continuous_comp_prodMk D)
 
-/-- **Superposition by a family is strictly differentiable.** Under the hypotheses of
-`ContinuousMap.hasFDerivAt_comp_prodMk`, the derivative is strict. -/
+/-- *Superposition by a family is strictly differentiable.* Under the hypotheses of
+{name}`ContinuousMap.hasFDerivAt_comp_prodMk`, the derivative is strict. -/
 theorem hasStrictFDerivAt_comp_prodMk {v : C(K × E, F)} {D : C(K × E, E →L[𝕜] F)}
     (hv : ∀ t x, HasFDerivAt (fun y ↦ v (t, y)) (D (t, x)) x) (f : C(K, E)) :
     HasStrictFDerivAt (fun g : C(K, E) ↦ v.comp ((ContinuousMap.id K).prodMk g))
@@ -109,8 +120,8 @@ theorem hasStrictFDerivAt_comp_prodMk {v : C(K × E, F)} {D : C(K × E, E →L[�
     (Eventually.of_forall (hasFDerivAt_comp_prodMk hv))
     (continuous_applyContinuousLinearMap_comp_prodMk D).continuousAt
 
-/-- **Superposition by a family is continuously differentiable.** Under the hypotheses of
-`ContinuousMap.hasFDerivAt_comp_prodMk`, `f ↦ (t ↦ v(t, f(t)))` is `C¹`. -/
+/-- *Superposition by a family is continuously differentiable.* Under the hypotheses of
+{name}`ContinuousMap.hasFDerivAt_comp_prodMk`, $`f \mapsto (t \mapsto v(t, f(t)))` is $`C^1`. -/
 theorem contDiff_comp_prodMk {v : C(K × E, F)} {D : C(K × E, E →L[𝕜] F)}
     (hv : ∀ t x, HasFDerivAt (fun y ↦ v (t, y)) (D (t, x)) x) :
     ContDiff 𝕜 1 fun g : C(K, E) ↦ v.comp ((ContinuousMap.id K).prodMk g) :=

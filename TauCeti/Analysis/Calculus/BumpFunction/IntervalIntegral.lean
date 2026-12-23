@@ -8,20 +8,24 @@ module
 public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.Analysis.Calculus.BumpFunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Testing a function against bumps on an interval
 
-The local fundamental lemma of the calculus of variations tests a function `g : ℝ → ℝ`
-with smooth bumps supported near `t₀`. For distinct endpoints `a ≠ b` and `t₀ ∈ uIcc a b`,
-continuity of the localized products on `uIcc a b` and vanishing of their integrals
-for bumps supported in `uIoo a b` give `g t₀ = 0`
-(`TauCeti.eq_zero_of_intervalIntegral_contDiffBump_mul_eq_zero`).
-For ordered endpoints `a < b`, nonpositive integrals give `g t₀ ≤ 0`
-(`TauCeti.nonpos_of_intervalIntegral_contDiffBump_mul_nonpos`).
+The local fundamental lemma of the calculus of variations tests a function
+$`g : \mathbb{R} \to \mathbb{R}` with smooth bumps supported near $`t_0`. For distinct endpoints
+$`a \ne b` and $`t_0 \in \operatorname{uIcc}(a, b)`, continuity of the localized products on
+$`\operatorname{uIcc}(a, b)` and vanishing of their integrals for bumps supported in
+$`\operatorname{uIoo}(a, b)` give $`g t_0 = 0`
+({forward}`TauCeti.eq_zero_of_intervalIntegral_contDiffBump_mul_eq_zero`). For ordered endpoints
+$`a < b`, nonpositive integrals give $`g t_0 \le 0`
+({forward}`TauCeti.nonpos_of_intervalIntegral_contDiffBump_mul_nonpos`).
 
-Only the bumps near `t₀` are tested, and `g` is only assumed continuous near `t₀` through these
-products, so the lemma applies to a function `g` that is only meaningful near `t₀`, such as the
+Only the bumps near $`t_0` are tested, and $`g` is only assumed continuous near $`t_0` through these
+products, so the lemma applies to a function $`g` that is only meaningful near $`t_0`, such as the
 pairing of a curve's velocity with a vector field in one chart. This is the final step of the
 first variation arguments showing that the critical points of action functionals solve their
 Euler–Lagrange equations.

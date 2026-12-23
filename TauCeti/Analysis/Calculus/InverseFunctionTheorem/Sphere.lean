@@ -8,31 +8,36 @@ module
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strictly differentiable families on a sphere
 
-A family `σ` of points on the sphere of radius `ε` of a normed space `V`, strictly differentiable at
-`0` with derivative `σ'`, covers the sphere near `σ 0` as soon as `(z, t) ↦ σ' z + t σ 0` is onto:
-the map `(z, t) ↦ eᵗ σ z` then has a surjective strict derivative at `0`, so by the inverse function
-theorem it is open there, and its value has norm `eᵗ ε`
-(`TauCeti.eventually_exists_eq_of_norm_eq`). In finite dimension, onto follows from injective,
-which holds when a linear map that kills `σ 0` is injective on the directions of `σ'`
-(`TauCeti.injective_comp_fst_add_snd_smulRight`); together these give the covering when `V` has
-one more dimension than the parameter space
-(`TauCeti.eventually_exists_eq_of_norm_eq_of_injective`).
+A family $`\sigma` of points on the sphere of radius $`\varepsilon` of a normed space $`V`, strictly
+differentiable at $`0` with derivative $`\sigma'`, covers the sphere near $`\sigma 0` as soon as
+$`(z, t) \mapsto \sigma' z + t \sigma 0` is onto: the map $`(z, t) \mapsto e^t \sigma z` then has a
+surjective strict derivative at $`0`, so by the inverse function theorem it is open there, and its
+value has norm $`e^t \varepsilon` ({forward}`TauCeti.eventually_exists_eq_of_norm_eq`). In finite
+dimension, onto follows from injective, which holds when a linear map that kills $`\sigma 0` is
+injective on the directions of $`\sigma'` ({forward}`TauCeti.injective_comp_fst_add_snd_smulRight`);
+together these give the covering when $`V` has one more dimension than the parameter space
+({forward}`TauCeti.eventually_exists_eq_of_norm_eq_of_injective`).
 
-Such families arise by pushing any strictly differentiable family `v` with `‖v 0‖ = ε` radially onto
-the sphere, `z ↦ (ε / ‖v z‖) • v z`, which changes the derivative only by a multiple of `v 0`
-(`TauCeti.exists_hasStrictFDerivAt_div_norm_smul`).
+Such families arise by pushing any strictly differentiable family $`v` with $`\|v 0\| = \varepsilon`
+radially onto the sphere, $`z \mapsto (\varepsilon / \|v z\|) \cdot v z`, which changes the
+derivative only by a multiple of $`v 0` ({forward}`TauCeti.exists_hasStrictFDerivAt_div_norm_smul`).
 
 ## Main declarations
 
-* `TauCeti.eventually_exists_eq_of_norm_eq`: a radially transverse family covers the sphere.
-* `TauCeti.injective_comp_fst_add_snd_smulRight`: the linear criterion for transversality.
-* `TauCeti.eventually_exists_eq_of_norm_eq_of_injective`: the covering in finite dimension,
+* {forward}`TauCeti.eventually_exists_eq_of_norm_eq`: a radially transverse family covers the
+  sphere.
+* {forward}`TauCeti.injective_comp_fst_add_snd_smulRight`: the linear criterion for transversality.
+* {forward}`TauCeti.eventually_exists_eq_of_norm_eq_of_injective`: the covering in finite dimension,
   from the linear criterion.
-* `TauCeti.exists_hasStrictFDerivAt_div_norm_smul`: pushing a family radially onto a sphere.
+* {forward}`TauCeti.exists_hasStrictFDerivAt_div_norm_smul`: pushing a family radially onto a
+  sphere.
 -/
 
 public section
@@ -42,11 +47,12 @@ open scoped ContDiff
 
 namespace TauCeti
 
-/-- **A radially transverse family covers the sphere.** Let `σ` take values on the sphere of radius
-`ε ≠ 0` near `0`, through `σ 0 = w₀`, and be strictly differentiable at `0` with derivative `σ'`,
-such that `(z, t) ↦ σ' z + t w₀` is onto. Then every point of the sphere near `w₀` is `σ z` for some
-`z` in any prescribed neighbourhood of `0`: by the inverse function theorem `(z, t) ↦ eᵗ σ z` is
-open at `0`, and its value has norm `eᵗ ε`. -/
+/-- *A radially transverse family covers the sphere.* Let {lean}`σ` take values on the sphere of
+radius $`\varepsilon \ne 0` near $`0`, through {lean}`σ 0 = w₀`, and be strictly differentiable at
+$`0` with derivative {lean}`σ'`, such that $`(z, t) \mapsto \sigma' z + t w_0` is onto. Then every
+point of the sphere near {lean}`w₀` is $`\sigma z` for some $`z` in any prescribed neighbourhood of
+$`0`: by the inverse function theorem $`(z, t) \mapsto e^t \sigma z` is open at $`0`, and its value
+has norm $`e^t \varepsilon`. -/
 theorem eventually_exists_eq_of_norm_eq {F V : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [CompleteSpace F] [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
     {σ : F → V} {σ' : F →L[ℝ] V} {w₀ : V} {ε : ℝ} (hε : ε ≠ 0) (hσ : HasStrictFDerivAt σ σ' 0)
@@ -80,7 +86,8 @@ theorem eventually_exists_eq_of_norm_eq {F V : Type*} [NormedAddCommGroup F]
     exact (mul_eq_right₀ hε).1 hu
   rw [hexp, one_smul]
 
-/-- If `A ∘ σ'` is injective and `A` kills `w₀ ≠ 0`, then `(z, t) ↦ σ' z + t w₀` is injective. -/
+/-- If $`A \circ \sigma'` is injective and {lean}`A` kills $`w_0 \ne 0`, then
+$`(z, t) \mapsto \sigma' z + t w_0` is injective. -/
 theorem injective_comp_fst_add_snd_smulRight {F V W : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W]
     [NormedSpace ℝ W] {σ' : F →L[ℝ] V} {A : V →L[ℝ] W} {w₀ : V} (hw₀ : w₀ ≠ 0) (hA : A w₀ = 0)
@@ -97,11 +104,12 @@ theorem injective_comp_fst_add_snd_smulRight {F V W : Type*} [NormedAddCommGroup
   have ht : q.2 • w₀ = 0 := by simpa [hz] using hq
   exact Prod.ext hz ((smul_eq_zero.1 ht).resolve_right hw₀)
 
-/-- **A transverse family covers the sphere, in finite dimension.** Let `σ` take values on the
-sphere of radius `ε ≠ 0` near `0`, through `σ 0 = w₀`, and be strictly differentiable at `0` with
-derivative `σ'`. If a linear map `A` kills `w₀`, `A ∘ σ'` is injective, and `V` has one more
-dimension than `F`, then every point of the sphere near `w₀` is `σ z` for some `z` in any
-prescribed neighbourhood of `0`. -/
+/-- *A transverse family covers the sphere, in finite dimension.* Let {lean}`σ` take values on the
+sphere of radius $`\varepsilon \ne 0` near $`0`, through {lean}`σ 0 = w₀`, and be strictly
+differentiable at $`0` with derivative {lean}`σ'`. If a linear map {lean}`A` kills {lean}`w₀`,
+$`A \circ \sigma'` is injective, and {lean}`V` has one more dimension than {lean}`F`, then every
+point of the sphere near {lean}`w₀` is $`\sigma z` for some $`z` in any prescribed neighbourhood of
+$`0`. -/
 theorem eventually_exists_eq_of_norm_eq_of_injective {F V W : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [FiniteDimensional ℝ F] [NormedAddCommGroup V] [NormedSpace ℝ V]
     [FiniteDimensional ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W] {σ : F → V}
@@ -119,10 +127,10 @@ theorem eventually_exists_eq_of_norm_eq_of_injective {F V W : Type*} [NormedAddC
     ((LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim').1
       (injective_comp_fst_add_snd_smulRight hw₀ hA hinj))) hU'
 
-/-- **Pushing a family radially to a sphere.** If `v` is strictly differentiable at `0` with
-`‖v 0‖ = ε > 0`, then `z ↦ (ε / ‖v z‖) • v z` takes values on the sphere of radius `ε` near `0`,
-agrees with `v` at `0`, and is strictly differentiable at `0` with derivative `v'` plus a multiple
-of `v 0`. -/
+/-- *Pushing a family radially to a sphere.* If {lean}`v` is strictly differentiable at $`0` with
+$`\|v 0\| = \varepsilon > 0`, then $`z \mapsto (\varepsilon / \|v z\|) \cdot v z` takes values on
+the sphere of radius {lean}`ε` near $`0`, agrees with {lean}`v` at $`0`, and is strictly
+differentiable at $`0` with derivative {lean}`v'` plus a multiple of {lean}`v 0`. -/
 theorem exists_hasStrictFDerivAt_div_norm_smul {F V : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [NormedAddCommGroup V] [InnerProductSpace ℝ V] {v : F → V}
     {v' : F →L[ℝ] V} {ε : ℝ} (hε : 0 < ε) (hv : HasStrictFDerivAt v v' 0) (hv0 : ‖v 0‖ = ε) :

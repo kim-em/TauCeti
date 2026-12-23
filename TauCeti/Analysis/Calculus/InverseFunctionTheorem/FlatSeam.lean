@@ -9,15 +9,19 @@ public import TauCeti.Analysis.Calculus.InverseFunctionTheorem.Family
 public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 import TauCeti.Analysis.Calculus.FDeriv.Hyperplane
 
+set_option doc.verso true
+
 /-!
 # Common inverse charts at a flat seam
 
-A family of maps preserving a flat seam and converging in `Cⁿ`, whose limit derivative is
+A family of maps preserving a flat seam and converging in $`C^n`, whose limit derivative is
 invertible with positive transverse component, has common ambient inverse charts around a seam
 point. The common source is open and straddles the seam, and each chart maps the closed side
-`0 ≤ ρ` onto `0 ≤ σ` and the seam onto the seam. The ambient inverse jets converge on one common
-target across the seam. Side preservation is stated with `OpenPartialHomeomorph.IsImage`, so
-`IsImage.symm_apply_mem_iff` gives it for the inverses on their targets.
+$`0 \le \rho` onto $`0 \le \sigma` and the seam onto the seam. The ambient inverse jets converge on
+one common target across the seam. Side preservation is stated with
+{name}`OpenPartialHomeomorph.IsImage`, so
+{name (full := OpenPartialHomeomorph.IsImage.symm_apply_mem_iff)}`IsImage.symm_apply_mem_iff` gives
+it for the inverses on their targets.
 -/
 
 public section
@@ -72,15 +76,16 @@ private theorem exists_common_open_flatSeam_preserved {ι : Type*} {l : Filter �
   filter_upwards [hpa, hΦ, hseam] with i hi hc hse
   exact hxsign (Φ i) hc hse fun x hx => hpab hi (hrB x hx).1.1
 
-/-- The inverse function theorem at a flat seam. Let `Φ i` converge to `Φ₀` in `Cⁿ` (`n ≥ 1`)
-at every point of an open set `s` along a nontrivial filter, let each eventual `Φ i` send the
-seam `ρ = 0` in `s` into the seam `σ = 0`, and let `x₀ ∈ s` lie on the seam, with `DΦ₀ x₀`
-invertible and positive transverse derivative `σ (DΦ₀ x₀ v)` for some `v` with `ρ v = 1`.
-Then the limit and all eventual maps are charts with one common open source around `x₀`, which
-straddles the seam, and one common open target `T` around `Φ₀ x₀`. Each chart maps the closed
-side `0 ≤ ρ` onto the closed side `0 ≤ σ` and the seam `ρ = 0` onto the seam `σ = 0`, in the
-sense of `OpenPartialHomeomorph.IsImage`, and the inverse jets converge through order `n` on
-`T`. -/
+/-- The inverse function theorem at a flat seam. Let $`\Phi i` converge to {lean}`Φ₀` in $`C^n`
+($`n \ge 1`) at every point of an open set {lean}`s` along a nontrivial filter, let each eventual
+$`\Phi i` send the seam $`\rho = 0` in {lean}`s` into the seam $`\sigma = 0`, and let $`x_0 \in s`
+lie on the seam, with $`D\Phi_0(x_0)` invertible and positive transverse derivative
+$`\sigma(D\Phi_0(x_0)(v))` for some {lean}`v` with {lean}`ρ v = 1`. Then the limit and all eventual
+maps are charts with one common open source around {lean}`x₀`, which straddles the seam, and one
+common open target $`T` around {lean}`Φ₀ x₀`. Each chart maps the closed side $`0 \le \rho` onto the
+closed side $`0 \le \sigma` and the seam $`\rho = 0` onto the seam $`\sigma = 0`, in the sense of
+{name}`OpenPartialHomeomorph.IsImage`, and the inverse jets converge through order {lean}`n` on
+$`T`. -/
 theorem exists_openPartialHomeomorph_tendstoContDiffAt_symm_of_flatSeam [CompleteSpace E]
     {ι : Type*} {l : Filter ι} [l.NeBot] {n : ℕ∞}
     {ρ : E →L[ℝ] ℝ} {σ : F →L[ℝ] ℝ} {v x₀ : E} (hv : ρ v = 1)

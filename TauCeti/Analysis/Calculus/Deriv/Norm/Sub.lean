@@ -9,21 +9,25 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Slope
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-sided derivatives of the distance to a base point
 
-If a curve `f : ℝ → E` in a normed space has derivative `f'` at `a`, then the distance
-`t ↦ ‖f t - f a‖` from the base point `f a` is not differentiable at `a` in general (it behaves like
-`‖f'‖ |t - a|`), but it has one-sided derivatives there: `‖f'‖` from the right and `-‖f'‖` from
-the left. Each one-sided statement needs only the derivative of `f` from the same side.
+If a curve $`f : \mathbb{R} \to E` in a normed space has derivative $`f'` at $`a`, then the distance
+$`t \mapsto \|f t - f a\|` from the base point $`f(a)` is not differentiable at $`a` in general (it
+behaves like $`\|f'\| |t - a|`), but it has one-sided derivatives there: $`\|f'\|` from the right
+and $`-\|f'\|` from the left. Each one-sided statement needs only the derivative of $`f` from the
+same side.
 
 ## Main statements
 
-* `HasDerivWithinAt.hasDerivWithinAt_norm_sub_Ici`: if `f` has right derivative `f'` at `a`, the
-  right derivative of `t ↦ ‖f t - f a‖` at `a` is `‖f'‖`.
-* `HasDerivWithinAt.hasDerivWithinAt_norm_sub_Iic`: if `f` has left derivative `f'` at `a`, the
-  left derivative of `t ↦ ‖f t - f a‖` at `a` is `-‖f'‖`.
+* {forward}`HasDerivWithinAt.hasDerivWithinAt_norm_sub_Ici`: if $`f` has right derivative $`f'` at
+  $`a`, the right derivative of $`t \mapsto \|f t - f a\|` at $`a` is $`\|f'\|`.
+* {forward}`HasDerivWithinAt.hasDerivWithinAt_norm_sub_Iic`: if $`f` has left derivative $`f'` at
+  $`a`, the left derivative of $`t \mapsto \|f t - f a\|` at $`a` is $`-\|f'\|`.
 -/
 
 public section
@@ -34,8 +38,8 @@ namespace HasDerivWithinAt
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E} {f' : E} {a : ℝ}
 
-/-- If `f` has right derivative `f'` at `a`, the distance `‖f t - f a‖` from the base point has
-right derivative `‖f'‖` at `a`. -/
+/-- If {lean}`f` has right derivative {lean}`f'` at {lean}`a`, the distance $`\|f t - f a\|` from
+the base point has right derivative $`\|f'\|` at {lean}`a`. -/
 theorem hasDerivWithinAt_norm_sub_Ici (hf : HasDerivWithinAt f f' (Ici a) a) :
     HasDerivWithinAt (fun t => ‖f t - f a‖) ‖f'‖ (Ici a) a := by
   have h := (hasDerivWithinAt_iff_tendsto_slope.1 (hf.sub_const (f a))).norm
@@ -46,8 +50,8 @@ theorem hasDerivWithinAt_norm_sub_Ici (hf : HasDerivWithinAt f f' (Ici a) a) :
   simp only [slope_def_module, sub_self, norm_zero, sub_zero, norm_smul, Real.norm_eq_abs,
     abs_inv, abs_of_pos hts, smul_eq_mul]
 
-/-- If `f` has left derivative `f'` at `a`, the distance `‖f t - f a‖` from the base point has
-left derivative `-‖f'‖` at `a`. -/
+/-- If {lean}`f` has left derivative {lean}`f'` at {lean}`a`, the distance $`\|f t - f a\|` from the
+base point has left derivative $`-\|f'\|` at {lean}`a`. -/
 theorem hasDerivWithinAt_norm_sub_Iic (hf : HasDerivWithinAt f f' (Iic a) a) :
     HasDerivWithinAt (fun t => ‖f t - f a‖) (-‖f'‖) (Iic a) a := by
   have hg : HasDerivWithinAt (fun t => f (-t)) (-f') (Ici (-a)) (-a) := by

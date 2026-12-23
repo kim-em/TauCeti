@@ -11,21 +11,26 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Measure.Haar.Basic
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition.Radial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth radial mollifiers
 
-On a finite-dimensional real inner product space with an additive Haar measure `μ`, every ball
-`ball 0 R` carries a smooth nonnegative kernel of integral `1` whose value depends only on the
-norm and whose support is exactly the ball
-(`MeasureTheory.Measure.exists_contDiff_radial_mollifier`). The kernel is a normalisation of
-the radial cutoff `y ↦ smoothTransition (1 - ‖y‖ ^ 2 / R ^ 2)` of
-`Real.smoothTransition.contDiff_add_mul_norm_sub_sq`.
+On a finite-dimensional real inner product space with an additive Haar measure $`\mu`, every ball
+$`\operatorname{ball}(0, R)` carries a smooth nonnegative kernel of integral $`1` whose value
+depends only on the norm and whose support is exactly the ball
+({forward}`MeasureTheory.Measure.exists_contDiff_radial_mollifier`). The kernel is a normalisation
+of the radial cutoff
+{forward_lean (ns := Real)}`fun (y : EuclideanSpace ℝ (Fin 2)) => smoothTransition (1 - ‖y‖ ^ 2 / R ^ 2)`
+of {name}`Real.smoothTransition.contDiff_add_mul_norm_sub_sq`.
 
-The bumps `ContDiffBump` of Mathlib are built from a base bump chosen by an instance, which on a
-finite-dimensional inner product space need not be the radial one; arguments that average over
-spheres, such as the comparison of a mollification of a subharmonic function with the function
-itself, need the kernel to be radial and use these kernels instead.
+The bumps {name (scope := "Mathlib.Analysis.Calculus.BumpFunction.Basic")}`ContDiffBump` of
+Mathlib are built from a base bump chosen by an instance, which on a finite-dimensional inner
+product space need not be the radial one; arguments that average over spheres, such as the
+comparison of a mollification of a subharmonic function with the function itself, need the
+kernel to be radial and use these kernels instead.
 -/
 
 public section
@@ -38,9 +43,9 @@ open scoped ContDiff
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **Smooth radial mollifiers.** For every `R > 0` there is a smooth nonnegative function on `E`
-of integral `1` for `μ`, whose value at `y` depends only on `‖y‖` and whose support is
-`ball 0 R`; in particular it has compact support. -/
+/-- *Smooth radial mollifiers.* For every $`R > 0` there is a smooth nonnegative function on
+{lean}`E` of integral $`1` for {lean}`μ`, whose value at $`y` depends only on $`\|y\|` and whose
+support is {lean}`ball 0 R`; in particular it has compact support. -/
 theorem exists_contDiff_radial_mollifier (μ : Measure E) [μ.IsAddHaarMeasure] {R : ℝ}
     (hR : 0 < R) :
     ∃ ρ : E → ℝ, ContDiff ℝ ∞ ρ ∧ ρ.IsRadial ∧ (∀ y, 0 ≤ ρ y) ∧

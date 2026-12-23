@@ -9,18 +9,21 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Order.Interval.Set.Defs
 import TauCeti.Analysis.Calculus.ContDiff.Periodization
 import TauCeti.Analysis.Sobolev.Trace.Reflection.Seeley
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic extension of smooth functions from a strip
 
-A function `Cⁿ` on the closed strip `ℝ × [a, b]` and `1`-periodic in `x` there is the restriction
-of a function `Cⁿ` on the plane and `1`-periodic in `x` everywhere
-(`TauCeti.exists_contDiff_periodic_eqOn_univ_prod_Icc`). Seeley's extension across the two
-boundary lines (`TauCeti.HalfSpaceExtension.exists_contDiff_eqOn_prod_Icc`) is periodic in `x`
-over the heights `y ∈ [a, b]`, so it agrees there with its periodization
-(`TauCeti.exists_contDiff_eqOn_prod_univ_of_periodic`). The same holds for a family of such
-functions depending smoothly on a parameter in a normed space `E`, such as the time of an isotopy
-(`TauCeti.exists_contDiff_periodic_eqOn_univ_prod_univ_prod_Icc`).
+A function $`C^n` on the closed strip $`\mathbb{R} \times [a, b]` and $`1`-periodic in $`x` there is
+the restriction of a function $`C^n` on the plane and $`1`-periodic in $`x` everywhere
+({forward}`TauCeti.exists_contDiff_periodic_eqOn_univ_prod_Icc`). Seeley's extension across the two
+boundary lines ({name}`TauCeti.HalfSpaceExtension.exists_contDiff_eqOn_prod_Icc`) is periodic in
+$`x` over the heights $`y \in [a, b]`, so it agrees there with its periodization
+({name}`TauCeti.exists_contDiff_eqOn_prod_univ_of_periodic`). The same holds for a family of such
+functions depending smoothly on a parameter in a normed space $`E`, such as the time of an isotopy
+({forward}`TauCeti.exists_contDiff_periodic_eqOn_univ_prod_univ_prod_Icc`).
 -/
 
 public section
@@ -29,9 +32,10 @@ open Set
 
 namespace TauCeti
 
-/-- **Periodic extension from the strip, with a parameter.** A function on `E × (ℝ × ℝ)` which is
-`Cⁿ` on `E × (ℝ × [a, b])` and `1`-periodic in `x` there is the restriction of a function `Cⁿ`
-everywhere and `1`-periodic in `x` everywhere. -/
+/-- *Periodic extension from the strip, with a parameter.* A function on
+$`E \times (\mathbb{R} \times \mathbb{R})` which is $`C^n` on $`E \times (\mathbb{R} \times [a, b])`
+and $`1`-periodic in $`x` there is the restriction of a function $`C^n` everywhere and $`1`-periodic
+in $`x` everywhere. -/
 theorem exists_contDiff_periodic_eqOn_univ_prod_univ_prod_Icc {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     [CompleteSpace F] {n : ℕ∞} {f : E × (ℝ × ℝ) → F} {a b : ℝ}
@@ -60,9 +64,9 @@ theorem exists_contDiff_periodic_eqOn_univ_prod_univ_prod_Icc {E F : Type*}
   rw [hg'g ⟨⟨mem_univ _, hz.2.2⟩, mem_univ _⟩, Function.comp_apply]
   exact hgf ⟨mem_univ _, hz.2.2⟩
 
-/-- **Periodic extension from the strip.** A function `Cⁿ` on the closed strip `ℝ × [a, b]` and
-`1`-periodic in `x` there is the restriction of a function `Cⁿ` on the whole plane and `1`-periodic
-in `x` everywhere. -/
+/-- *Periodic extension from the strip.* A function $`C^n` on the closed strip
+$`\mathbb{R} \times [a, b]` and $`1`-periodic in $`x` there is the restriction of a function $`C^n`
+on the whole plane and $`1`-periodic in $`x` everywhere. -/
 theorem exists_contDiff_periodic_eqOn_univ_prod_Icc {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [CompleteSpace F] {n : ℕ∞} {f : ℝ × ℝ → F} {a b : ℝ}
     (hf : ContDiffOn ℝ n f (univ ×ˢ Icc a b))

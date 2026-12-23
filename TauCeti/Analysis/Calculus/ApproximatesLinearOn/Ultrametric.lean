@@ -10,23 +10,28 @@ public import Mathlib.Topology.MetricSpace.Ultra.Basic
 import Mathlib.Analysis.Normed.Group.Pointwise
 import Mathlib.Analysis.Normed.Group.Ultra
 import Mathlib.Topology.MetricSpace.Contracting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps approximating linear maps on ultrametric closed balls
 
-A map `g` approximating the identity on a closed ball `closedBall x r` of a complete ultrametric
-normed space, with a constant `c < 1`, maps that ball onto `closedBall (g x) r`: the inclusion is
-the strong triangle inequality, and every point of the target ball is reached by the contraction
-`y ↦ y - g y + w`. Composing with a linear equivalence `A`, a map approximating `A` on a closed
-ball maps it onto a translate of the linear image of a ball.
+A map $`g` approximating the identity on a closed ball $`\operatorname{closedBall}(x, r)` of a
+complete ultrametric normed space, with a constant $`c < 1`, maps that ball onto
+$`\operatorname{closedBall}(g(x), r)`: the inclusion is the strong triangle inequality, and every
+point of the target ball is reached by the contraction $`y \mapsto y - g y + w`. Composing with a
+linear equivalence $`A`, a map approximating $`A` on a closed ball maps it onto a translate of the
+linear image of a ball.
 
 ## Main results
 
-* `ApproximatesLinearOn.image_closedBall_eq_of_isUltrametricDist`: a map approximating the
-  identity on an ultrametric closed ball with constant `c < 1` maps it onto the closed ball of the
+* {forward}`ApproximatesLinearOn.image_closedBall_eq_of_isUltrametricDist`: a map approximating the
+  identity on an ultrametric closed ball with constant $`c < 1` maps it onto the closed ball of the
   same radius around the image of the centre.
-* `ApproximatesLinearOn.image_closedBall_eq_vadd_image_of_isUltrametricDist`: a map approximating
-  a linear equivalence `A` on an ultrametric closed ball maps it onto `f x +ᵥ A '' closedBall 0 r`.
+* {forward}`ApproximatesLinearOn.image_closedBall_eq_vadd_image_of_isUltrametricDist`: a map
+  approximating a linear equivalence $`A` on an ultrametric closed ball maps it onto
+  $`f(x) +_{v} A(\operatorname{closedBall}(0, r))`.
 -/
 
 public section
@@ -39,9 +44,10 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
 
 namespace ApproximatesLinearOn
 
-/-- **A map close to the identity on an ultrametric closed ball maps it onto a closed ball.** If
-`g` approximates the identity on `closedBall x r` with constant `c < 1`, in a complete ultrametric
-normed space, then `g` maps `closedBall x r` onto `closedBall (g x) r`. -/
+/-- *A map close to the identity on an ultrametric closed ball maps it onto a closed ball.* If
+{lean}`g` approximates the identity on {lean}`closedBall x r` with constant $`c < 1`, in a complete
+ultrametric normed space, then {lean}`g` maps {lean}`closedBall x r` onto
+{lean}`closedBall (g x) r`. -/
 theorem image_closedBall_eq_of_isUltrametricDist [IsUltrametricDist E] [CompleteSpace E]
     {g : E → E} {x : E} {r : ℝ} {c : ℝ≥0}
     (hg : ApproximatesLinearOn g (ContinuousLinearMap.id 𝕜 E) (closedBall x r) c) (hc : c < 1) :
@@ -84,10 +90,10 @@ theorem image_closedBall_eq_of_isUltrametricDist [IsUltrametricDist E] [Complete
   calc g y = g y + ((y : E) - g y + w - y) := by rw [h, sub_self, add_zero]
     _ = w := by abel
 
-/-- **The image of an ultrametric closed ball under a map close to a linear equivalence.** If `f`
-approximates a linear equivalence `A` on `closedBall x r`, in a complete ultrametric normed space,
-with a constant `c` such that `‖A⁻¹‖ c < 1`, then `f` maps `closedBall x r` onto
-`f x +ᵥ A '' closedBall 0 r`. -/
+/-- *The image of an ultrametric closed ball under a map close to a linear equivalence.* If
+{lean}`f` approximates a linear equivalence {lean}`A` on {lean}`closedBall x r`, in a complete
+ultrametric normed space, with a constant {lean}`c` such that $`\|A^{-1}\| c < 1`, then {lean}`f`
+maps {lean}`closedBall x r` onto {lean}`f x +ᵥ A '' closedBall 0 r`. -/
 theorem image_closedBall_eq_vadd_image_of_isUltrametricDist [IsUltrametricDist E]
     [CompleteSpace E] {f : E → F} {A : E ≃L[𝕜] F} {x : E} {r : ℝ} {c : ℝ≥0}
     (hf : ApproximatesLinearOn f (A : E →L[𝕜] F) (closedBall x r) c)

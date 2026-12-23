@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of functions whose squares sum to a constant
 
-If real functions `χᵢ` are differentiable at `x` and `∑ᵢ χᵢ²` is constant near `x`, then
-`∑ᵢ χᵢ(x) Dχᵢ(x) = ½ D(∑ᵢ χᵢ²)(x) = 0` (`TauCeti.sum_smul_fderiv_eq_zero_of_eventuallyEq`). This is
-the identity behind the cancellation of the first-order terms for square partitions of unity
-`∑ᵢ χᵢ² = 1`.
+If real functions $`\chi_i` are differentiable at $`x` and $`\sum_i \chi_i^2` is constant near $`x`,
+then $`\sum_i \chi_i(x) D\chi_i(x) = \frac{1}{2} D(\sum_i \chi_i^2)(x) = 0`
+({forward}`TauCeti.sum_smul_fderiv_eq_zero_of_eventuallyEq`). This is the identity behind the
+cancellation of the first-order terms for square partitions of unity $`\sum_i \chi_i^2 = 1`.
 -/
 
 public section
@@ -22,8 +25,8 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- If the squares of real functions `χᵢ`, differentiable at `x`, sum to a constant near `x`, then
-`∑ᵢ χᵢ(x) Dχᵢ(x) = 0`. -/
+/-- If the squares of real functions $`\chi_i`, differentiable at {lean}`x`, sum to a constant near
+{lean}`x`, then $`\sum_i \chi_i(x) D\chi_i(x) = 0`. -/
 theorem sum_smul_fderiv_eq_zero_of_eventuallyEq {E ι : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {s : Finset ι} {χ : ι → E → ℝ} {x : E}
     (hχ : ∀ i ∈ s, DifferentiableAt ℝ (χ i) x) {c : ℝ}

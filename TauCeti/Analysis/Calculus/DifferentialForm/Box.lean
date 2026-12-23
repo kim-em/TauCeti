@@ -11,39 +11,45 @@ public import TauCeti.MeasureTheory.Integral.DivergenceTheorem.Box
 import Mathlib.Analysis.Calculus.FDeriv.WithLp
 import TauCeti.Analysis.Calculus.DifferentialForm.Coordinates
 import TauCeti.MeasureTheory.Constructions.Pi.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stokes' theorem on a coordinate box
 
-Let `a ≤ b` in `ℝᵖ⁺¹`, so that `Icc a b = ∏ᵢ [aᵢ, bᵢ]` is a coordinate box, and read its points
-in Euclidean space `EuclideanSpace ℝ (Fin (p + 1))` through `toLp 2`. For a `p`-form `ω` on
-Euclidean space, evaluated on the standard basis `e₀, …, eₚ`, with coefficients
-`ωᵢ = ω(e₀, …, êᵢ, …, eₚ)`,
+Let $`a \le b` in $`\mathbb{R}^{p+1}`, so that $`\operatorname{Icc}(a, b) = \prod_i [a_i, b_i]` is a
+coordinate box, and read its points in Euclidean space
+{forward_lean}`EuclideanSpace ℝ (Fin (p + 1))` through $`\operatorname{toLp}(2)`. For a $`p`-form
+$`\omega` on Euclidean space, evaluated on the standard basis $`e_0, \ldots, e_p`, with coefficients
+$`\omega_i = \omega(e_0, \ldots, \hat{e}_i, \ldots, e_p)`,
 
-`∫_{[a, b]} dω(e₀, …, eₚ) = ∑ᵢ (-1)ⁱ (∫_{xᵢ = bᵢ} ωᵢ - ∫_{xᵢ = aᵢ} ωᵢ)`
+$`\int_{[a, b]} d\omega(e_0, \ldots, e_p) = \sum_i (-1)^i \left(\int_{x_i = b_i} \omega_i - \int_{x_i = a_i} \omega_i\right)`
 
-(`TauCeti.integral_extDeriv_toLp_Icc_off_countable`), where the faces `xᵢ = bᵢ` and `xᵢ = aᵢ` are
-parametrized by inserting `bᵢ`, respectively `aᵢ`, as the `i`-th coordinate of the points of the
-box `∏_{j ≠ i} [aⱼ, bⱼ]` of one dimension less. The right-hand side is the boundary flux
-`TauCeti.boxBoundarySum` of the signed coefficients `(-1)ⁱ ωᵢ`. This is Stokes'
-theorem for a box with the boundary orientation of the cubical boundary operator: the face
-`xᵢ = bᵢ` carries the sign `(-1)ⁱ` and the face `xᵢ = aᵢ` the sign `-(-1)ⁱ`.
+({forward}`TauCeti.integral_extDeriv_toLp_Icc_off_countable`), where the faces $`x_i = b_i` and
+$`x_i = a_i` are parametrized by inserting $`b_i`, respectively $`a_i`, as the $`i`-th coordinate of
+the points of the box $`\prod_{j \ne i} [a_j, b_j]` of one dimension less. The right-hand side is
+the boundary flux {name}`TauCeti.boxBoundarySum` of the signed coefficients $`(-1)^i \omega_i`. This
+is Stokes' theorem for a box with the boundary orientation of the cubical boundary operator: the
+face $`x_i = b_i` carries the sign $`(-1)^i` and the face $`x_i = a_i` the sign $`-(-1)^i`.
 
 The hypotheses follow Mathlib's divergence theorem
-`MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable`: continuity on the closed box,
-differentiability off a countable set in the open box and integrability of `dω` on the box.
-The exterior derivative on the standard basis is the divergence of the signed coefficients
-(`DifferentiableWithinAt.sum_fderivWithin_signedRemoveNth`), so Stokes' theorem is the divergence
-theorem applied to these coefficients.
+{name}`MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable`: continuity on the closed
+box, differentiability off a countable set in the open box and integrability of $`d\omega` on the
+box. The exterior derivative on the standard basis is the divergence of the signed coefficients
+({name}`DifferentiableWithinAt.sum_fderivWithin_signedRemoveNth`), so Stokes' theorem is the
+divergence theorem applied to these coefficients.
 
-The coordinate-space form is `TauCeti.integral_extDeriv_Icc_off_countable`; its Euclidean
-counterpart is obtained by linear pullback along `toLp 2`. The variants without `_off_countable`
-assume differentiability throughout the open box.
+The coordinate-space form is {forward}`TauCeti.integral_extDeriv_Icc_off_countable`; its Euclidean
+counterpart is obtained by linear pullback along $`\operatorname{toLp}(2)`. The variants
+{forward}`TauCeti.integral_extDeriv_Icc` and {forward}`TauCeti.integral_extDeriv_toLp_Icc`, without
+the countable exceptional set, assume differentiability throughout the open box.
 
 ## References
 
-* M. Spivak, *Calculus on Manifolds*, Chapter 4 (Stokes' theorem for the standard cube, with the
-  boundary orientation `∑ᵢ ∑_α (-1)^{i + α} I_{(i, α)}`, coordinates counted from one there).
+* M. Spivak, _Calculus on Manifolds_, Chapter 4 (Stokes' theorem for the standard cube, with the
+  boundary orientation $`\sum_i \sum_\alpha (-1)^{i + \alpha} I_{(i, \alpha)}`, coordinates counted
+  from one there).
 -/
 
 public section
@@ -54,12 +60,12 @@ namespace TauCeti
 
 variable {p : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Stokes' theorem on a coordinate box.** For `a ≤ b` and a `p`-form `ω` on
-`Fin (p + 1) → ℝ` which is continuous on the box `Icc a b`, differentiable in its
-interior outside a countable exceptional set and has integrable exterior derivative on it,
-the integral of `dω` on the standard basis
-over the box is the boundary flux of the signed coefficients `(-1)ⁱ ω(e₀, …, êᵢ, …, eₚ)`: the sum
-over `i` of their integrals over the face `xᵢ = bᵢ` minus those over the face `xᵢ = aᵢ`. -/
+/-- *Stokes' theorem on a coordinate box.* For $`a \le b` and a {lean}`p`-form {lean}`ω` on
+{lean}`Fin (p + 1) → ℝ` which is continuous on the box {lean}`Icc a b`, differentiable in its
+interior outside a countable exceptional set and has integrable exterior derivative on it, the
+integral of $`d\omega` on the standard basis over the box is the boundary flux of the signed
+coefficients $`(-1)^i \omega(e_0, \ldots, \hat{e}_i, \ldots, e_p)`: the sum over $`i` of their
+integrals over the face $`x_i = b_i` minus those over the face $`x_i = a_i`. -/
 theorem integral_extDeriv_Icc_off_countable {a b : Fin (p + 1) → ℝ} (hab : a ≤ b)
     {ω : (Fin (p + 1) → ℝ) → (Fin (p + 1) → ℝ) [⋀^Fin p]→L[ℝ] F}
     (hc : ContinuousOn ω (Icc a b))
@@ -112,7 +118,7 @@ theorem integral_extDeriv_Icc {a b : Fin (p + 1) → ℝ} (hab : a ≤ b)
         (-1 : ℝ) ^ (i : ℕ) • ω x (i.removeNth fun j ↦ (Pi.single j 1 : Fin (p + 1) → ℝ)) :=
   integral_extDeriv_Icc_off_countable hab hc countable_empty (fun x hx ↦ hd x hx.1) hi
 
-/-- Stokes' theorem for Euclidean forms, read in coordinate space through `toLp 2`, with a
+/-- Stokes' theorem for Euclidean forms, read in coordinate space through {lean}`toLp 2`, with a
 countable exceptional set for differentiability. -/
 theorem integral_extDeriv_toLp_Icc_off_countable {a b : Fin (p + 1) → ℝ} (hab : a ≤ b)
     {ω : EuclideanSpace ℝ (Fin (p + 1)) → EuclideanSpace ℝ (Fin (p + 1)) [⋀^Fin p]→L[ℝ] F}

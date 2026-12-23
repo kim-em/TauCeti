@@ -9,15 +9,18 @@ public import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Analysis.Calculus.ContDiff.Approximation
 import TauCeti.Order.Interval.Set.Piecewise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Closing a piecewise-`C¹` arc through an open set
+# Closing a piecewise-$`C^1` arc through an open set
 
-A piecewise-`C¹` arc `γ` on `[a, b]` whose end `γ b` is joined to its start `γ a` by a path in an
-open set `U` closes up to a piecewise-`C¹` closed curve on `[a, b + 1]` that follows `γ` on `[a, b]`
-and returns through `U` on `[b, b + 1]`
-(`TauCeti.IsPiecewiseC1On.exists_isPiecewiseC1On_eqOn_mapsTo_of_joinedIn`). The return leg is a
-smooth curve inside `U` (`JoinedIn.exists_contDiff_mapsTo`), run after `γ`.
+A piecewise-$`C^1` arc $`\gamma` on $`[a, b]` whose end $`\gamma b` is joined to its start
+$`\gamma a` by a path in an open set $`U` closes up to a piecewise-$`C^1` closed curve on
+$`[a, b + 1]` that follows $`\gamma` on $`[a, b]` and returns through $`U` on $`[b, b + 1]`
+({forward}`TauCeti.IsPiecewiseC1On.exists_isPiecewiseC1On_eqOn_mapsTo_of_joinedIn`). The return leg
+is a smooth curve inside $`U` ({name}`JoinedIn.exists_contDiff_mapsTo`), run after $`\gamma`.
 
 Closing an arc this way, through the complement of a set the arc meets, is how winding numbers
 detect that the two ends of the arc lie in different components of that complement.
@@ -31,9 +34,10 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {γ : ℝ → E} {a b : ℝ} {U : Set E}
 
-/-- **Closing a piecewise-`C¹` arc through an open set.** If `γ` is piecewise `C¹` on `[a, b]` and
-its end `γ b` is joined to its start `γ a` by a path in an open set `U`, there is a piecewise-`C¹`
-closed curve `Γ` on `[a, b + 1]` that agrees with `γ` on `[a, b]` and maps `[b, b + 1]` into `U`. -/
+/-- *Closing a piecewise-$`C^1` arc through an open set.* If {lean}`γ` is piecewise $`C^1` on
+$`[a, b]` and its end {lean}`γ b` is joined to its start {lean}`γ a` by a path in an open set
+{lean}`U`, there is a piecewise-$`C^1` closed curve $`\Gamma` on $`[a, b + 1]` that agrees with
+{lean}`γ` on $`[a, b]` and maps $`[b, b + 1]` into {lean}`U`. -/
 theorem IsPiecewiseC1On.exists_isPiecewiseC1On_eqOn_mapsTo_of_joinedIn (hγ : IsPiecewiseC1On γ a b)
     (hU : IsOpen U) (hj : JoinedIn U (γ b) (γ a)) :
     ∃ Γ : ℝ → E, IsPiecewiseC1On Γ a (b + 1) ∧ Γ a = Γ (b + 1) ∧ EqOn Γ γ (Icc a b) ∧

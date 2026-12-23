@@ -9,23 +9,26 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import Mathlib.Topology.Instances.Matrix
 import TauCeti.Analysis.Calculus.ContDiff.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuity of the coordinate `2`-jet of a family of bilinear forms
+# Continuity of the coordinate $`2`-jet of a family of bilinear forms
 
 If a family of bilinear-form valued maps agrees, on an open set of parameter-point pairs, with
-`C^2` coefficients in a basis, then its Gram matrix and its first and second derivatives in the
-point variable are continuous there (`Module.Basis.continuousAt_jets_of_eqOn_contDiffOn`).
+$`C^2` coefficients in a basis, then its Gram matrix and its first and second derivatives in the
+point variable are continuous there ({forward}`Module.Basis.continuousAt_jets_of_eqOn_contDiffOn`).
 -/
 
 public section
 
 open Filter Topology
 
-/-- **Continuity of the coordinate `2`-jet of a family of bilinear forms.** If a family `K` of
-bilinear-form valued maps on `W` agrees on an open set `V` of parameter-point pairs with the
-`C^2` coefficients `F i j` in a basis `b`, then its Gram matrix and its first and second
-derivatives in the point variable are continuous at any point of `V`. -/
+/-- *Continuity of the coordinate $`2`-jet of a family of bilinear forms.* If a family {lean}`K` of
+bilinear-form valued maps on {lean}`W` agrees on an open set {lean}`V` of parameter-point pairs with
+the $`C^2` coefficients $`F(i, j)` in a basis {lean}`b`, then its Gram matrix and its first and
+second derivatives in the point variable are continuous at any point of {lean}`V`. -/
 theorem Module.Basis.continuousAt_jets_of_eqOn_contDiffOn {𝕜 P W ι : Type*}
     [NontriviallyNormedField 𝕜] [NormedAddCommGroup P] [NormedSpace 𝕜 P] [NormedAddCommGroup W]
     [NormedSpace 𝕜 W] [Fintype ι] [DecidableEq ι]

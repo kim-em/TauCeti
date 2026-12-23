@@ -10,28 +10,30 @@ import TauCeti.Analysis.Calculus.FDeriv.Comp
 public import TauCeti.RepresentationTheory.Continuous.RightInverse
 import TauCeti.Topology.OpenPartialHomeomorph.MulAction
 
+set_option doc.verso true
+
 /-!
 # Equivariant straightening of invariant defining functions
 
-Let a finite group act linearly on a Banach space, and let `r` be a smooth invariant map to a
-finite-dimensional space, vanishing at the origin with surjective derivative `q`. There is a
-smooth equivariant local coordinate change `e`, tangent to the identity, such that `q ∘ e = r`.
-Both domains of the coordinate change are invariant. In particular, when the components of `r`
-are labelled boundary defining functions, their inequalities and zero sets become the linear
-inequalities and zero sets of the same labelled components of `q`.
+Let a finite group act linearly on a Banach space, and let $`r` be a smooth invariant map to a
+finite-dimensional space, vanishing at the origin with surjective derivative $`q`. There is a smooth
+equivariant local coordinate change $`e`, tangent to the identity, such that $`q \circ e = r`. Both
+domains of the coordinate change are invariant. In particular, when the components of $`r` are
+labelled boundary defining functions, their inequalities and zero sets become the linear
+inequalities and zero sets of the same labelled components of $`q`.
 
 Only invariance near the origin is required. Thus the construction can be applied after
 linearizing a smooth finite action in a Bochner chart. The construction retains all group
 elements, including ineffective ones.
 
-The construction averages a right inverse `s` of `q` and applies the inverse function theorem
-to `y ↦ y + s (r y - q y)`.
+The construction averages a right inverse $`s` of $`q` and applies the inverse function theorem
+to $`y \mapsto y + s(r(y) - q(y))`.
 
 ## References
 
-* S. Bochner, *Compact groups of differentiable transformations*, Ann. of Math. (2) 46 (1945),
+* S. Bochner, _Compact groups of differentiable transformations_, Ann. of Math. (2) 46 (1945),
   372–381, for finite-group averaging in local coordinates.
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 4.12, for submersion
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 4.12, for submersion
   coordinates.
 -/
 
@@ -48,9 +50,9 @@ variable {𝕜 G E F : Type*} [RCLike 𝕜] [Group G] [Finite G]
   {n : WithTop ℕ∞}
 
 omit [CompleteSpace E] in
-/-- The map `y ↦ y + s (r y - q y)` for an averaged right inverse `s` of `q` is `C^n` on `U`,
-fixes `0`, is tangent to the identity there, satisfies `q ∘ f = r`, and commutes with the group
-action wherever `r` is invariant. -/
+/-- The map $`y \mapsto y + s(r(y) - q(y))` for an averaged right inverse $`s` of {lean}`q` is
+$`C^n` on {lean}`U`, fixes $`0`, is tangent to the identity there, satisfies $`q \circ f = r`, and
+commutes with the group action wherever {lean}`r` is invariant. -/
 private theorem exists_map_straightening (ρ : ContRepresentation 𝕜 G E)
     {r : E → F} {q : E →L[𝕜] F} {U : Set E}
     (hr : ContDiffOn 𝕜 n r U) (hr0 : r 0 = 0) (hd : HasFDerivAt r q 0)
@@ -81,10 +83,10 @@ private theorem exists_map_straightening (ρ : ContRepresentation 𝕜 G E)
     simp only [ContinuousLinearMap.comp_apply] at hqg
     simp [hri, hqg, map_add, hsfix]
 
-/-- **Equivariant submersion coordinates.** A locally invariant `C^n` map vanishing at zero,
-with surjective derivative `q`, can be straightened to `q` by an equivariant local coordinate
-change tangent to the identity. Its source lies in the prescribed open set `U`, both source
-and target are invariant, and both directions are `C^n` on their entire domains. -/
+/-- *Equivariant submersion coordinates.* A locally invariant $`C^n` map vanishing at zero, with
+surjective derivative {lean}`q`, can be straightened to {lean}`q` by an equivariant local coordinate
+change tangent to the identity. Its source lies in the prescribed open set {lean}`U`, both source
+and target are invariant, and both directions are $`C^n` on their entire domains. -/
 theorem exists_equivariant_straightening (ρ : ContRepresentation 𝕜 G E)
     {r : E → F} {q : E →L[𝕜] F} {U : Set E}
     (hr : ContDiffOn 𝕜 n r U) (hU : IsOpen U) (h0U : (0 : E) ∈ U)

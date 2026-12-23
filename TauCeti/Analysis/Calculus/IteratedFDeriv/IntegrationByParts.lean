@@ -8,33 +8,38 @@ module
 public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 public import TauCeti.Analysis.Calculus.IteratedFDeriv.DirectionList
 import TauCeti.Analysis.Calculus.LineDeriv.IntegrationByParts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated integration by parts along a list of directions
 
-On a finite-dimensional real normed space `E` equipped with an additive Haar measure `μ`,
-integrating `B (f x) (iteratedFDerivAlong ℝ vs g x)` by parts along a list `vs` of directions
-moves the derivatives onto `f` in the reversed order with sign `(-1) ^ vs.length`:
+On a finite-dimensional real normed space $`E` equipped with an additive Haar measure $`\mu`,
+integrating $`B(f(x), \operatorname{iteratedFDerivAlong}(\mathbb{R}, vs, g, x))` by parts along a
+list $`vs` of directions moves the derivatives onto $`f` in the reversed order with sign
+$`(-1)^{\operatorname{length}(vs)}`:
 
-`∫ x, B (f x) (iteratedFDerivAlong ℝ vs g x) ∂μ =
-  (-1 : ℝ) ^ vs.length • ∫ x, B (iteratedFDerivAlong ℝ vs.reverse f x) (g x) ∂μ`.
+$`\int B(f(x), \operatorname{iteratedFDerivAlong}(\mathbb{R}, vs, g, x))\, d\mu = (-1)^{\operatorname{length}(vs)} \cdot \int B(\operatorname{iteratedFDerivAlong}(\mathbb{R}, \operatorname{reverse}(vs), f, x), g(x))\, d\mu`.
 
-Here `g` is `C^{vs.length}` with compact support, while `f` is only assumed to be `C^{vs.length}`
-at the points of `tsupport g`. Requiring smoothness of `f` only at points of the compact support
-of the test function `g` makes the formula directly applicable to locally smooth functions on open
-domains, as used for averaged Taylor polynomials and higher-order weak derivatives.
+Here $`g` is $`C^{\operatorname{length}(vs)}` with compact support, while $`f` is only assumed to be
+$`C^{\operatorname{length}(vs)}` at the points of $`\operatorname{tsupport}(g)`. Requiring
+smoothness of $`f` only at points of the compact support of the test function $`g` makes the formula
+directly applicable to locally smooth functions on open domains, as used for averaged Taylor
+polynomials and higher-order weak derivatives.
 
 ## Main results
 
-* `TauCeti.integral_bilinear_iteratedFDerivAlong_eq`: iterated integration by parts for a
-  continuous bilinear pairing against a compactly supported test map `g`, requiring `f` to be
-  `C^{vs.length}` at each point of `tsupport g`.
-* `TauCeti.integral_smul_iteratedFDerivAlong_eq`, `TauCeti.integral_mul_iteratedFDerivAlong_eq`:
-  specializations to scalar multiplication and multiplication over a normed `ℝ`-algebra `𝕜`.
-* `TauCeti.setIntegral_bilinear_iteratedFDerivAlong_eq`,
-  `TauCeti.setIntegral_smul_iteratedFDerivAlong_eq`,
-  `TauCeti.setIntegral_mul_iteratedFDerivAlong_eq`: set-integral forms on any domain `s` containing
-  `tsupport g`.
+* {forward}`TauCeti.integral_bilinear_iteratedFDerivAlong_eq`: iterated integration by parts for a
+  continuous bilinear pairing against a compactly supported test map $`g`, requiring $`f` to be
+  $`C^{\operatorname{length}(vs)}` at each point of $`\operatorname{tsupport}(g)`.
+* {forward}`TauCeti.integral_smul_iteratedFDerivAlong_eq`,
+  {forward}`TauCeti.integral_mul_iteratedFDerivAlong_eq`: specializations to scalar multiplication
+  and multiplication over a normed $`\mathbb{R}`-algebra $`\mathbb{k}`.
+* {forward}`TauCeti.setIntegral_bilinear_iteratedFDerivAlong_eq`,
+  {forward}`TauCeti.setIntegral_smul_iteratedFDerivAlong_eq`,
+  {forward}`TauCeti.setIntegral_mul_iteratedFDerivAlong_eq`: set-integral forms on any domain $`s`
+  containing $`\operatorname{tsupport}(g)`.
 -/
 
 public section
@@ -54,10 +59,11 @@ variable {E V V' W : Type*}
   [NormedAddCommGroup W] [NormedSpace ℝ W]
   {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **Iterated integration by parts along a list of directions.** If `g` is `C^{vs.length}` with
-compact support and `f` is `C^{vs.length}` at every point of `tsupport g`, then
-`∫ x, B (f x) (iteratedFDerivAlong ℝ vs g x) ∂μ =
-  (-1) ^ vs.length • ∫ x, B (iteratedFDerivAlong ℝ vs.reverse f x) (g x) ∂μ`. -/
+/-- *Iterated integration by parts along a list of directions.* If {lean}`g` is
+$`C^{\operatorname{length}(vs)}` with compact support and {lean}`f` is
+$`C^{\operatorname{length}(vs)}` at every point of {lean}`tsupport g`, then
+{lean}`∫ x, B (f x) (iteratedFDerivAlong ℝ vs g x) ∂μ = (-1) ^ vs.length • ∫ x, B (iteratedFDerivAlong ℝ vs.reverse f x) (g x) ∂μ`.
+-/
 theorem integral_bilinear_iteratedFDerivAlong_eq
     (B : V →L[ℝ] V' →L[ℝ] W) (vs : List E) {f : E → V} {g : E → V'}
     (hf : ∀ x ∈ tsupport g, ContDiffAt ℝ vs.length f x)
@@ -87,7 +93,7 @@ theorem integral_bilinear_iteratedFDerivAlong_eq
       rw [List.reverse_cons, iteratedFDerivAlong_append_singleton]
     simp only [hrev, List.length_cons, pow_succ']
 
-/-- Scalar-multiplication form of `integral_bilinear_iteratedFDerivAlong_eq`. -/
+/-- Scalar-multiplication form of {name}`integral_bilinear_iteratedFDerivAlong_eq`. -/
 theorem integral_smul_iteratedFDerivAlong_eq
     {𝕜 : Type*} [NormedRing 𝕜] [NormedAlgebra ℝ 𝕜] [Module 𝕜 V] [IsBoundedSMul 𝕜 V]
     [IsScalarTower ℝ 𝕜 V]
@@ -99,7 +105,7 @@ theorem integral_smul_iteratedFDerivAlong_eq
   simpa only [ContinuousLinearMap.lsmul_apply] using
     integral_bilinear_iteratedFDerivAlong_eq (ContinuousLinearMap.lsmul ℝ 𝕜) vs hf hg hsupp
 
-/-- Scalar-product form of `integral_bilinear_iteratedFDerivAlong_eq`. -/
+/-- Scalar-product form of {name}`integral_bilinear_iteratedFDerivAlong_eq`. -/
 theorem integral_mul_iteratedFDerivAlong_eq
     {𝕜 : Type*} [NormedRing 𝕜] [NormedAlgebra ℝ 𝕜]
     (vs : List E) {f g : E → 𝕜}
@@ -110,8 +116,8 @@ theorem integral_mul_iteratedFDerivAlong_eq
   simpa only [ContinuousLinearMap.mul_apply', Algebra.smul_def, map_pow, map_neg, map_one] using
     integral_bilinear_iteratedFDerivAlong_eq (ContinuousLinearMap.mul ℝ 𝕜) vs hf hg hsupp
 
-/-- Set-integral form of `integral_bilinear_iteratedFDerivAlong_eq` over any set `s` containing
-`tsupport g`. -/
+/-- Set-integral form of {name}`integral_bilinear_iteratedFDerivAlong_eq` over any set {lean}`s`
+containing {lean}`tsupport g`. -/
 theorem setIntegral_bilinear_iteratedFDerivAlong_eq
     (B : V →L[ℝ] V' →L[ℝ] W) (vs : List E) {f : E → V} {g : E → V'} {s : Set E}
     (hf : ∀ x ∈ tsupport g, ContDiffAt ℝ vs.length f x)
@@ -125,8 +131,8 @@ theorem setIntegral_bilinear_iteratedFDerivAlong_eq
       simp [image_eq_zero_of_notMem_tsupport fun h ↦ hxs (hs h)]]
   exact integral_bilinear_iteratedFDerivAlong_eq B vs hf hg hsupp
 
-/-- Set-integral scalar-multiplication form of `integral_bilinear_iteratedFDerivAlong_eq` over any
-set `s` containing `tsupport g`. -/
+/-- Set-integral scalar-multiplication form of {name}`integral_bilinear_iteratedFDerivAlong_eq` over
+any set {lean}`s` containing {lean}`tsupport g`. -/
 theorem setIntegral_smul_iteratedFDerivAlong_eq
     {𝕜 : Type*} [NormedRing 𝕜] [NormedAlgebra ℝ 𝕜] [Module 𝕜 V] [IsBoundedSMul 𝕜 V]
     [IsScalarTower ℝ 𝕜 V]
@@ -138,8 +144,8 @@ theorem setIntegral_smul_iteratedFDerivAlong_eq
   simpa only [ContinuousLinearMap.lsmul_apply] using
     setIntegral_bilinear_iteratedFDerivAlong_eq (ContinuousLinearMap.lsmul ℝ 𝕜) vs hf hg hsupp hs
 
-/-- Set-integral scalar-product form of `integral_bilinear_iteratedFDerivAlong_eq` over any set `s`
-containing `tsupport g`. -/
+/-- Set-integral scalar-product form of {name}`integral_bilinear_iteratedFDerivAlong_eq` over any
+set {lean}`s` containing {lean}`tsupport g`. -/
 theorem setIntegral_mul_iteratedFDerivAlong_eq
     {𝕜 : Type*} [NormedRing 𝕜] [NormedAlgebra ℝ 𝕜]
     (vs : List E) {f g : E → 𝕜} {s : Set E}

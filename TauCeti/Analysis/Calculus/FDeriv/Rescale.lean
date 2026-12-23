@@ -9,27 +9,30 @@ public import Mathlib.Analysis.Calculus.FDeriv.Basic
 
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Normed.Module.Seminorm.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling a map to its derivative
 
-The maps `v ↦ t⁻¹ • (f (t • v) - f 0)` extend at `t = 0` by the derivative of `f` at the
-origin. The extension is jointly continuous at every `(0, v)` under mere differentiability
-at the origin, not only separately continuous in the two variables. On a small ball, all
-rescalings with `‖t‖ ≤ 1` satisfy one linear norm bound. These facts allow local coordinate
-changes to be deformed to their linearizations without leaving a prescribed neighborhood.
+The maps $`v \mapsto t^{-1} \cdot (f (t \cdot v) - f 0)` extend at $`t = 0` by the derivative of
+$`f` at the origin. The extension is jointly continuous at every $`(0, v)` under mere
+differentiability at the origin, not only separately continuous in the two variables. On a small
+ball, all rescalings with $`\|t\| \le 1` satisfy one linear norm bound. These facts allow local
+coordinate changes to be deformed to their linearizations without leaving a prescribed neighborhood.
 
-The continuity proof uses `HasFDerivWithinAt.lim`, the rescaled-difference characterization
+The continuity proof uses {name}`HasFDerivWithinAt.lim`, the rescaled-difference characterization
 of the derivative in Mathlib.
 
-For a family of maps `f p` over a parameter space, differentiable near the origin with
-derivatives jointly continuous in the parameter and the point, the differences `f p y - f p 0`
-are jointly continuous (`TauCeti.continuousOn_sub_apply_zero_family`), the rescalings are jointly
-continuous in the parameter as well (`TauCeti.continuousOn_derivativeRescale_family`), and over a
-compact parameter space one linear bound and one radius serve the whole family
-(`TauCeti.exists_forall_norm_derivativeRescale_le_family`). All three rest on the mean value
-inequality, which bounds the distance of a rescaling from a fixed linear map by the oscillation
-of the derivatives along a segment (`TauCeti.norm_derivativeRescale_sub_le`).
+For a family of maps $`f(p)` over a parameter space, differentiable near the origin with derivatives
+jointly continuous in the parameter and the point, the differences $`f(p)(y) - f(p)(0)` are jointly
+continuous ({forward}`TauCeti.continuousOn_sub_apply_zero_family`), the rescalings are jointly
+continuous in the parameter as well ({forward}`TauCeti.continuousOn_derivativeRescale_family`), and
+over a compact parameter space one linear bound and one radius serve the whole family
+({forward}`TauCeti.exists_forall_norm_derivativeRescale_le_family`). All three rest on the mean
+value inequality, which bounds the distance of a rescaling from a fixed linear map by the
+oscillation of the derivatives along a segment ({forward}`TauCeti.norm_derivativeRescale_sub_le`).
 -/
 
 open Function Metric
@@ -43,8 +46,9 @@ namespace TauCeti
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The rescaled difference of `f` at the origin, extended at scale zero by a continuous
-linear map `A`. When `A` is the derivative, this extension is jointly continuous at scale zero. -/
+/-- The rescaled difference of {lean}`f` at the origin, extended at scale zero by a continuous
+linear map {lean}`A`. When {lean}`A` is the derivative, this extension is jointly continuous at
+scale zero. -/
 noncomputable def derivativeRescale (f : E → F) (A : E →L[𝕜] F) (t : 𝕜) (v : E) : F := by
   classical
   exact if t = 0 then A v else t⁻¹ • (f (t • v) - f 0)
@@ -142,7 +146,7 @@ theorem _root_.HasFDerivAt.exists_norm_derivativeRescale_le
       _ ≤ max C (‖A‖ + 1) * ‖v‖ :=
         mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg v)
 
-/-- Small rescaled balls stay in any prescribed target neighborhood, uniformly for `‖t‖ ≤ 1`.
+/-- Small rescaled balls stay in any prescribed target neighborhood, uniformly for $`\|t\| \le 1`.
 The original small ball can simultaneously be confined to a prescribed source neighborhood. -/
 theorem _root_.HasFDerivAt.exists_derivativeRescale_closedBall_subset
     (hf : HasFDerivAt f A 0) {U : Set E} (hU : U ∈ 𝓝 0) {V : Set F} (hV : V ∈ 𝓝 0) :
@@ -173,8 +177,9 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- If the derivatives of `f` along the segment from `0` to `t • v` stay within `C` of a
-continuous linear map `φ`, the rescaling differs from `φ` by at most `C ‖v‖` at `v`. -/
+/-- If the derivatives of {lean}`f` along the segment from $`0` to $`t \cdot v` stay within
+{lean}`C` of a continuous linear map {lean}`φ`, the rescaling differs from {lean}`φ` by at most
+$`C \|v\|` at {lean}`v`. -/
 theorem norm_derivativeRescale_sub_le {f : E → F} {D : E → E →L[ℝ] F} {φ : E →L[ℝ] F} {C : ℝ}
     {t : ℝ} {v : E} (hf : ∀ z ∈ segment ℝ 0 (t • v), HasFDerivAt f (D z) z)
     (hC : ∀ z ∈ segment ℝ 0 (t • v), ‖D z - φ‖ ≤ C) :
@@ -197,8 +202,8 @@ theorem norm_derivativeRescale_sub_le {f : E → F} {D : E → E →L[ℝ] F} {�
 variable {P : Type*} [TopologicalSpace P] {f : P → E → F} {D : P → E → E →L[ℝ] F} {r : ℝ}
 
 /-- At scale zero, the rescalings of the family tend to the derivative at the origin, uniformly
-in the parameter: the derivatives along the short segment from `0` to `t • v` stay close to
-`D p₀ 0` for `p` near `p₀`. -/
+in the parameter: the derivatives along the short segment from $`0` to $`t \cdot v` stay close to
+{lean}`D p₀ 0` for $`p` near {lean}`p₀`. -/
 private theorem tendsto_derivativeRescale_family_zero
     (hf : ∀ p, ∀ y ∈ ball (0 : E) r, HasFDerivAt (f p) (D p y) y)
     (hD : ContinuousOn (uncurry D) (univ ×ˢ ball 0 r)) {p₀ : P} {v₀ : E}
@@ -252,10 +257,10 @@ private theorem tendsto_derivativeRescale_family_zero
         nlinarith [norm_nonneg v]
     _ = ε := add_halves ε
 
-/-- The differences `f p y - f p 0` of a family differentiable on the ball of radius `r`, with
-derivatives jointly continuous in the parameter and the point, are jointly continuous: the mean
-value inequality bounds `(f p - f p₀) y - (f p - f p₀) 0` by the distance of the derivatives of
-`f p` and `f p₀` along the segment from `0` to `y`, which is small uniformly on that compact
+/-- The differences $`f(p)(y) - f(p)(0)` of a family differentiable on the ball of radius {lean}`r`,
+with derivatives jointly continuous in the parameter and the point, are jointly continuous: the mean
+value inequality bounds $`(f p - f p_0) y - (f p - f p_0) 0` by the distance of the derivatives of
+$`f(p)` and $`f p_0` along the segment from $`0` to $`y`, which is small uniformly on that compact
 segment. -/
 theorem continuousOn_sub_apply_zero_family
     (hf : ∀ p, ∀ y ∈ ball (0 : E) r, HasFDerivAt (f p) (D p y) y)
@@ -316,10 +321,10 @@ theorem continuousOn_sub_apply_zero_family
     _ ≤ η * ‖q.2‖ := hb
     _ < ε := by nlinarith [norm_nonneg q.2]
 
-/-- **Rescaling a family to its derivatives.** Let `f p` be a family of maps, differentiable on
-the ball of radius `r` with derivatives `D p y` jointly continuous in `p` and `y`. Then the
-rescalings `derivativeRescale (f p) (D p 0) t v` are jointly continuous in `p`, the scale `t`
-with `‖t‖ ≤ 1`, and `v` in the ball, including at scale zero. -/
+/-- *Rescaling a family to its derivatives.* Let $`f(p)` be a family of maps, differentiable on the
+ball of radius {lean}`r` with derivatives $`D(p)(y)` jointly continuous in $`p` and $`y`. Then the
+rescalings {name}`derivativeRescale` of $`f(p)`, $`D(p)(0)`, $`t` and $`v` are jointly continuous in
+$`p`, the scale $`t` with $`\|t\| \le 1`, and $`v` in the ball, including at scale zero. -/
 theorem continuousOn_derivativeRescale_family
     (hf : ∀ p, ∀ y ∈ ball (0 : E) r, HasFDerivAt (f p) (D p y) y)
     (hD : ContinuousOn (uncurry D) (univ ×ˢ ball 0 r)) :
@@ -352,10 +357,10 @@ theorem continuousOn_derivativeRescale_family
     |>.preimage_mem_nhds (compl_singleton_mem_nhds ht0))] with q hq
   exact derivativeRescale_of_ne_zero _ _ hq _
 
-/-- **One linear bound for a compact family of rescalings.** Over a compact parameter space, a
-family of maps differentiable on the ball of radius `r`, with derivatives jointly continuous in
-the parameter and the point, has one bound `L` on the derivatives at the origin and one radius
-`ρ` such that every rescaling with `‖t‖ ≤ 1` is bounded by `L ‖v‖` for `‖v‖ < ρ`. -/
+/-- *One linear bound for a compact family of rescalings.* Over a compact parameter space, a family
+of maps differentiable on the ball of radius {lean}`r`, with derivatives jointly continuous in the
+parameter and the point, has one bound $`L` on the derivatives at the origin and one radius $`\rho`
+such that every rescaling with $`\|t\| \le 1` is bounded by $`L \|v\|` for $`\|v\| < \rho`. -/
 theorem exists_forall_norm_derivativeRescale_le_family [CompactSpace P] (hr : 0 < r)
     (hf : ∀ p, ∀ y ∈ ball (0 : E) r, HasFDerivAt (f p) (D p y) y)
     (hD : ContinuousOn (uncurry D) (univ ×ˢ ball 0 r)) :

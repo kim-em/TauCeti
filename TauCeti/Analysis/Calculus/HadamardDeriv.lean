@@ -10,39 +10,46 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 import Mathlib.Topology.Sequences
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hadamard derivatives
 
-A map `φ : D → F` between real normed spaces is *Hadamard differentiable* at `θ`, within a
-domain `dom ⊆ D` and tangentially to a set `D₀ ⊆ D`, with derivative a continuous linear map
-`φ' : D →L[ℝ] F`, if `θ ∈ dom` and
+A map $`\varphi : D \to F` between real normed spaces is _Hadamard differentiable_ at $`\theta`,
+within a domain $`\operatorname{dom} \subseteq D` and tangentially to a set $`D_0 \subseteq D`, with
+derivative a continuous linear map $`\varphi' : D \to F` over $`\mathbb{R}`, if
+$`\theta \in \operatorname{dom}` and
 
-  `(φ(θ + tₙ hₙ) - φ(θ)) / tₙ → φ'(h)`
+  $`(\varphi(\theta + t_n h_n) - \varphi(\theta)) / t_n \to \varphi'(h)`
 
-whenever `tₙ > 0`, `tₙ → 0`, `hₙ → h ∈ D₀` and `θ + tₙ hₙ ∈ dom` for all `n`
-(`TauCeti.HasHadamardDerivWithinAt`). This is the notion of differentiability behind the
-functional delta method of asymptotic statistics: it is weaker than Fréchet differentiability
-in infinite dimensions, and still has a chain rule.
+whenever $`t_n > 0`, $`t_n \to 0`, $`h_n \to h \in D_0` and
+$`\theta + t_n h_n \in \operatorname{dom}` for all $`n`
+({forward}`TauCeti.HasHadamardDerivWithinAt`). This is the notion of differentiability behind the
+functional delta method of asymptotic statistics: it is weaker than Fréchet differentiability in
+infinite dimensions, and still has a chain rule.
 
 ## Main definitions
 
-* `TauCeti.HasHadamardDerivWithinAt φ dom D₀ φ' θ`: Hadamard differentiability of `φ` at `θ`
-  within `dom`, tangentially to `D₀`, with derivative `φ'`.
+* $`\operatorname{HasHadamardDerivWithinAt}(\varphi, \operatorname{dom}, D_0, \varphi', \theta)`:
+  Hadamard differentiability of $`\varphi` at $`\theta` within $`\operatorname{dom}`, tangentially
+  to $`D_0`, with derivative $`\varphi'`.
 
 ## Main results
 
-* `TauCeti.HasHadamardDerivWithinAt.comp`: the chain rule.
-* `HasFDerivWithinAt.hasHadamardDerivWithinAt`, `HasFDerivAt.hasHadamardDerivWithinAt`: a
-  Fréchet derivative within `dom` (in particular a Fréchet derivative) at `θ ∈ dom` is a
-  Hadamard derivative, for every tangent set.
-* `TauCeti.hasHadamardDerivWithinAt_univ_iff_hasFDerivAt`: in finite dimensions, with `dom` a
-  neighbourhood of `θ` and the tangent set `D₀ = univ`, Hadamard differentiability is Fréchet
-  differentiability.
+* {forward}`TauCeti.HasHadamardDerivWithinAt.comp`: the chain rule.
+* {forward}`HasFDerivWithinAt.hasHadamardDerivWithinAt`,
+  {forward}`HasFDerivAt.hasHadamardDerivWithinAt`: a Fréchet derivative within $`\operatorname{dom}`
+  (in particular a Fréchet derivative) at $`\theta \in \operatorname{dom}` is a Hadamard derivative,
+  for every tangent set.
+* {forward}`TauCeti.hasHadamardDerivWithinAt_univ_iff_hasFDerivAt`: in finite dimensions, with
+  $`\operatorname{dom}` a neighbourhood of $`\theta` and the tangent set
+  $`D_0 = \operatorname{univ}`, Hadamard differentiability is Fréchet differentiability.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, §20.2,
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, §20.2,
   pp. 296–298, and Theorem 20.9, p. 298.
 -/
 
@@ -55,15 +62,16 @@ variable {D E F : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAddCo
 
 namespace TauCeti
 
-/-- Hadamard differentiability of `φ` at `θ`, within the domain `dom` and tangentially to `D₀`,
-with derivative `φ'`: `θ ∈ dom` and `(φ (θ + tₙ hₙ) - φ θ) / tₙ → φ' h` whenever `tₙ > 0`,
-`tₙ → 0`, `hₙ → h ∈ D₀` and `θ + tₙ hₙ ∈ dom` for every `n`. -/
+/-- Hadamard differentiability of {lean}`φ` at {lean}`θ`, within the domain {lean}`dom` and
+tangentially to {lean}`D₀`, with derivative {lean}`φ'`: {lean}`θ ∈ dom` and
+$`(\varphi(\theta + t_n h_n) - \varphi(\theta)) / t_n \to \varphi'(h)` whenever $`t_n > 0`,
+$`t_n \to 0`, $`h_n \to h \in D_0` and $`\theta + t_n h_n \in \operatorname{dom}` for every $`n`. -/
 def HasHadamardDerivWithinAt (φ : D → F) (dom D₀ : Set D) (φ' : D →L[ℝ] F) (θ : D) : Prop :=
   θ ∈ dom ∧ ∀ (t : ℕ → ℝ) (h : ℕ → D) (v : D), (∀ n, 0 < t n) → Tendsto t atTop (𝓝 0) →
     Tendsto h atTop (𝓝 v) → v ∈ D₀ → (∀ n, θ + t n • h n ∈ dom) →
     Tendsto (fun n ↦ (t n)⁻¹ • (φ (θ + t n • h n) - φ θ)) atTop (𝓝 (φ' v))
 
-/-- The defining property of `TauCeti.HasHadamardDerivWithinAt`. -/
+/-- The defining property of {name}`TauCeti.HasHadamardDerivWithinAt`. -/
 theorem hasHadamardDerivWithinAt_iff {φ : D → F} {dom D₀ : Set D} {φ' : D →L[ℝ] F} {θ : D} :
     HasHadamardDerivWithinAt φ dom D₀ φ' θ ↔
       θ ∈ dom ∧ ∀ (t : ℕ → ℝ) (h : ℕ → D) (v : D), (∀ n, 0 < t n) → Tendsto t atTop (𝓝 0) →
@@ -79,18 +87,20 @@ variable {φ : D → E} {dom D₀ : Set D} {φ' : D →L[ℝ] E} {θ : D}
 theorem mem (hφ : HasHadamardDerivWithinAt φ dom D₀ φ' θ) : θ ∈ dom :=
   hφ.1
 
-/-- The difference quotients along `tₙ ↓ 0` and `hₙ → v ∈ D₀`, with `θ + tₙ hₙ ∈ dom`, converge to
-the Hadamard derivative at `v`. -/
+/-- The difference quotients along $`t_n \downarrow 0` and $`h_n \to v \in D_0`, with
+$`\theta + t_n h_n \in \operatorname{dom}`, converge to the Hadamard derivative at {lean}`v`. -/
 theorem tendsto (hφ : HasHadamardDerivWithinAt φ dom D₀ φ' θ) {t : ℕ → ℝ} {h : ℕ → D} {v : D}
     (ht : ∀ n, 0 < t n) (ht0 : Tendsto t atTop (𝓝 0)) (hv : Tendsto h atTop (𝓝 v)) (hv₀ : v ∈ D₀)
     (hdom : ∀ n, θ + t n • h n ∈ dom) :
     Tendsto (fun n ↦ (t n)⁻¹ • (φ (θ + t n • h n) - φ θ)) atTop (𝓝 (φ' v)) :=
   hφ.2 t h v ht ht0 hv hv₀ hdom
 
-/-- **The chain rule for Hadamard derivatives**: if `φ` is Hadamard differentiable at `θ` within
-`domφ` tangentially to `D₀`, `ψ` is Hadamard differentiable at `φ θ` within `domψ` tangentially
-to `E₀`, `φ` maps `domφ` into `domψ` and `φ'` maps `D₀` into `E₀`, then `ψ ∘ φ` is Hadamard
-differentiable at `θ` within `domφ` tangentially to `D₀`, with derivative `ψ' ∘ φ'`. -/
+/-- *The chain rule for Hadamard derivatives*: if {lean}`φ` is Hadamard differentiable at {lean}`θ`
+within $`\operatorname{dom}_\varphi` tangentially to {lean}`D₀`, {lean}`ψ` is Hadamard
+differentiable at {lean}`φ θ` within {lean}`domψ` tangentially to {lean}`E₀`, {lean}`φ` maps
+$`\operatorname{dom}_\varphi` into {lean}`domψ` and {lean}`φ'` maps {lean}`D₀` into {lean}`E₀`, then
+$`\psi \circ \varphi` is Hadamard differentiable at {lean}`θ` within $`\operatorname{dom}_\varphi`
+tangentially to {lean}`D₀`, with derivative $`\psi' \circ \varphi'`. -/
 theorem comp {ψ : E → F} {domψ E₀ : Set E} {ψ' : E →L[ℝ] F}
     (hφ : HasHadamardDerivWithinAt φ dom D₀ φ' θ)
     (hψ : HasHadamardDerivWithinAt ψ domψ E₀ ψ' (φ θ)) (hmaps : MapsTo φ dom domψ)
@@ -112,25 +122,27 @@ open TauCeti
 
 variable {φ : D → F} {dom : Set D} {φ' : D →L[ℝ] F} {θ : D}
 
-/-- **A Fréchet derivative is a Hadamard derivative**: a Fréchet derivative of `φ` within `dom`
-at a point `θ ∈ dom` is a Hadamard derivative within `dom`, tangentially to every set `D₀`. -/
+/-- *A Fréchet derivative is a Hadamard derivative*: a Fréchet derivative of {lean}`φ` within
+{lean}`dom` at a point {lean}`θ ∈ dom` is a Hadamard derivative within {lean}`dom`, tangentially to
+every set {lean}`D₀`. -/
 theorem HasFDerivWithinAt.hasHadamardDerivWithinAt (hφ : HasFDerivWithinAt φ φ' dom θ)
     (hθ : θ ∈ dom) (D₀ : Set D) : HasHadamardDerivWithinAt φ dom D₀ φ' θ := by
   refine ⟨hθ, fun t h v ht ht0 hv _ hdom ↦ hφ.lim ?_ (Eventually.of_forall hdom) ?_⟩
   · simpa only [zero_smul] using ht0.smul hv
   · simpa only [inv_smul_smul₀ (ht _).ne'] using hv
 
-/-- **A Fréchet derivative is a Hadamard derivative**: a Fréchet derivative of `φ` at a point
-`θ ∈ dom` is a Hadamard derivative within `dom`, tangentially to every set `D₀`. -/
+/-- *A Fréchet derivative is a Hadamard derivative*: a Fréchet derivative of {lean}`φ` at a point
+{lean}`θ ∈ dom` is a Hadamard derivative within {lean}`dom`, tangentially to every set {lean}`D₀`.
+-/
 theorem HasFDerivAt.hasHadamardDerivWithinAt (hφ : HasFDerivAt φ φ' θ) (hθ : θ ∈ dom)
     (D₀ : Set D) : HasHadamardDerivWithinAt φ dom D₀ φ' θ :=
   hφ.hasFDerivWithinAt.hasHadamardDerivWithinAt hθ D₀
 
 namespace TauCeti
 
-/-- **Hadamard and Fréchet derivatives in finite dimensions**: on a finite-dimensional space, with
-`dom` a neighbourhood of `θ` and the tangent set `univ`, `φ'` is a Hadamard derivative of `φ` at
-`θ` exactly when it is a Fréchet derivative. -/
+/-- *Hadamard and Fréchet derivatives in finite dimensions*: on a finite-dimensional space, with
+{lean}`dom` a neighbourhood of {lean}`θ` and the tangent set {name}`univ`, {lean}`φ'` is a Hadamard
+derivative of {lean}`φ` at {lean}`θ` exactly when it is a Fréchet derivative. -/
 theorem hasHadamardDerivWithinAt_univ_iff_hasFDerivAt [FiniteDimensional ℝ D]
     (hdom : dom ∈ 𝓝 θ) : HasHadamardDerivWithinAt φ dom univ φ' θ ↔ HasFDerivAt φ φ' θ := by
   refine ⟨fun hφ ↦ ?_, fun hφ ↦ hφ.hasHadamardDerivWithinAt (mem_of_mem_nhds hdom) univ⟩

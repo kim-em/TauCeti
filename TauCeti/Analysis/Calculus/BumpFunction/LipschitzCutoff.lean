@@ -16,39 +16,45 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial cutoffs with almost optimal Lipschitz constant
 
-When `E` is nontrivial and `0 ≤ r < R`, a function equal to one on `closedBall x₀ r` and vanishing
-off `ball x₀ R` has Lipschitz constant at least `1 / (R - r)`, and the piecewise affine radial
-profile attains this bound but is not smooth. This file shows that every larger constant is
-attained by a smooth cutoff (`TauCeti.exists_contDiff_cutoff_closedBall_lipschitzWith`), so for
-nontrivial `E` and `0 ≤ r < R` the bound `1 / (R - r)` is the infimum of the Lipschitz constants of
-smooth cutoffs. For `r < 0` the closed ball is empty, the zero function is a cutoff, and no positive
-lower bound holds; the existence statement is still true there. For shells of width `h` this gives
-cutoffs with constant `t / h` for every `t > 1`
-(`TauCeti.exists_contDiff_cutoff_closedBall_lipschitzWith_mul_inv`). Composed with a continuous
-linear map `e`, a cutoff of the ball of radius `r` for the width `r` gives a cutoff of the
-sublevel set `‖e z‖ ≤ r` whose derivative has norm at most `2 ‖e‖ / r`
-(`TauCeti.exists_contDiff_cutoff_comp_continuousLinearMap`).
+When $`E` is nontrivial and $`0 \le r < R`, a function equal to one on
+$`\operatorname{closedBall}(x_0, r)` and vanishing off $`\operatorname{ball}(x_0, R)` has Lipschitz
+constant at least $`1 / (R - r)`, and the piecewise affine radial profile attains this bound but is
+not smooth. This file shows that every larger constant is attained by a smooth cutoff
+({forward}`TauCeti.exists_contDiff_cutoff_closedBall_lipschitzWith`), so for nontrivial $`E` and
+$`0 \le r < R` the bound $`1 / (R - r)` is the infimum of the Lipschitz constants of smooth cutoffs.
+For $`r < 0` the closed ball is empty, the zero function is a cutoff, and no positive lower bound
+holds; the existence statement is still true there. For shells of width $`h` this gives cutoffs with
+constant $`t / h` for every $`t > 1`
+({forward}`TauCeti.exists_contDiff_cutoff_closedBall_lipschitzWith_mul_inv`). Composed with a
+continuous linear map $`e`, a cutoff of the ball of radius $`r` for the width $`r` gives a cutoff of
+the sublevel set $`\|e z\| \le r` whose derivative has norm at most $`2 \|e\| / r`
+({forward}`TauCeti.exists_contDiff_cutoff_comp_continuousLinearMap`).
 
-Cutoffs with a universal but non-optimal constant `c / (R - r)` suffice for iteration arguments.
-Limits in which the width `R - r` of the transition shell shrinks to zero need the sharp constant
+Cutoffs with a universal but non-optimal constant $`c / (R - r)` suffice for iteration arguments.
+Limits in which the width $`R - r` of the transition shell shrinks to zero need the sharp constant
 instead: there the gradient term of a Leibniz estimate converges to a derivative of the measure of
-the shell only when the cutoff's slope is asymptotically `1 / (R - r)`. This is how the perimeter of
-the intersection of a set with a ball is bounded.
+the shell only when the cutoff's slope is asymptotically $`1 / (R - r)`. This is how the perimeter
+of the intersection of a set with a ball is bounded.
 
-The radial profile is a primitive of a normalized bump function on `ℝ` supported in a slightly
-smaller interval than `(r, R)`. Its slope is bounded by the reciprocal of the length of the
-interval on which the bump equals one (`ContDiffBump.normed_le_div_measure_closedBall_rIn`), and
-that length can be taken as close to `R - r` as desired.
+The radial profile is a primitive of a normalized bump function on $`\mathbb{R}` supported in a
+slightly smaller interval than $`(r, R)`. Its slope is bounded by the reciprocal of the length of
+the interval on which the bump equals one
+({name}`ContDiffBump.normed_le_div_measure_closedBall_rIn`), and that length can be taken as close
+to $`R - r` as desired.
 
-The derivative of any cutoff with values in `[0, 1]`, equal to one on `closedBall x₀ r` and
-vanishing off `ball x₀ R`, is supported in the shell `ball x₀ R \ ball x₀ r`
-(`TauCeti.support_fderiv_subset_ball_sdiff_ball`), so its gradient terms only see that shell: if
-the cutoff is `K`-Lipschitz, then `‖Dψ‖ 1_s ≤ K 1_{s ∩ shell}` pointwise
-(`TauCeti.enorm_fderiv_mul_indicator_le_indicator`).
+The derivative of any cutoff with values in $`[0, 1]`, equal to one on
+$`\operatorname{closedBall}(x_0, r)` and vanishing off $`\operatorname{ball}(x_0, R)`, is supported
+in the shell $`\operatorname{ball}(x_0, R) \setminus \operatorname{ball}(x_0, r)`
+({forward}`TauCeti.support_fderiv_subset_ball_sdiff_ball`), so its gradient terms only see that
+shell: if the cutoff is $`K`-Lipschitz, then $`\|D\psi\| \, 1_s \le K \, 1_{s \cap \text{shell}}`
+pointwise ({forward}`TauCeti.enorm_fderiv_mul_indicator_le_indicator`).
 -/
 
 public section
@@ -60,11 +66,11 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- **Smooth radial cutoffs with almost optimal Lipschitz constant.** For radii `r < R` and
-every constant `K > 1 / (R - r)`, there is a smooth `ψ` with values in `[0, 1]`, equal to one on
-`closedBall x₀ r`, vanishing off `ball x₀ R`, and `K`-Lipschitz. When `0 ≤ r` and `E` is
-nontrivial, the bound `1 / (R - r)` is the optimal Lipschitz constant of such a function. For
-`r < 0` the closed ball is empty and the zero function is a cutoff. -/
+/-- *Smooth radial cutoffs with almost optimal Lipschitz constant.* For radii $`r < R` and every
+constant $`K > 1 / (R - r)`, there is a smooth $`\psi` with values in $`[0, 1]`, equal to one on
+{lean}`closedBall x₀ r`, vanishing off {lean}`ball x₀ R`, and {lean}`K`-Lipschitz. When $`0 \le r`
+and {lean}`E` is nontrivial, the bound $`1 / (R - r)` is the optimal Lipschitz constant of such a
+function. For $`r < 0` the closed ball is empty and the zero function is a cutoff. -/
 theorem exists_contDiff_cutoff_closedBall_lipschitzWith (x₀ : E) {r R : ℝ}
     (hrR : r < R) {K : ℝ≥0} (hK : (R - r)⁻¹ < K) :
     ∃ ψ : E → ℝ, ContDiff ℝ ∞ ψ ∧ range ψ ⊆ Icc 0 1 ∧ EqOn ψ 1 (closedBall x₀ r) ∧
@@ -150,10 +156,11 @@ theorem exists_contDiff_cutoff_closedBall_lipschitzWith (x₀ : E) {r R : ℝ}
     rw [dist_sub_left]
     simpa only [comp_apply, dist_eq_norm] using h.dist_le_mul x y
 
-/-- **Smooth cutoffs on thin shells.** For a radius `r`, a width `h > 0` and a factor
-`t > 1`, there is a smooth `ψ` with values in `[0, 1]`, equal to one on `closedBall x₀ r`,
-vanishing off `ball x₀ (r + h)`, and `t / h`-Lipschitz. This is the form of
-`TauCeti.exists_contDiff_cutoff_closedBall_lipschitzWith` used when the width `h` tends to zero. -/
+/-- *Smooth cutoffs on thin shells.* For a radius {lean}`r`, a width $`h > 0` and a factor $`t > 1`,
+there is a smooth $`\psi` with values in $`[0, 1]`, equal to one on {lean}`closedBall x₀ r`,
+vanishing off {lean}`ball x₀ (r + h)`, and $`t / h`-Lipschitz. This is the form of
+{name}`TauCeti.exists_contDiff_cutoff_closedBall_lipschitzWith` used when the width {lean}`h` tends
+to zero. -/
 theorem exists_contDiff_cutoff_closedBall_lipschitzWith_mul_inv (x₀ : E) {r h : ℝ}
     (hh : 0 < h) {t : ℝ≥0} (ht : 1 < t) :
     ∃ ψ : E → ℝ, ContDiff ℝ ∞ ψ ∧ range ψ ⊆ Icc 0 1 ∧ EqOn ψ 1 (closedBall x₀ r) ∧
@@ -162,12 +169,13 @@ theorem exists_contDiff_cutoff_closedBall_lipschitzWith_mul_inv (x₀ : E) {r h 
   rw [add_sub_cancel_left, NNReal.coe_mul, NNReal.coe_inv, Real.coe_toNNReal _ hh.le]
   exact (lt_mul_iff_one_lt_left (inv_pos.2 hh)).2 (by exact_mod_cast ht)
 
-/-- **Cutoffs along a linear map with derivative `O(1 / r)`.** For a continuous linear map
-`e : F →L[ℝ] E` and `r > 0`, there is a smooth `χ : F → ℝ` with values in `[0, 1]`, equal to one
-where `‖e z‖ ≤ r` and to zero where `2 r ≤ ‖e z‖`, whose derivative vanishes where `‖e z‖ < r` and
-where `2 r < ‖e z‖`, and has norm at most `2 ‖e‖ / r`. It is the cutoff of
-`TauCeti.exists_contDiff_cutoff_closedBall_lipschitzWith_mul_inv` for the ball of radius `r` about
-`0` and the width `r`, composed with `e`. -/
+/-- *Cutoffs along a linear map with derivative $`O(1 / r)`.* For a continuous linear map
+{lean}`e : F →L[ℝ] E` and $`r > 0`, there is a smooth $`\chi : F \to \mathbb{R}` with values in
+$`[0, 1]`, equal to one where $`\|e z\| \le r` and to zero where $`2 r \le \|e z\|`, whose
+derivative vanishes where $`\|e z\| < r` and where $`2 r < \|e z\|`, and has norm at most
+$`2 \|e\| / r`. It is the cutoff of
+{name}`TauCeti.exists_contDiff_cutoff_closedBall_lipschitzWith_mul_inv` for the ball of radius
+{lean}`r` about $`0` and the width {lean}`r`, composed with {lean}`e`. -/
 theorem exists_contDiff_cutoff_comp_continuousLinearMap {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (e : F →L[ℝ] E) {r : ℝ} (hr : 0 < r) :
     ∃ χ : F → ℝ, ContDiff ℝ ∞ χ ∧ (∀ z, χ z ∈ Icc 0 1) ∧ (∀ z, ‖e z‖ ≤ r → χ z = 1) ∧
@@ -204,9 +212,9 @@ theorem exists_contDiff_cutoff_comp_continuousLinearMap {F : Type*} [NormedAddCo
       _ ≤ 2 / r * ‖e‖ := by gcongr
       _ = 2 * ‖e‖ / r := by ring
 
-/-- The derivative of a function with values in `[0, 1]`, equal to one on `closedBall x₀ r` and
-vanishing off `ball x₀ R`, is supported in the shell `ball x₀ R \ ball x₀ r`: elsewhere the
-function attains its maximum or its minimum. -/
+/-- The derivative of a function with values in $`[0, 1]`, equal to one on {lean}`closedBall x₀ r`
+and vanishing off {lean}`ball x₀ R`, is supported in the shell {lean}`ball x₀ R \ ball x₀ r`:
+elsewhere the function attains its maximum or its minimum. -/
 theorem support_fderiv_subset_ball_sdiff_ball {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {ψ : F → ℝ} {x₀ : F} {r R : ℝ} (hψ01 : range ψ ⊆ Icc 0 1) (hψ1 : EqOn ψ 1 (closedBall x₀ r))
     (hψR : support ψ ⊆ ball x₀ R) :
@@ -223,9 +231,9 @@ theorem support_fderiv_subset_ball_sdiff_ball {F : Type*} [NormedAddCommGroup F]
     rw [hψ1 (ball_subset_closedBall hxA), Pi.one_apply]
     exact (hψ01 (mem_range_self y)).2
 
-/-- The derivative of a `K`-Lipschitz function with values in `[0, 1]`, equal to one on
-`closedBall x₀ r` and vanishing off `ball x₀ R`, times the indicator of `s`, is at most `K` times
-the indicator of `s` in the shell `ball x₀ R \ ball x₀ r`. -/
+/-- The derivative of a {lean}`K`-Lipschitz function with values in $`[0, 1]`, equal to one on
+{lean}`closedBall x₀ r` and vanishing off {lean}`ball x₀ R`, times the indicator of {lean}`s`, is at
+most {lean}`K` times the indicator of {lean}`s` in the shell {lean}`ball x₀ R \ ball x₀ r`. -/
 theorem enorm_fderiv_mul_indicator_le_indicator {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {ψ : F → ℝ} {x₀ : F} {r R : ℝ} (hψ01 : range ψ ⊆ Icc 0 1)
     (hψ1 : EqOn ψ 1 (closedBall x₀ r)) (hψR : support ψ ⊆ ball x₀ R) {K : ℝ≥0}

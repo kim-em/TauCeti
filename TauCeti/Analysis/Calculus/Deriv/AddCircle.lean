@@ -22,38 +22,44 @@ import TauCeti.Analysis.Calculus.PeriodicDeriv
 import TauCeti.Analysis.Normed.Group.AddCircle
 import TauCeti.Topology.Instances.AddCircle.Lift
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of lifts of circle maps
 
-A continuous lift `F : ℝ → ℝ` of a map `AddCircle p → AddCircle q` of degree `d` satisfies
-`F (x + p) = F x + d * q` (see `TauCeti.Topology.Instances.AddCircle.Lift`). The derivative
-is `p`-periodic. When `p ≠ 0`, a continuous positive derivative is bounded above and away from
-zero. When the increment is nonzero and the derivative never vanishes, the inverse lift has
-derivative `1 / F' (F⁻¹ y)` at `y`. A bound on the norm of the derivative gives a Lipschitz
+A continuous lift $`F : \mathbb{R} \to \mathbb{R}` of a map
+$`\operatorname{AddCircle}(p) \to \operatorname{AddCircle}(q)` of degree $`d` satisfies
+$`F(x + p) = F(x) + d \cdot q` (see {module}`TauCeti.Topology.Instances.AddCircle.Lift`). The
+derivative is $`p`-periodic. When $`p \ne 0`, a continuous positive derivative is bounded above and
+away from zero. When the increment is nonzero and the derivative never vanishes, the inverse lift
+has derivative $`1 / F'(F^{-1}(y))` at $`y`. A bound on the norm of the derivative gives a Lipschitz
 constant for the map of circles, even when the periods differ or vanish.
 
 ## Main declarations
 
-* `AddCircle.periodic_of_hasDerivAt_of_lift`: the derivative of a lift, or more generally of any
-  `F` with `F (x + T) = F x + c`, is `T`-periodic.
-* `AddCircle.iteratedFDeriv_lift_add_zsmul`: the iterated derivatives of positive order of a
-  continuous lift of a map `AddCircle p → AddCircle q` are `p`-periodic.
-* `AddCircle.derivOfLift`: the derivative of a degree-one self-lift as a continuous complex
-  function on the circle. It is smooth when `F'` is (`AddCircle.contDiff_derivOfLift`).
-* `AddCircle.hasDerivAt_add_mul_sub`, `AddCircle.one_sub_add_mul_pos`: for a weight
-  `c ∈ [0, 1]` and a degree-one self-lift with `F (x + T) = F x + T` and `F' > 0`, the
-  interpolation `x ↦ x + c * (F x - x)` has positive derivative and satisfies the same shift
-  law (`AddCircle.add_mul_sub_add_period`).
-* `AddCircle.exists_pos_le_deriv_le_of_lift`: for a nonzero period, a continuous positive
-  derivative lies in some interval `[c, M]` with `0 < c`.
-* `AddCircle.exists_lift_inverse`: a lift with nonzero increment and nowhere vanishing derivative
-  has an inverse lift `G` with derivative `G' y = (F' (G y))⁻¹`.
-* `AddCircle.exists_inverse_of_lift`: if `F (x + p) = F x + q` and `0 < c ≤ F' ≤ M`, the
-  inverse circle map has a lift with derivative in `[M⁻¹, c⁻¹]`.
-* `AddCircle.lipschitzWith_of_lift_of_nnNorm_deriv_le`: a lift with derivative bounded by `C`
-  in norm gives a `C`-Lipschitz map by `AddCircle.lipschitzWith_of_lift`. In particular a lift
-  with `0 ≤ F' ≤ M` gives an `M`-Lipschitz map (`AddCircle.lipschitzWith_toNNReal_of_lift`).
+* {forward}`AddCircle.periodic_of_hasDerivAt_of_lift`: the derivative of a lift, or more generally
+  of any $`F` with $`F(x + T) = F(x) + c`, is $`T`-periodic.
+* {forward}`AddCircle.iteratedFDeriv_lift_add_zsmul`: the iterated derivatives of positive order of
+  a continuous lift of a map $`\operatorname{AddCircle}(p) \to \operatorname{AddCircle}(q)` are
+  $`p`-periodic.
+* {forward}`AddCircle.derivOfLift`: the derivative of a degree-one self-lift as a continuous complex
+  function on the circle. It is smooth when $`F'` is ({forward}`AddCircle.contDiff_derivOfLift`).
+* {forward}`AddCircle.hasDerivAt_add_mul_sub`, {forward}`AddCircle.one_sub_add_mul_pos`: for a
+  weight $`c \in [0, 1]` and a degree-one self-lift with $`F(x + T) = F(x) + T` and $`F' > 0`, the
+  interpolation $`x \mapsto x + c \cdot (F(x) - x)` has positive derivative and satisfies the same
+  shift law ({name}`AddCircle.add_mul_sub_add_period`).
+* {forward}`AddCircle.exists_pos_le_deriv_le_of_lift`: for a nonzero period, a continuous positive
+  derivative lies in some interval $`[c, M]` with $`0 < c`.
+* {forward}`AddCircle.exists_lift_inverse`: a lift with nonzero increment and nowhere vanishing
+  derivative has an inverse lift $`G` with derivative $`G' y = (F' (G y))^{-1}`.
+* {forward}`AddCircle.exists_inverse_of_lift`: if $`F(x + p) = F(x) + q` and $`0 < c \le F' \le M`,
+  the inverse circle map has a lift with derivative in $`[M^{-1}, c^{-1}]`.
+* {forward}`AddCircle.lipschitzWith_of_lift_of_nnNorm_deriv_le`: a lift with derivative bounded by
+  $`C` in norm gives a $`C`-Lipschitz map by {name}`AddCircle.lipschitzWith_of_lift`. In particular
+  a lift with $`0 \le F' \le M` gives an $`M`-Lipschitz map
+  ({forward}`AddCircle.lipschitzWith_toNNReal_of_lift`).
 -/
 
 public section
@@ -64,17 +70,17 @@ namespace AddCircle
 
 variable {T : ℝ} {F F' : ℝ → ℝ}
 
-/-- The derivative `F'` of a function `F` with `F (x + T) = F x + c`, such as a
-degree-one self-lift (`c = T`), is `T`-periodic. For the derivative `deriv F` without a
+/-- The derivative {lean}`F'` of a function {lean}`F` with {lean}`F (x + T) = F x + c`, such as a
+degree-one self-lift ($`c = T`), is {lean}`T`-periodic. For the derivative {lean}`deriv F` without a
 differentiability hypothesis, see
-`TauCeti.periodic_deriv_of_apply_add_eq_add`. -/
+{name}`TauCeti.periodic_deriv_of_apply_add_eq_add`. -/
 theorem periodic_of_hasDerivAt_of_lift {c : ℝ} (hF : ∀ x, HasDerivAt F (F' x) x)
     (hper : ∀ x, F (x + T) = F x + c) : Function.Periodic F' T :=
   funext (fun x ↦ (hF x).deriv) ▸ TauCeti.periodic_deriv_of_apply_add_eq_add hper
 
-/-- The iterated derivatives of positive order of a continuous lift `F` of a circle map
-`f : AddCircle p → AddCircle q` are `p`-periodic: `F (· + j • p)` differs from `F` by a
-constant. -/
+/-- The iterated derivatives of positive order of a continuous lift {lean}`F` of a circle map
+{lean}`f : AddCircle p → AddCircle q` are {lean}`p`-periodic: $`F (\cdot + j \cdot p)` differs from
+{lean}`F` by a constant. -/
 theorem iteratedFDeriv_lift_add_zsmul {p q : ℝ} {f : AddCircle p → AddCircle q}
     (hF : Continuous F) (hfF : ∀ x : ℝ, f x = F x) {m : ℕ} (hm : m ≠ 0) (j : ℤ) (v : ℝ) :
     iteratedFDeriv ℝ m F (v + j • p) = iteratedFDeriv ℝ m F v := by
@@ -85,9 +91,9 @@ theorem iteratedFDeriv_lift_add_zsmul {p q : ℝ} {f : AddCircle p → AddCircle
     rw [zsmul_eq_mul, lift_add_int_mul hd]
   rw [← iteratedFDeriv_comp_add_right, hshift, TauCeti.iteratedFDeriv_succ_add_const]
 
-/-- The derivative `F'` of a lift `F`, `F (x + T) = F x + T`, regarded as a continuous complex
-function on the circle; it is well defined since `F'` is `T`-periodic
-(`AddCircle.periodic_of_hasDerivAt_of_lift`). -/
+/-- The derivative {lean}`F'` of a lift {lean}`F`, $`F(x + T) = F(x) + T`, regarded as a continuous
+complex function on the circle; it is well defined since {lean}`F'` is {lean}`T`-periodic
+({name}`AddCircle.periodic_of_hasDerivAt_of_lift`). -/
 noncomputable def derivOfLift (hF : ∀ x, HasDerivAt F (F' x) x)
     (hper : ∀ x, F (x + T) = F x + T) (hF'c : Continuous F') : C(AddCircle T, ℂ) where
   toFun z := ((periodic_of_hasDerivAt_of_lift hF hper).lift z : ℂ)
@@ -99,15 +105,15 @@ theorem derivOfLift_coe (hF : ∀ x, HasDerivAt F (F' x) x) (hper : ∀ x, F (x 
     (hF'c : Continuous F') (x : ℝ) : derivOfLift hF hper hF'c x = F' x :=
   (rfl)
 
-/-- A function on the circle which agrees with the derivative `F'` of a lift on every point of
-`ℝ` is `AddCircle.derivOfLift`. -/
+/-- A function on the circle which agrees with the derivative {lean}`F'` of a lift on every point of
+$`\mathbb{R}` is {name}`AddCircle.derivOfLift`. -/
 theorem eq_derivOfLift_of_coe (hF : ∀ x, HasDerivAt F (F' x) x)
     (hper : ∀ x, F (x + T) = F x + T) (hF'c : Continuous F') {f' : AddCircle T → ℂ}
     (hf' : ∀ x : ℝ, f' x = F' x) : f' = derivOfLift hF hper hF'c := funext fun y ↦ by
   obtain ⟨x, rfl⟩ := QuotientAddGroup.mk_surjective y
   rw [hf', derivOfLift_coe]
 
-/-- The derivative of a lift with `0 < c ≤ F'` does not vanish on the circle. -/
+/-- The derivative of a lift with $`0 < c \le F'` does not vanish on the circle. -/
 theorem derivOfLift_ne_zero (hF : ∀ x, HasDerivAt F (F' x) x) (hper : ∀ x, F (x + T) = F x + T)
     {c : ℝ} (hc : 0 < c) (hcF : ∀ x, c ≤ F' x) (hF'c : Continuous F') (y : AddCircle T) :
     derivOfLift hF hper hF'c y ≠ 0 := by
@@ -122,22 +128,23 @@ theorem contDiff_derivOfLift (hF : ∀ x, HasDerivAt F (F' x) x)
   simp only [derivOfLift_coe]
   exact Complex.ofRealCLM.contDiff.comp hF'
 
-/-- The interpolation `x ↦ x + c * (F x - x)` between the identity and `F` has derivative
-`1 - c + c * F'` wherever `F` has derivative `F'`. -/
+/-- The interpolation $`x \mapsto x + c \cdot (F(x) - x)` between the identity and {lean}`F` has
+derivative $`1 - c + c \cdot F'` wherever {lean}`F` has derivative $`F'`. -/
 theorem hasDerivAt_add_mul_sub {f' x : ℝ} (hF : HasDerivAt F f' x) (c : ℝ) :
     HasDerivAt (fun y ↦ y + c * (F y - y)) (1 - c + c * f') x :=
   ((hasDerivAt_id' x).add ((hF.sub (hasDerivAt_id' x)).const_mul c)).congr_deriv (by ring)
 
-/-- For a weight `c ∈ [0, 1]` and a positive derivative `f'` of a lift, the derivative
-`1 - c + c * f'` of the interpolating lift (`AddCircle.hasDerivAt_add_mul_sub`) is positive. -/
+/-- For a weight $`c \in [0, 1]` and a positive derivative {lean}`f'` of a lift, the derivative
+$`1 - c + c \cdot f'` of the interpolating lift ({name}`AddCircle.hasDerivAt_add_mul_sub`) is
+positive. -/
 theorem one_sub_add_mul_pos {c f' : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) (hf' : 0 < f') :
     0 < 1 - c + c * f' := by
   rcases hc₁.lt_or_eq with hc₁ | rfl
   · exact add_pos_of_pos_of_nonneg (by linarith) (mul_nonneg hc₀ hf'.le)
   · simpa using hf'
 
-/-- If `F (x + T) = F x + a` for a nonzero period `T` and any constant increment `a`, a
-continuous positive derivative of `F` is bounded above and away from zero. -/
+/-- If {lean}`∀ x, F (x + T) = F x + a` for a nonzero period {lean}`T` and any constant increment
+{lean}`a`, a continuous positive derivative of {lean}`F` is bounded above and away from zero. -/
 theorem exists_pos_le_deriv_le_of_lift {a : ℝ} (hT : T ≠ 0)
     (hF : ∀ x, HasDerivAt F (F' x) x) (hper : ∀ x, F (x + T) = F x + a)
     (hF' : Continuous F') (hpos : ∀ x, 0 < F' x) :
@@ -156,9 +163,9 @@ private theorem exists_lift_inverse_of_surjective {p q : ℝ} (hF : ∀ x, HasDe
   have hshift : Function.Semiconj F (· + p) (· + q) := hper
   exact ⟨G, hGF, hFG, hshift.inverse_left hGF hFG, hG⟩
 
-/-- **The inverse of a lift.** If `F (x + p) = F x + q` with `q ≠ 0` and `F'` never vanishes,
-then `F` is a bijection of `ℝ`. Its inverse `G` satisfies `G (y + q) = G y + p` and has derivative
-`G' y = (F' (G y))⁻¹`. -/
+/-- *The inverse of a lift.* If $`F(x + p) = F(x) + q` with $`q \ne 0` and {lean}`F'` never
+vanishes, then {lean}`F` is a bijection of $`\mathbb{R}`. Its inverse $`G` satisfies
+$`G(y + q) = G(y) + p` and has derivative $`G' y = (F' (G y))^{-1}`. -/
 theorem exists_lift_inverse {p q : ℝ} (hq : q ≠ 0) (hF : ∀ x, HasDerivAt F (F' x) x)
     (hper : ∀ x, F (x + p) = F x + q) (hne : ∀ x, F' x ≠ 0) :
     ∃ G : ℝ → ℝ, Function.LeftInverse G F ∧ Function.RightInverse G F ∧
@@ -166,10 +173,11 @@ theorem exists_lift_inverse {p q : ℝ} (hq : q ≠ 0) (hF : ∀ x, HasDerivAt F
   have hFc : Continuous F := continuous_iff_continuousAt.2 fun x ↦ (hF x).continuousAt
   exact exists_lift_inverse_of_surjective hF hper hne (hFc.surjective_of_forall_add_eq_add hq hper)
 
-/-- **The inverse of a circle map with a lift.** Suppose `φ` has a lift `F` with
-`F (x + p) = F x + q` and derivative `0 < c ≤ F' ≤ M`. Then `φ` has a left inverse `ψ` lifted by
-the inverse `G` of `F`. Its derivative `G' = (F' ∘ G)⁻¹` lies between `M⁻¹` and `c⁻¹`.
-The uniform lower bound ensures surjectivity of `F` even when both periods vanish. -/
+/-- *The inverse of a circle map with a lift.* Suppose {lean}`φ` has a lift {lean}`F` with
+$`F(x + p) = F(x) + q` and derivative $`0 < c \le F' \le M`. Then {lean}`φ` has a left inverse
+$`\psi` lifted by the inverse $`G` of {lean}`F`. Its derivative $`G' = (F' \circ G)^{-1}` lies
+between $`M^{-1}` and $`c^{-1}`. The uniform lower bound ensures surjectivity of {lean}`F` even when
+both periods vanish. -/
 theorem exists_inverse_of_lift {p q : ℝ} {φ : AddCircle p → AddCircle q} {c M : ℝ}
     (hF : ∀ x, HasDerivAt F (F' x) x) (hper : ∀ x, F (x + p) = F x + q)
     (hφ : ∀ x : ℝ, φ x = F x) (hc : 0 < c) (hcF : ∀ x, c ≤ F' x) (hMF : ∀ x, F' x ≤ M) :
@@ -192,9 +200,9 @@ theorem exists_inverse_of_lift {p q : ℝ} {φ : AddCircle p → AddCircle q} {c
   obtain ⟨x, rfl⟩ := QuotientAddGroup.mk_surjective x
   rw [hφ, h.lift_coe, hGF x]
 
-/-- **A bound on the derivative of a lift is a Lipschitz constant.** If a lift `F` of
-`φ : AddCircle p → AddCircle q` has derivative bounded by `C` in norm, then `φ` is `C`-Lipschitz
-for the quotient metrics. Neither period needs to be nonzero. -/
+/-- *A bound on the derivative of a lift is a Lipschitz constant.* If a lift {lean}`F` of
+{lean}`φ : AddCircle p → AddCircle q` has derivative bounded by {lean}`C` in norm, then {lean}`φ` is
+{lean}`C`-Lipschitz for the quotient metrics. Neither period needs to be nonzero. -/
 theorem lipschitzWith_of_lift_of_nnNorm_deriv_le {p q : ℝ} {φ : AddCircle p → AddCircle q}
     (hF : ∀ x, HasDerivAt F (F' x) x) (hφ : ∀ x : ℝ, φ x = F x) {C : NNReal}
     (hC : ∀ x, ‖F' x‖₊ ≤ C) : LipschitzWith C φ := by
@@ -202,8 +210,8 @@ theorem lipschitzWith_of_lift_of_nnNorm_deriv_le {p q : ℝ} {φ : AddCircle p �
   exact lipschitzWith_of_nnNorm_deriv_le
     (fun x ↦ (hF x).differentiableAt) fun x ↦ (hF x).deriv ▸ hC x
 
-/-- A map between circles with a lift `F` satisfying `0 ≤ F' ≤ M` is `M`-Lipschitz for the
-quotient metrics. -/
+/-- A map between circles with a lift {lean}`F` satisfying $`0 \le F' \le M` is {lean}`M`-Lipschitz
+for the quotient metrics. -/
 theorem lipschitzWith_toNNReal_of_lift {p q : ℝ} {φ : AddCircle p → AddCircle q} {M : ℝ}
     (hF : ∀ x, HasDerivAt F (F' x) x) (hφ : ∀ x : ℝ, φ x = F x) (h0F : ∀ x, 0 ≤ F' x)
     (hMF : ∀ x, F' x ≤ M) : LipschitzWith M.toNNReal φ :=

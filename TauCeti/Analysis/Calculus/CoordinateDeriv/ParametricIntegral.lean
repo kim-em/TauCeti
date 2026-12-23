@@ -8,17 +8,22 @@ module
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import TauCeti.Analysis.Calculus.CoordinateDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiation under the integral sign in coordinates
 
-For an integral `p ↦ ∫ F(p, θ) dθ` over `ℝⁿ` depending on a position and a frequency
-`p ∈ ℝⁿ × ℝⁿ`, `TauCeti.differentiableAt_integral_and_fderiv_apply_eq_sum` differentiates under
-the integral sign when the derivatives of the integrand on the coordinate vectors are known
-functions `A j` and `B j`, continuous in `θ` and dominated near the base point by one integrable
-function. The derivative of the integral on the coordinate vectors is then the integral of `A j`
-and `B j`. The coefficient of the left symbol of an amplitude (`TauCeti.Amplitude.leftSymbol`) is
-differentiated in this form.
+For an integral $`p \mapsto \int F(p, \theta)\, d\theta` over $`\mathbb{R}^n` depending on a
+position and a frequency $`p \in \mathbb{R}^n \times \mathbb{R}^n`,
+{forward}`TauCeti.differentiableAt_integral_and_fderiv_apply_eq_sum` differentiates under the
+integral sign when the derivatives of the integrand on the coordinate vectors are known functions
+$`A(j)` and $`B(j)`, continuous in $`\theta` and dominated near the base point by one integrable
+function. The derivative of the integral on the coordinate vectors is then the integral of $`A(j)`
+and $`B(j)`. The coefficient of the left symbol of an amplitude
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Amplitude.LeftSymbol")}`TauCeti.Amplitude.leftSymbol`)
+is differentiated in this form.
 -/
 
 public section
@@ -29,9 +34,10 @@ namespace TauCeti
 
 variable {n : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Differentiation under the integral sign** for `p ↦ ∫ F(p, θ) dθ` on `ℝⁿ × ℝⁿ`, when the
-derivatives of the integrand on the coordinate vectors are `A j` and `B j`, continuous in `θ` and
-dominated near `p₀` by one integrable function. -/
+/-- *Differentiation under the integral sign* for $`p \mapsto \int F(p, \theta)\, d\theta` on
+$`\mathbb{R}^n \times \mathbb{R}^n`, when the derivatives of the integrand on the coordinate vectors
+are $`A(j)` and $`B(j)`, continuous in $`\theta` and dominated near {lean}`p₀` by one integrable
+function. -/
 theorem differentiableAt_integral_and_fderiv_apply_eq_sum
     {F : CoordinateSpace n × CoordinateSpace n → CoordinateSpace n → E}
     {A B : Fin n → CoordinateSpace n × CoordinateSpace n → CoordinateSpace n → E}

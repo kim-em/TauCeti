@@ -8,29 +8,35 @@ module
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import TauCeti.Analysis.Calculus.GraphFlattening.Basic
 import TauCeti.Analysis.Calculus.BumpFunction.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mollified Lipschitz shears
 
-For a function `γ : E → ℝ`, the shear `(t, x) ↦ (t - γ x, x)` of `WithLp 2 (ℝ × E)` is
-`TauCeti.graphFlattening γ`. It moves the region above the graph of `γ`, the domain of a
-Lipschitz boundary chart, onto the half-space `{0 < t}`.
+For a function $`\gamma : E \to \mathbb{R}`, the shear $`(t, x) \mapsto (t - \gamma x, x)` of
+{forward_lean}`WithLp 2 (ℝ × E)` is $`\operatorname{graphFlattening}(\gamma)`. It moves the region
+above the graph of $`\gamma`, the domain of a Lipschitz boundary chart, onto the half-space
+$`\{0 < t\}`.
 
-Mollifying `γ` with a normalized bump `ρ` gives the shears `Φ_ρ` along `ρ ⋆ γ`. Since `ρ ⋆ γ`
-is smooth (`ContDiffBump.contDiff_normed_convolution`), these are smooth
-(`TauCeti.contDiff_graphFlattening`) of determinant `1` (`TauCeti.det_fderiv_graphFlattening`).
-This file proves `‖DΦ_ρ‖ ≤ 1 + K` for a `K`-Lipschitz `γ`
-(`TauCeti.norm_fderiv_graphFlattening_normed_convolution_le`), and that `Φ_ρ` is uniformly within
-`K · ρ.rOut` of the shear along `γ` (`TauCeti.dist_graphFlattening_normed_convolution_le`).
-These are the inputs for the composition `u ↦ u ∘ Φ` on `W^{1,p}` through smooth
-approximations.
+Mollifying $`\gamma` with a normalized bump $`\rho` gives the shears $`\Phi_{\rho}` along
+$`\rho \star \gamma`. Since $`\rho \star \gamma` is smooth
+({name}`ContDiffBump.contDiff_normed_convolution`), these are smooth
+({name}`TauCeti.contDiff_graphFlattening`) of determinant $`1`
+({name}`TauCeti.det_fderiv_graphFlattening`). This file proves $`\|D\Phi_{\rho}\| \le 1 + K` for a
+$`K`-Lipschitz $`\gamma` ({forward}`TauCeti.norm_fderiv_graphFlattening_normed_convolution_le`), and
+that $`\Phi_{\rho}` is uniformly within $`K \cdot r_{\mathrm{out}}(\rho)` of the shear along
+$`\gamma` ({forward}`TauCeti.dist_graphFlattening_normed_convolution_le`). These are the inputs for
+the composition $`u \mapsto u \circ \Phi` on $`W^{1,p}` through smooth approximations.
 
-The continuity proof of `ρ ⋆ γ` is an argument of the statements; any proof may be supplied.
+The continuity proof of $`\rho \star \gamma` is an argument of the statements; any proof may be
+supplied.
 
 ## Main declarations
 
-* `TauCeti.norm_fderiv_graphFlattening_normed_convolution_le`,
-  `TauCeti.dist_graphFlattening_normed_convolution_le`: the mollified shears.
+* {forward}`TauCeti.norm_fderiv_graphFlattening_normed_convolution_le`,
+  {forward}`TauCeti.dist_graphFlattening_normed_convolution_le`: the mollified shears.
 -/
 
 public section
@@ -45,7 +51,8 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {γ : E → ℝ} {K : ℝ≥0}
 
-/-- **Mollified shears have derivatives of norm at most `1 + K`** for a `K`-Lipschitz `γ`. -/
+/-- *Mollified shears have derivatives of norm at most $`1 + K`* for a {lean}`K`-Lipschitz
+{lean}`γ`. -/
 theorem norm_fderiv_graphFlattening_normed_convolution_le (hγ : LipschitzWith K γ)
     (ρ : ContDiffBump (0 : E)) (hc : Continuous (ρ.normed μ ⋆[lsmul ℝ ℝ, μ] γ))
     (z : WithLp 2 (ℝ × E)) :
@@ -55,8 +62,9 @@ theorem norm_fderiv_graphFlattening_normed_convolution_le (hγ : LipschitzWith K
       one_ne_zero)
     (fun _ => norm_fderiv_le_of_lipschitz ℝ (hγ.normed_convolution ρ)) z
 
-/-- **Mollified shears are uniformly close**: the shear along `ρ ⋆ γ` is within `K · ρ.rOut` of
-the shear along a `K`-Lipschitz `γ`, at every point. -/
+/-- *Mollified shears are uniformly close*: the shear along $`\rho \star \gamma` is within
+$`K \cdot r_{\mathrm{out}}(\rho)` of the shear along a {lean}`K`-Lipschitz {lean}`γ`, at every
+point. -/
 theorem dist_graphFlattening_normed_convolution_le (hγ : LipschitzWith K γ)
     (ρ : ContDiffBump (0 : E)) (hc : Continuous (ρ.normed μ ⋆[lsmul ℝ ℝ, μ] γ))
     (z : WithLp 2 (ℝ × E)) :

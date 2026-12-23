@@ -8,19 +8,23 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Star
 public import Mathlib.Analysis.Calculus.DSlope
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation symmetry of divided differences
 
-Over a nontrivially normed field with a norm-preserving star ring structure (such as `ℂ`), local
-conjugation symmetry of a function at a self-conjugate centre passes to its divided difference
+Over a nontrivially normed field with a norm-preserving star ring structure (such as $`\mathbb{C}`),
+local conjugation symmetry of a function at a self-conjugate centre passes to its divided difference
 at that centre, including the value there, which is the derivative. A normalization constant is
 allowed: this is useful when a holomorphic regular factor carries a fixed complex phase.
 
 ## Main results
 
-* `TauCeti.eventually_dslope_div_const_conj`: if `f (conj z) / c = conj (f z / c)` near a
-  centre `a` with `conj a = a`, then the same holds for `dslope f a` near `a`.
+* {forward}`TauCeti.eventually_dslope_div_const_conj`: if
+  $`f(\operatorname{conj}(z)) / c = \operatorname{conj}(f(z) / c)` near a centre $`a` with
+  $`\operatorname{conj}(a) = a`, then the same holds for $`\operatorname{dslope}(f, a)` near $`a`.
 -/
 
 public section

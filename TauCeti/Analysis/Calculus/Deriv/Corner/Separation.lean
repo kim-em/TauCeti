@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Normed.Module.Ray
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
+set_option doc.verso true
+
 /-!
 # Separation of arcs at a corner
 

@@ -7,19 +7,22 @@ module
 
 public import Mathlib.Analysis.Calculus.Rademacher
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of the distance to a set
 
-In a real normed space, the distance `x ↦ infDist x s` to a nonempty set `s` is `1`-Lipschitz,
-so its derivative has norm at most one wherever it exists. Away from the closure of `s` the norm
-is exactly one (`TauCeti.norm_fderiv_infDist_eq_one`): moving from `x` straight towards an almost
-nearest point of `s` decreases the distance at almost unit speed. Combined with Rademacher's
-theorem, this says that in a finite-dimensional space the distance function solves the eikonal
-equation `‖D (infDist · s)‖ = 1` almost everywhere off the closure of `s`, while its derivative
-vanishes on the closure (`TauCeti.norm_fderiv_infDist_ae_eq_indicator`). This is the identity that
-turns the coarea formula for the distance function into a formula for the volume of parallel
-sets.
+In a real normed space, the distance $`x \mapsto \operatorname{infDist}(x, s)` to a nonempty set
+$`s` is $`1`-Lipschitz, so its derivative has norm at most one wherever it exists. Away from the
+closure of $`s` the norm is exactly one ({forward}`TauCeti.norm_fderiv_infDist_eq_one`): moving from
+$`x` straight towards an almost nearest point of $`s` decreases the distance at almost unit speed.
+Combined with Rademacher's theorem, this says that in a finite-dimensional space the distance
+function solves the eikonal equation $`\|D(\operatorname{infDist}(\cdot, s))\| = 1` almost
+everywhere off the closure of $`s`, while its derivative vanishes on the closure
+({forward}`TauCeti.norm_fderiv_infDist_ae_eq_indicator`). This is the identity that turns the coarea
+formula for the distance function into a formula for the volume of parallel sets.
 -/
 
 public section
@@ -30,9 +33,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **The distance to a set solves the eikonal equation.** In a real normed space, at every point
-`x` off the closure of a nonempty set `s` where the distance function `infDist · s` is
-differentiable, its derivative has norm one. -/
+/-- *The distance to a set solves the eikonal equation.* In a real normed space, at every point
+{lean}`x` off the closure of a nonempty set {lean}`s` where the distance function
+{lean}`(infDist · s)` is differentiable, its derivative has norm one. -/
 theorem norm_fderiv_infDist_eq_one {s : Set E} (hs : s.Nonempty) {x : E} (hx : x ∉ closure s)
     (hd : DifferentiableAt ℝ (infDist · s) x) : ‖fderiv ℝ (infDist · s) x‖ = 1 := by
   set f' := fderiv ℝ (infDist · s) x
@@ -89,9 +92,9 @@ section Rademacher
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E}
   [μ.IsAddHaarMeasure]
 
-/-- **The distance to a set solves the eikonal equation almost everywhere.** Against an additive
-Haar measure on a finite-dimensional real normed space, the derivative of the distance to a
-nonempty set `s` has norm one at almost every point off the closure of `s`, and vanishes on the
+/-- *The distance to a set solves the eikonal equation almost everywhere.* Against an additive Haar
+measure on a finite-dimensional real normed space, the derivative of the distance to a nonempty set
+{lean}`s` has norm one at almost every point off the closure of {lean}`s`, and vanishes on the
 closure. -/
 theorem norm_fderiv_infDist_ae_eq_indicator {s : Set E} (hs : s.Nonempty) :
     (fun x => ‖fderiv ℝ (infDist · s) x‖) =ᵐ[μ] (closure s)ᶜ.indicator 1 := by

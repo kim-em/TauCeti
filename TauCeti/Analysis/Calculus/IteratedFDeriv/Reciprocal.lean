@@ -13,54 +13,60 @@ import TauCeti.Analysis.Calculus.ContDiff.Bounds
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import Mathlib.Analysis.RCLike.Basic
 public import TauCeti.Analysis.Calculus.IteratedFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated derivatives of reciprocals
 
 This file computes and bounds the iterated derivatives that appear when dividing by a real or
-complex function `p` that does not vanish: a coordinate `t` divided by a positive period `p`, as in
-the normalized time `t / p` of a circle of period `p`, or a cutoff divided by an elliptic symbol,
-as in microlocal elliptic regularity.
+complex function $`p` that does not vanish: a coordinate $`t` divided by a positive period $`p`, as
+in the normalized time $`t / p` of a circle of period $`p`, or a cutoff divided by an elliptic
+symbol, as in microlocal elliptic regularity.
 
-In one variable, the `k`-th derivative of `x ↦ c / x` is `(-1)^k k! c / x^(k+1)`
-(`TauCeti.iteratedDeriv_const_div`), and that of `x ↦ c / (x - a)` is
-`(-1)^k k! c / (x - a)^(k+1)` (`TauCeti.iteratedDeriv_const_div_sub`). So the norm of the `k`-th
-iterated derivative of `x ↦ x⁻¹` is `k! / ‖x‖^(k+1)` (`TauCeti.norm_iteratedFDeriv_inv`); on
-`𝕜 = ℝ` or `ℂ`, so is that of its real iterated derivative
-(`TauCeti.norm_iteratedFDeriv_real_inv`). Consequently, for `|c| ≤ R` and `ε ≤ |x|`, the `k`-th
-derivative of `x ↦ c / x` is at most `k! R / ε^(k+1)`, and its derivative in `c` is at most
-`k! / ε^(k+1)` (`TauCeti.norm_iteratedDeriv_const_div_le`,
-`TauCeti.norm_deriv_iteratedDeriv_const_div_le`). The `k`-th derivative is linear in `c`, so all
-of its derivatives of order at least two in `c` vanish
-(`TauCeti.iteratedDeriv_add_two_iteratedDeriv_const_div`).
+In one variable, the $`k`-th derivative of $`x \mapsto c / x` is $`(-1)^k k! c / x^{k+1}`
+({forward}`TauCeti.iteratedDeriv_const_div`), and that of $`x \mapsto c / (x - a)` is
+$`(-1)^k k! c / (x - a)^{k+1}` ({forward}`TauCeti.iteratedDeriv_const_div_sub`). So the norm of the
+$`k`-th iterated derivative of $`x \mapsto x^{-1}` is $`k! / \|x\|^{k+1}`
+({forward}`TauCeti.norm_iteratedFDeriv_inv`); on $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, so is
+that of its real iterated derivative ({forward}`TauCeti.norm_iteratedFDeriv_real_inv`).
+Consequently, for $`|c| \le R` and $`\varepsilon \le |x|`, the $`k`-th derivative of
+$`x \mapsto c / x` is at most $`k! R / \varepsilon^{k+1}`, and its derivative in $`c` is at most
+$`k! / \varepsilon^{k+1}` ({forward}`TauCeti.norm_iteratedDeriv_const_div_le`,
+{forward}`TauCeti.norm_deriv_iteratedDeriv_const_div_le`). The $`k`-th derivative is linear in $`c`,
+so all of its derivatives of order at least two in $`c` vanish
+({forward}`TauCeti.iteratedDeriv_add_two_iteratedDeriv_const_div`).
 
-For a real or complex function `p` of class `C^k` with `ε ≤ ‖p x‖`, `0 < ε ≤ 1` and
-`‖D^i p x‖ ≤ C` for `1 ≤ i ≤ k`, where `1 ≤ C`, Faà di Bruno's bound (Mathlib's
-`norm_iteratedFDerivWithin_comp_le`, applied on the open set where `p` does not vanish) gives
-`‖D^k (p⁻¹) x‖ ≤ (k!)^2 C^k / ε^(k+1)` (`TauCeti.norm_iteratedFDeriv_inv_comp_le`). Rescaling,
-if the derivatives of order at most `n` of `p` are bounded by `A t` and `c t ≤ ‖p y‖` for a scale
-`t > 0`, then those of `p⁻¹` are bounded by `Q / t` with `Q` depending only on `n`, `A` and `c`
-(`TauCeti.exists_norm_iteratedFDeriv_inv_le_div`).
+For a real or complex function $`p` of class $`C^k` with $`\varepsilon \le \|p x\|`,
+$`0 < \varepsilon \le 1` and $`\|D^i p x\| \le C` for $`1 \le i \le k`, where $`1 \le C`, Faà di
+Bruno's bound (Mathlib's {name}`norm_iteratedFDerivWithin_comp_le`, applied on the open set where
+$`p` does not vanish) gives $`\|D^k (p^{-1}) x\| \le (k!)^2 C^k / \varepsilon^{k+1}`
+({forward}`TauCeti.norm_iteratedFDeriv_inv_comp_le`). Rescaling, if the derivatives of order at most
+$`n` of $`p` are bounded by $`A t` and $`c t \le \|p y\|` for a scale $`t > 0`, then those of
+$`p^{-1}` are bounded by $`Q / t` with $`Q` depending only on $`n`, $`A` and $`c`
+({forward}`TauCeti.exists_norm_iteratedFDeriv_inv_le_div`).
 
-When `0 < ε ≤ 1` and `1 ≤ C`, the bounds `(k!)^2 C^k / ε^(k+1)` are at least one, increase with
-`k`, and grow fast enough in `k` that `k + 1` times one of them is at most the next
-(`TauCeti.one_le_factorial_sq_mul_pow_div_pow`,
-`TauCeti.factorial_sq_mul_pow_div_pow_le_of_le`,
-`TauCeti.succ_mul_factorial_sq_mul_pow_div_pow_le`). Consequently, under the same conditions, if
-`1 ≤ k` and the derivatives of order at most `k` of a function `g` with values in a normed algebra
-`A` obey these bounds, then the `k`-th iterated derivative of the fibrewise multiplication
-`(b, t) ↦ (b, t * g b)` has norm at most `(k!)^2 C^k (R + 1) / ε^(k+1)` where `‖t‖ ≤ R`
-(`TauCeti.norm_iteratedFDeriv_fst_prodMk_snd_mul_comp_fst_le_of_factorial_sq_mul_pow_div_pow`).
-For `g = p⁻¹` this bounds the derivatives of the normalization `(b, t) ↦ (b, t / p b)`.
+When $`0 < \varepsilon \le 1` and $`1 \le C`, the bounds $`(k!)^2 C^k / \varepsilon^{k+1}` are at
+least one, increase with $`k`, and grow fast enough in $`k` that $`k + 1` times one of them is at
+most the next ({forward}`TauCeti.one_le_factorial_sq_mul_pow_div_pow`,
+{forward}`TauCeti.factorial_sq_mul_pow_div_pow_le_of_le`,
+{forward}`TauCeti.succ_mul_factorial_sq_mul_pow_div_pow_le`). Consequently, under the same
+conditions, if $`1 \le k` and the derivatives of order at most $`k` of a function $`g` with values
+in a normed algebra $`A` obey these bounds, then the $`k`-th iterated derivative of the fibrewise
+multiplication $`(b, t) \mapsto (b, t \cdot g(b))` has norm at most
+$`(k!)^2 C^k (R + 1) / \varepsilon^{k+1}` where $`\|t\| \le R`
+({forward}`TauCeti.norm_iteratedFDeriv_fst_prodMk_snd_mul_comp_fst_le_of_factorial_sq_mul_pow_div_pow`).
+For $`g = p^{-1}` this bounds the derivatives of the normalization $`(b, t) \mapsto (b, t / p b)`.
 
-Under the same conditions on `f` in place of `p`, if moreover `g` is of class `C^k` with
-`‖D^i g x‖ ≤ C` for `i ≤ k`, then the Leibniz rule bounds every derivative of order at most `k` of
-the quotient `g / f` at `x` by `2^k (k!)^2 C^(k+1) / ε^(k+1)`
-(`TauCeti.norm_iteratedFDeriv_div_le`).
+Under the same conditions on $`f` in place of $`p`, if moreover $`g` is of class $`C^k` with
+$`\|D^i g x\| \le C` for $`i \le k`, then the Leibniz rule bounds every derivative of order at most
+$`k` of the quotient $`g / f` at $`x` by $`2^k (k!)^2 C^{k+1} / \varepsilon^{k+1}`
+({forward}`TauCeti.norm_iteratedFDeriv_div_le`).
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, second edition, Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, second edition, Graduate Texts in
   Mathematics 60, Springer, 1989, Section 50 (angle variables of a family of tori whose periods
   vary with the action variables).
 -/
@@ -75,8 +81,8 @@ section OneVariable
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
-/-- The `k`-th derivative of `x ↦ c / x` is `(-1)^k k! c / x^(k+1)`. At `x = 0` both sides
-vanish, with the conventions `0⁻¹ = 0` and `c / 0 = 0`. -/
+/-- The {lean}`k`-th derivative of $`x \mapsto c / x` is $`(-1)^k k! c / x^{k+1}`. At $`x = 0` both
+sides vanish, with the conventions $`0^{-1} = 0` and $`c / 0 = 0`. -/
 @[simp]
 theorem iteratedDeriv_const_div (k : ℕ) (c x : 𝕜) :
     iteratedDeriv k (fun y ↦ c / y) x = (-1) ^ k * k ! * c / x ^ (k + 1) := by
@@ -85,17 +91,17 @@ theorem iteratedDeriv_const_div (k : ℕ) (c x : 𝕜) :
   rw [show (-1 - k : ℤ) = -((k + 1 : ℕ) : ℤ) by push_cast; ring, zpow_neg, zpow_natCast]
   ring
 
-/-- The `k`-th derivative of `x ↦ c / (x - a)` is `(-1)^k k! c / (x - a)^(k+1)`. At `x = a` both
-sides vanish, with the conventions `0⁻¹ = 0` and `c / 0 = 0`. -/
+/-- The {lean}`k`-th derivative of $`x \mapsto c / (x - a)` is $`(-1)^k k! c / (x - a)^{k+1}`. At
+$`x = a` both sides vanish, with the conventions $`0^{-1} = 0` and $`c / 0 = 0`. -/
 @[simp]
 theorem iteratedDeriv_const_div_sub (k : ℕ) (c a x : 𝕜) :
     iteratedDeriv k (fun y ↦ c / (y - a)) x = (-1) ^ k * k ! * c / (x - a) ^ (k + 1) := by
   rw [congrFun (iteratedDeriv_comp_sub_const (n := k) (f := fun y ↦ c / y) (s := a)) x,
     iteratedDeriv_const_div]
 
-/-- The `k`-th derivative of `x ↦ c / x ^ m` is
-`(-1)^k (m.ascFactorial k) c / x ^ (m + k)`. At `x = 0` with `m + k > 0` both sides
-vanish, with the conventions `0⁻¹ = 0` and `c / 0 = 0`. -/
+/-- The {lean}`k`-th derivative of $`x \mapsto c / x^m` is
+{lean}`(-1) ^ k * ((m.ascFactorial k : ℕ) : 𝕜) * c / x ^ (m + k)`. At $`x = 0` with $`m + k > 0`
+both sides vanish, with the conventions $`0^{-1} = 0` and $`c / 0 = 0`. -/
 theorem iteratedDeriv_const_div_pow (k m : ℕ) (c x : 𝕜) :
     iteratedDeriv k (fun y ↦ c / y ^ m) x =
       (-1) ^ k * ((m.ascFactorial k : ℕ) : 𝕜) * c / x ^ (m + k) := by
@@ -115,7 +121,8 @@ theorem iteratedDeriv_const_div_pow (k m : ℕ) (c x : 𝕜) :
   rw [hprod, hexp, zpow_neg, zpow_natCast]
   ring
 
-/-- The `k`-th derivative of `x ↦ c / x` at a fixed point `x` is linear in `c`. -/
+/-- The {lean}`k`-th derivative of $`x \mapsto c / x` at a fixed point {lean}`x` is linear in $`c`.
+-/
 private theorem iteratedDeriv_const_div_eq_mul (k : ℕ) (x : 𝕜) :
     (fun c ↦ iteratedDeriv k (fun y ↦ c / y) x) =
       fun c ↦ c * ((-1) ^ k * k ! / x ^ (k + 1)) := by
@@ -123,14 +130,15 @@ private theorem iteratedDeriv_const_div_eq_mul (k : ℕ) (x : 𝕜) :
   rw [iteratedDeriv_const_div]
   ring
 
-/-- The derivative in `c` of the `k`-th derivative of `x ↦ c / x` is `(-1)^k k! / x^(k+1)`. -/
+/-- The derivative in {lean}`c` of the {lean}`k`-th derivative of $`x \mapsto c / x` is
+$`(-1)^k k! / x^{k+1}`. -/
 theorem deriv_iteratedDeriv_const_div (k : ℕ) (c x : 𝕜) :
     deriv (fun c' ↦ iteratedDeriv k (fun y ↦ c' / y) x) c = (-1) ^ k * k ! / x ^ (k + 1) := by
   rw [iteratedDeriv_const_div_eq_mul]
   simp
 
-/-- The `k`-th derivative of `x ↦ c / x` is linear in `c`, so its derivatives of order at least
-two in `c` vanish. -/
+/-- The {lean}`k`-th derivative of $`x \mapsto c / x` is linear in {lean}`c`, so its derivatives of
+order at least two in {lean}`c` vanish. -/
 theorem iteratedDeriv_add_two_iteratedDeriv_const_div (j k : ℕ) (c x : 𝕜) :
     iteratedDeriv (j + 2) (fun c' ↦ iteratedDeriv k (fun y ↦ c' / y) x) c = 0 := by
   rw [iteratedDeriv_const_div_eq_mul, iteratedDeriv_succ', iteratedDeriv_succ']
@@ -142,7 +150,7 @@ section OneVariableBound
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- The `k`-th iterated derivative of `x ↦ x⁻¹` has norm `k! / ‖x‖^(k+1)`. -/
+/-- The {lean}`k`-th iterated derivative of $`x \mapsto x^{-1}` has norm $`k! / \|x\|^{k+1}`. -/
 @[simp]
 theorem norm_iteratedFDeriv_inv (k : ℕ) (x : 𝕜) :
     ‖iteratedFDeriv 𝕜 k (fun y : 𝕜 ↦ y⁻¹) x‖ = k ! / ‖x‖ ^ (k + 1) := by
@@ -152,8 +160,8 @@ theorem norm_iteratedFDeriv_inv (k : ℕ) (x : 𝕜) :
   rw [h]
   simp [norm_pow]
 
-/-- For `‖c‖ ≤ R` and `ε ≤ ‖x‖` with `0 < ε`, the `k`-th derivative of `x ↦ c / x` is at most
-`k! R / ε^(k+1)`. -/
+/-- For $`\|c\| \le R` and $`\varepsilon \le \|x\|` with $`0 < \varepsilon`, the {lean}`k`-th
+derivative of $`x \mapsto c / x` is at most $`k! R / \varepsilon^{k+1}`. -/
 theorem norm_iteratedDeriv_const_div_le (k : ℕ) {c x : 𝕜} {R ε : ℝ} (hc : ‖c‖ ≤ R)
     (hε : 0 < ε) (hx : ε ≤ ‖x‖) :
     ‖iteratedDeriv k (fun y ↦ c / y) x‖ ≤ k ! * R / ε ^ (k + 1) := by
@@ -163,8 +171,8 @@ theorem norm_iteratedDeriv_const_div_le (k : ℕ) {c x : 𝕜} {R ε : ℝ} (hc 
   have hR : 0 ≤ R := (norm_nonneg c).trans hc
   gcongr
 
-/-- For `ε ≤ ‖x‖` with `0 < ε`, the derivative in `c` of the `k`-th derivative of
-`x ↦ c / x` is at most `k! / ε^(k+1)`. -/
+/-- For $`\varepsilon \le \|x\|` with $`0 < \varepsilon`, the derivative in {lean}`c` of the
+{lean}`k`-th derivative of $`x \mapsto c / x` is at most $`k! / \varepsilon^{k+1}`. -/
 theorem norm_deriv_iteratedDeriv_const_div_le (k : ℕ) (c : 𝕜) {x : 𝕜} {ε : ℝ} (hε : 0 < ε)
     (hx : ε ≤ ‖x‖) :
     ‖deriv (fun c' ↦ iteratedDeriv k (fun y ↦ c' / y) x) c‖ ≤ k ! / ε ^ (k + 1) := by
@@ -179,16 +187,18 @@ section Reciprocal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The `k`-th real iterated derivative of `z ↦ z⁻¹` on `𝕜 = ℝ` or `ℂ` has norm `k! / ‖z‖^(k+1)`
-away from `0`: it is the `k`-th complex derivative with the scalars restricted to `ℝ`. -/
+/-- The {lean}`k`-th real iterated derivative of $`z \mapsto z^{-1}` on $`\mathbb{k} = \mathbb{R}`
+or $`\mathbb{C}` has norm $`k! / \|z\|^{k+1}` away from $`0`: it is the {lean}`k`-th complex
+derivative with the scalars restricted to $`\mathbb{R}`. -/
 theorem norm_iteratedFDeriv_real_inv {𝕜 : Type*} [RCLike 𝕜] (k : ℕ) {z : 𝕜} (hz : z ≠ 0) :
     ‖iteratedFDeriv ℝ k (fun y : 𝕜 ↦ y⁻¹) z‖ = k ! / ‖z‖ ^ (k + 1) := by
   rw [← ContDiffAt.restrictScalars_iteratedFDeriv (𝕜 := ℝ) (contDiffAt_inv 𝕜 hz (n := k)),
     Function.comp_apply, ContinuousMultilinearMap.norm_restrictScalars, norm_iteratedFDeriv_inv]
 
-/-- **Derivative bounds for the reciprocal of a function.** Let `p : E → 𝕜`, with `𝕜 = ℝ` or `ℂ`,
-be a function of class `C^k`. If `ε ≤ ‖p x‖` with `0 < ε ≤ 1`, and `‖D^i p x‖ ≤ C` for
-`1 ≤ i ≤ k` with `1 ≤ C`, then `‖D^k (p⁻¹) x‖ ≤ (k!)^2 C^k / ε^(k+1)`. -/
+/-- *Derivative bounds for the reciprocal of a function.* Let $`p : E \to \mathbb{k}`, with
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, be a function of class $`C^k`. If {lean}`ε ≤ ‖p x‖`
+with $`0 < \varepsilon \le 1`, and $`\|D^i p x\| \le C` for $`1 \le i \le k` with $`1 \le C`, then
+$`\|D^k (p^{-1}) x\| \le (k!)^2 C^k / \varepsilon^{k+1}`. -/
 theorem norm_iteratedFDeriv_inv_comp_le {𝕜 : Type*} [RCLike 𝕜] {p : E → 𝕜} {k : ℕ}
     (hp : ContDiff ℝ k p) {x : E} {ε C : ℝ} (hε : 0 < ε) (hε₁ : ε ≤ 1) (hx : ε ≤ ‖p x‖)
     (hC : 1 ≤ C) (hD : ∀ i, 1 ≤ i → i ≤ k → ‖iteratedFDeriv ℝ i p x‖ ≤ C) :
@@ -217,11 +227,12 @@ theorem norm_iteratedFDeriv_inv_comp_le {𝕜 : Type*} [RCLike 𝕜] {p : E → 
   calc ‖iteratedFDeriv ℝ k (fun y ↦ (p y)⁻¹) x‖ ≤ k ! * (k ! / ε ^ (k + 1)) * C ^ k := h
     _ = (k ! : ℝ) ^ 2 * C ^ k / ε ^ (k + 1) := by ring
 
-/-- **Derivative bounds for the reciprocal of a large function.** Let `t > 0` be a scale. If
-`p : E → 𝕜`, with `𝕜 = ℝ` or `ℂ`, is of class `C^n`, its derivatives of order at most `n` at `y`
-are bounded by `A t` and `c t ≤ ‖p y‖` with `c > 0`, then the derivatives of order at most `n` of
-`p⁻¹` at `y` are bounded by `Q / t`, where `Q` depends only on `n`, `A` and `c`. This is how a
-cutoff is divided by an elliptic symbol of size `t = (1 + ‖η‖) ^ M`. -/
+/-- *Derivative bounds for the reciprocal of a large function.* Let $`t > 0` be a scale. If
+$`p : E \to \mathbb{k}`, with $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, is of class $`C^n`, its
+derivatives of order at most {lean}`n` at $`y` are bounded by $`A t` and $`c t \le \|p y\|` with
+$`c > 0`, then the derivatives of order at most {lean}`n` of $`p^{-1}` at $`y` are bounded by
+$`Q / t`, where $`Q` depends only on {lean}`n`, {lean}`A` and {lean}`c`. This is how a cutoff is
+divided by an elliptic symbol of size $`t = (1 + \|\eta\|)^M`. -/
 theorem exists_norm_iteratedFDeriv_inv_le_div {𝕜 : Type*} [RCLike 𝕜] (n : ℕ)
     (A : ℝ) {c : ℝ} (hc : 0 < c) :
     ∃ Q, 0 ≤ Q ∧ ∀ (p : E → 𝕜) (t : ℝ) (y : E), 0 < t → ContDiff ℝ n p →
@@ -268,8 +279,8 @@ end Reciprocal
 
 section FiberwiseMul
 
-/-- The bound `(k!)^2 C^k / ε^(k+1)` of `TauCeti.norm_iteratedFDeriv_inv_comp_le` is at least one
-when `0 < ε ≤ 1` and `1 ≤ C`. -/
+/-- The bound $`(k!)^2 C^k / \varepsilon^{k+1}` of {name}`TauCeti.norm_iteratedFDeriv_inv_comp_le`
+is at least one when $`0 < \varepsilon \le 1` and $`1 \le C`. -/
 theorem one_le_factorial_sq_mul_pow_div_pow (k : ℕ) {ε C : ℝ} (hε : 0 < ε) (hε₁ : ε ≤ 1)
     (hC : 1 ≤ C) : 1 ≤ (k ! : ℝ) ^ 2 * C ^ k / ε ^ (k + 1) := by
   rw [one_le_div (by positivity)]
@@ -278,8 +289,9 @@ theorem one_le_factorial_sq_mul_pow_div_pow (k : ℕ) {ε C : ℝ} (hε : 0 < ε
       one_le_mul_of_one_le_of_one_le (one_le_pow₀ (by exact_mod_cast k.factorial_pos))
         (one_le_pow₀ hC)
 
-/-- For `0 < ε ≤ 1` and `1 ≤ C`, `k + 1` times the bound `(k!)^2 C^k / ε^(k+1)` of
-`TauCeti.norm_iteratedFDeriv_inv_comp_le` is at most the bound of order `k + 1`. -/
+/-- For $`0 < \varepsilon \le 1` and $`1 \le C`, $`k + 1` times the bound
+$`(k!)^2 C^k / \varepsilon^{k+1}` of {name}`TauCeti.norm_iteratedFDeriv_inv_comp_le` is at most the
+bound of order $`k + 1`. -/
 theorem succ_mul_factorial_sq_mul_pow_div_pow_le (k : ℕ) {ε C : ℝ} (hε : 0 < ε)
     (hε₁ : ε ≤ 1) (hC : 1 ≤ C) :
     ((k + 1 : ℕ) : ℝ) * ((k ! : ℝ) ^ 2 * C ^ k / ε ^ (k + 1)) ≤
@@ -298,9 +310,9 @@ theorem succ_mul_factorial_sq_mul_pow_div_pow_le (k : ℕ) {ε C : ℝ} (hε : 0
         push_cast
         ring
 
-/-- For `0 < ε ≤ 1` and `1 ≤ C`, the bound `(k!)^2 C^k / ε^(k+1)` of
-`TauCeti.norm_iteratedFDeriv_inv_comp_le` increases with `k`, so it bounds every derivative of
-order at most `k`. -/
+/-- For $`0 < \varepsilon \le 1` and $`1 \le C`, the bound $`(k!)^2 C^k / \varepsilon^{k+1}` of
+{name}`TauCeti.norm_iteratedFDeriv_inv_comp_le` increases with {lean}`k`, so it bounds every
+derivative of order at most {lean}`k`. -/
 theorem factorial_sq_mul_pow_div_pow_le_of_le {j k : ℕ} (hjk : j ≤ k) {ε C : ℝ} (hε : 0 < ε)
     (hε₁ : ε ≤ 1) (hC : 1 ≤ C) :
     (j ! : ℝ) ^ 2 * C ^ j / ε ^ (j + 1) ≤ (k ! : ℝ) ^ 2 * C ^ k / ε ^ (k + 1) :=
@@ -313,11 +325,13 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   [NormedSpace 𝕜 E] {A : Type*} [NormedRing A] [NormedAlgebra 𝕜 A] {g : E → A} {k : ℕ}
   {z : E × A}
 
-/-- **Derivative bound for a fibrewise multiplication by a reciprocal-type function.** For
-`g : E → A` of class `C^k` with `1 ≤ k`, if `‖z.2‖ ≤ R` and `‖D^j g (z.1)‖ ≤ (j!)^2 C^j / ε^(j+1)`
-for all `j ≤ k`, with `0 < ε ≤ 1` and `1 ≤ C`, as for `g = p⁻¹` in
-`TauCeti.norm_iteratedFDeriv_inv_comp_le`, then the `k`-th iterated derivative of
-`w ↦ (w.1, w.2 * g w.1)` on `E × A` has norm at most `(k!)^2 C^k (R + 1) / ε^(k+1)` at `z`. -/
+/-- *Derivative bound for a fibrewise multiplication by a reciprocal-type function.* For
+$`g : E \to A` of class $`C^k` with $`1 \le k`, if {lean}`‖z.2‖ ≤ R` and
+$`\|D^j g(z_1)\| \le (j!)^2 C^j / \varepsilon^{j+1}` for all $`j \le k`, with
+$`0 < \varepsilon \le 1` and $`1 \le C`, as for $`g = p^{-1}` in
+{name}`TauCeti.norm_iteratedFDeriv_inv_comp_le`, then the {lean}`k`-th iterated derivative of
+{lean}`fun w : E × A ↦ (w.1, w.2 * g w.1)` on $`E \times A` has norm at most
+$`(k!)^2 C^k (R + 1) / \varepsilon^{k+1}` at {lean}`z`. -/
 theorem norm_iteratedFDeriv_fst_prodMk_snd_mul_comp_fst_le_of_factorial_sq_mul_pow_div_pow
     (hg : ContDiff 𝕜 k g) (hk : 1 ≤ k) {R ε C : ℝ} (hz : ‖z.2‖ ≤ R) (hε : 0 < ε)
     (hε₁ : ε ≤ 1) (hC : 1 ≤ C)
@@ -353,11 +367,12 @@ section Quotient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Derivative bounds for a quotient.** Let `f g : E → 𝕜`, with `𝕜 = ℝ` or `ℂ`, be functions of
-class `C^k` and `j ≤ k`. If `ε ≤ ‖f x‖` with `0 < ε ≤ 1`, `‖D^i f x‖ ≤ C` for `1 ≤ i ≤ k` and
-`‖D^i g x‖ ≤ C` for `i ≤ k`, with `1 ≤ C`, then the `j`-th iterated derivative of `y ↦ g y / f y`
-at `x` has norm at most `2^k (k!)^2 C^(k+1) / ε^(k+1)`. The case `i = 0` of the hypothesis on `g`
-is the bound `‖g x‖ ≤ C`. -/
+/-- *Derivative bounds for a quotient.* Let $`f g : E \to \mathbb{k}`, with
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, be functions of class $`C^k` and $`j \le k`. If
+{lean}`ε ≤ ‖f x‖` with $`0 < \varepsilon \le 1`, $`\|D^i f x\| \le C` for $`1 \le i \le k` and
+$`\|D^i g x\| \le C` for $`i \le k`, with $`1 \le C`, then the {lean}`j`-th iterated derivative of
+$`y \mapsto g y / f y` at {lean}`x` has norm at most $`2^k (k!)^2 C^{k+1} / \varepsilon^{k+1}`. The
+case $`i = 0` of the hypothesis on {lean}`g` is the bound {lean}`‖g x‖ ≤ C`. -/
 theorem norm_iteratedFDeriv_div_le {𝕜 : Type*} [RCLike 𝕜] {f g : E → 𝕜} {k : ℕ}
     (hf : ContDiff ℝ k f) (hg : ContDiff ℝ k g) {j : ℕ} (hjk : j ≤ k) {x : E} {ε C : ℝ}
     (hε : 0 < ε) (hε₁ : ε ≤ 1) (hx : ε ≤ ‖f x‖) (hC : 1 ≤ C)

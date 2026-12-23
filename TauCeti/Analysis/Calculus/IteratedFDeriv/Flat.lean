@@ -7,17 +7,20 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated derivatives of functions flat at a point
 
-If the derivatives of order `1 ≤ i ≤ k` of a `C^{k+1}` function `f` vanish at `x`, then iterating
-the mean value inequality down the tower of derivatives bounds how far each derivative of order at
-most `k` moves away from `x`: on a convex set where `‖D^{k+1} f‖ ≤ M`, the derivative of order
-`k - j` moves by at most `M * ‖y - x‖ ^ (j + 1)`
-(`TauCeti.norm_iteratedFDeriv_sub_le_of_iteratedFDeriv_eq_zero`). For `j = k` this is the
-Taylor-type estimate `‖f y - f x‖ ≤ M * ‖y - x‖ ^ (k + 1)`
-(`TauCeti.norm_sub_le_pow_of_iteratedFDeriv_eq_zero`).
+If the derivatives of order $`1 \le i \le k` of a $`C^{k+1}` function $`f` vanish at $`x`, then
+iterating the mean value inequality down the tower of derivatives bounds how far each derivative of
+order at most $`k` moves away from $`x`: on a convex set where $`\|D^{k+1} f\| \le M`, the
+derivative of order $`k - j` moves by at most $`M \cdot \|y - x\|^{j + 1}`
+({forward}`TauCeti.norm_iteratedFDeriv_sub_le_of_iteratedFDeriv_eq_zero`). For $`j = k` this is the
+Taylor-type estimate $`\|f(y) - f(x)\| \le M \cdot \|y - x\|^{k + 1}`
+({forward}`TauCeti.norm_sub_le_pow_of_iteratedFDeriv_eq_zero`).
 -/
 
 public section
@@ -31,9 +34,9 @@ variable {E F : Type*}
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {f : E → F} {k : ℕ} {s : Set E}
 
-/-- If `f` is `C^{k+1}` on a convex set `s` with `‖D^{k+1} f‖ ≤ M` there, and the derivatives of
-order `1 ≤ i ≤ k` vanish at `x ∈ s`, then for every `j ≤ k` the derivative of order `k - j` moves
-by at most `M * ‖y - x‖ ^ (j + 1)` between `x` and `y ∈ s`. -/
+/-- If {lean}`f` is $`C^{k+1}` on a convex set {lean}`s` with $`\|D^{k+1} f\| \le M` there, and the
+derivatives of order $`1 \le i \le k` vanish at $`x \in s`, then for every $`j \le k` the derivative
+of order $`k - j` moves by at most $`M \cdot \|y - x\|^{j + 1}` between {lean}`x` and $`y \in s`. -/
 theorem norm_iteratedFDeriv_sub_le_of_iteratedFDeriv_eq_zero {M : ℝ} {x : E}
     (hf : ∀ y ∈ s, ContDiffAt ℝ (k + 1 : ℕ) f y) (hs : Convex ℝ s) (hx : x ∈ s)
     (hM : ∀ y ∈ s, ‖iteratedFDeriv ℝ (k + 1) f y‖ ≤ M)
@@ -73,9 +76,10 @@ theorem norm_iteratedFDeriv_sub_le_of_iteratedFDeriv_eq_zero {M : ℝ} {x : E}
         ≤ M * ‖y - x‖ ^ (j + 1) * ‖y - x‖ := this
       _ = M * ‖y - x‖ ^ (j + 1 + 1) := by rw [mul_assoc, ← pow_succ]
 
-/-- **The Taylor-type estimate at a flat point.** If `f` is `C^{k+1}` on a convex set `s` whose
-`(k+1)`-st derivative is bounded by `M`, and if all iterated derivatives of order `1 ≤ i ≤ k`
-vanish at `x ∈ s`, then `f` moves points of `s` by at most `M * ‖y - x‖ ^ (k + 1)`. -/
+/-- *The Taylor-type estimate at a flat point.* If {lean}`f` is $`C^{k+1}` on a convex set {lean}`s`
+whose $`(k+1)`-st derivative is bounded by {lean}`M`, and if all iterated derivatives of order
+$`1 \le i \le k` vanish at $`x \in s`, then {lean}`f` moves points of {lean}`s` by at most
+$`M \cdot \|y - x\|^{k + 1}`. -/
 theorem norm_sub_le_pow_of_iteratedFDeriv_eq_zero {M : ℝ} {x y : E}
     (hf : ∀ z ∈ s, ContDiffAt ℝ (k + 1 : ℕ) f z) (hs : Convex ℝ s) (hx : x ∈ s) (hy : y ∈ s)
     (hM : ∀ z ∈ s, ‖iteratedFDeriv ℝ (k + 1) f z‖ ≤ M)

@@ -6,30 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equality of finite jets in nonlinear bundle coordinates
 
-`TauCeti.SameJetAt` means equality of values and all Fréchet derivatives through a
+{forward}`TauCeti.SameJetAt` means equality of values and all Fréchet derivatives through a
 specified finite order. The composition theorem uses Mathlib's Faà di Bruno formula;
 in particular it retains all derivatives of nonlinear coordinate changes.
 
-For local sections, `SameJetAt.coordChange` treats simultaneous base changes and
-base-dependent nonlinear fibre changes. The converse, `sameJetAt_coordChange_iff`,
-uses inverse changes defined only as germs. Thus equality of finite jets of smooth
-local sections is independent of the bundle coordinates. Over `ℝ` or `ℂ`, the
-derivatives of a `C^n` map through order `n` are symmetric multilinear maps: ordered
-arguments are evaluations of one derivative, not independent jet coordinates.
-Over a general nontrivially normed field, the results compare `iteratedFDeriv`
-directly and do not require symmetry.
+For local sections, {forward (full := TauCeti.SameJetAt.coordChange)}`SameJetAt.coordChange` treats
+simultaneous base changes and base-dependent nonlinear fibre changes. The converse,
+{forward (full := TauCeti.sameJetAt_coordChange_iff)}`sameJetAt_coordChange_iff`, uses inverse
+changes defined only as germs. Thus equality of finite jets of smooth local sections is independent
+of the bundle coordinates. Over $`\mathbb{R}` or $`\mathbb{C}`, the derivatives of a $`C^n` map
+through order $`n` are symmetric multilinear maps: ordered arguments are evaluations of one
+derivative, not independent jet coordinates. Over a general nontrivially normed field, the results
+compare {name}`iteratedFDeriv` directly and do not require symmetry.
 
 This file concerns equivalence of local sections in charts. It does not construct
 the global jet bundle, its smooth atlas, or realization of prescribed derivative tuples.
 
 ## References
 
-* Ian M. Anderson, *The Variational Bicomplex*, Chapter 1, §A.
-* Kolář, Michor and Slovák, *Natural Operations in Differential Geometry*, Chapter 12.
+* Ian M. Anderson, _The Variational Bicomplex_, Chapter 1, §A.
+* Kolář, Michor and Slovák, _Natural Operations in Differential Geometry_, Chapter 12.
 -/
 
 public section
@@ -138,7 +141,7 @@ theorem linearIsometryEquiv_comp (h : SameJetAt 𝕜 n x f f') (e : F ≃ₗᵢ[
   simpa only [LinearIsometryEquiv.coe_toContinuousLinearEquiv] using
     h.continuousLinearEquiv_comp e.toContinuousLinearEquiv
 
-/-- Taking `m` derivatives lowers the order of equal jets by `m`.
+/-- Taking {lean}`m` derivatives lowers the order of equal jets by {lean}`m`.
 No differentiability assumption is needed. -/
 theorem iteratedFDeriv (h : SameJetAt 𝕜 (n + m) x f f') :
     SameJetAt 𝕜 n x (iteratedFDeriv 𝕜 m f) (iteratedFDeriv 𝕜 m f') := by
@@ -326,9 +329,10 @@ theorem sameJetAt_one_iff {f g : E → F} {x : E} :
     SameJetAt 𝕜 1 x f g ↔ f x = g x ∧ fderiv 𝕜 f x = fderiv 𝕜 g x := by
   rw [sameJetAt_succ_iff_fderiv, sameJetAt_zero_iff]
 
-/-- A fibre change `a` over a base change `k`, followed by a fibre change `b` which is its
-left-inverse germ near `(x, s x)`, recovers a section `s` continuous at `x` near `x`, when the
-base change `h` composed with `k` is the identity germ at `x`. -/
+/-- A fibre change {lean}`a` over a base change {lean}`k`, followed by a fibre change {lean}`b`
+which is its left-inverse germ near {lean}`(x, s x)`, recovers a section {lean}`s` continuous at
+{lean}`x` near {lean}`x`, when the base change {lean}`h` composed with {lean}`k` is the identity
+germ at {lean}`x`. -/
 theorem eventuallyEq_of_inverse_germ {B B' V W : Type*} [TopologicalSpace B]
     [TopologicalSpace V] {h : B' → B} {k : B → B'} {a : B' × V → W} {b : B × W → V}
     {s : B → V} {x : B} (hbase : h ∘ k =ᶠ[𝓝 x] id) (hs : ContinuousAt s x)
@@ -340,10 +344,10 @@ theorem eventuallyEq_of_inverse_germ {B B' V W : Type*} [TopologicalSpace B]
   simpa only [hz, id_eq] using hzi
 
 /-- Equality of finite jets is independent of smooth bundle coordinates. Assume
-`C^n` regularity at the displayed points, `k (h y) = y`, and the base inverse germ
-`h ∘ k =ᶠ[𝓝 (h y)] id`. The same `b` is a left-inverse germ near
-`(h y, f (h y))`; the fibre change must also distinguish the two field values at
-`y` as expressed by `hinj`. No global inverse or fibre-linearity is required. -/
+$`C^n` regularity at the displayed points, {lean}`k (h y) = y`, and the base inverse germ
+{lean}`h ∘ k =ᶠ[𝓝 (h y)] id`. The same {lean}`b` is a left-inverse germ near
+{lean}`(h y, f (h y))`; the fibre change must also distinguish the two field values at
+{lean}`y` as expressed by {lean}`hinj`. No global inverse or fibre-linearity is required. -/
 theorem sameJetAt_coordChange_iff {n : ℕ} {h : E' → E} {k : E → E'}
     {a : E' × F → G} {b : E × G → F} {f f' : E → F} {y : E'}
     (hcf : ContDiffAt 𝕜 n f (h y)) (hcf' : ContDiffAt 𝕜 n f' (h y))

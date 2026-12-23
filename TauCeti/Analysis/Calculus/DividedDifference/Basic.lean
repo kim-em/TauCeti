@@ -9,56 +9,63 @@ public import Mathlib.Analysis.Calculus.DSlope
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import Mathlib.LinearAlgebra.Lagrange
 import TauCeti.LinearAlgebra.Lagrange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divided differences
 
-The divided difference `[x₀, …, xₙ] f` of a function `f : 𝕜 → 𝕜` on nodes `x : Fin (n + 1) → 𝕜`
-is defined by recursion on the number of nodes: `[x₀] f = f x₀`, and for `n ≥ 1`
+The divided difference $`[x_0, \ldots, x_n] f` of a function $`f : \mathbb{k} \to \mathbb{k}` on
+nodes $`x : \operatorname{Fin}(n + 1) \to \mathbb{k}` is defined by recursion on the number of
+nodes: $`[x_0] f = f x_0`, and for $`n \ge 1`
 
-* if `x₀ = xₙ` the value is the normalized derivative `f⁽ⁿ⁾(x₀) / n!`;
-* otherwise it is `([x₁, …, xₙ] f - [x₀, …, x_{n-1}] f) / (xₙ - x₀)`.
+* if $`x_0 = x_n` the value is the normalized derivative $`f^{(n)}(x_0) / n!`;
+* otherwise it is $`([x_1, \ldots, x_n] f - [x_0, \ldots, x_{n-1}] f) / (x_n - x_0)`.
 
 The definition is total. It is the usual divided difference on nodes that are distinct, where
-the first case does not occur, and on nondecreasing real nodes, where `x₀ = xₙ` means that all
-the nodes are equal; with two nodes it is Mathlib's `dslope`.
+the first case does not occur, and on nondecreasing real nodes, where $`x_0 = x_n` means that all
+the nodes are equal; with two nodes it is Mathlib's {name}`dslope`.
 
-On distinct nodes the divided difference is the sum of the values `f (xᵢ)` multiplied by the
-nodal weights `∏_{j ≠ i} (xᵢ - xⱼ)⁻¹`, and it is the coefficient of `Xⁿ` of the Lagrange
-interpolant of `f` at the nodes. Injectivity is needed: on the nodes `(0, 0)` the divided
-difference of `f` is `f' 0`, and the nodal weights vanish.
+On distinct nodes the divided difference is the sum of the values $`f (x_i)` multiplied by the nodal
+weights $`\prod_{j \ne i} (x_i - x_j)^{-1}`, and it is the coefficient of $`X^n` of the Lagrange
+interpolant of $`f` at the nodes. Injectivity is needed: on the nodes $`(0, 0)` the divided
+difference of $`f` is $`f'(0)`, and the nodal weights vanish.
 
 ## Main definitions
 
-* `TauCeti.dividedDifference f n x`: the divided difference of `f` on the `n + 1` nodes `x`.
+* {forward}`TauCeti.dividedDifference` applied to $`f`, $`n` and $`x`: the divided difference of
+  $`f` on the $`n + 1` nodes $`x`.
 
 ## Main results
 
-* `TauCeti.dividedDifference_of_last_eq`: when the first and the last node agree, the divided
-  difference is `f⁽ⁿ⁾(x₀) / n!`.
-* `TauCeti.dividedDifference_eq_iteratedDeriv_of_forall_eq`: on a single repeated node `c`, the
-  divided difference is `f⁽ⁿ⁾(c) / n!`.
-* `TauCeti.dividedDifference_const`, `TauCeti.dividedDifference_add`,
-  `TauCeti.dividedDifference_const_mul`: the divided difference is linear in the function, for
-  functions that are `n` times continuously differentiable at the nodes.
-* `TauCeti.dividedDifference_one`: with two nodes, the divided difference is `dslope`.
-* `TauCeti.dividedDifference_eq_sum_nodalWeight`: the explicit formula on distinct nodes.
-* `TauCeti.dividedDifference_eq_coeff_interpolate`: on distinct nodes, the divided difference is
-  the coefficient of `Xⁿ` of the Lagrange interpolant.
+* {forward}`TauCeti.dividedDifference_of_last_eq`: when the first and the last node agree, the
+  divided difference is $`f^{(n)}(x_0) / n!`.
+* {forward}`TauCeti.dividedDifference_eq_iteratedDeriv_of_forall_eq`: on a single repeated node
+  $`c`, the divided difference is $`f^{(n)}(c) / n!`.
+* {forward}`TauCeti.dividedDifference_const`, {forward}`TauCeti.dividedDifference_add`,
+  {forward}`TauCeti.dividedDifference_const_mul`: the divided difference is linear in the function,
+  for functions that are $`n` times continuously differentiable at the nodes.
+* {forward}`TauCeti.dividedDifference_one`: with two nodes, the divided difference is
+  {name}`dslope`.
+* {forward}`TauCeti.dividedDifference_eq_sum_nodalWeight`: the explicit formula on distinct nodes.
+* {forward}`TauCeti.dividedDifference_eq_coeff_interpolate`: on distinct nodes, the divided
+  difference is the coefficient of $`X^n` of the Lagrange interpolant.
 
 ## References
 
-* R. A. DeVore and G. G. Lorentz, *Constructive Approximation*, Grundlehren der mathematischen
+* R. A. DeVore and G. G. Lorentz, _Constructive Approximation_, Grundlehren der mathematischen
   Wissenschaften 303, Springer (1993), Chapter 4, §7, pp. 120-121: (7.1), properties (c), (d),
   (g), (7.5) and (7.7).
-* L. L. Schumaker, *Spline Functions: Basic Theory*, 3rd ed., Cambridge University Press (2007),
+* L. L. Schumaker, _Spline Functions: Basic Theory_, 3rd ed., Cambridge University Press (2007),
   Definition 2.49, p. 45, Theorem 2.50, (2.87), p. 46, and Theorem 2.51, (2.91)-(2.92), p. 47,
   where the divided difference is a quotient of determinants and the recurrence is a theorem.
 
-The identification with the coefficient of `Xⁿ` of the interpolant follows the treatment of
-divided differences along a sequence of nodes in B. Braams, `lean-POLY`
-(https://github.com/bjbraams/lean-POLY), `POLY/Interpolation/Newton.lean`
-(`coeff_interpolate_Ico`).
+The identification with the coefficient of $`X^n` of the interpolant follows the treatment of
+divided differences along a sequence of nodes in B. Braams, lean-POLY
+(https://github.com/bjbraams/lean-POLY),
+[POLY/Interpolation/Newton.lean](https://github.com/bjbraams/lean-POLY/blob/2c5d90cd8eca9fb1b02bc9cc373aa86d3b737e97/POLY/Interpolation/Newton.lean)
+(the source's lemma on the coefficients of the interpolant on an interval of nodes).
 -/
 
 public section
@@ -70,10 +77,11 @@ namespace TauCeti
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 open scoped Classical in
-/-- The divided difference `[x₀, …, xₙ] f` of `f` on the nodes `x : Fin (n + 1) → 𝕜`: `f (x 0)`
-for one node; for more nodes the normalized derivative `f⁽ⁿ⁾(x₀) / n!` if the first and the last
-node are equal, and otherwise the difference of the divided differences on the last `n` and on
-the first `n` nodes, divided by `xₙ - x₀`. -/
+/-- The divided difference $`[x_0, \ldots, x_n] f` of {lean}`f` on the nodes
+$`x : \operatorname{Fin}(n + 1) \to \mathbb{k}`: $`f(x(0))` for one node; for more nodes the
+normalized derivative $`f^{(n)}(x_0) / n!` if the first and the last node are equal, and otherwise
+the difference of the divided differences on the last {lean}`n` and on the first {lean}`n` nodes,
+divided by $`x_n - x_0`. -/
 noncomputable def dividedDifference (f : 𝕜 → 𝕜) : (n : ℕ) → (Fin (n + 1) → 𝕜) → 𝕜
   | 0, x => f (x 0)
   | n + 1, x =>
@@ -116,21 +124,21 @@ theorem dividedDifference_succ_of_ne {n : ℕ} {x : Fin (n + 2) → 𝕜}
         (x (Fin.last (n + 1)) - x 0) := by
   simp only [dividedDifference_succ, h, ↓reduceIte]
 
-/-- If the first and the last of `n + 1` nodes are equal, the divided difference is the normalized
-derivative `f⁽ⁿ⁾(x₀) / n!`, also for a single node. -/
+/-- If the first and the last of $`n + 1` nodes are equal, the divided difference is the normalized
+derivative $`f^{(n)}(x_0) / n!`, also for a single node. -/
 theorem dividedDifference_of_last_eq {n : ℕ} {x : Fin (n + 1) → 𝕜} (h : x (Fin.last n) = x 0) :
     dividedDifference f n x = iteratedDeriv n f (x 0) / n.factorial := by
   cases n with
   | zero => simp
   | succ n => exact dividedDifference_succ_of_eq f h.symm
 
-/-- On a single repeated node `c` the divided difference is the normalized derivative
-`f⁽ⁿ⁾(c) / n!`. -/
+/-- On a single repeated node {lean}`c` the divided difference is the normalized derivative
+$`f^{(n)}(c) / n!`. -/
 theorem dividedDifference_eq_iteratedDeriv_of_forall_eq {n : ℕ} {x : Fin (n + 1) → 𝕜} {c : 𝕜}
     (h : ∀ i, x i = c) : dividedDifference f n x = iteratedDeriv n f c / n.factorial := by
   rw [dividedDifference_of_last_eq f ((h _).trans (h _).symm), h]
 
-/-- The divided difference of a constant function is the constant on one node and `0` on more
+/-- The divided difference of a constant function is the constant on one node and $`0` on more
 nodes. -/
 @[simp]
 theorem dividedDifference_const (c : 𝕜) (n : ℕ) (x : Fin (n + 1) → 𝕜) :
@@ -142,7 +150,7 @@ theorem dividedDifference_const (c : 𝕜) (n : ℕ) (x : Fin (n + 1) → 𝕜) 
     · simp [dividedDifference_succ_of_eq _ h, iteratedDeriv_const]
     · simp [dividedDifference_succ_of_ne _ h, ih]
 
-/-- The divided difference is additive in the function, provided both functions are `n` times
+/-- The divided difference is additive in the function, provided both functions are {lean}`n` times
 continuously differentiable at the nodes. The differentiability matters only at repeated nodes,
 where the divided difference is a derivative. -/
 theorem dividedDifference_add {g : 𝕜 → 𝕜} {n : ℕ} {x : Fin (n + 1) → 𝕜}
@@ -175,8 +183,8 @@ theorem dividedDifference_const_mul (c : 𝕜) (n : ℕ) (x : Fin (n + 1) → �
     · rw [dividedDifference_succ_of_ne _ h, dividedDifference_succ_of_ne _ h, ih, ih]
       ring
 
-/-- The divided difference on two nodes is Mathlib's `dslope`: the slope for distinct nodes and
-the derivative for equal ones. -/
+/-- The divided difference on two nodes is Mathlib's {name}`dslope`: the slope for distinct nodes
+and the derivative for equal ones. -/
 theorem dividedDifference_one (x : Fin 2 → 𝕜) :
     dividedDifference f 1 x = dslope f (x 0) (x 1) := by
   by_cases h : x 0 = x 1
@@ -185,13 +193,13 @@ theorem dividedDifference_one (x : Fin 2 → 𝕜) :
   · rw [dividedDifference_succ_of_ne f h, dslope_of_ne f (Ne.symm h), slope_def_field]
     simp [Fin.tail, Fin.init]
 
-/-- The divided difference on the two nodes `a`, `b` is `dslope f a b`. -/
+/-- The divided difference on the two nodes {lean}`a`, {lean}`b` is {lean}`dslope f a b`. -/
 theorem dividedDifference_one_eq_dslope (a b : 𝕜) :
     dividedDifference f 1 ![a, b] = dslope f a b :=
   dividedDifference_one f ![a, b]
 
-/-- **The explicit formula for the divided difference.** On distinct nodes,
-`[x₀, …, xₙ] f = ∑ᵢ f (xᵢ) ∏_{j ≠ i} (xᵢ - xⱼ)⁻¹`. -/
+/-- *The explicit formula for the divided difference.* On distinct nodes,
+$`[x_0, \ldots, x_n] f = \sum_i f(x_i) \prod_{j \ne i} (x_i - x_j)^{-1}`. -/
 theorem dividedDifference_eq_sum_nodalWeight (n : ℕ) {x : Fin (n + 1) → 𝕜}
     (hx : Function.Injective x) :
     dividedDifference f n x = ∑ i, f (x i) * Lagrange.nodalWeight univ x i := by
@@ -220,9 +228,9 @@ theorem dividedDifference_eq_sum_nodalWeight (n : ℕ) {x : Fin (n + 1) → 𝕜
       div_eq_iff (sub_ne_zero.mpr h0.symm), sum_mul]
     exact sum_congr rfl fun j _ ↦ by ring
 
-/-- **The divided difference as the coefficient of `Xⁿ` of the interpolant.** On distinct nodes,
-the divided difference of `f` is the coefficient of `Xⁿ` of the Lagrange interpolant of `f` at
-the nodes. -/
+/-- *The divided difference as the coefficient of $`X^n` of the interpolant.* On distinct nodes, the
+divided difference of {lean}`f` is the coefficient of $`X^n` of the Lagrange interpolant of
+{lean}`f` at the nodes. -/
 theorem dividedDifference_eq_coeff_interpolate (n : ℕ) {x : Fin (n + 1) → 𝕜}
     (hx : Function.Injective x) :
     dividedDifference f n x = (Lagrange.interpolate univ x fun i ↦ f (x i)).coeff n := by

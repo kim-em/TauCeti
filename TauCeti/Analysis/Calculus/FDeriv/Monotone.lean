@@ -11,20 +11,23 @@ import Mathlib.Algebra.Order.Hom.Monoid
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
 import Mathlib.Tactic.GCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of monotone functions on ordered spaces
 
 A monotone real function on an ordered real normed space has a monotone derivative wherever it is
-differentiable: along a nonnegative direction `v` the function `t ↦ f (x + t • v)` is monotone, so
-its derivative `f' v` at `0` is nonnegative. This is the several-variable form of Mathlib's
-`HasDerivAt.nonneg_of_monotone`.
+differentiable: along a nonnegative direction $`v` the function $`t \mapsto f (x + t \cdot v)` is
+monotone, so its derivative $`f'(v)` at $`0` is nonnegative. This is the several-variable form of
+Mathlib's {name}`HasDerivAt.nonneg_of_monotone`.
 
 ## Main results
 
-* `HasFDerivAt.monotone_of_monotoneOn`: the derivative at `x` of a function monotone on a
-  neighbourhood of `x` is monotone.
-* `HasFDerivAt.monotone_of_monotone`: its corollary for a monotone function.
+* {forward}`HasFDerivAt.monotone_of_monotoneOn`: the derivative at $`x` of a function monotone on a
+  neighbourhood of $`x` is monotone.
+* {forward}`HasFDerivAt.monotone_of_monotone`: its corollary for a monotone function.
 -/
 
 public section
@@ -34,8 +37,8 @@ open Set Topology
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [PartialOrder F]
   [IsOrderedAddMonoid F] [PosSMulMono ℝ F] {f : F → ℝ} {f' : F →L[ℝ] ℝ} {x : F}
 
-/-- The derivative at `x` of a real function on an ordered real normed space that is monotone on a
-neighbourhood of `x` is monotone. -/
+/-- The derivative at {lean}`x` of a real function on an ordered real normed space that is monotone
+on a neighbourhood of {lean}`x` is monotone. -/
 theorem HasFDerivAt.monotone_of_monotoneOn {s : Set F} (hd : HasFDerivAt f f' x)
     (hf : MonotoneOn f s) (hs : s ∈ 𝓝 x) : Monotone f' := by
   refine (monotone_iff_map_nonneg f').2 fun v hv ↦ ?_

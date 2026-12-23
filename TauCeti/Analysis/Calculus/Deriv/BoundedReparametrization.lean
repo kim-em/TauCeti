@@ -6,25 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A bounded analytic reparametrization of the real line
 
-For every `ε > 0` there is an analytic function `φ : ℝ → ℝ` with `φ 0 = 0`, `φ'(0) = 1` and
-`|φ| ≤ ε` everywhere (`TauCeti.exists_contDiff_hasDerivAt_abs_le`); one choice is
-`t ↦ ε sin (t / ε)`.
+For every $`\varepsilon > 0` there is an analytic function $`\varphi : \mathbb{R} \to \mathbb{R}`
+with $`\varphi 0 = 0`, $`\varphi'(0) = 1` and $`|\varphi| \le \varepsilon` everywhere
+({forward}`TauCeti.exists_contDiff_hasDerivAt_abs_le`); one choice is
+$`t \mapsto \varepsilon \sin (t / \varepsilon)`.
 
-Composing a line `t ↦ t • v` with `φ` gives a curve with the same velocity at `0` that stays in
-the ball of radius `ε ‖v‖`. This turns a direction at a point of an open set, or of a chart
-domain, into a curve defined on the whole real line with that velocity.
+Composing a line $`t \mapsto t \cdot v` with $`\varphi` gives a curve with the same velocity at $`0`
+that stays in the ball of radius $`\varepsilon \|v\|`. This turns a direction at a point of an open
+set, or of a chart domain, into a curve defined on the whole real line with that velocity.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A bounded analytic reparametrization of the line with unit velocity at `0`: for `ε > 0` there
-is an analytic `φ : ℝ → ℝ` with `φ 0 = 0`, `φ'(0) = 1` and `|φ t| ≤ ε` for every `t`. -/
+/-- A bounded analytic reparametrization of the line with unit velocity at $`0`: for
+$`\varepsilon > 0` there is an analytic $`\varphi : \mathbb{R} \to \mathbb{R}` with
+$`\varphi 0 = 0`, $`\varphi'(0) = 1` and $`|\varphi t| \le \varepsilon` for every $`t`. -/
 theorem exists_contDiff_hasDerivAt_abs_le {ε : ℝ} (hε : 0 < ε) :
     ∃ φ : ℝ → ℝ, ContDiff ℝ ⊤ φ ∧ φ 0 = 0 ∧ HasDerivAt φ 1 0 ∧ ∀ t, |φ t| ≤ ε := by
   refine ⟨fun t => ε * Real.sin (t / ε),

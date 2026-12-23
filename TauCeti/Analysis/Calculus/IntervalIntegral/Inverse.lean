@@ -14,25 +14,28 @@ import TauCeti.Analysis.Calculus.Deriv.Inverse
 import TauCeti.Analysis.Calculus.InverseFunctionTheorem.DomRestrict
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverting the integral of a positive continuous function
 
-For a function continuous and positive on a compact real interval, its accumulated integral
-has a strictly increasing `C¹` inverse on the interval from zero to the total integral.
-The inverse extends to a `C¹` function on all of `ℝ` and has derivative the reciprocal of
-the original function on the integral's range. This supplies the real-calculus construction
-used in arc-length reparametrization.
+For a function continuous and positive on a compact real interval, its accumulated integral has a
+strictly increasing $`C^1` inverse on the interval from zero to the total integral. The inverse
+extends to a $`C^1` function on all of $`\mathbb{R}` and has derivative the reciprocal of the
+original function on the integral's range. This supplies the real-calculus construction used in
+arc-length reparametrization.
 
 On an open interval, a positive continuous weight also gives a strictly increasing primitive
 with open interval image. Its inverse on that image has derivative given by the reciprocal
-weight. For a `C^n` weight, the primitive and its inverse gain one derivative.
+weight. For a $`C^n` weight, the primitive and its inverse gain one derivative.
 
 ## Main results
 
-* `TauCeti.exists_contDiff_inverse_intervalIntegral`: an inverse for the accumulated integral,
-  with both inverse identities and its derivative.
-* `TauCeti.intervalIntegral.contDiffOn_invFunOn_primitive`: smoothness of the inverse
+* {forward}`TauCeti.exists_contDiff_inverse_intervalIntegral`: an inverse for the accumulated
+  integral, with both inverse identities and its derivative.
+* {forward}`TauCeti.intervalIntegral.contDiffOn_invFunOn_primitive`: smoothness of the inverse
   on the image of an open interval.
 
 ## References
@@ -65,7 +68,7 @@ theorem continuousOn_primitive_of_isOpen (hw : ContinuousOn w s) (hs : IsOpen s)
     (ha : a ∈ s) : ContinuousOn (fun b ↦ ∫ r in a..b, w r) s :=
   fun _t ht ↦ (hasDerivAt_primitive hw hs hc ha ht).continuousAt.continuousWithinAt
 
-/-- The primitive of a `C^n` weight on an open interval is `C^(n+1)`. -/
+/-- The primitive of a $`C^n` weight on an open interval is $`C^{n+1}`. -/
 theorem contDiffOn_primitive {n : ℕ∞} (hw : ContDiffOn ℝ n w s) (hs : IsOpen s)
     (hc : s.OrdConnected) (ha : a ∈ s) : ContDiffOn ℝ (n + 1) (fun b ↦ ∫ r in a..b, w r) s := by
   have hd (b : ℝ) (hb : b ∈ s) := hasDerivAt_primitive hw.continuousOn hs hc ha hb
@@ -95,7 +98,7 @@ theorem ordConnected_image_primitive (hw : ContinuousOn w s) (hs : IsOpen s) (hc
   (hc.isPreconnected.image _ (continuousOn_primitive_of_isOpen hw hs hc ha)).ordConnected
 
 /-- The inverse of the primitive of a positive continuous weight is a left inverse on the interval.
-The reverse identity on the image is given by `Function.invFunOn_eq`. -/
+The reverse identity on the image is given by {name}`Function.invFunOn_eq`. -/
 theorem leftInvOn_invFunOn_primitive (hw : ContinuousOn w s) (hs : IsOpen s)
     (hc : s.OrdConnected) (ha : a ∈ s) (hpos : ∀ t ∈ s, 0 < w t) :
     LeftInvOn (invFunOn (fun b ↦ ∫ r in a..b, w r) s) (fun b ↦ ∫ r in a..b, w r) s :=
@@ -110,7 +113,7 @@ theorem hasDerivAt_invFunOn_primitive (hw : ContinuousOn w s) (hs : IsOpen s)
     (continuousOn_primitive_of_isOpen hw hs hc ha) (hs.mem_nhds ht)
     (hasDerivAt_primitive hw hs hc ha ht) (hpos t ht).ne'
 
-/-- The inverse primitive of a positive `C^n` weight is `C^(n+1)` on the image of the interval. -/
+/-- The inverse primitive of a positive $`C^n` weight is $`C^{n+1}` on the image of the interval. -/
 theorem contDiffOn_invFunOn_primitive {n : ℕ∞} (hw : ContDiffOn ℝ n w s) (hs : IsOpen s)
     (hc : s.OrdConnected) (ha : a ∈ s) (hpos : ∀ t ∈ s, 0 < w t) :
     ContDiffOn ℝ (n + 1) (invFunOn (fun b ↦ ∫ r in a..b, w r) s)
@@ -124,9 +127,9 @@ theorem contDiffOn_invFunOn_primitive {n : ℕ∞} (hw : ContDiffOn ℝ n w s) (
 
 end intervalIntegral
 
-/-- The accumulated integral of a continuous function bounded below by a positive constant `m` is
-inverted by a `C¹`, `m⁻¹`-Lipschitz order isomorphism of `ℝ` whose derivative is the reciprocal of
-the function at the inverse point. -/
+/-- The accumulated integral of a continuous function bounded below by a positive constant {lean}`m`
+is inverted by a $`C^1`, $`m^{-1}`-Lipschitz order isomorphism of $`\mathbb{R}` whose derivative is
+the reciprocal of the function at the inverse point. -/
 theorem exists_orderIso_contDiff_inverse_intervalIntegral {w : ℝ → ℝ} (hw : Continuous w)
     {m : ℝ} (hm : 0 < m) (hwm : ∀ t, m ≤ w t) (a : ℝ) :
     ∃ ψ : ℝ ≃o ℝ, ContDiff ℝ 1 ψ ∧ LipschitzWith (Real.toNNReal m⁻¹) ψ ∧
@@ -155,9 +158,10 @@ theorem exists_orderIso_contDiff_inverse_intervalIntegral {w : ℝ → ℝ} (hw 
       Real.norm_of_nonneg (inv_nonneg.2 (hwpos _).le)]
     exact inv_anti₀ hm (hwm _)
 
-/-- Accumulated speed `t ↦ ∫ r in a..t, v r`, for a speed `v` continuous and positive on `[a, b]`,
-has an inverse `ψ` on `[0, ∫ r in a..b, v r]` which is the restriction of a strictly increasing
-`C¹` function on `ℝ`, maps into `[a, b]`, and has derivative the reciprocal speed. -/
+/-- Accumulated speed {lean}`fun t ↦ ∫ r in a..t, v r`, for a speed {lean}`v` continuous and
+positive on $`[a, b]`, has an inverse $`\psi` on {lean}`[0, ∫ r in a..b, v r]` which is the
+restriction of a strictly increasing $`C^1` function on $`\mathbb{R}`, maps into $`[a, b]`, and has
+derivative the reciprocal speed. -/
 theorem exists_contDiff_inverse_intervalIntegral {v : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
     (hv : ContinuousOn v (Icc a b)) (hpos : ∀ t ∈ Icc a b, 0 < v t) :
     ∃ ψ : ℝ → ℝ, StrictMono ψ ∧ ContDiff ℝ 1 ψ ∧

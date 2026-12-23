@@ -13,48 +13,61 @@ public import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Pi.Basic
 import TauCeti.Topology.Algebra.Module.Equiv.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiability of the coordinate slices of a function on a product
 
-A function `f` on a finite product `∀ i, E i` which is differentiable at `y` is differentiable in
-each variable separately: the slice `x ↦ f (update y i x)` through `y` in the `i`-th coordinate is
-differentiable at `y i`.
+A function $`f` on a finite product $`\prod_i E(i)` which is differentiable at $`y` is
+differentiable in each variable separately: the slice $`x \mapsto f(\operatorname{update}(y, i, x))`
+through $`y` in the $`i`-th coordinate is differentiable at $`y_i`.
 
-Conversely, for a finite family of functions `φ i : 𝕜 → 𝕜`, the *separated sum*
-`z ↦ ∑ i, φ i (z i)` on `ι → 𝕜` has derivative `∑ i, φ i' (y i) • dzᵢ` at `y`, so its critical
-points are the points whose coordinates are critical points of the summands. The *separated
-product* `z ↦ ∏ i, φ i (z i)`, such as a multivariable Hermite function, has partial derivative in
-the `i`-th variable the separated product with the `i`-th factor replaced by its derivative.
+Conversely, for a finite family of functions $`\varphi i : \mathbb{k} \to \mathbb{k}`, the
+_separated sum_ $`z \mapsto \sum_i \varphi_i(z_i)` on $`\iota \to \mathbb{k}` has derivative
+$`\sum_i \varphi_i'(y_i) \, dz_i` at $`y`, so its critical points are the points whose coordinates
+are critical points of the summands. The *separated product* $`z \mapsto \prod_i \varphi_i(z_i)`,
+such as a multivariable Hermite function, has partial derivative in the $`i`-th variable the
+separated product with the $`i`-th factor replaced by its derivative.
 
 ## Main declarations
 
-* `DifferentiableWithinAt.comp_update`: the slice of a function differentiable within a set, within
-  any set of coordinates which `update y i` maps into it.
-* `DifferentiableAt.comp_update`: the slice of a function differentiable at a point.
-* `TauCeti.hasFDerivAt_sum_comp_eval`, `TauCeti.fderiv_sum_comp_eval`: the derivative of a
-  separated sum.
-* `TauCeti.fderiv_sum_comp_eval_eventuallyEq`: the same formula for the derivative near a point at
-  which the summands are continuously differentiable.
-* `TauCeti.fderiv_sum_comp_eval_eq_zero_iff`: the critical points of a separated sum.
-* `TauCeti.sum_smul_proj_apply`: the covector `∑ i, a i • dzᵢ` is `v ↦ a ⬝ᵥ v`.
-* `TauCeti.sum_apply_single_smul_proj`: every covector `L` on `ι → 𝕜` is `∑ i, L eᵢ • dzᵢ`.
-* `TauCeti.fderiv_sum_apply_single`: the partial derivatives of the coordinate sum are all `1`.
-* `TauCeti.hasFDerivAt_prod_comp_eval`, `TauCeti.fderiv_prod_comp_eval_apply_single`: the derivative
-  of a separated product `z ↦ ∏ i, φ i (z i)`, whose partial derivative in the `i`-th variable
-  replaces the `i`-th factor by its derivative.
-* `TauCeti.fderiv_prod_apply_single`: the partial derivatives of the coordinate product.
-* `TauCeti.fderiv_apply_single_eq_of_comp_swap`: a function invariant under swapping two
+* {forward}`DifferentiableWithinAt.comp_update`: the slice of a function differentiable within a
+  set, within any set of coordinates which {name}`Function.update` applied to $`y` and $`i` maps
+  into it.
+* {forward}`DifferentiableAt.comp_update`: the slice of a function differentiable at a point.
+* {forward}`TauCeti.hasFDerivAt_sum_comp_eval`, {forward}`TauCeti.fderiv_sum_comp_eval`: the
+  derivative of a separated sum.
+* {forward}`TauCeti.fderiv_sum_comp_eval_eventuallyEq`: the same formula for the derivative near a
+  point at which the summands are continuously differentiable.
+* {forward}`TauCeti.fderiv_sum_comp_eval_eq_zero_iff`: the critical points of a separated sum.
+* {forward}`TauCeti.sum_smul_proj_apply`: the covector $`\sum_i a_i \, dz_i` is
+  $`v \mapsto a \cdot v`.
+* {forward}`TauCeti.sum_apply_single_smul_proj`: every covector $`L` on $`\iota \to \mathbb{k}` is
+  $`\sum_i L(e_i) \, dz_i`.
+* {forward}`TauCeti.fderiv_sum_apply_single`: the partial derivatives of the coordinate sum are all
+  $`1`.
+* {forward}`TauCeti.hasFDerivAt_prod_comp_eval`,
+  {forward}`TauCeti.fderiv_prod_comp_eval_apply_single`: the derivative of a separated product
+  $`z \mapsto \prod_i \varphi_i(z_i)`, whose partial derivative in the $`i`-th variable replaces the
+  $`i`-th factor by its derivative.
+* {forward}`TauCeti.fderiv_prod_apply_single`: the partial derivatives of the coordinate product.
+* {forward}`TauCeti.fderiv_apply_single_eq_of_comp_swap`: a function invariant under swapping two
   coordinates has equal partial derivatives in them at points where these coordinates agree.
-* `TauCeti.fderiv_comp_perm_apply_single`, `TauCeti.prod_fderiv_comp_perm_apply_single`: the
-  partial derivatives of a function locally invariant under a permutation of coordinates permute
-  with the point, so their product is invariant.
+* {forward}`TauCeti.fderiv_comp_perm_apply_single`,
+  {forward}`TauCeti.prod_fderiv_comp_perm_apply_single`: the partial derivatives of a function
+  locally invariant under a permutation of coordinates permute with the point, so their product is
+  invariant.
 
 The derivative of coordinate replacement is the identity derivative with one row replaced
-(`HasFDerivAt.update_self`). Its scalar instance is adapted from
+({forward}`HasFDerivAt.update_self`). Its scalar instance is adapted from
 [KLS](https://github.com/human-ai-mathematics/kls-lean), commit
-`65810c73f9dd7945fc646ab484cb19d673f5291d`,
-`formalization/FunctionalInequalities/Analysis/Sard/CoordinateChange.lean`.
+[65810c73f9dd7945fc646ab484cb19d673f5291d][klslean-65810c7],
+[formalization/FunctionalInequalities/Analysis/Sard/CoordinateChange.lean][CoordinateChange].
+
+[klslean-65810c7]: https://github.com/human-ai-mathematics/kls-lean/tree/65810c73f9dd7945fc646ab484cb19d673f5291d
+[CoordinateChange]: https://github.com/human-ai-mathematics/kls-lean/blob/65810c73f9dd7945fc646ab484cb19d673f5291d/formalization/FunctionalInequalities/Analysis/Sard/CoordinateChange.lean
 -/
 
 public section
@@ -69,9 +82,9 @@ variable {𝕜 ι : Type*} [NontriviallyNormedField 𝕜] [Finite ι] [Decidable
   {E : ι → Type*} [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace 𝕜 (E i)]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : (∀ i, E i) → F} {y : ∀ i, E i}
 
-/-- A function differentiable within `s` at `y` is differentiable in its `i`-th variable: the slice
-`x ↦ f (update y i x)` is differentiable at `y i` within any set `t` that `update y i` maps into
-`s`. -/
+/-- A function differentiable within {lean}`s` at {lean}`y` is differentiable in its {lean}`i`-th
+variable: the slice $`x \mapsto f(\operatorname{update}(y, i, x))` is differentiable at {lean}`y i`
+within any set {lean}`t` that {lean}`update y i` maps into {lean}`s`. -/
 theorem _root_.DifferentiableWithinAt.comp_update {s : Set (∀ i, E i)}
     (h : DifferentiableWithinAt 𝕜 f s y) (i : ι) {t : Set (E i)}
     (hst : Set.MapsTo (update y i) t s) :
@@ -81,8 +94,8 @@ theorem _root_.DifferentiableWithinAt.comp_update {s : Set (∀ i, E i)}
     (hasFDerivAt_update (𝕜 := 𝕜) y (y i)).differentiableAt.differentiableWithinAt hst
   rwa [update_eq_self]
 
-/-- A function differentiable at `y` is differentiable in its `i`-th variable: the slice
-`x ↦ f (update y i x)` is differentiable at `y i`. -/
+/-- A function differentiable at {lean}`y` is differentiable in its {lean}`i`-th variable: the slice
+$`x \mapsto f(\operatorname{update}(y, i, x))` is differentiable at {lean}`y i`. -/
 theorem _root_.DifferentiableAt.comp_update (h : DifferentiableAt 𝕜 f y) (i : ι) :
     DifferentiableAt 𝕜 (fun x => f (update y i x)) (y i) := by
   simpa only [differentiableWithinAt_univ] using
@@ -94,20 +107,22 @@ section SumCompEval
 
 variable {𝕜 ι : Type*} [NontriviallyNormedField 𝕜] [Fintype ι] {φ : ι → 𝕜 → 𝕜} {y : ι → 𝕜}
 
-/-- **A coordinate covector.** The covector `∑ⱼ aⱼ dzⱼ` on `ι → 𝕜` is `v ↦ a ⬝ v`. -/
+/-- *A coordinate covector.* The covector $`\sum_j a_j \, dz_j` on $`\iota \to \mathbb{k}` is
+$`v \mapsto a \cdot v`. -/
 theorem sum_smul_proj_apply (a v : ι → 𝕜) :
     (∑ j, a j • (proj j : (ι → 𝕜) →L[𝕜] 𝕜)) v = a ⬝ᵥ v := by
   simp [dotProduct]
 
-/-- **Covectors in coordinates.** Every continuous linear functional `L` on `ι → 𝕜` is the
-coordinate covector `∑ⱼ L(eⱼ) dzⱼ`. -/
+/-- *Covectors in coordinates.* Every continuous linear functional {lean}`L` on
+$`\iota \to \mathbb{k}` is the coordinate covector $`\sum_j L(e_j) \, dz_j`. -/
 theorem sum_apply_single_smul_proj [DecidableEq ι] (L : (ι → 𝕜) →L[𝕜] 𝕜) :
     ∑ j, L (Pi.single j 1) • (proj j : (ι → 𝕜) →L[𝕜] 𝕜) = L := by
   ext v
   rw [sum_smul_proj_apply, dotProduct, congrFun L.coe_eq_sum_mul_apply_single v]
   exact Finset.sum_congr rfl fun j _ ↦ mul_comm _ _
 
-/-- The derivative of the separated sum `z ↦ ∑ i, φ i (z i)` at `y` is `∑ i, φ i' (y i) • dzᵢ`. -/
+/-- The derivative of the separated sum $`z \mapsto \sum_i \varphi_i(z_i)` at {lean}`y` is
+$`\sum_i \varphi_i'(y_i) \, dz_i`. -/
 theorem hasFDerivAt_sum_comp_eval {φ' : ι → 𝕜} (hφ : ∀ i, HasDerivAt (φ i) (φ' i) (y i)) :
     HasFDerivAt (fun z : ι → 𝕜 ↦ ∑ i, φ i (z i)) (∑ i, φ' i • (proj i : (ι → 𝕜) →L[𝕜] 𝕜)) y :=
   HasFDerivAt.fun_sum fun i _ ↦ (hφ i).comp_hasFDerivAt y (hasFDerivAt_apply i y)
@@ -118,8 +133,9 @@ theorem fderiv_sum_comp_eval (hφ : ∀ i, DifferentiableAt 𝕜 (φ i) (y i)) :
       ∑ i, deriv (φ i) (y i) • (proj i : (ι → 𝕜) →L[𝕜] 𝕜) :=
   (hasFDerivAt_sum_comp_eval fun i ↦ (hφ i).hasDerivAt).fderiv
 
-/-- **Critical points of a separated sum.** For differentiable summands, `y` is a critical point
-of `z ↦ ∑ i, φ i (z i)` exactly when every `y i` is a critical point of `φ i`. -/
+/-- *Critical points of a separated sum.* For differentiable summands, {lean}`y` is a critical point
+of $`z \mapsto \sum_i \varphi_i(z_i)` exactly when every $`y_i` is a critical point of $`\varphi i`.
+-/
 theorem fderiv_sum_comp_eval_eq_zero_iff (hφ : ∀ i, DifferentiableAt 𝕜 (φ i) (y i)) :
     fderiv 𝕜 (fun z : ι → 𝕜 ↦ ∑ i, φ i (z i)) y = 0 ↔ ∀ i, deriv (φ i) (y i) = 0 := by
   classical
@@ -128,7 +144,7 @@ theorem fderiv_sum_comp_eval_eq_zero_iff (hφ : ∀ i, DifferentiableAt 𝕜 (φ
   simpa [Pi.single_apply] using DFunLike.congr_fun h (Pi.single i 1)
 
 /-- Near a point at which every summand is continuously differentiable, the derivative of a
-separated sum is given by the formula of `TauCeti.fderiv_sum_comp_eval`. -/
+separated sum is given by the formula of {name}`TauCeti.fderiv_sum_comp_eval`. -/
 theorem fderiv_sum_comp_eval_eventuallyEq (hφ : ∀ i, ContDiffAt 𝕜 1 (φ i) (y i)) :
     fderiv 𝕜 (fun z : ι → 𝕜 ↦ ∑ i, φ i (z i)) =ᶠ[𝓝 y]
       fun z ↦ ∑ i, deriv (φ i) (z i) • (proj i : (ι → 𝕜) →L[𝕜] 𝕜) := by
@@ -138,7 +154,7 @@ theorem fderiv_sum_comp_eval_eventuallyEq (hφ : ∀ i, ContDiffAt 𝕜 1 (φ i)
   filter_upwards [eventually_all.2 hdiff] with z hz
   exact fderiv_sum_comp_eval hz
 
-/-- Every partial derivative of the coordinate sum `z ↦ ∑ i, z i` is `1`. -/
+/-- Every partial derivative of the coordinate sum {lean}`fun z : ι → 𝕜 ↦ ∑ i, z i` is $`1`. -/
 @[simp]
 theorem fderiv_sum_apply_single [DecidableEq ι] (j : ι) :
     fderiv 𝕜 (fun z : ι → 𝕜 ↦ ∑ i, z i) y (Pi.single j 1) = 1 := by
@@ -152,15 +168,16 @@ section ProdCompEval
 variable {𝕜 ι : Type*} [NontriviallyNormedField 𝕜] [Fintype ι] [DecidableEq ι] {φ : ι → 𝕜 → 𝕜}
   {y : ι → 𝕜}
 
-/-- The derivative of the separated product `z ↦ ∏ i, φ i (z i)` at `y` is
-`∑ i, (∏ j ≠ i, φ j (y j)) • φ i' (y i) • dzᵢ`. -/
+/-- The derivative of the separated product $`z \mapsto \prod_i \varphi_i(z_i)` at {lean}`y` is
+$`\sum_i \left(\prod_{j \ne i} \varphi_j(y_j)\right) \varphi_i'(y_i) \, dz_i`. -/
 theorem hasFDerivAt_prod_comp_eval {φ' : ι → 𝕜} (hφ : ∀ i, HasDerivAt (φ i) (φ' i) (y i)) :
     HasFDerivAt (fun z : ι → 𝕜 ↦ ∏ i, φ i (z i))
       (∑ i, (∏ j ∈ Finset.univ.erase i, φ j (y j)) • φ' i • (proj i : (ι → 𝕜) →L[𝕜] 𝕜)) y :=
   HasFDerivAt.finsetProd fun i _ ↦ (hφ i).comp_hasFDerivAt y (hasFDerivAt_apply i y)
 
-/-- **The partial derivative of a separated product.** Differentiating `z ↦ ∏ j, φ j (z j)` in the
-`i`-th variable replaces the factor `φ i` by its derivative. -/
+/-- *The partial derivative of a separated product.* Differentiating
+{lean}`fun z : ι → 𝕜 ↦ ∏ j, φ j (z j)` in the {lean}`i`-th variable replaces the factor {lean}`φ i`
+by its derivative. -/
 theorem fderiv_prod_comp_eval_apply_single (hφ : ∀ i, DifferentiableAt 𝕜 (φ i) (y i)) (i : ι) :
     fderiv 𝕜 (fun z : ι → 𝕜 ↦ ∏ j, φ j (z j)) y (Pi.single i 1) =
       ∏ j, update φ i (deriv (φ i)) j (y j) := by
@@ -172,8 +189,8 @@ theorem fderiv_prod_comp_eval_apply_single (hφ : ∀ i, DifferentiableAt 𝕜 (
   congr 1
   exact Finset.prod_congr rfl fun j hj ↦ by rw [update_of_ne (Finset.ne_of_mem_erase hj)]
 
-/-- The partial derivative of the coordinate product `z ↦ ∏ i, z i` in the `j`-th variable is the
-product `∏ i ≠ j, y i` of the other coordinates. -/
+/-- The partial derivative of the coordinate product {lean}`fun z : ι → 𝕜 ↦ ∏ i, z i` in the
+{lean}`j`-th variable is the product {lean}`∏ i ≠ j, y i` of the other coordinates. -/
 theorem fderiv_prod_apply_single (j : ι) :
     fderiv 𝕜 (fun z : ι → 𝕜 ↦ ∏ i, z i) y (Pi.single j 1) = ∏ i ∈ Finset.univ.erase j, y i := by
   have := fderiv_prod_comp_eval_apply_single (φ := fun _ ↦ id) (y := y)
@@ -190,10 +207,11 @@ section Swap
 variable {𝕜 ι E F : Type*} [NontriviallyNormedField 𝕜] [Finite ι] [DecidableEq ι]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Partial derivatives of a function locally invariant under a permutation of coordinates.**
-If `f (ν ∘ σ) = f ν` for all `ν` near `μ`, then the partial derivative of `f` at `μ ∘ σ` in the
-`j`-th coordinate is its partial derivative at `μ` in the `σ j`-th coordinate. Precomposition with
-`σ` is a continuous linear automorphism, so no differentiability is assumed. -/
+/-- *Partial derivatives of a function locally invariant under a permutation of coordinates.* If
+$`f (\nu \circ \sigma) = f \nu` for all $`\nu` near {lean}`μ`, then the partial derivative of
+{lean}`f` at $`\mu \circ \sigma` in the {lean}`j`-th coordinate is its partial derivative at
+{lean}`μ` in the {lean}`σ j`-th coordinate. Precomposition with {lean}`σ` is a continuous linear
+automorphism, so no differentiability is assumed. -/
 theorem fderiv_comp_perm_apply_single {f : (ι → E) → F} {σ : Equiv.Perm ι} {μ : ι → E}
     (hf : (fun ν ↦ f (ν ∘ σ)) =ᶠ[𝓝 μ] f) (j : ι) (c : E) :
     fderiv 𝕜 f (μ ∘ σ) (Pi.single j c) = fderiv 𝕜 f μ (Pi.single (σ j) c) := by
@@ -210,10 +228,11 @@ theorem fderiv_comp_perm_apply_single {f : (ι → E) → F} {σ : Equiv.Perm ι
   funext k
   simp [Pi.single_apply, σ.injective.eq_iff]
 
-/-- **Partial derivatives of a function invariant under a transposition of coordinates.** If `f`
-is invariant under swapping the `i`-th and `j`-th coordinates and `μ i = μ j`, then the partial
-derivatives of `f` at `μ` in the `i`-th and `j`-th coordinates agree. Where `f` is not
-differentiable both sides vanish, so no differentiability is assumed. -/
+/-- *Partial derivatives of a function invariant under a transposition of coordinates.* If {lean}`f`
+is invariant under swapping the {lean}`i`-th and {lean}`j`-th coordinates and {lean}`μ i = μ j`,
+then the partial derivatives of {lean}`f` at {lean}`μ` in the {lean}`i`-th and {lean}`j`-th
+coordinates agree. Where {lean}`f` is not differentiable both sides vanish, so no differentiability
+is assumed. -/
 theorem fderiv_apply_single_eq_of_comp_swap {f : (ι → E) → F} {i j : ι}
     (hf : ∀ μ, f (μ ∘ Equiv.swap i j) = f μ) {μ : ι → E} (hμ : μ i = μ j) (c : E) :
     fderiv 𝕜 f μ (Pi.single i c) = fderiv 𝕜 f μ (Pi.single j c) := by
@@ -226,8 +245,8 @@ theorem fderiv_apply_single_eq_of_comp_swap {f : (ι → E) → F} {i j : ι}
   rwa [hμσ, Equiv.swap_apply_left] at h
 
 omit [Finite ι] in
-/-- The product of the partial derivatives of a function locally invariant under a permutation `σ`
-of coordinates near `μ` is the same at `μ ∘ σ` as at `μ`. -/
+/-- The product of the partial derivatives of a function locally invariant under a permutation
+{lean}`σ` of coordinates near {lean}`μ` is the same at $`\mu \circ \sigma` as at {lean}`μ`. -/
 theorem prod_fderiv_comp_perm_apply_single [Fintype ι] {R : Type*} [NormedCommRing R]
     [NormedAlgebra 𝕜 R] {f : (ι → E) → R} {σ : Equiv.Perm ι} {μ : ι → E}
     (hf : (fun ν ↦ f (ν ∘ σ)) =ᶠ[𝓝 μ] f) (c : E) :

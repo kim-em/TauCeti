@@ -14,56 +14,62 @@ public import TauCeti.Analysis.Calculus.Jet.HigherOrder
 public import TauCeti.Analysis.Calculus.Jet.Realization
 
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate changes of finite jets of vector bundle sections
 
-In local coordinates, the `r`-jet of a section `s : E → F` of a vector bundle at a point `y` is
-the tuple `(D⁰ s(y), D¹ s(y), …, Dʳ s(y))` of its iterated derivatives, a tuple
-`A : (i : Fin (r + 1)) → E [×i]→L[𝕜] F` of continuous multilinear maps. A change of base
-coordinates `h : E' → E` together with a base-dependent linear change of fibre coordinates
-`g : E' → F →L[𝕜] G` transforms the section into `z ↦ g z (s (h z))`.
-`TauCeti.linearJetCoordChange r h g x` is the continuous linear map on `r`-jets taking the jet
-of `s` at `h x` to the jet of the transformed section at `x`. It is the `r`-th order version of
-`ContinuousLinearMap.firstJetPullback`.
+In local coordinates, the $`r`-jet of a section $`s : E \to F` of a vector bundle at a point $`y` is
+the tuple $`(D^0 s(y), D^1 s(y), \ldots, D^r s(y))` of its iterated derivatives, a tuple
+$`A = (A_0, \ldots, A_r)`, with $`A_i` an $`i`-multilinear map from $`E` to $`F`, of continuous
+multilinear maps. A change of base coordinates $`h : E' \to E` together with a base-dependent linear
+change of fibre coordinates $`g`, sending each point of $`E'` to a continuous $`\mathbb{k}`-linear
+map from $`F` to $`G`, transforms the section into $`z \mapsto g(z)(s(h(z)))`.
+{forward}`TauCeti.linearJetCoordChange` applied to $`r`, $`h`, $`g` and $`x` is the continuous
+linear map on $`r`-jets taking the jet of $`s` at $`h(x)` to the jet of the transformed section at
+$`x`. It is the $`r`-th order version of {name}`ContinuousLinearMap.firstJetPullback`.
 
-It is defined by realizing a jet `A` at `h x` by its Taylor polynomial `P` of degree `r`
-(`TauCeti.finiteJetPolynomial`) and differentiating `z ↦ g z (P (h z))` at `x`. By the chain
-rule for jets (`TauCeti.SameJetAt.coordChange`), the result depends only on the jet of `P`, so on
-actual sections it computes the transformed jet. Writing the polynomial as a continuous linear
-function of its coefficients (`TauCeti.finiteJetPolynomialCLM`) makes the transformation linear
-and continuous with no smoothness assumption, and smooth in `x` when `h` and `g` are.
+It is defined by realizing a jet $`A` at $`h(x)` by its Taylor polynomial $`P` of degree $`r`
+({name}`TauCeti.finiteJetPolynomial`) and differentiating $`z \mapsto g(z)(P(h(z)))` at $`x`. By the
+chain rule for jets ({name}`TauCeti.SameJetAt.coordChange`), the result depends only on the jet of
+$`P`, so on actual sections it computes the transformed jet. Writing the polynomial as a continuous
+linear function of its coefficients ({name}`TauCeti.finiteJetPolynomialCLM`) makes the
+transformation linear and continuous with no smoothness assumption, and smooth in $`x` when $`h` and
+$`g` are.
 
-These are the local coordinate results from which the bundle of `r`-jets of a vector bundle is
-glued: its coordinate changes satisfy the identity and cocycle laws on symmetric jets, depend
-only on the germs of the coordinate maps, are smooth on chart overlaps, and commute with
-truncation of jets to lower order. Iterated derivatives of maps which are not analytic are
-symmetric only over `ℝ` and `ℂ`, so the laws which apply the transformation to transformed jets
-assume the maps are `C^n` with `minSmoothness 𝕜 r ≤ n`: `C^r` over `ℝ` or `ℂ`, analytic
-otherwise.
+These are the local coordinate results from which the bundle of $`r`-jets of a vector bundle is
+glued: its coordinate changes satisfy the identity and cocycle laws on symmetric jets, depend only
+on the germs of the coordinate maps, are smooth on chart overlaps, and commute with truncation of
+jets to lower order. Iterated derivatives of maps which are not analytic are symmetric only over
+$`\mathbb{R}` and $`\mathbb{C}`, so the laws which apply the transformation to transformed jets
+assume the maps are $`C^n` with $`\operatorname{minSmoothness}(\mathbb{k}, r) \le n`: $`C^r` over
+$`\mathbb{R}` or $`\mathbb{C}`, analytic otherwise.
 
 ## Main declarations
 
-* `TauCeti.linearJetCoordChange`: the coordinate change of `r`-jets.
-* `TauCeti.linearJetCoordChange_iteratedFDeriv`: it transforms the jet of a section into the jet
-  of the transformed section.
-* `TauCeti.linearJetCoordChange_id`, `TauCeti.linearJetCoordChange_comp`: the identity and
-  cocycle laws.
-* `TauCeti.linearJetCoordChange_apply_zero`: the value of a jet transforms by `g x`.
-* `TauCeti.linearJetCoordChange_apply_comp_perm`: coordinate changes take values in symmetric
-  jets.
-* `TauCeti.linearJetCoordChange_truncate`: coordinate changes commute with truncation.
-* `TauCeti.linearJetCoordChange_congr`: they depend only on the germs of `h` and `g`.
-* `TauCeti.linearJetCoordChange_eq_jetCoordChange`: on symmetric jets, the coordinate change is
-  the higher-order chain rule `TauCeti.jetCoordChange` along the fibre map `(z, v) ↦ g z v`.
-* `TauCeti.linearJetCoordChange_single_last`: jets with only a top component transform
-  tensorially, `A ↦ g x ∘ A ∘ (Dh(x) × ⋯ × Dh(x))`.
-* `ContDiffAt.linearJetCoordChange`, `ContDiffOn.linearJetCoordChange`: they are smooth in the
-  base point, as continuous linear maps.
+* {forward}`TauCeti.linearJetCoordChange`: the coordinate change of $`r`-jets.
+* {forward}`TauCeti.linearJetCoordChange_iteratedFDeriv`: it transforms the jet of a section into
+  the jet of the transformed section.
+* {forward}`TauCeti.linearJetCoordChange_id`, {forward}`TauCeti.linearJetCoordChange_comp`: the
+  identity and cocycle laws.
+* {forward}`TauCeti.linearJetCoordChange_apply_zero`: the value of a jet transforms by $`g(x)`.
+* {forward}`TauCeti.linearJetCoordChange_apply_comp_perm`: coordinate changes take values in
+  symmetric jets.
+* {forward}`TauCeti.linearJetCoordChange_truncate`: coordinate changes commute with truncation.
+* {forward}`TauCeti.linearJetCoordChange_congr`: they depend only on the germs of $`h` and $`g`.
+* {forward}`TauCeti.linearJetCoordChange_eq_jetCoordChange`: on symmetric jets, the coordinate
+  change is the higher-order chain rule {name}`TauCeti.jetCoordChange` along the fibre map
+  $`(z, v) \mapsto g z v`.
+* {forward}`TauCeti.linearJetCoordChange_single_last`: jets with only a top component transform
+  tensorially, $`A \mapsto g(x) \circ A \circ (Dh(x) \times \cdots \times Dh(x))`.
+* {forward}`ContDiffAt.linearJetCoordChange`, {forward}`ContDiffOn.linearJetCoordChange`: they are
+  smooth in the base point, as continuous linear maps.
 
 ## References
 
-* I. Kolář, P. W. Michor and J. Slovák, *Natural Operations in Differential Geometry*,
+* I. Kolář, P. W. Michor and J. Slovák, _Natural Operations in Differential Geometry_,
   §§12.2–12.5 and 12.16–12.17, for jets of vector bundles and their coordinate transformations.
 -/
 
@@ -84,14 +90,14 @@ variable {𝕜 E E' E'' F G H : Type*} [NontriviallyNormedField 𝕜]
 
 namespace TauCeti
 
-/-- The order of a component of an `r`-jet is at most `r`. -/
+/-- The order of a component of an {lean}`r`-jet is at most {lean}`r`. -/
 private theorem natCast_val_le {r : ℕ} (i : Fin (r + 1)) : (i.val : ℕ∞ω) ≤ r := by
   exact_mod_cast i.is_le
 
 /-! ### The coordinate change of finite jets -/
 
-/-- The transformed Taylor polynomial `(x, z) ↦ g z ∘ P(h x, h z)`, as a function of the center
-parameter `x` and the evaluation point `z`, is as smooth as `h` and `g`. -/
+/-- The transformed Taylor polynomial $`(x, z) \mapsto g z \circ P(h x, h z)`, as a function of the
+center parameter $`x` and the evaluation point $`z`, is as smooth as {lean}`h` and {lean}`g`. -/
 private theorem contDiffAt_jetTransform {r : ℕ} {h : E' → E} {g : E' → F →L[𝕜] G}
     {n : ℕ∞ω} {p : E' × E'} (hh₁ : ContDiffAt 𝕜 n h p.1) (hh₂ : ContDiffAt 𝕜 n h p.2)
     (hg : ContDiffAt 𝕜 n g p.2) :
@@ -104,31 +110,34 @@ private theorem contDiffAt_jetTransform {r : ℕ} {h : E' → E} {g : E' → F �
   have hg' : ContDiffAt 𝕜 n (fun q : E' × E' ↦ g q.2) p := hg.comp p contDiffAt_snd
   exact hg'.clm_comp hP
 
-/-- The **coordinate change of `r`-jets** under a change of base coordinates `h : E' → E` and a
-base-dependent linear change of fibre coordinates `g : E' → F →L[𝕜] G`, at the point `x : E'`.
-It is defined by realizing a jet `A` at `h x` by its Taylor polynomial `P` of degree `r` and
-taking the `r`-jet at `x` of `z ↦ g z (P (h z))` (`TauCeti.linearJetCoordChange_apply_apply`);
-this makes sense for all `h` and `g`, and is continuous linear in the jet. When `h` and `g` are
-`C^r` and `s : E → F` is `C^n` with `minSmoothness 𝕜 r ≤ n` (`C^r` over `ℝ` or `ℂ`, analytic
-otherwise), it takes the `r`-jet `(Dⁱ s (h x))ᵢ` of `s` at `h x` to the `r`-jet at `x` of the
-transformed section `z ↦ g z (s (h z))` (`TauCeti.linearJetCoordChange_iteratedFDeriv`). -/
+/-- The *coordinate change of {lean}`r`-jets* under a change of base coordinates $`h : E' \to E` and
+a base-dependent linear change of fibre coordinates {lean}`g : E' → F →L[𝕜] G`, at the point
+$`x : E'`. It is defined by realizing a jet $`A` at {lean}`h x` by its Taylor polynomial $`P` of
+degree {lean}`r` and taking the {lean}`r`-jet at {lean}`x` of $`z \mapsto g(z)(P(h(z)))`
+({forward}`TauCeti.linearJetCoordChange_apply_apply`); this makes sense for all {lean}`h` and
+{lean}`g`, and is continuous linear in the jet. When {lean}`h` and {lean}`g` are $`C^r` and
+$`s : E \to F` is $`C^n` with $`\operatorname{minSmoothness}(\mathbb{k}, r) \le n` ($`C^r` over
+$`\mathbb{R}` or $`\mathbb{C}`, analytic otherwise), it takes the {lean}`r`-jet $`(D^i s (h x))_i`
+of $`s` at {lean}`h x` to the {lean}`r`-jet at {lean}`x` of the transformed section
+$`z \mapsto g(z)(s(h(z)))` ({forward}`TauCeti.linearJetCoordChange_iteratedFDeriv`). -/
 def linearJetCoordChange (r : ℕ) (h : E' → E) (g : E' → F →L[𝕜] G) (x : E') :
     ((i : Fin (r + 1)) → E [×i.val]→L[𝕜] F) →L[𝕜] ((i : Fin (r + 1)) → E' [×i.val]→L[𝕜] G) :=
   ContinuousLinearMap.pi fun i ↦ (iteratedFDeriv 𝕜 i.val
     (fun z ↦ (g z).comp (finiteJetPolynomialCLM r (h x) (h z))) x).flipLinear
 
-/-- Unfolding the coordinate change of jets: the component of order `i` of a transformed jet `A`
-is obtained by applying the derivative of order `i` at `x` of the operator-valued map
-`z ↦ g z ∘ P(h x, h z)` to `A`, where `P(c, y)` evaluates Taylor polynomials with center `c`
-at `y`. -/
+/-- Unfolding the coordinate change of jets: the component of order {lean}`i` of a transformed jet
+{lean}`A` is obtained by applying the derivative of order {lean}`i` at {lean}`x` of the
+operator-valued map $`z \mapsto g z \circ P(h x, h z)` to {lean}`A`, where $`P(c, y)` evaluates
+Taylor polynomials with center $`c` at $`y`. -/
 theorem linearJetCoordChange_apply_apply (r : ℕ) (h : E' → E) (g : E' → F →L[𝕜] G) (x : E')
     (A : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F) (i : Fin (r + 1)) (v : Fin i.val → E') :
     linearJetCoordChange r h g x A i v =
       iteratedFDeriv 𝕜 i.val (fun z ↦ (g z).comp (finiteJetPolynomialCLM r (h x) (h z))) x v A := by
   simp [linearJetCoordChange]
 
-/-- The component of order `i` of a transformed jet `A` is the derivative of order `i` at `x` of
-the transformed Taylor polynomial `z ↦ g z (P_A (h z))` of `A`. -/
+/-- The component of order {lean}`i` of a transformed jet {lean}`A` is the derivative of order
+{lean}`i` at {lean}`x` of the transformed Taylor polynomial $`z \mapsto g(z)(P_A(h(z)))` of
+{lean}`A`. -/
 theorem linearJetCoordChange_apply {r : ℕ} {h : E' → E} {g : E' → F →L[𝕜] G} {x : E'}
     (i : Fin (r + 1)) (hh : ContDiffAt 𝕜 i.val h x) (hg : ContDiffAt 𝕜 i.val g x)
     (A : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F) :
@@ -147,8 +156,8 @@ theorem linearJetCoordChange_apply {r : ℕ} {h : E' → E} {g : E' → F →L[�
   ext v
   simp [linearJetCoordChange_apply_apply]
 
-/-- The component of order `0` of a transformed jet: the value `A 0 0` of a jet transforms by
-`g x`. -/
+/-- The component of order $`0` of a transformed jet: the value {lean}`A 0 0` of a jet transforms by
+{lean}`g x`. -/
 theorem linearJetCoordChange_apply_zero (r : ℕ) (h : E' → E) (g : E' → F →L[𝕜] G) (x : E')
     (A : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F) (v : Fin 0 → E') :
     linearJetCoordChange r h g x A 0 v = g x (A 0 0) := by
@@ -162,9 +171,9 @@ theorem linearJetCoordChange_apply_zero (r : ℕ) (h : E' → E) (g : E' → F �
   rw [linearJetCoordChange_apply_apply r h g x A 0 v, hval _ (Fin.val_zero _) v]
   simp
 
-/-- **Coordinate changes take values in symmetric jets.** If `h` and `g` are `C^n` at `x` with
-`minSmoothness 𝕜 i ≤ n` (`C^i` over `ℝ` or `ℂ`, analytic otherwise), then the component of order
-`i` of any transformed jet is symmetric. -/
+/-- *Coordinate changes take values in symmetric jets.* If {lean}`h` and {lean}`g` are $`C^n` at
+{lean}`x` with {lean}`minSmoothness 𝕜 i ≤ n` ($`C^i` over $`\mathbb{R}` or $`\mathbb{C}`, analytic
+otherwise), then the component of order {lean}`i` of any transformed jet is symmetric. -/
 theorem linearJetCoordChange_apply_comp_perm {r : ℕ} {h : E' → E} {g : E' → F →L[𝕜] G} {x : E'}
     {n : ℕ∞ω} (i : Fin (r + 1)) (hh : ContDiffAt 𝕜 n h x) (hg : ContDiffAt 𝕜 n g x)
     (hn : minSmoothness 𝕜 i.val ≤ n) (A : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F)
@@ -185,9 +194,9 @@ theorem linearJetCoordChange_congr {r : ℕ} {h h' : E' → E} {g g' : E' → F 
     rw [hhz, hgz, hh.eq_of_nhds]
   simp only [linearJetCoordChange, (hT.iteratedFDeriv 𝕜 _).eq_of_nhds]
 
-/-- **The chain rule for jets.** If the Taylor polynomial of the jet `A` at `h x` has the same
-`r`-jet at `h x` as a map `s`, then the transformed jet is the `r`-jet at `x` of the transformed
-map `z ↦ g z (s (h z))`. -/
+/-- *The chain rule for jets.* If the Taylor polynomial of the jet {lean}`A` at {lean}`h x` has the
+same {lean}`r`-jet at {lean}`h x` as a map {lean}`s`, then the transformed jet is the {lean}`r`-jet
+at {lean}`x` of the transformed map $`z \mapsto g(z)(s(h(z)))`. -/
 theorem linearJetCoordChange_eq_of_sameJetAt {r : ℕ} {h : E' → E} {g : E' → F →L[𝕜] G}
     {x : E'} {s : E → F} {A : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F}
     (hA : SameJetAt 𝕜 r (h x) (finiteJetPolynomial r A (h x)) s)
@@ -204,10 +213,11 @@ theorem linearJetCoordChange_eq_of_sameJetAt {r : ℕ} {h : E' → E} {g : E' �
     (contDiff_finiteJetPolynomial r A (h x)).contDiffAt hs hh ha).iteratedFDeriv_eq
       i.is_le
 
-/-- **Coordinate changes of jets of sections.** If `h` and `g` are `C^r` at `x` and `s` is `C^n`
-at `h x` with `minSmoothness 𝕜 r ≤ n` (`C^r` over `ℝ` or `ℂ`, analytic otherwise), the coordinate
-change of `r`-jets takes the `r`-jet of `s` at `h x` to the `r`-jet at `x` of the transformed map
-`z ↦ g z (s (h z))`. -/
+/-- *Coordinate changes of jets of sections.* If {lean}`h` and {lean}`g` are $`C^r` at {lean}`x` and
+{lean}`s` is $`C^n` at {lean}`h x` with {lean}`minSmoothness 𝕜 r ≤ n` ($`C^r` over $`\mathbb{R}` or
+$`\mathbb{C}`, analytic otherwise), the coordinate change of {lean}`r`-jets takes the {lean}`r`-jet
+of {lean}`s` at {lean}`h x` to the {lean}`r`-jet at {lean}`x` of the transformed map
+$`z \mapsto g(z)(s(h(z)))`. -/
 theorem linearJetCoordChange_iteratedFDeriv [CharZero 𝕜] {r : ℕ} {n : ℕ∞ω} {h : E' → E}
     {g : E' → F →L[𝕜] G} {x : E'} {s : E → F} (hs : ContDiffAt 𝕜 n s (h x))
     (hn : minSmoothness 𝕜 r ≤ n) (hh : ContDiffAt 𝕜 r h x) (hg : ContDiffAt 𝕜 r g x) :
@@ -216,7 +226,7 @@ theorem linearJetCoordChange_iteratedFDeriv [CharZero 𝕜] {r : ℕ} {n : ℕ�
   linearJetCoordChange_eq_of_sameJetAt (sameJetAt_finiteJetPolynomial_iteratedFDeriv hs hn)
     (hs.of_le (le_minSmoothness.trans hn)) hh hg
 
-/-- **The identity law.** The identity coordinate change fixes every symmetric jet. -/
+/-- *The identity law.* The identity coordinate change fixes every symmetric jet. -/
 theorem linearJetCoordChange_id [CharZero 𝕜] {r : ℕ} (x : E)
     {A : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F}
     (hA : ∀ i (v : Fin i.val → E) (σ : Perm (Fin i.val)), A i (v ∘ σ) = A i v) :
@@ -225,10 +235,11 @@ theorem linearJetCoordChange_id [CharZero 𝕜] {r : ℕ} (x : E)
   rw [linearJetCoordChange_apply i contDiffAt_id contDiffAt_const]
   exact iteratedFDeriv_finiteJetPolynomial_self r A x i (hA i)
 
-/-- **The cocycle law.** If `h₁` and `g₁` are `C^n` at `h₂ x` with `minSmoothness 𝕜 r ≤ n`
-(`C^r` over `ℝ` or `ℂ`, analytic otherwise) and `h₂` and `g₂` are `C^r` at `x`, then transforming
-a jet first by `(h₁, g₁)` at `h₂ x` and then by `(h₂, g₂)` at `x` is transforming it by the
-composite coordinate change `(h₁ ∘ h₂, z ↦ g₂ z ∘ g₁ (h₂ z))` at `x`. -/
+/-- *The cocycle law.* If {lean}`h₁` and {lean}`g₁` are $`C^n` at {lean}`h₂ x` with
+{lean}`minSmoothness 𝕜 r ≤ n` ($`C^r` over $`\mathbb{R}` or $`\mathbb{C}`, analytic otherwise) and
+{lean}`h₂` and {lean}`g₂` are $`C^r` at {lean}`x`, then transforming a jet first by $`(h_1, g_1)` at
+{lean}`h₂ x` and then by $`(h_2, g_2)` at {lean}`x` is transforming it by the composite coordinate
+change $`(h_1 \circ h_2, z \mapsto g_2(z) \circ g_1(h_2(z)))` at {lean}`x`. -/
 theorem linearJetCoordChange_comp [CharZero 𝕜] {r : ℕ} {n : ℕ∞ω}
     {h₁ : E' → E} {g₁ : E' → F →L[𝕜] G} {h₂ : E'' → E'} {g₂ : E'' → G →L[𝕜] H} {x : E''}
     (hh₁ : ContDiffAt 𝕜 n h₁ (h₂ x)) (hg₁ : ContDiffAt 𝕜 n g₁ (h₂ x))
@@ -254,8 +265,8 @@ theorem linearJetCoordChange_comp [CharZero 𝕜] {r : ℕ} {n : ℕ∞ω}
     ((hg₂.clm_comp (hg₁.comp x hh₂)).of_le (natCast_val_le i))]
   simp [σ]
 
-/-- **Truncation commutes with coordinate changes.** Truncating a transformed `r`-jet to order
-`r' ≤ r` gives the transformed truncated jet. -/
+/-- *Truncation commutes with coordinate changes.* Truncating a transformed {lean}`r`-jet to order
+$`r' \le r` gives the transformed truncated jet. -/
 theorem linearJetCoordChange_truncate {r r' : ℕ} (hr : r' ≤ r) {h : E' → E}
     {g : E' → F →L[𝕜] G} {x : E'} (hh : ContDiffAt 𝕜 r' h x) (hg : ContDiffAt 𝕜 r' g x)
     (A : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F) :
@@ -272,10 +283,11 @@ theorem linearJetCoordChange_truncate {r r' : ℕ} (hr : r' ≤ r) {h : E' → E
 
 /-! ### Linear and nonlinear coordinate changes of jets -/
 
-/-- **Linear coordinate changes are the higher-order chain rule.** On a symmetric tuple, the
-coordinate change of jets along `h` and a linear change of fibre coordinates `g`
-(`TauCeti.linearJetCoordChange`) is the coordinate change `TauCeti.jetCoordChange` along `h` and
-the fibre map `(z, v) ↦ g z v`, as soon as `h` and `g` are `C^r` at `x`. -/
+/-- *Linear coordinate changes are the higher-order chain rule.* On a symmetric tuple, the
+coordinate change of jets along {lean}`h` and a linear change of fibre coordinates {lean}`g`
+({name}`TauCeti.linearJetCoordChange`) is the coordinate change {name}`TauCeti.jetCoordChange` along
+{lean}`h` and the fibre map $`(z, v) \mapsto g z v`, as soon as {lean}`h` and {lean}`g` are $`C^r`
+at {lean}`x`. -/
 theorem linearJetCoordChange_eq_jetCoordChange [CharZero 𝕜] {r : ℕ} {h : E' → E}
     {g : E' → F →L[𝕜] G} {x : E'} (hh : ContDiffAt 𝕜 r h x) (hg : ContDiffAt 𝕜 r g x)
     {A : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F} (hA : A ∈ symmetricJets 𝕜 E F r) :
@@ -294,10 +306,11 @@ theorem linearJetCoordChange_eq_jetCoordChange [CharZero 𝕜] {r : ℕ} {h : E'
   rw [hA'] at hL hN
   exact hL.trans hN.symm
 
-/-- **Coordinate changes of top-order jets are tensorial.** If `h` and `g` are `C^r` at `x`, the
-coordinate change of jets takes the tuple whose only component is a symmetric map `A` of top
-order `r` to the tuple whose only component is `g x ∘ A ∘ (Dh(x) × ⋯ × Dh(x))`: no lower-order
-terms appear, and the top component transforms by the derivatives at `x` alone. -/
+/-- *Coordinate changes of top-order jets are tensorial.* If {lean}`h` and {lean}`g` are $`C^r` at
+{lean}`x`, the coordinate change of jets takes the tuple whose only component is a symmetric map
+{lean}`A` of top order {lean}`r` to the tuple whose only component is
+$`g(x) \circ A \circ (Dh(x) \times \cdots \times Dh(x))`: no lower-order terms appear, and the top
+component transforms by the derivatives at {lean}`x` alone. -/
 theorem linearJetCoordChange_single_last [CharZero 𝕜] {r : ℕ} {h : E' → E}
     {g : E' → F →L[𝕜] G} {x : E'} (hh : ContDiffAt 𝕜 r h x) (hg : ContDiffAt 𝕜 r g x)
     {A : E [×r]→L[𝕜] F} (hA : ∀ (v : Fin r → E) (σ : Perm (Fin r)), A (v ∘ σ) = A v) :
@@ -341,9 +354,9 @@ end TauCeti
 
 open TauCeti
 
-/-- **Smoothness of jet coordinate changes.** If the coordinate maps `h` and `g` are `C^n` at `x₀`,
-then the coordinate change of `r`-jets is `C^m` at `x₀` as a continuous linear map, provided
-`m + r ≤ n`. -/
+/-- *Smoothness of jet coordinate changes.* If the coordinate maps {lean}`h` and {lean}`g` are
+$`C^n` at {lean}`x₀`, then the coordinate change of {lean}`r`-jets is $`C^m` at {lean}`x₀` as a
+continuous linear map, provided $`m + r \le n`. -/
 theorem ContDiffAt.linearJetCoordChange {r : ℕ} {h : E' → E} {g : E' → F →L[𝕜] G} {x₀ : E'}
     {n m : ℕ∞ω} (hh : ContDiffAt 𝕜 n h x₀) (hg : ContDiffAt 𝕜 n g x₀) (hmn : m + r ≤ n) :
     ContDiffAt 𝕜 m (linearJetCoordChange r h g) x₀ := by
@@ -354,9 +367,9 @@ theorem ContDiffAt.linearJetCoordChange {r : ℕ} {h : E' → E} {g : E' → F �
     (g := id) (contDiffAt_jetTransform (p := (x₀, x₀)) hh hh hg) contDiffAt_id
       hi).continuousMultilinearMap_flipLinear
 
-/-- **Smoothness of jet coordinate changes on open sets.** If the coordinate maps `h` and `g` are
-`C^n` on an open set `u`, such as a chart overlap, then the coordinate change of `r`-jets is `C^m`
-on `u` as a continuous linear map, provided `m + r ≤ n`. -/
+/-- *Smoothness of jet coordinate changes on open sets.* If the coordinate maps {lean}`h` and
+{lean}`g` are $`C^n` on an open set {lean}`u`, such as a chart overlap, then the coordinate change
+of {lean}`r`-jets is $`C^m` on {lean}`u` as a continuous linear map, provided $`m + r \le n`. -/
 theorem ContDiffOn.linearJetCoordChange {r : ℕ} {h : E' → E} {g : E' → F →L[𝕜] G}
     {u : Set E'} {n m : ℕ∞ω} (hu : IsOpen u) (hh : ContDiffOn 𝕜 n h u) (hg : ContDiffOn 𝕜 n g u)
     (hmn : m + r ≤ n) :

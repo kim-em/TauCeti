@@ -12,17 +12,19 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Euler differentiation
 
-The Euler derivative sends a function `f` to `q ↦ q • deriv f q`. Its scalar action formulation
-also applies to vector valued functions. The characteristic rules preserve the operator in
-normal forms and allow local identities to pass through Euler differentiation.
+The Euler derivative sends a function $`f` to $`q \mapsto q \cdot \operatorname{deriv}(f)(q)`. Its
+scalar action formulation also applies to vector valued functions. The characteristic rules preserve
+the operator in normal forms and allow local identities to pass through Euler differentiation.
 
 ## Provenance
 
 This file extracts and generalizes the Euler operator and its calculus rules from
-`TauCeti/Analysis/ODE/Complex/EulerOperator.lean` in
+the file TauCeti/Analysis/ODE/Complex/EulerOperator.lean in
 [PR #58967](https://github.com/TauCetiProject/TauCeti/pull/58967).
 
 -/

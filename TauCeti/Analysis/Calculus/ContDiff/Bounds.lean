@@ -21,6 +21,9 @@ import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Bounds
 import TauCeti.Topology.Compactness.Normed
 import TauCeti.Data.Nat.Choose.Bounds
 import Mathlib.Data.Nat.Choose.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform derivative bounds on compact sets
@@ -30,139 +33,149 @@ sets: a uniform bound for a linear change of variables, and a bound by any power
 bracket near the zero frequency. It also records the Leibniz bound for a bilinear expression in two
 maps whose derivatives are bounded at a point, and the effect of a dilation on such bounds.
 
-Fix maps `τ : E → F` and `L : E → (G →L H)` that are `C^n` on `s`. The operator
-`φ ↦ (z ↦ L z (φ (τ z)))` is linear in `φ`, and by the Leibniz and Faà di Bruno bounds its
-order-`n` derivative on a compact set `K ⊆ s` is controlled by the derivatives of `φ` of order at
-most `n` along `τ '' K`, with a constant depending only on `τ`, `L`, `K` and `n`. Consequently, if
-those derivatives of a family `φ i` tend to zero uniformly along `τ` on `K`, so does the order-`n`
-derivative of `z ↦ L z (φ i (τ z))`.
+Fix maps $`\tau : E \to F` and $`L : E \to (G \to L H)` that are $`C^n` on $`s`. The operator
+$`\varphi \mapsto (z \mapsto L(z)(\varphi(\tau(z))))` is linear in $`\varphi`, and by the Leibniz
+and Faà di Bruno bounds its order-$`n` derivative on a compact set $`K \subseteq s` is controlled by
+the derivatives of $`\varphi` of order at most $`n` along $`\tau '' K`, with a constant depending
+only on $`\tau`, $`L`, $`K` and $`n`. Consequently, if those derivatives of a family $`\varphi i`
+tend to zero uniformly along $`\tau` on $`K`, so does the order-$`n` derivative of
+$`z \mapsto L(z)(\varphi(i)(\tau(z)))`.
 
 This is the estimate behind continuity of such operators for topologies of uniform convergence of
 derivatives on compact sets: a bilinear form read in one chart is of this shape in any other
-chart, with `τ` the transition map and `L z` the pullback along its derivative.
+chart, with $`\tau` the transition map and $`L(z)` the pullback along its derivative.
 
-A `C^k` function of a position `x` and a frequency `ξ` has bounded derivatives for `x` in a compact
-set and `ξ` in a ball, and the Japanese bracket `(1 + ‖ξ‖ ^ 2) ^ (1 / 2)` is bounded above and
-below on a ball. So these derivatives are bounded by every power of the Japanese bracket, which is
-how symbol estimates are proved near the zero frequency, where no decay is needed.
+A $`C^k` function of a position $`x` and a frequency $`\xi` has bounded derivatives for $`x` in a
+compact set and $`\xi` in a ball, and the Japanese bracket $`(1 + \|\xi\|^2)^{1 / 2}` is bounded
+above and below on a ball. So these derivatives are bounded by every power of the Japanese bracket,
+which is how symbol estimates are proved near the zero frequency, where no decay is needed.
 
 ## Main results
 
-* `ContDiffOn.exists_bound_iteratedFDerivWithin`: on a compact subset, the derivatives of order at
-  most `n` of a `C^n` map are bounded by one constant.
-* `ContDiffOn.exists_nonneg_bound_iteratedFDeriv_of_isOpen`: the same for the derivatives of a
-  map that is `C^n` on an open set, with a nonnegative constant.
-* `ContDiffOn.exists_bound_norm_iteratedFDeriv_of_isCompact_closure`: bounds on an open set
+* {forward}`ContDiffOn.exists_bound_iteratedFDerivWithin`: on a compact subset, the derivatives of
+  order at most $`n` of a $`C^n` map are bounded by one constant.
+* {forward}`ContDiffOn.exists_nonneg_bound_iteratedFDeriv_of_isOpen`: the same for the derivatives
+  of a map that is $`C^n` on an open set, with a nonnegative constant.
+* {forward}`ContDiffOn.exists_bound_norm_iteratedFDeriv_of_isCompact_closure`: bounds on an open set
   from finite-order smoothness on its compact closure.
-* `ContDiff.exists_norm_iteratedDeriv_le_of_isCompact`: the same for the iterated derivatives of
-  order at most `n` of a `C^n` function of one variable on a compact set.
-* `IsCompact.exists_forall_norm_fderiv_le`: one constant bounds on a compact set the derivatives of
-  finitely many maps `β e` that are `C^1` there and of any `g` with `D g = -∑_e D β_e`.
-* `ContDiff.exists_forall_norm_fderiv_le_and_norm_le`: a `C^1` map `f (t, y)` and its derivative in
-  `y` are bounded on a closed neighbourhood of the graph of a continuous map over a compact set.
-* `ContDiffOn.exists_nonneg_bound_iteratedFDeriv_uncurry_of_isOpen`: for a family `f p` that is
-  `C^n` jointly in `(p, x)`, the derivatives of order at most `n` of the partial maps `f p` are
-  bounded on a compact set by one constant, uniformly for `p` in a compact set.
-* `TauCeti.exists_forall_norm_iteratedFDeriv_le_of_isCompact`: one nonnegative constant bounds the
-  derivatives of order at most `n` of finitely many `C^n` maps on a compact set.
-* `HasCompactSupport.exists_bound_iteratedFDeriv_of_contDiff`: the derivatives of order at most `n`
-  of a compactly supported `C^n` map are bounded by one constant.
-* `ContDiffOn.exists_forall_norm_fderiv_le_of_hasCompactSupport`: a map that is `C¹` on an open set
-  `s` and has compact support inside `s` has bounded derivative on `s`.
-* `ContDiff.exists_forall_sum_fderiv_single_sq_le_of_hasCompactSupport_fderiv`: a `C¹` function on
-  `ℝ^ι` whose derivative has compact support has bounded squared gradient.
-* `ContDiffAt.exists_ball_bound_iteratedFDeriv`: on some ball around a point where a map is
-  `C^n`, its derivatives of order at most `n` are bounded by one constant.
-* `ContDiffAt.exists_closedBall_differentiableAt_lipschitz_fderiv`: on some closed ball around a
-  point where a map is `C²`, it is differentiable with Lipschitz derivative.
-* `ContDiffOn.exists_norm_iteratedFDerivWithin_clm_apply_comp_le`: the linear bound on the
-  derivatives of `z ↦ L z (φ (τ z))`.
-* `ContDiffOn.tendstoUniformlyOn_iteratedFDerivWithin_clm_apply_comp`: its consequence for uniform
-  convergence to zero.
-* `ContDiffOn.tendstoUniformlyOn_iteratedFDerivWithin_smul`: the case of a scalar multiple
-  `c • φ i`.
-* `ContDiffOn.tendstoUniformlyOn_iteratedFDerivWithin_smul_of_tsupport_subset`: its localized form
-  for a compactly supported cutoff, with convergence on all of a closed set.
-* `TauCeti.tendstoUniformlyOn_iteratedFDerivWithin_sub_zero`: derivative convergence of `f i` to
-  `f₀` is derivative convergence of `f i - f₀` to zero, with an open-set form
-  `TauCeti.tendstoUniformlyOn_iteratedFDerivWithin_sub_zero_of_isOpen`.
-* `ContDiff.exists_norm_iteratedFDeriv_le_one_add_norm_sq_rpow_of_norm_le`: for `x` in a compact set
-  and `ξ` in a ball, the derivatives of a `C^k` function of `(x, ξ)` are bounded by every power of
-  the Japanese bracket `(1 + ‖ξ‖ ^ 2) ^ (1 / 2)`.
-* `Continuous.exists_norm_le_one_add_norm_sq_rpow_of_norm_le`: on a ball, a continuous function
-  is bounded by every power of the Japanese bracket.
-* `ContDiff.exists_norm_iteratedFDeriv_le_of_eq_of_lt_norm`: a smooth map which agrees outside a
-  ball with a map of bounded order-`n` derivative has a bounded order-`n` derivative.
-* `ContDiff.exists_bound_iteratedFDeriv_of_eqOn_compl`: a `C^i` map, `1 ≤ i`, which is affine
-  outside a compact set has a bounded `i`-th derivative.
-* `ContDiff.exists_norm_iteratedFDeriv_le_one_add_norm_sq_rpow_of_eq_zero_of_lt_norm`: the
-  order-`n` derivative of a `C^n` map vanishing outside a ball is bounded by every power of the
+* {forward}`ContDiff.exists_norm_iteratedDeriv_le_of_isCompact`: the same for the iterated
+  derivatives of order at most $`n` of a $`C^n` function of one variable on a compact set.
+* {forward}`IsCompact.exists_forall_norm_fderiv_le`: one constant bounds on a compact set the
+  derivatives of finitely many maps $`\beta e` that are $`C^1` there and of any $`g` with
+  $`D g = -\sum_e D \beta_e`.
+* {forward}`ContDiff.exists_forall_norm_fderiv_le_and_norm_le`: a $`C^1` map $`f(t, y)` and its
+  derivative in $`y` are bounded on a closed neighbourhood of the graph of a continuous map over a
+  compact set.
+* {forward}`ContDiffOn.exists_nonneg_bound_iteratedFDeriv_uncurry_of_isOpen`: for a family $`f(p)`
+  that is $`C^n` jointly in $`(p, x)`, the derivatives of order at most $`n` of the partial maps
+  $`f(p)` are bounded on a compact set by one constant, uniformly for $`p` in a compact set.
+* {forward}`TauCeti.exists_forall_norm_iteratedFDeriv_le_of_isCompact`: one nonnegative constant
+  bounds the derivatives of order at most $`n` of finitely many $`C^n` maps on a compact set.
+* {forward}`HasCompactSupport.exists_bound_iteratedFDeriv_of_contDiff`: the derivatives of order at
+  most $`n` of a compactly supported $`C^n` map are bounded by one constant.
+* {forward}`ContDiffOn.exists_forall_norm_fderiv_le_of_hasCompactSupport`: a map that is $`C^1` on
+  an open set $`s` and has compact support inside $`s` has bounded derivative on $`s`.
+* {forward}`ContDiff.exists_forall_sum_fderiv_single_sq_le_of_hasCompactSupport_fderiv`: a $`C^1`
+  function on $`\mathbb{R}^{\iota}` whose derivative has compact support has bounded squared
+  gradient.
+* {forward}`ContDiffAt.exists_ball_bound_iteratedFDeriv`: on some ball around a point where a map is
+  $`C^n`, its derivatives of order at most $`n` are bounded by one constant.
+* {forward}`ContDiffAt.exists_closedBall_differentiableAt_lipschitz_fderiv`: on some closed ball
+  around a point where a map is $`C^2`, it is differentiable with Lipschitz derivative.
+* {forward}`ContDiffOn.exists_norm_iteratedFDerivWithin_clm_apply_comp_le`: the linear bound on the
+  derivatives of $`z \mapsto L(z)(\varphi(\tau(z)))`.
+* {forward}`ContDiffOn.tendstoUniformlyOn_iteratedFDerivWithin_clm_apply_comp`: its consequence for
+  uniform convergence to zero.
+* {forward}`ContDiffOn.tendstoUniformlyOn_iteratedFDerivWithin_smul`: the case of a scalar multiple
+  $`c \cdot \varphi i`.
+* {forward}`ContDiffOn.tendstoUniformlyOn_iteratedFDerivWithin_smul_of_tsupport_subset`: its
+  localized form for a compactly supported cutoff, with convergence on all of a closed set.
+* {forward}`TauCeti.tendstoUniformlyOn_iteratedFDerivWithin_sub_zero`: derivative convergence of
+  $`f(i)` to $`f_0` is derivative convergence of $`f i - f_0` to zero, with an open-set form
+  {forward}`TauCeti.tendstoUniformlyOn_iteratedFDerivWithin_sub_zero_of_isOpen`.
+* {forward}`ContDiff.exists_norm_iteratedFDeriv_le_one_add_norm_sq_rpow_of_norm_le`: for $`x` in a
+  compact set and $`\xi` in a ball, the derivatives of a $`C^k` function of $`(x, \xi)` are bounded
+  by every power of the Japanese bracket $`(1 + \|\xi\|^2)^{1 / 2}`.
+* {forward}`Continuous.exists_norm_le_one_add_norm_sq_rpow_of_norm_le`: on a ball, a continuous
+  function is bounded by every power of the Japanese bracket.
+* {forward}`ContDiff.exists_norm_iteratedFDeriv_le_of_eq_of_lt_norm`: a smooth map which agrees
+  outside a ball with a map of bounded order-$`n` derivative has a bounded order-$`n` derivative.
+* {forward}`ContDiff.exists_bound_iteratedFDeriv_of_eqOn_compl`: a $`C^i` map, $`1 \le i`, which is
+  affine outside a compact set has a bounded $`i`-th derivative.
+* {forward}`ContDiff.exists_norm_iteratedFDeriv_le_one_add_norm_sq_rpow_of_eq_zero_of_lt_norm`: the
+  order-$`n` derivative of a $`C^n` map vanishing outside a ball is bounded by every power of the
   Japanese bracket.
-* `ContinuousLinearMap.exists_norm_iteratedFDeriv_comp_left_le`: composing on the left with a
-  continuous linear map preserves a bound on the `k`-th derivative by a multiple of a weight.
-* `ContinuousLinearMap.norm_iteratedFDeriv_le_two_pow_mul_of_bilinear`: the Leibniz bound at a
-  point for `x ↦ B (f x) (g x)` from bounds on the derivatives of `f` and `g` at that point;
-  `TauCeti.norm_iteratedFDeriv_mul_le_of_tsupport_subset` is the version for a product `f g`
-  where `f` is only controlled near the support of `g`, and
-  `TauCeti.norm_iteratedFDeriv_mul_le_of_tsupport_inter_subset` the version at the points of a
-  set `T` where `f` is only controlled near `tsupport g ∩ T`.
-* `ContDiff.norm_iteratedFDeriv_mul_le_two_pow`: the same for a product `f * g` in a normed
-  algebra, with one bound for all orders at most `N`.
-* `ContDiff.norm_iteratedFDeriv_pow_le_two_pow`: the resulting bound for a power `f ^ j`.
-* `ContDiff.norm_iteratedFDeriv_sq_sub_self_le_two_pow`: the resulting bound for `f ^ 2 - f`.
-* `ContDiffAt.norm_iteratedFDeriv_smul_const_le`: the order-`k` derivative of `y ↦ f y • v` is at
-  most that of `f` times `‖v‖`.
-* `ContDiffAt.norm_iteratedFDeriv_smul_const`: for `𝕜`-valued `f`, it equals that of `f` times
-  `‖v‖`.
-* `ContDiff.norm_iteratedFDeriv_comp_const_smul_le`: rescaling the variable by `c` with
-  `1 ≤ ‖c‖` multiplies uniform derivative bounds of order at most `N` by at most `‖c‖ ^ N`.
-* `ContinuousLinearMap.isBigO_iteratedFDeriv_of_bilinear`: along any filter, if the derivatives of
-  order at most `n` of `f` and `g` are `O(ρ₁)` and `O(ρ₂)`, then the order-`n` derivative of
-  `y ↦ B (f y) (g y)` is `O(ρ₁ ρ₂)`.
-* `ContDiff.isBigO_iteratedFDeriv_smulRight`: the same for `y ↦ (f y).smulRight (g y)`.
-* `ContinuousLinearMap.isBigO_iteratedFDeriv_comp_left`: along any filter, if the order-`n`
-  derivative of `f` is `O(ρ)`, then so is that of `y ↦ L (f y)`.
-* `ContDiff.isBigO_iteratedFDeriv_smul_const`: the same for `y ↦ f y • v` with `𝕜`-valued `f`
-  and a fixed vector `v`.
-* `ContDiff.isBigO_iteratedFDeriv_add`, `ContDiff.isBigO_iteratedFDeriv_sub`: if the order-`n`
-  derivatives of `f` and `g` are `O(ρ)`, then so are those of `f + g` and `f - g`.
-* `ContDiff.isBigO_iteratedFDeriv_mul`: the bilinear bound for the product `y ↦ f y * g y` in a
-  normed algebra.
-* `ContinuousLinearMap.norm_iteratedFDeriv_comp_left_le_of_forall_le`: bounded derivatives of `f`
-  up to order `N` give bounded derivatives of `L ∘ f`, with the bound multiplied by `‖L‖`.
-* `ContinuousLinearMap.exists_bound_iteratedFDeriv_comp_left`: the same with a separate bound for
-  each order, in existential form.
-* `ContDiff.continuousLinearMap_comp_fderiv_and_exists_bound_iteratedFDeriv`: a continuous linear
-  map applied to the derivative of a `C^{n+1}` map with bounded derivatives through order `n + 1`
-  is a `C^n` map with bounded derivatives through order `n`.
-* `TauCeti.norm_iteratedFDeriv_smul_le_of_isOpen`: the Leibniz bound for `z ↦ c z • f z` at a
-  point of an open set on which both factors are smooth.
-* `TauCeti.norm_iteratedFDeriv_smul_le_of_forall_le`: the Leibniz bound for `z ↦ c z • f z` at a
-  point from bounds on the derivatives of both factors there.
-* `IsCompact.exists_norm_iteratedFDeriv_comp_le_mul_pow`: composing with a map that is `C^m` near
-  a compact set `K` turns derivative bounds `‖Dʲ f x‖ ≤ Dʲ` at points with `f x ∈ K` into bounds
-  `(A D)ʲ`, with one constant `A` for all of `K`;
-  `IsCompact.exists_norm_iteratedDeriv_comp_le_mul_pow` is the same for curves.
-* `TauCeti.exists_bound_iteratedFDeriv_comp_of_isCompact`: if `f` has bounded derivatives of
-  orders `1, …, m` and values in a compact subset of an open set on which `g` is `C^m`, then
-  `g ∘ f` has bounded derivatives of order at most `m`.
-* `ContDiff.exists_forall_norm_iteratedFDeriv_le_mul_pow_of_eq_pow_smul`: a function
-  `h^n • Q (p, h)` with `Q` of class `C^k` has derivatives in `p` through order `k` bounded by
-  `C |h|^n`, uniformly for `p` in a compact set and `h` in a bounded interval.
-* `ContDiff.pow_mul_norm_iteratedFDeriv_smul_le_of_le_left`,
-  `ContDiff.pow_mul_norm_iteratedFDeriv_smul_le_of_le_right`: the Leibniz rule in scaled units. If
-  one factor of `g • f` has `hⁱ ‖Dⁱ ·‖ ≤ B` for `i ≤ k`, then
-  `hⁿ ‖Dⁿ (g • f)‖ ≤ 2ᵏ B ∑_{j ≤ k} hʲ ‖Dʲ ·‖` of the other factor, for `n ≤ k`;
-  `TauCeti.nonneg_of_forall_pow_mul_norm_iteratedFDeriv_le` records that such a bound has `0 ≤ B`.
-* `ContDiff.pow_mul_norm_iteratedFDeriv_clm_apply_le_of_le_left`: the same for
-  `y ↦ A y (f y)` with an operator-valued factor `A` obeying the bounds.
-* `TauCeti.isBigO_principal_norm_fst_le_exp_iff`: a family `X × Z → Y` is `O(exp (-κ ‖z‖))`
-  along the window `‖p‖ ≤ r` iff one constant `K` bounds it by `K exp (-κ ‖z‖)` there.
-* `TauCeti.exists_forall_norm_iteratedFDeriv_le_mul_exp_of_isBigO`: derivatives of a family
-  `P × E → G` of order at most `n` that are `O(exp (-c ‖z‖))` uniformly for `‖p‖ ≤ r` are bounded
-  by one constant times `exp (-c ‖z‖)` there for `‖z‖` large.
-* `TauCeti.exists_forall_norm_iteratedFDeriv_le_mul_exp_of_le_norm`: such a bound for `‖z‖` large
-  extends to all `z`, by compactness of the rest of the window.
+* {forward}`ContinuousLinearMap.exists_norm_iteratedFDeriv_comp_left_le`: composing on the left with
+  a continuous linear map preserves a bound on the $`k`-th derivative by a multiple of a weight.
+* {forward}`ContinuousLinearMap.norm_iteratedFDeriv_le_two_pow_mul_of_bilinear`: the Leibniz bound
+  at a point for $`x \mapsto B(f(x), g(x))` from bounds on the derivatives of $`f` and $`g` at that
+  point; {forward}`TauCeti.norm_iteratedFDeriv_mul_le_of_tsupport_subset` is the version for a
+  product $`f g` where $`f` is only controlled near the support of $`g`, and
+  {forward}`TauCeti.norm_iteratedFDeriv_mul_le_of_tsupport_inter_subset` the version at the points
+  of a set $`T` where $`f` is only controlled near $`\operatorname{tsupport}(g) \cap T`.
+* {forward}`ContDiff.norm_iteratedFDeriv_mul_le_two_pow`: the same for a product $`f \cdot g` in a
+  normed algebra, with one bound for all orders at most $`N`.
+* {forward}`ContDiff.norm_iteratedFDeriv_pow_le_two_pow`: the resulting bound for a power $`f^j`.
+* {forward}`ContDiff.norm_iteratedFDeriv_sq_sub_self_le_two_pow`: the resulting bound for
+  $`f^2 - f`.
+* {forward}`ContDiffAt.norm_iteratedFDeriv_smul_const_le`: the order-$`k` derivative of
+  $`y \mapsto f y \cdot v` is at most that of $`f` times $`\|v\|`.
+* {forward}`ContDiffAt.norm_iteratedFDeriv_smul_const`: for $`\mathbb{k}`-valued $`f`, it equals
+  that of $`f` times $`\|v\|`.
+* {forward}`ContDiff.norm_iteratedFDeriv_comp_const_smul_le`: rescaling the variable by $`c` with
+  $`1 \le \|c\|` multiplies uniform derivative bounds of order at most $`N` by at most $`\|c\|^N`.
+* {forward}`ContinuousLinearMap.isBigO_iteratedFDeriv_of_bilinear`: along any filter, if the
+  derivatives of order at most $`n` of $`f` and $`g` are $`O(\rho_1)` and $`O(\rho_2)`, then the
+  order-$`n` derivative of $`y \mapsto B(f(y), g(y))` is $`O(\rho_1 \rho_2)`.
+* {forward}`ContDiff.isBigO_iteratedFDeriv_smulRight`: the same for $`y \mapsto`
+  {name}`ContinuousLinearMap.smulRight` of $`f(y)` and $`g(y)`.
+* {forward}`ContinuousLinearMap.isBigO_iteratedFDeriv_comp_left`: along any filter, if the
+  order-$`n` derivative of $`f` is $`O(\rho)`, then so is that of $`y \mapsto L(f(y))`.
+* {forward}`ContDiff.isBigO_iteratedFDeriv_smul_const`: the same for $`y \mapsto f y \cdot v` with
+  $`\mathbb{k}`-valued $`f` and a fixed vector $`v`.
+* {forward}`ContDiff.isBigO_iteratedFDeriv_add`, {forward}`ContDiff.isBigO_iteratedFDeriv_sub`: if
+  the order-$`n` derivatives of $`f` and $`g` are $`O(\rho)`, then so are those of $`f + g` and
+  $`f - g`.
+* {forward}`ContDiff.isBigO_iteratedFDeriv_mul`: the bilinear bound for the product
+  $`y \mapsto f(y) \cdot g(y)` in a normed algebra.
+* {forward}`ContinuousLinearMap.norm_iteratedFDeriv_comp_left_le_of_forall_le`: bounded derivatives
+  of $`f` up to order $`N` give bounded derivatives of $`L \circ f`, with the bound multiplied by
+  $`\|L\|`.
+* {forward}`ContinuousLinearMap.exists_bound_iteratedFDeriv_comp_left`: the same with a separate
+  bound for each order, in existential form.
+* {forward}`ContDiff.continuousLinearMap_comp_fderiv_and_exists_bound_iteratedFDeriv`: a continuous
+  linear map applied to the derivative of a $`C^{n+1}` map with bounded derivatives through order
+  $`n + 1` is a $`C^n` map with bounded derivatives through order $`n`.
+* {forward}`TauCeti.norm_iteratedFDeriv_smul_le_of_isOpen`: the Leibniz bound for
+  $`z \mapsto c z \cdot f z` at a point of an open set on which both factors are smooth.
+* {forward}`TauCeti.norm_iteratedFDeriv_smul_le_of_forall_le`: the Leibniz bound for
+  $`z \mapsto c z \cdot f z` at a point from bounds on the derivatives of both factors there.
+* {forward}`IsCompact.exists_norm_iteratedFDeriv_comp_le_mul_pow`: composing with a map that is
+  $`C^m` near a compact set $`K` turns derivative bounds $`\|D^j f x\| \le D^j` at points with
+  $`f x \in K` into bounds $`(A D)^j`, with one constant $`A` for all of $`K`;
+  {forward}`IsCompact.exists_norm_iteratedDeriv_comp_le_mul_pow` is the same for curves.
+* {forward}`TauCeti.exists_bound_iteratedFDeriv_comp_of_isCompact`: if $`f` has bounded derivatives
+  of orders $`1, \ldots, m` and values in a compact subset of an open set on which $`g` is $`C^m`,
+  then $`g \circ f` has bounded derivatives of order at most $`m`.
+* {forward}`ContDiff.exists_forall_norm_iteratedFDeriv_le_mul_pow_of_eq_pow_smul`: a function
+  $`h^n \cdot Q (p, h)` with $`Q` of class $`C^k` has derivatives in $`p` through order $`k` bounded
+  by $`C |h|^n`, uniformly for $`p` in a compact set and $`h` in a bounded interval.
+* {forward}`ContDiff.pow_mul_norm_iteratedFDeriv_smul_le_of_le_left`,
+  {forward}`ContDiff.pow_mul_norm_iteratedFDeriv_smul_le_of_le_right`: the Leibniz rule in scaled
+  units. If one factor of $`g \cdot f` has $`h^i \|D^i \cdot\| \le B` for $`i \le k`, then
+  $`h^n \|D^n (g \cdot f)\| \le 2^k B \sum_{j \le k} h^j \|D^j \cdot\|` of the other factor, for
+  $`n \le k`; {forward}`TauCeti.nonneg_of_forall_pow_mul_norm_iteratedFDeriv_le` records that such a
+  bound has $`0 \le B`.
+* {forward}`ContDiff.pow_mul_norm_iteratedFDeriv_clm_apply_le_of_le_left`: the same for
+  $`y \mapsto A(y)(f(y))` with an operator-valued factor $`A` obeying the bounds.
+* {forward}`TauCeti.isBigO_principal_norm_fst_le_exp_iff`: a family $`X \times Z \to Y` is
+  $`O(\exp (-\kappa \|z\|))` along the window $`\|p\| \le r` iff one constant $`K` bounds it by
+  $`K \exp (-\kappa \|z\|)` there.
+* {forward}`TauCeti.exists_forall_norm_iteratedFDeriv_le_mul_exp_of_isBigO`: derivatives of a family
+  $`P \times E \to G` of order at most $`n` that are $`O(\exp (-c \|z\|))` uniformly for
+  $`\|p\| \le r` are bounded by one constant times $`\exp (-c \|z\|)` there for $`\|z\|` large.
+* {forward}`TauCeti.exists_forall_norm_iteratedFDeriv_le_mul_exp_of_le_norm`: such a bound for
+  $`\|z\|` large extends to all $`z`, by compactness of the rest of the window.
 -/
 
 public section
@@ -175,8 +188,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   [NormedAddCommGroup H] [NormedSpace 𝕜 H]
 
-/-- On a compact subset `K` of `s`, the derivatives within `s` of order at most `n` of a map that
-is `C^n` on `s` are bounded by a single constant. -/
+/-- On a compact subset {lean}`K` of {lean}`s`, the derivatives within {lean}`s` of order at most
+{lean}`n` of a map that is $`C^n` on {lean}`s` are bounded by a single constant. -/
 theorem ContDiffOn.exists_bound_iteratedFDerivWithin {u : E → F} {s K : Set E} {n : ℕ}
     (hu : ContDiffOn 𝕜 n u s) (hs : UniqueDiffOn 𝕜 s) (hK : IsCompact K) (hKs : K ⊆ s) :
     ∃ A, ∀ i ≤ n, ∀ z ∈ K, ‖iteratedFDerivWithin 𝕜 i u s z‖ ≤ A := by
@@ -189,9 +202,10 @@ theorem ContDiffOn.exists_bound_iteratedFDerivWithin {u : E → F} {s K : Set E}
     (fun _ _ ↦ norm_nonneg _) (Finset.mem_range_succ_iff.mpr hi)).trans (le_abs_self _)).trans ?_⟩
   simpa only [Real.norm_eq_abs] using hA z hz
 
-/-- For a finite family of functions `β e`, `C¹` at the points of a compact set `K`, and a function
-`g` with `D g = -∑_e D β_e` on `K` (such as the cutoff `1 - ∑_e β_e` complementary to a partition
-by cutoffs `β e`), one constant `M` bounds `‖D β_e‖` for every `e` and `‖D g‖` on `K`. -/
+/-- For a finite family of functions $`\beta e`, $`C^1` at the points of a compact set {lean}`K`,
+and a function {lean}`g` with $`D g = -\sum_e D \beta_e` on {lean}`K` (such as the cutoff
+$`1 - \sum_e \beta_e` complementary to a partition by cutoffs $`\beta e`), one constant $`M` bounds
+$`\|D \beta_e\|` for every $`e` and $`\|D g\|` on {lean}`K`. -/
 theorem IsCompact.exists_forall_norm_fderiv_le {ι : Type*} [Fintype ι] {K : Set E}
     (hK : IsCompact K) {β : ι → E → F} (hβ : ∀ e, ∀ z ∈ K, ContDiffAt 𝕜 1 (β e) z) {g : E → F}
     (hg : ∀ z ∈ K, fderiv 𝕜 g z = -∑ e, fderiv 𝕜 (β e) z) :
@@ -206,8 +220,9 @@ theorem IsCompact.exists_forall_norm_fderiv_le {ι : Type*} [Fintype ι] {K : Se
   rw [hg z hz, norm_neg]
   exact (norm_sum_le _ _).trans (hMs z hz)
 
-/-- A `C¹` map `f (t, y)` and its derivative in `y` are bounded on the `r`-neighbourhood
-`{(t, y) | t ∈ K, ‖y - x t‖ ≤ r}` of the graph of a continuous map `x` over a compact set `K`. -/
+/-- A $`C^1` map $`f(t, y)` and its derivative in $`y` are bounded on the {lean}`r`-neighbourhood
+{lean}`{(t, y) : E × F | t ∈ K ∧ ‖y - x t‖ ≤ r}` of the graph of a continuous map {lean}`x` over a
+compact set {lean}`K`. -/
 theorem ContDiff.exists_forall_norm_fderiv_le_and_norm_le [ProperSpace F] {f : E × F → G}
     (hf : ContDiff 𝕜 1 f) {K : Set E} (hK : IsCompact K) {x : E → F} (hx : Continuous x) (r : ℝ) :
     ∃ M B : ℝ, 0 ≤ M ∧ 0 ≤ B ∧ ∀ t ∈ K, ∀ y, ‖y - x t‖ ≤ r →
@@ -226,8 +241,8 @@ theorem ContDiff.exists_forall_norm_fderiv_le_and_norm_le [ProperSpace F] {f : E
   rw [TauCeti.fderiv_slice_right (hf.differentiable one_ne_zero (t, y))]
   exact (Real.le_norm_self _).trans ((hM _ hmem).trans (le_max_left _ _))
 
-/-- On a compact subset `K` of an open set `s`, the derivatives of order at most `n` of a map that
-is `C^n` on `s` are bounded by a single nonnegative constant. -/
+/-- On a compact subset {lean}`K` of an open set {lean}`s`, the derivatives of order at most
+{lean}`n` of a map that is $`C^n` on {lean}`s` are bounded by a single nonnegative constant. -/
 theorem ContDiffOn.exists_nonneg_bound_iteratedFDeriv_of_isOpen {u : E → F} {s K : Set E} {n : ℕ}
     (hu : ContDiffOn 𝕜 n u s) (hs : IsOpen s) (hK : IsCompact K) (hKs : K ⊆ s) :
     ∃ A, 0 ≤ A ∧ ∀ i ≤ n, ∀ z ∈ K, ‖iteratedFDeriv 𝕜 i u z‖ ≤ A := by
@@ -241,7 +256,7 @@ section ClosureBounds
 open Filter TopologicalSpace
 open scoped Topology
 
-/-- If a map is `C^j` on the closure of an open set, its order-`j` derivative on that
+/-- If a map is $`C^j` on the closure of an open set, its order-{lean}`j` derivative on that
 open set is locally bounded near each point of the closure. -/
 theorem ContDiffOn.exists_eventually_norm_iteratedFDeriv_le_of_isOpen
     {g : E → F} {s : Set E} {j : ℕ} (hg : ContDiffOn 𝕜 j g (closure s))
@@ -267,7 +282,7 @@ theorem ContDiffOn.exists_eventually_norm_iteratedFDeriv_le_of_isOpen
   rw [← heq]
   exact (hVS ⟨hyV, hsub ⟨hyU, hy⟩⟩).le
 
-/-- If a map is `C^j` on the compact closure of an open set, its order-`j` derivative
+/-- If a map is $`C^j` on the compact closure of an open set, its order-{lean}`j` derivative
 is bounded on the open set, without a unique-differentiability assumption on its closure. -/
 theorem ContDiffOn.exists_bound_norm_iteratedFDeriv_of_isCompact_closure
     {g : E → F} {s : Set E} {j : ℕ} (hg : ContDiffOn 𝕜 j g (closure s))
@@ -286,8 +301,8 @@ theorem ContDiffOn.exists_bound_norm_iteratedFDeriv_of_isCompact_closure
 
 end ClosureBounds
 
-/-- On a compact set `K`, the iterated derivatives of order at most `n` of a `C^n` function of one
-variable are bounded by a single constant. -/
+/-- On a compact set {lean}`K`, the iterated derivatives of order at most {lean}`n` of a $`C^n`
+function of one variable are bounded by a single constant. -/
 theorem ContDiff.exists_norm_iteratedDeriv_le_of_isCompact {f : 𝕜 → F} {K : Set 𝕜} {n : ℕ}
     (hf : ContDiff 𝕜 n f) (hK : IsCompact K) :
     ∃ M : ℝ≥0, ∀ i ≤ n, ∀ x ∈ K, ‖iteratedDeriv i f x‖ ≤ M := by
@@ -297,8 +312,8 @@ theorem ContDiff.exists_norm_iteratedDeriv_le_of_isCompact {f : 𝕜 → F} {K :
   rw [← norm_iteratedFDeriv_eq_norm_iteratedDeriv]
   exact (hA i hi x hx).trans (Real.le_coe_toNNReal A)
 
-/-- The derivatives of order at most `n` of a compactly supported `C^n` map are bounded by a
-single constant. Mathlib's `HasCompactSupport.exists_bound_iteratedFDeriv` assumes the map
+/-- The derivatives of order at most {lean}`n` of a compactly supported $`C^n` map are bounded by a
+single constant. Mathlib's {name}`HasCompactSupport.exists_bound_iteratedFDeriv` assumes the map
 smooth. -/
 theorem HasCompactSupport.exists_bound_iteratedFDeriv_of_contDiff {f : E → F} {n : ℕ}
     (hf : HasCompactSupport f) (hf' : ContDiff 𝕜 n f) :
@@ -319,16 +334,16 @@ theorem HasCompactSupport.exists_bound_iteratedFDeriv_of_contDiff {f : E → F} 
     · exact (hN i (by omega) y).trans (le_max_left _ _)
     · exact (hC y).trans (le_max_right _ _)
 
-/-- A map `C¹` on an open set `s`, with compact support inside `s`, has bounded derivative
-on `s`. -/
+/-- A map $`C^1` on an open set {lean}`s`, with compact support inside {lean}`s`, has bounded
+derivative on {lean}`s`. -/
 theorem ContDiffOn.exists_forall_norm_fderiv_le_of_hasCompactSupport {f : E → F} {s : Set E}
     (hf : ContDiffOn 𝕜 1 f s) (hs : IsOpen s) (hc : HasCompactSupport f) (hfs : tsupport f ⊆ s) :
     ∃ C, ∀ x ∈ s, ‖fderiv 𝕜 f x‖ ≤ C :=
   (hf.continuousOn_fderiv_of_isOpen hs le_rfl).exists_forall_norm_le_of_hasCompactSupport hs
     (hc.fderiv 𝕜) ((tsupport_fderiv_subset 𝕜).trans hfs)
 
-/-- A `C¹` function `u` on `ℝ^ι` whose derivative has compact support has bounded squared gradient
-`∑ᵢ (∂ᵢ u)²`. -/
+/-- A $`C^1` function {lean}`u` on $`\mathbb{R}^{\iota}` whose derivative has compact support has
+bounded squared gradient $`\sum_i (\partial_i u)^2`. -/
 theorem ContDiff.exists_forall_sum_fderiv_single_sq_le_of_hasCompactSupport_fderiv {ι : Type*}
     [Fintype ι] [DecidableEq ι]
     {u : (ι → ℝ) → ℝ} (hu : ContDiff ℝ 1 u) (hcs : HasCompactSupport (fderiv ℝ u)) :
@@ -342,8 +357,8 @@ theorem ContDiff.exists_forall_sum_fderiv_single_sq_le_of_hasCompactSupport_fder
   rw [Pi.norm_single, norm_one, mul_one]
   exact hB ⟨x, rfl⟩
 
-/-- On some ball around a point `x` at which `f` is `C^n`, the derivatives of order at most `n`
-of `f` are bounded by a single constant. -/
+/-- On some ball around a point {lean}`x` at which {lean}`f` is $`C^n`, the derivatives of order at
+most {lean}`n` of {lean}`f` are bounded by a single constant. -/
 theorem ContDiffAt.exists_ball_bound_iteratedFDeriv {f : E → F} {x : E} {n : ℕ}
     (hf : ContDiffAt 𝕜 n f x) :
     ∃ r > 0, ∃ A, ∀ i ≤ n, ∀ y ∈ Metric.ball x r, ‖iteratedFDeriv 𝕜 i f y‖ ≤ A := by
@@ -359,8 +374,8 @@ theorem ContDiffAt.exists_ball_bound_iteratedFDeriv {f : E → F} {x : E} {n : �
   exact (hr y hy i hi').le.trans (Finset.single_le_sum
     (f := fun i ↦ ‖iteratedFDeriv 𝕜 i f x‖ + 1) (fun _ _ ↦ by positivity) hi')
 
-/-- On some closed ball around a point `x` at which `f` is `C²`, the map `f` is differentiable
-and its derivative is Lipschitz. -/
+/-- On some closed ball around a point {lean}`x` at which {lean}`f` is $`C^2`, the map {lean}`f` is
+differentiable and its derivative is Lipschitz. -/
 theorem ContDiffAt.exists_closedBall_differentiableAt_lipschitz_fderiv {𝕂 : Type*} [RCLike 𝕂]
     {E' F' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕂 E'] [NormedAddCommGroup F']
     [NormedSpace 𝕂 F'] {f : E' → F'} {x : E'} (hf : ContDiffAt 𝕂 2 f x) :
@@ -373,9 +388,10 @@ theorem ContDiffAt.exists_closedBall_differentiableAt_lipschitz_fderiv {𝕂 : T
   exact ⟨r, hr, K, fun y hy ↦ (hrf hy).1.differentiableAt (by norm_num), fun y hy z hz ↦ by
     simpa [dist_eq_norm] using hK.dist_le_mul y (hrf hy).2 z (hrf hz).2⟩
 
-/-- On a compact set `K`, the order-`n` derivative of `z ↦ L z (φ (τ z))` is bounded by a constant
-multiple of any common bound `δ` for the derivatives of `φ` of order at most `n` along `τ '' K`.
-The constant depends on `L`, `τ`, `K` and `n` but not on `φ`. -/
+/-- On a compact set {lean}`K`, the order-{lean}`n` derivative of
+$`z \mapsto L(z)(\varphi(\tau(z)))` is bounded by a constant multiple of any common bound $`\delta`
+for the derivatives of $`\varphi` of order at most {lean}`n` along $`\tau '' K`. The constant
+depends on {lean}`L`, {lean}`τ`, {lean}`K` and {lean}`n` but not on $`\varphi`. -/
 theorem ContDiffOn.exists_norm_iteratedFDerivWithin_clm_apply_comp_le {L : E → G →L[𝕜] H}
     {τ : E → F} {s : Set E} {t : Set F} {K : Set E} {n : ℕ} (hL : ContDiffOn 𝕜 n L s)
     (hτ : ContDiffOn 𝕜 n τ s) (hs : UniqueDiffOn 𝕜 s) (ht : UniqueDiffOn 𝕜 t)
@@ -408,8 +424,9 @@ theorem ContDiffOn.exists_norm_iteratedFDerivWithin_clm_apply_comp_le {L : E →
         exact hA i hi z hz
     _ = (n.choose i : ℝ) * A * ((n - i).factorial * D ^ (n - i)) * δ := by ring
 
-/-- If the derivatives of order at most `n` of a family `φ i` tend to zero uniformly along `τ` on a
-compact set `K`, then so does the order-`n` derivative of `z ↦ L z (φ i (τ z))`. -/
+/-- If the derivatives of order at most {lean}`n` of a family $`\varphi i` tend to zero uniformly
+along {lean}`τ` on a compact set {lean}`K`, then so does the order-{lean}`n` derivative of
+$`z \mapsto L(z)(\varphi(i)(\tau(z)))`. -/
 theorem ContDiffOn.tendstoUniformlyOn_iteratedFDerivWithin_clm_apply_comp {ι : Type*}
     {l : Filter ι} {L : E → G →L[𝕜] H} {τ : E → F} {s : Set E} {t : Set F} {K : Set E} {n : ℕ}
     (hL : ContDiffOn 𝕜 n L s) (hτ : ContDiffOn 𝕜 n τ s) (hs : UniqueDiffOn 𝕜 s)
@@ -435,9 +452,9 @@ theorem ContDiffOn.tendstoUniformlyOn_iteratedFDerivWithin_clm_apply_comp {ι : 
       rw [mul_div_assoc', div_lt_iff₀ (by positivity)]
       nlinarith [abs_nonneg C]
 
-/-- If the derivatives within `s` of order at most `n` of a family `φ i` tend to zero uniformly on
-a compact set `K ⊆ s`, then so does the order-`n` derivative of `c • φ i` for a fixed scalar
-function `c` that is `C^n` on `s`. -/
+/-- If the derivatives within {lean}`s` of order at most {lean}`n` of a family $`\varphi i` tend to
+zero uniformly on a compact set $`K \subseteq s`, then so does the order-{lean}`n` derivative of
+$`c \cdot \varphi i` for a fixed scalar function {lean}`c` that is $`C^n` on {lean}`s`. -/
 theorem ContDiffOn.tendstoUniformlyOn_iteratedFDerivWithin_smul {ι : Type*} {l : Filter ι}
     {c : E → 𝕜} {s K : Set E} {n : ℕ} (hc : ContDiffOn 𝕜 n c s) (hs : UniqueDiffOn 𝕜 s)
     (hK : IsCompact K) (hKs : K ⊆ s) {φ : ι → E → F} (hφ : ∀ᶠ i in l, ContDiffOn 𝕜 n (φ i) s)
@@ -450,8 +467,9 @@ theorem ContDiffOn.tendstoUniformlyOn_iteratedFDerivWithin_smul {ι : Type*} {l 
     |>.tendstoUniformlyOn_iteratedFDerivWithin_clm_apply_comp contDiffOn_id hs hs (mapsTo_id _) hK
       hKs hφ hφ₀
 
-/-- If the derivatives within `s` of order `j` of a family `f i` converge uniformly on `K ⊆ s` to
-those of `f₀`, then those of `f i - f₀` tend to zero uniformly on `K`. -/
+/-- If the derivatives within {lean}`s` of order {lean}`j` of a family $`f(i)` converge uniformly on
+$`K \subseteq s` to those of {lean}`f₀`, then those of $`f i - f_0` tend to zero uniformly on
+{lean}`K`. -/
 theorem TauCeti.tendstoUniformlyOn_iteratedFDerivWithin_sub_zero {ι : Type*} {l : Filter ι}
     {f : ι → E → F} {f₀ : E → F} {s K : Set E} {j : ℕ} (hs : UniqueDiffOn 𝕜 s) (hKs : K ⊆ s)
     (hf : ∀ᶠ i in l, ∀ x ∈ K, ContDiffWithinAt 𝕜 j (f i) s x)
@@ -465,9 +483,10 @@ theorem TauCeti.tendstoUniformlyOn_iteratedFDerivWithin_sub_zero {ι : Type*} {l
     ← dist_eq_norm, dist_comm]
   exact hi x hx
 
-/-- The open-set form of `TauCeti.tendstoUniformlyOn_iteratedFDerivWithin_sub_zero`: on an open
-set `s`, convergence of the ordinary derivatives of order `j` of `f i` to those of `f₀` on `K ⊆ s`
-gives convergence to zero of the derivatives within `s` of `f i - f₀`. -/
+/-- The open-set form of {name}`TauCeti.tendstoUniformlyOn_iteratedFDerivWithin_sub_zero`: on an
+open set {lean}`s`, convergence of the ordinary derivatives of order {lean}`j` of $`f(i)` to those
+of {lean}`f₀` on $`K \subseteq s` gives convergence to zero of the derivatives within {lean}`s` of
+$`f i - f_0`. -/
 theorem TauCeti.tendstoUniformlyOn_iteratedFDerivWithin_sub_zero_of_isOpen {ι : Type*}
     {l : Filter ι} {f : ι → E → F} {f₀ : E → F} {s K : Set E} {j : ℕ} (hs : IsOpen s)
     (hKs : K ⊆ s) (hf : ∀ᶠ i in l, ContDiffOn 𝕜 j (f i) s) (hf₀ : ContDiffOn 𝕜 j f₀ s)
@@ -479,11 +498,12 @@ theorem TauCeti.tendstoUniformlyOn_iteratedFDerivWithin_sub_zero_of_isOpen {ι :
       (iteratedFDerivWithin_of_isOpen j hs (hKs hx)).symm)).congr_right fun _ hx ↦
         (iteratedFDerivWithin_of_isOpen j hs (hKs hx)).symm)
 
-/-- The localized form of `ContDiffOn.tendstoUniformlyOn_iteratedFDerivWithin_smul`. Let `s` be a
-closed set with unique derivatives and let the cutoff `c` be `C^n` on an open set `U` and supported
-in a compact set `K ⊆ U`. If the derivatives within `s` of order at most `n` of a family `φ i`, each
-`C^n` on `s ∩ U`, tend to zero uniformly on `s ∩ K`, then the order-`n` derivative within `s` of
-`c • φ i` tends to zero uniformly on all of `s`. -/
+/-- The localized form of {name}`ContDiffOn.tendstoUniformlyOn_iteratedFDerivWithin_smul`. Let
+{lean}`s` be a closed set with unique derivatives and let the cutoff {lean}`c` be $`C^n` on an open
+set {lean}`U` and supported in a compact set $`K \subseteq U`. If the derivatives within {lean}`s`
+of order at most {lean}`n` of a family $`\varphi i`, each $`C^n` on $`s \cap U`, tend to zero
+uniformly on $`s \cap K`, then the order-{lean}`n` derivative within {lean}`s` of
+$`c \cdot \varphi i` tends to zero uniformly on all of {lean}`s`. -/
 theorem ContDiffOn.tendstoUniformlyOn_iteratedFDerivWithin_smul_of_tsupport_subset {ι : Type*}
     {l : Filter ι} {c : E → 𝕜} {s U K : Set E} {n : ℕ} (hc : ContDiffOn 𝕜 n c U)
     (hs : UniqueDiffOn 𝕜 s) (hs' : IsClosed s) (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)
@@ -506,9 +526,9 @@ theorem ContDiffOn.tendstoUniformlyOn_iteratedFDerivWithin_smul_of_tsupport_subs
       fun hx' ↦ h (hcK (tsupport_smul_subset_left _ _ hx'))]
     simpa using hε
 
-/-- A `C^k` function on `E × F` satisfies, for `x` in a compact set and `ξ` in a ball, the
-estimate `‖D^k f(x, ξ)‖ ≤ C (1 + ‖ξ‖ ^ 2) ^ (r / 2)` for every real `r`: the derivative is bounded
-there, and the weight is bounded below. -/
+/-- A $`C^k` function on $`E \times F` satisfies, for $`x` in a compact set and $`\xi` in a ball,
+the estimate $`\|D^k f(x, \xi)\| \le C (1 + \|\xi\|^2)^{r / 2}` for every real {lean}`r`: the
+derivative is bounded there, and the weight is bounded below. -/
 theorem ContDiff.exists_norm_iteratedFDeriv_le_one_add_norm_sq_rpow_of_norm_le {E F G : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     [ProperSpace F] [NormedAddCommGroup G] [NormedSpace ℝ G] {k : ℕ}
@@ -522,7 +542,7 @@ theorem ContDiff.exists_norm_iteratedFDeriv_le_one_add_norm_sq_rpow_of_norm_le {
     (hC' ‖ξ‖ ((abs_norm ξ).trans_le hξ))⟩
 
 /-- On a ball, a continuous function is bounded by every power of the Japanese bracket:
-`‖f ξ‖ ≤ C (1 + ‖ξ‖ ^ 2) ^ (r / 2)` for `‖ξ‖ ≤ R`. -/
+$`\|f \xi\| \le C (1 + \|\xi\|^2)^{r / 2}` for $`\|\xi\| \le R`. -/
 theorem Continuous.exists_norm_le_one_add_norm_sq_rpow_of_norm_le {E F : Type*}
     [NormedAddCommGroup E] [ProperSpace E] [NormedAddCommGroup F] {f : E → F} (hf : Continuous f)
     (R r : ℝ) : ∃ C, 0 ≤ C ∧ ∀ ξ, ‖ξ‖ ≤ R → ‖f ξ‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (r / 2) := by
@@ -531,8 +551,8 @@ theorem Continuous.exists_norm_le_one_add_norm_sq_rpow_of_norm_le {E F : Type*}
   exact ⟨C, hC0, fun ξ hξ ↦ (hM ξ (mem_closedBall_zero_iff.2 hξ)).trans
     (hC ‖ξ‖ ((abs_norm ξ).trans_le hξ))⟩
 
-/-- A `C^n` map which agrees outside a ball with a map whose order-`n` derivative is bounded
-there has a bounded order-`n` derivative: on the closed ball the derivative is continuous, and
+/-- A $`C^n` map which agrees outside a ball with a map whose order-{lean}`n` derivative is bounded
+there has a bounded order-{lean}`n` derivative: on the closed ball the derivative is continuous, and
 outside it the two derivatives coincide. -/
 theorem ContDiff.exists_norm_iteratedFDeriv_le_of_eq_of_lt_norm [ProperSpace E] {n : ℕ}
     {f g : E → F} (hf : ContDiff 𝕜 n f) {R C : ℝ} (hfg : ∀ x, R < ‖x‖ → f x = g x)
@@ -550,9 +570,10 @@ theorem ContDiff.exists_norm_iteratedFDeriv_le_of_eq_of_lt_norm [ProperSpace E] 
   rw [(hfg'.iteratedFDeriv 𝕜 n).eq_of_nhds]
   exact (hg x hx).trans (le_max_right _ _)
 
-/-- A `C^i` map, `1 ≤ i`, which agrees outside a compact set with an affine map `x ↦ b + L x` has
-a bounded derivative of order `i`: outside a ball containing the compact set, its order-`i`
-derivative is that of the affine map, which is bounded by `‖L‖`. -/
+/-- A $`C^i` map, $`1 \le i`, which agrees outside a compact set with an affine map
+$`x \mapsto b + L x` has a bounded derivative of order {lean}`i`: outside a ball containing the
+compact set, its order-{lean}`i` derivative is that of the affine map, which is bounded by $`\|L\|`.
+-/
 theorem ContDiff.exists_bound_iteratedFDeriv_of_eqOn_compl [ProperSpace E] {f : E → F} {i : ℕ}
     (hf : ContDiff 𝕜 i f) (hi : 1 ≤ i) {K : Set E} (hK : IsCompact K) {b : F} {L : E →L[𝕜] F}
     (hfK : EqOn f (fun x ↦ b + L x) Kᶜ) :
@@ -570,8 +591,8 @@ theorem ContDiff.exists_bound_iteratedFDeriv_of_eqOn_compl [ProperSpace E] {f : 
   · simp
   · simp [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero j)]
 
-/-- The order-`n` derivative of a `C^n` map vanishing outside a ball is bounded by every power of
-the Japanese bracket: `‖D^n f(x)‖ ≤ C (1 + ‖x‖ ^ 2) ^ (r / 2)`. -/
+/-- The order-{lean}`n` derivative of a $`C^n` map vanishing outside a ball is bounded by every
+power of the Japanese bracket: $`\|D^n f(x)\| \le C (1 + \|x\|^2)^{r / 2}`. -/
 theorem ContDiff.exists_norm_iteratedFDeriv_le_one_add_norm_sq_rpow_of_eq_zero_of_lt_norm
     [ProperSpace E] {n : ℕ} {f : E → F} (hf : ContDiff 𝕜 n f) {R : ℝ}
     (hf0 : ∀ x, R < ‖x‖ → f x = 0) (r : ℝ) :
@@ -590,8 +611,9 @@ theorem ContDiff.exists_norm_iteratedFDeriv_le_one_add_norm_sq_rpow_of_eq_zero_o
     norm_zero]
   positivity
 
-/-- Composing on the left with a continuous linear map `L` preserves a bound
-`‖D^k g x‖ ≤ C w x` on the `k`-th derivative of a `C^k` map `g` by a multiple of a weight `w`. -/
+/-- Composing on the left with a continuous linear map {lean}`L` preserves a bound
+$`\|D^k g x\| \le C w x` on the {lean}`k`-th derivative of a $`C^k` map {lean}`g` by a multiple of a
+weight {lean}`w`. -/
 theorem ContinuousLinearMap.exists_norm_iteratedFDeriv_comp_left_le (L : F →L[𝕜] G) {g : E → F}
     {k : ℕ} (hg : ContDiff 𝕜 k g) {w : E → ℝ}
     (hgk : ∃ C, ∀ x, ‖iteratedFDeriv 𝕜 k g x‖ ≤ C * w x) :
@@ -603,9 +625,10 @@ theorem ContinuousLinearMap.exists_norm_iteratedFDeriv_comp_left_le (L : F →L[
     _ ≤ ‖L‖ * (C * w x) := mul_le_mul_of_nonneg_left (hC x) (norm_nonneg L)
     _ = ‖L‖ * C * w x := (mul_assoc _ _ _).symm
 
-/-- **Leibniz bound at a point.** If the derivatives of order at most `N` of `f` and `g` at `x`
-are bounded by `C` and `D`, those of `y ↦ B (f y) (g y)` at `x` of order `p ≤ N` are bounded by
-`2 ^ p * (C * D)`, for a bilinear map `B` of norm at most one. -/
+/-- *Leibniz bound at a point.* If the derivatives of order at most {lean}`N` of {lean}`f` and
+{lean}`g` at {lean}`x` are bounded by {lean}`C` and {lean}`D`, those of $`y \mapsto B(f(y), g(y))`
+at {lean}`x` of order $`p \le N` are bounded by $`2^p \cdot (C \cdot D)`, for a bilinear map
+{lean}`B` of norm at most one. -/
 theorem ContinuousLinearMap.norm_iteratedFDeriv_le_two_pow_mul_of_bilinear
     (B : F →L[𝕜] G →L[𝕜] H) (hB : ‖B‖ ≤ 1) {N : ℕ} {f : E → F} {g : E → G}
     (hf : ContDiff 𝕜 N f) (hg : ContDiff 𝕜 N g) {x : E} {C D : ℝ}
@@ -627,9 +650,9 @@ theorem ContinuousLinearMap.norm_iteratedFDeriv_le_two_pow_mul_of_bilinear
         push_cast [← Nat.cast_sum, Nat.sum_range_choose]
         ring
 
-/-- **Leibniz bound for a product at a point.** If the derivatives of order at most `N` of `f` and
-`g` at `x` are bounded by `C` and `D`, those of `f * g` at `x` of order at most `N` are bounded by
-`2 ^ N * (C * D)`. -/
+/-- *Leibniz bound for a product at a point.* If the derivatives of order at most {lean}`N` of
+{lean}`f` and {lean}`g` at {lean}`x` are bounded by {lean}`C` and {lean}`D`, those of $`f \cdot g`
+at {lean}`x` of order at most {lean}`N` are bounded by $`2^N \cdot (C \cdot D)`. -/
 theorem ContDiff.norm_iteratedFDeriv_mul_le_two_pow {A : Type*} [NormedRing A] [NormedAlgebra 𝕜 A]
     {N : ℕ} {f g : E → A} (hf : ContDiff 𝕜 N f) (hg : ContDiff 𝕜 N g) {x : E} {C D : ℝ}
     (hfC : ∀ p ≤ N, ‖iteratedFDeriv 𝕜 p f x‖ ≤ C)
@@ -643,9 +666,9 @@ theorem ContDiff.norm_iteratedFDeriv_mul_le_two_pow {A : Type*} [NormedRing A] [
   gcongr
   exact one_le_two
 
-/-- **Leibniz bound for a power at a point.** If the derivatives of order at most `N` of `f` at
-`x` are bounded by `C`, those of `f ^ j` at `x` of order at most `N` are bounded by
-`(2 ^ N * C) ^ j`, provided `‖1‖ ≤ 1`. -/
+/-- *Leibniz bound for a power at a point.* If the derivatives of order at most {lean}`N` of
+{lean}`f` at {lean}`x` are bounded by {lean}`C`, those of $`f^j` at {lean}`x` of order at most
+{lean}`N` are bounded by $`(2^N \cdot C)^j`, provided $`\|1\| \le 1`. -/
 theorem ContDiff.norm_iteratedFDeriv_pow_le_two_pow {A : Type*} [NormedRing A]
     [NormedAlgebra 𝕜 A] (h1 : ‖(1 : A)‖ ≤ 1) {N : ℕ} {f : E → A} (hf : ContDiff 𝕜 N f) {x : E}
     {C : ℝ} (hfC : ∀ p ≤ N, ‖iteratedFDeriv 𝕜 p f x‖ ≤ C) (j : ℕ) :
@@ -661,9 +684,9 @@ theorem ContDiff.norm_iteratedFDeriv_pow_le_two_pow {A : Type*} [NormedRing A]
     rw [pow_succ, pow_succ]
     exact (hfj.norm_iteratedFDeriv_mul_le_two_pow hf ih hfC p hp).trans_eq (by ring)
 
-/-- **Leibniz bound for `f ^ 2 - f` at a point.** If the derivatives of order at most `N` of `f`
-at `x` are bounded by `C`, those of `y ↦ f y ^ 2 - f y` at `x` of order at most `N` are bounded by
-`2 ^ N * (C * C) + C`. -/
+/-- *Leibniz bound for $`f^2 - f` at a point.* If the derivatives of order at most {lean}`N` of
+{lean}`f` at {lean}`x` are bounded by {lean}`C`, those of $`y \mapsto f y^2 - f y` at {lean}`x` of
+order at most {lean}`N` are bounded by $`2^N \cdot (C \cdot C) + C`. -/
 theorem ContDiff.norm_iteratedFDeriv_sq_sub_self_le_two_pow {A : Type*} [NormedRing A]
     [NormedAlgebra 𝕜 A] {N : ℕ} {f : E → A} (hf : ContDiff 𝕜 N f) {x : E} {C : ℝ}
     (hfC : ∀ p ≤ N, ‖iteratedFDeriv 𝕜 p f x‖ ≤ C) :
@@ -675,8 +698,8 @@ theorem ContDiff.norm_iteratedFDeriv_sq_sub_self_le_two_pow {A : Type*} [NormedR
   exact (norm_sub_le _ _).trans
     (add_le_add (hf.norm_iteratedFDeriv_mul_le_two_pow hf hfC hfC p hp) (hfC p hp))
 
-/-- Rescaling the variable by `c` with `1 ≤ ‖c‖` multiplies uniform bounds for the derivatives
-of order at most `N` by at most `‖c‖ ^ N`. -/
+/-- Rescaling the variable by {lean}`c` with $`1 \le \|c\|` multiplies uniform bounds for the
+derivatives of order at most {lean}`N` by at most $`\|c\|^N`. -/
 theorem ContDiff.norm_iteratedFDeriv_comp_const_smul_le {N : ℕ} {f : E → F}
     (hf : ContDiff 𝕜 N f) {C : ℝ} (hC : ∀ p ≤ N, ∀ x, ‖iteratedFDeriv 𝕜 p f x‖ ≤ C) {c : 𝕜}
     (hc : 1 ≤ ‖c‖) {p : ℕ} (hp : p ≤ N) (x : E) :
@@ -684,8 +707,9 @@ theorem ContDiff.norm_iteratedFDeriv_comp_const_smul_le {N : ℕ} {f : E → F}
   rw [iteratedFDeriv_comp_const_smul c (hf.of_le (by exact_mod_cast hp)), norm_smul, norm_pow]
   exact mul_le_mul (pow_le_pow_right₀ hc hp) (hC p hp _) (norm_nonneg _) (by positivity)
 
-/-- The order-`k` derivative of `y ↦ f y • v` at `x`, for a scalar-valued `f` that is `C^k` at `x`
-and a fixed vector `v`, is at most that of `f` times `‖v‖`. -/
+/-- The order-{lean}`k` derivative of $`y \mapsto f y \cdot v` at {lean}`x`, for a scalar-valued
+{lean}`f` that is $`C^k` at {lean}`x` and a fixed vector {lean}`v`, is at most that of {lean}`f`
+times $`\|v\|`. -/
 theorem ContDiffAt.norm_iteratedFDeriv_smul_const_le {A : Type*} [NormedRing A]
     [NormedAlgebra 𝕜 A] [Module A F] [IsBoundedSMul A F] [IsScalarTower 𝕜 A F] {f : E → A} {k : ℕ}
     {x : E} (hf : ContDiffAt 𝕜 k f x) (v : F) :
@@ -696,8 +720,9 @@ theorem ContDiffAt.norm_iteratedFDeriv_smul_const_le {A : Type*} [NormedRing A]
   refine ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg v) fun z ↦ ?_
   simpa [mul_comm] using norm_smul_le z v
 
-/-- The order-`k` derivative of `y ↦ f y • v` at `x`, for a `𝕜`-valued `f` that is `C^k` at `x`
-and a fixed vector `v`, has norm that of `f` times `‖v‖`. -/
+/-- The order-{lean}`k` derivative of $`y \mapsto f y \cdot v` at {lean}`x`, for a {lean}`𝕜`-valued
+{lean}`f` that is $`C^k` at {lean}`x` and a fixed vector {lean}`v`, has norm that of {lean}`f` times
+$`\|v\|`. -/
 theorem ContDiffAt.norm_iteratedFDeriv_smul_const {f : E → 𝕜} {k : ℕ} {x : E}
     (hf : ContDiffAt 𝕜 k f x) (v : F) :
     ‖iteratedFDeriv 𝕜 k (fun y ↦ f y • v) x‖ = ‖iteratedFDeriv 𝕜 k f x‖ * ‖v‖ := by
@@ -706,10 +731,11 @@ theorem ContDiffAt.norm_iteratedFDeriv_smul_const {f : E → 𝕜} {k : ℕ} {x 
   rfl
 
 open Asymptotics in
-/-- **Asymptotic bounds on the derivatives of a bilinear expression.** Along any filter, if the
-derivatives of order at most `n` of `f` and `g` are `O(ρ₁)` and `O(ρ₂)`, then the order-`n`
-derivative of `y ↦ B (f y) (g y)` is `O(ρ₁ ρ₂)`. This is the case of global smoothness and
-index-independent bounds of `ContinuousLinearMap.isBigO_iteratedFDeriv_of_bilinear_of_contDiffAt`.
+/-- *Asymptotic bounds on the derivatives of a bilinear expression.* Along any filter, if the
+derivatives of order at most {lean}`n` of {lean}`f` and {lean}`g` are $`O(\rho_1)` and $`O(\rho_2)`,
+then the order-{lean}`n` derivative of $`y \mapsto B(f(y), g(y))` is $`O(\rho_1 \rho_2)`. This is
+the case of global smoothness and index-independent bounds of
+{name}`ContinuousLinearMap.isBigO_iteratedFDeriv_of_bilinear_of_contDiffAt`.
 -/
 theorem ContinuousLinearMap.isBigO_iteratedFDeriv_of_bilinear {D : Type*} [NormedAddCommGroup D]
     [NormedSpace 𝕜 D] (B : E →L[𝕜] F →L[𝕜] G) {f : D → E} {g : D → F} {N : WithTop ℕ∞}
@@ -722,9 +748,10 @@ theorem ContinuousLinearMap.isBigO_iteratedFDeriv_of_bilinear {D : Type*} [Norme
     fun _ _ ↦ isBigO_refl _ _
 
 open Asymptotics in
-/-- The case `(c, v) ↦ c.smulRight v` of `ContinuousLinearMap.isBigO_iteratedFDeriv_of_bilinear`:
-along any filter, if the derivatives of order at most `n` of `f` and `g` are `O(ρ₁)` and `O(ρ₂)`,
-then the order-`n` derivative of `y ↦ (f y).smulRight (g y)` is `O(ρ₁ ρ₂)`. -/
+/-- The case {lean}`fun ((c, v) : (E →L[𝕜] 𝕜) × G) ↦ c.smulRight v` of
+{name}`ContinuousLinearMap.isBigO_iteratedFDeriv_of_bilinear`: along any filter, if the derivatives
+of order at most {lean}`n` of {lean}`f` and {lean}`g` are $`O(\rho_1)` and $`O(\rho_2)`, then the
+order-{lean}`n` derivative of {lean}`fun y ↦ (f y).smulRight (g y)` is $`O(\rho_1 \rho_2)`. -/
 theorem ContDiff.isBigO_iteratedFDeriv_smulRight {D : Type*} [NormedAddCommGroup D]
     [NormedSpace 𝕜 D] {f : D → E →L[𝕜] 𝕜} {g : D → G} {N : WithTop ℕ∞} (hf : ContDiff 𝕜 N f)
     (hg : ContDiff 𝕜 N g) {n : ℕ} (hn : n ≤ N) {l : Filter D} {ρ₁ ρ₂ : D → ℝ}
@@ -735,9 +762,9 @@ theorem ContDiff.isBigO_iteratedFDeriv_smulRight {D : Type*} [NormedAddCommGroup
     hfn hgn
 
 open Asymptotics in
-/-- **Asymptotic bounds on the derivatives of `L ∘ f`.** Along any filter, if the derivative of
-order `n` of a `Cⁿ` map `f` is `O(ρ)`, then so is that of `y ↦ L (f y)` for a continuous linear
-map `L`, by `ContinuousLinearMap.norm_iteratedFDeriv_comp_left`. -/
+/-- *Asymptotic bounds on the derivatives of $`L \circ f`.* Along any filter, if the derivative of
+order {lean}`n` of a $`C^n` map {lean}`f` is $`O(\rho)`, then so is that of $`y \mapsto L(f(y))` for
+a continuous linear map {lean}`L`, by {name}`ContinuousLinearMap.norm_iteratedFDeriv_comp_left`. -/
 theorem ContinuousLinearMap.isBigO_iteratedFDeriv_comp_left {D : Type*} [NormedAddCommGroup D]
     [NormedSpace 𝕜 D] (L : E →L[𝕜] F) {f : D → E} {N : WithTop ℕ∞} (hf : ContDiff 𝕜 N f) {n : ℕ}
     (hn : n ≤ N) {l : Filter D} {R : Type*} [Norm R] {ρ : D → R}
@@ -747,10 +774,11 @@ theorem ContinuousLinearMap.isBigO_iteratedFDeriv_comp_left {D : Type*} [NormedA
     L.norm_iteratedFDeriv_comp_left hf.contDiffAt hn)).trans hfn
 
 open Asymptotics in
-/-- **Asymptotic bounds on the derivatives of `y ↦ f y • v`.** Along any filter, if the derivative
-of order `n` of a `𝕜`-valued `Cⁿ` map `f` is `O(ρ)`, then so is that of `y ↦ f y • v` for a fixed
-vector `v`: this is `ContinuousLinearMap.isBigO_iteratedFDeriv_comp_left` for
-`ContinuousLinearMap.toSpanSingleton 𝕜 v`. -/
+/-- *Asymptotic bounds on the derivatives of $`y \mapsto f y \cdot v`.* Along any filter, if the
+derivative of order {lean}`n` of a {lean}`𝕜`-valued $`C^n` map {lean}`f` is $`O(\rho)`, then so is
+that of $`y \mapsto f y \cdot v` for a fixed vector {lean}`v`: this is
+{name}`ContinuousLinearMap.isBigO_iteratedFDeriv_comp_left` for
+{lean}`ContinuousLinearMap.toSpanSingleton 𝕜 v`. -/
 theorem ContDiff.isBigO_iteratedFDeriv_smul_const {D : Type*} [NormedAddCommGroup D]
     [NormedSpace 𝕜 D] {f : D → 𝕜} {N : WithTop ℕ∞} (hf : ContDiff 𝕜 N f) {n : ℕ} (hn : n ≤ N)
     {l : Filter D} {R : Type*} [Norm R] {ρ : D → R} (hfn : iteratedFDeriv 𝕜 n f =O[l] ρ)
@@ -759,8 +787,9 @@ theorem ContDiff.isBigO_iteratedFDeriv_smul_const {D : Type*} [NormedAddCommGrou
     (ContinuousLinearMap.toSpanSingleton 𝕜 v).isBigO_iteratedFDeriv_comp_left hf hn hfn
 
 open Asymptotics in
-/-- **Asymptotic bounds on the derivatives of a sum.** Along any filter, if the order-`n`
-derivatives of `Cⁿ` maps `f` and `g` are `O(ρ)`, then so is that of `y ↦ f y + g y`. -/
+/-- *Asymptotic bounds on the derivatives of a sum.* Along any filter, if the order-{lean}`n`
+derivatives of $`C^n` maps {lean}`f` and {lean}`g` are $`O(\rho)`, then so is that of
+$`y \mapsto f y + g y`. -/
 theorem ContDiff.isBigO_iteratedFDeriv_add {D : Type*} [NormedAddCommGroup D] [NormedSpace 𝕜 D]
     {f g : D → E} {N : WithTop ℕ∞} (hf : ContDiff 𝕜 N f) (hg : ContDiff 𝕜 N g) {n : ℕ}
     (hn : n ≤ N) {l : Filter D} {ρ : D → ℝ} (hfn : iteratedFDeriv 𝕜 n f =O[l] ρ)
@@ -770,8 +799,9 @@ theorem ContDiff.isBigO_iteratedFDeriv_add {D : Type*} [NormedAddCommGroup D] [N
   rw [fun_iteratedFDeriv_add_apply (hf.contDiffAt.of_le hn) (hg.contDiffAt.of_le hn)]
 
 open Asymptotics in
-/-- **Asymptotic bounds on the derivatives of a difference.** Along any filter, if the order-`n`
-derivatives of `Cⁿ` maps `f` and `g` are `O(ρ)`, then so is that of `y ↦ f y - g y`. -/
+/-- *Asymptotic bounds on the derivatives of a difference.* Along any filter, if the order-{lean}`n`
+derivatives of $`C^n` maps {lean}`f` and {lean}`g` are $`O(\rho)`, then so is that of
+$`y \mapsto f y - g y`. -/
 theorem ContDiff.isBigO_iteratedFDeriv_sub {D : Type*} [NormedAddCommGroup D] [NormedSpace 𝕜 D]
     {f g : D → E} {N : WithTop ℕ∞} (hf : ContDiff 𝕜 N f) (hg : ContDiff 𝕜 N g) {n : ℕ}
     (hn : n ≤ N) {l : Filter D} {ρ : D → ℝ} (hfn : iteratedFDeriv 𝕜 n f =O[l] ρ)
@@ -781,10 +811,10 @@ theorem ContDiff.isBigO_iteratedFDeriv_sub {D : Type*} [NormedAddCommGroup D] [N
   rw [fun_iteratedFDeriv_sub_apply (hf.contDiffAt.of_le hn) (hg.contDiffAt.of_le hn)]
 
 open Asymptotics in
-/-- **Asymptotic bounds on the derivatives of a product.** The case of multiplication in a normed
-algebra of `ContinuousLinearMap.isBigO_iteratedFDeriv_of_bilinear`: along any filter, if the
-derivatives of order at most `n` of `f` and `g` are `O(ρ₁)` and `O(ρ₂)`, then the order-`n`
-derivative of `y ↦ f y * g y` is `O(ρ₁ ρ₂)`. -/
+/-- *Asymptotic bounds on the derivatives of a product.* The case of multiplication in a normed
+algebra of {name}`ContinuousLinearMap.isBigO_iteratedFDeriv_of_bilinear`: along any filter, if the
+derivatives of order at most {lean}`n` of {lean}`f` and {lean}`g` are $`O(\rho_1)` and $`O(\rho_2)`,
+then the order-{lean}`n` derivative of $`y \mapsto f(y) \cdot g(y)` is $`O(\rho_1 \rho_2)`. -/
 theorem ContDiff.isBigO_iteratedFDeriv_mul {D A : Type*} [NormedAddCommGroup D] [NormedSpace 𝕜 D]
     [NormedRing A] [NormedAlgebra 𝕜 A] {f g : D → A} {N : WithTop ℕ∞} (hf : ContDiff 𝕜 N f)
     (hg : ContDiff 𝕜 N g) {n : ℕ} (hn : n ≤ N) {l : Filter D} {ρ₁ ρ₂ : D → ℝ}
@@ -793,9 +823,10 @@ theorem ContDiff.isBigO_iteratedFDeriv_mul {D A : Type*} [NormedAddCommGroup D] 
     iteratedFDeriv 𝕜 n (fun y ↦ f y * g y) =O[l] fun y ↦ ρ₁ y * ρ₂ y := by
   simpa using (ContinuousLinearMap.mul 𝕜 A).isBigO_iteratedFDeriv_of_bilinear hf hg hn hfn hgn
 
-/-- If the derivatives of `f` of order at most `N` are bounded by `M`, those of `L ∘ f` are
-bounded by `‖L‖ * M`, for a continuous linear map `L`. The map `L` may be linear over a normed
-`𝕜`-algebra `𝕜'`, such as `ℂ` over `ℝ`. -/
+/-- If the derivatives of {lean}`f` of order at most {lean}`N` are bounded by {lean}`M`, those of
+$`L \circ f` are bounded by $`\|L\| \cdot M`, for a continuous linear map {lean}`L`. The map
+{lean}`L` may be linear over a normed {lean}`𝕜`-algebra {lean}`𝕜'`, such as $`\mathbb{C}` over
+$`\mathbb{R}`. -/
 theorem ContinuousLinearMap.norm_iteratedFDeriv_comp_left_le_of_forall_le
     {𝕜' : Type*} [NontriviallyNormedField 𝕜'] [NormedAlgebra 𝕜 𝕜'] [NormedSpace 𝕜' F]
     [IsScalarTower 𝕜 𝕜' F] [NormedSpace 𝕜' G] [IsScalarTower 𝕜 𝕜' G] (L : F →L[𝕜'] G)
@@ -805,9 +836,10 @@ theorem ContinuousLinearMap.norm_iteratedFDeriv_comp_left_le_of_forall_le
   ((L.restrictScalars 𝕜).norm_iteratedFDeriv_comp_left hf.contDiffAt (mod_cast hn)).trans
     (mul_le_mul_of_nonneg_left (hbd n hn x) (norm_nonneg _))
 
-/-- **Uniform bounds on the derivatives of `L ∘ f`.** If each derivative of order at most `N` of a
-`C^N` map `f` is bounded, so is the corresponding derivative of `L ∘ f`, for a continuous linear map
-`L`. The map `L` may be linear over a normed `𝕜`-algebra `𝕜'`, such as `ℂ` over `ℝ`. -/
+/-- *Uniform bounds on the derivatives of $`L \circ f`.* If each derivative of order at most
+{lean}`N` of a $`C^N` map {lean}`f` is bounded, so is the corresponding derivative of $`L \circ f`,
+for a continuous linear map {lean}`L`. The map {lean}`L` may be linear over a normed
+{lean}`𝕜`-algebra {lean}`𝕜'`, such as $`\mathbb{C}` over $`\mathbb{R}`. -/
 theorem ContinuousLinearMap.exists_bound_iteratedFDeriv_comp_left
     {𝕜' : Type*} [NontriviallyNormedField 𝕜'] [NormedAlgebra 𝕜 𝕜'] [NormedSpace 𝕜' F]
     [IsScalarTower 𝕜 𝕜' F] [NormedSpace 𝕜' G] [IsScalarTower 𝕜 𝕜' G] (L : F →L[𝕜'] G)
@@ -819,8 +851,9 @@ theorem ContinuousLinearMap.exists_bound_iteratedFDeriv_comp_left
     ((L.restrictScalars 𝕜).norm_iteratedFDeriv_comp_left hf.contDiffAt (mod_cast hn)).trans
       (mul_le_mul_of_nonneg_left (hC x) (norm_nonneg _))⟩
 
-/-- A continuous linear map `L` applied to the derivative of a `C^{n+1}` map with bounded
-derivatives through order `n + 1` gives a `C^n` map with bounded derivatives through order `n`. -/
+/-- A continuous linear map {lean}`L` applied to the derivative of a $`C^{n+1}` map with bounded
+derivatives through order $`n + 1` gives a $`C^n` map with bounded derivatives through order
+{lean}`n`. -/
 theorem ContDiff.continuousLinearMap_comp_fderiv_and_exists_bound_iteratedFDeriv {n : ℕ}
     {f : E → F} (hf : ContDiff 𝕜 (n + 1 : ℕ) f)
     (hbdd : ∀ i ≤ n + 1, ∃ C, ∀ x, ‖iteratedFDeriv 𝕜 i f x‖ ≤ C) (L : (E →L[𝕜] F) →L[𝕜] G) :
@@ -865,10 +898,10 @@ theorem norm_iteratedFDeriv_comp_le_of_contDiffAt {n : ℕ} {f : E → F}
     rw [iteratedFDerivWithin_of_isOpen j hU hxU]
     exact hD j hj₁ hj
 
-/-- Uniform composition bound up to order `N`: if the derivatives of `g` of order at most `N` are
-bounded by `A` at `f x`, and the derivatives of `f` of orders `1, …, N` are bounded by `D ≥ 1`
-at `x`, then every derivative of `g ∘ f` at `x` of order at most `N` is bounded by
-`N! * A * D ^ N`. -/
+/-- Uniform composition bound up to order {lean}`N`: if the derivatives of {lean}`g` of order at
+most {lean}`N` are bounded by {lean}`A` at {lean}`f x`, and the derivatives of {lean}`f` of orders
+$`1, \ldots, N` are bounded by $`D \ge 1` at {lean}`x`, then every derivative of $`g \circ f` at
+{lean}`x` of order at most {lean}`N` is bounded by $`N! \cdot A \cdot D^N`. -/
 theorem norm_iteratedFDeriv_comp_le_factorial_mul_pow {N i : ℕ} {g : F → G} {f : E → F}
     (hg : ContDiff 𝕜 N g) (hf : ContDiff 𝕜 N f) (hi : i ≤ N) (x : E) {A D : ℝ}
     (hD : 1 ≤ D) (hA : ∀ k ≤ N, ‖iteratedFDeriv 𝕜 k g (f x)‖ ≤ A)
@@ -882,12 +915,12 @@ theorem norm_iteratedFDeriv_comp_le_factorial_mul_pow {N i : ℕ} {g : F → G} 
         (fun k hk hk' ↦ (hfD k hk (hk'.trans hi)).trans (le_self_pow₀ hD (Nat.ne_of_gt hk)))
     _ ≤ _ := by gcongr
 
-/-- **Composition bounds over a compact window.** Let `g` be `C^m` on an open set `U` containing a
-compact set `K`. Then there is `A ≥ 1` such that, for every map `f` that is `C^m` at a point `x`
-with `f x ∈ K` and derivatives of orders `1, …, m` at `x` bounded by `Dʲ`, the derivatives of
-`g ∘ f` at `x` of orders `1, …, m` are bounded by `(A D)ʲ`. So the normalization `‖Dʲ f‖ ≤ Dʲ`,
-which is preserved by affine reparametrization, passes through `g` with one constant for the whole
-of `K`. -/
+/-- *Composition bounds over a compact window.* Let {lean}`g` be $`C^m` on an open set {lean}`U`
+containing a compact set {lean}`K`. Then there is $`A \ge 1` such that, for every map $`f` that is
+$`C^m` at a point $`x` with $`f x \in K` and derivatives of orders $`1, \ldots, m` at $`x` bounded
+by $`D^j`, the derivatives of $`g \circ f` at $`x` of orders $`1, \ldots, m` are bounded by
+$`(A D)^j`. So the normalization $`\|D^j f\| \le D^j`, which is preserved by affine
+reparametrization, passes through {lean}`g` with one constant for the whole of {lean}`K`. -/
 theorem _root_.IsCompact.exists_norm_iteratedFDeriv_comp_le_mul_pow {g : F → G} {U K : Set F}
     {m : ℕ} (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) (hg : ContDiffOn 𝕜 m g U) :
     ∃ A, 1 ≤ A ∧ ∀ (f : E → F) (x : E), f x ∈ K → ContDiffAt 𝕜 m f x → ∀ D,
@@ -908,11 +941,12 @@ theorem _root_.IsCompact.exists_norm_iteratedFDeriv_comp_le_mul_pow {g : F → G
         exact hA.trans (le_self_pow₀ (le_max_left _ _) (by omega))
     _ = (max 1 (m.factorial * C) * D) ^ j := (mul_pow _ _ _).symm
 
-/-- **Composition bounds along curves over a compact window.** The curve form of
-`IsCompact.exists_norm_iteratedFDeriv_comp_le_mul_pow`: for `g` that is `C^m` on an open set
-containing a compact set `K` there is `A ≥ 1` such that, for every curve `σ` that is `C^m` at `t`
-with `σ t ∈ K` and `‖σ⁽ʲ⁾(t)‖ ≤ Dʲ` for `1 ≤ j ≤ m`, the derivatives of `g ∘ σ` at `t` satisfy
-`‖(g ∘ σ)⁽ʲ⁾(t)‖ ≤ (A D)ʲ` for `1 ≤ j ≤ m`. -/
+/-- *Composition bounds along curves over a compact window.* The curve form of
+{name}`IsCompact.exists_norm_iteratedFDeriv_comp_le_mul_pow`: for {lean}`g` that is $`C^m` on an
+open set containing a compact set {lean}`K` there is $`A \ge 1` such that, for every curve $`\sigma`
+that is $`C^m` at $`t` with $`\sigma t \in K` and $`\|\sigma^{(j)}(t)\| \le D^j` for
+$`1 \le j \le m`, the derivatives of $`g \circ \sigma` at $`t` satisfy
+$`\|(g \circ \sigma)^{(j)}(t)\| \le (A D)^j` for $`1 \le j \le m`. -/
 theorem _root_.IsCompact.exists_norm_iteratedDeriv_comp_le_mul_pow {g : F → G} {U K : Set F}
     {m : ℕ} (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) (hg : ContDiffOn 𝕜 m g U) :
     ∃ A, 1 ≤ A ∧ ∀ (σ : 𝕜 → F) (t : 𝕜), σ t ∈ K → ContDiffAt 𝕜 m σ t → ∀ D,
@@ -924,9 +958,9 @@ theorem _root_.IsCompact.exists_norm_iteratedDeriv_comp_le_mul_pow {g : F → G}
   exact hA σ t hσK hσ D (fun i hi₁ hi ↦ by
     rw [norm_iteratedFDeriv_eq_norm_iteratedDeriv]; exact hD i hi₁ hi) j hj₁ hj
 
-/-- If `f` is `C^m` with derivatives of orders `1, …, m` bounded by `C`, and its values lie in a
-compact subset `K` of an open set `U` on which `g` is `C^m`, then the derivatives of `g ∘ f` of
-order `≤ m` are bounded. -/
+/-- If {lean}`f` is $`C^m` with derivatives of orders $`1, \ldots, m` bounded by {lean}`C`, and its
+values lie in a compact subset {lean}`K` of an open set {lean}`U` on which {lean}`g` is $`C^m`, then
+the derivatives of $`g \circ f` of order $`\le m` are bounded. -/
 theorem exists_bound_iteratedFDeriv_comp_of_isCompact {g : F → G} {f : E → F} {m : ℕ}
     {U K : Set F} (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U) (hg : ContDiffOn 𝕜 m g U)
     (hf : ContDiff 𝕜 m f) (hfK : ∀ x, f x ∈ K) {C : ℝ}
@@ -946,8 +980,8 @@ theorem exists_bound_iteratedFDeriv_comp_of_isCompact {g : F → G} {f : E → F
     _ ≤ (A * max 1 C) ^ m := pow_le_pow_right₀ (one_le_mul_of_one_le_of_one_le hA₁ hD) hi
     _ ≤ max B ((A * max 1 C) ^ m) := le_max_right _ _
 
-/-- On a compact set `K`, the derivatives of order at most `n` of finitely many `C^n` maps
-`f i`, `i ∈ s`, are bounded by a single nonnegative constant. -/
+/-- On a compact set {lean}`K`, the derivatives of order at most {lean}`n` of finitely many $`C^n`
+maps $`f(i)`, $`i \in s`, are bounded by a single nonnegative constant. -/
 theorem exists_forall_norm_iteratedFDeriv_le_of_isCompact {ι : Type*} (s : Finset ι)
     {f : ι → E → F} {n : ℕ} (hf : ∀ i ∈ s, ContDiff 𝕜 n (f i)) {K : Set E} (hK : IsCompact K) :
     ∃ C, 0 ≤ C ∧ ∀ i ∈ s, ∀ j ≤ n, ∀ y ∈ K, ‖iteratedFDeriv 𝕜 j (f i) y‖ ≤ C := by
@@ -961,10 +995,11 @@ theorem exists_forall_norm_iteratedFDeriv_le_of_isCompact {ι : Type*} (s : Fins
   exact ⟨∑ i ∈ s, C i, Finset.sum_nonneg fun i _ ↦ hC0 i, fun i hi j hj y hy ↦
     (hC i hi j hj y hy).trans (Finset.single_le_sum (fun i _ ↦ hC0 i) hi)⟩
 
-/-- **Leibniz bound with uniform constants on a support, relative to a set.** Let `g` be `C^N`,
-let `f` be `C^N` on an open set `W ⊇ K`, and let `tsupport g ∩ T ⊆ K`. If the derivatives of order
-at most `n ≤ N` of `f` are bounded by `C ≥ 0` on `K` and those of `g` by `D` everywhere, then those
-of `f g` are bounded by `2 ^ n * C * D` at every point of `T`; the values of `f` outside `W` do not
+/-- *Leibniz bound with uniform constants on a support, relative to a set.* Let {lean}`g` be $`C^N`,
+let {lean}`f` be $`C^N` on an open set $`W \supseteq K`, and let {lean}`tsupport g ∩ T ⊆ K`. If the
+derivatives of order at most $`n \le N` of {lean}`f` are bounded by $`C \ge 0` on {lean}`K` and
+those of {lean}`g` by {lean}`D` everywhere, then those of $`f g` are bounded by
+$`2^n \cdot C \cdot D` at every point of {lean}`T`; the values of {lean}`f` outside {lean}`W` do not
 matter. -/
 theorem norm_iteratedFDeriv_mul_le_of_tsupport_inter_subset {A : Type*} [NormedRing A]
     [NormedAlgebra 𝕜 A] {f g : E → A} {K W T : Set E} (hW : IsOpen W) (hKW : K ⊆ W)
@@ -997,10 +1032,11 @@ theorem norm_iteratedFDeriv_mul_le_of_tsupport_inter_subset {A : Type*} [NormedR
     have hD0 : 0 ≤ D := (norm_nonneg _).trans (hgD 0 (Nat.zero_le _) y)
     positivity
 
-/-- **Leibniz bound with uniform constants on a support.** Let `g` be `C^N` with topological
-support in `K`, and let `f` be `C^N` on an open set `W ⊇ K`. If the derivatives of order at most
-`n ≤ N` of `f` are bounded by `C ≥ 0` on `K` and those of `g` by `D` everywhere, then those of
-`f g` are bounded by `2 ^ n * C * D` everywhere; the values of `f` outside `W` do not matter. -/
+/-- *Leibniz bound with uniform constants on a support.* Let {lean}`g` be $`C^N` with topological
+support in {lean}`K`, and let {lean}`f` be $`C^N` on an open set $`W \supseteq K`. If the
+derivatives of order at most $`n \le N` of {lean}`f` are bounded by $`C \ge 0` on {lean}`K` and
+those of {lean}`g` by {lean}`D` everywhere, then those of $`f g` are bounded by
+$`2^n \cdot C \cdot D` everywhere; the values of {lean}`f` outside {lean}`W` do not matter. -/
 theorem norm_iteratedFDeriv_mul_le_of_tsupport_subset {A : Type*} [NormedRing A]
     [NormedAlgebra 𝕜 A] {f g : E → A} {K W : Set E} (hW : IsOpen W) (hKW : K ⊆ W) {N : WithTop ℕ∞}
     (hf : ContDiffOn 𝕜 N f W) (hg : ContDiff 𝕜 N g) (hgK : tsupport g ⊆ K) {n : ℕ}
@@ -1011,7 +1047,7 @@ theorem norm_iteratedFDeriv_mul_le_of_tsupport_subset {A : Type*} [NormedRing A]
   norm_iteratedFDeriv_mul_le_of_tsupport_inter_subset hW hKW hf hg
     (inter_subset_left.trans hgK) hn hC0 hfC hgD (mem_univ y)
 
-/-- The Leibniz bound `norm_iteratedFDeriv_smul_le` at a point of an open set on which both
+/-- The Leibniz bound {name}`norm_iteratedFDeriv_smul_le` at a point of an open set on which both
 factors are smooth. -/
 theorem norm_iteratedFDeriv_smul_le_of_isOpen {𝕜' : Type*} [NormedField 𝕜'] [NormedAlgebra 𝕜 𝕜']
     [NormedSpace 𝕜' F] [IsScalarTower 𝕜 𝕜' F] {U : Set E} (hU : IsOpen U) {c : E → 𝕜'}
@@ -1024,9 +1060,10 @@ theorem norm_iteratedFDeriv_smul_le_of_isOpen {𝕜' : Type*} [NormedField 𝕜'
   refine h.trans_eq (Finset.sum_congr rfl fun i _ ↦ ?_)
   rw [iteratedFDerivWithin_of_isOpen i hU hx, iteratedFDerivWithin_of_isOpen _ hU hx]
 
-/-- **Leibniz bound from uniform bounds at a point.** If `c` and `f` are `C^N` on an open set
-containing `x`, and their derivatives of order at most `N` at `x` are bounded by `A` and `B`, then
-every derivative of order `i ≤ N` of `z ↦ c z • f z` at `x` is at most `2 ^ N * A * B`. -/
+/-- *Leibniz bound from uniform bounds at a point.* If {lean}`c` and {lean}`f` are $`C^N` on an open
+set containing {lean}`x`, and their derivatives of order at most {lean}`N` at {lean}`x` are bounded
+by {lean}`A` and {lean}`B`, then every derivative of order $`i \le N` of $`z \mapsto c z \cdot f z`
+at {lean}`x` is at most $`2^N \cdot A \cdot B`. -/
 theorem norm_iteratedFDeriv_smul_le_of_uniform_bounds {𝕜' : Type*} [NormedField 𝕜']
     [NormedAlgebra 𝕜 𝕜'] [NormedSpace 𝕜' F] [IsScalarTower 𝕜 𝕜' F] {c : E → 𝕜'} {f : E → F}
     {U : Set E} (hU : IsOpen U) {x : E} (hx : x ∈ U) {N : ℕ} (hc : ContDiffOn 𝕜 N c U)
@@ -1047,9 +1084,10 @@ theorem norm_iteratedFDeriv_smul_le_of_uniform_bounds {𝕜' : Type*} [NormedFie
       exact_mod_cast Nat.sum_range_choose i
     _ ≤ _ := by gcongr; norm_num
 
-/-- **Leibniz bound from bounds at a point.** If the derivatives of order `i ≤ n` of `c` at `x`
-are bounded by `M i` and those of `f` by a single constant `C`, then the order-`n` derivative of
-`z ↦ c z • f z` at `x` is at most `(∑_{i ≤ n} C(n, i) M i) C`. -/
+/-- *Leibniz bound from bounds at a point.* If the derivatives of order $`i \le n` of {lean}`c` at
+{lean}`x` are bounded by $`M(i)` and those of {lean}`f` by a single constant {lean}`C`, then the
+order-{lean}`n` derivative of $`z \mapsto c z \cdot f z` at {lean}`x` is at most
+$`(\sum_{i \le n} C(n, i) M i) C`. -/
 theorem norm_iteratedFDeriv_smul_le_of_forall_le {𝕜' : Type*} [NormedField 𝕜']
     [NormedAlgebra 𝕜 𝕜'] [NormedSpace 𝕜' F] [IsScalarTower 𝕜 𝕜' F] {c : E → 𝕜'} {f : E → F}
     {N : ℕ∞ω} (hc : ContDiff 𝕜 N c) (hf : ContDiff 𝕜 N f) (x : E) {n : ℕ} (hn : n ≤ N)
@@ -1066,15 +1104,15 @@ theorem norm_iteratedFDeriv_smul_le_of_forall_le {𝕜' : Type*} [NormedField �
   gcongr
   exact hfC _ (Nat.sub_le n i)
 
-/-- A bound `hⁱ ‖Dⁱ f‖ ≤ B` on the derivatives of order `i ≤ k` of a map `f` forces `0 ≤ B`, by
-its order-zero case. -/
+/-- A bound $`h^i \|D^i f\| \le B` on the derivatives of order $`i \le k` of a map {lean}`f` forces
+$`0 \le B`, by its order-zero case. -/
 theorem nonneg_of_forall_pow_mul_norm_iteratedFDeriv_le {k : ℕ} {h B : ℝ} {f : E → F}
     (hB : ∀ i ≤ k, ∀ x, h ^ i * ‖iteratedFDeriv 𝕜 i f x‖ ≤ B) (x : E) : 0 ≤ B :=
   (by positivity : (0 : ℝ) ≤ h ^ 0 * ‖iteratedFDeriv 𝕜 0 f x‖).trans (hB 0 (Nat.zero_le k) x)
 
-/-- Multiplying a map by a constant `c` multiplies its derivatives by `‖c‖`: if
-`hⁱ (‖c‖ ‖Dⁱ f‖) ≤ B` for `i ≤ k`, then `hⁱ ‖Dⁱ (c • f)‖ ≤ B` for `i ≤ k`. No smoothness is
-needed (`TauCeti.iteratedFDeriv_fun_const_smul_apply`). -/
+/-- Multiplying a map by a constant {lean}`c` multiplies its derivatives by $`\|c\|`: if
+$`h^i (\|c\| \|D^i f\|) \le B` for $`i \le k`, then $`h^i \|D^i (c \cdot f)\| \le B` for $`i \le k`.
+No smoothness is needed ({name}`TauCeti.iteratedFDeriv_fun_const_smul_apply`). -/
 theorem pow_mul_norm_iteratedFDeriv_fun_const_smul_le {k : ℕ} {h B : ℝ} {f : E → F} (c : 𝕜)
     (hB : ∀ i ≤ k, ∀ x, h ^ i * (‖c‖ * ‖iteratedFDeriv 𝕜 i f x‖) ≤ B) :
     ∀ i ≤ k, ∀ x, h ^ i * ‖iteratedFDeriv 𝕜 i (fun y ↦ c • f y) x‖ ≤ B := fun i hi x ↦ by
@@ -1083,10 +1121,10 @@ theorem pow_mul_norm_iteratedFDeriv_fun_const_smul_le {k : ℕ} {h B : ℝ} {f :
 
 end TauCeti
 
-/-- Let `f p` be maps depending on a parameter `p`, jointly `C^n` in `(p, x)` on an open set `W`
-containing `C ×ˢ K` for compact sets `C` and `K`. For `p ∈ C` the partial map `f p` is `C^n` at
-every point of `K`, and its derivatives there of order at most `n` are bounded by a single
-nonnegative constant, uniformly in `p`. -/
+/-- Let $`f(p)` be maps depending on a parameter $`p`, jointly $`C^n` in $`(p, x)` on an open set
+{lean}`W` containing {lean}`C ×ˢ K` for compact sets {lean}`C` and {lean}`K`. For $`p \in C` the
+partial map $`f(p)` is $`C^n` at every point of {lean}`K`, and its derivatives there of order at
+most {lean}`n` are bounded by a single nonnegative constant, uniformly in $`p`. -/
 theorem ContDiffOn.exists_nonneg_bound_iteratedFDeriv_uncurry_of_isOpen {P : Type*}
     [NormedAddCommGroup P] [NormedSpace 𝕜 P] {f : P → E → F} {W : Set (P × E)} {C : Set P}
     {K : Set E} {n : ℕ} (hf : ContDiffOn 𝕜 n (Function.uncurry f) W) (hW : IsOpen W)
@@ -1101,10 +1139,10 @@ theorem ContDiffOn.exists_nonneg_bound_iteratedFDeriv_uncurry_of_isOpen {P : Typ
   exact ⟨hfpx.comp x (contDiffAt_const.prodMk contDiffAt_id), fun i hi ↦
     (hfpx.norm_iteratedFDeriv_prod_right_le i (mod_cast hi)).trans (hA i hi _ hpx)⟩
 
-/-- **Uniform estimates from a residual identity.** If `f (p, h) = h^n • Q (p, h)` for a `C^k`
-function `Q`, then on every compact set `K` of parameters and for `|h| ≤ h₀`, the derivatives in
-`p` through order `k` of `f (·, h)` are at most `C |h|^n`, with `C` depending only on the order,
-`K` and `h₀`. -/
+/-- *Uniform estimates from a residual identity.* If $`f (p, h) = h^n \cdot Q (p, h)` for a $`C^k`
+function {lean}`Q`, then on every compact set {lean}`K` of parameters and for $`|h| \le h_0`, the
+derivatives in $`p` through order {lean}`k` of $`f (\cdot, h)` are at most $`C |h|^n`, with $`C`
+depending only on the order, {lean}`K` and {lean}`h₀`. -/
 theorem ContDiff.exists_forall_norm_iteratedFDeriv_le_mul_pow_of_eq_pow_smul {P G : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup G] [NormedSpace ℝ G] {k : ℕ∞}
     {n : ℕ} {f Q : P × ℝ → G} (hQ : ContDiff ℝ k Q) (hfQ : ∀ p h, f (p, h) = h ^ n • Q (p, h))
@@ -1132,9 +1170,9 @@ section ScaledLeibniz
 variable {𝕜' : Type*} [NormedField 𝕜'] [NormedAlgebra 𝕜 𝕜'] [NormedSpace 𝕜' F]
   [IsScalarTower 𝕜 𝕜' F] {k : ℕ} {h B : ℝ} {g : E → 𝕜'} {f : E → F}
 
-/-- **The Leibniz bound in scaled units.** The Leibniz bound
-`‖Dⁿ (g • f)‖ ≤ ∑ C(n, i) ‖Dⁱ g‖ ‖Dⁿ⁻ⁱ f‖`, with each factor weighted by the power of a scale
-`h ≥ 0` matching its order. -/
+/-- *The Leibniz bound in scaled units.* The Leibniz bound
+$`\|D^n (g \cdot f)\| \le \sum C(n, i) \|D^i g\| \|D^{n-i} f\|`, with each factor weighted by the
+power of a scale $`h \ge 0` matching its order. -/
 theorem ContDiff.pow_mul_norm_iteratedFDeriv_smul_le_sum (hg : ContDiff 𝕜 k g)
     (hf : ContDiff 𝕜 k f) (hh : 0 ≤ h) {n : ℕ} (hn : n ≤ k) (x : E) :
     h ^ n * ‖iteratedFDeriv 𝕜 n (fun y ↦ g y • f y) x‖ ≤
@@ -1144,9 +1182,9 @@ theorem ContDiff.pow_mul_norm_iteratedFDeriv_smul_le_sum (hg : ContDiff 𝕜 k g
     (pow_nonneg hh n)).trans_eq (Nat.pow_mul_sum_range_choose_mul_mul h n
       (fun i ↦ ‖iteratedFDeriv 𝕜 i g x‖) fun j ↦ ‖iteratedFDeriv 𝕜 j f x‖)
 
-/-- **The Leibniz rule in scaled units, with a bounded scalar factor.** If
-`hⁱ ‖Dⁱ g‖ ≤ B` everywhere for `i ≤ k`, then for `n ≤ k`, at every point,
-`hⁿ ‖Dⁿ (g • f)‖ ≤ 2ᵏ B ∑_{j ≤ k} hʲ ‖Dʲ f‖`. -/
+/-- *The Leibniz rule in scaled units, with a bounded scalar factor.* If
+$`h^i \|D^i g\| \le B` everywhere for $`i \le k`, then for $`n \le k`, at every point,
+$`h^n \|D^n (g \cdot f)\| \le 2^k B \sum_{j \le k} h^j \|D^j f\|`. -/
 theorem ContDiff.pow_mul_norm_iteratedFDeriv_smul_le_of_le_left (hg : ContDiff 𝕜 k g)
     (hf : ContDiff 𝕜 k f) (hh : 0 ≤ h) (hB : ∀ i ≤ k, ∀ x, h ^ i * ‖iteratedFDeriv 𝕜 i g x‖ ≤ B)
     {n : ℕ} (hn : n ≤ k) (x : E) :
@@ -1157,9 +1195,10 @@ theorem ContDiff.pow_mul_norm_iteratedFDeriv_smul_le_of_le_left (hg : ContDiff �
       (b := fun j ↦ h ^ j * ‖iteratedFDeriv 𝕜 j f x‖) hn (fun _ _ ↦ by positivity)
       (fun i hi ↦ hB i hi x) fun _ _ ↦ by positivity)
 
-/-- **The Leibniz rule in scaled units, with a bounded operator-valued factor.** If
-`A : E → F →L[𝕜] G` satisfies `hⁱ ‖Dⁱ A‖ ≤ B` everywhere for `i ≤ k`, then for `n ≤ k`, at every
-point, `hⁿ ‖Dⁿ (A f)‖ ≤ 2ᵏ B ∑_{j ≤ k} hʲ ‖Dʲ f‖`, where `A f` is `y ↦ A y (f y)`. -/
+/-- *The Leibniz rule in scaled units, with a bounded operator-valued factor.* If
+{lean}`A : E → F →L[𝕜] G` satisfies $`h^i \|D^i A\| \le B` everywhere for $`i \le k`, then for
+$`n \le k`, at every point, $`h^n \|D^n (A f)\| \le 2^k B \sum_{j \le k} h^j \|D^j f\|`, where
+$`A f` is $`y \mapsto A(y)(f(y))`. -/
 theorem ContDiff.pow_mul_norm_iteratedFDeriv_clm_apply_le_of_le_left {A : E → F →L[𝕜] G}
     (hA : ContDiff 𝕜 k A) (hf : ContDiff 𝕜 k f) (hh : 0 ≤ h)
     (hB : ∀ i ≤ k, ∀ x, h ^ i * ‖iteratedFDeriv 𝕜 i A x‖ ≤ B) {n : ℕ} (hn : n ≤ k) (x : E) :
@@ -1172,9 +1211,9 @@ theorem ContDiff.pow_mul_norm_iteratedFDeriv_clm_apply_le_of_le_left {A : E → 
       (b := fun j ↦ h ^ j * ‖iteratedFDeriv 𝕜 j f x‖) hn (fun _ _ ↦ by positivity)
       (fun i hi ↦ hB i hi x) fun _ _ ↦ by positivity)
 
-/-- **The Leibniz rule in scaled units, with a bounded vector factor.** If
-`hⁱ ‖Dⁱ f‖ ≤ B` everywhere for `i ≤ k`, then for `n ≤ k`, at every point,
-`hⁿ ‖Dⁿ (g • f)‖ ≤ 2ᵏ B ∑_{j ≤ k} hʲ ‖Dʲ g‖`. -/
+/-- *The Leibniz rule in scaled units, with a bounded vector factor.* If
+$`h^i \|D^i f\| \le B` everywhere for $`i \le k`, then for $`n \le k`, at every point,
+$`h^n \|D^n (g \cdot f)\| \le 2^k B \sum_{j \le k} h^j \|D^j g\|`. -/
 theorem ContDiff.pow_mul_norm_iteratedFDeriv_smul_le_of_le_right (hg : ContDiff 𝕜 k g)
     (hf : ContDiff 𝕜 k f) (hh : 0 ≤ h) (hB : ∀ i ≤ k, ∀ x, h ^ i * ‖iteratedFDeriv 𝕜 i f x‖ ≤ B)
     {n : ℕ} (hn : n ≤ k) (x : E) :
@@ -1200,8 +1239,8 @@ end ScaledLeibniz
 
 /-! ### Exponential bounds over a window of parameters
 
-Bounds on the derivatives of a family `f : P × E → F` of functions of `z ∈ E`, uniform over a
-closed ball `‖p‖ ≤ r` of parameters. -/
+Bounds on the derivatives of a family $`f : P \times E \to F` of functions of $`z \in E`, uniform
+over a closed ball $`\|p\| \le r` of parameters. -/
 
 section ExpWindow
 
@@ -1213,9 +1252,9 @@ variable {P E G : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCo
 
 namespace TauCeti
 
-/-- **Exponential decay over a window as a big-`O` bound.** A family `f : X × Z → Y` is
-`O(exp (-κ ‖z‖))` along the window `‖p‖ ≤ r` if and only if one constant `K` gives
-`‖f (p, z)‖ ≤ K exp (-κ ‖z‖)` for all `‖p‖ ≤ r` and all `z`. -/
+/-- *Exponential decay over a window as a big-$`O` bound.* A family $`f : X \times Z \to Y` is
+$`O(\exp (-\kappa \|z\|))` along the window $`\|p\| \le r` if and only if one constant $`K` gives
+$`\|f (p, z)\| \le K \exp (-\kappa \|z\|)` for all $`\|p\| \le r` and all $`z`. -/
 theorem isBigO_principal_norm_fst_le_exp_iff {X Z Y : Type*} [Norm X] [Norm Z] [Norm Y]
     {f : X × Z → Y} {r κ : ℝ} :
     f =O[𝓟 {w | ‖w.1‖ ≤ r}] (fun w ↦ Real.exp (-(κ * ‖w.2‖))) ↔
@@ -1225,10 +1264,11 @@ theorem isBigO_principal_norm_fst_le_exp_iff {X Z Y : Type*} [Norm X] [Norm Z] [
   · simpa [Real.abs_exp] using h (p, z) hp
   · simpa [Real.abs_exp] using h w.1 hw w.2
 
-/-- **One constant for finitely many orders.** If the derivatives of `g'` of order at most `n`
-are `O(exp (-c ‖z‖))` uniformly for `‖p‖ ≤ r`, and `g'` agrees with `g` near every point of the
-region `‖p‖ < r₂`, `‖z‖ > R₁`, with `r < r₂`, then one constant bounds the derivatives of `g` of
-order at most `n` for `‖p‖ ≤ r` and `‖z‖` large. -/
+/-- *One constant for finitely many orders.* If the derivatives of {lean}`g'` of order at most
+{lean}`n` are $`O(\exp (-c \|z\|))` uniformly for $`\|p\| \le r`, and {lean}`g'` agrees with
+{lean}`g` near every point of the region $`\|p\| < r_2`, $`\|z\| > R_1`, with $`r < r_2`, then one
+constant bounds the derivatives of {lean}`g` of order at most {lean}`n` for $`\|p\| \le r` and
+$`\|z\|` large. -/
 theorem exists_forall_norm_iteratedFDeriv_le_mul_exp_of_isBigO {g g' : P × E → G}
     {c r r₂ R₁ : ℝ} {n : ℕ} (hr₂ : r < r₂)
     (hagree : ∀ w : P × E, ‖w.1‖ < r₂ → R₁ < ‖w.2‖ → g' =ᶠ[𝓝 w] g)
@@ -1248,10 +1288,10 @@ theorem exists_forall_norm_iteratedFDeriv_le_mul_exp_of_isBigO {g g' : P × E �
     Real.norm_of_nonneg (Real.exp_pos _).le] at h
   exact h
 
-/-- **A bound for large `‖z‖` extends to all `z`.** If the derivative of order `n` of a `Cⁿ`
-family `f` is at most `C exp (-c ‖z‖)` for `‖p‖ ≤ r` and `‖z‖ ≥ R`, with `0 ≤ c`, then it is at
-most a constant times `exp (-c ‖z‖)` for `‖p‖ ≤ r` and all `z`, since it is bounded on the compact
-rest of the window. -/
+/-- *A bound for large $`\|z\|` extends to all $`z`.* If the derivative of order {lean}`n` of a
+$`C^n` family {lean}`f` is at most $`C \exp (-c \|z\|)` for $`\|p\| \le r` and $`\|z\| \ge R`, with
+$`0 \le c`, then it is at most a constant times $`\exp (-c \|z\|)` for $`\|p\| \le r` and all $`z`,
+since it is bounded on the compact rest of the window. -/
 theorem exists_forall_norm_iteratedFDeriv_le_mul_exp_of_le_norm [ProperSpace P] {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {f : P × E → F} {n : ℕ} (hf : ContDiff ℝ n f)
     {r c C R : ℝ} (hc : 0 ≤ c)

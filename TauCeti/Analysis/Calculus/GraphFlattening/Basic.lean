@@ -13,34 +13,36 @@ public import Mathlib.Topology.MetricSpace.Holder
 public import TauCeti.Analysis.Normed.Lp.GraphDomain
 import TauCeti.LinearAlgebra.Determinant.Prod
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flattening a graph boundary
 
-For a continuous real function `γ` on a topological space `E`, the shear
-`(t, y) ↦ (t - γ(y), y)` is an ambient homeomorphism of the product `WithLp 2 (ℝ × E)`.
-It carries the region `γ(y) < t` to the positive normal half-space and its graph to
-height zero. Its inverse adds `γ(y)` to the normal coordinate, and so pulls the model domain
-`TauCeti.normalEpigraph φ` back to `TauCeti.normalHalfSpace 0`
-(`TauCeti.coe_normalHalfSpace_eq_preimage_graphFlattening_symm`).
+For a continuous real function $`\gamma` on a topological space $`E`, the shear
+$`(t, y) \mapsto (t - \gamma(y), y)` is an ambient homeomorphism of the product
+{forward_lean}`WithLp 2 (ℝ × E)`. It carries the region $`\gamma(y) < t` to the positive normal
+half-space and its graph to height zero. Its inverse adds $`\gamma(y)` to the normal coordinate, and
+so pulls the model domain {name}`TauCeti.normalEpigraph` of $`\gamma` back to
+{forward}`TauCeti.normalHalfSpace` at height $`0`
+({forward}`TauCeti.coe_normalHalfSpace_eq_preimage_graphFlattening_symm`).
 
-At points where `γ` is differentiable, the derivative is the linear shear
-`(s, z) ↦ (s - Dγ(y) z, z)`. Its determinant is one and its operator norm is at
-most `1 + ‖Dγ(y)‖`, as is that of the derivative of the inverse. The shear differs from the
-identity by the height alone, so its iterated derivatives of order at least two are bounded by
-those of `γ`, and so are those of its inverse. A Hölder bound on `Dγ` over a set of tangential
+At points where $`\gamma` is differentiable, the derivative is the linear shear
+$`(s, z) \mapsto (s - D\gamma(y)\, z, z)`. Its determinant is one and its operator norm is at most
+$`1 + \|D\gamma(y)\|`, as is that of the derivative of the inverse. The shear differs from the
+identity by the height alone, so its iterated derivatives of order at least two are bounded by those
+of $`\gamma`, and so are those of its inverse. A Hölder bound on $`D\gamma` over a set of tangential
 points passes with the same constant to the derivatives of the shear and of its inverse over the
-points above that set; for `α = 1` this makes them Lipschitz when `Dγ` is, which is the
-`C^{1,1}` case of a boundary chart. For a `K`-Lipschitz `γ`,
-both the shear and its inverse are `(1 + K)`-Lipschitz. Two shears differ pointwise by the
-difference of their heights. These are the chart estimates used to
-transfer Sobolev trace and extension operators from a half-space to a domain with a graph
-boundary.
-The shear also preserves Lebesgue measure, requiring only continuity of `γ`.
-The homeomorphism uses Mathlib's `Equiv.prodShear` to translate each real fiber;
-the differential reuses `ContinuousLinearEquiv.skewProd`.
+points above that set; for $`\alpha = 1` this makes them Lipschitz when $`D\gamma` is, which is the
+$`C^{1,1}` case of a boundary chart. For a $`K`-Lipschitz $`\gamma`, both the shear and its inverse
+are $`(1 + K)`-Lipschitz. Two shears differ pointwise by the difference of their heights. These are
+the chart estimates used to transfer Sobolev trace and extension operators from a half-space to a
+domain with a graph boundary. The shear also preserves Lebesgue measure, requiring only continuity
+of $`\gamma`. The homeomorphism uses Mathlib's {name}`Equiv.prodShear` to translate each real fiber;
+the differential reuses {name}`ContinuousLinearEquiv.skewProd`.
 
-The ambient product is `WithLp 2 (ℝ × E)`, so it has the Euclidean norm when `E`
+The ambient product is {forward_lean}`WithLp 2 (ℝ × E)`, so it has the Euclidean norm when $`E`
 is an inner product space. The linear shear and its determinant require only a real module
 with a topology, with finite dimension for the determinant. The norm estimate needs only a real
 seminormed space; the differential results are stated for real normed spaces, without finite
@@ -49,7 +51,7 @@ product space.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, Chapter 5, §§5.4–5.5
+L. C. Evans, _Partial Differential Equations_, Chapter 5, §§5.4–5.5
 (boundary flattening for extension and trace theorems).
 -/
 
@@ -109,8 +111,8 @@ theorem graphFlattening_image_eq (γ : E → ℝ) (hγ : Continuous γ) :
   rw [(graphFlattening γ hγ).image_eq_preimage_symm]
   simp
 
-/-- Inverse graph flattening pulls the region above the graph of `φ` back to the half-space
-`{0 < t}`. -/
+/-- Inverse graph flattening pulls the region above the graph of {lean}`φ` back to the half-space
+$`\{0 < t\}`. -/
 theorem coe_normalHalfSpace_eq_preimage_graphFlattening_symm (φ : C(E, ℝ)) :
     (normalHalfSpace (E := E) 0 : Set (WithLp 2 (ℝ × E))) =
       (graphFlattening φ φ.continuous).symm ⁻¹' normalEpigraph φ := by
@@ -139,7 +141,7 @@ theorem dist_graphFlattening_graphFlattening {γ₁ γ₂ : E → ℝ} (hγ₁ :
   simp only [graphFlattening_apply, WithLp.toLp_fst, WithLp.toLp_snd, dist_sub_left, dist_self]
   simp [Real.sqrt_sq dist_nonneg]
 
-/-- Graph flattening by a `K`-Lipschitz height is `(1 + K)`-Lipschitz. -/
+/-- Graph flattening by a {lean}`K`-Lipschitz height is $`(1 + K)`-Lipschitz. -/
 theorem lipschitzWith_graphFlattening {γ : E → ℝ} {K : ℝ≥0} (hγ : LipschitzWith K γ) :
     LipschitzWith (1 + K) (graphFlattening γ hγ.continuous) := by
   refine LipschitzWith.of_dist_le_mul fun x y => ?_
@@ -162,7 +164,7 @@ theorem lipschitzWith_graphFlattening {γ : E → ℝ} {K : ℝ≥0} (hγ : Lips
         exact WithLp.norm_snd_le (x := x - y)
     _ = (1 + K) * ‖x - y‖ := by ring
 
-/-- Inverse graph flattening by a `K`-Lipschitz height is `(1 + K)`-Lipschitz. -/
+/-- Inverse graph flattening by a {lean}`K`-Lipschitz height is $`(1 + K)`-Lipschitz. -/
 theorem lipschitzWith_graphFlattening_symm {γ : E → ℝ} {K : ℝ≥0} (hγ : LipschitzWith K γ) :
     LipschitzWith (1 + K) (graphFlattening γ hγ.continuous).symm := by
   rw [graphFlattening_symm]
@@ -174,8 +176,8 @@ section Linear
 
 variable {E : Type*} [AddCommGroup E] [TopologicalSpace E] [Module ℝ E]
 
-/-- The linear shear subtracting `L z` from the normal coordinate. This is the derivative of
-`graphFlattening` when the graph height has derivative `L`. -/
+/-- The linear shear subtracting $`L(z)` from the normal coordinate. This is the derivative of
+{name}`graphFlattening` when the graph height has derivative {lean}`L`. -/
 def graphFlatteningL (L : E →L[ℝ] ℝ) :
     WithLp 2 (ℝ × E) ≃L[ℝ] WithLp 2 (ℝ × E) :=
   let c := (WithLp.prodContinuousLinearEquiv 2 ℝ ℝ E).trans
@@ -218,7 +220,7 @@ section Norm
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- The norm of the linear graph shear is bounded by one plus the norm of the height
-functional, in the `WithLp 2` (L²) product norm. -/
+functional, in the {lean}`WithLp 2` (L²) product norm. -/
 theorem norm_graphFlatteningL_le (L : E →L[ℝ] ℝ) :
     ‖(graphFlatteningL L).toContinuousLinearMap‖ ≤ 1 + ‖L‖ := by
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun x => ?_
@@ -261,7 +263,7 @@ theorem fderiv_graphFlattening {γ : E → ℝ} (hγ : Continuous γ)
       (graphFlatteningL (fderiv ℝ γ x.snd)).toContinuousLinearMap :=
   (hasFDerivAt_graphFlattening hγ hx.hasFDerivAt).fderiv
 
-/-- Graph flattening is `C^n` whenever the height function `γ` is `C^n`. -/
+/-- Graph flattening is $`C^n` whenever the height function {lean}`γ` is $`C^n`. -/
 theorem contDiff_graphFlattening {n : WithTop ℕ∞} {γ : E → ℝ}
     (hγ : ContDiff ℝ n γ) : ContDiff ℝ n (graphFlattening γ hγ.continuous) := by
   rw [coe_graphFlattening_eq_comp]
@@ -270,13 +272,13 @@ theorem contDiff_graphFlattening {n : WithTop ℕ∞} {γ : E → ℝ}
       (hγ.comp (WithLp.sndL 2 ℝ ℝ E).contDiff)).prodMk
         (WithLp.sndL 2 ℝ ℝ E).contDiff)
 
-/-- The inverse graph chart is `C^n` whenever the height function `γ` is `C^n`. -/
+/-- The inverse graph chart is $`C^n` whenever the height function {lean}`γ` is $`C^n`. -/
 theorem contDiff_graphFlattening_symm {n : WithTop ℕ∞} {γ : E → ℝ}
     (hγ : ContDiff ℝ n γ) : ContDiff ℝ n (graphFlattening γ hγ.continuous).symm := by
   rw [graphFlattening_symm]
   exact contDiff_graphFlattening hγ.neg
 
-/-- The derivative of graph flattening has norm at most `1 + ‖Dγ(y)‖` at a differentiability
+/-- The derivative of graph flattening has norm at most $`1 + \|D\gamma(y)\|` at a differentiability
 point of the height. -/
 theorem norm_fderiv_graphFlattening_le {γ : E → ℝ} (hγ : Continuous γ)
     {x : WithLp 2 (ℝ × E)} (hx : DifferentiableAt ℝ γ x.snd) :
@@ -284,8 +286,8 @@ theorem norm_fderiv_graphFlattening_le {γ : E → ℝ} (hγ : Continuous γ)
   rw [fderiv_graphFlattening hγ hx]
   exact norm_graphFlatteningL_le _
 
-/-- Graph flattening has derivative norm at most `1 + L` when the graph function
-has derivative norm bounded by `L`. -/
+/-- Graph flattening has derivative norm at most $`1 + L` when the graph function
+has derivative norm bounded by {lean}`L`. -/
 theorem norm_fderiv_graphFlattening_le_one_add {γ : E → ℝ} {L : ℝ}
     (hγ : Differentiable ℝ γ) (hL : ∀ y, ‖fderiv ℝ γ y‖ ≤ L)
     (x : WithLp 2 (ℝ × E)) :
@@ -308,9 +310,10 @@ theorem dist_graphFlatteningL_le (L₁ L₂ : E →L[ℝ] ℝ) :
   exact ((L₂ - L₁).le_opNorm _).trans
     (mul_le_mul_of_nonneg_left (WithLp.norm_snd_le (x := x)) (norm_nonneg _))
 
-/-- **Hölder continuity of the derivative of graph flattening, on a set.** If `γ` is differentiable
-at the points of `t` and `Dγ` is `α`-Hölder on `t` with constant `K`, then the derivative of graph
-flattening is `α`-Hölder with constant `K` on the points whose tangential coordinate lies in `t`. -/
+/-- *Hölder continuity of the derivative of graph flattening, on a set.* If {lean}`γ` is
+differentiable at the points of {lean}`t` and $`D\gamma` is {lean}`α`-Hölder on {lean}`t` with
+constant {lean}`K`, then the derivative of graph flattening is {lean}`α`-Hölder with constant
+{lean}`K` on the points whose tangential coordinate lies in {lean}`t`. -/
 theorem holderOnWith_fderiv_graphFlattening {γ : E → ℝ} (hγ : Continuous γ) {t : Set E}
     (hγt : ∀ y ∈ t, DifferentiableAt ℝ γ y) {K α : ℝ≥0} (hK : HolderOnWith K α (fderiv ℝ γ) t) :
     HolderOnWith K α (fderiv ℝ (graphFlattening γ hγ)) {x | x.snd ∈ t} := by
@@ -321,9 +324,9 @@ theorem holderOnWith_fderiv_graphFlattening {γ : E → ℝ} (hγ : Continuous �
   rw [dist_eq_norm, dist_eq_norm]
   exact WithLp.norm_snd_le (x := x - y)
 
-/-- **Hölder continuity of the derivative of graph flattening.** If `Dγ` is `α`-Hölder with
-constant `K`, so is the derivative of graph flattening: two linear shears differ by the difference
-of their height functionals placed in the normal coordinate. -/
+/-- *Hölder continuity of the derivative of graph flattening.* If $`D\gamma` is {lean}`α`-Hölder
+with constant {lean}`K`, so is the derivative of graph flattening: two linear shears differ by the
+difference of their height functionals placed in the normal coordinate. -/
 theorem holderWith_fderiv_graphFlattening {γ : E → ℝ} (hγ : Differentiable ℝ γ) {K α : ℝ≥0}
     (hK : HolderWith K α (fderiv ℝ γ)) :
     HolderWith K α (fderiv ℝ (graphFlattening γ hγ.continuous)) :=
@@ -331,10 +334,10 @@ theorem holderWith_fderiv_graphFlattening {γ : E → ℝ} (hγ : Differentiable
     simpa using holderOnWith_fderiv_graphFlattening hγ.continuous (fun y _ => hγ y)
       (holderOnWith_univ.2 hK))
 
-/-- **Hölder continuity of the derivative of inverse graph flattening, on a set.** If `γ` is
-differentiable at the points of `t` and `Dγ` is `α`-Hölder on `t` with constant `K`, then the
-derivative of inverse graph flattening is `α`-Hölder with constant `K` on the points whose
-tangential coordinate lies in `t`. -/
+/-- *Hölder continuity of the derivative of inverse graph flattening, on a set.* If {lean}`γ` is
+differentiable at the points of {lean}`t` and $`D\gamma` is {lean}`α`-Hölder on {lean}`t` with
+constant {lean}`K`, then the derivative of inverse graph flattening is {lean}`α`-Hölder with
+constant {lean}`K` on the points whose tangential coordinate lies in {lean}`t`. -/
 theorem holderOnWith_fderiv_graphFlattening_symm {γ : E → ℝ} (hγ : Continuous γ) {t : Set E}
     (hγt : ∀ y ∈ t, DifferentiableAt ℝ γ y) {K α : ℝ≥0} (hK : HolderOnWith K α (fderiv ℝ γ) t) :
     HolderOnWith K α (fderiv ℝ (graphFlattening γ hγ).symm) {x | x.snd ∈ t} := by
@@ -344,7 +347,7 @@ theorem holderOnWith_fderiv_graphFlattening_symm {γ : E → ℝ} (hγ : Continu
   rw [fderiv_neg, fderiv_neg, dist_neg_neg]
   exact hK.dist_le hx hy
 
-/-- The derivative of inverse graph flattening has norm at most `1 + ‖Dγ(y)‖` at a
+/-- The derivative of inverse graph flattening has norm at most $`1 + \|D\gamma(y)\|` at a
 differentiability point of the height. -/
 theorem norm_fderiv_graphFlattening_symm_le {γ : E → ℝ} (hγ : Continuous γ)
     {x : WithLp 2 (ℝ × E)} (hx : DifferentiableAt ℝ γ x.snd) :

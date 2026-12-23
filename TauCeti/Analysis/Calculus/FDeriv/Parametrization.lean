@@ -12,6 +12,8 @@ import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Congr
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Range
 
+set_option doc.verso true
+
 /-!
 # Differentiation on parametrized sets
 

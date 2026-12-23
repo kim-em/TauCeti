@@ -10,45 +10,51 @@ public import TauCeti.Analysis.Calculus.DisplacementIsotopy
 public import TauCeti.Dynamics.Flow.TimeDependent
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.ODE.ExistUnique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Steering a flow across a slab by a displacement isotopy
 
-Let `h : E → E` be a map of a real Banach space whose displacement `h - id` is `c`-Lipschitz with
-`c < 1`, and `ρ` a function of a real parameter with `|ρ| ≤ 1`. The displacement isotopy
-`h_τ z = z + ρ(τ) • (h z - z)` is the flow of its generator `Z_τ = ρ'(τ) • (h - id) ∘ h_τ⁻¹`
-(`TauCeti.displacementIsotopyGenerator`). Adding the time as a coordinate turns this time-dependent
-field into the autonomous field
+Let $`h : E \to E` be a map of a real Banach space whose displacement $`h - \operatorname{id}` is
+$`c`-Lipschitz with $`c < 1`, and $`\rho` a function of a real parameter with $`|\rho| \le 1`. The
+displacement isotopy $`h_{\tau} z = z + \rho(\tau) \cdot (h z - z)` is the flow of its generator
+$`Z_{\tau} = \rho'(\tau) \cdot (h - id) \circ h_{\tau}^{-1}`
+({name}`TauCeti.displacementIsotopyGenerator`). Adding the time as a coordinate turns this
+time-dependent field into the autonomous field
 
-`Y' (τ, y) = (1, Z_τ y)` (`TauCeti.timeDependentSuspension`)
+$`Y' (\tau, y) = (1, Z_{\tau} y)` ({name}`TauCeti.timeDependentSuspension`)
 
-on `ℝ × E`. In a flow box `ℝ × E` of a field `Y` whose first coordinate `τ` is a time function,
-`dτ (Y) = 1`, the straightened field is the constant field `(1, 0)`, whose integral curves cross a
-slab `τ₀ ≤ τ ≤ τ₁` without moving in `E`. The steered field `Y'` keeps `dτ (Y') = 1`, but its
-integral curves cross the slab along the tracks of the isotopy: they are the curves
-`t ↦ (t, h_t w)` (`TauCeti.isIntegralCurve_timeDependentSuspension_displacementIsotopyGenerator`),
-and there are no others (`IsIntegralCurveOn.eqOn_displacementIsotopy`). For a cutoff `ρ` with
-`ρ τ₀ = 0` and `ρ τ₁ = 1`, the integral curve entering the slab at `(τ₀, y)` therefore leaves it
-at `(τ₁, h y)` (`IsIntegralCurveOn.apply_add_sub_eq_of_displacementIsotopyGenerator`): the transit
-map of `Y'` across the slab is `h`.
+on $`\mathbb{R} \times E`. In a flow box $`\mathbb{R} \times E` of a field $`Y` whose first
+coordinate $`\tau` is a time function, $`d\tau(Y) = 1`, the straightened field is the constant field
+$`(1, 0)`, whose integral curves cross a slab $`\tau_0 \le \tau \le \tau_1` without moving in $`E`.
+The steered field $`Y'` keeps $`d\tau(Y') = 1`, but its integral curves cross the slab along the
+tracks of the isotopy: they are the curves $`t \mapsto (t, h_t w)`
+({forward}`TauCeti.isIntegralCurve_timeDependentSuspension_displacementIsotopyGenerator`), and there
+are no others ({forward}`IsIntegralCurveOn.eqOn_displacementIsotopy`). For a cutoff $`\rho` with
+$`\rho \tau_0 = 0` and $`\rho \tau_1 = 1`, the integral curve entering the slab at $`(\tau_0, y)`
+therefore leaves it at $`(\tau_1, h y)`
+({forward}`IsIntegralCurveOn.apply_add_sub_eq_of_displacementIsotopyGenerator`): the transit map of
+$`Y'` across the slab is $`h`.
 
-This is how a prescribed endpoint map close to the identity, such as a small ambient
-diffeomorphism moving the trace of an unstable manifold on a level into a transverse position, is
-realized by modifying a vector field inside a slab of regular levels while keeping it normalized
-against the level function. The modification is as small and as regular as the generator: `Y'` is
-`(1, 0)` outside the open slab when `ρ` is constant outside it
-(`TauCeti.displacementIsotopyGenerator_of_notMem_Ioo`), it is `(1, 0)` at the points fixed by `h`
-(`TauCeti.displacementIsotopyGenerator_apply_of_apply_eq`), and the size, Lipschitz and `C^n`
-bounds of the generator apply to it.
+This is how a prescribed endpoint map close to the identity, such as a small ambient diffeomorphism
+moving the trace of an unstable manifold on a level into a transverse position, is realized by
+modifying a vector field inside a slab of regular levels while keeping it normalized against the
+level function. The modification is as small and as regular as the generator: $`Y'` is $`(1, 0)`
+outside the open slab when $`\rho` is constant outside it
+({name}`TauCeti.displacementIsotopyGenerator_of_notMem_Ioo`), it is $`(1, 0)` at the points fixed by
+$`h` ({name}`TauCeti.displacementIsotopyGenerator_apply_of_apply_eq`), and the size, Lipschitz and
+$`C^n` bounds of the generator apply to it.
 
 ## Main results
 
-* `TauCeti.isIntegralCurve_timeDependentSuspension_displacementIsotopyGenerator`: the tracks
-  `t ↦ (t, h_t w)` of the isotopy are integral curves of the steered field.
-* `IsIntegralCurveOn.eqOn_displacementIsotopy`: every integral curve of the steered field is such a
-  track.
-* `IsIntegralCurveOn.apply_add_sub_eq_of_displacementIsotopyGenerator`: the transit map of the
-  steered field across the slab is `h`.
+* {forward}`TauCeti.isIntegralCurve_timeDependentSuspension_displacementIsotopyGenerator`: the
+  tracks $`t \mapsto (t, h_t w)` of the isotopy are integral curves of the steered field.
+* {forward}`IsIntegralCurveOn.eqOn_displacementIsotopy`: every integral curve of the steered field
+  is such a track.
+* {forward}`IsIntegralCurveOn.apply_add_sub_eq_of_displacementIsotopyGenerator`: the transit map of
+  the steered field across the slab is $`h`.
 -/
 
 public section
@@ -59,8 +65,8 @@ open scoped NNReal
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   {h : E → E} {ρ : ℝ → ℝ} {c : ℝ≥0}
 
-/-- **The tracks of the displacement isotopy are integral curves of the steered field**: the curve
-`t ↦ (t, h_t w)` has velocity `(1, Z_t (h_t w))`. -/
+/-- *The tracks of the displacement isotopy are integral curves of the steered field*: the curve
+$`t \mapsto (t, h_t w)` has velocity $`(1, Z_t(h_t w))`. -/
 theorem TauCeti.isIntegralCurve_timeDependentSuspension_displacementIsotopyGenerator
     (hu : LipschitzWith c fun z ↦ h z - z) (hc : c < 1) (hρ : ∀ τ, |ρ τ| ≤ 1)
     (hρd : Differentiable ℝ ρ) (w : E) :
@@ -73,9 +79,10 @@ namespace IsIntegralCurveOn
 
 variable {hu : LipschitzWith c fun z ↦ h z - z} {hc : c < 1} {hρ : ∀ τ, |ρ τ| ≤ 1}
 
-/-- **Every integral curve of the steered field is a track of the displacement isotopy**: for a `C¹`
-function `ρ`, an integral curve `γ` on `[a, b]` of `(τ, y) ↦ (1, Z_τ y)` that starts at
-`γ a = (τ, h_τ w)` is `γ t = (τ + (t - a), h_{τ + (t - a)} w)`. -/
+/-- *Every integral curve of the steered field is a track of the displacement isotopy*: for a $`C^1`
+function {lean}`ρ`, an integral curve {lean}`γ` on $`[a, b]` of $`(\tau, y) \mapsto (1, Z_{\tau} y)`
+that starts at $`\gamma a = (\tau, h_{\tau} w)` is
+$`\gamma t = (\tau + (t - a), h_{\tau + (t - a)} w)`. -/
 theorem eqOn_displacementIsotopy (hρc : ContDiff ℝ 1 ρ) {γ : ℝ → ℝ × E} {a b τ : ℝ} {w : E}
     (hγ : IsIntegralCurveOn γ
       (fun _ ↦ timeDependentSuspension (displacementIsotopyGenerator hu hc hρ)) (Icc a b))
@@ -121,9 +128,10 @@ theorem eqOn_displacementIsotopy (hρc : ContDiff ℝ 1 ρ) {γ : ℝ → ℝ ×
     · exact (hg t).hasDerivWithinAt
   exact fun t ht ↦ Prod.ext (hfst ht) (hsnd ht)
 
-/-- **The transit map of the steered field across the slab is `h`**: for a `C¹` cutoff `ρ` with
-`ρ τ₀ = 0` and `ρ τ₁ = 1`, `τ₀ ≤ τ₁`, an integral curve of `(τ, y) ↦ (1, Z_τ y)` that is at
-`(τ₀, y)` at time `a` is at `(τ₁, h y)` at time `a + (τ₁ - τ₀)`. -/
+/-- *The transit map of the steered field across the slab is {lean}`h`*: for a $`C^1` cutoff
+{lean}`ρ` with {lean}`ρ τ₀ = 0` and {lean}`ρ τ₁ = 1`, $`\tau_0 \le \tau_1`, an integral curve of
+$`(\tau, y) \mapsto (1, Z_{\tau} y)` that is at $`(\tau_0, y)` at time {lean}`a` is at
+{lean}`(τ₁, h y)` at time $`a + (\tau_1 - \tau_0)`. -/
 theorem apply_add_sub_eq_of_displacementIsotopyGenerator (hρc : ContDiff ℝ 1 ρ) {τ₀ τ₁ : ℝ}
     (hρ₀ : ρ τ₀ = 0) (hρ₁ : ρ τ₁ = 1) (hτ : τ₀ ≤ τ₁) {γ : ℝ → ℝ × E} {a : ℝ} {y : E}
     (hγ : IsIntegralCurveOn γ

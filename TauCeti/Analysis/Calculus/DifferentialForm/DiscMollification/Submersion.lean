@@ -13,78 +13,88 @@ import TauCeti.Analysis.Distribution.TestFunction.Integral
 import TauCeti.Analysis.Distribution.TestFunction.Prod.Integral
 import TauCeti.LinearAlgebra.Multilinear.Basis
 import TauCeti.Topology.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mollified discs of a submersive family
 
-Let `F : X × ℂ → E` be a family of discs `z ↦ F (p, z)` in a finite-dimensional real normed space
-`E`, indexed by parameters `p` in a finite-dimensional real normed space `X`. A disc of the family
-pairs with a continuous two-form `Θ` on `E` through its tangent vectors
-`∂ₛF (p, z) = DF(p, z)(0, 1)` and `∂ₜF (p, z) = DF(p, z)(0, i)`. Suppose that `F` is smooth on an
-open set `Ω ⊆ X × ℂ`, maps `Ω` into an open set `Ω' ⊆ E` and is a submersion there: its derivative
-is surjective at every point of `Ω`. Then a smooth density `φ` on `Ω`, compactly supported there,
-turns the averaged pairing of `Θ` with the discs into the pairing of `Θ` with a field of smooth
-compactly supported tensors on `Ω'`, the **mollified disc** of the family. On a basis `b` of `E`
-with coordinates `b*_j`, its coefficients are the fibre integrals along `F`
-(`TestFunction.fiberIntegralCLM`)
+Let $`F : X \times \mathbb{C} \to E` be a family of discs $`z \mapsto F (p, z)` in a
+finite-dimensional real normed space $`E`, indexed by parameters $`p` in a finite-dimensional real
+normed space $`X`. A disc of the family pairs with a continuous two-form $`\Theta` on $`E` through
+its tangent vectors $`\partial_s F(p, z) = DF(p, z)(0, 1)` and
+$`\partial_t F(p, z) = DF(p, z)(0, i)`. Suppose that $`F` is smooth on an open set
+$`\Omega \subseteq X \times \mathbb{C}`, maps $`\Omega` into an open set $`\Omega' \subseteq E` and
+is a submersion there: its derivative is surjective at every point of $`\Omega`. Then a smooth
+density $`\varphi` on $`\Omega`, compactly supported there, turns the averaged pairing of $`\Theta`
+with the discs into the pairing of $`\Theta` with a field of smooth compactly supported tensors on
+$`\Omega'`, the *mollified disc* of the family. On a basis $`b` of $`E` with coordinates $`b^*_j`,
+its coefficients are the fibre integrals along $`F` ({name}`TestFunction.fiberIntegralCLM`)
 
-`ξ_s = F_♯ (φ · b*_{s 0}(∂ₛF) b*_{s 1}(∂ₜF))`
+$`\xi_s = F_\sharp(\varphi \cdot b^*_{s(0)}(\partial_s F)\, b^*_{s(1)}(\partial_t F))`
 
-(`TauCeti.discFamilyMollification`), test functions on `Ω'`, and the averaging identity reads
+({forward}`TauCeti.discFamilyMollification`), test functions on $`\Omega'`, and the averaging
+identity reads
 
-`∫ φ(x) Θ(F x)(∂ₛF x, ∂ₜF x) dμ(x) = ∑ s, ∫ ξ_s(y) Θ(y)(b (s 0), b (s 1)) dν(y)`
+$`\int \varphi(x)\, \Theta(F(x))(\partial_s F(x), \partial_t F(x))\, d\mu(x) = \sum_s \int \xi_s(y)\, \Theta(y)(b(s(0)), b(s(1)))\, d\nu(y)`
 
-(`TauCeti.integral_mul_comp_eq_sum_integral_discFamilyMollification_mul`), for additive Haar
-measures `μ` on `X × ℂ` and `ν` on `E` and every `Θ` continuous on `Ω'`.
+({forward}`TauCeti.integral_mul_comp_eq_sum_integral_discFamilyMollification_mul`), for additive
+Haar measures $`\mu` on $`X \times \mathbb{C}` and $`\nu` on $`E` and every $`\Theta` continuous on
+$`\Omega'`.
 
-For a product density `φ (p, z) = ρ(p) ψ(z)`, with a weight `ρ` on the parameters and a cutoff
-`ψ` on the source plane, and `μ` a product measure, the integral against `φ` of any function `g`
-continuous on `Ω` is the average against `ρ` of its slice integrals `∫ ψ(z) g(p, z) dz`
-(`TestFunction.integral_prodSMulCLM_mul`), and it is `c` when these slice integrals take one value
-`c` on the support of a weight of integral one
-(`TestFunction.integral_prodSMulCLM_mul_eq_of_forall_eq`).
-So the left side is the average against `ρ` of the smoothed disc pairings
-`c(p) = ∫ ψ(z) Θ(F (p, z))(∂ₛF, ∂ₜF) dz`
-(`TauCeti.integral_mul_integral_comp_eq_sum_integral_discFamilyMollification_mul`), and when these
-pairings take one value `c` on the support of a weight of integral one, `c` is the pairing of `Θ`
-with the mollified disc (`TauCeti.eq_sum_integral_discFamilyMollification_mul_of_forall_eq`). Along
-a family of forms `Θₖ` whose coefficients `Θₖ(y)(v, w)` converge as distributions on `Ω'`, the
-values `cₖ` then converge (`TauCeti.tendsto_sum_discFamilyMollification_of_forall_eq`), and when
-they are moreover integer multiples of a fixed `a`, as the charges `2π n` of discs with
-boundary in a vacuum region are, they are eventually constant
-(`TauCeti.exists_int_eventually_eq_mul_of_discFamily`).
+For a product density $`\varphi (p, z) = \rho(p) \psi(z)`, with a weight $`\rho` on the parameters
+and a cutoff $`\psi` on the source plane, and $`\mu` a product measure, the integral against
+$`\varphi` of any function $`g` continuous on $`\Omega` is the average against $`\rho` of its slice
+integrals $`\int \psi(z)\, g(p, z)\, dz` ({name}`TestFunction.integral_prodSMulCLM_mul`), and it is
+$`c` when these slice integrals take one value $`c` on the support of a weight of integral one
+({name}`TestFunction.integral_prodSMulCLM_mul_eq_of_forall_eq`). So the left side is the average
+against $`\rho` of the smoothed disc pairings
+$`c(p) = \int \psi(z)\, \Theta(F(p, z))(\partial_s F, \partial_t F)\, dz`
+({forward}`TauCeti.integral_mul_integral_comp_eq_sum_integral_discFamilyMollification_mul`), and
+when these pairings take one value $`c` on the support of a weight of integral one, $`c` is the
+pairing of $`\Theta` with the mollified disc
+({forward}`TauCeti.eq_sum_integral_discFamilyMollification_mul_of_forall_eq`). Along a family of
+forms $`\Theta_k` whose coefficients $`\Theta_k(y)(v, w)` converge as distributions on $`\Omega'`,
+the values $`c_k` then converge
+({forward}`TauCeti.tendsto_sum_discFamilyMollification_of_forall_eq`), and when they are moreover
+integer multiples of a fixed $`a`, as the charges $`2\pi n` of discs with boundary in a vacuum
+region are, they are eventually constant
+({forward}`TauCeti.exists_int_eventually_eq_mul_of_discFamily`).
 
-For the translated discs `σ + p` of a single disc, over a closed disc of the source plane, the
+For the translated discs $`\sigma + p` of a single disc, over a closed disc of the source plane, the
 corresponding identity is
-`TauCeti.integral_mul_setIntegral_add_eq_sum_integral_discMollification_mul`, proved there by the
-translation invariance of Haar measure. Here no group structure is used, only
-the submersion, and the disc is cut off by the smooth density `ψ` rather than by the indicator of a
-closed disc. This is the form needed on a manifold, where a disc is moved by the short flows of
-finitely many vector fields spanning the tangent spaces along it, which are not translations in
-any chart. Since `Ω` and `Ω'` are arbitrary open sets, the identity applies in each chart of a
-cover of the target, to the part of a density supported in the preimage of that chart.
+{name (scope := "TauCeti.Analysis.Calculus.DifferentialForm.DiscMollification.Basic")}`TauCeti.integral_mul_setIntegral_add_eq_sum_integral_discMollification_mul`,
+proved there by the translation invariance of Haar measure. Here no group structure is used, only
+the submersion, and the disc is cut off by the smooth density $`\psi` rather than by the indicator
+of a closed disc. This is the form needed on a manifold, where a disc is moved by the short flows of
+finitely many vector fields spanning the tangent spaces along it, which are not translations in any
+chart. Since $`\Omega` and $`\Omega'` are arbitrary open sets, the identity applies in each chart of
+a cover of the target, to the part of a density supported in the preimage of that chart.
 
 ## Main definitions
 
-* `TauCeti.discFamilyMollification`: the coefficients of the mollified disc of a submersive family.
+* {forward}`TauCeti.discFamilyMollification`: the coefficients of the mollified disc of a submersive
+  family.
 
 ## Main results
 
-* `TauCeti.integral_mul_comp_eq_sum_integral_discFamilyMollification_mul`: the averaging identity.
-* `TauCeti.integral_mul_integral_comp_eq_sum_integral_discFamilyMollification_mul`: the averaging
-  identity for a product density.
-* `TauCeti.eq_sum_integral_discFamilyMollification_mul_of_forall_eq`: a pairing common to the discs
-  of the family is a pairing with the mollified disc.
-* `TauCeti.tendsto_sum_discFamilyMollification_of_forall_eq`: along a family of forms converging
-  as distributions, the common pairings converge to the limit on the mollified disc.
-* `TauCeti.exists_int_eventually_eq_mul_of_discFamily`: stabilization of quantized common pairings
-  along a family of forms converging as distributions.
+* {forward}`TauCeti.integral_mul_comp_eq_sum_integral_discFamilyMollification_mul`: the averaging
+  identity.
+* {forward}`TauCeti.integral_mul_integral_comp_eq_sum_integral_discFamilyMollification_mul`: the
+  averaging identity for a product density.
+* {forward}`TauCeti.eq_sum_integral_discFamilyMollification_mul_of_forall_eq`: a pairing common to
+  the discs of the family is a pairing with the mollified disc.
+* {forward}`TauCeti.tendsto_sum_discFamilyMollification_of_forall_eq`: along a family of forms
+  converging as distributions, the common pairings converge to the limit on the mollified disc.
+* {forward}`TauCeti.exists_int_eventually_eq_mul_of_discFamily`: stabilization of quantized common
+  pairings along a family of forms converging as distributions.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §6.1 (pullback of
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §6.1 (pullback of
   distributions by submersions and integration over fibres).
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, §5 (Proposition 5.6).
 -/
 
@@ -102,9 +112,9 @@ variable {X E κ : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDime
   {Ω : Opens (X × ℂ)} {Ω' : Opens E}
 
 omit [FiniteDimensional ℝ X] in
-/-- The coordinates `b*_{s 0}(∂ₛF x) b*_{s 1}(∂ₜF x)` of the tangent vectors
-`∂ₛF x = DF(x)(0, 1)` and `∂ₜF x = DF(x)(0, i)` of a family of discs are smooth where the family
-is. -/
+/-- The coordinates $`b^*_{s(0)}(\partial_s F(x))\, b^*_{s(1)}(\partial_t F(x))` of the tangent
+vectors $`\partial_s F(x) = DF(x)(0, 1)` and $`\partial_t F(x) = DF(x)(0, i)` of a family of discs
+are smooth where the family is. -/
 private theorem contDiffOn_repr_fderiv_mul {F : X × ℂ → E} (b : Module.Basis κ ℝ E)
     (hF : ContDiffOn ℝ ∞ F Ω) (s : Fin 2 → κ) :
     ContDiffOn ℝ ∞ (fun x ↦ b.repr (fderiv ℝ F x (0, 1)) (s 0) *
@@ -121,19 +131,22 @@ variable [MeasurableSpace X] [BorelSpace X] [MeasurableSpace E] [BorelSpace E]
   {F : X × ℂ → E}
 
 variable (F) in
-/-- The coefficients of the **mollified disc** of a family of discs `F : X × ℂ → E`, smooth and
-submersive on `Ω ⊆ X × ℂ` with values in `Ω' ⊆ E`, with density `φ` on `Ω`, on the basis `b`:
-the coefficient of `b (s 0) ⊗ b (s 1)` is the fibre integral along `F` of
-`φ · b*_{s 0}(∂ₛF) b*_{s 1}(∂ₜF)`, where `∂ₛF x = DF(x)(0, 1)`, `∂ₜF x = DF(x)(0, i)` and `b*_j` is
-the `j`-th coordinate of `b`. It is a test function on `Ω'`. -/
+/-- The coefficients of the *mollified disc* of a family of discs $`F : X \times \mathbb{C} \to E`,
+smooth and submersive on $`\Omega \subseteq X \times \mathbb{C}` with values in
+$`\Omega' \subseteq E`, with density {lean}`φ` on {lean}`Ω`, on the basis {lean}`b`: the coefficient
+of $`b (s 0) \otimes b (s 1)` is the fibre integral along {lean}`F` of
+$`\varphi \cdot b^*_{s(0)}(\partial_s F)\, b^*_{s(1)}(\partial_t F)`, where
+$`\partial_s F(x) = DF(x)(0, 1)`, $`\partial_t F(x) = DF(x)(0, i)` and $`b^*_j` is the $`j`-th
+coordinate of {lean}`b`. It is a test function on {lean}`Ω'`. -/
 def discFamilyMollification (b : Module.Basis κ ℝ E) (hF : ContDiffOn ℝ ∞ F Ω)
     (hFΩ : MapsTo F Ω Ω') (hsurj : ∀ x ∈ Ω, Function.Surjective (fderiv ℝ F x)) (φ : 𝓓(Ω, ℝ))
     (s : Fin 2 → κ) : 𝓓(Ω', ℝ) :=
   fiberIntegralCLM μ ν F hF hFΩ hsurj
     (smulLeftCLMOfContDiffOn (contDiffOn_repr_fderiv_mul b hF s) φ)
 
-/-- The defining formula of `TauCeti.discFamilyMollification`: the fibre integral along `F` of the
-density multiplied by the coordinates of the tangent vectors, whose smoothness on `Ω` is `hb`. -/
+/-- The defining formula of {name}`TauCeti.discFamilyMollification`: the fibre integral along
+{lean}`F` of the density multiplied by the coordinates of the tangent vectors, whose smoothness on
+{lean}`Ω` is {lean}`hb`. -/
 theorem discFamilyMollification_def (b : Module.Basis κ ℝ E) (hF : ContDiffOn ℝ ∞ F Ω)
     (hFΩ : MapsTo F Ω Ω') (hsurj : ∀ x ∈ Ω, Function.Surjective (fderiv ℝ F x)) (φ : 𝓓(Ω, ℝ))
     (s : Fin 2 → κ) (hb : ContDiffOn ℝ ∞ (fun x ↦ b.repr (fderiv ℝ F x (0, 1)) (s 0) *
@@ -169,8 +182,9 @@ theorem discFamilyMollification_smul (b : Module.Basis κ ℝ E) (c : ℝ) (φ :
       c • discFamilyMollification μ ν F b hF hFΩ hsurj φ s := by
   simp only [discFamilyMollification, map_smul]
 
-/-- **The defining identity of the mollified disc**: integrating a function `g` continuous on `Ω'`
-against the coefficient `ξ_s` is integrating `φ · b*_{s 0}(∂ₛF) b*_{s 1}(∂ₜF)` against `g ∘ F`. -/
+/-- *The defining identity of the mollified disc*: integrating a function {lean}`g` continuous on
+{lean}`Ω'` against the coefficient $`\xi_s` is integrating
+$`\varphi \cdot b^*_{s(0)}(\partial_s F)\, b^*_{s(1)}(\partial_t F)` against $`g \circ F`. -/
 theorem integral_discFamilyMollification_mul (b : Module.Basis κ ℝ E) (φ : 𝓓(Ω, ℝ))
     (s : Fin 2 → κ) {g : E → ℝ} (hg : ContinuousOn g Ω') :
     ∫ y, discFamilyMollification μ ν F b hF hFΩ hsurj φ s y * g y ∂ν =
@@ -180,7 +194,7 @@ theorem integral_discFamilyMollification_mul (b : Module.Basis κ ℝ E) (φ : �
     (smulLeftCLMOfContDiffOn (contDiffOn_repr_fderiv_mul b hF s) φ) hg
   simpa only [discFamilyMollification, smulLeftCLMOfContDiffOn_apply, smul_eq_mul] using h
 
-/-- The mollified disc is supported in the image under `F` of the support of the density. -/
+/-- The mollified disc is supported in the image under {lean}`F` of the support of the density. -/
 theorem tsupport_discFamilyMollification_subset (b : Module.Basis κ ℝ E) (φ : 𝓓(Ω, ℝ))
     (s : Fin 2 → κ) :
     tsupport (discFamilyMollification μ ν F b hF hFΩ hsurj φ s) ⊆ F '' tsupport φ :=
@@ -189,13 +203,16 @@ theorem tsupport_discFamilyMollification_subset (b : Module.Basis κ ℝ E) (φ 
 
 variable [Fintype κ]
 
-/-- **The averaging identity for a submersive family of discs.** For a family of discs `F`, smooth
-and submersive on `Ω ⊆ X × ℂ` with values in `Ω' ⊆ E`, a density `φ` on `Ω`, a two-form `Θ`
-continuous on `Ω'`, a basis `b` of `E` and additive Haar measures `μ` on `X × ℂ` and `ν` on `E`,
-integrating the pairings of `Θ` with the tangent vectors `∂ₛF`, `∂ₜF` against `φ` gives the pairing
-of `Θ` with the mollified disc:
+/-- *The averaging identity for a submersive family of discs.* For a family of discs {lean}`F`,
+smooth and submersive on $`\Omega \subseteq X \times \mathbb{C}` with values in
+$`\Omega' \subseteq E`, a density {lean}`φ` on {lean}`Ω`, a two-form {lean}`Θ` continuous on
+{lean}`Ω'`, a basis {lean}`b` of {lean}`E` and additive Haar measures {lean}`μ` on
+$`X \times \mathbb{C}` and {lean}`ν` on {lean}`E`, integrating the pairings of {lean}`Θ` with the
+tangent vectors $`\partial_s F`, $`\partial_t F` against {lean}`φ` gives the pairing of {lean}`Θ`
+with the mollified disc:
 
-`∫ φ(x) Θ(F x)(∂ₛF x, ∂ₜF x) dμ(x) = ∑ s, ∫ ξ_s(y) Θ(y)(b (s 0), b (s 1)) dν(y)`. -/
+$`\int \varphi(x)\, \Theta(F(x))(\partial_s F(x), \partial_t F(x))\, d\mu(x) = \sum_s \int \xi_s(y)\, \Theta(y)(b(s(0)), b(s(1)))\, d\nu(y)`.
+-/
 theorem integral_mul_comp_eq_sum_integral_discFamilyMollification_mul (b : Module.Basis κ ℝ E)
     {Θ : E → E [⋀^Fin 2]→L[ℝ] ℝ} (hΘ : ContinuousOn Θ Ω') (φ : 𝓓(Ω, ℝ)) :
     ∫ x, φ x * Θ (F x) ![fderiv ℝ F x (0, 1), fderiv ℝ F x (0, I)] ∂μ =
@@ -227,8 +244,8 @@ theorem integral_mul_comp_eq_sum_integral_discFamilyMollification_mul (b : Modul
 
 omit [FiniteDimensional ℝ X] [FiniteDimensional ℝ E] [MeasurableSpace X] [BorelSpace X]
   [MeasurableSpace E] [BorelSpace E] in
-/-- The pairing of a two-form `Θ` continuous on `Ω'` with the tangent vectors `∂ₛF`, `∂ₜF` of the
-family is continuous on `Ω`. -/
+/-- The pairing of a two-form {lean}`Θ` continuous on {lean}`Ω'` with the tangent vectors
+$`\partial_s F`, $`\partial_t F` of the family is continuous on {lean}`Ω`. -/
 private theorem continuousOn_apply_fderiv (hF : ContDiffOn ℝ ∞ F Ω) (hFΩ : MapsTo F Ω Ω')
     {Θ : E → E [⋀^Fin 2]→L[ℝ] ℝ} (hΘ : ContinuousOn Θ Ω') :
     ContinuousOn (fun x ↦ Θ (F x) ![fderiv ℝ F x (0, 1), fderiv ℝ F x (0, I)]) Ω := by
@@ -237,11 +254,13 @@ private theorem continuousOn_apply_fderiv (hF : ContDiffOn ℝ ∞ F Ω) (hFΩ :
     ((hD.clm_apply continuousOn_const).matrixVecCons
       ((hD.clm_apply continuousOn_const).matrixVecCons continuousOn_const)))
 
-/-- **The averaging identity for a product density.** Let `ρ` be a weight on an open set `U` of
-parameters and `ψ` a cutoff on an open set `O ⊆ ℂ`, with `U × O ⊆ Ω`, and let `μ` be the product of
-an additive Haar measure `μX` on `X` with the Lebesgue measure. Averaging against `ρ` the pairings
-`∫ ψ(z) Θ(F (p, z))(∂ₛF, ∂ₜF) dz` of `Θ` with the discs of the family, smoothed by `ψ`, gives the
-pairing of `Θ` with the mollified disc of the density `ρ ⊗ ψ`. -/
+/-- *The averaging identity for a product density.* Let {lean}`ρ` be a weight on an open set
+{lean}`U` of parameters and {lean}`ψ` a cutoff on an open set $`O \subseteq \mathbb{C}`, with
+$`U \times O \subseteq \Omega`, and let $`\mu` be the product of an additive Haar measure {lean}`μX`
+on {lean}`X` with the Lebesgue measure. Averaging against {lean}`ρ` the pairings
+$`\int \psi(z)\, \Theta(F(p, z))(\partial_s F, \partial_t F)\, dz` of {lean}`Θ` with the discs of
+the family, smoothed by {lean}`ψ`, gives the pairing of {lean}`Θ` with the mollified disc of the
+density $`\rho \otimes \psi`. -/
 theorem integral_mul_integral_comp_eq_sum_integral_discFamilyMollification_mul
     {μX : Measure X} [μX.IsAddHaarMeasure] (b : Module.Basis κ ℝ E)
     {Θ : E → E [⋀^Fin 2]→L[ℝ] ℝ} (hΘ : ContinuousOn Θ Ω') {U : Opens X} {O : Opens ℂ}
@@ -254,10 +273,11 @@ theorem integral_mul_integral_comp_eq_sum_integral_discFamilyMollification_mul
   exact (integral_prodSMulCLM_mul (μ := μX) (ν := volume) (continuousOn_apply_fderiv hF hFΩ hΘ)
     hUO ρ ψ).symm
 
-/-- **A pairing common to the discs of the family is a pairing with the mollified disc.** If the
-smoothed pairings `∫ ψ(z) Θ(F (p, z))(∂ₛF, ∂ₜF) dz` take one value `c` for all parameters `p` in
-the support of a weight `ρ` of integral one, then `c` is the pairing of `Θ` with the mollified disc
-of the density `ρ ⊗ ψ`. -/
+/-- *A pairing common to the discs of the family is a pairing with the mollified disc.* If the
+smoothed pairings $`\int \psi(z)\, \Theta(F(p, z))(\partial_s F, \partial_t F)\, dz` take one value
+{lean}`c` for all parameters $`p` in the support of a weight {lean}`ρ` of integral one, then
+{lean}`c` is the pairing of {lean}`Θ` with the mollified disc of the density $`\rho \otimes \psi`.
+-/
 theorem eq_sum_integral_discFamilyMollification_mul_of_forall_eq
     {μX : Measure X} [μX.IsAddHaarMeasure] (b : Module.Basis κ ℝ E)
     {Θ : E → E [⋀^Fin 2]→L[ℝ] ℝ} (hΘ : ContinuousOn Θ Ω') {U : Opens X} {O : Opens ℂ}
@@ -271,12 +291,13 @@ theorem eq_sum_integral_discFamilyMollification_mul_of_forall_eq
   exact (integral_prodSMulCLM_mul_eq_of_forall_eq (continuousOn_apply_fderiv hF hFΩ hΘ) hUO ρ ψ
     hρ₁ hc).symm
 
-/-- **Convergence of the pairings common to the discs of a family.** Let `Θₖ` be two-forms
-continuous on `Ω'` whose coefficients converge as distributions on `Ω'` along `l`: for every test
-function `φ` on `Ω'` and every pair of vectors `m`, `∫ φ(y) Θₖ(y)(m) dν(y)` tends to `L φ m`.
-Suppose that eventually along `l` the smoothed pairings `∫ ψ(z) Θₖ(F (p, z))(∂ₛF, ∂ₜF) dz` take one
-value `cₖ` for all `p` in the support of a weight `ρ` of integral one. Then `cₖ` tends to the value
-of `L` on the mollified disc of the density `ρ ⊗ ψ`. -/
+/-- *Convergence of the pairings common to the discs of a family.* Let $`\Theta_k` be two-forms
+continuous on {lean}`Ω'` whose coefficients converge as distributions on {lean}`Ω'` along {lean}`l`:
+for every test function $`\varphi` on {lean}`Ω'` and every pair of vectors $`m`,
+$`\int \varphi(y)\, \Theta_k(y)(m)\, d\nu(y)` tends to $`L \varphi m`. Suppose that eventually along
+{lean}`l` the smoothed pairings $`\int \psi(z)\, \Theta_k(F(p, z))(\partial_s F, \partial_t F)\, dz`
+take one value $`c_k` for all $`p` in the support of a weight {lean}`ρ` of integral one. Then $`c_k`
+tends to the value of {lean}`L` on the mollified disc of the density $`\rho \otimes \psi`. -/
 theorem tendsto_sum_discFamilyMollification_of_forall_eq {ι : Type*} {l : Filter ι}
     {μX : Measure X} [μX.IsAddHaarMeasure] (b : Module.Basis κ ℝ E)
     {Θ : ι → E → E [⋀^Fin 2]→L[ℝ] ℝ} (hΘ : ∀ k, ContinuousOn (Θ k) Ω')
@@ -292,12 +313,14 @@ theorem tendsto_sum_discFamilyMollification_of_forall_eq {ι : Type*} {l : Filte
   (tendsto_finsetSum _ fun _ _ ↦ hlim _ _).congr' (hc.mono fun k hk ↦
     (eq_sum_integral_discFamilyMollification_mul_of_forall_eq b (hΘ k) hUO ρ ψ hρ₁ hk).symm)
 
-/-- **Stabilization of quantized pairings of a submersive family.** Let `Θₖ` be two-forms
-continuous on `Ω'` whose coefficients converge as distributions on `Ω'` along `l`: for every test
-function `φ` on `Ω'` and every pair of vectors `m`, the pairings `∫ φ(y) Θₖ(y)(m) dν(y)` converge.
-Suppose that eventually along `l` the smoothed pairings `∫ ψ(z) Θₖ(F (p, z))(∂ₛF, ∂ₜF) dz` take one
-value `cₖ` for all `p` in the support of a weight `ρ` of integral one, and that `cₖ` is an integer
-multiple of a fixed `a`. Then `cₖ` is eventually one fixed multiple of `a`. -/
+/-- *Stabilization of quantized pairings of a submersive family.* Let $`\Theta_k` be two-forms
+continuous on {lean}`Ω'` whose coefficients converge as distributions on {lean}`Ω'` along {lean}`l`:
+for every test function $`\varphi` on {lean}`Ω'` and every pair of vectors $`m`, the pairings
+$`\int \varphi(y)\, \Theta_k(y)(m)\, d\nu(y)` converge. Suppose that eventually along {lean}`l` the
+smoothed pairings $`\int \psi(z)\, \Theta_k(F(p, z))(\partial_s F, \partial_t F)\, dz` take one
+value $`c_k` for all $`p` in the support of a weight {lean}`ρ` of integral one, and that $`c_k` is
+an integer multiple of a fixed {lean}`a`. Then $`c_k` is eventually one fixed multiple of {lean}`a`.
+-/
 theorem exists_int_eventually_eq_mul_of_discFamily {ι : Type*} {l : Filter ι}
     {μX : Measure X} [μX.IsAddHaarMeasure] (hF : ContDiffOn ℝ ∞ F Ω)
     (hFΩ : MapsTo F Ω Ω') (hsurj : ∀ x ∈ Ω, Function.Surjective (fderiv ℝ F x))

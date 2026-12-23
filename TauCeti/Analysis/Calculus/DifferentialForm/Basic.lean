@@ -9,44 +9,48 @@ public import Mathlib.Analysis.Calculus.DifferentialForm.Basic
 
 import TauCeti.Analysis.Calculus.FDeriv.Comp
 import TauCeti.Analysis.Normed.Module.Alternating.Uncurry.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locality and linear pullback of the exterior derivative
 
-The exterior derivative `extDerivWithin ω s x` of a differential form on a normed space is the
-alternatization of `fderivWithin 𝕜 ω s x`, so, like the derivative, it only sees the set `s`
-near `x`. These are the exterior-derivative versions of `fderivWithin_congr_set'` and
-`fderivWithin_congr_set`; they are what makes the exterior derivative of forms on manifolds,
-computed in charts, insensitive to the set away from the base point.
+The exterior derivative $`\operatorname{extDerivWithin}(\omega, s, x)` of a differential form on a
+normed space is the alternatization of $`\operatorname{fderivWithin}(\mathbb{k}, \omega, s, x)`, so,
+like the derivative, it only sees the set $`s` near $`x`. These are the exterior-derivative versions
+of {name}`fderivWithin_congr_set'` and {name}`fderivWithin_congr_set`; they are what makes the
+exterior derivative of forms on manifolds, computed in charts, insensitive to the set away from the
+base point.
 
-`ContinuousLinearMap.extDerivWithin_pullback` also proves naturality under a fixed linear map
-using only within-set differentiability, with no second derivative or interior-density hypothesis.
-Its global form `ContinuousLinearMap.extDeriv_pullback` holds at each point where the form is
-differentiable, so pullback along a continuous linear map preserves closedness
-(`ContinuousLinearMap.extDeriv_pullback_eq_zero`), and it preserves regularity on the preimage of
-the domain (`TauCeti.contDiffOn_pullback_continuousLinearMap`) and at a point
-(`TauCeti.contDiffAt_pullback_continuousLinearMap`,
-`TauCeti.differentiableAt_pullback_continuousLinearMap`).
-`ContinuousLinearMap.extDerivWithin_compContinuousAlternatingMap` is the corresponding naturality
-in the coefficient space, and `TauCeti.extDerivWithin_smul_field` extends `extDerivWithin_smul` to
-scalars, such as `ℂ`, that act on the coefficients but not on the domain, and
-`TauCeti.extDerivWithin_function_smul` is the Leibniz rule for multiplication by a scalar
-function, again with values in any normed field acting on the coefficients.
-`DifferentiableAt.extDerivWithin` is the exterior-derivative version of
-`DifferentiableAt.fderivWithin`, and `TauCeti.tsupport_extDeriv_subset` and
-`HasCompactSupport.extDeriv` are the versions of `tsupport_fderiv_subset` and
-`HasCompactSupport.fderiv`. `TauCeti.extDerivWithin_of_isOpen` is the version of
-`fderivWithin_of_isOpen`. `TauCeti.extDeriv_comp_add_smul` says that precomposing the
-coefficients with an affine dilation `z ↦ x₀ + c • z` multiplies the exterior derivative by `c`,
-so blowing a form up to `z ↦ c • ω (x₀ + c • z)` multiplies the norm of its exterior derivative
-by `‖c‖²` (`TauCeti.norm_extDeriv_comp_add_smul`).
-`TauCeti.extDeriv_apply_pair`, `TauCeti.extDeriv_ofSubsingletonLIE_apply_pair`, and
-`TauCeti.extDeriv_apply_triple` evaluate the exterior derivative of a one-form, a covector field,
-and a two-form in terms of the derivative of the form, and
-`TauCeti.extDeriv_apply_pair_eq_sum` writes the exterior derivative of a
-one-form `∑ᵢ ωᵢ dxᵢ` on `ι → 𝕜` as `∑ᵢ dωᵢ ∧ dxᵢ`. By
-`TauCeti.fderiv_fderiv_apply_sub_add_eq_zero`, the second derivative of a two-form that is closed
-near a point satisfies the closedness relation in each direction.
+{forward}`ContinuousLinearMap.extDerivWithin_pullback` also proves naturality under a fixed linear
+map using only within-set differentiability, with no second derivative or interior-density
+hypothesis. Its global form {forward}`ContinuousLinearMap.extDeriv_pullback` holds at each point
+where the form is differentiable, so pullback along a continuous linear map preserves closedness
+({forward}`ContinuousLinearMap.extDeriv_pullback_eq_zero`), and it preserves regularity on the
+preimage of the domain ({forward}`TauCeti.contDiffOn_pullback_continuousLinearMap`) and at a point
+({forward}`TauCeti.contDiffAt_pullback_continuousLinearMap`,
+{forward}`TauCeti.differentiableAt_pullback_continuousLinearMap`).
+{forward}`ContinuousLinearMap.extDerivWithin_compContinuousAlternatingMap` is the corresponding
+naturality in the coefficient space, and {forward}`TauCeti.extDerivWithin_smul_field` extends
+{name}`extDerivWithin_smul` to scalars, such as $`\mathbb{C}`, that act on the coefficients but not
+on the domain, and {forward}`TauCeti.extDerivWithin_function_smul` is the Leibniz rule for
+multiplication by a scalar function, again with values in any normed field acting on the
+coefficients. {forward}`DifferentiableAt.extDerivWithin` is the exterior-derivative version of
+{name}`DifferentiableAt.fderivWithin`, and {forward}`TauCeti.tsupport_extDeriv_subset` and
+{forward}`HasCompactSupport.extDeriv` are the versions of {name}`tsupport_fderiv_subset` and
+{name}`HasCompactSupport.fderiv`. {forward}`TauCeti.extDerivWithin_of_isOpen` is the version of
+{name}`fderivWithin_of_isOpen`. {forward}`TauCeti.extDeriv_comp_add_smul` says that precomposing the
+coefficients with an affine dilation $`z \mapsto x_0 + c \cdot z` multiplies the exterior derivative
+by $`c`, so blowing a form up to $`z \mapsto c \cdot \omega (x_0 + c \cdot z)` multiplies the norm
+of its exterior derivative by $`\|c\|^2` ({forward}`TauCeti.norm_extDeriv_comp_add_smul`).
+{forward}`TauCeti.extDeriv_apply_pair`, {forward}`TauCeti.extDeriv_ofSubsingletonLIE_apply_pair`,
+and {forward}`TauCeti.extDeriv_apply_triple` evaluate the exterior derivative of a one-form, a
+covector field, and a two-form in terms of the derivative of the form, and
+{forward}`TauCeti.extDeriv_apply_pair_eq_sum` writes the exterior derivative of a one-form
+$`\sum_i \omega_i \, dx_i` on $`\iota \to \mathbb{k}` as $`\sum_i d\omega_i \land dx_i`. By
+{forward}`TauCeti.fderiv_fderiv_apply_sub_add_eq_zero`, the second derivative of a two-form that is
+closed near a point satisfies the closedness relation in each direction.
 -/
 
 public section
@@ -59,7 +63,7 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   {n : ℕ} {ω : E → E [⋀^Fin n]→L[𝕜] F} {s t : Set E} {x : E}
 
 /-- The alternatization of a continuous linear map into one-forms, on an ordered pair:
-`alternatizeUncurryFin f (v, w) = f v (w) - f w (v)`. -/
+$`\operatorname{alternatizeUncurryFin}(f, (v, w)) = f(v, w) - f(w, v)`. -/
 theorem ContinuousAlternatingMap.alternatizeUncurryFin_apply_pair
     (f : E →L[𝕜] E [⋀^Fin 1]→L[𝕜] F) (v w : E) :
     alternatizeUncurryFin f ![v, w] = f v (fun _ ↦ w) - f w (fun _ ↦ v) := by
@@ -72,23 +76,25 @@ theorem ContinuousAlternatingMap.alternatizeUncurryFin_apply_pair
 namespace TauCeti
 
 /-- The exterior derivative of a form vanishes at a point where the form is not differentiable,
-because `fderiv` takes the junk value `0` there. -/
+because {name}`fderiv` takes the junk value $`0` there. -/
 theorem extDeriv_zero_of_not_differentiableAt (h : ¬ DifferentiableAt 𝕜 ω x) :
     extDeriv ω x = 0 := by
   rw [extDeriv, fderiv_zero_of_not_differentiableAt h,
     ← ContinuousAlternatingMap.alternatizeUncurryFinCLM_apply, map_zero]
 
-/-- **The exterior derivative under an affine dilation of the domain.** Precomposing the
-coefficients of a form with `z ↦ x₀ + c • z` multiplies its exterior derivative by `c`. No
-differentiability is needed: both sides use the junk value `0` of `fderiv` at the same points. -/
+/-- *The exterior derivative under an affine dilation of the domain.* Precomposing the coefficients
+of a form with $`z \mapsto x_0 + c \cdot z` multiplies its exterior derivative by {lean}`c`. No
+differentiability is needed: both sides use the junk value $`0` of {name}`fderiv` at the same
+points. -/
 theorem extDeriv_comp_add_smul (x₀ : E) (c : 𝕜) (ω : E → E [⋀^Fin n]→L[𝕜] F) (y : E) :
     extDeriv (fun z ↦ ω (x₀ + c • z)) y = c • extDeriv ω (x₀ + c • y) := by
   rw [extDeriv, fderiv_comp_add_smul, ContinuousAlternatingMap.alternatizeUncurryFin_smul,
     extDeriv]
 
-/-- **The size of the exterior derivative of a blown-up form.** Blowing a form `ω` up about `x₀`
-by `c`, which turns it into `z ↦ c • ω (x₀ + c • z)`, multiplies the norm of its exterior
-derivative by `‖c‖²`; for a connection form this is the scaling of its curvature. -/
+/-- *The size of the exterior derivative of a blown-up form.* Blowing a form {lean}`ω` up about
+{lean}`x₀` by {lean}`c`, which turns it into $`z \mapsto c \cdot \omega (x_0 + c \cdot z)`,
+multiplies the norm of its exterior derivative by $`\|c\|^2`; for a connection form this is the
+scaling of its curvature. -/
 theorem norm_extDeriv_comp_add_smul (x₀ : E) (c : 𝕜) (ω : E → E [⋀^Fin n]→L[𝕜] F) (y : E) :
     ‖extDeriv (fun z ↦ c • ω (x₀ + c • z)) y‖ = ‖c‖ ^ 2 * ‖extDeriv ω (x₀ + c • y)‖ := by
   rw [← Pi.smul_def, extDeriv_fun_smul, extDeriv_comp_add_smul, smul_smul, ← sq, norm_smul,
@@ -102,8 +108,8 @@ theorem extDeriv_apply_pair {ω : E → E [⋀^Fin 1]→L[𝕜] F} (x v w : E) :
   rw [extDeriv, ContinuousAlternatingMap.alternatizeUncurryFin_apply_pair]
 
 /-- The exterior derivative of a two-form on three vectors:
-`dω(u, v, w) = ∂_u ω(v, w) - ∂_v ω(u, w) + ∂_w ω(u, v)`. This formula also respects the
-derivative's junk-value convention. -/
+$`d\omega(u, v, w) = \partial_u \omega(v, w) - \partial_v \omega(u, w) + \partial_w \omega(u, v)`.
+This formula also respects the derivative's junk-value convention. -/
 theorem extDeriv_apply_triple {ω : E → E [⋀^Fin 2]→L[𝕜] F} (x u v w : E) :
     extDeriv ω x ![u, v, w] = fderiv 𝕜 ω x u ![v, w] - fderiv 𝕜 ω x v ![u, w] +
       fderiv 𝕜 ω x w ![u, v] := by
@@ -120,19 +126,21 @@ theorem extDeriv_apply_fin_one {ω : E → E [⋀^Fin 0]→L[𝕜] F} (x v : E) 
   simp [extDeriv, ContinuousAlternatingMap.alternatizeUncurryFin_apply,
     Subsingleton.elim (Fin.removeNth 0 ![v]) ![]]
 
-/-- The exterior derivative of a one-form differentiable at `x`, on an ordered pair, in terms of
-the derivatives of its coefficient functions `ω(w)` and `ω(v)`. This is the two-vector case of
-`extDeriv_apply`; it is the curl identity that turns the divergence theorem into Stokes' formula
-on a rectangle. -/
+/-- The exterior derivative of a one-form differentiable at {lean}`x`, on an ordered pair, in terms
+of the derivatives of its coefficient functions $`\omega(w)` and $`\omega(v)`. This is the
+two-vector case of {name}`extDeriv_apply`; it is the curl identity that turns the divergence theorem
+into Stokes' formula on a rectangle. -/
 theorem extDeriv_apply_pair_of_differentiableAt {ω : E → E [⋀^Fin 1]→L[𝕜] F}
     (hω : DifferentiableAt 𝕜 ω x) (v w : E) :
     extDeriv ω x ![v, w] = fderiv 𝕜 (fun y ↦ ω y (fun _ ↦ w)) x v -
       fderiv 𝕜 (fun y ↦ ω y (fun _ ↦ v)) x w := by
   simp [extDeriv_apply_pair, fderiv_continuousAlternatingMap_apply_const_apply hω]
 
-/-- **The exterior derivative of a covector field.** The one-form `β = ofSubsingletonLIE 0 ∘ L` of
-a covector field `L : E → E →L[𝕜] F` differentiable at `x` has exterior derivative
-`dβ(v, w) = dL(v)(w) - dL(w)(v)` at `x`. -/
+/-- *The exterior derivative of a covector field.* The one-form
+$`\beta = \operatorname{ofSubsingletonLIE}(0) \circ L` of a covector field {lean}`L : E → E →L[𝕜] F`
+differentiable at {lean}`x` has exterior derivative $`d\beta(v, w) = dL(v)(w) - dL(w)(v)` at
+{lean}`x`.
+-/
 theorem extDeriv_ofSubsingletonLIE_apply_pair {L : E → E →L[𝕜] F}
     (hL : DifferentiableAt 𝕜 L x) (v w : E) :
     extDeriv (fun y ↦ ContinuousAlternatingMap.ofSubsingletonLIE (0 : Fin 1) (L y)) x ![v, w] =
@@ -145,8 +153,9 @@ theorem extDeriv_ofSubsingletonLIE_apply_pair {L : E → E →L[𝕜] F}
   simp [(hL.hasFDerivAt.clm_apply (hasFDerivAt_const w x)).fderiv,
     (hL.hasFDerivAt.clm_apply (hasFDerivAt_const v x)).fderiv]
 
-/-- The exterior derivative of a one-form `ω = ∑ᵢ ωᵢ dxᵢ` on `ι → 𝕜`, differentiable at `x`, in
-terms of its coefficient functions `ωᵢ = ω(eᵢ)` on the standard basis: `dω = ∑ᵢ dωᵢ ∧ dxᵢ`. -/
+/-- The exterior derivative of a one-form $`\omega = \sum_i \omega_i \, dx_i` on
+$`\iota \to \mathbb{k}`, differentiable at {lean}`x`, in terms of its coefficient functions
+$`\omega_i = \omega(e_i)` on the standard basis: $`d\omega = \sum_i d\omega_i \land dx_i`. -/
 theorem extDeriv_apply_pair_eq_sum {ι : Type*} [Fintype ι] [DecidableEq ι]
     {ω : (ι → 𝕜) → (ι → 𝕜) [⋀^Fin 1]→L[𝕜] F} {x : ι → 𝕜} (hω : DifferentiableAt 𝕜 ω x)
     (v w : ι → 𝕜) :
@@ -165,8 +174,8 @@ theorem extDeriv_apply_pair_eq_sum {ι : Type*} [Fintype ι] [DecidableEq ι]
   simp only [extDeriv_apply_pair, fderiv_continuousAlternatingMap_apply_const_apply hω,
     h (fderiv 𝕜 ω x v) w, h (fderiv 𝕜 ω x w) v, Finset.sum_sub_distrib]
 
-/-- The exterior derivative of a difference of two forms differentiable at `x` is the difference of
-their exterior derivatives. -/
+/-- The exterior derivative of a difference of two forms differentiable at {lean}`x` is the
+difference of their exterior derivatives. -/
 theorem extDeriv_sub {ω₁ ω₂ : E → E [⋀^Fin n]→L[𝕜] F} (hω₁ : DifferentiableAt 𝕜 ω₁ x)
     (hω₂ : DifferentiableAt 𝕜 ω₂ x) : extDeriv (ω₁ - ω₂) x = extDeriv ω₁ x - extDeriv ω₂ x := by
   rw [extDeriv, fderiv_sub hω₁ hω₂, ContinuousAlternatingMap.alternatizeUncurryFin_sub,
@@ -179,7 +188,7 @@ theorem extDeriv_neg (ω : E → E [⋀^Fin n]→L[𝕜] F) :
   simpa using extDeriv_smul (x := x) (-1 : 𝕜) ω
 
 /-- The exterior derivative within a set does not change when the set is modified away from a
-point `y`, as long as it is unchanged near the base point (punctured at `y`). -/
+point {lean}`y`, as long as it is unchanged near the base point (punctured at {lean}`y`). -/
 theorem extDerivWithin_congr_set' (y : E) (h : s =ᶠ[𝓝[{y}ᶜ] x] t) :
     extDerivWithin ω s x = extDerivWithin ω t x := by
   rw [extDerivWithin, extDerivWithin, fderivWithin_congr_set' y h]
@@ -211,8 +220,8 @@ theorem extDerivWithin_extDerivWithin_congr_set (h : s =ᶠ[𝓝 x] t) :
   · exact extDerivWithin_congr_set h
 
 /-- The exterior derivative within a set commutes with multiplication of the coefficients by a
-scalar from a division semiring acting on the coefficient space, such as `ℂ` acting on a complex
-space regarded over `ℝ`. No differentiability is needed. -/
+scalar from a division semiring acting on the coefficient space, such as $`\mathbb{C}` acting on a
+complex space regarded over $`\mathbb{R}`. No differentiability is needed. -/
 theorem extDerivWithin_smul_field {R : Type*} [DivisionSemiring R] [Module R F]
     [SMulCommClass 𝕜 R F] [ContinuousConstSMul R F] (c : R) (ω : E → E [⋀^Fin n]→L[𝕜] F)
     (hs : UniqueDiffWithinAt 𝕜 s x) :
@@ -228,11 +237,12 @@ theorem extDeriv_smul_field {R : Type*} [DivisionSemiring R] [Module R F]
     extDeriv (c • ω) x = c • extDeriv ω x := by
   simp only [← extDerivWithin_univ, extDerivWithin_smul_field c ω uniqueDiffWithinAt_univ]
 
-/-- The **Leibniz rule** for the exterior derivative within a set of a form multiplied by a
-scalar function: `d (c • ω) = c • dω + dc ∧ ω`. The term `dc ∧ ω` is the alternatization of
-`v ↦ dc(v) • ω`, which evaluates as `∑ i, (-1) ^ i • dc(vᵢ) • ω(v₀, …, v̂ᵢ, …, vₙ)`. The function
-`c` may take values in any normed field `𝕜'` acting on the coefficients compatibly with `𝕜`, such
-as a complex-valued function multiplying a complex-valued form on a real space. -/
+/-- The *Leibniz rule* for the exterior derivative within a set of a form multiplied by a scalar
+function: $`d(c \cdot \omega) = c \cdot d\omega + dc \land \omega`. The term $`dc \land \omega` is
+the alternatization of $`v \mapsto dc(v) \cdot \omega`, which evaluates as
+$`\sum_i (-1)^i \cdot dc(v_i) \cdot \omega(v_0, \ldots, \hat{v}_i, \ldots, v_n)`. The function
+{lean}`c` may take values in any normed field {lean}`𝕜'` acting on the coefficients compatibly with
+{lean}`𝕜`, such as a complex-valued function multiplying a complex-valued form on a real space. -/
 theorem extDerivWithin_function_smul {𝕜' : Type*} [NormedField 𝕜'] [NormedAlgebra 𝕜 𝕜']
     [NormedSpace 𝕜' F] [IsScalarTower 𝕜 𝕜' F] {c : E → 𝕜'} (hs : UniqueDiffWithinAt 𝕜 s x)
     (hc : DifferentiableWithinAt 𝕜 c s x) (hω : DifferentiableWithinAt 𝕜 ω s x) :
@@ -242,9 +252,10 @@ theorem extDerivWithin_function_smul {𝕜' : Type*} [NormedField 𝕜'] [Normed
     ContinuousAlternatingMap.alternatizeUncurryFin_add,
     ContinuousAlternatingMap.alternatizeUncurryFin_smul, extDerivWithin]
 
-/-- The **Leibniz rule** for the exterior derivative of a form multiplied by a scalar function
-with values in a normed field `𝕜'` acting on the coefficients: `d (c • ω) = c • dω + dc ∧ ω`,
-where `dc ∧ ω` is the alternatization of `v ↦ dc(v) • ω`. -/
+/-- The *Leibniz rule* for the exterior derivative of a form multiplied by a scalar function with
+values in a normed field {lean}`𝕜'` acting on the coefficients:
+$`d(c \cdot \omega) = c \cdot d\omega + dc \land \omega`, where $`dc \land \omega` is the
+alternatization of $`v \mapsto dc(v) \cdot \omega`. -/
 theorem extDeriv_function_smul {𝕜' : Type*} [NormedField 𝕜'] [NormedAlgebra 𝕜 𝕜']
     [NormedSpace 𝕜' F] [IsScalarTower 𝕜 𝕜' F] {c : E → 𝕜'} (hc : DifferentiableAt 𝕜 c x)
     (hω : DifferentiableAt 𝕜 ω x) :
@@ -298,8 +309,8 @@ theorem extDerivWithin_pullback {E' : Type*} [NormedAddCommGroup E'] [NormedSpac
   rw [extDerivWithin, hd, extDerivWithin,
     ContinuousAlternatingMap.alternatizeUncurryFin_compContinuousLinearMap]
 
-/-- Exterior differentiation commutes with pullback along a continuous linear map `A`, for a form
-differentiable at `A x`. -/
+/-- Exterior differentiation commutes with pullback along a continuous linear map {lean}`A`, for a
+form differentiable at {lean}`A x`. -/
 theorem extDeriv_pullback {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
     (A : E →L[𝕜] E') {ω : E' → E' [⋀^Fin n]→L[𝕜] F} {x : E}
     (hω : DifferentiableAt 𝕜 ω (A x)) :
@@ -308,8 +319,8 @@ theorem extDeriv_pullback {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜
   rw [← extDerivWithin_univ, A.extDerivWithin_pullback uniqueDiffWithinAt_univ
     hω.differentiableWithinAt (mapsTo_univ _ _), extDerivWithin_univ]
 
-/-- Pulling back along a continuous linear map `A` a form that is differentiable and closed at
-`A x` gives a form closed at `x`. -/
+/-- Pulling back along a continuous linear map {lean}`A` a form that is differentiable and closed at
+{lean}`A x` gives a form closed at {lean}`x`. -/
 theorem extDeriv_pullback_eq_zero {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
     (A : E →L[𝕜] E') {ω : E' → E' [⋀^Fin n]→L[𝕜] F} {x : E}
     (hω : DifferentiableAt 𝕜 ω (A x)) (hdω : extDeriv ω (A x) = 0) :
@@ -318,8 +329,8 @@ theorem extDeriv_pullback_eq_zero {E' : Type*} [NormedAddCommGroup E'] [NormedSp
   ext _
   simp
 
-/-- Pulling a `C^r` form on `t` back along a continuous linear map `A` gives a `C^r` form on
-`A ⁻¹' t`. -/
+/-- Pulling a $`C^r` form on {lean}`t` back along a continuous linear map {lean}`A` gives a $`C^r`
+form on {lean}`A ⁻¹' t`. -/
 theorem _root_.TauCeti.contDiffOn_pullback_continuousLinearMap {E' : Type*}
     [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {r : WithTop ℕ∞}
     {ω : E' → E' [⋀^Fin n]→L[𝕜] F} {t : Set E'} (hω : ContDiffOn 𝕜 r ω t) (A : E →L[𝕜] E') :
@@ -328,8 +339,8 @@ theorem _root_.TauCeti.contDiffOn_pullback_continuousLinearMap {E' : Type*}
     A).contDiff.comp_contDiffOn (hω.comp A.contDiff.contDiffOn (mapsTo_preimage A t))
   exact h.congr fun x _ ↦ (ContinuousAlternatingMap.compContinuousLinearMapCLM_apply _ _).symm
 
-/-- Pulling a form that is `C^r` at `A x` back along a continuous linear map `A` gives a form that
-is `C^r` at `x`. -/
+/-- Pulling a form that is $`C^r` at {lean}`A x` back along a continuous linear map {lean}`A` gives
+a form that is $`C^r` at {lean}`x`. -/
 theorem _root_.TauCeti.contDiffAt_pullback_continuousLinearMap {E' : Type*}
     [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {r : WithTop ℕ∞}
     {ω : E' → E' [⋀^Fin n]→L[𝕜] F} (A : E →L[𝕜] E') {x : E} (hω : ContDiffAt 𝕜 r ω (A x)) :
@@ -337,8 +348,8 @@ theorem _root_.TauCeti.contDiffAt_pullback_continuousLinearMap {E' : Type*}
   (ContinuousAlternatingMap.compContinuousLinearMapCLM (ι := Fin n) (F := F)
     A).contDiff.contDiffAt.comp x (hω.comp x A.contDiff.contDiffAt)
 
-/-- Pulling a form that is differentiable at `A x` back along a continuous linear map `A` gives a
-form that is differentiable at `x`. -/
+/-- Pulling a form that is differentiable at {lean}`A x` back along a continuous linear map
+{lean}`A` gives a form that is differentiable at {lean}`x`. -/
 theorem _root_.TauCeti.differentiableAt_pullback_continuousLinearMap {E' : Type*}
     [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {ω : E' → E' [⋀^Fin n]→L[𝕜] F} (A : E →L[𝕜] E')
     {x : E} (hω : DifferentiableAt 𝕜 ω (A x)) :
@@ -375,9 +386,9 @@ end ContinuousLinearMap
 
 namespace TauCeti
 
-/-- If a two-form `ω`, whose derivative is differentiable at `x`, is closed near `x`, then so is
-each directional derivative of its derivative at `x`:
-`D²ω(u, a)(p, q) - D²ω(u, p)(a, q) + D²ω(u, q)(a, p) = 0`. -/
+/-- If a two-form {lean}`ω`, whose derivative is differentiable at {lean}`x`, is closed near
+{lean}`x`, then so is each directional derivative of its derivative at {lean}`x`:
+$`D^2\omega(u, a)(p, q) - D^2\omega(u, p)(a, q) + D^2\omega(u, q)(a, p) = 0`. -/
 theorem fderiv_fderiv_apply_sub_add_eq_zero {ω : E → E [⋀^Fin 2]→L[𝕜] F}
     (hω : DifferentiableAt 𝕜 (fderiv 𝕜 ω) x) (hdω : ∀ᶠ y in 𝓝 x, extDeriv ω y = 0)
     (u a p q : E) :

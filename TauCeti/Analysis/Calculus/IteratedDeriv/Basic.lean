@@ -14,52 +14,60 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import TauCeti.Analysis.Calculus.IteratedDeriv.Leibniz
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic lemmas on iterated derivatives
 
-This file collects general results about `iteratedDeriv`:
+This file collects general results about {name}`iteratedDeriv`:
 
-* `TauCeti.iteratedDeriv_iteratedDeriv`: iterated derivatives compose additively.
-* `TauCeti.iteratedDeriv_eqOn_of_derivative_tower`: in a finite sequence of functions linked by
-  ordinary derivatives on an open set, the iterated derivatives of the initial function agree
-  there with the later functions.
-* `TauCeti.contDiff_of_finite_derivative_tower`, `TauCeti.iteratedDeriv_eq_of_derivative_tower`,
-  `TauCeti.contDiff_of_derivative_tower`: in a finite or infinite sequence of functions linked by
-  ordinary derivatives, the iterated derivatives of the initial function are the later functions,
-  and the initial function is `C^m` or smooth.
-* `ContDiffOn.hasDerivAt_and_hasDerivAt_deriv`: a function that is `C²` on an open set has
-  derivative `deriv f` there, and `deriv f` has derivative `iteratedDeriv 2 f` there.
-* `ContDiffOn.iteratedDeriv_of_isOpen`: on an open set, the `n`-th derivative of a `C^(m + n)`
-  function is `C^m`.
-* `TauCeti.iteratedDeriv_const_pi`: the `k`-th iterated derivative of a constant-across-coordinates
-  family `ζ ↦ fun _ : α ↦ g ζ` is the constant family of `k`-th iterated derivatives.
-* `TauCeti.iteratedDerivInr`: the `k`-th iterated derivative of `f : (σ ⊕ τ → 𝕜) → F` in the
-  distinguished coordinate indexed by a unique type `τ`, together with its evaluation lemmas
-  (`TauCeti.iteratedDerivInr_apply`, `TauCeti.iteratedDerivInr_zero`,
-  `TauCeti.iteratedDerivInr_sumElim`, `TauCeti.iteratedDerivInr_const_pi`) and the
-  Fréchet-derivative step (`DifferentiableAt.iteratedDerivInr_succ_eq_fderiv`).
-* `ContDiff.hasDerivAt_iteratedDeriv`: the derivative of the `r`-th iterated derivative of a `C^n`
-  function, `r < n`, is its `(r + 1)`-th iterated derivative.
-* `ContDiff.iteratedDeriv_right`: the `i`-th iterated derivative of a `C^n` function is `C^m` for
-  `m + i ≤ n`.
-* `ContDiffOn.differentiableOn_iteratedDeriv`: on an open set, every iterated derivative of order
-  `< n` of a `C^n` function is differentiable.
-* `TauCeti.iterate_smul_deriv_smul_eqOn_of_tower`: the same tower principle for the operator
-  `g ↦ (x ↦ x • (d/dx)(x • g(x)))` in place of `d/dx`.
-* `Set.EqOn.iterate_smul_deriv_smul_of_isOpen`: the iterates of that operator respect agreement on
-  an open set.
-* `TauCeti.iterate_smul_deriv_smul_eqOn_pow_smul_iteratedDeriv`: the operator identity
-  `(x d/dx x)ⁿ = xⁿ (d/dx)ⁿ xⁿ` on `Cⁿ` functions (DLMF 13.3.29), which converts the derivative
-  formulas of the confluent hypergeometric functions stated with `(x d/dx x)ⁿ` into ordinary
-  iterated derivatives.
+* {forward}`TauCeti.iteratedDeriv_iteratedDeriv`: iterated derivatives compose additively.
+* {forward}`TauCeti.iteratedDeriv_eqOn_of_derivative_tower`: in a finite sequence of functions
+  linked by ordinary derivatives on an open set, the iterated derivatives of the initial function
+  agree there with the later functions.
+* {forward}`TauCeti.contDiff_of_finite_derivative_tower`,
+  {forward}`TauCeti.iteratedDeriv_eq_of_derivative_tower`,
+  {forward}`TauCeti.contDiff_of_derivative_tower`: in a finite or infinite sequence of functions
+  linked by ordinary derivatives, the iterated derivatives of the initial function are the later
+  functions, and the initial function is $`C^m` or smooth.
+* {forward}`ContDiffOn.hasDerivAt_and_hasDerivAt_deriv`: a function that is $`C^2` on an open set
+  has derivative $`\operatorname{deriv}(f)` there, and $`\operatorname{deriv}(f)` has derivative
+  $`\operatorname{iteratedDeriv}(2, f)` there.
+* {forward}`ContDiffOn.iteratedDeriv_of_isOpen`: on an open set, the $`n`-th derivative of a
+  $`C^{m + n}` function is $`C^m`.
+* {forward}`TauCeti.iteratedDeriv_const_pi`: the $`k`-th iterated derivative of a
+  constant-across-coordinates family $`\zeta \mapsto (\_ : \alpha) \mapsto g(\zeta)` is the constant
+  family of $`k`-th iterated derivatives.
+* {forward}`TauCeti.iteratedDerivInr`: the $`k`-th iterated derivative of
+  $`f : (\sigma \oplus \tau \to \mathbb{k}) \to F` in the distinguished coordinate indexed by a
+  unique type $`\tau`, together with its evaluation lemmas
+  ({forward}`TauCeti.iteratedDerivInr_apply`, {forward}`TauCeti.iteratedDerivInr_zero`,
+  {forward}`TauCeti.iteratedDerivInr_sumElim`, {forward}`TauCeti.iteratedDerivInr_const_pi`) and the
+  Fréchet-derivative step ({forward}`DifferentiableAt.iteratedDerivInr_succ_eq_fderiv`).
+* {forward}`ContDiff.hasDerivAt_iteratedDeriv`: the derivative of the $`r`-th iterated derivative of
+  a $`C^n` function, $`r < n`, is its $`(r + 1)`-th iterated derivative.
+* {forward}`ContDiff.iteratedDeriv_right`: the $`i`-th iterated derivative of a $`C^n` function is
+  $`C^m` for $`m + i \le n`.
+* {forward}`ContDiffOn.differentiableOn_iteratedDeriv`: on an open set, every iterated derivative of
+  order $`< n` of a $`C^n` function is differentiable.
+* {forward}`TauCeti.iterate_smul_deriv_smul_eqOn_of_tower`: the same tower principle for the
+  operator $`g \mapsto (x \mapsto x \cdot (d/dx)(x \cdot g(x)))` in place of $`d/dx`.
+* {forward}`Set.EqOn.iterate_smul_deriv_smul_of_isOpen`: the iterates of that operator respect
+  agreement on an open set.
+* {forward}`TauCeti.iterate_smul_deriv_smul_eqOn_pow_smul_iteratedDeriv`: the operator identity
+  $`(x d/dx x)^n = x^n (d/dx)^n x^n` on $`C^n` functions (DLMF 13.3.29), which converts the
+  derivative formulas of the confluent hypergeometric functions stated with $`(x d/dx x)^n` into
+  ordinary iterated derivatives.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, 13.3.29, <https://dlmf.nist.gov/13.3.E29>, for
-  the operator identity `(x d/dx x)ⁿ = xⁿ (d/dx)ⁿ xⁿ`; DLMF cites the next reference for it.
-* N. Fleury and A. Turbiner, *Polynomial relations in the Heisenberg algebra*, J. Math. Phys. 35
-  (1994), no. 11, 6144–6149, <https://doi.org/10.1063/1.530733>.
+* NIST Digital Library of Mathematical Functions, 13.3.29, {url}`https://dlmf.nist.gov/13.3.E29`,
+  for the operator identity $`(x d/dx x)^n = x^n (d/dx)^n x^n`; DLMF cites the next reference for
+  it.
+* N. Fleury and A. Turbiner, _Polynomial relations in the Heisenberg algebra_, J. Math. Phys. 35
+  (1994), no. 11, 6144–6149, {url}`https://doi.org/10.1063/1.530733`.
 -/
 
 public section
@@ -71,14 +79,14 @@ namespace TauCeti
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- The `n`-th derivative of the `k`-th derivative is the `(n + k)`-th derivative. -/
+/-- The {lean}`n`-th derivative of the {lean}`k`-th derivative is the $`(n + k)`-th derivative. -/
 theorem iteratedDeriv_iteratedDeriv (n k : ℕ) (f : 𝕜 → E) :
     iteratedDeriv n (iteratedDeriv k f) = iteratedDeriv (n + k) f := by
   simp only [iteratedDeriv_eq_iterate, Function.iterate_add_apply]
 
-/-- In a tower of functions whose first `n` members have the stated successive ordinary
-derivatives on an open set `U`, the `n`-th iterated derivative of the zeroth function agrees with
-the `n`-th function on `U`. -/
+/-- In a tower of functions whose first {lean}`n` members have the stated successive ordinary
+derivatives on an open set {lean}`U`, the {lean}`n`-th iterated derivative of the zeroth function
+agrees with the {lean}`n`-th function on {lean}`U`. -/
 theorem iteratedDeriv_eqOn_of_derivative_tower {F : ℕ → 𝕜 → E} {U : Set 𝕜} (hU : IsOpen U)
     {n : ℕ} (hF : ∀ k < n, ∀ x ∈ U, HasDerivAt (F k) (F (k + 1) x) x) :
     Set.EqOn (iteratedDeriv n (F 0)) (F n) U := by
@@ -91,8 +99,8 @@ theorem iteratedDeriv_eqOn_of_derivative_tower {F : ℕ → 𝕜 → E} {U : Set
     rw [iteratedDeriv_succ]
     exact ((hF n n.lt_succ_self x hx).congr_of_eventuallyEq h).deriv
 
-/-- A finite tower of functions up to order `m` with successive ordinary derivatives and
-continuous top level gives a `C^m` zeroth function. -/
+/-- A finite tower of functions up to order {lean}`m` with successive ordinary derivatives and
+continuous top level gives a $`C^m` zeroth function. -/
 theorem contDiff_of_finite_derivative_tower (F : ℕ → 𝕜 → E) (m : ℕ)
     (hF : ∀ k < m, ∀ x, HasDerivAt (F k) (F (k + 1) x) x) (hcont : Continuous (F m)) :
     ContDiff 𝕜 m (F 0) := by
@@ -111,8 +119,8 @@ theorem contDiff_of_finite_derivative_tower (F : ℕ → 𝕜 → E) (m : ℕ)
   · rw [hiter k hk.le]
     exact fun x ↦ (hF k hk x).differentiableAt
 
-/-- In a tower of functions with the stated successive ordinary derivatives, the `k`-th iterated
-derivative of the zeroth function is the `k`-th function. -/
+/-- In a tower of functions with the stated successive ordinary derivatives, the {lean}`k`-th
+iterated derivative of the zeroth function is the {lean}`k`-th function. -/
 theorem iteratedDeriv_eq_of_derivative_tower {F : ℕ → 𝕜 → E}
     (hF : ∀ k x, HasDerivAt (F k) (F (k + 1) x) x) (k : ℕ) : iteratedDeriv k (F 0) = F k :=
   funext fun x ↦
@@ -127,8 +135,8 @@ theorem contDiff_of_derivative_tower (F : ℕ → 𝕜 → E)
   rw [iteratedDeriv_eq_of_derivative_tower hF k]
   exact fun x ↦ (hF k x).differentiableAt
 
-/-- A function that is `C²` on an open set `s` has derivative `deriv f x` at every `x ∈ s`, and
-`deriv f` has derivative `iteratedDeriv 2 f x` there. -/
+/-- A function that is $`C^2` on an open set {lean}`s` has derivative {lean}`deriv f x` at every
+$`x \in s`, and {lean}`deriv f` has derivative {lean}`iteratedDeriv 2 f x` there. -/
 theorem _root_.ContDiffOn.hasDerivAt_and_hasDerivAt_deriv {f : 𝕜 → E} {s : Set 𝕜} {x : 𝕜}
     (hf : ContDiffOn 𝕜 2 f s) (hs : IsOpen s) (hx : x ∈ s) :
     HasDerivAt f (deriv f x) x ∧ HasDerivAt (deriv f) (iteratedDeriv 2 f x) x := by
@@ -138,7 +146,7 @@ theorem _root_.ContDiffOn.hasDerivAt_and_hasDerivAt_deriv {f : 𝕜 → E} {s : 
   exact (((hf.deriv_of_isOpen hs (m := 1) (by norm_num)).contDiffAt hxs).differentiableAt
     (by norm_num)).hasDerivAt
 
-/-- On an open set, the `n`-th derivative of a `C^(m + n)` function is `C^m`. -/
+/-- On an open set, the {lean}`n`-th derivative of a $`C^{m + n}` function is $`C^m`. -/
 theorem _root_.ContDiffOn.iteratedDeriv_of_isOpen {f : 𝕜 → E} {s : Set 𝕜} {m : ℕ∞ω} {n : ℕ}
     (hf : ContDiffOn 𝕜 (m + n) f s) (hs : IsOpen s) : ContDiffOn 𝕜 m (iteratedDeriv n f) s := by
   induction n generalizing f with
@@ -149,8 +157,9 @@ theorem _root_.ContDiffOn.iteratedDeriv_of_isOpen {f : 𝕜 → E} {s : Set 𝕜
 
 variable {σ τ F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The `k`-th iterated derivative of a constant-across-coordinates family `ζ ↦ fun _ : α ↦ g ζ`
-is the constant family of `k`-th iterated derivatives. -/
+/-- The {lean}`k`-th iterated derivative of a constant-across-coordinates family
+$`\zeta \mapsto (\_ : \alpha) \mapsto g(\zeta)` is the constant family of {lean}`k`-th iterated
+derivatives. -/
 theorem iteratedDeriv_const_pi {α : Type*} [Fintype α] (k : ℕ) (g : 𝕜 → F) (w : 𝕜) :
     iteratedDeriv k (fun ζ (_ : α) ↦ g ζ) w = fun _ ↦ iteratedDeriv k g w := by
   by_cases hα : Nonempty α
@@ -170,19 +179,19 @@ theorem iteratedDeriv_const_pi {α : Type*} [Fintype α] (k : ℕ) (g : 𝕜 →
   · funext a
     exact (hα ⟨a⟩).elim
 
-/-- The `k`-th iterated derivative of `f : (σ ⊕ τ → 𝕜) → F` in the distinguished coordinate indexed
-by the unique type `τ`. -/
+/-- The {lean}`k`-th iterated derivative of $`f : (\sigma \oplus \tau \to \mathbb{k}) \to F` in the
+distinguished coordinate indexed by the unique type {lean}`τ`. -/
 noncomputable def iteratedDerivInr [Unique τ] (k : ℕ) (f : (σ ⊕ τ → 𝕜) → F)
     (z : σ ⊕ τ → 𝕜) : F :=
   iteratedDeriv k (fun w ↦ f (Sum.elim (z ∘ Sum.inl) (fun _ ↦ w))) (z (.inr default))
 
-/-- Unfolding `TauCeti.iteratedDerivInr` at a point `z`. -/
+/-- Unfolding {name}`TauCeti.iteratedDerivInr` at a point {lean}`z`. -/
 theorem iteratedDerivInr_apply [Unique τ] (k : ℕ) (f : (σ ⊕ τ → 𝕜) → F) (z : σ ⊕ τ → 𝕜) :
     iteratedDerivInr k f z =
       iteratedDeriv k (fun w ↦ f (Sum.elim (z ∘ Sum.inl) (fun _ ↦ w))) (z (.inr default)) := by
   rw [iteratedDerivInr]
 
-/-- The `0`-th iterated derivative in the `Sum.inr` coordinate is the function itself. -/
+/-- The $`0`-th iterated derivative in the {name}`Sum.inr` coordinate is the function itself. -/
 @[simp]
 theorem iteratedDerivInr_zero [Unique τ] (f : (σ ⊕ τ → 𝕜) → F) :
     iteratedDerivInr 0 f = f := by
@@ -194,8 +203,9 @@ theorem iteratedDerivInr_zero [Unique τ] (f : (σ ⊕ τ → 𝕜) → F) :
   · rfl
   · simp [Unique.eq_default t]
 
-/-- Evaluating `iteratedDerivInr k f` at `Sum.elim x (fun _ ↦ w)` gives the `k`-th iterated
-derivative of the vertical slice `ζ ↦ f (Sum.elim x (fun _ ↦ ζ))` at `w`. -/
+/-- Evaluating {lean}`iteratedDerivInr k f` at {lean}`Sum.elim x (fun _ ↦ w)` gives the {lean}`k`-th
+iterated derivative of the vertical slice {lean}`fun ζ ↦ f (Sum.elim x (fun _ ↦ ζ))` at {lean}`w`.
+-/
 @[simp]
 theorem iteratedDerivInr_sumElim [Unique τ] (k : ℕ) (f : (σ ⊕ τ → 𝕜) → F)
     (x : σ → 𝕜) (w : 𝕜) :
@@ -203,8 +213,8 @@ theorem iteratedDerivInr_sumElim [Unique τ] (k : ℕ) (f : (σ ⊕ τ → 𝕜)
       iteratedDeriv k (fun ζ ↦ f (Sum.elim x (fun _ ↦ ζ))) w := by
   simp only [iteratedDerivInr, Sum.elim_comp_inl, Sum.elim_inr]
 
-/-- Differentiating a constant-across-coordinates family `y ↦ fun _ : α ↦ f y` in the `Sum.inr`
-coordinate commutes with forming the constant tuple. -/
+/-- Differentiating a constant-across-coordinates family {lean}`fun y (_ : α) ↦ f y` in the
+{name}`Sum.inr` coordinate commutes with forming the constant tuple. -/
 theorem iteratedDerivInr_const_pi {α : Type*} [Fintype α] [Unique τ] (k : ℕ)
     (f : (σ ⊕ τ → 𝕜) → F) (z : σ ⊕ τ → 𝕜) :
     iteratedDerivInr k (fun y (_ : α) ↦ f y) z = fun _ ↦ iteratedDerivInr k f z :=
@@ -216,14 +226,14 @@ section ContDiff
 
 variable {𝕜 F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The derivative of the `r`-th iterated derivative of a `C^n` function, `r < n`, is its
-`(r + 1)`-th iterated derivative. -/
+/-- The derivative of the {lean}`r`-th iterated derivative of a $`C^n` function, $`r < n`, is its
+$`(r + 1)`-th iterated derivative. -/
 theorem ContDiff.hasDerivAt_iteratedDeriv {f : 𝕜 → F} {n : ℕ∞ω} {r : ℕ} (hf : ContDiff 𝕜 n f)
     (hr : r < n) (x : 𝕜) : HasDerivAt (iteratedDeriv r f) (iteratedDeriv (r + 1) f x) x := by
   rw [iteratedDeriv_succ]
   exact (hf.differentiable_iteratedDeriv r hr x).hasDerivAt
 
-/-- The `i`-th iterated derivative of a `C^n` function is `C^m` when `m + i ≤ n`. -/
+/-- The {lean}`i`-th iterated derivative of a $`C^n` function is $`C^m` when $`m + i \le n`. -/
 theorem ContDiff.iteratedDeriv_right {f : 𝕜 → F} {n m : ℕ∞ω} {i : ℕ} (hf : ContDiff 𝕜 n f)
     (hmn : m + i ≤ n) : ContDiff 𝕜 m (iteratedDeriv i f) := by
   have : iteratedDeriv i f = fun x ↦ iteratedFDeriv 𝕜 i f x (fun _ ↦ 1) :=
@@ -239,9 +249,9 @@ section IteratedDerivInr
 variable {𝕜 σ τ F : Type*} [NontriviallyNormedField 𝕜] [Unique τ]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- If `TauCeti.iteratedDerivInr k f` is differentiable at `z`, then its `(k + 1)`-th derivative in
-the `Sum.inr` coordinate equals its Fréchet derivative at `z` in the unit `Sum.inr` direction
-`Sum.elim 0 (fun _ ↦ 1)`. -/
+/-- If {lean}`TauCeti.iteratedDerivInr k f` is differentiable at {lean}`z`, then its $`(k + 1)`-th
+derivative in the {name}`Sum.inr` coordinate equals its Fréchet derivative at {lean}`z` in the unit
+{name}`Sum.inr` direction {lean}`(Sum.elim 0 (fun _ ↦ 1) : σ ⊕ τ → 𝕜)`. -/
 theorem DifferentiableAt.iteratedDerivInr_succ_eq_fderiv [Finite σ] {f : (σ ⊕ τ → 𝕜) → F} {k : ℕ}
     {z : σ ⊕ τ → 𝕜} (hf : DifferentiableAt 𝕜 (TauCeti.iteratedDerivInr k f) z) :
     TauCeti.iteratedDerivInr (k + 1) f z =
@@ -266,8 +276,8 @@ theorem DifferentiableAt.iteratedDerivInr_succ_eq_fderiv [Finite σ] {f : (σ �
 
 end IteratedDerivInr
 
-/-- On an open set `s`, every iterated derivative of order `< n` of a `C^n` function is
-differentiable on `s`. -/
+/-- On an open set {lean}`s`, every iterated derivative of order $`< n` of a $`C^n` function is
+differentiable on {lean}`s`. -/
 theorem ContDiffOn.differentiableOn_iteratedDeriv {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f : 𝕜 → E} {s : Set 𝕜} {n : ℕ∞ω} {m : ℕ}
     (hf : ContDiffOn 𝕜 n f s) (hmn : m < n) (hs : IsOpen s) :
@@ -275,10 +285,10 @@ theorem ContDiffOn.differentiableOn_iteratedDeriv {𝕜 E : Type*} [Nontrivially
   (hf.differentiableOn_iteratedDerivWithin hmn hs.uniqueDiffOn).congr
     fun _ hz ↦ (iteratedDerivWithin_of_isOpen hs hz).symm
 
-/-- In a tower of functions linked on an open set `U` by the operator
-`g ↦ (x ↦ x • (d/dx)(x • g(x)))`, so that it sends each of the first `n` members to the next one
-on `U`, the `n`-th iterate of the operator applied to the zeroth function agrees with the `n`-th
-function on `U`. -/
+/-- In a tower of functions linked on an open set {lean}`U` by the operator
+$`g \mapsto (x \mapsto x \cdot (d/dx)(x \cdot g(x)))`, so that it sends each of the first {lean}`n`
+members to the next one on {lean}`U`, the {lean}`n`-th iterate of the operator applied to the zeroth
+function agrees with the {lean}`n`-th function on {lean}`U`. -/
 theorem TauCeti.iterate_smul_deriv_smul_eqOn_of_tower {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : ℕ → 𝕜 → E} {U : Set 𝕜} (hU : IsOpen U)
     {n : ℕ} (hF : ∀ k < n, ∀ x ∈ U, x • deriv (fun t ↦ t • F k t) x = F (k + 1) x) :
@@ -294,8 +304,8 @@ theorem TauCeti.iterate_smul_deriv_smul_eqOn_of_tower {𝕜 E : Type*} [Nontrivi
     rw [Function.iterate_succ_apply', h.deriv_eq]
     exact hF n n.lt_succ_self x hx
 
-/-- The iterates of the operator `g ↦ (x ↦ x • (d/dx)(x • g(x)))` applied to two functions that
-agree on an open set `U` agree on `U`. -/
+/-- The iterates of the operator $`g \mapsto (x \mapsto x \cdot (d/dx)(x \cdot g(x)))` applied to
+two functions that agree on an open set {lean}`U` agree on {lean}`U`. -/
 theorem Set.EqOn.iterate_smul_deriv_smul_of_isOpen {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f g : 𝕜 → E} {U : Set 𝕜} (hfg : Set.EqOn f g U)
     (hU : IsOpen U) (n : ℕ) :
@@ -312,9 +322,10 @@ theorem Set.EqOn.iterate_smul_deriv_smul_of_isOpen {𝕜 E : Type*} [Nontriviall
     filter_upwards [hU.mem_nhds hx] with t ht
     rw [ih ht]
 
-/-- **The operator identity** `(x d/dx x)ⁿ = xⁿ (d/dx)ⁿ xⁿ` (DLMF 13.3.29): on an open set `U`
-where `f` is `Cⁿ`, the `n`-th iterate of `g ↦ (x ↦ x • (d/dx)(x • g(x)))` applied to `f` is
-`x ↦ xⁿ • (d/dx)ⁿ (xⁿ • f(x))`. -/
+/-- *The operator identity* $`(x d/dx x)^n = x^n (d/dx)^n x^n` (DLMF 13.3.29): on an open set
+{lean}`U` where {lean}`f` is $`C^n`, the {lean}`n`-th iterate of
+$`g \mapsto (x \mapsto x \cdot (d/dx)(x \cdot g(x)))` applied to {lean}`f` is
+$`x \mapsto x^n \cdot (d/dx)^n (x^n \cdot f(x))`. -/
 theorem TauCeti.iterate_smul_deriv_smul_eqOn_pow_smul_iteratedDeriv {𝕜 E : Type*}
     [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f : 𝕜 → E}
     {U : Set 𝕜} (hU : IsOpen U) {n : ℕ} (hf : ContDiffOn 𝕜 n f U) :

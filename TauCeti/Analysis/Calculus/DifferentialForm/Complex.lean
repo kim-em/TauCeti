@@ -8,14 +8,18 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import TauCeti.Analysis.Calculus.DifferentialForm.Basic
 import TauCeti.Analysis.Calculus.FDeriv.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The complex `1`-form `dz`
+# The complex $`1`-form $`dz`
 
-This file defines `TauCeti.dzForm`, the complex-valued real `1`-form `dz` on `ℂ`, so that a complex
-function `g` gives the `1`-form `g dz`, and computes the exterior derivative of `g dz`:
-`d(g dz)(v, w) = dg(v) w - dg(w) v` (`TauCeti.extDeriv_smul_dzForm_apply`). In particular `g dz` is
-closed where `g` is complex differentiable (`DifferentiableAt.extDeriv_smul_dzForm`).
+This file defines {forward}`TauCeti.dzForm`, the complex-valued real $`1`-form $`dz` on
+$`\mathbb{C}`, so that a complex function $`g` gives the $`1`-form $`g\,dz`, and computes the
+exterior derivative of $`g\,dz`: $`d(g\,dz)(v, w) = dg(v)\,w - dg(w)\,v`
+({forward}`TauCeti.extDeriv_smul_dzForm_apply`). In particular $`g\,dz` is closed where $`g` is
+complex differentiable ({forward}`DifferentiableAt.extDeriv_smul_dzForm`).
 -/
 
 public section
@@ -24,8 +28,10 @@ noncomputable section
 
 namespace TauCeti
 
-/-- The complex-valued real `1`-form `dz` on `ℂ`: the identity of `ℂ`, as a real linear map. A
-complex function `g` gives the `1`-form `g dz`, written `fun z ↦ g z • dzForm`. -/
+/-- The complex-valued real $`1`-form $`dz` on $`\mathbb{C}`: the identity of $`\mathbb{C}`, as a
+real linear map. A complex function $`g` gives the $`1`-form $`g\,dz`, written
+$`z \mapsto g(z) \cdot \operatorname{dzForm}`.
+-/
 def dzForm : ℂ [⋀^Fin 1]→L[ℝ] ℂ :=
   ContinuousAlternatingMap.ofSubsingleton ℝ ℂ ℂ (0 : Fin 1) (ContinuousLinearMap.id ℝ ℂ)
 
@@ -33,8 +39,9 @@ def dzForm : ℂ [⋀^Fin 1]→L[ℝ] ℂ :=
 theorem dzForm_apply (v : Fin 1 → ℂ) : dzForm v = v 0 := by
   simp [dzForm]
 
-/-- The exterior derivative of `g dz` on a pair of vectors: `d(g dz)(v, w) = dg(v) w - dg(w) v`.
-Both sides vanish when `g` is not real differentiable at `z`. -/
+/-- The exterior derivative of $`g\,dz` on a pair of vectors:
+$`d(g\,dz)(v, w) = dg(v)\,w - dg(w)\,v`. Both sides vanish when {lean}`g` is not real differentiable
+at {lean}`z`. -/
 theorem extDeriv_smul_dzForm_apply (g : ℂ → ℂ) (z v w : ℂ) :
     extDeriv (fun y ↦ g y • dzForm) z ![v, w] = fderiv ℝ g z v * w - fderiv ℝ g z w * v := by
   by_cases hg : DifferentiableAt ℝ g z
@@ -44,7 +51,8 @@ theorem extDeriv_smul_dzForm_apply (g : ℂ → ℂ) (z v w : ℂ) :
       hg (by simpa using h.continuousAlternatingMap_apply_const fun _ ↦ (1 : ℂ))
     simp [extDeriv_zero_of_not_differentiableAt hφ, fderiv_zero_of_not_differentiableAt hg]
 
-/-- A `1`-form `g dz` with `g` complex differentiable at `z` is closed at `z`. -/
+/-- A $`1`-form $`g\,dz` with {lean}`g` complex differentiable at {lean}`z` is closed at {lean}`z`.
+-/
 theorem _root_.DifferentiableAt.extDeriv_smul_dzForm {g : ℂ → ℂ} {z : ℂ}
     (hg : DifferentiableAt ℂ g z) : extDeriv (fun y ↦ g y • dzForm) z = 0 := by
   ext v

@@ -7,18 +7,22 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 public import Mathlib.Analysis.Calculus.DSlope
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divided differences of polynomials
 
-The divided difference of a polynomial `p = ∑ₙ cₙ Xⁿ` is the polynomial
-`Dp(a, b) = ∑ₙ cₙ ∑_{k < n} aᵏ bⁿ⁻¹⁻ᵏ` in the two points, whose coefficient of `aⁱ bʲ` is
-`c_{i+j+1}`. It is the difference quotient `(p(b) - p(a)) / (b - a)` off the diagonal and the
-derivative `p'(a)` on it, so it is Mathlib's `dslope` of the evaluation map.
+The divided difference of a polynomial $`p = \sum_n c_n X^n` is the polynomial
+$`Dp(a, b) = \sum_n c_n \sum_{k < n} a^k b^{n-1-k}` in the two points, whose coefficient of
+$`a^i b^j` is $`c_{i+j+1}`. It is the difference quotient $`(p(b) - p(a)) / (b - a)` off the
+diagonal and the derivative $`p'(a)` on it, so it is Mathlib's {name}`dslope` of the evaluation map.
 
 ## Main results
 
-* `Polynomial.dslope_eval_eq_sum`: `dslope (p.eval ·) a b = ∑ₙ cₙ ∑_{k < n} aᵏ bⁿ⁻¹⁻ᵏ`.
+* {forward}`Polynomial.dslope_eval_eq_sum`:
+  $`\operatorname{dslope}(p, a, b) = \sum_n c_n \sum_{k < n} a^k b^{n-1-k}`.
 -/
 
 public section
@@ -29,8 +33,9 @@ namespace Polynomial
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
-/-- The divided difference of a polynomial is the polynomial `∑ₙ cₙ ∑_{k < n} aᵏ bⁿ⁻¹⁻ᵏ` in the
-two points: on the diagonal both sides are `p'(a)`, and off it both are the difference quotient. -/
+/-- The divided difference of a polynomial is the polynomial
+$`\sum_n c_n \sum_{k < n} a^k b^{n-1-k}` in the two points: on the diagonal both sides are $`p'(a)`,
+and off it both are the difference quotient. -/
 theorem dslope_eval_eq_sum (p : 𝕜[X]) (a b : 𝕜) :
     dslope (fun x ↦ p.eval x) a b =
       p.sum fun n c ↦ c * ∑ k ∈ range n, a ^ k * b ^ (n - 1 - k) := by

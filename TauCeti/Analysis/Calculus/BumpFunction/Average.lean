@@ -8,31 +8,34 @@ module
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 
 import TauCeti.Analysis.Calculus.BumpFunction.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized bump averages
 
 This file defines averaging against a normalized smooth bump for a strongly continuous family of
-`𝕜`-linear isometries of a normed space, indexed by a finite-dimensional real normed space. The
-resulting `𝕜`-linear operator is a contraction, commutes with continuous linear maps that intertwine
-the isometry families, and converges strongly to the value of the family at zero as the bump radius
-shrinks to zero. The family may be given in any type of bundled linear isometries, such as linear
-isometry equivalences.
+$`\mathbb{k}`-linear isometries of a normed space, indexed by a finite-dimensional real normed
+space. The resulting $`\mathbb{k}`-linear operator is a contraction, commutes with continuous linear
+maps that intertwine the isometry families, and converges strongly to the value of the family at
+zero as the bump radius shrinks to zero. The family may be given in any type of bundled linear
+isometries, such as linear isometry equivalences.
 
 ## Main declarations
 
-* `TauCeti.normedBumpAverageL`: normalized-bump averaging for a strongly continuous family of
-  linear isometries on a normed space.
-* `TauCeti.normedBumpAverageL_comm`: an intertwining continuous linear map commutes with
+* {forward}`TauCeti.normedBumpAverageL`: normalized-bump averaging for a strongly continuous family
+  of linear isometries on a normed space.
+* {forward}`TauCeti.normedBumpAverageL_comm`: an intertwining continuous linear map commutes with
   normalized-bump averaging.
-* `TauCeti.norm_normedBumpAverageL_le_one`: normalized-bump averaging is a contraction.
-* `TauCeti.tendsto_normedBumpAverageL`: normalized-bump averages converge strongly as their radii
-  shrink to zero.
+* {forward}`TauCeti.norm_normedBumpAverageL_le_one`: normalized-bump averaging is a contraction.
+* {forward}`TauCeti.tendsto_normedBumpAverageL`: normalized-bump averages converge strongly as their
+  radii shrink to zero.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, Chapter 5, §5.3.1; H. Brezis,
-*Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Proposition 4.21.
+L. C. Evans, _Partial Differential Equations_, Chapter 5, §5.3.1; H. Brezis,
+_Functional Analysis, Sobolev Spaces and Partial Differential Equations_, Proposition 4.21.
 -/
 
 public section
@@ -57,9 +60,9 @@ private theorem integrable_normed_smul_neg (phi : ContDiffBump (0 : E)) (mu : Me
 
 /-- Averaging a strongly continuous family of linear isometries against the normalized form of a
 smooth bump centred at zero, as a continuous linear operator. The continuity hypothesis makes the
-compactly supported integrand Bochner integrable. As with `MeasureTheory.average`, completeness is
-needed only for the integral to have its usual value, and is therefore assumed by the convergence
-theorem rather than this definition. -/
+compactly supported integrand Bochner integrable. As with {name}`MeasureTheory.average`,
+completeness is needed only for the integral to have its usual value, and is therefore assumed by
+the convergence theorem rather than this definition. -/
 def normedBumpAverageL (phi : ContDiffBump (0 : E)) (mu : Measure E)
     [IsLocallyFiniteMeasure mu] [mu.IsOpenPosMeasure] (T : E → 𝓕)
     (hT : ∀ f, Continuous fun h ↦ T h f) : F →L[𝕜] F :=
@@ -76,7 +79,7 @@ def normedBumpAverageL (phi : ContDiffBump (0 : E)) (mu : Measure E)
           rw [norm_smul, Real.norm_of_nonneg (phi.nonneg_normed t), norm_map]
       _ = 1 * ‖f‖ := by rw [integral_mul_const, phi.integral_normed]
 
-/-- The defining Bochner-integral formula for `normedBumpAverageL`. -/
+/-- The defining Bochner-integral formula for {name}`normedBumpAverageL`. -/
 theorem normedBumpAverageL_apply (phi : ContDiffBump (0 : E))
     (mu : Measure E) [IsLocallyFiniteMeasure mu] [mu.IsOpenPosMeasure] (T : E → 𝓕)
     (hT : ∀ f, Continuous fun h ↦ T h f) (f : F) :

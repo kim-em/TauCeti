@@ -10,74 +10,81 @@ public import TauCeti.Analysis.Calculus.ContinuousLinearMapInverse
 public import Mathlib.Analysis.Normed.Module.ContinuousInverse
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The inverse function theorem with a `C^n` inverse on a whole open set
+# The inverse function theorem with a $`C^n` inverse on a whole open set
 
-Mathlib's `ContDiffAt.toOpenPartialHomeomorph` turns a `C^n` map with invertible derivative at a
-point into an `OpenPartialHomeomorph`, but `ContDiffAt.to_localInverse` only produces a `C^n`
-inverse *at the image point*: `OpenPartialHomeomorph.contDiffAt_symm` needs an invertible
-derivative at the point one inverts around, and invertibility is assumed at the base point alone.
-Building a partial diffeomorphism of manifolds, or comparing two implicit-function charts of a
-level set, needs more: the inverse has to be `C^n` on the whole target.
+Mathlib's {name}`ContDiffAt.toOpenPartialHomeomorph` turns a $`C^n` map with invertible derivative
+at a point into an {name}`OpenPartialHomeomorph`, but {name}`ContDiffAt.to_localInverse` only
+produces a $`C^n` inverse _at the image point_: {name}`OpenPartialHomeomorph.contDiffAt_symm` needs
+an invertible derivative at the point one inverts around, and invertibility is assumed at the base
+point alone. Building a partial diffeomorphism of manifolds, or comparing two implicit-function
+charts of a level set, needs more: the inverse has to be $`C^n` on the whole target.
 
 The invertibility does in fact persist. Mathlib's construction goes through
-`ApproximatesLinearOn`: the source of the homeomorphism is an open set on which the map
-approximates its derivative `L` at the base point with a constant `c` strictly below `‖L⁻¹‖⁻¹`.
-On such a set every Fréchet derivative of the map is within `c` of `L` in norm, hence is still
-invertible by `ContinuousLinearMap.isInvertible_of_norm_sub_le_half`. This file extracts that
-estimate and runs Mathlib's smooth inverse function theorem at every point of the target.
+{name}`ApproximatesLinearOn`: the source of the homeomorphism is an open set on which the map
+approximates its derivative $`L` at the base point with a constant $`c` strictly below
+$`\|L^{-1}\|^{-1}`. On such a set every Fréchet derivative of the map is within $`c` of $`L` in
+norm, hence is still invertible by {name}`ContinuousLinearMap.isInvertible_of_norm_sub_le_half`.
+This file extracts that estimate and runs Mathlib's smooth inverse function theorem at every point
+of the target.
 
-Two forms are given. The first is about Mathlib's own homeomorphism, over an arbitrary
-nontrivially normed field: strict differentiability alone makes derivative invertibility persist,
-while inverse `C^n` regularity also assumes the corresponding `C^n` regularity of the map. It is
-the form a consumer that cannot choose its homeomorphism — such as the implicit-function chart of
-a level set — needs. The second packages the classical statement over `ℝ` or `ℂ`: a `C^n` map with
-invertible derivative at a point of an open set `s` restricts to an `OpenPartialHomeomorph` inside
-`s` whose inverse is `C^n` on its target.
+Two forms are given. The first is about Mathlib's own homeomorphism, over an arbitrary nontrivially
+normed field: strict differentiability alone makes derivative invertibility persist, while inverse
+$`C^n` regularity also assumes the corresponding $`C^n` regularity of the map. It is the form a
+consumer that cannot choose its homeomorphism — such as the implicit-function chart of a level set —
+needs. The second packages the classical statement over $`\mathbb{R}` or $`\mathbb{C}`: a $`C^n` map
+with invertible derivative at a point of an open set $`s` restricts to an
+{name}`OpenPartialHomeomorph` inside $`s` whose inverse is $`C^n` on its target.
 
 ## Main results
 
-* `ApproximatesLinearOn.norm_sub_le_of_hasFDerivAt`: on a set where `f` approximates `L` with
-  constant `c`, every derivative of `f` at an interior point is within `c` of `L`.
-* `HasStrictFDerivAt.exists_mem_nhds_injOn`: a map with an invertible strict derivative at a point
-  is injective near it, without completeness.
-* `ContDiffAt.exists_mem_nhds_injOn`: hence a `C¹` map over `ℝ` or `ℂ` with invertible derivative
-  at a point is injective near it.
-* `HasStrictFDerivAt.approximatesLinearOn_toOpenPartialHomeomorph_source`: the source of the
-  inverse function theorem's homeomorphism carries the approximation estimate its construction
+* {forward}`ApproximatesLinearOn.norm_sub_le_of_hasFDerivAt`: on a set where $`f` approximates $`L`
+  with constant $`c`, every derivative of $`f` at an interior point is within $`c` of $`L`.
+* {forward}`HasStrictFDerivAt.exists_mem_nhds_injOn`: a map with an invertible strict derivative at
+  a point is injective near it, without completeness.
+* {forward}`ContDiffAt.exists_mem_nhds_injOn`: hence a $`C^1` map over $`\mathbb{R}` or
+  $`\mathbb{C}` with invertible derivative at a point is injective near it.
+* {forward}`HasStrictFDerivAt.approximatesLinearOn_toOpenPartialHomeomorph_source`: the source of
+  the inverse function theorem's homeomorphism carries the approximation estimate its construction
   chose.
-* `HasStrictFDerivAt.isInvertible_of_mem_toOpenPartialHomeomorph_source`: hence the derivative of
-  `f` is invertible at every point of that source, not only at the base point.
-* `HasStrictFDerivAt.contDiffAt_toOpenPartialHomeomorph_symm` and
-  `HasStrictFDerivAt.contDiffOn_toOpenPartialHomeomorph_symm`: the local inverse is `C^n` at every
-  point of the target, and hence on the target.
-* `OpenPartialHomeomorph.contDiffOn_symm_inter_preimage`: inverse regularity on the part of the
-  target corresponding to an open portion of the source.
-* `OpenPartialHomeomorph.contDiffOn_symm_of_isInvertible_fderiv`: a `C^n` open partial
+* {forward}`HasStrictFDerivAt.isInvertible_of_mem_toOpenPartialHomeomorph_source`: hence the
+  derivative of $`f` is invertible at every point of that source, not only at the base point.
+* {forward}`HasStrictFDerivAt.contDiffAt_toOpenPartialHomeomorph_symm` and
+  {forward}`HasStrictFDerivAt.contDiffOn_toOpenPartialHomeomorph_symm`: the local inverse is $`C^n`
+  at every point of the target, and hence on the target.
+* {forward}`OpenPartialHomeomorph.contDiffOn_symm_inter_preimage`: inverse regularity on the part of
+  the target corresponding to an open portion of the source.
+* {forward}`OpenPartialHomeomorph.contDiffOn_symm_of_isInvertible_fderiv`: a $`C^n` open partial
   homeomorphism from a complete normed space whose derivative is invertible on its source has a
-  `C^n` inverse on its target.
-* `ApproximatesLinearOn.contDiffOn_toOpenPartialHomeomorph_symm`: the same for the homeomorphism
-  of a `C^n` map approximating `L` on an open set with a constant less than `‖L⁻¹‖⁻¹`.
-* `TauCeti.ContDiffOn.exists_openPartialHomeomorph`: a `C^n` map (`1 ≤ n`) on an open set with
-  invertible derivative at a point restricts to an `OpenPartialHomeomorph` around that point whose
-  inverse is `C^n` on the whole target.
-* `ContDiffOn.exists_openPartialHomeomorph_prodMk`: the same for a fibre-preserving map
-  `(p, z) ↦ (p, φ p z)` whose partial derivative in the fibre is invertible at a point.
-* `ContDiffOn.exists_openPartialHomeomorph_fderiv_symm_apply_eq`: the same local inverse
-  carries differential identities `dg_z (u i) = v i (g z)` over to `d(g⁻¹)_y (v i y) = u i`.
-* `ContDiffOn.exists_openPartialHomeomorph_comp_fderiv_eq`: the local normal form of an
-  immersion. A `C^n` map `f` whose derivative `A` at a point has a continuous left inverse is
-  `Θ ∘ A` for a `C^n` change of variables `Θ` with `C^n` inverse and derivative the identity at
-  the image point of `A`.
-* `Set.MapsTo.interior_of_contDiffOn`: a `C¹` map with invertible derivative on the interior of
-  `s` and mapping `s` into `t` maps `interior s` into `interior t`.
-* `TauCeti.exists_contDiffAt_graph_of_isInvertible`: a disc `z ↦ (a z, b z)` whose second
-  component has invertible derivative at `z₀` is, near `z₀`, the graph of a map `C^n` at `b z₀`.
+  $`C^n` inverse on its target.
+* {forward}`ApproximatesLinearOn.contDiffOn_toOpenPartialHomeomorph_symm`: the same for the
+  homeomorphism of a $`C^n` map approximating $`L` on an open set with a constant less than
+  $`\|L^{-1}\|^{-1}`.
+* {forward}`TauCeti.ContDiffOn.exists_openPartialHomeomorph`: a $`C^n` map ($`1 \le n`) on an open
+  set with invertible derivative at a point restricts to an {name}`OpenPartialHomeomorph` around
+  that point whose inverse is $`C^n` on the whole target.
+* {forward}`ContDiffOn.exists_openPartialHomeomorph_prodMk`: the same for a fibre-preserving map
+  $`(p, z) \mapsto (p, \varphi p z)` whose partial derivative in the fibre is invertible at a point.
+* {forward}`ContDiffOn.exists_openPartialHomeomorph_fderiv_symm_apply_eq`: the same local inverse
+  carries differential identities $`dg_z(u(i)) = v(i, g(z))` over to $`d(g^{-1})_y (v i y) = u i`.
+* {forward}`ContDiffOn.exists_openPartialHomeomorph_comp_fderiv_eq`: the local normal form of an
+  immersion. A $`C^n` map $`f` whose derivative $`A` at a point has a continuous left inverse is
+  $`\Theta \circ A` for a $`C^n` change of variables $`\Theta` with $`C^n` inverse and derivative
+  the identity at the image point of $`A`.
+* {forward}`Set.MapsTo.interior_of_contDiffOn`: a $`C^1` map with invertible derivative on the
+  interior of $`s` and mapping $`s` into $`t` maps $`\operatorname{interior}(s)` into
+  $`\operatorname{interior}(t)`.
+* {forward}`TauCeti.exists_contDiffAt_graph_of_isInvertible`: a disc $`z \mapsto (a z, b z)` whose
+  second component has invertible derivative at $`z_0` is, near $`z_0`, the graph of a map $`C^n` at
+  $`b z_0`.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS Colloquium
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS Colloquium
   Publications 52, 2012, Appendix A.3.
 -/
 
@@ -94,8 +101,9 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
 variable [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 variable [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- On a set on which `f` approximates the continuous linear map `L` with constant `c`, every
-Fréchet derivative of `f` at an interior point is within `c` of `L` in operator norm. -/
+/-- On a set on which {lean}`f` approximates the continuous linear map {lean}`L` with constant
+{lean}`c`, every Fréchet derivative of {lean}`f` at an interior point is within {lean}`c` of
+{lean}`L` in operator norm. -/
 theorem ApproximatesLinearOn.norm_sub_le_of_hasFDerivAt {f : E → F} {L A : E →L[𝕜] F} {s : Set E}
     {c : ℝ≥0} (hf : ApproximatesLinearOn f L s c) {x : E} (hs : s ∈ 𝓝 x)
     (hA : HasFDerivAt f A x) : ‖A - L‖ ≤ c := by
@@ -103,9 +111,9 @@ theorem ApproximatesLinearOn.norm_sub_le_of_hasFDerivAt {f : E → F} {L A : E �
 
 namespace HasStrictFDerivAt
 
-/-- **Local injectivity from a strict derivative.** A map whose strict derivative at `a` is a
-continuous linear equivalence is injective on a neighbourhood of `a`; no completeness is needed,
-since `ApproximatesLinearOn.injOn` only uses the approximation estimate. -/
+/-- *Local injectivity from a strict derivative.* A map whose strict derivative at {lean}`a` is a
+continuous linear equivalence is injective on a neighbourhood of {lean}`a`; no completeness is
+needed, since {name}`ApproximatesLinearOn.injOn` only uses the approximation estimate. -/
 theorem exists_mem_nhds_injOn {f : E → F} {L : E ≃L[𝕜] F} {a : E}
     (hf : HasStrictFDerivAt f (L : E →L[𝕜] F) a) : ∃ s ∈ 𝓝 a, InjOn f s := by
   obtain ⟨s, has, hso, happ⟩ := hf.approximates_deriv_on_open_nhds
@@ -114,8 +122,9 @@ theorem exists_mem_nhds_injOn {f : E → F} {L : E ≃L[𝕜] F} {a : E}
 
 variable [CompleteSpace E] {f : E → F} {L : E ≃L[𝕜] F} {a : E}
 
-/-- On the source of the homeomorphism built by the inverse function theorem, `f` approximates its
-derivative at the base point with the constant `‖L⁻¹‖⁻¹ / 2` that the construction chose. -/
+/-- On the source of the homeomorphism built by the inverse function theorem, {lean}`f` approximates
+its derivative at the base point with the constant $`\|L^{-1}\|^{-1} / 2` that the construction
+chose. -/
 theorem approximatesLinearOn_toOpenPartialHomeomorph_source
     (hf : HasStrictFDerivAt f (L : E →L[𝕜] F) a) :
     ApproximatesLinearOn f (L : E →L[𝕜] F) (hf.toOpenPartialHomeomorph f).source
@@ -124,9 +133,9 @@ theorem approximatesLinearOn_toOpenPartialHomeomorph_source
   convert h using 1
   exact ApproximatesLinearOn.toOpenPartialHomeomorph_source ..
 
-/-- **The derivative of `f` is invertible throughout the inverse-function neighbourhood.**
+/-- *The derivative of {lean}`f` is invertible throughout the inverse-function neighbourhood.*
 Invertibility of the derivative is assumed at the base point only, but it propagates to every
-point of the source of `HasStrictFDerivAt.toOpenPartialHomeomorph`. -/
+point of the source of {name}`HasStrictFDerivAt.toOpenPartialHomeomorph`. -/
 theorem isInvertible_of_mem_toOpenPartialHomeomorph_source
     (hf : HasStrictFDerivAt f (L : E →L[𝕜] F) a) {x : E}
     (hx : x ∈ (hf.toOpenPartialHomeomorph f).source) {A : E →L[𝕜] F} (hA : HasFDerivAt f A x) :
@@ -136,10 +145,10 @@ theorem isInvertible_of_mem_toOpenPartialHomeomorph_source
     ((hf.toOpenPartialHomeomorph f).open_source.mem_nhds hx) hA
   rwa [← NNReal.coe_le_coe, coe_nnNorm]
 
-/-- **The local inverse of the inverse function theorem is `C^n` at every point of its target.**
+/-- *The local inverse of the inverse function theorem is $`C^n` at every point of its target.*
 The original inverse-function hypotheses provide an invertible derivative only at the base point.
 Here we prove the missing invertibility throughout the constructed source, then apply Mathlib's
-`OpenPartialHomeomorph.contDiffAt_symm` pointwise on the target. -/
+{name}`OpenPartialHomeomorph.contDiffAt_symm` pointwise on the target. -/
 theorem contDiffAt_toOpenPartialHomeomorph_symm {n : ℕ∞ω}
     (hf : HasStrictFDerivAt f (L : E →L[𝕜] F) a) {y : F}
     (hy : y ∈ (hf.toOpenPartialHomeomorph f).target)
@@ -157,8 +166,9 @@ theorem contDiffAt_toOpenPartialHomeomorph_symm {n : ℕ∞ω}
   · simpa [hA'] using hA
   · simpa using hcont
 
-/-- **The inverse function theorem produces a `C^n` inverse.** If `f` is `C^n` on the source of the
-homeomorphism built by the inverse function theorem, then the inverse is `C^n` on the target. -/
+/-- *The inverse function theorem produces a $`C^n` inverse.* If {lean}`f` is $`C^n` on the source
+of the homeomorphism built by the inverse function theorem, then the inverse is $`C^n` on the
+target. -/
 theorem contDiffOn_toOpenPartialHomeomorph_symm {n : ℕ∞ω}
     (hf : HasStrictFDerivAt f (L : E →L[𝕜] F) a)
     (hcont : ContDiffOn 𝕜 n f (hf.toOpenPartialHomeomorph f).source) :
@@ -177,8 +187,9 @@ section LocalInjectivity
 variable {𝕂 E F : Type*} [RCLike 𝕂] [NormedAddCommGroup E] [NormedSpace 𝕂 E]
   [NormedAddCommGroup F] [NormedSpace 𝕂 F]
 
-/-- **Local injectivity of a `C¹` map.** A map that is `C^n`, `n ≠ 0`, at `a` over `ℝ` or `ℂ`,
-with invertible derivative at `a`, is injective on a neighbourhood of `a`. -/
+/-- *Local injectivity of a $`C^1` map.* A map that is $`C^n`, $`n \ne 0`, at {lean}`a` over
+$`\mathbb{R}` or $`\mathbb{C}`, with invertible derivative at {lean}`a`, is injective on a
+neighbourhood of {lean}`a`. -/
 theorem ContDiffAt.exists_mem_nhds_injOn {n : WithTop ℕ∞} {f : E → F} {a : E}
     (hf : ContDiffAt 𝕂 n f a) (hn : n ≠ 0) (hf' : (fderiv 𝕂 f a).IsInvertible) :
     ∃ s ∈ 𝓝 a, InjOn f s := by
@@ -192,8 +203,8 @@ section ContDiffInverse
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- A `C^n` open partial homeomorphism of a complete normed space whose derivative is invertible at
-every point of its source has a `C^n` inverse on its target. -/
+/-- A $`C^n` open partial homeomorphism of a complete normed space whose derivative is invertible at
+every point of its source has a $`C^n` inverse on its target. -/
 theorem OpenPartialHomeomorph.contDiffOn_symm_of_isInvertible_fderiv [CompleteSpace E] {n : ℕ∞ω}
     (ψ : OpenPartialHomeomorph E F) (hψ : ContDiffOn 𝕜 n ψ ψ.source)
     (hinv : ∀ x ∈ ψ.source, (fderiv 𝕜 ψ x).IsInvertible) :
@@ -225,9 +236,9 @@ theorem OpenPartialHomeomorph.contDiffOn_symm_inter_preimage [CompleteSpace E] {
   simpa only [ψ.restr_symm_apply, ψ.restr_target, hs.interior_eq] using
     (ψ.restr s).contDiffOn_symm_of_isInvertible_fderiv hC hInv
 
-/-- A map that is `C^n` on an open set `s` and approximates a continuous linear equivalence `L`
-there with a constant less than `‖L⁻¹‖⁻¹` restricts to an open partial homeomorphism with source
-`s` whose inverse is `C^n` on its target. -/
+/-- A map that is $`C^n` on an open set {lean}`s` and approximates a continuous linear equivalence
+{lean}`L` there with a constant less than $`\|L^{-1}\|^{-1}` restricts to an open partial
+homeomorphism with source {lean}`s` whose inverse is $`C^n` on its target. -/
 theorem ApproximatesLinearOn.contDiffOn_toOpenPartialHomeomorph_symm [CompleteSpace E]
     {n : ℕ∞ω} {f : E → F} {L : E ≃L[𝕜] F} {s : Set E} {c : ℝ≥0}
     (hf : ApproximatesLinearOn f (L : E →L[𝕜] F) s c)
@@ -256,10 +267,10 @@ variable {𝕂 : Type*} [RCLike 𝕂]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕂 F]
   {n : WithTop ℕ∞} {g : E → F} {s : Set E} {a : E}
 
-/-- **The inverse function theorem, with a `C^n` inverse on the whole target.** A map which is
-`C^n` on an open set `s`, with `1 ≤ n`, and whose derivative at `a ∈ s` is a continuous linear
-equivalence, coincides on a neighbourhood of `a` with an `OpenPartialHomeomorph` whose source is
-contained in `s` and whose inverse is `C^n` on its target. -/
+/-- *The inverse function theorem, with a $`C^n` inverse on the whole target.* A map which is $`C^n`
+on an open set {lean}`s`, with $`1 \le n`, and whose derivative at $`a \in s` is a continuous linear
+equivalence, coincides on a neighbourhood of {lean}`a` with an {name}`OpenPartialHomeomorph` whose
+source is contained in {lean}`s` and whose inverse is $`C^n` on its target. -/
 theorem ContDiffOn.exists_openPartialHomeomorph
     (hg : ContDiffOn 𝕂 n g s) (hs : IsOpen s) (ha : a ∈ s) (hn : 1 ≤ n)
     {e : E ≃L[𝕂] F} (he : (e : E →L[𝕂] F) = fderiv 𝕂 g a) :
@@ -275,11 +286,12 @@ theorem ContDiffOn.exists_openPartialHomeomorph
   intro w hw
   exact (hstrict.contDiffAt_toOpenPartialHomeomorph_symm hw.1 (hgAt _ hw.2)).contDiffWithinAt
 
-/-- **The inverse function theorem for a fibre-preserving map.** If `uncurry φ` is `C^n`, with
-`1 ≤ n`, on an open set `S ∋ (t, y)` and the partial derivative `∂_y φ (t, y)` is a continuous
-linear equivalence, then `(p, z) ↦ (p, φ p z)` restricts to an `OpenPartialHomeomorph` around
-`(t, y)` with source contained in `S`, which is `C^n` on its source and whose inverse is `C^n` on
-its target. -/
+/-- *The inverse function theorem for a fibre-preserving map.* If $`\operatorname{uncurry}(\varphi)`
+is $`C^n`, with $`1 \le n`, on an open set $`S \ni (t, y)` and the partial derivative
+$`\partial_y \varphi(t, y)` is a continuous linear equivalence, then
+$`(p, z) \mapsto (p, \varphi p z)` restricts to an {name}`OpenPartialHomeomorph` around $`(t, y)`
+with source contained in {lean}`S`, which is $`C^n` on its source and whose inverse is $`C^n` on its
+target. -/
 theorem _root_.ContDiffOn.exists_openPartialHomeomorph_prodMk {P : Type*} [NormedAddCommGroup P]
     [NormedSpace 𝕂 P] [CompleteSpace P] {φ : P → E → F} {S : Set (P × E)} {t : P} {y : E}
     (hφ : ContDiffOn 𝕂 n (Function.uncurry φ) S) (hS : IsOpen S) (htS : (t, y) ∈ S)
@@ -309,10 +321,11 @@ theorem _root_.ContDiffOn.exists_openPartialHomeomorph_prodMk {P : Type*} [Norme
   obtain ⟨Θ, hΘ, htΘ, hΘS, hΘinv⟩ := ContDiffOn.exists_openPartialHomeomorph hΦ hS htS hn hA
   exact ⟨Θ, fun q ↦ by rw [hΘ], htΘ, hΘS, hΘ ▸ hΦ.mono hΘS, hΘinv⟩
 
-/-- **Local inversion transports differential identities.** In the setting of
-`TauCeti.ContDiffOn.exists_openPartialHomeomorph`, if for each index `i` the derivative of `g` at
-every point `z ∈ s` sends a fixed vector `u i` to `v i (g z)`, then the `C^n` local inverse can be
-chosen so that its derivative at every point `y` of its target sends each `v i y` back to `u i`. -/
+/-- *Local inversion transports differential identities.* In the setting of
+{name}`TauCeti.ContDiffOn.exists_openPartialHomeomorph`, if for each index $`i` the derivative of
+{lean}`g` at every point $`z \in s` sends a fixed vector $`u(i)` to $`v(i, g(z))`, then the $`C^n`
+local inverse can be chosen so that its derivative at every point $`y` of its target sends each
+$`v(i, y)` back to $`u(i)`. -/
 theorem _root_.ContDiffOn.exists_openPartialHomeomorph_fderiv_symm_apply_eq
     (hg : ContDiffOn 𝕂 n g s) (hs : IsOpen s) (ha : a ∈ s) (hn : 1 ≤ n)
     {e : E ≃L[𝕂] F} (he : (e : E →L[𝕂] F) = fderiv 𝕂 g a) {ι : Type*} {v : ι → F → F}
@@ -339,10 +352,11 @@ theorem _root_.ContDiffOn.exists_openPartialHomeomorph_fderiv_symm_apply_eq
   simpa only [ContinuousLinearMap.comp_apply, hgu _ (hΘs hz) i, hgy,
     ContinuousLinearMap.id_apply] using h
 
-/-- **Local normal form of an immersion.** Let `f : G → E` be `C^n`, `1 ≤ n`, on an open set `s`,
-and let its derivative `A` at `a ∈ s` have a continuous left inverse, as for an injective derivative
-into a finite-dimensional space. Then `f = Θ ∘ A` for a `C^n` change of variables `Θ` of `E` near
-`A a`, with `C^n` inverse and with derivative the identity at `A a`. -/
+/-- *Local normal form of an immersion.* Let $`f : G \to E` be $`C^n`, $`1 \le n`, on an open set
+{lean}`s`, and let its derivative $`A` at $`a \in s` have a continuous left inverse, as for an
+injective derivative into a finite-dimensional space. Then $`f = \Theta \circ A` for a $`C^n` change
+of variables $`\Theta` of {lean}`E` near $`A(a)`, with $`C^n` inverse and with derivative the
+identity at $`A(a)`. -/
 theorem _root_.ContDiffOn.exists_openPartialHomeomorph_comp_fderiv_eq {G : Type*}
     [NormedAddCommGroup G] [NormedSpace 𝕂 G] {f : G → E} {s : Set G} {a : G}
     (hf : ContDiffOn 𝕂 n f s) (hs : IsOpen s) (ha : a ∈ s) (hn : 1 ≤ n)
@@ -375,9 +389,10 @@ theorem _root_.ContDiffOn.exists_openPartialHomeomorph_comp_fderiv_eq {G : Type*
     hn (e := ContinuousLinearEquiv.refl 𝕂 E) (by rw [hΘd.fderiv, ContinuousLinearEquiv.coe_refl])
   exact ⟨Θ', haΘ', fun x ↦ by rw [hΘ', hΘA], hΘ' ▸ hΘd, hΘ' ▸ hΘt.mono hΘ't, hΘ'c⟩
 
-/-- **Invariance of the interior.** A map which is `C^n` on `s`, with `1 ≤ n`, has invertible
-derivative at every interior point of `s` and maps `s` into `t` also maps `interior s` into
-`interior t`: by the inverse function theorem it carries neighbourhoods to neighbourhoods. -/
+/-- *Invariance of the interior.* A map which is $`C^n` on {lean}`s`, with $`1 \le n`, has
+invertible derivative at every interior point of {lean}`s` and maps {lean}`s` into {lean}`t` also
+maps {lean}`interior s` into {lean}`interior t`: by the inverse function theorem it carries
+neighbourhoods to neighbourhoods. -/
 theorem _root_.Set.MapsTo.interior_of_contDiffOn {t : Set F} (h : MapsTo g s t)
     (hg : ContDiffOn 𝕂 n g s) (hn : 1 ≤ n)
     (hinv : ∀ x ∈ interior s, (fderiv 𝕂 g x).IsInvertible) :
@@ -391,13 +406,14 @@ theorem _root_.Set.MapsTo.interior_of_contDiffOn {t : Set F} (h : MapsTo g s t)
   rw [mem_interior_iff_mem_nhds, ← (hat.hasStrictFDerivAt hd hn0).map_nhds_eq_of_equiv]
   exact mem_map.2 (mem_of_superset hs fun y hy => h hy)
 
-/-- **A transverse disc is a graph.** Let `z ↦ (a z, b z)` be a disc, `C^n` at `z₀` with
-`n ≠ 0`, whose second component `b` has invertible derivative at `z₀`. Then there is a map `g`,
-`C^n` at `b z₀`, with `g (b z₀) = a z₀` whose graph near `b z₀` is covered by the part of the disc
-over any prescribed neighbourhood `U` of `z₀`: every `w` near `b z₀` is `b z` for some `z ∈ U`
-with `a z = g w`.
+/-- *A transverse disc is a graph.* Let $`z \mapsto (a z, b z)` be a disc, $`C^n` at {lean}`z₀` with
+$`n \ne 0`, whose second component {lean}`b` has invertible derivative at {lean}`z₀`. Then there is
+a map $`g`, $`C^n` at {lean}`b z₀`, with $`g(b(z_0)) = a(z_0)` whose graph near {lean}`b z₀` is
+covered by the part of the disc over any prescribed neighbourhood {lean}`U` of {lean}`z₀`: every
+$`w` near {lean}`b z₀` is $`b(z)` for some $`z \in U` with $`a(z) = g(w)`.
 
-The map `g` is `a ∘ b⁻¹` for the local inverse of `b` given by the inverse function theorem. -/
+The map $`g` is $`a \circ b^{-1}` for the local inverse of {lean}`b` given by the inverse function
+theorem. -/
 theorem exists_contDiffAt_graph_of_isInvertible {G : Type*} [NormedAddCommGroup G]
     [NormedSpace 𝕂 G] {a : E → G} {b : E → F} {b' : E →L[𝕂] F} {z₀ : E}
     (ha : ContDiffAt 𝕂 n a z₀) (hb : ContDiffAt 𝕂 n b z₀) (hb' : HasFDerivAt b b' z₀)

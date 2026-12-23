@@ -8,18 +8,21 @@ module
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated derivatives of normalised monomials
 
-The normalised monomials `x ↦ xⁿ / n!` are the terms of exponential-type power series. This file
-records how iterated derivatives act on them:
+The normalised monomials $`x \mapsto x^n / n!` are the terms of exponential-type power series. This
+file records how iterated derivatives act on them:
 
-* `TauCeti.iteratedDeriv_pow_add_div_factorial`: the `m`-th derivative of
-  `y ↦ yⁿ⁺ᵐ / (n + m)!` is `y ↦ yⁿ / n!`;
-* `TauCeti.norm_iteratedDeriv_pow_div_factorial_le`: on the ball `‖y‖ ≤ R` with `1 ≤ R`, the
-  `l`-th derivative of `y ↦ yⁿ / n!` is bounded by `(n + 1)ˡ Rⁿ / n!`, the bound used to
-  differentiate power series termwise.
+* {forward}`TauCeti.iteratedDeriv_pow_add_div_factorial`: the $`m`-th derivative of
+  $`y \mapsto y^{n+m} / (n + m)!` is $`y \mapsto y^n / n!`;
+* {forward}`TauCeti.norm_iteratedDeriv_pow_div_factorial_le`: on the ball $`\|y\| \le R` with
+  $`1 \le R`, the $`l`-th derivative of $`y \mapsto y^n / n!` is bounded by $`(n + 1)^l R^n / n!`,
+  the bound used to differentiate power series termwise.
 -/
 
 public section
@@ -28,7 +31,8 @@ namespace TauCeti
 
 open Nat
 
-/-- The `m`-th derivative of the normalised monomial `y ↦ yⁿ⁺ᵐ / (n + m)!` is `y ↦ yⁿ / n!`. -/
+/-- The {lean}`m`-th derivative of the normalised monomial $`y \mapsto y^{n+m} / (n + m)!` is
+$`y \mapsto y^n / n!`. -/
 theorem iteratedDeriv_pow_add_div_factorial {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
     (m n : ℕ) (x : 𝕜) :
     iteratedDeriv m (fun y : 𝕜 => y ^ (n + m) / (n + m)!) x = x ^ n / n ! := by
@@ -38,8 +42,8 @@ theorem iteratedDeriv_pow_add_div_factorial {𝕜 : Type*} [NontriviallyNormedFi
   push_cast
   field_simp
 
-/-- On the ball `‖y‖ ≤ R` with `1 ≤ R`, the `l`-th derivative of the normalised monomial
-`x ↦ xⁿ / n!` has norm at most `(n + 1)ˡ Rⁿ / n!`. -/
+/-- On the ball $`\|y\| \le R` with $`1 \le R`, the {lean}`l`-th derivative of the normalised
+monomial $`x \mapsto x^n / n!` has norm at most $`(n + 1)^l R^n / n!`. -/
 theorem norm_iteratedDeriv_pow_div_factorial_le {𝕜 : Type*} [RCLike 𝕜] (l n : ℕ) {R : ℝ}
     {y : 𝕜} (hR : 1 ≤ R) (hy : ‖y‖ ≤ R) :
     ‖iteratedDeriv l (fun x : 𝕜 => x ^ n / n !) y‖ ≤ ((n : ℝ) + 1) ^ l * R ^ n / n ! := by

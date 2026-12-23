@@ -11,17 +11,21 @@ public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated derivatives of a map and of its coordinates in a basis
 
-Let `b` be a basis of a finite-dimensional normed space `G` over `𝕜 = ℝ` or `ℂ`, and `f : E → G` a
-map on a real normed space that is `C^i` at a point `x`. Since `f = ∑ₗ (b.coord l ∘ f) • b l`, the
-`i`-th derivative of `f` at `x` is bounded by those of its coordinates:
-`‖D^i f(x)‖ ≤ ∑ₗ ‖b l‖ ‖D^i (b.coord l ∘ f)(x)‖` (`Module.Basis.norm_iteratedFDeriv_le_sum`).
-The derivatives are taken over `ℝ`, so for a complex space `G` the coordinates are complex-valued
-functions of a real variable, as for the frame coefficients of a section of a complex vector bundle
-over a real manifold.
+Let $`b` be a basis of a finite-dimensional normed space $`G` over $`\mathbb{k} = \mathbb{R}` or
+$`\mathbb{C}`, and $`f : E \to G` a map on a real normed space that is $`C^i` at a point $`x`. Since
+$`f = \sum_l (\operatorname{coord}_b(l) \circ f) \cdot b(l)`, the $`i`-th derivative of $`f` at $`x`
+is bounded by those of its coordinates:
+$`\|D^i f(x)\| \le \sum_l \|b(l)\| \, \|D^i (\operatorname{coord}_b(l) \circ f)(x)\|`
+({forward}`Module.Basis.norm_iteratedFDeriv_le_sum`). The derivatives are taken over $`\mathbb{R}`,
+so for a complex space $`G` the coordinates are complex-valued functions of a real variable, as for
+the frame coefficients of a section of a complex vector bundle over a real manifold.
 -/
 
 public section
@@ -32,9 +36,9 @@ variable {𝕜 : Type*} [RCLike 𝕜] {E : Type*} [NormedAddCommGroup E] [Normed
   {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G] [NormedSpace ℝ G] [IsScalarTower ℝ 𝕜 G]
   [FiniteDimensional 𝕜 G] {ι : Type*} [Fintype ι]
 
-/-- The `i`-th derivative at `x` of a map into a finite-dimensional space that is `C^i` at `x` is
-bounded by the `i`-th derivatives at `x` of its coordinates in a basis `b`, weighted by the norms
-of the basis vectors. -/
+/-- The {lean}`i`-th derivative at {lean}`x` of a map into a finite-dimensional space that is $`C^i`
+at {lean}`x` is bounded by the {lean}`i`-th derivatives at {lean}`x` of its coordinates in a basis
+{lean}`b`, weighted by the norms of the basis vectors. -/
 theorem norm_iteratedFDeriv_le_sum (b : Basis ι 𝕜 G) {f : E → G} {i : ℕ} {x : E}
     (hf : ContDiffAt ℝ i f x) :
     ‖iteratedFDeriv ℝ i f x‖ ≤ ∑ l, ‖b l‖ * ‖iteratedFDeriv ℝ i (fun y ↦ b.coord l (f y)) x‖ := by

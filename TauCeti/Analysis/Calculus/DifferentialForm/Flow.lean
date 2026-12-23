@@ -10,37 +10,45 @@ import Mathlib.Analysis.Calculus.FDeriv.ContinuousAlternatingMap
 import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Calculus.ParametricFDeriv
 import TauCeti.Analysis.Normed.Module.Alternating.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time derivatives of differential forms pulled back along a flow
 
-Let `X : 𝕜 → E → E` be a time-dependent vector field on a normed space and `ψ : 𝕜 → E → E` a
-family of maps moving along it: `∂ₜ ψₜ x = Xₜ (ψₜ x)`, and the derivative `Dψₜ x` solves the
-variational equation `∂ₜ Dψₜ x = DXₜ (ψₜ x) ∘ Dψₜ x`. The time-dependent flow of a `C¹` field has
-both properties. For a time-dependent differential form `ω : 𝕜 → E → E [⋀^Fin k]→L[𝕜] F`, the
-pullback `ψₜ^* ωₜ` at `x` is `(ωₜ (ψₜ x)).compContinuousLinearMap (Dψₜ x)`, and
+Let $`X : \mathbb{k} \to E \to E` be a time-dependent vector field on a normed space and
+$`\psi : \mathbb{k} \to E \to E` a family of maps moving along it:
+$`\partial_t \psi_t(x) = X_t(\psi_t(x))`, and the derivative $`D\psi_t(x)` solves the variational
+equation $`\partial_t D\psi_t(x) = DX_t(\psi_t(x)) \circ D\psi_t(x)`. The time-dependent flow of a
+$`C^1` field has both properties. For a time-dependent differential form $`\omega`, sending a time
+in $`\mathbb{k}` and a point of $`E` to a continuous alternating $`\mathbb{k}`-multilinear map from
+$`E^k` (indexed by $`\operatorname{Fin}(k)`) to $`F`, the pullback $`\psi_t^* \omega_t` at $`x` is
+$`\omega_t(\psi_t(x))` composed with $`D\psi_t(x)` in each argument
+({name}`ContinuousAlternatingMap.compContinuousLinearMap`), and
 
-`∂ₜ (ψₜ^* ωₜ) = ψₜ^* (∂ₜ ωₜ + L_{Xₜ} ωₜ)`,
+$`\partial_t (\psi_t^* \omega_t) = \psi_t^* (\partial_t \omega_t + L_{X_t} \omega_t)`,
 
-where `L` is the Lie derivative `TauCeti.lieDerivForm`. Consequently `ψₜ^* ωₜ` does not depend
-on `t` when `∂ₜ ωₜ + L_{Xₜ} ωₜ` vanishes along the orbit of `x`. This is the identity behind
-Moser's deformation argument; for an autonomous field and a time-independent form it is the flow
-characterization of the Lie derivative.
+where $`L` is the Lie derivative {name}`TauCeti.lieDerivForm`. Consequently $`\psi_t^* \omega_t`
+does not depend on $`t` when $`\partial_t \omega_t + L_{X_t} \omega_t` vanishes along the orbit of
+$`x`. This is the identity behind Moser's deformation argument; for an autonomous field and a
+time-independent form it is the flow characterization of the Lie derivative.
 
-The statements are pointwise in `x`: only the orbit of `x` and the derivative of `ψₜ` at `x`
+The statements are pointwise in $`x`: only the orbit of $`x` and the derivative of $`\psi_t` at $`x`
 enter, so no global flow or global regularity is required.
 
 ## Main declarations
 
-* `TauCeti.hasDerivAt_compContinuousLinearMap_fderiv`: the derivative formula above.
-* `TauCeti.compContinuousLinearMap_fderiv_eq_of_deriv_add_lieDerivForm_eq_zero`: the pullbacks
-  at the two ends of an interval agree when `∂ₜ ωₜ + L_{Xₜ} ωₜ` vanishes along the orbit.
+* {forward}`TauCeti.hasDerivAt_compContinuousLinearMap_fderiv`: the derivative formula above.
+* {forward}`TauCeti.compContinuousLinearMap_fderiv_eq_of_deriv_add_lieDerivForm_eq_zero`: the
+  pullbacks at the two ends of an interval agree when $`\partial_t \omega_t + L_{X_t} \omega_t`
+  vanishes along the orbit.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Theorem 12.37 (Lie derivatives along
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Theorem 12.37 (Lie derivatives along
   flows) and Chapter 22 (the time-dependent formula in the proof of Darboux's theorem).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.2.
 -/
 
@@ -54,10 +62,11 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {k : ℕ}
 
-/-- **The time derivative of a pulled-back form.** If `ψₜ` moves along the time-dependent field
-`Xₜ` and its derivative at `x` solves the variational equation, then the pullback
-`ψₜ^* ωₜ = (ωₜ (ψₜ x)).compContinuousLinearMap (Dψₜ x)` has time derivative
-`ψₜ^* (∂ₜ ωₜ + L_{Xₜ} ωₜ)`. -/
+/-- *The time derivative of a pulled-back form.* If $`\psi_t` moves along the time-dependent field
+$`X_t` and its derivative at {lean}`x` solves the variational equation, then the pullback
+$`\psi_t^* \omega_t`, that is, $`\omega_t(\psi_t(x))` composed with $`D\psi_t(x)` in each argument
+({name}`ContinuousAlternatingMap.compContinuousLinearMap`), has time derivative
+$`\psi_t^* (\partial_t \omega_t + L_{X_t} \omega_t)`. -/
 theorem hasDerivAt_compContinuousLinearMap_fderiv {ω : 𝕜 → E → E [⋀^Fin k]→L[𝕜] F}
     {ψ X : 𝕜 → E → E} {x : E} {t : 𝕜}
     (hω : DifferentiableAt 𝕜 (fun p : 𝕜 × E ↦ ω p.1 p.2) (t, ψ t x))
@@ -78,9 +87,10 @@ theorem hasDerivAt_compContinuousLinearMap_fderiv {ω : 𝕜 → E → E [⋀^Fi
   ext v
   simp [lieDerivForm_def, fderivCompContinuousLinearMap_comp, add_assoc]
 
-/-- **Invariance of pulled-back forms.** If `ψₜ` moves along `Xₜ`, its derivative at `x` solves
-the variational equation, and `∂ₜ ωₜ + L_{Xₜ} ωₜ` vanishes along the orbit of `x` for
-`t ∈ [a, b]`, then the pullbacks `ψₐ^* ωₐ` and `ψ_b^* ω_b` at `x` agree. -/
+/-- *Invariance of pulled-back forms.* If $`\psi_t` moves along $`X_t`, its derivative at {lean}`x`
+solves the variational equation, and $`\partial_t \omega_t + L_{X_t} \omega_t` vanishes along the
+orbit of {lean}`x` for $`t \in [a, b]`, then the pullbacks $`\psi_a^* \omega_a` and
+$`\psi_b^* \omega_b` at {lean}`x` agree. -/
 theorem compContinuousLinearMap_fderiv_eq_of_deriv_add_lieDerivForm_eq_zero
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
     [NormedSpace ℝ F] {ω : ℝ → E → E [⋀^Fin k]→L[ℝ] F} {ψ X : ℝ → E → E} {x : E} {a b : ℝ}

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joint regularity of all spatial derivatives
@@ -18,10 +21,11 @@ These operations support the coordinate jet bootstrap for smooth Ricci-flow rest
 (Morgan–Tian, Proposition 3.12).
 
 For a merely topological parameter space, joint continuity of every spatial derivative survives
-multiplication by a fixed smooth scalar function (`TauCeti.continuousOn_spatial_jets_smul`). This
-is the form of joint regularity in which integrals over compact parameter spaces may be
-differentiated under the integral sign (`TauCeti.contDiffOn_integral_of_continuous_jets`), for
-instance for cut-off homogeneous terms of symbols.
+multiplication by a fixed smooth scalar function
+({forward}`TauCeti.continuousOn_spatial_jets_smul`). This is the form of joint regularity in which
+integrals over compact parameter spaces may be differentiated under the integral sign
+({name (scope := "TauCeti.Analysis.Calculus.ParametricIntegral.Basic")}`TauCeti.contDiffOn_integral_of_continuous_jets`),
+for instance for cut-off homogeneous terms of symbols.
 
 Public formalization references:
 [lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and

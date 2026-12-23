@@ -10,29 +10,32 @@ public import Mathlib.Analysis.Calculus.FDeriv.Basic
 
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Common local graph presentations of touching hypersurfaces
 
-A graph presentation writes a parametrized surface in `E × ℝ` as the graph of a height
-function over a subset of `E`, using the horizontal projection as parameter.
+A graph presentation writes a parametrized surface in $`E \times \mathbb{R}` as the graph of a
+height function over a subset of $`E`, using the horizontal projection as parameter.
 
-Two graph presentations through a common point restrict to graphs over one common open set
-of `E`. If the second lies in `{0 ≤ ρ}` for a function `ρ` whose derivative at the contact
-point is positive on the vertical direction, and the first lies in `{ρ ≤ 0}`, the heights
-are ordered: `u₁ ≤ u₂`. This turns one-sidedness of two touching surfaces into the order of
-two graph heights over a common domain, the form in which comparison principles apply.
+Two graph presentations through a common point restrict to graphs over one common open set of $`E`.
+If the second lies in $`\{0 \le \rho\}` for a function $`\rho` whose derivative at the contact point
+is positive on the vertical direction, and the first lies in $`\{\rho \le 0\}`, the heights are
+ordered: $`u_1 \le u_2`. This turns one-sidedness of two touching surfaces into the order of two
+graph heights over a common domain, the form in which comparison principles apply.
 
 Local graph presentations of smooth maps with bijective horizontal derivative are constructed
-in `TauCeti.Analysis.Calculus.CommonGraph.ManifoldSource`.
+in {module -checked}`TauCeti.Analysis.Calculus.CommonGraph.ManifoldSource`.
 
 ## Main declarations
 
-* `TauCeti.IsGraphPresentation`: `f` maps `V` bijectively onto the graph of `u` over `D`, with
-  `TauCeti.isGraphPresentation_graph` for the graph map itself.
-* `TauCeti.eventually_le_of_hasStrictFDerivAt`: graph heights lying in `{ρ ≤ 0}` and in
-  `{0 ≤ ρ}` are ordered near a contact point.
-* `TauCeti.IsGraphPresentation.exists_common_le`: two graph presentations through a common
+* {forward}`TauCeti.IsGraphPresentation`: $`f` maps $`V` bijectively onto the graph of $`u` over
+  $`D`, with {forward}`TauCeti.isGraphPresentation_graph` for the graph map itself.
+* {forward}`TauCeti.eventually_le_of_hasStrictFDerivAt`: graph heights lying in $`\{\rho \le 0\}`
+  and in $`\{0 \le \rho\}` are ordered near a contact point.
+* {forward}`TauCeti.IsGraphPresentation.exists_common_le`: two graph presentations through a common
   point restrict to ordered graphs over a common open base.
 -/
 
@@ -45,8 +48,9 @@ namespace TauCeti
 
 variable {E F : Type*}
 
-/-- A graph presentation gives a bijective horizontal projection from `V` onto `D`.
-The vertical component of `f` on `V` is the height `u` evaluated at the horizontal component. -/
+/-- A graph presentation gives a bijective horizontal projection from {lean}`V` onto {lean}`D`. The
+vertical component of {lean}`f` on {lean}`V` is the height {lean}`u` evaluated at the horizontal
+component. -/
 structure IsGraphPresentation (f : F → WithLp 2 (E × ℝ)) (V : Set F) (D : Set E)
     (u : E → ℝ) : Prop where
   injOn : InjOn (fun x ↦ (f x).fst) V
@@ -57,14 +61,14 @@ namespace IsGraphPresentation
 
 variable {f : F → WithLp 2 (E × ℝ)} {V : Set F} {D : Set E} {u : E → ℝ}
 
-/-- A graph presentation writes each point of `V` as the graph point of its horizontal
+/-- A graph presentation writes each point of {lean}`V` as the graph point of its horizontal
 component. -/
 theorem eq_toLp (h : IsGraphPresentation f V D u) {x : F} (hx : x ∈ V) :
     f x = WithLp.toLp 2 ((f x).fst, u (f x).fst) := by
   rw [← h.snd_eq x hx, ← WithLp.ofLp_fst, ← WithLp.ofLp_snd,
     Prod.mk.eta, WithLp.toLp_ofLp]
 
-/-- Every graph point over `D` is attained in `V`. -/
+/-- Every graph point over {lean}`D` is attained in {lean}`V`. -/
 theorem exists_eq_toLp (h : IsGraphPresentation f V D u) {y : E} (hy : y ∈ D) :
     ∃ x ∈ V, (f x).fst = y ∧ f x = WithLp.toLp 2 (y, u y) := by
   rw [← h.image_eq] at hy
@@ -86,17 +90,18 @@ theorem restrict (h : IsGraphPresentation f V D u) {D' : Set E} (hD' : D' ⊆ D)
   image_eq := by rw [image_inter_preimage, h.image_eq, inter_eq_right.mpr hD']
   snd_eq x hx := h.snd_eq x hx.1
 
-/-- The horizontal component of a graph presentation maps `V` into `D`. -/
+/-- The horizontal component of a graph presentation maps {lean}`V` into {lean}`D`. -/
 theorem mapsTo (h : IsGraphPresentation f V D u) :
     MapsTo (fun x ↦ (f x).fst) V D := fun _ hx ↦
   h.image_eq ▸ mem_image_of_mem _ hx
 
-/-- The horizontal component of a graph presentation is a bijection from `V` onto `D`. -/
+/-- The horizontal component of a graph presentation is a bijection from {lean}`V` onto {lean}`D`.
+-/
 theorem bijOn (h : IsGraphPresentation f V D u) :
     BijOn (fun x ↦ (f x).fst) V D :=
   ⟨h.mapsTo, h.injOn, h.image_eq ▸ surjOn_image _ _⟩
 
-/-- A graph presentation maps `V` onto the graph of `u` over `D`. -/
+/-- A graph presentation maps {lean}`V` onto the graph of {lean}`u` over {lean}`D`. -/
 theorem image_eq_graph (h : IsGraphPresentation f V D u) :
     f '' V = (fun y ↦ WithLp.toLp 2 (y, u y)) '' D := by
   apply Subset.antisymm
@@ -123,7 +128,7 @@ theorem mono (h : IsGraphPresentation f V D u) {V' : Set F} (hV' : V' ⊆ V) :
 
 end IsGraphPresentation
 
-/-- The graph map `y ↦ (y, u y)` presents the graph of `u` over any set `D`. -/
+/-- The graph map $`y \mapsto (y, u y)` presents the graph of {lean}`u` over any set {lean}`D`. -/
 @[simp] theorem isGraphPresentation_graph (u : E → ℝ) (D : Set E) :
     IsGraphPresentation (fun y ↦ WithLp.toLp 2 (y, u y)) D D u where
   injOn _ _ _ _ hxy := by simpa using hxy
@@ -132,10 +137,10 @@ end IsGraphPresentation
 
 variable [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **One-sidedness gives ordered heights.** Let `ρ` be strictly differentiable at
-`(x₀, t₀)`, with derivative positive on the vertical direction. If the graph of `u₂` lies in
-`{0 ≤ ρ}` and the graph of `u₁` in `{ρ ≤ 0}` near `x₀`, both heights being continuous at `x₀`
-with value `t₀`, then `u₁ ≤ u₂` near `x₀`. -/
+/-- *One-sidedness gives ordered heights.* Let {lean}`ρ` be strictly differentiable at
+$`(x_0, t_0)`, with derivative positive on the vertical direction. If the graph of {lean}`u₂` lies
+in $`\{0 \le \rho\}` and the graph of {lean}`u₁` in $`\{\rho \le 0\}` near {lean}`x₀`, both heights
+being continuous at {lean}`x₀` with value {lean}`t₀`, then $`u_1 \le u_2` near {lean}`x₀`. -/
 theorem eventually_le_of_hasStrictFDerivAt {ρ : WithLp 2 (E × ℝ) → ℝ}
     {ρ' : WithLp 2 (E × ℝ) →L[ℝ] ℝ} {x₀ : E} {t₀ : ℝ}
     (hρ : HasStrictFDerivAt ρ ρ' (WithLp.toLp 2 (x₀, t₀)))

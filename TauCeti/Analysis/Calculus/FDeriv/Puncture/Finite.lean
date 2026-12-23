@@ -6,15 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Calculus.FDeriv.Puncture
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Making a derivative vanish at finitely many points
 
 On a nontrivial normed space every map can be changed at one point so that its derivative there
-vanishes (`TauCeti.exists_fderiv_update_eq_zero`), and changing a map at one point does not change
-its derivative at any other point (`TauCeti.fderiv_update_of_ne`). Changing the map at the points
-one at a time, every map agrees on a set `s` with finite complement with a map whose derivative
-vanishes at every point off `s` (`TauCeti.exists_eqOn_and_fderiv_eq_zero_of_finite_compl`).
+vanishes ({name}`TauCeti.exists_fderiv_update_eq_zero`), and changing a map at one point does not
+change its derivative at any other point ({name}`TauCeti.fderiv_update_of_ne`). Changing the map at
+the points one at a time, every map agrees on a set $`s` with finite complement with a map whose
+derivative vanishes at every point off $`s`
+({forward}`TauCeti.exists_eqOn_and_fderiv_eq_zero_of_finite_compl`).
 
 A statement that reads the derivative of a map at every point of the plane, such as a bound on the
 derivative of an approximate solution in a Newton iteration, can therefore be applied to a map
@@ -27,9 +31,9 @@ namespace TauCeti
 
 open Function Set
 
-/-- **Changing a map at finitely many points can make its derivative vanish there.** On a
-nontrivial normed space `E`, if the complement of `s` is finite, every map `f` agrees on `s` with a
-map whose Fréchet derivative vanishes at every point off `s`. -/
+/-- *Changing a map at finitely many points can make its derivative vanish there.* On a nontrivial
+normed space {lean}`E`, if the complement of {lean}`s` is finite, every map {lean}`f` agrees on
+{lean}`s` with a map whose Fréchet derivative vanishes at every point off {lean}`s`. -/
 theorem exists_eqOn_and_fderiv_eq_zero_of_finite_compl {𝕜 E F : Type*}
     [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [Nontrivial E]
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] {s : Set E} (hs : sᶜ.Finite) (f : E → F) :

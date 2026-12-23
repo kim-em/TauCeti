@@ -12,18 +12,21 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.MeasureTheory.Measure.OpenPos
 import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 import TauCeti.Analysis.Calculus.BumpFunction.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `Lᵖ` norm of a smooth bump
+# The $`L^p` norm of a smooth bump
 
-A smooth bump `f` centred at `c` in a finite-dimensional real normed space is continuous with
-compact support and equals `1` at `c`. So it lies in every `Lᵖ` of a measure that is finite on
-compact sets, and its `Lᵖ` norm is positive when the measure charges every nonempty open set and
-`p ≠ 0` (`ContDiffBump.lpNorm_pos`). Its normalization `f.normed μ` has `L¹` norm `1`
-(`ContDiffBump.eLpNorm_one_normed`). Normalized bumps whose outer radii tend to `0` give a
-sequence of elements of `Lᵖ` that shrinks to the centre
-(`TauCeti.ContDiffBump.exists_seq_tendsto_rOut_zero_ae_eq_normed`); centred at `0` with Lebesgue
-measure, this is the usual approximate identity.
+A smooth bump $`f` centred at $`c` in a finite-dimensional real normed space is continuous with
+compact support and equals $`1` at $`c`. So it lies in every $`L^p` of a measure that is finite on
+compact sets, and its $`L^p` norm is positive when the measure charges every nonempty open set and
+$`p \ne 0` ({forward}`ContDiffBump.lpNorm_pos`). Its normalization {name}`ContDiffBump.normed` (of
+$`f` with respect to μ) has $`L^1` norm $`1` ({forward}`ContDiffBump.eLpNorm_one_normed`).
+Normalized bumps whose outer radii tend to $`0` give a sequence of elements of $`L^p` that shrinks
+to the centre ({forward}`TauCeti.ContDiffBump.exists_seq_tendsto_rOut_zero_ae_eq_normed`); centred
+at $`0` with Lebesgue measure, this is the usual approximate identity.
 -/
 
 public section
@@ -35,7 +38,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [HasContDiffBump
 
 namespace ContDiffBump
 
-/-- A smooth bump has positive `Lᵖ` norm, for `p ≠ 0` and a measure that is finite on compact
+/-- A smooth bump has positive $`L^p` norm, for $`p \ne 0` and a measure that is finite on compact
 sets and positive on nonempty open sets. -/
 theorem lpNorm_pos (f : ContDiffBump c) {p : ENNReal} (hp : p ≠ 0) (μ : Measure E)
     [IsFiniteMeasureOnCompacts μ] [μ.IsOpenPosMeasure] : 0 < lpNorm f p μ := by
@@ -47,7 +50,7 @@ theorem lpNorm_pos (f : ContDiffBump c) {p : ENNReal} (hp : p ≠ 0) (μ : Measu
   exact one_ne_zero (hc.symm.trans (congrFun h0 c))
 
 omit [OpensMeasurableSpace E] in
-/-- A normalized smooth bump has `L¹` norm `1`. -/
+/-- A normalized smooth bump has $`L^1` norm $`1`. -/
 theorem eLpNorm_one_normed [BorelSpace E] (f : ContDiffBump c) (μ : Measure E)
     [IsLocallyFiniteMeasure μ] [μ.IsOpenPosMeasure] : eLpNorm (f.normed μ) 1 μ = 1 := by
   rw [eLpNorm_one_eq_lintegral_eNorm,
@@ -60,8 +63,8 @@ end ContDiffBump
 namespace TauCeti.ContDiffBump
 
 variable (c) in
-/-- Normalized smooth bumps centred at `c` whose outer radii tend to `0`, as elements of
-`Lᵖ(μ)`, for a measure `μ` that is finite on compact sets. -/
+/-- Normalized smooth bumps centred at {lean}`c` whose outer radii tend to $`0`, as elements of
+$`L^p(\mu)`, for a measure {lean}`μ` that is finite on compact sets. -/
 theorem exists_seq_tendsto_rOut_zero_ae_eq_normed (p : ENNReal) (μ : Measure E)
     [IsFiniteMeasureOnCompacts μ] :
     ∃ (phi : ℕ → ContDiffBump c) (ρ : ℕ → Lp ℝ p μ), Tendsto (fun n ↦ (phi n).rOut) atTop (𝓝 0) ∧

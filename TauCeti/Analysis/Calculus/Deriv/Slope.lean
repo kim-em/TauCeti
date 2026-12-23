@@ -15,6 +15,9 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.LinearAlgebra.AffineSpace.Ordered
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of slopes in topological modules
@@ -24,73 +27,76 @@ that derivative after removing the base point from the filter. This applies to t
 modules, including seminormed spaces where distinct points can have zero distance, and supplies
 the difference-quotient limit used to identify metric speed with the norm of a derivative.
 
-Sampling these slopes along `x + t / n` gives the sequential form: if `f` has derivative `f'` at
-`x`, then `n • (f (x + t / n) - f x)` tends to `t • f'`. The scalar field has characteristic
-zero and continuous nonnegative-rational scalar multiplication, so that `t / n` tends to zero;
-both real and complex scalars qualify. This limit feeds the exponential power limit behind the
-Trotter product formula.
+Sampling these slopes along $`x + t / n` gives the sequential form: if $`f` has derivative $`f'` at
+$`x`, then $`n \cdot (f (x + t / n) - f x)` tends to $`t \cdot f'`. The scalar field has
+characteristic zero and continuous nonnegative-rational scalar multiplication, so that $`t / n`
+tends to zero; both real and complex scalars qualify. This limit feeds the exponential power limit
+behind the Trotter product formula.
 
-For a real function, a positive one-sided derivative at `a` fixes the sign of `f x - f a` for
-`x` near `a` on that side: if the right derivative at `a` is positive, then `f a < f x` for every
-`x > a` close to `a`, and if the left derivative at `a` is positive, then `f x < f a` for every
-`x < a` close to `a`. Likewise, if `g` lies above its chord over `[0, 1]`, then its right
-derivative at `0` is at least the slope of that chord. More globally, if `b f'` is positive on an
-interval containing `a` and `t`, then `f a < f t` when `b (t - a) > 0` and `f t < f a` when
-`b (t - a) < 0`; this needs only continuity of `f` on the interval and the derivative condition
-on its interior
-(`TauCeti.lt_and_lt_of_hasDerivAt_of_mul_pos`).
+For a real function, a positive one-sided derivative at $`a` fixes the sign of $`f(x) - f(a)` for
+$`x` near $`a` on that side: if the right derivative at $`a` is positive, then $`f(a) < f(x)` for
+every $`x > a` close to $`a`, and if the left derivative at $`a` is positive, then $`f(x) < f(a)`
+for every $`x < a` close to $`a`. Likewise, if $`g` lies above its chord over $`[0, 1]`, then its
+right derivative at $`0` is at least the slope of that chord. More globally, if $`b f'` is positive
+on an interval containing $`a` and $`t`, then $`f(a) < f(t)` when $`b(t - a) > 0` and $`f(t) < f(a)`
+when $`b(t - a) < 0`; this needs only continuity of $`f` on the interval and the derivative
+condition on its interior ({forward}`TauCeti.lt_and_lt_of_hasDerivAt_of_mul_pos`).
 
 Comparing the slopes of two curves leaving a common point with the same right derivative shows
-that they do not separate linearly: their distance is `o(s - t)` at parameter `s`.
+that they do not separate linearly: their distance is $`o(s - t)` at parameter $`s`.
 
-A negative right derivative at `x` forces nearby values to the right to lie strictly below `f x`.
+A negative right derivative at $`x` forces nearby values to the right to lie strictly below $`f(x)`.
 
-A curve `c : 𝕜 → X` in a topological vector space whose difference quotients converge at `t` is
-continuous at `t`, since `c s - c t = (s - t) • slope c t s` and `s - t → 0`. In a normed space
-this is `HasDerivAt.continuousAt`; the statement here needs no norm on `X`, and applies for
-instance to curves in spaces of smooth functions or sections with the topology of compact
-convergence of all derivatives.
+A curve $`c : \mathbb{k} \to X` in a topological vector space whose difference quotients converge at
+$`t` is continuous at $`t`, since $`c(s) - c(t) = (s - t) \cdot \operatorname{slope}(c, t, s)` and
+$`s - t \to 0`. In a normed space this is {name}`HasDerivAt.continuousAt`; the statement here needs
+no norm on $`X`, and applies for instance to curves in spaces of smooth functions or sections with
+the topology of compact convergence of all derivatives.
 
-By the mean value inequality, if the derivative of `f` on a convex set stays within `C` of a
-vector `v`, then so does every slope of `f` between two distinct points of the set. Applied
-uniformly in a parameter, this shows that the difference quotients of a family `f t r` in `t`
-converge uniformly in `r` when its derivatives in `t` do.
+By the mean value inequality, if the derivative of $`f` on a convex set stays within $`C` of a
+vector $`v`, then so does every slope of $`f` between two distinct points of the set. Applied
+uniformly in a parameter, this shows that the difference quotients of a family $`f(t, r)` in $`t`
+converge uniformly in $`r` when its derivatives in $`t` do.
 
-A function vanishing at `0` has derivative `a` at `0` within `s` exactly when `f(t) / t → a` as
-`t → 0` within `s \ {0}`; in particular a right derivative `a` gives `f(t) / t → a` as `t → 0⁺`.
+A function vanishing at $`0` has derivative $`a` at $`0` within $`s` exactly when $`f(t) / t \to a`
+as $`t \to 0` within $`s \setminus \{0\}`; in particular a right derivative $`a` gives
+$`f(t) / t \to a` as $`t \to 0^+`.
 
-If `f d + q = 0` near `x`, where `f` vanishes at `x`, `q` has derivative `κ` at `x` and `d` tends
-to `a ≠ 0`, then near `x` the slope of `f` is `-(slope of q) / d`, so `f` has derivative `-κ / a`
-at `x`.
+If $`f d + q = 0` near $`x`, where $`f` vanishes at $`x`, $`q` has derivative $`\kappa` at $`x` and
+$`d` tends to $`a \ne 0`, then near $`x` the slope of $`f` is $`-(\text{slope of } q) / d`, so $`f`
+has derivative $`-\kappa / a` at $`x`.
 
 ## Main results
 
-* `HasDerivAtFilter.tendsto_slope`: slopes converge to the derivative away from the base point.
-* `HasDerivAt.tendsto_nsmul_sub_add_div`: `n • (f (x + t / n) - f x)` tends to `t • f'`.
-* `HasDerivWithinAt.eventually_nhdsGT_lt_of_pos`,
-  `HasDerivWithinAt.eventually_nhdsLT_lt_of_pos`: a positive right (left) derivative at `a`
-  makes `f` larger (smaller) than `f a` just to the right (left) of `a`.
-* `HasDerivWithinAt.sub_le_of_chord_le`: a function above its chord over `[0, 1]` has right
-  derivative at `0` at least the slope of the chord.
-* `HasDerivWithinAt.nonpos_of_mul_le_norm_sub`: two curves with the same right derivative at a
-  common point do not separate linearly.
-* `HasDerivWithinAt.eventually_lt_of_neg`: `f t < f x` eventually for `t` to the right of `x`.
-* `TauCeti.continuousAt_of_tendsto_slope`: a curve in a topological vector space whose
+* {forward}`HasDerivAtFilter.tendsto_slope`: slopes converge to the derivative away from the base
+  point.
+* {forward}`HasDerivAt.tendsto_nsmul_sub_add_div`: $`n \cdot (f (x + t / n) - f x)` tends to
+  $`t \cdot f'`.
+* {forward}`HasDerivWithinAt.eventually_nhdsGT_lt_of_pos`,
+  {forward}`HasDerivWithinAt.eventually_nhdsLT_lt_of_pos`: a positive right (left) derivative at
+  $`a` makes $`f` larger (smaller) than $`f(a)` just to the right (left) of $`a`.
+* {forward}`HasDerivWithinAt.sub_le_of_chord_le`: a function above its chord over $`[0, 1]` has
+  right derivative at $`0` at least the slope of the chord.
+* {forward}`HasDerivWithinAt.nonpos_of_mul_le_norm_sub`: two curves with the same right derivative
+  at a common point do not separate linearly.
+* {forward}`HasDerivWithinAt.eventually_lt_of_neg`: $`f(t) < f(x)` eventually for $`t` to the right
+  of $`x`.
+* {forward}`TauCeti.continuousAt_of_tendsto_slope`: a curve in a topological vector space whose
   difference quotients converge is continuous, without a norm.
-* `TauCeti.hasDerivWithinAt_zero_iff_tendsto_div`: for `f 0 = 0`, the derivative at `0` within
-  `s` is the limit of `f(t) / t` within `s \ {0}`.
-* `TauCeti.lt_and_lt_of_hasDerivAt_of_mul_pos`: if `f` is continuous on an interval and `b f'` is
-  positive on its interior, then `f a < f t` when `b (t - a) > 0` and `f t < f a` when
-  `b (t - a) < 0` there.
-* `HasDerivWithinAt.tendsto_div_nhdsGT_zero`: `f(t) / t → a` at `0⁺` when `f 0 = 0` and
-  `a` is the right derivative at `0`.
-* `TauCeti.hasDerivAt_neg_div_of_mul_add_eq_zero`: if `f d + q = 0` near `x`, with `f x = 0`,
-  `q' (x) = κ` and `d → a ≠ 0` at `x`, then `f' (x) = -κ / a`.
-* `Convex.norm_slope_sub_le_of_norm_hasDerivWithin_sub_le`: a slope of `f` on a convex set is
-  within `C` of `v` when the derivative of `f` there is.
-* `TauCeti.tendstoUniformlyOn_slope_of_tendstoUniformlyOn`: if the derivatives `f' t r` of a family
-  `f t r` in `t` converge to `f' x r` uniformly in `r ∈ U` as `t → x`, then so do the slopes of
-  `t ↦ f t r` at `x`.
+* {forward}`TauCeti.hasDerivWithinAt_zero_iff_tendsto_div`: for $`f(0) = 0`, the derivative at $`0`
+  within $`s` is the limit of $`f(t) / t` within $`s \setminus \{0\}`.
+* {forward}`TauCeti.lt_and_lt_of_hasDerivAt_of_mul_pos`: if $`f` is continuous on an interval and
+  $`b f'` is positive on its interior, then $`f(a) < f(t)` when $`b(t - a) > 0` and $`f(t) < f(a)`
+  when $`b(t - a) < 0` there.
+* {forward}`HasDerivWithinAt.tendsto_div_nhdsGT_zero`: $`f(t) / t \to a` at $`0^+` when $`f(0) = 0`
+  and $`a` is the right derivative at $`0`.
+* {forward}`TauCeti.hasDerivAt_neg_div_of_mul_add_eq_zero`: if $`f d + q = 0` near $`x`, with
+  $`f(x) = 0`, $`q' (x) = \kappa` and $`d \to a \ne 0` at $`x`, then $`f' (x) = -\kappa / a`.
+* {forward}`Convex.norm_slope_sub_le_of_norm_hasDerivWithin_sub_le`: a slope of $`f` on a convex set
+  is within $`C` of $`v` when the derivative of $`f` there is.
+* {forward}`TauCeti.tendstoUniformlyOn_slope_of_tendstoUniformlyOn`: if the derivatives $`f'(t, r)`
+  of a family $`f(t, r)` in $`t` converge to $`f'(x, r)` uniformly in $`r \in U` as $`t \to x`, then
+  so do the slopes of $`t \mapsto f t r` at $`x`.
 -/
 
 public section
@@ -112,8 +118,8 @@ theorem HasDerivAtFilter.tendsto_slope {𝕜 E : Type*} [NontriviallyNormedField
   refine hlim'.congr' <| eventually_inf_principal.2 <| Eventually.of_forall fun s hs ↦ ?_
   simp [slope_def_module, smul_sub, inv_smul_smul₀ (sub_ne_zero.2 hs)]
 
-/-- If `f` has derivative `f'` at `x`, then the rescaled increments `n • (f (x + t / n) - f x)`
-tend to `t • f'` as `n → ∞`. -/
+/-- If {lean}`f` has derivative {lean}`f'` at {lean}`x`, then the rescaled increments
+$`n \cdot (f (x + t / n) - f x)` tend to $`t \cdot f'` as $`n \to \infty`. -/
 theorem HasDerivAt.tendsto_nsmul_sub_add_div {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
     [CharZero 𝕜] [ContinuousSMul ℚ≥0 𝕜]
     [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [SeparatelyContinuousAdd E]
@@ -130,24 +136,25 @@ theorem HasDerivAt.tendsto_nsmul_sub_add_div {𝕜 E : Type*} [NontriviallyNorme
   filter_upwards with n
   simp [slope_def_module, smul_smul, mul_div_cancel₀ _ ht, Nat.cast_smul_eq_nsmul]
 
-/-- If `f : ℝ → ℝ` has positive right derivative at `a`, then `f a < f x` for every `x > a`
-close to `a`. -/
+/-- If $`f : \mathbb{R} \to \mathbb{R}` has positive right derivative at {lean}`a`, then
+$`f(a) < f(x)` for every $`x > a` close to {lean}`a`. -/
 theorem HasDerivWithinAt.eventually_nhdsGT_lt_of_pos {f : ℝ → ℝ} {f' a : ℝ}
     (hf : HasDerivWithinAt f f' (Ioi a) a) (hf' : 0 < f') : ∀ᶠ x in 𝓝[>] a, f a < f x := by
   filter_upwards [((hasDerivWithinAt_iff_tendsto_slope' self_notMem_Ioi).mp hf).eventually
     (lt_mem_nhds hf'), self_mem_nhdsWithin] with x hx hax
   exact (slope_pos_iff hax).mp hx
 
-/-- If `f : ℝ → ℝ` has positive left derivative at `a`, then `f x < f a` for every `x < a`
-close to `a`. -/
+/-- If $`f : \mathbb{R} \to \mathbb{R}` has positive left derivative at {lean}`a`, then
+$`f(x) < f(a)` for every $`x < a` close to {lean}`a`. -/
 theorem HasDerivWithinAt.eventually_nhdsLT_lt_of_pos {f : ℝ → ℝ} {f' a : ℝ}
     (hf : HasDerivWithinAt f f' (Iio a) a) (hf' : 0 < f') : ∀ᶠ x in 𝓝[<] a, f x < f a := by
   filter_upwards [((hasDerivWithinAt_iff_tendsto_slope' self_notMem_Iio).mp hf).eventually
     (lt_mem_nhds hf'), self_mem_nhdsWithin] with x hx hxa
   exact (slope_pos_iff_gt hxa).mp hx
 
-/-- If `g : ℝ → ℝ` lies above its chord over `[0, 1]`, that is, `(1 - t) g(0) + t A ≤ g(t)` for
-`t ∈ (0, 1)`, then its right derivative at `0` is at least the slope `A - g(0)` of the chord. -/
+/-- If $`g : \mathbb{R} \to \mathbb{R}` lies above its chord over $`[0, 1]`, that is,
+$`(1 - t) g(0) + t A \le g(t)` for $`t \in (0, 1)`, then its right derivative at $`0` is at least
+the slope $`A - g(0)` of the chord. -/
 theorem HasDerivWithinAt.sub_le_of_chord_le {g : ℝ → ℝ} {g' A : ℝ}
     (hd : HasDerivWithinAt g g' (Ioi 0) 0)
     (hc : ∀ t ∈ Ioo (0 : ℝ) 1, (1 - t) * g 0 + t * A ≤ g t) : A - g 0 ≤ g' := by
@@ -156,8 +163,9 @@ theorem HasDerivWithinAt.sub_le_of_chord_le {g : ℝ → ℝ} {g' A : ℝ}
   rw [slope_def_field, sub_zero, le_div_iff₀ ht.1]
   linarith [hc t ht]
 
-/-- Two curves leaving a common point with the same right derivative do not separate linearly:
-if `(s - t) * a ≤ ‖γ₁ s - γ₂ s‖` for all `s > t` close to `t`, then `a ≤ 0`. -/
+/-- Two curves leaving a common point with the same right derivative do not separate linearly: if
+$`(s - t) \cdot a \le \|\gamma_1(s) - \gamma_2(s)\|` for all $`s > t` close to {lean}`t`, then
+$`a \le 0`. -/
 theorem HasDerivWithinAt.nonpos_of_mul_le_norm_sub {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {γ₁ γ₂ : ℝ → E} {u : E} {t a : ℝ}
     (h₁ : HasDerivWithinAt γ₁ u (Ioi t) t) (h₂ : HasDerivWithinAt γ₂ u (Ioi t) t)
@@ -171,8 +179,8 @@ theorem HasDerivWithinAt.nonpos_of_mul_le_norm_sub {E : Type*} [NormedAddCommGro
 
 namespace TauCeti
 
-/-- A curve in a topological vector space whose difference quotients at `t` converge is
-continuous at `t`. -/
+/-- A curve in a topological vector space whose difference quotients at {lean}`t` converge is
+continuous at {lean}`t`. -/
 theorem continuousAt_of_tendsto_slope {𝕜 X : Type*} [NormedField 𝕜] [AddCommGroup X]
     [Module 𝕜 X] [TopologicalSpace X] [IsTopologicalAddGroup X] [ContinuousSMul 𝕜 X]
     {c : 𝕜 → X} {c' : X} {t : 𝕜}
@@ -184,16 +192,16 @@ theorem continuousAt_of_tendsto_slope {𝕜 X : Type*} [NormedField 𝕜] [AddCo
   simp only [sub_self, zero_smul, add_zero, sub_smul_slope, vsub_eq_sub, add_sub_cancel] at h'
   exact h'
 
-/-- A function vanishing at `0` has derivative `a` at `0` within `s` if and only if `f(t) / t → a`
-as `t → 0` within `s \ {0}`. -/
+/-- A function vanishing at $`0` has derivative {lean}`a` at $`0` within {lean}`s` if and only if
+$`f(t) / t \to a` as $`t \to 0` within {lean}`s \ {0}`. -/
 theorem hasDerivWithinAt_zero_iff_tendsto_div {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {f : 𝕜 → 𝕜} {a : 𝕜} {s : Set 𝕜} (hf0 : f 0 = 0) :
     HasDerivWithinAt f a s 0 ↔ Tendsto (fun t ↦ f t / t) (𝓝[s \ {0}] 0) (𝓝 a) := by
   simp [hasDerivWithinAt_iff_tendsto_slope, slope_fun_def_field, hf0]
 
-/-- If `f` is continuous on an interval `D` and `b f'` is positive on its interior, where `f'` is
-the derivative of `f`, then for `a, t ∈ D` we have `f a < f t` when `b (t - a) > 0` and
-`f t < f a` when `b (t - a) < 0`. -/
+/-- If {lean}`f` is continuous on an interval {lean}`D` and $`b f'` is positive on its interior,
+where {lean}`f'` is the derivative of {lean}`f`, then for $`a, t \in D` we have {lean}`f a < f t`
+when $`b(t - a) > 0` and {lean}`f t < f a` when $`b(t - a) < 0`. -/
 theorem lt_and_lt_of_hasDerivAt_of_mul_pos {D : Set ℝ} {f f' : ℝ → ℝ} {a b t : ℝ}
     (hD : D.OrdConnected) (hc : ContinuousOn f D) (hd : ∀ s ∈ interior D, HasDerivAt f (f' s) s)
     (hpos : ∀ s ∈ interior D, 0 < b * f' s) (ha : a ∈ D) (ht : t ∈ D) :
@@ -212,9 +220,10 @@ theorem lt_and_lt_of_hasDerivAt_of_mul_pos {D : Set ℝ} {f f' : ℝ → ℝ} {a
   · exact sub_pos.1 ((pos_iff_pos_of_mul_pos (key (by rintro rfl; simp at hbt))).1 hbt)
   · exact sub_neg.1 ((neg_iff_neg_of_mul_pos (key (by rintro rfl; simp at hbt))).1 hbt)
 
-/-- If `f s * d s + q s = 0` for `s` near `x`, where `f x = 0`, `q` has derivative `κ` at `x` and
-`d` tends to `a ≠ 0` at `x`, then `f` has derivative `-κ / a` at `x`: near `x` the slope of `f`
-is `-(slope q x s) / d s`. -/
+/-- If $`f(s) \cdot d(s) + q(s) = 0` for $`s` near {lean}`x`, where {lean}`f x = 0`, {lean}`q` has
+derivative {lean}`κ` at {lean}`x` and {lean}`d` tends to $`a \ne 0` at {lean}`x`, then {lean}`f` has
+derivative $`-\kappa / a` at {lean}`x`: near {lean}`x` the slope of {lean}`f` is
+$`-(\operatorname{slope}(q, x, s)) / d(s)`. -/
 theorem hasDerivAt_neg_div_of_mul_add_eq_zero {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {f d q : 𝕜 → 𝕜} {x κ a : 𝕜}
     (hid : ∀ᶠ s in 𝓝 x, f s * d s + q s = 0) (hf : f x = 0) (hq : HasDerivAt q κ x)
@@ -231,14 +240,15 @@ theorem hasDerivAt_neg_div_of_mul_add_eq_zero {𝕜 : Type*} [NontriviallyNormed
 
 end TauCeti
 
-/-- A function vanishing at `0` with right derivative `a` there has `f(t) / t → a` as `t → 0⁺`. -/
+/-- A function vanishing at $`0` with right derivative {lean}`a` there has $`f(t) / t \to a` as
+$`t \to 0^+`. -/
 theorem HasDerivWithinAt.tendsto_div_nhdsGT_zero {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     [PartialOrder 𝕜] {f : 𝕜 → 𝕜} {a : 𝕜} (hfa : HasDerivWithinAt f a (Ici 0) 0)
     (hf0 : f 0 = 0) : Tendsto (fun t ↦ f t / t) (𝓝[>] 0) (𝓝 a) := by
   simpa [Ici_sdiff_left] using (TauCeti.hasDerivWithinAt_zero_iff_tendsto_div hf0).1 hfa
 
-/-- A negative right derivative at `x` forces `f t < f x` for all `t > x` sufficiently close
-to `x`. -/
+/-- A negative right derivative at {lean}`x` forces $`f(t) < f(x)` for all $`t > x` sufficiently
+close to {lean}`x`. -/
 theorem HasDerivWithinAt.eventually_lt_of_neg {f : ℝ → ℝ} {a x : ℝ}
     (hf : HasDerivWithinAt f a (Ioi x) x) (ha : a < 0) :
     ∀ᶠ t in 𝓝[>] x, f t < f x := by
@@ -247,8 +257,8 @@ theorem HasDerivWithinAt.eventually_lt_of_neg {f : ℝ → ℝ} {a x : ℝ}
   rw [slope_def_field, div_lt_iff₀ (sub_pos.mpr hxt), zero_mul] at ht
   exact sub_neg.mp ht
 
-/-- A function bounded above by a differentiable comparison function to the right of `t`,
-with equality at `t`, eventually has forward slopes below any strict upper bound on the
+/-- A function bounded above by a differentiable comparison function to the right of {lean}`t`,
+with equality at {lean}`t`, eventually has forward slopes below any strict upper bound on the
 comparison function's right derivative. -/
 theorem HasDerivWithinAt.eventually_slope_lt_of_eventually_le {g W : ℝ → ℝ} {t d c : ℝ}
     (hd : HasDerivWithinAt g d (Ioi t) t) (ht : W t = g t)
@@ -261,9 +271,10 @@ theorem HasDerivWithinAt.eventually_slope_lt_of_eventually_le {g W : ℝ → ℝ
   exact (div_le_div_of_nonneg_right (sub_le_sub_right hws _)
     (sub_nonneg.mpr hts.le)).trans_lt hs
 
-/-- **Mean value estimate for slopes.** If `f` has derivative `f' s` within a convex set `D` at
-every `s ∈ D`, and `f' s` is within `C` of `v` on `D`, then every slope of `f` between two distinct
-points of `D` is within `C` of `v`. -/
+/-- *Mean value estimate for slopes.* If {lean}`f` has derivative $`f'(s)` within a convex set
+{lean}`D` at every $`s \in D`, and $`f'(s)` is within {lean}`C` of {lean}`v` on {lean}`D`, then
+every slope of {lean}`f` between two distinct points of {lean}`D` is within {lean}`C` of {lean}`v`.
+-/
 theorem Convex.norm_slope_sub_le_of_norm_hasDerivWithin_sub_le {𝕜 E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {D : Set 𝕜} (hD : Convex ℝ D) {f f' : 𝕜 → E} {v : E}
     {C : ℝ} (hf : ∀ s ∈ D, HasDerivWithinAt f (f' s) D s) (hC : ∀ s ∈ D, ‖f' s - v‖ ≤ C)
@@ -282,9 +293,10 @@ namespace TauCeti
 
 open Metric
 
-/-- Let `f t r` depend on a variable `t` with derivative `f' t r` near `x`, and let `f' t`
-converge to `f' x` uniformly on `U` as `t → x`. Then the difference quotients
-`(t - x)⁻¹ • (f t r - f x r)` converge to `f' x r` uniformly in `r ∈ U` as `t → x`. -/
+/-- Let $`f(t, r)` depend on a variable $`t` with derivative $`f'(t, r)` near {lean}`x`, and let
+$`f'(t)` converge to {lean}`f' x` uniformly on {lean}`U` as $`t \to x`. Then the difference
+quotients $`(t - x)^{-1} \cdot (f t r - f x r)` converge to $`f'(x, r)` uniformly in $`r \in U` as
+$`t \to x`. -/
 theorem tendstoUniformlyOn_slope_of_tendstoUniformlyOn {𝕜 α E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f f' : 𝕜 → α → E} {U : Set α} {x : 𝕜} {δ : ℝ}
     (hδ : 0 < δ) (hf : ∀ r ∈ U, ∀ t ∈ ball x δ, HasDerivAt (f · r) (f' t r) t)

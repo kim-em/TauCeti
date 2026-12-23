@@ -8,50 +8,60 @@ module
 public import TauCeti.Analysis.Calculus.IteratedGradient.RankOne
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multilinear evaluation and orthonormal-basis bounds for iterated gradients
 
-An iterated gradient `TauCeti.IteratedGradient E j` has `j` outer continuous-linear direction
-slots above a vector in `E`. Evaluating it via `TauCeti.IteratedGradient.evalTupleL` along a
-reversed tuple `m ∘ Fin.rev` agrees with left-to-right multilinear evaluation
-(`TauCeti.IteratedGradient.toContinuousMultilinearMap_apply`). When `E` is complete, Riesz
+An iterated gradient {name}`TauCeti.IteratedGradient` $`E` $`j` has $`j` outer continuous-linear
+direction slots above a vector in $`E`. Evaluating it via
+{name}`TauCeti.IteratedGradient.evalTupleL` along a reversed tuple {forward_lean}`m ∘ Fin.rev`
+agrees with left-to-right multilinear evaluation
+({forward}`TauCeti.IteratedGradient.toContinuousMultilinearMap_apply`). When $`E` is complete, Riesz
 representation and left uncurrying assemble this evaluation into a linear isometric equivalence
-`TauCeti.IteratedGradient.toContinuousMultilinearMapₗᵢ` between `TauCeti.IteratedGradient E j` and
-the space `E [×(j + 1)]→L[ℝ] ℝ` of scalar continuous multilinear maps, sending
-`TauCeti.iteratedGradientChain f j x` to `iteratedFDeriv ℝ (j + 1) f x` without any
-differentiability hypothesis. Consequently, `TauCeti.iteratedGradientChain f k x` and
-`iteratedFDeriv ℝ (k + 1) f x` have the same norm (`TauCeti.norm_iteratedGradientChain`) and the
-same difference norm
-(`TauCeti.norm_iteratedGradientChain_sub_iteratedGradientChain_eq_norm_iteratedFDeriv_sub`).
+{forward}`TauCeti.IteratedGradient.toContinuousMultilinearMapₗᵢ` between
+{name}`TauCeti.IteratedGradient` $`E` $`j` and the space $`E^{j + 1} \to_L \mathbb{R}` of scalar
+continuous multilinear maps ({name}`ContinuousMultilinearMap`), sending $`\operatorname{iteratedGradientChain}(f, j, x)` to
+$`\operatorname{iteratedFDeriv}(\mathbb{R}, j + 1, f, x)` without any differentiability hypothesis.
+Consequently, $`\operatorname{iteratedGradientChain}(f, k, x)` and
+$`\operatorname{iteratedFDeriv}(\mathbb{R}, k + 1, f, x)` have the same norm
+({forward}`TauCeti.norm_iteratedGradientChain`) and the same difference norm
+({forward}`TauCeti.norm_iteratedGradientChain_sub_iteratedGradientChain_eq_norm_iteratedFDeriv_sub`).
 
-Precomposing with a single outer contraction `TauCeti.IteratedGradient.contractL j 1 h` curries `h`
+Precomposing with a single outer contraction $`\operatorname{contractL}(j, 1, h)` curries $`h`
 into the first argument of the corresponding continuous multilinear map
-(`TauCeti.IteratedGradient.toContinuousMultilinearMapₗᵢ_contractL_one`). In uncurried form, the
-multilinear map of order `j + 2` is the left uncurrying of the one of order `j + 1` applied to the
-outer direction
-(`TauCeti.IteratedGradient.toContinuousMultilinearMapₗᵢ_succ_eq_curryLeft_symm`), and the one of
-order `1` is the left uncurrying of the inner product
-(`TauCeti.IteratedGradient.toContinuousMultilinearMapₗᵢ_zero_eq_curryLeft_symm`). Along a finite
-orthonormal basis `b` of `E`, the operator norm of an iterated gradient and the sum of the norms of
-its basis entries are comparable with explicit constants (`1` and `(card ι) ^ (j + 1)`).
+({forward}`TauCeti.IteratedGradient.toContinuousMultilinearMapₗᵢ_contractL_one`). In uncurried form,
+the multilinear map of order $`j + 2` is the left uncurrying of the one of order $`j + 1` applied to
+the outer direction
+({forward}`TauCeti.IteratedGradient.toContinuousMultilinearMapₗᵢ_succ_eq_curryLeft_symm`), and the
+one of order $`1` is the left uncurrying of the inner product
+({forward}`TauCeti.IteratedGradient.toContinuousMultilinearMapₗᵢ_zero_eq_curryLeft_symm`). Along a
+finite orthonormal basis $`b` of $`E`, the operator norm of an iterated gradient and the sum of the
+norms of its basis entries are comparable with explicit constants ($`1` and
+$`(\operatorname{card} \iota)^{j + 1}`).
 
 ## Main declarations
 
-* `TauCeti.IteratedGradient.toContinuousMultilinearMap_apply`: compatibility between
-  `toContinuousMultilinearMap` and `evalTupleL` along `Fin.rev`.
-* `TauCeti.IteratedGradient.toContinuousMultilinearMapₗᵢ`: the linear isometric equivalence
-  `IteratedGradient E j ≃ₗᵢ[ℝ] (E [×(j + 1)]→L[ℝ] ℝ)` when `E` is complete.
-* `TauCeti.IteratedGradient.toContinuousMultilinearMapₗᵢ_iteratedGradientChain`: under this
-  equivalence, `iteratedGradientChain f j x` corresponds to `iteratedFDeriv ℝ (j + 1) f x`.
-* `TauCeti.norm_iteratedFDeriv_iteratedGradientChain`, `TauCeti.norm_iteratedGradientChain`,
-  `TauCeti.iteratedGradientChain_sub`, and
-  `TauCeti.norm_iteratedGradientChain_sub_iteratedGradientChain_eq_norm_iteratedFDeriv_sub`:
-  pointwise norm and difference comparisons between `iteratedGradientChain` and `iteratedFDeriv`.
-* `TauCeti.IteratedGradient.norm_le_sum_norm_evalTupleL_apply_orthonormalBasis` and
-  `TauCeti.IteratedGradient.sum_norm_evalTupleL_apply_orthonormalBasis_le`: equivalence between the
-  operator norm of an iterated gradient and the `ℓ¹` sum of its entries along a finite orthonormal
-  basis.
+* {forward}`TauCeti.IteratedGradient.toContinuousMultilinearMap_apply`: compatibility between
+  {forward_lean (ns := TauCeti.IteratedGradient)}`toContinuousMultilinearMap` and
+  {name (full := TauCeti.IteratedGradient.evalTupleL)}`evalTupleL` along {name}`Fin.rev`.
+* {forward}`TauCeti.IteratedGradient.toContinuousMultilinearMapₗᵢ`: the linear isometric equivalence
+  between $`\operatorname{IteratedGradient}(E, j)` and the continuous $`\mathbb{R}`-multilinear maps
+  from $`E^{j + 1}` to $`\mathbb{R}` when $`E` is complete.
+* {forward}`TauCeti.IteratedGradient.toContinuousMultilinearMapₗᵢ_iteratedGradientChain`: under this
+  equivalence, $`\operatorname{iteratedGradientChain}(f, j, x)` corresponds to
+  $`\operatorname{iteratedFDeriv}(\mathbb{R}, j + 1, f, x)`.
+* {forward}`TauCeti.norm_iteratedFDeriv_iteratedGradientChain`,
+  {forward}`TauCeti.norm_iteratedGradientChain`, {forward}`TauCeti.iteratedGradientChain_sub`, and
+  {forward}`TauCeti.norm_iteratedGradientChain_sub_iteratedGradientChain_eq_norm_iteratedFDeriv_sub`:
+  pointwise norm and difference comparisons between
+  {name (full := TauCeti.iteratedGradientChain)}`iteratedGradientChain` and {name}`iteratedFDeriv`.
+* {forward}`TauCeti.IteratedGradient.norm_le_sum_norm_evalTupleL_apply_orthonormalBasis` and
+  {forward}`TauCeti.IteratedGradient.sum_norm_evalTupleL_apply_orthonormalBasis_le`: equivalence
+  between the operator norm of an iterated gradient and the $`\mathcal{l}^1` sum of its entries
+  along a finite orthonormal basis.
 -/
 
 public section
@@ -66,8 +76,8 @@ section InnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- Evaluating `toContinuousMultilinearMap E j G` at `m` agrees with
-`evalTupleL j (m ∘ Fin.rev) G`. -/
+/-- Evaluating {lean}`toContinuousMultilinearMap E j G` at {lean}`m` agrees with
+{lean}`evalTupleL j (m ∘ Fin.rev) G`. -/
 @[simp]
 theorem toContinuousMultilinearMap_apply :
     ∀ (j : ℕ) (G : IteratedGradient E j) (m : Fin (j + 1) → E),
@@ -88,8 +98,8 @@ theorem norm_evalTupleL_apply_orthonormalBasis_le {ι : Type*} [Fintype ι] (j :
   refine (norm_evalTupleL_apply_le j (fun k => b (r k)) G).trans_eq ?_
   rw [Finset.prod_eq_one fun k _ => b.orthonormal.1 (r k), mul_one]
 
-/-- The sum of the norms of all entries of `G : IteratedGradient E j` along an orthonormal basis
-`b` is at most `(card ι) ^ (j + 1) * ‖G‖`. -/
+/-- The sum of the norms of all entries of {lean}`G : IteratedGradient E j` along an orthonormal
+basis {lean}`b` is at most $`(\operatorname{card} \iota)^{j + 1} \cdot \|G\|`. -/
 theorem sum_norm_evalTupleL_apply_orthonormalBasis_le {ι : Type*} [Fintype ι] (j : ℕ)
     (G : IteratedGradient E j) (b : OrthonormalBasis ι ℝ E) :
     ∑ r : Fin (j + 1) → ι, ‖evalTupleL j (fun k => b (r k)) G‖ ≤
@@ -108,7 +118,7 @@ section CompleteSpace
 
 variable (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-/-- On a complete real inner product space, `toContinuousMultilinearMap E j` is surjective. -/
+/-- On a complete real inner product space, {lean}`toContinuousMultilinearMap E j` is surjective. -/
 theorem toContinuousMultilinearMap_surjective :
     (j : ℕ) → Function.Surjective (toContinuousMultilinearMap E j)
   | 0 => by
@@ -134,8 +144,9 @@ theorem toContinuousMultilinearMap_surjective :
         ℝ).symm.surjective.comp
         ((ContinuousLinearEquiv.refl ℝ E).arrowCongr e.toContinuousLinearEquiv).surjective
 
-/-- On a complete real inner product space, `IteratedGradient E j` is linearly isometric to the
-space `E [×(j + 1)]→L[ℝ] ℝ` of scalar continuous multilinear maps in `j + 1` arguments. -/
+/-- On a complete real inner product space, {lean}`IteratedGradient E j` is linearly isometric to
+the space {lean}`E [×(j + 1)]→L[ℝ] ℝ` of scalar continuous multilinear maps in $`j + 1` arguments.
+-/
 def toContinuousMultilinearMapₗᵢ (j : ℕ) :
     IteratedGradient E j ≃ₗᵢ[ℝ] (E [×(j + 1)]→L[ℝ] ℝ) :=
   LinearIsometryEquiv.ofSurjective (toContinuousMultilinearMap E j)
@@ -143,29 +154,29 @@ def toContinuousMultilinearMapₗᵢ (j : ℕ) :
 
 variable {E}
 
-/-- As a function, `toContinuousMultilinearMapₗᵢ E j` agrees with
-`toContinuousMultilinearMap E j`. -/
+/-- As a function, {lean}`toContinuousMultilinearMapₗᵢ E j` agrees with
+{lean}`toContinuousMultilinearMap E j`. -/
 @[simp]
 theorem coe_toContinuousMultilinearMapₗᵢ (j : ℕ) :
     ⇑(toContinuousMultilinearMapₗᵢ E j) = toContinuousMultilinearMap E j :=
   LinearIsometryEquiv.coe_ofSurjective _ _
 
-/-- The underlying linear isometry of `toContinuousMultilinearMapₗᵢ E j` is
-`toContinuousMultilinearMap E j`. -/
+/-- The underlying linear isometry of {lean}`toContinuousMultilinearMapₗᵢ E j` is
+{lean}`toContinuousMultilinearMap E j`. -/
 @[simp]
 theorem toLinearIsometry_toContinuousMultilinearMapₗᵢ (j : ℕ) :
     (toContinuousMultilinearMapₗᵢ E j).toLinearIsometry = toContinuousMultilinearMap E j :=
   LinearIsometry.ext fun G => congrFun (coe_toContinuousMultilinearMapₗᵢ j) G
 
-/-- Evaluating `toContinuousMultilinearMapₗᵢ E j G` at `m` agrees with
-`evalTupleL j (m ∘ Fin.rev) G`. -/
+/-- Evaluating {lean}`toContinuousMultilinearMapₗᵢ E j G` at {lean}`m` agrees with
+{lean}`evalTupleL j (m ∘ Fin.rev) G`. -/
 theorem toContinuousMultilinearMapₗᵢ_apply (j : ℕ) (G : IteratedGradient E j)
     (m : Fin (j + 1) → E) :
     toContinuousMultilinearMapₗᵢ E j G m = evalTupleL j (m ∘ Fin.rev) G := by
   rw [coe_toContinuousMultilinearMapₗᵢ, toContinuousMultilinearMap_apply]
 
-/-- Evaluating `(toContinuousMultilinearMapₗᵢ E j).symm M` along `m` recovers
-`M (m ∘ Fin.rev)`. -/
+/-- Evaluating {lean}`(toContinuousMultilinearMapₗᵢ E j).symm M` along {lean}`m` recovers
+{lean}`M (m ∘ Fin.rev)`. -/
 @[simp]
 theorem evalTupleL_toContinuousMultilinearMapₗᵢ_symm (j : ℕ) (m : Fin (j + 1) → E)
     (M : E [×(j + 1)]→L[ℝ] ℝ) :
@@ -173,8 +184,8 @@ theorem evalTupleL_toContinuousMultilinearMapₗᵢ_symm (j : ℕ) (m : Fin (j +
   have h : m = (m ∘ Fin.rev) ∘ Fin.rev := funext fun i => by simp
   conv_lhs => rw [h, ← toContinuousMultilinearMapₗᵢ_apply, LinearIsometryEquiv.apply_symm_apply]
 
-/-- Contracting one outer slot of `G` at `h` curries `h` into the first argument of the
-corresponding continuous multilinear map. -/
+/-- Contracting one outer slot of {lean}`G` at {lean}`h` curries {lean}`h` into the first argument
+of the corresponding continuous multilinear map. -/
 theorem toContinuousMultilinearMapₗᵢ_contractL_one (j : ℕ) (h : E)
     (G : IteratedGradient E (j + 1)) :
     toContinuousMultilinearMapₗᵢ E j (contractL j 1 h G) =
@@ -184,10 +195,10 @@ theorem toContinuousMultilinearMapₗᵢ_contractL_one (j : ℕ) (h : E)
     toContinuousMultilinearMapₗᵢ_apply, contractL_one, ContinuousLinearMap.apply_apply,
     Fin.cons_comp_rev, evalTupleL_snoc_apply]
 
-/-- The multilinear form of `G : IteratedGradient E (j + 1)` is the left uncurrying of the field
-`h ↦ toContinuousMultilinearMapₗᵢ E j (G h)`: the outer direction of `G` becomes the first
-argument. This is the uncurried form of
-`TauCeti.IteratedGradient.toContinuousMultilinearMapₗᵢ_contractL_one`. -/
+/-- The multilinear form of {lean}`G : IteratedGradient E (j + 1)` is the left uncurrying of the
+field {lean}`fun h ↦ toContinuousMultilinearMapₗᵢ E j (G h)`: the outer direction of {lean}`G`
+becomes the first argument. This is the uncurried form of
+{name}`TauCeti.IteratedGradient.toContinuousMultilinearMapₗᵢ_contractL_one`. -/
 theorem toContinuousMultilinearMapₗᵢ_succ_eq_curryLeft_symm (j : ℕ)
     (G : IteratedGradient E (j + 1)) :
     toContinuousMultilinearMapₗᵢ E (j + 1) G =
@@ -200,8 +211,8 @@ theorem toContinuousMultilinearMapₗᵢ_succ_eq_curryLeft_symm (j : ℕ)
     ← toContinuousMultilinearMapₗᵢ_contractL_one, contractL_one, ContinuousLinearMap.apply_apply]
   simp
 
-/-- The multilinear form of a gradient `g` is the left uncurrying of the field `h ↦ ⟪g, h⟫` of
-multilinear maps of order zero. -/
+/-- The multilinear form of a gradient {lean}`g` is the left uncurrying of the field
+{lean}`fun h : E ↦ ⟪g, h⟫_ℝ` of multilinear maps of order zero. -/
 theorem toContinuousMultilinearMapₗᵢ_zero_eq_curryLeft_symm (g : E) :
     toContinuousMultilinearMapₗᵢ E 0 g =
       (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (0 + 1) => E) ℝ).symm
@@ -212,10 +223,10 @@ theorem toContinuousMultilinearMapₗᵢ_zero_eq_curryLeft_symm (g : E) :
     continuousMultilinearCurryLeftEquiv_symm_apply, ContinuousLinearMap.comp_apply]
   simp
 
-/-- Under `toContinuousMultilinearMapₗᵢ`, the classical `j`th iterated-gradient field of any
-scalar function `f` at `x` is `iteratedFDeriv ℝ (j + 1) f x`. No differentiability assumption is
-needed: both sides use the `fderiv` junk-value convention at each step, vanishing whenever the
-preceding stage fails to be differentiable at `x`. -/
+/-- Under {name}`toContinuousMultilinearMapₗᵢ`, the classical {lean}`j`th iterated-gradient field of
+any scalar function {lean}`f` at {lean}`x` is {lean}`iteratedFDeriv ℝ (j + 1) f x`. No
+differentiability assumption is needed: both sides use the {name}`fderiv` junk-value convention at
+each step, vanishing whenever the preceding stage fails to be differentiable at {lean}`x`. -/
 theorem toContinuousMultilinearMapₗᵢ_iteratedGradientChain (f : E → ℝ) (j : ℕ) (x : E) :
     toContinuousMultilinearMapₗᵢ E j (iteratedGradientChain f j x) =
       iteratedFDeriv ℝ (j + 1) f x := by
@@ -240,8 +251,8 @@ theorem toContinuousMultilinearMapₗᵢ_iteratedGradientChain (f : E → ℝ) (
         Function.comp_apply, Fin.rev_last]
       exact hfd
 
-/-- Evaluating `iteratedGradientChain f j x` along `m ∘ Fin.rev` gives
-`iteratedFDeriv ℝ (j + 1) f x m`. -/
+/-- Evaluating {lean}`iteratedGradientChain f j x` along {lean}`m ∘ Fin.rev` gives
+{lean}`iteratedFDeriv ℝ (j + 1) f x m`. -/
 theorem evalTupleL_comp_rev_iteratedGradientChain (f : E → ℝ) (j : ℕ) (x : E)
     (m : Fin (j + 1) → E) :
     evalTupleL j (m ∘ Fin.rev) (iteratedGradientChain f j x) =
@@ -255,7 +266,7 @@ section OrthonormalBasisLowerBound
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-- The operator norm of an iterated gradient is bounded by the sum of the norms of its entries
-along a finite orthonormal basis `b`. -/
+along a finite orthonormal basis {lean}`b`. -/
 theorem norm_le_sum_norm_evalTupleL_apply_orthonormalBasis {ι : Type*} [Fintype ι] (j : ℕ)
     (G : IteratedGradient E j) (b : OrthonormalBasis ι ℝ E) :
     ‖G‖ ≤ ∑ r : Fin (j + 1) → ι, ‖evalTupleL j (fun k => b (r k)) G‖ := by
@@ -274,8 +285,8 @@ section Classical
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-/-- Taking `i` further derivatives of the `k`th iterated-gradient field has the same norm as
-taking `i + k + 1` derivatives of the original scalar function. No smoothness is needed. -/
+/-- Taking {lean}`i` further derivatives of the {lean}`k`th iterated-gradient field has the same
+norm as taking $`i + k + 1` derivatives of the original scalar function. No smoothness is needed. -/
 theorem norm_iteratedFDeriv_iteratedGradientChain (f : E → ℝ) (i k : ℕ) (x : E) :
     ‖iteratedFDeriv ℝ i (iteratedGradientChain f k) x‖ =
       ‖iteratedFDeriv ℝ (i + k + 1) f x‖ := by
@@ -298,8 +309,8 @@ theorem norm_iteratedGradientChain (f : E → ℝ) (k : ℕ) (x : E) :
   rw [← (IteratedGradient.toContinuousMultilinearMapₗᵢ E k).norm_map,
     IteratedGradient.toContinuousMultilinearMapₗᵢ_iteratedGradientChain]
 
-/-- Iterated-gradient fields through order `k + 1` preserve subtraction of scalar functions
-that are `C^{k+1}` at the point of evaluation. -/
+/-- Iterated-gradient fields through order $`k + 1` preserve subtraction of scalar functions
+that are $`C^{k+1}` at the point of evaluation. -/
 @[simp]
 theorem iteratedGradientChain_sub {f g : E → ℝ} {x : E}
     (k : ℕ) (hf : ContDiffAt ℝ (k + 1) f x) (hg : ContDiffAt ℝ (k + 1) g x) :
@@ -311,7 +322,7 @@ theorem iteratedGradientChain_sub {f g : E → ℝ} {x : E}
     IteratedGradient.toContinuousMultilinearMapₗᵢ_iteratedGradientChain]
   exact fun_iteratedFDeriv_sub_apply (hf.of_le (by simp)) (hg.of_le (by simp))
 
-/-- The order-`k + 1` iterated-gradient fields of two scalar functions have the same difference
+/-- The order-$`k + 1` iterated-gradient fields of two scalar functions have the same difference
 norm at any point as their multilinear derivatives. This identifies the error seminorms in smooth
 approximation. -/
 theorem norm_iteratedGradientChain_sub_iteratedGradientChain_eq_norm_iteratedFDeriv_sub

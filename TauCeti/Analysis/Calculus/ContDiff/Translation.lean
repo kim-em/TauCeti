@@ -11,26 +11,30 @@ public import Mathlib.Topology.Algebra.Group.ContinuousDiv
 public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 import Mathlib.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Translating `C^n` functions on balls and `C^n` charts
+# Translating $`C^n` functions on balls and $`C^n` charts
 
-Translating the argument of a function `f` by `a` moves the ball on which `f` is `C^n`:
-if `f` is `C^n` on `ball x R`, then `y ↦ f (y + a)` is `C^n` on `ball (x - a) R`. The case
-`a = x` recentres a ball computation at the origin. In the same way, a `C^n` chart defined on
-displacements from a point `x` is recentred into a chart around `x`.
+Translating the argument of a function $`f` by $`a` moves the ball on which $`f` is $`C^n`: if $`f`
+is $`C^n` on $`\operatorname{ball}(x, R)`, then $`y \mapsto f (y + a)` is $`C^n` on
+$`\operatorname{ball}(x - a, R)`. The case $`a = x` recentres a ball computation at the origin. In
+the same way, a $`C^n` chart defined on displacements from a point $`x` is recentred into a chart
+around $`x`.
 
-Since translations commute with derivatives, the mean value inequality bounds the `k`th
-derivative of the difference `y ↦ f (y + a) - f y` of a `C^{k+1}` function by
-`‖a‖ * sup ‖D^{k+1} f‖`.
+Since translations commute with derivatives, the mean value inequality bounds the $`k`th
+derivative of the difference $`y \mapsto f (y + a) - f y` of a $`C^{k+1}` function by
+$`\|a\| \cdot \sup \|D^{k+1} f\|`.
 
 ## Main declarations
 
-* `ContDiffOn.comp_add_right_ball`: translation of a `C^n` function on a ball.
-* `TauCeti.exists_chart_comp_sub`: a `C^n` chart `q` with `0` in its source, precomposed with
-  `w ↦ w - x`, is a `C^n` chart around `x` with the same derivative.
-* `ContDiff.norm_iteratedFDeriv_sub_comp_add_right_le`: the derivative bound for the difference of
-  a function and its translate.
+* {forward}`ContDiffOn.comp_add_right_ball`: translation of a $`C^n` function on a ball.
+* {forward}`TauCeti.exists_chart_comp_sub`: a $`C^n` chart $`q` with $`0` in its source, precomposed
+  with $`w \mapsto w - x`, is a $`C^n` chart around $`x` with the same derivative.
+* {forward}`ContDiff.norm_iteratedFDeriv_sub_comp_add_right_le`: the derivative bound for the
+  difference of a function and its translate.
 -/
 
 public section
@@ -42,8 +46,8 @@ open Metric
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : WithTop ℕ∞} {f : E → F} {x : E} {R : ℝ}
 
-/-- If `f` is `C^n` on the ball `ball x R`, then its translate `y ↦ f (y + a)` is `C^n` on the
-translated ball `ball (x - a) R`. -/
+/-- If {lean}`f` is $`C^n` on the ball {lean}`ball x R`, then its translate $`y \mapsto f (y + a)`
+is $`C^n` on the translated ball {lean}`ball (x - a) R`. -/
 theorem comp_add_right_ball (hf : ContDiffOn 𝕜 n f (ball x R)) (a : E) :
     ContDiffOn 𝕜 n (fun y ↦ f (y + a)) (ball (x - a) R) :=
   hf.comp (contDiffOn_id.add contDiffOn_const) (preimage_add_right_ball a x R).superset
@@ -55,8 +59,9 @@ namespace ContDiff
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Derivatives of a difference.** If `f` is `C^{k+1}` and `‖iteratedFDeriv 𝕜 (k + 1) f x‖ ≤ M`
-for all `x`, then the `k`th derivative of `y ↦ f (y + a) - f y` is bounded by `M * ‖a‖`. -/
+/-- *Derivatives of a difference.* If {lean}`f` is $`C^{k+1}` and
+{lean}`‖iteratedFDeriv 𝕜 (k + 1) f x‖ ≤ M` for all {lean}`x`, then the {lean}`k`th derivative of
+$`y \mapsto f (y + a) - f y` is bounded by $`M \cdot \|a\|`. -/
 theorem norm_iteratedFDeriv_sub_comp_add_right_le {k : ℕ} {f : E → F}
     (hf : ContDiff 𝕜 (k + 1) f) {M : ℝ} (hM : ∀ x, ‖iteratedFDeriv 𝕜 (k + 1) f x‖ ≤ M)
     (a x : E) : ‖iteratedFDeriv 𝕜 k (fun y ↦ f (y + a) - f y) x‖ ≤ M * ‖a‖ := by
@@ -78,11 +83,12 @@ namespace TauCeti
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : WithTop ℕ∞}
 
-/-- **Recentring a chart.** Let `q` be a `C^n` chart with `C^n` inverse, with `0` in its source
-and derivative `A` at `0`. Precomposing `q` with the translation `w ↦ w - x` and restricting it to
-an open set `V` containing `x` gives a `C^n` chart around `x`, with `C^n` inverse and derivative
-`A` at `x`. It cuts out a set `S` by `e z ∈ L` as soon as, on `V`, the set `S` is cut out by
-`q (w - x) ∈ L`. -/
+/-- *Recentring a chart.* Let {lean}`q` be a $`C^n` chart with $`C^n` inverse, with $`0` in its
+source and derivative {lean}`A` at $`0`. Precomposing {lean}`q` with the translation
+$`w \mapsto w - x` and restricting it to an open set {lean}`V` containing {lean}`x` gives a $`C^n`
+chart around {lean}`x`, with $`C^n` inverse and derivative {lean}`A` at {lean}`x`. It cuts out a set
+{lean}`S` by $`e z \in L` as soon as, on {lean}`V`, the set {lean}`S` is cut out by
+$`q (w - x) \in L`. -/
 theorem exists_chart_comp_sub {q : OpenPartialHomeomorph E F} {A : E →L[𝕜] F} {x : E}
     (hq0 : 0 ∈ q.source) (hqd : HasFDerivAt q A 0)
     (hqC : ∀ z ∈ q.source, ContDiffAt 𝕜 n q z) (hqCs : ∀ z ∈ q.target, ContDiffAt 𝕜 n q.symm z)

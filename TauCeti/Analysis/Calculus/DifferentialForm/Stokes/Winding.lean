@@ -15,37 +15,42 @@ import TauCeti.Analysis.Calculus.DifferentialForm.Stokes
 import TauCeti.Analysis.Contour.Winding.Number.Degree
 import TauCeti.Topology.Circle.Normalize
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutoff integrals of phase forms around an annulus
 
-Let `f` be a complex function without zeros on the circle of radius `r` about `c`. Its phase form
-`Im (f⁻¹ df)` (`TauCeti.phaseForm`) integrates once around that circle to `2π` times the degree of
-the direction map `ζ ↦ f (c + r ζ) / ‖f (c + r ζ)‖` of the circle
-(`TauCeti.intervalIntegral_phaseForm_circleMap_eq_two_pi_mul_degree`): the integral is the
-imaginary part of `∫ γ'/γ` for `γ = f ∘ circleMap c r`, which is `2πi` times the winding number of
-`γ` around `0`.
+Let $`f` be a complex function without zeros on the circle of radius $`r` about $`c`. Its phase form
+$`\operatorname{Im}(f^{-1}(df))` ({name}`TauCeti.phaseForm`) integrates once around that circle to
+$`2\pi` times the degree of the direction map $`\zeta \mapsto f(c + r \zeta) / \|f(c + r \zeta)\|`
+of the circle ({forward}`TauCeti.intervalIntegral_phaseForm_circleMap_eq_two_pi_mul_degree`): the
+integral is the imaginary part of $`\int \gamma'/\gamma` for {forward_lean}`γ = f ∘ circleMap c r`,
+which is $`2\pi i` times the winding number of $`\gamma` around $`0`.
 
-Let now `Ψ` be a real function equal to `1` on the inner circle and `0` on the outer circle of the
-closed annulus `r ≤ ‖z - c‖ ≤ b`, and let `f` be `C²` without zeros on the annulus. Then
+Let now $`\Psi` be a real function equal to $`1` on the inner circle and $`0` on the outer circle of
+the closed annulus $`r \le \|z - c\| \le b`, and let $`f` be $`C^2` without zeros on the annulus.
+Then
 
-`∫_{r ≤ ‖z - c‖ ≤ b} (dΨ ∧ Im (f⁻¹ df))(1, i) = -2π deg`
+$$`\int_{r \le \|z - c\| \le b} (d\Psi \wedge \operatorname{Im}(f^{-1}(df)))(1, i) = -2\pi \deg`
 
-(`TauCeti.setIntegral_annulus_fderiv_mul_phaseForm_sub_eq_neg_two_pi_mul_degree`). The phase form
-is closed away from the zeros of `f` (`TauCeti.extDeriv_phaseForm`), so the integrand is the
-exterior derivative of `Ψ Im (f⁻¹ df)`, and Stokes' formula on the annulus
-(`TauCeti.integral_extDeriv_annulus`) reduces the integral to the inner circle.
+({forward}`TauCeti.setIntegral_annulus_fderiv_mul_phaseForm_sub_eq_neg_two_pi_mul_degree`). The
+phase form is closed away from the zeros of $`f` ({name}`TauCeti.extDeriv_phaseForm`), so the
+integrand is the exterior derivative of $`\Psi \operatorname{Im}(f^{-1}(df))`, and Stokes' formula
+on the annulus ({name}`TauCeti.integral_extDeriv_annulus`) reduces the integral to the inner circle.
 
 This is the local computation in Chern's proof of the Gauss–Bonnet theorem: the integral of
-`dΨ ∧ ω` for the angle form `ω` of a unit vector field near one of its zeros, cut off by `Ψ`,
-is `-2π` times the index of the zero.
+$`d\Psi \wedge \omega` for the angle form $`\omega` of a unit vector field near one of its zeros,
+cut off by $`\Psi`, is $`-2\pi` times the index of the zero.
 
 ## Main results
 
-* `TauCeti.intervalIntegral_phaseForm_circleMap_eq_two_pi_mul_degree`: the phase form integrates
-  around a circle to `2π` times the degree of the direction map.
-* `TauCeti.setIntegral_annulus_fderiv_mul_phaseForm_sub_eq_neg_two_pi_mul_degree`: the cutoff
-  integral of the phase form over an annulus is `-2π` times that degree on the inner circle.
+* {forward}`TauCeti.intervalIntegral_phaseForm_circleMap_eq_two_pi_mul_degree`: the phase form
+  integrates around a circle to $`2\pi` times the degree of the direction map.
+* {forward}`TauCeti.setIntegral_annulus_fderiv_mul_phaseForm_sub_eq_neg_two_pi_mul_degree`: the
+  cutoff integral of the phase form over an annulus is $`-2\pi` times that degree on the inner
+  circle.
 
 ## References
 
@@ -64,11 +69,11 @@ namespace TauCeti
 
 variable {Ψ : ℂ → ℝ} {f : ℂ → ℂ} {c : ℂ} {r b : ℝ}
 
-/-- **The phase form integrates around a circle to `2π` times the degree.** If `f` is `C¹` near
-the circle of radius `r` about `c`, and `d : S¹ → S¹` is its direction map
-`d ζ = f (c + r ζ) / ‖f (c + r ζ)‖` there, then the phase form `Im (f⁻¹ df)` integrates once
-around the circle to `2π` times the degree of `d`. The equation for `d` forces `f` to have no
-zero on the circle. -/
+/-- *The phase form integrates around a circle to $`2\pi` times the degree.* If {lean}`f` is $`C^1`
+near the circle of radius {lean}`r` about {lean}`c`, and $`d : S^1 \to S^1` is its direction map
+$`d \zeta = f (c + r \zeta) / \|f (c + r \zeta)\|` there, then the phase form
+$`\operatorname{Im}(f^{-1}(df))` integrates once around the circle to $`2\pi` times the degree of
+{lean}`d`. The equation for {lean}`d` forces {lean}`f` to have no zero on the circle. -/
 theorem intervalIntegral_phaseForm_circleMap_eq_two_pi_mul_degree
     (hf : ∀ θ, ContDiffAt ℝ 1 f (circleMap c r θ)) (d : C(Circle, Circle))
     (hd : ∀ ζ : Circle, (d ζ : ℂ) = f (c + r * ζ) / ‖f (c + r * ζ)‖) :
@@ -99,11 +104,12 @@ theorem intervalIntegral_phaseForm_circleMap_eq_two_pi_mul_degree
     (∫ θ in -π..π, (γ θ - 0)⁻¹ * deriv γ θ), ← hwind]
   simp
 
-/-- **The cutoff integral of a phase form over an annulus.** Let `Ψ` be `C¹` and `f` be `C²`
-without zeros near the closed annulus `r ≤ ‖z - c‖ ≤ b`, with `0 ≤ r ≤ b`. If `Ψ` is `1` on the
-inner circle and `0` on the outer circle, then the integral over the annulus of
-`dΨ ∧ Im (f⁻¹ df)` on the positive basis `(1, i)` is `-2π` times the degree of the direction map
-`d ζ = f (c + r ζ) / ‖f (c + r ζ)‖` of the inner circle. -/
+/-- *The cutoff integral of a phase form over an annulus.* Let {lean}`Ψ` be $`C^1` and {lean}`f` be
+$`C^2` without zeros near the closed annulus $`r \le \|z - c\| \le b`, with $`0 \le r \le b`. If
+{lean}`Ψ` is $`1` on the inner circle and $`0` on the outer circle, then the integral over the
+annulus of $`d\Psi \wedge \operatorname{Im}(f^{-1}(df))` on the positive basis $`(1, i)` is $`-2\pi`
+times the degree of the direction map $`d \zeta = f (c + r \zeta) / \|f (c + r \zeta)\|` of the
+inner circle. -/
 theorem setIntegral_annulus_fderiv_mul_phaseForm_sub_eq_neg_two_pi_mul_degree (hr : 0 ≤ r)
     (hrb : r ≤ b) (hΨ : ∀ z ∈ {z : ℂ | r ≤ ‖z - c‖ ∧ ‖z - c‖ ≤ b}, ContDiffAt ℝ 1 Ψ z)
     (hf : ∀ z ∈ {z : ℂ | r ≤ ‖z - c‖ ∧ ‖z - c‖ ≤ b}, ContDiffAt ℝ 2 f z)

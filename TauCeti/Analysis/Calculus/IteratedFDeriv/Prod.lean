@@ -10,41 +10,47 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated derivatives in one variable of a product
 
-The iterated derivative of a slice `x ↦ f (p, x)` is the total iterated derivative of `f`
-restricted to directions in the second factor, and likewise for a slice `p ↦ f (p, x)` in the
-first factor. Consequently these partial derivatives vary continuously in both variables when `f`
+The iterated derivative of a slice $`x \mapsto f (p, x)` is the total iterated derivative of $`f`
+restricted to directions in the second factor, and likewise for a slice $`p \mapsto f (p, x)` in the
+first factor. Consequently these partial derivatives vary continuously in both variables when $`f`
 is sufficiently differentiable. This gives the joint derivative continuity needed for smooth
 families in function spaces. Likewise, the iterated derivatives of the slices of two maps differ at
-most by their total ones (`ContDiffAt.norm_iteratedFDeriv_prod_right_sub_le`).
+most by their total ones ({forward}`ContDiffAt.norm_iteratedFDeriv_prod_right_sub_le`).
 
-The same holds for the iterated derivatives of `x ↦ F (x, p.2)` in the first variable of a `C^n`
-map `F` on an open subset `W` of `E × P`: they are continuous in `p` on `W`
-(`ContDiffOn.continuousOn_iteratedFDeriv_partial`). The first derivative is itself `C^m` on
-`W` when `F` is `C^(m+1)` (`ContDiffOn.fderiv_partial_of_isOpen`), and the `k`-th derivative is
-`C^m` on `W` when `k + m ≤ n` (`ContDiffOn.contDiffOn_iteratedFDeriv_partial`). More generally,
-if a family `g : Q → E → G` indexed by a bare topological space `Q` agrees locally on `Q × s` (for
-a set `s` with unique derivatives) with `F (·, ξ q)` for a map `F` that is `C^n` at
-`(z₀, ξ q₀)` and a continuous parameter map `ξ`, its iterated derivatives within `s` through
-order `n` are jointly continuous at `(q₀, z₀)`
-(`ContDiffAt.continuousAt_iteratedFDerivWithin_partial`). Joint continuity of these partial
-derivatives is the hypothesis for differentiating under an integral
-over a compact parameter space without differentiable structure.
+The same holds for the iterated derivatives of $`x \mapsto F(x, p_2)` in the first variable of a
+$`C^n` map $`F` on an open subset $`W` of $`E \times P`: they are continuous in $`p` on $`W`
+({forward}`ContDiffOn.continuousOn_iteratedFDeriv_partial`). The first derivative is itself $`C^m`
+on $`W` when $`F` is $`C^{m+1}` ({forward}`ContDiffOn.fderiv_partial_of_isOpen`), and the $`k`-th
+derivative is $`C^m` on $`W` when $`k + m \le n`
+({forward}`ContDiffOn.contDiffOn_iteratedFDeriv_partial`). More generally, if a family
+$`g : Q \to E \to G` indexed by a bare topological space $`Q` agrees locally on $`Q \times s` (for a
+set $`s` with unique derivatives) with $`F(\cdot, \xi(q))` for a map $`F` that is $`C^n` at
+$`(z_0, \xi q_0)` and a continuous parameter map $`\xi`, its iterated derivatives within $`s`
+through order $`n` are jointly continuous at $`(q_0, z_0)`
+({forward}`ContDiffAt.continuousAt_iteratedFDerivWithin_partial`). Joint continuity of these partial
+derivatives is the hypothesis for differentiating under an integral over a compact parameter space
+without differentiable structure.
 
 The within-set versions require unique derivatives only on the product,
 so they also handle coordinate domains of manifolds with boundary or corners.
 
-For a function `g` on a normed space `E` and a normed algebra `A`, the product
-`z ↦ z.2 * g z.1` on `E × A` is linear in its second variable. By the Leibniz rule, its `k`-th
-iterated derivative has norm at most `‖z.2‖ ‖D^k g (z.1)‖ + k ‖D^(k-1) g (z.1)‖`
-(`TauCeti.norm_iteratedFDeriv_snd_mul_comp_fst_le`). The fibrewise multiplication
-`z ↦ (z.1, z.2 * g z.1)` therefore has `k`-th iterated derivative of norm at most the maximum of `1`
-and this bound when `1 ≤ k` (`TauCeti.norm_iteratedFDeriv_fst_prodMk_snd_mul_comp_fst_le`). If
-`‖z.2‖ ≤ Θ` and the derivatives of `g` of order at most `k` are bounded by `C ≥ 1`, this is at most
-`(Θ + k) C` (`TauCeti.norm_iteratedFDeriv_fst_prodMk_snd_mul_comp_fst_le_of_le`).
+For a function $`g` on a normed space $`E` and a normed algebra $`A`, the product
+$`z \mapsto z_2 \, g(z_1)` on $`E \times A` is linear in its second variable. By the Leibniz rule,
+its $`k`-th iterated derivative has norm at most
+$`\|z_2\| \, \|D^k g(z_1)\| + k \, \|D^{k-1} g(z_1)\|`
+({forward}`TauCeti.norm_iteratedFDeriv_snd_mul_comp_fst_le`). The fibrewise multiplication
+$`z \mapsto (z_1, z_2 \, g(z_1))` therefore has $`k`-th iterated derivative of norm at most the
+maximum of $`1` and this bound when $`1 \le k`
+({forward}`TauCeti.norm_iteratedFDeriv_fst_prodMk_snd_mul_comp_fst_le`). If $`\|z_2\| \le \Theta`
+and the derivatives of $`g` of order at most $`k` are bounded by $`C \ge 1`, this is at most
+$`(\Theta + k) C` ({forward}`TauCeti.norm_iteratedFDeriv_fst_prodMk_snd_mul_comp_fst_le_of_le`).
 -/
 
 public section
@@ -99,7 +105,8 @@ theorem continuousOn_iteratedFDerivWithin_prod_right (hf : ContDiffOn 𝕜 n f (
   exact hf.iteratedFDerivWithin_prod_right hst m hm hz.1 hz.2
 
 /-- When the second variable is a scalar and the product has unique derivatives, the iterated
-derivatives `(p, x) ↦ ∂ₓᵐ f (p, x)` in the second variable vary jointly continuously. -/
+derivatives $`(p, x) \mapsto \partial_x^m f(p, x)` in the second variable vary jointly continuously.
+-/
 theorem continuousOn_iteratedDerivWithin_prod_right {f : P × 𝕜 → F} {t : Set 𝕜}
     (hf : ContDiffOn 𝕜 n f (s ×ˢ t)) (hst : UniqueDiffOn 𝕜 (s ×ˢ t)) (m : ℕ) (hm : m ≤ n) :
     ContinuousOn (fun z : P × 𝕜 ↦ iteratedDerivWithin m (fun y ↦ f (z.1, y)) t z.2) (s ×ˢ t) := by
@@ -120,8 +127,8 @@ namespace ContDiffAt
 
 variable {p : P} {x : E}
 
-/-- If `f` is `C^n` at `(p, x)`, then for `m ≤ n` the iterated derivative in the second variable
-is the total iterated derivative restricted to directions with zero first component. -/
+/-- If {lean}`f` is $`C^n` at $`(p, x)`, then for $`m \le n` the iterated derivative in the second
+variable is the total iterated derivative restricted to directions with zero first component. -/
 theorem iteratedFDeriv_prod_right (hf : ContDiffAt 𝕜 n f (p, x)) (m : ℕ) (hm : m ≤ n) :
     iteratedFDeriv 𝕜 m (fun y ↦ f (p, y)) x =
       (iteratedFDeriv 𝕜 m f (p, x)).compContinuousLinearMap
@@ -134,8 +141,8 @@ theorem iteratedFDeriv_prod_right (hf : ContDiffAt 𝕜 n f (p, x)) (m : ℕ) (h
     ← iteratedFDerivWithin_of_isOpen m (hs.prod ht) (Set.mk_mem_prod hp hx)]
   exact (hfu.mono hst).iteratedFDerivWithin_prod_right (hs.prod ht).uniqueDiffOn m le_rfl hp hx
 
-/-- If `f` is `C^n` at `(p, x)`, then for `m ≤ n` the iterated derivative in the first variable
-is the total iterated derivative restricted to directions with zero second component. -/
+/-- If {lean}`f` is $`C^n` at $`(p, x)`, then for $`m \le n` the iterated derivative in the first
+variable is the total iterated derivative restricted to directions with zero second component. -/
 theorem iteratedFDeriv_prod_left (hf : ContDiffAt 𝕜 n f (p, x)) (m : ℕ) (hm : m ≤ n) :
     iteratedFDeriv 𝕜 m (fun q ↦ f (q, x)) p =
       (iteratedFDeriv 𝕜 m f (p, x)).compContinuousLinearMap
@@ -153,16 +160,17 @@ theorem iteratedFDeriv_prod_left (hf : ContDiffAt 𝕜 n f (p, x)) (m : ℕ) (hm
     DFunLike.congr_fun h v
 
 /-- An iterated derivative in the second variable is bounded by the total iterated derivative:
-`‖Dᵐ (y ↦ f (p, y)) x‖ ≤ ‖Dᵐ f (p, x)‖` when `f` is `C^n` at `(p, x)` and `m ≤ n`. -/
+$`\|D^m (y \mapsto f (p, y)) x\| \le \|D^m f (p, x)\|` when {lean}`f` is $`C^n` at $`(p, x)` and
+$`m \le n`. -/
 theorem norm_iteratedFDeriv_prod_right_le (hf : ContDiffAt 𝕜 n f (p, x)) (m : ℕ) (hm : m ≤ n) :
     ‖iteratedFDeriv 𝕜 m (fun y ↦ f (p, y)) x‖ ≤ ‖iteratedFDeriv 𝕜 m f (p, x)‖ := by
   rw [hf.iteratedFDeriv_prod_right m hm]
   exact (iteratedFDeriv 𝕜 m f (p, x)).norm_compContinuous_linearIsometry_le
     fun _ ↦ LinearIsometry.inr 𝕜 P E
 
-/-- The iterated derivatives in the second variable of two maps `C^n` at `(p, x)` differ at most by
-their total iterated derivatives: `‖Dᵐ (y ↦ f (p, y)) x - Dᵐ (y ↦ g (p, y)) x‖` is at most
-`‖Dᵐ f (p, x) - Dᵐ g (p, x)‖` for `m ≤ n`. -/
+/-- The iterated derivatives in the second variable of two maps $`C^n` at $`(p, x)` differ at most
+by their total iterated derivatives: $`\|D^m (y \mapsto f (p, y)) x - D^m (y \mapsto g (p, y)) x\|`
+is at most $`\|D^m f (p, x) - D^m g (p, x)\|` for $`m \le n`. -/
 theorem norm_iteratedFDeriv_prod_right_sub_le {g : P × E → F} (hf : ContDiffAt 𝕜 n f (p, x))
     (hg : ContDiffAt 𝕜 n g (p, x)) (m : ℕ) (hm : m ≤ n) :
     ‖iteratedFDeriv 𝕜 m (fun y ↦ f (p, y)) x - iteratedFDeriv 𝕜 m (fun y ↦ g (p, y)) x‖ ≤
@@ -178,7 +186,8 @@ theorem norm_iteratedFDeriv_prod_right_sub_le {g : P × E → F} (hf : ContDiffA
     fun _ ↦ LinearIsometry.inr 𝕜 P E
 
 /-- An iterated derivative in the first variable is bounded by the total iterated derivative:
-`‖Dᵐ (q ↦ f (q, x)) p‖ ≤ ‖Dᵐ f (p, x)‖` when `f` is `C^n` at `(p, x)` and `m ≤ n`. -/
+$`\|D^m (q \mapsto f (q, x)) p\| \le \|D^m f (p, x)\|` when {lean}`f` is $`C^n` at $`(p, x)` and
+$`m \le n`. -/
 theorem norm_iteratedFDeriv_prod_left_le (hf : ContDiffAt 𝕜 n f (p, x)) (m : ℕ) (hm : m ≤ n) :
     ‖iteratedFDeriv 𝕜 m (fun q ↦ f (q, x)) p‖ ≤ ‖iteratedFDeriv 𝕜 m f (p, x)‖ := by
   rw [hf.iteratedFDeriv_prod_left m hm]
@@ -189,8 +198,8 @@ end ContDiffAt
 
 namespace ContDiff
 
-/-- The iterated derivatives in the second variable of a `C^n` function are jointly continuous
-in the parameter and the evaluation point, through order `n`. -/
+/-- The iterated derivatives in the second variable of a $`C^n` function are jointly continuous
+in the parameter and the evaluation point, through order {lean}`n`. -/
 theorem continuous_iteratedFDeriv_prod_right (hf : ContDiff 𝕜 n f) (m : ℕ) (hm : m ≤ n) :
     Continuous (fun z : P × E ↦ iteratedFDeriv 𝕜 m (fun y ↦ f (z.1, y)) z.2) := by
   simp_rw [hf.contDiffAt.iteratedFDeriv_prod_right m hm]
@@ -210,9 +219,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {A : Type*} [NormedRing A] [NormedAlgebra 𝕜 A]
 
-/-- **Leibniz bound for a product linear in one variable.** For `g : E → A` of class `C^k`, the
-`k`-th iterated derivative of `z ↦ z.2 * g z.1` on `E × A` has norm at most
-`‖z.2‖ ‖D^k g (z.1)‖ + k ‖D^(k-1) g (z.1)‖`. -/
+/-- *Leibniz bound for a product linear in one variable.* For $`g : E \to A` of class $`C^k`, the
+{lean}`k`-th iterated derivative of $`z \mapsto z_2 \, g(z_1)` on $`E \times A` has norm at most
+$`\|z_2\| \, \|D^k g(z_1)\| + k \, \|D^{k-1} g(z_1)\|`. -/
 theorem norm_iteratedFDeriv_snd_mul_comp_fst_le {g : E → A} {k : ℕ} (hg : ContDiff 𝕜 k g)
     (z : E × A) :
     ‖iteratedFDeriv 𝕜 k (fun w : E × A ↦ w.2 * g w.1) z‖ ≤
@@ -249,9 +258,9 @@ theorem norm_iteratedFDeriv_snd_mul_comp_fst_le {g : E → A} {k : ℕ} (hg : Co
     gcongr
     exact hle _
 
-/-- **Derivative bound for a fibrewise multiplication.** For `g : E → A` of class `C^k` with
-`1 ≤ k`, the `k`-th iterated derivative of `z ↦ (z.1, z.2 * g z.1)` on `E × A` has norm at most
-`max 1 (‖z.2‖ ‖D^k g (z.1)‖ + k ‖D^(k-1) g (z.1)‖)`. -/
+/-- *Derivative bound for a fibrewise multiplication.* For $`g : E \to A` of class $`C^k` with
+$`1 \le k`, the {lean}`k`-th iterated derivative of $`z \mapsto (z_1, z_2 \, g(z_1))` on
+$`E \times A` has norm at most $`\max(1, \|z_2\| \, \|D^k g(z_1)\| + k \, \|D^{k-1} g(z_1)\|)`. -/
 theorem norm_iteratedFDeriv_fst_prodMk_snd_mul_comp_fst_le {g : E → A} {k : ℕ}
     (hg : ContDiff 𝕜 k g) (hk : 1 ≤ k) (z : E × A) :
     ‖iteratedFDeriv 𝕜 k (fun w : E × A ↦ (w.1, w.2 * g w.1)) z‖ ≤
@@ -263,10 +272,11 @@ theorem norm_iteratedFDeriv_fst_prodMk_snd_mul_comp_fst_le {g : E → A} {k : �
   exact max_le_max (norm_iteratedFDeriv_fst_le_one hk z)
     (norm_iteratedFDeriv_snd_mul_comp_fst_le hg z)
 
-/-- **Derivative bound for a fibrewise multiplication by a bounded function.** For `g : E → A` of
-class `C^k` with `1 ≤ k`, if `‖z.2‖ ≤ Θ` and `‖D^j g (z.1)‖ ≤ C` for all `j ≤ k`, with `1 ≤ C`,
-then the `k`-th iterated derivative of `w ↦ (w.1, w.2 * g w.1)` on `E × A` has norm at most
-`(Θ + k) C` at `z`. -/
+/-- *Derivative bound for a fibrewise multiplication by a bounded function.* For $`g : E \to A` of
+class $`C^k` with $`1 \le k`, if {lean}`‖z.2‖ ≤ Θ` and $`\|D^j g(z_1)\| \le C` for all $`j \le k`,
+with $`1 \le C`, then the {lean}`k`-th iterated derivative of
+{lean}`fun w : E × A ↦ (w.1, w.2 * g w.1)` on $`E \times A` has norm at most $`(\Theta + k) C` at
+{lean}`z`. -/
 theorem norm_iteratedFDeriv_fst_prodMk_snd_mul_comp_fst_le_of_le {g : E → A} {k : ℕ}
     (hg : ContDiff 𝕜 k g) (hk : 1 ≤ k) {z : E × A} {Θ C : ℝ} (hz : ‖z.2‖ ≤ Θ) (hC : 1 ≤ C)
     (hD : ∀ j, j ≤ k → ‖iteratedFDeriv 𝕜 j g z.1‖ ≤ C) :
@@ -288,7 +298,7 @@ end TauCeti
 
 section PartialDerivatives
 
-/-! ### Partial derivatives in the first variable on an open set -/
+/-! ## Partial derivatives in the first variable on an open set -/
 
 universe u v
 
@@ -297,7 +307,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type u} [NormedAddCo
 
 namespace TauCeti
 
-/-- The zeroth iterated partial derivative of `F` in `x` is continuous exactly where `F` is. -/
+/-- The zeroth iterated partial derivative of {lean}`F` in $`x` is continuous exactly where
+{lean}`F` is. -/
 theorem continuousOn_iteratedFDeriv_zero_partial_iff {P G : Type*} [TopologicalSpace P]
     [NormedAddCommGroup G] [NormedSpace 𝕜 G] {F : E × P → G} {W : Set (E × P)} :
     ContinuousOn (fun p : E × P ↦ iteratedFDeriv 𝕜 0 (fun x ↦ F (x, p.2)) p.1) W ↔
@@ -308,8 +319,8 @@ theorem continuousOn_iteratedFDeriv_zero_partial_iff {P G : Type*} [TopologicalS
     simp
   rw [h, LinearIsometryEquiv.comp_continuousOn_iff]
 
-/-- The iterated partial derivatives of `F` in `x` stay continuous after composing with a
-continuous linear map `L p.2` that depends continuously on the parameter. -/
+/-- The iterated partial derivatives of {lean}`F` in {lean}`x` stay continuous after composing with
+a continuous linear map $`L(p_2)` that depends continuously on the parameter. -/
 theorem continuousOn_iteratedFDeriv_partial_clm_apply {P G G' : Type*} [TopologicalSpace P]
     [NormedAddCommGroup G] [NormedSpace 𝕜 G] [NormedAddCommGroup G'] [NormedSpace 𝕜 G']
     {F : E × P → G} {L : P → G →L[𝕜] G'} {W : Set (E × P)} {k : ℕ}
@@ -321,8 +332,8 @@ theorem continuousOn_iteratedFDeriv_partial_clm_apply {P G G' : Type*} [Topologi
     G').continuous.comp_continuousOn hL).clm_apply h).congr fun p hp ↦ ?_
   exact (L p.2).iteratedFDeriv_comp_left (hF p hp) le_rfl
 
-/-- The iterated partial derivatives of the partial derivative of `F` in `x` are continuous
-wherever those of `F` of one order higher are. -/
+/-- The iterated partial derivatives of the partial derivative of {lean}`F` in {lean}`x` are
+continuous wherever those of {lean}`F` of one order higher are. -/
 theorem continuousOn_iteratedFDeriv_fderiv_partial {P G : Type*} [TopologicalSpace P]
     [NormedAddCommGroup G] [NormedSpace 𝕜 G] {F : E × P → G} {W : Set (E × P)} {k : ℕ}
     (hF : ContinuousOn
@@ -337,8 +348,9 @@ end TauCeti
 
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace 𝕜 P] {W : Set (E × P)}
 
-/-- **Partial derivatives in the first variable.** If `F` is `C^(m+1)` on an open set
-`W ⊆ E × P`, then the derivative of `x ↦ F (x, p.2)` at `p.1` is `C^m` in `p` on `W`. -/
+/-- *Partial derivatives in the first variable.* If {lean}`F` is $`C^{m+1}` on an open set
+$`W \subseteq E \times P`, then the derivative of $`x \mapsto F(x, p_2)` at $`p_1` is $`C^m` in $`p`
+on {lean}`W`. -/
 theorem ContDiffOn.fderiv_partial_of_isOpen {G : Type*} [NormedAddCommGroup G]
     [NormedSpace 𝕜 G] {F : E × P → G} {m : WithTop ℕ∞} (hF : ContDiffOn 𝕜 (m + 1) F W)
     (hW : IsOpen W) :
@@ -349,9 +361,9 @@ theorem ContDiffOn.fderiv_partial_of_isOpen {G : Type*} [NormedAddCommGroup G]
   exact (ContDiffAt.fderiv (f := fun (q : E × P) (x : E) ↦ F (x, q.2)) hFp contDiffAt_fst
     le_rfl).contDiffWithinAt
 
-/-- **Smoothness of iterated partial derivatives.** If `F` is `C^n` on an open set
-`W ⊆ E × P` and `k + m ≤ n`, then the `k`-th derivative of `x ↦ F (x, p.2)` at `p.1` is `C^m` in
-`p` on `W`. -/
+/-- *Smoothness of iterated partial derivatives.* If {lean}`F` is $`C^n` on an open set
+$`W \subseteq E \times P` and $`k + m \le n`, then the {lean}`k`-th derivative of
+$`x \mapsto F(x, p_2)` at $`p_1` is $`C^m` in $`p` on {lean}`W`. -/
 theorem ContDiffOn.contDiffOn_iteratedFDeriv_partial {G : Type*} [NormedAddCommGroup G]
     [NormedSpace 𝕜 G] {F : E × P → G} {n m : WithTop ℕ∞} (hF : ContDiffOn 𝕜 n F W)
     (hW : IsOpen W) {k : ℕ} (hkm : k + m ≤ n) :
@@ -373,9 +385,9 @@ theorem ContDiffOn.contDiffOn_iteratedFDeriv_partial {G : Type*} [NormedAddCommG
       |>.comp_contDiffOn hD).congr fun p _ ↦ ?_
     rw [iteratedFDeriv_succ_eq_comp_left, Function.comp_apply, Function.comp_apply]
 
-/-- **Continuity of iterated partial derivatives.** If `F` is `C^n` on an open set `W ⊆ E × P`,
-then for every `k ≤ n` the `k`-th derivative of `x ↦ F (x, p.2)` at `p.1` is continuous in `p`
-on `W`. -/
+/-- *Continuity of iterated partial derivatives.* If {lean}`F` is $`C^n` on an open set
+$`W \subseteq E \times P`, then for every $`k \le n` the {lean}`k`-th derivative of
+$`x \mapsto F(x, p_2)` at $`p_1` is continuous in $`p` on {lean}`W`. -/
 theorem ContDiffOn.continuousOn_iteratedFDeriv_partial {G : Type*} [NormedAddCommGroup G]
     [NormedSpace 𝕜 G] {F : E × P → G} {n : WithTop ℕ∞} (hF : ContDiffOn 𝕜 n F W) (hW : IsOpen W)
     {k : ℕ} (hk : (k : WithTop ℕ∞) ≤ n) :
@@ -383,10 +395,11 @@ theorem ContDiffOn.continuousOn_iteratedFDeriv_partial {G : Type*} [NormedAddCom
   (hF.contDiffOn_iteratedFDeriv_partial hW (m := 0) (by simpa using hk)).continuousOn
 
 open scoped Topology in
-/-- If a family `g : Q → E → G` indexed by a topological space `Q` agrees near `(q₀, z₀)` on
-`Q × s` with `F (·, ξ q)` for a map `F : E × P → G` that is `C^n` at `(z₀, ξ q₀)` and a parameter
-map `ξ : Q → P` continuous at `q₀`, and `s` has unique derivatives, then for every `m ≤ n` its
-`m`-th iterated derivative within `s` is jointly continuous at `(q₀, z₀)`. -/
+/-- If a family $`g : Q \to E \to G` indexed by a topological space {lean}`Q` agrees near
+$`(q_0, z_0)` on $`Q \times s` with $`F(\cdot, \xi(q))` for a map $`F : E \times P \to G` that is
+$`C^n` at {lean}`(z₀, ξ q₀)` and a parameter map $`\xi : Q \to P` continuous at {lean}`q₀`, and
+{lean}`s` has unique derivatives, then for every $`m \le n` its {lean}`m`-th iterated derivative
+within {lean}`s` is jointly continuous at $`(q_0, z_0)`. -/
 theorem ContDiffAt.continuousAt_iteratedFDerivWithin_partial {Q : Type*} [TopologicalSpace Q]
     {G : Type v} [NormedAddCommGroup G] [NormedSpace 𝕜 G] {g : Q → E → G} {s : Set E}
     {q₀ : Q} {z₀ : s} {F : E × P → G} {ξ : Q → P} {n : WithTop ℕ∞}

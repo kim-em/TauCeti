@@ -12,25 +12,30 @@ import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Flat
 import TauCeti.Analysis.Normed.Module.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cut-offs of flat functions are small in `C^r`
+# Cut-offs of flat functions are small in $`C^r`
 
-Let `u` be a `C^{r+1}` function whose derivatives of order at most `r` vanish at a point `y`, and
-let `χ` be a `C^r` function supported in the closed unit ball. The localizations
-`z ↦ χ (ε⁻¹ • (z - y)) • u z` of `u` to the balls `closedBall y ε` are small in `C^r`: their
-derivatives of order at most `r` are bounded by `C * ε` for `0 < ε ≤ 1`
-(`TauCeti.exists_norm_iteratedFDeriv_smul_le_mul`). The rescaled cut-off is supported in
-`closedBall y ε` (`TauCeti.tsupport_comp_inv_smul_sub_subset_closedBall`) and each of its
-derivatives of order `l` costs `ε⁻ˡ`, while on `closedBall y ε` the derivative of order `j ≤ r` of
-`u` is `O(ε ^ (r + 1 - j))`; the Leibniz rule balances these.
+Let $`u` be a $`C^{r+1}` function whose derivatives of order at most $`r` vanish at a point $`y`,
+and let $`\chi` be a $`C^r` function supported in the closed unit ball. The localizations
+$`z \mapsto \chi (\varepsilon^{-1} \cdot (z - y)) \cdot u z` of $`u` to the balls
+$`\operatorname{closedBall}(y, \varepsilon)` are small in $`C^r`: their derivatives of order at most
+$`r` are bounded by $`C \cdot \varepsilon` for $`0 < \varepsilon \le 1`
+({forward}`TauCeti.exists_norm_iteratedFDeriv_smul_le_mul`). The rescaled cut-off is supported in
+$`\operatorname{closedBall}(y, \varepsilon)`
+({name}`TauCeti.tsupport_comp_inv_smul_sub_subset_closedBall`) and each of its derivatives of order
+$`l` costs $`\varepsilon^{-l}`, while on $`\operatorname{closedBall}(y, \varepsilon)` the derivative
+of order $`j \le r` of $`u` is $`O(\varepsilon^{r + 1 - j})`; the Leibniz rule balances these.
 
 This is the estimate behind Peetre's theorem on local operators: an operator that sees only the
-`C^r` size of its input near a point cannot see a function that is flat to order `r` there.
+$`C^r` size of its input near a point cannot see a function that is flat to order $`r` there.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, §19.
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, §19.
 -/
 
 public section
@@ -42,10 +47,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace TauCeti
 
-/-- Cut-offs of a function that is flat to order `r` at `y` are small in `C^r`: if the derivatives
-of the `C^{r+1}` function `u` of order at most `r` vanish at `y` and `χ` is a `C^r` function
-supported in the closed unit ball, then the derivatives of order at most `r` of
-`z ↦ χ (ε⁻¹ • (z - y)) • u z` are bounded by `C * ε` for `0 < ε ≤ 1`. -/
+/-- Cut-offs of a function that is flat to order {lean}`r` at {lean}`y` are small in $`C^r`: if the
+derivatives of the $`C^{r+1}` function {lean}`u` of order at most {lean}`r` vanish at {lean}`y` and
+{lean}`χ` is a $`C^r` function supported in the closed unit ball, then the derivatives of order at
+most {lean}`r` of $`z \mapsto \chi (\varepsilon^{-1} \cdot (z - y)) \cdot u z` are bounded by
+$`C \cdot \varepsilon` for $`0 < \varepsilon \le 1`. -/
 theorem exists_norm_iteratedFDeriv_smul_le_mul [FiniteDimensional ℝ E] {χ : E → ℝ} {r : ℕ}
     (hχ : ContDiff ℝ r χ) (hχs : tsupport χ ⊆ closedBall 0 1) {u : E → F}
     (hu : ContDiff ℝ (r + 1 : ℕ) u) {y : E} (hflat : ∀ i ≤ r, iteratedFDeriv ℝ i u y = 0) :

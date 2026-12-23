@@ -10,23 +10,29 @@ public import Mathlib.Analysis.Calculus.FDeriv.Bilinear
 public import Mathlib.LinearAlgebra.QuadraticForm.Basis
 public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 import TauCeti.Analysis.Calculus.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fréchet derivatives of quadratic maps
 
-A quadratic map `Q` on a finite-dimensional normed space over a complete field is strictly
-differentiable, and its derivative at `x` is the linear map `h ↦ polar Q x h`
-(`QuadraticMap.hasStrictFDerivAt`). This upgrades Mathlib's line derivative of a quadratic map
-(`QuadraticMap.hasLineDerivAt`), which requires no topology on the domain, to a Fréchet
-derivative. Consequently `Q` is smooth (`QuadraticMap.contDiff`), and its second derivative is
-its polar form at every point (`QuadraticMap.fderiv_fderiv_apply`).
+A quadratic map $`Q` on a finite-dimensional normed space over a complete field is strictly
+differentiable, and its derivative at $`x` is the linear map
+$`h \mapsto \operatorname{polar}(Q, x, h)` ({forward}`QuadraticMap.hasStrictFDerivAt`). This
+upgrades Mathlib's line derivative of a quadratic map
+({name (scope := "Mathlib.Analysis.Calculus.LineDeriv.QuadraticMap")}`QuadraticMap.hasLineDerivAt`),
+which requires no topology on the domain, to a Fréchet derivative. Consequently $`Q` is smooth
+({forward}`QuadraticMap.contDiff`), and its second derivative is its polar form at every point
+({forward}`QuadraticMap.fderiv_fderiv_apply`).
 
-The proof writes `Q` as `x ↦ B x x` for a bilinear map `B`, which is possible because the
-space is free (`LinearMap.BilinMap.toQuadraticMap_surjective`); no assumption on the
+The proof writes $`Q` as $`x \mapsto B x x` for a bilinear map $`B`, which is possible because the
+space is free ({name}`LinearMap.BilinMap.toQuadraticMap_surjective`); no assumption on the
 characteristic of the field is needed.
 
 The file also builds a smooth function with prescribed value, derivative and constant symmetric
-second derivative at a point (`TauCeti.exists_contDiff_apply_eq_fderiv_eq_fderiv_fderiv_eq`).
+second derivative at a point
+({forward}`TauCeti.exists_contDiff_apply_eq_fderiv_eq_fderiv_fderiv_eq`).
 -/
 
 public section
@@ -38,7 +44,7 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 /-- A quadratic map on a finite-dimensional space is strictly differentiable, with derivative
-`h ↦ polar Q x h` at `x`. -/
+$`h \mapsto \operatorname{polar}(Q, x, h)` at {lean}`x`. -/
 theorem hasStrictFDerivAt (Q : QuadraticMap 𝕜 E F) (x : E) :
     HasStrictFDerivAt Q (LinearMap.toContinuousLinearMap (polarBilin Q x)) x := by
   obtain ⟨B, rfl⟩ := LinearMap.BilinMap.toQuadraticMap_surjective Q
@@ -51,7 +57,8 @@ theorem hasStrictFDerivAt (Q : QuadraticMap 𝕜 E F) (x : E) :
   exact B.toContinuousBilinearMap.hasStrictFDerivAt_of_bilinear (hasStrictFDerivAt_id x)
     (hasStrictFDerivAt_id x)
 
-/-- A quadratic map on a finite-dimensional space has derivative `h ↦ polar Q x h` at `x`. -/
+/-- A quadratic map on a finite-dimensional space has derivative
+$`h \mapsto \operatorname{polar}(Q, x, h)` at {lean}`x`. -/
 theorem hasFDerivAt (Q : QuadraticMap 𝕜 E F) (x : E) :
     HasFDerivAt Q (LinearMap.toContinuousLinearMap (polarBilin Q x)) x :=
   (Q.hasStrictFDerivAt x).hasFDerivAt
@@ -61,8 +68,8 @@ theorem hasFDerivAt (Q : QuadraticMap 𝕜 E F) (x : E) :
 theorem differentiable (Q : QuadraticMap 𝕜 E F) : Differentiable 𝕜 Q :=
   fun x ↦ (Q.hasFDerivAt x).differentiableAt
 
-/-- The derivative of a quadratic map on a finite-dimensional space at `x` is
-`h ↦ polar Q x h`. -/
+/-- The derivative of a quadratic map on a finite-dimensional space at {lean}`x` is
+$`h \mapsto \operatorname{polar}(Q, x, h)`. -/
 theorem fderiv_apply (Q : QuadraticMap 𝕜 E F) (x h : E) : fderiv 𝕜 Q x h = polar Q x h := by
   rw [(Q.hasFDerivAt x).fderiv]
   simp
@@ -72,15 +79,15 @@ theorem fderiv_apply (Q : QuadraticMap 𝕜 E F) (x h : E) : fderiv 𝕜 Q x h =
 theorem fderiv_at_zero (Q : QuadraticMap 𝕜 E F) : fderiv 𝕜 Q 0 = 0 :=
   ContinuousLinearMap.ext fun h ↦ by simp [Q.fderiv_apply]
 
-/-- A quadratic map on a finite-dimensional space is `Cⁿ` for every `n`: it is `x ↦ B x x` for a
-continuous bilinear map `B`. -/
+/-- A quadratic map on a finite-dimensional space is $`C^n` for every {lean}`n`: it is
+$`x \mapsto B x x` for a continuous bilinear map $`B`. -/
 @[fun_prop]
 theorem contDiff (Q : QuadraticMap 𝕜 E F) {n : WithTop ℕ∞} : ContDiff 𝕜 n Q := by
   obtain ⟨B, rfl⟩ := LinearMap.BilinMap.toQuadraticMap_surjective Q
   exact B.toContinuousBilinearMap.contDiff_apply_self
 
 /-- The second derivative of a quadratic map on a finite-dimensional space is its polar form at
-every point: `D²Q(x)(v, w) = polar Q v w`. -/
+every point: $`D^2Q(x)(v, w) = \operatorname{polar}(Q, v, w)`. -/
 theorem fderiv_fderiv_apply (Q : QuadraticMap 𝕜 E F) (x v w : E) :
     fderiv 𝕜 (fderiv 𝕜 Q) x v w = polar Q v w := by
   have hD : fderiv 𝕜 Q = (polarBilin Q).toContinuousBilinearMap :=
@@ -98,7 +105,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
   [NormedSpace ℝ F]
 
 /-- The explicit quadratic polynomial has the prescribed value, derivative and constant
-symmetric second derivative: `z ↦ c + α (z - y) + (1 / 2) • B (z - y) (z - y)`. -/
+symmetric second derivative: $`z \mapsto c + \alpha (z - y) + (1 / 2) \cdot B (z - y) (z - y)`. -/
 theorem quadratic_polynomial_derivatives (y : E) (c : F) (α : E →L[ℝ] F)
     (B : E →L[ℝ] E →L[ℝ] F) (hB : ∀ u v, B u v = B v u) :
     let φ := fun z ↦ c + α (z - y) + (1 / 2 : ℝ) • B (z - y) (z - y)

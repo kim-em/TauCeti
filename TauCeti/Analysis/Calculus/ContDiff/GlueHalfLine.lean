@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import Mathlib.Topology.Piecewise
 
+set_option doc.verso true
+
 /-!
 # Gluing real functions with matching derivatives at zero
 
@@ -52,7 +54,7 @@ theorem TauCeti.hasDerivAt_if_nonneg {f g f' g' : ℝ → F}
       filter_upwards [eventually_gt_nhds ht] with x hx
       exact ite_eq_left hx.le)
 
-/-- Gluing `Cⁿ` functions with matching jets through order `n`. -/
+/-- Gluing $`C^n` functions with matching jets through order {lean}`n`. -/
 theorem ContDiff.if_nonneg {n : ℕ} {f g : ℝ → F}
     (hf : ContDiff ℝ n f) (hg : ContDiff ℝ n g)
     (h : ∀ i ≤ n, iteratedDeriv i f 0 = iteratedDeriv i g 0) :

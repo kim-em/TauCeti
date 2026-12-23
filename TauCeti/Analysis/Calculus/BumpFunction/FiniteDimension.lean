@@ -11,6 +11,9 @@ import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 import TauCeti.Analysis.Calculus.ContDiff.IsOpen
 import TauCeti.Analysis.Normed.Group.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending finite-dimensional smooth germs
@@ -20,32 +23,36 @@ which agrees with it near a prescribed compact subset, has topological support i
 and vanishes wherever the original function does. This allows local smooth fields to be used in
 global integral identities, and lets cut-off vector fields keep the rest points of the original.
 The same holds near a closed rather than compact subset, except that the representative need not
-be compactly supported (`ContDiffOn.exists_contDiff_eventuallyEq_on_isClosed`).
+be compactly supported ({forward}`ContDiffOn.exists_contDiff_eventuallyEq_on_isClosed`).
 
 A function which is smooth, of finite or infinite order, on a neighbourhood of a point of a
-finite-dimensional real normed space agrees near that point with a globally smooth function of
-the same order, and a function of finite order `n` which is `C^n` at every point of a compact set
-agrees near that set with a globally `C^n` function (`IsCompact.exists_contDiff_eventuallyEq`).
-The compact-set extension agrees with the original function on a single positive thickening
-(`IsCompact.exists_contDiff_hasCompactSupport_eqOn_thickening`).
-A smooth bump function performs the extension while preserving the original
-function near the base point. Since the bump is compactly supported, so is the representative,
-and a representative of order at least one is moreover globally Lipschitz.
+finite-dimensional real normed space agrees near that point with a globally smooth function of the
+same order, and a function of finite order $`n` which is $`C^n` at every point of a compact set
+agrees near that set with a globally $`C^n` function
+({forward}`IsCompact.exists_contDiff_eventuallyEq`). The compact-set extension agrees with the
+original function on a single positive thickening
+({forward}`IsCompact.exists_contDiff_hasCompactSupport_eqOn_thickening`). A smooth bump function
+performs the extension while preserving the original function near the base point. Since the bump is
+compactly supported, so is the representative, and a representative of order at least one is
+moreover globally Lipschitz.
 
-Dually, a function smooth outside a compact set agrees near every point outside a larger compact
-set with a globally smooth function, obtained by cutting it off near the origin
-(`TauCeti.exists_contDiff_eventually_eventuallyEq`). This lets estimates at infinity be proved for
-globally smooth functions only. The same holds for a family of functions on a product `P × E`
-which is smooth where `‖p‖ < r₁` and `‖z‖ > R₀`: it agrees near every point of a smaller such
-region with a globally smooth family (`TauCeti.exists_contDiff_forall_eventuallyEq_prod`).
+Dually, a function smooth outside a compact set agrees near every point outside a larger compact set
+with a globally smooth function, obtained by cutting it off near the origin
+({forward}`TauCeti.exists_contDiff_eventually_eventuallyEq`). This lets estimates at infinity be
+proved for globally smooth functions only. The same holds for a family of functions on a product
+$`P \times E` which is smooth where $`\|p\| < r_1` and $`\|z\| > R_0`: it agrees near every point of
+a smaller such region with a globally smooth family
+({forward}`TauCeti.exists_contDiff_forall_eventuallyEq_prod`).
 
-A function which is `C^n` at every point of a sphere can be filled in across the open ball it
-bounds: it agrees near every point outside the ball with a function which is `C^n` at every point
-of the closed ball (`TauCeti.exists_contDiffAt_closedBall_eventuallyEq`).
+A function which is $`C^n` at every point of a sphere can be filled in across the open ball it
+bounds: it agrees near every point outside the ball with a function which is $`C^n` at every point
+of the closed ball ({forward}`TauCeti.exists_contDiffAt_closedBall_eventuallyEq`).
 
-A family `f p` of functions which is `C^n`, `n ≠ 0`, in `(p, x)` near `{p₀} × closedBall x₀ R`
-agrees near `{p₀} × closedBall x₀ R'`, for `R' < R`, with a compactly supported, globally `C^n` and
-Lipschitz function with bounded derivatives (`TauCeti.exists_lipschitzWith_contDiff_eq_prod`).
+A family $`f(p)` of functions which is $`C^n`, $`n \ne 0`, in $`(p, x)` near
+$`\{p_0\} \times \operatorname{closedBall}(x_0, R)` agrees near
+$`\{p_0\} \times \operatorname{closedBall}(x_0, R')`, for $`R' < R`, with a compactly supported,
+globally $`C^n` and Lipschitz function with bounded derivatives
+({forward}`TauCeti.exists_lipschitzWith_contDiff_eq_prod`).
 
 These general calculus lemmas are used by the parameter-dependent ODE construction for the
 Lie-group exponential, and by the construction of a local flow out of the global solution of a
@@ -119,9 +126,9 @@ theorem ContDiffAt.exists_contDiff_eventuallyEq_of_finiteDimensional
   let ⟨s, hs, hfs⟩ := hf.contDiffOn le_rfl (by simp)
   hfs.exists_contDiff_eventuallyEq_of_finiteDimensional hs
 
-/-- A function which is `C^n`, for a finite order `n`, at every point of a compact subset of a
-finite-dimensional real normed space agrees near that compact set with a compactly supported
-globally `C^n` function. -/
+/-- A function which is $`C^n`, for a finite order {lean}`n`, at every point of a compact subset of
+a finite-dimensional real normed space agrees near that compact set with a compactly supported
+globally $`C^n` function. -/
 theorem IsCompact.exists_contDiff_eventuallyEq [FiniteDimensional ℝ E] (n : ℕ) {f : E → F}
     {K : Set E} (hK : IsCompact K) (hf : ∀ x ∈ K, ContDiffAt ℝ n f x) :
     ∃ g : E → F, ContDiff ℝ n g ∧ HasCompactSupport g ∧ ∀ x ∈ K, g =ᶠ[nhds x] f := by
@@ -129,8 +136,8 @@ theorem IsCompact.exists_contDiff_eventuallyEq [FiniteDimensional ℝ E] (n : �
   obtain ⟨g, hg, hgc, -, -, hgf⟩ := hfU.exists_contDiff_eventuallyEq_on_isCompact hK hU hKU
   exact ⟨g, hg, hgc, hgf⟩
 
-/-- A function of class `C^n` at every point of a compact set has a compactly supported,
-globally `C^n` representative agreeing with it on a positive thickening of the set. -/
+/-- A function of class $`C^n` at every point of a compact set has a compactly supported,
+globally $`C^n` representative agreeing with it on a positive thickening of the set. -/
 theorem IsCompact.exists_contDiff_hasCompactSupport_eqOn_thickening [FiniteDimensional ℝ E]
     (n : ℕ) {f : E → F} {K : Set E} (hK : IsCompact K)
     (hf : ∀ x ∈ K, ContDiffAt ℝ n f x) :
@@ -143,8 +150,8 @@ theorem IsCompact.exists_contDiff_hasCompactSupport_eqOn_thickening [FiniteDimen
   exact ⟨g, δ, hδ, hg, hgc, fun _ hx ↦ interior_subset (hsub hx)⟩
 
 /-- A function which is smooth of order at least one on a neighbourhood of a point of a
-finite-dimensional real normed space agrees near that point with a globally smooth **and globally
-Lipschitz** function of the same order: the compactly supported representative above has a bounded
+finite-dimensional real normed space agrees near that point with a globally smooth *and globally
+Lipschitz* function of the same order: the compactly supported representative above has a bounded
 derivative. -/
 theorem ContDiffOn.exists_lipschitzWith_contDiff_eventuallyEq_of_finiteDimensional
     [FiniteDimensional ℝ E] {n : ℕ∞} {f : E → F} {x : E} {s : Set E}
@@ -179,10 +186,10 @@ theorem exists_contDiff_eventually_eventuallyEq [FiniteDimensional ℝ E] {n : �
     filter_upwards [(isOpen_lt continuous_const continuous_norm).mem_nhds hx] with y hy
     rw [b.zero_of_le_dist (by simpa using hy.le), sub_zero, one_smul]
 
-/-- **Smoothing a family away from an edge.** A family of functions on a product `P × E` of
-finite-dimensional spaces, smooth on the region `‖p‖ < r₁`, `‖z‖ > R₀`, agrees with a globally
-smooth family near every point of a region `‖p‖ < r₂`, `‖z‖ > R₁`, for some `r < r₂ < r₁` and
-`R₁ ≥ R₀`. -/
+/-- *Smoothing a family away from an edge.* A family of functions on a product $`P \times E` of
+finite-dimensional spaces, smooth on the region $`\|p\| < r_1`, $`\|z\| > R_0`, agrees with a
+globally smooth family near every point of a region $`\|p\| < r_2`, $`\|z\| > R_1`, for some
+$`r < r_2 < r_1` and $`R_1 \ge R_0`. -/
 theorem exists_contDiff_forall_eventuallyEq_prod {P : Type*} [NormedAddCommGroup P]
     [NormedSpace ℝ P] [FiniteDimensional ℝ P] [FiniteDimensional ℝ E] {n : ℕ∞} {f : P × E → F}
     {r r₁ R₀ : ℝ} (hr₀ : 0 ≤ r) (hr : r < r₁)
@@ -224,11 +231,11 @@ theorem exists_contDiff_forall_eventuallyEq_prod {P : Type*} [NormedAddCommGroup
 
 open Metric
 
-/-- **Filling a hole.** A function which is `C^n` at every point of the sphere `dist x c = r` of a
-finite-dimensional real normed space agrees, near every point outside the open ball
-`dist x c < r`, with a function which is `C^n` at every point of the closed ball. Nothing is
-assumed about the function inside the ball: a bump function cuts it off there, away from the
-sphere. -/
+/-- *Filling a hole.* A function which is $`C^n` at every point of the sphere
+$`\operatorname{dist}(x, c) = r` of a finite-dimensional real normed space agrees, near every point
+outside the open ball $`\operatorname{dist}(x, c) < r`, with a function which is $`C^n` at every
+point of the closed ball. Nothing is assumed about the function inside the ball: a bump function
+cuts it off there, away from the sphere. -/
 theorem exists_contDiffAt_closedBall_eventuallyEq [FiniteDimensional ℝ E] {n : ℕ} {f : E → F}
     {c : E} {r : ℝ} (hf : ∀ x ∈ sphere c r, ContDiffAt ℝ n f x) :
     ∃ g : E → F, (∀ x ∈ closedBall c r, ContDiffAt ℝ n g x) ∧
@@ -265,11 +272,12 @@ theorem exists_contDiffAt_closedBall_eventuallyEq [FiniteDimensional ℝ E] {n :
       hx'] with y hy
     rw [χ.zero_of_le_dist (x := y) hy.le, sub_zero, one_smul]
 
-/-- **Cutting off a family.** Let `f p`, for `p` near `p₀` in a finite-dimensional space, be
-functions on a finite-dimensional space which are `C^n`, `n ≠ 0`, in `(p, x)` at every point of
-`{p} × closedBall x₀ R`. For some `r > 0` and every `R' < R`, a compactly supported, globally `C^n`
-and Lipschitz function `g`, with bounded derivatives of every order up to `n`, agrees with `f` on
-`closedBall p₀ r × closedBall x₀ R'`. -/
+/-- *Cutting off a family.* Let $`f(p)`, for $`p` near {lean}`p₀` in a finite-dimensional space, be
+functions on a finite-dimensional space which are $`C^n`, $`n \ne 0`, in $`(p, x)` at every point of
+$`\{p\} \times \operatorname{closedBall}(x_0, R)`. For some $`r > 0` and every $`R' < R`, a
+compactly supported, globally $`C^n` and Lipschitz function $`g`, with bounded derivatives of every
+order up to {lean}`n`, agrees with {lean}`f` on
+$`\operatorname{closedBall}(p_0, r) \times \operatorname{closedBall}(x_0, R')`. -/
 theorem exists_lipschitzWith_contDiff_eq_prod {P : Type*} [NormedAddCommGroup P]
     [NormedSpace ℝ P] [FiniteDimensional ℝ P] [FiniteDimensional ℝ E] {f : P → E → F} {p₀ : P}
     {x₀ : E} {R R' : ℝ} {n : ℕ} (hn : n ≠ 0) (hR : R' < R)

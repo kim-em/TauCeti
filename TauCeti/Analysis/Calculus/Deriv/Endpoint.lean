@@ -6,23 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endpoint limits from integrable derivatives
 
-A curve in a complete normed space that has an integrable derivative on an interval `(a, c]`
-has a limit from the right at `a`, namely `f c - ∫ t in a..c, f' t`. Neither the value nor
-differentiability at the endpoint `a` is prescribed. This applies to finite-length radial
+A curve in a complete normed space that has an integrable derivative on an interval $`(a, c]`
+has a limit from the right at $`a`, namely $`f(c) - \int_a^c f'(t)\,dt`. Neither the value nor
+differentiability at the endpoint $`a` is prescribed. This applies to finite-length radial
 approaches to an isolated singularity.
 
 ## Main results
 
-* `TauCeti.tendsto_nhdsGT_of_hasDerivAt_of_integrableOn_Ioc`: the limit, with its value.
-* `TauCeti.exists_tendsto_nhdsGT_of_hasDerivAt_of_integrableOn_Ioo`: existence of the limit
+* {forward}`TauCeti.tendsto_nhdsGT_of_hasDerivAt_of_integrableOn_Ioc`: the limit, with its value.
+* {forward}`TauCeti.exists_tendsto_nhdsGT_of_hasDerivAt_of_integrableOn_Ioo`: existence of the limit
   for a curve with integrable derivative on an open interval.
 
 These are the finite-endpoint analogues of Mathlib's
-`MeasureTheory.tendsto_limUnder_of_hasDerivAt_of_integrableOn_Ioi`.
+{name (scope := "Mathlib.MeasureTheory.Integral.IntegralEqImproper")}`MeasureTheory.tendsto_limUnder_of_hasDerivAt_of_integrableOn_Ioi`.
 -/
 
 public section
@@ -34,8 +37,9 @@ open Filter MeasureTheory Set Topology
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   {f f' : ℝ → E} {a b c : ℝ}
 
-/-- A curve with integrable derivative `f'` on `Ioc a c` tends to `f c - ∫ t in a..c, f' t`
-from the right at `a`. The value of the curve at `a` is unrestricted. -/
+/-- A curve with integrable derivative {lean}`f'` on {lean}`Ioc a c` tends to
+{lean}`f c - ∫ t in a..c, f' t` from the right at {lean}`a`. The value of the curve at {lean}`a` is
+unrestricted. -/
 theorem tendsto_nhdsGT_of_hasDerivAt_of_integrableOn_Ioc (hac : a < c)
     (hf : ∀ x ∈ Ioc a c, HasDerivAt f (f' x) x) (hint : IntegrableOn f' (Ioc a c)) :
     Tendsto f (𝓝[>] a) (𝓝 (f c - ∫ t in a..c, f' t)) := by

@@ -10,21 +10,26 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Support
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth partitions of unity on the line with two end pieces
 
-A smooth partition of unity on `ℝ` that splits a function into pieces near finitely many times
-and two pieces near `-∞` and `+∞` is how estimates for operators along the line are localized:
-the pieces near finite times see a local estimate, the end pieces see the behaviour at `±∞`.
+A smooth partition of unity on $`\mathbb{R}` that splits a function into pieces near finitely many
+times and two pieces near $`-\infty` and $`+\infty` is how estimates for operators along the line
+are localized: the pieces near finite times see a local estimate, the end pieces see the behaviour
+at $`\pm\infty`.
 
-Given a neighbourhood `S s` of every time `s` and `1 ≤ T₀`, this file builds a finite smooth
-partition of unity `∑ᵢ ψᵢ = 1` on `ℝ` by functions with bounded values and derivatives, whose
-derivatives vanish off `(-(T₀ + 1), T₀ + 1)`, made of one function vanishing on `[-T₀, ∞)`, one
-vanishing on `(-∞, T₀]`, and functions `ψ (inr s)` vanishing off `S s ∩ (-(T₀ + 1), T₀ + 1)`
-(`TauCeti.exists_contDiff_finset_sum_eq_one_of_mem_nhds`). The two end pieces split the remainder
-`1 - ∑ᵢ χᵢ` of a finite partition of unity near `[-T₀, T₀]` by `Real.smoothTransition`
-(`TauCeti.exists_contDiff_add_add_finset_sum_eq_one`).
+Given a neighbourhood $`S(s)` of every time $`s` and $`1 \le T_0`, this file builds a finite smooth
+partition of unity $`\sum_i \psi_i = 1` on $`\mathbb{R}` by functions with bounded values and
+derivatives, whose derivatives vanish off $`(-(T_0 + 1), T_0 + 1)`, made of one function vanishing
+on $`[-T_0, \infty)`, one vanishing on $`(-\infty, T_0]`, and functions
+$`\psi(\operatorname{inr}(s))` vanishing off $`S s \cap (-(T_0 + 1), T_0 + 1)`
+({forward}`TauCeti.exists_contDiff_finset_sum_eq_one_of_mem_nhds`). The two end pieces split the
+remainder $`1 - \sum_i \chi_i` of a finite partition of unity near $`[-T_0, T_0]` by
+{name}`Real.smoothTransition` ({forward}`TauCeti.exists_contDiff_add_add_finset_sum_eq_one`).
 -/
 
 public section
@@ -34,11 +39,12 @@ open scoped ContDiff Topology
 
 namespace TauCeti
 
-/-- **The two end pieces of a partition of unity on the line.** Let `∑ᵢ χᵢ` be a finite sum of
-nonnegative smooth functions, supported in `(-T, T)`, at most one everywhere and equal to one on
-`[-T₀, T₀]`, where `1 ≤ T₀ < T`. Then `1 - ∑ᵢ χᵢ` splits as `ρbot + ρtop` into smooth functions
-with values in `[0, 1]`, locally constant off `(-T, T)`, with `ρbot` vanishing on `[-T₀, ∞)` and
-`ρtop` on `(-∞, T₀]`. -/
+/-- *The two end pieces of a partition of unity on the line.* Let $`\sum_i \chi_i` be a finite sum
+of nonnegative smooth functions, supported in $`(-T, T)`, at most one everywhere and equal to one on
+$`[-T_0, T_0]`, where $`1 \le T_0 < T`. Then $`1 - \sum_i \chi_i` splits as
+$`\rho_{\mathrm{bot}} + \rho_{\mathrm{top}}` into smooth functions with values in $`[0, 1]`, locally
+constant off $`(-T, T)`, with $`\rho_{\mathrm{bot}}` vanishing on $`[-T_0, \infty)` and
+$`\rho_{\mathrm{top}}` on $`(-\infty, T_0]`. -/
 theorem exists_contDiff_add_add_finset_sum_eq_one {κ : Type*} (t : Finset κ) (χ : κ → ℝ → ℝ)
     (hχ : ∀ i, ContDiff ℝ ∞ (χ i)) (hχ0 : ∀ i x, 0 ≤ χ i x) (hχle : ∀ x, ∑ i ∈ t, χ i x ≤ 1)
     {T₀ T : ℝ} (hT₀ : 1 ≤ T₀) (hT₀T : T₀ < T) (hχK : ∀ x ∈ Icc (-T₀) T₀, ∑ i ∈ t, χ i x = 1)
@@ -90,11 +96,12 @@ theorem exists_contDiff_add_add_finset_sum_eq_one {κ : Type*} (t : Finset κ) (
     · simp [θ, Real.smoothTransition.zero_of_nonpos h]
     · simp [χm, hχK x ⟨by linarith, hx⟩]
 
-/-- **A partition of unity on the line adapted to local data.** Given a neighbourhood `S s` of
-every time `s` and `1 ≤ T₀`, there is a finite smooth partition of unity `∑ᵢ ψᵢ = 1` on `ℝ`, by
-functions with bounded values and derivatives, whose derivatives vanish off
-`(-(T₀ + 1), T₀ + 1)`, made of one function vanishing on `[-T₀, ∞)`, one vanishing on
-`(-∞, T₀]`, and functions `ψ (inr s)` vanishing off `S s ∩ (-(T₀ + 1), T₀ + 1)`. -/
+/-- *A partition of unity on the line adapted to local data.* Given a neighbourhood $`S(s)` of every
+time $`s` and $`1 \le T_0`, there is a finite smooth partition of unity $`\sum_i \psi_i = 1` on
+$`\mathbb{R}`, by functions with bounded values and derivatives, whose derivatives vanish off
+$`(-(T_0 + 1), T_0 + 1)`, made of one function vanishing on $`[-T_0, \infty)`, one vanishing on
+$`(-\infty, T_0]`, and functions $`\psi(\operatorname{inr}(s))` vanishing off
+$`S s \cap (-(T_0 + 1), T_0 + 1)`. -/
 theorem exists_contDiff_finset_sum_eq_one_of_mem_nhds (S : ℝ → Set ℝ) (hS : ∀ s, S s ∈ 𝓝 s)
     {T₀ : ℝ} (hT₀ : 1 ≤ T₀) :
     ∃ (t : Finset (Bool ⊕ ℝ)) (ψ : Bool ⊕ ℝ → ℝ → ℝ), (∀ i, ContDiff ℝ ∞ (ψ i)) ∧

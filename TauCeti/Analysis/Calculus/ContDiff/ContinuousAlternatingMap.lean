@@ -11,19 +11,21 @@ public import TauCeti.Analysis.Calculus.ContDiff.ContinuousMultilinearMap
 public import TauCeti.Analysis.Calculus.ContDiff.LinearIsometry
 public import TauCeti.Analysis.Normed.Operator.LinearIsometry
 
+set_option doc.verso true
+
 /-!
 # Smooth pullback of continuous alternating maps
 
-Mathlib's multilinear pullback is polynomial in the continuous linear map used on the
-domain. For finite orders and `∞`, smoothness follows from Mathlib's continuous multilinear
-pullback, namely `ContinuousMultilinearMap.compContinuousLinearMapContinuousMultilinear`, and
-reflection through the closed isometric inclusion. At the analytic order `ω`, the result comes from
-Mathlib's `ContinuousAlternatingMap.cpolynomialAt_smul_compContinuousLinearMapCLM`, whose factor
-`(card ι)!` is invertible under the factorial hypothesis `hn`. The result is operator-valued, so it
-controls smooth coordinate changes of alternating-map bundles.
+Mathlib's multilinear pullback is polynomial in the continuous linear map used on the domain. For
+finite orders and $`\infty`, smoothness follows from Mathlib's continuous multilinear pullback,
+namely {name}`ContinuousMultilinearMap.compContinuousLinearMapContinuousMultilinear`, and reflection
+through the closed isometric inclusion. At the analytic order $`\omega`, the result comes from
+Mathlib's {name}`ContinuousAlternatingMap.cpolynomialAt_smul_compContinuousLinearMapCLM`, whose
+factor $`(\operatorname{card} \iota)!` is invertible under the factorial hypothesis. The result
+is operator-valued, so it controls smooth coordinate changes of alternating-map bundles.
 
-The regularity parameter includes the analytic order `ω`, as well as finite orders and
-`∞`. The analytic case holds under the factorial hypothesis.
+The regularity parameter includes the analytic order $`\omega`, as well as finite orders and
+$`\infty`. The analytic case holds under the factorial hypothesis.
 -/
 
 public section
@@ -77,10 +79,10 @@ private theorem contDiff_compContinuousLinearMapCLM_coe (n : ℕ∞) :
     ContinuousMultilinearMap.compContinuousLinearMapContinuousMultilinear_apply_apply,
     ContinuousLinearMap.comp_apply]
 
-/-- Pullback on continuous alternating maps is smooth, as an operator-valued function of
-the continuous linear map on the domain. Only the analytic order `ω` carries a factorial
-hypothesis; finite orders and `∞` have no characteristic restriction. No completeness or finite
-dimensionality is needed. -/
+/-- Pullback on continuous alternating maps is smooth, as an operator-valued function of the
+continuous linear map on the domain. Only the analytic order $`\omega` carries a factorial
+hypothesis; finite orders and $`\infty` have no characteristic restriction. No completeness or
+finite dimensionality is needed. -/
 theorem ContinuousAlternatingMap.contDiff_compContinuousLinearMapCLM (n : WithTop ℕ∞)
     (hn : n = ω → ((Fintype.card ι).factorial : 𝕜) ≠ 0 := by
       intro h

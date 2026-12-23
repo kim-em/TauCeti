@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Calculus.FDeriv.HolderLimit
 
+set_option doc.verso true
+
 /-!
 # C¹ and C² limits with Hölder derivatives
 
@@ -15,10 +17,12 @@ bound and positive exponent is C¹ and inherits that bound. Approximating the de
 of linear maps gives the C² limit step for the difference quotient method. The domain is finite
 dimensional and the codomain is complete.
 
-The first-derivative filter limits and their weaker Cauchy and identification statements are
-public in `FDeriv/HolderLimit.lean`. This file applies that API to the higher regularity upgrades.
+The first-derivative filter limits and their weaker Cauchy and identification statements are public
+in {module}`TauCeti.Analysis.Calculus.FDeriv.HolderLimit`. This file applies that API to the higher
+regularity upgrades.
 
-The proofs are adapted from the [KLS formalization](https://github.com/human-ai-mathematics/kls-lean/blob/e60bc39b18ef691263c66e2dba8d64726f18060d/formalization/FunctionalInequalities/Analysis/IteratedDerivative/QuotientLimit.lean).
+The proofs are adapted from the [KLS
+formalization](https://github.com/human-ai-mathematics/kls-lean/blob/e60bc39b18ef691263c66e2dba8d64726f18060d/formalization/FunctionalInequalities/Analysis/IteratedDerivative/QuotientLimit.lean).
 -/
 
 public section

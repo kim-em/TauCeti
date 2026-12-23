@@ -11,18 +11,21 @@ public import Mathlib.Topology.Algebra.Support
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Analysis.Calculus.Gradient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A normalized defining function for a regular superlevel set
 
-Let `u` be a smooth compactly supported real function on a real inner product space and let
-`t > 0` be a regular value of `u`. Then `w = (u - t) / √(‖∇u‖² + (u - t)²)` is a smooth defining
-function of the superlevel set `{u > t}`: it is positive exactly on `{u > t}`, equal to `-1` off
-the support of `u` (so `{w ≥ -1/2}` is compact), and its derivative has norm one on its zero level
-`{u = t}` (`ContDiff.exists_contDiff_setOf_pos_eq_setOf_lt`).
+Let $`u` be a smooth compactly supported real function on a real inner product space and let
+$`t > 0` be a regular value of $`u`. Then $`w = (u - t) / \sqrt{\|\nabla u\|^2 + (u - t)^2}` is a
+smooth defining function of the superlevel set $`\{u > t\}`: it is positive exactly on $`\{u > t\}`,
+equal to $`-1` off the support of $`u` (so $`\{w \ge -1/2\}` is compact), and its derivative has
+norm one on its zero level $`\{u = t\}` ({forward}`ContDiff.exists_contDiff_setOf_pos_eq_setOf_lt`).
 
-Such a normalization lets estimates near the boundary of `{u > t}` be stated uniformly in terms of
-`‖Dw‖`, which is close to one in a neighbourhood of the zero level.
+Such a normalization lets estimates near the boundary of $`\{u > t\}` be stated uniformly in terms
+of $`\|Dw\|`, which is close to one in a neighbourhood of the zero level.
 -/
 
 public section
@@ -32,10 +35,11 @@ open scoped ContDiff Gradient
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- **A normalized defining function for a regular superlevel set.** Let `u` be smooth and
-compactly supported, and let `t > 0` be a regular value of `u`. Then
-`w = (u - t) / √(‖∇u‖² + (u - t)²)` is smooth, positive exactly on `{u > t}`, equal to `-1` off
-the support of `u`, and its derivative has norm one on its zero level `{u = t}`. -/
+/-- *A normalized defining function for a regular superlevel set.* Let {lean}`u` be smooth and
+compactly supported, and let $`t > 0` be a regular value of {lean}`u`. Then
+$`w = (u - t) / \sqrt{\|\nabla u\|^2 + (u - t)^2}` is smooth, positive exactly on $`\{u > t\}`,
+equal to $`-1` off the support of {lean}`u`, and its derivative has norm one on its zero level
+$`\{u = t\}`. -/
 theorem ContDiff.exists_contDiff_setOf_pos_eq_setOf_lt {u : E → ℝ} (hu : ContDiff ℝ ∞ u)
     (huc : HasCompactSupport u) {t : ℝ} (ht : 0 < t) (hreg : ∀ x, u x = t → fderiv ℝ u x ≠ 0) :
     ∃ w : E → ℝ, ContDiff ℝ ∞ w ∧ IsCompact {x | -(1 / 2 : ℝ) ≤ w x} ∧

@@ -9,37 +9,40 @@ public import TauCeti.Analysis.Calculus.BumpFunction.Convolution
 public import TauCeti.Topology.MetricSpace.Lipschitz.Extension
 import TauCeti.Analysis.Convolution.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth approximation retaining Lipschitz constants
 
-Lipschitz functions on finite-dimensional real normed spaces admit uniform smooth
-approximations with the same Lipschitz constant, including for Banach-valued functions.
-For real data given only on a subset and valued in a fixed closed interval, the approximant
-is defined on the entire space and stays in that interval. Thus both the derivative bound
-and boundedness survive the local extension and smoothing used in manifold approximation.
-For finite-dimensional values, data which are Lipschitz only on a neighbourhood of a compact set
-have smooth approximations, uniformly close on the compact set, whose derivatives are bounded at
-its points by the same Lipschitz constant.
-`LipschitzWith.exists_seq_contDiff_lipschitzWith_tendsto` gives a pointwise approximation sequence
-of bounded smooth real functions with the same Lipschitz constant and a common bound `|f| + 1`.
+Lipschitz functions on finite-dimensional real normed spaces admit uniform smooth approximations
+with the same Lipschitz constant, including for Banach-valued functions. For real data given only on
+a subset and valued in a fixed closed interval, the approximant is defined on the entire space and
+stays in that interval. Thus both the derivative bound and boundedness survive the local extension
+and smoothing used in manifold approximation. For finite-dimensional values, data which are
+Lipschitz only on a neighbourhood of a compact set have smooth approximations, uniformly close on
+the compact set, whose derivatives are bounded at its points by the same Lipschitz constant.
+{forward}`LipschitzWith.exists_seq_contDiff_lipschitzWith_tendsto` gives a pointwise approximation
+sequence of bounded smooth real functions with the same Lipschitz constant and a common bound
+$`|f| + 1`.
 
 The construction combines Mathlib's McShane extension and normalized smooth bumps with
-`LipschitzWith.normed_convolution`. Derivative bounds follow directly from Mathlib's
-`norm_fderiv_le_of_lipschitz`.
-`LipschitzWith.exists_contDiffBump_normed_convolution` also bounds the bump's outer radius,
-so additional local properties can be proved for the same approximating convolution; for instance
-`LipschitzWith.exists_contDiff_lipschitzWith_dist_lt_fderiv_eq_zero` gives approximations whose
-differential vanishes wherever the function is constant on a ball of fixed radius. Applied to a
-truncation, it gives smooth approximations
-(`LipschitzWith.exists_contDiff_lipschitzWith_dist_max_min_lt_fderiv_eq_zero`) of the truncation
-`max a (min w b)` of a Lipschitz function `w` whose differential vanishes off the strip
-`{a < w < b}`.
+{name}`LipschitzWith.normed_convolution`. Derivative bounds follow directly from Mathlib's
+{name}`norm_fderiv_le_of_lipschitz`. {forward}`LipschitzWith.exists_contDiffBump_normed_convolution`
+also bounds the bump's outer radius, so additional local properties can be proved for the same
+approximating convolution; for instance
+{forward}`LipschitzWith.exists_contDiff_lipschitzWith_dist_lt_fderiv_eq_zero` gives approximations
+whose differential vanishes wherever the function is constant on a ball of fixed radius. Applied to
+a truncation, it gives smooth approximations
+({forward}`LipschitzWith.exists_contDiff_lipschitzWith_dist_max_min_lt_fderiv_eq_zero`) of the
+truncation $`\max(a, \min(w, b))` of a Lipschitz function $`w` whose differential vanishes off the
+strip $`\{a < w < b\}`.
 
 ## References
 
 * D. Azagra, J. Ferrera, F. López-Mesas and Y. Rangel,
-  *Smooth approximation of Lipschitz functions on Riemannian manifolds*,
+  _Smooth approximation of Lipschitz functions on Riemannian manifolds_,
   J. Math. Anal. Appl. 326 (2007), 1370–1378, Section 2.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
@@ -82,8 +85,8 @@ theorem LipschitzWith.exists_contDiff_lipschitzWith_dist_lt (hf : LipschitzWith 
   exact ⟨φ.normed Measure.addHaar ⋆[lsmul ℝ ℝ, Measure.addHaar] f, hsmooth, hLip, herr⟩
 
 /-- A Lipschitz function has smooth uniform approximations with exactly the same Lipschitz bound
-whose differential vanishes at every point `x` such that the function is constant on the ball of
-radius `r` about `x`. -/
+whose differential vanishes at every point $`x` such that the function is constant on the ball of
+radius {lean}`r` about $`x`. -/
 theorem LipschitzWith.exists_contDiff_lipschitzWith_dist_lt_fderiv_eq_zero (hf : LipschitzWith K f)
     {r ε : ℝ} (hr : 0 < r) (hε : 0 < ε) :
     ∃ g : E → F, ContDiff ℝ ∞ g ∧ LipschitzWith K g ∧ (∀ x, dist (g x) (f x) < ε) ∧
@@ -103,9 +106,9 @@ theorem LipschitzWith.exists_contDiff_lipschitzWith_dist_lt_fderiv_eq_zero (hf :
     linarith [dist_triangle z y x, hz.trans_le hφr]
   rw [hg.fderiv_eq, fderiv_const_apply]
 
-/-- A Lipschitz function `w` has smooth approximations of its truncation `max a (min w b)`, within
-any `ε > 0`, with the same Lipschitz bound and whose differential vanishes off the strip
-`{a < w < b}`. -/
+/-- A Lipschitz function {lean}`w` has smooth approximations of its truncation
+$`\max(a, \min(w, b))`, within any $`\varepsilon > 0`, with the same Lipschitz bound and whose
+differential vanishes off the strip $`\{a < w < b\}`. -/
 theorem LipschitzWith.exists_contDiff_lipschitzWith_dist_max_min_lt_fderiv_eq_zero {w : E → ℝ}
     (hw : LipschitzWith K w) (a b : ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∃ g : E → ℝ, ContDiff ℝ ∞ g ∧ LipschitzWith K g ∧
@@ -168,8 +171,8 @@ theorem LipschitzOnWith.exists_contDiff_lipschitzWith_mem_Icc_dist_lt {f : E →
     rw [heq hx]
     exact herr x
 
-/-- A `K`-Lipschitz function is the pointwise limit of smooth functions `g n` with values in
-`[-n, n]`, Lipschitz constant `K`, and `|g n| ≤ |f| + 1`. -/
+/-- A {lean}`K`-Lipschitz function is the pointwise limit of smooth functions $`g(n)` with values in
+$`[-n, n]`, Lipschitz constant {lean}`K`, and $`|g n| \le |f| + 1`. -/
 theorem LipschitzWith.exists_seq_contDiff_lipschitzWith_tendsto {f : E → ℝ}
     (hf : LipschitzWith K f) :
     ∃ g : ℕ → E → ℝ, (∀ n, ContDiff ℝ ∞ (g n)) ∧ (∀ n x, |g n x| ≤ n) ∧
@@ -195,9 +198,10 @@ theorem LipschitzWith.exists_seq_contDiff_lipschitzWith_tendsto {f : E → ℝ}
     rw [Real.dist_eq]
     exact hclose (hN.trans (Nat.cast_le.2 hn))
 
-/-- Data with values in a finite-dimensional space which are `K`-Lipschitz on a neighbourhood `U`
-of a compact set `s` have smooth approximations, uniformly close on `s`, whose derivatives are
-bounded by `K` at every point of `s`. Outside `U` the data are arbitrary. -/
+/-- Data with values in a finite-dimensional space which are {lean}`K`-Lipschitz on a neighbourhood
+{lean}`U` of a compact set {lean}`s` have smooth approximations, uniformly close on {lean}`s`, whose
+derivatives are bounded by {lean}`K` at every point of {lean}`s`. Outside {lean}`U` the data are
+arbitrary. -/
 theorem LipschitzOnWith.exists_contDiff_dist_lt_norm_fderiv_le [FiniteDimensional ℝ F]
     {s U : Set E} (hf : LipschitzOnWith K f U) (hs : IsCompact s) (hU : U ∈ 𝓝ˢ s) {ε : ℝ}
     (hε : 0 < ε) :
@@ -239,9 +243,9 @@ theorem LipschitzOnWith.exists_contDiff_dist_lt_norm_fderiv_le [FiniteDimensiona
     rw [← hGf (hmem hy ht), ← hGf (hmem hz ht), ← dist_sub_right y z t]
     exact hf.dist_le_mul _ (hmem hy ht) _ (hmem hz ht)
 
-/-- Data with values in a finite-dimensional space which are `K`-Lipschitz on a neighbourhood `U`
-of a compact set `s` are the uniform limit on `s` of smooth maps whose derivatives are bounded by
-`K` at every point of `s`. -/
+/-- Data with values in a finite-dimensional space which are {lean}`K`-Lipschitz on a neighbourhood
+{lean}`U` of a compact set {lean}`s` are the uniform limit on {lean}`s` of smooth maps whose
+derivatives are bounded by {lean}`K` at every point of {lean}`s`. -/
 theorem LipschitzOnWith.exists_seq_contDiff_tendstoUniformlyOn [FiniteDimensional ℝ F]
     {s U : Set E} (hf : LipschitzOnWith K f U) (hs : IsCompact s) (hU : U ∈ 𝓝ˢ s) :
     ∃ g : ℕ → E → F, (∀ j, ContDiff ℝ ∞ (g j)) ∧ TendstoUniformlyOn g f atTop s ∧

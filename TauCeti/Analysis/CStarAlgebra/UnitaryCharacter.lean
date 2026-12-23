@@ -9,6 +9,8 @@ public import Mathlib.Analysis.CStarAlgebra.Spectrum
 public import Mathlib.Topology.Algebra.StarSubalgebra
 public import Mathlib.Topology.Algebra.PontryaginDual
 
+set_option doc.verso true
+
 /-!
 # Characters from unitary multipliers
 
@@ -23,7 +25,7 @@ continuous unitary representation, applied to a nonzero integrated operator.
 
 ## References
 
-* G. B. Folland, *A Course in Abstract Harmonic Analysis*, second edition, §4.4.
+* G. B. Folland, _A Course in Abstract Harmonic Analysis_, second edition, §4.4.
 -/
 
 public section

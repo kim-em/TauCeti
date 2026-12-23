@@ -13,44 +13,55 @@ public import TauCeti.Analysis.Calculus.Jet.Equivalence
 import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realization of finite symmetric jets
 
 Over a nontrivially normed field of characteristic zero, a finite family of symmetric
 continuous multilinear maps is the derivative tuple of a smooth polynomial at any prescribed
-point. The construction is the finite Taylor polynomial, with the derivative of order `k`
-divided by `k!`. No finite-dimensionality or completeness assumption is needed for this
+point. The construction is the finite Taylor polynomial, with the derivative of order $`k`
+divided by $`k!`. No finite-dimensionality or completeness assumption is needed for this
 polynomial realization. The polynomial and its smoothness are available without characteristic
 zero or symmetry assumptions.
 
-`finiteJetSeries` is the factorial-normalized coefficient series, and `finiteJetPolynomial`
-is its finite Taylor sum about the chosen center. As a function of its coefficients it is the
-continuous linear map `finiteJetPolynomialCLM`, which depends smoothly on the center and the
-evaluation point (`contDiff_finiteJetPolynomialCLM`). The tuples of symmetric multilinear maps
-form the subspace `symmetricJets`. The main results are:
+{forward (full := TauCeti.finiteJetSeries)}`finiteJetSeries` is the factorial-normalized coefficient
+series, and {forward (full := TauCeti.finiteJetPolynomial)}`finiteJetPolynomial` is its finite
+Taylor sum about the chosen center. As a function of its coefficients it is the continuous linear
+map {forward (full := TauCeti.finiteJetPolynomialCLM)}`finiteJetPolynomialCLM`, which depends
+smoothly on the center and the evaluation point
+({forward (full := TauCeti.contDiff_finiteJetPolynomialCLM)}`contDiff_finiteJetPolynomialCLM`). The
+tuples of symmetric multilinear maps form the subspace
+{forward (full := TauCeti.symmetricJets)}`symmetricJets`. The main results are:
 
-* `iteratedFDeriv_finiteJetPolynomial_self`: realization of each prescribed symmetric derivative;
-* `taylorMonomial`, `iteratedFDeriv_taylorMonomial_self`: the one-term case
-  `y ↦ A (y - x, …, y - x) / k!`, whose only nonzero derivative at `x` is `A` when `A` is
-  symmetric;
-* `sameJetAt_finiteJetPolynomial_iteratedFDeriv`: over `ℝ` or `ℂ`, a `C^r` map has the same
-  `r`-jet as its Taylor polynomial of degree `r`;
-* `sameJetAt_finiteJetPolynomial_castLE`: for `r' ≤ r`, truncating a tuple to order `r'` does not
-  change the `r'`-jet of its Taylor polynomial;
-* `exists_contDiff_iteratedFDeriv_eq_eventually_mem`: realization with the graph in any
-  neighborhood of the center-value pair `(x, A 0 0)`;
-* `exists_contDiff_hasCompactSupport_iteratedFDeriv_eq`: on a finite-dimensional real base,
-  realization with compact support in any prescribed neighborhood of the center.
+* {forward (full := TauCeti.iteratedFDeriv_finiteJetPolynomial_self)}`iteratedFDeriv_finiteJetPolynomial_self`:
+  realization of each prescribed symmetric derivative;
+* {forward (full := TauCeti.taylorMonomial)}`taylorMonomial`,
+  {forward (full := TauCeti.iteratedFDeriv_taylorMonomial_self)}`iteratedFDeriv_taylorMonomial_self`:
+  the one-term case $`y \mapsto A (y - x, \ldots, y - x) / k!`, whose only nonzero derivative at
+  $`x` is $`A` when $`A` is symmetric;
+* {forward (full := TauCeti.sameJetAt_finiteJetPolynomial_iteratedFDeriv)}`sameJetAt_finiteJetPolynomial_iteratedFDeriv`:
+  over $`\mathbb{R}` or $`\mathbb{C}`, a $`C^r` map has the same $`r`-jet as its Taylor polynomial
+  of degree $`r`;
+* {forward (full := TauCeti.sameJetAt_finiteJetPolynomial_castLE)}`sameJetAt_finiteJetPolynomial_castLE`:
+  for $`r' \le r`, truncating a tuple to order $`r'` does not change the $`r'`-jet of its Taylor
+  polynomial;
+* {forward (full := TauCeti.exists_contDiff_iteratedFDeriv_eq_eventually_mem)}`exists_contDiff_iteratedFDeriv_eq_eventually_mem`:
+  realization with the graph in any neighborhood of the center-value pair $`(x, A(0)(0))`;
+* {forward (full := TauCeti.exists_contDiff_hasCompactSupport_iteratedFDeriv_eq)}`exists_contDiff_hasCompactSupport_iteratedFDeriv_eq`:
+  on a finite-dimensional real base, realization with compact support in any prescribed neighborhood
+  of the center.
 
-The order-zero datum `A 0` is a zero-linear map, whose value `A 0 0` is the value of the
+The order-zero datum $`A(0)` is a zero-linear map, whose value $`A(0)(0)` is the value of the
 realizing function at the center. In local bundle charts, the graph-neighborhood result lets a
 prescribed jet be realized by a local section staying in the chart domain near that pair.
 
 ## References
 
-* Ian M. Anderson, *The Variational Bicomplex*, Chapter 1, §A.
-* Ivan Kolář, Peter W. Michor and Jan Slovák, *Natural Operations in Differential Geometry*,
+* Ian M. Anderson, _The Variational Bicomplex_, Chapter 1, §A.
+* Ivan Kolář, Peter W. Michor and Jan Slovák, _Natural Operations in Differential Geometry_,
   Chapter 12.
 -/
 
@@ -66,10 +77,12 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 variable (𝕜 E F) in
-/-- The **symmetric `r`-jets**: the tuples `(A₀, …, Aᵣ)` of continuous multilinear maps
-`Aᵢ : E [×i]→L[𝕜] F` each of which is invariant under permutations of its arguments. Over `ℝ` or
-`ℂ` these are exactly the `r`-jets of smooth maps `E → F` at a point
-(`TauCeti.iteratedFDeriv_mem_symmetricJets`, `TauCeti.iteratedFDeriv_finiteJetPolynomial_self`). -/
+/-- The *symmetric {lean}`r`-jets*: the tuples $`(A_0, \ldots, A_r)` of continuous multilinear maps
+$`A_i`, a continuous $`i`-multilinear map from $`E^i` to $`F` over $`\Bbbk`, each of which is
+invariant under permutations of its arguments. Over $`\mathbb{R}` or $`\mathbb{C}` these are exactly
+the {lean}`r`-jets of smooth maps $`E \to F` at a point
+({name (scope := "TauCeti.Analysis.Calculus.Jet.Symmetric")}`TauCeti.iteratedFDeriv_mem_symmetricJets`,
+{forward}`TauCeti.iteratedFDeriv_finiteJetPolynomial_self`). -/
 def symmetricJets (r : ℕ) : Submodule 𝕜 ((i : Fin (r + 1)) → E [×i.val]→L[𝕜] F) where
   carrier := {A | ∀ i (v : Fin i.val → E) (σ : Equiv.Perm (Fin i.val)), A i (v ∘ σ) = A i v}
   add_mem' {A B} hA hB i v σ := by simp [hA i v σ, hB i v σ]
@@ -83,8 +96,8 @@ theorem mem_symmetricJets {r : ℕ} {A : (i : Fin (r + 1)) → E [×i.val]→L[�
       ∀ i (v : Fin i.val → E) (σ : Equiv.Perm (Fin i.val)), A i (v ∘ σ) = A i v :=
   Iff.rfl
 
-/-- A tuple with a single nonzero component, of order `i`, is a symmetric jet exactly when that
-component is invariant under permutations of its arguments. -/
+/-- A tuple with a single nonzero component, of order {lean}`i`, is a symmetric jet exactly when
+that component is invariant under permutations of its arguments. -/
 theorem single_mem_symmetricJets_iff {r : ℕ} (i : Fin (r + 1)) {A : E [×i.val]→L[𝕜] F} :
     Pi.single (M := fun i : Fin (r + 1) ↦ E [×i.val]→L[𝕜] F) i A ∈ symmetricJets 𝕜 E F r ↔
       ∀ (v : Fin i.val → E) (σ : Equiv.Perm (Fin i.val)), A (v ∘ σ) = A v := by
@@ -96,8 +109,8 @@ theorem single_mem_symmetricJets_iff {r : ℕ} (i : Fin (r + 1)) {A : E [×i.val
     exact hA v σ
   · simp [Pi.single_eq_of_ne hj]
 
-/-- The formal multilinear series with coefficient `A i / i!` in each prescribed order
-`i ≤ r`, and zero coefficients in all higher orders. -/
+/-- The formal multilinear series with coefficient $`A(i) / i!` in each prescribed order
+$`i \le r`, and zero coefficients in all higher orders. -/
 noncomputable def finiteJetSeries (r : ℕ)
     (A : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F) : FormalMultilinearSeries 𝕜 E F :=
   fun n ↦ if h : n < r + 1 then (n.factorial : 𝕜)⁻¹ • A ⟨n, h⟩ else 0
@@ -125,9 +138,10 @@ theorem finiteJetSeries_eq_zero_of_le (r : ℕ)
     finiteJetSeries r A n = 0 := by
   simp [finiteJetSeries, not_lt.mpr hn]
 
-/-- The factorial-normalized finite Taylor sum associated with a tuple `A`, centered at `x`.
-The tuple contains precisely the orders from zero through `r`. In characteristic zero,
-`iteratedFDeriv_finiteJetPolynomial_self` realizes every symmetric tuple as its derivatives. -/
+/-- The factorial-normalized finite Taylor sum associated with a tuple {lean}`A`, centered at
+{lean}`x`. The tuple contains precisely the orders from zero through {lean}`r`. In characteristic
+zero, {forward}`iteratedFDeriv_finiteJetPolynomial_self` realizes every symmetric tuple as its
+derivatives. -/
 noncomputable def finiteJetPolynomial (r : ℕ)
     (A : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F) (x y : E) : F :=
   (finiteJetSeries r A).partialSum (r + 1) (y - x)
@@ -174,8 +188,10 @@ theorem contDiff_finiteJetPolynomial (r : ℕ)
   exact ((finiteJetPolynomial_hasFiniteFPowerSeriesOnBall r A x).cpolynomialAt_of_mem
     (by simp)).contDiffAt
 
-/-- The finite Taylor polynomial `A ↦ ∑ i ≤ r, (i!)⁻¹ A i (y - c, …, y - c)` of degree `r` with
-center `c`, evaluated at `y`, as a continuous linear map of the coefficients `A`. -/
+/-- The finite Taylor polynomial $`A \mapsto \sum_{i \le r} (i!)^{-1} A(i)(y - c, \ldots, y - c)` of
+degree {lean}`r` with center {lean}`c`, evaluated at {lean}`y`, as a continuous linear map of the
+coefficients $`A`.
+-/
 noncomputable def finiteJetPolynomialCLM (r : ℕ) (c y : E) :
     ((i : Fin (r + 1)) → E [×i.val]→L[𝕜] F) →L[𝕜] F :=
   ∑ i : Fin (r + 1), (i.val.factorial : 𝕜)⁻¹ •
@@ -234,11 +250,12 @@ theorem iteratedFDeriv_finiteJetPolynomial_self (r : ℕ)
   simp [Fintype.card_perm, nsmul_eq_mul, ← smul_assoc,
     Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero i.val)]
 
-/-- The normalized Taylor monomial `y ↦ A (y - x, …, y - x) / k!` of a continuous `k`-multilinear
-map `A`, centered at `x`. It is the finite jet polynomial whose only nonzero datum is `A`, in order
-`k` (`taylorMonomial_eq_finiteJetPolynomial`), so for symmetric `A` its only nonzero derivative at
-`x` is `A`, in order `k` (`iteratedFDeriv_taylorMonomial_self`,
-`iteratedFDeriv_taylorMonomial_of_ne`). -/
+/-- The normalized Taylor monomial $`y \mapsto A (y - x, \ldots, y - x) / k!` of a continuous
+{lean}`k`-multilinear map {lean}`A`, centered at {lean}`x`. It is the finite jet polynomial whose
+only nonzero datum is {lean}`A`, in order {lean}`k`
+({forward}`taylorMonomial_eq_finiteJetPolynomial`), so for symmetric {lean}`A` its only nonzero
+derivative at {lean}`x` is {lean}`A`, in order {lean}`k`
+({forward}`iteratedFDeriv_taylorMonomial_self`, {forward}`iteratedFDeriv_taylorMonomial_of_ne`). -/
 noncomputable def taylorMonomial (k : ℕ) (A : E [×k]→L[𝕜] F) (x y : E) : F :=
   (k.factorial : 𝕜)⁻¹ • A fun _ ↦ y - x
 
@@ -247,8 +264,8 @@ theorem taylorMonomial_apply (k : ℕ) (A : E [×k]→L[𝕜] F) (x y : E) :
     taylorMonomial k A x y = (k.factorial : 𝕜)⁻¹ • A fun _ ↦ y - x := by
   rw [taylorMonomial]
 
-/-- The Taylor monomial of `A` is the finite jet polynomial with datum `A` in order `k` and zero
-in lower orders. -/
+/-- The Taylor monomial of {lean}`A` is the finite jet polynomial with datum {lean}`A` in order
+{lean}`k` and zero in lower orders. -/
 theorem taylorMonomial_eq_finiteJetPolynomial (k : ℕ) (A : E [×k]→L[𝕜] F) (x : E) :
     taylorMonomial k A x = finiteJetPolynomial k (Fin.lastCases A fun _ ↦ 0) x := by
   ext y
@@ -260,7 +277,8 @@ theorem contDiff_taylorMonomial (k : ℕ) (A : E [×k]→L[𝕜] F) (x : E) {n :
   rw [taylorMonomial_eq_finiteJetPolynomial]
   exact contDiff_finiteJetPolynomial ..
 
-/-- The derivative of order `k` at the center of the Taylor monomial of a symmetric `A` is `A`. -/
+/-- The derivative of order {lean}`k` at the center of the Taylor monomial of a symmetric {lean}`A`
+is {lean}`A`. -/
 theorem iteratedFDeriv_taylorMonomial_self [CharZero 𝕜] (k : ℕ) (A : E [×k]→L[𝕜] F) (x : E)
     (hA : ∀ (v : Fin k → E) (σ : Equiv.Perm (Fin k)), A (v ∘ σ) = A v) :
     iteratedFDeriv 𝕜 k (taylorMonomial k A x) x = A := by
@@ -268,7 +286,7 @@ theorem iteratedFDeriv_taylorMonomial_self [CharZero 𝕜] (k : ℕ) (A : E [×k
   simpa using iteratedFDeriv_finiteJetPolynomial_self k (Fin.lastCases A fun _ ↦ 0) x
     (Fin.last k) (by simpa using hA)
 
-/-- The derivatives of orders other than `k` at the center of a Taylor monomial vanish. -/
+/-- The derivatives of orders other than {lean}`k` at the center of a Taylor monomial vanish. -/
 @[simp]
 theorem iteratedFDeriv_taylorMonomial_of_ne [CharZero 𝕜] (k : ℕ) (A : E [×k]→L[𝕜] F) (x : E)
     {j : ℕ} (hj : j ≠ k) :
@@ -281,9 +299,10 @@ theorem iteratedFDeriv_taylorMonomial_of_ne [CharZero 𝕜] (k : ℕ) (A : E [×
     exact h
   · exact congrFun (iteratedFDeriv_finiteJetPolynomial_eq_zero_of_le k _ x j hj) x
 
-/-- **Taylor polynomials have the jets of their functions.** A map `s` which is `C^n` at `y` with
-`minSmoothness 𝕜 r ≤ n` (`C^r` over `ℝ` or `ℂ`, analytic otherwise) has the same `r`-jet at `y` as
-its Taylor polynomial of degree `r` centered at `y`. -/
+/-- *Taylor polynomials have the jets of their functions.* A map {lean}`s` which is $`C^n` at
+{lean}`y` with {lean}`minSmoothness 𝕜 r ≤ n` ($`C^r` over $`\mathbb{R}` or $`\mathbb{C}`, analytic
+otherwise) has the same {lean}`r`-jet at {lean}`y` as its Taylor polynomial of degree {lean}`r`
+centered at {lean}`y`. -/
 theorem sameJetAt_finiteJetPolynomial_iteratedFDeriv [CharZero 𝕜] {r : ℕ} {n : ℕ∞ω}
     {s : E → F} {y : E} (hs : ContDiffAt 𝕜 n s y) (hn : minSmoothness 𝕜 r ≤ n) :
     SameJetAt 𝕜 r y (finiteJetPolynomial r (fun i : Fin (r + 1) ↦ iteratedFDeriv 𝕜 i.val s y) y)
@@ -294,10 +313,10 @@ theorem sameJetAt_finiteJetPolynomial_iteratedFDeriv [CharZero 𝕜] {r : ℕ} {
     fun v σ ↦ hs.iteratedFDeriv_comp_perm_of_minSmoothness_le
       ((minSmoothness_monotone (by exact_mod_cast hi)).trans hn) v σ
 
-/-- **Truncating Taylor polynomials.** For `r' ≤ r`, the Taylor polynomial of degree `r` of a
-tuple `A` has the same `r'`-jet at its center as the Taylor polynomial of degree `r'` of the
-truncated tuple: they differ by terms of order above `r'`. No symmetry or characteristic-zero
-assumption is needed. -/
+/-- *Truncating Taylor polynomials.* For $`r' \le r`, the Taylor polynomial of degree {lean}`r` of a
+tuple {lean}`A` has the same {lean}`r'`-jet at its center as the Taylor polynomial of degree
+{lean}`r'` of the truncated tuple: they differ by terms of order above {lean}`r'`. No symmetry or
+characteristic-zero assumption is needed. -/
 theorem sameJetAt_finiteJetPolynomial_castLE {r r' : ℕ} (hr : r' ≤ r)
     (A : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F) (x : E) :
     SameJetAt 𝕜 r' x (finiteJetPolynomial r A x)
@@ -314,7 +333,7 @@ theorem sameJetAt_finiteJetPolynomial_castLE {r r' : ℕ} (hr : r' ≤ r)
   simp [finiteJetSeries, show j < r + 1 by omega, show j < r' + 1 by omega]
 
 /-- A finite symmetric jet is realized by an analytic smooth function whose graph stays
-in any prescribed neighborhood of the center-value pair `(x, A 0 0)` near the center. -/
+in any prescribed neighborhood of the center-value pair {lean}`(x, A 0 0)` near the center. -/
 theorem exists_contDiff_iteratedFDeriv_eq_eventually_mem (r : ℕ) [CharZero 𝕜]
     (A : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F)
     (hA : ∀ i (v : Fin i.val → E) (σ : Equiv.Perm (Fin i.val)), A i (v ∘ σ) = A i v)

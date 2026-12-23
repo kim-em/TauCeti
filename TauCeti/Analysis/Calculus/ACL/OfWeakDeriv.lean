@@ -20,52 +20,59 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Interval
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
 import TauCeti.MeasureTheory.Measure.Haar.EuclideanSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuous weakly differentiable maps are `ACL`
+# Continuous weakly differentiable maps are ACL
 
-Let `Ω ⊆ ℝⁿ` be open and `u : ℝⁿ → F` continuous on `Ω`, with values in a Banach space `F`. If
-`u` has a weak derivative `g` on `Ω` in the direction of the `i`-th basis vector `eᵢ`, then on every
-closed coordinate box `Q = Π_j [a_j, b_j] ⊆ Ω`, along almost every segment of `Q` parallel to
-`eᵢ`, the function `g` is integrable and `u` is the primitive of `g`
-(`TauCeti.HasWeakLineDerivOn.ae_eq_add_intervalIntegral_lineFunction`). Consequently:
+Let $`\Omega \subseteq \mathbb{R}^n` be open and $`u : \mathbb{R}^n \to F` continuous on $`\Omega`,
+with values in a Banach space $`F`. If $`u` has a weak derivative $`g` on $`\Omega` in the direction
+of the $`i`-th basis vector $`e_i`, then on every closed coordinate box
+$`Q = \Pi_j [a_j, b_j] \subseteq \Omega`, along almost every segment of $`Q` parallel to $`e_i`, the
+function $`g` is integrable and $`u` is the primitive of $`g`
+({forward}`TauCeti.HasWeakLineDerivOn.ae_eq_add_intervalIntegral_lineFunction`). Consequently:
 
-* `u` is `ACL` on `Ω` as soon as it has a weak derivative in every coordinate direction
-  (`TauCeti.isACLOn_of_forall_hasWeakLineDerivOn`, `TauCeti.HasWeakFDerivOn.isACLOn`);
-* the weak derivative in the direction `eᵢ` is almost everywhere the classical partial derivative
-  `∂ᵢu = lineDeriv ℝ u · eᵢ` (`TauCeti.HasWeakLineDerivOn.ae_eq_lineDeriv_of_continuousOn`), so a
-  weak derivative `Du` of `u` is almost everywhere the formal derivative `u'`
-  (`TauCeti.HasWeakFDerivOn.ae_eq_formalDeriv`), and for finite-dimensional `F` the partial
-  derivatives `∂ᵢu(x)` exist and equal `Du(x) eᵢ` at almost every `x ∈ Ω`
-  (`TauCeti.HasWeakFDerivOn.ae_hasLineDerivAt`);
-* for `1 ≤ p` and finite-dimensional `F`, a map continuous on `Ω` is `ACL^p` on `Ω` if and only if
-  it has a weak derivative that lies in `L^p` on every compact subset of `Ω`
-  (`TauCeti.isACLpOn_iff_exists_hasWeakFDerivOn`). The forward implication is
-  `TauCeti.IsACLpOn.hasWeakFDerivOn_formalDeriv`.
+* $`u` is ACL on $`\Omega` as soon as it has a weak derivative in every coordinate direction
+  ({forward}`TauCeti.isACLOn_of_forall_hasWeakLineDerivOn`,
+  {forward}`TauCeti.HasWeakFDerivOn.isACLOn`);
+* the weak derivative in the direction $`e_i` is almost everywhere the classical partial derivative
+  $`\partial_i u = \operatorname{lineDeriv}(\mathbb{R}, u, \cdot, e_i)`
+  ({forward}`TauCeti.HasWeakLineDerivOn.ae_eq_lineDeriv_of_continuousOn`), so a weak derivative
+  $`Du` of $`u` is almost everywhere the formal derivative $`u'`
+  ({forward}`TauCeti.HasWeakFDerivOn.ae_eq_formalDeriv`), and for finite-dimensional $`F` the
+  partial derivatives $`\partial_i u(x)` exist and equal $`Du(x)\, e_i` at almost every
+  $`x \in \Omega` ({forward}`TauCeti.HasWeakFDerivOn.ae_hasLineDerivAt`);
+* for $`1 \le p` and finite-dimensional $`F`, a map continuous on $`\Omega` is $`\mathrm{ACL}^p` on
+  $`\Omega` if and only if it has a weak derivative that lies in $`L^p` on every compact subset of
+  $`\Omega` ({forward}`TauCeti.isACLpOn_iff_exists_hasWeakFDerivOn`). The forward implication is
+  {name}`TauCeti.IsACLpOn.hasWeakFDerivOn_formalDeriv`.
 
 ## Proof
 
-Split off the `i`-th coordinate of `ℝⁿ` (`TauCeti.euclideanSpaceEquivProd`), writing points of
-`Q` as `(t, y)` with `t ∈ [aᵢ, bᵢ]` and `y` in the face `Π_{j ≠ i} [a_j, b_j]`. Testing the weak
-identity against products `φ(y) ψ(t)` and applying Fubini's theorem shows, for each fixed test
-function `ψ` on `(aᵢ, bᵢ)`, that `∫ ψ'(t) u(t, y) dt = -∫ ψ(t) g(t, y) dt` for almost every `y`,
-by the fundamental lemma of the calculus of variations in `y`
-(`IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero`). Countably many `ψ` are enough: the
-antiderivatives of the differences `ρ_k(s - ·) - ρ_k(s' - ·)` of normalized bumps of radius
-`1 / (k + 1)` centred at rational points `s, s'`
-(`ContDiff.exists_contDiff_deriv_eq_of_integral_eq_zero`). On a line where all of them satisfy
-the identity, the continuous function `w = u(·, y) - ∫_{aᵢ}^· g(·, y)` has
-`∫ (ρ_k(s - ·) - ρ_k(s' - ·)) w = 0`, and letting `k → ∞`
-(`ContDiffBump.tendsto_integral_normed_sub_smul`) gives `w(s) = w(s')`, so `w` is
-constant on `[aᵢ, bᵢ]`. The primitive is absolutely continuous, which gives `ACL`, and
-differentiable almost everywhere with derivative `g(·, y)` by Lebesgue's differentiation theorem,
-which identifies `g` with `∂ᵢu` after a second application of Fubini's theorem.
+Split off the $`i`-th coordinate of $`\mathbb{R}^n` ({name}`TauCeti.euclideanSpaceEquivProd`),
+writing points of $`Q` as $`(t, y)` with $`t \in [a_i, b_i]` and $`y` in the face
+$`\Pi_{j \ne i} [a_j, b_j]`. Testing the weak identity against products $`\varphi(y) \psi(t)` and
+applying Fubini's theorem shows, for each fixed test function $`\psi` on $`(a_i, b_i)`, that
+$`\int \psi'(t)\, u(t, y)\, dt = -\int \psi(t)\, g(t, y)\, dt` for almost every $`y`, by the
+fundamental lemma of the calculus of variations in $`y`
+({name}`IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero`). Countably many $`\psi` are enough:
+the antiderivatives of the differences $`\rho_k(s - \cdot) - \rho_k(s' - \cdot)` of normalized bumps
+of radius $`1 / (k + 1)` centred at rational points $`s, s'`
+({name}`ContDiff.exists_contDiff_deriv_eq_of_integral_eq_zero`). On a line where all of them satisfy
+the identity, the continuous function $`w = u(\cdot, y) - \int_{a_i}^{\cdot} g(\cdot, y)` has
+$`\int (\rho_k(s - \cdot) - \rho_k(s' - \cdot))\, w = 0`, and letting $`k \to \infty`
+({name}`ContDiffBump.tendsto_integral_normed_sub_smul`) gives $`w(s) = w(s')`, so $`w` is constant
+on $`[a_i, b_i]`. The primitive is absolutely continuous, which gives ACL, and differentiable almost
+everywhere with derivative $`g(\cdot, y)` by Lebesgue's differentiation theorem, which identifies
+$`g` with $`\partial_i u` after a second application of Fubini's theorem.
 
 ## References
 
-* J. Väisälä, *Lectures on n-dimensional quasiconformal mappings*, Lecture Notes in Math. 229,
+* J. Väisälä, _Lectures on n-dimensional quasiconformal mappings_, Lecture Notes in Math. 229,
   Springer, 1971, Chapter 3.
-* S. Rickman, *Quasiregular mappings*, Ergeb. Math. Grenzgeb. (3) 26, Springer, 1993,
+* S. Rickman, _Quasiregular mappings_, Ergeb. Math. Grenzgeb. (3) 26, Springer, 1993,
   Chapter I.
 -/
 
@@ -83,12 +90,12 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 /-! ### Averages against bumps on the line -/
 
-/-- A function supported in `(α, β)` has compact support. -/
+/-- A function supported in $`(\alpha, \beta)` has compact support. -/
 private theorem hasCompactSupport_of_tsupport_subset_Ioo {ψ : ℝ → ℝ} {α β : ℝ}
     (h : tsupport ψ ⊆ Ioo α β) : HasCompactSupport ψ :=
   isCompact_Icc.of_isClosed_subset (isClosed_tsupport ψ) (h.trans Ioo_subset_Icc_self)
 
-/-- The shifted normalized bump `t ↦ ρ_k(c - t)` is continuous with compact support. -/
+/-- The shifted normalized bump $`t \mapsto \rho_k(c - t)` is continuous with compact support. -/
 private theorem continuous_hasCompactSupport_shrinking_normed_sub (k : ℕ) (c : ℝ) :
     Continuous (fun t ↦ (shrinking (c := (0 : ℝ)) one_pos k).normed volume (c - t)) ∧
       HasCompactSupport fun t ↦ (shrinking (c := (0 : ℝ)) one_pos k).normed volume (c - t) :=
@@ -97,9 +104,9 @@ private theorem continuous_hasCompactSupport_shrinking_normed_sub (k : ℕ) (c :
     (shrinking (c := (0 : ℝ)) one_pos k).hasCompactSupport_normed.comp_homeomorph
       (Homeomorph.subLeft c)⟩
 
-/-- The difference `t ↦ ρ_k(s - t) - ρ_k(s' - t)` of the normalized bumps
-`ρ_k = ContDiffBump.shrinking one_pos k` of radius `1 / (k + 1)` centred at `s` and `s'`: a smooth
-function of integral `0`. -/
+/-- The difference $`t \mapsto \rho_k(s - t) - \rho_k(s' - t)` of the normalized bumps $`\rho_k` =
+{lean}`ContDiffBump.shrinking (c := (0 : ℝ)) one_pos k` of radius $`1 / (k + 1)` centred at
+{lean}`s` and {lean}`s'`: a smooth function of integral $`0`. -/
 private def bumpDiff (k : ℕ) (s s' t : ℝ) : ℝ :=
   (shrinking (c := (0 : ℝ)) one_pos k).normed volume (s - t) -
     (shrinking (c := (0 : ℝ)) one_pos k).normed volume (s' - t)
@@ -117,8 +124,8 @@ private theorem integral_bumpDiff (k : ℕ) (s s' : ℝ) : ∫ t, bumpDiff k s s
   simp only [bumpDiff]
   rw [integral_sub (hi s) (hi s'), integral_sub_left_eq_self, integral_sub_left_eq_self, sub_self]
 
-/-- A smooth function supported in `(α, β)` that is an antiderivative of the bump difference
-whenever the bump difference is supported in `(α, β)`. -/
+/-- A smooth function supported in $`(\alpha, \beta)` that is an antiderivative of the bump
+difference whenever the bump difference is supported in $`(\alpha, \beta)`. -/
 private theorem exists_deriv_eq_bumpDiff (α β : ℝ) (k : ℕ) (s s' : ℝ) :
     ∃ ψ : ℝ → ℝ, ContDiff ℝ ∞ ψ ∧ tsupport ψ ⊆ Ioo α β ∧
       (tsupport (bumpDiff k s s') ⊆ Ioo α β → deriv ψ = bumpDiff k s s') := by
@@ -129,7 +136,8 @@ private theorem exists_deriv_eq_bumpDiff (α β : ℝ) (k : ℕ) (s s' : ℝ) :
     exact ⟨ψ, h₁, h₂, fun _ ↦ h₃⟩
   · exact ⟨0, contDiff_const, by simp, fun h' ↦ absurd h' h⟩
 
-/-- For `s, s' ∈ (α, β)` and `k` large, the bump difference is supported in `(α, β)`. -/
+/-- For $`s, s' \in (\alpha, \beta)` and $`k` large, the bump difference is supported in
+$`(\alpha, \beta)`. -/
 private theorem eventually_tsupport_bumpDiff_subset {α β s s' : ℝ} (hs : s ∈ Ioo α β)
     (hs' : s' ∈ Ioo α β) : ∀ᶠ k in atTop, tsupport (bumpDiff k s s') ⊆ Ioo α β := by
   obtain ⟨ε, hε, hεs⟩ := Metric.nhds_basis_closedBall.mem_iff.1 (Ioo_mem_nhds hs.1 hs.2)
@@ -148,8 +156,8 @@ private theorem eventually_tsupport_bumpDiff_subset {α β s s' : ℝ} (hs : s �
     (union_subset ((Metric.closedBall_subset_closedBall (min_le_left _ _)).trans hεs)
       ((Metric.closedBall_subset_closedBall (min_le_right _ _)).trans hεs'))
 
-/-- A function continuous on `[α, β]` whose integrals against the bump differences centred at
-rational points of `(α, β)` eventually vanish is constant on `[α, β]`. -/
+/-- A function continuous on $`[\alpha, \beta]` whose integrals against the bump differences centred
+at rational points of $`(\alpha, \beta)` eventually vanish is constant on $`[\alpha, \beta]`. -/
 private theorem eq_of_forall_integral_bumpDiff_smul_eq_zero [CompleteSpace F] {α β : ℝ}
     (hαβ : α < β) {w : ℝ → F} (hw : ContinuousOn w (Icc α β)) (hwi : LocallyIntegrable w)
     (h : ∀ s s' : ℚ, (s : ℝ) ∈ Ioo α β → (s' : ℝ) ∈ Ioo α β →
@@ -184,10 +192,11 @@ private theorem eq_of_forall_integral_bumpDiff_smul_eq_zero [CompleteSpace F] {�
   intro t ht
   rw [heq ht, heq (left_mem_Icc.2 hαβ.le)]
 
-/-- **The fundamental theorem of calculus from countably many tests.** Let `v` be continuous on
-`[α, β]` and integrable, and `G` integrable. If, for rational `s, s' ∈ (α, β)` and all large `k`,
-some antiderivative `ψ` of the bump difference, supported in `(α, β)`, satisfies the weak identity
-`∫ ψ' v = -∫ ψ G`, then `v` is the primitive of `G` on `[α, β]`. -/
+/-- *The fundamental theorem of calculus from countably many tests.* Let {lean}`v` be continuous on
+$`[\alpha, \beta]` and integrable, and {lean}`G` integrable. If, for rational
+$`s, s' \in (\alpha, \beta)` and all large $`k`, some antiderivative $`\psi` of the bump difference,
+supported in $`(\alpha, \beta)`, satisfies the weak identity $`\int \psi' v = -\int \psi G`, then
+{lean}`v` is the primitive of {lean}`G` on $`[\alpha, \beta]`. -/
 private theorem eq_add_intervalIntegral_of_forall_bumpDiff [CompleteSpace F] {α β : ℝ}
     (hαβ : α < β) {v G : ℝ → F} (hv : ContinuousOn v (Icc α β)) (hvi : Integrable v)
     (hG : Integrable G)
@@ -230,7 +239,8 @@ local notation "openFace" =>
 
 /-! ### The weak identity along coordinate lines -/
 
-/-- The partial derivative in the direction `eᵢ` of `x ↦ φ((x_j)_{j ≠ i}) ψ(xᵢ)`. -/
+/-- The partial derivative in the direction $`e_i` of
+$`x \mapsto \varphi((x_j)_{j \ne i}) \psi(x_i)`. -/
 private theorem lineDeriv_mul_removeNth {φ : (Fin m → ℝ) → ℝ} {ψ : ℝ → ℝ}
     (hψ : Differentiable ℝ ψ) (x : EuclideanSpace ℝ (Fin (m + 1))) :
     lineDeriv ℝ (fun x : EuclideanSpace ℝ (Fin (m + 1)) ↦ φ (i.removeNth (WithLp.ofLp x)) * ψ (x i))
@@ -248,9 +258,10 @@ private theorem lineDeriv_mul_removeNth {φ : (Fin m → ℝ) → ℝ} {ψ : ℝ
   simp only [lineDeriv]
   rw [this, deriv_const_mul _ (by fun_prop), deriv_comp_const_add, add_zero]
 
-/-- **The weak identity against a product test function.** For test functions `φ` on the open
-face and `ψ` on `(aᵢ, bᵢ)`, the weak identity of `g` as the derivative of `u` along `eᵢ`, tested
-against `x ↦ φ((x_j)_{j ≠ i}) ψ(xᵢ)`, with `u` and `g` cut off outside the box. -/
+/-- *The weak identity against a product test function.* For test functions {lean}`φ` on the open
+face and {lean}`ψ` on $`(a_i, b_i)`, the weak identity of {lean}`g` as the derivative of {lean}`u`
+along $`e_i`, tested against $`x \mapsto \varphi((x_j)_{j \ne i}) \psi(x_i)`, with {lean}`u` and
+{lean}`g` cut off outside the box. -/
 private theorem HasWeakLineDerivOn.integral_mul_smul_indicator_eq_neg
     (hg : HasWeakLineDerivOn volume Ω u g (EuclideanSpace.single i 1))
     (hQ : coordinateBox a b ⊆ Ω) {φ : (Fin m → ℝ) → ℝ} (hφ : ContDiff ℝ ∞ φ)
@@ -301,9 +312,10 @@ private theorem HasWeakLineDerivOn.integral_mul_smul_indicator_eq_neg
         · rw [indicator_of_mem hx]
         · rw [indicator_of_notMem hx, smul_zero, (hout x hx).2, zero_smul]
 
-/-- **The weak identity on almost every line, for one test function.** For a test function `ψ`
-on `(aᵢ, bᵢ)`, over almost every point `y` of the open face, `∫ ψ'(t) u(t, y) dt` and
-`∫ ψ(t) g(t, y) dt` add up to `0`, with `u` and `g` cut off outside the box. -/
+/-- *The weak identity on almost every line, for one test function.* For a test function {lean}`ψ`
+on $`(a_i, b_i)`, over almost every point $`y` of the open face, $`\int \psi'(t)\, u(t, y)\, dt` and
+$`\int \psi(t)\, g(t, y)\, dt` add up to $`0`, with {lean}`u` and {lean}`g` cut off outside the box.
+-/
 private theorem HasWeakLineDerivOn.ae_integral_deriv_smul_add_integral_smul_eq_zero
     (hg : HasWeakLineDerivOn volume Ω u g (EuclideanSpace.single i 1))
     (hu : ContinuousOn u (coordinateBox a b)) (hQ : coordinateBox a b ⊆ Ω) {ψ : ℝ → ℝ}
@@ -361,9 +373,9 @@ private theorem HasWeakLineDerivOn.ae_integral_deriv_smul_add_integral_smul_eq_z
   rw [k₁, k₂, eq_neg_iff_add_eq_zero.1]
   simpa only [smul_smul] using hg.integral_mul_smul_indicator_eq_neg hQ hφ hφs hψ hψs
 
-/-- **The fundamental theorem of calculus on almost every line of a box, in coordinates.** Over
-almost every point `y` of the face, `g(·, y)` is integrable on `[aᵢ, bᵢ]` and `u(·, y)` is its
-primitive there. -/
+/-- *The fundamental theorem of calculus on almost every line of a box, in coordinates.* Over almost
+every point $`y` of the face, $`g(\cdot, y)` is integrable on $`[a_i, b_i]` and $`u(\cdot, y)` is
+its primitive there. -/
 private theorem HasWeakLineDerivOn.ae_face_eq_add_intervalIntegral
     (hg : HasWeakLineDerivOn volume Ω u g (EuclideanSpace.single i 1))
     (hu : ContinuousOn u (coordinateBox a b)) (hab : a i < b i) (hQ : coordinateBox a b ⊆ Ω) :
@@ -426,10 +438,11 @@ section Main
 variable {n : ℕ} {u g : EuclideanSpace ℝ (Fin n) → F} {Ω : Opens (EuclideanSpace ℝ (Fin n))}
   {i : Fin n} {a b : Fin n → ℝ}
 
-/-- **The fundamental theorem of calculus on almost every line of a box.** Let `u` have weak
-derivative `g` on `Ω` in the direction `eᵢ`, and let `u` be continuous on a closed coordinate box
-`Q = Π_j [a_j, b_j] ⊆ Ω`. Along the segment of `Q` parallel to `eᵢ` through almost every point
-`x ∈ Q`, the function `g` is integrable on `[aᵢ, bᵢ]` and `u` is its primitive. -/
+/-- *The fundamental theorem of calculus on almost every line of a box.* Let {lean}`u` have weak
+derivative {lean}`g` on {lean}`Ω` in the direction $`e_i`, and let {lean}`u` be continuous on a
+closed coordinate box $`Q = \Pi_j [a_j, b_j] \subseteq \Omega`. Along the segment of $`Q` parallel
+to $`e_i` through almost every point $`x \in Q`, the function {lean}`g` is integrable on
+$`[a_i, b_i]` and {lean}`u` is its primitive. -/
 theorem HasWeakLineDerivOn.ae_eq_add_intervalIntegral_lineFunction
     (hg : HasWeakLineDerivOn volume Ω u g (EuclideanSpace.single i 1))
     (hu : ContinuousOn u (coordinateBox a b)) (hQ : coordinateBox a b ⊆ Ω) :
@@ -446,10 +459,10 @@ theorem HasWeakLineDerivOn.ae_eq_add_intervalIntegral_lineFunction
   filter_upwards [hg.ae_face_eq_add_intervalIntegral hu hab hQ] with y hy
   simpa only [lineFunction_toLp_insertNth] using hy
 
-/-- **Continuous weakly differentiable maps are absolutely continuous on lines.** If `u` has a
-weak derivative on `Ω` in the direction `eᵢ` and is continuous on a closed coordinate box
-`Q ⊆ Ω`, then the line function of `u` in the direction `eᵢ` is absolutely continuous on
-`[aᵢ, bᵢ]` through almost every point of `Q`. -/
+/-- *Continuous weakly differentiable maps are absolutely continuous on lines.* If {lean}`u` has a
+weak derivative on {lean}`Ω` in the direction $`e_i` and is continuous on a closed coordinate box
+$`Q \subseteq \Omega`, then the line function of {lean}`u` in the direction $`e_i` is absolutely
+continuous on $`[a_i, b_i]` through almost every point of $`Q`. -/
 theorem HasWeakLineDerivOn.ae_absolutelyContinuousOnInterval_lineFunction
     (hg : HasWeakLineDerivOn volume Ω u g (EuclideanSpace.single i 1))
     (hu : ContinuousOn u (coordinateBox a b)) (hQ : coordinateBox a b ⊆ Ω) :
@@ -466,8 +479,8 @@ theorem HasWeakLineDerivOn.ae_absolutelyContinuousOnInterval_lineFunction
   rw [uIcc_of_le hab.le] at ht
   exact (hftc t ht).symm
 
-/-- **Continuous weakly differentiable maps are `ACL`.** A map continuous on the open set `Ω` with
-a weak derivative on `Ω` in every coordinate direction is `ACL` on `Ω`. -/
+/-- *Continuous weakly differentiable maps are ACL.* A map continuous on the open set {lean}`Ω`
+with a weak derivative on {lean}`Ω` in every coordinate direction is ACL on {lean}`Ω`. -/
 theorem isACLOn_of_forall_hasWeakLineDerivOn (hu : ContinuousOn u Ω)
     (h : ∀ i, ∃ g, HasWeakLineDerivOn volume Ω u g (EuclideanSpace.single i 1)) :
     IsACLOn u Ω where
@@ -476,14 +489,14 @@ theorem isACLOn_of_forall_hasWeakLineDerivOn (hu : ContinuousOn u Ω)
     let ⟨_, hg⟩ := h i
     hg.ae_absolutelyContinuousOnInterval_lineFunction (hu.mono hQ) hQ
 
-/-- **Continuous weakly differentiable maps are `ACL`.** A map continuous on the open set `Ω` with
-a weak derivative on `Ω` is `ACL` on `Ω`. -/
+/-- *Continuous weakly differentiable maps are ACL.* A map continuous on the open set {lean}`Ω`
+with a weak derivative on {lean}`Ω` is ACL on {lean}`Ω`. -/
 theorem HasWeakFDerivOn.isACLOn {Du : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) →L[ℝ] F}
     (hDu : HasWeakFDerivOn volume Ω u Du) (hu : ContinuousOn u Ω) : IsACLOn u Ω :=
   isACLOn_of_forall_hasWeakLineDerivOn hu fun _ ↦ ⟨_, hDu.hasWeakLineDerivOn _⟩
 
-/-- On a box, the weak derivative in the direction `eᵢ` of a continuous map is almost everywhere
-its `i`-th partial derivative. -/
+/-- On a box, the weak derivative in the direction $`e_i` of a continuous map is almost everywhere
+its {lean}`i`-th partial derivative. -/
 private theorem HasWeakLineDerivOn.ae_eq_lineDeriv_coordinateBox
     (hg : HasWeakLineDerivOn volume Ω u g (EuclideanSpace.single i 1)) (hu : ContinuousOn u Ω)
     (hQ : coordinateBox a b ⊆ Ω) :
@@ -533,9 +546,10 @@ private theorem HasWeakLineDerivOn.ae_eq_lineDeriv_coordinateBox
   filter_upwards [hgm.ae_eq_mk, hLm.ae_eq_mk, hmk] with x h₁ h₂ h₃
   rw [h₁, h₃, ← h₂]
 
-/-- **The weak derivative of a continuous map is its partial derivative.** If `u` is continuous on
-`Ω` with weak derivative `g` on `Ω` in the direction `eᵢ`, then `g` is almost everywhere on `Ω` the
-`i`-th partial derivative `∂ᵢu = lineDeriv ℝ u · eᵢ`. -/
+/-- *The weak derivative of a continuous map is its partial derivative.* If {lean}`u` is continuous
+on {lean}`Ω` with weak derivative {lean}`g` on {lean}`Ω` in the direction $`e_i`, then {lean}`g` is
+almost everywhere on {lean}`Ω` the {lean}`i`-th partial derivative
+$`\partial_i u = \operatorname{lineDeriv}(\mathbb{R}, u, \cdot, e_i)`. -/
 theorem HasWeakLineDerivOn.ae_eq_lineDeriv_of_continuousOn
     (hg : HasWeakLineDerivOn volume Ω u g (EuclideanSpace.single i 1)) (hu : ContinuousOn u Ω) :
     g =ᵐ[volume.restrict Ω] fun x ↦ lineDeriv ℝ u x (EuclideanSpace.single i 1) :=
@@ -543,9 +557,10 @@ theorem HasWeakLineDerivOn.ae_eq_lineDeriv_of_continuousOn
     ((ae_restrict_biUnion_iff _ (to_countable _) _).2 fun _ hs ↦
       hg.ae_eq_lineDeriv_coordinateBox hu hs.2)
 
-/-- **The weak derivative of a continuous map is its formal derivative.** If `u` is continuous on
-`Ω` with weak derivative `Du` on `Ω`, then `Du` agrees almost everywhere on `Ω` with the formal
-derivative `u'`, the linear map whose columns are the partial derivatives of `u`. -/
+/-- *The weak derivative of a continuous map is its formal derivative.* If {lean}`u` is continuous
+on {lean}`Ω` with weak derivative {lean}`Du` on {lean}`Ω`, then {lean}`Du` agrees almost everywhere
+on {lean}`Ω` with the formal derivative $`u'`, the linear map whose columns are the partial
+derivatives of {lean}`u`. -/
 theorem HasWeakFDerivOn.ae_eq_formalDeriv
     {Du : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) →L[ℝ] F}
     (hDu : HasWeakFDerivOn volume Ω u Du) (hu : ContinuousOn u Ω) :
@@ -556,10 +571,10 @@ theorem HasWeakFDerivOn.ae_eq_formalDeriv
   exact EuclideanSpace.ext_continuousLinearMap_single fun i ↦ by
     rw [formalDeriv_apply_single, hx i]
 
-/-- **The weak derivative of a continuous map is its derivative along coordinate lines.** If `u`
-is continuous on `Ω`, with values in a finite-dimensional space, and `Du` is a weak derivative of
-`u` on `Ω`, then at almost every `x ∈ Ω`, for every `i`, the partial derivative `∂ᵢu(x)` exists and
-equals `Du(x) eᵢ`. -/
+/-- *The weak derivative of a continuous map is its derivative along coordinate lines.* If {lean}`u`
+is continuous on {lean}`Ω`, with values in a finite-dimensional space, and {lean}`Du` is a weak
+derivative of {lean}`u` on {lean}`Ω`, then at almost every $`x \in \Omega`, for every $`i`, the
+partial derivative $`\partial_i u(x)` exists and equals $`Du(x)\, e_i`. -/
 theorem HasWeakFDerivOn.ae_hasLineDerivAt [FiniteDimensional ℝ F]
     {Du : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) →L[ℝ] F}
     (hDu : HasWeakFDerivOn volume Ω u Du) (hu : ContinuousOn u Ω) :
@@ -570,9 +585,9 @@ theorem HasWeakFDerivOn.ae_hasLineDerivAt [FiniteDimensional ℝ F]
   rw [hD]
   exact hx i
 
-/-- **Continuous Sobolev maps are `ACL^p`.** A map continuous on the open set `Ω ⊆ ℝⁿ` with a weak
-derivative on `Ω` that lies in `L^p` on every compact subset of `Ω` is `ACL^p` on `Ω`, for every
-exponent `p`. -/
+/-- *Continuous Sobolev maps are $`\mathrm{ACL}^p`.* A map continuous on the open set
+$`\Omega \subseteq \mathbb{R}^n` with a weak derivative on {lean}`Ω` that lies in $`L^p` on every
+compact subset of {lean}`Ω` is $`\mathrm{ACL}^p` on {lean}`Ω`, for every exponent {lean}`p`. -/
 theorem HasWeakFDerivOn.isACLpOn {p : ℝ≥0∞}
     {Du : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) →L[ℝ] F}
     (hDu : HasWeakFDerivOn volume Ω u Du) (hu : ContinuousOn u Ω)
@@ -583,9 +598,10 @@ theorem HasWeakFDerivOn.isACLpOn {p : ℝ≥0∞}
   memLp_formalDeriv K hK hKc := (hp K hK hKc).ae_eq
     (ae_restrict_of_ae_restrict_of_subset hK (hDu.ae_eq_formalDeriv hu))
 
-/-- **`ACL^p` maps are the continuous Sobolev maps.** For `1 ≤ p`, a map `u` continuous on the
-open set `Ω ⊆ ℝⁿ`, with values in a finite-dimensional space, is `ACL^p` on `Ω` if and only if it
-has a weak derivative on `Ω` that lies in `L^p` on every compact subset of `Ω`. -/
+/-- *$`\mathrm{ACL}^p` maps are the continuous Sobolev maps.* For $`1 \le p`, a map {lean}`u`
+continuous on the open set $`\Omega \subseteq \mathbb{R}^n`, with values in a finite-dimensional
+space, is $`\mathrm{ACL}^p` on {lean}`Ω` if and only if it has a weak derivative on {lean}`Ω` that
+lies in $`L^p` on every compact subset of {lean}`Ω`. -/
 theorem isACLpOn_iff_exists_hasWeakFDerivOn [FiniteDimensional ℝ F] {p : ℝ≥0∞} (hp : 1 ≤ p)
     (hu : ContinuousOn u Ω) :
     IsACLpOn u p Ω ↔

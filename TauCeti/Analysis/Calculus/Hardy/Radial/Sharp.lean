@@ -13,6 +13,8 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Sharpness of the radial Hardy constant
 
@@ -169,7 +171,7 @@ theorem exists_smooth_radialHardy_weighted_lt {m : ℕ} {c : ℝ} (hc : ((m + 1 
   dsimp only [a] at hsmall ⊢
   linarith
 
-/-- The radial Hardy constant is sharp also when tests are only required to be `C¹`. -/
+/-- The radial Hardy constant is sharp also when tests are only required to be $`C^1`. -/
 theorem exists_radialHardy_weighted_lt {m : ℕ} {c : ℝ} (hc : ((m + 1 : ℝ) / 2) ^ 2 < c) :
     ∃ f : ℝ → ℝ, ContDiff ℝ 1 f ∧ HasCompactSupport f ∧
       (∃ ε > 0, EqOn f 0 (Iio ε)) ∧

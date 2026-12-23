@@ -9,20 +9,23 @@ public import TauCeti.Analysis.Calculus.Incidence.Basic
 import Mathlib.Topology.Algebra.Module.Equiv.Prod
 import TauCeti.Analysis.Calculus.FDeriv.Basic
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariance of incidence regularity under coordinate changes
 
-Regularity of an incidence parameter (`TauCeti.IsRegularIncidenceParameterOn`) transfers along
+Regularity of an incidence parameter ({name}`TauCeti.IsRegularIncidenceParameterOn`) transfers along
 nonlinear coordinate changes of the source, target-map domain, parameter space, and target whose
 derivatives are surjective, and is invariant under continuous linear equivalences, with no
 differentiability hypotheses on the family or the map.
 
 ## Main declarations
 
-* `TauCeti.IsRegularIncidenceParameterOn.comp`: nonlinear chart transfer.
-* `TauCeti.isRegularIncidenceParameterOn_comp_equiv_iff` and
-  `TauCeti.isRegularIncidenceParameter_comp_equiv_iff`: unconditional continuous linear
+* {forward}`TauCeti.IsRegularIncidenceParameterOn.comp`: nonlinear chart transfer.
+* {forward}`TauCeti.isRegularIncidenceParameterOn_comp_equiv_iff` and
+  {forward}`TauCeti.isRegularIncidenceParameter_comp_equiv_iff`: unconditional continuous linear
   equivalence invariance.
 -/
 
@@ -42,16 +45,20 @@ variable {E W V P E' W' V' P' : Type*}
   [NormedAddCommGroup P] [NormedSpace ℝ P]
   [NormedAddCommGroup P'] [NormedSpace ℝ P']
 
-/-- **Nonlinear coordinate-change transfer for `IsRegularIncidenceParameterOn`.** Suppose
-`φ : E' → E`, `ψ : W' → W`, `τ : P' → P`, and `χ : V → V'` satisfy, at each incidence point
-`((x', y'), p') ∈ U'` with `χ (F (φ x', τ p')) = χ (j (ψ y'))`:
-* `((φ x', ψ y'), τ p') ∈ U` and `F (φ x', τ p') = j (ψ y')` (`χ` reflects incidence equalities),
-* `φ`, `ψ`, and `χ` have surjective derivatives at `x'`, `y'`, and `j (ψ y')` (which automatically
-  makes them differentiable there), and `τ` is differentiable at `p'`.
+/-- *Nonlinear coordinate-change transfer for {name}`IsRegularIncidenceParameterOn`.* Suppose
+$`\varphi : E' \to E`, $`\psi : W' \to W`, $`\tau : P' \to P`, and $`\chi : V \to V'` satisfy, at
+each incidence point $`((x', y'), p') \in U'` with
+$`\chi(F(\varphi(x'), \tau(p'))) = \chi(j(\psi(y')))`:
+* $`((\varphi x', \psi y'), \tau p') \in U` and $`F(\varphi(x'), \tau(p')) = j(\psi(y'))` ({lean}`χ`
+  reflects incidence equalities),
+* {lean}`φ`, {lean}`ψ`, and {lean}`χ` have surjective derivatives at $`x'`, $`y'`, and
+  $`j(\psi(y'))` (which automatically makes them differentiable there), and {lean}`τ` is
+  differentiable at {lean}`p'`.
 
-Then regularity of `τ p'` on `U` transfers to regularity of `p'` on `U'` for the composed system
-`z ↦ χ (F (φ z.1, τ z.2))` against `χ ∘ j ∘ ψ`, with no extra differentiability hypotheses on `F`
-or `j`. This is the local chart-transfer step for manifold incidence transversality. -/
+Then regularity of {lean}`τ p'` on {lean}`U` transfers to regularity of {lean}`p'` on {lean}`U'` for
+the composed system {lean}`fun z : E' × P' => χ (F (φ z.1, τ z.2))` against
+$`\chi \circ j \circ \psi`, with no extra differentiability hypotheses on {lean}`F` or {lean}`j`.
+This is the local chart-transfer step for manifold incidence transversality. -/
 theorem IsRegularIncidenceParameterOn.comp {F : E × P → V} {j : W → V}
     {U : Set ((E × W) × P)} {U' : Set ((E' × W') × P')}
     {φ : E' → E} {ψ : W' → W} {τ : P' → P} {χ : V → V'} {p' : P'}
@@ -107,8 +114,8 @@ theorem IsRegularIncidenceParameterOn.comp {F : E × P → V} {j : W → V}
     neg_apply, ← map_neg, ← map_add] at huv ⊢
   exact congrArg (fderiv ℝ χ (j (ψ y'))) huv
 
-/-- **Subset-localized invariance under continuous linear equivalences** on `E`, `W`, `P`, and `V`
-(requiring no differentiability hypotheses on `F` or `j`). -/
+/-- *Subset-localized invariance under continuous linear equivalences* on {lean}`E`, {lean}`W`,
+{lean}`P`, and {lean}`V` (requiring no differentiability hypotheses on {lean}`F` or {lean}`j`). -/
 theorem isRegularIncidenceParameterOn_comp_equiv_iff (eE : E' ≃L[ℝ] E) (eW : W' ≃L[ℝ] W)
     (eP : P' ≃L[ℝ] P) (eV : V ≃L[ℝ] V') {F : E × P → V} {j : W → V}
     {U : Set ((E × W) × P)} {p' : P'} :
@@ -144,8 +151,8 @@ theorem isRegularIncidenceParameterOn_comp_equiv_iff (eE : E' ≃L[ℝ] E) (eW :
       (fun _ _ _ _ ↦ eP.differentiableAt)
       (fun _ _ _ _ ↦ by rw [eV.fderiv]; exact eV.surjective)
 
-/-- **Invariance under continuous linear equivalences** on `E`, `W`, `P`, and `V` (requiring no
-differentiability hypotheses on `F` or `j`). -/
+/-- *Invariance under continuous linear equivalences* on {lean}`E`, {lean}`W`, {lean}`P`, and
+{lean}`V` (requiring no differentiability hypotheses on {lean}`F` or {lean}`j`). -/
 theorem isRegularIncidenceParameter_comp_equiv_iff (eE : E' ≃L[ℝ] E) (eW : W' ≃L[ℝ] W)
     (eP : P' ≃L[ℝ] P) (eV : V ≃L[ℝ] V') {F : E × P → V} {j : W → V} {p' : P'} :
     IsRegularIncidenceParameter

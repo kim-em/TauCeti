@@ -15,98 +15,111 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.LocallyConvex.HahnBanach
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of the complemented-kernel implicit function theorem
 
-Let `f : E → F` be a map between Banach spaces which is strictly differentiable at `a` with
-surjective derivative `f'` whose kernel is complemented. Mathlib's
-`HasStrictFDerivAt.implicitToOpenPartialHomeomorphOfComplemented` straightens `f` near `a`: it is
-the homeomorphism `x ↦ (f x, P (x - a))` onto a neighbourhood of `(f a, 0)` in `F × ker f'`, where
-`P` is the continuous projection onto `ker f'` chosen by the complementation hypothesis, and its
-inverse restricted to the slice `{f a} × ker f'` is the implicit function of `f`.
+Let $`f : E \to F` be a map between Banach spaces which is strictly differentiable at $`a` with
+surjective derivative $`f'` whose kernel is complemented. Mathlib's
+{name}`HasStrictFDerivAt.implicitToOpenPartialHomeomorphOfComplemented` straightens $`f` near $`a`:
+it is the homeomorphism $`x \mapsto (f x, P (x - a))` onto a neighbourhood of $`(f(a), 0)` in
+$`F \times \ker f'`, where $`P` is the continuous projection onto $`\ker f'` chosen by the
+complementation hypothesis, and its inverse restricted to the slice $`\{f(a)\} \times \ker f'` is
+the implicit function of $`f`.
 
 Mathlib records the strict differentiability of that homeomorphism and of its inverse. This file
-adds the `C^n` statements, obtained from Mathlib's smooth inverse theorem for an
-`OpenPartialHomeomorph`, `OpenPartialHomeomorph.contDiffAt_symm`, and the value of the inverse
-homeomorphism at `(f a, 0)`.
+adds the $`C^n` statements, obtained from Mathlib's smooth inverse theorem for an
+{name}`OpenPartialHomeomorph`, {name}`OpenPartialHomeomorph.contDiffAt_symm`, and the value of the
+inverse homeomorphism at $`(f(a), 0)`.
 
-Smoothness of the inverse at a point of the target needs the derivative of the coordinate map to
-be invertible there. At the base point that is the hypothesis of the theorem; away from it, it is
-supplied by `TauCeti.Analysis.Calculus.InverseFunctionTheorem`, on the open neighbourhood
-`HasStrictFDerivAt.implicitCoordSource` of the base point that the inverse function theorem itself
-produced. So the implicit function is `C^n` on a whole neighbourhood of the origin of the slice,
-not only at the origin: enough to compare two implicit-function charts smoothly, which is what a
-manifold structure on a level set asks for.
+Smoothness of the inverse at a point of the target needs the derivative of the coordinate map to be
+invertible there. At the base point that is the hypothesis of the theorem; away from it, it is
+supplied by {module}`TauCeti.Analysis.Calculus.InverseFunctionTheorem`, on the open neighbourhood
+{forward}`HasStrictFDerivAt.implicitCoordSource` of the base point that the inverse function theorem
+itself produced. So the implicit function is $`C^n` on a whole neighbourhood of the origin of the
+slice, not only at the origin: enough to compare two implicit-function charts smoothly, which is
+what a manifold structure on a level set asks for.
 
-Mathlib's `ImplicitFunctionData.contDiffAt_implicitFunction` is a `C^n` implicit function theorem
-for the same data. It does not cover the complemented-kernel results below: it is stated over
-`[RCLike 𝕜]` and assumes `n ≠ 0`,
-whereas the results below hold over an arbitrary `[NontriviallyNormedField K]` — the generality in
-which the underlying homeomorphism, and its consumer `TauCeti.levelSetChart`, are stated — and for
-every `n : ℕ∞ω`. For product domains over `RCLike` scalars, this file strengthens Mathlib's
-pointwise conclusion to smoothness on one open neighbourhood.
+Mathlib's {name}`ImplicitFunctionData.contDiffAt_implicitFunction` is a $`C^n` implicit function
+theorem for the same data. It does not cover the complemented-kernel results below: it is stated
+over {forward_lean}`[RCLike 𝕜]` and assumes $`n \ne 0`, whereas the results below hold over an
+arbitrary {forward_lean}`[NontriviallyNormedField K]` — the generality in which the underlying
+homeomorphism, and its consumer
+{name (scope := "TauCeti.Analysis.Fredholm.LevelSet.Basic")}`TauCeti.levelSetChart`, are stated —
+and for every $`n \in \mathbb{N}_\infty \cup \{\omega\}`. For product domains over {name}`RCLike`
+scalars, this file strengthens Mathlib's pointwise conclusion to smoothness on one open
+neighbourhood.
 
-The implicit-function chart `Φ x = (f x, P (x - a))` also shows that a function `g` is locally a
-function of `f` as soon as its derivative vanishes on the kernel of the derivative of `f`. Read
-through `Φ`, such a `g` has zero derivative along each slice `{y} × ker f'`, so it is constant on
-the convex pieces of those slices. Near `a` it is therefore `h ∘ f` with `h y = g (Φ⁻¹ (y, 0))`,
-and `h` is as smooth as `f` and `g`.
+The implicit-function chart $`\Phi x = (f x, P (x - a))` also shows that a function $`g` is locally
+a function of $`f` as soon as its derivative vanishes on the kernel of the derivative of $`f`. Read
+through $`\Phi`, such a $`g` has zero derivative along each slice $`\{y\} \times \ker f'`, so it is
+constant on the convex pieces of those slices. Near $`a` it is therefore $`h \circ f` with
+$`h y = g (\Phi^{-1} (y, 0))`, and $`h` is as smooth as $`f` and $`g`.
 
 ## Main results
 
-* `ContDiffOn.exists_isOpen_contDiffOn_implicitFunction`: a `C^n` equation on an open set with
-  invertible partial derivative has an implicit function which is `C^n` on one open neighbourhood.
-* `ContDiffOn.exists_isOpen_contDiffOn_implicitParameter`: the case of a scalar unknown, solving
-  `ℓ (H (λ, u)) = 0` for `λ` when `ℓ` is one on the derivative of `H` in the `λ` direction.
-* `ContDiffAt.exists_contDiffAt_zero_continuation`: a zero of `f (p₀, ·)` with invertible
-  derivative continues to a family of zeros of `f (p, ·)`, `C^n` at `p₀` and locally unique.
-* `HasStrictFDerivAt.implicitToOpenPartialHomeomorphOfComplemented_symm_self`: the inverse
-  homeomorphism sends `(f a, 0)` back to the base point `a`.
-* `HasStrictFDerivAt.contDiffAt_implicitToOpenPartialHomeomorphOfComplemented`: the
+* {forward}`ContDiffOn.exists_isOpen_contDiffOn_implicitFunction`: a $`C^n` equation on an open set
+  with invertible partial derivative has an implicit function which is $`C^n` on one open
+  neighbourhood.
+* {forward}`ContDiffOn.exists_isOpen_contDiffOn_implicitParameter`: the case of a scalar unknown,
+  solving $`\ell(H(\lambda, u)) = 0` for $`\lambda` when $`\mathcal{l}` is one on the derivative of
+  $`H` in the $`\lambda` direction.
+* {forward}`ContDiffAt.exists_contDiffAt_zero_continuation`: a zero of $`f (p_0, \cdot)` with
+  invertible derivative continues to a family of zeros of $`f (p, \cdot)`, $`C^n` at $`p_0` and
+  locally unique.
+* {forward}`HasStrictFDerivAt.implicitToOpenPartialHomeomorphOfComplemented_symm_self`: the inverse
+  homeomorphism sends $`(f(a), 0)` back to the base point $`a`.
+* {forward}`HasStrictFDerivAt.contDiffAt_implicitToOpenPartialHomeomorphOfComplemented`: the
   complemented-kernel implicit-function homeomorphism is as smooth as the equation, at every point
   where the equation is.
-* `HasStrictFDerivAt.contDiffAt_implicitToOpenPartialHomeomorphOfComplemented_symm`: so is its
-  inverse, at the image `(f a, 0)` of the base point.
-* `HasStrictFDerivAt.eventually_implicitFunctionOfComplemented_eq`: near `0`, Mathlib's two
-  spellings of the implicit function agree.
-* `ContinuousLinearMap.implicitCoordEquiv`: the derivative `x ↦ (f' x, P x)` of the coordinate
-  map, as a continuous linear equivalence; its inverse is the inclusion on `{0} × ker f'`
-  (`ContinuousLinearMap.implicitCoordEquiv_symm_apply_zero_mk`).
-* `ContinuousLinearMap.exists_isInvertible_prod_ker_of_surjective`: over `ℝ` or `ℂ`, for an onto
-  operator `f` with finite-dimensional kernel there is a continuous linear map `q` to its kernel
-  making the pair `(f, q)` invertible.
-* `ContinuousLinearMap.linearCoord`: for a surjective linear map `A` between finite-dimensional
-  real spaces, the coordinates `x ↦ (A x, P x)` with `P` a projection onto `ker A`
-  (`ContinuousLinearMap.linearCoord_apply_fst`, `ContinuousLinearMap.linearCoord_coe`),
-  and the linear section `ContinuousLinearMap.linearSection` of `A`, `y ↦ L⁻¹ (y, 0)`
-  (`ContinuousLinearMap.apply_linearSection`, `ContinuousLinearMap.linearCoord_linearSection`).
-  Every `x` is `s (A x) + P x` (`ContinuousLinearMap.linearSection_add_linearCoord_snd`).
-* `HasStrictFDerivAt.implicitCoordSource`: an open neighbourhood of the base point on which the
-  derivative of the coordinate map stays invertible.
-* `HasStrictFDerivAt.implicitToOpenPartialHomeomorphOfComplemented_congr` and
-  `HasStrictFDerivAt.implicitCoordSource_congr`: both constructions depend only on the equation
-  and the base point.
-* `HasStrictFDerivAt.contDiffAt_implicitToOpenPartialHomeomorphOfComplemented_symm_of_mem`: the
-  inverse homeomorphism is `C^n` at every point of the target coming from that neighbourhood.
-* `HasStrictFDerivAt.surjective_of_mem_implicitCoordSource`: the derivative of the equation stays
-  surjective on that neighbourhood.
-* `HasStrictFDerivAt.exists_isSliceChart_preimage_zero`: near a point where a `C^n` map has
-  surjective derivative with complemented kernel, a `C^n` ambient chart flattens its zero set onto
-  that kernel.
-* `ContDiffAt.exists_eventuallyEq_comp_of_ker_fderiv_le`: near such a point, a `C^n` function
-  whose derivative vanishes on the kernel of the derivative of `f` is `h ∘ f` for a function `h`
-  which is `C^n` at `f a`.
-* `ContDiffOn.exists_openPartialHomeomorph_eqOn_fderiv_comp`: the local normal form of a
-  submersion. Near such a point a `C^n` map is its derivative composed with a `C^n` diffeomorphism
-  `Θ x = L⁻¹ (f x, P (x - a))`, where `L = ContinuousLinearMap.implicitCoordEquiv`, so in suitable
-  source coordinates a submersion is a surjective linear map.
-* `ContDiffOn.exists_straightening_of_surjective_fderiv`: in finite dimensions, a `C¹` map with
-  surjective derivative at `x₀` is `Dθ(x₀) ∘ Ψ` for a `C¹` map `Ψ` whose derivative is invertible
-  near `x₀`.
-* `ContDiffOn.exists_openPartialHomeomorph_apply_eq_of_linearIndependent`: in finite dimensions,
-  a `C^m` map to `ℝ^S`, `m ≥ 1`, whose derivative components are linearly independent has its
-  components among the coordinates of a `C^m` chart with values in `ℝⁿ`.
+* {forward}`HasStrictFDerivAt.contDiffAt_implicitToOpenPartialHomeomorphOfComplemented_symm`: so is
+  its inverse, at the image $`(f(a), 0)` of the base point.
+* {forward}`HasStrictFDerivAt.eventually_implicitFunctionOfComplemented_eq`: near $`0`, Mathlib's
+  two spellings of the implicit function agree.
+* {forward}`ContinuousLinearMap.implicitCoordEquiv`: the derivative $`x \mapsto (f' x, P x)` of the
+  coordinate map, as a continuous linear equivalence; its inverse is the inclusion on
+  $`\{0\} \times \ker f'` ({forward}`ContinuousLinearMap.implicitCoordEquiv_symm_apply_zero_mk`).
+* {forward}`ContinuousLinearMap.exists_isInvertible_prod_ker_of_surjective`: over $`\mathbb{R}` or
+  $`\mathbb{C}`, for an onto operator $`f` with finite-dimensional kernel there is a continuous
+  linear map $`q` to its kernel making the pair $`(f, q)` invertible.
+* {forward}`ContinuousLinearMap.linearCoord`: for a surjective linear map $`A` between
+  finite-dimensional real spaces, the coordinates $`x \mapsto (A x, P x)` with $`P` a projection
+  onto $`\ker A` ({forward}`ContinuousLinearMap.linearCoord_apply_fst`,
+  {forward}`ContinuousLinearMap.linearCoord_coe`), and the linear section
+  {forward}`ContinuousLinearMap.linearSection` of $`A`, $`y \mapsto L^{-1} (y, 0)`
+  ({forward}`ContinuousLinearMap.apply_linearSection`,
+  {forward}`ContinuousLinearMap.linearCoord_linearSection`). Every $`x` is $`s(A(x)) + P(x)`
+  ({forward}`ContinuousLinearMap.linearSection_add_linearCoord_snd`).
+* {forward}`HasStrictFDerivAt.implicitCoordSource`: an open neighbourhood of the base point on which
+  the derivative of the coordinate map stays invertible.
+* {forward}`HasStrictFDerivAt.implicitToOpenPartialHomeomorphOfComplemented_congr` and
+  {forward}`HasStrictFDerivAt.implicitCoordSource_congr`: both constructions depend only on the
+  equation and the base point.
+* {forward}`HasStrictFDerivAt.contDiffAt_implicitToOpenPartialHomeomorphOfComplemented_symm_of_mem`:
+  the inverse homeomorphism is $`C^n` at every point of the target coming from that neighbourhood.
+* {forward}`HasStrictFDerivAt.surjective_of_mem_implicitCoordSource`: the derivative of the equation
+  stays surjective on that neighbourhood.
+* {forward}`HasStrictFDerivAt.exists_isSliceChart_preimage_zero`: near a point where a $`C^n` map
+  has surjective derivative with complemented kernel, a $`C^n` ambient chart flattens its zero set
+  onto that kernel.
+* {forward}`ContDiffAt.exists_eventuallyEq_comp_of_ker_fderiv_le`: near such a point, a $`C^n`
+  function whose derivative vanishes on the kernel of the derivative of $`f` is $`h \circ f` for a
+  function $`h` which is $`C^n` at $`f(a)`.
+* {forward}`ContDiffOn.exists_openPartialHomeomorph_eqOn_fderiv_comp`: the local normal form of a
+  submersion. Near such a point a $`C^n` map is its derivative composed with a $`C^n` diffeomorphism
+  $`\Theta x = L^{-1} (f x, P (x - a))`, where $`L` is
+  {forward}`ContinuousLinearMap.implicitCoordEquiv`, so in suitable source coordinates a submersion
+  is a surjective linear map.
+* {forward}`ContDiffOn.exists_straightening_of_surjective_fderiv`: in finite dimensions, a $`C^1`
+  map with surjective derivative at $`x_0` is $`D\theta(x_0) \circ \Psi` for a $`C^1` map $`\Psi`
+  whose derivative is invertible near $`x_0`.
+* {forward}`ContDiffOn.exists_openPartialHomeomorph_apply_eq_of_linearIndependent`: in finite
+  dimensions, a $`C^m` map to $`\mathbb{R}^S`, $`m \ge 1`, whose derivative components are linearly
+  independent has its components among the coordinates of a $`C^m` chart with values in
+  $`\mathbb{R}^n`.
 -/
 
 public section
@@ -121,8 +134,8 @@ variable [NormedAddCommGroup E₁] [NormedSpace 𝕜 E₁] [CompleteSpace E₁]
 variable [NormedAddCommGroup E₂] [NormedSpace 𝕜 E₂] [CompleteSpace E₂]
 variable [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
 
-/-- A `C^n` equation on an open subset of a product whose derivative in the second variable is
-invertible has an implicit function which is `C^n` on one open neighbourhood of the base parameter.
+/-- A $`C^n` equation on an open subset of a product whose derivative in the second variable is
+invertible has an implicit function which is $`C^n` on one open neighbourhood of the base parameter.
 
 Mathlib proves smoothness at the base point. The local inverse used in that proof is smooth on its
 whole open target, so restricting that target to the slice through the equation value gives a
@@ -184,11 +197,12 @@ theorem exists_isOpen_contDiffOn_implicitFunction {u : E₁ × E₂} {f : E₁ �
     ImplicitFunctionData.implicitFunction_def, Function.curry_apply,
     OpenPartialHomeomorph.coe_restrOpen_symm] using hcomp
 
-/-- **Solving for a scalar parameter.** Let `H : 𝕜 × E → C` be `C^n` (`n ≠ 0`) on an open set
-`O ∋ w₀`, with `H w₀ = 0` and derivative `A` at `w₀`, and `ℓ` a linear form with
-`ℓ (A (1, 0)) = 1`. Then the implicit function theorem solves `ℓ (H (λ, u)) = 0` for `λ = Λ u`:
-`Λ` is `C^n` on an open set `V ∋ w₀.2`, with graph in `O` and derivative `u ↦ -ℓ (A (0, u))` at
-`w₀.2`, and near `w₀` every solution lies on its graph. -/
+/-- *Solving for a scalar parameter.* Let $`H : \mathbb{k} \times E \to C` be $`C^n` ($`n \ne 0`) on
+an open set $`O \ni w_0`, with {lean}`H w₀ = 0` and derivative {lean}`A` at {lean}`w₀`, and
+{lean}`ℓ` a linear form with {lean}`ℓ (A (1, 0)) = 1`. Then the implicit function theorem solves
+$`\ell(H(\lambda, u)) = 0` for $`\lambda = \Lambda(u)`: $`\Lambda` is $`C^n` on an open set $`V`
+containing {lean}`w₀.2`, with graph in {lean}`O` and derivative $`u \mapsto -\mathcal{l} (A (0, u))`
+at {lean}`w₀.2`, and near {lean}`w₀` every solution lies on its graph. -/
 theorem exists_isOpen_contDiffOn_implicitParameter {E C : Type*} [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] [CompleteSpace E] [NormedAddCommGroup C] [NormedSpace 𝕜 C]
     {H : 𝕜 × E → C} {O : Set (𝕜 × E)} {n : ℕ∞ω} (hH : ContDiffOn 𝕜 n H O) (hO : IsOpen O)
@@ -250,10 +264,11 @@ variable {𝕜 E₁ E₂ F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E₂] [NormedSpace 𝕜 E₂] [CompleteSpace E₂]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
 
-/-- **Following a zero through a `C^n` family.** Let `f : E₁ × E₂ → F` be `C^n`, `n ≠ 0`, at
-`(p₀, u₀)`, where `f (p₀, ·)` vanishes at `u₀` with invertible derivative `A`. Mathlib's implicit
-function theorem gives zeros `x p` of `f (p, ·)` for `p` near `p₀`, with `x p₀ = u₀` and `x` of
-class `C^n` at `p₀`; near `(p₀, u₀)` these are the only zeros of `f`. -/
+/-- *Following a zero through a $`C^n` family.* Let $`f : E_1 \times E_2 \to F` be $`C^n`,
+$`n \ne 0`, at $`(p_0, u_0)`, where $`f (p_0, \cdot)` vanishes at {lean}`u₀` with invertible
+derivative {lean}`A`. Mathlib's implicit function theorem gives zeros $`x(p)` of $`f (p, \cdot)` for
+$`p` near {lean}`p₀`, with $`x p_0 = u_0` and $`x` of class $`C^n` at {lean}`p₀`; near $`(p_0, u_0)`
+these are the only zeros of {lean}`f`. -/
 theorem exists_contDiffAt_zero_continuation {f : E₁ × E₂ → F} {p₀ : E₁} {u₀ : E₂} {n : ℕ∞ω}
     {A : E₂ →L[𝕜] F} (hf : ContDiffAt 𝕜 n f (p₀, u₀)) (hn : n ≠ 0) (hf₀ : f (p₀, u₀) = 0)
     (hA : HasFDerivAt (fun u ↦ f (p₀, u)) A u₀) (hAinv : A.IsInvertible) :
@@ -276,8 +291,8 @@ variable [NormedAddCommGroup E] [NormedSpace K E] [CompleteSpace E]
 variable [NormedAddCommGroup F] [NormedSpace K F] [CompleteSpace F]
 
 /-- The derivative at the base point of the implicit-function coordinate map
-`x ↦ (f x, P (x - a))`, as a continuous linear equivalence `E ≃L[K] F × ker f'`: it is
-`x ↦ (f' x, P x)`, where `P` is the projection onto `ker f'` chosen by the complementation
+$`x \mapsto (f x, P (x - a))`, as a continuous linear equivalence {lean}`E ≃L[K] F × f'.ker`: it is
+$`x \mapsto (f' x, P x)`, where $`P` is the projection onto $`\ker f'` chosen by the complementation
 hypothesis. -/
 noncomputable def implicitCoordEquiv (f' : E →L[K] F) (hf' : f'.range = ⊤)
     (hker : f'.ker.ClosedComplemented) : E ≃L[K] F × f'.ker :=
@@ -292,15 +307,17 @@ theorem coe_implicitCoordEquiv (f' : E →L[K] F) (hf' : f'.range = ⊤)
   ContinuousLinearMap.ext fun x ↦ by
     simp [implicitCoordEquiv, ContinuousLinearMap.equivProdOfSurjectiveOfIsCompl_apply]
 
-/-- The equivalence `ContinuousLinearMap.implicitCoordEquiv` sends `v` to `(f' v, P v)`. -/
+/-- The equivalence {name}`ContinuousLinearMap.implicitCoordEquiv` sends {lean}`v` to
+$`(f'(v), P(v))`.
+-/
 @[simp]
 theorem implicitCoordEquiv_apply (f' : E →L[K] F) (hf' : f'.range = ⊤)
     (hker : f'.ker.ClosedComplemented) (v : E) :
     f'.implicitCoordEquiv hf' hker v = (f' v, Classical.choose hker v) := by
   rw [← ContinuousLinearEquiv.coe_coe, coe_implicitCoordEquiv, ContinuousLinearMap.prod_apply]
 
-/-- The inverse of `ContinuousLinearMap.implicitCoordEquiv` sends `(0, k)` to the kernel vector
-`k`. -/
+/-- The inverse of {name}`ContinuousLinearMap.implicitCoordEquiv` sends $`(0, k)` to the kernel
+vector {lean}`k`. -/
 @[simp]
 theorem implicitCoordEquiv_symm_apply_zero_mk (f' : E →L[K] F) (hf' : f'.range = ⊤)
     (hker : f'.ker.ClosedComplemented) (k : f'.ker) :
@@ -309,19 +326,19 @@ theorem implicitCoordEquiv_symm_apply_zero_mk (f' : E →L[K] F) (hf' : f'.range
     ← ContinuousLinearMap.coe_coe, LinearMap.mem_ker.1 k.property]
 
 variable [IsRCLikeNormedField K] in
-/-- **Kernel coordinates of a surjection.** For an onto operator `f` between Banach spaces over
-`ℝ` or `ℂ` whose kernel is finite-dimensional, there is a continuous linear map `q : E → ker f`
-such that the pair `(f, q)` is invertible (for example, the projection given by a closed
-complement of the kernel). -/
+/-- *Kernel coordinates of a surjection.* For an onto operator {lean}`f` between Banach spaces over
+$`\mathbb{R}` or $`\mathbb{C}` whose kernel is finite-dimensional, there is a continuous linear map
+$`q : E \to \ker f` such that the pair $`(f, q)` is invertible (for example, the projection given by
+a closed complement of the kernel). -/
 theorem exists_isInvertible_prod_ker_of_surjective {f : E →L[K] F} [FiniteDimensional K f.ker]
     (hf : Function.Surjective f) : ∃ q : E →L[K] f.ker, (f.prod q).IsInvertible :=
   have hK := Submodule.ClosedComplemented.of_finiteDimensional f.ker
   ⟨_, f.implicitCoordEquiv (LinearMap.range_eq_top.2 hf) hK, coe_implicitCoordEquiv _ _ hK⟩
 
-/-- A surjective map `f' : E → F` with complemented kernel, together with an identification `φ`
-of its kernel with a model space `G`, gives a linear homeomorphism `G × F ≃ E` whose inverse has
-the model coordinate of the chosen kernel projection as first component and `f'` itself as second
-component. -/
+/-- A surjective map $`f' : E \to F` with complemented kernel, together with an identification
+{lean}`φ` of its kernel with a model space {lean}`G`, gives a linear homeomorphism
+$`G \times F \simeq E` whose inverse has the model coordinate of the chosen kernel projection as
+first component and {lean}`f'` itself as second component. -/
 theorem exists_continuousLinearEquiv_symm_eq {G : Type*} [NormedAddCommGroup G]
     [NormedSpace K G] (f' : E →L[K] F) (hf' : Function.Surjective f')
     (hker : f'.ker.ClosedComplemented) (φ : f'.ker ≃L[K] G) :
@@ -353,60 +370,62 @@ variable {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimens
   [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
   (A : E →L[ℝ] E') (hA : Function.Surjective A)
 
-/-- The linear equivalence `L : E ≃ E' × ker A` whose first component is `A`, that is,
-`L x = (A x, P x)` for a projection `P` onto `ker A`. -/
+/-- The linear equivalence $`L : E \simeq E' \times \ker A` whose first component is {lean}`A`, that
+is, $`L(x) = (A(x), P(x))` for a projection $`P` onto $`\ker A`. -/
 noncomputable def linearCoord : E ≃L[ℝ] E' × (A : E →ₗ[ℝ] E').ker :=
   A.implicitCoordEquiv (LinearMap.range_eq_top.2 hA) (.of_finiteDimensional _)
 
-/-- The first component of `linearCoord` is `A`. -/
+/-- The first component of {name}`linearCoord` is {lean}`A`. -/
 @[simp]
 theorem linearCoord_apply_fst (x : E) : (A.linearCoord hA x).1 = A x := by
   simp [linearCoord]
 
-/-- The linear section `y ↦ L⁻¹ (y, 0)` of `A`, where `L = linearCoord`. -/
+/-- The linear section $`y \mapsto L^{-1} (y, 0)` of {lean}`A`, where $`L` is {name}`linearCoord`.
+-/
 noncomputable def linearSection : E' →L[ℝ] E :=
   ((A.linearCoord hA).symm : E' × (A : E →ₗ[ℝ] E').ker →L[ℝ] E).comp
     (ContinuousLinearMap.inl ℝ E' (A : E →ₗ[ℝ] E').ker)
 
-/-- `linearSection` is `y ↦ L⁻¹ (y, 0)`, where `L = linearCoord`. -/
+/-- {name}`linearSection` is $`y \mapsto L^{-1} (y, 0)`, where $`L` is {name}`linearCoord`. -/
 theorem linearSection_apply (y : E') :
     A.linearSection hA y = (A.linearCoord hA).symm (y, 0) := by
   simp [linearSection]
 
-/-- The inverse of `linearCoord` sends `(y, k)` to `s y + k`, where `s = linearSection`. -/
+/-- The inverse of {name}`linearCoord` sends $`(y, k)` to $`s(y) + k`, where $`s` is
+{name}`linearSection`. -/
 @[simp]
 theorem linearCoord_symm_apply (y : E') (k : (A : E →ₗ[ℝ] E').ker) :
     (A.linearCoord hA).symm (y, k) = A.linearSection hA y + k := by
   have h : ((y, k) : E' × (A : E →ₗ[ℝ] E').ker) = (y, 0) + (0, k) := by simp
   rw [h, map_add, linearSection_apply, linearCoord, A.implicitCoordEquiv_symm_apply_zero_mk]
 
-/-- In the coordinates `linearCoord`, an element `k` of `ker A` is `(0, k)`: the second component
-of `linearCoord` is a projection onto `ker A`. -/
+/-- In the coordinates {name}`linearCoord`, an element {lean}`k` of $`\ker A` is $`(0, k)`: the
+second component of {name}`linearCoord` is a projection onto $`\ker A`. -/
 @[simp]
 theorem linearCoord_coe (k : (A : E →ₗ[ℝ] E').ker) : A.linearCoord hA k = (0, k) := by
   have h := A.linearCoord_symm_apply hA 0 k
   rw [map_zero, zero_add, ContinuousLinearEquiv.symm_apply_eq] at h
   exact h.symm
 
-/-- In the coordinates `linearCoord`, `linearSection y` is `(y, 0)`. -/
+/-- In the coordinates {name}`linearCoord`, {lean}`A.linearSection hA y` is $`(y, 0)`. -/
 @[simp]
 theorem linearCoord_linearSection (y : E') :
     A.linearCoord hA (A.linearSection hA y) = (y, 0) := by
   rw [linearSection_apply, ContinuousLinearEquiv.apply_symm_apply]
 
-/-- `linearSection` is a pointwise right inverse of `A`. -/
+/-- {name}`linearSection` is a pointwise right inverse of {lean}`A`. -/
 @[simp]
 theorem apply_linearSection (y : E') : A (A.linearSection hA y) = y := by
   rw [← A.linearCoord_apply_fst hA, linearCoord_linearSection]
 
-/-- `linearSection` is a right inverse of `A`. -/
+/-- {name}`linearSection` is a right inverse of {lean}`A`. -/
 @[simp]
 theorem comp_linearSection : A.comp (A.linearSection hA) = ContinuousLinearMap.id ℝ E' := by
   ext y
   exact A.apply_linearSection hA y
 
-/-- Every `x` decomposes as `s (A x) + P x`, where `s = linearSection` and `P x ∈ ker A` is the
-second component of `linearCoord`. -/
+/-- Every {lean}`x` decomposes as $`s(A(x)) + P(x)`, where $`s` is {name}`linearSection` and
+$`P x \in \ker A` is the second component of {name}`linearCoord`. -/
 theorem linearSection_add_linearCoord_snd (x : E) :
     A.linearSection hA (A x) + ((A.linearCoord hA x).2 : E) = x := by
   rw [← linearCoord_symm_apply, ← A.linearCoord_apply_fst hA x]
@@ -424,7 +443,7 @@ variable [NormedAddCommGroup F] [NormedSpace K F] [CompleteSpace F]
 variable {f : E → F} {f' : E →L[K] F} {a : E}
 
 /-- The complemented-kernel implicit-function homeomorphism is the coordinate map
-`x ↦ (f x, P (x - a))`, as an equality of functions rather than pointwise. -/
+$`x \mapsto (f x, P (x - a))`, as an equality of functions rather than pointwise. -/
 private theorem coe_implicitToOpenPartialHomeomorphOfComplemented (hf : HasStrictFDerivAt f f' a)
     (hf' : f'.range = ⊤) (hker : f'.ker.ClosedComplemented) :
     ⇑(hf.implicitToOpenPartialHomeomorphOfComplemented f f' hf' hker) =
@@ -432,7 +451,7 @@ private theorem coe_implicitToOpenPartialHomeomorphOfComplemented (hf : HasStric
   funext (hf.implicitToOpenPartialHomeomorphOfComplemented_apply hf' hker)
 
 /-- The inverse of Mathlib's complemented-kernel implicit-function homeomorphism sends the image
-`(f a, 0)` of the base point back to the base point. -/
+{lean}`(f a, 0)` of the base point back to the base point. -/
 @[simp]
 theorem implicitToOpenPartialHomeomorphOfComplemented_symm_self (hf : HasStrictFDerivAt f f' a)
     (hf' : f'.range = ⊤) (hker : f'.ker.ClosedComplemented) :
@@ -450,8 +469,8 @@ theorem contDiffAt_implicitToOpenPartialHomeomorphOfComplemented {n : ℕ∞ω} 
   rw [hf.coe_implicitToOpenPartialHomeomorphOfComplemented hf' hker]
   fun_prop
 
-/-- The implicit-function coordinate map `x ↦ (f x, P (x - a))` is strictly differentiable at the
-base point, with derivative the equivalence `ContinuousLinearMap.implicitCoordEquiv`. -/
+/-- The implicit-function coordinate map $`x \mapsto (f x, P (x - a))` is strictly differentiable at
+the base point, with derivative the equivalence {name}`ContinuousLinearMap.implicitCoordEquiv`. -/
 theorem hasStrictFDerivAt_implicitCoord (hf : HasStrictFDerivAt f f' a) (hf' : f'.range = ⊤)
     (hker : f'.ker.ClosedComplemented) :
     HasStrictFDerivAt (fun x ↦ (f x, Classical.choose hker (x - a)))
@@ -460,10 +479,10 @@ theorem hasStrictFDerivAt_implicitCoord (hf : HasStrictFDerivAt f f' a) (hf' : f
   exact hf.prodMk ((Classical.choose hker).hasStrictFDerivAt.comp a
     ((hasStrictFDerivAt_id a).sub_const a))
 
-/-- **The inverse of the implicit-function homeomorphism is `C^n` wherever the coordinate map has
-invertible derivative.** Mathlib's `OpenPartialHomeomorph.contDiffAt_symm` asks for an invertible
-derivative at the point one inverts around; `A` below is the derivative of the equation there, and
-`(A, P)` is the derivative of the coordinate map. -/
+/-- *The inverse of the implicit-function homeomorphism is $`C^n` wherever the coordinate map has
+invertible derivative.* Mathlib's {name}`OpenPartialHomeomorph.contDiffAt_symm` asks for an
+invertible derivative at the point one inverts around; {lean}`A` below is the derivative of the
+equation there, and $`(A, P)` is the derivative of the coordinate map. -/
 theorem contDiffAt_implicitToOpenPartialHomeomorphOfComplemented_symm_of_isInvertible {n : ℕ∞ω}
     (hf : HasStrictFDerivAt f f' a) (hf' : f'.range = ⊤) (hker : f'.ker.ClosedComplemented)
     {y : F × f'.ker}
@@ -497,9 +516,9 @@ theorem contDiffAt_implicitToOpenPartialHomeomorphOfComplemented_symm {n : ℕ�
 /-! ### The neighbourhood on which the coordinate map stays invertible -/
 
 /-- An open neighbourhood of the base point on which the derivative of the implicit-function
-coordinate map `x ↦ (f x, P (x - a))` is still invertible: the source of the homeomorphism that
-the inverse function theorem builds from that map. Like Mathlib's implicit-function homeomorphism
-itself, it is a choice, and is described only through the lemmas below. -/
+coordinate map $`x \mapsto (f x, P (x - a))` is still invertible: the source of the homeomorphism
+that the inverse function theorem builds from that map. Like Mathlib's implicit-function
+homeomorphism itself, it is a choice, and is described only through the lemmas below. -/
 noncomputable def implicitCoordSource (hf : HasStrictFDerivAt f f' a) (hf' : f'.range = ⊤)
     (hker : f'.ker.ClosedComplemented) : Set E :=
   ((hf.hasStrictFDerivAt_implicitCoord hf' hker).toOpenPartialHomeomorph
@@ -523,8 +542,8 @@ theorem implicitToOpenPartialHomeomorphOfComplemented_congr {g : E → F} {b : E
   subst hfg hab
   rfl
 
-/-- The neighbourhood `HasStrictFDerivAt.implicitCoordSource` depends only on the equation and the
-base point, not on how they are written. -/
+/-- The neighbourhood {name}`HasStrictFDerivAt.implicitCoordSource` depends only on the equation and
+the base point, not on how they are written. -/
 theorem implicitCoordSource_congr {g : E → F} {b : E} (hf : HasStrictFDerivAt f f' a)
     (hg : HasStrictFDerivAt g f' b) (hfg : f = g) (hab : a = b) (hf' : f'.range = ⊤)
     (hker : f'.ker.ClosedComplemented) :
@@ -532,10 +551,10 @@ theorem implicitCoordSource_congr {g : E → F} {b : E} (hf : HasStrictFDerivAt 
   subst hfg hab
   rfl
 
-/-- **The derivative of the coordinate map stays invertible on
-`HasStrictFDerivAt.implicitCoordSource`.** If `f` has derivative `A` at a point of that
-neighbourhood, then `(A, P)` is a continuous linear equivalence, exactly as `(f', P)` is at the
-base point. -/
+/-- *The derivative of the coordinate map stays invertible on
+{name}`HasStrictFDerivAt.implicitCoordSource`.* If {lean}`f` has derivative {lean}`A` at a point of
+that neighbourhood, then $`(A, P)` is a continuous linear equivalence, exactly as $`(f', P)` is at
+the base point. -/
 theorem isInvertible_prod_of_mem_implicitCoordSource (hf : HasStrictFDerivAt f f' a)
     (hf' : f'.range = ⊤) (hker : f'.ker.ClosedComplemented) {x : E}
     (hx : x ∈ hf.implicitCoordSource hf' hker) {A : E →L[K] F} (hA : HasFDerivAt f A x) :
@@ -545,13 +564,13 @@ theorem isInvertible_prod_of_mem_implicitCoordSource (hf : HasStrictFDerivAt f f
     hker).isInvertible_of_mem_toOpenPartialHomeomorph_source hx
       (hA.prodMk ((Classical.choose hker).hasFDerivAt.comp x ((hasFDerivAt_id x).sub_const a)))
 
-/-- **The derivative of the equation stays surjective on
-`HasStrictFDerivAt.implicitCoordSource`.** The pair `(A, P)` is invertible there, and a pair is
-invertible only if its first component is onto.
+/-- *The derivative of the equation stays surjective on
+{name}`HasStrictFDerivAt.implicitCoordSource`.* The pair $`(A, P)` is invertible there, and a pair
+is invertible only if its first component is onto.
 
-Surjectivity of the derivative is the hypothesis under which the level set of `f` is locally a
+Surjectivity of the derivative is the hypothesis under which the level set of {lean}`f` is locally a
 manifold, so this says that a regular point of a level set has a whole neighbourhood of regular
-points, with no continuity argument on `x ↦ fderiv f x`. -/
+points, with no continuity argument on {lean}`fun x ↦ fderiv K f x`. -/
 theorem surjective_of_mem_implicitCoordSource (hf : HasStrictFDerivAt f f' a)
     (hf' : f'.range = ⊤) (hker : f'.ker.ClosedComplemented) {x : E}
     (hx : x ∈ hf.implicitCoordSource hf' hker) {A : E →L[K] F} (hA : HasFDerivAt f A x) :
@@ -561,9 +580,9 @@ theorem surjective_of_mem_implicitCoordSource (hf : HasStrictFDerivAt f f' a)
     (hf.isInvertible_prod_of_mem_implicitCoordSource hf' hker hx hA).surjective) x
   exact ⟨y, by simpa using hy⟩
 
-/-- **The implicit function is `C^n` on a whole neighbourhood of the origin of the slice.** The
-inverse of the implicit-function homeomorphism is `C^n` at every point of its target whose
-preimage lies in `HasStrictFDerivAt.implicitCoordSource`. -/
+/-- *The implicit function is $`C^n` on a whole neighbourhood of the origin of the slice.* The
+inverse of the implicit-function homeomorphism is $`C^n` at every point of its target whose
+preimage lies in {name}`HasStrictFDerivAt.implicitCoordSource`. -/
 theorem contDiffAt_implicitToOpenPartialHomeomorphOfComplemented_symm_of_mem {n : ℕ∞ω}
     (hf : HasStrictFDerivAt f f' a) (hf' : f'.range = ⊤) (hker : f'.ker.ClosedComplemented)
     {y : F × f'.ker}
@@ -588,8 +607,9 @@ definition, but neither definition is `@[expose]`d, so downstream they can only 
 through Mathlib's own API, `HasStrictFDerivAt.eq_implicitFunctionOfComplemented`; that lemma is
 itself eventual, which is why the statement below is too. -/
 
-/-- Near `0`, the implicit function of `f` at the value `f a` agrees on the slice
-`{f a} × ker f'` with the inverse of the complemented-kernel implicit-function homeomorphism. -/
+/-- Near $`0`, the implicit function of {lean}`f` at the value {lean}`f a` agrees on the slice
+$`\{f(a)\} \times \ker f'` with the inverse of the complemented-kernel implicit-function
+homeomorphism. -/
 theorem eventually_implicitFunctionOfComplemented_eq (hf : HasStrictFDerivAt f f' a)
     (hf' : f'.range = ⊤) (hker : f'.ker.ClosedComplemented) :
     ∀ᶠ k : f'.ker in 𝓝 0,
@@ -619,10 +639,10 @@ theorem eventually_implicitFunctionOfComplemented_eq (hf : HasStrictFDerivAt f f
   rw [hright, hfst] at hkey
   exact hkey
 
-/-- **A regular zero set is flattened by an ambient chart.** If `f` is `C^n` on an open
-set `U` around `a`, with surjective strict derivative `f'` at `a` whose kernel is complemented,
-then a `C^n` chart of `E` with `C^n` inverse, defined around `a` with source inside `U`, flattens
-the zero set of `f` onto `ker f'`. -/
+/-- *A regular zero set is flattened by an ambient chart.* If {lean}`f` is $`C^n` on an open set
+{lean}`U` around {lean}`a`, with surjective strict derivative {lean}`f'` at {lean}`a` whose kernel
+is complemented, then a $`C^n` chart of {lean}`E` with $`C^n` inverse, defined around {lean}`a` with
+source inside {lean}`U`, flattens the zero set of {lean}`f` onto $`\ker f'`. -/
 theorem exists_isSliceChart_preimage_zero {n : ℕ∞ω} (hf : HasStrictFDerivAt f f' a)
     (hf' : f'.range = ⊤) (hker : f'.ker.ClosedComplemented) {U : Set E} (hU : IsOpen U)
     (haU : a ∈ U) (hC : ∀ z ∈ U, ContDiffAt K n f z) :
@@ -673,11 +693,12 @@ variable {𝕜 E F G : Type*} [RCLike 𝕜]
   [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   {f : E → F} {g : E → G} {a : E} {n : ℕ∞ω}
 
-/-- **Slices of the implicit-function chart.**  Let `Φ` be the implicit-function chart
-`x ↦ (f x, P (x - a))` of a submersion `f` with complemented kernel, and let `g` be differentiable
-near `a` with derivative vanishing on the kernels of the derivative of `f`.  On a ball around
-`(f a, 0)` on which the chart has a `C¹` inverse, `g ∘ Φ.symm` has zero derivative along each slice
-`{y} × ker f'`, so it is constant on it. -/
+/-- *Slices of the implicit-function chart.* Let {lean}`Φ` be the implicit-function chart
+$`x \mapsto (f x, P (x - a))` of a submersion {lean}`f` with complemented kernel, and let {lean}`g`
+be differentiable near {lean}`a` with derivative vanishing on the kernels of the derivative of
+{lean}`f`. On a ball around {lean}`(f a, 0)` on which the chart has a $`C^1` inverse,
+{lean}`g ∘ Φ.symm` has zero derivative along each slice $`\{y\} \times \ker f'`, so it is constant
+on it. -/
 private theorem apply_symm_eq_of_forall_mem_ball {f' : E →L[𝕜] F}
     (hfs : HasStrictFDerivAt f f' a) (hf' : f'.range = ⊤) (hker : f'.ker.ClosedComplemented)
     {Φ : OpenPartialHomeomorph E (F × f'.ker)}
@@ -721,11 +742,12 @@ private theorem apply_symm_eq_of_forall_mem_ball {f' : E →L[𝕜] F}
     (fun w hw ↦ (hderiv w hw).2.1.differentiableWithinAt) (fun w hw ↦ (hderiv w hw).2.2) hv
     (mem_ball_self hε)
 
-/-- **A function whose derivative kills the kernel of a submersion locally factors through it.**
-Let `f` be `C^n`, `n ≠ 0`, at `a`, with surjective derivative there whose kernel is complemented,
-and let `g` be `C^n` at `a`. If at every point near `a` the derivative of `g` vanishes on the kernel
-of the derivative of `f`, then near `a` the function `g` is `h ∘ f` for a function `h` which is
-`C^n` at `f a`. In other words `g` is locally a function of `f`. -/
+/-- *A function whose derivative kills the kernel of a submersion locally factors through it.* Let
+{lean}`f` be $`C^n`, $`n \ne 0`, at {lean}`a`, with surjective derivative there whose kernel is
+complemented, and let {lean}`g` be $`C^n` at {lean}`a`. If at every point near {lean}`a` the
+derivative of {lean}`g` vanishes on the kernel of the derivative of {lean}`f`, then near {lean}`a`
+the function {lean}`g` is $`h \circ f` for a function $`h` which is $`C^n` at {lean}`f a`. In other
+words {lean}`g` is locally a function of {lean}`f`. -/
 theorem exists_eventuallyEq_comp_of_ker_fderiv_le (hf : ContDiffAt 𝕜 n f a)
     (hg : ContDiffAt 𝕜 n g a) (hn : n ≠ 0) (hf' : (fderiv 𝕜 f a).range = ⊤)
     (hker : (fderiv 𝕜 f a).ker.ClosedComplemented)
@@ -785,10 +807,10 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
   {n : ℕ∞ω} {f : E → F} {s : Set E} {a : E}
 
-/-- **Local normal form of a submersion.** A map `f` that is `C^n`, `1 ≤ n`, on an open set `s` and
-whose derivative at `a ∈ s` is surjective with complemented kernel agrees, on a neighbourhood of
-`a` contained in `s`, with its derivative at `a` composed with a `C^n` diffeomorphism `Θ` onto an
-open set, whose inverse is `C^n` as well. -/
+/-- *Local normal form of a submersion.* A map {lean}`f` that is $`C^n`, $`1 \le n`, on an open set
+{lean}`s` and whose derivative at $`a \in s` is surjective with complemented kernel agrees, on a
+neighbourhood of {lean}`a` contained in {lean}`s`, with its derivative at {lean}`a` composed with a
+$`C^n` diffeomorphism $`\Theta` onto an open set, whose inverse is $`C^n` as well. -/
 theorem exists_openPartialHomeomorph_eqOn_fderiv_comp (hf : ContDiffOn 𝕜 n f s)
     (hs : IsOpen s) (ha : a ∈ s) (hn : 1 ≤ n) (hsurj : (fderiv 𝕜 f a).range = ⊤)
     (hker : (fderiv 𝕜 f a).ker.ClosedComplemented) :
@@ -834,13 +856,13 @@ variable {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimens
   [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
 
 omit [FiniteDimensional ℝ E'] in
-/-- **Straightening a submersion.** Near a point `x₀` of an open set on which `θ` is `C¹` with
-surjective derivative at `x₀`, `θ = A ∘ Ψ` for the surjective linear map `A = Dθ(x₀)` and a `C¹`
-map `Ψ` with invertible derivative.
+/-- *Straightening a submersion.* Near a point {lean}`x₀` of an open set on which {lean}`θ` is
+$`C^1` with surjective derivative at {lean}`x₀`, $`\theta = A \circ \Psi` for the surjective linear
+map $`A = D\theta(x_0)` and a $`C^1` map $`\Psi` with invertible derivative.
 
-Compared with `ContDiffOn.exists_openPartialHomeomorph_eqOn_fderiv_comp`, the identity
-`A ∘ Ψ = θ` holds everywhere rather than on a neighbourhood, and only the invertibility of `DΨ` is
-recorded, not a local inverse of `Ψ`. -/
+Compared with {name}`ContDiffOn.exists_openPartialHomeomorph_eqOn_fderiv_comp`, the identity
+$`A \circ \Psi = \theta` holds everywhere rather than on a neighbourhood, and only the invertibility
+of $`D\Psi` is recorded, not a local inverse of $`\Psi`. -/
 theorem exists_straightening_of_surjective_fderiv {s : Set E} {θ : E → E'}
     (hθ : ContDiffOn ℝ 1 θ s) (hs : IsOpen s) {x₀ : E} (hx₀ : x₀ ∈ s)
     (hA : Function.Surjective (fderiv ℝ θ x₀)) :
@@ -880,11 +902,12 @@ namespace ContDiffOn
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {S : Type*} [Fintype S] {n : ℕ} {m : ℕ∞ω}
 
-/-- **Normal form of transverse constraints.** Let `F : E → ℝ^S` be `C^m`, `m ≥ 1`, on an open set
-`s` containing `a`, with derivative at `a` given by linearly independent forms `D i`. Then near `a`
-there are coordinates `Θ'` with values in `ℝⁿ`, `n = dim E`, that are `C^m` with `C^m` inverse, in
-which the components of `F` are coordinates: `Θ' v (σ i)` is `F v i` for an injective `σ`. The
-other coordinates of `a` take prescribed values `b j`. -/
+/-- *Normal form of transverse constraints.* Let $`F : E \to \mathbb{R}^S` be $`C^m`, $`m \ge 1`, on
+an open set {lean}`s` containing {lean}`a`, with derivative at {lean}`a` given by linearly
+independent forms $`D(i)`. Then near {lean}`a` there are coordinates $`\Theta'` with values in
+$`\mathbb{R}^n`, $`n = \dim E`, that are $`C^m` with $`C^m` inverse, in which the components of
+{lean}`F` are coordinates: $`\Theta'(v)(\sigma(i))` is $`F(v)(i)` for an injective $`\sigma`. The
+other coordinates of {lean}`a` take prescribed values $`b(j)`. -/
 theorem exists_openPartialHomeomorph_apply_eq_of_linearIndependent {F : E → S → ℝ} {s : Set E}
     (hF : ContDiffOn ℝ m F s) (hs : IsOpen s) {a : E} (ha : a ∈ s) (hm : 1 ≤ m)
     {D : S → E →L[ℝ] ℝ} (hD : HasFDerivAt F (ContinuousLinearMap.pi D) a)

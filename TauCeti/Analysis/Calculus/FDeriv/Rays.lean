@@ -7,35 +7,44 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fréchet differentiability from directional ray derivatives
 
-If `D : E → E →L[𝕜] X` is a family of bounded `𝕜`-linear maps continuous at `a`, and for small `Y`
-the real ray `s ↦ f (a + s • Y)` has derivative `D (a + t • Y) Y` along `[0, 1]`, then applying the
-mean-value bound to `t ↦ f (a + t • Y) - t • D a Y` yields `HasFDerivAt f (D a) a` without assuming
-completeness of `X`.
+If $`D` (a map from $`E` to the continuous $`\mathbb{k}`-linear maps from $`E` to $`X`) is a family
+of bounded $`\mathbb{k}`-linear maps continuous at $`a`, and for small $`Y` the real ray
+$`s \mapsto f (a + s \cdot Y)` has derivative $`D (a + t \cdot Y) Y` along $`[0, 1]`, then applying
+the mean-value bound to $`t \mapsto f (a + t \cdot Y) - t \cdot D a Y` yields {name}`HasFDerivAt`
+for $`f` with derivative $`D(a)` at $`a` without assuming completeness of $`X`.
 
 ## Main results
 
-* `HasFDerivAt.of_rays`: `𝕜`-Fréchet differentiability at `a` from directional ray derivatives.
+* {forward}`HasFDerivAt.of_rays`: $`\mathbb{k}`-Fréchet differentiability at $`a` from directional
+  ray derivatives.
 
 ## Provenance
 
-Adapted from `New.hasFDerivAt_of_rays` in
-`src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-generalized from `ℂ`, basepoint `0`, and Banach-space codomain to any `[NontriviallyNormedField 𝕜]`,
-basepoint `a : E`, local continuity `ContinuousAt D a`, and normed codomain `X`.
+Adapted from the source's lemma New.hasFDerivAt_of_rays in
+[src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean][HighestVectorExtension] of
+grh-lean (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC), generalized from $`\mathbb{C}`, basepoint $`0`, and Banach-space
+codomain to any {forward_lean}`[NontriviallyNormedField 𝕜]`, basepoint $`a : E`, local continuity
+{name}`ContinuousAt` of $`D` at $`a`, and normed codomain $`X`.
+
+[HighestVectorExtension]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
 
 open Filter Set Topology
 
-/-- If `D : E → E →L[𝕜] X` is continuous at `a` and, for `Y` near `0`, the real ray
-`s ↦ f (a + s • Y)` has derivative `D (a + t • Y) Y` along `[0, 1]`, then `f` has `𝕜`-Fréchet
-derivative `D a` at `a`. -/
+/-- If {lean}`D : E → E →L[𝕜] X` is continuous at {lean}`a` and, for $`Y` near $`0`, the real ray
+$`s \mapsto f (a + s \cdot Y)` has derivative $`D (a + t \cdot Y) Y` along $`[0, 1]`, then {lean}`f`
+has {lean}`𝕜`-Fréchet derivative {lean}`D a` at {lean}`a`. -/
 theorem HasFDerivAt.of_rays {𝕜 E X : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedSpace 𝕜 E] [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedSpace 𝕜 X]
     {f : E → X} {D : E → E →L[𝕜] X} {a : E} (hD_cont : ContinuousAt D a)

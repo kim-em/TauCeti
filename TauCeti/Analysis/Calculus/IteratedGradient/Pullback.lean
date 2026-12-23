@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Calculus.IteratedGradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 
+set_option doc.verso true
+
 /-!
 # Pullback of iterated gradients
 
@@ -40,15 +42,15 @@ theorem iteratedGradientPullbackL_zero (B : E →L[ℝ] F) :
     iteratedGradientPullbackL B 0 = B.adjoint := (rfl)
 
 /-- Pullback at successor order precomposes the outer direction and pulls back the result.
-Use this with `rw`: simp does not match the dependently indexed left-hand side. -/
+Use this with {tactic}`rw`: simp does not match the dependently indexed left-hand side. -/
 theorem iteratedGradientPullbackL_succ_apply (B : E →L[ℝ] F) (j : ℕ)
     (G : IteratedGradient F (j + 1)) :
     iteratedGradientPullbackL B (j + 1) G = (iteratedGradientPullbackL B j).comp (G.comp B) := by
   simp only [iteratedGradientPullbackL, ContinuousLinearMap.comp_apply, flip_apply, compL_apply]
   rw [compL_apply ℝ E F (IteratedGradient F j) G B]
 
-/-- The pullback of an order-`(j + 1)` derivative increases its norm by at most
-the `(j + 1)`st power of the operator norm of the linear map. -/
+/-- The pullback of an order-$`(j + 1)` derivative increases its norm by at most
+the $`(j + 1)`st power of the operator norm of the linear map. -/
 theorem norm_iteratedGradientPullbackL_apply_le (B : E →L[ℝ] F) (j : ℕ) (G : IteratedGradient F j) :
     ‖iteratedGradientPullbackL B j G‖ ≤ ‖B‖ ^ (j + 1) * ‖G‖ := by
   induction j with

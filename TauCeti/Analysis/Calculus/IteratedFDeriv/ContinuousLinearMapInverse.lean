@@ -12,18 +12,20 @@ import TauCeti.Analysis.Calculus.ContinuousLinearMapInverse
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Bilinear.Basic
 import TauCeti.Analysis.Calculus.IteratedFDeriv.FDerivApply
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivative bounds for inverse families of continuous linear maps
 
-Let `H` be a family of maps linear over a normed extension of `ℝ`. If `H` is `C^k` at a point `x`
-where `H x` is invertible, and the derivatives of
-`H` of order at most `k`
-are of size `s` and the inverse `(H x)⁻¹` is of size `1 / s`, then the derivatives of `y ↦ (H y)⁻¹`
-of order at most `k` at `x` are of size `1 / s`, with a constant independent of `H`, `x` and `s`
-(`TauCeti.exists_norm_iteratedFDeriv_clm_inverse_le`). The proof is an induction on `k` from
-`∂ᵤ(H⁻¹) = -H⁻¹ (∂ᵤ H) H⁻¹` and the uniform Leibniz bound
-`ContinuousLinearMap.norm_iteratedFDeriv_le_of_bilinear_of_forall_le`.
+Let $`H` be a family of maps linear over a normed extension of $`\mathbb{R}`. If $`H` is $`C^k` at a
+point $`x` where $`H(x)` is invertible, and the derivatives of $`H` of order at most $`k` are of
+size $`s` and the inverse $`(H x)^{-1}` is of size $`1 / s`, then the derivatives of
+$`y \mapsto (H y)^{-1}` of order at most $`k` at $`x` are of size $`1 / s`, with a constant
+independent of $`H`, $`x` and $`s` ({forward}`TauCeti.exists_norm_iteratedFDeriv_clm_inverse_le`).
+The proof is an induction on $`k` from $`\partial_u(H^{-1}) = -H^{-1} (\partial_u H) H^{-1}` and the
+uniform Leibniz bound {name}`ContinuousLinearMap.norm_iteratedFDeriv_le_of_bilinear_of_forall_le`.
 -/
 
 public section
@@ -114,8 +116,8 @@ private theorem norm_iteratedFDeriv_inverse_derivative_le {H : E → V →L[𝕜
         (mul_le_mul_of_nonneg_right hB₂ (by positivity : (0 : ℝ) ≤ 2 ^ k)) hN₀) hcomp₀
 
 /-- Bounds on the derivatives of an inverse family at one point, from bounds on the derivatives
-of the family at that point and on its inverse there. The bounds are homogeneous in the scale `s`:
-the derivatives of the family are of size `s` and its inverse of size `1 / s`. -/
+of the family at that point and on its inverse there. The bounds are homogeneous in the scale $`s`:
+the derivatives of the family are of size $`s` and its inverse of size $`1 / s`. -/
 theorem exists_norm_iteratedFDeriv_clm_inverse_le (k : ℕ) (A B : ℝ) :
     ∃ c, ∀ (H : E → V →L[𝕜] W) (x : E) (s : ℝ), 0 < s →
       ContDiffAt ℝ k H x → (H x).IsInvertible →

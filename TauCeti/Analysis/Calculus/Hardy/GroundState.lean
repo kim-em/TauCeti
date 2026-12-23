@@ -11,40 +11,44 @@ import Mathlib.Analysis.Calculus.FDeriv.Pow
 import Mathlib.Analysis.InnerProductSpace.Dual
 import TauCeti.Analysis.InnerProductSpace.NormPow
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ground state identity for Hardy's inequality
 
-Let `E` be a real inner product space of dimension `n` and `b = (n - 2) / 2`. Away from the
-origin the function `ω = ‖x‖ ^ (-b)` solves `-Δω = b² ω / ‖x‖²`: it is the ground state of the
-Hardy operator `-Δ - b² / ‖x‖²`. Writing a function `u` with compact support away from the origin as
-`u = ‖x‖ ^ (-b) v` and integrating the cross term by parts gives the *ground state identity*
+Let $`E` be a real inner product space of dimension $`n` and $`b = (n - 2) / 2`. Away from the
+origin the function $`\omega = \|x\|^{-b}` solves $`-\Delta\omega = b^2 \omega / \|x\|^2`: it is the
+ground state of the Hardy operator $`-\Delta - b^2 / \|x\|^2`. Writing a function $`u` with compact
+support away from the origin as $`u = \|x\|^{-b} v` and integrating the cross term by parts gives
+the _ground state identity_
 
-`∫ ‖∇u‖² - b² ∫ u² / ‖x‖² = ∫ ‖x‖ ^ (2 - n) ‖∇(‖x‖ ^ b u)‖²`
+$`\int \|\nabla u\|^2 - b^2 \int u^2 / \|x\|^2 = \int \|x\|^{2 - n} \|\nabla(\|x\|^{b} u)\|^2`
 
-against every additive Haar measure (`TauCeti.groundState_identity`). Its right-hand side is
-nonnegative, so it is an identity form of Hardy's inequality `b² ∫ u² / ‖x‖² ≤ ∫ ‖∇u‖²` with an
-explicit remainder.
+against every additive Haar measure ({forward}`TauCeti.groundState_identity`). Its right-hand side
+is nonnegative, so it is an identity form of Hardy's inequality
+$`b^2 \int u^2 / \|x\|^2 \le \int \|\nabla u\|^2` with an explicit remainder.
 
-The proof is pointwise followed by one integration by parts. For every real `b` and `x ≠ 0`,
+The proof is pointwise followed by one integration by parts. For every real $`b` and $`x \ne 0`,
 
-`‖x‖ ^ (-2b) ‖D(‖x‖ ^ b u)‖² = ‖Du‖² + b ‖x‖ ^ (-2) D(u²)(x) x + b² ‖x‖ ^ (-2) u²`,
+$`\|x\|^{-2b} \|D(\|x\|^{b} u)\|^2 = \|Du\|^2 + b \|x\|^{-2} D(u^2)(x)(x) + b^2 \|x\|^{-2} u^2`,
 
-and the divergence of the field `‖x‖ ^ (-2) x` is `(n - 2) ‖x‖ ^ (-2)`, so the middle term
-integrates to `-(n - 2) b ∫ u² / ‖x‖² = -2b² ∫ u² / ‖x‖²`
-(`TauCeti.integral_norm_rpow_mul_fderiv_apply_self`).
+and the divergence of the field $`\|x\|^{-2} x` is $`(n - 2) \|x\|^{-2}`, so the middle term
+integrates to $`-(n - 2) b \int u^2 / \|x\|^2 = -2b^2 \int u^2 / \|x\|^2`
+({name}`TauCeti.integral_norm_rpow_mul_fderiv_apply_self`).
 
 ## Main results
 
-* `TauCeti.norm_rpow_mul_sq_norm_fderiv_norm_rpow_mul`: the pointwise identity above.
-* `TauCeti.groundState_identity`: the ground state identity.
+* {forward}`TauCeti.norm_rpow_mul_sq_norm_fderiv_norm_rpow_mul`: the pointwise identity above.
+* {forward}`TauCeti.groundState_identity`: the ground state identity.
 
 ## References
 
-* R. L. Frank, *Sobolev inequalities and uncertainty principles in mathematical physics, part I*,
+* R. L. Frank, _Sobolev inequalities and uncertainty principles in mathematical physics, part I_,
   lecture notes, LMU Munich, 2011, Lemma 1.5 and the proof of Theorem 1.4: the ground state
-  substitution `u = ω v` for a positive solution `ω` of `-Δω + Vω = 0`, here
-  `ω = ‖x‖ ^ (-(n - 2) / 2)` and `V = -((n - 2) / 2)² / ‖x‖²`.
+  substitution $`u = \omega v` for a positive solution $`\omega` of $`-\Delta\omega + V\omega = 0`,
+  here $`\omega = \|x\|^{-(n - 2) / 2}` and $`V = -((n - 2) / 2)^2 / \|x\|^2`.
 -/
 
 public section
@@ -56,9 +60,10 @@ open scoped RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- **The pointwise ground state identity.** For every real `b`, a function `u` differentiable
-at a point `x ≠ 0` satisfies
-`‖x‖ ^ (-2b) ‖D(‖x‖ ^ b u)(x)‖² = ‖Du(x)‖² + b ‖x‖ ^ (-2) D(u²)(x) x + b² ‖x‖ ^ (-2) u(x)²`. -/
+/-- *The pointwise ground state identity.* For every real {lean}`b`, a function {lean}`u`
+differentiable at a point $`x \ne 0` satisfies
+$`\|x\|^{-2b} \|D(\|x\|^{b} u)(x)\|^2 = \|Du(x)\|^2 + b \|x\|^{-2} D(u^2)(x)(x) + b^2 \|x\|^{-2} u(x)^2`.
+-/
 theorem norm_rpow_mul_sq_norm_fderiv_norm_rpow_mul [CompleteSpace E] {u : E → ℝ} {x : E}
     (hu : DifferentiableAt ℝ u x) (hx : x ≠ 0) (b : ℝ) :
     ‖x‖ ^ (-(2 * b)) * ‖fderiv ℝ (fun y ↦ ‖y‖ ^ b * u y) x‖ ^ 2 =
@@ -91,9 +96,9 @@ theorem norm_rpow_mul_sq_norm_fderiv_norm_rpow_mul [CompleteSpace E] {u : E → 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E}
   [μ.IsAddHaarMeasure]
 
-/-- **The ground state identity.** For a real `C¹` function `u` with compact support away from
-the origin of an inner product space of dimension `n`,
-`∫ ‖∇u‖² - ((n - 2) / 2)² ∫ u² / ‖x‖² = ∫ ‖x‖ ^ (2 - n) ‖∇(‖x‖ ^ ((n - 2) / 2) u)‖²`
+/-- *The ground state identity.* For a real $`C^1` function {lean}`u` with compact support away from
+the origin of an inner product space of dimension $`n`,
+$`\int \|\nabla u\|^2 - ((n - 2) / 2)^2 \int u^2 / \|x\|^2 = \int \|x\|^{2 - n} \|\nabla(\|x\|^{(n - 2) / 2} u)\|^2`
 against every additive Haar measure. -/
 theorem groundState_identity {u : E → ℝ} (hu : ContDiff ℝ 1 u) (hc : HasCompactSupport u)
     (h0 : (0 : E) ∉ tsupport u) :

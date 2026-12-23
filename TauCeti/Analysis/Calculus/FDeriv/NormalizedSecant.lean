@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Defs
 
+set_option doc.verso true
+
 /-!
 # Limits of rescaled secants under differentiation along a filter
 
@@ -15,8 +17,9 @@ and their scalar-rescaled difference converges. The derivative annihilates that 
 The scalars are arbitrary and may vanish. In particular, both endpoints may approach a strict
 derivative point.
 
-The argument adapts Mathlib's `HasFDerivWithinAt.lim` from a fixed base point to pairs of
-endpoints.
+The argument adapts Mathlib's
+{name (scope := "Mathlib.Analysis.Calculus.FDeriv.Basic")}`HasFDerivWithinAt.lim` from a fixed base
+point to pairs of endpoints.
 -/
 
 public section

@@ -11,41 +11,51 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationTh
 import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.SpecialFunctions.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inversion of the Euclidean Abel transform
 
-The Abel transform `𝒜f(x) = 2 ∫_x^∞ r (r² - x²)^(-1/2) f(r) dr` (`TauCeti.euclideanAbelTransform`)
-is inverted by a second Abel-type integral followed by a derivative. The kernel identity
-`∫_r^s x (x² - r²)^(-1/2) (s² - x²)^(-1/2) dx = π / 2` (the Beta integral `Β(1/2, 1/2) = π` after
-the substitution `v = x²`) and Fubini give, for `r ≥ 0` and `s f(s)` integrable on `(r, ∞)`,
-`∫_r^∞ x (x² - r²)^(-1/2) 𝒜f(x) dx = π ∫_r^∞ s f(s) ds`, both integrals absolutely convergent.
-The Lebesgue differentiation theorem then recovers `-π r f(r)` at almost every `r > 0`. For `f` of
-class `C¹` with compact support, differentiation under the integral sign in
-`𝒜f(x) = 2 ∫_0^∞ f(√(s² + x²)) ds` gives `(𝒜f)'(x) = x 𝒜[ρ⁻¹ f'(ρ)](x)`, and the integrated
-formula applied to `ρ⁻¹ f'(ρ)` gives the derivative form `f(r) = -π⁻¹ ∫_r^∞ (𝒜f)'(x)
-(x² - r²)^(-1/2) dx`, with no differentiation under a moving singularity.
+The Abel transform $`\mathcal{A}f(x) = 2 \int_x^\infty r (r^2 - x^2)^{-1/2} f(r)\, dr`
+({name}`TauCeti.euclideanAbelTransform`) is inverted by a second Abel-type integral followed by a
+derivative. The kernel identity $`\int_r^s x (x^2 - r^2)^{-1/2} (s^2 - x^2)^{-1/2} dx = \pi / 2`
+(the Beta integral $`\mathrm{B}(1/2, 1/2) = \pi` after the substitution $`v = x^2`) and Fubini give,
+for $`r \ge 0` and $`s f(s)` integrable on $`(r, \infty)`,
+$`\int_r^\infty x (x^2 - r^2)^{-1/2} \mathcal{A}f(x)\, dx = \pi \int_r^\infty s f(s)\, ds`, both
+integrals absolutely convergent. The Lebesgue differentiation theorem then recovers $`-\pi r f(r)`
+at almost every $`r > 0`. For $`f` of class $`C^1` with compact support, differentiation under the
+integral sign in $`\mathcal{A}f(x) = 2 \int_0^\infty f(\sqrt{s^2 + x^2})\, ds` gives
+$`(\mathcal{A}f)'(x) = x \mathcal{A}[\rho^{-1} f'(\rho)](x)`, and the integrated formula applied to
+$`\rho^{-1} f'(\rho)` gives the derivative form
+$`f(r) = -\pi^{-1} \int_r^\infty (\mathcal{A}f)'(x) (x^2 - r^2)^{-1/2}\, dx`, with no
+differentiation under a moving singularity.
 
 ## Main results
 
-* `TauCeti.integral_Ioo_div_sqrt_mul_sqrt`: the kernel identity, for `0 ≤ r < s`.
-* `TauCeti.integral_Ioi_div_sqrt_smul_euclideanAbelTransform`: the integrated inversion formula.
-* `TauCeti.ae_hasDerivAt_euclideanAbelTransform_inversion`: if `r f(r)` is integrable on `(0, ∞)`,
-  then `d/dr ∫_r^∞ x (x² - r²)^(-1/2) 𝒜f(x) dx = -π r f(r)` at almost every `r > 0`.
-* `TauCeti.hasDerivAt_euclideanAbelTransform`: `(𝒜f)'(x) = x 𝒜[ρ⁻¹ f'(ρ)](x)` for `f` of class
-  `C¹` with compact support and `x ≠ 0`.
-* `TauCeti.euclideanAbelTransform_inversion_deriv`: the derivative form of the inversion, for `f`
-  of class `C¹` with compact support and `r ≥ 0`.
+* {forward}`TauCeti.integral_Ioo_div_sqrt_mul_sqrt`: the kernel identity, for $`0 \le r < s`.
+* {forward}`TauCeti.integral_Ioi_div_sqrt_smul_euclideanAbelTransform`: the integrated inversion
+  formula.
+* {forward}`TauCeti.ae_hasDerivAt_euclideanAbelTransform_inversion`: if $`r f(r)` is integrable on
+  $`(0, \infty)`, then
+  $`\frac{d}{dr} \int_r^\infty x (x^2 - r^2)^{-1/2} \mathcal{A}f(x)\, dx = -\pi r f(r)` at almost
+  every $`r > 0`.
+* {forward}`TauCeti.hasDerivAt_euclideanAbelTransform`:
+  $`(\mathcal{A}f)'(x) = x \mathcal{A}[\rho^{-1} f'(\rho)](x)` for $`f` of class $`C^1` with compact
+  support and $`x \ne 0`.
+* {forward}`TauCeti.euclideanAbelTransform_inversion_deriv`: the derivative form of the inversion,
+  for $`f` of class $`C^1` with compact support and $`r \ge 0`.
 
 The values are in a real Banach space; where completeness is not needed (the integrated formula,
 the derivative of the transform) it is not assumed.
 
 ## References
 
-* S. R. Deans, *Radon and Abel transforms*, in A. D. Poularikas (ed.), *The Transforms and
+* S. R. Deans, _Radon and Abel transforms_, in A. D. Poularikas (ed.), *The Transforms and
   Applications Handbook*, 3rd ed., CRC Press, 2010, Chapter 8, (8.119c) and (8.120c), p. 8-24,
   and Example 8.33, p. 8-25.
-* R. N. Bracewell, *The Fourier Transform and Its Applications*, 2nd ed., McGraw-Hill, 1978,
+* R. N. Bracewell, _The Fourier Transform and Its Applications_, 2nd ed., McGraw-Hill, 1978,
   Chapter 12, pp. 263–264.
 * B. Rubin, *Introduction to Radon Transforms: With Elements of Fractional Calculus and Harmonic
   Analysis*, 2nd ed., Encyclopedia of Mathematics and its Applications 191, Cambridge University
@@ -61,8 +71,8 @@ namespace TauCeti
 
 /-! ### The kernel integral -/
 
-/-- The kernel integral of Abel inversion: for `0 ≤ r < s`,
-`∫_r^s x / (√(x² - r²) √(s² - x²)) dx = π / 2`. -/
+/-- The kernel integral of Abel inversion: for $`0 \le r < s`,
+$`\int_r^s x / (\sqrt{x^2 - r^2} \sqrt{s^2 - x^2}) dx = \pi / 2`. -/
 theorem integral_Ioo_div_sqrt_mul_sqrt {r s : ℝ} (hr : 0 ≤ r) (hrs : r < s) :
     ∫ x in Ioo r s, x / (√(x ^ 2 - r ^ 2) * √(s ^ 2 - x ^ 2)) = π / 2 := by
   -- substitute `v = x²`, which maps `(r, s)` onto `(r², s²)`, and use `Β(1/2, 1/2) = π`
@@ -89,8 +99,9 @@ theorem integral_Ioo_div_sqrt_mul_sqrt {r s : ℝ} (hr : 0 ≤ r) (hrs : r < s) 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **The integrated Abel inversion formula**: for `r ≥ 0` and `s f(s)` integrable on `(r, ∞)`,
-`∫_r^∞ x (x² - r²)^(-1/2) 𝒜f(x) dx = π ∫_r^∞ s f(s) ds`. -/
+/-- *The integrated Abel inversion formula*: for $`r \ge 0` and $`s f(s)` integrable on
+$`(r, \infty)`,
+$`\int_r^\infty x (x^2 - r^2)^{-1/2} \mathcal{A}f(x)\, dx = \pi \int_r^\infty s f(s)\, ds`. -/
 theorem integral_Ioi_div_sqrt_smul_euclideanAbelTransform {r : ℝ} (hr : 0 ≤ r) {f : ℝ → E}
     (hf : IntegrableOn (fun s ↦ s • f s) (Ioi r)) :
     ∫ x in Ioi r, (x / √(x ^ 2 - r ^ 2)) • euclideanAbelTransform f x =
@@ -142,8 +153,9 @@ theorem integral_Ioi_div_sqrt_smul_euclideanAbelTransform {r : ℝ} (hr : 0 ≤ 
 
 /-! ### Inversion almost everywhere -/
 
-/-- **Inversion of the Euclidean Abel transform**: if `r f(r)` is integrable on `(0, ∞)`, then
-at almost every `r > 0`, `d/dr ∫_r^∞ x (x² - r²)^(-1/2) 𝒜f(x) dx = -π r f(r)`. -/
+/-- *Inversion of the Euclidean Abel transform*: if $`r f(r)` is integrable on $`(0, \infty)`, then
+at almost every $`r > 0`,
+$`\frac{d}{dr} \int_r^\infty x (x^2 - r^2)^{-1/2} \mathcal{A}f(x)\, dx = -\pi r f(r)`. -/
 theorem ae_hasDerivAt_euclideanAbelTransform_inversion [CompleteSpace E] {f : ℝ → E}
     (hf : IntegrableOn (fun r ↦ r • f r) (Ioi 0)) :
     ∀ᵐ r ∂volume.restrict (Ioi 0),
@@ -171,8 +183,9 @@ theorem ae_hasDerivAt_euclideanAbelTransform_inversion [CompleteSpace E] {f : �
 /-! ### The derivative form -/
 
 omit [NormedSpace ℝ E] in
-/-- If `‖φ‖ ≤ C` and `φ` vanishes outside `[-R, R]`, then `‖φ(√(s² + y²))‖` is at most `C` for
-`|s| ≤ R` and vanishes for `|s| > R`, whatever `y`. -/
+/-- If $`\|\varphi\| \le C` and {lean}`φ` vanishes outside $`[-R, R]`, then
+$`\|\varphi(\sqrt{s^2 + y^2})\|` is at most {lean}`C` for $`|s| \le R` and vanishes for $`|s| > R`,
+whatever {lean}`y`. -/
 private lemma norm_comp_sqrt_sq_add_le {φ : ℝ → E} {C R : ℝ} (hC : ∀ ρ, ‖φ ρ‖ ≤ C)
     (hR : tsupport φ ⊆ closedBall 0 R) (s y : ℝ) :
     ‖φ √(s ^ 2 + y ^ 2)‖ ≤ (closedBall (0 : ℝ) R).indicator (fun _ ↦ C) s := by
@@ -185,8 +198,9 @@ private lemma norm_comp_sqrt_sq_add_le {φ : ℝ → E} {C R : ℝ} (hC : ∀ ρ
   rw [mem_closedBall_zero_iff, Real.norm_eq_abs]
   exact (Real.abs_le_sqrt (le_add_of_nonneg_right (sq_nonneg y))).trans h'
 
-/-- The derivative of the Abel transform of a `C¹` function with compact support: for `x ≠ 0`,
-`(𝒜f)'(x) = x 𝒜[ρ⁻¹ f'(ρ)](x)`; for `x > 0` this is `2x ∫_x^∞ f'(ρ) (ρ² - x²)^(-1/2) dρ`. -/
+/-- The derivative of the Abel transform of a $`C^1` function with compact support: for $`x \ne 0`,
+$`(\mathcal{A}f)'(x) = x \mathcal{A}[\rho^{-1} f'(\rho)](x)`; for $`x > 0` this is
+$`2x \int_x^\infty f'(\rho) (\rho^2 - x^2)^{-1/2}\, d\rho`. -/
 theorem hasDerivAt_euclideanAbelTransform {f : ℝ → E} (hf : ContDiff ℝ 1 f)
     (hc : HasCompactSupport f) {x : ℝ} (hx : x ≠ 0) :
     HasDerivAt (euclideanAbelTransform f)
@@ -227,8 +241,8 @@ theorem hasDerivAt_euclideanAbelTransform {f : ℝ → E} (hf : ContDiff ℝ 1 f
   refine setIntegral_congr_fun measurableSet_Ioi fun s _ ↦ ?_
   module
 
-/-- **The derivative form of Abel inversion**: for `f` of class `C¹` with compact support and
-`r ≥ 0`, `f(r) = -π⁻¹ ∫_r^∞ (𝒜f)'(x) (x² - r²)^(-1/2) dx`. -/
+/-- *The derivative form of Abel inversion*: for {lean}`f` of class $`C^1` with compact support and
+$`r \ge 0`, $`f(r) = -\pi^{-1} \int_r^\infty (\mathcal{A}f)'(x) (x^2 - r^2)^{-1/2}\, dx`. -/
 theorem euclideanAbelTransform_inversion_deriv [CompleteSpace E] {f : ℝ → E}
     (hf : ContDiff ℝ 1 f) (hc : HasCompactSupport f) {r : ℝ} (hr : 0 ≤ r) :
     f r = -π⁻¹ • ∫ x in Ioi r, (√(x ^ 2 - r ^ 2))⁻¹ • deriv (euclideanAbelTransform f) x := by

@@ -13,59 +13,68 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 import TauCeti.Analysis.Analytic.IteratedDeriv
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The implicit function theorem with a moving level
 
-Let `f : E₁ × E₂ → F` be strictly differentiable at `u` with invertible partial derivative
-`∂₂f(u) : E₂ →L[𝕜] F`. Mathlib's `HasStrictFDerivAt.implicitFunctionOfProdDomain` solves
-`f (z, v) = f u` for `v` as a function of `z`, at the fixed level `f u`. Here the level `w` varies
-as well: the **joint implicit function** `ψ (z, w)` solves `f (z, ψ (z, w)) = w` for `(z, w)` near
-`(u.1, f u)`. For each `z` it is a local inverse of `v ↦ f (z, v)`, and it depends jointly on the
-parameter `z` and the value `w`.
+Let $`f : E_1 \times E_2 \to F` be strictly differentiable at $`u` with invertible partial
+derivative `∂₂f(u) : E₂ →L[𝕜] F`. Mathlib's {name}`HasStrictFDerivAt.implicitFunctionOfProdDomain`
+solves `f (z, v) = f u` for $`v` as a function of $`z`, at the fixed level `f u`. Here the level
+$`w` varies as well: the *joint implicit function* $`\psi (z, w)` solves $`f (z, \psi (z, w)) = w`
+for $`(z, w)` near `(u.1, f u)`. For each $`z` it is a local inverse of $`v \mapsto f (z, v)`, and
+it depends jointly on the parameter $`z` and the value $`w`.
 
-The construction applies Mathlib's `ImplicitFunctionData` for `f` and `Prod.fst`
-(`HasStrictFDerivAt.implicitFunctionDataOfProdDomain`), that is, the local inverse of
-`(z, v) ↦ (f (z, v), z)`, and reads off the second coordinate. So `ψ` inherits the joint
-regularity of that local inverse: it is strictly differentiable, `C^n` when `f` is (over `ℝ` or
-`ℂ`), and analytic when `f` is. Over `ℂ` in finite dimensions this gives the holomorphic implicit
-map of a holomorphic equation, see `TauCeti.Analysis.Complex.ImplicitFunction`.
+The construction applies Mathlib's {name}`ImplicitFunctionData` for $`f` and {name}`Prod.fst`
+({name}`HasStrictFDerivAt.implicitFunctionDataOfProdDomain`), that is, the local inverse of
+$`(z, v) \mapsto (f (z, v), z)`, and reads off the second coordinate. So $`\psi` inherits the joint
+regularity of that local inverse: it is strictly differentiable, $`C^n` when $`f` is (over
+$`\mathbb{R}` or $`\mathbb{C}`), and analytic when $`f` is. Over $`\mathbb{C}` in finite dimensions
+this gives the holomorphic implicit map of a holomorphic equation, see
+{module -checked}`TauCeti.Analysis.Complex.ImplicitFunction`.
 
 ## Main results
 
-* `HasStrictFDerivAt.jointImplicitFunctionOfProdDomain`: the joint implicit function `ψ`.
-* `HasStrictFDerivAt.jointImplicitFunctionOfProdDomain_apply_self`: `ψ (u.1, f u) = u.2`.
-* `HasStrictFDerivAt.eventually_apply_jointImplicitFunctionOfProdDomain`: near `(u.1, f u)`,
-  `f (z, ψ (z, w)) = w`.
-* `HasStrictFDerivAt.eventually_jointImplicitFunctionOfProdDomain_apply`: near `u`,
-  `ψ (z, f (z, v)) = v`.
-* `HasStrictFDerivAt.toOpenPartialHomeomorph_symm_implicitFunctionDataOfProdDomain`: pointwise
-  formula `(z, ψ (z, w))` for the inverse chart on its target.
-* `HasStrictFDerivAt.eventually_apply_eq_iff_jointImplicitFunctionOfProdDomain`: near
-  `(u, f u)`, `f (z, v) = w ↔ ψ (z, w) = v`.
-* `HasStrictFDerivAt.exists_nhds_bijOn_jointImplicitFunctionOfProdDomain`: given `S ∈ 𝓝 u`,
-  provides neighbourhoods `U ∈ 𝓝 u` (`U ⊆ S`) and `V ∈ 𝓝 (u.1, f u)` where `(z, v) ↦ (z, f (z, v))`
-  and `(z, w) ↦ (z, ψ (z, w))` are mutually inverse bijections.
-* `HasStrictFDerivAt.eventuallyEq_jointImplicitFunctionOfProdDomain`,
-  `HasStrictFDerivAt.eventuallyEq_jointImplicitFunctionOfProdDomain_of_continuousAt` and
-  `HasStrictFDerivAt.eventuallyEq_jointImplicitFunctionOfProdDomain_of_continuousWithinAt`: local
-  uniqueness of `ψ`, from a left-inverse identity, or from a right-inverse identity together with
-  continuity and the value at the base point, near the base point or within a set.
-* `HasStrictFDerivAt.hasStrictFDerivAt_jointImplicitFunctionOfProdDomain`: the derivative of `ψ`
-  at `(u.1, f u)` is `(z, w) ↦ ∂₂f(u)⁻¹ (w - ∂₁f(u) z)`.
-* `HasStrictFDerivAt.contDiffAt_jointImplicitFunctionOfProdDomain` and
-  `HasStrictFDerivAt.analyticAt_jointImplicitFunctionOfProdDomain`: `ψ` is as regular as `f`.
-* `TauCeti.eventually_mul_deriv_snd_eq`: pullback identity
-  `f(α, w(α, t)) ∂w/∂t (α, t) = q(α, t)` for the transformed amplitude
-  `f(α, u) = q(α, T(α, u)) ∂T/∂u (α, u)` of a supplied local inverse `T`.
-* `AnalyticAt.exists_analyticAt_mul_deriv_eq`: for a scalar analytic coordinate `w : E × 𝕜 → 𝕜`
-  with `∂w/∂t ≠ 0` and analytic amplitude `q`, constructs the analytic local inverse `T` and
-  transformed amplitude `f(α, u) = q(α, T(α, u)) ∂T/∂u (α, u)` satisfying
-  `f(α, w(α, t)) ∂w/∂t (α, t) = q(α, t)`.
+* {forward}`HasStrictFDerivAt.jointImplicitFunctionOfProdDomain`: the joint implicit function
+  $`\psi`.
+* {forward}`HasStrictFDerivAt.jointImplicitFunctionOfProdDomain_apply_self`: `ψ (u.1, f u) = u.2`.
+* {forward}`HasStrictFDerivAt.eventually_apply_jointImplicitFunctionOfProdDomain`: near
+  `(u.1, f u)`, $`f (z, \psi (z, w)) = w`.
+* {forward}`HasStrictFDerivAt.eventually_jointImplicitFunctionOfProdDomain_apply`: near $`u`,
+  $`\psi (z, f (z, v)) = v`.
+* {forward}`HasStrictFDerivAt.toOpenPartialHomeomorph_symm_implicitFunctionDataOfProdDomain`:
+  pointwise formula $`(z, \psi (z, w))` for the inverse chart on its target.
+* {forward}`HasStrictFDerivAt.eventually_apply_eq_iff_jointImplicitFunctionOfProdDomain`: near
+  `(u, f u)`, $`f (z, v) = w \leftrightarrow \psi (z, w) = v`.
+* {forward}`HasStrictFDerivAt.exists_nhds_bijOn_jointImplicitFunctionOfProdDomain`: given
+  $`S \in \mathcal{N} u`, provides neighbourhoods $`U \in \mathcal{N} u` ($`U \subseteq S`) and
+  `V ∈ 𝓝 (u.1, f u)` where $`(z, v) \mapsto (z, f (z, v))` and $`(z, w) \mapsto (z, \psi (z, w))`
+  are mutually inverse bijections.
+* {forward}`HasStrictFDerivAt.eventuallyEq_jointImplicitFunctionOfProdDomain`,
+  {forward}`HasStrictFDerivAt.eventuallyEq_jointImplicitFunctionOfProdDomain_of_continuousAt` and
+  {forward}`HasStrictFDerivAt.eventuallyEq_jointImplicitFunctionOfProdDomain_of_continuousWithinAt`:
+  local uniqueness of $`\psi`, from a left-inverse identity, or from a right-inverse identity
+  together with continuity and the value at the base point, near the base point or within a set.
+* {forward}`HasStrictFDerivAt.hasStrictFDerivAt_jointImplicitFunctionOfProdDomain`: the derivative
+  of $`\psi` at `(u.1, f u)` is `(z, w) ↦ ∂₂f(u)⁻¹ (w - ∂₁f(u) z)`.
+* {forward}`HasStrictFDerivAt.contDiffAt_jointImplicitFunctionOfProdDomain` and
+  {forward}`HasStrictFDerivAt.analyticAt_jointImplicitFunctionOfProdDomain`: $`\psi` is as regular
+  as $`f`.
+* {forward}`TauCeti.eventually_mul_deriv_snd_eq`: pullback identity
+  $`f(\alpha, w(\alpha, t)) \partial w/\partial t (\alpha, t) = q(\alpha, t)` for the transformed
+  amplitude $`f(\alpha, u) = q(\alpha, T(\alpha, u)) \partial T/\partial u (\alpha, u)` of a
+  supplied local inverse $`T`.
+* {forward}`AnalyticAt.exists_analyticAt_mul_deriv_eq`: for a scalar analytic coordinate
+  $`w : E \times \mathbb{k} \to \mathbb{k}` with $`\partial w/\partial t \ne 0` and analytic
+  amplitude $`q`, constructs the analytic local inverse $`T` and transformed amplitude
+  $`f(\alpha, u) = q(\alpha, T(\alpha, u)) \partial T/\partial u (\alpha, u)` satisfying
+  $`f(\alpha, w(\alpha, t)) \partial w/\partial t (\alpha, t) = q(\alpha, t)`.
 
 ## References
 
-* R. C. Gunning, H. Rossi, *Analytic Functions of Several Complex Variables*, Prentice-Hall
+* R. C. Gunning, H. Rossi, _Analytic Functions of Several Complex Variables_, Prentice-Hall
   (1965), Chapter I (the holomorphic inverse and implicit function theorems).
 -/
 
@@ -85,9 +94,10 @@ namespace HasStrictFDerivAt
 
 variable {u : E₁ × E₂} {f : E₁ × E₂ → F} {f'u : E₁ × E₂ →L[𝕜] F}
 
-/-- The joint implicit function `ψ : E₁ × F → E₂` of `f : E₁ × E₂ → F` at `u`, defined near
-`(u.1, f u)` by `f (z, ψ (z, w)) = w`. It is the second coordinate of the local inverse of
-`(z, v) ↦ (f (z, v), z)` given by `HasStrictFDerivAt.implicitFunctionDataOfProdDomain`. -/
+/-- The joint implicit function $`\psi : E_1 \times F \to E_2` of $`f : E_1 \times E_2 \to F` at
+{lean}`u`, defined near {lean}`(u.1, f u)` by $`f (z, \psi (z, w)) = w`. It is the second coordinate
+of the local inverse of $`(z, v) \mapsto (f (z, v), z)` given by
+{name}`HasStrictFDerivAt.implicitFunctionDataOfProdDomain`. -/
 noncomputable def jointImplicitFunctionOfProdDomain
     (dfu : HasStrictFDerivAt f f'u u) (if₂u : (f'u ∘L .inr 𝕜 E₁ E₂).IsInvertible) :
     E₁ × F → E₂ :=
@@ -99,7 +109,7 @@ theorem jointImplicitFunctionOfProdDomain_def
       fun p ↦ ((dfu.implicitFunctionDataOfProdDomain if₂u).implicitFunction p.2 p.1).2 := by
   rfl
 
-/-- At the fixed level `f u`, the joint implicit function is Mathlib's implicit function. -/
+/-- At the fixed level {lean}`f u`, the joint implicit function is Mathlib's implicit function. -/
 theorem implicitFunctionOfProdDomain_eq_jointImplicitFunctionOfProdDomain
     (dfu : HasStrictFDerivAt f f'u u) (if₂u : (f'u ∘L .inr 𝕜 E₁ E₂).IsInvertible) :
     dfu.implicitFunctionOfProdDomain if₂u =
@@ -107,7 +117,7 @@ theorem implicitFunctionOfProdDomain_eq_jointImplicitFunctionOfProdDomain
   rw [implicitFunctionOfProdDomain_def, jointImplicitFunctionOfProdDomain_def]
 
 /-- On the target of the underlying implicit-function chart, the local inverse computes
-`(z, ψ (z, w))` from `(w, z)`. -/
+$`(z, \psi (z, w))` from $`(w, z)`. -/
 theorem toOpenPartialHomeomorph_symm_implicitFunctionDataOfProdDomain
     (dfu : HasStrictFDerivAt f f'u u) (if₂u : (f'u ∘L .inr 𝕜 E₁ E₂).IsInvertible)
     {y : F × E₁}
@@ -122,7 +132,7 @@ theorem toOpenPartialHomeomorph_symm_implicitFunctionDataOfProdDomain
   simp [jointImplicitFunctionOfProdDomain_def, ImplicitFunctionData.implicitFunction_apply]
 
 /-- The joint implicit function, written through the uncurried implicit function of
-`implicitFunctionDataOfProdDomain`, whose variables are `(w, z)`. -/
+{name}`implicitFunctionDataOfProdDomain`, whose variables are $`(w, z)`. -/
 private theorem jointImplicitFunctionOfProdDomain_eq_comp
     (dfu : HasStrictFDerivAt f f'u u) (if₂u : (f'u ∘L .inr 𝕜 E₁ E₂).IsInvertible) :
     dfu.jointImplicitFunctionOfProdDomain if₂u =
@@ -131,15 +141,16 @@ private theorem jointImplicitFunctionOfProdDomain_eq_comp
   rw [jointImplicitFunctionOfProdDomain_def]
   rfl
 
-/-- The base point of the implicit function data, `(f u, u.1)`, is `(u.1, f u)` swapped. -/
+/-- The base point of the implicit function data, {lean}`(f u, u.1)`, is {lean}`(u.1, f u)` swapped.
+-/
 private theorem prodFun_pt_implicitFunctionDataOfProdDomain
     (dfu : HasStrictFDerivAt f f'u u) (if₂u : (f'u ∘L .inr 𝕜 E₁ E₂).IsInvertible) :
     (dfu.implicitFunctionDataOfProdDomain if₂u).prodFun
       (dfu.implicitFunctionDataOfProdDomain if₂u).pt = Prod.swap (u.1, f u) := by
   simp
 
-/-- `Prod.swap` carries the neighbourhoods of `(u.1, f u)` into those of the base point of the
-implicit function data, where its local inverse is defined. -/
+/-- {name}`Prod.swap` carries the neighbourhoods of {lean}`(u.1, f u)` into those of the base point
+of the implicit function data, where its local inverse is defined. -/
 private theorem tendsto_swap_prodFun_pt
     (dfu : HasStrictFDerivAt f f'u u) (if₂u : (f'u ∘L .inr 𝕜 E₁ E₂).IsInvertible) :
     Tendsto Prod.swap (𝓝 (u.1, f u))
@@ -148,7 +159,7 @@ private theorem tendsto_swap_prodFun_pt
   rw [prodFun_pt_implicitFunctionDataOfProdDomain]
   exact continuous_swap.continuousAt
 
-/-- Near `(u.1, f u)`, the joint implicit function solves `f (z, ψ (z, w)) = w`. -/
+/-- Near {lean}`(u.1, f u)`, the joint implicit function solves $`f (z, \psi (z, w)) = w`. -/
 theorem eventually_apply_jointImplicitFunctionOfProdDomain
     (dfu : HasStrictFDerivAt f f'u u) (if₂u : (f'u ∘L .inr 𝕜 E₁ E₂).IsInvertible) :
     ∀ᶠ p in 𝓝 (u.1, f u), f (p.1, dfu.jointImplicitFunctionOfProdDomain if₂u p) = p.2 := by
@@ -159,7 +170,8 @@ theorem eventually_apply_jointImplicitFunctionOfProdDomain
   rw [jointImplicitFunctionOfProdDomain_def, ← hp.2]
   exact hp.1
 
-/-- Near `u`, the joint implicit function inverts `v ↦ f (z, v)`: `ψ (z, f (z, v)) = v`. -/
+/-- Near {lean}`u`, the joint implicit function inverts $`v \mapsto f (z, v)`:
+$`\psi (z, f (z, v)) = v`. -/
 theorem eventually_jointImplicitFunctionOfProdDomain_apply
     (dfu : HasStrictFDerivAt f f'u u) (if₂u : (f'u ∘L .inr 𝕜 E₁ E₂).IsInvertible) :
     ∀ᶠ v in 𝓝 u, dfu.jointImplicitFunctionOfProdDomain if₂u (v.1, f v) = v.2 := by
@@ -170,15 +182,15 @@ theorem eventually_jointImplicitFunctionOfProdDomain_apply
   rw [jointImplicitFunctionOfProdDomain_def]
   exact congrArg Prod.snd hv
 
-/-- The joint implicit function takes the value `u.2` at `(u.1, f u)`. -/
+/-- The joint implicit function takes the value {lean}`u.2` at {lean}`(u.1, f u)`. -/
 @[simp]
 theorem jointImplicitFunctionOfProdDomain_apply_self
     (dfu : HasStrictFDerivAt f f'u u) (if₂u : (f'u ∘L .inr 𝕜 E₁ E₂).IsInvertible) :
     dfu.jointImplicitFunctionOfProdDomain if₂u (u.1, f u) = u.2 :=
   (dfu.eventually_jointImplicitFunctionOfProdDomain_apply if₂u).self_of_nhds
 
-/-- **Local uniqueness of solutions.** For `(z, v)` near `u` and `w` near `f u`, the equation
-`f (z, v) = w` holds exactly when `v = ψ (z, w)`. -/
+/-- *Local uniqueness of solutions.* For $`(z, v)` near {lean}`u` and $`w` near {lean}`f u`, the
+equation $`f(z, v) = w` holds exactly when $`v = \psi (z, w)`. -/
 theorem eventually_apply_eq_iff_jointImplicitFunctionOfProdDomain
     (dfu : HasStrictFDerivAt f f'u u) (if₂u : (f'u ∘L .inr 𝕜 E₁ E₂).IsInvertible) :
     ∀ᶠ q in 𝓝 (u, f u),
@@ -195,8 +207,9 @@ theorem eventually_apply_eq_iff_jointImplicitFunctionOfProdDomain
   · intro h
     simpa [h] using hr
 
-/-- **Local uniqueness of the joint implicit function**, left-inverse form: a function `φ` with
-`φ (z, f (z, v)) = v` for `(z, v)` near `u` agrees with `ψ` near `(u.1, f u)`. -/
+/-- *Local uniqueness of the joint implicit function*, left-inverse form: a function {lean}`φ` with
+$`\varphi (z, f (z, v)) = v` for $`(z, v)` near {lean}`u` agrees with $`\psi` near
+{lean}`(u.1, f u)`. -/
 theorem eventuallyEq_jointImplicitFunctionOfProdDomain
     (dfu : HasStrictFDerivAt f f'u u) (if₂u : (f'u ∘L .inr 𝕜 E₁ E₂).IsInvertible)
     {φ : E₁ × F → E₂} (hφ : ∀ᶠ v in 𝓝 u, φ (v.1, f v) = v.2) :
@@ -212,10 +225,10 @@ theorem eventuallyEq_jointImplicitFunctionOfProdDomain
   rw [jointImplicitFunctionOfProdDomain_def]
   exact congrArg Prod.snd hp
 
-/-- **Local uniqueness of the joint implicit function**, right-inverse form within a set: a
-function `φ`, continuous within `s` at `(u.1, f u)` with value `u.2` there and with
-`f (z, φ (z, w)) = w` for `(z, w)` in `s` near `(u.1, f u)`, agrees with `ψ` on `s` near
-`(u.1, f u)`. -/
+/-- *Local uniqueness of the joint implicit function*, right-inverse form within a set: a function
+{lean}`φ`, continuous within {lean}`s` at {lean}`(u.1, f u)` with value {lean}`u.2` there and with
+$`f (z, \varphi (z, w)) = w` for $`(z, w)` in {lean}`s` near {lean}`(u.1, f u)`, agrees with $`\psi`
+on {lean}`s` near {lean}`(u.1, f u)`. -/
 theorem eventuallyEq_jointImplicitFunctionOfProdDomain_of_continuousWithinAt
     (dfu : HasStrictFDerivAt f f'u u) (if₂u : (f'u ∘L .inr 𝕜 E₁ E₂).IsInvertible)
     {φ : E₁ × F → E₂} {s : Set (E₁ × F)} (hφc : ContinuousWithinAt φ s (u.1, f u))
@@ -228,9 +241,9 @@ theorem eventuallyEq_jointImplicitFunctionOfProdDomain_of_continuousWithinAt
     (dfu.eventually_apply_eq_iff_jointImplicitFunctionOfProdDomain if₂u), hφ] with p hp hφp
   exact (hp.1 hφp).symm
 
-/-- **Local uniqueness of the joint implicit function**, right-inverse form: a function `φ`,
-continuous at `(u.1, f u)` with value `u.2` there and with `f (z, φ (z, w)) = w` near
-`(u.1, f u)`, agrees with `ψ` near `(u.1, f u)`. -/
+/-- *Local uniqueness of the joint implicit function*, right-inverse form: a function {lean}`φ`,
+continuous at {lean}`(u.1, f u)` with value {lean}`u.2` there and with $`f (z, \varphi (z, w)) = w`
+near {lean}`(u.1, f u)`, agrees with $`\psi` near {lean}`(u.1, f u)`. -/
 theorem eventuallyEq_jointImplicitFunctionOfProdDomain_of_continuousAt
     (dfu : HasStrictFDerivAt f f'u u) (if₂u : (f'u ∘L .inr 𝕜 E₁ E₂).IsInvertible)
     {φ : E₁ × F → E₂} (hφc : ContinuousAt φ (u.1, f u)) (hφu : φ (u.1, f u) = u.2)
@@ -240,7 +253,7 @@ theorem eventuallyEq_jointImplicitFunctionOfProdDomain_of_continuousAt
   exact dfu.eventuallyEq_jointImplicitFunctionOfProdDomain_of_continuousWithinAt if₂u
     hφc.continuousWithinAt hφu hφ
 
-/-- The joint implicit function is strictly differentiable at `(u.1, f u)`, with derivative
+/-- The joint implicit function is strictly differentiable at {lean}`(u.1, f u)`, with derivative
 `(z, w) ↦ ∂₂f(u)⁻¹ (w - ∂₁f(u) z)`. -/
 theorem hasStrictFDerivAt_jointImplicitFunctionOfProdDomain
     (dfu : HasStrictFDerivAt f f'u u) (if₂u : (f'u ∘L .inr 𝕜 E₁ E₂).IsInvertible) :
@@ -297,10 +310,11 @@ theorem analyticAt_jointImplicitFunctionOfProdDomain (dfu : HasStrictFDerivAt f 
   rw [jointImplicitFunctionOfProdDomain_eq_comp]
   exact analyticAt_snd.comp (h.comp_of_eq (analyticAt_snd.prod analyticAt_fst) rfl)
 
-/-- For any neighbourhood `S ∈ 𝓝 u`, there exist neighbourhoods `U ∈ 𝓝 u` with `U ⊆ S` and
-`V ∈ 𝓝 (u.1, f u)` on which `p ↦ (p.1, ψ p)` (where `ψ` is the joint implicit function) maps
-`V` into `U` (`Set.MapsTo`), `q ↦ (q.1, f q)` and `p ↦ (p.1, ψ p)` are mutually inverse
-(`Set.InvOn`), and `q ↦ (q.1, f q)` forms a bijection from `U` to `V` (`Set.BijOn`). -/
+/-- For any neighbourhood {lean}`S ∈ 𝓝 u`, there exist neighbourhoods $`U \in \mathcal{N} u` with
+$`U \subseteq S` and `V ∈ 𝓝 (u.1, f u)` on which `p ↦ (p.1, ψ p)` (where $`\psi` is the joint
+implicit function) maps $`V` into $`U` ({name}`Set.MapsTo`), `q ↦ (q.1, f q)` and `p ↦ (p.1, ψ p)`
+are mutually inverse ({name}`Set.InvOn`), and `q ↦ (q.1, f q)` forms a bijection from $`U` to $`V`
+({name}`Set.BijOn`). -/
 theorem exists_nhds_bijOn_jointImplicitFunctionOfProdDomain
     (dfu : HasStrictFDerivAt f f'u u) (if₂u : (f'u ∘L .inr 𝕜 E₁ E₂).IsInvertible)
     {S : Set (E₁ × E₂)} (hS : S ∈ 𝓝 u) :
@@ -354,11 +368,14 @@ end NontriviallyNormedField
 
 namespace TauCeti
 
-/-- **Pullback identity for a local inverse** (DLMF 2.4.20). If `w, T : E × 𝕜 → 𝕜` satisfy
-`T (α, w (α, t)) = t` near `(α₀, t₀)` and the vertical slices `t ↦ w (α, t)` (at `t`) and
-`s ↦ T (α, s)` (at `w (α, t)`) are differentiable for `(α, t)` near `(α₀, t₀)`, then for any
-amplitude `q : E × 𝕜 → 𝕜`, the transformed amplitude `f u = q (u.1, T u) * ∂T/∂u (u)` satisfies
-`f (α, w (α, t)) * ∂w/∂t (α, t) = q (α, t)` near `(α₀, t₀)`. -/
+/-- *Pullback identity for a local inverse* (DLMF 2.4.20). If
+$`w, T : E \times \mathbb{k} \to \mathbb{k}` satisfy $`T (\alpha, w (\alpha, t)) = t` near
+$`(\alpha_0, t_0)` and the vertical slices $`t \mapsto w (\alpha, t)` (at $`t`) and
+$`s \mapsto T (\alpha, s)` (at $`w (\alpha, t)`) are differentiable for $`(\alpha, t)` near
+$`(\alpha_0, t_0)`, then for any amplitude $`q : E \times \mathbb{k} \to \mathbb{k}`, the
+transformed amplitude `f u = q (u.1, T u) * ∂T/∂u (u)` satisfies
+$`f(\alpha, w(\alpha, t)) \cdot \partial w/\partial t(\alpha, t) = q(\alpha, t)` near
+$`(\alpha_0, t_0)`. -/
 theorem eventually_mul_deriv_snd_eq {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [TopologicalSpace E]
     {w T : E × 𝕜 → 𝕜} (q : E × 𝕜 → 𝕜) {α₀ : E} {t₀ : 𝕜}
     (hw : ∀ᶠ x in 𝓝 (α₀, t₀), DifferentiableAt 𝕜 (fun t => w (x.1, t)) x.2)
@@ -381,12 +398,16 @@ end TauCeti
 
 namespace AnalyticAt
 
-/-- **Analytic inverse coordinate and transformed amplitude** (DLMF 2.4.20). Given a coordinate
-`w : E × 𝕜 → 𝕜` analytic at `(α₀, t₀)` with `∂w/∂t (α₀, t₀) ≠ 0` and an amplitude `q : E × 𝕜 → 𝕜`
-analytic at `(α₀, t₀)` (over complete normed spaces `E, 𝕜`), there exist analytic functions `T` and
-`f` at `(α₀, w (α₀, t₀))` such that `T(α₀, w(α₀, t₀)) = t₀`, `w(α, T(α, u)) = u` and
-`f(α, u) = q(α, T(α, u)) ∂T/∂u (α, u)` near `(α₀, w (α₀, t₀))`, while `T(α, w(α, t)) = t` and
-`f(α, w(α, t)) ∂w/∂t (α, t) = q(α, t)` near `(α₀, t₀)`. -/
+/-- *Analytic inverse coordinate and transformed amplitude* (DLMF 2.4.20). Given a coordinate
+$`w : E \times \mathbb{k} \to \mathbb{k}` analytic at $`(\alpha_0, t_0)` with
+$`\partial w/\partial t (\alpha_0, t_0) \ne 0` and an amplitude
+$`q : E \times \mathbb{k} \to \mathbb{k}` analytic at $`(\alpha_0, t_0)` (over complete normed
+spaces $`E, \mathbb{k}`), there exist analytic functions $`T` and $`f` at {lean}`(α₀, w (α₀, t₀))`
+such that $`T(\alpha_0, w(\alpha_0, t_0)) = t_0`, $`w(\alpha, T(\alpha, u)) = u` and
+$`f(\alpha, u) = q(\alpha, T(\alpha, u)) \partial T/\partial u (\alpha, u)` near
+{lean}`(α₀, w (α₀, t₀))`, while $`T(\alpha, w(\alpha, t)) = t` and
+$`f(\alpha, w(\alpha, t)) \partial w/\partial t (\alpha, t) = q(\alpha, t)` near $`(\alpha_0, t_0)`.
+-/
 theorem exists_analyticAt_mul_deriv_eq {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
     [CompleteSpace 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
     {w q : E × 𝕜 → 𝕜} {α₀ : E} {t₀ : 𝕜}
@@ -428,7 +449,7 @@ variable {𝕜 : Type*} [RCLike 𝕜]
   {E₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace 𝕜 E₂] [CompleteSpace E₂]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
 
-/-- The joint implicit function of a `C^n` equation is `C^n`. -/
+/-- The joint implicit function of a $`C^n` equation is $`C^n`. -/
 theorem HasStrictFDerivAt.contDiffAt_jointImplicitFunctionOfProdDomain {u : E₁ × E₂}
     {f : E₁ × E₂ → F} {f'u : E₁ × E₂ →L[𝕜] F} (dfu : HasStrictFDerivAt f f'u u)
     (if₂u : (f'u ∘L .inr 𝕜 E₁ E₂).IsInvertible) {n : WithTop ℕ∞} (hf : ContDiffAt 𝕜 n f u) :

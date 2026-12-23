@@ -11,6 +11,8 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 
+set_option doc.verso true
+
 /-!
 # The weighted radial Hardy inequality
 
@@ -21,7 +23,7 @@ the origin. This is the radial estimate in the stability calculation for cones.
 
 ## References
 
-* O. Chodosh, *Introduction to minimal surfaces*, Proposition 26.1.
+* O. Chodosh, _Introduction to minimal surfaces_, Proposition 26.1.
 -/
 
 public section

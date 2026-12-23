@@ -7,51 +7,58 @@ module
 
 public import TauCeti.Analysis.Calculus.ContDiff.SymbolClass.Global
 import TauCeti.Data.ENNReal.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Semiclassical symbol classes `S^m_δ`
+# Semiclassical symbol classes $`S^m_{\delta}`
 
-A semiclassical family of symbols is a map `a : ℝ → E → F`, `h ↦ a h`, of which only the members
-`a h` with `h` in a set `I` of parameters matter; typically `I` is a subset of `(0, 1]` accumulating
-at `0`, and no measurability or continuity in `h` is asked. For a real order `m` and a type
-`0 ≤ δ < 1`, the family lies in `S^m_δ` (`TauCeti.IsSemiclassicalSymbol I δ m a`) when each
-member is smooth and
+A semiclassical family of symbols is a map $`a : \mathbb{R} \to E \to F`, $`h \mapsto a h`, of which
+only the members $`a(h)` with $`h` in a set $`I` of parameters matter; typically $`I` is a subset of
+$`(0, 1]` accumulating at $`0`, and no measurability or continuity in $`h` is asked. For a real
+order $`m` and a type $`0 \le \delta < 1`, the family lies in $`S^m_{\delta}`
+({forward_lean}`TauCeti.IsSemiclassicalSymbol I δ m a`) when each member is smooth and
 
-`h ^ (δ k) ⟨ξ⟩ ^ (k - m) ‖D^k (a h)(ξ)‖`, `⟨ξ⟩ = (1 + ‖ξ‖ ^ 2) ^ (1 / 2)`,
+$`h^{\delta k} \langle\xi\rangle^{k - m} \|D^k (a(h))(\xi)\|`,
+$`\langle\xi\rangle = (1 + \|\xi\|^2)^{1 / 2}`,
 
-is bounded uniformly in `h ∈ I` and `ξ` for every degree `k`: each derivative may cost a factor
-`h ^ (-δ)`. The suprema are the seminorms `TauCeti.semiclassicalSymbolSeminorm I δ m k a`, the
-`h ^ (δ k)`-weighted suprema over `h ∈ I` of the symbol seminorms `TauCeti.symbolSeminorm` of the
-members. A member may vary on the frequency scale `h ^ (-δ)`, as the moving bump
-`ξ ↦ φ (h ^ (-δ) • (ξ - ω))` does; the type `δ = 0` is the case of families bounded in `S^m`, such
-as the rescalings `h ↦ a (h • ·)` of a symbol `a` of order `m ≥ 0` that enter semiclassical
-quantization.
+is bounded uniformly in $`h \in I` and $`\xi` for every degree $`k`: each derivative may cost a
+factor $`h^{-\delta}`. The suprema are the seminorms
+{forward_lean}`TauCeti.semiclassicalSymbolSeminorm I δ m k a`, the $`h^{\delta k}`-weighted suprema
+over $`h \in I` of the symbol seminorms {name}`TauCeti.symbolSeminorm` of the members. A member may
+vary on the frequency scale $`h^{-\delta}`, as the moving bump
+$`\xi \mapsto \varphi (h^{-\delta} \cdot (\xi - \omega))` does; the type $`\delta = 0` is the case
+of families bounded in $`S^m`, such as the rescalings $`h \mapsto a (h \cdot \cdot)` of a symbol
+$`a` of order $`m \ge 0` that enter semiclassical quantization.
 
 ## Main results
 
-* `TauCeti.isSemiclassicalSymbol_iff`: the class in terms of explicit constants `C_k`;
-* `TauCeti.semiclassicalSymbolSeminorm_antitone`, `TauCeti.IsSemiclassicalSymbol.mono_order`:
-  `S^m_δ ⊆ S^n_δ` for `m ≤ n`, over any set of parameters;
-* `TauCeti.IsSemiclassicalSymbol.mono`: `S^m_δ ⊆ S^n_ε` for `m ≤ n` and `δ ≤ ε`, for parameters in
-  `(0, 1]`;
-* `TauCeti.IsSemiclassicalSymbol.iteratedFDeriv`: a derivative of degree `r` maps `S^m_δ` to
-  `h ^ (-δ r) S^(m - r)_δ`;
-* `TauCeti.semiclassicalSymbolSeminorm_bilinear_le`, `TauCeti.IsSemiclassicalSymbol.bilinear`:
-  for a continuous bilinear map `B`, `(a, b) ↦ B (a h ·) (b h ·)` maps `S^m_δ × S^n_δ` to
-  `S^(m + n)_δ`, continuously; in particular pointwise products add orders
-  (`TauCeti.IsSemiclassicalSymbol.mul`);
-* `TauCeti.IsGlobalSymbol.isSemiclassicalSymbol_const`: a symbol of order `m` independent of `h`
-  lies in every `S^m_δ` with `δ ≥ 0`, over parameters in `[0, 1]`;
-* `TauCeti.semiclassicalSymbolSeminorm_comp_smul_le`,
-  `TauCeti.IsGlobalSymbol.isSemiclassicalSymbol_comp_smul`: the rescaled family
-  `h ↦ a (h • ·)` of a symbol of order `m ≥ 0` lies in `S^m_0`, with seminorms no larger than
-  those of `a`.
+* {forward}`TauCeti.isSemiclassicalSymbol_iff`: the class in terms of explicit constants $`C_k`;
+* {forward}`TauCeti.semiclassicalSymbolSeminorm_antitone`,
+  {forward}`TauCeti.IsSemiclassicalSymbol.mono_order`: $`S^m_{\delta} \subseteq S^n_{\delta}` for
+  $`m \le n`, over any set of parameters;
+* {forward}`TauCeti.IsSemiclassicalSymbol.mono`: $`S^m_{\delta} \subseteq S^n_{\varepsilon}` for
+  $`m \le n` and $`\delta \le \varepsilon`, for parameters in $`(0, 1]`;
+* {forward}`TauCeti.IsSemiclassicalSymbol.iteratedFDeriv`: a derivative of degree $`r` maps
+  $`S^m_{\delta}` to $`h^{-\delta r} S^{m - r}_{\delta}`;
+* {forward}`TauCeti.semiclassicalSymbolSeminorm_bilinear_le`,
+  {forward}`TauCeti.IsSemiclassicalSymbol.bilinear`: for a continuous bilinear map $`B`,
+  $`(a, b) \mapsto B(a(h, \cdot), b(h, \cdot))` maps $`S^m_{\delta} \times S^n_{\delta}` to
+  $`S^{m + n}_{\delta}`, continuously; in particular pointwise products add orders
+  ({forward}`TauCeti.IsSemiclassicalSymbol.mul`);
+* {forward}`TauCeti.IsGlobalSymbol.isSemiclassicalSymbol_const`: a symbol of order $`m` independent
+  of $`h` lies in every $`S^m_{\delta}` with $`\delta \ge 0`, over parameters in $`[0, 1]`;
+* {forward}`TauCeti.semiclassicalSymbolSeminorm_comp_smul_le`,
+  {forward}`TauCeti.IsGlobalSymbol.isSemiclassicalSymbol_comp_smul`: the rescaled family
+  $`h \mapsto a (h \cdot \cdot)` of a symbol of order $`m \ge 0` lies in $`S^m_0`, with seminorms no
+  larger than those of $`a`.
 
 ## References
 
-* P. D. Nelson and A. Venkatesh, *The orbit method and analysis of automorphic forms*,
+* P. D. Nelson and A. Venkatesh, _The orbit method and analysis of automorphic forms_,
   Acta Math. 226 (2021), Definition 4.3 and §§4.4–4.5.
-* M. Zworski, *Semiclassical Analysis*, Graduate Studies in Mathematics 138, AMS (2012), §4.4.
+* M. Zworski, _Semiclassical Analysis_, Graduate Studies in Mathematics 138, AMS (2012), §4.4.
 -/
 
 public section
@@ -65,13 +72,14 @@ variable {E F G V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAdd
   [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G] [NormedAddCommGroup V]
   [NormedSpace ℝ V]
 
-/-- The **semiclassical symbol seminorm** `sup_{h ∈ I} h ^ (δ k) ‖a h‖_{m,k}` of a family of
-symbols `a` over the set `I` of parameters, where `‖·‖_{m,k}` is `TauCeti.symbolSeminorm`.
+/-- The *semiclassical symbol seminorm* $`\sup_{h \in I} h^{\delta k} \|a h\|_{m,k}` of a family of
+symbols {lean}`a` over the set {lean}`I` of parameters, where $`\|\cdot\|_{m,k}` is
+{name}`TauCeti.symbolSeminorm`.
 
-The weight `h ^ (δ k)` is `Real.rpow`, clipped at `0` by `ENNReal.ofReal`: when `δ k ≠ 0`, it
-vanishes at `h = 0` and may vanish for `h < 0`, so such members are effectively unconstrained. The
-seminorm is meant for `I ⊆ Ioi 0`; for `δ = 0` the weight is identically `1`, which is why the
-rescaling results allow `I ⊆ Icc (-1) 1`. -/
+The weight $`h^{\delta k}` is {name}`Real.rpow`, clipped at $`0` by {name}`ENNReal.ofReal`: when
+$`\delta k \ne 0`, it vanishes at $`h = 0` and may vanish for $`h < 0`, so such members are
+effectively unconstrained. The seminorm is meant for {lean}`I ⊆ Ioi 0`; for $`\delta = 0` the weight
+is identically $`1`, which is why the rescaling results allow {lean}`I ⊆ Icc (-1) 1`. -/
 noncomputable def semiclassicalSymbolSeminorm (I : Set ℝ) (δ m : ℝ) (k : ℕ) (a : ℝ → E → F) :
     ℝ≥0∞ :=
   ⨆ h ∈ I, ENNReal.ofReal (h ^ (δ * k)) * symbolSeminorm m k (a h)
@@ -88,8 +96,9 @@ theorem semiclassicalSymbolSeminorm_le_iff {c : ℝ≥0∞} :
       ∀ h ∈ I, ENNReal.ofReal (h ^ (δ * k)) * symbolSeminorm m k (a h) ≤ c :=
   iSup₂_le_iff
 
-/-- A pointwise bound `h ^ (δ k) ⟨ξ⟩ ^ (k - m) ‖D^k (a h)(ξ)‖ ≤ C` for every `h ∈ I` and every `ξ`
-bounds the seminorm `sup_{h ∈ I} h ^ (δ k) ‖a h‖_{m,k}` by `C`. -/
+/-- A pointwise bound $`h^{\delta k} \langle\xi\rangle^{k - m} \|D^k (a(h))(\xi)\| \le C` for every
+$`h \in I` and every $`\xi` bounds the seminorm $`\sup_{h \in I} h^{\delta k} \|a h\|_{m,k}` by
+{lean}`C`. -/
 theorem semiclassicalSymbolSeminorm_le_ofReal {C : ℝ}
     (hC : ∀ h ∈ I, ∀ ξ, h ^ (δ * k) * ((1 + ‖ξ‖ ^ 2) ^ ((k - m) / 2) *
       ‖iteratedFDeriv ℝ k (a h) ξ‖) ≤ C) :
@@ -105,7 +114,7 @@ theorem semiclassicalSymbolSeminorm_le_ofReal {C : ℝ}
         ≤ ENNReal.ofReal (h ^ (δ * k)) * ENNReal.ofReal (C / h ^ (δ * k)) := by gcongr
       _ = ENNReal.ofReal C := by rw [← ENNReal.ofReal_mul ht.le, mul_div_cancel₀ _ ht.ne']
 
-/-- A finite semiclassical seminorm bounds the seminorm of each member `a h` with `h > 0`. -/
+/-- A finite semiclassical seminorm bounds the seminorm of each member {lean}`a h` with $`h > 0`. -/
 theorem symbolSeminorm_ne_top_of_semiclassicalSymbolSeminorm_ne_top {h : ℝ} (hh : h ∈ I)
     (h0 : 0 < h) (hfin : semiclassicalSymbolSeminorm I δ m k a ≠ ⊤) :
     symbolSeminorm m k (a h) ≠ ⊤ := fun htop ↦ by
@@ -132,7 +141,7 @@ theorem semiclassicalSymbolSeminorm_neg (I : Set ℝ) (δ m : ℝ) (k : ℕ) (a 
     semiclassicalSymbolSeminorm I δ m k (-a) = semiclassicalSymbolSeminorm I δ m k a := by
   simp only [semiclassicalSymbolSeminorm, Pi.neg_apply, symbolSeminorm_neg]
 
-/-- The seminorms are subadditive on families of `C^k` maps. -/
+/-- The seminorms are subadditive on families of $`C^k` maps. -/
 theorem semiclassicalSymbolSeminorm_add_le {a₁ a₂ : ℝ → E → F}
     (h₁ : ∀ h ∈ I, ContDiff ℝ k (a₁ h)) (h₂ : ∀ h ∈ I, ContDiff ℝ k (a₂ h)) :
     semiclassicalSymbolSeminorm I δ m k (a₁ + a₂) ≤
@@ -146,7 +155,7 @@ theorem semiclassicalSymbolSeminorm_add_le {a₁ a₂ : ℝ → E → F}
         exact add_le_add (ofReal_mul_symbolSeminorm_le_semiclassicalSymbolSeminorm hh)
           (ofReal_mul_symbolSeminorm_le_semiclassicalSymbolSeminorm hh)
 
-/-- The seminorms are absolutely homogeneous on families of `C^k` maps. -/
+/-- The seminorms are absolutely homogeneous on families of $`C^k` maps. -/
 theorem semiclassicalSymbolSeminorm_const_smul {𝕜 : Type*} [NormedField 𝕜] [NormedAlgebra ℝ 𝕜]
     [NormedSpace 𝕜 F] [IsScalarTower ℝ 𝕜 F] (c : 𝕜) (ha : ∀ h ∈ I, ContDiff ℝ k (a h)) :
     semiclassicalSymbolSeminorm I δ m k (fun h ξ ↦ c • a h ξ) =
@@ -155,14 +164,15 @@ theorem semiclassicalSymbolSeminorm_const_smul {𝕜 : Type*} [NormedField 𝕜]
   refine iSup_congr fun h ↦ iSup_congr fun hh ↦ ?_
   rw [symbolSeminorm_const_smul c (ha h hh), mul_left_comm]
 
-/-- **Raising the order lowers the seminorms**, over any set of parameters. -/
+/-- *Raising the order lowers the seminorms*, over any set of parameters. -/
 theorem semiclassicalSymbolSeminorm_antitone (I : Set ℝ) (δ : ℝ) (k : ℕ) (a : ℝ → E → F) :
     Antitone fun m : ℝ ↦ semiclassicalSymbolSeminorm I δ m k a := fun _ _ hmn ↦
   semiclassicalSymbolSeminorm_le_iff.2 fun h hh ↦
     (mul_le_mul' le_rfl (symbolSeminorm_antitone k (a h) hmn)).trans
       (ofReal_mul_symbolSeminorm_le_semiclassicalSymbolSeminorm hh)
 
-/-- For parameters in `(0, 1]`, raising the order `m` and the type `δ` lowers the seminorms. -/
+/-- For parameters in $`(0, 1]`, raising the order {lean}`m` and the type {lean}`δ` lowers the
+seminorms. -/
 theorem semiclassicalSymbolSeminorm_le_of_le (hI : I ⊆ Ioc 0 1) (hm : m ≤ n) (hδ : δ ≤ ε) :
     semiclassicalSymbolSeminorm I ε n k a ≤ semiclassicalSymbolSeminorm I δ m k a := by
   refine le_trans ?_ (semiclassicalSymbolSeminorm_antitone I δ k a hm)
@@ -172,9 +182,10 @@ theorem semiclassicalSymbolSeminorm_le_of_le (hI : I ⊆ Ioc 0 1) (hm : m ≤ n)
   exact mul_le_mul' (ENNReal.ofReal_le_ofReal (Real.rpow_le_rpow_of_exponent_ge h0 h1
     (mul_le_mul_of_nonneg_right hδ (Nat.cast_nonneg k)))) le_rfl
 
-/-- **The Leibniz bound, uniformly in the parameter.** For a continuous bilinear map `B` and
-families of `C^k` maps over positive parameters, the seminorm of order `m + n`, type `δ` and degree
-`k` of `h ↦ B (a h ·) (b h ·)` is at most `‖B‖ ∑_{i ≤ k} (k choose i) ‖a‖_{δ,m,i} ‖b‖_{δ,n,k-i}`. -/
+/-- *The Leibniz bound, uniformly in the parameter.* For a continuous bilinear map {lean}`B` and
+families of $`C^k` maps over positive parameters, the seminorm of order $`m + n`, type {lean}`δ` and
+degree {lean}`k` of $`h \mapsto B(a(h, \cdot), b(h, \cdot))` is at most
+$`\|B\| \sum_{i \le k} \binom{k}{i} \|a\|_{\delta,m,i} \|b\|_{\delta,n,k-i}`. -/
 theorem semiclassicalSymbolSeminorm_bilinear_le (hI : I ⊆ Ioi 0) (B : F →L[ℝ] G →L[ℝ] V)
     (ha : ∀ h ∈ I, ContDiff ℝ k (a h)) (hb : ∀ h ∈ I, ContDiff ℝ k (b h)) :
     semiclassicalSymbolSeminorm I δ (m + n) k (fun h ξ ↦ B (a h ξ) (b h ξ)) ≤
@@ -207,16 +218,17 @@ theorem semiclassicalSymbolSeminorm_bilinear_le (hI : I ⊆ Ioi 0) (B : F →L[�
         · exact ofReal_mul_symbolSeminorm_le_semiclassicalSymbolSeminorm hh
         · exact ofReal_mul_symbolSeminorm_le_semiclassicalSymbolSeminorm hh
 
-/-! ### The classes `S^m_δ` -/
+/-! ### The classes $`S^m_{\delta}` -/
 
-/-- A family `a : ℝ → E → F` is a **semiclassical symbol of order `m` and type `δ`** over the set
-`I` of parameters, `a ∈ S^m_δ`, if every member `a h`, `h ∈ I`, is smooth and every seminorm
-`sup_{h ∈ I} h ^ (δ k) ‖a h‖_{m,k}` is finite.
+/-- A family $`a : \mathbb{R} \to E \to F` is a *semiclassical symbol of order {lean}`m` and type
+{lean}`δ`* over the set {lean}`I` of parameters, $`a \in S^m_{\delta}`, if every member $`a(h)`,
+$`h \in I`, is smooth and every seminorm $`\sup_{h \in I} h^{\delta k} \|a h\|_{m,k}` is finite.
 
-The weight `h ^ (δ k)` is `Real.rpow`: when `δ k ≠ 0`, it vanishes at `h = 0` and for `h < 0` it
-has the sign of `cos (δ k π)`, so the seminorm bounds on members with `h ≤ 0` are not meaningful
-(their smoothness is still required). The class is meant for `I ⊆ Ioi 0`. For `δ = 0` the weight
-is identically `1`, which is why the rescaling results allow `I ⊆ Icc (-1) 1`. -/
+The weight $`h^{\delta k}` is {name}`Real.rpow`: when $`\delta k \ne 0`, it vanishes at $`h = 0` and
+for $`h < 0` it has the sign of $`\cos(\delta(k, \pi))`, so the seminorm bounds on members with
+$`h \le 0` are not meaningful (their smoothness is still required). The class is meant for
+{lean}`I ⊆ Ioi 0`. For $`\delta = 0` the weight is identically $`1`, which is why the rescaling
+results allow {lean}`I ⊆ Icc (-1) 1`. -/
 def IsSemiclassicalSymbol (I : Set ℝ) (δ m : ℝ) (a : ℝ → E → F) : Prop :=
   (∀ h ∈ I, ContDiff ℝ ∞ (a h)) ∧ ∀ k : ℕ, semiclassicalSymbolSeminorm I δ m k a ≠ ⊤
 
@@ -225,8 +237,9 @@ theorem isSemiclassicalSymbol_def :
       (∀ h ∈ I, ContDiff ℝ ∞ (a h)) ∧ ∀ k : ℕ, semiclassicalSymbolSeminorm I δ m k a ≠ ⊤ :=
   Iff.rfl
 
-/-- Over positive parameters, a family lies in `S^m_δ` exactly when its members are smooth and
-satisfy `h ^ (δ k) ‖D^k (a h)(ξ)‖ ≤ C_k ⟨ξ⟩ ^ (m - k)` with constants `C_k` independent of `h`. -/
+/-- Over positive parameters, a family lies in $`S^m_{\delta}` exactly when its members are smooth
+and satisfy $`h^{\delta k} \|D^k (a(h))(\xi)\| \le C_k \langle\xi\rangle^{m - k}` with constants
+$`C_k` independent of $`h`. -/
 theorem isSemiclassicalSymbol_iff (hI : I ⊆ Ioi 0) :
     IsSemiclassicalSymbol I δ m a ↔ (∀ h ∈ I, ContDiff ℝ ∞ (a h)) ∧
       ∀ k : ℕ, ∃ C, ∀ h ∈ I, ∀ ξ,
@@ -268,31 +281,34 @@ theorem semiclassicalSymbolSeminorm_ne_top (ha : IsSemiclassicalSymbol I δ m a)
     semiclassicalSymbolSeminorm I δ m k a ≠ ⊤ :=
   ha.2 k
 
-/-- Each member `a h` with `h > 0` of a family in `S^m_δ` is a symbol of order `m`. -/
+/-- Each member {lean}`a h` with $`h > 0` of a family in $`S^m_{\delta}` is a symbol of order
+{lean}`m`. -/
 theorem isGlobalSymbol (ha : IsSemiclassicalSymbol I δ m a) {h : ℝ} (hh : h ∈ I) (h0 : 0 < h) :
     IsGlobalSymbol m (a h) :=
   isGlobalSymbol_def.2 ⟨ha.1 h hh, fun k ↦
     symbolSeminorm_ne_top_of_semiclassicalSymbolSeminorm_ne_top hh h0 (ha.2 k)⟩
 
-/-- Restricting the parameters to a subset preserves `S^m_δ`. -/
+/-- Restricting the parameters to a subset preserves $`S^m_{\delta}`. -/
 theorem subset (ha : IsSemiclassicalSymbol I δ m a) (hJI : J ⊆ I) :
     IsSemiclassicalSymbol J δ m a :=
   ⟨fun h hh ↦ ha.1 h (hJI hh), fun k ↦
     ne_top_of_le_ne_top (ha.2 k) (semiclassicalSymbolSeminorm_mono hJI)⟩
 
-/-- **Inclusion in the order**: `S^m_δ ⊆ S^n_δ` when `m ≤ n`, over any set of parameters. -/
+/-- *Inclusion in the order*: $`S^m_{\delta} \subseteq S^n_{\delta}` when $`m \le n`, over any set
+of parameters. -/
 theorem mono_order (ha : IsSemiclassicalSymbol I δ m a) (hm : m ≤ n) :
     IsSemiclassicalSymbol I δ n a :=
   ⟨ha.1, fun k ↦ ne_top_of_le_ne_top (ha.2 k) (semiclassicalSymbolSeminorm_antitone I δ k a hm)⟩
 
-/-- **Inclusion**: for parameters in `(0, 1]`, `S^m_δ ⊆ S^n_ε` when `m ≤ n` and `δ ≤ ε`. -/
+/-- *Inclusion*: for parameters in $`(0, 1]`, $`S^m_{\delta} \subseteq S^n_{\varepsilon}` when
+$`m \le n` and $`\delta \le \varepsilon`. -/
 theorem mono (ha : IsSemiclassicalSymbol I δ m a) (hI : I ⊆ Ioc 0 1) (hm : m ≤ n) (hδ : δ ≤ ε) :
     IsSemiclassicalSymbol I ε n a :=
   ⟨ha.1, fun k ↦ ne_top_of_le_ne_top (ha.2 k) (semiclassicalSymbolSeminorm_le_of_le hI hm hδ)⟩
 
-/-- **Derivatives cost `h ^ (-δ)` each**: over positive parameters, the `r`-th derivative of a
-family in `S^m_δ` lies in `h ^ (-δ r) S^(m - r)_δ`, that is,
-`h ↦ h ^ (δ r) • D^r (a h)` lies in `S^(m - r)_δ`. -/
+/-- *Derivatives cost $`h^{-\delta}` each*: over positive parameters, the {lean}`r`-th derivative of
+a family in $`S^m_{\delta}` lies in $`h^{-\delta r} S^{m - r}_{\delta}`, that is,
+$`h \mapsto h^{\delta r} \cdot D^r (a(h))` lies in $`S^{m - r}_{\delta}`. -/
 theorem iteratedFDeriv (ha : IsSemiclassicalSymbol I δ m a) (hI : I ⊆ Ioi 0) (r : ℕ) :
     IsSemiclassicalSymbol I δ (m - r) fun h ξ ↦ h ^ (δ * r) • iteratedFDeriv ℝ r (a h) ξ := by
   refine ⟨fun h hh ↦ ((ha.1 h hh).iteratedFDeriv_right (by simp)).const_smul _, fun k ↦ ?_⟩
@@ -305,8 +321,9 @@ theorem iteratedFDeriv (ha : IsSemiclassicalSymbol I δ m a) (hI : I ⊆ Ioi 0) 
   push_cast
   ring_nf
 
-/-- **Products add orders**: over positive parameters, for a continuous bilinear map `B`, if
-`a ∈ S^m_δ` and `b ∈ S^n_δ`, then `h ↦ B (a h ·) (b h ·)` lies in `S^(m + n)_δ`. -/
+/-- *Products add orders*: over positive parameters, for a continuous bilinear map {lean}`B`, if
+$`a \in S^m_{\delta}` and $`b \in S^n_{\delta}`, then $`h \mapsto B(a(h, \cdot), b(h, \cdot))` lies
+in $`S^{m + n}_{\delta}`. -/
 theorem bilinear (ha : IsSemiclassicalSymbol I δ m a) (hb : IsSemiclassicalSymbol I δ n b)
     (hI : I ⊆ Ioi 0) (B : F →L[ℝ] G →L[ℝ] V) :
     IsSemiclassicalSymbol I δ (m + n) fun h ξ ↦ B (a h ξ) (b h ξ) := by
@@ -316,7 +333,7 @@ theorem bilinear (ha : IsSemiclassicalSymbol I δ m a) (hb : IsSemiclassicalSymb
     (semiclassicalSymbolSeminorm_bilinear_le hI B (fun h hh ↦ (ha.1 h hh).of_le (by simp))
       (fun h hh ↦ (hb.1 h hh).of_le (by simp)))
 
-/-- The zero family lies in every `S^m_δ`. -/
+/-- The zero family lies in every $`S^m_{\delta}`. -/
 theorem zero : IsSemiclassicalSymbol I δ m (0 : ℝ → E → F) :=
   ⟨fun _ _ ↦ contDiff_const, fun k ↦ by simp⟩
 
@@ -337,7 +354,8 @@ theorem sub {a₁ a₂ : ℝ → E → F} (h₁ : IsSemiclassicalSymbol I δ m a
 
 end IsSemiclassicalSymbol
 
-/-- A constant family lies in `S^0_δ`, over any set of parameters and for any type `δ`. -/
+/-- A constant family lies in $`S^0_{\delta}`, over any set of parameters and for any type
+{lean}`δ`. -/
 theorem isSemiclassicalSymbol_const (c : F) : IsSemiclassicalSymbol I δ 0 fun _ (_ : E) ↦ c := by
   refine ⟨fun _ _ ↦ contDiff_const, fun k ↦ ne_top_of_le_ne_top (eNorm_ne_top (x := c))
     (semiclassicalSymbolSeminorm_le_iff.2 fun h _ ↦ ?_)⟩
@@ -348,15 +366,16 @@ theorem isSemiclassicalSymbol_const (c : F) : IsSemiclassicalSymbol I δ 0 fun _
 
 namespace IsSemiclassicalSymbol
 
-/-- Over positive parameters, scalar multiples of a family in `S^n_δ` by a scalar family in
-`S^m_δ` lie in `S^(m + n)_δ`. -/
+/-- Over positive parameters, scalar multiples of a family in $`S^n_{\delta}` by a scalar family in
+$`S^m_{\delta}` lie in $`S^{m + n}_{\delta}`. -/
 theorem smul {𝕜 : Type*} [NormedField 𝕜] [NormedAlgebra ℝ 𝕜] [NormedSpace 𝕜 F]
     [IsScalarTower ℝ 𝕜 F] {c : ℝ → E → 𝕜} (hc : IsSemiclassicalSymbol I δ m c)
     (ha : IsSemiclassicalSymbol I δ n a) (hI : I ⊆ Ioi 0) :
     IsSemiclassicalSymbol I δ (m + n) fun h ξ ↦ c h ξ • a h ξ :=
   hc.bilinear ha hI (ContinuousLinearMap.lsmul ℝ 𝕜)
 
-/-- A constant multiple of a family in `S^m_δ` lies in `S^m_δ`, over any set of parameters. -/
+/-- A constant multiple of a family in $`S^m_{\delta}` lies in $`S^m_{\delta}`, over any set of
+parameters. -/
 theorem const_smul {𝕜 : Type*} [NormedField 𝕜] [NormedAlgebra ℝ 𝕜] [NormedSpace 𝕜 F]
     [IsScalarTower ℝ 𝕜 F] (ha : IsSemiclassicalSymbol I δ m a) (c : 𝕜) :
     IsSemiclassicalSymbol I δ m fun h ξ ↦ c • a h ξ :=
@@ -364,8 +383,8 @@ theorem const_smul {𝕜 : Type*} [NormedField 𝕜] [NormedAlgebra ℝ 𝕜] [N
     rw [semiclassicalSymbolSeminorm_const_smul c fun h hh ↦ (ha.1 h hh).of_le (by simp)]
     exact ENNReal.mul_ne_top eNorm_ne_top (ha.2 k)⟩
 
-/-- Over positive parameters, pointwise products of families in `S^m_δ` and `S^n_δ` lie in
-`S^(m + n)_δ`. -/
+/-- Over positive parameters, pointwise products of families in $`S^m_{\delta}` and $`S^n_{\delta}`
+lie in $`S^{m + n}_{\delta}`. -/
 theorem mul {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] {a b : ℝ → E → A}
     (ha : IsSemiclassicalSymbol I δ m a) (hb : IsSemiclassicalSymbol I δ n b) (hI : I ⊆ Ioi 0) :
     IsSemiclassicalSymbol I δ (m + n) fun h ξ ↦ a h ξ * b h ξ :=
@@ -373,8 +392,8 @@ theorem mul {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] {a b : ℝ → E �
 
 end IsSemiclassicalSymbol
 
-/-- A symbol of order `m` that does not depend on the parameter lies in every `S^m_δ`, `δ ≥ 0`,
-over parameters in `[0, 1]`. -/
+/-- A symbol of order {lean}`m` that does not depend on the parameter lies in every $`S^m_{\delta}`,
+$`\delta \ge 0`, over parameters in $`[0, 1]`. -/
 theorem IsGlobalSymbol.isSemiclassicalSymbol_const {a : E → F} (ha : IsGlobalSymbol m a)
     (hI : I ⊆ Icc 0 1) (hδ : 0 ≤ δ) : IsSemiclassicalSymbol I δ m fun _ ↦ a := by
   refine ⟨fun _ _ ↦ ha.contDiff, fun k ↦ ne_top_of_le_ne_top (ha.symbolSeminorm_ne_top k)
@@ -383,16 +402,17 @@ theorem IsGlobalSymbol.isSemiclassicalSymbol_const {a : E → F} (ha : IsGlobalS
   refine mul_le_of_le_one_left (by positivity) (ENNReal.ofReal_le_one.2 ?_)
   exact Real.rpow_le_one h0 h1 (by positivity)
 
-/-- **Rescaling is uniformly bounded on `S^m` for `m ≥ 0`.** For parameters with `|h| ≤ 1`, the
-rescaled family `h ↦ a (h • ·)` has `S^m_0` seminorms no larger than the `S^m` seminorms of `a`. -/
+/-- *Rescaling is uniformly bounded on $`S^m` for $`m \ge 0`.* For parameters with $`|h| \le 1`, the
+rescaled family $`h \mapsto a (h \cdot \cdot)` has $`S^m_0` seminorms no larger than the $`S^m`
+seminorms of {lean}`a`. -/
 theorem semiclassicalSymbolSeminorm_comp_smul_le (hm : 0 ≤ m) (hI : I ⊆ Icc (-1) 1) (k : ℕ)
     (a : E → F) :
     semiclassicalSymbolSeminorm I 0 m k (fun h ξ ↦ a (h • ξ)) ≤ symbolSeminorm m k a :=
   semiclassicalSymbolSeminorm_le_iff.2 fun _ hh ↦ by
     simpa using symbolSeminorm_comp_smul_le hm (abs_le.2 (hI hh)) k a
 
-/-- The rescaled family `h ↦ a (h • ·)` of a symbol `a` of order `m ≥ 0`, over parameters with
-`|h| ≤ 1`, lies in `S^m_0`. -/
+/-- The rescaled family $`h \mapsto a (h \cdot \cdot)` of a symbol {lean}`a` of order $`m \ge 0`,
+over parameters with $`|h| \le 1`, lies in $`S^m_0`. -/
 theorem IsGlobalSymbol.isSemiclassicalSymbol_comp_smul {a : E → F} (ha : IsGlobalSymbol m a)
     (hm : 0 ≤ m) (hI : I ⊆ Icc (-1) 1) : IsSemiclassicalSymbol I 0 m fun h ξ ↦ a (h • ξ) :=
   ⟨fun h _ ↦ ha.contDiff.comp (contDiff_const_smul h), fun k ↦

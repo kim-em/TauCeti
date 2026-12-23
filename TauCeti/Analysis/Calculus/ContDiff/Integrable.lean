@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 import Mathlib.MeasureTheory.Integral.IntegrableOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability of dominated iterated derivatives
@@ -15,11 +18,11 @@ import Mathlib.MeasureTheory.Integral.IntegrableOn
 If the iterated derivatives of a smooth function have integrable envelopes, uniformly on unit
 translates, each derivative below the available differentiability order is continuously
 differentiable and integrable, and its first derivative has an integrable envelope on unit
-translates (`ContDiff.iteratedFDeriv_dominated`). These properties supply the analytic data for
-repeated differentiation under the integral sign.
+translates ({forward}`ContDiff.iteratedFDeriv_dominated`). These properties supply the analytic data
+for repeated differentiation under the integral sign.
 
-The iterated derivatives of a function that is `Cᵐ` on an open set are almost everywhere strongly
-measurable there, up to order `m` (`ContDiffOn.aestronglyMeasurable_iteratedFDeriv`).
+The iterated derivatives of a function that is $`C^m` on an open set are almost everywhere strongly
+measurable there, up to order $`m` ({forward}`ContDiffOn.aestronglyMeasurable_iteratedFDeriv`).
 -/
 
 public section
@@ -31,9 +34,9 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [MeasurableSpace E] [OpensMeasurableSpace E]
   {μ : Measure E} {N : ℕ∞} {f : E → F}
 
-/-- If a `C^N` function has integrable envelopes for its iterated derivatives on unit translates,
-then each derivative of order `n` with `n + 1 ≤ N` is `C¹` and integrable, and its first derivative
-has an integrable envelope on unit translates. -/
+/-- If a $`C^N` function has integrable envelopes for its iterated derivatives on unit translates,
+then each derivative of order {lean}`n` with $`n + 1 \le N` is $`C^1` and integrable, and its first
+derivative has an integrable envelope on unit translates. -/
 theorem ContDiff.iteratedFDeriv_dominated (hf : ContDiff 𝕜 N f)
     (hfφ : ∀ n : ℕ, n ≤ N → ∃ φ : E → ℝ, Integrable φ μ ∧
       ∀ z h, ‖h‖ ≤ 1 → ‖iteratedFDeriv 𝕜 n f (z + h)‖ ≤ φ z) {n : ℕ} (hn : (n + 1 : ℕ) ≤ N) :
@@ -51,8 +54,8 @@ theorem ContDiff.iteratedFDeriv_dominated (hf : ContDiff 𝕜 N f)
   · rw [norm_fderiv_iteratedFDeriv]
     exact hfφ₁ z h hh
 
-/-- The iterated derivatives, up to order `m`, of a function that is `Cᵐ` on an open set `s` are
-almost everywhere strongly measurable on `s`. -/
+/-- The iterated derivatives, up to order {lean}`m`, of a function that is $`C^m` on an open set
+{lean}`s` are almost everywhere strongly measurable on {lean}`s`. -/
 theorem ContDiffOn.aestronglyMeasurable_iteratedFDeriv {s : Set E} {m l : ℕ}
     (hf : ContDiffOn 𝕜 m f s) (hs : IsOpen s) (hl : l ≤ m) :
     AEStronglyMeasurable (iteratedFDeriv 𝕜 l f) (μ.restrict s) :=

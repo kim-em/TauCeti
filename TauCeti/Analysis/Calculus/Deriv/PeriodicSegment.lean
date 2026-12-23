@@ -15,15 +15,19 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 import Mathlib.Topology.Instances.Real.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic curves do not lie in a line
 
-A periodic curve `χ : ℝ → F` in a real normed space whose derivative vanishes nowhere is not
-contained in any affine line (`Function.Periodic.exists_notMem_affineSpan_pair`), and in particular
-in no segment (`Function.Periodic.exists_notMem_segment`). On the line through `a` and `b` the
-curve is `a + (f / ‖b - a‖) • (b - a)` for a real coordinate `f`, which is periodic and so attains
-its maximum, where its derivative and with it the derivative of `χ` vanish.
+A periodic curve $`\chi : \mathbb{R} \to F` in a real normed space whose derivative vanishes nowhere
+is not contained in any affine line ({forward}`Function.Periodic.exists_notMem_affineSpan_pair`),
+and in particular in no segment ({forward}`Function.Periodic.exists_notMem_segment`). On the line
+through $`a` and $`b` the curve is $`a + (f / \|b - a\|) \cdot (b - a)` for a real coordinate $`f`,
+which is periodic and so attains its maximum, where its derivative and with it the derivative of
+$`\chi` vanish.
 -/
 
 public section

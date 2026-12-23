@@ -13,27 +13,31 @@ import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Escaping profiles
 
-For every sequence `S` of reals there are smooth compactly supported functions `φₙ` on `ℝ` with
-`∫ φₙ² = 1` and `∫ φₙ'² → 0`, with pairwise disjoint supports, and with `φₙ` supported in
-`[Sₙ, ∞)` (or in `(-∞, Sₙ]`). In `W^{1,2}(ℝ)` they form a bounded sequence escaping to `+∞` (or
-`-∞`) whose terms stay `√2` apart in `L²` while their derivatives tend to `0`. Multiplied by a
-fixed vector they are the escaping approximate kernels which show that a trajectory operator
-`u ↦ u' + A u` with a degenerate limit is not Fredholm.
+For every sequence $`S` of reals there are smooth compactly supported functions $`\varphi_n` on
+$`\mathbb{R}` with $`\int \varphi_n^2 = 1` and $`\int \varphi_n'^2 \to 0`, with pairwise disjoint
+supports, and with $`\varphi_n` supported in $`[S_n, \infty)` (or in $`(-\infty, S_n]`). In
+$`W^{1,2}(\mathbb{R})` they form a bounded sequence escaping to $`+\infty` (or $`-\infty`) whose
+terms stay $`\sqrt{2}` apart in $`L^2` while their derivatives tend to $`0`. Multiplied by a fixed
+vector they are the escaping approximate kernels which show that a trajectory operator
+$`u \mapsto u' + A u` with a degenerate limit is not Fredholm.
 
-The profiles are `φₙ(s) = ((n + 1) ∫ ψ²)^(-1/2) ψ((s - cₙ) / (n + 1))` for a smooth bump `ψ`
-supported in `(-1, 1)`, with centres `cₙ` far enough out that the windows `|s - cₙ| < n + 1` are
-pairwise disjoint and lie beyond `Sₙ`. Dilating by `n + 1` keeps `∫ φₙ² = 1` and divides
-`∫ φₙ'²` by `(n + 1)²`.
+The profiles are $`\varphi_n(s) = ((n + 1) \int \psi^2)^{-1/2} \psi((s - c_n) / (n + 1))` for a
+smooth bump $`\psi` supported in $`(-1, 1)`, with centres $`c_n` far enough out that the windows
+$`|s - c_n| < n + 1` are pairwise disjoint and lie beyond $`S_n`. Dilating by $`n + 1` keeps
+$`\int \varphi_n^2 = 1` and divides $`\int \varphi_n'^2` by $`(n + 1)^2`.
 
 ## Main results
 
-* `TauCeti.exists_seq_contDiff_hasCompactSupport_escaping_atTop` and
-  `TauCeti.exists_seq_contDiff_hasCompactSupport_escaping_atBot`: the escaping profiles at `+∞`
-  and at `-∞`.
+* {forward}`TauCeti.exists_seq_contDiff_hasCompactSupport_escaping_atTop` and
+  {forward}`TauCeti.exists_seq_contDiff_hasCompactSupport_escaping_atBot`: the escaping profiles at
+  $`+\infty` and at $`-\infty`.
 -/
 
 public section
@@ -45,7 +49,8 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- The smooth bump `ψ` on `ℝ`, equal to `1` on `[-1/2, 1/2]` and supported in `(-1, 1)`. -/
+/-- The smooth bump $`\psi` on $`\mathbb{R}`, equal to $`1` on $`[-1/2, 1/2]` and supported in
+$`(-1, 1)`. -/
 private def bump : ContDiffBump (0 : ℝ) := ⟨1 / 2, 1, by norm_num, by norm_num⟩
 
 private theorem bump_ne_zero {t : ℝ} (ht : bump t ≠ 0) : |t| < 1 := by
@@ -63,14 +68,14 @@ private theorem integral_bump_sq_pos : 0 < ∫ t, bump t ^ 2 := by
   rw [hsupp, Real.volume_ball]
   norm_num
 
-/-- Translating by `c` and dilating by `r > 0` multiplies the integral by `r`. -/
+/-- Translating by {lean}`c` and dilating by $`r > 0` multiplies the integral by {lean}`r`. -/
 private theorem integral_comp_sub_div (g : ℝ → ℝ) (c : ℝ) {r : ℝ} (hr : 0 < r) :
     ∫ s, g ((s - c) / r) = r * ∫ t, g t := by
   rw [integral_sub_right_eq_self (μ := volume) (fun s ↦ g (s / r)) c, Measure.integral_comp_div,
     abs_of_pos hr, smul_eq_mul]
 
-/-- The profile `s ↦ (r a)^(-1/2) ψ((s - c) / r)`, where `a = ∫ ψ²`, normalized to have unit `L²`
-norm and supported in `(c - r, c + r)`. -/
+/-- The profile $`s \mapsto (r a)^{-1/2} \psi((s - c) / r)`, where $`a = \int \psi^2`, normalized to
+have unit $`L^2` norm and supported in $`(c - r, c + r)`. -/
 private def profile (c r s : ℝ) : ℝ :=
   (√(r * ∫ t, bump t ^ 2))⁻¹ * bump ((s - c) / r)
 
@@ -117,8 +122,8 @@ private theorem integral_deriv_profile_sq {c r : ℝ} (hr : 0 < r) :
     integral_comp_sub_div (fun t ↦ deriv bump t ^ 2) c hr, Real.sq_sqrt (by positivity)]
   field_simp
 
-/-- The windows `|t - (aₙ + n + 1)| < n + 1`, that is `aₙ < t < aₙ + 2 (n + 1)`, are pairwise
-disjoint when each `aₙ` lies beyond the window of every `aₘ` with `m < n`. -/
+/-- The windows $`|t - (a_n + n + 1)| < n + 1`, that is $`a_n < t < a_n + 2 (n + 1)`, are pairwise
+disjoint when each $`a_n` lies beyond the window of every $`a_m` with $`m < n`. -/
 private theorem le_abs_sub_of_abs_sub_lt {a : ℕ → ℝ}
     (ha : ∀ m n, m < n → a m + 2 * ((m : ℝ) + 1) ≤ a n) {m n : ℕ} (hmn : m ≠ n) {t : ℝ}
     (ht : |t - (a m + (m + 1))| < m + 1) : (n : ℝ) + 1 ≤ |t - (a n + (n + 1))| := by
@@ -132,8 +137,8 @@ private theorem le_abs_sub_of_abs_sub_lt {a : ℕ → ℝ}
     left
     linarith
 
-/-- Any sequence `S` is dominated in absolute value by a sequence `a` whose windows
-`(aₙ, aₙ + 2 (n + 1))` are pairwise disjoint. -/
+/-- Any sequence {lean}`S` is dominated in absolute value by a sequence $`a` whose windows
+$`(a_n, a_n + 2 (n + 1))` are pairwise disjoint. -/
 private theorem exists_abs_le_and_add_two_mul_le (S : ℕ → ℝ) :
     ∃ a : ℕ → ℝ, (∀ n, |S n| ≤ a n) ∧ ∀ m n, m < n → a m + 2 * ((m : ℝ) + 1) ≤ a n := by
   refine ⟨fun n ↦ ∑ k ∈ Finset.range n, (2 * ((k : ℝ) + 1) + |S k|) + |S n|,
@@ -145,7 +150,7 @@ private theorem exists_abs_le_and_add_two_mul_le (S : ℕ → ℝ) :
   dsimp only
   linarith
 
-/-- Profiles on the windows `|s - cₙ| < n + 1` have pairwise disjoint supports when the windows
+/-- Profiles on the windows $`|s - c_n| < n + 1` have pairwise disjoint supports when the windows
 are pairwise disjoint. -/
 private theorem profile_mul_profile_eq_zero {c : ℕ → ℝ}
     (hdisj : ∀ m n, m ≠ n → ∀ s, |s - c m| < m + 1 → (n : ℝ) + 1 ≤ |s - c n|) {m n : ℕ}
@@ -158,7 +163,7 @@ private theorem profile_mul_profile_eq_zero {c : ℕ → ℝ}
   rw [abs_of_pos (by positivity : (0 : ℝ) < n + 1)] at h4
   linarith
 
-/-- The profiles on the windows `|s - cₙ| < n + 1` have `∫ φₙ'² → 0`. -/
+/-- The profiles on the windows $`|s - c_n| < n + 1` have $`\int \varphi_n'^2 \to 0`. -/
 private theorem tendsto_integral_deriv_profile_sq (c : ℕ → ℝ) :
     Tendsto (fun n : ℕ ↦ ∫ s, deriv (profile (c n) (n + 1)) s ^ 2) atTop (𝓝 0) := by
   have h (n : ℕ) : ∫ s, deriv (profile (c n) (n + 1)) s ^ 2 =
@@ -167,10 +172,11 @@ private theorem tendsto_integral_deriv_profile_sq (c : ℕ → ℝ) :
   simpa [h] using (tendsto_one_div_add_atTop_nhds_zero_nat.pow 2).const_mul
     ((∫ t, deriv bump t ^ 2) / ∫ t, bump t ^ 2)
 
-/-- **Escaping profiles at `+∞`.** For every sequence `S`, there are smooth compactly supported
-functions `φₙ` on `ℝ` with `∫ φₙ² = 1` and `∫ φₙ'² → 0`, each supported in `[Sₙ, ∞)`, with pairwise
-disjoint supports. In `W^{1,2}(ℝ)` they form a bounded sequence escaping to `+∞` whose terms stay
-`√2` apart in `L²` while their derivatives tend to `0`. -/
+/-- *Escaping profiles at $`+\infty`.* For every sequence {lean}`S`, there are smooth compactly
+supported functions $`\varphi_n` on $`\mathbb{R}` with $`\int \varphi_n^2 = 1` and
+$`\int \varphi_n'^2 \to 0`, each supported in $`[S_n, \infty)`, with pairwise disjoint supports. In
+$`W^{1,2}(\mathbb{R})` they form a bounded sequence escaping to $`+\infty` whose terms stay
+$`\sqrt{2}` apart in $`L^2` while their derivatives tend to $`0`. -/
 theorem exists_seq_contDiff_hasCompactSupport_escaping_atTop (S : ℕ → ℝ) :
     ∃ φ : ℕ → ℝ → ℝ, (∀ n, ContDiff ℝ (⊤ : ℕ∞) (φ n)) ∧ (∀ n, HasCompactSupport (φ n)) ∧
       (∀ n, ∫ s, φ n s ^ 2 = 1) ∧ Tendsto (fun n ↦ ∫ s, deriv (φ n) s ^ 2) atTop (𝓝 0) ∧
@@ -185,9 +191,9 @@ theorem exists_seq_contDiff_hasCompactSupport_escaping_atTop (S : ℕ → ℝ) :
   rw [abs_of_pos (by positivity : (0 : ℝ) < n + 1), abs_lt] at h
   linarith [le_abs_self (S n), haS n]
 
-/-- **Escaping profiles at `-∞`.** For every sequence `S`, there are smooth compactly supported
-functions `φₙ` on `ℝ` with `∫ φₙ² = 1` and `∫ φₙ'² → 0`, each supported in `(-∞, Sₙ]`, with
-pairwise disjoint supports. -/
+/-- *Escaping profiles at $`-\infty`.* For every sequence {lean}`S`, there are smooth compactly
+supported functions $`\varphi_n` on $`\mathbb{R}` with $`\int \varphi_n^2 = 1` and
+$`\int \varphi_n'^2 \to 0`, each supported in $`(-\infty, S_n]`, with pairwise disjoint supports. -/
 theorem exists_seq_contDiff_hasCompactSupport_escaping_atBot (S : ℕ → ℝ) :
     ∃ φ : ℕ → ℝ → ℝ, (∀ n, ContDiff ℝ (⊤ : ℕ∞) (φ n)) ∧ (∀ n, HasCompactSupport (φ n)) ∧
       (∀ n, ∫ s, φ n s ^ 2 = 1) ∧ Tendsto (fun n ↦ ∫ s, deriv (φ n) s ^ 2) atTop (𝓝 0) ∧

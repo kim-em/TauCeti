@@ -9,18 +9,21 @@ public import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On
 public import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Gluing
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Order.Interval.Set.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Polygonal curves are piecewise `C¹`
+# Polygonal curves are piecewise $`C^1`
 
-A polygonal curve (`TauCeti.IsPolygonalOnInterval`) is affine on each cell of a finite
+A polygonal curve ({name}`TauCeti.IsPolygonalOnInterval`) is affine on each cell of a finite
 subdivision of its parameter interval. Taking the interior subdivision points as breakpoints, it
-is therefore piecewise `C¹`: every closed interval with no breakpoint in its interior lies in a
+is therefore piecewise $`C^1`: every closed interval with no breakpoint in its interior lies in a
 single cell, where the curve is affine.
 
 ## Main results
 
-* `TauCeti.IsPolygonalOnInterval.isPiecewiseC1On`: a polygonal curve is piecewise `C¹`.
+* {forward}`TauCeti.IsPolygonalOnInterval.isPiecewiseC1On`: a polygonal curve is piecewise $`C^1`.
 -/
 
 public section
@@ -29,7 +32,7 @@ open Set
 
 namespace TauCeti
 
-/-- **A polygonal curve is piecewise `C¹`**, with the interior points of its subdivision as
+/-- *A polygonal curve is piecewise $`C^1`*, with the interior points of its subdivision as
 breakpoints. -/
 theorem IsPolygonalOnInterval.isPiecewiseC1On {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {f : ℝ → E} {a b : ℝ} (h : IsPolygonalOnInterval f a b) :

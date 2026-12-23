@@ -10,35 +10,39 @@ public import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Topology.Algebra.Order.Floor
 import Mathlib.Topology.MetricSpace.Contracting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed points of maps of Volterra type on continuous paths
 
-Let `X` be a nonempty complete metric space. A map `Φ` of `C([a, b], X)` into itself is of Volterra
-type if the value of `Φ y` at time `t` depends on `y` only through its past, in the quantitative
-sense that
+Let $`X` be a nonempty complete metric space. A map $`\Phi` of $`C([a, b], X)` into itself is of
+Volterra type if the value of $`\Phi y` at time $`t` depends on $`y` only through its past, in the
+quantitative sense that
 
-`dist (Φ y t) (Φ z t) ^ m ≤ K ∫ₐᵗ dist (y s) (z s) ^ m ds`
+$`\operatorname{dist}(\Phi(y)(t), \Phi(z)(t))^m \le K \int_a^t \operatorname{dist}(y(s), z(s))^m \, ds`
 
-for some exponent `m ≥ 1` and some constant `K`. This file proves that such a map has exactly one
-fixed point. Neither `K` nor the length of the interval has to be small, because some iterate of
-`Φ` is a contraction.
+for some exponent $`m \ge 1` and some constant $`K`. This file proves that such a map has exactly
+one fixed point. Neither $`K` nor the length of the interval has to be small, because some iterate
+of $`\Phi` is a contraction.
 
-The exponent `m = 1` is the case of an integral equation with a Lipschitz nonlinearity. The exponent
-`m = 2` occurs for parabolic equations, in which the energy estimate bounds the square of the
-solution by the time integral of the square of the forcing.
+The exponent $`m = 1` is the case of an integral equation with a Lipschitz nonlinearity. The
+exponent $`m = 2` occurs for parabolic equations, in which the energy estimate bounds the square of
+the solution by the time integral of the square of the forcing.
 
 The proof adapts the Picard–Lindelöf argument of Mathlib,
-`ODE.FunSpace.dist_iterate_next_apply_le` and `ODE.FunSpace.exists_contractingWith_iterate_next` in
-`Mathlib/Analysis/ODE/PicardLindelof.lean`, from the Picard iteration of an ODE to an arbitrary map
-of Volterra type.
+{name (scope := "Mathlib.Analysis.ODE.PicardLindelof")}`ODE.FunSpace.dist_iterate_next_apply_le` and
+{name (scope := "Mathlib.Analysis.ODE.PicardLindelof")}`ODE.FunSpace.exists_contractingWith_iterate_next`
+in {module -checked}`Mathlib.Analysis.ODE.PicardLindelof`, from the Picard iteration of an ODE to an
+arbitrary map of Volterra type.
 
 ## Main declarations
 
-* `ContinuousMap.dist_iterate_apply_pow_le_of_dist_pow_le_integral`: the `n`-th iterate of a map of
-  Volterra type moves two paths by at most `(K (t - a)) ^ n / n!` times their distance.
-* `ContinuousMap.existsUnique_isFixedPt_of_dist_pow_le_integral`: a map of Volterra type has exactly
-  one fixed point.
+* {forward}`ContinuousMap.dist_iterate_apply_pow_le_of_dist_pow_le_integral`: the $`n`-th iterate of
+  a map of Volterra type moves two paths by at most $`(K (t - a))^n / n!` times their distance.
+* {forward}`ContinuousMap.existsUnique_isFixedPt_of_dist_pow_le_integral`: a map of Volterra type
+  has exactly one fixed point.
 -/
 
 public section
@@ -51,9 +55,10 @@ namespace ContinuousMap
 variable {X : Type*} [MetricSpace X] {a b K : ℝ} {m : ℕ} (hab : a ≤ b)
   {Φ : C(Icc a b, X) → C(Icc a b, X)}
 
-/-- The `n`-th iterate of a map of Volterra type moves two paths at time `t`, in the `m`-th power of
-the distance, by at most `(K (t - a)) ^ n / n!` times the `m`-th power of their distance. This is
-the bound behind `ContinuousMap.existsUnique_isFixedPt_of_dist_pow_le_integral`. -/
+/-- The {lean}`n`-th iterate of a map of Volterra type moves two paths at time {lean}`t`, in the
+{lean}`m`-th power of the distance, by at most $`(K (t - a))^n / n!` times the {lean}`m`-th power of
+their distance. This is the bound behind
+{forward}`ContinuousMap.existsUnique_isFixedPt_of_dist_pow_le_integral`. -/
 theorem dist_iterate_apply_pow_le_of_dist_pow_le_integral (hK : 0 ≤ K)
     (hΦ : ∀ (y z : C(Icc a b, X)) (t : Icc a b), dist (Φ y t) (Φ z t) ^ m ≤
       K * ∫ s in a..t, dist (IccExtend hab y s) (IccExtend hab z s) ^ m)
@@ -82,11 +87,12 @@ theorem dist_iterate_apply_pow_le_of_dist_pow_le_integral (hK : 0 ≤ K)
           field_simp
           ring
 
-/-- **Maps of Volterra type have exactly one fixed point.** Let `X` be a complete nonempty metric
-space, and let `Φ` map `C([a, b], X)` into itself. If
-`dist (Φ y t) (Φ z t) ^ m ≤ K ∫ₐᵗ dist (y s) (z s) ^ m ds` for all paths `y`, `z` and all
-`t ∈ [a, b]`, where `m ≥ 1`, then `Φ` has exactly one fixed point. The paths are extended to `ℝ` by
-their values at the endpoints, which does not change the integral. -/
+/-- *Maps of Volterra type have exactly one fixed point.* Let {lean}`X` be a complete nonempty
+metric space, and let {lean}`Φ` map $`C([a, b], X)` into itself. If
+$`\operatorname{dist}(\Phi(y)(t), \Phi(z)(t))^m \le K \int_a^t \operatorname{dist}(y(s), z(s))^m \, ds`
+for all paths $`y`, $`z` and all $`t \in [a, b]`, where $`m \ge 1`, then {lean}`Φ` has exactly one
+fixed point. The paths are extended to $`\mathbb{R}` by their values at the endpoints, which does
+not change the integral. -/
 theorem existsUnique_isFixedPt_of_dist_pow_le_integral [CompleteSpace X] [Nonempty X]
     (hm : m ≠ 0)
     (hΦ : ∀ (y z : C(Icc a b, X)) (t : Icc a b), dist (Φ y t) (Φ z t) ^ m ≤

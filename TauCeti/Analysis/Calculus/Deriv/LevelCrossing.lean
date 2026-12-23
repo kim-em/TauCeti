@@ -11,21 +11,25 @@ import TauCeti.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.Darboux
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crossing a scalar level
 
-Let `g : ℝ → ℝ` be continuous on `[a, b]`, and suppose that at every point of `[a, b]` where `g`
-takes the value `c` it is differentiable with positive derivative. Then `g` can cross the level
-`c` only upwards: once `g ≥ c`, it stays strictly above `c` at every later time of `[a, b]`
-(`TauCeti.lt_image_of_deriv_pos_boundary`), and once `g ≤ c`, it was strictly below `c` at every
-earlier time (`TauCeti.image_lt_of_deriv_pos_boundary`).
+Let $`g : \mathbb{R} \to \mathbb{R}` be continuous on $`[a, b]`, and suppose that at every point of
+$`[a, b]` where $`g` takes the value $`c` it is differentiable with positive derivative. Then $`g`
+can cross the level $`c` only upwards: once $`g \ge c`, it stays strictly above $`c` at every later
+time of $`[a, b]` ({forward}`TauCeti.lt_image_of_deriv_pos_boundary`), and once $`g \le c`, it was
+strictly below $`c` at every earlier time ({forward}`TauCeti.image_lt_of_deriv_pos_boundary`).
 
 No differentiability is assumed away from the level. The statements are the strict, one-level
-counterpart of Mathlib's fencing inequalities such as `image_le_of_deriv_right_lt_deriv_boundary`,
-which assume a derivative estimate at every point of `[a, b)`. They are what is needed to show
-that the trajectories of a vector field which crosses a hypersurface transversally in one
-direction cross it only in that direction.
+counterpart of Mathlib's fencing inequalities such as
+{name (scope := "Mathlib.Analysis.Calculus.MeanValue")}`image_le_of_deriv_right_lt_deriv_boundary`,
+which assume a derivative estimate at every point of $`[a, b)`. They are what is needed to show that
+the trajectories of a vector field which crosses a hypersurface transversally in one direction cross
+it only in that direction.
 
 A uniform derivative lower bound also gives a crossing inside an open interval for
 levels close to the value at an interior reference point. The absolute derivative version
@@ -33,15 +37,17 @@ allows either direction.
 
 ## Main results
 
-* `TauCeti.lt_image_of_deriv_pos_boundary`: if `c ≤ g a`, then `c < g t` for every `t ∈ (a, b]`.
-* `TauCeti.image_lt_of_deriv_pos_boundary`: if `g b ≤ c`, then `g t < c` for every `t ∈ [a, b)`.
-* `TauCeti.existsUnique_level_of_le_abs_deriv`: quantitative existence and uniqueness.
-* `TauCeti.surjective_of_le_abs_deriv`: a real function whose absolute derivative is bounded
-  below by a positive constant is surjective.
+* {forward}`TauCeti.lt_image_of_deriv_pos_boundary`: if $`c \le g a`, then $`c < g(t)` for every
+  $`t \in (a, b]`.
+* {forward}`TauCeti.image_lt_of_deriv_pos_boundary`: if $`g b \le c`, then $`g(t) < c` for every
+  $`t \in [a, b)`.
+* {forward}`TauCeti.existsUnique_level_of_le_abs_deriv`: quantitative existence and uniqueness.
+* {forward}`TauCeti.surjective_of_le_abs_deriv`: a real function whose absolute derivative is
+  bounded below by a positive constant is surjective.
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Theorem 46.1.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Theorem 46.1.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -54,9 +60,9 @@ variable {g g' : ℝ → ℝ} {a b c : ℝ}
 
 namespace TauCeti
 
-/-- **A level crossed with positive derivative is crossed only upwards.** Let `g` be continuous
-on `[a, b]`, with a positive derivative at every point of `[a, b]` where it takes the value `c`.
-If `c ≤ g a`, then `c < g t` for every `t ∈ (a, b]`. -/
+/-- *A level crossed with positive derivative is crossed only upwards.* Let {lean}`g` be continuous
+on $`[a, b]`, with a positive derivative at every point of $`[a, b]` where it takes the value
+{lean}`c`. If {lean}`c ≤ g a`, then {lean}`c < g t` for every $`t \in (a, b]`. -/
 theorem lt_image_of_deriv_pos_boundary (hg : ContinuousOn g (Icc a b))
     (hg' : ∀ t ∈ Icc a b, g t = c → HasDerivAt g (g' t) t ∧ 0 < g' t) (ha : c ≤ g a) :
     ∀ ⦃t⦄, t ∈ Ioc a b → c < g t := by
@@ -83,18 +89,18 @@ theorem lt_image_of_deriv_pos_boundary (hg : ContinuousOn g (Icc a b))
     (Ioo_mem_nhdsLT ht.1)).exists
   exact (heq ▸ hs).not_ge (hle ⟨hsab.1.le, hsab.2.le.trans ht.2⟩)
 
-/-- **A level crossed with positive derivative is crossed only upwards, looking backwards.** Let
-`g` be continuous on `[a, b]`, with a positive derivative at every point of `[a, b]` where it takes
-the value `c`. If `g b ≤ c`, then `g t < c` for every `t ∈ [a, b)`. -/
+/-- *A level crossed with positive derivative is crossed only upwards, looking backwards.* Let
+{lean}`g` be continuous on $`[a, b]`, with a positive derivative at every point of $`[a, b]` where
+it takes the value {lean}`c`. If {lean}`g b ≤ c`, then {lean}`g t < c` for every $`t \in [a, b)`. -/
 theorem image_lt_of_deriv_pos_boundary (hg : ContinuousOn g (Icc a b))
     (hg' : ∀ t ∈ Icc a b, g t = c → HasDerivAt g (g' t) t ∧ 0 < g' t) (hb : g b ≤ c) :
     ∀ ⦃t⦄, t ∈ Ico a b → g t < c := fun _ ht ↦ not_le.1 fun hct ↦
   (lt_image_of_deriv_pos_boundary (hg.mono (Icc_subset_Icc_left ht.1))
     (fun s hs ↦ hg' s (Icc_subset_Icc_left ht.1 hs)) hct ⟨ht.2, le_rfl⟩).not_ge hb
 
-/-- A positive derivative lower bound on `(a, b)` forces a unique crossing of each level
-whose distance from `F x₀` is less than the bound times the distance from `x₀` to the nearer
-endpoint. The strict bound forces `x₀` to lie in the interval. -/
+/-- A positive derivative lower bound on $`(a, b)` forces a unique crossing of each level whose
+distance from {lean}`F x₀` is less than the bound times the distance from {lean}`x₀` to the nearer
+endpoint. The strict bound forces {lean}`x₀` to lie in the interval. -/
 theorem existsUnique_level_of_le_deriv {F : ℝ → ℝ} {a b x₀ m c : ℝ}
     (hm : 0 < m)
     (hderiv : ∀ t ∈ Ioo a b, m ≤ deriv F t)

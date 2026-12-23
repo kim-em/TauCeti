@@ -15,65 +15,73 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict
 public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.UniformSpace.HeineCantor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short arcs of a regular curve are graphs over their chords
 
-Let `γ : ℝ → E` be a curve in a real normed space and let `a ≤ b` be parameters with
-`u = γ b - γ a ≠ 0`. Choose a continuous linear functional `φ` with `φ u = 1` and `‖φ‖ = ‖u‖⁻¹`.
-The affine coordinates `v ↦ (φ (v - γ a), (v - γ a) - φ (v - γ a) • u)` identify `E` with
-`ℝ × ker φ`, sending the chord from `γ a` to `γ b` onto the segment `[0, 1] × {0}`. If the velocity
-of `γ` stays close to the direction of the chord, say `‖(b - a) • γ' t - u‖ ≤ θ ‖u‖` for some
-`θ < 1`, then in these coordinates the arc `γ [a, b]` is the graph of a continuous function
-`g : ℝ → ker φ` over `[0, 1]`, which vanishes outside `(0, 1)` and satisfies
-`‖g ξ‖ ≤ 2θ / (1 - θ) · ‖u‖ · min ξ (1 - ξ)`
-(`TauCeti.exists_graph_over_chord_of_norm_smul_deriv_sub_sub_le`). The right-hand side is a
-multiple of the distance from the point `γ a + ξ • u` of the chord to its nearer end, so the arc
-stays inside a thin double cone around the chord, pinched at the two ends.
+Let $`\gamma : \mathbb{R} \to E` be a curve in a real normed space and let $`a \le b` be parameters
+with $`u = \gamma b - \gamma a \ne 0`. Choose a continuous linear functional $`\varphi` with
+$`\varphi u = 1` and $`\|\varphi\| = \|u\|^{-1}`. The affine coordinates
+$`v \mapsto (\varphi(v - \gamma(a)), (v - \gamma(a)) - \varphi(v - \gamma(a)) \cdot u)` identify
+$`E` with $`\mathbb{R} \times \ker \varphi`, sending the chord from $`\gamma a` to $`\gamma b` onto
+the segment $`[0, 1] \times \{0\}`. If the velocity of $`\gamma` stays close to the direction of the
+chord, say $`\|(b - a) \cdot \gamma' t - u\| \le \theta \|u\|` for some $`\theta < 1`, then in these
+coordinates the arc $`\gamma [a, b]` is the graph of a continuous function
+$`g : \mathbb{R} \to \ker \varphi` over $`[0, 1]`, which vanishes outside $`(0, 1)` and satisfies
+$`\|g \xi\| \le 2\theta / (1 - \theta) \cdot \|u\| \cdot \min \xi (1 - \xi)`
+({forward}`TauCeti.exists_graph_over_chord_of_norm_smul_deriv_sub_sub_le`). The right-hand side is a
+multiple of the distance from the point $`\gamma a + \xi \cdot u` of the chord to its nearer end, so
+the arc stays inside a thin double cone around the chord, pinched at the two ends.
 
-For a `C¹` curve with nowhere vanishing derivative, the velocity is uniformly close to the chord
-direction on all short enough parameter windows `[a, b]` with `a` in a compact interval
-(`ContDiff.exists_norm_smul_deriv_sub_sub_le`). So every short arc of such a curve is a graph over
-its chord, with an arbitrarily small constant in place of `2θ / (1 - θ)`
-(`ContDiff.exists_graph_over_chord`). This is the local description of a knot of class `C¹` near
-the edges of a fine inscribed polygon used to straighten the knot onto the polygon, as in Crowell
-and Fox, Appendix I: an ambient isotopy of `ℝ × ker φ` which is supported near the graph of `g` and
-moves it onto the zero section carries the arc onto the chord. In particular such a curve is
-strictly increasing along a continuous linear functional on every short parameter window, of a
-width that is uniform for starting parameters in a compact interval
-(`ContDiff.exists_strictMonoOn_dual_comp`). The same holds uniformly along a jointly `C¹` family
-`Γ t` of such curves, for the curves `u ↦ Γ (τ u) u` whose time `τ` stays in a compact interval and
-moves slowly with the parameter (`ContDiff.exists_strictMonoOn_dual_comp_uncurry`).
+For a $`C^1` curve with nowhere vanishing derivative, the velocity is uniformly close to the chord
+direction on all short enough parameter windows $`[a, b]` with $`a` in a compact interval
+({forward}`ContDiff.exists_norm_smul_deriv_sub_sub_le`). So every short arc of such a curve is a
+graph over its chord, with an arbitrarily small constant in place of $`2\theta / (1 - \theta)`
+({forward}`ContDiff.exists_graph_over_chord`). This is the local description of a knot of class
+$`C^1` near the edges of a fine inscribed polygon used to straighten the knot onto the polygon, as
+in Crowell and Fox, Appendix I: an ambient isotopy of $`\mathbb{R} \times \ker \varphi` which is
+supported near the graph of $`g` and moves it onto the zero section carries the arc onto the chord.
+In particular such a curve is strictly increasing along a continuous linear functional on every
+short parameter window, of a width that is uniform for starting parameters in a compact interval
+({forward}`ContDiff.exists_strictMonoOn_dual_comp`). The same holds uniformly along a jointly $`C^1`
+family $`\Gamma t` of such curves, for the curves $`u \mapsto \Gamma(\tau(u))(u)` whose time $`\tau`
+stays in a compact interval and moves slowly with the parameter
+({forward}`ContDiff.exists_strictMonoOn_dual_comp_uncurry`).
 
 The graph description comes from a general principle
-(`TauCeti.exists_continuousMap_comp_eq_of_norm_deriv_le_mul_deriv`): let a curve `t ↦ (x t, w t)`
-in `ℝ × W` have `x' > 0` and `‖w'‖ ≤ ε x'` on `[a, b]`, with `w` vanishing at both ends. Then `x`
-is a homeomorphism of `[a, b]` onto `[x a, x b]`, so `w = g ∘ x` on `[a, b]` for a continuous `g`
-vanishing outside `(x a, x b)`, and `‖g ξ‖ ≤ ε · min (ξ - x a) (x b - ξ)`. The bound is the fencing
-form of the mean value inequality, `‖w t - w s‖ ≤ ε (x t - x s)` for `s ≤ t`
-(`TauCeti.norm_sub_le_mul_sub_of_norm_deriv_le_mul_deriv`).
+({forward}`TauCeti.exists_continuousMap_comp_eq_of_norm_deriv_le_mul_deriv`): let a curve
+$`t \mapsto (x t, w t)` in $`\mathbb{R} \times W` have $`x' > 0` and $`\|w'\| \le \varepsilon x'` on
+$`[a, b]`, with $`w` vanishing at both ends. Then $`x` is a homeomorphism of $`[a, b]` onto
+$`[x(a), x(b)]`, so $`w = g \circ x` on $`[a, b]` for a continuous $`g` vanishing outside
+$`(x(a), x(b))`, and $`\|g \xi\| \le \varepsilon \cdot \min (\xi - x a) (x b - \xi)`. The bound is
+the fencing form of the mean value inequality, $`\|w t - w s\| \le \varepsilon (x t - x s)` for
+$`s \le t` ({forward}`TauCeti.norm_sub_le_mul_sub_of_norm_deriv_le_mul_deriv`).
 
 ## Main results
 
-* `TauCeti.norm_sub_le_mul_sub_of_norm_deriv_le_mul_deriv`: the mean value inequality relative to
-  a real function, `‖w t - w s‖ ≤ ε (x t - x s)` when `‖w'‖ ≤ ε x'`.
-* `TauCeti.exists_continuousMap_comp_eq_of_norm_deriv_le_mul_deriv`: a curve with `‖w'‖ ≤ ε x'`
-  and `x' > 0` is the graph of a continuous function of `x`.
-* `TauCeti.exists_graph_over_chord_of_norm_smul_deriv_sub_sub_le`: an arc whose velocity stays
-  close to the direction of its chord is a graph over the chord.
-* `ContDiff.exists_norm_smul_deriv_sub_sub_le`: on short parameter windows, the velocity of a
-  regular `C¹` curve is uniformly close to the direction of the chord.
-* `ContDiff.exists_graph_over_chord`: short arcs of a regular `C¹` curve are graphs over their
-  chords, with uniformly small slope.
-* `ContDiff.exists_strictMonoOn_dual_comp`: uniform windows on which a regular `C¹` curve is
-  strictly increasing along a continuous linear functional.
-* `ContDiff.exists_strictMonoOn_dual_comp_uncurry`: the same uniformly along a `C¹` family of
-  regular curves, even when the time moves slowly with the curve parameter.
+* {forward}`TauCeti.norm_sub_le_mul_sub_of_norm_deriv_le_mul_deriv`: the mean value inequality
+  relative to a real function, $`\|w t - w s\| \le \varepsilon (x t - x s)` when
+  $`\|w'\| \le \varepsilon x'`.
+* {forward}`TauCeti.exists_continuousMap_comp_eq_of_norm_deriv_le_mul_deriv`: a curve with
+  $`\|w'\| \le \varepsilon x'` and $`x' > 0` is the graph of a continuous function of $`x`.
+* {forward}`TauCeti.exists_graph_over_chord_of_norm_smul_deriv_sub_sub_le`: an arc whose velocity
+  stays close to the direction of its chord is a graph over the chord.
+* {forward}`ContDiff.exists_norm_smul_deriv_sub_sub_le`: on short parameter windows, the velocity of
+  a regular $`C^1` curve is uniformly close to the direction of the chord.
+* {forward}`ContDiff.exists_graph_over_chord`: short arcs of a regular $`C^1` curve are graphs over
+  their chords, with uniformly small slope.
+* {forward}`ContDiff.exists_strictMonoOn_dual_comp`: uniform windows on which a regular $`C^1` curve
+  is strictly increasing along a continuous linear functional.
+* {forward}`ContDiff.exists_strictMonoOn_dual_comp_uncurry`: the same uniformly along a $`C^1`
+  family of regular curves, even when the time moves slowly with the curve parameter.
 
 ## References
 
-* R. H. Crowell, R. H. Fox, *Introduction to Knot Theory*, Springer GTM 57 (1977), Appendix I,
-  for the arcs of a knot of class `C¹` over the chords of a fine inscribed polygon.
+* R. H. Crowell, R. H. Fox, _Introduction to Knot Theory_, Springer GTM 57 (1977), Appendix I,
+  for the arcs of a knot of class $`C^1` over the chords of a fine inscribed polygon.
 -/
 
 public section
@@ -85,8 +93,8 @@ variable {E W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
 
 namespace TauCeti
 
-/-- The mean value inequality relative to a real function: if `‖w'‖ ≤ ε x'` on `[a, b]`, then
-`‖w t - w s‖ ≤ ε (x t - x s)` for `a ≤ s ≤ t ≤ b`. -/
+/-- The mean value inequality relative to a real function: if $`\|w'\| \le \varepsilon x'` on
+$`[a, b]`, then $`\|w t - w s\| \le \varepsilon (x t - x s)` for $`a \le s \le t \le b`. -/
 theorem norm_sub_le_mul_sub_of_norm_deriv_le_mul_deriv {x x' : ℝ → ℝ} {w w' : ℝ → W}
     {a b ε : ℝ} (hx : ∀ t ∈ Icc a b, HasDerivWithinAt x (x' t) (Icc a b) t)
     (hw : ∀ t ∈ Icc a b, HasDerivWithinAt w (w' t) (Icc a b) t)
@@ -108,10 +116,11 @@ theorem norm_sub_le_mul_sub_of_norm_deriv_le_mul_deriv {x x' : ℝ → ℝ} {w w
   · exact fun r hr ↦ (((hx r (Ico_subset_Icc_self (hIco r hr))).mono_of_mem_nhdsWithin
       (hnhds r hr)).sub_const (x s)).const_mul ε
 
-/-- A curve `t ↦ (x t, w t)` in `ℝ × W` on `[a, b]` with `x' > 0` and `‖w'‖ ≤ ε x'`, and with `w`
-vanishing at both ends, is the graph of a continuous function `g` of `x`: `x` is strictly
-increasing on `[a, b]` and `w t = g (x t)`, where `g` vanishes outside `(x a, x b)` and
-`‖g ξ‖ ≤ ε · min (ξ - x a) (x b - ξ)` on `[x a, x b]`. -/
+/-- A curve $`t \mapsto (x t, w t)` in $`\mathbb{R} \times W` on $`[a, b]` with $`x' > 0` and
+$`\|w'\| \le \varepsilon x'`, and with {lean}`w` vanishing at both ends, is the graph of a
+continuous function $`g` of {lean}`x`: {lean}`x` is strictly increasing on $`[a, b]` and
+$`w(t) = g(x(t))`, where $`g` vanishes outside {lean}`(x a, x b)` and
+$`\|g \xi\| \le \varepsilon \cdot \min (\xi - x a) (x b - \xi)` on {lean}`[x a, x b]`. -/
 theorem exists_continuousMap_comp_eq_of_norm_deriv_le_mul_deriv {x x' : ℝ → ℝ} {w w' : ℝ → W}
     {a b ε : ℝ} (hab : a ≤ b)
     (hx : ∀ t ∈ Icc a b, HasDerivWithinAt x (x' t) (Icc a b) t)
@@ -164,13 +173,15 @@ theorem exists_continuousMap_comp_eq_of_norm_deriv_le_mul_deriv {x x' : ℝ → 
     rw [hg t ht]
     rcases min_cases (x t - x a) (x b - x t) with ⟨h, -⟩ | ⟨h, -⟩ <;> rw [h] <;> assumption
 
-/-- If `φ u = 1` and `‖φ‖ = ‖u‖⁻¹`, then `‖u‖ ≠ 0` and `|φ y| ≤ ‖u‖⁻¹ ‖y‖` for every `y`. -/
+/-- If {lean}`φ u = 1` and {lean}`‖φ‖ = ‖u‖⁻¹`, then $`\|u\| \ne 0` and
+$`|\varphi(y)| \le \|u\|^{-1} \|y\|` for every $`y`. -/
 private lemma norm_ne_zero_and_abs_apply_le {φ : StrongDual ℝ E} {u : E} (hφu : φ u = 1)
     (hφ : ‖φ‖ = ‖u‖⁻¹) : ‖u‖ ≠ 0 ∧ ∀ y, |φ y| ≤ ‖u‖⁻¹ * ‖y‖ :=
   ⟨norm_ne_zero_iff.2 fun hu ↦ by simp [hu] at hφu,
     fun y ↦ by simpa [Real.norm_eq_abs, hφ] using φ.le_opNorm y⟩
 
-/-- If `φ u = 1`, `‖φ‖ = ‖u‖⁻¹` and `‖h • v - u‖ ≤ θ ‖u‖`, then `1 - θ ≤ h φ v`. -/
+/-- If {lean}`φ u = 1`, {lean}`‖φ‖ = ‖u‖⁻¹` and $`\|h \cdot v - u\| \le \theta \|u\|`, then
+$`1 - \theta \le h \varphi v`. -/
 private lemma one_sub_le_mul_of_norm_smul_sub_le {φ : StrongDual ℝ E} {u v : E} {h θ : ℝ}
     (hφu : φ u = 1) (hφ : ‖φ‖ = ‖u‖⁻¹) (hv : ‖h • v - u‖ ≤ θ * ‖u‖) : 1 - θ ≤ h * φ v := by
   obtain ⟨hu0, hφy⟩ := norm_ne_zero_and_abs_apply_le hφu hφ
@@ -181,8 +192,9 @@ private lemma one_sub_le_mul_of_norm_smul_sub_le {φ : StrongDual ℝ E} {u v : 
   rw [map_sub, map_smul, hφu, smul_eq_mul] at h₁
   linarith [neg_abs_le (h * φ v - 1)]
 
-/-- If `φ u = 1`, `‖φ‖ = ‖u‖⁻¹` and `‖h • v - u‖ ≤ θ ‖u‖` with `h > 0` and `θ < 1`, then the
-component `v - φ v • u` of `v` in the kernel of `φ` is at most `2θ / (1 - θ) · ‖u‖ · φ v`. -/
+/-- If {lean}`φ u = 1`, {lean}`‖φ‖ = ‖u‖⁻¹` and $`\|h \cdot v - u\| \le \theta \|u\|` with $`h > 0`
+and $`\theta < 1`, then the component {lean}`v - φ v • u` of {lean}`v` in the kernel of {lean}`φ` is
+at most $`2\theta / (1 - \theta) \cdot \|u\| \cdot \varphi v`. -/
 private lemma norm_sub_smul_le_of_norm_smul_sub_le {φ : StrongDual ℝ E} {u v : E} {h θ : ℝ}
     (hφu : φ u = 1) (hφ : ‖φ‖ = ‖u‖⁻¹) (hh : 0 < h) (hθ : θ < 1)
     (hv : ‖h • v - u‖ ≤ θ * ‖u‖) : ‖v - φ v • u‖ ≤ 2 * θ / (1 - θ) * ‖u‖ * φ v := by
@@ -211,12 +223,16 @@ private lemma norm_sub_smul_le_of_norm_smul_sub_le {φ : StrongDual ℝ E} {u v 
     _ = h * ‖v - φ v • u‖ * φ v := by ring
     _ ≤ 2 * θ * ‖u‖ * φ v := mul_le_mul_of_nonneg_right hr hpos.le
 
-/-- An arc of a curve whose velocity stays close to the direction of its chord is a graph over
-the chord. Let `u = γ b - γ a ≠ 0` and suppose `‖(b - a) • γ' t - u‖ ≤ θ ‖u‖` on `[a, b)` with
-`θ < 1`. Then there are a continuous linear functional `φ` with `φ u = 1` and `‖φ‖ = ‖u‖⁻¹`, along
-which `γ` is strictly increasing on `[a, b]`, and a continuous `g : ℝ → ker φ` vanishing outside
-`(0, 1)`, with `‖g ξ‖ ≤ 2θ / (1 - θ) · ‖u‖ · min ξ (1 - ξ)` on `[0, 1]`, such that
-`γ t = γ a + ξ • u + g ξ` for every `t ∈ [a, b]`, where `ξ = φ (γ t - γ a)`. -/
+/-- An arc of a curve whose velocity stays close to the direction of its chord is a graph over the
+chord. Let $`u = \gamma b - \gamma a \ne 0` and suppose
+$`\|(b - a) \cdot \gamma' t - u\| \le \theta \|u\|` on $`[a, b)` with $`\theta < 1`. Then there are
+a continuous linear functional $`\varphi` with $`\varphi u = 1` and $`\|\varphi\| = \|u\|^{-1}`,
+along which {lean}`γ` is strictly increasing on $`[a, b]`, and a continuous
+$`g : \mathbb{R} \to \ker \varphi` vanishing outside $`(0, 1)`, with
+$`\|g \xi\| \le 2\theta / (1 - \theta) \cdot \|u\| \cdot \min \xi (1 - \xi)` on $`[0, 1]`, such that
+$`\gamma t = \gamma a + \xi \cdot u + g \xi` for every $`t \in [a, b]`, where
+$`\xi = \varphi(\gamma(t) - \gamma(a))`.
+-/
 theorem exists_graph_over_chord_of_norm_smul_deriv_sub_sub_le {γ γ' : ℝ → E} {a b θ : ℝ}
     (hab : a ≤ b) (hγ : ∀ t ∈ Icc a b, HasDerivWithinAt γ (γ' t) (Icc a b) t)
     (hu : γ b ≠ γ a) (hθ : θ < 1)
@@ -265,8 +281,9 @@ theorem exists_graph_over_chord_of_norm_smul_deriv_sub_sub_le {γ γ' : ℝ → 
   · rw [hg t ht, hP]
     abel
 
-/-- The chord of a curve whose velocity stays within `η` of `v` on `[a, b]` is within
-`η (b - a)` of `(b - a) • v`: apply the mean value inequality to `s ↦ γ s - s • v`. -/
+/-- The chord of a curve whose velocity stays within {lean}`η` of {lean}`v` on $`[a, b]` is within
+$`\eta (b - a)` of $`(b - a) \cdot v`: apply the mean value inequality to
+$`s \mapsto \gamma s - s \cdot v`. -/
 private lemma norm_sub_sub_smul_le_of_norm_deriv_sub_le {γ : ℝ → E} {v : E} {a b η : ℝ}
     (hab : a ≤ b) (hγ : Differentiable ℝ γ) (hclose : ∀ s ∈ Icc a b, ‖deriv γ s - v‖ ≤ η) :
     ‖γ b - γ a - (b - a) • v‖ ≤ η * (b - a) := by
@@ -285,10 +302,10 @@ namespace ContDiff
 
 variable {γ : ℝ → E}
 
-/-- On short parameter windows, the velocity of a `C¹` curve with nowhere vanishing derivative is
-uniformly close to the direction of the chord: for every `θ > 0` there is `δ > 0` with
-`‖(b - a) • γ' t - (γ b - γ a)‖ ≤ θ ‖γ b - γ a‖` whenever `a` lies in a given compact interval,
-`a < b ≤ a + δ` and `t ∈ [a, b]`. -/
+/-- On short parameter windows, the velocity of a $`C^1` curve with nowhere vanishing derivative is
+uniformly close to the direction of the chord: for every $`\theta > 0` there is $`\delta > 0` with
+$`\|(b - a) \cdot \gamma' t - (\gamma b - \gamma a)\| \le \theta \|\gamma b - \gamma a\|` whenever
+$`a` lies in a given compact interval, $`a < b \le a + \delta` and $`t \in [a, b]`. -/
 theorem exists_norm_smul_deriv_sub_sub_le (hγ : ContDiff ℝ 1 γ) (hderiv : ∀ t, deriv γ t ≠ 0)
     (c d : ℝ) {θ : ℝ} (hθ : 0 < θ) :
     ∃ δ > 0, ∀ a ∈ Icc c d, ∀ b ∈ Ioc a (a + δ), ∀ t ∈ Icc a b,
@@ -348,13 +365,16 @@ theorem exists_norm_smul_deriv_sub_sub_le (hγ : ContDiff ℝ 1 γ) (hderiv : �
         rw [mul_assoc]
         exact mul_le_mul_of_nonneg_left hu hθ.le
 
-/-- Short arcs of a `C¹` curve with nowhere vanishing derivative are graphs over their chords,
-with uniformly small slope. For every `ε > 0` there is `δ > 0` such that, whenever `a` lies in a
-given compact interval and `a < b ≤ a + δ`, writing `u = γ b - γ a`: there are a continuous linear
-functional `φ` with `φ u = 1` and `‖φ‖ = ‖u‖⁻¹`, along which `γ` is strictly increasing on
-`[a, b]`, and a continuous `g : ℝ → ker φ` vanishing outside `(0, 1)`, with
-`‖g ξ‖ ≤ ε ‖u‖ min ξ (1 - ξ)` on `[0, 1]`, such that `γ t = γ a + ξ • u + g ξ` for every
-`t ∈ [a, b]`, where `ξ = φ (γ t - γ a)`. -/
+/-- Short arcs of a $`C^1` curve with nowhere vanishing derivative are graphs over their chords,
+with uniformly small slope. For every $`\varepsilon > 0` there is $`\delta > 0` such that, whenever
+$`a` lies in a given compact interval and $`a < b \le a + \delta`, writing
+$`u = \gamma b - \gamma a`: there are a continuous linear functional $`\varphi` with
+$`\varphi u = 1` and $`\|\varphi\| = \|u\|^{-1}`, along which {lean}`γ` is strictly increasing on
+$`[a, b]`, and a continuous $`g : \mathbb{R} \to \ker \varphi` vanishing outside $`(0, 1)`, with
+$`\|g \xi\| \le \varepsilon \|u\| \min \xi (1 - \xi)` on $`[0, 1]`, such that
+$`\gamma t = \gamma a + \xi \cdot u + g \xi` for every $`t \in [a, b]`, where
+$`\xi = \varphi(\gamma(t) - \gamma(a))`.
+-/
 theorem exists_graph_over_chord (hγ : ContDiff ℝ 1 γ) (hderiv : ∀ t, deriv γ t ≠ 0) (c d : ℝ)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ a ∈ Icc c d, ∀ b ∈ Ioc a (a + δ), ∃ φ : StrongDual ℝ E,
@@ -386,10 +406,11 @@ theorem exists_graph_over_chord (hγ : ContDiff ℝ 1 γ) (hderiv : ∀ t, deriv
     nlinarith
   exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hslope (norm_nonneg _)) hmin
 
-/-- The constants for `ContDiff.exists_strictMonoOn_dual_comp_uncurry`, from compactness of
-`[t₀, t₁] × [a, b + 1]`: a time-Lipschitz bound `B` for `Γ`, a lower bound `m` for the speed of the
-curves `Γ t`, with derivative `v t`, a window width `δ ≤ 1` on which `v` varies by less than
-`m / 4`, and a speed `lam ≤ 1` with `B * lam ≤ m / 2`. -/
+/-- The constants for {forward}`ContDiff.exists_strictMonoOn_dual_comp_uncurry`, from compactness of
+$`[t_0, t_1] \times [a, b + 1]`: a time-Lipschitz bound $`B` for {lean}`Γ`, a lower bound $`m` for
+the speed of the curves $`\Gamma t`, with derivative $`v(t)`, a window width $`\delta \le 1` on
+which $`v` varies by less than $`m / 4`, and a speed $`\mathit{lam} \le 1` with
+$`B \cdot \mathit{lam} \le m / 2`. -/
 private theorem exists_uniform_velocity_constants {Γ : ℝ → ℝ → E}
     (hΓ : ContDiff ℝ 1 (uncurry Γ)) {t₀ t₁ : ℝ} (hderiv : ∀ t ∈ Icc t₀ t₁, ∀ s, deriv (Γ t) s ≠ 0)
     {a b : ℝ} (ht : t₀ ≤ t₁) (hab : a ≤ b) :
@@ -444,9 +465,9 @@ private theorem exists_uniform_velocity_constants {Γ : ℝ → ℝ → E}
     exact max_lt (by linarith) (by linarith)
   simpa [dist_eq_norm] using huc (t, s) ⟨h, hs⟩ (t', s') ⟨h', hs'⟩ hd
 
-/-- The curve `u ↦ Γ (τ u) u` is strictly increasing along a functional `φ` of norm at most one
-between `x < y`, if `Γ (τ y)` has speed at least `3 m / 4` along `φ` on `[x, y]` and the time `τ`
-moves slowly (`B * lam ≤ m / 2`). -/
+/-- The curve $`u \mapsto \Gamma(\tau(u))(u)` is strictly increasing along a functional {lean}`φ` of
+norm at most one between $`x < y`, if {lean}`Γ (τ y)` has speed at least {lean}`3 * m / 4` along
+{lean}`φ` on $`[x, y]` and the time {lean}`τ` moves slowly ({lean}`B * lam ≤ m / 2`). -/
 private theorem lt_dual_comp_of_lower_bound {Γ v : ℝ → ℝ → E} {φ : StrongDual ℝ E} {τ : ℝ → ℝ}
     {B m lam x y : ℝ} (hvd : ∀ t s, HasDerivAt (Γ t) (v t s) s) (hφle : ∀ w, |φ w| ≤ ‖w‖)
     (hm : 0 < m) (hB0 : 0 ≤ B) (hBlam : B * lam ≤ m / 2) (hxy : x < y)
@@ -472,10 +493,11 @@ private theorem lt_dual_comp_of_lower_bound {Γ v : ℝ → ℝ → E} {φ : Str
       _ ≤ m / 2 * (y - x) := by gcongr
   nlinarith [abs_le.1 htime, sub_pos.2 hxy]
 
-/-- A `C¹` curve with nowhere vanishing derivative is strictly increasing after a suitable
-continuous linear functional on every window `[s, s + δ]` of a uniform width `δ > 0`, for starting
-parameters `s` in a compact interval `[a, b]`: take the functional normalized on the chord from
-`γ s` to `γ (s + δ)` given by `ContDiff.exists_graph_over_chord`. -/
+/-- A $`C^1` curve with nowhere vanishing derivative is strictly increasing after a suitable
+continuous linear functional on every window $`[s, s + \delta]` of a uniform width $`\delta > 0`,
+for starting parameters $`s` in a compact interval $`[a, b]`: take the functional normalized on the
+chord from $`\gamma s` to $`\gamma (s + \delta)` given by {name}`ContDiff.exists_graph_over_chord`.
+-/
 theorem exists_strictMonoOn_dual_comp (hγ : ContDiff ℝ 1 γ) (hderiv : ∀ t, deriv γ t ≠ 0)
     (a b : ℝ) :
     ∃ δ > 0, ∀ s ∈ Icc a b, ∃ φ : StrongDual ℝ E,
@@ -484,12 +506,13 @@ theorem exists_strictMonoOn_dual_comp (hγ : ContDiff ℝ 1 γ) (hderiv : ∀ t,
   exact ⟨δ, hδ, fun s hs ↦
     (h s hs (s + δ) ⟨lt_add_of_pos_right s hδ, le_rfl⟩).imp fun _ hφ ↦ hφ.2.2.1⟩
 
-/-- **Uniform windows along a `C¹` family of curves.** Let `Γ t` be a family of curves, jointly
-`C¹` in the time `t` and the curve parameter, such that each `Γ t` with `t ∈ [t₀, t₁]` has nowhere
-vanishing derivative. Then there are a window width `δ > 0` and a speed `lam > 0` such that, for
-every time function `τ` with values in `[t₀, t₁]` which is `lam`-Lipschitz, the curve
-`u ↦ Γ (τ u) u` is strictly increasing after a suitable continuous linear functional on every
-window `[s, s + δ]` with `s ∈ [a, b]`. -/
+/-- *Uniform windows along a $`C^1` family of curves.* Let $`\Gamma t` be a family of curves,
+jointly $`C^1` in the time $`t` and the curve parameter, such that each $`\Gamma t` with
+$`t \in [t_0, t_1]` has nowhere vanishing derivative. Then there are a window width $`\delta > 0`
+and a speed $`\mathit{lam} > 0` such that, for every time function $`\tau` with values in
+$`[t_0, t_1]` which is $`\mathit{lam}`-Lipschitz, the curve $`u \mapsto \Gamma(\tau(u))(u)` is
+strictly increasing after a suitable continuous linear functional on every window $`[s, s + \delta]`
+with $`s \in [a, b]`. -/
 theorem exists_strictMonoOn_dual_comp_uncurry {Γ : ℝ → ℝ → E}
     (hΓ : ContDiff ℝ 1 (uncurry Γ)) {t₀ t₁ : ℝ} (hderiv : ∀ t ∈ Icc t₀ t₁, ∀ s, deriv (Γ t) s ≠ 0)
     (a b : ℝ) :

@@ -9,37 +9,45 @@ public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 public import TauCeti.Analysis.Calculus.FormalMultilinearSeries
 import TauCeti.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Analytic.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of analytic functions and of power series on balls
 
-Mathlib's `HasFPowerSeriesOnBall.fderiv` shows that the Fréchet derivative of an analytic function
-into a complete normed space is represented on the same open extended ball by `p.derivSeries`.
-Specializing to one-dimensional domain `𝕜` and evaluating at `1 : 𝕜` gives the scalar-derivative
-power series `∑ₙ (n + 1) • p.coeff (n + 1) • zⁿ` on `Metric.eball z₀ r`
-(`HasFPowerSeriesOnBall.deriv`).
+Mathlib's {name}`HasFPowerSeriesOnBall.fderiv` shows that the Fréchet derivative of an analytic
+function into a complete normed space is represented on the same open extended ball by
+{name}`FormalMultilinearSeries.derivSeries` of $`p`. Specializing to one-dimensional domain
+$`\mathbb{k}` and evaluating at $`1 : \mathbb{k}` gives the scalar-derivative power series
+$`\sum_n (n + 1) \cdot \operatorname{coeff}(p, n + 1) \cdot z^n` on $`\operatorname{eball}(z_0, r)`
+({forward}`HasFPowerSeriesOnBall.deriv`).
 
-Mathlib's `AnalyticAt.fderiv` says that the derivative `fderiv 𝕜 f` of a function analytic at `x`
-is analytic at `x`. Evaluating it on a vector field `ξ` analytic at `x` gives the derivative of
-`f` along `ξ`, `z ↦ f'(z) (ξ z)`, which is again analytic at `x` (`AnalyticAt.fderiv_apply`).
+Mathlib's {name}`AnalyticAt.fderiv` says that the derivative $`\operatorname{fderiv}(\mathbb{k}, f)`
+of a function analytic at $`x` is analytic at $`x`. Evaluating it on a vector field $`\xi` analytic
+at $`x` gives the derivative of $`f` along $`\xi`, $`z \mapsto f'(z) (\xi z)`, which is again
+analytic at $`x` ({forward}`AnalyticAt.fderiv_apply`).
 
-Over a field of characteristic zero, a function with power series `p` on `Metric.eball x r` whose
-derivative in a direction `v` vanishes near `x` is constant along `v` on that ball:
-`f (x + v) = f x` whenever `‖v‖ₑ < r`
-(`HasFPowerSeriesOnBall.apply_add_eq_of_fderiv_apply_eq_zero`). The terms `p (n + 1) (v, …, v)`
-are the diagonal values of the derivative series in the direction `v`, up to the factor `n + 1`,
-so they vanish. This replaces the mean value theorem over nonarchimedean fields such as `ℚ_p`,
-where the ball of convergence is totally disconnected. Characteristic zero is needed: over a field
-of characteristic `p`, the derivative of `z ↦ z ^ p` vanishes identically, but the function is not
-constant. This is the argument of Schneider, *p-Adic Lie Groups*, Corollary 5.8 (see the
-references below). Consequently, if the derivative kills the kernel of a continuous projection
-`π` on the ball of convergence `Metric.eball 0 r`, the function satisfies `g (π z) = g z` whenever
-`‖π z‖ₑ + ‖z - π z‖ₑ < r` (`HasFPowerSeriesOnBall.apply_proj_eq_of_fderiv_apply_eq_zero`), as for
-`ℝ` and `ℂ` in `TauCeti.apply_proj_eq_of_fderiv_apply_eq_zero`.
+Over a field of characteristic zero, a function with power series $`p` on
+$`\operatorname{eball}(x, r)` whose derivative in a direction $`v` vanishes near $`x` is constant
+along $`v` on that ball: $`f(x + v) = f(x)` whenever $`\|v\|_e < r`
+({forward}`HasFPowerSeriesOnBall.apply_add_eq_of_fderiv_apply_eq_zero`). The terms
+$`p (n + 1) (v, \ldots, v)` are the diagonal values of the derivative series in the direction $`v`,
+up to the factor $`n + 1`, so they vanish. This replaces the mean value theorem over nonarchimedean
+fields such as $`\mathbb{Q}_p`, where the ball of convergence is totally disconnected.
+Characteristic zero is needed: over a field of characteristic $`p`, the derivative of
+$`z \mapsto z^p` vanishes identically, but the function is not constant. This is the argument of
+Schneider, _p-Adic Lie Groups_, Corollary 5.8 (see the references below). Consequently, if the
+derivative kills the kernel of a continuous projection $`\pi` on the ball of convergence
+{forward_lean}`Metric.eball 0 r`, the function satisfies $`g(\pi(z)) = g(z)` whenever
+$`\|\pi(z)\|_e + \|z - \pi(z)\|_e < r`
+({forward}`HasFPowerSeriesOnBall.apply_proj_eq_of_fderiv_apply_eq_zero`), as for $`\mathbb{R}` and
+$`\mathbb{C}` in
+{name (scope := "TauCeti.Analysis.Calculus.MeanValue")}`TauCeti.apply_proj_eq_of_fderiv_apply_eq_zero`.
 
 ## References
 
-* P. Schneider, *p-Adic Lie Groups*, Grundlehren der mathematischen Wissenschaften 344, Springer,
+* P. Schneider, _p-Adic Lie Groups_, Grundlehren der mathematischen Wissenschaften 344, Springer,
   2011, §5, Corollary 5.8 (an analytic function with vanishing derivative is locally constant in
   characteristic zero).
 -/
@@ -49,9 +57,10 @@ public section
 open Filter
 open scoped ENNReal Topology
 
-/-- If `f : 𝕜 → E` into a complete normed space has formal power series `p` on `Metric.eball z₀ r`,
-then `deriv f` has formal power series `mkPiRingSeries 𝕜 (fun n ↦ (n + 1 : 𝕜) • p.coeff (n + 1))`
-on the same ball `Metric.eball z₀ r`. -/
+/-- If $`f : \mathbb{k} \to E` into a complete normed space has formal power series {lean}`p` on
+{lean}`Metric.eball z₀ r`, then {lean}`deriv f` has formal power series
+{lean}`TauCeti.mkPiRingSeries 𝕜 (fun n ↦ (n + 1 : 𝕜) • p.coeff (n + 1))` on the same ball
+{lean}`Metric.eball z₀ r`. -/
 theorem HasFPowerSeriesOnBall.deriv
     {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
@@ -68,8 +77,8 @@ theorem HasFPowerSeriesOnBall.deriv
     ext n
     simp [← Nat.cast_smul_eq_nsmul 𝕜]
 
-/-- The derivative of a function analytic at `x` along a vector field analytic at `x` is analytic
-at `x`. -/
+/-- The derivative of a function analytic at {lean}`x` along a vector field analytic at {lean}`x` is
+analytic at {lean}`x`. -/
 theorem AnalyticAt.fderiv_apply
     {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F] {f : E → F} {ξ : E → E} {x : E}
@@ -77,9 +86,10 @@ theorem AnalyticAt.fderiv_apply
     AnalyticAt 𝕜 (fun z ↦ fderiv 𝕜 f z (ξ z)) x :=
   hf.fderiv.clm_apply hξ
 
-/-- **An analytic function stationary in a direction is constant along it.** Over a field of
-characteristic zero, if `f` has power series `p` on `Metric.eball x r` and its derivative in the
-direction `v` vanishes near `x`, then `f (x + v) = f x` provided `‖v‖ₑ < r`. -/
+/-- *An analytic function stationary in a direction is constant along it.* Over a field of
+characteristic zero, if {lean}`f` has power series {lean}`p` on {lean}`Metric.eball x r` and its
+derivative in the direction {lean}`v` vanishes near {lean}`x`, then {lean}`f (x + v) = f x` provided
+{lean}`‖v‖ₑ < r`. -/
 theorem HasFPowerSeriesOnBall.apply_add_eq_of_fderiv_apply_eq_zero
     {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [CharZero 𝕜] [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
@@ -104,10 +114,10 @@ theorem HasFPowerSeriesOnBall.apply_add_eq_of_fderiv_apply_eq_zero
     exact hterm m)]
   exact hf.coeff_zero _
 
-/-- **An analytic function stationary along the kernel of a projection factors through it.** Over a
-field of characteristic zero, let `π` be a continuous projection and let `g` have power series `p`
-on `Metric.eball 0 r`, with derivative killing `ker π` on that ball. Then `g (π z) = g z` whenever
-`‖π z‖ₑ + ‖z - π z‖ₑ < r`. -/
+/-- *An analytic function stationary along the kernel of a projection factors through it.* Over a
+field of characteristic zero, let {lean}`π` be a continuous projection and let {lean}`g` have power
+series {lean}`p` on {lean}`Metric.eball 0 r`, with derivative killing $`\ker \pi` on that ball. Then
+{lean}`g (π z) = g z` whenever {lean}`‖π z‖ₑ + ‖z - π z‖ₑ < r`. -/
 theorem HasFPowerSeriesOnBall.apply_proj_eq_of_fderiv_apply_eq_zero
     {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [CharZero 𝕜] [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]

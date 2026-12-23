@@ -9,23 +9,28 @@ public import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Congr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiability of functions pre-composed with absolute value
 
-If the even reflection `s ↦ f |s|` of a curve `f : ℝ → E` is differentiable at `t : ℝ`, then `f` is
-differentiable at `|t|` when `t ≠ 0`, and right-differentiable on `Set.Ici |t|` at `|t|` for every
-`t : ℝ` (including `t = 0`, where `s ↦ f |s|` depends only on the values of `f` on `[0, ∞)`).
+If the even reflection $`s \mapsto f |s|` of a curve $`f : \mathbb{R} \to E` is differentiable at
+$`t : \mathbb{R}`, then $`f` is differentiable at $`|t|` when $`t \ne 0`, and right-differentiable
+on {name}`Set.Ici` $`|t|` at $`|t|` for every $`t : \mathbb{R}` (including $`t = 0`, where
+$`s \mapsto f |s|` depends only on the values of $`f` on $`[0, \infty)`).
 
-Contrapositively, a curve that is nowhere right-differentiable on `[0, ∞)` reflects via `s ↦ f |s|`
-to a curve on `ℝ` that is differentiable at no real number.
+Contrapositively, a curve that is nowhere right-differentiable on $`[0, \infty)` reflects via
+$`s \mapsto f |s|` to a curve on $`\mathbb{R}` that is differentiable at no real number.
 
 ## Main statements
 
-* `DifferentiableAt.of_comp_abs` — differentiability of `s ↦ f |s|` at `t ≠ 0`
-  implies `DifferentiableAt ℝ f |t|`.
-* `DifferentiableAt.differentiableWithinAt_Ici_of_comp_abs` — differentiability of `s ↦ f |s|` at
-  any `t : ℝ` implies `DifferentiableWithinAt ℝ f (Set.Ici |t|) |t|`.
+* {forward}`DifferentiableAt.of_comp_abs` — differentiability of $`s \mapsto f |s|` at $`t \ne 0`
+  implies that $`f` is differentiable at $`|t|`.
+* {forward}`DifferentiableAt.differentiableWithinAt_Ici_of_comp_abs` — differentiability of
+  $`s \mapsto f |s|` at any $`t : \mathbb{R}` implies that $`f` is differentiable within
+  $`[|t|, \infty)` at $`|t|`.
 -/
 
 public section
@@ -37,7 +42,8 @@ namespace DifferentiableAt
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E} {t : ℝ}
 
-/-- If `s ↦ f |s|` is differentiable at `t ≠ 0`, then `f` is differentiable at `|t|`. -/
+/-- If $`s \mapsto f |s|` is differentiable at $`t \ne 0`, then {lean}`f` is differentiable at
+$`|t|`. -/
 theorem of_comp_abs (h : DifferentiableAt ℝ (fun s ↦ f |s|) t) (ht : t ≠ 0) :
     DifferentiableAt ℝ f |t| := by
   rcases ht.lt_or_gt with ht_neg | ht_pos
@@ -56,7 +62,8 @@ theorem of_comp_abs (h : DifferentiableAt ℝ (fun s ↦ f |s|) t) (ht : t ≠ 0
     rw [abs_of_pos ht_pos]
     exact h.congr_of_eventuallyEq heq.symm
 
-/-- If `s ↦ f |s|` is differentiable at `t : ℝ`, then `f` is right-differentiable at `|t|`. -/
+/-- If $`s \mapsto f |s|` is differentiable at $`t : \mathbb{R}`, then {lean}`f` is
+right-differentiable at $`|t|`. -/
 theorem differentiableWithinAt_Ici_of_comp_abs (h : DifferentiableAt ℝ (fun s ↦ f |s|) t) :
     DifferentiableWithinAt ℝ f (Ici |t|) |t| := by
   rcases eq_or_ne t 0 with rfl | ht

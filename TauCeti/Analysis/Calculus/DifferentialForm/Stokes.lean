@@ -20,50 +20,54 @@ import TauCeti.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.InterBall
 import Mathlib.MeasureTheory.Integral.CircleAverage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stokes' formula for one-forms on rectangles and annuli
 
-The integral of the exterior derivative of a vector-valued real one-form over a rectangle or
-closed annulus is its positively oriented boundary integral. Zero inner radius gives the disc
-formula. Only C¹ regularity near the region of integration is required; in the annular
-case no regularity on the missing inner disc is needed. On a rectangle it suffices that the form
-be continuous on the closed rectangle and differentiable inside, with integrable exterior
-derivative (`TauCeti.integral_prod_Icc_eq_of_extDeriv_eq`). This gives the formula on a
-closed upper half-annulus for forms that are only regular up to its diameter, such as forms built
-from one-sided derivatives of maps on a half-plane, in terms of a continuous extension of the
-exterior derivative to the closed half-annulus
-(`TauCeti.integral_upperHalfAnnulus_eq_of_extDeriv_eq`); its boundary consists of two half-circles
-and two segments of the diameter. On a rectangle the formula is stated both
-for the set integral over `Icc a b` (`TauCeti.integral_extDeriv_prod_Icc`) and for the iterated
-integral over oriented intervals (`TauCeti.integral2_extDeriv`). For a scalar one-form
-`f_s ds + f_t dt` it is Green's theorem `TauCeti.integral_fderiv_sub_fderiv_Icc`, written in
-terms of the partial derivatives `∂_s f_t - ∂_t f_s`.
+The integral of the exterior derivative of a vector-valued real one-form over a rectangle or closed
+annulus is its positively oriented boundary integral. Zero inner radius gives the disc formula. Only
+C¹ regularity near the region of integration is required; in the annular case no regularity on the
+missing inner disc is needed. On a rectangle it suffices that the form be continuous on the closed
+rectangle and differentiable inside, with integrable exterior derivative
+({forward}`TauCeti.integral_prod_Icc_eq_of_extDeriv_eq`). This gives the formula on a closed upper
+half-annulus for forms that are only regular up to its diameter, such as forms built from one-sided
+derivatives of maps on a half-plane, in terms of a continuous extension of the exterior derivative
+to the closed half-annulus ({forward}`TauCeti.integral_upperHalfAnnulus_eq_of_extDeriv_eq`); its
+boundary consists of two half-circles and two segments of the diameter. On a rectangle the formula
+is stated both for the set integral over $`[a, b]` ({forward}`TauCeti.integral_extDeriv_prod_Icc`)
+and for the iterated integral over oriented intervals ({forward}`TauCeti.integral2_extDeriv`). For a
+scalar one-form $`f_s ds + f_t dt` it is Green's theorem
+{forward}`TauCeti.integral_fderiv_sub_fderiv_Icc`, written in terms of the partial derivatives
+$`\partial_s f_t - \partial_t f_s`.
 
 One dimension up, the integral of a closed two-form over the boundary of a cube vanishes: its
 integrals over the top and bottom faces differ by the signed integrals over the four side faces
-(`TauCeti.integral2_slice_sub_eq_sides`). This follows from the rectangle formula applied to the
-cylinder homotopy operator `TauCeti.cylinderHomotopy`, a primitive of the difference of the top
-and bottom slices of a closed form. Pulled back along a homotopy of maps into a manifold, it gives
-the homotopy invariance of integrals of closed two-forms over cylinders.
+({forward}`TauCeti.integral2_slice_sub_eq_sides`). This follows from the rectangle formula applied
+to the cylinder homotopy operator {name}`TauCeti.cylinderHomotopy`, a primitive of the difference of
+the top and bottom slices of a closed form. Pulled back along a homotopy of maps into a manifold, it
+gives the homotopy invariance of integrals of closed two-forms over cylinders.
 
 Unlike the bilinear-pairing version of Green's formula, these results apply to arbitrary
 one-forms, including pullbacks of Liouville forms from exact symplectic manifolds. They
 provide the area calculation used to exclude holomorphic discs with exact Lagrangian boundary.
 
-The proofs use Mathlib's rectangular divergence theorem, naturality of the exterior
-derivative, and the polar change of variables. Applying the rectangle formula to the polar
-pullback gives the annulus formula: the seam edges cancel, and the radial Jacobian is given by
-`extDeriv_pullback_polarCoord_symm_apply`. On an open disc, a one-form which is `C¹` inside and
-only continuous up to the boundary circle still satisfies Stokes' formula when its exterior
-derivative is integrable (`TauCeti.integral_extDeriv_ball`): apply the closed-disc formula on the
-concentric discs of radius `s < r` and let `s` tend to `r`. The bilinear Green formulas in
-`TauCeti.MeasureTheory.Integral.DivergenceTheorem` are special cases.
+The proofs use Mathlib's rectangular divergence theorem, naturality of the exterior derivative, and
+the polar change of variables. Applying the rectangle formula to the polar pullback gives the
+annulus formula: the seam edges cancel, and the radial Jacobian is given by
+{forward (full := TauCeti.extDeriv_pullback_polarCoord_symm_apply)}`extDeriv_pullback_polarCoord_symm_apply`.
+On an open disc, a one-form which is $`C^1` inside and only continuous up to the boundary circle
+still satisfies Stokes' formula when its exterior derivative is integrable
+({forward}`TauCeti.integral_extDeriv_ball`): apply the closed-disc formula on the concentric discs
+of radius $`s < r` and let $`s` tend to $`r`. The bilinear Green formulas in
+{module -checked}`TauCeti.MeasureTheory.Integral.DivergenceTheorem` are special cases.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 16 (Stokes' theorem).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 16 (Stokes' theorem).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Section 4.1 (symplectic area and exactness).
 -/
 
@@ -76,10 +80,10 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Stokes' formula on a rectangle for a one-form `ω` that is continuous on the closed rectangle
-and differentiable in its interior, where its exterior derivative on `((1, 0), (0, 1))` agrees with
-a function `dω` integrable on the closed rectangle. The right and bottom edges have positive signs;
-the left and top edges have negative signs. -/
+/-- Stokes' formula on a rectangle for a one-form {lean}`ω` that is continuous on the closed
+rectangle and differentiable in its interior, where its exterior derivative on $`((1, 0), (0, 1))`
+agrees with a function {lean}`dω` integrable on the closed rectangle. The right and bottom edges
+have positive signs; the left and top edges have negative signs. -/
 theorem integral_prod_Icc_eq_of_extDeriv_eq
     {ω : (ℝ × ℝ) → (ℝ × ℝ) [⋀^Fin 1]→L[ℝ] F} {dω : ℝ × ℝ → F} {a b : ℝ × ℝ} (hab : a ≤ b)
     (hc : ContinuousOn ω (Icc a b))
@@ -146,8 +150,8 @@ section Green
 
 variable {U : Set (ℝ × ℝ)} {fs ft : ℝ × ℝ → ℝ} {a b : ℝ × ℝ}
 
-/-- The exterior derivative `∂_s f_t - ∂_t f_s` of a one-form `f_s ds + f_t dt` that is `C¹` over
-an open neighbourhood of a rectangle is integrable over the rectangle. -/
+/-- The exterior derivative $`\partial_s f_t - \partial_t f_s` of a one-form $`f_s ds + f_t dt` that
+is $`C^1` over an open neighbourhood of a rectangle is integrable over the rectangle. -/
 theorem integrableOn_fderiv_sub_fderiv_Icc (hU : IsOpen U) (hfs : ContDiffOn ℝ 1 fs U)
     (hft : ContDiffOn ℝ 1 ft U) (habU : Icc a b ⊆ U) :
     IntegrableOn (fun z ↦ fderiv ℝ ft z (1, 0) - fderiv ℝ fs z (0, 1)) (Icc a b) :=
@@ -155,9 +159,10 @@ theorem integrableOn_fderiv_sub_fderiv_Icc (hU : IsOpen U) (hfs : ContDiffOn ℝ
     ((hfs.continuousOn_fderiv_of_isOpen hU le_rfl).clm_apply continuousOn_const)).mono
       habU).integrableOn_compact isCompact_Icc
 
-/-- **Green's theorem on a rectangle.** For a one-form `f_s ds + f_t dt` that is `C¹` over an
-open neighbourhood of a rectangle `[a₁, b₁] × [a₂, b₂]`, the integral of its exterior derivative
-`∂_s f_t - ∂_t f_s` over the rectangle is its integral over the positively oriented boundary. -/
+/-- *Green's theorem on a rectangle.* For a one-form $`f_s ds + f_t dt` that is $`C^1` over an open
+neighbourhood of a rectangle $`[a_1, b_1] \times [a_2, b_2]`, the integral of its exterior
+derivative $`\partial_s f_t - \partial_t f_s` over the rectangle is its integral over the positively
+oriented boundary. -/
 theorem integral_fderiv_sub_fderiv_Icc (hU : IsOpen U) (hfs : ContDiffOn ℝ 1 fs U)
     (hft : ContDiffOn ℝ 1 ft U) (hab : a ≤ b) (habU : Icc a b ⊆ U) :
     ∫ z in Icc a b, (fderiv ℝ ft z (1, 0) - fderiv ℝ fs z (0, 1)) =
@@ -223,14 +228,15 @@ theorem integral2_extDeriv
   rw [h]
   abel
 
-/-- **Stokes' formula on the boundary of a cube** for a closed two-form `ψ` that is C¹ on
-`(ℝ × ℝ) × ℝ`: its integrals over the top and bottom faces `[a, b] × {1}` and `[a, b] × {0}`
-differ by the signed sum of its integrals over the four side faces, each parametrized by the
-direction of its edge followed by the last coordinate. All integrals are iterated integrals over
-oriented intervals, so the corners `a` and `b` may come in either order.
+/-- *Stokes' formula on the boundary of a cube* for a closed two-form {lean}`ψ` that is C¹ on
+$`(\mathbb{R} \times \mathbb{R}) \times \mathbb{R}`: its integrals over the top and bottom faces
+$`[a, b] \times \{1\}` and $`[a, b] \times \{0\}` differ by the signed sum of its integrals over the
+four side faces, each parametrized by the direction of its edge followed by the last coordinate. All
+integrals are iterated integrals over oriented intervals, so the corners {lean}`a` and {lean}`b` may
+come in either order.
 
-The proof applies Stokes' formula on the rectangle to the cylinder homotopy `h ψ`, whose exterior
-derivative is the difference of the top and bottom slices of the closed form `ψ`. -/
+The proof applies Stokes' formula on the rectangle to the cylinder homotopy $`h \psi`, whose
+exterior derivative is the difference of the top and bottom slices of the closed form {lean}`ψ`. -/
 theorem integral2_slice_sub_eq_sides
     {ψ : (ℝ × ℝ) × ℝ → ((ℝ × ℝ) × ℝ) [⋀^Fin 2]→L[ℝ] F} (hψ : ContDiff ℝ 1 ψ)
     (hdψ : extDeriv ψ = 0) (a b : ℝ × ℝ) :
@@ -326,14 +332,14 @@ theorem extDeriv_pullback_polarCoord_symm_apply
     ContinuousLinearMap.coe_coe, LinearMap.id_apply, hB] using
     B.toLinearMap₁₂.apply_exp_circleMap_sub_swap (LinearMap.id) p.1 p.2
 
-/-- The pullback of a one-form on `ℂ` along the translated inverse polar map
-`p ↦ z₀ + p.1 e^{i p.2}`. -/
+/-- The pullback of a one-form on $`\mathbb{C}` along the translated inverse polar map
+$`p \mapsto z_0 + p_1 e^{i p_2}`. -/
 private noncomputable def polarPullback (ω : ℂ → ℂ [⋀^Fin 1]→L[ℝ] F) (z₀ : ℂ) :
     ℝ × ℝ → (ℝ × ℝ) [⋀^Fin 1]→L[ℝ] F :=
   fun p ↦ (ω (z₀ + Complex.polarCoord.symm p)).compContinuousLinearMap
     (fderiv ℝ (fun q ↦ z₀ + Complex.polarCoord.symm q) p)
 
-/-- The polar pullback on the radial vector is the form on the unit radial vector `e^{iθ}`. -/
+/-- The polar pullback on the radial vector is the form on the unit radial vector $`e^{i\theta}`. -/
 private theorem polarPullback_apply_radial (ω : ℂ → ℂ [⋀^Fin 1]→L[ℝ] F) (z₀ : ℂ) (r θ : ℝ) :
     polarPullback ω z₀ (r, θ) (fun _ ↦ (1, 0)) = ω (circleMap z₀ r θ) (fun _ ↦ exp (θ * I)) := by
   have hd : fderiv ℝ (fun q ↦ z₀ + Complex.polarCoord.symm q) (r, θ) (1, 0) = exp (θ * I) := by
@@ -408,7 +414,7 @@ theorem integral_extDeriv_closedBall
   rw [hz, intervalIntegral.integral_zero, sub_zero] at h
   exact h
 
-/-- Stokes' formula on an open disc, for a one-form which is `C¹` inside the disc and only
+/-- Stokes' formula on an open disc, for a one-form which is $`C^1` inside the disc and only
 continuous up to its boundary circle, with integrable exterior derivative. -/
 theorem integral_extDeriv_ball
     {ω : ℂ → ℂ [⋀^Fin 1]→L[ℝ] F} {z₀ : ℂ} {r : ℝ} (hr : 0 ≤ r)
@@ -441,13 +447,13 @@ theorem integral_extDeriv_ball
       (nhdsWithin_le_of_mem (Filter.mem_of_superset (Ioo_mem_nhdsLT hr) Ioo_subset_Icc_self)))
     (by filter_upwards [Ioo_mem_nhdsLT hr] with s hs using hsmall s hs)
 
-/-- **Stokes' formula on a closed upper half-annulus.** Let `S` be the closed upper half
-`{z | z₀.im ≤ z.im}` of the annulus of radii `0 ≤ a ≤ b` about `z₀`. If a one-form `ω` is continuous
-on `S` and differentiable at its interior points, where its exterior derivative on `(1, I)` agrees
-with a function `dω` continuous on `S`, then the integral of `dω` over `S` is the integral of `ω`
-over the positively oriented boundary of `S`: the outer half-circle minus the inner half-circle,
-both traversed from the angle `0` to `π`, plus the two segments of the diameter, both traversed
-towards increasing real part. -/
+/-- *Stokes' formula on a closed upper half-annulus.* Let $`S` be the closed upper half
+{lean}`{z : ℂ | z₀.im ≤ z.im}` of the annulus of radii $`0 \le a \le b` about {lean}`z₀`. If a
+one-form {lean}`ω` is continuous on $`S` and differentiable at its interior points, where its
+exterior derivative on $`(1, I)` agrees with a function {lean}`dω` continuous on $`S`, then the
+integral of {lean}`dω` over $`S` is the integral of {lean}`ω` over the positively oriented boundary
+of $`S`: the outer half-circle minus the inner half-circle, both traversed from the angle $`0` to
+$`\pi`, plus the two segments of the diameter, both traversed towards increasing real part. -/
 theorem integral_upperHalfAnnulus_eq_of_extDeriv_eq {ω : ℂ → ℂ [⋀^Fin 1]→L[ℝ] F} {dω : ℂ → F}
     (z₀ : ℂ) {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
     (hω : ContinuousOn ω {z | z₀.im ≤ z.im ∧ a ≤ ‖z - z₀‖ ∧ ‖z - z₀‖ ≤ b})

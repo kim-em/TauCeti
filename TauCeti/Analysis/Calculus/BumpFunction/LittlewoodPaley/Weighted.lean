@@ -8,34 +8,39 @@ module
 public import TauCeti.Analysis.Calculus.BumpFunction.LittlewoodPaley
 import Mathlib.Algebra.Order.Chebyshev
 import TauCeti.Analysis.SpecialFunctions.Pow.Scaling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power-weighted sums of squares of Littlewood–Paley cutoffs
 
-Let `φ` be a bump function on a real normed space, with Littlewood–Paley cutoffs
-`ψⱼ = φ (2^{-j} ·) - φ (2^{1-j} ·)`, `j ∈ ℤ` (`ContDiffBump.littlewoodPaley`). The cutoff `ψⱼ` is
-supported where `‖ξ‖ ≈ 2^j`, so on its support every real power `(2^j)^s` is comparable to
-`‖ξ‖^s`, with constants depending only on `φ` and `s`
-(`ContDiffBump.exists_rpow_le_mul_rpow_and_rpow_le_mul_rpow_of_littlewoodPaley_ne_zero`).
-Since at most boundedly many cutoffs are nonzero at a point, and they sum to `1` away from the
+Let $`\varphi` be a bump function on a real normed space, with Littlewood–Paley cutoffs
+$`\psi_j = \varphi (2^{-j} \cdot) - \varphi (2^{1-j} \cdot)`, $`j \in \mathbb{Z}`
+({name}`ContDiffBump.littlewoodPaley`). The cutoff $`\psi_j` is supported where
+$`\|\xi\| \approx 2^j`, so on its support every real power $`(2^j)^s` is comparable to $`\|\xi\|^s`,
+with constants depending only on $`\varphi` and $`s`
+({forward}`ContDiffBump.exists_rpow_le_mul_rpow_and_rpow_le_mul_rpow_of_littlewoodPaley_ne_zero`).
+Since at most boundedly many cutoffs are nonzero at a point, and they sum to $`1` away from the
 origin, the power-weighted sum of squares is comparable to the power itself:
 
-`c ‖ξ‖^{2s} ≤ ∑ⱼ ((2^j)^s ψⱼ ξ)² ≤ C ‖ξ‖^{2s}`
+$`c \|\xi\|^{2s} \le \sum_j ((2^j)^s \psi_j(\xi))^2 \le C \|\xi\|^{2s}`
 
-for every `ξ ≠ 0` (`ContDiffBump.exists_tsum_rpow_mul_littlewoodPaley_sq_le`,
-`ContDiffBump.exists_rpow_sq_le_mul_tsum_rpow_mul_littlewoodPaley_sq`), the sum having only finitely
-many nonzero terms (`ContDiffBump.summable_rpow_mul_littlewoodPaley_sq`). At `s = 0` this says that
-the sum of squares `∑ⱼ ψⱼ ξ ²` is bounded above and away from `0` off the origin.
+for every $`\xi \ne 0` ({forward}`ContDiffBump.exists_tsum_rpow_mul_littlewoodPaley_sq_le`,
+{forward}`ContDiffBump.exists_rpow_sq_le_mul_tsum_rpow_mul_littlewoodPaley_sq`), the sum having only
+finitely many nonzero terms ({forward}`ContDiffBump.summable_rpow_mul_littlewoodPaley_sq`). At
+$`s = 0` this says that the sum of squares $`\sum_j \psi_j(\xi)^2` is bounded above and away from
+$`0` off the origin.
 
-On the Fourier side this is the pointwise statement behind the equivalence of the
-Littlewood–Paley form `(∑ⱼ 2^{2js} ‖Pⱼ f‖₂²)^{1/2}` of the homogeneous Sobolev norm with the
-Fourier-side seminorm `‖ ‖2πξ‖ˢ 𝓕 f ‖₂`
-(`TauCeti.Analysis.Fourier.LittlewoodPaley.HomogeneousSobolev`).
+On the Fourier side this is the pointwise statement behind the equivalence of the Littlewood–Paley
+form $`(\sum_j 2^{2js} \|P_j f\|_2^2)^{1/2}` of the homogeneous Sobolev norm with the Fourier-side
+seminorm $`\bigl\| \|2\pi\xi\|^s \mathcal{F} f \bigr\|_2`
+({module -checked}`TauCeti.Analysis.Fourier.LittlewoodPaley.HomogeneousSobolev`).
 
 ## References
 
 * H. Bahouri, J.-Y. Chemin, R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
-  Equations*, Section 2.4 (homogeneous Besov spaces, `\dot B^s_{2,2} = \dot H^s`).
+  Equations*, Section 2.4 (homogeneous Besov spaces, $`\dot B^s_{2,2} = \dot H^s`).
 -/
 
 public section
@@ -47,9 +52,10 @@ namespace ContDiffBump
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [HasContDiffBump E]
   (φ : ContDiffBump (0 : E))
 
-/-- **The scale of a cutoff.** There is `C`, depending only on `φ` and `s`, such that
-`(2^j)^s ≤ C ‖ξ‖^s` and `‖ξ‖^s ≤ C (2^j)^s` wherever `ψⱼ ξ ≠ 0`: the cutoff `ψⱼ` is supported in
-the annulus `2^{j-1} φ.rIn ≤ ‖ξ‖ ≤ 2^j φ.rOut`. -/
+/-- *The scale of a cutoff.* There is $`C`, depending only on {lean}`φ` and {lean}`s`, such that
+$`(2^j)^s \le C \|\xi\|^s` and $`\|\xi\|^s \le C (2^j)^s` wherever $`\psi_j \xi \ne 0`: the cutoff
+$`\psi_j` is supported in the annulus $`2^{j-1} r \le \|\xi\| \le 2^j R`, where $`r` is
+{lean}`φ.rIn` and $`R` is {lean}`φ.rOut`. -/
 theorem exists_rpow_le_mul_rpow_and_rpow_le_mul_rpow_of_littlewoodPaley_ne_zero (s : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (j : ℤ) (ξ : E), φ.littlewoodPaley j ξ ≠ 0 →
       ((2 : ℝ) ^ j) ^ s ≤ C * ‖ξ‖ ^ s ∧ ‖ξ‖ ^ s ≤ C * ((2 : ℝ) ^ j) ^ s := by
@@ -80,15 +86,15 @@ theorem exists_rpow_le_mul_rpow_and_rpow_le_mul_rpow_of_littlewoodPaley_ne_zero 
     · rw [mul_comm]
       exact hhi.le
 
-/-- At every point only finitely many of the weighted squares `((2^j)^s ψⱼ ξ)²` are nonzero, so
-they are summable. -/
+/-- At every point only finitely many of the weighted squares $`((2^j)^s \psi_j \xi)^2` are nonzero,
+so they are summable. -/
 theorem summable_rpow_mul_littlewoodPaley_sq (s : ℝ) (ξ : E) :
     Summable fun j : ℤ ↦ (((2 : ℝ) ^ j) ^ s * φ.littlewoodPaley j ξ) ^ 2 := by
   obtain ⟨t, ht, -⟩ := φ.exists_finset_littlewoodPaley_eq_zero ξ
   exact summable_of_ne_finset_zero (s := t) fun j hj ↦ by rw [ht j hj]; simp
 
-/-- **Upper bound for the power-weighted sum of squares.** There is `C`, depending only on `φ` and
-`s`, such that `∑ⱼ ((2^j)^s ψⱼ ξ)² ≤ C (‖ξ‖^s)²` for every `ξ`. -/
+/-- *Upper bound for the power-weighted sum of squares.* There is $`C`, depending only on {lean}`φ`
+and {lean}`s`, such that $`\sum_j ((2^j)^s \psi_j(\xi))^2 \le C (\|\xi\|^s)^2` for every $`\xi`. -/
 theorem exists_tsum_rpow_mul_littlewoodPaley_sq_le (s : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ ξ : E,
       ∑' j : ℤ, (((2 : ℝ) ^ j) ^ s * φ.littlewoodPaley j ξ) ^ 2 ≤ C * (‖ξ‖ ^ s) ^ 2 := by
@@ -113,9 +119,9 @@ theorem exists_tsum_rpow_mul_littlewoodPaley_sq_le (s : ℝ) :
     _ ≤ A ^ 2 * (‖ξ‖ ^ s) ^ 2 * L := by gcongr; exact hL t ξ
     _ = A ^ 2 * L * (‖ξ‖ ^ s) ^ 2 := by ring
 
-/-- **Lower bound for the power-weighted sum of squares.** There is `C`, depending only on `φ` and
-`s`, such that `(‖ξ‖^s)² ≤ C ∑ⱼ ((2^j)^s ψⱼ ξ)²` for every `ξ ≠ 0`. The cutoffs sum to `1` there,
-and at most boundedly many of them are nonzero. -/
+/-- *Lower bound for the power-weighted sum of squares.* There is $`C`, depending only on {lean}`φ`
+and {lean}`s`, such that $`(\|\xi\|^s)^2 \le C \sum_j ((2^j)^s \psi_j(\xi))^2` for every
+$`\xi \ne 0`. The cutoffs sum to $`1` there, and at most boundedly many of them are nonzero. -/
 theorem exists_rpow_sq_le_mul_tsum_rpow_mul_littlewoodPaley_sq (s : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ ξ : E, ξ ≠ 0 →
       (‖ξ‖ ^ s) ^ 2 ≤ C * ∑' j : ℤ, (((2 : ℝ) ^ j) ^ s * φ.littlewoodPaley j ξ) ^ 2 := by

@@ -8,18 +8,20 @@ module
 public import TauCeti.Analysis.Calculus.BochnerLinearization
 public import TauCeti.LinearAlgebra.End.SquareZero
 
+set_option doc.verso true
+
 /-!
 # Face germs detect the ambient ineffective kernel
 
-Consider a finite group fixing a point `x`, a chart `χ` centred at `x` in a normed space
+Consider a finite group fixing a point $`x`, a chart $`\chi` centred at $`x` in a normed space
 over a nontrivially normed field in which the group order is invertible, and a continuous
-linear map `q` to the normal-coordinate space. Suppose the action's coordinate maps are strictly
-differentiable at the origin. An element preserving the normal coordinates near `x` acts as the
-identity near `x` if and only if it fixes the germ parametrized
-by `χ.symm` on `ker q`. More generally, testing on a subset of this kernel with unique
+linear map $`q` to the normal-coordinate space. Suppose the action's coordinate maps are strictly
+differentiable at the origin. An element preserving the normal coordinates near $`x` acts as the
+identity near $`x` if and only if it fixes the germ parametrized
+by $`\chi^{-1}` on $`\ker q`. More generally, testing on a subset of this kernel with unique
 derivatives at zero suffices, including relative quadrants when that hypothesis is verified.
 
-The map `q` may collect several labelled normal coordinates, so the result applies equally
+The map $`q` may collect several labelled normal coordinates, so the result applies equally
 to face intersections. It need not be surjective. Preserving the normal coordinates themselves
 is essential: reflection in a hyperplane fixes that hyperplane but not an ambient neighborhood.
 No faithfulness hypothesis is imposed, and the conclusion retains the actual group elements.
@@ -30,9 +32,9 @@ construct collars or assert the same conclusion for face-permuting actions.
 
 ## References
 
-* S. Bochner, *Compact groups of differentiable transformations*, Ann. of Math. (2) 46
+* S. Bochner, _Compact groups of differentiable transformations_, Ann. of Math. (2) 46
   (1945), 372–381.
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Chapter 1.
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Chapter 1.
 -/
 
 public section
@@ -47,12 +49,12 @@ variable {𝕜 G X E F : Type*} [NontriviallyNormedField 𝕜] [Group G] [Fintyp
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- For a finite action fixing `x`, an element preserving linear normal coordinates in a chart
-centred at `x` has identity germ on the common coordinate kernel if and only if it has identity
-ambient germ. The test set `s` in the kernel need only have unique derivatives at zero,
-so it can be a relative quadrant rather than a whole neighborhood. The coordinate maps need
-only be strictly differentiable at the origin; normal coordinates need only be preserved
-near it. The group order must be invertible in the coefficient field. -/
+/-- For a finite action fixing {lean}`x`, an element preserving linear normal coordinates in a chart
+centred at {lean}`x` has identity germ on the common coordinate kernel if and only if it has
+identity ambient germ. The test set {lean}`s` in the kernel need only have unique derivatives at
+zero, so it can be a relative quadrant rather than a whole neighborhood. The coordinate maps need
+only be strictly differentiable at the origin; normal coordinates need only be preserved near it.
+The group order must be invertible in the coefficient field. -/
 theorem eventually_smul_eq_iff_on_ker (χ : OpenPartialHomeomorph X E) {x : X}
     (hx : x ∈ χ.source) (hχx : χ x = 0) (hfix : ∀ g : G, g • x = x)
     (q : E →L[𝕜] F) {s : Set q.ker} (hs : UniqueDiffWithinAt 𝕜 s 0)

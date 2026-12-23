@@ -7,13 +7,16 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Defs
 import Mathlib.Analysis.Calculus.FDeriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fréchet derivative of quotients into a normed field
 
-This file provides the Fréchet quotient rule (`HasStrictFDerivAt.div`, `HasFDerivWithinAt.div`,
-and `HasFDerivAt.div`) for functions taking values in a normed field `𝕜'` over a nontrivially
-normed base field `𝕜`.
+This file provides the Fréchet quotient rule ({forward}`HasStrictFDerivAt.div`,
+{forward}`HasFDerivWithinAt.div`, and {forward}`HasFDerivAt.div`) for functions taking values in a
+normed field $`\mathbb{k}'` over a nontrivially normed base field $`\mathbb{k}`.
 -/
 
 public section
@@ -32,9 +35,9 @@ private theorem div_fderiv_eq (hq : g x ≠ 0) :
   field_simp
   ring
 
-/-- Fréchet quotient rule for `HasStrictFDerivAt`: if `f` and `g` have strict Fréchet derivatives
-`f'` and `g'` at `x` and `g x ≠ 0`, then `f / g` has strict Fréchet derivative
-`(g x)⁻¹ • (f' - (f x / g x) • g')` at `x`. -/
+/-- Fréchet quotient rule for {name}`HasStrictFDerivAt`: if {lean}`f` and {lean}`g` have strict
+Fréchet derivatives {lean}`f'` and {lean}`g'` at {lean}`x` and {lean}`g x ≠ 0`, then $`f / g` has
+strict Fréchet derivative {lean}`(g x)⁻¹ • (f' - (f x / g x) • g')` at {lean}`x`. -/
 @[to_fun]
 theorem _root_.HasStrictFDerivAt.div (hf : HasStrictFDerivAt f f' x) (hg : HasStrictFDerivAt g g' x)
     (hq : g x ≠ 0) :
@@ -43,9 +46,10 @@ theorem _root_.HasStrictFDerivAt.div (hf : HasStrictFDerivAt f f' x) (hg : HasSt
   have hmul := hf.mul ((hasStrictFDerivAt_inv' hq).comp x hg)
   exact hmul.congr_fderiv (div_fderiv_eq hq)
 
-/-- Fréchet quotient rule for `HasFDerivWithinAt`: if `f` and `g` have Fréchet derivatives `f'`
-and `g'` within `s` at `x` and `g x ≠ 0`, then `f / g` has Fréchet derivative
-`(g x)⁻¹ • (f' - (f x / g x) • g')` within `s` at `x`. -/
+/-- Fréchet quotient rule for {name}`HasFDerivWithinAt`: if {lean}`f` and {lean}`g` have Fréchet
+derivatives {lean}`f'` and {lean}`g'` within {lean}`s` at {lean}`x` and {lean}`g x ≠ 0`, then
+$`f / g` has Fréchet derivative {lean}`(g x)⁻¹ • (f' - (f x / g x) • g')` within {lean}`s` at
+{lean}`x`. -/
 @[to_fun]
 theorem _root_.HasFDerivWithinAt.div (hf : HasFDerivWithinAt f f' s x)
     (hg : HasFDerivWithinAt g g' s x) (hq : g x ≠ 0) :
@@ -54,9 +58,9 @@ theorem _root_.HasFDerivWithinAt.div (hf : HasFDerivWithinAt f f' s x)
   have hmul := hf.mul ((hasFDerivAt_inv' hq).comp_hasFDerivWithinAt x hg)
   exact hmul.congr_fderiv (div_fderiv_eq hq)
 
-/-- Fréchet quotient rule for `HasFDerivAt`: if `f` and `g` have Fréchet derivatives `f'` and `g'`
-at `x` and `g x ≠ 0`, then `f / g` has Fréchet derivative
-`(g x)⁻¹ • (f' - (f x / g x) • g')` at `x`. -/
+/-- Fréchet quotient rule for {name}`HasFDerivAt`: if {lean}`f` and {lean}`g` have Fréchet
+derivatives {lean}`f'` and {lean}`g'` at {lean}`x` and {lean}`g x ≠ 0`, then $`f / g` has Fréchet
+derivative {lean}`(g x)⁻¹ • (f' - (f x / g x) • g')` at {lean}`x`. -/
 @[to_fun]
 theorem _root_.HasFDerivAt.div (hf : HasFDerivAt f f' x) (hg : HasFDerivAt g g' x)
     (hq : g x ≠ 0) :

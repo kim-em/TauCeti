@@ -9,27 +9,31 @@ public import TauCeti.Analysis.Calculus.FrechetSubdifferential
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.InnerProductSpace.Dual
 import TauCeti.Analysis.Convex.Subgradient.Image
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiability of convex functions through Fréchet differentials
 
-On a finite-dimensional real inner product space, a function convex on a neighbourhood of `x` is
-differentiable at `x` exactly when its Fréchet subdifferential `D⁻u(x)` has at most one element,
-and a concave function exactly when its Fréchet superdifferential `D⁺u(x)` does. This is
-Rockafellar's criterion `TauCeti.differentiableAt_toReal_iff_subsingleton_subdifferential`,
-applied to `u` extended by `⊤` outside the neighbourhood: every convex subgradient `a` of the
-extension gives the Fréchet subgradient `⟪a, ·⟫` of `u`.
+On a finite-dimensional real inner product space, a function convex on a neighbourhood of $`x` is
+differentiable at $`x` exactly when its Fréchet subdifferential $`D^-u(x)` has at most one element,
+and a concave function exactly when its Fréchet superdifferential $`D^+u(x)` does. This is
+Rockafellar's criterion {name}`TauCeti.differentiableAt_toReal_iff_subsingleton_subdifferential`,
+applied to $`u` extended by {lean}`(⊤ : EReal)` outside the neighbourhood: every convex subgradient
+$`a` of the extension gives the Fréchet subgradient $`\langle a, \cdot \rangle` of $`u`.
 
 ## Main results
 
-* `ConvexOn.differentiableAt_iff_subsingleton_frechetSubdifferential`: a convex function is
-  differentiable at an interior point of its domain exactly when `D⁻u(x)` is a subsingleton.
-* `ConcaveOn.differentiableAt_iff_subsingleton_frechetSuperdifferential`: a concave function is
-  differentiable at an interior point of its domain exactly when `D⁺u(x)` is a subsingleton.
+* {forward}`ConvexOn.differentiableAt_iff_subsingleton_frechetSubdifferential`: a convex function is
+  differentiable at an interior point of its domain exactly when $`D^-u(x)` is a subsingleton.
+* {forward}`ConcaveOn.differentiableAt_iff_subsingleton_frechetSuperdifferential`: a concave
+  function is differentiable at an interior point of its domain exactly when $`D^+u(x)` is a
+  subsingleton.
 
 ## References
 
-* R. T. Rockafellar, *Convex Analysis*, Princeton University Press, 1970, Theorem 25.1.
+* R. T. Rockafellar, _Convex Analysis_, Princeton University Press, 1970, Theorem 25.1.
 -/
 
 public section
@@ -42,10 +46,11 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {s : Set E} {u : E → ℝ} {x : E}
 
-/-- **Differentiability of convex functions.** A function convex on a neighbourhood `s` of `x` in a
-finite-dimensional real inner product space is differentiable at `x` exactly when its Fréchet
-subdifferential at `x` has at most one element. This is Rockafellar's criterion
-`TauCeti.differentiableAt_toReal_iff_subsingleton_subdifferential` for `u` extended by `⊤`. -/
+/-- *Differentiability of convex functions.* A function convex on a neighbourhood {lean}`s` of
+{lean}`x` in a finite-dimensional real inner product space is differentiable at {lean}`x` exactly
+when its Fréchet subdifferential at {lean}`x` has at most one element. This is Rockafellar's
+criterion {name}`TauCeti.differentiableAt_toReal_iff_subsingleton_subdifferential` for {lean}`u`
+extended by {lean}`(⊤ : EReal)`. -/
 theorem _root_.ConvexOn.differentiableAt_iff_subsingleton_frechetSubdifferential
     (hu : ConvexOn ℝ s u) (hs : s ∈ 𝓝 x) :
     DifferentiableAt ℝ u x ↔ (frechetSubdifferential u x).Subsingleton := by
@@ -70,9 +75,9 @@ theorem _root_.ConvexOn.differentiableAt_iff_subsingleton_frechetSubdifferential
   filter_upwards [hs] with y hy
   simp [hy]
 
-/-- **Differentiability of concave functions.** A function concave on a neighbourhood `s` of `x` in
-a finite-dimensional real inner product space is differentiable at `x` exactly when its Fréchet
-superdifferential at `x` has at most one element. -/
+/-- *Differentiability of concave functions.* A function concave on a neighbourhood {lean}`s` of
+{lean}`x` in a finite-dimensional real inner product space is differentiable at {lean}`x` exactly
+when its Fréchet superdifferential at {lean}`x` has at most one element. -/
 theorem _root_.ConcaveOn.differentiableAt_iff_subsingleton_frechetSuperdifferential
     (hu : ConcaveOn ℝ s u) (hs : s ∈ 𝓝 x) :
     DifferentiableAt ℝ u x ↔ (frechetSuperdifferential u x).Subsingleton := by

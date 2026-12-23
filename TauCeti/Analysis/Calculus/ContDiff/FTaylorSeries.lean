@@ -11,45 +11,50 @@ public import TauCeti.Analysis.Calculus.FDeriv.Submodule
 public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 public import TauCeti.Analysis.Calculus.UniformLimitsDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taylor derivative series: transport, limits, and gluing
 
-`HasFTaylorSeriesUpToOn.apply_mem_of_mapsTo`: for a Taylor derivative series `q` of `f` up to
-order `n` on a set `s` of unique differentiability, if `f` maps `s` into a closed subspace, then
-the coefficients `q x m` take values there at every `x ∈ s` and every order `m ≤ n`. The proof
-uses the closed-subspace derivative criterion at each successive order; on a set of unique
-differentiability the tangent cone densely spans the domain, so derivatives within the set stay
-in the subspace.
+{forward}`HasFTaylorSeriesUpToOn.apply_mem_of_mapsTo`: for a Taylor derivative series $`q` of $`f`
+up to order $`n` on a set $`s` of unique differentiability, if $`f` maps $`s` into a closed
+subspace, then the coefficients $`q(x)(m)` take values there at every $`x \in s` and every order
+$`m \le n`. The proof uses the closed-subspace derivative criterion at each successive order; on a
+set of unique differentiability the tangent cone densely spans the domain, so derivatives within the
+set stay in the subspace.
 
-`LinearIsometry.exists_hasFTaylorSeriesUpToOn_of_comp`: a Taylor derivative series of `i ∘ f` up
-to order `n` on a set `s` lifts through a linear isometry `i` to one of `f` on `s` when its
-coefficients of orders `m ≤ n` at points of `s` lie in the range of `i`; this lifting does not
-require the range to be closed.
+{forward}`LinearIsometry.exists_hasFTaylorSeriesUpToOn_of_comp`: a Taylor derivative series of
+$`i \circ f` up to order $`n` on a set $`s` lifts through a linear isometry $`i` to one of $`f` on
+$`s` when its coefficients of orders $`m \le n` at points of $`s` lie in the range of $`i`; this
+lifting does not require the range to be closed.
 
 These set versions adapt the arguments of the global results
-`HasFTaylorSeriesUpTo.apply_mem_of_range_subset` and
-`LinearIsometry.exists_hasFTaylorSeriesUpTo_of_comp`, which are their specializations to
-`Set.univ`.
+{forward}`HasFTaylorSeriesUpTo.apply_mem_of_range_subset` and
+{forward}`LinearIsometry.exists_hasFTaylorSeriesUpTo_of_comp`, which are their specializations to
+{name}`Set.univ`.
 
-Over a real or complex normed field, locally uniform limits of the coefficients of Taylor
-derivative series are again Taylor derivative series, provided the underlying functions converge
-pointwise. This is the derivative-compatibility step in completeness of smooth function spaces.
-The set need not be open: it suffices that each of its points has a convex neighbourhood within
-it, as for the closed half-spaces and orthants that are the chart targets of manifolds with
-boundary or corners. The limit argument along segments in those neighbourhoods is
-`Convex.hasFDerivWithinAt_of_tendstoLocallyUniformlyOn`.
-`IsOpen.exists_smooth_of_locallyUniform_jet_limits` specializes this to canonical iterated
+Over a real or complex normed field, locally uniform limits of the coefficients of Taylor derivative
+series are again Taylor derivative series, provided the underlying functions converge pointwise.
+This is the derivative-compatibility step in completeness of smooth function spaces. The set need
+not be open: it suffices that each of its points has a convex neighbourhood within it, as for the
+closed half-spaces and orthants that are the chart targets of manifolds with boundary or corners.
+The limit argument along segments in those neighbourhoods is
+{name}`Convex.hasFDerivWithinAt_of_tendstoLocallyUniformlyOn`.
+{forward}`IsOpen.exists_smooth_of_locallyUniform_jet_limits` specializes this to canonical iterated
 derivatives on an open set, recovering a smooth limit with those derivatives, and
-`IsOpen.exists_contDiffOn_tendstoLocallyUniformlyOn_iteratedFDeriv` produces a `Cᵏ` limit of maps
-whose derivatives through order `k` are uniformly Cauchy on compact sets, for a complete target.
+{forward}`IsOpen.exists_contDiffOn_tendstoLocallyUniformlyOn_iteratedFDeriv` produces a $`C^k` limit
+of maps whose derivatives through order $`k` are uniformly Cauchy on compact sets, for a complete
+target.
 
-Taylor series with matching coefficients glue across two closed sets on their union.
-For a closed cover of the whole space this gives a global piecewise Cᵏ criterion.
-Finite sums and constant scalar multiples carry the corresponding coefficientwise series.
-Basic evaluation and identity formulas for `ftaylorSeries` are also provided
-(`TauCeti.ftaylorSeries_apply`, `TauCeti.ftaylorSeries_id`), and the iterated derivatives of
-`fderiv 𝕜 g` are expressed through those of `g` (`TauCeti.iteratedFDeriv_fderiv`).
+Taylor series with matching coefficients glue across two closed sets on their union. For a closed
+cover of the whole space this gives a global piecewise Cᵏ criterion. Finite sums and constant scalar
+multiples carry the corresponding coefficientwise series. Basic evaluation and identity formulas for
+{name}`ftaylorSeries` are also provided ({forward}`TauCeti.ftaylorSeries_apply`,
+{forward}`TauCeti.ftaylorSeries_id`), and the iterated derivatives of
+$`\operatorname{fderiv}(\mathbb{k}, g)` are expressed through those of $`g`
+({forward}`TauCeti.iteratedFDeriv_fderiv`).
 -/
 
 public section
@@ -63,9 +68,10 @@ variable {𝕜 D F : Type*} [NontriviallyNormedField 𝕜]
   {n : WithTop ℕ∞} {f : D → F} {q : D → FormalMultilinearSeries 𝕜 D F}
   {S : Submodule 𝕜 F}
 
-/-- Let `q` be a Taylor derivative series up to order `n` of `f` on a set `s` of unique
-differentiability, and let `f` map `s` into a closed subspace. Then at every point `x ∈ s`, the
-coefficients of every order `m ≤ n` take values in that subspace. -/
+/-- Let {lean}`q` be a Taylor derivative series up to order {lean}`n` of {lean}`f` on a set
+{lean}`s` of unique differentiability, and let {lean}`f` map {lean}`s` into a closed subspace. Then
+at every point $`x \in s`, the coefficients of every order $`m \le n` take values in that subspace.
+-/
 theorem HasFTaylorSeriesUpToOn.apply_mem_of_mapsTo
     {s : Set D} (hq : HasFTaylorSeriesUpToOn n f q s) (hs : UniqueDiffOn 𝕜 s)
     (hS : IsClosed (S : Set F))
@@ -99,15 +105,15 @@ theorem HasFTaylorSeriesUpToOn.apply_mem_of_mapsTo
     simpa only [A, ContinuousMultilinearMap.curryLeft_apply, Fin.cons_self_tail]
       using hv (Fin.tail v)
 
-/-- For a Taylor derivative series up to order `n` of a function valued in a closed subspace,
-the coefficients of every order `m ≤ n` take values in that subspace. -/
+/-- For a Taylor derivative series up to order {lean}`n` of a function valued in a closed subspace,
+the coefficients of every order $`m \le n` take values in that subspace. -/
 theorem HasFTaylorSeriesUpTo.apply_mem_of_range_subset
     (hq : HasFTaylorSeriesUpTo n f q) (hS : IsClosed (S : Set F))
     (hf : range f ⊆ S) (m : ℕ) (hm : m ≤ n) (x : D) (v : Fin m → D) : q x m v ∈ S :=
   (hasFTaylorSeriesUpToOn_univ_iff.2 hq).apply_mem_of_mapsTo uniqueDiffOn_univ hS
     (fun y _ ↦ hf ⟨y, rfl⟩) m hm (mem_univ x) v
 
-/-- **Uniform limits of Taylor series on locally convex sets.** On a set each of whose points has
+/-- *Uniform limits of Taylor series on locally convex sets.* On a set each of whose points has
 a convex neighbourhood within the set, locally uniform limits of Taylor derivative series are
 Taylor derivative series of the pointwise limit. Such sets include convex sets, open sets, and
 their intersections, for instance the closed half-spaces and orthants of models with boundary or
@@ -202,11 +208,11 @@ theorem exists_smooth_of_locallyUniform_jet_limits [IsRCLikeNormedField 𝕜]
   exact (iteratedFDerivWithin_of_isOpen m hΩ hx).symm.trans
     (hT.eq_iteratedFDerivWithin_of_uniqueDiffOn (by simp) hΩ.uniqueDiffOn hx).symm
 
-/-- Maps that are `Cᵏ` on an open set `s`, with derivatives of every order `i ≤ k` uniformly
-Cauchy on compact subsets of `s`, converge in all these derivatives, locally uniformly on `s`, to a
-map that is `Cᵏ` on `s`. Here the limits are not given but come from completeness of `F`; for
-smooth maps with given limits of all orders see
-`IsOpen.exists_smooth_of_locallyUniform_jet_limits`. -/
+/-- Maps that are $`C^k` on an open set {lean}`s`, with derivatives of every order $`i \le k`
+uniformly Cauchy on compact subsets of {lean}`s`, converge in all these derivatives, locally
+uniformly on {lean}`s`, to a map that is $`C^k` on {lean}`s`. Here the limits are not given but come
+from completeness of {lean}`F`; for smooth maps with given limits of all orders see
+{name}`IsOpen.exists_smooth_of_locallyUniform_jet_limits`. -/
 theorem exists_contDiffOn_tendstoLocallyUniformlyOn_iteratedFDeriv [IsRCLikeNormedField 𝕜]
     [LocallyCompactSpace D] [CompleteSpace F] {s : Set D} (hs : IsOpen s) {k : ℕ}
     {ι : Type*} {l : Filter ι} [l.NeBot] {f : ι → D → F} (hf : ∀ m, ContDiffOn 𝕜 k (f m) s)
@@ -240,9 +246,10 @@ noncomputable section
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- A Taylor derivative series of `i ∘ f` up to order `n` on a set `s` lifts through the linear
-isometry `i` to a Taylor derivative series of `f` up to order `n` on `s`, when its coefficients of
-orders `m ≤ n` at points of `s` lie in the range of `i`. -/
+/-- A Taylor derivative series of $`i \circ f` up to order {lean}`n` on a set {lean}`s` lifts
+through the linear isometry {lean}`i` to a Taylor derivative series of {lean}`f` up to order
+{lean}`n` on {lean}`s`, when its coefficients of orders $`m \le n` at points of {lean}`s` lie in the
+range of {lean}`i`. -/
 theorem LinearIsometry.exists_hasFTaylorSeriesUpToOn_of_comp (i : E →ₗᵢ[𝕜] F)
     {s : Set D} {f : D → E} {n : WithTop ℕ∞} {q : D → FormalMultilinearSeries 𝕜 D F}
     (hq : HasFTaylorSeriesUpToOn n (i ∘ f) q s)
@@ -292,8 +299,9 @@ theorem LinearIsometry.exists_hasFTaylorSeriesUpToOn_of_comp (i : E →ₗᵢ[�
       (by simpa only [hd] using hq.fderivWithin m hm x hx)
       (eventually_mem_nhdsWithin.mono fun _ hy ↦ hJp m (le_of_lt hm) hy) hx
 
-/-- A Taylor derivative series of `i ∘ f` lifts through the linear isometry `i` when its
-coefficients of orders `m ≤ n` lie in the range of `i`. No closed-range assumption is needed. -/
+/-- A Taylor derivative series of $`i \circ f` lifts through the linear isometry {lean}`i` when its
+coefficients of orders $`m \le n` lie in the range of {lean}`i`. No closed-range assumption is
+needed. -/
 theorem LinearIsometry.exists_hasFTaylorSeriesUpTo_of_comp (i : E →ₗᵢ[𝕜] F)
     {f : D → E} {n : WithTop ℕ∞} {q : D → FormalMultilinearSeries 𝕜 D F}
     (hq : HasFTaylorSeriesUpTo n (i ∘ f) q)
@@ -404,12 +412,13 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- Unfold `ftaylorSeries` at a given order `n` to `iteratedFDeriv`. -/
+/-- Unfold {name}`ftaylorSeries` at a given order {lean}`n` to {name}`iteratedFDeriv`. -/
 theorem ftaylorSeries_apply (f : E → F) (x : E) (n : ℕ) :
     ftaylorSeries 𝕜 f x n = iteratedFDeriv 𝕜 n f x :=
   (rfl)
 
-/-- The formal Taylor series of the identity map at `x` is `FormalMultilinearSeries.id 𝕜 E x`. -/
+/-- The formal Taylor series of the identity map at {lean}`x` is
+{lean}`FormalMultilinearSeries.id 𝕜 E x`. -/
 @[simp]
 theorem ftaylorSeries_id (x : E) :
     ftaylorSeries 𝕜 (_root_.id : E → E) x = FormalMultilinearSeries.id 𝕜 E x := by
@@ -429,9 +438,10 @@ theorem ftaylorSeries_id (x : E) :
     rw [h, iteratedFDeriv_succ_const]
     simp
 
-/-- The iterated derivative of order `m` of the derivative `fderiv 𝕜 g` is the iterated derivative
-of order `m + 1` of `g`, curried on the right. This is `iteratedFDeriv_succ_eq_comp_right` solved
-for the iterated derivative of `fderiv 𝕜 g`; `norm_iteratedFDeriv_fderiv` is its norm form. -/
+/-- The iterated derivative of order {lean}`m` of the derivative {lean}`fderiv 𝕜 g` is the iterated
+derivative of order $`m + 1` of {lean}`g`, curried on the right. This is
+{name}`iteratedFDeriv_succ_eq_comp_right` solved for the iterated derivative of {lean}`fderiv 𝕜 g`;
+{name}`norm_iteratedFDeriv_fderiv` is its norm form. -/
 theorem iteratedFDeriv_fderiv (g : E → F) (m : ℕ) (x : E) :
     iteratedFDeriv 𝕜 m (fderiv 𝕜 g) x =
       continuousMultilinearCurryRightEquiv' 𝕜 m E F (iteratedFDeriv 𝕜 (m + 1) g x) := by

@@ -14,63 +14,70 @@ import Mathlib.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.SpecialFunctions.Complex.Exp.DivNearOne
 import TauCeti.Analysis.SpecialFunctions.Complex.Log.SumNearOne
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The phase `∑ₖ xₖ + D / ∏ₖ xₖ`: critical points and Hessian
+# The phase $`\sum_k x_k + D / \prod_k x_k`: critical points and Hessian
 
-For a field `𝕜`, a finite index type `ι` with `n` elements and `D : 𝕜`, the
-*hyper-Kloosterman phase* is
+For a field $`\mathbb{k}`, a finite index type $`\iota` with $`n` elements and $`D : \mathbb{k}`,
+the _hyper-Kloosterman phase_ is
 
-  `g_D(x) = ∑ₖ xₖ + D / ∏ₖ xₖ`,
+  $`g_D(x) = \sum_k x_k + D / \prod_k x_k`,
 
-a function on `(𝕜ˣ)ⁿ`, written here on all of `ι → 𝕜` (where some `xₖ = 0` the quotient is `0`
-by convention). It is the phase of the oscillatory integrals whose stationary-phase evaluation
-over `ℂ` and over non-archimedean fields gives the archimedean and `p`-adic analogues of the
-hyper-Kloosterman sums `TauCeti.hyperKloosterman`.
+a function on $`(\mathbb{k}^x)^n`, written here on all of $`\iota \to \mathbb{k}` (where some
+$`x_k = 0` the quotient is $`0` by convention). It is the phase of the oscillatory integrals whose
+stationary-phase evaluation over $`\mathbb{C}` and over non-archimedean fields gives the archimedean
+and $`p`-adic analogues of the hyper-Kloosterman sums
+{name (scope := "TauCeti.NumberTheory.HyperKloosterman.Basic")}`TauCeti.hyperKloosterman`.
 
-On `(𝕜ˣ)ⁿ` its partial derivatives are `∂ₖ g_D(x) = 1 - D / (xₖ ∏ᵢ xᵢ)`
-(`TauCeti.hyperKloostermanPhaseGrad`), the critical points are the diagonal points `(z, …, z)`
-with `z ^ (n + 1) = D`, the value there is `(n + 1) z`, the Hessian there is
-`z⁻¹ (1 + 𝟙𝟙ᵀ)` and its determinant is `(n + 1) / zⁿ`. Over `ℂ`, a point where every partial
-derivative is smaller than `η ≤ 1/3` in modulus lies within `6 η |z|` of such a critical point in
-every coordinate; hence the gradient is bounded below away from the critical points, uniformly in
-`D` in a bounded set.
+On $`(\mathbb{k}^x)^n` its partial derivatives are $`\partial_k g_D(x) = 1 - D / (x_k \prod_i x_i)`
+({forward}`TauCeti.hyperKloostermanPhaseGrad`), the critical points are the diagonal points
+$`(z, \ldots, z)` with $`z^{n + 1} = D`, the value there is $`(n + 1) z`, the Hessian there is
+$`z^{-1} (1 + 𝟙𝟙^T)` and its determinant is $`(n + 1) / z^n`. Over $`\mathbb{C}`, a point where
+every partial derivative is smaller than $`\eta \le 1/3` in modulus lies within $`6 \eta |z|` of
+such a critical point in every coordinate; hence the gradient is bounded below away from the
+critical points, uniformly in $`D` in a bounded set.
 
 ## Main definitions
 
-* `TauCeti.hyperKloostermanPhase D x`: the phase `∑ₖ xₖ + D / ∏ₖ xₖ`.
-* `TauCeti.hyperKloostermanPhaseGrad D x k`: its `k`-th partial derivative `1 - D / (xₖ ∏ᵢ xᵢ)`.
+* {forward}`TauCeti.hyperKloostermanPhase` applied to $`D` and $`x`: the phase
+  $`\sum_k x_k + D / \prod_k x_k`.
+* {forward}`TauCeti.hyperKloostermanPhaseGrad` applied to $`D`, $`x` and $`k`: its $`k`-th partial
+  derivative $`1 - D / (x_k \prod_i x_i)`.
 
 ## Main statements
 
-* `TauCeti.hasFDerivAt_hyperKloostermanPhase`: the Fréchet derivative on `(𝕜ˣ)ⁿ`, with
-  `TauCeti.fderiv_hyperKloostermanPhase_apply_single` for the partial derivatives.
-* `TauCeti.hyperKloostermanPhaseGrad_eq_zero_iff`,
-  `TauCeti.fderiv_hyperKloostermanPhase_eq_zero_iff`: the critical points are the points
-  `(z, …, z)` with `z ^ (n + 1) = D`.
-* `TauCeti.hyperKloostermanPhase_const`: the value `(n + 1) z` there.
-* `TauCeti.hasFDerivAt_hyperKloostermanPhaseGrad`,
-  `TauCeti.iteratedFDeriv_hyperKloostermanPhase_single`: the second partial derivatives
-  `∂ⱼ∂ₖ g_D(x) = D (δⱼₖ + 1) / (xⱼ xₖ ∏ᵢ xᵢ)`.
-* `TauCeti.of_iteratedFDeriv_hyperKloostermanPhase_const`,
-  `TauCeti.det_of_iteratedFDeriv_hyperKloostermanPhase_const`: at a critical point the Hessian
-  is `z⁻¹ (1 + 𝟙𝟙ᵀ)`, of determinant `(n + 1) / zⁿ`.
-* `TauCeti.exists_pow_eq_norm_sub_le_of_norm_hyperKloostermanPhaseGrad_lt`: over `ℂ`, if
-  `η ≤ 1/3` and `|∂ₖ g_D(x)| < η` for all `k`, some `z` with `z ^ (n + 1) = D` has
-  `|xₖ - z| ≤ 6 η |z|` for all `k`.
-* `TauCeti.exists_pos_le_norm_hyperKloostermanPhaseGrad`: over `ℂ`, for `D` in a bounded set and
-  `x` at sup-distance at least `δ > 0` from every critical point, the gradient has sup norm at
-  least some `c > 0`.
+* {forward}`TauCeti.hasFDerivAt_hyperKloostermanPhase`: the Fréchet derivative on
+  $`(\mathbb{k}^x)^n`, with {forward}`TauCeti.fderiv_hyperKloostermanPhase_apply_single` for the
+  partial derivatives.
+* {forward}`TauCeti.hyperKloostermanPhaseGrad_eq_zero_iff`,
+  {forward}`TauCeti.fderiv_hyperKloostermanPhase_eq_zero_iff`: the critical points are the points
+  $`(z, \ldots, z)` with $`z^{n + 1} = D`.
+* {forward}`TauCeti.hyperKloostermanPhase_const`: the value $`(n + 1) z` there.
+* {forward}`TauCeti.hasFDerivAt_hyperKloostermanPhaseGrad`,
+  {forward}`TauCeti.iteratedFDeriv_hyperKloostermanPhase_single`: the second partial derivatives
+  $`\partial_j \partial_k g_D(x) = D (\delta_{jk} + 1) / (x_j x_k \prod_i x_i)`.
+* {forward}`TauCeti.of_iteratedFDeriv_hyperKloostermanPhase_const`,
+  {forward}`TauCeti.det_of_iteratedFDeriv_hyperKloostermanPhase_const`: at a critical point the
+  Hessian is $`z^{-1} (1 + 𝟙𝟙^T)`, of determinant $`(n + 1) / z^n`.
+* {forward}`TauCeti.exists_pow_eq_norm_sub_le_of_norm_hyperKloostermanPhaseGrad_lt`: over
+  $`\mathbb{C}`, if $`\eta \le 1/3` and $`|\partial_k g_D(x)| < \eta` for all $`k`, some $`z` with
+  $`z^{n + 1} = D` has $`|x_k - z| \le 6 \eta |z|` for all $`k`.
+* {forward}`TauCeti.exists_pos_le_norm_hyperKloostermanPhaseGrad`: over $`\mathbb{C}`, for $`D` in a
+  bounded set and $`x` at sup-distance at least $`\delta > 0` from every critical point, the
+  gradient has sup norm at least some $`c > 0`.
 
 ## References
 
 The statements are those of the critical-point lemmas
-`Formalism.FourierDecayAlt.G.PhaseFunctionCritical`, `Formalism.FourierDecayAlt.G.HessCrit`,
-`Formalism.FourierDecayAlt.G.HessDet` and `Formalism.FourierDecayAlt.G.GradLower`
-(`Formalism/HermitianCurvature/StatementG.lean`) and
-`Formalism.FourierDecayAlt.P.G1.gradSmall6`
-(`Formalism/HermitianCurvature/HermitianCurvatureProofs/PhaseFunctionCriticalPoints.lean`) of
-L. Alpöge's Lean formalization of the Riemann hypothesis for Dirichlet L-functions,
+Formalism.FourierDecayAlt.G.PhaseFunctionCritical, Formalism.FourierDecayAlt.G.HessCrit,
+Formalism.FourierDecayAlt.G.HessDet and Formalism.FourierDecayAlt.G.GradLower
+([Formalism/HermitianCurvature/StatementG.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/main/Formalism/HermitianCurvature/StatementG.lean))
+and Formalism.FourierDecayAlt.P.G1.gradSmall6
+([Formalism/HermitianCurvature/HermitianCurvatureProofs/PhaseFunctionCriticalPoints.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/main/Formalism/HermitianCurvature/HermitianCurvatureProofs/PhaseFunctionCriticalPoints.lean))
+of L. Alpöge's Lean formalization of the Riemann hypothesis for Dirichlet L-functions,
 https://github.com/leanprover-community/riemann-hypothesis.
 -/
 
@@ -86,40 +93,40 @@ section Field
 
 variable [Field 𝕜]
 
-/-- The *hyper-Kloosterman phase* `g_D(x) = ∑ₖ xₖ + D / ∏ₖ xₖ`. It is meant on `(𝕜ˣ)ⁿ`; where
-some `xₖ = 0` the quotient is `0`. -/
+/-- The _hyper-Kloosterman phase_ $`g_D(x) = \sum_k x_k + D / \prod_k x_k`. It is meant on
+$`(\mathbb{k}^x)^n`; where some $`x_k = 0` the quotient is $`0`. -/
 def hyperKloostermanPhase (D : 𝕜) (x : ι → 𝕜) : 𝕜 :=
   ∑ k, x k + D / ∏ k, x k
 
-/-- The defining formula of `TauCeti.hyperKloostermanPhase`. -/
+/-- The defining formula of {name}`TauCeti.hyperKloostermanPhase`. -/
 theorem hyperKloostermanPhase_apply (D : 𝕜) (x : ι → 𝕜) :
     hyperKloostermanPhase D x = ∑ k, x k + D / ∏ k, x k := by
   rw [hyperKloostermanPhase]
 
-/-- The `k`-th partial derivative `1 - D / (xₖ ∏ᵢ xᵢ)` of the hyper-Kloosterman phase
-(`TauCeti.fderiv_hyperKloostermanPhase_apply_single`), as a function of `x` on all of `ι → 𝕜`.
-Where some `xᵢ = 0` it is `1`. -/
+/-- The {lean}`k`-th partial derivative $`1 - D / (x_k \prod_i x_i)` of the hyper-Kloosterman phase
+({forward}`TauCeti.fderiv_hyperKloostermanPhase_apply_single`), as a function of {lean}`x` on all of
+$`\iota \to \mathbb{k}`. Where some $`x_i = 0` it is $`1`. -/
 def hyperKloostermanPhaseGrad (D : 𝕜) (x : ι → 𝕜) (k : ι) : 𝕜 :=
   1 - D / (x k * ∏ i, x i)
 
-/-- The defining formula of `TauCeti.hyperKloostermanPhaseGrad`. -/
+/-- The defining formula of {name}`TauCeti.hyperKloostermanPhaseGrad`. -/
 theorem hyperKloostermanPhaseGrad_apply (D : 𝕜) (x : ι → 𝕜) (k : ι) :
     hyperKloostermanPhaseGrad D x k = 1 - D / (x k * ∏ i, x i) := by
   rw [hyperKloostermanPhaseGrad]
 
-/-- For `D = 0` the phase is the linear form `∑ₖ xₖ`. -/
+/-- For $`D = 0` the phase is the linear form $`\sum_k x_k`. -/
 @[simp]
 theorem hyperKloostermanPhase_zero (x : ι → 𝕜) : hyperKloostermanPhase 0 x = ∑ k, x k := by
   simp [hyperKloostermanPhase]
 
-/-- For `D = 0` every partial derivative is `1`. -/
+/-- For $`D = 0` every partial derivative is $`1`. -/
 @[simp]
 theorem hyperKloostermanPhaseGrad_zero (x : ι → 𝕜) (k : ι) :
     hyperKloostermanPhaseGrad 0 x k = 1 := by
   simp [hyperKloostermanPhaseGrad]
 
-/-- At a diagonal point `(z, …, z)` with `z ^ (n + 1) = D` the phase takes the value
-`(n + 1) z`. -/
+/-- At a diagonal point $`(z, \ldots, z)` with $`z^{n + 1} = D` the phase takes the value
+$`(n + 1) z`. -/
 theorem hyperKloostermanPhase_const {D z : 𝕜} (hz : z ^ (Fintype.card ι + 1) = D) :
     hyperKloostermanPhase D (fun _ : ι ↦ z) = (Fintype.card ι + 1) * z := by
   subst hz
@@ -129,8 +136,9 @@ theorem hyperKloostermanPhase_const {D z : 𝕜} (hz : z ^ (Fintype.card ι + 1)
     field_simp
     ring
 
-/-- **The critical points of the hyper-Kloosterman phase.** On `(𝕜ˣ)ⁿ`, all partial derivatives
-of `g_D` vanish at `x` exactly when `x = (z, …, z)` with `z ^ (n + 1) = D`. -/
+/-- *The critical points of the hyper-Kloosterman phase.* On $`(\mathbb{k}^x)^n`, all partial
+derivatives of $`g_D` vanish at {lean}`x` exactly when $`x = (z, \ldots, z)` with $`z^{n + 1} = D`.
+-/
 theorem hyperKloostermanPhaseGrad_eq_zero_iff {D : 𝕜} {x : ι → 𝕜} (hx : ∀ i, x i ≠ 0) :
     (∀ k, hyperKloostermanPhaseGrad D x k = 0) ↔
       ∃ z, z ^ (Fintype.card ι + 1) = D ∧ x = fun _ ↦ z := by
@@ -151,8 +159,8 @@ theorem hyperKloostermanPhaseGrad_eq_zero_iff {D : 𝕜} {x : ι → 𝕜} (hx :
   · rintro ⟨z, rfl, rfl⟩ k
     simp [pow_succ']
 
-/-- The second partial derivatives `D (δⱼₖ + 1) / (xⱼ xₖ ∏ᵢ xᵢ)` at `x = (z, …, z)` with
-`z ^ (n + 1) = D` form the matrix `z⁻¹ (1 + 𝟙𝟙ᵀ)`. -/
+/-- The second partial derivatives $`D (\delta_{jk} + 1) / (x_j x_k \prod_i x_i)` at
+$`x = (z, \ldots, z)` with $`z^{n + 1} = D` form the matrix $`z^{-1} (1 + 𝟙𝟙^T)`. -/
 private theorem of_hessian_const [DecidableEq ι] {D z : 𝕜} (hz : z ^ (Fintype.card ι + 1) = D) :
     (Matrix.of fun j k : ι ↦ D * ((1 : Matrix ι ι 𝕜) j k + 1) / (z * z * ∏ _ : ι, z)) =
       z⁻¹ • (1 + Matrix.of fun _ _ ↦ 1) := by
@@ -171,8 +179,9 @@ section Deriv
 
 variable [NontriviallyNormedField 𝕜] {x : ι → 𝕜}
 
-/-- **The derivative of the hyper-Kloosterman phase.** On `(𝕜ˣ)ⁿ`, the Fréchet derivative of
-`g_D` is `∑ₖ ∂ₖ g_D(x) dxₖ` with `∂ₖ g_D(x) = 1 - D / (xₖ ∏ᵢ xᵢ)`. -/
+/-- *The derivative of the hyper-Kloosterman phase.* On $`(\mathbb{k}^x)^n`, the Fréchet derivative
+of $`g_D` is $`\sum_k \partial_k g_D(x) \, dx_k` with
+$`\partial_k g_D(x) = 1 - D / (x_k \prod_i x_i)`. -/
 theorem hasFDerivAt_hyperKloostermanPhase (D : 𝕜) (hx : ∀ i, x i ≠ 0) :
     HasFDerivAt (hyperKloostermanPhase D)
       (∑ k, hyperKloostermanPhaseGrad D x k • (proj k : (ι → 𝕜) →L[𝕜] 𝕜)) x := by
@@ -195,15 +204,15 @@ theorem hasFDerivAt_hyperKloostermanPhase (D : 𝕜) (hx : ∀ i, x i ≠ 0) :
   rw [← mul_prod_erase univ x (mem_univ i)]
   field_simp
 
-/-- The partial derivatives of the hyper-Kloosterman phase on `(𝕜ˣ)ⁿ`:
-`∂ₖ g_D(x) = 1 - D / (xₖ ∏ᵢ xᵢ)`. -/
+/-- The partial derivatives of the hyper-Kloosterman phase on $`(\mathbb{k}^x)^n`:
+$`\partial_k g_D(x) = 1 - D / (x_k \prod_i x_i)`. -/
 theorem fderiv_hyperKloostermanPhase_apply_single [DecidableEq ι] (D : 𝕜) (hx : ∀ i, x i ≠ 0)
     (k : ι) :
     fderiv 𝕜 (hyperKloostermanPhase D) x (Pi.single k 1) = hyperKloostermanPhaseGrad D x k := by
   simp [(hasFDerivAt_hyperKloostermanPhase D hx).fderiv, Pi.single_apply]
 
-/-- **The critical points of the hyper-Kloosterman phase**, for the Fréchet derivative: on
-`(𝕜ˣ)ⁿ`, `D g_D(x) = 0` exactly when `x = (z, …, z)` with `z ^ (n + 1) = D`. -/
+/-- *The critical points of the hyper-Kloosterman phase*, for the Fréchet derivative: on
+$`(\mathbb{k}^x)^n`, $`D g_D(x) = 0` exactly when $`x = (z, \ldots, z)` with $`z^{n + 1} = D`. -/
 theorem fderiv_hyperKloostermanPhase_eq_zero_iff {D : 𝕜} (hx : ∀ i, x i ≠ 0) :
     fderiv 𝕜 (hyperKloostermanPhase D) x = 0 ↔
       ∃ z, z ^ (Fintype.card ι + 1) = D ∧ x = fun _ ↦ z := by
@@ -215,8 +224,9 @@ theorem fderiv_hyperKloostermanPhase_eq_zero_iff {D : 𝕜} (hx : ∀ i, x i ≠
     refine ContinuousLinearMap.ext fun v ↦ ?_
     simp [h]
 
-/-- The derivative of the `k`-th partial derivative `y ↦ 1 - D / (yₖ ∏ᵢ yᵢ)` of the phase on
-`(𝕜ˣ)ⁿ`: `∂ⱼ∂ₖ g_D(x) = D (δⱼₖ + 1) / (xⱼ xₖ ∏ᵢ xᵢ)`. -/
+/-- The derivative of the {lean}`k`-th partial derivative $`y \mapsto 1 - D / (y_k \prod_i y_i)` of
+the phase on $`(\mathbb{k}^x)^n`:
+$`\partial_j \partial_k g_D(x) = D (\delta_{jk} + 1) / (x_j x_k \prod_i x_i)`. -/
 theorem hasFDerivAt_hyperKloostermanPhaseGrad [DecidableEq ι] (D : 𝕜) (hx : ∀ i, x i ≠ 0)
     (k : ι) :
     HasFDerivAt (fun y ↦ hyperKloostermanPhaseGrad D y k)
@@ -258,8 +268,8 @@ theorem hasFDerivAt_hyperKloostermanPhaseGrad [DecidableEq ι] (D : 𝕜) (hx : 
   field_simp
   ring
 
-/-- At a point with a zero coordinate the second derivative of the phase is `0`: for `D = 0` the
-phase is linear, and for `D ≠ 0` its derivative is not continuous there. -/
+/-- At a point with a zero coordinate the second derivative of the phase is $`0`: for $`D = 0` the
+phase is linear, and for $`D \ne 0` its derivative is not continuous there. -/
 private theorem iteratedFDeriv_hyperKloostermanPhase_of_eq_zero (D : 𝕜) {k₀ : ι}
     (hk₀ : x k₀ = 0) : iteratedFDeriv 𝕜 2 (hyperKloostermanPhase D) x = 0 := by
   classical
@@ -296,9 +306,10 @@ private theorem iteratedFDeriv_hyperKloostermanPhase_of_eq_zero (D : 𝕜) {k₀
   simp only [fderiv_hyperKloostermanPhase_apply_single D hy, hyperKloostermanPhaseGrad_apply,
     sub_mul, one_mul, div_mul_cancel₀ _ this]
 
-/-- **The second partial derivatives of the hyper-Kloosterman phase.** On `(𝕜ˣ)ⁿ`,
-`∂ⱼ∂ₖ g_D(x) = D (δⱼₖ + 1) / (xⱼ xₖ ∏ᵢ xᵢ)`, as the second Fréchet derivative evaluated on the
-basis vectors `eⱼ`, `eₖ`. Off `(𝕜ˣ)ⁿ` both sides are `0`. -/
+/-- *The second partial derivatives of the hyper-Kloosterman phase.* On $`(\mathbb{k}^x)^n`,
+$`\partial_j \partial_k g_D(x) = D (\delta_{jk} + 1) / (x_j x_k \prod_i x_i)`, as the second Fréchet
+derivative evaluated on the basis vectors $`e_j`, $`e_k`. Off $`(\mathbb{k}^x)^n` both sides are
+$`0`. -/
 theorem iteratedFDeriv_hyperKloostermanPhase_single [DecidableEq ι] (D : 𝕜) (x : ι → 𝕜)
     (j k : ι) :
     iteratedFDeriv 𝕜 2 (hyperKloostermanPhase D) x ![Pi.single j 1, Pi.single k 1] =
@@ -320,9 +331,10 @@ theorem iteratedFDeriv_hyperKloostermanPhase_single [DecidableEq ι] (D : 𝕜) 
   rw [iteratedFDeriv_two_apply, (hG.congr_of_eventuallyEq hfd).fderiv]
   simp [Pi.single_apply]
 
-/-- **The Hessian of the hyper-Kloosterman phase at a critical point.** At `(z, …, z)` with
-`z ^ (n + 1) = D`, the matrix of second partial derivatives `∂ⱼ∂ₖ g_D` is `z⁻¹ (1 + 𝟙𝟙ᵀ)`. (For
-`z = 0`, which is not in `(𝕜ˣ)ⁿ`, both sides are `0`: then `g_0` is linear.) -/
+/-- *The Hessian of the hyper-Kloosterman phase at a critical point.* At $`(z, \ldots, z)` with
+$`z^{n + 1} = D`, the matrix of second partial derivatives $`\partial_j \partial_k g_D` is
+$`z^{-1} (1 + 𝟙𝟙^T)`. (For $`z = 0`, which is not in $`(\mathbb{k}^x)^n`, both sides are $`0`: then
+$`g_0` is linear.) -/
 theorem of_iteratedFDeriv_hyperKloostermanPhase_const [DecidableEq ι] {D z : 𝕜}
     (hz : z ^ (Fintype.card ι + 1) = D) :
     (Matrix.of fun j k : ι ↦ iteratedFDeriv 𝕜 2 (hyperKloostermanPhase D) (fun _ ↦ z)
@@ -331,9 +343,9 @@ theorem of_iteratedFDeriv_hyperKloostermanPhase_const [DecidableEq ι] {D z : �
   ext j k
   rw [of_apply, of_apply, iteratedFDeriv_hyperKloostermanPhase_single]
 
-/-- **The Hessian determinant of the hyper-Kloosterman phase at a critical point.** At
-`(z, …, z)` with `z ^ (n + 1) = D`, the determinant of the matrix of second partial derivatives
-is `(n + 1) / zⁿ`. -/
+/-- *The Hessian determinant of the hyper-Kloosterman phase at a critical point.* At
+$`(z, \ldots, z)` with $`z^{n + 1} = D`, the determinant of the matrix of second partial derivatives
+is $`(n + 1) / z^n`. -/
 theorem det_of_iteratedFDeriv_hyperKloostermanPhase_const [DecidableEq ι] {D z : 𝕜}
     (hz : z ^ (Fintype.card ι + 1) = D) :
     (Matrix.of fun j k : ι ↦ iteratedFDeriv 𝕜 2 (hyperKloostermanPhase D) (fun _ ↦ z)
@@ -351,10 +363,10 @@ section Complex
 
 open Complex
 
-/-- **Points of small gradient are near a critical point** (with constant `6`). Over `ℂ`, if
-`η ≤ 1/3` and every partial derivative of the hyper-Kloosterman phase at `x` has modulus `< η`,
-there is `z` with `z ^ (n + 1) = D` and `‖xₖ - z‖ ≤ 6 η ‖z‖` for all `k`. In particular this holds
-for `0 < η ≤ 1 / (4 (n + 1))`. -/
+/-- *Points of small gradient are near a critical point* (with constant $`6`). Over $`\mathbb{C}`,
+if $`\eta \le 1/3` and every partial derivative of the hyper-Kloosterman phase at {lean}`x` has
+modulus $`< \eta`, there is $`z` with $`z^{n + 1} = D` and $`\|x_k - z\| \le 6 \eta \|z\|` for all
+$`k`. In particular this holds for $`0 < \eta \le 1 / (4 (n + 1))`. -/
 theorem exists_pow_eq_norm_sub_le_of_norm_hyperKloostermanPhaseGrad_lt {D : ℂ} {x : ι → ℂ}
     {η : ℝ} (hη : η ≤ 1 / 3) (h : ∀ k, ‖hyperKloostermanPhaseGrad D x k‖ < η) :
     ∃ z : ℂ, z ^ (Fintype.card ι + 1) = D ∧ ∀ k, ‖x k - z‖ ≤ 6 * η * ‖z‖ := by
@@ -407,11 +419,11 @@ theorem exists_pow_eq_norm_sub_le_of_norm_hyperKloostermanPhaseGrad_lt {D : ℂ}
     rw [e, norm_mul, mul_comm]
     exact mul_le_mul_of_nonneg_right (hb.trans h6) (norm_nonneg _)
 
-/-- **The gradient of the hyper-Kloosterman phase is bounded below away from its critical
-points**, uniformly in `D` in a bounded set `K` (for instance a compact subset of `ℂˣ`): for every
-`δ > 0` there is `c > 0` such that `‖∇g_D(x)‖ ≥ c` (sup norm of the vector of partial
-derivatives) whenever `D ∈ K` and `x` is at sup distance at least `δ` from every point
-`(z, …, z)` with `z ^ (n + 1) = D` (the critical points when `D ≠ 0`). -/
+/-- *The gradient of the hyper-Kloosterman phase is bounded below away from its critical points*,
+uniformly in $`D` in a bounded set {lean}`K` (for instance a compact subset of $`\mathbb{C}^x`): for
+every $`\delta > 0` there is $`c > 0` such that $`\|\nabla g_D(x)\| \ge c` (sup norm of the vector
+of partial derivatives) whenever $`D \in K` and $`x` is at sup distance at least {lean}`δ` from
+every point $`(z, \ldots, z)` with $`z^{n + 1} = D` (the critical points when $`D \ne 0`). -/
 theorem exists_pos_le_norm_hyperKloostermanPhaseGrad {K : Set ℂ} (hK : Bornology.IsBounded K)
     {δ : ℝ} (hδ : 0 < δ) :
     ∃ c > 0, ∀ D ∈ K, ∀ x : ι → ℂ,

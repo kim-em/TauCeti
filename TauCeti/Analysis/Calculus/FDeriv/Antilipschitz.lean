@@ -11,6 +11,9 @@ public import TauCeti.Analysis.Normed.Operator.FiniteDimensional
 public import TauCeti.Topology.MetricSpace.Antilipschitz.Basic
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Slope
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantitative embeddings of compact sets
@@ -20,34 +23,34 @@ if its derivatives are uniformly bounded below on the directions of those chords
 can deteriorate between distant points, but remains positive. Only directions parallel to the
 set matter, so the result applies to lower-dimensional simplices in barycentric coordinates.
 
-This is the separation estimate used to preserve injectivity under small Lipschitz errors in
-secant approximations; compare Munkres, *Elementary Differential Topology*, Chapter II, §9.
-It rests on the uniform first-order approximation of such a map by its derivative at nearby
-points, `IsCompact.exists_pos_forall_norm_image_sub_sub_le`.
-Without convexity, a map that is C¹ near a compact set, injective on the set, and has
-injective derivatives there is antilipschitz on it
-(`IsCompact.exists_antilipschitzWith_of_contDiffOn_injOn`): short chords lie in small convex
-balls, where the chord bound below applies.
+This is the separation estimate used to preserve injectivity under small Lipschitz errors in secant
+approximations; compare Munkres, _Elementary Differential Topology_, Chapter II, §9. It rests on the
+uniform first-order approximation of such a map by its derivative at nearby points,
+{forward}`IsCompact.exists_pos_forall_norm_image_sub_sub_le`. Without convexity, a map that is C¹
+near a compact set, injective on the set, and has injective derivatives there is antilipschitz on it
+({forward}`IsCompact.exists_antilipschitzWith_of_contDiffOn_injOn`): short chords lie in small
+convex balls, where the chord bound below applies.
 
-Locally, no compactness is needed: if the derivatives of `f` within a convex set `s` stay within
-`C` of a fixed linear map `φ`, and `φ` stretches a chord `y - x` of `s` by at least `c`, then `f`
-stretches it by at least `c - C`, that is `(c - C) ‖y - x‖ ≤ ‖f y - f x‖`
-(`Convex.mul_norm_sub_le_norm_image_sub_of_norm_hasFDerivWithin_sub_le`).
+Locally, no compactness is needed: if the derivatives of $`f` within a convex set $`s` stay within
+$`C` of a fixed linear map $`\varphi`, and $`\varphi` stretches a chord $`y - x` of $`s` by at least
+$`c`, then $`f` stretches it by at least $`c - C`, that is $`(c - C) \|y - x\| \le \|f y - f x\|`
+({forward}`Convex.mul_norm_sub_le_norm_image_sub_of_norm_hasFDerivWithin_sub_le`).
 
-With one point held fixed, differentiability at that point alone suffices. At a point `x` where
-`f` has an antilipschitz derivative, such as an injective derivative on a finite-dimensional
-space, `dist x y ≤ K * dist (f x) (f y)` for `y` near `x`
-(`HasFDerivWithinAt.exists_eventually_dist_le_mul_dist`,
-`HasFDerivAt.exists_eventually_dist_le_mul_dist`). If moreover `f` is continuous on a compact set
-`s` on which `x` is the only point with image `f x`, and the derivative is taken within `s`, the
-bound holds for every `y ∈ s`
-(`IsCompact.exists_forall_dist_le_mul_dist_of_hasFDerivWithinAt`). This is the global self-point
-floor at an injective regular point of a map, in the sense of `TauCeti.AntilipschitzWithFrom`.
+With one point held fixed, differentiability at that point alone suffices. At a point $`x` where
+$`f` has an antilipschitz derivative, such as an injective derivative on a finite-dimensional space,
+$`\operatorname{dist}(x, y) \le K \cdot \operatorname{dist}(f(x), f(y))` for $`y` near $`x`
+({forward}`HasFDerivWithinAt.exists_eventually_dist_le_mul_dist`,
+{forward}`HasFDerivAt.exists_eventually_dist_le_mul_dist`). If moreover $`f` is continuous on a
+compact set $`s` on which $`x` is the only point with image $`f(x)`, and the derivative is taken
+within $`s`, the bound holds for every $`y \in s`
+({forward}`IsCompact.exists_forall_dist_le_mul_dist_of_hasFDerivWithinAt`). This is the global
+self-point floor at an injective regular point of a map, in the sense of
+{name}`TauCeti.AntilipschitzWithFrom`.
 
-Conversely, a bound `dist x y ≤ C * dist (f x) (f y)` for `y` near `x` makes the derivative at
-`x` antilipschitz with the same constant
-(`HasFDerivAt.antilipschitzWith_of_eventually_dist_le_mul_dist`): along each line through `x` the
-difference quotients of `f` are stretched by at least `C⁻¹`, and so is their limit.
+Conversely, a bound $`\operatorname{dist}(x, y) \le C \cdot \operatorname{dist}(f(x), f(y))` for
+$`y` near $`x` makes the derivative at $`x` antilipschitz with the same constant
+({forward}`HasFDerivAt.antilipschitzWith_of_eventually_dist_le_mul_dist`): along each line through
+$`x` the difference quotients of $`f` are stretched by at least $`C^{-1}`, and so is their limit.
 -/
 
 public section
@@ -61,8 +64,8 @@ variable {V E : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup E] [NormedSpace ℝ E] {s : Set V}
 
 /-- A map with a continuous derivative within a compact convex set is uniformly approximated to
-first order by its derivative: for every `ε > 0`, the error at nearby points is at most `ε` times
-their distance. The derivative need only exist within the set. -/
+first order by its derivative: for every $`\varepsilon > 0`, the error at nearby points is at most
+{lean}`ε` times their distance. The derivative need only exist within the set. -/
 theorem exists_pos_forall_norm_image_sub_sub_le (hs : IsCompact s) (hconv : Convex ℝ s)
     {F : V → E} {F' : V → V →L[ℝ] E} (hF : ∀ x ∈ s, HasFDerivWithinAt F (F' x) s x)
     (hF' : ContinuousOn F' s) {ε : ℝ} (hε : 0 < ε) :
@@ -107,9 +110,10 @@ variable {𝕜 E G : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 
   [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- **A lower bound on chords from a nearly constant derivative.** If `f` has derivatives `f' x`
-within a convex set `s` with `‖f' x - φ‖ ≤ C` on `s`, and `c ‖y - x‖ ≤ ‖φ (y - x)‖` for
-`x, y ∈ s`, then `(c - C) ‖y - x‖ ≤ ‖f y - f x‖`. -/
+/-- *A lower bound on chords from a nearly constant derivative.* If {lean}`f` has derivatives
+{lean}`f' x` within a convex set {lean}`s` with {lean}`‖f' x - φ‖ ≤ C` on {lean}`s`, and
+$`c \|y - x\| \le \|\varphi (y - x)\|` for $`x, y \in s`, then
+$`(c - C) \|y - x\| \le \|f y - f x\|`. -/
 theorem mul_norm_sub_le_norm_image_sub_of_norm_hasFDerivWithin_sub_le {f : E → G}
     {f' : E → E →L[𝕜] G} {φ : E →L[𝕜] G} {s : Set E} {c C : ℝ} {x y : E}
     (hf : ∀ x ∈ s, HasFDerivWithinAt f (f' x) s x) (bound : ∀ x ∈ s, ‖f' x - φ‖ ≤ C)
@@ -169,8 +173,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E F : Type*} [NormedAddC
   [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {f' : E →L[𝕜] F}
   {s : Set E} {x : E} {C : ℝ≥0}
 
-/-- At a point where a map has an antilipschitz derivative within a set, the points of the set
-near `x` are separated from `x` by their images: `dist x y ≤ K * dist (f x) (f y)` for some `K`. -/
+/-- At a point where a map has an antilipschitz derivative within a set, the points of the set near
+{lean}`x` are separated from {lean}`x` by their images:
+$`\operatorname{dist}(x, y) \le K \cdot \operatorname{dist}(f(x), f(y))` for some $`K`. -/
 theorem HasFDerivWithinAt.exists_eventually_dist_le_mul_dist (h : HasFDerivWithinAt f f' s x)
     (hf' : AntilipschitzWith C f') :
     ∃ K : ℝ≥0, ∀ᶠ y in 𝓝[s] x, dist x y ≤ K * dist (f x) (f y) := by
@@ -185,17 +190,18 @@ theorem HasFDerivWithinAt.exists_eventually_dist_le_mul_dist (h : HasFDerivWithi
   rw [dist_comm x, dist_comm (f x), dist_eq_norm, dist_eq_norm]
   exact hy.trans (by gcongr; exact Real.le_coe_toNNReal c)
 
-/-- At a point where a map has an antilipschitz derivative, nearby points are separated from `x`
-by their images: `dist x y ≤ K * dist (f x) (f y)` for `y` near `x`, for some `K`. -/
+/-- At a point where a map has an antilipschitz derivative, nearby points are separated from
+{lean}`x` by their images: $`\operatorname{dist}(x, y) \le K \cdot \operatorname{dist}(f(x), f(y))`
+for $`y` near {lean}`x`, for some $`K`. -/
 theorem HasFDerivAt.exists_eventually_dist_le_mul_dist (h : HasFDerivAt f f' x)
     (hf' : AntilipschitzWith C f') : ∃ K : ℝ≥0, ∀ᶠ y in 𝓝 x, dist x y ≤ K * dist (f x) (f y) := by
   simpa only [nhdsWithin_univ] using
     (h.hasFDerivWithinAt (s := univ)).exists_eventually_dist_le_mul_dist hf'
 
-/-- **A lower distance bound at a point passes to the derivative.** If
-`dist x y ≤ C * dist (f x) (f y)` for every `y` near `x`, then the derivative of `f` at `x` is
-antilipschitz with constant `C`, and in particular injective. This is the converse of
-`HasFDerivAt.exists_eventually_dist_le_mul_dist`. -/
+/-- *A lower distance bound at a point passes to the derivative.* If
+{lean}`dist x y ≤ C * dist (f x) (f y)` for every {lean}`y` near {lean}`x`, then the derivative of
+{lean}`f` at {lean}`x` is antilipschitz with constant {lean}`C`, and in particular injective. This
+is the converse of {name}`HasFDerivAt.exists_eventually_dist_le_mul_dist`. -/
 theorem HasFDerivAt.antilipschitzWith_of_eventually_dist_le_mul_dist (h : HasFDerivAt f f' x)
     (hC : ∀ᶠ y in 𝓝 x, dist x y ≤ C * dist (f x) (f y)) : AntilipschitzWith C f' := by
   refine f'.antilipschitz_of_bound fun v ↦ ?_
@@ -219,10 +225,10 @@ theorem HasFDerivAt.antilipschitzWith_of_eventually_dist_le_mul_dist (h : HasFDe
       _ = C * ‖slope (fun t : 𝕜 ↦ f (x + t • v)) 0 t‖ := by rw [hs]; ring
   exact ge_of_tendsto (hslope.norm.const_mul (C : ℝ)) hle
 
-/-- **A lower bound on increments passes to the derivative.** If
-`‖y - x‖ ≤ Λ * ‖f y - f x‖` for all `y` near `x`, then `‖v‖ ≤ Λ * ‖f' v‖` for every vector `v`.
-The constant `Λ` is an arbitrary real number; when `Λ < 0` the hypothesis forces every vector to
-vanish. -/
+/-- *A lower bound on increments passes to the derivative.* If
+$`\|y - x\| \le \Lambda \cdot \|f(y) - f(x)\|` for all $`y` near {lean}`x`, then
+{lean}`‖v‖ ≤ Λ * ‖f' v‖` for every vector {lean}`v`. The constant {lean}`Λ` is an arbitrary real
+number; when $`\Lambda < 0` the hypothesis forces every vector to vanish. -/
 theorem HasFDerivAt.norm_le_mul_norm_apply_of_eventually (h : HasFDerivAt f f' x) {Λ : ℝ}
     (hbound : ∀ᶠ y in 𝓝 x, ‖y - x‖ ≤ Λ * ‖f y - f x‖) (v : E) :
     ‖v‖ ≤ Λ * ‖f' v‖ := by
@@ -237,9 +243,10 @@ theorem HasFDerivAt.norm_le_mul_norm_apply_of_eventually (h : HasFDerivAt f f' x
   · rw [Real.toNNReal_of_nonpos hΛ.le, NNReal.coe_zero, zero_mul, norm_le_zero_iff] at hv
     simp [hv]
 
-/-- Let `f` be continuous on a compact set `s`, with an antilipschitz derivative within `s` at
-`x`, and let `x` be the only point of `s` with image `f x`. Then
-`dist x y ≤ K * dist (f x) (f y)` for every `y ∈ s`, for some `K`. -/
+/-- Let {lean}`f` be continuous on a compact set {lean}`s`, with an antilipschitz derivative within
+{lean}`s` at {lean}`x`, and let {lean}`x` be the only point of {lean}`s` with image {lean}`f x`.
+Then $`\operatorname{dist}(x, y) \le K \cdot \operatorname{dist}(f(x), f(y))` for every $`y \in s`,
+for some $`K`. -/
 theorem IsCompact.exists_forall_dist_le_mul_dist_of_hasFDerivWithinAt (hs : IsCompact s)
     (hf : ContinuousOn f s) (hinj : ∀ y ∈ s, f y = f x → y = x) (h : HasFDerivWithinAt f f' s x)
     (hf' : AntilipschitzWith C f') : ∃ K : ℝ≥0, ∀ y ∈ s, dist x y ≤ K * dist (f x) (f y) :=

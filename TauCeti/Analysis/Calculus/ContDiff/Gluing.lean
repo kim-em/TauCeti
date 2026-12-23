@@ -8,35 +8,38 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import TauCeti.Geometry.Manifold.ContMDiffMap.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Gluing compatible local `Cⁿ` functions
+# Gluing compatible local $`C^n` functions
 
-Functions that are `Cⁿ` on the members of an open cover of a set `Ω` and agree where their
-domains overlap inside `Ω` glue to one function that is `Cⁿ` on `Ω`: at a point of `Ω` take the
-value of any member of the family whose domain contains it. Being `Cⁿ` is local
-(`contDiffOn_of_locally_contDiffOn`), and near each point the glued function is one member of
+Functions that are $`C^n` on the members of an open cover of a set $`\Omega` and agree where their
+domains overlap inside $`\Omega` glue to one function that is $`C^n` on $`\Omega`: at a point of
+$`\Omega` take the value of any member of the family whose domain contains it. Being $`C^n` is local
+({name}`contDiffOn_of_locally_contDiffOn`), and near each point the glued function is one member of
 the family.
 
-When the local functions are only required to agree with a given function `f` on a closed set
-`D`, and may differ off `D`, a partition of unity on the open set `W` glues them instead: a
-function on a finite-dimensional space whose restriction to `D` extends to a `Cⁿ` function near
-every point of `W ∩ D` agrees on `W ∩ D` with a function that is `Cⁿ` on all of `W`. Off `D` the
-local extensions are averaged, so the glued function need not agree with any one of them there.
-When `D` lies in the closure of its interior, local extensions which agree with one function at
-the interior points of `D` agree with each other on all of `D`, and the glued function then has
-their values and differentials at every point of `D`.
+When the local functions are only required to agree with a given function $`f` on a closed set $`D`,
+and may differ off $`D`, a partition of unity on the open set $`W` glues them instead: a function on
+a finite-dimensional space whose restriction to $`D` extends to a $`C^n` function near every point
+of $`W \cap D` agrees on $`W \cap D` with a function that is $`C^n` on all of $`W`. Off $`D` the
+local extensions are averaged, so the glued function need not agree with any one of them there. When
+$`D` lies in the closure of its interior, local extensions which agree with one function at the
+interior points of $`D` agree with each other on all of $`D`, and the glued function then has their
+values and differentials at every point of $`D`.
 
 ## Main declarations
 
-* `TauCeti.exists_contDiffOn_eqOn_of_locally`: functions that are `Cⁿ` on the sets of an open
-  cover of `Ω` and agree on overlaps glue to one function that is `Cⁿ` on `Ω`.
-* `TauCeti.exists_contDiffOn_eqOn_inter_of_locally`: a function whose restriction to a closed set
-  `D` has local `Cⁿ` extensions near the points of an open set `W` agrees on `W ∩ D` with a function
-  that is `Cⁿ` on `W`.
-* `TauCeti.exists_contDiffOn_eqOn_fderiv_eqOn_of_eqOn_interior`: when `D` lies in the closure of
-  its interior, local `Cⁿ` extensions of one function from the interior of `D` agree on `D`, and
-  glue to one `Cⁿ` function on `W` with the same values and differentials on `D`.
+* {forward}`TauCeti.exists_contDiffOn_eqOn_of_locally`: functions that are $`C^n` on the sets of an
+  open cover of $`\Omega` and agree on overlaps glue to one function that is $`C^n` on $`\Omega`.
+* {forward}`TauCeti.exists_contDiffOn_eqOn_inter_of_locally`: a function whose restriction to a
+  closed set $`D` has local $`C^n` extensions near the points of an open set $`W` agrees on
+  $`W \cap D` with a function that is $`C^n` on $`W`.
+* {forward}`TauCeti.exists_contDiffOn_eqOn_fderiv_eqOn_of_eqOn_interior`: when $`D` lies in the
+  closure of its interior, local $`C^n` extensions of one function from the interior of $`D` agree
+  on $`D`, and glue to one $`C^n` function on $`W` with the same values and differentials on $`D`.
 -/
 
 public section
@@ -49,10 +52,10 @@ namespace TauCeti
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : WithTop ℕ∞} {Ω : Set E}
 
-/-- **Gluing compatible local `Cⁿ` functions.** If open sets `U i` cover `Ω`, each `g i` is `Cⁿ`
-on `U i`, and any two of them agree where their domains overlap inside `Ω`, then a single function
-that is `Cⁿ` on `Ω` agrees with every `g i` on `Ω ∩ U i`. Outside `Ω` it agrees with an arbitrary
-prescribed function `u`. -/
+/-- *Gluing compatible local $`C^n` functions.* If open sets $`U(i)` cover {lean}`Ω`, each $`g(i)`
+is $`C^n` on $`U(i)`, and any two of them agree where their domains overlap inside {lean}`Ω`, then a
+single function that is $`C^n` on {lean}`Ω` agrees with every $`g(i)` on $`\Omega \cap U i`. Outside
+{lean}`Ω` it agrees with an arbitrary prescribed function {lean}`u`. -/
 theorem exists_contDiffOn_eqOn_of_locally {ι : Type*} {U : ι → Set E} {g : ι → E → F}
     (hU : ∀ i, IsOpen (U i)) (hΩ : Ω ⊆ ⋃ i, U i) (hg : ∀ i, ContDiffOn 𝕜 n (g i) (U i))
     (hgg : ∀ i j, EqOn (g i) (g j) (Ω ∩ U i ∩ U j)) (u : E → F) :
@@ -69,11 +72,12 @@ theorem exists_contDiffOn_eqOn_of_locally {ι : Type*} {U : ι → Set E} {g : �
   obtain ⟨i, hi⟩ := mem_iUnion.1 (hΩ hx)
   exact ⟨U i, hU i, hi, ((hg i).mono inter_subset_right).congr (hG i)⟩
 
-/-- **Gluing local `Cⁿ` extensions from a closed set.** Let `D` be a closed subset of a
-finite-dimensional real normed space and `W` an open set. If near every point of `W ∩ D` some
-function which is `Cⁿ` on a neighbourhood of that point agrees there with `f` on `D`, then a single
-function which is `Cⁿ` on `W` agrees with `f` on `W ∩ D`. The local functions need not agree off
-`D`; they are glued by a partition of unity on `W`. -/
+/-- *Gluing local $`C^n` extensions from a closed set.* Let {lean}`D` be a closed subset of a
+finite-dimensional real normed space and {lean}`W` an open set. If near every point of $`W \cap D`
+some function which is $`C^n` on a neighbourhood of that point agrees there with {lean}`f` on
+{lean}`D`, then a single function which is $`C^n` on {lean}`W` agrees with {lean}`f` on $`W \cap D`.
+The local functions need not agree off {lean}`D`; they are glued by a partition of unity on
+{lean}`W`. -/
 theorem exists_contDiffOn_eqOn_inter_of_locally {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     {n : ℕ∞} {W D : Set E} (hW : IsOpen W) (hD : IsClosed D) {f : E → F}
@@ -93,12 +97,12 @@ theorem exists_contDiffOn_eqOn_inter_of_locally {E F : Type*} [NormedAddCommGrou
     contMDiffOn_iff_contDiffOn.1 (ContMDiffMap.contMDiffOn_extend W' g 0), fun x hx ↦ ?_⟩
   exact (Subtype.val_injective.extend_apply (g := ⇑g) 0 (⟨x, hx.1⟩ : W')).trans (hg hx.2)
 
-/-- **Extending across the boundary of a regular closed set.** Let `D` be a closed subset of a
-finite-dimensional real normed space lying in the closure of its interior, and `W` an open set.
-Suppose that near every point `a ∈ W ∩ D` a function `g a`, `Cⁿ` with `n ≥ 1` on an open
-neighbourhood `V a ⊆ W` of `a`, agrees with a fixed function `f` at the interior points of `D`.
-Then some function `G`, `Cⁿ` on `W`, agrees with every `g a` on `V a ∩ D`, and so does its
-differential. -/
+/-- *Extending across the boundary of a regular closed set.* Let {lean}`D` be a closed subset of a
+finite-dimensional real normed space lying in the closure of its interior, and {lean}`W` an open
+set. Suppose that near every point $`a \in W \cap D` a function $`g(a)`, $`C^n` with $`n \ge 1` on
+an open neighbourhood $`V a \subseteq W` of $`a`, agrees with a fixed function {lean}`f` at the
+interior points of {lean}`D`. Then some function $`G`, $`C^n` on {lean}`W`, agrees with every
+$`g(a)` on $`V a \cap D`, and so does its differential. -/
 theorem exists_contDiffOn_eqOn_fderiv_eqOn_of_eqOn_interior {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     {n : ℕ∞} (hn : 1 ≤ n) {W D : Set E} (hW : IsOpen W) (hD : IsClosed D)

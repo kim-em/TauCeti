@@ -13,42 +13,46 @@ import Mathlib.Analysis.Calculus.LineDeriv.Basic
 import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Calculus.LineDeriv.Basic
 import TauCeti.Analysis.Normed.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuous partial derivatives give `C¹`
+# Continuous partial derivatives give $`C^1`
 
-Let `f` be a function on `ℝ^ι`, `ι` finite, with values in a real normed space. If its partial
-derivatives `gᵢ(x) = d/dr f(x + r eᵢ)|_{r=0}` exist near a point `u` and are continuous at `u`,
-then `f` is strictly differentiable at `u`, with derivative `v ↦ ∑ᵢ vᵢ gᵢ(u)`. If they exist and
-are continuous on an open set `s`, then `f` is `C¹` on `s`; conversely a `C¹` function on `s` has
-continuous partial derivatives there. This is stated for the sup-normed `ι → ℝ` and for
-`EuclideanSpace ℝ ι`.
+Let $`f` be a function on $`\mathbb{R}^{\iota}`, $`\iota` finite, with values in a real normed
+space. If its partial derivatives $`g_i(x) = d/dr f(x + r e_i)|_{r=0}` exist near a point $`u` and
+are continuous at $`u`, then $`f` is strictly differentiable at $`u`, with derivative
+$`v \mapsto \sum_i v_i g_i(u)`. If they exist and are continuous on an open set $`s`, then $`f` is
+$`C^1` on $`s`; conversely a $`C^1` function on $`s` has continuous partial derivatives there. This
+is stated for the sup-normed $`\iota \to \mathbb{R}` and for {forward_lean}`EuclideanSpace ℝ ι`.
 
-The proof walks from `z` to `y` one coordinate at a time. Along the `i`-th step the mean value
-inequality bounds the defect by `sup ‖gᵢ - gᵢ(u)‖` times `|yᵢ - zᵢ|`, and all intermediate points
-stay close to `u`.
+The proof walks from $`z` to $`y` one coordinate at a time. Along the $`i`-th step the mean value
+inequality bounds the defect by $`\sup \|g_i - g_i(u)\|` times $`|y_i - z_i|`, and all intermediate
+points stay close to $`u`.
 
 ## Main results
 
-* `TauCeti.hasStrictFDerivAt_of_hasDerivAt_piSingle` and
-  `TauCeti.contDiffOn_one_of_hasDerivAt_piSingle`: strict differentiability at a point from
-  partial derivatives existing nearby and continuous at the point, and `C¹` on an open set from
-  continuous partial derivatives, on `ι → ℝ`.
-* `TauCeti.hasStrictFDerivAt_of_hasDerivAt_coord` and `TauCeti.contDiffOn_one_of_hasDerivAt_coord`:
-  the same along the coordinate vectors of any `E ≃L[ℝ] (κ → ℝ)`.
-* `TauCeti.hasStrictFDerivAt_of_hasDerivAt_single` and
-  `TauCeti.contDiffOn_one_of_hasDerivAt_single`: the same on `EuclideanSpace ℝ ι`, with
-  `fderiv ℝ f x eᵢ = gᵢ(x)`.
-* `TauCeti.contDiffOn_one_of_hasDerivAt_prod_single`: the same on `ℝ × EuclideanSpace ℝ ι`, with
-  the time partial derivative added.
-* `TauCeti.hasDerivAt_single_of_differentiableAt` and
-  `TauCeti.continuousOn_fderiv_single_of_contDiffOn`: conversely, a function differentiable at a
-  point has partial derivatives there, and a `C¹` function on an open set has continuous partial
-  derivatives there.
+* {forward}`TauCeti.hasStrictFDerivAt_of_hasDerivAt_piSingle` and
+  {forward}`TauCeti.contDiffOn_one_of_hasDerivAt_piSingle`: strict differentiability at a point from
+  partial derivatives existing nearby and continuous at the point, and $`C^1` on an open set from
+  continuous partial derivatives, on $`\iota \to \mathbb{R}`.
+* {forward}`TauCeti.hasStrictFDerivAt_of_hasDerivAt_coord` and
+  {forward}`TauCeti.contDiffOn_one_of_hasDerivAt_coord`: the same along the coordinate vectors of
+  any continuous $`\mathbb{R}`-linear equivalence from $`E` to $`\kappa \to \mathbb{R}`.
+* {forward}`TauCeti.hasStrictFDerivAt_of_hasDerivAt_single` and
+  {forward}`TauCeti.contDiffOn_one_of_hasDerivAt_single`: the same on
+  {forward_lean}`EuclideanSpace ℝ ι`, with $`\operatorname{fderiv}(\mathbb{R}, f, x, e_i) = g_i(x)`.
+* {forward}`TauCeti.contDiffOn_one_of_hasDerivAt_prod_single`: the same on
+  {forward_lean}`ℝ × EuclideanSpace ℝ ι`, with the time partial derivative added.
+* {forward}`TauCeti.hasDerivAt_single_of_differentiableAt` and
+  {forward}`TauCeti.continuousOn_fderiv_single_of_contDiffOn`: conversely, a function differentiable
+  at a point has partial derivatives there, and a $`C^1` function on an open set has continuous
+  partial derivatives there.
 
 ## References
 
-* W. Rudin, *Principles of Mathematical Analysis*, 3rd ed., Theorem 9.21, p. 219.
+* W. Rudin, _Principles of Mathematical Analysis_, 3rd ed., Theorem 9.21, p. 219.
 -/
 
 public section
@@ -59,7 +63,7 @@ namespace TauCeti
 
 variable {ι G : Type*} [Fintype ι] [DecidableEq ι] [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- The step from `z` towards `y` along the coordinates in `S`. -/
+/-- The step from {lean}`z` towards {lean}`y` along the coordinates in {lean}`S`. -/
 private noncomputable def stepPoint (z y : ι → ℝ) (S : Finset ι) : ι → ℝ :=
   z + ∑ i ∈ S, (y i - z i) • Pi.single i 1
 
@@ -83,9 +87,10 @@ private theorem norm_stepPoint_add_sub_le {z y : ι → ℝ} {S : Finset ι} {a 
     · simpa [hiS, hia] using hyz i
     · simp [hiS, hia]
 
-/-- **The telescoping estimate.** If the partial derivatives exist on `ball u δ` and stay within
-`ε` of their values at `u`, then for `y, z ∈ ball u (δ / 3)` the walk from `z` along the
-coordinates in `S` changes `f` by `∑_{i ∈ S} (yᵢ - zᵢ) gᵢ(u)` up to `#S ε ‖y - z‖`. -/
+/-- *The telescoping estimate.* If the partial derivatives exist on {lean}`ball u δ` and stay within
+{lean}`ε` of their values at {lean}`u`, then for $`y, z \in \operatorname{ball}(u, \delta / 3)` the
+walk from {lean}`z` along the coordinates in {lean}`S` changes {lean}`f` by
+$`\sum_{i \in S} (y_i - z_i) g_i(u)` up to $`\#S \, \varepsilon \, \|y - z\|`. -/
 private theorem norm_sub_sub_sum_le {f : (ι → ℝ) → G} {g : ι → (ι → ℝ) → G} {u y z : ι → ℝ}
     {δ ε : ℝ}
     (hf : ∀ x ∈ ball u δ, ∀ i, HasDerivAt (fun r : ℝ ↦ f (x + r • Pi.single i 1)) (g i x) 0)
@@ -141,9 +146,10 @@ private theorem stepPoint_univ (z y : ι → ℝ) : stepPoint z y Finset.univ = 
   ext j
   simp [stepPoint, Finset.sum_apply, Pi.single_apply]
 
-/-- **Continuous partial derivatives give strict differentiability.** If the partial derivatives
-`gᵢ(x) = d/dr f(x + r eᵢ)|_{r=0}` of `f` on `ι → ℝ` exist near `u` and are continuous at `u`,
-then `f` is strictly differentiable at `u` with derivative `v ↦ ∑ᵢ vᵢ gᵢ(u)`. -/
+/-- *Continuous partial derivatives give strict differentiability.* If the partial derivatives
+$`g_i(x) = d/dr f(x + r e_i)|_{r=0}` of {lean}`f` on $`\iota \to \mathbb{R}` exist near {lean}`u`
+and are continuous at {lean}`u`, then {lean}`f` is strictly differentiable at {lean}`u` with
+derivative $`v \mapsto \sum_i v_i g_i(u)`. -/
 theorem hasStrictFDerivAt_of_hasDerivAt_piSingle {f : (ι → ℝ) → G} {g : ι → (ι → ℝ) → G}
     {u : ι → ℝ}
     (hf : ∀ᶠ x in 𝓝 u, ∀ i, HasDerivAt (fun r : ℝ ↦ f (x + r • Pi.single i 1)) (g i x) 0)
@@ -173,9 +179,9 @@ theorem hasStrictFDerivAt_of_hasDerivAt_piSingle {f : (ι → ℝ) → G} {g : �
     nlinarith
   exact mul_le_mul_of_nonneg_right hcard (norm_nonneg _)
 
-/-- **Continuous partial derivatives give `C¹`** on `ι → ℝ`: on an open set `s`, a function whose
-partial derivatives exist and are continuous on `s` is `C¹` there, with derivative
-`v ↦ ∑ᵢ vᵢ gᵢ(x)`. -/
+/-- *Continuous partial derivatives give $`C^1`* on $`\iota \to \mathbb{R}`: on an open set
+{lean}`s`, a function whose partial derivatives exist and are continuous on {lean}`s` is $`C^1`
+there, with derivative $`v \mapsto \sum_i v_i g_i(x)`. -/
 theorem contDiffOn_one_of_hasDerivAt_piSingle {f : (ι → ℝ) → G} {g : ι → (ι → ℝ) → G}
     {s : Set (ι → ℝ)} (hs : IsOpen s)
     (hf : ∀ x ∈ s, ∀ i, HasDerivAt (fun r : ℝ ↦ f (x + r • Pi.single i 1)) (g i x) 0)
@@ -211,10 +217,12 @@ private theorem comp_symm_add_smul_single (f : E → G) (x : κ → ℝ) (k : κ
   simp only [Function.comp_apply, map_add, map_smul]
 
 omit [Fintype ι] [DecidableEq ι] in
-/-- **Continuous partial derivatives in coordinates give strict differentiability.** For
-coordinates `e : E ≃L[ℝ] (κ → ℝ)` with basis vectors `bₖ = e.symm (Pi.single k 1)`, if the partial
-derivatives `gₖ(x) = d/dr f(x + r bₖ)|_{r=0}` exist near `u` and are continuous at `u`, then `f` is
-strictly differentiable at `u` with derivative `v ↦ ∑ₖ (e v)ₖ gₖ(u)`. -/
+/-- *Continuous partial derivatives in coordinates give strict differentiability.* For coordinates
+{lean}`e : E ≃L[ℝ] (κ → ℝ)` with basis vectors $`b_k`, the value at $`k` of
+{lean}`fun k : κ ↦ e.symm (Pi.single k 1)`, if the partial derivatives
+$`g_k(x) = d/dr f(x + r b_k)|_{r=0}` exist near {lean}`u` and are continuous at {lean}`u`, then
+{lean}`f` is strictly differentiable at {lean}`u` with derivative
+$`v \mapsto \sum_k (e(v))_k g_k(u)`. -/
 theorem hasStrictFDerivAt_of_hasDerivAt_coord {f : E → G} {g : κ → E → G} {u : E}
     (hf : ∀ᶠ x in 𝓝 u, ∀ k,
       HasDerivAt (fun r : ℝ ↦ f (x + r • e.symm (Pi.single k 1))) (g k x) 0)
@@ -236,9 +244,10 @@ theorem hasStrictFDerivAt_of_hasDerivAt_coord {f : E → G} {g : κ → E → G}
   simpa [Function.comp_def] using hF.comp u e.hasStrictFDerivAt
 
 omit [Fintype ι] [DecidableEq ι] [Fintype κ] in
-/-- **Continuous partial derivatives in coordinates give `C¹`.** On an open set `s`, a function
-whose partial derivatives along the coordinate vectors `bₖ = e.symm (Pi.single k 1)` exist and are
-continuous on `s` is `C¹` there, and its derivative takes the value `gₖ(x)` on `bₖ`. -/
+/-- *Continuous partial derivatives in coordinates give $`C^1`.* On an open set {lean}`s`, a
+function whose partial derivatives along the coordinate vectors $`b_k`, the value at $`k` of
+{lean}`fun k : κ ↦ e.symm (Pi.single k 1)` exist and are continuous on {lean}`s` is $`C^1` there,
+and its derivative takes the value $`g_k(x)` on $`b_k`. -/
 theorem contDiffOn_one_of_hasDerivAt_coord [Finite κ] {f : E → G} {g : κ → E → G} {s : Set E}
     (hs : IsOpen s)
     (hf : ∀ x ∈ s, ∀ k,
@@ -261,9 +270,10 @@ end Coordinates
 
 /-! ### Euclidean space -/
 
-/-- **Continuous partial derivatives give strict differentiability** on `EuclideanSpace ℝ ι`: if
-the partial derivatives `gᵢ(x) = d/dr f(x + r eᵢ)|_{r=0}` exist near `u` and are continuous at
-`u`, then `f` is strictly differentiable at `u`, with derivative `v ↦ ∑ᵢ vᵢ gᵢ(u)`. -/
+/-- *Continuous partial derivatives give strict differentiability* on {lean}`EuclideanSpace ℝ ι`: if
+the partial derivatives $`g_i(x) = d/dr f(x + r e_i)|_{r=0}` exist near {lean}`u` and are continuous
+at {lean}`u`, then {lean}`f` is strictly differentiable at {lean}`u`, with derivative
+$`v \mapsto \sum_i v_i g_i(u)`. -/
 theorem hasStrictFDerivAt_of_hasDerivAt_single {f : EuclideanSpace ℝ ι → G}
     {g : ι → EuclideanSpace ℝ ι → G} {u : EuclideanSpace ℝ ι}
     (hf : ∀ᶠ x in 𝓝 u, ∀ i,
@@ -273,9 +283,10 @@ theorem hasStrictFDerivAt_of_hasDerivAt_single {f : EuclideanSpace ℝ ι → G}
       (EuclideanSpace.equiv ι ℝ : EuclideanSpace ℝ ι →L[ℝ] ι → ℝ)) u :=
   hasStrictFDerivAt_of_hasDerivAt_coord (EuclideanSpace.equiv ι ℝ) hf hg
 
-/-- **Continuous partial derivatives give `C¹`** on `EuclideanSpace ℝ ι` (Rudin, Theorem 9.21):
-on an open set `s`, a function whose partial derivatives along the standard basis exist and are
-continuous on `s` is `C¹` there, and its derivative takes the value `gᵢ(x)` on `eᵢ`. -/
+/-- *Continuous partial derivatives give $`C^1`* on {lean}`EuclideanSpace ℝ ι` (Rudin, Theorem
+9.21): on an open set {lean}`s`, a function whose partial derivatives along the standard basis exist
+and are continuous on {lean}`s` is $`C^1` there, and its derivative takes the value $`g_i(x)` on
+$`e_i`. -/
 theorem contDiffOn_one_of_hasDerivAt_single {f : EuclideanSpace ℝ ι → G}
     {g : ι → EuclideanSpace ℝ ι → G} {s : Set (EuclideanSpace ℝ ι)} (hs : IsOpen s)
     (hf : ∀ x ∈ s, ∀ i,
@@ -284,8 +295,8 @@ theorem contDiffOn_one_of_hasDerivAt_single {f : EuclideanSpace ℝ ι → G}
     ContDiffOn ℝ 1 f s ∧ ∀ x ∈ s, ∀ i, fderiv ℝ f x (EuclideanSpace.single i 1) = g i x :=
   contDiffOn_one_of_hasDerivAt_coord (EuclideanSpace.equiv ι ℝ) hs hf hg
 
-/-- The coordinates `(t, x) ↦ (t, x₀, …)` of `ℝ × EuclideanSpace ℝ ι`, indexed by `Option ι` with
-`none` the time coordinate. -/
+/-- The coordinates $`(t, x) \mapsto (t, x_0, \ldots)` of {lean}`ℝ × EuclideanSpace ℝ ι`, indexed by
+{lean}`Option ι` with {name}`none` the time coordinate. -/
 private noncomputable def timeSpaceCoord (ι : Type*) [Fintype ι] :
     (ℝ × EuclideanSpace ℝ ι) ≃L[ℝ] (Option ι → ℝ) :=
   ((LinearEquiv.piOptionEquivProd (R := ℝ) (M := fun _ : Option ι ↦ ℝ)).trans
@@ -300,10 +311,10 @@ private theorem timeSpaceCoord_symm_single_some (i : ι) :
     (timeSpaceCoord ι).symm (Pi.single (some i) 1) = (0, EuclideanSpace.single i (1 : ℝ)) := by
   ext <;> simp [timeSpaceCoord, LinearEquiv.piOptionEquivProd, Pi.single_apply]
 
-/-- **Continuous partial derivatives give `C¹`** on `ℝ × EuclideanSpace ℝ ι`, with the time partial
-derivative `g₀` added to the spatial ones `gᵢ`: on an open set where they exist and are
-continuous, `f` is `C¹`, and its derivative takes the values `g₀` on `(1, 0)` and `gᵢ` on
-`(0, eᵢ)`. -/
+/-- *Continuous partial derivatives give $`C^1`* on {lean}`ℝ × EuclideanSpace ℝ ι`, with the time
+partial derivative {lean}`g₀` added to the spatial ones $`g_i`: on an open set where they exist and
+are continuous, {lean}`f` is $`C^1`, and its derivative takes the values {lean}`g₀` on $`(1, 0)` and
+$`g_i` on $`(0, e_i)`. -/
 theorem contDiffOn_one_of_hasDerivAt_prod_single {f : ℝ × EuclideanSpace ℝ ι → G}
     {g₀ : ℝ × EuclideanSpace ℝ ι → G} {g : ι → ℝ × EuclideanSpace ℝ ι → G}
     {s : Set (ℝ × EuclideanSpace ℝ ι)} (hs : IsOpen s)
@@ -329,9 +340,10 @@ theorem contDiffOn_one_of_hasDerivAt_prod_single {f : ℝ × EuclideanSpace ℝ 
   · simpa [timeSpaceCoord_symm_single_some] using h2 p hp (some i)
 
 omit [Fintype ι] in
-/-- **Conversely, a differentiable function has partial derivatives**: if `f` is differentiable
-at `x`, then `r ↦ f (x + r eᵢ)` has derivative `fderiv ℝ f x eᵢ` at `0`. This applies in
-particular at every point of an open set where `f` is `C¹`. -/
+/-- *Conversely, a differentiable function has partial derivatives*: if {lean}`f` is differentiable
+at {lean}`x`, then $`r \mapsto f(x + r e_i)` has derivative
+$`\operatorname{fderiv}(\mathbb{R}, f, x, e_i)` at $`0`. This applies in particular at every point
+of an open set where {lean}`f` is $`C^1`. -/
 theorem hasDerivAt_single_of_differentiableAt [Finite ι] {f : EuclideanSpace ℝ ι → G}
     {x : EuclideanSpace ℝ ι} (hf : DifferentiableAt ℝ f x) (i : ι) :
     HasDerivAt (fun r : ℝ ↦ f (x + r • EuclideanSpace.single i 1))
@@ -339,8 +351,8 @@ theorem hasDerivAt_single_of_differentiableAt [Finite ι] {f : EuclideanSpace �
   have := Fintype.ofFinite ι
   exact hf.hasFDerivAt.hasLineDerivAt _
 
-/-- **Conversely, the partial derivatives of a `C¹` function are continuous** on an open set
-where it is `C¹`. -/
+/-- *Conversely, the partial derivatives of a $`C^1` function are continuous* on an open set
+where it is $`C^1`. -/
 theorem continuousOn_fderiv_single_of_contDiffOn {f : EuclideanSpace ℝ ι → G}
     {s : Set (EuclideanSpace ℝ ι)} (hs : IsOpen s) (hf : ContDiffOn ℝ 1 f s) (i : ι) :
     ContinuousOn (fun x ↦ fderiv ℝ f x (EuclideanSpace.single i 1)) s :=

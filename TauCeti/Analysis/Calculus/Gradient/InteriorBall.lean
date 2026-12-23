@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 import TauCeti.Analysis.Calculus.FDeriv.Remainder
 
+set_option doc.verso true
+
 /-!
 # Interior tangent balls at a regular level
 

@@ -11,96 +11,104 @@ public import TauCeti.Analysis.Complex.Wirtinger.Regularity.CoefficientEquation
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of the Newton coefficients of the slices of closed two-forms
 
-Let `T n` be smooth two-forms on `ℂ × ℂ`, with base coordinate `z` and normal coordinate `w`,
-vanishing outside `ℂ × K` for a compact set `K` of the closed disc of radius `R`. Over a base
-point `z` the normal slice `μ_z = T n (z, w)(∂_x, ∂_y) dw` has moments `M_k = ∫ wᵏ dμ_z`
-(`TauCeti.sliceMoment`), and these have Newton coefficients `b_j`, the coefficients of the monic
-polynomial `P_z` of degree `m` whose roots have power sums `M_1, …, M_m`. In Taubes's passage from
-Seiberg–Witten solutions to pseudoholomorphic curves, `T n` is the dilated cutoff curvature form
-of a sequence of solutions in a tube about a curve, the roots of `P_z` are the candidate positions
-of the limiting curve over `z`, and the limit curve is reconstructed from the limits of the `b_j`.
+Let $`T(n)` be smooth two-forms on $`\mathbb{C} \times \mathbb{C}`, with base coordinate $`z` and
+normal coordinate $`w`, vanishing outside $`\mathbb{C} \times K` for a compact set $`K` of the
+closed disc of radius $`R`. Over a base point $`z` the normal slice
+$`\mu_z = T(n)(z, w)(\partial_x, \partial_y)\, dw` has moments $`M_k = \int w^k \, d\mu_z`
+({name}`TauCeti.sliceMoment`), and these have Newton coefficients $`b_j`, the coefficients of the
+monic polynomial $`P_z` of degree $`m` whose roots have power sums $`M_1, \ldots, M_m`. In Taubes's
+passage from Seiberg–Witten solutions to pseudoholomorphic curves, $`T(n)` is the dilated cutoff
+curvature form of a sequence of solutions in a tube about a curve, the roots of $`P_z` are the
+candidate positions of the limiting curve over $`z`, and the limit curve is reconstructed from the
+limits of the $`b_j`.
 
 This file proves that, under the inputs that the coupled equations supply, the Newton coefficients
-converge along a subsequence, and that their limits satisfy the equation of the elementary
-symmetric functions of `m` solutions of a real Cauchy–Riemann operator. Let
-`D_n = \bar∂ + ν_n W + μ_n \bar W` be real Cauchy–Riemann operators on the normal line over an open
-set `U` of the base, and `L_n(z, w)` the complex structures of `ℂ × ℂ` whose holomorphic graphs
-solve `D_n`, as in
-`TauCeti.exists_forall_eLpNorm_conjWirtingerDeriv_add_esymm_erase_sliceMoment_le`.
-Suppose that over `U` the forms `T n` are closed, their slices have flux `m`, their negative parts
-have mass tending to zero uniformly, their Newton variances `∫ |P_z|² dμ_z⁺` tend to zero uniformly
-on compact sets, and the fibre integral `Δ_n(z) = ∫ ‖T n (z, w) - L_n(z, w)^* T n (z, w)‖ dw` of
-twice their part anti-invariant under `L_n` tends to zero in `Lᵖ` on compact sets, for some
-`p > 2`. Suppose finally that `ν_n` and `μ_n` are continuous, uniformly bounded, and converge
-locally uniformly to `ν₀` and `μ₀`. Then:
+converge along a subsequence, and that their limits satisfy the equation of the elementary symmetric
+functions of $`m` solutions of a real Cauchy–Riemann operator. Let
+$`D_n = \bar\partial + \nu_n W + \mu_n \bar W` be real Cauchy–Riemann operators on the normal line
+over an open set $`U` of the base, and $`L_n(z, w)` the complex structures of
+$`\mathbb{C} \times \mathbb{C}` whose holomorphic graphs solve $`D_n`, as in
+{name}`TauCeti.exists_forall_eLpNorm_conjWirtingerDeriv_add_esymm_erase_sliceMoment_le`. Suppose
+that over $`U` the forms $`T(n)` are closed, their slices have flux $`m`, their negative parts have
+mass tending to zero uniformly, their Newton variances $`\int |P_z|^2 \, d\mu_z^+` tend to zero
+uniformly on compact sets, and the fibre integral
+$`\Delta_n(z) = \int \| T(n)(z, w) - L_n(z, w)^* T(n)(z, w) \| \, dw` of twice their part
+anti-invariant under $`L_n` tends to zero in $`L^p` on compact sets, for some $`p > 2`. Suppose
+finally that $`\nu_n` and $`\mu_n` are continuous, uniformly bounded, and converge locally uniformly
+to $`\nu_0` and $`\mu_0`. Then:
 
-* the remainder `\bar∂ b_j + j ν_n b_j + μ_n ∑_{V ∈ R_z} \bar V e_{j-1}(R_z ∖ V)` of the equation
-  of the Newton coefficients, `R_z` the roots of `P_z`, tends to zero in `Lᵖ` on every compact set
-  (`TauCeti.tendsto_eLpNorm_conjWirtingerDeriv_add_esymm_erase_sliceMoment`); this needs only
-  `p ≥ 1`;
-* a subsequence of the Newton coefficients converges locally uniformly on `U` to functions `c_j`,
-  Hölder continuous of exponent `1 - 2 / p` on compact sets, which are the elementary symmetric
-  functions of `m` roots `R₀(z)` and solve, in the weak sense,
+* the remainder
+  $`\bar\partial b_j + j \nu_n b_j + \mu_n \sum_{V \in R_z} \bar V e_{j-1}(R_z \setminus V)` of the
+  equation of the Newton coefficients, $`R_z` the roots of $`P_z`, tends to zero in $`L^p` on every
+  compact set ({forward}`TauCeti.tendsto_eLpNorm_conjWirtingerDeriv_add_esymm_erase_sliceMoment`);
+  this needs only $`p \ge 1`;
+* a subsequence of the Newton coefficients converges locally uniformly on $`U` to functions $`c_j`,
+  Hölder continuous of exponent $`1 - 2 / p` on compact sets, which are the elementary symmetric
+  functions of $`m` roots $`R_0(z)` and solve, in the weak sense,
 
-  `\bar∂ c_j + j ν₀ c_j + μ₀ ∑_{V ∈ R₀(z)} \bar V e_{j-1}(R₀(z) ∖ V) = 0`,  `1 ≤ j ≤ m`
+  $`\bar\partial c_j + j \nu_0 c_j + \mu_0 \sum_{V \in R_0(z)} \bar V e_{j-1}(R_0(z) \setminus V) = 0`,
+  $`1 \le j \le m`
 
-  (`TauCeti.exists_strictMono_hasWeakConjWirtingerDerivOn_newtonCoeff_sliceMoment`).
+  ({forward}`TauCeti.exists_strictMono_hasWeakConjWirtingerDerivOn_newtonCoeff_sliceMoment`).
 
-The first statement combines the `Lᵖ` bound of the remainder by `Δ_n`
-(`TauCeti.exists_forall_eLpNorm_conjWirtingerDeriv_add_esymm_erase_sliceMoment_le`) with the
-smallness of the negative parts and the Newton variances. For the second, the roots of `P_z` stay
-in the closed disc of radius `2 (m + 2 δ + 1) R` once the negative parts have mass at most `δ`
-(`TauCeti.norm_le_of_mem_roots_newtonPolynomial_sliceMoment`), the Newton coefficients are smooth
-(`TauCeti.contDiff_newtonCoeff_sliceMoment`) and are the elementary symmetric functions of the
-roots, and the remainders are bounded in `Lᵖ` and tend to zero in `L¹` on compact sets. These are
-the hypotheses of the compactness and limit theorem for coefficients solving the equation of
-elementary symmetric functions up to small remainders
-(`TauCeti.exists_strictMono_hasWeakConjWirtingerDerivOn_of_esymm`). The `Lᵖ` estimate of `Δ_n`
-itself, the smallness of the negative parts and of the Newton variances, and the convergence of
-the coefficients of `D_n` remain inputs here.
+The first statement combines the $`L^p` bound of the remainder by $`\Delta_n`
+({name}`TauCeti.exists_forall_eLpNorm_conjWirtingerDeriv_add_esymm_erase_sliceMoment_le`) with the
+smallness of the negative parts and the Newton variances. For the second, the roots of $`P_z` stay
+in the closed disc of radius $`2 (m + 2 \delta + 1) R` once the negative parts have mass at most
+$`\delta` ({forward}`TauCeti.norm_le_of_mem_roots_newtonPolynomial_sliceMoment`), the Newton
+coefficients are smooth ({forward}`TauCeti.contDiff_newtonCoeff_sliceMoment`) and are the elementary
+symmetric functions of the roots, and the remainders are bounded in $`L^p` and tend to zero in
+$`L^1` on compact sets. These are the hypotheses of the compactness and limit theorem for
+coefficients solving the equation of elementary symmetric functions up to small remainders
+({name}`TauCeti.exists_strictMono_hasWeakConjWirtingerDerivOn_of_esymm`). The $`L^p` estimate of
+$`\Delta_n` itself, the smallness of the negative parts and of the Newton variances, and the
+convergence of the coefficients of $`D_n` remain inputs here.
 
-**The slices converge to the roots.** A slice of flux `m` whose negative part and Newton variance
-are small integrates every continuous weight `g` to nearly `∑_{w ∈ R_z} g(w)`, by the compact
-moment lemma (`TauCeti.exists_forall_norm_sliceMoment_sub_sum_roots_le`, from
-`TauCeti.exists_forall_norm_integral_sub_sum_roots_le`). Since a continuous function of the roots
-converges with their elementary symmetric functions
-(`Sym.tendstoLocallyUniformlyOn_comp_of_esymm`), along the subsequence the slices converge to
-the counting measures of the `R₀(z)`: `∫ g dμ_z → ∑_{w ∈ R₀(z)} g(w)` locally uniformly on `U`
-(`TauCeti.tendstoLocallyUniformlyOn_sliceMoment_sum_map`). When `ν₀` and `μ₀` are Hölder of
-exponent `(1 - 2 / p) / m` on compact sets, as smooth forms are, the limits `c_j` are moreover `C¹`
-and solve the limiting equation classically
-(`TauCeti.exists_strictMono_contDiffOn_newtonCoeff_sliceMoment`, by
-`TauCeti.contDiffOn_and_conjWirtingerDeriv_add_add_eq_zero_of_esymm`): this is the input of the
-normalization of their root multigraph by pseudoholomorphic discs.
+*The slices converge to the roots.* A slice of flux $`m` whose negative part and Newton variance are
+small integrates every continuous weight $`g` to nearly $`\sum_{w \in R_z} g(w)`, by the compact
+moment lemma ({forward}`TauCeti.exists_forall_norm_sliceMoment_sub_sum_roots_le`, from
+{name}`TauCeti.exists_forall_norm_integral_sub_sum_roots_le`). Since a continuous function of the
+roots converges with their elementary symmetric functions
+({name}`Sym.tendstoLocallyUniformlyOn_comp_of_esymm`), along the subsequence the slices converge to
+the counting measures of the $`R_0(z)`: $`\int g \, d\mu_z \to \sum_{w \in R_0(z)} g(w)` locally
+uniformly on $`U` ({forward}`TauCeti.tendstoLocallyUniformlyOn_sliceMoment_sum_map`). When $`\nu_0`
+and $`\mu_0` are Hölder of exponent $`(1 - 2 / p) / m` on compact sets, as smooth forms are, the
+limits $`c_j` are moreover $`C^1` and solve the limiting equation classically
+({forward}`TauCeti.exists_strictMono_contDiffOn_newtonCoeff_sliceMoment`, by
+{name}`TauCeti.contDiffOn_and_conjWirtingerDeriv_add_add_eq_zero_of_esymm`): this is the input of
+the normalization of their root multigraph by pseudoholomorphic discs.
 
 ## Main results
 
-* `TauCeti.contDiff_newtonCoeff_sliceMoment`: the Newton coefficients of the slices of a `Cⁿ` form
-  are `Cⁿ` in the base point.
-* `TauCeti.norm_le_of_mem_roots_newtonPolynomial_sliceMoment`: the roots of the Newton polynomial
-  of a slice of flux `m` with negative part of bounded mass lie in a fixed disc.
-* `TauCeti.tendsto_eLpNorm_conjWirtingerDeriv_add_esymm_erase_sliceMoment`: the remainders of the
-  equation of the Newton coefficients tend to zero in `Lᵖ` on compact sets.
-* `TauCeti.exists_strictMono_hasWeakConjWirtingerDerivOn_newtonCoeff_sliceMoment`: a subsequence
-  of the Newton coefficients converges locally uniformly to Hölder continuous weak solutions of the
-  limiting equation.
-* `TauCeti.exists_forall_norm_sliceMoment_sub_sum_roots_le`,
-  `TauCeti.tendstoUniformlyOn_sliceMoment_sub_sum_roots`: the compact moment lemma for slices, a
-  slice of flux `m` with small negative part and small Newton variance integrates a continuous
-  weight to nearly its sum over the roots of the Newton polynomial.
-* `TauCeti.tendstoLocallyUniformlyOn_sliceMoment_sum_map`: when moreover the Newton coefficients
-  converge, the slices converge to the counting measures of the limiting roots.
-* `TauCeti.exists_strictMono_contDiffOn_newtonCoeff_sliceMoment`: when the limit forms are Hölder,
-  the limits of the Newton coefficients are `C¹` classical solutions of the limiting equation, and
-  the slices converge to the counting measures of their roots.
+* {forward}`TauCeti.contDiff_newtonCoeff_sliceMoment`: the Newton coefficients of the slices of a
+  $`C^n` form are $`C^n` in the base point.
+* {forward}`TauCeti.norm_le_of_mem_roots_newtonPolynomial_sliceMoment`: the roots of the Newton
+  polynomial of a slice of flux $`m` with negative part of bounded mass lie in a fixed disc.
+* {forward}`TauCeti.tendsto_eLpNorm_conjWirtingerDeriv_add_esymm_erase_sliceMoment`: the remainders
+  of the equation of the Newton coefficients tend to zero in $`L^p` on compact sets.
+* {forward}`TauCeti.exists_strictMono_hasWeakConjWirtingerDerivOn_newtonCoeff_sliceMoment`: a
+  subsequence of the Newton coefficients converges locally uniformly to Hölder continuous weak
+  solutions of the limiting equation.
+* {forward}`TauCeti.exists_forall_norm_sliceMoment_sub_sum_roots_le`,
+  {forward}`TauCeti.tendstoUniformlyOn_sliceMoment_sub_sum_roots`: the compact moment lemma for
+  slices, a slice of flux $`m` with small negative part and small Newton variance integrates a
+  continuous weight to nearly its sum over the roots of the Newton polynomial.
+* {forward}`TauCeti.tendstoLocallyUniformlyOn_sliceMoment_sum_map`: when moreover the Newton
+  coefficients converge, the slices converge to the counting measures of the limiting roots.
+* {forward}`TauCeti.exists_strictMono_contDiffOn_newtonCoeff_sliceMoment`: when the limit forms are
+  Hölder, the limits of the Newton coefficients are $`C^1` classical solutions of the limiting
+  equation, and the slices converge to the counting measures of their roots.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, §6.
 -/
 
@@ -122,19 +130,20 @@ section Form
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {T : V × ℂ → (V × ℂ) [⋀^Fin 2]→L[ℝ] ℝ}
 
-/-- **Smoothness of the Newton coefficients of the slices.** If `T` is `Cⁿ` and vanishes outside
-`V × K` for a compact set `K`, then the `j`-th Newton coefficient of the moments
-`M_k = ∫ wᵏ dμ_z` of its slices is a `Cⁿ` function of the base point `z`. -/
+/-- *Smoothness of the Newton coefficients of the slices.* If {lean}`T` is $`C^n` and vanishes
+outside $`V \times K` for a compact set {lean}`K`, then the {lean}`j`-th Newton coefficient of the
+moments $`M_k = \int w^k \, d\mu_z` of its slices is a $`C^n` function of the base point $`z`. -/
 theorem contDiff_newtonCoeff_sliceMoment {n : ℕ∞} (hK : IsCompact K) (hTc : ContDiff ℝ n T)
     (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) (j : ℕ) :
     ContDiff ℝ n fun z ↦ newtonCoeff (fun k ↦ sliceMoment T (· ^ k) z) j :=
   contDiff_iff_contDiffAt.2 fun _ ↦ contDiffAt_newtonCoeff
     (fun k ↦ (contDiff_sliceMoment hK hTc (contDiff_id.pow k) hT).contDiffAt) j
 
-/-- **The roots of the Newton polynomial of a slice lie in a fixed disc.** Let `T` be a continuous
-two-form vanishing outside `V × K`, for a compact set `K` of the closed disc of radius `R ≥ 0`. If
-the slice of `T` over `z` has flux `m` and its negative part has mass at most `δ`, then every root
-of the Newton polynomial of degree `m` of its moments has norm at most `2 (m + 2 δ + 1) R`. -/
+/-- *The roots of the Newton polynomial of a slice lie in a fixed disc.* Let {lean}`T` be a
+continuous two-form vanishing outside $`V \times K`, for a compact set {lean}`K` of the closed disc
+of radius $`R \ge 0`. If the slice of {lean}`T` over {lean}`z` has flux {lean}`m` and its negative
+part has mass at most {lean}`δ`, then every root of the Newton polynomial of degree {lean}`m` of its
+moments has norm at most $`2 (m + 2 \delta + 1) R`. -/
 theorem norm_le_of_mem_roots_newtonPolynomial_sliceMoment (hK : IsCompact K)
     (hKR : K ⊆ closedBall 0 R) (hR : 0 ≤ R) (hTc : Continuous T)
     (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) {z : V} {m : ℕ} {δ : ℝ}
@@ -160,13 +169,14 @@ section Roots
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {𝕜 : Type*} [RCLike 𝕜]
 
-/-- **The compact moment lemma for slices.** Fix a degree `m`, a radius `R`, a continuous weight
-`g` and `ε > 0`. There is `δ > 0` with the following property. Let `T` be a continuous two-form on
-`V × ℂ` vanishing outside the product of `V` with the closed disc of radius `R`, and let the
-slice `μ_z` of `T` over `z` have flux `m`, negative part of mass at most `δ` and Newton
-variance `∫ |P_z|² dμ_z⁺` at most `δ`, where `P_z` is the Newton polynomial of degree `m` of the
-moments `M_k = ∫ wᵏ dμ_z`. Then `∫ g dμ_z` is within `ε` of `∑_{w ∈ R_z} g(w)`, the sum over the
-roots of `P_z` counted with multiplicity. -/
+/-- *The compact moment lemma for slices.* Fix a degree {lean}`m`, a radius {lean}`R`, a continuous
+weight {lean}`g` and $`\varepsilon > 0`. There is $`\delta > 0` with the following property. Let
+$`T` be a continuous two-form on $`V \times \mathbb{C}` vanishing outside the product of {lean}`V`
+with the closed disc of radius {lean}`R`, and let the slice $`\mu_z` of $`T` over $`z` have flux
+{lean}`m`, negative part of mass at most $`\delta` and Newton variance $`\int |P_z|^2 \, d\mu_z^+`
+at most $`\delta`, where $`P_z` is the Newton polynomial of degree {lean}`m` of the moments
+$`M_k = \int w^k \, d\mu_z`. Then $`\int g \, d\mu_z` is within {lean}`ε` of
+$`\sum_{w \in R_z} g(w)`, the sum over the roots of $`P_z` counted with multiplicity. -/
 theorem exists_forall_norm_sliceMoment_sub_sum_roots_le (m : ℕ) (R : ℝ) {g : ℂ → 𝕜}
     (hg : Continuous g) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ {T : V × ℂ → (V × ℂ) [⋀^Fin 2]→L[ℝ] ℝ} {z : V},
@@ -195,12 +205,13 @@ theorem exists_forall_norm_sliceMoment_sub_sum_roots_le (m : ℕ) (R : ℝ) {g :
       simpa [smul_eq_mul] using hvar)
   rwa [hM, integral_withDensity_sub_integral_withDensity_eq_sliceMoment hK hTc hT z hg] at key
 
-/-- **Slices close to atomic converge to the roots of their Newton polynomials.** Along a filter
-`l`, let `T n` be continuous two-forms on `V × ℂ` vanishing outside the product of `V` with the
-closed disc of radius `R`, whose slices over a set `S` of base points have flux `m` and
-whose negative parts and Newton variances tend to zero uniformly on `S`. Then for every continuous
-weight `g`, the difference between `∫ g dμ_z` and the sum of `g` over the roots of the Newton
-polynomial of `μ_z`, counted with multiplicity, tends to zero uniformly on `S`. -/
+/-- *Slices close to atomic converge to the roots of their Newton polynomials.* Along a filter
+{lean}`l`, let $`T(n)` be continuous two-forms on $`V \times \mathbb{C}` vanishing outside the
+product of {lean}`V` with the closed disc of radius {lean}`R`, whose slices over a set {lean}`S` of
+base points have flux {lean}`m` and whose negative parts and Newton variances tend to zero uniformly
+on {lean}`S`. Then for every continuous weight {lean}`g`, the difference between $`\int g \, d\mu_z`
+and the sum of {lean}`g` over the roots of the Newton polynomial of $`\mu_z`, counted with
+multiplicity, tends to zero uniformly on {lean}`S`. -/
 theorem tendstoUniformlyOn_sliceMoment_sub_sum_roots {ι : Type*} {l : Filter ι} {m : ℕ}
     {T : ι → V × ℂ → (V × ℂ) [⋀^Fin 2]→L[ℝ] ℝ} {S : Set V} (hTc : ∀ n, Continuous (T n))
     (hT : ∀ n z, ∀ w ∉ closedBall (0 : ℂ) R, T n (z, w) = 0)
@@ -218,15 +229,16 @@ theorem tendstoUniformlyOn_sliceMoment_sub_sum_roots {ι : Type*} {l : Filter ι
   rw [Pi.zero_apply, dist_zero_left]
   exact (H (hTc n) (hT n) (hm n z hz) (hn z hz) (hv z hz)).trans_lt (half_lt_self hε)
 
-/-- **The slices converge to the counting measures of the limiting roots.** Along a filter `l`,
-let `T n` be continuous two-forms on `V × ℂ`, for a locally compact base `V`, vanishing outside the
-product of `V` with the closed disc of radius `R`, whose slices over an open set `U`
-of base points have flux `m` and whose negative parts and Newton variances tend to zero uniformly
-on compact subsets of `U`. Suppose that the Newton coefficients `b_j` of the slices converge
-locally uniformly on `U` to the elementary symmetric functions `e_j(R₀ z)` of multisets `R₀ z` of
-`m` complex numbers, continuous on `U`, for `1 ≤ j ≤ m`. Then the slices converge to the counting
-measures of the `R₀ z`: for every continuous weight `g`, `∫ g dμ_z` converges locally uniformly on
-`U` to `∑_{w ∈ R₀ z} g(w)`. -/
+/-- *The slices converge to the counting measures of the limiting roots.* Along a filter {lean}`l`,
+let $`T(n)` be continuous two-forms on $`V \times \mathbb{C}`, for a locally compact base {lean}`V`,
+vanishing outside the product of {lean}`V` with the closed disc of radius {lean}`R`, whose slices
+over an open set {lean}`U` of base points have flux {lean}`m` and whose negative parts and Newton
+variances tend to zero uniformly on compact subsets of {lean}`U`. Suppose that the Newton
+coefficients $`b_j` of the slices converge locally uniformly on {lean}`U` to the elementary
+symmetric functions $`e_j(R_0 z)` of multisets $`R_0 z` of {lean}`m` complex numbers, continuous on
+{lean}`U`, for $`1 \le j \le m`. Then the slices converge to the counting measures of the $`R_0 z`:
+for every continuous weight {lean}`g`, $`\int g \, d\mu_z` converges locally uniformly on {lean}`U`
+to $`\sum_{w \in R_0 z} g(w)`. -/
 theorem tendstoLocallyUniformlyOn_sliceMoment_sum_map [LocallyCompactSpace V] {ι : Type*}
     {l : Filter ι} {m : ℕ} {T : ι → V × ℂ → (V × ℂ) [⋀^Fin 2]→L[ℝ] ℝ} {U : Set V}
     (hU : IsOpen U) (hTc : ∀ n, Continuous (T n))
@@ -259,12 +271,12 @@ theorem tendstoLocallyUniformlyOn_sliceMoment_sum_map [LocallyCompactSpace V] {�
 
 end Roots
 
-/-! ### Forms on `ℂ × ℂ` -/
+/-! ### Forms on $`\mathbb{C} \times \mathbb{C}` -/
 
 variable {T : ℂ × ℂ → (ℂ × ℂ) [⋀^Fin 2]→L[ℝ] ℝ} {ν μ : ℂ → ℂ →L⋆[ℂ] ℂ} {S : Set ℂ}
 
-/-- The remainder of the equation of the Newton coefficients of the slices of a `C¹` form is
-continuous wherever the coefficients `ν` and `μ` are. -/
+/-- The remainder of the equation of the Newton coefficients of the slices of a $`C^1` form is
+continuous wherever the coefficients {lean}`ν` and {lean}`μ` are. -/
 private theorem continuousOn_conjWirtingerDeriv_newtonCoeff_add_add (hK : IsCompact K)
     (hTc : ContDiff ℝ 1 T) (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) (hν : ContinuousOn ν S)
     (hμ : ContinuousOn μ S) (m j : ℕ) :
@@ -284,8 +296,8 @@ private theorem continuousOn_conjWirtingerDeriv_newtonCoeff_add_add (hK : IsComp
   exact (((hb j).continuous_conjWirtingerDeriv.continuousOn.add
     ((continuousOn_const.mul (hb j).continuous.continuousOn).smul hν)).add (hroots.smul hμ))
 
-/-- The remainder of the equation of the Newton coefficients, evaluated on `1`, is continuous
-wherever the coefficients `ν` and `μ` are. -/
+/-- The remainder of the equation of the Newton coefficients, evaluated on $`1`, is continuous
+wherever the coefficients {lean}`ν` and {lean}`μ` are. -/
 private theorem continuousOn_conjWirtingerDeriv_newtonCoeff_add_add_apply_one (hK : IsCompact K)
     (hTc : ContDiff ℝ 1 T) (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) (hν : ContinuousOn ν S)
     (hμ : ContinuousOn μ S) (m j : ℕ) :
@@ -298,8 +310,8 @@ private theorem continuousOn_conjWirtingerDeriv_newtonCoeff_add_add_apply_one (h
   (continuous_eval_const (1 : ℂ)).comp_continuousOn'
     (continuousOn_conjWirtingerDeriv_newtonCoeff_add_add hK hTc hT hν hμ m j)
 
-/-- The Newton combination of the defects of the moment equations of the slices of a `C¹` form is
-continuous wherever the coefficients `ν` and `μ` are. -/
+/-- The Newton combination of the defects of the moment equations of the slices of a $`C^1` form is
+continuous wherever the coefficients {lean}`ν` and {lean}`μ` are. -/
 private theorem continuousOn_sum_newtonCoeff_sliceMoment_smul (hK : IsCompact K)
     (hTc : ContDiff ℝ 1 T) (hT : ∀ z, ∀ w ∉ K, T (z, w) = 0) (hν : ContinuousOn ν S)
     (hμ : ContinuousOn μ S) (j : ℕ) :
@@ -319,17 +331,20 @@ private theorem continuousOn_sum_newtonCoeff_sliceMoment_smul (hK : IsCompact K)
 
 variable {m : ℕ}
 
-/-- **The remainders of the equation of the Newton coefficients tend to zero.** Let `T n` be `C¹`
-two-forms on `ℂ × ℂ` vanishing outside `ℂ × K`, for a compact set `K` of the closed disc of radius
-`R ≥ 0`, and closed over a compact set `S` of the base, over which their slices have flux `m`.
-Let `L n (z, w)` be the complex structures whose holomorphic graphs solve
-`\bar∂ + ν n W + μ n \bar W`, with `ν n` and `μ n` continuous on `S` and `‖μ n‖ ≤ Λ` there. If
-the negative parts and the Newton variances of the slices over `S` tend to zero uniformly, and the
-fibre integral `Δ_n(z) = ∫ ‖T n (z, w) - L n (z, w)^* T n (z, w)‖ dw` of twice the part of `T n`
-anti-invariant under `L n` tends to zero in `Lᵖ(S)` for some `p ≥ 1`, then, for every
-`0 < j ≤ m`, the remainder `\bar∂ b_j + j ν n b_j + μ n ∑_{V ∈ R_z} \bar V e_{j-1}(R_z ∖ V)` of
-the equation of the Newton coefficients `b_j` of the slices, `R_z` the roots of their Newton
-polynomial of degree `m`, tends to zero in `Lᵖ(S)`, for every measure finite on compact sets. -/
+/-- *The remainders of the equation of the Newton coefficients tend to zero.* Let $`T(n)` be $`C^1`
+two-forms on $`\mathbb{C} \times \mathbb{C}` vanishing outside $`\mathbb{C} \times K`, for a compact
+set {lean}`K` of the closed disc of radius $`R \ge 0`, and closed over a compact set {lean}`S` of
+the base, over which their slices have flux {lean}`m`. Let $`L(n)(z, w)` be the complex structures
+whose holomorphic graphs solve $`\bar\partial + \nu(n) W + \mu(n) \bar W`, with $`\nu n` and
+$`\mu n` continuous on {lean}`S` and $`\|\mu n\| \le \Lambda` there. If the negative parts and the
+Newton variances of the slices over {lean}`S` tend to zero uniformly, and the fibre integral
+$`\Delta_n(z) = \int \| T(n)(z, w) - L(n)(z, w)^* T(n)(z, w) \| \, dw` of twice the part of $`T(n)`
+anti-invariant under $`L(n)` tends to zero in $`L^p(S)` for some $`p \ge 1`, then, for every
+$`0 < j \le m`, the remainder
+$`\bar\partial b_j + j \nu(n) b_j + \mu(n) \sum_{V \in R_z} \bar V e_{j-1}(R_z \setminus V)` of the
+equation of the Newton coefficients $`b_j` of the slices, $`R_z` the roots of their Newton
+polynomial of degree {lean}`m`, tends to zero in $`L^p(S)`, for every measure finite on compact
+sets. -/
 theorem tendsto_eLpNorm_conjWirtingerDeriv_add_esymm_erase_sliceMoment (hK : IsCompact K)
     (hKR : K ⊆ closedBall 0 R) (hR : 0 ≤ R) {Λ : ℝ} {T : ℕ → ℂ × ℂ → (ℂ × ℂ) [⋀^Fin 2]→L[ℝ] ℝ}
     {L : ℕ → ℂ × ℂ → ℂ × ℂ →L[ℝ] ℂ × ℂ} {ν μ : ℕ → ℂ → ℂ →L⋆[ℂ] ℂ}
@@ -380,8 +395,8 @@ theorem tendsto_eLpNorm_conjWirtingerDeriv_add_esymm_erase_sliceMoment (hK : IsC
     _ = ε := ENNReal.add_halves ε
 
 /-- The statement of
-`TauCeti.exists_strictMono_hasWeakConjWirtingerDerivOn_newtonCoeff_sliceMoment` for sequences whose
-negative parts have mass at most one over `U` from the start. -/
+{forward}`TauCeti.exists_strictMono_hasWeakConjWirtingerDerivOn_newtonCoeff_sliceMoment` for
+sequences whose negative parts have mass at most one over {lean}`U` from the start. -/
 private theorem exists_strictMono_hasWeakConjWirtingerDerivOn_newtonCoeff_sliceMoment_of_le_one
     {p : ℝ≥0} (hp : 2 < p) {U : Set ℂ} (hU : IsOpen U) (hK : IsCompact K)
     (hKR : K ⊆ closedBall 0 R) (hR : 0 ≤ R) {Λ : ℝ≥0} {T : ℕ → ℂ × ℂ → (ℂ × ℂ) [⋀^Fin 2]→L[ℝ] ℝ}
@@ -460,24 +475,27 @@ private theorem exists_strictMono_hasWeakConjWirtingerDerivOn_newtonCoeff_sliceM
       (hrem S hSU hS j hj)).congr fun n ↦ eLpNorm_one_eq_lintegral_eNorm
         (((hcont n j).mono hSU).aestronglyMeasurable hS.measurableSet)
 
-/-- **Limits of the Newton coefficients of the slices of closed two-forms.** Let `T n` be smooth
-two-forms on `ℂ × ℂ` vanishing outside `ℂ × K`, for a compact set `K` of the closed disc of radius
-`R ≥ 0`, closed over an open set `U` of the base, over which their slices have flux `m`. Let
-`L n (z, w)` be the complex structures whose holomorphic graphs solve
-`\bar∂ + ν n W + μ n \bar W`, with `ν n` and `μ n` continuous on `U`, bounded there by `Λ` and
-converging locally uniformly on `U` to `ν₀` and `μ₀`. Suppose that the negative parts
-of the slices over `U` have mass tending to zero uniformly, that their Newton variances tend to zero
-uniformly on compact subsets of `U`, and that the fibre integral
-`Δ_n(z) = ∫ ‖T n (z, w) - L n (z, w)^* T n (z, w)‖ dw` tends to zero in `Lᵖ` on compact subsets of
-`U`, for some `p > 2`.
+/-- *Limits of the Newton coefficients of the slices of closed two-forms.* Let $`T(n)` be smooth
+two-forms on $`\mathbb{C} \times \mathbb{C}` vanishing outside $`\mathbb{C} \times K`, for a compact
+set {lean}`K` of the closed disc of radius $`R \ge 0`, closed over an open set {lean}`U` of the
+base, over which their slices have flux {lean}`m`. Let $`L(n)(z, w)` be the complex structures whose
+holomorphic graphs solve $`\bar\partial + \nu(n) W + \mu(n) \bar W`, with $`\nu n` and $`\mu n`
+continuous on {lean}`U`, bounded there by {lean}`Λ` and converging locally uniformly on {lean}`U` to
+{lean}`ν₀` and {lean}`μ₀`. Suppose that the negative parts of the slices over {lean}`U` have mass
+tending to zero uniformly, that their Newton variances tend to zero uniformly on compact subsets of
+{lean}`U`, and that the fibre integral
+$`\Delta_n(z) = \int \| T(n)(z, w) - L(n)(z, w)^* T(n)(z, w) \| \, dw` tends to zero in $`L^p` on
+compact subsets of {lean}`U`, for some $`p > 2`.
 
-Then a subsequence of the Newton coefficients `b_j` of the slices converges locally uniformly on
-`U` to functions `c j`, `1 ≤ j ≤ m`, which are Hölder continuous of exponent `1 - 2 / p` on compact
-sets, are the elementary symmetric functions of `m` points `R₀ z`, and solve in the weak sense
+Then a subsequence of the Newton coefficients $`b_j` of the slices converges locally uniformly on
+{lean}`U` to functions $`c(j)`, $`1 \le j \le m`, which are Hölder continuous of exponent
+$`1 - 2 / p` on compact sets, are the elementary symmetric functions of {lean}`m` points $`R_0 z`,
+and solve in the weak sense
 
-`\bar∂ c_j + j ν₀ c_j + μ₀ ∑_{V ∈ R₀ z} \bar V e_{j-1}(R₀ z ∖ V) = 0`,
+$`\bar\partial c_j + j \nu_0 c_j + \mu_0 \sum_{V \in R_0(z)} \bar V e_{j-1}(R_0(z) \setminus V) = 0`,
 
-the equation of the elementary symmetric functions of `m` solutions of `\bar∂ + ν₀ W + μ₀ \bar W`.
+the equation of the elementary symmetric functions of {lean}`m` solutions of
+$`\bar\partial + \nu_0 W + \mu_0 \bar W`.
 -/
 theorem exists_strictMono_hasWeakConjWirtingerDerivOn_newtonCoeff_sliceMoment {p : ℝ≥0}
     (hp : 2 < p) {U : Set ℂ} (hU : IsOpen U) (hK : IsCompact K) (hKR : K ⊆ closedBall 0 R)
@@ -522,19 +540,21 @@ theorem exists_strictMono_hasWeakConjWirtingerDerivOn_newtonCoeff_sliceMoment {p
   exact ⟨fun n ↦ φ n + N, fun a b hab ↦ Nat.add_lt_add_right (hφ hab) N, c, R₀, hc, hR₀,
     hweak⟩
 
-/-- **The limits of the Newton coefficients are classical, and the slices converge to their
-roots.** Under the hypotheses of
-`TauCeti.exists_strictMono_hasWeakConjWirtingerDerivOn_newtonCoeff_sliceMoment`, suppose moreover
-that the limit forms `ν₀` and `μ₀` are Hölder of exponent `(1 - 2 / p) / m` on every compact subset
-of `U`, as smooth forms are. Then along a subsequence:
+/-- *The limits of the Newton coefficients are classical, and the slices converge to their roots.*
+Under the hypotheses of
+{name}`TauCeti.exists_strictMono_hasWeakConjWirtingerDerivOn_newtonCoeff_sliceMoment`, suppose
+moreover that the limit forms {lean}`ν₀` and {lean}`μ₀` are Hölder of exponent $`(1 - 2 / p) / m` on
+every compact subset of {lean}`U`, as smooth forms are. Then along a subsequence:
 
-* the Newton coefficients `b_j` of the slices converge locally uniformly on `U` to `C¹` functions
-  `c_j`, the elementary symmetric functions of multisets `R₀(z)` of `m` complex numbers;
-* the `c_j` solve `\bar∂ c_j + j ν₀ c_j + μ₀ ∑_{V ∈ R₀(z)} \bar V e_{j-1}(R₀(z) ∖ V) = 0` at every
-  point of `U`, the equation of the elementary symmetric functions of `m` solutions of
-  `\bar∂ + ν₀ W + μ₀ \bar W`;
-* the slices converge to the counting measures of the `R₀(z)`: for every continuous weight `g`,
-  `∫ g dμ_z` converges locally uniformly on `U` to `∑_{w ∈ R₀(z)} g(w)`. -/
+* the Newton coefficients $`b_j` of the slices converge locally uniformly on {lean}`U` to $`C^1`
+  functions $`c_j`, the elementary symmetric functions of multisets $`R_0(z)` of {lean}`m` complex
+  numbers;
+* the $`c_j` solve
+  $`\bar\partial c_j + j \nu_0 c_j + \mu_0 \sum_{V \in R_0(z)} \bar V e_{j-1}(R_0(z) \setminus V) = 0`
+  at every point of {lean}`U`, the equation of the elementary symmetric functions of {lean}`m`
+  solutions of $`\bar\partial + \nu_0 W + \mu_0 \bar W`;
+* the slices converge to the counting measures of the $`R_0(z)`: for every continuous weight $`g`,
+  $`\int g \, d\mu_z` converges locally uniformly on {lean}`U` to $`\sum_{w \in R_0(z)} g(w)`. -/
 theorem exists_strictMono_contDiffOn_newtonCoeff_sliceMoment {p : ℝ≥0}
     (hp : 2 < p) {U : Set ℂ} (hU : IsOpen U) {Λ : ℝ≥0}
     {T : ℕ → ℂ × ℂ → (ℂ × ℂ) [⋀^Fin 2]→L[ℝ] ℝ} {L : ℕ → ℂ × ℂ → ℂ × ℂ →L[ℝ] ℂ × ℂ}

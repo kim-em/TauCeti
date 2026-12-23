@@ -14,6 +14,9 @@ import TauCeti.Analysis.Calculus.DifferentialForm.Basic
 import TauCeti.Analysis.Calculus.DifferentialForm.Regularity
 import TauCeti.Analysis.Calculus.DifferentialForm.Wedge
 import TauCeti.MeasureTheory.Integral.DivergenceTheorem.CompactSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactly supported exact top forms on a vector space
@@ -21,22 +24,24 @@ import TauCeti.MeasureTheory.Integral.DivergenceTheorem.CompactSupport
 A compactly supported C1 form has an integrable exterior derivative whose top-degree
 coefficient integrates to zero against the Haar measure of any basis. The coordinate proof
 uses the compact-support specialization of Mathlib's
-`MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable`, exported as
-`MeasureTheory.integral_divergence_eq_zero`: a bounding box contains the support, and compact
+{name}`MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable`, exported as
+{name}`MeasureTheory.integral_divergence_eq_zero`: a bounding box contains the support, and compact
 support eliminates all its boundary faces.
 
-Applied to a wedge `φ ∧ ψ` of real-valued forms, together with the Leibniz rule
-`d (φ ∧ ψ) = dφ ∧ ψ + (-1) ^ k φ ∧ dψ`, this is integration by parts for forms: when `ψ` has
-compact support, `∫ dφ ∧ ψ = -(-1) ^ k ∫ φ ∧ dψ`
-(`Module.Basis.integral_extDeriv_wedge_eq_integral_wedge_extDeriv`).
+Applied to a wedge $`\varphi \land \psi` of real-valued forms, together with the Leibniz rule
+$`d(\varphi \land \psi) = d\varphi \land \psi + (-1)^k \varphi \land d\psi`, this is integration by
+parts for forms: when $`\psi` has compact support,
+$`\int d\varphi \land \psi = -(-1)^k \int \varphi \land d\psi`
+({forward}`Module.Basis.integral_extDeriv_wedge_eq_integral_wedge_extDeriv`).
 
-The integral of a wedge `ω ∧ η` with `η` vanishing outside a set `K` is bounded by a constant
-depending only on the evaluation vectors times `sup ‖η‖ ∫_K ‖ω‖`
-(`TauCeti.abs_integral_wedge_apply_le`, `Module.Basis.exists_abs_integral_wedge_le`).
-So when the mass `∫_K ‖ω_i‖` of a family of forms on a compact set `K` tends to `0`, their pairings
-with a fixed form vanishing off `K` tend to `0` (`TauCeti.tendsto_integral_wedge_apply_nhds_zero`).
-Such pairings of continuous forms, one of them compactly supported, are integrable
-(`TauCeti.integrable_wedge_apply`).
+The integral of a wedge $`\omega \land \eta` with $`\eta` vanishing outside a set $`K` is bounded by
+a constant depending only on the evaluation vectors times $`\sup \|\eta\| \int_K \|\omega\|`
+({forward}`TauCeti.abs_integral_wedge_apply_le`,
+{forward}`Module.Basis.exists_abs_integral_wedge_le`). So when the mass $`\int_K \|\omega_i\|` of a
+family of forms on a compact set $`K` tends to $`0`, their pairings with a fixed form vanishing off
+$`K` tend to $`0` ({forward}`TauCeti.tendsto_integral_wedge_apply_nhds_zero`). Such pairings of
+continuous forms, one of them compactly supported, are integrable
+({forward}`TauCeti.integrable_wedge_apply`).
 -/
 
 public section
@@ -105,11 +110,12 @@ theorem _root_.Module.Basis.integral_extDeriv_eq_zero {E : Type*}
   simpa only [← hd] using hr.2
 
 open ContinuousAlternatingMap in
-/-- **Integration by parts for differential forms.** For C1 real-valued forms `φ` of degree `k`
-and `ψ` of degree `l` on a space of dimension `N = k + l + 1`, with `ψ` compactly supported,
-`∫ dφ ∧ ψ = -(-1) ^ k ∫ φ ∧ dψ`. The top-degree coefficients are taken on a basis `b` and
-integrated against its Haar measure; the degrees `k + 1 + l` and `k + (l + 1)` of the two wedges
-are identified with `N` by `Fin.cast`. -/
+/-- *Integration by parts for differential forms.* For C1 real-valued forms {lean}`φ` of degree
+{lean}`k` and {lean}`ψ` of degree {lean}`l` on a space of dimension $`N = k + l + 1`, with {lean}`ψ`
+compactly supported, $`\int d\varphi \land \psi = -(-1)^k \int \varphi \land d\psi`. The top-degree
+coefficients are taken on a basis {lean}`b` and integrated against its Haar measure; the degrees
+$`k + 1 + l` and $`k + (l + 1)` of the two wedges are identified with {lean}`N` by {name}`Fin.cast`.
+-/
 theorem _root_.Module.Basis.integral_extDeriv_wedge_eq_integral_wedge_extDeriv {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
     [BorelSpace E] {k l N : ℕ} (b : Module.Basis (Fin N) ℝ E) (hN : k + l + 1 = N)
@@ -140,9 +146,10 @@ theorem _root_.Module.Basis.integral_extDeriv_wedge_eq_integral_wedge_extDeriv {
         ring
 
 open ContinuousAlternatingMap in
-/-- The integral of the top-degree coefficient `(ω ∧ η)(v)` of the wedge of a form `ω` with a form
-`η` vanishing outside a measurable set `K` is at most `C(k + l, k) ∏ ‖v i‖` times `A ∫_K G`, when
-`‖ω‖ ≤ G` on `K` and `‖η‖ ≤ A`. -/
+/-- The integral of the top-degree coefficient $`(\omega \land \eta)(v)` of the wedge of a form
+{lean}`ω` with a form {lean}`η` vanishing outside a measurable set {lean}`K` is at most
+$`\binom{k + l}{k} \prod_i \|v_i\|` times $`A \int_K G`, when $`\|\omega\| \le G` on {lean}`K` and
+$`\|\eta\| \le A`. -/
 theorem abs_integral_wedge_apply_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [MeasurableSpace E] {k l : ℕ} {μ : Measure E} {ω : E → E [⋀^Fin k]→L[ℝ] ℝ}
     {η : E → E [⋀^Fin l]→L[ℝ] ℝ} {K : Set E} {G : E → ℝ} {A : ℝ} (v : Fin (k + l) → E)
@@ -167,9 +174,9 @@ theorem abs_integral_wedge_apply_le {E : Type*} [NormedAddCommGroup E] [NormedSp
         exacts [hωG x hx, hηA x]
     _ = _ := by ring
 
-/-- The integral of the wedge of a form `ω` with a form `η` vanishing outside a set `K` is at
-most a constant depending only on the basis `b` times `A ∫_K G`, when `‖ω‖ ≤ G` on `K` and
-`‖η‖ ≤ A`. -/
+/-- The integral of the wedge of a form $`\omega` with a form $`\eta` vanishing outside a set $`K`
+is at most a constant depending only on the basis {lean}`b` times $`A \int_K G`, when
+$`\|\omega\| \le G` on $`K` and $`\|\eta\| \le A`. -/
 theorem _root_.Module.Basis.exists_abs_integral_wedge_le {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] {k l : ℕ}
     (b : Module.Basis (Fin (k + l)) ℝ E) :
@@ -182,8 +189,8 @@ theorem _root_.Module.Basis.exists_abs_integral_wedge_le {E : Type*} [NormedAddC
     abs_integral_wedge_apply_le b hK hη0 hG hωG hηA⟩
 
 open ContinuousAlternatingMap in
-/-- The top-degree coefficient `(ω ∧ η)(v)` of the wedge of continuous forms is integrable when
-`η` has compact support. -/
+/-- The top-degree coefficient $`(\omega \land \eta)(v)` of the wedge of continuous forms is
+integrable when {lean}`η` has compact support. -/
 theorem integrable_wedge_apply {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [MeasurableSpace E] [OpensMeasurableSpace E] {k l : ℕ} {μ : Measure E}
     [IsFiniteMeasureOnCompacts μ] {ω : E → E [⋀^Fin k]→L[ℝ] ℝ} {η : E → E [⋀^Fin l]→L[ℝ] ℝ}
@@ -193,8 +200,9 @@ theorem integrable_wedge_apply {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     |>.integrable_of_hasCompactSupport (hηc.mono fun x hx h ↦ hx (by simp [h]))
 
 open ContinuousAlternatingMap Filter Topology in
-/-- If the mass `∫_S ‖ω_i‖` of forms `ω_i` on a compact set `S` tends to `0`, then their pairings
-`∫ (ω_i ∧ η)(v)` with a form `η` that is continuous on `S` and vanishes off `S` tend to `0`. -/
+/-- If the mass $`\int_S \|\omega_i\|` of forms $`\omega_i` on a compact set {lean}`S` tends to
+$`0`, then their pairings $`\int (\omega_i \land \eta)(v)` with a form {lean}`η` that is continuous
+on {lean}`S` and vanishes off {lean}`S` tend to $`0`. -/
 theorem tendsto_integral_wedge_apply_nhds_zero {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [MeasurableSpace E] [OpensMeasurableSpace E] {k l : ℕ} {ι : Type*}
     {L : Filter ι} {μ : Measure E} {S : Set E} {ω : ι → E → E [⋀^Fin k]→L[ℝ] ℝ}

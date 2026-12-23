@@ -9,44 +9,52 @@ public import Mathlib.Analysis.Calculus.BumpFunction.Normed
 public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import TauCeti.Analysis.Calculus.ContDiff.FDeriv.Apply
 import TauCeti.MeasureTheory.Integral.Dilation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling smooth bumps
 
-A smooth bump `φ : ContDiffBump (0 : E)` is the fixed profile `someContDiffBumpBase E` for the
-ratio `φ.rOut / φ.rIn` of its radii, read at scale `φ.rIn`. So two bumps with the same ratio of
-radii are rescalings of each other (`ContDiffBump.apply_eq_apply_smul_of_rOut_div_rIn_eq`), and so
-are their normalizations with respect to an additive Haar measure
-(`ContDiffBump.normed_eq_mul_normed_smul_of_rOut_div_rIn_eq`). The usual mollifiers
-`ε⁻ⁿ ρ (x / ε)`, such as the bumps `ContDiffBump.shrinking` of radii `R / (2 (n + 1))` and
-`R / (n + 1)`, are families of this kind.
+A smooth bump $`\varphi`, a {name}`ContDiffBump` centered at $`0 \in E`, is the fixed profile
+$`\operatorname{someContDiffBumpBase}(E)` for the ratio
+$`r_{\mathrm{out}}(\varphi) / r_{\mathrm{in}}(\varphi)` of its radii, read at scale
+$`r_{\mathrm{in}}(\varphi)`. So two bumps with the same ratio of radii are rescalings of each other
+({forward}`ContDiffBump.apply_eq_apply_smul_of_rOut_div_rIn_eq`), and so are their normalizations
+with respect to an additive Haar measure
+({forward}`ContDiffBump.normed_eq_mul_normed_smul_of_rOut_div_rIn_eq`). The usual mollifiers
+$`\varepsilon^{-n} \rho (x / \varepsilon)`, such as the bumps
+{name (scope := "TauCeti.Analysis.Calculus.BumpFunction.Convolution")}`ContDiffBump.shrinking` of
+radii $`R / (2(n + 1))` and $`R / (n + 1)`, are families of this kind.
 
 Quantities invariant under rescaling therefore agree along such a family. The one recorded here is
-the first moment `∫ ‖t‖ ‖∂ᵥ (φ.normed μ) t‖ dt` of a directional derivative of the normalized
-bump (`ContDiffBump.lintegral_eNorm_mul_eNorm_fderiv_normed_apply_eq`): it bounds the commutator of
-mollification with a first-order operator with Lipschitz coefficients, and its invariance makes
+the first moment $`\int \|t\| \, \|\partial_v (\operatorname{normed}(\varphi, \mu))(t)\| \, dt` of a
+directional derivative of the normalized bump
+({forward}`ContDiffBump.lintegral_eNorm_mul_eNorm_fderiv_normed_apply_eq`): it bounds the commutator
+of mollification with a first-order operator with Lipschitz coefficients, and its invariance makes
 these commutators uniformly bounded along a family of mollifiers. The first moment of a directional
-derivative of any `C¹` compactly supported function is finite
-(`HasCompactSupport.lintegral_eNorm_mul_eNorm_fderiv_apply_ne_top`).
+derivative of any $`C^1` compactly supported function is finite
+({forward}`HasCompactSupport.lintegral_eNorm_mul_eNorm_fderiv_apply_ne_top`).
 
 ## Main results
 
-* `ContDiffBump.apply_eq_apply_smul_of_rOut_div_rIn_eq`,
-  `ContDiffBump.normed_eq_mul_normed_smul_of_rOut_div_rIn_eq`: bumps with the same ratio of radii
-  are rescalings of each other.
-* `ContDiffBump.integral_normed_smul_eq_of_rOut_div_rIn_eq`: integrating against a normalized bump
-  reduces to integrating against any other with the same ratio of radii after rescaling the
-  variable.
-* `ContDiffBump.fderiv_normed_apply_eq_of_rOut_div_rIn_eq`: the corresponding rescaling of the
-  directional derivatives.
-* `ContDiffBump.fderiv_normed_eq_zero_of_norm_lt`,
-  `ContDiffBump.continuous_fderiv_normed_apply`: the derivative of a normalized bump vanishes on
-  the ball of its inner radius, and its directional derivatives are continuous.
-* `ContDiffBump.norm_fderiv_normed_le_of_rOut_div_rIn_eq`: the sup bound of the derivative of a
-  normalized bump scales like `c ^ (n + 1)` under rescaling by `c`.
-* `ContDiffBump.lintegral_eNorm_mul_eNorm_fderiv_normed_apply_eq`: the first moment of a
+* {forward}`ContDiffBump.apply_eq_apply_smul_of_rOut_div_rIn_eq`,
+  {forward}`ContDiffBump.normed_eq_mul_normed_smul_of_rOut_div_rIn_eq`: bumps with the same ratio of
+  radii are rescalings of each other.
+* {forward}`ContDiffBump.integral_normed_smul_eq_of_rOut_div_rIn_eq`: integrating against a
+  normalized bump reduces to integrating against any other with the same ratio of radii after
+  rescaling the variable.
+* {forward}`ContDiffBump.fderiv_normed_apply_eq_of_rOut_div_rIn_eq`: the corresponding rescaling of
+  the directional derivatives.
+* {forward}`ContDiffBump.fderiv_normed_eq_zero_of_norm_lt`,
+  {forward}`ContDiffBump.continuous_fderiv_normed_apply`: the derivative of a normalized bump
+  vanishes on the ball of its inner radius, and its directional derivatives are continuous.
+* {forward}`ContDiffBump.norm_fderiv_normed_le_of_rOut_div_rIn_eq`: the sup bound of the derivative
+  of a normalized bump scales like $`c^{n + 1}` under rescaling by $`c`.
+* {forward}`ContDiffBump.lintegral_eNorm_mul_eNorm_fderiv_normed_apply_eq`: the first moment of a
   directional derivative of a normalized bump only depends on the ratio of its radii.
-* `HasCompactSupport.lintegral_eNorm_mul_eNorm_fderiv_apply_ne_top`: this first moment is finite.
+* {forward}`HasCompactSupport.lintegral_eNorm_mul_eNorm_fderiv_apply_ne_top`: this first moment is
+  finite.
 -/
 
 public section
@@ -58,8 +66,8 @@ open scoped ENNReal NNReal Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The first moment `∫ ‖t‖ ‖∂ᵥ ρ t‖ dt` of a directional derivative of a `C¹` compactly supported
-function is finite. -/
+/-- The first moment $`\int \|t\| \, \|\partial_v \rho(t)\| \, dt` of a directional derivative of a
+$`C^1` compactly supported function is finite. -/
 theorem HasCompactSupport.lintegral_eNorm_mul_eNorm_fderiv_apply_ne_top [MeasurableSpace E]
     [OpensMeasurableSpace E] {μ : Measure E} [IsFiniteMeasureOnCompacts μ] {ρ : E → ℝ}
     (hρc : HasCompactSupport ρ) (hρ : ContDiff ℝ 1 ρ) (v : E) :
@@ -74,7 +82,7 @@ theorem HasCompactSupport.lintegral_eNorm_mul_eNorm_fderiv_apply_ne_top [Measura
 namespace ContDiffBump
 
 /-- Two bumps centred at the origin with the same ratio of radii are rescalings of each other:
-`φ x = ψ ((ψ.rIn / φ.rIn) • x)`. -/
+{lean}`φ x = ψ ((ψ.rIn / φ.rIn) • x)`. -/
 theorem apply_eq_apply_smul_of_rOut_div_rIn_eq [HasContDiffBump E] (φ ψ : ContDiffBump (0 : E))
     (h : φ.rOut / φ.rIn = ψ.rOut / ψ.rIn) (x : E) :
     φ x = ψ ((ψ.rIn / φ.rIn) • x) := by
@@ -90,15 +98,18 @@ theorem fderiv_normed_eq_zero_of_norm_lt [HasContDiffBump E] [MeasurableSpace E]
     rw [normed_def, η.one_of_mem_closedBall (Metric.ball_subset_closedBall hz)]
   rw [h.fderiv_eq, fderiv_const_apply]
 
-/-- The directional derivative `y ↦ ∂ᵥ η y` of a normalized bump is continuous. -/
+/-- The directional derivative $`y \mapsto \partial_v \eta(y)` of a normalized bump is continuous.
+-/
 theorem continuous_fderiv_normed_apply [HasContDiffBump E] [MeasurableSpace E] {μ : Measure E}
     (η : ContDiffBump (0 : E)) (v : E) : Continuous fun y ↦ fderiv ℝ (η.normed μ) y v :=
   (η.contDiff_normed (n := 1)).continuous_fderiv_apply_const one_ne_zero v
 
 variable [FiniteDimensional ℝ E]
 
-/-- A normalized bump is a rescaling of any other normalized bump with the same ratio of radii:
-with `c = ψ.rIn / φ.rIn`, `φ.normed μ x = c ^ n * ψ.normed μ (c • x)`, where `n = dim E`. -/
+/-- A normalized bump is a rescaling of any other normalized bump with the same ratio of radii: with
+$`c` = {lean}`ψ.rIn / φ.rIn`,
+$`\operatorname{normed}(\varphi, \mu)(x) = c^n \operatorname{normed}(\psi, \mu)(c \cdot x)`, where
+$`n = \dim E`. -/
 theorem normed_eq_mul_normed_smul_of_rOut_div_rIn_eq [MeasurableSpace E] [BorelSpace E]
     {μ : Measure E} [μ.IsAddHaarMeasure] (φ ψ : ContDiffBump (0 : E))
     (h : φ.rOut / φ.rIn = ψ.rOut / ψ.rIn) (x : E) :
@@ -111,9 +122,9 @@ theorem normed_eq_mul_normed_smul_of_rOut_div_rIn_eq [MeasurableSpace E] [BorelS
   have := ψ.integral_pos (μ := μ)
   field_simp
 
-/-- Integrating against a normalized bump `φ.normed μ` is integrating against any other
-normalized bump `ψ.normed μ` with the same ratio of radii after rescaling the variable by
-`(ψ.rIn / φ.rIn)⁻¹`. -/
+/-- Integrating against a normalized bump {lean}`φ.normed μ` is integrating against any other
+normalized bump {lean}`ψ.normed μ` with the same ratio of radii after rescaling the variable by
+{lean}`(ψ.rIn / φ.rIn)⁻¹`. -/
 theorem integral_normed_smul_eq_of_rOut_div_rIn_eq {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
     (φ ψ : ContDiffBump (0 : E)) (h : φ.rOut / φ.rIn = ψ.rOut / ψ.rIn) (f : E → F) :
@@ -132,9 +143,10 @@ theorem integral_normed_smul_eq_of_rOut_div_rIn_eq {F : Type*} [NormedAddCommGro
     _ = ∫ s, ψ.normed μ s • f (c⁻¹ • s) ∂μ := by
         simp only [g, integral_smul, inv_smul_smul₀ (pow_pos hc d).ne']
 
-/-- The derivative of a normalized bump in a direction `v`, rescaled: with `c = ψ.rIn / φ.rIn`
-and `n = dim E`, `∂ᵥ (φ.normed μ) x = c ^ (n + 1) * ∂ᵥ (ψ.normed μ) (c • x)` whenever `φ` and `ψ`
-have the same ratio of radii. -/
+/-- The derivative of a normalized bump in a direction {lean}`v`, rescaled: with $`c` =
+{lean}`ψ.rIn / φ.rIn` and $`n = \dim E`,
+$`\partial_v (\operatorname{normed}(\varphi, \mu))(x) = c^{n+1} \, \partial_v (\operatorname{normed}(\psi, \mu))(c \cdot x)`
+whenever {lean}`φ` and {lean}`ψ` have the same ratio of radii. -/
 theorem fderiv_normed_apply_eq_of_rOut_div_rIn_eq [MeasurableSpace E] [BorelSpace E]
     {μ : Measure E} [μ.IsAddHaarMeasure] (φ ψ : ContDiffBump (0 : E))
     (h : φ.rOut / φ.rIn = ψ.rOut / ψ.rIn) (x v : E) :
@@ -151,9 +163,10 @@ theorem fderiv_normed_apply_eq_of_rOut_div_rIn_eq [MeasurableSpace E] [BorelSpac
   simp only [smul_apply, comp_apply, id_apply, map_smul, smul_eq_mul, pow_succ]
   ring
 
-/-- **The first moment of the derivative of a normalized bump only depends on the ratio of its
-radii.** If `φ` and `ψ` have the same ratio `rOut / rIn`, then
-`∫ ‖t‖ ‖∂ᵥ (φ.normed μ) t‖ dt = ∫ ‖t‖ ‖∂ᵥ (ψ.normed μ) t‖ dt`. -/
+/-- *The first moment of the derivative of a normalized bump only depends on the ratio of its
+radii.* If {lean}`φ` and {lean}`ψ` have the same ratio {lean}`rOut / rIn`, then
+$`\int \|t\| \, \|\partial_v (\operatorname{normed}(\varphi, \mu))(t)\| \, dt = \int \|t\| \, \|\partial_v (\operatorname{normed}(\psi, \mu))(t)\| \, dt`.
+-/
 theorem lintegral_eNorm_mul_eNorm_fderiv_normed_apply_eq [MeasurableSpace E] [BorelSpace E]
     {μ : Measure E} [μ.IsAddHaarMeasure] (φ ψ : ContDiffBump (0 : E))
     (h : φ.rOut / φ.rIn = ψ.rOut / ψ.rIn) (v : E) :
@@ -175,9 +188,10 @@ theorem lintegral_eNorm_mul_eNorm_fderiv_normed_apply_eq [MeasurableSpace E] [Bo
   rw [lintegral_const_mul' _ _ eNorm_ne_top, Measure.lintegral_comp_smul μ w hc.ne', ← mul_assoc,
     hone, one_mul]
 
-/-- **Rescaled bound for the derivative of a normalized bump.** If `φ` and `ψ` have the same ratio
-of radii and `‖D(ψ.normed μ)‖ ≤ M`, then `‖D(φ.normed μ)‖ ≤ c ^ (n + 1) M`, where
-`c = ψ.rIn / φ.rIn` and `n = dim E`. -/
+/-- *Rescaled bound for the derivative of a normalized bump.* If {lean}`φ` and {lean}`ψ` have the
+same ratio of radii and $`\|D(\operatorname{normed}(\psi, \mu))\| \le M`, then
+$`\|D(\operatorname{normed}(\varphi, \mu))\| \le c^{n+1} M`, where $`c` = {lean}`ψ.rIn / φ.rIn` and
+$`n = \dim E`. -/
 theorem norm_fderiv_normed_le_of_rOut_div_rIn_eq [MeasurableSpace E] [BorelSpace E]
     {μ : Measure E} [μ.IsAddHaarMeasure] (φ ψ : ContDiffBump (0 : E))
     (h : φ.rOut / φ.rIn = ψ.rOut / ψ.rIn) {M : ℝ}

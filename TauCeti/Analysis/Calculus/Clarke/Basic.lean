@@ -10,58 +10,74 @@ public import Mathlib.Topology.Instances.EReal.Lemmas
 public import Mathlib.Topology.Semicontinuity.Basic
 public import TauCeti.Topology.Algebra.Module.NhdsProdNhdsGT
 import TauCeti.Analysis.Convex.Cone.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clarke's generalized directional derivative and generalized gradient
 
-For a real function `f` on a real topological vector space `E`, Clarke's generalized directional
-derivative at `x` in the direction `v` is the upper limit
+For a real function $`f` on a real topological vector space $`E`, Clarke's generalized directional
+derivative at $`x` in the direction $`v` is the upper limit
 
-`f°(x; v) = limsup_{y → x, t ↓ 0} (f (y + t • v) - f y) / t`,
+$`f^\circ(x; v) = \limsup_{y \to x,\ t \downarrow 0} \frac{f(y + t \cdot v) - f(y)}{t}`,
 
-taken in `EReal` along the filter `𝓝 x ×ˢ 𝓝[>] 0`, and Clarke's generalized gradient `∂f(x)` is
-the set of continuous linear functionals `ζ` with `ζ v ≤ f°(x; v)` for every `v`
-(F. Clarke, *Functional Analysis, Calculus of Variations and Optimal Control*, GTM 264, Springer
-2013, §10.1, p. 194, and Definition 10.3, p. 196).
+taken in {name}`EReal` along the filter $`\mathcal{N}(x) \times \mathcal{N}_{>}(0)`, and Clarke's
+generalized gradient $`\partial f(x)` is the set of continuous linear functionals $`\zeta` with
+$`\zeta(v) \le f^\circ(x; v)` for every $`v` (F. Clarke, _Functional Analysis, Calculus of
+Variations and Optimal Control_, GTM 264, Springer 2013, §10.1, p. 194, and Definition 10.3, p.
+196).
 
-Without any hypothesis on `f`, `f°(x; ·)` vanishes at `0`, is positively homogeneous, and satisfies
-`(-f)°(x; v) = f°(x; -v)`; `f°(·; v)` is upper semicontinuous; `∂f(x)` is convex; and the graph of
-`∂f` is closed for the weak-star topology on the dual, hence also for the norm topology.
+Without any hypothesis on $`f`, $`f^\circ(x; \cdot)` vanishes at $`0`, is positively homogeneous,
+and satisfies $`(-f)^\circ(x; v) = f^\circ(x; -v)`; $`f^\circ(\cdot; v)` is upper semicontinuous;
+$`\partial f(x)` is convex; and the graph of $`\partial f` is closed for the weak-star topology on
+the dual, hence also for the norm topology.
 
-For `f` Lipschitz of rank `K` on a neighbourhood of `x` in a seminormed space, `f°(x; ·)` is real,
-bounded by `K ‖v‖`, subadditive and `K`-Lipschitz, and jointly upper semicontinuous in the point
-and the direction (Clarke, Proposition 10.2, p. 195); `∂f(x)` is a nonempty weak-star compact
-subset of the closed ball of radius `K`, and `f°(x; v)` is the largest value of `ζ v` over it
-(Clarke, Proposition 10.5, p. 196), by the Hahn–Banach and Banach–Alaoglu theorems.
+For $`f` Lipschitz of rank $`K` on a neighbourhood of $`x` in a seminormed space,
+$`f^\circ(x; \cdot)` is real, bounded by $`K \|v\|`, subadditive and $`K`-Lipschitz, and jointly
+upper semicontinuous in the point and the direction (Clarke, Proposition 10.2, p. 195);
+$`\partial f(x)` is a nonempty weak-star compact subset of the closed ball of radius $`K`, and
+$`f^\circ(x; v)` is the largest value of $`\zeta v` over it (Clarke, Proposition 10.5, p. 196), by
+the Hahn–Banach and Banach–Alaoglu theorems.
 
 ## Main definitions
 
-* `TauCeti.clarkeDirDeriv f x v`: Clarke's generalized directional derivative `f°(x; v)`.
-* `TauCeti.clarkeSubdiff f x`: Clarke's generalized gradient `∂f(x)`.
+* {forward}`TauCeti.clarkeDirDeriv` of $`f`, $`x` and $`v`: Clarke's generalized directional
+  derivative $`f^\circ(x; v)`.
+* {forward}`TauCeti.clarkeSubdiff` of $`f` and $`x`: Clarke's generalized gradient $`\partial f(x)`.
 
 ## Main results
 
-* `TauCeti.clarkeDirDeriv_zero`, `TauCeti.clarkeDirDeriv_smul`, `TauCeti.clarkeDirDeriv_neg`,
-  `TauCeti.upperSemicontinuous_clarkeDirDeriv`: properties valid for every `f`;
-* `TauCeti.convex_clarkeSubdiff`, `TauCeti.isClosed_setOf_toStrongDual_mem_clarkeSubdiff`,
-  `TauCeti.isClosed_setOf_mem_clarkeSubdiff`: `∂f(x)` is convex and the graph of `∂f` is closed
-  for the weak-star and for the norm topology (Clarke, Proposition 10.10, p. 199);
-* `TauCeti.eventually_abs_sub_div_le_mul_norm`, `TauCeti.clarkeDirDeriv_le_mul_norm`,
-  `TauCeti.neg_mul_norm_le_clarkeDirDeriv`, `TauCeti.clarkeDirDeriv_ne_top`,
-  `TauCeti.clarkeDirDeriv_ne_bot`, `TauCeti.coe_toReal_clarkeDirDeriv`,
-  `TauCeti.clarkeDirDeriv_add_le`, `TauCeti.clarkeDirDeriv_le_add_mul_norm`,
-  `TauCeti.upperSemicontinuousAt_clarkeDirDeriv`: bounds, finiteness, subadditivity and joint
-  upper semicontinuity for `f` Lipschitz near `x`;
-* `TauCeti.exists_mem_clarkeSubdiff_toLinearMap_eq`,
-  `TauCeti.exists_mem_clarkeSubdiff_coe_apply_eq`, `TauCeti.exists_mem_clarkeSubdiff_apply_eq`,
-  `TauCeti.norm_le_of_mem_clarkeSubdiff`, `TauCeti.isCompact_toWeakDual_image_clarkeSubdiff`:
-  linear minorants of `f°(x; ·)`, support function, the interval of values `ζ w` over
-  `ζ ∈ ∂f(x)`, norm bound and weak-star compactness of `∂f(x)` for `f` Lipschitz near `x`;
-* `TauCeti.clarkeDirDeriv_spec`, `TauCeti.clarkeSubdiff_spec`: the bundled statements of Clarke's
-  Propositions 10.2 and 10.5.
+* {forward}`TauCeti.clarkeDirDeriv_zero`, {forward}`TauCeti.clarkeDirDeriv_smul`,
+  {forward}`TauCeti.clarkeDirDeriv_neg`, {forward}`TauCeti.upperSemicontinuous_clarkeDirDeriv`:
+  properties valid for every $`f`;
+* {forward}`TauCeti.convex_clarkeSubdiff`,
+  {forward}`TauCeti.isClosed_setOf_toStrongDual_mem_clarkeSubdiff`,
+  {forward}`TauCeti.isClosed_setOf_mem_clarkeSubdiff`: $`\partial f(x)` is convex and the graph of
+  $`\partial f` is closed for the weak-star and for the norm topology (Clarke, Proposition 10.10, p.
+  199);
+* {forward}`TauCeti.eventually_abs_sub_div_le_mul_norm`,
+  {forward}`TauCeti.clarkeDirDeriv_le_mul_norm`, {forward}`TauCeti.neg_mul_norm_le_clarkeDirDeriv`,
+  {forward}`TauCeti.clarkeDirDeriv_ne_top`, {forward}`TauCeti.clarkeDirDeriv_ne_bot`,
+  {forward}`TauCeti.coe_toReal_clarkeDirDeriv`, {forward}`TauCeti.clarkeDirDeriv_add_le`,
+  {forward}`TauCeti.clarkeDirDeriv_le_add_mul_norm`,
+  {forward}`TauCeti.upperSemicontinuousAt_clarkeDirDeriv`: bounds, finiteness, subadditivity and
+  joint upper semicontinuity for $`f` Lipschitz near $`x`;
+* {forward}`TauCeti.exists_mem_clarkeSubdiff_toLinearMap_eq`,
+  {forward}`TauCeti.exists_mem_clarkeSubdiff_coe_apply_eq`,
+  {forward}`TauCeti.exists_mem_clarkeSubdiff_apply_eq`,
+  {forward}`TauCeti.norm_le_of_mem_clarkeSubdiff`,
+  {forward}`TauCeti.isCompact_toWeakDual_image_clarkeSubdiff`: linear minorants of
+  $`f^\circ(x; \cdot)`, support function, the interval of values $`\zeta w` over
+  $`\zeta \in \partial f(x)`, norm bound and weak-star compactness of $`\partial f(x)` for $`f`
+  Lipschitz near $`x`;
+* {forward}`TauCeti.clarkeDirDeriv_spec`, {forward}`TauCeti.clarkeSubdiff_spec`: the bundled
+  statements of Clarke's Propositions 10.2 and 10.5.
 
-The bounds and the Hahn–Banach step are adapted from `CKMA/Analysis/Convex/Clarke.lean` of the
-project lean-CKMA (`https://github.com/bjbraams/lean-CKMA`).
+The bounds and the Hahn–Banach step are adapted from the file CKMA/Analysis/Convex/Clarke.lean of
+the project lean-CKMA ([https://github.com/bjbraams/lean-CKMA][leanCKMA]).
+
+[leanCKMA]: https://github.com/bjbraams/lean-CKMA
 -/
 
 public section
@@ -78,8 +94,9 @@ section TopologicalVectorSpace
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
 
 /-- Clarke's generalized directional derivative
-`f°(x; v) = limsup_{y → x, t ↓ 0} (f (y + t • v) - f y) / t`, valued in `EReal`. For `f` Lipschitz
-near `x` it is finite (`clarkeDirDeriv_spec`). -/
+$`f^\circ(x; v) = \limsup_{y \to x,\ t \downarrow 0} \frac{f(y + t \cdot v) - f(y)}{t}`, valued in
+{name}`EReal`. For {lean}`f` Lipschitz near {lean}`x` it is finite ({forward}`clarkeDirDeriv_spec`).
+-/
 @[expose] def clarkeDirDeriv (f : E → ℝ) (x v : E) : EReal :=
   limsup (fun p : E × ℝ => (((f (p.1 + p.2 • v) - f p.1) / p.2 : ℝ) : EReal))
     (𝓝 x ×ˢ 𝓝[>] (0 : ℝ))
@@ -89,19 +106,20 @@ generalized directional derivative. -/
 @[expose] def clarkeSubdiff (f : E → ℝ) (x : E) : Set (StrongDual ℝ E) :=
   {ζ | ∀ v, ((ζ v : ℝ) : EReal) ≤ clarkeDirDeriv f x v}
 
-/-- Defining equation of `clarkeDirDeriv`. -/
+/-- Defining equation of {name}`clarkeDirDeriv`. -/
 theorem clarkeDirDeriv_def (f : E → ℝ) (x v : E) :
     clarkeDirDeriv f x v =
       limsup (fun p : E × ℝ => (((f (p.1 + p.2 • v) - f p.1) / p.2 : ℝ) : EReal))
         (𝓝 x ×ˢ 𝓝[>] (0 : ℝ)) :=
   rfl
 
-/-- Membership in the generalized gradient: `ζ v ≤ f°(x; v)` for every direction `v`. -/
+/-- Membership in the generalized gradient: $`\zeta(v) \le f^\circ(x; v)` for every direction $`v`.
+-/
 theorem mem_clarkeSubdiff_iff {f : E → ℝ} {x : E} {ζ : StrongDual ℝ E} :
     ζ ∈ clarkeSubdiff f x ↔ ∀ v, ((ζ v : ℝ) : EReal) ≤ clarkeDirDeriv f x v :=
   Iff.rfl
 
-/-- The generalized directional derivative in the zero direction is `0`. -/
+/-- The generalized directional derivative in the zero direction is $`0`. -/
 @[simp]
 theorem clarkeDirDeriv_zero (f : E → ℝ) (x : E) : clarkeDirDeriv f x 0 = 0 := by
   simp [clarkeDirDeriv]
@@ -133,8 +151,8 @@ theorem convex_clarkeSubdiff (f : E → ℝ) (x : E) : Convex ℝ (clarkeSubdiff
     linarith [mul_le_mul_of_nonneg_left h₁ ha, mul_le_mul_of_nonneg_left h₂ hb]
 
 /-- The graph of the generalized gradient is closed for the weak-star topology on the dual, for
-every function: weak-star limits of generalized gradients at points converging to `x` are
-generalized gradients at `x`. -/
+every function: weak-star limits of generalized gradients at points converging to $`x` are
+generalized gradients at $`x`. -/
 theorem isClosed_setOf_toStrongDual_mem_clarkeSubdiff (f : E → ℝ) :
     IsClosed {p : E × WeakDual ℝ E | WeakDual.toStrongDual p.2 ∈ clarkeSubdiff f p.1} := by
   have hset : {p : E × WeakDual ℝ E | WeakDual.toStrongDual p.2 ∈ clarkeSubdiff f p.1} =
@@ -171,8 +189,8 @@ theorem clarkeDirDeriv_smul (f : E → ℝ) (x v : E) {c : ℝ} (hc : 0 ≤ c) :
 
 variable [ContinuousAdd E] [ContinuousSMul ℝ E]
 
-/-- Clarke's derivative of `-f` in the direction `v` is that of `f` in the direction `-v`, for
-every function. -/
+/-- Clarke's derivative of $`-f` in the direction {lean}`v` is that of {lean}`f` in the direction
+$`-v`, for every function. -/
 theorem clarkeDirDeriv_neg (f : E → ℝ) (x v : E) :
     clarkeDirDeriv (-f) x v = clarkeDirDeriv f x (-v) := by
   rw [clarkeDirDeriv, clarkeDirDeriv]
@@ -190,8 +208,8 @@ section Lipschitz
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
   {f : E → ℝ} {x : E} {K : ℝ≥0} {U : Set E}
 
-/-- Near `x`, Clarke's difference quotients of a function Lipschitz of rank `K` on a
-neighbourhood of `x` are bounded by `K ‖v‖`. -/
+/-- Near {lean}`x`, Clarke's difference quotients of a function Lipschitz of rank {lean}`K` on a
+neighbourhood of {lean}`x` are bounded by $`K \|v\|`. -/
 theorem eventually_abs_sub_div_le_mul_norm (hU : U ∈ 𝓝 x) (hf : LipschitzOnWith K f U) (v : E) :
     ∀ᶠ p in 𝓝 x ×ˢ 𝓝[>] (0 : ℝ), |(f (p.1 + p.2 • v) - f p.1) / p.2| ≤ K * ‖v‖ := by
   have h₁ : ∀ᶠ p in 𝓝 x ×ˢ 𝓝[>] (0 : ℝ), p.1 + p.2 • v ∈ U :=
@@ -206,34 +224,37 @@ theorem eventually_abs_sub_div_le_mul_norm (hU : U ∈ 𝓝 x) (hf : LipschitzOn
   rw [abs_div, abs_of_pos hp₃, div_le_iff₀ hp₃]
   linarith
 
-/-- For `f` Lipschitz of rank `K` on a neighbourhood of `x`, `f°(x; v) ≤ K ‖v‖`. -/
+/-- For {lean}`f` Lipschitz of rank {lean}`K` on a neighbourhood of {lean}`x`,
+$`f^\circ(x; v) \le K \|v\|`.
+-/
 theorem clarkeDirDeriv_le_mul_norm (hU : U ∈ 𝓝 x) (hf : LipschitzOnWith K f U) (v : E) :
     clarkeDirDeriv f x v ≤ ((K * ‖v‖ : ℝ) : EReal) :=
   limsup_le_of_le (by isBoundedDefault) ((eventually_abs_sub_div_le_mul_norm hU hf v).mono
     fun _ hp => EReal.coe_le_coe_iff.2 (abs_le.1 hp).2)
 
-/-- For `f` Lipschitz of rank `K` on a neighbourhood of `x`, `-(K ‖v‖) ≤ f°(x; v)`. -/
+/-- For {lean}`f` Lipschitz of rank {lean}`K` on a neighbourhood of {lean}`x`,
+$`-(K \|v\|) \le f^\circ(x; v)`. -/
 theorem neg_mul_norm_le_clarkeDirDeriv (hU : U ∈ 𝓝 x) (hf : LipschitzOnWith K f U) (v : E) :
     ((-(K * ‖v‖) : ℝ) : EReal) ≤ clarkeDirDeriv f x v :=
   le_limsup_of_frequently_le ((eventually_abs_sub_div_le_mul_norm hU hf v).mono
     fun _ hp => EReal.coe_le_coe_iff.2 (abs_le.1 hp).1).frequently (by isBoundedDefault)
 
-/-- For `f` Lipschitz on a neighbourhood of `x`, `f°(x; v) ≠ ⊤`. -/
+/-- For {lean}`f` Lipschitz on a neighbourhood of {lean}`x`, $`f^\circ(x; v) \ne \top`. -/
 theorem clarkeDirDeriv_ne_top (hU : U ∈ 𝓝 x) (hf : LipschitzOnWith K f U) (v : E) :
     clarkeDirDeriv f x v ≠ ⊤ :=
   ne_top_of_le_ne_top (EReal.coe_ne_top _) (clarkeDirDeriv_le_mul_norm hU hf v)
 
-/-- For `f` Lipschitz on a neighbourhood of `x`, `f°(x; v) ≠ ⊥`. -/
+/-- For {lean}`f` Lipschitz on a neighbourhood of {lean}`x`, $`f^\circ(x; v) \ne \bot`. -/
 theorem clarkeDirDeriv_ne_bot (hU : U ∈ 𝓝 x) (hf : LipschitzOnWith K f U) (v : E) :
     clarkeDirDeriv f x v ≠ ⊥ :=
   ne_bot_of_le_ne_bot (EReal.coe_ne_bot _) (neg_mul_norm_le_clarkeDirDeriv hU hf v)
 
-/-- For `f` Lipschitz on a neighbourhood of `x`, `f°(x; v)` is a real number. -/
+/-- For {lean}`f` Lipschitz on a neighbourhood of {lean}`x`, $`f^\circ(x; v)` is a real number. -/
 theorem coe_toReal_clarkeDirDeriv (hU : U ∈ 𝓝 x) (hf : LipschitzOnWith K f U) (v : E) :
     ((clarkeDirDeriv f x v).toReal : EReal) = clarkeDirDeriv f x v :=
   EReal.coe_toReal (clarkeDirDeriv_ne_top hU hf v) (clarkeDirDeriv_ne_bot hU hf v)
 
-/-- For `f` Lipschitz on a neighbourhood of `x`, `f°(x; ·)` is subadditive. -/
+/-- For {lean}`f` Lipschitz on a neighbourhood of {lean}`x`, $`f^\circ(x; \cdot)` is subadditive. -/
 theorem clarkeDirDeriv_add_le (hU : U ∈ 𝓝 x) (hf : LipschitzOnWith K f U) (v w : E) :
     clarkeDirDeriv f x (v + w) ≤ clarkeDirDeriv f x v + clarkeDirDeriv f x w := by
   set g : E → E × ℝ → EReal := fun d p => (((f (p.1 + p.2 • d) - f p.1) / p.2 : ℝ) : EReal)
@@ -254,8 +275,8 @@ theorem clarkeDirDeriv_add_le (hU : U ∈ 𝓝 x) (hf : LipschitzOnWith K f U) (
           (.inl (by rw [hv, ← h₁]; exact EReal.coe_ne_top _))
     _ = _ := by rw [hv, hw]
 
-/-- For `f` Lipschitz of rank `K` on a neighbourhood of `x`,
-`f°(x; w) ≤ f°(x; v) + K ‖w - v‖`. -/
+/-- For {lean}`f` Lipschitz of rank {lean}`K` on a neighbourhood of {lean}`x`,
+$`f^\circ(x; w) \le f^\circ(x; v) + K \|w - v\|`. -/
 theorem clarkeDirDeriv_le_add_mul_norm (hU : U ∈ 𝓝 x) (hf : LipschitzOnWith K f U)
     (v w : E) :
     clarkeDirDeriv f x w ≤ clarkeDirDeriv f x v + ((K * ‖w - v‖ : ℝ) : EReal) := by
@@ -263,8 +284,8 @@ theorem clarkeDirDeriv_le_add_mul_norm (hU : U ∈ 𝓝 x) (hf : LipschitzOnWith
     _ ≤ _ := clarkeDirDeriv_add_le hU hf v (w - v)
     _ ≤ _ := add_le_add_right (clarkeDirDeriv_le_mul_norm hU hf (w - v)) _
 
-/-- For `f` Lipschitz on a neighbourhood of `x`, `(u, w) ↦ f°(u; w)` is upper semicontinuous at
-every `(x, v)`. -/
+/-- For {lean}`f` Lipschitz on a neighbourhood of {lean}`x`, $`(u, w) \mapsto f^\circ(u; w)` is
+upper semicontinuous at every $`(x, v)`. -/
 theorem upperSemicontinuousAt_clarkeDirDeriv (hU : U ∈ 𝓝 x) (hf : LipschitzOnWith K f U)
     (v : E) : UpperSemicontinuousAt (fun p : E × E => clarkeDirDeriv f p.1 p.2) (x, v) := by
   intro y hy
@@ -292,10 +313,10 @@ theorem upperSemicontinuousAt_clarkeDirDeriv (hU : U ∈ 𝓝 x) (hf : Lipschitz
     _ = c := by rw [← EReal.coe_add]; congr 1; simp only [ε]; ring
     _ < y := hcy
 
-/-- **Clarke's Proposition 10.2.** For `f` Lipschitz of rank `K` on a neighbourhood of `x`,
-`f°(x; ·)` is a real function, bounded by `K ‖v‖`, positively homogeneous, subadditive and
-`K`-Lipschitz; `(-f)°(x; v) = f°(x; -v)`; and `f°` is upper semicontinuous jointly in the point
-and the direction at every `(x, v)`. -/
+/-- *Clarke's Proposition 10.2.* For {lean}`f` Lipschitz of rank {lean}`K` on a neighbourhood of
+{lean}`x`, $`f^\circ(x; \cdot)` is a real function, bounded by $`K \|v\|`, positively homogeneous,
+subadditive and {lean}`K`-Lipschitz; $`(-f)^\circ(x; v) = f^\circ(x; -v)`; and $`f^\circ` is upper
+semicontinuous jointly in the point and the direction at every $`(x, v)`. -/
 theorem clarkeDirDeriv_spec (hU : U ∈ 𝓝 x) (hf : LipschitzOnWith K f U) :
     ∃ φ : E → ℝ, (∀ v, clarkeDirDeriv f x v = φ v) ∧ (∀ v, |φ v| ≤ K * ‖v‖) ∧
       (∀ v (t : ℝ), 0 ≤ t → φ (t • v) = t * φ v) ∧ (∀ v w, φ (v + w) ≤ φ v + φ w) ∧
@@ -322,8 +343,8 @@ theorem clarkeDirDeriv_spec (hU : U ∈ 𝓝 x) (hf : LipschitzOnWith K f U) :
     rw [dist_eq_norm]
     linarith [hle (v - w)]
 
-/-- For `f` Lipschitz of rank `K` on a neighbourhood of `x`, every linear functional bounded above
-by `f°(x; ·)` is continuous, hence a generalized gradient. -/
+/-- For {lean}`f` Lipschitz of rank {lean}`K` on a neighbourhood of {lean}`x`, every linear
+functional bounded above by $`f^\circ(x; \cdot)` is continuous, hence a generalized gradient. -/
 theorem exists_mem_clarkeSubdiff_toLinearMap_eq (hU : U ∈ 𝓝 x) (hf : LipschitzOnWith K f U)
     {ℓ : E →ₗ[ℝ] ℝ} (hℓ : ∀ v, ((ℓ v : ℝ) : EReal) ≤ clarkeDirDeriv f x v) :
     ∃ ζ ∈ clarkeSubdiff f x, (ζ : E →ₗ[ℝ] ℝ) = ℓ := by
@@ -336,8 +357,9 @@ theorem exists_mem_clarkeSubdiff_toLinearMap_eq (hU : U ∈ 𝓝 x) (hf : Lipsch
     constructor <;> linarith [hle v]
   exact ⟨ℓ.mkContinuous K hbound, fun v => by simpa using hℓ v, by ext; simp⟩
 
-/-- **Hahn–Banach for Clarke's derivative.** For `f` Lipschitz on a neighbourhood of `x` and
-every direction `v`, some generalized gradient `ζ` attains `ζ v = f°(x; v)`. -/
+/-- *Hahn–Banach for Clarke's derivative.* For {lean}`f` Lipschitz on a neighbourhood of {lean}`x`
+and every direction {lean}`v`, some generalized gradient $`\zeta` attains
+$`\zeta(v) = f^\circ(x; v)`. -/
 theorem exists_mem_clarkeSubdiff_coe_apply_eq (hU : U ∈ 𝓝 x) (hf : LipschitzOnWith K f U)
     (v : E) : ∃ ζ ∈ clarkeSubdiff f x, ((ζ v : ℝ) : EReal) = clarkeDirDeriv f x v := by
   obtain ⟨φ, hφ, -, hsmul, hadd, -⟩ := clarkeDirDeriv_spec hU hf
@@ -347,9 +369,9 @@ theorem exists_mem_clarkeSubdiff_coe_apply_eq (hU : U ∈ 𝓝 x) (hf : Lipschit
     fun w => by rw [hφ]; exact EReal.coe_le_coe_iff.2 (hg_le w)
   exact ⟨ζ, hζ, by rw [hφ, ← hg_v, ContinuousLinearMap.coe_coe]⟩
 
-/-- For `f` Lipschitz near `x`, every value between `-f°(x; -w)` and `f°(x; w)` is the value at `w`
-of some generalized gradient: the values `ζ w` over `ζ ∈ ∂f(x)` form the whole interval
-`[-f°(x; -w), f°(x; w)]`. -/
+/-- For {lean}`f` Lipschitz near {lean}`x`, every value between $`-f^\circ(x; -w)` and
+$`f^\circ(x; w)` is the value at {lean}`w` of some generalized gradient: the values $`\zeta w` over
+$`\zeta \in \partial f(x)` form the whole interval $`[-f^\circ(x; -w), f^\circ(x; w)]`. -/
 theorem exists_mem_clarkeSubdiff_apply_eq (hU : U ∈ 𝓝 x) (hf : LipschitzOnWith K f U) {w : E}
     {a : ℝ} (ha : ((a : ℝ) : EReal) ≤ clarkeDirDeriv f x w)
     (ha' : ((-a : ℝ) : EReal) ≤ clarkeDirDeriv f x (-w)) :
@@ -364,8 +386,8 @@ theorem exists_mem_clarkeSubdiff_apply_eq (hU : U ∈ 𝓝 x) (hf : LipschitzOnW
   obtain ⟨ζ, hζ, hζw⟩ := hconv.out (mem_image_of_mem _ hζ₂) (mem_image_of_mem _ hζ₁) hmem
   exact ⟨ζ, hζ, hζw⟩
 
-/-- For `f` Lipschitz of rank `K` on a neighbourhood of `x`, every generalized gradient has norm
-at most `K`. -/
+/-- For {lean}`f` Lipschitz of rank {lean}`K` on a neighbourhood of {lean}`x`, every generalized
+gradient has norm at most {lean}`K`. -/
 theorem norm_le_of_mem_clarkeSubdiff (hU : U ∈ 𝓝 x) (hf : LipschitzOnWith K f U)
     {ζ : StrongDual ℝ E} (hζ : ζ ∈ clarkeSubdiff f x) : ‖ζ‖ ≤ K := by
   have h (w : E) : ζ w ≤ K * ‖w‖ :=
@@ -376,8 +398,8 @@ theorem norm_le_of_mem_clarkeSubdiff (hU : U ∈ 𝓝 x) (hf : LipschitzOnWith K
   rw [Real.norm_eq_abs, abs_le]
   constructor <;> linarith [h w]
 
-/-- For `f` Lipschitz on a neighbourhood of `x`, the generalized gradient is compact for the
-weak-star topology. -/
+/-- For {lean}`f` Lipschitz on a neighbourhood of {lean}`x`, the generalized gradient is compact for
+the weak-star topology. -/
 theorem isCompact_toWeakDual_image_clarkeSubdiff (hU : U ∈ 𝓝 x) (hf : LipschitzOnWith K f U) :
     IsCompact (StrongDual.toWeakDual '' clarkeSubdiff f x) := by
   have himage : StrongDual.toWeakDual '' clarkeSubdiff f x =
@@ -394,9 +416,10 @@ theorem isCompact_toWeakDual_image_clarkeSubdiff (hU : U ∈ 𝓝 x) (hf : Lipsc
   · rintro _ ⟨ζ, hζ, rfl⟩
     simpa using norm_le_of_mem_clarkeSubdiff hU hf hζ
 
-/-- **Clarke's Proposition 10.5.** For `f` Lipschitz of rank `K` on a neighbourhood of `x`, the
-generalized gradient is a nonempty convex weak-star compact subset of the closed ball of radius
-`K`, and `f°(x; v)` is the largest value of `ζ v` over it, for every direction `v`. -/
+/-- *Clarke's Proposition 10.5.* For {lean}`f` Lipschitz of rank {lean}`K` on a neighbourhood of
+{lean}`x`, the generalized gradient is a nonempty convex weak-star compact subset of the closed ball
+of radius {lean}`K`, and $`f^\circ(x; v)` is the largest value of $`\zeta v` over it, for every
+direction $`v`. -/
 theorem clarkeSubdiff_spec (hU : U ∈ 𝓝 x) (hf : LipschitzOnWith K f U) :
     (clarkeSubdiff f x).Nonempty ∧ Convex ℝ (clarkeSubdiff f x) ∧
       clarkeSubdiff f x ⊆ Metric.closedBall 0 K ∧

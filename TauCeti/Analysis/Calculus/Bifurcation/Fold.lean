@@ -23,101 +23,114 @@ import TauCeti.LinearAlgebra.LinearMap.Bordered
 import TauCeti.Topology.Algebra.Module.BilinearForm
 import TauCeti.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Topology.MetricSpace.Pseudo.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fold bifurcations of the zeros of a one-parameter family of maps
 
-Let `f t : E → E` be a one-parameter family of maps of a finite-dimensional real normed space,
-jointly `C²`, and let `x` be a zero of `f t` at which the derivative `D = D(f t)_x` has a
-one-dimensional kernel spanned by `v`. Let `φ` be a functional vanishing on the range of `D`, so
-that `φ` spans the cokernel. The point `(t, x)` is a *fold point* (a saddle-node) when
+Let $`f t : E \to E` be a one-parameter family of maps of a finite-dimensional real normed space,
+jointly $`C^2`, and let $`x` be a zero of $`f t` at which the derivative $`D = D(f t)_x` has a
+one-dimensional kernel spanned by $`v`. Let $`\varphi` be a functional vanishing on the range of
+$`D`, so that $`\varphi` spans the cokernel. The point $`(t, x)` is a _fold point_ (a saddle-node)
+when
 
-`b = φ (D²(f t)_x (v, v)) · φ (∂ₜ f (t, x)) ≠ 0`.
+$`b = \varphi(D^2(f t)_x (v, v)) \cdot \varphi(\partial_t f(t, x)) \ne 0`.
 
-The second factor is the transversality of the family, the first the nondegeneracy of the fold.
-The sign of `b` depends neither on `v` nor on `φ`, which are determined up to scalar factors that
-multiply `b` by squares. This file proves that near a fold point a pair of zeros of opposite
-Jacobian signs is born or dies (`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_eq_pair`): there are
-arbitrarily small neighbourhoods `U` of `x` in which `x` is the only zero of `f t`, and for `s` near
-`t`
+The second factor is the transversality of the family, the first the nondegeneracy of the fold. The
+sign of $`b` depends neither on $`v` nor on $`\varphi`, which are determined up to scalar factors
+that multiply $`b` by squares. This file proves that near a fold point a pair of zeros of opposite
+Jacobian signs is born or dies ({forward}`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_eq_pair`):
+there are arbitrarily small neighbourhoods $`U` of $`x` in which $`x` is the only zero of $`f t`,
+and for $`s` near $`t`
 
-* if `b (s - t) > 0`, then `f s` has no zero in `U`;
-* if `b (s - t) < 0`, then `f s` has exactly two zeros `y₁`, `y₂` in `U`, and
-  `det D(f s)_{y₁} · det D(f s)_{y₂} < 0`.
+* if $`b(s - t) > 0`, then $`f s` has no zero in $`U`;
+* if $`b(s - t) < 0`, then $`f s` has exactly two zeros $`y_1`, $`y_2` in $`U`, and
+  $`\det D(f s)_{y_1} \cdot \det D(f s)_{y_2} < 0`.
 
-Consequently the signed count `∑ sign det D(f s)_y` of the zeros of `f s` in `U` vanishes for all
-`s` near `t` (`TauCeti.exists_mem_nhds_finsum_sign_det_fderiv_eq_zero`), at `s = t` because the
-degenerate zero `x` counts `0`.
+Consequently the signed count $`\sum \operatorname{sign} \det D(f s)_y` of the zeros of $`f s` in
+$`U` vanishes for all $`s` near $`t`
+({forward}`TauCeti.exists_mem_nhds_finsum_sign_det_fderiv_eq_zero`), at $`s = t` because the
+degenerate zero $`x` counts $`0`.
 
-In Taubes's count of pseudoholomorphic curves along a generic path of almost complex structures,
-the deformation problem near a degenerate curve reduces to a finite-dimensional obstruction map,
-and the Lyapunov–Schmidt reduction of `TauCeti.Analysis.Fredholm.NormalForm.Determinant` keeps the
-Jacobian signs of its zeros up to one common sign. An ordinary birth or death of curves is a fold
-point of that map, and the opposite signs of the two zeros are what makes such a pair cancel in
-the weighted count.
+In Taubes's count of pseudoholomorphic curves along a generic path of almost complex structures, the
+deformation problem near a degenerate curve reduces to a finite-dimensional obstruction map, and the
+Lyapunov–Schmidt reduction of {module -checked}`TauCeti.Analysis.Fredholm.NormalForm.Determinant`
+keeps the Jacobian signs of its zeros up to one common sign. An ordinary birth or death of curves is
+a fold point of that map, and the opposite signs of the two zeros are what makes such a pair cancel
+in the weighted count.
 
-The proof follows the zero locus. Choose a functional `ℓ` with `ℓ v = 1`. The map
-`Φ (s, y) = (f s y, ℓ y)` has an invertible derivative at `(t, x)`, because `φ` separates `∂ₜ f`
-from the range of `D` and `ℓ` separates `v` from `0`. By the inverse function theorem the zeros
-of the family near `(t, x)` form the `C²` curve `c(σ) = Φ⁻¹ (0, ℓ x + σ)`
-(`TauCeti.exists_curve_apply_eq_zero`), with `c(0) = (t, x)` and `c'(0) = (0, v)`. Writing
-`c = (τ, ξ)` and differentiating `f τ ξ = 0` twice, then applying `φ`, gives
-`τ''(0) = -φ (D²(f t)_x (v, v)) / φ (∂ₜ f)`, so the parameter `τ` folds at `0`
-(`TauCeti.eventually_fold_curve_fst`, from `TauCeti.eventually_setOf_eq_of_deriv_eq_zero`), and
-the zeros of `f s` near `x` are the points `ξ(σ)` with `τ(σ) = s`, one on each side of `0`, where
-`τ'` has opposite signs. These two steps hold more generally for families of maps `E → F` between
+The proof follows the zero locus. Choose a functional $`\mathcal{l}` with $`\mathcal{l} v = 1`. The
+map $`\Phi (s, y) = (f s y, \mathcal{l} y)` has an invertible derivative at $`(t, x)`, because
+$`\varphi` separates $`\partial_t f` from the range of $`D` and $`\mathcal{l}` separates $`v` from
+$`0`. By the inverse function theorem the zeros of the family near $`(t, x)` form the $`C^2` curve
+$`c(\sigma) = \Phi^{-1}(0, \mathcal{l} x + \sigma)` ({forward}`TauCeti.exists_curve_apply_eq_zero`),
+with $`c(0) = (t, x)` and $`c'(0) = (0, v)`. Writing $`c = (\tau, \xi)` and differentiating
+$`f \tau \xi = 0` twice, then applying $`\varphi`, gives
+$`\tau''(0) = -\varphi(D^2(f t)_x (v, v)) / \varphi(\partial_t f)`, so the parameter $`\tau` folds
+at $`0` ({forward}`TauCeti.eventually_fold_curve_fst`, from
+{name}`TauCeti.eventually_setOf_eq_of_deriv_eq_zero`), and the zeros of $`f s` near $`x` are the
+points $`\xi(\sigma)` with $`\tau(\sigma) = s`, one on each side of $`0`, where $`\tau'` has
+opposite signs. These two steps hold more generally for families of maps $`E \to F` between
 finite-dimensional spaces of the same dimension; for instance, the critical points of a family of
-functions are the zeros of its family of differentials `E → E*`, which is how
-`TauCeti.Analysis.Calculus.Morse.Cerf.Fold` uses them. Along the curve, with
-`Ψ (ξ, a) = (DF (a, ξ), ℓ ξ)` for the derivative `DF` of `(s, y) ↦ f s y`, the identity
-`DF(c') = 0` and the block determinant computation `LinearMap.det_comp_inr_eq_det_prod_mul` give
+functions are the zeros of its family of differentials $`E \to E^*`, which is how
+{module -checked}`TauCeti.Analysis.Calculus.Morse.Cerf.Fold` uses them. Along the curve, with
+$`\Psi(\xi, a) = (DF(a, \xi), \mathcal{l} \xi)` for the derivative $`DF` of $`(s, y) \mapsto f s y`,
+the identity $`DF(c') = 0` and the block determinant computation
+{name}`LinearMap.det_comp_inr_eq_det_prod_mul` give
 
-`det D(f τ)_ξ = det Ψ · τ'`,
+$`\det D(f \tau)_{\xi} = \det \Psi \cdot \tau'`,
 
-and `det Ψ` has a constant sign near `0`. So the Jacobian signs at the two zeros are opposite.
+and $`\det \Psi` has a constant sign near $`0`. So the Jacobian signs at the two zeros are opposite.
 
-**Banach spaces and orientations.** The deformation problem of a curve is a family of Fredholm
-maps between Banach spaces, whose zeros are signed by orientations of the determinant lines of
-their derivatives rather than by Jacobians. For a family `f s : E → F` of maps between Banach
-spaces whose derivative `D` at the fold point has kernel the line through `v` and range the kernel
-of `φ`, the range of `D` and the line through `∂ₜ f` span `F`, so the derivative of
-`(s, y) ↦ (f s y, ℓ y)` is invertible and the zeros still form a `C²` curve
-(`TauCeti.exists_curve_apply_eq_zero_of_range_eq_ker`). Let `o` be a continuous orientation
-(`TauCeti.IsDetLineCoherentOn`) of the determinant lines of the derivatives near the fold point.
-It is read in the kernel chart of `D` bordered by a vector `u` with `φ u = 1` and by `ℓ`. At a
-point `c σ` of the curve, write `∂ₜ f = D(f τ)_ξ ζ + β • u` with `ℓ ζ = 0`; the coefficient `β`
-is continuous and equals `φ (∂ₜ f (t, x)) ≠ 0` at the fold point. Then `u' = ξ' + τ' ζ` has
-`D(f τ)_ξ u' = -(τ' β) • u` and `ℓ u' = 1`, so every solution of `D(f τ)_ξ e + w • u = 0` has
-`w = τ' β ℓ e`. Multiplication by `-τ' β` is therefore a finite-dimensional reduction of
-`D(f τ)_ξ`, and by `TauCeti.IsDetLineCoherentOn.exists_eventually_sign_detLineEquivOfBijective_eq`
-the orientation reads at `c σ` with a fixed sign times the sign of `τ'`. As in finite dimensions,
-the two zeros born or dying at the fold point carry opposite orientations
-(`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_eq_pair_of_isDetLineCoherentOn`).
+*Banach spaces and orientations.* The deformation problem of a curve is a family of Fredholm maps
+between Banach spaces, whose zeros are signed by orientations of the determinant lines of their
+derivatives rather than by Jacobians. For a family $`f s : E \to F` of maps between Banach spaces
+whose derivative $`D` at the fold point has kernel the line through $`v` and range the kernel of
+$`\varphi`, the range of $`D` and the line through $`\partial_t f` span $`F`, so the derivative of
+$`(s, y) \mapsto (f s y, \mathcal{l} y)` is invertible and the zeros still form a $`C^2` curve
+({forward}`TauCeti.exists_curve_apply_eq_zero_of_range_eq_ker`). Let $`o` be a continuous
+orientation ({name}`TauCeti.IsDetLineCoherentOn`) of the determinant lines of the derivatives near
+the fold point. It is read in the kernel chart of $`D` bordered by a vector $`u` with
+$`\varphi u = 1` and by $`\mathcal{l}`. At a point $`c \sigma` of the curve, write
+$`\partial_t f = D(f \tau)_{\xi} \zeta + \beta \cdot u` with $`\mathcal{l} \zeta = 0`; the
+coefficient $`\beta` is continuous and equals $`\varphi(\partial_t f(t, x)) \ne 0` at the fold
+point. Then $`u' = \xi' + \tau' \zeta` has $`D(f \tau)_{\xi} u' = -(\tau' \beta) \cdot u` and
+$`\mathcal{l} u' = 1`, so every solution of $`D(f \tau)_{\xi} e + w \cdot u = 0` has
+$`w = \tau' \beta \mathcal{l} e`. Multiplication by $`-\tau' \beta` is therefore a
+finite-dimensional reduction of $`D(f \tau)_{\xi}`, and by
+{name}`TauCeti.IsDetLineCoherentOn.exists_eventually_sign_detLineEquivOfBijective_eq` the
+orientation reads at $`c \sigma` with a fixed sign times the sign of $`\tau'`. As in finite
+dimensions, the two zeros born or dying at the fold point carry opposite orientations
+({forward}`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_eq_pair_of_isDetLineCoherentOn`).
 
 ## Main results
 
-* `TauCeti.exists_curve_apply_eq_zero`: the zeros of a family of maps `E → F` near a fold point
-  form a `C²` curve through it, with velocity `(0, v)`.
-* `TauCeti.eventually_fold_curve_fst`: the parameter folds back along that curve.
-* `TauCeti.exists_mem_nhds_setOf_apply_eq_zero_eq_pair`: the birth or death of two zeros of
+* {forward}`TauCeti.exists_curve_apply_eq_zero`: the zeros of a family of maps $`E \to F` near a
+  fold point form a $`C^2` curve through it, with velocity $`(0, v)`.
+* {forward}`TauCeti.eventually_fold_curve_fst`: the parameter folds back along that curve.
+* {forward}`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_eq_pair`: the birth or death of two zeros of
   opposite Jacobian signs at a fold point.
-* `TauCeti.exists_mem_nhds_finsum_sign_det_fderiv_eq_zero`: the signed count of the zeros near a
-  fold point vanishes on both sides.
-* `TauCeti.exists_curve_apply_eq_zero_of_range_eq_ker`: the curve of zeros through a fold point of
-  a family of maps between Banach spaces.
-* `TauCeti.exists_mem_nhds_setOf_apply_eq_zero_eq_pair_of_isDetLineCoherentOn`: the birth or death
-  of two zeros of opposite orientations at a fold point of a family of maps between Banach spaces.
+* {forward}`TauCeti.exists_mem_nhds_finsum_sign_det_fderiv_eq_zero`: the signed count of the zeros
+  near a fold point vanishes on both sides.
+* {forward}`TauCeti.exists_curve_apply_eq_zero_of_range_eq_ker`: the curve of zeros through a fold
+  point of a family of maps between Banach spaces.
+* {forward}`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_eq_pair_of_isDetLineCoherentOn`: the birth
+  or death of two zeros of opposite orientations at a fold point of a family of maps between Banach
+  spaces.
 
-The lemmas `TauCeti.setOf_eq_image_of_forall_eq_curve` and
-`TauCeti.setOf_eq_pair_of_forall_eq_curve` locate the solutions near a point on such a curve.
+The lemmas {forward}`TauCeti.setOf_eq_image_of_forall_eq_curve` and
+{forward}`TauCeti.setOf_eq_pair_of_forall_eq_curve` locate the solutions near a point on such a
+curve.
 
 ## References
 
-* J. Sotomayor, *Generic bifurcations of dynamical systems*, in *Dynamical Systems* (Proc.
+* J. Sotomayor, _Generic bifurcations of dynamical systems_, in _Dynamical Systems_ (Proc.
   Sympos., Univ. Bahia, Salvador, 1971), Academic Press, 1973, 561–582.
 * J. Guckenheimer and P. Holmes, *Nonlinear Oscillations, Dynamical Systems, and Bifurcations of
   Vector Fields*, Applied Mathematical Sciences 42, Springer, 1983, §3.4.
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893.
 -/
 
@@ -133,11 +146,12 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
 
 /-! ### Zeros along a curve -/
 
-/-- **The solutions over a parameter value along a curve.** Let `c` be a curve in `ℝ × X` whose
-points over `I` satisfy `Z`, and suppose that every `y ∈ U` with `Z s y` is the point `c (π y)` of
-the curve, with `π y ∈ I`. If the parameter component of `c` takes the value `s` on `I` exactly on
-`S`, and `c` lies over `U` on `S`, then the points `y ∈ U` with `Z s y` are the space components of
-the points `c σ`, `σ ∈ S`. -/
+/-- *The solutions over a parameter value along a curve.* Let {lean}`c` be a curve in
+$`\mathbb{R} \times X` whose points over {lean}`I` satisfy {lean}`Z`, and suppose that every
+$`y \in U` with $`Z(s, y)` is the point $`c(\pi(y))` of the curve, with $`\pi y \in I`. If the
+parameter component of {lean}`c` takes the value {lean}`s` on {lean}`I` exactly on {lean}`S`, and
+{lean}`c` lies over {lean}`U` on {lean}`S`, then the points $`y \in U` with $`Z(s, y)` are the space
+components of the points $`c \sigma`, $`\sigma \in S`. -/
 theorem setOf_eq_image_of_forall_eq_curve {X : Type*} {Z : ℝ → X → Prop} {c : ℝ → ℝ × X}
     {π : X → ℝ} {I S : Set ℝ} {U : Set X} {s : ℝ} (hcZ : ∀ σ ∈ I, Z (c σ).1 (c σ).2)
     (hZ : ∀ y ∈ U, Z s y → π y ∈ I ∧ c (π y) = (s, y)) (hS : {σ ∈ I | (c σ).1 = s} = S)
@@ -151,11 +165,12 @@ theorem setOf_eq_image_of_forall_eq_curve {X : Type*} {Z : ℝ → X → Prop} {
     obtain ⟨hσI, hσs⟩ := hS.symm ▸ hσ
     exact ⟨hSU σ hσ, hσs ▸ hcZ σ hσI⟩
 
-/-- **Two solutions over a parameter value after a fold of the curve.** In the setting of
-`TauCeti.setOf_eq_image_of_forall_eq_curve` with `I = (-δ₀, δ₀)`, suppose that the parameter
-component of `c` takes the value `s` exactly twice on `(-δ₀, δ₀)` and exactly at `σ₁ < 0 < σ₂` on
-the smaller interval `(-δ₁, δ₁)`, over which `c` stays over `U`. Then the points `y ∈ U` with
-`Z s y` are the space components of `c σ₁` and `c σ₂`. -/
+/-- *Two solutions over a parameter value after a fold of the curve.* In the setting of
+{name}`TauCeti.setOf_eq_image_of_forall_eq_curve` with $`I = (-\delta_0, \delta_0)`, suppose that
+the parameter component of {lean}`c` takes the value {lean}`s` exactly twice on
+$`(-\delta_0, \delta_0)` and exactly at $`\sigma_1 < 0 < \sigma_2` on the smaller interval
+$`(-\delta_1, \delta_1)`, over which {lean}`c` stays over {lean}`U`. Then the points $`y \in U` with
+$`Z(s, y)` are the space components of {lean}`c σ₁` and {lean}`c σ₂`. -/
 theorem setOf_eq_pair_of_forall_eq_curve {X : Type*} {Z : ℝ → X → Prop} {c : ℝ → ℝ × X}
     {π : X → ℝ} {U : Set X} {s δ₀ δ₁ x₁ x₂ σ₁ σ₂ : ℝ} (hδ : δ₁ ≤ δ₀)
     (hcZ : ∀ σ ∈ Ioo (-δ₀) δ₀, Z (c σ).1 (c σ).2)
@@ -177,9 +192,10 @@ variable {f : ℝ → E → F}
 
 /-! ### The derivative of the family -/
 
-/-- **The derivative of `(s, y) ↦ (f s y, ℓ y)` at a fold point is injective.** If the kernel of
-`D = D(f t)_x` is the line through `v`, `φ` vanishes on the range of `D` but not on `∂ₜ f`, and
-`ℓ v = 1`, then `(τ, ξ) ↦ (τ ∂ₜ f + D ξ, ℓ ξ)` is injective. -/
+/-- *The derivative of $`(s, y) \mapsto (f s y, \mathcal{l} y)` at a fold point is injective.* If
+the kernel of $`D = D(f t)_x` is the line through {lean}`v`, {lean}`φ` vanishes on the range of $`D`
+but not on $`\partial_t f`, and {lean}`ℓ v = 1`, then
+$`(\tau, \xi) \mapsto (\tau \partial_t f + D \xi, \mathcal{l} \xi)` is injective. -/
 private theorem injective_fderiv_prod (hf : DifferentiableAt ℝ (uncurry f) (t, x)) {v : E}
     (hker : LinearMap.ker (fderiv ℝ (f t) x : E →ₗ[ℝ] F) = ℝ ∙ v) {φ : StrongDual ℝ F}
     (hφ : ∀ y, φ (fderiv ℝ (f t) x y) = 0) (ha : φ (deriv (fun r ↦ f r x) t) ≠ 0)
@@ -195,9 +211,10 @@ private theorem injective_fderiv_prod (hf : DifferentiableAt ℝ (uncurry f) (t,
   obtain ⟨c, rfl⟩ := hξ
   simp_all
 
-/-- **The velocity of a curve of zeros lies in the kernel of the derivative.** Along a `C²` curve
-of zeros through a point where the family is jointly `C²`, near `0` the family is `C²` at the
-points of the curve, the curve has a velocity, and the derivative of `(s, y) ↦ f s y` kills it. -/
+/-- *The velocity of a curve of zeros lies in the kernel of the derivative.* Along a $`C^2` curve of
+zeros through a point where the family is jointly $`C^2`, near $`0` the family is $`C^2` at the
+points of the curve, the curve has a velocity, and the derivative of $`(s, y) \mapsto f s y` kills
+it. -/
 private theorem eventually_fderiv_apply_deriv_eq_zero (hf : ContDiffAt ℝ 2 (uncurry f) (t, x))
     {c : ℝ → ℝ × E} (hc0 : c 0 = (t, x)) (hcd : ContDiffAt ℝ 2 c 0)
     (hzero : ∀ᶠ s in 𝓝 0, f (c s).1 (c s).2 = 0) :
@@ -211,8 +228,9 @@ private theorem eventually_fderiv_apply_deriv_eq_zero (hf : ContDiffAt ℝ 2 (un
   have hev : uncurry f ∘ c =ᶠ[𝓝 s] fun _ ↦ 0 := hs.mono fun _ h ↦ by simpa [uncurry_def] using h
   exact hev.deriv_eq.trans (deriv_const _ _)
 
-/-- The velocity `(τ', ξ')` of a curve `c = (τ, ξ)` along which `ℓ ξ` increases at unit rate
-satisfies `ℓ ξ' = 1`, and `τ'` is the first component of the velocity of `c`. -/
+/-- The velocity $`(\tau', \xi')` of a curve $`c = (\tau, \xi)` along which $`\mathcal{l} \xi`
+increases at unit rate satisfies $`\mathcal{l} \xi' = 1`, and $`\tau'` is the first component of the
+velocity of {lean}`c`. -/
 private theorem apply_deriv_snd_eq_one_and_deriv_fst_eq {c : ℝ → ℝ × E} {σ : ℝ}
     (hcσ : HasDerivAt c (deriv c σ) σ) {ℓ : StrongDual ℝ E} {x : E}
     (hσc : ∀ᶠ s in 𝓝 σ, ℓ (c s).2 = ℓ x + s) :
@@ -225,10 +243,10 @@ private theorem apply_deriv_snd_eq_one_and_deriv_fst_eq {c : ℝ → ℝ × E} {
 
 /-! ### The fold of the parameter along a curve of zeros -/
 
-/-- **The parameter folds along the curve of zeros.** Let `c = (τ, ξ)` be a `C²` curve of zeros
-through `(t, x)` with velocity `(0, v)`, where `v` is a kernel vector of `D(f t)_x` and `φ`
-vanishes on the range of `D(f t)_x` but not on `∂ₜ f`. Then
-`τ''(0) = -φ (D²(f t)_x (v, v)) / φ (∂ₜ f)`. -/
+/-- *The parameter folds along the curve of zeros.* Let $`c = (\tau, \xi)` be a $`C^2` curve of
+zeros through $`(t, x)` with velocity $`(0, v)`, where {lean}`v` is a kernel vector of $`D(f t)_x`
+and {lean}`φ` vanishes on the range of $`D(f t)_x` but not on $`\partial_t f`. Then
+$`\tau''(0) = -\varphi(D^2(f t)_x (v, v)) / \varphi(\partial_t f)`. -/
 private theorem hasDerivAt_deriv_fst (hf : ContDiffAt ℝ 2 (uncurry f) (t, x)) {v : E}
     {φ : StrongDual ℝ F} (hφ : ∀ y, φ (fderiv ℝ (f t) x y) = 0)
     (ha : φ (deriv (fun r ↦ f r x) t) ≠ 0) {c : ℝ → ℝ × E} (hc0 : c 0 = (t, x))
@@ -281,12 +299,13 @@ private theorem hasDerivAt_deriv_fst (hf : ContDiffAt ℝ 2 (uncurry f) (t, x)) 
     simpa [hc0] using (hFc.clm_apply continuousAt_const).tendsto
   exact hasDerivAt_neg_div_of_mul_add_eq_zero hid (by simp [hc'.deriv]) hq hd ha
 
-/-- **The parameter folds back along the curve of zeros.** Let `c = (τ, ξ)` be a `C²` curve of
-zeros through `(t, x)` with velocity `(0, v)`, and let `φ` vanish on the range of `D(f t)_x`, with
-`b = φ (D²(f t)_x (v, v)) · φ (∂ₜ f) ≠ 0`. Then for every small `δ > 0` and every `s` near `t`,
-the parameter `τ` on `(-δ, δ)` avoids `s` if `b (s - t) > 0`, takes the value `t` only at `0`, and
-takes the value `s` exactly twice, once on each side of `0` and with `τ'` of opposite signs there,
-if `b (s - t) < 0`. -/
+/-- *The parameter folds back along the curve of zeros.* Let $`c = (\tau, \xi)` be a $`C^2` curve of
+zeros through $`(t, x)` with velocity $`(0, v)`, and let {lean}`φ` vanish on the range of
+$`D(f t)_x`, with $`b = \varphi(D^2(f t)_x (v, v)) \cdot \varphi(\partial_t f) \ne 0`. Then for
+every small $`\delta > 0` and every $`s` near {lean}`t`, the parameter $`\tau` on
+$`(-\delta, \delta)` avoids $`s` if $`b(s - t) > 0`, takes the value {lean}`t` only at $`0`, and
+takes the value $`s` exactly twice, once on each side of $`0` and with $`\tau'` of opposite signs
+there, if $`b(s - t) < 0`. -/
 theorem eventually_fold_curve_fst (hf : ContDiffAt ℝ 2 (uncurry f) (t, x)) {v : E}
     {φ : StrongDual ℝ F} (hφ : ∀ y, φ (fderiv ℝ (f t) x y) = 0)
     (hb : φ (fderiv ℝ (fderiv ℝ (f t)) x v v) * φ (deriv (fun r ↦ f r x) t) ≠ 0)
@@ -329,10 +348,11 @@ theorem eventually_fold_curve_fst (hf : ContDiffAt ℝ 2 (uncurry f) (t, x)) {v 
 
 /-! ### The curve of zeros through a fold point -/
 
-/-- **The curve of zeros through a fold point, from an invertible derivative.** If `D(f t)_x`
-kills `v`, `ℓ v = 1` and the derivative of `(s, y) ↦ (f s y, ℓ y)` at `(t, x)` is invertible, then
-the conclusion of `TauCeti.exists_curve_apply_eq_zero` holds: the zeros of the family near
-`(t, x)` form a `C²` curve through it with velocity `(0, v)`, parametrized by `ℓ`. -/
+/-- *The curve of zeros through a fold point, from an invertible derivative.* If $`D(f t)_x` kills
+{lean}`v`, {lean}`ℓ v = 1` and the derivative of $`(s, y) \mapsto (f s y, \mathcal{l} y)` at
+$`(t, x)` is invertible, then the conclusion of {forward}`TauCeti.exists_curve_apply_eq_zero` holds:
+the zeros of the family near $`(t, x)` form a $`C^2` curve through it with velocity $`(0, v)`,
+parametrized by {lean}`ℓ`. -/
 private theorem exists_curve_of_isInvertible [CompleteSpace E]
     (hf : ContDiffAt ℝ 2 (uncurry f) (t, x)) (h0 : f t x = 0) {v : E}
     (hv : fderiv ℝ (f t) x v = 0) {ℓ : StrongDual ℝ E} (hℓ : ℓ v = 1)
@@ -377,22 +397,23 @@ private theorem exists_curve_of_isInvertible [CompleteSpace E]
     rw [comp_apply, hΦz]
     exact P.left_inv hz
 
-/-- A functional whose kernel is the range of `D(f t)_x` kills every `D(f t)_x y`. -/
+/-- A functional whose kernel is the range of $`D(f t)_x` kills every $`D(f t)_x y`. -/
 private theorem apply_fderiv_apply_eq_zero_of_range_eq_ker {φ : StrongDual ℝ F}
     (hrange : LinearMap.range (fderiv ℝ (f t) x : E →ₗ[ℝ] F) = LinearMap.ker (φ : F →ₗ[ℝ] ℝ))
     (y : E) : φ (fderiv ℝ (f t) x y) = 0 :=
   LinearMap.mem_ker.1 (hrange ▸ LinearMap.mem_range_self _ y)
 
-/-- The kernel vector `v` of a fold point is nonzero: the fold coefficient vanishes at `v = 0`. -/
+/-- The kernel vector {lean}`v` of a fold point is nonzero: the fold coefficient vanishes at
+$`v = 0`. -/
 private theorem ne_zero_of_fold_coeff_ne_zero {v : E} {φ : StrongDual ℝ F} {a : ℝ}
     (hb : φ (fderiv ℝ (fderiv ℝ (f t)) x v v) * a ≠ 0) : v ≠ 0 := by
   rintro rfl
   simp at hb
 
-/-- **The derivative of `(s, y) ↦ (f s y, ℓ y)` at a fold point is invertible**, for a family of
-maps between Banach spaces whose derivative `D(f t)_x` has kernel the line through `v` and range
-the kernel of `φ`, with `φ (∂ₜ f) ≠ 0` and `ℓ v = 1`: the range of `D` and the line through
-`∂ₜ f` span the target. -/
+/-- *The derivative of $`(s, y) \mapsto (f s y, \mathcal{l} y)` at a fold point is invertible*, for
+a family of maps between Banach spaces whose derivative $`D(f t)_x` has kernel the line through
+{lean}`v` and range the kernel of {lean}`φ`, with $`\varphi(\partial_t f) \ne 0` and
+{lean}`ℓ v = 1`: the range of $`D` and the line through $`\partial_t f` span the target. -/
 private theorem isInvertible_fderiv_prod [CompleteSpace E] [CompleteSpace F]
     (hf : DifferentiableAt ℝ (uncurry f) (t, x)) {v : E}
     (hker : LinearMap.ker (fderiv ℝ (f t) x : E →ₗ[ℝ] F) = ℝ ∙ v) {φ : StrongDual ℝ F}
@@ -412,13 +433,13 @@ private theorem isInvertible_fderiv_prod [CompleteSpace E] [CompleteSpace F]
   rw [ContinuousLinearMap.prod_apply, fderiv_uncurry_apply hf]
   simpa [g, mul_smul, add_comm] using h
 
-/-- **The curve of zeros through a fold point, in Banach spaces.** Let `f s : E → F` be a family
-of maps between real Banach spaces, jointly `C²` at `(t, x)`, with `f t x = 0`, let the kernel of
-`D(f t)_x` be the line through `v`, and let its range be the kernel of a functional `φ` with
-`φ (∂ₜ f (t, x)) ≠ 0`. For a functional `ℓ` with `ℓ v = 1` there is a `C²` curve `c` through
-`(t, x)` with velocity `(0, v)`, made of zeros of the family, along which `ℓ` of the space
-component increases at unit rate, and which passes through every zero of the family near
-`(t, x)`. -/
+/-- *The curve of zeros through a fold point, in Banach spaces.* Let $`f s : E \to F` be a family of
+maps between real Banach spaces, jointly $`C^2` at $`(t, x)`, with {lean}`f t x = 0`, let the kernel
+of $`D(f t)_x` be the line through {lean}`v`, and let its range be the kernel of a functional
+{lean}`φ` with $`\varphi(\partial_t f(t, x)) \ne 0`. For a functional {lean}`ℓ` with {lean}`ℓ v = 1`
+there is a $`C^2` curve $`c` through $`(t, x)` with velocity $`(0, v)`, made of zeros of the family,
+along which {lean}`ℓ` of the space component increases at unit rate, and which passes through every
+zero of the family near $`(t, x)`. -/
 theorem exists_curve_apply_eq_zero_of_range_eq_ker [CompleteSpace E] [CompleteSpace F]
     (hf : ContDiffAt ℝ 2 (uncurry f) (t, x)) (h0 : f t x = 0) {v : E}
     (hker : LinearMap.ker (fderiv ℝ (f t) x : E →ₗ[ℝ] F) = ℝ ∙ v) {φ : StrongDual ℝ F}
@@ -433,14 +454,15 @@ theorem exists_curve_apply_eq_zero_of_range_eq_ker [CompleteSpace E] [CompleteSp
 
 /-! ### The zeros near a fold point -/
 
-/-- **The zeros near a fold point lie on the curve of zeros.** Let `c = (τ, ξ)` be a `C²` curve of
-zeros through a fold point `(t, x)` with velocity `(0, v)`, along which `ℓ ξ` increases at unit
-rate, and which passes through every zero of the family in a neighbourhood `N` of `(t, x)`. Let
-`P` be a property of the curve parameter holding near `0`. Then `x` has a neighbourhood `U`,
-inside any prescribed neighbourhood `V` of `x`, in which `x` is the only zero of `f t`, and for
-`s` near `t`: if `b (s - t) > 0`, then `f s` has no
-zero in `U`; if `b (s - t) < 0`, then the zeros of `f s` in `U` are the points `ξ σ₁` and `ξ σ₂`
-of the curve over `s` at two parameters satisfying `P`, at which `τ'` has opposite signs. -/
+/-- *The zeros near a fold point lie on the curve of zeros.* Let $`c = (\tau, \xi)` be a $`C^2`
+curve of zeros through a fold point $`(t, x)` with velocity $`(0, v)`, along which
+$`\mathcal{l} \xi` increases at unit rate, and which passes through every zero of the family in a
+neighbourhood {lean}`N` of $`(t, x)`. Let {lean}`P` be a property of the curve parameter holding
+near $`0`. Then {lean}`x` has a neighbourhood $`U`, inside any prescribed neighbourhood {lean}`V` of
+{lean}`x`, in which {lean}`x` is the only zero of {lean}`f t`, and for $`s` near {lean}`t`: if
+$`b(s - t) > 0`, then $`f s` has no zero in $`U`; if $`b(s - t) < 0`, then the zeros of $`f s` in
+$`U` are the points $`\xi \sigma_1` and $`\xi \sigma_2` of the curve over $`s` at two parameters
+satisfying {lean}`P`, at which $`\tau'` has opposite signs. -/
 private theorem exists_mem_nhds_setOf_apply_eq_zero_of_curve
     (hf : ContDiffAt ℝ 2 (uncurry f) (t, x)) {v : E} {φ : StrongDual ℝ F}
     (hφ : ∀ y, φ (fderiv ℝ (f t) x y) = 0)
@@ -500,13 +522,14 @@ private theorem exists_mem_nhds_setOf_apply_eq_zero_of_curve
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 
-/-- **The curve of zeros through a fold point.** Let `f s : E → F` be a family of maps between
-finite-dimensional spaces of the same dimension, jointly `C²` at `(t, x)`, with `f t x = 0`, let
-the kernel of `D(f t)_x` be the line through `v`, and let `φ` vanish on the range of `D(f t)_x` but
-not on `∂ₜ f (t, x)`. For a functional `ℓ` with `ℓ v = 1` there is a `C²` curve `c` through
-`(t, x)` with velocity `(0, v)`, made of zeros of the family, along which `ℓ` of the space
-component increases at unit rate, and which passes through every zero of the family near `(t, x)`.
-It is the image of the line `{0} × ℝ` under the local inverse of `(s, y) ↦ (f s y, ℓ y)`. -/
+/-- *The curve of zeros through a fold point.* Let $`f s : E \to F` be a family of maps between
+finite-dimensional spaces of the same dimension, jointly $`C^2` at $`(t, x)`, with
+{lean}`f t x = 0`, let the kernel of $`D(f t)_x` be the line through {lean}`v`, and let {lean}`φ`
+vanish on the range of $`D(f t)_x` but not on $`\partial_t f(t, x)`. For a functional {lean}`ℓ` with
+{lean}`ℓ v = 1` there is a $`C^2` curve $`c` through $`(t, x)` with velocity $`(0, v)`, made of
+zeros of the family, along which {lean}`ℓ` of the space component increases at unit rate, and which
+passes through every zero of the family near $`(t, x)`. It is the image of the line
+$`\{0\} \times \mathbb{R}` under the local inverse of $`(s, y) \mapsto (f s y, \mathcal{l} y)`. -/
 theorem exists_curve_apply_eq_zero (hdim : finrank ℝ F = finrank ℝ E)
     (hf : ContDiffAt ℝ 2 (uncurry f) (t, x)) (h0 : f t x = 0) {v : E}
     (hker : LinearMap.ker (fderiv ℝ (f t) x : E →ₗ[ℝ] F) = ℝ ∙ v) {φ : StrongDual ℝ F}
@@ -534,10 +557,10 @@ variable {f : ℝ → E → E}
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The Jacobian sign along the curve of zeros.** Let `c = (τ, ξ)` be a `C²` curve of zeros
-through `(t, x)` along which `ℓ ξ` increases at unit rate. If the derivative of
-`(s, y) ↦ (f s y, ℓ y)` at `(t, x)` is injective, then near `0` the sign of `det D(f τ)_ξ` is a
-fixed nonzero sign times the sign of `τ'`. -/
+/-- *The Jacobian sign along the curve of zeros.* Let $`c = (\tau, \xi)` be a $`C^2` curve of zeros
+through $`(t, x)` along which $`\mathcal{l} \xi` increases at unit rate. If the derivative of
+$`(s, y) \mapsto (f s y, \mathcal{l} y)` at $`(t, x)` is injective, then near $`0` the sign of
+$`\det D(f \tau)_{\xi}` is a fixed nonzero sign times the sign of $`\tau'`. -/
 private theorem exists_eventually_sign_det_fderiv_eq (hf : ContDiffAt ℝ 2 (uncurry f) (t, x))
     {ℓ : StrongDual ℝ E}
     (hinj : Injective ((fderiv ℝ (uncurry f) (t, x)).prod (ℓ.comp (ContinuousLinearMap.snd ℝ ℝ E))))
@@ -591,8 +614,8 @@ private theorem exists_eventually_sign_det_fderiv_eq (hf : ContDiffAt ℝ 2 (unc
 
 /-! ### Births and deaths of zeros -/
 
-/-- Two reals whose signs are a common nonzero sign `ε` times the signs of two reals of opposite
-signs have opposite signs. -/
+/-- Two reals whose signs are a common nonzero sign {lean}`ε` times the signs of two reals of
+opposite signs have opposite signs. -/
 private theorem mul_neg_of_sign_eq_mul_sign {ε : SignType} (hε : ε ≠ 0) {d₁ d₂ a₁ a₂ : ℝ}
     (h₁ : SignType.sign d₁ = ε * SignType.sign a₁) (h₂ : SignType.sign d₂ = ε * SignType.sign a₂)
     (ha : a₁ * a₂ < 0) : d₁ * d₂ < 0 := by
@@ -600,14 +623,16 @@ private theorem mul_neg_of_sign_eq_mul_sign {ε : SignType} (hε : ε ≠ 0) {d�
   revert hε
   cases ε <;> decide
 
-/-- **A pair of zeros of opposite signs is born or dies at a fold point.** Let `f t` be a family
-of maps of a finite-dimensional real normed space, jointly `C²` at `(t, x)`, where `x` is a zero
-of `f t`. Let the kernel of `D(f t)_x` be the line through `v`, and let `φ` vanish on the range of
-`D(f t)_x`, with `b = φ (D²(f t)_x (v, v)) · φ (∂ₜ f (t, x)) ≠ 0`. Then `x` has a neighbourhood
-`U`, inside any prescribed neighbourhood `V` of `x`, in which `x` is the only zero of `f t`, and
-for `s` near `t`: if `b (s - t) > 0`, then `f s` has no zero in `U`; if `b (s - t) < 0`, then
-`f s` has exactly two zeros `y₁` and `y₂` in `U`, with `det D(f s)_{y₁} · det D(f s)_{y₂} < 0`,
-so that both are nondegenerate, of opposite signs. -/
+/-- *A pair of zeros of opposite signs is born or dies at a fold point.* Let {lean}`f t` be a family
+of maps of a finite-dimensional real normed space, jointly $`C^2` at $`(t, x)`, where {lean}`x` is a
+zero of {lean}`f t`. Let the kernel of $`D(f t)_x` be the line through {lean}`v`, and let {lean}`φ`
+vanish on the range of $`D(f t)_x`, with
+$`b = \varphi(D^2(f t)_x (v, v)) \cdot \varphi(\partial_t f(t, x)) \ne 0`. Then {lean}`x` has a
+neighbourhood $`U`, inside any prescribed neighbourhood {lean}`V` of {lean}`x`, in which {lean}`x`
+is the only zero of {lean}`f t`, and for $`s` near {lean}`t`: if $`b(s - t) > 0`, then $`f s` has no
+zero in $`U`; if $`b(s - t) < 0`, then $`f s` has exactly two zeros $`y_1` and $`y_2` in $`U`, with
+$`\det D(f s)_{y_1} \cdot \det D(f s)_{y_2} < 0`, so that both are nondegenerate, of opposite signs.
+-/
 theorem exists_mem_nhds_setOf_apply_eq_zero_eq_pair (hf : ContDiffAt ℝ 2 (uncurry f) (t, x))
     (h0 : f t x = 0) {v : E} (hker : LinearMap.ker (fderiv ℝ (f t) x : E →ₗ[ℝ] E) = ℝ ∙ v)
     {φ : StrongDual ℝ E} (hφ : ∀ y, φ (fderiv ℝ (f t) x y) = 0)
@@ -634,10 +659,11 @@ theorem exists_mem_nhds_setOf_apply_eq_zero_eq_pair (hf : ContDiffAt ℝ 2 (uncu
   rw [hs₂] at hP₂
   exact ⟨(c σ₁).2, (c σ₂).2, hset, mul_neg_of_sign_eq_mul_sign hε hP₁ hP₂ hd⟩
 
-/-- **The signed count of zeros vanishes across a fold point.** Under the hypotheses of
-`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_eq_pair`, `x` has a neighbourhood `U` such that for
-every `s` near `t` the zeros `y` of `f s` in `U`, counted with the signs of `det D(f s)_y`, add up
-to `0`: there are none, or only the degenerate zero `x` at `s = t`, or two of opposite signs. -/
+/-- *The signed count of zeros vanishes across a fold point.* Under the hypotheses of
+{name}`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_eq_pair`, {lean}`x` has a neighbourhood $`U` such
+that for every $`s` near {lean}`t` the zeros $`y` of $`f s` in $`U`, counted with the signs of
+$`\det D(f s)_y`, add up to $`0`: there are none, or only the degenerate zero {lean}`x` at $`s = t`,
+or two of opposite signs. -/
 theorem exists_mem_nhds_finsum_sign_det_fderiv_eq_zero (hf : ContDiffAt ℝ 2 (uncurry f) (t, x))
     (h0 : f t x = 0) {v : E} (hker : LinearMap.ker (fderiv ℝ (f t) x : E →ₗ[ℝ] E) = ℝ ∙ v)
     {φ : StrongDual ℝ E} (hφ : ∀ y, φ (fderiv ℝ (f t) x y) = 0)
@@ -679,10 +705,11 @@ end Square
 
 section Banach
 
-/-- **A reduction along the velocity of a curve of zeros.** Let `T : E →L[ℝ] F` have an invertible
-kernel chart bordered by `u` and `ℓ`, and write `g = T ζ + β • u` with `ℓ ζ = 0`. If
-`T ξ = -(τ • g)` and `ℓ ξ = 1`, then every solution of `T e + w • u = 0` has `w = τ β ℓ e`, and `T`
-is bijective when `τ β ≠ 0`. -/
+/-- *A reduction along the velocity of a curve of zeros.* Let {lean}`T : E →L[ℝ] F` have an
+invertible kernel chart bordered by {lean}`u` and {lean}`ℓ`, and write {lean}`g = T ζ + β • u` with
+{lean}`ℓ ζ = 0`. If {lean}`T ξ = -(τ • g)` and {lean}`ℓ ξ = 1`, then every solution of
+$`T e + w \cdot u = 0` has $`w = \tau \beta \mathcal{l} e`, and {lean}`T` is bijective when
+$`\tau \beta \ne 0`. -/
 private theorem bijective_and_reduction_of_isInvertible {T : E →L[ℝ] F} {u g : F}
     {ℓ : StrongDual ℝ E}
     (hC : ((T.coprod ((ContinuousLinearMap.id ℝ ℝ).smulRight u)).prod
@@ -705,11 +732,13 @@ private theorem bijective_and_reduction_of_isInvertible {T : E →L[ℝ] F} {u g
 
 variable [CompleteSpace E] [CompleteSpace F] {f : ℝ → E → F}
 
-/-- **The bordered kernel charts near a fold point.** Let `D(f t)_x` have kernel the line through
-`v` and range the kernel of `φ`, with `φ (∂ₜ f (t, x)) ≠ 0`, and let `φ u = 1` and `ℓ v = 1`.
-Then for `p` near `(t, x)` the kernel chart of `D(f p.1)_{p.2}` bordered by `u` and `ℓ` is
-invertible, and `∂ₜ f (p) = D(f p.1)_{p.2} ζ + β p • u` for some `ζ` with `ℓ ζ = 0`, where the
-coefficient `β p` has the nonzero sign of `β (t, x)`. -/
+/-- *The bordered kernel charts near a fold point.* Let $`D(f t)_x` have kernel the line through
+{lean}`v` and range the kernel of {lean}`φ`, with $`\varphi(\partial_t f(t, x)) \ne 0`, and let
+{lean}`φ u = 1` and {lean}`ℓ v = 1`. Then for $`p` near $`(t, x)` the kernel chart of
+$`D(f p_1)_{p_2}` bordered by {lean}`u` and {lean}`ℓ` is invertible, and
+$`\partial_t f(p) = D(f p_1)_{p_2} \zeta + \beta(p) \cdot u` for some $`\zeta` with
+$`\mathcal{l} \zeta = 0`, where the coefficient $`\beta p` has the nonzero sign of $`\beta (t, x)`.
+-/
 private theorem exists_eventually_isInvertible_bordered (hf : ContDiffAt ℝ 2 (uncurry f) (t, x))
     {v : E} (hker : LinearMap.ker (fderiv ℝ (f t) x : E →ₗ[ℝ] F) = ℝ ∙ v) {φ : StrongDual ℝ F}
     (hrange : LinearMap.range (fderiv ℝ (f t) x : E →ₗ[ℝ] F) = LinearMap.ker (φ : F →ₗ[ℝ] ℝ))
@@ -755,12 +784,12 @@ private theorem exists_eventually_isInvertible_bordered (hf : ContDiffAt ℝ 2 (
   filter_upwards [hC, hβs] with p hp hpβ
   exact ⟨hp, hpβ, _, hdecomp hp⟩
 
-/-- **The orientation signs along the curve of zeros.** Let `c = (τ, ξ)` be a `C²` curve of zeros
-through a fold point `(t, x)` of a family of maps between Banach spaces, along which `ℓ ξ`
-increases at unit rate, and let `o` be a continuous orientation of the determinant lines of
-`p ↦ D(f p.1)_{p.2}` on a neighbourhood of `(t, x)`. Near `0`, at every point `c σ = (s, y)` the
-operator `D(f s)_y` is bijective when `τ' σ ≠ 0`, and `o (s, y)` then reads with a fixed nonzero
-sign times the sign of `τ' σ`. -/
+/-- *The orientation signs along the curve of zeros.* Let $`c = (\tau, \xi)` be a $`C^2` curve of
+zeros through a fold point $`(t, x)` of a family of maps between Banach spaces, along which
+$`\mathcal{l} \xi` increases at unit rate, and let {lean}`o` be a continuous orientation of the
+determinant lines of $`p \mapsto D(f p_1)_{p_2}` on a neighbourhood of $`(t, x)`. Near $`0`, at
+every point $`c \sigma = (s, y)` the operator $`D(f s)_y` is bijective when $`\tau' \sigma \ne 0`,
+and $`o(s, y)` then reads with a fixed nonzero sign times the sign of $`\tau' \sigma`. -/
 private theorem exists_eventually_sign_detLineEquivOfBijective_eq_mul_sign_deriv
     (hf : ContDiffAt ℝ 2 (uncurry f) (t, x)) {v : E}
     (hker : LinearMap.ker (fderiv ℝ (f t) x : E →ₗ[ℝ] F) = ℝ ∙ v) {φ : StrongDual ℝ F}
@@ -806,21 +835,22 @@ private theorem exists_eventually_sign_detLineEquivOfBijective_eq_mul_sign_deriv
   -- `sign (det (-(τ' β))) = -(sign τ' · sign β)`; the rest is commutativity.
   simp [hτ, Left.sign_neg, sign_mul, hσβ, mul_comm, mul_left_comm]
 
-/-- **A pair of zeros of opposite orientations is born or dies at a fold point.** Let
-`f s : E → F` be a one-parameter family of maps between real Banach spaces, jointly `C²` at
-`(t, x)`, where `x` is a zero of `f t`. Let the kernel of `D(f t)_x` be the line through `v`, let
-its range be the kernel of a functional `φ`, and let
-`b = φ (D²(f t)_x (v, v)) · φ (∂ₜ f (t, x)) ≠ 0`. Let `o` be a continuous orientation
-(`TauCeti.IsDetLineCoherentOn`) of the determinant lines of the derivatives `D(f s)_y` over a
-neighbourhood of `(t, x)`; at a zero `y` with `D(f s)_y` bijective, `o (s, y)` reads as a nonzero
-real number in the trivialization of the determinant line given by bijectivity
-(`LinearMap.detLineEquivOfBijective`). Then `x` has a neighbourhood `U`, inside any prescribed
-neighbourhood `V` of `x`, in which `x` is the only zero of `f t`, and for `s` near `t`: if
-`b (s - t) > 0`, then `f s` has no zero in `U`; if `b (s - t) < 0`, then `f s` has exactly two
-zeros `y₁` and `y₂` in `U`, both nondegenerate, at which `o` reads with opposite signs.
+/-- *A pair of zeros of opposite orientations is born or dies at a fold point.* Let $`f s : E \to F`
+be a one-parameter family of maps between real Banach spaces, jointly $`C^2` at $`(t, x)`, where
+{lean}`x` is a zero of {lean}`f t`. Let the kernel of $`D(f t)_x` be the line through {lean}`v`, let
+its range be the kernel of a functional {lean}`φ`, and let
+$`b = \varphi(D^2(f t)_x (v, v)) \cdot \varphi(\partial_t f(t, x)) \ne 0`. Let {lean}`o` be a
+continuous orientation ({name}`TauCeti.IsDetLineCoherentOn`) of the determinant lines of the
+derivatives $`D(f s)_y` over a neighbourhood of $`(t, x)`; at a zero $`y` with $`D(f s)_y`
+bijective, $`o(s, y)` reads as a nonzero real number in the trivialization of the determinant line
+given by bijectivity ({name}`LinearMap.detLineEquivOfBijective`). Then {lean}`x` has a neighbourhood
+$`U`, inside any prescribed neighbourhood {lean}`V` of {lean}`x`, in which {lean}`x` is the only
+zero of {lean}`f t`, and for $`s` near {lean}`t`: if $`b(s - t) > 0`, then $`f s` has no zero in
+$`U`; if $`b(s - t) < 0`, then $`f s` has exactly two zeros $`y_1` and $`y_2` in $`U`, both
+nondegenerate, at which {lean}`o` reads with opposite signs.
 
 This replaces the Jacobian signs of the finite-dimensional
-`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_eq_pair` by orientations of Fredholm determinant
+{name}`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_eq_pair` by orientations of Fredholm determinant
 lines. -/
 theorem exists_mem_nhds_setOf_apply_eq_zero_eq_pair_of_isDetLineCoherentOn
     (hf : ContDiffAt ℝ 2 (uncurry f) (t, x)) (h0 : f t x = 0) {v : E}

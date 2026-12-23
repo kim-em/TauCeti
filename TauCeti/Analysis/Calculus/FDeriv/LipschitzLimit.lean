@@ -9,20 +9,25 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Instances.ENNReal.Lemmas
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lipschitz control of limits of maps with bounded derivatives
 
-A pointwise limit of maps differentiable on an open set `Ω` of a finite-dimensional real normed
-space, whose derivatives are eventually bounded on every compact subset of `Ω`, is locally
-Lipschitz on `Ω` (`TauCeti.locallyLipschitzOn_of_tendsto`), and its derivative is bounded on every
-compact subset of `Ω` (`TauCeti.exists_forall_norm_fderiv_le_of_tendsto`). On a ball, a bound `C`
-on the derivatives makes the maps `C`-Lipschitz there, by the mean value inequality, and the
-`C`-Lipschitz maps form a closed set for pointwise convergence
-(`TauCeti.lipschitzOnWith_ball_of_tendsto`).
+A pointwise limit of maps differentiable on an open set $`\Omega` of a finite-dimensional real
+normed space, whose derivatives are eventually bounded on every compact subset of $`\Omega`, is
+locally Lipschitz on $`\Omega` ({forward}`TauCeti.locallyLipschitzOn_of_tendsto`), and its
+derivative is bounded on every compact subset of $`\Omega`
+({forward}`TauCeti.exists_forall_norm_fderiv_le_of_tendsto`). On a ball, a bound $`C` on the
+derivatives makes the maps $`C`-Lipschitz there, by the mean value inequality, and the
+$`C`-Lipschitz maps form a closed set for pointwise convergence
+({forward}`TauCeti.lipschitzOnWith_ball_of_tendsto`).
 
 No convergence of the derivatives is assumed or concluded. With a common Hölder bound on the
-derivatives they do converge, which is `TauCeti.Analysis.Calculus.FDeriv.HolderLimit`.
+derivatives they do converge, which is
+{module -checked}`TauCeti.Analysis.Calculus.FDeriv.HolderLimit`.
 -/
 
 public section
@@ -37,8 +42,8 @@ variable {E F ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDime
   {Ω : Set E}
 
 omit [FiniteDimensional ℝ E] in
-/-- If maps are eventually differentiable on a ball with derivatives bounded by `C` there, then
-their pointwise limit on the ball is `C`-Lipschitz on it. -/
+/-- If maps are eventually differentiable on a ball with derivatives bounded by {lean}`C` there,
+then their pointwise limit on the ball is {lean}`C`-Lipschitz on it. -/
 theorem lipschitzOnWith_ball_of_tendsto [l.NeBot] {x : E} {r C : ℝ}
     (hu : ∀ᶠ i in l, ∀ y ∈ ball x r, DifferentiableAt ℝ (u i) y ∧ ‖fderiv ℝ (u i) y‖ ≤ C)
     (hlim : ∀ y ∈ ball x r, Tendsto (fun i ↦ u i y) l (𝓝 (v y))) :
@@ -49,8 +54,9 @@ theorem lipschitzOnWith_ball_of_tendsto [l.NeBot] {x : E} {r C : ℝ}
   rw [← NNReal.coe_le_coe, coe_nnNorm, Real.coe_toNNReal']
   exact (hi y hy).2.trans (le_max_left _ _)
 
-/-- The pointwise limit on an open set `Ω` of maps differentiable on `Ω`, whose derivatives are
-eventually bounded on every compact subset of `Ω`, is locally Lipschitz on `Ω`. -/
+/-- The pointwise limit on an open set {lean}`Ω` of maps differentiable on {lean}`Ω`, whose
+derivatives are eventually bounded on every compact subset of {lean}`Ω`, is locally Lipschitz on
+{lean}`Ω`. -/
 theorem locallyLipschitzOn_of_tendsto [l.NeBot] (hΩ : IsOpen Ω)
     (hu : ∀ᶠ i in l, DifferentiableOn ℝ (u i) Ω)
     (hbd : ∀ K, IsCompact K → K ⊆ Ω → ∃ C, ∀ᶠ i in l, ∀ x ∈ K, ‖fderiv ℝ (u i) x‖ ≤ C)
@@ -65,9 +71,9 @@ theorem locallyLipschitzOn_of_tendsto [l.NeBot] (hΩ : IsOpen Ω)
   exact fun y hy ↦ ⟨hui.differentiableAt (hΩ.mem_nhds (hball hy)),
     hCi y (ball_subset_closedBall hy)⟩
 
-/-- The derivative of the pointwise limit on an open set `Ω` of maps differentiable on `Ω`, whose
-derivatives are eventually bounded on every compact subset of `Ω`, is bounded on every compact
-subset of `Ω`. -/
+/-- The derivative of the pointwise limit on an open set {lean}`Ω` of maps differentiable on
+{lean}`Ω`, whose derivatives are eventually bounded on every compact subset of {lean}`Ω`, is bounded
+on every compact subset of {lean}`Ω`. -/
 theorem exists_forall_norm_fderiv_le_of_tendsto [l.NeBot] (hΩ : IsOpen Ω)
     (hu : ∀ᶠ i in l, DifferentiableOn ℝ (u i) Ω)
     (hbd : ∀ K, IsCompact K → K ⊆ Ω → ∃ C, ∀ᶠ i in l, ∀ x ∈ K, ‖fderiv ℝ (u i) x‖ ≤ C)

@@ -16,20 +16,21 @@ set_option doc.verso true
 
 Let $`\tau` be a positive tracial functional on a possibly nonunital C⋆-algebra $`A`, and
 $`K_0(A) = \ker (K_0(A^+) \to K_0(\mathbb{C}))` the operator $`K_0`-group
-(`TauCeti.UnitizationKZero ℂ A`). Extend $`\tau` to the unitization by `τ⁺(a + λ) = τ(a) + λ`; it is
-tracial, though in general neither positive nor bounded by $`1`. The *trace pairing*
-`τ_* : K₀(A) →+ ℝ` ({forward}`TauCeti.PositiveTracialFunctional.unitizationKZeroPairing`) is the
-real part of the unnormalized matrix trace of $`\tau^+` on $`K_0(A^+)`, restricted to $`K_0(A)`; the
+({name}`TauCeti.UnitizationKZero` applied to ℂ and $`A`). Extend $`\tau` to the unitization by
+$`\tau^+(a + \lambda) = \tau(a) + \lambda`; it is tracial, though in general neither positive nor
+bounded by $`1`. The *trace pairing* $`\tau_*`, an additive homomorphism from $`K_0(A)` to
+$`\mathbb{R}`, ({forward}`TauCeti.PositiveTracialFunctional.unitizationKZeroPairing`) is the real
+part of the unnormalized matrix trace of $`\tau^+` on $`K_0(A^+)`, restricted to $`K_0(A)`; the
 value of $`\tau^+` on the scalars does not matter there
 ({name}`TauCeti.UnitizationKZero.tracePairing_traceExtension`). On a class $`[e] - [p]` of
 $`K_0(A)`, for projections $`e` over $`A^+` and $`p` over $`\mathbb{C}`, it is the real part of
-`∑ i, τ ((e i i).snd)`; when $`p` is the scalar part of $`e`, this is the trace of the matrix
-$`e - p` over $`A`
+$`\sum_i \tau(\operatorname{snd}(e_{ii}))`; when $`p` is the scalar part of $`e`, this is the trace
+of the matrix $`e - p` over $`A`
 ({forward}`TauCeti.PositiveTracialFunctional.unitizationKZeroPairing_of_mk_sub_inl_of_mk`), so
 neither positivity of $`\tau^+` nor a bound on $`\|\tau\|` enters. It is natural for star
 homomorphisms ({forward}`TauCeti.PositiveTracialFunctional.unitizationKZeroPairing_comp`). For
 unital $`A`, it is the pairing {name}`TauCeti.PositiveTracialFunctional.kZeroPairing` with the
-projection $`K_0`-group under the isomorphism `K₀(A) ≃+ K₀ᵖ(A)` of
+projection $`K_0`-group under the isomorphism $`K_0(A) \simeq_{+} K_0^p(A)` of
 {name}`TauCeti.UnitizationKZero.unitalEquiv`
 ({forward}`TauCeti.PositiveTracialFunctional.kZeroPairing_unitalEquiv`).
 
@@ -55,10 +56,11 @@ variable {A B : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRi
   [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
   (τ : PositiveTracialFunctional A) {m : Type*} [Fintype m]
 
-/-- The *trace pairing* `τ_* : K₀(A) →+ ℝ` of a positive tracial functional with the operator
-$`K_0`-group of a possibly nonunital C⋆-algebra: the real part of the unnormalized matrix trace of
-`τ⁺(a + λ) = τ(a) + λ` on $`K_0(A^+)`, restricted to $`K_0(A)`
-({name}`TauCeti.UnitizationKZero.tracePairing_traceExtension`). -/
+/-- The *trace pairing* $`\tau_*`, an additive homomorphism from $`K_0(A)` to $`\mathbb{R}`, of a
+positive tracial functional with the operator $`K_0`-group of a possibly nonunital C⋆-algebra: the
+real part of the unnormalized matrix trace of $`\tau^+(a + \lambda) = \tau(a) + \lambda` on
+$`K_0(A^+)`, restricted to $`K_0(A)` ({name}`TauCeti.UnitizationKZero.tracePairing_traceExtension`).
+-/
 def unitizationKZeroPairing : UnitizationKZero ℂ A →+ ℝ :=
   Complex.reAddGroupHom.comp (UnitizationKZero.tracePairing (τ : A →+ ℂ) τ.map_mul_comm)
 
@@ -83,7 +85,7 @@ theorem unitizationKZeroPairing_of_mk_sub_inl_of_mk {e : Matrix m m (Unitization
 
 /-- *Naturality.* For a star homomorphism $`\varphi : A \to B` and a positive tracial functional
 {lean}`τ` on {lean}`B`, the pairing of $`\tau \circ \varphi` is the pairing of {lean}`τ` composed
-with `φ_* : K₀(A) → K₀(B)`. -/
+with $`\varphi_* : K_0(A) \to K_0(B)`. -/
 theorem unitizationKZeroPairing_comp (τ : PositiveTracialFunctional B) (φ : A →⋆ₙₐ[ℂ] B) :
     (τ.comp φ).unitizationKZeroPairing =
       τ.unitizationKZeroPairing.comp (UnitizationKZero.map φ) := by
@@ -100,7 +102,8 @@ variable {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   (τ : PositiveTracialFunctional A)
 
 /-- *Agreement with the operator $`K_0`-group.* For unital {lean}`A`, the pairing of {lean}`τ` with
-$`K_0(A) = \ker (K_0(A^+) \to K_0(\mathbb{C}))` is `τ_*` composed with `K₀(A) ≃+ K₀ᵖ(A)`. -/
+$`K_0(A) = \ker (K_0(A^+) \to K_0(\mathbb{C}))` is $`\tau_*` composed with
+$`K_0(A) \simeq_{+} K_0^p(A)`. -/
 theorem kZeroPairing_unitalEquiv (x : UnitizationKZero ℂ A) :
     τ.kZeroPairing (UnitizationKZero.unitalEquiv ℂ A x) = τ.unitizationKZeroPairing x := by
   rw [kZeroPairing_apply, unitizationKZeroPairing_apply,

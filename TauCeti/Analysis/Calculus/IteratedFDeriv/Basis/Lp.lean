@@ -9,15 +9,19 @@ public import TauCeti.Analysis.Calculus.IteratedFDeriv.Basis.Basic
 public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` norms of the iterated derivatives of a map and of its coordinates in a basis
+# $`L^p` norms of the iterated derivatives of a map and of its coordinates in a basis
 
-This is the `Lᵖ` form of the pointwise bound `Module.Basis.norm_iteratedFDeriv_le_sum`, against
-any measure. If the coordinates of a `Cⁱ` map `f` into a finite-dimensional space in a basis `b`
-have `Lᵖ` derivatives of order `i`, so does `f`
-(`Module.Basis.memLp_iteratedFDeriv_of_memLp_coord`), and for `1 ≤ p` its `Lᵖ` norm is at most
-`∑ₗ ‖b l‖ ‖D^i (b.coord l ∘ f)‖_p` (`Module.Basis.lpNorm_iteratedFDeriv_le_sum`).
+This is the $`L^p` form of the pointwise bound {name}`Module.Basis.norm_iteratedFDeriv_le_sum`,
+against any measure. If the coordinates of a $`C^i` map $`f` into a finite-dimensional space in a
+basis $`b` have $`L^p` derivatives of order $`i`, so does $`f`
+({forward}`Module.Basis.memLp_iteratedFDeriv_of_memLp_coord`), and for $`1 \le p` its $`L^p` norm is
+at most $`\sum_l \|b(l)\| \, \|D^i(c_l \circ f)\|_p`, where $`c_l` is the {name}`Module.Basis.coord`
+of $`b` at $`l` ({forward}`Module.Basis.lpNorm_iteratedFDeriv_le_sum`).
 -/
 
 public section
@@ -30,8 +34,8 @@ variable {𝕜 : Type*} [RCLike 𝕜] {E : Type*} [NormedAddCommGroup E] [Normed
   [MeasurableSpace E] {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G] [NormedSpace ℝ G]
   [IsScalarTower ℝ 𝕜 G] [FiniteDimensional 𝕜 G] {ι : Type*} {p : ENNReal} {μ : Measure E}
 
-/-- If the `i`-th derivatives of the coordinates in a basis `b` of a `Cⁱ` map into a
-finite-dimensional space are in `Lᵖ`, so is the `i`-th derivative of the map. -/
+/-- If the {lean}`i`-th derivatives of the coordinates in a basis {lean}`b` of a $`C^i` map into a
+finite-dimensional space are in $`L^p`, so is the {lean}`i`-th derivative of the map. -/
 theorem memLp_iteratedFDeriv_of_memLp_coord [Finite ι] (b : Basis ι 𝕜 G) {f : E → G} {i : ℕ}
     (hf : ContDiff ℝ i f) (hmem : ∀ l, MemLp (iteratedFDeriv ℝ i fun y ↦ b.coord l (f y)) p μ) :
     MemLp (iteratedFDeriv ℝ i f) p μ := by
@@ -58,10 +62,10 @@ theorem memLp_iteratedFDeriv_of_memLp_coord [Finite ι] (b : Basis ι 𝕜 G) {f
   exact memLp_finsetSum (ε' := ContinuousMultilinearMap ℝ (fun _ : Fin i ↦ E) G) Finset.univ
     (f := fun l x ↦ Φ l (iteratedFDeriv ℝ i (c l) x)) fun l _ ↦ hl l
 
-/-- For `1 ≤ p`, the `Lᵖ` norm of the `i`-th derivative of a `Cⁱ` map into a finite-dimensional
-space whose coordinates in a basis `b` have `Lᵖ` derivatives of order `i` is at most the sum of
-the `Lᵖ` norms of the `i`-th derivatives of its coordinates, weighted by the norms of the basis
-vectors. -/
+/-- For $`1 \le p`, the $`L^p` norm of the {lean}`i`-th derivative of a $`C^i` map into a
+finite-dimensional space whose coordinates in a basis {lean}`b` have $`L^p` derivatives of order
+{lean}`i` is at most the sum of the $`L^p` norms of the {lean}`i`-th derivatives of its coordinates,
+weighted by the norms of the basis vectors. -/
 theorem lpNorm_iteratedFDeriv_le_sum [Fintype ι] (b : Basis ι 𝕜 G) {f : E → G} {i : ℕ}
     (hf : ContDiff ℝ i f) (hmem : ∀ l, MemLp (iteratedFDeriv ℝ i fun y ↦ b.coord l (f y)) p μ)
     (hp : 1 ≤ p) :

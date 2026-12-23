@@ -10,28 +10,35 @@ public import TauCeti.Analysis.Calculus.IteratedGradient.Basic
 public import Mathlib.Analysis.Normed.Operator.Bilinear
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Normed.Operator.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contractions of iterated gradients
 
 An iterated gradient has continuous-linear direction slots outside a final vector. Evaluating a
-specified number of outer slots along a tuple `m : Fin i → E` is `TauCeti.IteratedGradient.applyL`
-(which is multilinear in each slot: `TauCeti.IteratedGradient.applyL_update_add`,
-`TauCeti.IteratedGradient.applyL_update_smul`, `TauCeti.IteratedGradient.applyL_update_zero`), and
-partial contraction `TauCeti.IteratedGradient.contractL` specializes this to a repeated direction
-`h`. `TauCeti.IteratedGradient.toContinuousMultilinearMap` embeds `IteratedGradient E j` linearly
-and isometrically into `E [×(j + 1)]→L[ℝ] ℝ` without assuming completeness of `E`. Full
-contraction (`TauCeti.IteratedGradient.fullContractL`) contracts every outer slot at `h` and pairs
-the remaining vector with `h`. These operations turn derivative fields into the directional
-Taylor polynomials, without choosing coordinates.
+specified number of outer slots along a tuple $`m : \operatorname{Fin}(i) \to E` is
+{forward}`TauCeti.IteratedGradient.applyL` (which is multilinear in each slot:
+{forward}`TauCeti.IteratedGradient.applyL_update_add`,
+{forward}`TauCeti.IteratedGradient.applyL_update_smul`,
+{forward}`TauCeti.IteratedGradient.applyL_update_zero`), and partial contraction
+{forward}`TauCeti.IteratedGradient.contractL` specializes this to a repeated direction $`h`.
+{forward}`TauCeti.IteratedGradient.toContinuousMultilinearMap` embeds
+{name}`TauCeti.IteratedGradient` $`E` $`j` linearly and isometrically into the space of continuous
+real $`(j + 1)`-multilinear maps on $`E` without assuming completeness of $`E`. Full contraction
+({forward}`TauCeti.IteratedGradient.fullContractL`) contracts every outer slot at $`h` and pairs the
+remaining vector with $`h`. These operations turn derivative fields into the directional Taylor
+polynomials, without choosing coordinates.
 
-All of these operations are continuous linear in the field. Evaluating `i` outer slots along `m` has
-operator norm at most `∏ r, ‖m r‖`; partial contraction of `i` slots is homogeneous of degree `i`
-in the direction and has norm at most `‖h‖ ^ i`; full contraction of `IteratedGradient E j` has
-degree `j + 1`, has norm at most `‖h‖ ^ (j + 1)`, depends smoothly on the direction
-(`TauCeti.IteratedGradient.contDiff_fullContractL`), and on a Hilbert space evaluates
-`TauCeti.iteratedGradientChain` to repeated directional derivatives
-(`TauCeti.IteratedGradient.fullContractL_iteratedGradientChain_eq_iteratedFDerivAlong`).
+All of these operations are continuous linear in the field. Evaluating $`i` outer slots along $`m`
+has operator norm at most $`\prod_r \|m(r)\|`; partial contraction of $`i` slots is homogeneous of
+degree $`i` in the direction and has norm at most $`\|h\|^i`; full contraction of
+{name}`TauCeti.IteratedGradient` $`E` $`j` has degree $`j + 1`, has norm at most $`\|h\|^{j + 1}`,
+depends smoothly on the direction ({forward}`TauCeti.IteratedGradient.contDiff_fullContractL`), and
+on a Hilbert space evaluates {name}`TauCeti.iteratedGradientChain` to repeated directional
+derivatives
+({forward}`TauCeti.IteratedGradient.fullContractL_iteratedGradientChain_eq_iteratedFDerivAlong`).
 -/
 
 public section
@@ -47,9 +54,9 @@ section NormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Evaluate the `i` outermost slots of an iterated gradient at the directions
-`m 0, …, m (i - 1)`, leaving an iterated gradient of index `j`. In particular, evaluating zero
-slots is the identity. -/
+/-- Evaluate the {lean}`i` outermost slots of an iterated gradient at the directions
+$`m 0, \ldots, m (i - 1)`, leaving an iterated gradient of index {lean}`j`. In particular,
+evaluating zero slots is the identity. -/
 def applyL (j : ℕ) : (i : ℕ) → (Fin i → E) →
     IteratedGradient E (j + i) →L[ℝ] IteratedGradient E j
   | 0, _ => ContinuousLinearMap.id ℝ _
@@ -72,7 +79,8 @@ theorem applyL_one (j : ℕ) (m : Fin 1 → E) :
   rw [applyL_succ, applyL_zero]
   exact ContinuousLinearMap.id_comp _
 
-/-- Updating slot `r` of the direction tuple with `v₁ + v₂` splits `applyL` as a sum. -/
+/-- Updating slot {lean}`r` of the direction tuple with $`v_1 + v_2` splits {name}`applyL` as a sum.
+-/
 @[simp]
 theorem applyL_update_add (j : ℕ) :
     ∀ (i : ℕ) (m : Fin i → E) (r : Fin i) (v₁ v₂ : E),
@@ -89,7 +97,8 @@ theorem applyL_update_add (j : ℕ) :
             Fin.tail_update_succ, applyL_update_add j i (Fin.tail m) r v₁ v₂,
             ContinuousLinearMap.add_comp]
 
-/-- Updating slot `r` of the direction tuple with `c • v` scales `applyL` by `c`. -/
+/-- Updating slot {lean}`r` of the direction tuple with $`c \cdot v` scales {name}`applyL` by
+{lean}`c`. -/
 @[simp]
 theorem applyL_update_smul (j : ℕ) :
     ∀ (i : ℕ) (m : Fin i → E) (r : Fin i) (c : ℝ) (v : E),
@@ -106,7 +115,7 @@ theorem applyL_update_smul (j : ℕ) :
             Fin.tail_update_succ, applyL_update_smul j i (Fin.tail m) r c v,
             ContinuousLinearMap.smul_comp]
 
-/-- Evaluating `applyL` at a tuple with zero in slot `r` gives the zero map. -/
+/-- Evaluating {name}`applyL` at a tuple with zero in slot {lean}`r` gives the zero map. -/
 @[simp]
 theorem applyL_update_zero (j i : ℕ) (m : Fin i → E) (r : Fin i) :
     applyL (E := E) j i (Function.update m r 0) = 0 := by
@@ -128,19 +137,19 @@ theorem norm_applyL_apply_le (j : ℕ) :
         _ = ‖G‖ * ∏ r : Fin (i + 1), ‖m r‖ := by
           rw [Fin.prod_univ_succ, Fin.tail_def, mul_assoc]
 
-/-- Outer-slot evaluation at `m` has operator norm at most `∏ r, ‖m r‖`. -/
+/-- Outer-slot evaluation at {lean}`m` has operator norm at most {lean}`∏ r, ‖m r‖`. -/
 theorem norm_applyL_le (j i : ℕ) (m : Fin i → E) :
     ‖applyL j i m‖ ≤ ∏ r, ‖m r‖ :=
   ContinuousLinearMap.opNorm_le_bound _ (Finset.prod_nonneg fun _ _ => norm_nonneg _)
     fun G => (norm_applyL_apply_le j i m G).trans_eq (mul_comm _ _)
 
-/-- Evaluate the `i` outermost slots of an iterated gradient at `h`, leaving an iterated
-gradient of index `j`. In particular, contracting zero slots is the identity. -/
+/-- Evaluate the {lean}`i` outermost slots of an iterated gradient at {lean}`h`, leaving an iterated
+gradient of index {lean}`j`. In particular, contracting zero slots is the identity. -/
 def contractL (j i : ℕ) (h : E) :
     IteratedGradient E (j + i) →L[ℝ] IteratedGradient E j :=
   applyL j i (fun _ => h)
 
-/-- Evaluating the `i` outermost slots on a constant direction tuple is `contractL`. -/
+/-- Evaluating the {lean}`i` outermost slots on a constant direction tuple is {name}`contractL`. -/
 @[simp]
 theorem applyL_const (j i : ℕ) (h : E) :
     applyL j i (fun _ => h) = contractL j i h :=
@@ -157,7 +166,7 @@ theorem contractL_succ (j i : ℕ) (h : E) :
       (ContinuousLinearMap.apply ℝ (IteratedGradient E (j + i)) h) :=
   (rfl)
 
-/-- Contracting a single outermost slot is evaluation at `h`. -/
+/-- Contracting a single outermost slot is evaluation at {lean}`h`. -/
 theorem contractL_one (j : ℕ) (h : E) :
     contractL j 1 h = ContinuousLinearMap.apply ℝ (IteratedGradient E j) h := by
   rw [contractL_succ, contractL_zero]
@@ -174,7 +183,7 @@ theorem norm_contractL_le (j i : ℕ) (h : E) :
     ‖contractL j i h‖ ≤ ‖h‖ ^ i :=
   (norm_applyL_le j i (fun _ => h)).trans_eq (by simp)
 
-/-- Scaling the direction scales a contraction of `i` slots by the `i`th power. -/
+/-- Scaling the direction scales a contraction of {lean}`i` slots by the {lean}`i`th power. -/
 theorem contractL_smul_direction (j i : ℕ) (a : ℝ) (h : E) :
     contractL j i (a • h) = a ^ i • contractL j i h := by
   induction i with
@@ -194,8 +203,8 @@ open scoped InnerProductSpace
 section
 variable (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- Linear isometric embedding of `IteratedGradient E j` into `E [×(j + 1)]→L[ℝ] ℝ`, without
-assuming completeness of `E`. -/
+/-- Linear isometric embedding of {lean}`IteratedGradient E j` into {lean}`E [×(j + 1)]→L[ℝ] ℝ`,
+without assuming completeness of {lean}`E`. -/
 def toContinuousMultilinearMap :
     (j : ℕ) → IteratedGradient E j →ₗᵢ[ℝ] (E [×(j + 1)]→L[ℝ] ℝ)
   | 0 => (continuousMultilinearCurryFin1 ℝ E ℝ).symm.toLinearIsometry.comp
@@ -206,16 +215,17 @@ def toContinuousMultilinearMap :
 
 end
 
-/-- At index `0`, `toContinuousMultilinearMap` is the Riesz isometry composed with `Fin 1`
-uncurrying. -/
+/-- At index $`0`, {name}`toContinuousMultilinearMap` is the Riesz isometry composed with
+{lean}`Fin 1` uncurrying. -/
 theorem toContinuousMultilinearMap_zero :
     toContinuousMultilinearMap E 0 =
       (continuousMultilinearCurryFin1 ℝ E ℝ).symm.toLinearIsometry.comp
         (InnerProductSpace.toDualMap ℝ E) :=
   (rfl)
 
-/-- Unfolding `toContinuousMultilinearMap` at a successor index curries `m 0` into `G` and
-applies `toContinuousMultilinearMap E j` to the remaining directions `Fin.tail m`. -/
+/-- Unfolding {name}`toContinuousMultilinearMap` at a successor index curries {lean}`m 0` into
+{lean}`G` and applies {lean}`toContinuousMultilinearMap E j` to the remaining directions
+{lean}`Fin.tail m`. -/
 theorem toContinuousMultilinearMap_succ_apply (j : ℕ) (G : IteratedGradient E (j + 1))
     (m : Fin (j + 1 + 1) → E) :
     toContinuousMultilinearMap E (j + 1) G m =
@@ -223,8 +233,8 @@ theorem toContinuousMultilinearMap_succ_apply (j : ℕ) (G : IteratedGradient E 
   simp [toContinuousMultilinearMap, continuousMultilinearCurryLeftEquiv_symm_apply,
     LinearIsometry.postcomp]
 
-/-- Contract every outer slot at `h` and pair the remaining vector with `h`. Since an
-iterated gradient of index `j` has derivative order `j + 1`, this uses `j + 1` directions. -/
+/-- Contract every outer slot at $`h` and pair the remaining vector with $`h`. Since an iterated
+gradient of index {lean}`j` has derivative order $`j + 1`, this uses $`j + 1` directions. -/
 def fullContractL : (j : ℕ) → E → IteratedGradient E j →L[ℝ] ℝ
   | 0, h => innerSL ℝ h
   | j + 1, h => (fullContractL j h).comp
@@ -272,7 +282,7 @@ theorem fullContractL_zero_direction (j : ℕ) :
   simpa using fullContractL_smul_direction j 0 (0 : E)
 
 /-- The absolute value of a full contraction is bounded by the field norm times the
-`(j + 1)`st power of the direction's norm. -/
+$`(j + 1)`st power of the direction's norm. -/
 theorem norm_fullContractL_apply_le (j : ℕ) (h : E) (G : IteratedGradient E j) :
     ‖fullContractL j h G‖ ≤ ‖G‖ * ‖h‖ ^ (j + 1) := by
   induction j with
@@ -286,14 +296,16 @@ theorem norm_fullContractL_apply_le (j : ℕ) (h : E) (G : IteratedGradient E j)
           mul_le_mul_of_nonneg_right (G.le_opNorm h) (by positivity)
         _ = ‖G‖ * ‖h‖ ^ (j + 1 + 1) := by rw [pow_succ]; ring
 
-/-- The operator norm of full contraction is bounded by `‖h‖ ^ (j + 1)`. -/
+/-- The operator norm of full contraction is bounded by $`\|h\|^{j + 1}`. -/
 theorem norm_fullContractL_le (j : ℕ) (h : E) :
     ‖fullContractL j h‖ ≤ ‖h‖ ^ (j + 1) := by
   apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
   intro G
   exact (norm_fullContractL_apply_le j h G).trans_eq (mul_comm _ _)
 
-/-- `fullContractL j` depends smoothly (`C^n` for every `n : ℕ∞ω`) on the direction vector. -/
+/-- {name (full := TauCeti.IteratedGradient.fullContractL)}`fullContractL` $`j` depends smoothly
+($`C^n` for every {lean}`n : ℕ∞ω`) on the direction vector.
+-/
 theorem contDiff_fullContractL {n : ℕ∞ω} : ∀ j : ℕ, ContDiff ℝ n (fullContractL (E := E) j)
   | 0 => by rw [funext fullContractL_zero]; exact (innerSL ℝ (E := E)).contDiff
   | j + 1 => by
@@ -302,8 +314,9 @@ theorem contDiff_fullContractL {n : ℕ∞ω} : ∀ j : ℕ, ContDiff ℝ n (ful
         ((E →L[ℝ] IteratedGradient E j) →L[ℝ] IteratedGradient E j) _ _ _ _ _ n
         (ContinuousLinearMap.apply ℝ (E' := E) (IteratedGradient E j))
 
-/-- On any Hilbert space, full contraction of `iteratedGradientChain f j x` along `h` agrees with
-`iteratedFDerivAlong ℝ (List.replicate (j + 1) h) f x` whenever `f` is `C^{j+1}` at `x`. -/
+/-- On any Hilbert space, full contraction of {lean}`iteratedGradientChain f j x` along {lean}`h`
+agrees with {lean}`iteratedFDerivAlong ℝ (List.replicate (j + 1) h) f x` whenever {lean}`f` is
+$`C^{j+1}` at {lean}`x`. -/
 theorem fullContractL_iteratedGradientChain_eq_iteratedFDerivAlong [CompleteSpace E] :
     ∀ (j : ℕ) {f : E → ℝ} {x : E}, ContDiffAt ℝ (j + 1) f x → ∀ h : E,
       fullContractL j h (iteratedGradientChain f j x) =

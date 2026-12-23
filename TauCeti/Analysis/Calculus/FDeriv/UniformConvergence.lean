@@ -10,16 +10,18 @@ public import Mathlib.Analysis.Calculus.FDeriv.Congr
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Analysis.Normed.Operator.Bilinear
 public import Mathlib.Topology.UniformSpace.UniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform derivative convergence after composition
 
-Uniform derivative convergence remains uniform after composition with a fixed differentiable
-map whose derivative is bounded on the set in question. A right inverse gives the identity
-as limiting derivative. Uniform convergence of the derivatives also survives multiplication
-by a fixed scalar function bounded with bounded derivative on the set, provided the values also
-converge uniformly, by the product rule (`TendstoUniformlyOn.fderiv_smul`). No completeness is
-required.
+Uniform derivative convergence remains uniform after composition with a fixed differentiable map
+whose derivative is bounded on the set in question. A right inverse gives the identity as limiting
+derivative. Uniform convergence of the derivatives also survives multiplication by a fixed scalar
+function bounded with bounded derivative on the set, provided the values also converge uniformly, by
+the product rule ({forward}`TendstoUniformlyOn.fderiv_smul`). No completeness is required.
 
 ## References
 
@@ -62,9 +64,9 @@ theorem TendstoUniformlyOn.fderiv_comp
       exact (hB x hx).trans ((le_max_left _ _).trans (le_add_of_nonneg_right zero_le_one))
     _ < ε := (lt_div_iff₀ hden).mp hd
 
-/-- If values and derivatives converge uniformly on `K`, then after multiplying by a fixed scalar
-function `c`, bounded with bounded derivative on `K`, the derivatives still converge uniformly, to
-the derivative of `c • f` given by the product rule. -/
+/-- If values and derivatives converge uniformly on {lean}`K`, then after multiplying by a fixed
+scalar function {lean}`c`, bounded with bounded derivative on {lean}`K`, the derivatives still
+converge uniformly, to the derivative of $`c \cdot f` given by the product rule. -/
 theorem TendstoUniformlyOn.fderiv_smul
     {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]

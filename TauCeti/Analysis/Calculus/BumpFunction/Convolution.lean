@@ -18,69 +18,78 @@ import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.Bochner.Convergence
 import TauCeti.MeasureTheory.Measure.Haar.Unimodular
 import TauCeti.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform approximation by normalized bumps
 
-Convolution with normalized smooth bumps whose radii tend to zero approximates uniformly
-continuous Banach-valued functions uniformly. On a set `s`, uniform continuity on a fixed
-thickening of `s` suffices, with no measurability assumption elsewhere. On a compact set,
-continuity on a neighbourhood suffices
-(`ContDiffBump.tendstoUniformlyOn_normed_convolution_of_continuousOn`).
-For uniformly continuous functions, this upgrades the pointwise convergence of Mathlib's
-`ContDiffBump.convolution_tendsto_right_of_continuous` to uniform convergence, and allows
-simultaneous approximation of the derivatives of a compactly supported smooth function.
-For translation-invariant measures, mollifying a locally integrable function gives a smooth one
-(`ContDiffBump.contDiff_normed_convolution`); for a function locally integrable on an open set,
-the mollification is smooth at every point whose closed ball of radius `ρ.rOut` lies in the set
-(`ContDiffBump.contDiffAt_normed_convolution`).
-Normalized-bump convolution also preserves an almost-everywhere bound on a function
-(`ContDiffBump.norm_normed_convolution_le`), and the increments of the mollification of a bounded
-function are controlled by the `L¹` modulus of continuity of the bump
-(`ContDiffBump.norm_normed_convolution_add_sub_le`). It also preserves almost-everywhere
-membership in a closed convex set (`ContDiffBump.normed_convolution_mem_of_convex`) and the
-Lipschitz constant of a function, since it averages the differences of translates
-(`ContDiffBump.dist_normed_convolution_le_of_dist_sub_le`).
-For `K`-Lipschitz data, the pointwise approximation error is at most `K * ρ.rOut`
-(`LipschitzWith.dist_normed_convolution_le`).
-The convolution at a point only reads the function on the ball of radius `ρ.rOut` around it
-(`ContDiffBump.normed_convolution_eq_of_eqOn`), so it commutes with every available derivative
-of a `C^N` function whenever open sets are measurable, with no support or growth condition
-(`ContDiffBump.iteratedFDeriv_normed_convolution`).
+Convolution with normalized smooth bumps whose radii tend to zero approximates uniformly continuous
+Banach-valued functions uniformly. On a set $`s`, uniform continuity on a fixed thickening of $`s`
+suffices, with no measurability assumption elsewhere. On a compact set, continuity on a
+neighbourhood suffices
+({forward}`ContDiffBump.tendstoUniformlyOn_normed_convolution_of_continuousOn`). For uniformly
+continuous functions, this upgrades the pointwise convergence of Mathlib's
+{name}`ContDiffBump.convolution_tendsto_right_of_continuous` to uniform convergence, and allows
+simultaneous approximation of the derivatives of a compactly supported smooth function. For
+translation-invariant measures, mollifying a locally integrable function gives a smooth one
+({forward}`ContDiffBump.contDiff_normed_convolution`); for a function locally integrable on an open
+set, the mollification is smooth at every point whose closed ball of radius
+$`\operatorname{rOut}(\rho)` lies in the set
+({forward}`ContDiffBump.contDiffAt_normed_convolution`). Normalized-bump convolution also preserves
+an almost-everywhere bound on a function ({forward}`ContDiffBump.norm_normed_convolution_le`), and
+the increments of the mollification of a bounded function are controlled by the $`L^1` modulus of
+continuity of the bump ({forward}`ContDiffBump.norm_normed_convolution_add_sub_le`). It also
+preserves almost-everywhere membership in a closed convex set
+({forward}`ContDiffBump.normed_convolution_mem_of_convex`) and the Lipschitz constant of a function,
+since it averages the differences of translates
+({forward}`ContDiffBump.dist_normed_convolution_le_of_dist_sub_le`). For $`K`-Lipschitz data, the
+pointwise approximation error is at most $`K \cdot \operatorname{rOut}(\rho)`
+({forward}`LipschitzWith.dist_normed_convolution_le`). The convolution at a point only reads the
+function on the ball of radius $`\operatorname{rOut}(\rho)` around it
+({forward}`ContDiffBump.normed_convolution_eq_of_eqOn`), so it commutes with every available
+derivative of a $`C^N` function whenever open sets are measurable, with no support or growth
+condition ({forward}`ContDiffBump.iteratedFDeriv_normed_convolution`).
 
 Integrals against the mollifications of a uniformly continuous function converge, along any filter
 of bump indices with radii tending to zero, to the integral against the function
-(`ContDiffBump.tendsto_integral_normed_convolution_smul`).
+({forward}`ContDiffBump.tendsto_integral_normed_convolution_smul`).
 
-A measure `ν` on an open set `Ω`, finite on compact sets, is mollified to the smooth functions
-`x ↦ ∫ ρ (x - t) dν(t)`. By Fubini, pairing such a mollification with a continuous `g` of compact
-support is pairing `ν` with `ρ ⋆ g`
-(`ContDiffBump.integral_integral_normed_sub_smul_eq_integral_normed_convolution`), so as the bumps
-shrink the mollified measures converge to `ν` against every such `g` with support in `Ω`
-(`ContDiffBump.tendsto_integral_integral_normed_sub_smul`): they converge vaguely.
+A measure $`\nu` on an open set $`\Omega`, finite on compact sets, is mollified to the smooth
+functions $`x \mapsto \int \rho(x - t)\, d\nu(t)`. By Fubini, pairing such a mollification with a
+continuous $`g` of compact support is pairing $`\nu` with $`\rho \star g`
+({forward}`ContDiffBump.integral_integral_normed_sub_smul_eq_integral_normed_convolution`), so as
+the bumps shrink the mollified measures converge to $`\nu` against every such $`g` with support in
+$`\Omega` ({forward}`ContDiffBump.tendsto_integral_integral_normed_sub_smul`): they converge
+vaguely.
 
 Along an arbitrary filter of bump indices, convolution with normalized bumps also converges
 uniformly on a neighbourhood filter of a point of continuity of the function, and averages
-`∫ ρ_i (c - t) • g t dt` of an almost-everywhere strongly measurable function `g` tend to `g c`
-at every point `c` of continuity (`ContDiffBump.tendsto_integral_normed_sub_smul`). Integrating
-a function `H` on a product `X × G` against normalized bumps in the second variable tends to the
-integral of `H (·, 0)` when `H` is continuous on `X × ball 0 δ` for some `δ > 0` and, on that
-tube, vanishes outside `K × G` for a compact set `K` of finite measure
-(`ContDiffBump.tendsto_integral_prod_normed_smul`).
+$`\int \rho_i(c - t) \bullet g(t)\, dt` of an almost-everywhere strongly measurable function $`g`
+tend to $`g(c)` at every point $`c` of continuity
+({forward}`ContDiffBump.tendsto_integral_normed_sub_smul`). Integrating a function $`H` on a product
+$`X \times G` against normalized bumps in the second variable tends to the integral of
+$`H (\cdot, 0)` when $`H` is continuous on $`X \times \operatorname{ball}(0, \delta)` for some
+$`\delta > 0` and, on that tube, vanishes outside $`K \times G` for a compact set $`K` of finite
+measure ({forward}`ContDiffBump.tendsto_integral_prod_normed_smul`).
 
-The file also bounds the topological support of `ρ.normed μ ⋆ g` by the Minkowski sum
-`closedBall 0 ρ.rOut + tsupport g`, which for compactly supported `g` is the closed
-`ρ.rOut`-thickening of `tsupport g` (`ContDiffBump.tsupport_normed_convolution_subset_cthickening`),
-and provides the standard shrinking sequence of bumps
-`ContDiffBump.shrinking`, of radii `R / (n + 1)` and `R / (2 * (n + 1))`. These bumps are all
-rescalings of the first one (`ContDiffBump.shrinking_apply_eq`), so integrals against their
-normalized forms reduce to one kernel (`ContDiffBump.integral_shrinking_normed_smul`).
-For a compactly supported function, the entire sequence of convolutions can be supported in
-one compact subset of any prescribed neighbourhood of its support
-(`HasCompactSupport.exists_shrinking_normed_convolution_tsupport_subset`).
-Mollifying a continuous function `h` with `‖h‖ ≤ M` along these bumps approximates it in `L¹` of
-any finite measure by smooth functions with `‖ψ‖ ≤ M`, supported in a given closed thickening of
-the support of `h` (`Continuous.exists_contDiff_norm_le_lintegral_sub_le`).
+The file also bounds the topological support of $`\operatorname{normed}(\rho, \mu) \star g` by the
+Minkowski sum
+$`\operatorname{closedBall}(0, \operatorname{rOut}(\rho)) + \operatorname{tsupport}(g)`, which for
+compactly supported $`g` is the closed $`\operatorname{rOut}(\rho)`-thickening of
+$`\operatorname{tsupport}(g)`
+({forward}`ContDiffBump.tsupport_normed_convolution_subset_cthickening`), and provides the standard
+shrinking sequence of bumps {forward}`ContDiffBump.shrinking`, of radii $`R / (n + 1)` and
+$`R / (2 \cdot (n + 1))`. These bumps are all rescalings of the first one
+({forward}`ContDiffBump.shrinking_apply_eq`), so integrals against their normalized forms reduce to
+one kernel ({forward}`ContDiffBump.integral_shrinking_normed_smul`). For a compactly supported
+function, the entire sequence of convolutions can be supported in one compact subset of any
+prescribed neighbourhood of its support
+({forward}`HasCompactSupport.exists_shrinking_normed_convolution_tsupport_subset`). Mollifying a
+continuous function $`h` with $`\|h\| \le M` along these bumps approximates it in $`L^1` of any
+finite measure by smooth functions with $`\|\psi\| \le M`, supported in a given closed thickening of
+the support of $`h` ({forward}`Continuous.exists_contDiff_norm_le_lintegral_sub_le`).
 
 ## References
 
@@ -99,7 +108,7 @@ section Shrinking
 
 variable {X : Type*} {c : X} {R : ℝ}
 
-/-- The bumps of outer radius `R / (n + 1)` and inner radius half of that. Their radii shrink to
+/-- The bumps of outer radius $`R / (n + 1)` and inner radius half of that. Their radii shrink to
 zero while the outer radius stays twice the inner one, as Lebesgue differentiation along
 normalized bump convolutions requires. -/
 noncomputable def shrinking (hR : 0 < R) (n : ℕ) : ContDiffBump c where
@@ -108,38 +117,39 @@ noncomputable def shrinking (hR : 0 < R) (n : ℕ) : ContDiffBump c where
   rIn_pos := by positivity
   rIn_lt_rOut := div_lt_div_of_pos_left hR (by positivity) (by linarith)
 
-/-- The inner radius of `ContDiffBump.shrinking`. -/
+/-- The inner radius of {name}`ContDiffBump.shrinking`. -/
 @[simp]
 theorem rIn_shrinking (hR : 0 < R) (n : ℕ) :
     (shrinking hR n : ContDiffBump c).rIn = R / (2 * (n + 1)) :=
   (rfl)
 
-/-- The outer radius of `ContDiffBump.shrinking`. -/
+/-- The outer radius of {name}`ContDiffBump.shrinking`. -/
 @[simp]
 theorem rOut_shrinking (hR : 0 < R) (n : ℕ) :
     (shrinking hR n : ContDiffBump c).rOut = R / (n + 1) :=
   (rfl)
 
-/-- The outer radius of `ContDiffBump.shrinking` is at most `R`. -/
+/-- The outer radius of {name}`ContDiffBump.shrinking` is at most {lean}`R`. -/
 theorem rOut_shrinking_le (hR : 0 < R) (n : ℕ) :
     (shrinking hR n : ContDiffBump c).rOut ≤ R := by
   rw [rOut_shrinking]
   exact div_le_self hR.le (by simp)
 
-/-- The outer radius of `ContDiffBump.shrinking` is twice its inner radius. -/
+/-- The outer radius of {name}`ContDiffBump.shrinking` is twice its inner radius. -/
 theorem rOut_shrinking_eq_two_mul_rIn (hR : 0 < R) (n : ℕ) :
     (shrinking hR n : ContDiffBump c).rOut = 2 * (shrinking hR n : ContDiffBump c).rIn := by
   simp only [rOut_shrinking, rIn_shrinking]
   field_simp
 
-/-- The radii of `ContDiffBump.shrinking` tend to zero. -/
+/-- The radii of {name}`ContDiffBump.shrinking` tend to zero. -/
 theorem tendsto_rOut_shrinking (hR : 0 < R) :
     Tendsto (fun n : ℕ => (shrinking hR n : ContDiffBump c).rOut) atTop (𝓝 0) := by
   simp only [rOut_shrinking]
   exact tendsto_const_nhds.div_atTop (tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds)
 
-/-- Subtracting a point of the support of a normalized bump centred at `0` moves a point by at most
-`ρ.rOut`, so a point of `s` stays in the closed `ρ.rOut`-thickening of `s`. -/
+/-- Subtracting a point of the support of a normalized bump centred at $`0` moves a point by at most
+{lean}`ρ.rOut`, so a point of {lean}`s` stays in the closed {lean}`ρ.rOut`-thickening of {lean}`s`.
+-/
 theorem sub_mem_cthickening_of_mem_tsupport_normed {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] [HasContDiffBump G] [MeasurableSpace G] {μ : Measure G}
     (ρ : ContDiffBump (0 : G)) {s : Set G} {x t : G} (hx : x ∈ s)
@@ -148,8 +158,9 @@ theorem sub_mem_cthickening_of_mem_tsupport_normed {G : Type*} [NormedAddCommGro
   rw [dist_eq_norm, sub_sub_cancel_left, norm_neg]
   exact mem_closedBall_zero_iff.1 (ρ.tsupport_normed_subset μ ht)
 
-/-- Given a neighbourhood `Ω` of a compact set `K`, there is a shrinking sequence of bumps
-with `x - tsupport ((φ n).normed μ)` inside `Ω` for every `x ∈ K` and every `n`. -/
+/-- Given a neighbourhood {lean}`Ω` of a compact set {lean}`K`, there is a shrinking sequence of
+bumps with $`x - \operatorname{tsupport}(\operatorname{normed}(\varphi(n), \mu))` inside {lean}`Ω`
+for every $`x \in K` and every $`n`. -/
 theorem exists_seq_sub_tsupport_subset {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [HasContDiffBump E] [MeasurableSpace E] {μ : Measure E} {K Ω : Set E}
     (hK : IsCompact K) (hΩ : Ω ∈ 𝓝ˢ K) :
@@ -161,8 +172,8 @@ theorem exists_seq_sub_tsupport_subset {E : Type*} [NormedAddCommGroup E] [Norme
   exact hδΩ (cthickening_mono (rOut_shrinking_le hδ n) _
     ((shrinking hδ n).sub_mem_cthickening_of_mem_tsupport_normed hx hy))
 
-/-- `ContDiffBump.shrinking hR n` is `ContDiffBump.shrinking hR 0` rescaled by the factor `n + 1`,
-so all the bumps of the sequence are rescalings of one kernel. -/
+/-- {lean}`ContDiffBump.shrinking hR n` is {lean}`ContDiffBump.shrinking hR 0` rescaled by the
+factor $`n + 1`, so all the bumps of the sequence are rescalings of one kernel. -/
 theorem shrinking_apply_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [HasContDiffBump E] (hR : 0 < R) (n : ℕ) (x : E) :
     (shrinking hR n : ContDiffBump (0 : E)) x =
@@ -174,8 +185,9 @@ theorem shrinking_apply_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
   field_simp
   norm_num
 
-/-- Integrating against the normalized bump `ContDiffBump.shrinking hR n` is integrating against
-the normalized bump `ContDiffBump.shrinking hR 0` after rescaling the variable by `(n + 1)⁻¹`. -/
+/-- Integrating against the normalized bump {lean}`ContDiffBump.shrinking hR n` is integrating
+against the normalized bump {lean}`ContDiffBump.shrinking hR 0` after rescaling the variable by
+$`(n + 1)^{-1}`. -/
 theorem integral_shrinking_normed_smul {G F : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [FiniteDimensional ℝ G] [MeasurableSpace G] [BorelSpace G] {μ : Measure G} [μ.IsAddHaarMeasure]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (hR : 0 < R) (n : ℕ) (f : G → F) :
@@ -197,8 +209,8 @@ section Local
 variable {G F : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [HasContDiffBump G]
   [MeasurableSpace G] {μ : Measure G} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The normalized-bump convolution of `g` at `x` only depends on the values of `g` on the ball
-of radius `ρ.rOut` around `x`. -/
+/-- The normalized-bump convolution of $`g` at {lean}`x` only depends on the values of $`g` on the
+ball of radius {lean}`ρ.rOut` around {lean}`x`. -/
 theorem normed_convolution_eq_of_eqOn (ρ : ContDiffBump (0 : G)) {g₁ g₂ : G → F} {x : G}
     (h : Set.EqOn g₁ g₂ (ball x ρ.rOut)) :
     (ρ.normed μ ⋆[lsmul ℝ ℝ, μ] g₁) x = (ρ.normed μ ⋆[lsmul ℝ ℝ, μ] g₂) x := by
@@ -209,8 +221,9 @@ theorem normed_convolution_eq_of_eqOn (ρ : ContDiffBump (0 : G)) {g₁ g₂ : G
   · rw [h (by simpa [dist_eq_norm] using ρ.support_normed_subset μ ht)]
 
 /-- Convolution with a nonnegative normalized bump averages the differences of translates: if
-`dist (g (x - t)) (g (y - t)) ≤ B` for every `t` in the support `ball 0 ρ.rOut` of the bump, then
-the convolutions at `x` and `y` are within `B` of each other. -/
+$`\operatorname{dist} (g (x - t)) (g (y - t)) \le B` for every $`t` in the support
+{lean}`ball 0 ρ.rOut` of the bump, then the convolutions at {lean}`x` and {lean}`y` are within
+{lean}`B` of each other. -/
 theorem dist_normed_convolution_le_of_dist_sub_le [OpensMeasurableSpace G]
     [SecondCountableTopologyEither G F] {g : G → F} (hg : Continuous g)
     (ρ : ContDiffBump (0 : G)) {x y : G} {B : ℝ}
@@ -238,8 +251,9 @@ theorem tsupport_normed_convolution_subset (ρ : ContDiffBump (0 : G)) :
       (Set.add_subset_add ((ρ.support_normed_subset μ).trans ball_subset_closedBall) subset_closure)
   · exact (isClosed_tsupport g).add_left_of_isCompact (isCompact_closedBall _ _)
 
-/-- For `g` with compact support, the support of a normalized-bump convolution `ρ.normed μ ⋆ g`
-lies in the closed `ρ.rOut`-thickening of the support of `g`. -/
+/-- For {lean}`g` with compact support, the support of a normalized-bump convolution
+$`\operatorname{normed}(\rho, \mu) \star g` lies in the closed {lean}`ρ.rOut`-thickening of the
+support of {lean}`g`. -/
 theorem tsupport_normed_convolution_subset_cthickening (ρ : ContDiffBump (0 : G))
     (hg : HasCompactSupport g) :
     tsupport (ρ.normed μ ⋆[lsmul ℝ ℝ, μ] g) ⊆ cthickening ρ.rOut (tsupport g) := by
@@ -257,9 +271,10 @@ theorem _root_.HasCompactSupport.exists_shrinking_normed_convolution_tsupport_su
   exact ((shrinking hδ n).tsupport_normed_convolution_subset_cthickening hg).trans
     (cthickening_mono (rOut_shrinking_le hδ n) _)
 
-/-- Every available Fréchet derivative of a `C^N` function commutes with normalized-bump
-convolution: `Dᵏ (ρ ⋆ f) = ρ ⋆ Dᵏ f` for `k ≤ N`. The kernel has compact support, so this
-holds whenever open sets are measurable, without a support or growth condition on `f`. -/
+/-- Every available Fréchet derivative of a $`C^N` function commutes with normalized-bump
+convolution: $`D^k(\rho \star f) = \rho \star D^k f` for $`k \le N`. The kernel has compact support,
+so this holds whenever open sets are measurable, without a support or growth condition on {lean}`f`.
+-/
 theorem iteratedFDeriv_normed_convolution [OpensMeasurableSpace G]
     {f : G → F} {N : WithTop ℕ∞} {k : ℕ} (hf : ContDiff ℝ N f) (ρ : ContDiffBump (0 : G))
     (hk : (k : WithTop ℕ∞) ≤ N) :
@@ -290,9 +305,9 @@ theorem contDiff_normed_convolution [μ.IsAddLeftInvariant] (ρ : ContDiffBump (
   have : μ.IsNegInvariant := Measure.isNegInvariant_of_isAddRightInvariant μ
   exact (ρ.hasCompactSupport_normed' μ).contDiff_convolution_left (lsmul ℝ ℝ) ρ.contDiff_normed hg
 
-/-- Mollification smooths a function that is only locally integrable on an open set `U`, at every
-point `x` whose closed ball of radius `ρ.rOut` lies in `U`: near `x` the mollification only reads
-the function on a compact subset of `U`. -/
+/-- Mollification smooths a function that is only locally integrable on an open set {lean}`U`, at
+every point {lean}`x` whose closed ball of radius {lean}`ρ.rOut` lies in {lean}`U`: near {lean}`x`
+the mollification only reads the function on a compact subset of {lean}`U`. -/
 theorem contDiffAt_normed_convolution [μ.IsAddLeftInvariant] (ρ : ContDiffBump (0 : G))
     {U : Set G} (hU : IsOpen U) (hg : LocallyIntegrableOn g U μ) {x : G}
     (hx : closedBall x ρ.rOut ⊆ U) {n : ℕ∞} :
@@ -308,9 +323,10 @@ theorem contDiffAt_normed_convolution [μ.IsAddLeftInvariant] (ρ : ContDiffBump
   exact ball_subset_closedBall <|
     ball_subset_ball' (by linarith : ρ.rOut + dist y x ≤ δ + ρ.rOut) hz
 
-/-- On a product `X × G`, multiplying a function `H` that is continuous on `X × ball 0 δ` and
-vanishes there outside `k × G` (with `k` compact) by a normalized bump of outer radius below `δ` in
-the second coordinate yields an integrable function on `X × G`. -/
+/-- On a product $`X \times G`, multiplying a function {lean}`H` that is continuous on
+{lean}`X × ball 0 δ` and vanishes there outside $`k \times G` (with {lean}`k` compact) by a
+normalized bump of outer radius below {lean}`δ` in the second coordinate yields an integrable
+function on $`X \times G`. -/
 private theorem integrable_prod_normed_smul [IsLocallyFiniteMeasure μ] {X : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X] {ν : Measure X}
     [IsFiniteMeasureOnCompacts ν] {H : X × G → F} {k : Set X} (hk : IsCompact k)
@@ -342,8 +358,8 @@ theorem norm_normed_convolution_le (ρ : ContDiffBump (0 : G)) {M : ℝ} (hM : �
     TauCeti.norm_integral_kernel_smul_sub_le (μ := μ) ρ.integrable_normed
       ((μ.measurePreserving_sub_left x).quasiMeasurePreserving.ae hM)
 
-/-- Translating a normalized bump with Lipschitz constant `L` by `h` changes it in `L¹` by at most
-`L ‖h‖ μ(B(0, rOut + ‖h‖))`. -/
+/-- Translating a normalized bump with Lipschitz constant {lean}`L` by {lean}`h` changes it in
+$`L^1` by at most $`L \|h\| \mu(B(0, \operatorname{rOut} + \|h\|))`. -/
 theorem integral_norm_normed_add_sub_le (φ : ContDiffBump (0 : G)) {L : ℝ≥0}
     (hL : LipschitzWith L (φ.normed μ)) (h : G) :
     ∫ y, ‖φ.normed μ (y + h) - φ.normed μ y‖ ∂μ ≤
@@ -375,8 +391,9 @@ theorem integral_norm_normed_add_sub_le (φ : ContDiffBump (0 : G)) {L : ℝ≥0
     _ = L * ‖h‖ * μ.real (ball (0 : G) (φ.rOut + ‖h‖)) := by
         rw [integral_indicator_const _ measurableSet_ball, smul_eq_mul, mul_comm]
 
-/-- Mollifying a function bounded by `Λ` with a normalized bump of Lipschitz constant `L` changes
-it under a translation by `h` by at most `Λ L ‖h‖ μ(B(0, rOut + ‖h‖))`. -/
+/-- Mollifying a function bounded by {lean}`Λ` with a normalized bump of Lipschitz constant
+{lean}`L` changes it under a translation by {lean}`h` by at most
+$`\Lambda L \|h\| \mu(B(0, \operatorname{rOut} + \|h\|))`. -/
 theorem norm_normed_convolution_add_sub_le (φ : ContDiffBump (0 : G)) {L : ℝ≥0}
     (hL : LipschitzWith L (φ.normed μ)) (hg : AEStronglyMeasurable g μ) {Λ : ℝ≥0}
     (hgΛ : ∀ᵐ y ∂μ, ‖g y‖ ≤ Λ) (x h : G) :
@@ -398,9 +415,10 @@ theorem norm_normed_convolution_add_sub_le (φ : ContDiffBump (0 : G)) {L : ℝ�
 
 variable [CompleteSpace F]
 
-/-- Averages against normalized bumps `ρ i` of outer radii tending to `0`, centred at `c`,
-recover the value at `c` of an almost-everywhere strongly measurable function continuous at `c`:
-`∫ (ρ i).normed μ (c - t) • g t dt → g c`. -/
+/-- Averages against normalized bumps $`\rho i` of outer radii tending to $`0`, centred at
+{lean}`c`, recover the value at {lean}`c` of an almost-everywhere strongly measurable function
+continuous at {lean}`c`:
+$`\int \operatorname{normed}(\rho(i), \mu)(c - t) \bullet g(t)\, dt \to g(c)`. -/
 theorem tendsto_integral_normed_sub_smul {ι : Type*} {l : Filter ι}
     {ρ : ι → ContDiffBump (0 : G)} (hρ : Tendsto (fun i ↦ (ρ i).rOut) l (𝓝 0))
     (hmg : AEStronglyMeasurable g μ) {c : G} (hc : ContinuousAt g c) :
@@ -410,9 +428,9 @@ theorem tendsto_integral_normed_sub_smul {ι : Type*} {l : Filter ι}
     tendsto_const_nhds
   simpa [convolution_eq_swap] using this
 
-/-- Normalized bumps of shrinking radius approximate a function uniformly on a set `s` when the
-function is uniformly continuous on a `δ`-neighbourhood of `s`. Only the values on that
-neighbourhood matter, so the function need not be continuous or measurable elsewhere. -/
+/-- Normalized bumps of shrinking radius approximate a function uniformly on a set {lean}`s` when
+the function is uniformly continuous on a {lean}`δ`-neighbourhood of {lean}`s`. Only the values on
+that neighbourhood matter, so the function need not be continuous or measurable elsewhere. -/
 theorem tendstoUniformlyOn_normed_convolution {ι : Type*} {l : Filter ι}
     {ρ : ι → ContDiffBump (0 : G)} (hρ : Tendsto (fun i => (ρ i).rOut) l (𝓝 0)) {s : Set G}
     {δ : ℝ} (hδ : 0 < δ) (hg : UniformContinuousOn g (thickening δ s)) :
@@ -437,8 +455,8 @@ theorem tendstoUniformlyOn_normed_convolution {ι : Type*} {l : Filter ι}
   exact (hgη y (mem_thickening_iff.2 ⟨x, hx, hyx.trans_le (min_le_right _ _)⟩) x
     (self_subset_thickening hδ s hx) (hyx.trans_le (min_le_left _ _))).le
 
-/-- Normalized bumps of shrinking radius approximate `g` uniformly on a compact set `K` if `g`
-is continuous on a neighbourhood `U` of `K`. -/
+/-- Normalized bumps of shrinking radius approximate {lean}`g` uniformly on a compact set {lean}`K`
+if {lean}`g` is continuous on a neighbourhood {lean}`U` of {lean}`K`. -/
 theorem tendstoUniformlyOn_normed_convolution_of_continuousOn {ι : Type*} {l : Filter ι}
     {ρ : ι → ContDiffBump (0 : G)} (hρ : Tendsto (fun i => (ρ i).rOut) l (𝓝 0)) {U K : Set G}
     (hK : IsCompact K) (hU : U ∈ 𝓝ˢ K) (hg : ContinuousOn g U) :
@@ -449,12 +467,12 @@ theorem tendstoUniformlyOn_normed_convolution_of_continuousOn {ι : Type*} {l : 
       (thickening_subset_cthickening δ K))
 
 omit [CompleteSpace F] in
-/-- **Normalized bumps in the second factor of a product.** Let `H : X × G → F` be continuous on
-`X × ball 0 δ` and vanish there for `x` outside a compact set of finite measure.
-Along any filter of normalized bumps
-`ρ i` with outer radii tending to `0`, `∫ (ρ i).normed μ y • H (x, y) d(x, y) → ∫ H (x, 0) dx`.
-Apply local uniform convergence at `0` to the function `g y = ∫ H (x, -y) dx`, which is
-continuous on the ball. No conditions on `H` outside the tube are needed. -/
+/-- *Normalized bumps in the second factor of a product.* Let $`H : X \times G \to F` be continuous
+on {lean}`X × ball 0 δ` and vanish there for $`x` outside a compact set of finite measure. Along any
+filter of normalized bumps $`\rho i` with outer radii tending to $`0`,
+$`\int \operatorname{normed}(\rho(i), \mu)(y) \bullet H(x, y)\, d(x, y) \to \int H(x, 0)\, dx`.
+Apply local uniform convergence at $`0` to the function $`g(y) = \int H(x, -y)\, dx`, which is
+continuous on the ball. No conditions on {lean}`H` outside the tube are needed. -/
 theorem tendsto_integral_prod_normed_smul {X ι : Type*} [TopologicalSpace X]
     [MeasurableSpace X] [OpensMeasurableSpace X] {ν : Measure X}
     {l : Filter ι} {ρ : ι → ContDiffBump (0 : G)}
@@ -509,9 +527,9 @@ theorem tendstoUniformly_normed_convolution {ι : Type*} {l : Filter ι}
   tendstoUniformlyOn_univ.1 <| tendstoUniformlyOn_normed_convolution hρ one_pos
     hg.uniformContinuousOn
 
-/-- As normalized bumps shrink to `0`, integrals against the mollifications of a uniformly
-continuous function `g` converge to the integral against `g`: `∫ (ρᵢ ⋆ g) w → ∫ g w` whenever `w`
-is integrable. -/
+/-- As normalized bumps shrink to $`0`, integrals against the mollifications of a uniformly
+continuous function {lean}`g` converge to the integral against {lean}`g`:
+$`\int (\rho_i \star g)\, w \to \int g\, w` whenever {lean}`w` is integrable. -/
 theorem tendsto_integral_normed_convolution_smul {H : Type*} [NormedAddCommGroup H]
     [NormedSpace ℝ H] [SMul F H] [IsBoundedSMul F H] (hg : UniformContinuous g) {ι : Type*}
     {l : Filter ι} {ρ : ι → ContDiffBump (0 : G)}
@@ -537,11 +555,12 @@ theorem tendsto_integral_normed_convolution_smul {H : Type*} [NormedAddCommGroup
     rw [dist_zero_right] at h
     exact h.trans (mul_le_of_le_one_left (norm_nonneg _) (hi x).le)
 
-/-- **Mollifying a measure is dual to mollifying a test function.** Let `ν` be a measure on an
-open set `Ω`, finite on compact sets, and `g` a continuous function with compact support whose
-closed `ρ.rOut`-neighbourhood lies in `Ω`. Then pairing the mollification
-`x ↦ ∫ ρ (x - t) dν(t)` of `ν` with `g` is pairing `ν` with the mollification `ρ ⋆ g`:
-`∫ (∫ ρ (x - t) dν(t)) • g x dx = ∫ (ρ ⋆ g) dν`. -/
+/-- *Mollifying a measure is dual to mollifying a test function.* Let {lean}`ν` be a measure on an
+open set {lean}`Ω`, finite on compact sets, and {lean}`g` a continuous function with compact support
+whose closed {lean}`ρ.rOut`-neighbourhood lies in {lean}`Ω`. Then pairing the mollification
+$`x \mapsto \int \rho(x - t)\, d\nu(t)` of {lean}`ν` with {lean}`g` is pairing {lean}`ν` with the
+mollification $`\rho \star g`:
+$`\int \left(\int \rho(x - t)\, d\nu(t)\right) \bullet g(x)\, dx = \int (\rho \star g)\, d\nu`. -/
 theorem integral_integral_normed_sub_smul_eq_integral_normed_convolution
     {Ω : TopologicalSpace.Opens G} {ν : Measure Ω} [IsFiniteMeasureOnCompacts ν]
     (hg : Continuous g) (hgc : HasCompactSupport g) (ρ : ContDiffBump (0 : G))
@@ -587,10 +606,11 @@ theorem integral_integral_normed_sub_smul_eq_integral_normed_convolution
         simp only
         rw [← neg_sub, ρ.normed_neg]
 
-/-- **Mollified measures converge vaguely.** Let `ν` be a measure on an open set `Ω`, finite on
-compact sets, and let `ρ i` be normalized bumps whose outer radii tend to `0`. The mollifications
-`x ↦ ∫ ρ i (x - t) dν(t)` of `ν` converge to `ν` against every continuous `g` with compact support
-in `Ω`: `∫ (∫ ρ i (x - t) dν(t)) • g x dx → ∫ g dν`. -/
+/-- *Mollified measures converge vaguely.* Let {lean}`ν` be a measure on an open set {lean}`Ω`,
+finite on compact sets, and let $`\rho i` be normalized bumps whose outer radii tend to $`0`. The
+mollifications $`x \mapsto \int \rho_i(x - t)\, d\nu(t)` of {lean}`ν` converge to {lean}`ν` against
+every continuous {lean}`g` with compact support in {lean}`Ω`:
+$`\int \left(\int \rho_i(x - t)\, d\nu(t)\right) \bullet g(x)\, dx \to \int g\, d\nu`. -/
 theorem tendsto_integral_integral_normed_sub_smul {Ω : TopologicalSpace.Opens G}
     {ν : Measure Ω} [IsFiniteMeasureOnCompacts ν] (hg : Continuous g) (hgc : HasCompactSupport g)
     (hgΩ : tsupport g ⊆ Ω) {ι : Type*} {l : Filter ι} {ρ : ι → ContDiffBump (0 : G)}
@@ -623,9 +643,11 @@ theorem tendsto_integral_integral_normed_sub_smul {Ω : TopologicalSpace.Opens G
       ((ρ i).tsupport_normed_convolution_subset_cthickening hgc h))
 
 /-- Normalized bumps of radius tending to zero along a filter approximate a function that is
-continuous at `x` uniformly on a neighbourhood filter of `x`. This upgrades Mathlib's joint
-convergence `ContDiffBump.convolution_tendsto_right` to the form needed for limit theorems of
-derivatives such as `hasFDerivAt_of_tendstoUniformlyOnFilter`. -/
+continuous at {lean}`x` uniformly on a neighbourhood filter of {lean}`x`. This upgrades Mathlib's
+joint convergence {name}`ContDiffBump.convolution_tendsto_right` to the form needed for limit
+theorems of derivatives such as
+{name (scope := "Mathlib.Analysis.Calculus.UniformLimitsDeriv")}`hasFDerivAt_of_tendstoUniformlyOnFilter`.
+-/
 theorem tendstoUniformlyOnFilter_normed_convolution {ι : Type*} {l : Filter ι} {x : G}
     {ρ : ι → ContDiffBump (0 : G)} (hρ : Tendsto (fun i => (ρ i).rOut) l (𝓝 0))
     (hgm : AEStronglyMeasurable g μ) (hgx : ContinuousAt g x) :
@@ -642,8 +664,8 @@ theorem tendstoUniformlyOnFilter_normed_convolution {ι : Type*} {l : Filter ι}
   simpa only [dist_comm] using (tendsto_order.1 hdist).2 ε hε
 
 /-- Mollifying a locally integrable function with values almost everywhere in a closed convex set
-`s` by a normalized bump keeps its values in `s`: the mollification at `x` is the mean of
-`g (x - ·)` for the probability measure with density `φ.normed μ`. -/
+{lean}`s` by a normalized bump keeps its values in {lean}`s`: the mollification at {lean}`x` is the
+mean of $`g (x - \cdot)` for the probability measure with density {lean}`φ.normed μ`. -/
 theorem normed_convolution_mem_of_convex (φ : ContDiffBump (0 : G)) {s : Set F}
     (hs : Convex ℝ s) (hsc : IsClosed s) (hg : LocallyIntegrable g μ) (hgs : ∀ᵐ x ∂μ, g x ∈ s)
     (x : G) : (φ.normed μ ⋆[lsmul ℝ ℝ, μ] g) x ∈ s := by
@@ -659,8 +681,8 @@ theorem normed_convolution_mem_of_convex (φ : ContDiffBump (0 : G)) {s : Set F}
   refine hs.integral_mem hsc hae ?_
   simpa only [φ.integrable_normedMeasure_iff, ConvolutionExistsAt, lsmul_apply] using hexists
 
-/-- Mollifying a locally integrable function with values almost everywhere in `[a, b]` by a
-normalized bump keeps its values in `[a, b]`. -/
+/-- Mollifying a locally integrable function with values almost everywhere in $`[a, b]` by a
+normalized bump keeps its values in $`[a, b]`. -/
 theorem normed_convolution_mem_Icc (φ : ContDiffBump (0 : G)) {w : G → ℝ} {a b : ℝ}
     (hw : LocallyIntegrable w μ) (hwab : ∀ᵐ x ∂μ, w x ∈ Set.Icc a b) (x : G) :
     (φ.normed μ ⋆[lsmul ℝ ℝ, μ] w) x ∈ Set.Icc a b :=
@@ -680,7 +702,7 @@ theorem LipschitzWith.normed_convolution {G F : Type*} [NormedAddCommGroup G]
   LipschitzWith.of_dist_le_mul fun x y ↦ ρ.dist_normed_convolution_le_of_dist_sub_le hg.continuous
     fun t _ ↦ by simpa only [dist_sub_right] using hg.dist_le_mul (x - t) (y - t)
 
-/-- A normalized bump of outer radius `r` changes a Lipschitz function by at most `K * r`. -/
+/-- A normalized bump of outer radius $`r` changes a Lipschitz function by at most $`K \cdot r`. -/
 theorem LipschitzWith.dist_normed_convolution_le {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [IsLocallyFiniteMeasure μ]
@@ -695,10 +717,11 @@ theorem LipschitzWith.dist_normed_convolution_le {E F : Type*}
   refine (hf.dist_le_mul (x - t) x).trans (mul_le_mul_of_nonneg_left ?_ K.coe_nonneg)
   simpa using (mem_ball.1 ht).le
 
-/-- **Smooth bounded approximation in `L¹`.** In `L¹` of a finite measure `ν`, a continuous
-function `h` with `‖h x‖ ≤ M` is approximated by smooth functions with `‖ψ x‖ ≤ M`, supported in
-any closed thickening of the support of `h`: its mollifications with the normalized bumps
-`ContDiffBump.shrinking` converge to it everywhere, hence in `L¹(ν)` by dominated convergence. -/
+/-- *Smooth bounded approximation in $`L^1`.* In $`L^1` of a finite measure {lean}`ν`, a continuous
+function {lean}`h` with $`\|h x\| \le M` is approximated by smooth functions with
+$`\|\psi x\| \le M`, supported in any closed thickening of the support of {lean}`h`: its
+mollifications with the normalized bumps {name}`ContDiffBump.shrinking` converge to it everywhere,
+hence in $`L^1(\nu)` by dominated convergence. -/
 theorem Continuous.exists_contDiff_norm_le_lintegral_sub_le {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E]
     [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {ν : Measure E}

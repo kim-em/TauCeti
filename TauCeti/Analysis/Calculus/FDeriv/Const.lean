@@ -7,14 +7,16 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Const
 
+set_option doc.verso true
+
 /-!
 # Derivatives of locally constant functions
 
 A derivative of a function constant near a point is zero. In particular, a family vanishing
 outside a fixed set for nearby parameters has zero parameter derivative outside that set.
 The derivative within any set vanishes outside the topological support, without a uniqueness
-assumption on derivatives within that set. Since the derivative of `f` vanishes outside the
-topological support of `f`, scaling it by a function equal to `1` on that support does not change
+assumption on derivatives within that set. Since the derivative of $`f` vanishes outside the
+topological support of $`f`, scaling it by a function equal to $`1` on that support does not change
 it. A function constant on an open set has vanishing first and second derivatives on that set.
 -/
 
@@ -43,9 +45,10 @@ theorem TauCeti.fderivWithin_of_notMem_tsupport (𝕜 : Type*) {E F : Type*}
   rw [(notMem_tsupport_iff_eventuallyEq.1 h).fderivWithin_eq_of_nhds]
   exact fderivWithin_const_apply _
 
-/-- Scaling a derivative of `f` by a function `χ` equal to `1` on the topological support of `f`
-does not change it, since the derivative vanishes off that support. Nothing is assumed of `χ`
-elsewhere, and it may take values in any monoid acting distributively on the codomain. -/
+/-- Scaling a derivative of {lean}`f` by a function {lean}`χ` equal to $`1` on the topological
+support of {lean}`f` does not change it, since the derivative vanishes off that support. Nothing is
+assumed of {lean}`χ` elsewhere, and it may take values in any monoid acting distributively on the
+codomain. -/
 theorem TauCeti.smul_fderiv_apply_eq_of_eqOn_one (𝕜 : Type*) {E F R : Type*}
     [NontriviallyNormedField 𝕜]
     [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]

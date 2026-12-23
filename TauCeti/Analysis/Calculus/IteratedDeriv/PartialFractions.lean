@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Reciprocal
 
+set_option doc.verso true
+
 /-!
 # Iterated derivatives of partial fractions
 
@@ -32,15 +34,15 @@ private theorem contDiffAt_div_sub (a ρ c : 𝕜) (n : WithTop ℕ∞) (h : ρ 
 
 namespace Finset
 
-/-- A finite partial-fraction sum `z ↦ ∑ ρ ∈ S, m ρ / (z - ρ)` is `C^n` at `c`, provided any pole
-at `c` itself has weight `m c = 0`. -/
+/-- A finite partial-fraction sum {lean}`fun z ↦ ∑ ρ ∈ S, m ρ / (z - ρ)` is $`C^n` at {lean}`c`,
+provided any pole at {lean}`c` itself has weight {lean}`m c = 0`. -/
 theorem contDiffAt_sum_div_sub (S : Finset 𝕜) (m : 𝕜 → 𝕜) (c : 𝕜) (n : WithTop ℕ∞)
     (hc : c ∈ S → m c = 0) : ContDiffAt 𝕜 n (fun z ↦ ∑ ρ ∈ S, m ρ / (z - ρ)) c :=
   ContDiffAt.sum fun ρ hρ ↦ contDiffAt_div_sub _ _ _ _ (by rintro rfl; exact hc hρ)
 
-/-- The `k`-th iterated derivative of `z ↦ ∑ ρ ∈ S, m ρ / (z - ρ)` at `c` is
-`(-1) ^ k * k ! * ∑ ρ ∈ S, m ρ / (c - ρ) ^ (k + 1)`. A pole at `c` itself is allowed when its
-weight `m c` is zero. -/
+/-- The {lean}`k`-th iterated derivative of {lean}`fun z ↦ ∑ ρ ∈ S, m ρ / (z - ρ)` at {lean}`c` is
+{lean}`(-1) ^ k * k ! * ∑ ρ ∈ S, m ρ / (c - ρ) ^ (k + 1)`. A pole at {lean}`c` itself is allowed
+when its weight {lean}`m c` is zero. -/
 theorem iteratedDeriv_sum_div_sub (S : Finset 𝕜) (m : 𝕜 → 𝕜) (c : 𝕜) (k : ℕ)
     (hc : c ∈ S → m c = 0) :
     iteratedDeriv k (fun z ↦ ∑ ρ ∈ S, m ρ / (z - ρ)) c =

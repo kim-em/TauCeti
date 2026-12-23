@@ -6,33 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mathlib's implicit function theorem packaged for boundary-value problems
 
-Let `P`, `X`, `Y`, `Z` be Banach spaces: parameters `p ∈ P` (for instance a metric), unknowns
-`u ∈ X` (for instance `C^{2,α}(closure B)`), values `N(p, u) ∈ Y` of a nonlinear operator
-(for instance `C^{0,α}(closure B)`), and boundary data `φ ∈ Z` (for instance `C^{2,α}(∂B)`),
-with a bounded trace
-`T : X → Z`. Consider the boundary-value problem
+Let $`P`, $`X`, $`Y`, $`Z` be Banach spaces: parameters $`p \in P` (for instance a metric), unknowns
+$`u \in X` (for instance $`C^{2,\alpha}(\operatorname{closure}(B))`), values $`N(p, u) \in Y` of a
+nonlinear operator (for instance $`C^{0,\alpha}(\operatorname{closure}(B))`), and boundary data
+$`\varphi \in Z` (for instance $`C^{2,\alpha}(\partial B)`), with a bounded trace $`T : X \to Z`.
+Consider the boundary-value problem
 
-`N(p, u) = 0`, `T u = φ`.
+$`N(p, u) = 0`, $`T u = \varphi`.
 
-Let `N(p₀, u₀) = 0`, let `N` be `C^n` at `(p₀, u₀)` with `n ≥ 1`, and suppose that the linearized
-problem is uniquely solvable: `A v = (∂ᵤN(p₀, u₀) v, T v)` is a Banach-space isomorphism
-`X → Y × Z`. For the minimal graph operator at `(g_Eucl, 0)` this is the Dirichlet problem for the
-Laplacian. This file is a corollary of Mathlib's implicit function theorem
-(`ContDiffAt.implicitFunction`, with `ContDiffAt.hasStrictFDerivAt_implicitFunction` and
-`ContDiffAt.contDiffAt_implicitFunction`) applied to `((p, φ), u) ↦ (N(p, u), T u - φ)`, stated
-in the form used for boundary-value problems; it has no PDE content of its own. It gives: near
-`(p₀, T u₀)` there is a solution `u = ψ(p, φ)`, it is the only solution near `u₀`, and `ψ` is
-`C^n` with derivative `dψ(dp, dφ) = A⁻¹(-∂ₚN(p₀, u₀) dp, dφ)` at `(p₀, T u₀)`. In particular
-`‖ψ(p, φ) - u₀‖ ≤ C ‖(p, φ) - (p₀, T u₀)‖` near `(p₀, T u₀)`: small data give small solutions.
+Let $`N(p_0, u_0) = 0`, let $`N` be $`C^n` at $`(p_0, u_0)` with $`n \ge 1`, and suppose that the
+linearized problem is uniquely solvable: $`A v = (\partial_u N(p_0, u_0) v, T v)` is a Banach-space
+isomorphism $`X \to Y \times Z`. For the minimal graph operator at $`(g_{\mathrm{Eucl}}, 0)` this is
+the Dirichlet problem for the Laplacian. This file is a corollary of Mathlib's implicit function
+theorem ({name}`ContDiffAt.implicitFunction`, with
+{name}`ContDiffAt.hasStrictFDerivAt_implicitFunction` and
+{name}`ContDiffAt.contDiffAt_implicitFunction`) applied to
+$`((p, \varphi), u) \mapsto (N(p, u), T u - \varphi)`, stated in the form used for boundary-value
+problems; it has no PDE content of its own. It gives: near $`(p_0, T u_0)` there is a solution
+$`u = \psi(p, \varphi)`, it is the only solution near $`u_0`, and $`\psi` is $`C^n` with derivative
+$`d\psi(dp, d\varphi) = A^{-1}(-\partial_p N(p_0, u_0) dp, d\varphi)` at $`(p_0, T u_0)`. In
+particular $`\|\psi(p, \varphi) - u_0\| \le C \|(p, \varphi) - (p_0, T u_0)\|` near $`(p_0, T u_0)`:
+small data give small solutions.
 
 ## Main declarations
 
-* `ContDiffAt.exists_boundaryValue_implicitFunction`: the solution map, its uniqueness, its
-  derivative, its linear bound at `(p₀, T u₀)` and its smoothness.
+* {forward}`ContDiffAt.exists_boundaryValue_implicitFunction`: the solution map, its uniqueness, its
+  derivative, its linear bound at $`(p_0, T u_0)` and its smoothness.
 -/
 
 public section
@@ -48,15 +54,18 @@ variable {𝕜 : Type*} [RCLike 𝕜]
   {Y : Type*} [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] [CompleteSpace Y]
   {Z : Type*} [NormedAddCommGroup Z] [NormedSpace 𝕜 Z] [CompleteSpace Z]
 
-/-- **Mathlib's implicit function theorem, packaged for boundary-value problems.** This is
-`ContDiffAt.implicitFunction` applied to `((p, φ), u) ↦ (N(p, u), T u - φ)`. Let
-`N : P × X → Y` be `C^n` at `(p₀, u₀)`, `n ≠ 0`, with `N(p₀, u₀) = 0`, and let `T : X → Z` be a
-bounded linear map such that `A v = (∂ᵤN(p₀, u₀) v, T v)` is invertible. Then there is a map
-`ψ : P × Z → X` with `ψ(p₀, T u₀) = u₀` such that, near `(p₀, T u₀)`, `u = ψ(p, φ)` solves
-`N(p, u) = 0`, `T u = φ`; near `((p₀, T u₀), u₀)` it is the only solution; `ψ` has strict
-derivative `(dp, dφ) ↦ A⁻¹(-∂ₚN(p₀, u₀) dp, dφ)` at `(p₀, T u₀)`; the solution satisfies
-the linear bound `‖ψ(p, φ) - u₀‖ ≤ C ‖(p, φ) - (p₀, T u₀)‖` near `(p₀, T u₀)`; and `ψ` is
-`C^n` at `(p₀, T u₀)`. -/
+/-- *Mathlib's implicit function theorem, packaged for boundary-value problems.* This is
+{name}`ContDiffAt.implicitFunction` applied to
+$`((p, \varphi), u) \mapsto (N(p, u), T u - \varphi)`. Let $`N : P \times X \to Y` be $`C^n` at
+$`(p_0, u_0)`, $`n \ne 0`, with $`N(p_0, u_0) = 0`, and let $`T : X \to Z` be a bounded linear map
+such that $`A v = (\partial_u N(p_0, u_0) v, T v)` is invertible. Then there is a map
+$`\psi : P \times Z \to X` with $`\psi(p_0, T u_0) = u_0` such that, near {lean}`(p₀, T u₀)`,
+$`u = \psi(p, \varphi)` solves $`N(p, u) = 0`, $`T u = \varphi`; near {lean}`((p₀, T u₀), u₀)` it is
+the only solution; $`\psi` has strict derivative
+$`(dp, d\varphi) \mapsto A^{-1}(-\partial_p N(p_0, u_0) dp, d\varphi)` at {lean}`(p₀, T u₀)`; the
+solution satisfies the linear bound
+$`\|\psi(p, \varphi) - u_0\| \le C \|(p, \varphi) - (p_0, T u_0)\|` near {lean}`(p₀, T u₀)`; and
+$`\psi` is $`C^n` at {lean}`(p₀, T u₀)`. -/
 theorem exists_boundaryValue_implicitFunction {N : P × X → Y} {p₀ : P} {u₀ : X} {n : ℕ∞ω}
     (hN : ContDiffAt 𝕜 n N (p₀, u₀)) (hn : n ≠ 0) (hN₀ : N (p₀, u₀) = 0) (T : X →L[𝕜] Z)
     (hA : ((fderiv 𝕜 N (p₀, u₀) ∘L .inr 𝕜 P X).prod T).IsInvertible) :

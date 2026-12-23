@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Calculus.ParametricIntegral.Segment
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Topology.Algebra.Affine
 
+set_option doc.verso true
+
 /-!
 # The Hadamard factor on open convex domains
 

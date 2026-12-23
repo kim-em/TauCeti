@@ -9,27 +9,32 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Convex.Segment
 public import TauCeti.Analysis.Complex.Basic
 import Mathlib.Analysis.Normed.Module.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent-cone estimates and transverse segments avoiding a trace
 
-Near a point where a curve `γ : ℝ → ℂ` has nonzero derivative `v`, and which `γ` visits only once
-on a compact parameter set, the trace of `γ` lies in arbitrarily thin double cones
-`|Im (conj v * (z - γ t₀))| ≤ η * ‖z - γ t₀‖` around the tangent line: the derivative controls
-the parameters close to `t₀`, and compactness keeps the others away from `γ t₀`.
-At `v = 0` the inequality is trivial. These estimates keep transverse curves and segments to
-the normal ray disjoint from the trace near `γ t₀`, enabling side determination for Jordan curves.
+Near a point where a curve $`\gamma : \mathbb{R} \to \mathbb{C}` has nonzero derivative $`v`, and
+which $`\gamma` visits only once on a compact parameter set, the trace of $`\gamma` lies in
+arbitrarily thin double cones
+$`|\operatorname{Im}(\operatorname{conj}(v) \cdot (z - \gamma(t_0)))| \le \eta \cdot \|z - \gamma(t_0)\|`
+around the tangent line: the derivative controls the parameters close to $`t_0`, and compactness
+keeps the others away from $`\gamma t_0`. At $`v = 0` the inequality is trivial. These estimates
+keep transverse curves and segments to the normal ray disjoint from the trace near $`\gamma t_0`,
+enabling side determination for Jordan curves.
 
 ## Main results
 
-* `IsCompact.exists_pos_forall_abs_im_conj_mul_sub_le`: the trace near a point visited once
+* {forward}`IsCompact.exists_pos_forall_abs_im_conj_mul_sub_le`: the trace near a point visited once
   satisfies the tangent-cone estimate.
-* `HasDerivWithinAt.eventually_segment_subset_compl_of_abs_im_conj_mul_sub_le`: segments from a
-  curve leaving strictly to the left of a direction to its left normal ray avoid a set satisfying
-  the tangent-cone estimate.
-* `HasDerivWithinAt.eventually_segment_subset_compl`: the corresponding result for a trace
-  continuous on a compact parameter set `K` and differentiable within `K` at a uniquely visited
-  base point `t₀`, with the other curve leaving strictly to the left of the tangent.
+* {forward}`HasDerivWithinAt.eventually_segment_subset_compl_of_abs_im_conj_mul_sub_le`: segments
+  from a curve leaving strictly to the left of a direction to its left normal ray avoid a set
+  satisfying the tangent-cone estimate.
+* {forward}`HasDerivWithinAt.eventually_segment_subset_compl`: the corresponding result for a trace
+  continuous on a compact parameter set $`K` and differentiable within $`K` at a uniquely visited
+  base point $`t_0`, with the other curve leaving strictly to the left of the tangent.
 -/
 
 public section
@@ -37,12 +42,13 @@ public section
 open Complex ComplexConjugate Filter Metric Set
 open scoped Topology
 
-/-- **Tangent-cone estimate for the trace near a point visited once.**
-Let `γ` be continuous on a compact set `K` of parameters, with derivative `v` at `t₀` within `K`,
-and assume that `γ` takes the value `γ t₀` on `K` only at `t₀`. Then for every `η > 0`, every point
-of the trace `γ '' K` close enough to `γ t₀` satisfies
-`|Im (conj v * (z - γ t₀))| ≤ η * ‖z - γ t₀‖`. When `v ≠ 0` and `η` is small, this is a
-thin double cone around the tangent line `γ t₀ + ℝ • v`; at `v = 0` the bound is trivial. -/
+/-- *Tangent-cone estimate for the trace near a point visited once.* Let {lean}`γ` be continuous on
+a compact set {lean}`K` of parameters, with derivative {lean}`v` at {lean}`t₀` within {lean}`K`, and
+assume that {lean}`γ` takes the value {lean}`γ t₀` on {lean}`K` only at {lean}`t₀`. Then for every
+$`\eta > 0`, every point of the trace $`\gamma '' K` close enough to {lean}`γ t₀` satisfies
+$`|\operatorname{Im}(\operatorname{conj}(v) \cdot (z - \gamma(t_0)))| \le \eta \cdot \|z - \gamma(t_0)\|`.
+When $`v \ne 0` and {lean}`η` is small, this is a thin double cone around the tangent line
+$`\gamma t_0 + \mathbb{R} \cdot v`; at $`v = 0` the bound is trivial. -/
 theorem IsCompact.exists_pos_forall_abs_im_conj_mul_sub_le {γ : ℝ → ℂ} {K : Set ℝ} {t₀ : ℝ} {v : ℂ}
     (hK : IsCompact K) (hγ : ContinuousOn γ K) (huniq : ∀ t ∈ K, γ t = γ t₀ → t = t₀)
     (hd : HasDerivWithinAt γ v K t₀) {η : ℝ} (hη : 0 < η) :
@@ -136,10 +142,12 @@ private theorem segment_tangent_bounds {u w z₀ z₁ : ℂ} {κ η ε : ℝ}
   exact ⟨by simpa only [mem_ofPred_eq, mul_sub, sub_im, le_sub_iff_add_le] using (hseg hz).1,
     mem_closedBall_iff_norm.mp (hseg hz).2⟩
 
-/-- If a set `S` near `z₀` lies in thin double cones around the line `z₀ + ℝ • u`, and a curve
-`p` with right derivative `w` at `s₀` leaves `z₀` strictly to the left of `u`
-(`0 < Im (conj u * w)`), then for `s > s₀` close enough to `s₀` the segment from `p s` to the point
-`z₀ + (s - s₀) • (I * u)` of the left normal ray does not meet `S`. -/
+/-- If a set {lean}`S` near {lean}`z₀` lies in thin double cones around the line
+$`z_0 + \mathbb{R} \cdot u`, and a curve {lean}`p` with right derivative {lean}`w` at {lean}`s₀`
+leaves {lean}`z₀` strictly to the left of {lean}`u`
+($`0 < \operatorname{Im}(\operatorname{conj}(u) \cdot w)`), then for $`s > s_0` close enough to
+{lean}`s₀` the segment from $`p(s)` to the point $`z_0 + (s - s_0) \cdot (I \cdot u)` of the left
+normal ray does not meet {lean}`S`. -/
 theorem HasDerivWithinAt.eventually_segment_subset_compl_of_abs_im_conj_mul_sub_le
     {S : Set ℂ} {z₀ u w : ℂ} {p : ℝ → ℂ} {s₀ : ℝ}
     (hp : HasDerivWithinAt p w (Ici s₀) s₀)
@@ -188,10 +196,13 @@ theorem HasDerivWithinAt.eventually_segment_subset_compl_of_abs_im_conj_mul_sub_
       _ = κ / 4 * ε := by field_simp
   nlinarith [mul_pos hκ hε]
 
-/-- Let `γ` be continuous on a compact parameter set `K`, have derivative `v` within `K` at `t₀`,
-and visit `γ t₀` only at `t₀` on `K`. If `p` has right derivative `w` at `s₀` and leaves `γ t₀`
-strictly to the left of `v` (`0 < Im (conj v * w)`), then the segment from `p s` to the left
-normal ray avoids the trace for all parameters sufficiently close to `s₀` from above. -/
+/-- Let {lean}`γ` be continuous on a compact parameter set {lean}`K`, have derivative {lean}`v`
+within {lean}`K` at {lean}`t₀`, and visit {lean}`γ t₀` only at {lean}`t₀` on {lean}`K`. If {lean}`p`
+has right derivative {lean}`w` at {lean}`s₀` and leaves {lean}`γ t₀` strictly to the left of
+{lean}`v` ($`0 < \operatorname{Im}(\operatorname{conj}(v) \cdot w)`), then the segment from $`p(s)`
+to the left normal ray avoids the trace for all parameters sufficiently close to {lean}`s₀` from
+above.
+-/
 theorem HasDerivWithinAt.eventually_segment_subset_compl
     {γ : ℝ → ℂ} {K : Set ℝ} {t₀ : ℝ} {v w : ℂ} (hd : HasDerivWithinAt γ v K t₀)
     (hK : IsCompact K) (hγ : ContinuousOn γ K) (huniq : ∀ t ∈ K, γ t = γ t₀ → t = t₀)

@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Calculus.FDeriv.Det.Basic
 import TauCeti.Algebra.BigOperators.Finset.OffDiagonal
 import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
 
+set_option doc.verso true
+
 /-!
 # The Piola identity for a curl-free matrix field
 
@@ -17,8 +19,8 @@ the corresponding divergence of every row of its adjugate vanishes. No invertibi
 matrix is required. The cancellation pairs the two rows replaced in the derivative of a
 cofactor, using the alternating property of the determinant.
 
-The argument is adapted from the smooth Hessian Piola identity in the
-[KLS formalization](https://github.com/human-ai-mathematics/kls-lean/blob/65810c73f9dd7945fc646ab484cb19d673f5291d/formalization/FunctionalInequalities/Analysis/Matrix/Piola.lean).
+The argument is adapted from the smooth Hessian Piola identity in the [KLS
+formalization](https://github.com/human-ai-mathematics/kls-lean/blob/65810c73f9dd7945fc646ab484cb19d673f5291d/formalization/FunctionalInequalities/Analysis/Matrix/Piola.lean).
 -/
 
 public section

@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Algebra.BigOperators.Pi
 public import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Elementary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiability of multiset products
@@ -19,7 +22,7 @@ formulas and support differentiation automation for finite products in normed co
 algebras. Pointwise, within-set and on-set forms provide the same automation for
 local differentiability goals. The elementary symmetric functions of a multiset of differentiable
 functions, again with repetitions, are differentiable as well, in the same four forms
-(`DifferentiableAt.fun_multisetEsymm`).
+({forward}`DifferentiableAt.fun_multisetEsymm`).
 -/
 
 public section

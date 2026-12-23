@@ -7,25 +7,31 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Star
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives and the star operation
 
-If `f (conj w) = conj (f w)` for every `w`, then the derivative of `f` commutes with conjugation
-too. This is Mathlib's `deriv_conj_conj` for a function with `conj ∘ f ∘ conj = f`.
+If $`f(\operatorname{conj}(w)) = \operatorname{conj}(f(w))` for every $`w`, then the derivative of
+$`f` commutes with conjugation too. This is Mathlib's {name}`deriv_conj_conj` for a function with
+$`\operatorname{conj} \circ f \circ \operatorname{conj} = f`.
 
-If a curve `f` in a normed star algebra preserves `a` in the sense that `star (f s) * a * f s = a`
-near `t`, its derivative is skew for `a`: `star f' * a * f t + star (f t) * a * f' = 0`. At a
-point where `f t = 1` and `star a = a` this says that `a * f'` is skew-adjoint; for matrices it
-says that the velocity at the identity of a curve in the unitary group of a Gram matrix lies in
-its Lie algebra.
+If a curve $`f` in a normed star algebra preserves $`a` in the sense that
+$`\operatorname{star}(f(s)) \cdot a \cdot f(s) = a` near $`t`, its derivative is skew for $`a`:
+$`\operatorname{star}(f') \cdot a \cdot f(t) + \operatorname{star}(f(t)) \cdot a \cdot f' = 0`. At a
+point where $`f(t) = 1` and $`\operatorname{star}(a) = a` this says that $`a \cdot f'` is
+skew-adjoint; for matrices it says that the velocity at the identity of a curve in the unitary group
+of a Gram matrix lies in its Lie algebra.
 
 ## Main results
 
-* `TauCeti.deriv_conj_of_forall_conj` — `deriv f (conj z) = conj (deriv f z)` when `f` commutes with
-  conjugation.
-* `HasDerivAt.star_mul_mul_add_star_mul_mul_eq_zero` — the derivative of a curve preserving `a` is
-  skew for `a`.
+* {forward}`TauCeti.deriv_conj_of_forall_conj` —
+  $`\operatorname{deriv}(f, \operatorname{conj}(z)) = \operatorname{conj}(\operatorname{deriv}(f, z))`
+  when $`f` commutes with conjugation.
+* {forward}`HasDerivAt.star_mul_mul_add_star_mul_mul_eq_zero` — the derivative of a curve preserving
+  $`a` is skew for $`a`.
 -/
 
 public section
@@ -33,8 +39,9 @@ public section
 open scoped ComplexConjugate
 open Filter Topology
 
-/-- **Velocities of curves preserving a form are skew.** If `star (f s) * a * f s = a` for `s` near
-`t` and `f` has derivative `f'` at `t`, then `star f' * a * f t + star (f t) * a * f' = 0`. -/
+/-- *Velocities of curves preserving a form are skew.* If
+$`\operatorname{star}(f(s)) \cdot a \cdot f(s) = a` for $`s` near {lean}`t` and {lean}`f` has
+derivative {lean}`f'` at {lean}`t`, then {lean}`star f' * a * f t + star (f t) * a * f' = 0`. -/
 theorem HasDerivAt.star_mul_mul_add_star_mul_mul_eq_zero {𝕜 𝔸 : Type*}
     [NontriviallyNormedField 𝕜] [StarRing 𝕜] [TrivialStar 𝕜] [NormedRing 𝔸] [NormedAlgebra 𝕜 𝔸]
     [StarRing 𝔸] [StarModule 𝕜 𝔸] [ContinuousStar 𝔸] {f : 𝕜 → 𝔸} {f' a : 𝔸} {t : 𝕜}
@@ -46,7 +53,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [StarRing 𝕜] [NormedSt
 
 namespace TauCeti
 
-/-- If `f` commutes with conjugation, then so does its derivative. -/
+/-- If {lean}`f` commutes with conjugation, then so does its derivative. -/
 theorem deriv_conj_of_forall_conj {f : 𝕜 → 𝕜} (hf : ∀ w, f (conj w) = conj (f w)) (z : 𝕜) :
     deriv f (conj z) = conj (deriv f z) := by
   have h : conj ∘ f ∘ conj = f := funext fun w => by simp [hf]

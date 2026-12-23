@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated derivatives of the indicator of a half-line
 
-Away from its endpoint `a`, the indicator of `(a, ∞)` times a constant is locally constant
-(`TauCeti.indicator_Ioi_const_eventuallyEq`). On the real line it is therefore smooth off `a`
-(`TauCeti.contDiffOn_indicator_Ioi`), and its iterated derivatives of positive order vanish there
-(`TauCeti.iteratedFDeriv_indicator_Ioi`).
+Away from its endpoint $`a`, the indicator of $`(a, \infty)` times a constant is locally constant
+({forward}`TauCeti.indicator_Ioi_const_eventuallyEq`). On the real line it is therefore smooth off
+$`a` ({forward}`TauCeti.contDiffOn_indicator_Ioi`), and its iterated derivatives of positive order
+vanish there ({forward}`TauCeti.iteratedFDeriv_indicator_Ioi`).
 -/
 
 public section
@@ -23,7 +26,7 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- Away from `a`, the indicator of `(a, ∞)` times a constant is locally constant. -/
+/-- Away from {lean}`a`, the indicator of $`(a, \infty)` times a constant is locally constant. -/
 theorem indicator_Ioi_const_eventuallyEq {α M : Type*} [TopologicalSpace α] [LinearOrder α]
     [OrderClosedTopology α] [Zero M] {a x : α} (hx : x ≠ a) (c : M) :
     (Ioi a).indicator (fun _ ↦ c) =ᶠ[𝓝 x] fun _ ↦ (Ioi a).indicator (fun _ ↦ c) x := by
@@ -35,14 +38,15 @@ theorem indicator_Ioi_const_eventuallyEq {α M : Type*} [TopologicalSpace α] [L
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The indicator of `(a, ∞)` times a constant is smooth, indeed analytic, away from `a`. -/
+/-- The indicator of $`(a, \infty)` times a constant is smooth, indeed analytic, away from
+{lean}`a`. -/
 theorem contDiffOn_indicator_Ioi {a : ℝ} (c : E) {n : WithTop ℕ∞} :
     ContDiffOn ℝ n ((Ioi a).indicator fun _ ↦ c) {a}ᶜ := fun _ hξ ↦
   (contDiffAt_const.congr_of_eventuallyEq
     (indicator_Ioi_const_eventuallyEq hξ c)).contDiffWithinAt
 
-/-- Away from `a`, every derivative of positive order of the indicator of `(a, ∞)` times a
-constant vanishes. -/
+/-- Away from {lean}`a`, every derivative of positive order of the indicator of $`(a, \infty)` times
+a constant vanishes. -/
 theorem iteratedFDeriv_indicator_Ioi {a : ℝ} (c : E) {k : ℕ} (hk : k ≠ 0) {ξ : ℝ} (hξ : ξ ≠ a) :
     iteratedFDeriv ℝ k ((Ioi a).indicator fun _ ↦ c) ξ = 0 := by
   rw [((indicator_Ioi_const_eventuallyEq hξ c).iteratedFDeriv ℝ k).eq_of_nhds,

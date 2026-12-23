@@ -10,45 +10,50 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Analysis.Calculus.ContDiff.Polynomial
 import Mathlib.Data.Nat.Choose.Cast
 import TauCeti.Order.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Leibniz's rule for divided differences
 
-On nondecreasing real nodes `x₀ ≤ ⋯ ≤ xₙ`, possibly repeated, the divided difference of a
-product is given by Leibniz's rule
-`[x₀, …, xₙ] (f g) = ∑ₖ [x₀, …, xₖ] f · [xₖ, …, xₙ] g`,
-for `f` and `g` that are `n` times continuously differentiable at the nodes. As a consequence, the
-`n`-th divided difference of a polynomial of degree at most `n` is its coefficient of `Xⁿ`; in
-particular it vanishes on polynomials of degree less than `n` and equals one on `(· - a) ^ n`.
+On nondecreasing real nodes $`x_0 \le \cdots \le x_n`, possibly repeated, the divided difference of
+a product is given by Leibniz's rule
+$`[x_0, \ldots, x_n](f g) = \sum_k [x_0, \ldots, x_k] f \cdot [x_k, \ldots, x_n] g`, for $`f` and
+$`g` that are $`n` times continuously differentiable at the nodes. As a consequence, the $`n`-th
+divided difference of a polynomial of degree at most $`n` is its coefficient of $`X^n`; in
+particular it vanishes on polynomials of degree less than $`n` and equals one on $`(\cdot - a)^n`.
 
 The proof of Leibniz's rule runs by induction on the number of nodes, through the identity
-`(xₙ - x₀) [x₀, …, xₙ] f = [x₁, …, xₙ] f - [x₀, …, xₙ₋₁] f`. By definition it holds when
-`x₀ ≠ xₙ`; on nondecreasing nodes it also holds when `x₀ = xₙ`, since then all the nodes are equal
-and both sides vanish. Monotonicity is needed: on the nodes `(0, 1, 0)` the definition takes the
-derivative branch, and the divided difference of `y ↦ y³` on the nodes `(0, 1, 0, 2)` is `3 / 2`,
-not the coefficient `1` of `X³`. The case of a single repeated node is Leibniz's rule for iterated
-derivatives, Mathlib's `iteratedDeriv_mul`. The polynomial rule follows from Leibniz's rule applied
-to `p = X * p.divX + C (p.coeff 0)`, by induction on the degree.
+$`(x_n - x_0) [x_0, \ldots, x_n] f = [x_1, \ldots, x_n] f - [x_0, \ldots, x_{n-1}] f`. By definition
+it holds when $`x_0 \ne x_n`; on nondecreasing nodes it also holds when $`x_0 = x_n`, since then all
+the nodes are equal and both sides vanish. Monotonicity is needed: on the nodes $`(0, 1, 0)` the
+definition takes the derivative branch, and the divided difference of $`y \mapsto y^3` on the nodes
+$`(0, 1, 0, 2)` is $`3 / 2`, not the coefficient $`1` of $`X^3`. The case of a single repeated node
+is Leibniz's rule for iterated derivatives, Mathlib's {name}`iteratedDeriv_mul`. The polynomial rule
+follows from Leibniz's rule applied to
+{lean}`∀ p : Polynomial ℝ, p = Polynomial.X * p.divX + Polynomial.C (p.coeff 0)`, by induction on
+the degree.
 
 ## Main results
 
-* `TauCeti.sub_mul_dividedDifference_succ`: on nondecreasing nodes,
-  `(xₙ₊₁ - x₀) [x₀, …, xₙ₊₁] f = [x₁, …, xₙ₊₁] f - [x₀, …, xₙ] f`.
-* `TauCeti.sub_mul_dividedDifference_succ_comp_add`: the same on consecutive nodes
-  `x i, …, x (i + m + 1)` of a nondecreasing sequence `x : ℕ → ℝ`.
-* `TauCeti.dividedDifference_mul`: Leibniz's rule.
-* `TauCeti.dividedDifference_polynomial`: on nondecreasing nodes, the `n`-th divided difference of
-  a polynomial of degree at most `n` is its coefficient of `Xⁿ`.
-* `Monotone.dividedDifference_sub_pow_eq_one`: the shifted monomial case.
+* {forward}`TauCeti.sub_mul_dividedDifference_succ`: on nondecreasing nodes,
+  $`(x_{n+1} - x_0) [x_0, \ldots, x_{n+1}] f = [x_1, \ldots, x_{n+1}] f - [x_0, \ldots, x_n] f`.
+* {forward}`TauCeti.sub_mul_dividedDifference_succ_comp_add`: the same on consecutive nodes
+  $`x i, \ldots, x (i + m + 1)` of a nondecreasing sequence $`x : \mathbb{N} \to \mathbb{R}`.
+* {forward}`TauCeti.dividedDifference_mul`: Leibniz's rule.
+* {forward}`TauCeti.dividedDifference_polynomial`: on nondecreasing nodes, the $`n`-th divided
+  difference of a polynomial of degree at most $`n` is its coefficient of $`X^n`.
+* {forward}`Monotone.dividedDifference_sub_pow_eq_one`: the shifted monomial case.
 
 ## References
 
-* R. A. DeVore and G. G. Lorentz, *Constructive Approximation*, Grundlehren der mathematischen
+* R. A. DeVore and G. G. Lorentz, _Constructive Approximation_, Grundlehren der mathematischen
   Wissenschaften 303, Springer (1993), Chapter 4, §7, pp. 120-121: properties (b), (d) and (j),
   and (7.10).
-* J. Stoer and R. Bulirsch, *Introduction to Numerical Analysis*, 3rd ed., Texts in Applied
+* J. Stoer and R. Bulirsch, _Introduction to Numerical Analysis_, 3rd ed., Texts in Applied
   Mathematics 12, Springer (2002), (2.4.5.1), p. 117.
-* L. L. Schumaker, *Spline Functions: Basic Theory*, 3rd ed., Cambridge University Press (2007),
+* L. L. Schumaker, _Spline Functions: Basic Theory_, 3rd ed., Cambridge University Press (2007),
   Theorem 2.51, (2.94), p. 47.
 -/
 
@@ -60,9 +65,10 @@ namespace TauCeti
 
 variable (f : ℝ → ℝ)
 
-/-- On nondecreasing nodes, `(xₙ₊₁ - x₀) [x₀, …, xₙ₊₁] f = [x₁, …, xₙ₊₁] f - [x₀, …, xₙ] f`. For
-`x₀ ≠ xₙ₊₁` this is the defining recurrence; for `x₀ = xₙ₊₁` all the nodes are equal and both
-sides vanish. -/
+/-- On nondecreasing nodes,
+$`(x_{n+1} - x_0) [x_0, \ldots, x_{n+1}] f = [x_1, \ldots, x_{n+1}] f - [x_0, \ldots, x_n] f`. For
+$`x_0 \ne x_{n+1}` this is the defining recurrence; for $`x_0 = x_{n+1}` all the nodes are equal and
+both sides vanish. -/
 theorem sub_mul_dividedDifference_succ {n : ℕ} {x : Fin (n + 2) → ℝ} (hx : Monotone x) :
     (x (Fin.last (n + 1)) - x 0) * dividedDifference f (n + 1) x =
       dividedDifference f n (Fin.tail x) - dividedDifference f n (Fin.init x) := by
@@ -73,8 +79,8 @@ theorem sub_mul_dividedDifference_succ {n : ℕ} {x : Fin (n + 2) → ℝ} (hx :
       dividedDifference_eq_iteratedDeriv_of_forall_eq f (x := Fin.init x) fun i ↦ hc _, sub_self]
   · rw [dividedDifference_succ_of_ne f h, mul_div_cancel₀ _ (sub_ne_zero.2 (Ne.symm h))]
 
-/-- The recurrence `TauCeti.sub_mul_dividedDifference_succ` on the consecutive nodes
-`x i, …, x (i + m + 1)` of a nondecreasing sequence `x : ℕ → ℝ`. -/
+/-- The recurrence {name}`TauCeti.sub_mul_dividedDifference_succ` on the consecutive nodes
+$`x i, \ldots, x (i + m + 1)` of a nondecreasing sequence $`x : \mathbb{N} \to \mathbb{R}`. -/
 theorem sub_mul_dividedDifference_succ_comp_add {x : ℕ → ℝ} (hx : Monotone x) (i m : ℕ) :
     (x (i + m + 1) - x i) * dividedDifference f (m + 1) (fun j : Fin (m + 2) ↦ x (i + j)) =
       dividedDifference f m (fun j : Fin (m + 1) ↦ x (i + 1 + j)) -
@@ -86,17 +92,19 @@ theorem sub_mul_dividedDifference_succ_comp_add {x : ℕ → ℝ} (hx : Monotone
 /-! ### Divided differences on consecutive nodes of a sequence
 
 The induction behind Leibniz's rule passes to the divided differences on the consecutive nodes
-`x i, …, x (i + m)` of a nondecreasing sequence `x : ℕ → ℝ`, indexed by natural numbers. -/
+$`x i, \ldots, x (i + m)` of a nondecreasing sequence $`x : \mathbb{N} \to \mathbb{R}`, indexed by
+natural numbers. -/
 
-/-- The divided difference of `f` on the consecutive nodes `x i, …, x (i + m)`. -/
+/-- The divided difference of {lean}`f` on the consecutive nodes $`x i, \ldots, x (i + m)`. -/
 private noncomputable def dd (x : ℕ → ℝ) (i m : ℕ) : ℝ :=
   dividedDifference f m fun j : Fin (m + 1) ↦ x (i + j)
 
 private theorem dd_zero (x : ℕ → ℝ) (i : ℕ) : dd f x i 0 = f (x i) := by
   simp [dd]
 
-/-- On a nondecreasing sequence with `x a = x l`, the nodes `x i, …, x (i + m)` lying between
-`a` and `l` all equal `x a`, so their divided difference is a derivative at `x a`. -/
+/-- On a nondecreasing sequence with {lean}`x a = x l`, the nodes $`x i, \ldots, x (i + m)` lying
+between {lean}`a` and {lean}`l` all equal {lean}`x a`, so their divided difference is a derivative
+at {lean}`x a`. -/
 private theorem dd_of_eq {x : ℕ → ℝ} (hx : Monotone x) {a l : ℕ} (h : x a = x l) (i m : ℕ)
     (ha : a ≤ i) (hl : i + m ≤ l) : dd f x i m = iteratedDeriv m f (x a) / m.factorial :=
   dividedDifference_eq_iteratedDeriv_of_forall_eq f fun j ↦
@@ -120,7 +128,8 @@ private theorem dd_succ_of_ne {x : ℕ → ℝ} (hx : Monotone x) {i m : ℕ}
     dd f x i (m + 1) = (dd f x (i + 1) m - dd f x i m) / (x (i + m + 1) - x i) := by
   rw [← sub_mul_dd_succ f hx, mul_div_cancel_left₀ _ (sub_ne_zero.2 (Ne.symm h))]
 
-/-- Leibniz's rule on the consecutive nodes `x i, …, x (i + n)` of a nondecreasing sequence. -/
+/-- Leibniz's rule on the consecutive nodes $`x i, \ldots, x (i + n)` of a nondecreasing sequence.
+-/
 private theorem dd_mul {g : ℝ → ℝ} {x : ℕ → ℝ} (hx : Monotone x) (n : ℕ)
     (hf : ∀ j, ContDiffAt ℝ n f (x j)) (hg : ∀ j, ContDiffAt ℝ n g (x j)) (i : ℕ) :
     dd (fun y ↦ f y * g y) x i n =
@@ -221,7 +230,7 @@ private theorem dd_eval {x : ℕ → ℝ} (hx : Monotone x) (d : ℕ) :
 
 /-! ### Leibniz's rule and the polynomial rule on tuples of nodes -/
 
-/-- A tuple of nodes `x 0, …, x n` extended to a sequence by repeating the last node. -/
+/-- A tuple of nodes $`x 0, \ldots, x n` extended to a sequence by repeating the last node. -/
 private def extend {n : ℕ} (x : Fin (n + 1) → ℝ) (j : ℕ) : ℝ :=
   x ⟨min j n, by omega⟩
 
@@ -239,10 +248,10 @@ private theorem dd_extend {n i m : ℕ} (x : Fin (n + 1) → ℝ) (h : i + m ≤
   congr 1
   exact Fin.ext (min_eq_left (by have := j.isLt; omega))
 
-/-- **Leibniz's rule for divided differences.** On nondecreasing nodes `x₀ ≤ ⋯ ≤ xₙ`,
-`[x₀, …, xₙ] (f g) = ∑ₖ [x₀, …, xₖ] f · [xₖ, …, xₙ] g`, for `f` and `g` that are `n` times
-continuously differentiable at the nodes. The differentiability is used only at repeated nodes,
-where the divided differences are derivatives. -/
+/-- *Leibniz's rule for divided differences.* On nondecreasing nodes $`x_0 \le \cdots \le x_n`,
+$`[x_0, \ldots, x_n](f g) = \sum_k [x_0, \ldots, x_k] f \cdot [x_k, \ldots, x_n] g`, for {lean}`f`
+and {lean}`g` that are {lean}`n` times continuously differentiable at the nodes. The
+differentiability is used only at repeated nodes, where the divided differences are derivatives. -/
 theorem dividedDifference_mul (g : ℝ → ℝ) (n : ℕ) {x : Fin (n + 1) → ℝ} (hx : Monotone x)
     (hf : ∀ i, ContDiffAt ℝ n f (x i)) (hg : ∀ i, ContDiffAt ℝ n g (x i)) :
     dividedDifference (fun y ↦ f y * g y) n x =
@@ -259,17 +268,17 @@ theorem dividedDifference_mul (g : ℝ → ℝ) (n : ℕ) {x : Fin (n + 1) → �
   · exact dd_extend f x (by omega) fun j ↦ by simp [Fin.castLE]
   · exact dd_extend g x (by omega) fun j ↦ by simp
 
-/-- **Divided differences of polynomials.** On nondecreasing nodes, the `n`-th divided difference
-of a polynomial of degree at most `n` is its coefficient of `Xⁿ`; in particular it vanishes on
-polynomials of degree less than `n`. -/
+/-- *Divided differences of polynomials.* On nondecreasing nodes, the {lean}`n`-th divided
+difference of a polynomial of degree at most {lean}`n` is its coefficient of $`X^n`; in particular
+it vanishes on polynomials of degree less than {lean}`n`. -/
 theorem dividedDifference_polynomial (p : ℝ[X]) (n : ℕ) (hp : p.natDegree ≤ n)
     {x : Fin (n + 1) → ℝ} (hx : Monotone x) :
     dividedDifference (fun y ↦ p.eval y) n x = p.coeff n := by
   rw [← dd_extend _ x (i := 0) (zero_add n).le fun j ↦ by simp]
   exact dd_eval (monotone_extend hx) n p hp n le_rfl 0
 
-/-- On nondecreasing real nodes, the divided difference of order `n` of the shifted
-monomial `(· - a) ^ n` is one, including when nodes repeat. -/
+/-- On nondecreasing real nodes, the divided difference of order {lean}`n` of the shifted
+monomial $`(\cdot - a)^n` is one, including when nodes repeat. -/
 @[simp↓] theorem _root_.Monotone.dividedDifference_sub_pow_eq_one {n : ℕ} {x : Fin (n + 1) → ℝ}
     (hx : Monotone x) (a : ℝ) :
     dividedDifference (fun y ↦ (y - a) ^ n) n x = 1 := by

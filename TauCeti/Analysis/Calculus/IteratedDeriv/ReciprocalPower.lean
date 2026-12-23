@@ -11,28 +11,31 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Data.Nat.Factorial.BigOperators
 import Mathlib.Data.Nat.Choose.Basic
 
+set_option doc.verso true
+
 /-!
 # Taylor coefficients of reciprocal powers
 
-The normalized iterated derivatives of a shifted reciprocal power are binomial coefficients
-scaled by powers of the displacement from the singularity. The normalization uses the variable
-`t = z - s` for a Taylor expansion about `z`. For the simple-pole case `j = 0`, see
-`TauCeti.iteratedDeriv_const_div_sub`.
+The normalized iterated derivatives of a shifted reciprocal power are binomial coefficients scaled
+by powers of the displacement from the singularity. The normalization uses the variable $`t = z - s`
+for a Taylor expansion about $`z`. For the simple-pole case $`j = 0`, see
+{name (scope := "TauCeti.Analysis.Calculus.IteratedFDeriv.Reciprocal")}`TauCeti.iteratedDeriv_const_div_sub`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The rising product `(j + 1) (j + 2) ⋯ (j + k)` is `k ! * (k + j).choose j`. -/
+/-- The rising product $`(j + 1) (j + 2) \cdots (j + k)` is {lean}`k.factorial * (k + j).choose j`.
+-/
 private theorem prod_range_add_add_one_eq (j k : ℕ) :
     ∏ i ∈ Finset.range k, (j + 1 + i) = k.factorial * (k + j).choose j := by
   rw [← Nat.ascFactorial_eq_prod_range, Nat.ascFactorial_eq_factorial_mul_choose, Nat.add_comm j k,
     Nat.choose_symm_add]
 
-/-- The degree-`k` coefficient of `t ↦ c / (z - t - ρ) ^ (j + 1)` at `0`, expressed as
-an iterated derivative at `z`. The identity also holds at `z = ρ` by the conventions for
-inversion and differentiation at zero. -/
+/-- The degree-{lean}`k` coefficient of $`t \mapsto c / (z - t - \rho)^{j + 1}` at $`0`, expressed
+as an iterated derivative at {lean}`z`. The identity also holds at $`z = \rho` by the conventions
+for inversion and differentiation at zero. -/
 theorem neg_one_pow_mul_iteratedDeriv_div_factorial_const_div_sub_pow
     {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
     (j k : ℕ) (c z ρ : 𝕜) :

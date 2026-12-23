@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Topology.MetricSpace.Thickening
 public import Mathlib.Topology.UniformSpace.HeineCantor
 public import TauCeti.Analysis.Calculus.ContinuousMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local superposition on continuous maps
@@ -20,11 +23,11 @@ required. This local formulation allows Picard integral equations for locally sm
 Banach spaces to be differentiated in the uniform norm.
 
 The uniform estimates use compactness of the input's range, rather than uniform continuity of
-derivatives on a whole ball. Compare the global theorem `ContinuousMap.contDiff_postcomp`.
+derivatives on a whole ball. Compare the global theorem {forward}`ContinuousMap.contDiff_postcomp`.
 
 ## References
 
-* J. Appell and P. P. Zabrejko, *Nonlinear Superposition Operators*, Cambridge Tracts in
+* J. Appell and P. P. Zabrejko, _Nonlinear Superposition Operators_, Cambridge Tracts in
   Mathematics 95, Cambridge University Press, 1990.
 -/
 
@@ -150,8 +153,8 @@ private theorem contDiffAt_of_eventually_apply_eq_nat (n : ℕ) {f : E → F} {s
     congr 1
     exact ContinuousMap.ext hd
 
-/-- A superposition operator on compact-domain continuous maps is `C^n` at an input whose range
-lies in an open set where the outer map is `C^n`. The operator need only agree with pointwise
+/-- A superposition operator on compact-domain continuous maps is $`C^n` at an input whose range
+lies in an open set where the outer map is $`C^n`. The operator need only agree with pointwise
 composition near that input. No global regularity or completeness is assumed.
 
 The codomain universe must be at least the domain universe, as required by the induction
@@ -167,10 +170,10 @@ theorem contDiffAt_of_eventually_apply_eq (n : ℕ∞) {f : E → F} {s : Set E}
       (hf.of_le (by simp)) hg hΘ
   | coe n => exact contDiffAt_of_eventually_apply_eq_nat n hs hf hg hΘ
 
-/-- If `f` is `C^n` on an open set, the totalized composition operator
-`h ↦ mkD (f ∘ h) default` is `C^n` at every continuous map whose range lies in that set.
-The codomain universe must be at least the domain universe, as in
-`contDiffAt_of_eventually_apply_eq`. -/
+/-- If {lean}`f` is $`C^n` on an open set, the totalized composition operator
+{lean}`fun h : C(K, E) ↦ mkD (f ∘ h) default` is $`C^n` at every continuous map whose range lies in
+that set. The codomain universe must be at least the domain universe, as in
+{name}`contDiffAt_of_eventually_apply_eq`. -/
 theorem contDiffAt_mkD_comp (n : ℕ∞) {f : E → F} {s : Set E} (hs : IsOpen s)
     (hf : ContDiffOn 𝕜 (n : ℕ∞ω) f s) {g : C(K, E)} (hg : ∀ t, g t ∈ s)
     (default : C(K, F)) :
@@ -180,7 +183,7 @@ theorem contDiffAt_mkD_comp (n : ℕ∞) {f : E → F} {s : Set E} (hs : IsOpen 
   exact mkD_apply_of_continuous
     (hf.continuousOn.comp_continuous h.continuous (fun t ↦ hh (mem_univ t)))
 
-/-- Pointwise postcomposition by a `C¹` map is Fréchet differentiable. Its derivative applies
+/-- Pointwise postcomposition by a $`C^1` map is Fréchet differentiable. Its derivative applies
 the derivative of the original map pointwise along the input function. -/
 theorem hasFDerivAt_postcomp (f : C(E, F)) (hf : ContDiff 𝕜 1 f) (g : C(K, E)) :
     HasFDerivAt (fun h : C(K, E) ↦ f.comp h)
@@ -191,9 +194,9 @@ theorem hasFDerivAt_postcomp (f : C(E, F)) (hf : ContDiff 𝕜 1 f) (g : C(K, E)
   exact hasFDerivAt_of_eventually_apply_eq isOpen_univ hf.contDiffOn
     (fun _ ↦ mem_univ _) (.of_forall fun _ _ ↦ rfl)
 
-/-- Pointwise postcomposition by a `C^n` map is `C^n` on a compact-domain continuous-map space,
-for every finite or infinite differentiability order `n`. The codomain universe must be at
-least the domain universe, as in `contDiffAt_of_eventually_apply_eq`. -/
+/-- Pointwise postcomposition by a $`C^n` map is $`C^n` on a compact-domain continuous-map space,
+for every finite or infinite differentiability order {lean}`n`. The codomain universe must be at
+least the domain universe, as in {name}`contDiffAt_of_eventually_apply_eq`. -/
 theorem contDiff_postcomp (n : ℕ∞) (f : C(E, F)) (hf : ContDiff 𝕜 (n : ℕ∞ω) f) :
     ContDiff 𝕜 (n : ℕ∞ω) (fun g : C(K, E) ↦ f.comp g) := by
   exact contDiff_iff_contDiffAt.2 fun _ ↦ contDiffAt_of_eventually_apply_eq n

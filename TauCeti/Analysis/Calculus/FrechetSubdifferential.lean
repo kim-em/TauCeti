@@ -14,76 +14,86 @@ import Mathlib.Analysis.Calculus.FDeriv.Norm
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import Mathlib.Analysis.Normed.Module.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fréchet superdifferentials and subdifferentials
 
-For a real function `u` on a real normed space `V` and a point `x`, the *Fréchet
-superdifferential* `D⁺u(x)` is the set of continuous linear functionals `p` with
+For a real function $`u` on a real normed space $`V` and a point $`x`, the *Fréchet
+superdifferential* $`D^+u(x)` is the set of continuous linear functionals $`p` with
 
-`u y ≤ u x + p (y - x) + o(‖y - x‖)` as `y → x`,
+$`u y \le u x + p (y - x) + o(\|y - x\|)` as $`y \to x`,
 
-that is, `limsup_{y → x, y ≠ x} (u y - u x - p (y - x)) / ‖y - x‖ ≤ 0`, and the *Fréchet
-subdifferential* `D⁻u(x)` is defined by the reverse inequality. Both are pointwise notions that
-assume nothing about `u`. They are the one-sided derivatives in which the viscosity inequalities
-for first-order equations `F(x, u, Du) = 0` are written, and in which semiconcave functions are
-differentiated: by Crandall–Evans–Lions, `u` is a viscosity subsolution exactly when
-`F(x, u(x), p) ≤ 0` for every `p ∈ D⁺u(x)`.
+that is, $`\limsup_{y \to x, y \ne x} (u y - u x - p (y - x)) / \|y - x\| \le 0`, and the *Fréchet
+subdifferential* $`D^-u(x)` is defined by the reverse inequality. Both are pointwise notions that
+assume nothing about $`u`. They are the one-sided derivatives in which the viscosity inequalities
+for first-order equations $`F(x, u, Du) = 0` are written, and in which semiconcave functions are
+differentiated: by Crandall–Evans–Lions, $`u` is a viscosity subsolution exactly when
+$`F(x, u(x), p) \le 0` for every $`p \in D^+u(x)`.
 
-The defining condition is stated in the `ε`-form: for every `ε > 0`, eventually near `x`,
-`u y ≤ u x + p (y - x) + ε * ‖y - x‖`.
+The defining condition is stated in the $`\varepsilon`-form: for every $`\varepsilon > 0`,
+eventually near $`x`, $`u(y) \le u(x) + p(y - x) + \varepsilon \|y - x\|`.
 
 ## Main definitions
 
-* `TauCeti.frechetSuperdifferential u x` — the Fréchet superdifferential `D⁺u(x)`.
-* `TauCeti.frechetSubdifferential u x` — the Fréchet subdifferential `D⁻u(x)`.
+* {forward}`TauCeti.frechetSuperdifferential` of $`u` at $`x` — the Fréchet superdifferential
+  $`D^+u(x)`.
+* {forward}`TauCeti.frechetSubdifferential` of $`u` at $`x` — the Fréchet subdifferential
+  $`D^-u(x)`.
 
 ## Main statements
 
-* `TauCeti.frechetSuperdifferential_neg`, `TauCeti.frechetSubdifferential_neg` —
-  `D⁺(-u)(x) = -D⁻u(x)` and `D⁻(-u)(x) = -D⁺u(x)`;
-* `TauCeti.convex_frechetSuperdifferential`, `TauCeti.isClosed_frechetSuperdifferential` and
-  their subdifferential versions — both sets are closed and convex;
-* `TauCeti.hasFDerivAt_iff_mem_frechetSuperdifferential_and_mem_frechetSubdifferential` — `p` is
-  the derivative of `u` at `x` exactly when it lies in both sets, and
-  `TauCeti.eq_of_mem_frechetSuperdifferential_of_mem_frechetSubdifferential` — the two sets have
-  at most one common element, and any element of one equals any element of the other;
+* {forward}`TauCeti.frechetSuperdifferential_neg`, {forward}`TauCeti.frechetSubdifferential_neg` —
+  $`D^+(-u)(x) = -D^-u(x)` and $`D^-(-u)(x) = -D^+u(x)`;
+* {forward}`TauCeti.convex_frechetSuperdifferential`,
+  {forward}`TauCeti.isClosed_frechetSuperdifferential` and their subdifferential versions — both
+  sets are closed and convex;
+* {forward}`TauCeti.hasFDerivAt_iff_mem_frechetSuperdifferential_and_mem_frechetSubdifferential` —
+  $`p` is the derivative of $`u` at $`x` exactly when it lies in both sets, and
+  {forward}`TauCeti.eq_of_mem_frechetSuperdifferential_of_mem_frechetSubdifferential` — the two sets
+  have at most one common element, and any element of one equals any element of the other;
 * differentiability criterion:
-`TauCeti.differentiableAt_iff_nonempty_frechetSuperdifferential_and_nonempty_frechetSubdifferential`
-  and `DifferentiableAt.frechetSuperdifferential_eq` — `u` is differentiable at `x` exactly when
-  both sets are nonempty, and then both are `{fderiv ℝ u x}`;
-* `TauCeti.mem_frechetSuperdifferential_iff_exists_isLocalMax` — **test-function
-  characterization**: `p ∈ D⁺u(x)` exactly when `u - φ` has a local maximum at `x` for some `φ`
-  with derivative `p` at `x`; and `IsLocalMax.frechetSuperdifferential_subset` — if `u - φ` has
-  a local maximum at `x` then `D⁺φ(x) ⊆ D⁺u(x)`;
-* `HasFDerivAt.mem_frechetSuperdifferential_add_iff` — adding a function differentiable at `x`
-  translates the superdifferential by its derivative;
-* `ConvexOn.add_le_of_mem_frechetSubdifferential` and
-  `ConcaveOn.le_add_of_mem_frechetSuperdifferential` — for `u` convex (concave) on `s`, a Fréchet
-  subgradient (supergradient) at a point `x ∈ s`, possibly on the boundary, supports `u` on `s`;
-* `ConvexOn.mem_frechetSubdifferential_iff` — for `u` convex on a neighbourhood `s` of `x`, the
-  Fréchet subdifferential is the set of subgradients of `u` on `s` at `x`;
-  `ConvexOn.mem_frechetSubdifferential_iff_mem_subdifferential` — for `u` convex on all of `V`,
-  it is the convex subdifferential `TauCeti.subdifferential` for the dual pairing; and
-  `ConvexOn.innerSL_mem_frechetSubdifferential_iff` — for `u` convex on all of an inner product
-  space, `innerSL ℝ p ∈ D⁻u(x)` exactly when `p` lies in `TauCeti.subdifferential` for the inner
-  product pairing;
-* `ContinuousOn.subset_closure_setOf_nonempty_frechetSuperdifferential` — for `u` continuous on
-  an open subset `Ω` of a finite-dimensional space, the points of `Ω` where `D⁺u` is nonempty are
-  dense in `Ω`, and likewise for `D⁻u`;
-* `TauCeti.frechetSubdifferential_norm_zero` and `TauCeti.frechetSuperdifferential_norm_zero` —
-  for the norm at `0`, `D⁻` is the closed unit ball of the dual space and, on a nontrivial
-  space, `D⁺` is empty.
+  {forward}`TauCeti.differentiableAt_iff_nonempty_frechetSuperdifferential_and_nonempty_frechetSubdifferential`
+  and {forward}`DifferentiableAt.frechetSuperdifferential_eq` — $`u` is differentiable at $`x`
+  exactly when both sets are nonempty, and then both are
+  $`\{\operatorname{fderiv}(\mathbb{R}, u, x)\}`;
+* {forward}`TauCeti.mem_frechetSuperdifferential_iff_exists_isLocalMax` — *test-function
+  characterization*: $`p \in D^+u(x)` exactly when $`u - \varphi` has a local maximum at $`x` for
+  some $`\varphi` with derivative $`p` at $`x`; and
+  {forward}`IsLocalMax.frechetSuperdifferential_subset` — if $`u - \varphi` has a local maximum at
+  $`x` then $`D^+\varphi(x) \subseteq D^+u(x)`;
+* {forward}`HasFDerivAt.mem_frechetSuperdifferential_add_iff` — adding a function differentiable at
+  $`x` translates the superdifferential by its derivative;
+* {forward}`ConvexOn.add_le_of_mem_frechetSubdifferential` and
+  {forward}`ConcaveOn.le_add_of_mem_frechetSuperdifferential` — for $`u` convex (concave) on $`s`, a
+  Fréchet subgradient (supergradient) at a point $`x \in s`, possibly on the boundary, supports $`u`
+  on $`s`;
+* {forward}`ConvexOn.mem_frechetSubdifferential_iff` — for $`u` convex on a neighbourhood $`s` of
+  $`x`, the Fréchet subdifferential is the set of subgradients of $`u` on $`s` at $`x`;
+  {forward}`ConvexOn.mem_frechetSubdifferential_iff_mem_subdifferential` — for $`u` convex on all of
+  $`V`, it is the convex subdifferential {name}`TauCeti.subdifferential` for the dual pairing; and
+  {forward}`ConvexOn.innerSL_mem_frechetSubdifferential_iff` — for $`u` convex on all of an inner
+  product space, $`\operatorname{innerSL}(\mathbb{R}, p) \in D^-u(x)` exactly when $`p` lies in
+  {name}`TauCeti.subdifferential` for the inner product pairing;
+* {forward}`ContinuousOn.subset_closure_setOf_nonempty_frechetSuperdifferential` — for $`u`
+  continuous on an open subset $`\Omega` of a finite-dimensional space, the points of $`\Omega`
+  where $`D^+u` is nonempty are dense in $`\Omega`, and likewise for $`D^-u`;
+* {forward}`TauCeti.frechetSubdifferential_norm_zero` and
+  {forward}`TauCeti.frechetSuperdifferential_norm_zero` — for the norm at $`0`, $`D^-` is the closed
+  unit ball of the dual space and, on a nontrivial space, $`D^+` is empty.
 
-The characterization by test functions that are `C¹` on all of a finite-dimensional space, with a
-strict maximum and `φ x = u x`, is `TauCeti.mem_frechetSuperdifferential_iff_exists_contDiff` in
-`TauCeti.Analysis.Calculus.FrechetSubdifferential.ContDiff`.
+The characterization by test functions that are $`C^1` on all of a finite-dimensional space, with a
+strict maximum and $`\varphi x = u x`, is
+{name (scope := "TauCeti.Analysis.Calculus.FrechetSubdifferential.ContDiff")}`TauCeti.mem_frechetSuperdifferential_iff_exists_contDiff`
+in {module -checked}`TauCeti.Analysis.Calculus.FrechetSubdifferential.ContDiff`.
 
 ## References
 
 * M. G. Crandall, L. C. Evans and P.-L. Lions, *Some properties of viscosity solutions of
   Hamilton–Jacobi equations*, Trans. Amer. Math. Soc. 282 (1984), §1.
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Graduate Studies in Mathematics 19,
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Graduate Studies in Mathematics 19,
   American Mathematical Society, 2010, §10.1.2.
 * M. Bardi and I. Capuzzo-Dolcetta, *Optimal Control and Viscosity Solutions of
   Hamilton–Jacobi–Bellman Equations*, Birkhäuser, 1997, §II.1.
@@ -99,15 +109,17 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {u v φ : V → ℝ} {x : V} {p q : V →L[ℝ] ℝ}
 
-/-- The **Fréchet superdifferential** `D⁺u(x)` of `u : V → ℝ` at `x`: the continuous linear
-functionals `p` such that `u y ≤ u x + p (y - x) + o(‖y - x‖)` as `y → x`, that is, for every
-`ε > 0`, eventually `u y ≤ u x + p (y - x) + ε * ‖y - x‖`. -/
+/-- The *Fréchet superdifferential* $`D^+u(x)` of $`u : V \to \mathbb{R}` at {lean}`x`: the
+continuous linear functionals $`p` such that $`u y \le u x + p (y - x) + o(\|y - x\|)` as
+$`y \to x`, that is, for every $`\varepsilon > 0`, eventually
+$`u(y) \le u(x) + p(y - x) + \varepsilon \|y - x\|`.
+-/
 def frechetSuperdifferential (u : V → ℝ) (x : V) : Set (V →L[ℝ] ℝ) :=
   {p | ∀ ε > 0, ∀ᶠ y in 𝓝 x, u y ≤ u x + p (y - x) + ε * ‖y - x‖}
 
-/-- The **Fréchet subdifferential** `D⁻u(x)` of `u : V → ℝ` at `x`: the continuous linear
-functionals `p` such that `u x + p (y - x) - o(‖y - x‖) ≤ u y` as `y → x`, that is, for every
-`ε > 0`, eventually `u x + p (y - x) - ε * ‖y - x‖ ≤ u y`. -/
+/-- The *Fréchet subdifferential* $`D^-u(x)` of $`u : V \to \mathbb{R}` at {lean}`x`: the continuous
+linear functionals $`p` such that $`u x + p (y - x) - o(\|y - x\|) \le u y` as $`y \to x`, that is,
+for every $`\varepsilon > 0`, eventually $`u(x) + p(y - x) - \varepsilon \|y - x\| \le u(y)`. -/
 def frechetSubdifferential (u : V → ℝ) (x : V) : Set (V →L[ℝ] ℝ) :=
   {p | ∀ ε > 0, ∀ᶠ y in 𝓝 x, u x + p (y - x) - ε * ‖y - x‖ ≤ u y}
 
@@ -142,7 +154,7 @@ theorem mem_frechetSubdifferential_iff :
 
 /-! ### Negation, convexity and closedness -/
 
-/-- The superdifferential of `-u` is the negative of the subdifferential of `u`. -/
+/-- The superdifferential of $`-u` is the negative of the subdifferential of {lean}`u`. -/
 @[simp]
 theorem frechetSuperdifferential_neg (u : V → ℝ) (x : V) :
     frechetSuperdifferential (fun y ↦ -u y) x = -frechetSubdifferential u x := by
@@ -152,7 +164,7 @@ theorem frechetSuperdifferential_neg (u : V → ℝ) (x : V) :
   rw [neg_apply]
   constructor <;> intro h <;> linarith
 
-/-- The subdifferential of `-u` is the negative of the superdifferential of `u`. -/
+/-- The subdifferential of $`-u` is the negative of the superdifferential of {lean}`u`. -/
 @[simp]
 theorem frechetSubdifferential_neg (u : V → ℝ) (x : V) :
     frechetSubdifferential (fun y ↦ -u y) x = -frechetSuperdifferential u x := by
@@ -209,7 +221,7 @@ theorem isClosed_frechetSubdifferential (u : V → ℝ) (x : V) :
 
 /-! ### Sums -/
 
-/-- Superdifferentials add: `D⁺u(x) + D⁺v(x) ⊆ D⁺(u + v)(x)`. -/
+/-- Superdifferentials add: $`D^+u(x) + D^+v(x) \subseteq D^+(u + v)(x)`. -/
 theorem add_mem_frechetSuperdifferential (hp : p ∈ frechetSuperdifferential u x)
     (hq : q ∈ frechetSuperdifferential v x) :
     p + q ∈ frechetSuperdifferential (fun y ↦ u y + v y) x := fun ε hε ↦ by
@@ -217,7 +229,7 @@ theorem add_mem_frechetSuperdifferential (hp : p ∈ frechetSuperdifferential u 
   rw [add_apply]
   linarith
 
-/-- Subdifferentials add: `D⁻u(x) + D⁻v(x) ⊆ D⁻(u + v)(x)`. -/
+/-- Subdifferentials add: $`D^-u(x) + D^-v(x) \subseteq D^-(u + v)(x)`. -/
 theorem add_mem_frechetSubdifferential (hp : p ∈ frechetSubdifferential u x)
     (hq : q ∈ frechetSubdifferential v x) :
     p + q ∈ frechetSubdifferential (fun y ↦ u y + v y) x := by
@@ -227,9 +239,10 @@ theorem add_mem_frechetSubdifferential (hp : p ∈ frechetSubdifferential u x)
 
 /-! ### Convex and concave functions -/
 
-/-- **Supporting inequality of a Fréchet subgradient.** For `u` convex on `s` and `x, y ∈ s`, a
-Fréchet subgradient `p` of `u` at `x` satisfies `u x + p (y - x) ≤ u y`. No neighbourhood of `x` is
-needed: `x` may lie on the boundary of `s`. -/
+/-- *Supporting inequality of a Fréchet subgradient.* For {lean}`u` convex on {lean}`s` and
+$`x, y \in s`, a Fréchet subgradient {lean}`p` of {lean}`u` at {lean}`x` satisfies
+{lean}`u x + p (y - x) ≤ u y`. No neighbourhood of {lean}`x` is needed: {lean}`x` may lie on the
+boundary of {lean}`s`. -/
 theorem _root_.ConvexOn.add_le_of_mem_frechetSubdifferential {s : Set V} (hu : ConvexOn ℝ s u)
     (hx : x ∈ s) (hp : p ∈ frechetSubdifferential u x) {y : V} (hy : y ∈ s) :
     u x + p (y - x) ≤ u y := by
@@ -256,9 +269,10 @@ theorem _root_.ConvexOn.add_le_of_mem_frechetSubdifferential {s : Set V} (hu : C
     nlinarith [norm_nonneg (y - x)]
   linarith
 
-/-- **Supporting inequality of a Fréchet supergradient.** For `u` concave on `s` and `x, y ∈ s`, a
-Fréchet supergradient `p` of `u` at `x` satisfies `u y ≤ u x + p (y - x)`. No neighbourhood of `x`
-is needed: `x` may lie on the boundary of `s`. -/
+/-- *Supporting inequality of a Fréchet supergradient.* For {lean}`u` concave on {lean}`s` and
+$`x, y \in s`, a Fréchet supergradient {lean}`p` of {lean}`u` at {lean}`x` satisfies
+{lean}`u y ≤ u x + p (y - x)`. No neighbourhood of {lean}`x` is needed: {lean}`x` may lie on the
+boundary of {lean}`s`. -/
 theorem _root_.ConcaveOn.le_add_of_mem_frechetSuperdifferential {s : Set V} (hu : ConcaveOn ℝ s u)
     (hx : x ∈ s) (hp : p ∈ frechetSuperdifferential u x) {y : V} (hy : y ∈ s) :
     u y ≤ u x + p (y - x) := by
@@ -268,8 +282,8 @@ theorem _root_.ConcaveOn.le_add_of_mem_frechetSuperdifferential {s : Set V} (hu 
   rw [neg_apply] at h
   linarith
 
-/-- For `u` convex on a neighbourhood `s` of `x`, the Fréchet subdifferential at `x` consists of
-the subgradients of `u` on `s` at `x`. -/
+/-- For {lean}`u` convex on a neighbourhood {lean}`s` of {lean}`x`, the Fréchet subdifferential at
+{lean}`x` consists of the subgradients of {lean}`u` on {lean}`s` at {lean}`x`. -/
 theorem _root_.ConvexOn.mem_frechetSubdifferential_iff {s : Set V} (hu : ConvexOn ℝ s u)
     (hs : s ∈ 𝓝 x) :
     p ∈ frechetSubdifferential u x ↔ ∀ y ∈ s, u x + p (y - x) ≤ u y := by
@@ -278,8 +292,8 @@ theorem _root_.ConvexOn.mem_frechetSubdifferential_iff {s : Set V} (hu : ConvexO
   filter_upwards [hs] with y hy
   linarith [h y hy, mul_nonneg hε.le (norm_nonneg (y - x))]
 
-/-- For `u` concave on a neighbourhood `s` of `x`, the Fréchet superdifferential at `x` consists of
-the `p` with `u y ≤ u x + p (y - x)` for every `y ∈ s`. -/
+/-- For {lean}`u` concave on a neighbourhood {lean}`s` of {lean}`x`, the Fréchet superdifferential
+at {lean}`x` consists of the {lean}`p` with $`u y \le u x + p (y - x)` for every $`y \in s`. -/
 theorem _root_.ConcaveOn.mem_frechetSuperdifferential_iff {s : Set V} (hu : ConcaveOn ℝ s u)
     (hs : s ∈ 𝓝 x) :
     p ∈ frechetSuperdifferential u x ↔ ∀ y ∈ s, u y ≤ u x + p (y - x) := by
@@ -291,8 +305,9 @@ theorem _root_.ConcaveOn.mem_frechetSuperdifferential_iff {s : Set V} (hu : Conc
   rw [neg_apply]
   constructor <;> intro h <;> linarith
 
-/-- For `u` convex on all of `V`, the Fréchet subdifferential of `u` at `x` is the convex
-subdifferential `TauCeti.subdifferential` for the dual pairing `(v, p) ↦ p v`. -/
+/-- For {lean}`u` convex on all of {lean}`V`, the Fréchet subdifferential of {lean}`u` at {lean}`x`
+is the convex subdifferential {name}`TauCeti.subdifferential` for the dual pairing
+$`(v, p) \mapsto p v`. -/
 theorem _root_.ConvexOn.mem_frechetSubdifferential_iff_mem_subdifferential
     (hu : ConvexOn ℝ univ u) :
     p ∈ frechetSubdifferential u x ↔
@@ -300,11 +315,11 @@ theorem _root_.ConvexOn.mem_frechetSubdifferential_iff_mem_subdifferential
   rw [hu.mem_frechetSubdifferential_iff univ_mem, mem_subdifferential_coe_iff]
   simp
 
-/-- On a real inner product space, for `u` convex on all of the space, the functional
-`⟪p, ·⟫ = innerSL ℝ p` lies in the Fréchet subdifferential of `u` at `x` exactly when `p` lies
-in the convex subdifferential `TauCeti.subdifferential` for the inner product pairing. This only
-describes the functionals of the form `⟪p, ·⟫`; on an incomplete space `D⁻u(x)` may contain
-others. -/
+/-- On a real inner product space, for {lean}`u` convex on all of the space, the functional
+$`\langle p, \cdot \rangle`, that is {lean}`innerSL ℝ p`, lies in the Fréchet subdifferential of
+{lean}`u` at {lean}`x` exactly when {lean}`p` lies in the convex subdifferential
+{name}`TauCeti.subdifferential` for the inner product pairing. This only describes the functionals
+of the form $`\langle p, \cdot \rangle`; on an incomplete space $`D^-u(x)` may contain others. -/
 theorem _root_.ConvexOn.innerSL_mem_frechetSubdifferential_iff {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] {u : E → ℝ} {x p : E}
     (hu : ConvexOn ℝ univ u) :
@@ -315,14 +330,14 @@ theorem _root_.ConvexOn.innerSL_mem_frechetSubdifferential_iff {E : Type*}
 
 /-! ### Differentiability -/
 
-/-- The derivative of `u` at `x` lies in the superdifferential. -/
+/-- The derivative of {lean}`u` at {lean}`x` lies in the superdifferential. -/
 theorem _root_.HasFDerivAt.mem_frechetSuperdifferential (h : HasFDerivAt u p x) :
     p ∈ frechetSuperdifferential u x := fun _ hε ↦
   (h.isLittleO.def hε).mono fun y hy ↦ by
     rw [Real.norm_eq_abs, abs_le] at hy
     linarith [hy.2]
 
-/-- The derivative of `u` at `x` lies in the subdifferential. -/
+/-- The derivative of {lean}`u` at {lean}`x` lies in the subdifferential. -/
 theorem _root_.HasFDerivAt.mem_frechetSubdifferential (h : HasFDerivAt u p x) :
     p ∈ frechetSubdifferential u x := fun _ hε ↦
   (h.isLittleO.def hε).mono fun y hy ↦ by
@@ -345,8 +360,8 @@ theorem eq_of_mem_frechetSuperdifferential_of_mem_frechetSubdifferential
   simp only [add_sub_cancel_left, sub_sub_cancel_left, map_neg, sub_apply, zero_add] at h₁ h₂
   linarith
 
-/-- `p` is the Fréchet derivative of `u` at `x` exactly when it lies in both the superdifferential
-and the subdifferential of `u` at `x`. -/
+/-- {lean}`p` is the Fréchet derivative of {lean}`u` at {lean}`x` exactly when it lies in both the
+superdifferential and the subdifferential of {lean}`u` at {lean}`x`. -/
 theorem hasFDerivAt_iff_mem_frechetSuperdifferential_and_mem_frechetSubdifferential :
     HasFDerivAt u p x ↔ p ∈ frechetSuperdifferential u x ∧ p ∈ frechetSubdifferential u x := by
   refine ⟨fun h ↦ ⟨h.mem_frechetSuperdifferential, h.mem_frechetSubdifferential⟩,
@@ -355,32 +370,36 @@ theorem hasFDerivAt_iff_mem_frechetSuperdifferential_and_mem_frechetSubdifferent
   rw [Real.norm_eq_abs, abs_le]
   constructor <;> linarith
 
-/-- If `u` has derivative `p` at `x` then its superdifferential at `x` is `{p}`. -/
+/-- If {lean}`u` has derivative {lean}`p` at {lean}`x` then its superdifferential at {lean}`x` is
+{lean}`({p} : Set (V →L[ℝ] ℝ))`. -/
 theorem _root_.HasFDerivAt.frechetSuperdifferential_eq (h : HasFDerivAt u p x) :
     frechetSuperdifferential u x = {p} :=
   eq_singleton_iff_unique_mem.2 ⟨h.mem_frechetSuperdifferential, fun _ hq ↦
     eq_of_mem_frechetSuperdifferential_of_mem_frechetSubdifferential hq
       h.mem_frechetSubdifferential⟩
 
-/-- If `u` has derivative `p` at `x` then its subdifferential at `x` is `{p}`. -/
+/-- If {lean}`u` has derivative {lean}`p` at {lean}`x` then its subdifferential at {lean}`x` is
+{lean}`({p} : Set (V →L[ℝ] ℝ))`. -/
 theorem _root_.HasFDerivAt.frechetSubdifferential_eq (h : HasFDerivAt u p x) :
     frechetSubdifferential u x = {p} :=
   eq_singleton_iff_unique_mem.2 ⟨h.mem_frechetSubdifferential, fun _ hq ↦
     (eq_of_mem_frechetSuperdifferential_of_mem_frechetSubdifferential
       h.mem_frechetSuperdifferential hq).symm⟩
 
-/-- At a point of differentiability the superdifferential is `{fderiv ℝ u x}`. -/
+/-- At a point of differentiability the superdifferential is
+$`\{\operatorname{fderiv}(\mathbb{R}, u, x)\}`. -/
 theorem _root_.DifferentiableAt.frechetSuperdifferential_eq (h : DifferentiableAt ℝ u x) :
     frechetSuperdifferential u x = {fderiv ℝ u x} :=
   h.hasFDerivAt.frechetSuperdifferential_eq
 
-/-- At a point of differentiability the subdifferential is `{fderiv ℝ u x}`. -/
+/-- At a point of differentiability the subdifferential is
+$`\{\operatorname{fderiv}(\mathbb{R}, u, x)\}`. -/
 theorem _root_.DifferentiableAt.frechetSubdifferential_eq (h : DifferentiableAt ℝ u x) :
     frechetSubdifferential u x = {fderiv ℝ u x} :=
   h.hasFDerivAt.frechetSubdifferential_eq
 
-/-- `u` is differentiable at `x` exactly when both its superdifferential and its subdifferential
-at `x` are nonempty. -/
+/-- {lean}`u` is differentiable at {lean}`x` exactly when both its superdifferential and its
+subdifferential at {lean}`x` are nonempty. -/
 theorem differentiableAt_iff_nonempty_frechetSuperdifferential_and_nonempty_frechetSubdifferential :
     DifferentiableAt ℝ u x ↔
       (frechetSuperdifferential u x).Nonempty ∧ (frechetSubdifferential u x).Nonempty := by
@@ -390,7 +409,8 @@ theorem differentiableAt_iff_nonempty_frechetSuperdifferential_and_nonempty_frec
   exact (hasFDerivAt_iff_mem_frechetSuperdifferential_and_mem_frechetSubdifferential.2
     ⟨hp, hq⟩).differentiableAt
 
-/-- Adding a function with derivative `q` at `x` translates the superdifferential by `q`. -/
+/-- Adding a function with derivative {lean}`q` at {lean}`x` translates the superdifferential by
+{lean}`q`. -/
 theorem _root_.HasFDerivAt.mem_frechetSuperdifferential_add_iff (hv : HasFDerivAt v q x) :
     p ∈ frechetSuperdifferential (fun y ↦ u y + v y) x ↔
       p - q ∈ frechetSuperdifferential u x := by
@@ -399,7 +419,8 @@ theorem _root_.HasFDerivAt.mem_frechetSuperdifferential_add_iff (hv : HasFDerivA
   rw [sub_eq_add_neg]
   simpa using add_mem_frechetSuperdifferential hp hv.neg.mem_frechetSuperdifferential
 
-/-- Adding a function with derivative `q` at `x` translates the subdifferential by `q`. -/
+/-- Adding a function with derivative {lean}`q` at {lean}`x` translates the subdifferential by
+{lean}`q`. -/
 theorem _root_.HasFDerivAt.mem_frechetSubdifferential_add_iff (hv : HasFDerivAt v q x) :
     p ∈ frechetSubdifferential (fun y ↦ u y + v y) x ↔
       p - q ∈ frechetSubdifferential u x := by
@@ -410,37 +431,37 @@ theorem _root_.HasFDerivAt.mem_frechetSubdifferential_add_iff (hv : HasFDerivAt 
 
 /-! ### Test functions -/
 
-/-- If `u - φ` has a local maximum at `x`, every superdifferential of `φ` at `x` is a
-superdifferential of `u` at `x`. -/
+/-- If $`u - \varphi` has a local maximum at {lean}`x`, every superdifferential of {lean}`φ` at
+{lean}`x` is a superdifferential of {lean}`u` at {lean}`x`. -/
 theorem _root_.IsLocalMax.frechetSuperdifferential_subset
     (h : IsLocalMax (fun y ↦ u y - φ y) x) :
     frechetSuperdifferential φ x ⊆ frechetSuperdifferential u x := fun _ hp ε hε ↦ by
   filter_upwards [h, hp ε hε] with y hy hφy
   linarith
 
-/-- If `u - φ` has a local minimum at `x`, every subdifferential of `φ` at `x` is a
-subdifferential of `u` at `x`. -/
+/-- If $`u - \varphi` has a local minimum at {lean}`x`, every subdifferential of {lean}`φ` at
+{lean}`x` is a subdifferential of {lean}`u` at {lean}`x`. -/
 theorem _root_.IsLocalMin.frechetSubdifferential_subset
     (h : IsLocalMin (fun y ↦ u y - φ y) x) :
     frechetSubdifferential φ x ⊆ frechetSubdifferential u x := fun _ hp ε hε ↦ by
   filter_upwards [h, hp ε hε] with y hy hφy
   linarith
 
-/-- If `u - φ` has a local maximum at `x` and `φ` has derivative `p` at `x`, then `p` is a
-superdifferential of `u` at `x`. -/
+/-- If $`u - \varphi` has a local maximum at {lean}`x` and {lean}`φ` has derivative {lean}`p` at
+{lean}`x`, then {lean}`p` is a superdifferential of {lean}`u` at {lean}`x`. -/
 theorem _root_.IsLocalMax.mem_frechetSuperdifferential (h : IsLocalMax (fun y ↦ u y - φ y) x)
     (hφ : HasFDerivAt φ p x) : p ∈ frechetSuperdifferential u x :=
   h.frechetSuperdifferential_subset hφ.mem_frechetSuperdifferential
 
-/-- If `u - φ` has a local minimum at `x` and `φ` has derivative `p` at `x`, then `p` is a
-subdifferential of `u` at `x`. -/
+/-- If $`u - \varphi` has a local minimum at {lean}`x` and {lean}`φ` has derivative {lean}`p` at
+{lean}`x`, then {lean}`p` is a subdifferential of {lean}`u` at {lean}`x`. -/
 theorem _root_.IsLocalMin.mem_frechetSubdifferential (h : IsLocalMin (fun y ↦ u y - φ y) x)
     (hφ : HasFDerivAt φ p x) : p ∈ frechetSubdifferential u x :=
   h.frechetSubdifferential_subset hφ.mem_frechetSubdifferential
 
-/-- **Test-function characterization of the superdifferential.** `p ∈ D⁺u(x)` exactly when there
-is a function `φ` with derivative `p` at `x` such that `u - φ` has a local maximum at `x`. One can
-take `φ y = max (u y) (u x + p (y - x))`. -/
+/-- *Test-function characterization of the superdifferential.* $`p \in D^+u(x)` exactly when there
+is a function $`\varphi` with derivative {lean}`p` at {lean}`x` such that $`u - \varphi` has a local
+maximum at {lean}`x`. One can take $`\varphi(y) = \max(u(y), u(x) + p(y - x))`. -/
 theorem mem_frechetSuperdifferential_iff_exists_isLocalMax :
     p ∈ frechetSuperdifferential u x ↔
       ∃ φ : V → ℝ, HasFDerivAt φ p x ∧ IsLocalMax (fun y ↦ u y - φ y) x := by
@@ -457,9 +478,9 @@ theorem mem_frechetSuperdifferential_iff_exists_isLocalMax :
     rw [hφx, sub_self, sub_nonpos]
     exact le_max_left _ _
 
-/-- **Test-function characterization of the subdifferential.** `p ∈ D⁻u(x)` exactly when there
-is a function `φ` with derivative `p` at `x` such that `u - φ` has a local minimum at `x`. One can
-take `φ y = min (u y) (u x + p (y - x))`. -/
+/-- *Test-function characterization of the subdifferential.* $`p \in D^-u(x)` exactly when there is
+a function $`\varphi` with derivative {lean}`p` at {lean}`x` such that $`u - \varphi` has a local
+minimum at {lean}`x`. One can take $`\varphi(y) = \min(u(y), u(x) + p(y - x))`. -/
 theorem mem_frechetSubdifferential_iff_exists_isLocalMin :
     p ∈ frechetSubdifferential u x ↔
       ∃ φ : V → ℝ, HasFDerivAt φ p x ∧ IsLocalMin (fun y ↦ u y - φ y) x := by
@@ -472,8 +493,8 @@ theorem mem_frechetSubdifferential_iff_exists_isLocalMin :
 
 /-! ### Density -/
 
-/-- For `u` continuous on an open subset `Ω` of a finite-dimensional space, the points of `Ω` at
-which the superdifferential of `u` is nonempty are dense in `Ω`. -/
+/-- For {lean}`u` continuous on an open subset {lean}`Ω` of a finite-dimensional space, the points
+of {lean}`Ω` at which the superdifferential of {lean}`u` is nonempty are dense in {lean}`Ω`. -/
 theorem _root_.ContinuousOn.subset_closure_setOf_nonempty_frechetSuperdifferential
     [FiniteDimensional ℝ V] {Ω : Set V} (hu : ContinuousOn u Ω) (hΩ : IsOpen Ω) :
     Ω ⊆ closure {x | x ∈ Ω ∧ (frechetSuperdifferential u x).Nonempty} := by
@@ -512,8 +533,8 @@ theorem _root_.ContinuousOn.subset_closure_setOf_nonempty_frechetSuperdifferenti
     mem_of_superset (Euclidean.isOpen_ball.mem_nhds hy) Euclidean.ball_subset_closedBall
   exact ⟨y, hrU hyK |>.1, hrU hyK |>.2, _, hloc.mem_frechetSuperdifferential (hφ y).hasFDerivAt⟩
 
-/-- For `u` continuous on an open subset `Ω` of a finite-dimensional space, the points of `Ω` at
-which the subdifferential of `u` is nonempty are dense in `Ω`. -/
+/-- For {lean}`u` continuous on an open subset {lean}`Ω` of a finite-dimensional space, the points
+of {lean}`Ω` at which the subdifferential of {lean}`u` is nonempty are dense in {lean}`Ω`. -/
 theorem _root_.ContinuousOn.subset_closure_setOf_nonempty_frechetSubdifferential
     [FiniteDimensional ℝ V] {Ω : Set V} (hu : ContinuousOn u Ω) (hΩ : IsOpen Ω) :
     Ω ⊆ closure {x | x ∈ Ω ∧ (frechetSubdifferential u x).Nonempty} := by

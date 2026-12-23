@@ -10,41 +10,50 @@ public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import Mathlib.Topology.UniformSpace.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniformly smooth functions on a set
 
-`TauCeti.UniformContDiffOn 𝕜 n G s` says that a function `G : X → Y` between normed spaces has a
-chain of derivative families `G', G'', …` up to order `n`, each the derivative at every point of
-`s` of the previous one, such that `G` and all these derivatives are uniformly continuous on `s`
-and the derivatives of orders `1` to `n` are bounded on `s` (`G` itself need not be bounded). On any
-set `s`, `G` is `C^n` on `s` (`UniformContDiffOn.contDiffOn`). The derivatives are carried
-along as functions `X → (X →L[𝕜] ⋯ →L[𝕜] Y)` rather than as iterated Fréchet derivatives,
-so a proof by induction on `n` applies the case `n` to the derivative of `G`. The domain and
-target may lie in different universes. After the first derivative, the target universe is the
-maximum of their universes and is closed under further derivatives.
+{forward}`TauCeti.UniformContDiffOn` applied to $`𝕜`, $`n`, $`G` and $`s` says that a function
+$`G : X \to Y` between normed spaces has a chain of derivative families $`G', G'', \ldots` up to
+order $`n`, each the derivative at every point of $`s` of the previous one, such that $`G` and all
+these derivatives are uniformly continuous on $`s` and the derivatives of orders $`1` to $`n` are
+bounded on $`s` ($`G` itself need not be bounded). On any set $`s`, $`G` is $`C^n` on $`s`
+({forward (full := TauCeti.UniformContDiffOn.contDiffOn)}`UniformContDiffOn.contDiffOn`). The
+derivatives are carried along as functions $`X \to (X \to_{L[𝕜]} \cdots \to_{L[𝕜]} Y)` (valued in
+iterated continuous linear maps) rather than as iterated Fréchet derivatives, so a proof by
+induction on $`n` applies the case $`n` to the derivative of $`G`. The domain and target may lie in
+different universes. After the first derivative, the target universe is
+the maximum of their universes and is closed under further derivatives.
 
 This is the regularity needed for superposition operators on bounded continuous functions: the
-uniform control is what makes the derivative of `f ↦ G ∘ f` converge at all the points `f t` at
-once.
+uniform control is what makes the derivative of $`f \mapsto G \circ f` converge at all the points
+$`f(t)` at once.
 
 ## Main declarations
 
-* `TauCeti.UniformContDiffOn`: the definition, with `TauCeti.uniformContDiffOn_zero_iff` and
-  `TauCeti.uniformContDiffOn_succ_iff` unfolding it.
-* `TauCeti.UniformContDiffOn.uniformContinuousOn`, `.continuousOn`, `.differentiableAt` and
-  `.contDiffOn`: the relation to Mathlib's `ContDiffOn`.
-* `TauCeti.UniformContDiffOn.mono` and `TauCeti.UniformContDiffOn.of_le`: shrinking the set and
-  lowering the order. `TauCeti.UniformContDiffOn.congr`: the predicate depends only on the values
-  of the function on a neighborhood of the set.
-* `TauCeti.UniformContDiffOn.neg` and `TauCeti.UniformContDiffOn.continuousLinearMap_comp`:
-  negation and postcomposition with a continuous linear map preserve the predicate.
-* `TauCeti.uniformContDiffOn_succ_iff_fderiv_of_isOpen`: on an open set, the derivative family is
-  `fderiv`.
-* `ContDiffAt.exists_uniformContDiffOn_closedBall`: a function that is `C^n` at a point is
-  uniformly `C^n` on a small closed ball about it.
-* `ContDiffOn.uniformContDiffOn`: a function that is `C^n` on a neighborhood of a compact set is
-  uniformly `C^n` on it.
+* {forward}`TauCeti.UniformContDiffOn`: the definition, with
+  {forward}`TauCeti.uniformContDiffOn_zero_iff` and {forward}`TauCeti.uniformContDiffOn_succ_iff`
+  unfolding it.
+* {forward}`TauCeti.UniformContDiffOn.uniformContinuousOn`,
+  {forward}`TauCeti.UniformContDiffOn.continuousOn`,
+  {forward}`TauCeti.UniformContDiffOn.differentiableAt` and
+  {forward}`TauCeti.UniformContDiffOn.contDiffOn`: the relation to Mathlib's {name}`ContDiffOn`.
+* {forward}`TauCeti.UniformContDiffOn.mono` and {forward}`TauCeti.UniformContDiffOn.of_le`:
+  shrinking the set and lowering the order. {forward}`TauCeti.UniformContDiffOn.congr`: the
+  predicate depends only on the values of the function on a neighborhood of the set.
+* {forward}`TauCeti.UniformContDiffOn.neg` and
+  {forward}`TauCeti.UniformContDiffOn.continuousLinearMap_comp`: negation and postcomposition with a
+  continuous linear map preserve the predicate.
+* {forward}`TauCeti.uniformContDiffOn_succ_iff_fderiv_of_isOpen`: on an open set, the derivative
+  family is {name}`fderiv`.
+* {forward}`ContDiffAt.exists_uniformContDiffOn_closedBall`: a function that is $`C^n` at a point is
+  uniformly $`C^n` on a small closed ball about it.
+* {forward}`ContDiffOn.uniformContDiffOn`: a function that is $`C^n` on a neighborhood of a compact
+  set is uniformly $`C^n` on it.
 -/
 
 public section
@@ -66,9 +75,9 @@ private def uniformContDiffOnAux : (n : ℕ) → {Y : Type (max u v)} →
     ∃ G' : X → X →L[𝕜] _, (∀ x ∈ s, HasFDerivAt G (G' x) x) ∧
       (∃ C, ∀ x ∈ s, ‖G' x‖ ≤ C) ∧ uniformContDiffOnAux n G' s
 
-/-- A function `G : X → Y` is **uniformly `C^n` on `s`** if it is uniformly continuous on `s`, and
-for `n + 1` it also has a derivative `G' x` at every point `x` of `s`, bounded on `s`, such that
-`G'` is uniformly `C^n` on `s`. Domain and target universes are independent. -/
+/-- A function $`G : X \to Y` is *uniformly $`C^n` on $`s`* if it is uniformly continuous on $`s`,
+and for $`n + 1` it also has a derivative $`G'(x)` at every point $`x` of $`s`, bounded on $`s`,
+such that $`G'` is uniformly $`C^n` on $`s`. Domain and target universes are independent. -/
 def UniformContDiffOn {Y : Type v} [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] :
     (n : ℕ) → (X → Y) → Set X → Prop
   | 0 => fun G s ↦ UniformContinuousOn G s
@@ -94,13 +103,13 @@ private theorem uniformContDiffOnAux_eq {Y : Type (max u v)} [NormedAddCommGroup
 
 variable {𝕜} {s : Set X} {Y : Type v} [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] {G : X → Y}
 
-/-- Uniform `C^0` regularity is uniform continuity. -/
+/-- Uniform $`C^0` regularity is uniform continuity. -/
 @[simp]
 theorem uniformContDiffOn_zero_iff : UniformContDiffOn 𝕜 0 G s ↔ UniformContinuousOn G s :=
   Iff.rfl
 
-/-- Uniform `C^{n+1}` regularity: uniform continuity, and a derivative that is bounded on `s` and
-uniformly `C^n`. -/
+/-- Uniform $`C^{n+1}` regularity: uniform continuity, and a derivative that is bounded on {lean}`s`
+and uniformly $`C^n`. -/
 theorem uniformContDiffOn_succ_iff {n : ℕ} :
     UniformContDiffOn 𝕜 (n + 1) G s ↔ UniformContinuousOn G s ∧
       ∃ G' : X → X →L[𝕜] Y, (∀ x ∈ s, HasFDerivAt G (G' x) x) ∧ (∃ C, ∀ x ∈ s, ‖G' x‖ ≤ C) ∧
@@ -125,7 +134,7 @@ private theorem uniformContDiffOn_mono_aux {t : Set X} (hts : t ⊆ s) :
     exact uniformContDiffOn_succ_iff.2 ⟨hu.mono hts, G', fun x hx ↦ hG' x (hts hx),
       ⟨C, fun x hx ↦ hC x (hts hx)⟩, ih hG'n⟩
 
-/-- Uniform `C^n` regularity on `s` implies it on every subset of `s`. -/
+/-- Uniform $`C^n` regularity on {lean}`s` implies it on every subset of {lean}`s`. -/
 theorem UniformContDiffOn.mono {t : Set X} (hts : t ⊆ s) {n : ℕ}
     (h : UniformContDiffOn 𝕜 n G s) : UniformContDiffOn 𝕜 n G t := by
   cases n with
@@ -146,7 +155,7 @@ private theorem uniformContDiffOn_of_succ_aux :
     obtain ⟨hu, G', hG', hC, hG'n⟩ := uniformContDiffOn_succ_iff.1 h
     exact uniformContDiffOn_succ_iff.2 ⟨hu, G', hG', hC, ih hG'n⟩
 
-/-- Uniform `C^{n+1}` regularity implies uniform `C^n` regularity. -/
+/-- Uniform $`C^{n+1}` regularity implies uniform $`C^n` regularity. -/
 theorem UniformContDiffOn.of_succ {n : ℕ} (h : UniformContDiffOn 𝕜 (n + 1) G s) :
     UniformContDiffOn 𝕜 n G s := by
   cases n with
@@ -156,8 +165,9 @@ theorem UniformContDiffOn.of_succ {n : ℕ} (h : UniformContDiffOn 𝕜 (n + 1) 
     exact uniformContDiffOn_succ_iff.2
       ⟨hu, G', hG', hC, uniformContDiffOn_of_succ_aux.{u, v, w} hG'n⟩
 
-/-- A function that is Lipschitz on a neighborhood `t` of `s`, with a derivative `G' x` at every
-point of `s` that is uniformly continuous on `s`, is uniformly `C^1` on `s`. -/
+/-- A function that is Lipschitz on a neighborhood {lean}`t` of {lean}`s`, with a derivative
+$`G'(x)` at every point of {lean}`s` that is uniformly continuous on {lean}`s`, is uniformly $`C^1`
+on {lean}`s`. -/
 theorem _root_.LipschitzOnWith.uniformContDiffOn_one {C : NNReal} {t : Set X}
     (hG : LipschitzOnWith C G t) (ht : t ∈ 𝓝ˢ s) {G' : X → X →L[𝕜] Y}
     (hGs : ∀ x ∈ s, HasFDerivAt G (G' x) x) (hG' : UniformContinuousOn G' s) :
@@ -166,41 +176,41 @@ theorem _root_.LipschitzOnWith.uniformContDiffOn_one {C : NNReal} {t : Set X}
     ⟨C, fun x hx ↦ (hGs x hx).le_of_lipschitzOn (mem_nhdsSet_iff_forall.1 ht x hx) hG⟩,
     uniformContDiffOn_zero_iff.2 hG'⟩
 
-/-- A Lipschitz function with a derivative `G' x` at every point of `s`, where `G'` is uniformly
-continuous on `s`, is uniformly `C^1` on `s`. -/
+/-- A Lipschitz function with a derivative $`G'(x)` at every point of {lean}`s`, where {lean}`G'` is
+uniformly continuous on {lean}`s`, is uniformly $`C^1` on {lean}`s`. -/
 theorem _root_.LipschitzWith.uniformContDiffOn_one {C : NNReal} (hG : LipschitzWith C G)
     {G' : X → X →L[𝕜] Y} (hGs : ∀ x ∈ s, HasFDerivAt G (G' x) x)
     (hG' : UniformContinuousOn G' s) : UniformContDiffOn 𝕜 1 G s :=
   (hG.lipschitzOnWith (s := univ)).uniformContDiffOn_one univ_mem hGs hG'
 
-/-- Uniform `C^n` regularity implies uniform `C^m` regularity for `m ≤ n`. -/
+/-- Uniform $`C^n` regularity implies uniform $`C^m` regularity for $`m \le n`. -/
 theorem UniformContDiffOn.of_le {m n : ℕ} (hmn : m ≤ n) (h : UniformContDiffOn 𝕜 n G s) :
     UniformContDiffOn 𝕜 m G s := by
   induction n, hmn using Nat.le_induction with
   | base => exact h
   | succ n _ ih => exact ih h.of_succ
 
-/-- A uniformly `C^n` function is uniformly continuous on `s`. -/
+/-- A uniformly $`C^n` function is uniformly continuous on {lean}`s`. -/
 theorem UniformContDiffOn.uniformContinuousOn {n : ℕ} (h : UniformContDiffOn 𝕜 n G s) :
     UniformContinuousOn G s := by
   cases n with
   | zero => exact uniformContDiffOn_zero_iff.1 h
   | succ n => exact (uniformContDiffOn_succ_iff.1 h).1
 
-/-- A uniformly `C^n` function is continuous on `s`. -/
+/-- A uniformly $`C^n` function is continuous on {lean}`s`. -/
 theorem UniformContDiffOn.continuousOn {n : ℕ} (h : UniformContDiffOn 𝕜 n G s) :
     ContinuousOn G s :=
   h.uniformContinuousOn.continuousOn
 
-/-- A uniformly `C^n` function with `1 ≤ n` is differentiable at every point of `s`. -/
+/-- A uniformly $`C^n` function with $`1 \le n` is differentiable at every point of {lean}`s`. -/
 theorem UniformContDiffOn.differentiableAt {n : ℕ} (hn : 1 ≤ n) (h : UniformContDiffOn 𝕜 n G s)
     {x : X} (hx : x ∈ s) : DifferentiableAt 𝕜 G x := by
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le' hn
   obtain ⟨-, G', hG', -⟩ := uniformContDiffOn_succ_iff.1 h
   exact (hG' x hx).differentiableAt
 
-/-- Uniform `C^n` regularity on `s` depends only on the values of the function on a neighborhood
-of `s`. -/
+/-- Uniform $`C^n` regularity on {lean}`s` depends only on the values of the function on a
+neighborhood of {lean}`s`. -/
 theorem UniformContDiffOn.congr {n : ℕ} {G₂ : X → Y} (hGG : G =ᶠ[𝓝ˢ s] G₂)
     (h : UniformContDiffOn 𝕜 n G s) : UniformContDiffOn 𝕜 n G₂ s := by
   cases n with
@@ -224,7 +234,7 @@ private theorem uniformContDiffOn_continuousLinearMap_comp_aux {Y Z : Type (max 
         (mul_le_mul_of_nonneg_left (hC x hx) (norm_nonneg _))⟩,
       ih (ContinuousLinearMap.compL 𝕜 X Y Z L) hG'n⟩
 
-/-- A continuous linear map applied after a uniformly `C^n` function gives a uniformly `C^n`
+/-- A continuous linear map applied after a uniformly $`C^n` function gives a uniformly $`C^n`
 function. The two targets lie in the same universe. -/
 theorem UniformContDiffOn.continuousLinearMap_comp {Z : Type v} [NormedAddCommGroup Z]
     [NormedSpace 𝕜 Z] (L : Y →L[𝕜] Z) {n : ℕ} (h : UniformContDiffOn 𝕜 n G s) :
@@ -240,14 +250,14 @@ theorem UniformContDiffOn.continuousLinearMap_comp {Z : Type v} [NormedAddCommGr
       uniformContDiffOn_continuousLinearMap_comp_aux.{u, v, w}
         (ContinuousLinearMap.compL 𝕜 X Y Z L) hG'n⟩
 
-/-- The negative of a uniformly `C^n` function is uniformly `C^n`. -/
+/-- The negative of a uniformly $`C^n` function is uniformly $`C^n`. -/
 theorem UniformContDiffOn.neg {n : ℕ} (h : UniformContDiffOn 𝕜 n G s) :
     UniformContDiffOn 𝕜 n (fun x ↦ -G x) s := by
   simpa using h.continuousLinearMap_comp (-ContinuousLinearMap.id 𝕜 Y)
 
-/-- **The derivative characterization of uniform regularity on an open set.** A function is
-uniformly `C^{n+1}` on an open set `s` if and only if it is differentiable and uniformly
-continuous on `s`, with `fderiv 𝕜 G` bounded and uniformly `C^n` on `s`. -/
+/-- *The derivative characterization of uniform regularity on an open set.* A function is
+uniformly $`C^{n+1}` on an open set {lean}`s` if and only if it is differentiable and uniformly
+continuous on {lean}`s`, with {lean}`fderiv 𝕜 G` bounded and uniformly $`C^n` on {lean}`s`. -/
 theorem uniformContDiffOn_succ_iff_fderiv_of_isOpen (hs : IsOpen s) {n : ℕ} :
     UniformContDiffOn 𝕜 (n + 1) G s ↔ DifferentiableOn 𝕜 G s ∧ UniformContinuousOn G s ∧
       (∃ C, ∀ x ∈ s, ‖fderiv 𝕜 G x‖ ≤ C) ∧ UniformContDiffOn 𝕜 n (fderiv 𝕜 G) s := by
@@ -279,7 +289,7 @@ private theorem uniformContDiffOn_contDiffOn_aux {Z : Type (max u v)} [NormedAdd
     obtain ⟨-, G', hG', -, hG'n⟩ := uniformContDiffOn_succ_iff.1 h
     exact uniformContDiffOn_contDiffOn_step hG' (ih hG'n)
 
-/-- A uniformly `C^n` function is `C^n` on an arbitrary set. -/
+/-- A uniformly $`C^n` function is $`C^n` on an arbitrary set. -/
 theorem UniformContDiffOn.contDiffOn {n : ℕ} (h : UniformContDiffOn 𝕜 n G s) :
     ContDiffOn 𝕜 n G s := by
   cases n with
@@ -308,9 +318,10 @@ private theorem uniformContDiffOn_of_contDiffOn_aux {Z : Type (max u v)} [Normed
     exact uniformContDiffOn_of_contDiffOn_step ht hst hs hG
       (ih (hG.fderiv_of_isOpen ht (by simp)))
 
-/-- **A smooth function is uniformly smooth on a compact set.** If `G` is `C^n` on a neighborhood
-`t` of a compact set `s`, then `G` is uniformly `C^n` on `s`: every derivative is continuous on
-the interior of `t`, hence bounded and uniformly continuous on `s`. -/
+/-- *A smooth function is uniformly smooth on a compact set.* If {lean}`G` is $`C^n` on a
+neighborhood {lean}`t` of a compact set {lean}`s`, then {lean}`G` is uniformly $`C^n` on {lean}`s`:
+every derivative is continuous on the interior of {lean}`t`, hence bounded and uniformly continuous
+on {lean}`s`. -/
 theorem _root_.ContDiffOn.uniformContDiffOn {t : Set X} (ht : t ∈ 𝓝ˢ s) (hs : IsCompact s) {n : ℕ}
     (hG : ContDiffOn 𝕜 n G t) : UniformContDiffOn 𝕜 n G s := by
   have hst : s ⊆ interior t := subset_interior_iff_mem_nhdsSet.2 ht
@@ -322,7 +333,7 @@ theorem _root_.ContDiffOn.uniformContDiffOn {t : Set X} (ht : t ∈ 𝓝ˢ s) (h
       (uniformContDiffOn_of_contDiffOn_aux.{u, v, w} isOpen_interior hst hs
         (hG.fderiv_of_isOpen isOpen_interior (by simp)))
 
-/-- **A function that is `C^n` at a point is uniformly `C^n` on a small closed ball.** It is `C^n`
+/-- *A function that is $`C^n` at a point is uniformly $`C^n` on a small closed ball.* It is $`C^n`
 on a neighborhood of the point, and a closed ball in a proper space is compact. -/
 theorem _root_.ContDiffAt.exists_uniformContDiffOn_closedBall [ProperSpace X] {n : ℕ} {y : X}
     (hG : ContDiffAt 𝕜 n G y) : ∃ r > 0, UniformContDiffOn 𝕜 n G (Metric.closedBall y r) := by

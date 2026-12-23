@@ -10,6 +10,9 @@ import TauCeti.Analysis.Calculus.BumpFunction.Basic
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth real time maps
@@ -18,7 +21,7 @@ A point in the interior of a real time domain has a smooth reparametrization int
 that equals the identity near the point. On a closed interval, there is a smooth surjection
 from the line with a continuous right inverse on the interval.
 
-`TauCeti.continuousOn_prod_of_comp_time` transfers continuity after reparametrization to a
+{forward}`TauCeti.continuousOn_prod_of_comp_time` transfers continuity after reparametrization to a
 time set on which the time map has a continuous right inverse. Applied to metric-family
 quantities, it gives joint continuity on closed time slabs.
 

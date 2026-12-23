@@ -7,30 +7,39 @@ module
 
 public import TauCeti.NumberTheory.Supernatural
 import Mathlib.Data.Nat.Factorial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The supernatural invariant of a sequence of matrix sizes
 
-A UHF algebra is presented as an inductive limit of matrix algebras `M_{d₀} → M_{d₁} → ⋯`
-with unital connecting maps, so that each size `dₙ` divides the next. Its supernatural invariant
-is the supremum of the sizes in the divisibility order, `supernaturalOfSizes d = ⨆ₙ ofNat dₙ`
-(Glimm, Definition 1.3). This file defines it and computes it in the standard examples.
+A UHF algebra is presented as an inductive limit of matrix algebras
+$`M_{d_0} \to M_{d_1} \to \cdots` with unital connecting maps, so that each size $`d_n` divides the
+next. Its supernatural invariant is the supremum of the sizes in the divisibility order,
+$`\operatorname{supernaturalOfSizes}(d) = \sup_n \operatorname{ofNat}(d_n)` (Glimm, Definition 1.3).
+This file defines it and computes it in the standard examples.
 
 ## Main definitions
 
-* `TauCeti.Supernatural.supernaturalOfSizes d`: the supremum `⨆ₙ ofNat (d n)`.
+* {forward_lean}`TauCeti.Supernatural.supernaturalOfSizes d`: the supremum
+  $`\sup_n \operatorname{ofNat}(d(n))`.
 
 ## Main statements
 
-* `TauCeti.Supernatural.supernaturalOfSizes_le_iff`: `supernaturalOfSizes d ≤ ν` exactly when
-  every size divides `ν`.
-* `TauCeti.Supernatural.supernaturalOfSizes_const`, `supernaturalOfSizes_prime_pow` and
-  `supernaturalOfSizes_factorial`: constant sizes `d` give `ofNat d`, sizes `pⁿ` give `p^∞`, and
-  sizes `n!` give `⊤`.
+* {forward}`TauCeti.Supernatural.supernaturalOfSizes_le_iff`:
+  {forward_lean (ns := TauCeti.Supernatural)}`supernaturalOfSizes d ≤ ν` exactly when every size
+  divides $`\nu`.
+* {forward}`TauCeti.Supernatural.supernaturalOfSizes_const`,
+  {forward (full := TauCeti.Supernatural.supernaturalOfSizes_prime_pow)}`supernaturalOfSizes_prime_pow`
+  and
+  {forward (full := TauCeti.Supernatural.supernaturalOfSizes_factorial)}`supernaturalOfSizes_factorial`:
+  constant sizes $`d` give {forward_lean (ns := TauCeti.Supernatural)}`ofNat d`, sizes $`p^n` give
+  $`p^{\infty}`, and sizes $`n!` give $`\top`.
 
 ## References
 
-* J. G. Glimm, *On a certain class of operator algebras*, Trans. Amer. Math. Soc. 95 (1960),
+* J. G. Glimm, _On a certain class of operator algebras_, Trans. Amer. Math. Soc. 95 (1960),
   318–340, Definition 1.3.
 -/
 
@@ -49,7 +58,7 @@ noncomputable def supernaturalOfSizes (d : ℕ → ℕ+) : Supernatural :=
 theorem supernaturalOfSizes_def (d : ℕ → ℕ+) : supernaturalOfSizes d = ⨆ n, ofNat (d n) :=
   (rfl)
 
-/-- The exponent of `p` in the supernatural invariant is the supremum of its exponents in the
+/-- The exponent of {lean}`p` in the supernatural invariant is the supremum of its exponents in the
 sizes. -/
 @[simp]
 theorem supernaturalOfSizes_apply (d : ℕ → ℕ+) (p : Nat.Primes) :
@@ -61,18 +70,18 @@ theorem ofNat_le_supernaturalOfSizes (d : ℕ → ℕ+) (n : ℕ) :
     ofNat (d n) ≤ supernaturalOfSizes d :=
   le_iSup (fun n ↦ ofNat (d n)) n
 
-/-- The supernatural invariant divides `ν` exactly when every size does. -/
+/-- The supernatural invariant divides {lean}`ν` exactly when every size does. -/
 @[simp]
 theorem supernaturalOfSizes_le_iff {d : ℕ → ℕ+} {ν : Supernatural} :
     supernaturalOfSizes d ≤ ν ↔ ∀ n, ofNat (d n) ≤ ν :=
   iSup_le_iff
 
-/-- **Check.** Constant sizes `d` have invariant `ofNat d`. -/
+/-- *Check.* Constant sizes {lean}`d` have invariant {lean}`ofNat d`. -/
 @[simp]
 theorem supernaturalOfSizes_const (d : ℕ+) : supernaturalOfSizes (fun _ ↦ d) = ofNat d :=
   iSup_const
 
-/-- **Check.** Sizes `pⁿ` have invariant `p^∞`. -/
+/-- *Check.* Sizes $`p^n` have invariant $`p^{\infty}`. -/
 theorem supernaturalOfSizes_prime_pow (p : Nat.Primes) :
     supernaturalOfSizes (fun n ↦ (p : ℕ+) ^ n) = primePower p ⊤ := by
   refine (supernaturalOfSizes_def _).trans ?_
@@ -87,7 +96,7 @@ theorem supernaturalOfSizes_prime_pow (p : Nat.Primes) :
       simp at this)
   · simp [primePower_apply_of_ne hq]
 
-/-- **Check.** Sizes `n!` have invariant `⊤`, the invariant of the universal UHF algebra. -/
+/-- *Check.* Sizes $`n!` have invariant $`\top`, the invariant of the universal UHF algebra. -/
 theorem supernaturalOfSizes_factorial :
     supernaturalOfSizes (fun n ↦ ⟨n.factorial, n.factorial_pos⟩) = ⊤ := by
   refine (supernaturalOfSizes_def _).trans ?_

@@ -12,27 +12,33 @@ import TauCeti.Analysis.Complex.PlaneSeparation.Inside
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.JordanCurve
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Trace
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stokes' formula for one-forms on Jordan domains
 
-Let `γ` be a simple closed absolutely continuous curve in the plane, on a parameter interval
-`[a, b]`, and let `ω` be a real one-form that is `C¹` on an open set containing the filled hull
-of its trace. Then `ω` integrates around `γ` to the Jordan orientation sign
-`TauCeti.Contour.jordanSign γ a b ∈ {1, -1}` times the integral of `dω` over the inside
-`filledHull (γ '' [[a, b]]) \ γ '' [[a, b]]` of the curve, and both integrals exist
-(`TauCeti.integral_oneForm_jordan`). This is the differential-form version of Green's theorem
-`TauCeti.Green.green_ac_jordan`, and the Jordan-domain companion of the disc and annulus formulas
-`TauCeti.integral_extDeriv_closedBall` and `TauCeti.integral_extDeriv_annulus`. No convexity,
-smoothness of the boundary, or restriction on its corners is needed.
+Let $`\gamma` be a simple closed absolutely continuous curve in the plane, on a parameter interval
+$`[a, b]`, and let $`\omega` be a real one-form that is $`C^1` on an open set containing the filled
+hull of its trace. Then $`\omega` integrates around $`\gamma` to the Jordan orientation sign
+{forward_lean (ns := TauCeti)}`Contour.jordanSign γ a b ∈ ({1, -1} : Set ℤ)` times the integral of
+$`d\omega` over the inside $`\operatorname{filledHull}(\gamma([a, b])) \setminus \gamma([a, b])` of
+the curve, and both integrals exist ({forward}`TauCeti.integral_oneForm_jordan`). This is the
+differential-form version of Green's theorem {name}`TauCeti.Green.green_ac_jordan`, and the
+Jordan-domain companion of the disc and annulus formulas
+{name (scope := "TauCeti.Analysis.Calculus.DifferentialForm.Stokes")}`TauCeti.integral_extDeriv_closedBall`
+and
+{name (scope := "TauCeti.Analysis.Calculus.DifferentialForm.Stokes")}`TauCeti.integral_extDeriv_annulus`.
+No convexity, smoothness of the boundary, or restriction on its corners is needed.
 
-`TauCeti.integral_oneForm_of_isCompact` expresses the same formula on a compact planar region
-with nonempty interior whose frontier is the trace of `γ`. The Jordan curve theorem identifies
-that region with the filled hull of its frontier, and the frontier has area zero.
+{forward}`TauCeti.integral_oneForm_of_isCompact` expresses the same formula on a compact planar
+region with nonempty interior whose frontier is the trace of $`\gamma`. The Jordan curve theorem
+identifies that region with the filled hull of its frontier, and the frontier has area zero.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 16.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 16.
 -/
 
 public section
@@ -43,10 +49,12 @@ open Set MeasureTheory
 
 namespace TauCeti
 
-/-- **Stokes' formula on the inside of a simple closed absolutely continuous curve.** A real
-one-form `ω`, `C¹` on an open set containing the filled hull of the trace of `γ`, integrates
-around `γ` to `Contour.jordanSign γ a b` times the integral of `dω` on the positive basis
-`(1, I)` over the inside `filledHull (γ '' [[a, b]]) \ γ '' [[a, b]]`. Both integrals exist. -/
+/-- *Stokes' formula on the inside of a simple closed absolutely continuous curve.* A real one-form
+{lean}`ω`, $`C^1` on an open set containing the filled hull of the trace of {lean}`γ`, integrates
+around {lean}`γ` to {lean}`Contour.jordanSign γ a b` times the integral of $`d\omega` on the
+positive basis $`(1, I)` over the inside
+$`\operatorname{filledHull}(\gamma([a, b])) \setminus \gamma([a, b])`. Both integrals exist.
+-/
 theorem integral_oneForm_jordan {ω : ℂ → ℂ [⋀^Fin 1]→L[ℝ] ℝ} {γ : ℝ → ℂ} {a b : ℝ}
     {U : Set ℂ} (hab : a < b) (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hclosed : γ a = γ b) (hinj : InjOn γ (Ico a b)) (hU : IsOpen U)
@@ -78,9 +86,9 @@ theorem integral_oneForm_jordan {ω : ℂ → ℂ [⋀^Fin 1]→L[ℝ] ℝ} {γ 
   refine ⟨h.1, h.2.1.congr_fun (fun z hz ↦ hcurl z (hregion hz.1)) hD, ?_⟩
   rw [h.2.2, setIntegral_congr_fun hD fun z hz ↦ hcurl z (hregion hz.1)]
 
-/-- **Stokes' formula on a compact planar region.** If a compact set with nonempty interior
+/-- *Stokes' formula on a compact planar region.* If a compact set with nonempty interior
 has frontier equal to the trace of a simple closed absolutely continuous curve, a real one-form
-that is `C¹` near the set integrates around the curve to its Jordan orientation sign times
+that is $`C^1` near the set integrates around the curve to its Jordan orientation sign times
 the integral of its exterior derivative over the compact set. Both integrals exist. -/
 theorem integral_oneForm_of_isCompact {D : Set ℂ} (hD : IsCompact D)
     (hint : (interior D).Nonempty)

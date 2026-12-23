@@ -14,26 +14,32 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Analysis.Calculus.BumpFunction.LipschitzCutoff
 import TauCeti.Analysis.Complex.EquivRealProd
 import TauCeti.Topology.MetricSpace.SeparatedBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutoffs on the plane minus finitely many points
 
-Let `c i` be finitely many distinct points of the plane `ℂ ≅ ℝ × ℝ`, and let `ρ` be a weight with
-`ρ^{-1/2} ≤ 1 + |w|` everywhere and `ρ^{-1/2} ≤ |w - c i|` away from `c i`, such as a cylindrical
-weight of the plane punctured at the centres. The height `|w| + ∑ i 2 / |w - c i|`
-(`TauCeti.puncturedPlaneHeight`) is large exactly near the centres and near `∞`. This file
-builds, for every large `n`, a smooth cutoff `χ_n` with compact support in the plane minus the
-centres, equal to `1` at its points of height less than `n`, with `ρ^{-1/2} |dχ_n|` bounded
-uniformly in `n` and supported where the height is at least `n`
-(`TauCeti.exists_cutoff_puncturedPlaneHeight`).
+Let $`c(i)` be finitely many distinct points of the plane
+$`\mathbb{C} \cong \mathbb{R} \times \mathbb{R}`, and let $`\rho` be a weight with
+$`\rho^{-1/2} \le 1 + |w|` everywhere and $`\rho^{-1/2} \le |w - c i|` away from $`c(i)`, such as a
+cylindrical weight of the plane punctured at the centres. The height $`|w| + \sum_i 2 / |w - c(i)|`
+({forward}`TauCeti.puncturedPlaneHeight`) is large exactly near the centres and near $`\infty`. This
+file builds, for every large $`n`, a smooth cutoff $`\chi_n` with compact support in the plane minus
+the centres, equal to $`1` at its points of height less than $`n`, with $`\rho^{-1/2} |d\chi_n|`
+bounded uniformly in $`n` and supported where the height is at least $`n`
+({forward}`TauCeti.exists_cutoff_puncturedPlaneHeight`).
 
-The cutoff is `χ_n = θ_n - ∑ i β_n(· - c i)`, for a radial cutoff `θ_n` at scale `n` and a radial
-cutoff `β_n` at scale `1 / n` (`TauCeti.exists_contDiff_cutoff_comp_continuousLinearMap`). The
-derivative of `θ_n` has norm `O(1 / n)` where `|w| ≈ n`, so `ρ^{-1/2} ≤ 1 + |w|` keeps
-`ρ^{-1/2} |dθ_n|` bounded; the derivative of `β_n(· - c i)` has norm `O(n)` where
-`|w - c i| ≈ 1 / n`, so `ρ^{-1/2} ≤ |w - c i|` keeps `ρ^{-1/2} |dβ_n(· - c i)|` bounded. For `n`
-large compared with the centres and their mutual distances, the small discs about the centres are
-disjoint and lie inside the large disc, so `χ_n` vanishes near the centres and far out.
+The cutoff is $`\chi_n = \theta_n - \sum_i \beta_n(\cdot - c(i))`, for a radial cutoff $`\theta_n`
+at scale $`n` and a radial cutoff $`\beta_n` at scale $`1 / n`
+({name}`TauCeti.exists_contDiff_cutoff_comp_continuousLinearMap`). The derivative of $`\theta_n` has
+norm $`O(1 / n)` where $`|w| \approx n`, so $`\rho^{-1/2} \le 1 + |w|` keeps
+$`\rho^{-1/2} |d\theta_n|` bounded; the derivative of $`\beta_n(\cdot - c i)` has norm $`O(n)` where
+$`|w - c i| \approx 1 / n`, so $`\rho^{-1/2} \le |w - c i|` keeps
+$`\rho^{-1/2} |d\beta_n(\cdot - c(i))|` bounded. For $`n` large compared with the centres and their
+mutual distances, the small discs about the centres are disjoint and lie inside the large disc, so
+$`\chi_n` vanishes near the centres and far out.
 
 These are the cutoffs behind the finiteness of the cokernel of the linearized Floer operator on
 the plane, on the sphere with moving input ends and on the capped surface.
@@ -48,8 +54,8 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] {ρ : ℝ × ℝ → ℝ}
 
-/-- The height `|w| + ∑ i, 2 / |w - c i|` of a point of the plane, for finitely many centres
-`c i`: it is large exactly near the centres and near `∞`. -/
+/-- The height $`|w| + \sum_i 2 / |w - c(i)|` of a point of the plane, for finitely many centres
+$`c(i)`: it is large exactly near the centres and near $`\infty`. -/
 noncomputable def puncturedPlaneHeight (c : ι → ℂ) (z : ℝ × ℝ) : ℝ :=
   ‖Complex.equivRealProdCLM.symm z‖ + ∑ i, 2 / ‖Complex.equivRealProdCLM.symm z - c i‖
 
@@ -64,7 +70,7 @@ theorem measurable_puncturedPlaneHeight (c : ι → ℂ) : Measurable (punctured
     (Finset.measurable_sum _ fun _ _ ↦ measurable_const.div
       (Complex.equivRealProdCLM.symm.continuous.sub continuous_const).norm.measurable)
 
-/-- The height `|w| + ∑ i, 2 / |w - c i|` is continuous on the plane minus the centres. -/
+/-- The height $`|w| + \sum_i 2 / |w - c(i)|` is continuous on the plane minus the centres. -/
 theorem continuousOn_puncturedPlaneHeight (c : ι → ℂ) :
     ContinuousOn (puncturedPlaneHeight c) {z | ∀ i, Complex.equivRealProdCLM.symm z ≠ c i} := by
   simp only [funext (puncturedPlaneHeight_apply c)]
@@ -73,8 +79,8 @@ theorem continuousOn_puncturedPlaneHeight (c : ι → ℂ) :
       (Complex.equivRealProdCLM.symm.continuous.sub continuous_const).norm.continuousOn
       fun z hz ↦ norm_ne_zero_iff.2 (sub_ne_zero.2 (hz i)))
 
-/-- A point of the plane minus the centers of height less than `n` satisfies `|w| < n` and
-`|w - c i| > 2 / n` for every `i`. -/
+/-- A point of the plane minus the centers of height less than {lean}`n` satisfies $`|w| < n` and
+$`|w - c(i)| > 2 / n` for every $`i`. -/
 private theorem norm_lt_and_forall_lt_of_puncturedPlaneHeight_lt {c : ι → ℂ} {z : ℝ × ℝ}
     (hz : ∀ i, Complex.equivRealProdCLM.symm z ≠ c i) {n : ℝ} (hn : 0 < n)
     (hν : puncturedPlaneHeight c z < n) :
@@ -93,9 +99,9 @@ private theorem norm_lt_and_forall_lt_of_puncturedPlaneHeight_lt {c : ι → ℂ
   rw [div_lt_iff₀ hn]
   linarith
 
-/-- A cutoff `θ` that is locally constant where `|w| < n` and where `|w| > 2n`, with
-`‖dθ‖ ≤ 2E / n` for some `n ≥ 1`, satisfies `ρ^{-1/2} ‖dθ‖ ≤ 6E` at a point `z` where
-`ρ^{-1/2} ≤ 1 + |w|`. -/
+/-- A cutoff {lean}`θ` that is locally constant where $`|w| < n` and where $`|w| > 2n`, with
+$`\|d\theta\| \le 2E / n` for some $`n \ge 1`, satisfies $`\rho^{-1/2} \|d\theta\| \le 6E` at a
+point {lean}`z` where $`\rho^{-1/2} \le 1 + |w|`. -/
 private theorem inv_sqrt_mul_norm_fderiv_le_of_radial {θ : ℝ × ℝ → ℝ} {n E : ℝ} (hn : 1 ≤ n)
     (hE : 0 ≤ E) (hθd0 : ∀ z, ‖Complex.equivRealProdCLM.symm z‖ < n → fderiv ℝ θ z = 0)
     (hθd2 : ∀ z, 2 * n < ‖Complex.equivRealProdCLM.symm z‖ → fderiv ℝ θ z = 0)
@@ -113,9 +119,10 @@ private theorem inv_sqrt_mul_norm_fderiv_le_of_radial {θ : ℝ × ℝ → ℝ} 
     _ = 2 * E / n + 4 * E := by field_simp; ring
     _ ≤ 6 * E := by linarith [div_le_self (by positivity : 0 ≤ 2 * E) hn]
 
-/-- A cutoff `β` that is locally constant where `|w| < δ` and where `|w| > 2δ`, with
-`‖dβ‖ ≤ 2E / δ`, satisfies `ρ^{-1/2} ‖dβ(· - c)‖ ≤ 4E` at a point `z` where `ρ^{-1/2} ≤ |w - c|`:
-the translate `β(· - c)` is a cutoff about `c`. -/
+/-- A cutoff {lean}`β` that is locally constant where $`|w| < \delta` and where $`|w| > 2\delta`,
+with $`\|d\beta\| \le 2E / \delta`, satisfies $`\rho^{-1/2} \|d\beta(\cdot - c)\| \le 4E` at a point
+{lean}`z` where $`\rho^{-1/2} \le |w - c|`: the translate $`\beta(\cdot - c)` is a cutoff about
+{lean}`c`. -/
 private theorem inv_sqrt_mul_norm_fderiv_sub_le {β : ℝ × ℝ → ℝ} {δ E : ℝ} (hδ : 0 < δ)
     (hE : 0 ≤ E) (hβd0 : ∀ z, ‖Complex.equivRealProdCLM.symm z‖ < δ → fderiv ℝ β z = 0)
     (hβd2 : ∀ z, 2 * δ < ‖Complex.equivRealProdCLM.symm z‖ → fderiv ℝ β z = 0)
@@ -133,10 +140,11 @@ private theorem inv_sqrt_mul_norm_fderiv_sub_le {β : ℝ × ℝ → ℝ} {δ E 
         mul_le_mul (hρ.trans h') (hβM _) (norm_nonneg _) (by positivity)
     _ = 4 * E := by field_simp; ring
 
-/-- Let the centres satisfy `‖c i - c j‖ ≥ r i > 0` for `i ≠ j`, and let `n ≥ 1` with
-`‖c i‖ + 2 + 3 / r i ≤ n`. The cutoff `χ = θ - ∑ i β(· - c i)`, for a cutoff `θ` equal to `1`
-where `|w| ≤ n` and to `0` where `|w| ≥ 2n` and a cutoff `β` equal to `1` where `|w| ≤ 1/n` and to
-`0` where `|w| ≥ 2/n`, vanishes off the compact set `{|w| ≤ 2n, |w - c i| ≥ 1/n for all i}`. -/
+/-- Let the centres satisfy $`\|c i - c j\| \ge r i > 0` for $`i \ne j`, and let $`n \ge 1` with
+$`\|c i\| + 2 + 3 / r i \le n`. The cutoff $`\chi = \theta - \sum_i \beta(\cdot - c(i))`, for a
+cutoff {lean}`θ` equal to $`1` where $`|w| \le n` and to $`0` where $`|w| \ge 2n` and a cutoff
+{lean}`β` equal to $`1` where $`|w| \le 1/n` and to $`0` where $`|w| \ge 2/n`, vanishes off the
+compact set $`\{|w| \le 2n,\ |w - c(i)| \ge 1/n \text{ for all } i\}`. -/
 private theorem sub_sum_comp_sub_eq_zero_of_notMem {c : ι → ℂ} {r : ι → ℝ} (hr : ∀ i, 0 < r i)
     (hsep : Pairwise fun i j ↦ r i ≤ ‖c i - c j‖) {θ β : ℝ × ℝ → ℝ} {n : ℝ} (hn : 1 ≤ n)
     (hci : ∀ i, ‖c i‖ + 2 + 3 / r i ≤ n)
@@ -177,12 +185,12 @@ private theorem sub_sum_comp_sub_eq_zero_of_notMem {c : ι → ℂ} {r : ι → 
   simp only [hθz, Finset.sum_eq_single i (fun j _ hji ↦ hβj j hji)
     (fun h ↦ absurd (Finset.mem_univ i) h), hβi, sub_self]
 
-/-- The cutoff `χ = θ - ∑ i β(· - c i)`, for `n ≥ 1`, a `C¹` cutoff `θ` locally constant where
-`|w| < n` and where `|w| > 2n` with `‖dθ‖ ≤ 2E / n`, and a `C¹` cutoff `β` locally constant where
-`|w| < 1/n` and where `|w| > 2/n` with `‖dβ‖ ≤ 2En`, satisfies
-`ρ^{-1/2} ‖dχ‖ ≤ 6E + 4E #ι` at the points of the plane minus the centers of height at least `n`,
-and `ρ^{-1/2} ‖dχ‖ = 0` at its other points, for a weight with `ρ^{-1/2} ≤ 1 + |w|` and
-`ρ^{-1/2} ≤ |w - c i|`. -/
+/-- The cutoff $`\chi = \theta - \sum_i \beta(\cdot - c(i))`, for $`n \ge 1`, a $`C^1` cutoff
+{lean}`θ` locally constant where $`|w| < n` and where $`|w| > 2n` with $`\|d\theta\| \le 2E / n`,
+and a $`C^1` cutoff {lean}`β` locally constant where $`|w| < 1/n` and where $`|w| > 2/n` with
+$`\|d\beta\| \le 2En`, satisfies $`\rho^{-1/2} \|d\chi\| \le 6E + 4E \, \#\iota` at the points of
+the plane minus the centers of height at least {lean}`n`, and $`\rho^{-1/2} \|d\chi\| = 0` at its
+other points, for a weight with $`\rho^{-1/2} \le 1 + |w|` and $`\rho^{-1/2} \le |w - c i|`. -/
 private theorem inv_sqrt_mul_norm_fderiv_sub_sum_comp_le {c : ι → ℂ}
     (hρ : ∀ z, (√(ρ z))⁻¹ ≤ 1 + ‖Complex.equivRealProdCLM.symm z‖)
     (hρc : ∀ z i, Complex.equivRealProdCLM.symm z ≠ c i →
@@ -227,14 +235,14 @@ private theorem inv_sqrt_mul_norm_fderiv_sub_sum_comp_le {c : ι → ℂ}
       (h2 i)).trans_le (norm_equivRealProdCLM_symm_sub_equivRealProdCLM z (c i)).ge), sub_zero,
       norm_zero, mul_zero]
 
-/-- **Cutoffs on the plane minus finitely many points.** Let the centres `c i` be distinct,
-and let the weight `ρ` satisfy `ρ^{-1/2} ≤ 1 + |w|` and
-`ρ^{-1/2} ≤ |w - c i|` away from `c i`. There is `M` such that for every large `n` there is a
-smooth function `χ` with compact support in the plane minus the centers, equal to `1` at its points
-of height `|w| + ∑ i 2 / |w - c i|` (`TauCeti.puncturedPlaneHeight`) less than `n`, with
-`ρ^{-1/2} |dχ| ≤ M` at its points of height at least `n` and `ρ^{-1/2} |dχ| = 0` at the
-others. The cutoff is `χ = θ - ∑ i β(· - c i)`, for a radial cutoff `θ` at scale `n` and a radial
-cutoff `β` at scale `1 / n`. -/
+/-- *Cutoffs on the plane minus finitely many points.* Let the centres $`c(i)` be distinct, and let
+the weight {lean}`ρ` satisfy $`\rho^{-1/2} \le 1 + |w|` and $`\rho^{-1/2} \le |w - c i|` away from
+$`c(i)`. There is $`M` such that for every large $`n` there is a smooth function $`\chi` with
+compact support in the plane minus the centers, equal to $`1` at its points of height
+$`|w| + \sum_i 2 / |w - c(i)|` ({name}`TauCeti.puncturedPlaneHeight`) less than $`n`, with
+$`\rho^{-1/2} |d\chi| \le M` at its points of height at least $`n` and $`\rho^{-1/2} |d\chi| = 0` at
+the others. The cutoff is $`\chi = \theta - \sum_i \beta(\cdot - c(i))`, for a radial cutoff
+$`\theta` at scale $`n` and a radial cutoff $`\beta` at scale $`1 / n`. -/
 theorem exists_cutoff_puncturedPlaneHeight {c : ι → ℂ} (hc : Function.Injective c)
     (hρ : ∀ z, (√(ρ z))⁻¹ ≤ 1 + ‖Complex.equivRealProdCLM.symm z‖)
     (hρc : ∀ z i, Complex.equivRealProdCLM.symm z ≠ c i →

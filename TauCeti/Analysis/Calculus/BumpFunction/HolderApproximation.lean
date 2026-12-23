@@ -9,21 +9,27 @@ public import TauCeti.Analysis.Convolution.Holder
 public import TauCeti.Analysis.Calculus.BumpFunction.Convolution
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth approximation with uniform Hölder bounds and controlled support
 
 Normalized bump convolutions on a finite-dimensional space approximate a bounded Hölder source
 uniformly, preserve its supremum and Hölder constant, and enlarge a fixed support ball by at most
-one unit (`TauCeti.exists_contDiff_support_subset_holderWith_tendstoUniformly`). These
+one unit ({forward}`TauCeti.exists_contDiff_support_subset_holderWith_tendstoUniformly`). These
 approximations let uniform smooth-data potential estimates pass to Hölder data.
 
 The approximation also holds in the Hölder seminorm when the Hölder bound is only used below the
-scale of the bump: if `f` satisfies `dist (f x) (f y) ≤ η * dist x y ^ α` whenever
-`dist x y < ρ.rOut`, then `ρ ⋆ f` is within `η * ρ.rOut ^ α` of `f`
-(`ContDiffBump.dist_normed_convolution_le_mul_rpow`) and `f - ρ ⋆ f` is `α`-Hölder with
-constant `2 η` (`ContDiffBump.holderWith_sub_normed_convolution`). Applied with `η → 0`, this is
-the approximation of little Hölder functions by smooth ones.
+scale of the bump: if $`f` satisfies
+$`\operatorname{dist}(f(x), f(y)) \le \eta \cdot \operatorname{dist}(x, y)^{\alpha}` whenever
+$`\operatorname{dist}(x, y) < \operatorname{rOut}(\rho)` (the outer radius {name}`ContDiffBump.rOut`
+of $`\rho`), then $`\rho \star f` is within $`\eta \cdot \operatorname{rOut}(\rho)^{\alpha}` of $`f`
+({forward}`ContDiffBump.dist_normed_convolution_le_mul_rpow`) and $`f - \rho \star f` is
+$`\alpha`-Hölder with constant $`2 \eta`
+({forward}`ContDiffBump.holderWith_sub_normed_convolution`). Applied with $`\eta \to 0`, this is the
+approximation of little Hölder functions by smooth ones.
 -/
 
 public noncomputable section
@@ -41,8 +47,9 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimension
   [MeasurableSpace G] [BorelSpace G] {μ : Measure G} [μ.IsAddHaarMeasure]
   {f : G → F} {η : ℝ} {α : ℝ≥0} (ρ : ContDiffBump (0 : G))
 
-/-- If `f` satisfies the `α`-Hölder bound with constant `η` between points at distance less than
-`ρ.rOut`, then its normalized-bump convolution is within `η * ρ.rOut ^ α` of `f`. -/
+/-- If {lean}`f` satisfies the {lean}`α`-Hölder bound with constant {lean}`η` between points at
+distance less than {lean}`ρ.rOut`, then its normalized-bump convolution is within
+$`\eta \cdot \operatorname{rOut}(\rho)^{\alpha}` of {lean}`f`. -/
 theorem _root_.ContDiffBump.dist_normed_convolution_le_mul_rpow (hf : Continuous f)
     (hloc : ∀ x y, dist x y < ρ.rOut → dist (f x) (f y) ≤ η * dist x y ^ (α : ℝ))
     (hη : 0 ≤ η) (w : G) :
@@ -50,8 +57,9 @@ theorem _root_.ContDiffBump.dist_normed_convolution_le_mul_rpow (hf : Continuous
   ρ.dist_normed_convolution_le hf.aestronglyMeasurable fun x hx ↦
     (hloc x w (mem_ball.1 hx)).trans (by gcongr; exact (mem_ball.1 hx).le)
 
-/-- If `f` satisfies the `α`-Hölder bound with constant `η` between points at distance less than
-`ρ.rOut`, then `f - ρ ⋆ f` is `α`-Hölder with constant `2 η` on the whole space. -/
+/-- If {lean}`f` satisfies the {lean}`α`-Hölder bound with constant {lean}`η` between points at
+distance less than {lean}`ρ.rOut`, then $`f - \rho \star f` is {lean}`α`-Hölder with constant
+$`2 \eta` on the whole space. -/
 theorem _root_.ContDiffBump.holderWith_sub_normed_convolution (hf : Continuous f)
     (hloc : ∀ x y, dist x y < ρ.rOut → dist (f x) (f y) ≤ η * dist x y ^ (α : ℝ))
     (hη : 0 ≤ η) :

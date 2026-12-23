@@ -10,60 +10,70 @@ public import Mathlib.Analysis.Normed.Operator.Prod
 public import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of slices of a map on a product
 
-If a map `H` on a product is smooth near every point of `s ×ˢ I`, then each of its slices
-`H (·, t)` with `t ∈ I` is smooth on `s` (`TauCeti.contDiffOn_comp_prodMk_left`). For instance,
-the time slices of a homotopy smooth near `s × [0, 1]` are smooth on `s`. Likewise, a field
-`J z x` that is smooth near the graph of a map `u` smooth on `s` gives a map `z ↦ J z (u z)`
-smooth on `s` (`TauCeti.contDiffOn_comp_graph`). The slices `(x, y) ↦ H ((p, x), y)` of a `Cⁿ`
-family `H` on `(P × E) × G` at a fixed parameter `p` are `Cⁿ`
-(`TauCeti.contDiff_comp_prodMap_prodMk_right`), and so are the uncurried slices `uncurry (H p)`
-of a curried family `(p, x, y) ↦ H p x y` that is `Cⁿ` on `P × E × G`
-(`TauCeti.contDiff_uncurry_apply`). A map that the slices `f p` of a jointly `Cⁿ` family equal
-eventually along a nontrivial filter is `Cⁿ`
-(`TauCeti.contDiff_of_contDiff_uncurry_of_eventually_eq`), and in particular every slice `f p` of a
-jointly `Cⁿ` family is `Cⁿ` (`ContDiff.uncurry_left`). A family `g t` that the slices
-`f (p, t)` of a jointly `Cⁿ` family equal eventually in `p` is jointly `Cⁿ` in `(t, x)`
-(`TauCeti.contDiff_uncurry_of_contDiff_uncurry_of_eventually_eq`). A `Cⁿ` family
-`(t, x) ↦ f t x` pulled back along the second projection, `((s, t), x) ↦ f t x`, is `Cⁿ`
-(`ContDiff.uncurry_comp_snd`), and so are its reflection in time `(t, x) ↦ -f (-t) x`
-(`ContDiff.uncurry_neg_comp_neg`) and its translate in time `(t, x) ↦ f (t + a) x`
-(`ContDiff.uncurry_comp_add_right`).
+If a map $`H` on a product is smooth near every point of {forward_lean}`s ×ˢ I`, then each of its
+slices $`H (\cdot, t)` with $`t \in I` is smooth on $`s`
+({forward}`TauCeti.contDiffOn_comp_prodMk_left`). For instance, the time slices of a homotopy smooth
+near $`s \times [0, 1]` are smooth on $`s`. Likewise, a field $`J(z, x)` that is smooth near the
+graph of a map $`u` smooth on $`s` gives a map $`z \mapsto J(z, u(z))` smooth on $`s`
+({forward}`TauCeti.contDiffOn_comp_graph`). The slices $`(x, y) \mapsto H ((p, x), y)` of a $`C^n`
+family $`H` on $`(P \times E) \times G` at a fixed parameter $`p` are $`C^n`
+({forward}`TauCeti.contDiff_comp_prodMap_prodMk_right`), and so are the uncurried slices
+$`\operatorname{uncurry}(H(p))` of a curried family $`(p, x, y) \mapsto H p x y` that is $`C^n` on
+$`P \times E \times G` ({forward}`TauCeti.contDiff_uncurry_apply`). A map that the slices $`f(p)` of
+a jointly $`C^n` family equal eventually along a nontrivial filter is $`C^n`
+({forward}`TauCeti.contDiff_of_contDiff_uncurry_of_eventually_eq`), and in particular every slice
+$`f(p)` of a jointly $`C^n` family is $`C^n` ({forward}`ContDiff.uncurry_left`). A family $`g(t)`
+that the slices $`f(p, t)` of a jointly $`C^n` family equal eventually in $`p` is jointly $`C^n` in
+$`(t, x)` ({forward}`TauCeti.contDiff_uncurry_of_contDiff_uncurry_of_eventually_eq`). A $`C^n`
+family $`(t, x) \mapsto f t x` pulled back along the second projection,
+$`((s, t), x) \mapsto f t x`, is $`C^n` ({forward}`ContDiff.uncurry_comp_snd`), and so are its
+reflection in time $`(t, x) \mapsto -f (-t) x` ({forward}`ContDiff.uncurry_neg_comp_neg`) and its
+translate in time $`(t, x) \mapsto f (t + a) x` ({forward}`ContDiff.uncurry_comp_add_right`).
 
-The second and third derivatives of a product map `Prod.map g₁ g₂` act factorwise
-(`TauCeti.fderiv_fderiv_prodMap` and `TauCeti.fderiv_fderiv_fderiv_prodMap_apply`).
+The second and third derivatives of a product map {forward_lean}`Prod.map g₁ g₂` act factorwise
+({forward}`TauCeti.fderiv_fderiv_prodMap` and
+{forward}`TauCeti.fderiv_fderiv_fderiv_prodMap_apply`).
 
-A slice `f p` of a family `f : P → E → X` that is jointly `C^n` at `(p, x)` is `C^n` at `x`
-(`ContDiffAt.uncurry_left`), and so is the slice `(x, y) ↦ H ((p, x), y)` of a family `H` on
-`(P × E) × G` that is `C^n` at `((p, x), y)` (`ContDiffAt.comp_prodMap_prodMk_right`).
+A slice $`f(p)` of a family $`f : P \to E \to X` that is jointly $`C^n` at $`(p, x)` is $`C^n` at
+$`x` ({forward}`ContDiffAt.uncurry_left`), and so is the slice $`(x, y) \mapsto H ((p, x), y)` of a
+family $`H` on $`(P \times E) \times G` that is $`C^n` at $`((p, x), y)`
+({forward}`ContDiffAt.comp_prodMap_prodMk_right`).
 
-For a family `F : P × E → X` smooth at `(p, x)`, the spatial differential
-`(q, y) ↦ fderiv (F (q, ·)) y` is smooth jointly (`ContDiffAt.fderiv_slice`), smoothness persists
-along a graph over the parameter (`ContDiffAt.eventually_contDiffAt_graph`), and the vertical part
-of the derivative of a `C¹` map is continuous along a continuous graph
-(`ContDiffAt.continuousAt_fderiv_comp_inr`). Along two continuous graphs meeting at `p`, the
-values of a family `C¹` there differ near `p` by at most a multiple of the distance between the
-graphs (`ContDiffAt.exists_eventually_norm_sub_le`).
-The partial derivative in the second variable, applied to a fixed vector, is then `C^m` jointly
-whenever `m + 1 ≤ n` (`ContDiffAt.fderiv_snd_apply`).
+For a family $`F : P \times E \to X` smooth at $`(p, x)`, the spatial differential
+$`(q, y) \mapsto \operatorname{fderiv}(F(q, \cdot))(y)` is smooth jointly
+({forward}`ContDiffAt.fderiv_slice`), smoothness persists along a graph over the parameter
+({forward}`ContDiffAt.eventually_contDiffAt_graph`), and the vertical part of the derivative of a
+$`C^1` map is continuous along a continuous graph
+({forward}`ContDiffAt.continuousAt_fderiv_comp_inr`). Along two continuous graphs meeting at $`p`,
+the values of a family $`C^1` there differ near $`p` by at most a multiple of the distance between
+the graphs ({forward}`ContDiffAt.exists_eventually_norm_sub_le`). The partial derivative in the
+second variable, applied to a fixed vector, is then $`C^m` jointly whenever $`m + 1 \le n`
+({forward}`ContDiffAt.fderiv_snd_apply`).
 
-For a scalar factor, `ContDiffAt.contDiffAt_deriv_snd` and
-`ContDiffAt.contDiffAt_deriv_fst` give joint `C^m` regularity of the corresponding partial
-derivative of a `C^n` map, for `m + 1 ≤ n`, and `ContDiffAt.contDiffAt_iterate_deriv_fst` gives
-joint `C^m` regularity of the `k`-th partial derivative in the first variable, for `m + k ≤ n`.
+For a scalar factor, {forward}`ContDiffAt.contDiffAt_deriv_snd` and
+{forward}`ContDiffAt.contDiffAt_deriv_fst` give joint $`C^m` regularity of the corresponding partial
+derivative of a $`C^n` map, for $`m + 1 \le n`, and
+{forward}`ContDiffAt.contDiffAt_iterate_deriv_fst` gives joint $`C^m` regularity of the $`k`-th
+partial derivative in the first variable, for $`m + k \le n`.
 
-If a separated sum `φ ∘ Prod.fst + ψ ∘ Prod.snd` is `Cⁿ` at `(a, b)`, then each summand is `Cⁿ` at
-its point (`ContDiffAt.of_comp_fst_add_comp_snd_left` and
-`ContDiffAt.of_comp_fst_add_comp_snd_right`). Subtracting a jointly `C^n` family of maps `g p`
-from a jointly `C^n` family `f t` gives a family that is jointly `C^n` in `(t, p)` and the point
-(`ContDiffAt.sub_uncurry_prod`).
+If a separated sum $`\varphi \circ \mathrm{Prod.fst} + \psi \circ \mathrm{Prod.snd}` is $`C^n` at
+$`(a, b)`, then each summand is $`C^n` at its point
+({forward}`ContDiffAt.of_comp_fst_add_comp_snd_left` and
+{forward}`ContDiffAt.of_comp_fst_add_comp_snd_right`). Subtracting a jointly $`C^n` family of maps
+$`g(p)` from a jointly $`C^n` family $`f(t)` gives a family that is jointly $`C^n` in $`(t, p)` and
+the point ({forward}`ContDiffAt.sub_uncurry_prod`).
 
-A compactly supported `C³` function on `E × ℝ` has compactly supported spatial first and second
-derivative fields and a time derivative field of lower smoothness, computing its slice derivatives
-at every point (`ContDiff.exists_derivative_fields_of_hasCompactSupport`).
+A compactly supported $`C^3` function on $`E \times \mathbb{R}` has compactly supported spatial
+first and second derivative fields and a time derivative field of lower smoothness, computing its
+slice derivatives at every point
+({forward}`ContDiff.exists_derivative_fields_of_hasCompactSupport`).
 -/
 
 public section
@@ -76,28 +86,29 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   {n : WithTop ℕ∞} {s : Set E} {I : Set G} {H : E × G → F}
 
-/-- **Slices of a map smooth near `s ×ˢ I` are smooth**: for `t ∈ I`, the slice `H (·, t)` is
-smooth on `s`. -/
+/-- *Slices of a map smooth near {lean}`s ×ˢ I` are smooth*: for $`t \in I`, the slice
+$`H (\cdot, t)` is smooth on {lean}`s`. -/
 theorem contDiffOn_comp_prodMk_left (hH : ∀ p ∈ s ×ˢ I, ContDiffAt 𝕜 n H p) {t : G}
     (ht : t ∈ I) : ContDiffOn 𝕜 n (fun x ↦ H (x, t)) s :=
   fun x hx ↦ ((hH (x, t) ⟨hx, ht⟩).comp x (contDiff_prodMk_left t).contDiffAt).contDiffWithinAt
 
-/-- **Composition with a graph**: a field `J z x` that is `Cⁿ` near the graph of a map `u` which is
-`Cⁿ` on `s` gives a map `z ↦ J z (u z)` that is `Cⁿ` on `s`. -/
+/-- *Composition with a graph*: a field $`J(z, x)` that is $`C^n` near the graph of a map {lean}`u`
+which is $`C^n` on {lean}`s` gives a map $`z \mapsto J(z, u(z))` that is $`C^n` on {lean}`s`. -/
 theorem contDiffOn_comp_graph {J : E → G → F} {u : E → G}
     (hJ : ∀ z ∈ s, ContDiffAt 𝕜 n (fun p : E × G ↦ J p.1 p.2) (z, u z))
     (hu : ContDiffOn 𝕜 n u s) : ContDiffOn 𝕜 n (fun z ↦ J z (u z)) s :=
   fun z hz ↦ (hJ z hz).comp₂_contDiffWithinAt contDiffWithinAt_id (hu z hz)
 
-/-- **Slices of a family at a fixed parameter**: if `H` is `Cⁿ` on `(P × E) × G`, then for every
-`p : P` the slice `(x, y) ↦ H ((p, x), y)` is `Cⁿ` on `E × G`. -/
+/-- *Slices of a family at a fixed parameter*: if {lean}`H` is $`C^n` on $`(P \times E) \times G`,
+then for every $`p : P` the slice $`(x, y) \mapsto H ((p, x), y)` is $`C^n` on $`E \times G`. -/
 theorem contDiff_comp_prodMap_prodMk_right {P : Type*} [NormedAddCommGroup P] [NormedSpace 𝕜 P]
     {H : (P × E) × G → F} (hH : ContDiff 𝕜 n H) (p : P) :
     ContDiff 𝕜 n fun q : E × G ↦ H ((p, q.1), q.2) :=
   hH.comp ((contDiff_prodMk_right p).prodMap contDiff_id)
 
-/-- **Uncurried slices of a curried family at a fixed parameter**: if `(p, x, y) ↦ H p x y` is `Cⁿ`
-on `P × E × G`, then for every `p : P` the uncurried slice `uncurry (H p)` is `Cⁿ` on `E × G`. -/
+/-- *Uncurried slices of a curried family at a fixed parameter*: if $`(p, x, y) \mapsto H p x y` is
+$`C^n` on $`P \times E \times G`, then for every $`p : P` the uncurried slice
+$`\operatorname{uncurry}(H(p))` is $`C^n` on $`E \times G`. -/
 theorem contDiff_uncurry_apply {P : Type*} [NormedAddCommGroup P] [NormedSpace 𝕜 P]
     {H : P → E → G → F} (hH : ContDiff 𝕜 n fun q : P × E × G ↦ H q.1 q.2.1 q.2.2) (p : P) :
     ContDiff 𝕜 n (Function.uncurry (H p)) := by
@@ -108,19 +119,20 @@ theorem contDiff_uncurry_apply {P : Type*} [NormedAddCommGroup P] [NormedSpace �
   rw [heq]
   exact hH.comp (contDiff_prodMk_right p)
 
-/-- **An eventual slice of a jointly smooth family is smooth**: if `(p, x) ↦ f p x` is `Cⁿ` and
-`f p = g` for `p` eventually along a nontrivial filter, then `g` is `Cⁿ`. For instance, the end
-Hamiltonian of a jointly `C²` family that is constant near `±∞` is `C²`. -/
+/-- *An eventual slice of a jointly smooth family is smooth*: if $`(p, x) \mapsto f p x` is $`C^n`
+and $`f(p) = g` for $`p` eventually along a nontrivial filter, then {lean}`g` is $`C^n`. For
+instance, the end Hamiltonian of a jointly $`C^2` family that is constant near $`\pm\infty` is
+$`C^2`. -/
 theorem contDiff_of_contDiff_uncurry_of_eventually_eq {P : Type*} [NormedAddCommGroup P]
     [NormedSpace 𝕜 P] {f : P → E → F} {g : E → F} {l : Filter P} [l.NeBot]
     (hf : ContDiff 𝕜 n (Function.uncurry f)) (hl : ∀ᶠ p in l, f p = g) : ContDiff 𝕜 n g := by
   obtain ⟨p, rfl⟩ := hl.exists
   exact hf.comp (contDiff_prodMk_right p)
 
-/-- **An eventual slice of a jointly smooth two-parameter family is jointly smooth**: if
-`((p, t), x) ↦ f (p, t) x` is `Cⁿ` and `f (p, ·) = g` for `p` eventually along a nontrivial filter,
-then `(t, x) ↦ g t x` is `Cⁿ`. For instance, cylindrical data that the data of a Floer cylinder
-equal for all large `s` are as smooth as those. -/
+/-- *An eventual slice of a jointly smooth two-parameter family is jointly smooth*: if
+$`((p, t), x) \mapsto f (p, t) x` is $`C^n` and $`f (p, \cdot) = g` for $`p` eventually along a
+nontrivial filter, then $`(t, x) \mapsto g t x` is $`C^n`. For instance, cylindrical data that the
+data of a Floer cylinder equal for all large $`s` are as smooth as those. -/
 theorem contDiff_uncurry_of_contDiff_uncurry_of_eventually_eq {P T : Type*}
     [NormedAddCommGroup P] [NormedSpace 𝕜 P] [NormedAddCommGroup T] [NormedSpace 𝕜 T]
     {f : P × T → E → F} {g : T → E → F} {l : Filter P} [l.NeBot]
@@ -141,8 +153,8 @@ open scoped Topology
 variable {K : Type*} [NormedAddCommGroup K] [NormedSpace 𝕜 K] {g₁ : E → F} {g₂ : G → K}
   {z : E × G}
 
-/-- **The second derivative of a product map acts factorwise**: it sends `k` to the product map of
-`D² g₁ (k.1)` and `D² g₂ (k.2)`. -/
+/-- *The second derivative of a product map acts factorwise*: it sends $`k` to the product map of
+$`D^2 g_1(k_1)` and $`D^2 g_2(k_2)`. -/
 theorem fderiv_fderiv_prodMap (hg₁ : ∀ᶠ x in 𝓝 z.1, DifferentiableAt 𝕜 g₁ x)
     (hg₂ : ∀ᶠ x in 𝓝 z.2, DifferentiableAt 𝕜 g₂ x) (h₁ : DifferentiableAt 𝕜 (fderiv 𝕜 g₁) z.1)
     (h₂ : DifferentiableAt 𝕜 (fderiv 𝕜 g₂) z.2) :
@@ -158,8 +170,8 @@ theorem fderiv_fderiv_prodMap (hg₁ : ∀ᶠ x in 𝓝 z.1, DifferentiableAt �
   exact ((ContinuousLinearMap.prodMapL 𝕜 E F G K).hasFDerivAt.comp z
     (HasFDerivAt.prodMap z h₁.hasFDerivAt h₂.hasFDerivAt)).fderiv
 
-/-- **The third derivative of a product map acts factorwise**, at a point where both factors are
-`C³`. -/
+/-- *The third derivative of a product map acts factorwise*, at a point where both factors are
+$`C^3`. -/
 theorem fderiv_fderiv_fderiv_prodMap_apply (hg₁ : ContDiffAt 𝕜 3 g₁ z.1)
     (hg₂ : ContDiffAt 𝕜 3 g₂ z.2) (k l m : E × G) :
     fderiv 𝕜 (fderiv 𝕜 (fderiv 𝕜 (Prod.map g₁ g₂))) z k l m =
@@ -203,28 +215,28 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : WithTop ℕ∞}
 
-/-- A slice `f t` of a family `(t, x) ↦ f t x` that is jointly `Cⁿ` is `Cⁿ`. -/
+/-- A slice {lean}`f t` of a family $`(t, x) \mapsto f t x` that is jointly $`C^n` is $`C^n`. -/
 theorem uncurry_left {f : T → E → F} (hf : ContDiff 𝕜 n (Function.uncurry f)) (t : T) :
     ContDiff 𝕜 n (f t) :=
   hf.comp (contDiff_prodMk_right t)
 
-/-- **Pulling a family back along the second projection**: if `(t, x) ↦ f t x` is `Cⁿ`, then so is
-`((s, t), x) ↦ f t x`. For instance, cylindrical data `f_t` that are `Cⁿ` jointly in `t` are `Cⁿ`
-as data on the cylinder `ℝ × ℝ`. -/
+/-- *Pulling a family back along the second projection*: if $`(t, x) \mapsto f t x` is $`C^n`, then
+so is $`((s, t), x) \mapsto f t x`. For instance, cylindrical data $`f_t` that are $`C^n` jointly in
+$`t` are $`C^n` as data on the cylinder $`\mathbb{R} \times \mathbb{R}`. -/
 theorem uncurry_comp_snd {f : T → E → F} (hf : ContDiff 𝕜 n (Function.uncurry f)) :
     ContDiff 𝕜 n (Function.uncurry fun p : S × T ↦ f p.2) :=
   hf.comp (contDiff_fst.snd.prodMk contDiff_snd)
 
-/-- **Reflecting a family in time**: if `(t, x) ↦ f t x` is `Cⁿ`, then so is
-`(t, x) ↦ -f (-t) x`. For instance, the reflected Hamiltonian `H∨(t, y) = -H(-t, y)` of a jointly
-`Cⁿ` time-dependent Hamiltonian is jointly `Cⁿ`. -/
+/-- *Reflecting a family in time*: if $`(t, x) \mapsto f t x` is $`C^n`, then so is
+$`(t, x) \mapsto -f (-t) x`. For instance, the reflected Hamiltonian $`H\lor(t, y) = -H(-t, y)` of a
+jointly $`C^n` time-dependent Hamiltonian is jointly $`C^n`. -/
 theorem uncurry_neg_comp_neg {f : T → E → F} (hf : ContDiff 𝕜 n (Function.uncurry f)) :
     ContDiff 𝕜 n (Function.uncurry fun t x ↦ -f (-t) x) :=
   (hf.comp (contDiff_fst.neg.prodMk contDiff_snd)).neg
 
-/-- **Moving the time origin of a family**: if `(t, x) ↦ f t x` is `Cⁿ`, then so is
-`(t, x) ↦ f (t + a) x`. For instance, the Hamiltonian `H_a(t, y) = H(t + a, y)` whose time origin
-is moved by `a` is jointly `Cⁿ` when `H` is. -/
+/-- *Moving the time origin of a family*: if $`(t, x) \mapsto f t x` is $`C^n`, then so is
+$`(t, x) \mapsto f (t + a) x`. For instance, the Hamiltonian $`H_a(t, y) = H(t + a, y)` whose time
+origin is moved by {lean}`a` is jointly $`C^n` when $`H` is. -/
 theorem uncurry_comp_add_right {f : T → E → F} (hf : ContDiff 𝕜 n (Function.uncurry f)) (a : T) :
     ContDiff 𝕜 n (Function.uncurry fun t ↦ f (t + a)) :=
   hf.comp ((contDiff_fst.add contDiff_const).prodMk contDiff_snd)
@@ -238,21 +250,21 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {X : Type*} [NormedAddCommGroup X] [NormedSpace 𝕜 X] {p : P} {x : E}
 
-/-- A slice `f p` of a family that is jointly `C^n` at `(p, x)` is `C^n` at `x`. -/
+/-- A slice {lean}`f p` of a family that is jointly $`C^n` at $`(p, x)` is $`C^n` at {lean}`x`. -/
 theorem uncurry_left {n : WithTop ℕ∞} {f : P → E → X}
     (hf : ContDiffAt 𝕜 n (Function.uncurry f) (p, x)) : ContDiffAt 𝕜 n (f p) x :=
   hf.comp x (contDiffAt_const.prodMk contDiffAt_id)
 
-/-- A slice `(x, y) ↦ H ((p, x), y)` of a family `H` on `(P × E) × G` that is jointly `C^n` at
-`((p, x), y)` is `C^n` at `(x, y)`. -/
+/-- A slice $`(x, y) \mapsto H ((p, x), y)` of a family {lean}`H` on $`(P \times E) \times G` that
+is jointly $`C^n` at $`((p, x), y)` is $`C^n` at $`(x, y)`. -/
 theorem comp_prodMap_prodMk_right {n : WithTop ℕ∞} {G : Type*} [NormedAddCommGroup G]
     [NormedSpace 𝕜 G] {H : (P × E) × G → X} {y : G} (hH : ContDiffAt 𝕜 n H ((p, x), y)) :
     ContDiffAt 𝕜 n (fun q : E × G ↦ H ((p, q.1), q.2)) (x, y) :=
   hH.comp (x, y) ((contDiff_prodMk_right p).prodMap contDiff_id).contDiffAt
 
-/-- Reading a function `g` on `P × E` that is `C^n` at `(p, x + d p)` at the second point moved by
-a map `d` that is `C^n` at `p` gives a function `(q, y) ↦ g (q, y + d q)` that is `C^n` at
-`(p, x)`. -/
+/-- Reading a function {lean}`g` on $`P \times E` that is $`C^n` at {lean}`(p, x + d p)` at the
+second point moved by a map {lean}`d` that is $`C^n` at {lean}`p` gives a function
+{lean}`fun ((q, y) : P × E) ↦ g (q, y + d q)` that is $`C^n` at $`(p, x)`. -/
 theorem comp_prodMk_add {n : WithTop ℕ∞} {g : P × E → X} {d : P → E}
     (hg : ContDiffAt 𝕜 n g (p, x + d p)) (hd : ContDiffAt 𝕜 n d p) :
     ContDiffAt 𝕜 n (fun q : P × E ↦ g (q.1, q.2 + d q.1)) (p, x) :=
@@ -270,8 +282,8 @@ theorem fiberComp {E' E'' F G H : Type*}
   hl.comp (y, v) (contDiffAt_fst.prodMk
     (hg.comp (y, v) ((hk.comp _ contDiffAt_fst).prodMk contDiffAt_snd)))
 
-/-- The spatial differential of a `C^n` family is `C^m` jointly in the parameter and the spatial
-variable, for `m + 1 ≤ n`. -/
+/-- The spatial differential of a $`C^n` family is $`C^m` jointly in the parameter and the spatial
+variable, for $`m + 1 \le n`. -/
 theorem fderiv_slice {n m : WithTop ℕ∞} {F : P × E → X}
     (hF : ContDiffAt 𝕜 n F (p, x)) (hmn : m + 1 ≤ n) :
     ContDiffAt 𝕜 m (fun q : P × E ↦ fderiv 𝕜 (fun y ↦ F (q.1, y)) q.2) (p, x) := by
@@ -281,16 +293,16 @@ theorem fderiv_slice {n m : WithTop ℕ∞} {F : P × E → X}
   · fun_prop
   · exact hmn
 
-/-- For a `C^n` map on a product with a scalar second factor, the partial derivative in the
-second variable is jointly `C^m` for `m + 1 ≤ n`. -/
+/-- For a $`C^n` map on a product with a scalar second factor, the partial derivative in the
+second variable is jointly $`C^m` for $`m + 1 \le n`. -/
 theorem contDiffAt_deriv_snd {m n : WithTop ℕ∞} {g : E × 𝕜 → X} {z : E × 𝕜}
     (hg : ContDiffAt 𝕜 n g z) (hmn : m + 1 ≤ n) :
     ContDiffAt 𝕜 m (fun w : E × 𝕜 ↦ deriv (fun r ↦ g (w.1, r)) w.2) z := by
   exact ((hg.fderiv_slice hmn).clm_apply (contDiffAt_const (c := (1 : 𝕜))))
     |>.congr_of_eventuallyEq (Filter.Eventually.of_forall fun _ ↦ fderiv_apply_one_eq_deriv.symm)
 
-/-- For a `C^n` map on a product with a scalar first factor, the partial derivative in the
-first variable is jointly `C^m` for `m + 1 ≤ n`. -/
+/-- For a $`C^n` map on a product with a scalar first factor, the partial derivative in the
+first variable is jointly $`C^m` for $`m + 1 \le n`. -/
 theorem contDiffAt_deriv_fst {m n : WithTop ℕ∞} {g : 𝕜 × E → X} {z : 𝕜 × E}
     (hg : ContDiffAt 𝕜 n g z) (hmn : m + 1 ≤ n) :
     ContDiffAt 𝕜 m (fun w : 𝕜 × E ↦ deriv (fun r ↦ g (r, w.2)) w.1) z := by
@@ -298,8 +310,8 @@ theorem contDiffAt_deriv_fst {m n : WithTop ℕ∞} {g : 𝕜 × E → X} {z : �
     hg.comp (z.2, z.1) (contDiffAt_snd.prodMk contDiffAt_fst)
   exact (hswap.contDiffAt_deriv_snd hmn).comp z (contDiffAt_snd.prodMk contDiffAt_fst)
 
-/-- For a `C^n` map on a product with a scalar first factor, the `k`-th partial derivative in the
-first variable is jointly `C^m` for `m + k ≤ n`. -/
+/-- For a $`C^n` map on a product with a scalar first factor, the {lean}`k`-th partial derivative in
+the first variable is jointly $`C^m` for $`m + k \le n`. -/
 theorem contDiffAt_iterate_deriv_fst {m n : WithTop ℕ∞} {g : 𝕜 × E → X} {z : 𝕜 × E}
     (hg : ContDiffAt 𝕜 n g z) {k : ℕ} (hmn : m + k ≤ n) :
     ContDiffAt 𝕜 m (fun w : 𝕜 × E ↦ deriv^[k] (fun r ↦ g (r, w.2)) w.1) z := by
@@ -311,14 +323,14 @@ theorem contDiffAt_iterate_deriv_fst {m n : WithTop ℕ∞} {g : 𝕜 × E → X
     rw [add_assoc]
     exact_mod_cast hmn
 
-/-- A function that is `C^n` at `(p, ψ p)` is `C^n` at `(q, ψ q)` for `q` near `p`, when `ψ` is
-continuous at `p`. -/
+/-- A function that is $`C^n` at {lean}`(p, ψ p)` is $`C^n` at $`(q, \psi q)` for $`q` near
+{lean}`p`, when {lean}`ψ` is continuous at {lean}`p`. -/
 theorem eventually_contDiffAt_graph {f : P × E → X} {ψ : P → E} {n : ℕ}
     (hf : ContDiffAt 𝕜 n f (p, ψ p)) (hψ : ContinuousAt ψ p) :
     ∀ᶠ q in nhds p, ContDiffAt 𝕜 n f (q, ψ q) :=
   (continuousAt_id.prodMk hψ).eventually (hf.eventually (by norm_num))
 
-/-- The vertical part of the derivative of a `C¹` map is continuous along a continuous graph. -/
+/-- The vertical part of the derivative of a $`C^1` map is continuous along a continuous graph. -/
 theorem continuousAt_fderiv_comp_inr {G : P × E → X} {ψ : P → E}
     (hG : ContDiffAt 𝕜 1 G (p, ψ p)) (hψ : ContinuousAt ψ p) :
     ContinuousAt (fun q ↦ (fderiv 𝕜 G (q, ψ q)).comp (ContinuousLinearMap.inr 𝕜 P E)) p :=
@@ -326,15 +338,15 @@ theorem continuousAt_fderiv_comp_inr {G : P × E → X} {ψ : P → E}
     (f := fun q ↦ (q, ψ q)) (continuousAt_id.prodMk hψ) rfl).clm_comp
     continuousAt_const
 
-/-- The partial derivative in the second variable of a function of `(r.1, z)`, applied to a fixed
-vector, is as differentiable in `r` as the function allows. -/
+/-- The partial derivative in the second variable of a function of $`(r_1, z)`, applied to a fixed
+vector, is as differentiable in {lean}`r` as the function allows. -/
 theorem fderiv_snd_apply {n m : WithTop ℕ∞} {f : P × E → X} {r : P × E}
     (hf : ContDiffAt 𝕜 n f r) (hmn : m + 1 ≤ n) (v : E) :
     ContDiffAt 𝕜 m (fun r : P × E ↦ fderiv 𝕜 (fun z ↦ f (r.1, z)) r.2 v) r :=
   (hf.fderiv_slice hmn).clm_apply contDiffAt_const
 
-/-- If a separated sum `φ ∘ Prod.fst + ψ ∘ Prod.snd` is `Cⁿ` at `(a, b)`, then `φ` is `Cⁿ` at `a`:
-restrict to the slice `y = b` and subtract the constant `ψ b`. -/
+/-- If a separated sum {lean}`φ ∘ Prod.fst + ψ ∘ Prod.snd` is $`C^n` at $`(a, b)`, then {lean}`φ` is
+$`C^n` at {lean}`a`: restrict to the slice $`y = b` and subtract the constant {lean}`ψ b`. -/
 theorem of_comp_fst_add_comp_snd_left {n : WithTop ℕ∞} {F : Type*} [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] {φ : E → X} {ψ : F → X} {a : E} {b : F}
     (h : ContDiffAt 𝕜 n (φ ∘ Prod.fst + ψ ∘ Prod.snd) (a, b)) : ContDiffAt 𝕜 n φ a := by
@@ -342,8 +354,8 @@ theorem of_comp_fst_add_comp_snd_left {n : WithTop ℕ∞} {F : Type*} [NormedAd
     simpa [Function.comp_def] using h.comp (f := fun x : E ↦ (x, b)) a (by fun_prop)
   simpa using hφ.sub (contDiffAt_const (c := ψ b))
 
-/-- If a separated sum `φ ∘ Prod.fst + ψ ∘ Prod.snd` is `Cⁿ` at `(a, b)`, then `ψ` is `Cⁿ` at `b`:
-restrict to the slice `x = a` and subtract the constant `φ a`. -/
+/-- If a separated sum {lean}`φ ∘ Prod.fst + ψ ∘ Prod.snd` is $`C^n` at $`(a, b)`, then {lean}`ψ` is
+$`C^n` at {lean}`b`: restrict to the slice $`x = a` and subtract the constant {lean}`φ a`. -/
 theorem of_comp_fst_add_comp_snd_right {n : WithTop ℕ∞} {F : Type*} [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] {φ : E → X} {ψ : F → X} {a : E} {b : F}
     (h : ContDiffAt 𝕜 n (φ ∘ Prod.fst + ψ ∘ Prod.snd) (a, b)) : ContDiffAt 𝕜 n ψ b := by
@@ -351,9 +363,9 @@ theorem of_comp_fst_add_comp_snd_right {n : WithTop ℕ∞} {F : Type*} [NormedA
     simpa [Function.comp_def] using h.comp (f := fun y : F ↦ (a, y)) b (by fun_prop)
   simpa using hψ.sub (contDiffAt_const (c := φ a))
 
-/-- Subtracting the members `g p` of a family of maps that is `C^n` jointly in the parameter `p`
-and the point from a family `f t` that is jointly `C^n` gives a family that is jointly `C^n` in
-both parameters and the point. -/
+/-- Subtracting the members {lean}`g p` of a family of maps that is $`C^n` jointly in the parameter
+{lean}`p` and the point from a family {lean}`f t` that is jointly $`C^n` gives a family that is
+jointly $`C^n` in both parameters and the point. -/
 theorem sub_uncurry_prod {n : WithTop ℕ∞} {T : Type*} [NormedAddCommGroup T] [NormedSpace 𝕜 T]
     {f : T → E → X} {g : P → E → X} {t : T}
     (hf : ContDiffAt 𝕜 n (Function.uncurry f) (t, x))
@@ -373,9 +385,10 @@ variable {𝕂 : Type*} [RCLike 𝕂]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕂 E]
   {X : Type*} [NormedAddCommGroup X] [NormedSpace 𝕂 X] {p : P}
 
-/-- **A `C¹` family is Lipschitz between two graphs meeting at a point.** If `f` is `C¹` at
-`(p, ψ p)` and two maps `ψ` and `φ`, continuous at `p`, agree at `p`, then near `p` the values of
-`f` along the two graphs differ by at most a fixed multiple of `‖ψ q - φ q‖`. -/
+/-- *A $`C^1` family is Lipschitz between two graphs meeting at a point.* If {lean}`f` is $`C^1` at
+{lean}`(p, ψ p)` and two maps {lean}`ψ` and {lean}`φ`, continuous at {lean}`p`, agree at {lean}`p`,
+then near {lean}`p` the values of {lean}`f` along the two graphs differ by at most a fixed multiple
+of $`\|\psi q - \varphi q\|`. -/
 theorem exists_eventually_norm_sub_le {f : P × E → X} {ψ φ : P → E}
     (hf : ContDiffAt 𝕂 1 f (p, ψ p)) (hψ : ContinuousAt ψ p) (hφ : ContinuousAt φ p)
     (h : ψ p = φ p) :
@@ -402,7 +415,7 @@ private local instance : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] F) := infer
 private local instance : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] F) := inferInstance
 
 /-- The spatial first and second derivative fields and the time derivative field of a compactly
-supported `C³` function on a product with a real second factor are compactly supported, of the
+supported $`C^3` function on a product with a real second factor are compactly supported, of the
 expected smoothness, and compute its slice derivatives at every point. -/
 theorem ContDiff.exists_derivative_fields_of_hasCompactSupport {f : E × ℝ → F}
     (hf : ContDiff ℝ 3 f) (hs : HasCompactSupport f) :

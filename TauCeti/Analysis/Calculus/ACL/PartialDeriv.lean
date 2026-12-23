@@ -12,43 +12,48 @@ import TauCeti.Analysis.Calculus.ACL.Fubini
 import TauCeti.Analysis.InnerProductSpace.PiL2
 import TauCeti.MeasureTheory.Measure.Haar.EuclideanSpace
 import TauCeti.Topology.UrysohnsLemma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Partial derivatives of `ACL` maps
+# Partial derivatives of $`\mathrm{ACL}` maps
 
-Let `Ω ⊆ ℝⁿ` be open and `F` a finite-dimensional real normed space. The partial derivatives of a
-map `u : ℝⁿ → F` that is `ACL` on `Ω` (`TauCeti.IsACLOn`) exist almost everywhere on `Ω`
-(`TauCeti.IsACLOn.ae_lineDifferentiableAt`). So the formal derivative `u'` (`TauCeti.formalDeriv`)
-is, almost everywhere on `Ω`, the derivative of `u` along the coordinate lines
-(`TauCeti.IsACLOn.ae_hasLineDerivAt`), and its value `0` where a partial derivative fails to exist
-plays no role.
+Let $`\Omega \subseteq \mathbb{R}^n` be open and $`F` a finite-dimensional real normed space. The
+partial derivatives of a map $`u : \mathbb{R}^n \to F` that is $`\mathrm{ACL}` on $`\Omega`
+({name}`TauCeti.IsACLOn`) exist almost everywhere on $`\Omega`
+({forward}`TauCeti.IsACLOn.ae_lineDifferentiableAt`). So the formal derivative $`u'`
+({name}`TauCeti.formalDeriv`) is, almost everywhere on $`\Omega`, the derivative of $`u` along the
+coordinate lines ({forward}`TauCeti.IsACLOn.ae_hasLineDerivAt`), and its value $`0` where a partial
+derivative fails to exist plays no role.
 
-The proof covers `Ω` by countably many closed coordinate boxes with rational vertices
-(`IsOpen.subset_iUnion_coordinateBox_rat`). On such a box `Q`, `u` agrees near `Q` with a map `g`
-continuous on all of `ℝⁿ` (`ContinuousOn.exists_continuous_eqOn_of_isClosed`), so the points
-where `g` has an `i`-th partial derivative form a Borel set (`measurableSet_lineDifferentiableAt`).
-By Fubini's theorem (`TauCeti.measurePreserving_euclideanSpaceEquivProd`,
-`MeasureTheory.Measure.ae_ae_comm`) it is enough that, over almost every point of the face of `Q`
-orthogonal to `eᵢ`, the line function of `g` is differentiable at almost every point of
-`[aᵢ, bᵢ]`. That holds because the line function is
-absolutely continuous on `[aᵢ, bᵢ]` (`TauCeti.ae_absolutelyContinuousOnInterval_lineFunction_iff`),
-hence of bounded variation, hence differentiable almost everywhere, componentwise in a basis of
-`F` (`BoundedVariationOn.ae_differentiableAt_of_mem_uIcc`).
+The proof covers $`\Omega` by countably many closed coordinate boxes with rational vertices
+({name}`IsOpen.subset_iUnion_coordinateBox_rat`). On such a box $`Q`, $`u` agrees near $`Q` with a
+map $`g` continuous on all of $`\mathbb{R}^n`
+({name}`ContinuousOn.exists_continuous_eqOn_of_isClosed`), so the points where $`g` has an $`i`-th
+partial derivative form a Borel set ({name}`measurableSet_lineDifferentiableAt`). By Fubini's
+theorem ({name}`TauCeti.measurePreserving_euclideanSpaceEquivProd`,
+{name}`MeasureTheory.Measure.ae_ae_comm`) it is enough that, over almost every point of the face of
+$`Q` orthogonal to $`e_i`, the line function of $`g` is differentiable at almost every point of
+$`[a_i, b_i]`. That holds because the line function is absolutely continuous on $`[a_i, b_i]`
+({name}`TauCeti.ae_absolutelyContinuousOnInterval_lineFunction_iff`), hence of bounded variation,
+hence differentiable almost everywhere, componentwise in a basis of $`F`
+({name}`BoundedVariationOn.ae_differentiableAt_of_mem_uIcc`).
 
-As a consequence, the formal derivative of a sum of `ACL` maps, or of the composition of an `ACL`
-map with a continuous linear map `L : F → F'`, is almost everywhere the sum of the formal
-derivatives, or `L ∘ u'` (`TauCeti.IsACLOn.formalDeriv_add_ae_eq`,
-`ContinuousLinearMap.comp_formalDeriv_ae_eq`). Pointwise these identities need the partial
-derivatives to exist (`TauCeti.formalDeriv_add_of_lineDifferentiableAt`,
-`ContinuousLinearMap.comp_formalDeriv_of_lineDifferentiableAt`). Hence `ACL^p` on an open set is
-closed under sums, differences, finite sums and composition with continuous linear maps
-(`TauCeti.IsACLpOn.add`, `TauCeti.IsACLpOn.sub`, `TauCeti.IsACLpOn.sum`,
-`ContinuousLinearMap.comp_isACLpOn`), so under linear combinations.
+As a consequence, the formal derivative of a sum of $`\mathrm{ACL}` maps, or of the composition of
+an $`\mathrm{ACL}` map with a continuous linear map $`L : F \to F'`, is almost everywhere the sum of
+the formal derivatives, or $`L \circ u'` ({forward}`TauCeti.IsACLOn.formalDeriv_add_ae_eq`,
+{forward}`ContinuousLinearMap.comp_formalDeriv_ae_eq`). Pointwise these identities need the partial
+derivatives to exist ({name}`TauCeti.formalDeriv_add_of_lineDifferentiableAt`,
+{name}`ContinuousLinearMap.comp_formalDeriv_of_lineDifferentiableAt`). Hence $`\mathrm{ACL}^p` on an
+open set is closed under sums, differences, finite sums and composition with continuous linear maps
+({forward}`TauCeti.IsACLpOn.add`, {forward}`TauCeti.IsACLpOn.sub`, {forward}`TauCeti.IsACLpOn.sum`,
+{forward}`ContinuousLinearMap.comp_isACLpOn`), so under linear combinations.
 
 ## References
 
-* O. Martio, S. Rickman, J. Väisälä, *Definitions for quasiregular mappings*,
-  Ann. Acad. Sci. Fenn. Ser. A I 448 (1969). The formal derivative and `ACL^p` maps
+* O. Martio, S. Rickman, J. Väisälä, _Definitions for quasiregular mappings_,
+  Ann. Acad. Sci. Fenn. Ser. A I 448 (1969). The formal derivative and $`\mathrm{ACL}^p` maps
   (Definition 2.16) follow this paper.
 -/
 
@@ -66,10 +71,10 @@ variable {n : ℕ} {F F' : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 /-! ### Almost-everywhere existence of the partial derivatives -/
 
-/-- **Partial derivatives on a box, continuous case.** Let `g : ℝⁿ → F` be continuous, with `F`
-finite-dimensional. If its line function in the `i`-th direction is absolutely continuous on
-`[aᵢ, bᵢ]` through almost every point of the box `Π_j [a_j, b_j]`, then the `i`-th partial
-derivative of `g` exists at almost every point of the box. -/
+/-- *Partial derivatives on a box, continuous case.* Let $`g : \mathbb{R}^n \to F` be continuous,
+with {lean}`F` finite-dimensional. If its line function in the {lean}`i`-th direction is absolutely
+continuous on $`[a_i, b_i]` through almost every point of the box $`\Pi_j [a_j, b_j]`, then the
+{lean}`i`-th partial derivative of {lean}`g` exists at almost every point of the box. -/
 theorem _root_.Continuous.ae_lineDifferentiableAt_of_ae_absolutelyContinuousOnInterval
     [FiniteDimensional ℝ F]
     {g : EuclideanSpace ℝ (Fin n) → F} (hg : Continuous g) {a b : Fin n → ℝ} (i : Fin n)
@@ -115,9 +120,9 @@ theorem _root_.Continuous.ae_lineDifferentiableAt_of_ae_absolutelyContinuousOnIn
     rw [euclideanSpaceEquivProd_symm_apply, toLp_insertNth_mem_coordinateBox_iff] at hQ
     exact absurd hQ.2 hyf
 
-/-- **Partial derivatives of an `ACL` map on a box.** Let `u` be `ACL` on an open set `Ω`, with
-values in a finite-dimensional space. On every closed coordinate box `Q ⊆ Ω`, the `i`-th partial
-derivative of `u` exists almost everywhere. -/
+/-- *Partial derivatives of an $`\mathrm{ACL}` map on a box.* Let {lean}`u` be $`\mathrm{ACL}` on an
+open set {lean}`Ω`, with values in a finite-dimensional space. On every closed coordinate box
+$`Q \subseteq \Omega`, the {lean}`i`-th partial derivative of {lean}`u` exists almost everywhere. -/
 theorem IsACLOn.ae_lineDifferentiableAt_coordinateBox [FiniteDimensional ℝ F]
     {u : EuclideanSpace ℝ (Fin n) → F} {Ω : Set (EuclideanSpace ℝ (Fin n))} (hu : IsACLOn u Ω)
     (hΩ : IsOpen Ω) {a b : Fin n → ℝ} (hQ : coordinateBox a b ⊆ Ω) (i : Fin n) :
@@ -146,9 +151,9 @@ theorem IsACLOn.ae_lineDifferentiableAt_coordinateBox [FiniteDimensional ℝ F]
     ae_restrict_mem (measurableSet_coordinateBox a b)] with x hx hxQ
   exact (hloc x hxQ).lineDifferentiableAt_iff.1 hx
 
-/-- **Partial derivatives of `ACL` maps exist almost everywhere.** If `u` is `ACL` on an open set
-`Ω` and takes values in a finite-dimensional space, then for every `i` its `i`-th partial derivative
-exists at almost every point of `Ω`. -/
+/-- *Partial derivatives of $`\mathrm{ACL}` maps exist almost everywhere.* If {lean}`u` is
+$`\mathrm{ACL}` on an open set {lean}`Ω` and takes values in a finite-dimensional space, then for
+every {lean}`i` its {lean}`i`-th partial derivative exists at almost every point of {lean}`Ω`. -/
 theorem IsACLOn.ae_lineDifferentiableAt [FiniteDimensional ℝ F]
     {u : EuclideanSpace ℝ (Fin n) → F} {Ω : Set (EuclideanSpace ℝ (Fin n))} (hu : IsACLOn u Ω)
     (hΩ : IsOpen Ω) (i : Fin n) :
@@ -157,9 +162,11 @@ theorem IsACLOn.ae_lineDifferentiableAt [FiniteDimensional ℝ F]
     ((ae_restrict_biUnion_iff _ (Set.to_countable _) _).2 fun _ hs ↦
       hu.ae_lineDifferentiableAt_coordinateBox hΩ hs.2 i)
 
-/-- **The formal derivative of an `ACL` map is its derivative along coordinate lines.** If `u` is
-`ACL` on an open set `Ω` with values in a finite-dimensional space, then at almost every point `x`
-of `Ω`, for every `i`, `u` has the `i`-th partial derivative `u'(x) eᵢ`. -/
+/-- *The formal derivative of an $`\mathrm{ACL}` map is its derivative along coordinate lines.* If
+{lean}`u` is $`\mathrm{ACL}` on an open set {lean}`Ω` with values in a finite-dimensional space,
+then at almost every point $`x` of {lean}`Ω`, for every $`i`, {lean}`u` has the $`i`-th partial
+derivative $`u'(x) e_i`.
+-/
 theorem IsACLOn.ae_hasLineDerivAt [FiniteDimensional ℝ F]
     {u : EuclideanSpace ℝ (Fin n) → F} {Ω : Set (EuclideanSpace ℝ (Fin n))} (hu : IsACLOn u Ω)
     (hΩ : IsOpen Ω) :
@@ -175,7 +182,7 @@ theorem IsACLOn.ae_hasLineDerivAt [FiniteDimensional ℝ F]
 
 variable {u v : EuclideanSpace ℝ (Fin n) → F} {Ω : Set (EuclideanSpace ℝ (Fin n))} {p : ℝ≥0∞}
 
-/-- The formal derivative of a sum of `ACL` maps into a finite-dimensional space is almost
+/-- The formal derivative of a sum of $`\mathrm{ACL}` maps into a finite-dimensional space is almost
 everywhere the sum of their formal derivatives. -/
 theorem IsACLOn.formalDeriv_add_ae_eq [FiniteDimensional ℝ F] (hu : IsACLOn u Ω)
     (hv : IsACLOn v Ω) (hΩ : IsOpen Ω) :
@@ -185,16 +192,16 @@ theorem IsACLOn.formalDeriv_add_ae_eq [FiniteDimensional ℝ F] (hu : IsACLOn u 
   filter_upwards [hu', hv'] with x hx hy
   exact formalDeriv_add_of_lineDifferentiableAt hx hy
 
-/-- The formal derivative of the composition of an `ACL` map into a finite-dimensional space with
-a continuous linear map `L` is almost everywhere `L ∘ u'`. -/
+/-- The formal derivative of the composition of an $`\mathrm{ACL}` map into a finite-dimensional
+space with a continuous linear map {lean}`L` is almost everywhere $`L \circ u'`. -/
 theorem _root_.ContinuousLinearMap.comp_formalDeriv_ae_eq [FiniteDimensional ℝ F]
     (L : F →L[ℝ] F') (hu : IsACLOn u Ω) (hΩ : IsOpen Ω) :
     formalDeriv (L ∘ u) =ᵐ[volume.restrict Ω] fun x ↦ L.comp (formalDeriv u x) := by
   filter_upwards [ae_all_iff.2 (hu.ae_lineDifferentiableAt hΩ)] with x hx
   exact L.comp_formalDeriv_of_lineDifferentiableAt hx
 
-/-- The sum of two `ACL^p` maps on an open set, with values in a finite-dimensional space, is
-`ACL^p`. -/
+/-- The sum of two $`\mathrm{ACL}^p` maps on an open set, with values in a finite-dimensional space,
+is $`\mathrm{ACL}^p`. -/
 theorem IsACLpOn.add [FiniteDimensional ℝ F] (hu : IsACLpOn u p Ω) (hv : IsACLpOn v p Ω)
     (hΩ : IsOpen Ω) : IsACLpOn (u + v) p Ω where
   isACLOn := hu.isACLOn.add hv.isACLOn
@@ -204,14 +211,14 @@ theorem IsACLpOn.add [FiniteDimensional ℝ F] (hu : IsACLpOn u p Ω) (hv : IsAC
     exact MemLp.ae_eq h.symm
       ((hu.memLp_formalDeriv K hKΩ hK).add (hv.memLp_formalDeriv K hKΩ hK))
 
-/-- The difference of two `ACL^p` maps on an open set, with values in a finite-dimensional space,
-is `ACL^p`. -/
+/-- The difference of two $`\mathrm{ACL}^p` maps on an open set, with values in a finite-dimensional
+space, is $`\mathrm{ACL}^p`. -/
 theorem IsACLpOn.sub [FiniteDimensional ℝ F] (hu : IsACLpOn u p Ω) (hv : IsACLpOn v p Ω)
     (hΩ : IsOpen Ω) : IsACLpOn (u - v) p Ω := by
   simpa [sub_eq_add_neg] using hu.add hv.neg hΩ
 
-/-- A finite sum of `ACL^p` maps on an open set, with values in a finite-dimensional space, is
-`ACL^p`. -/
+/-- A finite sum of $`\mathrm{ACL}^p` maps on an open set, with values in a finite-dimensional
+space, is $`\mathrm{ACL}^p`. -/
 theorem IsACLpOn.sum [FiniteDimensional ℝ F] {ι : Type*} {s : Finset ι}
     {w : ι → EuclideanSpace ℝ (Fin n) → F} (hw : ∀ k ∈ s, IsACLpOn (w k) p Ω) (hΩ : IsOpen Ω) :
     IsACLpOn (∑ k ∈ s, w k) p Ω := by
@@ -223,8 +230,8 @@ theorem IsACLpOn.sum [FiniteDimensional ℝ F] {ι : Type*} {s : Finset ι}
     exact (hw k (Finset.mem_insert_self k s)).add
       (ih fun k hks ↦ hw k (Finset.mem_insert_of_mem hks)) hΩ
 
-/-- The composition of an `ACL^p` map on an open set, with values in a finite-dimensional space,
-with a continuous linear map is `ACL^p`. -/
+/-- The composition of an $`\mathrm{ACL}^p` map on an open set, with values in a finite-dimensional
+space, with a continuous linear map is $`\mathrm{ACL}^p`. -/
 theorem _root_.ContinuousLinearMap.comp_isACLpOn [FiniteDimensional ℝ F] (L : F →L[ℝ] F')
     (hu : IsACLpOn u p Ω) (hΩ : IsOpen Ω) : IsACLpOn (L ∘ u) p Ω where
   isACLOn := L.comp_isACLOn hu.isACLOn

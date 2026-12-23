@@ -8,21 +8,27 @@ module
 public import TauCeti.Analysis.Calculus.ContDiff.TendstoAt
 public import TauCeti.Analysis.Calculus.FDeriv.PullbackEnd
 public import TauCeti.Analysis.Calculus.VectorField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of fields in moving charts
 
-On a common open window `S` in the sources of moving local diffeomorphisms `e i → e₀`,
-convergence of the chart and inverse derivatives through order `m+1` and of a field through
-order `m` gives convergence through order `m` of the pulled-back field. For an endomorphism field
-`J` the pullback at `x` is `D(e⁻¹)_{e x} ∘ J(e x) ∘ De_x` (`OpenPartialHomeomorph.pullbackEnd`),
-and for a vector field `X` it is `D(e⁻¹)_{e x} X(e x)` (`VectorField.pullback`). Several pulled-back
-fields converge jointly by `TauCeti.TendstoContDiffAt.prodMk_of_contDiffOn`.
+On a common open window $`S` in the sources of moving local diffeomorphisms $`e i \to e_0`,
+convergence of the chart and inverse derivatives through order $`m+1` and of a field through order
+$`m` gives convergence through order $`m` of the pulled-back field. For an endomorphism field $`J`
+the pullback at $`x` is $`D(e^{-1})_{e x} \circ J(e x) \circ De_x`
+({name}`OpenPartialHomeomorph.pullbackEnd`), and for a vector field $`X` it is
+$`D(e^{-1})_{e x} X(e x)` ({name}`VectorField.pullback`). Several pulled-back fields converge
+jointly by {name}`TauCeti.TendstoContDiffAt.prodMk_of_contDiffOn`.
 
 ## Main results
 
-* `TauCeti.contDiffOn_and_tendstoContDiffAt_pullbackEnd`: the pulled-back endomorphism fields.
-* `TauCeti.contDiffOn_and_tendstoContDiffAt_vectorFieldPullback`: the pulled-back vector fields.
+* {forward}`TauCeti.contDiffOn_and_tendstoContDiffAt_pullbackEnd`: the pulled-back endomorphism
+  fields.
+* {forward}`TauCeti.contDiffOn_and_tendstoContDiffAt_vectorFieldPullback`: the pulled-back vector
+  fields.
 -/
 
 public noncomputable section
@@ -38,8 +44,8 @@ variable {𝕜 ι E F G H : Type*} [NontriviallyNormedField 𝕜]
   {l : Filter ι} {m : ℕ} {S : Set E} {T : Set F}
 
 variable (𝕜) in
-/-- The data from which a pulled-back field at `x` is assembled: the inverse chart derivative at
-`e x`, the field at `e x` and the chart derivative at `x`. -/
+/-- The data from which a pulled-back field at {lean}`x` is assembled: the inverse chart derivative
+at {lean}`e x`, the field at {lean}`e x` and the chart derivative at {lean}`x`. -/
 private def pullbackIngredients (e : OpenPartialHomeomorph E F) (g : F → G) (x : E) :
     (F →L[𝕜] E) × G × (E →L[𝕜] F) :=
   (fderiv 𝕜 e.symm (e x), g (e x), fderiv 𝕜 e x)
@@ -95,8 +101,8 @@ private theorem tendsto_pullbackIngredients
     hFrame (TendstoContDiffAt.prodMk_of_contDiffOn hS hx hCField hd₀ hOnField hd hField
       (hF.fderiv_right hsucc))
 
-/-- The common argument for pulled-back fields: fields `f i → f₀` that agree on `S` with a smooth
-function `A` of the pullback ingredients converge in `C^m` on `S`. -/
+/-- The common argument for pulled-back fields: fields $`f i \to f_0` that agree on {lean}`S` with a
+smooth function {lean}`A` of the pullback ingredients converge in $`C^m` on {lean}`S`. -/
 private theorem contDiffOn_and_tendstoContDiffAt_of_eqOn
     {A : (F →L[𝕜] E) × G × (E →L[𝕜] F) → H} (hA : ContDiff 𝕜 m A)
     {e : ι → OpenPartialHomeomorph E F} {e₀ : OpenPartialHomeomorph E F}
@@ -126,13 +132,13 @@ private theorem contDiffOn_and_tendstoContDiffAt_of_eqOn
     hA.contDiffAt.tendstoContDiffAt_const
   exact hCompose.congr_of_eqOn (hS.mem_nhds hx) hEq hEq₀
 
-/-- **Pulled-back endomorphism fields converge in moving charts.** On an open window `S` mapped by
-local diffeomorphisms `e i → e₀` into an open set `T` (not necessarily inside their sources: the
-pullback is defined pointwise from the derivatives), `C^(m+1)` convergence
-of the charts at the points of `S` and of their inverses at the image points, together with `C^m`
-convergence of endomorphism fields `J i → J₀` at the image points, gives `C^m` regularity on `S`
-of the limit pullback and eventually of each pullback, and `C^m` convergence of the pullbacks at
-every point of `S`. -/
+/-- *Pulled-back endomorphism fields converge in moving charts.* On an open window {lean}`S` mapped
+by local diffeomorphisms $`e i \to e_0` into an open set {lean}`T` (not necessarily inside their
+sources: the pullback is defined pointwise from the derivatives), $`C^{m+1}` convergence of the
+charts at the points of {lean}`S` and of their inverses at the image points, together with $`C^m`
+convergence of endomorphism fields $`J i \to J_0` at the image points, gives $`C^m` regularity on
+{lean}`S` of the limit pullback and eventually of each pullback, and $`C^m` convergence of the
+pullbacks at every point of {lean}`S`. -/
 theorem contDiffOn_and_tendstoContDiffAt_pullbackEnd
     {e : ι → OpenPartialHomeomorph E F} {e₀ : OpenPartialHomeomorph E F}
     {J : ι → F → F →L[𝕜] F} {J₀ : F → F →L[𝕜] F} (hS : IsOpen S) (hT : IsOpen T)
@@ -153,12 +159,12 @@ theorem contDiffOn_and_tendstoContDiffAt_pullbackEnd
     (fun x _ ↦ (e₀.pullbackEnd_def J₀ x).symm)
     (.of_forall fun i x _ ↦ ((e i).pullbackEnd_def (J i) x).symm)
 
-/-- **Pulled-back vector fields converge in moving charts.** On an open window `S` in the sources
-of local diffeomorphisms `e i → e₀`, with images in an open set `T`, `C^(m+1)` convergence of the
-charts at the points of `S` and of their inverses at the image points, together with `C^m`
-convergence of vector fields `X i → X₀` at the image points, gives `C^m` regularity on `S` of the
-limit pullback and eventually of each pullback, and `C^m` convergence of the pullbacks at every
-point of `S`. -/
+/-- *Pulled-back vector fields converge in moving charts.* On an open window {lean}`S` in the
+sources of local diffeomorphisms $`e i \to e_0`, with images in an open set {lean}`T`, $`C^{m+1}`
+convergence of the charts at the points of {lean}`S` and of their inverses at the image points,
+together with $`C^m` convergence of vector fields $`X i \to X_0` at the image points, gives $`C^m`
+regularity on {lean}`S` of the limit pullback and eventually of each pullback, and $`C^m`
+convergence of the pullbacks at every point of {lean}`S`. -/
 theorem contDiffOn_and_tendstoContDiffAt_vectorFieldPullback
     {e : ι → OpenPartialHomeomorph E F} {e₀ : OpenPartialHomeomorph E F}
     {X : ι → F → F} {X₀ : F → F} (hS : IsOpen S) (hT : IsOpen T)

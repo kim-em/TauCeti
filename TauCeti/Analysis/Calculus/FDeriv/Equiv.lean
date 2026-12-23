@@ -28,116 +28,139 @@ import Mathlib.Analysis.Calculus.FDeriv.Congr
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 import Mathlib.Topology.DiscreteSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives under local and linear equivalences
 
-Mathlib's `OpenPartialHomeomorph.hasFDerivAt_symm` computes the derivative of the inverse from an
-invertible derivative of the map. Without assuming that invertibility, this file records that when
-both the map and its inverse are differentiable at corresponding points, their derivatives compose
-to the identity. It does so for open partial homeomorphisms, and for a map `Φ` differentiable on an
-open set `U` and mapping it into an open set `V`, with an inverse `Ψ` differentiable on `V`
-(`Φ ∘ Ψ = id` on `V` and `Ψ ∘ Φ = id` on `U`).
+Mathlib's {name}`OpenPartialHomeomorph.hasFDerivAt_symm` computes the derivative of the inverse from
+an invertible derivative of the map. Without assuming that invertibility, this file records that
+when both the map and its inverse are differentiable at corresponding points, their derivatives
+compose to the identity. It does so for open partial homeomorphisms, and for a map $`\Phi`
+differentiable on an open set $`U` and mapping it into an open set $`V`, with an inverse $`\Psi`
+differentiable on $`V` ($`\Phi \circ \Psi = id` on $`V` and $`\Psi \circ \Phi = id` on $`U`).
 
 ## Main results
 
-* `OpenPartialHomeomorph.fderiv_symm_comp_fderiv`: the derivative of the inverse is a left inverse
-  of the derivative.
-* `OpenPartialHomeomorph.fderiv_comp_fderiv_symm`: the derivative of the inverse is a right
+* {forward}`OpenPartialHomeomorph.fderiv_symm_comp_fderiv`: the derivative of the inverse is a left
   inverse of the derivative.
-* `OpenPartialHomeomorph.fderiv_symm_apply_fderiv_apply`,
-  `OpenPartialHomeomorph.fderiv_apply_fderiv_symm_apply`: the same identities evaluated at a
-  vector.
-* `OpenPartialHomeomorph.fderiv_symm_comp_fderiv_of_mem_source`,
-  `OpenPartialHomeomorph.fderiv_comp_fderiv_symm_of_mem_source` and their evaluated forms
-  `OpenPartialHomeomorph.fderiv_symm_apply_fderiv_apply_of_mem_source`,
-  `OpenPartialHomeomorph.fderiv_apply_fderiv_symm_apply_of_mem_source`: the identities at a point
-  `p` of the source and its image `e p`.
-* `OpenPartialHomeomorph.isInvertible_fderiv`, `OpenPartialHomeomorph.inverse_fderiv`: hence the
-  derivative at such a point is invertible, with inverse the derivative of `e.symm` at `e p`.
-* `OpenPartialHomeomorph.isInvertible_fderiv_of_contDiffOn`: for an open partial homeomorphism
-  that is `C^n`, `n ≠ 0`, in both directions, the derivative is invertible on the source.
-* `OpenPartialHomeomorph.det_fderiv_ne_zero`: for an open partial homeomorphism of a space to
-  itself, the derivative at such a point has nonzero determinant.
-* `OpenPartialHomeomorph.det_fderiv_mul_det_fderiv_symm`: for an open partial homeomorphism of a
-  space to itself, `det De(e⁻¹ p) · det De⁻¹(p) = 1` at a point `p` of the target.
-* `OpenPartialHomeomorph.differentiableAt_and_differentiableAt_symm_of_contDiffOn`: an open
-  partial homeomorphism that is `C^n`, `n ≠ 0`, in both directions is differentiable at each point
-  `x` of its source, with inverse differentiable at `e x`.
-* `OpenPartialHomeomorph.det_fderiv_ne_zero_of_contDiffOn`,
-  `OpenPartialHomeomorph.det_fderiv_symm_apply_of_contDiffOn`: for an open partial homeomorphism
-  that is `C^n`, `n ≠ 0`, in both directions, a nonzero Jacobian determinant on the source, and
-  reciprocity of the Jacobian determinants of `e` and `e.symm`.
-* `OpenPartialHomeomorph.contDiffOn_abs_det_fderiv_of_contDiffOn`: for a real open partial
-  homeomorphism that is `C^n` in both directions, the absolute Jacobian determinant is `C^m` on
-  the source when `m + 1 ≤ n`.
-* `OpenPartialHomeomorph.adjoint_fderiv_apply_adjoint_fderiv_symm_apply`,
-  `OpenPartialHomeomorph.adjoint_fderiv_symm_apply_adjoint_fderiv_apply` and their
-  `_of_contDiffOn` forms: between inner product spaces over `ℝ` or `ℂ`, the transposes of the
-  derivative of an open partial homeomorphism at a point of its source and of the derivative of
-  its inverse at the image point are mutually inverse, when both are differentiable there, in
-  particular when both are `C^n`.
-* `OpenPartialHomeomorph.adjoint_apply_eq_adjoint_fderiv_symm_apply_iff`: in the coordinates of
-  such an open partial homeomorphism `e`, the covector identity `(A ∘ De(x))ᵀ η = ξ` reads
-  `Aᵀ η = De⁻¹(e x)ᵀ ξ`.
-* `OpenPartialHomeomorph.hasFDerivAt_transHomeomorph_iff`: postcomposing charts with continuous
-  linear equivalences conjugates the Fréchet derivative of a map read in those charts.
-* `TauCeti.fderiv_comp_fderiv_eq_id_of_invOn`: `DΦ(y) ∘ DΨ(Φ y) = id`.
-* `TauCeti.fderiv_comp_fderiv_eq_id_of_eqOn_comp_id`, `TauCeti.det_fderiv_ne_zero_of_eqOn_comp_id`:
-  `Dg(f y) ∘ Df(y) = id` for a left inverse `g` of `f` on a set within which derivatives are
-  unique, so `Df(y)` has nonzero determinant.
-* `HasFDerivWithinAt.comp_eq_id_of_leftInvOn`: `Dg(f y) ∘ Df(y) = id` within sets, for a left
-  inverse `g` of `f` on a set within which derivatives at `y` are unique.
-* `HasFDerivWithinAt.isInvertible_of_invOn`, `HasFDerivWithinAt.eq_inverse_of_invOn`: maps between
-  sets with unique derivatives, inverse to each other and differentiable within those sets, have
-  invertible derivatives, and the derivative of the inverse is the inverse of the derivative.
-* `HasFDerivWithinAt.isInvertible_of_eqOn_comp`: if `f ∘ g = h` on a set with unique derivatives
-  and `h` has invertible derivative, then so does `g`, between spaces of equal finite dimension.
-* `TauCeti.differentiableAt_of_det_fderiv_ne_zero`: in finite dimension, a map of a space to itself
-  is differentiable wherever its totalized derivative has nonzero determinant.
-* `TauCeti.exists_openPartialHomeomorph_comp_affine`: an open partial homeomorphism that is `C^n`
-  with invertible derivative on an open set, read through an affine map `z ↦ ε⁻¹ L (z - c)`, is
-  again one, with the chain-rule derivative.
-* `TauCeti.fderiv_homeomorph_symm_eq_ringInverse`: the differential of the inverse of a
-  homeomorphism `e` of a space to itself is `Ring.inverse ∘ De ∘ e⁻¹` when the differential of `e`
-  is invertible everywhere.
-* `Homeomorph.hasFDerivAt_symm_of_det_fderiv_ne_zero`: in finite dimension, the inverse of a
-  homeomorphism `e` of a space to itself has derivative `De(e⁻¹ q)⁻¹` at every point `q` where
-  `De(e⁻¹ q)` has nonzero determinant.
-* `Equiv.det_fderiv_symm_mul_det_fderiv`: for a bijection `φ` differentiable at `φ⁻¹ y` with its
-  inverse differentiable at `y`, the Jacobian determinants are reciprocal,
-  `det Dφ⁻¹(y) · det Dφ(φ⁻¹ y) = 1`, so `det Dφ⁻¹(y) ≠ 0` (`Equiv.det_fderiv_symm_ne_zero`).
-* `ContinuousLinearEquiv.comp_right_fderiv_apply`, `LinearIsometryEquiv.comp_right_fderiv_apply`:
-  `D(f ∘ e)(x) v = Df(e x) (e v)` for a continuous linear or linear isometry equivalence `e`.
-* `ContinuousLinearEquiv.image_vanishingFDeriv_comp`: precomposition by a continuous linear
+* {forward}`OpenPartialHomeomorph.fderiv_comp_fderiv_symm`: the derivative of the inverse is a right
+  inverse of the derivative.
+* {forward}`OpenPartialHomeomorph.fderiv_symm_apply_fderiv_apply`,
+  {forward}`OpenPartialHomeomorph.fderiv_apply_fderiv_symm_apply`: the same identities evaluated at
+  a vector.
+* {forward}`OpenPartialHomeomorph.fderiv_symm_comp_fderiv_of_mem_source`,
+  {forward}`OpenPartialHomeomorph.fderiv_comp_fderiv_symm_of_mem_source` and their evaluated forms
+  {forward}`OpenPartialHomeomorph.fderiv_symm_apply_fderiv_apply_of_mem_source`,
+  {forward}`OpenPartialHomeomorph.fderiv_apply_fderiv_symm_apply_of_mem_source`: the identities at a
+  point $`p` of the source and its image $`e(p)`.
+* {forward}`OpenPartialHomeomorph.isInvertible_fderiv`,
+  {forward}`OpenPartialHomeomorph.inverse_fderiv`: hence the derivative at such a point is
+  invertible, with inverse the derivative of $`e^{-1}` at $`e(p)`.
+* {forward}`OpenPartialHomeomorph.isInvertible_fderiv_of_contDiffOn`: for an open partial
+  homeomorphism that is $`C^n`, $`n \ne 0`, in both directions, the derivative is invertible on the
+  source.
+* {forward}`OpenPartialHomeomorph.det_fderiv_ne_zero`: for an open partial homeomorphism of a space
+  to itself, the derivative at such a point has nonzero determinant.
+* {forward}`OpenPartialHomeomorph.det_fderiv_mul_det_fderiv_symm`: for an open partial homeomorphism
+  of a space to itself, $`\det De(e^{-1}(p)) \cdot \det De^{-1}(p) = 1` at a point $`p` of the
+  target.
+* {forward}`OpenPartialHomeomorph.differentiableAt_and_differentiableAt_symm_of_contDiffOn`: an open
+  partial homeomorphism that is $`C^n`, $`n \ne 0`, in both directions is differentiable at each
+  point $`x` of its source, with inverse differentiable at $`e(x)`.
+* {forward}`OpenPartialHomeomorph.det_fderiv_ne_zero_of_contDiffOn`,
+  {forward}`OpenPartialHomeomorph.det_fderiv_symm_apply_of_contDiffOn`: for an open partial
+  homeomorphism that is $`C^n`, $`n \ne 0`, in both directions, a nonzero Jacobian determinant on
+  the source, and reciprocity of the Jacobian determinants of $`e` and
+  {name}`OpenPartialHomeomorph.symm` of $`e`.
+* {forward}`OpenPartialHomeomorph.contDiffOn_abs_det_fderiv_of_contDiffOn`: for a real open partial
+  homeomorphism that is $`C^n` in both directions, the absolute Jacobian determinant is $`C^m` on
+  the source when $`m + 1 \le n`.
+* {forward}`OpenPartialHomeomorph.adjoint_fderiv_apply_adjoint_fderiv_symm_apply`,
+  {forward}`OpenPartialHomeomorph.adjoint_fderiv_symm_apply_adjoint_fderiv_apply` and their forms
+  {forward}`OpenPartialHomeomorph.adjoint_fderiv_apply_adjoint_fderiv_symm_apply_of_contDiffOn` and
+  {forward}`OpenPartialHomeomorph.adjoint_fderiv_symm_apply_adjoint_fderiv_apply_of_contDiffOn`:
+  between inner product spaces over $`\mathbb{R}` or $`\mathbb{C}`, the transposes of the
+  derivative of an open partial homeomorphism at a point of its source and of the derivative of its
+  inverse at the image point are mutually inverse, when both are differentiable there, in particular
+  when both are $`C^n`.
+* {forward}`OpenPartialHomeomorph.adjoint_apply_eq_adjoint_fderiv_symm_apply_iff`: in the
+  coordinates of such an open partial homeomorphism $`e`, the covector identity
+  $`(A \circ De(x))^T \eta = \xi` reads $`A^T \eta = De^{-1}(e(x))^T \xi`.
+* {forward}`OpenPartialHomeomorph.hasFDerivAt_transHomeomorph_iff`: postcomposing charts with
+  continuous linear equivalences conjugates the Fréchet derivative of a map read in those charts.
+* {forward}`TauCeti.fderiv_comp_fderiv_eq_id_of_invOn`:
+  $`D\Phi(y) \circ D\Psi(\Phi(y)) = \operatorname{id}`.
+* {forward}`TauCeti.fderiv_comp_fderiv_eq_id_of_eqOn_comp_id`,
+  {forward}`TauCeti.det_fderiv_ne_zero_of_eqOn_comp_id`: $`Dg(f(y)) \circ Df(y) = \operatorname{id}`
+  for a left inverse $`g` of $`f` on a set within which derivatives are unique, so $`Df(y)` has
+  nonzero determinant.
+* {forward}`HasFDerivWithinAt.comp_eq_id_of_leftInvOn`: $`Dg(f(y)) \circ Df(y) = \operatorname{id}`
+  within sets, for a left inverse $`g` of $`f` on a set within which derivatives at $`y` are unique.
+* {forward}`HasFDerivWithinAt.isInvertible_of_invOn`,
+  {forward}`HasFDerivWithinAt.eq_inverse_of_invOn`: maps between sets with unique derivatives,
+  inverse to each other and differentiable within those sets, have invertible derivatives, and the
+  derivative of the inverse is the inverse of the derivative.
+* {forward}`HasFDerivWithinAt.isInvertible_of_eqOn_comp`: if $`f \circ g = h` on a set with unique
+  derivatives and $`h` has invertible derivative, then so does $`g`, between spaces of equal finite
+  dimension.
+* {forward}`TauCeti.differentiableAt_of_det_fderiv_ne_zero`: in finite dimension, a map of a space
+  to itself is differentiable wherever its totalized derivative has nonzero determinant.
+* {forward}`TauCeti.exists_openPartialHomeomorph_comp_affine`: an open partial homeomorphism that is
+  $`C^n` with invertible derivative on an open set, read through an affine map
+  $`z \mapsto \varepsilon^{-1} L (z - c)`, is again one, with the chain-rule derivative.
+* {forward}`TauCeti.fderiv_homeomorph_symm_eq_ringInverse`: the differential of the inverse of a
+  homeomorphism $`e` of a space to itself is {name}`Ring.inverse` composed with $`De \circ e^{-1}`
+  when the differential of $`e` is invertible everywhere.
+* {forward}`Homeomorph.hasFDerivAt_symm_of_det_fderiv_ne_zero`: in finite dimension, the inverse of
+  a homeomorphism $`e` of a space to itself has derivative $`De(e^{-1}(q))^{-1}` at every point $`q`
+  where $`De(e^{-1}(q))` has nonzero determinant.
+* {forward}`Equiv.det_fderiv_symm_mul_det_fderiv`: for a bijection $`\varphi` differentiable at
+  $`\varphi^{-1} y` with its inverse differentiable at $`y`, the Jacobian determinants are
+  reciprocal, $`\det D\varphi^{-1}(y) \cdot \det D\varphi(\varphi^{-1}(y)) = 1`, so
+  $`\det D\varphi^{-1}(y) \ne 0` ({forward}`Equiv.det_fderiv_symm_ne_zero`).
+* {forward}`ContinuousLinearEquiv.comp_right_fderiv_apply`,
+  {forward}`LinearIsometryEquiv.comp_right_fderiv_apply`: $`D(f \circ e)(x)(v) = Df(e(x))(e(v))` for
+  a continuous linear or linear isometry equivalence $`e`.
+* {forward}`ContinuousLinearEquiv.image_vanishingFDeriv_comp`: precomposition by a continuous linear
   equivalence preserves the image of the vanishing-derivative locus.
-* `ContinuousLinearEquiv.det_fderiv_symm_comp_comp`: conjugation by a continuous linear
-  equivalence preserves the Jacobian determinant, `det D(e⁻¹ ∘ Φ ∘ e)(x) = det DΦ(e x)`.
-* `ContinuousLinearEquiv.fderiv_comp_comp_symm_sub`: transporting a map along an affine change
-  of variables `x ↦ e₁ x + c` and a linear equivalence `e₂` of the target conjugates its
-  derivative, `D(e₂ ∘ u ∘ e₁⁻¹(· - c))(e₁ x + c) = e₂ ∘ Du(x) ∘ e₁⁻¹`.
-* `ContinuousLinearEquiv.trace_fderiv_comp_comp_symm_sub`: for a self-map, this transport
-  preserves the trace of the derivative, `tr D(e ∘ u ∘ e⁻¹(· - c))(e x + c) = tr Du(x)`.
-* `LinearIsometryEquiv.fderiv_rigidMotion` and `LinearIsometryEquiv.trace_fderiv_rigidMotion`:
-  for a linear isometric equivalence `O` and the rigid motion `T x = O x + c`, a vector field
-  transported to `y ↦ O u(O⁻¹ (y - c))` has derivative `O Du(x) O⁻¹` at `T x`, written with
-  `LinearIsometryEquiv.conjStarAlgEquiv`, and the same divergence `div u (x)`.
+* {forward}`ContinuousLinearEquiv.det_fderiv_symm_comp_comp`: conjugation by a continuous linear
+  equivalence preserves the Jacobian determinant,
+  $`\det D(e^{-1} \circ \Phi \circ e)(x) = \det D\Phi(e(x))`.
+* {forward}`ContinuousLinearEquiv.fderiv_comp_comp_symm_sub`: transporting a map along an affine
+  change of variables $`x \mapsto e_1 x + c` and a linear equivalence $`e_2` of the target
+  conjugates its derivative,
+  $`D(e_2 \circ u \circ e_1^{-1}(\cdot - c))(e_1(x) + c) = e_2 \circ Du(x) \circ e_1^{-1}`.
+* {forward}`ContinuousLinearEquiv.trace_fderiv_comp_comp_symm_sub`: for a self-map, this transport
+  preserves the trace of the derivative,
+  $`\operatorname{tr} D(e \circ u \circ e^{-1}(\cdot - c))(e(x) + c) = \operatorname{tr} Du(x)`.
+* {forward}`LinearIsometryEquiv.fderiv_rigidMotion` and
+  {forward}`LinearIsometryEquiv.trace_fderiv_rigidMotion`: for a linear isometric equivalence $`O`
+  and the rigid motion $`T(x) = O(x) + c`, a vector field transported to
+  $`y \mapsto O u(O^{-1} (y - c))` has derivative $`O \, Du(x) \, O^{-1}` at $`T(x)`, written with
+  {name}`LinearIsometryEquiv.conjStarAlgEquiv`, and the same divergence $`\operatorname{div}(u, x)`.
 
 Precomposition by a continuous linear equivalence preserves the image of the vanishing-derivative
 locus, with no differentiability premise. This follows the totalized derivative calculation in
 [KLS](https://github.com/human-ai-mathematics/kls-lean), commit
-`65810c73f9dd7945fc646ab484cb19d673f5291d`,
-`formalization/FunctionalInequalities/Analysis/Sard/Basic.lean`.
+[65810c73f9dd7945fc646ab484cb19d673f5291d][klslean-65810c7],
+[formalization/FunctionalInequalities/Analysis/Sard/Basic.lean][Basic].
 
 A point where a map has an antilipschitz derivative, such as an invertible derivative between
-finite-dimensional spaces, is isolated in its fibre (`HasFDerivAt.eventually_ne`). Hence a compact
-fibre consisting of such points is finite (`IsCompact.finite_of_hasFDerivAt`); this is the
-finiteness of the preimage of a regular value under a proper map. The same holds for a compact
-part `s ∩ f⁻¹(y)` of a fibre (`IsCompact.finite_inter_preimage_of_hasFDerivAt`), as for the
-fibre of a map defined on an open subset `s`. In particular, if `f` is continuous on a compact
-set `K` and its derivative is invertible at every point of `K ∩ f⁻¹(y)`, then `K ∩ f⁻¹(y)` is
-finite (`IsCompact.finite_inter_preimage_of_isInvertible_fderiv`): an invertible `fderiv` is a
-genuine derivative.
+finite-dimensional spaces, is isolated in its fibre ({name}`HasFDerivAt.eventually_ne`). Hence a
+compact fibre consisting of such points is finite ({forward}`IsCompact.finite_of_hasFDerivAt`); this
+is the finiteness of the preimage of a regular value under a proper map. The same holds for a
+compact part $`s \cap f^{-1}(y)` of a fibre
+({forward}`IsCompact.finite_inter_preimage_of_hasFDerivAt`), as for the fibre of a map defined on an
+open subset $`s`. In particular, if $`f` is continuous on a compact set $`K` and its derivative is
+invertible at every point of $`K \cap f^{-1}(y)`, then $`K \cap f^{-1}(y)` is finite
+({forward}`IsCompact.finite_inter_preimage_of_isInvertible_fderiv`): an invertible {name}`fderiv` is
+a genuine derivative.
+
+[klslean-65810c7]: https://github.com/human-ai-mathematics/kls-lean/tree/65810c73f9dd7945fc646ab484cb19d673f5291d
+[Basic]: https://github.com/human-ai-mathematics/kls-lean/blob/65810c73f9dd7945fc646ab484cb19d673f5291d/formalization/FunctionalInequalities/Analysis/Sard/Basic.lean
 -/
 
 public section
@@ -170,7 +193,7 @@ theorem fderiv_comp_fderiv_symm (e : OpenPartialHomeomorph E F) {p : F} (hp : p 
     ((hasFDerivAt_id p).congr_of_eventuallyEq
       (eventually_of_mem (e.open_target.mem_nhds hp) fun _ hr ↦ e.right_inv hr))
 
-/-- Pointwise form of `OpenPartialHomeomorph.fderiv_symm_comp_fderiv`. -/
+/-- Pointwise form of {name}`OpenPartialHomeomorph.fderiv_symm_comp_fderiv`. -/
 theorem fderiv_symm_apply_fderiv_apply (e : OpenPartialHomeomorph E F) {p : F}
     (hp : p ∈ e.target) (hd : DifferentiableAt 𝕜 e (e.symm p))
     (hds : DifferentiableAt 𝕜 e.symm p) (v : E) :
@@ -178,7 +201,7 @@ theorem fderiv_symm_apply_fderiv_apply (e : OpenPartialHomeomorph E F) {p : F}
   simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] using
     DFunLike.congr_fun (e.fderiv_symm_comp_fderiv hp hd hds) v
 
-/-- Pointwise form of `OpenPartialHomeomorph.fderiv_comp_fderiv_symm`. -/
+/-- Pointwise form of {name}`OpenPartialHomeomorph.fderiv_comp_fderiv_symm`. -/
 theorem fderiv_apply_fderiv_symm_apply (e : OpenPartialHomeomorph E F) {p : F}
     (hp : p ∈ e.target) (hd : DifferentiableAt 𝕜 e (e.symm p))
     (hds : DifferentiableAt 𝕜 e.symm p) (w : F) :
@@ -186,32 +209,32 @@ theorem fderiv_apply_fderiv_symm_apply (e : OpenPartialHomeomorph E F) {p : F}
   simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] using
     DFunLike.congr_fun (e.fderiv_comp_fderiv_symm hp hd hds) w
 
-/-- Source-point form of `OpenPartialHomeomorph.fderiv_symm_comp_fderiv`: for `p` in the source,
-`De⁻¹_{e p} ∘ De_p = id`. -/
+/-- Source-point form of {name}`OpenPartialHomeomorph.fderiv_symm_comp_fderiv`: for {lean}`p` in the
+source, $`De^{-1}_{e(p)} \circ De_p = \operatorname{id}`. -/
 theorem fderiv_symm_comp_fderiv_of_mem_source (e : OpenPartialHomeomorph E F) {p : E}
     (hp : p ∈ e.source) (hd : DifferentiableAt 𝕜 e p) (hds : DifferentiableAt 𝕜 e.symm (e p)) :
     (fderiv 𝕜 e.symm (e p)).comp (fderiv 𝕜 e p) = ContinuousLinearMap.id 𝕜 E := by
   have h := e.fderiv_symm_comp_fderiv (e.map_source hp) (by rwa [e.left_inv hp]) hds
   rwa [e.left_inv hp] at h
 
-/-- Source-point form of `OpenPartialHomeomorph.fderiv_comp_fderiv_symm`: for `p` in the source,
-`De_p ∘ De⁻¹_{e p} = id`. -/
+/-- Source-point form of {name}`OpenPartialHomeomorph.fderiv_comp_fderiv_symm`: for {lean}`p` in the
+source, $`De_p \circ De^{-1}_{e(p)} = \operatorname{id}`. -/
 theorem fderiv_comp_fderiv_symm_of_mem_source (e : OpenPartialHomeomorph E F) {p : E}
     (hp : p ∈ e.source) (hd : DifferentiableAt 𝕜 e p) (hds : DifferentiableAt 𝕜 e.symm (e p)) :
     (fderiv 𝕜 e p).comp (fderiv 𝕜 e.symm (e p)) = ContinuousLinearMap.id 𝕜 F := by
   have h := e.fderiv_comp_fderiv_symm (e.map_source hp) (by rwa [e.left_inv hp]) hds
   rwa [e.left_inv hp] at h
 
-/-- Pointwise form of `OpenPartialHomeomorph.fderiv_symm_comp_fderiv_of_mem_source`: for `p` in
-the source, `De⁻¹_{e p} (De_p v) = v`. -/
+/-- Pointwise form of {name}`OpenPartialHomeomorph.fderiv_symm_comp_fderiv_of_mem_source`: for
+{lean}`p` in the source, $`De^{-1}_{e(p)}(De_p(v)) = v`. -/
 theorem fderiv_symm_apply_fderiv_apply_of_mem_source (e : OpenPartialHomeomorph E F) {p : E}
     (hp : p ∈ e.source) (hd : DifferentiableAt 𝕜 e p) (hds : DifferentiableAt 𝕜 e.symm (e p))
     (v : E) : fderiv 𝕜 e.symm (e p) (fderiv 𝕜 e p v) = v := by
   simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] using
     DFunLike.congr_fun (e.fderiv_symm_comp_fderiv_of_mem_source hp hd hds) v
 
-/-- Pointwise form of `OpenPartialHomeomorph.fderiv_comp_fderiv_symm_of_mem_source`: for `p` in
-the source, `De_p (De⁻¹_{e p} w) = w`. -/
+/-- Pointwise form of {name}`OpenPartialHomeomorph.fderiv_comp_fderiv_symm_of_mem_source`: for
+{lean}`p` in the source, $`De_p(De^{-1}_{e(p)}(w)) = w`. -/
 theorem fderiv_apply_fderiv_symm_apply_of_mem_source (e : OpenPartialHomeomorph E F) {p : E}
     (hp : p ∈ e.source) (hd : DifferentiableAt 𝕜 e p) (hds : DifferentiableAt 𝕜 e.symm (e p))
     (w : F) : fderiv 𝕜 e p (fderiv 𝕜 e.symm (e p) w) = w := by
@@ -244,9 +267,9 @@ theorem det_fderiv_ne_zero (e : OpenPartialHomeomorph E E) {y : E} (hy : y ∈ e
   rw [← hA]
   exact A.toLinearEquiv.isUnit_det'.ne_zero
 
-/-- For an open partial homeomorphism of a space to itself, differentiable at `e⁻¹ p` with inverse
-differentiable at a point `p` of its target, the Jacobian determinants of `e` at `e⁻¹ p` and of
-`e⁻¹` at `p` are reciprocal. -/
+/-- For an open partial homeomorphism of a space to itself, differentiable at $`e^{-1} p` with
+inverse differentiable at a point {lean}`p` of its target, the Jacobian determinants of {lean}`e` at
+$`e^{-1} p` and of $`e^{-1}` at {lean}`p` are reciprocal. -/
 theorem det_fderiv_mul_det_fderiv_symm (e : OpenPartialHomeomorph E E) {p : E}
     (hp : p ∈ e.target) (hd : DifferentiableAt 𝕜 e (e.symm p))
     (hds : DifferentiableAt 𝕜 e.symm p) :
@@ -254,9 +277,9 @@ theorem det_fderiv_mul_det_fderiv_symm (e : OpenPartialHomeomorph E E) {p : E}
   rw [← ContinuousLinearMap.det_comp, e.fderiv_comp_fderiv_symm hp hd hds,
     ContinuousLinearMap.det_id]
 
-/-- An open partial homeomorphism that is `C^n`, `n ≠ 0`, on its source, with inverse `C^n` on
-its target, is differentiable at each point `x` of its source, and its inverse is differentiable
-at `e x`. -/
+/-- An open partial homeomorphism that is $`C^n`, $`n \ne 0`, on its source, with inverse $`C^n` on
+its target, is differentiable at each point {lean}`x` of its source, and its inverse is
+differentiable at {lean}`e x`. -/
 theorem differentiableAt_and_differentiableAt_symm_of_contDiffOn (e : OpenPartialHomeomorph E F)
     {n : WithTop ℕ∞} (he : ContDiffOn 𝕜 n e e.source) (hes : ContDiffOn 𝕜 n e.symm e.target)
     (hn : n ≠ 0) {x : E} (hx : x ∈ e.source) :
@@ -264,16 +287,16 @@ theorem differentiableAt_and_differentiableAt_symm_of_contDiffOn (e : OpenPartia
   ⟨(he.differentiableOn hn).differentiableAt (e.open_source.mem_nhds hx),
     (hes.differentiableOn hn).differentiableAt (e.open_target.mem_nhds (e.map_source hx))⟩
 
-/-- An open partial homeomorphism that is `C^n`, `n ≠ 0`, on its source, with inverse `C^n` on its
-target, has an invertible derivative at every point of its source. -/
+/-- An open partial homeomorphism that is $`C^n`, $`n \ne 0`, on its source, with inverse $`C^n` on
+its target, has an invertible derivative at every point of its source. -/
 theorem isInvertible_fderiv_of_contDiffOn (e : OpenPartialHomeomorph E F) {n : WithTop ℕ∞}
     (he : ContDiffOn 𝕜 n e e.source) (hes : ContDiffOn 𝕜 n e.symm e.target) (hn : n ≠ 0) {x : E}
     (hx : x ∈ e.source) : (fderiv 𝕜 e x).IsInvertible :=
   have hd := e.differentiableAt_and_differentiableAt_symm_of_contDiffOn he hes hn hx
   e.isInvertible_fderiv hx hd.1 hd.2
 
-/-- An open partial homeomorphism of a space to itself that is `C^n`, `n ≠ 0`, on its source,
-with inverse `C^n` on its target, has a derivative with nonzero determinant at every point of its
+/-- An open partial homeomorphism of a space to itself that is $`C^n`, $`n \ne 0`, on its source,
+with inverse $`C^n` on its target, has a derivative with nonzero determinant at every point of its
 source. -/
 theorem det_fderiv_ne_zero_of_contDiffOn (e : OpenPartialHomeomorph E E) {n : WithTop ℕ∞}
     (he : ContDiffOn 𝕜 n e e.source) (hes : ContDiffOn 𝕜 n e.symm e.target) (hn : n ≠ 0) {x : E}
@@ -281,9 +304,9 @@ theorem det_fderiv_ne_zero_of_contDiffOn (e : OpenPartialHomeomorph E E) {n : Wi
   have hd := e.differentiableAt_and_differentiableAt_symm_of_contDiffOn he hes hn hx
   e.det_fderiv_ne_zero hx hd.1 hd.2
 
-/-- For an open partial homeomorphism of a space to itself that is `C^n`, `n ≠ 0`, on its source,
-with inverse `C^n` on its target, the Jacobian determinant of the inverse at `e x` is the
-reciprocal of that of `e` at a point `x` of the source. -/
+/-- For an open partial homeomorphism of a space to itself that is $`C^n`, $`n \ne 0`, on its
+source, with inverse $`C^n` on its target, the Jacobian determinant of the inverse at {lean}`e x` is
+the reciprocal of that of {lean}`e` at a point {lean}`x` of the source. -/
 theorem det_fderiv_symm_apply_of_contDiffOn (e : OpenPartialHomeomorph E E) {n : WithTop ℕ∞}
     (he : ContDiffOn 𝕜 n e e.source) (hes : ContDiffOn 𝕜 n e.symm e.target) (hn : n ≠ 0) {x : E}
     (hx : x ∈ e.source) : (fderiv 𝕜 e.symm (e x)).det = (fderiv 𝕜 e x).det⁻¹ := by
@@ -294,8 +317,8 @@ theorem det_fderiv_symm_apply_of_contDiffOn (e : OpenPartialHomeomorph E E) {n :
   rw [e.left_inv hx] at h
   exact eq_inv_of_mul_eq_one_right h
 
-/-- Postcomposing charts `φ` and `χ` with continuous linear equivalences `L_E` and `L_F` conjugates
-the Fréchet derivative of `χ ∘ f ∘ φ.symm`. -/
+/-- Postcomposing charts {lean}`φ` and {lean}`χ` with continuous linear equivalences {lean}`L_E` and
+{lean}`L_F` conjugates the Fréchet derivative of {lean}`χ ∘ f ∘ φ.symm`. -/
 theorem hasFDerivAt_transHomeomorph_iff {M N G₁ G₂ : Type*} [TopologicalSpace M]
     [TopologicalSpace N] [NormedAddCommGroup G₁] [NormedSpace 𝕜 G₁] [NormedAddCommGroup G₂]
     [NormedSpace 𝕜 G₂] (φ : OpenPartialHomeomorph M E) (χ : OpenPartialHomeomorph N F)
@@ -319,9 +342,9 @@ namespace OpenPartialHomeomorph
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- For a real open partial homeomorphism of a space to itself that is `C^n` on its source, with
-inverse `C^n` on its target, the absolute Jacobian determinant `x ↦ |det De(x)|` is `C^m` on the
-source when `m + 1 ≤ n`. -/
+/-- For a real open partial homeomorphism of a space to itself that is $`C^n` on its source, with
+inverse $`C^n` on its target, the absolute Jacobian determinant $`x \mapsto |\det De(x)|` is $`C^m`
+on the source when $`m + 1 \le n`. -/
 theorem contDiffOn_abs_det_fderiv_of_contDiffOn (e : OpenPartialHomeomorph E E)
     {m : ℕ∞} {n : WithTop ℕ∞} (hmn : m + 1 ≤ n) (he : ContDiffOn ℝ n e e.source)
     (hes : ContDiffOn ℝ n e.symm e.target) :
@@ -340,9 +363,9 @@ variable {𝕜 : Type*} [RCLike 𝕜] {E F : Type*} [NormedAddCommGroup E] [Inne
 
 open scoped InnerProduct
 
-/-- For an open partial homeomorphism differentiable at a point `x` of its source, with inverse
-differentiable at `e x`, `De(x)ᵀ` is a left inverse of `De⁻¹(e x)ᵀ`:
-`De(x)ᵀ (De⁻¹(e x)ᵀ ξ) = ξ`. -/
+/-- For an open partial homeomorphism differentiable at a point {lean}`x` of its source, with
+inverse differentiable at {lean}`e x`, $`De(x)^T` is a left inverse of $`De^{-1}(e(x))^T`:
+$`De(x)^T (De^{-1}(e(x))^T \xi) = \xi`. -/
 theorem adjoint_fderiv_apply_adjoint_fderiv_symm_apply (e : OpenPartialHomeomorph E F) {x : E}
     (hx : x ∈ e.source) (hd : DifferentiableAt 𝕜 e x) (hds : DifferentiableAt 𝕜 e.symm (e x))
     (ξ : E) : ((fderiv 𝕜 e x)†) (((fderiv 𝕜 e.symm (e x))†) ξ) = ξ := by
@@ -350,9 +373,9 @@ theorem adjoint_fderiv_apply_adjoint_fderiv_symm_apply (e : OpenPartialHomeomorp
     e.fderiv_symm_comp_fderiv_of_mem_source hx hd hds, ContinuousLinearMap.adjoint_id,
     ContinuousLinearMap.id_apply]
 
-/-- For an open partial homeomorphism differentiable at a point `x` of its source, with inverse
-differentiable at `e x`, `De⁻¹(e x)ᵀ` is a left inverse of `De(x)ᵀ`:
-`De⁻¹(e x)ᵀ (De(x)ᵀ η) = η`. -/
+/-- For an open partial homeomorphism differentiable at a point {lean}`x` of its source, with
+inverse differentiable at {lean}`e x`, $`De^{-1}(e(x))^T` is a left inverse of $`De(x)^T`:
+$`De^{-1}(e(x))^T (De(x)^T \eta) = \eta`. -/
 theorem adjoint_fderiv_symm_apply_adjoint_fderiv_apply (e : OpenPartialHomeomorph E F) {x : E}
     (hx : x ∈ e.source) (hd : DifferentiableAt 𝕜 e x) (hds : DifferentiableAt 𝕜 e.symm (e x))
     (η : F) : ((fderiv 𝕜 e.symm (e x))†) (((fderiv 𝕜 e x)†) η) = η := by
@@ -360,9 +383,9 @@ theorem adjoint_fderiv_symm_apply_adjoint_fderiv_apply (e : OpenPartialHomeomorp
     e.fderiv_comp_fderiv_symm_of_mem_source hx hd hds, ContinuousLinearMap.adjoint_id,
     ContinuousLinearMap.id_apply]
 
-/-- For an open partial homeomorphism that is `C^n`, `n ≠ 0`, on its source, with inverse `C^n` on
-its target, `De(x)ᵀ` is a left inverse of `De⁻¹(e x)ᵀ` at a point `x` of the source:
-`De(x)ᵀ (De⁻¹(e x)ᵀ ξ) = ξ`. -/
+/-- For an open partial homeomorphism that is $`C^n`, $`n \ne 0`, on its source, with inverse $`C^n`
+on its target, $`De(x)^T` is a left inverse of $`De^{-1}(e(x))^T` at a point {lean}`x` of the
+source: $`De(x)^T (De^{-1}(e(x))^T \xi) = \xi`. -/
 theorem adjoint_fderiv_apply_adjoint_fderiv_symm_apply_of_contDiffOn
     (e : OpenPartialHomeomorph E F) {n : WithTop ℕ∞} (he : ContDiffOn 𝕜 n e e.source)
     (hes : ContDiffOn 𝕜 n e.symm e.target) (hn : n ≠ 0) {x : E} (hx : x ∈ e.source) (ξ : E) :
@@ -370,9 +393,9 @@ theorem adjoint_fderiv_apply_adjoint_fderiv_symm_apply_of_contDiffOn
   have hd := e.differentiableAt_and_differentiableAt_symm_of_contDiffOn he hes hn hx
   e.adjoint_fderiv_apply_adjoint_fderiv_symm_apply hx hd.1 hd.2 ξ
 
-/-- For an open partial homeomorphism that is `C^n`, `n ≠ 0`, on its source, with inverse `C^n` on
-its target, `De⁻¹(e x)ᵀ` is a left inverse of `De(x)ᵀ` at a point `x` of the source:
-`De⁻¹(e x)ᵀ (De(x)ᵀ η) = η`. -/
+/-- For an open partial homeomorphism that is $`C^n`, $`n \ne 0`, on its source, with inverse $`C^n`
+on its target, $`De^{-1}(e(x))^T` is a left inverse of $`De(x)^T` at a point {lean}`x` of the
+source: $`De^{-1}(e(x))^T (De(x)^T \eta) = \eta`. -/
 theorem adjoint_fderiv_symm_apply_adjoint_fderiv_apply_of_contDiffOn
     (e : OpenPartialHomeomorph E F) {n : WithTop ℕ∞} (he : ContDiffOn 𝕜 n e e.source)
     (hes : ContDiffOn 𝕜 n e.symm e.target) (hn : n ≠ 0) {x : E} (hx : x ∈ e.source) (η : F) :
@@ -380,9 +403,10 @@ theorem adjoint_fderiv_symm_apply_adjoint_fderiv_apply_of_contDiffOn
   have hd := e.differentiableAt_and_differentiableAt_symm_of_contDiffOn he hes hn hx
   e.adjoint_fderiv_symm_apply_adjoint_fderiv_apply hx hd.1 hd.2 η
 
-/-- For an open partial homeomorphism differentiable at a point `x` of its source, with inverse
-differentiable at `e x`, and a continuous linear map `A`, the covector identity
-`(A ∘ De(x))ᵀ η = ξ` reads `Aᵀ η = De⁻¹(e x)ᵀ ξ` in the coordinates of `e`. -/
+/-- For an open partial homeomorphism differentiable at a point {lean}`x` of its source, with
+inverse differentiable at {lean}`e x`, and a continuous linear map {lean}`A`, the covector identity
+$`(A \circ De(x))^T \eta = \xi` reads $`A^T \eta = De^{-1}(e(x))^T \xi` in the coordinates of
+{lean}`e`. -/
 theorem adjoint_apply_eq_adjoint_fderiv_symm_apply_iff (e : OpenPartialHomeomorph E F) {x : E}
     (hx : x ∈ e.source) (hd : DifferentiableAt 𝕜 e x) (hds : DifferentiableAt 𝕜 e.symm (e x))
     {G : Type*} [NormedAddCommGroup G] [InnerProductSpace 𝕜 G] [CompleteSpace G]
@@ -400,9 +424,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E F : Type*} [NormedAddC
   [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {U : Opens E} {V : Opens F}
   {Φ : E → F} {Ψ : F → E}
 
-/-- **The derivative of the inverse.** If `Φ` is differentiable on `U` and maps it into `V`, and
-`Ψ`, differentiable on `V`, is inverse to `Φ` (`Φ ∘ Ψ = id` on `V`, `Ψ ∘ Φ = id` on `U`), then
-`DΦ(y) ∘ DΨ(Φ y) = id` at every `y ∈ U`. -/
+/-- *The derivative of the inverse.* If {lean}`Φ` is differentiable on {lean}`U` and maps it into
+{lean}`V`, and {lean}`Ψ`, differentiable on {lean}`V`, is inverse to {lean}`Φ`
+($`\Phi \circ \Psi = id` on {lean}`V`, $`\Psi \circ \Phi = id` on {lean}`U`), then
+$`D\Phi(y) \circ D\Psi(\Phi(y)) = \operatorname{id}` at every $`y \in U`. -/
 theorem fderiv_comp_fderiv_eq_id_of_invOn (hΦ : DifferentiableOn 𝕜 Φ U) (hmaps : MapsTo Φ U V)
     (hΨ : DifferentiableOn 𝕜 Ψ V) (hΦΨ : RightInvOn Ψ Φ V) (hΨΦ : LeftInvOn Ψ Φ U)
     {y : E} (hy : y ∈ (U : Set E)) :
@@ -417,11 +442,12 @@ theorem fderiv_comp_fderiv_eq_id_of_invOn (hΦ : DifferentiableOn 𝕜 Φ U) (hm
     Filter.eventually_of_mem (V.isOpen.mem_nhds hx) fun x hxV => hΦΨ hxV
   exact (hcomp.congr_of_eventuallyEq hid.symm).unique (hasFDerivAt_id (Φ y))
 
-/-- **Left inverses on sets with unique derivatives.** If `g ∘ f` is the identity on a set `S`
-containing `y`, within which derivatives at `y` are unique, and `f` and `g` are differentiable at
-`y` and `f y`, then `Dg(f y) ∘ Df(y) = id`. The set `S` need not be open: a neighbourhood of `y` in
-a closed half-space is allowed, as for the charts of a manifold with boundary. This is the
-within-set form of `TauCeti.fderiv_comp_fderiv_eq_id_of_invOn`. -/
+/-- *Left inverses on sets with unique derivatives.* If $`g \circ f` is the identity on a set
+{lean}`S` containing {lean}`y`, within which derivatives at {lean}`y` are unique, and {lean}`f` and
+{lean}`g` are differentiable at {lean}`y` and {lean}`f y`, then
+$`Dg(f(y)) \circ Df(y) = \operatorname{id}`. The set {lean}`S` need not be open: a neighbourhood of
+{lean}`y` in a closed half-space is allowed, as for the charts of a manifold with boundary. This is
+the within-set form of {name}`TauCeti.fderiv_comp_fderiv_eq_id_of_invOn`. -/
 theorem fderiv_comp_fderiv_eq_id_of_eqOn_comp_id {f : E → F} {g : F → E} {S : Set E} {y : E}
     (hS : UniqueDiffWithinAt 𝕜 S y) (hf : DifferentiableAt 𝕜 f y)
     (hg : DifferentiableAt 𝕜 g (f y)) (hid : EqOn (g ∘ f) id S) (hy : y ∈ S) :
@@ -429,8 +455,8 @@ theorem fderiv_comp_fderiv_eq_id_of_eqOn_comp_id {f : E → F} {g : F → E} {S 
   hS.eq (hg.hasFDerivAt.comp y hf.hasFDerivAt).hasFDerivWithinAt
     ((hasFDerivWithinAt_id y S).congr (fun _ hz ↦ hid hz) (hid hy))
 
-/-- Under the hypotheses of `TauCeti.fderiv_comp_fderiv_eq_id_of_eqOn_comp_id` for a map of a
-space to itself, the derivative of `f` at `y` has nonzero determinant. -/
+/-- Under the hypotheses of {name}`TauCeti.fderiv_comp_fderiv_eq_id_of_eqOn_comp_id` for a map of a
+space to itself, the derivative of {lean}`f` at {lean}`y` has nonzero determinant. -/
 theorem det_fderiv_ne_zero_of_eqOn_comp_id {f g : E → E} {S : Set E} {y : E}
     (hS : UniqueDiffWithinAt 𝕜 S y) (hf : DifferentiableAt 𝕜 f y)
     (hg : DifferentiableAt 𝕜 g (f y)) (hid : EqOn (g ∘ f) id S) (hy : y ∈ S) :
@@ -439,10 +465,11 @@ theorem det_fderiv_ne_zero_of_eqOn_comp_id {f g : E → E} {S : Set E} {y : E}
   rw [← ContinuousLinearMap.det_comp,
     fderiv_comp_fderiv_eq_id_of_eqOn_comp_id hS hf hg hid hy, ContinuousLinearMap.det_id]
 
-/-- **Left inverses within sets.** Let `f` map `s` into `t` and `g` be a left inverse of `f` on
-`s`. If `f` has derivative `A` within `s` at `y ∈ s`, `g` has derivative `B` within `t` at `f y`,
-and derivatives within `s` at `y` are unique, then `B ∘ A = id`. This is the within-set form of
-`TauCeti.fderiv_comp_fderiv_eq_id_of_eqOn_comp_id`. -/
+/-- *Left inverses within sets.* Let {lean}`f` map {lean}`s` into {lean}`t` and {lean}`g` be a left
+inverse of {lean}`f` on {lean}`s`. If {lean}`f` has derivative {lean}`A` within {lean}`s` at
+$`y \in s`, {lean}`g` has derivative {lean}`B` within {lean}`t` at {lean}`f y`, and derivatives
+within {lean}`s` at {lean}`y` are unique, then $`B \circ A = id`. This is the within-set form of
+{name}`TauCeti.fderiv_comp_fderiv_eq_id_of_eqOn_comp_id`. -/
 theorem _root_.HasFDerivWithinAt.comp_eq_id_of_leftInvOn {f : E → F} {g : F → E}
     {A : E →L[𝕜] F} {B : F →L[𝕜] E} {s : Set E} {t : Set F} {y : E}
     (hA : HasFDerivWithinAt f A s y) (hB : HasFDerivWithinAt g B t (f y)) (hfs : MapsTo f s t)
@@ -450,11 +477,12 @@ theorem _root_.HasFDerivWithinAt.comp_eq_id_of_leftInvOn {f : E → F} {g : F �
     B ∘L A = .id 𝕜 E :=
   hs.eq (hB.comp y hA hfs) ((hasFDerivWithinAt_id y s).congr (fun _ hz ↦ hinv hz) (hinv hy))
 
-/-- **Mutually inverse maps on sets with unique derivatives.** Let `f` map `s` into `t` and `g` map
-`t` into `s`, mutually inverse there. If `f` has derivative `A` within `s` at `y ∈ s`, `g` has
-derivative `B` within `t` at `f y`, and derivatives within `s` at `y` and within `t` at `f y` are
-unique, then `A` is invertible. Neither set need be open: closed strips and half-spaces are
-allowed. -/
+/-- *Mutually inverse maps on sets with unique derivatives.* Let {lean}`f` map {lean}`s` into
+{lean}`t` and {lean}`g` map {lean}`t` into {lean}`s`, mutually inverse there. If {lean}`f` has
+derivative {lean}`A` within {lean}`s` at $`y \in s`, {lean}`g` has derivative {lean}`B` within
+{lean}`t` at {lean}`f y`, and derivatives within {lean}`s` at {lean}`y` and within {lean}`t` at
+{lean}`f y` are unique, then {lean}`A` is invertible. Neither set need be open: closed strips and
+half-spaces are allowed. -/
 theorem _root_.HasFDerivWithinAt.isInvertible_of_invOn {f : E → F} {g : F → E}
     {A : E →L[𝕜] F} {B : F →L[𝕜] E} {s : Set E} {t : Set F} {y : E}
     (hA : HasFDerivWithinAt f A s y) (hB : HasFDerivWithinAt g B t (f y)) (hfs : MapsTo f s t)
@@ -465,9 +493,10 @@ theorem _root_.HasFDerivWithinAt.isInvertible_of_invOn {f : E → F} {g : F → 
   exact .of_inverse (hB.comp_eq_id_of_leftInvOn hA' hgt hinv.2 ht (hfs hy))
     (hA.comp_eq_id_of_leftInvOn hB hfs hinv.1 hs hy)
 
-/-- **The derivative of an inverse within sets.** Under the hypotheses of
-`HasFDerivWithinAt.isInvertible_of_invOn`, the derivative `B` of `g` within `t` at `f y` is the
-inverse of the derivative `A` of `f` within `s` at `y`. -/
+/-- *The derivative of an inverse within sets.* Under the hypotheses of
+{name}`HasFDerivWithinAt.isInvertible_of_invOn`, the derivative {lean}`B` of {lean}`g` within
+{lean}`t` at {lean}`f y` is the inverse of the derivative {lean}`A` of {lean}`f` within {lean}`s` at
+{lean}`y`. -/
 theorem _root_.HasFDerivWithinAt.eq_inverse_of_invOn {f : E → F} {g : F → E}
     {A : E →L[𝕜] F} {B : F →L[𝕜] E} {s : Set E} {t : Set F} {y : E}
     (hA : HasFDerivWithinAt f A s y) (hB : HasFDerivWithinAt g B t (f y)) (hfs : MapsTo f s t)
@@ -476,11 +505,13 @@ theorem _root_.HasFDerivWithinAt.eq_inverse_of_invOn {f : E → F} {g : F → E}
   (hA.isInvertible_of_invOn hB hfs hgt hinv hs ht hy).eq_inverse_of_comp_eq_id_left
     (hA.comp_eq_id_of_leftInvOn hB hfs hinv.1 hs hy)
 
-/-- **Right factors of invertible derivatives.** Let `g` map `s` into `t`, and let `f ∘ g` agree
-with `h` on `s`. If `g` has derivative `A` within `s` at `y ∈ s`, `f` has derivative `B` within `t`
-at `g y`, `h` has invertible derivative `C` within `s` at `y`, and derivatives within `s` at `y` are
-unique, then `B ∘ A = C`, so `A` is injective. Hence `A` is invertible when its codomain is
-finite-dimensional of the same `finrank` as its domain. -/
+/-- *Right factors of invertible derivatives.* Let {lean}`g` map {lean}`s` into {lean}`t`, and let
+$`f \circ g` agree with {lean}`h` on {lean}`s`. If {lean}`g` has derivative {lean}`A` within
+{lean}`s` at $`y \in s`, {lean}`f` has derivative {lean}`B` within {lean}`t` at {lean}`g y`,
+{lean}`h` has invertible derivative {lean}`C` within {lean}`s` at {lean}`y`, and derivatives within
+{lean}`s` at {lean}`y` are unique, then $`B \circ A = C`, so {lean}`A` is injective. Hence {lean}`A`
+is invertible when its codomain is finite-dimensional of the same
+{name (full := Set.finrank)}`finrank` as its domain. -/
 theorem _root_.HasFDerivWithinAt.isInvertible_of_eqOn_comp [CompleteSpace 𝕜]
     [FiniteDimensional 𝕜 F] {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
     {f : F → G} {g : E → F} {h : E → G} {A : E →L[𝕜] F} {B : F →L[𝕜] G} {C : E →L[𝕜] G}
@@ -496,7 +527,7 @@ theorem _root_.HasFDerivWithinAt.isInvertible_of_eqOn_comp [CompleteSpace 𝕜]
 
 /-- A map of a finite-dimensional space to itself is differentiable wherever the determinant of
 its totalized derivative does not vanish: where the map is not differentiable its derivative is
-`0`, whose determinant is `0` in positive dimension. -/
+$`0`, whose determinant is $`0` in positive dimension. -/
 theorem differentiableAt_of_det_fderiv_ne_zero [FiniteDimensional 𝕜 E] {f : E → E} {y : E}
     (h : (fderiv 𝕜 f y).det ≠ 0) : DifferentiableAt 𝕜 f y := by
   rcases subsingleton_or_nontrivial E with hE | hE
@@ -505,11 +536,13 @@ theorem differentiableAt_of_det_fderiv_ne_zero [FiniteDimensional 𝕜 E] {f : E
   rw [fderiv_zero_of_not_differentiableAt hnd] at h
   simp [ContinuousLinearMap.det, LinearMap.det_zero, Module.finrank_pos.ne'] at h
 
-/-- **Reading an open partial homeomorphism through an affine map.** Let `φ` be `C^n`, `n ≠ 0`,
-with invertible derivative on an open set `s`, and `e` an open partial homeomorphism with
-`⇑e = φ`. For a continuous linear equivalence `L`, a scalar `ε ≠ 0` and a point `c`, the map
-`z ↦ φ (ε⁻¹ L (z - c))`, defined where `ε⁻¹ L (z - c)` lies in `e.source ∩ s`, is an open partial
-homeomorphism that is `C^n` on its source, with invertible derivative `Dφ ∘ ε⁻¹ L` there. -/
+/-- *Reading an open partial homeomorphism through an affine map.* Let {lean}`φ` be $`C^n`,
+$`n \ne 0`, with invertible derivative on an open set {lean}`s`, and {lean}`e` an open partial
+homeomorphism with {lean}`⇑e = φ`. For a continuous linear equivalence {lean}`L`, a scalar
+$`\varepsilon \ne 0` and a point {lean}`c`, the map
+$`z \mapsto \varphi (\varepsilon^{-1} L (z - c))`, defined where $`\varepsilon^{-1} L (z - c)` lies
+in {lean}`e.source ∩ s`, is an open partial homeomorphism that is $`C^n` on its source, with
+invertible derivative $`D\varphi \circ \varepsilon^{-1} L` there. -/
 theorem exists_openPartialHomeomorph_comp_affine {φ : E → F} {e : OpenPartialHomeomorph E F}
     (he : ⇑e = φ) {s : Set E} (hs : IsOpen s) {n : WithTop ℕ∞} (hφ : ContDiffOn 𝕜 n φ s)
     (hn : n ≠ 0) (hinv : ∀ w ∈ s, (fderiv 𝕜 φ w).IsInvertible) (L : E ≃L[𝕜] E) {ε : 𝕜}
@@ -544,9 +577,9 @@ theorem exists_openPartialHomeomorph_comp_affine {φ : E → F} {e : OpenPartial
   · rw [hde' z hz]
     exact (hinv _ ((he's z).mp hz).2).comp hTinv
 
-/-- **The differential of an inverse as a ring inverse**: if `e` has the invertible differential
-`L x` at every `x`, the differential of `e⁻¹` at `y` is the ring inverse of that of `e` at
-`e⁻¹ y`. -/
+/-- *The differential of an inverse as a ring inverse*: if {lean}`e` has the invertible differential
+$`L(x)` at every $`x`, the differential of $`e^{-1}` at $`y` is the ring inverse of that of
+{lean}`e` at $`e^{-1} y`. -/
 theorem fderiv_homeomorph_symm_eq_ringInverse {e : E ≃ₜ E} {L : E → E ≃L[𝕜] E}
     (hL : ∀ x, HasFDerivAt e (L x : E →L[𝕜] E) x) :
     fderiv 𝕜 e.symm = Ring.inverse ∘ fderiv 𝕜 e ∘ e.symm := by
@@ -564,9 +597,9 @@ namespace Homeomorph
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {E : Type*}
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E]
 
-/-- **The derivative of the inverse of a homeomorphism.** In finite dimension, if the totalized
-derivative of a homeomorphism `e` of a space to itself has nonzero determinant at `e⁻¹ q`, then
-`e⁻¹` has the inverse of that derivative as its derivative at `q`. -/
+/-- *The derivative of the inverse of a homeomorphism.* In finite dimension, if the totalized
+derivative of a homeomorphism {lean}`e` of a space to itself has nonzero determinant at
+{lean}`e⁻¹ q`, then $`e^{-1}` has the inverse of that derivative as its derivative at {lean}`q`. -/
 theorem hasFDerivAt_symm_of_det_fderiv_ne_zero (e : E ≃ₜ E) {q : E}
     (h : (fderiv 𝕜 e (e.symm q)).det ≠ 0) :
     HasFDerivAt e.symm
@@ -583,32 +616,35 @@ namespace Equiv
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] (φ : E ≃ E)
 
-/-- If a bijection `φ` is differentiable at `φ⁻¹ y` and its inverse is differentiable at `y`, the
-Jacobian determinants of `φ⁻¹` at `y` and of `φ` at `φ⁻¹ y` are reciprocal. -/
+/-- If a bijection {lean}`φ` is differentiable at {lean}`φ⁻¹ y` and its inverse is differentiable at
+{lean}`y`, the Jacobian determinants of $`\varphi^{-1}` at {lean}`y` and of {lean}`φ` at
+{lean}`φ⁻¹ y` are reciprocal. -/
 theorem det_fderiv_symm_mul_det_fderiv {y : E} (hφ : DifferentiableAt 𝕜 φ (φ.symm y))
     (hψ : DifferentiableAt 𝕜 φ.symm y) :
     (fderiv 𝕜 φ.symm y).det * (fderiv 𝕜 φ (φ.symm y)).det = 1 := by
   rw [mul_comm, ← ContinuousLinearMap.det_comp, ← fderiv_comp y hφ hψ, φ.self_comp_symm,
     fderiv_id, ContinuousLinearMap.det_id]
 
-/-- If a bijection `φ` is differentiable at `φ⁻¹ y` and its inverse is differentiable at `y`, the
-Jacobian determinant of `φ⁻¹` at `y` is nonzero. -/
+/-- If a bijection {lean}`φ` is differentiable at {lean}`φ⁻¹ y` and its inverse is differentiable at
+{lean}`y`, the Jacobian determinant of $`\varphi^{-1}` at {lean}`y` is nonzero. -/
 theorem det_fderiv_symm_ne_zero {y : E} (hφ : DifferentiableAt 𝕜 φ (φ.symm y))
     (hψ : DifferentiableAt 𝕜 φ.symm y) : (fderiv 𝕜 φ.symm y).det ≠ 0 :=
   left_ne_zero_of_mul_eq_one (φ.det_fderiv_symm_mul_det_fderiv hφ hψ)
 
 end Equiv
 
-/-- The derivative of `f ∘ e` for a continuous linear equivalence `e`, applied to a vector `v`, is
-the derivative of `f` at `e x` applied to `e v`. No differentiability hypothesis is needed. -/
+/-- The derivative of $`f \circ e` for a continuous linear equivalence {lean}`e`, applied to a
+vector {lean}`v`, is the derivative of {lean}`f` at {lean}`e x` applied to {lean}`e v`. No
+differentiability hypothesis is needed. -/
 theorem ContinuousLinearEquiv.comp_right_fderiv_apply {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E F G : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] [NormedAddCommGroup G] [NormedSpace 𝕜 G] (e : E ≃L[𝕜] F) (f : F → G)
     (x v : E) : fderiv 𝕜 (f ∘ e) x v = fderiv 𝕜 f (e x) (e v) := by
   rw [e.comp_right_fderiv, ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe]
 
-/-- The derivative of `f ∘ e` for a linear isometry equivalence `e`, applied to a vector `v`, is
-the derivative of `f` at `e x` applied to `e v`. No differentiability hypothesis is needed. -/
+/-- The derivative of $`f \circ e` for a linear isometry equivalence {lean}`e`, applied to a vector
+{lean}`v`, is the derivative of {lean}`f` at {lean}`e x` applied to {lean}`e v`. No
+differentiability hypothesis is needed. -/
 theorem LinearIsometryEquiv.comp_right_fderiv_apply {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E F G : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] [NormedAddCommGroup G] [NormedSpace 𝕜 G] (e : E ≃ₗᵢ[𝕜] F) (f : F → G)
@@ -638,9 +674,9 @@ theorem ContinuousLinearEquiv.image_vanishingFDeriv_comp {𝕜 : Type*}
     have := congrArg (fun L : E →L[𝕜] G ↦ L (e.symm v)) hzero
     simpa using this
 
-/-- Conjugating a map by a continuous linear equivalence `e` does not change its Jacobian
-determinant: the derivative of `e⁻¹ ∘ Φ ∘ e` at `x` is the derivative of `Φ` at `e x` conjugated
-by `e`. No differentiability hypothesis is needed. -/
+/-- Conjugating a map by a continuous linear equivalence {lean}`e` does not change its Jacobian
+determinant: the derivative of $`e^{-1} \circ \Phi \circ e` at {lean}`x` is the derivative of
+{lean}`Φ` at {lean}`e x` conjugated by {lean}`e`. No differentiability hypothesis is needed. -/
 theorem ContinuousLinearEquiv.det_fderiv_symm_comp_comp {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] (e : E ≃L[𝕜] F) (Φ : F → F) (x : E) :
@@ -648,10 +684,10 @@ theorem ContinuousLinearEquiv.det_fderiv_symm_comp_comp {𝕜 : Type*} [Nontrivi
   rw [e.symm.comp_fderiv, e.comp_right_fderiv]
   exact LinearMap.det_conj (fderiv 𝕜 Φ (e x) : F →ₗ[𝕜] F) e.symm.toLinearEquiv
 
-/-- Transporting a map `u` along the affine map `x ↦ e₁ x + c` of its source and the continuous
-linear equivalence `e₂` of its target conjugates its derivative: the derivative of
-`y ↦ e₂ (u (e₁⁻¹ (y - c)))` at `e₁ x + c` is `e₂ ∘ Du(x) ∘ e₁⁻¹`. No differentiability hypothesis
-is needed. -/
+/-- Transporting a map {lean}`u` along the affine map $`x \mapsto e_1 x + c` of its source and the
+continuous linear equivalence {lean}`e₂` of its target conjugates its derivative: the derivative of
+$`y \mapsto e_2 (u (e_1^{-1} (y - c)))` at {lean}`e₁ x + c` is $`e_2 \circ Du(x) \circ e_1^{-1}`. No
+differentiability hypothesis is needed. -/
 theorem ContinuousLinearEquiv.fderiv_comp_comp_symm_sub {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E F G H : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] [NormedAddCommGroup G] [NormedSpace 𝕜 G] [NormedAddCommGroup H]
@@ -662,9 +698,9 @@ theorem ContinuousLinearEquiv.fderiv_comp_comp_symm_sub {𝕜 : Type*} [Nontrivi
   rw [h, fderiv_comp_sub, e₂.comp_fderiv, e₁.symm.comp_right_fderiv, add_sub_cancel_right,
     e₁.symm_apply_apply]
 
-/-- Transporting a self-map `u` along the affine map `x ↦ e x + c` preserves the trace of its
-derivative: the derivative of `y ↦ e (u (e⁻¹ (y - c)))` at `e x + c` has the trace of `Du(x)`. No
-differentiability hypothesis is needed. -/
+/-- Transporting a self-map {lean}`u` along the affine map $`x \mapsto e x + c` preserves the trace
+of its derivative: the derivative of $`y \mapsto e (u (e^{-1} (y - c)))` at {lean}`e x + c` has the
+trace of $`Du(x)`. No differentiability hypothesis is needed. -/
 theorem ContinuousLinearEquiv.trace_fderiv_comp_comp_symm_sub {𝕜 : Type*}
     [NontriviallyNormedField 𝕜] {E F : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] (e : E ≃L[𝕜] F) (u : E → E) (c : F) (x : E) :
@@ -682,9 +718,9 @@ section RigidMotion
 variable {F G : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [NormedAddCommGroup G]
   [InnerProductSpace ℝ G]
 
-/-- **Covariance of the derivative under a rigid motion.** For a linear isometric equivalence `O`,
-the transported field `y ↦ O u(O⁻¹ (y - c))` has derivative `O Du(x) O⁻¹` at `O x + c`. No
-regularity of `u` is needed. -/
+/-- *Covariance of the derivative under a rigid motion.* For a linear isometric equivalence
+{lean}`O`, the transported field $`y \mapsto O u(O^{-1} (y - c))` has derivative
+$`O \, Du(x) \, O^{-1}` at {lean}`O x + c`. No regularity of {lean}`u` is needed. -/
 theorem LinearIsometryEquiv.fderiv_rigidMotion [CompleteSpace F] [CompleteSpace G]
     (O : F ≃ₗᵢ[ℝ] G) (u : F → F) (c : G) (x : F) :
     fderiv ℝ (fun y => O (u (O.symm (y - c)))) (O x + c) = O.conjStarAlgEquiv (fderiv ℝ u x) := by
@@ -693,9 +729,9 @@ theorem LinearIsometryEquiv.fderiv_rigidMotion [CompleteSpace F] [CompleteSpace 
     ← LinearIsometryEquiv.toContinuousLinearEquiv_symm] at h
   rw [h, LinearIsometryEquiv.conjStarAlgEquiv_apply]
 
-/-- **Invariance of the divergence under a rigid motion.** For a linear isometric equivalence `O`,
-the transported field `y ↦ O u(O⁻¹ (y - c))` has divergence `div u (x)` at `O x + c`. No
-regularity of `u` is needed. -/
+/-- *Invariance of the divergence under a rigid motion.* For a linear isometric equivalence
+{lean}`O`, the transported field $`y \mapsto O u(O^{-1} (y - c))` has divergence
+$`\operatorname{div}(u, x)` at {lean}`O x + c`. No regularity of {lean}`u` is needed. -/
 theorem LinearIsometryEquiv.trace_fderiv_rigidMotion (O : F ≃ₗᵢ[ℝ] G) (u : F → F) (c : G)
     (x : F) :
     LinearMap.trace ℝ G (fderiv ℝ (fun y => O (u (O.symm (y - c)))) (O x + c)) =
@@ -704,10 +740,10 @@ theorem LinearIsometryEquiv.trace_fderiv_rigidMotion (O : F ≃ₗᵢ[ℝ] G) (u
 
 end RigidMotion
 
-/-- **A compact part of a fibre of regular points is finite.** If every point of `s ∩ f⁻¹(y)` is a
-point where `f` has an antilipschitz derivative, for instance an invertible derivative between
-spaces of the same finite dimension, then each of these points is isolated in the fibre, so
-`s ∩ f⁻¹(y)` is finite as soon as it is compact. -/
+/-- *A compact part of a fibre of regular points is finite.* If every point of $`s \cap f^{-1}(y)`
+is a point where {lean}`f` has an antilipschitz derivative, for instance an invertible derivative
+between spaces of the same finite dimension, then each of these points is isolated in the fibre, so
+$`s \cap f^{-1}(y)` is finite as soon as it is compact. -/
 theorem IsCompact.finite_inter_preimage_of_hasFDerivAt {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] {f : E → F} {f' : E → E →L[𝕜] F} {s : Set E} {y : F}
@@ -716,10 +752,11 @@ theorem IsCompact.finite_inter_preimage_of_hasFDerivAt {𝕜 : Type*} [Nontrivia
   hK.finite (isDiscrete_iff_nhdsNE.2 fun x hx ↦ inf_principal_eq_bot.2
     (((hf x hx).eventually_ne (hf' x hx)).mono fun _ hz hzK ↦ hz (hzK.2.trans hx.2.symm)))
 
-/-- **The nondegenerate points of a fibre in a compact set are finite.** If `f` is continuous on
-a compact set `K` and its derivative is invertible at every point of `K ∩ f⁻¹(y)`, then
-`K ∩ f⁻¹(y)` is finite. By `differentiableAt_of_isInvertible_fderiv`, an invertible `fderiv` is a
-genuine derivative, so this is `IsCompact.finite_inter_preimage_of_hasFDerivAt`. -/
+/-- *The nondegenerate points of a fibre in a compact set are finite.* If {lean}`f` is continuous on
+a compact set {lean}`K` and its derivative is invertible at every point of $`K \cap f^{-1}(y)`, then
+$`K \cap f^{-1}(y)` is finite. By {name}`differentiableAt_of_isInvertible_fderiv`, an invertible
+{name}`fderiv` is a genuine derivative, so this is
+{name}`IsCompact.finite_inter_preimage_of_hasFDerivAt`. -/
 theorem IsCompact.finite_inter_preimage_of_isInvertible_fderiv
     {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {K : Set E} {y : F}
@@ -733,10 +770,10 @@ theorem IsCompact.finite_inter_preimage_of_isInvertible_fderiv
   rw [← hL]
   exact ⟨_, L.antilipschitzWith⟩
 
-/-- **A compact fibre of regular points is finite.** If every point of the fibre of `f` over `y`
-is a point where `f` has an antilipschitz derivative, for instance an invertible derivative between
-spaces of the same finite dimension, then each of these points is isolated in the fibre, so a
-compact fibre is finite. -/
+/-- *A compact fibre of regular points is finite.* If every point of the fibre of {lean}`f` over
+{lean}`y` is a point where {lean}`f` has an antilipschitz derivative, for instance an invertible
+derivative between spaces of the same finite dimension, then each of these points is isolated in the
+fibre, so a compact fibre is finite. -/
 theorem IsCompact.finite_of_hasFDerivAt {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     {f : E → F} {f' : E → E →L[𝕜] F} {y : F} (hK : IsCompact (f ⁻¹' {y}))

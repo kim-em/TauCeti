@@ -10,14 +10,18 @@ public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.Normed.Operator.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of unitary families at the identity
 
-If a family `f` of elements of a normed star algebra is unitary near `x` and `f x = 1`, then
-differentiating `f y * star (f y) = 1` shows that every derivative of `f` at `x` is skew-adjoint:
-`star (df(x) v) = -df(x) v` (`TauCeti.star_fderiv_apply_eq_neg_of_mem_unitary`). So the tangent
-vectors of the unitary group at the identity are skew-adjoint.
+If a family $`f` of elements of a normed star algebra is unitary near $`x` and $`f(x) = 1`, then
+differentiating $`f(y) \cdot \operatorname{star}(f(y)) = 1` shows that every derivative of $`f` at
+$`x` is skew-adjoint: $`\operatorname{star}(df(x)(v)) = -df(x)(v)`
+({forward}`TauCeti.star_fderiv_apply_eq_neg_of_mem_unitary`). So the tangent vectors of the unitary
+group at the identity are skew-adjoint.
 -/
 
 public section
@@ -30,9 +34,10 @@ variable {𝕜 E 𝔸 : Type*} [NontriviallyNormedField 𝕜] [StarRing 𝕜] [T
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedRing 𝔸] [NormedAlgebra 𝕜 𝔸] [StarRing 𝔸]
   [StarModule 𝕜 𝔸] [ContinuousStar 𝔸]
 
-/-- **Derivatives of a unitary family at the identity are skew-adjoint.** If `f y` is unitary for
-all `y` near `x` and `f x = 1`, then `star (df(x) v) = -df(x) v` for every `v`. No
-differentiability is needed: where `f` is not differentiable its derivative is zero. -/
+/-- *Derivatives of a unitary family at the identity are skew-adjoint.* If $`f(y)` is unitary for
+all $`y` near {lean}`x` and {lean}`f x = 1`, then $`\operatorname{star}(df(x)(v)) = -df(x)(v)` for
+every {lean}`v`. No differentiability is needed: where {lean}`f` is not differentiable its
+derivative is zero. -/
 theorem star_fderiv_apply_eq_neg_of_mem_unitary {f : E → 𝔸} {x : E}
     (h : ∀ᶠ y in 𝓝 x, f y ∈ unitary 𝔸) (hx : f x = 1) (v : E) :
     star (fderiv 𝕜 f x v) = -fderiv 𝕜 f x v := by
@@ -48,8 +53,8 @@ theorem star_fderiv_apply_eq_neg_of_mem_unitary {f : E → 𝔸} {x : E}
     simpa [eq_neg_iff_add_eq_zero, add_comm] using hv
   · simp [fderiv_zero_of_not_differentiableAt hf]
 
-/-- At the identity frame, the derivative of unitary conjugation in direction `v` is
-`D' v + F' v * D x - D x * F' v`. -/
+/-- At the identity frame, the derivative of unitary conjugation in direction $`v` is
+$`D'(v) + F'(v) \cdot D(x) - D(x) \cdot F'(v)`. -/
 theorem _root_.HasFDerivAt.unitary_conj_of_eq_one {F D : E → 𝔸} {F' D' : E →L[𝕜] 𝔸} {x : E}
     (hF : HasFDerivAt F F' x) (hD : HasFDerivAt D D' x)
     (hU : ∀ᶠ y in 𝓝 x, F y ∈ unitary 𝔸) (h1 : F x = 1) :

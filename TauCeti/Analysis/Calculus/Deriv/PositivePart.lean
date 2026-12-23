@@ -9,23 +9,27 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.PositivePart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of positive-part powers
 
-For every natural number `n ≠ 1`, the truncated power `x ↦ max x 0 ^ n` is everywhere
-differentiable on `ℝ` with derivative `n * max x 0 ^ (n - 1)`, including at `x = 0` where both left
-and right derivatives vanish (for `n = 0`, `max x 0 ^ 0 = 1`; for `n ≥ 2`, differentiation reduces
-to the primitive formula `TauCeti.intervalIntegral.integral_max_zero_pow`). The hypothesis `n ≠ 1`
-cannot be dropped: for `n = 1`, `x ↦ max x 0` is not differentiable at `0`.
+For every natural number $`n \ne 1`, the truncated power $`x \mapsto \max x 0^n` is everywhere
+differentiable on $`\mathbb{R}` with derivative {forward_lean}`n * max x 0 ^ (n - 1)`, including at
+$`x = 0` where both left and right derivatives vanish (for $`n = 0`, $`\max x 0^0 = 1`; for
+$`n \ge 2`, differentiation reduces to the primitive formula
+{name}`TauCeti.intervalIntegral.integral_max_zero_pow`). The hypothesis $`n \ne 1` cannot be
+dropped: for $`n = 1`, $`x \mapsto \max x 0` is not differentiable at $`0`.
 
 ## Main results
 
-* `TauCeti.hasDerivAt_max_zero_pow`: `y ↦ max y 0 ^ n` has derivative `n * max x 0 ^ (n - 1)` at
-  `x` for `n ≠ 1`.
-* `TauCeti.contDiff_max_zero_pow`: `y ↦ max y 0 ^ n` is of class `C^m` for `m < n`.
-* `HasDerivAt.max_zero_pow`: chain rule for composing `x ↦ max x 0 ^ n` (`n ≠ 1`) with a
-  differentiable real function.
+* {forward}`TauCeti.hasDerivAt_max_zero_pow`: $`y \mapsto \max y 0^n` has derivative
+  {forward_lean}`n * max x 0 ^ (n - 1)` at $`x` for $`n \ne 1`.
+* {forward}`TauCeti.contDiff_max_zero_pow`: $`y \mapsto \max y 0^n` is of class $`C^m` for $`m < n`.
+* {forward}`HasDerivAt.max_zero_pow`: chain rule for composing $`x \mapsto \max x 0^n` ($`n \ne 1`)
+  with a differentiable real function.
 -/
 
 public section
@@ -34,8 +38,8 @@ open Filter MeasureTheory
 
 namespace TauCeti
 
-/-- For `n ≠ 1`, `y ↦ max y 0 ^ n` has derivative `(n : ℝ) * max x 0 ^ (n - 1)` at every `x : ℝ`,
-including at `x = 0`. -/
+/-- For $`n \ne 1`, $`y \mapsto \max y 0^n` has derivative {lean}`(n : ℝ) * max x 0 ^ (n - 1)` at
+every $`x : \mathbb{R}`, including at $`x = 0`. -/
 theorem hasDerivAt_max_zero_pow {n : ℕ} (hn : n ≠ 1) (x : ℝ) :
     HasDerivAt (fun y : ℝ ↦ max y 0 ^ n) ((n : ℝ) * max x 0 ^ (n - 1)) x := by
   rcases n with _ | _ | m
@@ -55,7 +59,7 @@ theorem hasDerivAt_max_zero_pow {n : ℕ} (hn : n ≠ 1) (x : ℝ) :
     have hcast : ((m + 2 : ℕ) : ℝ) = (m + 1 : ℕ) + 1 := by push_cast; ring
     rw [hcast, mul_div_cancel₀ _ (by positivity)]
 
-/-- The truncated power `y ↦ max y 0 ^ n` is of class `C^m` for every `m < n`. -/
+/-- The truncated power $`y \mapsto \max y 0^n` is of class $`C^m` for every $`m < n`. -/
 theorem contDiff_max_zero_pow {m n : ℕ} (hmn : m < n) :
     ContDiff ℝ m fun y : ℝ ↦ max y 0 ^ n := by
   induction m generalizing n with
@@ -73,8 +77,8 @@ end TauCeti
 
 namespace HasDerivAt
 
-/-- Chain rule for composing `y ↦ max y 0 ^ n` (`n ≠ 1`) with a differentiable function
-`f : ℝ → ℝ`. -/
+/-- Chain rule for composing $`y \mapsto \max y 0^n` ($`n \ne 1`) with a differentiable function
+$`f : \mathbb{R} \to \mathbb{R}`. -/
 theorem max_zero_pow {f : ℝ → ℝ} {f' x : ℝ} (hf : HasDerivAt f f' x) {n : ℕ} (hn : n ≠ 1) :
     HasDerivAt (fun y ↦ max (f y) 0 ^ n) ((n : ℝ) * max (f x) 0 ^ (n - 1) * f') x :=
   (TauCeti.hasDerivAt_max_zero_pow hn (f x)).comp x hf

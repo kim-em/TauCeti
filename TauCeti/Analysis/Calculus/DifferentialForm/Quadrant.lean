@@ -8,26 +8,32 @@ module
 public import TauCeti.MeasureTheory.Integral.DivergenceTheorem.Quadrant
 public import TauCeti.Analysis.Calculus.DifferentialForm.Coordinates
 import TauCeti.Analysis.Calculus.TangentCone.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stokes' theorem on the coordinate quadrant
 
-The closed coordinate quadrant `Set.Ici 0 = {x | ∀ i, 0 ≤ x i}` of `Fin (n + 1) → ℝ` is the local
-model of a manifold with corners. The integral of the actual exterior derivative of a compactly
-supported `n`-form over the quadrant is a signed sum of the integrals of the form over its
-`n + 1` faces `x i = 0`, each parametrized by the quadrant one dimension down through
-`Fin.insertNth i 0` and evaluated on the remaining standard basis vectors `e_{i.succAbove j}`.
+The closed coordinate quadrant
+{forward_lean}`(Set.Ici 0 : Set (Fin (n + 1) → ℝ)) = {x | ∀ i, 0 ≤ x i}` of
+{forward_lean}`Fin (n + 1) → ℝ` is the local model of a manifold with corners. The integral of the
+actual exterior derivative of a compactly supported $`n`-form over the quadrant is a signed sum of
+the integrals of the form over its $`n + 1` faces $`x(i) = 0`, each parametrized by the quadrant one
+dimension down through {name}`Fin.insertNth` (inserting $`0` at coordinate $`i`) and evaluated on
+the remaining standard basis vectors $`e_{\operatorname{succAbove}_i(j)}`.
 
-The sign of the face `x i = 0` is `(-1) ^ (i + 1)`: its outward normal is `-eᵢ`, and the
-outward-first tuple `(-eᵢ, e_{i.succAbove 0}, …, e_{i.succAbove (n - 1)})` differs from the
-standard basis by that sign, so each face integral is taken with its outward-first
-orientation. For `i = 0` this is the
-coefficient of the half-space formula `ContDiffOn.integral_extDerivWithin_coordinate_halfSpace`.
+The sign of the face $`x(i) = 0` is $`(-1)^{i + 1}`: its outward normal is $`-e_i`, and the
+outward-first tuple
+$`(-e_i, e_{\operatorname{succAbove}_i(0)}, \ldots, e_{\operatorname{succAbove}_i(n - 1)})` differs
+from the standard basis by that sign, so each face integral is taken with its outward-first
+orientation. For $`i = 0` this is the coefficient of the half-space formula
+{name (scope := "TauCeti.Analysis.Calculus.DifferentialForm.HalfSpace")}`ContDiffOn.integral_extDerivWithin_coordinate_halfSpace`.
 No regularity outside the closed quadrant is required.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Theorem 16.25 (Stokes' theorem on
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Theorem 16.25 (Stokes' theorem on
   manifolds with corners), whose local computation in the quadrant this is.
 -/
 
@@ -41,9 +47,9 @@ namespace ContDiffOn
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Flat Stokes on the closed coordinate quadrant for a compactly supported form that is `C¹`
+/-- Flat Stokes on the closed coordinate quadrant for a compactly supported form that is $`C^1`
 only on the quadrant. The integral of the exterior derivative is the sum over the faces
-`x i = 0` of `(-1) ^ (i + 1)` times the integral of the form over the face, evaluated on the
+$`x(i) = 0` of $`(-1)^{i + 1}` times the integral of the form over the face, evaluated on the
 remaining standard basis vectors. The exterior derivative and every face integrand are
 integrable. -/
 theorem integral_extDerivWithin_coordinate_quadrant {n : ℕ}

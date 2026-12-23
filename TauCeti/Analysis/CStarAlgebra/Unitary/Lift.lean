@@ -16,38 +16,43 @@ import TauCeti.Analysis.CStarAlgebra.Unitary.Connected
 import TauCeti.LinearAlgebra.Matrix.Congruence
 import TauCeti.LinearAlgebra.Matrix.ConjTranspose
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting unitaries of the identity component along surjections
 
-Let `φ : A → B` be a surjective unital star homomorphism of unital C⋆-algebras. Every unitary of
-`B` in the path component of `1` is the image of a unitary of `A` in the path component of `1`
-(`Unitary.exists_map_eq_of_mem_pathComponentOne`). Indeed the path component of `1` consists of
-the finite products of exponential unitaries `exp (i h)` of self-adjoint elements `h`
-(`Unitary.mem_pathComponentOne_iff`); a self-adjoint element of `B` is the image of the real part
-of any of its preimages, and `φ` commutes with exponential unitaries
-(`selfAdjoint.map_expUnitary`).
+Let $`\varphi : A \to B` be a surjective unital star homomorphism of unital C⋆-algebras. Every
+unitary of $`B` in the path component of $`1` is the image of a unitary of $`A` in the path
+component of $`1` ({forward}`Unitary.exists_map_eq_of_mem_pathComponentOne`). Indeed the path
+component of $`1` consists of the finite products of exponential unitaries $`\exp(i(h))` of
+self-adjoint elements $`h` ({name}`Unitary.mem_pathComponentOne_iff`); a self-adjoint element of
+$`B` is the image of the real part of any of its preimages, and $`\varphi` commutes with exponential
+unitaries ({name}`selfAdjoint.map_expUnitary`).
 
-Unitaries outside the path component of `1` need not lift: restriction `C(𝔻) → C(𝕋)` from the
-closed disc to the circle is surjective, but the coordinate function `z` of `C(𝕋)` is not the
-restriction of a unitary of `C(𝔻)`, since `z` has winding number one.
+Unitaries outside the path component of $`1` need not lift: restriction
+$`C(\mathbb{D}) \to C(\mathbb{T})` from the closed disc to the circle is surjective, but the
+coordinate function $`z` of $`C(\mathbb{T})` is not the restriction of a unitary of
+$`C(\mathbb{D})`, since $`z` has winding number one.
 
 In particular a self-adjoint unitary lifts to a unitary
-(`IsSelfAdjoint.exists_mem_unitary_map_eq`), because it lies in the path component of `1`
-(`Unitary.joined_one_of_isSelfAdjoint`). Applied to the C⋆-algebras of matrices, a unitary matrix
-over `B` in the path component of `1` is the entrywise image of a unitary matrix over `A`
-(`Unitary.exists_mem_unitary_matrix_map_eq_of_mem_pathComponentOne`), and so is a self-adjoint
-unitary matrix (`IsSelfAdjoint.exists_mem_unitary_matrix_map_eq`); this is the lifting step of
-half-exactness of `K₀`. For every unitary matrix `u` over `B` the block-diagonal unitary
-`diag(u, u⋆)` lifts (`Unitary.exists_mem_unitary_matrix_map_eq_fromBlocks`), since it is the
-product of the self-adjoint unitaries `[[0, u], [u⋆, 0]]` and `[[0, 1], [1, 0]]`; this is the
-lifting step of the index map of `K`-theory. A unitary lift of `T X`, for a unitary matrix `X` over
-`B` and a scalar matrix `T`, gives a unitary lift of `X`
-(`Unitary.exists_mem_unitary_matrix_map_eq_of_map_eq_map_algebraMap_mul`).
+({forward}`IsSelfAdjoint.exists_mem_unitary_map_eq`), because it lies in the path component of $`1`
+({name}`Unitary.joined_one_of_isSelfAdjoint`). Applied to the C⋆-algebras of matrices, a unitary
+matrix over $`B` in the path component of $`1` is the entrywise image of a unitary matrix over $`A`
+({forward}`Unitary.exists_mem_unitary_matrix_map_eq_of_mem_pathComponentOne`), and so is a
+self-adjoint unitary matrix ({forward}`IsSelfAdjoint.exists_mem_unitary_matrix_map_eq`); this is the
+lifting step of half-exactness of $`K_0`. For every unitary matrix $`u` over $`B` the block-diagonal
+unitary $`\operatorname{diag}(u, u^\star)` lifts
+({forward}`Unitary.exists_mem_unitary_matrix_map_eq_fromBlocks`), since it is the product of the
+self-adjoint unitaries $`[[0, u], [u^\star, 0]]` and $`[[0, 1], [1, 0]]`; this is the lifting step
+of the index map of $`K`-theory. A unitary lift of $`T X`, for a unitary matrix $`X` over $`B` and a
+scalar matrix $`T`, gives a unitary lift of $`X`
+({forward}`Unitary.exists_mem_unitary_matrix_map_eq_of_map_eq_map_algebraMap_mul`).
 
 ## References
 
-* M. Rørdam, F. Larsen and N. Laustsen, *An Introduction to K-Theory for C⋆-Algebras*,
+* M. Rørdam, F. Larsen and N. Laustsen, _An Introduction to K-Theory for C⋆-Algebras_,
   Cambridge University Press (2000), Lemma 2.1.7.
 -/
 
@@ -59,9 +64,9 @@ open scoped ComplexStarModule CStarAlgebra
 variable {A B F : Type*} [CStarAlgebra A] [CStarAlgebra B] [FunLike F A B]
   [AlgHomClass F ℂ A B] [StarHomClass F A B]
 
-/-- **Unitaries of the identity component lift along surjections.** For a surjective unital star
-homomorphism `φ : A → B` of C⋆-algebras, every unitary of `B` in the path component of `1` is the
-image of a unitary of `A` in the path component of `1`. -/
+/-- *Unitaries of the identity component lift along surjections.* For a surjective unital star
+homomorphism $`\varphi : A \to B` of C⋆-algebras, every unitary of {lean}`B` in the path component
+of $`1` is the image of a unitary of {lean}`A` in the path component of $`1`. -/
 theorem Unitary.exists_map_eq_of_mem_pathComponentOne (φ : F) (hφ : Function.Surjective φ)
     {u : unitary B} (hu : u ∈ pathComponent 1) :
     ∃ v : unitary A, v ∈ pathComponent 1 ∧ φ (v : A) = u := by
@@ -81,17 +86,18 @@ theorem Unitary.exists_map_eq_of_mem_pathComponentOne (φ : F) (hφ : Function.S
     simp only [List.map_cons, List.prod_cons, Submonoid.coe_mul, map_mul, ih,
       selfAdjoint.map_expUnitary, hx]
 
-/-- **Self-adjoint unitaries lift along surjections.** For a surjective unital star homomorphism
-`φ : A → B` of C⋆-algebras, every self-adjoint unitary of `B` is the image of a unitary of `A`. -/
+/-- *Self-adjoint unitaries lift along surjections.* For a surjective unital star homomorphism
+$`\varphi : A \to B` of C⋆-algebras, every self-adjoint unitary of {lean}`B` is the image of a
+unitary of {lean}`A`. -/
 theorem IsSelfAdjoint.exists_mem_unitary_map_eq (φ : F) (hφ : Function.Surjective φ) {w : B}
     (hw : w ∈ unitary B) (hsa : IsSelfAdjoint w) : ∃ u ∈ unitary A, φ u = w := by
   obtain ⟨v, -, hv⟩ := Unitary.exists_map_eq_of_mem_pathComponentOne φ hφ
     (u := ⟨w, hw⟩) (Unitary.joined_one_of_isSelfAdjoint ⟨w, hw⟩ hsa)
   exact ⟨v, v.property, hv⟩
 
-/-- **Unitary matrices of the identity component lift along surjections.** For a surjective unital
-star homomorphism `φ : A → B` of C⋆-algebras, every unitary matrix over `B` in the path component
-of `1` is the entrywise image of a unitary matrix over `A`. -/
+/-- *Unitary matrices of the identity component lift along surjections.* For a surjective unital
+star homomorphism $`\varphi : A \to B` of C⋆-algebras, every unitary matrix over {lean}`B` in the
+path component of $`1` is the entrywise image of a unitary matrix over {lean}`A`. -/
 theorem Unitary.exists_mem_unitary_matrix_map_eq_of_mem_pathComponentOne {n : Type*} [Fintype n]
     [DecidableEq n] (φ : F) (hφ : Function.Surjective φ) {w : unitary (Matrix n n B)}
     (hw : w ∈ pathComponent 1) : ∃ u ∈ unitary (Matrix n n A), u.map φ = w := by
@@ -120,9 +126,9 @@ theorem Unitary.exists_mem_unitary_matrix_map_eq_of_mem_pathComponentOne {n : Ty
   exact ⟨CStarMatrix.ofMatrix.symm v, CStarMatrix.ofMatrix_symm_mem_unitary_iff.2 v.prop,
     CStarMatrix.ofMatrix.injective (by rw [← hΦ, hv, Matrix.coe_toCStarMatrixUnitary])⟩
 
-/-- **Self-adjoint unitary matrices lift along surjections.** For a surjective unital star
-homomorphism `φ : A → B` of C⋆-algebras, every self-adjoint unitary matrix over `B` is the
-entrywise image of a unitary matrix over `A`. -/
+/-- *Self-adjoint unitary matrices lift along surjections.* For a surjective unital star
+homomorphism $`\varphi : A \to B` of C⋆-algebras, every self-adjoint unitary matrix over {lean}`B`
+is the entrywise image of a unitary matrix over {lean}`A`. -/
 theorem IsSelfAdjoint.exists_mem_unitary_matrix_map_eq {n : Type*} [Fintype n] [DecidableEq n]
     (φ : F) (hφ : Function.Surjective φ) {w : Matrix n n B} (hw : w ∈ unitary (Matrix n n B))
     (hsa : IsSelfAdjoint w) : ∃ u ∈ unitary (Matrix n n A), u.map φ = w := by
@@ -140,10 +146,11 @@ theorem IsSelfAdjoint.exists_mem_unitary_matrix_map_eq {n : Type*} [Fintype n] [
     Matrix.toCStarMatrixUnitary.symm.continuous
 
 open Matrix in
-/-- **`diag(u, u⋆)` lifts along surjections.** For a surjective unital star homomorphism
-`φ : A → B` of C⋆-algebras and a unitary matrix `u` over `B`, which need not lift, the
-block-diagonal unitary `diag(u, u⋆)` is the entrywise image of a unitary matrix over `A`: it is
-the product of the self-adjoint unitaries `[[0, u], [u⋆, 0]]` and `[[0, 1], [1, 0]]`. -/
+/-- *$`\operatorname{diag}(u, u^\star)` lifts along surjections.* For a surjective unital star
+homomorphism $`\varphi : A \to B` of C⋆-algebras and a unitary matrix {lean}`u` over {lean}`B`,
+which need not lift, the block-diagonal unitary $`\operatorname{diag}(u, u^\star)` is the entrywise
+image of a unitary matrix over {lean}`A`: it is the product of the self-adjoint unitaries
+$`[[0, u], [u^\star, 0]]` and $`[[0, 1], [1, 0]]`. -/
 theorem Unitary.exists_mem_unitary_matrix_map_eq_fromBlocks {n : Type*} [Fintype n]
     [DecidableEq n] (φ : F) (hφ : Function.Surjective φ) {u : Matrix n n B}
     (hu : u ∈ unitary (Matrix n n B)) :
@@ -161,10 +168,10 @@ theorem Unitary.exists_mem_unitary_matrix_map_eq_fromBlocks {n : Type*} [Fintype
   rw [Matrix.map_mul, hVS]
   simp [fromBlocks_map, fromBlocks_multiply, Matrix.map_one]
 
-/-- **Removing a scalar factor from a unitary lift.** For a unital star homomorphism `φ : A → B`
-of C⋆-algebras with `B` nontrivial, if a unitary matrix `b` over `A` lifts `T X` for a scalar
-matrix `T` and a unitary matrix `X` over `B`, then `T` is unitary and the unitary `T⋆ b` lifts
-`X`. -/
+/-- *Removing a scalar factor from a unitary lift.* For a unital star homomorphism
+$`\varphi : A \to B` of C⋆-algebras with {lean}`B` nontrivial, if a unitary matrix {lean}`b` over
+{lean}`A` lifts $`T X` for a scalar matrix {lean}`T` and a unitary matrix {lean}`X` over {lean}`B`,
+then {lean}`T` is unitary and the unitary $`T^\star b` lifts {lean}`X`. -/
 theorem Unitary.exists_mem_unitary_matrix_map_eq_of_map_eq_map_algebraMap_mul [Nontrivial B]
     {m : Type*} [Fintype m] [DecidableEq m] (φ : F) {X : Matrix m m B}
     (hX : X ∈ unitary (Matrix m m B)) {b : Matrix m m A} (hb : b ∈ unitary (Matrix m m A))

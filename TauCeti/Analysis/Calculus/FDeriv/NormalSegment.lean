@@ -8,36 +8,43 @@ module
 public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hadamard's lemma along normal segments
 
-On a product `E × N`, think of `E × {0}` as a zero section and of `N` as the normal directions.
-For a set `Ω ⊆ E × N`, `TauCeti.normalSegmentDomain Ω` is the set of parameters `(a, z, W)` for
-which the normal segment from `(z, 0)` to `(z, a W)` lies in `Ω`; it is open when `Ω` is.
-Hadamard's lemma along these segments writes the quotient `a⁻¹ (f(z, a W) - f(z, 0))` of a
-function `f` that is `C¹` on `Ω` as the average `∫₀¹ ∂_W f(z, t a W) W dt` of its normal
-derivative, which stays smooth in `(a, z, W)` at `a = 0`. This is the step behind the normal
-dilations of fields and of maps along a curve, where `a → 0` magnifies the normal directions.
+On a product $`E \times N`, think of $`E \times \{0\}` as a zero section and of $`N` as the normal
+directions. For a set $`\Omega \subseteq E \times N`, $`\operatorname{normalSegmentDomain}(\Omega)`
+is the set of parameters $`(a, z, W)` for which the normal segment from $`(z, 0)` to $`(z, a W)`
+lies in $`\Omega`; it is open when $`\Omega` is. Hadamard's lemma along these segments writes the
+quotient $`a^{-1} (f(z, a W) - f(z, 0))` of a function $`f` that is $`C^1` on $`\Omega` as the
+average $`\int_0^1 \partial_W f(z, t a W)\, W \, dt` of its normal derivative, which stays smooth in
+$`(a, z, W)` at $`a = 0`. This is the step behind the normal dilations of fields and of maps along a
+curve, where $`a \to 0` magnifies the normal directions.
 
 ## Main definitions
 
-* `TauCeti.normalSegmentDomain Ω`: the parameters whose normal segments lie in `Ω`.
+* $`\operatorname{normalSegmentDomain}(\Omega)`: the parameters whose normal segments lie in
+  $`\Omega`.
 
 ## Main results
 
-* `TauCeti.isOpen_normalSegmentDomain`: `normalSegmentDomain Ω` is open when `Ω` is.
-* `TauCeti.exists_isCompact_forall_normalSegment_subset`: over a compact set whose zero-section
-  points lie in an open `Ω`, the normal segments lie in one compact subset of `Ω` for all small
-  `a`.
-* `ContDiffOn.comp_normalSegmentDomain`: a function `Cⁿ` on `Ω`, evaluated at `(z, a W)`, is `Cⁿ`
-  in `(a, z, W)` on `normalSegmentDomain Ω`.
-* `TauCeti.contDiffOn_integral_fderiv_normalSegmentDomain`: the average normal derivative of a
-  function `C^(n+1)` on an open `Ω` is `Cⁿ` on `normalSegmentDomain Ω`, including `a = 0`.
-* `TauCeti.inv_smul_sub_eq_integral_fderiv_of_mem_normalSegmentDomain`: for `a ≠ 0` this average
-  is `a⁻¹ (f(z, a W) - f(z, 0))`.
-* `TauCeti.integral_clm_fderiv_eq_integral_fderiv_of_mem_normalSegmentDomain`: a fixed continuous
-  linear map passes through the average.
+* {forward}`TauCeti.isOpen_normalSegmentDomain`: $`\operatorname{normalSegmentDomain}(\Omega)` is
+  open when $`\Omega` is.
+* {forward}`TauCeti.exists_isCompact_forall_normalSegment_subset`: over a compact set whose
+  zero-section points lie in an open $`\Omega`, the normal segments lie in one compact subset of
+  $`\Omega` for all small $`a`.
+* {forward}`ContDiffOn.comp_normalSegmentDomain`: a function $`C^n` on $`\Omega`, evaluated at
+  $`(z, a W)`, is $`C^n` in $`(a, z, W)` on $`\operatorname{normalSegmentDomain}(\Omega)`.
+* {forward}`TauCeti.contDiffOn_integral_fderiv_normalSegmentDomain`: the average normal derivative
+  of a function $`C^{n+1}` on an open $`\Omega` is $`C^n` on
+  $`\operatorname{normalSegmentDomain}(\Omega)`, including $`a = 0`.
+* {forward}`TauCeti.inv_smul_sub_eq_integral_fderiv_of_mem_normalSegmentDomain`: for $`a \ne 0` this
+  average is $`a^{-1} (f(z, a W) - f(z, 0))`.
+* {forward}`TauCeti.integral_clm_fderiv_eq_integral_fderiv_of_mem_normalSegmentDomain`: a fixed
+  continuous linear map passes through the average.
 -/
 
 public section
@@ -51,9 +58,9 @@ namespace TauCeti
 variable {E N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup N]
   [NormedSpace ℝ N]
 
-/-- The parameters `(a, z, W)` for which the normal segment from `(z, 0)` to `(z, a W)` lies in
-`Ω`. Hadamard's lemma along these segments writes normal dilations of fields and maps defined on
-`Ω` as functions of `(a, z, W)` that stay smooth at `a = 0`. -/
+/-- The parameters $`(a, z, W)` for which the normal segment from $`(z, 0)` to $`(z, a W)` lies in
+{lean}`Ω`. Hadamard's lemma along these segments writes normal dilations of fields and maps defined
+on {lean}`Ω` as functions of $`(a, z, W)` that stay smooth at $`a = 0`. -/
 def normalSegmentDomain (Ω : Set (E × N)) : Set (ℝ × (E × N)) :=
   {q | ∀ t ∈ Icc (0 : ℝ) 1, (q.2.1, t • q.1 • q.2.2) ∈ Ω}
 
@@ -78,14 +85,15 @@ theorem zero_mem_normalSegmentDomain {Ω : Set (E × N)} {p : E × N} (hp : (p.1
     ((0 : ℝ), p) ∈ normalSegmentDomain Ω := fun t _ ↦ by simpa using hp
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-/-- The base point of a segment in `normalSegmentDomain Ω` lies in `Ω`. -/
+/-- The base point of a segment in {lean}`normalSegmentDomain Ω` lies in {lean}`Ω`. -/
 theorem mk_zero_mem_of_mem_normalSegmentDomain {Ω : Set (E × N)} {q : ℝ × (E × N)}
     (hq : q ∈ normalSegmentDomain Ω) : (q.2.1, 0) ∈ Ω := by
   simpa using hq 0 (left_mem_Icc.2 zero_le_one)
 
-/-- Over a compact set `K` of points whose zero-section points lie in an open set `Ω`, the normal
-segments from `(z, 0)` to `(z, a W)`, `(z, W) ∈ K`, lie in one compact subset of `Ω` for all small
-`a`. This makes bounds of continuous functions on `Ω` uniform along these segments. -/
+/-- Over a compact set {lean}`K` of points whose zero-section points lie in an open set {lean}`Ω`,
+the normal segments from $`(z, 0)` to $`(z, a W)`, $`(z, W) \in K`, lie in one compact subset of
+{lean}`Ω` for all small $`a`. This makes bounds of continuous functions on {lean}`Ω` uniform along
+these segments. -/
 theorem exists_isCompact_forall_normalSegment_subset {Ω K : Set (E × N)} (hΩ : IsOpen Ω)
     (hK : IsCompact K) (hKΩ : ∀ p ∈ K, (p.1, 0) ∈ Ω) :
     ∃ S ⊆ Ω, IsCompact S ∧ ∀ᶠ a in 𝓝 (0 : ℝ), ∀ p ∈ K, segment ℝ (p.1, 0) (p.1, a • p.2) ⊆ S := by
@@ -115,8 +123,8 @@ section HadamardNormalSegment
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- A function `Cⁿ` on `Ω`, evaluated at the far end `(z, a W)` of the normal segments in `Ω`, is
-`Cⁿ` in `(a, z, W)` on `normalSegmentDomain Ω`. -/
+/-- A function $`C^n` on {lean}`Ω`, evaluated at the far end $`(z, a W)` of the normal segments in
+{lean}`Ω`, is $`C^n` in $`(a, z, W)` on {lean}`normalSegmentDomain Ω`. -/
 theorem _root_.ContDiffOn.comp_normalSegmentDomain {Φ : E × N → G} {Ω : Set (E × N)}
     {n : WithTop ℕ∞} (hΦ : ContDiffOn ℝ n Φ Ω) :
     ContDiffOn ℝ n (fun q : ℝ × (E × N) ↦ Φ (q.2.1, q.1 • q.2.2)) (normalSegmentDomain Ω) :=
@@ -124,9 +132,10 @@ theorem _root_.ContDiffOn.comp_normalSegmentDomain {Φ : E × N → G} {Ω : Set
     ((q.2.1, q.1 • q.2.2) : E × N)).contDiffOn fun q hq ↦ by
       simpa using hq 1 (right_mem_Icc.2 zero_le_one)
 
-/-- **Hadamard's lemma along normal segments: smoothness.** If `f` is `C^(n+1)` on an open set
-`Ω`, the average `∫₀¹ ∂_W f(z, t a W) W dt` of its normal derivative along the segment from
-`(z, 0)` to `(z, a W)` is `Cⁿ` in `(a, z, W)` on `normalSegmentDomain Ω`, including `a = 0`. -/
+/-- *Hadamard's lemma along normal segments: smoothness.* If {lean}`f` is $`C^{n+1}` on an open set
+{lean}`Ω`, the average $`\int_0^1 \partial_W f(z, t a W)\, W \, dt` of its normal derivative along
+the segment from $`(z, 0)` to $`(z, a W)` is $`C^n` in $`(a, z, W)` on
+{lean}`normalSegmentDomain Ω`, including $`a = 0`. -/
 theorem contDiffOn_integral_fderiv_normalSegmentDomain {f : E × N → G} {Ω : Set (E × N)}
     (hΩ : IsOpen Ω) {n : ℕ∞} (hf : ContDiffOn ℝ ((n : WithTop ℕ∞) + 1) f Ω) :
     ContDiffOn ℝ n (fun q : ℝ × (E × N) ↦ ∫ t in (0 : ℝ)..1,
@@ -141,9 +150,10 @@ theorem contDiffOn_integral_fderiv_normalSegmentDomain {f : E × N → G} {Ω : 
       exact hy.1 y.2 hy.2
   exact hpt.clm_apply (by fun_prop)
 
-/-- **Hadamard's lemma along normal segments.** If `f` is `C¹` on an open set `Ω` containing the
-segment from `(z, 0)` to `(z, a W)`, with `a ≠ 0`, then the quotient `a⁻¹ (f(z, a W) - f(z, 0))`
-is the average `∫₀¹ ∂_W f(z, t a W) W dt` of the normal derivative of `f` along the segment. -/
+/-- *Hadamard's lemma along normal segments.* If {lean}`f` is $`C^1` on an open set {lean}`Ω`
+containing the segment from $`(z, 0)` to $`(z, a W)`, with $`a \ne 0`, then the quotient
+$`a^{-1} (f(z, a W) - f(z, 0))` is the average $`\int_0^1 \partial_W f(z, t a W)\, W \, dt` of the
+normal derivative of {lean}`f` along the segment. -/
 theorem inv_smul_sub_eq_integral_fderiv_of_mem_normalSegmentDomain [CompleteSpace G]
     {f : E × N → G} {Ω : Set (E × N)} (hΩ : IsOpen Ω) (hf : ContDiffOn ℝ 1 f Ω) {a : ℝ}
     {p : E × N} (ha : a ≠ 0) (hq : (a, p) ∈ normalSegmentDomain Ω) :
@@ -171,8 +181,9 @@ theorem inv_smul_sub_eq_integral_fderiv_of_mem_normalSegmentDomain [CompleteSpac
   simp only [one_smul, zero_smul, intervalIntegral.integral_smul] at hI
   rw [← hI, inv_smul_smul₀ ha]
 
-/-- On `normalSegmentDomain Ω`, a fixed continuous linear map `L` commutes with the average normal
-derivative of a function `f` that is differentiable on the open set `Ω`. -/
+/-- On {lean}`normalSegmentDomain Ω`, a fixed continuous linear map {lean}`L` commutes with the
+average normal derivative of a function {lean}`f` that is differentiable on the open set {lean}`Ω`.
+-/
 theorem integral_clm_fderiv_eq_integral_fderiv_of_mem_normalSegmentDomain {H : Type*}
     [NormedAddCommGroup H] [NormedSpace ℝ H] (L : G →L[ℝ] H) {f : E × N → G} {Ω : Set (E × N)}
     (hΩ : IsOpen Ω) (hf : DifferentiableOn ℝ f Ω) {q : ℝ × (E × N)}

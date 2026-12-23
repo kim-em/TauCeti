@@ -14,75 +14,88 @@ import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.MeasureTheory.Measure.OpenPos
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative translation families and small transverse perturbations
 
-Let `f : E → V` be a map into a real normed space and `β : E → ℝ` a scalar cutoff vanishing on a
-set `C ⊆ E`. The **relative translation family**
+Let $`f : E \to V` be a map into a real normed space and $`\beta : E \to \mathbb{R}` a scalar cutoff
+vanishing on a set $`C \subseteq E`. The *relative translation family*
 
-  `TauCeti.relativeTranslate f β p x = f x + β x • p`
+  {forward_lean}`TauCeti.relativeTranslate f β p x = f x + β x • p`
 
-leaves `f` unchanged on `C`, varies linearly with `p` in every higher `C^k` norm on compact sets,
-and connects `f` to `relativeTranslate f β p` via the straight-line homotopy
-`t ↦ relativeTranslate f β (t • p)` fixing `C`.
+leaves $`f` unchanged on $`C`, varies linearly with $`p` in every higher $`C^k` norm on compact
+sets, and connects $`f` to $`\operatorname{relativeTranslate}(f, \beta, p)` via the straight-line
+homotopy $`t \mapsto \operatorname{relativeTranslate}(f, \beta, t \cdot p)` fixing $`C`.
 
-Suppose now that `f`, `β`, and `j : W → V` are differentiable and that `fderiv ℝ β x = 0` whenever
-`β x = 0` (for instance, whenever `β` is locally nonnegative near its zeros, since every zero is a
-local minimum and `fderiv ℝ β x = 0` by Fermat's theorem). Consequently:
-1. Where `β x ≠ 0`, differentiating `relativeTranslate f β p x` in the parameter `p` gives the
-   surjective scaling `q ↦ β x • q` onto `V`.
-2. Where `β x = 0`, we have `relativeTranslate f β p x = f x`, and the parameter derivative
-   vanishes while the spatial derivative agrees with `fderiv ℝ f x`.
+Suppose now that $`f`, $`\beta`, and $`j : W \to V` are differentiable and that
+$`\operatorname{fderiv}(\mathbb{R}, \beta, x) = 0` whenever $`\beta x = 0` (for instance, whenever
+$`\beta` is locally nonnegative near its zeros, since every zero is a local minimum and
+$`\operatorname{fderiv}(\mathbb{R}, \beta, x) = 0` by Fermat's theorem). Consequently:
+1. Where $`\beta x \ne 0`, differentiating $`\operatorname{relativeTranslate}(f, \beta, p, x)` in
+   the parameter $`p` gives the surjective scaling $`q \mapsto \beta x \cdot q` onto $`V`.
+2. Where $`\beta x = 0`, we have $`\operatorname{relativeTranslate}(f, \beta, p, x) = f(x)`, and the
+   parameter derivative vanishes while the spatial derivative agrees with
+   $`\operatorname{fderiv}(\mathbb{R}, f, x)`.
 
-Therefore, if `f` is already transverse to `j` along the zero set `{x | β x = 0}` (in particular,
-along `C` when `β x = 0 ↔ x ∈ C`), the incidence equation of
-`(x, p) ↦ relativeTranslate f β p x` against `j` has surjective total derivative at every
-incidence point `((x, y), p)` with `relativeTranslate f β p x = j y`.
-Applying the finite-dimensional parametric transversality theorem from
-`TauCeti.Analysis.Calculus.Incidence.FiniteDimensional` (under `C^n` smoothness above the
-Morse--Sard threshold) then yields that almost every parameter
-`p : V` (for additive Haar measure), and in particular arbitrarily small parameters `‖p‖ < r`,
-makes `relativeTranslate f β p` transverse to `j` while agreeing with `f` on `C`. Combining this
-with `IsOpen.exists_contDiff_support_eq` on `Cᶜ` constructs a smooth nonnegative cutoff with
-`β x = 0 ↔ x ∈ C`, eliminating the external cutoff altogether for any closed set `C` in a
-finite-dimensional real normed space.
+Therefore, if $`f` is already transverse to $`j` along the zero set $`\{x \mid \beta(x) = 0\}` (in
+particular, along $`C` when $`\beta x = 0 \leftrightarrow x \in C`), the incidence equation of
+$`(x, p) \mapsto \operatorname{relativeTranslate}(f, \beta, p, x)` against $`j` has surjective total
+derivative at every incidence point $`((x, y), p)` with
+$`\operatorname{relativeTranslate}(f, \beta, p, x) = j(y)`. Applying the finite-dimensional
+parametric transversality theorem from
+{module}`TauCeti.Analysis.Calculus.Incidence.FiniteDimensional` (under $`C^n` smoothness above the
+Morse--Sard threshold) then yields that almost every parameter $`p : V` (for additive Haar measure),
+and in particular arbitrarily small parameters $`\|p\| < r`, makes
+$`\operatorname{relativeTranslate}(f, \beta, p)` transverse to $`j` while agreeing with $`f` on
+$`C`. Combining this with {name}`IsOpen.exists_contDiff_support_eq` on $`C^c` constructs a smooth
+nonnegative cutoff with $`\beta x = 0 \leftrightarrow x \in C`, eliminating the external cutoff
+altogether for any closed set $`C` in a finite-dimensional real normed space.
 
 ## Main declarations
 
-* `TauCeti.relativeTranslate`: the family `f x + β x • p`, defined with minimal algebraic
-  typeclasses so that it applies unchanged to arbitrary source types (including manifolds).
-* `TauCeti.fderiv_relativeTranslate_of_hasFDerivAt_zero`,
-  `TauCeti.fderiv_relativeTranslate_snd_fst_of_hasFDerivAt_zero_of_eq_zero`, and the
-  nonnegative-cutoff corollary `TauCeti.fderiv_relativeTranslate_of_eventually_nonneg_of_eq_zero`:
-  at a point `x` where `β` has zero derivative (in particular at a zero of a locally nonnegative
-  differentiable cutoff), `relativeTranslate f β p` has Fréchet derivative `fderiv ℝ f x`, and if
-  also `β x = 0` then `(x', p') ↦ relativeTranslate f β p' x'` has Fréchet derivative
-  `(fderiv ℝ f x).comp fst`.
-* `TauCeti.exists_norm_iteratedFDeriv_relativeTranslate_sub_le`: uniform linear `O(‖p‖)` control of
-  all derivatives up to order `k` of `relativeTranslate f β p - f` on compact sets.
-* `TauCeti.surjective_fderiv_incidenceEquation_relativeTranslate_iff`: characterizes surjectivity of
-  the total derivative of the incidence equation of `relativeTranslate f β` against `j` at
-  `((x, y), p)` under differentiability at `x` and `y` and `β x = 0 → fderiv ℝ β x = 0`.
-* `TauCeti.addHaar_setOf_not_isRegularIncidenceParameterOn_relativeTranslate_eq_zero`,
-  `TauCeti.exists_forall_isRegularIncidenceParameterOn_relativeTranslate`,
-  `TauCeti.exists_forall_isRegularIncidenceParameter_relativeTranslate`, and
-  `TauCeti.exists_isRegularIncidenceParameter_relativeTranslate`: generic and arbitrarily small
-  `C^n` relative transverse perturbations (localized on subsets `U i` under vanishing derivative of
-  `β` at its zeros, or global for nonnegative cutoffs, against a countable family or a single map).
-* `IsClosed.exists_forall_isRegularIncidenceParameter_relativeTranslate` and
-  `IsClosed.exists_isRegularIncidenceParameter_relativeTranslate`: cutoff-free closed-set `C^n`
-  relative transversality in finite dimensions, producing a single smooth cutoff `β` vanishing
-  precisely on `C` that works for every radius `r > 0`.
-* Concrete examples at the end of the file, including a counterexample for `f(x) = x ^ 2` and
-  `β(x) = x ^ 2` demonstrating that transversality along `C` cannot be omitted even when `β`
-  vanishes there.
+* {forward}`TauCeti.relativeTranslate`: the family $`f x + \beta x \cdot p`, defined with minimal
+  algebraic typeclasses so that it applies unchanged to arbitrary source types (including
+  manifolds).
+* {forward}`TauCeti.fderiv_relativeTranslate_of_hasFDerivAt_zero`,
+  {forward}`TauCeti.fderiv_relativeTranslate_snd_fst_of_hasFDerivAt_zero_of_eq_zero`, and the
+  nonnegative-cutoff corollary
+  {forward}`TauCeti.fderiv_relativeTranslate_of_eventually_nonneg_of_eq_zero`: at a point $`x` where
+  $`\beta` has zero derivative (in particular at a zero of a locally nonnegative differentiable
+  cutoff), $`\operatorname{relativeTranslate}(f, \beta, p)` has Fréchet derivative
+  $`\operatorname{fderiv}(\mathbb{R}, f, x)`, and if also $`\beta x = 0` then
+  $`(x', p') \mapsto \operatorname{relativeTranslate}(f, \beta, p', x')` has Fréchet derivative
+  $`\operatorname{fderiv}(\mathbb{R}, f, x) \circ \operatorname{fst}`.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_relativeTranslate_sub_le`: uniform linear $`O(\|p\|)`
+  control of all derivatives up to order $`k` of
+  $`\operatorname{relativeTranslate}(f, \beta, p) - f` on compact sets.
+* {forward}`TauCeti.surjective_fderiv_incidenceEquation_relativeTranslate_iff`: characterizes
+  surjectivity of the total derivative of the incidence equation of
+  $`\operatorname{relativeTranslate}(f, \beta)` against $`j` at $`((x, y), p)` under
+  differentiability at $`x` and $`y` and
+  $`\beta(x) = 0 \to \operatorname{fderiv}(\mathbb{R}, \beta, x) = 0`.
+* {forward}`TauCeti.addHaar_setOf_not_isRegularIncidenceParameterOn_relativeTranslate_eq_zero`,
+  {forward}`TauCeti.exists_forall_isRegularIncidenceParameterOn_relativeTranslate`,
+  {forward}`TauCeti.exists_forall_isRegularIncidenceParameter_relativeTranslate`, and
+  {forward}`TauCeti.exists_isRegularIncidenceParameter_relativeTranslate`: generic and arbitrarily
+  small $`C^n` relative transverse perturbations (localized on subsets $`U_i` under vanishing
+  derivative of $`\beta` at its zeros, or global for nonnegative cutoffs, against a countable family
+  or a single map).
+* {forward}`IsClosed.exists_forall_isRegularIncidenceParameter_relativeTranslate` and
+  {forward}`IsClosed.exists_isRegularIncidenceParameter_relativeTranslate`: cutoff-free closed-set
+  $`C^n` relative transversality in finite dimensions, producing a single smooth cutoff $`\beta`
+  vanishing precisely on $`C` that works for every radius $`r > 0`.
+* Concrete examples at the end of the file, including a counterexample for $`f(x) = x^2` and
+  $`\beta(x) = x^2` demonstrating that transversality along $`C` cannot be omitted even when
+  $`\beta` vanishes there.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2012, Chapter 6, Theorem 6.36 (Transversality Homotopy / Extension Theorem).
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
   Chapter 3, Theorem 2.1.
 -/
 
@@ -95,34 +108,34 @@ namespace TauCeti
 
 section Algebraic
 
-/-- The relative translation `f x + β x • p` of `f : E → V` in direction `p : V` modulated by a
-cutoff `β : E → ℝ`. No topological or norm structure is assumed on `E`, so this definition applies
-unchanged when `E` is a manifold or arbitrary set. -/
+/-- The relative translation {lean}`f x + β x • p` of $`f : E \to V` in direction $`p : V` modulated
+by a cutoff $`\beta : E \to \mathbb{R}`. No topological or norm structure is assumed on {lean}`E`,
+so this definition applies unchanged when {lean}`E` is a manifold or arbitrary set. -/
 def relativeTranslate {E V : Type*} [Add V] [SMul ℝ V]
     (f : E → V) (β : E → ℝ) (p : V) (x : E) : V :=
   f x + β x • p
 
-/-- Function-level unfolding of `TauCeti.relativeTranslate f β p`. -/
+/-- Function-level unfolding of {lean}`TauCeti.relativeTranslate f β p`. -/
 theorem relativeTranslate_def {E V : Type*} [Add V] [SMul ℝ V]
     (f : E → V) (β : E → ℝ) (p : V) :
     relativeTranslate f β p = fun x ↦ f x + β x • p :=
   (rfl)
 
-/-- Pointwise evaluation of `TauCeti.relativeTranslate`. -/
+/-- Pointwise evaluation of {name}`TauCeti.relativeTranslate`. -/
 @[simp, grind =]
 theorem relativeTranslate_apply {E V : Type*} [Add V] [SMul ℝ V]
     (f : E → V) (β : E → ℝ) (p : V) (x : E) :
     relativeTranslate f β p x = f x + β x • p :=
   (rfl)
 
-/-- Relative translation commutes with precomposition: reading `f`, `β` and the translate through
-a map `φ`, for instance a chart, gives the translate of the composites. -/
+/-- Relative translation commutes with precomposition: reading {lean}`f`, {lean}`β` and the
+translate through a map {lean}`φ`, for instance a chart, gives the translate of the composites. -/
 theorem relativeTranslate_comp {E E' V : Type*} [Add V] [SMul ℝ V]
     (f : E → V) (β : E → ℝ) (p : V) (φ : E' → E) :
     relativeTranslate (f ∘ φ) (β ∘ φ) p = relativeTranslate f β p ∘ φ :=
   (rfl)
 
-/-- Relative translation by the zero parameter is the identity on `f`. -/
+/-- Relative translation by the zero parameter is the identity on {lean}`f`. -/
 @[simp]
 theorem relativeTranslate_zero_right {E V : Type*} [AddZeroClass V] [SMulZeroClass ℝ V]
     (f : E → V) (β : E → ℝ) :
@@ -130,7 +143,7 @@ theorem relativeTranslate_zero_right {E V : Type*} [AddZeroClass V] [SMulZeroCla
   ext x
   simp [relativeTranslate]
 
-/-- Relative translation with the identically zero cutoff is the identity on `f`. -/
+/-- Relative translation with the identically zero cutoff is the identity on {lean}`f`. -/
 @[simp]
 theorem relativeTranslate_zero_cutoff {E V : Type*} [AddZeroClass V] [SMulWithZero ℝ V]
     (f : E → V) (p : V) :
@@ -138,19 +151,21 @@ theorem relativeTranslate_zero_cutoff {E V : Type*} [AddZeroClass V] [SMulWithZe
   ext x
   simp [relativeTranslate]
 
-/-- At any point where the cutoff vanishes, `relativeTranslate f β p` agrees with `f`. -/
+/-- At any point where the cutoff vanishes, {lean}`relativeTranslate f β p` agrees with {lean}`f`.
+-/
 theorem relativeTranslate_apply_of_eq_zero {E V : Type*} [AddZeroClass V] [SMulWithZero ℝ V]
     {f : E → V} {β : E → ℝ} (p : V) {x : E} (hβ : β x = 0) :
     relativeTranslate f β p x = f x := by
   simp [relativeTranslate, hβ]
 
-/-- `relativeTranslate f β p` agrees with `f` on any set `C` where `β` vanishes. -/
+/-- {lean}`relativeTranslate f β p` agrees with {lean}`f` on any set {lean}`C` where {lean}`β`
+vanishes. -/
 theorem eqOn_relativeTranslate_of_eq_zero {E V : Type*} [AddZeroClass V] [SMulWithZero ℝ V]
     {f : E → V} {β : E → ℝ} {C : Set E} (p : V) (hC : ∀ x ∈ C, β x = 0) :
     EqOn (relativeTranslate f β p) f C :=
   fun _ hx ↦ relativeTranslate_apply_of_eq_zero p (hC _ hx)
 
-/-- The pointwise increment `relativeTranslate f β p x - f x` is `β x • p`. -/
+/-- The pointwise increment {lean}`relativeTranslate f β p x - f x` is {lean}`β x • p`. -/
 theorem relativeTranslate_sub_self {E V : Type*} [AddCommGroup V] [SMul ℝ V]
     (f : E → V) (β : E → ℝ) (p : V) (x : E) :
     relativeTranslate f β p x - f x = β x • p :=
@@ -164,8 +179,8 @@ theorem relativeTranslate_relativeTranslate {E V : Type*} [AddCommGroup V] [Modu
   ext x
   simp [relativeTranslate, smul_add, add_assoc]
 
-/-- Pointwise evaluation of the straight-line affine homotopy between `f x` and
-`relativeTranslate f β p x` at time `t : ℝ`. -/
+/-- Pointwise evaluation of the straight-line affine homotopy between {lean}`f x` and
+{lean}`relativeTranslate f β p x` at time $`t : \mathbb{R}`. -/
 theorem lineMap_relativeTranslate_apply {E V : Type*} [AddCommGroup V] [Module ℝ V]
     (f : E → V) (β : E → ℝ) (p : V) (x : E) (t : ℝ) :
     AffineMap.lineMap (f x) (relativeTranslate f β p x) t =
@@ -173,8 +188,9 @@ theorem lineMap_relativeTranslate_apply {E V : Type*} [AddCommGroup V] [Module �
   rw [AffineMap.lineMap_apply_module', relativeTranslate_sub_self, smul_comm, add_comm,
     ← relativeTranslate_apply]
 
-/-- The straight-line affine homotopy between `f` and `relativeTranslate f β p` at time `t : ℝ` is
-`relativeTranslate f β (t • p)`, which therefore also fixes `f` wherever `β` vanishes. -/
+/-- The straight-line affine homotopy between {lean}`f` and {lean}`relativeTranslate f β p` at time
+$`t : \mathbb{R}` is {lean}`relativeTranslate f β (t • p)`, which therefore also fixes {lean}`f`
+wherever {lean}`β` vanishes. -/
 @[simp]
 theorem lineMap_relativeTranslate {E V : Type*} [AddCommGroup V] [Module ℝ V]
     (f : E → V) (β : E → ℝ) (p : V) (t : ℝ) :
@@ -190,31 +206,31 @@ variable {E V : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- Joint `C^n` smoothness at `(x, p)` of `(x', p') ↦ relativeTranslate f β p' x'`. -/
+/-- Joint $`C^n` smoothness at $`(x, p)` of {lean}`fun (x', p') ↦ relativeTranslate f β p' x'`. -/
 theorem contDiffAt_relativeTranslate_snd_fst {f : E → V} {β : E → ℝ} {n : ℕ∞ω} {x : E} {p : V}
     (hf : ContDiffAt ℝ n f x) (hβ : ContDiffAt ℝ n β x) :
     ContDiffAt ℝ n (fun z : E × V ↦ relativeTranslate f β z.2 z.1) (x, p) :=
   (hf.comp (x, p) contDiffAt_fst).add ((hβ.comp (x, p) contDiffAt_fst).smul contDiffAt_snd)
 
-/-- Global joint `C^n` smoothness of `(x, p) ↦ relativeTranslate f β p x`. -/
+/-- Global joint $`C^n` smoothness of {lean}`fun (x, p) ↦ relativeTranslate f β p x`. -/
 theorem contDiff_relativeTranslate_snd_fst {f : E → V} {β : E → ℝ} {n : ℕ∞ω}
     (hf : ContDiff ℝ n f) (hβ : ContDiff ℝ n β) :
     ContDiff ℝ n (fun z : E × V ↦ relativeTranslate f β z.2 z.1) :=
   (hf.comp contDiff_fst).add ((hβ.comp contDiff_fst).smul contDiff_snd)
 
-/-- Pointwise `C^n` smoothness of the fixed-parameter map `relativeTranslate f β p`. -/
+/-- Pointwise $`C^n` smoothness of the fixed-parameter map {lean}`relativeTranslate f β p`. -/
 theorem contDiffAt_relativeTranslate {f : E → V} {β : E → ℝ} {n : ℕ∞ω} {x : E}
     (hf : ContDiffAt ℝ n f x) (hβ : ContDiffAt ℝ n β x) (p : V) :
     ContDiffAt ℝ n (relativeTranslate f β p) x :=
   hf.add (hβ.smul contDiffAt_const)
 
-/-- Global `C^n` smoothness of the fixed-parameter map `relativeTranslate f β p`. -/
+/-- Global $`C^n` smoothness of the fixed-parameter map {lean}`relativeTranslate f β p`. -/
 theorem contDiff_relativeTranslate {f : E → V} {β : E → ℝ} {n : ℕ∞ω}
     (hf : ContDiff ℝ n f) (hβ : ContDiff ℝ n β) (p : V) :
     ContDiff ℝ n (relativeTranslate f β p) :=
   hf.add (hβ.smul contDiff_const)
 
-/-- Total Fréchet derivative of `(x', p') ↦ relativeTranslate f β p' x'` at `(x, p)`. -/
+/-- Total Fréchet derivative of {lean}`fun (x', p') ↦ relativeTranslate f β p' x'` at $`(x, p)`. -/
 theorem hasFDerivAt_relativeTranslate_snd_fst {f : E → V} {β : E → ℝ}
     {Df : E →L[ℝ] V} {Dβ : E →L[ℝ] ℝ} {x : E} (hf : HasFDerivAt f Df x)
     (hβ : HasFDerivAt β Dβ x) (p : V) :
@@ -230,19 +246,19 @@ theorem hasFDerivAt_relativeTranslate_snd_fst {f : E → V} {β : E → ℝ}
   refine ContinuousLinearMap.ext fun ⟨u, q⟩ ↦ ?_
   simp [add_assoc, add_left_comm, add_comm]
 
-/-- Joint differentiability at `(x, p)` of `(x', p') ↦ relativeTranslate f β p' x'`. -/
+/-- Joint differentiability at $`(x, p)` of {lean}`fun (x', p') ↦ relativeTranslate f β p' x'`. -/
 theorem differentiableAt_relativeTranslate_snd_fst {f : E → V} {β : E → ℝ} {x : E}
     (hf : DifferentiableAt ℝ f x) (hβ : DifferentiableAt ℝ β x) (p : V) :
     DifferentiableAt ℝ (fun z : E × V ↦ relativeTranslate f β z.2 z.1) (x, p) :=
   (hasFDerivAt_relativeTranslate_snd_fst hf.hasFDerivAt hβ.hasFDerivAt p).differentiableAt
 
-/-- Global joint differentiability of `(x, p) ↦ relativeTranslate f β p x`. -/
+/-- Global joint differentiability of {lean}`fun (x, p) ↦ relativeTranslate f β p x`. -/
 theorem differentiable_relativeTranslate_snd_fst {f : E → V} {β : E → ℝ}
     (hf : Differentiable ℝ f) (hβ : Differentiable ℝ β) :
     Differentiable ℝ (fun z : E × V ↦ relativeTranslate f β z.2 z.1) :=
   fun ⟨x, p⟩ ↦ differentiableAt_relativeTranslate_snd_fst (hf x) (hβ x) p
 
-/-- Total Fréchet derivative of `(x', p') ↦ relativeTranslate f β p' x'` at `(x, p)` as a
+/-- Total Fréchet derivative of {lean}`fun (x', p') ↦ relativeTranslate f β p' x'` at $`(x, p)` as a
 continuous linear map. -/
 theorem fderiv_relativeTranslate_snd_fst {f : E → V} {β : E → ℝ} {x : E}
     (hf : DifferentiableAt ℝ f x) (hβ : DifferentiableAt ℝ β x) (p : V) :
@@ -252,7 +268,8 @@ theorem fderiv_relativeTranslate_snd_fst {f : E → V} {β : E → ℝ} {x : E}
         β x • ContinuousLinearMap.snd ℝ E V :=
   (hasFDerivAt_relativeTranslate_snd_fst hf.hasFDerivAt hβ.hasFDerivAt p).fderiv
 
-/-- Action of `fderiv ℝ (fun z : E × V ↦ relativeTranslate f β z.2 z.1) (x, p)` on `(u, q)`. -/
+/-- Action of {lean}`fderiv ℝ (fun z : E × V ↦ relativeTranslate f β z.2 z.1) (x, p)` on $`(u, q)`.
+-/
 theorem fderiv_relativeTranslate_snd_fst_apply {f : E → V} {β : E → ℝ} {x : E}
     (hf : DifferentiableAt ℝ f x) (hβ : DifferentiableAt ℝ β x) (p : V) (u : E) (q : V) :
     fderiv ℝ (fun z : E × V ↦ relativeTranslate f β z.2 z.1) (x, p) (u, q) =
@@ -260,50 +277,53 @@ theorem fderiv_relativeTranslate_snd_fst_apply {f : E → V} {β : E → ℝ} {x
   rw [fderiv_relativeTranslate_snd_fst hf hβ p]
   simp [add_assoc]
 
-/-- When the cutoff `β` is differentiable at `x`, `relativeTranslate f β p` is differentiable at
-`x` if and only if `f` is differentiable at `x`. -/
+/-- When the cutoff {lean}`β` is differentiable at {lean}`x`, {lean}`relativeTranslate f β p` is
+differentiable at {lean}`x` if and only if {lean}`f` is differentiable at {lean}`x`. -/
 theorem differentiableAt_relativeTranslate_iff {f : E → V} {β : E → ℝ} {x : E}
     (hβ : DifferentiableAt ℝ β x) (p : V) :
     DifferentiableAt ℝ (relativeTranslate f β p) x ↔ DifferentiableAt ℝ f x := by
   rw [relativeTranslate_def, (hβ.smul_const p).fun_add_iff_left]
 
-/-- Pointwise differentiability of the fixed-parameter slice `relativeTranslate f β p` at `x`. -/
+/-- Pointwise differentiability of the fixed-parameter slice {lean}`relativeTranslate f β p` at
+{lean}`x`. -/
 theorem differentiableAt_relativeTranslate {f : E → V} {β : E → ℝ} {x : E}
     (hf : DifferentiableAt ℝ f x) (hβ : DifferentiableAt ℝ β x) (p : V) :
     DifferentiableAt ℝ (relativeTranslate f β p) x :=
   (differentiableAt_relativeTranslate_iff hβ p).2 hf
 
-/-- Global differentiability of the fixed-parameter slice `relativeTranslate f β p`. -/
+/-- Global differentiability of the fixed-parameter slice {lean}`relativeTranslate f β p`. -/
 theorem differentiable_relativeTranslate {f : E → V} {β : E → ℝ}
     (hf : Differentiable ℝ f) (hβ : Differentiable ℝ β) (p : V) :
     Differentiable ℝ (relativeTranslate f β p) :=
   fun x ↦ differentiableAt_relativeTranslate (hf x) (hβ x) p
 
-/-- Fréchet derivative of the fixed-parameter slice `relativeTranslate f β p` at `x`. -/
+/-- Fréchet derivative of the fixed-parameter slice {lean}`relativeTranslate f β p` at {lean}`x`. -/
 theorem hasFDerivAt_relativeTranslate {f : E → V} {β : E → ℝ}
     {Df : E →L[ℝ] V} {Dβ : E →L[ℝ] ℝ} {x : E}
     (hf : HasFDerivAt f Df x) (hβ : HasFDerivAt β Dβ x) (p : V) :
     HasFDerivAt (relativeTranslate f β p) (Df + Dβ.smulRight p) x :=
   hf.add (hβ.smul_const p)
 
-/-- Fréchet derivative of the fixed-parameter slice `relativeTranslate f β p` at `x` as a
-continuous linear map. -/
+/-- Fréchet derivative of the fixed-parameter slice {lean}`relativeTranslate f β p` at {lean}`x` as
+a continuous linear map. -/
 theorem fderiv_relativeTranslate {f : E → V} {β : E → ℝ} {x : E}
     (hf : DifferentiableAt ℝ f x) (hβ : DifferentiableAt ℝ β x) (p : V) :
     fderiv ℝ (relativeTranslate f β p) x =
       fderiv ℝ f x + (fderiv ℝ β x).smulRight p :=
   (hasFDerivAt_relativeTranslate hf.hasFDerivAt hβ.hasFDerivAt p).fderiv
 
-/-- At a point `x` where `β` has zero Fréchet derivative, if `f` has Fréchet derivative `Df` at
-`x`, then `relativeTranslate f β p` also has Fréchet derivative `Df` at `x`. -/
+/-- At a point {lean}`x` where {lean}`β` has zero Fréchet derivative, if {lean}`f` has Fréchet
+derivative {lean}`Df` at {lean}`x`, then {lean}`relativeTranslate f β p` also has Fréchet derivative
+{lean}`Df` at {lean}`x`. -/
 theorem hasFDerivAt_relativeTranslate_of_hasFDerivAt_zero {f : E → V} {β : E → ℝ}
     {Df : E →L[ℝ] V} {x : E} (hf : HasFDerivAt f Df x) (hβ : HasFDerivAt β (0 : E →L[ℝ] ℝ) x)
     (p : V) :
     HasFDerivAt (relativeTranslate f β p) Df x := by
   simpa using hasFDerivAt_relativeTranslate hf hβ p
 
-/-- At a point `x` where `β` has zero Fréchet derivative, the Fréchet derivative of
-`relativeTranslate f β p` equals `fderiv ℝ f x` (without assuming `f` is differentiable at `x`). -/
+/-- At a point {lean}`x` where {lean}`β` has zero Fréchet derivative, the Fréchet derivative of
+{lean}`relativeTranslate f β p` equals {lean}`fderiv ℝ f x` (without assuming {lean}`f` is
+differentiable at {lean}`x`). -/
 theorem fderiv_relativeTranslate_of_hasFDerivAt_zero {f : E → V} {β : E → ℝ} {x : E}
     (hβ : HasFDerivAt β (0 : E →L[ℝ] ℝ) x) (p : V) :
     fderiv ℝ (relativeTranslate f β p) x = fderiv ℝ f x := by
@@ -313,9 +333,10 @@ theorem fderiv_relativeTranslate_of_hasFDerivAt_zero {f : E → V} {β : E → �
       mt (differentiableAt_relativeTranslate_iff hβ.differentiableAt p).1 hf
     rw [fderiv_zero_of_not_differentiableAt hnot, fderiv_zero_of_not_differentiableAt hf]
 
-/-- At a zero `x` of `β` where `β` also has zero Fréchet derivative, if `f` has Fréchet derivative
-`Df` at `x`, then `(x', p') ↦ relativeTranslate f β p' x'` has Fréchet derivative `Df.comp fst` at
-`(x, p)`. -/
+/-- At a zero {lean}`x` of {lean}`β` where {lean}`β` also has zero Fréchet derivative, if {lean}`f`
+has Fréchet derivative {lean}`Df` at {lean}`x`, then
+{lean}`fun (x', p') ↦ relativeTranslate f β p' x'` has Fréchet derivative
+$`Df \circ \operatorname{fst}` at $`(x, p)`. -/
 theorem hasFDerivAt_relativeTranslate_snd_fst_of_hasFDerivAt_zero_of_eq_zero
     {f : E → V} {β : E → ℝ} {Df : E →L[ℝ] V} {x : E}
     (hf : HasFDerivAt f Df x) (hβ : HasFDerivAt β (0 : E →L[ℝ] ℝ) x) (hx : β x = 0) (p : V) :
@@ -323,9 +344,11 @@ theorem hasFDerivAt_relativeTranslate_snd_fst_of_hasFDerivAt_zero_of_eq_zero
       (Df.comp (ContinuousLinearMap.fst ℝ E V)) (x, p) := by
   simpa [hx] using hasFDerivAt_relativeTranslate_snd_fst hf hβ p
 
-/-- At a zero `x` of `β` where `β` also has zero Fréchet derivative, the joint Fréchet derivative
-of `(x', p') ↦ relativeTranslate f β p' x'` at `(x, p)` kills the parameter variation and reduces
-to `(fderiv ℝ f x).comp fst` (without assuming `f` is differentiable at `x`). -/
+/-- At a zero {lean}`x` of {lean}`β` where {lean}`β` also has zero Fréchet derivative, the joint
+Fréchet derivative of {lean}`fun (x', p') ↦ relativeTranslate f β p' x'` at $`(x, p)` kills the
+parameter variation and reduces to
+$`\operatorname{fderiv}(\mathbb{R}, f, x) \circ \operatorname{fst}` (without assuming {lean}`f` is
+differentiable at {lean}`x`). -/
 theorem fderiv_relativeTranslate_snd_fst_of_hasFDerivAt_zero_of_eq_zero
     {f : E → V} {β : E → ℝ} {x : E}
     (hβ : HasFDerivAt β (0 : E →L[ℝ] ℝ) x) (hx : β x = 0) (p : V) :
@@ -340,8 +363,9 @@ theorem fderiv_relativeTranslate_snd_fst_of_hasFDerivAt_zero_of_eq_zero
     rw [fderiv_zero_of_not_differentiableAt hnot, fderiv_zero_of_not_differentiableAt hf,
       ContinuousLinearMap.zero_comp]
 
-/-- At a zero `x` of a locally nonnegative differentiable cutoff `β`, the Fréchet derivative of
-`relativeTranslate f β p` equals `fderiv ℝ f x` (without assuming `f` is differentiable at `x`). -/
+/-- At a zero {lean}`x` of a locally nonnegative differentiable cutoff {lean}`β`, the Fréchet
+derivative of {lean}`relativeTranslate f β p` equals {lean}`fderiv ℝ f x` (without assuming
+{lean}`f` is differentiable at {lean}`x`). -/
 theorem fderiv_relativeTranslate_of_eventually_nonneg_of_eq_zero {f : E → V} {β : E → ℝ} {x : E}
     (hβ : DifferentiableAt ℝ β x)
     (hnonneg : ∀ᶠ y in 𝓝 x, 0 ≤ β y) (hx : β x = 0) (p : V) :
@@ -349,10 +373,12 @@ theorem fderiv_relativeTranslate_of_eventually_nonneg_of_eq_zero {f : E → V} {
   have hmin : IsLocalMin β x := hnonneg.mono fun _ hy ↦ by rwa [hx]
   exact fderiv_relativeTranslate_of_hasFDerivAt_zero (hmin.fderiv_eq_zero ▸ hβ.hasFDerivAt) p
 
-/-- **Uniform `C^k` norm control on compact sets (localized form).** If `β : E → ℝ` is `C^n` on an
-open neighbourhood `s` of a compact set `K ⊆ E`, then for any `f : E → V` (requiring no regularity
-on `f`) and any integer order `k ≤ n`, there is a constant `B ≥ 0` such that all iterated
-derivatives of `relativeTranslate f β p - f` of order `i ≤ k` on `K` are bounded by `B * ‖p‖`. -/
+/-- *Uniform $`C^k` norm control on compact sets (localized form).* If $`\beta : E \to \mathbb{R}`
+is $`C^n` on an open neighbourhood {lean}`s` of a compact set $`K \subseteq E`, then for any
+$`f : E \to V` (requiring no regularity on {lean}`f`) and any integer order $`k \le n`, there is a
+constant $`B \ge 0` such that all iterated derivatives of
+$`\operatorname{relativeTranslate}(f, \beta, p) - f` of order $`i \le k` on {lean}`K` are bounded by
+$`B \cdot \|p\|`. -/
 theorem exists_norm_iteratedFDeriv_relativeTranslate_sub_le_of_isOpen (f : E → V)
     {β : E → ℝ} {s K : Set E} {n : ℕ∞ω} {k : ℕ}
     (hβ : ContDiffOn ℝ n β s) (hs : IsOpen s) (hK : IsCompact K) (hKs : K ⊆ s)
@@ -374,9 +400,10 @@ theorem exists_norm_iteratedFDeriv_relativeTranslate_sub_le_of_isOpen (f : E →
   rw [ContinuousLinearMap.norm_toSpanSingleton, mul_comm]
   exact mul_le_mul_of_nonneg_right (hB i hi x hxK) (norm_nonneg p)
 
-/-- **Uniform `C^k` norm control on compact sets.** For any `f : E → V`, a `C^n` cutoff `β : E → ℝ`,
-and a compact set `K ⊆ E`, small parameters `p : V` yield arbitrarily `C^k`-small perturbations
-`relativeTranslate f β p - f` on `K` for every finite `k ≤ n`. -/
+/-- *Uniform $`C^k` norm control on compact sets.* For any $`f : E \to V`, a $`C^n` cutoff
+$`\beta : E \to \mathbb{R}`, and a compact set $`K \subseteq E`, small parameters $`p : V` yield
+arbitrarily $`C^k`-small perturbations $`\operatorname{relativeTranslate}(f, \beta, p) - f` on
+{lean}`K` for every finite $`k \le n`. -/
 theorem exists_norm_iteratedFDeriv_relativeTranslate_sub_le (f : E → V)
     {β : E → ℝ} {K : Set E} {n : ℕ∞ω} {k : ℕ}
     (hβ : ContDiff ℝ n β) (hK : IsCompact K) (hk : (k : ℕ∞ω) ≤ n) :
@@ -394,12 +421,12 @@ variable {E W V : Type*}
   [NormedAddCommGroup W] [NormedSpace ℝ W]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **Universal transversality criterion for `relativeTranslate`.** Suppose `f : E → V` and
-`β : E → ℝ` are differentiable at `x`, `j : W → V` is differentiable at `y`, and `fderiv ℝ β x = 0`
-whenever `β x = 0`. Then the total Fréchet derivative of
-`incidenceEquation (fun z : E × V ↦ relativeTranslate f β z.2 z.1) j` at `((x, y), p)` is
-surjective if and only if `(fderiv ℝ f x).coprod (-fderiv ℝ j y)` is surjective whenever
-`β x = 0`. -/
+/-- *Universal transversality criterion for {name}`relativeTranslate`.* Suppose $`f : E \to V` and
+$`\beta : E \to \mathbb{R}` are differentiable at {lean}`x`, $`j : W \to V` is differentiable at
+{lean}`y`, and {lean}`fderiv ℝ β x = 0` whenever {lean}`β x = 0`. Then the total Fréchet derivative
+of {lean}`incidenceEquation (fun z : E × V ↦ relativeTranslate f β z.2 z.1) j` at $`((x, y), p)` is
+surjective if and only if {lean}`(fderiv ℝ f x).coprod (-fderiv ℝ j y)` is surjective whenever
+{lean}`β x = 0`. -/
 theorem surjective_fderiv_incidenceEquation_relativeTranslate_iff
     {f : E → V} {β : E → ℝ} {j : W → V} {x : E} {y : W} {p : V}
     (hf : DifferentiableAt ℝ f x) (hβ : DifferentiableAt ℝ β x) (hj : DifferentiableAt ℝ j y)
@@ -437,11 +464,12 @@ variable {E V W : Type*}
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
 
-/-- **Generic relative perturbations on a subset `U` (measure form).** For `C^n` data along the
-incidence locus inside `U ⊆ (E × W) × V` above the Morse--Sard threshold
-`finrank ℝ E + finrank ℝ W - finrank ℝ V + 1 ≤ n`, if `fderiv ℝ β` vanishes and `f` is already
-transverse to `j` at incidence points in `U` where `β` vanishes, then the parameters `p : V` failing
-regularity on `U` have additive Haar measure zero. -/
+/-- *Generic relative perturbations on a subset {lean}`U` (measure form).* For $`C^n` data along the
+incidence locus inside $`U \subseteq (E \times W) \times V` above the Morse--Sard threshold
+{lean}`finrank ℝ E + finrank ℝ W - finrank ℝ V + 1 ≤ n`, if {lean}`fderiv ℝ β` vanishes and
+{lean}`f` is already transverse to {lean}`j` at incidence points in {lean}`U` where {lean}`β`
+vanishes, then the parameters $`p : V` failing regularity on {lean}`U` have additive Haar measure
+zero. -/
 theorem addHaar_setOf_not_isRegularIncidenceParameterOn_relativeTranslate_eq_zero
     [MeasurableSpace V] [BorelSpace V] (μ : Measure V) [IsAddHaarMeasure μ]
     {f : E → V} {β : E → ℝ} {j : W → V} {U : Set ((E × W) × V)} {n : ℕ∞ω}
@@ -467,8 +495,8 @@ theorem addHaar_setOf_not_isRegularIncidenceParameterOn_relativeTranslate_eq_zer
       fun h0 ↦ hβ0 _ hzU h0 (by rwa [relativeTranslate_apply_of_eq_zero p h0] at hEq)).2
       fun h0 ↦ hgood _ hzU h0 (by rwa [relativeTranslate_apply_of_eq_zero p h0] at hEq)
 
-/-- Almost every parameter `p : V` for additive Haar measure is a regular incidence parameter on
-`U` for `relativeTranslate f β` against `j`. -/
+/-- Almost every parameter $`p : V` for additive Haar measure is a regular incidence parameter on
+{lean}`U` for {lean}`relativeTranslate f β` against {lean}`j`. -/
 theorem ae_isRegularIncidenceParameterOn_relativeTranslate
     [MeasurableSpace V] [BorelSpace V] (μ : Measure V) [IsAddHaarMeasure μ]
     {f : E → V} {β : E → ℝ} {j : W → V} {U : Set ((E × W) × V)} {n : ℕ∞ω}
@@ -485,8 +513,8 @@ theorem ae_isRegularIncidenceParameterOn_relativeTranslate
     addHaar_setOf_not_isRegularIncidenceParameterOn_relativeTranslate_eq_zero μ
       hf hβ hj hβ0 hgood hn
 
-/-- The parameters `p : V` that are regular on `U` for `relativeTranslate f β` against `j` are
-dense in `V` (needing no measurable space on `V`). -/
+/-- The parameters $`p : V` that are regular on {lean}`U` for {lean}`relativeTranslate f β` against
+{lean}`j` are dense in {lean}`V` (needing no measurable space on {lean}`V`). -/
 theorem dense_setOf_isRegularIncidenceParameterOn_relativeTranslate
     {f : E → V} {β : E → ℝ} {j : W → V} {U : Set ((E × W) × V)} {n : ℕ∞ω}
     (hf : ∀ z ∈ U, relativeTranslate f β z.2 z.1.1 = j z.1.2 → ContDiffAt ℝ n f z.1.1)
@@ -502,11 +530,11 @@ theorem dense_setOf_isRegularIncidenceParameterOn_relativeTranslate
   exact Measure.dense_of_ae (μ := (addHaar : Measure V))
     (ae_isRegularIncidenceParameterOn_relativeTranslate addHaar hf hβ hj hβ0 hgood hn)
 
-/-- **Generic relative perturbations (global `C^n` measure form).** For `C^n` maps `f`, `β`, and
-`j` with `0 ≤ β` satisfying the Morse--Sard threshold
-`finrank ℝ E + finrank ℝ W - finrank ℝ V + 1 ≤ n`, if `f` is transverse to `j` whenever `β x = 0`
-and `f x = j y`, then the parameters `p : V` failing incidence regularity for
-`relativeTranslate f β` against `j` have additive Haar measure zero. -/
+/-- *Generic relative perturbations (global $`C^n` measure form).* For $`C^n` maps {lean}`f`,
+{lean}`β`, and {lean}`j` with $`0 \le \beta` satisfying the Morse--Sard threshold
+{lean}`finrank ℝ E + finrank ℝ W - finrank ℝ V + 1 ≤ n`, if {lean}`f` is transverse to {lean}`j`
+whenever $`\beta x = 0` and $`f(x) = j(y)`, then the parameters $`p : V` failing incidence
+regularity for {lean}`relativeTranslate f β` against {lean}`j` have additive Haar measure zero. -/
 theorem addHaar_setOf_not_isRegularIncidenceParameter_relativeTranslate_eq_zero
     [MeasurableSpace V] [BorelSpace V] (μ : Measure V) [IsAddHaarMeasure μ]
     {f : E → V} {β : E → ℝ} {j : W → V} {n : ℕ∞ω}
@@ -523,8 +551,8 @@ theorem addHaar_setOf_not_isRegularIncidenceParameter_relativeTranslate_eq_zero
       (fun z _ h0 _ ↦ IsLocalMin.fderiv_eq_zero (Eventually.of_forall fun y ↦ h0.symm ▸ hnonneg y))
       (fun z _ ↦ hgood z.1.1 z.1.2) hn
 
-/-- Almost every parameter `p : V` for additive Haar measure makes `relativeTranslate f β p`
-transverse to `j`. -/
+/-- Almost every parameter $`p : V` for additive Haar measure makes
+$`\operatorname{relativeTranslate}(f, \beta, p)` transverse to {lean}`j`. -/
 theorem ae_isRegularIncidenceParameter_relativeTranslate
     [MeasurableSpace V] [BorelSpace V] (μ : Measure V) [IsAddHaarMeasure μ]
     {f : E → V} {β : E → ℝ} {j : W → V} {n : ℕ∞ω}
@@ -539,8 +567,8 @@ theorem ae_isRegularIncidenceParameter_relativeTranslate
     addHaar_setOf_not_isRegularIncidenceParameter_relativeTranslate_eq_zero μ
       hf hβ hj hnonneg hgood hn
 
-/-- The parameters `p : V` making `relativeTranslate f β p` transverse to `j` are dense in `V`
-(needing no measurable space on `V`). -/
+/-- The parameters $`p : V` making $`\operatorname{relativeTranslate}(f, \beta, p)` transverse to
+{lean}`j` are dense in {lean}`V` (needing no measurable space on {lean}`V`). -/
 theorem dense_setOf_isRegularIncidenceParameter_relativeTranslate
     {f : E → V} {β : E → ℝ} {j : W → V} {n : ℕ∞ω}
     (hf : ContDiff ℝ n f) (hβ : ContDiff ℝ n β) (hj : ContDiff ℝ n j)
@@ -566,10 +594,10 @@ variable {ι V : Type*} [Countable ι]
   [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace ℝ (E i)] [∀ i, FiniteDimensional ℝ (E i)]
   [∀ i, NormedAddCommGroup (W i)] [∀ i, NormedSpace ℝ (W i)] [∀ i, FiniteDimensional ℝ (W i)]
 
-/-- **Simultaneous generic relative perturbations on subsets `U i` (almost-everywhere form).**
-For a countable family of incidence problems `(f i, β i, j i, U i)` sharing the parameter space `V`,
-almost every `p : V` (for additive Haar measure) is simultaneously regular on `U i` for
-`relativeTranslate (f i) (β i)` against `j i` for all `i : ι`. -/
+/-- *Simultaneous generic relative perturbations on subsets $`U(i)` (almost-everywhere form).* For a
+countable family of incidence problems $`(f i, \beta i, j i, U i)` sharing the parameter space
+{lean}`V`, almost every $`p : V` (for additive Haar measure) is simultaneously regular on $`U(i)`
+for $`\operatorname{relativeTranslate}(f(i), \beta(i))` against $`j(i)` for all $`i : \iota`. -/
 theorem ae_forall_isRegularIncidenceParameterOn_relativeTranslate
     [MeasurableSpace V] [BorelSpace V] (μ : Measure V) [IsAddHaarMeasure μ]
     {f : ∀ i, E i → V} {β : ∀ i, E i → ℝ} {j : ∀ i, W i → V}
@@ -590,8 +618,10 @@ theorem ae_forall_isRegularIncidenceParameterOn_relativeTranslate
     ae_isRegularIncidenceParameterOn_relativeTranslate μ
       (hf i) (hβ i) (hj i) (hβ0 i) (hgood i) (hn i)
 
-/-- Parameters `p : V` simultaneously regular on `U i` for `relativeTranslate (f i) (β i)` against
-`j i` across a countable family are dense in `V` (needing no measurable space on `V`). -/
+/-- Parameters $`p : V` simultaneously regular on $`U(i)` for
+$`\operatorname{relativeTranslate}(f(i), \beta(i))` against $`j(i)` across a countable family are
+dense in {lean}`V` (needing no measurable space on {lean}`V`).
+-/
 theorem dense_setOf_forall_isRegularIncidenceParameterOn_relativeTranslate
     {f : ∀ i, E i → V} {β : ∀ i, E i → ℝ} {j : ∀ i, W i → V}
     {U : ∀ i, Set ((E i × W i) × V)} {n : ι → ℕ∞ω}
@@ -611,10 +641,11 @@ theorem dense_setOf_forall_isRegularIncidenceParameterOn_relativeTranslate
   exact Measure.dense_of_ae (μ := (addHaar : Measure V))
     (ae_forall_isRegularIncidenceParameterOn_relativeTranslate addHaar hf hβ hj hβ0 hgood hn)
 
-/-- **Simultaneous small localized relative perturbations.** Under the hypotheses of
-`TauCeti.dense_setOf_forall_isRegularIncidenceParameterOn_relativeTranslate`, if each cutoff `β i`
-vanishes on `C i ⊆ E i`, then for every `r > 0` there exists `p : V` with `‖p‖ < r` that is
-simultaneously regular on `U i` for all `i` and leaves each `f i` unchanged on `C i`. -/
+/-- *Simultaneous small localized relative perturbations.* Under the hypotheses of
+{name}`TauCeti.dense_setOf_forall_isRegularIncidenceParameterOn_relativeTranslate`, if each cutoff
+$`\beta i` vanishes on $`C i \subseteq E i`, then for every $`r > 0` there exists $`p : V` with
+$`\|p\| < r` that is simultaneously regular on $`U(i)` for all $`i` and leaves each $`f(i)`
+unchanged on $`C(i)`. -/
 theorem exists_forall_isRegularIncidenceParameterOn_relativeTranslate
     {f : ∀ i, E i → V} {β : ∀ i, E i → ℝ} {j : ∀ i, W i → V}
     {U : ∀ i, Set ((E i × W i) × V)} {C : ∀ i, Set (E i)} {n : ι → ℕ∞ω}
@@ -650,12 +681,13 @@ variable {ι E V : Type*} [Countable ι]
   {W : ι → Type*} [∀ i, NormedAddCommGroup (W i)] [∀ i, NormedSpace ℝ (W i)]
   [∀ i, FiniteDimensional ℝ (W i)]
 
-/-- **Simultaneous small relative perturbation against a countable family of maps (`C^n` form).**
-For a `C^n` map `f`, a nonnegative `C^k` cutoff `β` with zero set `C`, and a countable family of
-`C^{m i}` maps `j i : W i → V` satisfying
-`finrank ℝ E + finrank ℝ (W i) - finrank ℝ V + 1 ≤ min (min n k) (m i)`, if `f` is transverse on `C`
-to every `j i`, then there exist arbitrarily small parameters `‖p‖ < r` making
-`relativeTranslate f β p` simultaneously transverse to every `j i` while fixing `f` on `C`. -/
+/-- *Simultaneous small relative perturbation against a countable family of maps ($`C^n` form).* For
+a $`C^n` map {lean}`f`, a nonnegative $`C^k` cutoff {lean}`β` with zero set {lean}`C`, and a
+countable family of $`C^{m i}` maps $`j i : W i \to V` satisfying
+$`\operatorname{finrank}(\mathbb{R}, E) + \operatorname{finrank}(\mathbb{R}, W(i)) - \operatorname{finrank}(\mathbb{R}, V) + 1 \le \min(\min(n, k), m(i))`,
+if {lean}`f` is transverse on {lean}`C` to every $`j(i)`, then there exist arbitrarily small
+parameters $`\|p\| < r` making $`\operatorname{relativeTranslate}(f, \beta, p)` simultaneously
+transverse to every $`j(i)` while fixing {lean}`f` on {lean}`C`. -/
 theorem exists_forall_isRegularIncidenceParameter_relativeTranslate
     {f : E → V} {β : E → ℝ} {j : ∀ i, W i → V} {C : Set E} {n k : ℕ∞ω} {m : ι → ℕ∞ω}
     (hf : ContDiff ℝ n f) (hβ : ContDiff ℝ k β) (hj : ∀ i, ContDiff ℝ (m i) (j i))
@@ -683,14 +715,15 @@ theorem exists_forall_isRegularIncidenceParameter_relativeTranslate
   exact ⟨p, hpr, fun i ↦ isRegularIncidenceParameterOn_univ.1 (hpreg i),
     eqOn_relativeTranslate_of_eq_zero p fun x hx ↦ (hzero x).2 hx⟩
 
-/-- **Cutoff-free closed-set relative transversality (countable-family `C^n` form).** Given a
-closed subset `C ⊆ E` of a finite-dimensional real normed space, a `C^n` map `f : E → V`, and a
-countable family of `C^{m i}` maps `j i : W i → V` satisfying the Morse--Sard threshold
-`finrank ℝ E + finrank ℝ (W i) - finrank ℝ V + 1 ≤ min n (m i)` such that `f` is already transverse
-on `C` to each `j i`, there exists a smooth cutoff `β : E → ℝ` with `range β ⊆ Icc 0 1` and
-`{x | β x = 0} = C` such that for every `r > 0`, there is a parameter `p : V` with `‖p‖ < r` making
-`relativeTranslate f β p` simultaneously transverse to every `j i` while preserving both `f` and
-`fderiv ℝ f` on `C`. -/
+/-- *Cutoff-free closed-set relative transversality (countable-family $`C^n` form).* Given a closed
+subset $`C \subseteq E` of a finite-dimensional real normed space, a $`C^n` map $`f : E \to V`, and
+a countable family of $`C^{m i}` maps $`j i : W i \to V` satisfying the Morse--Sard threshold
+$`\operatorname{finrank}(\mathbb{R}, E) + \operatorname{finrank}(\mathbb{R}, W(i)) - \operatorname{finrank}(\mathbb{R}, V) + 1 \le \min(n, m(i))`
+such that {lean}`f` is already transverse on {lean}`C` to each $`j(i)`, there exists a smooth cutoff
+$`\beta : E \to \mathbb{R}` with {forward_lean}`range β ⊆ Icc 0 1` and
+$`\{x \mid \beta(x) = 0\} = C` such that for every $`r > 0`, there is a parameter $`p : V` with
+$`\|p\| < r` making $`\operatorname{relativeTranslate}(f, \beta, p)` simultaneously transverse to
+every $`j(i)` while preserving both {lean}`f` and {lean}`fderiv ℝ f` on {lean}`C`. -/
 theorem _root_.IsClosed.exists_forall_isRegularIncidenceParameter_relativeTranslate
     {C : Set E} (hC : IsClosed C) {f : E → V} {j : ∀ i, W i → V} {n : ℕ∞ω} {m : ι → ℕ∞ω}
     (hf : ContDiff ℝ n f) (hj : ∀ i, ContDiff ℝ (m i) (j i))
@@ -730,11 +763,12 @@ variable {E V W : Type*}
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
 
-/-- **Small relative perturbations (`C^n` form).** For a `C^n` map `f`, a nonnegative `C^k` cutoff
-`β` with zero set `C`, and a `C^m` map `j : W → V` satisfying the Morse--Sard threshold
-`finrank ℝ E + finrank ℝ W - finrank ℝ V + 1 ≤ min (min n k) m`, if `f` is already transverse to `j`
-on `C`, then for every `r > 0` there exists `p : V` with `‖p‖ < r` making
-`relativeTranslate f β p` transverse to `j` while fixing `f` on `C`. -/
+/-- *Small relative perturbations ($`C^n` form).* For a $`C^n` map {lean}`f`, a nonnegative $`C^k`
+cutoff {lean}`β` with zero set {lean}`C`, and a $`C^m` map $`j : W \to V` satisfying the Morse--Sard
+threshold {lean}`finrank ℝ E + finrank ℝ W - finrank ℝ V + 1 ≤ min (min n k) m`, if {lean}`f` is
+already transverse to {lean}`j` on {lean}`C`, then for every $`r > 0` there exists $`p : V` with
+$`\|p\| < r` making $`\operatorname{relativeTranslate}(f, \beta, p)` transverse to {lean}`j` while
+fixing {lean}`f` on {lean}`C`. -/
 theorem exists_isRegularIncidenceParameter_relativeTranslate
     {f : E → V} {β : E → ℝ} {j : W → V} {C : Set E} {n k m : ℕ∞ω}
     (hf : ContDiff ℝ n f) (hβ : ContDiff ℝ k β) (hj : ContDiff ℝ m j)
@@ -752,12 +786,13 @@ theorem exists_isRegularIncidenceParameter_relativeTranslate
       hf hβ (fun _ ↦ hj) hnonneg hzero (fun _ ↦ hgood) (fun _ ↦ hn) hr
   exact ⟨p, hpr, hpreg (), hpEq⟩
 
-/-- **Cutoff-free closed-set relative transversality (single-map `C^n` form).** If `C ⊆ E` is
-closed and `C^n` / `C^m` maps `f : E → V` and `j : W → V` satisfying the Morse--Sard threshold
-`finrank ℝ E + finrank ℝ W - finrank ℝ V + 1 ≤ min n m` are already transverse along `C`, then there
-exists a smooth cutoff `β : E → ℝ` with `range β ⊆ Icc 0 1` and `{x | β x = 0} = C` such that for
-every `r > 0`, some parameter `p : V` with `‖p‖ < r` makes `relativeTranslate f β p` transverse to
-`j` while preserving both `f` and `fderiv ℝ f` on `C`. -/
+/-- *Cutoff-free closed-set relative transversality (single-map $`C^n` form).* If $`C \subseteq E`
+is closed and $`C^n` / $`C^m` maps $`f : E \to V` and $`j : W \to V` satisfying the Morse--Sard
+threshold {lean}`finrank ℝ E + finrank ℝ W - finrank ℝ V + 1 ≤ min n m` are already transverse along
+{lean}`C`, then there exists a smooth cutoff $`\beta : E \to \mathbb{R}` with
+{forward_lean}`range β ⊆ Icc 0 1` and $`\{x \mid \beta(x) = 0\} = C` such that for every $`r > 0`,
+some parameter $`p : V` with $`\|p\| < r` makes $`\operatorname{relativeTranslate}(f, \beta, p)`
+transverse to {lean}`j` while preserving both {lean}`f` and {lean}`fderiv ℝ f` on {lean}`C`. -/
 theorem _root_.IsClosed.exists_isRegularIncidenceParameter_relativeTranslate
     {C : Set E} (hC : IsClosed C) {f : E → V} {j : W → V} {n m : ℕ∞ω}
     (hf : ContDiff ℝ n f) (hj : ContDiff ℝ m j)

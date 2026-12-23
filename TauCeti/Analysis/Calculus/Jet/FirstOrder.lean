@@ -8,28 +8,32 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 public import Mathlib.Analysis.Normed.Operator.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First-jet coordinate transformations
 
-The local first jet of a section with values in `F` is a pair in `F × (E →L[𝕜] F)`.
-Under a change of base coordinates `h` and a varying linear fibre map `g`, the section
-becomes `x ↦ g x (s (h x))`. Its value and derivative transform by
+The local first jet of a section with values in $`F` is a pair in $`F \times L` with $`L` the space
+of continuous $`\Bbbk`-linear maps from $`E` to $`F`. Under a change of base coordinates $`h` and a
+varying linear fibre map $`g`, the section becomes $`x \mapsto g(x)(s(h(x)))`. Its value and
+derivative transform by
 
-`(v, A) ↦ (g x v, (dg x).flip v + (g x).comp (A.comp (dh x)))`.
+$`(v, A) \mapsto \bigl(g(x)(v),\ w \mapsto dg(x)(w)(v) + g(x)(A(dh(x)(w)))\bigr)`.
 
-`ContinuousLinearMap.firstJetPullback` bundles this linear transformation. We prove its
-composition law, invertibility when the value and base maps are invertible, agreement with
-the derivative of an actual section, and smoothness for smoothly varying coefficients, both of
-the transformation itself as an operator (`ContDiffOn.firstJetPullback`, and
-`ContDiffWithinAt.firstJetPullback` at a point) and of transformed
-jets (`ContDiffOn.firstJetPullback_apply`). The open-set smoothness theorem applies to chart
-overlaps. These are local coordinate results, from which the first-jet bundle of a vector
-bundle is glued.
+{forward}`ContinuousLinearMap.firstJetPullback` bundles this linear transformation. We prove its
+composition law, invertibility when the value and base maps are invertible, agreement with the
+derivative of an actual section, and smoothness for smoothly varying coefficients, both of the
+transformation itself as an operator ({forward}`ContDiffOn.firstJetPullback`, and
+{forward}`ContDiffWithinAt.firstJetPullback` at a point) and of transformed jets
+({forward}`ContDiffOn.firstJetPullback_apply`). The open-set smoothness theorem applies to chart
+overlaps. These are local coordinate results, from which the first-jet bundle of a vector bundle is
+glued.
 
 ## References
 
-* Kolář, Michor and Slovák, *Natural Operations in Differential Geometry*,
+* Kolář, Michor and Slovák, _Natural Operations in Differential Geometry_,
   §§12.16–12.17, for first jets of vector bundles and their coordinate transformations.
 -/
 
@@ -51,8 +55,8 @@ variable {𝕜 E E' E'' F G H X : Type*} [NontriviallyNormedField 𝕜]
 
 namespace ContinuousLinearMap
 
-/-- The first-jet transformation with fibre map `a`, fibre derivative `b`, and
-base derivative `c`. The latter points from the new base coordinates to the old ones. -/
+/-- The first-jet transformation with fibre map {lean}`a`, fibre derivative {lean}`b`, and
+base derivative {lean}`c`. The latter points from the new base coordinates to the old ones. -/
 def firstJetPullback (a : F →L[𝕜] G) (b : E' →L[𝕜] F →L[𝕜] G) (c : E' →L[𝕜] E) :
     (F × (E →L[𝕜] F)) →L[𝕜] G × (E' →L[𝕜] G) :=
   (a.comp (fst 𝕜 F (E →L[𝕜] F))).prod
@@ -141,7 +145,7 @@ end ContinuousLinearMap
 namespace ContinuousLinearEquiv
 
 /-- The first-jet coordinate equivalence for invertible fibre and base maps.
-The off-diagonal coefficient `b` is arbitrary. -/
+The off-diagonal coefficient {lean}`b` is arbitrary. -/
 def firstJetPullback (a : F ≃L[𝕜] G) (b : E' →L[𝕜] F →L[𝕜] G) (c : E' ≃L[𝕜] E) :
     (F × (E →L[𝕜] F)) ≃L[𝕜] G × (E' →L[𝕜] G) :=
   a.skewProd (c.symm.arrowCongr a) b.flip

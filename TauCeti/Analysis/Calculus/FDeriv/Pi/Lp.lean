@@ -12,34 +12,40 @@ import Mathlib.Analysis.Calculus.FDeriv.Pi
 import Mathlib.Analysis.Calculus.FDeriv.WithLp
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompContinuousLinearEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Derivatives of coordinates on finite `L^p` products
+# Derivatives of coordinates on finite $`L^p` products
 
-The derivative of a coordinate of a function into a finite `L^p` product is the corresponding
-coordinate of its derivative (`DifferentiableAt.fderiv_piLp_apply`); likewise for curves
-(`HasDerivWithinAt.piLp_apply`). For a function on a product `G × H`, the derivative in the second
-variable of a coordinate is that coordinate of the joint derivative in the directions `(0, v)`
-(`DifferentiableAt.fderiv_slice_snd_piLp_apply`).
+The derivative of a coordinate of a function into a finite $`L^p` product is the corresponding
+coordinate of its derivative ({forward}`DifferentiableAt.fderiv_piLp_apply`); likewise for curves
+({forward}`HasDerivWithinAt.piLp_apply`). For a function on a product $`G \times H`, the derivative
+in the second variable of a coordinate is that coordinate of the joint derivative in the directions
+$`(0, v)` ({forward}`DifferentiableAt.fderiv_slice_snd_piLp_apply`).
 
-Freezing all but one coordinate of a scalar function on `PiLp 2 E` gives a function on
+Freezing all but one coordinate of a scalar function on {forward_lean}`PiLp 2 E` gives a function on
 that factor. At a differentiability point, its derivative norm equals the norm of the
 corresponding coordinate of the full gradient. The squared coordinate norms therefore add
 up to the squared norm of the full derivative, as required in product energy estimates.
 
-Conversely, a function `f` on a factor `E i`, precomposed with the coordinate projection
-`PiLp.proj p E i`, has a derivative of the same operator norm as `f`
-(`PiLp.norm_fderiv_comp_proj`). The derivative of `f ∘ PiLp.proj p E i` at `x` is
-`(fderiv f (x i)).comp (PiLp.proj p E i)`; the projection has norm at most one, and the inclusion
-`PiLp.single p i` preserves norms, so neither side bounds the other strictly. When `f` is not
-differentiable at `x i`, neither is `f ∘ PiLp.proj p E i` at `x`, since `f` is its restriction to
-the affine coordinate slice through `x` obtained by varying the `i`-th coordinate, and both
-derivatives are zero. This lifts the derivative energy of a test function on a factor to the
-product unchanged.
+Conversely, a function $`f` on a factor $`E(i)`, precomposed with the coordinate projection
+{name}`PiLp.proj` applied to $`p`, $`E` and $`i`, has a derivative of the same operator norm as $`f`
+({forward}`PiLp.norm_fderiv_comp_proj`). Writing $`\pi_i` for {name}`PiLp.proj` applied to $`p`,
+$`E` and $`i`, the derivative of $`f \circ \pi_i` at $`x` is $`Df(x(i)) \circ \pi_i`; the
+projection has norm at most one, and the inclusion
+{name}`PiLp.single` applied to $`p` and $`i` preserves norms, so neither side bounds the other
+strictly. When $`f` is not differentiable at $`x(i)`, neither is the composition of $`f` with
+{name}`PiLp.proj` applied to $`p`, $`E` and $`i` at $`x`, since $`f` is its restriction to the
+affine coordinate slice through $`x` obtained by varying the $`i`-th coordinate, and both
+derivatives are zero. This lifts the derivative energy of a test function on a factor to the product
+unchanged.
 
 On Euclidean space, the second derivative of a function read through the coordinates
-`WithLp.ofLp`, along two directions, is the second derivative of the function on `ι → ℝ` along
-the coordinates of these directions (`TauCeti.iteratedFDeriv_two_comp_ofLp_apply`).
+{name}`WithLp.ofLp`, along two directions, is the second derivative of the function on
+$`\iota \to \mathbb{R}` along the coordinates of these directions
+({forward}`TauCeti.iteratedFDeriv_two_comp_ofLp_apply`).
 -/
 
 public section
@@ -54,7 +60,7 @@ variable {𝕜 ι H : Type*} {E : ι → Type*} [NontriviallyNormedField 𝕜] [
   [NormedAddCommGroup H] [NormedSpace 𝕜 H] [∀ i, NormedAddCommGroup (E i)]
   [∀ i, NormedSpace 𝕜 (E i)] {p : ENNReal} [Fact (1 ≤ p)] {f : H → PiLp p E} {y : H}
 
-/-- The partial derivatives of a coordinate of a function into a finite `L^p` product, at a
+/-- The partial derivatives of a coordinate of a function into a finite $`L^p` product, at a
 point where the function is differentiable, are the coordinates of its partial derivatives. -/
 theorem DifferentiableAt.fderiv_piLp_apply (hf : DifferentiableAt 𝕜 f y) (i : ι) (v : H) :
     fderiv 𝕜 (fun x ↦ f x i) y v = fderiv 𝕜 f y v i := by
@@ -62,11 +68,13 @@ theorem DifferentiableAt.fderiv_piLp_apply (hf : DifferentiableAt 𝕜 f y) (i :
     hf.hasFDerivAt.hasFDerivWithinAt i)).fderiv]
   rfl
 
-/-- A coordinate of a curve in a finite `L^p` product has the corresponding coordinate of the
-velocity as derivative. The factors are indexed by `Fin n`: stating `HasDerivWithinAt` needs
-`ContinuousSMul 𝕜 (PiLp p F)`, which Mathlib provides only for a `Fintype` index, and a
-`Fintype` hypothesis used only through this `Prop`-valued instance is rejected by the
-`unusedFintypeInType` linter. -/
+/-- A coordinate of a curve in a finite $`L^p` product has the corresponding coordinate of the
+velocity as derivative. The factors are indexed by {lean}`Fin n`: stating {name}`HasDerivWithinAt`
+needs {lean}`ContinuousSMul 𝕜 (PiLp p F)`, which Mathlib provides only for a {name}`Fintype` index,
+and a {name}`Fintype` hypothesis used only through this {lean}`Prop`-valued instance is rejected by
+the
+{name (full := Mathlib.Linter.UnusedInstancesInType.linter.unusedFintypeInType)}`unusedFintypeInType`
+linter. -/
 theorem HasDerivWithinAt.piLp_apply {n : ℕ} {F : Fin n → Type*} [∀ i, NormedAddCommGroup (F i)]
     [∀ i, NormedSpace 𝕜 (F i)] {c : 𝕜 → PiLp p F} {c' : PiLp p F} {s : Set 𝕜} {t : 𝕜}
     (hc : HasDerivWithinAt c c' s t) (i : Fin n) :
@@ -82,8 +90,8 @@ variable {𝕜 ι G H : Type*} {E : ι → Type*} [NontriviallyNormedField 𝕜]
   [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace 𝕜 (E i)] {p : ENNReal} [Fact (1 ≤ p)]
 
 /-- The partial derivatives in the second variable of a coordinate of a function on a product
-into a finite `L^p` product, at a point where the function is differentiable, are the coordinates
-of its joint derivative in the directions `(0, v)`. -/
+into a finite $`L^p` product, at a point where the function is differentiable, are the coordinates
+of its joint derivative in the directions $`(0, v)`. -/
 theorem DifferentiableAt.fderiv_slice_snd_piLp_apply {f : G × H → PiLp p E} {q : G × H}
     (hf : DifferentiableAt 𝕜 f q) (i : ι) (v : H) :
     fderiv 𝕜 (fun y ↦ f (q.1, y) i) q.2 v = fderiv 𝕜 f q (0, v) i := by
@@ -103,8 +111,9 @@ variable {𝕜 ι F : Type*} [NontriviallyNormedField 𝕜] [Fintype ι] {E : ι
   [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace 𝕜 (E i)]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- Precomposing a function on a factor `E i` of a finite `L^p` product with the coordinate
-projection `PiLp.proj p E i` preserves the norm of its derivative at every point. -/
+/-- Precomposing a function on a factor {lean}`E i` of a finite $`L^p` product with the coordinate
+projection {name}`PiLp.proj` applied to $`p`, $`E` and $`i` preserves the norm of its derivative at
+every point. -/
 theorem norm_fderiv_comp_proj (i : ι) (f : E i → F) (x : PiLp p E) :
     ‖fderiv 𝕜 (fun y : PiLp p E ↦ f ((PiLp.proj p E i : PiLp p E →L[𝕜] E i) y)) x‖ =
       ‖fderiv 𝕜 f (x i)‖ := by
@@ -182,8 +191,9 @@ namespace TauCeti
 variable {ι F : Type*} [Fintype ι] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 /-- The second derivative of a function on Euclidean space, read through the coordinates
-`WithLp.ofLp`, along two directions `v` and `w` is the second derivative of the function on
-`ι → ℝ` along `v.ofLp` and `w.ofLp`. No differentiability is needed. -/
+{name}`WithLp.ofLp`, along two directions {lean}`v` and {lean}`w` is the second derivative of the
+function on $`\iota \to \mathbb{R}` along {lean}`v.ofLp` and {lean}`w.ofLp`. No differentiability is
+needed. -/
 theorem iteratedFDeriv_two_comp_ofLp_apply (f : (ι → ℝ) → F) (x v w : EuclideanSpace ℝ ι) :
     iteratedFDeriv ℝ 2 (fun x : EuclideanSpace ℝ ι ↦ f x.ofLp) x ![v, w] =
       fderiv ℝ (fderiv ℝ f) x.ofLp v.ofLp w.ofLp := by

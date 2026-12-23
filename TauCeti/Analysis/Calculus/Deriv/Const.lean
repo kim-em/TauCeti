@@ -7,28 +7,32 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import TauCeti.Analysis.Calculus.FDeriv.Const
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vanishing derivatives of locally constant functions
 
-A function from `ℝ` to a normed space that is constant on `[b, ∞)` has vanishing (total)
-derivative on `[b, ∞)`; one that is constant on `(-∞, a]` and on `[b, ∞)` has vanishing
-derivative at every point outside `(a, b)`; one that is constant on the interval between two
-distinct points has vanishing derivative on that closed interval, all with no regularity
-assumption. Similarly, a function on `X × 𝕜` that is independent of the last coordinate near a
-point has zero derivative in that coordinate there.
+A function from $`\mathbb{R}` to a normed space that is constant on $`[b, \infty)` has vanishing
+(total) derivative on $`[b, \infty)`; one that is constant on $`(-\infty, a]` and on $`[b, \infty)`
+has vanishing derivative at every point outside $`(a, b)`; one that is constant on the interval
+between two distinct points has vanishing derivative on that closed interval, all with no regularity
+assumption. Similarly, a function on $`X \times \mathbb{k}` that is independent of the last
+coordinate near a point has zero derivative in that coordinate there.
 
 ## Main results
 
-* `HasDerivAt.eq_zero_of_eventually_const`: a derivative of a locally constant function is zero.
-* `TauCeti.deriv_eq_zero_of_forall_le_eq`: a function `ℝ → E` constant on `[b, ∞)` has zero
-  derivative there.
-* `TauCeti.deriv_eq_zero_of_not_mem_Ioo`: a function `ℝ → E` constant on `(-∞, a]` and on `[b, ∞)`
-  has zero derivative outside `(a, b)`.
-* `TauCeti.deriv_eq_zero_of_forall_mem_uIcc_eq`: a function `ℝ → E` constant on `uIcc s t`, for
-  `s ≠ t`, has zero derivative there.
-* `TauCeti.deriv_prodMk_eq_zero_of_eventually_eq`: a function on `X × 𝕜` locally independent of
-  the last coordinate has zero derivative in that coordinate.
+* {forward}`HasDerivAt.eq_zero_of_eventually_const`: a derivative of a locally constant function is
+  zero.
+* {forward}`TauCeti.deriv_eq_zero_of_forall_le_eq`: a function $`\mathbb{R} \to E` constant on
+  $`[b, \infty)` has zero derivative there.
+* {forward}`TauCeti.deriv_eq_zero_of_not_mem_Ioo`: a function $`\mathbb{R} \to E` constant on
+  $`(-\infty, a]` and on $`[b, \infty)` has zero derivative outside $`(a, b)`.
+* {forward}`TauCeti.deriv_eq_zero_of_forall_mem_uIcc_eq`: a function $`\mathbb{R} \to E` constant on
+  $`\operatorname{uIcc}(s, t)`, for $`s \ne t`, has zero derivative there.
+* {forward}`TauCeti.deriv_prodMk_eq_zero_of_eventually_eq`: a function on $`X \times \mathbb{k}`
+  locally independent of the last coordinate has zero derivative in that coordinate.
 -/
 
 public section
@@ -47,17 +51,17 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A function `ℝ → E` that is constant on `[b, ∞)` has vanishing derivative at every point of
-`[b, ∞)`, including `b` itself, with no regularity assumption. -/
+/-- A function $`\mathbb{R} \to E` that is constant on $`[b, \infty)` has vanishing derivative at
+every point of $`[b, \infty)`, including {lean}`b` itself, with no regularity assumption. -/
 theorem deriv_eq_zero_of_forall_le_eq {μ : ℝ → E} {b r : ℝ} {c : E}
     (hhigh : ∀ t, b ≤ t → μ t = c) (hr : b ≤ r) : deriv μ r = 0 :=
   ((hasDerivWithinAt_const r (Ici b) c).congr (fun t ht ↦ hhigh t ht)
     (hhigh r hr)).deriv_eq_zero (uniqueDiffOn_Ici b r hr)
 
-/-- A function `ℝ → E` that is constant on `(-∞, a]` and on `[b, ∞)` has vanishing derivative
-outside `(a, b)`. This is a statement about Lean's total `deriv`, which is zero wherever the
-function is not differentiable; it does not assert that the function is differentiable at the
-endpoints `a` and `b`. -/
+/-- A function $`\mathbb{R} \to E` that is constant on $`(-\infty, a]` and on $`[b, \infty)` has
+vanishing derivative outside $`(a, b)`. This is a statement about Lean's total {name}`deriv`, which
+is zero wherever the function is not differentiable; it does not assert that the function is
+differentiable at the endpoints {lean}`a` and {lean}`b`. -/
 theorem deriv_eq_zero_of_not_mem_Ioo {μ : ℝ → E} {a b : ℝ} {c : E}
     (hlow : ∀ r ≤ a, μ r = μ a) (hhigh : ∀ r, b ≤ r → μ r = c) :
     ∀ r ∉ Ioo a b, deriv μ r = 0 := by
@@ -68,16 +72,16 @@ theorem deriv_eq_zero_of_not_mem_Ioo {μ : ℝ → E} {a b : ℝ} {c : E}
       (hlow r hr')).deriv_eq_zero (uniqueDiffOn_Iic a r hr')
   · exact deriv_eq_zero_of_forall_le_eq hhigh (not_lt.1 h)
 
-/-- A function `ℝ → E` that is constant on the interval `uIcc s t` between two distinct points
-has vanishing derivative at every point of it, including `s` and `t` themselves, with no
-regularity assumption. -/
+/-- A function $`\mathbb{R} \to E` that is constant on the interval {lean}`uIcc s t` between two
+distinct points has vanishing derivative at every point of it, including {lean}`s` and {lean}`t`
+themselves, with no regularity assumption. -/
 theorem deriv_eq_zero_of_forall_mem_uIcc_eq {μ : ℝ → E} {s t r : ℝ} {c : E} (hst : s ≠ t)
     (h : ∀ σ ∈ uIcc s t, μ σ = c) (hr : r ∈ uIcc s t) : deriv μ r = 0 :=
   ((hasDerivWithinAt_const r (uIcc s t) c).congr h (h r hr)).deriv_eq_zero
     (uniqueDiffOn_uIcc hst r hr)
 
-/-- A function on `X × 𝕜` independent of the last coordinate near `(x, t₀)` has zero derivative
-in that coordinate at `(x, t₀)`. -/
+/-- A function on $`X \times \mathbb{k}` independent of the last coordinate near $`(x, t_0)` has
+zero derivative in that coordinate at $`(x, t_0)`. -/
 theorem deriv_prodMk_eq_zero_of_eventually_eq {𝕜 F X : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace X] {f : X × 𝕜 → F} {x : X}
     {t₀ : 𝕜} (hf : ∀ᶠ z in 𝓝 (x, t₀), f z = f (z.1, t₀)) : deriv (fun s ↦ f (x, s)) t₀ = 0 := by

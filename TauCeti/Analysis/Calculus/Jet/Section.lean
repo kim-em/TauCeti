@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Analysis.Calculus.Jet.Nonlinear
 public import Mathlib.Order.Setoid.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First jets of local sections in a bundle chart
 
-`TauCeti.FirstJetAt` is the quotient of maps smooth near a point by equality of
+{forward}`TauCeti.FirstJetAt` is the quotient of maps smooth near a point by equality of
 value and first derivative there. Its coordinate equivalence identifies the quotient
 with a value and a continuous linear map; affine sections realize every such pair.
 Representatives need only be smooth near the chosen point, so this carrier applies
 to sections defined on chart domains, using arbitrary extensions outside the domain.
 
 Base-dependent nonlinear fibre maps induce maps of these quotients, with coordinates
-given by `TauCeti.firstJetCoordChange`. The chain rule, composition and local inverse
+given by {name}`TauCeti.firstJetCoordChange`. The chain rule, composition and local inverse
 laws show that the equivalence relation is independent
 of bundle coordinates. No vector-space structure is selected intrinsically on these
 quotients, and no global jet bundle or higher-order jet is constructed here.
 
 ## References
 
-* Ian M. Anderson, *The Variational Bicomplex*, Chapter 1, §A.
-* Kolář, Michor and Slovák, *Natural Operations in Differential Geometry*, Chapter 12.
+* Ian M. Anderson, _The Variational Bicomplex_, Chapter 1, §A.
+* Kolář, Michor and Slovák, _Natural Operations in Differential Geometry_, Chapter 12.
 -/
 
 public section
@@ -45,8 +48,8 @@ variable {𝕜 E E' E'' F G H : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   [NormedAddCommGroup H] [NormedSpace 𝕜 H]
 
-/-- First jets at `x` of local smooth sections in a bundle chart with fibre `F`.
-Only the germ near `x` must be smooth. The equivalence relation identifies sections
+/-- First jets at {lean}`x` of local smooth sections in a bundle chart with fibre {lean}`F`.
+Only the germ near {lean}`x` must be smooth. The equivalence relation identifies sections
 having the same value and first derivative. -/
 def FirstJetAt (𝕜 : Type*) {E : Type*} (F : Type*) [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
@@ -56,7 +59,7 @@ def FirstJetAt (𝕜 : Type*) {E : Type*} (F : Type*) [NontriviallyNormedField �
 
 namespace FirstJetAt
 
-/-- The first jet of a section smooth near `x`. -/
+/-- The first jet of a section smooth near {lean}`x`. -/
 def mk {x : E} (s : E → F) (hs : ContDiffAt 𝕜 ∞ s x) : FirstJetAt 𝕜 F x :=
   Quotient.mk'' ⟨s, hs⟩
 
@@ -157,8 +160,8 @@ theorem value_surjective (x : E) : Function.Surjective (value : FirstJetAt 𝕜 
   intro v
   exact ⟨mk (fun _ ↦ v) contDiffAt_const, rfl⟩
 
-/-- Apply the first-jet coordinate formula for a base change and a base-dependent
-nonlinear fibre map. For smooth maps this agrees with transforming sections, as in `map_mk`. -/
+/-- Apply the first-jet coordinate formula for a base change and a base-dependent nonlinear fibre
+map. For smooth maps this agrees with transforming sections, as in {forward}`map_mk`. -/
 def map {x : E'} (h : E' → E) (g : E' × F → G) (j : FirstJetAt 𝕜 F (h x)) :
     FirstJetAt 𝕜 G x :=
   (coordinatesEquiv x).symm (firstJetCoordChange h g x (coordinates j))

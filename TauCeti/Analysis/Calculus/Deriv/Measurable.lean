@@ -10,14 +10,17 @@ public import Mathlib.MeasureTheory.Integral.IntegrableOn
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import TauCeti.Analysis.Calculus.FDeriv.Measurable
 
+set_option doc.verso true
+
 /-!
 # Measurability of derivatives on open sets
 
-On an open set, a differentiable curve has an almost everywhere strongly measurable derivative
-with respect to every restricted measure, even when its target normed space is not complete.
-Unlike `aestronglyMeasurable_deriv`, the result uses differentiability on the open set rather than
-completeness of the target. It uses `TauCeti.aestronglyMeasurable_deriv_of_ae_differentiableAt`
-for a family of translates of the zero extension.
+On an open set, a differentiable curve has an almost everywhere strongly measurable derivative with
+respect to every restricted measure, even when its target normed space is not complete. Unlike
+{name}`aestronglyMeasurable_deriv`, the result uses differentiability on the open set rather than
+completeness of the target. It uses
+{name}`TauCeti.aestronglyMeasurable_deriv_of_ae_differentiableAt` for a family of translates of the
+zero extension.
 -/
 
 public section

@@ -7,49 +7,56 @@ module
 
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Leibniz's rule at a zero of a power, and for continuous bilinear maps
 
-The `n`-th derivative of `z ↦ (z - a) ^ n • h z` at `a` is `n! • h a`: in Leibniz's rule every
-other term differentiates `(z - a) ^ n` fewer than `n` times and so vanishes at `a`. If an
-analytic function `f` factors as `f z = (z - a) ^ n • h z` (for instance through
-`AnalyticOnNhd.exists_eq_prod_pow_smul`), this recovers its first possibly nonzero derivative at
-`a` from the value of the quotient `h`.
+The $`n`-th derivative of $`z \mapsto (z - a)^n \cdot h z` at $`a` is $`n! \cdot h a`: in Leibniz's
+rule every other term differentiates $`(z - a)^n` fewer than $`n` times and so vanishes at $`a`. If
+an analytic function $`f` factors as $`f z = (z - a)^n \cdot h z` (for instance through
+{name (scope := "TauCeti.Analysis.Analytic.ExtractZeros")}`AnalyticOnNhd.exists_eq_prod_pow_smul`),
+this recovers its first possibly nonzero derivative at $`a` from the value of the quotient $`h`.
 
-More generally, multiplying by `(z - a) ^ p` shifts the Taylor coefficients at `a` up by `p`
+More generally, multiplying by $`(z - a)^p` shifts the Taylor coefficients at $`a` up by $`p`
 without changing them.
 
-For a continuous bilinear map `B` and functions `f` and `g` that are `Cⁿ` at a point (within a
+For a continuous bilinear map $`B` and functions $`f` and $`g` that are $`C^n` at a point (within a
 set with unique derivatives), Leibniz's rule
-`(B (f ·) (g ·))⁽ⁿ⁾ = ∑ᵢ (n choose i) B f⁽ⁱ⁾ g⁽ⁿ⁻ⁱ⁾` holds there. Taking `B` to be
-`ContinuousLinearMap.compL` gives the rule for pointwise compositions of continuous linear maps.
+$`(B(f(\cdot), g(\cdot)))^{(n)} = \sum_i \binom{n}{i} B(f^{(i)}, g^{(n-i)})` holds there. Taking
+$`B` to be {name}`ContinuousLinearMap.compL` gives the rule for pointwise compositions of continuous
+linear maps.
 
 ## Main results
 
-* `TauCeti.iteratedDeriv_pow_sub_smul`: the `n`-th derivative of `z ↦ (z - a) ^ p • h z` at `a`
-  equals `n.descFactorial p • iteratedDeriv (n - p) h a`, unconditionally for all `n p : ℕ`
-  (vanishing automatically when `n < p`).
-* `TauCeti.iteratedDeriv_pow_sub_smul_iteratedDeriv`: the `k`-th derivative of
-  `z ↦ (z - a) ^ p • iteratedDeriv q h z` at `a` equals
-  `k.descFactorial p • iteratedDeriv (k + q - p) h a`, unconditionally for all `k p q : ℕ`.
-* `TauCeti.iteratedDeriv_pow_sub_smul_self`: the `n = p` specialization.
-* `TauCeti.inv_factorial_smul_iteratedDeriv_pow_sub_smul`: the `(p + i)`-th Taylor coefficient of
-  `z ↦ (z - a) ^ p • h z` at `a` is the `i`-th Taylor coefficient of `h`.
-* `ContDiffAt.iteratedDeriv_pow_sub_smul_eq_zero` and
-  `TauCeti.iteratedDeriv_prod_pow_sub_smul_eq_zero`: derivatives of order `< m a` at `a` vanish
-  when a `C^k` function is multiplied by `(z - a) ^ n` or `∏ b ∈ S, (z - b) ^ m b`.
-* `TauCeti.iteratedDeriv_two_fun_mul`: the second-order case of Leibniz's rule,
-  `(f g)'' = f'' g + 2 f' g' + f g''` for `f`, `g` that are `C²` at `x`.
-* `TauCeti.iteratedDeriv_three_fun_mul`, `TauCeti.iteratedDeriv_four_fun_mul`: the third- and
-  fourth-order cases.
-* `TauCeti.iteratedDeriv_succ_id_smul`: Leibniz's rule for `z ↦ z • h z`,
-  `(z • h z)⁽ⁿ⁺¹⁾ = x • h⁽ⁿ⁺¹⁾ + (n + 1) • h⁽ⁿ⁾`.
-* `TauCeti.inv_factorial_smul_iteratedDeriv_succ_pow_smul`: Leibniz's rule for `z ↦ zⁿ • h z`
-  at order `n + 1`, `(1/n!) (zⁿ • h z)⁽ⁿ⁺¹⁾ = ∑_{k ≤ n} (n + 1 choose k + 1) (xᵏ/k!) • h⁽ᵏ⁺¹⁾`.
-* `ContinuousLinearMap.iteratedDerivWithin_of_bilinear`: Leibniz's rule within a set for a
+* {forward}`TauCeti.iteratedDeriv_pow_sub_smul`: the $`n`-th derivative of
+  $`z \mapsto (z - a)^p \cdot h z` at $`a` equals
+  $`\operatorname{descFactorial}(n, p) \cdot \operatorname{iteratedDeriv}(n - p, h, a)`,
+  unconditionally for all $`n p : \mathbb{N}` (vanishing automatically when $`n < p`).
+* {forward}`TauCeti.iteratedDeriv_pow_sub_smul_iteratedDeriv`: the $`k`-th derivative of
+  $`z \mapsto (z - a)^p \cdot \operatorname{iteratedDeriv}(q, h, z)` at $`a` equals
+  $`\operatorname{descFactorial}(k, p) \cdot \operatorname{iteratedDeriv}(k + q - p, h, a)`,
+  unconditionally for all $`k p q : \mathbb{N}`.
+* {forward}`TauCeti.iteratedDeriv_pow_sub_smul_self`: the $`n = p` specialization.
+* {forward}`TauCeti.inv_factorial_smul_iteratedDeriv_pow_sub_smul`: the $`(p + i)`-th Taylor
+  coefficient of $`z \mapsto (z - a)^p \cdot h z` at $`a` is the $`i`-th Taylor coefficient of $`h`.
+* {forward}`ContDiffAt.iteratedDeriv_pow_sub_smul_eq_zero` and
+  {forward}`TauCeti.iteratedDeriv_prod_pow_sub_smul_eq_zero`: derivatives of order $`< m(a)` at $`a`
+  vanish when a $`C^k` function is multiplied by $`(z - a)^n` or $`\prod_{b \in S} (z - b)^{m(b)}`.
+* {forward}`TauCeti.iteratedDeriv_two_fun_mul`: the second-order case of Leibniz's rule,
+  $`(f g)'' = f'' g + 2 f' g' + f g''` for $`f`, $`g` that are $`C^2` at $`x`.
+* {forward}`TauCeti.iteratedDeriv_three_fun_mul`, {forward}`TauCeti.iteratedDeriv_four_fun_mul`: the
+  third- and fourth-order cases.
+* {forward}`TauCeti.iteratedDeriv_succ_id_smul`: Leibniz's rule for $`z \mapsto z \cdot h z`,
+  $`(z \cdot h z)^{(n+1)} = x \cdot h^{(n+1)} + (n + 1) \cdot h^{(n)}`.
+* {forward}`TauCeti.inv_factorial_smul_iteratedDeriv_succ_pow_smul`: Leibniz's rule for
+  $`z \mapsto z^n \cdot h z` at order $`n + 1`,
+  $`\frac{1}{n!} (z^n \cdot h(z))^{(n+1)} = \sum_{k \le n} \binom{n+1}{k+1} \frac{x^k}{k!} \cdot h^{(k+1)}`.
+* {forward}`ContinuousLinearMap.iteratedDerivWithin_of_bilinear`: Leibniz's rule within a set for a
   continuous bilinear map.
-* `ContinuousLinearMap.iteratedDeriv_of_bilinear`: the same rule for the plain iterated
+* {forward}`ContinuousLinearMap.iteratedDeriv_of_bilinear`: the same rule for the plain iterated
   derivative.
 -/
 
@@ -60,10 +67,10 @@ namespace TauCeti
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {a : 𝕜}
 
-/-- The `n`-th derivative of `z ↦ (z - a) ^ p • h z` at `a` is
-`n.descFactorial p • iteratedDeriv (n - p) h a`: in Leibniz's rule every term other than `j = p`
-differentiates `(z - a) ^ p` the wrong number of times and vanishes at `a`. When `n < p`,
-`n.descFactorial p = 0`, so both sides vanish with no `p ≤ n` hypothesis. -/
+/-- The {lean}`n`-th derivative of $`z \mapsto (z - a)^p \cdot h z` at {lean}`a` is
+{lean}`n.descFactorial p • iteratedDeriv (n - p) h a`: in Leibniz's rule every term other than
+$`j = p` differentiates $`(z - a)^p` the wrong number of times and vanishes at {lean}`a`. When
+$`n < p`, {lean}`n.descFactorial p = 0`, so both sides vanish with no $`p \le n` hypothesis. -/
 theorem iteratedDeriv_pow_sub_smul (n p : ℕ) {h : 𝕜 → E} (hh : ContDiffAt 𝕜 n h a) :
     iteratedDeriv n (fun z ↦ (z - a) ^ p • h z) a =
       n.descFactorial p • iteratedDeriv (n - p) h a := by
@@ -90,9 +97,11 @@ theorem iteratedDeriv_pow_sub_smul (n p : ℕ) {h : 𝕜 → E} (hh : ContDiffAt
     simp only [hpow, ↓reduceIte, Nat.cast_smul_eq_nsmul, smul_smul,
       Nat.descFactorial_eq_factorial_mul_choose, mul_comm (n.choose p)]
 
-/-- The `k`-th derivative of `z ↦ (z - a) ^ p • iteratedDeriv q h z` at `a` equals
-`k.descFactorial p • iteratedDeriv (k + q - p) h a`, unconditionally for all `k p q : ℕ`.
-When `k < p`, `k.descFactorial p = 0`, so both sides vanish automatically. -/
+/-- The {lean}`k`-th derivative of
+$`z \mapsto (z - a)^p \cdot \operatorname{iteratedDeriv}(q, h, z)` at {lean}`a` equals
+{lean}`k.descFactorial p • iteratedDeriv (k + q - p) h a`, unconditionally for all
+$`k p q : \mathbb{N}`. When $`k < p`, {lean}`k.descFactorial p = 0`, so both sides vanish
+automatically. -/
 theorem iteratedDeriv_pow_sub_smul_iteratedDeriv (k p q : ℕ) {h : 𝕜 → E}
     (hh : ContDiffAt 𝕜 k (iteratedDeriv q h) a) :
     iteratedDeriv k (fun z ↦ (z - a) ^ p • iteratedDeriv q h z) a =
@@ -104,16 +113,18 @@ theorem iteratedDeriv_pow_sub_smul_iteratedDeriv (k p q : ℕ) {h : 𝕜 → E}
     simp only [iteratedDeriv_eq_iterate, ← Function.iterate_add_apply]
     rw [Nat.sub_add_comm hpk]
 
-/-- The `n`-th derivative of `z ↦ (z - a) ^ n • h z` at `a` is `n! • h a`: in Leibniz's rule
-every other term differentiates `(z - a) ^ n` fewer than `n` times and so vanishes at `a`. -/
+/-- The {lean}`n`-th derivative of $`z \mapsto (z - a)^n \cdot h z` at {lean}`a` is $`n! \cdot h a`:
+in Leibniz's rule every other term differentiates $`(z - a)^n` fewer than {lean}`n` times and so
+vanishes at {lean}`a`. -/
 theorem iteratedDeriv_pow_sub_smul_self {h : 𝕜 → E} {n : ℕ} (hh : ContDiffAt 𝕜 n h a) :
     iteratedDeriv n (fun z ↦ (z - a) ^ n • h z) a = n.factorial • h a := by
   simpa [Nat.descFactorial_self] using iteratedDeriv_pow_sub_smul n n hh
 
-/-- **Taylor-shift invariance.** Multiplying `h` by `(z - a) ^ p` shifts its Taylor coefficients at
-`a` up by `p` without changing them: the `(p + i)`-th Taylor coefficient at `a` of
-`z ↦ (z - a) ^ p • h z` is the `i`-th Taylor coefficient of `h`. In Leibniz's rule only the term
-that differentiates `(z - a) ^ p` exactly `p` times survives at `a`. -/
+/-- *Taylor-shift invariance.* Multiplying {lean}`h` by $`(z - a)^p` shifts its Taylor coefficients
+at {lean}`a` up by {lean}`p` without changing them: the $`(p + i)`-th Taylor coefficient at
+{lean}`a` of $`z \mapsto (z - a)^p \cdot h z` is the {lean}`i`-th Taylor coefficient of {lean}`h`.
+In Leibniz's rule only the term that differentiates $`(z - a)^p` exactly {lean}`p` times survives at
+{lean}`a`. -/
 theorem inv_factorial_smul_iteratedDeriv_pow_sub_smul [CharZero 𝕜] (p i : ℕ) {h : 𝕜 → E}
     (hh : ContDiffAt 𝕜 (p + i) h a) :
     ((p + i).factorial : 𝕜)⁻¹ • iteratedDeriv (p + i) (fun z ↦ (z - a) ^ p • h z) a =
@@ -132,15 +143,15 @@ theorem inv_factorial_smul_iteratedDeriv_pow_sub_smul [CharZero 𝕜] (p i : ℕ
   push_cast
   field_simp
 
-/-- All derivatives of order `k < n` of `z ↦ (z - a) ^ n • h z` vanish at `a` whenever `h` is
-`C^k` at `a`. -/
+/-- All derivatives of order $`k < n` of $`z \mapsto (z - a)^n \cdot h z` vanish at {lean}`a`
+whenever {lean}`h` is $`C^k` at {lean}`a`. -/
 theorem _root_.ContDiffAt.iteratedDeriv_pow_sub_smul_eq_zero {h : 𝕜 → E} {n k : ℕ}
     (hh : ContDiffAt 𝕜 k h a) (hk : k < n) :
     iteratedDeriv k (fun z ↦ (z - a) ^ n • h z) a = 0 := by
   rw [iteratedDeriv_pow_sub_smul k n hh, Nat.descFactorial_of_lt hk, zero_smul]
 
-/-- Multiplying a function `C^k` at `a ∈ S` by `∏ b ∈ S, (z - b) ^ m b` annihilates all
-derivatives of order `k < m a` at `a`. -/
+/-- Multiplying a function $`C^k` at $`a \in S` by $`\prod_{b \in S} (z - b)^{m(b)}` annihilates all
+derivatives of order {lean}`k < m a` at {lean}`a`. -/
 theorem iteratedDeriv_prod_pow_sub_smul_eq_zero (S : Finset 𝕜) (m : 𝕜 → ℕ) {r : 𝕜 → E}
     {a : 𝕜} (ha : a ∈ S) {k : ℕ} (hra : ContDiffAt 𝕜 k r a) (hk : k < m a) :
     iteratedDeriv k (fun z ↦ (∏ b ∈ S, (z - b) ^ m b) • r z) a = 0 := by
@@ -154,8 +165,8 @@ theorem iteratedDeriv_prod_pow_sub_smul_eq_zero (S : Finset 𝕜) (m : 𝕜 → 
     (by fun_prop : ContDiffAt 𝕜 k (fun z : 𝕜 ↦ ∏ b ∈ S.erase a, (z - b) ^ m b) a).smul hra
   exact hr'.iteratedDeriv_pow_sub_smul_eq_zero hk
 
-/-- **The second-order product rule**: for `f`, `g` that are `C²` at `x`,
-`(f g)'' = f'' g + 2 f' g' + f g''` at `x`. -/
+/-- *The second-order product rule*: for {lean}`f`, {lean}`g` that are $`C^2` at {lean}`x`,
+$`(f g)'' = f'' g + 2 f' g' + f g''` at {lean}`x`. -/
 theorem iteratedDeriv_two_fun_mul {A : Type*} [NormedRing A] [NormedAlgebra 𝕜 A] {f g : 𝕜 → A}
     {x : 𝕜} (hf : ContDiffAt 𝕜 2 f x) (hg : ContDiffAt 𝕜 2 g x) :
     iteratedDeriv 2 (fun t => f t * g t) x =
@@ -166,8 +177,8 @@ theorem iteratedDeriv_two_fun_mul {A : Type*} [NormedRing A] [NormedAlgebra 𝕜
     iteratedDeriv_one, Nat.sub_zero, Nat.reduceSub, Nat.sub_self, zero_add, one_mul, mul_assoc]
   abel
 
-/-- **The third-order product rule**: for `f`, `g` that are `C³` at `x`,
-`(f g)''' = f''' g + 3 f'' g' + 3 f' g'' + f g'''` at `x`. -/
+/-- *The third-order product rule*: for {lean}`f`, {lean}`g` that are $`C^3` at {lean}`x`,
+$`(f g)''' = f''' g + 3 f'' g' + 3 f' g'' + f g'''` at {lean}`x`. -/
 theorem iteratedDeriv_three_fun_mul {A : Type*} [NormedRing A] [NormedAlgebra 𝕜 A] {f g : 𝕜 → A}
     {x : 𝕜} (hf : ContDiffAt 𝕜 3 f x) (hg : ContDiffAt 𝕜 3 g x) :
     iteratedDeriv 3 (fun t => f t * g t) x =
@@ -180,8 +191,8 @@ theorem iteratedDeriv_three_fun_mul {A : Type*} [NormedRing A] [NormedAlgebra �
   norm_num [Nat.choose]
   abel
 
-/-- **The fourth-order product rule**: for `f`, `g` that are `C⁴` at `x`,
-`(f g)⁽⁴⁾ = f⁽⁴⁾ g + 4 f''' g' + 6 f'' g'' + 4 f' g''' + f g⁽⁴⁾` at `x`. -/
+/-- *The fourth-order product rule*: for {lean}`f`, {lean}`g` that are $`C^4` at {lean}`x`,
+$`(f g)^{(4)} = f^{(4)} g + 4 f''' g' + 6 f'' g'' + 4 f' g''' + f g^{(4)}` at {lean}`x`. -/
 theorem iteratedDeriv_four_fun_mul {A : Type*} [NormedRing A] [NormedAlgebra 𝕜 A] {f g : 𝕜 → A}
     {x : 𝕜} (hf : ContDiffAt 𝕜 4 f x) (hg : ContDiffAt 𝕜 4 g x) :
     iteratedDeriv 4 (fun t => f t * g t) x =
@@ -195,8 +206,8 @@ theorem iteratedDeriv_four_fun_mul {A : Type*} [NormedRing A] [NormedAlgebra �
   norm_num [Nat.choose]
   abel
 
-/-- **Leibniz's rule for multiplication by the variable**: for `h` that is `Cⁿ⁺¹` at `x`,
-`(z • h z)⁽ⁿ⁺¹⁾ = x • h⁽ⁿ⁺¹⁾ + (n + 1) • h⁽ⁿ⁾` at `x`. -/
+/-- *Leibniz's rule for multiplication by the variable*: for {lean}`h` that is $`C^{n+1}` at
+{lean}`x`, $`(z \cdot h z)^{(n+1)} = x \cdot h^{(n+1)} + (n + 1) \cdot h^{(n)}` at {lean}`x`. -/
 theorem iteratedDeriv_succ_id_smul (n : ℕ) {h : 𝕜 → E} {x : 𝕜}
     (hh : ContDiffAt 𝕜 (n + 1) h x) :
     iteratedDeriv (n + 1) (fun z ↦ z • h z) x =
@@ -212,10 +223,11 @@ theorem iteratedDeriv_succ_id_smul (n : ℕ) {h : 𝕜 → E} {x : 𝕜}
     Finset.sum_eq_zero fun i _ ↦ by simp [iteratedDeriv_fun_id]]
   simp [iteratedDeriv_fun_id, add_comm]
 
-/-- **Leibniz's rule for multiplication by `zⁿ`, in Li's normalization**: for `h` that is `Cⁿ⁺¹`
-at `x`, `(1/n!) (zⁿ • h z)⁽ⁿ⁺¹⁾ = ∑_{k ≤ n} (n + 1 choose k + 1) (xᵏ/k!) • h⁽ᵏ⁺¹⁾` at `x`. The
-term differentiating `zⁿ` more than `n` times vanishes, and `h` itself never appears
-undifferentiated. -/
+/-- *Leibniz's rule for multiplication by $`z^n`, in Li's normalization*: for {lean}`h` that is
+$`C^{n+1}` at {lean}`x`,
+$`\frac{1}{n!} (z^n \cdot h(z))^{(n+1)} = \sum_{k \le n} \binom{n+1}{k+1} \frac{x^k}{k!} \cdot h^{(k+1)}`
+at {lean}`x`. The term differentiating $`z^n` more than {lean}`n` times vanishes, and {lean}`h`
+itself never appears undifferentiated. -/
 theorem inv_factorial_smul_iteratedDeriv_succ_pow_smul [CharZero 𝕜] (n : ℕ) {h : 𝕜 → E}
     {x : 𝕜} (hh : ContDiffAt 𝕜 (n + 1) h x) :
     (n.factorial : 𝕜)⁻¹ • iteratedDeriv (n + 1) (fun z ↦ z ^ n • h z) x =
@@ -263,9 +275,10 @@ section Bilinear
 variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- **Leibniz's rule for a continuous bilinear map** within a set. If `f` and `g` are `Cⁿ` at `x`
-within a set `s` with unique derivatives, the `n`-th derivative within `s` at `x` of
-`y ↦ B (f y) (g y)` is `∑ᵢ (n choose i) B (f⁽ⁱ⁾ x) (g⁽ⁿ⁻ⁱ⁾ x)`. -/
+/-- *Leibniz's rule for a continuous bilinear map* within a set. If {lean}`f` and {lean}`g` are
+$`C^n` at {lean}`x` within a set {lean}`s` with unique derivatives, the {lean}`n`-th derivative
+within {lean}`s` at {lean}`x` of {lean}`fun y ↦ B (f y) (g y)` is
+$`\sum_i \binom{n}{i} B(f^{(i)}(x), g^{(n-i)}(x))`. -/
 theorem iteratedDerivWithin_of_bilinear (B : E →L[𝕜] F →L[𝕜] G) {s : Set 𝕜} {f : 𝕜 → E}
     {g : 𝕜 → F} {n : ℕ} {x : 𝕜} (hx : x ∈ s) (h : UniqueDiffOn 𝕜 s)
     (hf : ContDiffWithinAt 𝕜 n f s x) (hg : ContDiffWithinAt 𝕜 n g s x) :
@@ -298,8 +311,9 @@ theorem iteratedDerivWithin_of_bilinear (B : E →L[𝕜] F →L[𝕜] G) {s : S
       rw [Pi.add_apply, derivWithin_of_bilinear (hfy.differentiableWithinAt (by simp))
         (hgy.differentiableWithinAt (by simp)), add_comm]
 
-/-- **Leibniz's rule for a continuous bilinear map.** If `f` and `g` are `Cⁿ` at `x`, the `n`-th
-derivative at `x` of `y ↦ B (f y) (g y)` is `∑ᵢ (n choose i) B (f⁽ⁱ⁾ x) (g⁽ⁿ⁻ⁱ⁾ x)`. -/
+/-- *Leibniz's rule for a continuous bilinear map.* If {lean}`f` and {lean}`g` are $`C^n` at
+{lean}`x`, the {lean}`n`-th derivative at {lean}`x` of {lean}`fun y ↦ B (f y) (g y)` is
+$`\sum_i \binom{n}{i} B(f^{(i)}(x), g^{(n-i)}(x))`. -/
 theorem iteratedDeriv_of_bilinear (B : E →L[𝕜] F →L[𝕜] G) {f : 𝕜 → E} {g : 𝕜 → F} {n : ℕ}
     {x : 𝕜} (hf : ContDiffAt 𝕜 n f x) (hg : ContDiffAt 𝕜 n g x) :
     iteratedDeriv n (fun y ↦ B (f y) (g y)) x =

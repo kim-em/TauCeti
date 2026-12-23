@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Normed.Operator.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear images of curves
@@ -17,29 +20,32 @@ import Mathlib.Analysis.Normed.Operator.Prod
 A curve whose derivative on a closed interval is killed by a continuous linear map has constant
 image under that map on that interval. The derivative of the image of a curve under a continuous
 linear equivalence is the image of its derivative, with no differentiability hypothesis. The
-`HasDerivAt` chain rule for a continuous linear map applied to a curve holds in seminormed spaces.
-Bordering a curve of operators by fixed maps differentiates through the curve, and the curve
-of products `(T t).prod (g t)` of two curves of operators differentiates factorwise.
-Running a curve `G` of operators backwards in time and extending it off the range of a projection
-`P` by `1 - P` turns the operator ODE `G' = K G` at time `1 - u` into another operator ODE at `u`.
+{name}`HasDerivAt` chain rule for a continuous linear map applied to a curve holds in seminormed
+spaces. Bordering a curve of operators by fixed maps differentiates through the curve, and the curve
+of products $`e \mapsto (T(t) e, g(t) e)` of two curves of operators differentiates factorwise.
+Running a curve $`G` of operators backwards in time and extending it off the range of a projection
+$`P` by $`1 - P` turns the operator ODE $`G' = K G` at time $`1 - u` into another operator ODE at
+$`u`.
 
 ## Main results
 
-* `ContinuousLinearMap.apply_eq_apply_left_of_hasDerivWithinAt`: the image under a continuous
-  linear map of such a curve agrees with its value at the left endpoint.
-* `ContinuousLinearEquiv.comp_deriv`: `deriv (L ∘ f) x = L (deriv f x)` for a continuous linear
-  equivalence `L`, whether or not `f` is differentiable at `x`.
-* `ContinuousLinearMap.comp_hasDerivAt`: the `HasDerivAt` chain rule for a continuous linear map
-  applied to a curve, valid for seminormed groups.
-* `HasDerivWithinAt.clm_apply_derivWithin_eq`: derivatives within a set agree after applying a
-  continuous linear map into a Hausdorff space.
-* `HasDerivAt.clm_prod_coprod_const`: the derivative of the bordered operators
-  `(e, w) ↦ (T(t) e + σ w, q (e, w))` of a curve of operators `T`, for fixed `σ` and `q`.
-* `HasDerivAt.clm_prod`: the derivative `T'.prod g'` of the curve of operators
-  `e ↦ (T(t) e, g(t) e)`, for instance of operators `T` augmented by fixed conditions.
-* `HasDerivAt.clm_comp_add_one_sub`: if `G' = K G` and `P (G (P w)) = G (P w)` at time `1 - u`,
-  for a projection `P` and a fixed operator `K`, then `A = G (1 - ·) ∘ P + (1 - P)` has derivative
-  `(-K ∘ P) A (u)` at `u`.
+* {forward}`ContinuousLinearMap.apply_eq_apply_left_of_hasDerivWithinAt`: the image under a
+  continuous linear map of such a curve agrees with its value at the left endpoint.
+* {forward}`ContinuousLinearEquiv.comp_deriv`:
+  $`\operatorname{deriv}(L \circ f, x) = L(\operatorname{deriv}(f, x))` for a continuous linear
+  equivalence $`L`, whether or not $`f` is differentiable at $`x`.
+* {forward}`ContinuousLinearMap.comp_hasDerivAt`: the {name}`HasDerivAt` chain rule for a continuous
+  linear map applied to a curve, valid for seminormed groups.
+* {forward}`HasDerivWithinAt.clm_apply_derivWithin_eq`: derivatives within a set agree after
+  applying a continuous linear map into a Hausdorff space.
+* {forward}`HasDerivAt.clm_prod_coprod_const`: the derivative of the bordered operators
+  $`(e, w) \mapsto (T(t) e + \sigma w, q (e, w))` of a curve of operators $`T`, for fixed $`\sigma`
+  and $`q`.
+* {forward}`HasDerivAt.clm_prod`: the derivative $`e \mapsto (T' e, g' e)` of the curve of operators
+  $`e \mapsto (T(t) e, g(t) e)`, for instance of operators $`T` augmented by fixed conditions.
+* {forward}`HasDerivAt.clm_comp_add_one_sub`: if $`G' = K G` and $`P(G(P(w))) = G(P(w))` at time
+  $`1 - u`, for a projection $`P` and a fixed operator $`K`, then
+  $`A = G (1 - \cdot) \circ P + (1 - P)` has derivative $`(-K \circ P) A (u)` at $`u`.
 -/
 
 public section
@@ -49,8 +55,8 @@ open Set
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- A curve whose derivative on a closed interval is sent to zero by a continuous linear map `L`
-has constant image under `L` on that interval. -/
+/-- A curve whose derivative on a closed interval is sent to zero by a continuous linear map
+{lean}`L` has constant image under {lean}`L` on that interval. -/
 theorem ContinuousLinearMap.apply_eq_apply_left_of_hasDerivWithinAt (L : E →L[ℝ] F)
     {γ γ' : ℝ → E} {a b : ℝ} (h : ∀ t ∈ Icc a b, HasDerivWithinAt γ (γ' t) (Icc a b) t)
     (h₁ : ∀ t ∈ Icc a b, L (γ' t) = 0) {t : ℝ} (ht : t ∈ Icc a b) : L (γ t) = L (γ a) := by
@@ -62,16 +68,17 @@ theorem ContinuousLinearMap.apply_eq_apply_left_of_hasDerivWithinAt (L : E →L[
         ((uniqueDiffOn_Icc hab).uniqueDiffWithinAt (Ico_subset_Icc_self ht))) t ht
   · rw [le_antisymm (ht.2.trans hab) ht.1]
 
-/-- The derivative of the image of a curve under a continuous linear equivalence `L` is `L` applied
-to its derivative, whether or not the curve is differentiable. -/
+/-- The derivative of the image of a curve under a continuous linear equivalence {lean}`L` is
+{lean}`L` applied to its derivative, whether or not the curve is differentiable. -/
 theorem ContinuousLinearEquiv.comp_deriv {𝕜 G G' : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup G] [NormedSpace 𝕜 G] [NormedAddCommGroup G'] [NormedSpace 𝕜 G']
     (L : G ≃L[𝕜] G') (f : 𝕜 → G) (x : 𝕜) : deriv (L ∘ f) x = L (deriv f x) := by
   rw [← fderiv_apply_one_eq_deriv, ← fderiv_apply_one_eq_deriv, L.comp_fderiv,
     ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe]
 
-/-- Chain rule for a continuous linear map composed with a `HasDerivAt` function between seminormed
-spaces (where Mathlib's `HasFDerivAt.comp_hasDerivAt` requires `[NormedAddCommGroup]`). -/
+/-- Chain rule for a continuous linear map composed with a {name}`HasDerivAt` function between
+seminormed spaces (where Mathlib's {name}`HasFDerivAt.comp_hasDerivAt` requires
+{lean}`[NormedAddCommGroup]`). -/
 theorem ContinuousLinearMap.comp_hasDerivAt {𝕜 G G' : Type*} [NontriviallyNormedField 𝕜]
     [SeminormedAddCommGroup G] [NormedSpace 𝕜 G] [SeminormedAddCommGroup G'] [NormedSpace 𝕜 G']
     {g : 𝕜 → G} {c : G} {t : 𝕜} (φ : G →L[𝕜] G') (hg : HasDerivAt g c t) :
@@ -81,8 +88,9 @@ theorem ContinuousLinearMap.comp_hasDerivAt {𝕜 G G' : Type*} [NontriviallyNor
       simpa [Function.comp_def] using φ.isBigOTVS_comp.trans_isLittleOTVS hg.isLittleOTVS
   simpa [Function.comp_def] using h.hasDerivAt
 
-/-- The source `G` need not be Hausdorff, so its derivatives may not be unique. Their images
-under `L` in the Hausdorff target `G'` agree if `s` has unique directions at `x`. -/
+/-- The source {lean}`G` need not be Hausdorff, so its derivatives may not be unique. Their images
+under {lean}`L` in the Hausdorff target {lean}`G'` agree if {lean}`s` has unique directions at
+{lean}`x`. -/
 theorem HasDerivWithinAt.clm_apply_derivWithin_eq {𝕜 G G' : Type*} [NontriviallyNormedField 𝕜]
     [SeminormedAddCommGroup G] [NormedSpace 𝕜 G] [NormedAddCommGroup G'] [NormedSpace 𝕜 G']
     {f : 𝕜 → G} {y : G} {s : Set 𝕜} {x : 𝕜} (h : HasDerivWithinAt f y s x)
@@ -96,8 +104,9 @@ theorem HasDerivWithinAt.clm_apply_derivWithin_eq {𝕜 G G' : Type*} [Nontrivia
   exact hs.eq_deriv s hchosen hgiven
 
 open ContinuousLinearMap in
-/-- The bordered operators `(e, w) ↦ (T(t) e + σ w, q (e, w))` of a curve of operators `T` with
-derivative `T'` at `t₀`, for fixed `σ` and `q`, have there the derivative `(e, w) ↦ (T' e, 0)`. -/
+/-- The bordered operators $`(e, w) \mapsto (T(t) e + \sigma w, q (e, w))` of a curve of operators
+{lean}`T` with derivative {lean}`T'` at {lean}`t₀`, for fixed {lean}`σ` and {lean}`q`, have there
+the derivative $`(e, w) \mapsto (T' e, 0)`. -/
 theorem HasDerivAt.clm_prod_coprod_const {𝕜 G H V W : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup G] [NormedSpace 𝕜 G] [NormedAddCommGroup H] [NormedSpace 𝕜 H]
     [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedAddCommGroup W] [NormedSpace 𝕜 W]
@@ -119,8 +128,9 @@ theorem HasDerivAt.clm_prod_coprod_const {𝕜 G H V W : Type*} [NontriviallyNor
   exact (Φ.hasFDerivAt.comp_hasDerivAt t₀ hT).add_const D
 
 open ContinuousLinearMap in
-/-- Curves of operators `T` and `g` on a common space with derivatives `T'` and `g'` at `t₀` give
-the curve of operators `t ↦ (T t).prod (g t)` with derivative `T'.prod g'` there. -/
+/-- Curves of operators {lean}`T` and {lean}`g` on a common space with derivatives {lean}`T'` and
+{lean}`g'` at {lean}`t₀` give the curve of operators {lean}`fun t ↦ (T t).prod (g t)` with
+derivative {lean}`T'.prod g'` there. -/
 theorem HasDerivAt.clm_prod {𝕜 G H W : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup G] [NormedSpace 𝕜 G] [NormedAddCommGroup H] [NormedSpace 𝕜 H]
     [NormedAddCommGroup W] [NormedSpace 𝕜 W] {T : 𝕜 → G →L[𝕜] H} {T' : G →L[𝕜] H}
@@ -131,9 +141,10 @@ theorem HasDerivAt.clm_prod {𝕜 G H W : Type*} [NontriviallyNormedField 𝕜]
     : ((G →L[𝕜] H) × (G →L[𝕜] W)) →L[𝕜] (G →L[𝕜] H × W)).hasFDerivAt.comp_hasDerivAt t₀
       (hT.prodMk hg)
 
-/-- Let `G' = K G` at time `1 - u` for a family `G` of operators on `V` and a fixed operator `K`,
-and let `P` be a projection with `P (G (1 - u) (P w)) = G (1 - u) (P w)`. Then
-`A u = G (1 - u) ∘ P + (1 - P)` satisfies `A' = (-K ∘ P) A` at `u`. -/
+/-- Let $`G' = K G` at time $`1 - u` for a family {lean}`G` of operators on {lean}`V` and a fixed
+operator {lean}`K`, and let {lean}`P` be a projection with
+{lean}`∀ w, P (G (1 - u) (P w)) = G (1 - u) (P w)`. Then $`A u = G (1 - u) \circ P + (1 - P)`
+satisfies $`A' = (-K \circ P) A` at {lean}`u`. -/
 theorem HasDerivAt.clm_comp_add_one_sub {𝕜 V : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup V] [NormedSpace 𝕜 V] {G : 𝕜 → V →L[𝕜] V} {K P : V →L[𝕜] V} {u : 𝕜}
     (hG : HasDerivAt G (K.comp (G (1 - u))) (1 - u)) (hPP : ∀ w, P (P w) = P w)

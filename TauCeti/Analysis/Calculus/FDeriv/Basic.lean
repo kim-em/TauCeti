@@ -12,35 +12,40 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 import Mathlib.Analysis.Calculus.FDeriv.Congr
 import Mathlib.Analysis.Calculus.FDeriv.Const
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiability criteria
 
-The derivative `fderiv 𝕜 f` is totalized: it is `0` where `f` is not differentiable. So a
-nonzero derivative certifies differentiability, as `differentiableAt_of_deriv_ne_zero` does for
-functions of one variable. Likewise, two differentiable independent linear combinations of two
-scalar functions recover both functions as differentiable.
+The derivative $`\operatorname{fderiv}(\mathbb{k}, f)` is totalized: it is $`0` where $`f` is not
+differentiable. So a nonzero derivative certifies differentiability, as
+{name}`differentiableAt_of_deriv_ne_zero` does for functions of one variable. Likewise, two
+differentiable independent linear combinations of two scalar functions recover both functions as
+differentiable.
 
 ## Main results
 
-* `TauCeti.differentiableAt_of_fderiv_ne_zero`: a function is differentiable wherever its
+* {forward}`TauCeti.differentiableAt_of_fderiv_ne_zero`: a function is differentiable wherever its
   derivative does not vanish.
-* `TauCeti.differentiableAt_of_fderiv_surjective`: a function is differentiable wherever its
-  derivative is surjective.
-* `ContinuousLinearMap.surjective_fderiv_of_surjective`: a surjective continuous linear map has
-  surjective derivative at every point, so it is a submersion.
-* `TauCeti.differentiableAt_and_of_differentiableAt_comb`: if two combinations `a F + b G` and
-  `c F + d G` with `a d - b c ≠ 0` are differentiable at a point, so are `F` and `G`.
-* `Asymptotics.IsBigO.hasFDerivWithinAt_zero`, `Asymptotics.IsBigO.hasFDerivAt_zero`: a function
-  dominated near a point by a function with zero value and zero derivative there has zero
-  derivative there as well.
-* `LipschitzWith.eNorm_fderiv_le`: a `C`-Lipschitz function has derivative of extended norm at
-  most `C`, restating Mathlib's `norm_fderiv_le_of_lipschitz` for the extended norm.
-* `TauCeti.norm_fderiv_le_of_forall_norm_sub_le`: a bound `‖f (x + h) - f x‖ ≤ ‖h‖ K` for all
-  small `h` bounds the derivative of `f` at `x` by `K`.
-* `ContinuousAt.eventually_differentiableAt_of_isInvertible_fderiv`: a function whose derivative
-  is continuous and invertible at a point is differentiable near that point.
-* `TauCeti.fderiv_eq_of_eqOn`: two functions differentiable at a point of a set with unique
+* {forward}`TauCeti.differentiableAt_of_fderiv_surjective`: a function is differentiable wherever
+  its derivative is surjective.
+* {forward}`ContinuousLinearMap.surjective_fderiv_of_surjective`: a surjective continuous linear map
+  has surjective derivative at every point, so it is a submersion.
+* {forward}`TauCeti.differentiableAt_and_of_differentiableAt_comb`: if two combinations $`a F + b G`
+  and $`c F + d G` with $`a d - b c \ne 0` are differentiable at a point, so are $`F` and $`G`.
+* {forward}`Asymptotics.IsBigO.hasFDerivWithinAt_zero`,
+  {forward}`Asymptotics.IsBigO.hasFDerivAt_zero`: a function dominated near a point by a function
+  with zero value and zero derivative there has zero derivative there as well.
+* {forward}`LipschitzWith.eNorm_fderiv_le`: a $`C`-Lipschitz function has derivative of extended
+  norm at most $`C`, restating Mathlib's {name}`norm_fderiv_le_of_lipschitz` for the extended norm.
+* {forward}`TauCeti.norm_fderiv_le_of_forall_norm_sub_le`: a bound
+  $`\|f (x + h) - f x\| \le \|h\| K` for all small $`h` bounds the derivative of $`f` at $`x` by
+  $`K`.
+* {forward}`ContinuousAt.eventually_differentiableAt_of_isInvertible_fderiv`: a function whose
+  derivative is continuous and invertible at a point is differentiable near that point.
+* {forward}`TauCeti.fderiv_eq_of_eqOn`: two functions differentiable at a point of a set with unique
   derivatives there, and agreeing on that set, have the same derivative at that point.
 -/
 
@@ -74,8 +79,10 @@ end Topological
 
 variable [NormedAddCommGroup E] [NormedSpace 𝕜 E] {x : E}
 
-/-- If two combinations `a F + b G` and `c F + d G` with `a d - b c ≠ 0` are differentiable at a
-point, then so are `F` and `G`: they are recovered by inverting the coefficient matrix. -/
+/-- If two combinations $`a F + b G` and $`c F + d G` with $`a d - b c \ne 0` are differentiable at
+a point, then so are {lean}`F` and {lean}`G`: they are recovered by inverting the coefficient
+matrix.
+-/
 theorem differentiableAt_and_of_differentiableAt_comb {F G : E → 𝕜} {a b c d : 𝕜}
     (hdet : a * d - b * c ≠ 0) (hA : DifferentiableAt 𝕜 (fun y ↦ a * F y + b * G y) x)
     (hB : DifferentiableAt 𝕜 (fun y ↦ c * F y + d * G y) x) :
@@ -97,8 +104,8 @@ theorem differentiableAt_and_of_differentiableAt_comb {F G : E → 𝕜} {a b c 
     rw [this]
     exact (hA.const_mul _).add (hB.const_mul _)
 
-/-- A bound `‖f (x + h) - f x‖ ≤ ‖h‖ K` for all `‖h‖ ≤ δ`, with `δ > 0`, bounds the derivative of
-`f` at `x` by `K`. -/
+/-- A bound $`\|f (x + h) - f x\| \le \|h\| K` for all $`\|h\| \le \delta`, with $`\delta > 0`,
+bounds the derivative of {lean}`f` at {lean}`x` by {lean}`K`. -/
 theorem norm_fderiv_le_of_forall_norm_sub_le {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
     {f : E → G} {δ K : ℝ} (hδ : 0 < δ) (hK : 0 ≤ K)
     (hf : ∀ h : E, ‖h‖ ≤ δ → ‖f (x + h) - f x‖ ≤ ‖h‖ * K) : ‖fderiv 𝕜 f x‖ ≤ K := by
@@ -108,9 +115,10 @@ theorem norm_fderiv_le_of_forall_norm_sub_le {G : Type*} [NormedAddCommGroup G] 
   rw [add_sub_cancel] at this
   linarith
 
-/-- Two functions differentiable at a point `x ∈ s`, where `s` has unique derivatives, and agreeing
-on `s` have the same derivative at `x`. Unlike `Filter.EventuallyEq.fderiv_eq`, the functions need
-only agree on `s`, not on a neighbourhood of `x`. -/
+/-- Two functions differentiable at a point $`x \in s`, where {lean}`s` has unique derivatives, and
+agreeing on {lean}`s` have the same derivative at {lean}`x`. Unlike
+{name}`Filter.EventuallyEq.fderiv_eq`, the functions need only agree on {lean}`s`, not on a
+neighbourhood of {lean}`x`. -/
 theorem fderiv_eq_of_eqOn {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G] {f g : E → G}
     {s : Set E} (hs : UniqueDiffWithinAt 𝕜 s x) (hx : x ∈ s) (hf : DifferentiableAt 𝕜 f x)
     (hg : DifferentiableAt 𝕜 g x) (hfg : Set.EqOn f g s) : fderiv 𝕜 f x = fderiv 𝕜 g x := by
@@ -126,9 +134,9 @@ variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   {f : E → F} {g : E → G} {s : Set E} {x : E}
 
-/-- **Domination preserves zero first jets.** If `f = O(g)` near `x` within a set `s` containing
-`x`, and `g` has value `0` and derivative `0` at `x` within `s`, then `f` has derivative `0` at `x`
-within `s`. -/
+/-- *Domination preserves zero first jets.* If $`f = O(g)` near {lean}`x` within a set {lean}`s`
+containing {lean}`x`, and {lean}`g` has value $`0` and derivative $`0` at {lean}`x` within
+{lean}`s`, then {lean}`f` has derivative $`0` at {lean}`x` within {lean}`s`. -/
 theorem Asymptotics.IsBigO.hasFDerivWithinAt_zero (h : f =O[𝓝[s] x] g)
     (hg : HasFDerivWithinAt g (0 : E →L[𝕜] G) s x) (hgx : g x = 0) (hx : x ∈ s) :
     HasFDerivWithinAt f (0 : E →L[𝕜] F) s x := by
@@ -139,8 +147,8 @@ theorem Asymptotics.IsBigO.hasFDerivWithinAt_zero (h : f =O[𝓝[s] x] g)
   simp only [hfx, hgx, sub_zero, zero_apply] at hg ⊢
   exact h.trans_isLittleO hg
 
-/-- **Domination preserves zero first jets.** If `f = O(g)` near `x`, and `g` has value `0` and
-derivative `0` at `x`, then `f` has derivative `0` at `x`. -/
+/-- *Domination preserves zero first jets.* If $`f = O(g)` near {lean}`x`, and {lean}`g` has value
+$`0` and derivative $`0` at {lean}`x`, then {lean}`f` has derivative $`0` at {lean}`x`. -/
 theorem Asymptotics.IsBigO.hasFDerivAt_zero (h : f =O[𝓝 x] g)
     (hg : HasFDerivAt g (0 : E →L[𝕜] G) x) (hgx : g x = 0) : HasFDerivAt f (0 : E →L[𝕜] F) x := by
   rw [← hasFDerivWithinAt_univ] at hg ⊢
@@ -148,7 +156,7 @@ theorem Asymptotics.IsBigO.hasFDerivAt_zero (h : f =O[𝓝 x] g)
 
 end Domination
 
-/-- **A surjective linear map is a submersion**: its derivative, the map itself, is surjective at
+/-- *A surjective linear map is a submersion*: its derivative, the map itself, is surjective at
 every point. -/
 theorem ContinuousLinearMap.surjective_fderiv_of_surjective {𝕜 E F : Type*}
     [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F]
@@ -157,9 +165,9 @@ theorem ContinuousLinearMap.surjective_fderiv_of_surjective {𝕜 E F : Type*}
   rwa [A.fderiv]
 
 open scoped Topology in
-/-- A function on a Banach space whose derivative is continuous and invertible at `x` is
-differentiable near `x`: the derivative stays invertible near `x`, and an invertible derivative
-certifies differentiability. -/
+/-- A function on a Banach space whose derivative is continuous and invertible at {lean}`x` is
+differentiable near {lean}`x`: the derivative stays invertible near {lean}`x`, and an invertible
+derivative certifies differentiability. -/
 theorem ContinuousAt.eventually_differentiableAt_of_isInvertible_fderiv {𝕜 E F : Type*}
     [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {x : E}
@@ -167,7 +175,7 @@ theorem ContinuousAt.eventually_differentiableAt_of_isInvertible_fderiv {𝕜 E 
     ∀ᶠ y in 𝓝 x, DifferentiableAt 𝕜 f y :=
   (hc.eventually hinv.eventually_nhds).mono fun _ h ↦ differentiableAt_of_isInvertible_fderiv h
 
-/-- A `C`-Lipschitz function has derivative of extended norm at most `C` everywhere. -/
+/-- A {lean}`C`-Lipschitz function has derivative of extended norm at most {lean}`C` everywhere. -/
 theorem LipschitzWith.eNorm_fderiv_le (𝕜 : Type*) [NontriviallyNormedField 𝕜] {G H : Type*}
     [NormedAddCommGroup G] [NormedSpace 𝕜 G] [NormedAddCommGroup H] [NormedSpace 𝕜 H]
     {f : G → H} {C : NNReal} (hf : LipschitzWith C f) {x : G} : ‖fderiv 𝕜 f x‖ₑ ≤ C := by

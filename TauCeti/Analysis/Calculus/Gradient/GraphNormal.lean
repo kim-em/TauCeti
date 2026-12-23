@@ -11,11 +11,13 @@ public import Mathlib.Analysis.Normed.Module.Normalize
 import TauCeti.Analysis.Calculus.FDeriv.Remainder
 import TauCeti.Analysis.Normed.Module.Normalize
 
+set_option doc.verso true
+
 /-!
 # Unit normals to graphs with Lipschitz derivative
 
-For the graph `(φ w, w)`, the unit normal pointing below the graph is the normalization
-of `(-1, ∇φ w)`. A Lipschitz bound on the derivative controls both the variation of this
+For the graph $`(\varphi w, w)`, the unit normal pointing below the graph is the normalization
+of $`(-1, \nabla\varphi w)`. A Lipschitz bound on the derivative controls both the variation of this
 normal and the quadratic error in approximating the graph by its tangent plane.
 -/
 
@@ -26,9 +28,9 @@ open scoped RealInnerProductSpace Gradient NNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-/-- **Taylor's estimate on a graph**: on the graph of `φ` over a convex set `s` on which `Dφ` is
-`K`-Lipschitz, the unit vector in the direction `(-1, ∇φ)` at `p` is orthogonal to the chord
-`p - q` up to `K ‖p - q‖²`. -/
+/-- *Taylor's estimate on a graph*: on the graph of {lean}`φ` over a convex set {lean}`s` on which
+$`D\varphi` is {lean}`K`-Lipschitz, the unit vector in the direction $`(-1, \nabla\varphi)` at
+{lean}`p` is orthogonal to the chord $`p - q` up to $`K \|p - q\|^2`. -/
 theorem Convex.abs_inner_normalize_toLp_neg_one_gradient_sub_le
     {φ : E → ℝ} {s : Set E} (hs : Convex ℝ s)
     (hφ : ∀ w ∈ s, DifferentiableAt ℝ φ w) {K : ℝ≥0} (hK : LipschitzOnWith K (fderiv ℝ φ) s)
@@ -55,8 +57,8 @@ theorem Convex.abs_inner_normalize_toLp_neg_one_gradient_sub_le
         rw [one_mul, mul_assoc, ← sq]
         exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) hd 2) K.coe_nonneg
 
-/-- On a set where `Dφ` is `K`-Lipschitz, the unit vector in the direction `(-1, ∇φ)` is
-`2 K`-Lipschitz. -/
+/-- On a set where $`D\varphi` is {lean}`K`-Lipschitz, the unit vector in the direction
+$`(-1, \nabla\varphi)` is {lean}`2 * K`-Lipschitz. -/
 theorem LipschitzOnWith.norm_normalize_toLp_neg_one_gradient_sub_le
     {φ : E → ℝ} {s : Set E} {K : ℝ≥0}
     (hK : LipschitzOnWith K (fderiv ℝ φ) s) {w w' : E} (hw : w ∈ s) (hw' : w' ∈ s) :

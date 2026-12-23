@@ -6,67 +6,79 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Calculus.ImplicitFunction.Approximate.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The slow-first recursion for families of normalized equations
 
-In Taubes's construction of approximate Seiberg–Witten solutions near a pseudoholomorphic curve,
-the unknown splits into a slow variable `σ ∈ C` (a divisor of vortex zeros) and a fast variable
-`f ∈ D`, the equation `S (p, h, (σ, f)) = 0` depends on a parameter `p` and a small scale `h`, and
-the fast variable is of size `h`: one writes `f = h • u`. This file constructs the profiles of
-every finite order in `h` for such equations, with `C^k` dependence on the parameter.
+In Taubes's construction of approximate Seiberg–Witten solutions near a pseudoholomorphic curve, the
+unknown splits into a slow variable $`\sigma \in C` (a divisor of vortex zeros) and a fast variable
+$`f \in D`, the equation $`S (p, h, (\sigma, f)) = 0` depends on a parameter $`p` and a small scale
+$`h`, and the fast variable is of size $`h`: one writes $`f = h \cdot u`. This file constructs the
+profiles of every finite order in $`h` for such equations, with $`C^k` dependence on the parameter.
 
-**The normalized equation.** If `S (p, 0, (σ, 0)) = 0` for all `p` and `σ`, then along `f = h • u`
-the equation is divisible by `h`: `S (p, h, (σ, h • u)) = h • F (p, h, (σ, u))` for a function `F`
-that loses one derivative (`TauCeti.exists_contDiff_forall_eq_smul_of_forall_eq_zero`). Its value
-at `h = 0` is the derivative of `S` along `(0, 1, (0, u))`,
+*The normalized equation.* If $`S (p, 0, (\sigma, 0)) = 0` for all $`p` and $`\sigma`, then along
+$`f = h \cdot u` the equation is divisible by $`h`:
+$`S (p, h, (\sigma, h \cdot u)) = h \cdot F (p, h, (\sigma, u))` for a function $`F` that loses one
+derivative ({forward}`TauCeti.exists_contDiff_forall_eq_smul_of_forall_eq_zero`). Its value at
+$`h = 0` is the derivative of $`S` along $`(0, 1, (0, u))`,
 
-`F (p, 0, (σ, u)) = ∂_h S (p, 0, (σ, 0)) + ∂_f S (p, 0, (σ, 0)) u`,
+$`F (p, 0, (\sigma, u)) = \partial_h S (p, 0, (\sigma, 0)) + \partial_f S (p, 0, (\sigma, 0)) \, u`,
 
 so the leading order of the normalized equation is the linear fast equation
-`∂_h S + ∂_f S u = 0`. The function `F` is the averaged derivative of `S` along the segment from
-`(p, 0, (σ, 0))` to `(p, h, (σ, h • u))` (`hadamardFactor`), applied to `(0, 1, (0, u))`.
+$`\partial_h S + \partial_f S \, u = 0`. The function $`F` is the averaged derivative of $`S` along
+the segment from $`(p, 0, (\sigma, 0))` to $`(p, h, (\sigma, h \cdot u))` ({name}`hadamardFactor`),
+applied to $`(0, 1, (0, u))`.
 
-**The slow-first recursion with parameters.** Let `Pf : Y → Y` be a linear map splitting the target
-into a fast part `Pf y` and a slow part `y - Pf y`. Suppose that at `h = 0` the fast partial
-derivative of `F` has a right inverse `RF p` on fast parts, `∂_u F (RF p y) = Pf y`, and that the
-slow partial derivative, read in the slow part, has a right inverse `RC p` on slow parts,
-`(1 - Pf) (∂_σ F (RC p y)) = y - Pf y`. Then
+*The slow-first recursion with parameters.* Let $`\operatorname{Pf} : Y \to Y` be a linear map
+splitting the target into a fast part $`\operatorname{Pf}(y)` and a slow part
+$`y - \operatorname{Pf}(y)`. Suppose that at $`h = 0` the fast partial derivative of $`F` has a
+right inverse $`\operatorname{RF}(p)` on fast parts,
+$`\partial_u F (\operatorname{RF}(p)(y)) = \operatorname{Pf}(y)`, and that the slow partial
+derivative, read in the slow part, has a right inverse $`\operatorname{RC}(p)` on slow parts,
+$`(1 - \operatorname{Pf}) (\partial_\sigma F (\operatorname{RC}(p)(y))) = y - \operatorname{Pf}(y)`.
+Then
 
-`R p y = (RC p y, RF p (y - ∂_σ F (RC p y)))`
+$`R(p)(y) = (\operatorname{RC}(p)(y), \operatorname{RF}(p)(y - \partial_\sigma F (\operatorname{RC}(p)(y))))`
 
-is a right inverse of the derivative of `F` in `(σ, u)`: the slow correction solves the slow part
-first, and the fast correction then solves what remains, which is a fast part. If `RC` and `RF`
-are `C^(k+N)` in `p`, so is `R`, and the profiles of
-`TauCeti.exists_contDiff_forall_eq_pow_smul_of_fderiv_rightInverse` give `C^k` coefficients
-`σᵢ` and `uᵢ` with residual `h^(N+1)` times a jointly `C^k` function
-(`TauCeti.exists_contDiff_forall_eq_pow_smul_of_slowFirst`). This is the parametric form of
-`TauCeti.exists_isBigO_pow_of_forall_exists_eq`, which works at a single parameter, gives only
-`O(h^(N+1))`, and takes the normalized equation as given.
+is a right inverse of the derivative of $`F` in $`(\sigma, u)`: the slow correction solves the slow
+part first, and the fast correction then solves what remains, which is a fast part. If
+$`\operatorname{RC}` and $`\operatorname{RF}` are $`C^{k+N}` in $`p`, so is $`R`, and the profiles
+of {name}`TauCeti.exists_contDiff_forall_eq_pow_smul_of_fderiv_rightInverse` give $`C^k`
+coefficients $`\sigma_i` and $`u_i` with residual $`h^{N+1}` times a jointly $`C^k` function
+({forward}`TauCeti.exists_contDiff_forall_eq_pow_smul_of_slowFirst`). This is the parametric form of
+{name (scope := "TauCeti.Analysis.Calculus.ImplicitFunction.Approximate.Basic")}`TauCeti.exists_isBigO_pow_of_forall_exists_eq`,
+which works at a single parameter, gives only $`O(h^{N+1})`, and takes the normalized equation as
+given.
 
-**The original equation.** Combining the two, the profiles
-`σ (p, h) = σ₀ p + ∑_{i < N} h^(i+1) • σᵢ p` and `f (p, h) = h • (u₀ p + ∑_{i < N} h^(i+1) • uᵢ p)`
-solve `S` up to `h^(N+2)` times a jointly `C^k` function
-(`TauCeti.exists_contDiff_forall_eq_pow_smul_of_slowFirst_of_forall_eq_zero`). The hypotheses are
-read off `S` at `h = 0`: the leading fast equation `∂_h S + ∂_f S u₀ = 0`, the fast column
-`∂_f S (p, 0, (σ₀ p, 0))`, and the slow column, the derivative in `σ` of
-`∂_h S (p, 0, (σ, 0)) + ∂_f S (p, 0, (σ, 0)) u₀ p`. Each order of the profile costs one derivative
-of `S`, and the normalization one more.
+*The original equation.* Combining the two, the profiles
+$`\sigma (p, h) = \sigma_0 p + \sum_{i < N} h^{i+1} \cdot \sigma_i p` and
+$`f (p, h) = h \cdot (u_0 p + \sum_{i < N} h^{i+1} \cdot u_i p)` solve $`S` up to $`h^{N+2}` times a
+jointly $`C^k` function
+({forward}`TauCeti.exists_contDiff_forall_eq_pow_smul_of_slowFirst_of_forall_eq_zero`). The
+hypotheses are read off $`S` at $`h = 0`: the leading fast equation
+$`\partial_h S + \partial_f S \, u_0 = 0`, the fast column $`\partial_f S (p, 0, (\sigma_0 p, 0))`,
+and the slow column, the derivative in $`\sigma` of
+$`\partial_h S (p, 0, (\sigma, 0)) + \partial_f S (p, 0, (\sigma, 0)) \, u_0 p`. Each order of the
+profile costs one derivative of $`S`, and the normalization one more.
 
 ## Main results
 
-* `TauCeti.exists_contDiff_forall_eq_smul_of_forall_eq_zero`: the normalized equation
-  `S (p, h, (σ, h • u)) = h • F (p, h, (σ, u))` and its value at `h = 0`.
-* `TauCeti.exists_contDiff_forall_eq_pow_smul_of_slowFirst`: `C^k` families of profiles of every
-  finite order under the slow-first hypotheses.
-* `TauCeti.exists_contDiff_forall_eq_pow_smul_of_slowFirst_of_forall_eq_zero`: the same for the
-  original equation with fast variable `h • u`, with residual `h^(N+2)` times a `C^k` function.
+* {forward}`TauCeti.exists_contDiff_forall_eq_smul_of_forall_eq_zero`: the normalized equation
+  $`S (p, h, (\sigma, h \cdot u)) = h \cdot F (p, h, (\sigma, u))` and its value at $`h = 0`.
+* {forward}`TauCeti.exists_contDiff_forall_eq_pow_smul_of_slowFirst`: $`C^k` families of profiles of
+  every finite order under the slow-first hypotheses.
+* {forward}`TauCeti.exists_contDiff_forall_eq_pow_smul_of_slowFirst_of_forall_eq_zero`: the same for
+  the original equation with fast variable $`h \cdot u`, with residual $`h^{N+2}` times a $`C^k`
+  function.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
-* C. H. Taubes, *GR = SW: Counting curves and connections*, J. Differential Geom. 52 (1999),
+* C. H. Taubes, _GR = SW: Counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609.
 -/
 
@@ -80,11 +92,12 @@ variable {P C D Y : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAdd
   [NormedSpace ℝ C] [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAddCommGroup Y]
   [NormedSpace ℝ Y] [CompleteSpace Y]
 
-/-- **The normalized equation.** Let `S (p, h, (σ, f))` vanish at `h = 0`, `f = 0` for every
-parameter `p` and slow variable `σ`. If `S` is `C^(k+1)`, then along fast variables `f = h • u` it
-is divisible by `h`: `S (p, h, (σ, h • u)) = h • F (p, h, (σ, u))` for a `C^k` function `F`. At
-`h = 0`, `F` is the derivative of `S` along `(0, 1, (0, u))`, that is
-`∂_h S (p, 0, (σ, 0)) + ∂_f S (p, 0, (σ, 0)) u`. -/
+/-- *The normalized equation.* Let $`S (p, h, (\sigma, f))` vanish at $`h = 0`, $`f = 0` for every
+parameter $`p` and slow variable $`\sigma`. If {lean}`S` is $`C^{k+1}`, then along fast variables
+$`f = h \cdot u` it is divisible by $`h`:
+$`S (p, h, (\sigma, h \cdot u)) = h \cdot F (p, h, (\sigma, u))` for a $`C^k` function $`F`. At
+$`h = 0`, $`F` is the derivative of {lean}`S` along $`(0, 1, (0, u))`, that is
+$`\partial_h S (p, 0, (\sigma, 0)) + \partial_f S (p, 0, (\sigma, 0)) \, u`. -/
 theorem exists_contDiff_forall_eq_smul_of_forall_eq_zero {k : ℕ∞} {S : P × ℝ × (C × D) → Y}
     (hS : ContDiff ℝ (k + 1 : ℕ∞) S) (h₀ : ∀ p σ, S (p, 0, (σ, 0)) = 0) :
     ∃ F : P × ℝ × (C × D) → Y, ContDiff ℝ k F ∧
@@ -104,15 +117,18 @@ theorem exists_contDiff_forall_eq_smul_of_forall_eq_zero {k : ℕ∞} {S : P × 
       ContDiff.sub_eq_hadamardFactor_apply S (hS.of_le (by exact_mod_cast le_add_self)), hd,
       map_smul]
 
-/-- **`C^k` families of approximate solutions by the slow-first recursion.** Let
-`F (p, 0, (σ₀ p, u₀ p)) = 0` for every parameter `p`, for a slow variable `σ ∈ C` and a fast
-variable `u ∈ D`, and let `Pf : Y → Y` be a linear map splitting the target into a fast part `Pf y`
-and a slow part `y - Pf y`. Suppose that at `(p, 0, (σ₀ p, u₀ p))` the fast partial derivative
-`∂_u F` sends `RF p y` to `Pf y`, and that the slow partial derivative `∂_σ F` sends `RC p y` to a
-vector whose slow part is `y - Pf y`. If `F`, `σ₀` and `u₀` are `C^(k + N + 1)` and `RC` and `RF`
-are `C^(k + N)`, there are `C^k` coefficients `σᵢ` and `uᵢ` and a `C^k` function `Q` such that
-along the profiles `σ₀ p + ∑_{i < N} h^(i+1) • σᵢ p` and `u₀ p + ∑_{i < N} h^(i+1) • uᵢ p` the
-residual is `h^(N+1) • Q (p, h)`. -/
+/-- *$`C^k` families of approximate solutions by the slow-first recursion.* Let
+$`F (p, 0, (\sigma_0 p, u_0 p)) = 0` for every parameter $`p`, for a slow variable $`\sigma \in C`
+and a fast variable $`u \in D`, and let {lean}`Pf : Y → Y` be a linear map splitting the target into
+a fast part $`\operatorname{Pf}(y)` and a slow part $`y - \operatorname{Pf}(y)`. Suppose that at
+$`(p, 0, (\sigma_0 p, u_0 p))` the fast partial derivative $`\partial_u F` sends
+$`\operatorname{RF}(p)(y)` to $`\operatorname{Pf}(y)`, and that the slow partial derivative
+$`\partial_\sigma F` sends $`\operatorname{RC}(p)(y)` to a vector whose slow part is
+$`y - \operatorname{Pf}(y)`. If {lean}`F`, {lean}`σ₀` and {lean}`u₀` are $`C^{k + N + 1}` and
+{lean}`RC` and {lean}`RF` are $`C^{k + N}`, there are $`C^k` coefficients $`\sigma_i` and $`u_i` and
+a $`C^k` function $`Q` such that along the profiles
+$`\sigma_0 p + \sum_{i < N} h^{i+1} \cdot \sigma_i p` and
+$`u_0 p + \sum_{i < N} h^{i+1} \cdot u_i p` the residual is $`h^{N+1} \cdot Q (p, h)`. -/
 theorem exists_contDiff_forall_eq_pow_smul_of_slowFirst {k : ℕ∞} {N : ℕ}
     {F : P × ℝ × (C × D) → Y} {σ₀ : P → C} {u₀ : P → D} {RC : P → Y →L[ℝ] C}
     {RF : P → Y →L[ℝ] D} (hF : ContDiff ℝ (k + N + 1 : ℕ∞) F)
@@ -165,16 +181,19 @@ theorem exists_contDiff_forall_eq_pow_smul_of_slowFirst {k : ℕ∞} {N : ℕ}
   congr 2
   ext <;> simp [Prod.fst_sum, Prod.snd_sum]
 
-/-- **The slow-first recursion for an equation with a fast variable of size `h`.** Let
-`S (p, h, (σ, f))` vanish at `h = 0`, `f = 0`, and write the fast variable as `f = h • u`. At
-`h = 0` the normalized equation `h⁻¹ S (p, h, (σ, h • u))` is
-`L_σ (0, 1, (0, u))`, with `L_σ` the derivative of `S` at `(p, 0, (σ, 0))`. Suppose that
-`u₀ p` solves it at `σ₀ p`, that `L_(σ₀ p) (0, 0, (0, RF p y)) = Pf y`, and that the derivative in
-`σ` of `σ ↦ L_σ (0, 1, (0, u₀ p))` at `σ₀ p` sends `RC p y` to a vector whose slow part is
-`y - Pf y`. If `S` is `C^(k + N + 2)`, `σ₀` and `u₀` are `C^(k + N + 1)` and `RC` and `RF` are
-`C^(k + N)`, there are `C^k` coefficients `σᵢ` and `uᵢ` and a `C^k` function `Q` such that along
-`σ (p, h) = σ₀ p + ∑_{i < N} h^(i+1) • σᵢ p` and `f (p, h) = h • (u₀ p + ∑_{i < N} h^(i+1) • uᵢ p)`
-the residual `S (p, h, (σ (p, h), f (p, h)))` is `h^(N+2) • Q (p, h)`. -/
+/-- *The slow-first recursion for an equation with a fast variable of size $`h`.* Let
+$`S (p, h, (\sigma, f))` vanish at $`h = 0`, $`f = 0`, and write the fast variable as
+$`f = h \cdot u`. At $`h = 0` the normalized equation $`h^{-1} S (p, h, (\sigma, h \cdot u))` is
+$`L_{\sigma} (0, 1, (0, u))`, with $`L_{\sigma}` the derivative of {lean}`S` at
+$`(p, 0, (\sigma, 0))`. Suppose that $`u_0 p` solves it at $`\sigma_0 p`, that
+$`L_{\sigma_0 p} (0, 0, (0, \operatorname{RF}(p)(y))) = \operatorname{Pf}(y)`, and that the
+derivative in $`\sigma` of $`\sigma \mapsto L_{\sigma} (0, 1, (0, u_0 p))` at $`\sigma_0 p` sends
+$`\operatorname{RC}(p)(y)` to a vector whose slow part is $`y - \operatorname{Pf}(y)`. If {lean}`S`
+is $`C^{k + N + 2}`, {lean}`σ₀` and {lean}`u₀` are $`C^{k + N + 1}` and {lean}`RC` and {lean}`RF`
+are $`C^{k + N}`, there are $`C^k` coefficients $`\sigma_i` and $`u_i` and a $`C^k` function $`Q`
+such that along $`\sigma (p, h) = \sigma_0 p + \sum_{i < N} h^{i+1} \cdot \sigma_i p` and
+$`f (p, h) = h \cdot (u_0 p + \sum_{i < N} h^{i+1} \cdot u_i p)` the residual
+$`S (p, h, (\sigma (p, h), f (p, h)))` is $`h^{N+2} \cdot Q (p, h)`. -/
 theorem exists_contDiff_forall_eq_pow_smul_of_slowFirst_of_forall_eq_zero {k : ℕ∞} {N : ℕ}
     {S : P × ℝ × (C × D) → Y} {σ₀ : P → C} {u₀ : P → D} {RC : P → Y →L[ℝ] C}
     {RF : P → Y →L[ℝ] D} (hS : ContDiff ℝ (k + N + 1 + 1 : ℕ∞) S)

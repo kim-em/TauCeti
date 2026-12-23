@@ -6,26 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orders of vanishing of products
 
-A function vanishes to order `m` at `x` when its iterated derivatives of every order `i < m`
-vanish at `x`. By the Leibniz rule, orders of vanishing add under multiplication: if `g` vanishes
-to order `m` and `h` to order `n` at `x`, then `g * h` vanishes to order `m + n` at `x`. This is
-the analytic half of the identification of the powers of the ideal of functions vanishing at a
-point with the functions whose jets vanish there.
+A function vanishes to order $`m` at $`x` when its iterated derivatives of every order $`i < m`
+vanish at $`x`. By the Leibniz rule, orders of vanishing add under multiplication: if $`g` vanishes
+to order $`m` and $`h` to order $`n` at $`x`, then $`g \cdot h` vanishes to order $`m + n` at $`x`.
+This is the analytic half of the identification of the powers of the ideal of functions vanishing at
+a point with the functions whose jets vanish there.
 
-The same holds for the application `f y (g y)` of a family of continuous linear maps to a family
+The same holds for the application $`f(y)(g(y))` of a family of continuous linear maps to a family
 of vectors. Applied repeatedly through currying, it shows that a smooth family of multilinear maps
-evaluated on `k` copies of the increment `y - x` vanishes to order `k` at `x`, the form in which
+evaluated on $`k` copies of the increment $`y - x` vanishes to order $`k` at $`x`, the form in which
 the remainder of Taylor's formula enters the coefficients of a local operator.
 
-In particular a product `f₁ ⋯ fᵣ • u` of `r` functions vanishing at `x` with a map `u` vanishes to
-order `r` at `x` (`TauCeti.iteratedFDeriv_prod_smul_eq_zero_of_lt`).
+In particular a product $`f_1 \cdots f_r \cdot u` of $`r` functions vanishing at $`x` with a map
+$`u` vanishes to order $`r` at $`x` ({forward}`TauCeti.iteratedFDeriv_prod_smul_eq_zero_of_lt`).
 
 The Leibniz rule also bounds the derivatives of a finite product of functions by those of its
-factors (`TauCeti.norm_iteratedFDeriv_prod_le_of_forall_le`).
+factors ({forward}`TauCeti.norm_iteratedFDeriv_prod_le_of_forall_le`).
 -/
 
 public section
@@ -36,9 +39,9 @@ variable {𝕜 E F G A : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGro
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   [NormedRing A] [NormedAlgebra 𝕜 A]
 
-/-- **Orders of vanishing add under application.** If the iterated derivatives of a family of
-continuous linear maps `f` of order `i < m` and those of `g` of order `i < n` vanish at `x`, then
-so do those of `y ↦ f y (g y)` of every order `k < m + n`. -/
+/-- *Orders of vanishing add under application.* If the iterated derivatives of a family of
+continuous linear maps {lean}`f` of order $`i < m` and those of {lean}`g` of order $`i < n` vanish
+at {lean}`x`, then so do those of {lean}`fun y ↦ f y (g y)` of every order $`k < m + n`. -/
 theorem iteratedFDeriv_clm_apply_eq_zero_of_lt_add {f : E → F →L[𝕜] G} {g : E → F}
     {N : WithTop ℕ∞} {x : E} (hf : ContDiffAt 𝕜 N f x) (hg : ContDiffAt 𝕜 N g x) {m n k : ℕ}
     (hfx : ∀ i < m, iteratedFDeriv 𝕜 i f x = 0) (hgx : ∀ i < n, iteratedFDeriv 𝕜 i g x = 0)
@@ -59,9 +62,9 @@ theorem iteratedFDeriv_clm_apply_eq_zero_of_lt_add {f : E → F →L[𝕜] G} {g
   · simp [hfx i him]
   · simp [hgx (k - i) (by omega)]
 
-/-- **Orders of vanishing add under multiplication.** If the iterated derivatives of `g` of order
-`i < m` and those of `h` of order `i < n` vanish at `x`, then so do those of `g * h` of every
-order `k < m + n`. -/
+/-- *Orders of vanishing add under multiplication.* If the iterated derivatives of {lean}`g` of
+order $`i < m` and those of {lean}`h` of order $`i < n` vanish at {lean}`x`, then so do those of
+$`g \cdot h` of every order $`k < m + n`. -/
 theorem iteratedFDeriv_mul_eq_zero_of_lt_add {g h : E → A} {N : WithTop ℕ∞} {x : E}
     (hg : ContDiffAt 𝕜 N g x) (hh : ContDiffAt 𝕜 N h x) {m n k : ℕ}
     (hgx : ∀ i < m, iteratedFDeriv 𝕜 i g x = 0) (hhx : ∀ i < n, iteratedFDeriv 𝕜 i h x = 0)
@@ -77,9 +80,10 @@ theorem iteratedFDeriv_mul_eq_zero_of_lt_add {g h : E → A} {N : WithTop ℕ∞
   ext
   simp
 
-/-- **A multilinear map on `k` copies of the increment vanishes to order `k`.** If the iterated
-derivatives of a family `S` of continuous `k`-multilinear maps of order `i < m` vanish at `x`, then
-so do those of `y ↦ S y (y - x, …, y - x)` of every order `n < m + k`. -/
+/-- *A multilinear map on {lean}`k` copies of the increment vanishes to order {lean}`k`.* If the
+iterated derivatives of a family {lean}`S` of continuous {lean}`k`-multilinear maps of order
+$`i < m` vanish at {lean}`x`, then so do those of $`y \mapsto S y (y - x, \ldots, y - x)` of every
+order $`n < m + k`. -/
 theorem iteratedFDeriv_apply_sub_eq_zero_of_lt_add {N : WithTop ℕ∞} {x : E} :
     ∀ {k : ℕ} {S : E → E [×k]→L[𝕜] F}, ContDiffAt 𝕜 N S x → ∀ {m n : ℕ},
       (∀ i < m, iteratedFDeriv 𝕜 i S x = 0) → n < m + k → n ≤ N →
@@ -125,8 +129,9 @@ theorem iteratedFDeriv_apply_sub_eq_zero_of_lt_add {N : WithTop ℕ∞} {x : E} 
     rw [h]
     exact iteratedFDeriv_apply_sub_eq_zero_of_lt_add (hLS.clm_apply hsub) hS'x (by omega) hnN
 
-/-- **Orders of vanishing of a product.** A product `f₁ ⋯ fᵣ • u` of `r` functions vanishing at `x`
-with a map `u`, all `C^r` at `x`, has vanishing derivatives of every order below `r` at `x`. -/
+/-- *Orders of vanishing of a product.* A product $`f_1 \cdots f_r \cdot u` of {lean}`r` functions
+vanishing at {lean}`x` with a map {lean}`u`, all $`C^r` at {lean}`x`, has vanishing derivatives of
+every order below {lean}`r` at {lean}`x`. -/
 theorem iteratedFDeriv_prod_smul_eq_zero_of_lt {r : ℕ} {f : Fin r → E → 𝕜} {u : E → F} {x : E}
     (hf : ∀ i, ContDiffAt 𝕜 r (f i) x) (hu : ContDiffAt 𝕜 r u x) (hfx : ∀ i, f i x = 0) {k : ℕ}
     (hk : k < r) :
@@ -154,9 +159,9 @@ theorem iteratedFDeriv_prod_smul_eq_zero_of_lt {r : ℕ} {f : Fin r → E → �
     ext
     simp [hfx]
 
-/-- **Leibniz bound for a finite product.** If the derivatives of order at most `k ≤ N` at `y` of
-finitely many `C^N` functions `f i` are bounded by `C i`, then those of their product are bounded
-by `2 ^ (k * #u) ∏ i ∈ u, C i`. -/
+/-- *Leibniz bound for a finite product.* If the derivatives of order at most $`k \le N` at
+{lean}`y` of finitely many $`C^N` functions $`f(i)` are bounded by $`C(i)`, then those of their
+product are bounded by {lean}`2 ^ (k * u.card) * ∏ i ∈ u, C i`. -/
 theorem norm_iteratedFDeriv_prod_le_of_forall_le {ι A' : Type*} [NormedCommRing A']
     [NormedAlgebra 𝕜 A'] [NormOneClass A'] (u : Finset ι) {f : ι → E → A'} {N : WithTop ℕ∞}
     (hf : ∀ i ∈ u, ContDiff 𝕜 N (f i)) {k : ℕ} (hk : k ≤ N) {C : ι → ℝ} {y : E}

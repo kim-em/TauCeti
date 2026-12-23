@@ -11,75 +11,90 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import TauCeti.Geometry.Manifold.Diffeomorph.Perturbation
 import TauCeti.Analysis.Calculus.Deriv.Const
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The displacement isotopy of a map close to the identity
 
-Let `h : E → E` be a map of a real Banach space whose displacement `u = h - id` is Lipschitz with
-constant `c < 1`; for a `C¹` map this says that `‖Dh - 1‖ ≤ c` everywhere, so `h` is `C¹`-close to
-the identity. For a function `ρ` of a real parameter `τ` with `|ρ τ| ≤ 1`, the
-**displacement isotopy** is
+Let $`h : E \to E` be a map of a real Banach space whose displacement $`u = h - \operatorname{id}`
+is Lipschitz with constant $`c < 1`; for a $`C^1` map this says that $`\|Dh - 1\| \le c` everywhere,
+so $`h` is $`C^1`-close to the identity. For a function $`\rho` of a real parameter $`\tau` with
+$`|\rho \tau| \le 1`, the *displacement isotopy* is
 
-`h_τ z = z + ρ(τ) • (h z - z)` (`TauCeti.displacementIsotopy`).
+$`h_{\tau} z = z + \rho(\tau) \cdot (h z - z)` ({forward}`TauCeti.displacementIsotopy`).
 
-It is the identity where `ρ τ = 0`, it is `h` where `ρ τ = 1`, and it fixes every fixed point of
-`h`. For a cutoff `ρ` that vanishes before a parameter window and equals `1` after it, it moves
-the identity to `h` across that window. This is how an endpoint map of a flow box which is close
-to the identity, such as the transition map of a modified vector field across a regular slab, is
-realized by an actual isotopy, so that the modification can be spread over the slab.
+It is the identity where $`\rho \tau = 0`, it is $`h` where $`\rho \tau = 1`, and it fixes every
+fixed point of $`h`. For a cutoff $`\rho` that vanishes before a parameter window and equals $`1`
+after it, it moves the identity to $`h` across that window. This is how an endpoint map of a flow
+box which is close to the identity, such as the transition map of a modified vector field across a
+regular slab, is realized by an actual isotopy, so that the modification can be spread over the
+slab.
 
-**Slices.** Each slice `h_τ` perturbs the identity by `ρ τ • (h - id)`, which is `c`-Lipschitz,
-so it is `(1 - c)⁻¹`-antilipschitz (`TauCeti.antilipschitzWith_displacementIsotopy`) and a
-homeomorphism of `E` (`TauCeti.displacementIsotopyHomeomorph`, by
-`LipschitzWith.idAddSmulHomeomorph`). Its inverse is `(1 - c)⁻¹`-Lipschitz
-(`TauCeti.lipschitzWith_displacementIsotopyHomeomorph_symm`). The differential
-`1 + ρ τ • (Dh - 1)` of `h_τ` is invertible, since `‖ρ τ • (Dh - 1)‖ ≤ c < 1`
-(`TauCeti.displacementIsotopyFDerivEquiv`, `TauCeti.hasFDerivAt_displacementIsotopyHomeomorph`),
-and the differential of the inverse is its inverse
-(`TauCeti.hasFDerivAt_displacementIsotopyHomeomorph_symm`), of norm at most `(1 - c)⁻¹`
-(`TauCeti.norm_displacementIsotopyFDerivEquiv_symm_le`). So when `h` is `C^n`, `1 ≤ n`, the
-inverse is `C^n` too and `h_τ` is a `C^n` diffeomorphism (`TauCeti.displacementIsotopyDiffeomorph`).
+*Slices.* Each slice $`h_{\tau}` perturbs the identity by $`\rho \tau \cdot (h - id)`, which is
+$`c`-Lipschitz, so it is $`(1 - c)^{-1}`-antilipschitz
+({forward}`TauCeti.antilipschitzWith_displacementIsotopy`) and a homeomorphism of $`E`
+({forward}`TauCeti.displacementIsotopyHomeomorph`, by {name}`LipschitzWith.idAddSmulHomeomorph`).
+Its inverse is $`(1 - c)^{-1}`-Lipschitz
+({forward}`TauCeti.lipschitzWith_displacementIsotopyHomeomorph_symm`). The differential
+$`1 + \rho(\tau) \cdot (Dh - 1)` of $`h_{\tau}` is invertible, since
+$`\|\rho(\tau) \cdot (Dh - 1)\| \le c < 1` ({forward}`TauCeti.displacementIsotopyFDerivEquiv`,
+{forward}`TauCeti.hasFDerivAt_displacementIsotopyHomeomorph`), and the differential of the inverse
+is its inverse ({forward}`TauCeti.hasFDerivAt_displacementIsotopyHomeomorph_symm`), of norm at most
+$`(1 - c)^{-1}` ({forward}`TauCeti.norm_displacementIsotopyFDerivEquiv_symm_le`). So when $`h` is
+$`C^n`, $`1 \le n`, the inverse is $`C^n` too and $`h_{\tau}` is a $`C^n` diffeomorphism
+({forward}`TauCeti.displacementIsotopyDiffeomorph`).
 
-**The whole isotopy.** The time-preserving map `(τ, z) ↦ (τ, h_τ z)` of `ℝ × E` is a homeomorphism
-for continuous `ρ` (`TauCeti.displacementIsotopyTotalHomeomorph`). Its differential is block
-triangular with invertible diagonal blocks, so when `h` and `ρ` are `C^n` its inverse is `C^n`:
-the inverses `h_τ⁻¹ y` depend jointly `C^n` on `(τ, y)`
-(`TauCeti.contDiff_displacementIsotopyHomeomorph_symm_uncurry`).
+*The whole isotopy.* The time-preserving map $`(\tau, z) \mapsto (\tau, h_{\tau} z)` of
+$`\mathbb{R} \times E` is a homeomorphism for continuous $`\rho`
+({forward}`TauCeti.displacementIsotopyTotalHomeomorph`). Its differential is block triangular with
+invertible diagonal blocks, so when $`h` and $`\rho` are $`C^n` its inverse is $`C^n`: the inverses
+$`h_{\tau}^{-1} y` depend jointly $`C^n` on $`(\tau, y)`
+({forward}`TauCeti.contDiff_displacementIsotopyHomeomorph_symm_uncurry`).
 
-**The generator.** The isotopy is the flow of the time-dependent vector field
+*The generator.* The isotopy is the flow of the time-dependent vector field
 
-`Z_τ = ρ'(τ) • (h - id) ∘ h_τ⁻¹` (`TauCeti.displacementIsotopyGenerator`):
+$`Z_{\tau} = \rho'(\tau) \cdot (h - id) \circ h_{\tau}^{-1}`
+({forward}`TauCeti.displacementIsotopyGenerator`):
 
-`d/dτ h_τ z = Z_τ (h_τ z)` (`TauCeti.hasDerivAt_displacementIsotopy_generator`). When `h` is `C^n`
-and `ρ` is `C^(n+1)`, the generator is jointly `C^n` in `(τ, y)`
-(`TauCeti.contDiff_displacementIsotopyGenerator`); its spatial differential at `y` is
-`ρ'(τ) • (Dh - 1) ∘ (Dh_τ)⁻¹` evaluated at `h_τ⁻¹ y`
-(`TauCeti.hasFDerivAt_displacementIsotopyGenerator`). It vanishes at the fixed points of `h`, so
-its support at each time lies in the set moved by `h`, and it vanishes at the times where
-`ρ' = 0`; in particular, for a cutoff `ρ` that is constant up to `τ₀` and constant from `τ₁` on,
-it vanishes outside the open slab `(τ₀, τ₁)`
-(`TauCeti.displacementIsotopyGenerator_of_notMem_Ioo`). Its size and its Lipschitz constant are
-controlled by those of the displacement: `‖Z_τ y‖ ≤ |ρ'(τ)| C` when `‖h z - z‖ ≤ C` everywhere
-(`TauCeti.norm_displacementIsotopyGenerator_le`), and `Z_τ` is
-`|ρ'(τ)| c (1 - c)⁻¹`-Lipschitz (`TauCeti.lipschitzWith_displacementIsotopyGenerator`). So a map
-which is `C¹`-close to the identity is generated by a `C¹`-small time-dependent vector field.
+$`\frac{d}{d\tau} h_{\tau}(z) = Z_{\tau}(h_{\tau}(z))`
+({forward}`TauCeti.hasDerivAt_displacementIsotopy_generator`). When $`h` is $`C^n` and $`\rho` is
+$`C^{n+1}`, the generator is jointly $`C^n` in $`(\tau, y)`
+({forward}`TauCeti.contDiff_displacementIsotopyGenerator`); its spatial differential at $`y` is
+$`\rho'(\tau) \cdot (Dh - 1) \circ (Dh_{\tau})^{-1}` evaluated at $`h_{\tau}^{-1} y`
+({forward}`TauCeti.hasFDerivAt_displacementIsotopyGenerator`). It vanishes at the fixed points of
+$`h`, so its support at each time lies in the set moved by $`h`, and it vanishes at the times where
+$`\rho' = 0`; in particular, for a cutoff $`\rho` that is constant up to $`\tau_0` and constant from
+$`\tau_1` on, it vanishes outside the open slab $`(\tau_0, \tau_1)`
+({forward}`TauCeti.displacementIsotopyGenerator_of_notMem_Ioo`). Its size and its Lipschitz constant
+are controlled by those of the displacement: $`\|Z_{\tau} y\| \le |\rho'(\tau)| C` when
+$`\|h z - z\| \le C` everywhere ({forward}`TauCeti.norm_displacementIsotopyGenerator_le`), and
+$`Z_{\tau}` is $`|\rho'(\tau)| c (1 - c)^{-1}`-Lipschitz
+({forward}`TauCeti.lipschitzWith_displacementIsotopyGenerator`). So a map which is $`C^1`-close to
+the identity is generated by a $`C^1`-small time-dependent vector field.
 
 ## Main declarations
 
-* `TauCeti.displacementIsotopy`: the isotopy `h_τ z = z + ρ(τ) • (h z - z)`.
-* `TauCeti.displacementIsotopyHomeomorph`, `TauCeti.displacementIsotopyDiffeomorph`: its slices
-  as homeomorphisms and as `C^n` diffeomorphisms.
-* `TauCeti.displacementIsotopyFDerivEquiv`: the differential of a slice
-  (`TauCeti.hasFDerivAt_displacementIsotopyHomeomorph`), with
-  `TauCeti.hasFDerivAt_displacementIsotopyHomeomorph_symm` for the differential of its inverse and
-  `TauCeti.norm_displacementIsotopyFDerivEquiv_symm_le` for the norm of that inverse.
-* `TauCeti.displacementIsotopyTotalHomeomorph`: the map `(τ, z) ↦ (τ, h_τ z)` of `ℝ × E`.
-* `TauCeti.contDiff_displacementIsotopyHomeomorph_symm_uncurry`: joint `C^n` regularity of the
-  inverses.
-* `TauCeti.displacementIsotopyGenerator`: the generator `Z_τ = ρ'(τ) • (h - id) ∘ h_τ⁻¹`, with
-  `TauCeti.hasDerivAt_displacementIsotopy_generator`,
-  `TauCeti.contDiff_displacementIsotopyGenerator` and
-  `TauCeti.hasFDerivAt_displacementIsotopyGenerator`.
+* {forward}`TauCeti.displacementIsotopy`: the isotopy
+  $`h_{\tau} z = z + \rho(\tau) \cdot (h z - z)`.
+* {forward}`TauCeti.displacementIsotopyHomeomorph`,
+  {forward}`TauCeti.displacementIsotopyDiffeomorph`: its slices as homeomorphisms and as $`C^n`
+  diffeomorphisms.
+* {forward}`TauCeti.displacementIsotopyFDerivEquiv`: the differential of a slice
+  ({forward}`TauCeti.hasFDerivAt_displacementIsotopyHomeomorph`), with
+  {forward}`TauCeti.hasFDerivAt_displacementIsotopyHomeomorph_symm` for the differential of its
+  inverse and {forward}`TauCeti.norm_displacementIsotopyFDerivEquiv_symm_le` for the norm of that
+  inverse.
+* {forward}`TauCeti.displacementIsotopyTotalHomeomorph`: the map
+  $`(\tau, z) \mapsto (\tau, h_{\tau} z)` of $`\mathbb{R} \times E`.
+* {forward}`TauCeti.contDiff_displacementIsotopyHomeomorph_symm_uncurry`: joint $`C^n` regularity of
+  the inverses.
+* {forward}`TauCeti.displacementIsotopyGenerator`: the generator
+  $`Z_{\tau} = \rho'(\tau) \cdot (h - id) \circ h_{\tau}^{-1}`, with
+  {forward}`TauCeti.hasDerivAt_displacementIsotopy_generator`,
+  {forward}`TauCeti.contDiff_displacementIsotopyGenerator` and
+  {forward}`TauCeti.hasFDerivAt_displacementIsotopyGenerator`.
 -/
 
 public section
@@ -93,9 +108,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **The displacement isotopy** `h_τ z = z + ρ(τ) • (h z - z)` of a map `h : E → E` along a real
-function `ρ`: at the parameter `τ` it moves every point the fraction `ρ τ` of the way from `z` to
-`h z`. -/
+/-- *The displacement isotopy* $`h_{\tau} z = z + \rho(\tau) \cdot (h z - z)` of a map
+$`h : E \to E` along a real function {lean}`ρ`: at the parameter {lean}`τ` it moves every point the
+fraction {lean}`ρ τ` of the way from {lean}`z` to {lean}`h z`. -/
 def displacementIsotopy (h : E → E) (ρ : ℝ → ℝ) (τ : ℝ) (z : E) : E :=
   z + ρ τ • (h z - z)
 
@@ -107,51 +122,52 @@ theorem displacementIsotopy_apply (h : E → E) (ρ : ℝ → ℝ) (τ : ℝ) (z
     displacementIsotopy h ρ τ z = z + ρ τ • (h z - z) :=
   (rfl)
 
-/-- The point `h_τ z` is the point of the segment from `z` to `h z` with parameter `ρ τ`. -/
+/-- The point $`h_{\tau} z` is the point of the segment from {lean}`z` to {lean}`h z` with parameter
+{lean}`ρ τ`. -/
 theorem displacementIsotopy_eq_lineMap (h : E → E) (ρ : ℝ → ℝ) (τ : ℝ) (z : E) :
     displacementIsotopy h ρ τ z = AffineMap.lineMap z (h z) (ρ τ) := by
   rw [displacementIsotopy_apply, AffineMap.lineMap_apply_module', add_comm]
 
-/-- Where `ρ τ = 0` the displacement isotopy is the identity. -/
+/-- Where {lean}`ρ τ = 0` the displacement isotopy is the identity. -/
 theorem displacementIsotopy_of_eq_zero (hτ : ρ τ = 0) : displacementIsotopy h ρ τ = id := by
   funext z
   simp [displacementIsotopy_apply, hτ]
 
-/-- Where `ρ τ = 1` the displacement isotopy is `h`. -/
+/-- Where {lean}`ρ τ = 1` the displacement isotopy is {lean}`h`. -/
 theorem displacementIsotopy_of_eq_one (hτ : ρ τ = 1) : displacementIsotopy h ρ τ = h := by
   funext z
   simp [displacementIsotopy_apply, hτ]
 
-/-- The displacement isotopy fixes every fixed point of `h`. -/
+/-- The displacement isotopy fixes every fixed point of {lean}`h`. -/
 theorem displacementIsotopy_apply_of_apply_eq (hz : h z = z) :
     displacementIsotopy h ρ τ z = z := by
   simp [displacementIsotopy_apply, hz]
 
-/-- The parameter derivative of the displacement isotopy at a point is `ρ' • (h z - z)`. -/
+/-- The parameter derivative of the displacement isotopy at a point is {lean}`ρ' • (h z - z)`. -/
 theorem hasDerivAt_displacementIsotopy {ρ' : ℝ} (hρ : HasDerivAt ρ ρ' τ) (z : E) :
     HasDerivAt (fun τ ↦ displacementIsotopy h ρ τ z) (ρ' • (h z - z)) τ := by
   exact (hρ.smul_const (h z - z)).const_add z
 
-/-- The differential of a slice of the displacement isotopy is `1 + ρ τ • (h' - 1)`. -/
+/-- The differential of a slice of the displacement isotopy is {lean}`1 + ρ τ • (h' - 1)`. -/
 theorem hasFDerivAt_displacementIsotopy {h' : E →L[ℝ] E} (hh : HasFDerivAt h h' z) :
     HasFDerivAt (displacementIsotopy h ρ τ)
       (ContinuousLinearMap.id ℝ E + ρ τ • (h' - ContinuousLinearMap.id ℝ E)) z :=
   (hasFDerivAt_id z).add ((hh.sub (hasFDerivAt_id z)).const_smul (ρ τ))
 
 /-- The differential of a slice of the displacement isotopy of a differentiable map is
-`z ↦ 1 + ρ τ • D(h - id) z`. -/
+$`z \mapsto 1 + \rho \tau \cdot D(h - id) z`. -/
 theorem fderiv_displacementIsotopy (hh : Differentiable ℝ h) (τ : ℝ) :
     fderiv ℝ (displacementIsotopy h ρ τ) = (fun _ ↦ 1) + ρ τ • fderiv ℝ fun z ↦ h z - z := by
   funext z
   rw [(hasFDerivAt_displacementIsotopy (hh z).hasFDerivAt).fderiv, Pi.add_apply, Pi.smul_apply,
     fderiv_fun_sub (hh z) differentiableAt_fun_id, fderiv_fun_id, ContinuousLinearMap.one_def]
 
-/-- Each slice of the displacement isotopy is `C^n` when `h` is. -/
+/-- Each slice of the displacement isotopy is $`C^n` when {lean}`h` is. -/
 theorem contDiff_displacementIsotopy_slice {n : WithTop ℕ∞} (hh : ContDiff ℝ n h) (τ : ℝ) :
     ContDiff ℝ n (displacementIsotopy h ρ τ) :=
   contDiff_id.add (contDiff_const.smul (hh.sub contDiff_id))
 
-/-- The displacement isotopy is jointly `C^n` in the parameter and the point. -/
+/-- The displacement isotopy is jointly $`C^n` in the parameter and the point. -/
 theorem contDiff_displacementIsotopy {n : WithTop ℕ∞} (hh : ContDiff ℝ n h)
     (hρ : ContDiff ℝ n ρ) : ContDiff ℝ n fun p : ℝ × E ↦ displacementIsotopy h ρ p.1 p.2 :=
   contDiff_snd.add ((hρ.comp contDiff_fst).smul ((hh.comp contDiff_snd).sub contDiff_snd))
@@ -164,17 +180,17 @@ section Homeomorph
 
 variable {h : E → E} {ρ : ℝ → ℝ} {c : ℝ≥0}
 
-/-- **A slice of the displacement isotopy is `(1 - c)⁻¹`-antilipschitz** when the displacement
-`h - id` is `c`-Lipschitz with `c < 1` and `|ρ τ| ≤ 1`. -/
+/-- *A slice of the displacement isotopy is $`(1 - c)^{-1}`-antilipschitz* when the displacement
+$`h - \operatorname{id}` is {lean}`c`-Lipschitz with $`c < 1` and {lean}`|ρ τ| ≤ 1`. -/
 theorem antilipschitzWith_displacementIsotopy (hu : LipschitzWith c fun z ↦ h z - z) (hc : c < 1)
     {τ : ℝ} (hτ : |ρ τ| ≤ 1) : AntilipschitzWith (1 - c)⁻¹ (displacementIsotopy h ρ τ) :=
   (hu.const_smul_of_norm_le_one ((Real.norm_eq_abs _).trans_le hτ)).antilipschitzWith_id_add hc
 
 variable [CompleteSpace E]
 
-/-- **A slice of the displacement isotopy is a homeomorphism** of `E` when the displacement
-`h - id` is `c`-Lipschitz with `c < 1` and `|ρ τ| ≤ 1`. It is the perturbation
-`LipschitzWith.idAddSmulHomeomorph` of the identity by `ρ τ • (h - id)`. -/
+/-- *A slice of the displacement isotopy is a homeomorphism* of {lean}`E` when the displacement
+$`h - \operatorname{id}` is {lean}`c`-Lipschitz with $`c < 1` and {lean}`|ρ τ| ≤ 1`. It is the
+perturbation {name}`LipschitzWith.idAddSmulHomeomorph` of the identity by {lean}`ρ τ • (h - id)`. -/
 def displacementIsotopyHomeomorph (hu : LipschitzWith c fun z ↦ h z - z) (hc : c < 1) (τ : ℝ)
     (hτ : |ρ τ| ≤ 1) : E ≃ₜ E :=
   hu.idAddSmulHomeomorph hc (ρ τ) ((Real.norm_eq_abs _).trans_le hτ)
@@ -185,16 +201,16 @@ theorem coe_displacementIsotopyHomeomorph (hu : LipschitzWith c fun z ↦ h z - 
     ⇑(displacementIsotopyHomeomorph hu hc τ hτ) = displacementIsotopy h ρ τ :=
   hu.coe_idAddSmulHomeomorph hc _ _
 
-/-- A slice is the perturbation `LipschitzWith.idAddHomeomorph` of the identity by
-`ρ τ • (h - id)`. -/
+/-- A slice is the perturbation {name}`LipschitzWith.idAddHomeomorph` of the identity by
+{lean}`ρ τ • (h - id)`. -/
 private theorem displacementIsotopyHomeomorph_eq (hu : LipschitzWith c fun z ↦ h z - z)
     (hc : c < 1) (τ : ℝ) (hτ : |ρ τ| ≤ 1) :
     displacementIsotopyHomeomorph hu hc τ hτ =
       (hu.const_smul_of_norm_le_one ((Real.norm_eq_abs _).trans_le hτ)).idAddHomeomorph ℝ hc :=
   hu.idAddSmulHomeomorph_def hc _ _
 
-/-- The inverse of a slice moves `y` back by the displacement at its preimage:
-`h_τ⁻¹ y = y - ρ(τ) • (h w - w)` for `w = h_τ⁻¹ y`. -/
+/-- The inverse of a slice moves {lean}`y` back by the displacement at its preimage:
+$`h_{\tau}^{-1} y = y - \rho(\tau) \cdot (h w - w)` for $`w = h_{\tau}^{-1} y`. -/
 theorem displacementIsotopyHomeomorph_symm_apply (hu : LipschitzWith c fun z ↦ h z - z)
     (hc : c < 1) (τ : ℝ) (hτ : |ρ τ| ≤ 1) (y : E) :
     (displacementIsotopyHomeomorph hu hc τ hτ).symm y =
@@ -206,14 +222,14 @@ theorem displacementIsotopyHomeomorph_symm_apply (hu : LipschitzWith c fun z ↦
     exact (displacementIsotopyHomeomorph hu hc τ hτ).apply_symm_apply y
   rw [← hw, displacementIsotopy_apply, add_sub_cancel_right]
 
-/-- The inverse of a slice fixes every fixed point of `h`. -/
+/-- The inverse of a slice fixes every fixed point of {lean}`h`. -/
 theorem displacementIsotopyHomeomorph_symm_apply_of_apply_eq
     (hu : LipschitzWith c fun z ↦ h z - z) (hc : c < 1) (τ : ℝ) (hτ : |ρ τ| ≤ 1) {y : E}
     (hy : h y = y) : (displacementIsotopyHomeomorph hu hc τ hτ).symm y = y := by
   rw [Homeomorph.symm_apply_eq, coe_displacementIsotopyHomeomorph,
     displacementIsotopy_apply_of_apply_eq hy]
 
-/-- **The inverse of a slice is `(1 - c)⁻¹`-Lipschitz.** -/
+/-- *The inverse of a slice is $`(1 - c)^{-1}`-Lipschitz.* -/
 theorem lipschitzWith_displacementIsotopyHomeomorph_symm (hu : LipschitzWith c fun z ↦ h z - z)
     (hc : c < 1) (τ : ℝ) (hτ : |ρ τ| ≤ 1) :
     LipschitzWith (1 - c)⁻¹ (displacementIsotopyHomeomorph hu hc τ hτ).symm := by
@@ -228,9 +244,10 @@ section Diffeomorph
 
 variable [CompleteSpace E] {h : E → E} {ρ : ℝ → ℝ} {c : ℝ≥0} {n : WithTop ℕ∞}
 
-/-- The differential `1 + ρ τ • (Dh z - 1)` of a slice of the displacement isotopy at `z`, as a
-continuous linear equivalence: it is invertible since `‖ρ τ • (Dh z - 1)‖ ≤ c < 1`. It is
-`LipschitzWith.idAddFDerivEquiv` for the displacement `ρ τ • (h - id)`. -/
+/-- The differential $`1 + \rho(\tau) \cdot (Dh(z) - 1)` of a slice of the displacement isotopy at
+{lean}`z`, as a continuous linear equivalence: it is invertible since
+$`\|\rho(\tau) \cdot (Dh(z) - 1)\| \le c < 1`. It is {name}`LipschitzWith.idAddFDerivEquiv` for the
+displacement {lean}`ρ τ • (h - id)`. -/
 def displacementIsotopyFDerivEquiv (hu : LipschitzWith c fun z ↦ h z - z) (hc : c < 1) (τ : ℝ)
     (hτ : |ρ τ| ≤ 1) (z : E) : E ≃L[ℝ] E :=
   (hu.const_smul_of_norm_le_one ((Real.norm_eq_abs _).trans_le hτ)).idAddFDerivEquiv ℝ hc z
@@ -249,8 +266,8 @@ theorem displacementIsotopyFDerivEquiv_apply (hu : LipschitzWith c fun z ↦ h z
   rw [← ContinuousLinearEquiv.coe_coe, coe_displacementIsotopyFDerivEquiv hu hc τ hτ hh]
   simp
 
-/-- **The differential of the inverse of a slice** at `y` is the inverse of the differential of
-the slice at `h_τ⁻¹ y`. -/
+/-- *The differential of the inverse of a slice* at {lean}`y` is the inverse of the differential of
+the slice at $`h_{\tau}^{-1} y`. -/
 theorem hasFDerivAt_displacementIsotopyHomeomorph_symm (hu : LipschitzWith c fun z ↦ h z - z)
     (hc : c < 1) (τ : ℝ) (hτ : |ρ τ| ≤ 1) {y : E}
     (hh : DifferentiableAt ℝ h ((displacementIsotopyHomeomorph hu hc τ hτ).symm y)) :
@@ -261,8 +278,8 @@ theorem hasFDerivAt_displacementIsotopyHomeomorph_symm (hu : LipschitzWith c fun
   exact LipschitzWith.hasFDerivAt_idAddHomeomorph_symm _ hc
     ((hh.sub differentiableAt_id).const_smul (ρ τ))
 
-/-- **The differential of a slice**: `h_τ` has the differential `displacementIsotopyFDerivEquiv`
-at every point where `h` is differentiable. -/
+/-- *The differential of a slice*: $`h_{\tau}` has the differential
+{name}`displacementIsotopyFDerivEquiv` at every point where {lean}`h` is differentiable. -/
 theorem hasFDerivAt_displacementIsotopyHomeomorph (hu : LipschitzWith c fun z ↦ h z - z)
     (hc : c < 1) (τ : ℝ) (hτ : |ρ τ| ≤ 1) {z : E} (hh : DifferentiableAt ℝ h z) :
     HasFDerivAt (displacementIsotopyHomeomorph hu hc τ hτ)
@@ -270,8 +287,8 @@ theorem hasFDerivAt_displacementIsotopyHomeomorph (hu : LipschitzWith c fun z �
   rw [coe_displacementIsotopyHomeomorph, coe_displacementIsotopyFDerivEquiv hu hc τ hτ hh]
   exact hasFDerivAt_displacementIsotopy hh.hasFDerivAt
 
-/-- The inverse of the differential of a slice at a point where `h` is differentiable, which is
-the differential of `h_τ⁻¹` at `h_τ z`, has norm at most `(1 - c)⁻¹`. -/
+/-- The inverse of the differential of a slice at a point where {lean}`h` is differentiable, which
+is the differential of $`h_{\tau}^{-1}` at $`h_{\tau} z`, has norm at most $`(1 - c)^{-1}`. -/
 theorem norm_displacementIsotopyFDerivEquiv_symm_le (hu : LipschitzWith c fun z ↦ h z - z)
     (hc : c < 1) (τ : ℝ) (hτ : |ρ τ| ≤ 1) {z : E} (hh : DifferentiableAt ℝ h z) :
     ‖((displacementIsotopyFDerivEquiv hu hc τ hτ z).symm : E →L[ℝ] E)‖ ≤ ((1 - c)⁻¹ : ℝ≥0) := by
@@ -281,7 +298,7 @@ theorem norm_displacementIsotopyFDerivEquiv_symm_le (hu : LipschitzWith c fun z 
   rwa [(hasFDerivAt_displacementIsotopyHomeomorph_symm hu hc τ hτ
     (by rwa [Homeomorph.symm_apply_apply])).fderiv, Homeomorph.symm_apply_apply] at h1
 
-/-- **The inverse of a slice is `C^n`** when `h` is `C^n`, `1 ≤ n`. -/
+/-- *The inverse of a slice is $`C^n`* when {lean}`h` is $`C^n`, $`1 \le n`. -/
 theorem contDiff_displacementIsotopyHomeomorph_symm (hu : LipschitzWith c fun z ↦ h z - z)
     (hc : c < 1) (τ : ℝ) (hτ : |ρ τ| ≤ 1) (hh : ContDiff ℝ n h) (hn : 1 ≤ n) :
     ContDiff ℝ n (displacementIsotopyHomeomorph hu hc τ hτ).symm := by
@@ -289,9 +306,10 @@ theorem contDiff_displacementIsotopyHomeomorph_symm (hu : LipschitzWith c fun z 
   exact LipschitzWith.contDiff_idAddHomeomorph_symm _ hc
     (contDiff_const.smul (hh.sub contDiff_id)) hn
 
-/-- **A slice of the displacement isotopy as a `C^n` diffeomorphism** of `E`, when `h` is `C^n`
-with `1 ≤ n` and its displacement `h - id` is `c`-Lipschitz with `c < 1`. It is the perturbation
-`LipschitzWith.idAddDiffeomorph` of the identity by `ρ τ • (h - id)`. -/
+/-- *A slice of the displacement isotopy as a $`C^n` diffeomorphism* of {lean}`E`, when {lean}`h` is
+$`C^n` with $`1 \le n` and its displacement $`h - \operatorname{id}` is {lean}`c`-Lipschitz with
+$`c < 1`. It is the perturbation {name}`LipschitzWith.idAddDiffeomorph` of the identity by
+{lean}`ρ τ • (h - id)`. -/
 def displacementIsotopyDiffeomorph (hu : LipschitzWith c fun z ↦ h z - z) (hc : c < 1) (τ : ℝ)
     (hτ : |ρ τ| ≤ 1) (hh : ContDiff ℝ n h) (hn : 1 ≤ n) :
     E ≃ₘ^n⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ E :=
@@ -320,9 +338,9 @@ section Total
 
 variable [CompleteSpace E] {h : E → E} {ρ : ℝ → ℝ} {c : ℝ≥0} {n : WithTop ℕ∞}
 
-/-- **The total map of the displacement isotopy**, `(τ, z) ↦ (τ, h_τ z)`, as a homeomorphism of
-`ℝ × E`, for continuous `ρ` with `|ρ| ≤ 1`, when the displacement `h - id` is `c`-Lipschitz with
-`c < 1`. -/
+/-- *The total map of the displacement isotopy*, $`(\tau, z) \mapsto (\tau, h_{\tau} z)`, as a
+homeomorphism of $`\mathbb{R} \times E`, for continuous {lean}`ρ` with $`|\rho| \le 1`, when the
+displacement $`h - \operatorname{id}` is {lean}`c`-Lipschitz with $`c < 1`. -/
 def displacementIsotopyTotalHomeomorph (hu : LipschitzWith c fun z ↦ h z - z) (hc : c < 1)
     (hρ : ∀ τ, |ρ τ| ≤ 1) (hρc : Continuous ρ) : (ℝ × E) ≃ₜ (ℝ × E) where
   toFun p := (p.1, displacementIsotopy h ρ p.1 p.2)
@@ -357,7 +375,7 @@ theorem displacementIsotopyTotalHomeomorph_symm_apply (hu : LipschitzWith c fun 
   (rfl)
 
 /-- The differential of the total map is block triangular,
-`(a, v) ↦ (a, (1 + ρ τ • (Dh z - 1)) v + a ρ'(τ) • (h z - z))`. -/
+$`(a, v) \mapsto (a, (1 + \rho(\tau) \cdot (Dh(z) - 1)) v + a \rho'(\tau) \cdot (h(z) - z))`. -/
 theorem hasFDerivAt_displacementIsotopyTotal (hu : LipschitzWith c fun z ↦ h z - z)
     (hc : c < 1) (hρ : ∀ τ, |ρ τ| ≤ 1) (hh : Differentiable ℝ h) (hρd : Differentiable ℝ ρ)
     (p : ℝ × E) :
@@ -378,7 +396,7 @@ theorem hasFDerivAt_displacementIsotopyTotal (hu : LipschitzWith c fun z ↦ h z
   simp [displacementIsotopyFDerivEquiv_apply hu hc p.1 (hρ p.1) (hh p.2)]
   module
 
-/-- **The inverse of the total map is `C^n`** when `h` and `ρ` are `C^n`. -/
+/-- *The inverse of the total map is $`C^n`* when {lean}`h` and {lean}`ρ` are $`C^n`. -/
 theorem contDiff_displacementIsotopyTotalHomeomorph_symm (hu : LipschitzWith c fun z ↦ h z - z)
     (hc : c < 1) (hρ : ∀ τ, |ρ τ| ≤ 1) (hh : ContDiff ℝ n h) (hρn : ContDiff ℝ n ρ) :
     ContDiff ℝ n (displacementIsotopyTotalHomeomorph hu hc hρ hρn.continuous).symm := by
@@ -394,8 +412,8 @@ theorem contDiff_displacementIsotopyTotalHomeomorph_symm (hu : LipschitzWith c f
   · exact hasFDerivAt_displacementIsotopyTotal hu hc hρ hd hρd p
   · exact contDiff_fst.prodMk (contDiff_displacementIsotopy hh hρn)
 
-/-- **The inverses of the slices of the displacement isotopy depend jointly `C^n` on the parameter
-and the point**, when `h` and `ρ` are `C^n`. -/
+/-- *The inverses of the slices of the displacement isotopy depend jointly $`C^n` on the parameter
+and the point*, when {lean}`h` and {lean}`ρ` are $`C^n`. -/
 theorem contDiff_displacementIsotopyHomeomorph_symm_uncurry (hu : LipschitzWith c fun z ↦ h z - z)
     (hc : c < 1) (hρ : ∀ τ, |ρ τ| ≤ 1) (hh : ContDiff ℝ n h) (hρn : ContDiff ℝ n ρ) :
     ContDiff ℝ n fun p : ℝ × E ↦ (displacementIsotopyHomeomorph hu hc p.1 (hρ p.1)).symm p.2 :=
@@ -409,9 +427,9 @@ section Generator
 
 variable [CompleteSpace E] {h : E → E} {ρ : ℝ → ℝ} {c : ℝ≥0} {n : WithTop ℕ∞}
 
-/-- **The generator of the displacement isotopy**, the time-dependent vector field
-`Z_τ y = ρ'(τ) • (h w - w)` with `w = h_τ⁻¹ y`: the isotopy is its flow
-(`TauCeti.hasDerivAt_displacementIsotopy_generator`). -/
+/-- *The generator of the displacement isotopy*, the time-dependent vector field
+$`Z_{\tau} y = \rho'(\tau) \cdot (h w - w)` with $`w = h_{\tau}^{-1} y`: the isotopy is its flow
+({forward}`TauCeti.hasDerivAt_displacementIsotopy_generator`). -/
 def displacementIsotopyGenerator (hu : LipschitzWith c fun z ↦ h z - z) (hc : c < 1)
     (hρ : ∀ τ, |ρ τ| ≤ 1) (τ : ℝ) (y : E) : E :=
   deriv ρ τ • (h ((displacementIsotopyHomeomorph hu hc τ (hρ τ)).symm y) -
@@ -424,7 +442,8 @@ theorem displacementIsotopyGenerator_apply (hu : LipschitzWith c fun z ↦ h z -
         (displacementIsotopyHomeomorph hu hc τ (hρ τ)).symm y) :=
   (rfl)
 
-/-- Along the isotopy the generator is the parameter derivative: `Z_τ (h_τ z) = ρ'(τ) • (h z - z)`.
+/-- Along the isotopy the generator is the parameter derivative:
+$`Z_{\tau}(h_{\tau}(z)) = \rho'(\tau) \cdot (h(z) - z)`.
 -/
 @[simp]
 theorem displacementIsotopyGenerator_displacementIsotopy (hu : LipschitzWith c fun z ↦ h z - z)
@@ -434,7 +453,8 @@ theorem displacementIsotopyGenerator_displacementIsotopy (hu : LipschitzWith c f
   rw [displacementIsotopyGenerator_apply, ← coe_displacementIsotopyHomeomorph hu hc τ (hρ τ),
     Homeomorph.symm_apply_apply]
 
-/-- **The displacement isotopy is the flow of its generator**: `d/dτ h_τ z = Z_τ (h_τ z)`. -/
+/-- *The displacement isotopy is the flow of its generator*:
+$`\frac{d}{d\tau} h_{\tau}(z) = Z_{\tau}(h_{\tau}(z))`. -/
 theorem hasDerivAt_displacementIsotopy_generator (hu : LipschitzWith c fun z ↦ h z - z)
     (hc : c < 1) (hρ : ∀ τ, |ρ τ| ≤ 1) {τ : ℝ} (hρd : DifferentiableAt ℝ ρ τ) (z : E) :
     HasDerivAt (fun τ ↦ displacementIsotopy h ρ τ z)
@@ -442,8 +462,8 @@ theorem hasDerivAt_displacementIsotopy_generator (hu : LipschitzWith c fun z ↦
   rw [displacementIsotopyGenerator_displacementIsotopy]
   exact hasDerivAt_displacementIsotopy hρd.hasDerivAt z
 
-/-- **The generator is jointly `C^n`** in the parameter and the point when `h` is `C^n` and `ρ` is
-`C^(n+1)`. -/
+/-- *The generator is jointly $`C^n`* in the parameter and the point when {lean}`h` is $`C^n` and
+{lean}`ρ` is $`C^{n+1}`. -/
 theorem contDiff_displacementIsotopyGenerator (hu : LipschitzWith c fun z ↦ h z - z) (hc : c < 1)
     (hρ : ∀ τ, |ρ τ| ≤ 1) (hh : ContDiff ℝ n h) (hρn : ContDiff ℝ (n + 1) ρ) :
     ContDiff ℝ n fun p : ℝ × E ↦ displacementIsotopyGenerator hu hc hρ p.1 p.2 := by
@@ -451,8 +471,8 @@ theorem contDiff_displacementIsotopyGenerator (hu : LipschitzWith c fun z ↦ h 
     (hρn.of_le le_self_add)
   exact (hρn.deriv'.comp contDiff_fst).smul ((hh.comp hψ).sub hψ)
 
-/-- **The spatial differential of the generator**: with `w = h_τ⁻¹ y`, it is
-`ρ'(τ) • (Dh w - 1) ∘ (Dh_τ w)⁻¹`. -/
+/-- *The spatial differential of the generator*: with $`w = h_{\tau}^{-1} y`, it is
+$`\rho'(\tau) \cdot (Dh(w) - 1) \circ (Dh_{\tau}(w))^{-1}`. -/
 theorem hasFDerivAt_displacementIsotopyGenerator (hu : LipschitzWith c fun z ↦ h z - z)
     (hc : c < 1) (hρ : ∀ τ, |ρ τ| ≤ 1) (τ : ℝ) {y : E}
     (hh : DifferentiableAt ℝ h ((displacementIsotopyHomeomorph hu hc τ (hρ τ)).symm y)) :
@@ -464,7 +484,7 @@ theorem hasFDerivAt_displacementIsotopyGenerator (hu : LipschitzWith c fun z ↦
   ((hh.hasFDerivAt.sub (hasFDerivAt_id _)).comp y
     (hasFDerivAt_displacementIsotopyHomeomorph_symm hu hc τ (hρ τ) hh)).const_smul (deriv ρ τ)
 
-/-- The generator vanishes at the fixed points of `h`. -/
+/-- The generator vanishes at the fixed points of {lean}`h`. -/
 theorem displacementIsotopyGenerator_apply_of_apply_eq (hu : LipschitzWith c fun z ↦ h z - z)
     (hc : c < 1) (hρ : ∀ τ, |ρ τ| ≤ 1) (τ : ℝ) {y : E} (hy : h y = y) :
     displacementIsotopyGenerator hu hc hρ τ y = 0 := by
@@ -472,7 +492,7 @@ theorem displacementIsotopyGenerator_apply_of_apply_eq (hu : LipschitzWith c fun
     displacementIsotopyHomeomorph_symm_apply_of_apply_eq hu hc τ (hρ τ) hy, hy, sub_self,
     smul_zero]
 
-/-- At each time the generator is supported in the set of points moved by `h`. -/
+/-- At each time the generator is supported in the set of points moved by {lean}`h`. -/
 theorem support_displacementIsotopyGenerator_subset (hu : LipschitzWith c fun z ↦ h z - z)
     (hc : c < 1) (hρ : ∀ τ, |ρ τ| ≤ 1) (τ : ℝ) :
     support (displacementIsotopyGenerator hu hc hρ τ) ⊆ support fun z ↦ h z - z := by
@@ -480,15 +500,15 @@ theorem support_displacementIsotopyGenerator_subset (hu : LipschitzWith c fun z 
   rw [mem_support] at hy ⊢
   exact sub_ne_zero.2 fun hy' ↦ hy (displacementIsotopyGenerator_apply_of_apply_eq hu hc hρ τ hy')
 
-/-- The generator vanishes at the times where `ρ' = 0`. -/
+/-- The generator vanishes at the times where $`\rho' = 0`. -/
 theorem displacementIsotopyGenerator_of_deriv_eq_zero (hu : LipschitzWith c fun z ↦ h z - z)
     (hc : c < 1) (hρ : ∀ τ, |ρ τ| ≤ 1) {τ : ℝ} (hτ : deriv ρ τ = 0) :
     displacementIsotopyGenerator hu hc hρ τ = 0 := by
   funext y
   rw [displacementIsotopyGenerator_apply, hτ, zero_smul, Pi.zero_apply]
 
-/-- **The generator vanishes outside the open slab** `(τ₀, τ₁)` of a cutoff `ρ` that is constant
-up to `τ₀` and constant from `τ₁` on. -/
+/-- *The generator vanishes outside the open slab* $`(\tau_0, \tau_1)` of a cutoff {lean}`ρ` that is
+constant up to {lean}`τ₀` and constant from {lean}`τ₁` on. -/
 theorem displacementIsotopyGenerator_of_notMem_Ioo (hu : LipschitzWith c fun z ↦ h z - z)
     (hc : c < 1) (hρ : ∀ τ, |ρ τ| ≤ 1) {τ₀ τ₁ τ : ℝ} (hρ₀ : ∀ τ ≤ τ₀, ρ τ = ρ τ₀)
     (hρ₁ : ∀ τ, τ₁ ≤ τ → ρ τ = ρ τ₁) (hτ : τ ∉ Ioo τ₀ τ₁) :
@@ -496,16 +516,16 @@ theorem displacementIsotopyGenerator_of_notMem_Ioo (hu : LipschitzWith c fun z �
   displacementIsotopyGenerator_of_deriv_eq_zero hu hc hρ <|
     deriv_eq_zero_of_not_mem_Ioo hρ₀ hρ₁ τ hτ
 
-/-- **Size of the generator**: if the displacement is bounded by `C`, then
-`‖Z_τ y‖ ≤ |ρ'(τ)| C`. -/
+/-- *Size of the generator*: if the displacement is bounded by {lean}`C`, then
+$`\|Z_{\tau} y\| \le |\rho'(\tau)| C`. -/
 theorem norm_displacementIsotopyGenerator_le (hu : LipschitzWith c fun z ↦ h z - z) (hc : c < 1)
     (hρ : ∀ τ, |ρ τ| ≤ 1) {C : ℝ} (hC : ∀ z, ‖h z - z‖ ≤ C) (τ : ℝ) (y : E) :
     ‖displacementIsotopyGenerator hu hc hρ τ y‖ ≤ |deriv ρ τ| * C := by
   rw [displacementIsotopyGenerator_apply, norm_smul, Real.norm_eq_abs]
   exact mul_le_mul_of_nonneg_left (hC _) (abs_nonneg _)
 
-/-- **Lipschitz constant of the generator**: `Z_τ` is `|ρ'(τ)| c (1 - c)⁻¹`-Lipschitz, so it is
-`C¹`-small when the displacement is. -/
+/-- *Lipschitz constant of the generator*: $`Z_{\tau}` is $`|\rho'(\tau)| c (1 - c)^{-1}`-Lipschitz,
+so it is $`C^1`-small when the displacement is. -/
 theorem lipschitzWith_displacementIsotopyGenerator (hu : LipschitzWith c fun z ↦ h z - z)
     (hc : c < 1) (hρ : ∀ τ, |ρ τ| ≤ 1) (τ : ℝ) :
     LipschitzWith (‖deriv ρ τ‖₊ * c * (1 - c)⁻¹) (displacementIsotopyGenerator hu hc hρ τ) := by

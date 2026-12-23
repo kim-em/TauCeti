@@ -7,27 +7,31 @@ module
 
 public import Mathlib.Algebra.Star.Orthogonal
 public import TauCeti.Analysis.CStarAlgebra.TracialFunctional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive tracial functionals vanish on infinitely repeated projections
 
-Let `f` be a bounded linear map on a C⋆-ring `A` and let `p₀, p₁, …` be pairwise star-orthogonal
-projections of `A` on which `f` takes one value. For every `N`, the sum `p₀ + ⋯ + p_{N-1}` is a
-projection, so it has norm at most `1`, and `N ‖f(p₀)‖ = ‖f(p₀ + ⋯ + p_{N-1})‖` is bounded by
-`‖f‖`; hence `f(p₀) = 0` (`ContinuousLinearMap.apply_eq_zero_of_pairwise_isStarOrtho`).
+Let $`f` be a bounded linear map on a C⋆-ring $`A` and let $`p_0, p_1, \ldots` be pairwise
+star-orthogonal projections of $`A` on which $`f` takes one value. For every $`N`, the sum
+$`p_0 + \cdots + p_{N-1}` is a projection, so it has norm at most $`1`, and
+$`N \|f(p_0)\| = \|f(p_0 + \cdots + p_{N-1})\|` is bounded by $`\|f\|`; hence $`f(p_0) = 0`
+({forward}`ContinuousLinearMap.apply_eq_zero_of_pairwise_isStarOrtho`).
 
-For a positive tracial functional `τ`, the values agree when the projections are
-Murray–von Neumann equivalent to `p₀`: if `v_i⋆ v_i = p_i` and `v_i v_i⋆ = p₀`, then
-`τ(p_i) = τ(v_i⋆ v_i) = τ(v_i v_i⋆) = τ(p₀)`
-(`TauCeti.PositiveTracialFunctional.apply_eq_zero_of_star_mul_self_eq_of_mul_star_self_eq`). For
-the compact operators and the diagonal matrix units `e_ii = e_i0 e_0i`, this is the argument that
-a positive tracial functional vanishes on every `e_ii`.
+For a positive tracial functional $`\tau`, the values agree when the projections are Murray–von
+Neumann equivalent to $`p_0`: if $`v_i^\star v_i = p_i` and $`v_i v_i^\star = p_0`, then
+$`\tau(p_i) = \tau(v_i^\star v_i) = \tau(v_i v_i^\star) = \tau(p_0)`
+({forward}`TauCeti.PositiveTracialFunctional.apply_eq_zero_of_star_mul_self_eq_of_mul_star_self_eq`).
+For the compact operators and the diagonal matrix units $`e_{ii} = e_{i0} e_{0i}`, this is the
+argument that a positive tracial functional vanishes on every $`e_{ii}`.
 
 ## Main statements
 
-* `ContinuousLinearMap.apply_eq_zero_of_pairwise_isStarOrtho`: `f(p₀) = 0`.
-* `TauCeti.PositiveTracialFunctional.apply_eq_zero_of_star_mul_self_eq_of_mul_star_self_eq`:
-  `τ(p_i) = 0` for pairwise star-orthogonal projections `p_i` all equivalent to `p₀`.
+* {forward}`ContinuousLinearMap.apply_eq_zero_of_pairwise_isStarOrtho`: $`f(p_0) = 0`.
+* {forward}`TauCeti.PositiveTracialFunctional.apply_eq_zero_of_star_mul_self_eq_of_mul_star_self_eq`:
+  $`\tau(p_i) = 0` for pairwise star-orthogonal projections $`p_i` all equivalent to $`p_0`.
 -/
 
 public section
@@ -40,8 +44,8 @@ namespace ContinuousLinearMap
 variable {𝕜 A E : Type*} [RCLike 𝕜] [NonUnitalNormedRing A] [StarRing A] [CStarRing A]
   [NormedSpace 𝕜 A] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- **A bounded linear map vanishes on an infinitely repeated projection.** If `p₀, p₁, …` are
-pairwise star-orthogonal projections with `f(p_i) = f(p₀)` for all `i`, then `f(p₀) = 0`. -/
+/-- *A bounded linear map vanishes on an infinitely repeated projection.* If $`p_0, p_1, \ldots` are
+pairwise star-orthogonal projections with $`f(p_i) = f(p_0)` for all $`i`, then $`f(p_0) = 0`. -/
 theorem apply_eq_zero_of_pairwise_isStarOrtho (f : A →L[𝕜] E) {p : ℕ → A}
     (hp : ∀ i, IsStarProjection (p i)) (horth : Pairwise ((· ⋆⟂ ·) on p))
     (heq : ∀ i, f (p i) = f (p 0)) : f (p 0) = 0 := by
@@ -72,9 +76,9 @@ namespace PositiveTracialFunctional
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   (τ : PositiveTracialFunctional A)
 
-/-- **Murray–von Neumann form.** If `p₀, p₁, …` are pairwise star-orthogonal projections and each
-`p_i` is equivalent to `p₀` through `v_i` (`v_i⋆ v_i = p_i`, `v_i v_i⋆ = p₀`), then `τ(p_i) = 0` for
-every `i`. -/
+/-- *Murray–von Neumann form.* If $`p_0, p_1, \ldots` are pairwise star-orthogonal projections and
+each $`p_i` is equivalent to $`p_0` through $`v_i` ($`v_i^\star v_i = p_i`, $`v_i v_i^\star = p_0`),
+then $`\tau(p_i) = 0` for every {lean}`i`. -/
 theorem apply_eq_zero_of_star_mul_self_eq_of_mul_star_self_eq {p v : ℕ → A}
     (hp : ∀ i, IsStarProjection (p i)) (horth : Pairwise ((· ⋆⟂ ·) on p))
     (hv₁ : ∀ i, star (v i) * v i = p i) (hv₂ : ∀ i, v i * star (v i) = p 0) (i : ℕ) :

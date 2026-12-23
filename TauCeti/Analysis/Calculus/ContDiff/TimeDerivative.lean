@@ -8,31 +8,35 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Analysis.Calculus.FDeriv.Uncurry
 import TauCeti.Analysis.Calculus.ContDiff.FTaylorSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joint smoothness from spatial jets and time derivatives
 
-Let `U` be an open subset of a real normed space `E` and let `f j : ℝ → E → F`, `j : ℕ`, be a
-sequence of time-dependent maps in which each is the time derivative of the previous one, jet by
-jet: for every order `m`, the spatial derivative `D^m (f j t) x` is differentiable in `t` with
-derivative `D^m (f (j + 1) t) x`. If moreover all these spatial derivatives are jointly continuous
-in `(t, x)` on `ℝ × U`, then `(t, x) ↦ f 0 t x` is jointly smooth on `ℝ × U`
-(`contDiffOn_uncurry_of_hasDerivAt_iteratedFDeriv`), and the finite-order statement holds with
-the hypotheses restricted to the orders `m ≤ n`
-(`contDiffOn_uncurry_of_hasDerivAt_iteratedFDeriv_of_le`).
+Let $`U` be an open subset of a real normed space $`E` and let $`f j : \mathbb{R} \to E \to F`,
+$`j : \mathbb{N}`, be a sequence of time-dependent maps in which each is the time derivative of the
+previous one, jet by jet: for every order $`m`, the spatial derivative $`D^m (f j t) x` is
+differentiable in $`t` with derivative $`D^m (f (j + 1) t) x`. If moreover all these spatial
+derivatives are jointly continuous in $`(t, x)` on $`\mathbb{R} \times U`, then
+$`(t, x) \mapsto f 0 t x` is jointly smooth on $`\mathbb{R} \times U`
+({forward (full := TauCeti.contDiffOn_uncurry_of_hasDerivAt_iteratedFDeriv)}`contDiffOn_uncurry_of_hasDerivAt_iteratedFDeriv`),
+and the finite-order statement holds with the hypotheses restricted to the orders $`m \le n`
+({forward (full := TauCeti.contDiffOn_uncurry_of_hasDerivAt_iteratedFDeriv_of_le)}`contDiffOn_uncurry_of_hasDerivAt_iteratedFDeriv_of_le`).
 
 This is a converse to the joint continuity of the spatial jets of a jointly smooth family. Its use
-is to recognize a curve `t ↦ f t` in a space of smooth maps or sections, differentiable to all
-orders for the topology of compact convergence of all derivatives, as a jointly smooth family:
+is to recognize a curve $`t \mapsto f t` in a space of smooth maps or sections, differentiable to
+all orders for the topology of compact convergence of all derivatives, as a jointly smooth family:
 for such a curve the hypotheses are the continuity and the differentiability of the curve, read
-through the continuous linear maps `f ↦ D^m f x`.
+through the continuous linear maps $`f \mapsto D^m f x`.
 
-The proof is by induction on the order. The first derivative of `(t, x) ↦ f 0 t x` is
-`(τ, v) ↦ τ • f 1 t x + D (f 0 t) x v`, by the criterion of continuous partial derivatives
-(`TauCeti.hasStrictFDerivAt_uncurry_of_hasDerivAt_of_hasFDerivAt`). Both of its components again
-satisfy the hypotheses: the first is the shifted sequence `j ↦ f (j + 1)`, and the second the
-sequence of spatial derivatives `j ↦ D (f j ·)`, whose jets are those of `f j` of one order
-higher.
+The proof is by induction on the order. The first derivative of $`(t, x) \mapsto f 0 t x` is
+$`(\tau, v) \mapsto \tau \cdot f 1 t x + D (f 0 t) x v`, by the criterion of continuous partial
+derivatives ({name}`TauCeti.hasStrictFDerivAt_uncurry_of_hasDerivAt_of_hasFDerivAt`). Both of its
+components again satisfy the hypotheses: the first is the shifted sequence $`j \mapsto f (j + 1)`,
+and the second the sequence of spatial derivatives $`j \mapsto D (f j \cdot)`, whose jets are those
+of $`f j` of one order higher.
 -/
 
 public section
@@ -48,9 +52,9 @@ variable {E : Type u} {F : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {U : Set E}
 
 /-- A continuous linear map carries a derivative of a curve to a derivative of its image. This is
-`HasFDerivAt.comp_hasDerivAt` with the two normed spaces given explicitly: spaces of continuous
-multilinear maps carry two equal but syntactically different module structures, and fixing the
-spaces first lets instance synthesis, rather than unification, choose them. -/
+{name}`HasFDerivAt.comp_hasDerivAt` with the two normed spaces given explicitly: spaces of
+continuous multilinear maps carry two equal but syntactically different module structures, and
+fixing the spaces first lets instance synthesis, rather than unification, choose them. -/
 private theorem hasDerivAt_clm_apply {G G' : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [NormedAddCommGroup G'] [NormedSpace ℝ G'] (Λ : G →L[ℝ] G') {φ : ℝ → G} {φ' : G} {t : ℝ}
     (h : HasDerivAt φ φ' t) : HasDerivAt (fun s ↦ Λ (φ s)) (Λ φ') t :=
@@ -72,8 +76,9 @@ private theorem hasDerivAt_of_iteratedFDeriv_zero {g : ℝ → E → F} {g₁ : 
     |>.hasFDerivAt.comp_hasDerivAt t h
   simpa [Function.comp_def] using h'
 
-/-- The derivative `(τ, v) ↦ τ • a + L v` on `ℝ × E` with partial derivatives `a` in time and `L`
-in space, as a continuous linear function of the pair `(a, L)`. -/
+/-- The derivative $`(\tau, v) \mapsto \tau \cdot a + L v` on $`\mathbb{R} \times E` with partial
+derivatives $`a` in time and $`L` in space, as a continuous linear function of the pair $`(a, L)`.
+-/
 private noncomputable def derivativeOfPartialsL : F × (E →L[ℝ] F) →L[ℝ] (ℝ × E →L[ℝ] F) :=
   (ContinuousLinearMap.coprodEquivL (S := ℝ)).toContinuousLinearMap.comp
     (ContinuousLinearMap.prodMap
@@ -81,7 +86,7 @@ private noncomputable def derivativeOfPartialsL : F × (E →L[ℝ] F) →L[ℝ]
       (ContinuousLinearMap.id ℝ (E →L[ℝ] F)))
 
 /-- The finite-order statement, for a target in a universe that also contains the spaces of
-continuous linear maps out of `E`, so that the induction can pass to spatial derivatives. -/
+continuous linear maps out of {lean}`E`, so that the induction can pass to spatial derivatives. -/
 private theorem contDiffOn_uncurry_of_hasDerivAt_iteratedFDeriv_of_le_aux
     {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {U : Set E} (hU : IsOpen U) (n : ℕ)
     {F : Type max u v} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -131,11 +136,11 @@ private theorem contDiffOn_uncurry_of_hasDerivAt_iteratedFDeriv_of_le_aux
     refine (derivativeOfPartialsL.contDiff.comp_contDiffOn (hT.prodMk hD)).congr fun p hp ↦ ?_
     exact (hderiv0 p hp).fderiv
 
-/-- **Joint smoothness from spatial jets and time derivatives**, at finite order `n`. Let
-`f j : ℝ → E → F` be maps which are `C^n` in space on the open set `U`, whose spatial jets of
-order `m ≤ n` are jointly continuous on `ℝ × U`, and such that the jets of order `m ≤ n` of
-`f j t` have time derivative the jets of `f (j + 1) t`. Then `(t, x) ↦ f 0 t x` is `C^n` on
-`ℝ × U`. -/
+/-- *Joint smoothness from spatial jets and time derivatives*, at finite order {lean}`n`. Let
+$`f j : \mathbb{R} \to E \to F` be maps which are $`C^n` in space on the open set {lean}`U`, whose
+spatial jets of order $`m \le n` are jointly continuous on $`\mathbb{R} \times U`, and such that the
+jets of order $`m \le n` of $`f j t` have time derivative the jets of $`f (j + 1) t`. Then
+$`(t, x) \mapsto f 0 t x` is $`C^n` on $`\mathbb{R} \times U`. -/
 theorem contDiffOn_uncurry_of_hasDerivAt_iteratedFDeriv_of_le (hU : IsOpen U) (n : ℕ)
     {f : ℕ → ℝ → E → F} (hf : ∀ j t, ContDiffOn ℝ n (f j t) U)
     (hcont : ∀ j m, m ≤ n →
@@ -162,10 +167,11 @@ theorem contDiffOn_uncurry_of_hasDerivAt_iteratedFDeriv_of_le (hU : IsOpen U) (n
         (hderiv j m hm t x hx))
   exact L.comp_contDiffOn_iff.1 h
 
-/-- **Joint smoothness from spatial jets and time derivatives.** Let `f j : ℝ → E → F` be maps
-which are smooth in space on the open set `U`, whose spatial jets of every order are jointly
-continuous on `ℝ × U`, and such that the jets of `f j t` have time derivative the jets of
-`f (j + 1) t`. Then `(t, x) ↦ f 0 t x` is smooth on `ℝ × U`. -/
+/-- *Joint smoothness from spatial jets and time derivatives.* Let $`f j : \mathbb{R} \to E \to F`
+be maps which are smooth in space on the open set {lean}`U`, whose spatial jets of every order are
+jointly continuous on $`\mathbb{R} \times U`, and such that the jets of $`f j t` have time
+derivative the jets of $`f (j + 1) t`. Then $`(t, x) \mapsto f 0 t x` is smooth on
+$`\mathbb{R} \times U`. -/
 theorem contDiffOn_uncurry_of_hasDerivAt_iteratedFDeriv (hU : IsOpen U)
     {f : ℕ → ℝ → E → F} (hf : ∀ j t, ContDiffOn ℝ ∞ (f j t) U)
     (hcont : ∀ j m,

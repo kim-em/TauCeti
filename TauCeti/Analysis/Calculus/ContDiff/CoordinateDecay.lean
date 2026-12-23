@@ -10,35 +10,40 @@ public import Mathlib.Analysis.Complex.Exponential
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composites with a map decaying in one coordinate, over a compact range of another
 
-Let `b : E → B` and `n : E → Z` be continuous linear coordinates on a real normed space `E`, for
-instance the base and normal coordinates of a product `ℂ × ℂ` or of a four-dimensional space split
-into two complex planes. For a `C^s` map `P : B → X` and a smooth map `g : X × Z → F`, consider the
-composite `y ↦ g (P (b y), n y)`: the first coordinate is read through `P`, the second is fed to
-`g` directly. This file bounds its derivatives over the points `y` whose first coordinate `b y`
-lies in a compact set `T`.
+Let $`b : E \to B` and $`n : E \to Z` be continuous linear coordinates on a real normed space $`E`,
+for instance the base and normal coordinates of a product $`\mathbb{C} \times \mathbb{C}` or of a
+four-dimensional space split into two complex planes. For a $`C^s` map $`P : B \to X` and a smooth
+map $`g : X \times Z \to F`, consider the composite $`y \mapsto g(P(b(y)), n(y))`: the first
+coordinate is read through $`P`, the second is fed to $`g` directly. This file bounds its
+derivatives over the points $`y` whose first coordinate $`b(y)` lies in a compact set $`T`.
 
-* The derivatives of positive order at most `s` of `y ↦ (P (b y), n y)` are bounded over `T`,
-  uniformly in `n y` (`ContDiff.exists_forall_norm_iteratedFDeriv_prodMk_le`): the second
-  coordinate enters linearly, and the derivatives of `P` are bounded on the compact `T`.
-* If every derivative of `g` is `O(exp (-κ ‖z‖))` uniformly over every bounded window of `X`,
-  then so is every derivative of order at most `s` of the composite, in the coordinate `z = n y`,
-  over the points with `b y ∈ T` (`ContDiff.exists_forall_norm_iteratedFDeriv_comp_le_mul_exp`):
-  `P` keeps the window bounded over `T`, and the Faà di Bruno bound
-  (`norm_iteratedFDeriv_comp_le_factorial_mul_pow`) combines the decay of `g` with the bounded
-  derivatives of the inner map.
+* The derivatives of positive order at most $`s` of $`y \mapsto (P(b(y)), n(y))` are bounded over
+  $`T`, uniformly in $`n(y)` ({forward}`ContDiff.exists_forall_norm_iteratedFDeriv_prodMk_le`): the
+  second coordinate enters linearly, and the derivatives of $`P` are bounded on the compact $`T`.
+* If every derivative of $`g` is $`O(\exp (-\kappa \|z\|))` uniformly over every bounded window of
+  $`X`, then so is every derivative of order at most $`s` of the composite, in the coordinate
+  $`z = n(y)`, over the points with $`b y \in T`
+  ({forward}`ContDiff.exists_forall_norm_iteratedFDeriv_comp_le_mul_exp`): $`P` keeps the window
+  bounded over $`T`, and the Faà di Bruno bound
+  ({name (full := TauCeti.norm_iteratedFDeriv_comp_le_factorial_mul_pow)}`norm_iteratedFDeriv_comp_le_factorial_mul_pow`)
+  combines the decay of $`g` with the bounded derivatives of the inner map.
 
 This is the shape of the profiles of moving plane vortices near a curve: a profile decaying in the
 normal plane, whose parameters move with the base point, over a compact part of the base.
 
 ## Main results
 
-* `ContDiff.exists_forall_norm_iteratedFDeriv_prodMk_le`: bounded derivatives of the inner map.
-* `ContDiff.exists_forall_norm_iteratedFDeriv_comp_le_mul_exp`: decay of the derivatives of the
-  composite.
+* {forward}`ContDiff.exists_forall_norm_iteratedFDeriv_prodMk_le`: bounded derivatives of the inner
+  map.
+* {forward}`ContDiff.exists_forall_norm_iteratedFDeriv_comp_le_mul_exp`: decay of the derivatives of
+  the composite.
 -/
 
 public section
@@ -49,11 +54,12 @@ variable {E B Z X F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedA
   [NormedSpace ℝ B] [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup X]
   [NormedSpace ℝ X] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Bounded derivatives of the inner map over a compact range of the first coordinate.** For
-`P : B → X` of class `C^s`, continuous linear `b : E → B`, `n : E → Z` and a compact set `T`, the
-derivatives of positive order at most `s` of `y ↦ (P (b y), n y)` are bounded at the points with
-`b y ∈ T`, uniformly in `n y`: the second coordinate enters linearly, and the derivatives of `P` are
-bounded on `T`. The bound is normalized to be at least `1`. -/
+/-- *Bounded derivatives of the inner map over a compact range of the first coordinate.* For
+$`P : B \to X` of class $`C^s`, continuous linear $`b : E \to B`, $`n : E \to Z` and a compact set
+{lean}`T`, the derivatives of positive order at most {lean}`s` of $`y \mapsto (P(b(y)), n(y))` are
+bounded at the points with $`b y \in T`, uniformly in $`n(y)`: the second coordinate enters
+linearly, and the derivatives of {lean}`P` are bounded on {lean}`T`. The bound is normalized to be
+at least $`1`. -/
 theorem ContDiff.exists_forall_norm_iteratedFDeriv_prodMk_le {P : B → X} {s : ℕ}
     (hP : ContDiff ℝ s P) (b : E →L[ℝ] B) (n : E →L[ℝ] Z) {T : Set B} (hT : IsCompact T) :
     ∃ D, 1 ≤ D ∧ ∀ y, b y ∈ T → ∀ k, 1 ≤ k → k ≤ s →
@@ -91,12 +97,13 @@ theorem ContDiff.exists_forall_norm_iteratedFDeriv_prodMk_le {P : B → X} {s : 
         add_le_add (ℓ.norm_iteratedFDeriv_le_norm (by omega) y) hι
     _ ≤ _ := by linarith
 
-/-- **Decay of composites over a compact range of the first coordinate.** Let `g : X × Z → F` be
-smooth with all its derivatives `O(exp (-κ ‖z‖))` uniformly over every bounded window of `X`, let
-`P : B → X` be `C^s`, and let `b : E → B`, `n : E → Z` be continuous linear. Then the derivatives
-of order at most `s` of `y ↦ g (P (b y), n y)` are at most `K exp (-κ ‖n y‖)` at every `y` with
-`b y` in a compact set `T`: `P` keeps the window bounded over `T`, and the Faà di Bruno bound
-combines the decay of `g` with the bounded derivatives of `y ↦ (P (b y), n y)`. -/
+/-- *Decay of composites over a compact range of the first coordinate.* Let $`g : X \times Z \to F`
+be smooth with all its derivatives $`O(\exp (-\kappa \|z\|))` uniformly over every bounded window of
+{lean}`X`, let $`P : B \to X` be $`C^s`, and let $`b : E \to B`, $`n : E \to Z` be continuous
+linear. Then the derivatives of order at most {lean}`s` of $`y \mapsto g(P(b(y)), n(y))` are at most
+$`K \exp (-\kappa \|n y\|)` at every $`y` with $`b(y)` in a compact set {lean}`T`: {lean}`P` keeps
+the window bounded over {lean}`T`, and the Faà di Bruno bound combines the decay of {lean}`g` with
+the bounded derivatives of $`y \mapsto (P(b(y)), n(y))`. -/
 theorem ContDiff.exists_forall_norm_iteratedFDeriv_comp_le_mul_exp {g : X × Z → F}
     (hg : ContDiff ℝ ∞ g) {κ : ℝ}
     (hdec : ∀ (r : ℝ) (i : ℕ), ∃ K, ∀ p : X, ‖p‖ ≤ r → ∀ z : Z,

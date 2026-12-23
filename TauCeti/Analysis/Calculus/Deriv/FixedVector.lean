@@ -18,34 +18,40 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Instances.Sign
 import TauCeti.Topology.Algebra.Module.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed vectors of a differentiable family of operators near the identity
 
-Let `A : 𝕜 → E →L[𝕜] E` be a family of operators on a normed space with `A t₀ = 1` and
-derivative `L` at `t₀`, so that `A t = 1 + (t - t₀) L + o(t - t₀)`. If `L` is antilipschitz, then
-for `t ≠ t₀` close to `t₀` the operator `A t` fixes no nonzero vector
-(`HasDerivAt.eventually_eq_zero_of_apply_eq_self_of_antilipschitzWith`): `1` is not an eigenvalue
-of `A t`. On a finite-dimensional space over a complete field, an injective `L` is antilipschitz
-(`HasDerivAt.eventually_eq_zero_of_apply_eq_self`).
+Let $`A`, a map from $`𝕜` to continuous $`𝕜`-linear operators on $`E`, be a family of operators on a
+normed space with $`A t_0 = 1` and derivative $`L` at $`t_0`, so that
+$`A t = 1 + (t - t_0) L + o(t - t_0)`. If $`L` is antilipschitz, then for $`t \ne t_0` close to
+$`t_0` the operator $`A(t)` fixes no nonzero vector
+({forward}`HasDerivAt.eventually_eq_zero_of_apply_eq_self_of_antilipschitzWith`): $`1` is not an
+eigenvalue of $`A(t)`. On a finite-dimensional space over a complete field, an injective $`L` is
+antilipschitz ({forward}`HasDerivAt.eventually_eq_zero_of_apply_eq_self`).
 
-For instance, if `L` is injective then `exp (t L)` fixes no nonzero vector for small `t ≠ 0`. The
-statement needs only the first-order expansion, so it applies to the differential of the time-`t`
-map of a flow at a rest point, whose derivative in `t` at `t = 0` is the linearization of the vector
-field. This is how rest points with invertible linearization become nondegenerate fixed points of
-the short-time maps of the flow.
+For instance, if $`L` is injective then $`\exp(t(L))` fixes no nonzero vector for small $`t \ne 0`.
+The statement needs only the first-order expansion, so it applies to the differential of the
+time-$`t` map of a flow at a rest point, whose derivative in $`t` at $`t = 0` is the linearization
+of the vector field. This is how rest points with invertible linearization become nondegenerate
+fixed points of the short-time maps of the flow.
 
-Over `ℝ`, with `A 0 = 1` and `det L ≠ 0`, the determinant
-`det (1 - A t)` has for small `t ≠ 0` the sign of `(-t) ^ n * det L`, for `n = Module.finrank ℝ F`
-(`HasDerivAt.eventually_sign_det_one_sub_eq`), because `1 - A t = -t L + o(t)`. On a
-finite-dimensional space `n` is the dimension; on an infinite-dimensional one `n = 0` and every
-determinant is `1` by Mathlib's convention, so the statement carries no information there. In
-finite dimensions, for the differential of the time-`t` map of a flow at a rest point, this is the
-Lefschetz sign `sgn det (1 - dφ_t)` of the rest point as a fixed point of the short-time maps.
+Over $`\mathbb{R}`, with $`A(0) = 1` and $`\det L \ne 0`, the determinant $`\det(1 - A(t))` has for
+small $`t \ne 0` the sign of $`(-t)^n \cdot \det L`, for
+$`n = \operatorname{finrank}_{\mathbb{R}} F` (see {name}`Module.finrank`)
+({forward}`HasDerivAt.eventually_sign_det_one_sub_eq`), because $`1 - A(t) = -t L + o(t)`. On a
+finite-dimensional space $`n` is the dimension; on an infinite-dimensional one $`n = 0` and every
+determinant is $`1` by Mathlib's convention, so the statement carries no information there. In
+finite dimensions, for the differential of the time-$`t` map of a flow at a rest point, this is the
+Lefschetz sign $`\operatorname{sgn} \det(1 - d\varphi_t)` of the rest point as a fixed point of the
+short-time maps.
 
-If moreover `A` is a one-parameter group, `A (s + t) = A s ∘ A t` with `A 0 = 1`, then its
-generator `L` kills exactly the vectors fixed by every `A t`
-(`HasDerivAt.apply_eq_zero_iff_forall_apply_eq_self`).
+If moreover $`A` is a one-parameter group, $`A (s + t) = A s \circ A t` with $`A(0) = 1`, then its
+generator $`L` kills exactly the vectors fixed by every $`A(t)`
+({forward}`HasDerivAt.apply_eq_zero_iff_forall_apply_eq_self`).
 -/
 
 public section
@@ -55,9 +61,9 @@ open scoped NNReal
 
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- **No fixed vectors near the identity.** Let `A : 𝕜 → E →L[𝕜] E` have derivative `L` at `t₀`,
-with `A t₀ = 1`. If `L` is antilipschitz, then for every `t ≠ t₀` close to `t₀` the only vector
-fixed by `A t` is `0`. -/
+/-- *No fixed vectors near the identity.* Let {lean}`A : 𝕜 → E →L[𝕜] E` have derivative {lean}`L` at
+{lean}`t₀`, with {lean}`A t₀ = 1`. If {lean}`L` is antilipschitz, then for every $`t \ne t_0` close
+to {lean}`t₀` the only vector fixed by $`A(t)` is $`0`. -/
 theorem HasDerivAt.eventually_eq_zero_of_apply_eq_self_of_antilipschitzWith
     {A : 𝕜 → E →L[𝕜] E} {L : E →L[𝕜] E} {t₀ : 𝕜} {K : ℝ≥0} (hL : HasDerivAt A L t₀)
     (hA : A t₀ = ContinuousLinearMap.id 𝕜 E) (hK : AntilipschitzWith K L) :
@@ -86,9 +92,10 @@ theorem HasDerivAt.eventually_eq_zero_of_apply_eq_self_of_antilipschitzWith
   have hLw0 : L w = 0 := norm_le_zero_iff.1 (by linarith [norm_nonneg (L w)])
   exact hK.injective (by rw [hLw0, map_zero])
 
-/-- **No fixed vectors near the identity, finite-dimensional case.** Let `A : 𝕜 → E →L[𝕜] E` have
-derivative `L` at `t₀`, with `A t₀ = 1`, on a finite-dimensional space over a complete field. If `L`
-is injective, then for every `t ≠ t₀` close to `t₀` the only vector fixed by `A t` is `0`. -/
+/-- *No fixed vectors near the identity, finite-dimensional case.* Let {lean}`A : 𝕜 → E →L[𝕜] E`
+have derivative {lean}`L` at {lean}`t₀`, with {lean}`A t₀ = 1`, on a finite-dimensional space over a
+complete field. If {lean}`L` is injective, then for every $`t \ne t_0` close to {lean}`t₀` the only
+vector fixed by $`A(t)` is $`0`. -/
 theorem HasDerivAt.eventually_eq_zero_of_apply_eq_self [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E]
     {A : 𝕜 → E →L[𝕜] E} {L : E →L[𝕜] E} {t₀ : 𝕜} (hL : HasDerivAt A L t₀)
     (hA : A t₀ = ContinuousLinearMap.id 𝕜 E) (hinj : Function.Injective L) :
@@ -96,12 +103,13 @@ theorem HasDerivAt.eventually_eq_zero_of_apply_eq_self [CompleteSpace 𝕜] [Fin
   obtain ⟨K, -, hK⟩ := (LinearMap.injective_iff_antilipschitz (L : E →ₗ[𝕜] E)).1 hinj
   exact hL.eventually_eq_zero_of_apply_eq_self_of_antilipschitzWith hA hK
 
-/-- **The sign of `det (1 - A t)` near the identity.** Let `A : ℝ → F →L[ℝ] F` have derivative `L`
-at `0`, with `A 0 = 1`, on a real normed space, and suppose `det L ≠ 0`. Then for every `t ≠ 0`
-close to `0`, the determinant of `1 - A t = -t L + o(t)` has the sign of
-`(-t) ^ Module.finrank ℝ F * det L`; in finite dimensions the exponent is the dimension of `F`, and
-for small `t < 0` the sign is that of `det L`. (On an infinite-dimensional space the exponent is `0`
-and every determinant is `1` by Mathlib's convention, so the statement holds trivially.) -/
+/-- *The sign of $`\det(1 - A(t))` near the identity.* Let {lean}`A : ℝ → F →L[ℝ] F` have derivative
+{lean}`L` at $`0`, with {lean}`A 0 = 1`, on a real normed space, and suppose $`\det L \ne 0`. Then
+for every $`t \ne 0` close to $`0`, the determinant of $`1 - A(t) = -t L + o(t)` has the sign of
+$`(-t)^{\operatorname{finrank}_{\mathbb{R}} F} \cdot \det L` (see {name}`Module.finrank`); in finite
+dimensions the exponent is the dimension of {lean}`F`, and for small $`t < 0` the sign is that of
+$`\det L`. (On an infinite-dimensional space the exponent is $`0` and every determinant is $`1` by
+Mathlib's convention, so the statement holds trivially.) -/
 theorem HasDerivAt.eventually_sign_det_one_sub_eq {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {A : ℝ → F →L[ℝ] F} {L : F →L[ℝ] F}
     (hL : HasDerivAt A L 0) (hA : A 0 = 1) (hdet : L.det ≠ 0) :
@@ -126,9 +134,9 @@ section OneParameterGroup
 
 variable {𝕜 F : Type*} [RCLike 𝕜] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Fixed vectors of a one-parameter group of operators.** Let `D : 𝕜 → F →L[𝕜] F` satisfy
-`D 0 = 1` and `D (s + t) = D s ∘ D t`, with derivative `L` at `0`. Then a vector is killed by the
-generator `L` exactly when it is fixed by every `D t`. -/
+/-- *Fixed vectors of a one-parameter group of operators.* Let {lean}`D : 𝕜 → F →L[𝕜] F` satisfy
+{lean}`D 0 = 1` and $`D (s + t) = D s \circ D t`, with derivative {lean}`L` at $`0`. Then a vector
+is killed by the generator {lean}`L` exactly when it is fixed by every $`D(t)`. -/
 theorem HasDerivAt.apply_eq_zero_iff_forall_apply_eq_self {D : 𝕜 → F →L[𝕜] F} {L : F →L[𝕜] F}
     (hL : HasDerivAt D L 0) (hD0 : D 0 = ContinuousLinearMap.id 𝕜 F)
     (hadd : ∀ s t, D (s + t) = (D s).comp (D t)) (v : F) :

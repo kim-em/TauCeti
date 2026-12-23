@@ -13,57 +13,66 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.MeasureTheory.Measure.Restrict
 import TauCeti.Analysis.Calculus.FDeriv.Basic
 import TauCeti.Analysis.InnerProductSpace.NormDet.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joint measurability of the applied derivative
 
-Mathlib proves that the derivative `fderiv 𝕜 f` of an arbitrary function is measurable
-(`measurable_fderiv`), and that so is `x ↦ fderiv 𝕜 f x y` for a fixed vector `y`
-(`measurable_fderiv_apply_const`). This file adds the joint statement in the point and the
-vector, so that `fun_prop` can prove the measurability of expressions such as
-`x ↦ fderiv 𝕜 f x (g x)` for a measurable `g`. It composes `measurable_fderiv` with the joint
-measurability of evaluation, `ContinuousLinearMap.measurable_apply₂`, under the same
-second-countability assumption. For a fixed vector, the applied derivative into a complete
-second-countable space is almost everywhere strongly measurable for every measure, with no
-measurable structure on the target.
+Mathlib proves that the derivative $`\operatorname{fderiv}(\mathbb{k}, f)` of an arbitrary function
+is measurable ({name}`measurable_fderiv`), and that so is
+$`x \mapsto \operatorname{fderiv}(\mathbb{k}, f, x, y)` for a fixed vector $`y`
+({name}`measurable_fderiv_apply_const`). This file adds the joint statement in the point and the
+vector, so that {tactic}`fun_prop` can prove the measurability of expressions such as
+$`x \mapsto \operatorname{fderiv}(\mathbb{k}, f, x, g(x))` for a measurable $`g`. It composes
+{name}`measurable_fderiv` with the joint measurability of evaluation,
+{name}`ContinuousLinearMap.measurable_apply₂`, under the same second-countability assumption. For a
+fixed vector, the applied derivative into a complete second-countable space is almost everywhere
+strongly measurable for every measure, with no measurable structure on the target.
 
-For a self-map of a finite-dimensional space the Jacobian determinant `x ↦ det (fderiv 𝕜 f x)` is
-measurable as well, being a continuous function of the derivative. So is the geometric Jacobian
-`x ↦ (fderiv ℝ f x).normDet` of a map between finite-dimensional real inner product spaces, in
-any codimension.
+For a self-map of a finite-dimensional space the Jacobian determinant
+$`x \mapsto \det(\operatorname{fderiv}(\mathbb{k}, f, x))` is measurable as well, being a continuous
+function of the derivative. So is the geometric Jacobian
+$`x \mapsto \operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x))` of a map between
+finite-dimensional real inner product spaces, in any codimension.
 
-An arbitrary function is continuous on its regular set `{x | fderiv 𝕜 f x ≠ 0}`, which is
-measurable, so the regular part of the preimage of a measurable set is measurable.
+An arbitrary function is continuous on its regular set
+$`\{x \mid \operatorname{fderiv}(\mathbb{k}, f, x) \ne 0\}`, which is measurable, so the regular
+part of the preimage of a measurable set is measurable.
 
-The derivative in a parameter, `x ↦ deriv (fun t ↦ f t x) θ`, of a family of almost everywhere
-strongly measurable functions `f t` is almost everywhere strongly measurable where the family is
-almost everywhere differentiable at `θ`: it is the almost everywhere limit of the difference
-quotients along a sequence `θ + rⁿ`. Conversely, the derivative `t ↦ fderiv 𝕜 (f t) x` at a fixed
-point of a family of functions on a finite-dimensional space is almost everywhere strongly
-measurable in the parameter `t` whenever the values `f t y` are and almost every `f t` is
-differentiable at that point: its values on a basis are such derivatives in a parameter.
+The derivative in a parameter, $`x \mapsto \operatorname{deriv}(t \mapsto f(t, x), \theta)`, of a
+family of almost everywhere strongly measurable functions $`f(t)` is almost everywhere strongly
+measurable where the family is almost everywhere differentiable at $`\theta`: it is the almost
+everywhere limit of the difference quotients along a sequence $`\theta + r^n`. Conversely, the
+derivative $`t \mapsto \operatorname{fderiv}(\mathbb{k}, f(t), x)` at a fixed point of a family of
+functions on a finite-dimensional space is almost everywhere strongly measurable in the parameter
+$`t` whenever the values $`f(t, y)` are and almost every $`f(t)` is differentiable at that point:
+its values on a basis are such derivatives in a parameter.
 
 ## Main results
 
-* `TauCeti.measurable_fderiv_apply`: the map `(x, y) ↦ fderiv 𝕜 f x y` is measurable.
-* `TauCeti.aestronglyMeasurable_fderiv_apply_const`: for a fixed vector `y`, the map
-  `x ↦ fderiv 𝕜 f x y` is almost everywhere strongly measurable for every measure.
-* `TauCeti.measurable_det_fderiv`: the Jacobian determinant `x ↦ det (fderiv 𝕜 f x)` is
-  measurable.
-* `TauCeti.measurable_normDet_fderiv`: the geometric Jacobian `x ↦ (fderiv ℝ f x).normDet` is
-  measurable.
-* `TauCeti.measurableSet_preimage_inter_setOf_fderiv_ne_zero`: the regular part
-  `f⁻¹(I) ∩ {Df ≠ 0}` of the preimage of a measurable set is measurable.
-* `TauCeti.aestronglyMeasurable_deriv_of_ae_differentiableAt`: the derivative in a parameter of
-  an almost everywhere differentiable family of measurable functions is measurable.
-* `TauCeti.aestronglyMeasurable_of_hasDerivAt_Ioi` gives the corresponding result on moving
+* {forward}`TauCeti.measurable_fderiv_apply`: the map
+  $`(x, y) \mapsto \operatorname{fderiv}(\mathbb{k}, f, x, y)` is measurable.
+* {forward}`TauCeti.aestronglyMeasurable_fderiv_apply_const`: for a fixed vector $`y`, the map
+  $`x \mapsto \operatorname{fderiv}(\mathbb{k}, f, x, y)` is almost everywhere strongly measurable
+  for every measure.
+* {forward}`TauCeti.measurable_det_fderiv`: the Jacobian determinant
+  $`x \mapsto \det(\operatorname{fderiv}(\mathbb{k}, f, x))` is measurable.
+* {forward}`TauCeti.measurable_normDet_fderiv`: the geometric Jacobian
+  $`x \mapsto \operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x))` is measurable.
+* {forward}`TauCeti.measurableSet_preimage_inter_setOf_fderiv_ne_zero`: the regular part
+  $`f^{-1}(I) \cap \{Df \ne 0\}` of the preimage of a measurable set is measurable.
+* {forward}`TauCeti.aestronglyMeasurable_deriv_of_ae_differentiableAt`: the derivative in a
+  parameter of an almost everywhere differentiable family of measurable functions is measurable.
+* {forward}`TauCeti.aestronglyMeasurable_of_hasDerivAt_Ioi` gives the corresponding result on moving
   open rays, assuming measurability only for nearby parameter values on their own rays.
-* `TauCeti.aestronglyMeasurable_fderiv_of_ae_differentiableAt`: the derivative at a fixed point
-  of a family of functions on a finite-dimensional space, measurable in the parameter, is
+* {forward}`TauCeti.aestronglyMeasurable_fderiv_of_ae_differentiableAt`: the derivative at a fixed
+  point of a family of functions on a finite-dimensional space, measurable in the parameter, is
   measurable in the parameter when almost every member is differentiable at that point.
-* `LipschitzOnWith.ae_norm_fderiv_le` and `LipschitzOnWith.ae_norm_fderiv_apply_le`: a Lipschitz
-  constant bounds the derivative and its evaluation in a fixed direction almost everywhere
-  on an open set.
+* {forward}`LipschitzOnWith.ae_norm_fderiv_le` and
+  {forward}`LipschitzOnWith.ae_norm_fderiv_apply_le`: a Lipschitz constant bounds the derivative and
+  its evaluation in a fixed direction almost everywhere on an open set.
 -/
 
 public section
@@ -72,9 +81,9 @@ open MeasureTheory
 
 namespace TauCeti
 
-/-- The derivative `x ↦ deriv (fun t ↦ f t x) θ` in a parameter of a family of almost everywhere
-strongly measurable functions `f t` is almost everywhere strongly measurable, when the family is
-almost everywhere differentiable in the parameter at `θ`. -/
+/-- The derivative $`x \mapsto \operatorname{deriv}(t \mapsto f(t, x), \theta)` in a parameter of a
+family of almost everywhere strongly measurable functions $`f(t)` is almost everywhere strongly
+measurable, when the family is almost everywhere differentiable in the parameter at {lean}`θ`. -/
 theorem aestronglyMeasurable_deriv_of_ae_differentiableAt {𝕜 α F : Type*}
     [NontriviallyNormedField 𝕜] [NormedAddCommGroup F] [NormedSpace 𝕜 F] [MeasurableSpace α]
     {μ : Measure α} {f : 𝕜 → α → F} {θ : 𝕜} (hf : ∀ t, AEStronglyMeasurable (f t) μ)
@@ -92,10 +101,10 @@ theorem aestronglyMeasurable_deriv_of_ae_differentiableAt {𝕜 α F : Type*}
 
 open Filter Set in
 open scoped Topology in
-/-- A derivative in the parameter at `x` is almost everywhere strongly measurable on
-`(x, ∞)` if, for `s` near `x`, the slice `f s` is almost everywhere strongly
-measurable on `(s, ∞)`. Extend each slice by zero. For fixed `v > x` this leaves a whole
-neighbourhood of `x` unchanged. -/
+/-- A derivative in the parameter at {lean}`x` is almost everywhere strongly measurable on
+$`(x, \infty)` if, for $`s` near {lean}`x`, the slice $`f(s)` is almost everywhere strongly
+measurable on $`(s, \infty)`. Extend each slice by zero. For fixed $`v > x` this leaves a whole
+neighbourhood of {lean}`x` unchanged. -/
 theorem aestronglyMeasurable_of_hasDerivAt_Ioi {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {μ : Measure ℝ} {x : ℝ} {f : ℝ → ℝ → E} {g : ℝ → E}
     (hm : ∀ᶠ s in 𝓝 x, AEStronglyMeasurable (f s) (μ.restrict (Ioi s)))
@@ -118,10 +127,10 @@ theorem aestronglyMeasurable_of_hasDerivAt_Ioi {E : Type*} [NormedAddCommGroup E
     (fun s ↦ (hG s).restrict) (hD.mono fun _ h ↦ h.differentiableAt)).congr ?_
   exact hD.mono fun _ h ↦ h.deriv
 
-/-- The derivative `t ↦ fderiv 𝕜 (f t) x` at a fixed point `x` of a family of functions on a
-finite-dimensional space is almost everywhere strongly measurable in the parameter, when every
-`t ↦ f t y` is and almost every `f t` is differentiable at `x`. No regularity in the parameter
-is assumed. -/
+/-- The derivative $`t \mapsto \operatorname{fderiv}(\mathbb{k}, f(t), x)` at a fixed point
+{lean}`x` of a family of functions on a finite-dimensional space is almost everywhere strongly
+measurable in the parameter, when every $`t \mapsto f t y` is and almost every $`f(t)` is
+differentiable at {lean}`x`. No regularity in the parameter is assumed. -/
 theorem aestronglyMeasurable_fderiv_of_ae_differentiableAt {𝕜 α E F : Type*}
     [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     [FiniteDimensional 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] [MeasurableSpace α]
@@ -155,10 +164,10 @@ theorem aestronglyMeasurable_fderiv_of_ae_differentiableAt {𝕜 α E F : Type*}
       (LinearMap.toContinuousLinearMap (b.coord i))).continuous.comp_aestronglyMeasurable
       (happ (b i))
 
-/-- The derivative of an arbitrary function, applied to a fixed vector `y`, is almost everywhere
-strongly measurable for every measure. Unlike `measurable_fderiv_apply_const`, this needs no
-measurable structure on the target. No differentiability is assumed, the derivative being `0`
-where `f` is not differentiable. -/
+/-- The derivative of an arbitrary function, applied to a fixed vector {lean}`y`, is almost
+everywhere strongly measurable for every measure. Unlike {name}`measurable_fderiv_apply_const`, this
+needs no measurable structure on the target. No differentiability is assumed, the derivative being
+$`0` where {lean}`f` is not differentiable. -/
 theorem aestronglyMeasurable_fderiv_apply_const (𝕜 : Type*) [NontriviallyNormedField 𝕜]
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [MeasurableSpace E]
     [OpensMeasurableSpace E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
@@ -172,8 +181,8 @@ variable (𝕜 : Type*) [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F] [MeasurableSpace F] [BorelSpace F]
   [SecondCountableTopologyEither (E →L[𝕜] F) E]
 
-/-- The derivative of an arbitrary function, applied to a vector, is jointly measurable in the
-point and the vector. No differentiability is assumed, the derivative being `0` where `f` is not
+/-- The derivative of an arbitrary function, applied to a vector, is jointly measurable in the point
+and the vector. No differentiability is assumed, the derivative being $`0` where {lean}`f` is not
 differentiable. -/
 @[fun_prop]
 theorem measurable_fderiv_apply (f : E → F) : Measurable fun p : E × E ↦ fderiv 𝕜 f p.1 p.2 := by
@@ -181,7 +190,7 @@ theorem measurable_fderiv_apply (f : E → F) : Measurable fun p : E × E ↦ fd
   exact ContinuousLinearMap.measurable_apply₂.comp ((measurable_fderiv 𝕜 f).prodMap measurable_id)
 
 /-- The Jacobian determinant of an arbitrary self-map of a finite-dimensional space is measurable.
-No differentiability is assumed, the derivative being `0` where `f` is not differentiable. -/
+No differentiability is assumed, the derivative being $`0` where {lean}`f` is not differentiable. -/
 @[fun_prop]
 theorem measurable_det_fderiv [CompleteSpace 𝕜] [MeasurableSpace 𝕜] [BorelSpace 𝕜]
     [FiniteDimensional 𝕜 E] (f : E → E) : Measurable fun x ↦ (fderiv 𝕜 f x).det := by
@@ -189,9 +198,10 @@ theorem measurable_det_fderiv [CompleteSpace 𝕜] [MeasurableSpace 𝕜] [Borel
   borelize (E →L[𝕜] E)
   exact ContinuousLinearMap.continuous_det.measurable.comp (measurable_fderiv 𝕜 f)
 
-/-- The geometric Jacobian `x ↦ (fderiv ℝ f x).normDet` of an arbitrary map between
-finite-dimensional real inner product spaces is measurable, in any codimension. No
-differentiability is assumed, the derivative being `0` where `f` is not differentiable. -/
+/-- The geometric Jacobian
+$`x \mapsto \operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x))` of an arbitrary map
+between finite-dimensional real inner product spaces is measurable, in any codimension. No
+differentiability is assumed, the derivative being $`0` where {lean}`f` is not differentiable. -/
 @[fun_prop]
 theorem measurable_normDet_fderiv {U V : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
     [FiniteDimensional ℝ U] [MeasurableSpace U] [OpensMeasurableSpace U] [NormedAddCommGroup V]
@@ -202,8 +212,9 @@ theorem measurable_normDet_fderiv {U V : Type*} [NormedAddCommGroup U] [InnerPro
 variable {𝕜}
 
 omit [SecondCountableTopologyEither (E →L[𝕜] F) E] in
-/-- The regular part `f⁻¹(I) ∩ {Df ≠ 0}` of the preimage of a measurable set is measurable, for
-every function `f`: the function is continuous on its regular set, which is measurable. -/
+/-- The regular part $`f^{-1}(I) \cap \{Df \ne 0\}` of the preimage of a measurable set is
+measurable, for every function {lean}`f`: the function is continuous on its regular set, which is
+measurable. -/
 theorem measurableSet_preimage_inter_setOf_fderiv_ne_zero {f : E → F} {I : Set F}
     (hI : MeasurableSet I) : MeasurableSet (f ⁻¹' I ∩ {x | fderiv 𝕜 f x ≠ 0}) := by
   classical

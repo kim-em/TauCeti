@@ -13,6 +13,8 @@ import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 
+set_option doc.verso true
+
 /-!
 # Integrating derivatives with countably many exceptional points
 
@@ -23,7 +25,7 @@ candidate derivative may take arbitrary values at the exceptional points. This p
 integration by parts across isolated singularities without assuming differentiability there.
 
 The proof uses Mathlib's
-`MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable'` on a box containing the
+{name}`MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable'` on a box containing the
 support, followed by the uniqueness of Haar measure and a linear change of coordinates.
 -/
 
@@ -39,9 +41,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- In coordinates `Fin (n + 1) → ℝ`, the integral of a directional derivative of a continuous
+/-- In coordinates {lean}`Fin (n + 1) → ℝ`, the integral of a directional derivative of a continuous
 compactly supported map is zero, even if the derivative fails to exist on a countable set. This is
-the divergence theorem for the vector field `w • g` on a box strictly containing the support. -/
+the divergence theorem for the vector field $`w \cdot g` on a box strictly containing the support.
+-/
 private theorem integral_apply_eq_zero_of_hasFDerivAt_off_countable_pi {n : ℕ}
     {g : (Fin (n + 1) → ℝ) → F} {G : (Fin (n + 1) → ℝ) → (Fin (n + 1) → ℝ) →L[ℝ] F}
     {s : Set (Fin (n + 1) → ℝ)} (hs : s.Countable) (hg : Continuous g)

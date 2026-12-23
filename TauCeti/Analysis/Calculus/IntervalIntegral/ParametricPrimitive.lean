@@ -15,47 +15,52 @@ import TauCeti.Analysis.Calculus.ParametricIntegral.Basic
 import TauCeti.Analysis.Calculus.FDeriv.Smul
 import TauCeti.MeasureTheory.Constructions.UnitInterval
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness and derivatives of parametric primitives
 
-If `f : H → ℝ → E` is jointly `C^n`, then so is its parametric primitive
-`(x, b) ↦ ∫ t in a₀..b, f x t` (`intervalIntegral.contDiff_parametric_primitive_of_contDiff`).
-This is the smooth counterpart of Mathlib's
-`intervalIntegral.continuous_parametric_primitive_of_continuous`. Composing with a `C^n` map
-`x ↦ (x, c x)` gives the smoothness of integrals `∫ t in a₀..c x, f x t` whose upper limit
-depends on the parameter.
+If $`f : H \to \mathbb{R} \to E` is jointly $`C^n`, then so is its parametric primitive
+$`(x, b) \mapsto \int_{a_0}^{b} f(x, t)\, dt`
+({forward}`intervalIntegral.contDiff_parametric_primitive_of_contDiff`). This is the smooth
+counterpart of Mathlib's {name}`intervalIntegral.continuous_parametric_primitive_of_continuous`.
+Composing with a $`C^n` map $`x \mapsto (x, c x)` gives the smoothness of integrals
+$`\int_{a_0}^{c(x)} f(x, t)\, dt` whose upper limit depends on the parameter.
 
-Smoothness also holds up to the boundary: if `f` is `C^n` on a product `s × t` of convex sets,
-with `a₀ ∈ t` and `s` having unique derivatives, then the primitive is `C^n` on `s × t`
-(`Convex.contDiffOn_parametric_primitive`). Neither set need be open. The proof rescales the
-variable interval `[a₀, b]` to the fixed interval `[0, 1]`. The global statement is its case
-`s = t = univ`.
+Smoothness also holds up to the boundary: if $`f` is $`C^n` on a product $`s \times t` of convex
+sets, with $`a_0 \in t` and $`s` having unique derivatives, then the primitive is $`C^n` on
+$`s \times t` ({forward}`Convex.contDiffOn_parametric_primitive`). Neither set need be open. The
+proof rescales the variable interval $`[a_0, b]` to the fixed interval $`[0, 1]`. The global
+statement is its case $`s = t = \operatorname{univ}`.
 
-Continuity up to the boundary needs no structure on the parameter space: if `f : X → ℝ → E` is
-continuous on `s × t`, with `t` convex and `a₀ ∈ t`, then so is the primitive
-(`intervalIntegral.continuousOn_parametric_primitive_of_continuousOn`).
+Continuity up to the boundary needs no structure on the parameter space: if
+$`f : X \to \mathbb{R} \to E` is continuous on $`s \times t`, with $`t` convex and $`a_0 \in t`,
+then so is the primitive
+({forward}`intervalIntegral.continuousOn_parametric_primitive_of_continuousOn`).
 
-Without a parameter one derivative is gained: the primitive `b ↦ ∫ t in a₀..b, f t` of a `C^n`
-function `f : ℝ → E` is `C^{n+1}` (`intervalIntegral.contDiff_primitive_of_contDiff`), by the
-fundamental theorem of calculus.
+Without a parameter one derivative is gained: the primitive $`b \mapsto \int_{a_0}^{b} f(t)\, dt` of
+a $`C^n` function $`f : \mathbb{R} \to E` is $`C^{n+1}`
+({forward}`intervalIntegral.contDiff_primitive_of_contDiff`), by the fundamental theorem of
+calculus.
 
 The file also differentiates parametric primitives when the integrand is only continuous, with a
 jointly continuous derivative in the parameter
-(`intervalIntegral.hasStrictFDerivAt_parametric_primitive`).
-This is the **Leibniz integral rule** with a variable upper limit
-(`intervalIntegral.hasFDerivAt_parametric_primitive_comp`, and
-`intervalIntegral.hasDerivAt_parametric_primitive_comp` for a real parameter):
+({forward}`intervalIntegral.hasStrictFDerivAt_parametric_primitive`).
+This is the *Leibniz integral rule* with a variable upper limit
+({forward}`intervalIntegral.hasFDerivAt_parametric_primitive_comp`, and
+{forward}`intervalIntegral.hasDerivAt_parametric_primitive_comp` for a real parameter):
 
-`d/dx ∫ t in a₀..c x, f x t = c'(x) f(x, c x) + ∫ t in a₀..c x, ∂ₓf(x, t)`.
+$`\frac{d}{dx} \int_{a_0}^{c(x)} f(x, t)\, dt = c'(x) f(x, c(x)) + \int_{a_0}^{c(x)} \partial_x f(x, t)\, dt`.
 
 The partial derivative in the parameter passes under the integral by Mathlib's
-`intervalIntegral.hasFDerivAt_integral_of_continuousOn_fderiv`, the partial derivative in the upper
-limit is the fundamental theorem of calculus, and both are jointly continuous, so Mathlib's
-criterion `hasStrictFDerivAt_uncurry_coprod` gives joint differentiability.
+{name}`intervalIntegral.hasFDerivAt_integral_of_continuousOn_fderiv`, the partial derivative in the
+upper limit is the fundamental theorem of calculus, and both are jointly continuous, so Mathlib's
+criterion {name}`hasStrictFDerivAt_uncurry_coprod` gives joint differentiability.
 
-`IsOpen.hasFDerivAt_parametric_primitive_comp_of_hasFDerivAt_integral` and
-`IsOpen.hasDerivAt_parametric_primitive_comp_of_hasDerivAt_integral` take a
+{forward}`IsOpen.hasFDerivAt_parametric_primitive_comp_of_hasFDerivAt_integral` and
+{forward}`IsOpen.hasDerivAt_parametric_primitive_comp_of_hasDerivAt_integral` take a
 supplied fixed-interval derivative. The endpoint correction uses joint continuity near the
 terminal point and eventual integrability on the fixed interval.
 -/
@@ -83,9 +88,10 @@ theorem _root_.ContDiffOn.parametric_intervalIntegral_comp_mul_right
   intro q hq
   exact ⟨hq.1.1, hconv.smul_mem_of_zero_mem h0 hq.1.2 (uIcc_of_le (α := ℝ) zero_le_one ▸ hq.2)⟩
 
-/-- **Smoothness of a parametric primitive up to the boundary.** If `f` is `C^n` on `s × t`, where
-`s` is convex with unique derivatives, `t` is convex and `a ∈ t`, then the primitive
-`(x, y) ↦ ∫ r in a..y, f (x, r)` is `C^n` on `s × t`. Neither set need be open. -/
+/-- *Smoothness of a parametric primitive up to the boundary.* If {lean}`f` is $`C^n` on
+$`s \times t`, where {lean}`s` is convex with unique derivatives, {lean}`t` is convex and
+$`a \in t`, then the primitive {lean}`fun (x, y) ↦ ∫ r in a..y, f (x, r)` is $`C^n` on
+$`s \times t`. Neither set need be open. -/
 theorem _root_.Convex.contDiffOn_parametric_primitive {n : ℕ∞} {s : Set H} {t : Set ℝ} {a : ℝ}
     {f : H × ℝ → E} (hs : Convex ℝ s) (ht : Convex ℝ t) (hsu : UniqueDiffOn ℝ s) (ha : a ∈ t)
     (hf : ContDiffOn ℝ n f (s ×ˢ t)) :
@@ -108,10 +114,10 @@ theorem _root_.Convex.contDiffOn_parametric_primitive {n : ℕ∞} {s : Set H} {
   rw [MeasureTheory.integral_smul]
   exact TauCeti.intervalIntegral_eq_smul_integral_unitInterval (fun r ↦ f (p.1, r)) a p.2
 
-/-- **Continuity of a parametric primitive up to the boundary.** If `f : X → ℝ → E` is continuous
-on `s × t`, where `t` is convex and `a ∈ t`, then the primitive `(x, b) ↦ ∫ r in a..b, f x r` is
-continuous on `s × t`. The parameter space `X` is an arbitrary topological space, and neither set
-need be open. -/
+/-- *Continuity of a parametric primitive up to the boundary.* If $`f : X \to \mathbb{R} \to E` is
+continuous on $`s \times t`, where {lean}`t` is convex and $`a \in t`, then the primitive
+{lean}`fun (x, b) ↦ ∫ r in a..b, f x r` is continuous on $`s \times t`. The parameter space
+{lean}`X` is an arbitrary topological space, and neither set need be open. -/
 theorem continuousOn_parametric_primitive_of_continuousOn {X : Type*} [TopologicalSpace X]
     {f : X → ℝ → E} {s : Set X} {t : Set ℝ} {a : ℝ} (ht : Convex ℝ t) (ha : a ∈ t)
     (hf : ContinuousOn (Function.uncurry f) (s ×ˢ t)) :
@@ -129,8 +135,8 @@ theorem continuousOn_parametric_primitive_of_continuousOn {X : Type*} [Topologic
   rw [← h, ← integral_smul]
   simp only [smul_eq_mul, mul_comm]
 
-/-- **Smoothness of a parametric primitive.** If `f : H → ℝ → E` is jointly `C^n`, then the
-parametric primitive `(x, b) ↦ ∫ t in a₀..b, f x t` is `C^n`. -/
+/-- *Smoothness of a parametric primitive.* If $`f : H \to \mathbb{R} \to E` is jointly $`C^n`, then
+the parametric primitive $`(x, b) \mapsto \int_{a_0}^{b} f(x, t)\, dt` is $`C^n`. -/
 theorem contDiff_parametric_primitive_of_contDiff {f : H → ℝ → E} {n : ℕ∞}
     (hf : ContDiff ℝ n (Function.uncurry f)) (a₀ : ℝ) :
     ContDiff ℝ n fun p : H × ℝ ↦ ∫ t in a₀..p.2, f p.1 t :=
@@ -194,8 +200,8 @@ theorem _root_.IsOpen.hasDerivAt_parametric_primitive_comp_of_hasDerivAt_integra
     hf hbU hi hc.hasFDerivAt hcx hd.hasFDerivAt
   simpa using h.hasDerivAt
 
-/-- **Smoothness of a primitive.** If `f : ℝ → E` is `C^n`, then its primitive
-`b ↦ ∫ t in a₀..b, f t` is `C^{n+1}`. -/
+/-- *Smoothness of a primitive.* If $`f : \mathbb{R} \to E` is $`C^n`, then its primitive
+$`b \mapsto \int_{a_0}^{b} f(t)\, dt` is $`C^{n+1}`. -/
 theorem contDiff_primitive_of_contDiff [CompleteSpace E] {f : ℝ → E} {n : ℕ∞}
     (hf : ContDiff ℝ n f) (a₀ : ℝ) : ContDiff ℝ (n + 1) fun b ↦ ∫ t in a₀..b, f t := by
   have hd : deriv (fun b ↦ ∫ t in a₀..b, f t) = f :=
@@ -203,18 +209,18 @@ theorem contDiff_primitive_of_contDiff [CompleteSpace E] {f : ℝ → E} {n : �
   exact contDiff_succ_iff_deriv.2
     ⟨differentiable_integral_of_continuous hf.continuous, by simp, by rwa [hd]⟩
 
-/-- **The primitive of a continuous function is `C¹`.** If `f : ℝ → E` is continuous, then its
-primitive `b ↦ ∫ t in a₀..b, f t` is `C¹`. This is the case `n = 0` of
-`intervalIntegral.contDiff_primitive_of_contDiff`. -/
+/-- *The primitive of a continuous function is $`C^1`.* If $`f : \mathbb{R} \to E` is continuous,
+then its primitive $`b \mapsto \int_{a_0}^{b} f(t)\, dt` is $`C^1`. This is the case $`n = 0` of
+{name}`intervalIntegral.contDiff_primitive_of_contDiff`. -/
 theorem _root_.Continuous.contDiff_primitive [CompleteSpace E] {f : ℝ → E} (hf : Continuous f)
     (a₀ : ℝ) : ContDiff ℝ 1 fun b ↦ ∫ t in a₀..b, f t := by
   simpa using contDiff_primitive_of_contDiff (n := 0) (contDiff_zero.2 hf) a₀
 
-/-- **Differentiation of a parametric primitive.** Let `f : H → ℝ → E` be jointly continuous and
-differentiable in its first variable, with derivative `f' x t` jointly continuous in `(x, t)`. Then
-the parametric primitive `(x, b) ↦ ∫ t in a₀..b, f x t` is strictly differentiable, with partial
-derivative `∫ t in a₀..b, f' x t` in `x` and `f x b` in `b`. No differentiability in `t` is
-needed. -/
+/-- *Differentiation of a parametric primitive.* Let $`f : H \to \mathbb{R} \to E` be jointly
+continuous and differentiable in its first variable, with derivative $`f'(x, t)` jointly continuous
+in $`(x, t)`. Then the parametric primitive $`(x, b) \mapsto \int_{a_0}^{b} f(x, t)\, dt` is
+strictly differentiable, with partial derivative $`\int_{a_0}^{b} f'(x, t)\, dt` in $`x` and
+$`f(x, b)` in $`b`. No differentiability in $`t` is needed. -/
 theorem hasStrictFDerivAt_parametric_primitive [CompleteSpace E] {f : H → ℝ → E}
     {f' : H → ℝ → H →L[ℝ] E} (a₀ : ℝ) (hf : Continuous (Function.uncurry f))
     (hf' : ∀ x t, HasFDerivAt (f · t) (f' x t) x) (hf'c : Continuous (Function.uncurry f'))
@@ -242,11 +248,11 @@ theorem hasStrictFDerivAt_parametric_primitive [CompleteSpace E] {f : H → ℝ 
     (Filter.Eventually.of_forall h₁) (Filter.Eventually.of_forall h₂)
     (continuous_parametric_primitive_of_continuous hf'c).continuousAt hc₂.continuousAt
 
-/-- **The Leibniz integral rule with a variable upper limit.** Let `f : H → ℝ → E` be jointly
-continuous and differentiable in its first variable, with derivative `f' x t` jointly continuous in
-`(x, t)`, and let the upper limit `c` have derivative `c'` at `x₀`. Then
-`x ↦ ∫ t in a₀..c x, f x t` has derivative `(∫ t in a₀..c x₀, f' x₀ t) + c'.smulRight (f x₀ (c x₀))`
-at `x₀`. -/
+/-- *The Leibniz integral rule with a variable upper limit.* Let $`f : H \to \mathbb{R} \to E` be
+jointly continuous and differentiable in its first variable, with derivative $`f'(x, t)` jointly
+continuous in $`(x, t)`, and let the upper limit {lean}`c` have derivative {lean}`c'` at {lean}`x₀`.
+Then {lean}`fun x ↦ ∫ t in a₀..c x, f x t` has derivative
+{lean}`(∫ t in a₀..c x₀, f' x₀ t) + c'.smulRight (f x₀ (c x₀))` at {lean}`x₀`. -/
 theorem hasFDerivAt_parametric_primitive_comp [CompleteSpace E] {f : H → ℝ → E}
     {f' : H → ℝ → H →L[ℝ] E} {c : H → ℝ} {c' : H →L[ℝ] ℝ} {x₀ : H} (a₀ : ℝ)
     (hf : Continuous (Function.uncurry f)) (hf' : ∀ x t, HasFDerivAt (f · t) (f' x t) x)
@@ -257,10 +263,12 @@ theorem hasFDerivAt_parametric_primitive_comp [CompleteSpace E] {f : H → ℝ �
     ((hasFDerivAt_id x₀).prodMk hc)
   exact h.congr_fderiv (by ext v; simp)
 
-/-- **The Leibniz integral rule with a variable upper limit**, for a real parameter. Let
-`f : ℝ → ℝ → E` be jointly continuous and differentiable in its first variable, with derivative
-`f' x t` jointly continuous in `(x, t)`, and let the upper limit `c` have derivative `c'` at `x₀`.
-Then `d/dx ∫ t in a₀..c x, f x t = c' • f x₀ (c x₀) + ∫ t in a₀..c x₀, f' x₀ t` at `x₀`. -/
+/-- *The Leibniz integral rule with a variable upper limit*, for a real parameter. Let
+$`f : \mathbb{R} \to \mathbb{R} \to E` be jointly continuous and differentiable in its first
+variable, with derivative $`f'(x, t)` jointly continuous in $`(x, t)`, and let the upper limit
+{lean}`c` have derivative {lean}`c'` at {lean}`x₀`. Then
+$`\frac{d}{dx} \int_{a_0}^{c(x)} f(x, t)\, dt = c' \cdot f(x_0, c(x_0)) + \int_{a_0}^{c(x_0)} f'(x_0, t)\, dt`
+at {lean}`x₀`. -/
 theorem hasDerivAt_parametric_primitive_comp [CompleteSpace E] {f f' : ℝ → ℝ → E} {c : ℝ → ℝ}
     {c' x₀ : ℝ} (a₀ : ℝ) (hf : Continuous (Function.uncurry f))
     (hf' : ∀ x t, HasDerivAt (f · t) (f' x t) x) (hf'c : Continuous (Function.uncurry f'))

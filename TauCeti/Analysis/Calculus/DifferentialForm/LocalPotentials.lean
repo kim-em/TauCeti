@@ -8,17 +8,19 @@ module
 public import TauCeti.Analysis.Calculus.LocalPotentials
 public import TauCeti.Analysis.Calculus.DifferentialForm.Gradient
 
+set_option doc.verso true
+
 /-!
 # Local potentials of closed one-forms
 
-A closed `C¹` one-form with values in a complete real normed space has local potentials.
-We apply the star-convex potential lemma
-`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_extDeriv_eq_zero`, a consequence of the flat
-Poincaré lemma `StarConvex.exists_contDiffOn_forall_extDeriv_eq`, on balls.
+A closed $`C^1` one-form with values in a complete real normed space has local potentials. We apply
+the star-convex potential lemma
+{name}`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_extDeriv_eq_zero`, a consequence of the
+flat Poincaré lemma {name}`StarConvex.exists_contDiffOn_forall_extDeriv_eq`, on balls.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 17, the Poincaré lemma.
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 17, the Poincaré lemma.
 -/
 
 public section
@@ -31,7 +33,7 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- A closed `C¹` covector field on an open set has local potentials. Closedness is expressed
+/-- A closed $`C^1` covector field on an open set has local potentials. Closedness is expressed
 by the exterior derivative of the corresponding alternating one-form. -/
 theorem hasLocalPotentials_of_extDeriv_eq_zero {s : Set E} {φ : E → E →L[ℝ] F}
     (hs : IsOpen s) (hφ : ContDiffOn ℝ 1 φ s)

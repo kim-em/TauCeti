@@ -12,49 +12,61 @@ import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Support
 import Mathlib.Analysis.Normed.Group.Bounded
 import TauCeti.Analysis.Normed.Module.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bump functions with support in a ball
 
-On a real normed space with smooth bump functions, every open ball contains the topological
-support of a smooth bump function centred at its centre. This file defines the explicit concentric
-bump parameters `TauCeti.ballBump` (`rIn = ρ / 4`, `rOut = ρ / 2`) together with the existential
-witness `TauCeti.exists_contDiffBump_tsupport_subset_ball`. Multiplying the identity by such a bump
+On a real normed space with smooth bump functions, every open ball contains the topological support
+of a smooth bump function centred at its centre. This file defines the explicit concentric bump
+parameters {forward}`TauCeti.ballBump` ({forward_lean (ns := ContDiffBump)}`rIn = ρ / 4`,
+{forward_lean (ns := ContDiffBump)}`rOut = ρ / 2`) together with the existential witness
+{forward}`TauCeti.exists_contDiffBump_tsupport_subset_ball`. Multiplying the identity by such a bump
 gives a smooth map into the ball that is the identity near its centre; composing with it turns a map
 defined only on a ball into a globally defined map with the same germ at the centre. Conversely, the
-rescaled bump `φ (R⁻¹ ·)` of a bump `φ` centred at `0` vanishes off the ball of radius `R φ.rOut`;
-the complementary cutoff `1 - φ (R⁻¹ • (· - x₀))` is supported off the open ball of radius
-`R φ.rIn` about `x₀`, and bounds on the derivatives of `φ` also bound those of `1 - φ`.
+rescaled bump $`\varphi (R^{-1} \cdot)` of a bump $`\varphi` centred at $`0` vanishes off the ball
+of radius $`R` times {name}`ContDiffBump.rOut` of $`\varphi`; the complementary cutoff
+$`1 - \varphi (R^{-1} \cdot (\cdot - x_0))` is supported off the open ball of radius $`R` times
+{name}`ContDiffBump.rIn` of $`\varphi` about $`x_0`, and bounds on the derivatives of $`\varphi`
+also bound those of $`1 - \varphi`.
 
 ## Main definitions
 
-* `TauCeti.ballBump`: smooth bump parameters centered at `x₀` with `rIn = ρ / 4` and `rOut = ρ / 2`.
+* {forward}`TauCeti.ballBump`: smooth bump parameters centered at $`x_0` with
+  {forward_lean (ns := ContDiffBump)}`rIn = ρ / 4` and
+  {forward_lean (ns := ContDiffBump)}`rOut = ρ / 2`.
 
-A bump function centred at `0` can be dilated by any factor `c > 0`: scaling both radii by `c`
-gives the bump function `ξ ↦ φ (c⁻¹ • ξ)`.
+A bump function centred at $`0` can be dilated by any factor $`c > 0`: scaling both radii by $`c`
+gives the bump function $`\xi \mapsto \varphi (c^{-1} \cdot \xi)`.
 
 ## Main results
 
-* `TauCeti.exists_contDiffBump_tsupport_subset_ball`: a bump centred at `c` whose topological
-  support lies in the ball of radius `r` around `c`.
-* `TauCeti.exists_contDiffBump_and_isOpen_forall_ball_subset`: for a bounded set `Ω` with
-  `closure Ω ⊆ W`, `W` open, a bump of outer radius at most `r₀` whose balls around the points of
-  an open neighbourhood of `closure Ω` stay in `W`.
-* `ContDiffBump.continuousWithinAt_of_mul`: recover continuity at the centre of a bump
+* {forward}`TauCeti.exists_contDiffBump_tsupport_subset_ball`: a bump centred at $`c` whose
+  topological support lies in the ball of radius $`r` around $`c`.
+* {forward}`TauCeti.exists_contDiffBump_and_isOpen_forall_ball_subset`: for a bounded set $`\Omega`
+  with $`\operatorname{closure}(\Omega) \subseteq W`, $`W` open, a bump of outer radius at most
+  $`r_0` whose balls around the points of an open neighbourhood of $`\operatorname{closure}(\Omega)`
+  stay in $`W`.
+* {forward}`ContDiffBump.continuousWithinAt_of_mul`: recover continuity at the centre of a bump
   from continuity of its product with a function.
-* `TauCeti.exists_contDiff_eventuallyEq_id_forall_mem_ball`: a smooth map into the ball of radius
-  `r` about `0` which is the identity near `0`.
-* `ContDiff.exists_contDiff_bdd_deriv_eventuallyEq`: a `C¹` function on `ℝ` agrees near `[-M, M]`
-  with a `C¹` function of bounded derivative.
-* `ContDiffBump.apply_inv_smul_eq_zero_of_le_norm`, `ContDiffBump.ofReal_apply_inv_smul_eq_zero`:
-  the rescaled bump `φ (R⁻¹ ·)`, `R > 0`, vanishes off the ball of radius `R φ.rOut`.
-* `ContDiffBump.tsupport_one_sub_comp_inv_smul_sub_subset_compl_ball`: the support of the
-  complementary cutoff `1 - φ (R⁻¹ • (· - x₀))`.
-* `ContDiffBump.norm_iteratedFDeriv_one_sub_le`: bounds on the derivatives of `φ` also bound those
-  of `1 - φ`.
-* `ContDiffBump.apply_center`: a bump function is `1` at its centre.
-* `ContDiffBump.dilate`: the dilation of a bump function centred at `0` by a factor `c > 0`, with
-  `ContDiffBump.dilate_apply`: its value at `ξ` is `φ (c⁻¹ • ξ)`.
+* {forward}`TauCeti.exists_contDiff_eventuallyEq_id_forall_mem_ball`: a smooth map into the ball of
+  radius $`r` about $`0` which is the identity near $`0`.
+* {forward}`ContDiff.exists_contDiff_bdd_deriv_eventuallyEq`: a $`C^1` function on $`\mathbb{R}`
+  agrees near $`[-M, M]` with a $`C^1` function of bounded derivative.
+* {forward}`ContDiffBump.apply_inv_smul_eq_zero_of_le_norm`,
+  {forward}`ContDiffBump.ofReal_apply_inv_smul_eq_zero`: the rescaled bump
+  $`\varphi (R^{-1} \cdot)`, $`R > 0`, vanishes off the ball of radius $`R` times
+  {name}`ContDiffBump.rOut` of $`\varphi`.
+* {forward}`ContDiffBump.tsupport_one_sub_comp_inv_smul_sub_subset_compl_ball`: the support of the
+  complementary cutoff $`1 - \varphi (R^{-1} \cdot (\cdot - x_0))`.
+* {forward}`ContDiffBump.norm_iteratedFDeriv_one_sub_le`: bounds on the derivatives of $`\varphi`
+  also bound those of $`1 - \varphi`.
+* {forward}`ContDiffBump.apply_center`: a bump function is $`1` at its centre.
+* {forward}`ContDiffBump.dilate`: the dilation of a bump function centred at $`0` by a factor
+  $`c > 0`, with {forward}`ContDiffBump.dilate_apply`: its value at $`\xi` is
+  $`\varphi (c^{-1} \cdot \xi)`.
 -/
 
 public section
@@ -64,8 +76,9 @@ open scoped ContDiff NNReal Topology
 
 namespace TauCeti
 
-/-- Smooth bump parameters centered at `x₀` with inner radius `ρ / 4` and outer radius `ρ / 2`, so
-`Metric.closedBall x₀ (ρ / 2)` sits strictly inside `Metric.ball x₀ ρ`. -/
+/-- Smooth bump parameters centered at {lean}`x₀` with inner radius $`\rho / 4` and outer radius
+$`\rho / 2`, so $`\operatorname{closedBall}(x_0, \rho / 2)` sits strictly inside
+$`\operatorname{ball}(x_0, \rho)`. -/
 noncomputable def ballBump {E : Type*} (x₀ : E) {ρ : ℝ} (hρ : 0 < ρ) : ContDiffBump x₀ :=
   ⟨ρ / 4, ρ / 2, by positivity, by linarith⟩
 
@@ -79,8 +92,8 @@ theorem ballBump_rOut {E : Type*} (x₀ : E) {ρ : ℝ} (hρ : 0 < ρ) :
     (ballBump x₀ hρ).rOut = ρ / 2 :=
   (rfl)
 
-/-- A smooth bump function centred at `c` whose topological support lies in the ball of radius
-`r > 0` around `c`. -/
+/-- A smooth bump function centred at {lean}`c` whose topological support lies in the ball of radius
+$`r > 0` around {lean}`c`. -/
 theorem exists_contDiffBump_tsupport_subset_ball {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [HasContDiffBump E] (c : E) {r : ℝ} (hr : 0 < r) :
     ∃ b : ContDiffBump c, tsupport b ⊆ ball c r :=
@@ -89,8 +102,8 @@ theorem exists_contDiffBump_tsupport_subset_ball {E : Type*} [NormedAddCommGroup
     exact closedBall_subset_ball (half_lt_self hr)⟩
 
 /-- A smooth self-map of a real normed space with smooth bump functions which is the identity near
-`0` and takes values in the ball of radius `r > 0` about `0`. It is `x ↦ b(x) • x` for a bump `b`
-equal to `1` near `0` and supported in that ball. -/
+$`0` and takes values in the ball of radius $`r > 0` about $`0`. It is $`x \mapsto b(x) \cdot x` for
+a bump $`b` equal to $`1` near $`0` and supported in that ball. -/
 theorem exists_contDiff_eventuallyEq_id_forall_mem_ball {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [HasContDiffBump E] {r : ℝ} (hr : 0 < r) :
     ∃ ρ : E → E, ContDiff ℝ ∞ ρ ∧ ρ =ᶠ[𝓝 0] id ∧ ∀ x, ρ x ∈ ball (0 : E) r := by
@@ -105,10 +118,12 @@ theorem exists_contDiff_eventuallyEq_id_forall_mem_ball {E : Type*} [NormedAddCo
     · rw [b.zero_of_le_dist (by simpa using hx), zero_smul]
       exact mem_ball_self hr
 
-/-- Given a bounded set `Ω` in a proper normed group whose closure lies in an open set `W`, and
-`r₀ > 0`, there are a bump centred at `0` of outer radius at most `r₀` with `rOut ≤ 2 rIn` and an
-open neighbourhood `W'` of `closure Ω` such that `B(y, rOut) ⊆ W` for every `y ∈ W'`. Mollifying
-with such a bump only sees values on `W` at the points of `W'`. -/
+/-- Given a bounded set {lean}`Ω` in a proper normed group whose closure lies in an open set
+{lean}`W`, and $`r_0 > 0`, there are a bump centred at $`0` of outer radius at most {lean}`r₀` with
+$`\operatorname{rOut} \le 2 \operatorname{rIn}` and an open neighbourhood $`W'` of {lean}`closure Ω`
+such that $`B(y, \operatorname{rOut}) \subseteq W` for every $`y \in W'`. Mollifying with such a
+bump only sees values on {lean}`W` at the points of $`W'`.
+-/
 theorem exists_contDiffBump_and_isOpen_forall_ball_subset {E : Type*} [NormedAddCommGroup E]
     [ProperSpace E] {Ω W : Set E} (hΩ : Bornology.IsBounded Ω) (hW : IsOpen W)
     (hΩW : closure Ω ⊆ W) {r₀ : ℝ} (hr₀ : 0 < r₀) :
@@ -124,9 +139,9 @@ theorem exists_contDiffBump_and_isOpen_forall_ball_subset {E : Type*} [NormedAdd
     ((thickening_mono ?_ _).trans ((thickening_subset_cthickening _ _).trans hεW)))
   linarith [min_le_left (ε / 2) r₀]
 
-/-- A `C¹` function `Φ : ℝ → G` agrees near every point of `[-M, M]` with a `C¹` function whose
-derivative is bounded, namely its product with a bump function equal to one on a neighbourhood of
-`[-M, M]`. The product agrees with `Φ` at `0`. -/
+/-- A $`C^1` function $`\Phi : \mathbb{R} \to G` agrees near every point of $`[-M, M]` with a $`C^1`
+function whose derivative is bounded, namely its product with a bump function equal to one on a
+neighbourhood of $`[-M, M]`. The product agrees with {lean}`Φ` at $`0`. -/
 theorem _root_.ContDiff.exists_contDiff_bdd_deriv_eventuallyEq {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] {Φ : ℝ → G} (hΦ : ContDiff ℝ 1 Φ) (M : ℝ) :
     ∃ F : ℝ → G, ∃ K : ℝ≥0, ContDiff ℝ 1 F ∧ (∀ t, ‖deriv F t‖₊ ≤ K) ∧
@@ -152,7 +167,7 @@ namespace ContDiffBump
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-- A bump function is `1` at its centre. -/
+/-- A bump function is $`1` at its centre. -/
 theorem apply_center [NormedSpace ℝ E] [HasContDiffBump E] {c : E} (φ : ContDiffBump c) :
     φ c = 1 :=
   φ.one_of_mem_closedBall (mem_closedBall_self φ.rIn_pos.le)
@@ -168,28 +183,28 @@ theorem continuousWithinAt_of_mul [NormedSpace ℝ E] [HasContDiffBump E]
   filter_upwards [φ.eventuallyEq_one.filter_mono nhdsWithin_le_nhds] with t ht
   rw [ht, Pi.one_apply, one_mul]
 
-/-- The **dilation** of a bump function centred at `0` by a factor `c > 0`: the bump function with
-radii `c * φ.rIn` and `c * φ.rOut`, whose value at `ξ` is `φ (c⁻¹ • ξ)`
-(`ContDiffBump.dilate_apply`). -/
+/-- The *dilation* of a bump function centred at $`0` by a factor $`c > 0`: the bump function with
+radii {lean}`c * φ.rIn` and {lean}`c * φ.rOut`, whose value at $`\xi` is
+$`\varphi (c^{-1} \cdot \xi)` ({forward}`ContDiffBump.dilate_apply`). -/
 def dilate (φ : ContDiffBump (0 : E)) {c : ℝ} (hc : 0 < c) : ContDiffBump (0 : E) where
   rIn := c * φ.rIn
   rOut := c * φ.rOut
   rIn_pos := mul_pos hc φ.rIn_pos
   rIn_lt_rOut := mul_lt_mul_of_pos_left φ.rIn_lt_rOut hc
 
-/-- The inner radius of `ContDiffBump.dilate`. -/
+/-- The inner radius of {name}`ContDiffBump.dilate`. -/
 @[simp]
 theorem dilate_rIn (φ : ContDiffBump (0 : E)) {c : ℝ} (hc : 0 < c) :
     (φ.dilate hc).rIn = c * φ.rIn :=
   (rfl)
 
-/-- The outer radius of `ContDiffBump.dilate`. -/
+/-- The outer radius of {name}`ContDiffBump.dilate`. -/
 @[simp]
 theorem dilate_rOut (φ : ContDiffBump (0 : E)) {c : ℝ} (hc : 0 < c) :
     (φ.dilate hc).rOut = c * φ.rOut :=
   (rfl)
 
-/-- The dilation of `φ` by `c` is `φ` evaluated at `c⁻¹ • ξ`. -/
+/-- The dilation of {lean}`φ` by {lean}`c` is {lean}`φ` evaluated at $`c^{-1} \cdot \xi`. -/
 @[simp]
 theorem dilate_apply [NormedSpace ℝ E] [HasContDiffBump E] (φ : ContDiffBump (0 : E)) {c : ℝ}
     (hc : 0 < c) (ξ : E) : φ.dilate hc ξ = φ (c⁻¹ • ξ) := by
@@ -203,29 +218,30 @@ section Rescale
 
 variable [NormedSpace ℝ E] [HasContDiffBump E] (φ : ContDiffBump (0 : E))
 
-/-- The rescaled bump function `φ (R⁻¹ ·)`, `R > 0`, vanishes outside the open ball of radius
-`R φ.rOut`. -/
+/-- The rescaled bump function $`\varphi (R^{-1} \cdot)`, $`R > 0`, vanishes outside the open ball
+of radius $`R` times {name}`ContDiffBump.rOut` of $`\varphi`. -/
 theorem apply_inv_smul_eq_zero_of_le_norm {R : ℝ} (hR : 0 < R) {ξ : E}
     (hξ : R * φ.rOut ≤ ‖ξ‖) : φ (R⁻¹ • ξ) = 0 :=
   φ.zero_of_le_dist (by
     rwa [dist_zero_right, TauCeti.norm_inv_smul_of_nonneg hR.le, le_div_iff₀ hR, mul_comm])
 
-/-- The complex rescaled bump function `φ (R⁻¹ ·)`, `R > 0`, vanishes outside the closed ball of
-radius `R φ.rOut`. -/
+/-- The complex rescaled bump function $`\varphi (R^{-1} \cdot)`, $`R > 0`, vanishes outside the
+closed ball of radius $`R` times {name}`ContDiffBump.rOut` of $`\varphi`. -/
 theorem ofReal_apply_inv_smul_eq_zero {R : ℝ} (hR : 0 < R) :
     ∀ ξ ∈ (Metric.closedBall (0 : E) (R * φ.rOut))ᶜ, (φ (R⁻¹ • ξ) : ℂ) = 0 := fun ξ hξ ↦ by
   rw [Set.mem_compl_iff, Metric.mem_closedBall, dist_zero_right, not_le] at hξ
   rw [φ.apply_inv_smul_eq_zero_of_le_norm hR hξ.le, Complex.ofReal_zero]
 
-/-- For `R > 0`, the complementary cutoff `1 - φ (R⁻¹ • (· - x₀))` is supported off the open ball
-of radius `R φ.rIn` about `x₀`. -/
+/-- For $`R > 0`, the complementary cutoff $`1 - \varphi (R^{-1} \cdot (\cdot - x_0))` is supported
+off the open ball of radius $`R` times {name}`ContDiffBump.rIn` of $`\varphi` about {lean}`x₀`. -/
 theorem tsupport_one_sub_comp_inv_smul_sub_subset_compl_ball {R : ℝ} (hR : 0 < R) (x₀ : E) :
     tsupport (fun y ↦ 1 - φ (R⁻¹ • (y - x₀))) ⊆ (Metric.ball x₀ (R * φ.rIn))ᶜ :=
   closure_minimal (fun _ hy hyb ↦ hy <| sub_eq_zero.2 (φ.one_of_mem_closedBall
     ((TauCeti.inv_smul_sub_mem_closedBall_zero_iff hR).2 (Metric.ball_subset_closedBall hyb))).symm)
     Metric.isOpen_ball.isClosed_compl
 
-/-- A bound `B` on the derivatives of `φ` through order `k` also bounds those of `1 - φ`. -/
+/-- A bound {lean}`B` on the derivatives of {lean}`φ` through order {lean}`k` also bounds those of
+$`1 - \varphi`. -/
 theorem norm_iteratedFDeriv_one_sub_le {k : ℕ} {B : ℝ}
     (hB : ∀ i ≤ k, ∀ z, ‖iteratedFDeriv ℝ i φ z‖ ≤ B) {i : ℕ} (hi : i ≤ k) (z : E) :
     ‖iteratedFDeriv ℝ i (fun z ↦ 1 - φ z) z‖ ≤ B := by

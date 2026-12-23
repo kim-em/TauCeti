@@ -21,97 +21,120 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 import TauCeti.Analysis.Calculus.FDeriv.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The gradient is an isometric conjugate-linear image of the Fréchet derivative
 
-Mathlib defines `gradient f x`, written `∇ f x`, as the Riesz representative
-`(InnerProductSpace.toDual 𝕜 F).symm (fderiv 𝕜 f x)` of the Fréchet derivative of a scalar
-function on an inner product space, and develops its differential calculus. This file records the
-three consequences of the defining formula that come from `toDual` being a *conjugate-linear
-isometric equivalence*: the gradient has the same norm as the derivative, it is additive, and it
-is conjugate-homogeneous. Since `toDual` is moreover continuous, the gradient of an arbitrary
-function is Borel measurable, as the Fréchet derivative is.
+Mathlib defines {name}`gradient` of $`f` at $`x`, written $`\nabla f x`, as the Riesz representative
+$`(\operatorname{toDual}_{\mathbb{k}, F})^{-1}(\operatorname{fderiv}(\mathbb{k}, f, x))` of the
+Fréchet derivative of a scalar function on an inner product space, and develops its differential
+calculus. This file records the three consequences of the defining formula that come from
+{name (full := InnerProductSpace.toDual)}`toDual` being a *conjugate-linear isometric equivalence*:
+the gradient has the same norm as the derivative, it is additive, and it is conjugate-homogeneous.
+Since {name (full := InnerProductSpace.toDual)}`toDual` is moreover continuous, the gradient of an
+arbitrary function is Borel measurable, as the Fréchet derivative is.
 
-These are exactly what is needed to see a family of gradients as a conjugate-linear,
-norm-preserving image of the corresponding family of derivatives. Over `ℝ` it is linear; for
-instance, `φ ↦ ∇ φ` is linear on real-valued test functions, and `‖∇ φ‖` may be estimated by any
-theorem about `‖Dφ‖`.
+These are exactly what is needed to see a family of gradients as a conjugate-linear, norm-preserving
+image of the corresponding family of derivatives. Over $`\mathbb{R}` it is linear; for instance,
+$`\varphi \mapsto \nabla \varphi` is linear on real-valued test functions, and $`\|\nabla \varphi\|`
+may be estimated by any theorem about $`\|D\varphi\|`.
 
-The file also computes the gradient of the squared distance `y ↦ ‖y - x₀‖ ^ 2` and records the
-chain rule for the gradient of a real profile composed with a real function.
+The file also computes the gradient of the squared distance $`y \mapsto \|y - x_0\|^2` and records
+the chain rule for the gradient of a real profile composed with a real function.
 
 ## Main declarations
 
-* `TauCeti.norm_gradient_eq_norm_fderiv`: `‖∇ f x‖ = ‖fderiv 𝕜 f x‖`.
-* `TauCeti.gradient_eq_of_iteratedFDeriv_one`: equal first iterated derivatives give equal
+* {forward}`TauCeti.norm_gradient_eq_norm_fderiv`:
+  $`\|\nabla f(x)\| = \|\operatorname{fderiv}(\mathbb{k}, f, x)\|`.
+* {forward}`TauCeti.gradient_eq_of_iteratedFDeriv_one`: equal first iterated derivatives give equal
   gradients, including at different points.
-* `TauCeti.gradient_add`: additivity of the gradient at a point of differentiability.
-* `TauCeti.gradient_add_const` and `TauCeti.gradient_const_add`: adding a constant does not change
-  the gradient.
-* `TauCeti.hasGradientAt_inner_const_left` and `TauCeti.gradient_inner_const_left`: the functional
-  `y ↦ ⟪v, y⟫_𝕜` has gradient `v`.
-* `TauCeti.eq_smul_of_hasGradientAt_of_lt_norm`: over `ℝ`, a function equal to `v ↦ t ⟪a, v⟫_ℝ`
-  wherever `‖v‖ ≥ C` has gradient `t a` at every `w` with `‖w‖ > C`.
-* `TauCeti.hasGradientAt_euclideanSpace_apply` and `TauCeti.gradient_euclideanSpace_apply`: on
-  `EuclideanSpace 𝕜 ι`, the coordinate `y ↦ y i` has gradient `eᵢ`.
-* `TauCeti.gradient_const_smul`: `∇ (c • f) x = conj c • ∇ f x`.
-* `TauCeti.gradient_neg` and `TauCeti.gradient_sub`: the gradient of a negative and of a
-  difference.
-* `TauCeti.gradient_fun_mul`: the Leibniz rule `∇ (f g) = conj f ∇ g + conj g ∇ f`.
-* `TauCeti.gradient_comp_linearIsometryEquiv_right`: `∇ (f ∘ l) x = l⁻¹ (∇ f (l x))` for a
-  linear isometry equivalence `l`.
-* `TauCeti.gradient_comp_neg`: `∇ (fun y ↦ f (-y)) x = -∇ f (-x)`, and
-  `TauCeti.gradient_neg_of_even`: the gradient of an even function is odd.
-* `TauCeti.gradient_of_notMem_tsupport`: the gradient vanishes off the topological support.
-* `TauCeti.gradient_eq_zero_iff`: `∇ f x = 0 ↔ fderiv 𝕜 f x = 0`.
-* `OrthonormalBasis.sum_fderiv_mul_inner`: the expansion
-  `∑ i, fderiv 𝕜 f x (b i) * ⟪b i, v⟫_𝕜 = ⟪∇ f x, v⟫_𝕜` in an orthonormal basis `b`.
-* `HasCompactSupport.gradient`: the gradient of a compactly supported function is compactly
-  supported; `HasCompactSupport.mono_of_forall_gradient`: so is any function vanishing where both
-  the function and its gradient vanish.
-* `TauCeti.measurable_gradient`: the gradient of any function is measurable.
-* `TauCeti.gradient_apply_eq_fderiv_apply_single`: on `EuclideanSpace ℝ ι`, the `i`-th coordinate
-  of the gradient `∇ f` is the partial derivative `∂ᵢ f`.
-* `TauCeti.gradient_comp_ofLp_apply`: for a function `f` on the sup-normed `ι → ℝ` read on
-  `EuclideanSpace ℝ ι` through `WithLp.ofLp`, the `i`-th coordinate of the gradient is `∂ᵢ f`.
-* `ContDiff.gradient_right`: over `ℝ`, where `toDual` is linear, the gradient of a `C^{m+1}`
-  function is `Cᵐ`, and `ContDiff.continuous_gradient`: that of a `Cⁿ` function with `n ≠ 0` is
-  continuous; `ContDiff.locallyLipschitz_neg_gradient`: the negative gradient field of a `C²`
-  function is locally Lipschitz; `HasCompactSupport.memLp_gradient`: the gradient of a compactly
-  supported `C¹` function is in `Lᵖ(μ)` for every measure `μ` finite on compact sets;
-  `ContDiffAt.continuousAt_fderiv_gradient` and
-  `ContDiffAt.eventually_differentiableAt_gradient`: the Hessian of a function `C²` at `x` is
-  continuous at `x`, and its gradient is differentiable near `x`.
-* `TauCeti.hasGradientAt_mul_norm_sq_add` and `TauCeti.gradient_mul_norm_sq_add`: over `ℝ`, the
-  quadratic `y ↦ (a / 2) ‖y‖² + c` has gradient `a • y` at `y`.
-* `TauCeti.hasGradientAt_norm_sq_sub` and `TauCeti.gradient_norm_sq_sub`: over `ℝ`, the function
-  `y ↦ ‖y - x₀‖ ^ 2` has gradient `2 • (x - x₀)` at `x`.
-* `HasDerivAt.comp_hasGradientAt`: over `ℝ`, the chain rule for the gradient of `f ∘ g`, namely
-  `f' • g'` when `f` has derivative `f'` at `g x` and `g` has gradient `g'` at `x`.
-* `TauCeti.inner_fderiv_gradient`: over `ℝ`,
-  `⟪fderiv ℝ (∇ f) x v, w⟫ = iteratedFDeriv ℝ 2 f x ![v, w]`.
-* `TauCeti.fderiv_apply_neg_gradient`: over `ℝ`, `fderiv ℝ f x (-∇ f x) = -‖∇ f x‖ ^ 2`, with
-  `TauCeti.fderiv_apply_neg_gradient_nonpos` and `TauCeti.mul_norm_neg_gradient_le_neg_fderiv`:
-  `f` is nonincreasing along `-∇ f`, and decreases at a rate at least `c ‖-∇ f x‖` where
-  `‖∇ f x‖ ≥ c`.
-* `HasDerivAt.hasGradientAt_comp_apply`: on `EuclideanSpace ℝ ι`, if `f` has derivative `f'` at
-  `x i`, then `y ↦ f (y i)` has gradient `f' • eᵢ` at `x`.
-* `TauCeti.norm_smul_gradient_add_smul_gradient_le`: over `ℝ`, the product-rule gradient
-  `ζ ∇φ + φ ∇ζ` is bounded by `2 N P` when `ζ`, `∇ζ` are bounded by `N` and `φ`, `∇φ` by `P`.
-* `TauCeti.isSymmetric_of_hasFDerivAt_gradient`: over `ℝ`, the derivative of the gradient (the
-  Hessian as an endomorphism of `E`) is a symmetric operator wherever it exists, provided the
-  function is differentiable nearby.
-* `IsOpen.exists_gradient_eq_and_eq_of_fderiv_gradient_eq_smul_id`: over `ℝ`, a function whose
-  Hessian is `σ id` on a connected open set is `(σ / 2) ‖x‖² + ⟪c, x⟫ + β` there.
-* `TauCeti.isLocalMax_sub_inner_of_forall_le` and `TauCeti.eq_gradient_of_forall_le`: over `ℝ`,
-  if the affine function `u y + ⟪p, · - y⟫` lies above `u` on a neighbourhood of `y`, then
-  `u - ⟪p, ·⟫` has a local maximum at `y`, and `p = ∇ u y` when `u` is differentiable at `y`.
-* `TauCeti.norm_gradient_fderiv_apply_le`: `‖∇ (∂ᵥ f) x‖ ≤ ‖v‖ ‖D²f x‖`.
-* `TauCeti.norm_iteratedFDeriv_two_sub_le_sum`: the operator norm of `D²f x - D²f y` is at most
-  the sum, over an orthonormal basis `(bᵢ)`, of `‖∇ (∂_{bᵢ} f) x - ∇ (∂_{bᵢ} f) y‖`.
-* `OrthonormalBasis.holderOnWith_iteratedFDeriv_two_of_dist_gradient_le`: if the gradients of the
-  directional derivatives along an orthonormal basis are `α`-Hölder, so is `D²f`.
+* {forward}`TauCeti.gradient_add`: additivity of the gradient at a point of differentiability.
+* {forward}`TauCeti.gradient_add_const` and {forward}`TauCeti.gradient_const_add`: adding a constant
+  does not change the gradient.
+* {forward}`TauCeti.hasGradientAt_inner_const_left` and
+  {forward}`TauCeti.gradient_inner_const_left`: the functional
+  $`y \mapsto \langle v, y\rangle_{\mathbb{k}}` has gradient $`v`.
+* {forward}`TauCeti.eq_smul_of_hasGradientAt_of_lt_norm`: over $`\mathbb{R}`, a function equal to
+  $`v \mapsto t \langle a, v\rangle_{\mathbb{R}}` wherever $`\|v\| \ge C` has gradient $`t a` at
+  every $`w` with $`\|w\| > C`.
+* {forward}`TauCeti.hasGradientAt_euclideanSpace_apply` and
+  {forward}`TauCeti.gradient_euclideanSpace_apply`: on {forward_lean}`EuclideanSpace 𝕜 ι`, the
+  coordinate $`y \mapsto y i` has gradient $`e_i`.
+* {forward}`TauCeti.gradient_const_smul`:
+  $`\nabla (c \cdot f)(x) = \operatorname{conj}(c) \cdot \nabla f(x)`.
+* {forward}`TauCeti.gradient_neg` and {forward}`TauCeti.gradient_sub`: the gradient of a negative
+  and of a difference.
+* {forward}`TauCeti.gradient_fun_mul`: the Leibniz rule
+  $`\nabla (f(g)) = \operatorname{conj}(f) \nabla g + \operatorname{conj}(g) \nabla f`.
+* {forward}`TauCeti.gradient_comp_linearIsometryEquiv_right`:
+  $`\nabla (f \circ l)(x) = l^{-1}(\nabla f(l(x)))` for a linear isometry equivalence $`l`.
+* {forward}`TauCeti.gradient_comp_neg`: $`\nabla (y \mapsto f(-y))(x) = -\nabla f(-x)`, and
+  {forward}`TauCeti.gradient_neg_of_even`: the gradient of an even function is odd.
+* {forward}`TauCeti.gradient_of_notMem_tsupport`: the gradient vanishes off the topological support.
+* {forward}`TauCeti.gradient_eq_zero_iff`:
+  $`\nabla f(x) = 0 \leftrightarrow \operatorname{fderiv}(\mathbb{k}, f, x) = 0`.
+* {forward}`OrthonormalBasis.sum_fderiv_mul_inner`: the expansion
+  $`\sum_i \operatorname{fderiv}(\mathbb{k}, f, x)(b(i)) \cdot \langle b(i), v\rangle_{\mathbb{k}} = \langle \nabla f(x), v\rangle_{\mathbb{k}}`
+  in an orthonormal basis $`b`.
+* {forward}`HasCompactSupport.gradient`: the gradient of a compactly supported function is compactly
+  supported; {forward}`HasCompactSupport.mono_of_forall_gradient`: so is any function vanishing
+  where both the function and its gradient vanish.
+* {forward}`TauCeti.measurable_gradient`: the gradient of any function is measurable.
+* {forward}`TauCeti.gradient_apply_eq_fderiv_apply_single`: on {forward_lean}`EuclideanSpace ℝ ι`,
+  the $`i`-th coordinate of the gradient $`\nabla f` is the partial derivative $`\partial_i f`.
+* {forward}`TauCeti.gradient_comp_ofLp_apply`: for a function $`f` on the sup-normed
+  $`\iota \to \mathbb{R}` read on {forward_lean}`EuclideanSpace ℝ ι` through {name}`WithLp.ofLp`,
+  the $`i`-th coordinate of the gradient is $`\partial_i f`.
+* {forward}`ContDiff.gradient_right`: over $`\mathbb{R}`, where
+  {name (full := InnerProductSpace.toDual)}`toDual` is linear, the gradient of a $`C^{m+1}` function
+  is $`C^m`, and {forward}`ContDiff.continuous_gradient`: that of a $`C^n` function with $`n \ne 0`
+  is continuous; {forward}`ContDiff.locallyLipschitz_neg_gradient`: the negative gradient field of a
+  $`C^2` function is locally Lipschitz; {forward}`HasCompactSupport.memLp_gradient`: the gradient of
+  a compactly supported $`C^1` function is in $`L^p(\mu)` for every measure $`\mu` finite on compact
+  sets; {forward}`ContDiffAt.continuousAt_fderiv_gradient` and
+  {forward}`ContDiffAt.eventually_differentiableAt_gradient`: the Hessian of a function $`C^2` at
+  $`x` is continuous at $`x`, and its gradient is differentiable near $`x`.
+* {forward}`TauCeti.hasGradientAt_mul_norm_sq_add` and {forward}`TauCeti.gradient_mul_norm_sq_add`:
+  over $`\mathbb{R}`, the quadratic $`y \mapsto (a / 2) \|y\|^2 + c` has gradient $`a \cdot y` at
+  $`y`.
+* {forward}`TauCeti.hasGradientAt_norm_sq_sub` and {forward}`TauCeti.gradient_norm_sq_sub`: over
+  $`\mathbb{R}`, the function $`y \mapsto \|y - x_0\|^2` has gradient $`2 \cdot (x - x_0)` at $`x`.
+* {forward}`HasDerivAt.comp_hasGradientAt`: over $`\mathbb{R}`, the chain rule for the gradient of
+  $`f \circ g`, namely $`f' \cdot g'` when $`f` has derivative $`f'` at $`g(x)` and $`g` has
+  gradient $`g'` at $`x`.
+* {forward}`TauCeti.inner_fderiv_gradient`: over $`\mathbb{R}`,
+  $`\langle \operatorname{fderiv}(\mathbb{R}, \nabla f, x)(v), w\rangle = \operatorname{iteratedFDeriv}(\mathbb{R}, 2, f, x)([v, w])`.
+* {forward}`TauCeti.fderiv_apply_neg_gradient`: over $`\mathbb{R}`,
+  $`\operatorname{fderiv}(\mathbb{R}, f, x)(-\nabla f(x)) = -\|\nabla f(x)\|^2`, with
+  {forward}`TauCeti.fderiv_apply_neg_gradient_nonpos` and
+  {forward}`TauCeti.mul_norm_neg_gradient_le_neg_fderiv`: $`f` is nonincreasing along $`-\nabla f`,
+  and decreases at a rate at least $`c \|-\nabla f x\|` where $`\|\nabla f x\| \ge c`.
+* {forward}`HasDerivAt.hasGradientAt_comp_apply`: on {forward_lean}`EuclideanSpace ℝ ι`, if $`f` has
+  derivative $`f'` at $`x(i)`, then $`y \mapsto f(y(i))` has gradient $`f' \cdot e_i` at $`x`.
+* {forward}`TauCeti.norm_smul_gradient_add_smul_gradient_le`: over $`\mathbb{R}`, the product-rule
+  gradient $`\zeta \nabla\varphi + \varphi \nabla\zeta` is bounded by $`2 N P` when $`\zeta`,
+  $`\nabla\zeta` are bounded by $`N` and $`\varphi`, $`\nabla\varphi` by $`P`.
+* {forward}`TauCeti.isSymmetric_of_hasFDerivAt_gradient`: over $`\mathbb{R}`, the derivative of the
+  gradient (the Hessian as an endomorphism of $`E`) is a symmetric operator wherever it exists,
+  provided the function is differentiable nearby.
+* {forward}`IsOpen.exists_gradient_eq_and_eq_of_fderiv_gradient_eq_smul_id`: over $`\mathbb{R}`, a
+  function whose Hessian is $`\sigma id` on a connected open set is
+  $`(\sigma / 2) \|x\|^2 + \langle c, x\rangle + \beta` there.
+* {forward}`TauCeti.isLocalMax_sub_inner_of_forall_le` and
+  {forward}`TauCeti.eq_gradient_of_forall_le`: over $`\mathbb{R}`, if the affine function
+  $`u(y) + \langle p, \cdot - y\rangle` lies above $`u` on a neighbourhood of $`y`, then
+  $`u - \langle p, \cdot\rangle` has a local maximum at $`y`, and $`p = \nabla u y` when $`u` is
+  differentiable at $`y`.
+* {forward}`TauCeti.norm_gradient_fderiv_apply_le`:
+  $`\|\nabla (\partial_v f)(x)\| \le \|v\| \, \|D^2 f(x)\|`.
+* {forward}`TauCeti.norm_iteratedFDeriv_two_sub_le_sum`: the operator norm of $`D^2f x - D^2f y` is
+  at most the sum, over an orthonormal basis $`(b_i)`, of
+  $`\|\nabla (\partial_{b_i} f)(x) - \nabla (\partial_{b_i} f)(y)\|`.
+* {forward}`OrthonormalBasis.holderOnWith_iteratedFDeriv_two_of_dist_gradient_le`: if the gradients
+  of the directional derivatives along an orthonormal basis are $`\alpha`-Hölder, so is $`D^2f`.
 -/
 
 public section
@@ -126,7 +149,7 @@ open scoped ComplexConjugate Gradient Topology
 variable {𝕜 F : Type*} [RCLike 𝕜] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
   [CompleteSpace F] {f g : F → 𝕜} {x : F}
 
-/-- The gradient has the same norm as the Fréchet derivative it represents: `toDual` is an
+/-- The gradient has the same norm as the Fréchet derivative it represents: {name}`toDual` is an
 isometry. -/
 theorem norm_gradient_eq_norm_fderiv (f : F → 𝕜) (x : F) : ‖∇ f x‖ = ‖fderiv 𝕜 f x‖ :=
   (toDual 𝕜 F).symm.norm_map _
@@ -162,7 +185,8 @@ theorem gradient_add_const (c : 𝕜) : ∇ (fun y => f y + c) x = ∇ f x := by
 theorem gradient_const_add (c : 𝕜) : ∇ (fun y => c + f y) x = ∇ f x := by
   simp only [gradient, fderiv_const_add]
 
-/-- The continuous linear functional `y ↦ inner 𝕜 v y` has gradient `v` at every point `x`. -/
+/-- The continuous linear functional {lean}`fun y : F => inner 𝕜 v y` has gradient {lean}`v` at
+every point {lean}`x`. -/
 theorem hasGradientAt_inner_const_left (v x : F) :
     HasGradientAt (fun y : F => inner 𝕜 v y) v x := by
   rw [hasGradientAt_iff_hasFDerivAt]
@@ -170,14 +194,16 @@ theorem hasGradientAt_inner_const_left (v x : F) :
   ext y
   simp
 
-/-- The continuous linear functional `y ↦ inner 𝕜 v y` has gradient `v` at every point `x`. -/
+/-- The continuous linear functional {lean}`fun y : F => inner 𝕜 v y` has gradient {lean}`v` at
+every point {lean}`x`. -/
 @[simp]
 theorem gradient_inner_const_left (v x : F) :
     ∇ (fun y : F => inner 𝕜 v y) x = v :=
   (hasGradientAt_inner_const_left v x).gradient
 
-/-- **The gradient far out.** If a real function `H` on a real inner product space equals
-`t ⟪a, v⟫_ℝ` wherever `‖v‖ ≥ C`, then at every `w` with `‖w‖ > C` its gradient is `t a`. -/
+/-- *The gradient far out.* If a real function {lean}`H` on a real inner product space equals
+$`t \langle a, v\rangle_{\mathbb{R}}` wherever $`\|v\| \ge C`, then at every {lean}`w` with
+$`\|w\| > C` its gradient is $`t a`. -/
 theorem eq_smul_of_hasGradientAt_of_lt_norm {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] [CompleteSpace F] {H : F → ℝ} {a g w : F} {t C : ℝ}
     (hH : ∀ v, C ≤ ‖v‖ → H v = t * ⟪a, v⟫_ℝ) (hg : HasGradientAt H g w) (hw : C < ‖w‖) :
@@ -188,8 +214,8 @@ theorem eq_smul_of_hasGradientAt_of_lt_norm {F : Type*} [NormedAddCommGroup F]
     Filter.mem_of_superset ((isOpen_lt continuous_const continuous_norm).mem_nhds hw)
       fun v hv ↦ hH v hv.le
   exact hg.unique (hlin.congr_of_eventuallyEq heq)
-/-- On `EuclideanSpace 𝕜 ι`, the coordinate function `y ↦ y i` has gradient `eᵢ` at every point
-`x`. -/
+/-- On {lean}`EuclideanSpace 𝕜 ι`, the coordinate function $`y \mapsto y i` has gradient $`e_i` at
+every point {lean}`x`. -/
 theorem hasGradientAt_euclideanSpace_apply {ι : Type*} [Fintype ι] [DecidableEq ι] (i : ι)
     (x : EuclideanSpace 𝕜 ι) :
     HasGradientAt (fun y : EuclideanSpace 𝕜 ι => y i) (EuclideanSpace.single i 1) x := by
@@ -200,16 +226,17 @@ theorem hasGradientAt_euclideanSpace_apply {ι : Type*} [Fintype ι] [DecidableE
   rw [hcoord]
   exact hasGradientAt_inner_const_left _ x
 
-/-- On `EuclideanSpace 𝕜 ι`, the coordinate function `y ↦ y i` has gradient `eᵢ` at every point
-`x`. -/
+/-- On {lean}`EuclideanSpace 𝕜 ι`, the coordinate function $`y \mapsto y i` has gradient $`e_i` at
+every point {lean}`x`. -/
 @[simp]
 theorem gradient_euclideanSpace_apply {ι : Type*} [Fintype ι] [DecidableEq ι] (i : ι)
     (x : EuclideanSpace 𝕜 ι) :
     ∇ (fun y : EuclideanSpace 𝕜 ι => y i) x = EuclideanSpace.single i 1 :=
   (hasGradientAt_euclideanSpace_apply i x).gradient
 
-/-- The gradient is conjugate-homogeneous: `toDual` is conjugate-linear, so scaling the function
-by `c` scales the gradient by `conj c`. Over `ℝ` the conjugation is the identity. -/
+/-- The gradient is conjugate-homogeneous: {name}`toDual` is conjugate-linear, so scaling the
+function by {lean}`c` scales the gradient by {lean}`conj c`. Over $`\mathbb{R}` the conjugation is
+the identity. -/
 theorem gradient_const_smul (c : 𝕜) :
     ∇ (c • f) x = conj c • ∇ f x := by
   apply (toDual 𝕜 F).injective
@@ -226,17 +253,17 @@ theorem gradient_sub (hf : DifferentiableAt 𝕜 f x) (hg : DifferentiableAt �
     ∇ (f - g) x = ∇ f x - ∇ g x := by
   rw [sub_eq_add_neg, gradient_add hf hg.neg, gradient_neg, sub_eq_add_neg]
 
-/-- **The Leibniz rule for the gradient.** The gradient of a product of functions differentiable
-at `x` is `conj (f x) • ∇ g x + conj (g x) • ∇ f x`: `toDual` is conjugate-linear. Over `ℝ` the
-conjugation is the identity. -/
+/-- *The Leibniz rule for the gradient.* The gradient of a product of functions differentiable at
+{lean}`x` is {lean}`conj (f x) • ∇ g x + conj (g x) • ∇ f x`: {name}`toDual` is conjugate-linear.
+Over $`\mathbb{R}` the conjugation is the identity. -/
 theorem gradient_fun_mul (hf : DifferentiableAt 𝕜 f x) (hg : DifferentiableAt 𝕜 g x) :
     ∇ (fun y => f y * g y) x = conj (f x) • ∇ g x + conj (g x) • ∇ f x := by
   apply (toDual 𝕜 F).injective
   simp only [toDual_gradient, fderiv_fun_mul hf hg, map_add, map_smulₛₗ,
     RingHomCompTriple.comp_apply, RingHom.id_apply]
 
-/-- The gradient transforms under right composition by a linear isometry equivalence `l` as
-`∇ (f ∘ l) x = l⁻¹ (∇ f (l x))`. No differentiability hypothesis is needed. -/
+/-- The gradient transforms under right composition by a linear isometry equivalence {lean}`l` as
+$`\nabla (f \circ l)(x) = l^{-1}(\nabla f(l(x)))`. No differentiability hypothesis is needed. -/
 theorem gradient_comp_linearIsometryEquiv_right {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] [CompleteSpace E] (l : E ≃ₗᵢ[𝕜] F) (f : F → 𝕜) (x : E) :
     ∇ (f ∘ l) x = l.symm (∇ f (l x)) := by
@@ -245,13 +272,14 @@ theorem gradient_comp_linearIsometryEquiv_right {E : Type*} [NormedAddCommGroup 
     ContinuousLinearEquiv.comp_right_fderiv]
   simp [LinearIsometryEquiv.inner_map_eq_flip]
 
-/-- The gradient of `y ↦ f (-y)` at `x` is `-∇ f (-x)`. No differentiability hypothesis is
-needed. -/
+/-- The gradient of $`y \mapsto f (-y)` at {lean}`x` is {lean}`-∇ f (-x)`. No differentiability
+hypothesis is needed. -/
 theorem gradient_comp_neg (f : F → 𝕜) (x : F) : ∇ (fun y ↦ f (-y)) x = -∇ f (-x) := by
   simpa [Function.comp_def] using
     gradient_comp_linearIsometryEquiv_right (LinearIsometryEquiv.neg 𝕜 (E := F)) f x
 
-/-- The gradient of an even function, `f (-y) = f y`, is odd: `∇ f (-x) = -∇ f x`. -/
+/-- The gradient of an even function, {lean}`∀ y, f (-y) = f y`, is odd: {lean}`∇ f (-x) = -∇ f x`.
+-/
 theorem gradient_neg_of_even (hf : ∀ y, f (-y) = f y) (x : F) : ∇ f (-x) = -∇ f x := by
   simpa [hf, neg_eq_iff_eq_neg] using (gradient_comp_neg f x).symm
 
@@ -266,74 +294,75 @@ theorem eq_zero_and_gradient_eq_zero_of_notMem_tsupport (h : x ∉ tsupport f) :
     f x = 0 ∧ ∇ f x = 0 :=
   ⟨image_eq_zero_of_notMem_tsupport h, gradient_of_notMem_tsupport h⟩
 
-/-- The gradient vanishes exactly where the Fréchet derivative does: `toDual` is injective. -/
+/-- The gradient vanishes exactly where the Fréchet derivative does: {name}`toDual` is injective. -/
 theorem gradient_eq_zero_iff : ∇ f x = 0 ↔ fderiv 𝕜 f x = 0 := by
   rw [gradient, map_eq_zero_iff _ (toDual 𝕜 F).symm.injective]
 
-/-- **The inner product with a gradient in an orthonormal basis** `b`: the derivatives of `f` along
-`b`, paired with the coordinates of `v`, sum to `⟪∇ f x, v⟫`. No differentiability is needed. -/
+/-- *The inner product with a gradient in an orthonormal basis* {lean}`b`: the derivatives of
+{lean}`f` along {lean}`b`, paired with the coordinates of {lean}`v`, sum to {lean}`⟪∇ f x, v⟫_𝕜`. No
+differentiability is needed. -/
 theorem _root_.OrthonormalBasis.sum_fderiv_mul_inner {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι 𝕜 F) (f : F → 𝕜) (x v : F) :
     ∑ i, fderiv 𝕜 f x (b i) * ⟪b i, v⟫_𝕜 = ⟪∇ f x, v⟫_𝕜 := by
   simp only [← inner_gradient_left, b.sum_inner_mul_inner]
 
 /-- The gradient of a compactly supported function is compactly supported, as is its Fréchet
-derivative (`HasCompactSupport.fderiv`). -/
+derivative ({name}`HasCompactSupport.fderiv`). -/
 theorem _root_.HasCompactSupport.gradient (hf : HasCompactSupport f) : HasCompactSupport (∇ f) :=
   hf.mono' fun _ hx ↦ by_contra fun h ↦ hx (gradient_of_notMem_tsupport h)
 
-/-- A function vanishing wherever both `f` and its gradient vanish is compactly supported if `f`
-is. -/
+/-- A function vanishing wherever both {lean}`f` and its gradient vanish is compactly supported if
+{lean}`f` is. -/
 theorem _root_.HasCompactSupport.mono_of_forall_gradient {M : Type*} [Zero M] {g : F → M}
     (hf : HasCompactSupport f) (hg : ∀ x, f x = 0 → ∇ f x = 0 → g x = 0) :
     HasCompactSupport g :=
   hf.mono' fun y hy ↦ by_contra fun h ↦
     hy (hg y (image_eq_zero_of_notMem_tsupport h) (gradient_of_notMem_tsupport h))
 
-/-- The gradient is the Riesz representative of the Fréchet derivative, pointwise: `∇ f` is
-`(toDual 𝕜 F).symm ∘ fderiv 𝕜 f`. -/
+/-- The gradient is the Riesz representative of the Fréchet derivative, pointwise: $`\nabla f` is
+{lean}`(toDual 𝕜 F).symm ∘ fderiv 𝕜 f`. -/
 theorem gradient_eq_toDual_symm_comp_fderiv (f : F → 𝕜) :
     ∇ f = (toDual 𝕜 F).symm ∘ fderiv 𝕜 f :=
   rfl
 
 /-- The gradient of an arbitrary function is Borel measurable, as is its Fréchet derivative
-(`measurable_fderiv`); no differentiability is assumed, the gradient being `0` where `f` is not
-differentiable. -/
+({name}`measurable_fderiv`); no differentiability is assumed, the gradient being $`0` where
+{lean}`f` is not differentiable. -/
 @[fun_prop]
 theorem measurable_gradient [MeasurableSpace F] [BorelSpace F] (f : F → 𝕜) : Measurable (∇ f) := by
   rw [gradient_eq_toDual_symm_comp_fderiv]
   exact (toDual 𝕜 F).symm.continuous.measurable.comp (measurable_fderiv 𝕜 f)
 
-/-- Over `ℝ` the Riesz isomorphism is a linear isometry, so the gradient of a `C^{m+1}` function
-is `Cᵐ`, just as its Fréchet derivative is. -/
+/-- Over $`\mathbb{R}` the Riesz isomorphism is a linear isometry, so the gradient of a $`C^{m+1}`
+function is $`C^m`, just as its Fréchet derivative is. -/
 theorem _root_.ContDiff.gradient_right {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [CompleteSpace E] {m n : WithTop ℕ∞} {f : E → ℝ} (hf : ContDiff ℝ n f) (hmn : m + 1 ≤ n) :
     ContDiff ℝ m (∇ f) :=
   (toDual ℝ E).symm.contDiff.comp (hf.fderiv_right hmn)
 
-/-- The version of `ContDiff.gradient_right` on an open set: over `ℝ`, the gradient of a function
-that is `C^{m+1}` on an open set is `Cᵐ` there. -/
+/-- The version of {name}`ContDiff.gradient_right` on an open set: over $`\mathbb{R}`, the gradient
+of a function that is $`C^{m+1}` on an open set is $`C^m` there. -/
 theorem _root_.ContDiffOn.gradient_of_isOpen {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [CompleteSpace E] {m n : WithTop ℕ∞} {f : E → ℝ} {s : Set E}
     (hf : ContDiffOn ℝ n f s) (hs : IsOpen s) (hmn : m + 1 ≤ n) : ContDiffOn ℝ m (∇ f) s :=
   (toDual ℝ E).symm.contDiff.comp_contDiffOn (hf.fderiv_of_isOpen hs hmn)
 
-/-- Over `ℝ`, the gradient of a `Cⁿ` function with `n ≠ 0` is continuous, as is its Fréchet
-derivative (`ContDiff.continuous_fderiv`). -/
+/-- Over $`\mathbb{R}`, the gradient of a $`C^n` function with $`n \ne 0` is continuous, as is its
+Fréchet derivative ({name}`ContDiff.continuous_fderiv`). -/
 theorem _root_.ContDiff.continuous_gradient {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [CompleteSpace E] {n : WithTop ℕ∞} {f : E → ℝ} (hf : ContDiff ℝ n f)
     (hn : n ≠ 0) : Continuous (∇ f) :=
   (toDual ℝ E).symm.continuous.comp (hf.continuous_fderiv hn)
 
-/-- Over `ℝ`, the negative gradient field `-∇f` of a `C²` function is `C¹`, hence locally
-Lipschitz. -/
+/-- Over $`\mathbb{R}`, the negative gradient field $`-\nabla f` of a $`C^2` function is $`C^1`,
+hence locally Lipschitz. -/
 theorem _root_.ContDiff.locallyLipschitz_neg_gradient {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [CompleteSpace E] {n : WithTop ℕ∞} {f : E → ℝ} (hf : ContDiff ℝ n f)
     (hn : 2 ≤ n) : LocallyLipschitz (-∇ f) :=
   (hf.gradient_right (m := 1) (by rwa [one_add_one_eq_two])).neg.locallyLipschitz
 
-/-- Over `ℝ`, the gradient of a compactly supported `C¹` function is in `Lᵖ(μ)` for every
-measure `μ` finite on compact sets, being continuous with compact support. -/
+/-- Over $`\mathbb{R}`, the gradient of a compactly supported $`C^1` function is in $`L^p(\mu)` for
+every measure {lean}`μ` finite on compact sets, being continuous with compact support. -/
 theorem _root_.HasCompactSupport.memLp_gradient {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [CompleteSpace E] [MeasurableSpace E] [OpensMeasurableSpace E]
     {p : ENNReal} {μ : MeasureTheory.Measure E} [MeasureTheory.IsFiniteMeasureOnCompacts μ]
@@ -341,27 +370,31 @@ theorem _root_.HasCompactSupport.memLp_gradient {E : Type*} [NormedAddCommGroup 
     MeasureTheory.MemLp (∇ f) p μ :=
   (hf.gradient_right (m := 0) (by simp)).continuous.memLp_of_hasCompactSupport hfc.gradient
 
-/-- The pointwise form of `ContDiff.gradient_right`: over `ℝ`, the gradient of a function that is
-`C^{m+1}` at `x` is `Cᵐ` at `x`. -/
+/-- The pointwise form of {name}`ContDiff.gradient_right`: over $`\mathbb{R}`, the gradient of a
+function that is $`C^{m+1}` at {lean}`x` is $`C^m` at {lean}`x`. -/
 theorem _root_.ContDiffAt.gradient_right {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [CompleteSpace E] {m n : WithTop ℕ∞} {f : E → ℝ} {x : E}
     (hf : ContDiffAt ℝ n f x) (hmn : m + 1 ≤ n) : ContDiffAt ℝ m (∇ f) x :=
   (toDual ℝ E).symm.contDiff.contDiffAt.comp x (hf.fderiv_right hmn)
 
-/-- Over `ℝ`, a function that is `C²` at `x` has a Hessian `fderiv ℝ (∇ f)` continuous at `x`. -/
+/-- Over $`\mathbb{R}`, a function that is $`C^2` at {lean}`x` has a Hessian {lean}`fderiv ℝ (∇ f)`
+continuous at {lean}`x`. -/
 theorem _root_.ContDiffAt.continuousAt_fderiv_gradient {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [CompleteSpace E] {n : WithTop ℕ∞} {f : E → ℝ} {x : E}
     (hf : ContDiffAt ℝ n f x) (hn : 2 ≤ n) : ContinuousAt (fderiv ℝ (∇ f)) x :=
   (hf.gradient_right (m := 1) hn).continuousAt_fderiv one_ne_zero
 
-/-- Over `ℝ`, the gradient of a function that is `C²` at `x` is differentiable near `x`. -/
+/-- Over $`\mathbb{R}`, the gradient of a function that is $`C^2` at {lean}`x` is differentiable
+near {lean}`x`. -/
 theorem _root_.ContDiffAt.eventually_differentiableAt_gradient {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [CompleteSpace E] {n : WithTop ℕ∞} {f : E → ℝ} {x : E}
     (hf : ContDiffAt ℝ n f x) (hn : 2 ≤ n) : ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ (∇ f) y :=
   ((hf.gradient_right (m := 1) hn).eventually (by simp)).mono fun _ hy =>
     hy.differentiableAt one_ne_zero
 
-/-- Over `ℝ`, the quadratic `y ↦ (a / 2) ‖y‖² + c` has gradient `a • y` at `y`. -/
+/-- Over $`\mathbb{R}`, the quadratic $`y \mapsto (a / 2) \|y\|^2 + c` has gradient $`a \cdot y` at
+{lean}`y`.
+-/
 theorem hasGradientAt_mul_norm_sq_add {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [CompleteSpace E] (a c : ℝ) (y : E) :
     HasGradientAt (fun y : E => a / 2 * ‖y‖ ^ 2 + c) (a • y) y := by
@@ -374,15 +407,16 @@ theorem hasGradientAt_mul_norm_sq_add {E : Type*} [NormedAddCommGroup E] [InnerP
     smul_eq_mul, nsmul_eq_mul, Nat.cast_ofNat, real_inner_smul_left]
   ring
 
-/-- Over `ℝ`, the gradient of the quadratic `y ↦ (a / 2) ‖y‖² + c` at `y` is `a • y`. -/
+/-- Over $`\mathbb{R}`, the gradient of the quadratic $`y \mapsto (a / 2) \|y\|^2 + c` at {lean}`y`
+is $`a \cdot y`. -/
 theorem gradient_mul_norm_sq_add {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [CompleteSpace E] (a c : ℝ) (y : E) : ∇ (fun y : E => a / 2 * ‖y‖ ^ 2 + c) y = a • y :=
   (hasGradientAt_mul_norm_sq_add a c y).gradient
 
-/-- **The Hessian is symmetric.** If a real function `f` is differentiable near `x` and its
-gradient has derivative `H` at `x`, then `H` is a symmetric operator:
-`⟪H v, w⟫ = ⟪v, H w⟫`. This is Schwarz's theorem for the second derivative, read through the
-Riesz isomorphism. -/
+/-- *The Hessian is symmetric.* If a real function {lean}`f` is differentiable near {lean}`x` and
+its gradient has derivative {lean}`H` at {lean}`x`, then {lean}`H` is a symmetric operator:
+{lean}`∀ v w, ⟪H v, w⟫_ℝ = ⟪v, H w⟫_ℝ`. This is Schwarz's theorem for the second derivative, read
+through the Riesz isomorphism. -/
 theorem isSymmetric_of_hasFDerivAt_gradient {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [CompleteSpace E] {f : E → ℝ} {x : E} {H : E →L[ℝ] E}
     (hf : ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ f y) (hH : HasFDerivAt (∇ f) H x) :
@@ -394,9 +428,11 @@ theorem isSymmetric_of_hasFDerivAt_gradient {E : Type*} [NormedAddCommGroup E]
   simpa [L, real_inner_comm] using
     second_derivative_symmetric_of_eventually h₁ (L.hasFDerivAt.comp x hH) v w
 
-/-- **A function whose Hessian is a constant multiple of the identity is quadratic.** If `ρ` and
-its gradient are differentiable on a connected open set `U`, and `D(∇ρ) = σ id` on `U`, then
-`∇ρ x = σ x + c` and `ρ x = (σ / 2) ‖x‖² + ⟪c, x⟫ + β` on `U`, for a vector `c` and a real `β`. -/
+/-- *A function whose Hessian is a constant multiple of the identity is quadratic.* If {lean}`ρ` and
+its gradient are differentiable on a connected open set {lean}`U`, and $`D(\nabla\rho) = \sigma id`
+on {lean}`U`, then $`\nabla\rho x = \sigma x + c` and
+$`\rho(x) = (\sigma / 2) \|x\|^2 + \langle c, x\rangle + \beta` on {lean}`U`, for a vector $`c` and
+a real $`\beta`. -/
 theorem _root_.IsOpen.exists_gradient_eq_and_eq_of_fderiv_gradient_eq_smul_id {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] {ρ : E → ℝ} {U : Set E}
     (hU : IsOpen U) (hU' : IsPreconnected U) (hρ : DifferentiableOn ℝ ρ U)
@@ -422,8 +458,9 @@ theorem _root_.IsOpen.exists_gradient_eq_and_eq_of_fderiv_gradient_eq_smul_id {E
       rw [(hq x).fderiv, ← toDual_gradient, hc hx]
   exact ⟨c, β, fun x hx ↦ ⟨hc hx, hβ hx⟩⟩
 
-/-- If the affine function `u y + ⟪p, · - y⟫` lies above `u` on a neighbourhood `s` of `y`, then
-`u - ⟪p, ·⟫` has a local maximum at `y`. -/
+/-- If the affine function $`u(y) + \langle p, \cdot - y\rangle` lies above {lean}`u` on a
+neighbourhood {lean}`s` of {lean}`y`, then $`u - \langle p, \cdot\rangle` has a local maximum at
+{lean}`y`. -/
 theorem isLocalMax_sub_inner_of_forall_le {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] {u : E → ℝ} {s : Set E} {y p : E} (hs : s ∈ 𝓝 y)
     (hp : ∀ x ∈ s, u x ≤ u y + ⟪p, x - y⟫_ℝ) : IsLocalMax (fun x => u x - ⟪p, x⟫_ℝ) y := by
@@ -432,8 +469,9 @@ theorem isLocalMax_sub_inner_of_forall_le {E : Type*} [NormedAddCommGroup E]
   rw [inner_sub_right] at this
   linarith
 
-/-- A slope `p` whose affine function `u y + ⟪p, · - y⟫` lies above `u` on a neighbourhood of a
-point `y` of differentiability is the gradient: `p = ∇ u y`. -/
+/-- A slope {lean}`p` whose affine function $`u(y) + \langle p, \cdot - y\rangle` lies above
+{lean}`u` on a neighbourhood of a point {lean}`y` of differentiability is the gradient:
+{lean}`p = ∇ u y`. -/
 theorem eq_gradient_of_forall_le {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [CompleteSpace E] {u : E → ℝ} {s : Set E} {y p : E} (hs : s ∈ 𝓝 y)
     (hu : DifferentiableAt ℝ u y) (hp : ∀ x ∈ s, u x ≤ u y + ⟪p, x - y⟫_ℝ) : p = ∇ u y := by
@@ -447,7 +485,8 @@ theorem eq_gradient_of_forall_le {E : Type*} [NormedAddCommGroup E] [InnerProduc
   simp
 
 /-- The gradient of a directional derivative is controlled by the second derivative:
-`‖∇ (∂ᵥ f) x‖ ≤ ‖v‖ ‖D²f x‖`, wherever `fderiv ℝ f` is differentiable. -/
+$`\|\nabla (\partial_v f)(x)\| \le \|v\| \, \|D^2 f(x)\|`, wherever {lean}`fderiv ℝ f` is
+differentiable. -/
 theorem norm_gradient_fderiv_apply_le {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [CompleteSpace E] {f : E → ℝ} {x : E} (hx : DifferentiableAt ℝ (fderiv ℝ f) x) (v : E) :
     ‖∇ (fun y => fderiv ℝ f y v) x‖ ≤ ‖v‖ * ‖iteratedFDeriv ℝ 2 f x‖ := by
@@ -458,11 +497,11 @@ theorem norm_gradient_fderiv_apply_le {E : Type*} [NormedAddCommGroup E] [InnerP
   rw [iteratedFDeriv_two_apply] at h
   simpa [Fin.prod_univ_two, mul_comm, mul_left_comm, mul_assoc] using h
 
-/-- **The second derivative through the gradients of directional derivatives.** For an
-orthonormal basis `(bᵢ)`, the operator norm of `D²f x - D²f y` is at most
-`∑ᵢ ‖∇ (∂_{bᵢ} f) x - ∇ (∂_{bᵢ} f) y‖`, wherever `fderiv ℝ f` is differentiable at `x` and `y`.
-So a Hölder or Lipschitz bound on the gradients of the directional derivatives of `f` along a basis
-is one on `D²f`. -/
+/-- *The second derivative through the gradients of directional derivatives.* For an orthonormal
+basis $`(b_i)`, the operator norm of $`D^2f x - D^2f y` is at most
+$`\sum_i \|\nabla (\partial_{b_i} f)(x) - \nabla (\partial_{b_i} f)(y)\|`, wherever
+{lean}`fderiv ℝ f` is differentiable at {lean}`x` and {lean}`y`. So a Hölder or Lipschitz bound on
+the gradients of the directional derivatives of {lean}`f` along a basis is one on $`D^2f`. -/
 theorem norm_iteratedFDeriv_two_sub_le_sum {E ι : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [CompleteSpace E] [Fintype ι] (b : OrthonormalBasis ι ℝ E)
     {f : E → ℝ} {x y : E} (hx : DifferentiableAt ℝ (fderiv ℝ f) x)
@@ -488,9 +527,10 @@ theorem norm_iteratedFDeriv_two_sub_le_sum {E ι : Type*} [NormedAddCommGroup E]
         · exact norm_inner_le_norm _ _
     _ = _ := by ring
 
-/-- If the gradients of the directional derivatives `∂_{bᵢ} u` of a function `u`, along an
-orthonormal basis `b`, are `α`-Hölder on `S` with constant `D`, then `D²u` is `α`-Hölder on `S` with
-constant `(card ι) D`, wherever `fderiv ℝ u` is differentiable on `S`. -/
+/-- If the gradients of the directional derivatives $`\partial_{b_i} u` of a function {lean}`u`,
+along an orthonormal basis {lean}`b`, are {lean}`α`-Hölder on {lean}`S` with constant {lean}`D`,
+then $`D^2u` is {lean}`α`-Hölder on {lean}`S` with constant $`(\operatorname{card} \iota) D`,
+wherever {lean}`fderiv ℝ u` is differentiable on {lean}`S`. -/
 theorem _root_.OrthonormalBasis.holderOnWith_iteratedFDeriv_two_of_dist_gradient_le
     {E ι : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] [Fintype ι]
     (b : OrthonormalBasis ι ℝ E)
@@ -511,7 +551,7 @@ theorem _root_.OrthonormalBasis.holderOnWith_iteratedFDeriv_two_of_dist_gradient
         rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
         ring
 
-/-- The gradient of `y ↦ ‖y - x₀‖ ^ 2` at `x` is `2 • (x - x₀)`. -/
+/-- The gradient of $`y \mapsto \|y - x_0\|^2` at {lean}`x` is $`2 \cdot (x - x_0)`. -/
 theorem hasGradientAt_norm_sq_sub {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [CompleteSpace E] (x₀ x : E) :
     HasGradientAt (fun y : E => ‖y - x₀‖ ^ 2) ((2 : ℝ) • (x - x₀)) x := by
@@ -520,7 +560,7 @@ theorem hasGradientAt_norm_sq_sub {E : Type*} [NormedAddCommGroup E] [InnerProdu
   ext v
   simp
 
-/-- The gradient of `y ↦ ‖y - x₀‖ ^ 2` at `x` is `2 • (x - x₀)`. -/
+/-- The gradient of $`y \mapsto \|y - x_0\|^2` at {lean}`x` is $`2 \cdot (x - x_0)`. -/
 @[simp]
 theorem gradient_norm_sq_sub {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [CompleteSpace E] (x₀ x : E) : ∇ (fun y : E => ‖y - x₀‖ ^ 2) x = (2 : ℝ) • (x - x₀) :=
@@ -536,9 +576,10 @@ theorem _root_.HasDerivAt.comp_hasGradientAt {E : Type*} [NormedAddCommGroup E]
   ext v
   simp
 
-/-- Over `ℝ`, the inner product of the derivative of the gradient with a vector equals the second
-Fréchet derivative: `⟪fderiv ℝ (∇ f) x v, w⟫ = iteratedFDeriv ℝ 2 f x ![v, w]`. No
-differentiability assumption is needed. -/
+/-- Over $`\mathbb{R}`, the inner product of the derivative of the gradient with a vector equals the
+second Fréchet derivative:
+$`\langle \operatorname{fderiv}(\mathbb{R}, \nabla f, x)(v), w\rangle = \operatorname{iteratedFDeriv}(\mathbb{R}, 2, f, x)([v, w])`.
+No differentiability assumption is needed. -/
 theorem inner_fderiv_gradient {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [CompleteSpace E] (f : E → ℝ) (x v w : E) :
     ⟪fderiv ℝ (∇ f) x v, w⟫_ℝ = iteratedFDeriv ℝ 2 f x ![v, w] := by
@@ -558,39 +599,40 @@ theorem _root_.ContDiffAt.fderiv_gradient_apply {E : Type*} [NormedAddCommGroup 
       ((hu.fderiv_right (m := 1) (by norm_num)).differentiableAt one_ne_zero)]
   exact hu.isSymmSndFDerivAt (by norm_num) e v
 
-/-- Over `ℝ`, a function decreases along its negative gradient at the rate `‖∇ f x‖ ^ 2`:
-`fderiv ℝ f x (-∇ f x) = -‖∇ f x‖ ^ 2`. No differentiability assumption is needed. -/
+/-- Over $`\mathbb{R}`, a function decreases along its negative gradient at the rate
+{lean}`‖∇ f x‖ ^ 2`: {lean}`fderiv ℝ f x (-∇ f x) = -‖∇ f x‖ ^ 2`. No differentiability assumption
+is needed. -/
 theorem fderiv_apply_neg_gradient {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [CompleteSpace E] (f : E → ℝ) (x : E) : fderiv ℝ f x (-∇ f x) = -‖∇ f x‖ ^ 2 := by
   rw [map_neg, ← inner_gradient_left, real_inner_self_eq_norm_sq]
 
-/-- Over `ℝ`, a function is nonincreasing along its negative gradient. -/
+/-- Over $`\mathbb{R}`, a function is nonincreasing along its negative gradient. -/
 theorem fderiv_apply_neg_gradient_nonpos {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [CompleteSpace E] (f : E → ℝ) (x : E) : fderiv ℝ f x (-∇ f x) ≤ 0 := by
   rw [fderiv_apply_neg_gradient]
   exact neg_nonpos.2 (sq_nonneg _)
 
-/-- Over `ℝ`, where `‖∇ f x‖ ≥ c`, the function `f` decreases along `-∇ f x` at a rate at least
-`c` times the speed `‖-∇ f x‖`. -/
+/-- Over $`\mathbb{R}`, where {lean}`‖∇ f x‖ ≥ c`, the function {lean}`f` decreases along
+{lean}`-∇ f x` at a rate at least {lean}`c` times the speed {lean}`‖-∇ f x‖`. -/
 theorem mul_norm_neg_gradient_le_neg_fderiv {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [CompleteSpace E] {f : E → ℝ} {x : E} {c : ℝ} (h : c ≤ ‖∇ f x‖) :
     c * ‖-∇ f x‖ ≤ -fderiv ℝ f x (-∇ f x) := by
   rw [fderiv_apply_neg_gradient, neg_neg, norm_neg, sq]
   exact mul_le_mul_of_nonneg_right h (norm_nonneg _)
 
-/-- **The gradient in Euclidean coordinates**: the `i`-th coordinate of the gradient of a real
-function on `ℝⁿ` is its derivative in the `i`-th coordinate direction. No differentiability is
-needed. -/
+/-- *The gradient in Euclidean coordinates*: the {lean}`i`-th coordinate of the gradient of a real
+function on $`\mathbb{R}^n` is its derivative in the {lean}`i`-th coordinate direction. No
+differentiability is needed. -/
 theorem gradient_apply_eq_fderiv_apply_single {ι : Type*} [Fintype ι] [DecidableEq ι]
     (f : EuclideanSpace ℝ ι → ℝ) (x : EuclideanSpace ℝ ι) (i : ι) :
     ∇ f x i = fderiv ℝ f x (EuclideanSpace.single i 1) := by
   rw [← inner_gradient_left, EuclideanSpace.inner_single_right]
   simp
 
-/-- **The gradient in the coordinates of `ι → ℝ`**: for a real function `f` on the sup-normed
-space `ι → ℝ`, read on Euclidean space through `WithLp.ofLp`, the `i`-th coordinate of the
-gradient is the partial derivative of `f` in the direction `Pi.single i 1`. No differentiability
-is needed. -/
+/-- *The gradient in the coordinates of $`\iota \to \mathbb{R}`*: for a real function {lean}`f` on
+the sup-normed space $`\iota \to \mathbb{R}`, read on Euclidean space through {name}`WithLp.ofLp`,
+the {lean}`i`-th coordinate of the gradient is the partial derivative of {lean}`f` in the direction
+{lean}`(Pi.single i 1 : ι → ℝ)`. No differentiability is needed. -/
 theorem gradient_comp_ofLp_apply {ι : Type*} [Fintype ι] [DecidableEq ι] (f : (ι → ℝ) → ℝ)
     (x : EuclideanSpace ℝ ι) (i : ι) :
     ∇ (fun y : EuclideanSpace ℝ ι => f y.ofLp) x i = fderiv ℝ f x.ofLp (Pi.single i 1) := by
@@ -600,7 +642,7 @@ theorem gradient_comp_ofLp_apply {ι : Type*} [Fintype ι] [DecidableEq ι] (f :
     ContinuousLinearEquiv.coe_coe, PiLp.coe_continuousLinearEquiv, PiLp.ofLp_single]
 
 /-- The real coordinate of the gradient on the complex plane is the derivative in direction
-`1`. -/
+$`1`. -/
 theorem re_gradient_eq_fderiv_apply_one (g : ℂ → ℝ) (z : ℂ) :
     (∇ g z).re = fderiv ℝ g z 1 := by
   calc
@@ -609,15 +651,15 @@ theorem re_gradient_eq_fderiv_apply_one (g : ℂ → ℝ) (z : ℂ) :
     _ = _ := inner_gradient_left
 
 /-- The imaginary coordinate of the gradient on the complex plane is the derivative in direction
-`I`. -/
+$`I`. -/
 theorem im_gradient_eq_fderiv_apply_I (g : ℂ → ℝ) (z : ℂ) :
     (∇ g z).im = fderiv ℝ g z Complex.I := by
   calc
     _ = inner ℝ (∇ g z) Complex.I := (Complex.real_inner_I_right _).symm
     _ = _ := inner_gradient_left
 
-/-- **The gradient of a function of one Euclidean coordinate.** If `f` has derivative `f'` at
-`x i`, then `y ↦ f (y i)` has gradient `f' • eᵢ` at `x`. -/
+/-- *The gradient of a function of one Euclidean coordinate.* If {lean}`f` has derivative {lean}`f'`
+at {lean}`x i`, then $`y \mapsto f(y(i))` has gradient $`f' \cdot e_i` at {lean}`x`. -/
 theorem _root_.HasDerivAt.hasGradientAt_comp_apply {ι : Type*} [Fintype ι] [DecidableEq ι]
     {f : ℝ → ℝ} {f' : ℝ} {x : EuclideanSpace ℝ ι} {i : ι} (hf : HasDerivAt f f' (x i)) :
     HasGradientAt (fun y : EuclideanSpace ℝ ι => f (y i)) (f' • EuclideanSpace.single i 1) x := by
@@ -627,8 +669,8 @@ theorem _root_.HasDerivAt.hasGradientAt_comp_apply {ι : Type*} [Fintype ι] [De
     (ContinuousLinearMap.ext fun y => ?_)
   simp [EuclideanSpace.inner_single_left]
 
-/-- The gradient `ζ ∇φ + φ ∇ζ` of a product is bounded by `2 N P` when `|ζ|, ‖∇ζ‖ ≤ N` and
-`|φ|, ‖∇φ‖ ≤ P`. -/
+/-- The gradient $`\zeta \nabla\varphi + \varphi \nabla\zeta` of a product is bounded by $`2 N P`
+when $`|\zeta|, \|\nabla\zeta\| \le N` and $`|\varphi|, \|\nabla\varphi\| \le P`. -/
 theorem norm_smul_gradient_add_smul_gradient_le {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [CompleteSpace E] {ζ φ : E → ℝ} {N P : ℝ} (hζN : ∀ x, |ζ x| ≤ N)
     (hgradN : ∀ x, ‖∇ ζ x‖ ≤ N) (hφP : ∀ x, |φ x| ≤ P) (hgradP : ∀ x, ‖∇ φ x‖ ≤ P) (x : E) :

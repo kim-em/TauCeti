@@ -11,41 +11,46 @@ public import Mathlib.Topology.MetricSpace.Holder
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear
 import TauCeti.Analysis.Normed.Module.Ball.Rescale
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated derivatives under a linear change of variables
 
-For a continuous linear equivalence `e`, the iterated derivative of `f ∘ e` at `y` is the iterated
-derivative of `f` at `e y` precomposed with `e` in every slot. Hence the norm of the `i`-th
-derivative of `f ∘ e` at `y` is at most `‖e‖ ^ i` times that of `f` at `e y`, and the norm of the
-`i`-th derivative of `f` at `e y` is at most `‖e⁻¹‖ ^ i` times that of `f ∘ e` at `y`. A Hölder
-bound for the `i`-th derivative of `f ∘ e` transfers to one for the `i`-th derivative of `f`, at the
-cost of the factor `‖e⁻¹‖ ^ (i + r)`; in the other direction, a Hölder bound for the `i`-th
-derivative of `f` gives one for `z ↦ f (e (z - c))`, at the cost of `‖e‖ ^ (i + r)`
-(`ContinuousLinearEquiv.holderOnWith_iteratedFDeriv_comp_sub`). The second Fréchet derivative of
-`f ∘ e` at `y`, applied to `v` and `w`, is that of `f` at `e y` applied to `e v` and `e w`; when
-`e` takes values in the scalar field, it is `e v * e w` times the second derivative of `f`. No
-differentiability of `f` is needed.
+For a continuous linear equivalence $`e`, the iterated derivative of $`f \circ e` at $`y` is the
+iterated derivative of $`f` at $`e(y)` precomposed with $`e` in every slot. Hence the norm of the
+$`i`-th derivative of $`f \circ e` at $`y` is at most $`\|e\|^i` times that of $`f` at $`e(y)`, and
+the norm of the $`i`-th derivative of $`f` at $`e(y)` is at most $`\|e^{-1}\|^i` times that of
+$`f \circ e` at $`y`. A Hölder bound for the $`i`-th derivative of $`f \circ e` transfers to one for
+the $`i`-th derivative of $`f`, at the cost of the factor $`\|e^{-1}\|^{i + r}`; in the other
+direction, a Hölder bound for the $`i`-th derivative of $`f` gives one for
+$`z \mapsto f (e (z - c))`, at the cost of $`\|e\|^{i + r}`
+({forward}`ContinuousLinearEquiv.holderOnWith_iteratedFDeriv_comp_sub`). The second Fréchet
+derivative of $`f \circ e` at $`y`, applied to $`v` and $`w`, is that of $`f` at $`e(y)` applied to
+$`e(v)` and $`e(w)`; when $`e` takes values in the scalar field, it is $`e(v) \cdot e(w)` times the
+second derivative of $`f`. No differentiability of $`f` is needed.
 
-In particular, for a rescaling `z ↦ f (a • z)` the `i`-th derivative at `x` is `a ^ i` times that
-of `f` at `a • x`, again without any differentiability of `f`
-(`TauCeti.iteratedFDeriv_comp_const_smul_apply`); for a dilation `z ↦ f (x + a • z)` about `x`
-its norm is `‖a‖ ^ i` times that of the `i`-th derivative of `f` at `x + a • z`
-(`TauCeti.norm_iteratedFDeriv_comp_add_const_smul`); for a reflection `z ↦ f (a - z)` the
-`i`-th derivative at `x` is `(-1) ^ i` times that of `f` at `a - x`
-(`TauCeti.iteratedFDeriv_comp_const_sub`). A Hölder bound on a set `t` for the `i`-th
-derivative of `f` transfers to the rescaled map on any set that rescaling maps into `t`
-(`HolderOnWith.iteratedFDeriv_comp_const_smul`).
+In particular, for a rescaling $`z \mapsto f (a \cdot z)` the $`i`-th derivative at $`x` is $`a^i`
+times that of $`f` at $`a \cdot x`, again without any differentiability of $`f`
+({forward}`TauCeti.iteratedFDeriv_comp_const_smul_apply`); for a dilation
+$`z \mapsto f (x + a \cdot z)` about $`x` its norm is $`\|a\|^i` times that of the $`i`-th
+derivative of $`f` at $`x + a \cdot z` ({forward}`TauCeti.norm_iteratedFDeriv_comp_add_const_smul`);
+for a reflection $`z \mapsto f (a - z)` the $`i`-th derivative at $`x` is $`(-1)^i` times that of
+$`f` at $`a - x` ({forward}`TauCeti.iteratedFDeriv_comp_const_sub`). A Hölder bound on a set $`t`
+for the $`i`-th derivative of $`f` transfers to the rescaled map on any set that rescaling maps into
+$`t` ({forward}`HolderOnWith.iteratedFDeriv_comp_const_smul`).
 
-For a dilation `e z = δ z` with `δ ≥ 0`, if `g` is `r`-Hölder on `t` with constant `C`, then
-`y ↦ δ^k g (e y)` is `r`-Hölder with constant `C δ^{k+r}` on any set that `e` maps into `t`
-(`HolderOnWith.pow_smul_comp_dilation`). A bound `N` for `‖Dⁱf‖` on `t` gives the bound `δ^i N`
-for `‖Dⁱ(f ∘ e)‖` (`TauCeti.norm_iteratedFDeriv_comp_dilation_le`), and a Hölder bound with
-constant `C` for `Dⁱf` on `t` gives one with constant `δ^i C δ^r` for `Dⁱ(f ∘ e)`
-(`HolderOnWith.iteratedFDeriv_comp_dilation`), on any set that `e` maps into `t`. Conversely, a
-Hölder bound for an iterated derivative of `f ∘ e` on `e ⁻¹' s` gives one for that of `f` on `s`,
-at the cost of `δ⁻ⁱ δ⁻ʳ`
-(`HolderOnWith.iteratedFDeriv_of_comp_dilation`).
+For a dilation $`e z = \delta z` with $`\delta \ge 0`, if $`g` is $`r`-Hölder on $`t` with constant
+$`C`, then $`y \mapsto \delta^k g(e(y))` is $`r`-Hölder with constant $`C \delta^{k+r}` on any set
+that $`e` maps into $`t` ({forward}`HolderOnWith.pow_smul_comp_dilation`). A bound $`N` for
+$`\|D^if\|` on $`t` gives the bound $`\delta^i N` for $`\|D^i(f \circ e)\|`
+({forward}`TauCeti.norm_iteratedFDeriv_comp_dilation_le`), and a Hölder bound with constant $`C` for
+$`D^if` on $`t` gives one with constant $`\delta^i C \delta^r` for $`D^i(f \circ e)`
+({forward}`HolderOnWith.iteratedFDeriv_comp_dilation`), on any set that $`e` maps into $`t`.
+Conversely, a Hölder bound for an iterated derivative of $`f \circ e` on {forward_lean}`e ⁻¹' s`
+gives one for that of $`f` on $`s`, at the cost of $`\delta^{-i} \delta^{-r}`
+({forward}`HolderOnWith.iteratedFDeriv_of_comp_dilation`).
 -/
 
 public section
@@ -57,19 +62,21 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- **Iterated derivatives under a linear change of variables.** For a continuous linear
-equivalence `e`, the `i`-th derivative of `f ∘ e` at `x` is the `i`-th derivative of `f` at `e x`
-precomposed with `e` in every slot. Unlike `ContinuousLinearMap.iteratedFDeriv_comp_right`, no
-differentiability of `f` is needed. -/
+/-- *Iterated derivatives under a linear change of variables.* For a continuous linear equivalence
+{lean}`e`, the {lean}`i`-th derivative of $`f \circ e` at {lean}`x` is the {lean}`i`-th derivative
+of {lean}`f` at {lean}`e x` precomposed with {lean}`e` in every slot. Unlike
+{name}`ContinuousLinearMap.iteratedFDeriv_comp_right`, no differentiability of {lean}`f` is needed.
+-/
 theorem iteratedFDeriv_comp_right (e : G ≃L[𝕜] E) (f : E → F) (x : G) (i : ℕ) :
     iteratedFDeriv 𝕜 i (f ∘ e) x =
       (iteratedFDeriv 𝕜 i f (e x)).compContinuousLinearMap fun _ => (e : G →L[𝕜] E) :=
   (e : G →L[𝕜] E).iteratedFDeriv_comp_right_of_rightInverse (e.symm : E →L[𝕜] G)
     e.apply_symm_apply f x
 
-/-- **Second derivatives under a linear change of variables.** For a continuous linear
-equivalence `e`, the second derivative of `f ∘ e` at `z`, applied to `v` and `w`, is the second
-derivative of `f` at `e z` applied to `e v` and `e w`. No differentiability of `f` is needed. -/
+/-- *Second derivatives under a linear change of variables.* For a continuous linear equivalence
+{lean}`e`, the second derivative of $`f \circ e` at {lean}`z`, applied to {lean}`v` and {lean}`w`,
+is the second derivative of {lean}`f` at {lean}`e z` applied to {lean}`e v` and {lean}`e w`. No
+differentiability of {lean}`f` is needed. -/
 theorem fderiv_fderiv_comp_right_apply_apply (e : G ≃L[𝕜] E) (f : E → F) (z v w : G) :
     fderiv 𝕜 (fderiv 𝕜 (f ∘ e)) z v w = fderiv 𝕜 (fderiv 𝕜 f) (e z) (e v) (e w) := by
   have h := iteratedFDeriv_two_apply (𝕜 := 𝕜) (f ∘ e) z ![v, w]
@@ -78,12 +85,16 @@ theorem fderiv_fderiv_comp_right_apply_apply (e : G ≃L[𝕜] E) (f : E → F) 
     iteratedFDeriv_two_apply]
   simp
 
-/-- **Second derivatives along a one-dimensional linear change of variables.** For a continuous
-linear equivalence `e` onto the scalar field and a function `f` of one variable, the second
-derivative of `f ∘ e` at `z`, applied to `v` and `w`, is `e v * e w` times the second derivative
-of `f` at `e z`. For instance, `e` may be the coordinate `PiLp.equivOfUnique p 𝕜 fun _ : ι ↦ 𝕜` of
-a one-dimensional `L^p` space such as `EuclideanSpace ℝ (Fin 1)`. No differentiability of `f` is
-needed. -/
+/-- *Second derivatives along a one-dimensional linear change of variables.* For a continuous linear
+equivalence {lean}`e` onto the scalar field and a function {lean}`f` of one variable, the second
+derivative of $`f \circ e` at {lean}`z`, applied to {lean}`v` and {lean}`w`, is {lean}`e v * e w`
+times the second derivative of {lean}`f` at {lean}`e z`. For instance, {lean}`e` may be the
+coordinate equivalence $`\ell^p(\iota; \Bbbk) \simeq_L \Bbbk` for a one-element index type
+$`\iota` (Mathlib's [PiLp.equivOfUnique][PiLp.equivOfUnique]) of a one-dimensional $`L^p` space
+such as $`\mathbb{R}^1`. No differentiability of {lean}`f` is needed.
+
+[PiLp.equivOfUnique]: https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Normed/Lp/PiLp.html#PiLp.equivOfUnique
+-/
 theorem fderiv_fderiv_comp_right_apply (e : G ≃L[𝕜] 𝕜) (f : 𝕜 → F) (z v w : G) :
     fderiv 𝕜 (fderiv 𝕜 (f ∘ e)) z v w = (e v * e w) • deriv (deriv f) (e z) := by
   have h := iteratedFDeriv_two_apply (𝕜 := 𝕜) (f ∘ e) z ![v, w]
@@ -91,16 +102,17 @@ theorem fderiv_fderiv_comp_right_apply (e : G ≃L[𝕜] 𝕜) (f : 𝕜 → F) 
   rw [← h, e.iteratedFDeriv_comp_right]
   simp [iteratedFDeriv_apply_eq_iteratedDeriv_mul_prod, iteratedDeriv_succ, Fin.prod_univ_two]
 
-/-- Under a linear change of variables `e`, the `i`-th derivative of `f ∘ e` at `y` is bounded by
-`‖e‖ ^ i` times the `i`-th derivative of `f` at `e y`. -/
+/-- Under a linear change of variables {lean}`e`, the {lean}`i`-th derivative of $`f \circ e` at
+{lean}`y` is bounded by $`\|e\|^i` times the {lean}`i`-th derivative of {lean}`f` at {lean}`e y`. -/
 theorem norm_iteratedFDeriv_comp_right_le (e : G ≃L[𝕜] E) (f : E → F) (y : G) (i : ℕ) :
     ‖iteratedFDeriv 𝕜 i (f ∘ e) y‖ ≤ ‖(e : G →L[𝕜] E)‖ ^ i * ‖iteratedFDeriv 𝕜 i f (e y)‖ := by
   rw [e.iteratedFDeriv_comp_right]
   refine (ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _).trans_eq ?_
   rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, mul_comm]
 
-/-- Under a linear change of variables `e`, the `i`-th derivative of `f` at `e y` is bounded by
-`‖e⁻¹‖ ^ i` times the `i`-th derivative of `f ∘ e` at `y`. -/
+/-- Under a linear change of variables {lean}`e`, the {lean}`i`-th derivative of {lean}`f` at
+{lean}`e y` is bounded by $`\|e^{-1}\|^i` times the {lean}`i`-th derivative of $`f \circ e` at
+{lean}`y`. -/
 theorem norm_iteratedFDeriv_le_pow_mul_norm_iteratedFDeriv_comp_right (e : G ≃L[𝕜] E)
     (f : E → F) (y : G) (i : ℕ) :
     ‖iteratedFDeriv 𝕜 i f (e y)‖ ≤
@@ -111,9 +123,10 @@ theorem norm_iteratedFDeriv_le_pow_mul_norm_iteratedFDeriv_comp_right (e : G ≃
   simpa only [hf, symm_apply_apply] using e.symm.norm_iteratedFDeriv_comp_right_le (f ∘ e) (e y) i
 
 open scoped NNReal in
-/-- **Hölder continuity of iterated derivatives under a linear change of variables.** If the
-`i`-th derivative of `f ∘ e` is `r`-Hölder with constant `C` on `e ⁻¹' s`, then the `i`-th
-derivative of `f` is `r`-Hölder on `s` with constant `C ‖e⁻¹‖ ^ i ‖e⁻¹‖ ^ r`. -/
+/-- *Hölder continuity of iterated derivatives under a linear change of variables.* If the
+{lean}`i`-th derivative of $`f \circ e` is {lean}`r`-Hölder with constant {lean}`C` on
+{lean}`e ⁻¹' s`, then the {lean}`i`-th derivative of {lean}`f` is {lean}`r`-Hölder on {lean}`s` with
+constant $`C \|e^{-1}\|^i \|e^{-1}\|^r`. -/
 theorem holderOnWith_iteratedFDeriv_of_comp_right (e : G ≃L[𝕜] E) {f : E → F} {s : Set E}
     {C r : ℝ≥0} {i : ℕ} (h : HolderOnWith C r (iteratedFDeriv 𝕜 i (f ∘ e)) (e ⁻¹' s)) :
     HolderOnWith (C * ‖(e.symm : E →L[𝕜] G)‖₊ ^ i * ‖(e.symm : E →L[𝕜] G)‖₊ ^ (r : ℝ)) r
@@ -143,9 +156,10 @@ theorem holderOnWith_iteratedFDeriv_of_comp_right (e : G ≃L[𝕜] E) {f : E �
     _ = _ := by ring
 
 open scoped NNReal in
-/-- **Hölder continuity of iterated derivatives under an affine change of variables.** If the
-`i`-th derivative of `f` is `r`-Hölder with constant `C` on `s`, then the `i`-th derivative of
-`z ↦ f (e (z - c))` is `r`-Hölder on `{z | e (z - c) ∈ s}`, with constant `C ‖e‖ ^ i ‖e‖ ^ r`. -/
+/-- *Hölder continuity of iterated derivatives under an affine change of variables.* If the
+{lean}`i`-th derivative of {lean}`f` is {lean}`r`-Hölder with constant {lean}`C` on {lean}`s`, then
+the {lean}`i`-th derivative of $`z \mapsto f (e (z - c))` is {lean}`r`-Hölder on
+{lean}`{z | e (z - c) ∈ s}`, with constant $`C \|e\|^i \|e\|^r`. -/
 theorem holderOnWith_iteratedFDeriv_comp_sub (e : G ≃L[𝕜] E) (c : G) {f : E → F} {s : Set E}
     {C r : ℝ≥0} {i : ℕ} (h : HolderOnWith C r (iteratedFDeriv 𝕜 i f) s) :
     HolderOnWith (C * ‖(e : G →L[𝕜] E)‖₊ ^ i * ‖(e : G →L[𝕜] E)‖₊ ^ (r : ℝ)) r
@@ -176,9 +190,9 @@ open scoped NNReal
 
 namespace TauCeti
 
-/-- **Iterated derivatives of a rescaling.** The `i`-th derivative of `z ↦ f (a • z)` at `x` is
-`a ^ i` times the `i`-th derivative of `f` at `a • x`. Unlike Mathlib's
-`iteratedFDeriv_comp_const_smul`, no differentiability of `f` is needed. -/
+/-- *Iterated derivatives of a rescaling.* The {lean}`i`-th derivative of $`z \mapsto f (a \cdot z)`
+at {lean}`x` is $`a^i` times the {lean}`i`-th derivative of {lean}`f` at $`a \cdot x`. Unlike
+Mathlib's {name}`iteratedFDeriv_comp_const_smul`, no differentiability of {lean}`f` is needed. -/
 theorem iteratedFDeriv_comp_const_smul_apply (f : E → F) (a : 𝕜) (x : E) (i : ℕ) :
     iteratedFDeriv 𝕜 i (fun z ↦ f (a • z)) x = a ^ i • iteratedFDeriv 𝕜 i f (a • x) := by
   rcases eq_or_ne a 0 with rfl | ha
@@ -192,23 +206,24 @@ theorem iteratedFDeriv_comp_const_smul_apply (f : E → F) (a : 𝕜) (x : E) (i
     simpa [Function.comp_def, ContinuousMultilinearMap.map_smul_univ] using
       congrArg (fun L ↦ L v) h
 
-/-- The norm of the `i`-th derivative of `z ↦ f (a • z)` at `x` is `‖a‖ ^ i` times that of the
-`i`-th derivative of `f` at `a • x`. No differentiability of `f` is needed. -/
+/-- The norm of the {lean}`i`-th derivative of $`z \mapsto f (a \cdot z)` at {lean}`x` is $`\|a\|^i`
+times that of the {lean}`i`-th derivative of {lean}`f` at $`a \cdot x`. No differentiability of
+{lean}`f` is needed. -/
 theorem norm_iteratedFDeriv_comp_const_smul (f : E → F) (a : 𝕜) (x : E) (i : ℕ) :
     ‖iteratedFDeriv 𝕜 i (fun z ↦ f (a • z)) x‖ = ‖a‖ ^ i * ‖iteratedFDeriv 𝕜 i f (a • x)‖ := by
   rw [iteratedFDeriv_comp_const_smul_apply, norm_smul, norm_pow]
 
-/-- The norm of the `i`-th derivative of the dilation `z ↦ f (x + a • z)` about `x` at `z` is
-`‖a‖ ^ i` times that of the `i`-th derivative of `f` at `x + a • z`. No differentiability of `f`
-is needed. -/
+/-- The norm of the {lean}`i`-th derivative of the dilation $`z \mapsto f (x + a \cdot z)` about
+{lean}`x` at {lean}`z` is $`\|a\|^i` times that of the {lean}`i`-th derivative of {lean}`f` at
+$`x + a \cdot z`. No differentiability of {lean}`f` is needed. -/
 theorem norm_iteratedFDeriv_comp_add_const_smul (f : E → F) (x : E) (a : 𝕜) (z : E) (i : ℕ) :
     ‖iteratedFDeriv 𝕜 i (fun y ↦ f (x + a • y)) z‖ =
       ‖a‖ ^ i * ‖iteratedFDeriv 𝕜 i f (x + a • z)‖ := by
   rw [norm_iteratedFDeriv_comp_const_smul (fun y ↦ f (x + y)) a z i, iteratedFDeriv_comp_add_left]
 
-/-- **Iterated derivatives of a reflection.** The `i`-th derivative of `z ↦ f (a - z)` at `x` is
-`(-1) ^ i` times the `i`-th derivative of `f` at `a - x`. No differentiability of `f` is
-needed. -/
+/-- *Iterated derivatives of a reflection.* The {lean}`i`-th derivative of $`z \mapsto f (a - z)` at
+{lean}`x` is $`(-1)^i` times the {lean}`i`-th derivative of {lean}`f` at $`a - x`. No
+differentiability of {lean}`f` is needed. -/
 theorem iteratedFDeriv_comp_const_sub (f : E → F) (a x : E) (i : ℕ) :
     iteratedFDeriv 𝕜 i (fun z ↦ f (a - z)) x = (-1 : 𝕜) ^ i • iteratedFDeriv 𝕜 i f (a - x) := by
   have h := iteratedFDeriv_comp_const_smul_apply (fun z ↦ f (a + z)) (-1 : 𝕜) x i
@@ -218,9 +233,10 @@ end TauCeti
 
 namespace HolderOnWith
 
-/-- If the `i`-th derivative of `f` is `r`-Hölder with constant `C` on `t` and rescaling by `a`
-maps `s` into `t`, then the `i`-th derivative of `z ↦ f (a • z)` is `r`-Hölder on `s` with
-constant `‖a‖ ^ i C ‖a‖ ^ r`. No differentiability of `f` is needed. -/
+/-- If the {lean}`i`-th derivative of {lean}`f` is {lean}`r`-Hölder with constant {lean}`C` on
+{lean}`t` and rescaling by {lean}`a` maps {lean}`s` into {lean}`t`, then the {lean}`i`-th derivative
+of $`z \mapsto f (a \cdot z)` is {lean}`r`-Hölder on {lean}`s` with constant $`\|a\|^i C \|a\|^r`.
+No differentiability of {lean}`f` is needed. -/
 theorem iteratedFDeriv_comp_const_smul {f : E → F} {i : ℕ} {C r : ℝ≥0}
     {s t : Set E} (hf : HolderOnWith C r (iteratedFDeriv 𝕜 i f) t) (a : 𝕜)
     (hst : Set.MapsTo (a • ·) s t) :
@@ -245,9 +261,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 open scoped NNReal
 
-/-- **Bounds under a dilation.** Let `e z = δ z` with `δ ≥ 0` map `s` into `t`. If the `i`-th
-derivative of `f` has norm at most `N` on `t`, then the `i`-th derivative of `f ∘ e` has norm at
-most `δ^i N` on `s`. No differentiability of `f` is needed. -/
+/-- *Bounds under a dilation.* Let $`e z = \delta z` with $`\delta \ge 0` map {lean}`s` into
+{lean}`t`. If the {lean}`i`-th derivative of {lean}`f` has norm at most {lean}`N` on {lean}`t`, then
+the {lean}`i`-th derivative of $`f \circ e` has norm at most $`\delta^i N` on {lean}`s`. No
+differentiability of {lean}`f` is needed. -/
 theorem TauCeti.norm_iteratedFDeriv_comp_dilation_le {f : E → F} {e : E → E} {δ : ℝ≥0}
     (he : ∀ z, e z = (δ : ℝ) • z) {s t : Set E} (hst : Set.MapsTo e s t) {i : ℕ} {N : ℝ}
     (hN : ∀ x ∈ t, ‖iteratedFDeriv ℝ i f x‖ ≤ N) (z : E) (hz : z ∈ s) :
@@ -259,9 +276,10 @@ theorem TauCeti.norm_iteratedFDeriv_comp_dilation_le {f : E → F} {e : E → E}
 
 namespace HolderOnWith
 
-/-- **Rescaled coefficients under a dilation.** Let `e z = δ z` with `δ ≥ 0` map `s` into `t`. If
-`g` is `r`-Hölder on `t` with constant `C` and `C δ^{k+r} ≤ M`, then `y ↦ δ^k g (e y)` is
-`r`-Hölder on `s` with constant `M`. -/
+/-- *Rescaled coefficients under a dilation.* Let $`e z = \delta z` with $`\delta \ge 0` map
+{lean}`s` into {lean}`t`. If {lean}`g` is {lean}`r`-Hölder on {lean}`t` with constant {lean}`C` and
+$`C \delta^{k+r} \le M`, then $`y \mapsto \delta^k g(e(y))` is {lean}`r`-Hölder on {lean}`s` with
+constant {lean}`M`. -/
 theorem pow_smul_comp_dilation {g : E → F} {e : E → E} {δ : ℝ≥0} (he : ∀ z, e z = (δ : ℝ) • z)
     {s t : Set E} (hst : Set.MapsTo e s t) {C r M : ℝ≥0} {k : ℕ} (hg : HolderOnWith C r g t)
     (hM : C * δ ^ ((k : ℝ) + r) ≤ M) :
@@ -274,9 +292,10 @@ theorem pow_smul_comp_dilation {g : E → F} {e : E → E} {δ : ℝ≥0} (he : 
     NNReal.rpow_natCast]
   ring
 
-/-- **Hölder derivatives under a dilation.** Let `e z = δ z` with `δ ≥ 0` map `s` into `t`. If the
-`i`-th derivative of `f` is `r`-Hölder on `t` with constant `C`, then the `i`-th derivative of
-`f ∘ e` is `r`-Hölder on `s` with constant `δ^i C δ^r`. No differentiability of `f` is needed. -/
+/-- *Hölder derivatives under a dilation.* Let $`e z = \delta z` with $`\delta \ge 0` map {lean}`s`
+into {lean}`t`. If the {lean}`i`-th derivative of {lean}`f` is {lean}`r`-Hölder on {lean}`t` with
+constant {lean}`C`, then the {lean}`i`-th derivative of $`f \circ e` is {lean}`r`-Hölder on
+{lean}`s` with constant $`\delta^i C \delta^r`. No differentiability of {lean}`f` is needed. -/
 theorem iteratedFDeriv_comp_dilation {f : E → F} {e : E → E} {δ : ℝ≥0}
     (he : ∀ z, e z = (δ : ℝ) • z) {s t : Set E} (hst : Set.MapsTo e s t) {C r : ℝ≥0} {i : ℕ}
     (hf : HolderOnWith C r (iteratedFDeriv ℝ i f) t) :
@@ -286,9 +305,10 @@ theorem iteratedFDeriv_comp_dilation {f : E → F} {e : E → E} {δ : ℝ≥0}
   rw [hfe]
   simpa only [NNReal.nnNorm_eq] using hf.iteratedFDeriv_comp_const_smul (δ : ℝ) hst'
 
-/-- **Undoing a dilation.** Let `e z = δ z` with `δ > 0`. If the `i`-th derivative of `f ∘ e` is
-`r`-Hölder with constant `C` on `e ⁻¹' s`, then the `i`-th derivative of `f` is `r`-Hölder on `s`
-with constant `C δ⁻ⁱ δ⁻ʳ`. No differentiability of `f` is needed. -/
+/-- *Undoing a dilation.* Let $`e z = \delta z` with $`\delta > 0`. If the {lean}`i`-th derivative
+of $`f \circ e` is {lean}`r`-Hölder with constant {lean}`C` on {lean}`e ⁻¹' s`, then the
+{lean}`i`-th derivative of {lean}`f` is {lean}`r`-Hölder on {lean}`s` with constant
+$`C \delta^{-i} \delta^{-r}`. No differentiability of {lean}`f` is needed. -/
 theorem iteratedFDeriv_of_comp_dilation {f : E → F} {e : E → E} {δ : ℝ≥0} (hδ : 0 < δ)
     (he : ∀ z, e z = (δ : ℝ) • z) {s : Set E} {C r : ℝ≥0} {i : ℕ}
     (h : HolderOnWith C r (iteratedFDeriv ℝ i (f ∘ e)) (e ⁻¹' s)) :

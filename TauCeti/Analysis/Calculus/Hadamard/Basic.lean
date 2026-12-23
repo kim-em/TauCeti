@@ -11,6 +11,9 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.Calculus.ContinuousLinearMapInverse
 import TauCeti.MeasureTheory.Constructions.UnitInterval
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth Hadamard factorization
@@ -19,34 +22,37 @@ This file develops the first-order factorization of a smooth map through displac
 basepoint. It is the analytic input for identifying point derivations on a finite-dimensional
 smooth manifold with tangent vectors.
 
-The factor `hadamardFactor f x y`, the averaged derivative of `f` along the segment from `x` to
-`y`, depends smoothly on `x` and `y` jointly, and also on a parameter when `f` does
-(`ContDiff.contDiff_hadamardFactor_param`). Since `hadamardFactor f x x` is the derivative of `f`
-at `x`, it is invertible for all `x` and `y` near a point where the derivative of `f` is
-invertible (`ContDiff.exists_mem_nhds_isUnit_hadamardFactor`), and it stays within `C` of a linear
-map `A` when the derivative of `f` does along the segment (`norm_hadamardFactor_sub_le`). So when
-the derivative of `f` stays within `‖A⁻¹‖⁻¹ / 2` of a linear equivalence `A` everywhere, all
-derivatives and Hadamard factors of `f` are invertible
-(`ContDiff.isUnit_fderiv_and_hadamardFactor_of_nnNorm_fderiv_sub_le`).
-For a family `Φ : P × D → F` and a basis `b` of `D` it gives Hadamard division in the second
-variable: the difference `Φ (p, y) - Φ (p, 0)` is `∑ i, b.repr y i • G i (p, y)` with each `G i`
-jointly `C^k` when `Φ` is `C^(k + 1)` (`ContDiff.exists_contDiff_sub_eq_sum_smul`). For `D = ℝ`
-this reads `Φ (p, h) - Φ (p, 0) = h • D (p, h)` (`ContDiff.exists_contDiff_sub_eq_smul`); after
-the substitution `τ = b² - h`, a function of `(τ, b)` vanishing on the parabola `τ = b²` is
-`(b² - τ) • Q (τ, b)` (`ContDiff.exists_contDiff_eq_sq_sub_smul`). On `ℝ^ι`, a function
-vanishing on the face `c i = 0` of the closed orthant near a point is `c i • H c` on the orthant
-there, with `H` smooth near that point (`ContDiff.exists_eventually_eq_smul_of_eventually_eq_zero`);
-this is how smooth invariant functions of the squared moduli of complex coordinates are divided by
-one of them.
+The factor $`\operatorname{hadamardFactor}(f, x, y)`, the averaged derivative of $`f` along the
+segment from $`x` to $`y`, depends smoothly on $`x` and $`y` jointly, and also on a parameter when
+$`f` does ({forward}`ContDiff.contDiff_hadamardFactor_param`). Since
+$`\operatorname{hadamardFactor}(f, x, x)` is the derivative of $`f` at $`x`, it is invertible for
+all $`x` and $`y` near a point where the derivative of $`f` is invertible
+({forward}`ContDiff.exists_mem_nhds_isUnit_hadamardFactor`), and it stays within $`C` of a linear
+map $`A` when the derivative of $`f` does along the segment ({forward}`norm_hadamardFactor_sub_le`).
+So when the derivative of $`f` stays within $`\|A^{-1}\|^{-1} / 2` of a linear equivalence $`A`
+everywhere, all derivatives and Hadamard factors of $`f` are invertible
+({forward}`ContDiff.isUnit_fderiv_and_hadamardFactor_of_nnNorm_fderiv_sub_le`). For a family
+$`\Phi : P \times D \to F` and a basis $`b` of $`D` it gives Hadamard division in the second
+variable: the difference $`\Phi (p, y) - \Phi (p, 0)` is
+$`\sum_i \operatorname{repr}_b(y)_i \cdot G_i(p, y)` with each $`G_i` jointly $`C^k` when $`\Phi` is
+$`C^{k + 1}` ({forward}`ContDiff.exists_contDiff_sub_eq_sum_smul`). For $`D = \mathbb{R}` this reads
+$`\Phi (p, h) - \Phi (p, 0) = h \cdot D (p, h)` ({forward}`ContDiff.exists_contDiff_sub_eq_smul`);
+after the substitution $`\tau = b^2 - h`, a function of $`(\tau, b)` vanishing on the parabola
+$`\tau = b^2` is $`(b^2 - \tau) \cdot Q (\tau, b)`
+({forward}`ContDiff.exists_contDiff_eq_sq_sub_smul`). On $`\mathbb{R}^{\iota}`, a function vanishing
+on the face $`c(i) = 0` of the closed orthant near a point is $`c i \cdot H c` on the orthant there,
+with $`H` smooth near that point
+({forward}`ContDiff.exists_eventually_eq_smul_of_eventually_eq_zero`); this is how smooth invariant
+functions of the squared moduli of complex coordinates are divided by one of them.
 
-Its higher-order analogue is `TauCeti.taylorRemainderFactor n f x y`, the averaged `(n + 1)`-st
-derivative of `f` along the segment from `x` to `y` with the weight of Taylor's integral remainder.
-Evaluated on `n + 1` copies of `y - x`, it is the remainder of the Taylor expansion of order `n`
-of `f` at `x`, and it depends smoothly on `y`. Expanding the increment in a basis turns this
-remainder into a combination of products of `n + 1` coordinate functions vanishing at `x`, which
-is how the powers of the vanishing ideal of a point are described by vanishing derivatives. In one
-variable, a function vanishing to second order at `0` is `a ^ 2 • Q a` for a smooth `Q`
-(`ContDiff.exists_contDiff_eq_sq_smul`).
+Its higher-order analogue is {forward}`TauCeti.taylorRemainderFactor` of $`n`, $`f`, $`x` and $`y`,
+the averaged $`(n + 1)`-st derivative of $`f` along the segment from $`x` to $`y` with the weight of
+Taylor's integral remainder. Evaluated on $`n + 1` copies of $`y - x`, it is the remainder of the
+Taylor expansion of order $`n` of $`f` at $`x`, and it depends smoothly on $`y`. Expanding the
+increment in a basis turns this remainder into a combination of products of $`n + 1` coordinate
+functions vanishing at $`x`, which is how the powers of the vanishing ideal of a point are described
+by vanishing derivatives. In one variable, a function vanishing to second order at $`0` is
+$`a^2 \cdot Q a` for a smooth $`Q` ({forward}`ContDiff.exists_contDiff_eq_sq_smul`).
 -/
 
 public section
@@ -61,7 +67,7 @@ universe u v
 variable {E : Type u} {F : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The weighted average of `g` along the segment from `x` to `x + v`. -/
+/-- The weighted average of {lean}`g` along the segment from {lean}`x` to $`x + v`. -/
 noncomputable def segmentAverage (w : ℝ → ℝ) (g : E → F) (x v : E) : F :=
   ∫ t in (0 : ℝ)..1, w t • g (x + t • v)
 
@@ -72,7 +78,7 @@ theorem segmentAverage_eq_integral_Icc (w : ℝ → ℝ) (g : E → F) (x : E) :
   rw [segmentAverage, intervalIntegral.integral_of_le zero_le_one,
     ← integral_Icc_eq_integral_Ioc]
 
-/-- Weighted segment averages of a jointly `C^n` family are jointly `C^n` in the parameter and
+/-- Weighted segment averages of a jointly $`C^n` family are jointly $`C^n` in the parameter and
 the displacement. -/
 theorem ContDiff.contDiff_segmentAverage_param
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
@@ -91,7 +97,7 @@ theorem ContDiff.contDiff_segmentAverage_param
   rw [segmentAverage, TauCeti.intervalIntegral_eq_integral_unitInterval]
   rfl
 
-/-- A weighted segment average is `C^n` in its displacement when the integrand is `C^n` and the
+/-- A weighted segment average is $`C^n` in its displacement when the integrand is $`C^n` and the
 weight is interval integrable. -/
 theorem ContDiff.contDiff_segmentAverage {n : ℕ∞} {w : ℝ → ℝ} {g : E → F}
     (hg : ContDiff ℝ n g) (hw : IntervalIntegrable w volume 0 1) (x : E) :
@@ -117,7 +123,7 @@ theorem segmentAverage_zero [CompleteSpace F] (w : ℝ → ℝ) (g : E → F) (x
   simp only [smul_zero, add_zero]
   exact intervalIntegral.integral_smul_const w (g x)
 
-/-- The averaged derivative along the segment from `x` to `y`. -/
+/-- The averaged derivative along the segment from {lean}`x` to {lean}`y`. -/
 noncomputable def hadamardFactor (f : E → F) (x y : E) : E →L[ℝ] F :=
   segmentAverage (fun _ ↦ 1) (fderiv ℝ f) x (y - x)
 
@@ -149,8 +155,8 @@ theorem hadamardFactor_self [CompleteSpace F] (f : E → F) (x : E) :
     hadamardFactor f x x = fderiv ℝ f x := by
   simp [hadamardFactor]
 
-/-- If the derivative of `f` stays within `C` of a fixed linear map `A` along the segment from `x`
-to `y`, then so does its average, the Hadamard factor. -/
+/-- If the derivative of {lean}`f` stays within {lean}`C` of a fixed linear map {lean}`A` along the
+segment from {lean}`x` to {lean}`y`, then so does its average, the Hadamard factor. -/
 theorem norm_hadamardFactor_sub_le [CompleteSpace F] {f : E → F} {x y : E}
     (hf : ContinuousOn (fderiv ℝ f) (segment ℝ x y)) {A : E →L[ℝ] F} {C : ℝ}
     (hC : ∀ z ∈ segment ℝ x y, ‖fderiv ℝ f z - A‖ ≤ C) : ‖hadamardFactor f x y - A‖ ≤ C := by
@@ -167,8 +173,8 @@ theorem norm_hadamardFactor_sub_le [CompleteSpace F] {f : E → F} {x y : E}
     hC _ (hseg t (Set.Ioc_subset_Icc_self ?_))).trans (by simp)
   rwa [Set.uIoc_of_le zero_le_one] at ht
 
-/-- If `f` is `n + 1` times continuously differentiable, its Hadamard factor is `n` times
-continuously differentiable in the endpoint. -/
+/-- If {lean}`f` is $`n + 1` times continuously differentiable, its Hadamard factor is {lean}`n`
+times continuously differentiable in the endpoint. -/
 theorem ContDiff.contDiff_hadamardFactor_of_succ
     (n : ℕ∞) (f : E → F) (hf : ContDiff ℝ (n + 1) f) (x : E) :
     ContDiff ℝ n (hadamardFactor f x) := by
@@ -198,9 +204,9 @@ theorem ContDiff.contDiff_hadamardFactor (f : E → F)
     (x : E) : ContDiff ℝ ∞ (hadamardFactor f x) := by
   simpa using ContDiff.contDiff_hadamardFactor_of_succ (⊤ : ℕ∞) f (by simpa using hf) x
 
-/-- If a family of maps `f p` is `n + 1` times continuously differentiable jointly in the parameter
-`p` and the variable, its Hadamard factors are `n` times continuously differentiable in the
-parameter, the basepoint and the endpoint jointly. -/
+/-- If a family of maps $`f(p)` is $`n + 1` times continuously differentiable jointly in the
+parameter $`p` and the variable, its Hadamard factors are {lean}`n` times continuously
+differentiable in the parameter, the basepoint and the endpoint jointly. -/
 theorem ContDiff.contDiff_hadamardFactor_param_of_succ {P : Type*} [NormedAddCommGroup P]
     [NormedSpace ℝ P] (n : ℕ∞) {f : P → E → F}
     (hf : ContDiff ℝ (n + 1) fun q : P × E ↦ f q.1 q.2) :
@@ -216,7 +222,7 @@ theorem ContDiff.contDiff_hadamardFactor_param_of_succ {P : Type*} [NormedAddCom
   funext q
   simp [hadamardFactor, segmentAverage]
 
-/-- For a family of maps `f p` smooth jointly in the parameter `p` and the variable, the averaged
+/-- For a family of maps $`f(p)` smooth jointly in the parameter $`p` and the variable, the averaged
 derivatives in Hadamard's factorization depend smoothly on the parameter, the basepoint and the
 endpoint jointly. -/
 theorem ContDiff.contDiff_hadamardFactor_param {P : Type*} [NormedAddCommGroup P]
@@ -224,8 +230,8 @@ theorem ContDiff.contDiff_hadamardFactor_param {P : Type*} [NormedAddCommGroup P
     ContDiff ℝ ∞ (fun q : P × E × E ↦ hadamardFactor (f q.1) q.2.1 q.2.2) := by
   simpa using ContDiff.contDiff_hadamardFactor_param_of_succ (⊤ : ℕ∞) (by simpa using hf)
 
-/-- If `f` is `n + 1` times continuously differentiable, its Hadamard factor is `n` times
-continuously differentiable in the basepoint and the endpoint jointly. -/
+/-- If {lean}`f` is $`n + 1` times continuously differentiable, its Hadamard factor is {lean}`n`
+times continuously differentiable in the basepoint and the endpoint jointly. -/
 theorem ContDiff.contDiff_hadamardFactor_uncurry_of_succ
     (n : ℕ∞) (f : E → F) (hf : ContDiff ℝ (n + 1) f) :
     ContDiff ℝ n (fun p : E × E ↦ hadamardFactor f p.1 p.2) :=
@@ -238,9 +244,10 @@ theorem ContDiff.contDiff_hadamardFactor_uncurry (f : E → F) (hf : ContDiff �
     ContDiff ℝ ∞ (fun p : E × E ↦ hadamardFactor f p.1 p.2) := by
   simpa using ContDiff.contDiff_hadamardFactor_uncurry_of_succ (⊤ : ℕ∞) f (by simpa using hf)
 
-/-- **Hadamard division in a vector variable, with parameters.** If `Φ : P × D → F` is
-`C^(k + 1)` and `b` is a basis of `D`, then `Φ (p, y) - Φ (p, 0) = ∑ i, b.repr y i • G i (p, y)`
-for functions `G i` that are `C^k` jointly in the parameter `p` and the variable `y`. -/
+/-- *Hadamard division in a vector variable, with parameters.* If $`\Phi : P \times D \to F` is
+$`C^{k + 1}` and {lean}`b` is a basis of {lean}`D`, then
+$`\Phi(p, y) - \Phi(p, 0) = \sum_i \operatorname{repr}_b(y)_i \cdot G_i(p, y)` for functions $`G_i`
+that are $`C^k` jointly in the parameter $`p` and the variable $`y`. -/
 theorem ContDiff.exists_contDiff_sub_eq_sum_smul [CompleteSpace F]
     {P D : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup D]
     [NormedSpace ℝ D] {ι : Type*} [Fintype ι] (b : Module.Basis ι ℝ D) {k : ℕ∞} {Φ : P × D → F}
@@ -256,9 +263,9 @@ theorem ContDiff.exists_contDiff_sub_eq_sum_smul [CompleteSpace F]
       (p, y), hd, map_sum]
     simp_rw [map_smul]
 
-/-- **Hadamard division in a real variable, with parameters.** If `Φ : P × ℝ → F` is `C^(k + 1)`,
-then `Φ (p, h) - Φ (p, 0) = h • D (p, h)` for a function `D` that is `C^k` jointly in the parameter
-`p` and the variable `h`. -/
+/-- *Hadamard division in a real variable, with parameters.* If $`\Phi : P \times \mathbb{R} \to F`
+is $`C^{k + 1}`, then $`\Phi (p, h) - \Phi (p, 0) = h \cdot D (p, h)` for a function $`D` that is
+$`C^k` jointly in the parameter $`p` and the variable $`h`. -/
 theorem ContDiff.exists_contDiff_sub_eq_smul [CompleteSpace F]
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] {k : ℕ∞} {Φ : P × ℝ → F}
     (hΦ : ContDiff ℝ (k + 1 : ℕ∞) Φ) :
@@ -266,10 +273,10 @@ theorem ContDiff.exists_contDiff_sub_eq_smul [CompleteSpace F]
   obtain ⟨G, hG, hΦG⟩ := hΦ.exists_contDiff_sub_eq_sum_smul (Module.Basis.singleton Unit ℝ)
   exact ⟨G (), hG (), fun p h ↦ by simpa using hΦG p h⟩
 
-/-- **Hadamard division by a coordinate on the closed orthant.** Let `G : ℝ^ι → F` be
-`C^(k + 1)` and let `c₀ : ℝ^ι`. If `G` vanishes at the points of the closed orthant near `c₀`
-whose `i`-th coordinate is zero, then near `c₀` on the closed orthant
-`G c = c i • H c` for a function `H` which is `C^k` near `c₀`. -/
+/-- *Hadamard division by a coordinate on the closed orthant.* Let $`G : \mathbb{R}^{\iota} \to F`
+be $`C^{k + 1}` and let $`c_0 : \mathbb{R}^{\iota}`. If {lean}`G` vanishes at the points of the
+closed orthant near {lean}`c₀` whose {lean}`i`-th coordinate is zero, then near {lean}`c₀` on the
+closed orthant $`G c = c i \cdot H c` for a function $`H` which is $`C^k` near {lean}`c₀`. -/
 theorem ContDiff.exists_eventually_eq_smul_of_eventually_eq_zero [CompleteSpace F]
     {ι : Type*} [Fintype ι] {k : ℕ∞} {G : (ι → ℝ) → F}
     (hG : ContDiff ℝ (k + 1 : ℕ∞) G) {c₀ : ι → ℝ} (i : ι)
@@ -311,9 +318,9 @@ theorem ContDiff.exists_eventually_eq_smul_of_eventually_eq_zero [CompleteSpace 
       · simpa [Function.update_of_ne hj] using hc0 j) (by simp)
     simpa [h0] using hGD c (c i)
 
-/-- **Hadamard division by `b² - τ`.** A `C^(m + 1)` function of `(τ, b)` that vanishes on the
-parabola `τ = b²` for `b` near `0` is `(b² - τ) • Q(τ, b)` for `b` near `0`, with `Q` of class
-`C^m`. -/
+/-- *Hadamard division by $`b^2 - \tau`.* A $`C^{m + 1}` function of $`(\tau, b)` that vanishes on
+the parabola $`\tau = b^2` for $`b` near $`0` is $`(b^2 - \tau) \cdot Q(\tau, b)` for $`b` near
+$`0`, with $`Q` of class $`C^m`. -/
 theorem ContDiff.exists_contDiff_eq_sq_sub_smul [CompleteSpace F] {m : ℕ} {D : ℝ × ℝ → F}
     (hD : ContDiff ℝ (m + 1 : ℕ) D) (h0 : ∀ᶠ w in 𝓝 0, D (w ^ 2, w) = 0) :
     ∃ Q : ℝ × ℝ → F, ContDiff ℝ m Q ∧
@@ -325,8 +332,9 @@ theorem ContDiff.exists_contDiff_eq_sq_sub_smul [CompleteSpace F] {m : ℕ} {D :
   have h := hKeq b (b ^ 2 - τ)
   simpa only [sub_zero, hb, sub_sub_cancel] using h
 
-/-- Near a point where the derivative of a `C¹` map `f : E → E` is invertible, the averaged
-derivative `hadamardFactor f y x` is invertible for all basepoints `y` and endpoints `x`. -/
+/-- Near a point where the derivative of a $`C^1` map $`f : E \to E` is invertible, the averaged
+derivative $`\operatorname{hadamardFactor}(f, y, x)` is invertible for all basepoints $`y` and
+endpoints $`x`. -/
 theorem ContDiff.exists_mem_nhds_isUnit_hadamardFactor [CompleteSpace E] {f : E → E}
     (hf : ContDiff ℝ 1 f) {x₀ : E} (hx₀ : IsUnit (fderiv ℝ f x₀)) :
     ∃ U ∈ 𝓝 x₀, ∀ x ∈ U, ∀ y ∈ U, IsUnit (hadamardFactor f y x) := by
@@ -338,8 +346,9 @@ theorem ContDiff.exists_mem_nhds_isUnit_hadamardFactor [CompleteSpace E] {f : E 
   obtain ⟨U, hU, U', hU', hUU'⟩ := mem_nhds_prod_iff.1 hmem
   exact ⟨U ∩ U', Filter.inter_mem hU hU', fun x hx y hy ↦ @hUU' (x, y) ⟨hx.1, hy.2⟩⟩
 
-/-- A `C¹` map whose derivative stays within `‖A⁻¹‖⁻¹ / 2` of a linear equivalence `A`
-everywhere has invertible derivatives and invertible Hadamard factors `∫₀¹ Dg(y + t (x - y)) dt`. -/
+/-- A $`C^1` map whose derivative stays within $`\|A^{-1}\|^{-1} / 2` of a linear equivalence
+{lean}`A` everywhere has invertible derivatives and invertible Hadamard factors
+$`\int_0^1 Dg(y + t (x - y)) \, dt`. -/
 theorem ContDiff.isUnit_fderiv_and_hadamardFactor_of_nnNorm_fderiv_sub_le [CompleteSpace E]
     {g : E → E} (hg : ContDiff ℝ 1 g) {A : E ≃L[ℝ] E}
     (hgd : ∀ x, ‖fderiv ℝ g x - A‖₊ ≤ ‖(A.symm : E →L[ℝ] E)‖₊⁻¹ / 2) :
@@ -356,17 +365,17 @@ theorem ContDiff.isUnit_fderiv_and_hadamardFactor_of_nnNorm_fderiv_sub_le [Compl
 namespace TauCeti
 
 open scoped Nat in
-/-- The averaged `(n + 1)`-st derivative of `f` along the segment from `x` to `y`, with the weight
-`(1 - t) ^ n / n!` of the integral form of Taylor's remainder. Evaluated on `n + 1` copies of
-`y - x`, it is the remainder of the Taylor expansion of order `n` of `f` at `x`
-(`ContDiff.eq_sum_add_taylorRemainderFactor_apply`). -/
+/-- The averaged $`(n + 1)`-st derivative of {lean}`f` along the segment from {lean}`x` to
+{lean}`y`, with the weight $`(1 - t)^n / n!` of the integral form of Taylor's remainder. Evaluated
+on $`n + 1` copies of $`y - x`, it is the remainder of the Taylor expansion of order {lean}`n` of
+{lean}`f` at {lean}`x` ({forward}`ContDiff.eq_sum_add_taylorRemainderFactor_apply`). -/
 noncomputable def taylorRemainderFactor (n : ℕ) (f : E → F) (x y : E) :
     ContinuousMultilinearMap ℝ (fun _ : Fin (n + 1) ↦ E) F :=
   (n ! : ℝ)⁻¹ • segmentAverage (fun t ↦ (1 - t) ^ n) (iteratedFDeriv ℝ (n + 1) f) x (y - x)
 
 open scoped Nat in
-/-- At the basepoint, the Taylor remainder factor of order `n` is the leading Taylor coefficient
-`iteratedFDeriv ℝ (n + 1) f x / (n + 1)!`. -/
+/-- At the basepoint, the Taylor remainder factor of order {lean}`n` is the leading Taylor
+coefficient {lean}`iteratedFDeriv ℝ (n + 1) f x` divided by $`(n + 1)!`. -/
 @[simp]
 theorem taylorRemainderFactor_self [CompleteSpace F] (n : ℕ) (f : E → F) (x : E) :
     taylorRemainderFactor n f x x = ((n + 1)! : ℝ)⁻¹ • iteratedFDeriv ℝ (n + 1) f x := by
@@ -379,8 +388,8 @@ end TauCeti
 
 open TauCeti
 
-/-- If `f` is `k + (n + 1)` times continuously differentiable, its Taylor remainder factor of
-order `n` is `k` times continuously differentiable in the endpoint. -/
+/-- If {lean}`f` is $`k + (n + 1)` times continuously differentiable, its Taylor remainder factor of
+order {lean}`n` is {lean}`k` times continuously differentiable in the endpoint. -/
 theorem ContDiff.contDiff_taylorRemainderFactor {f : E → F} {k : ℕ∞} {n : ℕ}
     (hf : ContDiff ℝ (k + (n + 1) : ℕ∞) f) (x : E) :
     ContDiff ℝ k (taylorRemainderFactor n f x) := by
@@ -391,9 +400,9 @@ theorem ContDiff.contDiff_taylorRemainderFactor {f : E → F} {k : ℕ∞} {n : 
       (contDiff_id.sub contDiff_const)).const_smul _
 
 open scoped Nat in
-/-- **Taylor's formula with the remainder as an averaged derivative.** A `C^(n + 1)` function is
-its Taylor polynomial of order `n` at `x` plus the Taylor remainder factor evaluated on `n + 1`
-copies of the increment. -/
+/-- *Taylor's formula with the remainder as an averaged derivative.* A $`C^{n + 1}` function is its
+Taylor polynomial of order {lean}`n` at {lean}`x` plus the Taylor remainder factor evaluated on
+$`n + 1` copies of the increment. -/
 theorem ContDiff.eq_sum_add_taylorRemainderFactor_apply [CompleteSpace F] {f : E → F} {n : ℕ}
     (hf : ContDiff ℝ (n + 1) f) (x y : E) :
     f y = ∑ k ∈ Finset.range (n + 1), (k ! : ℝ)⁻¹ • iteratedFDeriv ℝ k f x (fun _ ↦ y - x) +
@@ -412,9 +421,9 @@ theorem ContDiff.eq_sum_add_taylorRemainderFactor_apply [CompleteSpace F] {f : E
     (fun t ↦ (1 - t) ^ n) (iteratedFDeriv ℝ (n + 1) f) x (y - x) (hcont.intervalIntegrable 0 1)
   simpa using hApply.symm
 
-/-- A function `ℝ → F` of class `C^(m + 3)` vanishing to second order at `0` is `a ^ 2 • Q a` with
-`Q` of class `C^(m + 1)` and `2 • Q 0 = f''(0)`: `Q a` is the Taylor remainder factor of order `1`
-at `0` evaluated on two copies of `1`. -/
+/-- A function $`\mathbb{R} \to F` of class $`C^{m + 3}` vanishing to second order at $`0` is
+$`a^2 \cdot Q a` with $`Q` of class $`C^{m + 1}` and $`2 \cdot Q 0 = f''(0)`: $`Q(a)` is the Taylor
+remainder factor of order $`1` at $`0` evaluated on two copies of $`1`. -/
 theorem ContDiff.exists_contDiff_eq_sq_smul [CompleteSpace F] {m : ℕ} {f : ℝ → F}
     (hf : ContDiff ℝ (m + 3 : ℕ) f) (h0 : f 0 = 0) (h1 : deriv f 0 = 0) :
     ∃ Q : ℝ → F, ContDiff ℝ (m + 1 : ℕ) Q ∧ (∀ a, f a = a ^ 2 • Q a) ∧

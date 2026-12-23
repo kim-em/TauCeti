@@ -9,27 +9,34 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import TauCeti.Analysis.Calculus.DifferentialForm.Gradient
 import TauCeti.Geometry.Manifold.DeRham.SimplyConnected
 import TauCeti.Geometry.Manifold.DifferentialForm.Opens.ModelSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gradient fields on simply connected sets
 
-On a simply connected open subset `D` of a real normed space, a `Cʳ` covector field `L`, `r ≥ 1`,
-with symmetric derivative, `dL(v)(w) = dL(w)(v)`, is the gradient of a `Cʳ⁺¹` function
-(`IsSimplyConnected.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_symmetric`). In coordinates,
-a map `h : ℝ^ι → ℝ^ι` with `∂ⱼ hᵢ = ∂ᵢ hⱼ` is a gradient
-(`IsSimplyConnected.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_dotProduct_comm`). These extend
-the star-convex Poincaré lemmas
-`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_symmetric` and
-`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_dotProduct_comm`.
+On a simply connected open subset $`D` of a real normed space, a $`C^r` covector field $`L`,
+$`r \ge 1`, with symmetric derivative, $`\operatorname{dL}(v)(w) = \operatorname{dL}(w)(v)`, is the
+gradient of a $`C^{r+1}` function
+({forward}`IsSimplyConnected.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_symmetric`). In
+coordinates, a map $`h : \mathbb{R}^{\iota} \to \mathbb{R}^{\iota}` with
+$`\partial_j h_i = \partial_i h_j` is a gradient
+({forward}`IsSimplyConnected.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_dotProduct_comm`). These
+extend the star-convex Poincaré lemmas
+{name}`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_symmetric` and
+{name}`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_dotProduct_comm`.
 
-The star-convex lemma gives `L` a local gradient on every ball in `D`. These local gradients are
-local primitives of the `1`-form `(RoughForm.flatOneFormEquiv U).symm L` on the manifold `D`, and
-on a simply connected manifold a `1`-form with local primitives has a global primitive
-(`TauCeti.exists_isPrimitiveOn_univ_of_simplyConnectedSpace`). No finite dimensionality is needed.
+The star-convex lemma gives $`L` a local gradient on every ball in $`D`. These local gradients are
+local primitives of the $`1`-form
+{forward_lean (ns := TauCeti)}`(RoughForm.flatOneFormEquiv U).symm L` on the manifold $`D`, and on
+a simply connected manifold a $`1`-form with local primitives has a global primitive
+({name}`TauCeti.exists_isPrimitiveOn_univ_of_simplyConnectedSpace`). No finite dimensionality is
+needed.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 11, section *Conservative
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 11, section *Conservative
   Covector Fields* (closed covector fields on simply connected manifolds are exact).
 -/
 
@@ -43,11 +50,12 @@ namespace IsSimplyConnected
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {D : Set E}
 
-/-- **Covector fields with symmetric derivative on simply connected sets are gradients.** Let `D`
-be a simply connected open set and let `L : E → E →L[ℝ] F` be `Cʳ` on `D`, `r ≥ 1`, with
-symmetric derivative: `dL(v)(w) = dL(w)(v)` on `D`. Then `L` is the gradient of a `Cʳ⁺¹` function
-`S` on `D`: `dS = L`. This extends
-`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_symmetric` from star-convex sets. -/
+/-- *Covector fields with symmetric derivative on simply connected sets are gradients.* Let
+{lean}`D` be a simply connected open set and let {lean}`L : E → E →L[ℝ] F` be $`C^r` on {lean}`D`,
+$`r \ge 1`, with symmetric derivative: $`\operatorname{dL}(v)(w) = \operatorname{dL}(w)(v)` on
+{lean}`D`. Then {lean}`L` is the gradient of a $`C^{r+1}` function $`S` on {lean}`D`: $`dS = L`.
+This extends {name}`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_symmetric` from
+star-convex sets. -/
 theorem exists_contDiffOn_forall_hasFDerivAt_of_fderiv_symmetric (hD : IsSimplyConnected D)
     (hDo : IsOpen D) {L : E → E →L[ℝ] F} {r : ℕ∞} (hr : 1 ≤ r) (hL : ContDiffOn ℝ r L D)
     (hsym : ∀ c ∈ D, ∀ v w, fderiv ℝ L c v w = fderiv ℝ L c w v) :
@@ -98,11 +106,13 @@ theorem exists_contDiffOn_forall_hasFDerivAt_of_fderiv_symmetric (hD : IsSimplyC
   · exact ((hS₀d c hc c (Metric.mem_ball_self (hε c hc))).add_const _).congr_of_eventuallyEq
       (hloc c hc)
 
-/-- **Closed coordinate one-forms on simply connected sets are exact.** Let `D` be a simply
-connected open set and let `h : (ι → ℝ) → (ι → ℝ)` be `Cʳ` on `D`, `r ≥ 1`, with symmetric
-derivative: `dh(v) ⬝ w = dh(w) ⬝ v` on `D`. Then `h` is the gradient of a `Cʳ⁺¹` function `S` on
-`D`: `dS = ∑ⱼ hⱼ dcⱼ`. This is
-`IsSimplyConnected.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_symmetric` in coordinates. -/
+/-- *Closed coordinate one-forms on simply connected sets are exact.* Let {lean}`D` be a simply
+connected open set and let $`h : (\iota \to \mathbb{R}) \to (\iota \to \mathbb{R})` be $`C^r` on
+{lean}`D`, $`r \ge 1`, with symmetric derivative: $`dh(v) \cdot w = dh(w) \cdot v` on {lean}`D`.
+Then {lean}`h` is the gradient of a $`C^{r+1}` function $`S` on {lean}`D`:
+$`dS = \sum_j h_j \, dc_j`. This is
+{name}`IsSimplyConnected.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_symmetric` in coordinates.
+-/
 theorem exists_contDiffOn_forall_hasFDerivAt_of_fderiv_dotProduct_comm {ι : Type*} [Fintype ι]
     {h : (ι → ℝ) → ι → ℝ} {D : Set (ι → ℝ)} (hD : IsSimplyConnected D) (hDo : IsOpen D) {r : ℕ∞}
     (hr : 1 ≤ r) (hh : ContDiffOn ℝ r h D)

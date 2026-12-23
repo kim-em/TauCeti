@@ -13,43 +13,50 @@ import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import TauCeti.LinearAlgebra.Alternating.Translate
 import TauCeti.MeasureTheory.Integral.FullSimplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stokes' theorem on the standard simplex
 
-Let `Δᵖ⁺¹ = {x ∈ ℝᵖ⁺¹ | 0 ≤ xᵢ, ∑ xᵢ ≤ 1}` be the full-dimensional standard simplex and
-`Fᵢ = simplexMapAmbient i.succAbove : ℝᵖ → ℝᵖ⁺¹` its `i`-th face map, the affine map sending the
-vertices of `Δᵖ` to the vertices of `Δᵖ⁺¹` other than the `i`-th one. For a `p`-form `ω` with values
-in a complete space that is `C¹` on `Δᵖ⁺¹`, with forms evaluated on the standard basis,
+Let $`\Delta^{p+1} = \{x \in \mathbb{R}^{p+1} \mid 0 \le x_i, \sum x_i \le 1\}` be the
+full-dimensional standard simplex and $`F_i` = {name}`TauCeti.simplexMapAmbient` of
+{name}`Fin.succAbove` $`i`, a map $`\mathbb{R}^p \to \mathbb{R}^{p+1}` its $`i`-th face map, the
+affine map sending the vertices of $`\Delta^p` to the vertices of $`\Delta^{p+1}` other than the
+$`i`-th one. For a $`p`-form $`\omega` with values in a complete space that is $`C^1` on
+$`\Delta^{p+1}`, with forms evaluated on the standard basis,
 
-`∫_{Δᵖ⁺¹} dω = ∑ᵢ (-1)ⁱ ∫_{Δᵖ} Fᵢ^* ω`
+$`\int_{\Delta^{p+1}} d\omega = \sum_i (-1)^i \int_{\Delta^p} F_i^* \omega`
 
-(`ContDiffOn.integral_extDerivWithin_fullSimplex`). The exterior derivative is taken within
-`Δᵖ⁺¹`, so no regularity outside the closed simplex is needed. This is Stokes' theorem for the
-standard simplex with its boundary chain `∑ᵢ (-1)ⁱ Fᵢ`; pulling forms back along a smooth singular
-simplex turns it into Stokes' theorem for smooth singular chains.
+({forward}`ContDiffOn.integral_extDerivWithin_fullSimplex`). The exterior derivative is taken within
+$`\Delta^{p+1}`, so no regularity outside the closed simplex is needed. This is Stokes' theorem for
+the standard simplex with its boundary chain $`\sum_i (-1)^i F_i`; pulling forms back along a smooth
+singular simplex turns it into Stokes' theorem for smooth singular chains.
 
 The proof is direct and does not view the simplex as a manifold with corners. The exterior
 derivative is the alternating sum of the coordinate derivatives of the coefficients
-`ω(e₀, …, êⱼ, …, eₚ)`. Integrating the `j`-th coordinate derivative first along the `j`-th
-coordinate (`ContDiffOn.integral_fderivWithin_fullSimplex`) leaves the difference of the integrals
-over the face `xⱼ = 0`, which is the face `F_{j+1}`, and over the face `∑ xᵢ = 1`, each read through
-the remaining coordinates. Reading the face `∑ xᵢ = 1` through the coordinates other than the `j`-th
-one or through the last `p` ones, as `F₀` does, differs by an affine symmetry of `Δᵖ` that permutes
-its vertices, so the integrals agree (`TauCeti.setIntegral_toLp_insertNth_eq`). Finally
-`F₀` carries the standard basis to the edge vectors `e_{k+1} - e₀`, on which `ω` is the alternating
-sum of its coefficients (`AlternatingMap.map_succ_sub_zero`).
+$`\omega(e_0, \ldots, \hat{e}_j, \ldots, e_p)`. Integrating the $`j`-th coordinate derivative first
+along the $`j`-th coordinate ({name}`ContDiffOn.integral_fderivWithin_fullSimplex`) leaves the
+difference of the integrals over the face $`x_j = 0`, which is the face $`F_{j+1}`, and over the
+face $`\sum x_i = 1`, each read through the remaining coordinates. Reading the face $`\sum x_i = 1`
+through the coordinates other than the $`j`-th one or through the last $`p` ones, as $`F_0` does,
+differs by an affine symmetry of $`\Delta^p` that permutes its vertices, so the integrals agree
+({name}`TauCeti.setIntegral_toLp_insertNth_eq`). Finally $`F_0` carries the standard basis to the
+edge vectors $`e_{k+1} - e_0`, on which $`\omega` is the alternating sum of its coefficients
+({name}`AlternatingMap.map_succ_sub_zero`).
 
 The scalar computations, the coordinate fundamental theorem of calculus and the comparison of the
-two readings of the face `∑ xᵢ = 1`, are in `TauCeti.MeasureTheory.Integral.FullSimplex`.
+two readings of the face $`\sum x_i = 1`, are in
+{module}`TauCeti.MeasureTheory.Integral.FullSimplex`.
 
 ## Main results
 
-* `ContDiffOn.integral_extDerivWithin_fullSimplex`: Stokes' theorem on `Δᵖ⁺¹`.
+* {forward}`ContDiffOn.integral_extDerivWithin_fullSimplex`: Stokes' theorem on $`\Delta^{p+1}`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 18, Theorem 18.12 (Stokes's
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 18, Theorem 18.12 (Stokes's
   theorem for chains), with its convention for the standard simplex and its faces.
 -/
 
@@ -62,8 +69,9 @@ namespace TauCeti
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
 omit [CompleteSpace F] in
-/-- The exterior derivative of a `C¹` form on the standard basis is the alternating sum of the
-coordinate derivatives of the coefficients `x ↦ ω x (j.removeNth e)`. -/
+/-- The exterior derivative of a $`C^1` form on the standard basis is the alternating sum of the
+coordinate derivatives of the coefficients $`x \mapsto \omega(x, \operatorname{removeNth}(j, e))`.
+-/
 private lemma extDerivWithin_fullSimplex_eq_sum {p : ℕ}
     {ω : EuclideanSpace ℝ (Fin (p + 1)) → EuclideanSpace ℝ (Fin (p + 1)) [⋀^Fin p]→L[ℝ] F}
     (hω : ContDiffOn ℝ 1 ω (fullSimplex (p + 1))) {x : EuclideanSpace ℝ (Fin (p + 1))}
@@ -78,9 +86,9 @@ private lemma extDerivWithin_fullSimplex_eq_sum {p : ℕ}
   rw [← Int.cast_smul_eq_zsmul ℝ]
   simp only [Int.cast_pow, Int.cast_neg, Int.cast_one]
 
-/-- The integral of the exterior derivative over `Δᵖ⁺¹` as an alternating sum of differences of
-integrals of the coefficients `x ↦ ω x (j.removeNth e)` over two faces of `Δᵖ⁺¹`, each
-parametrized by `Δᵖ`. -/
+/-- The integral of the exterior derivative over $`\Delta^{p+1}` as an alternating sum of
+differences of integrals of the coefficients $`x \mapsto \omega(x, \operatorname{removeNth}(j, e))`
+over two faces of $`\Delta^{p+1}`, each parametrized by $`\Delta^p`. -/
 private lemma integral_extDerivWithin_fullSimplex_eq_sum {p : ℕ}
     {ω : EuclideanSpace ℝ (Fin (p + 1)) → EuclideanSpace ℝ (Fin (p + 1)) [⋀^Fin p]→L[ℝ] F}
     (hω : ContDiffOn ℝ 1 ω (fullSimplex (p + 1))) :
@@ -129,8 +137,10 @@ private lemma integral_extDerivWithin_fullSimplex_eq_sum {p : ℕ}
   · exact (hD j).smul _
 
 omit [CompleteSpace F] in
-/-- On the face of `Δᵖ⁺¹` opposite the origin, the form evaluates on the edge vectors and splits
-into the coefficients `x ↦ ω x (j.removeNth e)` (`AlternatingMap.map_succ_sub_zero`). -/
+/-- On the face of $`\Delta^{p+1}` opposite the origin, the form evaluates on the edge vectors and
+splits into the coefficients $`x \mapsto \omega(x, \operatorname{removeNth}(j, e))`
+({name}`AlternatingMap.map_succ_sub_zero`).
+-/
 private lemma eval_face_zero {p : ℕ}
     (ω : EuclideanSpace ℝ (Fin (p + 1)) → EuclideanSpace ℝ (Fin (p + 1)) [⋀^Fin p]→L[ℝ] F)
     (y : EuclideanSpace ℝ (Fin p)) :
@@ -144,8 +154,8 @@ private lemma eval_face_zero {p : ℕ}
     fun i ↦ EuclideanSpace.single i 1
 
 omit [CompleteSpace F] in
-/-- On the face of `Δᵖ⁺¹` opposite `e_j`, the form evaluates to the coefficient
-`x ↦ ω x (j.removeNth e)` at the corresponding point of the face. -/
+/-- On the face of $`\Delta^{p+1}` opposite $`e_j`, the form evaluates to the coefficient
+$`x \mapsto \omega(x, \operatorname{removeNth}(j, e))` at the corresponding point of the face. -/
 private lemma eval_face_succ {p : ℕ}
     (ω : EuclideanSpace ℝ (Fin (p + 1)) → EuclideanSpace ℝ (Fin (p + 1)) [⋀^Fin p]→L[ℝ] F)
     (j : Fin (p + 1)) (y : EuclideanSpace ℝ (Fin p)) :
@@ -158,10 +168,11 @@ private lemma eval_face_succ {p : ℕ}
   rw [h, simplexMapAmbient_succAbove_succ]
 
 omit [CompleteSpace F] in
-/-- **Stokes' theorem on the standard simplex.** For a `p`-form `ω` that is `C¹` on the standard
-simplex `Δᵖ⁺¹`, the integral of its exterior derivative over `Δᵖ⁺¹` is the alternating sum over
-`i` of the integrals over `Δᵖ` of its pullbacks along the face maps `simplexMapAmbient i.succAbove`,
-all forms being evaluated on the standard basis. -/
+/-- *Stokes' theorem on the standard simplex.* For a {lean}`p`-form {lean}`ω` that is $`C^1` on the
+standard simplex $`\Delta^{p+1}`, the integral of its exterior derivative over $`\Delta^{p+1}` is
+the alternating sum over $`i` of the integrals over $`\Delta^p` of its pullbacks along the face maps
+{lean}`fun i : Fin (p + 2) ↦ simplexMapAmbient i.succAbove`, all forms being evaluated on the
+standard basis. -/
 theorem _root_.ContDiffOn.integral_extDerivWithin_fullSimplex {p : ℕ}
     {ω : EuclideanSpace ℝ (Fin (p + 1)) → EuclideanSpace ℝ (Fin (p + 1)) [⋀^Fin p]→L[ℝ] F}
     (hω : ContDiffOn ℝ 1 ω (fullSimplex (p + 1))) :

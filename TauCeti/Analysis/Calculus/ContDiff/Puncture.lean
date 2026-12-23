@@ -10,20 +10,23 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import TauCeti.Analysis.Calculus.MeanValue.Puncture
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `C¹` regularity across a puncture
+# $`C^1` regularity across a puncture
 
-A function that is `C¹` on a punctured neighbourhood of a point, has a derivative at the point,
-and whose derivative converges to it along the punctured neighbourhoods, is `C¹` at the point
-(`TauCeti.contDiffAt_one_of_tendsto_fderiv`). Over `ℝ`, continuity at the puncture suffices in
-place of the derivative hypothesis, in any dimension
-(`TauCeti.contDiffAt_one_of_continuousAt_of_tendsto_fderiv_nhdsNE`).
+A function that is $`C^1` on a punctured neighbourhood of a point, has a derivative at the point,
+and whose derivative converges to it along the punctured neighbourhoods, is $`C^1` at the point
+({forward}`TauCeti.contDiffAt_one_of_tendsto_fderiv`). Over $`\mathbb{R}`, continuity at the
+puncture suffices in place of the derivative hypothesis, in any dimension
+({forward}`TauCeti.contDiffAt_one_of_continuousAt_of_tendsto_fderiv_nhdsNE`).
 
-A map between normed spaces vanishing at `x` which is `O(‖y - x‖ ^ p)` on a punctured
-neighbourhood of `x`, for some `p > 1`, is differentiable at `x` with derivative `0`
-(`TauCeti.hasFDerivAt_zero_of_isBigO_rpow`), in particular under a global bound
-`‖f y‖ ≤ C ‖y - x‖ ^ p` (`TauCeti.hasFDerivAt_zero_of_norm_rpow_bound`).
+A map between normed spaces vanishing at $`x` which is $`O(\|y - x\|^p)` on a punctured
+neighbourhood of $`x`, for some $`p > 1`, is differentiable at $`x` with derivative $`0`
+({forward}`TauCeti.hasFDerivAt_zero_of_isBigO_rpow`), in particular under a global bound
+$`\|f y\| \le C \|y - x\|^p` ({forward}`TauCeti.hasFDerivAt_zero_of_norm_rpow_bound`).
 -/
 
 public section
@@ -37,9 +40,9 @@ section General
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {f' : E →L[𝕜] F} {x : E}
 
-/-- A function that is `C¹` at every point of a punctured neighbourhood of `x`, has derivative
-`f'` at `x`, and whose derivative tends to `f'` along the punctured neighbourhoods of `x`, is `C¹`
-at `x`. -/
+/-- A function that is $`C^1` at every point of a punctured neighbourhood of {lean}`x`, has
+derivative {lean}`f'` at {lean}`x`, and whose derivative tends to {lean}`f'` along the punctured
+neighbourhoods of {lean}`x`, is $`C^1` at {lean}`x`. -/
 theorem contDiffAt_one_of_tendsto_fderiv (hf : ∀ᶠ y in 𝓝[≠] x, ContDiffAt 𝕜 1 f y)
     (hx : HasFDerivAt f f' x) (hlim : Tendsto (fderiv 𝕜 f) (𝓝[≠] x) (𝓝 f')) :
     ContDiffAt 𝕜 1 f x := by
@@ -53,9 +56,9 @@ theorem contDiffAt_one_of_tendsto_fderiv (hf : ∀ᶠ y in 𝓝[≠] x, ContDiff
     · rwa [hx.fderiv]
     · exact ((hfu y hy hyx).differentiableAt one_ne_zero).hasFDerivAt
 
-/-- A map vanishing at `x` which is `O(‖y - x‖ ^ p)` on a punctured neighbourhood of `x`, for some
-`p > 1`, has zero derivative at `x`. Neither the source nor the target needs finite
-dimensionality or completeness. -/
+/-- A map vanishing at {lean}`x` which is $`O(\|y - x\|^p)` on a punctured neighbourhood of
+{lean}`x`, for some $`p > 1`, has zero derivative at {lean}`x`. Neither the source nor the target
+needs finite dimensionality or completeness. -/
 theorem hasFDerivAt_zero_of_isBigO_rpow {p : ℝ} (h0 : f x = 0)
     (hf : f =O[𝓝[≠] x] fun y ↦ ‖y - x‖ ^ p) (hp : 1 < p) :
     HasFDerivAt f (0 : E →L[𝕜] F) x := by
@@ -76,8 +79,8 @@ theorem hasFDerivAt_zero_of_isBigO_rpow {p : ℝ} (h0 : f x = 0)
   have hy' : 0 < ‖y - x‖ := norm_pos_iff.2 (sub_ne_zero.2 hy)
   rw [Real.rpow_sub_one hy'.ne', div_mul_cancel₀ _ hy'.ne']
 
-/-- A map vanishing at `x` with a norm bound `‖f y‖ ≤ C ‖y - x‖ ^ p` of degree `p > 1` has zero
-derivative at `x`. Neither the source nor the target needs finite dimensionality or
+/-- A map vanishing at {lean}`x` with a norm bound $`\|f y\| \le C \|y - x\|^p` of degree $`p > 1`
+has zero derivative at {lean}`x`. Neither the source nor the target needs finite dimensionality or
 completeness. -/
 theorem hasFDerivAt_zero_of_norm_rpow_bound {p C : ℝ} (h0 : f x = 0)
     (hb : ∀ y ≠ x, ‖f y‖ ≤ C * ‖y - x‖ ^ p) (hp : 1 < p) :
@@ -92,7 +95,7 @@ end General
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {f : E → F} {p : E}
 
-/-- A continuous filling of a punctured `C¹` map whose derivatives converge is `C¹` across
+/-- A continuous filling of a punctured $`C^1` map whose derivatives converge is $`C^1` across
 the puncture. -/
 theorem contDiffAt_one_of_continuousAt_of_tendsto_fderiv_nhdsNE {L : E →L[ℝ] F}
     (hc : ContinuousAt f p) (hd : ∀ᶠ z in 𝓝[≠] p, ContDiffAt ℝ 1 f z)

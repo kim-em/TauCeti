@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Analysis.Matrix.Normed
 public import TauCeti.Analysis.Calculus.ContDiff.SymbolClass.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix-valued symbols
 
-For the `L^∞` operator norm on real matrices, a matrix-valued map is a symbol of order `ℓ` and
-regularity `n` along a filter exactly when each of its entries is
-(`TauCeti.isSymbolAlong_matrix_iff`). This reduces the decay of matrix quantities, such as the
-inverse of the metric coefficients of an asymptotically Euclidean end, to that of their entries.
+For the $`L^{\infty}` operator norm on real matrices, a matrix-valued map is a symbol of order
+$`\mathcal{l}` and regularity $`n` along a filter exactly when each of its entries is
+({forward}`TauCeti.isSymbolAlong_matrix_iff`). This reduces the decay of matrix quantities, such as
+the inverse of the metric coefficients of an asymptotically Euclidean end, to that of their entries.
 -/
 
 public section
@@ -26,8 +29,8 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {m n : Type*} [Fintype m]
   [Fintype n] {l : Filter E} {r : ℕ∞} {ℓ : ℝ} {A : E → Matrix m n ℝ}
 
-/-- For the `L^∞` operator norm, a matrix-valued map is a symbol of order `ℓ` and regularity `r`
-along `l` exactly when each of its entries is. -/
+/-- For the $`L^{\infty}` operator norm, a matrix-valued map is a symbol of order {lean}`ℓ` and
+regularity {lean}`r` along {lean}`l` exactly when each of its entries is. -/
 theorem isSymbolAlong_matrix_iff :
     IsSymbolAlong l r ℓ A ↔ ∀ i j, IsSymbolAlong l r ℓ fun x ↦ A x i j := by
   refine ⟨fun hA i j ↦

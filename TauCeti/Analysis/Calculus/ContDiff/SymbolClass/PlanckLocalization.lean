@@ -9,50 +9,60 @@ public import TauCeti.Analysis.Calculus.ContDiff.SymbolClass.Semiclassical
 public import TauCeti.Analysis.Calculus.BumpFunction.LatticePartition
 public import TauCeti.Analysis.Calculus.BumpFunction.LittlewoodPaley.Inhomogeneous
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dyadic Planck-scale localization of semiclassical symbols
 
-For a type `0 ≤ δ` and a parameter `h ∈ (0, 1]`, a symbol in `S^m_δ` may vary on the frequency
-scale `h ^ δ ⟨ξ⟩`, where `⟨ξ⟩ = (1 + ‖ξ‖ ^ 2) ^ (1 / 2)`. This file cuts the frequency space `E`, a
+For a type $`0 \le \delta` and a parameter $`h \in (0, 1]`, a symbol in $`S^m_{\delta}` may vary on
+the frequency scale $`h^{\delta} \langle\xi\rangle`, where
+$`\langle\xi\rangle = (1 + \|\xi\|^2)^{1 / 2}`. This file cuts the frequency space $`E`, a
 finite-dimensional real inner product space, into pieces of exactly that size, and decomposes every
 symbol accordingly.
 
-The pieces are indexed by `p = (k, j) ∈ ℕ × ℤⁿ`, `n = dim E`, independently of `δ` and `h`. The
-index `k` selects a dyadic shell `⟨ξ⟩ ≈ 2 ^ k` through the inhomogeneous Littlewood–Paley
-partition `ψ₀, ψ₁, …` of a fixed bump function, and inside that shell the index `j` selects a cell
-of the cubic lattice of spacing `r_k = h ^ δ 2 ^ k / (8 (√n + 1))` (`TauCeti.planckScale`), in the
-coordinates of the standard orthonormal basis of `E`, through the smooth partition of unity
-`TauCeti.latticeBump` by integer translates. The cutoff of index `p` is the product
+The pieces are indexed by $`p = (k, j) \in \mathbb{N} \times \mathbb{Z}^n`, $`n = \dim E`,
+independently of $`\delta` and $`h`. The index $`k` selects a dyadic shell
+$`\langle\xi\rangle \approx 2^k` through the inhomogeneous Littlewood–Paley partition
+$`\psi_0, \psi_1, \ldots` of a fixed bump function, and inside that shell the index $`j` selects a
+cell of the cubic lattice of spacing $`r_k = h^{\delta} 2^k / (8 (\sqrt{n} + 1))`
+({forward}`TauCeti.planckScale`), in the coordinates of the standard orthonormal basis of $`E`,
+through the smooth partition of unity {name}`TauCeti.latticeBump` by integer translates. The cutoff
+of index $`p` is the product
 
-`χ_p(ξ) = ψ_k(ξ) χ(r_k⁻¹ ξ - j)` (`TauCeti.planckCutoff`),
+$`\chi_p(\xi) = \psi_k(\xi) \chi(r_k^{-1} \xi - j)` ({forward}`TauCeti.planckCutoff`),
 
-and its centre is the lattice point `ω_p = r_k j` (`TauCeti.planckCenter`). The cutoffs form a
-smooth partition of unity of `E` (`TauCeti.hasSum_planckCutoff`), each supported in the ball
-`U_p` of radius `h ^ δ ⟨ω_p⟩ / 2` about its centre (`TauCeti.planckBall`,
-`TauCeti.tsupport_planckCutoff_subset_planckBall`); the weights `⟨ω_p⟩` of intersecting balls are
-comparable (`TauCeti.one_add_norm_sq_planckCenter_le_of_mem_planckBall`), at most a fixed number of
-cutoffs is nonzero at any point (`TauCeti.exists_card_filter_planckCutoff_ne_zero_le`), and only
-finitely many meet a bounded set (`TauCeti.exists_finset_forall_planckCutoff_eq_zero`). As
-families in `h`, the cutoffs lie in `S^0_δ` with seminorms bounded independently of the index
-(`TauCeti.exists_semiclassicalSymbolSeminorm_planckCutoff_le`): a derivative of `ψ_k` costs
-`2 ^ (-k) ≲ ⟨ξ⟩⁻¹` and a derivative of the lattice factor costs `r_k⁻¹ ≲ h ^ (-δ) ⟨ξ⟩⁻¹` on the
-support of `ψ_k`.
+and its centre is the lattice point $`\omega_p = r_k j` ({forward}`TauCeti.planckCenter`). The
+cutoffs form a smooth partition of unity of $`E` ({forward}`TauCeti.hasSum_planckCutoff`), each
+supported in the ball $`U_p` of radius $`h^{\delta} \langle\omega_p\rangle / 2` about its centre
+({forward}`TauCeti.planckBall`, {forward}`TauCeti.tsupport_planckCutoff_subset_planckBall`); the
+weights $`\langle\omega_p\rangle` of intersecting balls are comparable
+({forward}`TauCeti.one_add_norm_sq_planckCenter_le_of_mem_planckBall`), at most a fixed number of
+cutoffs is nonzero at any point ({forward}`TauCeti.exists_card_filter_planckCutoff_ne_zero_le`), and
+only finitely many meet a bounded set
+({forward}`TauCeti.exists_finset_forall_planckCutoff_eq_zero`). As families in $`h`, the cutoffs lie
+in $`S^0_{\delta}` with seminorms bounded independently of the index
+({forward}`TauCeti.exists_semiclassicalSymbolSeminorm_planckCutoff_le`): a derivative of $`\psi_k`
+costs $`2^{-k} \lesssim \langle\xi\rangle^{-1}` and a derivative of the lattice factor costs
+$`r_k^{-1} \lesssim h^{-\delta} \langle\xi\rangle^{-1}` on the support of $`\psi_k`.
 
-Every family `a ∈ S^m_δ` then decomposes as `a = ∑_p ⟨ω_p⟩ ^ m a_p` (`TauCeti.hasSum_planckPiece`)
-with pieces `a_p = ⟨ω_p⟩ ^ (-m) χ_p a` (`TauCeti.planckPiece`) supported in `U_p` and bounded in
-`S^0_δ` uniformly in `p`, each seminorm controlled by finitely many seminorms of `a`
-(`TauCeti.exists_semiclassicalSymbolSeminorm_planckPiece_le`,
-`TauCeti.IsSemiclassicalSymbol.planckPiece`). Such pieces are the input of the almost-orthogonality
-arguments for the quantization of symbols of order zero. The factor `⟨ω_p⟩ ^ (-m)` is exchanged
-for the order `m` because `⟨ξ⟩` and `⟨ω_p⟩` are comparable on `U_p`
-(`TauCeti.symbolSeminorm_smul_le_of_tsupport_subset`,
-`TauCeti.semiclassicalSymbolSeminorm_planckPiece_le`); the uniform bounds on the cutoffs then
-enter through the Leibniz rule.
+Every family $`a \in S^m_{\delta}` then decomposes as $`a = \sum_p \langle\omega_p\rangle^m a_p`
+({forward}`TauCeti.hasSum_planckPiece`) with pieces $`a_p = \langle\omega_p\rangle^{-m} \chi_p a`
+({forward}`TauCeti.planckPiece`) supported in $`U_p` and bounded in $`S^0_{\delta}` uniformly in
+$`p`, each seminorm controlled by finitely many seminorms of $`a`
+({forward}`TauCeti.exists_semiclassicalSymbolSeminorm_planckPiece_le`,
+{forward}`TauCeti.IsSemiclassicalSymbol.planckPiece`). Such pieces are the input of the
+almost-orthogonality arguments for the quantization of symbols of order zero. The factor
+$`\langle\omega_p\rangle^{-m}` is exchanged for the order $`m` because $`\langle\xi\rangle` and
+$`\langle\omega_p\rangle` are comparable on $`U_p`
+({name}`TauCeti.symbolSeminorm_smul_le_of_tsupport_subset`,
+{forward}`TauCeti.semiclassicalSymbolSeminorm_planckPiece_le`); the uniform bounds on the cutoffs
+then enter through the Leibniz rule.
 
 ## References
 
-* P. D. Nelson and A. Venkatesh, *The orbit method and analysis of automorphic forms*,
+* P. D. Nelson and A. Venkatesh, _The orbit method and analysis of automorphic forms_,
   Acta Math. 226 (2021), Definition 7.9 and Lemmas 7.10–7.12.
 -/
 
@@ -68,8 +78,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 
 /-! ### The cutoffs -/
 
-/-- The bump function with `rIn = 1` and `rOut = 2` whose inhomogeneous Littlewood–Paley partition
-selects the dyadic shells of the Planck partition. -/
+/-- The bump function with {name}`ContDiffBump.rIn` equal to $`1` and {name}`ContDiffBump.rOut`
+equal to $`2` whose inhomogeneous Littlewood–Paley partition selects the dyadic shells of the Planck
+partition. -/
 noncomputable def planckBump : ContDiffBump (0 : E) := ⟨1, 2, one_pos, one_lt_two⟩
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
@@ -82,28 +93,30 @@ omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
 theorem planckBump_rOut : (planckBump (E := E)).rOut = 2 :=
   (rfl)
 
-/-- The lattice spacing `r_k = h ^ δ 2 ^ k / (8 (√n + 1))` of the cutoffs in the `k`-th dyadic
-shell, `n = dim E`. -/
+/-- The lattice spacing $`r_k = h^{\delta} 2^k / (8 (\sqrt{n} + 1))` of the cutoffs in the
+{lean}`k`-th dyadic shell, $`n = \dim E`. -/
 noncomputable def planckScale (E : Type*) [AddCommGroup E] [Module ℝ E] (δ h : ℝ) (k : ℕ) : ℝ :=
   h ^ δ * 2 ^ k / (8 * (√(finrank ℝ E) + 1))
 
-/-- The centre `ω_p = r_k j` of the Planck cutoff of index `p = (k, j)`, in the coordinates of the
-standard orthonormal basis of `E`. -/
+/-- The centre $`\omega_p = r_k j` of the Planck cutoff of index $`p = (k, j)`, in the coordinates
+of the standard orthonormal basis of {lean}`E`. -/
 noncomputable def planckCenter (δ : ℝ) (p : ℕ × (Fin (finrank ℝ E) → ℤ)) (h : ℝ) : E :=
   (stdOrthonormalBasis ℝ E).repr.symm (planckScale E δ h p.1 • latticePoint p.2)
 
-/-- The **Planck cutoff** `χ_p(ξ) = ψ_k(ξ) χ(r_k⁻¹ ξ - j)` of index `p = (k, j)`: the `k`-th piece
-of the inhomogeneous Littlewood–Paley partition of `TauCeti.planckBump` times the translate to
-`j` of the lattice bump `TauCeti.latticeBump`, rescaled by the spacing `r_k` of
-`TauCeti.planckScale`, in the coordinates of the standard orthonormal basis of `E`. -/
+/-- The *Planck cutoff* $`\chi_p(\xi) = \psi_k(\xi) \chi(r_k^{-1} \xi - j)` of index $`p = (k, j)`:
+the $`k`-th piece of the inhomogeneous Littlewood–Paley partition of {name}`TauCeti.planckBump`
+times the translate to $`j` of the lattice bump {name}`TauCeti.latticeBump`, rescaled by the spacing
+$`r_k` of {name}`TauCeti.planckScale`, in the coordinates of the standard orthonormal basis of
+{lean}`E`. -/
 noncomputable def planckCutoff (δ : ℝ) (p : ℕ × (Fin (finrank ℝ E) → ℤ)) (h : ℝ) (ξ : E) : ℝ :=
   (planckBump (E := E)).inhomogeneousLittlewoodPaley p.1 ξ *
     latticeBump (finrank ℝ E)
       ((planckScale E δ h p.1)⁻¹ • (stdOrthonormalBasis ℝ E).repr ξ - latticePoint p.2)
 
-/-- The **Planck ball** `U_p`: the closed ball of radius `h ^ δ ⟨ω_p⟩ / 2` about the centre
-`ω_p = TauCeti.planckCenter δ p h`, which, when `0 < h ^ δ ≤ 1`, contains the support of the cutoff
-of index `p` (`TauCeti.tsupport_planckCutoff_subset_planckBall`). -/
+/-- The *Planck ball* $`U_p`: the closed ball of radius $`h^{\delta} \langle\omega_p\rangle / 2`
+about the centre $`\omega_p =` {lean}`TauCeti.planckCenter δ p h`, which, when
+$`0 < h^{\delta} \le 1`, contains the support of the cutoff of index {lean}`p`
+({forward}`TauCeti.tsupport_planckCutoff_subset_planckBall`). -/
 noncomputable def planckBall (δ : ℝ) (p : ℕ × (Fin (finrank ℝ E) → ℤ)) (h : ℝ) : Set E :=
   closedBall (planckCenter δ p h) (h ^ δ * √(1 + ‖planckCenter δ p h‖ ^ 2) / 2)
 
@@ -134,7 +147,8 @@ theorem planckScale_pos {δ h : ℝ} (hpos : 0 < h ^ δ) (k : ℕ) : 0 < planckS
   rw [planckScale_def]
   positivity
 
-/-- The lattice factor `ξ ↦ χ(r_k⁻¹ ξ - j)` of the Planck cutoff of index `(k, j)`. -/
+/-- The lattice factor $`\xi \mapsto \chi(r_k^{-1} \xi - j)` of the Planck cutoff of index
+$`(k, j)`. -/
 private noncomputable def planckLatticeFactor (δ : ℝ) (k : ℕ) (j : Fin (finrank ℝ E) → ℤ)
     (h : ℝ) (ξ : E) : ℝ :=
   latticeBump (finrank ℝ E)
@@ -176,7 +190,7 @@ theorem contDiff_planckCutoff {n : ℕ∞} (δ : ℝ) (p : ℕ × (Fin (finrank 
 
 /-! ### Finiteness and the partition of unity -/
 
-/-- **Local finiteness.** Only finitely many Planck cutoffs meet a bounded set. -/
+/-- *Local finiteness.* Only finitely many Planck cutoffs meet a bounded set. -/
 theorem exists_finset_forall_planckCutoff_eq_zero (δ h : ℝ) {K : Set E}
     (hK : Bornology.IsBounded K) :
     ∃ P : Finset (ℕ × (Fin (finrank ℝ E) → ℤ)), ∀ p ∉ P, ∀ ξ ∈ K, planckCutoff δ p h ξ = 0 := by
@@ -199,8 +213,9 @@ theorem exists_finset_forall_planckCutoff_eq_zero (δ h : ℝ) {K : Set E}
     rw [planckBump_rIn, mul_one]
     linarith
 
-/-- **The Planck cutoffs form a partition of unity:** `∑_p χ_p(ξ) = 1` for every `ξ`. Only finitely
-many terms are nonzero, by `TauCeti.exists_finset_forall_planckCutoff_eq_zero`. -/
+/-- *The Planck cutoffs form a partition of unity:* $`\sum_p \chi_p(\xi) = 1` for every {lean}`ξ`.
+Only finitely many terms are nonzero, by {name}`TauCeti.exists_finset_forall_planckCutoff_eq_zero`.
+-/
 theorem hasSum_planckCutoff (δ h : ℝ) (ξ : E) :
     HasSum (fun p : ℕ × (Fin (finrank ℝ E) → ℤ) ↦ planckCutoff δ p h ξ) 1 := by
   obtain ⟨P, hP⟩ := exists_finset_forall_planckCutoff_eq_zero δ h
@@ -218,8 +233,9 @@ theorem hasSum_planckCutoff (δ h : ℝ) (ξ : E) :
   rwa [hfib.unique (planckBump.hasSum_inhomogeneousLittlewoodPaley ξ)] at hsum
 
 open Classical in
-/-- **Bounded overlap.** There is `N`, depending only on `E`, such that at every point at most `N`
-Planck cutoffs are nonzero, for every type `δ`, parameter `h` and finite set of indices. -/
+/-- *Bounded overlap.* There is $`N`, depending only on {lean}`E`, such that at every point at most
+$`N` Planck cutoffs are nonzero, for every type $`\delta`, parameter $`h` and finite set of indices.
+-/
 theorem exists_card_filter_planckCutoff_ne_zero_le :
     ∃ N : ℕ, ∀ (δ h : ℝ) (s : Finset (ℕ × (Fin (finrank ℝ E) → ℤ))) (ξ : E),
       #{p ∈ s | planckCutoff δ p h ξ ≠ 0} ≤ N := by
@@ -244,8 +260,8 @@ theorem exists_card_filter_planckCutoff_ne_zero_le :
 
 /-! ### Supports -/
 
-/-- Where the cutoff of index `p = (k, j)` is nonzero, `ξ` lies within `h ^ δ 2 ^ k / 8` of the
-centre `ω_p`. -/
+/-- Where the cutoff of index $`p = (k, j)` is nonzero, {lean}`ξ` lies within $`h^{\delta} 2^k / 8`
+of the centre $`\omega_p`. -/
 theorem norm_sub_planckCenter_le {δ h : ℝ} (hpos : 0 < h ^ δ) {p : ℕ × (Fin (finrank ℝ E) → ℤ)}
     {ξ : E} (hξ : planckCutoff δ p h ξ ≠ 0) : ‖ξ - planckCenter δ p h‖ ≤ h ^ δ * 2 ^ p.1 / 8 := by
   have hr := planckScale_pos (E := E) hpos p.1
@@ -266,8 +282,8 @@ theorem norm_sub_planckCenter_le {δ h : ℝ} (hpos : 0 < h ^ δ) {p : ℕ × (F
         have : 0 ≤ h ^ δ * 2 ^ p.1 := by positivity
         nlinarith [Real.sqrt_nonneg (finrank ℝ E : ℝ)]
 
-/-- Where the cutoff of index `p = (k, j)` is nonzero, the dyadic size `2 ^ k` is at most four
-times the weight `⟨ω_p⟩` of the centre, when `0 < h ^ δ ≤ 1`. -/
+/-- Where the cutoff of index $`p = (k, j)` is nonzero, the dyadic size $`2^k` is at most four
+times the weight $`\langle\omega_p\rangle` of the centre, when $`0 < h^{\delta} \le 1`. -/
 theorem two_pow_le_four_mul_sqrt_one_add_norm_sq_planckCenter {δ h : ℝ} (hpos : 0 < h ^ δ)
     (hδ1 : h ^ δ ≤ 1) {p : ℕ × (Fin (finrank ℝ E) → ℤ)} {ξ : E} (hξ : planckCutoff δ p h ξ ≠ 0) :
     (2 : ℝ) ^ p.1 ≤ 4 * √(1 + ‖planckCenter δ p h‖ ^ 2) := by
@@ -290,8 +306,9 @@ theorem two_pow_le_four_mul_sqrt_one_add_norm_sq_planckCenter {δ h : ℝ} (hpos
       nlinarith
     linarith
 
-/-- **The Planck cutoffs are supported in the Planck balls**: when `0 < h ^ δ ≤ 1`, the cutoff of
-index `p` is supported in the ball of radius `h ^ δ ⟨ω_p⟩ / 2` about `ω_p`. -/
+/-- *The Planck cutoffs are supported in the Planck balls*: when $`0 < h^{\delta} \le 1`, the cutoff
+of index {lean}`p` is supported in the ball of radius $`h^{\delta} \langle\omega_p\rangle / 2` about
+$`\omega_p`. -/
 theorem tsupport_planckCutoff_subset_planckBall {δ h : ℝ} (hpos : 0 < h ^ δ) (hδ1 : h ^ δ ≤ 1)
     (p : ℕ × (Fin (finrank ℝ E) → ℤ)) : tsupport (planckCutoff δ p h) ⊆ planckBall δ p h := by
   refine closure_minimal (fun ξ hξ ↦ mem_planckBall_iff.2 ?_) isClosed_closedBall
@@ -300,8 +317,9 @@ theorem tsupport_planckCutoff_subset_planckBall {δ h : ℝ} (hpos : 0 < h ^ δ)
     _ ≤ h ^ δ * (4 * √(1 + ‖planckCenter δ p h‖ ^ 2)) / 8 := by gcongr
     _ = h ^ δ * √(1 + ‖planckCenter δ p h‖ ^ 2) / 2 := by ring
 
-/-- When `h ^ δ ≤ 1`, a point of a Planck ball lies within `⟨ω_p⟩ / 2` of its centre, where the
-weights `⟨ξ⟩` and `⟨ω_p⟩` are comparable (`TauCeti.one_add_norm_sq_le_four_mul_of_norm_sub_le`). -/
+/-- When $`h^{\delta} \le 1`, a point of a Planck ball lies within $`\langle\omega_p\rangle / 2` of
+its centre, where the weights $`\langle\xi\rangle` and $`\langle\omega_p\rangle` are comparable
+({name}`TauCeti.one_add_norm_sq_le_four_mul_of_norm_sub_le`). -/
 theorem norm_sub_planckCenter_le_of_mem_planckBall {δ h : ℝ} (hδ1 : h ^ δ ≤ 1)
     {p : ℕ × (Fin (finrank ℝ E) → ℤ)} {ξ : E} (hξ : ξ ∈ planckBall δ p h) :
     ‖ξ - planckCenter δ p h‖ ≤ √(1 + ‖planckCenter δ p h‖ ^ 2) / 2 := by
@@ -309,8 +327,9 @@ theorem norm_sub_planckCenter_le_of_mem_planckBall {δ h : ℝ} (hδ1 : h ^ δ �
   gcongr
   exact mul_le_of_le_one_left (by positivity) hδ1
 
-/-- **Comparable weights on intersecting Planck balls**: when `h ^ δ ≤ 1`, if the balls of indices
-`p` and `q` meet, then `⟨ω_p⟩ ^ 2 ≤ 16 ⟨ω_q⟩ ^ 2`. -/
+/-- *Comparable weights on intersecting Planck balls*: when $`h^{\delta} \le 1`, if the balls of
+indices {lean}`p` and {lean}`q` meet, then
+$`\langle\omega_p\rangle^2 \le 16 \langle\omega_q\rangle^2`. -/
 theorem one_add_norm_sq_planckCenter_le_of_mem_planckBall {δ h : ℝ} (hδ1 : h ^ δ ≤ 1)
     {p q : ℕ × (Fin (finrank ℝ E) → ℤ)} {ξ : E} (hp : ξ ∈ planckBall δ p h)
     (hq : ξ ∈ planckBall δ q h) :
@@ -323,8 +342,8 @@ theorem one_add_norm_sq_planckCenter_le_of_mem_planckBall {δ h : ℝ} (hδ1 : h
 
 /-! ### Symbol estimates for the cutoffs -/
 
-/-- The derivatives of the lattice factor `ξ ↦ χ(r_k⁻¹ ξ - j)` of a Planck cutoff cost a factor
-`r_k⁻¹` each, uniformly in `j`. -/
+/-- The derivatives of the lattice factor $`\xi \mapsto \chi(r_k^{-1} \xi - j)` of a Planck cutoff
+cost a factor $`r_k^{-1}` each, uniformly in {lean}`j`. -/
 private theorem norm_iteratedFDeriv_planckLatticeFactor_le {i : ℕ} {B : ℝ}
     (hB : ∀ (j : Fin (finrank ℝ E) → ℤ) y,
       ‖iteratedFDeriv ℝ i (fun y ↦ latticeBump (finrank ℝ E) (y - latticePoint j)) y‖ ≤ B)
@@ -340,8 +359,9 @@ private theorem norm_iteratedFDeriv_planckLatticeFactor_le {i : ℕ} {B : ℝ}
   gcongr
   exact hB j _
 
-/-- On the shell where `⟨ξ⟩ ≤ c₀ 2 ^ k`, each derivative of the lattice factor of a Planck cutoff in
-the `k`-th shell costs at most `8 (√n + 1) c₀ h ^ (-δ) ⟨ξ⟩⁻¹`. -/
+/-- On the shell where $`\langle\xi\rangle \le c_0 2^k`, each derivative of the lattice factor of a
+Planck cutoff in the {lean}`k`-th shell costs at most
+$`8 (\sqrt{n} + 1) c_0 h^{-\delta} \langle\xi\rangle^{-1}`. -/
 private theorem pow_mul_pow_mul_norm_iteratedFDeriv_planckLatticeFactor_le {i k : ℕ}
     {B c₀ δ h : ℝ}
     (hB : ∀ (j : Fin (finrank ℝ E) → ℤ) y,
@@ -367,9 +387,11 @@ private theorem pow_mul_pow_mul_norm_iteratedFDeriv_planckLatticeFactor_le {i k 
     _ = (h ^ δ * √(1 + ‖ξ‖ ^ 2) * (planckScale E δ h k)⁻¹) ^ i * B := by ring
     _ ≤ (8 * (√(finrank ℝ E) + 1) * c₀) ^ i * B := by gcongr
 
-/-- One term of the Leibniz expansion of `D^i χ_p`, `p = (k, j)`: the weight `h ^ (δ i) ⟨ξ⟩ ^ i`
-splits between `D^l ψ_k`, which costs `⟨ξ⟩⁻¹` per derivative, and the derivative of degree `i - l`
-of the lattice factor, which costs `h ^ (-δ) ⟨ξ⟩⁻¹` per derivative on the support of `ψ_k`. -/
+/-- One term of the Leibniz expansion of $`D^i \chi_p`, $`p = (k, j)`: the weight
+$`h^{\delta i} \langle\xi\rangle^i` splits between $`D^l \psi_k`, which costs
+$`\langle\xi\rangle^{-1}` per derivative, and the derivative of degree $`i - l` of the lattice
+factor, which costs $`h^{-\delta} \langle\xi\rangle^{-1}` per derivative on the support of
+$`\psi_k`. -/
 private theorem pow_mul_pow_mul_norm_iteratedFDeriv_mul_le {i l k : ℕ} (hl : l ≤ i)
     {c₀ Bψ Bχ δ h : ℝ} (hc₀0 : 0 ≤ c₀)
     (hc₀ : ∀ ξ ∈ tsupport ((planckBump (E := E)).inhomogeneousLittlewoodPaley k),
@@ -402,9 +424,10 @@ private theorem pow_mul_pow_mul_norm_iteratedFDeriv_mul_le {i l k : ℕ} (hl : l
       zero_mul, mul_zero, mul_zero]
     positivity
 
-/-- **The Planck cutoffs are uniformly in `S^0_δ`.** For every degree `i` there is a constant `C`,
-depending only on `i` and `E`, bounding the seminorm of degree `i` of the family
-`h ↦ χ_p` over `h ∈ (0, 1]`, for every type `δ ≥ 0` and every index `p`. -/
+/-- *The Planck cutoffs are uniformly in $`S^0_{\delta}`.* For every degree {lean}`i` there is a
+constant $`C`, depending only on {lean}`i` and {lean}`E`, bounding the seminorm of degree {lean}`i`
+of the family $`h \mapsto \chi_p` over $`h \in (0, 1]`, for every type $`\delta \ge 0` and every
+index $`p`. -/
 theorem exists_semiclassicalSymbolSeminorm_planckCutoff_le (i : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ ⦃δ : ℝ⦄, 0 ≤ δ → ∀ p : ℕ × (Fin (finrank ℝ E) → ℤ),
       semiclassicalSymbolSeminorm (Ioc 0 1) δ 0 i (planckCutoff δ p) ≤ ENNReal.ofReal C := by
@@ -440,7 +463,8 @@ theorem exists_semiclassicalSymbolSeminorm_planckCutoff_le (i : ℕ) :
           ‖iteratedFDeriv ℝ (i - l) (planckLatticeFactor δ p.1 p.2 h) ξ‖))) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left hterm (Nat.cast_nonneg _)
 
-/-- For `0 ≤ δ`, each Planck cutoff, as a family over `h ∈ (0, 1]`, lies in `S^0_δ`. -/
+/-- For $`0 \le \delta`, each Planck cutoff, as a family over $`h \in (0, 1]`, lies in
+$`S^0_{\delta}`. -/
 theorem isSemiclassicalSymbol_planckCutoff {δ : ℝ} (hδ : 0 ≤ δ)
     (p : ℕ × (Fin (finrank ℝ E) → ℤ)) :
     IsSemiclassicalSymbol (Ioc 0 1) δ 0 (planckCutoff δ p) :=
@@ -450,10 +474,10 @@ theorem isSemiclassicalSymbol_planckCutoff {δ : ℝ} (hδ : 0 ≤ δ)
 
 /-! ### Planck pieces of a symbol -/
 
-/-- The **Planck piece** `a_p = ⟨ω_p⟩ ^ (-m) χ_p a` of index `p` of a family of symbols `a`, as a
-family in the parameter `h`. A family in `S^m_δ` is the sum `∑_p ⟨ω_p⟩ ^ m a_p`
-(`TauCeti.hasSum_planckPiece`) of pieces bounded in `S^0_δ`
-(`TauCeti.exists_semiclassicalSymbolSeminorm_planckPiece_le`). -/
+/-- The *Planck piece* $`a_p = \langle\omega_p\rangle^{-m} \chi_p a` of index {lean}`p` of a family
+of symbols {lean}`a`, as a family in the parameter {lean}`h`. A family in $`S^m_{\delta}` is the sum
+$`\sum_p \langle\omega_p\rangle^m a_p` ({forward}`TauCeti.hasSum_planckPiece`) of pieces bounded in
+$`S^0_{\delta}` ({forward}`TauCeti.exists_semiclassicalSymbolSeminorm_planckPiece_le`). -/
 noncomputable def planckPiece (δ m : ℝ) (a : ℝ → E → F) (p : ℕ × (Fin (finrank ℝ E) → ℤ))
     (h : ℝ) (ξ : E) : F :=
   ((1 + ‖planckCenter δ p h‖ ^ 2) ^ (-m / 2) * planckCutoff δ p h ξ) • a h ξ
@@ -470,8 +494,9 @@ theorem contDiff_planckPiece {n : ℕ∞} (δ m : ℝ) {a : ℝ → E → F} {h 
   rw [funext (planckPiece_def δ m a p h)]
   exact (contDiff_const.mul (contDiff_planckCutoff δ p h)).smul ha
 
-/-- **The Planck pieces are supported in the Planck balls**: when `0 < h ^ δ ≤ 1`, the piece of
-index `p` is supported in the ball of radius `h ^ δ ⟨ω_p⟩ / 2` about `ω_p`. -/
+/-- *The Planck pieces are supported in the Planck balls*: when $`0 < h^{\delta} \le 1`, the piece
+of index {lean}`p` is supported in the ball of radius $`h^{\delta} \langle\omega_p\rangle / 2` about
+$`\omega_p`. -/
 theorem tsupport_planckPiece_subset_planckBall {δ h : ℝ} (hpos : 0 < h ^ δ) (hδ1 : h ^ δ ≤ 1)
     (m : ℝ) (a : ℝ → E → F) (p : ℕ × (Fin (finrank ℝ E) → ℤ)) :
     tsupport (planckPiece δ m a p h) ⊆ planckBall δ p h := by
@@ -479,8 +504,9 @@ theorem tsupport_planckPiece_subset_planckBall {δ h : ℝ} (hpos : 0 < h ^ δ) 
   exact (tsupport_smul_subset_left _ _).trans <|
     tsupport_mul_subset_right.trans (tsupport_planckCutoff_subset_planckBall hpos hδ1 p)
 
-/-- **The Planck decomposition**: `a_h(ξ) = ∑_p ⟨ω_p⟩ ^ m a_p(ξ)` for every `h` and `ξ`. Only
-finitely many terms are nonzero, by `TauCeti.exists_finset_forall_planckCutoff_eq_zero`. -/
+/-- *The Planck decomposition*: $`a_h(\xi) = \sum_p \langle\omega_p\rangle^m a_p(\xi)` for every
+{lean}`h` and {lean}`ξ`. Only finitely many terms are nonzero, by
+{name}`TauCeti.exists_finset_forall_planckCutoff_eq_zero`. -/
 theorem hasSum_planckPiece (δ m : ℝ) (a : ℝ → E → F) (h : ℝ) (ξ : E) :
     HasSum (fun p : ℕ × (Fin (finrank ℝ E) → ℤ) ↦
       (1 + ‖planckCenter δ p h‖ ^ 2) ^ (m / 2) • planckPiece δ m a p h ξ) (a h ξ) := by
@@ -490,9 +516,11 @@ theorem hasSum_planckPiece (δ m : ℝ) (a : ℝ → E → F) (h : ℝ) (ξ : E)
       mul_inv_cancel₀ (by positivity), one_mul]
   · rw [one_smul]
 
-/-- **Order exchange for the Planck pieces.** For `0 ≤ δ` and parameters in `(0, 1]`, the seminorm
-of degree `i` of the piece `a_p = ⟨ω_p⟩ ^ (-m) χ_p a` in `S^0_δ` is at most `2 ^ |m|` times that of
-`χ_p a` in `S^m_δ`, because `⟨ξ⟩` and `⟨ω_p⟩` are comparable on the support of `χ_p`. -/
+/-- *Order exchange for the Planck pieces.* For $`0 \le \delta` and parameters in $`(0, 1]`, the
+seminorm of degree {lean}`i` of the piece $`a_p = \langle\omega_p\rangle^{-m} \chi_p a` in
+$`S^0_{\delta}` is at most {lean}`(2 : ℝ) ^ |m|` times that of $`\chi_p a` in $`S^m_{\delta}`,
+because $`\langle\xi\rangle` and $`\langle\omega_p\rangle` are comparable on the support of
+$`\chi_p`. -/
 theorem semiclassicalSymbolSeminorm_planckPiece_le {δ m : ℝ} (hδ : 0 ≤ δ) {I : Set ℝ}
     (hI : I ⊆ Ioc 0 1) {i : ℕ} {a : ℝ → E → F} (ha : ∀ h ∈ I, ContDiff ℝ i (a h))
     (p : ℕ × (Fin (finrank ℝ E) → ℤ)) :
@@ -525,11 +553,11 @@ theorem semiclassicalSymbolSeminorm_planckPiece_le {δ m : ℝ} (hδ : 0 ≤ δ)
         exact ofReal_mul_symbolSeminorm_le_semiclassicalSymbolSeminorm
           (a := fun h ξ ↦ planckCutoff δ p h ξ • a h ξ) hh
 
-/-- **The Planck pieces are uniformly in `S^0_δ`.** For every order `m` and degree `i` there is a
-constant `C`, independent of `δ`, `I`, `a` and `p`, such that for every type `δ ≥ 0`, every set
-`I` of parameters in `(0, 1]`, every family `a` of `C^i` maps and every index `p`, the seminorm
-of degree `i` of the piece `a_p` in `S^0_δ` is at most `C` times the sum of the seminorms of
-degrees `≤ i` of `a` in `S^m_δ`. -/
+/-- *The Planck pieces are uniformly in $`S^0_{\delta}`.* For every order {lean}`m` and degree
+{lean}`i` there is a constant $`C`, independent of $`\delta`, $`I`, $`a` and $`p`, such that for
+every type $`\delta \ge 0`, every set $`I` of parameters in $`(0, 1]`, every family $`a` of $`C^i`
+maps and every index $`p`, the seminorm of degree {lean}`i` of the piece $`a_p` in $`S^0_{\delta}`
+is at most $`C` times the sum of the seminorms of degrees $`\le i` of $`a` in $`S^m_{\delta}`. -/
 theorem exists_semiclassicalSymbolSeminorm_planckPiece_le (m : ℝ) (i : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ ⦃δ : ℝ⦄, 0 ≤ δ → ∀ ⦃I : Set ℝ⦄, I ⊆ Ioc 0 1 → ∀ (a : ℝ → E → F),
       (∀ h ∈ I, ContDiff ℝ i (a h)) → ∀ p : ℕ × (Fin (finrank ℝ E) → ℤ),
@@ -573,9 +601,9 @@ theorem exists_semiclassicalSymbolSeminorm_planckPiece_le (m : ℝ) (i : ℕ) :
           ENNReal.ofReal_sum_of_nonneg fun l _ ↦ mul_nonneg (Nat.cast_nonneg _) (hCχ0 l)]
         simp_rw [ENNReal.ofReal_mul (Nat.cast_nonneg _), ENNReal.ofReal_natCast]
 
-/-- For `0 ≤ δ` and parameters in `(0, 1]`, each Planck piece of a family in `S^m_δ` lies in
-`S^0_δ`; its seminorms are bounded independently of the index by
-`TauCeti.exists_semiclassicalSymbolSeminorm_planckPiece_le`. -/
+/-- For $`0 \le \delta` and parameters in $`(0, 1]`, each Planck piece of a family in
+$`S^m_{\delta}` lies in $`S^0_{\delta}`; its seminorms are bounded independently of the index by
+{name}`TauCeti.exists_semiclassicalSymbolSeminorm_planckPiece_le`. -/
 theorem IsSemiclassicalSymbol.planckPiece {δ m : ℝ} {I : Set ℝ} {a : ℝ → E → F}
     (ha : IsSemiclassicalSymbol I δ m a) (hδ : 0 ≤ δ) (hI : I ⊆ Ioc 0 1)
     (p : ℕ × (Fin (finrank ℝ E) → ℤ)) :

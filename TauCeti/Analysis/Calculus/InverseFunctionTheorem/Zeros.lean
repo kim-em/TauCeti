@@ -14,118 +14,125 @@ import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Data.Set.Card
 import TauCeti.Data.Set.Pairwise
 import TauCeti.Logic.Equiv.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Persistence and count of nondegenerate zeros
 
 This file proves the stability of nondegenerate zeros, and of their number in a compact set, in
-two settings: under a single `C¹`-small perturbation, quantitatively, and along families of maps
-converging in `C¹` along a filter.
+two settings: under a single $`C^1`-small perturbation, quantitatively, and along families of maps
+converging in $`C^1` along a filter.
 
-## `C¹`-small perturbations
+## $`C^1`-small perturbations
 
-Let `f : E → F` be a map between Banach spaces and `K ⊆ E` compact. Call a zero `x` of `f` in `K`
-*nondegenerate* if `x` is an interior point of `K` and the derivative of `f` at `x` is invertible.
-If every zero of a map continuous on `K` has invertible derivative, there are only finitely many
-zeros in `K` (`IsCompact.finite_inter_preimage_of_isInvertible_fderiv`). If `f` is continuous on
-`K`, all its zeros in `K` are nondegenerate and its derivative is continuous at each of them, then
-these zeros persist under perturbations that are small in `C¹` on `K`: every such perturbation `g`
-again has only nondegenerate zeros in `K`, and they correspond bijectively to those of `f`, each
-moving by an arbitrarily small distance. In particular the number of zeros in `K` does not change.
+Let $`f : E \to F` be a map between Banach spaces and $`K \subseteq E` compact. Call a zero $`x` of
+$`f` in $`K` _nondegenerate_ if $`x` is an interior point of $`K` and the derivative of $`f` at $`x`
+is invertible. If every zero of a map continuous on $`K` has invertible derivative, there are only
+finitely many zeros in $`K` ({name}`IsCompact.finite_inter_preimage_of_isInvertible_fderiv`). If
+$`f` is continuous on $`K`, all its zeros in $`K` are nondegenerate and its derivative is continuous
+at each of them, then these zeros persist under perturbations that are small in $`C^1` on $`K`:
+every such perturbation $`g` again has only nondegenerate zeros in $`K`, and they correspond
+bijectively to those of $`f`, each moving by an arbitrarily small distance. In particular the number
+of zeros in $`K` does not change.
 
-This is how a count of transverse intersection points is shown to be locally constant along a
-family of maps. For instance, near an intersection point of a map `u` with a codimension-two
-submanifold `D` cut out near that point as `{φ = 0}` by a submersion `φ`, the nearby intersection
-points of `u` with `D` are the zeros of `φ ∘ u`, and transversality of `u` to `D` makes them
-nondegenerate. For a continuous family of maps whose derivatives also vary continuously, the
-number of nondegenerate zeros in `K` is locally constant in the parameter, hence constant over a
-connected parameter space, as long as every member of the family has only nondegenerate zeros in
-`K`.
+This is how a count of transverse intersection points is shown to be locally constant along a family
+of maps. For instance, near an intersection point of a map $`u` with a codimension-two submanifold
+$`D` cut out near that point as $`\{\varphi = 0\}` by a submersion $`\varphi`, the nearby
+intersection points of $`u` with $`D` are the zeros of $`\varphi \circ u`, and transversality of
+$`u` to $`D` makes them nondegenerate. For a continuous family of maps whose derivatives also vary
+continuously, the number of nondegenerate zeros in $`K` is locally constant in the parameter, hence
+constant over a connected parameter space, as long as every member of the family has only
+nondegenerate zeros in $`K`.
 
 The local step is a quantitative inverse function theorem
-(`ContinuousLinearMap.IsInvertible.exists_eq_zero_perturbation`, applied to `D := fderiv 𝕜 f`):
-near a point where the derivative of `f` is continuous and invertible, a map whose derivative
-stays close to that of `f` on a small closed ball, and which is small at the centre, has exactly
-one zero in the ball, and that zero is nondegenerate, at distance from the centre linearly
-controlled by the value there. It rests on Mathlib's local surjectivity and injectivity of maps
-approximating a linear equivalence, through
-`ApproximatesLinearOn.exists_eq_zero_of_two_mul_norm_le`. The persistence of a nondegenerate
-critical point, `TauCeti.IsNondegenerateCriticalPoint.exists_criticalPoint_perturbation`, is the
-case `D := fderiv ℝ (fderiv ℝ h)`. Away from the zeros of `f`, the norm of `f` is bounded below on
-the compact remainder of `K`, so a uniformly close `g` has no zeros there.
+({name}`ContinuousLinearMap.IsInvertible.exists_eq_zero_perturbation`, applied to
+$`D := \operatorname{fderiv}(\mathbb{k}, f)`): near a point where the derivative of $`f` is
+continuous and invertible, a map whose derivative stays close to that of $`f` on a small closed
+ball, and which is small at the centre, has exactly one zero in the ball, and that zero is
+nondegenerate, at distance from the centre linearly controlled by the value there. It rests on
+Mathlib's local surjectivity and injectivity of maps approximating a linear equivalence, through
+{name}`ApproximatesLinearOn.exists_eq_zero_of_two_mul_norm_le`. The persistence of a nondegenerate
+critical point,
+{name (scope := "TauCeti.Analysis.Calculus.Morse.Persistence")}`TauCeti.IsNondegenerateCriticalPoint.exists_criticalPoint_perturbation`,
+is the case $`D := \operatorname{fderiv}(\mathbb{R}, \operatorname{fderiv}(\mathbb{R}, h))`. Away
+from the zeros of $`f`, the norm of $`f` is bounded below on the compact remainder of $`K`, so a
+uniformly close $`g` has no zeros there.
 
 ## Converging families
 
-A solution `x₀` of `Φ₀ x = y` for a `C¹` map `Φ₀ : E → F` is *nondegenerate* when the derivative
-`D Φ₀ (x₀)` is invertible; the main case is a nondegenerate zero, `y = 0`. Nondegenerate solutions
-are stable: if `Φ i → Φ₀` in `C¹` along a filter `l`, every map `Φ i` close enough to the limit
-has exactly one solution of `Φ i x = y` near `x₀`, this solution is again nondegenerate, and it
-converges to `x₀` along `l`
-(`TauCeti.exists_tendsto_inter_preimage_singleton_eq_singleton_of_tendstoContDiffAt`). This is the
-inverse function theorem for converging families
-(`TauCeti.exists_openPartialHomeomorph_tendstoContDiffAt_symm`) applied at the value `y`: the maps
-`Φ i` restrict to partial homeomorphisms with one common source around `x₀` whose targets all
-contain one neighbourhood of `y`, and their inverses converge.
+A solution $`x_0` of $`\Phi_0 x = y` for a $`C^1` map $`\Phi_0 : E \to F` is _nondegenerate_ when
+the derivative $`D \Phi_0 (x_0)` is invertible; the main case is a nondegenerate zero, $`y = 0`.
+Nondegenerate solutions are stable: if $`\Phi i \to \Phi_0` in $`C^1` along a filter $`l`, every map
+$`\Phi i` close enough to the limit has exactly one solution of $`\Phi i x = y` near $`x_0`, this
+solution is again nondegenerate, and it converges to $`x_0` along $`l`
+({forward}`TauCeti.exists_tendsto_inter_preimage_singleton_eq_singleton_of_tendstoContDiffAt`). This
+is the inverse function theorem for converging families
+({name}`TauCeti.exists_openPartialHomeomorph_tendstoContDiffAt_symm`) applied at the value $`y`: the
+maps $`\Phi i` restrict to partial homeomorphisms with one common source around $`x_0` whose targets
+all contain one neighbourhood of $`y`, and their inverses converge.
 
-On a compact set `K` whose solutions of `Φ₀ x = y` are all nondegenerate and lie in the interior of
-`K`, these solutions are moreover isolated, hence finitely many
-(`IsCompact.finite_inter_preimage_of_isInvertible_fderiv`), and they persist as a
-whole: eventually along `l` the solutions of `Φ i x = y` in `K` are in bijection with those of
-`Φ₀ x = y`, through a bijection under which each perturbed solution converges along `l` to the
-solution of `Φ₀ x = y` it comes from, and they are all nondegenerate
-(`TauCeti.exists_tendsto_bijOn_inter_preimage_singleton_of_tendstoContDiffAt`). Away from the
-solutions for `Φ₀`, the maps `Φ i` do not take the value `y` on `K` for `i` close to the limit, by
-compactness of `K` and continuous convergence of the values
-(`IsCompact.eventually_forall_mem_of_tendsto_prod_nhds`). In particular the number of solutions in
-`K` is eventually constant
-(`TauCeti.eventually_ncard_inter_preimage_singleton_eq_of_tendstoContDiffAt`). The hypothesis that
-the solutions for `Φ₀` lie in the interior of `K` cannot be dropped: solutions for nearby maps may
-leave `K` through its boundary.
+On a compact set $`K` whose solutions of $`\Phi_0 x = y` are all nondegenerate and lie in the
+interior of $`K`, these solutions are moreover isolated, hence finitely many
+({name}`IsCompact.finite_inter_preimage_of_isInvertible_fderiv`), and they persist as a whole:
+eventually along $`l` the solutions of $`\Phi i x = y` in $`K` are in bijection with those of
+$`\Phi_0 x = y`, through a bijection under which each perturbed solution converges along $`l` to the
+solution of $`\Phi_0 x = y` it comes from, and they are all nondegenerate
+({forward}`TauCeti.exists_tendsto_bijOn_inter_preimage_singleton_of_tendstoContDiffAt`). Away from
+the solutions for $`\Phi_0`, the maps $`\Phi i` do not take the value $`y` on $`K` for $`i` close to
+the limit, by compactness of $`K` and continuous convergence of the values
+({name}`IsCompact.eventually_forall_mem_of_tendsto_prod_nhds`). In particular the number of
+solutions in $`K` is eventually constant
+({forward}`TauCeti.eventually_ncard_inter_preimage_singleton_eq_of_tendstoContDiffAt`). The
+hypothesis that the solutions for $`\Phi_0` lie in the interior of $`K` cannot be dropped: solutions
+for nearby maps may leave $`K` through its boundary.
 
-A typical application is local, to the transverse preimage `u⁻¹(D)` of a codimension-two
-submanifold `D` under a map `u` of a surface. In a chart where `D = g⁻¹(0)`, the points of `u⁻¹(D)`
-are the zeros of `g ∘ u`, and transverse intersection points are nondegenerate zeros. So in a
-compact set of the chart whose zeros are interior, along a `C¹`-converging family of maps the
-number of these points is eventually constant and they converge to the original intersection
-points. This local count is one ingredient of a stabilization of unstable sphere components by the
-full preimage of a transverse cut; the results here are stated only for maps between Banach spaces
-on a single compact set.
+A typical application is local, to the transverse preimage $`u^{-1}(D)` of a codimension-two
+submanifold $`D` under a map $`u` of a surface. In a chart where $`D = g^{-1}(0)`, the points of
+$`u^{-1}(D)` are the zeros of $`g \circ u`, and transverse intersection points are nondegenerate
+zeros. So in a compact set of the chart whose zeros are interior, along a $`C^1`-converging family
+of maps the number of these points is eventually constant and they converge to the original
+intersection points. This local count is one ingredient of a stabilization of unstable sphere
+components by the full preimage of a transverse cut; the results here are stated only for maps
+between Banach spaces on a single compact set.
 
 ## Main results
 
-* `IsCompact.exists_pos_forall_exists_equiv_sep_eq_zero`: a `C¹`-small perturbation of `f` on `K`
-  has only nondegenerate zeros in `K`, in a bijection with those of `f` moving each by at most
-  any prescribed `ε > 0`.
-* `IsCompact.exists_pos_forall_ncard_sep_eq_zero_eq`: hence it has as many zeros in `K` as `f`.
-* `IsCompact.eventually_exists_equiv_sep_eq_zero`: along a family of maps continuous together
-  with their derivatives, near a member with only nondegenerate zeros in `K` the zeros of the
-  nearby members are nondegenerate and in a bijection with those of that member moving each by at
-  most any prescribed `ε > 0`.
-* `IsCompact.eventually_ncard_sep_eq_zero_eq`: hence the number of zeros in `K` is locally
+* {forward}`IsCompact.exists_pos_forall_exists_equiv_sep_eq_zero`: a $`C^1`-small perturbation of
+  $`f` on $`K` has only nondegenerate zeros in $`K`, in a bijection with those of $`f` moving each
+  by at most any prescribed $`\varepsilon > 0`.
+* {forward}`IsCompact.exists_pos_forall_ncard_sep_eq_zero_eq`: hence it has as many zeros in $`K` as
+  $`f`.
+* {forward}`IsCompact.eventually_exists_equiv_sep_eq_zero`: along a family of maps continuous
+  together with their derivatives, near a member with only nondegenerate zeros in $`K` the zeros of
+  the nearby members are nondegenerate and in a bijection with those of that member moving each by
+  at most any prescribed $`\varepsilon > 0`.
+* {forward}`IsCompact.eventually_ncard_sep_eq_zero_eq`: hence the number of zeros in $`K` is locally
   constant near such a member.
-* `IsCompact.ncard_sep_eq_zero_eq_of_isPreconnected`: it is constant over a preconnected set of
-  parameters at which all zeros in `K` are nondegenerate.
-* `IsCompact.eventually_encard_inter_preimage_singleton_eq`: for `f` continuous on `K`, the number
-  of solutions of `f x = v` in a part `S` of `K` is locally constant in `v` near a level `y`,
-  provided `f` is strictly differentiable with invertible derivative at each solution of `f x = y`
-  in `S`, and `S` contains or misses a neighbourhood of each solution in `K`.
-* `IsCompact.eventually_encard_sep_eq_and_mem_eq`: the same for the solutions `x` in `K` whose mark
-  `g x` lies in a set `B`, for a mark `g` continuous on `K` that takes no solution of `f x = y` in
-  `K` to the frontier of `B`.
-* `TauCeti.exists_tendsto_inter_preimage_singleton_eq_singleton_of_tendstoContDiffAt`: a
+* {forward}`IsCompact.ncard_sep_eq_zero_eq_of_isPreconnected`: it is constant over a preconnected
+  set of parameters at which all zeros in $`K` are nondegenerate.
+* {forward}`IsCompact.eventually_encard_inter_preimage_singleton_eq`: for $`f` continuous on $`K`,
+  the number of solutions of $`f(x) = v` in a part $`S` of $`K` is locally constant in $`v` near a
+  level $`y`, provided $`f` is strictly differentiable with invertible derivative at each solution
+  of $`f(x) = y` in $`S`, and $`S` contains or misses a neighbourhood of each solution in $`K`.
+* {forward}`IsCompact.eventually_encard_sep_eq_and_mem_eq`: the same for the solutions $`x` in $`K`
+  whose mark $`g(x)` lies in a set $`B`, for a mark $`g` continuous on $`K` that takes no solution
+  of $`f(x) = y` in $`K` to the frontier of $`B`.
+* {forward}`TauCeti.exists_tendsto_inter_preimage_singleton_eq_singleton_of_tendstoContDiffAt`: a
   nondegenerate solution persists, uniquely near the original solution, and converges to it
-  along `l`.
-* `TauCeti.exists_tendsto_bijOn_inter_preimage_singleton_of_tendstoContDiffAt`: the solutions in a
-  compact set persist as a whole.
-* `TauCeti.eventually_ncard_inter_preimage_singleton_eq_of_tendstoContDiffAt`: the number of
-  solutions in a compact set is eventually constant.
+  along $`l`.
+* {forward}`TauCeti.exists_tendsto_bijOn_inter_preimage_singleton_of_tendstoContDiffAt`: the
+  solutions in a compact set persist as a whole.
+* {forward}`TauCeti.eventually_ncard_inter_preimage_singleton_eq_of_tendstoContDiffAt`: the number
+  of solutions in a compact set is eventually constant.
 
 ## References
 
-* V. Guillemin and A. Pollack, *Differential topology*, Prentice-Hall, 1974, Chapter 1, §6
+* V. Guillemin and A. Pollack, _Differential topology_, Prentice-Hall, 1974, Chapter 1, §6
   (stability of transversality) and Chapter 2, §4 (intersection numbers mod 2 are invariant under
   homotopy).
-* J. Milnor, *Topology from the differentiable viewpoint*, University Press of Virginia, 1965,
+* J. Milnor, _Topology from the differentiable viewpoint_, University Press of Virginia, 1965,
   §1 (the number of preimages of a regular value is locally constant).
 * K. Cieliebak and K. Mohnke, *Symplectic hypersurfaces and transversality in Gromov–Witten
   theory*, J. Symplectic Geom. 5 (2007), 281–356, Section 6 (stabilization of domains by
@@ -145,9 +152,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜
 
 namespace TauCeti
 
-/-- Around an interior point `z` of `K` at which `fderiv 𝕜 f` is continuous and invertible, small
-closed balls lie in the interior of `K` and carry the conclusion of
-`ContinuousLinearMap.IsInvertible.exists_eq_zero_perturbation` for `D := fderiv 𝕜 f`. -/
+/-- Around an interior point {lean}`z` of {lean}`K` at which {lean}`fderiv 𝕜 f` is continuous and
+invertible, small closed balls lie in the interior of {lean}`K` and carry the conclusion of
+{name}`ContinuousLinearMap.IsInvertible.exists_eq_zero_perturbation` for
+$`D := \operatorname{fderiv}(\mathbb{k}, f)`. -/
 private theorem eventually_closedBall_subset_interior_and_zero_perturbation {z : E}
     (hzK : z ∈ interior K) (hc : ContinuousAt (fderiv 𝕜 f) z)
     (hz : (fderiv 𝕜 f z).IsInvertible) :
@@ -168,9 +176,10 @@ end TauCeti
 namespace IsCompact
 
 omit [IsRCLikeNormedField 𝕜] [CompleteSpace E] in
-/-- The zeros of `g` in `K` once each zero `z` of `f` in `K` has a unique zero `a z` of `g` in the
-ball of radius `r` around it, these balls lie in the interior of `K` and are pairwise disjoint,
-and every zero of `g` in `K` lies in one of them. -/
+/-- The zeros of {lean}`g` in {lean}`K` once each zero $`z` of {lean}`f` in {lean}`K` has a unique
+zero $`a(z)` of {lean}`g` in the ball of radius {lean}`r` around it, these balls lie in the interior
+of {lean}`K` and are pairwise disjoint, and every zero of {lean}`g` in {lean}`K` lies in one of
+them. -/
 private theorem nondegenerate_and_exists_equiv_of_closedBall {g : E → F} {r : ℝ}
     (hsep : ∀ z ∈ {x ∈ K | f x = 0}, ∀ z' ∈ {x ∈ K | f x = 0}, z ≠ z' → r + r < dist z z')
     (hball : ∀ z ∈ {x ∈ K | f x = 0}, closedBall z r ⊆ interior K)
@@ -194,14 +203,16 @@ private theorem nondegenerate_and_exists_equiv_of_closedBall {g : E → F} {r : 
   rw [BijOn.equiv_apply]
   exact mem_closedBall.1 (ha z z.property)
 
-/-- **Nondegenerate zeros persist, in bijection, under `C¹`-small perturbations.**
+/-- *Nondegenerate zeros persist, in bijection, under $`C^1`-small perturbations.*
 
-Let `f` be continuous on the compact set `K`, and let every zero of `f` in `K` be an interior point
-of `K` at which the derivative of `f` is continuous and invertible. Then for every `ε > 0` there
-is `δ > 0` such that every `g` differentiable on `K` with `‖g x - f x‖ ≤ δ` and
-`‖fderiv 𝕜 g x - fderiv 𝕜 f x‖ ≤ δ` on `K` again has only zeros in the interior of `K` at which
-the derivative of `g` is invertible, and there is a bijection between the zeros of `f` and those
-of `g` in `K` moving each zero by at most `ε`. -/
+Let {lean}`f` be continuous on the compact set {lean}`K`, and let every zero of {lean}`f` in
+{lean}`K` be an interior point of {lean}`K` at which the derivative of {lean}`f` is continuous and
+invertible. Then for every $`\varepsilon > 0` there is $`\delta > 0` such that every $`g`
+differentiable on {lean}`K` with $`\|g x - f x\| \le \delta` and
+$`\|\operatorname{fderiv}(\mathbb{k}, g, x) - \operatorname{fderiv}(\mathbb{k}, f, x)\| \le \delta`
+on {lean}`K` again has only zeros in the interior of {lean}`K` at which the derivative of $`g` is
+invertible, and there is a bijection between the zeros of {lean}`f` and those of $`g` in {lean}`K`
+moving each zero by at most {lean}`ε`. -/
 theorem exists_pos_forall_exists_equiv_sep_eq_zero (hK : IsCompact K) (hf : ContinuousOn f K)
     (hz : ∀ x ∈ K, f x = 0 →
       x ∈ interior K ∧ ContinuousAt (fderiv 𝕜 f) x ∧ (fderiv 𝕜 f x).IsInvertible)
@@ -257,10 +268,10 @@ theorem exists_pos_forall_exists_equiv_sep_eq_zero (hK : IsCompact K) (hf : Cont
     (fun z hz z' hz' hne ↦ hrsep (z, z') ⟨hz, hz'⟩ hne) (fun z hz ↦ (hrZ z hz).1) hloc hcover
   exact ⟨hnd, e, fun x ↦ (he x).trans hr.2.le⟩
 
-/-- **The number of nondegenerate zeros is stable under `C¹`-small perturbations.** Under the
-hypotheses of `IsCompact.exists_pos_forall_exists_equiv_sep_eq_zero`, every `g` differentiable on
-`K` and `δ`-close to `f` in `C¹` on `K`, for a suitable `δ > 0`, has as many zeros in `K` as
-`f`. -/
+/-- *The number of nondegenerate zeros is stable under $`C^1`-small perturbations.* Under the
+hypotheses of {name}`IsCompact.exists_pos_forall_exists_equiv_sep_eq_zero`, every $`g`
+differentiable on {lean}`K` and $`\delta`-close to {lean}`f` in $`C^1` on {lean}`K`, for a suitable
+$`\delta > 0`, has as many zeros in {lean}`K` as {lean}`f`. -/
 theorem exists_pos_forall_ncard_sep_eq_zero_eq (hK : IsCompact K) (hf : ContinuousOn f K)
     (hz : ∀ x ∈ K, f x = 0 →
       x ∈ interior K ∧ ContinuousAt (fderiv 𝕜 f) x ∧ (fderiv 𝕜 f x).IsInvertible) :
@@ -274,13 +285,14 @@ theorem exists_pos_forall_ncard_sep_eq_zero_eq (hK : IsCompact K) (hf : Continuo
 
 variable {P : Type*} [TopologicalSpace P] {u : P → E → F} {s : Set P}
 
-/-- **Nondegenerate zeros persist, in bijection, along a continuous family.** Let `u p` be
-differentiable on the compact set `K` for every parameter `p ∈ s`, with `u p x` and
-`fderiv 𝕜 (u p) x` continuous in `(p, x)` on `s ×ˢ K`. If every zero of `u p₀` in `K` is an
-interior point of `K` at which the derivative of `u p₀` is invertible, then for every `ε > 0` and
-every `p ∈ s` near `p₀` the zeros of `u p` in `K` are again interior points of `K` at which the
-derivative of `u p` is invertible, and there is a bijection between the zeros of `u p₀` and those
-of `u p` in `K` moving each zero by at most `ε`. -/
+/-- *Nondegenerate zeros persist, in bijection, along a continuous family.* Let $`u(p)` be
+differentiable on the compact set {lean}`K` for every parameter $`p \in s`, with $`u(p, x)` and
+$`\operatorname{fderiv}(\mathbb{k}, u(p), x)` continuous in $`(p, x)` on {lean}`s ×ˢ K`. If every
+zero of {lean}`u p₀` in {lean}`K` is an interior point of {lean}`K` at which the derivative of
+{lean}`u p₀` is invertible, then for every $`\varepsilon > 0` and every $`p \in s` near {lean}`p₀`
+the zeros of $`u(p)` in {lean}`K` are again interior points of {lean}`K` at which the derivative of
+$`u(p)` is invertible, and there is a bijection between the zeros of {lean}`u p₀` and those of
+$`u(p)` in {lean}`K` moving each zero by at most {lean}`ε`. -/
 theorem eventually_exists_equiv_sep_eq_zero (hK : IsCompact K)
     (hd : ∀ p ∈ s, ∀ x ∈ K, DifferentiableAt 𝕜 (u p) x)
     (hu : ContinuousOn (Function.uncurry u) (s ×ˢ K))
@@ -308,11 +320,12 @@ theorem eventually_exists_equiv_sep_eq_zero (hK : IsCompact K)
   exact h (u p) (hd p hps) (fun x hx ↦ (le_max_left _ _).trans (hpx x hx).le)
     fun x hx ↦ (le_max_right _ _).trans (hpx x hx).le
 
-/-- **The number of nondegenerate zeros is locally constant along a continuous family.** Let
-`u p` be differentiable on the compact set `K` for every parameter `p ∈ s`, with `u p x` and
-`fderiv 𝕜 (u p) x` continuous in `(p, x)` on `s ×ˢ K`. If every zero of `u p₀` in `K` is an
-interior point of `K` at which the derivative of `u p₀` is invertible, then for `p ∈ s` near `p₀`
-the map `u p` has as many zeros in `K` as `u p₀`. -/
+/-- *The number of nondegenerate zeros is locally constant along a continuous family.* Let $`u(p)`
+be differentiable on the compact set {lean}`K` for every parameter $`p \in s`, with $`u(p, x)` and
+$`\operatorname{fderiv}(\mathbb{k}, u(p), x)` continuous in $`(p, x)` on {lean}`s ×ˢ K`. If every
+zero of {lean}`u p₀` in {lean}`K` is an interior point of {lean}`K` at which the derivative of
+{lean}`u p₀` is invertible, then for $`p \in s` near {lean}`p₀` the map $`u(p)` has as many zeros in
+{lean}`K` as {lean}`u p₀`. -/
 theorem eventually_ncard_sep_eq_zero_eq (hK : IsCompact K)
     (hd : ∀ p ∈ s, ∀ x ∈ K, DifferentiableAt 𝕜 (u p) x)
     (hu : ContinuousOn (Function.uncurry u) (s ×ˢ K))
@@ -323,11 +336,12 @@ theorem eventually_ncard_sep_eq_zero_eq (hK : IsCompact K)
   (hK.eventually_exists_equiv_sep_eq_zero hd hu hu' hp₀ hz one_pos).mono
     fun _ ⟨_, e, _⟩ ↦ (Set.ncard_congr' e).symm
 
-/-- **The number of nondegenerate zeros is constant along a connected family.** Let `u p` be
-differentiable on the compact set `K` for every parameter `p` in a preconnected set `s`, with
-`u p x` and `fderiv 𝕜 (u p) x` continuous in `(p, x)` on `s ×ˢ K`. If for every `p ∈ s` every zero
-of `u p` in `K` is an interior point of `K` at which the derivative of `u p` is invertible, then
-all `u p`, `p ∈ s`, have the same number of zeros in `K`. -/
+/-- *The number of nondegenerate zeros is constant along a connected family.* Let {lean}`u p` be
+differentiable on the compact set {lean}`K` for every parameter {lean}`p` in a preconnected set
+{lean}`s`, with $`u(p, x)` and $`\operatorname{fderiv}(\mathbb{k}, u(p), x)` continuous in $`(p, x)`
+on {lean}`s ×ˢ K`. If for every $`p \in s` every zero of {lean}`u p` in {lean}`K` is an interior
+point of {lean}`K` at which the derivative of {lean}`u p` is invertible, then all {lean}`u p`,
+$`p \in s`, have the same number of zeros in {lean}`K`. -/
 theorem ncard_sep_eq_zero_eq_of_isPreconnected (hK : IsCompact K) (hs : IsPreconnected s)
     (hd : ∀ p ∈ s, ∀ x ∈ K, DifferentiableAt 𝕜 (u p) x)
     (hu : ContinuousOn (Function.uncurry u) (s ×ˢ K))
@@ -354,12 +368,13 @@ variable {𝕜 : Type*} [RCLike 𝕜]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {ι : Type*} {l : Filter ι} {Φ : ι → E → F} {Φ₀ : E → F} {s K : Set E} {y : F}
 
-/-- **Persistence of a nondegenerate solution.** Let `Φ i → Φ₀` in `C¹` at every point of an open
-set `s`, with the maps `Φ i` eventually `C¹` on `s`, and let `x₀ ∈ s` be a solution of
-`Φ₀ x₀ = y` at which `D Φ₀ (x₀)` is invertible. Then there is an open neighbourhood `U ⊆ s` of `x₀`
-in which `x₀` is the only solution of `Φ₀ x = y`, and points `z i` converging to `x₀` along `l`
-such that eventually along `l` the point `z i` is the only solution of `Φ i x = y` in `U`, and
-`D Φ i (z i)` is invertible. -/
+/-- *Persistence of a nondegenerate solution.* Let $`\Phi i \to \Phi_0` in $`C^1` at every point of
+an open set {lean}`s`, with the maps $`\Phi i` eventually $`C^1` on {lean}`s`, and let $`x_0 \in s`
+be a solution of {lean}`Φ₀ x₀ = y` at which $`D \Phi_0 (x_0)` is invertible. Then there is an open
+neighbourhood $`U \subseteq s` of {lean}`x₀` in which {lean}`x₀` is the only solution of
+$`\Phi_0 x = y`, and points $`z(i)` converging to {lean}`x₀` along {lean}`l` such that eventually
+along {lean}`l` the point $`z(i)` is the only solution of $`\Phi i x = y` in $`U`, and
+$`D \Phi i (z(i))` is invertible. -/
 theorem exists_tendsto_inter_preimage_singleton_eq_singleton_of_tendstoContDiffAt {x₀ : E}
     (hs : IsOpen s) (hx₀ : x₀ ∈ s) (hΦ : ∀ᶠ i in l, ContDiffOn 𝕜 1 (Φ i) s)
     (hΦ₀ : ContDiffOn 𝕜 1 Φ₀ s) (hconv : ∀ x ∈ s, TendstoContDiffAt 𝕜 1 Φ Φ₀ l x)
@@ -399,12 +414,14 @@ theorem exists_tendsto_inter_preimage_singleton_eq_singleton_of_tendstoContDiffA
         exact (hsymmc.contDiffAt ((e i).open_target.mem_nhds hyT)).differentiableAt one_ne_zero
       simpa only [hei] using (e i).isInvertible_fderiv hz hd hds
 
-/-- **Persistence of the solutions in a compact set.** Let `Φ i → Φ₀` in `C¹` at every point of an
-open set `s`, with the maps `Φ i` eventually `C¹` on `s`, and let `K ⊆ s` be compact. Suppose that
-every solution of `Φ₀ x = y` in `K` lies in the interior of `K` and is nondegenerate. Then there are
-points `z i x`, converging to `x` along `l` for every solution `x` of `Φ₀ x = y` in `K`, such that
-eventually along `l` the map `x ↦ z i x` is a bijection from the solutions of `Φ₀ x = y` in `K`
-onto the solutions of `Φ i x = y` in `K`, and `D Φ i` is invertible at each of the latter. -/
+/-- *Persistence of the solutions in a compact set.* Let $`\Phi i \to \Phi_0` in $`C^1` at every
+point of an open set {lean}`s`, with the maps $`\Phi i` eventually $`C^1` on {lean}`s`, and let
+$`K \subseteq s` be compact. Suppose that every solution of $`\Phi_0 x = y` in {lean}`K` lies in the
+interior of {lean}`K` and is nondegenerate. Then there are points $`z(i, x)`, converging to $`x`
+along {lean}`l` for every solution $`x` of $`\Phi_0 x = y` in {lean}`K`, such that eventually along
+{lean}`l` the map $`x \mapsto z i x` is a bijection from the solutions of $`\Phi_0 x = y` in
+{lean}`K` onto the solutions of $`\Phi i x = y` in {lean}`K`, and $`D \Phi i` is invertible at each
+of the latter. -/
 theorem exists_tendsto_bijOn_inter_preimage_singleton_of_tendstoContDiffAt (hs : IsOpen s)
     (hK : IsCompact K) (hKs : K ⊆ s) (hΦ : ∀ᶠ i in l, ContDiffOn 𝕜 1 (Φ i) s)
     (hΦ₀ : ContDiffOn 𝕜 1 Φ₀ s) (hconv : ∀ x ∈ s, TendstoContDiffAt 𝕜 1 Φ Φ₀ l x)
@@ -458,9 +475,9 @@ theorem exists_tendsto_bijOn_inter_preimage_singleton_of_tendstoContDiffAt (hs :
   obtain ⟨x, hx, rfl⟩ := hbij.surjOn hy'
   exact (hall x hx).2
 
-/-- **The number of solutions in a compact set is eventually constant.** Under the hypotheses of
-`TauCeti.exists_tendsto_bijOn_inter_preimage_singleton_of_tendstoContDiffAt`, eventually along `l`
-the equation `Φ i x = y` has as many solutions in `K` as `Φ₀ x = y`. -/
+/-- *The number of solutions in a compact set is eventually constant.* Under the hypotheses of
+{name}`TauCeti.exists_tendsto_bijOn_inter_preimage_singleton_of_tendstoContDiffAt`, eventually along
+{lean}`l` the equation $`\Phi i x = y` has as many solutions in {lean}`K` as $`\Phi_0 x = y`. -/
 theorem eventually_ncard_inter_preimage_singleton_eq_of_tendstoContDiffAt (hs : IsOpen s)
     (hK : IsCompact K) (hKs : K ⊆ s) (hΦ : ∀ᶠ i in l, ContDiffOn 𝕜 1 (Φ i) s)
     (hΦ₀ : ContDiffOn 𝕜 1 Φ₀ s) (hconv : ∀ x ∈ s, TendstoContDiffAt 𝕜 1 Φ Φ₀ l x)
@@ -487,13 +504,12 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 namespace IsCompact
 
-/-- **The number of preimages in a marked part of a compact set is locally constant near a regular
-level.**
-Let `f` be continuous on the compact set `K` and let `S ⊆ K`. Suppose that every solution `x` of
-`f x = y` in `K` is either an interior point of `S` or an interior point of its complement, and
-that at the solutions in `S` the map `f` is strictly differentiable with invertible derivative.
-Then for `v` near `y` the equation `f x = v` has as many solutions in `S` as `f x = y`, counted
-in `ℕ∞`. -/
+/-- *The number of preimages in a marked part of a compact set is locally constant near a regular
+level.* Let {lean}`f` be continuous on the compact set {lean}`K` and let $`S \subseteq K`. Suppose
+that every solution $`x` of $`f(x) = y` in {lean}`K` is either an interior point of {lean}`S` or an
+interior point of its complement, and that at the solutions in {lean}`S` the map {lean}`f` is
+strictly differentiable with invertible derivative. Then for $`v` near {lean}`y` the equation
+$`f(x) = v` has as many solutions in {lean}`S` as $`f(x) = y`, counted in {lean}`ℕ∞`. -/
 theorem eventually_encard_inter_preimage_singleton_eq (hK : IsCompact K) (hf : ContinuousOn f K)
     (hSK : S ⊆ K) (hS : ∀ x ∈ K ∩ f ⁻¹' {y}, S ∈ 𝓝 x ∨ Sᶜ ∈ 𝓝 x)
     (hd : ∀ x ∈ S ∩ f ⁻¹' {y},
@@ -548,12 +564,13 @@ theorem eventually_encard_inter_preimage_singleton_eq (hK : IsCompact K) (hf : C
   simpa only [mem_iUnion, exists_prop] using
     (hNU ⟨hSK htS, mem_preimage.2 (htv ▸ hvN)⟩).resolve_left fun hi ↦ interior_subset hi htS
 
-/-- **The number of marked solutions is locally constant near a regular level.** Let `f` and the
-mark `g` be continuous on the compact set `K`, and let `B` be a set of marks. Suppose that no
-solution `x` of `f x = y` in `K` has its mark `g x` on the frontier of `B`, and that every solution
-with mark in `B` is an interior point of `K` at which `f` is strictly differentiable with
-invertible derivative. Then for `v` near `y` the equation `f x = v` has as many solutions in `K`
-with mark in `B` as `f x = y`, counted in `ℕ∞`. -/
+/-- *The number of marked solutions is locally constant near a regular level.* Let {lean}`f` and the
+mark {lean}`g` be continuous on the compact set {lean}`K`, and let {lean}`B` be a set of marks.
+Suppose that no solution $`x` of $`f(x) = y` in {lean}`K` has its mark $`g(x)` on the frontier of
+{lean}`B`, and that every solution with mark in {lean}`B` is an interior point of {lean}`K` at which
+{lean}`f` is strictly differentiable with invertible derivative. Then for $`v` near {lean}`y` the
+equation $`f(x) = v` has as many solutions in {lean}`K` with mark in {lean}`B` as $`f(x) = y`,
+counted in {lean}`ℕ∞`. -/
 theorem eventually_encard_sep_eq_and_mem_eq {Y : Type*} [TopologicalSpace Y] {g : E → Y}
     {B : Set Y} (hK : IsCompact K) (hf : ContinuousOn f K) (hg : ContinuousOn g K)
     (hfr : ∀ x ∈ K, f x = y → g x ∉ frontier B)

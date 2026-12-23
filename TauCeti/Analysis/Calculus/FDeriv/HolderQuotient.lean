@@ -8,18 +8,22 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder quotients of a differentiable map at a point
 
-For `α < 1`, the `α`-Hölder difference quotients `dist (f x) (f x₀) / dist x x₀ ^ α` of a map `f`
-differentiable at `x₀` tend to `0` as `x → x₀`: since `dist (f x) (f x₀)` is `O(dist x x₀)` near
-`x₀`, they are `O(dist x x₀ ^ (1 - α))`.
+For $`\alpha < 1`, the $`\alpha`-Hölder difference quotients
+$`\operatorname{dist}(f(x), f(x_0)) / \operatorname{dist}(x, x_0)^{\alpha}` of a map $`f`
+differentiable at $`x_0` tend to $`0` as $`x \to x_0`: since $`\operatorname{dist}(f(x), f(x_0))` is
+$`O(\operatorname{dist} x x_0)` near $`x_0`, they are $`O(\operatorname{dist} x x_0^{1 - \alpha})`.
 
 ## Main results
 
-* `DifferentiableAt.tendsto_dist_div_rpow_nhdsNE`: the `α`-Hölder quotients at `x₀` of a map
-  differentiable at `x₀` tend to `0`, for `α < 1`.
+* {forward}`DifferentiableAt.tendsto_dist_div_rpow_nhdsNE`: the $`\alpha`-Hölder quotients at $`x_0`
+  of a map differentiable at $`x_0` tend to $`0`, for $`\alpha < 1`.
 -/
 
 public section
@@ -27,8 +31,8 @@ public section
 open Filter
 open scoped NNReal Topology
 
-/-- For `α < 1`, the `α`-Hölder difference quotients at `x₀` of a function differentiable at `x₀`
-tend to `0`: they are `O(dist x x₀ ^ (1 - α))`. -/
+/-- For $`\alpha < 1`, the {lean}`α`-Hölder difference quotients at {lean}`x₀` of a function
+differentiable at {lean}`x₀` tend to $`0`: they are $`O(\operatorname{dist} x x_0^{1 - \alpha})`. -/
 theorem DifferentiableAt.tendsto_dist_div_rpow_nhdsNE {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     {f : E → F} {x₀ : E} {α : ℝ≥0} (hf : DifferentiableAt 𝕜 f x₀) (hα : α < 1) :

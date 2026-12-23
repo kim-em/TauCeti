@@ -14,42 +14,48 @@ import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.InverseFunctionTheorem.Family
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending local diffeomorphisms to global ones
 
-A map `f` that is `C^k` (`k ≥ 1`) on an open set `U` of a finite-dimensional real normed space
-agrees, near any point `x₀ ∈ U`, with a map `g` that is `C^k` on the whole space and whose
-derivative stays uniformly close to `f'(x₀)`
-(`ContDiffOn.exists_contDiff_eventuallyEq_norm_fderiv_sub_le`). The map `g` is the affine
-approximation of `f` at `x₀` plus the deviation `f(x) - f(x₀) - f'(x₀)(x - x₀)` multiplied by a
-cutoff supported in a ball of radius `r` around `x₀`. On that ball the deviation has derivative at
-most `δ` and size at most `δ r`, while the cutoff has derivative at most a multiple of `r⁻¹`, so
-both terms of the derivative of the product are at most a multiple of `δ`, whatever `r` is.
+A map $`f` that is $`C^k` ($`k \ge 1`) on an open set $`U` of a finite-dimensional real normed space
+agrees, near any point $`x_0 \in U`, with a map $`g` that is $`C^k` on the whole space and whose
+derivative stays uniformly close to $`f'(x_0)`
+({forward}`ContDiffOn.exists_contDiff_eventuallyEq_norm_fderiv_sub_le`). The map $`g` is the affine
+approximation of $`f` at $`x_0` plus the deviation $`f(x) - f(x_0) - f'(x_0)(x - x_0)` multiplied by
+a cutoff supported in a ball of radius $`r` around $`x_0`. On that ball the deviation has derivative
+at most $`\delta` and size at most $`\delta r`, while the cutoff has derivative at most a multiple
+of $`r^{-1}`, so both terms of the derivative of the product are at most a multiple of $`\delta`,
+whatever $`r` is.
 
-When `f'(x₀)` is invertible and the derivative of `g` stays within `‖f'(x₀)⁻¹‖⁻¹ / 2` of it, `g`
-approximates the linear equivalence `f'(x₀)` on the whole space, so it is a homeomorphism
-(`ContDiffOn.exists_homeomorph_eventuallyEq_nnNorm_fderiv_sub_le`). Its derivatives and its averaged
-derivatives `hadamardFactor` are then all invertible, so an open partial homeomorphism that is `C^k`
-with `C^k` inverse agrees near each point of its source with such a global homeomorphism
-(`OpenPartialHomeomorph.exists_eqOn_homeomorph_isUnit_hadamardFactor`). This replaces a local
-diffeomorphism near a point by a global diffeomorphism all of whose derivatives are invertible, for
-instance to apply a change of variables stated for diffeomorphisms of the whole space to the
-transition maps of the charts of a manifold.
+When $`f'(x_0)` is invertible and the derivative of $`g` stays within $`\|f'(x_0)^{-1}\|^{-1} / 2`
+of it, $`g` approximates the linear equivalence $`f'(x_0)` on the whole space, so it is a
+homeomorphism ({forward}`ContDiffOn.exists_homeomorph_eventuallyEq_nnNorm_fderiv_sub_le`). Its
+derivatives and its averaged derivatives {name}`hadamardFactor` are then all invertible, so an open
+partial homeomorphism that is $`C^k` with $`C^k` inverse agrees near each point of its source with
+such a global homeomorphism
+({forward}`OpenPartialHomeomorph.exists_eqOn_homeomorph_isUnit_hadamardFactor`). This replaces a
+local diffeomorphism near a point by a global diffeomorphism all of whose derivatives are
+invertible, for instance to apply a change of variables stated for diffeomorphisms of the whole
+space to the transition maps of the charts of a manifold.
 
-The same construction applies to a family `f (·, p)` of maps that is `C^k` jointly in the point
-and a parameter `p` in a finite-dimensional space: near `(x₀, p₀)` it agrees with a family of
-homeomorphisms `g p`, `C^k` jointly in `(x, p)`, whose derivatives all stay within
-`‖A⁻¹‖⁻¹ / 2` of the partial derivative `A` of `f (·, p₀)` at `x₀`
-(`ContDiffOn.exists_homeomorph_family_eventuallyEq_nnNorm_fderiv_sub_le`). Their inverses are
-jointly continuous, since maps approximating one linear equivalence are uniformly antilipschitz
-(`Continuous.symm_of_forall_approximatesLinearOn`). This reads families of local changes of
+The same construction applies to a family $`f (\cdot, p)` of maps that is $`C^k` jointly in the
+point and a parameter $`p` in a finite-dimensional space: near $`(x_0, p_0)` it agrees with a family
+of homeomorphisms $`g(p)`, $`C^k` jointly in $`(x, p)`, whose derivatives all stay within
+$`\|A^{-1}\|^{-1} / 2` of the partial derivative $`A` of $`f (\cdot, p_0)` at $`x_0`
+({forward}`ContDiffOn.exists_homeomorph_family_eventuallyEq_nnNorm_fderiv_sub_le`). Their inverses
+are jointly continuous, since maps approximating one linear equivalence are uniformly antilipschitz
+({name}`Continuous.symm_of_forall_approximatesLinearOn`). This reads families of local changes of
 coordinates, such as the chart transition maps of a smooth group action, as families of global
 diffeomorphisms.
 
 Mathlib's
-`ApproximatesLinearOn.exists_homeomorph_extension` extends a map approximating a linear equivalence
-to a homeomorphism by a Lipschitz extension; the cutoff construction here keeps the extension `C^k`.
+{name (scope := "Mathlib.Analysis.Calculus.InverseFunctionTheorem.FiniteDimensional")}`ApproximatesLinearOn.exists_homeomorph_extension`
+extends a map approximating a linear equivalence to a homeomorphism by a Lipschitz extension; the
+cutoff construction here keeps the extension $`C^k`.
 -/
 
 public section
@@ -61,9 +67,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 omit [FiniteDimensional ℝ E] in
-/-- The derivative of `χ • h` for a cutoff `χ` supported in a ball around `x₀`, with values in
-`[0, 1]` and derivative at most `C`, and a map `h` vanishing at `x₀` whose derivative on the ball
-is at most `δ`: on the ball `‖h‖ ≤ δ r`, so the derivative is at most `δ + C δ r`. -/
+/-- The derivative of $`\chi \cdot h` for a cutoff {lean}`χ` supported in a ball around {lean}`x₀`,
+with values in $`[0, 1]` and derivative at most {lean}`C`, and a map {lean}`h` vanishing at
+{lean}`x₀` whose derivative on the ball is at most {lean}`δ`: on the ball $`\|h\| \le \delta r`, so
+the derivative is at most $`\delta + C \delta r`. -/
 private theorem norm_fderiv_smul_le {χ : E → ℝ} {χ' : E → E →L[ℝ] ℝ} {h : E → F}
     {h' : E → E →L[ℝ] F} {x₀ : E} {r δ C : ℝ} (hr : 0 ≤ r) (hδ : 0 ≤ δ) (hC : 0 ≤ C)
     (hχd : ∀ x, HasFDerivAt χ (χ' x) x) (hχ01 : ∀ x, 0 ≤ χ x ∧ χ x ≤ 1) (hχ' : ∀ x, ‖χ' x‖ ≤ C)
@@ -92,9 +99,9 @@ private theorem norm_fderiv_smul_le {χ : E → ℝ} {χ' : E → E →L[ℝ] �
     rw [h0.fderiv_eq, fderiv_zero, Pi.zero_apply, norm_zero]
     positivity
 
-/-- **Extending a map with almost constant derivative near a point.** A map `f` that is `C^k`
-(`k ≥ 1`) on an open set `U` agrees near any point `x₀ ∈ U` with a map `g`, `C^k` on the whole
-space, whose derivative stays within `ε` of `f'(x₀)` everywhere. -/
+/-- *Extending a map with almost constant derivative near a point.* A map {lean}`f` that is $`C^k`
+($`k \ge 1`) on an open set {lean}`U` agrees near any point $`x_0 \in U` with a map $`g`, $`C^k` on
+the whole space, whose derivative stays within {lean}`ε` of $`f'(x_0)` everywhere. -/
 theorem ContDiffOn.exists_contDiff_eventuallyEq_norm_fderiv_sub_le {f : E → F} {U : Set E}
     {k : ℕ∞} (hf : ContDiffOn ℝ k f U) (hU : IsOpen U) (hk : 1 ≤ k) {x₀ : E} (hx₀ : x₀ ∈ U)
     {ε : ℝ} (hε : 0 < ε) :
@@ -146,11 +153,12 @@ theorem ContDiffOn.exists_contDiff_eventuallyEq_norm_fderiv_sub_le {f : E → F}
   simp only [δ]
   field_simp
 
-/-- **A local diffeomorphism agrees near a point with a global homeomorphism.** A map `f : E → F`
-that is `C^k` (`k ≥ 1`) on an open set `U`, with invertible derivative `A` at `x₀ ∈ U`, agrees near
-`x₀` with a homeomorphism `g : E ≃ₜ F` that is `C^k` and whose derivative stays within
-`‖A⁻¹‖⁻¹ / 2` of `A` everywhere. In particular every derivative of `g` is invertible
-(`ContinuousLinearMap.isInvertible_of_norm_sub_le_half`). -/
+/-- *A local diffeomorphism agrees near a point with a global homeomorphism.* A map $`f : E \to F`
+that is $`C^k` ($`k \ge 1`) on an open set {lean}`U`, with invertible derivative {lean}`A` at
+$`x_0 \in U`, agrees near {lean}`x₀` with a homeomorphism $`g` from {lean}`E` to {lean}`F` that is
+$`C^k` and whose derivative stays within $`\|A^{-1}\|^{-1} / 2` of {lean}`A` everywhere. In
+particular every derivative of $`g` is invertible
+({name}`ContinuousLinearMap.isInvertible_of_norm_sub_le_half`). -/
 theorem ContDiffOn.exists_homeomorph_eventuallyEq_nnNorm_fderiv_sub_le {f : E → F} {U : Set E}
     {k : ℕ∞} (hf : ContDiffOn ℝ k f U) (hU : IsOpen U) (hk : 1 ≤ k) {x₀ : E} (hx₀ : x₀ ∈ U)
     {A : E ≃L[ℝ] F} (hA : fderiv ℝ f x₀ = A) :
@@ -172,11 +180,12 @@ theorem ContDiffOn.exists_homeomorph_eventuallyEq_nnNorm_fderiv_sub_le {f : E �
   exact ⟨happrox.toHomeomorph g (.inr (NNReal.half_lt_self (inv_pos.2 hpos).ne')), hg, hgf,
     fun x ↦ by exact_mod_cast hgd x⟩
 
-/-- **A local diffeomorphism agrees near each point with a global diffeomorphism with invertible
-averaged derivatives.** Near each point `x₀` of its source, an open partial homeomorphism `κ` of a
-finite-dimensional real normed space that is `C^k` (`k ≥ 1`) with `C^k` inverse agrees, on an open
-neighbourhood `N` of `x₀` in its source, with a `C^k` homeomorphism `κ'` of the whole space all of
-whose derivatives and Hadamard factors `∫₀¹ Dκ'(y + t (x - y)) dt` are invertible. -/
+/-- *A local diffeomorphism agrees near each point with a global diffeomorphism with invertible
+averaged derivatives.* Near each point {lean}`x₀` of its source, an open partial homeomorphism
+{lean}`κ` of a finite-dimensional real normed space that is $`C^k` ($`k \ge 1`) with $`C^k` inverse
+agrees, on an open neighbourhood $`N` of {lean}`x₀` in its source, with a $`C^k` homeomorphism
+$`\kappa'` of the whole space all of whose derivatives and Hadamard factors
+$`\int_0^1 D\kappa'(y + t (x - y))\, dt` are invertible. -/
 theorem OpenPartialHomeomorph.exists_eqOn_homeomorph_isUnit_hadamardFactor
     (κ : OpenPartialHomeomorph E E) {k : ℕ∞} (hκ : ContDiffOn ℝ k κ κ.source)
     (hκ' : ContDiffOn ℝ k κ.symm κ.target) (hk : 1 ≤ k) {x₀ : E} (hx₀ : x₀ ∈ κ.source) :
@@ -193,16 +202,17 @@ theorem OpenPartialHomeomorph.exists_eqOn_homeomorph_isUnit_hadamardFactor
       hκ'd
   exact ⟨N, hNo, hx₀N, fun y hy ↦ (hN y hy).2, κ', hκ'c, hκ'u, hκ'Φ, fun y hy ↦ (hN y hy).1⟩
 
-/-! ### Families of local diffeomorphisms -/
+/-! ## Families of local diffeomorphisms -/
 
-/-- **A family of local diffeomorphisms agrees near a point with a family of global
-homeomorphisms.** Let `f : E × P → F` be `C^k` (`k ≥ 1`) on an open set `U` of `E × P`, with
-`(x₀, p₀) ∈ U`, such that the partial derivative `A` of `x ↦ f (x, p₀)` at `x₀` is invertible. Then
-`f` agrees near `(x₀, p₀)` with `(x, p) ↦ g p x` for a family of homeomorphisms `g p : E ≃ₜ F` that
-is `C^k` jointly in `(x, p)`, whose inverses are jointly continuous, and whose derivatives stay
-within `‖A⁻¹‖⁻¹ / 2` of `A` everywhere, so that all of them are invertible
-(`ContinuousLinearMap.isInvertible_of_norm_sub_le_half`). This is the parametric form of
-`ContDiffOn.exists_homeomorph_eventuallyEq_nnNorm_fderiv_sub_le`. -/
+/-- *A family of local diffeomorphisms agrees near a point with a family of global homeomorphisms.*
+Let $`f : E \times P \to F` be $`C^k` ($`k \ge 1`) on an open set {lean}`U` of $`E \times P`, with
+$`(x_0, p_0) \in U`, such that the partial derivative {lean}`A` of $`x \mapsto f (x, p_0)` at
+{lean}`x₀` is invertible. Then {lean}`f` agrees near $`(x_0, p_0)` with $`(x, p) \mapsto g p x` for
+a family of homeomorphisms $`g(p)` from {lean}`E` to {lean}`F` that is $`C^k` jointly in $`(x, p)`,
+whose inverses are jointly continuous, and whose derivatives stay within $`\|A^{-1}\|^{-1} / 2` of
+{lean}`A` everywhere, so that all of them are invertible
+({name}`ContinuousLinearMap.isInvertible_of_norm_sub_le_half`). This is the parametric form of
+{name}`ContDiffOn.exists_homeomorph_eventuallyEq_nnNorm_fderiv_sub_le`. -/
 theorem ContDiffOn.exists_homeomorph_family_eventuallyEq_nnNorm_fderiv_sub_le {P : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P] {f : E × P → F}
     {U : Set (E × P)} {k : ℕ∞} (hf : ContDiffOn ℝ k f U) (hU : IsOpen U) (hk : 1 ≤ k) {x₀ : E}
@@ -246,14 +256,15 @@ theorem ContDiffOn.exists_homeomorph_family_eventuallyEq_nnNorm_fderiv_sub_le {P
     (hgG ▸ hG.continuous).symm_of_forall_approximatesLinearOn happrox hc,
     hgG ▸ hGf, hGd'⟩
 
-/-- **A family of local diffeomorphisms agrees near a point with a family of global
-diffeomorphisms with invertible averaged derivatives.** Let `f : E × P → E` be `C^k` (`k ≥ 1`) on
-an open set `U`, with `(x₀, p₀) ∈ U` and an invertible partial derivative of `x ↦ f (x, p₀)` at
-`x₀`. Then there are open neighbourhoods `N` of `x₀` and `O` of `p₀` and a family of
-homeomorphisms `g p` of `E`, `C^k` jointly in `(x, p)` with jointly continuous inverses, such that
-`g p = f (·, p)` on `N` for `p ∈ O`, and all derivatives and Hadamard factors
-`∫₀¹ D(g p)(y + t (x - y)) dt` of every `g p` are invertible. This is the parametric form of
-`OpenPartialHomeomorph.exists_eqOn_homeomorph_isUnit_hadamardFactor`. -/
+/-- *A family of local diffeomorphisms agrees near a point with a family of global diffeomorphisms
+with invertible averaged derivatives.* Let $`f : E \times P \to E` be $`C^k` ($`k \ge 1`) on an open
+set {lean}`U`, with $`(x_0, p_0) \in U` and an invertible partial derivative of
+$`x \mapsto f (x, p_0)` at {lean}`x₀`. Then there are open neighbourhoods $`N` of {lean}`x₀` and
+$`O` of {lean}`p₀` and a family of homeomorphisms $`g(p)` of {lean}`E`, $`C^k` jointly in $`(x, p)`
+with jointly continuous inverses, such that $`g p = f (\cdot, p)` on $`N` for $`p \in O`, and all
+derivatives and Hadamard factors $`\int_0^1 D(g(p))(y + t (x - y))\, dt` of every $`g(p)` are
+invertible. This is the parametric form of
+{name}`OpenPartialHomeomorph.exists_eqOn_homeomorph_isUnit_hadamardFactor`. -/
 theorem ContDiffOn.exists_isOpen_eqOn_homeomorph_family_isUnit_hadamardFactor {P : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P] {f : E × P → E}
     {U : Set (E × P)} {k : ℕ∞} (hf : ContDiffOn ℝ k f U) (hU : IsOpen U) (hk : 1 ≤ k) {x₀ : E}
