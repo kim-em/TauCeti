@@ -14,13 +14,15 @@ import TauCeti.Analysis.Calculus.DSlope.Star
 import TauCeti.Analysis.Complex.Conformal.Reflection.Primitive
 import TauCeti.Analysis.Complex.HasPrimitives.Basic
 
+set_option doc.verso true
+
 /-!
 # Logarithmic Schwarz--Christoffel ends at finite prevertices
 
-A real prevertex with total exponent `-1` represents an end at infinity, not a finite
-polygon vertex. If `C` is its nonzero prevertex coefficient, the normalized primitive has
-local form `C * log (z - p) + H z`, with `H` holomorphic across `p`. In particular the
-primitive escapes to infinity along every approach to `p` through the upper half-plane,
+A real prevertex with total exponent $`-1` represents an end at infinity, not a finite
+polygon vertex. If $`C` is its nonzero prevertex coefficient, the normalized primitive has
+local form $`C \cdot \log(z - p) + H(z)`, with $`H` holomorphic across $`p`. In particular the
+primitive escapes to infinity along every approach to $`p` through the upper half-plane,
 including tangential approaches. The normalized remainder commutes with conjugation,
 which gives a real-symmetric exponential coordinate at the end.
 
@@ -31,8 +33,8 @@ univalence or identify the image domain.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section
@@ -44,10 +46,10 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- At a real prevertex with total exponent `-1`, subtracting the prevertex coefficient times
-`log (z - p)` from the Schwarz--Christoffel primitive gives a holomorphic function across
+/-- At a real prevertex with total exponent $`-1`, subtracting the prevertex coefficient times
+$`\log (z - p)` from the Schwarz--Christoffel primitive gives a holomorphic function across
 that prevertex. The equality holds on an entire upper half-disc, not just along a ray.
-After subtracting its value at `p` and dividing by the coefficient, the holomorphic remainder
+After subtracting its value at {lean}`p` and dividing by the coefficient, the holomorphic remainder
 commutes with conjugation on the full disc. -/
 theorem exists_analyticOnNhd_eq_schwarzChristoffelPrimitive_sub_log_of_sum_eq_neg_one
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) (p : ℝ)
@@ -146,7 +148,7 @@ theorem tendsto_re_schwarzChristoffelPrimitive_div_coefficient_atBot_of_sum_eq_n
     ring
   simp only [hF, add_re, log_re, Function.comp_apply]
 
-/-- **Escape at a logarithmic prevertex.** If the total exponent at a real point is `-1`,
+/-- *Escape at a logarithmic prevertex.* If the total exponent at a real point is $`-1`,
 the Schwarz--Christoffel primitive tends to infinity there through the whole upper half-plane.
 No assumptions on the other exponents or on global injectivity are needed. -/
 theorem tendsto_schwarzChristoffelPrimitive_cobounded_of_prevertex_sum_eq_neg_one

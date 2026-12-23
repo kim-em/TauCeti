@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Complex.Poisson
 import TauCeti.MeasureTheory.Integral.Circle.Average
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Similarity invariance and pointwise estimates for the complex Poisson kernel
@@ -17,14 +20,14 @@ transports formulas between centered unit disks and translated, rescaled disks, 
 Green-kernel boundary derivative formula.
 
 The file also collects elementary pointwise facts about the kernel: continuity away from the pole,
-nonnegativity when the pole is no farther from the center than the evaluation point (so for poles
-in the disk and evaluation points on its boundary circle), the far-field bound on the circle
-that drives recovery of boundary values by the Poisson integral, and, on the unit circle, its
-expression `(1 - w * conj z)⁻¹ + (1 - conj w * z)⁻¹ - 1` through Cauchy–Szegő kernels,
-together with positivity of the real part of the Herglotz–Riesz kernel integral of nonnegative
-data inside the disk (`CircleIntegrable.re_circleAverage_herglotzRieszKernel_smul_nonneg`) and its
-derivative on a circle of arbitrary center `c`
-(`CircleIntegrable.hasDerivAt_circleAverage_herglotzRieszKernel_smul`).
+nonnegativity when the pole is no farther from the center than the evaluation point (so for poles in
+the disk and evaluation points on its boundary circle), the far-field bound on the circle that
+drives recovery of boundary values by the Poisson integral, and, on the unit circle, its expression
+$`(1 - w \overline{z})^{-1} + (1 - \overline{w} z)^{-1} - 1` through Cauchy–Szegő kernels, together
+with positivity of the real part of the Herglotz–Riesz kernel integral of nonnegative data inside
+the disk ({forward}`CircleIntegrable.re_circleAverage_herglotzRieszKernel_smul_nonneg`) and its
+derivative on a circle of arbitrary center $`c`
+({forward}`CircleIntegrable.hasDerivAt_circleAverage_herglotzRieszKernel_smul`).
 -/
 
 public section
@@ -43,9 +46,9 @@ theorem poissonKernel_inv_mul_sub {c a z q : ℂ} (hq : q ≠ 0) :
     norm_inv]
   field_simp
 
-/-- The Poisson kernel is nonnegative when its pole `w` is no farther from the center `c` than
-the evaluation point `z`; in particular for a pole in the closed disk and `z` on its boundary
-circle. -/
+/-- The Poisson kernel is nonnegative when its pole {lean}`w` is no farther from the center
+{lean}`c` than the evaluation point {lean}`z`; in particular for a pole in the closed disk and
+{lean}`z` on its boundary circle. -/
 theorem poissonKernel_nonneg {c w z : ℂ} (h : ‖w - c‖ ≤ ‖z - c‖) : 0 ≤ poissonKernel c w z := by
   rw [poissonKernel_def]
   exact div_nonneg (sub_nonneg.2 (by gcongr)) (by positivity)
@@ -58,9 +61,9 @@ theorem continuousOn_poissonKernel {c w : ℂ} {s : Set ℂ} (hw : w ∉ s) :
   refine ContinuousOn.div (by fun_prop) (by fun_prop) fun z hz ↦ ?_
   simpa [sub_eq_zero] using ne_of_mem_of_not_mem hz hw
 
-/-- For a pole `w` in the closed disk and a boundary point `y` at distance at least `d > 0` from
-`w`, the Poisson kernel is at most `(R ^ 2 - ‖w - c‖ ^ 2) / d ^ 2`. For fixed `d` this bound
-tends to zero as `w` approaches the circle. -/
+/-- For a pole {lean}`w` in the closed disk and a boundary point {lean}`y` at distance at least
+$`d > 0` from {lean}`w`, the Poisson kernel is at most $`(R^2 - \|w - c\|^2) / d^2`. For fixed
+{lean}`d` this bound tends to zero as {lean}`w` approaches the circle. -/
 theorem poissonKernel_le_of_le_dist {c w y : ℂ} {R d : ℝ}
     (hd : 0 < d) (hw : w ∈ closedBall c |R|) (hy : y ∈ sphere c |R|) (hdist : d ≤ dist w y) :
     poissonKernel c w y ≤ (R ^ 2 - ‖w - c‖ ^ 2) / d ^ 2 := by
@@ -73,7 +76,7 @@ theorem poissonKernel_le_of_le_dist {c w y : ℂ} {R d : ℝ}
 
 open scoped ComplexConjugate in
 /-- On the unit circle the Poisson kernel of the unit disk is twice the real part of the
-Cauchy–Szegő kernel `(1 - w * conj z)⁻¹`, minus one. -/
+Cauchy–Szegő kernel {lean}`(1 - w * conj z)⁻¹`, minus one. -/
 theorem ofReal_poissonKernel_eq {w z : ℂ} (hz : ‖z‖ = 1) (hw : ‖w‖ < 1) :
     (poissonKernel 0 w z : ℂ) = (1 - w * conj z)⁻¹ + (1 - conj w * z)⁻¹ - 1 := by
   have hzz : z * conj z = 1 := by rw [mul_conj, normSq_eq_norm_sq, hz]; simp
@@ -98,8 +101,8 @@ end TauCeti
 
 open Metric Real
 
-/-- Nonnegative circle-integrable real boundary data on `sphere c |R|` have nonnegative
-Herglotz–Riesz real part at every point `w ∈ ball c |R|`. -/
+/-- Nonnegative circle-integrable real boundary data on {lean}`sphere c |R|` have nonnegative
+Herglotz–Riesz real part at every point {lean}`w ∈ ball c |R|`. -/
 theorem CircleIntegrable.re_circleAverage_herglotzRieszKernel_smul_nonneg
     {f : ℂ → ℝ} {c w : ℂ} {R : ℝ} (hf : CircleIntegrable f c R)
     (hnonneg : ∀ ζ ∈ sphere c |R|, 0 ≤ f ζ) (hw : w ∈ ball c |R|) :
@@ -119,11 +122,11 @@ theorem CircleIntegrable.re_circleAverage_herglotzRieszKernel_smul_nonneg
       ((mem_ball_iff_norm.mp hw).le.trans (mem_sphere_iff_norm.mp hζ).ge))
     (hnonneg ζ hζ)
 
-/-- **Derivative of the Herglotz–Riesz kernel integral** on an arbitrary circle: if `f` is
-circle-integrable on `sphere c |R|` and `w ∉ sphere c |R|`, then
-`u ↦ circleAverage (fun ζ ↦ herglotzRieszKernel c u ζ • f ζ) c R` has derivative
-`circleAverage (fun ζ ↦ (2 * (ζ - c) / (ζ - w) ^ 2) • f ζ) c R` at `w`.
-This extends `hasDerivAt_circleAverage_herglotzRieszKernel_smul` from center `0` to `c`. -/
+/-- *Derivative of the Herglotz–Riesz kernel integral* on an arbitrary circle: if {lean}`f` is
+circle-integrable on {lean}`sphere c |R|` and {lean}`w ∉ sphere c |R|`, then
+{lean}`fun u ↦ circleAverage (fun ζ ↦ herglotzRieszKernel c u ζ • f ζ) c R` has derivative
+{lean}`circleAverage (fun ζ ↦ (2 * (ζ - c) / (ζ - w) ^ 2) • f ζ) c R` at {lean}`w`. This extends
+{name}`hasDerivAt_circleAverage_herglotzRieszKernel_smul` from center $`0` to {lean}`c`. -/
 theorem CircleIntegrable.hasDerivAt_circleAverage_herglotzRieszKernel_smul
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {f : ℂ → E} {c w : ℂ} {R : ℝ}
     (hf : CircleIntegrable f c R) (hw : w ∉ sphere c |R|) :

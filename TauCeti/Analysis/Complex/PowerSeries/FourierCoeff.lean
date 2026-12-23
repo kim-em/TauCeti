@@ -11,42 +11,49 @@ import Mathlib.Analysis.Analytic.Uniqueness
 import TauCeti.Analysis.Complex.Laurent.Basic
 import TauCeti.Analysis.Fourier.AddCircle
 import TauCeti.Analysis.Fourier.FourierCoeffOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cauchy coefficients as Fourier coefficients of boundary values
 
-For a function `f : ℂ → E` and a circle `C(c, R)` with `R ≠ 0`, write
-`bₘ = ∫ θ in 0..2π, (R e^{iθ}) ^ m • f (c + R e^{iθ})`. In the standard convention
-`f̂(n) = (2π)⁻¹ ∫ e^{-inθ} f`, `bₘ` is `2π Rᵐ` times the `(-m)`-th Fourier coefficient of
-`θ ↦ f (c + R e^{iθ})`. This file records:
+For a function $`f : \mathbb{C} \to E` and a circle $`C(c, R)` with $`R \ne 0`, write
+$`b_m = \int_0^{2\pi} (R e^{i\theta})^m \cdot f(c + R e^{i\theta}) \, d\theta`. In the standard
+convention $`\hat{f}(n) = (2\pi)^{-1} \int e^{-in\theta} f`, $`b_m` is $`2\pi R^m` times the
+$`(-m)`-th Fourier coefficient of $`\theta \mapsto f(c + R e^{i\theta})`. This file records:
 
-* the circle integral of `(z - c) ^ (m - 1) • f z` is `I • bₘ`
-  (`TauCeti.circleIntegral_sub_zpow_sub_one_smul`);
-* the coefficients of the Cauchy power series `cauchyPowerSeries f c R` are
-  `(2π)⁻¹ • b₋ₙ` (`TauCeti.coeff_cauchyPowerSeries`);
-* for `f` continuous on the closed disc and complex differentiable off a countable set in the
-  open disc, the integrals `bₘ` with `m > 0`, that is the negative-degree Fourier coefficients,
-  vanish by Cauchy's theorem
-  (`TauCeti.intervalIntegral_circleMap_zpow_smul_eq_zero_of_differentiable_on_off_countable`,
-  and `DiffContOnCl.intervalIntegral_circleMap_zpow_smul_eq_zero` for `f` holomorphic on the open
-  disc and continuous on its closure); on the unit circle, read as a
-  function on `AddCircle (2 * π)`, its negative Fourier coefficients vanish
-  (`DiffContOnCl.fourierCoeff_comp_toCircle_eq_zero`);
-* on the unit circle, the angle integral of `w ^ m * F w` and the circle integral of `z ^ j * F z`
-  are `2π` and `2π i` times Fourier coefficients of `θ ↦ F(e^{iθ})` on `[0, 2π]`
-  (`TauCeti.intervalIntegral_circleMap_zpow_mul`, `TauCeti.circleIntegral_pow_mul`);
-* the Fourier coefficients of the boundary defect `θ ↦ e^{ikθ} conj (T(e^{iθ})) - T(e^{iθ})` are
-  `conj (a (k - n)) - a n` in terms of those `a` of `θ ↦ T(e^{iθ})`
-  (`TauCeti.fourierCoeffOn_circleMap_zpow_mul_conj_sub`);
-* on the unit circle, the coefficients of `cauchyPowerSeries F 0 1` are the Fourier coefficients
-  of `θ ↦ F(e^{iθ})` (`TauCeti.coeff_cauchyPowerSeries_zero_one`), so the Cauchy integral
-  `(2 π i)⁻¹ ∮_{|w| = 1} φ(w) / (w - z) dw` is the power series `∑ zⁿ cₙ` on the open disc, with
-  `cₙ` the Fourier coefficients of `θ ↦ φ(e^{iθ})`
-  (`TauCeti.hasSum_pow_smul_fourierCoeffOn_two_pi_I_inv_smul_circleIntegral_sub_inv_smul`);
-* conversely, a function holomorphic on the open unit disc, continuous on the closed disc and
-  equal on the open disc to a power series `∑ zⁿ aₙ` has `aₙ` as the `n`-th Fourier coefficient of
-  its boundary values for every `n ≥ 0`, whether or not the series converges on the circle
-  (`DiffContOnCl.fourierCoeffOn_circleMap_eq_of_hasSum`): both are its Taylor coefficients.
+* the circle integral of $`(z - c)^{m - 1} \cdot f z` is $`I \cdot b_m`
+  ({forward}`TauCeti.circleIntegral_sub_zpow_sub_one_smul`);
+* the coefficients of the Cauchy power series $`\operatorname{cauchyPowerSeries}(f, c, R)` are
+  $`(2\pi)^{-1} \cdot b_{-n}` ({forward}`TauCeti.coeff_cauchyPowerSeries`);
+* for $`f` continuous on the closed disc and complex differentiable off a countable set in the open
+  disc, the integrals $`b_m` with $`m > 0`, that is the negative-degree Fourier coefficients, vanish
+  by Cauchy's theorem
+  ({forward}`TauCeti.intervalIntegral_circleMap_zpow_smul_eq_zero_of_differentiable_on_off_countable`,
+  and {forward}`DiffContOnCl.intervalIntegral_circleMap_zpow_smul_eq_zero` for $`f` holomorphic on
+  the open disc and continuous on its closure); on the unit circle, read as a function on
+  $`\operatorname{AddCircle}(2\pi)`, its negative Fourier coefficients vanish
+  ({forward}`DiffContOnCl.fourierCoeff_comp_toCircle_eq_zero`);
+* on the unit circle, the angle integral of $`w^m \cdot F(w)` and the circle integral of
+  $`z^j \cdot F(z)` are $`2\pi` and $`2\pi i` times Fourier coefficients of
+  $`\theta \mapsto F(e^{i\theta})` on $`[0, 2\pi]`
+  ({forward}`TauCeti.intervalIntegral_circleMap_zpow_mul`,
+  {forward}`TauCeti.circleIntegral_pow_mul`);
+* the Fourier coefficients of the boundary defect
+  $`\theta \mapsto e^{ik\theta} \operatorname{conj}(T(e^{i\theta})) - T(e^{i\theta})` are
+  $`\operatorname{conj}(a(k - n)) - a(n)` in terms of those $`a` of $`\theta \mapsto T(e^{i\theta})`
+  ({forward}`TauCeti.fourierCoeffOn_circleMap_zpow_mul_conj_sub`);
+* on the unit circle, the coefficients of $`\operatorname{cauchyPowerSeries}(F, 0, 1)` are the
+  Fourier coefficients of $`\theta \mapsto F(e^{i\theta})`
+  ({forward}`TauCeti.coeff_cauchyPowerSeries_zero_one`), so the Cauchy integral
+  $`(2 \pi i)^{-1} \oint_{|w| = 1} \varphi(w) / (w - z) \, dw` is the power series $`\sum z^n c_n`
+  on the open disc, with $`c_n` the Fourier coefficients of $`\theta \mapsto \varphi(e^{i\theta})`
+  ({forward}`TauCeti.hasSum_pow_smul_fourierCoeffOn_two_pi_I_inv_smul_circleIntegral_sub_inv_smul`);
+* conversely, a function holomorphic on the open unit disc, continuous on the closed disc and equal
+  on the open disc to a power series $`\sum z^n a_n` has $`a_n` as the $`n`-th Fourier coefficient
+  of its boundary values for every $`n \ge 0`, whether or not the series converges on the circle
+  ({forward}`DiffContOnCl.fourierCoeffOn_circleMap_eq_of_hasSum`): both are its Taylor coefficients.
 -/
 
 public section
@@ -58,7 +65,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 namespace TauCeti
 
-/-- A circle integral against `(z - c) ^ (m - 1)`, written in the angle variable. -/
+/-- A circle integral against $`(z - c)^{m - 1}`, written in the angle variable. -/
 theorem circleIntegral_sub_zpow_sub_one_smul (f : ℂ → E) (c : ℂ) {R : ℝ} (hR : R ≠ 0) (m : ℤ) :
     (∮ z in C(c, R), (z - c) ^ (m - 1) • f z) =
       I • ∫ θ in 0..2 * π, circleMap 0 R θ ^ m • f (circleMap c R θ) := by
@@ -69,8 +76,8 @@ theorem circleIntegral_sub_zpow_sub_one_smul (f : ℂ → E) (c : ℂ) {R : ℝ}
   congr 1
   field_simp
 
-/-- The coefficients of the Cauchy power series of `f` on the circle `C(c, R)` are the Fourier
-coefficients of `θ ↦ f (c + R e^{iθ})`, weighted by `R⁻ⁿ`. -/
+/-- The coefficients of the Cauchy power series of {lean}`f` on the circle $`C(c, R)` are the
+Fourier coefficients of $`\theta \mapsto f(c + R e^{i\theta})`, weighted by $`R^{-n}`. -/
 theorem coeff_cauchyPowerSeries (f : ℂ → E) (c : ℂ) {R : ℝ} (hR : R ≠ 0) (n : ℕ) :
     (cauchyPowerSeries f c R).coeff n =
       (2 * π : ℂ)⁻¹ • ∫ θ in 0..2 * π, circleMap 0 R θ ^ (-(n : ℤ)) • f (circleMap c R θ) := by
@@ -85,11 +92,11 @@ theorem coeff_cauchyPowerSeries (f : ℂ → E) (c : ℂ) {R : ℝ} (hR : R ≠ 
   congr 1
   field_simp
 
-/-- For a function continuous on a closed disc and complex differentiable off a countable set in
-the open disc, the integrals `∫ θ in 0..2π, (R e^{iθ}) ^ m • f (c + R e^{iθ})` with `m > 0`
-vanish: these are the negative-degree Fourier coefficients of the boundary values. This is
-`TauCeti.circleLaurentCoeff_eq_zero_of_differentiable_on_off_countable_of_neg`, a form of Cauchy's
-theorem, written in the angle variable. -/
+/-- For a function continuous on a closed disc and complex differentiable off a countable set in the
+open disc, the integrals $`\int_0^{2\pi} (R e^{i\theta})^m \cdot f(c + R e^{i\theta}) \, d\theta`
+with $`m > 0` vanish: these are the negative-degree Fourier coefficients of the boundary values.
+This is {name}`TauCeti.circleLaurentCoeff_eq_zero_of_differentiable_on_off_countable_of_neg`, a form
+of Cauchy's theorem, written in the angle variable. -/
 theorem intervalIntegral_circleMap_zpow_smul_eq_zero_of_differentiable_on_off_countable
     {f : ℂ → E} {c : ℂ} {R : ℝ} {s : Set ℂ} (hR : 0 ≤ R) (hs : s.Countable)
     (hc : ContinuousOn f (closedBall c R)) (hd : ∀ z ∈ ball c R \ s, DifferentiableAt ℂ f z)
@@ -106,10 +113,10 @@ theorem intervalIntegral_circleMap_zpow_smul_eq_zero_of_differentiable_on_off_co
 end TauCeti
 
 /-- For a function holomorphic on an open disc and continuous on its closure, the integrals
-`∫ θ in 0..2π, (R e^{iθ}) ^ m • f (c + R e^{iθ})` with `m > 0` vanish, by Cauchy's theorem: these
-are the negative-degree Fourier coefficients of the boundary values. See
-`TauCeti.intervalIntegral_circleMap_zpow_smul_eq_zero_of_differentiable_on_off_countable` for a
-countable exceptional set. -/
+$`\int_0^{2\pi} (R e^{i\theta})^m \cdot f(c + R e^{i\theta}) \, d\theta` with $`m > 0` vanish, by
+Cauchy's theorem: these are the negative-degree Fourier coefficients of the boundary values. See
+{name}`TauCeti.intervalIntegral_circleMap_zpow_smul_eq_zero_of_differentiable_on_off_countable` for
+a countable exceptional set. -/
 theorem DiffContOnCl.intervalIntegral_circleMap_zpow_smul_eq_zero {f : ℂ → E} {c : ℂ} {R : ℝ}
     (hf : DiffContOnCl ℂ f (ball c R)) (hR : 0 ≤ R) {m : ℤ} (hm : 0 < m) :
     ∫ θ in 0..2 * π, circleMap 0 R θ ^ m • f (circleMap c R θ) = 0 :=
@@ -119,7 +126,8 @@ theorem DiffContOnCl.intervalIntegral_circleMap_zpow_smul_eq_zero {f : ℂ → E
 local instance diffContOnClFourierCoeffTwoPiPos : Fact (0 < 2 * π) := ⟨Real.two_pi_pos⟩
 
 /-- A function holomorphic on the open unit disc and continuous on its closure has vanishing
-negative Fourier coefficients on the unit circle, read as a function on `AddCircle (2 * π)`. -/
+negative Fourier coefficients on the unit circle, read as a function on {lean}`AddCircle (2 * π)`.
+-/
 theorem DiffContOnCl.fourierCoeff_comp_toCircle_eq_zero {f : ℂ → E}
     (hf : DiffContOnCl ℂ f (ball 0 1)) {n : ℤ} (hn : n < 0) :
     AddCircle.fourierCoeff (fun x : AddCircle (2 * π) ↦ f (AddCircle.toCircle x)) n = 0 := by
@@ -130,8 +138,8 @@ theorem DiffContOnCl.fourierCoeff_comp_toCircle_eq_zero {f : ℂ → E}
 
 namespace TauCeti
 
-/-- The angle integral of `w ^ m * F w` over the unit circle is `2π` times the `-m`-th Fourier
-coefficient of `θ ↦ F(e^{iθ})` on `[0, 2π]`. -/
+/-- The angle integral of $`w^m \cdot F(w)` over the unit circle is $`2\pi` times the $`-m`-th
+Fourier coefficient of $`\theta \mapsto F(e^{i\theta})` on $`[0, 2\pi]`. -/
 theorem intervalIntegral_circleMap_zpow_mul (F : ℂ → ℂ) (m : ℤ) :
     ∫ θ in 0..2 * π, circleMap 0 1 θ ^ m * F (circleMap 0 1 θ) =
       2 * π * AddCircle.fourierCoeffOn Real.two_pi_pos (fun θ ↦ F (circleMap 0 1 θ)) (-m) := by
@@ -143,8 +151,8 @@ theorem intervalIntegral_circleMap_zpow_mul (F : ℂ → ℂ) (m : ℤ) :
   push_cast
   field_simp
 
-/-- The circle integral of `z ^ j * F z` over the unit circle is `2π i` times the `-(j + 1)`-th
-Fourier coefficient of `θ ↦ F(e^{iθ})` on `[0, 2π]`. -/
+/-- The circle integral of $`z^j \cdot F(z)` over the unit circle is $`2\pi i` times the
+$`-(j + 1)`-th Fourier coefficient of $`\theta \mapsto F(e^{i\theta})` on $`[0, 2\pi]`. -/
 theorem circleIntegral_pow_mul (F : ℂ → ℂ) (j : ℕ) :
     (∮ z in C(0, 1), z ^ j * F z) =
       I * (2 * π * AddCircle.fourierCoeffOn Real.two_pi_pos (fun θ ↦ F (circleMap 0 1 θ))
@@ -153,8 +161,8 @@ theorem circleIntegral_pow_mul (F : ℂ → ℂ) (j : ℕ) :
   simp only [sub_zero, add_sub_cancel_right, zpow_natCast, smul_eq_mul] at h
   rw [h, intervalIntegral_circleMap_zpow_mul]
 
-/-- The coefficients of the Cauchy power series of `F` on the unit circle are the Fourier
-coefficients of `θ ↦ F(e^{iθ})` on `[0, 2π]`. -/
+/-- The coefficients of the Cauchy power series of {lean}`F` on the unit circle are the Fourier
+coefficients of $`\theta \mapsto F(e^{i\theta})` on $`[0, 2\pi]`. -/
 theorem coeff_cauchyPowerSeries_zero_one (F : ℂ → E) (n : ℕ) :
     (cauchyPowerSeries F 0 1).coeff n =
       AddCircle.fourierCoeffOn Real.two_pi_pos (fun θ ↦ F (circleMap 0 1 θ)) n := by
@@ -164,9 +172,10 @@ theorem coeff_cauchyPowerSeries_zero_one (F : ℂ → E) (n : ℕ) :
     ← ofReal_ofNat, ← ofReal_mul, ← ofReal_inv]
   exact Complex.coe_smul _ _
 
-/-- **The Taylor series of the Cauchy integral.** For a function `φ` integrable on the unit circle,
-the Cauchy integral `(2 π i)⁻¹ ∮_{|w| = 1} φ(w) / (w - z) dw` is the power series `∑ zⁿ cₙ` on the
-open unit disc, where `cₙ` is the `n`-th Fourier coefficient of `θ ↦ φ(e^{iθ})` on `[0, 2π]`. -/
+/-- *The Taylor series of the Cauchy integral.* For a function {lean}`φ` integrable on the unit
+circle, the Cauchy integral $`(2 \pi i)^{-1} \oint_{|w| = 1} \varphi(w) / (w - z) \, dw` is the
+power series $`\sum z^n c_n` on the open unit disc, where $`c_n` is the $`n`-th Fourier coefficient
+of $`\theta \mapsto \varphi(e^{i\theta})` on $`[0, 2\pi]`. -/
 theorem hasSum_pow_smul_fourierCoeffOn_two_pi_I_inv_smul_circleIntegral_sub_inv_smul
     {φ : ℂ → E} (hφ : CircleIntegrable φ 0 1) {z : ℂ} (hz : z ∈ ball (0 : ℂ) 1) :
     HasSum (fun n : ℕ ↦ z ^ n • AddCircle.fourierCoeffOn Real.two_pi_pos (fun θ ↦ φ (circleMap 0 1
@@ -179,10 +188,12 @@ theorem hasSum_pow_smul_fourierCoeffOn_two_pi_I_inv_smul_circleIntegral_sub_inv_
 
 end TauCeti
 
-/-- **The boundary Fourier coefficients of a power series.** If `H` is holomorphic on the open unit
-disc, continuous on the closed disc, and equal on the open disc to a power series `∑ zⁿ aₙ`, then
-for every `n ≥ 0` the `n`-th Fourier coefficient of `θ ↦ H(e^{iθ})` on `[0, 2π]` is `aₙ`. The
-negative coefficients vanish (`DiffContOnCl.fourierCoeff_comp_toCircle_eq_zero`). -/
+/-- *The boundary Fourier coefficients of a power series.* If {lean}`H` is holomorphic on the open
+unit disc, continuous on the closed disc, and equal on the open disc to a power series
+$`\sum z^n a_n`, then for every $`n \ge 0` the {lean}`n`-th Fourier coefficient of
+$`\theta \mapsto H(e^{i\theta})` on $`[0, 2\pi]` is $`a_n`. The negative coefficients vanish
+({name}`DiffContOnCl.fourierCoeff_comp_toCircle_eq_zero`).
+-/
 theorem DiffContOnCl.fourierCoeffOn_circleMap_eq_of_hasSum [CompleteSpace E] {H : ℂ → E}
     {a : ℕ → E}
     (hH : DiffContOnCl ℂ H (ball 0 1))
@@ -223,9 +234,10 @@ theorem DiffContOnCl.fourierCoeffOn_circleMap_eq_of_hasSum [CompleteSpace E] {H 
 
 namespace TauCeti
 
-/-- The Fourier coefficients of the boundary defect `θ ↦ e^{ikθ} conj (T(e^{iθ})) - T(e^{iθ})` of a
-function `T` continuous on the unit circle are `conj (a (k - n)) - a n`, where `a` are the Fourier
-coefficients of `θ ↦ T(e^{iθ})` on `[0, 2π]`. -/
+/-- The Fourier coefficients of the boundary defect
+$`\theta \mapsto e^{ik\theta} \operatorname{conj}(T(e^{i\theta})) - T(e^{i\theta})` of a function
+{lean}`T` continuous on the unit circle are $`\operatorname{conj}(a(k - n)) - a(n)`, where $`a` are
+the Fourier coefficients of $`\theta \mapsto T(e^{i\theta})` on $`[0, 2\pi]`. -/
 theorem fourierCoeffOn_circleMap_zpow_mul_conj_sub {T : ℂ → ℂ}
     (hT : ContinuousOn T (sphere (0 : ℂ) 1)) (k n : ℤ) :
     AddCircle.fourierCoeffOn Real.two_pi_pos

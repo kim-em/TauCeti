@@ -7,46 +7,53 @@ module
 
 public import TauCeti.Analysis.Complex.HolomorphicFunctions.NormalFamilies
 import TauCeti.Topology.ContinuousMap.Ascoli
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Montel's theorem: local boundedness and relative compactness
 
-A family of holomorphic maps on an open subset `Ω` of a proper complex normed space `V`, such as
-`ℂ` or `ℂⁿ`, with values in a proper complex normed space `E`, is locally bounded exactly when its
-continuous restrictions have compact closure in `C(↥Ω, E)`.
-This space carries the compact-open topology, whose convergence is locally uniform convergence.
-The compactness equivalence supplies the input for the subsequence selection theorem in
-`HolomorphicFunctions/Montel/Basic.lean`.
+A family of holomorphic maps on an open subset $`\Omega` of a proper complex normed space $`V`, such
+as $`\mathbb{C}` or $`\mathbb{C}^n`, with values in a proper complex normed space $`E`, is locally
+bounded exactly when its continuous restrictions have compact closure in $`C(\Omega, E)`. This space
+carries the compact-open topology, whose convergence is locally uniform convergence. The compactness
+equivalence supplies the input for the subsequence selection theorem in
+{module -checked}`TauCeti.Analysis.Complex.HolomorphicFunctions.Montel.Basic`.
 
-The converse is proved in `TauCeti/Analysis/Normed/Group/LocallyBounded.lean` as
-`TauCeti.isLocallyBoundedOn_of_totallyBounded_range`: it needs no holomorphicity, holds on any
+The converse is proved in {module}`TauCeti.Analysis.Normed.Group.LocallyBounded` as
+{name}`TauCeti.isLocallyBoundedOn_of_totallyBounded_range`: it needs no holomorphicity, holds on any
 topological domain, with values in any seminormed group, and assumes only that the continuous
 restrictions are totally bounded for the uniformity of compact convergence.
 
-The theorems take an ambient family `F` and continuous restrictions `f`, related by
-`⇑(f i) = Ω.domRestrict (F i)`. Given `hF : ∀ i, ContinuousOn (F i) Ω`, one can take
-`f i = ⟨Ω.domRestrict (F i), (hF i).domRestrict⟩`, making this equality reflexive.
+The theorems take an ambient family $`F` and continuous restrictions $`f`, related by
+$`f(i) = \operatorname{domRestrict}(\Omega, F(i))`. Given $`hF` stating that for all $`i`,
+{name}`ContinuousOn` holds for $`F(i)` on $`\Omega`, one can take $`f(i)` the bundled map with
+underlying function $`\operatorname{domRestrict}(\Omega, F(i))` and continuity proof
+{name}`ContinuousOn.domRestrict` applied to $`hF(i)`, making this equality reflexive.
 
 ## Main results
 
-* `TauCeti.isCompact_closure_range_of_isLocallyBoundedOn`: a locally bounded holomorphic family
-  with proper target has relatively compact continuous restrictions.
-* `TauCeti.isCompact_closure_range_iff_isLocallyBoundedOn`: for holomorphic families on an open
-  set with proper target, relative compactness and local boundedness are equivalent.
+* {forward}`TauCeti.isCompact_closure_range_of_isLocallyBoundedOn`: a locally bounded holomorphic
+  family with proper target has relatively compact continuous restrictions.
+* {forward}`TauCeti.isCompact_closure_range_iff_isLocallyBoundedOn`: for holomorphic families on an
+  open set with proper target, relative compactness and local boundedness are equivalent.
 
-The forward direction uses `ArzelaAscoli.isCompact_closure_range_of_equicontinuous` and the
-equicontinuity theorem `TauCeti.IsLocallyBoundedOn.equicontinuousOn`. Properness of `E` turns the
-pointwise norm bounds into pointwise relative compactness; properness of `V` makes closed balls
+The forward direction uses {name}`ArzelaAscoli.isCompact_closure_range_of_equicontinuous` and the
+equicontinuity theorem {name}`TauCeti.IsLocallyBoundedOn.equicontinuousOn`. Properness of $`E` turns
+the pointwise norm bounds into pointwise relative compactness; properness of $`V` makes closed balls
 compact, so that local boundedness bounds the family on a ball around each point. For a complex
 normed space, properness is equivalent to finite-dimensionality.
 
-This is the **analytic** normal-families theorem; it is deliberately not routed through Mathlib's
-`Analysis/LocallyConvex/Montel.lean` (`MontelSpace`), which is an unrelated notion.
+This is the *analytic* normal-families theorem; it is deliberately not routed through Mathlib's
+{module -checked}`Mathlib.Analysis.LocallyConvex.Montel`
+({name (scope := "Mathlib.Analysis.LocallyConvex.Montel")}`MontelSpace`), which is an unrelated
+notion.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 5 §5.
-* J. B. Conway, *Functions of One Complex Variable I* (GTM 11), Ch. VII §2.
+* L. Ahlfors, _Complex Analysis_, Ch. 5 §5.
+* J. B. Conway, _Functions of One Complex Variable I_ (GTM 11), Ch. VII §2.
 * The Montel equicontinuity result in the Riemann mapping development
   [mathlib4#33505](https://github.com/leanprover-community/mathlib4/pull/33505).
 -/
@@ -60,14 +67,15 @@ namespace TauCeti
 variable {ι V E : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [ProperSpace V]
   [NormedAddCommGroup E] [NormedSpace ℂ E] {Ω : Set V} {F : ι → V → E} {f : ι → C(Ω, E)}
 
-/-- **Montel's theorem, relative-compactness form.** A locally bounded family of holomorphic
-maps of an open subset `Ω` of a proper complex normed space `V`, such as `ℂⁿ`, into a proper
-complex normed space `E` restricts to a relatively compact family in the space `C(↥Ω, E)` of
-continuous maps with the compact-open topology.
+/-- *Montel's theorem, relative-compactness form.* A locally bounded family of holomorphic maps of
+an open subset {lean}`Ω` of a proper complex normed space {lean}`V`, such as $`\mathbb{C}^n`, into a
+proper complex normed space {lean}`E` restricts to a relatively compact family in the space
+{lean}`C(↥Ω, E)` of continuous maps with the compact-open topology.
 
-The sequential selection theorem `TauCeti.montel` follows from this compactness result.
-Properness of `E` is essential: a bounded family of constant maps can fail to be relatively
-compact in an infinite-dimensional target. -/
+The sequential selection theorem
+{name (scope := "TauCeti.Analysis.Complex.HolomorphicFunctions.Montel.Basic")}`TauCeti.montel`
+follows from this compactness result. Properness of {lean}`E` is essential: a bounded family of
+constant maps can fail to be relatively compact in an infinite-dimensional target. -/
 theorem isCompact_closure_range_of_isLocallyBoundedOn [ProperSpace E] (hΩ : IsOpen Ω)
     (hF : ∀ i, DifferentiableOn ℂ (F i) Ω) (hb : IsLocallyBoundedOn F Ω)
     (hf : ∀ i, ⇑(f i) = Ω.domRestrict (F i)) :
@@ -82,9 +90,10 @@ theorem isCompact_closure_range_of_isLocallyBoundedOn [ProperSpace E] (hΩ : IsO
   refine ⟨closedBall 0 C, isCompact_closedBall _ _, fun i => ?_⟩
   simpa [hf i, mem_closedBall, dist_zero_right] using hC i
 
-/-- **Montel's theorem as an equivalence.** For a family of holomorphic maps of an open subset
-`Ω` of a proper complex normed space `V` into a proper complex normed space `E`, being locally
-bounded on `Ω` and being relatively compact in `C(↥Ω, E)` are the same condition. -/
+/-- *Montel's theorem as an equivalence.* For a family of holomorphic maps of an open subset
+{lean}`Ω` of a proper complex normed space {lean}`V` into a proper complex normed space {lean}`E`,
+being locally bounded on {lean}`Ω` and being relatively compact in {lean}`C(↥Ω, E)` are the same
+condition. -/
 theorem isCompact_closure_range_iff_isLocallyBoundedOn [ProperSpace E] (hΩ : IsOpen Ω)
     (hF : ∀ i, DifferentiableOn ℂ (F i) Ω) (hf : ∀ i, ⇑(f i) = Ω.domRestrict (F i)) :
     IsCompact (closure (Set.range f)) ↔ IsLocallyBoundedOn F Ω :=

@@ -15,31 +15,41 @@ import TauCeti.Analysis.Complex.Pompeiu.Basic
 import TauCeti.Analysis.Contour.Cycle.Circle
 import TauCeti.MeasureTheory.Integral.Circle.Integral
 import TauCeti.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy–Pompeiu formula on bounded domains with contour-cycle boundaries
 
-Let `Δ` be an open plane set with `closure Δ ⊆ Ω` (`Ω` open), and let `C : Contour.Cycle` have
-`C.IsIn Ω`. Off `C.trace`, suppose `C` has winding number `1` on `Δ` and `0` outside `Δ`. For a
-real `C¹` map `f : ℂ → E` on `Ω` into a complex Banach space `E`, applying the winding-weighted
-complex Green formula to `(z - ξ)⁻¹ • f z` on `C - circleCycle ξ ε` (for `ξ ∉ C.trace` and
-`closedBall ξ ε ⊆ Δ`) and passing `ε → 0⁺` proves the full-boundary **Cauchy–Pompeiu formula**:
+Let $`\Delta` be an open plane set with $`\operatorname{closure}(\Delta) \subseteq \Omega`
+($`\Omega` open), and let {forward_lean (ns := TauCeti)}`(C : Contour.Cycle)` have
+{forward_lean (ns := TauCeti)}`(C : Contour.Cycle).IsIn (Ω : Set ℂ)`. Off
+{forward_lean (ns := TauCeti)}`(C : Contour.Cycle).trace`, suppose $`C` has winding number $`1` on
+$`\Delta` and $`0` outside $`\Delta`. For a real $`C^1` map $`f : \mathbb{C} \to E` on $`\Omega`
+into a complex Banach space $`E`, applying the winding-weighted complex Green formula to
+$`(z - \xi)^{-1} \cdot f z` on {forward_lean (ns := TauCeti.Contour.Cycle)}`C - circleCycle ξ ε`
+(for {forward_lean (ns := TauCeti)}`ξ ∉ (C : Contour.Cycle).trace` and
+$`\operatorname{closedBall}(\xi, \varepsilon) \subseteq \Delta`) and passing $`\varepsilon \to 0^+`
+proves the full-boundary *Cauchy–Pompeiu formula*:
 
-`f ξ = (2πi)⁻¹ • C.integral (fun z ↦ (z - ξ)⁻¹ • f z) - π⁻¹ • ∫ z in Δ, (z - ξ)⁻¹ • \bar∂ f(z)`,
+$`f(\xi) = (2\pi i)^{-1} \cdot \int_C (z - \xi)^{-1} \cdot f(z)\,dz - \pi^{-1} \cdot \int_{\Delta} (z - \xi)^{-1} \cdot \bar\partial f(z)\,dz`,
 
-together with its frontier-based specializations when `C.trace ⊆ frontier Δ`.
+together with its frontier-based specializations when
+{forward_lean (ns := TauCeti)}`(C : Contour.Cycle).trace ⊆ frontier (Δ : Set ℂ)`.
 
 ## Main results
 
-* `TauCeti.Contour.Cycle.integral_sub_circleIntegral_sub_inv_smul_eq`
-* `TauCeti.cauchyPompeiu_smul`, `TauCeti.cauchyPompeiu_smul_of_trace_subset_frontier`
-* `TauCeti.cauchyPompeiu`, `TauCeti.cauchyPompeiu_of_trace_subset_frontier`
+* {forward}`TauCeti.Contour.Cycle.integral_sub_circleIntegral_sub_inv_smul_eq`
+* {forward}`TauCeti.cauchyPompeiu_smul`,
+  {forward}`TauCeti.cauchyPompeiu_smul_of_trace_subset_frontier`
+* {forward}`TauCeti.cauchyPompeiu`, {forward}`TauCeti.cauchyPompeiu_of_trace_subset_frontier`
 
 ## References
 
-* A. Rainer, *Advanced Complex Analysis*, Proposition 10.1, p. 23.
-* L. Ahlfors, *Complex Analysis*, 3rd ed., McGraw-Hill, 1979, Chapter 4.
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
+* A. Rainer, _Advanced Complex Analysis_, Proposition 10.1, p. 23.
+* L. Ahlfors, _Complex Analysis_, 3rd ed., McGraw-Hill, 1979, Chapter 4.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed.,
   North-Holland, 1990, Section 1.2.
 -/
 
@@ -55,16 +65,17 @@ namespace TauCeti
 /-! ### Punctured Cauchy–Pompeiu identity -/
 
 open scoped Classical in
-/-- **Punctured Cauchy–Pompeiu identity.** For an open set `Ω`, a measurable set `Δ ⊆ Ω`, a
-cycle `C` in `Ω` (`C.IsIn Ω`) whose winding number off `C.trace` is `1` on `Δ` and `0` outside
-`Δ`, and a real `C¹` map `f : ℂ → E` on `Ω`, excising `closedBall ξ ε ⊆ Δ` (`ε > 0`) with
-`ξ ∉ C.trace` expresses the difference between the outer cycle integral
-`C.integral (fun z ↦ (z - ξ)⁻¹ • f z)` and the small-circle integral
-`∮ z in C(ξ, ε), (z - ξ)⁻¹ • f z` as
-`(2 * I) • ∫ z in Δ \ closedBall ξ ε, (z - ξ)⁻¹ • \bar∂ f(z)`. When `E` is a complex Banach space
-(`CompleteSpace E`), this is the genuine punctured Cauchy–Pompeiu identity; when `E` is incomplete,
-both Bochner integrals (and hence both sides) are `0` by convention
-(`MeasureTheory.integral_of_not_completeSpace`). -/
+/-- *Punctured Cauchy–Pompeiu identity.* For an open set {lean}`Ω`, a measurable set
+$`\Delta \subseteq \Omega`, a cycle {lean}`C` in {lean}`Ω` ({lean}`C.IsIn Ω`) whose winding number
+off {lean}`C.trace` is $`1` on {lean}`Δ` and $`0` outside {lean}`Δ`, and a real $`C^1` map
+$`f : \mathbb{C} \to E` on {lean}`Ω`, excising {lean}`closedBall ξ ε ⊆ Δ` ($`\varepsilon > 0`) with
+{lean}`ξ ∉ C.trace` expresses the difference between the outer cycle integral
+{lean}`C.integral (fun z ↦ (z - ξ)⁻¹ • f z)` and the small-circle integral
+{lean}`∮ z in C(ξ, ε), (z - ξ)⁻¹ • f z` as
+$`(2 i) \cdot \int_{\Delta \setminus \operatorname{closedBall}(\xi, \varepsilon)} (z - \xi)^{-1} \cdot \bar\partial f(z)\,dz`.
+When {lean}`E` is a complex Banach space ({lean}`CompleteSpace E`), this is the genuine punctured
+Cauchy–Pompeiu identity; when {lean}`E` is incomplete, both Bochner integrals (and hence both sides)
+are $`0` by convention ({name}`MeasureTheory.integral_of_not_completeSpace`). -/
 theorem Contour.Cycle.integral_sub_circleIntegral_sub_inv_smul_eq {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E] {Ω Δ : Set ℂ} (hΩ : IsOpen Ω)
     (hΔ : MeasurableSet Δ) (hΔΩ : Δ ⊆ Ω) (C : Contour.Cycle) (htrace : C.IsIn Ω)
@@ -111,13 +122,14 @@ theorem Contour.Cycle.integral_sub_circleIntegral_sub_inv_smul_eq {E : Type*}
 /-! ### Full-boundary Cauchy–Pompeiu formulas -/
 
 open scoped Classical in
-/-- **Full-boundary Cauchy–Pompeiu formula (Banach-valued).** For an open set `Ω`, an open set `Δ`
-with `closure Δ ⊆ Ω`, a cycle `C` in `Ω` (`C.IsIn Ω`) whose winding number off `C.trace` is `1` on
-`Δ` and `0` outside `Δ`, a real `C¹` map `f : ℂ → E` on `Ω` into a complex Banach space `E`, and
-`ξ ∈ Δ` with `ξ ∉ C.trace`,
-`f ξ = (2πi)⁻¹ • C.integral (fun z ↦ (z - ξ)⁻¹ • f z) - π⁻¹ • ∫ z in Δ, (z - ξ)⁻¹ • \bar∂ f(z)`.
-Boundedness of `Δ` follows automatically from `hindex` and compactness of `C.trace` and
-`tsupport C.windingWeight`. -/
+/-- *Full-boundary Cauchy–Pompeiu formula (Banach-valued).* For an open set {lean}`Ω`, an open set
+{lean}`Δ` with {lean}`closure Δ ⊆ Ω`, a cycle {lean}`C` in {lean}`Ω` ({lean}`C.IsIn Ω`) whose
+winding number off {lean}`C.trace` is $`1` on {lean}`Δ` and $`0` outside {lean}`Δ`, a real $`C^1`
+map $`f : \mathbb{C} \to E` on {lean}`Ω` into a complex Banach space {lean}`E`, and
+$`\xi \in \Delta` with {lean}`ξ ∉ C.trace`,
+$`f(\xi) = (2\pi i)^{-1} \cdot \int_C (z - \xi)^{-1} \cdot f(z)\,dz - \pi^{-1} \cdot \int_{\Delta} (z - \xi)^{-1} \cdot \bar\partial f(z)\,dz`.
+Boundedness of {lean}`Δ` follows automatically from {lean}`hindex` and compactness of
+{lean}`C.trace` and {lean}`tsupport C.windingWeight`. -/
 theorem cauchyPompeiu_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
     {Ω Δ : Set ℂ} (hΩ : IsOpen Ω) (hΔ : IsOpen Δ) (hclosure : closure Δ ⊆ Ω)
     (C : Contour.Cycle) (htrace : C.IsIn Ω)
@@ -166,9 +178,9 @@ theorem cauchyPompeiu_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E
           rw [heq, smul_sub, smul_smul, hcoeff]
 
 open scoped Classical in
-/-- **Frontier-based full-boundary Cauchy–Pompeiu formula (Banach-valued).** When
-`C.trace ⊆ frontier Δ` and `closure Δ ⊆ Ω` with `Δ` open, `C.IsIn Ω` and `ξ ∉ C.trace` for
-`ξ ∈ Δ` follow automatically from `cauchyPompeiu_smul`. -/
+/-- *Frontier-based full-boundary Cauchy–Pompeiu formula (Banach-valued).* When
+{lean}`C.trace ⊆ frontier Δ` and {lean}`closure Δ ⊆ Ω` with {lean}`Δ` open, {lean}`C.IsIn Ω` and
+{lean}`ξ ∉ C.trace` for $`\xi \in \Delta` follow automatically from {name}`cauchyPompeiu_smul`. -/
 theorem cauchyPompeiu_smul_of_trace_subset_frontier {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [CompleteSpace E] {Ω Δ : Set ℂ} (hΩ : IsOpen Ω) (hΔ : IsOpen Δ)
     (hclosure : closure Δ ⊆ Ω) (C : Contour.Cycle) (htrace : C.trace ⊆ frontier Δ)
@@ -181,11 +193,12 @@ theorem cauchyPompeiu_smul_of_trace_subset_frontier {E : Type*} [NormedAddCommGr
     hindex f hf hξ fun h ↦ (htrace h).2 (by rwa [hΔ.interior_eq])
 
 open scoped Classical in
-/-- **Full-boundary Cauchy–Pompeiu formula** for an open set `Ω`, an open region `Δ`
-(`closure Δ ⊆ Ω`), a native contour cycle `C` in `Ω` (`C.IsIn Ω`) whose winding number off
-`C.trace` is `1` inside `Δ` and `0` outside `Δ`, and a real `C¹` function `f : ℂ → ℂ` on `Ω`,
-at any point `ξ ∈ Δ` with `ξ ∉ C.trace`, written with the real directional derivatives
-`f_x + i f_y = 2 \bar∂ f`. -/
+/-- *Full-boundary Cauchy–Pompeiu formula* for an open set {lean}`Ω`, an open region {lean}`Δ`
+({lean}`closure Δ ⊆ Ω`), a native contour cycle {lean}`C` in {lean}`Ω` ({lean}`C.IsIn Ω`) whose
+winding number off {lean}`C.trace` is $`1` inside {lean}`Δ` and $`0` outside {lean}`Δ`, and a real
+$`C^1` function $`f : \mathbb{C} \to \mathbb{C}` on {lean}`Ω`, at any point $`\xi \in \Delta` with
+{lean}`ξ ∉ C.trace`, written with the real directional derivatives
+$`f_x + i f_y = 2 \bar\partial f`. -/
 theorem cauchyPompeiu {Ω Δ : Set ℂ} (hΩ : IsOpen Ω) (hΔ : IsOpen Δ) (hclosure : closure Δ ⊆ Ω)
     (C : TauCeti.Contour.Cycle) (htrace : C.IsIn Ω)
     (hindex : ∀ z ∉ C.trace,
@@ -211,10 +224,12 @@ theorem cauchyPompeiu {Ω Δ : Set ℂ} (hΩ : IsOpen Ω) (hΔ : IsOpen Δ) (hcl
   congr 2; field_simp [hpi]
 
 open scoped Classical in
-/-- **Frontier-based full-boundary Cauchy–Pompeiu formula** for an open set `Ω`, an open region `Δ`
-(`closure Δ ⊆ Ω`), a native contour cycle `C` with `C.trace ⊆ frontier Δ` whose winding number off
-`C.trace` is `1` inside `Δ` and `0` outside `Δ`, and a real `C¹` function `f : ℂ → ℂ` on `Ω`,
-at any point `ξ ∈ Δ`, written with the real directional derivatives `f_x + i f_y = 2 \bar∂ f`. -/
+/-- *Frontier-based full-boundary Cauchy–Pompeiu formula* for an open set {lean}`Ω`, an open region
+{lean}`Δ` ({lean}`closure Δ ⊆ Ω`), a native contour cycle {lean}`C` with
+{lean}`C.trace ⊆ frontier Δ` whose winding number off {lean}`C.trace` is $`1` inside {lean}`Δ` and
+$`0` outside {lean}`Δ`, and a real $`C^1` function $`f : \mathbb{C} \to \mathbb{C}` on {lean}`Ω`, at
+any point $`\xi \in \Delta`, written with the real directional derivatives
+$`f_x + i f_y = 2 \bar\partial f`. -/
 theorem cauchyPompeiu_of_trace_subset_frontier {Ω Δ : Set ℂ} (hΩ : IsOpen Ω) (hΔ : IsOpen Δ)
     (hclosure : closure Δ ⊆ Ω) (C : TauCeti.Contour.Cycle) (htrace : C.trace ⊆ frontier Δ)
     (hindex : ∀ z ∉ C.trace,

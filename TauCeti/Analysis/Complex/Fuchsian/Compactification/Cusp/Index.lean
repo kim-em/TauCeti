@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Cusp.Ramification
 public import TauCeti.Analysis.Complex.Fuchsian.Cusp.Tower
 
+set_option doc.verso true
+
 /-!
 # The cusp index as a local ramification exponent
 

@@ -10,28 +10,32 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import TauCeti.MeasureTheory.Integral.Circle.Reciprocal
 import TauCeti.MeasureTheory.Integral.PolarCoord
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy integral of a radial density
 
-Let `f : ℂ → V` be radial (`Function.IsRadial`), that is, `f z` depends only on `‖z‖`. Then the
-Cauchy integral of `f` at a point `a` sees only the mass of `f` in the disc through `a`:
+Let $`f : \mathbb{C} \to V` be radial ({name}`Function.IsRadial`), that is, $`f(z)` depends only on
+$`\|z\|`. Then the Cauchy integral of $`f` at a point $`a` sees only the mass of $`f` in the disc
+through $`a`:
 
-`∫ (a - z)⁻¹ • f z dz = a⁻¹ • ∫_{‖z‖ < ‖a‖} f z dz`
+$`\int (a - z)^{-1} \cdot f(z) \, dz = a^{-1} \cdot \int_{\|z\| < \|a\|} f(z) \, dz`
 
-(`Function.IsRadial.integral_sub_inv_smul_eq_inv_smul_setIntegral_ball`). This is the planar
-form of Newton's theorem that a spherical shell exerts no force inside it and attracts outside it
-as if its mass were at the centre: the circle average of `(a - z)⁻¹` over the circle
-`‖z‖ = r` is `a⁻¹` when `r < ‖a‖` and `0` when `r > ‖a‖`
-(`TauCeti.integral_neg_pi_pi_circleMap_sub_inv`), and polar coordinates reduce the integral to
+({forward}`Function.IsRadial.integral_sub_inv_smul_eq_inv_smul_setIntegral_ball`). This is the
+planar form of Newton's theorem that a spherical shell exerts no force inside it and attracts
+outside it as if its mass were at the centre: the circle average of $`(a - z)^{-1}` over the circle
+$`\|z\| = r` is $`a^{-1}` when $`r < \|a\|` and $`0` when $`r > \|a\|`
+({name}`TauCeti.integral_neg_pi_pi_circleMap_sub_inv`), and polar coordinates reduce the integral to
 these circle averages. For the indicator of a disc this is
-`TauCeti.integral_sub_inv_ball_zero`.
+{name (scope := "TauCeti.Analysis.Complex.Pompeiu.Disc.Basic")}`TauCeti.integral_sub_inv_ball_zero`.
 
 The formula computes the velocity of a radial vorticity in the plane, by the Biot–Savart law.
 
 ## References
 
-* A. J. Majda and A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University Press
+* A. J. Majda and A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University Press
   (2002), §2.2.1.
 -/
 
@@ -44,9 +48,10 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
-/-- **The Cauchy integral of a radial density.** If `f` is radial and
-`z ↦ (a - z)⁻¹ • f z` is integrable, then `∫ (a - z)⁻¹ • f z = a⁻¹ • ∫_{‖z‖ < ‖a‖} f z`: the part
-of `f` outside the circle through `a` contributes nothing. -/
+/-- *The Cauchy integral of a radial density.* If {lean}`f` is radial and
+$`z \mapsto (a - z)^{-1} \cdot f z` is integrable, then
+$`\int (a - z)^{-1} \cdot f(z) = a^{-1} \cdot \int_{\|z\| < \|a\|} f(z)`: the part of {lean}`f`
+outside the circle through {lean}`a` contributes nothing. -/
 theorem _root_.Function.IsRadial.integral_sub_inv_smul_eq_inv_smul_setIntegral_ball
     {f : ℂ → V} (hf : f.IsRadial) {a : ℂ}
     (hint : Integrable fun z ↦ (a - z)⁻¹ • f z) :

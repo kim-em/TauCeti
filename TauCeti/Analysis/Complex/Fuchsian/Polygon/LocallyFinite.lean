@@ -13,24 +13,28 @@ import TauCeti.Analysis.Complex.Fuchsian.ProperAction
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Truncation
 import TauCeti.Topology.Algebra.ConstMulAction
 
+set_option doc.verso true
+
 /-!
 # Local finiteness of cuspidal polygon translates
 
-The translates of a convex hyperbolic polygon by a discrete subgroup of `PSL(2, ℝ)` are locally
-finite whenever every ideal vertex is a cusp of the group. No side pairing or coverage of the
-upper half-plane is required.
+The translates of a convex hyperbolic polygon by a discrete subgroup of
+$`\operatorname{PSL}(2, \mathbb{R})` are locally finite whenever every ideal vertex is a cusp of the
+group. No side pairing or coverage of the upper half-plane is required.
 
-Normalized cusp data supply a uniform bound on the heights of all translates of a neighbourhood
-of any point, by `CuspDatum.exists_isOpen_mem_forall_im_scaling_smul_smul_le`. Truncating the
-polygon at these heights leaves a compact core, by `ConvexPolygon.isCompact_carrier_diff_iUnion`.
+Normalized cusp data supply a uniform bound on the heights of all translates of a neighbourhood of
+any point, by
+{name (full := TauCeti.Subgroup.CuspDatum.exists_isOpen_mem_forall_im_scaling_smul_smul_le)}`CuspDatum.exists_isOpen_mem_forall_im_scaling_smul_smul_le`.
+Truncating the polygon at these heights leaves a compact core, by
+{name (full := TauCeti.UpperHalfPlane.ConvexPolygon.isCompact_carrier_diff_iUnion)}`ConvexPolygon.isCompact_carrier_diff_iUnion`.
 Every tile meeting the chosen neighbourhood meets a translate of that core; proper discontinuity
 then gives local finiteness. This accounts for the noncompact cusp tails when constructing
 fundamental polygons.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Chapter 9.
-* Svetlana Katok, *Fuchsian Groups*, Chapters 3–4.
+* Alan Beardon, _The Geometry of Discrete Groups_, Chapter 9.
+* Svetlana Katok, _Fuchsian Groups_, Chapters 3–4.
 -/
 
 public section

@@ -11,12 +11,14 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.ConvexHull
 import Mathlib.Topology.ContinuousMap.Basic
 import TauCeti.Topology.Homeomorph.SetCongr
 
+set_option doc.verso true
+
 /-!
 # The Nielsen hull and its coarse quotient
 
-The closed Nielsen hull of a subgroup of `PSL(2, ℝ)` is the ideal convex hull of its limit set.
-It is invariant under the subgroup and equivariant under conjugation. If the limit set has
-more than two points, the hull has nonempty interior, the open Nielsen region.
+The closed Nielsen hull of a subgroup of $`\operatorname{PSL}(2, \mathbb{R})` is the ideal convex
+hull of its limit set. It is invariant under the subgroup and equivariant under conjugation. If the
+limit set has more than two points, the hull has nonempty interior, the open Nielsen region.
 
 The coarse Nielsen core is the image of the hull in the ambient orbit space; it is the whole orbit
 space exactly when the limit set is the whole circle. Its subspace topology is the quotient
@@ -24,7 +26,7 @@ topology from the hull. The quotient by the restricted orbit relation is
 canonically homeomorphic to the core. The ambient interior pulls back to the open Nielsen region,
 and the ambient frontier is the image of the frontier of the hull.
 
-See W. Duke, Ö. Imamoglu and Á. Tóth, *Geometric invariants for real quadratic fields*,
+See W. Duke, Ö. Imamoglu and Á. Tóth, _Geometric invariants for real quadratic fields_,
 Ann. of Math. 184 (2016), 949–990, §2, for the Nielsen region and the convex core.
 -/
 
@@ -37,7 +39,7 @@ namespace Subgroup
 
 variable (Γ : Subgroup PSL(2, ℝ))
 
-/-- The closed Nielsen hull of `Γ` is the hyperbolic convex hull of its limit set. -/
+/-- The closed Nielsen hull of {lean}`Γ` is the hyperbolic convex hull of its limit set. -/
 def nielsenHull : Set ℍ :=
   idealConvexHull Γ.limitSet
 
@@ -62,12 +64,12 @@ theorem nielsenHull_conjAct_smul (g : PSL(2, ℝ)) :
     (ConjAct.toConjAct g • Γ).nielsenHull = g • Γ.nielsenHull := by
   rw [nielsenHull_def, nielsenHull_def, limitSet_conjAct_smul, idealConvexHull_smul]
 
-/-- The normalizer of `Γ` preserves its Nielsen hull. -/
+/-- The normalizer of {lean}`Γ` preserves its Nielsen hull. -/
 theorem smul_nielsenHull {g : PSL(2, ℝ)} (hg : g ∈ normalizer Γ) :
     g • Γ.nielsenHull = Γ.nielsenHull := by
   rw [← nielsenHull_conjAct_smul, conjAct_pointwise_smul_eq_self hg]
 
-/-- Membership in the Nielsen hull is invariant under `Γ`. -/
+/-- Membership in the Nielsen hull is invariant under {lean}`Γ`. -/
 @[simp]
 theorem smul_mem_nielsenHull_iff (g : Γ) (z : ℍ) :
     g • z ∈ Γ.nielsenHull ↔ z ∈ Γ.nielsenHull := by
@@ -112,7 +114,7 @@ theorem isClosed_nielsenCore : IsClosed Γ.nielsenCore := by
   exact Γ.isClosed_nielsenHull
 
 /-- The coarse Nielsen core is the whole orbit space exactly when the limit set is the whole
-circle, that is, when `Γ` is of the first kind. -/
+circle, that is, when {lean}`Γ` is of the first kind. -/
 theorem nielsenCore_eq_univ_iff : Γ.nielsenCore = univ ↔ Γ.limitSet = univ := by
   rw [← nielsenHull_eq_univ_iff]
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -140,7 +142,7 @@ theorem isOpenQuotientMap_nielsenCoreProjection : IsOpenQuotientMap Γ.nielsenCo
   rw [val_nielsenCoreProjection_apply]
   simp only [Function.comp_apply, e, Homeomorph.setCongr_apply, Set.restrictPreimage_mk]
 
-/-- The fibres of the core projection are exactly the `Γ`-orbits in the hull. -/
+/-- The fibres of the core projection are exactly the {lean}`Γ`-orbits in the hull. -/
 theorem nielsenCoreProjection_eq_iff {z w : Γ.nielsenHull} :
     Γ.nielsenCoreProjection z = Γ.nielsenCoreProjection w ↔ ∃ g : Γ, g • w.val = z.val := by
   rw [Subtype.ext_iff, val_nielsenCoreProjection_apply, val_nielsenCoreProjection_apply,

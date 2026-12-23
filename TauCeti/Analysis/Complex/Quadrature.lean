@@ -10,31 +10,38 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Analysis.Complex.Schwarz
 import TauCeti.Analysis.Normed.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadrature error for kernel-weighted holomorphic integrals
 
-Given a scalar kernel `κ : V → ℂ` and a Banach-valued holomorphic map `f : V → E` on a ball
-`ball ζ r` in a complex normed space `V`, approximating the cell integral `∫ y in A, κ y • f y ∂μ`
-over a finite-measure subset `A ⊆ ball ζ δ` (`δ ≤ r`) by the one-point value
-`μ.real A • (κ ζ • f ζ)` incurs an error controlled by the oscillation of `κ` on `A` and the
-supremum of `‖f‖` on `ball ζ r` (`TauCeti.norm_setIntegral_smul_sub_measureReal_smul_le`).
+Given a scalar kernel $`\kappa : V \to \mathbb{C}` and a Banach-valued holomorphic map
+$`f : V \to E` on a ball $`\operatorname{ball}(\zeta, r)` in a complex normed space $`V`,
+approximating the cell integral $`\int_{y \in A} \kappa(y) \cdot f(y) \, d\mu` over a finite-measure
+subset $`A \subseteq \operatorname{ball}(\zeta, \delta)` ($`\delta \le r`) by the one-point value
+$`\mu(A) \cdot (\kappa(\zeta) \cdot f(\zeta))` incurs an error controlled by the oscillation of
+$`\kappa` on $`A` and the supremum of $`\|f\|` on $`\operatorname{ball}(\zeta, r)`
+({forward}`TauCeti.norm_setIntegral_smul_sub_measureReal_smul_le`).
 
 Summing this cell bound across a measurable small-ball partition turns integral representations of
 holomorphic functions (such as the Cauchy or Cauchy–Pompeiu formulas) into uniform finite-rank
-point-evaluation approximations, as in `TauCeti/Analysis/Complex/Runge/Operator.lean`.
+point-evaluation approximations, as in {module -checked}`TauCeti.Analysis.Complex.Runge.Operator`.
 
 ## Main results
 
-* `TauCeti.norm_setIntegral_smul_sub_measureReal_smul_le`: if `A ⊆ ball ζ δ` has finite measure
-  with `δ ≤ r`, `‖κ y - κ ζ‖ ≤ ε` on `A`, and `f` is holomorphic and bounded in norm by `B` on
-  `ball ζ r`, then
-  `‖(∫ y in A, κ y • f y ∂μ) - μ.real A • (κ ζ • f ζ)‖ ≤ μ.real A * ((ε + 2 * ‖κ ζ‖ * δ / r) * B)`.
-* `TauCeti.norm_setIntegral_smul_sub_sum_measureReal_smul_le`: summing the single-cell bound across
-  a finite measurable partition `⋃ j, A j = s` with `A j ⊆ ball (ζ j) δ` (`δ ≤ r`) and
-  `‖κ (ζ j)‖ ≤ M` bounds
-  `‖(∫ y in s, κ y • f y ∂μ) - ∑ j, μ.real (A j) • (κ (ζ j) • f (ζ j))‖` by
-  `μ.real s * ((ε + 2 * M * δ / r) * B)`.
+* {forward}`TauCeti.norm_setIntegral_smul_sub_measureReal_smul_le`: if
+  $`A \subseteq \operatorname{ball}(\zeta, \delta)` has finite measure with $`\delta \le r`,
+  $`\|\kappa y - \kappa \zeta\| \le \varepsilon` on $`A`, and $`f` is holomorphic and bounded in
+  norm by $`B` on $`\operatorname{ball}(\zeta, r)`, then
+  $`\left\|\int_{y \in A} \kappa(y) \cdot f(y) \, d\mu - \mu(A) \cdot (\kappa(\zeta) \cdot f(\zeta))\right\| \le \mu(A) \cdot ((\varepsilon + 2 \|\kappa(\zeta)\| \delta / r) \cdot B)`.
+* {forward}`TauCeti.norm_setIntegral_smul_sub_sum_measureReal_smul_le`: summing the single-cell
+  bound across a finite measurable partition $`\bigcup j, A j = s` with
+  $`A(j) \subseteq \operatorname{ball}(\zeta(j), \delta)` ($`\delta \le r`) and
+  $`\|\kappa (\zeta j)\| \le M` bounds
+  $`\left\|\int_{y \in s} \kappa(y) \cdot f(y) \, d\mu - \sum_j \mu(A(j)) \cdot (\kappa(\zeta(j)) \cdot f(\zeta(j)))\right\|`
+  by $`\mu(s) \cdot ((\varepsilon + 2 M \delta / r) \cdot B)`.
 -/
 
 public section
@@ -44,10 +51,11 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- **One-point quadrature error for a kernel-weighted holomorphic map.** If `A ⊆ ball ζ δ` has
-finite measure with `δ ≤ r`, `κ` varies by at most `ε` from `κ ζ` on `A`, and `f` is holomorphic
-and bounded in norm by `B` on `ball ζ r`, then replacing `∫ y in A, κ y • f y ∂μ` by
-`μ.real A • (κ ζ • f ζ)` incurs error at most `μ.real A * ((ε + 2 * ‖κ ζ‖ * δ / r) * B)`. -/
+/-- *One-point quadrature error for a kernel-weighted holomorphic map.* If {lean}`A ⊆ ball ζ δ` has
+finite measure with $`\delta \le r`, {lean}`κ` varies by at most {lean}`ε` from {lean}`κ ζ` on
+{lean}`A`, and {lean}`f` is holomorphic and bounded in norm by {lean}`B` on {lean}`ball ζ r`, then
+replacing {lean}`∫ y in A, κ y • f y ∂μ` by {lean}`μ.real A • (κ ζ • f ζ)` incurs error at most
+{lean}`μ.real A * ((ε + 2 * ‖κ ζ‖ * δ / r) * B)`. -/
 theorem norm_setIntegral_smul_sub_measureReal_smul_le
     {V E : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [MeasurableSpace V]
     [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
@@ -82,12 +90,13 @@ theorem norm_setIntegral_smul_sub_measureReal_smul_le
           (mul_le_mul_of_nonneg_left hf_diff (norm_nonneg _))
     _ = (ε + 2 * ‖κ ζ‖ * δ / r) * B := by ring
 
-/-- **Partition quadrature error for a kernel-weighted holomorphic map.** For a finite measurable
-partition `⋃ j, A j = s` of a finite-measure set `s` with each cell `A j ⊆ ball (ζ j) δ` (`δ ≤ r`),
-if `κ` varies by at most `ε` from `κ (ζ j)` on `A j`, `‖κ (ζ j)‖ ≤ M`, and `f` is holomorphic and
-bounded in norm by `B` on each `ball (ζ j) r`, then replacing `∫ y in s, κ y • f y ∂μ` by
-`∑ j, μ.real (A j) • (κ (ζ j) • f (ζ j))` incurs error at most
-`μ.real s * ((ε + 2 * M * δ / r) * B)`. -/
+/-- *Partition quadrature error for a kernel-weighted holomorphic map.* For a finite measurable
+partition {lean}`⋃ j, A j = s` of a finite-measure set {lean}`s` with each cell
+$`A(j) \subseteq \operatorname{ball}(\zeta(j), \delta)` ($`\delta \le r`), if {lean}`κ` varies by at
+most {lean}`ε` from $`\kappa(\zeta(j))` on $`A(j)`, $`\|\kappa (\zeta j)\| \le M`, and {lean}`f` is
+holomorphic and bounded in norm by {lean}`B` on each $`\operatorname{ball}(\zeta(j), r)`, then
+replacing {lean}`∫ y in s, κ y • f y ∂μ` by {lean}`∑ j, μ.real (A j) • (κ (ζ j) • f (ζ j))` incurs
+error at most {lean}`μ.real s * ((ε + 2 * M * δ / r) * B)`. -/
 theorem norm_setIntegral_smul_sub_sum_measureReal_smul_le
     {ι V E : Type*} [Fintype ι] [NormedAddCommGroup V] [NormedSpace ℂ V] [MeasurableSpace V]
     [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]

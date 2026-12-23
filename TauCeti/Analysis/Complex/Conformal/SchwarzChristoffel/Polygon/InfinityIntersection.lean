@@ -8,10 +8,12 @@ module
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Polygon.ClosingSide
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 
+set_option doc.verso true
+
 /-!
 # Intersection of the two Schwarz--Christoffel closing sides
 
-When the exponent sum is `-2`, the final finite vertex, the common value at infinity,
+When the exponent sum is $`-2`, the final finite vertex, the common value at infinity,
 and the first finite vertex occur in strict order on a horizontal line. Consequently the
 two closing sides meet exactly at their shared endpoint. Their finite boundary
 parametrizations omit that endpoint, so the two unbounded real rays have disjoint images.
@@ -20,8 +22,8 @@ Schwarz--Christoffel boundary is simple.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section

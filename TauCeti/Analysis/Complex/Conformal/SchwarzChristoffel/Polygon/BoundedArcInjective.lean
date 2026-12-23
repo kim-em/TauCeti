@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Polygon.Boundary
 
+set_option doc.verso true
+
 /-!
 # Injectivity of the bounded Schwarz--Christoffel boundary arc
 
@@ -22,8 +24,8 @@ needed for this bounded arc.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section

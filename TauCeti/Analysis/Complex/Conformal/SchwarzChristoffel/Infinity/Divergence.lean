@@ -10,37 +10,41 @@ import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.SideLength
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divergence of Schwarz--Christoffel boundary values at infinity
 
-For Schwarz--Christoffel data with total exponent `S = ∑ i, e i`, the boundary density is
-asymptotic to `|x| ^ S` at either end of the real axis.  Consequently, when `-1 ≤ S`, the
+For Schwarz--Christoffel data with total exponent $`S = \sum_i e_i`, the boundary density is
+asymptotic to $`|x|^S` at either end of the real axis.  Consequently, when $`-1 \le S`, the
 two outer boundary edges have infinite length and their boundary values escape every bounded set.
 
 This is the counterpart to the finite vertex-at-infinity theory of
-`TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Infinity.Basic`, which applies when
-`S < -1`.  The two regimes decide whether the point at infinity of the upper half-plane is sent to
-a finite vertex (`S < -1`) or to a vertex at infinity (`-1 ≤ S`, this file).
+{module -checked}`TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Infinity.Basic`, which
+applies when $`S < -1`. The two regimes decide whether the point at infinity of the upper half-plane
+is sent to a finite vertex ($`S < -1`) or to a vertex at infinity ($`-1 \le S`, this file).
 
 ## Main results
 
-* `TauCeti.tendsto_schwarzChristoffelDensity_div_rpow_atTop` and
-  `TauCeti.tendsto_schwarzChristoffelDensity_div_rpow_atBot` identify the leading term of the
-  boundary density at both ends of the real axis.
-* `TauCeti.tendsto_integral_schwarzChristoffelDensity_atTop` and
-  `TauCeti.tendsto_integral_schwarzChristoffelDensity_atBot` show that the two outer boundary
-  edges have infinite length when the total exponent is at least `-1`.
-* `TauCeti.tendsto_schwarzChristoffelBoundary_atTop_cobounded` and
-  `TauCeti.tendsto_schwarzChristoffelBoundary_atBot_cobounded` show that the boundary values on
-  those edges tend to the cobounded filter of `ℂ`.
-* `TauCeti.isProperMap_schwarzChristoffelBoundary` -- when also every finite prevertex is
-  integrable, the boundary map `ℝ → ℂ` is proper; in particular its range is closed.
+* {forward}`TauCeti.tendsto_schwarzChristoffelDensity_div_rpow_atTop` and
+  {forward}`TauCeti.tendsto_schwarzChristoffelDensity_div_rpow_atBot` identify the leading term of
+  the boundary density at both ends of the real axis.
+* {forward}`TauCeti.tendsto_integral_schwarzChristoffelDensity_atTop` and
+  {forward}`TauCeti.tendsto_integral_schwarzChristoffelDensity_atBot` show that the two outer
+  boundary edges have infinite length when the total exponent is at least $`-1`.
+* {forward}`TauCeti.tendsto_schwarzChristoffelBoundary_atTop_cobounded` and
+  {forward}`TauCeti.tendsto_schwarzChristoffelBoundary_atBot_cobounded` show that the boundary
+  values on those edges tend to the cobounded filter of $`\mathbb{C}`.
+* {forward}`TauCeti.isProperMap_schwarzChristoffelBoundary` -- when also every finite prevertex is
+  integrable, the boundary map $`\mathbb{R} \to \mathbb{C}` is proper; in particular its range is
+  closed.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -53,8 +57,8 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **Asymptotic boundary density at positive infinity.**  The Schwarz--Christoffel density is
-asymptotic to `x ^ (∑ i, e i)` as `x → +∞`. -/
+/-- *Asymptotic boundary density at positive infinity.*  The Schwarz--Christoffel density is
+asymptotic to $`x^{\sum_i e_i}` as $`x \to +\infty`. -/
 theorem tendsto_schwarzChristoffelDensity_div_rpow_atTop (a e : ι → ℝ) :
     Tendsto (fun x : ℝ => schwarzChristoffelDensity a e x / x ^ ∑ i, e i)
       atTop (𝓝 1) := by
@@ -84,8 +88,8 @@ theorem tendsto_schwarzChristoffelDensity_div_rpow_atTop (a e : ι → ℝ) :
     _ = (∏ i, |x - a i| ^ e i) / x ^ ∑ i, e i := by
       rw [Real.rpow_sum_of_pos hx]
 
-/-- **Asymptotic boundary density at negative infinity.**  The Schwarz--Christoffel density is
-asymptotic to `(-x) ^ (∑ i, e i)` as `x → -∞`. -/
+/-- *Asymptotic boundary density at negative infinity.*  The Schwarz--Christoffel density is
+asymptotic to $`(-x)^{\sum_i e_i}` as $`x \to -\infty`. -/
 theorem tendsto_schwarzChristoffelDensity_div_rpow_atBot (a e : ι → ℝ) :
     Tendsto (fun x : ℝ => schwarzChristoffelDensity a e x / (-x) ^ ∑ i, e i)
       atBot (𝓝 1) :=
@@ -93,8 +97,8 @@ theorem tendsto_schwarzChristoffelDensity_div_rpow_atBot (a e : ι → ℝ) :
     tendsto_neg_atBot_atTop).congr fun x => by
       simp [schwarzChristoffelDensity_neg]
 
-/-- In the nonintegrable exponent range, the boundary density eventually dominates `(2 * t)⁻¹`
-at positive infinity. -/
+/-- In the nonintegrable exponent range, the boundary density eventually dominates
+$`(2 \cdot t)^{-1}` at positive infinity. -/
 private theorem eventually_inv_two_mul_le_schwarzChristoffelDensity (a e : ι → ℝ)
     (hsum : -1 ≤ ∑ i, e i) :
     ∀ᶠ t : ℝ in atTop, (2 * t)⁻¹ ≤ schwarzChristoffelDensity a e t := by
@@ -107,8 +111,8 @@ private theorem eventually_inv_two_mul_le_schwarzChristoffelDensity (a e : ι �
       mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le ht1 hsum) (by norm_num)
     _ ≤ schwarzChristoffelDensity a e t := (le_div_iff₀ hpow).mp ht
 
-/-- **The right-hand outer edge has infinite length.**  If the total turning exponent is at least
-`-1`, the integral of the boundary density from any point to the right of every prevertex with a
+/-- *The right-hand outer edge has infinite length.*  If the total turning exponent is at least
+$`-1`, the integral of the boundary density from any point to the right of every prevertex with a
 nonzero exponent tends to infinity at positive infinity. -/
 theorem tendsto_integral_schwarzChristoffelDensity_atTop {a e : ι → ℝ} {p : ℝ}
     (hp : ∀ i, e i ≠ 0 → a i < p) (hsum : -1 ≤ ∑ i, e i) :
@@ -147,8 +151,8 @@ theorem tendsto_integral_schwarzChristoffelDensity_atTop {a e : ι → ℝ} {p :
       intervalIntegral.integral_mono_on hx (hinv.intervalIntegrable_of_Icc hx)
         (hint.mono_set (uIcc_subset_uIcc_right hRmem)) fun t ht => (hR t ht.1).1
 
-/-- **The left-hand outer edge has infinite length.**  If the total turning exponent is at least
-`-1`, the integral of the boundary density up to any point to the left of every prevertex with a
+/-- *The left-hand outer edge has infinite length.*  If the total turning exponent is at least
+$`-1`, the integral of the boundary density up to any point to the left of every prevertex with a
 nonzero exponent tends to infinity at negative infinity. -/
 theorem tendsto_integral_schwarzChristoffelDensity_atBot {a e : ι → ℝ} {p : ℝ}
     (hp : ∀ i, e i ≠ 0 → p < a i) (hsum : -1 ≤ ∑ i, e i) :
@@ -159,8 +163,8 @@ theorem tendsto_integral_schwarzChristoffelDensity_atBot {a e : ι → ℝ} {p :
   simpa only [neg_neg] using intervalIntegral.integral_comp_neg
     (f := fun t => schwarzChristoffelDensity a e t) (a := -p) (b := -x)
 
-/-- **A Schwarz--Christoffel boundary edge escapes at positive infinity.**  If the total turning
-exponent is at least `-1`, the canonical boundary values on the right-hand outer edge tend to the
+/-- *A Schwarz--Christoffel boundary edge escapes at positive infinity.*  If the total turning
+exponent is at least $`-1`, the canonical boundary values on the right-hand outer edge tend to the
 cobounded filter of the complex plane. -/
 theorem tendsto_schwarzChristoffelBoundary_atTop_cobounded (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) (hsum : -1 ≤ ∑ i, e i) :
@@ -186,8 +190,8 @@ theorem tendsto_schwarzChristoffelBoundary_atTop_cobounded (a e : ι → ℝ)
     rw [hx, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hnonneg]
   simpa [Function.comp_def] using (tendsto_add_const_cobounded (B R)).comp hdiff
 
-/-- **A Schwarz--Christoffel boundary edge escapes at negative infinity.**  If the total turning
-exponent is at least `-1`, the canonical boundary values on the left-hand outer edge tend to the
+/-- *A Schwarz--Christoffel boundary edge escapes at negative infinity.*  If the total turning
+exponent is at least $`-1`, the canonical boundary values on the left-hand outer edge tend to the
 cobounded filter of the complex plane. -/
 theorem tendsto_schwarzChristoffelBoundary_atBot_cobounded (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) (hsum : -1 ≤ ∑ i, e i) :
@@ -212,9 +216,9 @@ theorem tendsto_schwarzChristoffelBoundary_atBot_cobounded (a e : ι → ℝ)
       Complex.norm_exp_ofReal_mul_I, mul_one]
   simpa [Function.comp_def] using (tendsto_const_sub_cobounded (B R)).comp hdiff
 
-/-- **The Schwarz--Christoffel boundary map is proper** when every finite prevertex is integrable
-and the total turning exponent is at least `-1`: it is continuous on all of `ℝ` and escapes every
-bounded set at both ends of the real axis. -/
+/-- *The Schwarz--Christoffel boundary map is proper* when every finite prevertex is integrable and
+the total turning exponent is at least $`-1`: it is continuous on all of $`\mathbb{R}` and escapes
+every bounded set at both ends of the real axis. -/
 theorem isProperMap_schwarzChristoffelBoundary (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     (hfinite : ∀ j, -1 < ∑ i with a i = a j, e i) (hsum : -1 ≤ ∑ i, e i) :
     IsProperMap (schwarzChristoffelBoundary a e z₀) := by

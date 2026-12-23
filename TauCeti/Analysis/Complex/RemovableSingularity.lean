@@ -7,62 +7,67 @@ module
 
 public import Mathlib.Analysis.Complex.RemovableSingularity
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removable singularities along a coordinate hyperplane
 
-Let `V` be a finite-dimensional complex normed space, `U ⊆ V` and `s ⊆ ℂ` open sets, and `c` a
-point of `ℂ`. This file proves the Riemann extension theorem across the coordinate hyperplane
-`V × {c}`: a function `f` analytic on `U × (s \ {c})` whose slices `z ↦ f (w, z)` are bounded near
-`c` extends to a function analytic on all of `U × s`, and the extension is unique.
+Let $`V` be a finite-dimensional complex normed space, $`U \subseteq V` and
+$`s \subseteq \mathbb{C}` open sets, and $`c` a point of $`\mathbb{C}`. This file proves the Riemann
+extension theorem across the coordinate hyperplane $`V \times \{c\}`: a function $`f` analytic on
+$`U \times (s \setminus \{c\})` whose slices $`z \mapsto f (w, z)` are bounded near $`c` extends to a function
+analytic on all of $`U \times s`, and the extension is unique.
 
-Only the slices of `f` are assumed bounded, not `f` itself near `U × {c}`. Each slice extends
-across `c` by the one-variable removable singularity theorem
-(`Complex.differentiableOn_update_limUnder_of_bddAbove`), and the slice extensions together form
-the extension of `f`. They do not give its joint analyticity: near a point `(w₀, c)` the extension
-is written as the Cauchy integral
-`(w, z) ↦ (2πi)⁻¹ ∮ ζ in C(c, ρ), (ζ - z)⁻¹ • f (w, ζ)`
-over a circle on which `f` is jointly analytic, and this integral depends analytically on the
-parameter `(w, z)` by `TauCeti.analyticAt_circleIntegral`.
+Only the slices of $`f` are assumed bounded, not $`f` itself near $`U \times \{c\}`. Each slice extends
+across $`c` by the one-variable removable singularity theorem
+({name}`Complex.differentiableOn_update_limUnder_of_bddAbove`), and the slice extensions together
+form the extension of $`f`. They do not give its joint analyticity: near a point $`(w_0, c)` the
+extension is written as the Cauchy integral $`(w, z) \mapsto (2\pi i)^{-1} \oint_{\zeta \in C(c, \rho)} (\zeta - z)^{-1} \cdot f(w, \zeta)`
+over a circle on which $`f` is jointly analytic, and this integral depends analytically on the
+parameter $`(w, z)` by {name}`TauCeti.analyticAt_circleIntegral`.
 
 This extension theorem is the step of Puiseux-type arguments with parameters in which the roots of
 a polynomial with analytic coefficients, known to be analytic off a hyperplane and bounded near
 it, are shown to be analytic across it.
 
-The file also records the one-variable removable singularity at infinity used to extend
-functions to the Riemann sphere: if a `C^n` map `u : ℂ → E` is holomorphic near infinity and
-tends to `0` there, then `s ↦ u (1 / s)`, extended by `0` at `s = 0`, is `C^n`
-(`TauCeti.contDiff_update_comp_inv`). For compactly supported `u` this holds without
-holomorphy, since then `s ↦ u (1 / s)` vanishes near `0`
-(`HasCompactSupport.contDiff_update_comp_inv`).
+The file also records the one-variable removable singularity at infinity used to extend functions to
+the Riemann sphere: if a $`C^n` map $`u : \mathbb{C} \to E` is holomorphic near infinity and tends
+to $`0` there, then $`s \mapsto u (1 / s)`, extended by $`0` at $`s = 0`, is $`C^n`
+({forward}`TauCeti.contDiff_update_comp_inv`). For compactly supported $`u` this holds without
+holomorphy, since then $`s \mapsto u (1 / s)` vanishes near $`0`
+({forward}`HasCompactSupport.contDiff_update_comp_inv`).
 
-Finally, it provides one-variable removable-singularity patching across a relatively closed
-discrete subset `E` (`Eᶜ ∈ codiscreteWithin Ω`): a function `f : ℂ → F` complex-differentiable on
-`Ω \ E` that agrees on `𝓝[≠] a` with a function analytic at `a` for every `a ∈ Ω ∩ E` agrees on
-`Ω \ E` with a function complex-differentiable on all of `Ω`
-(`TauCeti.exists_differentiableOn_eqOn_of_analyticAt_nhdsNE`). Together with the one-point
-removable singularity theorem this gives the removable singularity theorem across such a set, for
-functions bounded near it (`TauCeti.exists_differentiableOn_eqOn_sdiff_of_bddAbove`).
+Finally, it provides one-variable removable-singularity patching across a relatively closed discrete
+subset $`E` ($`E^c \in \operatorname{codiscreteWithin}(\Omega)`): a function $`f : \mathbb{C} \to F`
+complex-differentiable on $`\Omega \setminus E` that agrees on $`\mathcal{N}[\ne] a` with a function analytic at
+$`a` for every $`a \in \Omega \cap E` agrees on $`\Omega \setminus E` with a function complex-differentiable on
+all of $`\Omega` ({forward}`TauCeti.exists_differentiableOn_eqOn_of_analyticAt_nhdsNE`). Together
+with the one-point removable singularity theorem this gives the removable singularity theorem across
+such a set, for functions bounded near it
+({forward}`TauCeti.exists_differentiableOn_eqOn_sdiff_of_bddAbove`).
 
 ## Main results
 
-* `TauCeti.exists_analyticOnNhd_prod_eqOn`: **the Riemann extension theorem across a coordinate
-  hyperplane.**
-* `TauCeti.eqOn_prod_of_eqOn_prod_diff_singleton`: uniqueness of the extension, for continuous
-  functions.
-* `TauCeti.eqOn_conj_extension`: compatibility of continuous extensions with complex conjugation
-  of the punctured coordinate, carried through the exceptional hyperplane by continuity.
-* `TauCeti.bddAbove_slice_of_local`, `TauCeti.extension_ne_zero_of_local`: the transverse slices
-  of a function locally equal off the hyperplane to a function continuous on it are bounded, and
-  an extension across the hyperplane keeps a local nonvanishing witness nonvanishing there.
-* `TauCeti.exists_differentiableOn_eqOn_of_analyticAt_nhdsNE`: removable-singularity patching across
-  a relatively closed discrete subset.
-* `TauCeti.exists_differentiableOn_eqOn_sdiff_of_bddAbove`: in one variable, a function
+* {forward}`TauCeti.exists_analyticOnNhd_prod_eqOn`: *the Riemann extension theorem across a
+  coordinate hyperplane.*
+* {forward}`TauCeti.eqOn_prod_of_eqOn_prod_diff_singleton`: uniqueness of the extension, for
+  continuous functions.
+* {forward}`TauCeti.eqOn_conj_extension`: compatibility of continuous extensions with complex
+  conjugation of the punctured coordinate, carried through the exceptional hyperplane by continuity.
+* {forward}`TauCeti.bddAbove_slice_of_local`, {forward}`TauCeti.extension_ne_zero_of_local`: the
+  transverse slices of a function locally equal off the hyperplane to a function continuous on it
+  are bounded, and an extension across the hyperplane keeps a local nonvanishing witness
+  nonvanishing there.
+* {forward}`TauCeti.exists_differentiableOn_eqOn_of_analyticAt_nhdsNE`: removable-singularity
+  patching across a relatively closed discrete subset.
+* {forward}`TauCeti.exists_differentiableOn_eqOn_sdiff_of_bddAbove`: in one variable, a function
   holomorphic off a discrete set and locally bounded near it extends holomorphically.
 
 ## References
 
-* R. C. Gunning, H. Rossi, *Analytic Functions of Several Complex Variables*, Chapter I (the
+* R. C. Gunning, H. Rossi, _Analytic Functions of Several Complex Variables_, Chapter I (the
   Riemann extension theorem).
 * S. McCallum, A. Parusiński, L. Paunescu, *Validity proof of Lazard's method for CAD
   construction*, J. Symbolic Comput. 92 (2019), §4, for its use in Puiseux-type arguments with
@@ -75,8 +80,9 @@ open Complex ComplexConjugate Filter Function Metric Real Set Topology
 
 namespace TauCeti
 
-/-- **Uniqueness of extensions across a coordinate hyperplane.** Two functions continuous on
-`U × s`, for `s ⊆ ℂ` open, which agree off the hyperplane `z = c` agree on all of `U × s`. -/
+/-- *Uniqueness of extensions across a coordinate hyperplane.* Two functions continuous on
+$`U \times s`, for $`s \subseteq \mathbb{C}` open, which agree off the hyperplane $`z = c` agree on
+all of $`U \times s`. -/
 theorem eqOn_prod_of_eqOn_prod_diff_singleton {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [T2Space Y] {g₁ g₂ : X × ℂ → Y} {U : Set X} {s : Set ℂ} {c : ℂ}
     (hs : IsOpen s) (h₁ : ContinuousOn g₁ (U ×ˢ s)) (h₂ : ContinuousOn g₂ (U ×ˢ s))
@@ -85,11 +91,11 @@ theorem eqOn_prod_of_eqOn_prod_diff_singleton {X Y : Type*} [TopologicalSpace X]
   rw [closure_prod_eq, sdiff_eq]
   exact prod_mono subset_closure ((dense_compl_singleton c).open_subset_closure_inter hs)
 
-/-- Conjugation compatibility of the pole-removed extensions: if continuous functions `g i` on
-`U × ball 0 R'` agree off the hyperplane `z = 0` with the monomial `z ^ (n * a)` times branches
-`r i` that satisfy it, then the `g i` satisfy it on the full product, by continuity through the
-exceptional hyperplane. The removed pole is a real monomial, so scaling commutes with
-conjugation. -/
+/-- Conjugation compatibility of the pole-removed extensions: if continuous functions {lean}`g i` on
+{lean}`U × ball 0 R'` agree off the hyperplane $`z = 0` with the monomial $`z^{n \cdot a}` times
+branches {lean}`r i` that satisfy it, then the {lean}`g i` satisfy it on the full product, by
+continuity through the exceptional hyperplane. The removed pole is a real monomial, so scaling
+commutes with conjugation. -/
 lemma eqOn_conj_extension {E ι : Type*} [TopologicalSpace E] {U : Set E} {n a : ℕ} {R' : ℝ}
     {τ : E → E} {g r : ι → E × ℂ → ℂ} {σ : ι → ι}
     (hgc : ∀ i, ContinuousOn (g i) (U ×ˢ ball 0 R'))
@@ -107,8 +113,8 @@ lemma eqOn_conj_extension {E ι : Type*} [TopologicalSpace E] {U : Set E} {n a :
   intro b hb
   simp only [hge (σ i) hb, hge i (hκS hb), hσ i b hb, map_mul, map_pow, Complex.conj_conj]
 
-/-- If a function agrees off the hyperplane `z = c` with a function continuous at `(x, c)`, for
-each `x ∈ U`, then its transverse slices are bounded near `c` away from `c`. -/
+/-- If a function agrees off the hyperplane $`z = c` with a function continuous at $`(x, c)`, for
+each $`x \in U`, then its transverse slices are bounded near {lean}`c` away from {lean}`c`. -/
 theorem bddAbove_slice_of_local {X : Type*} [TopologicalSpace X] {Y : Type*}
     [SeminormedAddGroup Y] {q : X × ℂ → Y} {U : Set X} {c : ℂ}
     (hlocalq : ∀ x ∈ U, ∃ v : X × ℂ → Y,
@@ -124,9 +130,9 @@ theorem bddAbove_slice_of_local {X : Type*} [TopologicalSpace X] {Y : Type*}
   rintro _ ⟨z, ⟨hz, hz0⟩, rfl⟩
   simpa only [comp_apply, hz.1 hz0] using hz.2
 
-/-- An extension `w` of `q` across the hyperplane `z = c`, continuous along it, agrees with a
-nonvanishing local witness also on the hyperplane, by uniqueness of the limit along a punctured
-slice. Thus no zero is introduced by extension. -/
+/-- An extension {lean}`w` of {lean}`q` across the hyperplane $`z = c`, continuous along it, agrees
+with a nonvanishing local witness also on the hyperplane, by uniqueness of the limit along a
+punctured slice. Thus no zero is introduced by extension. -/
 theorem extension_ne_zero_of_local {X : Type*} [TopologicalSpace X] {Y : Type*} [Zero Y]
     [TopologicalSpace Y] [T2Space Y] {q w : X × ℂ → Y} {U : Set X} {s : Set ℂ} {c : ℂ}
     (hs : IsOpen s) (hc : c ∈ s) (hw : ∀ x ∈ U, ContinuousAt w (x, c))
@@ -154,8 +160,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {f : V × ℂ → E} {U : Set V} {s : Set ℂ}
   {c : ℂ}
 
-/-- The slice of `f` at `w`, extended across `c` by its limit there, is complex differentiable on
-`s`. -/
+/-- The slice of {lean}`f` at {lean}`w`, extended across {lean}`c` by its limit there, is complex
+differentiable on {lean}`s`. -/
 private theorem differentiableOn_update_limUnder_slice (hs : IsOpen s)
     (hf : AnalyticOnNhd ℂ f (U ×ˢ (s \ {c}))) {w : V} (hw : w ∈ U)
     (hb : ∃ t ∈ 𝓝 c, BddAbove (norm ∘ (fun z => f (w, z)) '' (t \ {c}))) :
@@ -177,11 +183,11 @@ private theorem differentiableOn_update_limUnder_slice (hs : IsOpen s)
 
 variable [FiniteDimensional ℂ V]
 
-/-- **The Riemann extension theorem across a coordinate hyperplane.** Let `U ⊆ V` and `s ⊆ ℂ` be
-open. If `f` is analytic on `U × (s \ {c})` and, when `c ∈ s`, each slice `z ↦ f (w, z)`, for
-`w ∈ U`, is bounded on a punctured neighbourhood of `c`, then some `g` analytic on `U × s` agrees
-with `f` on `U × (s \ {c})`. Such a `g` is unique on `U × s` by
-`eqOn_prod_of_eqOn_prod_diff_singleton`. -/
+/-- *The Riemann extension theorem across a coordinate hyperplane.* Let $`U \subseteq V` and
+$`s \subseteq \mathbb{C}` be open. If {lean}`f` is analytic on $`U \times (s \setminus \{c\})` and, when $`c \in s`,
+each slice $`z \mapsto f (w, z)`, for $`w \in U`, is bounded on a punctured neighbourhood of
+{lean}`c`, then some $`g` analytic on $`U \times s` agrees with {lean}`f` on $`U \times (s \setminus \{c\})`. Such a
+$`g` is unique on $`U \times s` by {name}`eqOn_prod_of_eqOn_prod_diff_singleton`. -/
 theorem exists_analyticOnNhd_prod_eqOn (hU : IsOpen U) (hs : IsOpen s)
     (hf : AnalyticOnNhd ℂ f (U ×ˢ (s \ {c})))
     (hb : c ∈ s → ∀ w ∈ U, ∃ t ∈ 𝓝 c, BddAbove (norm ∘ (fun z => f (w, z)) '' (t \ {c}))) :
@@ -230,8 +236,8 @@ private theorem update_comp_inv_eventuallyEq {G : Type*} [Zero G] {u : ℂ → G
     update (fun y ↦ u y⁻¹) 0 0 =ᶠ[𝓝 s] fun y ↦ u y⁻¹ := by
   filter_upwards [eventually_ne_nhds hs] with y hy using update_of_ne hy _ _
 
-/-- **A removable singularity at infinity.** If a `C^n` map `u` is holomorphic near infinity and
-tends to `0` there, then `s ↦ u (1 / s)`, extended by `0` at `s = 0`, is `C^n`. -/
+/-- *A removable singularity at infinity.* If a $`C^n` map {lean}`u` is holomorphic near infinity
+and tends to $`0` there, then $`s \mapsto u (1 / s)`, extended by $`0` at $`s = 0`, is $`C^n`. -/
 theorem contDiff_update_comp_inv {n : WithTop ℕ∞} {u : ℂ → E} (hu : ContDiff ℝ n u)
     {R : ℝ} (hhol : ∀ w, R < ‖w‖ → DifferentiableAt ℂ u w) (hlim : Tendsto u (cobounded ℂ) (𝓝 0)) :
     ContDiff ℝ n (update (fun s ↦ u s⁻¹) 0 0) := by
@@ -255,8 +261,8 @@ theorem contDiff_update_comp_inv {n : WithTop ℕ∞} {u : ℂ → E} (hu : Cont
   · exact (hu.contDiffAt.comp s ((contDiffAt_inv ℂ hs).restrict_scalars ℝ)).congr_of_eventuallyEq
       (update_comp_inv_eventuallyEq hs)
 
-/-- If a `C^n` map `u` on `ℂ` is compactly supported, then `s ↦ u (1 / s)`, extended by `0` at
-`s = 0`, is `C^n`: it vanishes near `s = 0`. -/
+/-- If a $`C^n` map {lean}`u` on $`\mathbb{C}` is compactly supported, then $`s \mapsto u (1 / s)`,
+extended by $`0` at $`s = 0`, is $`C^n`: it vanishes near $`s = 0`. -/
 theorem _root_.HasCompactSupport.contDiff_update_comp_inv {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] {n : WithTop ℕ∞} {u : ℂ → G} (hc : HasCompactSupport u)
     (hu : ContDiff ℝ n u) :
@@ -283,11 +289,12 @@ end Infinity
 
 /-! ### Patching removable singularities across a relatively closed discrete subset -/
 
-/-- **Removable-singularity patching across a relatively closed discrete subset.** If `f : ℂ → F` is
-complex-differentiable on `Ω \ E` with `Eᶜ ∈ codiscreteWithin Ω` and agrees on `𝓝[≠] a` with a
-function analytic at `a` for each `a ∈ Ω ∩ E`, then `f` agrees on `Ω \ E` with a function
-complex-differentiable on all of `Ω`. Neither openness of `Ω`, completeness of `F`, nor `E ⊆ Ω` is
-required. -/
+/-- *Removable-singularity patching across a relatively closed discrete subset.* If
+$`f : \mathbb{C} \to F` is complex-differentiable on {lean}`Ω \ E` with
+{lean}`Eᶜ ∈ codiscreteWithin Ω` and agrees on $`\mathcal{N}[\ne] a` with a function analytic at $`a`
+for each $`a \in \Omega \cap E`, then {lean}`f` agrees on {lean}`Ω \ E` with a function
+complex-differentiable on all of {lean}`Ω`. Neither openness of {lean}`Ω`, completeness of
+{lean}`F`, nor $`E \subseteq \Omega` is required. -/
 theorem exists_differentiableOn_eqOn_of_analyticAt_nhdsNE
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
     {Ω E : Set ℂ} (hE : Eᶜ ∈ codiscreteWithin Ω) {f : ℂ → F}
@@ -327,9 +334,10 @@ theorem exists_differentiableOn_eqOn_of_analyticAt_nhdsNE
         (by rw [Set.sdiff_eq]; exact inter_mem self_mem_nhdsWithin hE_nhds)
     exact hdiff.congr_of_eventuallyEq hev (hfh ⟨hz₀, hz₀E⟩).symm
 
-/-- **Removable singularities across a discrete set.** Let `s ⊆ ℂ` be open and let `S` have no
-accumulation point in `s`. A function complex differentiable on `s \ S` and bounded off `S` near
-every point of `s ∩ S` agrees on `s \ S` with a function complex differentiable on `s`. -/
+/-- *Removable singularities across a discrete set.* Let $`s \subseteq \mathbb{C}` be open and let
+{lean}`S` have no accumulation point in {lean}`s`. A function complex differentiable on
+{lean}`s \ S` and bounded off {lean}`S` near every point of $`s \cap S` agrees on {lean}`s \ S` with
+a function complex differentiable on {lean}`s`. -/
 theorem exists_differentiableOn_eqOn_sdiff_of_bddAbove
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
     {f : ℂ → F} {s S : Set ℂ} (hs : IsOpen s)

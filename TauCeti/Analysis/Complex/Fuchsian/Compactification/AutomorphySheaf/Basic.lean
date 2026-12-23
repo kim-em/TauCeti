@@ -12,73 +12,87 @@ public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Basic
 import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 import TauCeti.NumberTheory.ModularForms.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The weight-`k` automorphy sheaf on the compactified quotient
+# The weight-$`k` automorphy sheaf on the compactified quotient
 
-Let `Γ ≤ PSL(2, ℝ)` be discrete, let `Γ' ≤ SL(2, ℝ)` have image in `Γ`, and let `k ∈ ℤ`. Write
-`π : ℍ → X(Γ)` for the projection of the upper half-plane to the compactified quotient. This file
-constructs the sheaf on `X(Γ)` of local weight-`k` automorphic forms for `Γ'`: its sections over an
-open set `U` are the functions `F : ℍ → ℂ`, vanishing off `π⁻¹(U)`, such that
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be discrete, let
+$`\Gamma' \le \operatorname{SL}(2, \mathbb{R})` have image in $`\Gamma`, and let
+$`k \in \mathbb{Z}`. Write $`\pi : \mathbb{H} \to X(\Gamma)` for the projection of the upper
+half-plane to the compactified quotient. This file constructs the sheaf on $`X(\Gamma)` of local
+weight-$`k` automorphic forms for $`\Gamma'`: its sections over an open set $`U` are the functions
+$`F : \mathbb{H} \to \mathbb{C}`, vanishing off $`\pi^{-1}(U)`, such that
 
-* `F (g • τ) = denom g τ ^ k * F τ` for every `g ∈ Γ'` and every `τ ∈ ℍ`;
-* `F` is holomorphic at every point of `π⁻¹(U)`;
-* `F` is bounded, in the sense of Mathlib's `OnePoint.IsBoundedAt`, at every cusp `c` of `Γ` whose
-  cusp orbit lies in `U`: `F ∣[k] g` is bounded at `i∞` for every `g` with `g • ∞ = c`.
+* $`F(g \cdot \tau) = \operatorname{denom}(g, \tau)^k \cdot F(\tau)` for every $`g \in \Gamma'` and
+  every $`\tau \in \mathbb{H}`;
+* $`F` is holomorphic at every point of $`\pi^{-1}(U)`;
+* $`F` is bounded, in the sense of Mathlib's {name}`OnePoint.IsBoundedAt`, at every cusp $`c` of
+  $`\Gamma` whose cusp orbit lies in $`U`: $`F \mid[k] g` is bounded at $`i\infty` for every $`g`
+  with $`g \cdot \infty = c`.
 
-This is the predicate `Subgroup.CompactifiedQuotient.IsAutomorphySection`. Over `U = X(Γ)` these
-are the `Γ'`-automorphic holomorphic functions on `ℍ` bounded at every cusp of `Γ`
-(`Subgroup.CompactifiedQuotient.isAutomorphySection_univ_iff`). These are the defining conditions
-of a weight-`k` modular form for `Γ'` when the cusps of `Γ` coincide with those of the projective
-image of `Γ'`. The boundedness condition at a cusp
-only involves `F` near the cusp (`Subgroup.CompactifiedQuotient.isBoundedAt_congr`): the
-neighbourhoods of a cusp orbit in `X(Γ)` pull back to horodiscs, along which `i∞` is approached
-after slashing by a lift of the scaling of a cusp datum. For a function satisfying the
-transformation law for a `Γ'` whose image contains `Γ` it depends only on the cusp orbit
-(`Subgroup.CuspDatum.isBoundedAt_of_cuspOrbit_eq`). Suppose a cusp datum `D` represents a
-cusp orbit in `U`, and its generator has a lift `g ∈ Γ'` with
-`(s * g * s⁻¹) 1 1 = -1`, where `s` lifts `D.scaling` (the irregular sign). In odd weight the
-expansion of a section, after slashing by `s⁻¹`, in the width parameter `q₂` then has only odd
-terms, so its order at the cusp is at least `1 / 2`, in the errata convention of Diamond–Shurman
-(`TauCeti.Subgroup.CuspDatum.analyticOrderAt_automorphyUntwist`).
+This is the predicate {forward}`Subgroup.CompactifiedQuotient.IsAutomorphySection`. Over
+$`U = X(\Gamma)` these are the $`\Gamma'`-automorphic holomorphic functions on $`\mathbb{H}` bounded
+at every cusp of $`\Gamma` ({forward}`Subgroup.CompactifiedQuotient.isAutomorphySection_univ_iff`).
+These are the defining conditions of a weight-$`k` modular form for $`\Gamma'` when the cusps of
+$`\Gamma` coincide with those of the projective image of $`\Gamma'`. The boundedness condition at a
+cusp only involves $`F` near the cusp ({forward}`Subgroup.CompactifiedQuotient.isBoundedAt_congr`):
+the neighbourhoods of a cusp orbit in $`X(\Gamma)` pull back to horodiscs, along which $`i\infty` is
+approached after slashing by a lift of the scaling of a cusp datum. For a function satisfying the
+transformation law for a $`\Gamma'` whose image contains $`\Gamma` it depends only on the cusp orbit
+({name (scope := "TauCeti.Analysis.Complex.Fuchsian.Cusp.Automorphy.Basic")}`Subgroup.CuspDatum.isBoundedAt_of_cuspOrbit_eq`).
+Suppose a cusp datum $`D` represents a cusp orbit in $`U`, and its generator has a lift
+$`g \in \Gamma'` with $`(s \cdot g \cdot s^{-1})(1, 1) = -1`, where $`s` lifts
+{name}`Subgroup.CuspDatum.scaling` of $`D` (the irregular sign). In odd weight the expansion of a
+section, after slashing by $`s^{-1}`, in the width parameter $`q_2` then has only odd terms, so its
+order at the cusp is at least $`1 / 2`, in the errata convention of Diamond–Shurman
+({name (scope := "TauCeti.Analysis.Complex.Fuchsian.Cusp.Automorphy.Basic")}`TauCeti.Subgroup.CuspDatum.analyticOrderAt_automorphyUntwist`).
 
-Restriction to a smaller open set `V` multiplies by the indicator function of `π⁻¹(V)`, and the
-sections form a sheaf of complex vector spaces
-(`Subgroup.CompactifiedQuotient.automorphySheaf`): compatible local sections glue, because every
-condition is local on `X(Γ)` once `Γ'` preserves the fibres of `π`
-(`Subgroup.CompactifiedQuotient.IsAutomorphySection.of_forall_exists`).
+Restriction to a smaller open set $`V` multiplies by the indicator function of $`\pi^{-1}(V)`, and
+the sections form a sheaf of complex vector spaces
+({forward}`Subgroup.CompactifiedQuotient.automorphySheaf`): compatible local sections glue, because
+every condition is local on $`X(\Gamma)` once $`\Gamma'` preserves the fibres of $`\pi`
+({forward}`Subgroup.CompactifiedQuotient.IsAutomorphySection.of_forall_exists`).
 
-The sheaf is a module over the holomorphic structure sheaf `𝒪` of `X(Γ)`: a holomorphic function
-`φ` on `U` acts on a section by multiplication with its pullback `φ ∘ π`, which is invariant,
-holomorphic on `π⁻¹(U)` and bounded near every cusp of `U`
-(`Subgroup.CompactifiedQuotient.IsAutomorphySection.comp_mul`). Restriction is semilinear along the
-restriction of functions, so this is a sheaf of `𝒪`-modules
-(`Subgroup.CompactifiedQuotient.automorphySheafOfModules`). Its local triviality, through the
-frames `Subgroup.LinearizingCoordinate.automorphyFrame` at elliptic points and
-`TauCeti.Subgroup.CuspDatum.automorphyFrame` at cusps, is
-`Subgroup.CompactifiedQuotient.isInvertible_automorphySheafOfModules`, in
-`TauCeti.Analysis.Complex.Fuchsian.Compactification.AutomorphySheaf.Invertible`.
+The sheaf is a module over the holomorphic structure sheaf $`\mathcal{O}` of $`X(\Gamma)`: a
+holomorphic function $`\varphi` on $`U` acts on a section by multiplication with its pullback
+$`\varphi \circ \pi`, which is invariant, holomorphic on $`\pi^{-1}(U)` and bounded near every cusp
+of $`U` ({forward}`Subgroup.CompactifiedQuotient.IsAutomorphySection.comp_mul`). Restriction is
+semilinear along the restriction of functions, so this is a sheaf of $`\mathcal{O}`-modules
+({forward}`Subgroup.CompactifiedQuotient.automorphySheafOfModules`). Its local triviality, through
+the frames
+{name (scope := "TauCeti.Analysis.Complex.Fuchsian.Elliptic.Automorphy.Basic")}`Subgroup.LinearizingCoordinate.automorphyFrame`
+at elliptic points and
+{name (scope := "TauCeti.Analysis.Complex.Fuchsian.Cusp.Automorphy.Basic")}`TauCeti.Subgroup.CuspDatum.automorphyFrame`
+at cusps, is
+{name (scope := "TauCeti.Analysis.Complex.Fuchsian.Compactification.AutomorphySheaf.Invertible")}`Subgroup.CompactifiedQuotient.isInvertible_automorphySheafOfModules`,
+in {module -checked}`TauCeti.Analysis.Complex.Fuchsian.Compactification.AutomorphySheaf.Invertible`.
 
 ## Main declarations
 
-* `Subgroup.CompactifiedQuotient.IsAutomorphySection`: local weight-`k` automorphic forms on
-  `π⁻¹(U)`.
-* `Subgroup.CompactifiedQuotient.automorphySections`: the complex vector space of them.
-* `Subgroup.CompactifiedQuotient.automorphySheaf`: the sheaf of complex vector spaces on `X(Γ)`.
-* `Subgroup.CompactifiedQuotient.automorphySheafOfModules`: the same sheaf as a sheaf of modules
-  over the holomorphic structure sheaf of `X(Γ)`.
+* {forward}`Subgroup.CompactifiedQuotient.IsAutomorphySection`: local weight-$`k` automorphic forms
+  on $`\pi^{-1}(U)`.
+* {forward}`Subgroup.CompactifiedQuotient.automorphySections`: the complex vector space of them.
+* {forward}`Subgroup.CompactifiedQuotient.automorphySheaf`: the sheaf of complex vector spaces on
+  $`X(\Gamma)`.
+* {forward}`Subgroup.CompactifiedQuotient.automorphySheafOfModules`: the same sheaf as a sheaf of
+  modules over the holomorphic structure sheaf of $`X(\Gamma)`.
 
 ## References
 
-The sheaf-of-vector-spaces construction follows `TauCeti.RiemannSurface.divisorSheaf`.
-The packaging as a sheaf of modules via `PresheafOfModules.ofPresheaf` follows
-`AlgebraicGeometry.Proj.twistingSheaf`, in turn following Mathlib's
-`AlgebraicGeometry.moduleStructurePresheaf`.
+The sheaf-of-vector-spaces construction follows
+{name (scope := "TauCeti.Analysis.Complex.RiemannSurface.Divisor.Sheaf")}`TauCeti.RiemannSurface.divisorSheaf`.
+The packaging as a sheaf of modules via {name}`PresheafOfModules.ofPresheaf` follows
+{name (scope := "TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Basic")}`AlgebraicGeometry.Proj.twistingSheaf`,
+in turn following Mathlib's
+{name (scope := "Mathlib.AlgebraicGeometry.StructureSheaf")}`AlgebraicGeometry.moduleStructurePresheaf`.
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, §§3.1–3.6, with the corrected irregular-cusp order convention
   of the errata to pp. 74–75.
-* Goro Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Princeton
+* Goro Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, Princeton
   University Press, 1971, §§2.1, 2.6.
 -/
 
@@ -98,8 +112,8 @@ section Cusp
 
 variable [DiscreteTopology Γ] {D : Γ.CuspDatum} {s : SL(2, ℝ)}
 
-/-- After the inverse of a lift of the scaling of a cusp datum, approaching `i∞` is approaching
-the cusp orbit in the compactified quotient. -/
+/-- After the inverse of a lift of the scaling of a cusp datum, approaching $`i\infty` is
+approaching the cusp orbit in the compactified quotient. -/
 private theorem tendsto_ofQuotient_quotientMk_inv_smul (hs : (s : PSL(2, ℝ)) = D.scaling) :
     Tendsto (fun z : ℍ ↦ ofQuotient (Quotient.mk (orbitRel Γ ℍ) (s⁻¹ • z))) atImInfty
       (𝓝 (ofCusp D.cuspOrbit)) := by
@@ -110,9 +124,9 @@ private theorem tendsto_ofQuotient_quotientMk_inv_smul (hs : (s : PSL(2, ℝ)) =
   rw [h]
   exact tendsto_comap
 
-/-- **Boundedness at a cusp is local.** If two functions agree on the preimage in `ℍ` of a
-neighbourhood of the cusp orbit of `D` in the compactified quotient, then one is bounded at the
-cusp of `D` exactly when the other is. -/
+/-- *Boundedness at a cusp is local.* If two functions agree on the preimage in $`\mathbb{H}` of a
+neighbourhood of the cusp orbit of {lean}`D` in the compactified quotient, then one is bounded at
+the cusp of {lean}`D` exactly when the other is. -/
 theorem isBoundedAt_congr {V : Set Γ.CompactifiedQuotient} (hV : V ∈ 𝓝 (ofCusp D.cuspOrbit))
     {F G : ℍ → ℂ} (h : ∀ τ : ℍ, ofQuotient (Quotient.mk _ τ) ∈ V → F τ = G τ) (k : ℤ) :
     OnePoint.IsBoundedAt D.cusp F k ↔ OnePoint.IsBoundedAt D.cusp G k := by
@@ -126,8 +140,8 @@ theorem isBoundedAt_congr {V : Set Γ.CompactifiedQuotient} (hV : V ∈ 𝓝 (of
       h _ hz]
   exact ⟨fun hF ↦ hF.congr' heq EventuallyEq.rfl, fun hG ↦ hG.congr' heq.symm EventuallyEq.rfl⟩
 
-/-- **Multiplying by the pullback of a function continuous at a cusp preserves boundedness
-there.** -/
+/-- *Multiplying by the pullback of a function continuous at a cusp preserves boundedness
+there.* -/
 theorem isBoundedAt_comp_mul {φ : Γ.CompactifiedQuotient → ℂ}
     (hφ : ContinuousAt φ (ofCusp D.cuspOrbit)) {F : ℍ → ℂ} {k : ℤ}
     (hF : OnePoint.IsBoundedAt D.cusp F k) :
@@ -152,28 +166,29 @@ end Cusp
 
 /-! ### Local sections -/
 
-/-- **A local section of the weight-`k` automorphy sheaf over `U`.** A function `F : ℍ → ℂ` is a
-local weight-`k` automorphic form for `Γ' ≤ SL(2, ℝ)` over a subset `U` of the compactified
-quotient `X(Γ)` when it vanishes off the preimage of `U` in `ℍ`, satisfies the weight-`k`
-transformation law for `Γ'`, is holomorphic on the preimage of `U`, and is bounded at every cusp
-whose cusp orbit lies in `U`. -/
+/-- *A local section of the weight-{lean}`k` automorphy sheaf over {lean}`U`.* A function
+$`F : \mathbb{H} \to \mathbb{C}` is a local weight-{lean}`k` automorphic form for
+$`\Gamma' \le \operatorname{SL}(2, \mathbb{R})` over a subset {lean}`U` of the compactified quotient
+$`X(\Gamma)` when it vanishes off the preimage of {lean}`U` in $`\mathbb{H}`, satisfies the
+weight-{lean}`k` transformation law for {lean}`Γ'`, is holomorphic on the preimage of {lean}`U`, and
+is bounded at every cusp whose cusp orbit lies in {lean}`U`. -/
 structure IsAutomorphySection (Γ' : _root_.Subgroup SL(2, ℝ)) (k : ℤ)
     (U : Set Γ.CompactifiedQuotient) (F : ℍ → ℂ) : Prop where
-  /-- The function vanishes off the preimage of `U`. -/
+  /-- The function vanishes off the preimage of {lean}`U`. -/
   eq_zero_of_notMem : ∀ τ : ℍ, ofQuotient (Quotient.mk _ τ) ∉ U → F τ = 0
-  /-- The weight-`k` transformation law for `Γ'`. -/
+  /-- The weight-{lean}`k` transformation law for {lean}`Γ'`. -/
   apply_smul : ∀ g ∈ Γ', ∀ τ : ℍ,
     F (g • τ) = denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ k * F τ
-  /-- The function is holomorphic on the preimage of `U`. -/
+  /-- The function is holomorphic on the preimage of {lean}`U`. -/
   mdifferentiableAt : ∀ τ : ℍ, ofQuotient (Quotient.mk _ τ) ∈ U →
     MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) F τ
-  /-- The function is bounded at every cusp whose cusp orbit lies in `U`. -/
+  /-- The function is bounded at every cusp whose cusp orbit lies in {lean}`U`. -/
   isBoundedAt : ∀ D : Γ.CuspDatum, ofCusp D.cuspOrbit ∈ U → OnePoint.IsBoundedAt D.cusp F k
 
 variable {Γ' : _root_.Subgroup SL(2, ℝ)} {k : ℤ} {U V : Set Γ.CompactifiedQuotient} {F G : ℍ → ℂ}
 
-/-- An element of `Γ'` preserves the fibres of the projection to the compactified quotient when
-the image of `Γ'` lies in `Γ`. -/
+/-- An element of {lean}`Γ'` preserves the fibres of the projection to the compactified quotient
+when the image of {lean}`Γ'` lies in {lean}`Γ`. -/
 theorem ofQuotient_quotientMk_smul
     (hΓ : Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2, ℝ))) ≤ Γ) {g : SL(2, ℝ)}
     (hg : g ∈ Γ') (τ : ℍ) :
@@ -182,10 +197,10 @@ theorem ofQuotient_quotientMk_smul
   congrArg ofQuotient (Quotient.sound (orbitRel_apply.mpr
     ⟨⟨_, hΓ (_root_.Subgroup.mem_map_of_mem _ hg)⟩, UpperHalfPlane.pslMk_smul g τ⟩))
 
-/-- **The automorphy sections over the whole compactified quotient** are the holomorphic functions
-on `ℍ` satisfying the weight-`k` transformation law for `Γ'` and bounded at every cusp of `Γ`.
-These are the defining conditions of a weight-`k` modular form for `Γ'` when the cusps of `Γ`
-coincide with those of the projective image of `Γ'`. -/
+/-- *The automorphy sections over the whole compactified quotient* are the holomorphic functions on
+$`\mathbb{H}` satisfying the weight-{lean}`k` transformation law for {lean}`Γ'` and bounded at every
+cusp of {lean}`Γ`. These are the defining conditions of a weight-{lean}`k` modular form for
+{lean}`Γ'` when the cusps of {lean}`Γ` coincide with those of the projective image of {lean}`Γ'`. -/
 theorem isAutomorphySection_univ_iff :
     IsAutomorphySection Γ' k (univ : Set Γ.CompactifiedQuotient) F ↔
       (∀ g ∈ Γ', ∀ τ : ℍ, F (g • τ) = denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ k * F τ) ∧
@@ -227,8 +242,9 @@ theorem const_smul (hF : IsAutomorphySection Γ' k U F) (c : ℂ) :
     rw [ModularForm.smul_slash]
     exact Filter.BoundedAtFilter.smul _ (hF.isBoundedAt D hD g hg)
 
-/-- **Products of local sections.** The product of a local section of weight `k` over `U` and a
-local section of weight `l` over `V ⊆ U` is a local section of weight `k + l` over `V`. -/
+/-- *Products of local sections.* The product of a local section of weight {lean}`k` over {lean}`U`
+and a local section of weight {lean}`l` over $`V \subseteq U` is a local section of weight $`k + l`
+over {lean}`V`. -/
 theorem mul {l : ℤ} (hF : IsAutomorphySection Γ' k U F) (hG : IsAutomorphySection Γ' l V G)
     (hVU : V ⊆ U) : IsAutomorphySection Γ' (k + l) V (F * G) where
   eq_zero_of_notMem τ hτ := by rw [Pi.mul_apply, hG.eq_zero_of_notMem τ hτ, mul_zero]
@@ -241,15 +257,15 @@ theorem mul {l : ℤ} (hF : IsAutomorphySection Γ' k U F) (hG : IsAutomorphySec
     rw [ModularForm.mul_slash]
     exact ((hF.isBoundedAt D (hVU hD) g hg).mul (hG.isBoundedAt D hD g hg)).smul _
 
-/-- The square of a local section of weight `k` is a local section of weight `2 k`. -/
+/-- The square of a local section of weight {lean}`k` is a local section of weight {lean}`2 * k`. -/
 theorem mul_self (hF : IsAutomorphySection Γ' k U F) :
     IsAutomorphySection Γ' (2 * k) U (F * F) := by
   rw [two_mul]
   exact hF.mul hF le_rfl
 
-/-- **Odd weight with `-1 ∈ Γ'` has no sections.** If `-1 ∈ Γ'` and `k` is odd, the transformation
-law for `-1`, which fixes every point of `ℍ` with automorphy factor `-1`, forces every local
-section to vanish. -/
+/-- *Odd weight with $`-1 \in \Gamma'` has no sections.* If $`-1 \in \Gamma'` and {lean}`k` is odd,
+the transformation law for $`-1`, which fixes every point of $`\mathbb{H}` with automorphy factor
+$`-1`, forces every local section to vanish. -/
 theorem eq_zero_of_neg_one_mem (hF : IsAutomorphySection Γ' k U F) (h : -1 ∈ Γ') (hk : Odd k) :
     F = 0 := by
   funext τ
@@ -263,9 +279,10 @@ theorem eq_zero_of_neg_one_mem (hF : IsAutomorphySection Γ' k U F) (h : -1 ∈ 
 
 variable [DiscreteTopology Γ]
 
-/-- **Multiplication by the pullback of a holomorphic function.** If `φ` is holomorphic at every
-point of `U`, then multiplying a local section over `U` by `φ ∘ π` gives a local section over `U`.
-This is the action of the structure sheaf of the compactified quotient on the automorphy sheaf. -/
+/-- *Multiplication by the pullback of a holomorphic function.* If {lean}`φ` is holomorphic at every
+point of {lean}`U`, then multiplying a local section over {lean}`U` by $`\varphi \circ \pi` gives a
+local section over {lean}`U`. This is the action of the structure sheaf of the compactified quotient
+on the automorphy sheaf. -/
 theorem comp_mul (hΓ : Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2, ℝ))) ≤ Γ)
     {φ : Γ.CompactifiedQuotient → ℂ} (hφ : ∀ x ∈ U, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) φ x)
     (hF : IsAutomorphySection Γ' k U F) :
@@ -279,8 +296,8 @@ theorem comp_mul (hΓ : Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2,
       (mdifferentiable_quotientMk Γ τ))).mul (hF.mdifferentiableAt τ hτ)
   isBoundedAt D hD := isBoundedAt_comp_mul (hφ _ hD).continuousAt (hF.isBoundedAt D hD)
 
-/-- **Restriction.** If `V ⊆ U` is open, the product of a local section over `U` with the indicator
-function of the preimage of `V` is a local section over `V`. -/
+/-- *Restriction.* If $`V \subseteq U` is open, the product of a local section over {lean}`U` with
+the indicator function of the preimage of {lean}`V` is a local section over {lean}`V`. -/
 theorem indicator (hΓ : Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2, ℝ))) ≤ Γ)
     (hF : IsAutomorphySection Γ' k U F) (hV : IsOpen V) (hVU : V ⊆ U) :
     IsAutomorphySection Γ' k V
@@ -302,9 +319,9 @@ theorem indicator (hΓ : Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2
       (fun τ hτ ↦ indicator_of_mem (mem_preimage.2 hτ : τ ∈ _) F) k).mpr
         (hF.isBoundedAt D (hVU hD))
 
-/-- **Being a local section is local on the compactified quotient.** A function vanishing off the
-preimage of `U` is a local section over `U` as soon as, near every point of `U`, it agrees on the
-preimage with a local section. -/
+/-- *Being a local section is local on the compactified quotient.* A function vanishing off the
+preimage of {lean}`U` is a local section over {lean}`U` as soon as, near every point of {lean}`U`,
+it agrees on the preimage with a local section. -/
 theorem of_forall_exists
     (hΓ : Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2, ℝ))) ≤ Γ)
     (h₀ : ∀ τ : ℍ, ofQuotient (Quotient.mk _ τ) ∉ U → F τ = 0)
@@ -330,8 +347,8 @@ theorem of_forall_exists
 
 end IsAutomorphySection
 
-/-- **The constant function `1` is a global section in weight zero**: the weight-zero automorphy
-sections over the whole compactified quotient include the constant function `1`. -/
+/-- *The constant function $`1` is a global section in weight zero*: the weight-zero automorphy
+sections over the whole compactified quotient include the constant function $`1`. -/
 theorem isAutomorphySection_univ_one :
     IsAutomorphySection Γ' 0 (univ : Set Γ.CompactifiedQuotient) 1 := by
   refine isAutomorphySection_univ_iff.mpr ⟨fun g _ τ ↦ by simp, mdifferentiable_const, fun D ↦ ?_⟩
@@ -349,7 +366,8 @@ theorem isAutomorphySection_univ_one :
 /-! ### The sheaf of complex vector spaces -/
 
 variable (Γ' k) in
-/-- The complex vector space of local weight-`k` automorphic forms for `Γ'` over `U`. -/
+/-- The complex vector space of local weight-{lean}`k` automorphic forms for {lean}`Γ'` over
+{lean}`U`. -/
 def automorphySections (U : Set Γ.CompactifiedQuotient) : Submodule ℂ (ℍ → ℂ) where
   carrier := {F | IsAutomorphySection Γ' k U F}
   zero_mem' := IsAutomorphySection.zero
@@ -361,7 +379,7 @@ theorem mem_automorphySections_iff :
     F ∈ automorphySections Γ' k U ↔ IsAutomorphySection Γ' k U F :=
   Iff.rfl
 
-/-- A local section over `U` is an automorphy section over `U`. -/
+/-- A local section over {lean}`U` is an automorphy section over {lean}`U`. -/
 theorem isAutomorphySection_coe (s : automorphySections Γ' k U) :
     IsAutomorphySection Γ' k U s :=
   mem_automorphySections_iff.mp s.property
@@ -372,7 +390,7 @@ variable [DiscreteTopology Γ]
   (hΓ : Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2, ℝ))) ≤ Γ)
 
 /-- Restriction of local sections to a smaller open set: multiplication by the indicator function
-of the preimage in `ℍ`. -/
+of the preimage in $`\mathbb{H}`. -/
 private def automorphyRestrict (k : ℤ) {U V : Opens Γ.CompactifiedQuotient} (h : V ≤ U) :
     automorphySections Γ' k (U : Set Γ.CompactifiedQuotient) →ₗ[ℂ]
       automorphySections Γ' k (V : Set Γ.CompactifiedQuotient) where
@@ -387,7 +405,7 @@ private theorem coe_automorphyRestrict (k : ℤ) {U V : Opens Γ.CompactifiedQuo
       ((fun τ : ℍ ↦ ofQuotient (Quotient.mk (orbitRel Γ ℍ) τ)) ⁻¹' V).indicator F :=
   rfl
 
-/-- The presheaf of complex vector spaces of local weight-`k` automorphic forms. -/
+/-- The presheaf of complex vector spaces of local weight-{lean}`k` automorphic forms. -/
 private def automorphyPresheaf (k : ℤ) :
     TopCat.Presheaf (ModuleCat.{0} ℂ) (TopCat.of Γ.CompactifiedQuotient) where
   obj U := ModuleCat.of ℂ (automorphySections Γ' k (U.unop : Set Γ.CompactifiedQuotient))
@@ -404,7 +422,7 @@ private def automorphyPresheaf (k : ℤ) :
       coe_automorphyRestrict, indicator_indicator, inter_eq_left.mpr (preimage_mono g.unop.le)]
 
 include hΓ in
-/-- **Local weight-`k` automorphic forms glue.** Local sections over the members of a family of
+/-- *Local weight-{lean}`k` automorphic forms glue.* Local sections over the members of a family of
 open sets which agree on the preimages of the overlaps are the restrictions of a local section over
 the union. -/
 private theorem exists_glue (k : ℤ) {ι : Type*} (U : ι → Opens Γ.CompactifiedQuotient)
@@ -449,7 +467,7 @@ private theorem automorphySections_ext_iSup {k : ℤ} {ι : Type*}
       rwa [SetLike.mem_coe, Opens.mem_iSup]
     rw [F.property.eq_zero_of_notMem τ hτ', G.property.eq_zero_of_notMem τ hτ']
 
-/-- **The automorphy presheaf satisfies the sheaf condition**, in the form of unique gluing. -/
+/-- *The automorphy presheaf satisfies the sheaf condition*, in the form of unique gluing. -/
 private theorem isSheafUniqueGluing_automorphyPresheaf (k : ℤ) :
     TopCat.Presheaf.IsSheafUniqueGluing (automorphyPresheaf hΓ k ⋙ forget (ModuleCat ℂ)) := by
   intro ι U sf hsf
@@ -485,11 +503,12 @@ private theorem isSheafUniqueGluing_automorphyPresheaf (k : ℤ) :
   exact automorphySections_ext_iSup fun i τ hτ ↦
     ((hres t i).mp (ht i) τ hτ).trans (hG i τ hτ).symm
 
-/-- **The weight-`k` automorphy sheaf** of `Γ' ≤ SL(2, ℝ)` on the compactified quotient `X(Γ)` of
-a discrete `Γ ≤ PSL(2, ℝ)` containing the image of `Γ'`, as a sheaf of complex vector spaces. Its
-sections over `U` are the local weight-`k` automorphic forms of `automorphySections Γ' k U`, and
-restriction multiplies by the indicator function of the preimage in `ℍ`
-(`Subgroup.CompactifiedQuotient.automorphySheafSectionsEquiv_map`). -/
+/-- *The weight-{lean}`k` automorphy sheaf* of $`\Gamma' \le \operatorname{SL}(2, \mathbb{R})` on
+the compactified quotient $`X(\Gamma)` of a discrete $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})`
+containing the image of {lean}`Γ'`, as a sheaf of complex vector spaces. Its sections over $`U` are
+the local weight-{lean}`k` automorphic forms of {forward_lean}`automorphySections Γ' k U`, and
+restriction multiplies by the indicator function of the preimage in $`\mathbb{H}`
+({forward}`Subgroup.CompactifiedQuotient.automorphySheafSectionsEquiv_map`). -/
 def automorphySheaf (k : ℤ) :
     TopCat.Sheaf (ModuleCat.{0} ℂ) (TopCat.of Γ.CompactifiedQuotient) where
   obj := automorphyPresheaf hΓ k
@@ -498,21 +517,22 @@ def automorphySheaf (k : ℤ) :
     exact TopCat.Presheaf.isSheaf_of_isSheafUniqueGluing_types _
       (isSheafUniqueGluing_automorphyPresheaf hΓ k)
 
-/-- The sections of the automorphy sheaf over `U` are the local weight-`k` automorphic forms
-over `U`. -/
+/-- The sections of the automorphy sheaf over {lean}`U` are the local weight-{lean}`k` automorphic
+forms over {lean}`U`. -/
 theorem automorphySheaf_obj (k : ℤ) (U : Opens Γ.CompactifiedQuotient) :
     (automorphySheaf hΓ k).obj.obj (op U) =
       ModuleCat.of ℂ (automorphySections Γ' k (U : Set Γ.CompactifiedQuotient)) :=
   (rfl)
 
-/-- Read a section of the automorphy sheaf over `U` as a local weight-`k` automorphic form. -/
+/-- Read a section of the automorphy sheaf over {lean}`U` as a local weight-{lean}`k` automorphic
+form. -/
 def automorphySheafSectionsEquiv (k : ℤ) (U : Opens Γ.CompactifiedQuotient) :
     (automorphySheaf hΓ k).obj.obj (op U) ≃ₗ[ℂ]
       automorphySections Γ' k (U : Set Γ.CompactifiedQuotient) :=
   LinearEquiv.refl ℂ _
 
-/-- **Restriction in the automorphy sheaf** multiplies by the indicator function of the preimage
-in `ℍ` of the smaller open set. -/
+/-- *Restriction in the automorphy sheaf* multiplies by the indicator function of the preimage
+in $`\mathbb{H}` of the smaller open set. -/
 @[simp]
 theorem automorphySheafSectionsEquiv_map (k : ℤ) {U V : Opens Γ.CompactifiedQuotient}
     (h : V ⟶ U) (F : (automorphySheaf hΓ k).obj.obj (op U)) :
@@ -524,8 +544,8 @@ theorem automorphySheafSectionsEquiv_map (k : ℤ) {U V : Opens Γ.CompactifiedQ
 
 /-! ### The module structure over the structure sheaf -/
 
-/-- The pullback to `ℍ` of a holomorphic function on an open subset `U` of the compactified
-quotient, extended by zero off the preimage of `U`. -/
+/-- The pullback to $`\mathbb{H}` of a holomorphic function on an open subset {lean}`U` of the
+compactified quotient, extended by zero off the preimage of {lean}`U`. -/
 private def pullback {U : Opens Γ.CompactifiedQuotient}
     (φ : (holomorphicStructureSheaf 𝓘(ℂ) Γ.CompactifiedQuotient).obj.obj (op U)) (τ : ℍ) : ℂ :=
   Subtype.val.extend (φ : U → ℂ) 0 (ofQuotient (Quotient.mk (orbitRel Γ ℍ) τ))
@@ -551,8 +571,8 @@ private theorem coe_holomorphicSMul (k : ℤ) {U : Opens Γ.CompactifiedQuotient
     (holomorphicSMul hΓ k φ F : ℍ → ℂ) τ = pullback φ τ * (F : ℍ → ℂ) τ :=
   rfl
 
-/-- Each value of the pullback times a local section is computed in `U`, or the section vanishes
-there. -/
+/-- Each value of the pullback times a local section is computed in {lean}`U`, or the section
+vanishes there. -/
 private theorem pullback_mul_cases {k : ℤ} {U : Opens Γ.CompactifiedQuotient}
     (F : automorphySections Γ' k (U : Set Γ.CompactifiedQuotient)) (τ : ℍ) :
     (∃ hτ : ofQuotient (Quotient.mk (orbitRel Γ ℍ) τ) ∈ U,
@@ -562,8 +582,8 @@ private theorem pullback_mul_cases {k : ℤ} {U : Opens Γ.CompactifiedQuotient}
   · exact .inl ⟨hτ, fun φ ↦ pullback_of_mem φ hτ⟩
   · exact .inr (F.property.eq_zero_of_notMem τ hτ)
 
-/-- The local weight-`k` automorphic forms over `U` form a module over the holomorphic functions on
-`U`, acting through their pullbacks to `ℍ`. -/
+/-- The local weight-{lean}`k` automorphic forms over {lean}`U` form a module over the holomorphic
+functions on {lean}`U`, acting through their pullbacks to $`\mathbb{H}`. -/
 @[instance_reducible]
 private def automorphySectionsModule (k : ℤ) (U : Opens Γ.CompactifiedQuotient) :
     Module ((holomorphicStructureSheaf 𝓘(ℂ) Γ.CompactifiedQuotient).obj.obj (op U))
@@ -628,11 +648,11 @@ private def automorphyPresheafOfModules (k : ℤ) :
   .ofPresheaf (automorphyPresheaf hΓ k ⋙ forget₂ (ModuleCat ℂ) AddCommGrpCat)
     fun _ _ h φ F ↦ automorphyRestrict_holomorphicSMul hΓ k h.unop φ F
 
-/-- **The weight-`k` automorphy sheaf as a sheaf of modules over the holomorphic structure sheaf**
-of the compactified quotient. Its underlying sheaf of abelian groups is that of
-`Subgroup.CompactifiedQuotient.automorphySheaf`, and a holomorphic function `φ` on `U` acts on a
-local section `F` over `U` by `τ ↦ φ (π τ) * F τ`
-(`Subgroup.CompactifiedQuotient.automorphySheafOfModulesSectionsEquiv_smul_apply`). -/
+/-- *The weight-{lean}`k` automorphy sheaf as a sheaf of modules over the holomorphic structure
+sheaf* of the compactified quotient. Its underlying sheaf of abelian groups is that of
+{name}`Subgroup.CompactifiedQuotient.automorphySheaf`, and a holomorphic function $`\varphi` on $`U`
+acts on a local section $`F` over $`U` by $`\tau \mapsto \varphi(\pi(\tau)) \cdot F(\tau)`
+({forward}`Subgroup.CompactifiedQuotient.automorphySheafOfModulesSectionsEquiv_smul_apply`). -/
 def automorphySheafOfModules (k : ℤ) :
     SheafOfModules.{0} ((sheafCompose (Opens.grothendieckTopology (TopCat.of
       Γ.CompactifiedQuotient)) (forget₂ CommRingCat RingCat)).obj
@@ -649,15 +669,15 @@ theorem automorphySheafOfModules_presheaf (k : ℤ) :
       (automorphySheaf hΓ k).obj ⋙ forget₂ (ModuleCat ℂ) AddCommGrpCat :=
   (rfl)
 
-/-- Read a section of the automorphy sheaf of modules over `U` as a local weight-`k` automorphic
-form. -/
+/-- Read a section of the automorphy sheaf of modules over {lean}`U` as a local weight-{lean}`k`
+automorphic form. -/
 def automorphySheafOfModulesSectionsEquiv (k : ℤ) (U : Opens Γ.CompactifiedQuotient) :
     (automorphySheafOfModules hΓ k).val.obj (op U) ≃+
       automorphySections Γ' k (U : Set Γ.CompactifiedQuotient) :=
   AddEquiv.refl _
 
-/-- **Restriction in the automorphy sheaf of modules** multiplies by the indicator function of
-the preimage in `ℍ` of the smaller open set. -/
+/-- *Restriction in the automorphy sheaf of modules* multiplies by the indicator function of
+the preimage in $`\mathbb{H}` of the smaller open set. -/
 -- Use this formula for explicit rewriting: `simp` first normalizes hidden coefficient-functor
 -- arguments inside the module restriction map.
 theorem automorphySheafOfModulesSectionsEquiv_map (k : ℤ) {U V : Opens Γ.CompactifiedQuotient}
@@ -668,9 +688,9 @@ theorem automorphySheafOfModulesSectionsEquiv_map (k : ℤ) {U V : Opens Γ.Comp
         (automorphySheafOfModulesSectionsEquiv hΓ k U F : ℍ → ℂ) :=
   (rfl)
 
-/-- **The action of the structure sheaf on the automorphy sheaf** is multiplication by the pullback
-to `ℍ`: on the preimage of `U`, a holomorphic function `φ` on `U` multiplies a local section by
-`φ ∘ π`. -/
+/-- *The action of the structure sheaf on the automorphy sheaf* is multiplication by the pullback to
+$`\mathbb{H}`: on the preimage of {lean}`U`, a holomorphic function {lean}`φ` on {lean}`U`
+multiplies a local section by $`\varphi \circ \pi`. -/
 theorem automorphySheafOfModulesSectionsEquiv_smul_apply (k : ℤ) {U : Opens Γ.CompactifiedQuotient}
     (φ : (holomorphicStructureSheaf 𝓘(ℂ) Γ.CompactifiedQuotient).obj.obj (op U))
     (F : (automorphySheafOfModules hΓ k).val.obj (op U)) {τ : ℍ}

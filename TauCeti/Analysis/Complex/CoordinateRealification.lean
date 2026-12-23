@@ -13,39 +13,50 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Topology.Algebra.Module.Equiv.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realification and complexification of complex and real coordinate operators
 
-`TauCeti.realCoords n` identifies `Fin n → ℂ` real-linearly with `Fin (n + n) → ℝ`, listing the
-real parts of the coordinates first and their imaginary parts second. It is the splitting
-`TauCeti.complexToRealPi` with its two coordinate blocks concatenated by `finSumFinEquiv`.
+{forward_lean}`TauCeti.realCoords n` identifies {forward_lean}`Fin n → ℂ` real-linearly with
+{forward_lean}`Fin (n + n) → ℝ`, listing the real parts of the coordinates first and their imaginary
+parts second. It is the splitting {name}`TauCeti.complexToRealPi` with its two coordinate blocks
+concatenated by {name}`finSumFinEquiv`.
 
-`TauCeti.complexPiEquivRealPi n` identifies `Fin n → ℂ` real-linearly with `Fin (2 * n) → ℝ` by
-interleaving real and imaginary parts (`(z i).re` at `2 * i` and `(z i).im` at `2 * i + 1`), the
-sup-norm counterpart of `TauCeti.complexEuclideanRealLinearIsometryEquiv`. Under this ordering,
-vanishing from complex coordinate `d` onward corresponds to vanishing from real coordinate `2 * d`
-onward (`TauCeti.forall_two_mul_le_complexPiEquivRealPi_eq_zero_iff`).
+{forward_lean}`TauCeti.complexPiEquivRealPi n` identifies {forward_lean}`Fin n → ℂ` real-linearly
+with {forward_lean}`Fin (2 * n) → ℝ` by interleaving real and imaginary parts
+($`\operatorname{re}(z(i))` at $`2 \cdot i` and $`\operatorname{im}(z(i))` at $`2 \cdot i + 1`), the
+sup-norm counterpart of
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Euclidean.Complex")}`TauCeti.complexEuclideanRealLinearIsometryEquiv`.
+Under this ordering, vanishing from complex coordinate $`d` onward corresponds to vanishing from
+real coordinate $`2 \cdot d` onward
+({forward}`TauCeti.forall_two_mul_le_complexPiEquivRealPi_eq_zero_iff`).
 
-For a complex-linear operator `g` between complex coordinate spaces, `g.realifyCoords` is the
-same map read in these real coordinates; its matrix is the realification `Matrix.realify` of the
-complex matrix of `g` (`ContinuousLinearMap.toMatrix'_realifyCoords`). For a real-linear operator
-`g` between real coordinate spaces, `g.complexifyCoords` is its complex-linear extension: the
-complexification `ContinuousLinearMap.complexify` read in the coordinates
-`TauCeti.Complexification.equivPi`. It acts by `g` on the real and on the imaginary parts of the
-coordinates (`ContinuousLinearMap.complexifyCoords_apply`); its matrix is the matrix of `g` with
-entries regarded as complex numbers (`ContinuousLinearMap.toMatrix'_complexifyCoords`). Both
-constructions preserve identities, composition and addition, and both depend continuously on the
-operator, so they can be applied to continuous families of transition matrices.
+For a complex-linear operator $`g` between complex coordinate spaces,
+{forward}`ContinuousLinearMap.realifyCoords` of $`g` is the same map read in these real coordinates;
+its matrix is the realification {name}`Matrix.realify` of the complex matrix of $`g`
+({forward}`ContinuousLinearMap.toMatrix'_realifyCoords`). For a real-linear operator $`g` between
+real coordinate spaces, {forward}`ContinuousLinearMap.complexifyCoords` of $`g` is its
+complex-linear extension: the complexification {name}`ContinuousLinearMap.complexify` read in the
+coordinates {name}`TauCeti.Complexification.equivPi`. It acts by $`g` on the real and on the
+imaginary parts of the coordinates ({forward}`ContinuousLinearMap.complexifyCoords_apply`); its
+matrix is the matrix of $`g` with entries regarded as complex numbers
+({forward}`ContinuousLinearMap.toMatrix'_complexifyCoords`). Both constructions preserve identities,
+composition and addition, and both depend continuously on the operator, so they can be applied to
+continuous families of transition matrices.
 
-In real coordinates, the realification of a complexification is block diagonal with two copies
-of the original operator (`ContinuousLinearMap.splitCoords_realifyCoords_complexifyCoords`,
-`ContinuousLinearMap.realifyCoords_complexifyCoords`), the operator
-form of `Matrix.realify_map_ofReal`. This is the coordinate form of the isomorphism between the
+In real coordinates, the realification of a complexification is block diagonal with two copies of
+the original operator ({forward}`ContinuousLinearMap.splitCoords_realifyCoords_complexifyCoords`,
+{forward}`ContinuousLinearMap.realifyCoords_complexifyCoords`), the operator form of
+{name}`Matrix.realify_map_ofReal`. This is the coordinate form of the isomorphism between the
 realification of the complexification of a real vector space and two copies of that space.
 
-Finally, `image_complexPiEquivRealPi_setOf_star_eq` identifies the conjugation-fixed locus
-`{z | star z = z}` in real coordinates, up to a coordinate permutation, with a coordinate subspace.
+Finally,
+{forward (full := TauCeti.image_complexPiEquivRealPi_setOf_star_eq)}`image_complexPiEquivRealPi_setOf_star_eq`
+identifies the conjugation-fixed locus $`\{z \mid \operatorname{star}(z) = z\}` in real coordinates,
+up to a coordinate permutation, with a coordinate subspace.
 -/
 
 public section
@@ -56,40 +67,41 @@ open scoped Matrix
 namespace TauCeti
 
 /-- The real coordinates of a complex coordinate vector: the real parts of its coordinates,
-followed by their imaginary parts. This is `TauCeti.complexToRealPi` with the two coordinate
-blocks concatenated by `finSumFinEquiv`. -/
+followed by their imaginary parts. This is {name}`TauCeti.complexToRealPi` with the two coordinate
+blocks concatenated by {name}`finSumFinEquiv`. -/
 noncomputable def realCoords (n : ℕ) : (Fin n → ℂ) ≃L[ℝ] (Fin (n + n) → ℝ) :=
   (complexToRealPi (Fin n)).trans
     (ContinuousLinearEquiv.piCongrLeft ℝ (fun _ : Fin (n + n) => ℝ) finSumFinEquiv)
 
-/-- The first `n` real coordinates are the real parts. -/
+/-- The first {lean}`n` real coordinates are the real parts. -/
 @[simp] theorem realCoords_apply_castAdd (n : ℕ) (v : Fin n → ℂ) (i : Fin n) :
     realCoords n v (Fin.castAdd n i) = (v i).re := by
   rw [← finSumFinEquiv_apply_left]
   simp [realCoords, ContinuousLinearEquiv.piCongrLeft, Homeomorph.piCongrLeft,
     -finSumFinEquiv_apply_left]
 
-/-- The last `n` real coordinates are the imaginary parts. -/
+/-- The last {lean}`n` real coordinates are the imaginary parts. -/
 @[simp] theorem realCoords_apply_addNat (n : ℕ) (v : Fin n → ℂ) (i : Fin n) :
     realCoords n v (i.addNat n) = (v i).im := by
   rw [← Fin.natAdd_eq_addNat, ← finSumFinEquiv_apply_right]
   simp [realCoords, ContinuousLinearEquiv.piCongrLeft, Homeomorph.piCongrLeft,
     -finSumFinEquiv_apply_right]
 
-/-- The two coordinate blocks of `realCoords n v` are the real and imaginary parts of `v`. -/
+/-- The two coordinate blocks of {lean}`realCoords n v` are the real and imaginary parts of
+{lean}`v`. -/
 theorem splitCoords_realCoords (n : ℕ) (v : Fin n → ℂ) :
     splitCoords (𝕜 := ℝ) n n (realCoords n v) = (fun i => (v i).re, fun i => (v i).im) := by
   ext i <;> simp only [splitCoords_apply, Fin.natAdd_eq_addNat, realCoords_apply_castAdd,
     realCoords_apply_addNat]
 
-/-- Concatenating the two blocks of `TauCeti.complexToRealPi` gives `realCoords`. -/
+/-- Concatenating the two blocks of {name}`TauCeti.complexToRealPi` gives {name}`realCoords`. -/
 theorem realCoords_comp_finSumFinEquiv (n : ℕ) (v : Fin n → ℂ) :
     realCoords n v ∘ finSumFinEquiv = complexToRealPi (Fin n) v := by
   funext k
   cases k <;> simp
 
 /-- In real coordinates, a complex matrix acts by its realification, with the two coordinate
-blocks concatenated by `finSumFinEquiv`. -/
+blocks concatenated by {name}`finSumFinEquiv`. -/
 theorem realCoords_mulVec {m n : ℕ} (M : Matrix (Fin n) (Fin m) ℂ) (z : Fin m → ℂ) :
     realCoords n (M *ᵥ z) =
       Matrix.reindex finSumFinEquiv finSumFinEquiv M.realify *ᵥ realCoords m z := by
@@ -108,10 +120,12 @@ theorem realCoords_apply (n : ℕ) (v : Fin n → ℂ) :
   obtain ⟨v, rfl⟩ := (realCoords n).surjective w
   rw [ContinuousLinearEquiv.symm_apply_apply, splitCoords_realCoords, re_add_im]
 
-/-- The continuous `ℝ`-linear equivalence `(Fin n → ℂ) ≃L[ℝ] Fin (2 * n) → ℝ` placing `(z i).re` at
-index `2 * i` and `(z i).im` at index `2 * i + 1` (the sup-norm counterpart of
-`TauCeti.complexEuclideanRealLinearIsometryEquiv`). Under this ordering, the subspace of the first
-`d` complex coordinates corresponds to the subspace of the first `2 * d` real coordinates. -/
+/-- The continuous $`\mathbb{R}`-linear equivalence {lean}`(Fin n → ℂ) ≃L[ℝ] Fin (2 * n) → ℝ`
+placing $`\operatorname{re}(z(i))` at index $`2 \cdot i` and $`\operatorname{im}(z(i))` at index
+$`2 \cdot i + 1` (the sup-norm counterpart of
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Euclidean.Complex")}`TauCeti.complexEuclideanRealLinearIsometryEquiv`).
+Under this ordering, the subspace of the first $`d` complex coordinates corresponds to the subspace
+of the first $`2 \cdot d` real coordinates. -/
 noncomputable def complexPiEquivRealPi (n : ℕ) : (Fin n → ℂ) ≃L[ℝ] Fin (2 * n) → ℝ :=
   (ContinuousLinearEquiv.piCongrRight fun _ : Fin n ↦
     equivRealProdCLM.trans (ContinuousLinearEquiv.finTwoArrow ℝ ℝ).symm).trans
@@ -119,8 +133,8 @@ noncomputable def complexPiEquivRealPi (n : ℕ) : (Fin n → ℂ) ≃L[ℝ] Fin
       (((Equiv.sigmaEquivProd (Fin n) (Fin 2)).trans finProdFinEquiv).trans
         (finCongr (Nat.mul_comm n 2))))
 
-/-- The inverse of `TauCeti.complexPiEquivRealPi` reconstructs the `i`-th complex coordinate from
-indices `2 * i` and `2 * i + 1`. -/
+/-- The inverse of {name}`TauCeti.complexPiEquivRealPi` reconstructs the {lean}`i`-th complex
+coordinate from indices $`2 \cdot i` and $`2 \cdot i + 1`. -/
 @[simp]
 theorem complexPiEquivRealPi_symm_apply {n : ℕ} (y : Fin (2 * n) → ℝ) (i : Fin n) :
     (complexPiEquivRealPi n).symm y i =
@@ -138,14 +152,14 @@ theorem complexPiEquivRealPi_symm_apply {n : ℕ} (y : Fin (2 * n) → ℝ) (i :
   apply Complex.ext <;>
     simp [complexPiEquivRealPi, σ, piSigmaConstHomeomorph_symm_apply, h0, h1]
 
-/-- Even coordinates of `TauCeti.complexPiEquivRealPi` are real parts. -/
+/-- Even coordinates of {name}`TauCeti.complexPiEquivRealPi` are real parts. -/
 @[simp]
 theorem complexPiEquivRealPi_apply_two_mul {n : ℕ} (z : Fin n → ℂ) (i : Fin n) :
     complexPiEquivRealPi n z ⟨2 * i.val, by omega⟩ = (z i).re := by
   have h := congrArg (fun w ↦ (w i).re) ((complexPiEquivRealPi n).symm_apply_apply z)
   simpa only [complexPiEquivRealPi_symm_apply] using h
 
-/-- Odd coordinates of `TauCeti.complexPiEquivRealPi` are imaginary parts. -/
+/-- Odd coordinates of {name}`TauCeti.complexPiEquivRealPi` are imaginary parts. -/
 @[simp]
 theorem complexPiEquivRealPi_apply_two_mul_add_one {n : ℕ} (z : Fin n → ℂ) (i : Fin n) :
     complexPiEquivRealPi n z ⟨2 * i.val + 1, by omega⟩ = (z i).im := by
@@ -200,8 +214,8 @@ theorem complexPiEquivRealPi_mulVec {m n : ℕ} (A : Matrix (Fin n) (Fin m) ℂ)
   simp [Matrix.submatrix_mulVec_equiv, complexPiEquivRealPi_comp_complexRealSumIndexEquiv,
     complexToRealPi_mulVec, Function.comp_assoc]
 
-/-- Under `TauCeti.complexPiEquivRealPi`, the vanishing of real coordinates of index at least
-`2 * d` is equivalent to the vanishing of complex coordinates of index at least `d`. -/
+/-- Under {name}`TauCeti.complexPiEquivRealPi`, the vanishing of real coordinates of index at least
+$`2 \cdot d` is equivalent to the vanishing of complex coordinates of index at least {lean}`d`. -/
 theorem forall_two_mul_le_complexPiEquivRealPi_eq_zero_iff {n d : ℕ} (z : Fin n → ℂ) :
     (∀ j : Fin (2 * n), 2 * d ≤ j.val → complexPiEquivRealPi n z j = 0) ↔
       ∀ i : Fin n, d ≤ i.val → z i = 0 := by
@@ -224,8 +238,9 @@ section
 
 open Set
 
-/-- The real locus `{z | star z = z}` is, in the real coordinates of `complexPiEquivRealPi`, the
-preimage of a coordinate subspace under a coordinate permutation. -/
+/-- The real locus {lean}`{z : Fin n → ℂ | star z = z}` is, in the real coordinates of
+{name}`complexPiEquivRealPi`, the preimage of a coordinate subspace under a coordinate permutation.
+-/
 theorem image_complexPiEquivRealPi_setOf_star_eq (n : ℕ) :
     ∃ τ : Fin (2 * n) ≃ Fin (2 * n),
       complexPiEquivRealPi n '' {z : Fin n → ℂ | star z = z} =
@@ -284,10 +299,10 @@ open TauCeti
 
 variable {l m n : ℕ}
 
-/-! ### Realification -/
+/-! ## Realification -/
 
 /-- A complex-linear operator between complex coordinate spaces, read as a real-linear operator
-in real coordinates (`TauCeti.realCoords`). -/
+in real coordinates ({name}`TauCeti.realCoords`). -/
 noncomputable def realifyCoords (g : (Fin m → ℂ) →L[ℂ] (Fin n → ℂ)) :
     (Fin (m + m) → ℝ) →L[ℝ] (Fin (n + n) → ℝ) :=
   (realCoords n).toContinuousLinearMap.comp
@@ -317,8 +332,8 @@ theorem realifyCoords_apply (g : (Fin m → ℂ) →L[ℂ] (Fin n → ℂ)) (w :
   ext w : 1
   simp [realifyCoords_apply]
 
-/-- The matrix of a realified operator is the realification `Matrix.realify` of its complex
-matrix, with the two blocks of real coordinates concatenated by `finSumFinEquiv`. -/
+/-- The matrix of a realified operator is the realification {name}`Matrix.realify` of its complex
+matrix, with the two blocks of real coordinates concatenated by {name}`finSumFinEquiv`. -/
 theorem toMatrix'_realifyCoords (g : (Fin m → ℂ) →L[ℂ] (Fin n → ℂ)) :
     LinearMap.toMatrix' (g.realifyCoords : (Fin (m + m) → ℝ) →ₗ[ℝ] (Fin (n + n) → ℝ)) =
       Matrix.reindex finSumFinEquiv finSumFinEquiv
@@ -338,9 +353,9 @@ theorem continuous_realifyCoords :
 /-! ### Complexification -/
 
 /-- The complex-linear extension of a real-linear operator between real coordinate spaces: the
-complexification `ContinuousLinearMap.complexify` read in the coordinates
-`TauCeti.Complexification.equivPi`. It acts by the original operator on the real parts and on the
-imaginary parts of the coordinates. -/
+complexification {name}`ContinuousLinearMap.complexify` read in the coordinates
+{name}`TauCeti.Complexification.equivPi`. It acts by the original operator on the real parts and on
+the imaginary parts of the coordinates. -/
 noncomputable def complexifyCoords (g : (Fin m → ℝ) →L[ℝ] (Fin n → ℝ)) :
     (Fin m → ℂ) →L[ℂ] (Fin n → ℂ) :=
   (Complexification.equivPi (Fin n)).toContinuousLinearMap.comp
@@ -395,8 +410,8 @@ theorem continuous_complexifyCoords :
       (Complexification.equivPi (Fin n)).toContinuousLinearMap).congr
         fun g => by rw [complexifyₗᵢ_apply, complexifyCoords])
 
-/-- In real coordinates, the realification of the complexification of `g` acts by `g` on the
-block of real parts and on the block of imaginary parts. -/
+/-- In real coordinates, the realification of the complexification of {lean}`g` acts by {lean}`g` on
+the block of real parts and on the block of imaginary parts. -/
 theorem splitCoords_realifyCoords_complexifyCoords (g : (Fin m → ℝ) →L[ℝ] (Fin n → ℝ))
     (w : Fin (m + m) → ℝ) :
     splitCoords (𝕜 := ℝ) n n (g.complexifyCoords.realifyCoords w) =
@@ -405,8 +420,8 @@ theorem splitCoords_realifyCoords_complexifyCoords (g : (Fin m → ℝ) →L[ℝ
   rw [realifyCoords_realCoords, splitCoords_realCoords, splitCoords_realCoords]
   ext i <;> simp
 
-/-- In real coordinates, the realification of the complexification of `g` acts by `g` on the
-real parts and on the imaginary parts separately. -/
+/-- In real coordinates, the realification of the complexification of {lean}`g` acts by {lean}`g` on
+the real parts and on the imaginary parts separately. -/
 theorem realifyCoords_complexifyCoords (g : (Fin m → ℝ) →L[ℝ] (Fin n → ℝ)) :
     g.complexifyCoords.realifyCoords =
       (splitCoords n n).symm.toContinuousLinearMap.comp

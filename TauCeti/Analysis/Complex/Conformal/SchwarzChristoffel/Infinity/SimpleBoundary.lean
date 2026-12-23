@@ -14,29 +14,31 @@ import TauCeti.Analysis.Complex.Conformal.SimplyConnected
 import TauCeti.Analysis.Complex.PlaneSeparation.JordanCurve
 import TauCeti.Analysis.Normed.Field.Inversion
 
+set_option doc.verso true
+
 /-!
 # The image bounded by a simple unbounded Schwarz--Christoffel chain
 
-For integrable finite prevertices and total exponent in `[-1, 1)`, an injective real boundary
+For integrable finite prevertices and total exponent in $`[-1, 1)`, an injective real boundary
 parametrization forces the primitive's interior image to avoid the boundary. Consequently the
 primitive maps the upper half-plane bijectively onto the complementary component containing the
 base-point image, and its frontier is the whole boundary chain. This gives the direct mapping
 theorem for simple unbounded polygons, including parallel-ended polygons.
 
-The same holds at total exponent `1`, an end of opening `2π`, when the logarithmic coefficient
-`((∑ i, e i * a i) ^ 2 - ∑ i, e i * a i ^ 2) / 2` is negative. Some sign condition is needed
-there: with exponents `-1 / 2` at `-1` and `3 / 2` at `1` the boundary is a simple chain of two
-parallel rays joined by a segment, but the corner of opening `5π / 2` makes the image overlap
-its boundary.
+The same holds at total exponent $`1`, an end of opening $`2\pi`, when the logarithmic coefficient
+$`\left(\left(\sum_i e(i) a(i)\right)^2 - \sum_i e(i) a(i)^2\right) / 2` is negative. Some sign
+condition is needed there: with exponents $`-1 / 2` at $`-1` and $`3 / 2` at $`1` the boundary is a
+simple chain of two parallel rays joined by a segment, but the corner of opening $`5\pi / 2` makes
+the image overlap its boundary.
 
 Inversion about an exterior point reduces separation to the planar Jordan curve theorem: the
-inverted image is bounded, its frontier lies on the inverted boundary together with `0`, and
+inverted image is bounded, its frontier lies on the inverted boundary together with $`0`, and
 an open subset of the filled hull of a Jordan curve cannot meet that curve.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section
@@ -48,8 +50,8 @@ namespace TauCeti
 variable {ι : Type*} [Fintype ι]
 
 /-- A simple proper Schwarz--Christoffel boundary is disjoint from the image of the open upper
-half-plane, if the end at infinity has opening less than `2π`, or opening `2π` with negative
-logarithmic coefficient. The total exponents `-1` and `1` include parallel outer sides. -/
+half-plane, if the end at infinity has opening less than $`2\pi`, or opening $`2\pi` with negative
+logarithmic coefficient. The total exponents $`-1` and $`1` include parallel outer sides. -/
 theorem disjoint_image_schwarzChristoffelPrimitive_range_of_neg_one_le_sum
     (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     (hfinite : ∀ j, -1 < ∑ i with a i = a j, e i)
@@ -93,7 +95,7 @@ theorem disjoint_image_schwarzChristoffelPrimitive_range_of_neg_one_le_sum
       (mem_insert_of_mem 0 (mem_image_of_mem κ hwB))
 
 /-- The image of a primitive with a simple proper boundary is the complementary component
-containing its base-point image, for total exponent in `[-1, 1)`, or total exponent `1` with
+containing its base-point image, for total exponent in $`[-1, 1)`, or total exponent $`1` with
 negative logarithmic coefficient. -/
 theorem image_schwarzChristoffelPrimitive_eq_connectedComponentIn_of_neg_one_le_sum
     (a e : ι → ℝ) (z₀ : UpperHalfPlane)
@@ -129,11 +131,11 @@ theorem frontier_image_schwarzChristoffelPrimitive_eq_range_of_neg_one_le_sum
     (disjoint_image_schwarzChristoffelPrimitive_range_of_neg_one_le_sum
       a e z₀ hfinite hlow hhigh hinj).sdiff_eq_right]
 
-/-- A Schwarz--Christoffel primitive with a simple proper boundary and total exponent in
-`[-1, 1)`, or total exponent `1` with negative logarithmic coefficient
-`((∑ i, e i * a i) ^ 2 - ∑ i, e i * a i ^ 2) / 2`, maps the upper half-plane bijectively onto the
-complementary region containing its base-point image. This allows reentrant finite corners,
-parallel outer sides, and ends of opening `2π`. -/
+/-- A Schwarz--Christoffel primitive with a simple proper boundary and total exponent in $`[-1, 1)`,
+or total exponent $`1` with negative logarithmic coefficient
+{lean}`((∑ i, e i * a i) ^ 2 - ∑ i, e i * a i ^ 2) / 2`, maps the upper half-plane bijectively onto
+the complementary region containing its base-point image. This allows reentrant finite corners,
+parallel outer sides, and ends of opening $`2\pi`. -/
 theorem bijOn_schwarzChristoffelPrimitive_of_simple_boundary_of_neg_one_le_sum
     (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     (hfinite : ∀ j, -1 < ∑ i with a i = a j, e i)

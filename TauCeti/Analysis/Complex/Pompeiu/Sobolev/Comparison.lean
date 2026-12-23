@@ -10,13 +10,15 @@ public import TauCeti.Analysis.Complex.Wirtinger.Lp
 public import TauCeti.Analysis.Complex.Pompeiu.Holder.Beurling
 public import Mathlib.Analysis.Distribution.SchwartzSpace.CompactSupport
 
+set_option doc.verso true
+
 /-!
 # Comparison of the finite-target Cauchy and Beurling operators
 
-For every order `k ≥ 0`, `0 < α < 1`, and finite-dimensional complex normed target,
+For every order $`k \ge 0`, $`0 < \alpha < 1`, and finite-dimensional complex normed target,
 the supported Hölder and Sobolev operators have the same Cauchy value and Beurling field.
 The order-zero case requires only the supported Hölder datum. On finite-dimensional
-Hilbert targets, the Beurling operators agree on every `Lᵖ` input.
+Hilbert targets, the Beurling operators agree on every $`L^p` input.
 -/
 
 public noncomputable section
@@ -55,7 +57,7 @@ theorem graphL_holder_value {k : ℕ} {α : ℝ≥0} (hα : 0 < α) (hα1 : α <
   exact hw.trans (iteratedFDeriv_zero_apply (𝕜 := ℝ)
     (f := cauchyTransform (f : CkHolderSpace k α ℂ F)) (x := w) (fun _ ↦ 0)).symm
 
-/-- The original-norm `Lp` and Hölder Beurling operators agree, including rough k=0 data. -/
+/-- The original-norm {name}`Lp` and Hölder Beurling operators agree, including rough k=0 data. -/
 theorem beurling_holder_value {k : ℕ} {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1)
     (hp : 1 < p) (hp_top : p ≠ ∞) (c : ℂ) (r R : ℝ≥0)
     (f : supportedCkHolderSubmodule (E := ℂ) (F := F) k α (closedBall c (r : ℝ))) :

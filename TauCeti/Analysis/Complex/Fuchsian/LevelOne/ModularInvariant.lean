@@ -10,45 +10,50 @@ public import TauCeti.Analysis.Complex.Fuchsian.LevelOne.Basic
 public import TauCeti.Analysis.Complex.Fuchsian.Ramification
 public import TauCeti.Analysis.Complex.ModularForms.LevelOne.JInputs
 public import TauCeti.Analysis.Complex.UpperHalfPlane.LocalMultiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The modular invariant on the level-one quotient
 
-The normalized modular invariant `j = E₄³ / Δ` is holomorphic on the upper half-plane and
-invariant under the effective level-one group, the image of `PSL(2, ℤ)` in `PSL(2, ℝ)`. It
-therefore descends through the orbit projection to a holomorphic function
-`TauCeti.ModularGroup.jQuotient` on the coarse level-one quotient.
+The normalized modular invariant $`j = E_4^3 / \Delta` is holomorphic on the upper half-plane and
+invariant under the effective level-one group, the image of $`\operatorname{PSL}(2, \mathbb{Z})` in
+$`\operatorname{PSL}(2, \mathbb{R})`. It therefore descends through the orbit projection to a
+holomorphic function {forward}`TauCeti.ModularGroup.jQuotient` on the coarse level-one quotient.
 
-The local multiplicities of the descended function are determined by those of `j` and the
+The local multiplicities of the descended function are determined by those of $`j` and the
 stabilizer orders: pulling back to the upper half-plane multiplies the local multiplicity at the
-orbit of `z` by the order of the stabilizer of `z`. At the elliptic point `ρ` the stabilizer has
-order `3` and `j` vanishes to order `3`; at `i` the stabilizer has order `2` and `j - 1728`
-vanishes to order `2`. So the descended function is unramified at both elliptic orbits, and at
-every other orbit its local multiplicity equals that of `j` upstairs.
+orbit of $`z` by the order of the stabilizer of $`z`. At the elliptic point $`\rho` the stabilizer
+has order $`3` and $`j` vanishes to order $`3`; at $`i` the stabilizer has order $`2` and
+$`j - 1728` vanishes to order $`2`. So the descended function is unramified at both elliptic orbits,
+and at every other orbit its local multiplicity equals that of $`j` upstairs.
 
 The descent uses the ordinary orbit quotient, without choosing representatives. Everything here
-concerns the uncompactified quotient; the behaviour of `j` at the cusp is not treated.
+concerns the uncompactified quotient; the behaviour of $`j` at the cusp is not treated.
 
 ## Main results
 
-* `TauCeti.ModularForm.localMultiplicity_j_ρ` and `TauCeti.ModularForm.localMultiplicity_j_I`:
-  the ramification indices `3` and `2` of `j` at `ρ` and `i`.
-* `TauCeti.ModularGroup.jQuotient`: the descent of `j` to the coarse level-one quotient, with
-  `TauCeti.ModularGroup.jQuotient_mk` and `TauCeti.ModularGroup.mdifferentiable_jQuotient`.
-* `TauCeti.ModularGroup.localMultiplicity_j_eq_card_stabilizer_mul_localMultiplicity_jQuotient`:
-  the local multiplicity of `j` at `z` is the stabilizer order of `z` times that of `jQuotient` at
-  the orbit of `z`.
-* `TauCeti.ModularGroup.localMultiplicity_jQuotient_ρ` and
-  `TauCeti.ModularGroup.localMultiplicity_jQuotient_I`: the descended function is unramified at
-  both elliptic orbits.
-* `TauCeti.ModularGroup.localMultiplicity_jQuotient_eq_localMultiplicity_j_of_stabilizer_eq_bot`:
+* {forward}`TauCeti.ModularForm.localMultiplicity_j_ρ` and
+  {forward}`TauCeti.ModularForm.localMultiplicity_j_I`: the ramification indices $`3` and $`2` of
+  $`j` at $`\rho` and $`i`.
+* {forward}`TauCeti.ModularGroup.jQuotient`: the descent of $`j` to the coarse level-one quotient,
+  with {forward}`TauCeti.ModularGroup.jQuotient_mk` and
+  {forward}`TauCeti.ModularGroup.mdifferentiable_jQuotient`.
+* {forward}`TauCeti.ModularGroup.localMultiplicity_j_eq_card_stabilizer_mul_localMultiplicity_jQuotient`:
+  the local multiplicity of $`j` at $`z` is the stabilizer order of $`z` times that of
+  {forward (full := TauCeti.ModularGroup.jQuotient)}`jQuotient` at the orbit of $`z`.
+* {forward}`TauCeti.ModularGroup.localMultiplicity_jQuotient_ρ` and
+  {forward}`TauCeti.ModularGroup.localMultiplicity_jQuotient_I`: the descended function is
+  unramified at both elliptic orbits.
+* {forward}`TauCeti.ModularGroup.localMultiplicity_jQuotient_eq_localMultiplicity_j_of_stabilizer_eq_bot`:
   away from the elliptic orbits the local multiplicities upstairs and downstairs agree.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, §§2.3–2.4.
-* Jean-Pierre Serre, *A Course in Arithmetic*, Graduate Texts in Mathematics 7, Springer,
+* Jean-Pierre Serre, _A Course in Arithmetic_, Graduate Texts in Mathematics 7, Springer,
   1973, Chapter VII.
 -/
 
@@ -61,13 +66,13 @@ open scoped Manifold MatrixGroups
 
 namespace TauCeti.ModularForm
 
-/-- The modular invariant has ramification index `3` at the elliptic point `ρ`. -/
+/-- The modular invariant has ramification index $`3` at the elliptic point {name}`ρ`. -/
 @[simp]
 theorem localMultiplicity_j_ρ : localMultiplicity j ρ = 3 := by
   rw [UpperHalfPlane.localMultiplicity_eq_toNat_analyticOrderAt_comp_ofComplex_of_sub_eq (g := j)
     fun w ↦ by simp [j_ρ], analyticOrderAt_j_comp_ofComplex_ρ, ENat.toNat_ofNat]
 
-/-- The modular invariant has ramification index `2` at the elliptic point `i`. -/
+/-- The modular invariant has ramification index $`2` at the elliptic point $`i`. -/
 @[simp]
 theorem localMultiplicity_j_I : localMultiplicity j I = 2 := by
   rw [UpperHalfPlane.localMultiplicity_eq_toNat_analyticOrderAt_comp_ofComplex_of_sub_eq
@@ -87,20 +92,20 @@ theorem j_smul_psl2zToPSL2RRange (g : psl2zToPSL2R.range) (z : ℍ) : j (g • z
     rw [Subgroup.smul_def, psl2zToPSL2R_smul, pslMk_smul]
     simp
 
-/-- **The modular invariant on the coarse level-one quotient**: the function on the orbit space of
+/-- *The modular invariant on the coarse level-one quotient*: the function on the orbit space of
 the effective level-one group whose pullback along the orbit projection is the modular
-invariant `j`. -/
+invariant {name}`j`. -/
 def jQuotient : orbitRel.Quotient psl2zToPSL2R.range ℍ → ℂ :=
   Quotient.lift j fun z w h ↦ by
     obtain ⟨g, rfl⟩ := mem_orbit_iff.mp (orbitRel_apply.mp h)
     exact j_smul_psl2zToPSL2RRange g w
 
-/-- The descended modular invariant takes the value `j z` at the orbit of `z`. -/
+/-- The descended modular invariant takes the value {lean}`j z` at the orbit of {lean}`z`. -/
 @[simp]
 theorem jQuotient_mk (z : ℍ) : jQuotient (Quotient.mk _ z) = j z :=
   (rfl)
 
-/-- The pullback of the descended modular invariant along the orbit projection is `j`. -/
+/-- The pullback of the descended modular invariant along the orbit projection is {name}`j`. -/
 @[simp]
 theorem jQuotient_comp_quotientMk : jQuotient ∘ Quotient.mk _ = j :=
   funext jQuotient_mk
@@ -110,9 +115,9 @@ elliptic orbits. -/
 theorem mdifferentiable_jQuotient : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) jQuotient :=
   (psl2zToPSL2R.range.mdifferentiable_iff_comp_quotientMk).mpr j_mdifferentiable
 
-/-- **The ramification formula for `j`.** The local multiplicity of `j` at `z` is the order of the
-stabilizer of `z` in the effective level-one group times the local multiplicity of its descent at
-the orbit of `z`. -/
+/-- *The ramification formula for {name}`j`.* The local multiplicity of {name}`j` at {lean}`z` is
+the order of the stabilizer of {lean}`z` in the effective level-one group times the local
+multiplicity of its descent at the orbit of {lean}`z`. -/
 theorem localMultiplicity_j_eq_card_stabilizer_mul_localMultiplicity_jQuotient (z : ℍ) :
     localMultiplicity j z = Nat.card (stabilizer psl2zToPSL2R.range z) *
       localMultiplicity jQuotient (Quotient.mk _ z) := by
@@ -120,14 +125,14 @@ theorem localMultiplicity_j_eq_card_stabilizer_mul_localMultiplicity_jQuotient (
   exact psl2zToPSL2R.range.localMultiplicity_comp_quotientMk
     (.of_forall fun q ↦ mdifferentiable_jQuotient q)
 
-/-- The descended modular invariant is unramified at the orbit of `ρ`. -/
+/-- The descended modular invariant is unramified at the orbit of {name}`ρ`. -/
 @[simp]
 theorem localMultiplicity_jQuotient_ρ : localMultiplicity jQuotient (Quotient.mk _ ρ) = 1 := by
   have h := localMultiplicity_j_eq_card_stabilizer_mul_localMultiplicity_jQuotient ρ
   rw [localMultiplicity_j_ρ, card_stabilizer_psl2zToPSL2RRange_ρ] at h
   omega
 
-/-- The descended modular invariant is unramified at the orbit of `i`. -/
+/-- The descended modular invariant is unramified at the orbit of $`i`. -/
 @[simp]
 theorem localMultiplicity_jQuotient_I : localMultiplicity jQuotient (Quotient.mk _ I) = 1 := by
   have h := localMultiplicity_j_eq_card_stabilizer_mul_localMultiplicity_jQuotient I
@@ -135,8 +140,8 @@ theorem localMultiplicity_jQuotient_I : localMultiplicity jQuotient (Quotient.mk
   omega
 
 /-- At an orbit with trivial stabilizer, the descended modular invariant has the same local
-multiplicity as `j`. By `stabilizer_psl2zToPSL2RRange_eq_bot_iff` these are exactly the orbits
-other than those of `i` and `ρ`. -/
+multiplicity as {name}`j`. By {name}`stabilizer_psl2zToPSL2RRange_eq_bot_iff` these are exactly the
+orbits other than those of $`i` and {name}`ρ`. -/
 theorem localMultiplicity_jQuotient_eq_localMultiplicity_j_of_stabilizer_eq_bot {z : ℍ}
     (hz : stabilizer psl2zToPSL2R.range z = ⊥) :
     localMultiplicity jQuotient (Quotient.mk _ z) = localMultiplicity j z := by

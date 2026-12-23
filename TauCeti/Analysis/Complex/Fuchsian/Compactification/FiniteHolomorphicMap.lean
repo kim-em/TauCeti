@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Elliptic.LocalM
 public import TauCeti.Analysis.Complex.RiemannSurface.Degree
 import TauCeti.Analysis.Complex.Fuchsian.Compactification.Fiber
 
+set_option doc.verso true
+
 /-!
 # Bundled finite holomorphic maps of compactified Fuchsian quotients
 
@@ -18,7 +20,7 @@ divisor, and ramification APIs. Its forward function and composition law agree w
 unbundled maps. No compactness hypothesis is needed for the bundle; composition uses the compact
 source hypothesis of the generic finite holomorphic map API.
 
-The local elliptic model used to prove nonconstancy follows Farkas--Kra, *Riemann Surfaces*,
+The local elliptic model used to prove nonconstancy follows Farkas--Kra, _Riemann Surfaces_,
 Chapter I, §§4--5.
 -/
 

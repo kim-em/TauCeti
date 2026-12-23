@@ -8,50 +8,59 @@ module
 public import TauCeti.Analysis.Complex.Fuchsian.Elliptic.Automorphy.Basic
 import TauCeti.Analysis.Complex.Fuchsian.Elliptic.Linearizing
 import TauCeti.Analysis.Complex.RootsOfUnity.TwistedDescent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local sections of the automorphy sheaf from functions of the quotient coordinate
 
-Let `ψ` be a local linearizing coordinate at a point `z` of the upper half-plane for a subgroup `Γ`
-of `PSL(2, ℝ)`, with coordinate `u`, local quotient coordinate `w = u ^ m`
-(`m = Nat.card (stabilizer Γ z)`) and frame
-`Subgroup.LinearizingCoordinate.automorphyFrame ψ k r τ = (τ - conj z) ^ (-k) * u ^ r`.
-The file `TauCeti.Analysis.Complex.Fuchsian.Elliptic.Automorphy.Basic` writes every local section
-`f` of the weight-`k` automorphy sheaf on the invariant disc as the frame times a holomorphic
-function of `w`, its coefficient `Subgroup.LinearizingCoordinate.automorphyDescent ψ k r f`. This
-file proves the converse, so that the local sections at an elliptic point are *exactly* the frame
-times the holomorphic functions of the quotient coordinate: this is the local description, by
-invariant sections in the linearizing coordinate, of the invertible sheaf on the coarse quotient
-that the weight-`k` transformation data induces (Diamond–Shurman §§3.5–3.6).
+Let $`\psi` be a local linearizing coordinate at a point $`z` of the upper half-plane for a subgroup
+$`\Gamma` of $`\operatorname{PSL}(2, \mathbb{R})`, with coordinate $`u`, local quotient coordinate
+$`w = u^m` ($`m = \lvert\operatorname{stabilizer}_\Gamma(z)\rvert`) and frame
+$`\operatorname{automorphyFrame}(\psi, k, r, \tau) = (\tau - \operatorname{conj}(z))^{-k} \cdot u^r`
+({name}`Subgroup.LinearizingCoordinate.automorphyFrame`). The file
+{module}`TauCeti.Analysis.Complex.Fuchsian.Elliptic.Automorphy.Basic` writes every local section
+$`f` of the weight-$`k` automorphy sheaf on the invariant disc as the frame times a holomorphic
+function of $`w`, its coefficient $`\operatorname{automorphyDescent}(\psi, k, r, f)`
+({name}`Subgroup.LinearizingCoordinate.automorphyDescent`). This file proves the converse, so that
+the local sections at an elliptic point are _exactly_ the frame times the holomorphic functions of
+the quotient coordinate: this is the local description, by invariant sections in the linearizing
+coordinate, of the invertible sheaf on the coarse quotient that the weight-$`k` transformation data
+induces (Diamond–Shurman §§3.5–3.6).
 
-For a function `G` of the quotient coordinate, `Subgroup.LinearizingCoordinate.automorphySection
-ψ k r G` is the function `τ ↦ (τ - conj z) ^ (-k) * u ^ r * G (u ^ m)` on the upper half-plane.
+For a function $`G` of the quotient coordinate, $`\operatorname{automorphySection}(\psi, k, r, G)`
+({forward}`Subgroup.LinearizingCoordinate.automorphySection`) is the function
+$`\tau \mapsto (\tau - \operatorname{conj}(z))^{-k} \cdot u^r \cdot G(u^m)` on the upper half-plane.
 
-* The section is additive and `ℂ`-linear in `G`
-  (`Subgroup.LinearizingCoordinate.automorphySection_add`,
-  `Subgroup.LinearizingCoordinate.automorphySection_const_smul`).
-* If `G` is holomorphic on the set of quotient-coordinate values, this function is holomorphic on
-  the invariant disc (`Subgroup.LinearizingCoordinate.mdifferentiableOn_automorphySection`).
-* It satisfies the weight-`k` transformation law on the invariant disc for every `g ∈ SL(2, ℝ)`
-  fixing `z` that lifts an element of `Γ` and satisfies `denom g z ^ (2 * r + k) = 1`
-  (`Subgroup.LinearizingCoordinate.automorphySection_smul`).
-* If `r ≤ m` and `G` is continuous at zero, descent recovers `G`
-  (`Subgroup.LinearizingCoordinate.eqOn_automorphyDescent_automorphySection`). Conversely, every
-  local section is the section of its coefficient: rewriting with
-  `Subgroup.LinearizingCoordinate.automorphySection_coe`, this is
-  `Subgroup.LinearizingCoordinate.automorphyFrame_mul_automorphyDescent`.
-* Multiplying sections with exponents `r`, `t` and coefficients `G`, `H` gives a section with
-  exponent `(r + t) % m` and coefficient `w ↦ w ^ ((r + t) / m) * (G w * H w)`
-  (`Subgroup.LinearizingCoordinate.automorphySection_mul_automorphySection`). The same formula
-  for frames takes both coefficients equal to one
-  (`Subgroup.LinearizingCoordinate.automorphyFrame_mul_automorphyFrame`).
-* For coefficients analytic at zero, their orders add with the correction `(r + t) / m`
-  in the [order formula](https://taucetiproject.github.io/TauCeti/docs/TauCeti/Analysis/Complex/Fuchsian/Elliptic/Automorphy/Section.html#Subgroup.LinearizingCoordinate.analyticOrderAt_automorphyDescent_automorphySection_mul_automorphySection).
-  In particular, for `r, t < m` the correction is one exactly when `m ≤ r + t`.
+* The section is additive and $`\mathbb{C}`-linear in $`G`
+  ({forward}`Subgroup.LinearizingCoordinate.automorphySection_add`,
+  {forward}`Subgroup.LinearizingCoordinate.automorphySection_const_smul`).
+* If $`G` is holomorphic on the set of quotient-coordinate values, this function is holomorphic on
+  the invariant disc
+  ({forward}`Subgroup.LinearizingCoordinate.mdifferentiableOn_automorphySection`).
+* It satisfies the weight-$`k` transformation law on the invariant disc for every
+  $`g \in \operatorname{SL}(2, \mathbb{R})` fixing $`z` that lifts an element of $`\Gamma` and
+  satisfies $`\operatorname{denom}(g, z)^{2 \cdot r + k} = 1`
+  ({forward}`Subgroup.LinearizingCoordinate.automorphySection_smul`).
+* If $`r \le m` and $`G` is continuous at zero, descent recovers $`G`
+  ({forward}`Subgroup.LinearizingCoordinate.eqOn_automorphyDescent_automorphySection`). Conversely,
+  every local section is the section of its coefficient: rewriting with
+  {forward}`Subgroup.LinearizingCoordinate.automorphySection_coe`, this is
+  {name}`Subgroup.LinearizingCoordinate.automorphyFrame_mul_automorphyDescent`.
+* Multiplying sections with exponents $`r`, $`t` and coefficients $`G`, $`H` gives a section with
+  exponent $`(r + t) \bmod m` and coefficient $`w \mapsto w^{(r + t) / m} \cdot (G(w) \cdot H(w))`
+  ({forward}`Subgroup.LinearizingCoordinate.automorphySection_mul_automorphySection`). The same
+  formula for frames takes both coefficients equal to one
+  ({forward}`Subgroup.LinearizingCoordinate.automorphyFrame_mul_automorphyFrame`).
+* For coefficients analytic at zero, their orders add with the correction $`(r + t) / m` in the
+  [order
+  formula](https://taucetiproject.github.io/TauCeti/docs/TauCeti/Analysis/Complex/Fuchsian/Elliptic/Automorphy/Section.html#Subgroup.LinearizingCoordinate.analyticOrderAt_automorphyDescent_automorphySection_mul_automorphySection).
+  In particular, for $`r, t < m` the correction is one exactly when $`m \le r + t`.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, §§2.3, 3.5–3.6.
 -/
 
@@ -71,11 +80,12 @@ namespace LinearizingCoordinate
 
 variable [Finite (stabilizer Γ z)] (ψ : Γ.LinearizingCoordinate z ε)
 
-/-- **The local section of the weight-`k` automorphy sheaf with coefficient `G`**: the function
-`τ ↦ (τ - conj z) ^ (-k) * u ^ r * G (u ^ m)` on the upper half-plane, for `u` the coordinate of
-`ψ` and `m = Nat.card (stabilizer Γ z)`. On the invariant disc it is the frame
-`Subgroup.LinearizingCoordinate.automorphyFrame ψ k r` times `G` of the local quotient coordinate
-(`Subgroup.LinearizingCoordinate.automorphySection_coe`). -/
+/-- *The local section of the weight-{lean}`k` automorphy sheaf with coefficient {lean}`G`*: the
+function $`\tau \mapsto (\tau - \operatorname{conj}(z))^{-k} \cdot u^r \cdot G(u^m)` on the upper
+half-plane, for $`u` the coordinate of {lean}`ψ` and $`m` the order
+{lean}`Nat.card (stabilizer Γ z)` of the stabilizer. On the invariant disc it is the frame
+{lean}`Subgroup.LinearizingCoordinate.automorphyFrame ψ k r` times {lean}`G` of the local quotient
+coordinate ({forward}`Subgroup.LinearizingCoordinate.automorphySection_coe`). -/
 def automorphySection (k : ℤ) (r : ℕ) (G : ℂ → ℂ) (τ : ℍ) : ℂ :=
   ((τ : ℂ) - conj (z : ℂ)) ^ (-k) * ψ.toEquiv (UpperHalfPlane.discCoordinate z τ) ^ r *
     G (ψ.toEquiv (UpperHalfPlane.discCoordinate z τ) ^ Nat.card (stabilizer Γ z))
@@ -86,8 +96,8 @@ theorem automorphySection_def (k : ℤ) (r : ℕ) (G : ℂ → ℂ) (τ : ℍ) :
         G (ψ.toEquiv (UpperHalfPlane.discCoordinate z τ) ^ Nat.card (stabilizer Γ z)) :=
   (rfl)
 
-/-- On the invariant disc, the local section with coefficient `G` is the frame times `G` of the
-local quotient coordinate. -/
+/-- On the invariant disc, the local section with coefficient {lean}`G` is the frame times {lean}`G`
+of the local quotient coordinate. -/
 theorem automorphySection_coe (k : ℤ) (r : ℕ) (G : ℂ → ℂ) (τ : stabilizerBall Γ z ε) :
     ψ.automorphySection k r G τ = ψ.automorphyFrame k r τ * G (ψ.quotientCoordinate τ) := by
   rw [automorphySection_def, automorphyFrame_eq_toEquiv_discCoordinate, quotientCoordinate_def,
@@ -141,7 +151,7 @@ theorem automorphyFrame_mul_automorphyFrame (k l : ℤ) (r t : ℕ) (τ : stabil
 
 variable {k : ℤ} {r : ℕ} {G : ℂ → ℂ}
 
-/-- **The local section with a holomorphic coefficient is holomorphic** on the invariant disc. -/
+/-- *The local section with a holomorphic coefficient is holomorphic* on the invariant disc. -/
 theorem mdifferentiableOn_automorphySection (hG : DifferentiableOn ℂ G ψ.quotientImage) :
     MDifferentiableOn 𝓘(ℂ) 𝓘(ℂ) (ψ.automorphySection k r G) (ball z ε) := fun τ hτ ↦ by
   let w : ℍ → ℂ := fun τ ↦ ψ.toEquiv (UpperHalfPlane.discCoordinate z τ) ^ Nat.card (stabilizer Γ z)
@@ -154,9 +164,10 @@ theorem mdifferentiableOn_automorphySection (hG : DifferentiableOn ℂ G ψ.quot
   exact ((((ψ.mdifferentiableOn_automorphyFrame k r) τ hτ).mdifferentiableAt
     (isOpen_ball.mem_nhds hτ)).mul hGw).mdifferentiableWithinAt
 
-/-- **The transformation law of the local section with coefficient `G`.** If `g ∈ SL(2, ℝ)` fixes
-`z`, lifts an element of `Γ` and satisfies `denom g z ^ (2 * r + k) = 1`, then the local section
-with any coefficient satisfies the weight-`k` transformation law for `g` on the invariant disc. -/
+/-- *The transformation law of the local section with coefficient {lean}`G`.* If
+$`g \in \operatorname{SL}(2, \mathbb{R})` fixes {lean}`z`, lifts an element of {lean}`Γ` and
+satisfies {lean}`denom g z ^ (2 * r + k) = 1`, then the local section with any coefficient satisfies
+the weight-{lean}`k` transformation law for {lean}`g` on the invariant disc. -/
 theorem automorphySection_smul {g : SL(2, ℝ)} (hg : (g : PSL(2, ℝ)) ∈ Γ) (hgz : g • z = z)
     (hk : denom (Matrix.SpecialLinearGroup.mapGL ℝ g) z ^ (2 * r + k) = 1) {τ : ℍ}
     (hτ : τ ∈ ball z ε) :
@@ -169,8 +180,8 @@ theorem automorphySection_smul {g : SL(2, ℝ)} (hg : (g : PSL(2, ℝ)) ∈ Γ) 
   rw [← coe_smul_stabilizerBall_of_coe_eq q rfl σ, automorphySection_coe, automorphySection_coe,
     ψ.automorphyFrame_smul k r q rfl hk, quotientCoordinate_smul, mul_assoc]
 
-/-- **The coefficient of the local section with coefficient `G` is `G`** on the set of local
-quotient-coordinate values, when `r ≤ m` and `G` is continuous at zero. -/
+/-- *The coefficient of the local section with coefficient {lean}`G` is {lean}`G`* on the set of
+local quotient-coordinate values, when $`r \le m` and {lean}`G` is continuous at zero. -/
 theorem eqOn_automorphyDescent_automorphySection (hr : r ≤ Nat.card (stabilizer Γ z))
     (hG : ContinuousAt G 0) :
     EqOn G (ψ.automorphyDescent k r (ψ.automorphySection k r G)) ψ.quotientImage := by
@@ -191,9 +202,9 @@ theorem eqOn_automorphyDescent_automorphySection (hr : r ≤ Nat.card (stabilize
   rw [← hu', automorphyUntwist_coordinate, automorphySection_coe, ← mul_assoc,
     zpow_mul_automorphyFrame, quotientCoordinate_def, smul_eq_mul]
 
-/-- For coefficients `G` and `H` analytic at zero, the order of the product coefficient in the
-reduced frame is the sum of their orders plus the integer part of `(r + t) / m`, where `m` is the
-stabilizer order. The formula includes coefficients vanishing identically near the centre. -/
+/-- For coefficients {lean}`G` and {lean}`H` analytic at zero, the order of the product coefficient
+in the reduced frame is the sum of their orders plus the integer part of $`(r + t) / m`, where $`m`
+is the stabilizer order. The formula includes coefficients vanishing identically near the centre. -/
 theorem analyticOrderAt_automorphyDescent_automorphySection_mul_automorphySection
     (k l : ℤ) (r t : ℕ) {H : ℂ → ℂ} (hG : AnalyticAt ℂ G 0) (hH : AnalyticAt ℂ H 0) :
     analyticOrderAt (ψ.automorphyDescent (k + l) ((r + t) % Nat.card (stabilizer Γ z))

@@ -8,27 +8,32 @@ module
 public import Mathlib.Analysis.Complex.PhragmenLindelof
 public import Mathlib.Analysis.Complex.Hadamard
 public import TauCeti.Analysis.Complex.FiniteOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Growth and boundary bounds on vertical strips
 
 An exponential-of-power bound on a fixed vertical strip is dominated, at large height, by
-`exp (exp (c * |im z|))` for every `c > 0`. Thus finite order supplies the growth hypothesis
-of Mathlib's `PhragmenLindelof.vertical_strip`, regardless of the width of the strip. Positive
-real dilations `u ↦ d * u` likewise transfer Mathlib's sharp growth condition `c < π / (b - a)`
-from `(a, b)` to `(a / d, b / d)`. On any vertical line `Re w = σ` along which `t ↦ f (σ + t * I)`
-is continuous, an asymptotic `O(|t| ^ p)` bound along `cocompact ℝ` upgrades to a global bound in
-`(d + |Im w|) ^ p` for every `d > 0`.
+$`\exp (\exp (c \cdot |\operatorname{im} z|))` for every $`c > 0`. Thus finite order supplies the
+growth hypothesis of Mathlib's {name}`PhragmenLindelof.vertical_strip`, regardless of the width of
+the strip. Positive real dilations $`u \mapsto d \cdot u` likewise transfer Mathlib's sharp growth
+condition $`c < \pi / (b - a)` from $`(a, b)` to $`(a / d, b / d)`. On any vertical line
+$`\operatorname{Re} w = \sigma` along which $`t \mapsto f(\sigma + t \cdot I)` is continuous, an
+asymptotic $`O(|t|^p)` bound along $`\operatorname{cocompact}(\mathbb{R})` upgrades to a global
+bound in $`(d + |\operatorname{Im} w|)^p` for every $`d > 0`.
 
 The strip maximum principle below requires growth only along the open strip, holomorphy
 there and continuity on its closure. It applies in particular after normalizing boundary
 estimates for convexity arguments. A three-lines corollary interpolates two constant edge
 bounds geometrically, without assuming boundedness inside the strip in advance.
 
-The analytic principles are Mathlib's `PhragmenLindelof.vertical_strip` and
-`Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip'`; the new input is the
+The analytic principles are Mathlib's {name}`PhragmenLindelof.vertical_strip` and
+{name}`Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip'`; the new input is the
 comparison of their growth hypotheses with finite order, together with stability of finite-order
-strip growth under vertical differences (`isBigO_add_mul_I_sub_exp_rpow`).
+strip growth under vertical differences
+({forward (full := TauCeti.PhragmenLindelof.isBigO_add_mul_I_sub_exp_rpow)}`isBigO_add_mul_I_sub_exp_rpow`).
 -/
 
 public section
@@ -79,8 +84,8 @@ section Seminormed
 
 variable {E : Type*} [SeminormedAddCommGroup E]
 
-/-- Positive real dilation `u ↦ d * u` transfers Mathlib's sharp Phragmén–Lindelöf vertical-strip
-growth condition from `(a, b)` to `(a / d, b / d)`. -/
+/-- Positive real dilation $`u \mapsto d \cdot u` transfers Mathlib's sharp Phragmén–Lindelöf
+vertical-strip growth condition from $`(a, b)` to $`(a / d, b / d)`. -/
 theorem exists_isBigO_comp_ofReal_mul_exp_exp {f : ℂ → E} {a b d : ℝ} (hd_pos : 0 < d)
     (hg : ∃ c < Real.pi / (b - a), ∃ B,
       f =O[comap (fun w : ℂ ↦ |w.im|) atTop ⊓ 𝓟 (re ⁻¹' Ioo a b)]
@@ -110,9 +115,10 @@ theorem exists_isBigO_comp_ofReal_mul_exp_exp {f : ℂ → E} {a b d : ℝ} (hd_
   refine ⟨c * d, hc_d, B, (hO.comp_tendsto htend).congr' EventuallyEq.rfl ?_⟩
   exact Eventually.of_forall fun u ↦ by simp [abs_of_pos hd_pos, mul_assoc]
 
-/-- On a vertical line `Re w = σ` along which `t ↦ f (σ + t * I)` is continuous, an asymptotic
-`O(|t| ^ p)` bound along `cocompact ℝ` upgrades to a global bound in `(d + |Im w|) ^ p` for every
-`d > 0`. -/
+/-- On a vertical line $`\operatorname{Re} w = \sigma` along which
+$`t \mapsto f(\sigma + t \cdot I)` is continuous, an asymptotic $`O(|t|^p)` bound along
+{lean}`cocompact ℝ` upgrades to a global bound in $`(d + |\operatorname{Im} w|)^p` for every
+$`d > 0`. -/
 theorem exists_norm_le_mul_rpow_of_isBigO_cocompact {f : ℂ → E} {σ d p : ℝ} (hd_pos : 0 < d)
     (hcont : Continuous fun t : ℝ ↦ f (σ + t * I))
     (hO : (fun t : ℝ ↦ f (σ + t * I)) =O[cocompact ℝ] fun t : ℝ ↦ |t| ^ p) :
@@ -139,8 +145,8 @@ theorem exists_norm_le_mul_rpow_of_isBigO_cocompact {f : ℂ → E} {σ d p : �
 
 end Seminormed
 
-/-- Finite-order growth along any vertical set `re ⁻¹' s` is preserved under vertical
-differences `z ↦ f (z + h * I) - f z`. -/
+/-- Finite-order growth along any vertical set {lean}`re ⁻¹' s` is preserved under vertical
+differences {lean}`fun z ↦ f (z + h * I) - f z`. -/
 theorem isBigO_add_mul_I_sub_exp_rpow {E : Type*} [SeminormedAddCommGroup E]
     {f : ℂ → E} {s : Set ℝ} {A B : ℝ} (h : ℝ)
     (hf : f =O[cobounded ℂ ⊓ 𝓟 (re ⁻¹' s)] fun w ↦ Real.exp (B * ‖w‖ ^ A)) :
@@ -180,8 +186,9 @@ theorem isBigO_add_mul_I_sub_exp_rpow {E : Type*} [SeminormedAddCommGroup E]
 
 /-- An exponential-of-power bound on a vertical strip supplies the growth hypothesis of the
 Phragmén–Lindelöf principle on that strip, in the form taken by Mathlib's
-`PhragmenLindelof.vertical_strip`: as `|Im z| → ∞` inside `a < Re z < b`, the function is
-`O(exp (B' exp (c |Im z|)))` for some `c < π / (b - a)`. -/
+{name}`PhragmenLindelof.vertical_strip`: as $`|\operatorname{Im} z| \to \infty` inside
+$`a < \operatorname{Re} z < b`, the function is $`O(\exp(B' \exp(c |\operatorname{Im} z|)))` for
+some $`c < \pi / (b - a)`. -/
 theorem exists_isBigO_exp_exp_of_isBigO_exp_rpow {E : Type*} [Norm E] {f : ℂ → E} {a b : ℝ}
     (hab : a < b) {A B : ℝ}
     (hg : f =O[cobounded ℂ ⊓ 𝓟 (re ⁻¹' Ioo a b)] (fun w ↦ Real.exp (B * ‖w‖ ^ A))) :

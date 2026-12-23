@@ -7,19 +7,22 @@ module
 
 public import TauCeti.Analysis.Complex.Conformal.UnitDisc.Automorphism.Rotation
 
+set_option doc.verso true
+
 /-!
 # Classification of holomorphic automorphisms of the complex unit disc
 
 This file completes the classification of the holomorphic automorphisms of the open unit disc.
-If `f` has a holomorphic two-sided inverse `g`, then on the disc
+If $`f` has a holomorphic two-sided inverse $`g`, then on the disc
 
-`f z = u * (z - a) / (1 - conj a * z)`
+$`f(z) = u \cdot (z - a) / (1 - \operatorname{conj}(a) \cdot z)`
 
-for a unique center `a = g 0` and some `u` of modulus one.  The proof conjugates `f` by the
-Moebius factor that sends `a` to the origin, then applies the origin-fixing rotation theorem
-`exists_eqOn_const_mul_of_leftInvOn_ball_of_map_zero`.
+for a unique center $`a = g(0)` and some $`u` of modulus one. The proof conjugates $`f` by the
+Moebius factor that sends $`a` to the origin, then applies the origin-fixing rotation theorem
+{name (full := TauCeti.exists_eqOn_const_mul_of_leftInvOn_ball_of_map_zero)}`exists_eqOn_const_mul_of_leftInvOn_ball_of_map_zero`.
 
-So the disc automorphism group is `Aut(𝔻) = {e^{iθ}(z−a)/(1−āz)}`.  The file builds on Mathlib's
+So the disc automorphism group is
+$`\operatorname{Aut}(\mathbb{D}) = \{e^{i\theta}(z-a)/(1-\bar{a}z)\}`. The file builds on Mathlib's
 Schwarz lemma and on the standard disc-Moebius API developed in Tau Ceti.
 -/
 
@@ -76,9 +79,9 @@ private lemma forall_eq_const_mul_unitDiscMoebiusFormula_of_eqOn_comp {a u : ℂ
   rwa [hInv] at hF
 
 /--
-**Classification of holomorphic disc automorphisms.** A holomorphic self-map `f` of the open
-unit disc with a holomorphic two-sided inverse `g` has the standard form. Its center is `g 0`,
-and its rotation factor lies on the unit circle.
+*Classification of holomorphic disc automorphisms.* A holomorphic self-map {lean}`f` of the open
+unit disc with a holomorphic two-sided inverse {lean}`g` has the standard form. Its center is
+{lean}`g 0`, and its rotation factor lies on the unit circle.
 -/
 theorem exists_forall_unitDisc_eq_unitDiscStandardAutomorphismEquiv
     (hf : DifferentiableOn ℂ f (ball (0 : ℂ) 1))

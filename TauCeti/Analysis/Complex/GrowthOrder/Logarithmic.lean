@@ -7,41 +7,47 @@ module
 
 public import TauCeti.Analysis.Complex.GrowthOrder
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithmic growth bounds and complex order
 
-An eventual bound `log (1 + ‖f s‖) ≤ C (1 + ‖s‖) ^ A` gives `OrderLE f A` for arbitrary
-real `A` and `C`, without analyticity or continuity assumptions.
+An eventual bound $`\log (1 + \|f s\|) \le C (1 + \|s\|)^A` gives
+{forward_lean (ns := TauCeti)}`OrderLE f A` for arbitrary real $`A` and $`C`, without analyticity or
+continuity assumptions.
 
-A bound by `exp (C (1+‖s‖) log (2+‖s‖))` gives `OrderLE f 1`.
+A bound by $`\exp (C (1+\|s\|) \log (2+\|s\|))` gives {forward_lean (ns := TauCeti)}`OrderLE f 1`.
 This is the growth comparison used after estimating split Mellin integrals.
 
-The bound is stable under the operations used to assemble completed L-functions: it transfers
-from `F t` to `F s` when `‖t‖ ≤ 1 + ‖s‖` after multiplying the constant by `21`, and a finite
-linear combination of functions with such bounds has one with the largest constant, times the
-total mass of the coefficients. A power `n ^ (c s)` of a positive integer satisfies it with
-constant `2 |c| log n`.
+The bound is stable under the operations used to assemble completed L-functions: it transfers from
+$`F(t)` to $`F(s)` when $`\|t\| \le 1 + \|s\|` after multiplying the constant by $`21`, and a finite
+linear combination of functions with such bounds has one with the largest constant, times the total
+mass of the coefficients. A power $`n^{c s}` of a positive integer satisfies it with constant
+$`2 |c| \log n`.
 
 ## Main results
 
-* `TauCeti.orderLE_of_eventually_log_one_add_norm_le_mul_rpow`: a logarithmic power bound
+* {forward}`TauCeti.orderLE_of_eventually_log_one_add_norm_le_mul_rpow`: a logarithmic power bound
   at infinity gives the corresponding order.
-* `TauCeti.orderLE_one_of_norm_le_exp_mul_log`: the logarithmic-exponential norm bound gives
-  order at most one.
-* `TauCeti.norm_le_exp_mul_log_of_norm_le_one_add`: transfer to a comparable argument.
-* `TauCeti.norm_comp_mul_add_le_exp_mul_log` and
-  `TauCeti.exists_norm_comp_mul_add_le_exp_mul_log`: transfer across any affine substitution
-  `s ↦ a * s + b` for functions valued in a type with a norm.
-* `TauCeti.norm_sub_le_exp_mul_log`: logarithmic-exponential bound for linear factors `s - w`.
-* `TauCeti.norm_natCast_cpow_ofReal_mul_le_exp_mul_log`: the bound for `n ^ (c s)`.
-* `TauCeti.norm_sum_mul_le_mul_exp_mul_log`: the bound for a finite linear combination.
+* {forward}`TauCeti.orderLE_one_of_norm_le_exp_mul_log`: the logarithmic-exponential norm bound
+  gives order at most one.
+* {forward}`TauCeti.norm_le_exp_mul_log_of_norm_le_one_add`: transfer to a comparable argument.
+* {forward}`TauCeti.norm_comp_mul_add_le_exp_mul_log` and
+  {forward}`TauCeti.exists_norm_comp_mul_add_le_exp_mul_log`: transfer across any affine
+  substitution $`s \mapsto a \cdot s + b` for functions valued in a type with a norm.
+* {forward}`TauCeti.norm_sub_le_exp_mul_log`: logarithmic-exponential bound for linear factors
+  $`s - w`.
+* {forward}`TauCeti.norm_natCast_cpow_ofReal_mul_le_exp_mul_log`: the bound for $`n^{c s}`.
+* {forward}`TauCeti.norm_sum_mul_le_mul_exp_mul_log`: the bound for a finite linear combination.
 
 ## References
 
-The logarithmic-power criterion extracts the growth-to-order step used in
-`Complex.Hadamard.summable_norm_inv_rpow_divisorZeroIndex₀_of_growth` in Matteo Cipollina's
-[PrimeNumberTheoremAnd summability development](https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/fb80a640fb3f7ddc5b1c0ebd48494ad29cc83eb4/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Summability.lean).
+The logarithmic-power criterion extracts the growth-to-order step used in the source's Hadamard
+summability lemma for inverse powers of zeros under a growth hypothesis in Matteo Cipollina's
+[PrimeNumberTheoremAnd summability
+development](https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/fb80a640fb3f7ddc5b1c0ebd48494ad29cc83eb4/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Summability.lean).
 -/
 
 public section
@@ -51,7 +57,7 @@ open Real Filter Asymptotics Bornology Topology
 namespace TauCeti
 
 /-- An eventual logarithmic power bound gives the corresponding complex order. The exponent
-and coefficient may be arbitrary real numbers; no regularity assumption on `f` is needed.
+and coefficient may be arbitrary real numbers; no regularity assumption on {lean}`f` is needed.
 This is a sufficient criterion for the fixed exponent. -/
 theorem orderLE_of_eventually_log_one_add_norm_le_mul_rpow
     {f : ℂ → ℂ} {A C : ℝ}
@@ -95,8 +101,8 @@ theorem orderLE_one_of_norm_le_exp_mul_log {f : ℂ → ℂ} {C : ℝ}
       simpa only [mul_assoc] using le_abs_self (C * ((1 + ‖s‖) * log (2 + ‖s‖)))
     _ ≤ ‖s‖ ^ p := hs
 
-/-- A logarithmic-exponential bound transfers to arguments `t` with `‖t‖ ≤ 1 + ‖s‖`, at the
-cost of the factor `21` in the constant. -/
+/-- A logarithmic-exponential bound transfers to arguments {lean}`t` with $`\|t\| \le 1 + \|s\|`, at
+the cost of the factor $`21` in the constant. -/
 theorem norm_le_exp_mul_log_of_norm_le_one_add {F : ℂ → ℂ} {C : ℝ} (hC : 0 ≤ C)
     (hF : ∀ t, ‖F t‖ ≤ exp (C * (1 + ‖t‖) * log (2 + ‖t‖))) {s t : ℂ}
     (ht : ‖t‖ ≤ 1 + ‖s‖) :
@@ -108,7 +114,7 @@ theorem norm_le_exp_mul_log_of_norm_le_one_add {F : ℂ → ℂ} {C : ℝ} (hC :
   have := mul_le_mul_of_nonneg_left hscale hC
   linarith
 
-/-- Every linear factor `s - w` satisfies an explicit logarithmic-exponential norm bound. -/
+/-- Every linear factor $`s - w` satisfies an explicit logarithmic-exponential norm bound. -/
 theorem norm_sub_le_exp_mul_log (w s : ℂ) :
     ‖s - w‖ ≤ exp ((1 + 2 * ‖w‖) * (1 + ‖s‖) * log (2 + ‖s‖)) := by
   have hW := one_half_le_one_add_mul_log_two_add (norm_nonneg s)
@@ -125,7 +131,7 @@ theorem norm_sub_le_exp_mul_log (w s : ℂ) :
     _ = _ := by rw [← exp_add]; ring_nf
 
 /-- A logarithmic-exponential bound on a function into a type with a norm transfers across any
-affine substitution `s ↦ a * s + b`. -/
+affine substitution $`s \mapsto a \cdot s + b`. -/
 theorem norm_comp_mul_add_le_exp_mul_log {E : Type*} [Norm E] {F : ℂ → E} {C : ℝ}
     (hC : 0 ≤ C) (hF : ∀ z, ‖F z‖ ≤ exp (C * (1 + ‖z‖) * log (2 + ‖z‖))) (a b s : ℂ) :
     ‖F (a * s + b)‖ ≤
@@ -140,7 +146,8 @@ theorem norm_comp_mul_add_le_exp_mul_log {E : Type*} [Norm E] {F : ℂ → E} {C
   have := mul_le_mul_of_nonneg_left hscale hC
   linarith
 
-/-- Existential form of `norm_comp_mul_add_le_exp_mul_log` preserving positivity of the constant. -/
+/-- Existential form of {name}`norm_comp_mul_add_le_exp_mul_log` preserving positivity of the
+constant. -/
 theorem exists_norm_comp_mul_add_le_exp_mul_log {E : Type*} [Norm E] {F : ℂ → E}
     (hF : ∃ C > 0, ∀ z, ‖F z‖ ≤ exp (C * (1 + ‖z‖) * log (2 + ‖z‖))) (a b : ℂ) :
     ∃ C' > 0, ∀ s, ‖F (a * s + b)‖ ≤ exp (C' * (1 + ‖s‖) * log (2 + ‖s‖)) := by
@@ -148,8 +155,8 @@ theorem exists_norm_comp_mul_add_le_exp_mul_log {E : Type*} [Norm E] {F : ℂ �
   exact ⟨(‖a‖ + ‖b‖ + 2) * (2 * (‖a‖ + ‖b‖ + 2) + 1) * C, by positivity,
     norm_comp_mul_add_le_exp_mul_log hC.le hb a b⟩
 
-/-- For a positive integer `n` and real `c`, the power `n ^ (c s)` is bounded by
-`exp (2 |c| log n (1 + ‖s‖) log (2 + ‖s‖))`. -/
+/-- For a positive integer {lean}`n` and real {lean}`c`, the power $`n^{c s}` is bounded by
+$`\exp (2 |c| \log n (1 + \|s\|) \log (2 + \|s\|))`. -/
 theorem norm_natCast_cpow_ofReal_mul_le_exp_mul_log {n : ℕ} (hn : n ≠ 0) (c : ℝ) (s : ℂ) :
     ‖(n : ℂ) ^ ((c : ℂ) * s)‖ ≤ exp (2 * |c| * log n * (1 + ‖s‖) * log (2 + ‖s‖)) := by
   rw [Complex.norm_natCast_cpow_of_pos (Nat.pos_of_ne_zero hn), Complex.re_ofReal_mul,
@@ -166,9 +173,9 @@ theorem norm_natCast_cpow_ofReal_mul_le_exp_mul_log {n : ℕ} (hn : n ≠ 0) (c 
       mul_le_mul_of_nonneg_left (hre.trans (mul_le_mul_of_nonneg_left hW (abs_nonneg c))) hL
     _ = _ := by ring
 
-/-- A finite linear combination `∑ a i F i s` of values with logarithmic-exponential bounds of
-constants at most `K` is bounded by the total mass `∑ ‖a i‖` times the bound with constant
-`K`. -/
+/-- A finite linear combination {lean}`∑ i ∈ t, a i * F i s` of values with logarithmic-exponential
+bounds of constants at most {lean}`K` is bounded by the total mass {lean}`∑ i ∈ t, ‖a i‖` times the
+bound with constant {lean}`K`. -/
 theorem norm_sum_mul_le_mul_exp_mul_log {ι : Type*} {t : Finset ι} {a : ι → ℂ}
     {F : ι → ℂ → ℂ} {C : ι → ℝ} {K : ℝ} {s : ℂ} (hCK : ∀ i ∈ t, C i ≤ K)
     (hF : ∀ i ∈ t, ‖F i s‖ ≤ exp (C i * (1 + ‖s‖) * log (2 + ‖s‖))) :

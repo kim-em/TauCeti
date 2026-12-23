@@ -16,6 +16,8 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 import TauCeti.Topology.MetricSpace.Holder
 
+set_option doc.verso true
+
 /-!
 # Cauchy and Newtonian potentials
 
@@ -25,8 +27,8 @@ actual Newtonian potential with the actual Cauchy integral.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 2.2.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, Appendix B.
+* L. C. Evans, _Partial Differential Equations_, Section 2.2.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, Appendix B.
 -/
 
 public noncomputable section
@@ -39,7 +41,7 @@ namespace TauCeti
 variable {f : ℂ → ℝ}
 
 /-- The normalized reciprocal is the complex combination of the two real derivatives of the
-logarithmic fundamental solution. At the pole both sides are `0`. -/
+logarithmic fundamental solution. At the pole both sides are $`0`. -/
 theorem pi_inv_mul_inv_eq_fderiv_planarNewtonianKernel (z : ℂ) :
     (Real.pi : ℂ)⁻¹ * z⁻¹ =
       -2 * ((fderiv ℝ planarNewtonianKernel z 1 : ℂ) -

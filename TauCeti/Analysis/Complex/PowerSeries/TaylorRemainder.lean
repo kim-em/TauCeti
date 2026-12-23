@@ -13,52 +13,63 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Complex.Schwarz
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import TauCeti.Analysis.Analytic.ConvergenceRadius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cauchy's inequality for homogeneous terms and truncated Taylor remainders
 
-Let `f : E → V` have the formal multilinear series `p` on an open ball about `x` in a complex
-normed space `E`, with values in a complex normed space `V`, and suppose `‖f‖ ≤ M` on that ball.
+Let $`f : E \to V` have the formal multilinear series $`p` on an open ball about $`x` in a complex
+normed space $`E`, with values in a complex normed space $`V`, and suppose $`\|f\| \le M` on that
+ball.
 
-Restricting along the complex line `ζ ↦ x + ζ • y` and pairing with a norming dual functional
-reduces the homogeneous term `p n (fun _ ↦ y)` to a one-variable Cauchy coefficient on the unit
-circle, giving **Cauchy's inequality** `‖p n (fun _ ↦ y)‖ ≤ M` for every `y` in the open ball of
-the same radius about `0`, and by continuity of `p n` also on the closed ball `‖v‖ ≤ R` (and
-`‖y‖ₑ ≤ r`), without requiring `V` to be complete. By homogeneity, this gives the scaling form
-`‖p n (fun _ ↦ v)‖ * R ^ n ≤ M * ‖v‖ ^ n` for every `v : E`.
+Restricting along the complex line $`\zeta \mapsto x + \zeta \cdot y` and pairing with a norming
+dual functional reduces the homogeneous term $`p_n(y, \ldots, y)` to a one-variable Cauchy
+coefficient on the unit circle, giving *Cauchy's inequality* $`\|p_n(y, \ldots, y)\| \le M` for
+every $`y` in the open ball of the same radius about $`0`, and by continuity of $`p_n` also on the
+closed ball $`\|v\| \le R` (and $`\|y\|_{e} \le r`), without requiring $`V` to be complete. By
+homogeneity, this gives the scaling form $`\|p_n(v, \ldots, v)\| \cdot R^n \le M \cdot \|v\|^n` for
+every $`v : E`.
 
-Combining this bound on the terms of degree `< T` with Mathlib's higher-order Schwarz lemma
-(`Complex.dist_le_mul_div_pow_of_mapsTo_ball_of_isLittleO`) applied to the scalarized remainder
-`w ↦ (ℓ ∘ f) (x + w) - (ℓ.compFormalMultilinearSeries p).partialSum T w` on `Metric.ball 0 R`
-yields the **truncated Taylor remainder estimate**
-`‖f (x + z) - p.partialSum T z‖ ≤ (1 + T) * M * (‖z‖ / R) ^ T`
-for `‖z‖ < R`, again without requiring `V` to be complete. In transcendence proofs (Waldschmidt,
+Combining this bound on the terms of degree $`< T` with Mathlib's higher-order Schwarz lemma
+({name}`Complex.dist_le_mul_div_pow_of_mapsTo_ball_of_isLittleO`) applied to the scalarized
+remainder $`w \mapsto (\ell \circ f)(x + w) - \operatorname{partialSum}(q, T, w)`, where $`q` is
+{name}`ContinuousLinearMap.compFormalMultilinearSeries` applied to $`\ell` and $`p` on
+{forward_lean}`Metric.ball 0 R` yields the *truncated Taylor remainder estimate*
+$`\|f(x + z) - \operatorname{partialSum}(p, T, z)\| \le (1 + T) \cdot M \cdot (\|z\| / R)^T` for
+$`\|z\| < R`, again without requiring $`V` to be complete. In transcendence proofs (Waldschmidt,
 Lemma 4.13) this controls the value of an auxiliary function on a smaller ball once its Taylor
-coefficients of degree `< T` have been made small by Siegel's lemma; the factor `1 + T` replaces
-the Hilbert-space factor `1 + √T` from Parseval's identity so that any normed target space `V` is
-allowed.
+coefficients of degree $`< T` have been made small by Siegel's lemma; the factor $`1 + T` replaces
+the Hilbert-space factor $`1 + \sqrt{T}` from Parseval's identity so that any normed target space
+$`V` is allowed.
 
 ## Main results
 
-* `HasFPowerSeriesOnBall.norm_apply_le_of_forall_norm_eq_one`,
-  `HasFPowerSeriesOnBall.norm_apply_le_of_forall_mem_eball`, and
-  `HasFPowerSeriesOnBall.norm_apply_le`: Cauchy's inequality `‖p n (fun _ ↦ y)‖ ≤ M` for
-  homogeneous terms: when `‖f (x + ζ • y)‖ ≤ M` on the unit circle `‖ζ‖ = 1` with `‖y‖ₑ < r`,
-  when `‖f‖ ≤ M` on `Metric.eball x r` with `‖y‖ₑ ≤ r`, and when `‖f‖ ≤ M` on `Metric.ball x R`
-  with `‖y‖ ≤ R`.
-* `HasFPowerSeriesOnBall.norm_apply_mul_pow_le`: the homogeneous scaling form
-  `‖p n (fun _ ↦ v)‖ * R ^ n ≤ M * ‖v‖ ^ n` for every `v : E`, when `‖f‖ ≤ M` on
-  `Metric.ball x R`.
-* `HasFPowerSeriesOnBall.norm_add_sub_partialSum_le` and
-  `HasFPowerSeriesOnBall.norm_sub_partialSum_le`: the Taylor remainder bound
-  `(1 + T) * M * (‖z‖ / R) ^ T` about an arbitrary centre `x` and about `0`.
+* {forward}`HasFPowerSeriesOnBall.norm_apply_le_of_forall_norm_eq_one`,
+  {forward}`HasFPowerSeriesOnBall.norm_apply_le_of_forall_mem_eball`, and
+  {forward}`HasFPowerSeriesOnBall.norm_apply_le`: Cauchy's inequality $`\|p_n(y, \ldots, y)\| \le M`
+  for homogeneous terms: when $`\|f (x + \zeta \cdot y)\| \le M` on the unit circle $`\|\zeta\| = 1`
+  with $`\|y\|_{e} < r`, when $`\|f\| \le M` on {name}`Metric.eball` of radius $`r` about $`x` with
+  $`\|y\|_{e} \le r`, and when $`\|f\| \le M` on {name}`Metric.ball` of radius $`R` about $`x` with
+  $`\|y\| \le R`.
+* {forward}`HasFPowerSeriesOnBall.norm_apply_mul_pow_le`: the homogeneous scaling form
+  $`\|p_n(v, \ldots, v)\| \cdot R^n \le M \cdot \|v\|^n` for every $`v : E`, when $`\|f\| \le M` on
+  {name}`Metric.ball` of radius $`R` about $`x`.
+* {forward}`HasFPowerSeriesOnBall.norm_add_sub_partialSum_le` and
+  {forward}`HasFPowerSeriesOnBall.norm_sub_partialSum_le`: the Taylor remainder bound
+  $`(1 + T) \cdot M \cdot (\|z\| / R)^T` about an arbitrary centre $`x` and about $`0`.
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Grundlehren 326,
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, Grundlehren 326,
   Springer (2000), §4.5, Lemma 4.13, pp. 134–135.
-* Michail Karatarakis's formalization of Baker's theorem (`mkaratarakis/mathlib4`, branch `baker`,
-  commit `1d51891b5b`, `Mathlib/NumberTheory/Transcendental/Baker/Interpolation.lean`, Apache 2.0).
+* Michail Karatarakis's formalization of Baker's theorem
+  ([mkaratarakis/mathlib4](https://github.com/mkaratarakis/mathlib4),
+  [branch baker](https://github.com/mkaratarakis/mathlib4/tree/baker),
+  [commit 1d51891b5b](https://github.com/mkaratarakis/mathlib4/commit/1d51891b5b),
+  [Mathlib/NumberTheory/Transcendental/Baker/Interpolation.lean](https://github.com/mkaratarakis/mathlib4/blob/1d51891b5b/Mathlib/NumberTheory/Transcendental/Baker/Interpolation.lean),
+  Apache 2.0).
 -/
 
 public section
@@ -71,9 +82,10 @@ namespace HasFPowerSeriesOnBall
 variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [NormedAddCommGroup V] [NormedSpace ℂ V]
 
-/-- **Cauchy's inequality on a complex circle** for a homogeneous term: if `f` has the power
-series `p` on `Metric.eball x r`, `‖y‖ₑ < r`, and `‖f (x + ζ • y)‖ ≤ M` for every `ζ : ℂ` with
-`‖ζ‖ = 1` and `‖ζ • y‖ₑ < r`, then `‖p n (fun _ ↦ y)‖ ≤ M`. -/
+/-- *Cauchy's inequality on a complex circle* for a homogeneous term: if {lean}`f` has the power
+series {lean}`p` on {lean}`Metric.eball x r`, {lean}`‖y‖ₑ < r`, and
+$`\|f (x + \zeta \cdot y)\| \le M` for every $`\zeta : \mathbb{C}` with $`\|\zeta\| = 1` and
+$`\|\zeta \cdot y\|_{e} < r`, then {lean}`‖p n (fun _ ↦ y)‖ ≤ M`. -/
 theorem norm_apply_le_of_forall_norm_eq_one {f : E → V} {p : FormalMultilinearSeries ℂ E V}
     {x : E} {r : ℝ≥0∞} (hf : HasFPowerSeriesOnBall f p x r)
     {M : ℝ} (n : ℕ) {y : E} (hy : ‖y‖ₑ < r)
@@ -115,9 +127,10 @@ theorem norm_apply_le_of_forall_norm_eq_one {f : E → V} {p : FormalMultilinear
   simpa [g, hζ1] using
     (ℓ.le_opNorm _).trans ((mul_le_of_le_one_left (norm_nonneg _) hℓ1).trans (hM ζ hζ1 hζy))
 
-/-- **Cauchy's inequality for homogeneous terms** on an `eball`: if `f` has the power series `p`
-on `Metric.eball x r` and `‖f‖ ≤ M` there, then `‖p n (fun _ ↦ y)‖ ≤ M` for every `y : E` with
-`‖y‖ₑ ≤ r` and every `n : ℕ`. -/
+/-- *Cauchy's inequality for homogeneous terms* on an {name}`eball`: if {lean}`f` has the power
+series {lean}`p` on {lean}`Metric.eball x r` and $`\|f\| \le M` there, then
+{lean}`‖p n (fun _ ↦ y)‖ ≤ M` for every $`y : E` with {lean}`‖y‖ₑ ≤ r` and every $`n : \mathbb{N}`.
+-/
 theorem norm_apply_le_of_forall_mem_eball {f : E → V} {p : FormalMultilinearSeries ℂ E V}
     {x : E} {r : ℝ≥0∞} (hf : HasFPowerSeriesOnBall f p x r)
     {M : ℝ} (hM : ∀ w ∈ Metric.eball x r, ‖f w‖ ≤ M) (n : ℕ) {y : E}
@@ -142,8 +155,9 @@ theorem norm_apply_le_of_forall_mem_eball {f : E → V} {p : FormalMultilinearSe
     rw [closure_ball (0 : E) hy0.ne'] at hcl
     exact hcl (by simp)
 
-/-- **Cauchy's inequality for homogeneous terms**: if `f` has the power series `p` on
-`Metric.ball x R` and `‖f‖ ≤ M` there, then `‖p n (fun _ ↦ v)‖ ≤ M` whenever `‖v‖ ≤ R`. -/
+/-- *Cauchy's inequality for homogeneous terms*: if {lean}`f` has the power series {lean}`p` on
+{lean}`Metric.ball x R` and $`\|f\| \le M` there, then {lean}`‖p n (fun _ ↦ v)‖ ≤ M` whenever
+$`\|v\| \le R`. -/
 theorem norm_apply_le {f : E → V} {p : FormalMultilinearSeries ℂ E V} {x : E} {R : ℝ≥0}
     (hf : HasFPowerSeriesOnBall f p x R) {M : ℝ} (hM : ∀ w ∈ Metric.ball x R, ‖f w‖ ≤ M)
     (n : ℕ) {v : E} (hv : ‖v‖ ≤ R) : ‖p n (fun _ ↦ v)‖ ≤ M := by
@@ -151,10 +165,10 @@ theorem norm_apply_le {f : E → V} {p : FormalMultilinearSeries ℂ E V} {x : E
   refine hf.norm_apply_le_of_forall_mem_eball hM n ?_
   rwa [← ofReal_norm, ENNReal.ofReal_le_coe]
 
-/-- **Cauchy's inequality for homogeneous terms (homogeneous scaling form).** If `f : E → V` has
-formal power series `p` on `Metric.ball x R` and satisfies `‖f w‖ ≤ M` there, then
-`‖p n (fun _ ↦ v)‖ * R ^ n ≤ M * ‖v‖ ^ n` for every `n : ℕ` and `v : E`. Neither `E` nor `V` is
-assumed complete. -/
+/-- *Cauchy's inequality for homogeneous terms (homogeneous scaling form).* If $`f : E \to V` has
+formal power series {lean}`p` on {lean}`Metric.ball x R` and satisfies $`\|f w\| \le M` there, then
+{lean}`‖p n (fun _ ↦ v)‖ * R ^ n ≤ M * ‖v‖ ^ n` for every $`n : \mathbb{N}` and $`v : E`. Neither
+{lean}`E` nor {lean}`V` is assumed complete. -/
 theorem norm_apply_mul_pow_le {f : E → V} {p : FormalMultilinearSeries ℂ E V} {x : E} {R : ℝ≥0}
     (hf : HasFPowerSeriesOnBall f p x R) {M : ℝ} (hM : ∀ w ∈ Metric.ball x R, ‖f w‖ ≤ M)
     (n : ℕ) (v : E) : ‖p n (fun _ ↦ v)‖ * (R : ℝ) ^ n ≤ M * ‖v‖ ^ n := by
@@ -180,9 +194,10 @@ theorem norm_apply_mul_pow_le {f : E → V} {p : FormalMultilinearSeries ℂ E V
           field_simp [hv0.ne']
       _ ≤ M * ‖v‖ ^ n := mul_le_mul_of_nonneg_right hle (pow_nonneg hv0.le n)
 
-/-- **Truncated Taylor remainder estimate** about an arbitrary centre `x`: if `f` has the power
-series `p` on `Metric.ball x R` and `‖f‖ ≤ M` there, then
-`‖f (x + z) - p.partialSum T z‖ ≤ (1 + T) * M * (‖z‖ / R) ^ T` for every `T : ℕ` and `‖z‖ < R`. -/
+/-- *Truncated Taylor remainder estimate* about an arbitrary centre {lean}`x`: if {lean}`f` has the
+power series {lean}`p` on {lean}`Metric.ball x R` and $`\|f\| \le M` there, then
+{lean}`‖f (x + z) - p.partialSum T z‖ ≤ (1 + T) * M * (‖z‖ / R) ^ T` for every $`T : \mathbb{N}` and
+$`\|z\| < R`. -/
 theorem norm_add_sub_partialSum_le {f : E → V} {p : FormalMultilinearSeries ℂ E V} {x : E}
     {R : ℝ≥0} (hf : HasFPowerSeriesOnBall f p x R)
     {M : ℝ} (hM : ∀ y ∈ Metric.ball x R, ‖f y‖ ≤ M) (T : ℕ) {z : E} (hz : ‖z‖ < R) :
@@ -226,9 +241,10 @@ theorem norm_add_sub_partialSum_le {f : E → V} {p : FormalMultilinearSeries �
     simp [g, pℓ, ← map_sub, hℓv]
   rwa [hg0, dist_zero_right, dist_zero_right, Nat.sub_add_cancel hTpos, hlhs] at hest
 
-/-- **Truncated Taylor remainder estimate** about the origin: if `f` has the power series `p` on
-`Metric.ball 0 R` and `‖f‖ ≤ M` there, then
-`‖f z - p.partialSum T z‖ ≤ (1 + T) * M * (‖z‖ / R) ^ T` for every `T : ℕ` and `‖z‖ < R`. -/
+/-- *Truncated Taylor remainder estimate* about the origin: if {lean}`f` has the power series
+{lean}`p` on {lean}`Metric.ball 0 R` and $`\|f\| \le M` there, then
+{lean}`‖f z - p.partialSum T z‖ ≤ (1 + T) * M * (‖z‖ / R) ^ T` for every $`T : \mathbb{N}` and
+$`\|z\| < R`. -/
 theorem norm_sub_partialSum_le {f : E → V} {p : FormalMultilinearSeries ℂ E V} {R : ℝ≥0}
     (hf : HasFPowerSeriesOnBall f p 0 R) {M : ℝ} (hM : ∀ y ∈ Metric.ball (0 : E) R, ‖f y‖ ≤ M)
     (T : ℕ) {z : E} (hz : ‖z‖ < R) :

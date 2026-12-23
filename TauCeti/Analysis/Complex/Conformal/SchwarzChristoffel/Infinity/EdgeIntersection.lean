@@ -9,10 +9,12 @@ public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Infinity.Ray
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Polygon.BoundedArcInjective
 public import TauCeti.Order.Interval.Set.Injective
 
+set_option doc.verso true
+
 /-!
 # Simplicity of unbounded Schwarz--Christoffel boundaries
 
-When the total turning exponent is at least `-1`, a Schwarz--Christoffel boundary consists of
+When the total turning exponent is at least $`-1`, a Schwarz--Christoffel boundary consists of
 finitely many segments and two infinite rays. This file gives a finite geometric criterion for
 that boundary to be simple: distinct bounded sides meet only at a shared consecutive vertex,
 each outer ray meets the bounded sides only at its endpoint, and the two outer rays are disjoint.
@@ -23,8 +25,8 @@ for mapping the upper half-plane onto the region on one side of an unbounded pol
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section
@@ -40,7 +42,7 @@ variable {n : ℕ}
 /-- If the bounded sides of an unbounded Schwarz--Christoffel boundary meet only at consecutive
 vertices, each outer ray meets the bounded sides only at its finite endpoint, and the two outer
 rays are disjoint, then the boundary map is injective. The exponents need only be integrable at
-the finite prevertices, with total exponent at least `-1` so that the outer edges are rays. -/
+the finite prevertices, with total exponent at least $`-1` so that the outer edges are rays. -/
 theorem schwarzChristoffelBoundary_injective_of_edge_intersections
     (a e : Fin (n + 2) → ℝ) (z₀ : UpperHalfPlane) (ha : Monotone a)
     (hfinite : ∀ k, -1 < ∑ l with a l = a k, e l) (hsum : -1 ≤ ∑ k, e k)

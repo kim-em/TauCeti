@@ -10,41 +10,45 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Asymptotics.Lemmas
 import TauCeti.Analysis.Normed.Field.MomentBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial approximation of graded moments
 
-Fix a real number `p > 1` and a finite graded family of complex numbers: in each degree
-`0 ≤ i ≤ r` finitely many numbers `α i k`, all of absolute value `p ^ (i / 2)`. Their alternating
-moments `∑ i, (-1) ^ i ∑ k, α i k ^ n` are the shape of the point counts `#X(𝔽_{pⁿ})` of a smooth
-proper variety by the Grothendieck–Lefschetz trace formula and Deligne's purity theorem, the
-numbers `α i k` being the Frobenius eigenvalues on `H^i`.
+Fix a real number $`p > 1` and a finite graded family of complex numbers: in each degree
+$`0 \le i \le r` finitely many numbers $`\alpha i k`, all of absolute value $`p^{i / 2}`. Their
+alternating moments $`\sum_i (-1)^i \sum_k \alpha i k^n` are the shape of the point counts
+$`\#X(\mathbb{F}_{p^n})` of a smooth proper variety by the Grothendieck–Lefschetz trace formula and
+Deligne's purity theorem, the numbers $`\alpha i k` being the Frobenius eigenvalues on $`H^i`.
 
-Suppose the moments are approximated by `P(pⁿ)` for a polynomial `P ∈ ℚ[T]`, with an error that is
-`o(p ^ (s n / 2))` for a natural number `s`. Then, at and above the cutoff `s`,
+Suppose the moments are approximated by $`P(p^n)` for a polynomial $`P \in \mathbb{Q}[T]`, with an
+error that is $`o(p^{s n / 2})` for a natural number $`s`. Then, at and above the cutoff $`s`,
 
-* every odd degree `i ≥ s` is empty;
-* in every even degree `i = 2 j ≥ s`, every `α i k` equals the positive real `p ^ j`, and the
-  number of them is the coefficient of `T ^ j` in `P`;
-* every coefficient of `T ^ j` in `P` with `2 j ≥ s` and `2 j > r` vanishes.
+* every odd degree $`i \ge s` is empty;
+* in every even degree $`i = 2 j \ge s`, every $`\alpha i k` equals the positive real $`p^j`, and
+  the number of them is the coefficient of $`T^j` in $`P`;
+* every coefficient of $`T^j` in $`P` with $`2 j \ge s` and $`2 j > r` vanishes.
 
-Nothing is asserted about degrees or coefficients below the cutoff, and no range is imposed on `s`.
-This is `TauCeti.graded_polynomial_approximation`, the numerical step that turns approximate
-polynomial point counts into the vanishing of odd cohomology and Tate-type Frobenius eigenvalues.
+Nothing is asserted about degrees or coefficients below the cutoff, and no range is imposed on $`s`.
+This is {forward}`TauCeti.graded_polynomial_approximation`, the numerical step that turns
+approximate polynomial point counts into the vanishing of odd cohomology and Tate-type Frobenius
+eigenvalues.
 
-The proof regards the moments together with the terms `P_m (p ^ m) ^ n` of `P(pⁿ)` as the weighted
-moments of one finite spectrum, with weights `(-1) ^ i` and `-P_m`. By the strict little-o root
-bound `TauCeti.norm_lt_of_grouped_moment_isLittleO`, every root of absolute value at least
-`p ^ (s / 2)` carries total weight zero. Roots of different degrees have different absolute
-values, so only roots of one degree, and in even degree `2 j` the single polynomial root `p ^ j`,
-can cancel: odd degrees have weights of one sign, and an even-degree root other than `p ^ j` has
+The proof regards the moments together with the terms $`P_m (p^m)^n` of $`P(p^n)` as the weighted
+moments of one finite spectrum, with weights $`(-1)^i` and $`-P_m`. By the strict little-o root
+bound {name}`TauCeti.norm_lt_of_grouped_moment_isLittleO`, every root of absolute value at least
+$`p^{s / 2}` carries total weight zero. Roots of different degrees have different absolute
+values, so only roots of one degree, and in even degree $`2 j` the single polynomial root $`p^j`,
+can cancel: odd degrees have weights of one sign, and an even-degree root other than $`p^j` has
 nothing to cancel against.
 
 ## References
 
 * Theo van den Bogaart, Bas Edixhoven, *Algebraic stacks whose number of points over finite
   fields is a polynomial*, in: Number fields and function fields, Progr. Math. 239 (2005),
-  Lemma 4.1 and its proof, pp. 6–7, for `s ≤ r ≤ 2 s`.
+  Lemma 4.1 and its proof, pp. 6–7, for $`s \le r \le 2 s`.
 * Jonas Bergström, Carel Faber, Sam Payne, *Polynomial point counts and odd cohomology vanishing
   on moduli spaces of stable curves*, Ann. of Math. 199 (2024), proof of Proposition 3.1.
 -/
@@ -56,22 +60,23 @@ namespace TauCeti
 open Asymptotics Filter Finset Polynomial
 open scoped Topology
 
-/-- The real powers `p ^ (x / 2)` of a real number `p > 1` at distinct natural numbers `x` are
+/-- The real powers $`p^{x / 2}` of a real number $`p > 1` at distinct natural numbers {lean}`x` are
 distinct. -/
 private theorem eq_of_rpow_div_two_eq {p : ℝ} (hp : 1 < p) {x y : ℕ}
     (h : p ^ ((x : ℝ) / 2) = p ^ ((y : ℝ) / 2)) : x = y := by
   simpa using (Real.rpow_right_inj (zero_lt_one.trans hp) hp.ne').1 h
 
-/-- The power `p ^ m` has absolute value `p ^ (2 m / 2)`, that of a number of degree `2 m`. -/
+/-- The power $`p^m` has absolute value $`p^{2 m / 2}`, that of a number of degree $`2 m`. -/
 private theorem norm_ofReal_pow_eq_rpow {p : ℝ} (hp : 0 ≤ p) (m : ℕ) :
     ‖((p ^ m : ℝ) : ℂ)‖ = p ^ (((2 * m : ℕ) : ℝ) / 2) := by
   rw [Complex.norm_real, Real.norm_of_nonneg (pow_nonneg hp m), Nat.cast_mul, Nat.cast_two,
     mul_div_cancel_left₀ _ two_ne_zero, Real.rpow_natCast]
 
-/-- **Roots above the cutoff cancel.** If the alternating moments of a graded family `α` differ
-from `P(pⁿ)` by `o(p ^ (s n / 2))`, then for every complex number `z` of absolute value at least
-`p ^ (s / 2)` the signs `(-1) ^ i` of the indices with `α i k = z` add up to the coefficient
-`P_m` of the power `p ^ m = z`, if any. No absolute values of the `α i k` are assumed. -/
+/-- *Roots above the cutoff cancel.* If the alternating moments of a graded family {lean}`α` differ
+from $`P(p^n)` by $`o(p^{s n / 2})`, then for every complex number {lean}`z` of absolute value at
+least $`p^{s / 2}` the signs $`(-1)^i` of the indices with $`\alpha i k = z` add up to the
+coefficient $`P_m` of the power $`p^m = z`, if any. No absolute values of the $`\alpha i k` are
+assumed. -/
 private theorem sum_sum_ite_eq_sum_ite_of_tendsto {p : ℝ} (hp : 1 < p) {r s : ℕ}
     {b : Fin (r + 1) → ℕ} {α : (i : Fin (r + 1)) → Fin (b i) → ℂ} {P : ℚ[X]}
     (hlimit : Tendsto (fun n : ℕ ↦ ‖(∑ i : Fin (r + 1), (-1 : ℂ) ^ (i : ℕ) * ∑ k, α i k ^ n) -
@@ -110,8 +115,9 @@ private theorem sum_sum_ite_eq_sum_ite_of_tendsto {p : ℝ} (hp : 1 < p) {r s : 
   rw [← sum_coe_sort P.support, ← add_neg_eq_zero, ← sum_neg_distrib]
   simpa [root, wt, apply_ite] using hzero
 
-/-- In a graded family whose numbers in degree `i` have absolute value `p ^ (i / 2)`, only the
-degree `i₀` contributes to the signed count of the indices carrying a number of degree `i₀`. -/
+/-- In a graded family whose numbers in degree $`i` have absolute value $`p^{i / 2}`, only the
+degree {lean}`i₀` contributes to the signed count of the indices carrying a number of degree
+{lean}`i₀`. -/
 private theorem sum_sum_ite_eq_sum_ite_of_norm_eq {p : ℝ} (hp : 1 < p) {r : ℕ}
     {b : Fin (r + 1) → ℕ} {α : (i : Fin (r + 1)) → Fin (b i) → ℂ}
     (hweight : ∀ i k, ‖α i k‖ = p ^ ((i : ℝ) / 2)) (i₀ : Fin (r + 1)) {z : ℂ}
@@ -121,8 +127,8 @@ private theorem sum_sum_ite_eq_sum_ite_of_norm_eq {p : ℝ} (hp : 1 < p) {r : �
   sum_eq_single i₀ (fun i _ hi ↦ sum_eq_zero fun k _ ↦ ite_eq_right fun h ↦ hi <| Fin.ext <|
     eq_of_rpow_div_two_eq hp (by rw [← hweight i k, h, hz])) (by simp)
 
-/-- Among the powers `p ^ m`, `m` in the support of `P`, only `p ^ j` equals `p ^ j`, so the
-coefficients carried by the powers equal to `p ^ j` add up to `P_j`. -/
+/-- Among the powers $`p^m`, $`m` in the support of {lean}`P`, only $`p^j` equals $`p^j`, so the
+coefficients carried by the powers equal to $`p^j` add up to $`P_j`. -/
 private theorem sum_ite_ofReal_pow_eq_coeff {p : ℝ} (hp : 1 < p) (P : ℚ[X]) (j : ℕ) :
     (∑ m ∈ P.support, if ((p ^ m : ℝ) : ℂ) = ((p ^ j : ℝ) : ℂ) then (P.coeff m : ℂ) else 0) =
       P.coeff j := by
@@ -131,17 +137,17 @@ private theorem sum_ite_ofReal_pow_eq_coeff {p : ℝ} (hp : 1 < p) (P : ℚ[X]) 
   simp only [hinj, sum_ite_eq', mem_support_iff, ne_eq, ite_not]
   split_ifs with h <;> simp [h]
 
-/-- **Polynomial approximation of graded moments.** Let `p > 1`, and in each degree `0 ≤ i ≤ r`
-let `α i k`, for `k < b i`, be complex numbers of absolute value `p ^ (i / 2)`. Suppose that the
-alternating moments `∑ i, (-1) ^ i ∑ k, α i k ^ n` differ from `P(pⁿ)`, for a polynomial
-`P ∈ ℚ[T]`, by `o(p ^ (s n / 2))`. Then
+/-- *Polynomial approximation of graded moments.* Let $`p > 1`, and in each degree $`0 \le i \le r`
+let $`\alpha i k`, for $`k < b(i)`, be complex numbers of absolute value $`p^{i / 2}`. Suppose that
+the alternating moments $`\sum_i (-1)^i \sum_k \alpha i k^n` differ from $`P(p^n)`, for a polynomial
+$`P \in \mathbb{Q}[T]`, by $`o(p^{s n / 2})`. Then
 
-* every odd degree `i ≥ s` is empty;
-* in every even degree `i = 2 j ≥ s`, the coefficient of `T ^ j` in `P` is the number `b i` of
-  numbers in degree `i`, and each of them equals `p ^ j`;
-* the coefficient of `T ^ j` in `P` vanishes whenever `2 j ≥ s` and `2 j > r`.
+* every odd degree $`i \ge s` is empty;
+* in every even degree $`i = 2 j \ge s`, the coefficient of $`T^j` in {lean}`P` is the number
+  $`b(i)` of numbers in degree $`i`, and each of them equals $`p^j`;
+* the coefficient of $`T^j` in {lean}`P` vanishes whenever $`2 j \ge s` and $`2 j > r`.
 
-Nothing is asserted below the cutoff `s`, which is an arbitrary natural number. -/
+Nothing is asserted below the cutoff {lean}`s`, which is an arbitrary natural number. -/
 theorem graded_polynomial_approximation {p : ℝ} (hp : 1 < p) {r s : ℕ}
     {b : Fin (r + 1) → ℕ} {α : (i : Fin (r + 1)) → Fin (b i) → ℂ} {P : ℚ[X]}
     (hweight : ∀ i k, ‖α i k‖ = p ^ ((i : ℝ) / 2))

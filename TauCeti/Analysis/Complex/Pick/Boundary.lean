@@ -9,53 +9,58 @@ public import TauCeti.Analysis.Complex.Pick.Nevanlinna
 import Mathlib.Order.Interval.Set.Union
 import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
 import TauCeti.Order.Interval.Set.RealGrid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real boundary values and the support of a Nevanlinna measure
 
 A Nevanlinna representation
 
-`F z = b z + ∫ x, (1 + x z) / (x - z) ∂rho(x) + c`
+$`F(z) = b z + \int \frac{1 + x z}{x - z} \, d\rho(x) + c`
 
 of a Pick function has imaginary part
 
-`Im F (u + i v) = b v + ∫ x, v (1 + x ^ 2) / |x - (u + i v)| ^ 2 ∂rho(x)`,
+$`\operatorname{Im} F(u + i v) = b v + \int \frac{v (1 + x^2)}{|x - (u + i v)|^2} \, d\rho(x)`,
 
-a Poisson integral against the weighted measure `(1 + x ^ 2) rho(dx)`.  Where the boundary values
-of `F` are real, that Poisson integral must die as `v` tends to `0`, and `rho` can carry no mass
-there: this is the vanishing half of the Stieltjes--Perron inversion formula.
+a Poisson integral against the weighted measure $`(1 + x^2) \, \rho(dx)`. Where the boundary values
+of $`F` are real, that Poisson integral must die as $`v` tends to $`0`, and $`\rho` can carry no
+mass there: this is the vanishing half of the Stieltjes--Perron inversion formula.
 
-The argument here is elementary.  On the interval `[u - v, u + v]` the Poisson kernel is at least
-`1 / (2 v)`, so `rho [u - v, u + v] ≤ 2 v * Im F (u + i v)`; covering a compact interval by
-`N` such intervals of half-width `v = (b - a) / (2 N)`, on which `Im F (· + i v)` is uniformly
-small, bounds `rho [a, b]` by an arbitrarily small multiple of `b - a`.
+The argument here is elementary. On the interval $`[u - v, u + v]` the Poisson kernel is at least
+$`1 / (2 v)`, so $`\rho([u - v, u + v]) \le 2 v \operatorname{Im} F(u + i v)`; covering a compact
+interval by $`N` such intervals of half-width $`v = (b - a) / (2 N)`, on which
+$`\operatorname{Im}(F, \cdot + i(v))` is uniformly small, bounds $`\rho([a, b])` by an arbitrarily
+small multiple of $`b - a`.
 
 One consequence recorded here is the one the theory of complete Bernstein functions needs: a Pick
 function that continues holomorphically across the positive half-axis and is real there has a
-Nevanlinna representation whose measure lives on `(-∞, 0]`.
+Nevanlinna representation whose measure lives on $`(-\infty, 0]`.
 For a measure with this support, the kernel integral is continuous at positive real parameters,
 and an upper-half-plane representation extends to such a parameter when the function is
 continuous there from within the upper half-plane.
 
 ## Main declarations
 
-* `TauCeti.measureReal_Icc_le_of_eq_nevanlinnaKernel_add`: the Poisson lower bound
-  `rho [u - v, u + v] ≤ 2 v * Im F (u + i v)`.
-* `TauCeti.measure_Icc_eq_zero_of_eq_nevanlinnaKernel_add`: a Nevanlinna measure gives no mass to
-  a compact interval across which its imaginary part is continuous and has zero boundary values.
-* `TauCeti.exists_isFiniteMeasure_eq_nevanlinnaKernel_add_of_im_eq_zero`: a Pick function that is
-  holomorphic on the slit plane and real on `(0, ∞)` has a Nevanlinna measure vanishing on
-  `(0, ∞)`.
-* `TauCeti.continuousAt_integral_nevanlinnaKernel_of_measure_Ioi_eq_zero`: continuity of the
-  kernel integral at a point with positive real part for a measure supported on `(-∞, 0]`.
-* `TauCeti.eq_integral_nevanlinnaKernel_add_of_eqOn_upperHalfPlane`: extension of the
+* {forward}`TauCeti.measureReal_Icc_le_of_eq_nevanlinnaKernel_add`: the Poisson lower bound
+  $`\rho([u - v, u + v]) \le 2 v \operatorname{Im} F(u + i v)`.
+* {forward}`TauCeti.measure_Icc_eq_zero_of_eq_nevanlinnaKernel_add`: a Nevanlinna measure gives no
+  mass to a compact interval across which its imaginary part is continuous and has zero boundary
+  values.
+* {forward}`TauCeti.exists_isFiniteMeasure_eq_nevanlinnaKernel_add_of_im_eq_zero`: a Pick function
+  that is holomorphic on the slit plane and real on $`(0, \infty)` has a Nevanlinna measure
+  vanishing on $`(0, \infty)`.
+* {forward}`TauCeti.continuousAt_integral_nevanlinnaKernel_of_measure_Ioi_eq_zero`: continuity of
+  the kernel integral at a point with positive real part for a measure supported on $`(-\infty, 0]`.
+* {forward}`TauCeti.eq_integral_nevanlinnaKernel_add_of_eqOn_upperHalfPlane`: extension of the
   representation to a positive real parameter.
 
 ## References
 
-* N. I. Akhiezer, *The Classical Moment Problem and Some Related Questions in Analysis*,
+* N. I. Akhiezer, _The Classical Moment Problem and Some Related Questions in Analysis_,
   Section 3.1 (the Stieltjes--Perron inversion formula).
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*,
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_,
   2nd ed., Chapter 6.
 -/
 
@@ -69,9 +74,9 @@ namespace TauCeti
 
 variable {F : ℂ → ℂ} {mu : Measure ℝ} {beta c : ℝ}
 
-/-- **The Poisson lower bound of a Nevanlinna representation.** The mass a Nevanlinna measure
-gives to the interval of centre `u` and half-width `v` is at most `2 v` times the imaginary part
-of the represented function at `u + i v`. -/
+/-- *The Poisson lower bound of a Nevanlinna representation.* The mass a Nevanlinna measure gives to
+the interval of centre {lean}`u` and half-width {lean}`v` is at most {lean}`2 * v` times the
+imaginary part of the represented function at $`u + i v`. -/
 theorem measureReal_Icc_le_of_eq_nevanlinnaKernel_add [IsFiniteMeasure mu] (hbeta : 0 ≤ beta)
     (hrep : ∀ z ∈ UpperHalfPlane.upperHalfPlaneSet,
       F z = (beta : ℂ) * z + ∫ x, nevanlinnaKernel z x ∂mu + c)
@@ -118,10 +123,11 @@ theorem measureReal_Icc_le_of_eq_nevanlinnaKernel_add [IsFiniteMeasure mu] (hbet
     _ ≤ 2 * v * (F z).im := by
         exact mul_le_mul_of_nonneg_left hkey (by positivity)
 
-/-- The covering estimate behind the Stieltjes--Perron vanishing theorem.  If the imaginary part
-of the represented function stays below `eps` at every height smaller than `delta` over `[a, b]`,
-the Nevanlinna measure of `[a, b]` is at most `(b - a) * eps`: cover `[a, b]` by `N` intervals of
-half-width `v = (b - a) / (2 N)` with `v < delta` and apply the Poisson lower bound to each. -/
+/-- The covering estimate behind the Stieltjes--Perron vanishing theorem. If the imaginary part of
+the represented function stays below {lean}`eps` at every height smaller than {lean}`delta` over
+$`[a, b]`, the Nevanlinna measure of $`[a, b]` is at most {lean}`(b - a) * eps`: cover $`[a, b]` by
+$`N` intervals of half-width $`v = (b - a) / (2 N)` with $`v < \delta` and apply the Poisson lower
+bound to each. -/
 private theorem measureReal_Icc_le_mul [IsFiniteMeasure mu] (hbeta : 0 ≤ beta)
     (hrep : ∀ z ∈ UpperHalfPlane.upperHalfPlaneSet,
       F z = (beta : ℂ) * z + ∫ x, nevanlinnaKernel z x ∂mu + c)
@@ -173,10 +179,10 @@ private theorem measureReal_Icc_le_mul [IsFiniteMeasure mu] (hbeta : 0 ≤ beta)
         have hNv : (N : ℝ) * (2 * v) = b - a := by linarith
         rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, ← mul_assoc, hNv]
 
-/-- **The Stieltjes--Perron vanishing theorem.** A Nevanlinna measure gives no mass to a compact
+/-- *The Stieltjes--Perron vanishing theorem.* A Nevanlinna measure gives no mass to a compact
 interval over which the imaginary part of the represented function is continuous up to the real
 axis and vanishes there.  Continuity is asked for on the closed rectangle of any positive height
-`d` over the interval, as a function holomorphic near the interval supplies it. -/
+{lean}`d` over the interval, as a function holomorphic near the interval supplies it. -/
 theorem measure_Icc_eq_zero_of_eq_nevanlinnaKernel_add [IsFiniteMeasure mu]
     (hrep : ∀ z ∈ UpperHalfPlane.upperHalfPlaneSet,
       F z = (beta : ℂ) * z + ∫ x, nevanlinnaKernel z x ∂mu + c)
@@ -230,7 +236,7 @@ theorem measure_Icc_eq_zero_of_eq_nevanlinnaKernel_add [IsFiniteMeasure mu]
   rw [heq] at hle
   linarith
 
-/-- The Nevanlinna integral of a finite measure carried by `(-∞, 0]` is continuous at every
+/-- The Nevanlinna integral of a finite measure carried by $`(-\infty, 0]` is continuous at every
 point with positive real part.  Although the kernel has a pole on the real axis, that pole stays
 a positive distance from the measure's support. -/
 theorem continuousAt_integral_nevanlinnaKernel_of_measure_Ioi_eq_zero
@@ -273,8 +279,8 @@ theorem continuousAt_integral_nevanlinnaKernel_of_measure_Ioi_eq_zero
     simpa using congrArg Complex.re h
 
 /-- A Nevanlinna representation valid on the upper half-plane holds at a positive real parameter
-`t` at which `F` is continuous from within the upper half-plane, provided its measure is carried
-by `(-∞, 0]`. -/
+{lean}`t` at which {lean}`F` is continuous from within the upper half-plane, provided its measure is
+carried by $`(-\infty, 0]`. -/
 theorem eq_integral_nevanlinnaKernel_add_of_eqOn_upperHalfPlane
     {F : ℂ → ℂ} {rho : Measure ℝ} [IsFiniteMeasure rho] {b c t : ℝ}
     (hF : ContinuousWithinAt F UpperHalfPlane.upperHalfPlaneSet t)
@@ -294,9 +300,9 @@ theorem eq_integral_nevanlinnaKernel_add_of_eqOn_upperHalfPlane
   exact hF.tendsto.congr'
     (eventually_nhdsWithin_of_forall hrep)
 
-/-- **The Nevanlinna measure of a Pick function real on the positive half-axis.** A function that
-is holomorphic on the slit plane, has nonnegative imaginary part on the upper half-plane and is
-real on `(0, ∞)` admits a Nevanlinna representation whose measure vanishes on `(0, ∞)`. -/
+/-- *The Nevanlinna measure of a Pick function real on the positive half-axis.* A function that is
+holomorphic on the slit plane, has nonnegative imaginary part on the upper half-plane and is real on
+$`(0, \infty)` admits a Nevanlinna representation whose measure vanishes on $`(0, \infty)`. -/
 theorem exists_isFiniteMeasure_eq_nevanlinnaKernel_add_of_im_eq_zero {F : ℂ → ℂ}
     (hF : DifferentiableOn ℂ F Complex.slitPlane)
     (him : ∀ z ∈ UpperHalfPlane.upperHalfPlaneSet, 0 ≤ (F z).im)

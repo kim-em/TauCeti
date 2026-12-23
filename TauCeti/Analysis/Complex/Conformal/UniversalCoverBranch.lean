@@ -13,29 +13,41 @@ import Mathlib.Analysis.Analytic.Linear
 import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Analysis.Normed.Module.Completion
 import Mathlib.Topology.ContinuousMap.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The branch of a continuable germ on the universal cover
 
-By `TauCeti.monodromy_theorem`, the terminal germ of any analytic continuation of `f₀` along a path
-in `U ⊆ ℂ` from `z₀ ∈ U` depends only on its homotopy class in `U`, assembling into
-`H.universalCoverBranch : TauCeti.UniversalCover z₀ → E` for any complex normed space `E`.
+By {name}`TauCeti.monodromy_theorem`, the terminal germ of any analytic continuation of $`f_0` along
+a path in $`U \subseteq \mathbb{C}` from $`z_0 \in U` depends only on its homotopy class in $`U`,
+assembling into $`\operatorname{universalCoverBranch}_H : \operatorname{UniversalCover}(z_0) \to E`
+for any complex normed space $`E`.
 
-* `ContinuesInside.eventuallyEq_of_homotopic`, `ContinuesInside.universalCoverBranch`: homotopy
-  invariance in `U` and the universal-cover branch, with intro/elim/uniqueness, basepoint,
-  congruence, `trans`, algebra (`add`, `neg`, `sub`, `mul`, `pow`), `eval`, `castLE`,
-  `analyticOnNhd_univ_comp`, global comparison, and loop monodromy
-  (`universalCoverBranch_inv_smul_of_loop`).
-* `ContinuesInside.eventuallyEq_universalCoverBranch_of_isAnalyticContinuationAlong`,
-  `ContinuesInside.continuous_universalCoverBranch`,
-  `ContinuesInside.analyticOnNhd_universalCoverBranch_comp`,
-  `ContinuesInside.eqOn_universalCoverBranch_comp_of_analyticOnNhd`: local cover characterization,
-  continuity, analyticity, and `EqOn` principal-branch agreement of local determinations along
-  continuous sections.
+* {forward (full := TauCeti.ContinuesInside.eventuallyEq_of_homotopic)}`ContinuesInside.eventuallyEq_of_homotopic`,
+  {forward (full := TauCeti.ContinuesInside.universalCoverBranch)}`ContinuesInside.universalCoverBranch`:
+  homotopy invariance in $`U` and the universal-cover branch, with intro/elim/uniqueness, basepoint,
+  congruence, {tactic}`trans`, algebra ({forward (full := TauCeti.ContinuesInside.add)}`add`,
+  {forward (full := TauCeti.ContinuesInside.neg)}`neg`,
+  {forward (full := TauCeti.ContinuesInside.sub)}`sub`,
+  {forward (full := TauCeti.ContinuesInside.mul)}`mul`,
+  {forward (full := TauCeti.ContinuesInside.pow)}`pow`),
+  {forward (full := TauCeti.ContinuesInside.eval)}`eval`,
+  {forward_lean (ns := TauCeti.ContinuesInside)}`castLE`,
+  {name (full := TauCeti.ContinuesInside.analyticOnNhd_univ_comp)}`analyticOnNhd_univ_comp`, global
+  comparison, and loop monodromy
+  ({forward (full := TauCeti.ContinuesInside.universalCoverBranch_inv_smul_of_loop)}`universalCoverBranch_inv_smul_of_loop`).
+* {forward (full := TauCeti.ContinuesInside.eventuallyEq_universalCoverBranch_of_isAnalyticContinuationAlong)}`ContinuesInside.eventuallyEq_universalCoverBranch_of_isAnalyticContinuationAlong`,
+  {forward (full := TauCeti.ContinuesInside.continuous_universalCoverBranch)}`ContinuesInside.continuous_universalCoverBranch`,
+  {forward (full := TauCeti.ContinuesInside.analyticOnNhd_universalCoverBranch_comp)}`ContinuesInside.analyticOnNhd_universalCoverBranch_comp`,
+  {forward (full := TauCeti.ContinuesInside.eqOn_universalCoverBranch_comp_of_analyticOnNhd)}`ContinuesInside.eqOn_universalCoverBranch_comp_of_analyticOnNhd`:
+  local cover characterization, continuity, analyticity, and {name (full := Set.EqOn)}`EqOn`
+  principal-branch agreement of local determinations along continuous sections.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 8 §1.3; J. Oesterlé, *Polylogarithmes*, Astérisque 216, §2.
+* L. Ahlfors, _Complex Analysis_, Ch. 8 §1.3; J. Oesterlé, _Polylogarithmes_, Astérisque 216, §2.
 -/
 
 public section
@@ -50,9 +62,9 @@ section General
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- **Homotopy invariance of analytic continuation inside `U`.** Two analytic continuations in `U`
-of the same germ `f₀` at `z₀` along homotopic paths `γ` and `δ` in `U` end at the same germ at
-`z`. -/
+/-- *Homotopy invariance of analytic continuation inside {lean}`U`.* Two analytic continuations in
+{lean}`U` of the same germ {lean}`f₀` at {lean}`z₀` along homotopic paths {lean}`γ` and {lean}`δ` in
+{lean}`U` end at the same germ at {lean}`z`. -/
 theorem eventuallyEq_of_homotopic {U : Set ℂ} {z₀ z : U} {f₀ : ℂ → E}
     (H : ContinuesInside f₀ U (z₀ : ℂ)) {γ δ : Path z₀ z} (hγδ : Path.Homotopic γ δ)
     {f g : I → ℂ → E} (hf : IsAnalyticContinuationAlong f (fun t => (γ t : ℂ)) univ)
@@ -80,16 +92,17 @@ theorem eventuallyEq_of_homotopic {U : Set ℂ} {z₀ z : U} {f₀ : ℂ → E}
   exact ((e₀.trans hmono.symm).trans e₁.symm).mono fun _ hx =>
     UniformSpace.Completion.coe_injective E hx
 
-/-- A germ continuing inside `U` from `z₀` continues along every `γ : Path z₀ z` in `U`. -/
+/-- A germ continuing inside {lean}`U` from {lean}`z₀` continues along every {lean}`γ : Path z₀ z`
+in {lean}`U`. -/
 theorem continuesAlong_path {U : Set ℂ} {z₀ z : U} {f₀ : ℂ → E}
     (H : ContinuesInside f₀ U (z₀ : ℂ)) (γ : Path z₀ z) : ContinuesAlong f₀ (fun t => (γ t : ℂ)) :=
   H.continuesAlong (continuous_subtypeVal.comp γ.continuous) (fun t => (γ t).property)
     (congrArg Subtype.val γ.source)
 
-/-- **The universal-cover branch of a continuable germ** on `UniversalCover z₀`. At
-`p = ⟨z, ⟦γ⟧⟩`, `H.universalCoverBranch p` is the value at `z` of the terminal germ of any
-analytic continuation of `f₀` along `γ` inside `U`; this is well defined by homotopy invariance
-(`eventuallyEq_of_homotopic`). -/
+/-- *The universal-cover branch of a continuable germ* on {lean}`UniversalCover z₀`. At
+$`p = \langle z, [\gamma] \rangle`, {lean}`H.universalCoverBranch p` is the value at $`z` of the
+terminal germ of any analytic continuation of {lean}`f₀` along $`\gamma` inside {lean}`U`; this is
+well defined by homotopy invariance ({name}`eventuallyEq_of_homotopic`). -/
 noncomputable def universalCoverBranch {U : Set ℂ} {z₀ : U} {f₀ : ℂ → E}
     (H : ContinuesInside f₀ U (z₀ : ℂ)) (p : UniversalCover z₀) : E :=
   Quotient.liftOn p.path
@@ -102,8 +115,9 @@ noncomputable def universalCoverBranch {U : Set ℂ} {z₀ : U} {f₀ : ℂ → 
         (by simpa [γ.source] using hc₁.choose_spec.2) hc₂.choose_spec.1
         (by simpa [δ.source] using hc₂.choose_spec.2)).eq_of_nhds
 
-/-- **Introduction rule for `universalCoverBranch`.** If `f` analytically continues `f₀` along
-`γ : Path z₀ z` in `U`, then `H.universalCoverBranch ⟨z, ⟦γ⟧⟩ = f 1 z`. -/
+/-- *Introduction rule for {name}`universalCoverBranch`.* If {lean}`f` analytically continues
+{lean}`f₀` along {lean}`γ : Path z₀ z` in {lean}`U`, then
+{lean}`H.universalCoverBranch ⟨z, ⟦γ⟧⟩ = f 1 z`. -/
 theorem universalCoverBranch_eq_of_isAnalyticContinuationAlong {U : Set ℂ} {z₀ z : U} {f₀ : ℂ → E}
     (H : ContinuesInside f₀ U (z₀ : ℂ)) {γ : Path z₀ z} {f : I → ℂ → E}
     (hf : IsAnalyticContinuationAlong f (fun t => (γ t : ℂ)) univ) (hf0 : f 0 =ᶠ[𝓝 (z₀ : ℂ)] f₀) :
@@ -114,9 +128,9 @@ theorem universalCoverBranch_eq_of_isAnalyticContinuationAlong {U : Set ℂ} {z�
     (by simpa [γ.source] using hc0.trans hf0.symm)
   rw [γ.target] at heq; exact heq.eq_of_nhds
 
-/-- **Elimination rule for `universalCoverBranch`.** Every path `γ : Path z₀ z` in `U` admits an
-analytic continuation `f` of `f₀` whose terminal value at `z` equals
-`H.universalCoverBranch ⟨z, ⟦γ⟧⟩`. -/
+/-- *Elimination rule for {name}`universalCoverBranch`.* Every path {lean}`γ : Path z₀ z` in
+{lean}`U` admits an analytic continuation $`f` of {lean}`f₀` whose terminal value at {lean}`z`
+equals {lean}`H.universalCoverBranch ⟨z, ⟦γ⟧⟩`. -/
 theorem exists_isAnalyticContinuationAlong_universalCoverBranch {U : Set ℂ} {z₀ z : U} {f₀ : ℂ → E}
     (H : ContinuesInside f₀ U (z₀ : ℂ)) (γ : Path z₀ z) :
     ∃ f : I → ℂ → E, IsAnalyticContinuationAlong f (fun t => (γ t : ℂ)) univ ∧
@@ -126,9 +140,9 @@ theorem exists_isAnalyticContinuationAlong_universalCoverBranch {U : Set ℂ} {z
   have hf0' : f 0 =ᶠ[𝓝 (z₀ : ℂ)] f₀ := by simpa [γ.source] using hf0
   exact ⟨f, hf, hf0', H.universalCoverBranch_eq_of_isAnalyticContinuationAlong hf hf0'⟩
 
-/-- **Uniqueness rule for `universalCoverBranch`.** Any function `B : UniversalCover z₀ → E`
-agreeing with the terminal value of a continuation of `f₀` along each representative path from
-`z₀` equals `H.universalCoverBranch`. -/
+/-- *Uniqueness rule for {name}`universalCoverBranch`.* Any function
+{lean}`B : UniversalCover z₀ → E` agreeing with the terminal value of a continuation of {lean}`f₀`
+along each representative path from {lean}`z₀` equals {lean}`H.universalCoverBranch`. -/
 theorem eq_universalCoverBranch_of_isAnalyticContinuationAlong {U : Set ℂ} {z₀ : U} {f₀ : ℂ → E}
     (H : ContinuesInside f₀ U (z₀ : ℂ)) {B : UniversalCover z₀ → E}
     (hB : ∀ (z : U) (γ : Path z₀ z), ∃ f : I → ℂ → E,
@@ -139,7 +153,8 @@ theorem eq_universalCoverBranch_of_isAnalyticContinuationAlong {U : Set ℂ} {z�
     obtain ⟨f, hf, hf0, hval⟩ := hB z γ
     exact hval.trans (H.universalCoverBranch_eq_of_isAnalyticContinuationAlong hf hf0).symm
 
-/-- At the constant-path class over `z₀`, `universalCoverBranch` equals `f₀ z₀`. -/
+/-- At the constant-path class over {lean}`z₀`, {name}`universalCoverBranch` equals {lean}`f₀ z₀`.
+-/
 @[simp] theorem universalCoverBranch_mk_refl {U : Set ℂ} {z₀ : U} {f₀ : ℂ → E}
     (H : ContinuesInside f₀ U (z₀ : ℂ)) :
     H.universalCoverBranch ⟨z₀, Path.Homotopic.Quotient.refl z₀⟩ = f₀ (z₀ : ℂ) := by
@@ -148,12 +163,14 @@ theorem eq_universalCoverBranch_of_isAnalyticContinuationAlong {U : Set ℂ} {z�
     (.const (continuous_subtypeVal.comp (Path.refl z₀).continuous).continuousOn
       fun _ _ => H.analyticAt z₀.property) .rfl
 
-/-- At `UniversalCover.basepointLift z₀`, `universalCoverBranch` equals `f₀ z₀`. -/
+/-- At {lean}`UniversalCover.basepointLift z₀`, {name}`universalCoverBranch` equals {lean}`f₀ z₀`.
+-/
 theorem universalCoverBranch_basepointLift {U : Set ℂ} {z₀ : U} {f₀ : ℂ → E}
     (H : ContinuesInside f₀ U (z₀ : ℂ)) :
     H.universalCoverBranch (UniversalCover.basepointLift z₀) = f₀ (z₀ : ℂ) := by simp
 
-/-- Replacing `f₀` by an eventually equal germ at `z₀` leaves `universalCoverBranch` unchanged. -/
+/-- Replacing {lean}`f₀` by an eventually equal germ at {lean}`z₀` leaves
+{name}`universalCoverBranch` unchanged. -/
 theorem universalCoverBranch_congr {U : Set ℂ} {z₀ : U} {f₀ g₀ : ℂ → E}
     (H : ContinuesInside f₀ U (z₀ : ℂ)) (hfg : f₀ =ᶠ[𝓝 (z₀ : ℂ)] g₀) :
     (H.congr hfg).universalCoverBranch = H.universalCoverBranch := by
@@ -162,9 +179,9 @@ theorem universalCoverBranch_congr {U : Set ℂ} {z₀ : U} {f₀ g₀ : ℂ →
     exact ((H.congr hfg).universalCoverBranch_eq_of_isAnalyticContinuationAlong hf
       (hf0.trans hfg)).trans hval.symm
 
-/-- **Concatenation rule for `universalCoverBranch`.** Continuing `f₀` along `γ : Path z₀ z₁` to
-`f 1` and then continuing `f 1` along `δ : Path z₁ z₂` to `g 1` gives
-`H.universalCoverBranch ⟨z₂, ⟦γ.trans δ⟧⟩ = g 1 z₂`. -/
+/-- *Concatenation rule for {name}`universalCoverBranch`.* Continuing {lean}`f₀` along
+{lean}`γ : Path z₀ z₁` to {lean}`f 1` and then continuing {lean}`f 1` along {lean}`δ : Path z₁ z₂`
+to {lean}`g 1` gives {lean}`H.universalCoverBranch ⟨z₂, ⟦γ.trans δ⟧⟩ = g 1 z₂`. -/
 theorem universalCoverBranch_trans {U : Set ℂ} {z₀ z₁ z₂ : U} {f₀ : ℂ → E}
     (H : ContinuesInside f₀ U (z₀ : ℂ)) {γ : Path z₀ z₁} {δ : Path z₁ z₂} {f g : I → ℂ → E}
     (hf : IsAnalyticContinuationAlong f (fun t => (γ t : ℂ)) univ) (hf0 : f 0 =ᶠ[𝓝 (z₀ : ℂ)] f₀)
@@ -176,7 +193,7 @@ theorem universalCoverBranch_trans {U : Set ℂ} {z₀ z₁ z₂ : U} {f₀ : �
   simpa using H.universalCoverBranch_eq_of_isAnalyticContinuationAlong htr
     (transFamily_zero f g ▸ hf0)
 
-/-- The universal-cover branch of `f₀ + g₀` is the sum of the universal-cover branches. -/
+/-- The universal-cover branch of $`f_0 + g_0` is the sum of the universal-cover branches. -/
 @[simp] theorem universalCoverBranch_add {U : Set ℂ} {z₀ : U} {f₀ g₀ : ℂ → E}
     (H : ContinuesInside f₀ U (z₀ : ℂ)) (H' : ContinuesInside g₀ U (z₀ : ℂ)) :
     (H.add H').universalCoverBranch = H.universalCoverBranch + H'.universalCoverBranch := by
@@ -186,7 +203,8 @@ theorem universalCoverBranch_trans {U : Set ℂ} {z₀ z₁ z₂ : U} {f₀ : �
     exact ((H.add H').universalCoverBranch_eq_of_isAnalyticContinuationAlong (hf.add hg)
       (hf0.add hg0)).trans (by simp [hval, hval'])
 
-/-- The universal-cover branch of `-f₀` is the negation of the universal-cover branch of `f₀`. -/
+/-- The universal-cover branch of $`-f_0` is the negation of the universal-cover branch of
+{lean}`f₀`. -/
 @[simp] theorem universalCoverBranch_neg {U : Set ℂ} {z₀ : U} {f₀ : ℂ → E}
     (H : ContinuesInside f₀ U (z₀ : ℂ)) :
     H.neg.universalCoverBranch = -H.universalCoverBranch := by
@@ -195,7 +213,7 @@ theorem universalCoverBranch_trans {U : Set ℂ} {z₀ z₁ z₂ : U} {f₀ : �
     exact (H.neg.universalCoverBranch_eq_of_isAnalyticContinuationAlong hf.neg hf0.neg).trans
       (by simp [hval])
 
-/-- The universal-cover branch of `f₀ - g₀` is the difference of the universal-cover branches. -/
+/-- The universal-cover branch of $`f_0 - g_0` is the difference of the universal-cover branches. -/
 @[simp] theorem universalCoverBranch_sub {U : Set ℂ} {z₀ : U} {f₀ g₀ : ℂ → E}
     (H : ContinuesInside f₀ U (z₀ : ℂ)) (H' : ContinuesInside g₀ U (z₀ : ℂ)) :
     (H.sub H').universalCoverBranch = H.universalCoverBranch - H'.universalCoverBranch := by
@@ -209,7 +227,8 @@ section Algebra
 
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
 
-/-- The universal-cover branch of `f₀ * g₀` is the product of the universal-cover branches. -/
+/-- The universal-cover branch of $`f_0 \cdot g_0` is the product of the universal-cover branches.
+-/
 @[simp] theorem universalCoverBranch_mul {U : Set ℂ} {z₀ : U} {f₀ g₀ : ℂ → A}
     (H : ContinuesInside f₀ U (z₀ : ℂ)) (H' : ContinuesInside g₀ U (z₀ : ℂ)) :
     (H.mul H').universalCoverBranch = H.universalCoverBranch * H'.universalCoverBranch := by
@@ -219,7 +238,8 @@ variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
     exact ((H.mul H').universalCoverBranch_eq_of_isAnalyticContinuationAlong (hf.mul hg)
       (hf0.mul hg0)).trans (by simp [hval, hval'])
 
-/-- The universal-cover branch of `f₀ ^ n` is the `n`-th power of the universal-cover branch. -/
+/-- The universal-cover branch of $`f_0^n` is the {lean}`n`-th power of the universal-cover branch.
+-/
 @[simp] theorem universalCoverBranch_pow {U : Set ℂ} {z₀ : U} {f₀ : ℂ → A}
     (H : ContinuesInside f₀ U (z₀ : ℂ)) (n : ℕ) :
     (H.pow n).universalCoverBranch = H.universalCoverBranch ^ n := by
@@ -230,7 +250,8 @@ variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
 
 end Algebra
 
-/-- Coordinate `i` of `H.universalCoverBranch` is the universal-cover branch of `H.eval i`. -/
+/-- Coordinate {lean}`i` of {lean}`H.universalCoverBranch` is the universal-cover branch of
+{lean}`H.eval i`. -/
 theorem universalCoverBranch_eval_apply {ι : Type*} [Fintype ι] {F : ι → Type*}
     [∀ i, NormedAddCommGroup (F i)] [∀ i, NormedSpace ℂ (F i)] {U : Set ℂ} {z₀ : U}
     {f₀ : ℂ → ∀ i, F i} (H : ContinuesInside f₀ U (z₀ : ℂ)) (i : ι) (p : UniversalCover z₀) :
@@ -240,8 +261,8 @@ theorem universalCoverBranch_eval_apply {ι : Type*} [Fintype ι] {F : ι → Ty
     rw [hval]; exact (H.eval i).universalCoverBranch_eq_of_isAnalyticContinuationAlong (hf.eval i)
       (hf0.mono fun _ hz => congrFun hz i)
 
-/-- Truncating a `Fin n`-indexed universal-cover branch along `Fin.castLE h` commutes with
-`universalCoverBranch`. -/
+/-- Truncating a {lean}`Fin n`-indexed universal-cover branch along {lean}`Fin.castLE h` commutes
+with {name}`universalCoverBranch`. -/
 theorem universalCoverBranch_castLE {m n : ℕ} (h : m ≤ n) {F : Fin n → Type*}
     [∀ i, NormedAddCommGroup (F i)] [∀ i, NormedSpace ℂ (F i)] {U : Set ℂ} {z₀ : U}
     {f₀ : ℂ → ∀ i, F i} (H : ContinuesInside f₀ U (z₀ : ℂ)) (p : UniversalCover z₀)
@@ -250,8 +271,9 @@ theorem universalCoverBranch_castLE {m n : ℕ} (h : m ≤ n) {F : Fin n → Typ
   rw [← (H.castLE h).universalCoverBranch_eval_apply i p,
     ← H.universalCoverBranch_eval_apply (Fin.castLE h i) p]
 
-/-- **Naturality of `universalCoverBranch` under entire post-composition.** Composing a continuable
-germ with an entire map `Φ : E → F` commutes with forming `universalCoverBranch`. -/
+/-- *Naturality of {name}`universalCoverBranch` under entire post-composition.* Composing a
+continuable germ with an entire map $`\Phi : E \to F` commutes with forming
+{name}`universalCoverBranch`. -/
 theorem universalCoverBranch_analyticOnNhd_univ_comp {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℂ F] {U : Set ℂ} {z₀ : U} {f₀ : ℂ → E} (H : ContinuesInside f₀ U (z₀ : ℂ))
     {Φ : E → F} (hΦ : AnalyticOnNhd ℂ Φ univ) (p : UniversalCover z₀) :
@@ -262,9 +284,9 @@ theorem universalCoverBranch_analyticOnNhd_univ_comp {F : Type*} [NormedAddCommG
     exact (H.analyticOnNhd_univ_comp hΦ).universalCoverBranch_eq_of_isAnalyticContinuationAlong
       (hf.analyticAt_comp fun _ _ => hΦ _ (mem_univ _)) (hf0.fun_comp Φ)
 
-/-- **Comparison with a single-valued function analytic along a path.** If `F` is analytic along
-`γ : Path z₀ z` in `U` and agrees with `f₀` near `z₀`, then
-`H.universalCoverBranch ⟨z, ⟦γ⟧⟩ = F z`. -/
+/-- *Comparison with a single-valued function analytic along a path.* If {lean}`F` is analytic along
+{lean}`γ : Path z₀ z` in {lean}`U` and agrees with {lean}`f₀` near {lean}`z₀`, then
+{lean}`H.universalCoverBranch ⟨z, ⟦γ⟧⟩ = F z`. -/
 theorem universalCoverBranch_eq_of_analyticAt {U : Set ℂ} {z₀ z : U} {f₀ : ℂ → E}
     (H : ContinuesInside f₀ U (z₀ : ℂ)) (γ : Path z₀ z) {F : ℂ → E}
     (hF : ∀ t, AnalyticAt ℂ F (γ t)) (hF0 : F =ᶠ[𝓝 (z₀ : ℂ)] f₀) :
@@ -272,17 +294,20 @@ theorem universalCoverBranch_eq_of_analyticAt {U : Set ℂ} {z₀ z : U} {f₀ :
   H.universalCoverBranch_eq_of_isAnalyticContinuationAlong
     (.const (continuous_subtypeVal.comp γ.continuous).continuousOn fun t _ => hF t) hF0
 
-/-- **Comparison with a single-valued function analytic throughout `U`.** If `F` is analytic on
-all of `U` and agrees with `f₀` near `z₀`, then `H.universalCoverBranch p = F (p.proj : ℂ)`. -/
+/-- *Comparison with a single-valued function analytic throughout {lean}`U`.* If {lean}`F` is
+analytic on all of {lean}`U` and agrees with {lean}`f₀` near {lean}`z₀`, then
+{lean}`H.universalCoverBranch p = F (p.proj : ℂ)`. -/
 theorem universalCoverBranch_eq_of_analyticOnNhd {U : Set ℂ} {z₀ : U} {f₀ F : ℂ → E}
     (H : ContinuesInside f₀ U (z₀ : ℂ)) (hF : AnalyticOnNhd ℂ F U) (hF0 : F =ᶠ[𝓝 (z₀ : ℂ)] f₀)
     (p : UniversalCover z₀) : H.universalCoverBranch p = F (p.proj : ℂ) := by
   rcases p with ⟨z, q⟩; induction q with
   | mk γ => exact H.universalCoverBranch_eq_of_analyticAt γ (fun t => hF _ (γ t).property) hF0
 
-/-- **Monodromy along a single loop.** Since `⟦γ⟧⁻¹ •` prepends the loop `γ`
-(`UniversalCover.smul_mk`), if continuing `f₀` once around `γ` gives terminal germ `Φ ∘ f₀` with
-`Φ : E → E` entire, then `H.universalCoverBranch (⟦γ⟧⁻¹ • p) = Φ (H.universalCoverBranch p)`. -/
+/-- *Monodromy along a single loop.* Since $`[\gamma]^{-1} \cdot` prepends the loop {lean}`γ`
+({name}`UniversalCover.smul_mk`), if continuing {lean}`f₀` once around {lean}`γ` gives terminal germ
+$`\Phi \circ f_0` with $`\Phi : E \to E` entire, then
+{lean}`H.universalCoverBranch ((FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk γ))⁻¹ • p) = Φ (H.universalCoverBranch p)`.
+-/
 theorem universalCoverBranch_inv_smul_of_loop {U : Set ℂ} {z₀ : U} {f₀ : ℂ → E}
     (H : ContinuesInside f₀ U (z₀ : ℂ)) {γ : Path z₀ z₀} {f : I → ℂ → E}
     (hf : IsAnalyticContinuationAlong f (fun t => (γ t : ℂ)) univ) (hf0 : f 0 =ᶠ[𝓝 (z₀ : ℂ)] f₀)
@@ -371,9 +396,10 @@ section Normed
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- **Local characterization of `universalCoverBranch` on the cover.** Near `p : UniversalCover z₀`,
-`H.universalCoverBranch` equals the terminal representative `f 1` of any analytic continuation along
-a representing path `γ` of `p`, composed with the projection `UniversalCover.proj`. -/
+/-- *Local characterization of {name}`universalCoverBranch` on the cover.* Near
+{lean}`p : UniversalCover z₀`, {lean}`H.universalCoverBranch` equals the terminal representative
+{lean}`f 1` of any analytic continuation along a representing path {lean}`γ` of {lean}`p`, composed
+with the projection {name}`UniversalCover.proj`. -/
 theorem eventuallyEq_universalCoverBranch_of_isAnalyticContinuationAlong {U : Set ℂ} {z₀ : U}
     {f₀ : ℂ → E} (H : ContinuesInside f₀ U (z₀ : ℂ)) (p : UniversalCover z₀) {γ : Path z₀ p.proj}
     (hγ : Path.Homotopic.Quotient.mk γ = p.path) {f : I → ℂ → E}
@@ -390,8 +416,8 @@ theorem eventuallyEq_universalCoverBranch_of_isAnalyticContinuationAlong {U : Se
     (H.universalCoverBranch_analyticOnNhd_univ_comp (e.analyticOnNhd univ) q).symm.trans
       ((hval q hqS).trans hqG)
 
-/-- **Continuity of the universal-cover branch.** `H.universalCoverBranch` is continuous on
-`UniversalCover z₀`. -/
+/-- *Continuity of the universal-cover branch.* {lean}`H.universalCoverBranch` is continuous on
+{lean}`UniversalCover z₀`. -/
 @[fun_prop] theorem continuous_universalCoverBranch {U : Set ℂ} {z₀ : U} {f₀ : ℂ → E}
     (H : ContinuesInside f₀ U (z₀ : ℂ)) : Continuous H.universalCoverBranch := by
   rw [continuous_iff_continuousAt]; intro p
@@ -403,9 +429,10 @@ theorem eventuallyEq_universalCoverBranch_of_isAnalyticContinuationAlong {U : Se
     (continuous_subtypeVal.comp (UniversalCover.continuous_proj z₀)).continuousAt).congr
     (H.eventuallyEq_universalCoverBranch_of_isAnalyticContinuationAlong p hγ hf hf0).symm
 
-/-- **Germ of a local determination along a continuous section.** Composing
-`H.universalCoverBranch` with a continuous local section `sec` near `w` agrees near `w` with the
-terminal germ `f 1` of any continuation along a representative path of `sec w`. -/
+/-- *Germ of a local determination along a continuous section.* Composing
+{lean}`H.universalCoverBranch` with a continuous local section {lean}`sec` near {lean}`w` agrees
+near {lean}`w` with the terminal germ {lean}`f 1` of any continuation along a representative path of
+{lean}`sec w`. -/
 theorem eventuallyEq_universalCoverBranch_comp_of_continuousAt {U : Set ℂ} {z₀ : U} {f₀ : ℂ → E}
     (H : ContinuesInside f₀ U (z₀ : ℂ)) {sec : ℂ → UniversalCover z₀} {w : ℂ}
     (hsec : ContinuousAt sec w) (hproj : (fun z => ((sec z).proj : ℂ)) =ᶠ[𝓝 w] id)
@@ -417,8 +444,9 @@ theorem eventuallyEq_universalCoverBranch_comp_of_continuousAt {U : Set ℂ} {z�
     hproj] with z hz hzp
   exact hz.trans (by simp [hzp])
 
-/-- **Local determinations are complex analytic.** If `sec` is continuous at `w` and projects to
-`id` near `w`, then `H.universalCoverBranch ∘ sec` is complex analytic at `w`. -/
+/-- *Local determinations are complex analytic.* If {lean}`sec` is continuous at {lean}`w` and
+projects to {name}`id` near {lean}`w`, then {lean}`H.universalCoverBranch ∘ sec` is complex analytic
+at {lean}`w`. -/
 theorem analyticAt_universalCoverBranch_comp_of_continuousAt {U : Set ℂ} {z₀ : U} {f₀ : ℂ → E}
     (H : ContinuesInside f₀ U (z₀ : ℂ)) {sec : ℂ → UniversalCover z₀} {w : ℂ}
     (hsec : ContinuousAt sec w) (hproj : (fun z => ((sec z).proj : ℂ)) =ᶠ[𝓝 w] id) :
@@ -429,9 +457,9 @@ theorem analyticAt_universalCoverBranch_comp_of_continuousAt {U : Set ℂ} {z₀
   exact (hw ▸ hf.analyticAt 1 (mem_univ 1)).congr
     (H.eventuallyEq_universalCoverBranch_comp_of_continuousAt hsec hproj hγ hf hf0).symm
 
-/-- **Determinations over open sets are complex analytic.** On any open set `V`, composing
-`H.universalCoverBranch` with a continuous section `sec` projecting to `id` on `V` is analytic on
-`V`. -/
+/-- *Determinations over open sets are complex analytic.* On any open set {lean}`V`, composing
+{lean}`H.universalCoverBranch` with a continuous section {lean}`sec` projecting to {name}`id` on
+{lean}`V` is analytic on {lean}`V`. -/
 theorem analyticOnNhd_universalCoverBranch_comp {U : Set ℂ} {z₀ : U} {f₀ : ℂ → E}
     (H : ContinuesInside f₀ U (z₀ : ℂ)) {V : Set ℂ} (hVo : IsOpen V)
     {sec : ℂ → UniversalCover z₀} (hsec : ContinuousOn sec V)
@@ -440,9 +468,10 @@ theorem analyticOnNhd_universalCoverBranch_comp {U : Set ℂ} {z₀ : U} {f₀ :
   H.analyticAt_universalCoverBranch_comp_of_continuousAt (hsec.continuousAt (hVo.mem_nhds hw))
     (eventually_of_mem (hVo.mem_nhds hw) hproj)
 
-/-- **Agreement with an analytic branch on a preconnected open set.** Along a continuous section
-`sec` on a preconnected open `V` containing `z₀` with `sec z₀ = basepointLift z₀`,
-`H.universalCoverBranch ∘ sec` equals any function `F` analytic on `V` matching `f₀` near `z₀`. -/
+/-- *Agreement with an analytic branch on a preconnected open set.* Along a continuous section
+{lean}`sec` on a preconnected open {lean}`V` containing {lean}`z₀` with
+$`\operatorname{sec}(z_0) = \operatorname{basepointLift}(z_0)`, {lean}`H.universalCoverBranch ∘ sec`
+equals any function {lean}`F` analytic on {lean}`V` matching {lean}`f₀` near {lean}`z₀`. -/
 theorem eqOn_universalCoverBranch_comp_of_analyticOnNhd {U : Set ℂ} {z₀ : U} {f₀ F : ℂ → E}
     (H : ContinuesInside f₀ U (z₀ : ℂ)) {V : Set ℂ} (hVo : IsOpen V) (hVc : IsPreconnected V)
     (hz₀ : (z₀ : ℂ) ∈ V) {sec : ℂ → UniversalCover z₀} (hsec : ContinuousOn sec V)

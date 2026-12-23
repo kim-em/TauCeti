@@ -9,43 +9,50 @@ public import TauCeti.Analysis.Complex.Fuchsian.Cusp.Basic
 public import TauCeti.Topology.Algebra.Matrix.ProjectiveSpecialLinearGroup
 import Mathlib.Algebra.Order.Group.Cyclic
 import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized cusp data of a Fuchsian group
 
-Let `Γ ≤ PSL(2, ℝ)` be a discrete subgroup and `c ∈ OnePoint ℝ` a cusp point of `Γ`, that is, a
-point fixed by a parabolic element of `Γ`. Choose `σ ∈ PSL(2, ℝ)` with `σ • c = ∞`. Then the
-stabilizer of `c` in `Γ` is infinite cyclic, and `σ` conjugates it onto the group of translations
-`z ↦ z + n * w`, `n ∈ ℤ`, for a unique `w > 0`, the *width* of the cusp relative to `σ`.
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be a discrete subgroup and
+$`c \in \operatorname{OnePoint}(\mathbb{R})` a cusp point of $`\Gamma`, that is, a point fixed by a
+parabolic element of $`\Gamma`. Choose $`\sigma \in \operatorname{PSL}(2, \mathbb{R})` with
+$`\sigma \cdot c = \infty`. Then the stabilizer of $`c` in $`\Gamma` is infinite cyclic, and
+$`\sigma` conjugates it onto the group of translations $`z \mapsto z + n \cdot w`,
+$`n \in \mathbb{Z}`, for a unique $`w > 0`, the _width_ of the cusp relative to $`\sigma`.
 
-The result is packaged as a *normalized cusp datum* `Subgroup.CuspDatum`: a cusp, a scaling, a
-generator of the full stabilizer, and a positive width with the conjugation formula. Such a datum
-records exactly the choices from which cusp neighbourhoods and the `q`-coordinate
-`exp (2 * π * I * σ z / w)` are built. The width is not an invariant of the cusp alone; it depends
-on the scaling, and the datum is unique once the scaling is fixed (the scaling determines the
-cusp).
+The result is packaged as a _normalized cusp datum_ {forward}`Subgroup.CuspDatum`: a cusp, a
+scaling, a generator of the full stabilizer, and a positive width with the conjugation formula. Such
+a datum records exactly the choices from which cusp neighbourhoods and the $`q`-coordinate
+$`\exp(2 \cdot \pi \cdot I \cdot \sigma(z) / w)` are built. The width is not an invariant of the
+cusp alone; it depends on the scaling, and the datum is unique once the scaling is fixed (the
+scaling determines the cusp).
 
 ## Main declarations
 
-* `Subgroup.CuspDatum`: normalized cusp data of `Γ ≤ PSL(2, ℝ)`.
-* `Subgroup.CuspDatum.cusp_eq_of_scaling_eq`: cusp data with equal scalings have equal cusps.
-* `Subgroup.CuspDatum.mem_stabilizer_iff_conj`: the conjugated stabilizer of the cusp is exactly
-  the group of translations by `width * ℤ`.
-* `Subgroup.CuspDatum.ext`: a cusp datum is determined by its scaling.
-* `Subgroup.CuspDatum.exists_mem_coe_eq_generator`: the generator of a cusp datum lifts to
-  every subgroup of `SL(2, ℝ)` with image `Γ`.
-* `Subgroup.IsCuspPoint.exists_cuspDatum`: for a discrete `Γ`, every cusp point and every scaling
-  sending it to `∞` carry a cusp datum.
-* `Subgroup.commute_of_smul_parabolicFixedPoint`: for a discrete `Γ`, an element fixing the fixed
-  point of a parabolic element commutes with it.
+* {forward}`Subgroup.CuspDatum`: normalized cusp data of
+  $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})`.
+* {forward}`Subgroup.CuspDatum.cusp_eq_of_scaling_eq`: cusp data with equal scalings have equal
+  cusps.
+* {forward}`Subgroup.CuspDatum.mem_stabilizer_iff_conj`: the conjugated stabilizer of the cusp is
+  exactly the group of translations by $`\operatorname{width} \cdot \mathbb{Z}`.
+* {forward}`Subgroup.CuspDatum.ext`: a cusp datum is determined by its scaling.
+* {forward}`Subgroup.CuspDatum.exists_mem_coe_eq_generator`: the generator of a cusp datum lifts to
+  every subgroup of $`\operatorname{SL}(2, \mathbb{R})` with image $`\Gamma`.
+* {forward}`Subgroup.IsCuspPoint.exists_cuspDatum`: for a discrete $`\Gamma`, every cusp point and
+  every scaling sending it to $`\infty` carry a cusp datum.
+* {forward}`Subgroup.commute_of_smul_parabolicFixedPoint`: for a discrete $`\Gamma`, an element
+  fixing the fixed point of a parabolic element commutes with it.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91,
+* Alan Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91,
   Springer, 1983, §§5.1 and 9.2.
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago
   Press, 1992, §§2.2 and 4.2.
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, §2.4.
 -/
 
@@ -60,8 +67,8 @@ open ProjectiveSpecialLinearGroup
 
 variable {Γ : Subgroup PSL(2, ℝ)}
 
-/-- The periods of `Γ` at the scaling `σ`: the `x : ℝ` such that `Γ` contains the element that
-`σ` conjugates to the translation `z ↦ z + x`. -/
+/-- The periods of {lean}`Γ` at the scaling {lean}`σ`: the $`x : \mathbb{R}` such that {lean}`Γ`
+contains the element that {lean}`σ` conjugates to the translation $`z \mapsto z + x`. -/
 private def cuspPeriods (Γ : Subgroup PSL(2, ℝ)) (σ : PSL(2, ℝ)) : AddSubgroup ℝ :=
   (Γ.comap (MulAut.conj σ⁻¹).toMonoidHom).toAddSubgroup.comap upperRightHom.toAddMonoidHom
 
@@ -70,7 +77,8 @@ private theorem mem_cuspPeriods {σ : PSL(2, ℝ)} {x : ℝ} :
   simp [cuspPeriods]
 
 /-- The discreteness transfer follows the proof pattern of David Loeffler's
-`Subgroup.instDiscreteTopStrictPeriods` in `Mathlib/NumberTheory/ModularForms/Cusps.lean`. -/
+{name (scope := "Mathlib.NumberTheory.ModularForms.Cusps")}`Subgroup.instDiscreteTopStrictPeriods`
+in {Lean.Doc.module -checked}`Mathlib.NumberTheory.ModularForms.Cusps`. -/
 private theorem discreteTopology_cuspPeriods [DiscreteTopology Γ] (σ : PSL(2, ℝ)) :
     DiscreteTopology (cuspPeriods Γ σ) := by
   refine DiscreteTopology.of_continuous_injective
@@ -81,8 +89,8 @@ private theorem discreteTopology_cuspPeriods [DiscreteTopology Γ] (σ : PSL(2, 
       continuous_const
   · exact Subtype.ext (upperRightHom_injective (by simpa using congrArg Subtype.val h))
 
-/-- At a cusp point `c` of a discrete group, with `σ • c = ∞`, the periods form the multiples of a
-positive width. -/
+/-- At a cusp point {lean}`c` of a discrete group, with $`\sigma \cdot c = \infty`, the periods form
+the multiples of a positive width. -/
 private theorem exists_pos_zmultiples_eq_cuspPeriods [DiscreteTopology Γ] {c : OnePoint ℝ}
     (hc : Γ.IsCuspPoint c) {σ : PSL(2, ℝ)} (hσ : σ • c = ∞) :
     ∃ w : ℝ, 0 < w ∧ AddSubgroup.zmultiples w = cuspPeriods Γ σ := by
@@ -102,8 +110,9 @@ private theorem exists_pos_zmultiples_eq_cuspPeriods [DiscreteTopology Γ] {c : 
     (cuspPeriods Γ σ)
   exact ⟨-a, neg_pos.mpr ha, by rw [AddSubgroup.zmultiples_neg, haP]⟩
 
-/-- If the periods of `Γ` at `σ` are the multiples of `w > 0`, then an element of `Γ` fixes
-`σ⁻¹ • ∞` exactly when its conjugate by `σ` is translation by an integer multiple of `w`. -/
+/-- If the periods of {lean}`Γ` at {lean}`σ` are the multiples of $`w > 0`, then an element of
+{lean}`Γ` fixes $`\sigma^{-1} \cdot \infty` exactly when its conjugate by {lean}`σ` is translation
+by an integer multiple of {lean}`w`. -/
 private theorem mem_stabilizer_iff_of_zmultiples_eq_cuspPeriods {c : OnePoint ℝ}
     {σ : PSL(2, ℝ)} (hσ : σ • c = ∞) {w : ℝ} (hw : 0 < w)
     (hP : AddSubgroup.zmultiples w = cuspPeriods Γ σ) (g : Γ) :
@@ -158,27 +167,35 @@ private theorem mem_stabilizer_iff_of_zmultiples_eq_cuspPeriods {c : OnePoint �
       group
     rw [hg, mul_smul, mul_smul, hσ, upperRightHom_smul_infty, hc]
 
-/-- **Normalized cusp data.** A cusp datum of `Γ ≤ PSL(2, ℝ)` consists of a boundary point
-`cusp`, a *scaling* `σ ∈ PSL(2, ℝ)`, an element `generator` of `Γ` generating the full stabilizer
-of `cusp` in `Γ`, and a positive `width` such that `σ * generator * σ⁻¹` is the translation
-`z ↦ z + width`. Consequently `σ` sends `cusp` to `∞` (`Subgroup.CuspDatum.scaling_smul_cusp`),
-`cusp` is a cusp point (`Subgroup.CuspDatum.isCuspPoint`), and conjugation by `σ` identifies the
-full stabilizer with the translations by `width * ℤ`
-(`Subgroup.CuspDatum.mem_stabilizer_iff_conj`).
+/-- *Normalized cusp data.* A cusp datum of $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` consists
+of a boundary point {forward (full := Subgroup.CuspDatum.cusp)}`cusp`, a _scaling_
+$`\sigma \in \operatorname{PSL}(2, \mathbb{R})`, an element
+{forward (full := Subgroup.CuspDatum.generator)}`generator` of {lean}`Γ` generating the full
+stabilizer of {forward (full := Subgroup.CuspDatum.cusp)}`cusp` in {lean}`Γ`, and a positive
+{forward (full := Subgroup.CuspDatum.width)}`width` such that
+{forward_lean (ns := Subgroup.CuspDatum)}`σ * generator * σ⁻¹` is the translation
+$`z \mapsto z + \operatorname{width}`. Consequently $`\sigma` sends
+{forward (full := Subgroup.CuspDatum.cusp)}`cusp` to $`\infty`
+({forward}`Subgroup.CuspDatum.scaling_smul_cusp`), {forward (full := Subgroup.CuspDatum.cusp)}`cusp`
+is a cusp point ({forward}`Subgroup.CuspDatum.isCuspPoint`), and conjugation by $`\sigma` identifies
+the full stabilizer with the translations by $`\operatorname{width} \cdot \mathbb{Z}`
+({forward}`Subgroup.CuspDatum.mem_stabilizer_iff_conj`).
 
-The width depends on the scaling and not only on the cusp; given the scaling, the
-datum is unique (`Subgroup.CuspDatum.ext`). In particular a proper power
-of the generator, although also conjugate to a positive translation, never forms a cusp datum.
-For a discrete `Γ`, every cusp point and every scaling sending it to `∞` carry a cusp datum
-(`Subgroup.IsCuspPoint.exists_cuspDatum`). -/
+The width depends on the scaling and not only on the cusp; given the scaling, the datum is unique
+({forward}`Subgroup.CuspDatum.ext`). In particular a proper power of the generator, although also
+conjugate to a positive translation, never forms a cusp datum. For a discrete {lean}`Γ`, every cusp
+point and every scaling sending it to $`\infty` carry a cusp datum
+({forward}`Subgroup.IsCuspPoint.exists_cuspDatum`). -/
 structure CuspDatum (Γ : Subgroup PSL(2, ℝ)) where
   /-- The cusp point. -/
   cusp : OnePoint ℝ
-  /-- A projective transformation, which sends `cusp` to `∞`. -/
+  /-- A projective transformation, which sends {name (full := Subgroup.CuspDatum.cusp)}`cusp` to
+  $`\infty`. -/
   scaling : PSL(2, ℝ)
-  /-- The selected generator of the stabilizer of `cusp` in `Γ`. -/
+  /-- The selected generator of the stabilizer of {name (full := Subgroup.CuspDatum.cusp)}`cusp` in
+  {lean}`Γ`. -/
   generator : Γ
-  /-- The width of the cusp relative to `scaling`. -/
+  /-- The width of the cusp relative to {name (full := Subgroup.CuspDatum.scaling)}`scaling`. -/
   width : ℝ
   width_pos : 0 < width
   zpowers_generator : zpowers generator = stabilizer Γ cusp
@@ -201,7 +218,7 @@ theorem isParabolic_generator : IsParabolic (D.generator : PSL(2, ℝ)) := by
     isParabolic_upperRightHom_iff]
   exact D.width_pos.ne'
 
-/-- The scaling of a cusp datum sends the cusp to `∞`. -/
+/-- The scaling of a cusp datum sends the cusp to $`\infty`. -/
 @[simp]
 theorem scaling_smul_cusp : D.scaling • D.cusp = ∞ := by
   have hfix : upperRightHom D.width • D.scaling • D.cusp = D.scaling • D.cusp := by
@@ -210,7 +227,7 @@ theorem scaling_smul_cusp : D.scaling • D.cusp = ∞ := by
   rwa [(isParabolic_upperRightHom_iff.mpr D.width_pos.ne').smul_eq_self_iff,
     parabolicFixedPoint_upperRightHom] at hfix
 
-/-- The inverse of a lift of the scaling of a cusp datum carries `∞` to the cusp, so that
+/-- The inverse of a lift of the scaling of a cusp datum carries $`\infty` to the cusp, so that
 it can be used as a scaling matrix for the cusp. -/
 theorem mapGL_inv_smul_infty {D : Γ.CuspDatum} {s : SL(2, ℝ)}
     (hs : (s : PSL(2, ℝ)) = D.scaling) :
@@ -236,7 +253,8 @@ noncomputable def cuspOrbit : Γ.CuspOrbit :=
 theorem cuspOrbit_val : (D.cuspOrbit : Γ.BoundaryOrbit) = Quotient.mk'' D.cusp :=
   cuspOrbitMk_val _
 
-/-- Two cusp data represent the same cusp orbit exactly when their cusps are `Γ`-equivalent. -/
+/-- Two cusp data represent the same cusp orbit exactly when their cusps are {lean}`Γ`-equivalent.
+-/
 theorem cuspOrbit_eq_iff (D' : Γ.CuspDatum) :
     D.cuspOrbit = D'.cuspOrbit ↔ D.cusp ∈ orbit Γ D'.cusp :=
   cuspOrbitMk_eq_iff _ _
@@ -255,16 +273,16 @@ theorem isParabolic_of_mem_stabilizer_of_ne_one {g : Γ}
   rw [Subgroup.coe_zpow]
   exact D.isParabolic_generator.zpow hk0
 
-/-- Conjugation by the scaling sends the `n`-th power of the generator to translation by
-`n * width`. -/
+/-- Conjugation by the scaling sends the {lean}`n`-th power of the generator to translation by
+{lean}`n * width`. -/
 @[simp]
 theorem scaling_mul_generator_zpow_mul_inv (n : ℤ) :
     D.scaling * (D.generator : PSL(2, ℝ)) ^ n * D.scaling⁻¹ =
       upperRightHom (n * D.width) := by
   rw [mul_zpow_mul_inv_eq_upperRightHom D.scaling_mul_generator_mul_inv]
 
-/-- The selected generator of the stabilizer of a cusp has infinite order: for `n ≠ 0`, its `n`-th
-power is conjugate to translation by `n * width ≠ 0`. -/
+/-- The selected generator of the stabilizer of a cusp has infinite order: for $`n \ne 0`, its
+$`n`-th power is conjugate to translation by {forward_lean}`n * width ≠ 0`. -/
 @[simp]
 theorem orderOf_generator_eq_zero : orderOf D.generator = 0 := by
   refine orderOf_eq_zero_iff'.mpr fun n hn hpow ↦ ?_
@@ -273,8 +291,9 @@ theorem orderOf_generator_eq_zero : orderOf D.generator = 0 := by
     ← AddChar.map_zero_eq_one upperRightHom] at h
   simpa [hn.ne', D.width_pos.ne'] using upperRightHom_injective h
 
-/-- **The conjugated cusp stabilizer is `width * ℤ`.** An element of `Γ` fixes the cusp exactly
-when its conjugate by the scaling is translation by an integer multiple of the width. -/
+/-- *The conjugated cusp stabilizer is $`\operatorname{width} \cdot \mathbb{Z}`.* An element of
+{lean}`Γ` fixes the cusp exactly when its conjugate by the scaling is translation by an integer
+multiple of the width. -/
 theorem mem_stabilizer_iff_conj {g : Γ} :
     g ∈ stabilizer Γ D.cusp ↔
       ∃ n : ℤ, D.scaling * g * D.scaling⁻¹ = upperRightHom (n * D.width) := by
@@ -284,9 +303,9 @@ theorem mem_stabilizer_iff_conj {g : Γ} :
   rw [MulAut.conj_apply, MulAut.conj_apply, Subgroup.coe_zpow,
     D.scaling_mul_generator_zpow_mul_inv, hn]
 
-/-- **Uniqueness of normalized cusp data.** A cusp datum is determined by its scaling, which
+/-- *Uniqueness of normalized cusp data.* A cusp datum is determined by its scaling, which
 determines its cusp: the width is then the positive generator of the conjugated stabilizer, and
-the generator is the corresponding element of `Γ`. -/
+the generator is the corresponding element of {lean}`Γ`. -/
 @[ext]
 theorem ext {D D' : Γ.CuspDatum} (hσ : D.scaling = D'.scaling) : D = D' := by
   have hc : D.cusp = D'.cusp := cusp_eq_of_scaling_eq D D' hσ
@@ -313,14 +332,14 @@ theorem ext {D D' : Γ.CuspDatum} (hσ : D.scaling = D'.scaling) : D = D' := by
 
 end CuspDatum
 
-/-- For `Γ'` lifting `Γ`, every element of `Γ` lifts to `Γ'`. -/
+/-- For {lean}`Γ'` lifting {lean}`Γ`, every element of {lean}`Γ` lifts to {lean}`Γ'`. -/
 theorem exists_mem_coe_eq_of_mem {Γ' : _root_.Subgroup SL(2, ℝ)}
     (hΓ : Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2, ℝ))) = Γ) {γ : PSL(2, ℝ)}
     (hγ : γ ∈ Γ) : ∃ g ∈ Γ', (g : PSL(2, ℝ)) = γ := by
   obtain ⟨g, hg, hgγ⟩ := _root_.Subgroup.mem_map.mp ((SetLike.ext_iff.mp hΓ _).mpr hγ)
   exact ⟨g, hg, hgγ⟩
 
-/-- For `Γ'` lifting `Γ`, the generator of a cusp datum lifts to `Γ'`. -/
+/-- For {lean}`Γ'` lifting {lean}`Γ`, the generator of a cusp datum lifts to {lean}`Γ'`. -/
 theorem CuspDatum.exists_mem_coe_eq_generator {Γ' : _root_.Subgroup SL(2, ℝ)}
     (hΓ : Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2, ℝ))) = Γ) (D : Γ.CuspDatum) :
     ∃ g ∈ Γ', (g : PSL(2, ℝ)) = D.generator :=
@@ -344,10 +363,11 @@ theorem cuspOrbitMap_cuspOrbit_eq_of_cusp_eq {Δ Γ : Subgroup PSL(2, ℝ)}
   apply Subtype.ext
   simpa only [cuspOrbitMk_val, E.cuspOrbit_val] using congrArg Quotient.mk'' hc.symm
 
-/-- **Existence of normalized cusp data.** Let `Γ ≤ PSL(2, ℝ)` be discrete and `c` a cusp point
-of `Γ`. For every `σ ∈ PSL(2, ℝ)` with `σ • c = ∞` there is a cusp datum with cusp `c` and
-scaling `σ`: the stabilizer of `c` in `Γ` is infinite cyclic, generated by an element that `σ`
-conjugates to a positive translation. -/
+/-- *Existence of normalized cusp data.* Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be
+discrete and {lean}`c` a cusp point of {lean}`Γ`. For every
+$`\sigma \in \operatorname{PSL}(2, \mathbb{R})` with $`\sigma \cdot c = \infty` there is a cusp
+datum with cusp {lean}`c` and scaling {lean}`σ`: the stabilizer of {lean}`c` in {lean}`Γ` is
+infinite cyclic, generated by an element that {lean}`σ` conjugates to a positive translation. -/
 theorem IsCuspPoint.exists_cuspDatum [DiscreteTopology Γ] {c : OnePoint ℝ}
     (hc : Γ.IsCuspPoint c) {σ : PSL(2, ℝ)} (hσ : σ • c = ∞) :
     ∃ D : Γ.CuspDatum, D.cusp = c ∧ D.scaling = σ := by
@@ -365,15 +385,17 @@ theorem IsCuspPoint.exists_cuspDatum [DiscreteTopology Γ] {c : OnePoint ℝ}
     rw [MulAut.conj_apply, MulAut.conj_apply, hn, Subgroup.coe_zpow,
       mul_zpow_mul_inv_eq_upperRightHom hγ]
 
-/-- Every cusp point of a discrete subgroup of `PSL(2, ℝ)` is the cusp of a cusp datum. -/
+/-- Every cusp point of a discrete subgroup of $`\operatorname{PSL}(2, \mathbb{R})` is the cusp of a
+cusp datum. -/
 theorem IsCuspPoint.exists_cuspDatum_cusp_eq [DiscreteTopology Γ] {c : OnePoint ℝ}
     (hc : Γ.IsCuspPoint c) : ∃ D : Γ.CuspDatum, D.cusp = c := by
   obtain ⟨σ, hσ⟩ := MulAction.exists_smul_eq PSL(2, ℝ) c ∞
   obtain ⟨D, hD, -⟩ := hc.exists_cuspDatum hσ
   exact ⟨D, hD⟩
 
-/-- In a discrete subgroup of `PSL(2, ℝ)`, an element fixing the fixed point of a parabolic element
-commutes with it: both lie in the stabilizer of that cusp, which is infinite cyclic. -/
+/-- In a discrete subgroup of $`\operatorname{PSL}(2, \mathbb{R})`, an element fixing the fixed
+point of a parabolic element commutes with it: both lie in the stabilizer of that cusp, which is
+infinite cyclic. -/
 theorem commute_of_smul_parabolicFixedPoint [DiscreteTopology Γ] {g h : PSL(2, ℝ)} (hg : g ∈ Γ)
     (hh : h ∈ Γ) (hpar : IsParabolic g)
     (hhg : h • parabolicFixedPoint g = parabolicFixedPoint g) : Commute g h := by
@@ -386,7 +408,8 @@ theorem commute_of_smul_parabolicFixedPoint [DiscreteTopology Γ] {g h : PSL(2, 
   exact congrArg Subtype.val (hm ▸ hn ▸ Commute.zpow_zpow_self D.generator m n :
     Commute (⟨g, hg⟩ : Γ) ⟨h, hh⟩).eq
 
-/-- Every cusp orbit of a discrete subgroup of `PSL(2, ℝ)` is represented by a cusp datum. -/
+/-- Every cusp orbit of a discrete subgroup of $`\operatorname{PSL}(2, \mathbb{R})` is represented
+by a cusp datum. -/
 theorem CuspDatum.cuspOrbit_surjective [DiscreteTopology Γ] :
     Function.Surjective (CuspDatum.cuspOrbit (Γ := Γ)) := by
   intro C

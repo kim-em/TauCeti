@@ -10,23 +10,26 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import Mathlib.Tactic.TypeStar
 import TauCeti.Basic.Real.ConjExponents
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Global Hölder estimate for the planar Cauchy transform of `Lᵖ` data
+# Global Hölder estimate for the planar Cauchy transform of $`L^p` data
 
-For finite `p > 2`, compactly supported `Lᵖ` data give an integrable Cauchy integrand at
-every evaluation point (`HasCompactSupport.integrable_sub_inv_smul_of_memLp`).
-The difference of two values of the native Cauchy transform is bounded by the `Lᵖ` norm
-times the distance to the power `1 - 2 / p`, with a constant depending only on `p`
-(`TauCeti.exists_nonneg_norm_cauchyTransform_sub_le`). This inequality holds for all `Lᵖ` data
-under Mathlib's integral convention. The two integrands can differ by an integrable function
-even when each is nonintegrable, in which case both integrals are zero. A noncomplete codomain
-also gives zero integrals under the native convention.
+For finite $`p > 2`, compactly supported $`L^p` data give an integrable Cauchy integrand at every
+evaluation point ({name}`HasCompactSupport.integrable_sub_inv_smul_of_memLp`). The difference of two
+values of the native Cauchy transform is bounded by the $`L^p` norm times the distance to the power
+$`1 - 2 / p`, with a constant depending only on $`p`
+({forward}`TauCeti.exists_nonneg_norm_cauchyTransform_sub_le`). This inequality holds for all $`L^p`
+data under Mathlib's integral convention. The two integrands can differ by an integrable function
+even when each is nonintegrable, in which case both integrals are zero. A noncomplete codomain also
+gives zero integrals under the native convention.
 
 ## References
 
-* Li and Zhong, Lemma 11.2, as formalized in
-  [Wu Xiaobin's quasiconformal analysis development](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/LiZhongQC/Ch02/S11_IntegralOperators.lean#L821).
+* Li and Zhong, Lemma 11.2, as formalized in [Wu Xiaobin's quasiconformal analysis
+  development](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/LiZhongQC/Ch02/S11_IntegralOperators.lean#L821).
 -/
 
 public noncomputable section
@@ -36,10 +39,10 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- **Global Hölder estimate for the planar Cauchy transform.** For `p > 2` and `Lᵖ` data,
-the Hölder exponent is `1 - 2 / p` under the native Bochner integral convention. The constant
-depends only on `p`. Compact support gives separately the integrability of each Cauchy integrand
-via `HasCompactSupport.integrable_sub_inv_smul_of_memLp`. -/
+/-- *Global Hölder estimate for the planar Cauchy transform.* For $`p > 2` and $`L^p` data, the
+Hölder exponent is $`1 - 2 / p` under the native Bochner integral convention. The constant depends
+only on {lean}`p`. Compact support gives separately the integrability of each Cauchy integrand via
+{name}`HasCompactSupport.integrable_sub_inv_smul_of_memLp`. -/
 theorem exists_nonneg_norm_cauchyTransform_sub_le {p : ℝ} (hp : 2 < p) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] {f : ℂ → F},
       MemLp f (ENNReal.ofReal p) volume →

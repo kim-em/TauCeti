@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Complex.Fuchsian.Cusp.Datum
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
 
+set_option doc.verso true
+
 /-!
 # Cusp data at ideal vertices of a convex polygon
 

@@ -9,6 +9,9 @@ public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Compactness
 public import TauCeti.Analysis.Complex.Fuchsian.LevelOne.Cusp
 import Mathlib.NumberTheory.Modular
 import Mathlib.NumberTheory.ModularForms.Cusps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of the level-one modular compactification
@@ -17,20 +20,24 @@ The modular group has one cusp orbit, represented by infinity. Its standard clos
 domain has a compact truncation at each height. These two facts turn the general compactness
 criterion for Fuchsian compactifications into compactness of the level-one carrier.
 
-Mathlib's `ModularGroup.isCompact_truncatedFundamentalDomain` supplies the geometric compact
-set, and `isCusp_SL2Z_iff'` supplies the classification of modular cusps.
+Mathlib's {name}`ModularGroup.isCompact_truncatedFundamentalDomain` supplies the geometric compact
+set, and {name}`isCusp_SL2Z_iff'` supplies the classification of modular cusps.
 
 ## Main results
 
-* `Subgroup.isCusp_map_mapGL_iff`: for every subgroup of `SL(2, ℤ)`, Mathlib's cusps are the cusp
-  points of its image in `PSL(2, ℝ)`; at level one, `TauCeti.ModularGroup.isCuspPoint_iff_isCusp`.
-* `TauCeti.ModularGroup.cuspOrbitInfty` and `instUniqueCuspOrbit`: the unique modular cusp orbit.
-* `TauCeti.ModularGroup.compactSpace_compactifiedQuotient`: compactness of the level-one
+* {forward}`Subgroup.isCusp_map_mapGL_iff`: for every subgroup of
+  $`\operatorname{SL}(2, \mathbb{Z})`, Mathlib's cusps are the cusp points of its image in
+  $`\operatorname{PSL}(2, \mathbb{R})`; at level one,
+  {forward}`TauCeti.ModularGroup.isCuspPoint_iff_isCusp`.
+* {forward}`TauCeti.ModularGroup.cuspOrbitInfty` and
+  {forward (full := TauCeti.ModularGroup.instUniqueCuspOrbit)}`instUniqueCuspOrbit`: the unique
+  modular cusp orbit.
+* {forward}`TauCeti.ModularGroup.compactSpace_compactifiedQuotient`: compactness of the level-one
   compactified quotient.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, §2.4.
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, §2.4.
 -/
 
 public section
@@ -43,9 +50,10 @@ open scoped MatrixGroups Modular
 
 namespace TauCeti.ModularGroup
 
-/-- **The cusps of `H` in the sense of Mathlib are the cusp points of `X(H)`.** The cusps of the
-image of `H ≤ SL(2, ℤ)` in `GL(2, ℝ)` are the cusp points of its image in `PSL(2, ℝ)`: both are
-the fixed points of the parabolic elements of `H`. -/
+/-- *The cusps of {lean}`H` in the sense of Mathlib are the cusp points of $`X(H)`.* The cusps of
+the image of $`H \le \operatorname{SL}(2, \mathbb{Z})` in $`\operatorname{GL}(2, \mathbb{R})` are
+the cusp points of its image in $`\operatorname{PSL}(2, \mathbb{R})`: both are the fixed points of
+the parabolic elements of {lean}`H`. -/
 theorem _root_.Subgroup.isCusp_map_mapGL_iff (H : Subgroup SL(2, ℤ)) {c : OnePoint ℝ} :
     _root_.IsCusp c H ↔ (H.map sl2zToPSL2R).IsCuspPoint c := by
   have hpar (a : SL(2, ℤ)) :
@@ -65,7 +73,8 @@ theorem _root_.Subgroup.isCusp_map_mapGL_iff (H : Subgroup SL(2, ℤ)) {c : OneP
       mem_stabilizer_iff.mp hc
 
 /-- The projective cusp points of the effective modular group are Mathlib's cusps of
-`SL(2, ℤ)`; in particular, they are the rational projective boundary points. -/
+$`\operatorname{SL}(2, \mathbb{Z})`; in particular, they are the rational projective boundary
+points. -/
 theorem isCuspPoint_iff_isCusp (c : OnePoint ℝ) :
     psl2zToPSL2R.range.IsCuspPoint c ↔ _root_.IsCusp c 𝒮ℒ := by
   rw [← range_sl2zToPSL2R_eq_range_psl2zToPSL2R, MonoidHom.range_eq_map sl2zToPSL2R,

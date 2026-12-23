@@ -17,35 +17,39 @@ import Mathlib.Analysis.Complex.CoveringMap
 import TauCeti.Analysis.Complex.Periodic.Basic
 import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Translation
 import TauCeti.Topology.Homeomorph.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The q-coordinate of a normalized cusp datum
 
-For a cusp datum with scaling `σ` and width `w`, the coordinate is
-`q(z) = exp (2 * π * I * σ(z) / w)`. Its fibres are exactly the orbits of the full cusp
-stabilizer. It therefore identifies the stabilizer quotient of the upper half-plane with the
-punctured unit disc. The forward map is the q-coordinate and the inverse is the orbit of a
-logarithmic lift transported back by `σ⁻¹`.
+For a cusp datum with scaling $`\sigma` and width $`w`, the coordinate is
+$`q(z) = \exp (2 \cdot \pi \cdot I \cdot \sigma(z) / w)`. Its fibres are exactly the orbits of the
+full cusp stabilizer. It therefore identifies the stabilizer quotient of the upper half-plane with
+the punctured unit disc. The forward map is the q-coordinate and the inverse is the orbit of a
+logarithmic lift transported back by $`\sigma^{-1}`.
 
 This uses the translation quotient computed in
-`TauCeti.Analysis.Complex.UpperHalfPlane.Cusp.Coordinate`. No discreteness assumption is needed
-once a normalized cusp datum is given: its primitive-generator condition identifies the full
-stabilizer. The coordinate is holomorphic, with derivative `q * (2 * π * I / w) * σ'(z)`
-(`TauCeti.Subgroup.CuspDatum.hasDerivAt_coordinate`), and scaled horodiscs of positive height
-correspond exactly to smaller punctured discs. This is a local model for cusp charts; embedding
-such a neighbourhood into the full group quotient additionally requires precise invariance of the
-horodisc.
+{module}`TauCeti.Analysis.Complex.UpperHalfPlane.Cusp.Coordinate`. No discreteness assumption is
+needed once a normalized cusp datum is given: its primitive-generator condition identifies the full
+stabilizer. The coordinate is holomorphic, with derivative
+$`q \cdot (2 \cdot \pi \cdot I / w) \cdot \sigma'(z)`
+({forward}`TauCeti.Subgroup.CuspDatum.hasDerivAt_coordinate`), and scaled horodiscs of positive
+height correspond exactly to smaller punctured discs. This is a local model for cusp charts;
+embedding such a neighbourhood into the full group quotient additionally requires precise invariance
+of the horodisc.
 
-The width parameter `q₂(z) = exp (2 * π * I * σ(z) / (2 * w))` of period twice the width is a
-square root of the coordinate (`TauCeti.Subgroup.CuspDatum.sqrtCoordinate_sq`) whose sign the
-generator of the cusp stabilizer changes
-(`TauCeti.Subgroup.CuspDatum.sqrtCoordinate_generator_smul`); it is the parameter in which
-sections of odd weight are expanded at an irregular cusp.
+The width parameter $`q_2(z) = \exp (2 \cdot \pi \cdot I \cdot \sigma(z) / (2 \cdot w))` of period
+twice the width is a square root of the coordinate
+({forward}`TauCeti.Subgroup.CuspDatum.sqrtCoordinate_sq`) whose sign the generator of the cusp
+stabilizer changes ({forward}`TauCeti.Subgroup.CuspDatum.sqrtCoordinate_generator_smul`); it is the
+parameter in which sections of odd weight are expanded at an irregular cusp.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, §2.4.
-* Otto Forster, *Lectures on Riemann Surfaces*, §19.
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, §2.4.
+* Otto Forster, _Lectures on Riemann Surfaces_, §19.
 -/
 
 public noncomputable section
@@ -146,7 +150,7 @@ theorem scaling_smul_generator_zpow (n : ℤ) (z : ℍ) :
   simpa only [Subgroup.smul_def, Subgroup.coe_zpow] using
     smul_zpow_smul D.scaling_mul_generator_mul_inv n z
 
-/-- The exponential `coordinate`, regarded as a map into the punctured unit disc. -/
+/-- The exponential {name}`coordinate`, regarded as a map into the punctured unit disc. -/
 def qCoordinate (z : ℍ) : {q : 𝔻 // q ≠ 0} :=
   ⟨Complex.UnitDisc.mk (coordinate D z) (norm_coordinate_lt_one D z), by
     intro h
@@ -267,8 +271,10 @@ theorem mdifferentiable_qCoordinate :
   exact (mdifferentiable_qParamPuncturedUnitDisc D.width D.width_pos).comp
     ((contMDiff_const_smul (I := 𝓘(ℂ, ℂ)) (n := ∞) D.scaling).mdifferentiable (by simp))
 
-/-- **The derivative of the cusp coordinate**, read on `ℂ` through `UpperHalfPlane.ofComplex`:
-`dq / dτ = q * (2 * π * I / w) * σ'(τ)` for the scaling `σ` and width `w`. -/
+/-- *The derivative of the cusp coordinate*, read on $`\mathbb{C}` through
+{name}`UpperHalfPlane.ofComplex`:
+$`\frac{dq}{d\tau} = q \cdot \frac{2 \pi I}{w} \cdot \sigma'(\tau)` for the scaling {name}`σ` and
+width $`w`. -/
 theorem hasDerivAt_coordinate (D : Γ.CuspDatum) (τ : ℍ) :
     HasDerivAt (fun t : ℂ ↦ coordinate D (ofComplex t))
       (coordinate D τ * (2 * Real.pi * Complex.I / D.width) * smulDeriv D.scaling τ) τ := by
@@ -316,12 +322,13 @@ theorem tendsto_qCoordinate {α : Type*} {l : Filter α} {f : α → ℍ}
   simpa only [Function.comp_def] using
     (tendsto_qParamPuncturedUnitDisc D.width D.width_pos).comp h
 
-/-- **The width parameter of period twice the width** at the cusp of `D`:
-`q₂(τ) = exp (2 * π * I * σ τ / (2 * w))` for the scaling `σ` and width `w` of `D`. Its square
-is the cusp coordinate (`TauCeti.Subgroup.CuspDatum.sqrtCoordinate_sq`), and the generator of
-the cusp stabilizer changes its sign (`TauCeti.Subgroup.CuspDatum.sqrtCoordinate_generator_smul`).
-It is the parameter in which the sections of the automorphy sheaf of odd weight are expanded at
-an irregular cusp. -/
+/-- *The width parameter of period twice the width* at the cusp of {lean}`D`:
+$`q_2(\tau) = \exp(2 \cdot \pi \cdot I \cdot \sigma(\tau) / (2 \cdot w))` for the scaling {name}`σ`
+and width $`w` of {lean}`D`. Its square is the cusp coordinate
+({forward}`TauCeti.Subgroup.CuspDatum.sqrtCoordinate_sq`), and the generator of the cusp stabilizer
+changes its sign ({forward}`TauCeti.Subgroup.CuspDatum.sqrtCoordinate_generator_smul`). It is the
+parameter in which the sections of the automorphy sheaf of odd weight are expanded at an irregular
+cusp. -/
 def sqrtCoordinate (τ : ℍ) : ℂ :=
   Periodic.qParam (2 * D.width) (↑(D.scaling • τ) : ℂ)
 
@@ -334,7 +341,7 @@ theorem sqrtCoordinate_def (τ : ℍ) :
 theorem sqrtCoordinate_ne_zero (τ : ℍ) : sqrtCoordinate D τ ≠ 0 :=
   Periodic.qParam_ne_zero _
 
-/-- The square of the width parameter `q₂` is the cusp coordinate `q`. -/
+/-- The square of the width parameter $`q_2` is the cusp coordinate $`q`. -/
 @[simp]
 theorem sqrtCoordinate_sq (τ : ℍ) : sqrtCoordinate D τ ^ 2 = coordinate D τ := by
   rw [sqrtCoordinate_def, coordinate_apply]

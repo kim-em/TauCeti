@@ -7,19 +7,23 @@ module
 
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Basic
 import TauCeti.Topology.Maps.Proper.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps between compactified Fuchsian quotients
 
-An inclusion of discrete subgroups `Δ ≤ Γ ≤ PSL(2, ℝ)` induces a map from the compactified
-quotient of `Δ` to that of `Γ`. On the coarse quotient it sends the orbit of `z` to its larger
-orbit; at a cusp it sends the orbit of a parabolic fixed point to its larger orbit. The map is
-continuous also at the adjoined cusp points, so compactness of `X(Δ)` descends to `X(Γ)`
-(`Subgroup.compactSpace_compactifiedQuotient_of_le`). When `X(Δ)` is compact, the map
-`Y(Δ) → Y(Γ)` of coarse quotients is then proper, as the restriction of a map of compact
-Hausdorff spaces to a full preimage (`Subgroup.isProperMap_map_of_le`). The construction applies
-to arbitrary subgroup inclusions; finite index is needed only for subsequent finiteness and
-ramification results.
+An inclusion of discrete subgroups $`\Delta \le \Gamma \le \operatorname{PSL}(2, \mathbb{R})`
+induces a map from the compactified quotient of $`\Delta` to that of $`\Gamma`. On the coarse
+quotient it sends the orbit of $`z` to its larger orbit; at a cusp it sends the orbit of a parabolic
+fixed point to its larger orbit. The map is continuous also at the adjoined cusp points, so
+compactness of $`X(\Delta)` descends to $`X(\Gamma)`
+({forward}`Subgroup.compactSpace_compactifiedQuotient_of_le`). When $`X(\Delta)` is compact, the map
+$`Y(\Delta) \to Y(\Gamma)` of coarse quotients is then proper, as the restriction of a map of
+compact Hausdorff spaces to a full preimage ({forward}`Subgroup.isProperMap_map_of_le`). The
+construction applies to arbitrary subgroup inclusions; finite index is needed only for subsequent
+finiteness and ramification results.
 
 Cusp data with the same representative and scaling define the same horodiscs, even when their
 groups have different primitive cusp widths.
@@ -94,7 +98,7 @@ theorem compactifiedQuotientMap_comp_ofQuotient (h : Δ ≤ Γ) :
 
 namespace CompactifiedQuotient
 
-/-- The map induced by `Δ ≤ Γ` sends a cusp neighbourhood into the neighbourhood at the
+/-- The map induced by $`\Delta \le \Gamma` sends a cusp neighbourhood into the neighbourhood at the
 same boundary point and height, when the cusp data use the same scaling. -/
 theorem image_compactifiedQuotientMap_cuspNhd_subset_cuspNhd
     (h : Δ ≤ Γ) (D : Δ.CuspDatum) (E : Γ.CuspDatum)
@@ -153,9 +157,10 @@ theorem continuous_compactifiedQuotientMap [DiscreteTopology Γ] (h : Δ ≤ Γ)
 
 end CompactifiedQuotient
 
-/-- If `Δ ≤ Γ` are discrete projective subgroups and `X(Δ)` is compact, then `X(Γ)` is compact:
-the image of `X(Δ)` under `compactifiedQuotientMap h` is compact, hence closed in the Hausdorff
-space `X(Γ)`, and contains the dense coarse quotient `ofQuotient`. -/
+/-- If $`\Delta \le \Gamma` are discrete projective subgroups and $`X(\Delta)` is compact, then
+$`X(\Gamma)` is compact: the image of $`X(\Delta)` under {lean}`compactifiedQuotientMap h` is
+compact, hence closed in the Hausdorff space $`X(\Gamma)`, and contains the dense coarse quotient
+{name (full := Subgroup.CompactifiedQuotient.ofQuotient)}`ofQuotient`. -/
 theorem compactSpace_compactifiedQuotient_of_le [DiscreteTopology Γ] (h : Δ ≤ Γ)
     [letI : DiscreteTopology Δ := DiscreteTopology.of_subset ‹DiscreteTopology Γ› h;
       CompactSpace Δ.CompactifiedQuotient] :
@@ -173,10 +178,10 @@ theorem compactSpace_compactifiedQuotient_of_le [DiscreteTopology Γ] (h : Δ �
     exact (CompactifiedQuotient.dense_range_ofQuotient.mono hsub).closure_eq
   exact ⟨huniv ▸ hK⟩
 
-/-- **The coarse quotient map is proper.** If `Δ ≤ Γ` are discrete projective subgroups and
-`X(Δ)` is compact, then the map `Y(Δ) → Y(Γ)` of coarse quotients is proper: it is the restriction
-of the map `X(Δ) → X(Γ)` of compact Hausdorff spaces to `Y(Δ)`, which is the preimage of `Y(Γ)`
-since cusps map to cusps. -/
+/-- *The coarse quotient map is proper.* If $`\Delta \le \Gamma` are discrete projective subgroups
+and $`X(\Delta)` is compact, then the map $`Y(\Delta) \to Y(\Gamma)` of coarse quotients is proper:
+it is the restriction of the map $`X(\Delta) \to X(\Gamma)` of compact Hausdorff spaces to
+$`Y(\Delta)`, which is the preimage of $`Y(\Gamma)` since cusps map to cusps. -/
 theorem isProperMap_map_of_le [DiscreteTopology Γ] (h : Δ ≤ Γ)
     [letI : DiscreteTopology Δ := DiscreteTopology.of_subset ‹DiscreteTopology Γ› h;
       CompactSpace Δ.CompactifiedQuotient] :

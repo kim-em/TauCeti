@@ -19,61 +19,70 @@ import TauCeti.Analysis.SpecialFunctions.Complex.Exp.LogDeriv
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.Convex.SimplyConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hadamard factorization at order at most one
 
-An entire function `f` of order at most one with `f 0 ≠ 0` is
-`f s = exp (a + b s) ∏_ρ E₁(s / ρ) ^ m_ρ`, where `E₁ z = (1 - z) exp z` is the genus-one
-elementary factor, the product runs over the support of Mathlib's whole-plane divisor of `f`
-with its values `m_ρ` as multiplicities (`TauCeti.divisorProductOne`), `exp a = f 0` and
-`b = logDeriv f 0`. Consequently, off the zeros,
-`logDeriv f s = b + ∑_ρ m_ρ (1 / (s - ρ) + 1 / ρ)`, absolutely at each point and locally
-uniformly on the complement of the zeros.
+An entire function $`f` of order at most one with $`f 0 \ne 0` is
+$`f(s) = \exp(a + b s) \prod_{\rho} E_1(s / \rho)^{m_{\rho}}`, where $`E_1 z = (1 - z) \exp z` is
+the genus-one elementary factor, the product runs over the support of Mathlib's whole-plane divisor
+of $`f` with its values $`m_{\rho}` as multiplicities ({name}`TauCeti.divisorProductOne`),
+$`\exp(a) = f(0)` and $`b = \operatorname{logDeriv}(f, 0)`. Consequently, off the zeros,
+$`\operatorname{logDeriv}(f, s) = b + \sum_{\rho} m_{\rho} \left(\frac{1}{s - \rho} + \frac{1}{\rho}\right)`,
+absolutely at each point and locally uniformly on the complement of the zeros.
 
 ## Main results
 
-* `TauCeti.OrderLE.exists_eq_cexp_mul_divisorProductOne`,
-  `TauCeti.OrderLE.eq_mul_cexp_logDeriv_mul_divisorProductOne`, and
-  `TauCeti.hadamard_of_orderLE_one`: Hadamard's factorization, with the product as
-  `divisorProductOne f` and as a multipliable product over `ℂ`.
-* `TauCeti.OrderLE.logDeriv_eq_add_tsum`,
-  `TauCeti.OrderLE.summable_norm_divisor_mul_one_div_sub_add_one_div`, and
-  `TauCeti.OrderLE.hasSumLocallyUniformlyOn_logDeriv_sub`: the partial-fraction expansion of
-  the logarithmic derivative; absolute convergence holds at every point for every order below two.
-* `TauCeti.OrderLE.hasSum_iteratedDeriv_logDeriv`: differentiated termwise, for `k ≥ 1`,
-  `(logDeriv f)⁽ᵏ⁾(z) = ∑_ρ m_ρ (-1)^k k! / (z - ρ)^(k + 1)` off the zeros.
-* `TauCeti.OrderLE.summable_divisor_toNat_mul_re_one_div_sub_iff`,
-  `TauCeti.OrderLE.summable_divisor_toNat_mul_re_one_div`,
-  `TauCeti.OrderLE.summable_divisor_toNat_mul_re_one_div_sub`, and
-  `TauCeti.OrderLE.re_logDeriv_eq_add_tsum_add_tsum`: for every order below two, summability of
-  `m_ρ * Re (1 / (z - ρ))` is equivalent to summability of `m_ρ * Re (1 / ρ)` (guaranteed in
-  particular when all zeros lie in a bounded vertical strip `|Re ρ| ≤ B`), splitting
-  `Re (logDeriv f z)` into three terms at order at most one.
+* {forward}`TauCeti.OrderLE.exists_eq_cexp_mul_divisorProductOne`,
+  {forward}`TauCeti.OrderLE.eq_mul_cexp_logDeriv_mul_divisorProductOne`, and
+  {forward}`TauCeti.hadamard_of_orderLE_one`: Hadamard's factorization, with the product as
+  {forward_lean (ns := TauCeti.OrderLE)}`divisorProductOne f` and as a multipliable product over
+  $`\mathbb{C}`.
+* {forward}`TauCeti.OrderLE.logDeriv_eq_add_tsum`,
+  {forward}`TauCeti.OrderLE.summable_norm_divisor_mul_one_div_sub_add_one_div`, and
+  {forward}`TauCeti.OrderLE.hasSumLocallyUniformlyOn_logDeriv_sub`: the partial-fraction expansion
+  of the logarithmic derivative; absolute convergence holds at every point for every order below
+  two.
+* {forward}`TauCeti.OrderLE.hasSum_iteratedDeriv_logDeriv`: differentiated termwise, for $`k \ge 1`,
+  $`(\operatorname{logDeriv} f)^{(k)}(z) = \sum_{\rho} m_{\rho} \frac{(-1)^k k!}{(z - \rho)^{k + 1}}`
+  off the zeros.
+* {forward}`TauCeti.OrderLE.summable_divisor_toNat_mul_re_one_div_sub_iff`,
+  {forward}`TauCeti.OrderLE.summable_divisor_toNat_mul_re_one_div`,
+  {forward}`TauCeti.OrderLE.summable_divisor_toNat_mul_re_one_div_sub`, and
+  {forward}`TauCeti.OrderLE.re_logDeriv_eq_add_tsum_add_tsum`: for every order below two,
+  summability of $`m_{\rho} \cdot \operatorname{Re} (1 / (z - \rho))` is equivalent to summability
+  of $`m_{\rho} \cdot \operatorname{Re} (1 / \rho)` (guaranteed in particular when all zeros lie in
+  a bounded vertical strip $`|\operatorname{Re} \rho| \le B`), splitting
+  $`\operatorname{Re}(\operatorname{logDeriv}(f, z))` into three terms at order at most one.
 
-The examples `exp (c s)` and `1 - s` use `TauCeti.divisorProductOne_cexp_mul` and
-`TauCeti.divisorProductOne_one_sub`.
+The examples $`\exp(c(s))` and $`1 - s` use {name}`TauCeti.divisorProductOne_cexp_mul` and
+{name}`TauCeti.divisorProductOne_one_sub`.
 
 ## Implementation notes
 
-The quotient of `f` by its divisor product is entire and zero-free, hence `exp L` for an entire
-`L` (`TauCeti.exists_differentiableOn_eqOn_mul_exp_of_divisor_eq`); the product converges by
-`TauCeti.OrderLE.summable_divisor_toNat_mul_norm_inv_sq`. Its growth is controlled
-through `L'` rather than through a minimum-modulus estimate for the product. Off the zeros,
-`L' = logDeriv f - logDeriv (divisorProductOne f)`. At a point `z` with `‖z‖ ≥ 1`, Landau's
-local lemma on `closedBall 0 (4 ‖z‖)`
-(`AnalyticOnNhd.norm_logDeriv_sub_finsum_divisor_half_le`), with the order bound
-`‖f‖ = O(exp (‖s‖ ^ (3/2)))`, replaces `logDeriv f z` by the zeros in `closedBall 0 (2 ‖z‖)` up to
-`O(√‖z‖)`. The paired series differs from that finite sum by
-`O(√‖z‖ ∑ m_ρ ‖ρ‖ ^ (-3/2))`, which converges by
-`TauCeti.OrderLE.summable_divisor_mul_norm_rpow`. By continuity the bound `‖L' z‖ = O(√‖z‖)`
-holds at the zeros too. So `L'` is constant by the polynomial Liouville theorem
-(`Differentiable.exists_eq_polynomial_eval_of_isLittleO_pow`), and `L` is affine.
+The quotient of $`f` by its divisor product is entire and zero-free, hence $`\exp L` for an entire
+$`L` ({name}`TauCeti.exists_differentiableOn_eqOn_mul_exp_of_divisor_eq`); the product converges by
+{name}`TauCeti.OrderLE.summable_divisor_toNat_mul_norm_inv_sq`. Its growth is controlled through
+$`L'` rather than through a minimum-modulus estimate for the product. Off the zeros,
+{forward_lean (ns := TauCeti)}`L' = logDeriv f - logDeriv (divisorProductOne f)`. At a point $`z`
+with $`\|z\| \ge 1`, Landau's local lemma on {name}`Metric.closedBall` with center $`0` and radius
+$`4 \|z\|` ({name}`AnalyticOnNhd.norm_logDeriv_sub_finsum_divisor_half_le`), with the order bound
+$`\|f\| = O(\exp (\|s\|^{3/2}))`, replaces $`\operatorname{logDeriv}(f, z)` by the zeros in
+{name}`Metric.closedBall` with center $`0` and radius $`2 \|z\|` up to $`O(\sqrt{\|}z\|)`. The
+paired series differs from that finite sum by
+$`O\left(\sqrt{\|z\|} \sum_{\rho} m_{\rho} \|\rho\|^{-3/2}\right)`, which converges by
+{name}`TauCeti.OrderLE.summable_divisor_mul_norm_rpow`. By continuity the bound
+$`\|L' z\| = O(\sqrt{\|}z\|)` holds at the zeros too. So $`L'` is constant by the polynomial
+Liouville theorem ({name}`Differentiable.exists_eq_polynomial_eval_of_isLittleO_pow`), and $`L` is
+affine.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Chapters 11 and 12.
-* E. C. Titchmarsh, rev. D. R. Heath-Brown, *The Theory of the Riemann Zeta-Function*, 2nd ed.,
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Chapters 11 and 12.
+* E. C. Titchmarsh, rev. D. R. Heath-Brown, _The Theory of the Riemann Zeta-Function_, 2nd ed.,
   §3.9.
 -/
 
@@ -86,8 +95,8 @@ namespace TauCeti
 
 variable {f : ℂ → ℂ}
 
-/-- A paired term, less its near part when `ρ` is close to the origin, is bounded by
-`2 √‖z‖ m ‖ρ‖ ^ (-3/2)`. -/
+/-- A paired term, less its near part when {lean}`ρ` is close to the origin, is bounded by
+$`2 \sqrt{\|}z\| m \|\rho\|^{-3/2}`. -/
 private theorem norm_pair_sub_near_le {z ρ : ℂ} (hρ : ρ ≠ 0) (hzρ : z ≠ ρ) (m : ℕ) :
     ‖(m : ℂ) * (1 / (z - ρ) + 1 / ρ) -
         (if ‖ρ‖ ≤ 2 * ‖z‖ then (m : ℂ) / (z - ρ) else 0)‖ ≤
@@ -128,8 +137,9 @@ private theorem norm_pair_sub_near_le {z ρ : ℂ} (hρ : ρ ≠ 0) (hzρ : z �
           exact div_le_one_of_le₀ htu hu0.le
       _ = _ := mul_one _
 
-/-- The local zero sum of Landau's lemma on `closedBall 0 (2 ‖z‖)` differs from the paired
-divisor series at `z` by at most `2 √‖z‖ ∑ m_ρ ‖ρ‖ ^ (-3/2)`. -/
+/-- The local zero sum of Landau's lemma on {name}`Metric.closedBall` with center $`0` and radius
+$`2 \|z\|` differs from the paired divisor series at {lean}`z` by at most
+$`2 \sqrt{\|z\|} \sum_{\rho} m_{\rho} \|\rho\|^{-3/2}`. -/
 private theorem norm_finsum_sub_tsum_le (hf : Differentiable ℂ f) (hf0 : f 0 ≠ 0)
     (hsum : Summable (fun ρ : (MeromorphicOn.divisor f Set.univ).support ↦
       ((MeromorphicOn.divisor f Set.univ ρ).toNat : ℝ) * ‖(ρ : ℂ)⁻¹‖ ^ 2))
@@ -190,8 +200,8 @@ private theorem norm_finsum_sub_tsum_le (hf : Differentiable ℂ f) (hf0 : f 0 �
   rw [hc]
   exact norm_pair_sub_near_le hρ0 hzρ _
 
-/-- The bound of Landau's local lemma on `closedBall 0 (4 r)`, for an entire function bounded by
-`K exp ((4 r) ^ (3/2)) |f 0|` there, is `O(√r)` once `r ≥ 1`. -/
+/-- The bound of Landau's local lemma on {lean}`closedBall (0 : ℂ) (4 * r)`, for an entire function
+bounded by $`K \exp ((4 r)^{3/2}) |f 0|` there, is $`O(\sqrt{r})` once $`r \ge 1`. -/
 private theorem landau_bound_le_mul_sqrt {K r : ℝ} (hK : 0 ≤ Real.log K) (hr : 1 ≤ r) :
     48 / (4 * r) * (Real.log K + 8 * r * √r) ≤ (12 * Real.log K + 96) * √r := by
   have hr0 : 0 < r := by linarith
@@ -224,8 +234,9 @@ private theorem landau_exponential_bound_le_mul_sqrt {K r : ℝ}
   exact landau_bound_le_mul_sqrt hK hr
 
 /-- Off the zeros and away from the origin, the logarithmic derivatives of an entire function of
-order at most one and of its genus-one divisor product differ by `O(√‖z‖)`. This is the
-quotient-growth estimate, proved from Landau's local lemma on `closedBall 0 (4 ‖z‖)`. -/
+order at most one and of its genus-one divisor product differ by $`O(\sqrt{\|}z\|)`. This is the
+quotient-growth estimate, proved from Landau's local lemma on {name}`Metric.closedBall` with center
+$`0` and radius $`4 \|z\|`. -/
 private theorem OrderLE.exists_norm_logDeriv_sub_logDeriv_divisorProductOne_le
     (h : OrderLE f 1) (hf : Differentiable ℂ f) (hf0 : f 0 ≠ 0) :
     ∃ C R₀ : ℝ, ∀ z, R₀ ≤ ‖z‖ → f z ≠ 0 →
@@ -301,9 +312,9 @@ private theorem OrderLE.isBigO_logDeriv_cofactor (h : OrderLE f 1) (hf : Differe
   rw [Real.norm_of_nonneg (Real.sqrt_nonneg _)]
   exact hbound z hz
 
-/-- **Hadamard factorization at order at most one.** An entire function `f` of order at most one
-with `f 0 ≠ 0` is `exp (a + b z)` times the genus-one product over its zeros, with
-`exp a = f 0` and `b = logDeriv f 0`. -/
+/-- *Hadamard factorization at order at most one.* An entire function {lean}`f` of order at most one
+with {lean}`f 0 ≠ 0` is $`\exp(a + b(z))` times the genus-one product over its zeros, with
+$`\exp(a) = f(0)` and $`b = \operatorname{logDeriv}(f, 0)`. -/
 theorem OrderLE.exists_eq_cexp_mul_divisorProductOne (h : OrderLE f 1) (hf : Differentiable ℂ f)
     (hf0 : f 0 ≠ 0) :
     ∃ a : ℂ, exp a = f 0 ∧ ∀ z, f z = exp (a + logDeriv f 0 * z) * divisorProductOne f z := by
@@ -346,18 +357,18 @@ theorem OrderLE.exists_eq_cexp_mul_divisorProductOne (h : OrderLE f 1) (hf : Dif
         (fun q ↦ (fderiv_apply_one_eq_deriv (f := L) (x := q)).trans (hconst q)) 0 z
     rw [hLz, hb, mul_comm, mul_comm z]
 
-/-- **Hadamard factorization at order at most one**, with explicit leading constant `f 0`:
-`f z = f 0 * exp (logDeriv f 0 * z) * divisorProductOne f z`. -/
+/-- *Hadamard factorization at order at most one*, with explicit leading constant {lean}`f 0`:
+{lean}`f z = f 0 * exp (logDeriv f 0 * z) * divisorProductOne f z`. -/
 theorem OrderLE.eq_mul_cexp_logDeriv_mul_divisorProductOne (h : OrderLE f 1)
     (hf : Differentiable ℂ f) (hf0 : f 0 ≠ 0) (z : ℂ) :
     f z = f 0 * exp (logDeriv f 0 * z) * divisorProductOne f z := by
   obtain ⟨a, ha, hfa⟩ := h.exists_eq_cexp_mul_divisorProductOne hf hf0
   rw [hfa z, exp_add, ha]
 
-/-- **Hadamard's theorem at order at most one**, with the product taken over all of `ℂ`: for
-every `s` the family `ρ ↦ E₁(ρ⁻¹ s) ^ m_ρ` over `ℂ` is multipliable and
-`f s = exp (a + b s) ∏' ρ, E₁(ρ⁻¹ s) ^ m_ρ`, where `m_ρ` is the divisor of `f`,
-`exp a = f 0` and `b = logDeriv f 0`. -/
+/-- *Hadamard's theorem at order at most one*, with the product taken over all of $`\mathbb{C}`: for
+every $`s` the family $`\rho \mapsto E_1(\rho^{-1} s)^m_{\rho}` over $`\mathbb{C}` is multipliable
+and $`f(s) = \exp(a + b s) \prod_{\rho} E_1(\rho^{-1} s)^{m_{\rho}}`, where $`m_{\rho}` is the
+divisor of {lean}`f`, $`\exp(a) = f(0)` and $`b = \operatorname{logDeriv}(f, 0)`. -/
 theorem hadamard_of_orderLE_one (h : OrderLE f 1) (hf : Differentiable ℂ f) (hf0 : f 0 ≠ 0) :
     ∃ a b : ℂ, exp a = f 0 ∧ b = logDeriv f 0 ∧ ∀ s : ℂ,
       Multipliable (fun ρ : ℂ ↦
@@ -370,7 +381,8 @@ theorem hadamard_of_orderLE_one (h : OrderLE f 1) (hf : Differentiable ℂ f) (h
   rw [hfa s, divisorProductOne_eq_tprod]
 
 /-- Off its zeros, the logarithmic derivative of an entire function of order at most one with
-`f 0 ≠ 0` is its value at the origin plus the logarithmic derivative of the genus-one product. -/
+{lean}`f 0 ≠ 0` is its value at the origin plus the logarithmic derivative of the genus-one product.
+-/
 theorem OrderLE.logDeriv_eq_add_logDeriv_divisorProductOne (h : OrderLE f 1)
     (hf : Differentiable ℂ f) (hf0 : f 0 ≠ 0) {z : ℂ} (hz : f z ≠ 0) :
     logDeriv f z = logDeriv f 0 + logDeriv (divisorProductOne f) z := by
@@ -381,9 +393,10 @@ theorem OrderLE.logDeriv_eq_add_logDeriv_divisorProductOne (h : OrderLE f 1)
   rw [logDeriv_cexp_mul hPz ((differentiable_divisorProductOne hsum) z) (by fun_prop)]
   simp
 
-/-- **Partial fractions for the logarithmic derivative.** Off its zeros, an entire function of
-order at most one with `f 0 ≠ 0` satisfies
-`logDeriv f z = logDeriv f 0 + ∑' ρ, m_ρ (1 / (z - ρ) + 1 / ρ)`. -/
+/-- *Partial fractions for the logarithmic derivative.* Off its zeros, an entire function of order
+at most one with {lean}`f 0 ≠ 0` satisfies
+$`\operatorname{logDeriv}(f, z) = \operatorname{logDeriv}(f, 0) + \sum_{\rho} m_{\rho} \left(\frac{1}{z - \rho} + \frac{1}{\rho}\right)`.
+-/
 theorem OrderLE.logDeriv_eq_add_tsum (h : OrderLE f 1) (hf : Differentiable ℂ f)
     (hf0 : f 0 ≠ 0) {z : ℂ} (hz : f z ≠ 0) :
     logDeriv f z = logDeriv f 0 + ∑' ρ : (MeromorphicOn.divisor f Set.univ).support,
@@ -395,7 +408,7 @@ theorem OrderLE.logDeriv_eq_add_tsum (h : OrderLE f 1) (hf : Differentiable ℂ 
       ((hf.analyticAt _).notMem_divisor_support_of_ne_zero hz)]
 
 /-- The partial-fraction series of an entire function of order less than two converges absolutely
-at every point, using total division at `ρ = 0` and `ρ = z`. -/
+at every point, using total division at $`\rho = 0` and $`\rho = z`. -/
 theorem OrderLE.summable_norm_divisor_mul_one_div_sub_add_one_div {A : ℝ} (h : OrderLE f A)
     (hf : Differentiable ℂ f) (hA : A < 2) (z : ℂ) :
     Summable (fun ρ : (MeromorphicOn.divisor f Set.univ).support ↦
@@ -404,7 +417,7 @@ theorem OrderLE.summable_norm_divisor_mul_one_div_sub_add_one_div {A : ℝ} (h :
     (h.summable_divisor_toNat_mul_norm_inv_sq hf hA) z
 
 /-- The partial-fraction series of an entire function of order at most one converges locally
-uniformly off its zeros to `logDeriv f - logDeriv f 0`. -/
+uniformly off its zeros to $`\operatorname{logDeriv}(f) - \operatorname{logDeriv}(f, 0)`. -/
 theorem OrderLE.hasSumLocallyUniformlyOn_logDeriv_sub (h : OrderLE f 1)
     (hf : Differentiable ℂ f) (hf0 : f 0 ≠ 0) :
     HasSumLocallyUniformlyOn
@@ -423,8 +436,8 @@ theorem OrderLE.hasSumLocallyUniformlyOn_logDeriv_sub (h : OrderLE f 1)
     ((divisorProductOne_eq_zero_iff hf hf0 hsum z).mpr hfz)
   rw [h.logDeriv_eq_add_logDeriv_divisorProductOne hf hf0 hfz, add_sub_cancel_left]
 
-/-- The `k`-th derivative, `k ≥ 1`, of a partial-fraction term `c (1 / (z - ρ) + 1 / ρ)` is
-`c (-1)^k k! / (z - ρ)^(k + 1)`. -/
+/-- The {lean}`k`-th derivative, $`k \ge 1`, of a partial-fraction term
+$`c (1 / (z - \rho) + 1 / \rho)` is $`c (-1)^k k! / (z - \rho)^{k + 1}`. -/
 private theorem iteratedDeriv_mul_one_div_sub_add_one_div {k : ℕ} (hk : 1 ≤ k) (c ρ z : ℂ) :
     iteratedDeriv k (fun w ↦ c * (1 / (w - ρ) + 1 / ρ)) z =
       c * ((-1) ^ k * k.factorial / (z - ρ) ^ (k + 1)) := by
@@ -435,10 +448,11 @@ private theorem iteratedDeriv_mul_one_div_sub_add_one_div {k : ℕ} (hk : 1 ≤ 
     TauCeti.iteratedDeriv_const_div_sub]
   ring
 
-/-- **Higher derivatives of the logarithmic derivative.** For an entire function `f` of order at
-most one with `f 0 ≠ 0`, at every point `z` off its zeros and for every `k ≥ 1`, the `k`-th
-derivative of `logDeriv f` is the sum over the zeros
-`(logDeriv f)⁽ᵏ⁾(z) = ∑_ρ m_ρ (-1)^k k! / (z - ρ)^(k + 1)`. -/
+/-- *Higher derivatives of the logarithmic derivative.* For an entire function {lean}`f` of order at
+most one with {lean}`f 0 ≠ 0`, at every point {lean}`z` off its zeros and for every $`k \ge 1`, the
+{lean}`k`-th derivative of {lean}`logDeriv f` is the sum over the zeros
+$`(\operatorname{logDeriv} f)^{(k)}(z) = \sum_{\rho} m_{\rho} \frac{(-1)^k k!}{(z - \rho)^{k + 1}}`.
+-/
 theorem OrderLE.hasSum_iteratedDeriv_logDeriv (h : OrderLE f 1) (hf : Differentiable ℂ f)
     (hf0 : f 0 ≠ 0) {k : ℕ} (hk : 1 ≤ k) {z : ℂ} (hz : f z ≠ 0) :
     HasSum (fun ρ : (MeromorphicOn.divisor f Set.univ).support ↦
@@ -474,9 +488,10 @@ theorem OrderLE.hasSum_iteratedDeriv_logDeriv (h : OrderLE f 1) (hf : Differenti
 
 /-! ### Vertical-strip zero location and real-part unpairing -/
 
-/-- For an entire function `f` of order less than two and every `z : ℂ`, the unsubtracted
-real-part series `ρ ↦ m_ρ * Re (1 / (z - ρ))` is summable on the divisor support if and only if
-`ρ ↦ m_ρ * Re (1 / ρ)` is summable. -/
+/-- For an entire function {lean}`f` of order less than two and every $`z : \mathbb{C}`, the
+unsubtracted real-part series $`\rho \mapsto m_{\rho} \cdot \operatorname{Re} (1 / (z - \rho))` is
+summable on the divisor support if and only if
+$`\rho \mapsto m_{\rho} \cdot \operatorname{Re} (1 / \rho)` is summable. -/
 theorem OrderLE.summable_divisor_toNat_mul_re_one_div_sub_iff {A : ℝ} (h : OrderLE f A)
     (hf : Differentiable ℂ f) (hA : A < 2) (z : ℂ) :
     Summable (fun ρ : (MeromorphicOn.divisor f Set.univ).support ↦
@@ -486,8 +501,9 @@ theorem OrderLE.summable_divisor_toNat_mul_re_one_div_sub_iff {A : ℝ} (h : Ord
   TauCeti.summable_divisor_toNat_mul_re_one_div_sub_iff
     (h.summable_divisor_toNat_mul_norm_inv_sq hf hA) z
 
-/-- For an entire function `f` of order less than two whose zeros have bounded real part
-(`|ρ.re| ≤ B`), the real-part series `ρ ↦ m_ρ * Re (1 / ρ)` is summable on the divisor support. -/
+/-- For an entire function {lean}`f` of order less than two whose zeros have bounded real part
+($`|\operatorname{Re} \rho| \le B`), the real-part series
+$`\rho \mapsto m_{\rho} \cdot \operatorname{Re} (1 / \rho)` is summable on the divisor support. -/
 theorem OrderLE.summable_divisor_toNat_mul_re_one_div {A : ℝ} (h : OrderLE f A)
     (hf : Differentiable ℂ f) (hA : A < 2) {B : ℝ} (hre : ∀ ρ : ℂ, f ρ = 0 → |ρ.re| ≤ B) :
     Summable (fun ρ : (MeromorphicOn.divisor f Set.univ).support ↦
@@ -496,9 +512,10 @@ theorem OrderLE.summable_divisor_toNat_mul_re_one_div {A : ℝ} (h : OrderLE f A
     (h.summable_divisor_toNat_mul_norm_inv_sq hf hA)
     fun ρ hρ ↦ hre ρ ((hf.analyticAt ρ).apply_eq_zero_of_divisor_ne_zero hρ.ne')
 
-/-- For an entire function `f` of order less than two whose zeros have bounded real part
-(`|ρ.re| ≤ B`), the unsubtracted real-part series `ρ ↦ m_ρ * Re (1 / (z - ρ))` is summable on the
-divisor support for every `z : ℂ`. -/
+/-- For an entire function {lean}`f` of order less than two whose zeros have bounded real part
+($`|\operatorname{Re} \rho| \le B`), the unsubtracted real-part series
+$`\rho \mapsto m_{\rho} \cdot \operatorname{Re} (1 / (z - \rho))` is summable on the divisor support
+for every $`z : \mathbb{C}`. -/
 theorem OrderLE.summable_divisor_toNat_mul_re_one_div_sub {A : ℝ} (h : OrderLE f A)
     (hf : Differentiable ℂ f) (hA : A < 2) {B : ℝ} (hre : ∀ ρ : ℂ, f ρ = 0 → |ρ.re| ≤ B)
     (z : ℂ) :
@@ -507,10 +524,11 @@ theorem OrderLE.summable_divisor_toNat_mul_re_one_div_sub {A : ℝ} (h : OrderLE
   (h.summable_divisor_toNat_mul_re_one_div_sub_iff hf hA z).mpr
     (h.summable_divisor_toNat_mul_re_one_div hf hA hre)
 
-/-- Off the zeros of an entire function `f` of order at most one with `f 0 ≠ 0`, whenever
-`ρ ↦ m_ρ * Re (1 / ρ)` is summable on the divisor support, the real part of `logDeriv f z` splits
-into the separately convergent sum
-`Re (logDeriv f 0) + ∑' ρ, m_ρ * Re (1 / (z - ρ)) + ∑' ρ, m_ρ * Re (1 / ρ)`. -/
+/-- Off the zeros of an entire function {lean}`f` of order at most one with {lean}`f 0 ≠ 0`,
+whenever $`\rho \mapsto m_{\rho} \cdot \operatorname{Re} (1 / \rho)` is summable on the divisor
+support, the real part of {lean}`logDeriv f z` splits into the separately convergent sum
+$`\operatorname{Re}(\operatorname{logDeriv}(f, 0)) + \sum_{\rho} m_{\rho} \cdot \operatorname{Re}(1 / (z - \rho)) + \sum_{\rho} m_{\rho} \cdot \operatorname{Re}(1 / \rho)`.
+-/
 theorem OrderLE.re_logDeriv_eq_add_tsum_add_tsum (h : OrderLE f 1) (hf : Differentiable ℂ f)
     (hf0 : f 0 ≠ 0)
     (hinv : Summable (fun ρ : (MeromorphicOn.divisor f Set.univ).support ↦

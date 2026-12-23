@@ -9,19 +9,22 @@ public import TauCeti.Analysis.Complex.RiemannSurface.BelyiPair.Basic
 
 import TauCeti.Analysis.Complex.RiemannSurface.Branch.FiberCount
 import TauCeti.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Marked-fibre counting for analytic Belyi pairs
 
 Counts the points of `P.X` over `{0, 1, ∞}` in terms of the degree, the ramification degree,
-and the three individual fibres over `0`, `1` and `∞`.
+and the three individual fibres over $`0`, $`1` and $`\infty`.
 
 ## Main results
 
-* `TauCeti.AnalyticBelyiPair.ncard_preimage_marked_add_ramificationDegree_β`:
+* {forward}`TauCeti.AnalyticBelyiPair.ncard_preimage_marked_add_ramificationDegree_β`:
   `(P.β ⁻¹' marked).ncard + ramificationDegree P.β = 3 * degree P.β`.
-* `TauCeti.AnalyticBelyiPair.ncard_preimage_marked`: splits `(P.β ⁻¹' marked).ncard` into the
-  fibres over `0`, `1` and `∞`.
+* {forward}`TauCeti.AnalyticBelyiPair.ncard_preimage_marked`: splits `(P.β ⁻¹' marked).ncard` into
+  the fibres over $`0`, $`1` and $`\infty`.
 
 ## References
 
@@ -37,13 +40,15 @@ open OnePoint RiemannSurface ThricePuncturedSphere
 
 universe u
 
-/-- Over `marked`, `(P.β ⁻¹' marked).ncard + ramificationDegree P.β = 3 * degree P.β`. -/
+/-- Over {name}`marked`, {lean}`(P.β ⁻¹' marked).ncard + ramificationDegree P.β = 3 * degree P.β`.
+-/
 theorem ncard_preimage_marked_add_ramificationDegree_β (P : AnalyticBelyiPair.{u}) :
     (P.β ⁻¹' marked).ncard + ramificationDegree P.β = 3 * degree P.β := by
   rw [P.β.ncard_preimage_add_ramificationDegree finite_marked P.branchValues_subset,
     ncard_marked, mul_comm]
 
-/-- The preimage of `marked` splits into the three disjoint fibres over `0`, `1` and `∞`. -/
+/-- The preimage of {name}`marked` splits into the three disjoint fibres over $`0`, $`1` and
+$`\infty`. -/
 theorem ncard_preimage_marked (P : AnalyticBelyiPair.{u}) :
     (P.β ⁻¹' marked).ncard = (P.β ⁻¹' {((0 : ℂ) : OnePoint ℂ)}).ncard +
       (P.β ⁻¹' {((1 : ℂ) : OnePoint ℂ)}).ncard + (P.β ⁻¹' {(∞ : OnePoint ℂ)}).ncard := by

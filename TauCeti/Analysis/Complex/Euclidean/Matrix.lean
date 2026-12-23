@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Complex.Euclidean.Space
 public import TauCeti.LinearAlgebra.Matrix.Realify
 
+set_option doc.verso true
+
 /-!
 # Complex matrix maps in real Euclidean coordinates
 
@@ -35,9 +37,9 @@ theorem complexToRealEuclidean_mulVec (L : Matrix κ ι ℂ) (z : ι → ℂ) :
       Finset.sum_add_distrib, sub_eq_add_neg, add_comm]
 
 omit [DecidableEq ι] in
-/-- `TauCeti.complexToRealEuclidean_mulVec` with plain functions `ι ⊕ ι → ℝ` as real
-coordinates: the real and imaginary blocks of a complex matrix-vector product are the action of
-the realified matrix on the blocks of the vector. -/
+/-- {name}`TauCeti.complexToRealEuclidean_mulVec` with plain functions
+$`\iota \oplus \iota \to \mathbb{R}` as real coordinates: the real and imaginary blocks of a complex
+matrix-vector product are the action of the realified matrix on the blocks of the vector. -/
 theorem complexToRealPi_mulVec (L : Matrix κ ι ℂ) (z : ι → ℂ) :
     complexToRealPi κ (L *ᵥ z) = L.realify *ᵥ complexToRealPi ι z := by
   classical

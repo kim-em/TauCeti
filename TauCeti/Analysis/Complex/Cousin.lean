@@ -12,41 +12,44 @@ import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import TauCeti.Analysis.Complex.Wirtinger.DolbeaultLemma
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 import TauCeti.Geometry.Manifold.PartitionOfUnity.CechSplitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The additive Cousin problem on open subsets of the plane
 
-Let `U i` be open subsets of `ℂ`, indexed by an arbitrary type, and let `c i j` be holomorphic on
-`U i ∩ U j` with values in a complex Banach space, satisfying the additive cocycle relation
-`c i j + c j k + c k i = 0` on `U i ∩ U j ∩ U k`. Then there are functions `b i`, holomorphic on
-`U i`, with `b i - b j = c i j` on `U i ∩ U j`
-(`TauCeti.exists_differentiableOn_sub_eq_of_cocycle`). Any two such families differ by one
-function holomorphic on the union of the `U i`
-(`TauCeti.exists_differentiableOn_eqOn_sub_of_sub_eq`). Neither local finiteness nor
+Let $`U i` be open subsets of $`\mathbb{C}`, indexed by an arbitrary type, and let $`c i j` be
+holomorphic on $`U i \cap U j` with values in a complex Banach space, satisfying the additive
+cocycle relation $`c i j + c j k + c k i = 0` on $`U i \cap U j \cap U k`. Then there are functions
+$`b i`, holomorphic on $`U i`, with $`b i - b j = c i j` on $`U i \cap U j`
+({forward}`TauCeti.exists_differentiableOn_sub_eq_of_cocycle`). Any two such families differ by one
+function holomorphic on the union of the $`U i`
+({forward}`TauCeti.exists_differentiableOn_eqOn_sub_of_sub_eq`). Neither local finiteness nor
 countability of the cover is assumed, and the union may be empty or disconnected.
 
 In the language of sheaf cohomology, the first Čech cohomology of the sheaf of holomorphic
 functions vanishes for every open cover of every open subset of the plane.
 
-The proof has two steps. First the cocycle splits smoothly: on the open subset `Ω = ⋃ i, U i`,
-viewed as a smooth manifold, a smooth partition of unity `ρ` subordinate to the cover gives
-smooth `g i` on `U i` with `c i j = g j - g i`
-(`TauCeti.exists_contMDiffOn_eq_smul_sub_of_cocycle`). The differences `g i - g j` are
-holomorphic, so the `\bar∂ (g i)` agree on overlaps, and the Dolbeault lemma on `Ω` produces one
-smooth `f` with every `f - g i` holomorphic on `U i`
-(`IsOpen.exists_contDiffOn_differentiableOn_sub`). Then `b i = f - g i` solves the problem.
+The proof has two steps. First the cocycle splits smoothly: on the open subset
+$`\Omega = \bigcup i, U i`, viewed as a smooth manifold, a smooth partition of unity $`\rho`
+subordinate to the cover gives smooth $`g i` on $`U i` with $`c i j = g j - g i`
+({name}`TauCeti.exists_contMDiffOn_eq_smul_sub_of_cocycle`). The differences $`g i - g j` are
+holomorphic, so the $`\bar\partial(g i)` agree on overlaps, and the Dolbeault lemma on $`\Omega`
+produces one smooth $`f` with every $`f - g i` holomorphic on $`U i`
+({name}`IsOpen.exists_contDiffOn_differentiableOn_sub`). Then $`b i = f - g i` solves the problem.
 
 ## Main results
 
-* `TauCeti.exists_differentiableOn_sub_eq_of_cocycle`: the additive Cousin problem is solvable for
-  every open cover of an open subset of `ℂ`.
-* `TauCeti.exists_differentiableOn_eqOn_sub_of_sub_eq`: two solutions differ by a function
+* {forward}`TauCeti.exists_differentiableOn_sub_eq_of_cocycle`: the additive Cousin problem is
+  solvable for every open cover of an open subset of $`\mathbb{C}`.
+* {forward}`TauCeti.exists_differentiableOn_eqOn_sub_of_sub_eq`: two solutions differ by a function
   holomorphic on the union of the cover.
 
 ## References
 
-* A. Rainer, *Advanced Complex Analysis*, Proposition 12.3 and Theorem 12.4.
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
+* A. Rainer, _Advanced Complex Analysis_, Proposition 12.3 and Theorem 12.4.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed.,
   North-Holland, 1990, Theorem 1.4.5.
 -/
 
@@ -59,9 +62,9 @@ namespace TauCeti
 
 variable {ι : Type*} {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W] {U : ι → Set ℂ}
 
-/-- **Uniqueness in the additive Cousin problem.** Let `b i` and `b' i` be holomorphic on open
-sets `U i ⊆ ℂ` with `b i - b j = b' i - b' j` on every `U i ∩ U j`. Then there is one function
-`h`, holomorphic on `⋃ i, U i`, with `b i - b' i = h` on each `U i`. -/
+/-- *Uniqueness in the additive Cousin problem.* Let $`b i` and $`b' i` be holomorphic on open sets
+$`U i \subseteq \mathbb{C}` with $`b i - b j = b' i - b' j` on every $`U i \cap U j`. Then there is
+one function $`h`, holomorphic on {lean}`⋃ i, U i`, with $`b i - b' i = h` on each $`U i`. -/
 theorem exists_differentiableOn_eqOn_sub_of_sub_eq (hU : ∀ i, IsOpen (U i)) {b b' : ι → ℂ → W}
     (hb : ∀ i, DifferentiableOn ℂ (b i) (U i)) (hb' : ∀ i, DifferentiableOn ℂ (b' i) (U i))
     (hbb' : ∀ i j, ∀ z ∈ U i ∩ U j, b i z - b j z = b' i z - b' j z) :
@@ -78,11 +81,11 @@ theorem exists_differentiableOn_eqOn_sub_of_sub_eq (hU : ∀ i, IsOpen (U i)) {b
 
 variable [CompleteSpace W]
 
-/-- **The additive Cousin problem on an open subset of the plane.** Let `U i` be open subsets of
-`ℂ`, indexed by an arbitrary type, and let `c i j` be holomorphic on `U i ∩ U j`, with
-`c i j + c j k + c k i = 0` on `U i ∩ U j ∩ U k`. Then there are functions `b i`, holomorphic on
-`U i`, with `b i - b j = c i j` on `U i ∩ U j`. The cover need not be locally finite or
-countable. -/
+/-- *The additive Cousin problem on an open subset of the plane.* Let $`U i` be open subsets of
+$`\mathbb{C}`, indexed by an arbitrary type, and let $`c i j` be holomorphic on $`U i \cap U j`,
+with $`c i j + c j k + c k i = 0` on $`U i \cap U j \cap U k`. Then there are functions $`b i`,
+holomorphic on $`U i`, with $`b i - b j = c i j` on $`U i \cap U j`. The cover need not be locally
+finite or countable. -/
 theorem exists_differentiableOn_sub_eq_of_cocycle (hU : ∀ i, IsOpen (U i)) {c : ι → ι → ℂ → W}
     (hc : ∀ i j, DifferentiableOn ℂ (c i j) (U i ∩ U j))
     (hcocycle : ∀ i j k, ∀ z ∈ U i ∩ U j ∩ U k, c i j z + c j k z + c k i z = 0) :

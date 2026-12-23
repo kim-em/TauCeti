@@ -9,26 +9,31 @@ public import TauCeti.Analysis.Complex.Fuchsian.Compactification.LevelOne
 public import TauCeti.Analysis.Complex.Fuchsian.Cusp.Finite
 public import TauCeti.Analysis.Complex.Fuchsian.Cusp.FiniteIndex
 import TauCeti.Analysis.Complex.Fuchsian.DirichletDomain.Cofinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-index modular groups as cofinite Fuchsian groups
 
-Every finite-index subgroup of `SL(2, ℤ)` gives a cofinite subgroup of `PSL(2, ℝ)`.
-Its parabolic fixed points are exactly the rational boundary points: equivalently, the
-orbit of infinity under the full modular group, so they are dense in the boundary. The subgroup
-can split this one modular orbit into several cusp orbits: every cusp orbit is that of `γ • ∞` for
-some `γ ∈ SL(2, ℤ)`, and two such orbits agree exactly when `γ⁻¹ h γ'` fixes `∞` for some `h` in
-the subgroup. These facts allow the compactified Fuchsian quotient and its cusp charts to be used
-for congruence modular curves, and reduce counting cusps to arithmetic in `SL(2, ℤ)`; in
-particular there are finitely many cusp orbits.
+Every finite-index subgroup of $`\operatorname{SL}(2, \mathbb{Z})` gives a cofinite subgroup of
+$`\operatorname{PSL}(2, \mathbb{R})`. Its parabolic fixed points are exactly the rational boundary
+points: equivalently, the orbit of infinity under the full modular group, so they are dense in the
+boundary. The subgroup can split this one modular orbit into several cusp orbits: every cusp orbit
+is that of $`\gamma \cdot \infty` for some $`\gamma \in \operatorname{SL}(2, \mathbb{Z})`, and two
+such orbits agree exactly when $`\gamma^{-1} h \gamma'` fixes $`\infty` for some $`h` in the
+subgroup. These facts allow the compactified Fuchsian quotient and its cusp charts to be used for
+congruence modular curves, and reduce counting cusps to arithmetic in
+$`\operatorname{SL}(2, \mathbb{Z})`; in particular there are finitely many cusp orbits.
 
-The same criterion describes Mathlib's cusp orbits `CuspOrbits` of the image of the subgroup in
-`GL(2, ℝ)`, so these are in canonical bijection with the cusp orbits of its image in `PSL(2, ℝ)`
-(`Subgroup.cuspOrbitsEquivCuspOrbit`): results about either notion of cusp transfer to the other.
+The same criterion describes Mathlib's cusp orbits {name}`CuspOrbits` of the image of the subgroup
+in $`\operatorname{GL}(2, \mathbb{R})`, so these are in canonical bijection with the cusp orbits of
+its image in $`\operatorname{PSL}(2, \mathbb{R})` ({forward}`Subgroup.cuspOrbitsEquivCuspOrbit`):
+results about either notion of cusp transfer to the other.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, §§2.3–2.4.
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, §§2.3–2.4.
 -/
 
 public noncomputable section
@@ -40,8 +45,9 @@ namespace Subgroup
 
 variable (H : Subgroup SL(2, ℤ)) [H.FiniteIndex]
 
-/-- A finite-index subgroup of `SL(2, ℤ)` has cofinite effective image in `PSL(2, ℝ)`.
-This formulation applies directly to `Γ(N)`, `Γ₀(N)`, and `Γ₁(N)`. -/
+/-- A finite-index subgroup of $`\operatorname{SL}(2, \mathbb{Z})` has cofinite effective image in
+$`\operatorname{PSL}(2, \mathbb{R})`. This formulation applies directly to $`\Gamma(N)`,
+$`\Gamma_0(N)`, and $`\Gamma_1(N)`. -/
 theorem isCofinite_map_sl2zToPSL2R :
     (H.map sl2zToPSL2R).IsCofinite := by
   apply (Subgroup.isCofinite_iff_isCofinite_and_finiteIndex
@@ -68,8 +74,8 @@ theorem isCuspPoint_map_sl2zToPSL2R_iff_orbit_infty (c : OnePoint ℝ) :
     rw [← hg]
     exact TauCeti.ModularGroup.isCuspPoint_infty.smul g
 
-/-- The cusp points of a finite-index subgroup of `SL(2, ℤ)` are exactly the image of
-`ℙ¹(ℚ)` in the real projective boundary. -/
+/-- The cusp points of a finite-index subgroup of $`\operatorname{SL}(2, \mathbb{Z})` are exactly
+the image of $`\mathbb{P}^1(\mathbb{Q})` in the real projective boundary. -/
 theorem isCuspPoint_map_sl2zToPSL2R_iff_rat (c : OnePoint ℝ) :
     (H.map sl2zToPSL2R).IsCuspPoint c ↔
       c ∈ Set.range (OnePoint.map Rat.cast) :=
@@ -77,8 +83,9 @@ theorem isCuspPoint_map_sl2zToPSL2R_iff_rat (c : OnePoint ℝ) :
     H.map_sl2zToPSL2R_le_range_psl2zToPSL2R).trans
     ((TauCeti.ModularGroup.isCuspPoint_iff_isCusp c).trans isCusp_SL2Z_iff)
 
-/-- The cusp points of the effective image of a finite-index subgroup of `SL(2, ℤ)` are dense in
-the ideal boundary: they are the rational points and `∞`. -/
+/-- The cusp points of the effective image of a finite-index subgroup of
+$`\operatorname{SL}(2, \mathbb{Z})` are dense in the ideal boundary: they are the rational points
+and $`\infty`. -/
 theorem dense_setOf_isCuspPoint_map_sl2zToPSL2R :
     Dense {c | (H.map sl2zToPSL2R).IsCuspPoint c} := by
   have hcusp : {c | (H.map sl2zToPSL2R).IsCuspPoint c} = Set.range (OnePoint.map Rat.cast) :=
@@ -88,29 +95,29 @@ theorem dense_setOf_isCuspPoint_map_sl2zToPSL2R :
   rintro _ ⟨q, rfl⟩
   exact ⟨q, map_some _ _⟩
 
-/-- The point `γ • ∞` of the projective boundary is a cusp point of the effective image of a
-finite-index subgroup of `SL(2, ℤ)`. -/
+/-- The point $`\gamma \cdot \infty` of the projective boundary is a cusp point of the effective
+image of a finite-index subgroup of $`\operatorname{SL}(2, \mathbb{Z})`. -/
 theorem isCuspPoint_map_sl2zToPSL2R_smul_infty (γ : SL(2, ℤ)) :
     (H.map sl2zToPSL2R).IsCuspPoint (sl2zToPSL2R γ • (∞ : OnePoint ℝ)) := by
   rw [isCuspPoint_map_sl2zToPSL2R_iff_orbit_infty]
   exact mem_orbit_iff.mpr ⟨⟨sl2zToPSL2R γ,
     TauCeti.range_sl2zToPSL2R_eq_range_psl2zToPSL2R ▸ ⟨γ, rfl⟩⟩, rfl⟩
 
-/-- The cusp orbit of `γ • ∞` for the effective image of a finite-index subgroup `H` of
-`SL(2, ℤ)`. -/
+/-- The cusp orbit of $`\gamma \cdot \infty` for the effective image of a finite-index subgroup
+{lean}`H` of $`\operatorname{SL}(2, \mathbb{Z})`. -/
 def cuspOrbitOfSL2Z (γ : SL(2, ℤ)) : (H.map sl2zToPSL2R).CuspOrbit :=
   (H.map sl2zToPSL2R).cuspOrbitMk
     ⟨sl2zToPSL2R γ • ∞, mem_cuspPoints.mpr (H.isCuspPoint_map_sl2zToPSL2R_smul_infty γ)⟩
 
-/-- The cusp orbit of `γ • ∞`, as a boundary orbit. -/
+/-- The cusp orbit of $`\gamma \cdot \infty`, as a boundary orbit. -/
 @[simp]
 theorem cuspOrbitOfSL2Z_val (γ : SL(2, ℤ)) :
     (H.cuspOrbitOfSL2Z γ : (H.map sl2zToPSL2R).BoundaryOrbit) =
       Quotient.mk'' (sl2zToPSL2R γ • (∞ : OnePoint ℝ)) :=
   cuspOrbitMk_val _
 
-/-- Every cusp orbit of a finite-index subgroup of `SL(2, ℤ)` is the orbit of `γ • ∞` for some
-`γ ∈ SL(2, ℤ)`. -/
+/-- Every cusp orbit of a finite-index subgroup of $`\operatorname{SL}(2, \mathbb{Z})` is the orbit
+of $`\gamma \cdot \infty` for some $`\gamma \in \operatorname{SL}(2, \mathbb{Z})`. -/
 theorem cuspOrbitOfSL2Z_surjective : Function.Surjective H.cuspOrbitOfSL2Z := by
   intro C
   obtain ⟨⟨c, hc⟩, rfl⟩ := cuspOrbitMk_surjective C
@@ -119,8 +126,9 @@ theorem cuspOrbitOfSL2Z_surjective : Function.Surjective H.cuspOrbitOfSL2Z := by
   induction p using QuotientGroup.induction_on with
   | H γ => exact ⟨γ, by simp [cuspOrbitOfSL2Z]⟩
 
-/-- **The cusp orbits of `γ • ∞` and `γ' • ∞` agree** exactly when `γ⁻¹ h γ'` fixes `∞`, that is
-has vanishing lower-left entry, for some `h ∈ H`. -/
+/-- *The cusp orbits of $`\gamma \cdot \infty` and $`\gamma' \cdot \infty` agree* exactly when
+$`\gamma^{-1} h \gamma'` fixes $`\infty`, that is has vanishing lower-left entry, for some
+$`h \in H`. -/
 theorem cuspOrbitOfSL2Z_eq_iff (γ γ' : SL(2, ℤ)) :
     H.cuspOrbitOfSL2Z γ = H.cuspOrbitOfSL2Z γ' ↔ ∃ h ∈ H, (γ⁻¹ * h * γ') 1 0 = 0 := by
   have key (h : SL(2, ℤ)) : sl2zToPSL2R h • sl2zToPSL2R γ' • (∞ : OnePoint ℝ) =
@@ -135,27 +143,29 @@ theorem cuspOrbitOfSL2Z_eq_iff (γ γ' : SL(2, ℤ)) :
   · rintro ⟨h, hh, hγ⟩
     exact ⟨_, ⟨h, hh, rfl⟩, (key h).mpr hγ⟩
 
-/-- Matrices representing the same cusp orbit differ by an element of `H` on the left and an
-element fixing `∞` on the right. -/
+/-- Matrices representing the same cusp orbit differ by an element of {lean}`H` on the left and an
+element fixing $`\infty` on the right. -/
 theorem exists_eq_mul_mul_of_cuspOrbitOfSL2Z_eq {γ γ' : SL(2, ℤ)}
     (hγ : H.cuspOrbitOfSL2Z γ = H.cuspOrbitOfSL2Z γ') :
     ∃ g ∈ H, ∃ M : SL(2, ℤ), M 1 0 = 0 ∧ γ' = g * γ * M := by
   obtain ⟨g, hg, hc⟩ := (H.cuspOrbitOfSL2Z_eq_iff γ γ').mp hγ
   exact ⟨g⁻¹, inv_mem hg, γ⁻¹ * g * γ', hc, by group⟩
 
-/-- The matrices `γ` and `-γ` represent the same cusp orbit. -/
+/-- The matrices {lean}`γ` and $`-\gamma` represent the same cusp orbit. -/
 @[simp]
 theorem cuspOrbitOfSL2Z_neg (γ : SL(2, ℤ)) : H.cuspOrbitOfSL2Z (-γ) = H.cuspOrbitOfSL2Z γ :=
   (H.cuspOrbitOfSL2Z_eq_iff _ _).mpr ⟨1, H.one_mem, by simp⟩
 
-/-- A finite-index subgroup of `SL(2, ℤ)` has finitely many cusp orbits, since its image in
-`PSL(2, ℝ)` is cofinite. -/
+/-- A finite-index subgroup of $`\operatorname{SL}(2, \mathbb{Z})` has finitely many cusp orbits,
+since its image in $`\operatorname{PSL}(2, \mathbb{R})` is cofinite. -/
 instance finite_cuspOrbit_map_sl2zToPSL2R : Finite (H.map sl2zToPSL2R).CuspOrbit :=
   H.isCofinite_map_sl2zToPSL2R.finite_cuspOrbit
 
-/-- **Mathlib's cusp orbits of `γ⁻¹ • ∞` and `γ'⁻¹ • ∞` agree** for the image of `H` in
-`GL(2, ℝ)` exactly when `γ h γ'⁻¹` fixes `∞`, that is has vanishing lower-left entry, for some
-`h ∈ H`. Here `cosetToCuspOrbit` sends the coset of `γ` to the orbit of `γ⁻¹ • ∞`. -/
+/-- *Mathlib's cusp orbits of $`\gamma^{-1} \cdot \infty` and $`\gamma'^{-1} \cdot \infty` agree*
+for the image of {lean}`H` in $`\operatorname{GL}(2, \mathbb{R})` exactly when
+$`\gamma h \gamma'^{-1}` fixes $`\infty`, that is has vanishing lower-left entry, for some
+$`h \in H`. Here {name}`cosetToCuspOrbit` sends the coset of {lean}`γ` to the orbit of
+$`\gamma^{-1} \cdot \infty`. -/
 theorem cosetToCuspOrbit_map_mapGL_mk_eq_iff (γ γ' : SL(2, ℤ)) :
     cosetToCuspOrbit (H.map (SpecialLinearGroup.mapGL ℝ)) ⟦γ⟧ =
         cosetToCuspOrbit (H.map (SpecialLinearGroup.mapGL ℝ)) ⟦γ'⟧ ↔
@@ -179,10 +189,12 @@ theorem cosetToCuspOrbit_map_mapGL_mk_eq_iff (γ γ' : SL(2, ℤ)) :
   · rintro ⟨h, hh, hγ⟩
     exact ⟨_, ⟨h, hh, rfl⟩, (key h).mpr hγ⟩
 
-/-- **Mathlib's cusp orbits are the Fuchsian cusp orbits.** For a finite-index subgroup `H` of
-`SL(2, ℤ)`, the cusp orbits `CuspOrbits` of its image in `GL(2, ℝ)` correspond to the cusp orbits of
-its effective image in `PSL(2, ℝ)`: the orbit of a cusp `γ • ∞`, `γ ∈ SL(2, ℤ)`, goes to the orbit
-of the same point (`Subgroup.cuspOrbitsEquivCuspOrbit_mk`). -/
+/-- *Mathlib's cusp orbits are the Fuchsian cusp orbits.* For a finite-index subgroup {lean}`H` of
+$`\operatorname{SL}(2, \mathbb{Z})`, the cusp orbits {name}`CuspOrbits` of its image in
+$`\operatorname{GL}(2, \mathbb{R})` correspond to the cusp orbits of its effective image in
+$`\operatorname{PSL}(2, \mathbb{R})`: the orbit of a cusp $`\gamma \cdot \infty`,
+$`\gamma \in \operatorname{SL}(2, \mathbb{Z})`, goes to the orbit of the same point
+({forward}`Subgroup.cuspOrbitsEquivCuspOrbit_mk`). -/
 noncomputable def cuspOrbitsEquivCuspOrbit :
     CuspOrbits (H.map (SpecialLinearGroup.mapGL ℝ)) ≃ (H.map sl2zToPSL2R).CuspOrbit :=
   (Setoid.quotientKerEquivOfSurjective _
@@ -194,8 +206,8 @@ noncomputable def cuspOrbitsEquivCuspOrbit :
       Setoid.quotientKerEquivOfSurjective (fun γ ↦ H.cuspOrbitOfSL2Z γ⁻¹) fun C ↦
         (H.cuspOrbitOfSL2Z_surjective C).elim fun γ hγ ↦ ⟨γ⁻¹, by simpa using hγ⟩
 
-/-- `Subgroup.cuspOrbitsEquivCuspOrbit` sends Mathlib's orbit of the cusp `γ • ∞` to the cusp orbit
-of `γ • ∞`. -/
+/-- {name}`Subgroup.cuspOrbitsEquivCuspOrbit` sends Mathlib's orbit of the cusp
+$`\gamma \cdot \infty` to the cusp orbit of $`\gamma \cdot \infty`. -/
 @[simp]
 theorem cuspOrbitsEquivCuspOrbit_mk (γ : SL(2, ℤ))
     (hγ : SpecialLinearGroup.mapGL ℝ γ • (∞ : OnePoint ℝ) ∈

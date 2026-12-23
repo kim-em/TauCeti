@@ -10,40 +10,47 @@ public import Mathlib.Topology.MetricSpace.Cover
 public import TauCeti.Analysis.Normed.Group.Cover
 import Mathlib.Algebra.Order.Round
 import Mathlib.Data.Int.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covering thin tilted rectangles in ℂ by square-grid discs
 
-Fix `w : ℂ` and `s ≥ 0`. The points `z` with `‖z‖ ≤ ‖w‖` and `|Im (z / w)| ≤ s` lie in a
-rectangle aligned with `w`, of side `2 ‖w‖` along `w` and side `2 s ‖w‖` across it. For a mesh
-`δ > 0`, the square grid `w δ (j + k i)` with integers `j`, `k` covers this rectangle at radius
-`δ ‖w‖` using at most `(2 / δ + 2) (2 s / δ + 2)` of its points. Unlike Mathlib's
-`Complex.Rectangle`, this rectangle need not be axis-parallel.
+Fix $`w : \mathbb{C}` and $`s \ge 0`. The points $`z` with $`\|z\| \le \|w\|` and
+$`|\operatorname{Im} (z / w)| \le s` lie in a rectangle aligned with $`w`, of side $`2 \|w\|` along
+$`w` and side $`2 s \|w\|` across it. For a mesh $`\delta > 0`, the square grid
+$`w \delta (j + k i)` with integers $`j`, $`k` covers this rectangle at radius $`\delta \|w\|` using
+at most $`(2 / \delta + 2) (2 s / \delta + 2)` of its points. Unlike Mathlib's
+{name}`Complex.Rectangle`, this rectangle need not be axis-parallel.
 
 ## Main results
 
-* `Complex.norm_sub_mul_round_le`: rounding the real and imaginary parts of `u / δ` to the nearest
-  integers `j`, `k` gives a grid point `δ (j + k i)` within distance `δ` of `u`, for `δ > 0`.
-* `Complex.exists_isCover_setOf_norm_le_abs_im_div_le`: the points `z` with `‖z‖ ≤ ‖w‖` and
-  `|Im (z / w)| ≤ s` are covered at radius `δ ‖w‖` by at most `(2 / δ + 2) (2 s / δ + 2)` points.
-* `Complex.card_le_card_filter_norm_le_mul_of_abs_im_div_le`: a finite set `A` of such points has
-  at most `(2 / δ + 2) (2 s / δ + 2)` times as many elements as there are differences of elements
-  of `A` of norm at most `2 δ ‖w‖`.
+* {forward}`Complex.norm_sub_mul_round_le`: rounding the real and imaginary parts of $`u / \delta`
+  to the nearest integers $`j`, $`k` gives a grid point $`\delta (j + k i)` within distance
+  $`\delta` of $`u`, for $`\delta > 0`.
+* {forward}`Complex.exists_isCover_setOf_norm_le_abs_im_div_le`: the points $`z` with
+  $`\|z\| \le \|w\|` and $`|\operatorname{Im} (z / w)| \le s` are covered at radius $`\delta \|w\|`
+  by at most $`(2 / \delta + 2) (2 s / \delta + 2)` points.
+* {forward}`Complex.card_le_card_filter_norm_le_mul_of_abs_im_div_le`: a finite set $`A` of such
+  points has at most $`(2 / \delta + 2) (2 s / \delta + 2)` times as many elements as there are
+  differences of elements of $`A` of norm at most $`2 \delta \|w\|`.
 
 ## Implementation notes
 
-This is Step 3 of Tao and Vu's lacunarity lemma (Lemma 7.1). There `wᵢ` has maximal norm in a
-finite set `Qᵢ`, and a secondary vector `wᵢ'` maximizes `Kᵢ = 1 + K |Im (wᵢ' / wᵢ)|` over `Qᵢ`.
-So `Qᵢ` lies in the set above with `w = wᵢ` and `s = (Kᵢ - 1) / K`. With the mesh `δ = 1 / (2 K)`,
-the theorem covers `Qᵢ` by at most `(4 K + 2) (4 Kᵢ - 2)` discs of radius `‖wᵢ‖ / (2 K)`, which
-is their bound `O(K Kᵢ)`. Their pigeonhole Lemma 6.4
-(`Metric.IsCover.card_le_card_filter_norm_le_mul_card`) turns such a cover into the lower bound
-`#Qᵢ₊₁ ≫ #Qᵢ / (K Kᵢ)`, which is
-`Complex.card_le_card_filter_norm_le_mul_of_abs_im_div_le`.
+This is Step 3 of Tao and Vu's lacunarity lemma (Lemma 7.1). There $`w_i` has maximal norm in a
+finite set $`Q_i`, and a secondary vector $`w_i'` maximizes
+$`K_i = 1 + K |\operatorname{Im} (w_i' / w_i)|` over $`Q_i`. So $`Q_i` lies in the set above with
+$`w = w_i` and $`s = (K_i - 1) / K`. With the mesh $`\delta = 1 / (2 K)`, the theorem covers $`Q_i`
+by at most $`(4 K + 2) (4 K_i - 2)` discs of radius $`\|w_i\| / (2 K)`, which is their bound
+$`O(K K_i)`. Their pigeonhole Lemma 6.4
+({name}`Metric.IsCover.card_le_card_filter_norm_le_mul_card`) turns such a cover into the lower
+bound $`\#Q_{i+1} \gg \#Q_i / (K K_i)`, which is
+{forward}`Complex.card_le_card_filter_norm_le_mul_of_abs_im_div_le`.
 
 ## References
 
-* T. Tao and V. Vu, *Random matrices: the circular law*, Commun. Contemp. Math. 10 (2008),
+* T. Tao and V. Vu, _Random matrices: the circular law_, Commun. Contemp. Math. 10 (2008),
   261–307, Lemma 7.1 (Step 3 of its proof), https://arxiv.org/abs/0708.2895.
 -/
 
@@ -54,8 +61,8 @@ open scoped NNReal
 
 namespace Complex
 
-/-- **Rounding to the square grid `δ (ℤ + ℤ i)`.** Rounding the real and imaginary parts of
-`u / δ` to the nearest integers moves `u` by at most `δ`. -/
+/-- *Rounding to the square grid $`\delta (\mathbb{Z} + \mathbb{Z} i)`.* Rounding the real and
+imaginary parts of $`u / \delta` to the nearest integers moves {lean}`u` by at most {lean}`δ`. -/
 theorem norm_sub_mul_round_le (u : ℂ) {δ : ℝ} (hδ : 0 < δ) :
     ‖u - δ * ((round (u.re / δ) : ℂ) + round (u.im / δ) * I)‖ ≤ δ := by
   have hround (x : ℝ) : |x - δ * round (x / δ)| ≤ δ / 2 := by
@@ -68,9 +75,9 @@ theorem norm_sub_mul_round_le (u : ℂ) {δ : ℝ} (hδ : 0 < δ) :
     intCast_im, I_re, I_im, mul_zero, sub_zero, zero_mul, add_zero, mul_one, zero_add]
   linarith [hround u.re, hround u.im]
 
-/-- **Covering a thin rectangle aligned with `w`.** For a mesh `δ > 0` and `s ≥ 0`, the points
-`z` with `‖z‖ ≤ ‖w‖` and `|Im (z / w)| ≤ s` are covered at radius `δ ‖w‖` by a finite set of at
-most `(2 / δ + 2) (2 s / δ + 2)` points. -/
+/-- *Covering a thin rectangle aligned with {lean}`w`.* For a mesh $`\delta > 0` and $`s \ge 0`, the
+points $`z` with $`\|z\| \le \|w\|` and $`|\operatorname{Im} (z / w)| \le s` are covered at radius
+$`\delta \|w\|` by a finite set of at most $`(2 / \delta + 2) (2 s / \delta + 2)` points. -/
 theorem exists_isCover_setOf_norm_le_abs_im_div_le (w : ℂ) {δ : ℝ≥0} (hδ : 0 < δ) {s : ℝ}
     (hs : 0 ≤ s) :
     ∃ C : Finset ℂ, (C.card : ℝ) ≤ (2 / δ + 2) * (2 * s / δ + 2) ∧
@@ -123,10 +130,10 @@ theorem exists_isCover_setOf_norm_le_abs_im_div_le (w : ℂ) {δ : ℝ≥0} (hδ
 
 open Finset in
 open scoped Pointwise in
-/-- **Short differences in a thin rectangle aligned with `w`.** For a mesh `δ > 0`, a finite set
-`A` of points `z` with `‖z‖ ≤ ‖w‖` and `|Im (z / w)| ≤ s` has at most
-`(2 / δ + 2) (2 s / δ + 2)` times as many elements as there are differences `x - y` of elements
-of `A` with `‖x - y‖ ≤ 2 δ ‖w‖`. -/
+/-- *Short differences in a thin rectangle aligned with {lean}`w`.* For a mesh $`\delta > 0`, a
+finite set {lean}`A` of points $`z` with $`\|z\| \le \|w\|` and $`|\operatorname{Im} (z / w)| \le s`
+has at most $`(2 / \delta + 2) (2 s / \delta + 2)` times as many elements as there are differences
+$`x - y` of elements of {lean}`A` with $`\|x - y\| \le 2 \delta \|w\|`. -/
 theorem card_le_card_filter_norm_le_mul_of_abs_im_div_le {A : Finset ℂ} {w : ℂ} {δ s : ℝ}
     (hδ : 0 < δ) (hA : ∀ z ∈ A, ‖z‖ ≤ ‖w‖ ∧ |(z / w).im| ≤ s) :
     (#A : ℝ) ≤ #{x ∈ A - A | ‖x‖ ≤ 2 * δ * ‖w‖} * ((2 / δ + 2) * (2 * s / δ + 2)) := by

@@ -7,25 +7,30 @@ module
 
 public import TauCeti.Analysis.Complex.HolomorphicFunctions.Basic
 public import TauCeti.Analysis.Complex.Germ.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # From holomorphic functions to germs
 
-A holomorphic function on an open neighbourhood of a set defines a germ near that set.
-The maps `HolomorphicFunctions.toGerm` commute with restriction, and every holomorphic
-germ arises this way; restricting to functions vanishing at a marked point `x ∈ s` gives the
-nonunital algebra homomorphism `HolomorphicFunctions.toGermVanishingAt` into
-`holomorphicGerms.vanishingAt`. Two functions define the same germ precisely when their
-restrictions agree on some common open neighbourhood.
+A holomorphic function on an open neighbourhood of a set defines a germ near that set. The maps
+{forward (full := TauCeti.HolomorphicFunctions.toGerm)}`HolomorphicFunctions.toGerm` commute with
+restriction, and every holomorphic germ arises this way; restricting to functions vanishing at a
+marked point $`x \in s` gives the nonunital algebra homomorphism
+{forward (full := TauCeti.HolomorphicFunctions.toGermVanishingAt)}`HolomorphicFunctions.toGermVanishingAt`
+into {name (full := TauCeti.holomorphicGerms.vanishingAt)}`holomorphicGerms.vanishingAt`. Two
+functions define the same germ precisely when their restrictions agree on some common open
+neighbourhood.
 
 Compatible algebra homomorphisms on these neighbourhoods therefore descend uniquely to
-`holomorphicGerms s`. This allows constructions on open domains, such as contour functional
-calculi, to be assembled without choosing representatives of germs in their public interface.
-No compactness assumption on the base set is needed.
+$`\operatorname{holomorphicGerms}(s)`. This allows constructions on open domains, such as contour
+functional calculi, to be assembled without choosing representatives of germs in their public
+interface. No compactness assumption on the base set is needed.
 
 ## References
 
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §2.4.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §2.4.
 -/
 
 public noncomputable section
@@ -43,7 +48,7 @@ private theorem germ_extend_eq (hs : s ⊆ U) (f : holomorphicFunctions U) (φ :
   filter_upwards [U.isOpen.mem_nhdsSet.mpr hs] with z hz
   exact (extend_apply f ⟨z, hz⟩).trans (h ⟨z, hz⟩)
 
-/-- Send a holomorphic function on an open neighbourhood of `s` to its germ near `s`. -/
+/-- Send a holomorphic function on an open neighbourhood of {lean}`s` to its germ near {lean}`s`. -/
 def toGerm (hs : s ⊆ U) : holomorphicFunctions U →ₐ[ℂ] holomorphicGerms s where
   toFun f := holomorphicGerms.ofFun (extend f) (analyticOnNhd_extend hs f)
   map_zero' := by
@@ -71,7 +76,8 @@ def toGerm (hs : s ⊆ U) : holomorphicFunctions U →ₐ[ℂ] holomorphicGerms 
     rw [holomorphicGerms.coe_ofFun, Subalgebra.coe_algebraMap, Germ.algebraMap_eq]
     exact germ_extend_eq hs _ _ (fun z => by simp)
 
-/-- The germ of `f` on `U` near `s ⊆ U` is represented by its zero extension `extend f`. -/
+/-- The germ of {lean}`f` on {lean}`U` near $`s \subseteq U` is represented by its zero extension
+{lean}`extend f`. -/
 theorem toGerm_apply (hs : s ⊆ U) (f : holomorphicFunctions U) :
     toGerm hs f = holomorphicGerms.ofFun (extend f) (analyticOnNhd_extend hs f) := (rfl)
 
@@ -146,8 +152,8 @@ theorem comp_toGerm {t : Set ℂ} (hs : s ⊆ U) (ht : t ⊆ V) (f : holomorphic
   exact (toGerm_eq_ofFun hs (comp f hf g) (extend g ∘ extend f) _ fun z =>
     (extend_apply (comp f hf g) z).symm.trans (extend_comp f hf g z.property)).symm
 
-/-- Send a holomorphic function on an open neighbourhood `U` of `s` vanishing at `x ∈ s` to its
-germ in `holomorphicGerms.vanishingAt s x hx`. -/
+/-- Send a holomorphic function on an open neighbourhood {lean}`U` of {lean}`s` vanishing at
+$`x \in s` to its germ in {lean}`holomorphicGerms.vanishingAt s x hx`. -/
 def toGermVanishingAt {x : ℂ} (hs : s ⊆ U) (hx : x ∈ s) :
     vanishingAt U x (hs hx) →ₙₐ[ℂ] holomorphicGerms.vanishingAt s x hx :=
   ((toGerm hs).toNonUnitalAlgHom.comp
@@ -155,7 +161,8 @@ def toGermVanishingAt {x : ℂ} (hs : s ⊆ U) (hx : x ∈ s) :
       (holomorphicGerms.vanishingAt s x hx) fun f =>
         holomorphicGerms.mem_vanishingAt_iff.mpr (by simp)
 
-/-- Coercing `toGermVanishingAt` back to `holomorphicGerms s` recovers `toGerm`. -/
+/-- Coercing {name}`toGermVanishingAt` back to {lean}`holomorphicGerms s` recovers {name}`toGerm`.
+-/
 @[simp]
 theorem coe_toGermVanishingAt {x : ℂ} (hs : s ⊆ U) (hx : x ∈ s)
     (f : vanishingAt U x (hs hx)) :
@@ -191,8 +198,8 @@ theorem exists_toGerm_eq {s : Set ℂ} (g : holomorphicGerms s) :
   apply Subtype.ext
   simpa only [coe_ofFun] using hfg
 
-/-- Every holomorphic germ vanishing at `x ∈ s` is represented by a holomorphic function on an
-open neighbourhood vanishing at `x`. -/
+/-- Every holomorphic germ vanishing at $`x \in s` is represented by a holomorphic function on an
+open neighbourhood vanishing at {lean}`x`. -/
 theorem exists_toGermVanishingAt_eq {s : Set ℂ} {x : ℂ} {hx : x ∈ s}
     (g : vanishingAt s x hx) :
     ∃ (U : Opens ℂ) (hs : s ⊆ U) (f : HolomorphicFunctions.vanishingAt U x (hs hx)),

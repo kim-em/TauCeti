@@ -10,32 +10,35 @@ import TauCeti.Analysis.Complex.Conformal.Reflection.Injective
 import TauCeti.Analysis.Complex.UpperLogContinuity
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power normalization of a conformal corner
 
-A conformal map meeting two straight boundary edges at an angle `βπ` can be straightened by
-the power `z ↦ z ^ (1 / β)`.  For a convex corner, `0 < β ≤ 1`, the normalized corner lies in
-the closed upper half-plane, so the principal power is continuous up to both edges.  It maps the
-open corner to the upper half-plane and both edges to the real axis.  Schwarz reflection therefore
-extends it through the prevertex.
+A conformal map meeting two straight boundary edges at an angle $`\beta\pi` can be straightened by
+the power $`z \mapsto z^{1 / \beta}`. For a convex corner, $`0 < \beta \le 1`, the normalized corner
+lies in the closed upper half-plane, so the principal power is continuous up to both edges. It maps
+the open corner to the upper half-plane and both edges to the real axis. Schwarz reflection
+therefore extends it through the prevertex.
 
 This file proves that the reflected power coordinate is holomorphic and injective, vanishes
-simply at the prevertex, and recovers the original map in the corner-power form `w + h ^ β`.
+simply at the prevertex, and recovers the original map in the corner-power form $`w + h^{\beta}`.
 The simple-zero coordinate is the local input used to compute the pre-Schwarzian residue at a
 Schwarz--Christoffel prevertex.
 
 ## Main result
 
-* `TauCeti.exists_differentiableOn_injOn_eqOn_add_cpow_of_convex_corner` -- a conformal convex
-  corner admits a holomorphic simple-zero power coordinate across its prevertex.
-* `TauCeti.tendsto_sub_mul_nhdsNE_of_convex_corner` -- the continued pre-Schwarzian derivative
-  has residue `β - 1` at such a corner.
+* {forward}`TauCeti.exists_differentiableOn_injOn_eqOn_add_cpow_of_convex_corner` -- a conformal
+  convex corner admits a holomorphic simple-zero power coordinate across its prevertex.
+* {forward}`TauCeti.tendsto_sub_mul_nhdsNE_of_convex_corner` -- the continued pre-Schwarzian
+  derivative has residue $`\beta - 1` at such a corner.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -46,8 +49,8 @@ open Complex Filter Set Topology
 
 namespace TauCeti
 
-/-- On the closed upper part, `f z - w` has argument in `[0, βπ]` when the interior and edge
-arguments lie in the sector. -/
+/-- On the closed upper part, {lean}`f z - w` has argument in $`[0, \beta\pi]` when the interior and
+edge arguments lie in the sector. -/
 private theorem arg_sub_mem_Icc_of_sector
     {f : ℂ → ℂ} {Ω : Set ℂ} {w : ℂ} {β : ℝ} (hβ : 0 < β)
     (hinterior : ∀ z ∈ Ω ∩ {z : ℂ | 0 < z.im},
@@ -66,7 +69,7 @@ private theorem arg_sub_mem_Icc_of_sector
       exact ⟨by positivity, le_rfl⟩
   · exact ⟨(hinterior z ⟨hz.1, hpos⟩).1.le, (hinterior z ⟨hz.1, hpos⟩).2.le⟩
 
-/-- On the open upper part, `f z - w` is nonzero when its argument lies in the open sector. -/
+/-- On the open upper part, {lean}`f z - w` is nonzero when its argument lies in the open sector. -/
 private theorem sub_ne_zero_of_arg_mem_Ioo
     {f : ℂ → ℂ} {Ω : Set ℂ} {w : ℂ} {β : ℝ}
     (hinterior : ∀ z ∈ Ω ∩ {z : ℂ | 0 < z.im},
@@ -76,7 +79,7 @@ private theorem sub_ne_zero_of_arg_mem_Ioo
   rw [h, Complex.arg_zero] at this
   exact this.false
 
-/-- For `β ≤ 1`, the open sector lies in the upper half-plane. -/
+/-- For $`\beta \le 1`, the open sector lies in the upper half-plane. -/
 private theorem im_sub_pos_of_arg_mem_Ioo
     {f : ℂ → ℂ} {Ω : Set ℂ} {w : ℂ} {β : ℝ} (hβ1 : β ≤ 1)
     (hinterior : ∀ z ∈ Ω ∩ {z : ℂ | 0 < z.im},
@@ -88,7 +91,7 @@ private theorem im_sub_pos_of_arg_mem_Ioo
   exact mul_pos (norm_pos_iff.mpr (sub_ne_zero_of_arg_mem_Ioo hinterior hz))
     (Real.sin_pos_of_pos_of_lt_pi (hinterior z hz).1 hlt)
 
-/-- The principal power `(f - w) ^ (1 / β)` is continuous on the closed upper part. -/
+/-- The principal power $`(f - w)^{1 / \beta}` is continuous on the closed upper part. -/
 private theorem continuousOn_cpow_inv_sub_of_sector
     {f : ℂ → ℂ} {Ω : Set ℂ} {w : ℂ} {β : ℝ} (hβ : 0 < β)
     (hcont : ContinuousOn f (Ω ∩ {z : ℂ | 0 ≤ z.im}))
@@ -101,7 +104,7 @@ private theorem continuousOn_cpow_inv_sub_of_sector
     (hcont.sub continuousOn_const) fun z hz =>
       Complex.arg_nonneg_iff.mp (arg_sub_mem_Icc_of_sector hβ hinterior hedges z hz).1
 
-/-- The principal power `(f - w) ^ (1 / β)` is holomorphic on the open upper part. -/
+/-- The principal power $`(f - w)^{1 / \beta}` is holomorphic on the open upper part. -/
 private theorem differentiableOn_cpow_inv_sub_of_sector
     {f : ℂ → ℂ} {Ω : Set ℂ} {w : ℂ} {β : ℝ} (hβ1 : β ≤ 1)
     (hholo : DifferentiableOn ℂ f (Ω ∩ {z : ℂ | 0 < z.im}))
@@ -111,7 +114,8 @@ private theorem differentiableOn_cpow_inv_sub_of_sector
   fun z hz => ((hholo z hz).sub (differentiableAt_const w).differentiableWithinAt).cpow_const
     (Or.inr (im_sub_pos_of_arg_mem_Ioo hβ1 hinterior hz).ne')
 
-/-- The principal power `(f - w) ^ (1 / β)` maps the open upper part into the upper half-plane. -/
+/-- The principal power $`(f - w)^{1 / \beta}` maps the open upper part into the upper half-plane.
+-/
 private theorem mapsTo_cpow_inv_sub_of_sector
     {f : ℂ → ℂ} {Ω : Set ℂ} {w : ℂ} {β : ℝ} (hβ : 0 < β)
     (hinterior : ∀ z ∈ Ω ∩ {z : ℂ | 0 < z.im},
@@ -124,7 +128,7 @@ private theorem mapsTo_cpow_inv_sub_of_sector
     _ = Real.pi := by field_simp
   exact Complex.im_cpow_ofReal_pos (mul_pos (hinterior z hz).1 (inv_pos.mpr hβ)) hangpi
 
-/-- The principal power `(f - w) ^ (1 / β)` is real on the real axis. -/
+/-- The principal power $`(f - w)^{1 / \beta}` is real on the real axis. -/
 private theorem im_cpow_inv_sub_eq_zero_of_edges
     {f : ℂ → ℂ} {Ω : Set ℂ} {w : ℂ} {β : ℝ} (hβ : 0 < β)
     (hedges : ∀ z ∈ Ω, z.im = 0 →
@@ -137,7 +141,8 @@ private theorem im_cpow_inv_sub_eq_zero_of_edges
     exact Or.inl rfl
   · exact Or.inr (by rw [h]; field_simp)
 
-/-- The `β`-th power inverts the principal power `(f - w) ^ (1 / β)` on the closed upper part. -/
+/-- The {lean}`β`-th power inverts the principal power $`(f - w)^{1 / \beta}` on the closed upper
+part. -/
 private theorem cpow_inv_sub_cpow_of_sector
     {f : ℂ → ℂ} {Ω : Set ℂ} {w : ℂ} {β : ℝ} (hβ : 0 < β)
     (hinterior : ∀ z ∈ Ω ∩ {z : ℂ | 0 < z.im},
@@ -150,19 +155,19 @@ private theorem cpow_inv_sub_cpow_of_sector
       (arg_sub_mem_Icc_of_sector hβ hinterior hedges z hz).1,
       (arg_sub_mem_Icc_of_sector hβ hinterior hedges z hz).2⟩
 
-/-- **A convex conformal corner has a holomorphic simple-zero power coordinate.**
+/-- *A convex conformal corner has a holomorphic simple-zero power coordinate.*
 
-Let `f` be continuous and injective on the closed upper part of a conjugation-symmetric open set
-and holomorphic on its open upper part.  Suppose `f x = w` at a real boundary point and `f - w`
-lies in the closed sector from angle `0` to angle `βπ`, taking interior points to the open sector
-and boundary points to one of its two rays.  If `0 < β ≤ 1`, then the principal power
-`(f - w) ^ (1 / β)` straightens the sector to the upper half-plane.  Its Schwarz reflection is a
-holomorphic injection `h` through `x`, has a simple zero there, and satisfies
-`f = w + h ^ β` on the open upper part.
+Let {lean}`f` be continuous and injective on the closed upper part of a conjugation-symmetric open
+set and holomorphic on its open upper part. Suppose {lean}`f x = w` at a real boundary point and
+$`f - w` lies in the closed sector from angle $`0` to angle $`\beta\pi`, taking interior points to
+the open sector and boundary points to one of its two rays. If $`0 < \beta \le 1`, then the
+principal power $`(f - w)^{1 / \beta}` straightens the sector to the upper half-plane. Its Schwarz
+reflection is a holomorphic injection $`h` through {lean}`x`, has a simple zero there, and satisfies
+$`f = w + h^{\beta}` on the open upper part.
 
-The bound `β ≤ 1` is the convex-corner condition.  It ensures that the original sector is contained
-in the closed upper half-plane, including the one-sided principal-power continuity on its second
-edge. -/
+The bound $`\beta \le 1` is the convex-corner condition. It ensures that the original sector is
+contained in the closed upper half-plane, including the one-sided principal-power continuity on its
+second edge. -/
 theorem exists_differentiableOn_injOn_eqOn_add_cpow_of_convex_corner
     {f : ℂ → ℂ} {Ω : Set ℂ} {x : ℝ} {w : ℂ} {β : ℝ}
     (hβ : 0 < β) (hβ1 : β ≤ 1) (hΩopen : IsOpen Ω)
@@ -223,12 +228,11 @@ theorem exists_differentiableOn_injOn_eqOn_add_cpow_of_convex_corner
     rw [hheq ⟨hz.1, hzim⟩, hrecover z ⟨hz.1, hzim⟩]
     ring
 
-/-- **The pre-Schwarzian residue at a convex conformal corner.** Under the geometric sector
-hypotheses of
-`TauCeti.exists_differentiableOn_injOn_eqOn_add_cpow_of_convex_corner`, a conjugation-symmetric
-holomorphic continuation `φ` of the pre-Schwarzian derivative has residue `β - 1` at the
-prevertex. This discharges the abstract corner-power-coordinate hypotheses of
-`TauCeti.tendsto_sub_mul_nhdsNE_of_eqOn_add_cpow`. -/
+/-- *The pre-Schwarzian residue at a convex conformal corner.* Under the geometric sector hypotheses
+of {name}`TauCeti.exists_differentiableOn_injOn_eqOn_add_cpow_of_convex_corner`, a
+conjugation-symmetric holomorphic continuation {lean}`φ` of the pre-Schwarzian derivative has
+residue $`\beta - 1` at the prevertex. This discharges the abstract corner-power-coordinate
+hypotheses of {name}`TauCeti.tendsto_sub_mul_nhdsNE_of_eqOn_add_cpow`. -/
 theorem tendsto_sub_mul_nhdsNE_of_convex_corner {φ f : ℂ → ℂ} {Ω : Set ℂ}
     {x r β : ℝ} {w : ℂ} (hr : 0 < r)
     (hφ : DifferentiableOn ℂ φ (Metric.ball (x : ℂ) r \ {(x : ℂ)}))

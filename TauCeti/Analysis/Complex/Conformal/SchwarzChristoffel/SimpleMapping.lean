@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.MultipleEnds
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.SimpleBoundary
 import TauCeti.Order.Interval.Finite
 
+set_option doc.verso true
+
 /-!
 # The Schwarz--Christoffel map of a simple polygon
 
@@ -18,8 +20,8 @@ This identifies the image component for simple polygons, including those with re
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section

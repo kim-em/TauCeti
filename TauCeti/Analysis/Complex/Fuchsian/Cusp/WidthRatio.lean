@@ -8,16 +8,19 @@ module
 public import TauCeti.Analysis.Complex.Fuchsian.Cusp.Coordinate
 public import TauCeti.Analysis.Complex.Periodic.Basic
 
+set_option doc.verso true
+
 /-!
 # Cusp widths under subgroup inclusion
 
-For normalized cusp data of `Δ ≤ Γ` with the same boundary point and scaling, the width for
-`Δ` is a positive integer multiple of the width for `Γ`. In the corresponding coordinates,
-the map of cusp quotients is therefore the power map `q ↦ q ^ n`. This is the local input for
-computing ramification at cusps of maps between compactified Fuchsian quotients.
+For normalized cusp data of $`\Delta \le \Gamma` with the same boundary point and scaling, the width
+for $`\Delta` is a positive integer multiple of the width for $`\Gamma`. In the corresponding
+coordinates, the map of cusp quotients is therefore the power map $`q \mapsto q^n`. This is the
+local input for computing ramification at cusps of maps between compactified Fuchsian quotients.
 
-The integer is forced by the full stabilizers: the primitive generator for `Δ` lies in the
-cyclic stabilizer for `Γ`. The argument does not require finite index of `Δ` in `Γ`.
+The integer is forced by the full stabilizers: the primitive generator for $`\Delta` lies in the
+cyclic stabilizer for $`\Gamma`. The argument does not require finite index of $`\Delta` in
+$`\Gamma`.
 
 This follows the cusp-width convention of Diamond and Shurman, *A First Course in Modular
 Forms*, §2.4.
@@ -73,8 +76,8 @@ theorem width_le_of_width_eq_nat_mul (D : Δ.CuspDatum) (E : Γ.CuspDatum)
     _ = D.width := hw.symm
     _ ≤ A := hD
 
-/-- The larger group's q-coordinate is the `n`-th power of the smaller group's coordinate
-when their normalized widths differ by the factor `n`. -/
+/-- The larger group's q-coordinate is the {lean}`n`-th power of the smaller group's coordinate
+when their normalized widths differ by the factor {lean}`n`. -/
 theorem coordinate_pow_eq (D : Δ.CuspDatum) (E : Γ.CuspDatum) {n : ℕ}
     (hσ : D.scaling = E.scaling)
     (hw : D.width = n * E.width) (z : ℍ) :

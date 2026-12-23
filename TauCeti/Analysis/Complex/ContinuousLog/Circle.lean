@@ -11,23 +11,27 @@ import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.SpecialFunctions.NonIntegrable
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import TauCeti.Analysis.Complex.SlitPlane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous logarithms on circles
 
-This file collects the facts about `TauCeti.HasContinuousLogOn` on circles in `ℂ`.
+This file collects the facts about {name}`TauCeti.HasContinuousLogOn` on circles in $`\mathbb{C}`.
 
-* `TauCeti.not_hasContinuousLogOn_zpow_sub_sphere`: no nonzero integer power of `z ↦ z - a` has
-  a continuous logarithm on a circle centred at `a`; `TauCeti.not_hasContinuousLogOn_sub_sphere`
-  is the first power. This is the classical winding obstruction, proved by following
-  `t ↦ h (a + r * exp (t * I)) - k * (log r + t * I)` once around and finding it both constant
-  and shifted by `k * 2 * π * I`.
-* `TauCeti.exists_forall_hasContinuousLogOn_sphere`: a function continuous off the origin and
-  tending to one at infinity has its principal logarithm on every large enough circle about the
+* {forward}`TauCeti.not_hasContinuousLogOn_zpow_sub_sphere`: no nonzero integer power of
+  $`z \mapsto z - a` has a continuous logarithm on a circle centred at $`a`;
+  {forward}`TauCeti.not_hasContinuousLogOn_sub_sphere` is the first power. This is the classical
+  winding obstruction, proved by following
+  $`t \mapsto h(a + r \cdot \exp(t \cdot I)) - k \cdot (\log r + t \cdot I)` once around and finding
+  it both constant and shifted by $`k \cdot 2 \cdot \pi \cdot I`.
+* {forward}`TauCeti.exists_forall_hasContinuousLogOn_sphere`: a function continuous off the origin
+  and tending to one at infinity has its principal logarithm on every large enough circle about the
   origin.
-* `TauCeti.hasContinuousLogOn_prod_pow_div_pow_sphere`: on a circle about `c` avoiding a finite
-  set `s`, the product `∏ z ∈ s, (w - z) ^ n z` is `(w - c) ^ N` times a function with a
-  continuous logarithm, where `N` counts the factors whose zero lies inside the circle.
+* {forward}`TauCeti.hasContinuousLogOn_prod_pow_div_pow_sphere`: on a circle about $`c` avoiding a
+  finite set $`s`, the product $`\prod_{z \in s} (w - z)^{n(z)}` is $`(w - c)^N` times a function
+  with a continuous logarithm, where $`N` counts the factors whose zero lies inside the circle.
 -/
 
 public section
@@ -38,9 +42,9 @@ open Complex Filter Metric Set Topology
 
 open scoped Real
 
-/-- **A circle carries no continuous logarithm of a nonzero power of the map to its centre.**
-Following `t ↦ h (a + r * exp (t * I)) - k * (log r + t * I)` once around the circle, it is both
-constant and shifted by `k * 2 * π * I`. -/
+/-- *A circle carries no continuous logarithm of a nonzero power of the map to its centre.*
+Following $`t \mapsto h(a + r \cdot \exp(t \cdot I)) - k \cdot (\log r + t \cdot I)` once around the
+circle, it is both constant and shifted by $`k \cdot 2 \cdot \pi \cdot I`. -/
 theorem not_hasContinuousLogOn_zpow_sub_sphere {r : ℝ} (hr : 0 ≤ r) (a : ℂ) {k : ℤ} (hk : k ≠ 0) :
     ¬ HasContinuousLogOn (fun z => (z - a) ^ k) (sphere a r) := by
   rcases hr.eq_or_lt with rfl | hr
@@ -79,7 +83,7 @@ theorem not_hasContinuousLogOn_zpow_sub_sphere {r : ℝ} (hr : 0 ≤ r) (a : ℂ
   · exact (by positivity : (0 : ℝ) < 2 * π).ne' (by exact_mod_cast hπ)
   · exact Complex.I_ne_zero hI
 
-/-- **A circle carries no continuous logarithm of the map to its centre.** This is the winding
+/-- *A circle carries no continuous logarithm of the map to its centre.* This is the winding
 obstruction used in the plane-separation argument. -/
 theorem not_hasContinuousLogOn_sub_sphere {r : ℝ} (hr : 0 ≤ r) (a : ℂ) :
     ¬ HasContinuousLogOn (fun z => z - a) (sphere a r) := by
@@ -103,11 +107,11 @@ theorem exists_forall_hasContinuousLogOn_sphere {F : ℂ → ℂ}
   exact hasContinuousLogOn_of_mapsTo_slitPlane
     (fun w hw ↦ (hc w (hS w hw).2).continuousWithinAt) fun w hw ↦ hR (hS w hw).1
 
-/-! ### The winding of a product of linear factors around a circle -/
+/-! ## The winding of a product of linear factors around a circle -/
 
-/-- **Winding of a product around a circle.** On a circle about `c` that avoids the finite set
-`s`, the product `∏ z ∈ s, (w - z) ^ n z` is `(w - c) ^ N` times a function with a continuous
-logarithm, where `N = ∑ n z` over the points `z ∈ s` inside the circle. -/
+/-- *Winding of a product around a circle.* On a circle about {lean}`c` that avoids the finite set
+{lean}`s`, the product $`\prod_{z \in s} (w - z)^{n(z)}` is $`(w - c)^N` times a function with a
+continuous logarithm, where $`N = \sum n(z)` over the points $`z \in s` inside the circle. -/
 theorem hasContinuousLogOn_prod_pow_div_pow_sphere (s : Finset ℂ) (n : ℂ → ℕ) {c : ℂ} {r : ℝ}
     (hs : ∀ z ∈ s, dist z c ≠ r) :
     HasContinuousLogOn

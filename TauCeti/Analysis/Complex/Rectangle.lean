@@ -8,38 +8,44 @@ module
 public import Mathlib.Analysis.Complex.Convex
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.InnerProductSpace.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Axis-parallel segments and rectangles in the complex plane
 
-This file collects elementary facts about Mathlib's closed rectangle `Complex.Rectangle z w`
-(`[[z.re, w.re]] ×ℂ [[z.im, w.im]]`) and about horizontal and vertical segments, the edges of such
-rectangles.
+This file collects elementary facts about Mathlib's closed rectangle
+{forward_lean}`Complex.Rectangle z w` ($`[[\operatorname{re}(z), \operatorname{re}(w)]] \times_{\mathbb{C}} [[\operatorname{im}(z), \operatorname{im}(w)]]`) and about horizontal and
+vertical segments, the edges of such rectangles.
 
 ## Main results
 
-* `Complex.segment_eq_reProdIm_of_im_eq`, `Complex.segment_eq_reProdIm_of_re_eq`: horizontal and
-  vertical segments as `×ℂ` products.
-* `Complex.frontier_rectangle`, `Complex.interior_rectangle`: the frontier of a rectangle is the
-  union of its four edges, and its interior is the open rectangle.
-* `Complex.interior_rectangle_nonempty`: a rectangle with sides of positive length has nonempty
-  interior.
-* `Complex.mem_rectangle_iff`: membership in a rectangle given by its lower left and upper right
-  corners.
-* `Complex.mem_Ioo_reProdIm_of_mem_rectangle`: a point of the rectangle off its frontier lies in
-  the open rectangle.
-* `Complex.notMem_frontier_rectangle_of_mem_Ioo`: conversely, a point of the open rectangle is
-  not on its frontier.
-* `Complex.isClosed_rectangle`, `Complex.isCompact_rectangle`, `Complex.convex_rectangle`.
-* `Complex.frontier_rectangle_subset_sdiff`: the frontier of a rectangle avoids every set contained
-  in the open rectangle.
-* `Complex.rectangle_ne_closedBall`: a rectangle with distinct opposite corners is not a closed
-  disc.
-* `Complex.dist_le_of_mem_rectangle`: two points of `Rectangle z w` are at distance at most
-  `dist z w`.
-* `Complex.smul_integral_lineMap_of_im_eq`, `Complex.smul_integral_lineMap_of_re_eq`: the contour
-  integral along a horizontal or vertical segment, parametrized over `[0, 1]`, as a real interval
-  integral over the real or imaginary parts.
+* {forward}`Complex.segment_eq_reProdIm_of_im_eq`, {forward}`Complex.segment_eq_reProdIm_of_re_eq`:
+  horizontal and vertical segments as $`\times\mathbb{C}` products.
+* {forward}`Complex.frontier_rectangle`, {forward}`Complex.interior_rectangle`: the frontier of a
+  rectangle is the union of its four edges, and its interior is the open rectangle.
+* {forward}`Complex.interior_rectangle_nonempty`: a rectangle with sides of positive length has
+  nonempty interior.
+* {forward}`Complex.mem_rectangle_iff`: membership in a rectangle given by its lower left and upper
+  right corners.
+* {forward}`Complex.mem_Ioo_reProdIm_of_mem_rectangle`: a point of the rectangle off its frontier
+  lies in the open rectangle.
+* {forward}`Complex.notMem_frontier_rectangle_of_mem_Ioo`: conversely, a point of the open rectangle
+  is not on its frontier.
+* {forward}`Complex.isClosed_rectangle`, {forward}`Complex.isCompact_rectangle`,
+  {forward}`Complex.convex_rectangle`.
+* {forward}`Complex.frontier_rectangle_subset_sdiff`: the frontier of a rectangle avoids every set
+  contained in the open rectangle.
+* {forward}`Complex.rectangle_ne_closedBall`: a rectangle with distinct opposite corners is not a
+  closed disc.
+* {forward}`Complex.dist_le_of_mem_rectangle`: two points of
+  {forward_lean (ns := Complex)}`Rectangle z w` are at distance at most
+  $`\operatorname{dist}(z, w)`.
+* {forward}`Complex.smul_integral_lineMap_of_im_eq`,
+  {forward}`Complex.smul_integral_lineMap_of_re_eq`: the contour integral along a horizontal or
+  vertical segment, parametrized over $`[0, 1]`, as a real interval integral over the real or
+  imaginary parts.
 -/
 
 public section
@@ -79,9 +85,10 @@ theorem segment_eq_reProdIm_of_re_eq {u v : ℂ} (h : u.re = v.re) :
     · simp [AffineMap.lineMap_apply_module', hre, h]
     · simpa [AffineMap.lineMap_apply_module'] using him
 
-/-- The frontier of the rectangle with opposite corners `z` and `w` is the union of its four edges:
-the bottom and top edges `[[z.re, w.re]] ×ℂ {z.im, w.im}` and the left and right edges
-`{z.re, w.re} ×ℂ [[z.im, w.im]]`. In the degenerate cases this is the whole rectangle. -/
+/-- The frontier of the rectangle with opposite corners {lean}`z` and {lean}`w` is the union of its
+four edges: the bottom and top edges {lean}`[[z.re, w.re]] ×ℂ {z.im, w.im}` and the left and right
+edges {lean}`{z.re, w.re} ×ℂ [[z.im, w.im]]`. In the degenerate cases this is the whole rectangle.
+-/
 theorem frontier_rectangle (z w : ℂ) :
     frontier (Rectangle z w) = [[z.re, w.re]] ×ℂ {z.im, w.im} ∪ {z.re, w.re} ×ℂ [[z.im, w.im]] := by
   have hfr (a b : ℝ) : frontier [[a, b]] = {a, b} := by
@@ -102,8 +109,8 @@ theorem mem_frontier_rectangle_of_re_eq {s : ℂ} (hre : s.re = z.re ∨ s.re = 
   rw [frontier_rectangle, mem_union, mem_reProdIm, mem_reProdIm]
   exact Or.inr ⟨by simpa only [mem_insert_iff, mem_singleton_iff] using hre, him⟩
 
-/-- When `z` is the lower left corner, the interior of the rectangle with opposite corners `z` and
-`w` is the open rectangle `Ioo z.re w.re ×ℂ Ioo z.im w.im`. -/
+/-- When {lean}`z` is the lower left corner, the interior of the rectangle with opposite corners
+{lean}`z` and {lean}`w` is the open rectangle {lean}`Ioo z.re w.re ×ℂ Ioo z.im w.im`. -/
 theorem interior_rectangle (hre : z.re ≤ w.re) (him : z.im ≤ w.im) :
     interior (Rectangle z w) = Ioo z.re w.re ×ℂ Ioo z.im w.im := by
   rw [Rectangle, interior_reProdIm, uIcc_of_le hre, uIcc_of_le him, interior_Icc, interior_Icc]
@@ -115,8 +122,8 @@ theorem interior_rectangle_nonempty (hre : z.re ≠ w.re) (him : z.im ≠ w.im) 
     nonempty_Ioo, nonempty_Ioo]
   exact ⟨inf_lt_sup.2 hre, inf_lt_sup.2 him⟩
 
-/-- When `z` is the lower left corner, membership in the rectangle with opposite corners `z` and
-`w` is a pair of bounds on the real and imaginary parts. -/
+/-- When {lean}`z` is the lower left corner, membership in the rectangle with opposite corners
+{lean}`z` and {lean}`w` is a pair of bounds on the real and imaginary parts. -/
 theorem mem_rectangle_iff (hre : z.re ≤ w.re) (him : z.im ≤ w.im) {s : ℂ} :
     s ∈ Rectangle z w ↔ (z.re ≤ s.re ∧ s.re ≤ w.re) ∧ (z.im ≤ s.im ∧ s.im ≤ w.im) := by
   rw [Rectangle, mem_reProdIm, uIcc_of_le hre, uIcc_of_le him, mem_Icc, mem_Icc]
@@ -128,8 +135,8 @@ theorem mem_Ioo_reProdIm_of_mem_rectangle (hre : z.re ≤ w.re) (him : z.im ≤ 
   rw [← interior_rectangle hre him, ← self_sdiff_frontier]
   exact ⟨hs, hfr⟩
 
-/-- A point of the open rectangle `Ioo z.re w.re ×ℂ Ioo z.im w.im` is not on the frontier of
-`Rectangle z w`. -/
+/-- A point of the open rectangle {lean}`Ioo z.re w.re ×ℂ Ioo z.im w.im` is not on the frontier of
+{lean}`Rectangle z w`. -/
 theorem notMem_frontier_rectangle_of_mem_Ioo {s : ℂ}
     (hs : s ∈ Ioo z.re w.re ×ℂ Ioo z.im w.im) : s ∉ frontier (Rectangle z w) := by
   rw [← interior_rectangle (hs.1.1.trans hs.1.2).le (hs.2.1.trans hs.2.2).le] at hs
@@ -139,8 +146,8 @@ theorem notMem_frontier_rectangle_of_mem_Ioo {s : ℂ}
 theorem isClosed_rectangle (z w : ℂ) : IsClosed (Rectangle z w) :=
   isClosed_uIcc.reProdIm isClosed_uIcc
 
-/-- The frontier of `Rectangle z w` lies in the rectangle and avoids every set `P` contained in the
-open rectangle `Ioo z.re w.re ×ℂ Ioo z.im w.im`. -/
+/-- The frontier of {lean}`Rectangle z w` lies in the rectangle and avoids every set {lean}`P`
+contained in the open rectangle {lean}`Ioo z.re w.re ×ℂ Ioo z.im w.im`. -/
 theorem frontier_rectangle_subset_sdiff {P : Set ℂ} (hP : P ⊆ Ioo z.re w.re ×ℂ Ioo z.im w.im) :
     frontier (Rectangle z w) ⊆ Rectangle z w \ P :=
   fun _ hs ↦ ⟨(isClosed_rectangle z w).frontier_subset hs,
@@ -204,8 +211,8 @@ section Integral
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- The contour integral of `f` along a horizontal segment from `u` to `v`, parametrized over
-`[0, 1]`, is the integral of `f` over the real parts. -/
+/-- The contour integral of {lean}`f` along a horizontal segment from {lean}`u` to {lean}`v`,
+parametrized over $`[0, 1]`, is the integral of {lean}`f` over the real parts. -/
 theorem smul_integral_lineMap_of_im_eq (f : ℂ → E) {u v : ℂ} (h : u.im = v.im) :
     (v - u) • ∫ t in (0 : ℝ)..1, f (AffineMap.lineMap u v t) =
       ∫ x : ℝ in u.re..v.re, f (x + u.im * I) := by
@@ -219,8 +226,9 @@ theorem smul_integral_lineMap_of_im_eq (f : ℂ → E) {u v : ℂ} (h : u.im = v
   apply Complex.ext <;> simp [h]
   ring
 
-/-- The contour integral of `f` along a vertical segment from `u` to `v`, parametrized over
-`[0, 1]`, is `I` times the integral of `f` over the imaginary parts. -/
+/-- The contour integral of {lean}`f` along a vertical segment from {lean}`u` to {lean}`v`,
+parametrized over $`[0, 1]`, is {name}`I` times the integral of {lean}`f` over the imaginary parts.
+-/
 theorem smul_integral_lineMap_of_re_eq (f : ℂ → E) {u v : ℂ} (h : u.re = v.re) :
     (v - u) • ∫ t in (0 : ℝ)..1, f (AffineMap.lineMap u v t) =
       I • ∫ y : ℝ in u.im..v.im, f (u.re + y * I) := by

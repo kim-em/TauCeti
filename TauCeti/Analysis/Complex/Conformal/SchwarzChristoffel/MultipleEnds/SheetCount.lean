@@ -9,11 +9,14 @@ public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.MultipleEnds
 import TauCeti.Data.Set.Restrict
 import TauCeti.Topology.Homotopy.Monodromy.Basic
 import Mathlib.Topology.Connected.LocallyPathConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite sheet count of the Schwarz--Christoffel primitive
 
-When every finite prevertex has total exponent at least `-1`, the restriction of the
+When every finite prevertex has total exponent at least $`-1`, the restriction of the
 Schwarz--Christoffel primitive over the complement of its finite boundary trace is a proper local
 homeomorphism. Its fibers there are compact and discrete, hence finite. Covering-space monodromy
 identifies the fibers over points joined by a path in that complement, so the number of preimages
@@ -25,16 +28,17 @@ Showing this count equals one establishes global univalence.
 
 ## Main results
 
-* `TauCeti.finite_schwarzChristoffelPrimitive_fiber`: a fiber away from the boundary is finite.
-* `TauCeti.ncard_schwarzChristoffelPrimitive_fiber_eq_of_joinedIn`: paths in the complement
+* {forward}`TauCeti.finite_schwarzChristoffelPrimitive_fiber`: a fiber away from the boundary is
+  finite.
+* {forward}`TauCeti.ncard_schwarzChristoffelPrimitive_fiber_eq_of_joinedIn`: paths in the complement
   preserve fiber cardinality.
-* `TauCeti.exists_constant_schwarzChristoffelPrimitive_fiber_ncard`: boundary avoidance yields
-  one positive finite sheet count throughout the image.
+* {forward}`TauCeti.exists_constant_schwarzChristoffelPrimitive_fiber_ncard`: boundary avoidance
+  yields one positive finite sheet count throughout the image.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* O. Forster, *Lectures on Riemann Surfaces*, Section 4.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* O. Forster, _Lectures on Riemann Surfaces_, Section 4.
 -/
 
 public section

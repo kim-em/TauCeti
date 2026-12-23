@@ -12,27 +12,33 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Analysis.Complex.JensenFormula
 import TauCeti.Analysis.SpecialFunctions.Integrability.PosLog
 import TauCeti.Topology.MetricSpace.Pseudo.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jensen's inequality for the radial limits of a bounded holomorphic function
 
-Let `f` be holomorphic and bounded on the disc `ball c R` and let `G` give its radial limits:
-`f (circleMap c r θ) → G (circleMap c R θ)` as `r` increases to `R`, for almost every `θ`. Then
-`log ‖G‖` is integrable on the circle and Jensen's inequality passes to the boundary:
-`k log R + log ‖τ‖ ≤ ⨍ log ‖G‖`, with `k` the order of `f` at `c` and `τ` its trailing coefficient
-(`TauCeti.circleIntegrable_log_norm_of_tendsto_circleMap`,
-`TauCeti.le_circleAverage_log_norm_of_tendsto_circleMap`); at a nonvanishing centre this is
-`log ‖f c‖ ≤ ⨍ log ‖G‖` (`TauCeti.log_norm_le_circleAverage_log_norm_of_tendsto_circleMap`).
+Let $`f` be holomorphic and bounded on the disc $`\operatorname{ball}(c, R)` and let $`G` give its
+radial limits:
+$`f(\operatorname{circleMap}(c, r, \theta)) \to G(\operatorname{circleMap}(c, R, \theta))` as $`r`
+increases to $`R`, for almost every $`\theta`. Then $`\log \|G\|` is integrable on the circle and
+Jensen's inequality passes to the boundary: $`k \log R + \log \|\tau\| \le ⨍ \log \|G\|`, with $`k`
+the order of $`f` at $`c` and $`\tau` its trailing coefficient
+({forward}`TauCeti.circleIntegrable_log_norm_of_tendsto_circleMap`,
+{forward}`TauCeti.le_circleAverage_log_norm_of_tendsto_circleMap`); at a nonvanishing centre this is
+$`\log \|f(c)\| \le ⨍ \log \|G\|`
+({forward}`TauCeti.log_norm_le_circleAverage_log_norm_of_tendsto_circleMap`).
 
-The proof: on the circles of radii `ρₙ → R`, Jensen's inequality
-(`AnalyticOnNhd.le_circleAverage_log_norm`) bounds the averages of
-`log⁺ ‖f‖⁻¹ = log⁺ ‖f‖ - log ‖f‖`; the averages of `log⁺ ‖f‖` converge by dominated convergence,
-since `f` is bounded, and Fatou's lemma (`MeasureTheory.lintegral_liminf_le'`) bounds the integral
-of `log⁺ ‖G‖⁻¹`.
+The proof: on the circles of radii $`\rho_n \to R`, Jensen's inequality
+({name}`AnalyticOnNhd.le_circleAverage_log_norm`) bounds the averages of
+$`\log^+ \|f\|^{-1} = \log^+ \|f\| - \log \|f\|`; the averages of $`\log^+ \|f\|` converge by
+dominated convergence, since $`f` is bounded, and Fatou's lemma
+({name}`MeasureTheory.lintegral_liminf_le'`) bounds the integral of $`\log^+ \|G\|^{-1}`.
 
 ## References
 
-* J. B. Garnett, *Bounded Analytic Functions*, revised first edition, Graduate Texts in
+* J. B. Garnett, _Bounded Analytic Functions_, revised first edition, Graduate Texts in
   Mathematics 236, Springer, 2007, Chapter II.
 -/
 
@@ -46,8 +52,9 @@ variable {f G : ℂ → ℂ} {c : ℂ} {R S : ℝ}
 
 namespace TauCeti
 
-/-- On a circle of radius `r ∈ (0, R)`, Jensen's inequality bounds the integral of
-`log⁺ ‖f‖⁻¹` over a period by `∫ log⁺ ‖f‖ - 2π (k log r + log ‖τ‖)`, which is nonnegative. -/
+/-- On a circle of radius $`r \in (0, R)`, Jensen's inequality bounds the integral of
+$`\log^+ \|f\|^{-1}` over a period by $`\int \log^+ \|f\| - 2\pi (k \log r + \log \|\tau\|)`, which
+is nonnegative. -/
 private theorem lintegral_posLog_inv_le (hf : DifferentiableOn ℂ f (ball c R)) {r : ℝ}
     (hr : r ∈ Ioo 0 R) :
     ∫⁻ θ in Ioc 0 (2 * π), ENNReal.ofReal (log⁺ ‖f (circleMap c r θ)‖⁻¹) ≤
@@ -79,9 +86,10 @@ private theorem lintegral_posLog_inv_le (hf : DifferentiableOn ℂ f (ball c R))
   · rw [abs_of_pos hr.1] at hz
     exact closedBall_subset_ball hr.2 hz
 
-/-- Along radii `ρ n ∈ (0, R)` increasing to `R`, `f` on the circles tends almost everywhere to
-the boundary function, which is almost everywhere strongly measurable and bounded by `S`, and the
-integrals of `log⁺ ‖f‖` over a period converge to that of `log⁺ ‖G‖`. -/
+/-- Along radii $`\rho n \in (0, R)` increasing to {lean}`R`, {lean}`f` on the circles tends almost
+everywhere to the boundary function, which is almost everywhere strongly measurable and bounded by
+{lean}`S`, and the integrals of $`\log^+ \|f\|` over a period converge to that of $`\log^+ \|G\|`.
+-/
 private theorem tendsto_circleMap_radii (hf : DifferentiableOn ℂ f (ball c R))
     (hS : ∀ z ∈ ball c R, ‖f z‖ ≤ S)
     (hlim : ∀ᵐ θ, Tendsto (fun r ↦ f (circleMap c r θ)) (𝓝[<] R) (𝓝 (G (circleMap c R θ))))
@@ -107,9 +115,9 @@ private theorem tendsto_circleMap_radii (hf : DifferentiableOn ℂ f (ball c R))
     exact posLog_le_posLog (by linarith [norm_nonneg (f (circleMap c (ρ n) θ))])
       (hS _ (hmem n θ))
 
-/-- The boundary data of the main theorem: the integral of `log⁺ ‖G‖⁻¹` over a period is at most
-`∫ log⁺ ‖G‖ - 2π (k log R + log ‖τ‖)`, and the boundary function is almost everywhere strongly
-measurable and bounded by `S`. -/
+/-- The boundary data of the main theorem: the integral of $`\log^+ \|G\|^{-1}` over a period is at
+most $`\int \log^+ \|G\| - 2\pi (k \log R + \log \|\tau\|)`, and the boundary function is almost
+everywhere strongly measurable and bounded by {lean}`S`. -/
 private theorem boundary_data (hR : 0 < R) (hf : DifferentiableOn ℂ f (ball c R))
     (hS : ∀ z ∈ ball c R, ‖f z‖ ≤ S)
     (hlim : ∀ᵐ θ, Tendsto (fun r ↦ f (circleMap c r θ)) (𝓝[<] R) (𝓝 (G (circleMap c R θ)))) :
@@ -156,8 +164,8 @@ private theorem boundary_data (hR : 0 < R) (hf : DifferentiableOn ℂ f (ball c 
   refine (liminf_le_liminf (.of_forall fun n ↦ (hL n).1)).trans_eq ?_
   exact ((ENNReal.continuous_ofReal.tendsto _).comp hb).liminf_eq
 
-/-- The two parts `log⁺ ‖G‖` and `log⁺ ‖G‖⁻¹` of `log ‖G‖` are integrable on a period, and the
-integral of the second is bounded through Jensen's inequality. -/
+/-- The two parts $`\log^+ \|G\|` and $`\log^+ \|G\|^{-1}` of $`\log \|G\|` are integrable on a
+period, and the integral of the second is bounded through Jensen's inequality. -/
 private theorem integrableOn_posLog (hR : 0 < R) (hf : DifferentiableOn ℂ f (ball c R))
     (hS : ∀ z ∈ ball c R, ‖f z‖ ≤ S)
     (hlim : ∀ᵐ θ, Tendsto (fun r ↦ f (circleMap c r θ)) (𝓝[<] R) (𝓝 (G (circleMap c R θ)))) :
@@ -185,9 +193,9 @@ private theorem integrableOn_posLog (hR : 0 < R) (hf : DifferentiableOn ℂ f (b
     ofReal_integral_eq_lintegral_ofReal I2 hnn]
   exact hfatou
 
-/-- **The logarithm of the radial limits is integrable.** If `f` is holomorphic and bounded on
-`ball c R` and `G` gives its radial limits almost everywhere, then `log ‖G‖` is integrable on the
-circle `sphere c R`. -/
+/-- *The logarithm of the radial limits is integrable.* If {lean}`f` is holomorphic and bounded on
+{lean}`ball c R` and {lean}`G` gives its radial limits almost everywhere, then $`\log \|G\|` is
+integrable on the circle {lean}`sphere c R`. -/
 theorem circleIntegrable_log_norm_of_tendsto_circleMap (hR : 0 < R)
     (hf : DifferentiableOn ℂ f (ball c R)) (hS : ∀ z ∈ ball c R, ‖f z‖ ≤ S)
     (hlim : ∀ᵐ θ, Tendsto (fun r ↦ f (circleMap c r θ)) (𝓝[<] R) (𝓝 (G (circleMap c R θ)))) :
@@ -197,9 +205,10 @@ theorem circleIntegrable_log_norm_of_tendsto_circleMap (hR : 0 < R)
   exact (I1.sub I2).congr_fun (fun θ _ ↦ by simp only [Pi.sub_apply, posLog_sub_posLog_inv])
     measurableSet_Ioc
 
-/-- **Jensen's inequality for radial limits.** If `f` is holomorphic and bounded on `ball c R` and
-`G` gives its radial limits almost everywhere, then `k log R + log ‖τ‖ ≤ ⨍ log ‖G‖` over the circle
-`sphere c R`, where `k` is the order of `f` at `c` and `τ` its trailing coefficient there. -/
+/-- *Jensen's inequality for radial limits.* If {lean}`f` is holomorphic and bounded on
+{lean}`ball c R` and {lean}`G` gives its radial limits almost everywhere, then
+$`k \log R + \log \|\tau\| \le ⨍ \log \|G\|` over the circle {lean}`sphere c R`, where $`k` is the
+order of {lean}`f` at {lean}`c` and $`\tau` its trailing coefficient there. -/
 theorem le_circleAverage_log_norm_of_tendsto_circleMap (hR : 0 < R)
     (hf : DifferentiableOn ℂ f (ball c R)) (hS : ∀ z ∈ ball c R, ‖f z‖ ≤ S)
     (hlim : ∀ᵐ θ, Tendsto (fun r ↦ f (circleMap c r θ)) (𝓝[<] R) (𝓝 (G (circleMap c R θ)))) :
@@ -216,9 +225,9 @@ theorem le_circleAverage_log_norm_of_tendsto_circleMap (hR : 0 < R)
     le_inv_mul_iff₀ hπ]
   linarith
 
-/-- **Jensen's inequality for radial limits at a nonvanishing centre.** If `f` is holomorphic and
-bounded on `ball c R` with `f c ≠ 0`, and `G` gives its radial limits almost everywhere, then
-`log ‖f c‖ ≤ ⨍ log ‖G‖` over the circle `sphere c R`. -/
+/-- *Jensen's inequality for radial limits at a nonvanishing centre.* If {lean}`f` is holomorphic
+and bounded on {lean}`ball c R` with {lean}`f c ≠ 0`, and {lean}`G` gives its radial limits almost
+everywhere, then $`\log \|f(c)\| \le ⨍ \log \|G\|` over the circle {lean}`sphere c R`. -/
 theorem log_norm_le_circleAverage_log_norm_of_tendsto_circleMap (hR : 0 < R)
     (hf : DifferentiableOn ℂ f (ball c R)) (hS : ∀ z ∈ ball c R, ‖f z‖ ≤ S) (hfc : f c ≠ 0)
     (hlim : ∀ᵐ θ, Tendsto (fun r ↦ f (circleMap c r θ)) (𝓝[<] R) (𝓝 (G (circleMap c R θ)))) :

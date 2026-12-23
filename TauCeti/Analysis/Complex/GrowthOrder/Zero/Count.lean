@@ -9,25 +9,27 @@ public import TauCeti.Analysis.Complex.GrowthOrder
 public import TauCeti.Analysis.Meromorphic.Divisor
 public import TauCeti.Analysis.Complex.JensenFormula
 
+set_option doc.verso true
+
 /-!
 # Zero counts from the order of growth
 
-An entire function of order at most `A` has
-`O(R ^ B)` zeros in the closed disk of radius `R`, counted with multiplicity,
-for every `B > A`. The count is the finite sum of Mathlib's native divisor on
+An entire function of order at most $`A` has
+$`O(R^B)` zeros in the closed disk of radius $`R`, counted with multiplicity,
+for every $`B > A`. The count is the finite sum of Mathlib's native divisor on
 the disk. Its summands are nonnegative because the function is entire. For the identically
 zero function, this divisor is zero by Mathlib's convention; the count in this theorem
 is therefore zero rather than the cardinality of its ordinary zero set.
 
-The proof applies `AnalyticOnNhd.sum_divisor_le_analyticOrderNatAt_add` to disks of radii
-`R` and `2 * R`, using the growth bound from `TauCeti.OrderLE`. Negative
+The proof applies {name}`AnalyticOnNhd.sum_divisor_le_analyticOrderNatAt_add` to disks of radii
+$`R` and $`2 \cdot R`, using the growth bound from {name}`TauCeti.OrderLE`. Negative
 exponents reduce to constants by the existing Liouville theorem. This is
 the counting estimate used to obtain convergence of sums over the zeros of
 an entire function of finite order.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Chapter 11.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Chapter 11.
 -/
 
 public section
@@ -101,8 +103,8 @@ private theorem OrderLE.eventually_sum_divisor_le_of_nonneg (h : OrderLE f A)
       nlinarith
     _ = C * R ^ B := by dsimp [C]; ring
 
-/-- An eventual power bound for the zero count of an entire function of order at most `A`,
-valid for every exponent `B > A`, including functions vanishing at the origin. -/
+/-- An eventual power bound for the zero count of an entire function of order at most {lean}`A`,
+valid for every exponent $`B > A`, including functions vanishing at the origin. -/
 theorem OrderLE.eventually_sum_divisor_le (h : OrderLE f A) (hf : Differentiable ℂ f)
     (hAB : A < B) :
     ∃ C > 0, ∀ᶠ R : ℝ in atTop,
@@ -125,8 +127,8 @@ theorem OrderLE.eventually_sum_divisor_le (h : OrderLE f A) (hf : Differentiable
       finsum_zero, Int.cast_zero, one_mul]
     exact Real.rpow_nonneg hR B
 
-/-- The zero count, with multiplicity, of an entire function of order at most `A`
-is `O(R ^ B)` for every `B > A`, including functions vanishing at the origin. -/
+/-- The zero count, with multiplicity, of an entire function of order at most {lean}`A`
+is $`O(R^B)` for every $`B > A`, including functions vanishing at the origin. -/
 theorem OrderLE.isBigO_sum_divisor (h : OrderLE f A) (hf : Differentiable ℂ f)
     (hAB : A < B) :
     (fun R : ℝ ↦ ((∑ᶠ z, MeromorphicOn.divisor f (closedBall 0 R) z : ℤ) : ℝ))

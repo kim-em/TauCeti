@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Cusp.Index
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Elliptic.Ramification
 
+set_option doc.verso true
+
 /-!
 # Holomorphy of a compactified quotient map
 

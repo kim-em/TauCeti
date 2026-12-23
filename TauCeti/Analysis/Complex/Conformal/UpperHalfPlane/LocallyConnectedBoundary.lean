@@ -12,6 +12,9 @@ public import TauCeti.Topology.ClusterSet
 import TauCeti.Analysis.Complex.Conformal.Caratheodory
 import TauCeti.Analysis.Complex.Conformal.Inverse.BoundaryCluster
 import TauCeti.Data.Set.Image
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper-half-plane maps with locally connected boundary
@@ -29,19 +32,19 @@ real fibre of the extension has at most one point.
 
 ## Main statement
 
-* `TauCeti.exists_continuousOn_bijOn_upperHalfPlaneSet_of_continuousOn_closedBall` -- transport
-  of a continuous closed-disc extension without a boundary-injectivity hypothesis.
-* `TauCeti.exists_continuousOn_bijOn_upperHalfPlaneSet_of_locallyConnectedSpace_frontier` -- a
-  Riemann map of a bounded simply connected domain with locally connected boundary, transported to
-  the upper half-plane with a prescribed boundary limit at infinity.
-* `TauCeti.subsingleton_real_fiber_of_isPreconnectedApproachAt` -- the boundary extension is
-  injective over every boundary point at which the image has preconnected approach regions.
+* {forward}`TauCeti.exists_continuousOn_bijOn_upperHalfPlaneSet_of_continuousOn_closedBall` --
+  transport of a continuous closed-disc extension without a boundary-injectivity hypothesis.
+* {forward}`TauCeti.exists_continuousOn_bijOn_upperHalfPlaneSet_of_locallyConnectedSpace_frontier`
+  -- a Riemann map of a bounded simply connected domain with locally connected boundary, transported
+  to the upper half-plane with a prescribed boundary limit at infinity.
+* {forward}`TauCeti.subsingleton_real_fiber_of_isPreconnectedApproachAt` -- the boundary extension
+  is injective over every boundary point at which the image has preconnected approach regions.
 
 ## References
 
 * C. Carathéodory, Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung,
   Math. Ann. 73 (1913).
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Springer, 1992, Ch. 2.
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Springer, 1992, Ch. 2.
 -/
 
 public section
@@ -50,13 +53,14 @@ open Bornology Complex Filter Function Metric Set Topology UpperHalfPlane
 
 namespace TauCeti
 
-/-- **Transport of a continuous closed-disc extension to the upper half-plane.** Suppose `g` is
-continuous on the closed unit disc and conformally maps its interior onto `Ω`. Given a point `p` of
-the frontier of `Ω`, precomposition with a rotated Cayley transform gives a conformal map from the
-upper half-plane onto `Ω` which extends continuously to the real axis and tends to `p` at infinity.
+/-- *Transport of a continuous closed-disc extension to the upper half-plane.* Suppose {lean}`g` is
+continuous on the closed unit disc and conformally maps its interior onto {lean}`Ω`. Given a point
+{lean}`p` of the frontier of {lean}`Ω`, precomposition with a rotated Cayley transform gives a
+conformal map from the upper half-plane onto {lean}`Ω` which extends continuously to the real axis
+and tends to {lean}`p` at infinity.
 
-The finite real boundary values lie in `frontier Ω` and, together with `p`, cover that frontier.
-No injectivity is asserted on the real axis. -/
+The finite real boundary values lie in {lean}`frontier Ω` and, together with {lean}`p`, cover that
+frontier. No injectivity is asserted on the real axis. -/
 theorem exists_continuousOn_bijOn_upperHalfPlaneSet_of_continuousOn_closedBall
     {g : ℂ → ℂ} {Ω : Set ℂ} (hgc : ContinuousOn g (closedBall 0 1))
     (hgd : DifferentiableOn ℂ g (ball 0 1)) (hgΩ : BijOn g (ball 0 1) Ω)
@@ -111,14 +115,14 @@ theorem exists_continuousOn_bijOn_upperHalfPlaneSet_of_continuousOn_closedBall
     hgd.comp (hcd.mono (ofPred_subset_ofPred.mpr fun _ => le_of_lt)) hcH.mapsTo, hH, hK, hR,
     by simpa [hζp] using (hgc ζ (mem_closedBall.mpr hζ.le)).tendsto.comp hct⟩
 
-/-- **Carathéodory's continuity theorem on the upper half-plane.** Let `Ω` be a bounded simply
-connected open subset of `ℂ` with locally connected frontier, and let `p ∈ frontier Ω`. Then a
-Riemann map from the upper half-plane onto `Ω` extends continuously to the real axis and tends to
-`p` at infinity.
+/-- *Carathéodory's continuity theorem on the upper half-plane.* Let {lean}`Ω` be a bounded simply
+connected open subset of $`\mathbb{C}` with locally connected frontier, and let
+{lean}`p ∈ frontier Ω`. Then a Riemann map from the upper half-plane onto {lean}`Ω` extends
+continuously to the real axis and tends to {lean}`p` at infinity.
 
-The finite real boundary values lie in `frontier Ω` and, together with `p`, cover that frontier.
-No injectivity is asserted on the real axis: distinct boundary parameters can have the same value
-when the frontier is locally connected but is not a Jordan curve. -/
+The finite real boundary values lie in {lean}`frontier Ω` and, together with {lean}`p`, cover that
+frontier. No injectivity is asserted on the real axis: distinct boundary parameters can have the
+same value when the frontier is locally connected but is not a Jordan curve. -/
 theorem exists_continuousOn_bijOn_upperHalfPlaneSet_of_locallyConnectedSpace_frontier
     {Ω : Set ℂ} (hΩo : IsOpen Ω) (hΩs : IsSimplyConnected Ω) (hΩb : IsBounded Ω)
     [LocallyConnectedSpace (frontier Ω)] {p : ℂ} (hp : p ∈ frontier Ω) :
@@ -131,10 +135,11 @@ theorem exists_continuousOn_bijOn_upperHalfPlaneSet_of_locallyConnectedSpace_fro
     exists_continuousOn_closedBall_bijOn_ball_of_locallyConnectedSpace_frontier hΩo hΩs hΩb
   exact exists_continuousOn_bijOn_upperHalfPlaneSet_of_continuousOn_closedBall hgc hgd hgΩ hp
 
-/-- **A boundary point with preconnected approach regions has at most one real prevertex.** Let
-`F` be continuous on the closed upper half-plane, holomorphic and injective on the open
-half-plane, and have a limit at infinity. If the image `F '' upperHalfPlaneSet` has preconnected
-approach regions at a point `a`, then at most one real parameter is sent to `a`.
+/-- *A boundary point with preconnected approach regions has at most one real prevertex.* Let
+{lean}`F` be continuous on the closed upper half-plane, holomorphic and injective on the open
+half-plane, and have a limit at infinity. If the image {lean}`F '' upperHalfPlaneSet` has
+preconnected approach regions at a point {lean}`a`, then at most one real parameter is sent to
+{lean}`a`.
 
 No condition is placed at the other boundary points, so distinct real parameters can still share a
 boundary value where the image does not have preconnected approach regions. -/

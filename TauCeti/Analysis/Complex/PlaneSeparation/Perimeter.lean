@@ -15,63 +15,80 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import TauCeti.Geometry.Euclidean.Volume.Measure
 import TauCeti.MeasureTheory.Measure.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perimeter, variation measure, and outer normal of planar Jordan domains
 
-Let `C ⊆ ℂ` be a rectifiable Jordan curve (`TauCeti.IsJordanCurve C`, `μHE[1] C ≠ ∞`), with bounded
-inside `D = TauCeti.filledHull C \ C`. This file identifies the De Giorgi measure-theoretic boundary
-invariants of `D` unconditionally and without orientation hypotheses:
+Let $`C \subseteq \mathbb{C}` be a rectifiable Jordan curve ({name}`TauCeti.IsJordanCurve` $`C`,
+$`\mu_{\mathrm{HE}}^{1}(C) \neq \infty`), with bounded inside
+$`D = \operatorname{filledHull}(C) \setminus C`. This file identifies the De Giorgi
+measure-theoretic boundary invariants of $`D` unconditionally and without orientation hypotheses:
 
-* **Perimeter measure**: for every open set `Ω : Opens ℂ`,
-  `variationMeasure volume Ω (D.indicator 1) = (μHE[1].restrict C).comap ((↑) : Ω → ℂ)`, and the
-  same holds for `filledHull C` since `μHE[1] C ≠ ∞` forces `volume C = 0`.
-* **Relative and global perimeter**: `perimeter volume U D = μHE[1] (C ∩ U)` for every
-  `U : Opens ℂ`, and `perimeter volume ⊤ D = perimeter volume ⊤ (filledHull C) = μHE[1] C`. In
-  particular `MemBV volume U (D.indicator 1)` holds on every open `U : Opens ℂ`.
-* **Reduced boundary and outward unit normal**: `μHE[1]`-almost every point of `C` lies in
-  `reducedBoundary volume ⊤ D`. Along any unit-speed simple closed parametrization `α` of `C` on
-  `[a, b]`, for almost every `s ∈ [a, b]`,
-  `outerNormal volume ⊤ D (α s) = -(Contour.jordanSign α a b : ℝ) • (I * deriv α s)`, so reversing
-  orientation flips both `jordanSign` and `deriv α` while leaving `outerNormal` and the perimeter
-  unchanged.
-* **Gauss–Green formula on `D`**: for every open neighbourhood `W ⊇ filledHull C` and every `C¹`
-  vector field `φ : ℂ → ℂ` on `W` (not necessarily compactly supported), both sides are integrable
-  and `∫ z in D, tr(Dφ z) = ∫ z in C, ⟪φ z, outerNormal volume ⊤ D z⟫_ℝ ∂μHE[1]`.
+* *Perimeter measure*: for every open set {forward_lean}`(Ω : TopologicalSpace.Opens ℂ)`,
+  $`\operatorname{variationMeasure}(\operatorname{volume}, \Omega, \mathbf{1}_D)` equals the
+  pullback of $`\mu_{\mathrm{HE}}^{1}` restricted to $`C` along the inclusion
+  $`\Omega \hookrightarrow \mathbb{C}`, and the same holds for $`\operatorname{filledHull}(C)` since
+  $`\mu_{\mathrm{HE}}^{1}(C) \neq \infty` forces $`\operatorname{volume}(C) = 0`.
+* *Relative and global perimeter*:
+  $`\operatorname{perimeter}(\operatorname{volume}, U, D) = \mu_{\mathrm{HE}}^{1}(C \cap U)` for
+  every {forward_lean}`(U : TopologicalSpace.Opens ℂ)`, and
+  $`\operatorname{perimeter}(\operatorname{volume}, \top, D) = \operatorname{perimeter}(\operatorname{volume}, \top, \operatorname{filledHull}(C)) = \mu_{\mathrm{HE}}^{1}(C)`.
+  In particular $`\operatorname{MemBV}(\operatorname{volume}, U, \mathbf{1}_D)` holds on every open
+  {forward_lean}`(U : TopologicalSpace.Opens ℂ)`.
+* *Reduced boundary and outward unit normal*: $`\mu_{\mathrm{HE}}^{1}`-almost every point of $`C`
+  lies in $`\operatorname{reducedBoundary}(\operatorname{volume}, \top, D)`. Along any unit-speed
+  simple closed parametrization $`\alpha` of $`C` on $`[a, b]`, for almost every $`s \in [a, b]`,
+  $`\operatorname{outerNormal}(\operatorname{volume}, \top, D)(\alpha(s)) = -(\operatorname{jordanSign}(\alpha, a, b) : \mathbb{R}) \cdot (I \cdot \operatorname{deriv}(\alpha, s))`,
+  so reversing orientation flips both {name (full := TauCeti.Contour.jordanSign)}`jordanSign` and
+  $`\operatorname{deriv}(\alpha)` while leaving {name (full := TauCeti.outerNormal)}`outerNormal`
+  and the perimeter unchanged.
+* *Gauss–Green formula on $`D`*: for every open neighbourhood
+  $`W \supseteq \operatorname{filledHull}(C)` and every $`C^1` vector field
+  $`\varphi : \mathbb{C} \to \mathbb{C}` on $`W` (not necessarily compactly supported), both sides
+  are integrable and
+  $`\int_D \operatorname{tr}(D\varphi(z))\,dz = \int_C \langle \varphi(z), \operatorname{outerNormal}(\operatorname{volume}, \top, D)(z) \rangle_{\mathbb{R}} \, d\mu_{\mathrm{HE}}^{1}(z)`.
 
-Parametrized counterparts are also provided for unit-speed simple closed curves (`HasUnitSpeedOn`:
-variation measure, relative and global perimeter including `ENNReal.ofReal (b - a)`, reduced
-boundary concentration, and a.e. outward normal) and for continuous bounded-variation simple closed
-curves (`BoundedVariationOn`: variation measure, relative perimeter, global perimeter equal to
-`eVariationOn γ (Icc a b)`, `MemBV`, and a.e. outward normal along `naturalParameterization`).
+Parametrized counterparts are also provided for unit-speed simple closed curves
+({name}`HasUnitSpeedOn`: variation measure, relative and global perimeter including
+{forward_lean}`ENNReal.ofReal (b - a)`, reduced boundary concentration, and a.e. outward normal) and
+for continuous bounded-variation simple closed curves ({name}`BoundedVariationOn`: variation
+measure, relative perimeter, global perimeter equal to
+{forward_lean}`eVariationOn (γ : ℝ → ℂ) (Set.Icc a b)`, {name (full := TauCeti.MemBV)}`MemBV`, and
+a.e. outward normal along {name}`naturalParameterization`).
 
 ## Main results
 
-* `HasUnitSpeedOn.variationMeasure_filledHull_sdiff`,
-  `HasUnitSpeedOn.perimeter_filledHull_sdiff`,
-  `HasUnitSpeedOn.perimeter_filledHull_sdiff_eq_ofReal_sub`,
-  `HasUnitSpeedOn.ae_mem_reducedBoundary_filledHull_sdiff`, and
-  `HasUnitSpeedOn.ae_outerNormal_filledHull_sdiff`: perimeter measure, perimeter, reduced boundary,
-  and a.e. outward normal `-(jordanSign α a b : ℝ) • (I * deriv α s)` along a unit-speed simple
-  closed curve.
-* `BoundedVariationOn.variationMeasure_filledHull_sdiff`,
-  `BoundedVariationOn.perimeter_filledHull_sdiff`, `BoundedVariationOn.memBV_filledHull_sdiff`, and
-  `BoundedVariationOn.ae_outerNormal_naturalParameterization`: perimeter measure, perimeter,
-  `MemBV`, and a.e. outward normal for continuous rectifiable simple closed curves.
-* `TauCeti.IsJordanCurve.variationMeasure_filledHull_sdiff`,
-  `TauCeti.IsJordanCurve.perimeter_filledHull_sdiff`,
-  `TauCeti.IsJordanCurve.ae_mem_reducedBoundary_filledHull_sdiff`,
-  `TauCeti.IsJordanCurve.integrableOn_inner_outerNormal_filledHull_sdiff`, and
-  `TauCeti.IsJordanCurve.setIntegral_filledHull_sdiff_trace_fderiv_eq`: intrinsic Jordan-curve
-  theorems independent of parametrization.
+* {forward}`HasUnitSpeedOn.variationMeasure_filledHull_sdiff`,
+  {forward}`HasUnitSpeedOn.perimeter_filledHull_sdiff`,
+  {forward}`HasUnitSpeedOn.perimeter_filledHull_sdiff_eq_ofReal_sub`,
+  {forward}`HasUnitSpeedOn.ae_mem_reducedBoundary_filledHull_sdiff`, and
+  {forward}`HasUnitSpeedOn.ae_outerNormal_filledHull_sdiff`: perimeter measure, perimeter, reduced
+  boundary, and a.e. outward normal
+  $`-(\operatorname{jordanSign}(\alpha, a, b) : \mathbb{R}) \cdot (I \cdot \operatorname{deriv}(\alpha, s))`
+  along a unit-speed simple closed curve.
+* {forward}`BoundedVariationOn.variationMeasure_filledHull_sdiff`,
+  {forward}`BoundedVariationOn.perimeter_filledHull_sdiff`,
+  {forward}`BoundedVariationOn.memBV_filledHull_sdiff`, and
+  {forward}`BoundedVariationOn.ae_outerNormal_naturalParameterization`: perimeter measure,
+  perimeter, {name (full := TauCeti.MemBV)}`MemBV`, and a.e. outward normal for continuous
+  rectifiable simple closed curves.
+* {forward}`TauCeti.IsJordanCurve.variationMeasure_filledHull_sdiff`,
+  {forward}`TauCeti.IsJordanCurve.perimeter_filledHull_sdiff`,
+  {forward}`TauCeti.IsJordanCurve.ae_mem_reducedBoundary_filledHull_sdiff`,
+  {forward}`TauCeti.IsJordanCurve.integrableOn_inner_outerNormal_filledHull_sdiff`, and
+  {forward}`TauCeti.IsJordanCurve.setIntegral_filledHull_sdiff_trace_fderiv_eq`: intrinsic
+  Jordan-curve theorems independent of parametrization.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Cambridge University
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Cambridge University
   Press, 2012, Proposition 12.1 and Chapter 15.
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, Oxford University Press, 2000, §3.1 and §3.5.
-* L. Ahlfors, *Complex Analysis*, 3rd ed., McGraw-Hill, 1979, Chapter 4, §2.
+* L. Ahlfors, _Complex Analysis_, 3rd ed., McGraw-Hill, 1979, Chapter 4, §2.
 -/
 
 public section
@@ -83,8 +100,9 @@ open scoped ENNReal NNReal Distributions RealInnerProductSpace
 
 namespace TauCeti
 
-/-- When `C ⊆ ℂ` has finite one-dimensional Hausdorff measure, `filledHull C` and `filledHull C \ C`
-agree Lebesgue-almost everywhere because `volume C = 0`. -/
+/-- When $`C \subseteq \mathbb{C}` has finite one-dimensional Hausdorff measure,
+{lean}`filledHull C` and {lean}`filledHull C \ C` agree Lebesgue-almost everywhere because
+{lean}`volume C = 0`. -/
 theorem filledHull_ae_eq_filledHull_sdiff {C : Set ℂ} (hfin : μHE[1] C ≠ ∞) :
     filledHull C =ᵐ[volume] filledHull C \ C :=
   (sdiff_null_ae_eq_self
@@ -97,13 +115,14 @@ namespace HasUnitSpeedOn
 
 variable {α : ℝ → ℂ} {a b : ℝ}
 
-/-- Candidate outward normal field on `ℂ` extended by `0` off `α '' Ico a b` from a unit-speed
-simple closed curve `α`. -/
+/-- Candidate outward normal field on $`\mathbb{C}` extended by $`0` off {lean}`α '' Ico a b` from a
+unit-speed simple closed curve {lean}`α`. -/
 private def candidateNormal (α : ℝ → ℂ) (a b : ℝ) : ℂ → ℂ :=
   Function.extend ((Ico a b).domRestrict α)
     (fun s : Ico a b => -(TauCeti.Contour.jordanSign α a b : ℝ) • (I * deriv α s)) 0
 
-/-- `candidateNormal α a b` is Borel measurable when `α` is unit-speed and injective on `[a, b)`. -/
+/-- {lean}`candidateNormal α a b` is Borel measurable when {lean}`α` is unit-speed and injective on
+$`[a, b)`. -/
 private theorem measurable_candidateNormal (hα : HasUnitSpeedOn α (Icc a b))
     (hinj : InjOn α (Ico a b)) :
     Measurable (candidateNormal α a b) :=
@@ -111,13 +130,16 @@ private theorem measurable_candidateNormal (hα : HasUnitSpeedOn α (Icc a b))
     (hα.lipschitzOnWith.continuousOn.mono Ico_subset_Icc_self) hinj).measurable_extend
     (by fun_prop) measurable_const
 
-/-- Along `Ico a b`, `candidateNormal α a b (α s)` recovers `-(jordanSign α a b : ℝ) • (I * α' s)`.
+/-- Along {lean}`Ico a b`, {lean}`candidateNormal α a b (α s)` recovers
+$`-(\operatorname{jordanSign}(\alpha, a, b) : \mathbb{R}) \cdot (I \cdot \alpha'(s))`.
 -/
 private theorem candidateNormal_apply (hinj : InjOn α (Ico a b)) {s : ℝ} (hs : s ∈ Ico a b) :
     candidateNormal α a b (α s) = -(TauCeti.Contour.jordanSign α a b : ℝ) • (I * deriv α s) :=
   (injOn_iff_injective.1 hinj).extend_apply _ _ (⟨s, hs⟩ : Ico a b)
 
-/-- `candidateNormal α a b` has unit norm `μHE[1]`-almost everywhere on `α '' Icc a b`. -/
+/-- {lean}`candidateNormal α a b` has unit norm {lean}`(μHE[1] : MeasureTheory.Measure ℂ)`-almost
+everywhere on {lean}`α '' Icc a b`.
+-/
 private theorem ae_norm_candidateNormal_eq_one (hab : a < b) (hα : HasUnitSpeedOn α (Icc a b))
     (hclosed : α a = α b) (hinj : InjOn α (Ico a b)) :
     ∀ᵐ z ∂μHE[1].restrict (α '' Icc a b), ‖candidateNormal α a b z‖ = 1 := by
@@ -136,7 +158,7 @@ private theorem ae_norm_candidateNormal_eq_one (hab : a < b) (hα : HasUnitSpeed
   rw [candidateNormal_apply hinj ⟨hsIcc.1, hsIcc.2.lt_of_ne hsb⟩, norm_smul, norm_neg,
     Real.norm_eq_abs, hσ1, one_mul, norm_mul, norm_I, one_mul, hs.2, NNReal.coe_one]
 
-/-- Distributional Gauss–Green identity on any open `Ω : Opens ℂ` for the bounded inside of a
+/-- Distributional Gauss–Green identity on any open {lean}`Ω : Opens ℂ` for the bounded inside of a
 unit-speed simple closed curve. -/
 private theorem setIntegral_divergenceCLM_filledHull_sdiff_eq (hab : a < b)
     (hα : HasUnitSpeedOn α (Icc a b)) (hclosed : α a = α b) (hinj : InjOn α (Ico a b))
@@ -172,15 +194,18 @@ private theorem setIntegral_divergenceCLM_filledHull_sdiff_eq (hab : a < b)
     _ = ∫ x : Ω, ⟪φ x, candidateNormal α a b x⟫ ∂((μHE[1].restrict C).comap ((↑) : Ω → ℂ)) :=
         (integral_subtype_comap Ω.isOpen.measurableSet _).symm
 
-/-- `filledHull (α '' Icc a b) \ α '' Icc a b` is Borel measurable for a unit-speed curve `α`. -/
+/-- {lean}`TauCeti.filledHull (α '' Icc a b) \ α '' Icc a b` is Borel measurable for a unit-speed
+curve {lean}`α`.
+-/
 private theorem measurableSet_filledHull_sdiff (hα : HasUnitSpeedOn α (Icc a b)) :
     MeasurableSet (TauCeti.filledHull (α '' Icc a b) \ α '' Icc a b) :=
   (isCompact_Icc.image_of_continuousOn hα.lipschitzOnWith.continuousOn).isClosed
     |>.isOpen_filledHull_sdiff.measurableSet
 
-/-- **Perimeter measure of the inside of a unit-speed simple closed curve.** On every open set
-`Ω : Opens ℂ`, the variation measure of the indicator of `filledHull C \ C` is the pullback to `Ω`
-of `μHE[1]` restricted to `C = α '' Icc a b`. -/
+/-- *Perimeter measure of the inside of a unit-speed simple closed curve.* On every open set
+{lean}`Ω : Opens ℂ`, the variation measure of the indicator of
+$`\operatorname{filledHull}(C) \setminus C` is the pullback to {lean}`Ω` of
+{lean}`(μHE[1] : MeasureTheory.Measure ℂ)` restricted to $`C = \alpha([a, b])`. -/
 theorem variationMeasure_filledHull_sdiff (hab : a < b) (hα : HasUnitSpeedOn α (Icc a b))
     (hclosed : α a = α b) (hinj : InjOn α (Ico a b)) (Ω : Opens ℂ) :
     TauCeti.variationMeasure volume Ω
@@ -194,8 +219,9 @@ theorem variationMeasure_filledHull_sdiff (hab : a < b) (hα : HasUnitSpeedOn α
       (ae_restrict_of_ae (ae_norm_candidateNormal_eq_one hab hα hclosed hinj)))
     (setIntegral_divergenceCLM_filledHull_sdiff_eq hab hα hclosed hinj Ω)
 
-/-- **Relative perimeter of the inside of a unit-speed simple closed curve.** For every open set
-`U : Opens ℂ`, the perimeter of `filledHull C \ C` in `U` equals `μHE[1] (C ∩ U)`. -/
+/-- *Relative perimeter of the inside of a unit-speed simple closed curve.* For every open set
+{lean}`U : Opens ℂ`, the perimeter of $`\operatorname{filledHull}(C) \setminus C` in {lean}`U`
+equals $`\mu_{\mathrm{HE}}^{1}(C \cap U)`. -/
 theorem perimeter_filledHull_sdiff_opens (hab : a < b) (hα : HasUnitSpeedOn α (Icc a b))
     (hclosed : α a = α b) (hinj : InjOn α (Ico a b)) (U : Opens ℂ) :
     TauCeti.perimeter volume U (TauCeti.filledHull (α '' Icc a b) \ α '' Icc a b) =
@@ -212,17 +238,18 @@ theorem perimeter_filledHull_sdiff_opens (hab : a < b) (hα : HasUnitSpeedOn α 
   · congr 1; ext z; simp
   · rw [Measure.restrict_apply U.isOpen.measurableSet, inter_comm]
 
-/-- **Perimeter of the inside of a unit-speed simple closed curve.** For a unit-speed simple closed
-curve `α` on `[a, b]` (`a < b`), the global perimeter of `filledHull C \ C` equals `μHE[1] C`. -/
+/-- *Perimeter of the inside of a unit-speed simple closed curve.* For a unit-speed simple closed
+curve {lean}`α` on $`[a, b]` ($`a < b`), the global perimeter of
+$`\operatorname{filledHull}(C) \setminus C` equals $`\mu_{\mathrm{HE}}^{1}(C)`. -/
 theorem perimeter_filledHull_sdiff (hab : a < b) (hα : HasUnitSpeedOn α (Icc a b))
     (hclosed : α a = α b) (hinj : InjOn α (Ico a b)) :
     TauCeti.perimeter volume ⊤ (TauCeti.filledHull (α '' Icc a b) \ α '' Icc a b) =
       μHE[1] (α '' Icc a b) := by
   simpa using hα.perimeter_filledHull_sdiff_opens hab hclosed hinj ⊤
 
-/-- **Perimeter of the inside of a unit-speed simple closed curve in terms of arclength.** For a
-unit-speed simple closed curve `α` on `[a, b]` (`a < b`), the global perimeter of
-`filledHull (α '' Icc a b) \ α '' Icc a b` is `ENNReal.ofReal (b - a)`. -/
+/-- *Perimeter of the inside of a unit-speed simple closed curve in terms of arclength.* For a
+unit-speed simple closed curve {lean}`α` on $`[a, b]` ($`a < b`), the global perimeter of
+{lean}`TauCeti.filledHull (α '' Icc a b) \ α '' Icc a b` is {lean}`ENNReal.ofReal (b - a)`. -/
 theorem perimeter_filledHull_sdiff_eq_ofReal_sub (hab : a < b) (hα : HasUnitSpeedOn α (Icc a b))
     (hclosed : α a = α b) (hinj : InjOn α (Ico a b)) :
     TauCeti.perimeter volume ⊤ (TauCeti.filledHull (α '' Icc a b) \ α '' Icc a b) =
@@ -234,9 +261,10 @@ theorem perimeter_filledHull_sdiff_eq_ofReal_sub (hab : a < b) (hα : HasUnitSpe
     (hα.lipschitzOnWith.continuousOn.aemeasurable measurableSet_Icc) MeasurableSet.univ,
     Real.volume_Icc] using hmap.symm
 
-/-- Almost every point of the trace of a unit-speed simple closed curve with respect to `μHE[1]`
-belongs to the reduced boundary of `filledHull C \ C`, where `outerNormal` agrees with
-`candidateNormal α a b`. -/
+/-- Almost every point of the trace of a unit-speed simple closed curve with respect to
+{lean}`(μHE[1] : MeasureTheory.Measure ℂ)` belongs to the reduced boundary of
+$`\operatorname{filledHull}(C) \setminus C`, where {name (full := TauCeti.outerNormal)}`outerNormal`
+agrees with {lean}`candidateNormal α a b`. -/
 private theorem ae_mem_reducedBoundary_and_outerNormal_eq_candidateNormal (hab : a < b)
     (hα : HasUnitSpeedOn α (Icc a b)) (hclosed : α a = α b) (hinj : InjOn α (Ico a b)) :
     ∀ᵐ z ∂μHE[1].restrict (α '' Icc a b),
@@ -261,8 +289,10 @@ private theorem ae_mem_reducedBoundary_and_outerNormal_eq_candidateNormal (hab :
         candidateNormal α a b z)).2 (hred.and hout)
   simpa [Opens.coe_top, Measure.restrict_univ] using hae'
 
-/-- **Reduced boundary concentration along a unit-speed simple closed curve.** Almost every
-parameter `s ∈ [a, b]` maps into `reducedBoundary volume ⊤ (filledHull C \ C)`. -/
+/-- *Reduced boundary concentration along a unit-speed simple closed curve.* Almost every parameter
+$`s \in [a, b]` maps into
+$`\operatorname{reducedBoundary}(\operatorname{volume}, \top, \operatorname{filledHull}(C) \setminus C)`.
+-/
 theorem ae_mem_reducedBoundary_filledHull_sdiff (hab : a < b)
     (hα : HasUnitSpeedOn α (Icc a b)) (hclosed : α a = α b) (hinj : InjOn α (Ico a b)) :
     ∀ᵐ s ∂volume.restrict (Icc a b),
@@ -274,9 +304,9 @@ theorem ae_mem_reducedBoundary_filledHull_sdiff (hab : a < b)
     (hinj.mono Ioo_subset_Ico_self)] at haeC
   exact ae_of_ae_map (hα.lipschitzOnWith.continuousOn.aemeasurable measurableSet_Icc) haeC
 
-/-- **Outer normal along a unit-speed simple closed curve.** Almost everywhere on `[a, b]`, the
-measure-theoretic outer normal to `filledHull C \ C` at `α s` is
-`-(Contour.jordanSign α a b : ℝ) • (I * deriv α s)`. -/
+/-- *Outer normal along a unit-speed simple closed curve.* Almost everywhere on $`[a, b]`, the
+measure-theoretic outer normal to $`\operatorname{filledHull}(C) \setminus C` at $`\alpha s` is
+{forward_lean (ns := TauCeti.IsJordanCurve)}`-(Contour.jordanSign α a b : ℝ) • (I * deriv α s)`. -/
 theorem ae_outerNormal_filledHull_sdiff (hab : a < b) (hα : HasUnitSpeedOn α (Icc a b))
     (hclosed : α a = α b) (hinj : InjOn α (Ico a b)) :
     ∀ᵐ s ∂volume.restrict (Icc a b),
@@ -298,10 +328,10 @@ namespace BoundedVariationOn
 
 variable {γ : ℝ → ℂ} {a b : ℝ}
 
-/-- **Perimeter measure of the inside of a rectifiable simple closed curve.** For a continuous
-simple closed curve of bounded variation on `[a, b]` (`a < b`), the variation measure on any open
-`Ω : Opens ℂ` of the indicator of `filledHull C \ C` is the pullback of `μHE[1]` restricted to
-`C = γ '' Icc a b`. -/
+/-- *Perimeter measure of the inside of a rectifiable simple closed curve.* For a continuous simple
+closed curve of bounded variation on $`[a, b]` ($`a < b`), the variation measure on any open
+{lean}`Ω : Opens ℂ` of the indicator of $`\operatorname{filledHull}(C) \setminus C` is the pullback
+of {lean}`(μHE[1] : MeasureTheory.Measure ℂ)` restricted to $`C = \gamma([a, b])`. -/
 theorem variationMeasure_filledHull_sdiff (hab : a < b) (hγ : BoundedVariationOn γ (Icc a b))
     (hcont : ContinuousOn γ (Icc a b)) (hclosed : γ a = γ b) (hinj : InjOn γ (Ico a b))
     (Ω : Opens ℂ) :
@@ -316,8 +346,9 @@ theorem variationMeasure_filledHull_sdiff (hab : a < b) (hγ : BoundedVariationO
     (hγ.naturalParameterization_zero_eq_naturalParameterization_toReal_eVariationOn hab.le hclosed)
     (hγ.injOn_naturalParameterization_Ico hcont hinj hab.le) Ω
 
-/-- **Relative perimeter of the inside of a rectifiable simple closed curve.** For every open set
-`U : Opens ℂ`, the perimeter of `filledHull C \ C` in `U` equals `μHE[1] (C ∩ U)`. -/
+/-- *Relative perimeter of the inside of a rectifiable simple closed curve.* For every open set
+{lean}`U : Opens ℂ`, the perimeter of $`\operatorname{filledHull}(C) \setminus C` in {lean}`U`
+equals $`\mu_{\mathrm{HE}}^{1}(C \cap U)`. -/
 theorem perimeter_filledHull_sdiff_opens (hab : a < b) (hγ : BoundedVariationOn γ (Icc a b))
     (hcont : ContinuousOn γ (Icc a b)) (hclosed : γ a = γ b) (hinj : InjOn γ (Ico a b))
     (U : Opens ℂ) :
@@ -331,9 +362,10 @@ theorem perimeter_filledHull_sdiff_opens (hab : a < b) (hγ : BoundedVariationOn
     (hγ.naturalParameterization_zero_eq_naturalParameterization_toReal_eVariationOn hab.le hclosed)
     (hγ.injOn_naturalParameterization_Ico hcont hinj hab.le) U
 
-/-- **Perimeter of the inside of a rectifiable simple closed curve.** For a continuous simple closed
-curve `γ` of bounded variation on `[a, b]` (`a < b`), the global perimeter of
-`filledHull (γ '' Icc a b) \ γ '' Icc a b` equals the total variation `eVariationOn γ (Icc a b)`. -/
+/-- *Perimeter of the inside of a rectifiable simple closed curve.* For a continuous simple closed
+curve {lean}`γ` of bounded variation on $`[a, b]` ($`a < b`), the global perimeter of
+{lean}`TauCeti.filledHull (γ '' Icc a b) \ γ '' Icc a b` equals the total variation
+{lean}`eVariationOn γ (Icc a b)`. -/
 theorem perimeter_filledHull_sdiff (hab : a < b) (hγ : BoundedVariationOn γ (Icc a b))
     (hcont : ContinuousOn γ (Icc a b)) (hclosed : γ a = γ b) (hinj : InjOn γ (Ico a b)) :
     TauCeti.perimeter volume ⊤ (TauCeti.filledHull (γ '' Icc a b) \ γ '' Icc a b) =
@@ -341,8 +373,9 @@ theorem perimeter_filledHull_sdiff (hab : a < b) (hγ : BoundedVariationOn γ (I
   rw [hγ.perimeter_filledHull_sdiff_opens hab hcont hclosed hinj ⊤, Opens.coe_top, inter_univ,
     ← hcont.eVariationOn_eq_euclideanHausdorffMeasure_image (hinj.mono Ioo_subset_Ico_self)]
 
-/-- **BV membership for the inside of a rectifiable simple closed curve.** The indicator of
-`filledHull (γ '' Icc a b) \ γ '' Icc a b` belongs to `MemBV volume U` on every open `U : Opens ℂ`.
+/-- *BV membership for the inside of a rectifiable simple closed curve.* The indicator of
+{lean}`TauCeti.filledHull (γ '' Icc a b) \ γ '' Icc a b` belongs to {lean}`TauCeti.MemBV volume U`
+on every open {lean}`U : Opens ℂ`.
 -/
 theorem memBV_filledHull_sdiff (hab : a < b) (hγ : BoundedVariationOn γ (Icc a b))
     (hcont : ContinuousOn γ (Icc a b)) (hclosed : γ a = γ b) (hinj : InjOn γ (Ico a b))
@@ -362,10 +395,11 @@ theorem memBV_filledHull_sdiff (hab : a < b) (hγ : BoundedVariationOn γ (Icc a
   exact ((TauCeti.perimeter_mono (Ω := ⊤) le_top).trans_eq
     (hγ.perimeter_filledHull_sdiff hab hcont hclosed hinj)).trans_lt hγ.lt_top
 
-/-- **Outer normal along the arclength parametrization of a rectifiable simple closed curve.** Let
-`α = naturalParameterization γ (Icc a b) a` and `L = (eVariationOn γ (Icc a b)).toReal`. Almost
-everywhere on `[0, L]`, the measure-theoretic outer normal to `filledHull (γ '' Icc a b) \ C` at
-`α s` is `-(Contour.jordanSign α 0 L : ℝ) • (I * deriv α s)`. -/
+/-- *Outer normal along the arclength parametrization of a rectifiable simple closed curve.* Let
+$`\alpha =` {lean}`naturalParameterization γ (Icc a b) a` and $`L =`
+{lean}`(eVariationOn γ (Icc a b)).toReal`. Almost everywhere on $`[0, L]`, the measure-theoretic
+outer normal to $`\operatorname{filledHull}(\gamma([a, b])) \setminus C` at $`\alpha s` is
+{forward_lean (ns := TauCeti.IsJordanCurve)}`-(Contour.jordanSign α 0 L : ℝ) • (I * deriv α s)`. -/
 theorem ae_outerNormal_naturalParameterization (hab : a < b) (hγ : BoundedVariationOn γ (Icc a b))
     (hcont : ContinuousOn γ (Icc a b)) (hclosed : γ a = γ b) (hinj : InjOn γ (Ico a b)) :
     ∀ᵐ s ∂volume.restrict (Icc 0 (eVariationOn γ (Icc a b)).toReal),
@@ -389,9 +423,9 @@ section JordanCurve
 
 variable {C : Set ℂ}
 
-/-- **Perimeter measure of the bounded inside of a rectifiable Jordan curve.** For every open set
-`Ω : Opens ℂ`, the variation measure of the indicator of `filledHull C \ C` is the pullback to `Ω`
-of `μHE[1]` restricted to `C`. -/
+/-- *Perimeter measure of the bounded inside of a rectifiable Jordan curve.* For every open set
+{lean}`Ω : Opens ℂ`, the variation measure of the indicator of {lean}`filledHull C \ C` is the
+pullback to {lean}`Ω` of {lean}`(μHE[1] : MeasureTheory.Measure ℂ)` restricted to {lean}`C`. -/
 theorem IsJordanCurve.variationMeasure_filledHull_sdiff (hC : IsJordanCurve C)
     (hfin : μHE[1] C ≠ ∞) (Ω : Opens ℂ) :
     variationMeasure volume Ω ((filledHull C \ C).indicator 1) =
@@ -400,8 +434,9 @@ theorem IsJordanCurve.variationMeasure_filledHull_sdiff (hC : IsJordanCurve C)
     hC.exists_unitSpeed_simpleClosed (Measure.euclideanHausdorffMeasure_one (X := ℂ) ▸ hfin.lt_top)
   exact hα.variationMeasure_filledHull_sdiff hL hclosed hinj Ω
 
-/-- **Perimeter measure of `filledHull C` for a rectifiable Jordan curve.** Because `volume C = 0`,
-`filledHull C` has the same variation measure as `filledHull C \ C` on every open `Ω : Opens ℂ`. -/
+/-- *Perimeter measure of {lean}`filledHull C` for a rectifiable Jordan curve.* Because
+{lean}`volume C = 0`, {lean}`filledHull C` has the same variation measure as
+{lean}`filledHull C \ C` on every open {lean}`Ω : Opens ℂ`. -/
 theorem IsJordanCurve.variationMeasure_filledHull (hC : IsJordanCurve C)
     (hfin : μHE[1] C ≠ ∞) (Ω : Opens ℂ) :
     variationMeasure volume Ω ((filledHull C).indicator 1) =
@@ -410,8 +445,9 @@ theorem IsJordanCurve.variationMeasure_filledHull (hC : IsJordanCurve C)
     (indicator_ae_eq_of_ae_eq_set (ae_restrict_of_ae (filledHull_ae_eq_filledHull_sdiff hfin)))]
   exact hC.variationMeasure_filledHull_sdiff hfin Ω
 
-/-- **Relative perimeter of the bounded inside of a rectifiable Jordan curve.** For every open set
-`U : Opens ℂ`, the perimeter of `filledHull C \ C` in `U` equals `μHE[1] (C ∩ U)`. -/
+/-- *Relative perimeter of the bounded inside of a rectifiable Jordan curve.* For every open set
+{lean}`U : Opens ℂ`, the perimeter of {lean}`filledHull C \ C` in {lean}`U` equals
+{lean}`μHE[1] (C ∩ U)`. -/
 theorem IsJordanCurve.perimeter_filledHull_sdiff_opens (hC : IsJordanCurve C)
     (hfin : μHE[1] C ≠ ∞) (U : Opens ℂ) :
     perimeter volume U (filledHull C \ C) = μHE[1] (C ∩ U) := by
@@ -419,22 +455,24 @@ theorem IsJordanCurve.perimeter_filledHull_sdiff_opens (hC : IsJordanCurve C)
     hC.exists_unitSpeed_simpleClosed (Measure.euclideanHausdorffMeasure_one (X := ℂ) ▸ hfin.lt_top)
   exact hα.perimeter_filledHull_sdiff_opens hL hclosed hinj U
 
-/-- **Perimeter of the bounded inside of a rectifiable Jordan curve.** For every rectifiable Jordan
-curve `C ⊆ ℂ`, the De Giorgi perimeter of `filledHull C \ C` in `ℂ` equals `μHE[1] C`. -/
+/-- *Perimeter of the bounded inside of a rectifiable Jordan curve.* For every rectifiable Jordan
+curve $`C \subseteq \mathbb{C}`, the De Giorgi perimeter of {lean}`filledHull C \ C` in
+$`\mathbb{C}` equals {lean}`μHE[1] C`. -/
 theorem IsJordanCurve.perimeter_filledHull_sdiff (hC : IsJordanCurve C) (hfin : μHE[1] C ≠ ∞) :
     perimeter volume ⊤ (filledHull C \ C) = μHE[1] C := by
   simpa using hC.perimeter_filledHull_sdiff_opens hfin ⊤
 
-/-- **Perimeter of `filledHull C` for a rectifiable Jordan curve.** Because `volume C = 0`, the
-perimeter of `filledHull C` in `ℂ` also equals `μHE[1] C`. -/
+/-- *Perimeter of {lean}`filledHull C` for a rectifiable Jordan curve.* Because
+{lean}`volume C = 0`, the perimeter of {lean}`filledHull C` in $`\mathbb{C}` also equals
+{lean}`μHE[1] C`. -/
 theorem IsJordanCurve.perimeter_filledHull (hC : IsJordanCurve C) (hfin : μHE[1] C ≠ ∞) :
     perimeter volume ⊤ (filledHull C) = μHE[1] C := by
   rw [perimeter_congr_ae (ae_restrict_of_ae (filledHull_ae_eq_filledHull_sdiff hfin))]
   exact hC.perimeter_filledHull_sdiff hfin
 
-/-- **Finite perimeter and BV membership for a rectifiable Jordan domain.** For every rectifiable
-Jordan curve `C ⊆ ℂ` and every open `U : Opens ℂ`, the indicator of `filledHull C \ C` belongs to
-`MemBV volume U`. -/
+/-- *Finite perimeter and BV membership for a rectifiable Jordan domain.* For every rectifiable
+Jordan curve $`C \subseteq \mathbb{C}` and every open {lean}`U : Opens ℂ`, the indicator of
+{lean}`filledHull C \ C` belongs to {lean}`MemBV volume U`. -/
 theorem IsJordanCurve.memBV_filledHull_sdiff (hC : IsJordanCurve C) (hfin : μHE[1] C ≠ ∞)
     (U : Opens ℂ) :
     MemBV volume U ((filledHull C \ C).indicator 1) := by
@@ -443,8 +481,9 @@ theorem IsJordanCurve.memBV_filledHull_sdiff (hC : IsJordanCurve C) (hfin : μHE
       ⟨hC, Measure.euclideanHausdorffMeasure_one (X := ℂ) ▸ hfin.lt_top⟩
   exact hγ.memBV_filledHull_sdiff zero_lt_one hcont hclosed hinj U
 
-/-- **Reduced boundary concentration on a rectifiable Jordan curve.** `μHE[1]`-almost every point of
-`C` belongs to `reducedBoundary volume ⊤ (filledHull C \ C)`. -/
+/-- *Reduced boundary concentration on a rectifiable Jordan curve.*
+{lean}`(μHE[1] : MeasureTheory.Measure ℂ)`-almost every point of {lean}`C` belongs to
+{lean}`reducedBoundary volume ⊤ (filledHull C \ C)`. -/
 theorem IsJordanCurve.ae_mem_reducedBoundary_filledHull_sdiff (hC : IsJordanCurve C)
     (hfin : μHE[1] C ≠ ∞) :
     ∀ᵐ z ∂μHE[1].restrict C, z ∈ reducedBoundary volume ⊤ (filledHull C \ C) := by
@@ -453,8 +492,9 @@ theorem IsJordanCurve.ae_mem_reducedBoundary_filledHull_sdiff (hC : IsJordanCurv
   exact (hα.ae_mem_reducedBoundary_and_outerNormal_eq_candidateNormal hL hclosed hinj).mono
     fun _ h => h.1
 
-/-- The divergence `tr(Dφ)` of a `C¹` vector field on an open neighbourhood of `filledHull C` is
-integrable on `filledHull C \ C` for every rectifiable Jordan curve `C`. -/
+/-- The divergence $`\operatorname{tr}(D\varphi)` of a $`C^1` vector field on an open neighbourhood
+of {lean}`filledHull C` is integrable on {lean}`filledHull C \ C` for every rectifiable Jordan curve
+{lean}`C`. -/
 theorem IsJordanCurve.integrableOn_filledHull_sdiff_trace_fderiv (hC : IsJordanCurve C)
     (hfin : μHE[1] C ≠ ∞) {W : Set ℂ} {φ : ℂ → ℂ} (hW : IsOpen W)
     (hregion : filledHull C ⊆ W) (hφ : ContDiffOn ℝ 1 φ W) :
@@ -467,9 +507,10 @@ theorem IsJordanCurve.integrableOn_filledHull_sdiff_trace_fderiv (hC : IsJordanC
     (by simpa [uIcc_of_le hL.le] using hregion) hφ
   rwa [uIcc_of_le hL.le] at hint
 
-/-- For a rectifiable Jordan curve `C` and a `C¹` vector field `φ` on an open neighbourhood of
-`filledHull C`, the normal flux `⟪φ, outerNormal volume ⊤ (filledHull C \ C)⟫` is
-`μHE[1]`-integrable on `C`. -/
+/-- For a rectifiable Jordan curve {lean}`C` and a $`C^1` vector field {lean}`φ` on an open
+neighbourhood of {lean}`filledHull C`, the normal flux
+$`\langle \varphi, \operatorname{outerNormal}(\operatorname{volume}, \top, \operatorname{filledHull}(C) \setminus C) \rangle`
+is {lean}`(μHE[1] : MeasureTheory.Measure ℂ)`-integrable on {lean}`C`. -/
 theorem IsJordanCurve.integrableOn_inner_outerNormal_filledHull_sdiff (hC : IsJordanCurve C)
     (hfin : μHE[1] C ≠ ∞) {W : Set ℂ} {φ : ℂ → ℂ} (hW : IsOpen W)
     (hregion : filledHull C ⊆ W) (hφ : ContDiffOn ℝ 1 φ W) :
@@ -486,9 +527,11 @@ theorem IsJordanCurve.integrableOn_inner_outerNormal_filledHull_sdiff (hC : IsJo
   filter_upwards [hα.ae_outerNormal_filledHull_sdiff hL hclosed hinj] with s hs
   rw [hs]
 
-/-- **Gauss–Green theorem for a rectifiable Jordan domain.** For every rectifiable Jordan curve
-`C ⊆ ℂ`, every open neighbourhood `W` of `filledHull C`, and every `C¹` vector field `φ : ℂ → ℂ` on
-`W`, `∫_{filledHull C \ C} tr(Dφ) = ∫_C ⟪φ, outerNormal volume ⊤ (filledHull C \ C)⟫ ∂μHE[1]`. -/
+/-- *Gauss–Green theorem for a rectifiable Jordan domain.* For every rectifiable Jordan curve
+$`C \subseteq \mathbb{C}`, every open neighbourhood {lean}`W` of {lean}`filledHull C`, and every
+$`C^1` vector field $`\varphi : \mathbb{C} \to \mathbb{C}` on {lean}`W`,
+$`\int_{\operatorname{filledHull}(C) \setminus C} \operatorname{tr}(D\varphi) = \int_C \langle \varphi, \operatorname{outerNormal}(\operatorname{volume}, \top, \operatorname{filledHull}(C) \setminus C) \rangle \, d\mu_{\mathrm{HE}}^{1}`.
+-/
 theorem IsJordanCurve.setIntegral_filledHull_sdiff_trace_fderiv_eq (hC : IsJordanCurve C)
     (hfin : μHE[1] C ≠ ∞) {W : Set ℂ} {φ : ℂ → ℂ} (hW : IsOpen W)
     (hregion : filledHull C ⊆ W) (hφ : ContDiffOn ℝ 1 φ W) :

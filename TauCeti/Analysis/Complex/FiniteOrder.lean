@@ -8,27 +8,31 @@ module
 public import Mathlib.Analysis.Meromorphic.NormalForm
 public import TauCeti.Analysis.Complex.GrowthOrder
 import TauCeti.Analysis.Meromorphic.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions of finite order
 
-`TauCeti.IsFiniteOrder f` means that `f` satisfies `OrderLE f A` for some real exponent.
-As with `OrderLE`, holomorphy is not part of the predicate. This separates the growth
-condition from the analytic hypotheses in applications to entire functions.
+{forward_lean}`TauCeti.IsFiniteOrder f` means that $`f` satisfies
+{forward_lean (ns := TauCeti.OrderLE)}`OrderLE f A` for some real exponent. As with
+{forward_lean (ns := TauCeti.OrderLE)}`OrderLE`, holomorphy is not part of the predicate. This
+separates the growth condition from the analytic hypotheses in applications to entire functions.
 
 Finite order is preserved by sums, products, and affine substitution. Multiplication by
 a nonzero polynomial and invertible affine substitution preserve it in both directions.
 These equivalences allow pole-clearing polynomials and changes of variable to be removed
 from growth hypotheses. For continuous functions, finite order is equivalent to a global
-bound by `C * exp (‖z‖ ^ A)` with positive constants, and it gives a bound
-`exp (C * (1 + ‖z‖) ^ d)` with a natural exponent `d`, which is convenient for composing with
+bound by $`C \cdot \exp (\|z\|^A)` with positive constants, and it gives a bound
+$`\exp (C \cdot (1 + \|z\|)^d)` with a natural exponent $`d`, which is convenient for composing with
 polynomial maps. The exponential has finite order, whereas its self-composition does not. A
 function in meromorphic normal form of finite order has no poles outside a bounded set, since it
 is bounded near every point there.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., §11.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., §11.
 -/
 
 public section
@@ -82,9 +86,9 @@ theorem comp_mul_add (hf : IsFiniteOrder f) (a b : ℂ) :
   obtain ⟨A, hA⟩ := hf
   exact (hA.comp_mul_add a b).isFiniteOrder
 
-/-- A finite-order function is `O(exp (B ‖w‖ ^ A))` at infinity for some `A` and `B`, along any
-filter finer than `cobounded ℂ`, such as its restriction to a vertical strip. This is the growth
-input of the explicit Phragmén–Lindelöf principles on strips. -/
+/-- A finite-order function is $`O(\exp (B \|w\|^A))` at infinity for some $`A` and $`B`, along any
+filter finer than {lean}`cobounded ℂ`, such as its restriction to a vertical strip. This is the
+growth input of the explicit Phragmén–Lindelöf principles on strips. -/
 theorem exists_isBigO_exp_mul_rpow (h : IsFiniteOrder f) (l : Filter ℂ) :
     ∃ A B : ℝ, f =O[cobounded ℂ ⊓ l] fun w ↦ Real.exp (B * ‖w‖ ^ A) := by
   obtain ⟨A, hA⟩ := h
@@ -101,8 +105,8 @@ theorem isFiniteOrder_const (c : ℂ) : IsFiniteOrder (fun _ ↦ c) :=
 theorem _root_.Polynomial.isFiniteOrder_eval (p : Polynomial ℂ) : IsFiniteOrder p.eval :=
   p.orderLE_eval.isFiniteOrder
 
-/-- Multiplication by a nonzero polynomial preserves an order bound `A ≥ 0` in both directions.
-For `A < 0` the reverse direction fails: `1` has order at most `-1`, but `z` does not. -/
+/-- Multiplication by a nonzero polynomial preserves an order bound $`A \ge 0` in both directions.
+For $`A < 0` the reverse direction fails: $`1` has order at most $`-1`, but $`z` does not. -/
 @[simp]
 theorem orderLE_polynomial_mul_iff {p : Polynomial ℂ} (hp : p ≠ 0) (hA : 0 ≤ A) :
     OrderLE (fun z ↦ p.eval z * f z) A ↔ OrderLE f A := by
@@ -146,8 +150,8 @@ theorem isFiniteOrder_iff_exists_bound (hf : Continuous f) :
       exact IsBigO.of_bound C (Filter.Eventually.of_forall fun z ↦ by simpa using hC z)
     exact hO.trans (by simpa using isBigO_exp_mul_norm_rpow (E := ℂ) 1 hB)
 
-/-- A continuous function of finite order has a global bound `exp (C * (1 + ‖z‖) ^ d)` with
-`C > 0` and a natural exponent `d`. Since only natural powers of `1 + ‖z‖` occur, the bound is
+/-- A continuous function of finite order has a global bound $`\exp (C \cdot (1 + \|z\|)^d)` with
+$`C > 0` and a natural exponent $`d`. Since only natural powers of $`1 + \|z\|` occur, the bound is
 easily transported along polynomial maps. -/
 theorem IsFiniteOrder.exists_norm_le_exp_mul_one_add_norm_pow (h : IsFiniteOrder f)
     (hf : Continuous f) : ∃ C > 0, ∃ d : ℕ, ∀ z, ‖f z‖ ≤ Real.exp (C * (1 + ‖z‖) ^ d) := by
@@ -196,9 +200,10 @@ theorem not_isFiniteOrder_cexp_cexp : ¬ IsFiniteOrder (fun z ↦ cexp (cexp z))
     simp [abs_of_nonneg hx]
   exact not_isBoundedUnder_of_tendsto_atTop hl hO
 
-/-- **A function of finite order has no poles outside a bounded set.** If `f` is in meromorphic
-normal form everywhere and has order at most `A`, then it is analytic outside a bounded set: near
-each point there, `f` is bounded by the continuous function `C * exp (‖z‖ ^ B)`, `B > max A 0`. -/
+/-- *A function of finite order has no poles outside a bounded set.* If {lean}`f` is in meromorphic
+normal form everywhere and has order at most {lean}`A`, then it is analytic outside a bounded set:
+near each point there, {lean}`f` is bounded by the continuous function $`C \cdot \exp (\|z\|^B)`,
+{forward_lean}`B > max A 0`. -/
 theorem OrderLE.eventually_analyticAt_cobounded (hf : ∀ z, MeromorphicNFAt f z)
     (hA : OrderLE f A) : ∀ᶠ z in cobounded ℂ, AnalyticAt ℂ f z := by
   set B := max A 0 + 1

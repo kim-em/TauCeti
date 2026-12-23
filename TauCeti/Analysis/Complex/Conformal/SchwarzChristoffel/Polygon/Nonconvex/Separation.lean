@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Polygon.LongTurn
 public import TauCeti.Analysis.Complex.PlaneSeparation.Segment
 
+set_option doc.verso true
+
 /-!
 # A nonconvex separation test for Schwarz--Christoffel sides
 
@@ -21,8 +23,8 @@ needed to check global simplicity from finite vertex and angle information.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section

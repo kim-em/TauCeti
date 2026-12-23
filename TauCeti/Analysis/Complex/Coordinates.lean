@@ -12,42 +12,48 @@ import Mathlib.Analysis.Normed.Module.Normalize
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.LinearAlgebra.Complex.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real coordinates of the complex plane
 
-The real linear coordinate interchange is an involution with determinant `-1`, recording
-the reversal of orientation. Any `v` has real coordinates in the real basis `u`, `r * u * I`,
-`u ≠ 0`, `r ≠ 0`, of radial and angular directions at the point `r * u`
-(`Complex.eq_re_mul_add_im_div_mul`). The real frame `(1, 0)`, `(i, 0)`, `(0, 1)` of `ℂ × ℝ` is
-linearly independent. A point `c ± t * I` of a vertical line with `c ≠ 0` is nonzero
-(`Complex.ofReal_add_mul_I_ne_zero`, `Complex.ofReal_sub_mul_I_ne_zero`), and with `c ≠ 1` the
-point `c + t * I` is different from `1` (`Complex.ofReal_add_mul_I_sub_one_ne_zero`). Its
-product with the mirror point `c - t * I` is `c ^ 2 + t ^ 2`
-(`Complex.ofReal_add_mul_I_mul_sub_mul_I`).
+The real linear coordinate interchange is an involution with determinant $`-1`, recording the
+reversal of orientation. Any $`v` has real coordinates in the real basis $`u`, $`r \cdot u \cdot I`,
+$`u \ne 0`, $`r \ne 0`, of radial and angular directions at the point $`r \cdot u`
+({forward}`Complex.eq_re_mul_add_im_div_mul`). The real frame $`(1, 0)`, $`(i, 0)`, $`(0, 1)` of
+$`\mathbb{C} \times \mathbb{R}` is linearly independent. A point $`c \pm t \cdot I` of a vertical
+line with $`c \ne 0` is nonzero ({forward}`Complex.ofReal_add_mul_I_ne_zero`,
+{forward}`Complex.ofReal_sub_mul_I_ne_zero`), and with $`c \ne 1` the point $`c + t \cdot I` is
+different from $`1` ({forward}`Complex.ofReal_add_mul_I_sub_one_ne_zero`). Its product with the
+mirror point $`c - t \cdot I` is $`c^2 + t^2` ({forward}`Complex.ofReal_add_mul_I_mul_sub_mul_I`).
 
-In the frame of a nonzero direction `v`, the point `v (s ± h i)` on either side of the line through
-`v s` with direction `v` has imaginary coordinate `±h`
-(`TauCeti.mul_add_mul_I_sub_mul_div_im`) and lies at distance `‖v‖ * |h|` from `v s`
-(`Complex.dist_mul_add_mul_I`).
+In the frame of a nonzero direction $`v`, the point $`v(s \pm h i)` on either side of the line
+through $`v s` with direction $`v` has imaginary coordinate $`\pm h`
+({forward}`TauCeti.mul_add_mul_I_sub_mul_div_im`) and lies at distance $`\|v\| \cdot |h|` from
+$`v s` ({forward}`Complex.dist_mul_add_mul_I`).
 
-A rank-one map `L.smulRight w` built from a real functional `L` on `ℂ` splits along the real
-basis `1, I` as `L 1 • re ⊗ w + L I • im ⊗ w`
-(`ContinuousLinearMap.smulRight_eq_re_add_im`). A real-linear map `D` on `ℂ`
-precomposed with multiplication by `c = a + b i`, tested in the Cauchy–Riemann combination with an
-operator `A`, is `D (c * 1) + A D (c * I) = a (D 1 + A D i) + b (D i - A D 1)`
-(`ContinuousLinearMap.apply_mul_one_add_apply_mul_I`). For a real functional `c` this is
-`c (a·1) + i c (a·i) = conj a (c 1 + i c i)`
-(`ContinuousLinearMap.ofReal_apply_mul_one_add_I_mul_ofReal_apply_mul_I`). The Euclidean pairing
-`A 1 · conj (B 1) + A i · conj (B i)` of two such maps scales by `|c|²` when both are precomposed
-with multiplication by `c` (`ContinuousLinearMap.apply_mul_conj_add_apply_mul_conj_comp_mul`).
+A rank-one map {name}`ContinuousLinearMap.smulRight` of $`L` and $`w` built from a real functional
+$`L` on $`\mathbb{C}` splits along the real basis $`1, I` as
+$`L 1 \cdot re \otimes w + L I \cdot im \otimes w`
+({forward}`ContinuousLinearMap.smulRight_eq_re_add_im`). A real-linear map $`D` on $`\mathbb{C}`
+precomposed with multiplication by $`c = a + b i`, tested in the Cauchy–Riemann combination with an
+operator $`A`, is $`D(c \cdot 1) + A(D, c \cdot I) = a(D(1) + A(D, i)) + b(D(i) - A(D, 1))`
+({forward}`ContinuousLinearMap.apply_mul_one_add_apply_mul_I`). For a real functional $`c` this is
+$`c(a\cdot1) + i(c, a\cdot i) = \operatorname{conj}(a, c(1) + i(c, i))`
+({forward}`ContinuousLinearMap.ofReal_apply_mul_one_add_I_mul_ofReal_apply_mul_I`). The Euclidean
+pairing $`A(1) \cdot \operatorname{conj}(B(1)) + A(i) \cdot \operatorname{conj}(B(i))` of two such
+maps scales by $`|c|^2` when both are precomposed with multiplication by $`c`
+({forward}`ContinuousLinearMap.apply_mul_conj_add_apply_mul_conj_comp_mul`).
 
-If two complex numbers `ω₁`, `ω₂` span a parallelogram of nonzero oriented area
-`Im (conj ω₁ ω₂)`, so that they are linearly independent over `ℝ`
-(`TauCeti.linearIndependent_pair_iff_im_conj_mul_ne_zero`), the real coordinates
-`p ↦ p₀ ω₁ + p₁ ω₂` in the basis `ω₁`, `ω₂` are a real-linear equivalence
-`TauCeti.periodCoordEquiv` of `Fin 2 → ℝ` with `ℂ`. The standard basis `1`, `i` satisfies this
-hypothesis (`TauCeti.im_conj_one_mul_I_ne_zero`).
+If two complex numbers $`\omega_1`, $`\omega_2` span a parallelogram of nonzero oriented area
+$`\operatorname{Im}(\operatorname{conj}(\omega_1, \omega_2))`, so that they are linearly independent
+over $`\mathbb{R}` ({name}`TauCeti.linearIndependent_pair_iff_im_conj_mul_ne_zero`), the real
+coordinates $`p \mapsto p_0 \omega_1 + p_1 \omega_2` in the basis $`\omega_1`, $`\omega_2` are a
+real-linear equivalence {forward}`TauCeti.periodCoordEquiv` of {lean}`Fin 2 → ℝ` with $`\mathbb{C}`.
+The standard basis $`1`, $`i` satisfies this hypothesis
+({forward}`TauCeti.im_conj_one_mul_I_ne_zero`).
 -/
 
 public section
@@ -59,7 +65,7 @@ noncomputable def coordinateSwapCLE : ℂ ≃L[ℝ] ℂ :=
   (equivRealProdCLM.trans (ContinuousLinearEquiv.prodComm ℝ ℝ ℝ)).trans
     equivRealProdCLM.symm
 
-/-- Coordinate swap sends `(x,y)` to `(y,x)`. -/
+/-- Coordinate swap sends $`(x,y)` to $`(y,x)`. -/
 @[simp]
 theorem coordinateSwapCLE_apply (z : ℂ) : coordinateSwapCLE z = ⟨z.im, z.re⟩ := (rfl)
 
@@ -69,11 +75,11 @@ theorem coordinateSwapCLE_symm : coordinateSwapCLE.symm = coordinateSwapCLE := b
   ext z
   rfl
 
-/-- Coordinate interchange sends `1` to `I`. -/
+/-- Coordinate interchange sends $`1` to {name}`I`. -/
 theorem coordinateSwapCLE_one : coordinateSwapCLE 1 = I :=
   Complex.ext (by simp) (by simp)
 
-/-- Coordinate interchange sends `I` to `1`. -/
+/-- Coordinate interchange sends {name}`I` to $`1`. -/
 theorem coordinateSwapCLE_I : coordinateSwapCLE I = 1 :=
   Complex.ext (by simp) (by simp)
 
@@ -81,19 +87,19 @@ theorem coordinateSwapCLE_I : coordinateSwapCLE I = 1 :=
 theorem coordinateSwapCLE_coordinateSwapCLE (z : ℂ) :
     coordinateSwapCLE (coordinateSwapCLE z) = z := (rfl)
 
-/-- Interchanging the coordinates has real determinant `-1`. -/
+/-- Interchanging the coordinates has real determinant $`-1`. -/
 @[simp]
 theorem det_coordinateSwapCLE : coordinateSwapCLE.toLinearEquiv.toLinearMap.det = -1 := by
   rw [LinearMap.det_complex]
   simp
 
-/-- The determinant unit of coordinate interchange is `-1`. -/
+/-- The determinant unit of coordinate interchange is $`-1`. -/
 @[simp]
 theorem linearEquiv_det_coordinateSwapCLE : coordinateSwapCLE.toLinearEquiv.det = -1 := by
   simp [← Units.val_inj]
 
-/-- A vector `v` in polar coordinates at a point `r * u` with `u ≠ 0`, `r ≠ 0`: its components
-along the radial direction `u` and the angular direction `r * u * I`. -/
+/-- A vector {lean}`v` in polar coordinates at a point $`r \cdot u` with $`u \ne 0`, $`r \ne 0`: its
+components along the radial direction {lean}`u` and the angular direction $`r \cdot u \cdot I`. -/
 theorem eq_re_mul_add_im_div_mul {u : ℂ} (hu : u ≠ 0) {r : ℝ} (hr : r ≠ 0) (v : ℂ) :
     v = ((v / u).re : ℂ) * u + (((v / u).im / r : ℝ) : ℂ) * (r * u * I) := by
   have hr' : (r : ℂ) ≠ 0 := ofReal_ne_zero.2 hr
@@ -101,7 +107,8 @@ theorem eq_re_mul_add_im_div_mul {u : ℂ} (hu : u ≠ 0) {r : ℝ} (hr : r ≠ 
   push_cast
   field_simp
 
-/-- The real frame `(1, 0)`, `(i, 0)`, `(0, 1)` of `ℂ × ℝ` is linearly independent. -/
+/-- The real frame $`(1, 0)`, $`(i, 0)`, $`(0, 1)` of $`\mathbb{C} \times \mathbb{R}` is linearly
+independent. -/
 theorem linearIndependent_one_zero_I_zero_zero_one :
     LinearIndependent ℝ ![((1 : ℂ), (0 : ℝ)), (I, 0), (0, 1)] := by
   refine Fintype.linearIndependent_iff.2 fun g hg i ↦ ?_
@@ -111,51 +118,53 @@ theorem linearIndependent_one_zero_I_zero_zero_one :
   · simpa using congrArg (fun x : ℂ × ℝ ↦ x.1.im) hg
   · simpa using congrArg Prod.snd hg
 
-/-- A point `c + t * I` of the vertical line `Re z = c` is nonzero as soon as `c` is.  Mathlib's
-`Complex.ne_zero_of_re_pos` covers only the positive-real-part case. -/
+/-- A point $`c + t \cdot I` of the vertical line $`\operatorname{Re} z = c` is nonzero as soon as
+{lean}`c` is. Mathlib's {name}`Complex.ne_zero_of_re_pos` covers only the positive-real-part case.
+-/
 theorem ofReal_add_mul_I_ne_zero {c : ℝ} (hc : c ≠ 0) (t : ℝ) : (c : ℂ) + t * I ≠ 0 :=
   fun h ↦ hc (by simpa using congrArg Complex.re h)
 
-/-- The mirror point `c - t * I` of the vertical line `Re z = c` is nonzero as soon as `c` is. -/
+/-- The mirror point $`c - t \cdot I` of the vertical line $`\operatorname{Re} z = c` is nonzero as
+soon as {lean}`c` is. -/
 theorem ofReal_sub_mul_I_ne_zero {c : ℝ} (hc : c ≠ 0) (t : ℝ) : (c : ℂ) - t * I ≠ 0 :=
   fun h ↦ hc (by simpa using congrArg Complex.re h)
 
-/-- Subtracting `1` from a point `c + t * I` of a vertical line moves it to the line
-`Re z = c - 1` at the same height. -/
+/-- Subtracting $`1` from a point $`c + t \cdot I` of a vertical line moves it to the line
+$`\operatorname{Re} z = c - 1` at the same height. -/
 theorem ofReal_add_mul_I_sub_one (c t : ℝ) : (c : ℂ) + t * I - 1 = ((c - 1 : ℝ) : ℂ) + t * I := by
   push_cast
   ring
 
-/-- A point `c + t * I` of the vertical line `Re z = c` is different from `1` as soon as `c ≠ 1`,
-in the form `c + t * I - 1 ≠ 0`. -/
+/-- A point $`c + t \cdot I` of the vertical line $`\operatorname{Re} z = c` is different from $`1`
+as soon as $`c \ne 1`, in the form $`c + t \cdot I - 1 \ne 0`. -/
 theorem ofReal_add_mul_I_sub_one_ne_zero {c : ℝ} (hc : c ≠ 1) (t : ℝ) :
     (c : ℂ) + t * I - 1 ≠ 0 := by
   rw [ofReal_add_mul_I_sub_one]
   exact ofReal_add_mul_I_ne_zero (sub_ne_zero.mpr hc) t
 
-/-- A point `c + t * I` times its mirror image `c - t * I` in the real axis is `c ^ 2 + t ^ 2`, the
-form of `Complex.mul_conj` in real coordinates. -/
+/-- A point $`c + t \cdot I` times its mirror image $`c - t \cdot I` in the real axis is
+$`c^2 + t^2`, the form of {name}`Complex.mul_conj` in real coordinates. -/
 theorem ofReal_add_mul_I_mul_sub_mul_I (c t : ℝ) :
     ((c : ℂ) + t * I) * ((c : ℂ) - t * I) = ((c ^ 2 + t ^ 2 : ℝ) : ℂ) := by
   push_cast
   linear_combination (-(t : ℂ) ^ 2) * I_sq
 
-/-- The point `h` units off the line `s ↦ v * s` in the direction `v * I` is at distance
-`‖v‖ * |h|` from the line point. -/
+/-- The point {lean}`h` units off the line $`s \mapsto v \cdot s` in the direction $`v \cdot I` is
+at distance $`\|v\| \cdot |h|` from the line point. -/
 theorem dist_mul_add_mul_I (v : ℂ) (s h : ℝ) : dist (v * (s + h * I)) (v * s) = ‖v‖ * |h| := by
   rw [dist_eq_norm]
   have : v * (s + h * I) - v * s = v * (h * I) := by ring
   rw [this, norm_mul, norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs]
 
-/-- The point `h` units off the line `s ↦ v * s` in the direction `-(v * I)` is at distance
-`‖v‖ * |h|` from the line point. -/
+/-- The point {lean}`h` units off the line $`s \mapsto v \cdot s` in the direction $`-(v \cdot I)`
+is at distance $`\|v\| \cdot |h|` from the line point. -/
 theorem dist_mul_sub_mul_I (v : ℂ) (s h : ℝ) : dist (v * (s - h * I)) (v * s) = ‖v‖ * |h| := by
   have := dist_mul_add_mul_I v s (-h)
   rwa [ofReal_neg, neg_mul, ← sub_eq_add_neg, abs_neg] at this
 
 open Metric NormedSpace in
 /-- For two distinct lines through the origin, the distance to the nearer line is at most
-a fixed fraction of the distance to the origin. The lines are `ℝ` and `u ℝ`. -/
+a fixed fraction of the distance to the origin. The lines are $`\mathbb{R}` and $`u \mathbb{R}`. -/
 theorem exists_min_abs_im_le_mul_norm {u : ℂ} (hu : u.im ≠ 0) :
     ∃ q : ℝ, 0 ≤ q ∧ q < 1 ∧ ∀ z : ℂ, min |z.im| (‖u‖ * |(z / u).im|) ≤ q * ‖z‖ := by
   have hu₀ : u ≠ 0 := fun h => hu (by simp [h])
@@ -198,13 +207,13 @@ theorem neg_im_one_div_sq (z : ℂ) :
   simp [pow_two, Complex.mul_im]
   ring
 
-/-- The negative imaginary part of `I` divided by a square in Cartesian coordinates. -/
+/-- The negative imaginary part of {name}`I` divided by a square in Cartesian coordinates. -/
 theorem neg_im_I_div_sq (z : ℂ) :
     -(Complex.I / z ^ 2).im = (z.im ^ 2 - z.re ^ 2) / Complex.normSq z ^ 2 := by
   simp [Complex.div_im, pow_two, Complex.normSq_mul, Complex.mul_re]
   ring
 
-/-- The negative imaginary part of `-1` divided by a square in Cartesian coordinates. -/
+/-- The negative imaginary part of $`-1` divided by a square in Cartesian coordinates. -/
 theorem neg_im_neg_one_div_sq (z : ℂ) :
     -((-1 : ℂ) / z ^ 2).im = -(2 * z.re * z.im) / Complex.normSq z ^ 2 := by
   simpa only [neg_div, Complex.neg_im, neg_neg] using
@@ -220,8 +229,8 @@ open Complex
 
 variable {v : ℂ} {s : ℝ}
 
-/-- The imaginary part of the coordinate, in the frame of `v`, of the point `v * (s + h * I)`
-relative to the line point `v * s` is `h`. -/
+/-- The imaginary part of the coordinate, in the frame of {lean}`v`, of the point
+$`v \cdot (s + h \cdot I)` relative to the line point $`v \cdot s` is {lean}`h`. -/
 @[simp]
 theorem mul_add_mul_I_sub_mul_div_im (hv : v ≠ 0) (h : ℝ) :
     ((v * (s + h * I) - v * s) / v).im = h := by
@@ -231,8 +240,8 @@ theorem mul_add_mul_I_sub_mul_div_im (hv : v ≠ 0) (h : ℝ) :
   rw [this]
   simp only [mul_im, ofReal_re, I_re, mul_zero, ofReal_im, I_im, mul_one, add_zero]
 
-/-- The imaginary part of the coordinate, in the frame of `v`, of the point `v * (s - h * I)`
-relative to the line point `v * s` is `-h`. -/
+/-- The imaginary part of the coordinate, in the frame of {lean}`v`, of the point
+$`v \cdot (s - h \cdot I)` relative to the line point $`v \cdot s` is $`-h`. -/
 @[simp]
 theorem mul_sub_mul_I_sub_mul_div_im (hv : v ≠ 0) (h : ℝ) :
     ((v * (s - h * I) - v * s) / v).im = -h := by
@@ -247,31 +256,34 @@ open Complex ComplexConjugate
 
 variable {ω₁ ω₂ : ℂ}
 
-/-- The basis `1`, `i` of `ℂ` spans a parallelogram of nonzero oriented area `Im (conj 1 · i)`,
-so it satisfies the hypothesis of `TauCeti.periodCoordEquiv`. -/
+/-- The basis $`1`, $`i` of $`\mathbb{C}` spans a parallelogram of nonzero oriented area
+$`\operatorname{Im}(\operatorname{conj}(1) \cdot i)`, so it satisfies the hypothesis of
+{forward}`TauCeti.periodCoordEquiv`. -/
 theorem im_conj_one_mul_I_ne_zero : (conj (1 : ℂ) * I).im ≠ 0 := by
   simp
 
-/-- The real coordinates `p ↦ p₀ ω₁ + p₁ ω₂` in the basis `ω₁`, `ω₂` of `ℂ` over `ℝ`, a
-real-linear equivalence when `ω₁` and `ω₂` are linearly independent. -/
+/-- The real coordinates $`p \mapsto p_0 \omega_1 + p_1 \omega_2` in the basis {lean}`ω₁`,
+{lean}`ω₂` of $`\mathbb{C}` over $`\mathbb{R}`, a real-linear equivalence when {lean}`ω₁` and
+{lean}`ω₂` are linearly independent. -/
 noncomputable def periodCoordEquiv (hω : (conj ω₁ * ω₂).im ≠ 0) : (Fin 2 → ℝ) ≃L[ℝ] ℂ :=
   (basisOfLinearIndependentOfCardEqFinrank
     (linearIndependent_pair_iff_im_conj_mul_ne_zero.2 hω)
     (by simp)).equivFun.symm.toContinuousLinearEquiv
 
-/-- The coordinates in the basis `ω₁`, `ω₂` send `p` to `p₀ ω₁ + p₁ ω₂`. -/
+/-- The coordinates in the basis {lean}`ω₁`, {lean}`ω₂` send {lean}`p` to
+$`p_0 \omega_1 + p_1 \omega_2`. -/
 @[simp]
 theorem periodCoordEquiv_apply (hω : (conj ω₁ * ω₂).im ≠ 0) (p : Fin 2 → ℝ) :
     periodCoordEquiv hω p = p 0 * ω₁ + p 1 * ω₂ := by
   simp [periodCoordEquiv, Module.Basis.equivFun_symm_apply, Fin.sum_univ_two, real_smul]
 
-/-- The coordinates of `ω₁` in the basis `ω₁`, `ω₂` are `(1, 0)`. -/
+/-- The coordinates of {lean}`ω₁` in the basis {lean}`ω₁`, {lean}`ω₂` are $`(1, 0)`. -/
 @[simp]
 theorem periodCoordEquiv_symm_apply_ω₁ (hω : (conj ω₁ * ω₂).im ≠ 0) :
     (periodCoordEquiv hω).symm ω₁ = Pi.single 0 1 :=
   (periodCoordEquiv hω).symm_apply_eq.2 (by simp)
 
-/-- The coordinates of `ω₂` in the basis `ω₁`, `ω₂` are `(0, 1)`. -/
+/-- The coordinates of {lean}`ω₂` in the basis {lean}`ω₁`, {lean}`ω₂` are $`(0, 1)`. -/
 @[simp]
 theorem periodCoordEquiv_symm_apply_ω₂ (hω : (conj ω₁ * ω₂).im ≠ 0) :
     (periodCoordEquiv hω).symm ω₂ = Pi.single 1 1 :=
@@ -283,8 +295,8 @@ end TauCeti
 
 namespace ContinuousLinearMap
 
-/-- The rank-one map `L.smulRight w` determined by a real functional `L` on `ℂ` splits along the
-real basis `1, I` of `ℂ`. -/
+/-- The rank-one map {lean}`L.smulRight w` determined by a real functional {lean}`L` on
+$`\mathbb{C}` splits along the real basis $`1, I` of $`\mathbb{C}`. -/
 theorem smulRight_eq_re_add_im {F : Type*} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F]
     [IsTopologicalAddGroup F] [ContinuousSMul ℝ F] (L : ℂ →L[ℝ] ℝ) (w : F) :
     L.smulRight w =
@@ -294,8 +306,10 @@ theorem smulRight_eq_re_add_im {F : Type*} [AddCommGroup F] [Module ℝ F] [Topo
   simp only [ContinuousLinearMap.coe_coe, smul_eq_mul] at hv
   simp [hv, add_smul, smul_smul, mul_comm]
 
-/-- A real-linear map `D` on `ℂ`, precomposed with multiplication by `c = a + b i`, tested in the
-Cauchy–Riemann combination: `D (c·1) + A D (c·i) = a (D 1 + A D i) + b (D i - A D 1)`. -/
+/-- A real-linear map {lean}`D` on $`\mathbb{C}`, precomposed with multiplication by $`c = a + b i`,
+tested in the Cauchy–Riemann combination:
+$`D(c\cdot 1) + A(D(c\cdot i)) = a(D(1) + A(D(i))) + b(D(i) - A(D(1)))`.
+-/
 theorem apply_mul_one_add_apply_mul_I {F : Type*} [AddCommGroup F] [Module ℝ F]
     [TopologicalSpace F] (D : ℂ →L[ℝ] F) (A : F →L[ℝ] F) (c : ℂ) :
     D (c * 1) + A (D (c * Complex.I)) =
@@ -307,8 +321,10 @@ theorem apply_mul_one_add_apply_mul_I {F : Type*} [AddCommGroup F] [Module ℝ F
   abel
 
 open scoped ComplexConjugate in
-/-- The Euclidean pairing `A 1 · conj (B 1) + A i · conj (B i)` of two `ℝ`-linear maps
-`A, B : ℂ → ℂ` scales by `|c|²` when both are precomposed with multiplication by `c`. -/
+/-- The Euclidean pairing
+$`A(1) \cdot \operatorname{conj}(B(1)) + A(i) \cdot \operatorname{conj}(B(i))` of two
+$`\mathbb{R}`-linear maps $`A, B : \mathbb{C} \to \mathbb{C}` scales by $`|c|^2` when both are
+precomposed with multiplication by {lean}`c`. -/
 theorem apply_mul_conj_add_apply_mul_conj_comp_mul (A B : ℂ →L[ℝ] ℂ) (c : ℂ) :
     A c * conj (B c) + A (Complex.I * c) * conj (B (Complex.I * c)) =
       (Complex.normSq c : ℂ) * (A 1 * conj (B 1) + A Complex.I * conj (B Complex.I)) := by
@@ -329,8 +345,9 @@ theorem apply_mul_conj_add_apply_mul_conj_comp_mul (A B : ℂ →L[ℝ] ℂ) (c 
   ring
 
 open ComplexConjugate in
-/-- A real functional `c` on `ℂ`, precomposed with multiplication by `a`, in the complex
-combination `c 1 + i c i`: `c (a·1) + i c (a·i) = conj a (c 1 + i c i)`. -/
+/-- A real functional {lean}`c` on $`\mathbb{C}`, precomposed with multiplication by {lean}`a`, in
+the complex combination $`c(1) + i\, c(i)`:
+$`c(a\cdot1) + i(c, a\cdot i) = \operatorname{conj}(a, c(1) + i(c, i))`. -/
 theorem ofReal_apply_mul_one_add_I_mul_ofReal_apply_mul_I (c : ℂ →L[ℝ] ℝ) (a : ℂ) :
     (c (a * 1) : ℂ) + Complex.I * c (a * Complex.I) =
       conj a * (c 1 + Complex.I * c Complex.I) := by

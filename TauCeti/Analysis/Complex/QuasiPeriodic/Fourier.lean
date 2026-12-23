@@ -12,53 +12,60 @@ import TauCeti.Analysis.Complex.Periodic.Basic
 import TauCeti.Analysis.Fourier.FourierCoeffOn
 import TauCeti.Analysis.Fourier.RiemannLebesgue
 import Mathlib.Analysis.Analytic.IsolatedZeros
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted Fourier analysis of quasi-periodic entire functions
 
-Via the exponential coordinate `w = exp (2πiz)` (`Function.Periodic.qParam 1`) and Laurent
-expansion of periodic cusp functions on `ℂ \ {0}`
-(`TauCeti.hasLaurentSeriesOnAnnulus_cuspFunction`), every entire function `s : ℂ → ℂ` satisfying
-`s (z + 1) = exp (2πiα) * s z` expands into a twisted Fourier series with coefficients
-`twistedFourierCoeff α s m = fourierCoeffOn zero_lt_one (fun t => exp (-2πiαt) * s t) m`.
-More generally, an entire `s` with `s (z + T) = exp (μT) * s z` for a period `T > 0` and a complex
-exponent `μ` is the sum of `∑ c_n e^{(μ + 2πin/T)z}`, where `c_n` are the Fourier coefficients on
-`[0, T]` of `t ↦ exp (-μt) * s t`.
+Via the exponential coordinate $`w = \exp(2\pi i z)` ({lean}`Function.Periodic.qParam 1`) and
+Laurent expansion of periodic cusp functions on $`\mathbb{C} \setminus \{0\}`
+({name}`TauCeti.hasLaurentSeriesOnAnnulus_cuspFunction`), every entire function
+$`s : \mathbb{C} \to \mathbb{C}` satisfying $`s(z + 1) = \exp(2\pi i\alpha) \cdot s(z)` expands into
+a twisted Fourier series with coefficients
+$`\operatorname{twistedFourierCoeff}(\alpha, s, m) = \operatorname{fourierCoeffOn}(\operatorname{zero\_lt\_one}, t \mapsto \exp(-2\pi i\alpha t) \cdot s(t), m)`.
+More generally, an entire $`s` with $`s(z + T) = \exp(\mu T) \cdot s(z)` for a period $`T > 0` and a
+complex exponent $`\mu` is the sum of $`\sum c_n e^{(\mu + 2\pi i n/T)z}`, where $`c_n` are the
+Fourier coefficients on $`[0, T]` of $`t \mapsto \exp(-\mu t) \cdot s(t)`.
 
 ## Main definitions
 
-* `TauCeti.twistedFourierCoeff`: the `m`-th twisted Fourier coefficient on `[0, 1]`.
+* {forward}`TauCeti.twistedFourierCoeff`: the $`m`-th twisted Fourier coefficient on $`[0, 1]`.
 
 ## Main results
 
-* `TauCeti.twistedFourierCoeff_eq_integral`: the explicit integral formula
-  `∫ t in 0..1, exp (-2πi(m + α)t) * s t`.
-* `TauCeti.twistedFourierCoeff_zero`, `TauCeti.twistedFourierCoeff_smul`,
-  `TauCeti.twistedFourierCoeff_add`, and `TauCeti.twistedFourierCoeff_add_intCast`: linearity and
-  integer twist-shift reindexing of `twistedFourierCoeff`.
-* `TauCeti.hasSum_twistedFourierCoeff`: twisted Fourier expansion of quasi-periodic entire
+* {forward}`TauCeti.twistedFourierCoeff_eq_integral`: the explicit integral formula
+  $`\int_0^1 \exp(-2\pi i(m + \alpha)t) \cdot s(t) \, dt`.
+* {forward}`TauCeti.twistedFourierCoeff_zero`, {forward}`TauCeti.twistedFourierCoeff_smul`,
+  {forward}`TauCeti.twistedFourierCoeff_add`, and
+  {forward}`TauCeti.twistedFourierCoeff_add_intCast`: linearity and integer twist-shift reindexing
+  of {forward (full := TauCeti.twistedFourierCoeff)}`twistedFourierCoeff`.
+* {forward}`TauCeti.hasSum_twistedFourierCoeff`: twisted Fourier expansion of quasi-periodic entire
   functions.
-* `TauCeti.summable_norm_twistedFourierCoeff_mul_exp` and
-  `TauCeti.summable_norm_twistedFourierCoeff`: exponential coefficient decay and absolute
+* {forward}`TauCeti.summable_norm_twistedFourierCoeff_mul_exp` and
+  {forward}`TauCeti.summable_norm_twistedFourierCoeff`: exponential coefficient decay and absolute
   summability.
-* `TauCeti.hasSum_fourierCoeffOn_mul_cexp` and `TauCeti.superGeometricDecay_fourierCoeffOn`:
-  Fourier expansion of entire functions with `s (z + T) = exp (μT) * s z`, and super-geometric
-  decay of its coefficients.
-* `TauCeti.tsum_mul_cexp_add_ofReal` and `TauCeti.fourierCoeffOn_tsum_mul_cexp`: conversely,
-  `∑ c_n e^{(μ + 2πin/T)z}` satisfies `s (z + T) = exp (μT) * s z`, and for absolutely summable
-  `c` the `c_n` are its Fourier coefficients on `[0, T]`.
-* `TauCeti.tendsto_twistedFourierCoeff_zero`: Riemann–Lebesgue decay of `twistedFourierCoeff`.
-* `TauCeti.eq_zero_of_twistedFourierCoeff_eq_zero`: an entire function with all twisted Fourier
-  coefficients zero vanishes identically.
-* `TauCeti.periodic_cexp_mul_of_add_one`: `1`-periodicity of `z ↦ exp (-2πi(m + α)z) * s z` for
-  quasi-periodic `s`, and `TauCeti.periodic_cexp_neg_mul_mul`: `T`-periodicity of
-  `z ↦ exp (-μz) * s z` when `s (z + T) = exp (μT) * s z`.
+* {forward}`TauCeti.hasSum_fourierCoeffOn_mul_cexp` and
+  {forward}`TauCeti.superGeometricDecay_fourierCoeffOn`: Fourier expansion of entire functions with
+  $`s(z + T) = \exp(\mu T) \cdot s(z)`, and super-geometric decay of its coefficients.
+* {forward}`TauCeti.tsum_mul_cexp_add_ofReal` and {forward}`TauCeti.fourierCoeffOn_tsum_mul_cexp`:
+  conversely, $`\sum c_n e^{(\mu + 2\pi i n/T)z}` satisfies $`s(z + T) = \exp(\mu T) \cdot s(z)`,
+  and for absolutely summable $`c` the $`c_n` are its Fourier coefficients on $`[0, T]`.
+* {forward}`TauCeti.tendsto_twistedFourierCoeff_zero`: Riemann–Lebesgue decay of
+  {forward (full := TauCeti.twistedFourierCoeff)}`twistedFourierCoeff`.
+* {forward}`TauCeti.eq_zero_of_twistedFourierCoeff_eq_zero`: an entire function with all twisted
+  Fourier coefficients zero vanishes identically.
+* {forward}`TauCeti.periodic_cexp_mul_of_add_one`: $`1`-periodicity of
+  $`z \mapsto \exp(-2\pi i(m + \alpha)z) \cdot s(z)` for quasi-periodic $`s`, and
+  {forward}`TauCeti.periodic_cexp_neg_mul_mul`: $`T`-periodicity of
+  $`z \mapsto \exp(-\mu z) \cdot s(z)` when $`s(z + T) = \exp(\mu T) \cdot s(z)`.
 
 ## References
 
-* David Mumford, *Tata Lectures on Theta I*, Progress in Mathematics 28, Birkhäuser, 1983,
+* David Mumford, _Tata Lectures on Theta I_, Progress in Mathematics 28, Birkhäuser, 1983,
   Chapter I, §1–§4.
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, 2nd edition, Grundlehren
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, 2nd edition, Grundlehren
   der mathematischen Wissenschaften 302, Springer, 2004, Chapter 2 and Chapter 3.
 -/
 
@@ -69,18 +76,20 @@ open scoped Real ENNReal Topology
 
 namespace TauCeti
 
-/-- The `m`-th twisted Fourier coefficient of `s : ℂ → ℂ` with real shift `α`, defined as the
-`m`-th Fourier coefficient on `[0, 1]` of the untwisted restriction `t ↦ exp (-2πiαt) * s t`. -/
+/-- The {lean}`m`-th twisted Fourier coefficient of $`s : \mathbb{C} \to \mathbb{C}` with real shift
+{lean}`α`, defined as the {lean}`m`-th Fourier coefficient on $`[0, 1]` of the untwisted restriction
+$`t \mapsto \exp(-2\pi i\alpha t) \cdot s(t)`. -/
 noncomputable def twistedFourierCoeff (α : ℝ) (s : ℂ → ℂ) (m : ℤ) : ℂ :=
   AddCircle.fourierCoeffOn zero_lt_one (fun t : ℝ => cexp (-2 * π * I * α * t) * s t) m
 
-/-- Unfolding `twistedFourierCoeff` in terms of `fourierCoeffOn`. -/
+/-- Unfolding {name}`twistedFourierCoeff` in terms of {name}`AddCircle.fourierCoeffOn`. -/
 theorem twistedFourierCoeff_def (α : ℝ) (s : ℂ → ℂ) (m : ℤ) :
     twistedFourierCoeff α s m =
       AddCircle.fourierCoeffOn zero_lt_one (fun t : ℝ => cexp (-2 * π * I * α * t) * s t) m :=
   (rfl)
 
-/-- Explicit integral formula `∫ t in 0..1, exp (-2πi(m + α)t) * s t` for `twistedFourierCoeff`. -/
+/-- Explicit integral formula $`\int_0^1 \exp(-2\pi i(m + \alpha)t) \cdot s(t) \, dt` for
+{name}`twistedFourierCoeff`. -/
 theorem twistedFourierCoeff_eq_integral (α : ℝ) (s : ℂ → ℂ) (m : ℤ) :
     twistedFourierCoeff α s m = ∫ t in (0 : ℝ)..1, cexp (-2 * π * I * (m + α) * t) * s t := by
   rw [twistedFourierCoeff_def, AddCircle.fourierCoeffOn_eq_integral]
@@ -91,7 +100,8 @@ theorem twistedFourierCoeff_eq_integral (α : ℝ) (s : ℂ → ℂ) (m : ℤ) :
   push_cast
   ring
 
-/-- Shifting the twist parameter `α` by an integer `a` shifts the Fourier mode index by `a`. -/
+/-- Shifting the twist parameter {lean}`α` by an integer {lean}`a` shifts the Fourier mode index by
+{lean}`a`. -/
 @[simp]
 theorem twistedFourierCoeff_add_intCast (α : ℝ) (a : ℤ) (s : ℂ → ℂ) (m : ℤ) :
     twistedFourierCoeff (α + a) s m = twistedFourierCoeff α s (m + a) := by
@@ -106,7 +116,7 @@ theorem twistedFourierCoeff_zero (α : ℝ) (m : ℤ) :
     twistedFourierCoeff α 0 m = 0 := by
   simp [twistedFourierCoeff_eq_integral]
 
-/-- `twistedFourierCoeff` commutes with complex scalar multiplication. -/
+/-- {name}`twistedFourierCoeff` commutes with complex scalar multiplication. -/
 @[simp]
 theorem twistedFourierCoeff_smul (α : ℝ) (c : ℂ) (s : ℂ → ℂ) (m : ℤ) :
     twistedFourierCoeff α (c • s) m = c * twistedFourierCoeff α s m := by
@@ -118,7 +128,7 @@ theorem twistedFourierCoeff_smul (α : ℝ) (c : ℂ) (s : ℂ → ℂ) (m : ℤ
   rw [twistedFourierCoeff_def, hfun, AddCircle.fourierCoeffOn_const_smul, smul_eq_mul,
     ← twistedFourierCoeff_def]
 
-/-- `twistedFourierCoeff` is additive on functions interval-integrable on `[0, 1]`. -/
+/-- {name}`twistedFourierCoeff` is additive on functions interval-integrable on $`[0, 1]`. -/
 theorem twistedFourierCoeff_add {α : ℝ} {s₁ s₂ : ℂ → ℂ}
     (hs₁ : IntervalIntegrable (fun t : ℝ => s₁ t) MeasureTheory.volume 0 1)
     (hs₂ : IntervalIntegrable (fun t : ℝ => s₂ t) MeasureTheory.volume 0 1) (m : ℤ) :
@@ -129,8 +139,9 @@ theorem twistedFourierCoeff_add {α : ℝ} {s₁ s₂ : ℂ → ℂ}
   simp only [twistedFourierCoeff_def, Pi.add_apply, mul_add]
   exact fourierCoeffOn_add zero_lt_one (hs₁.continuousOn_mul hexp) (hs₂.continuousOn_mul hexp) m
 
-/-- If `s (z + 1) = exp (2πiα) * s z`, then `z ↦ exp (-2πi(m + α)z) * s z` is `1`-periodic for
-every integer `m : ℤ`. -/
+/-- If $`s(z + 1) = \exp(2\pi i\alpha) \cdot s(z)`, then
+$`z \mapsto \exp(-2\pi i(m + \alpha)z) \cdot s(z)` is $`1`-periodic for every integer
+$`m : \mathbb{Z}`. -/
 theorem periodic_cexp_mul_of_add_one {α : ℝ} {s : ℂ → ℂ}
     (h1 : ∀ z, s (z + 1) = cexp (2 * π * I * α) * s z) (m : ℤ) :
     Function.Periodic (fun z => cexp (-2 * π * I * (m + α) * z) * s z) 1 := by
@@ -142,7 +153,8 @@ theorem periodic_cexp_mul_of_add_one {α : ℝ} {s : ℂ → ℂ}
     ring
   rw [hexp, Complex.exp_add _ ((-m : ℤ) * (2 * π * I)), Complex.exp_int_mul_two_pi_mul_I, mul_one]
 
-/-- If `s (z + T) = exp (μT) * s z`, then `z ↦ exp (-μz) * s z` is `T`-periodic. -/
+/-- If $`s(z + T) = \exp(\mu T) \cdot s(z)`, then $`z \mapsto \exp(-\mu z) \cdot s(z)` is
+{lean}`T`-periodic. -/
 theorem periodic_cexp_neg_mul_mul {T : ℝ} {μ : ℂ} {s : ℂ → ℂ}
     (hper : ∀ z, s (z + T) = cexp (μ * T) * s z) :
     Function.Periodic (fun z ↦ cexp (-(μ * z)) * s z) T := by
@@ -157,9 +169,10 @@ private lemma hasLaurentSeriesOnAnnulus_cuspFunction_cexp_neg_mul_mul {T : ℝ} 
       (AddCircle.fourierCoeffOn hT fun t : ℝ ↦ cexp (-(μ * t)) * s t) 0 0 ⊤ :=
   hasLaurentSeriesOnAnnulus_cuspFunction hT (by fun_prop) (periodic_cexp_neg_mul_mul hper)
 
-/-- **Fourier expansion of a quasi-periodic entire function.** If `s` is entire and
-`s (z + T) = exp (μT) * s z` with `T > 0` and `μ : ℂ`, then `s z = ∑ c_n e^{(μ + 2πin/T)z}` for
-every `z ∈ ℂ`, where the `c_n` are the Fourier coefficients on `[0, T]` of `t ↦ exp (-μt) * s t`. -/
+/-- *Fourier expansion of a quasi-periodic entire function.* If {lean}`s` is entire and
+$`s(z + T) = \exp(\mu T) \cdot s(z)` with $`T > 0` and $`\mu : \mathbb{C}`, then
+$`s(z) = \sum c_n e^{(\mu + 2\pi i n/T)z}` for every $`z \in \mathbb{C}`, where the $`c_n` are the
+Fourier coefficients on $`[0, T]` of $`t \mapsto \exp(-\mu t) \cdot s(t)`. -/
 theorem hasSum_fourierCoeffOn_mul_cexp {T : ℝ} (hT : 0 < T) {μ : ℂ} {s : ℂ → ℂ}
     (hs : Differentiable ℂ s) (hper : ∀ z, s (z + T) = cexp (μ * T) * s z) (z : ℂ) :
     HasSum (fun n : ℤ ↦ AddCircle.fourierCoeffOn hT (fun t : ℝ ↦ cexp (-(μ * t)) * s t) n *
@@ -176,9 +189,9 @@ theorem hasSum_fourierCoeffOn_mul_cexp {T : ℝ} (hT : 0 < T) {μ : ℂ} {s : �
   congr 2
   ring
 
-/-- **Decay of Fourier coefficients of a quasi-periodic entire function.** If `s` is entire and
-`s (z + T) = exp (μT) * s z` with `T > 0`, the Fourier coefficients on `[0, T]` of
-`t ↦ exp (-μt) * s t` decay faster than every geometric sequence. -/
+/-- *Decay of Fourier coefficients of a quasi-periodic entire function.* If {lean}`s` is entire and
+$`s(z + T) = \exp(\mu T) \cdot s(z)` with $`T > 0`, the Fourier coefficients on $`[0, T]` of
+$`t \mapsto \exp(-\mu t) \cdot s(t)` decay faster than every geometric sequence. -/
 theorem superGeometricDecay_fourierCoeffOn {T : ℝ} (hT : 0 < T) {μ : ℂ} {s : ℂ → ℂ}
     (hs : Differentiable ℂ s) (hper : ∀ z, s (z + T) = cexp (μ * T) * s z) :
     SuperGeometricDecay (AddCircle.fourierCoeffOn hT fun t : ℝ ↦ cexp (-(μ * t)) * s t) :=
@@ -186,8 +199,9 @@ theorem superGeometricDecay_fourierCoeffOn {T : ℝ} (hT : 0 < T) {μ : ℂ} {s 
     (hasLaurentSeriesOnAnnulus_cuspFunction_cexp_neg_mul_mul hT hs hper).summable_norm_mul_zpow hρ
       ENNReal.ofReal_lt_top
 
-/-- Shifting `z` by `T` multiplies `∑' n, c n * e^{(μ + 2πin/T)z}` by `e^{μT}`, for every
-`c : ℤ → ℂ`: the sum of such a series satisfies `s (z + T) = exp (μT) * s z`. -/
+/-- Shifting {lean}`z` by {lean}`T` multiplies $`\sum_n c(n) \cdot e^{(\mu + 2\pi i n/T)z}` by
+$`e^{\mu T}`, for every $`c : \mathbb{Z} \to \mathbb{C}`: the sum of such a series satisfies
+$`s(z + T) = \exp(\mu T) \cdot s(z)`. -/
 theorem tsum_mul_cexp_add_ofReal (c : ℤ → ℂ) (T : ℝ) (μ z : ℂ) :
     ∑' n, c n * cexp ((μ + n * (2 * π * I / T)) * (z + T)) =
       cexp (μ * T) * ∑' n, c n * cexp ((μ + n * (2 * π * I / T)) * z) := by
@@ -205,9 +219,10 @@ theorem tsum_mul_cexp_add_ofReal (c : ℤ → ℂ) (T : ℝ) (μ z : ℂ) :
         rw [Complex.exp_add, Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I]
         ring
 
-/-- **The coefficients of an exponential series.** If `∑ ‖c_n‖ < ∞` and `T > 0`, the `c_n` are the
-Fourier coefficients on `[0, T]` of `t ↦ exp (-μt) * ∑ c_n e^{(μ + 2πin/T)t}`. This is the converse
-of `TauCeti.hasSum_fourierCoeffOn_mul_cexp`. -/
+/-- *The coefficients of an exponential series.* If $`\sum \|c_n\| < \infty` and $`T > 0`, the
+$`c_n` are the Fourier coefficients on $`[0, T]` of
+$`t \mapsto \exp(-\mu t) \cdot \sum c_n e^{(\mu + 2\pi i n/T)t}`. This is the converse of
+{name}`TauCeti.hasSum_fourierCoeffOn_mul_cexp`. -/
 theorem fourierCoeffOn_tsum_mul_cexp {T : ℝ} (hT : 0 < T) {c : ℤ → ℂ}
     (hc : Summable fun n ↦ ‖c n‖) (μ : ℂ) (m : ℤ) :
     AddCircle.fourierCoeffOn hT
@@ -230,8 +245,8 @@ theorem fourierCoeffOn_tsum_mul_cexp {T : ℝ} (hT : 0 < T) {c : ℤ → ℂ}
     AddCircle.fourierCoeffOn_eq_integral,
     AddCircle.fourierCoeff_eq_intervalIntegral _ _ 0, add_sub_cancel]
 
-/-- `twistedFourierCoeff α s` are the Fourier coefficients on `[0, 1]` of `t ↦ exp (-μt) * s t`
-for `μ = 2πiα`. -/
+/-- {lean}`twistedFourierCoeff α s` are the Fourier coefficients on $`[0, 1]` of
+$`t \mapsto \exp(-\mu t) \cdot s(t)` for $`\mu = 2\pi i\alpha`. -/
 private lemma twistedFourierCoeff_eq_fourierCoeffOn (α : ℝ) (s : ℂ → ℂ) :
     twistedFourierCoeff α s =
       AddCircle.fourierCoeffOn zero_lt_one fun t : ℝ ↦ cexp (-(2 * π * I * α * t)) * s t := by
@@ -243,8 +258,9 @@ private lemma add_one_eq_cexp_mul_ofReal_one {α : ℝ} {s : ℂ → ℂ}
     s (z + ((1 : ℝ) : ℂ)) = cexp (2 * π * I * α * ((1 : ℝ) : ℂ)) * s z := by
   simpa using h1 z
 
-/-- **Twisted Fourier expansion.** Every entire function `s : ℂ → ℂ` satisfying
-`s (z + 1) = exp (2πiα) * s z` is the sum of its twisted Fourier series at every `z ∈ ℂ`. -/
+/-- *Twisted Fourier expansion.* Every entire function $`s : \mathbb{C} \to \mathbb{C}` satisfying
+$`s(z + 1) = \exp(2\pi i\alpha) \cdot s(z)` is the sum of its twisted Fourier series at every
+$`z \in \mathbb{C}`. -/
 theorem hasSum_twistedFourierCoeff {α : ℝ} {s : ℂ → ℂ} (hs : Differentiable ℂ s)
     (h1 : ∀ z, s (z + 1) = cexp (2 * π * I * α) * s z) (z : ℂ) :
     HasSum (fun m : ℤ => twistedFourierCoeff α s m * cexp (2 * π * I * (m + α) * z)) (s z) := by
@@ -256,7 +272,7 @@ theorem hasSum_twistedFourierCoeff {α : ℝ} {s : ℂ → ℂ} (hs : Differenti
   ring
 
 /-- The twisted Fourier coefficients of a quasi-periodic entire function decay faster than every
-exponential weight `exp (-2πmy)`. -/
+exponential weight $`\exp(-2\pi m y)`. -/
 theorem summable_norm_twistedFourierCoeff_mul_exp {α : ℝ} {s : ℂ → ℂ} (hs : Differentiable ℂ s)
     (h1 : ∀ z, s (z + 1) = cexp (2 * π * I * α) * s z) (y : ℝ) :
     Summable (fun m : ℤ => ‖twistedFourierCoeff α s m‖ * Real.exp (-2 * π * m * y)) := by
@@ -277,8 +293,8 @@ theorem summable_norm_twistedFourierCoeff {α : ℝ} {s : ℂ → ℂ} (hs : Dif
     Summable (fun m : ℤ => ‖twistedFourierCoeff α s m‖) := by
   simpa using summable_norm_twistedFourierCoeff_mul_exp hs h1 0
 
-/-- The twisted Fourier coefficients of any function `s : ℂ → ℂ` tend to `0` along the cofinite
-filter on `ℤ` (by the Riemann–Lebesgue lemma). -/
+/-- The twisted Fourier coefficients of any function $`s : \mathbb{C} \to \mathbb{C}` tend to $`0`
+along the cofinite filter on $`\mathbb{Z}` (by the Riemann–Lebesgue lemma). -/
 theorem tendsto_twistedFourierCoeff_zero (α : ℝ) (s : ℂ → ℂ) :
     Tendsto (twistedFourierCoeff α s) cofinite (𝓝 0) := by
   simpa only [funext (twistedFourierCoeff_def α s)] using

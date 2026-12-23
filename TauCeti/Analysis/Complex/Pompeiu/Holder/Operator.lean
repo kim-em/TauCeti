@@ -10,24 +10,30 @@ public import TauCeti.Analysis.Complex.Pompeiu.Holder.Gain
 public import TauCeti.Analysis.Holder.Normed
 import TauCeti.Topology.MetricSpace.Holder
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded value and derivative operators for the actual Cauchy transform
 
-The source is the native bounded Hölder subspace supported in a fixed input disc.
-Values admit arbitrary complex normed targets; the derivative and joint operators use
-finite-dimensional complex targets, with their given norm and compatible real scalar action.
-`cauchyValueCLM` takes values on the output disc with the supremum norm, and
-`cauchyDerivativeCLM` takes actual real derivatives with the supremum-plus-Hölder norm.
-Their product `cauchyTransformCLM` carries the local `C^{1,α}` norm
-`max ‖T f‖_∞ (‖D T f‖_∞ + [D T f]_α)`. All three operators are bounded and real linear,
-so continuous source families remain continuous in their target norms. These targets are complete
-when the target of the source functions is complete, in particular for the derivative operators.
+The source is the native bounded Hölder subspace supported in a fixed input disc. Values admit
+arbitrary complex normed targets; the derivative and joint operators use finite-dimensional complex
+targets, with their given norm and compatible real scalar action.
+{forward (full := TauCeti.cauchyValueCLM)}`cauchyValueCLM` takes values on the output disc with the
+supremum norm, and {forward (full := TauCeti.cauchyDerivativeCLM)}`cauchyDerivativeCLM` takes actual
+real derivatives with the supremum-plus-Hölder norm. Their product
+{forward (full := TauCeti.cauchyTransformCLM)}`cauchyTransformCLM` carries the local $`C^{1,\alpha}`
+norm $`\max \|T f\|_{\infty} (\|D T f\|_{\infty} + [D T f]_{\alpha})`. All three operators are
+bounded and real linear, so continuous source families remain continuous in their target norms.
+These targets are complete when the target of the source functions is complete, in particular for
+the derivative operators.
 
-For a finite-dimensional complex target, the Cauchy transform `TauCeti.cauchyTransform f` of a
-source `f` is `C¹` on all of `ℂ`
-(`TauCeti.contDiff_cauchyTransform_of_mem_supportedHolderSubmodule`) and inverts `\bar∂` there
-(`TauCeti.conjWirtingerDeriv_cauchyTransform_of_mem_supportedHolderSubmodule`).
+For a finite-dimensional complex target, the Cauchy transform {name}`TauCeti.cauchyTransform` $`f`
+of a source $`f` is $`C^1` on all of $`\mathbb{C}`
+({forward}`TauCeti.contDiff_cauchyTransform_of_mem_supportedHolderSubmodule`) and inverts
+$`\bar\partial` there
+({forward}`TauCeti.conjWirtingerDeriv_cauchyTransform_of_mem_supportedHolderSubmodule`).
 -/
 
 public noncomputable section
@@ -213,7 +219,7 @@ def cauchyDerivativeCLM [FiniteDimensional ℂ F]
     (Classical.choose (exists_norm_cauchyDerivativeLinearMap_le hα hα1 hr hR))
     (Classical.choose_spec (exists_norm_cauchyDerivativeLinearMap_le hα hα1 hr hR))
 
-/-- The bounded operator is the real derivative of the actual `π⁻¹` Cauchy kernel integral. -/
+/-- The bounded operator is the real derivative of the actual $`\pi^{-1}` Cauchy kernel integral. -/
 @[simp]
 theorem cauchyDerivativeCLM_apply [FiniteDimensional ℂ F]
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1)
@@ -224,7 +230,8 @@ theorem cauchyDerivativeCLM_apply [FiniteDimensional ℂ F]
         (f : HolderSpace α ℂ F) z) (x : ℂ) := by
   exact cauchyDerivativeHolder_apply hα hα1 hr hR f x
 
-/-- The Cauchy transform of a bounded `α`-Hölder function supported in a closed disc is `C¹`. -/
+/-- The Cauchy transform of a bounded {lean}`α`-Hölder function supported in a closed disc is
+$`C^1`. -/
 theorem contDiff_cauchyTransform_of_mem_supportedHolderSubmodule [FiniteDimensional ℂ F]
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {c : ℂ} {r : ℝ} (hr : 0 ≤ r)
     {f : HolderSpace α ℂ F} (hf : f ∈ supportedHolderSubmodule α (closedBall c r)) :
@@ -241,8 +248,8 @@ theorem contDiff_cauchyTransform_of_mem_supportedHolderSubmodule [FiniteDimensio
   rw [funext (cauchyTransform_apply f)]
   exact hcd.contDiffAt (isOpen_ball.mem_nhds (mem_ball.mpr (lt_add_one _)))
 
-/-- The Cauchy transform inverts `\bar∂` on bounded `α`-Hölder functions supported in a closed
-disc: `\bar∂ (T f) = f`. -/
+/-- The Cauchy transform inverts $`\bar\partial` on bounded {lean}`α`-Hölder functions supported in
+a closed disc: $`\bar\partial(T(f)) = f`. -/
 theorem conjWirtingerDeriv_cauchyTransform_of_mem_supportedHolderSubmodule [FiniteDimensional ℂ F]
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {c : ℂ} {r : ℝ} (hr : 0 ≤ r)
     {f : HolderSpace α ℂ F} (hf : f ∈ supportedHolderSubmodule α (closedBall c r)) (w : ℂ) :
@@ -325,16 +332,17 @@ theorem cauchyValueCLM_apply {α : ℝ≥0} (hα : 0 < α) {c : ℂ} {r R : ℝ}
       (Real.pi : ℂ)⁻¹ • ∫ z, ((x : ℂ) - z)⁻¹ • (f : HolderSpace α ℂ F) z :=
   cauchyValue_apply hα hr hR f x
 
-/-- The Cauchy transform together with its real derivative, bounded in the local `C^{1,α}`
-norm `max ‖T f‖_∞ (‖D T f‖_∞ + [D T f]_α)` on the output disc. Continuity of source
-families in the source Hölder norm therefore gives continuity in this complete target norm. -/
+/-- The Cauchy transform together with its real derivative, bounded in the local $`C^{1,\alpha}`
+norm $`\max \|T f\|_{\infty} (\|D T f\|_{\infty} + [D T f]_{\alpha})` on the output disc. Continuity
+of source families in the source Hölder norm therefore gives continuity in this complete target
+norm. -/
 def cauchyTransformCLM [FiniteDimensional ℂ F]
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {c : ℂ} {r R : ℝ}
     (hr : 0 ≤ r) (hR : 0 ≤ R) : supportedHolderSubmodule (Y := F) α (closedBall c r) →L[ℝ]
       (closedBall c R →ᵇ F) × HolderSpace α (closedBall c R) (ℂ →L[ℝ] F) :=
   (cauchyValueCLM hα hr hR).prod (cauchyDerivativeCLM hα hα1 hr hR)
 
-/-- The value component of the bounded `C^{1,α}` operator is the actual Cauchy integral. -/
+/-- The value component of the bounded $`C^{1,\alpha}` operator is the actual Cauchy integral. -/
 @[simp]
 theorem cauchyTransformCLM_apply_fst [FiniteDimensional ℂ F]
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1)
@@ -344,7 +352,8 @@ theorem cauchyTransformCLM_apply_fst [FiniteDimensional ℂ F]
       (Real.pi : ℂ)⁻¹ • ∫ z, ((x : ℂ) - z)⁻¹ • (f : HolderSpace α ℂ F) z :=
   cauchyValueCLM_apply hα hr hR f x
 
-/-- The derivative component of the bounded `C^{1,α}` operator is the actual real derivative. -/
+/-- The derivative component of the bounded $`C^{1,\alpha}` operator is the actual real derivative.
+-/
 @[simp]
 theorem cauchyTransformCLM_apply_snd [FiniteDimensional ℂ F]
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1)

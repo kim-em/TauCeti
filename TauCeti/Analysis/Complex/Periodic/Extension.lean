@@ -8,22 +8,25 @@ module
 public import Mathlib.Algebra.Ring.Periodic
 public import Mathlib.Analysis.Calculus.FDeriv.Add
 public import Mathlib.Analysis.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entire extension of a periodic function on the right half-plane
 
-A function holomorphic on the right half-plane `Re z > 0` with `w(z + 1) = w(z)` there extends to
-an entire `1`-periodic function: at each point `z` take the value of `w` at `z + N` for any
-natural number `N` with `Re z + N > 0`.
+A function holomorphic on the right half-plane $`\operatorname{Re} z > 0` with $`w(z + 1) = w(z)`
+there extends to an entire $`1`-periodic function: at each point $`z` take the value of $`w` at
+$`z + N` for any natural number $`N` with $`\operatorname{Re} z + N > 0`.
 
 ## Main results
 
-* `Complex.exists_differentiable_periodic_eq`: a holomorphic `1`-periodic function on the right
-  half-plane extends to an entire `1`-periodic function.
+* {forward}`Complex.exists_differentiable_periodic_eq`: a holomorphic $`1`-periodic function on the
+  right half-plane extends to an entire $`1`-periodic function.
 
 ## References
 
-* R. Remmert, *Classical Topics in Complex Function Theory*, Graduate Texts in Mathematics 172,
+* R. Remmert, _Classical Topics in Complex Function Theory_, Graduate Texts in Mathematics 172,
   Springer, 1998, Ch. 2, §2.4, pp. 43–44.
 -/
 
@@ -33,8 +36,8 @@ open Filter Topology Set
 
 namespace Complex
 
-/-- A function holomorphic on the right half-plane `Re z > 0` with `w(z + 1) = w(z)` there extends
-to an entire `1`-periodic function. -/
+/-- A function holomorphic on the right half-plane $`\operatorname{Re} z > 0` with
+$`w(z + 1) = w(z)` there extends to an entire $`1`-periodic function. -/
 theorem exists_differentiable_periodic_eq {w : ℂ → ℂ} (hw : DifferentiableOn ℂ w {z | 0 < z.re})
     (hper : ∀ z : ℂ, 0 < z.re → w (z + 1) = w z) :
     ∃ W : ℂ → ℂ, Differentiable ℂ W ∧ Function.Periodic W 1 ∧ ∀ z : ℂ, 0 < z.re → W z = w z := by

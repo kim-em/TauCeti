@@ -11,40 +11,43 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Cauchy transform on `C^{k,α}` data
+# The Cauchy transform on $`C^{k,\alpha}` data
 
-For every `k : ℕ` the normalized Cauchy transform
-`TauCeti.cauchyTransform f w = π⁻¹ ∫ (w - z)⁻¹ • f z` maps `C^{k,α}` data supported in a fixed
-disc `closedBall c r` to functions that are `C^{k+1}` near each fixed output disc
-`closedBall c R`, with all derivatives through order `k + 1` bounded there and the derivative of
-order `k + 1` `α`-Hölder, for `0 < α < 1`. The constant depends only on the target, `k`, `α`, `c`,
-`r` and `R`.
+For every $`k : \mathbb{N}` the normalized Cauchy transform {name}`TauCeti.cauchyTransform`,
+$`T f(w) = \pi^{-1} \int (w - z)^{-1} f(z)`, maps $`C^{k,\alpha}` data supported in a fixed
+disc $`\operatorname{closedBall}(c, r)` to functions that are $`C^{k+1}` near each fixed output disc
+$`\operatorname{closedBall}(c, R)`, with all derivatives through order $`k + 1` bounded there and
+the derivative of order $`k + 1` $`\alpha`-Hölder, for $`0 < \alpha < 1`. The constant depends only
+on the target, $`k`, $`\alpha`, $`c`, $`r` and $`R`.
 
-The proof differentiates under the kernel: on compactly supported `C¹` data the derivative of
-the transform is the transform of the derivative (`HasCompactSupport.fderiv_cauchyTransform`).
-So `D^{j+1} (T f)` is `D^j (T (D f))` up to a currying isometry, and induction on `k` reduces
-everything to the case `k = 0`, which is the one-derivative Hölder gain of
-`TauCeti.exists_contDiffOn_holderOnWith_fderiv_pi_inv_smul_integral_sub_inv_smul`.
+The proof differentiates under the kernel: on compactly supported $`C^1` data the derivative of
+the transform is the transform of the derivative ({name}`HasCompactSupport.fderiv_cauchyTransform`).
+So $`D^{j+1} (T f)` is $`D^j (T (D f))` up to a currying isometry, and induction on $`k` reduces
+everything to the case $`k = 0`, which is the one-derivative Hölder gain of
+{name}`TauCeti.exists_contDiffOn_holderOnWith_fderiv_pi_inv_smul_integral_sub_inv_smul`.
 
 ## Main results
 
-* `TauCeti.exists_contDiffOn_holderOnWith_iteratedFDeriv_cauchyTransform`: the `C^{k+1,α}`
-  estimate on an output disc, for `C^{k,α}` data on an input disc.
-* `HasCompactSupport.contDiff_cauchyTransform_of_holderWith_iteratedFDeriv`: the transform of
-  compactly supported `C^{k,α}` data is globally `C^{k+1}`; in particular so is the transform of
-  an element of `TauCeti.supportedCkHolderSubmodule` for a compact set
-  (`TauCeti.contDiff_cauchyTransform_of_mem_supportedCkHolderSubmodule`).
-* `TauCeti.cauchyTransformCkCLM`: the transform as a bounded real-linear operator from
-  `C^{k,α}` data supported in `closedBall c r` to the derivative fields of orders through
-  `k + 1` on `closedBall c R` with the supremum norm, together with the `α`-Hölder field of
-  order `k + 1`.
+* {forward}`TauCeti.exists_contDiffOn_holderOnWith_iteratedFDeriv_cauchyTransform`: the
+  $`C^{k+1,\alpha}` estimate on an output disc, for $`C^{k,\alpha}` data on an input disc.
+* {forward}`HasCompactSupport.contDiff_cauchyTransform_of_holderWith_iteratedFDeriv`: the transform
+  of compactly supported $`C^{k,\alpha}` data is globally $`C^{k+1}`; in particular so is the
+  transform of an element of {name}`TauCeti.supportedCkHolderSubmodule` for a compact set
+  ({forward}`TauCeti.contDiff_cauchyTransform_of_mem_supportedCkHolderSubmodule`).
+* {forward}`TauCeti.cauchyTransformCkCLM`: the transform as a bounded real-linear operator from
+  $`C^{k,\alpha}` data supported in $`\operatorname{closedBall}(c, r)` to the derivative fields of
+  orders through $`k + 1` on $`\operatorname{closedBall}(c, R)` with the supremum norm, together
+  with the $`\alpha`-Hölder field of order $`k + 1`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, Appendix B.
-* D. Gilbarg and N. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, Appendix B.
+* D. Gilbarg and N. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 4.4.
 -/
 
@@ -58,7 +61,7 @@ namespace TauCeti
 section Estimate
 
 /-- The supremum bound on the values of the transform in the form used at every order of the
-gain: `2 (r + R) M` is absorbed into `(C + (2 (r + R))₊) (H + M)`. -/
+gain: $`2 (r + R) M` is absorbed into $`(C + (2 (r + R))_+) (H + M)`. -/
 private theorem norm_cauchyTransform_le_add_mul {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℂ F] {c : ℂ} {r R : ℝ} (hr : 0 ≤ r) (hR : 0 ≤ R) {f : ℂ → F} (C H : ℝ≥0)
     {M : ℝ≥0} (hs : Function.support f ⊆ closedBall c r) (hM : ∀ x, ‖f x‖ ≤ M) {x : ℂ}
@@ -75,7 +78,7 @@ private theorem norm_cauchyTransform_le_add_mul {F : Type*} [NormedAddCommGroup 
       gcongr
       exact le_add_of_nonneg_left C.coe_nonneg
 
-/-- The one-derivative gain, in the form used as the base of the induction on `k`. -/
+/-- The one-derivative gain, in the form used as the base of the induction on $`k`. -/
 private theorem exists_gain_zero {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
     [NormedSpace ℝ F] [IsScalarTower ℝ ℂ F] [FiniteDimensional ℂ F]
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) (c : ℂ) {r R : ℝ} (hr : 0 ≤ r) (hR : 0 ≤ R) :
@@ -123,13 +126,13 @@ private theorem exists_gain_zero {F : Type*} [NormedAddCommGroup F] [NormedSpace
     · rw [norm_iteratedFDeriv_one]
       exact (hN x hx).trans (by exact_mod_cast hle)
 
-/-- **Higher Hölder gain for the Cauchy transform.** For `0 < α < 1`, `C^{k,α}` data `f` supported
-in `closedBall c r`, with `[D^k f]_α ≤ H` and `‖D^i f‖_∞ ≤ M` for `i ≤ k`, has a Cauchy transform
-that is `C^{k+1}` on `ball c (R + 1)`; on `closedBall c R` its derivatives through order `k + 1`
-are bounded by `C (H + M)` and its derivative of order `k + 1` is `α`-Hölder with constant
-`C (H + M)`. The constant `C` depends only on the target, `k`, `α`, `c`, `r` and `R`. The
-compatible real scalar action remains a parameter because it determines the derivative
-carriers. -/
+/-- *Higher Hölder gain for the Cauchy transform.* For $`0 < \alpha < 1`, $`C^{k,\alpha}` data $`f`
+supported in {lean}`closedBall c r`, with $`[D^k f]_{\alpha} \le H` and $`\|D^i f\|_{\infty} \le M`
+for $`i \le k`, has a Cauchy transform that is $`C^{k+1}` on {lean}`ball c (R + 1)`; on
+{lean}`closedBall c R` its derivatives through order $`k + 1` are bounded by $`C(H + M)` and its
+derivative of order $`k + 1` is {lean}`α`-Hölder with constant $`C(H + M)`. The constant $`C`
+depends only on the target, {lean}`k`, {lean}`α`, {lean}`c`, {lean}`r` and {lean}`R`. The compatible
+real scalar action remains a parameter because it determines the derivative carriers. -/
 theorem exists_contDiffOn_holderOnWith_iteratedFDeriv_cauchyTransform
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [NormedSpace ℝ F]
     [IsScalarTower ℝ ℂ F] [FiniteDimensional ℂ F] (k : ℕ)
@@ -187,7 +190,7 @@ theorem exists_contDiffOn_holderOnWith_iteratedFDeriv_cauchyTransform
       · rw [← norm_iteratedFDeriv_fderiv]
         exact (hN i (by omega) x hx).trans (by exact_mod_cast hle)
 
-/-- The Cauchy transform of compactly supported `C^{k,α}` data is globally `C^{k+1}`. -/
+/-- The Cauchy transform of compactly supported $`C^{k,\alpha}` data is globally $`C^{k+1}`. -/
 theorem _root_.HasCompactSupport.contDiff_cauchyTransform_of_holderWith_iteratedFDeriv
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [NormedSpace ℝ F]
     [IsScalarTower ℝ ℂ F] [FiniteDimensional ℂ F] {k : ℕ} {f : ℂ → F} (hc : HasCompactSupport f)
@@ -223,7 +226,8 @@ section Operator
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [NormedSpace ℝ F]
   [IsScalarTower ℝ ℂ F] [FiniteDimensional ℂ F] {k : ℕ} {α : ℝ≥0} {c : ℂ} {r R : ℝ}
 
-/-- The Cauchy transform of `C^{k,α}` data vanishing off a compact set is globally `C^{k+1}`. -/
+/-- The Cauchy transform of $`C^{k,\alpha}` data vanishing off a compact set is globally $`C^{k+1}`.
+-/
 theorem contDiff_cauchyTransform_of_mem_supportedCkHolderSubmodule (hα : 0 < α) (hα1 : α < 1)
     {s : Set ℂ} (hs : IsCompact s) {f : CkHolderSpace k α ℂ F}
     (hf : f ∈ supportedCkHolderSubmodule k α s) : ContDiff ℝ (k + 1 : ℕ) (cauchyTransform f) :=
@@ -231,7 +235,7 @@ theorem contDiff_cauchyTransform_of_mem_supportedCkHolderSubmodule (hα : 0 < α
     hf).contDiff_cauchyTransform_of_holderWith_iteratedFDeriv hα hα1 f.contDiff
     f.memHolder_iteratedFDeriv.holderWith
 
-/-- The Cauchy transform of an element of the supported `C^{k,α}` source space. -/
+/-- The Cauchy transform of an element of the supported $`C^{k,\alpha}` source space. -/
 private def cauchyCk (f : supportedCkHolderSubmodule (E := ℂ) (F := F) k α (closedBall c r)) :
     ℂ → F :=
   cauchyTransform (f : CkHolderSpace k α ℂ F)
@@ -285,20 +289,22 @@ private theorem gain_source (hα : 0 < α) (hα1 : α < 1) (hr : 0 ≤ r) (hR : 
 
 section Fields
 
-/-- Shortcut instance for bounded continuous fields of `n`-multilinear maps on `ℂ`. Without it,
-instance search for the norm of these fields fails inside `LinearMap.mkContinuous`. It is local,
-and no public statement mentions it: only the private field operators below use it. -/
+/-- Shortcut instance for bounded continuous fields of {lean}`n`-multilinear maps on $`\mathbb{C}`.
+Without it, instance search for the norm of these fields fails inside
+{name}`LinearMap.mkContinuous`. It is local, and no public statement mentions it: only the private
+field operators below use it. -/
 private local instance instNormedAddCommGroupBoundedContinuousFunction {X : Type*}
     [TopologicalSpace X] (n : ℕ) : NormedAddCommGroup (X →ᵇ (ℂ [×n]→L[ℝ] F)) :=
   inferInstance
 
-/-- Shortcut instance for bounded continuous fields of `n`-multilinear maps on `ℂ`, needed for
-the operator norm bounds of the private field operators below. It is local for the same reason. -/
+/-- Shortcut instance for bounded continuous fields of {lean}`n`-multilinear maps on $`\mathbb{C}`,
+needed for the operator norm bounds of the private field operators below. It is local for the same
+reason. -/
 private local instance instNormedSpaceBoundedContinuousFunction {X : Type*} [TopologicalSpace X]
     (n : ℕ) : NormedSpace ℝ (X →ᵇ (ℂ [×n]→L[ℝ] F)) :=
   inferInstance
 
-/-- The derivative field of order `j ≤ k + 1` of the transform, restricted to the output disc. -/
+/-- The derivative field of order $`j \le k + 1` of the transform, restricted to the output disc. -/
 private def cauchyField (hα : 0 < α) (hα1 : α < 1) (j : ℕ) (hj : j ≤ k + 1)
     (f : supportedCkHolderSubmodule (E := ℂ) (F := F) k α (closedBall c r)) :
     closedBall c R →ᵇ (ℂ [×j]→L[ℝ] F) :=
@@ -347,8 +353,8 @@ private theorem norm_cauchyField_le (hα : 0 < α) (hα1 : α < 1) (hr : 0 ≤ r
   (BoundedContinuousFunction.norm_le (by positivity)).mpr fun x ↦
     (gain_source hα hα1 hr hR f).2 j hj x x.property
 
-/-- The derivative field of order `j ≤ k + 1` of the Cauchy transform on the output disc, as a
-bounded operator on the supported `C^{k,α}` source space. -/
+/-- The derivative field of order $`j \le k + 1` of the Cauchy transform on the output disc, as a
+bounded operator on the supported $`C^{k,\alpha}` source space. -/
 private def cauchyFieldCLM (hα : 0 < α) (hα1 : α < 1) (hr : 0 ≤ r) (hR : 0 ≤ R) (j : ℕ)
     (hj : j ≤ k + 1) :
     supportedCkHolderSubmodule (E := ℂ) (F := F) k α (closedBall c r) →L[ℝ]
@@ -415,16 +421,17 @@ private theorem norm_cauchyTop_le (hα : 0 < α) (hα1 : α < 1) (hr : 0 ≤ r) 
 
 end Fields
 
-/-- **The Cauchy transform as a bounded operator `C^{k,α}(D_r) → C^{k+1,α}(D_R)`.** For
-`0 < α < 1`, it sends `C^{k,α}` data supported in `closedBall c r` to the derivative fields
-`x ↦ D^i (T f) x` of orders `i ≤ k + 1` on `closedBall c R`, each with the supremum norm, together
-with the `α`-Hölder field `D^{k+1} (T f)` on `closedBall c R`. It is real linear and bounded, so
-continuous source families give continuous families of derivative fields in these norms.
+/-- *The Cauchy transform as a bounded operator $`C^{k,\alpha}(D_r) \to C^{k+1,\alpha}(D_R)`.* For
+$`0 < \alpha < 1`, it sends $`C^{k,\alpha}` data supported in {lean}`closedBall c r` to the
+derivative fields $`x \mapsto D^i (T f)(x)` of orders $`i \le k + 1` on {lean}`closedBall c R`, each
+with the supremum norm, together with the {lean}`α`-Hölder field $`D^{k+1} (T f)` on
+{lean}`closedBall c R`. It is real linear and bounded, so continuous source families give continuous
+families of derivative fields in these norms.
 
-For `k = 0` it does not replace `TauCeti.cauchyTransformCLM`: that operator acts on the
-`C^{0,α}` space `supportedHolderSubmodule`, while the source here is
-`supportedCkHolderSubmodule 0`, a different carrier, and its targets are the value and
-derivative fields as `0`- and `1`-multilinear maps rather than as values and linear maps. -/
+For $`k = 0` it does not replace {name}`TauCeti.cauchyTransformCLM`: that operator acts on the
+$`C^{0,\alpha}` space {name}`supportedHolderSubmodule`, while the source here is
+$`\operatorname{supportedCkHolderSubmodule}(0)`, a different carrier, and its targets are the value
+and derivative fields as $`0`- and $`1`-multilinear maps rather than as values and linear maps. -/
 def cauchyTransformCkCLM (k : ℕ) (hα : 0 < α) (hα1 : α < 1) (hr : 0 ≤ r) (hR : 0 ≤ R) :
     supportedCkHolderSubmodule (E := ℂ) (F := F) k α (closedBall c r) →L[ℝ]
       ((i : Fin (k + 2)) → closedBall c R →ᵇ (ℂ [×i]→L[ℝ] F)) ×
@@ -434,8 +441,8 @@ def cauchyTransformCkCLM (k : ℕ) (hα : 0 < α) (hα1 : α < 1) (hr : 0 ≤ r)
     ((cauchyTopLinearMap hα hα1 hr hR).mkContinuous
       (2 * (2 * gainConst (F := F) k hα hα1 c hr hR)) (norm_cauchyTop_le hα hα1 hr hR))
 
-/-- The derivative-field component of `TauCeti.cauchyTransformCkCLM` is the iterated derivative
-of the actual Cauchy transform. -/
+/-- The derivative-field component of {name}`TauCeti.cauchyTransformCkCLM` is the iterated
+derivative of the actual Cauchy transform. -/
 @[simp]
 theorem cauchyTransformCkCLM_apply_fst (k : ℕ) (hα : 0 < α) (hα1 : α < 1) (hr : 0 ≤ r)
     (hR : 0 ≤ R) (f : supportedCkHolderSubmodule (E := ℂ) (F := F) k α (closedBall c r))
@@ -444,8 +451,8 @@ theorem cauchyTransformCkCLM_apply_fst (k : ℕ) (hα : 0 < α) (hα1 : α < 1) 
       iteratedFDeriv ℝ i (cauchyTransform (f : CkHolderSpace k α ℂ F)) x :=
   cauchyField_apply hα hα1 i (Nat.lt_succ_iff.mp i.isLt) f x
 
-/-- The Hölder component of `TauCeti.cauchyTransformCkCLM` is the derivative of order `k + 1` of
-the actual Cauchy transform. -/
+/-- The Hölder component of {name}`TauCeti.cauchyTransformCkCLM` is the derivative of order $`k + 1`
+of the actual Cauchy transform. -/
 @[simp]
 theorem cauchyTransformCkCLM_apply_snd (k : ℕ) (hα : 0 < α) (hα1 : α < 1) (hr : 0 ≤ r)
     (hR : 0 ≤ R) (f : supportedCkHolderSubmodule (E := ℂ) (F := F) k α (closedBall c r))

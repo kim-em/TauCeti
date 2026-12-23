@@ -10,13 +10,15 @@ import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Infinity.SimpleBoun
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 import TauCeti.Analysis.Complex.HorizontalStrip
 
+set_option doc.verso true
+
 /-!
 # The half-strip end of a logarithmic Schwarz--Christoffel image
 
-When the total turning exponent is `-1`, the two outer boundary rays are horizontal,
-point to the right, and have heights `im c` and `im c + π`, where `c` is the logarithmic
-constant at infinity. The boundary agrees with these two lines sufficiently far to the
-right, without any simplicity assumption.
+When the total turning exponent is $`-1`, the two outer boundary rays are horizontal, point to the
+right, and have heights $`\operatorname{im} c` and $`im c + \pi`, where $`c` is the logarithmic
+constant at infinity. The boundary agrees with these two lines sufficiently far to the right,
+without any simplicity assumption.
 
 If the boundary is simple, the image of the upper half-plane agrees there with the open
 strip between those lines. Thus the direct mapping theorem gives a polygonal domain with
@@ -24,8 +26,8 @@ an actual half-strip end, rather than only a complementary-component description
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section
@@ -37,8 +39,8 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- With total exponent `-1`, sufficiently far to the right the real boundary range is
-exactly the pair of horizontal lines at heights `im c` and `im c + π`. Repeated prevertices
+/-- With total exponent $`-1`, sufficiently far to the right the real boundary range is exactly the
+pair of horizontal lines at heights $`\operatorname{im} c` and $`im c + \pi`. Repeated prevertices
 and nonsimple boundary chains are allowed. -/
 theorem exists_mem_range_schwarzChristoffelBoundary_iff_of_sum_eq_neg_one
     (a e : ι → ℝ) (z₀ : UpperHalfPlane)
@@ -125,9 +127,9 @@ private theorem exists_mem_image_in_strip_of_sum_eq_neg_one
     ((eventually_gt_atTop (0 : ℝ)).and ((hre.eventually (eventually_gt_atTop R)).and hstrip)).exists
   exact ⟨F ((y : ℂ) * I), ⟨(y : ℂ) * I, by simpa using hy, rfl⟩, hyr, hyim⟩
 
-/-- If the open set `U` is confined to the strip `l - δ < im < h + δ` far to the right, and its
-frontier far to the right lies on the heights `l < h`, then the regions below `l` and above `h`
-are outside `U`. -/
+/-- If the open set {lean}`U` is confined to the strip $`l - \delta < im < h + \delta` far to the
+right, and its frontier far to the right lies on the heights $`l < h`, then the regions below
+{lean}`l` and above {lean}`h` are outside {lean}`U`. -/
 private theorem outer_regions_subset_compl {U : Set ℂ} {l h δ R : ℝ} (hlh : l < h)
     (hδ : 0 < δ) (hfr : ∀ w ∈ frontier U, R < w.re → w.im = l ∨ w.im = h)
     (hbounds : ∀ w ∈ U, R < w.re → l - δ < w.im ∧ w.im < h + δ) :
@@ -156,10 +158,11 @@ private theorem outer_regions_subset_compl {U : Set ℂ} {l h δ R : ℝ} (hlh :
     · right; linarith
     · simpa using hδ
 
-/-- **The half-strip end of a simple logarithmic Schwarz--Christoffel map.** For integrable
-finite prevertices, total exponent `-1`, and an injective real boundary parametrization,
-the image sufficiently far to the right is exactly the open strip of width `π` between
-the heights `im c` and `im c + π`. No ordering or sign assumption on the finite data is needed. -/
+/-- *The half-strip end of a simple logarithmic Schwarz--Christoffel map.* For integrable finite
+prevertices, total exponent $`-1`, and an injective real boundary parametrization, the image
+sufficiently far to the right is exactly the open strip of width $`\pi` between the heights
+$`\operatorname{im} c` and $`im c + \pi`. No ordering or sign assumption on the finite data is
+needed. -/
 theorem exists_mem_image_schwarzChristoffelPrimitive_iff_of_sum_eq_neg_one
     (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     (hfinite : ∀ j, -1 < ∑ i with a i = a j, e i) (hsum : ∑ i, e i = -1)

@@ -7,38 +7,41 @@ module
 
 public import TauCeti.Analysis.Complex.Conformal.Jordan.CrossRatio
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Vertex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of Schwarz--Christoffel prevertices
 
 A bounded polygonal Jordan domain is the image of the upper half-plane under an affine image
-`A * F + B` of a normalized Schwarz--Christoffel primitive `F`, with the prevertex `a i` going to
-the vertex `v i`; this is
-`TauCeti.exists_bijOn_const_mul_schwarzChristoffelPrimitive_add_of_isJordanCurve_frontier`.
-This file shows that two such representations have prevertex families with the same cross-ratios.
-If they share three prevertices, they share all of them, and the two maps coincide on the upper
+$`A \cdot F + B` of a normalized Schwarz--Christoffel primitive $`F`, with the prevertex $`a(i)`
+going to the vertex $`v(i)`; this is
+{name (scope := "TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.JordanPolygon")}`TauCeti.exists_bijOn_const_mul_schwarzChristoffelPrimitive_add_of_isJordanCurve_frontier`.
+This file shows that two such representations have prevertex families with the same cross-ratios. If
+they share three prevertices, they share all of them, and the two maps coincide on the upper
 half-plane.
 
 The argument is the boundary correspondence of two conformal maps onto a Jordan domain
-(`TauCeti.crossRatio_eq_of_tendsto_of_bijOn_upperHalfPlaneSet` and
-`TauCeti.eqOn_upperHalfPlaneSet_of_tendsto_of_bijOn`). The Schwarz--Christoffel map tends to the
-vertex `v i` at the prevertex `a i`.
+({name}`TauCeti.crossRatio_eq_of_tendsto_of_bijOn_upperHalfPlaneSet` and
+{name}`TauCeti.eqOn_upperHalfPlaneSet_of_tendsto_of_bijOn`). The Schwarz--Christoffel map tends to
+the vertex $`v(i)` at the prevertex $`a(i)`.
 
 ## Main results
 
-* `TauCeti.exists_prevertex_cayley_automorphism`
+* {forward}`TauCeti.exists_prevertex_cayley_automorphism`
   -- the boundary correspondence of two representations is one disc automorphism in Cayley
   coordinates, simultaneously at every prevertex.
-* `TauCeti.crossRatio_eq_of_bijOn_schwarzChristoffelPrimitive` -- two Schwarz--Christoffel
+* {forward}`TauCeti.crossRatio_eq_of_bijOn_schwarzChristoffelPrimitive` -- two Schwarz--Christoffel
   representations of a Jordan domain with the same vertices have prevertices with the same
   cross-ratios.
-* `TauCeti.eq_and_eqOn_of_bijOn_schwarzChristoffelPrimitive` -- if two such representations share
-  three prevertices, then they share all prevertices and the two maps coincide.
+* {forward}`TauCeti.eq_and_eqOn_of_bijOn_schwarzChristoffelPrimitive` -- if two such representations
+  share three prevertices, then they share all prevertices and the two maps coincide.
 
 ## References
 
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
 -/
 
 public section
@@ -50,7 +53,7 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- If the total exponent at a prevertex is greater than `-1`, an affine image of the
+/-- If the total exponent at a prevertex is greater than $`-1`, an affine image of the
 Schwarz--Christoffel primitive tends there to the affine image of its vertex. -/
 private theorem tendsto_const_mul_schwarzChristoffelPrimitive_add {a e : ι → ℝ}
     (he : ∀ i, -1 < ∑ l with a l = a i, e l)
@@ -67,7 +70,7 @@ private theorem differentiableOn_const_mul_schwarzChristoffelPrimitive_add (a e 
       upperHalfPlaneSet :=
   ((differentiableOn_schwarzChristoffelPrimitive a e z₀).const_mul A).add_const B
 
-/-- **Prevertex correspondence in Cayley coordinates.** For two Schwarz--Christoffel
+/-- *Prevertex correspondence in Cayley coordinates.* For two Schwarz--Christoffel
 representations of the same bounded Jordan domain with matching vertices, one standard disc
 automorphism carries the Cayley coordinate of every prevertex of the first representation to the
 corresponding coordinate of the second. -/
@@ -96,12 +99,11 @@ theorem exists_prevertex_cayley_automorphism
     (tendsto_const_mul_schwarzChristoffelPrimitive_add he z₀ A B i) ?_⟩
   exact hv i ▸ tendsto_const_mul_schwarzChristoffelPrimitive_add he' z₀' A' B' i
 
-/-- **Schwarz--Christoffel prevertices have equal cross-ratios.** Let
-`A * F + B` and `A' * F' + B'` be affine images of normalized Schwarz--Christoffel primitives
-whose total exponents at each prevertex exceed `-1`. Suppose both map the upper
-half-plane bijectively onto the same bounded domain whose frontier is a Jordan curve. Suppose also
-that they send each prevertex to the same vertex. Then the prevertex families `a` and `a'` have
-the same cross-ratios. -/
+/-- *Schwarz--Christoffel prevertices have equal cross-ratios.* Let $`A \cdot F + B` and
+$`A' \cdot F' + B'` be affine images of normalized Schwarz--Christoffel primitives whose total
+exponents at each prevertex exceed $`-1`. Suppose both map the upper half-plane bijectively onto the
+same bounded domain whose frontier is a Jordan curve. Suppose also that they send each prevertex to
+the same vertex. Then the prevertex families {lean}`a` and {lean}`a'` have the same cross-ratios. -/
 theorem crossRatio_eq_of_bijOn_schwarzChristoffelPrimitive {U : Set ℂ} (hUb : IsBounded U)
     (hUJ : IsJordanCurve (frontier U)) {a e a' e' : ι → ℝ}
     (he : ∀ i, -1 < ∑ l with a l = a i, e l)
@@ -120,12 +122,12 @@ theorem crossRatio_eq_of_bijOn_schwarzChristoffelPrimitive {U : Set ℂ} (hUb : 
     (tendsto_const_mul_schwarzChristoffelPrimitive_add he z₀ A B)
     (fun m => hv m ▸ tendsto_const_mul_schwarzChristoffelPrimitive_add he' z₀' A' B' m) i j k l
 
-/-- **Three prevertices determine a Schwarz--Christoffel representation.** Let `A * F + B` and
-`A' * F' + B'` be affine images of normalized Schwarz--Christoffel primitives whose total
-exponents at each prevertex are greater than `-1`. Suppose both map the upper half-plane
+/-- *Three prevertices determine a Schwarz--Christoffel representation.* Let $`A \cdot F + B` and
+$`A' \cdot F' + B'` be affine images of normalized Schwarz--Christoffel primitives whose total
+exponents at each prevertex are greater than $`-1`. Suppose both map the upper half-plane
 bijectively onto the same bounded domain whose frontier is a Jordan curve. Suppose also that they
-send each prevertex to the same vertex. If `a` and `a'` agree at three distinct prevertices, then
-`a' = a` and the two maps coincide on the upper half-plane. -/
+send each prevertex to the same vertex. If {lean}`a` and {lean}`a'` agree at three distinct
+prevertices, then $`a' = a` and the two maps coincide on the upper half-plane. -/
 theorem eq_and_eqOn_of_bijOn_schwarzChristoffelPrimitive {U : Set ℂ} (hUb : IsBounded U)
     (hUJ : IsJordanCurve (frontier U)) {a e a' e' : ι → ℝ}
     (he : ∀ i, -1 < ∑ l with a l = a i, e l)

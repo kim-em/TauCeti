@@ -13,149 +13,163 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import TauCeti.Algebra.Group.Subgroup.Pointwise
 import TauCeti.Algebra.GroupWithZero.Units.Basic
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The weight-`k` automorphy sheaf in a local linearizing coordinate
+# The weight-$`k` automorphy sheaf in a local linearizing coordinate
 
-Let `Γ ≤ PSL(2, ℝ)`, let `z ∈ ℍ` have finite stabilizer of order `m`, and let `Γ' ≤ SL(2, ℝ)`
-contain lifts of the elements of `Γ`. A function `f` holomorphic on the invariant disc of radius
-`ε` about `z` which satisfies the weight-`k` transformation law
-`f (g • τ) = denom g τ ^ k * f τ` for the elements `g ∈ Γ'` fixing `z` is a local section of the
-weight-`k` automorphy sheaf on the invariant disc modulo the stabilizer of `z`. When the disc is
-precisely invariant (for instance when `Γ` is discrete and `ε` is small), this quotient is a
-neighbourhood of the orbit of `z` in `Γ \ ℍ`, and these are the local sections there of the
-weight-`k` automorphy sheaf on `Γ \ ℍ`. This file computes these sections in the chart given by a
-local linearizing coordinate `ψ`, with local quotient coordinate `w = u ^ m` for the coordinate
-`u` of `ψ`: they are the multiples of the single frame
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})`, let $`z \in \mathbb{H}` have finite stabilizer
+of order $`m`, and let $`\Gamma' \le \operatorname{SL}(2, \mathbb{R})` contain lifts of the elements
+of $`\Gamma`. A function $`f` holomorphic on the invariant disc of radius $`\varepsilon` about $`z`
+which satisfies the weight-$`k` transformation law
+$`f(g \cdot \tau) = \operatorname{denom}(g, \tau)^k \cdot f(\tau)` for the elements $`g \in \Gamma'`
+fixing $`z` is a local section of the weight-$`k` automorphy sheaf on the invariant disc modulo the
+stabilizer of $`z`. When the disc is precisely invariant (for instance when $`\Gamma` is discrete
+and $`\varepsilon` is small), this quotient is a neighbourhood of the orbit of $`z` in
+$`\Gamma \backslash \mathbb{H}`, and these are the local sections there of the weight-$`k`
+automorphy sheaf on $`\Gamma \backslash \mathbb{H}`. This file computes these sections in the chart
+given by a local linearizing coordinate $`\psi`, with local quotient coordinate $`w = u^m` for the
+coordinate $`u` of $`\psi`: they are the multiples of the single frame
 
-`automorphyFrame ψ k r τ = (τ - conj z) ^ (-k) * u ^ r`,
+$`\operatorname{automorphyFrame}(\psi, k, r, \tau) = (\tau - \overline{z})^{-k} \cdot u^r`,
 
-where `0 ≤ r < m` is fixed by `λ ^ (2 * r + k) = 1` for the automorphy factors `λ = denom g z` of
-the elements of `Γ'` fixing `z`. Precisely:
+where $`0 \le r < m` is fixed by $`\lambda^{2 \cdot r + k} = 1` for the automorphy factors
+$`\lambda = \operatorname{denom}(g, z)` of the elements of $`\Gamma'` fixing $`z`. Precisely:
 
 * the frame is itself a local section: it is holomorphic
-  (`Subgroup.LinearizingCoordinate.mdifferentiableOn_automorphyFrame`), it satisfies the weight-`k`
-  transformation law for the stabilizer (`Subgroup.LinearizingCoordinate.automorphyFrame_smul`),
-  hence so do its multiples by functions of `w`, which is invariant
-  (`Subgroup.LinearizingCoordinate.quotientCoordinate_smul`); it vanishes only at `z`, and there
-  only for `r ≠ 0` (`Subgroup.LinearizingCoordinate.automorphyFrame_eq_zero_iff`);
+  ({forward}`Subgroup.LinearizingCoordinate.mdifferentiableOn_automorphyFrame`), it satisfies the
+  weight-$`k` transformation law for the stabilizer
+  ({forward}`Subgroup.LinearizingCoordinate.automorphyFrame_smul`), hence so do its multiples by
+  functions of $`w`, which is invariant
+  ({name}`Subgroup.LinearizingCoordinate.quotientCoordinate_smul`); it vanishes only at $`z`, and
+  there only for $`r \ne 0` ({forward}`Subgroup.LinearizingCoordinate.automorphyFrame_eq_zero_iff`);
 * every local section is the frame times a holomorphic function of the quotient coordinate:
-  `f τ = automorphyFrame ψ k r τ * automorphyDescent ψ k r f w`
-  (`Subgroup.LinearizingCoordinate.automorphyFrame_mul_automorphyDescent`), where
-  `automorphyDescent ψ k r f` is holomorphic on the set of quotient-coordinate values
-  (`Subgroup.LinearizingCoordinate.differentiableOn_automorphyDescent`) and is the unique
+  $`f(\tau) = \operatorname{automorphyFrame}(\psi, k, r, \tau) \cdot \operatorname{automorphyDescent}(\psi, k, r, f, w)`
+  ({forward}`Subgroup.LinearizingCoordinate.automorphyFrame_mul_automorphyDescent`), where
+  $`\operatorname{automorphyDescent}(\psi, k, r, f)` is holomorphic on the set of
+  quotient-coordinate values
+  ({forward}`Subgroup.LinearizingCoordinate.differentiableOn_automorphyDescent`) and is the unique
   continuous function with this property
-  (`Subgroup.LinearizingCoordinate.eqOn_automorphyDescent`);
-* the order in `w` of the coefficient is read off from the order in `u` of the untwisted section
-  `automorphyUntwist ψ k f`, the function `u ↦ (τ - conj z) ^ k * f τ` of the coordinate `u` of
-  `τ`, as `ord₀ (automorphyUntwist ψ k f) = r + ord₀ (automorphyDescent ψ k r f) * m`
-  (`Subgroup.LinearizingCoordinate.analyticOrderAt_automorphyUntwist`);
-* the same holds for a section given only over an open subset `V` of the disc: its coefficient
-  is holomorphic at the quotient coordinate of every point of the disc lying in `V`
-  (`Subgroup.LinearizingCoordinate.differentiableAt_automorphyDescent`,
-  `Subgroup.LinearizingCoordinate.automorphyFrame_mul_automorphyDescent_of_mem`);
-* the transition function from the trivialization of another chart, with frame `F'` on an open
-  set `U'`, to that of `ψ` is the coefficient of the automorphic extension of `F'`
-  (`Subgroup.automorphyExtension`): it is holomorphic on the overlap of the two charts
-  (`Subgroup.LinearizingCoordinate.differentiableAt_automorphyDescent_automorphyExtension`), the
-  frame of `ψ` times it is `F'` transported in weight `k`
-  (`Subgroup.LinearizingCoordinate.automorphyFrame_mul_automorphyDescent_automorphyExtension`),
-  and it vanishes nowhere `F'` does not vanish after transport
-  (`Subgroup.LinearizingCoordinate.automorphyDescent_automorphyExtension_ne_zero`); the
-  coefficients of every section in the two charts differ by this transition function, also at
-  the centre of `ψ`, for any second chart in which the coefficient of the section is continuous,
+  ({forward}`Subgroup.LinearizingCoordinate.eqOn_automorphyDescent`);
+* the order in $`w` of the coefficient is read off from the order in $`u` of the untwisted section
+  $`\operatorname{automorphyUntwist}(\psi, k, f)`, the function
+  $`u \mapsto (\tau - \overline{z})^k \cdot f(\tau)` of the coordinate $`u` of $`\tau`, as
+  $`\operatorname{ord}_0(\operatorname{automorphyUntwist}(\psi, k, f)) = r + \operatorname{ord}_0(\operatorname{automorphyDescent}(\psi, k, r, f)) \cdot m`
+  ({forward}`Subgroup.LinearizingCoordinate.analyticOrderAt_automorphyUntwist`);
+* the same holds for a section given only over an open subset $`V` of the disc: its coefficient
+  is holomorphic at the quotient coordinate of every point of the disc lying in $`V`
+  ({forward}`Subgroup.LinearizingCoordinate.differentiableAt_automorphyDescent`,
+  {forward}`Subgroup.LinearizingCoordinate.automorphyFrame_mul_automorphyDescent_of_mem`);
+* the transition function from the trivialization of another chart, with frame $`F'` on an open set
+  $`U'`, to that of $`\psi` is the coefficient of the automorphic extension of $`F'`
+  ({name}`Subgroup.automorphyExtension`): it is holomorphic on the overlap of the two charts
+  ({forward}`Subgroup.LinearizingCoordinate.differentiableAt_automorphyDescent_automorphyExtension`),
+  the frame of $`\psi` times it is $`F'` transported in weight $`k`
+  ({forward}`Subgroup.LinearizingCoordinate.automorphyFrame_mul_automorphyDescent_automorphyExtension`),
+  and it vanishes nowhere $`F'` does not vanish after transport
+  ({forward}`Subgroup.LinearizingCoordinate.automorphyDescent_automorphyExtension_ne_zero`); the
+  coefficients of every section in the two charts differ by this transition function, also at the
+  centre of $`\psi`, for any second chart in which the coefficient of the section is continuous,
   such as a chart at a cusp
-  (`Subgroup.LinearizingCoordinate.automorphyDescent_eq_automorphyDescent_automorphyExtension_mul`)
-  or the chart of a local linearizing coordinate `ψ'` on a precisely invariant disc
-  (`Subgroup.LinearizingCoordinate.automorphyDescent_eq_mul_automorphyDescent`); when the second
-  chart is that of such a `ψ'`, the transition functions satisfy the cocycle law on triple
-  overlaps (`Subgroup.LinearizingCoordinate.automorphyDescent_automorphyExtension_eq_mul`);
-* on a precisely invariant disc the transition function from the chart of `ψ` to itself is `1`
-  (`Subgroup.LinearizingCoordinate.eqOn_automorphyDescent_automorphyExtension_automorphyFrame_one`),
-  so the transition functions between the charts of `ψ` and `ψ'` in the two directions are inverse
-  to each other (`Subgroup.LinearizingCoordinate.automorphyDescent_automorphyExtension_mul_eq_one`)
-  and vanish nowhere on the overlap, also at the orbit of the centre `z'`, where the frame of
-  `ψ'` vanishes for `r' ≠ 0`
-  (`Subgroup.LinearizingCoordinate.automorphyDescent_automorphyExtension_automorphyFrame_ne_zero`);
-* the frames of the disc coordinates at `z` and at `h • z`, for `h ∈ SL(2, ℝ)`, differ by a
-  nonzero constant after transport by `h` in weight `k`
-  (`Subgroup.LinearizingCoordinate.automorphyFrame_discCoordinate_smul`): this is the transition
-  function between the trivializations in the charts of `Γ \ ℍ` centred at two points of the same
-  orbit, constant also at an elliptic orbit, where for `r ≠ 0` both frames vanish;
-* in even weight `k = 2 * j` the frame is compared with the frame `(dw) ^ j` of the `j`-th power
-  of the sheaf of differentials, whose weight-`k` function is
-  `differentialFrame ψ j τ = (dw / dτ) ^ j`: this is a local section
-  (`Subgroup.LinearizingCoordinate.differentialFrame_smul`,
-  `Subgroup.LinearizingCoordinate.mdifferentiableOn_differentialFrame`), its untwisted section has
-  order `j * (m - 1)` in `u`
-  (`Subgroup.LinearizingCoordinate.analyticOrderAt_automorphyUntwist_differentialFrame`), and so
-  the transition function between the two frames, the coefficient of `differentialFrame ψ j`, has
-  order `j * (m - 1) / m` in `w`
-  (`Subgroup.LinearizingCoordinate.analyticOrderAt_automorphyDescent_differentialFrame`).
+  ({forward}`Subgroup.LinearizingCoordinate.automorphyDescent_eq_automorphyDescent_automorphyExtension_mul`)
+  or the chart of a local linearizing coordinate $`\psi'` on a precisely invariant disc
+  ({forward}`Subgroup.LinearizingCoordinate.automorphyDescent_eq_mul_automorphyDescent`); when the
+  second chart is that of such a $`\psi'`, the transition functions satisfy the cocycle law on
+  triple overlaps
+  ({forward}`Subgroup.LinearizingCoordinate.automorphyDescent_automorphyExtension_eq_mul`);
+* on a precisely invariant disc the transition function from the chart of $`\psi` to itself is $`1`
+  ({forward}`Subgroup.LinearizingCoordinate.eqOn_automorphyDescent_automorphyExtension_automorphyFrame_one`),
+  so the transition functions between the charts of $`\psi` and $`\psi'` in the two directions are
+  inverse to each other
+  ({forward}`Subgroup.LinearizingCoordinate.automorphyDescent_automorphyExtension_mul_eq_one`) and
+  vanish nowhere on the overlap, also at the orbit of the centre $`z'`, where the frame of $`\psi'`
+  vanishes for $`r' \ne 0`
+  ({forward}`Subgroup.LinearizingCoordinate.automorphyDescent_automorphyExtension_automorphyFrame_ne_zero`);
+* the frames of the disc coordinates at $`z` and at $`h \cdot z`, for
+  $`h \in \operatorname{SL}(2, \mathbb{R})`, differ by a nonzero constant after transport by $`h` in
+  weight $`k` ({forward}`Subgroup.LinearizingCoordinate.automorphyFrame_discCoordinate_smul`): this
+  is the transition function between the trivializations in the charts of
+  $`\Gamma \backslash \mathbb{H}` centred at two points of the same orbit, constant also at an
+  elliptic orbit, where for $`r \ne 0` both frames vanish;
+* in even weight $`k = 2 \cdot j` the frame is compared with the frame $`(dw)^j` of the $`j`-th
+  power of the sheaf of differentials, whose weight-$`k` function is
+  $`\operatorname{differentialFrame}(\psi, j, \tau) = (dw / d\tau)^j`: this is a local section
+  ({forward}`Subgroup.LinearizingCoordinate.differentialFrame_smul`,
+  {forward}`Subgroup.LinearizingCoordinate.mdifferentiableOn_differentialFrame`), its untwisted
+  section has order $`j \cdot (m - 1)` in $`u`
+  ({forward}`Subgroup.LinearizingCoordinate.analyticOrderAt_automorphyUntwist_differentialFrame`),
+  and so the transition function between the two frames, the coefficient of
+  $`\operatorname{differentialFrame}(\psi, j)`, has order $`j \cdot (m - 1) / m` in $`w`
+  ({forward}`Subgroup.LinearizingCoordinate.analyticOrderAt_automorphyDescent_differentialFrame`).
 
-The factor `(τ - conj z) ^ (-k)` absorbs the automorphy factor: for `g` fixing `z`,
-`g • τ - conj z = (τ - conj z) / (denom g τ * conj λ)`, so `τ ↦ (τ - conj z) ^ k * f τ` is
-multiplied by the constant `λ ^ k` under `g`, while `g` rotates `u` by `λ⁻²`. In the coordinate
-`u` this function therefore transforms by the character `ζ ↦ ζ ^ r` of the rotation group, and
-the factorization is `TauCeti.pow_smul_descendPowTwist_pow`. Since the order of the descended
-function in `w` is the order of the untwisted function in `u` minus `r`, divided by `m`
-(`Subgroup.LinearizingCoordinate.analyticOrderAt_automorphyUntwist`), the exponent `r` is the
-correction by which the divisor of a section on the quotient differs from `1 / m` times its
-divisor upstairs. For a lift `g` of an element of `Γ` fixing `z`, `denom g z ^ n = 1` as soon as
-`2 * m ∣ n` (`Subgroup.denom_zpow_eq_one_of_dvd`). So for even `k`, when every element of `Γ'`
-fixing `z` lifts an element of `Γ` (for instance when `Γ'.map (QuotientGroup.mk' _) ≤ Γ`), the
-condition on `r` holds as soon as `2 * m ∣ 2 * r + k`, that is `r ≡ -k / 2` modulo `m`. Since
-`dw / dτ` vanishes to order `m - 1` in `u`, the coefficient of `(dw / dτ) ^ j` then has order
-`(j * (m - 1) - r) / m = ⌊(k / 2) * (1 - 1 / m)⌋` in `w`. This is the coefficient at the orbit
-of `z` by which the divisor of a weight-`k` form, as a section of the automorphy sheaf, exceeds
-that of the corresponding `j`-fold differential, and at elliptic points of orders two and three
-it is the correction `⌊k / 4⌋`, respectively `⌊k / 3⌋`, in the dimension formulas of
-Diamond–Shurman §3.5.
+The factor $`(\tau - \overline{z})^{-k}` absorbs the automorphy factor: for $`g` fixing $`z`,
+$`g \cdot \tau - \overline{z} = (\tau - \overline{z}) / (\operatorname{denom}(g, \tau) \cdot \overline{\lambda})`,
+so $`\tau \mapsto (\tau - \overline{z})^k \cdot f(\tau)` is multiplied by the constant $`\lambda^k`
+under $`g`, while $`g` rotates $`u` by $`\lambda^{-2}`. In the coordinate $`u` this function
+therefore transforms by the character $`\zeta \mapsto \zeta^r` of the rotation group, and the
+factorization is {name}`TauCeti.pow_smul_descendPowTwist_pow`. Since the order of the descended
+function in $`w` is the order of the untwisted function in $`u` minus $`r`, divided by $`m`
+({forward}`Subgroup.LinearizingCoordinate.analyticOrderAt_automorphyUntwist`), the exponent $`r` is
+the correction by which the divisor of a section on the quotient differs from $`1 / m` times its
+divisor upstairs. For a lift $`g` of an element of $`\Gamma` fixing $`z`,
+$`\operatorname{denom}(g, z)^n = 1` as soon as $`2 \cdot m \mid n`
+({name}`Subgroup.denom_zpow_eq_one_of_dvd`). So for even $`k`, when every element of $`\Gamma'`
+fixing $`z` lifts an element of $`\Gamma` (for instance when the image of $`\Gamma'` in
+$`\mathrm{PSL}(2, \mathbb{R})` is contained in $`\Gamma`), the condition on $`r` holds as soon
+as $`2 \cdot m \mid 2 \cdot r + k`, that is $`r \equiv -k / 2` modulo $`m`. Since $`dw / d\tau`
+vanishes to order $`m - 1` in $`u`, the coefficient of $`(dw / d\tau)^j` then has order
+$`(j \cdot (m - 1) - r) / m = \lfloor(k / 2) \cdot (1 - 1 / m)\rfloor` in $`w`. This is the
+coefficient at the orbit of $`z` by which the divisor of a weight-$`k` form, as a section of the
+automorphy sheaf, exceeds that of the corresponding $`j`-fold differential, and at elliptic points
+of orders two and three it is the correction $`\lfloor k / 4\rfloor`, respectively
+$`\lfloor k / 3\rfloor`, in the dimension formulas of Diamond–Shurman §3.5.
 
 ## Main declarations
 
-* `Subgroup.LinearizingCoordinate.automorphyFrame`: the local frame of the weight-`k` automorphy
-  sheaf in a local linearizing coordinate.
-* `Subgroup.LinearizingCoordinate.automorphyFrame_smul` and
-  `Subgroup.LinearizingCoordinate.mdifferentiableOn_automorphyFrame`: its transformation law and
-  holomorphy.
-* `Subgroup.LinearizingCoordinate.automorphyDescent`: the coefficient of a local section with
-  respect to the frame, as a function of the quotient coordinate.
-* `Subgroup.LinearizingCoordinate.automorphyFrame_mul_automorphyDescent`,
-  `Subgroup.LinearizingCoordinate.differentiableOn_automorphyDescent` and
-  `Subgroup.LinearizingCoordinate.eqOn_automorphyDescent`: the local trivialization.
-* `Subgroup.LinearizingCoordinate.automorphyUntwist` and
-  `Subgroup.LinearizingCoordinate.analyticOrderAt_automorphyUntwist`: the untwisted local section
-  and the relation between its order and that of the coefficient.
-* `Subgroup.LinearizingCoordinate.differentiableAt_automorphyDescent` and
-  `Subgroup.LinearizingCoordinate.automorphyFrame_mul_automorphyDescent_of_mem`: the local
+* {forward}`Subgroup.LinearizingCoordinate.automorphyFrame`: the local frame of the weight-$`k`
+  automorphy sheaf in a local linearizing coordinate.
+* {forward}`Subgroup.LinearizingCoordinate.automorphyFrame_smul` and
+  {forward}`Subgroup.LinearizingCoordinate.mdifferentiableOn_automorphyFrame`: its transformation
+  law and holomorphy.
+* {forward}`Subgroup.LinearizingCoordinate.automorphyDescent`: the coefficient of a local section
+  with respect to the frame, as a function of the quotient coordinate.
+* {forward}`Subgroup.LinearizingCoordinate.automorphyFrame_mul_automorphyDescent`,
+  {forward}`Subgroup.LinearizingCoordinate.differentiableOn_automorphyDescent` and
+  {forward}`Subgroup.LinearizingCoordinate.eqOn_automorphyDescent`: the local trivialization.
+* {forward}`Subgroup.LinearizingCoordinate.automorphyUntwist` and
+  {forward}`Subgroup.LinearizingCoordinate.analyticOrderAt_automorphyUntwist`: the untwisted local
+  section and the relation between its order and that of the coefficient.
+* {forward}`Subgroup.LinearizingCoordinate.differentiableAt_automorphyDescent` and
+  {forward}`Subgroup.LinearizingCoordinate.automorphyFrame_mul_automorphyDescent_of_mem`: the local
   trivialization over an open subset of the disc.
-* `Subgroup.LinearizingCoordinate.differentiableAt_automorphyDescent_automorphyExtension`,
-  `Subgroup.LinearizingCoordinate.automorphyFrame_mul_automorphyDescent_automorphyExtension` and
-  `Subgroup.LinearizingCoordinate.automorphyDescent_automorphyExtension_ne_zero`: the transition
-  function from another chart, the coefficient of the automorphic extension of its frame.
-* `Subgroup.LinearizingCoordinate.automorphyFrame_compatible`: on a precisely invariant disc the
-  frame is compatible with the weight-`k` action, so it is such a frame of another chart.
-* `Subgroup.LinearizingCoordinate.automorphyDescent_eq_automorphyDescent_automorphyExtension_mul`,
-  `Subgroup.LinearizingCoordinate.automorphyDescent_eq_mul_automorphyDescent` and
-  `Subgroup.LinearizingCoordinate.automorphyDescent_automorphyExtension_eq_mul`: the coefficients
-  of a section in two charts differ by the transition function, and the cocycle law.
-* `Subgroup.LinearizingCoordinate.eqOn_automorphyDescent_automorphyExtension_automorphyFrame_one`,
-  `Subgroup.LinearizingCoordinate.automorphyDescent_automorphyExtension_mul_eq_one` and
-  `Subgroup.LinearizingCoordinate.automorphyDescent_automorphyExtension_automorphyFrame_ne_zero`:
+* {forward}`Subgroup.LinearizingCoordinate.differentiableAt_automorphyDescent_automorphyExtension`,
+  {forward}`Subgroup.LinearizingCoordinate.automorphyFrame_mul_automorphyDescent_automorphyExtension`
+  and {forward}`Subgroup.LinearizingCoordinate.automorphyDescent_automorphyExtension_ne_zero`: the
+  transition function from another chart, the coefficient of the automorphic extension of its frame.
+* {forward}`Subgroup.LinearizingCoordinate.automorphyFrame_compatible`: on a precisely invariant
+  disc the frame is compatible with the weight-$`k` action, so it is such a frame of another chart.
+* {forward}`Subgroup.LinearizingCoordinate.automorphyDescent_eq_automorphyDescent_automorphyExtension_mul`,
+  {forward}`Subgroup.LinearizingCoordinate.automorphyDescent_eq_mul_automorphyDescent` and
+  {forward}`Subgroup.LinearizingCoordinate.automorphyDescent_automorphyExtension_eq_mul`: the
+  coefficients of a section in two charts differ by the transition function, and the cocycle law.
+* {forward}`Subgroup.LinearizingCoordinate.eqOn_automorphyDescent_automorphyExtension_automorphyFrame_one`,
+  {forward}`Subgroup.LinearizingCoordinate.automorphyDescent_automorphyExtension_mul_eq_one` and
+  {forward}`Subgroup.LinearizingCoordinate.automorphyDescent_automorphyExtension_automorphyFrame_ne_zero`:
   the transition functions between two elliptic charts are units on the whole overlap.
-* `Subgroup.LinearizingCoordinate.automorphyFrame_discCoordinate_smul`: the transport of the frame
-  of the disc coordinate along `SL(2, ℝ)`.
-* `Subgroup.LinearizingCoordinate.differentialFrame` and
-  `Subgroup.LinearizingCoordinate.analyticOrderAt_automorphyDescent_differentialFrame`: the
-  weight-`2 * j` function of `(dw) ^ j` and the order `j * (m - 1) / m` of its coefficient with
-  respect to the automorphy frame.
+* {forward}`Subgroup.LinearizingCoordinate.automorphyFrame_discCoordinate_smul`: the transport of
+  the frame of the disc coordinate along $`\operatorname{SL}(2, \mathbb{R})`.
+* {forward}`Subgroup.LinearizingCoordinate.differentialFrame` and
+  {forward}`Subgroup.LinearizingCoordinate.analyticOrderAt_automorphyDescent_differentialFrame`: the
+  weight-$`2 \cdot j` function of $`(dw)^j` and the order $`j \cdot (m - 1) / m` of its coefficient
+  with respect to the automorphy frame.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, §§2.3, 3.1 and 3.5–3.6.
-* Goro Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Princeton
+* Goro Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, Princeton
   University Press, 1971, §2.4.
 -/
 
@@ -215,13 +229,14 @@ private theorem exists_lt_forall_denom_zpow_eq_one_of_map_eq {Γ' : Subgroup SL(
     linear_combination 2 * Int.emod_add_mul_ediv (-(k * (a + 1))) m + k * hm'
   rw [ht, zpow_mul, zpow_natCast, hpow hg hgz, one_zpow]
 
-/-- **The exponent of the frame at a point of finite stabilizer.** Suppose the image of `Γ'`
-lies in `Γ` and the stabilizer of `z` in `Γ` has finite order `m`. If `k` is even or `-1 ∉ Γ'`,
-some `r < m` satisfies `denom g z ^ (2 * r + k) = 1` for every `g ∈ Γ'` fixing `z`, the exponent
-condition for the frame `Subgroup.LinearizingCoordinate.automorphyFrame`. In even weight
-`r ≡ -k / 2` modulo the stabilizer order in `Γ` works. In odd weight the stabilizer in the image
-of `Γ'` has odd order, so this congruence can be solved there; its order is at most `m` by the
-inclusion of stabilizers. -/
+/-- *The exponent of the frame at a point of finite stabilizer.* Suppose the image of {lean}`Γ'`
+lies in {lean}`Γ` and the stabilizer of {lean}`z` in {lean}`Γ` has finite order $`m`. If {lean}`k`
+is even or $`-1 \notin \Gamma'`, some $`r < m` satisfies {forward_lean}`denom g z ^ (2 * r + k) = 1`
+for every $`g \in \Gamma'` fixing {lean}`z`, the exponent condition for the frame
+{forward}`Subgroup.LinearizingCoordinate.automorphyFrame`. In even weight $`r \equiv -k / 2` modulo
+the stabilizer order in {lean}`Γ` works. In odd weight the stabilizer in the image of {lean}`Γ'` has
+odd order, so this congruence can be solved there; its order is at most $`m` by the inclusion of
+stabilizers. -/
 theorem exists_lt_forall_denom_zpow_eq_one {Γ' : Subgroup SL(2, ℝ)} {k : ℤ}
     (hΓ : Γ'.map (QuotientGroup.mk' (center SL(2, ℝ))) ≤ Γ) [Finite (stabilizer Γ z)]
     (hk : -1 ∈ Γ' → Even k) :
@@ -237,12 +252,14 @@ namespace LinearizingCoordinate
 
 variable [Finite (stabilizer Γ z)] (ψ : Γ.LinearizingCoordinate z ε)
 
-/-- **The local frame of the weight-`k` automorphy sheaf** in a local linearizing coordinate `ψ`
-at `z`, with exponent `r`: `τ ↦ (τ - conj z) ^ (-k) * u ^ r` for the coordinate `u` of `τ`. When
-`r < m` and `denom g z ^ (2 * r + k) = 1` for the lifts `g` of the stabilizer, it satisfies the
-weight-`k` transformation law (`Subgroup.LinearizingCoordinate.automorphyFrame_smul`) and every
-local section of weight `k` is the frame times a holomorphic function of the quotient coordinate
-(`Subgroup.LinearizingCoordinate.automorphyFrame_mul_automorphyDescent`). -/
+/-- *The local frame of the weight-{lean}`k` automorphy sheaf* in a local linearizing coordinate
+{lean}`ψ` at {lean}`z`, with exponent {lean}`r`:
+$`\tau \mapsto (\tau - \overline{z})^{-k} \cdot u^r` for the coordinate $`u` of {lean}`τ`. When
+$`r < m` and {forward_lean}`denom g z ^ (2 * r + k) = 1` for the lifts $`g` of the stabilizer, it
+satisfies the weight-{lean}`k` transformation law
+({forward}`Subgroup.LinearizingCoordinate.automorphyFrame_smul`) and every local section of weight
+{lean}`k` is the frame times a holomorphic function of the quotient coordinate
+({forward}`Subgroup.LinearizingCoordinate.automorphyFrame_mul_automorphyDescent`). -/
 def automorphyFrame (k : ℤ) (r : ℕ) (τ : stabilizerBall Γ z ε) : ℂ :=
   (((τ : ℍ) : ℂ) - conj (z : ℂ)) ^ (-k) * ψ.coordinate τ ^ r
 
@@ -251,14 +268,17 @@ theorem automorphyFrame_def (k : ℤ) (r : ℕ) (τ : stabilizerBall Γ z ε) :
   (rfl)
 
 /-- The frame in terms of the ambient data: it is the restriction to the invariant disc of the
-function `τ ↦ (τ - conj z) ^ (-k) * ψ.toEquiv (discCoordinate z τ) ^ r` on the upper half-plane,
-whose holomorphy is `Subgroup.LinearizingCoordinate.mdifferentiableOn_automorphyFrame`. -/
+function
+{lean}`fun τ : ℍ ↦ ((τ : ℂ) - conj (z : ℂ)) ^ (-k) * ψ.toEquiv (UpperHalfPlane.discCoordinate z τ) ^ r`
+on the upper half-plane, whose holomorphy is
+{forward}`Subgroup.LinearizingCoordinate.mdifferentiableOn_automorphyFrame`. -/
 theorem automorphyFrame_eq_toEquiv_discCoordinate (k : ℤ) (r : ℕ) (τ : stabilizerBall Γ z ε) :
     ψ.automorphyFrame k r τ = (((τ : ℍ) : ℂ) - conj (z : ℂ)) ^ (-k) *
       ψ.toEquiv (UpperHalfPlane.discCoordinate z τ) ^ r := by
   rw [automorphyFrame_def, coordinate_def]
 
-/-- Multiplying the frame by `(τ - conj z) ^ k` leaves the power `u ^ r` of the coordinate. -/
+/-- Multiplying the frame by $`(\tau - \overline{z})^k` leaves the power $`u^r` of the coordinate.
+-/
 theorem zpow_mul_automorphyFrame (k : ℤ) (r : ℕ) (τ : stabilizerBall Γ z ε) :
     (((τ : ℍ) : ℂ) - conj (z : ℂ)) ^ k * ψ.automorphyFrame k r τ = ψ.coordinate τ ^ r := by
   rw [automorphyFrame_def, ← mul_assoc, ← zpow_add₀ (coe_sub_conj_ne_zero z τ), add_neg_cancel,
@@ -271,11 +291,12 @@ theorem automorphyFrame_eq_zero_iff (k : ℤ) (r : ℕ) (τ : stabilizerBall Γ 
   rw [automorphyFrame_def, mul_eq_zero, pow_eq_zero_iff', coordinate_eq_zero_iff,
     or_iff_right (zpow_ne_zero _ (coe_sub_conj_ne_zero z τ))]
 
-/-- **The frame is holomorphic** on the invariant disc: on the ambient upper half-plane it is
-`τ ↦ (τ - conj z) ^ (-k) * u ^ r` with `u` the holomorphic coordinate
-(`Subgroup.LinearizingCoordinate.mdifferentiableOn_coordinate`), and on
-`MulAction.stabilizerBall Γ z ε` this is `Subgroup.LinearizingCoordinate.automorphyFrame`
-(`Subgroup.LinearizingCoordinate.automorphyFrame_eq_toEquiv_discCoordinate`). -/
+/-- *The frame is holomorphic* on the invariant disc: on the ambient upper half-plane it is
+$`\tau \mapsto (\tau - \overline{z})^{-k} \cdot u^r` with $`u` the holomorphic coordinate
+({name}`Subgroup.LinearizingCoordinate.mdifferentiableOn_coordinate`), and on
+{lean}`MulAction.stabilizerBall Γ z ε` this is
+{name}`Subgroup.LinearizingCoordinate.automorphyFrame`
+({name}`Subgroup.LinearizingCoordinate.automorphyFrame_eq_toEquiv_discCoordinate`). -/
 theorem mdifferentiableOn_automorphyFrame (k : ℤ) (r : ℕ) :
     MDifferentiableOn 𝓘(ℂ) 𝓘(ℂ) (fun τ : ℍ ↦ ((τ : ℂ) - conj (z : ℂ)) ^ (-k) *
       ψ.toEquiv (UpperHalfPlane.discCoordinate z τ) ^ r) (ball z ε) := fun τ hτ ↦ by
@@ -286,9 +307,10 @@ theorem mdifferentiableOn_automorphyFrame (k : ℤ) (r : ℕ) :
   exact (h.mul (((ψ.mdifferentiableOn_coordinate τ hτ).mdifferentiableAt
     (isOpen_ball.mem_nhds hτ)).pow r)).mdifferentiableWithinAt
 
-/-- **The transformation law of the frame.** If `g ∈ SL(2, ℝ)` lifts an element `q` of the
-stabilizer of `z` and `denom g z ^ (2 * r + k) = 1`, then the frame satisfies the weight-`k`
-transformation law for `g`: it is a local section of the weight-`k` automorphy sheaf. -/
+/-- *The transformation law of the frame.* If $`g \in \operatorname{SL}(2, \mathbb{R})` lifts an
+element {lean}`q` of the stabilizer of {lean}`z` and {lean}`denom g z ^ (2 * r + k) = 1`, then the
+frame satisfies the weight-{lean}`k` transformation law for {lean}`g`: it is a local section of the
+weight-{lean}`k` automorphy sheaf. -/
 theorem automorphyFrame_smul (k : ℤ) (r : ℕ) (q : stabilizer Γ z) {g : SL(2, ℝ)}
     (hg : (g : PSL(2, ℝ)) = ((q : Γ) : PSL(2, ℝ)))
     (hk : denom (Matrix.SpecialLinearGroup.mapGL ℝ g) z ^ (2 * r + k) = 1)
@@ -309,8 +331,8 @@ theorem automorphyFrame_smul (k : ℤ) (r : ℕ) (q : stabilizer Γ z) {g : SL(2
     (((τ : ℍ) : ℂ) - conj (z : ℂ)) ^ (-k) * denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ k *
       ψ.coordinate τ ^ r * hc₀
 
-/-- The point of the upper half-plane, as a complex number, with coordinate `u` in `ψ`: the
-inverse of the disc coordinate applied to the inverse reparametrization. -/
+/-- The point of the upper half-plane, as a complex number, with coordinate {lean}`u` in {lean}`ψ`:
+the inverse of the disc coordinate applied to the inverse reparametrization. -/
 private def pointOf (u : ℂ) : ℂ :=
   ((z : ℂ) - conj (z : ℂ) * ψ.toEquiv.invFun u) / (1 - ψ.toEquiv.invFun u)
 
@@ -324,42 +346,42 @@ private theorem pointOf_coordinate (τ : stabilizerBall Γ z ε) :
   rw [coe_discCoordinateHomeomorph_symm_apply, coe_discCoordinateHomeomorph_apply] at h
   rw [pointOf, coordinate_def, ψ.toEquiv.left_inv' hτ, h]
 
-/-- The point with coordinate `u` depends holomorphically on `u`. -/
+/-- The point with coordinate {lean}`u` depends holomorphically on {lean}`u`. -/
 private theorem differentiableAt_pointOf {u : ℂ} (hu : u ∈ ψ.toEquiv.target) :
     DifferentiableAt ℂ ψ.pointOf u :=
   (analyticOnNhd_discCoordinateHomeomorph_symm z _
     (ball_subset_ball (Real.tanh_lt_one _).le (ψ.mem_ball_invFun hu))).differentiableAt.comp _
       (ψ.differentiableOn_invFun.differentiableAt (ψ.isOpen_target.mem_nhds hu))
 
-/-- The point with coordinate `0` is the centre. -/
+/-- The point with coordinate $`0` is the centre. -/
 private theorem pointOf_zero : ψ.pointOf 0 = z := by
   obtain ⟨τ, hτ⟩ := (ψ.mem_target_iff 0).mp ψ.zero_mem_target
   rw [hτ, pointOf_coordinate, (ψ.coordinate_eq_zero_iff τ).mp hτ.symm]
 
-/-- **The untwisted local section**: a function `f` on the upper half-plane multiplied by the
-weight-`k` factor `(τ - conj z) ^ k`, as a function of the coordinate `u` in `ψ`
-(`Subgroup.LinearizingCoordinate.automorphyUntwist_coordinate`). For a local section `f` of
-weight `k` it transforms under the rotations by a character
-(`Subgroup.LinearizingCoordinate.automorphyUntwist_smul`), and its twisted descent is
-`Subgroup.LinearizingCoordinate.automorphyDescent`. -/
+/-- *The untwisted local section*: a function {lean}`f` on the upper half-plane multiplied by the
+weight-{lean}`k` factor $`(\tau - \overline{z})^k`, as a function of the coordinate {lean}`u` in
+{lean}`ψ` ({forward}`Subgroup.LinearizingCoordinate.automorphyUntwist_coordinate`). For a local
+section {lean}`f` of weight {lean}`k` it transforms under the rotations by a character
+({forward}`Subgroup.LinearizingCoordinate.automorphyUntwist_smul`), and its twisted descent is
+{forward}`Subgroup.LinearizingCoordinate.automorphyDescent`. -/
 def automorphyUntwist (k : ℤ) (f : ℍ → ℂ) (u : ℂ) : ℂ :=
   (ψ.pointOf u - conj (z : ℂ)) ^ k * f (ofComplex (ψ.pointOf u))
 
-/-- At the coordinate `u` of a point `τ` of the invariant disc, the untwisted function is
-`(τ - conj z) ^ k * f τ`. -/
+/-- At the coordinate $`u` of a point {lean}`τ` of the invariant disc, the untwisted function is
+{lean}`(((τ : ℍ) : ℂ) - conj (z : ℂ)) ^ k * f τ`. -/
 @[simp]
 theorem automorphyUntwist_coordinate (k : ℤ) (f : ℍ → ℂ) (τ : stabilizerBall Γ z ε) :
     ψ.automorphyUntwist k f (ψ.coordinate τ) = (((τ : ℍ) : ℂ) - conj (z : ℂ)) ^ k * f τ := by
   rw [automorphyUntwist, pointOf_coordinate, ofComplex_apply]
 
-/-- **The coefficient of a local section of the weight-`k` automorphy sheaf with respect to the
-frame** `Subgroup.LinearizingCoordinate.automorphyFrame ψ k r`, as a function of the local
-quotient coordinate of `ψ`: for a local section `f`,
-`f τ = automorphyFrame ψ k r τ * automorphyDescent ψ k r f (quotientCoordinate ψ τ)`
-(`Subgroup.LinearizingCoordinate.automorphyFrame_mul_automorphyDescent`). It is the twisted descent
-`TauCeti.descendPowTwist` of the untwisted section
-`Subgroup.LinearizingCoordinate.automorphyUntwist ψ k f`, which is `u ↦ (τ - conj z) ^ k * f τ`
-for `τ` the point with coordinate `u`. -/
+/-- *The coefficient of a local section of the weight-{lean}`k` automorphy sheaf with respect to the
+frame* {lean}`Subgroup.LinearizingCoordinate.automorphyFrame ψ k r`, as a function of the local
+quotient coordinate of {lean}`ψ`: for a local section {lean}`f`,
+$`f(\tau) = \operatorname{automorphyFrame}(\psi, k, r, \tau) \cdot \operatorname{automorphyDescent}(\psi, k, r, f, \operatorname{quotientCoordinate}(\psi, \tau))`
+({forward}`Subgroup.LinearizingCoordinate.automorphyFrame_mul_automorphyDescent`). It is the twisted
+descent {name}`TauCeti.descendPowTwist` of the untwisted section
+{lean}`Subgroup.LinearizingCoordinate.automorphyUntwist ψ k f`, which is
+$`u \mapsto (\tau - \overline{z})^k \cdot f(\tau)` for $`\tau` the point with coordinate $`u`. -/
 def automorphyDescent (k : ℤ) (r : ℕ) (f : ℍ → ℂ) : ℂ → ℂ :=
   letI : NeZero (Nat.card (stabilizer Γ z)) := ⟨Nat.card_pos.ne'⟩
   descendPowTwist (Nat.card (stabilizer Γ z)) r (ψ.automorphyUntwist k f)
@@ -395,10 +417,10 @@ theorem differentiableOn_automorphyUntwist (hfd : MDifferentiableOn 𝓘(ℂ) �
   exact (ψ.differentiableAt_automorphyUntwist_coordinate
     ((hfd τ hτ).mdifferentiableAt (isOpen_ball.mem_nhds hτ))).differentiableWithinAt
 
-/-- The untwisted local section transforms by the character `ζ ↦ ζ ^ r` of the rotations at the
-coordinate of a point `τ` of the invariant disc, when `denom g z ^ (2 * r + k) = 1` for the
-elements `g ∈ Γ'` fixing `z` and the section satisfies the weight-`k` transformation law for them
-at `τ`. -/
+/-- The untwisted local section transforms by the character $`\zeta \mapsto \zeta^r` of the
+rotations at the coordinate of a point {lean}`τ` of the invariant disc, when
+{forward_lean}`denom g z ^ (2 * r + k) = 1` for the elements $`g \in \Gamma'` fixing {lean}`z` and
+the section satisfies the weight-{lean}`k` transformation law for them at {lean}`τ`. -/
 theorem automorphyUntwist_smul_coordinate
     (hΓ : Γ ≤ Γ'.map (QuotientGroup.mk' (center SL(2, ℝ))))
     (hk : ∀ g ∈ Γ', g • z = z → denom (Matrix.SpecialLinearGroup.mapGL ℝ g) z ^ (2 * r + k) = 1)
@@ -430,8 +452,9 @@ theorem automorphyUntwist_smul_coordinate
     ((((τ : ℍ) : ℂ) - conj (z : ℂ)) ^ k * f τ * c₀ ^ k) * h₂ +
       ((((τ : ℍ) : ℂ) - conj (z : ℂ)) ^ k * f τ) * h₁
 
-/-- The untwisted local section transforms by the character `ζ ↦ ζ ^ r` of the rotations, when
-`denom g z ^ (2 * r + k) = 1` for the elements `g ∈ Γ'` fixing `z`. -/
+/-- The untwisted local section transforms by the character $`\zeta \mapsto \zeta^r` of the
+rotations, when {forward_lean}`denom g z ^ (2 * r + k) = 1` for the elements $`g \in \Gamma'` fixing
+{lean}`z`. -/
 theorem automorphyUntwist_smul (hΓ : Γ ≤ Γ'.map (QuotientGroup.mk' (center SL(2, ℝ))))
     (hk : ∀ g ∈ Γ', g • z = z → denom (Matrix.SpecialLinearGroup.mapGL ℝ g) z ^ (2 * r + k) = 1)
     (hf : ∀ g ∈ Γ', g • z = z → ∀ τ ∈ ball z ε,
@@ -442,7 +465,7 @@ theorem automorphyUntwist_smul (hΓ : Γ ≤ Γ'.map (QuotientGroup.mk' (center 
   exact ψ.automorphyUntwist_smul_coordinate hΓ hk τ
     (fun g hg hgz ↦ hf g hg hgz τ (mem_ball.mpr ((mem_stabilizerBall Γ z ε).1 τ.property))) ζ
 
-/-- The coordinates of the points of the invariant disc lying in `V`. -/
+/-- The coordinates of the points of the invariant disc lying in {lean}`V`. -/
 private def coordinateSet (V : Set ℍ) : Set ℂ :=
   ψ.toEquiv.target ∩ ψ.pointOf ⁻¹' (((↑) : ℍ → ℂ) '' V)
 
@@ -467,10 +490,10 @@ private theorem isOpen_coordinateSet {V : Set ℍ} (hV : IsOpen V) :
 
 variable {V : Set ℍ}
 
-/-- On the coordinates of the points of `V`, the untwisted section of a function holomorphic and
-satisfying the weight-`k` transformation law for the elements of `Γ'` fixing `z` on
-`ball z ε ∩ V` is holomorphic and transforms by the character `ζ ↦ ζ ^ r`: the hypotheses of the
-twisted descent `TauCeti.descendPowTwist`. -/
+/-- On the coordinates of the points of {lean}`V`, the untwisted section of a function holomorphic
+and satisfying the weight-{lean}`k` transformation law for the elements of {lean}`Γ'` fixing
+{lean}`z` on {lean}`ball z ε ∩ V` is holomorphic and transforms by the character
+$`\zeta \mapsto \zeta^r`: the hypotheses of the twisted descent {name}`TauCeti.descendPowTwist`. -/
 private theorem differentiableOn_automorphyUntwist_coordinateSet_and_smul
     (hΓ : Γ ≤ Γ'.map (QuotientGroup.mk' (center SL(2, ℝ))))
     (hk : ∀ g ∈ Γ', g • z = z → denom (Matrix.SpecialLinearGroup.mapGL ℝ g) z ^ (2 * r + k) = 1)
@@ -490,11 +513,11 @@ private theorem differentiableOn_automorphyUntwist_coordinateSet_and_smul
   · exact ψ.automorphyUntwist_smul_coordinate hΓ hk σ
       (fun g hg hgz ↦ hf g hg hgz σ (hball σ hσ)) ζ
 
-/-- **The coefficient of a local section over an open subset of the disc is holomorphic.** If `f`
-is holomorphic and satisfies the weight-`k` transformation law for the elements of `Γ'` fixing `z`
-on `ball z ε ∩ V`, for an open set `V`, and `denom g z ^ (2 * r + k) = 1` for them, then
-`automorphyDescent ψ k r f` is holomorphic at the quotient coordinate of every point of the
-invariant disc lying in `V`. -/
+/-- *The coefficient of a local section over an open subset of the disc is holomorphic.* If
+{lean}`f` is holomorphic and satisfies the weight-{lean}`k` transformation law for the elements of
+{lean}`Γ'` fixing {lean}`z` on {lean}`ball z ε ∩ V`, for an open set {lean}`V`, and
+{forward_lean}`denom g z ^ (2 * r + k) = 1` for them, then {lean}`automorphyDescent ψ k r f` is
+holomorphic at the quotient coordinate of every point of the invariant disc lying in {lean}`V`. -/
 theorem differentiableAt_automorphyDescent
     (hΓ : Γ ≤ Γ'.map (QuotientGroup.mk' (center SL(2, ℝ))))
     (hk : ∀ g ∈ Γ', g • z = z → denom (Matrix.SpecialLinearGroup.mapGL ℝ g) z ^ (2 * r + k) = 1)
@@ -513,10 +536,10 @@ theorem differentiableAt_automorphyDescent
   exact (differentiableOn_descendPowTwist hs hr hd hlaw _ hmem).differentiableAt
     (((Complex.isOpenQuotientMap_pow _).isOpenMap _ hs).mem_nhds hmem)
 
-/-- **The local trivialization over an open subset of the disc.** Under the hypotheses of
-`Subgroup.LinearizingCoordinate.differentiableAt_automorphyDescent`, and if `r < m`, then at every
-point `τ` of the invariant disc lying in `V`, `f τ` is the frame times the coefficient at the
-quotient coordinate of `τ`. -/
+/-- *The local trivialization over an open subset of the disc.* Under the hypotheses of
+{name}`Subgroup.LinearizingCoordinate.differentiableAt_automorphyDescent`, and if $`r < m`, then at
+every point {lean}`τ` of the invariant disc lying in {lean}`V`, {lean}`f τ` is the frame times the
+coefficient at the quotient coordinate of {lean}`τ`. -/
 theorem automorphyFrame_mul_automorphyDescent_of_mem
     (hΓ : Γ ≤ Γ'.map (QuotientGroup.mk' (center SL(2, ℝ))))
     (hk : ∀ g ∈ Γ', g • z = z → denom (Matrix.SpecialLinearGroup.mapGL ℝ g) z ^ (2 * r + k) = 1)
@@ -534,10 +557,11 @@ theorem automorphyFrame_mul_automorphyDescent_of_mem
   refine mul_left_cancel₀ (zpow_ne_zero k (coe_sub_conj_ne_zero z τ)) ?_
   rw [← mul_assoc, zpow_mul_automorphyFrame, automorphyDescent_def, quotientCoordinate_def, h]
 
-/-- **The coefficient of a local section is holomorphic** on the set of local quotient-coordinate
-values: if `f` is holomorphic on the invariant disc and satisfies the weight-`k` transformation
-law for the elements of `Γ'` fixing `z`, and `denom g z ^ (2 * r + k) = 1` for them, then
-`automorphyDescent ψ k r f` is holomorphic on `quotientImage ψ`. -/
+/-- *The coefficient of a local section is holomorphic* on the set of local quotient-coordinate
+values: if {lean}`f` is holomorphic on the invariant disc and satisfies the weight-{lean}`k`
+transformation law for the elements of {lean}`Γ'` fixing {lean}`z`, and
+{forward_lean}`denom g z ^ (2 * r + k) = 1` for them, then {lean}`automorphyDescent ψ k r f` is
+holomorphic on {lean}`quotientImage ψ`. -/
 theorem differentiableOn_automorphyDescent (hΓ : Γ ≤ Γ'.map (QuotientGroup.mk' (center SL(2, ℝ))))
     (hk : ∀ g ∈ Γ', g • z = z → denom (Matrix.SpecialLinearGroup.mapGL ℝ g) z ^ (2 * r + k) = 1)
     (hf : ∀ g ∈ Γ', g • z = z → ∀ τ ∈ ball z ε,
@@ -550,11 +574,11 @@ theorem differentiableOn_automorphyDescent (hΓ : Γ ≤ Γ'.map (QuotientGroup.
     (fun g hg hgz τ hτ ↦ hf g hg hgz τ hτ.1) (hfd.mono inter_subset_left) hr
     (mem_univ _)).differentiableWithinAt
 
-/-- **The local trivialization of the weight-`k` automorphy sheaf.** If `f` is holomorphic on the
-invariant disc and satisfies the weight-`k` transformation law for the elements of `Γ'` fixing
-`z`, and `r < m` with `denom g z ^ (2 * r + k) = 1` for them, then `f` is the frame times its
-coefficient, a holomorphic function of the local quotient coordinate
-(`Subgroup.LinearizingCoordinate.differentiableOn_automorphyDescent`). -/
+/-- *The local trivialization of the weight-{lean}`k` automorphy sheaf.* If {lean}`f` is holomorphic
+on the invariant disc and satisfies the weight-{lean}`k` transformation law for the elements of
+{lean}`Γ'` fixing {lean}`z`, and $`r < m` with {forward_lean}`denom g z ^ (2 * r + k) = 1` for them,
+then {lean}`f` is the frame times its coefficient, a holomorphic function of the local quotient
+coordinate ({name}`Subgroup.LinearizingCoordinate.differentiableOn_automorphyDescent`). -/
 theorem automorphyFrame_mul_automorphyDescent
     (hΓ : Γ ≤ Γ'.map (QuotientGroup.mk' (center SL(2, ℝ))))
     (hk : ∀ g ∈ Γ', g • z = z → denom (Matrix.SpecialLinearGroup.mapGL ℝ g) z ^ (2 * r + k) = 1)
@@ -566,10 +590,11 @@ theorem automorphyFrame_mul_automorphyDescent
   ψ.automorphyFrame_mul_automorphyDescent_of_mem hΓ hk isOpen_univ
     (fun g hg hgz τ hτ ↦ hf g hg hgz τ hτ.1) (hfd.mono inter_subset_left) hr (mem_univ _)
 
-/-- **Uniqueness of the local trivialization.** Under the hypotheses of
-`Subgroup.LinearizingCoordinate.automorphyFrame_mul_automorphyDescent`, any function `G`
+/-- *Uniqueness of the local trivialization.* Under the hypotheses of
+{name}`Subgroup.LinearizingCoordinate.automorphyFrame_mul_automorphyDescent`, any function {lean}`G`
 continuous on the set of local quotient-coordinate values with
-`f τ = automorphyFrame ψ k r τ * G (quotientCoordinate ψ τ)` is the coefficient of `f` there. -/
+$`f(\tau) = \operatorname{automorphyFrame}(\psi, k, r, \tau) \cdot G(\operatorname{quotientCoordinate}(\psi, \tau))`
+is the coefficient of {lean}`f` there. -/
 theorem eqOn_automorphyDescent (hΓ : Γ ≤ Γ'.map (QuotientGroup.mk' (center SL(2, ℝ))))
     (hk : ∀ g ∈ Γ', g • z = z → denom (Matrix.SpecialLinearGroup.mapGL ℝ g) z ^ (2 * r + k) = 1)
     (hf : ∀ g ∈ Γ', g • z = z → ∀ τ ∈ ball z ε,
@@ -587,10 +612,10 @@ theorem eqOn_automorphyDescent (hΓ : Γ ≤ Γ'.map (QuotientGroup.mk' (center 
   rw [automorphyUntwist_coordinate, hfG τ, ← mul_assoc, zpow_mul_automorphyFrame,
     quotientCoordinate_def, smul_eq_mul]
 
-/-- **The order of the coefficient of a local section.** Under the hypotheses of
-`Subgroup.LinearizingCoordinate.automorphyFrame_mul_automorphyDescent`, the order at `u = 0` of the
-untwisted section `u ↦ (τ - conj z) ^ k * f τ` is `r` plus `m` times the order at `w = 0` of the
-coefficient `automorphyDescent ψ k r f`. -/
+/-- *The order of the coefficient of a local section.* Under the hypotheses of
+{name}`Subgroup.LinearizingCoordinate.automorphyFrame_mul_automorphyDescent`, the order at $`u = 0`
+of the untwisted section $`u \mapsto (\tau - \overline{z})^k \cdot f(\tau)` is {lean}`r` plus $`m`
+times the order at $`w = 0` of the coefficient {lean}`automorphyDescent ψ k r f`. -/
 theorem analyticOrderAt_automorphyUntwist
     (hΓ : Γ ≤ Γ'.map (QuotientGroup.mk' (center SL(2, ℝ))))
     (hk : ∀ g ∈ Γ', g • z = z → denom (Matrix.SpecialLinearGroup.mapGL ℝ g) z ^ (2 * r + k) = 1)
@@ -606,8 +631,8 @@ theorem analyticOrderAt_automorphyUntwist
 
 /-! ### The powers of the differential of the local quotient coordinate -/
 
-/-- The local quotient coordinate `w = u ^ m` of `ψ`, read on `ℂ` through
-`UpperHalfPlane.ofComplex`. -/
+/-- The local quotient coordinate $`w = u^m` of {lean}`ψ`, read on $`\mathbb{C}` through
+{name}`UpperHalfPlane.ofComplex`. -/
 private def quotientCoordinateOnComplex (t : ℂ) : ℂ :=
   ψ.toEquiv (UpperHalfPlane.discCoordinate z (ofComplex t)) ^ Nat.card (stabilizer Γ z)
 
@@ -616,22 +641,22 @@ private theorem quotientCoordinateOnComplex_def (t : ℂ) :
       ψ.toEquiv (UpperHalfPlane.discCoordinate z (ofComplex t)) ^ Nat.card (stabilizer Γ z) :=
   (rfl)
 
-/-- The local quotient coordinate, read on `ℂ`, at a point of the invariant disc. -/
+/-- The local quotient coordinate, read on $`\mathbb{C}`, at a point of the invariant disc. -/
 private theorem quotientCoordinateOnComplex_coe (τ : stabilizerBall Γ z ε) :
     ψ.quotientCoordinateOnComplex ((τ : ℍ) : ℂ) = ψ.quotientCoordinate τ := by
   rw [quotientCoordinateOnComplex_def, ofComplex_apply, quotientCoordinate_def, coordinate_def]
 
-/-- **The `j`-th power of the differential of the local quotient coordinate**, as a function of
-weight `2 * j` on the upper half-plane: `τ ↦ (dw / dτ) ^ j` for the local quotient coordinate
-`w = u ^ m` of `ψ`, read on `ℂ` through `UpperHalfPlane.ofComplex`. It is the weight-`2 * j`
-function attached to the frame `(dw) ^ j` of the `j`-th power of the sheaf of differentials in the
-chart of `ψ`: it is holomorphic on the invariant disc
-(`Subgroup.LinearizingCoordinate.mdifferentiableOn_differentialFrame`) and satisfies the
-weight-`2 * j` transformation law for the stabilizer
-(`Subgroup.LinearizingCoordinate.differentialFrame_smul`), and its coefficient with respect to the
-automorphy frame is the transition function between the two frames, of order `j * (m - 1) / m`
-at the centre
-(`Subgroup.LinearizingCoordinate.analyticOrderAt_automorphyDescent_differentialFrame`). -/
+/-- *The {lean}`j`-th power of the differential of the local quotient coordinate*, as a function of
+weight $`2 \cdot j` on the upper half-plane: $`\tau \mapsto (dw / d\tau)^j` for the local quotient
+coordinate $`w = u^m` of {lean}`ψ`, read on $`\mathbb{C}` through {name}`UpperHalfPlane.ofComplex`.
+It is the weight-$`2 \cdot j` function attached to the frame $`(dw)^j` of the {lean}`j`-th power of
+the sheaf of differentials in the chart of {lean}`ψ`: it is holomorphic on the invariant disc
+({forward}`Subgroup.LinearizingCoordinate.mdifferentiableOn_differentialFrame`) and satisfies the
+weight-$`2 \cdot j` transformation law for the stabilizer
+({forward}`Subgroup.LinearizingCoordinate.differentialFrame_smul`), and its coefficient with respect
+to the automorphy frame is the transition function between the two frames, of order
+$`j \cdot (m - 1) / m` at the centre
+({forward}`Subgroup.LinearizingCoordinate.analyticOrderAt_automorphyDescent_differentialFrame`). -/
 def differentialFrame (j : ℕ) (τ : ℍ) : ℂ :=
   deriv ψ.quotientCoordinateOnComplex τ ^ j
 
@@ -644,18 +669,18 @@ private theorem differentialFrame_eq_deriv (j : ℕ) (τ : ℍ) :
     ψ.differentialFrame j τ = deriv ψ.quotientCoordinateOnComplex τ ^ j :=
   (rfl)
 
-/-- The local quotient coordinate, read on `ℂ`, is holomorphic at the points of the invariant
-disc. -/
+/-- The local quotient coordinate, read on $`\mathbb{C}`, is holomorphic at the points of the
+invariant disc. -/
 private theorem differentiableAt_quotientCoordinateOnComplex {τ : ℍ} (hτ : τ ∈ ball z ε) :
     DifferentiableAt ℂ ψ.quotientCoordinateOnComplex τ :=
   mdifferentiableAt_iff.mp
     ((ψ.mdifferentiableOn_quotientCoordinate τ hτ).mdifferentiableAt (isOpen_ball.mem_nhds hτ))
 
-/-- **The transformation law of the powers of the differential of the local quotient
-coordinate.** If `g ∈ SL(2, ℝ)` lifts an element of the stabilizer of `z`, then
-`differentialFrame ψ j` satisfies the weight-`2 * j` transformation law for `g` on the invariant
-disc: the local quotient coordinate is invariant under `g`, and `g` has derivative
-`(denom g τ ^ 2)⁻¹` at `τ`. -/
+/-- *The transformation law of the powers of the differential of the local quotient coordinate.* If
+$`g \in \operatorname{SL}(2, \mathbb{R})` lifts an element of the stabilizer of {lean}`z`, then
+{lean}`differentialFrame ψ j` satisfies the weight-$`2 \cdot j` transformation law for {lean}`g` on
+the invariant disc: the local quotient coordinate is invariant under {lean}`g`, and {lean}`g` has
+derivative {lean}`(denom g τ ^ 2)⁻¹` at {lean}`τ`. -/
 theorem differentialFrame_smul (j : ℕ) (q : stabilizer Γ z) {g : SL(2, ℝ)}
     (hg : (g : PSL(2, ℝ)) = ((q : Γ) : PSL(2, ℝ))) {τ : ℍ} (hτ : τ ∈ ball z ε) :
     ψ.differentialFrame j (g • τ) =
@@ -679,7 +704,7 @@ theorem differentialFrame_smul (j : ℕ) (q : stabilizer Γ z) {g : SL(2, ℝ)}
     zpow_ofNat, zpow_natCast, ← mul_pow, mul_left_comm,
     mul_inv_cancel₀ (pow_ne_zero 2 (denom_ne_zero _ _)), mul_one]
 
-/-- **The powers of the differential of the local quotient coordinate are holomorphic** on the
+/-- *The powers of the differential of the local quotient coordinate are holomorphic* on the
 invariant disc. -/
 theorem mdifferentiableOn_differentialFrame (j : ℕ) :
     MDifferentiableOn 𝓘(ℂ) 𝓘(ℂ) (ψ.differentialFrame j) (ball z ε) := by
@@ -696,7 +721,7 @@ theorem mdifferentiableOn_differentialFrame (j : ℕ) :
   rw [Function.comp_apply, differentialFrame_eq_deriv, ofComplex_apply_of_im_pos ht,
     UpperHalfPlane.coe_mk]
 
-/-- The derivative of the point with coordinate `u` does not vanish at the centre: the inverse
+/-- The derivative of the point with coordinate $`u` does not vanish at the centre: the inverse
 of the disc coordinate is a Möbius transformation, and the inverse reparametrization is
 biholomorphic. -/
 private theorem deriv_pointOf_zero_ne_zero : deriv ψ.pointOf 0 ≠ 0 := by
@@ -717,14 +742,16 @@ private theorem deriv_pointOf_zero_ne_zero : deriv ψ.pointOf 0 ≠ 0 := by
   rw [hP.deriv]
   exact mul_ne_zero (coe_sub_conj_ne_zero z z) (ψ.deriv_invFun_ne_zero h0t)
 
-/-- The local quotient coordinate, read on `ℂ`, at the point with coordinate `u` is `u ^ m`. -/
+/-- The local quotient coordinate, read on $`\mathbb{C}`, at the point with coordinate {lean}`u` is
+$`u^m`. -/
 private theorem quotientCoordinateOnComplex_pointOf {u : ℂ} (hu : u ∈ ψ.toEquiv.target) :
     ψ.quotientCoordinateOnComplex (ψ.pointOf u) = u ^ Nat.card (stabilizer Γ z) := by
   obtain ⟨σ, rfl⟩ := (ψ.mem_target_iff u).mp hu
   rw [pointOf_coordinate, quotientCoordinateOnComplex_coe, quotientCoordinate_def]
 
-/-- The chain rule for `w = u ^ m` in the coordinate `u`: the untwisted powers of the
-differential times `(dτ / du) ^ j` are `(τ - conj z) ^ (2 * j) * m ^ j * u ^ (j * (m - 1))`. -/
+/-- The chain rule for $`w = u^m` in the coordinate {lean}`u`: the untwisted powers of the
+differential times $`(d\tau / du)^j` are
+{forward_lean}`(τ - conj z) ^ (2 * j) * m ^ j * u ^ (j * (m - 1))`. -/
 private theorem automorphyUntwist_differentialFrame_mul (j : ℕ) {u : ℂ}
     (hu : u ∈ ψ.toEquiv.target) :
     ψ.automorphyUntwist (2 * j) (ψ.differentialFrame j) u * deriv ψ.pointOf u ^ j =
@@ -749,9 +776,9 @@ private theorem automorphyUntwist_differentialFrame_mul (j : ℕ) {u : ℂ}
   rw [hU, mul_assoc, ← mul_pow, ← hchain, mul_pow, ← pow_mul, mul_comm (m - 1)]
   ring
 
-/-- **The order of the untwisted powers of the differential.** In the coordinate `u` of `ψ`, the
-function `u ↦ (τ - conj z) ^ (2 * j) * (dw / dτ) ^ j` has order `j * (m - 1)` at the centre:
-`w = u ^ m` and `u` is a local coordinate. -/
+/-- *The order of the untwisted powers of the differential.* In the coordinate $`u` of {lean}`ψ`,
+the function $`u \mapsto (\tau - \overline{z})^{2 \cdot j} \cdot (dw / d\tau)^j` has order
+$`j \cdot (m - 1)` at the centre: $`w = u^m` and $`u` is a local coordinate. -/
 theorem analyticOrderAt_automorphyUntwist_differentialFrame (j : ℕ) :
     analyticOrderAt (ψ.automorphyUntwist (2 * j) (ψ.differentialFrame j)) 0 =
       (j * (Nat.card (stabilizer Γ z) - 1) : ℕ) := by
@@ -785,15 +812,17 @@ theorem analyticOrderAt_automorphyUntwist_differentialFrame (j : ℕ) :
     analyticOrderAt_mul hA (by fun_prop), hA0, analyticOrderAt_centeredMonomial] at h
   simpa using h
 
-/-- **The transition function from the automorphy frame to the powers of the differential.**
-Let `Γ'` be a group of lifts of exactly the elements of `Γ`, let `j : ℕ`, and let `r < m` with
-`denom g z ^ (2 * r + 2 * j) = 1` for the elements `g ∈ Γ'` fixing `z`. Then the coefficient of
-`differentialFrame ψ j`, the weight-`2 * j` function of the frame `(dw) ^ j`, with respect to the
-automorphy frame `automorphyFrame ψ (2 * j) r` has order `j * (m - 1) / m` at the centre.
+/-- *The transition function from the automorphy frame to the powers of the differential.* Let
+{lean}`Γ'` be a group of lifts of exactly the elements of {lean}`Γ`, let $`j : \mathbb{N}`, and let
+$`r < m` with {forward_lean}`denom g z ^ (2 * r + 2 * j) = 1` for the elements $`g \in \Gamma'`
+fixing {lean}`z`. Then the coefficient of {lean}`differentialFrame ψ j`, the weight-$`2 \cdot j`
+function of the frame $`(dw)^j`, with respect to the automorphy frame
+{lean}`automorphyFrame ψ (2 * j) r` has order $`j \cdot (m - 1) / m` at the centre.
 
-This is the correction at an elliptic point of the divisor of the weight-`2 * j` automorphy sheaf
-relative to the `j`-th power of the sheaf of differentials: `⌊j * (1 - 1 / m)⌋`, which is
-`⌊k / 4⌋` at a point of order two and `⌊k / 3⌋` at a point of order three, for `k = 2 * j`. -/
+This is the correction at an elliptic point of the divisor of the weight-$`2 \cdot j` automorphy
+sheaf relative to the {lean}`j`-th power of the sheaf of differentials:
+$`\lfloor j \cdot (1 - 1 / m)\rfloor`, which is $`\lfloor k / 4\rfloor` at a point of order two and
+$`\lfloor k / 3\rfloor` at a point of order three, for $`k = 2 \cdot j`. -/
 theorem analyticOrderAt_automorphyDescent_differentialFrame {j : ℕ}
     (hΓ : Γ'.map (QuotientGroup.mk' (center SL(2, ℝ))) = Γ)
     (hk : ∀ g ∈ Γ', g • z = z →
@@ -820,28 +849,30 @@ theorem analyticOrderAt_automorphyDescent_differentialFrame {j : ℕ}
     have h' : j * (m - 1) = r + n * m := by exact_mod_cast h
     rw [h', Nat.add_mul_div_right _ _ Nat.card_pos, Nat.div_eq_of_lt hr, zero_add]
 
-/-! ### Transport of the frame of the disc coordinate along `SL(2, ℝ)` -/
+/-! ### Transport of the frame of the disc coordinate along $`\operatorname{SL}(2, \mathbb{R})` -/
 
 /-- The frame of the disc coordinate, as a function on the upper half-plane:
-`τ ↦ (τ - conj z) ^ (-k) * discCoordinate z τ ^ r`. -/
+$`\tau \mapsto (\tau - \overline{z})^{-k} \cdot \operatorname{discCoordinate}(z, \tau)^r`. -/
 @[simp]
 theorem automorphyFrame_discCoordinate (hε : 0 < ε) (k : ℤ) (r : ℕ) (τ : stabilizerBall Γ z ε) :
     automorphyFrame (discCoordinate hε) k r τ =
       (((τ : ℍ) : ℂ) - conj (z : ℂ)) ^ (-k) * UpperHalfPlane.discCoordinate z τ ^ r := by
   rw [automorphyFrame_def, coordinate_discCoordinate]
 
-/-- **The transition function between the frames of the disc coordinates at `z` and at `h • z`
-is constant.** Let `h ∈ SL(2, ℝ)`, and let `τ` be a point of the invariant disc of radius `ε`
-about `z` whose image `h • τ` is the point `τ'` of the invariant disc of radius `ε'` about
-`h • z`.
-Then the frame of the disc coordinate at `h • z`, read at `τ'`, is the weight-`k` automorphy factor
-`denom h τ ^ k` times the frame of the disc coordinate at `z`, read at `τ`, times the nonzero
-constant `conj (denom h z) ^ k * (conj (denom h z) / denom h z) ^ r`.
+/-- *The transition function between the frames of the disc coordinates at {lean}`z` and at
+$`h \cdot z` is constant.* Let $`h \in \operatorname{SL}(2, \mathbb{R})`, and let {lean}`τ` be a
+point of the invariant disc of radius {lean}`ε` about {lean}`z` whose image $`h \cdot \tau` is the
+point {lean}`τ'` of the invariant disc of radius {lean}`ε'` about $`h \cdot z`. Then the frame of
+the disc coordinate at $`h \cdot z`, read at {lean}`τ'`, is the weight-{lean}`k` automorphy factor
+{lean}`denom h τ ^ k` times the frame of the disc coordinate at {lean}`z`, read at {lean}`τ`, times
+the nonzero constant {lean}`conj (denom h z) ^ k * (conj (denom h z) / denom h z) ^ r`.
 
-When `h` lifts an element of `Γ`, the charts `Subgroup.stabilizerBallQuotientChart` centred at
-`z` and at `h • z` are charts about the same point of `Γ \ ℍ`, and this constant is the transition
-function between the trivializations of the weight-`k` automorphy sheaf by their frames: the
-quotient of the frame at `h • z`, transported by `h` in weight `k`, by the frame at `z`. -/
+When {lean}`h` lifts an element of {lean}`Γ`, the charts
+{name}`Subgroup.stabilizerBallQuotientChart` centred at {lean}`z` and at $`h \cdot z` are charts
+about the same point of $`\Gamma \backslash \mathbb{H}`, and this constant is the transition
+function between the trivializations of the weight-{lean}`k` automorphy sheaf by their frames: the
+quotient of the frame at $`h \cdot z`, transported by {lean}`h` in weight {lean}`k`, by the frame at
+{lean}`z`. -/
 theorem automorphyFrame_discCoordinate_smul (hε : 0 < ε) {ε' : ℝ} (hε' : 0 < ε') (h : SL(2, ℝ))
     [Finite (stabilizer Γ (h • z))] (k : ℤ) (r : ℕ) (τ : stabilizerBall Γ z ε)
     (τ' : stabilizerBall Γ (h • z) ε') (hτ : (τ' : ℍ) = h • (τ : ℍ)) :
@@ -862,9 +893,10 @@ theorem automorphyFrame_discCoordinate_smul (hε : 0 < ε) {ε' : ℝ} (hε' : 0
 
 /-! ### Transition functions between the trivializations of two charts -/
 
-/-- **The transformation law of the frame for the elements of `Γ'` fixing `z`.** If every element
-of `Γ'` lifts an element of `Γ` and `denom g z ^ (2 * r + k) = 1` for the elements `g ∈ Γ'` fixing
-`z`, then the frame satisfies the weight-`k` transformation law for each of them. -/
+/-- *The transformation law of the frame for the elements of {lean}`Γ'` fixing {lean}`z`.* If every
+element of {lean}`Γ'` lifts an element of {lean}`Γ` and {lean}`denom g z ^ (2 * r + k) = 1` for the
+elements $`g \in \Gamma'` fixing {lean}`z`, then the frame satisfies the weight-{lean}`k`
+transformation law for each of them. -/
 theorem automorphyFrame_smul_of_mem (hΓ : Γ'.map (QuotientGroup.mk' (center SL(2, ℝ))) ≤ Γ)
     (hk : ∀ g ∈ Γ', g • z = z → denom (Matrix.SpecialLinearGroup.mapGL ℝ g) z ^ (2 * r + k) = 1)
     {g : SL(2, ℝ)} (hg : g ∈ Γ') (hgz : g • z = z) (τ τ' : stabilizerBall Γ z ε)
@@ -878,13 +910,14 @@ theorem automorphyFrame_smul_of_mem (hΓ : Γ'.map (QuotientGroup.mk' (center SL
 
 variable {U' : Set ℍ} {F' : ℍ → ℂ}
 
-/-- **The transition function is holomorphic.** Let `F'` be a function on an open set `U'`,
-holomorphic there and compatible with the weight-`k` action of `Γ'` (for instance the frame of
-another chart, on a precisely invariant disc or horodisc). The coefficient with respect to the
-frame of `ψ` of its automorphic extension `Subgroup.automorphyExtension Γ' U' k F'` is the
-transition function from the trivialization of the chart of `F'` to that of `ψ`; it is holomorphic
-at the quotient coordinate of every point `τ` of the invariant disc moved into `U'` by an element
-of `Γ'`, that is, on the overlap of the two charts. -/
+/-- *The transition function is holomorphic.* Let {lean}`F'` be a function on an open set
+{lean}`U'`, holomorphic there and compatible with the weight-{lean}`k` action of {lean}`Γ'` (for
+instance the frame of another chart, on a precisely invariant disc or horodisc). The coefficient
+with respect to the frame of {lean}`ψ` of its automorphic extension
+{lean}`Subgroup.automorphyExtension Γ' U' k F'` is the transition function from the trivialization
+of the chart of {lean}`F'` to that of {lean}`ψ`; it is holomorphic at the quotient coordinate of
+every point {lean}`τ` of the invariant disc moved into {lean}`U'` by an element of {lean}`Γ'`, that
+is, on the overlap of the two charts. -/
 theorem differentiableAt_automorphyDescent_automorphyExtension
     (hΓ : Γ ≤ Γ'.map (QuotientGroup.mk' (center SL(2, ℝ))))
     (hk : ∀ g ∈ Γ', g • z = z → denom (Matrix.SpecialLinearGroup.mapGL ℝ g) z ^ (2 * r + k) = 1)
@@ -900,10 +933,11 @@ theorem differentiableAt_automorphyDescent_automorphyExtension
     ((mdifferentiableOn_automorphyExtension hF' hU' hF'd).mono inter_subset_right) hr
     (mem_smul_set_iff_exists_smul_mem.mpr ⟨h, hh, hτ⟩)
 
-/-- **The defining identity of the transition function.** Under the hypotheses of
-`Subgroup.LinearizingCoordinate.differentiableAt_automorphyDescent_automorphyExtension`, and if
-`r < m`, the frame of `ψ` at `τ` times the transition function at the quotient coordinate of `τ`
-is the function `F'` at `h • τ`, transported back to `τ` in weight `k`. -/
+/-- *The defining identity of the transition function.* Under the hypotheses of
+{name}`Subgroup.LinearizingCoordinate.differentiableAt_automorphyDescent_automorphyExtension`, and
+if $`r < m`, the frame of {lean}`ψ` at {lean}`τ` times the transition function at the quotient
+coordinate of {lean}`τ` is the function {lean}`F'` at $`h \cdot \tau`, transported back to {lean}`τ`
+in weight {lean}`k`. -/
 theorem automorphyFrame_mul_automorphyDescent_automorphyExtension
     (hΓ : Γ ≤ Γ'.map (QuotientGroup.mk' (center SL(2, ℝ))))
     (hk : ∀ g ∈ Γ', g • z = z → denom (Matrix.SpecialLinearGroup.mapGL ℝ g) z ^ (2 * r + k) = 1)
@@ -920,10 +954,11 @@ theorem automorphyFrame_mul_automorphyDescent_automorphyExtension
     ((mdifferentiableOn_automorphyExtension hF' hU' hF'd).mono inter_subset_right) hr
     (mem_smul_set_iff_exists_smul_mem.mpr ⟨h, hh, hτ⟩), automorphyExtension_eq hF' hh hτ]
 
-/-- **The transition function does not vanish** at the quotient coordinate of a point `τ` of the
-overlap with `F' (h • τ) ≠ 0`. When `F'` is the frame of a second local linearizing coordinate at
-`z'`, which vanishes only at `z'` (`Subgroup.LinearizingCoordinate.automorphyFrame_eq_zero_iff`),
-this is every point `τ` of the overlap with `h • τ ≠ z'`. -/
+/-- *The transition function does not vanish* at the quotient coordinate of a point {lean}`τ` of the
+overlap with {lean}`F' (h • τ) ≠ 0`. When {lean}`F'` is the frame of a second local linearizing
+coordinate at $`z'`, which vanishes only at $`z'`
+({name}`Subgroup.LinearizingCoordinate.automorphyFrame_eq_zero_iff`), this is every point {lean}`τ`
+of the overlap with $`h \cdot \tau \ne z'`. -/
 theorem automorphyDescent_automorphyExtension_ne_zero
     (hΓ : Γ ≤ Γ'.map (QuotientGroup.mk' (center SL(2, ℝ))))
     (hk : ∀ g ∈ Γ', g • z = z → denom (Matrix.SpecialLinearGroup.mapGL ℝ g) z ^ (2 * r + k) = 1)
@@ -937,10 +972,10 @@ theorem automorphyDescent_automorphyExtension_ne_zero
   have h0 := ψ.automorphyFrame_mul_automorphyDescent_automorphyExtension hΓ hk hU' hF' hF'd hr hh hτ
   exact right_ne_zero_of_mul (h0 ▸ mul_ne_zero (zpow_ne_zero _ (denom_ne_zero _ _)) hF'0)
 
-/-- **The frame is compatible on a precisely invariant disc.** On a disc `ball z ε` that is
-precisely invariant under `Γ'`, the frame, read on the upper half-plane, is compatible with the
-weight-`k` action of `Γ'`, so that it has an automorphic extension
-(`Subgroup.automorphyExtension`) and the transition-function lemmas above apply to it. -/
+/-- *The frame is compatible on a precisely invariant disc.* On a disc {lean}`ball z ε` that is
+precisely invariant under {lean}`Γ'`, the frame, read on the upper half-plane, is compatible with
+the weight-{lean}`k` action of {lean}`Γ'`, so that it has an automorphic extension
+({name}`Subgroup.automorphyExtension`) and the transition-function lemmas above apply to it. -/
 theorem automorphyFrame_compatible
     (hΓ : Γ'.map (QuotientGroup.mk' (center SL(2, ℝ))) ≤ Γ)
     (hk : ∀ g ∈ Γ', g • z = z → denom (Matrix.SpecialLinearGroup.mapGL ℝ g) z ^ (2 * r + k) = 1)
@@ -958,8 +993,8 @@ theorem automorphyFrame_compatible
 
 variable {W : Set ℍ} {c' : ℍ → ℂ}
 
-/-- The coefficient law away from the centre, where the frame of `ψ` does not vanish and can be
-cancelled. -/
+/-- The coefficient law away from the centre, where the frame of {lean}`ψ` does not vanish and can
+be cancelled. -/
 private theorem automorphyDescent_eq_mul_of_automorphyFrame_ne_zero
     (hΓ : Γ ≤ Γ'.map (QuotientGroup.mk' (center SL(2, ℝ))))
     (hk : ∀ g ∈ Γ', g • z = z → denom (Matrix.SpecialLinearGroup.mapGL ℝ g) z ^ (2 * r + k) = 1)
@@ -985,19 +1020,22 @@ private theorem automorphyDescent_eq_mul_of_automorphyFrame_ne_zero
   rw [h₁, ← mul_assoc, h₂]
   linear_combination (-f τ) * hden - denom (Matrix.SpecialLinearGroup.mapGL ℝ h) τ ^ (-k) * h₃
 
-/-- **The transformation law of the coefficients of a local section between the chart of `ψ` and
-another chart.** Let `ψ` be a local linearizing coordinate at `z`, with exponent `r < m`
-satisfying the frame condition, and let `f` satisfy the weight-`k` transformation law for `Γ'` and
-be holomorphic on an open set `W`. Let the second chart have frame `F'` on an open set `U'`,
-holomorphic there and compatible with the weight-`k` action of `Γ'`. If `τ` is a point of the
-invariant disc lying in `W` and `h ∈ Γ'` moves it into `U'`, let `c'` be the coefficient of `f`
-in the second chart near `h • τ`, read on the upper half-plane: `F' x * c' x = f x` for `x` near
-`h • τ`. If `c'` is continuous at `h • τ`, then the coefficient of `f` in the chart of `ψ` at `τ`
-is the transition function, the coefficient of the automorphic extension of `F'`, times
-`c' (h • τ)`. This holds also at the centre `z`, where the frame of `ψ` may vanish; `W` need not
-contain `h • τ`. The second chart may be that of another
-local linearizing coordinate
-(`Subgroup.LinearizingCoordinate.automorphyDescent_eq_mul_automorphyDescent`) or of a cusp. -/
+/-- *The transformation law of the coefficients of a local section between the chart of {lean}`ψ`
+and another chart.* Let {lean}`ψ` be a local linearizing coordinate at {lean}`z`, with exponent
+$`r < m` satisfying the frame condition, and let {lean}`f` satisfy the weight-{lean}`k`
+transformation law for {lean}`Γ'` and be holomorphic on an open set {lean}`W`. Let the second chart
+have frame {lean}`F'` on an open set {lean}`U'`, holomorphic there and compatible with the
+weight-{lean}`k` action of {lean}`Γ'`. If {lean}`τ` is a point of the invariant disc lying in
+{lean}`W` and $`h \in \Gamma'` moves it into {lean}`U'`, let {lean}`c'` be the coefficient of
+{lean}`f` in the second chart near $`h \cdot \tau`, read on the upper half-plane:
+$`F'(x) \cdot c'(x) = f(x)` for $`x` near $`h \cdot \tau`. If {lean}`c'` is continuous at
+$`h \cdot \tau`, then the coefficient of {lean}`f` in the chart of {lean}`ψ` at {lean}`τ` is the
+transition function, the coefficient of the automorphic extension of {lean}`F'`, times
+{lean}`c' (h • τ)`. This holds also at the centre {lean}`z`, where the frame of {lean}`ψ` may
+vanish; {lean}`W` need not contain $`h \cdot \tau`. The second chart may be that of another local
+linearizing coordinate
+({forward}`Subgroup.LinearizingCoordinate.automorphyDescent_eq_mul_automorphyDescent`) or of a cusp.
+-/
 theorem automorphyDescent_eq_automorphyDescent_automorphyExtension_mul
     (hΓ : Γ ≤ Γ'.map (QuotientGroup.mk' (center SL(2, ℝ))))
     (hk : ∀ g ∈ Γ', g • z = z → denom (Matrix.SpecialLinearGroup.mapGL ℝ g) z ^ (2 * r + k) = 1)
@@ -1070,17 +1108,19 @@ theorem automorphyDescent_eq_automorphyDescent_automorphyExtension_mul
 
 variable {z' : ℍ} {ε' : ℝ} [Finite (stabilizer Γ z')] (ψ' : Γ.LinearizingCoordinate z' ε') {r' : ℕ}
 
-/-- **The transformation law of the coefficients of a local section between two charts.** Let
-`ψ` and `ψ'` be local linearizing coordinates at `z` and `z'`, with exponents `r < m` and
-`r' < m'` satisfying the frame conditions, and let the disc of radius `ε'` about `z'` be precisely
-invariant: an element of `Γ'` moving one of its points into it fixes `z'`; for a discrete `Γ'`
-every small enough disc is (`TauCeti.eventually_smul_eq_self_of_image_smul_ball_inter_nonempty`).
-Let `f` satisfy the weight-`k` transformation law for `Γ'` and be holomorphic on an open set `W`.
-If `τ` is a point of the invariant disc about `z` lying in `W` and `σ = h • τ`, for `h ∈ Γ'`, is a
-point of the invariant disc about `z'`, then the coefficient of `f` in the chart of `ψ` at `τ` is
-the transition function, the coefficient of the automorphic extension of the frame of `ψ'`, times
-the coefficient of `f` in the chart of `ψ'` at `σ`. This holds also at the centre `z`, where the
-frame of `ψ` may vanish. -/
+/-- *The transformation law of the coefficients of a local section between two charts.* Let
+{lean}`ψ` and {lean}`ψ'` be local linearizing coordinates at {lean}`z` and {lean}`z'`, with
+exponents $`r < m` and $`r' < m'` satisfying the frame conditions, and let the disc of radius
+{lean}`ε'` about {lean}`z'` be precisely invariant: an element of {lean}`Γ'` moving one of its
+points into it fixes {lean}`z'`; for a discrete {lean}`Γ'` every small enough disc is
+({name}`TauCeti.eventually_smul_eq_self_of_image_smul_ball_inter_nonempty`). Let {lean}`f` satisfy
+the weight-{lean}`k` transformation law for {lean}`Γ'` and be holomorphic on an open set {lean}`W`.
+If {lean}`τ` is a point of the invariant disc about {lean}`z` lying in {lean}`W` and
+$`\sigma = h \cdot \tau`, for $`h \in \Gamma'`, is a point of the invariant disc about {lean}`z'`,
+then the coefficient of {lean}`f` in the chart of {lean}`ψ` at {lean}`τ` is the transition function,
+the coefficient of the automorphic extension of the frame of {lean}`ψ'`, times the coefficient of
+{lean}`f` in the chart of {lean}`ψ'` at {name}`σ`. This holds also at the centre {lean}`z`, where
+the frame of {lean}`ψ` may vanish. -/
 theorem automorphyDescent_eq_mul_automorphyDescent
     (hΓ : Γ'.map (QuotientGroup.mk' (center SL(2, ℝ))) = Γ)
     (hk : ∀ g ∈ Γ', g • z = z → denom (Matrix.SpecialLinearGroup.mapGL ℝ g) z ^ (2 * r + k) = 1)
@@ -1133,13 +1173,14 @@ theorem automorphyDescent_eq_mul_automorphyDescent
     (hσ ▸ Filter.mem_of_superset ((isOpen_ball.inter hW').mem_nhds ⟨hσb, hσW⟩) hc') (hσ ▸ hc'c)
   rwa [← hσ, ψ'.quotientCoordinateOnComplex_coe σ] at h
 
-/-- **The cocycle law of the transition functions.** Let `ψ` and `ψ'` be as in
-`Subgroup.LinearizingCoordinate.automorphyDescent_eq_mul_automorphyDescent`, and let `F''` be a
-function on an open set `U''`, holomorphic there and compatible with the weight-`k` action of
-`Γ'`, the frame of a third chart. On the triple overlap, the transition function from the chart of
-`F''` to that of `ψ` is the product of the transition function from the chart of `ψ'` to that of
-`ψ` and the transition function from the chart of `F''` to that of `ψ'`, read at the corresponding
-point `σ = h • τ` of the chart of `ψ'`. -/
+/-- *The cocycle law of the transition functions.* Let {lean}`ψ` and {lean}`ψ'` be as in
+{name}`Subgroup.LinearizingCoordinate.automorphyDescent_eq_mul_automorphyDescent`, and let
+{lean}`F''` be a function on an open set {lean}`U''`, holomorphic there and compatible with the
+weight-{lean}`k` action of {lean}`Γ'`, the frame of a third chart. On the triple overlap, the
+transition function from the chart of {lean}`F''` to that of {lean}`ψ` is the product of the
+transition function from the chart of {lean}`ψ'` to that of {lean}`ψ` and the transition function
+from the chart of {lean}`F''` to that of {lean}`ψ'`, read at the corresponding point
+$`\sigma = h \cdot \tau` of the chart of {lean}`ψ'`. -/
 theorem automorphyDescent_automorphyExtension_eq_mul
     (hΓ : Γ'.map (QuotientGroup.mk' (center SL(2, ℝ))) = Γ)
     (hk : ∀ g ∈ Γ', g • z = z → denom (Matrix.SpecialLinearGroup.mapGL ℝ g) z ^ (2 * r + k) = 1)
@@ -1164,10 +1205,10 @@ theorem automorphyDescent_automorphyExtension_eq_mul
     (mdifferentiableOn_automorphyExtension hF'' hU'' hF''d)
     (mem_smul_set_iff_exists_smul_mem.mpr ⟨h'', hh'', hτ⟩) hh hσ
 
-/-- **The transition function from the chart of `ψ` to itself is `1`.** On a precisely invariant
-disc, the coefficient with respect to the frame of `ψ` of the automorphic extension of that frame
-is `1` on the whole set of local quotient-coordinate values, including the quotient coordinate
-`0` of the centre, where for `r ≠ 0` the frame vanishes. -/
+/-- *The transition function from the chart of {lean}`ψ` to itself is $`1`.* On a precisely
+invariant disc, the coefficient with respect to the frame of {lean}`ψ` of the automorphic extension
+of that frame is $`1` on the whole set of local quotient-coordinate values, including the quotient
+coordinate $`0` of the centre, where for $`r \ne 0` the frame vanishes. -/
 theorem eqOn_automorphyDescent_automorphyExtension_automorphyFrame_one
     (hΓ : Γ'.map (QuotientGroup.mk' (center SL(2, ℝ))) = Γ)
     (hk : ∀ g ∈ Γ', g • z = z → denom (Matrix.SpecialLinearGroup.mapGL ℝ g) z ^ (2 * r + k) = 1)
@@ -1185,14 +1226,16 @@ theorem eqOn_automorphyDescent_automorphyExtension_automorphyFrame_one
   rw [automorphyExtension_of_mem hF (mem_ball.mpr ((mem_stabilizerBall Γ z ε).1 τ.property)),
     automorphyFrame_eq_toEquiv_discCoordinate, mul_one]
 
-/-- **The transition functions between two elliptic charts are inverse to each other.** Let `ψ`
-and `ψ'` be local linearizing coordinates at `z` and `z'` on precisely invariant discs, with
-exponents `r < m` and `r' < m'` satisfying the frame conditions. If `σ = h • τ`, for `h ∈ Γ'`, is
-a point of the disc about `z'` and `τ` a point of the disc about `z`, then the transition function
-from the chart of `ψ'` to that of `ψ`, at the quotient coordinate of `τ`, times the transition
-function from the chart of `ψ` to that of `ψ'`, at the quotient coordinate of `σ`, is `1`. This
-holds also when `τ` is the centre `z` or `σ` is the centre `z'`, where the frames may vanish; so
-both transition functions are units on the whole overlap of the two charts. -/
+/-- *The transition functions between two elliptic charts are inverse to each other.* Let {lean}`ψ`
+and {lean}`ψ'` be local linearizing coordinates at {lean}`z` and {lean}`z'` on precisely invariant
+discs, with exponents $`r < m` and $`r' < m'` satisfying the frame conditions. If
+$`\sigma = h \cdot \tau`, for $`h \in \Gamma'`, is a point of the disc about {lean}`z'` and
+{lean}`τ` a point of the disc about {lean}`z`, then the transition function from the chart of
+{lean}`ψ'` to that of {lean}`ψ`, at the quotient coordinate of {lean}`τ`, times the transition
+function from the chart of {lean}`ψ` to that of {lean}`ψ'`, at the quotient coordinate of {name}`σ`,
+is $`1`. This holds also when {lean}`τ` is the centre {lean}`z` or {name}`σ` is the centre
+{lean}`z'`, where the frames may vanish; so both transition functions are units on the whole overlap
+of the two charts. -/
 theorem automorphyDescent_automorphyExtension_mul_eq_one
     (hΓ : Γ'.map (QuotientGroup.mk' (center SL(2, ℝ))) = Γ)
     (hk : ∀ g ∈ Γ', g • z = z → denom (Matrix.SpecialLinearGroup.mapGL ℝ g) z ^ (2 * r + k) = 1)
@@ -1216,13 +1259,15 @@ theorem automorphyDescent_automorphyExtension_mul_eq_one
   exact ψ.eqOn_automorphyDescent_automorphyExtension_automorphyFrame_one hΓ hk hr hprec
     ((ψ.mem_quotientImage_iff _).mpr ⟨τ, rfl⟩)
 
-/-- **The transition function between two elliptic charts vanishes nowhere on their overlap.**
-Let `ψ` and `ψ'` be local linearizing coordinates at `z` and `z'` on precisely invariant discs,
-with exponents `r < m` and `r' < m'` satisfying the frame conditions. If `h ∈ Γ'` moves the point
-`τ` of the disc about `z` into the disc about `z'`, then the transition function from the chart of
-`ψ'` to that of `ψ` does not vanish at the quotient coordinate of `τ`. This holds also when
-`h • τ` is the centre `z'`, where for `r' ≠ 0` the frame of `ψ'` vanishes and
-`Subgroup.LinearizingCoordinate.automorphyDescent_automorphyExtension_ne_zero` does not apply. -/
+/-- *The transition function between two elliptic charts vanishes nowhere on their overlap.* Let
+{lean}`ψ` and {lean}`ψ'` be local linearizing coordinates at {lean}`z` and {lean}`z'` on precisely
+invariant discs, with exponents $`r < m` and $`r' < m'` satisfying the frame conditions. If
+$`h \in \Gamma'` moves the point {lean}`τ` of the disc about {lean}`z` into the disc about
+{lean}`z'`, then the transition function from the chart of {lean}`ψ'` to that of {lean}`ψ` does not
+vanish at the quotient coordinate of {lean}`τ`. This holds also when $`h \cdot \tau` is the centre
+{lean}`z'`, where for $`r' \ne 0` the frame of {lean}`ψ'` vanishes and
+{name}`Subgroup.LinearizingCoordinate.automorphyDescent_automorphyExtension_ne_zero` does not apply.
+-/
 theorem automorphyDescent_automorphyExtension_automorphyFrame_ne_zero
     (hΓ : Γ'.map (QuotientGroup.mk' (center SL(2, ℝ))) = Γ)
     (hk : ∀ g ∈ Γ', g • z = z → denom (Matrix.SpecialLinearGroup.mapGL ℝ g) z ^ (2 * r + k) = 1)

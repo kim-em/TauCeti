@@ -14,14 +14,18 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Rotation
 import TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ConjAct
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.MatrixFinTwo.RotatedDilation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Length bounds for intersecting hyperbolic axes
 
-For hyperbolic elements of a discrete torsion-free subgroup of `PSL(2, ℝ)` with distinct
-intersecting axes, the product of the hyperbolic sines of the half-lengths and the sine of the
-crossing angle is at least one. The angle is measured at the intersection using
-`geodesicAngle`. Reversing an axis takes the supplement and leaves its sine unchanged.
+For hyperbolic elements of a discrete torsion-free subgroup of $`\operatorname{PSL}(2, \mathbb{R})`
+with distinct intersecting axes, the product of the hyperbolic sines of the half-lengths and the
+sine of the crossing angle is at least one. The angle is measured at the intersection using
+{forward_lean (ns := TauCeti.UpperHalfPlane)}`geodesicAngle`. Reversing an axis takes the supplement
+and leaves its sine unchanged.
 
 The proof uses the conjugate-dilation representation of the two translations. In coordinates
 centred at their crossing, the second axis is a rotation of the first. The commutator trace
@@ -30,18 +34,18 @@ then forces the trace to be at most minus two.
 
 ## Main declarations
 
-* `one_le_sinh_half_translationLength_mul_sinh_half_translationLength_mul_sin`: the
-  crossing-angle inequality.
-* `two_mul_arsinh_one_div_sinh_le_translationLength`: the lower bound in terms of an upper bound
-  on the other translation length. The second translation length is positive, so this upper
-  bound is positive as well.
+* {forward (full := TauCeti.UpperHalfPlane.one_le_sinh_half_translationLength_mul_sinh_half_translationLength_mul_sin)}`one_le_sinh_half_translationLength_mul_sinh_half_translationLength_mul_sin`:
+  the crossing-angle inequality.
+* {forward (full := TauCeti.UpperHalfPlane.two_mul_arsinh_one_div_sinh_le_translationLength)}`two_mul_arsinh_one_div_sinh_le_translationLength`:
+  the lower bound in terms of an upper bound on the other translation length. The second translation
+  length is positive, so this upper bound is positive as well.
 
 ## References
 
 * The argument follows the intersecting-axis calculation in
   [CollarInequality.lean](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/PaperLib/Geometry/Hyperbolic/CollarInequality.lean#L517),
-  distributed under Apache 2.0 and adapted there from
-  [Google DeepMind formal-papers](https://github.com/google-deepmind/formal-papers/tree/e40841e338ca701766205118b02a9f4339ceef94/PaperLib).
+  distributed under Apache 2.0 and adapted there from [Google DeepMind
+  formal-papers](https://github.com/google-deepmind/formal-papers/tree/e40841e338ca701766205118b02a9f4339ceef94/PaperLib).
 -/
 
 public section
@@ -76,9 +80,10 @@ private theorem two_le_abs_trace_crossing_commutator
   exact habs
 
 /-- In a discrete torsion-free subgroup, the hyperbolic sines of the half-lengths of two
-translations along distinct intersecting axes, multiplied by the sine of their crossing angle,
-give a product at least one. The frames `p₁` and `p₂` identify the elements with nontrivial
-dilations. The crossing occurs at parameters `t₁` and `t₂` of their axis parametrizations. -/
+translations along distinct intersecting axes, multiplied by the sine of their crossing angle, give
+a product at least one. The frames {lean}`p₁` and {lean}`p₂` identify the elements with nontrivial
+dilations. The crossing occurs at parameters {lean}`t₁` and {lean}`t₂` of their axis
+parametrizations. -/
 theorem one_le_sinh_half_translationLength_mul_sinh_half_translationLength_mul_sin
     {Γ : Subgroup PSL(2, ℝ)} [DiscreteTopology Γ] [IsMulTorsionFree Γ]
     {g₁ g₂ p₁ p₂ : PSL(2, ℝ)} {s₁ s₂ t₁ t₂ : ℝ}
@@ -131,9 +136,9 @@ theorem one_le_sinh_half_translationLength_mul_sinh_half_translationLength_mul_s
   rw [hsq] at htrace
   exact (sq_le_sq₀ zero_le_one hnonneg).mp (by linarith)
 
-/-- An upper bound `B` on the translation length along the second of two distinct
+/-- An upper bound {lean}`B` on the translation length along the second of two distinct
 intersecting axes in a discrete torsion-free group gives the lower bound
-`2 * arsinh (1 / sinh (B / 2))` on the first translation length. -/
+$`2 \cdot \operatorname{arsinh}(1 / \operatorname{sinh}(B / 2))` on the first translation length. -/
 theorem two_mul_arsinh_one_div_sinh_le_translationLength
     {Γ : Subgroup PSL(2, ℝ)} [DiscreteTopology Γ] [IsMulTorsionFree Γ]
     {g₁ g₂ p₁ p₂ : PSL(2, ℝ)} {s₁ s₂ t₁ t₂ B : ℝ}

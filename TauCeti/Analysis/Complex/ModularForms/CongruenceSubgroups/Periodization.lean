@@ -13,61 +13,75 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.SmulDeriv
 import TauCeti.MeasureTheory.Group.FundamentalDomain.Unfolding
 import TauCeti.Topology.Algebra.ConstMulAction.Support
 import TauCeti.Topology.Algebra.Matrix.ProjectiveSpecialLinearGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Periodization to `Γ \ ℍ` and the symmetry of the hyperbolic Laplacian
+# Periodization to $`\Gamma \backslash \mathbb{H}` and the symmetry of the hyperbolic Laplacian
 
-For a subgroup `Γ ≤ SL(2, ℤ)` and a function `h : ℍ → ℂ`, the *periodization* of `h` is the
-function on the quotient `Γ \ ℍ` given by the orbit sum
-`Γ z ↦ ∑_{g ∈ G} h (g • z)` over the effective image `G = Γ.map sl2zToPSL2R` of `Γ` in
-`PSL(2, ℝ)`. Summing over `G` rather than over `Γ` counts each translate once even when
-`-I ∈ Γ`. For `h` with compact support the sum is locally finite, since `G` acts properly
-discontinuously, so periodization carries continuous functions to continuous functions and
-functions of class `Cⁿ` to functions of class `Cⁿ`. Periodizations of compactly supported smooth
-functions serve as the compactly supported smooth test functions of `Γ \ ℍ`.
+For a subgroup $`\Gamma \le \operatorname{SL}(2, \mathbb{Z})` and a function
+$`h : \mathbb{H} \to \mathbb{C}`, the _periodization_ of $`h` is the function on the quotient
+$`\Gamma \backslash \mathbb{H}` given by the orbit sum
+$`\Gamma z \mapsto \sum_{g \in G} h (g \cdot z)` over the effective image
+$`G = \operatorname{map}_{\mathrm{sl2zToPSL2R}}(\Gamma)` of $`\Gamma` in
+$`\operatorname{PSL}(2, \mathbb{R})`. Summing over $`G` rather than over $`\Gamma` counts each
+translate once even when $`-I \in \Gamma`. For $`h` with compact support the sum is locally finite,
+since $`G` acts properly discontinuously, so periodization carries continuous functions to
+continuous functions and functions of class $`C^n` to functions of class $`C^n`. Periodizations of
+compactly supported smooth functions serve as the compactly supported smooth test functions of
+$`\Gamma \backslash \mathbb{H}`.
 
-Two identities connect periodizations with analysis on `ℍ`.
+Two identities connect periodizations with analysis on $`\mathbb{H}`.
 
-* **Unfolding.** For `f` continuous on `Γ \ ℍ` and `h` continuous with compact support,
-  `∫_{Γ \ ℍ} f · periodize h dμ_Γ = ∫_ℍ f(Γ z) h(z) dμ`, where `μ_Γ` is the hyperbolic measure
-  `Subgroup.quotientVolume` of `Γ \ ℍ`. The integral over a fundamental domain of the orbit sum is
-  the sum over `G` of the integrals over the translated domains, which tile `ℍ`.
-* **Commutation with the Laplacian.** The hyperbolic Laplacian `Δ = -y² (∂ₓ² + ∂ᵧ²)` commutes with
-  every Möbius transformation, so `Δ (periodize h) = periodize (Δ h)` for `h` of class `C²` with
-  compact support.
+* *Unfolding.* For $`f` continuous on $`\Gamma \backslash \mathbb{H}` and $`h` continuous with
+  compact support,
+  $`\int_{\Gamma \backslash \mathbb{H}} f \cdot \operatorname{periodize}(h) \, d\mu_\Gamma = \int_{\mathbb{H}} f(\Gamma z) h(z) \, d\mu`,
+  where $`\mu_{\Gamma}` is the hyperbolic measure {name}`Subgroup.quotientVolume` of
+  $`\Gamma \backslash \mathbb{H}`. The integral over a fundamental domain of the orbit sum is the
+  sum over $`G` of the integrals over the translated domains, which tile $`\mathbb{H}`.
+* *Commutation with the Laplacian.* The hyperbolic Laplacian
+  $`\Delta = -y^2 (\partial_x^2 + \partial_y^2)` commutes with every Möbius transformation, so
+  $`\Delta(\operatorname{periodize}(h)) = \operatorname{periodize}(\Delta(h))` for $`h` of class
+  $`C^2` with compact support.
 
-Together with Green's identity on `ℍ`, these give the symmetry of `Δ` on the periodizations in
-`L²(Γ \ ℍ, μ_Γ)`: `⟨Δ u, v⟩ = ⟨u, Δ v⟩` for the periodizations `u, v` of compactly supported
-`C²` functions. The Dirichlet integrand `y² (|∂ₓ u|² + |∂ᵧ u|²)` is invariant under Möbius
-transformations, so unfolding once more identifies `⟨Δ u, u⟩` with the Dirichlet energy of `u` on
-a fundamental domain, and in particular `Re ⟨Δ u, u⟩ ≥ 0`. Thus `Δ` is a nonnegative symmetric
-operator on the compactly supported smooth functions of the quotient, the initial operator whose
-closed form defines the Laplacian of `Γ \ ℍ`.
+Together with Green's identity on $`\mathbb{H}`, these give the symmetry of $`\Delta` on the
+periodizations in $`L^2(\Gamma \backslash \mathbb{H}, \mu_\Gamma)`:
+$`\langle\Delta u, v\rangle = \langle u, \Delta v\rangle` for the periodizations $`u, v` of
+compactly supported $`C^2` functions. The Dirichlet integrand
+$`y^2 (|\partial_x u|^2 + |\partial_y u|^2)` is invariant under Möbius transformations, so unfolding
+once more identifies $`\langle\Delta u, u\rangle` with the Dirichlet energy of $`u` on a fundamental
+domain, and in particular $`\operatorname{Re} \langle\Delta u, u\rangle \ge 0`. Thus $`\Delta` is a
+nonnegative symmetric operator on the compactly supported smooth functions of the quotient, the
+initial operator whose closed form defines the Laplacian of $`\Gamma \backslash \mathbb{H}`.
 
 ## Main declarations
 
-* `Subgroup.periodize`: the periodization of a function on `ℍ` to `Γ \ ℍ`, additive and
-  homogeneous on compactly supported functions (`Subgroup.periodize_add`,
-  `Subgroup.periodize_const_smul`).
-* `Subgroup.continuous_periodize`, `Subgroup.contDiffOn_periodize`: regularity of
+* {forward}`Subgroup.periodize`: the periodization of a function on $`\mathbb{H}` to
+  $`\Gamma \backslash \mathbb{H}`, additive and homogeneous on compactly supported functions
+  ({forward}`Subgroup.periodize_add`, {forward}`Subgroup.periodize_const_smul`).
+* {forward}`Subgroup.continuous_periodize`, {forward}`Subgroup.contDiffOn_periodize`: regularity of
   periodizations.
-* `Subgroup.memLp_periodize`: the periodization of a continuous function with compact support lies
-  in every `Lᵖ(Γ \ ℍ, μ_Γ)`.
-* `Subgroup.hyperbolicLaplacian_periodize`: `Δ (periodize h) = periodize (Δ h)`.
-* `Subgroup.integral_mul_periodize`: the unfolding identity.
-* `Subgroup.integral_periodize_hyperbolicLaplacian_mul_conj_eq_integral_mul_conj_periodize`: the
-  symmetry of `Δ` on periodizations, `∫ periodize (Δ h₁) · conj (periodize h₂) dμ_Γ =
-  ∫ periodize h₁ · conj (periodize (Δ h₂)) dμ_Γ`.
-* `Subgroup.integral_periodize_hyperbolicLaplacian_mul_conj_self`: the energy identity
-  `⟨Δ u, u⟩ = ∫_s y² (|∂ₓ u|² + |∂ᵧ u|²) dμ` over a fundamental domain `s`, and its consequence
-  `Subgroup.re_integral_periodize_hyperbolicLaplacian_mul_conj_self_nonneg`.
+* {forward}`Subgroup.memLp_periodize`: the periodization of a continuous function with compact
+  support lies in every $`L^p(\Gamma \backslash \mathbb{H}, \mu_\Gamma)`.
+* {forward}`Subgroup.hyperbolicLaplacian_periodize`:
+  $`\Delta(\operatorname{periodize}(h)) = \operatorname{periodize}(\Delta(h))`.
+* {forward}`Subgroup.integral_mul_periodize`: the unfolding identity.
+* {forward}`Subgroup.integral_periodize_hyperbolicLaplacian_mul_conj_eq_integral_mul_conj_periodize`:
+  the symmetry of $`\Delta` on periodizations,
+  $`\int \operatorname{periodize}(\Delta(h_1)) \cdot \operatorname{conj}(\operatorname{periodize}(h_2)) \, d\mu_\Gamma = \int \operatorname{periodize}(h_1) \cdot \operatorname{conj}(\operatorname{periodize}(\Delta(h_2))) \, d\mu_\Gamma`.
+* {forward}`Subgroup.integral_periodize_hyperbolicLaplacian_mul_conj_self`: the energy identity
+  $`\langle\Delta u, u\rangle = \int_s y^2 (|\partial_x u|^2 + |\partial_y u|^2) \, d\mu` over a
+  fundamental domain $`s`, and its consequence
+  {forward}`Subgroup.re_integral_periodize_hyperbolicLaplacian_mul_conj_self_nonneg`.
 
 ## References
 
-* H. Iwaniec, *Spectral Methods of Automorphic Forms*, second edition, Graduate Studies in
+* H. Iwaniec, _Spectral Methods of Automorphic Forms_, second edition, Graduate Studies in
   Mathematics 53, American Mathematical Society, 2002, §§1.2 and 4.1.
-* The unfolding argument adapts Mathlib's `QuotientGroup.integral_eq_integral_automorphize` from
-  the quotient of a group by a subgroup to the quotient `Γ \ ℍ`.
+* The unfolding argument adapts Mathlib's
+  {name (scope := "Mathlib.MeasureTheory.Measure.Haar.Quotient")}`QuotientGroup.integral_eq_integral_automorphize`
+  from the quotient of a group by a subgroup to the quotient $`\Gamma \backslash \mathbb{H}`.
 -/
 
 public section
@@ -83,12 +97,14 @@ namespace Subgroup
 
 variable (Γ : Subgroup SL(2, ℤ)) {E : Type*} [AddCommMonoid E] [TopologicalSpace E]
 
-/-- **The periodization of `h : ℍ → E` to `Γ \ ℍ`**: the orbit sum `Γ z ↦ ∑_g h (g • z)` over the
-effective image `Γ.map sl2zToPSL2R` of `Γ` in `PSL(2, ℝ)`. It is well defined on orbits since
-reindexing the sum by a group element does not change it; when the sum does not converge, the
-value is `0`. Mathlib's `MulAction.automorphize` sums over the acting group itself, which for
-`Γ ∋ -I` counts every translate twice; here the sum runs over the effective image while the
-quotient remains the quotient by `Γ`, which carries the measure `Subgroup.quotientVolume`. -/
+/-- *The periodization of $`h : \mathbb{H} \to E` to $`\Gamma \backslash \mathbb{H}`*: the orbit sum
+$`\Gamma z \mapsto \sum_g h (g \cdot z)` over the effective image {lean}`Γ.map sl2zToPSL2R` of
+{lean}`Γ` in $`\operatorname{PSL}(2, \mathbb{R})`. It is well defined on orbits since reindexing the
+sum by a group element does not change it; when the sum does not converge, the value is $`0`.
+Mathlib's {name}`MulAction.automorphize` sums over the acting group itself, which for
+$`\Gamma \ni -I` counts every translate twice; here the sum runs over the effective image while the
+quotient remains the quotient by {lean}`Γ`, which carries the measure
+{name}`Subgroup.quotientVolume`. -/
 def periodize (h : ℍ → E) : orbitRel.Quotient Γ ℍ → E :=
   Quotient.lift (fun z ↦ ∑' g : Γ.map sl2zToPSL2R, h (g • z)) fun z w hzw ↦ by
     obtain ⟨g, rfl⟩ : ∃ g : Γ.map sl2zToPSL2R, g • w = z := by
@@ -97,7 +113,7 @@ def periodize (h : ℍ → E) : orbitRel.Quotient Γ ℍ → E :=
     simp_rw [smul_smul]
     exact (Equiv.mulRight g).tsum_eq fun g' ↦ h (g' • w)
 
-/-- The periodization at the orbit of `z` is the orbit sum at `z`. -/
+/-- The periodization at the orbit of {lean}`z` is the orbit sum at {lean}`z`. -/
 @[simp]
 theorem periodize_mk (h : ℍ → E) (z : ℍ) :
     Γ.periodize h (Quotient.mk (orbitRel Γ ℍ) z) = ∑' g : Γ.map sl2zToPSL2R, h (g • z) :=
@@ -152,7 +168,8 @@ theorem periodize_const_smul {R : Type*} [Monoid R] [DistribMulAction R E]
   simp only [periodize_mk, Pi.smul_apply]
   exact (summable_periodize_apply_smul hh z).tsum_const_smul c
 
-/-- The periodization of a continuous function with compact support is continuous on `Γ \ ℍ`. -/
+/-- The periodization of a continuous function with compact support is continuous on
+$`\Gamma \backslash \mathbb{H}`. -/
 theorem continuous_periodize [ContinuousAdd E] {h : ℍ → E} (hh : HasCompactSupport h)
     (hc : Continuous h) : Continuous (Γ.periodize h) := by
   refine Continuous.quotient_lift (continuous_iff_continuousAt.2 fun z₀ ↦ ?_) _
@@ -160,8 +177,9 @@ theorem continuous_periodize [ContinuousAdd E] {h : ℍ → E} (hh : HasCompactS
   refine ContinuousAt.congr ?_ (hs.mono fun z hz ↦ hz.2.symm)
   exact (continuous_finsetSum s fun g _ ↦ hc.comp (continuous_const_smul g)).continuousAt
 
-/-- The periodization of `h` vanishes off the image in `Γ \ ℍ` of the support of `h`: at a point
-of `Γ \ ℍ` outside that image, every translate of `h` vanishes. -/
+/-- The periodization of {lean}`h` vanishes off the image in $`\Gamma \backslash \mathbb{H}` of the
+support of {lean}`h`: at a point of $`\Gamma \backslash \mathbb{H}` outside that image, every
+translate of {lean}`h` vanishes. -/
 theorem support_periodize_subset (h : ℍ → E) :
     Function.support (Γ.periodize h) ⊆ Quotient.mk (orbitRel Γ ℍ) '' Function.support h := by
   intro x hx
@@ -173,9 +191,9 @@ theorem support_periodize_subset (h : ℍ → E) :
 
 variable {h : ℍ → ℂ}
 
-/-- The periodization of a continuous function with compact support on `ℍ` lies in every
-`Lᵖ(Γ \ ℍ, μ_Γ)`: it is bounded, and it vanishes off the image of a compact set, whose measure is
-at most the finite area of that set. -/
+/-- The periodization of a continuous function with compact support on $`\mathbb{H}` lies in every
+$`L^p(\Gamma \backslash \mathbb{H}, \mu_\Gamma)`: it is bounded, and it vanishes off the image of a
+compact set, whose measure is at most the finite area of that set. -/
 theorem memLp_periodize (hh : HasCompactSupport h) (hc : Continuous h) (p : ℝ≥0∞) :
     MemLp (Γ.periodize h) p Γ.quotientVolume := by
   set A := Quotient.mk (orbitRel Γ ℍ) '' tsupport h
@@ -199,9 +217,9 @@ theorem memLp_periodize (hh : HasCompactSupport h) (hc : Continuous h) (p : ℝ�
   exact MemLp.of_bound (measurable_from_quotient.mpr hcont.measurable).aestronglyMeasurable
     (max C 0) (ae_of_all _ hbound)
 
-/-- Read through `ofComplex`, the periodization of a compactly supported function is a finite sum
-of translates near each point of `ℍ`, over a finite set of group elements outside of which no
-translate has that point in its support. -/
+/-- Read through {name}`ofComplex`, the periodization of a compactly supported function is a finite
+sum of translates near each point of $`\mathbb{H}`, over a finite set of group elements outside of
+which no translate has that point in its support. -/
 private theorem exists_finset_eventuallyEq_comp_ofComplex (hh : HasCompactSupport h) (z₀ : ℍ) :
     ∃ s : Finset (Γ.map sl2zToPSL2R), (∀ g ∉ s, z₀ ∉ tsupport fun z ↦ h (g • z)) ∧
       (fun z ↦ Γ.periodize h (Quotient.mk (orbitRel Γ ℍ) z)) ∘ ofComplex =ᶠ[𝓝 (z₀ : ℂ)]
@@ -212,8 +230,8 @@ private theorem exists_finset_eventuallyEq_comp_ofComplex (hh : HasCompactSuppor
   · exact hz.1 g hg
   · exact hz.2
 
-/-- The periodization of a compactly supported function of class `Cⁿ` on `ℍ`, read through
-`ofComplex`, is of class `Cⁿ` on `ℍ`. -/
+/-- The periodization of a compactly supported function of class $`C^n` on $`\mathbb{H}`, read
+through {name}`ofComplex`, is of class $`C^n` on $`\mathbb{H}`. -/
 theorem contDiffOn_periodize {n : WithTop ℕ∞} (hh : HasCompactSupport h)
     (hC : ContDiffOn ℝ n (h ∘ ofComplex) upperHalfPlaneSet) :
     ContDiffOn ℝ n ((fun z ↦ Γ.periodize h (Quotient.mk (orbitRel Γ ℍ) z)) ∘ ofComplex)
@@ -227,8 +245,9 @@ theorem contDiffOn_periodize {n : WithTop ℕ∞} (hh : HasCompactSupport h)
   exact ContDiffAt.sum fun g _ ↦ contDiffAt_comp_psl_smul (g : PSL(2, ℝ))
     (hC.contDiffAt_coe_upperHalfPlane _)
 
-/-- **The hyperbolic Laplacian commutes with periodization**: for `h` of class `C²` on `ℍ` with
-compact support, `Δ (periodize h) = periodize (Δ h)`. -/
+/-- *The hyperbolic Laplacian commutes with periodization*: for {lean}`h` of class $`C^2` on
+$`\mathbb{H}` with compact support,
+$`\Delta(\operatorname{periodize}(h)) = \operatorname{periodize}(\Delta(h))`. -/
 theorem hyperbolicLaplacian_periodize (hh : HasCompactSupport h)
     (hC : ContDiffOn ℝ 2 (h ∘ ofComplex) upperHalfPlaneSet) :
     hyperbolicLaplacian (fun z ↦ Γ.periodize h (Quotient.mk (orbitRel Γ ℍ) z)) =
@@ -249,9 +268,10 @@ theorem hyperbolicLaplacian_periodize (hh : HasCompactSupport h)
 
 variable (Γ)
 
-/-- **The unfolding identity.** For a continuous function `f` on `Γ \ ℍ` and a continuous function
-`h` on `ℍ` with compact support, the integral of `f` against the periodization of `h` over
-`Γ \ ℍ` is the integral of the lift of `f` against `h` over `ℍ`. -/
+/-- *The unfolding identity.* For a continuous function {lean}`f` on $`\Gamma \backslash \mathbb{H}`
+and a continuous function {lean}`h` on $`\mathbb{H}` with compact support, the integral of {lean}`f`
+against the periodization of {lean}`h` over $`\Gamma \backslash \mathbb{H}` is the integral of the
+lift of {lean}`f` against {lean}`h` over $`\mathbb{H}`. -/
 theorem integral_mul_periodize {f : orbitRel.Quotient Γ ℍ → ℂ} (hf : Continuous f)
     (hh : HasCompactSupport h) (hc : Continuous h) :
     ∫ x, f x * Γ.periodize h x ∂Γ.quotientVolume =
@@ -270,7 +290,8 @@ theorem integral_mul_periodize {f : orbitRel.Quotient Γ ℍ → ℂ} (hf : Cont
 
 variable {Γ}
 
-/-- The pairing of the periodizations of `Δ h₁` and `h₂` over `Γ \ ℍ`, unfolded to `ℍ`. -/
+/-- The pairing of the periodizations of $`\Delta h_1` and {lean}`h₂` over
+$`\Gamma \backslash \mathbb{H}`, unfolded to $`\mathbb{H}`. -/
 private theorem integral_periodize_hyperbolicLaplacian_mul_conj_eq {h₁ h₂ : ℍ → ℂ}
     (hh₁ : HasCompactSupport h₁) (hC₁ : ContDiffOn ℝ 2 (h₁ ∘ ofComplex) upperHalfPlaneSet)
     (hh₂ : HasCompactSupport h₂) (hc₂ : Continuous h₂) :
@@ -285,10 +306,14 @@ private theorem integral_periodize_hyperbolicLaplacian_mul_conj_eq {h₁ h₂ : 
 
 variable (Γ)
 
-/-- **The hyperbolic Laplacian is symmetric on periodizations.** For functions `h₁, h₂` of class
-`C²` on `ℍ` with compact support, the periodizations `u = periodize h₁` and `v = periodize h₂`
-satisfy `⟨Δ u, v⟩ = ⟨u, Δ v⟩` in `L²(Γ \ ℍ, μ_Γ)`, where `Δ u = periodize (Δ h₁)` and
-`Δ v = periodize (Δ h₂)` by `Subgroup.hyperbolicLaplacian_periodize`. -/
+/-- *The hyperbolic Laplacian is symmetric on periodizations.* For functions $`h_1, h_2` of class
+$`C^2` on $`\mathbb{H}` with compact support, the periodizations
+$`u = \operatorname{periodize}(h_1)` and $`v = \operatorname{periodize}(h_2)` satisfy
+$`\langle\Delta u, v\rangle = \langle u, \Delta v\rangle` in
+$`L^2(\Gamma \backslash \mathbb{H}, \mu_\Gamma)`, where
+$`\Delta(u) = \operatorname{periodize}(\Delta(h_1))` and
+$`\Delta(v) = \operatorname{periodize}(\Delta(h_2))` by
+{name}`Subgroup.hyperbolicLaplacian_periodize`. -/
 theorem integral_periodize_hyperbolicLaplacian_mul_conj_eq_integral_mul_conj_periodize
     {h₁ h₂ : ℍ → ℂ}
     (hh₁ : HasCompactSupport h₁) (hC₁ : ContDiffOn ℝ 2 (h₁ ∘ ofComplex) upperHalfPlaneSet)
@@ -308,8 +333,8 @@ theorem integral_periodize_hyperbolicLaplacian_mul_conj_eq_integral_mul_conj_per
 
 variable {Γ}
 
-/-- The orbit sum of the Dirichlet integrand of the periodization `u` of `h` against the
-translates of `h` is the Dirichlet integrand of `u` against itself. -/
+/-- The orbit sum of the Dirichlet integrand of the periodization $`u` of {lean}`h` against the
+translates of {lean}`h` is the Dirichlet integrand of $`u` against itself. -/
 private theorem tsum_dirichletIntegrand_smul (hh : HasCompactSupport h)
     (hC : ContDiffOn ℝ 2 (h ∘ ofComplex) upperHalfPlaneSet) (z : ℍ) :
     ∑' g : Γ.map sl2zToPSL2R,
@@ -343,11 +368,14 @@ private theorem tsum_dirichletIntegrand_smul (hh : HasCompactSupport h)
   · simp only [dirichletIntegrand_apply, hfd, map_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
   · exact dirichletIntegrand_eq_zero_of_notMem_tsupport (hzero g hg)
 
-/-- **The energy identity on `Γ \ ℍ`.** For a function `h` of class `C²` on `ℍ` with compact
-support, with periodization `u = periodize h`, and for any fundamental domain `s` of the effective
-image of `Γ`, the quadratic form `⟨Δ u, u⟩` in `L²(Γ \ ℍ, μ_Γ)` is the Dirichlet energy
-`∫_s (|∂ₓ u|² + |∂ᵧ u|²) dx dy = ∫_s y² (|∂ₓ u|² + |∂ᵧ u|²) dμ` of `u` on the fundamental
-domain. -/
+/-- *The energy identity on $`\Gamma \backslash \mathbb{H}`.* For a function {lean}`h` of class
+$`C^2` on $`\mathbb{H}` with compact support, with periodization $`u = \operatorname{periodize}(h)`,
+and for any fundamental domain {lean}`s` of the effective image of {lean}`Γ`, the quadratic form
+$`\langle\Delta u, u\rangle` in $`L^2(\Gamma \backslash \mathbb{H}, \mu_\Gamma)` is the Dirichlet
+energy
+$`\int_s (|\partial_x u|^2 + |\partial_y u|^2) \, dx \, dy = \int_s y^2 (|\partial_x u|^2 + |\partial_y u|^2) \, d\mu`
+of $`u` on the fundamental domain.
+-/
 theorem integral_periodize_hyperbolicLaplacian_mul_conj_self (hh : HasCompactSupport h)
     (hC : ContDiffOn ℝ 2 (h ∘ ofComplex) upperHalfPlaneSet) {s : Set ℍ}
     (hs : IsFundamentalDomain (Γ.map sl2zToPSL2R) s) :
@@ -372,9 +400,9 @@ theorem integral_periodize_hyperbolicLaplacian_mul_conj_self (hh : HasCompactSup
   push_cast
   ring
 
-/-- **The hyperbolic Laplacian is nonnegative on periodizations**: for `h` of class `C²` on `ℍ`
-with compact support and `u = periodize h`, the real part of `⟨Δ u, u⟩` in `L²(Γ \ ℍ, μ_Γ)` is
-nonnegative. -/
+/-- *The hyperbolic Laplacian is nonnegative on periodizations*: for {lean}`h` of class $`C^2` on
+$`\mathbb{H}` with compact support and $`u = \operatorname{periodize}(h)`, the real part of
+$`\langle\Delta u, u\rangle` in $`L^2(\Gamma \backslash \mathbb{H}, \mu_\Gamma)` is nonnegative. -/
 theorem re_integral_periodize_hyperbolicLaplacian_mul_conj_self_nonneg (hh : HasCompactSupport h)
     (hC : ContDiffOn ℝ 2 (h ∘ ofComplex) upperHalfPlaneSet) :
     0 ≤ (∫ x, Γ.periodize (hyperbolicLaplacian h) x * conj (Γ.periodize h x)

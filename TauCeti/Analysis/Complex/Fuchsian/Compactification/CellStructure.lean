@@ -17,33 +17,44 @@ import TauCeti.Analysis.Normed.Module.Ball.Homeomorph
 import TauCeti.Topology.MetricSpace.Pseudo.Pi
 import TauCeti.Topology.Path.Extend.Ioo
 import TauCeti.Topology.Separation.InvFunOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The CW structure and Euler characteristic of a cuspidal fundamental polygon
 
-Let `σ` pair the sides of a convex hyperbolic `n`-gon `P`, with vertices in `ℍ ∪ ∂ℍ`, and let a
-discrete subgroup `Γ ≤ PSL(2, ℝ)` contain the side-pairing maps, with locally finite translates of
-`P` whose interiors are pairwise disjoint. This file equips `X(Γ) = Γ.CompactifiedQuotient` with a
-finite CW complex structure: `0`-cells at the `V` finite vertex cycles, `c` cusp orbits, and `k`
-self-paired side fixed points; `E = (n + k) / 2` `1`-cells via `σ.edgeArc`; and one `2`-cell via
-`ConvexPolygon.exists_equiv_closedBall`. This yields `χ(X(Γ)) = V + c + k - E + 1 = 2 - 2 · genus`,
-`genus X(Γ) = σ.toPermutationTriple.genus`, and the orbifold signature area formula.
+Let $`\sigma` pair the sides of a convex hyperbolic $`n`-gon $`P`, with vertices in
+$`\mathbb{H} \cup \partial\mathbb{H}`, and let a discrete subgroup
+$`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` contain the side-pairing maps, with locally finite
+translates of $`P` whose interiors are pairwise disjoint. This file equips $`X(\Gamma)` =
+{name}`Subgroup.CompactifiedQuotient` of $`\Gamma` with a finite CW complex structure: $`0`-cells at
+the $`V` finite vertex cycles, $`c` cusp orbits, and $`k` self-paired side fixed points;
+$`E = (n + k) / 2` $`1`-cells via the edge arcs of $`\sigma`; and one $`2`-cell via
+{name (full := TauCeti.UpperHalfPlane.ConvexPolygon.exists_equiv_closedBall)}`ConvexPolygon.exists_equiv_closedBall`.
+This yields $`\chi(X(\Gamma)) = V + c + k - E + 1 = 2 - 2 \cdot \operatorname{genus}`,
+$`\operatorname{genus}(X(\Gamma))` equals the genus of the permutation triple of $`\sigma`, and the
+orbifold signature area formula.
 
 ## Main results
 
-* `ConvexPolygon.SidePairing.finiteCWType_compactifiedQuotient`: `X(Γ)` has finite CW type.
-* `ConvexPolygon.SidePairing.eulerChar_compactifiedQuotient`: `χ(X(Γ)) = V + c + k - E + 1`.
-* `ConvexPolygon.SidePairing.eulerChar_compactifiedQuotient_eq_two_sub_two_mul_genus`:
-  `χ(X(Γ)) = 2 - 2 · genus X(Γ)`.
-* `ConvexPolygon.SidePairing.genus_compactifiedQuotient_eq`:
-  `genus X(Γ) = σ.toPermutationTriple.genus`.
-* `ConvexPolygon.SidePairing.covolume_eq_two_pi_mul_neg_eulerChar_add_cusps` and
-  `ConvexPolygon.SidePairing.covolume_eq_two_pi_mul_signature`: the orbifold area formula.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.finiteCWType_compactifiedQuotient)}`ConvexPolygon.SidePairing.finiteCWType_compactifiedQuotient`:
+  $`X(\Gamma)` has finite CW type.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.eulerChar_compactifiedQuotient)}`ConvexPolygon.SidePairing.eulerChar_compactifiedQuotient`:
+  $`\chi(X(\Gamma)) = V + c + k - E + 1`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.eulerChar_compactifiedQuotient_eq_two_sub_two_mul_genus)}`ConvexPolygon.SidePairing.eulerChar_compactifiedQuotient_eq_two_sub_two_mul_genus`:
+  $`\chi(X(\Gamma)) = 2 - 2 \cdot \operatorname{genus}(X(\Gamma))`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.genus_compactifiedQuotient_eq)}`ConvexPolygon.SidePairing.genus_compactifiedQuotient_eq`:
+  $`\operatorname{genus}(X(\Gamma))` equals the genus of the permutation triple of $`\sigma`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.covolume_eq_two_pi_mul_neg_eulerChar_add_cusps)}`ConvexPolygon.SidePairing.covolume_eq_two_pi_mul_neg_eulerChar_add_cusps`
+  and
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.covolume_eq_two_pi_mul_signature)}`ConvexPolygon.SidePairing.covolume_eq_two_pi_mul_signature`:
+  the orbifold area formula.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, GTM 91, Springer, 1983, §§9.3 and 10.4.
-* Svetlana Katok, *Fuchsian Groups*, University of Chicago Press, 1992, §§4.2–4.3.
+* Alan Beardon, _The Geometry of Discrete Groups_, GTM 91, Springer, 1983, §§9.3 and 10.4.
+* Svetlana Katok, _Fuchsian Groups_, University of Chicago Press, 1992, §§4.2–4.3.
 -/
 
 public section
@@ -63,7 +74,7 @@ variable {n : ℕ} [NeZero n] {P : ConvexPolygon n} (σ : P.SidePairing) {Γ : S
 
 local notation "π" => (Quotient.mk'' : ℍ → orbitRel.Quotient Γ ℍ)
 
-/-! ### The `0`-cells -/
+/-! ### The $`0`-cells -/
 
 variable (P Γ) in
 private def finiteVertexOrbits : Set Γ.CompactifiedQuotient :=
@@ -152,7 +163,7 @@ private theorem vertexZeroCell_mem_zeroCells (i : Fin n) :
   unfold vertexZeroCell; split_ifs with hl
   exacts [Or.inl (Or.inl ⟨⟨i, hl⟩, rfl⟩), Or.inr ⟨_, rfl⟩]
 
-/-! ### The `1`-cells -/
+/-! ### The $`1`-cells -/
 
 private def edgeMap1D (i : Fin n) : ℝ → Γ.CompactifiedQuotient :=
   extendIoo (-1 : ℝ) 1 (σ.vertexZeroCell hmap hlf i)
@@ -281,7 +292,7 @@ private theorem mem_zeroCells_or_exists_edgeMap_of_mem_side {j : Fin n} {z : ℍ
         (σ.image_edgeMap_ball hmap hlf k).symm ▸ ⟨u, hu, by dsimp only; rw [huz, hmk]⟩⟩
     · exact (hj (by rw [σ.pair_pair] at hkk; exact hkk ▸ le_rfl)).elim
 
-/-! ### The `2`-cell -/
+/-! ### The $`2`-cell -/
 
 private abbrev diskHomeo : closedBall (0 : Fin 2 → ℝ) 1 ≃ₜ closedBall (0 : ℂ) 1 :=
   closedBallHomeomorphOfFinrankEq (E := Fin 2 → ℝ) (F := ℂ) (by simp)
@@ -591,14 +602,14 @@ private theorem finite_cwComplex :
 /-! ### Finite CW type, Euler characteristic, genus, and signature area formula -/
 
 include hmap hlf hdisj in
-/-- **The compactified quotient by a fundamental polygon has finite CW type.** -/
+/-- *The compactified quotient by a fundamental polygon has finite CW type.* -/
 theorem finiteCWType_compactifiedQuotient : FiniteCWType Γ.CompactifiedQuotient := by
   let := σ.cwComplex hmap hlf hdisj
   have := σ.finite_cwComplex hmap hlf hdisj
   exact (Homeomorph.Set.univ _).symm.finiteCWType
 
-/-- **The Euler characteristic of the compactified quotient by a fundamental polygon** is
-`χ(X(Γ)) = V + c + k - E + 1`. -/
+/-- *The Euler characteristic of the compactified quotient by a fundamental polygon* is
+$`\chi(X(\Gamma)) = V + c + k - E + 1`. -/
 theorem eulerChar_compactifiedQuotient :
     haveI := σ.finiteCWType_compactifiedQuotient hmap hlf hdisj
     eulerChar Γ.CompactifiedQuotient =
@@ -616,13 +627,15 @@ theorem eulerChar_compactifiedQuotient :
     Cell, Nat.card_unique, σ.natCard_zeroCells hmap hlf hdisj]
   push_cast; ring
 
-/-- `χ(Γ.CompactifiedQuotient) = σ.toPermutationTriple.eulerChar`. -/
+/-- the Euler characteristic of {lean}`Γ.CompactifiedQuotient` equals
+{lean}`σ.toPermutationTriple.eulerChar`. -/
 theorem eulerChar_compactifiedQuotient_eq_eulerChar_toPermutationTriple :
     haveI := σ.finiteCWType_compactifiedQuotient hmap hlf hdisj
     eulerChar Γ.CompactifiedQuotient = σ.toPermutationTriple.eulerChar := by
   rw [σ.eulerChar_compactifiedQuotient hmap hlf hdisj, σ.eulerChar_toPermutationTriple]
 
-/-- **The genus bridge for a cuspidal fundamental polygon:** `χ(X(Γ)) = 2 - 2 · genus X(Γ)`. -/
+/-- *The genus bridge for a cuspidal fundamental polygon:*
+$`\chi(X(\Gamma)) = 2 - 2 \cdot \operatorname{genus}(X(\Gamma))`. -/
 theorem eulerChar_compactifiedQuotient_eq_two_sub_two_mul_genus :
     haveI := σ.finiteCWType_compactifiedQuotient hmap hlf hdisj
     eulerChar Γ.CompactifiedQuotient = 2 - 2 * RiemannSurface.genus Γ.CompactifiedQuotient := by
@@ -631,7 +644,8 @@ theorem eulerChar_compactifiedQuotient_eq_two_sub_two_mul_genus :
     σ.eulerChar_compactifiedQuotient_eq_eulerChar_toPermutationTriple hmap hlf hdisj]
   exact ⟨σ.isConnected_toPermutationTriple.eulerChar_le_two, σ.toPermutationTriple.even_eulerChar⟩
 
-/-- **The topological genus of `Γ.CompactifiedQuotient`** equals `σ.toPermutationTriple.genus`. -/
+/-- *The topological genus of {lean}`Γ.CompactifiedQuotient`* equals
+{lean}`σ.toPermutationTriple.genus`. -/
 theorem genus_compactifiedQuotient_eq :
     haveI := σ.finiteCWType_compactifiedQuotient hmap hlf hdisj
     RiemannSurface.genus Γ.CompactifiedQuotient = σ.toPermutationTriple.genus := by
@@ -640,8 +654,9 @@ theorem genus_compactifiedQuotient_eq :
   rw [σ.eulerChar_compactifiedQuotient_eq_eulerChar_toPermutationTriple hmap hlf hdisj,
     ← σ.isConnected_toPermutationTriple.two_sub_two_mul_genus]
 
-/-- **The orbifold area formula through the Euler characteristic:**
-`covolume Γ ℍ = 2π (-χ(X(Γ)) + ∑ₑ (1 - 1 / mₑ) + c)`. -/
+/-- *The orbifold area formula through the Euler characteristic:*
+$`\operatorname{covolume}(\Gamma, \mathbb{H}) = 2\pi \left(-\chi(X(\Gamma)) + \sum_e \left(1 - \frac{1}{m_e}\right) + c\right)`.
+-/
 theorem covolume_eq_two_pi_mul_neg_eulerChar_add_cusps :
     haveI := σ.finiteCWType_compactifiedQuotient hmap hlf hdisj
     covolume Γ ℍ = ENNReal.ofReal (2 * Real.pi * (-(eulerChar Γ.CompactifiedQuotient : ℝ) +
@@ -653,8 +668,9 @@ theorem covolume_eq_two_pi_mul_neg_eulerChar_add_cusps :
     exact_mod_cast σ.two_mul_natCard_sideRepresentative
   congr 2; push_cast; linarith
 
-/-- **The signature area formula for a fundamental polygon:**
-`covolume Γ ℍ = 2π (2g - 2 + ∑ₑ (1 - 1 / mₑ) + c)`. -/
+/-- *The signature area formula for a fundamental polygon:*
+$`\operatorname{covolume}(\Gamma, \mathbb{H}) = 2\pi \left(2g - 2 + \sum_e \left(1 - \frac{1}{m_e}\right) + c\right)`.
+-/
 theorem covolume_eq_two_pi_mul_signature :
     haveI := σ.finiteCWType_compactifiedQuotient hmap hlf hdisj
     covolume Γ ℍ = ENNReal.ofReal (2 * Real.pi *

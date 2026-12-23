@@ -11,53 +11,58 @@ public import TauCeti.MeasureTheory.Measure.ResolventTransform.Basic
 import TauCeti.Analysis.Complex.UpperHalfPlane.DiscCoordinate
 import TauCeti.Basic.Complex.OfRealSub
 import TauCeti.MeasureTheory.Measure.ResolventTransform.Inversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary Cayley coordinates and Nevanlinna measure transport
 
 The boundary Cayley map
 
-`x ↦ (x - i) / (x + i)`
+$`x \mapsto (x - i) / (x + i)`
 
-identifies the real line with the unit circle punctured at `1`.  This is the boundary counterpart
+identifies the real line with the unit circle punctured at $`1`.  This is the boundary counterpart
 of the Cayley coordinate from the upper half-plane to the unit disc.  A finite measure on the
-circle consequently splits into its atom at `1`, which produces the linear term in a Nevanlinna
+circle consequently splits into its atom at $`1`, which produces the linear term in a Nevanlinna
 representation, and a finite measure on the real line.
 
 This file gives the explicit boundary homeomorphism and packages the measure transport.  The
 integral decomposition is stated for arbitrary continuous functions on the circle, so it can be
 applied directly to the Herglotz kernel.  Under the boundary coordinate that kernel becomes the
-Nevanlinna kernel `(1 + x * z) / (x - z)`.
+Nevanlinna kernel $`(1 + x \cdot z) / (x - z)`.
 
 ## Main declarations
 
-* `TauCeti.boundaryCayleyHomeomorph`: the homeomorphism from `ℝ` to `Circle \ {1}`.
-* `MeasureTheory.Measure.cayleyPushforward`: the finite real-line measure obtained from the
-  non-atomic-at-`1` part of a circle measure.
-* `TauCeti.integral_circle_eq_atom_add_integral_cayleyPushforward`: decomposition of an integral
-  over the circle into its atom at `1` and its real-line part.
-* `MeasureTheory.Measure.map_boundaryCayley_cayleyPushforward_add_atom`: a circle measure is
-  recovered from its atom at `1` and its Cayley pushforward.
-* `MeasureTheory.Measure.cayleyPushforward_map_boundaryCayley_add_smul_dirac`: conversely, a
-  real-line measure is recovered from the circle measure it assembles with an atom at `1`; the
-  boundary Cayley image carries no mass at `1`
-  (`MeasureTheory.Measure.map_boundaryCayley_apply_one`).
-* `TauCeti.nevanlinnaKernel_im`, `TauCeti.norm_nevanlinnaKernel_le` and
-  `TauCeti.integrable_nevanlinnaKernel`: the imaginary part of the kernel, its boundedness on the
-  real line, and the resulting integrability against a finite measure.
-* `TauCeti.I_mul_herglotzTransform_cayley_eq`: the resulting Nevanlinna-kernel formula for the
-  Cayley-coordinate Herglotz transform.
-* `TauCeti.nevanlinnaKernel_ofReal`: the kernel is real at a real parameter.
-* `TauCeti.exists_isFiniteMeasure_eq_nevanlinnaKernel_add`: the Nevanlinna representation of a
-  Pick function by a nonnegative linear coefficient and a finite real-line measure.
-* `MeasureTheory.Measure.integral_nevanlinnaKernel_eq_add_mul_resolventTransform` and
-  `MeasureTheory.Measure.ext_of_integral_nevanlinnaKernel`: off the real axis the Nevanlinna
-  integral of a finite measure is `ρ(ℝ) z + (1 + z ^ 2) m_ρ(z)` for its resolvent transform
-  `m_ρ`, so a finite measure is determined by its Nevanlinna integral on the upper half-plane.
+* {forward}`TauCeti.boundaryCayleyHomeomorph`: the homeomorphism from $`\mathbb{R}` to
+  $`\operatorname{Circle} \setminus \{1\}`.
+* {forward}`MeasureTheory.Measure.cayleyPushforward`: the finite real-line measure obtained from the
+  non-atomic-at-$`1` part of a circle measure.
+* {forward}`TauCeti.integral_circle_eq_atom_add_integral_cayleyPushforward`: decomposition of an
+  integral over the circle into its atom at $`1` and its real-line part.
+* {forward}`MeasureTheory.Measure.map_boundaryCayley_cayleyPushforward_add_atom`: a circle measure
+  is recovered from its atom at $`1` and its Cayley pushforward.
+* {forward}`MeasureTheory.Measure.cayleyPushforward_map_boundaryCayley_add_smul_dirac`: conversely,
+  a real-line measure is recovered from the circle measure it assembles with an atom at $`1`; the
+  boundary Cayley image carries no mass at $`1`
+  ({forward}`MeasureTheory.Measure.map_boundaryCayley_apply_one`).
+* {forward}`TauCeti.nevanlinnaKernel_im`, {forward}`TauCeti.norm_nevanlinnaKernel_le` and
+  {forward}`TauCeti.integrable_nevanlinnaKernel`: the imaginary part of the kernel, its boundedness
+  on the real line, and the resulting integrability against a finite measure.
+* {forward}`TauCeti.I_mul_herglotzTransform_cayley_eq`: the resulting Nevanlinna-kernel formula for
+  the Cayley-coordinate Herglotz transform.
+* {forward}`TauCeti.nevanlinnaKernel_ofReal`: the kernel is real at a real parameter.
+* {forward}`TauCeti.exists_isFiniteMeasure_eq_nevanlinnaKernel_add`: the Nevanlinna representation
+  of a Pick function by a nonnegative linear coefficient and a finite real-line measure.
+* {forward}`MeasureTheory.Measure.integral_nevanlinnaKernel_eq_add_mul_resolventTransform` and
+  {forward}`MeasureTheory.Measure.ext_of_integral_nevanlinnaKernel`: off the real axis the
+  Nevanlinna integral of a finite measure is $`\rho(\mathbb{R}) z + (1 + z^2) m_{\rho}(z)` for its
+  resolvent transform $`m_{\rho}`, so a finite measure is determined by its Nevanlinna integral on
+  the upper half-plane.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*,
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_,
   2nd ed., Chapter 6.
 -/
 
@@ -100,10 +105,10 @@ private theorem one_sub_re_ne_zero_of_ne_one {z : Circle} (hz : z ≠ 1) :
   apply Circle.ext
   apply Complex.ext <;> simp [hre, him]
 
-/-- A non-`1` point of the circle is recovered from its real boundary coordinate
-`Complex.inverseCayleyCoord`, which inverts the boundary Cayley map
-(`Complex.inverseCayleyCoord_cayley`). At the omitted point `1` that coordinate takes the harmless
-value `0`; the measure transport below first restricts away from that point. -/
+/-- A non-$`1` point of the circle is recovered from its real boundary coordinate
+{name}`Complex.inverseCayleyCoord`, which inverts the boundary Cayley map
+({name}`Complex.inverseCayleyCoord_cayley`). At the omitted point $`1` that coordinate takes the
+harmless value $`0`; the measure transport below first restricts away from that point. -/
 theorem boundaryCayley_inverseCayleyCoord {z : Circle} (hz : z ≠ 1) :
     boundaryCayley (inverseCayleyCoord z) = z :=
   Circle.ext (by
@@ -121,14 +126,14 @@ theorem continuous_boundaryCayley : Continuous boundaryCayley := by
     have := congrArg im h
     norm_num at this
 
-/-- The inverse boundary coordinate is continuous away from the omitted point `1`. -/
+/-- The inverse boundary coordinate is continuous away from the omitted point $`1`. -/
 theorem continuous_inverseCayleyCoord_restrict :
     Continuous fun z : {z : Circle // z ≠ 1} ↦ inverseCayleyCoord (z : Circle) := by
   simp_rw [inverseCayleyCoord_eq_neg_im_div (Circle.norm_coe _)]
   exact Continuous.div₀ (by fun_prop) (by fun_prop) fun z ↦
     one_sub_re_ne_zero_of_ne_one z.property
 
-/-- The boundary Cayley homeomorphism from the real line onto the circle punctured at `1`. -/
+/-- The boundary Cayley homeomorphism from the real line onto the circle punctured at $`1`. -/
 def boundaryCayleyHomeomorph : ℝ ≃ₜ {z : Circle // z ≠ 1} where
   toFun x := ⟨boundaryCayley x, boundaryCayley_ne_one x⟩
   invFun z := inverseCayleyCoord (z : Circle)
@@ -147,7 +152,7 @@ theorem boundaryCayleyHomeomorph_symm_apply (z : {z : Circle // z ≠ 1}) :
     boundaryCayleyHomeomorph.symm z = inverseCayleyCoord (z : Circle) :=
   by simp [boundaryCayleyHomeomorph]
 
-/-- The real-line measure obtained by deleting the atom at `1` from a circle measure and pushing
+/-- The real-line measure obtained by deleting the atom at $`1` from a circle measure and pushing
 the remainder forward through the inverse boundary Cayley coordinate. -/
 def _root_.MeasureTheory.Measure.cayleyPushforward (mu : Measure Circle) : Measure ℝ :=
   (mu.restrict ({1}ᶜ : Set Circle)).map fun z : Circle ↦ inverseCayleyCoord z
@@ -159,7 +164,7 @@ instance _root_.MeasureTheory.Measure.isFiniteMeasure_cayleyPushforward
   unfold Measure.cayleyPushforward
   infer_instance
 
-/-- Integration against a finite circle measure splits into the contribution of its atom at `1`
+/-- Integration against a finite circle measure splits into the contribution of its atom at $`1`
 and integration against its real-line Cayley pushforward. -/
 theorem integral_circle_eq_atom_add_integral_cayleyPushforward {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] (mu : Measure Circle)
@@ -190,7 +195,7 @@ theorem integral_circle_eq_atom_add_integral_cayleyPushforward {E : Type*}
       intro z hz
       exact congrArg f (boundaryCayley_inverseCayleyCoord (by simpa using hz)).symm
 
-/-- Reattaching the atom at `1` to the boundary Cayley image of the Cayley pushforward recovers
+/-- Reattaching the atom at $`1` to the boundary Cayley image of the Cayley pushforward recovers
 the original circle measure. -/
 @[simp]
 theorem _root_.MeasureTheory.Measure.map_boundaryCayley_cayleyPushforward_add_atom
@@ -204,14 +209,14 @@ theorem _root_.MeasureTheory.Measure.map_boundaryCayley_cayleyPushforward_add_at
   rw [hmap, ← Measure.restrict_singleton,
     Measure.restrict_compl_add_restrict (measurableSet_singleton 1)]
 
-/-- The boundary Cayley image of a real-line measure has no mass at the omitted point `1`. -/
+/-- The boundary Cayley image of a real-line measure has no mass at the omitted point $`1`. -/
 @[simp]
 theorem _root_.MeasureTheory.Measure.map_boundaryCayley_apply_one (ρ : Measure ℝ) :
     ρ.map boundaryCayley {1} = 0 := by
   rw [Measure.map_apply continuous_boundaryCayley.measurable (measurableSet_singleton 1)]
   simp [Set.preimage, boundaryCayley_ne_one]
 
-/-- A real-line measure plus an atom at `1`, transported to the circle, has that real-line
+/-- A real-line measure plus an atom at $`1`, transported to the circle, has that real-line
 measure as its Cayley pushforward. -/
 @[simp]
 theorem _root_.MeasureTheory.Measure.cayleyPushforward_map_boundaryCayley_add_smul_dirac
@@ -231,7 +236,7 @@ theorem _root_.MeasureTheory.Measure.cayleyPushforward_map_boundaryCayley_add_sm
 def nevanlinnaKernel (z : ℂ) (x : ℝ) : ℂ :=
   (1 + (x : ℂ) * z) / ((x : ℂ) - z)
 
-/-- The Nevanlinna kernel is the quotient `(1 + x z) / (x - z)`. -/
+/-- The Nevanlinna kernel is the quotient {lean}`(1 + (x : ℂ) * z) / ((x : ℂ) - z)`. -/
 theorem nevanlinnaKernel_def (z : ℂ) (x : ℝ) :
     nevanlinnaKernel z x = (1 + (x : ℂ) * z) / ((x : ℂ) - z) := by
   rw [nevanlinnaKernel]
@@ -339,7 +344,7 @@ theorem I_mul_herglotzKernel_cayley (z : ℂ) (x : ℝ)
   ring
 
 /-- The imaginary part of the Nevanlinna kernel.  On the upper half-plane it is positive, and the
-weight `1 + x ^ 2` appearing in the numerator is what turns a Nevanlinna measure into the measure
+weight $`1 + x^2` appearing in the numerator is what turns a Nevanlinna measure into the measure
 of the Stieltjes--Perron inversion formula. -/
 @[simp]
 theorem nevanlinnaKernel_im (z : ℂ) (x : ℝ) :
@@ -396,7 +401,7 @@ theorem integrable_nevanlinnaKernel {z : ℂ} (hz : z ∈ UpperHalfPlane.upperHa
     (.of_forall (norm_nevanlinnaKernel_le hz))
 
 /-- Transporting a Cayley-coordinate Herglotz transform to the real line separates the atom at
-`1` as a nonnegative linear coefficient and writes the remaining term with the Nevanlinna kernel.
+$`1` as a nonnegative linear coefficient and writes the remaining term with the Nevanlinna kernel.
 -/
 theorem I_mul_herglotzTransform_cayley_eq (mu : Measure Circle) [IsFiniteMeasure mu]
     {z : ℂ} (hz : z ∈ UpperHalfPlane.upperHalfPlaneSet) :
@@ -423,12 +428,12 @@ theorem I_mul_herglotzTransform_cayley_eq (mu : Measure Circle) [IsFiniteMeasure
   rw [← mul_div_assoc, I_mul_one_add_sub_I_div_add_I_div_one_sub (add_I_ne_zero_of_im_nonneg hz.le)]
   simp only [real_smul]
 
-/-- **Nevanlinna representation of a Pick function.** A function holomorphic on the upper
+/-- *Nevanlinna representation of a Pick function.* A function holomorphic on the upper
 half-plane with nonnegative imaginary part is the sum of a real constant, a linear term with
 nonnegative coefficient, and the integral of the Nevanlinna kernel against a finite positive
-measure on `ℝ`.
+measure on $`\mathbb{R}`.
 
-The linear coefficient is the mass at the omitted boundary point `1` of the circle measure in the
+The linear coefficient is the mass at the omitted boundary point $`1` of the circle measure in the
 Cayley-coordinate Herglotz representation. -/
 theorem exists_isFiniteMeasure_eq_nevanlinnaKernel_add {F : ℂ → ℂ}
     (hF : DifferentiableOn ℂ F UpperHalfPlane.upperHalfPlaneSet)
@@ -442,8 +447,8 @@ theorem exists_isFiniteMeasure_eq_nevanlinnaKernel_add {F : ℂ → ℂ}
   refine ⟨mu.cayleyPushforward, mu.real {1}, inferInstance, measureReal_nonneg, fun z hz ↦ ?_⟩
   rw [hrep z hz, I_mul_herglotzTransform_cayley_eq mu hz]
 
-/-- Off the real axis, the Nevanlinna integral of a finite measure `ρ` is
-`ρ(ℝ) z + (1 + z ^ 2) m_ρ(z)`, where `m_ρ` is the resolvent transform. -/
+/-- Off the real axis, the Nevanlinna integral of a finite measure $`\rho` is
+$`\rho(\mathbb{R}) z + (1 + z^2) m_{\rho}(z)`, where $`m_{\rho}` is the resolvent transform. -/
 theorem _root_.MeasureTheory.Measure.integral_nevanlinnaKernel_eq_add_mul_resolventTransform
     (rho : Measure ℝ) [IsFiniteMeasure rho] {z : ℂ} (hz : z.im ≠ 0) :
     ∫ t, nevanlinnaKernel z t ∂rho =
@@ -463,8 +468,9 @@ namespace MeasureTheory.Measure
 
 open TauCeti Filter Topology
 
-/-- **A finite measure is determined by its Nevanlinna integral.** Two finite measures on `ℝ`
-whose Nevanlinna kernels have the same integral at every point of the upper half-plane are equal. -/
+/-- *A finite measure is determined by its Nevanlinna integral.* Two finite measures on
+$`\mathbb{R}` whose Nevanlinna kernels have the same integral at every point of the upper half-plane
+are equal. -/
 theorem ext_of_integral_nevanlinnaKernel {rho rho' : Measure ℝ} [IsFiniteMeasure rho]
     [IsFiniteMeasure rho']
     (h : ∀ z ∈ UpperHalfPlane.upperHalfPlaneSet,

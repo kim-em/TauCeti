@@ -14,12 +14,15 @@ import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Polygon.LongTurn
 import TauCeti.Analysis.Normed.Module.FilledHull
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.TurningChain
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded Schwarz--Christoffel sides are supporting lines
 
 Under the classical convex-polygon hypotheses (strictly ordered prevertices, exponents in
-`(-1, 0)` and total exponent `-2`), the line through each bounded side of the Schwarz--Christoffel
+$`(-1, 0)` and total exponent $`-2`), the line through each bounded side of the Schwarz--Christoffel
 polygon supports the whole polygon: after rotating the side's direction to the positive real
 axis, every point of the polygon boundary lies on or above the rotated line through the side.
 
@@ -35,19 +38,19 @@ bounded side.
 
 ## Main results
 
-* `TauCeti.im_exp_neg_mul_sub_schwarzChristoffelVertex_nonneg_of_mem_boundary` -- the polygon
-  boundary lies on the interior side of the line through a bounded side.
-* `TauCeti.im_exp_neg_mul_sub_schwarzChristoffelVertex_pos_of_mem_interior_closedConvexHull` -- the
-  polygon interior lies strictly on the interior side of the line through a bounded side.
-* `TauCeti.im_exp_neg_mul_schwarzChristoffelPrimitive_sub_pos` -- every value of the primitive
-  lies strictly on the interior side of that line.
-* `TauCeti.disjoint_image_schwarzChristoffelPrimitive_edgeSet_castSucc_castSucc` -- the image of
-  the upper half-plane misses every bounded side.
+* {forward}`TauCeti.im_exp_neg_mul_sub_schwarzChristoffelVertex_nonneg_of_mem_boundary` -- the
+  polygon boundary lies on the interior side of the line through a bounded side.
+* {forward}`TauCeti.im_exp_neg_mul_sub_schwarzChristoffelVertex_pos_of_mem_interior_closedConvexHull`
+  -- the polygon interior lies strictly on the interior side of the line through a bounded side.
+* {forward}`TauCeti.im_exp_neg_mul_schwarzChristoffelPrimitive_sub_pos` -- every value of the
+  primitive lies strictly on the interior side of that line.
+* {forward}`TauCeti.disjoint_image_schwarzChristoffelPrimitive_edgeSet_castSucc_castSucc` -- the
+  image of the upper half-plane misses every bounded side.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -61,16 +64,17 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- A closed half-plane `{z | 0 ≤ (u * (z - w)).im}` is convex. -/
+/-- A closed half-plane {lean}`{z | 0 ≤ (u * (z - w)).im}` is convex. -/
 private lemma convex_setOf_im_mul_sub_nonneg (u w : ℂ) :
     Convex ℝ {z : ℂ | 0 ≤ (u * (z - w)).im} := by
   simpa only [LinearMap.comp_apply, LinearMap.mulLeft_apply, Complex.imLm_coe, mul_sub,
     sub_im, sub_nonneg] using
     convex_halfSpace_ge (Complex.imLm.comp (LinearMap.mulLeft ℝ u)).isLinear (u * w).im
 
-/-- **The edge angles, indexed by naturals, turn monotonically from above `-2π` up to `0`.**
-For any `φ : ℕ → ℝ` agreeing with `k ↦ schwarzChristoffelEdgeAngle a e (a k)` on `Fin (n + 1)`,
-the sequence is monotone on `0 ≤ l ≤ m ≤ n`, bounded below by `-2π`, and vanishes at `n`. -/
+/-- *The edge angles, indexed by naturals, turn monotonically from above $`-2\pi` up to $`0`.* For
+any $`\varphi : \mathbb{N} \to \mathbb{R}` agreeing with
+{lean}`fun k ↦ schwarzChristoffelEdgeAngle a e (a k)` on {lean}`Fin (n + 1)`, the sequence is
+monotone on $`0 \le l \le m \le n`, bounded below by $`-2\pi`, and vanishes at {lean}`n`. -/
 private theorem schwarzChristoffelEdgeAngle_natIndexed_turning (a e : Fin (n + 1) → ℝ)
     (ha : StrictMono a) (he : ∀ k, e k < 0) (hsum : ∑ k, e k = -2)
     (φ : ℕ → ℝ) (hφ : ∀ k : Fin (n + 1), φ k = schwarzChristoffelEdgeAngle a e (a k)) :
@@ -87,9 +91,9 @@ private theorem schwarzChristoffelEdgeAngle_natIndexed_turning (a e : Fin (n + 1
       schwarzChristoffelEdgeAngle_eq_zero_of_last_le a e ha.monotone (le_refl (a (Fin.last n)))
     simpa only [← hφ, Fin.val_last] using this
 
-/-- **The finite vertices and the vertex at infinity lie on the interior side of each bounded
-side.**  Under the classical convex-polygon hypotheses, rotate the direction of the bounded side
-from vertex `i` to vertex `i + 1` to the positive real axis; then no vertex lies below the
+/-- *The finite vertices and the vertex at infinity lie on the interior side of each bounded
+side.*  Under the classical convex-polygon hypotheses, rotate the direction of the bounded side
+from vertex {lean}`i` to vertex $`i + 1` to the positive real axis; then no vertex lies below the
 rotated side. -/
 private lemma im_exp_neg_mul_sub_schwarzChristoffelVertex_nonneg (a e : Fin (n + 1) → ℝ)
     (z₀ : UpperHalfPlane) (ha : StrictMono a) (he : ∀ k, e k ∈ Ioo (-1 : ℝ) 0)
@@ -149,9 +153,9 @@ private lemma im_exp_neg_mul_sub_schwarzChristoffelVertex_nonneg (a e : Fin (n +
   refine ⟨fun k ↦ ?_, hinf⟩
   simpa only [H, hV] using hvert k (Nat.lt_succ_iff.mp k.isLt)
 
-/-- **The Schwarz--Christoffel polygon lies on the interior side of each bounded side.**  Under
-the classical convex-polygon hypotheses, rotate the direction of the bounded side from vertex `i`
-to vertex `i + 1` to the positive real axis.  Then every point of the polygon boundary lies on or
+/-- *The Schwarz--Christoffel polygon lies on the interior side of each bounded side.* Under the
+classical convex-polygon hypotheses, rotate the direction of the bounded side from vertex {lean}`i`
+to vertex $`i + 1` to the positive real axis. Then every point of the polygon boundary lies on or
 above the rotated line through that side. -/
 theorem im_exp_neg_mul_sub_schwarzChristoffelVertex_nonneg_of_mem_boundary
     (a e : Fin (n + 1) → ℝ) (z₀ : UpperHalfPlane) (ha : StrictMono a)
@@ -170,9 +174,9 @@ theorem im_exp_neg_mul_sub_schwarzChristoffelVertex_nonneg_of_mem_boundary
   · exact hconv.segment_subset (hvert _) hinf hz
   · exact hconv.segment_subset hinf (hvert _) hz
 
-/-- **The convex Schwarz--Christoffel polygon interior lies strictly on the interior side of each
-bounded side.**  Rotate the bounded side from vertex `i` to vertex `i + 1` to the positive real
-axis.  Every point in the interior of the closed convex hull of the polygon boundary then has
+/-- *The convex Schwarz--Christoffel polygon interior lies strictly on the interior side of each
+bounded side.* Rotate the bounded side from vertex {lean}`i` to vertex $`i + 1` to the positive real
+axis. Every point in the interior of the closed convex hull of the polygon boundary then has
 strictly positive imaginary part relative to the rotated supporting line. -/
 theorem im_exp_neg_mul_sub_schwarzChristoffelVertex_pos_of_mem_interior_closedConvexHull
     (a e : Fin (n + 1) → ℝ) (z₀ : UpperHalfPlane) (ha : StrictMono a)
@@ -196,9 +200,9 @@ theorem im_exp_neg_mul_sub_schwarzChristoffelVertex_pos_of_mem_interior_closedCo
   rw [← g.preimage_interior, interior_setOfPred_le_im] at hmem
   simpa only [mem_preimage, hg, mem_ofPred_eq] using hmem
 
-/-- **The Schwarz--Christoffel image lies strictly on the interior side of each bounded side.**
-Under the classical convex-polygon hypotheses, rotate the direction of the bounded side from
-vertex `i` to vertex `i + 1` to the positive real axis.  Then every value of the primitive on the
+/-- *The Schwarz--Christoffel image lies strictly on the interior side of each bounded side.* Under
+the classical convex-polygon hypotheses, rotate the direction of the bounded side from vertex
+{lean}`i` to vertex $`i + 1` to the positive real axis. Then every value of the primitive on the
 upper half-plane lies strictly above the rotated line through that side. -/
 theorem im_exp_neg_mul_schwarzChristoffelPrimitive_sub_pos
     (a e : Fin (n + 1) → ℝ) (z₀ : UpperHalfPlane) (ha : StrictMono a)
@@ -214,7 +218,7 @@ theorem im_exp_neg_mul_schwarzChristoffelPrimitive_sub_pos
   exact image_schwarzChristoffelPrimitive_subset_interior_closedConvexHull
     a e z₀ hfinite hinfty (mem_image_of_mem _ hz)
 
-/-- **The convex Schwarz--Christoffel polygon interior misses each bounded side.**  Here the
+/-- *The convex Schwarz--Christoffel polygon interior misses each bounded side.*  Here the
 polygon interior is represented by the interior of the closed convex hull of its boundary. -/
 theorem disjoint_interior_closedConvexHull_schwarzChristoffelPolygon_edgeSet_castSucc_castSucc
     (a e : Fin (n + 1) → ℝ) (z₀ : UpperHalfPlane) (ha : StrictMono a)
@@ -239,9 +243,9 @@ theorem disjoint_interior_closedConvexHull_schwarzChristoffelPolygon_edgeSet_cas
     (im_exp_neg_mul_sub_schwarzChristoffelVertex_pos_of_mem_interior_closedConvexHull
       a e z₀ ha he hsum i hz)
 
-/-- **The Schwarz--Christoffel image misses every bounded side.**  Under the classical
+/-- *The Schwarz--Christoffel image misses every bounded side.*  Under the classical
 convex-polygon hypotheses, the image of the upper half-plane under the primitive is disjoint from
-the bounded side from vertex `i` to vertex `i + 1`. -/
+the bounded side from vertex {lean}`i` to vertex $`i + 1`. -/
 theorem disjoint_image_schwarzChristoffelPrimitive_edgeSet_castSucc_castSucc
     (a e : Fin (n + 1) → ℝ) (z₀ : UpperHalfPlane) (ha : StrictMono a)
     (he : ∀ k, e k ∈ Ioo (-1 : ℝ) 0) (hsum : ∑ k, e k = -2) (i : Fin n) :

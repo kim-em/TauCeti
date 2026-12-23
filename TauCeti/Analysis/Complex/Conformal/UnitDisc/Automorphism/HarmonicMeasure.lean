@@ -10,26 +10,29 @@ public import TauCeti.Analysis.Complex.Poisson.HarmonicMeasure
 import TauCeti.Analysis.Bochner.Herglotz
 import Mathlib.Analysis.Calculus.FDeriv.Pow
 
+set_option doc.verso true
+
 /-!
 # Naturality of disc harmonic measure
 
-Every native holomorphic disc automorphism sends harmonic measure at an interior point to
-harmonic measure at its image, using the existing action on `Circle`. Together with conjugation,
-this gives the Poisson integral formula in both orientations, including both orders of
-composition with conjugation. The change of variables is a measure identity, so the integral
-formulas hold for arbitrary boundary data in a real normed space. In particular they apply to
-every continuous complex-valued boundary function, keeping the same function on both sides.
+Every native holomorphic disc automorphism sends harmonic measure at an interior point to harmonic
+measure at its image, using the existing action on {name}`Circle`. Together with conjugation, this
+gives the Poisson integral formula in both orientations, including both orders of composition with
+conjugation. The change of variables is a measure identity, so the integral formulas hold for
+arbitrary boundary data in a real normed space. In particular they apply to every continuous
+complex-valued boundary function, keeping the same function on both sides.
 
-The moment-testing argument for naturality is from
-`harmonicMeasureAvg_naturality_pow` and `harmonicMeasureAvg_naturality` in
+The moment-testing argument for naturality is from the source's power-moment naturality lemma and
+the source's naturality lemma for the harmonic measure average in
 [DouadyEarle/Basic.lean](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/LiZhongQC/DouadyEarle/Basic.lean),
-with [source provenance](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/LiZhongQC/PROVENANCE_EXTENSION.md).
+with [source
+provenance](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/LiZhongQC/PROVENANCE_EXTENSION.md).
 
-The source is distributed in Wu Xiaobin's
-[Li-Zhong-QC-formalization archive](https://github.com/xiaodaonaoyangyang-prog/Li-Zhong-QC-formalization/tree/1c0d5473c020b66ed5106331a38a61536760b9b2)
-with the notice `Copyright 2026 Wu Xiaobin`, under the Apache License, Version 2.0 (Apache-2.0).
-Its complete text is available in the fixed
-[archive license](https://github.com/xiaodaonaoyangyang-prog/Li-Zhong-QC-formalization/blob/1c0d5473c020b66ed5106331a38a61536760b9b2/LICENSE).
+The source is distributed in Wu Xiaobin's [Li-Zhong-QC-formalization
+archive](https://github.com/xiaodaonaoyangyang-prog/Li-Zhong-QC-formalization/tree/1c0d5473c020b66ed5106331a38a61536760b9b2)
+with the notice "Copyright 2026 Wu Xiaobin", under the Apache License, Version 2.0 (Apache-2.0). Its
+complete text is available in the fixed [archive
+license](https://github.com/xiaodaonaoyangyang-prog/Li-Zhong-QC-formalization/blob/1c0d5473c020b66ed5106331a38a61536760b9b2/LICENSE).
 -/
 
 public section

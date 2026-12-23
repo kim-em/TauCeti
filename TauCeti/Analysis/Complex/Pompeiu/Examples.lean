@@ -9,41 +9,51 @@ public import TauCeti.Analysis.Complex.Pompeiu.Basic
 public import TauCeti.Analysis.Complex.Pompeiu.Laplacian
 import TauCeti.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalisation checks for the Cauchy transform and divergence-form Laplace regularity
 
-`TauCeti.cauchyTransform f w = π⁻¹ ∫ (w - z)⁻¹ • f z` is normalised to invert
-`\bar∂ = (∂ₛ + i ∂ₜ) / 2`. The Cauchy–Pompeiu formula of `Pompeiu/Basic.lean` is instead written
-with the constant `(2π)⁻¹` and the operator `D = ∂ₛ + i ∂ₜ = 2 \bar∂`. The identities comparing
-the two normalisations, `TauCeti.fderiv_apply_one_add_I_smul_fderiv_apply_I` and
-`TauCeti.two_pi_inv_smul_integral_sub_inv_smul_fderiv_apply_one_add_I_smul_apply_I_eq`, and those
-for the transposed kernel `(z - w)⁻¹`, live beside the underlying APIs. This file checks the
-consequences.
+$`\operatorname{cauchyTransform}(f, w) = \pi^{-1} \int (w - z)^{-1} f(z)`
+({name}`TauCeti.cauchyTransform`) is normalised to invert
+$`\bar\partial = (\partial_s + i \partial_t) / 2`. The Cauchy–Pompeiu formula of
+{module}`TauCeti.Analysis.Complex.Pompeiu.Basic` is instead written with the constant $`(2\pi)^{-1}`
+and the operator $`D = \partial_s + i \partial_t = 2 \bar\partial`. The identities comparing the two
+normalisations, {name}`TauCeti.fderiv_apply_one_add_I_smul_fderiv_apply_I` and
+{name}`TauCeti.two_pi_inv_smul_integral_sub_inv_smul_fderiv_apply_one_add_I_smul_apply_I_eq`, and
+those for the transposed kernel $`(z - w)^{-1}`, live beside the underlying APIs. This file checks
+the consequences.
 
-* The doubled operator: on compactly supported `C¹` maps the transform of `D u = 2 \bar∂ u` is
-  `2 u`, so the transform inverts `D` only up to the factor `2` absorbed by `(2π)⁻¹`.
-* The transposed kernel is not a right inverse of `\bar∂`, as witnessed by a smooth bump function.
+* The doubled operator: on compactly supported $`C^1` maps the transform of
+  $`D u = 2 \bar\partial u` is $`2 u`, so the transform inverts $`D` only up to the factor $`2`
+  absorbed by $`(2\pi)^{-1}`.
+* The transposed kernel is not a right inverse of $`\bar\partial`, as witnessed by a smooth bump
+  function.
 
-Divergence-form Laplace regularity solves `Δξ = ∂ₛf + ∂ₜg` for real data `f, g` through the
-Cauchy transform: with `h = f + i g`, the candidate solution is `ξ₀ = ½ Re (T h)`, and
-`Δ (½ Re T h) = ∂ₛf + ∂ₜg` for compactly supported `C²` data
-(`ContDiff.laplacian_half_re_cauchyTransform`). This file also checks that the factor `½` is
-needed: the plausible variant `Re T h` has Laplacian `2 (∂ₛf + ∂ₜg)`
-(`ContDiff.laplacian_re_cauchyTransform`), which differs from the right-hand side for a bump
-function.
+Divergence-form Laplace regularity solves $`\Delta\xi = \partial_s f + \partial_t g` for real data
+$`f, g` through the Cauchy transform: with $`h = f + i g`, the candidate solution is
+$`\xi_0 = \frac{1}{2} \operatorname{Re}(T(h))`, and
+$`\Delta(\frac{1}{2} \operatorname{Re}(T(h))) = \partial_s f + \partial_t g` for compactly supported
+$`C^2` data ({name}`ContDiff.laplacian_half_re_cauchyTransform`). This file also checks that the
+factor $`\frac{1}{2}` is needed: the plausible variant $`\operatorname{Re}(T, h)` has Laplacian
+$`2 (\partial_s f + \partial_t g)` ({name}`ContDiff.laplacian_re_cauchyTransform`), which differs
+from the right-hand side for a bump function.
 
-The exponent bookkeeping on `log ‖z‖` is checked in `TauCeti.Analysis.Sobolev.Local.Examples`.
+The exponent bookkeeping on $`\log \|z\|` is checked in
+{module -checked}`TauCeti.Analysis.Sobolev.Local.Examples`.
 
 ## Main results
 
-* `TauCeti.exists_conjWirtingerDeriv_pi_inv_smul_integral_swap_sub_inv_smul_ne`: the transposed
-  kernel is not a right inverse of `\bar∂`.
-* `TauCeti.exists_laplacian_re_cauchyTransform_ne`: the factor `½` cannot be dropped.
+* {forward}`TauCeti.exists_conjWirtingerDeriv_pi_inv_smul_integral_swap_sub_inv_smul_ne`: the
+  transposed kernel is not a right inverse of $`\bar\partial`.
+* {forward}`TauCeti.exists_laplacian_re_cauchyTransform_ne`: the factor $`\frac{1}{2}` cannot be
+  dropped.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4.
 -/
 
@@ -63,9 +73,9 @@ example [CompleteSpace F] {u : ℂ → F} (hc : HasCompactSupport u) (hu : ContD
     cauchyTransform ((2 : ℂ) • fun z ↦ conjWirtingerDeriv u z 1) = (2 : ℂ) • u := by
   rw [cauchyTransform_smul, funext (hc.cauchyTransform_conjWirtingerDeriv hu)]
 
-/-- **The transposed kernel is not a right inverse of `\bar∂`.** There is a smooth compactly
-supported `f : ℂ → ℂ`, a bump function equal to `1` at the origin, for which `\bar∂` of
-`π⁻¹ ∫ (z - w)⁻¹ • f z` differs from `f` at the origin. -/
+/-- *The transposed kernel is not a right inverse of $`\bar\partial`.* There is a smooth compactly
+supported $`f : \mathbb{C} \to \mathbb{C}`, a bump function equal to $`1` at the origin, for which
+$`\bar\partial` of $`\pi^{-1} \int (z - w)^{-1} f(z)` differs from $`f` at the origin. -/
 theorem exists_conjWirtingerDeriv_pi_inv_smul_integral_swap_sub_inv_smul_ne :
     ∃ f : ℂ → ℂ, HasCompactSupport f ∧ ContDiff ℝ ∞ f ∧
       conjWirtingerDeriv (fun w ↦ (Real.pi : ℂ)⁻¹ • ∫ z, (z - w)⁻¹ • f z) 0 1 ≠ f 0 := by
@@ -79,8 +89,9 @@ theorem exists_conjWirtingerDeriv_pi_inv_smul_integral_swap_sub_inv_smul_ne :
   simp only [h0]
   norm_num
 
-/-- **The factor `½` in the solution formula is needed.** There are real compactly supported
-`C²` data for which `Re (T h)` does not solve `Δξ = ∂ₛf + ∂ₜg`. -/
+/-- *The factor $`\frac{1}{2}` in the solution formula is needed.* There are real compactly
+supported $`C^2` data for which $`\operatorname{Re}(T(h))` does not solve
+$`\Delta\xi = \partial_s f + \partial_t g`. -/
 theorem exists_laplacian_re_cauchyTransform_ne :
     ∃ f g : ℂ → ℝ, ContDiff ℝ 2 f ∧ ContDiff ℝ 2 g ∧ HasCompactSupport f ∧
       HasCompactSupport g ∧ ∃ w,

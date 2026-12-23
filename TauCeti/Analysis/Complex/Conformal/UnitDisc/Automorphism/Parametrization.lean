@@ -7,63 +7,71 @@ module
 
 public import TauCeti.Analysis.Complex.Conformal.UnitDisc.Automorphism.Group
 public import Mathlib.GroupTheory.Perm.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The standard parametrisation of `Aut(𝔻)` is a bijection
+# The standard parametrisation of $`\operatorname{Aut}(\mathbb{D})` is a bijection
 
-`Conformal/UnitDisc/Automorphism/Group.lean` identifies the automorphism group of the open unit
-disc with the standard family: `TauCeti.coe_unitDiscAut` exhibits `Aut(𝔻)` as the *range* of
+{module}`TauCeti.Analysis.Complex.Conformal.UnitDisc.Automorphism.Group` identifies the automorphism
+group of the open unit disc with the standard family: {name}`TauCeti.coe_unitDiscAut` exhibits
+$`\operatorname{Aut}(\mathbb{D})` as the _range_ of
 
-`(u, a) ↦ (z ↦ u * (z - a) / (1 - conj a * z))`,
+$`(u, a) \mapsto (z \mapsto u (z - a) / (1 - \operatorname{conj}(a) z))`,
 
-a map `Circle × 𝔻 → Equiv.Perm 𝔻`.  This file shows that map is *injective*, so that the
-description `Aut(𝔻) = {e^{iθ}(z−a)/(1−āz)}` is a genuine parametrisation: the rotation `u` and the
-centre `a` are uniquely determined by the automorphism, not merely available for it.
+a map {forward_lean}`Circle × 𝔻 → Equiv.Perm 𝔻`. This file shows that map is _injective_, so that
+the description $`\operatorname{Aut}(\mathbb{D}) = \{e^{i\theta}(z-a)/(1-\bar{a}z)\}` is a genuine
+parametrisation: the rotation $`u` and the centre $`a` are uniquely determined by the automorphism,
+not merely available for it.
 
 ## Why uniqueness is a separate matter
 
-Surjectivity onto `Aut(𝔻)` is the Schwarz-lemma classification.  Injectivity
-is elementary, but it is not formal: the family is indexed by two parameters and *a priori* nothing
-prevents different pairs from naming the same map — a family of Möbius maps of `ℂ` written in
-homogeneous coordinates is a genuine example of a parametrisation that is not injective.  What
+Surjectivity onto $`\operatorname{Aut}(\mathbb{D})` is the Schwarz-lemma classification. Injectivity
+is elementary, but it is not formal: the family is indexed by two parameters and _a priori_ nothing
+prevents different pairs from naming the same map — a family of Möbius maps of $`\mathbb{C}` written
+in homogeneous coordinates is a genuine example of a parametrisation that is not injective. What
 makes this one injective is that the two parameters can be read off geometrically: the centre is
-`a = e⁻¹ 0`, and once the centre is known the rotation is recovered by the circle acting freely on
-the nonzero points of the disc.  The second half is exactly the faithfulness of the `Circle` action
-on `Complex.UnitDisc`, which is `TauCeti.instFaithfulSMulCircleUnitDisc` in
-`Analysis/Complex/UnitDisc/Basic.lean`.
+$`a = e^{-1} 0`, and once the centre is known the rotation is recovered by the circle acting freely
+on the nonzero points of the disc. The second half is exactly the faithfulness of the {name}`Circle`
+action on {name}`Complex.UnitDisc`, which is the faithfulness instance
+{lean}`FaithfulSMul Circle Complex.UnitDisc` in {module}`Mathlib.Analysis.Complex.UnitDisc.Basic`.
 
 ## Main results
 
-* `TauCeti.unitDiscStandardAutomorphismEquiv_eq_iff` and
-  `TauCeti.unitDiscStandardAutomorphismEquiv_injective` — the parameters of a standard automorphism
-  are unique, and `TauCeti.existsUnique_eq_unitDiscStandardAutomorphismEquiv` records the
-  classification and this uniqueness together as an `∃!`.
-* `TauCeti.unitDiscAutEquivProd` — the resulting bijection `Aut(𝔻) ≃ Circle × 𝔻`, with
-  `TauCeti.unitDiscAutEquivProd_apply_snd` naming the centre coordinate as `e⁻¹ 0`, and
-  `TauCeti.unitDiscAutEquivProd_symm_smul` evaluating the action of the automorphism with given
-  parameters and `TauCeti.unitDiscAutEquivProd_symm_smul_snd` sending its centre back to `0`;
-  `TauCeti.unitDiscAut_smul_eq_unitDiscStandardAutomorphismEquiv` evaluates the action of an
-  automorphism through its standard form.
-* `TauCeti.eq_one_of_mem_unitDiscAut_of_isFixedPt` — a holomorphic automorphism of the disc with
-  two distinct fixed points is the identity.  This is the rigidity statement uniqueness is usually
-  wanted for: it is what forces a normalisation at two points to determine a conformal map.
+* {forward}`TauCeti.unitDiscStandardAutomorphismEquiv_eq_iff` and
+  {forward}`TauCeti.unitDiscStandardAutomorphismEquiv_injective` — the parameters of a standard
+  automorphism are unique, and {forward}`TauCeti.existsUnique_eq_unitDiscStandardAutomorphismEquiv`
+  records the classification and this uniqueness together as an $`\exists!`.
+* {forward}`TauCeti.unitDiscAutEquivProd` — the resulting bijection
+  $`\operatorname{Aut}(\mathbb{D}) \simeq \operatorname{Circle} \times \mathbb{D}`, with
+  {forward}`TauCeti.unitDiscAutEquivProd_apply_snd` naming the centre coordinate as $`e^{-1} 0`, and
+  {forward}`TauCeti.unitDiscAutEquivProd_symm_smul` evaluating the action of the automorphism with
+  given parameters and {forward}`TauCeti.unitDiscAutEquivProd_symm_smul_snd` sending its centre back
+  to $`0`; {forward}`TauCeti.unitDiscAut_smul_eq_unitDiscStandardAutomorphismEquiv` evaluates the
+  action of an automorphism through its standard form.
+* {forward}`TauCeti.eq_one_of_mem_unitDiscAut_of_isFixedPt` — a holomorphic automorphism of the disc
+  with two distinct fixed points is the identity. This is the rigidity statement uniqueness is
+  usually wanted for: it is what forces a normalisation at two points to determine a conformal map.
 
-The group-level half — the rotation subgroup of `Aut(𝔻)` *is* the circle group, not just a
-quotient of it — needs no declaration: with faithfulness of the circle action available, Mathlib's
-Cayley-theorem construction `Equiv.Perm.subgroupOfMulAction Circle Complex.UnitDisc` already is an
-isomorphism onto `TauCeti.unitDiscRotation`, as recorded by the `example` below.
+The group-level half — the rotation subgroup of $`\operatorname{Aut}(\mathbb{D})` _is_ the circle
+group, not just a quotient of it — needs no declaration: with faithfulness of the circle action
+available, Mathlib's Cayley-theorem construction
+{lean}`Equiv.Perm.subgroupOfMulAction Circle Complex.UnitDisc` already is an isomorphism onto
+{name}`TauCeti.unitDiscRotation`, as recorded by the {lit}`example` below.
 
 ## Generality
 
-Everything here concerns `Aut(𝔻)` and is `ℂ`-scalar; the underlying facts about `Complex.UnitDisc`
-and its `Circle` action are stated at that generality in `Analysis/Complex/UnitDisc/Basic.lean`.
+Everything here concerns $`\operatorname{Aut}(\mathbb{D})` and is $`\mathbb{C}`-scalar; the
+underlying facts about {name}`Complex.UnitDisc` and its {name}`Circle` action are stated at that
+generality in {module}`Mathlib.Analysis.Complex.UnitDisc.Basic`.
 
-Together with `TauCeti.mem_unitDiscAut_iff`, this describes the disc automorphism group as
-`Aut(𝔻) = {e^{iθ}(z−a)/(1−āz)}`.
+Together with {name}`TauCeti.mem_unitDiscAut_iff`, this describes the disc automorphism group as
+$`\operatorname{Aut}(\mathbb{D}) = \{e^{i\theta}(z-a)/(1-\bar{a}z)\}`.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6 §2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6 §2.
 -/
 
 public section
@@ -84,16 +92,17 @@ noncomputable example : Circle ≃* unitDiscRotation :=
 
 variable {u v : Circle} {a b : Complex.UnitDisc}
 
-/-- **The centre of a standard automorphism is the preimage of the origin.** This is the geometric
-description of the parameter `a`; it is the half of the uniqueness that needs no computation.
+/-- *The centre of a standard automorphism is the preimage of the origin.* This is the geometric
+description of the parameter {lean}`a`; it is the half of the uniqueness that needs no computation.
 
-This is deliberately not a `simp` lemma: `TauCeti.unitDiscStandardAutomorphismEquiv_symm` already
-rewrites its left-hand side, and `simp` proves the result outright. -/
+This is deliberately not a {tactic}`simp` lemma:
+{name}`TauCeti.unitDiscStandardAutomorphismEquiv_symm` already rewrites its left-hand side, and
+{tactic}`simp` proves the result outright. -/
 theorem unitDiscStandardAutomorphismEquiv_symm_apply_zero (u : Circle) (a : Complex.UnitDisc) :
     (unitDiscStandardAutomorphismEquiv u a).symm 0 = a :=
   (Equiv.symm_apply_eq _).2 (unitDiscStandardAutomorphismEquiv_self u a).symm
 
-/-- **The parameters of a standard disc automorphism are unique.** Two standard automorphisms
+/-- *The parameters of a standard disc automorphism are unique.* Two standard automorphisms
 coincide exactly when their rotations and their centres do. -/
 theorem unitDiscStandardAutomorphismEquiv_eq_iff :
     unitDiscStandardAutomorphismEquiv u a = unitDiscStandardAutomorphismEquiv v b ↔
@@ -111,9 +120,10 @@ theorem unitDiscStandardAutomorphismEquiv_eq_iff :
   simp only [unitDiscStandardAutomorphismEquiv_apply, hmoe] at hval
   exact ⟨Complex.UnitDisc.circle_smul_left_injective hw hval, rfl⟩
 
-/-- **The standard parametrisation of `Aut(𝔻)` is injective**: distinct pairs `(u, a)` name
-distinct automorphisms.  With `TauCeti.coe_unitDiscAut`, which says the parametrisation has
-`Aut(𝔻)` as its range, this is the statement that `Circle × 𝔻` parametrises the group. -/
+/-- *The standard parametrisation of $`\operatorname{Aut}(\mathbb{D})` is injective*: distinct pairs
+$`(u, a)` name distinct automorphisms. With {name}`TauCeti.coe_unitDiscAut`, which says the
+parametrisation has $`\operatorname{Aut}(\mathbb{D})` as its range, this is the statement that
+{forward_lean}`Circle × 𝔻` parametrises the group. -/
 theorem unitDiscStandardAutomorphismEquiv_injective :
     Function.Injective fun p : Circle × Complex.UnitDisc =>
       unitDiscStandardAutomorphismEquiv p.1 p.2 := by
@@ -133,7 +143,7 @@ theorem unitDiscStandardAutomorphismEquiv_eq_one_iff :
   · rintro ⟨rfl, rfl⟩
     exact h1
 
-/-- **The classification of disc automorphisms, with uniqueness.** A holomorphic automorphism of
+/-- *The classification of disc automorphisms, with uniqueness.* A holomorphic automorphism of
 the disc is a standard automorphism for exactly one rotation and one centre. -/
 theorem existsUnique_eq_unitDiscStandardAutomorphismEquiv {e : Equiv.Perm Complex.UnitDisc}
     (he : e ∈ unitDiscAut) :
@@ -142,16 +152,17 @@ theorem existsUnique_eq_unitDiscStandardAutomorphismEquiv {e : Equiv.Perm Comple
   refine ⟨(u, a), rfl, fun q hq => ?_⟩
   exact (unitDiscStandardAutomorphismEquiv_injective hq).symm
 
-/-! ### The bijection `Aut(𝔻) ≃ Circle × 𝔻` -/
+/-! ### The bijection
+$`\operatorname{Aut}(\mathbb{D}) \simeq \operatorname{Circle} \times \mathbb{D}` -/
 
-/-- **`Aut(𝔻) ≃ Circle × 𝔻`.** The automorphism group of the unit disc is parametrised by a
-rotation and a centre, bijectively: the inverse map is `(u, a) ↦ (z ↦ u * (z - a) /
-(1 - conj a * z))`.
+/-- *$`\operatorname{Aut}(\mathbb{D}) \simeq \operatorname{Circle} \times \mathbb{D}`.* The
+automorphism group of the unit disc is parametrised by a rotation and a centre, bijectively: the
+inverse map is $`(u, a) \mapsto (z \mapsto u (z - a) / (1 - \operatorname{conj}(a) z))`.
 
-This is only a bijection of types, not a group isomorphism: the composition law on `Aut(𝔻)` does
-not become the product law on `Circle × 𝔻`, since already
-`TauCeti.unitDiscStandardAutomorphismEquiv_symm_eq` shows that inversion mixes the two
-coordinates. -/
+This is only a bijection of types, not a group isomorphism: the composition law on
+$`\operatorname{Aut}(\mathbb{D})` does not become the product law on {forward_lean}`Circle × 𝔻`,
+since already {name}`TauCeti.unitDiscStandardAutomorphismEquiv_symm_eq` shows that inversion mixes
+the two coordinates. -/
 noncomputable def unitDiscAutEquivProd : unitDiscAut ≃ Circle × Complex.UnitDisc :=
   (Equiv.ofBijective
     (fun p : Circle × Complex.UnitDisc =>
@@ -182,20 +193,20 @@ theorem unitDiscAutEquivProd_eq_iff {e : unitDiscAut} {p : Circle × Complex.Uni
   rw [← Equiv.eq_symm_apply, Subtype.ext_iff, coe_unitDiscAutEquivProd_symm_apply]
 
 /-- The action on the disc of an automorphism with standard form
-`z ↦ u (z - a) / (1 - conj a z)`. -/
+$`z \mapsto u (z - a) / (1 - \operatorname{conj}(a) z)`. -/
 theorem unitDiscAut_smul_eq_unitDiscStandardAutomorphismEquiv {e : unitDiscAut} {u : Circle}
     {a : Complex.UnitDisc}
     (he : (e : Equiv.Perm Complex.UnitDisc) = unitDiscStandardAutomorphismEquiv u a)
     (z : Complex.UnitDisc) : e • z = unitDiscStandardAutomorphismEquiv u a z := by
   rw [Subgroup.smul_def, Equiv.Perm.smul_def, he]
 
-/-- The action on the disc of the automorphism with parameters `p = (u, a)`. -/
+/-- The action on the disc of the automorphism with parameters $`p = (u, a)`. -/
 @[simp]
 theorem unitDiscAutEquivProd_symm_smul (p : Circle × Complex.UnitDisc) (z : Complex.UnitDisc) :
     unitDiscAutEquivProd.symm p • z = unitDiscStandardAutomorphismEquiv p.1 p.2 z :=
   unitDiscAut_smul_eq_unitDiscStandardAutomorphismEquiv (coe_unitDiscAutEquivProd_symm_apply p) z
 
-/-- The automorphism with parameters `p = (u, a)` sends its centre `a` to the origin. -/
+/-- The automorphism with parameters $`p = (u, a)` sends its centre $`a` to the origin. -/
 theorem unitDiscAutEquivProd_symm_smul_snd (p : Circle × Complex.UnitDisc) :
     unitDiscAutEquivProd.symm p • p.2 = 0 := by
   rw [unitDiscAutEquivProd_symm_smul, unitDiscStandardAutomorphismEquiv_self]
@@ -210,7 +221,7 @@ theorem unitDiscAutEquivProd_snd_eq_iff_smul_eq_zero (e : unitDiscAut)
 
 /-! ### Rigidity: two fixed points force the identity -/
 
-/-- **A holomorphic automorphism of the disc with two distinct fixed points is the identity.** -/
+/-- *A holomorphic automorphism of the disc with two distinct fixed points is the identity.* -/
 theorem eq_one_of_mem_unitDiscAut_of_isFixedPt {e : Equiv.Perm Complex.UnitDisc}
     (he : e ∈ unitDiscAut) {z w : Complex.UnitDisc} (hzw : z ≠ w)
     (hz : Function.IsFixedPt e z) (hw : Function.IsFixedPt e w) :

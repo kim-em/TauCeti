@@ -14,70 +14,74 @@ import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 -- Non-public: the fibre-sum bound is used only to spread integrability off the prevertices.
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The image of the Schwarz--Christoffel primitive and its boundary
 
-Let `F = schwarzChristoffelPrimitive a e z₀` and let `P` be the range of the compactified boundary
-map `schwarzChristoffelCompactifiedBoundary a e z₀`, the closed boundary path through all the
-finite vertices and the vertex at infinity.  For a monotone family of prevertices,
-`range_schwarzChristoffelCompactifiedBoundary` identifies `P` with the boundary of
-`schwarzChristoffelPolygon`.
+Let $`F = \operatorname{schwarzChristoffelPrimitive}(a, e, z_0)` and let $`P` be the range of the
+compactified boundary map $`\operatorname{schwarzChristoffelCompactifiedBoundary}(a, e, z_0)`, the
+closed boundary path through all the finite vertices and the vertex at infinity. For a monotone
+family of prevertices,
+{name (scope := "TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Polygon.Boundary")}`range_schwarzChristoffelCompactifiedBoundary`
+identifies $`P` with the boundary of $`\operatorname{schwarzChristoffelPolygon}`.
 
-This file locates the image `F '' upperHalfPlaneSet` relative to `P`, assuming only that every
-finite prevertex is integrable and that the total exponent is less than `-1`. These results do
-not assume simplicity of `P` or injectivity of `F`. The image is open because `F` has a
-nonvanishing derivative. It is bounded, and its closure is exactly the image together with `P`:
-every point of `P` is a boundary limit of `F`. Every limit of `F` from the upper half-plane is
-either an interior value, a finite boundary value or the vertex at infinity. Hence the frontier
-of the image is `P` minus the image.
+This file locates the image $`F(\operatorname{upperHalfPlaneSet})` relative to $`P`, assuming only
+that every finite prevertex is integrable and that the total exponent is less than $`-1`. These
+results do not assume simplicity of $`P` or injectivity of $`F`. The image is open because $`F` has
+a nonvanishing derivative. It is bounded, and its closure is exactly the image together with $`P`:
+every point of $`P` is a boundary limit of $`F`. Every limit of $`F` from the upper half-plane is
+either an interior value, a finite boundary value or the vertex at infinity. Hence the frontier of
+the image is $`P` minus the image.
 
-Two consequences describe the image by the components of the complement of `P`.  The image lies
-in `filledHull P`: it misses the unbounded complementary component.  And a complementary
-component that meets the image is contained in it.  Away from `P`, the image is therefore a union
-of bounded complementary components of `P`; identifying it with the inside of the polygon further
-requires knowing those components and showing that the image does not meet `P`.  In the same
-direction, a preconnected set avoiding `P` and containing the image is equal to the image.
+Two consequences describe the image by the components of the complement of $`P`. The image lies in
+$`\operatorname{filledHull}(P)`: it misses the unbounded complementary component. And a
+complementary component that meets the image is contained in it. Away from $`P`, the image is
+therefore a union of bounded complementary components of $`P`; identifying it with the inside of the
+polygon further requires knowing those components and showing that the image does not meet $`P`. In
+the same direction, a preconnected set avoiding $`P` and containing the image is equal to the image.
 
-The primitive is also proper over the complement of `P`: the points of the upper half-plane that
-it sends into a closed set avoiding `P` form a compact set.  Near the real axis and near infinity
-the primitive is close to its boundary values, which all lie on `P`.
+The primitive is also proper over the complement of $`P`: the points of the upper half-plane that
+it sends into a closed set avoiding $`P` form a compact set.  Near the real axis and near infinity
+the primitive is close to its boundary values, which all lie on $`P`.
 
 The continuous extension to the closed upper half-plane and convergence to the vertex at infinity
 are also available separately. They control preimages near a specified boundary value.
 
 ## Main results
 
-* `TauCeti.isOpen_image_schwarzChristoffelPrimitive` -- the primitive maps open subsets of the
-  upper half-plane to open sets.
-* `TauCeti.isBounded_image_schwarzChristoffelPrimitive` -- the image of the upper half-plane is
-  bounded.
-* `TauCeti.closure_image_schwarzChristoffelPrimitive` -- its closure is the image together with
-  the compactified boundary path.
-* `TauCeti.continuousOn_extendFrom_schwarzChristoffelPrimitive` -- the extension is continuous on
-  the closed upper half-plane.
-* `TauCeti.exists_forall_dist_schwarzChristoffelPrimitive_le` -- the primitive approaches its
-  vertex at infinity uniformly outside a large ball.
-* `TauCeti.frontier_image_schwarzChristoffelPrimitive` -- its frontier is the part of the
+* {forward}`TauCeti.isOpen_image_schwarzChristoffelPrimitive` -- the primitive maps open subsets of
+  the upper half-plane to open sets.
+* {forward}`TauCeti.isBounded_image_schwarzChristoffelPrimitive` -- the image of the upper
+  half-plane is bounded.
+* {forward}`TauCeti.closure_image_schwarzChristoffelPrimitive` -- its closure is the image together
+  with the compactified boundary path.
+* {forward}`TauCeti.continuousOn_extendFrom_schwarzChristoffelPrimitive` -- the extension is
+  continuous on the closed upper half-plane.
+* {forward}`TauCeti.exists_forall_dist_schwarzChristoffelPrimitive_le` -- the primitive approaches
+  its vertex at infinity uniformly outside a large ball.
+* {forward}`TauCeti.frontier_image_schwarzChristoffelPrimitive` -- its frontier is the part of the
   boundary path outside the image.
-* `TauCeti.image_schwarzChristoffelPrimitive_subset_filledHull` -- the image lies in the filled
-  hull of the boundary path.
-* `TauCeti.image_schwarzChristoffelPrimitive_subset_interior_closedConvexHull` -- the image lies
-  in the interior of the closed convex hull of the boundary path.
-* `TauCeti.connectedComponentIn_subset_image_schwarzChristoffelPrimitive` -- a complementary
-  component of the boundary path meeting the image lies in the image.
-* `TauCeti.image_schwarzChristoffelPrimitive_eq_of_subset` -- a preconnected set avoiding the
-  boundary path and containing the image is the image.
-* `TauCeti.isClosed_upperHalfPlaneSet_inter_preimage_schwarzChristoffelPrimitive` -- under
+* {forward}`TauCeti.image_schwarzChristoffelPrimitive_subset_filledHull` -- the image lies in the
+  filled hull of the boundary path.
+* {forward}`TauCeti.image_schwarzChristoffelPrimitive_subset_interior_closedConvexHull` -- the image
+  lies in the interior of the closed convex hull of the boundary path.
+* {forward}`TauCeti.connectedComponentIn_subset_image_schwarzChristoffelPrimitive` -- a
+  complementary component of the boundary path meeting the image lies in the image.
+* {forward}`TauCeti.image_schwarzChristoffelPrimitive_eq_of_subset` -- a preconnected set avoiding
+  the boundary path and containing the image is the image.
+* {forward}`TauCeti.isClosed_upperHalfPlaneSet_inter_preimage_schwarzChristoffelPrimitive` -- under
   integrability at the finite prevertices alone, the preimage of a closed set avoiding the
-  boundary values on `ℝ` is closed.
-* `TauCeti.isCompact_upperHalfPlaneSet_inter_preimage_schwarzChristoffelPrimitive` -- the
+  boundary values on $`\mathbb{R}` is closed.
+* {forward}`TauCeti.isCompact_upperHalfPlaneSet_inter_preimage_schwarzChristoffelPrimitive` -- the
   preimage of a closed set avoiding the boundary path is compact.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -91,7 +95,7 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **The Schwarz--Christoffel primitive is an open map on the upper half-plane.**  Its derivative
+/-- *The Schwarz--Christoffel primitive is an open map on the upper half-plane.*  Its derivative
 is the integrand, which never vanishes there, so the inverse function theorem makes the image of
 every neighbourhood a neighbourhood. -/
 theorem isOpen_image_schwarzChristoffelPrimitive (a e : ι → ℝ) (z₀ : UpperHalfPlane)
@@ -115,7 +119,7 @@ private theorem ofReal_re_eq_of_mem_closure_of_notMem {z : ℂ} (hz : z ∈ clos
   have him : z.im = 0 := le_antisymm (not_lt.mp hzH) hz
   exact Complex.ext (by simp) (by simp [him])
 
-/-- The `extendFrom` extension of the primitive to the closed upper half-plane is continuous
+/-- The {name}`extendFrom` extension of the primitive to the closed upper half-plane is continuous
 there, under integrability at every finite prevertex. -/
 theorem continuousOn_extendFrom_schwarzChristoffelPrimitive (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) (hfinite : ∀ j, -1 < ∑ i with a i = a j, e i) :
@@ -181,8 +185,8 @@ private theorem exists_image_schwarzChristoffelPrimitive_subset (a e : ι → �
   · refine Or.inl ⟨z, ⟨subset_closure hz, mem_closedBall_zero_iff.mpr (not_le.mp hzR).le⟩, ?_⟩
     exact extendFrom_extends (differentiableOn_schwarzChristoffelPrimitive a e z₀).continuousOn z hz
 
-/-- **The image of the Schwarz--Christoffel primitive is bounded** when every finite prevertex is
-integrable and the total exponent is less than `-1`. -/
+/-- *The image of the Schwarz--Christoffel primitive is bounded* when every finite prevertex is
+integrable and the total exponent is less than $`-1`. -/
 theorem isBounded_image_schwarzChristoffelPrimitive (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     (hfinite : ∀ j, -1 < ∑ i with a i = a j, e i) (hinfty : ∑ i, e i < -1) :
     IsBounded (schwarzChristoffelPrimitive a e z₀ '' upperHalfPlaneSet) := by
@@ -192,7 +196,7 @@ theorem isBounded_image_schwarzChristoffelPrimitive (a e : ι → ℝ) (z₀ : U
   exact (hK.image_of_continuousOn
     ((continuousOn_extendFrom_schwarzChristoffelPrimitive a e z₀ hfinite).mono hKH)).isBounded
 
-/-- **The closure of the image of the Schwarz--Christoffel primitive** is the image together with
+/-- *The closure of the image of the Schwarz--Christoffel primitive* is the image together with
 the compactified boundary path.  Every point of the path is a limit of the primitive from the
 upper half-plane, and conversely every limit point of the image outside it lies on the path. -/
 theorem closure_image_schwarzChristoffelPrimitive (a e : ι → ℝ) (z₀ : UpperHalfPlane)
@@ -232,7 +236,7 @@ theorem closure_image_schwarzChristoffelPrimitive (a e : ι → ℝ) (z₀ : Upp
           (forall_sum_filter_eq_of_forall_apply neg_one_lt_zero hfinite x))
         (eventually_mem_nhdsWithin.mono fun z hz => mem_image_of_mem F hz)
 
-/-- **The frontier of the image of the Schwarz--Christoffel primitive** is the part of the
+/-- *The frontier of the image of the Schwarz--Christoffel primitive* is the part of the
 compactified boundary path that the image does not cover. -/
 theorem frontier_image_schwarzChristoffelPrimitive (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     (hfinite : ∀ j, -1 < ∑ i with a i = a j, e i) (hinfty : ∑ i, e i < -1) :
@@ -244,8 +248,8 @@ theorem frontier_image_schwarzChristoffelPrimitive (a e : ι → ℝ) (z₀ : Up
   rw [frontier, closure_image_schwarzChristoffelPrimitive a e z₀ hfinite hinfty,
     hopen.interior_eq, union_sdiff_left]
 
-/-- **The image of the Schwarz--Christoffel primitive misses the unbounded complementary component
-of its boundary path**: it lies in the filled hull of that path. -/
+/-- *The image of the Schwarz--Christoffel primitive misses the unbounded complementary component
+of its boundary path*: it lies in the filled hull of that path. -/
 theorem image_schwarzChristoffelPrimitive_subset_filledHull (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     (hfinite : ∀ j, -1 < ∑ i with a i = a j, e i) (hinfty : ∑ i, e i < -1) :
     schwarzChristoffelPrimitive a e z₀ '' upperHalfPlaneSet ⊆
@@ -255,8 +259,8 @@ theorem image_schwarzChristoffelPrimitive_subset_filledHull (a e : ι → ℝ) (
   rw [frontier_image_schwarzChristoffelPrimitive a e z₀ hfinite hinfty]
   exact sdiff_subset
 
-/-- **The image of the Schwarz--Christoffel primitive lies in the interior of the closed convex
-hull of its compactified boundary path.** The filled hull of a nonempty set lies in its closed
+/-- *The image of the Schwarz--Christoffel primitive lies in the interior of the closed convex
+hull of its compactified boundary path.* The filled hull of a nonempty set lies in its closed
 convex hull. Since the primitive has open image, that containment automatically improves to
 containment in the interior. -/
 theorem image_schwarzChristoffelPrimitive_subset_interior_closedConvexHull
@@ -272,7 +276,7 @@ theorem image_schwarzChristoffelPrimitive_subset_interior_closedConvexHull
   exact (image_schwarzChristoffelPrimitive_subset_filledHull a e z₀ hfinite hinfty).trans
     (filledHull_subset_closedConvexHull hP)
 
-/-- **A complementary component of the boundary path that meets the image lies in the image.**
+/-- *A complementary component of the boundary path that meets the image lies in the image.*
 The component is preconnected and avoids the path, which contains the frontier of the open
 image. -/
 theorem connectedComponentIn_subset_image_schwarzChristoffelPrimitive (a e : ι → ℝ)
@@ -289,7 +293,7 @@ theorem connectedComponentIn_subset_image_schwarzChristoffelPrimitive (a e : ι 
   exact hz.resolve_right (connectedComponentIn_subset _ _ hzC)
 
 
-/-- **A preconnected set avoiding the boundary path and containing the image is the image.** -/
+/-- *A preconnected set avoiding the boundary path and containing the image is the image.* -/
 theorem image_schwarzChristoffelPrimitive_eq_of_subset (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     (hfinite : ∀ j, -1 < ∑ i with a i = a j, e i) (hinfty : ∑ i, e i < -1) {W : Set ℂ}
     (hW : IsPreconnected W)
@@ -304,9 +308,10 @@ theorem image_schwarzChristoffelPrimitive_eq_of_subset (a e : ι → ℝ) (z₀ 
   · rw [closure_image_schwarzChristoffelPrimitive a e z₀ hfinite hinfty] at hw
     exact hw.resolve_right (disjoint_left.mp hWP hwW)
 
-/-- **The points of the upper half-plane sent into a closed set avoiding the boundary are a closed
-set.**  If every finite prevertex is integrable and `K` is a closed set disjoint from the range of
-the boundary map on `ℝ`, then `upperHalfPlaneSet ∩ F ⁻¹' K` is closed in `ℂ`. -/
+/-- *The points of the upper half-plane sent into a closed set avoiding the boundary are a closed
+set.* If every finite prevertex is integrable and {lean}`K` is a closed set disjoint from the range
+of the boundary map on $`\mathbb{R}`, then {forward_lean}`upperHalfPlaneSet ∩ F ⁻¹' K` is closed in
+$`\mathbb{C}`. -/
 theorem isClosed_upperHalfPlaneSet_inter_preimage_schwarzChristoffelPrimitive (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) (hfinite : ∀ j, -1 < ∑ i with a i = a j, e i) {K : Set ℂ}
     (hK : IsClosed K) (hKB : Disjoint K (range (schwarzChristoffelBoundary a e z₀))) :
@@ -330,8 +335,8 @@ theorem isClosed_upperHalfPlaneSet_inter_preimage_schwarzChristoffelPrimitive (a
     rw [hre] at ht
     exact absurd (mem_range_self z.re) (disjoint_left.mp hKB (hK.mem_of_tendsto ht hFK))
 
-/-- **The Schwarz--Christoffel primitive is proper over the complement of its boundary path.**
-The points of the upper half-plane that the primitive sends into a closed set `K` avoiding the
+/-- *The Schwarz--Christoffel primitive is proper over the complement of its boundary path.*
+The points of the upper half-plane that the primitive sends into a closed set {lean}`K` avoiding the
 compactified boundary path form a compact set. -/
 theorem isCompact_upperHalfPlaneSet_inter_preimage_schwarzChristoffelPrimitive (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) (hfinite : ∀ j, -1 < ∑ i with a i = a j, e i)

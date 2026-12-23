@@ -8,37 +8,44 @@ module
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Basic
 public import TauCeti.Analysis.Complex.Fuchsian.Cusp.Quotient
 import TauCeti.Topology.OpenPartialHomeomorph.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The q-coordinate chart at a cusp of the compactified quotient
 
-Let `Γ ≤ PSL(2, ℝ)` be discrete and `D` a normalized cusp datum of `Γ` with scaling `σ` and width
-`w`. For a height `A ≥ w` the horodisc of height `A` at `D` is precisely invariant under the cusp
-stabilizer, so the q-coordinate `q(z) = exp (2 * π * I * σ(z) / w)` descends to the image of the
-horodisc in the coarse quotient `Γ \ ℍ`, and it extends by `q = 0` to the cusp orbit adjoined in
-the compactified quotient. This file packages this extension as an open partial homeomorphism
-`Subgroup.CompactifiedQuotient.cuspChart D hA` from the compactified quotient to `ℂ`: its source
-is the cusp neighbourhood `cuspNhd D A` and its target the disc of radius `cuspRadius D A`, the
-exponential `exp (-2 * π * A / w)` of the height. On the target, the inverse sends `0` to the cusp
-orbit and a nonzero `q` to the orbit of the logarithmic lift `σ⁻¹ • invQParam w q`.
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be discrete and $`D` a normalized cusp datum of
+$`\Gamma` with scaling $`\sigma` and width $`w`. For a height $`A \ge w` the horodisc of height $`A`
+at $`D` is precisely invariant under the cusp stabilizer, so the q-coordinate
+$`q(z) = \exp (2 \cdot \pi \cdot I \cdot \sigma(z) / w)` descends to the image of the horodisc in
+the coarse quotient $`\Gamma \backslash \mathbb{H}`, and it extends by $`q = 0` to the cusp orbit
+adjoined in the compactified quotient. This file packages this extension as an open partial
+homeomorphism {forward}`Subgroup.CompactifiedQuotient.cuspChart` applied to $`D` and $`hA` from the
+compactified quotient to $`\mathbb{C}`: its source is the cusp neighbourhood
+{forward_lean (ns := Subgroup.CompactifiedQuotient)}`cuspNhd D A` and its target the disc of radius
+{forward_lean (ns := Subgroup.CompactifiedQuotient)}`cuspRadius D A`, the exponential
+$`\exp (-2 \cdot \pi \cdot A / w)` of the height. On the target, the inverse sends $`0` to the cusp
+orbit and a nonzero $`q` to the orbit of the logarithmic lift
+$`\sigma^{-1} \cdot \operatorname{invQParam}(w, q)`.
 
-Continuity at the cusp orbit is the fact that the q-coordinate tends to `0` along the cusp and,
-conversely, that the logarithmic lift of a small `q` lies in a high horodisc. Continuity away from
-the cusp orbit comes from the open quotient map `qCoordinate D` onto the punctured unit disc.
-The compatibility of these charts with the atlas of the coarse quotient, and the resulting Riemann
-surface structure on the compactified quotient, are not part of this file.
+Continuity at the cusp orbit is the fact that the q-coordinate tends to $`0` along the cusp and,
+conversely, that the logarithmic lift of a small $`q` lies in a high horodisc. Continuity away from
+the cusp orbit comes from the open quotient map $`\operatorname{qCoordinate}(D)` onto the punctured
+unit disc. The compatibility of these charts with the atlas of the coarse quotient, and the
+resulting Riemann surface structure on the compactified quotient, are not part of this file.
 
 ## Main declarations
 
-* `Subgroup.CompactifiedQuotient.cuspRadius`: the radius `exp (-2 * π * A / w)` of the q-disc
-  corresponding to the horodisc of height `A`.
-* `Subgroup.CompactifiedQuotient.cuspChart`: the cusp chart, with
-  `Subgroup.CompactifiedQuotient.cuspChart_ofCusp` and
-  `Subgroup.CompactifiedQuotient.cuspChart_ofQuotient_mk` computing it on its source, and
-  `Subgroup.CompactifiedQuotient.cuspChart_symm_zero` and
-  `Subgroup.CompactifiedQuotient.cuspChart_symm_coordinate` computing its inverse on its target,
-  and `Subgroup.CompactifiedQuotient.cuspChart_symm_of_ne_zero` giving the value of the inverse at
-  every nonzero `q`, including points outside the target.
+* {forward}`Subgroup.CompactifiedQuotient.cuspRadius`: the radius $`\exp (-2 \cdot \pi \cdot A / w)`
+  of the q-disc corresponding to the horodisc of height $`A`.
+* {forward}`Subgroup.CompactifiedQuotient.cuspChart`: the cusp chart, with
+  {forward}`Subgroup.CompactifiedQuotient.cuspChart_ofCusp` and
+  {forward}`Subgroup.CompactifiedQuotient.cuspChart_ofQuotient_mk` computing it on its source, and
+  {forward}`Subgroup.CompactifiedQuotient.cuspChart_symm_zero` and
+  {forward}`Subgroup.CompactifiedQuotient.cuspChart_symm_coordinate` computing its inverse on its
+  target, and {forward}`Subgroup.CompactifiedQuotient.cuspChart_symm_of_ne_zero` giving the value of
+  the inverse at every nonzero $`q`, including points outside the target.
 
 The underlying total maps of the chart and its inverse are implementation details, so they are
 private: the chart takes junk values outside its source, and the inverse takes values outside its
@@ -46,11 +53,11 @@ target that are given by the same formula but carry no geometric meaning.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, §2.4.
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81,
   Springer, 1981, §19.
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago
   Press, 1992, §4.2.
 -/
 
@@ -67,8 +74,8 @@ variable {Γ : Subgroup PSL(2, ℝ)} (D : Γ.CuspDatum) {A : ℝ}
 /-! ### The radius of the q-disc -/
 
 variable (A) in
-/-- The radius `exp (-2 * π * A / w)` of the punctured q-disc onto which the horodisc of height `A`
-is mapped by the q-coordinate of a cusp datum of width `w`. -/
+/-- The radius $`\exp (-2 \cdot \pi \cdot A / w)` of the punctured q-disc onto which the horodisc of
+height {lean}`A` is mapped by the q-coordinate of a cusp datum of width $`w`. -/
 def cuspRadius : ℝ := Real.exp (-2 * Real.pi * A / D.width)
 
 variable (A) in
@@ -100,8 +107,8 @@ its lemmas are private. -/
 
 variable (A) in
 /-- The q-coordinate of a cusp datum, descended to the compactified quotient: on the image of the
-horodisc of height `A` it is the `coordinate` of any representative, and it is `0` at the cusp
-orbits and outside that image. -/
+horodisc of height {lean}`A` it is the {name}`coordinate` of any representative, and it is $`0` at
+the cusp orbits and outside that image. -/
 private def cuspChartFun : Γ.CompactifiedQuotient → ℂ :=
   Function.extend (fun z : horodisc D A ↦ ofQuotient (Quotient.mk (orbitRel Γ ℍ) (z : ℍ)))
     (fun z ↦ coordinate D z) 0
@@ -116,8 +123,8 @@ private theorem cuspChartFun_ofCusp (C : Γ.CuspOrbit) : cuspChartFun D A (ofCus
 The total map underlying the inverse of the cusp chart. Its values off the unit disc are junk, so
 it and its lemmas are private. -/
 
-/-- The inverse of the cusp chart: `0` goes to the cusp orbit, and a nonzero `q` of the unit disc to
-the orbit of the logarithmic lift `σ⁻¹ • invQParam w q`. -/
+/-- The inverse of the cusp chart: $`0` goes to the cusp orbit, and a nonzero {lean}`q` of the unit
+disc to the orbit of the logarithmic lift $`\sigma^{-1} \cdot \operatorname{invQParam}(w, q)`. -/
 private def cuspChartInv (q : ℂ) : Γ.CompactifiedQuotient :=
   if q = 0 then ofCusp D.cuspOrbit
   else ofQuotient (Quotient.mk _ (D.scaling⁻¹ • ofComplex (Periodic.invQParam D.width q)))
@@ -227,10 +234,10 @@ private theorem tendsto_cuspChartFun_ofCusp (hA : D.width ≤ A) :
 
 variable (hA : D.width ≤ A)
 
-/-- **The cusp chart** of the compactified quotient at the cusp datum `D` and a height `A` at least
-its width. Its source is the cusp neighbourhood `cuspNhd D A` and its target the disc of radius
-`cuspRadius D A`; it sends the cusp orbit to `0` and the orbit of a point `z` of the horodisc to
-its q-coordinate `coordinate D z`. -/
+/-- *The cusp chart* of the compactified quotient at the cusp datum {lean}`D` and a height {lean}`A`
+at least its width. Its source is the cusp neighbourhood {lean}`cuspNhd D A` and its target the disc
+of radius {lean}`cuspRadius D A`; it sends the cusp orbit to $`0` and the orbit of a point $`z` of
+the horodisc to its q-coordinate {forward_lean}`coordinate D z`. -/
 def cuspChart : OpenPartialHomeomorph Γ.CompactifiedQuotient ℂ where
   toFun := cuspChartFun D A
   invFun := cuspChartInv D
@@ -291,7 +298,7 @@ theorem cuspChart_target : (cuspChart D hA).target = Metric.ball 0 (cuspRadius D
 theorem ofCusp_mem_cuspChart_source : ofCusp D.cuspOrbit ∈ (cuspChart D hA).source :=
   ofCusp_mem_cuspNhd D A
 
-/-- The cusp chart sends its cusp orbit to `0`. -/
+/-- The cusp chart sends its cusp orbit to $`0`. -/
 @[simp]
 theorem cuspChart_ofCusp : cuspChart D hA (ofCusp D.cuspOrbit) = 0 :=
   cuspChartFun_ofCusp D A _
@@ -302,12 +309,12 @@ theorem cuspChart_ofQuotient_mk {z : ℍ} (hz : z ∈ horodisc D A) :
     cuspChart D hA (ofQuotient (Quotient.mk _ z)) = coordinate D z :=
   cuspChartFun_ofQuotient_mk D hA hz
 
-/-- The inverse of the cusp chart sends `0` to the cusp orbit. -/
+/-- The inverse of the cusp chart sends $`0` to the cusp orbit. -/
 @[simp]
 theorem cuspChart_symm_zero : (cuspChart D hA).symm 0 = ofCusp D.cuspOrbit :=
   cuspChartInv_zero D
 
-/-- The inverse of the cusp chart sends the punctured neighbourhoods of `0` to the punctured
+/-- The inverse of the cusp chart sends the punctured neighbourhoods of $`0` to the punctured
 neighbourhoods of the cusp orbit. -/
 theorem tendsto_cuspChart_symm_nhdsNE :
     Tendsto (cuspChart D hA).symm (𝓝[≠] 0) (𝓝[≠] ofCusp D.cuspOrbit) := by
@@ -321,8 +328,8 @@ theorem cuspChart_symm_coordinate {z : ℍ} (hz : z ∈ horodisc D A) :
   rw [← cuspChart_ofQuotient_mk D hA hz]
   exact (cuspChart D hA).left_inv ((ofQuotient_mem_cuspNhd_iff D A).mpr ⟨z, hz, rfl⟩)
 
-/-- The inverse of the cusp chart sends a nonzero point `q` to the orbit of the logarithmic lift
-`σ⁻¹ • invQParam w q`. -/
+/-- The inverse of the cusp chart sends a nonzero point {lean}`q` to the orbit of the logarithmic
+lift $`\sigma^{-1} \cdot \operatorname{invQParam}(w, q)`. -/
 theorem cuspChart_symm_of_ne_zero {q : ℂ} (hq0 : q ≠ 0) :
     (cuspChart D hA).symm q =
       ofQuotient (Quotient.mk _ (D.scaling⁻¹ • ofComplex (Periodic.invQParam D.width q))) :=

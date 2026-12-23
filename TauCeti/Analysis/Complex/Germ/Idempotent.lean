@@ -7,38 +7,44 @@ module
 
 public import TauCeti.Analysis.Complex.Germ.Algebra
 public import Mathlib.Topology.Sets.Closeds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Idempotent holomorphic germs
 
-For a set `s ⊆ ℂ`, a clopen subset `K` of `s` (for the subspace topology) determines the
-*indicator germ* `holomorphicGerms.indicator K`. It is represented by a function holomorphic near
-`s` that equals `1` near `K` and `0` near the rest of `s`; such a function exists because `ℂ` is
-completely normal, so `K` and its complement in `s` have disjoint open neighbourhoods. When `s` is
-the spectrum of a Banach-algebra element, the holomorphic calculus sends these germs to the Riesz
-idempotents.
+For a set $`s \subseteq \mathbb{C}`, a clopen subset $`K` of $`s` (for the subspace topology)
+determines the _indicator germ_
+{forward_lean (ns := TauCeti.holomorphicGerms)}`holomorphicGerms.indicator K`. It is represented by
+a function holomorphic near $`s` that equals $`1` near $`K` and $`0` near the rest of $`s`; such a
+function exists because $`\mathbb{C}` is completely normal, so $`K` and its complement in $`s` have
+disjoint open neighbourhoods. When $`s` is the spectrum of a Banach-algebra element, the holomorphic
+calculus sends these germs to the Riesz idempotents.
 
-The indicator germs are exactly the idempotents of `holomorphicGerms s`. An idempotent germ is
-determined by its values on `s`, because a continuous function satisfying `f² = f` near a point
-is constant near that point. Hence the indicator germs form a copy of the Boolean algebra
-`Clopens s`: the indicator of `K ⊓ L` is the product, the indicator of `Kᶜ` is `1` minus the
-indicator of `K`, and a finite pairwise disjoint supremum has the sum of the indicators as its
-indicator.
+The indicator germs are exactly the idempotents of $`\operatorname{holomorphicGerms}(s)`. An
+idempotent germ is determined by its values on $`s`, because a continuous function satisfying
+$`f^2 = f` near a point is constant near that point. Hence the indicator germs form a copy of the
+Boolean algebra {name}`TopologicalSpace.Clopens` of $`s`: the indicator of $`K \sqcap L` is the
+product, the indicator of $`K^c` is $`1` minus the indicator of $`K`, and a finite pairwise disjoint
+supremum has the sum of the indicators as its indicator.
 
 ## Main results
 
-* `TauCeti.holomorphicGerms.indicator`: the indicator germ of a clopen part of `s`, with its
-  values `TauCeti.holomorphicGerms.eval_indicator`.
-* `TauCeti.holomorphicGerms.eq_of_isIdempotentElem`: idempotent germs with the same values on `s`
-  are equal; `TauCeti.holomorphicGerms.isIdempotentElem_ofFun_iff` characterizes idempotence of a
-  represented germ.
-* `TauCeti.holomorphicGerms.indicator_eq_ofFun`: any idempotent representative taking the value
-  `1` on `s` exactly at `K` represents the indicator germ of `K`.
-* `TauCeti.holomorphicGerms.isIdempotentElem_iff_exists_indicator_eq`: the idempotent germs are
-  exactly the indicator germs, and `TauCeti.holomorphicGerms.indicator_injective`.
-* `TauCeti.holomorphicGerms.indicator_inf`, `TauCeti.holomorphicGerms.indicator_compl`,
-  `TauCeti.holomorphicGerms.indicator_sup_of_disjoint` and
-  `TauCeti.holomorphicGerms.indicator_finsetSup`: compatibility with the Boolean operations.
+* {forward}`TauCeti.holomorphicGerms.indicator`: the indicator germ of a clopen part of $`s`, with
+  its values {forward}`TauCeti.holomorphicGerms.eval_indicator`.
+* {forward}`TauCeti.holomorphicGerms.eq_of_isIdempotentElem`: idempotent germs with the same values
+  on $`s` are equal; {forward}`TauCeti.holomorphicGerms.isIdempotentElem_ofFun_iff` characterizes
+  idempotence of a represented germ.
+* {forward}`TauCeti.holomorphicGerms.indicator_eq_ofFun`: any idempotent representative taking the
+  value $`1` on $`s` exactly at $`K` represents the indicator germ of $`K`.
+* {forward}`TauCeti.holomorphicGerms.isIdempotentElem_iff_exists_indicator_eq`: the idempotent germs
+  are exactly the indicator germs, and {forward}`TauCeti.holomorphicGerms.indicator_injective`.
+* {forward}`TauCeti.holomorphicGerms.indicator_inf`,
+  {forward}`TauCeti.holomorphicGerms.indicator_compl`,
+  {forward}`TauCeti.holomorphicGerms.indicator_sup_of_disjoint` and
+  {forward}`TauCeti.holomorphicGerms.indicator_finsetSup`: compatibility with the Boolean
+  operations.
 -/
 
 public noncomputable section
@@ -49,8 +55,9 @@ namespace TauCeti.holomorphicGerms
 
 variable {s : Set ℂ}
 
-/-- A clopen part `K` of `s` is represented by a function that is holomorphic near `s`, takes
-only the values `0` and `1`, and equals `1` exactly at the points of `K`. -/
+/-- A clopen part {lean}`K` of {lean}`s` is represented by a function that is holomorphic near
+{lean}`s`, takes only the values $`0` and $`1`, and equals $`1` exactly at the points of {lean}`K`.
+-/
 private theorem exists_indicator_rep (K : Clopens s) :
     ∃ f : ℂ → ℂ, AnalyticOnNhd ℂ f s ∧ (∀ z, IsIdempotentElem (f z)) ∧
       ∀ x (hx : x ∈ s), f x = 1 ↔ (⟨x, hx⟩ : s) ∈ K := by
@@ -81,8 +88,8 @@ private theorem exists_indicator_rep (K : Clopens s) :
     · simp [hPU ⟨_, hxK, rfl⟩, hxK]
     · simp [hUV.notMem_of_mem_right (hQV ⟨_, hxK, rfl⟩), hxK]
 
-/-- The indicator germ of a clopen part `K` of `s`: it is represented by a function holomorphic
-near `s` that equals `1` near `K` and `0` near the rest of `s`. -/
+/-- The indicator germ of a clopen part {lean}`K` of {lean}`s`: it is represented by a function
+holomorphic near {lean}`s` that equals $`1` near {lean}`K` and $`0` near the rest of {lean}`s`. -/
 def indicator (K : Clopens s) : holomorphicGerms s :=
   ofFun _ (exists_indicator_rep K).choose_spec.1
 
@@ -99,7 +106,8 @@ theorem eval_indicator_of_notMem {K : Clopens s} {x : ℂ} {hx : x ∈ s}
   rw [indicator, eval_ofFun]
   exact (hidem x).eq_zero_or_one.resolve_right fun h ↦ hxK ((hK x hx).mp h)
 
-/-- The indicator germ of `K` takes the value `1` on `K` and `0` on the rest of `s`. -/
+/-- The indicator germ of {lean}`K` takes the value $`1` on {lean}`K` and $`0` on the rest of
+{lean}`s`. -/
 theorem eval_indicator (K : Clopens s) (x : ℂ) (hx : x ∈ s) :
     eval x hx (indicator K) = (K : Set s).indicator 1 ⟨x, hx⟩ := by
   by_cases hxK : (⟨x, hx⟩ : s) ∈ K
@@ -116,7 +124,8 @@ theorem eval_indicator_eq_zero_iff {K : Clopens s} {x : ℂ} {hx : x ∈ s} :
     eval x hx (indicator K) = 0 ↔ (⟨x, hx⟩ : s) ∉ K := by
   by_cases hxK : (⟨x, hx⟩ : s) ∈ K <;> simp [hxK]
 
-/-- A represented germ is idempotent exactly when its representative is idempotent near `s`. -/
+/-- A represented germ is idempotent exactly when its representative is idempotent near {lean}`s`.
+-/
 theorem isIdempotentElem_ofFun_iff {f : ℂ → ℂ} (hf : AnalyticOnNhd ℂ f s) :
     IsIdempotentElem (ofFun f hf) ↔ ∀ᶠ z in 𝓝ˢ s, IsIdempotentElem (f z) := by
   simp only [IsIdempotentElem, ← ofFun_mul, ofFun_eq_iff, EventuallyEq, Pi.mul_apply]
@@ -148,8 +157,8 @@ theorem eq_of_isIdempotentElem {g h : holomorphicGerms s} (hg : IsIdempotentElem
     hconst (hk x hx).continuousAt (hk' x hx)] with z hfz hkz
   simpa [hfz, hkz] using hgh x hx
 
-/-- An idempotent germ is the indicator germ of `K` as soon as it takes the value `1` exactly at
-the points of `K`. -/
+/-- An idempotent germ is the indicator germ of {lean}`K` as soon as it takes the value $`1` exactly
+at the points of {lean}`K`. -/
 theorem eq_indicator_of_isIdempotentElem {g : holomorphicGerms s} (hg : IsIdempotentElem g)
     {K : Clopens s} (hgK : ∀ (x : ℂ) (hx : x ∈ s), eval x hx g = 1 ↔ (⟨x, hx⟩ : s) ∈ K) :
     g = indicator K := by
@@ -160,8 +169,9 @@ theorem eq_indicator_of_isIdempotentElem {g : holomorphicGerms s} (hg : IsIdempo
   · rw [eval_indicator_of_notMem hxK]
     exact (hg.map (eval x hx)).eq_zero_or_one.resolve_right fun h ↦ hxK ((hgK x hx).mp h)
 
-/-- The indicator germ of `K` is represented by any function `χ` holomorphic near `s` that is
-idempotent near `s` and takes the value `1` on `s` exactly at the points of `K`. -/
+/-- The indicator germ of {lean}`K` is represented by any function {lean}`χ` holomorphic near
+{lean}`s` that is idempotent near {lean}`s` and takes the value $`1` on {lean}`s` exactly at the
+points of {lean}`K`. -/
 theorem indicator_eq_ofFun {χ : ℂ → ℂ} (hχ : AnalyticOnNhd ℂ χ s)
     (hidem : ∀ᶠ z in 𝓝ˢ s, IsIdempotentElem (χ z)) {K : Clopens s}
     (hK : ∀ (x : ℂ) (hx : x ∈ s), χ x = 1 ↔ (⟨x, hx⟩ : s) ∈ K) :
@@ -169,8 +179,8 @@ theorem indicator_eq_ofFun {χ : ℂ → ℂ} (hχ : AnalyticOnNhd ℂ χ s)
   (eq_indicator_of_isIdempotentElem ((isIdempotentElem_ofFun_iff hχ).mpr hidem)
     fun x hx ↦ by rw [eval_ofFun]; exact hK x hx).symm
 
-/-- The idempotents of `holomorphicGerms s` are exactly the indicator germs of the clopen parts
-of `s`. -/
+/-- The idempotents of {lean}`holomorphicGerms s` are exactly the indicator germs of the clopen
+parts of {lean}`s`. -/
 theorem isIdempotentElem_iff_exists_indicator_eq {g : holomorphicGerms s} :
     IsIdempotentElem g ↔ ∃ K : Clopens s, indicator K = g := by
   refine ⟨fun hg ↦ ?_, ?_⟩
@@ -250,8 +260,8 @@ theorem indicator_finsetSup {ι : Type*} {t : Finset ι} {K : ι → Clopens s}
         hK (mem_insert i _) (mem_insert_of_mem _ hj) (ne_of_mem_of_not_mem hj hit).symm),
       ih (hK.subset (subset_insert _ _))]
 
-/-- For a finite family of pairwise disjoint clopen parts covering `s`, the indicator germs sum
-to `1`. -/
+/-- For a finite family of pairwise disjoint clopen parts covering {lean}`s`, the indicator germs
+sum to $`1`. -/
 theorem sum_indicator_eq_one {ι : Type*} [Fintype ι] {K : ι → Clopens s}
     (hK : Pairwise (Disjoint on K)) (hcover : ∀ y : s, ∃ i, y ∈ K i) :
     ∑ i, indicator (K i) = 1 := by

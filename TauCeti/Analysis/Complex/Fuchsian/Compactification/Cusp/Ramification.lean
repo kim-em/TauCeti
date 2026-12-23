@@ -9,15 +9,17 @@ public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Map
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Cusp.Chart
 public import TauCeti.Analysis.Complex.Fuchsian.Cusp.WidthRatio
 
+set_option doc.verso true
+
 /-!
 # The local form of a compactified quotient map at a cusp
 
 For an inclusion of discrete Fuchsian groups, use cusp data with the same representative and
 scaling. The larger group's cusp chart composed with the compactified quotient map is the
-`n`-th power of the smaller group's cusp chart, where `n` is the ratio of their widths.
+$`n`-th power of the smaller group's cusp chart, where $`n` is the ratio of their widths.
 Thus the cusp-width ratio is the local ramification exponent of the map.
 
-The coordinate convention follows Diamond and Shurman, *A First Course in Modular Forms*,
+The coordinate convention follows Diamond and Shurman, _A First Course in Modular Forms_,
 §2.4.
 -/
 

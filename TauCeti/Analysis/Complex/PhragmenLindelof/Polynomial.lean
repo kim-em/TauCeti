@@ -8,50 +8,56 @@ module
 public import TauCeti.Analysis.Complex.PhragmenLindelof.VerticalStrip
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import TauCeti.Analysis.SpecialFunctions.Complex.Log.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial edge bounds in the Phragmén–Lindelöf strip principle
 
-Let `f : ℂ → E` be holomorphic on an open vertical strip `a < Re z < b`, continuous on its closure,
-and of admissible sub-double-exponential (in particular, finite-order) growth along the strip. If
-`f` satisfies polynomial height bounds `‖f w‖ ≤ C₁ * (d + |Im w|) ^ p` on `Re w = a` and
-`‖f w‖ ≤ C₂ * (d + |Im w|) ^ q` on `Re w = b` for some `d > 0`, then on the closed strip
-`a ≤ Re z ≤ b` both the edge constants and the height exponents interpolate:
-`‖f z‖ ≤ ((b - a) / d + 2) ^ (2 * max |p| |q|) * C₁ ^ (1 - θ) * C₂ ^ θ *`
-`(d + |Im z|) ^ ((1 - θ) p + θ q)`, where `θ = (Re z - a) / (b - a)`.
+Let $`f : \mathbb{C} \to E` be holomorphic on an open vertical strip $`a < \operatorname{Re} z < b`,
+continuous on its closure, and of admissible sub-double-exponential (in particular, finite-order)
+growth along the strip. If $`f` satisfies polynomial height bounds
+$`\|f(w)\| \le C_1 \cdot (d + |\operatorname{Im} w|)^p` on $`\operatorname{Re} w = a` and
+$`\|f(w)\| \le C_2 \cdot (d + |\operatorname{Im} w|)^q` on $`\operatorname{Re} w = b` for some
+$`d > 0`, then on the closed strip $`a \le \operatorname{Re} z \le b` both the edge constants and
+the height exponents interpolate:
+$`\|f(z)\| \le ((b - a) / d + 2)^{2 \max(|p|, |q|)} \cdot C_1^{1 - \theta} \cdot C_2^{\theta} \cdot`
+$`(d + |\operatorname{Im} z|)^{(1 - \theta) p + \theta q}`, where
+$`\theta = (\operatorname{Re} z - a) / (b - a)`.
 
-When `p = q = 0` the prefactor `((b - a) / d + 2) ^ 0` equals `1`, recovering the constant-edge
-three-lines bound without loss. When `max |p| |q| > 0`, polynomial growth of the prefactor in the
-normalized strip width `(b - a) / d` is genuine: on `[-R, R]` (`R ≥ 1`), the polynomial
-`g(z) = (R ^ 2 - z ^ 2) / R` satisfies `‖g(±R + i t)‖ ≤ (1 + |t|) ^ 2` for all `t : ℝ`, while
-`‖g(0)‖ = R`. Keeping `C₁ ^ (1 - θ) * C₂ ^ θ` factored out of a prefactor depending only on
-`(b - a) / d`, `p`, and `q` allows parameters carried by `C₁` and `C₂` (such as an arithmetic
-conductor in convexity bounds for L-functions) to interpolate uniformly across families. As in the
-constant-edge Phragmén–Lindelöf theorem, the interior growth hypothesis cannot be omitted: on
-`[0, 1]`, `z ↦ exp (sin (π z))` has norm `1` on both boundary lines and growth rate `c = π`, yet is
-unbounded on `Re z = 1 / 2`.
+When $`p = q = 0` the prefactor $`((b - a) / d + 2)^0` equals $`1`, recovering the constant-edge
+three-lines bound without loss. When $`\max |p| |q| > 0`, polynomial growth of the prefactor in the
+normalized strip width $`(b - a) / d` is genuine: on $`[-R, R]` ($`R \ge 1`), the polynomial
+$`g(z) = (R^2 - z^2) / R` satisfies $`\|g(\pm R + i t)\| \le (1 + |t|)^2` for all $`t : \mathbb{R}`,
+while $`\|g(0)\| = R`. Keeping $`C_1^{1 - \theta} \cdot C_2^{\theta}` factored out of a prefactor
+depending only on $`(b - a) / d`, $`p`, and $`q` allows parameters carried by $`C_1` and $`C_2`
+(such as an arithmetic conductor in convexity bounds for L-functions) to interpolate uniformly
+across families. As in the constant-edge Phragmén–Lindelöf theorem, the interior growth hypothesis
+cannot be omitted: on $`[0, 1]`, $`z \mapsto \exp(\sin(\pi z))` has norm $`1` on both boundary lines
+and growth rate $`c = \pi`, yet is unbounded on $`\operatorname{Re} z = 1 / 2`.
 
 ## Main results
 
-* `TauCeti.PhragmenLindelof.norm_le_mul_rpow_interp_of_isBigO_exp_exp`: polynomial-edge
-  interpolation under Mathlib's sharp sub-double-exponential strip growth `c < π / (b - a)`.
-* `TauCeti.PhragmenLindelof.norm_le_mul_rpow_interp_of_isBigO_exp_rpow`: polynomial-edge
+* {forward}`TauCeti.PhragmenLindelof.norm_le_mul_rpow_interp_of_isBigO_exp_exp`: polynomial-edge
+  interpolation under Mathlib's sharp sub-double-exponential strip growth $`c < \pi / (b - a)`.
+* {forward}`TauCeti.PhragmenLindelof.norm_le_mul_rpow_interp_of_isBigO_exp_rpow`: polynomial-edge
   interpolation under finite-order growth on the open strip.
-* `TauCeti.PhragmenLindelof.norm_le_mul_rpow_interp_of_isFiniteOrder`: polynomial-edge
-  interpolation for complex functions of global finite order (`TauCeti.IsFiniteOrder`).
-* `TauCeti.PhragmenLindelof.exists_norm_le_mul_rpow_interp_of_isBigO_exp_exp`,
-  `TauCeti.PhragmenLindelof.exists_norm_le_mul_rpow_interp_of_isBigO_exp_rpow`,
-  `TauCeti.PhragmenLindelof.exists_norm_le_mul_rpow_interp_of_isFiniteOrder`: conversion of
-  asymptotic `O(|t| ^ p)` and `O(|t| ^ q)` vertical-line bounds along `cocompact ℝ` into uniform
-  closed-strip bounds on `a < b`.
+* {forward}`TauCeti.PhragmenLindelof.norm_le_mul_rpow_interp_of_isFiniteOrder`: polynomial-edge
+  interpolation for complex functions of global finite order ({name}`TauCeti.IsFiniteOrder`).
+* {forward}`TauCeti.PhragmenLindelof.exists_norm_le_mul_rpow_interp_of_isBigO_exp_exp`,
+  {forward}`TauCeti.PhragmenLindelof.exists_norm_le_mul_rpow_interp_of_isBigO_exp_rpow`,
+  {forward}`TauCeti.PhragmenLindelof.exists_norm_le_mul_rpow_interp_of_isFiniteOrder`: conversion of
+  asymptotic $`O(|t|^p)` and $`O(|t|^q)` vertical-line bounds along
+  $`\operatorname{cocompact}(\mathbb{R})` into uniform closed-strip bounds on $`a < b`.
 
 ## References
 
-* E. C. Titchmarsh, *The Theory of Functions*, 2nd ed., Oxford University Press, 1939,
+* E. C. Titchmarsh, _The Theory of Functions_, 2nd ed., Oxford University Press, 1939,
   §§5.65, 9.41.
-* E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed., Oxford University Press,
+* E. C. Titchmarsh, _The Theory of the Riemann Zeta-Function_, 2nd ed., Oxford University Press,
   1986, §5.1.
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, AMS Colloquium Publications **53**, 2004,
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, AMS Colloquium Publications *53*, 2004,
   §§5.1–5.2.
 -/
 
@@ -64,21 +70,23 @@ namespace TauCeti.PhragmenLindelof
 
 /-! ### Holomorphic strip normalizer -/
 
-/-- Holomorphic primitive `z * log z - z` of `Complex.log` on `Complex.slitPlane`. -/
+/-- Holomorphic primitive {lean}`z * log z - z` of {name}`Complex.log` on {name}`Complex.slitPlane`.
+-/
 private noncomputable def logPrim (z : ℂ) : ℂ :=
   z * Complex.log z - z
 
-/-- Holomorphic logarithmic weight on `[a, b]` whose real part tracks
-`((1 - θ) * p + θ * q) * log (1 + |Im s|)` up to `max |p| |q| * log (b - a + 2)`, where
-`θ = (Re s - a) / (b - a)`. -/
+/-- Holomorphic logarithmic weight on $`[a, b]` whose real part tracks
+$`((1 - \theta) \cdot p + \theta \cdot q) \cdot \log (1 + |\operatorname{Im} s|)` up to
+{lean}`max |p| |q| * log (b - a + 2)`, where $`\theta = (\operatorname{Re} s - a) / (b - a)`. -/
 private noncomputable def stripLogWeight (a b p q : ℝ) (s : ℂ) : ℂ :=
   let w₀ : ℂ := ((a - 2 : ℝ) : ℂ)
   let w₁ : ℂ := ((b + 2 : ℝ) : ℂ)
   ((q - p) / (2 * (b - a)) : ℝ) * (logPrim (s - w₀) - logPrim (w₁ - s)) +
     ((p + q) / 4 : ℝ) * (Complex.log (s - w₀) + Complex.log (w₁ - s))
 
-/-- `cexp (- stripLogWeight a b p q ·)` is holomorphic on the open strip and continuous on its
-closure, since its branch cuts lie outside `Re s ∈ (a - 2, b + 2)`. -/
+/-- $`\operatorname{cexp}(- \operatorname{stripLogWeight}(a, b, p, q) \cdot)` is holomorphic on the
+open strip and continuous on its closure, since its branch cuts lie outside
+$`\operatorname{Re} s \in (a - 2, b + 2)`. -/
 private theorem diffContOnCl_cexp_neg_stripLogWeight (a b p q : ℝ) :
     DiffContOnCl ℂ (fun s ↦ cexp (-stripLogWeight a b p q s)) (re ⁻¹' Ioo a b) := by
   let U : Set ℂ := re ⁻¹' Ioo (a - 2) (b + 2)
@@ -103,7 +111,8 @@ private theorem diffContOnCl_cexp_neg_stripLogWeight (a b p q : ℝ) :
     exact ⟨by linarith [hs.1], by linarith [hs.2]⟩
   exact ⟨hdiff.mono (subset_closure.trans hcl), hdiff.continuousOn.mono hcl⟩
 
-/-- Real derivative of `x ↦ Re (logPrim (x + i t)) - x * log (1 + |t|)` for `0 < x`. -/
+/-- Real derivative of
+$`x \mapsto \operatorname{Re}(\operatorname{logPrim}(x + i t)) - x \log(1 + |t|)` for $`0 < x`. -/
 private theorem hasDerivAt_re_logPrim_sub {t x : ℝ} (hx : 0 < x) :
     HasDerivAt (fun y : ℝ ↦ (logPrim ((y : ℂ) + t * I)).re - y * Real.log (1 + |t|))
       (Real.log ‖(x : ℂ) + t * I‖ - Real.log (1 + |t|)) x := by
@@ -125,7 +134,9 @@ private theorem hasDerivAt_re_logPrim_sub {t x : ℝ} (hx : 0 < x) :
     simpa using (hasDerivAt_id x).mul_const (Real.log (1 + |t|))
   exact hre.sub hlin
 
-/-- Mean-value estimate for `Re (logPrim (x₁ + i t)) - Re (logPrim (x₂ + i t))` on `[2, M]`. -/
+/-- Mean-value estimate for
+$`\operatorname{Re}(\operatorname{logPrim}(x_1 + i(t))) - \operatorname{Re}(\operatorname{logPrim}(x_2 + i(t)))`
+on $`[2, M]`. -/
 private theorem abs_re_logPrim_sub_le {M x₁ x₂ : ℝ} (hx₁ : x₁ ∈ Icc 2 M) (hx₂ : x₂ ∈ Icc 2 M)
     (t : ℝ) :
     |(logPrim ((x₁ : ℂ) + t * I)).re - (logPrim ((x₂ : ℂ) + t * I)).re -
@@ -144,7 +155,8 @@ private theorem abs_re_logPrim_sub_le {M x₁ x₂ : ℝ} (hx₁ : x₁ ∈ Icc 
         (x₁ - x₂) * Real.log (1 + |t|) := by dsimp [g]; ring
   simpa only [Real.norm_eq_abs, hsub] using hbound
 
-/-- Conjugation symmetry of `Complex.log` and `logPrim` at `(c : ℂ) - s` when `Re s < c`. -/
+/-- Conjugation symmetry of {name}`Complex.log` and {name}`logPrim` at $`(c : \mathbb{C}) - s` when
+$`\operatorname{Re} s < c`. -/
 private theorem re_log_and_logPrim_ofReal_sub {c : ℝ} {s : ℂ} (hs : s.re < c) :
     (Complex.log ((c : ℂ) - s)).re = Real.log ‖((c - s.re : ℝ) : ℂ) + s.im * I‖ ∧
       (logPrim ((c : ℂ) - s)).re = (logPrim (((c - s.re : ℝ) : ℂ) + s.im * I)).re := by
@@ -158,7 +170,8 @@ private theorem re_log_and_logPrim_ofReal_sub {c : ℝ} {s : ℂ} (hs : s.re < c
     rw [logPrim, hlog, hconj, logPrim, map_sub, map_mul]
   exact ⟨by simp [hlog, Complex.log_re], by simp [hprim]⟩
 
-/-- Algebraic decomposition of `Re (stripLogWeight a b p q s)` minus its linear height model. -/
+/-- Algebraic decomposition of $`\operatorname{Re}(\operatorname{stripLogWeight}(a, b, p, q, s))`
+minus its linear height model. -/
 private theorem re_stripLogWeight_sub_eq {a b : ℝ} (hab : a < b) (p q : ℝ) {s : ℂ}
     (hs : s.re ≤ b) :
     (stripLogWeight a b p q s).re -
@@ -192,8 +205,9 @@ private theorem re_stripLogWeight_sub_eq {a b : ℝ} (hab : a < b) (p q : ℝ) {
   field_simp
   ring
 
-/-- Uniform closed-strip comparison between `Re (stripLogWeight a b p q s)` and
-`((1 - θ) * p + θ * q) * log (1 + |Im s|)`. -/
+/-- Uniform closed-strip comparison between
+$`\operatorname{Re}(\operatorname{stripLogWeight}(a, b, p, q, s))` and
+$`((1 - \theta) \cdot p + \theta \cdot q) \cdot \log (1 + |\operatorname{Im} s|)`. -/
 private theorem abs_re_stripLogWeight_sub_le {a b : ℝ} (hab : a < b) (p q : ℝ) {s : ℂ}
     (hs : s.re ∈ Icc a b) :
     |(stripLogWeight a b p q s).re -
@@ -239,7 +253,7 @@ private theorem abs_re_stripLogWeight_sub_le {a b : ℝ} (hab : a < b) (p q : �
       gcongr
       exact Real.log_nonneg (by linarith [hab])
 
-/-- Upper bound on `‖cexp (stripLogWeight a b p q s)‖` across the closed strip. -/
+/-- Upper bound on {lean}`‖cexp (stripLogWeight a b p q s)‖` across the closed strip. -/
 private theorem norm_cexp_stripLogWeight_le {a b : ℝ} (hab : a < b) (p q : ℝ) {s : ℂ}
     (hs : s.re ∈ Icc a b) :
     ‖cexp (stripLogWeight a b p q s)‖ ≤ (b - a + 2) ^ max |p| |q| *
@@ -250,7 +264,7 @@ private theorem norm_cexp_stripLogWeight_le {a b : ℝ} (hab : a < b) (p q : ℝ
   rw [Complex.norm_exp, Real.rpow_def_of_pos hM, Real.rpow_def_of_pos ht, ← Real.exp_add]
   exact Real.exp_le_exp.mpr (by linarith)
 
-/-- Upper bound on `‖cexp (-stripLogWeight a b p q s)‖` across the closed strip. -/
+/-- Upper bound on {lean}`‖cexp (-stripLogWeight a b p q s)‖` across the closed strip. -/
 private theorem norm_cexp_neg_stripLogWeight_le {a b : ℝ} (hab : a < b) (p q : ℝ) {s : ℂ}
     (hs : s.re ∈ Icc a b) :
     ‖cexp (-stripLogWeight a b p q s)‖ ≤ (b - a + 2) ^ max |p| |q| *
@@ -261,9 +275,10 @@ private theorem norm_cexp_neg_stripLogWeight_le {a b : ℝ} (hab : a < b) (p q :
   rw [Complex.norm_exp, neg_re, Real.rpow_def_of_pos hM, Real.rpow_def_of_pos ht, ← Real.exp_add]
   exact Real.exp_le_exp.mpr (by linarith)
 
-/-! ### Growth preservation and `d = 1` core interpolation -/
+/-! ### Growth preservation and $`d = 1` core interpolation -/
 
-/-- Coarse exponential bound on `cexp (-stripLogWeight a b p q ·)` along the open strip. -/
+/-- Coarse exponential bound on
+$`\operatorname{cexp}(-\operatorname{stripLogWeight}(a, b, p, q) \cdot)` along the open strip. -/
 private theorem isBigO_cexp_neg_stripLogWeight_exp {a b : ℝ} (hab : a < b) (p q : ℝ) :
     (fun w : ℂ ↦ cexp (-stripLogWeight a b p q w))
       =O[comap (fun w : ℂ ↦ |w.im|) atTop ⊓ 𝓟 (re ⁻¹' Ioo a b)]
@@ -293,8 +308,9 @@ private theorem isBigO_cexp_neg_stripLogWeight_exp {a b : ℝ} (hab : a < b) (p 
   simpa only [Real.norm_eq_abs, Real.abs_exp] using
     (norm_cexp_neg_stripLogWeight_le hab p q hw_cc).trans (by gcongr)
 
-/-- Multiplying by `cexp (-stripLogWeight a b p q ·)` preserves Mathlib's sharp Phragmén–Lindelöf
-growth condition on `re ⁻¹' Ioo a b` after slightly increasing the inner exponential rate. -/
+/-- Multiplying by $`\operatorname{cexp}(-\operatorname{stripLogWeight}(a, b, p, q) \cdot)`
+preserves Mathlib's sharp Phragmén–Lindelöf growth condition on {lean}`re ⁻¹' Ioo a b` after
+slightly increasing the inner exponential rate. -/
 private theorem exists_isBigO_cexp_neg_stripLogWeight_smul_exp_exp
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {f : ℂ → E} {a b : ℝ}
     (hab : a < b) (p q : ℝ)
@@ -334,8 +350,9 @@ private theorem exists_isBigO_cexp_neg_stripLogWeight_smul_exp_exp
     linarith [le_abs_self (M * |w.im| + |B| * Real.exp (c * |w.im|))]
   simpa only [Real.norm_eq_abs, Real.abs_exp, Real.exp_le_exp] using hle
 
-/-- Cancellation of `(1 + |Im w|) ^ r` against `cexp (-stripLogWeight a b p q w)` when `r` matches
-the interpolated exponent at `w`. -/
+/-- Cancellation of $`(1 + |\operatorname{Im} w|)^r` against
+{lean}`cexp (-stripLogWeight a b p q w)` when $`r` matches the interpolated exponent at {lean}`w`.
+-/
 private theorem norm_cexp_neg_stripLogWeight_smul_le
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {a b p q C : ℝ} {w : ℂ} {v : E}
     (hab : a < b) (hw : w.re ∈ Icc a b)
@@ -352,7 +369,7 @@ private theorem norm_cexp_neg_stripLogWeight_smul_le
     _ = K₀ * C := by
       rw [← Real.rpow_add (by positivity), neg_add_cancel, Real.rpow_zero, mul_one]
 
-/-- Core `d = 1` polynomial-edge interpolation on a nondegenerate strip `a < b`. -/
+/-- Core $`d = 1` polynomial-edge interpolation on a nondegenerate strip $`a < b`. -/
 private theorem norm_le_one_add_interp_of_lt
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {f : ℂ → E} {a b C₁ C₂ p q : ℝ}
     {z : ℂ} (hab : a < b)
@@ -416,7 +433,7 @@ section NormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- Rescaled `0 < d` polynomial-edge interpolation on a nondegenerate strip `a < b`. -/
+/-- Rescaled $`0 < d` polynomial-edge interpolation on a nondegenerate strip $`a < b`. -/
 private theorem norm_le_mul_rpow_interp_of_lt {f : ℂ → E} {a b C₁ C₂ d p q : ℝ} {z : ℂ}
     (hab : a < b) (hd_pos : 0 < d)
     (hd : DiffContOnCl ℂ f (re ⁻¹' Ioo a b))
@@ -475,10 +492,10 @@ private theorem norm_le_mul_rpow_interp_of_lt {f : ℂ → E} {a b C₁ C₂ d p
     _ = ((b - a) / d + 2) ^ (2 * max |p| |q|) * C₁ ^ (1 - θ) * C₂ ^ θ *
           (d + |z.im|) ^ ((1 - θ) * p + θ * q) := by rw [hd_comb]
 
-/-- **Polynomial-edge Phragmén–Lindelöf interpolation** under Mathlib's sharp sub-double-exponential
-strip growth `c < π / (b - a)`. Both the edge constants `C₁, C₂` and the height exponents `p, q`
-interpolate across `a ≤ Re z ≤ b`, with a prefactor depending only on `(b - a) / d`, `p`, and
-`q`. -/
+/-- *Polynomial-edge Phragmén–Lindelöf interpolation* under Mathlib's sharp sub-double-exponential
+strip growth $`c < \pi / (b - a)`. Both the edge constants $`C_1, C_2` and the height exponents
+$`p, q` interpolate across $`a \le \operatorname{Re} z \le b`, with a prefactor depending only on
+$`(b - a) / d`, {lean}`p`, and {lean}`q`. -/
 theorem norm_le_mul_rpow_interp_of_isBigO_exp_exp {f : ℂ → E} {a b C₁ C₂ d p q : ℝ} {z : ℂ}
     (hd_pos : 0 < d)
     (hd : DiffContOnCl ℂ f (re ⁻¹' Ioo a b))
@@ -505,7 +522,7 @@ theorem norm_le_mul_rpow_interp_of_isBigO_exp_exp {f : ℂ → E} {a b C₁ C₂
     rw [mul_assoc]
     exact hfz.trans (le_mul_of_one_le_left hrhs_nonneg hpref)
 
-/-- **Polynomial-edge Phragmén–Lindelöf interpolation** under finite-order growth on the open
+/-- *Polynomial-edge Phragmén–Lindelöf interpolation* under finite-order growth on the open
 vertical strip. -/
 theorem norm_le_mul_rpow_interp_of_isBigO_exp_rpow {f : ℂ → E} {a b C₁ C₂ d p q : ℝ} {z : ℂ}
     (hd_pos : 0 < d)
@@ -525,10 +542,10 @@ theorem norm_le_mul_rpow_interp_of_isBigO_exp_rpow {f : ℂ → E} {a b C₁ C�
   · have hab_eq : a = b := le_antisymm (hz.1.trans hz.2) hba
     exact ⟨-1, by simp [hab_eq], 0, IsBigO.of_bound 0 (by simp [hab_eq])⟩
 
-/-! ### Asymptotic vertical-line bounds along `cocompact ℝ` -/
+/-! ### Asymptotic vertical-line bounds along {lean}`cocompact ℝ` -/
 
-/-- Shared upgrade from `cocompact ℝ` boundary-line bounds to an existential closed-strip bound
-given any pointwise polynomial-edge interpolation scheme for `f`. -/
+/-- Shared upgrade from {lean}`cocompact ℝ` boundary-line bounds to an existential closed-strip
+bound given any pointwise polynomial-edge interpolation scheme for {lean}`f`. -/
 private theorem exists_norm_le_of_cocompact_of_interp {f : ℂ → E} {a b d p q : ℝ}
     (hab : a < b) (hd_pos : 0 < d) (hd : DiffContOnCl ℂ f (re ⁻¹' Ioo a b))
     (ha : (fun t : ℝ ↦ f (a + t * I)) =O[cocompact ℝ] fun t : ℝ ↦ |t| ^ p)
@@ -568,8 +585,8 @@ private theorem exists_norm_le_of_cocompact_of_interp {f : ℂ → E} {a b d p q
           (d + |z.im|) ^ ((1 - θ) * p + θ * q) := by ring
     _ = K * (d + |z.im|) ^ ((1 - θ) * p + θ * q) := by rw [hM_comb]
 
-/-- Asymptotic `O(|t| ^ p)` and `O(|t| ^ q)` bounds along `cocompact ℝ` on the boundary lines of a
-strip `a < b` upgrade, under sub-double-exponential growth `c < π / (b - a)`, to a uniform
+/-- Asymptotic $`O(|t|^p)` and $`O(|t|^q)` bounds along {lean}`cocompact ℝ` on the boundary lines of
+a strip $`a < b` upgrade, under sub-double-exponential growth $`c < \pi / (b - a)`, to a uniform
 interpolated bound across the closed strip. -/
 theorem exists_norm_le_mul_rpow_interp_of_isBigO_exp_exp {f : ℂ → E} {a b d p q : ℝ}
     (hab : a < b) (hd_pos : 0 < d)
@@ -585,9 +602,9 @@ theorem exists_norm_le_mul_rpow_interp_of_isBigO_exp_exp {f : ℂ → E} {a b d 
   exists_norm_le_of_cocompact_of_interp hab hd_pos hd ha hb
     (norm_le_mul_rpow_interp_of_isBigO_exp_exp hd_pos hd hg)
 
-/-- Asymptotic `O(|t| ^ p)` and `O(|t| ^ q)` bounds along `cocompact ℝ` on the boundary lines of a
-strip `a < b` upgrade, under finite-order growth on the open strip, to a uniform interpolated bound
-across the closed strip. -/
+/-- Asymptotic $`O(|t|^p)` and $`O(|t|^q)` bounds along {lean}`cocompact ℝ` on the boundary lines of
+a strip $`a < b` upgrade, under finite-order growth on the open strip, to a uniform interpolated
+bound across the closed strip. -/
 theorem exists_norm_le_mul_rpow_interp_of_isBigO_exp_rpow {f : ℂ → E} {a b d p q : ℝ}
     (hab : a < b) (hd_pos : 0 < d)
     (hd : DiffContOnCl ℂ f (re ⁻¹' Ioo a b))
@@ -605,8 +622,8 @@ end NormedSpace
 
 /-! ### Global finite-order specializations -/
 
-/-- **Polynomial-edge Phragmén–Lindelöf interpolation** for complex functions of global finite
-order (`TauCeti.IsFiniteOrder`). -/
+/-- *Polynomial-edge Phragmén–Lindelöf interpolation* for complex functions of global finite
+order ({name}`TauCeti.IsFiniteOrder`). -/
 theorem norm_le_mul_rpow_interp_of_isFiniteOrder {f : ℂ → ℂ} {a b C₁ C₂ d p q : ℝ} {z : ℂ}
     (hd_pos : 0 < d)
     (hd : DiffContOnCl ℂ f (re ⁻¹' Ioo a b))
@@ -619,8 +636,9 @@ theorem norm_le_mul_rpow_interp_of_isFiniteOrder {f : ℂ → ℂ} {a b C₁ C�
       (d + |z.im|) ^ ((1 - (z.re - a) / (b - a)) * p + (z.re - a) / (b - a) * q) :=
   norm_le_mul_rpow_interp_of_isBigO_exp_rpow hd_pos hd (hg.exists_isBigO_exp_mul_rpow _) ha hb hz
 
-/-- Asymptotic `O(|t| ^ p)` and `O(|t| ^ q)` vertical-line bounds along `cocompact ℝ` upgrade, for
-a complex function of global finite order, to a uniform interpolated bound on `a ≤ Re z ≤ b`. -/
+/-- Asymptotic $`O(|t|^p)` and $`O(|t|^q)` vertical-line bounds along {lean}`cocompact ℝ` upgrade,
+for a complex function of global finite order, to a uniform interpolated bound on
+$`a \le \operatorname{Re} z \le b`. -/
 theorem exists_norm_le_mul_rpow_interp_of_isFiniteOrder {f : ℂ → ℂ} {a b d p q : ℝ}
     (hab : a < b) (hd_pos : 0 < d)
     (hd : DiffContOnCl ℂ f (re ⁻¹' Ioo a b))

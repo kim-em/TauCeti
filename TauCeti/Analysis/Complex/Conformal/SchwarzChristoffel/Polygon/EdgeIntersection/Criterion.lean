@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Polygon.BoundedArcInjective
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Polygon.InfinityIntersection
 
+set_option doc.verso true
+
 /-!
 # Simplicity from Schwarz--Christoffel side intersections
 
@@ -20,8 +22,8 @@ interior bounded by these sides.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -34,8 +36,8 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- **Injectivity of the finite boundary map from side intersections.** For strictly ordered
-prevertices with integrable exponents and total exponent `-2`, the finite boundary map is injective
+/-- *Injectivity of the finite boundary map from side intersections.* For strictly ordered
+prevertices with integrable exponents and total exponent $`-2`, the finite boundary map is injective
 when the bounded sides meet only at consecutive vertices and each closing side meets the bounded
 sides only at its finite endpoint. -/
 theorem schwarzChristoffelBoundary_injective_of_polygon_edge_intersections
@@ -109,8 +111,8 @@ theorem schwarzChristoffelBoundary_injective_of_polygon_edge_intersections
         ⟨(lt_of_not_ge hx₀).le, (lt_of_not_ge hxn).le⟩
         ⟨(lt_of_not_ge hy₀).le, (lt_of_not_ge hyn).le⟩ heq)
 
-/-- **The finite boundary avoids the vertex at infinity.** For ordered prevertices with integrable
-exponents and total exponent below `-1`, if the left closing side meets each bounded side only at
+/-- *The finite boundary avoids the vertex at infinity.* For ordered prevertices with integrable
+exponents and total exponent below $`-1`, if the left closing side meets each bounded side only at
 its finite endpoint, then no finite parameter is sent to the vertex at infinity. -/
 theorem schwarzChristoffelBoundary_ne_vertexAtInfinity_of_left_edge_intersection
     (a e : Fin (n + 2) → ℝ) (z₀ : UpperHalfPlane) (ha : Monotone a)
@@ -155,7 +157,7 @@ theorem schwarzChristoffelBoundary_ne_vertexAtInfinity_of_left_edge_intersection
 
 /-- A side-intersection criterion for simplicity of the compactified
 Schwarz--Christoffel boundary. The finite prevertices are strictly ordered, their exponents
-are integrable, and the total exponent is `-2`. Bounded sides may make reentrant turns.
+are integrable, and the total exponent is $`-2`. Bounded sides may make reentrant turns.
 The three intersection hypotheses say that nonadjacent bounded sides are disjoint,
 adjacent ones meet only at their common vertex, and the bounded arc meets either closing
 side only at its finite endpoint. -/

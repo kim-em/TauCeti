@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Meromorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of invariant meromorphic functions to the compactified quotient
@@ -15,11 +18,11 @@ under a discrete Fuchsian group, holomorphic at sufficiently large heights in a 
 coordinate for each cusp, and satisfies an exponential growth bound there, it descends to a
 meromorphic function on the compactified quotient.
 
-The construction reuses `Subgroup.existsUnique_meromorphicAt_quotientMk` on the ordinary orbit
+The construction reuses {name}`Subgroup.existsUnique_meromorphicAt_quotientMk` on the ordinary orbit
 quotient and the explicit compactified carrier. It assigns zero at the adjoined cusps: meromorphy
 and order depend only on the punctured germ, so
 these point values do not affect either conclusion. The order bounds use the width of the
-chosen normalized cusp datum; growth at rate `2πk / w` gives order at least `-k`.
+chosen normalized cusp datum; growth at rate $`2\pi k / w` gives order at least $`-k`.
 
 Conversely, any meromorphic extension forces eventual holomorphy and an exponential growth
 bound at every cusp. This gives an exact criterion for every choice of normalized cusp data,
@@ -28,20 +31,20 @@ than uniqueness of cusp point values, since meromorphic germs ignore those value
 
 ## Main declarations
 
-* `TauCeti.Fuchsian.meromorphicAt_of_forall_isBigO`: meromorphy of a function on the compactified
-  quotient from its meromorphic pullback and cusp growth.
-* `TauCeti.Fuchsian.exists_meromorphicAt_comp_ofQuotient`: descent and extension of an invariant
-  meromorphic function with controlled growth at every cusp.
-* `TauCeti.Fuchsian.exists_meromorphicAt_comp_ofQuotient_iff`: extension is equivalent to
+* {forward}`TauCeti.Fuchsian.meromorphicAt_of_forall_isBigO`: meromorphy of a function on the
+  compactified quotient from its meromorphic pullback and cusp growth.
+* {forward}`TauCeti.Fuchsian.exists_meromorphicAt_comp_ofQuotient`: descent and extension of an
+  invariant meromorphic function with controlled growth at every cusp.
+* {forward}`TauCeti.Fuchsian.exists_meromorphicAt_comp_ofQuotient_iff`: extension is equivalent to
   eventual holomorphy and exponential growth at each cusp.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, §§2.4–2.5.
-* Otto Forster, *Lectures on Riemann Surfaces*, §19.
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, §§2.4–2.5.
+* Otto Forster, _Lectures on Riemann Surfaces_, §19.
 
 The analytic cusp criterion reuses Mathlib's periodic cusp function and removable singularity
-results, through `TauCeti.Subgroup.CuspDatum.meromorphicAt_cuspExtension_zero`.
+results, through {name}`TauCeti.Subgroup.CuspDatum.meromorphicAt_cuspExtension_zero`.
 -/
 
 public noncomputable section
@@ -82,10 +85,10 @@ on the compactified quotient when it is holomorphic at sufficiently large normal
 and has at most exponential growth at every cusp. The extension pulls back along the ordinary
 orbit projection to the original function.
 
-For any such cusp datum and integer growth rate, the extension has order at least the negative
-of that integer, by `Subgroup.CompactifiedQuotient.neg_le_meromorphicOrderAt_ofCusp`. Its interior
-orders satisfy the elliptic ramification formula
-`Subgroup.CompactifiedQuotient.meromorphicOrderAt_comp_ofQuotient_mk`. -/
+For any such cusp datum and integer growth rate, the extension has order at least the negative of
+that integer, by {name}`Subgroup.CompactifiedQuotient.neg_le_meromorphicOrderAt_ofCusp`. Its
+interior orders satisfy the elliptic ramification formula
+{name}`Subgroup.CompactifiedQuotient.meromorphicOrderAt_comp_ofQuotient_mk`. -/
 theorem exists_meromorphicAt_comp_ofQuotient (hinv : ∀ (g : Γ) (z : ℍ), f (g • z) = f z)
     (hmero : ∀ z, RiemannSurface.MeromorphicAt f z)
     (hgrowth : ∀ C : Γ.CuspOrbit, ∃ (D : Γ.CuspDatum) (k : ℤ), D.cuspOrbit = C ∧

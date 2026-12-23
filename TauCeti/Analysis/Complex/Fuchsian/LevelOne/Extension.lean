@@ -8,25 +8,29 @@ module
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.LevelOne
 public import TauCeti.Analysis.Complex.Fuchsian.LevelOne.ModularInvariant
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Meromorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The modular invariant on the compactified level-one quotient
 
-The descended modular invariant extends meromorphically to the compact Riemann surface
-obtained by adjoining the unique modular cusp. Its order at that cusp is exactly `-1`:
-in the normalized width-one chart it is `q⁻¹` times the analytic cusp function of `q j`,
-whose value at zero is `1`. On the coarse quotient the extension agrees with `jQuotient`,
-and its local multiplicities agree with those already computed there.
+The descended modular invariant extends meromorphically to the compact Riemann surface obtained by
+adjoining the unique modular cusp. Its order at that cusp is exactly $`-1`: in the normalized
+width-one chart it is $`q^{-1}` times the analytic cusp function of $`q \cdot j`, whose value at
+zero is $`1`. On the coarse quotient the extension agrees with
+{forward_lean (ns := TauCeti.ModularGroup)}`jQuotient`, and its local multiplicities agree with
+those already computed there.
 
-`jCompactified` is complex-valued, using value zero at the pole as a representative of its
-meromorphic germ. Meromorphy and order depend only on punctured neighbourhoods, so this
-assigned value does not remove the pole. The target surface is the constructed compactified
-orbit quotient; no identification with the Riemann sphere is used.
+{forward (full := TauCeti.ModularGroup.jCompactified)}`jCompactified` is complex-valued, using value
+zero at the pole as a representative of its meromorphic germ. Meromorphy and order depend only on
+punctured neighbourhoods, so this assigned value does not remove the pole. The target surface is the
+constructed compactified orbit quotient; no identification with the Riemann sphere is used.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, §§2.4–2.5.
-* Jean-Pierre Serre, *A Course in Arithmetic*, Chapter VII, §§3–4.
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, §§2.4–2.5.
+* Jean-Pierre Serre, _A Course in Arithmetic_, Chapter VII, §§3–4.
 -/
 
 public noncomputable section

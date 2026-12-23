@@ -14,20 +14,22 @@ import TauCeti.Topology.MetricSpace.Holder
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
+set_option doc.verso true
+
 /-!
 # Hölder bounds for the planar Cauchy transform
 
 The input support and output disc are fixed separately. Truncating the reciprocal kernel at the
 sum of their radii preserves the actual Cauchy integral and yields bounds in the Hölder norm.
-The normalization is `π⁻¹`, with conjugate Wirtinger operator
-`(2 : ℂ)⁻¹ • (D f 1 + I • D f I)`, where `D f` is the real Fréchet derivative.
+The normalization is $`\pi^{-1}`, with conjugate Wirtinger operator
+$`(2 : \mathbb{C})^{-1} \cdot (D f 1 + I \cdot D f I)`, where $`D f` is the real Fréchet derivative.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, Appendix B.
-* The Cauchy/Beurling Hölder development in `t4v1/damian_formalizare`,
-  `MorseFloer/Part2/CauchyPompeiu.lean` and `CauchyHolder.lean`, uses a Cauchy transform with
-  normalization `(2π)⁻¹` for twice the conjugate Wirtinger derivative. The normalization here
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, Appendix B.
+* The Cauchy/Beurling Hölder development in the repository t4v1/damian\_formalizare,
+  MorseFloer/Part2/CauchyPompeiu.lean and CauchyHolder.lean, uses a Cauchy transform with
+  normalization $`(2\pi)^{-1}` for twice the conjugate Wirtinger derivative. The normalization here
   is twice that transform.
 -/
 
@@ -41,8 +43,8 @@ namespace TauCeti
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
   {f : ℂ → F} {c w : ℂ} {r R : ℝ}
 
-/-- The normalized Cauchy transform has a fixed-disc supremum bound `2(r+R) M` whenever the
-source is supported in the input disc and bounded by `M`. -/
+/-- The normalized Cauchy transform has a fixed-disc supremum bound {lean}`2 * (r + R) * M` whenever
+the source is supported in the input disc and bounded by {lean}`M`. -/
 theorem norm_pi_inv_smul_integral_sub_inv_smul_le
     (hr : 0 ≤ r) (hR : 0 ≤ R) (hs : Function.support f ⊆ closedBall c r)
     {M : ℝ} (hM : ∀ z, ‖f z‖ ≤ M) (hw : w ∈ closedBall c R) :
@@ -59,7 +61,7 @@ theorem norm_pi_inv_smul_integral_sub_inv_smul_le
       field_simp
 
 /-- On a fixed output disc the normalized Cauchy transform preserves the Hölder exponent,
-with the function-term bound `2(r+R)` and no loss in the exponent. -/
+with the function-term bound $`2(r+R)` and no loss in the exponent. -/
 theorem holderOnWith_pi_inv_smul_integral_sub_inv_smul
     {H α : ℝ≥0} (hα : 0 < α) (hf : HolderWith H α f)
     (hr : 0 ≤ r) (hR : 0 ≤ R) (hs : Function.support f ⊆ closedBall c r) :

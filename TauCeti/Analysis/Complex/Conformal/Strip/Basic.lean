@@ -11,35 +11,42 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Complex.ReImTopology
 import TauCeti.Analysis.Analytic.IsolatedZeros
 import TauCeti.Order.Filter.Tendsto
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps on the closed strip
 
-The closed strip `ℝ × [0, 1] = {z | 0 ≤ z.im ≤ 1}` is the closure of the open strip
-`ℝ × (0, 1) = {z | 0 < z.im < 1}`, so an identity between maps continuous on the closed strip
-extends from the open strip to the closed strip.
+The closed strip $`\mathbb{R} \times [0, 1] = \{z \mid 0 \le \operatorname{Im}(z) \le 1\}` is the
+closure of the open strip $`\mathbb{R} \times (0, 1) = \{z \mid 0 < \operatorname{Im}(z) < 1\}`, so
+an identity between maps continuous on the closed strip extends from the open strip to the closed
+strip.
 
-The real translations `z ↦ z + c` preserve each horizontal line and each horizontal strip, while
-the reflection `z ↦ i - z` preserves the open and the closed strip and exchanges both its two
-boundary lines and its two ends.
+The real translations $`z \mapsto z + c` preserve each horizontal line and each horizontal strip,
+while the reflection $`z \mapsto i - z` preserves the open and the closed strip and exchanges both
+its two boundary lines and its two ends.
 
 ## Main results
 
-* `TauCeti.eqOn_add_closedStrip_of_eqOn_strip`: two maps continuous on the closed strip which
-  differ by a real translation on the open strip differ by that translation on the closed strip.
-* `TauCeti.tendsto_comap_re_inf_principal`: a self-map of a set `S` acting on real parts by a map
-  `g` with `g → l'` along `l` sends the end `comap re l` of `S` to the end `comap re l'`.
-* `TauCeti.image_add_ofReal_setOf_im_eq`, `TauCeti.bijOn_add_ofReal_setOf_im_mem`: a real
-  translation preserves each horizontal line and each horizontal strip.
-* `TauCeti.bijOn_I_sub_strip`, `TauCeti.bijOn_I_sub_closedStrip`: the reflection `z ↦ i - z`
-  is a bijection of the open and of the closed strip.
-* `TauCeti.image_I_sub_setOf_im_eq`: the reflection `z ↦ i - z` maps the line `z.im = a` onto
-  the line `z.im = 1 - a`.
-* `TauCeti.exists_mem_strip_of_eventually`: a property holding near the negative end of the closed
-  strip holds at some point of the open strip.
-* `TauCeti.finite_strip_inter_preimage_singleton`: a nonconstant holomorphic map on the open strip,
-  continuous on the closed strip with limits at both ends, takes each value other than its limits
-  and its values on the boundary lines only finitely often.
+* {forward}`TauCeti.eqOn_add_closedStrip_of_eqOn_strip`: two maps continuous on the closed strip
+  which differ by a real translation on the open strip differ by that translation on the closed
+  strip.
+* {forward}`TauCeti.tendsto_comap_re_inf_principal`: a self-map of a set $`S` acting on real parts
+  by a map $`g` with $`g \to l'` along $`l` sends the end
+  {forward_lean (ns := TauCeti)}`Filter.comap Complex.re l` of $`S` to the end
+  {forward_lean (ns := TauCeti)}`Filter.comap Complex.re l'`.
+* {forward}`TauCeti.image_add_ofReal_setOf_im_eq`, {forward}`TauCeti.bijOn_add_ofReal_setOf_im_mem`:
+  a real translation preserves each horizontal line and each horizontal strip.
+* {forward}`TauCeti.bijOn_I_sub_strip`, {forward}`TauCeti.bijOn_I_sub_closedStrip`: the reflection
+  $`z \mapsto i - z` is a bijection of the open and of the closed strip.
+* {forward}`TauCeti.image_I_sub_setOf_im_eq`: the reflection $`z \mapsto i - z` maps the line
+  $`\operatorname{Im}(z) = a` onto the line $`\operatorname{Im}(z) = 1 - a`.
+* {forward}`TauCeti.exists_mem_strip_of_eventually`: a property holding near the negative end of the
+  closed strip holds at some point of the open strip.
+* {forward}`TauCeti.finite_strip_inter_preimage_singleton`: a nonconstant holomorphic map on the
+  open strip, continuous on the closed strip with limits at both ends, takes each value other than
+  its limits and its values on the boundary lines only finitely often.
 -/
 
 public section
@@ -49,8 +56,9 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- Two maps `u` and `v`, continuous on the closed strip `0 ≤ z.im ≤ 1`, with `u z = v (z + c)` for
-a real `c` on the open strip `0 < z.im < 1`, satisfy `u z = v (z + c)` on the closed strip. -/
+/-- Two maps {lean}`u` and {lean}`v`, continuous on the closed strip
+$`0 \le \operatorname{Im}(z) \le 1`, with $`u(z) = v(z + c)` for a real {lean}`c` on the open strip
+$`0 < \operatorname{Im}(z) < 1`, satisfy $`u(z) = v(z + c)` on the closed strip. -/
 theorem eqOn_add_closedStrip_of_eqOn_strip {u v : ℂ → ℂ} {c : ℝ}
     (huc : ContinuousOn u {z | z.im ∈ Icc 0 1}) (hvc : ContinuousOn v {z | z.im ∈ Icc 0 1})
     (h : EqOn u (fun z => v (z + c)) {z | z.im ∈ Ioo 0 1}) :
@@ -61,16 +69,18 @@ theorem eqOn_add_closedStrip_of_eqOn_strip {u v : ℂ → ℂ} {c : ℝ}
   refine h.of_subset_closure huc ?_ (fun z hz => Ioo_subset_Icc_self hz) hclosure
   exact hvc.comp (continuous_id.add continuous_const).continuousOn fun z hz => by simpa using hz
 
-/-- A map `φ` of `ℂ` sending `S` into itself and acting on real parts by `g`, that is,
-`(φ z).re = g z.re`, sends the end `comap re l ⊓ 𝓟 S` of `S` to the end `comap re l' ⊓ 𝓟 S`
-whenever `g` tends to `l'` along `l`. -/
+/-- A map {lean}`φ` of $`\mathbb{C}` sending {lean}`S` into itself and acting on real parts by
+{lean}`g`, that is, {lean}`∀ z, (φ z).re = g z.re`, sends the end {lean}`comap re l ⊓ 𝓟 S` of
+{lean}`S` to the end {lean}`comap re l' ⊓ 𝓟 S` whenever {lean}`g` tends to {lean}`l'` along
+{lean}`l`. -/
 theorem tendsto_comap_re_inf_principal {φ : ℂ → ℂ} {g : ℝ → ℝ} (hφ : ∀ z, (φ z).re = g z.re)
     {S : Set ℂ} (hS : MapsTo φ S S) {l l' : Filter ℝ} (hg : Tendsto g l l') :
     Tendsto φ (comap re l ⊓ 𝓟 S) (comap re l' ⊓ 𝓟 S) :=
   Tendsto.inf_principal_of_mapsTo (tendsto_comap_iff.mpr (by
     simpa [Function.comp_def, hφ] using hg.comp (tendsto_comap.mono_left inf_le_left))) hS
 
-/-- A real translation `z ↦ z + c` maps each horizontal line `z.im = a` onto itself. -/
+/-- A real translation $`z \mapsto z + c` maps each horizontal line $`\operatorname{Im}(z) = a` onto
+itself. -/
 theorem image_add_ofReal_setOf_im_eq (c a : ℝ) :
     (fun z : ℂ => z + c) '' {z | z.im = a} = {z | z.im = a} := by
   ext z
@@ -78,31 +88,36 @@ theorem image_add_ofReal_setOf_im_eq (c a : ℝ) :
   rintro ⟨z, hz, rfl⟩
   simpa using hz
 
-/-- A real translation `z ↦ z + c` is a bijection of every horizontal strip `{z | z.im ∈ S}`. -/
+/-- A real translation $`z \mapsto z + c` is a bijection of every horizontal strip
+{lean}`{z : ℂ | z.im ∈ S}`.
+-/
 theorem bijOn_add_ofReal_setOf_im_mem (c : ℝ) (S : Set ℝ) :
     BijOn (fun z : ℂ => z + c) {z | z.im ∈ S} {z | z.im ∈ S} :=
   ⟨fun z hz => by simpa using hz, (add_left_injective _).injOn,
     fun w hw => ⟨w - c, by simpa using hw, by simp⟩⟩
 
-/-- The reflection `z ↦ i - z` is a bijection of every horizontal strip `{z | z.im ∈ S}` with `S`
-symmetric about `1 / 2`. -/
+/-- The reflection $`z \mapsto i - z` is a bijection of every horizontal strip
+{lean}`{z : ℂ | z.im ∈ S}` with {lean}`S` symmetric about $`1 / 2`. -/
 theorem bijOn_I_sub_setOf_im_mem {S : Set ℝ} (hS : ∀ t ∈ S, 1 - t ∈ S) :
     BijOn (fun z : ℂ => I - z) {z | z.im ∈ S} {z | z.im ∈ S} :=
   ⟨fun z hz => by simpa using hS _ hz, (sub_right_injective).injOn,
     fun w hw => ⟨I - w, by simpa using hS _ hw, sub_sub_cancel _ _⟩⟩
 
-/-- The reflection `z ↦ i - z` is a bijection of the open strip `0 < z.im < 1`. -/
+/-- The reflection $`z \mapsto i - z` is a bijection of the open strip
+$`0 < \operatorname{Im}(z) < 1`. -/
 theorem bijOn_I_sub_strip :
     BijOn (fun z : ℂ => I - z) {z | z.im ∈ Ioo 0 1} {z | z.im ∈ Ioo 0 1} :=
   bijOn_I_sub_setOf_im_mem fun t ht => ⟨by linarith [ht.2], by linarith [ht.1]⟩
 
-/-- The reflection `z ↦ i - z` is a bijection of the closed strip `0 ≤ z.im ≤ 1`. -/
+/-- The reflection $`z \mapsto i - z` is a bijection of the closed strip
+$`0 \le \operatorname{Im}(z) \le 1`. -/
 theorem bijOn_I_sub_closedStrip :
     BijOn (fun z : ℂ => I - z) {z | z.im ∈ Icc 0 1} {z | z.im ∈ Icc 0 1} :=
   bijOn_I_sub_setOf_im_mem fun t ht => ⟨by linarith [ht.2], by linarith [ht.1]⟩
 
-/-- The reflection `z ↦ i - z` maps the horizontal line `z.im = a` onto the line `z.im = 1 - a`;
-in particular it exchanges the two boundary lines of the strip. -/
+/-- The reflection $`z \mapsto i - z` maps the horizontal line $`\operatorname{Im}(z) = a` onto the
+line $`\operatorname{Im}(z) = 1 - a`; in particular it exchanges the two boundary lines of the
+strip. -/
 theorem image_I_sub_setOf_im_eq (a : ℝ) :
     (fun z : ℂ => I - z) '' {z | z.im = a} = {z | z.im = 1 - a} := by
   ext w
@@ -110,8 +125,9 @@ theorem image_I_sub_setOf_im_eq (a : ℝ) :
   rintro ⟨z, hz, rfl⟩
   simp_all
 
-/-- A property holding near the negative end `comap re atBot ⊓ 𝓟 {z | 0 ≤ z.im ≤ 1}` of the closed
-strip holds at some point of the open strip `0 < z.im < 1`. -/
+/-- A property holding near the negative end
+{lean}`comap re atBot ⊓ 𝓟 {z : ℂ | 0 ≤ z.im ∧ z.im ≤ 1}` of the closed strip holds at some point of
+the open strip $`0 < \operatorname{Im}(z) < 1`. -/
 theorem exists_mem_strip_of_eventually {p : ℂ → Prop}
     (hp : ∀ᶠ z in comap re atBot ⊓ 𝓟 {z | z.im ∈ Icc 0 1}, p z) :
     ∃ z ∈ {z : ℂ | z.im ∈ Ioo 0 1}, p z := by
@@ -119,9 +135,10 @@ theorem exists_mem_strip_of_eventually {p : ℂ → Prop}
   exact ⟨⟨r, 1 / 2⟩, ⟨by norm_num, by norm_num⟩,
     hr r le_rfl _ rfl ⟨by norm_num, by norm_num⟩⟩
 
-/-- A map continuous on the closed strip `0 ≤ z.im ≤ 1` and holomorphic on the open strip, not
-constant there and with limits `x` and `y` at the two ends, takes a value `q ∉ {x, y}` which it
-does not take on the two boundary lines only finitely often on the open strip. -/
+/-- A map continuous on the closed strip $`0 \le \operatorname{Im}(z) \le 1` and holomorphic on the
+open strip, not constant there and with limits {lean}`x` and {lean}`y` at the two ends, takes a
+value {lean}`q ∉ ({x, y} : Set ℂ)` which it does not take on the two boundary lines only finitely
+often on the open strip. -/
 theorem finite_strip_inter_preimage_singleton {g : ℂ → ℂ} {x y q : ℂ}
     (hgc : ContinuousOn g {z | z.im ∈ Icc 0 1}) (hgd : DifferentiableOn ℂ g {z | z.im ∈ Ioo 0 1})
     (hgx : Tendsto g (comap re atBot ⊓ 𝓟 {z | z.im ∈ Icc 0 1}) (𝓝 x))

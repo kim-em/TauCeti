@@ -10,33 +10,37 @@ public import TauCeti.Analysis.Complex.GrowthOrder.Exponential
 public import TauCeti.Analysis.Analytic.ExtractZeros
 
 import Mathlib.Analysis.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removing a zero without increasing the order of growth
 
-An entire function that is not identically zero factors as `(z - c)^m * g(z)`, where
-`m = analyticOrderNatAt f c` and `g` is entire and nonzero at `c`. The cofactor has the
-same upper bound `TauCeti.OrderLE` on its growth. This holds at every complex center and
-for every real order, including the native convention for constants at negative order.
+An entire function that is not identically zero factors as $`(z - c)^m \cdot g(z)`, where
+$`m = \operatorname{analyticOrderNatAt}(f, c)` and $`g` is entire and nonzero at $`c`. The cofactor
+has the same upper bound {name}`TauCeti.OrderLE` on its growth. This holds at every complex center
+and for every real order, including the native convention for constants at negative order.
 
 This is the origin-zero removal step preceding Hadamard factorization. Analytic extraction
 uses the finite-zero factorization API; away from a sufficiently large disk the cofactor
 is bounded in norm by the original function. The origin factor also occurs in Matteo Cipollina's
 PNT+ Hadamard denominator.
 
-Removing finitely many zeros in turn gives the finite-zero case of Hadamard factorization: an
-entire function of order at most `ρ` with only finitely many zeros is `P(z) exp(Q(z))` for
-polynomials `P` and `Q` with `Q` of natural degree at most `⌊ρ⌋₊`
-(`TauCeti.OrderLE.exists_eq_polynomial_eval_mul_cexp_of_finite_zeros`). When `Q` has natural
-degree at most one, `P(z) exp(Q(z))` is `O(exp (c ‖z‖))` at infinity for some real `c`
-(`TauCeti.exists_isBigO_polynomial_eval_mul_cexp_of_natDegree_le_one`).
+Removing finitely many zeros in turn gives the finite-zero case of Hadamard factorization: an entire
+function of order at most $`\rho` with only finitely many zeros is $`P(z) \exp(Q(z))` for
+polynomials $`P` and $`Q` with $`Q` of natural degree at most $`\lfloor\rho\rfloor_+`
+({forward}`TauCeti.OrderLE.exists_eq_polynomial_eval_mul_cexp_of_finite_zeros`). When $`Q` has
+natural degree at most one, $`P(z) \exp(Q(z))` is $`O(\exp (c \|z\|))` at infinity for some real
+$`c` ({forward}`TauCeti.exists_isBigO_polynomial_eval_mul_cexp_of_natDegree_le_one`).
 
 ## References
 
-* K. S. Kedlaya, [*Notes on analytic number theory*](https://kskedlaya.org/papers/ant-ptx.pdf),
+* K. S. Kedlaya, [_Notes on analytic number theory_](https://kskedlaya.org/papers/ant-ptx.pdf),
   Theorem 8.7 proof (p.49) and Exercise 8.4.10 (p.52), for the Hadamard growth estimates.
-* A. Kupers, *Lectures on complex analysis*, §14.1, the finite-order Hadamard context.
-* [PNT+ Hadamard factorization](https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/58bf81d2ac766ad4a1f64583fc5ca6403a22f2fb/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization.lean#L219).
+* A. Kupers, _Lectures on complex analysis_, §14.1, the finite-order Hadamard context.
+* [PNT+ Hadamard
+  factorization](https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/58bf81d2ac766ad4a1f64583fc5ca6403a22f2fb/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization.lean#L219).
 -/
 
 public section
@@ -45,9 +49,9 @@ open Complex Filter Asymptotics Bornology Topology
 
 namespace TauCeti
 
-/-- If an entire function is not identically zero and has growth bounded by `OrderLE f ρ`,
+/-- If an entire function is not identically zero and has growth bounded by {lean}`OrderLE f ρ`,
 then removing its full zero at any center gives an entire cofactor nonzero there,
-with the same upper bound `OrderLE g ρ`. -/
+with the same upper bound {forward_lean}`OrderLE g ρ`. -/
 theorem OrderLE.exists_eq_sub_pow_mul {f : ℂ → ℂ} {ρ : ℝ}
     (h : OrderLE f ρ) (hf : Differentiable ℂ f) (hnot : ∃ z, f z ≠ 0) (c : ℂ) :
     ∃ g : ℂ → ℂ, Differentiable ℂ g ∧ g c ≠ 0 ∧ OrderLE g ρ ∧
@@ -84,8 +88,8 @@ theorem OrderLE.exists_eq_sub_pow_mul {f : ℂ → ℂ} {ρ : ℝ}
   exact ⟨g, differentiableOn_univ.mp hg.differentiableOn, hg0,
     (IsBigO.of_bound' hdom).orderLE h, hfg'⟩
 
-/-- An entire function of order at most `ρ` with finitely many zeros is a polynomial times the
-exponential of a polynomial of natural degree at most `⌊ρ⌋₊`. -/
+/-- An entire function of order at most {lean}`ρ` with finitely many zeros is a polynomial times the
+exponential of a polynomial of natural degree at most $`\lfloor\rho\rfloor_+`. -/
 theorem OrderLE.exists_eq_polynomial_eval_mul_cexp_of_finite_zeros {f : ℂ → ℂ} {ρ : ℝ}
     (h : OrderLE f ρ) (hf : Differentiable ℂ f) (hfin : {z | f z = 0}.Finite) :
     ∃ P Q : Polynomial ℂ, Q.natDegree ≤ ⌊ρ⌋₊ ∧ ∀ z, f z = P.eval z * exp (Q.eval z) := by
@@ -112,7 +116,7 @@ theorem OrderLE.exists_eq_polynomial_eval_mul_cexp_of_finite_zeros {f : ℂ → 
   exact ⟨P, Q, hQ, fun z ↦ by rw [hfg z, hgQ z]⟩
 
 /-- A polynomial times the exponential of a polynomial of natural degree at most one grows at
-most exponentially: it is `O(exp (c ‖z‖))` at infinity for some real `c`. -/
+most exponentially: it is $`O(\exp (c \|z\|))` at infinity for some real $`c`. -/
 theorem exists_isBigO_polynomial_eval_mul_cexp_of_natDegree_le_one {P Q : Polynomial ℂ}
     (hQ : Q.natDegree ≤ 1) :
     ∃ c : ℝ, (fun z ↦ P.eval z * exp (Q.eval z)) =O[cobounded ℂ]

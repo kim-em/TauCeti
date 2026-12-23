@@ -15,58 +15,66 @@ import TauCeti.Analysis.Complex.Runge.Basic
 import TauCeti.Analysis.Meromorphic.Basic
 import TauCeti.Analysis.Normed.Module.Exhaustion
 import TauCeti.Topology.Codiscrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mittag-Leffler theorem and holomorphic functions with prescribed isolated singularities
 
-Let `Ω` be a subset of `ℂ`, not necessarily open, let `E ⊆ Ω` be a relatively closed discrete
-subset (`Eᶜ ∈ Filter.codiscreteWithin Ω`), and let `F` be a complex Banach space. Given at each
-point `a : E` a local singular germ `P a : ℂ → F` complex-differentiable on a punctured neighborhood
-of `a.val` (allowing poles of arbitrary order as well as essential singularities), this file
-constructs a global function `f : ℂ → F` complex-differentiable on `Ω \ E` such that at every
-`a : E` the difference `f - P a` agrees on `𝓝[≠] a.val` with a function complex-analytic at `a.val`.
-The construction runs on an open set; a general `Ω` is first thickened to the open superset
-`(derivedSet E)ᶜ`, within which `Eᶜ` is still codiscrete
-(`TauCeti.subset_compl_derivedSet_of_compl_mem_codiscreteWithin`).
+Let $`\Omega` be a subset of $`\mathbb{C}`, not necessarily open, let $`E \subseteq \Omega` be a
+relatively closed discrete subset ({forward_lean}`(Eᶜ : Set ℂ) ∈ Filter.codiscreteWithin Ω`), and
+let $`F` be a complex Banach space. Given at each point $`a : E` a local singular germ
+$`P a : \mathbb{C} \to F` complex-differentiable on a punctured neighborhood of $`a` (allowing poles
+of arbitrary order as well as essential singularities), this file constructs a global function
+$`f : \mathbb{C} \to F` complex-differentiable on $`\Omega \setminus E` such that at every $`a : E`
+the difference $`f - P(a)` agrees on $`\mathcal{N}[\neq](a)` with a function complex-analytic at
+$`a`. The construction runs on an open set; a general $`\Omega` is first thickened to the open
+superset {forward_lean}`(derivedSet (E : Set ℂ))ᶜ`, within which $`E^c` is still codiscrete
+({name}`TauCeti.subset_compl_derivedSet_of_compl_mem_codiscreteWithin`).
 
-Specializing to meromorphic germs `MeromorphicAt (P a) a.val` yields the **Mittag-Leffler theorem**
-on arbitrary subsets of `ℂ` (`TauCeti.exists_meromorphic_prescribed_principal_parts`, together
-with its normal-form refinement `TauCeti.exists_meromorphicNFOn_prescribed_principal_parts` and
-scalar polynomial principal-part form `TauCeti.exists_meromorphic_principalPart_eq`).
+Specializing to meromorphic germs $`\operatorname{MeromorphicAt}(P(a), a)` yields the
+*Mittag-Leffler theorem* on arbitrary subsets of $`\mathbb{C}`
+({forward}`TauCeti.exists_meromorphic_prescribed_principal_parts`, together with its normal-form
+refinement {forward}`TauCeti.exists_meromorphicNFOn_prescribed_principal_parts` and scalar
+polynomial principal-part form {forward}`TauCeti.exists_meromorphic_principalPart_eq`).
 
-The predicate `TauCeti.HasPrescribedSingularities f Ω E P` packages the realization condition and
-records its algebraic and geometric properties: congruence and invariance under changing the
-prescribed germs by analytic germs, closure under linear operations, restriction to subsets,
-compatibility with precomposition (in particular translations, nonzero complex dilations, and
-non-locally-constant analytic maps), characterization via `TauCeti.meromorphicGerms.principalPart`,
-and uniqueness of solutions on `Ω \ E` up to a function complex-differentiable on all of `Ω`
-(unique on `Ω` when `Ω` is open).
+The predicate $`\operatorname{HasPrescribedSingularities}(f, \Omega, E, P)` packages the realization
+condition and records its algebraic and geometric properties: congruence and invariance under
+changing the prescribed germs by analytic germs, closure under linear operations, restriction to
+subsets, compatibility with precomposition (in particular translations, nonzero complex dilations,
+and non-locally-constant analytic maps), characterization via
+{name}`TauCeti.meromorphicGerms.principalPart`, and uniqueness of solutions on $`\Omega \setminus E`
+up to a function complex-differentiable on all of $`\Omega` (unique on $`\Omega` when $`\Omega` is
+open).
 
 ## Main definitions and results
 
-* `TauCeti.HasPrescribedSingularities`: `f` is complex-differentiable on `Ω \ E` and `f - P a`
-  agrees on `𝓝[≠] a.val` with an analytic function at `a.val` for every `a : E`.
-* `TauCeti.HasPrescribedSingularities.comp_of_analyticOnNhd`: pullback of solutions along analytic
-  maps that are nowhere locally constant.
-* `TauCeti.HasPrescribedSingularities.exists_differentiableOn_eqOn_sub` and
-  `TauCeti.exists_differentiableOn_eqOn_sub_of_principalPart_mk_eq`: two solutions, or two scalar
-  functions with the same algebraic principal parts along `E`, differ on `Ω \ E` by a function
-  complex-differentiable on `Ω`, for arbitrary `Ω`.
-* `TauCeti.HasPrescribedSingularities.iff_exists_differentiableOn_eqOn_add`: given one solution
-  `f₁` on an open set `Ω`, any `f₂` realizes the same singularities if and only if it agrees on
-  `Ω \ E` with `f₁ + h` for a function `h` complex-differentiable on `Ω` (unique on `Ω`).
-* `TauCeti.exists_holomorphic_prescribed_isolated_singularities`: global realization of arbitrary
-  isolated singularities (including essential singularities) on `Ω \ E`.
-* `TauCeti.hasPrescribedSingularities_eval_inv_sub_iff`,
-  `TauCeti.exists_meromorphic_prescribed_principal_parts`, and
-  `TauCeti.exists_meromorphic_principalPart_eq`: polynomial principal-part characterization and the
-  Mittag-Leffler theorem on subsets of `ℂ`.
+* {forward}`TauCeti.HasPrescribedSingularities`: $`f` is complex-differentiable on
+  $`\Omega \setminus E` and $`f - P(a)` agrees on $`\mathcal{N}[\neq](a)` with an analytic function
+  at $`a` for every $`a : E`.
+* {forward}`TauCeti.HasPrescribedSingularities.comp_of_analyticOnNhd`: pullback of solutions along
+  analytic maps that are nowhere locally constant.
+* {forward}`TauCeti.HasPrescribedSingularities.exists_differentiableOn_eqOn_sub` and
+  {forward}`TauCeti.exists_differentiableOn_eqOn_sub_of_principalPart_mk_eq`: two solutions, or two
+  scalar functions with the same algebraic principal parts along $`E`, differ on
+  $`\Omega \setminus E` by a function complex-differentiable on $`\Omega`, for arbitrary $`\Omega`.
+* {forward}`TauCeti.HasPrescribedSingularities.iff_exists_differentiableOn_eqOn_add`: given one
+  solution $`f_1` on an open set $`\Omega`, any $`f_2` realizes the same singularities if and only
+  if it agrees on $`\Omega \setminus E` with $`f_1 + h` for a function $`h` complex-differentiable
+  on $`\Omega` (unique on $`\Omega`).
+* {forward}`TauCeti.exists_holomorphic_prescribed_isolated_singularities`: global realization of
+  arbitrary isolated singularities (including essential singularities) on $`\Omega \setminus E`.
+* {forward}`TauCeti.hasPrescribedSingularities_eval_inv_sub_iff`,
+  {forward}`TauCeti.exists_meromorphic_prescribed_principal_parts`, and
+  {forward}`TauCeti.exists_meromorphic_principalPart_eq`: polynomial principal-part characterization
+  and the Mittag-Leffler theorem on subsets of $`\mathbb{C}`.
 
 ## References
 
-* A. Rainer, *Advanced Complex Analysis*, Theorems 12.1 and 15.7.
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., Theorem 13.10.
-* L. V. Ahlfors, *Complex Analysis*, 3rd ed., Chapter 5, §2.1.
+* A. Rainer, _Advanced Complex Analysis_, Theorems 12.1 and 15.7.
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., Theorem 13.10.
+* L. V. Ahlfors, _Complex Analysis_, 3rd ed., Chapter 5, §2.1.
 -/
 
 public section
@@ -80,14 +88,15 @@ section Predicate
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- `HasPrescribedSingularities f Ω E P` states that `f : ℂ → F` is complex-differentiable on
-`Ω \ E` and, at each marked point `a : E`, differs on a punctured neighborhood of `a.val` from the
-prescribed local germ `P a` by a function complex-analytic at `a.val`. -/
+/-- {lean}`HasPrescribedSingularities f Ω E P` states that $`f : \mathbb{C} \to F` is
+complex-differentiable on {lean}`Ω \ E` and, at each marked point $`a : E`, differs on a punctured
+neighborhood of $`a` from the prescribed local germ $`P(a)` by a function complex-analytic at
+$`a`. -/
 def HasPrescribedSingularities (f : ℂ → F) (Ω E : Set ℂ) (P : E → ℂ → F) : Prop :=
   DifferentiableOn ℂ f (Ω \ E) ∧
     ∀ a : E, ∃ g : ℂ → F, AnalyticAt ℂ g a.val ∧ ∀ᶠ z in 𝓝[≠] a.val, f z - P a z = g z
 
-/-- Explicit characterization of `HasPrescribedSingularities`. -/
+/-- Explicit characterization of {name}`HasPrescribedSingularities`. -/
 theorem hasPrescribedSingularities_iff {f : ℂ → F} {Ω E : Set ℂ} {P : E → ℂ → F} :
     HasPrescribedSingularities f Ω E P ↔
       DifferentiableOn ℂ f (Ω \ E) ∧
@@ -96,20 +105,22 @@ theorem hasPrescribedSingularities_iff {f : ℂ → F} {Ω E : Set ℂ} {P : E �
 
 namespace HasPrescribedSingularities
 
-/-- A function realizing prescribed singularities along `E` is complex-differentiable on `Ω \ E`. -/
+/-- A function realizing prescribed singularities along {lean}`E` is complex-differentiable on
+{lean}`Ω \ E`. -/
 theorem differentiableOn {f : ℂ → F} {Ω E : Set ℂ} {P : E → ℂ → F}
     (hf : HasPrescribedSingularities f Ω E P) : DifferentiableOn ℂ f (Ω \ E) :=
   hf.1
 
-/-- At each `a : E`, `f - P a` agrees on `𝓝[≠] a.val` with a function complex-analytic at `a.val`.
+/-- At each $`a : E`, {lean}`f - P a` agrees on {lean}`𝓝[≠] a.val` with a function complex-analytic
+at {lean}`a.val`.
 -/
 theorem exists_analyticAt_sub {f : ℂ → F} {Ω E : Set ℂ} {P : E → ℂ → F}
     (hf : HasPrescribedSingularities f Ω E P) (a : E) :
     ∃ g : ℂ → F, AnalyticAt ℂ g a.val ∧ ∀ᶠ z in 𝓝[≠] a.val, f z - P a z = g z :=
   hf.2 a
 
-/-- With empty singular locus, `HasPrescribedSingularities` reduces to complex differentiability on
-`Ω`. -/
+/-- With empty singular locus, {name}`HasPrescribedSingularities` reduces to complex
+differentiability on {lean}`Ω`. -/
 @[simp]
 theorem _root_.TauCeti.hasPrescribedSingularities_empty {f : ℂ → F} {Ω : Set ℂ}
     {P : (∅ : Set ℂ) → ℂ → F} :
@@ -121,8 +132,8 @@ theorem _root_.TauCeti.hasPrescribedSingularities_empty {f : ℂ → F} {Ω : Se
 theorem zero (Ω E : Set ℂ) : HasPrescribedSingularities (0 : ℂ → F) Ω E 0 :=
   ⟨differentiableOn_const 0, fun _ => ⟨0, analyticAt_const, by simp⟩⟩
 
-/-- Congruence in `f`: replacing `f₁` by `f₂` agreeing with `f₁` on `Ω \ E` and on `𝓝[≠] a.val`
-for every `a : E` preserves `HasPrescribedSingularities`. -/
+/-- Congruence in $`f`: replacing {lean}`f₁` by {lean}`f₂` agreeing with {lean}`f₁` on {lean}`Ω \ E`
+and on $`\mathcal{N}[\neq](a)` for every $`a : E` preserves {name}`HasPrescribedSingularities`. -/
 theorem congr {f₁ f₂ : ℂ → F} {Ω E : Set ℂ} {P : E → ℂ → F}
     (hf₁ : HasPrescribedSingularities f₁ Ω E P) (hf : EqOn f₁ f₂ (Ω \ E))
     (hfE : ∀ a : E, f₁ =ᶠ[𝓝[≠] a.val] f₂) :
@@ -133,8 +144,9 @@ theorem congr {f₁ f₂ : ℂ → F} {Ω E : Set ℂ} {P : E → ℂ → F}
   filter_upwards [hfE a, heq] with z hzf hz
   rwa [← hzf]
 
-/-- On an open set `Ω` with `E ⊆ Ω` and `Eᶜ ∈ Filter.codiscreteWithin Ω`, replacing `f₁` by any
-`f₂` agreeing with `f₁` on `Ω \ E` preserves `HasPrescribedSingularities`. -/
+/-- On an open set {lean}`Ω` with $`E \subseteq \Omega` and {lean}`Eᶜ ∈ Filter.codiscreteWithin Ω`,
+replacing {lean}`f₁` by any {lean}`f₂` agreeing with {lean}`f₁` on {lean}`Ω \ E` preserves
+{name}`HasPrescribedSingularities`. -/
 theorem congr_of_eqOn {f₁ f₂ : ℂ → F} {Ω E : Set ℂ} {P : E → ℂ → F}
     (hf₁ : HasPrescribedSingularities f₁ Ω E P) (hΩ : IsOpen Ω) (hEΩ : E ⊆ Ω)
     (hE : Eᶜ ∈ codiscreteWithin Ω) (hf : EqOn f₁ f₂ (Ω \ E)) :
@@ -163,7 +175,7 @@ theorem neg {f : ℂ → F} {Ω E : Set ℂ} {P : E → ℂ → F}
   simp only [Pi.neg_apply, ← hz]
   abel
 
-/-- Negating both `f` and `P` preserves `HasPrescribedSingularities`. -/
+/-- Negating both {lean}`f` and {lean}`P` preserves {name}`HasPrescribedSingularities`. -/
 @[simp]
 theorem _root_.TauCeti.hasPrescribedSingularities_neg_iff {f : ℂ → F} {Ω E : Set ℂ}
     {P : E → ℂ → F} :
@@ -186,8 +198,9 @@ theorem const_smul {f : ℂ → F} {Ω E : Set ℂ} {P : E → ℂ → F}
   filter_upwards [heq] with z hz
   simp only [Pi.smul_apply, ← smul_sub, hz]
 
-/-- **Restriction compatibility.** Restricting the ambient set to `Ω' ⊆ Ω` and the singular locus
-to `E' ⊆ E` with `Ω' ∩ E ⊆ E'` preserves `HasPrescribedSingularities`. -/
+/-- *Restriction compatibility.* Restricting the ambient set to $`\Omega' \subseteq \Omega` and the
+singular locus to $`E' \subseteq E` with $`\Omega' \cap E \subseteq E'` preserves
+{name}`HasPrescribedSingularities`. -/
 theorem mono {f : ℂ → F} {Ω Ω' E E' : Set ℂ} {P : E → ℂ → F}
     (hf : HasPrescribedSingularities f Ω E P) (hΩ : Ω' ⊆ Ω) (hEE : E' ⊆ E)
     (hinter : Ω' ∩ E ⊆ E') :
@@ -195,15 +208,17 @@ theorem mono {f : ℂ → F} {Ω Ω' E E' : Set ℂ} {P : E → ℂ → F}
   ⟨hf.1.mono fun _ ⟨hzΩ', hzE'⟩ => ⟨hΩ hzΩ', fun hzE => hzE' (hinter ⟨hzΩ', hzE⟩)⟩,
     fun a => hf.2 ⟨a.val, hEE a.property⟩⟩
 
-/-- Restricting a solution from `(Ω, E)` to `(Ω', Ω' ∩ E)` for `Ω' ⊆ Ω`. -/
+/-- Restricting a solution from $`(\Omega, E)` to $`(\Omega', \Omega' \cap E)` for
+$`\Omega' \subseteq \Omega`. -/
 theorem restrict {f : ℂ → F} {Ω Ω' E : Set ℂ} {P : E → ℂ → F}
     (hf : HasPrescribedSingularities f Ω E P) (hΩ : Ω' ⊆ Ω) :
     HasPrescribedSingularities f Ω' (Ω' ∩ E) (fun a => P ⟨a.val, a.property.2⟩) :=
   hf.mono hΩ inter_subset_right Subset.rfl
 
-/-- **Precomposition compatibility.** Precomposing with a map `φ : ℂ → ℂ` complex-differentiable on
-`φ ⁻¹' (Ω \ E)` that is complex-analytic and maps `𝓝[≠] a.val` into `𝓝[≠] (φ a.val)` at every
-`a : φ ⁻¹' E` pulls back `HasPrescribedSingularities`. -/
+/-- *Precomposition compatibility.* Precomposing with a map $`\varphi : \mathbb{C} \to \mathbb{C}`
+complex-differentiable on {lean}`φ ⁻¹' (Ω \ E)` that is complex-analytic and maps
+$`\mathcal{N}[\neq](a)` into $`\mathcal{N}[\neq](\varphi(a))` at every $`a : \varphi^{-1}(E)` pulls
+back {name}`HasPrescribedSingularities`. -/
 theorem comp {f : ℂ → F} {Ω E : Set ℂ} {P : E → ℂ → F}
     (hf : HasPrescribedSingularities f Ω E P) {φ : ℂ → ℂ}
     (hφ_diff : DifferentiableOn ℂ φ (φ ⁻¹' (Ω \ E)))
@@ -215,7 +230,7 @@ theorem comp {f : ℂ → F} {Ω E : Set ℂ} {P : E → ℂ → F}
   obtain ⟨g, hg, heq⟩ := hf.2 ⟨φ a.val, a.property⟩
   exact ⟨fun z => g (φ z), hg.fun_comp_of_eq (hφ_an a) rfl, (hφ_tend a).eventually heq⟩
 
-/-- **Translation compatibility.** Precomposing with `z ↦ z + c` shifts both the domain, the
+/-- *Translation compatibility.* Precomposing with $`z \mapsto z + c` shifts both the domain, the
 singular locus, and the prescribed local germs. -/
 theorem comp_add_right {f : ℂ → F} {Ω E : Set ℂ} {P : E → ℂ → F}
     (hf : HasPrescribedSingularities f Ω E P) (c : ℂ) :
@@ -225,8 +240,8 @@ theorem comp_add_right {f : ℂ → F} {Ω E : Set ℂ} {P : E → ℂ → F}
     (fun _ => analyticAt_id.add analyticAt_const)
     (fun _ => Filter.map_add_right_nhdsNE.le)
 
-/-- **Scaling compatibility.** Precomposing with `z ↦ c * z` for `c ≠ 0` scales the domain, the
-singular locus, and the prescribed local germs. -/
+/-- *Scaling compatibility.* Precomposing with $`z \mapsto c \cdot z` for $`c \ne 0` scales the
+domain, the singular locus, and the prescribed local germs. -/
 theorem comp_mul_left {f : ℂ → F} {Ω E : Set ℂ} {P : E → ℂ → F}
     (hf : HasPrescribedSingularities f Ω E P) {c : ℂ} (hc : c ≠ 0) :
     HasPrescribedSingularities (fun z => f (c * z)) ((c * ·) ⁻¹' Ω) ((c * ·) ⁻¹' E)
@@ -235,10 +250,11 @@ theorem comp_mul_left {f : ℂ → F} {Ω E : Set ℂ} {P : E → ℂ → F}
     (fun _ => analyticAt_const.mul analyticAt_id)
     (fun a => ((Homeomorph.mulLeft₀ c hc).map_punctured_nhds_eq a.val).le)
 
-/-- **Pullback along a non-locally-constant analytic map.** If `φ : ℂ → ℂ` is analytic and nowhere
-locally constant on `Ω'` and maps `Ω'` into `Ω`, precomposing with `φ` pulls a solution on `(Ω, E)`
-back to a solution on `(Ω', Ω' ∩ φ ⁻¹' E)`. The pulled-back singular locus is again relatively
-closed and discrete in `Ω'` by `AnalyticOnNhd.preimage_mem_codiscreteWithin`. -/
+/-- *Pullback along a non-locally-constant analytic map.* If $`\varphi : \mathbb{C} \to \mathbb{C}`
+is analytic and nowhere locally constant on {lean}`Ω'` and maps {lean}`Ω'` into {lean}`Ω`,
+precomposing with {lean}`φ` pulls a solution on $`(\Omega, E)` back to a solution on
+{lean}`(Ω', Ω' ∩ φ ⁻¹' E)`. The pulled-back singular locus is again relatively closed and discrete
+in {lean}`Ω'` by {name}`AnalyticOnNhd.preimage_mem_codiscreteWithin`. -/
 theorem comp_of_analyticOnNhd {f : ℂ → F} {Ω Ω' E : Set ℂ} {P : E → ℂ → F}
     (hf : HasPrescribedSingularities f Ω E P) {φ : ℂ → ℂ} (hφ : AnalyticOnNhd ℂ φ Ω')
     (hnc : ∀ z ∈ Ω', ¬EventuallyConst φ (𝓝 z)) (hmaps : MapsTo φ Ω' Ω) :
@@ -250,11 +266,12 @@ theorem comp_of_analyticOnNhd {f : ℂ → F} {Ω Ω' E : Set ℂ} {P : E → �
   exact ⟨fun z => g (φ z), hg.fun_comp_of_eq (hφ a.val a.property.1) rfl,
     Tendsto.eventually ((hφ a.val a.property.1).map_nhdsNE (hnc a.val a.property.1)) heq⟩
 
-/-- **Uniqueness modulo `H(Ω)`.** Two functions realizing the same prescribed singularities on a
-set `Ω` along `E` (`Eᶜ ∈ Filter.codiscreteWithin Ω`) differ on `Ω \ E` by a function
-complex-differentiable on all of `Ω`. The set `Ω` need not be open; when it is, this function is
-unique on `Ω` by `IsOpen.eqOn_of_eqOn_sdiff_of_compl_mem_codiscreteWithin`. Applied with `Ω ∩ E` in
-place of `E`, it only requires the singularity condition at the points of `Ω ∩ E`. -/
+/-- *Uniqueness modulo $`H(\Omega)`.* Two functions realizing the same prescribed singularities on a
+set {lean}`Ω` along {lean}`E` ({lean}`Eᶜ ∈ Filter.codiscreteWithin Ω`) differ on {lean}`Ω \ E` by a
+function complex-differentiable on all of {lean}`Ω`. The set {lean}`Ω` need not be open; when it is,
+this function is unique on {lean}`Ω` by
+{name}`IsOpen.eqOn_of_eqOn_sdiff_of_compl_mem_codiscreteWithin`. Applied with $`\Omega \cap E` in
+place of {lean}`E`, it only requires the singularity condition at the points of $`\Omega \cap E`. -/
 theorem exists_differentiableOn_eqOn_sub {f₁ f₂ : ℂ → F} {Ω E : Set ℂ} {P : E → ℂ → F}
     (hf₁ : HasPrescribedSingularities f₁ Ω E P) (hf₂ : HasPrescribedSingularities f₂ Ω E P)
     (hE : Eᶜ ∈ codiscreteWithin Ω) :
@@ -266,9 +283,9 @@ theorem exists_differentiableOn_eqOn_sub {f₁ f₂ : ℂ → F} {Ω E : Set ℂ
 
 end HasPrescribedSingularities
 
-/-- **Invariance under analytic germ perturbations.** Changing each prescribed germ `P₁ a` by a
-germ that agrees on `𝓝[≠] a.val` with an analytic function at `a.val` leaves
-`HasPrescribedSingularities` unchanged. -/
+/-- *Invariance under analytic germ perturbations.* Changing each prescribed germ $`P_1 a` by a
+germ that agrees on $`\mathcal{N}[\neq](a)` with an analytic function at $`a` leaves
+{name}`HasPrescribedSingularities` unchanged. -/
 theorem hasPrescribedSingularities_iff_of_analyticAt_sub {f : ℂ → F} {Ω E : Set ℂ}
     {P₁ P₂ : E → ℂ → F}
     (hP : ∀ a : E, ∃ q : ℂ → F, AnalyticAt ℂ q a.val ∧
@@ -290,8 +307,8 @@ theorem hasPrescribedSingularities_iff_of_analyticAt_sub {f : ℂ → F} {Ω E :
   filter_upwards [hQq] with z hz
   rw [Pi.neg_apply, ← hz, neg_sub]
 
-/-- Congruence for `HasPrescribedSingularities` under equality on `Ω \ E` and punctured
-neighborhoods of `E`. -/
+/-- Congruence for {name}`HasPrescribedSingularities` under equality on {lean}`Ω \ E` and punctured
+neighborhoods of {lean}`E`. -/
 theorem hasPrescribedSingularities_congr {f₁ f₂ : ℂ → F} {Ω E : Set ℂ}
     {P₁ P₂ : E → ℂ → F} (hf : EqOn f₁ f₂ (Ω \ E))
     (hfE : ∀ a : E, f₁ =ᶠ[𝓝[≠] a.val] f₂)
@@ -309,8 +326,8 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F
 
 namespace HasPrescribedSingularities
 
-/-- Adding a function complex-differentiable on an open set `Ω` (`E ⊆ Ω`) preserves
-`HasPrescribedSingularities`. -/
+/-- Adding a function complex-differentiable on an open set {lean}`Ω` ($`E \subseteq \Omega`)
+preserves {name}`HasPrescribedSingularities`. -/
 theorem add_differentiableOn {f h : ℂ → F} {Ω E : Set ℂ} {P : E → ℂ → F}
     (hf : HasPrescribedSingularities f Ω E P) (hΩ : IsOpen Ω) (hEΩ : E ⊆ Ω)
     (hh : DifferentiableOn ℂ h Ω) :
@@ -321,9 +338,10 @@ theorem add_differentiableOn {f h : ℂ → F} {Ω E : Set ℂ} {P : E → ℂ �
   filter_upwards [heq] with z hz
   simp only [Pi.add_apply, add_sub_right_comm, hz]
 
-/-- **Affine-coset characterization of solutions.** Given a solution `f₁` of the prescribed
-singularity problem `(Ω, E, P)`, another function `f₂` is a solution if and only if `f₂` agrees on
-`Ω \ E` with `f₁ + h` for a function `h` complex-differentiable on all of `Ω`. -/
+/-- *Affine-coset characterization of solutions.* Given a solution {lean}`f₁` of the prescribed
+singularity problem $`(\Omega, E, P)`, another function {lean}`f₂` is a solution if and only if
+{lean}`f₂` agrees on {lean}`Ω \ E` with $`f_1 + h` for a function $`h` complex-differentiable on all
+of {lean}`Ω`. -/
 theorem iff_exists_differentiableOn_eqOn_add {f₁ f₂ : ℂ → F} {Ω E : Set ℂ} {P : E → ℂ → F}
     (hf₁ : HasPrescribedSingularities f₁ Ω E P)
     (hΩ : IsOpen Ω) (hEΩ : E ⊆ Ω) (hE : Eᶜ ∈ codiscreteWithin Ω) :
@@ -335,8 +353,8 @@ theorem iff_exists_differentiableOn_eqOn_add {f₁ f₂ : ℂ → F} {Ω E : Set
   · rintro ⟨h, hh, heq⟩
     exact (hf₁.add_differentiableOn hΩ hEΩ hh).congr_of_eqOn hΩ hEΩ hE heq.symm
 
-/-- If every prescribed germ `P a` is meromorphic at `a.val`, any solution of
-`HasPrescribedSingularities f Ω E P` is meromorphic on all of `Ω`. -/
+/-- If every prescribed germ $`P(a)` is meromorphic at $`a`, any solution of
+{lean}`HasPrescribedSingularities f Ω E P` is meromorphic on all of {lean}`Ω`. -/
 theorem meromorphicOn {f : ℂ → F} {Ω E : Set ℂ} {P : E → ℂ → F}
     (hf : HasPrescribedSingularities f Ω E P) (hΩ : IsOpen Ω) (hE : Eᶜ ∈ codiscreteWithin Ω)
     (hP : ∀ a : E, MeromorphicAt (P a) a.val) : MeromorphicOn f Ω := by
@@ -354,7 +372,7 @@ end HasPrescribedSingularities
 /-! ### Compact-exhaustion patching -/
 
 omit [CompleteSpace F] in
-/-- Construct holomorphic Runge correction terms on each compact piece `K k` for the `(k + 1)`-th
+/-- Construct holomorphic Runge correction terms on each compact piece $`K(k)` for the $`(k + 1)`-th
 batch of global singular representatives. -/
 private theorem exists_corr_seq {Ω E : Set ℂ}
     {K : ℕ → Set ℂ} (hKcpt : ∀ n, IsCompact (K n)) (hKΩ : ∀ n, K n ⊆ Ω)
@@ -380,8 +398,9 @@ private theorem exists_corr_seq {Ω E : Set ℂ}
   · exact differentiableOn_const 0
   · exact hg k
 
-/-- On `interior (K m)`, the tail `∑' k, term (k + (m + 1))` of the Mittag-Leffler series is
-complex-differentiable and splits `∑' n, term n` into its `(m + 1)`-term prefix plus that tail. -/
+/-- On {lean}`interior (K m)`, the tail $`\sum_{k} \operatorname{term}(k + (m + 1))` of the
+Mittag-Leffler series is complex-differentiable and splits $`\sum_{n} \operatorname{term}(n)` into
+its $`(m + 1)`-term prefix plus that tail. -/
 private theorem differentiableOn_tail_and_tsum_eq {Ω E : Set ℂ}
     {K : ℕ → Set ℂ} (hKmono : Monotone K) (hKΩ : ∀ n, K n ⊆ Ω)
     (S : ℕ → Finset E) (hSavoid : ∀ m n, m < n → ∀ a ∈ S n, a.val ∉ K m)
@@ -412,8 +431,8 @@ private theorem differentiableOn_tail_and_tsum_eq {Ω E : Set ℂ}
     .of_norm_bounded hu fun k => hterm_le k z hz
   exact (((summable_nat_add_iff (m + 1)).mp hsum_tail).sum_add_tsum_nat_add (m + 1)).symm
 
-/-- The Mittag-Leffler series `∑' n, ((∑ a ∈ S n, q a z) - corr n z)` is complex-differentiable on
-`Ω \ E`. -/
+/-- The Mittag-Leffler series {lean}`fun z => ∑' n, ((∑ a ∈ S n, q a z) - corr n z)` is
+complex-differentiable on {lean}`Ω \ E`. -/
 private theorem differentiableOn_tsum_term {Ω E : Set ℂ} (hΩ : IsOpen Ω)
     (hE : Eᶜ ∈ codiscreteWithin Ω) {K : ℕ → Set ℂ}
     (hKint : ∀ n, K n ⊆ interior (K (n + 1))) (hKiUnion : ⋃ n, K n = Ω)
@@ -446,8 +465,9 @@ private theorem differentiableOn_tsum_term {Ω E : Set ℂ} (hΩ : IsOpen Ω)
   filter_upwards [isOpen_interior.mem_nhds hz_int] with z hz
   exact hfeq z hz
 
-/-- Extract the single singular summand `q a₀` from the finite prefix `∑ n < m + 1, term n`, leaving
-a sum that is complex-analytic at `a₀.val`. -/
+/-- Extract the single singular summand {lean}`q a₀` from the finite prefix
+$`\sum_{n < m + 1} \operatorname{term}(n)`, leaving a sum that is complex-analytic at
+{lean}`a₀.val`. -/
 private theorem prefix_eq_add_analyticAt {Ω E : Set ℂ} (hΩ : IsOpen Ω) (hEΩ : E ⊆ Ω)
     {idx : E → ℕ} {S : ℕ → Finset E} (hS : ∀ n a, a ∈ S n ↔ idx a = n)
     {q : E → ℂ → F} (hq : ∀ a : E, AnalyticOnNhd ℂ (q a) {a.val}ᶜ)
@@ -477,7 +497,7 @@ private theorem prefix_eq_add_analyticAt {Ω E : Set ℂ} (hΩ : IsOpen Ω) (hE�
   · have ha₀ : a₀ ∉ S n := fun h => hn ((hS n a₀).mp h).symm
     simp only [hn, ↓reduceIte, zero_add, Finset.erase_eq_of_notMem ha₀]
 
-/-- Open-set case of `exists_hasPrescribedSingularities_of_eventually_differentiableAt`. -/
+/-- Open-set case of {forward}`exists_hasPrescribedSingularities_of_eventually_differentiableAt`. -/
 private theorem exists_hasPrescribedSingularities_of_isOpen
     {Ω : Set ℂ} (hΩ : IsOpen Ω) {E : Set ℂ} (hEΩ : E ⊆ Ω) (hE : Eᶜ ∈ codiscreteWithin Ω)
     (P : E → ℂ → F) (hP : ∀ a : E, ∀ᶠ z in 𝓝[≠] a.val, DifferentiableAt ℂ (P a) z) :
@@ -521,8 +541,9 @@ private theorem exists_hasPrescribedSingularities_of_isOpen
   simp only [Pi.add_apply, Pi.neg_apply, ← hPz]
   abel
 
-/-- **Thickening to an open set.** Any `Ω ⊇ E` with `Eᶜ ∈ Filter.codiscreteWithin Ω` lies in the
-open set `(derivedSet E)ᶜ`, within which `Eᶜ` is still codiscrete. -/
+/-- *Thickening to an open set.* Any $`\Omega \supseteq E` with
+{lean}`Eᶜ ∈ Filter.codiscreteWithin Ω` lies in the open set {lean}`(derivedSet E)ᶜ`, within which
+$`E^c` is still codiscrete. -/
 private theorem exists_isOpen_superset_compl_mem_codiscreteWithin {Ω E : Set ℂ} (hEΩ : E ⊆ Ω)
     (hE : Eᶜ ∈ codiscreteWithin Ω) :
     ∃ Ω₀ : Set ℂ, IsOpen Ω₀ ∧ Ω ⊆ Ω₀ ∧ Eᶜ ∈ codiscreteWithin Ω₀ :=
@@ -530,10 +551,11 @@ private theorem exists_isOpen_superset_compl_mem_codiscreteWithin {Ω E : Set �
     subset_compl_derivedSet_of_compl_mem_codiscreteWithin hEΩ hE,
     compl_mem_codiscreteWithin_of_subset_compl_derivedSet Subset.rfl⟩
 
-/-- **Master prescribed-isolated-singularities theorem (punctured-germ form).** Given a set
-`Ω ⊆ ℂ`, not necessarily open, a subset `E ⊆ Ω` with `Eᶜ ∈ Filter.codiscreteWithin Ω`, and local
-germs `P : E → ℂ → F` each complex-differentiable on `𝓝[≠] a.val`, there exists `f : ℂ → F`
-realizing `HasPrescribedSingularities f Ω E P`. -/
+/-- *Master prescribed-isolated-singularities theorem (punctured-germ form).* Given a set
+$`\Omega \subseteq \mathbb{C}`, not necessarily open, a subset $`E \subseteq \Omega` with
+{lean}`Eᶜ ∈ Filter.codiscreteWithin Ω`, and local germs $`P : E \to \mathbb{C} \to F` each
+complex-differentiable on $`\mathcal{N}[\neq](a)`, there exists $`f : \mathbb{C} \to F` realizing
+{name}`HasPrescribedSingularities` for $`f`, {lean}`Ω`, {lean}`E` and {lean}`P`. -/
 theorem exists_hasPrescribedSingularities_of_eventually_differentiableAt
     {Ω E : Set ℂ} (hEΩ : E ⊆ Ω) (hE : Eᶜ ∈ codiscreteWithin Ω)
     (P : E → ℂ → F) (hP : ∀ a : E, ∀ᶠ z in 𝓝[≠] a.val, DifferentiableAt ℂ (P a) z) :
@@ -542,12 +564,13 @@ theorem exists_hasPrescribedSingularities_of_eventually_differentiableAt
   obtain ⟨f, hf⟩ := exists_hasPrescribedSingularities_of_isOpen hΩ₀ (hEΩ.trans hΩΩ₀) hE₀ P hP
   exact ⟨f, hf.mono hΩΩ₀ Subset.rfl inter_subset_right⟩
 
-/-- **Holomorphic functions with prescribed isolated singularities.** Let `Ω ⊆ ℂ` be any set, not
-necessarily open, and let `E ⊆ Ω` satisfy `Eᶜ ∈ Filter.codiscreteWithin Ω`. Given at each `a : E`
-an open neighborhood `U a` of `a.val` and a function `P a : ℂ → F` complex-differentiable on
-`U a \ {a.val}` (possibly with an essential singularity at `a.val`), there exists `f : ℂ → F`
-complex-differentiable on `Ω \ E` whose difference `f - P a` at every `a : E` agrees on
-`𝓝[≠] a.val` with a function complex-analytic at `a.val`. -/
+/-- *Holomorphic functions with prescribed isolated singularities.* Let
+$`\Omega \subseteq \mathbb{C}` be any set, not necessarily open, and let $`E \subseteq \Omega`
+satisfy {lean}`Eᶜ ∈ Filter.codiscreteWithin Ω`. Given at each $`a : E` an open neighborhood $`U(a)`
+of $`a` and a function $`P a : \mathbb{C} \to F` complex-differentiable on $`U(a) \setminus \{a\}`
+(possibly with an essential singularity at $`a`), there exists $`f : \mathbb{C} \to F`
+complex-differentiable on {lean}`Ω \ E` whose difference $`f - P(a)` at every $`a : E` agrees on
+$`\mathcal{N}[\neq](a)` with a function complex-analytic at $`a`. -/
 theorem exists_holomorphic_prescribed_isolated_singularities
     {Ω E : Set ℂ} (hEΩ : E ⊆ Ω) (hE : Eᶜ ∈ codiscreteWithin Ω)
     (U : E → Set ℂ) (P : E → ℂ → F)
@@ -563,11 +586,12 @@ theorem exists_holomorphic_prescribed_isolated_singularities
   obtain ⟨f, hf⟩ := exists_hasPrescribedSingularities_of_eventually_differentiableAt hEΩ hE P hP'
   exact ⟨f, hf.1, hf.2⟩
 
-/-- **The Mittag-Leffler theorem.** Let `Ω ⊆ ℂ` be any set, not necessarily open, and let `E ⊆ Ω`
-satisfy `Eᶜ ∈ Filter.codiscreteWithin Ω`. Given meromorphic germs `P : E → ℂ → F` with
-`MeromorphicAt (P a) a.val` for every `a : E`, there exists a function `f : ℂ → F` meromorphic on
-`Ω` and complex-differentiable on `Ω \ E` such that at every `a : E`, `f - P a` agrees on
-`𝓝[≠] a.val` with a function complex-analytic at `a.val`. -/
+/-- *The Mittag-Leffler theorem.* Let $`\Omega \subseteq \mathbb{C}` be any set, not necessarily
+open, and let $`E \subseteq \Omega` satisfy {lean}`Eᶜ ∈ Filter.codiscreteWithin Ω`. Given
+meromorphic germs $`P : E \to \mathbb{C} \to F` with $`\operatorname{MeromorphicAt}(P(a), a)` for
+every $`a : E`, there exists a function $`f : \mathbb{C} \to F` meromorphic on {lean}`Ω` and
+complex-differentiable on {lean}`Ω \ E` such that at every $`a : E`, $`f - P(a)` agrees on
+$`\mathcal{N}[\neq](a)` with a function complex-analytic at $`a`. -/
 theorem exists_meromorphic_prescribed_principal_parts
     {Ω E : Set ℂ} (hEΩ : E ⊆ Ω) (hE : Eᶜ ∈ codiscreteWithin Ω)
     (P : E → ℂ → F) (hP : ∀ a : E, MeromorphicAt (P a) a.val) :
@@ -582,10 +606,11 @@ theorem exists_meromorphic_prescribed_principal_parts
   exact ⟨f, (hf.meromorphicOn hΩ₀ hE₀ hP).mono_set hΩΩ₀, hf.2,
     hf.1.mono (sdiff_subset_sdiff_left hΩΩ₀)⟩
 
-/-- **Normal-form Mittag-Leffler theorem.** Under the hypotheses of
-`exists_meromorphic_prescribed_principal_parts`, the realizing function `f : ℂ → F` can be chosen in
-meromorphic normal form on `Ω` (`MeromorphicNFOn f Ω`), taking its analytic value at removable
-points and `0` at poles. As there, `Ω` need not be open. -/
+/-- *Normal-form Mittag-Leffler theorem.* Under the hypotheses of
+{name}`exists_meromorphic_prescribed_principal_parts`, the realizing function
+$`f : \mathbb{C} \to F` can be chosen in meromorphic normal form on {lean}`Ω`
+($`\operatorname{MeromorphicNFOn}(f, \Omega)`), taking its analytic value at removable points and
+$`0` at poles. As there, {lean}`Ω` need not be open. -/
 theorem exists_meromorphicNFOn_prescribed_principal_parts
     {Ω E : Set ℂ} (hEΩ : E ⊆ Ω) (hE : Eᶜ ∈ codiscreteWithin Ω)
     (P : E → ℂ → F) (hP : ∀ a : E, MeromorphicAt (P a) a.val) :
@@ -610,8 +635,9 @@ theorem exists_meromorphicNFOn_prescribed_principal_parts
 
 end CompleteSpace
 
-/-- At any marked point `a : E` where `f` and `P a` are meromorphic, realizing prescribed
-singularities implies that `f` and `P a` have the same algebraic principal part. -/
+/-- At any marked point $`a : E` where {lean}`f` and {lean}`P a` are meromorphic, realizing
+prescribed singularities implies that {lean}`f` and {lean}`P a` have the same algebraic principal
+part. -/
 theorem HasPrescribedSingularities.principalPart_mk_eq {f : ℂ → ℂ} {Ω E : Set ℂ}
     {P : E → ℂ → ℂ} (hf : HasPrescribedSingularities f Ω E P) (a : E)
     (hfa : MeromorphicAt f a.val) (hPa : MeromorphicAt (P a) a.val) :
@@ -620,12 +646,13 @@ theorem HasPrescribedSingularities.principalPart_mk_eq {f : ℂ → ℂ} {Ω E :
   obtain ⟨g, hg, heq⟩ := hf.2 a
   exact (meromorphicGerms.principalPart_mk_eq_principalPart_mk_iff hfa hPa).mpr ⟨g, hg, heq⟩
 
-/-- **Characterization of polynomial principal parts via `HasPrescribedSingularities`.** Given an
-open set `Ω ⊆ ℂ`, a subset `E ⊆ Ω` with `Eᶜ ∈ Filter.codiscreteWithin Ω`, and polynomials
-`P : E → ℂ[X]` without constant term, `f : ℂ → ℂ` satisfies
-`HasPrescribedSingularities f Ω E (fun a z => (P a).eval (z - a.val)⁻¹)` if and only if `f` is
-meromorphic on `Ω`, complex-differentiable on `Ω \ E`, and has algebraic principal part `P a` at
-every `a : E`. -/
+/-- *Characterization of polynomial principal parts via {name}`HasPrescribedSingularities`.* Given
+an open set $`\Omega \subseteq \mathbb{C}`, a subset $`E \subseteq \Omega` with
+{lean}`Eᶜ ∈ Filter.codiscreteWithin Ω`, and polynomials $`P : E \to \mathbb{C}[X]` without constant
+term, $`f : \mathbb{C} \to \mathbb{C}` satisfies
+{lean}`HasPrescribedSingularities f Ω E (fun a z => (P a).eval (z - a.val)⁻¹)` if and only if
+{lean}`f` is meromorphic on {lean}`Ω`, complex-differentiable on {lean}`Ω \ E`, and has algebraic
+principal part $`P(a)` at every $`a : E`. -/
 theorem hasPrescribedSingularities_eval_inv_sub_iff {f : ℂ → ℂ} {Ω : Set ℂ} (hΩ : IsOpen Ω)
     {E : Set ℂ} (hEΩ : E ⊆ Ω) (hE : Eᶜ ∈ codiscreteWithin Ω)
     {P : E → ℂ[X]} (hP : ∀ a : E, (P a).coeff 0 = 0) :
@@ -648,10 +675,12 @@ theorem hasPrescribedSingularities_eval_inv_sub_iff {f : ℂ → ℂ} {Ω : Set 
     rwa [AddSubgroupClass.coe_sub, meromorphicGerms.coe_mk, coe_evalInvSub, ← Germ.coe_sub,
       Germ.coe_eq] at hgφ
 
-/-- **Polynomial principal-part Mittag-Leffler theorem.** Given a set `Ω ⊆ ℂ`, not necessarily open,
-a relatively closed discrete subset `E ⊆ Ω`, and at each `a : E` a polynomial `P a : ℂ[X]` without
-constant term, there exists `f : ℂ → ℂ` meromorphic on `Ω` and complex-differentiable on `Ω \ E`
-whose algebraic principal part `meromorphicGerms.principalPart` at every `a : E` equals `P a`. -/
+/-- *Polynomial principal-part Mittag-Leffler theorem.* Given a set $`\Omega \subseteq \mathbb{C}`,
+not necessarily open, a relatively closed discrete subset $`E \subseteq \Omega`, and at each
+$`a : E` a polynomial $`P a : \mathbb{C}[X]` without constant term, there exists
+$`f : \mathbb{C} \to \mathbb{C}` meromorphic on {lean}`Ω` and complex-differentiable on
+{lean}`Ω \ E` whose algebraic principal part {name}`meromorphicGerms.principalPart` at every
+$`a : E` equals $`P(a)`. -/
 theorem exists_meromorphic_principalPart_eq
     {Ω E : Set ℂ} (hEΩ : E ⊆ Ω) (hE : Eᶜ ∈ codiscreteWithin Ω)
     (P : E → ℂ[X]) (hP : ∀ a : E, (P a).coeff 0 = 0) :
@@ -665,11 +694,11 @@ theorem exists_meromorphic_principalPart_eq
     (hasPrescribedSingularities_eval_inv_sub_iff hΩ₀ (hEΩ.trans hΩΩ₀) hE₀ hP).mp ⟨hdiff, hsing⟩
   exact ⟨f, hf.mono_set hΩΩ₀, hdiff.mono (sdiff_subset_sdiff_left hΩΩ₀), hprin⟩
 
-/-- **Uniqueness via `meromorphicGerms.principalPart` modulo functions complex-differentiable on
-`Ω`.** Two functions meromorphic on `Ω ∩ E`, complex-differentiable on `Ω \ E`
-(`Eᶜ ∈ Filter.codiscreteWithin Ω`), and having the same algebraic `meromorphicGerms.principalPart`
-at every point of `Ω ∩ E` differ on `Ω \ E` by a function complex-differentiable on all of `Ω`. The
-set `Ω` need not be open. -/
+/-- *Uniqueness via {name}`meromorphicGerms.principalPart` modulo functions complex-differentiable
+on {lean}`Ω`.* Two functions meromorphic on $`\Omega \cap E`, complex-differentiable on
+{lean}`Ω \ E` ({lean}`Eᶜ ∈ Filter.codiscreteWithin Ω`), and having the same algebraic
+{name}`meromorphicGerms.principalPart` at every point of $`\Omega \cap E` differ on {lean}`Ω \ E` by
+a function complex-differentiable on all of {lean}`Ω`. The set {lean}`Ω` need not be open. -/
 theorem exists_differentiableOn_eqOn_sub_of_principalPart_mk_eq
     {Ω E : Set ℂ} (hE : Eᶜ ∈ codiscreteWithin Ω) {f₁ f₂ : ℂ → ℂ}
     (hf₁m : MeromorphicOn f₁ (Ω ∩ E)) (hf₂m : MeromorphicOn f₂ (Ω ∩ E))

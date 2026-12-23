@@ -9,26 +9,27 @@ public import TauCeti.Analysis.Complex.PowerSeries.Coefficient
 public import Mathlib.Analysis.Analytic.Basic
 public import TauCeti.Analysis.Complex.PowerSeries.Integration
 
+set_option doc.verso true
+
 /-!
 # Identifying multivariate Cauchy coefficients of native series
 
-The Cauchy coefficient with exponent vector `m` of a function represented by a native
-multilinear series `p` is a finite sum of basis evaluations of `p (∑ i, m i)`. The sum runs over
-assignments of coordinates to multilinear slots with the prescribed multiplicities. This
-identifies contour coefficients with the native presentation even when its multilinear maps
-are not symmetric.
+The Cauchy coefficient with exponent vector $`m` of a function represented by a native multilinear
+series $`p` is a finite sum of basis evaluations of $`p\left(\sum_i m(i)\right)`. The sum runs over
+assignments of coordinates to multilinear slots with the prescribed multiplicities. This identifies
+contour coefficients with the native presentation even when its multilinear maps are not symmetric.
 
 The extraction formula allows any expansion center and unequal positive contour radii bounded
 strictly inside the ball of representation. It includes the constant coefficient and dimension
 zero.
 
-The proof combines `ContinuousMultilinearMap.torusIntegral_cauchyCoeff`, homogeneous-degree
+The proof combines {name}`ContinuousMultilinearMap.torusIntegral_cauchyCoeff`, homogeneous-degree
 orthogonality, and termwise integration of the native series from
-`HasFPowerSeriesOnBall.hasSum_torusIntegral_cauchyCoeff`.
+{name}`HasFPowerSeriesOnBall.hasSum_torusIntegral_cauchyCoeff`.
 
 ## References
 
-L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, §2.2.
+L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, §2.2.
 -/
 
 public section
@@ -43,7 +44,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F
 
 omit [CompleteSpace F] in
 /-- Translating the center of a torus integral of a homogeneous term turns the Cauchy weight
-into `(z i)⁻¹ ^ (m i + 1)` on the torus centered at the origin. -/
+into $`(z i{)^{-1}}^{m i + 1}` on the torus centered at the origin. -/
 private theorem torusIntegral_cauchyCoeff_translate (p : FormalMultilinearSeries ℂ (Fin n → ℂ) F)
     (m : Fin n → ℕ) (k : ℕ) :
     ((2 * π * I : ℂ) ^ n)⁻¹ •

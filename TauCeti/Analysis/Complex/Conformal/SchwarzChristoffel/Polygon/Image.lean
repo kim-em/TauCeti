@@ -9,11 +9,14 @@ public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Image
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Polygon.Boundary
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Polygon.ClosingSide
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwarz--Christoffel image and the closing side
 
-For strictly ordered prevertices with exponents in `(-1, 0)` summing to `-2`, the
+For strictly ordered prevertices with exponents in $`(-1, 0)` summing to $`-2`, the
 Schwarz--Christoffel polygon lies in the closed half-plane above its horizontal closing side. The
 filled-hull bound for the primitive therefore puts its entire upper-half-plane image in the same
 closed half-plane. Since that image is open, it actually lies in the corresponding open
@@ -21,23 +24,24 @@ half-plane and misses both pieces of the closing side.
 
 This is one part of identifying the image with the polygon interior. Bounded-side avoidance is
 proved using supporting lines, and the resulting global image and injectivity statements are
-assembled in `TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Polygon.Mapping`.
+assembled in
+{module -checked}`TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Polygon.Mapping`.
 
 ## Main results
 
-* `TauCeti.schwarzChristoffelPolygon_boundary_subset_halfSpace` -- the polygon boundary lies on or
-  above its closing line.
-* `TauCeti.im_schwarzChristoffelVertex_zero_lt_of_mem_interior_closedConvexHull_boundary` -- the
-  polygon interior lies strictly above its closing line.
-* `TauCeti.im_schwarzChristoffelVertex_zero_lt_primitive` -- every value of the primitive in the
-  upper half-plane lies strictly above the closing line.
-* `TauCeti.disjoint_image_schwarzChristoffelPrimitive_closingSides` -- the image misses both
-  pieces of the closing side.
+* {forward}`TauCeti.schwarzChristoffelPolygon_boundary_subset_halfSpace` -- the polygon boundary
+  lies on or above its closing line.
+* {forward}`TauCeti.im_schwarzChristoffelVertex_zero_lt_of_mem_interior_closedConvexHull_boundary`
+  -- the polygon interior lies strictly above its closing line.
+* {forward}`TauCeti.im_schwarzChristoffelVertex_zero_lt_primitive` -- every value of the primitive
+  in the upper half-plane lies strictly above the closing line.
+* {forward}`TauCeti.disjoint_image_schwarzChristoffelPrimitive_closingSides` -- the image misses
+  both pieces of the closing side.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -50,7 +54,7 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- **The Schwarz--Christoffel polygon boundary lies on or above its closing line.** The two
+/-- *The Schwarz--Christoffel polygon boundary lies on or above its closing line.* The two
 closing edges lie on the line, while the finite vertices and hence every bounded edge lie in its
 upper closed half-plane. -/
 theorem schwarzChristoffelPolygon_boundary_subset_halfSpace
@@ -73,7 +77,7 @@ theorem schwarzChristoffelPolygon_boundary_subset_halfSpace
       (schwarzChristoffelVertex a e z₀ 0).im := le_rfl
     exact (convex_halfSpace_im_ge _).segment_subset hinfty hzero hz
 
-/-- **The convex Schwarz--Christoffel polygon interior lies strictly above its closing line.**
+/-- *The convex Schwarz--Christoffel polygon interior lies strictly above its closing line.*
 Here the polygon interior is represented by the interior of the closed convex hull of its
 boundary. -/
 theorem im_schwarzChristoffelVertex_zero_lt_of_mem_interior_closedConvexHull_boundary
@@ -90,7 +94,7 @@ theorem im_schwarzChristoffelVertex_zero_lt_of_mem_interior_closedConvexHull_bou
   have hzH := interior_mono hhull hz
   simpa only [H, interior_setOfPred_le_im, mem_ofPred_eq] using hzH
 
-/-- **The convex Schwarz--Christoffel polygon interior misses its closing sides.**  Here the
+/-- *The convex Schwarz--Christoffel polygon interior misses its closing sides.*  Here the
 polygon interior is represented by the interior of the closed convex hull of its boundary. -/
 theorem disjoint_interior_closedConvexHull_schwarzChristoffelPolygon_closingSides
     (a e : Fin (n + 1) → ℝ) (z₀ : UpperHalfPlane) (ha : StrictMono a)
@@ -115,7 +119,7 @@ theorem disjoint_interior_closedConvexHull_schwarzChristoffelPolygon_closingSide
     have hle := (convex_halfSpace_im_le _).segment_subset hinfty.le hzero hside
     exact (not_le_of_gt hwlt) hle
 
-/-- **Every value of the Schwarz--Christoffel primitive lies strictly above the closing line.**
+/-- *Every value of the Schwarz--Christoffel primitive lies strictly above the closing line.*
 The image lies in the filled hull of the polygon boundary, hence in its closed convex hull and in
 the closed half-plane above the closing side. Openness of the image upgrades the weak inequality
 to a strict one. -/
@@ -133,7 +137,7 @@ theorem im_schwarzChristoffelVertex_zero_lt_primitive
   exact image_schwarzChristoffelPrimitive_subset_interior_closedConvexHull
     a e z₀ hfinite hinfty (mem_image_of_mem _ hz)
 
-/-- **The upper-half-plane image misses the closing sides of the Schwarz--Christoffel polygon.**
+/-- *The upper-half-plane image misses the closing sides of the Schwarz--Christoffel polygon.*
 Both closing segments lie on the horizontal line through the first finite vertex, while every
 interior value lies strictly above that line. -/
 theorem disjoint_image_schwarzChristoffelPrimitive_closingSides

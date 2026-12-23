@@ -10,26 +10,28 @@ public import TauCeti.Analysis.Convolution.Young
 import TauCeti.Analysis.Convolution.Basic
 import TauCeti.MeasureTheory.Function.Lp.Basic
 
+set_option doc.verso true
+
 /-!
 # Poisson dilation on the circle
 
-`poissonDilation ρ` convolves Banach-valued functions on the period-one circle with the
-Poisson kernel, using normalized Haar measure. At radius one it is the identity; at
-radius zero it is averaging. Constants are preserved for every radius in `[0, 1]`.
+{forward}`TauCeti.poissonDilation` at radius $`\rho` convolves Banach-valued functions on the
+period-one circle with the Poisson kernel, using normalized Haar measure. At radius one it is the
+identity; at radius zero it is averaging. Constants are preserved for every radius in $`[0, 1]`.
 
-The operator contracts every extended `Lᵖ` seminorm for `1 ≤ p ≤ ∞`. Its norm is
+The operator contracts every extended $`L^p` seminorm for $`1 \le p \le \infty`. Its norm is
 dominated pointwise by the same operator applied to the norm. These facts allow scalar
 estimates for Poisson dilation to pass to Banach-valued functions, and include the
 averaging endpoint of hypercontractivity. On a nonzero Banach space the admissible
 seminorm bounds are exactly the scalar ones. The contraction uses
-`MeasureTheory.eLpNorm_convolution_le` and the kernel normalization
-`integral_poissonKernel_toCircle`.
+{name}`MeasureTheory.eLpNorm_convolution_le` and the kernel normalization
+{name (full := TauCeti.integral_poissonKernel_toCircle)}`integral_poissonKernel_toCircle`.
 
 ## References
 
 * F. B. Weissler, *Logarithmic Sobolev inequalities and hypercontractive estimates on the
-  circle*, J. Funct. Anal. **37** (1980), 218–234.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+  circle*, J. Funct. Anal. *37* (1980), 218–234.
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Theorem 6.6.3, p. 50.
 -/
 
@@ -43,7 +45,7 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- Poisson dilation on the period-one circle with normalized Haar measure.
-At radius one this is the identity. For radii in `[0, 1)` it is convolution with
+At radius one this is the identity. For radii in $`[0, 1)` it is convolution with
 the nonnegative Poisson kernel of integral one. -/
 def poissonDilation (ρ : ℝ) (f : UnitAddCircle → E) : UnitAddCircle → E :=
   if ρ = 1 then f else
@@ -117,7 +119,7 @@ theorem poissonDilation_congr_ae (ρ : ℝ) {f g : UnitAddCircle → E}
   simp only [poissonDilation_apply hρ, integral_smul_const, integral_poissonKernel_toCircle hr,
     one_smul]
 
-/-- Poisson dilation is almost everywhere strongly measurable for radii in `[0, 1]`. -/
+/-- Poisson dilation is almost everywhere strongly measurable for radii in $`[0, 1]`. -/
 theorem aestronglyMeasurable_poissonDilation {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1)
     {f : UnitAddCircle → E} (hf : AEStronglyMeasurable f AddCircle.haarAddCircle) :
     AEStronglyMeasurable (poissonDilation ρ f) AddCircle.haarAddCircle := by
@@ -127,8 +129,8 @@ theorem aestronglyMeasurable_poissonDilation {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 
   rw [poissonDilation_eq_convolution hρ]
   exact (continuous_poissonKernel_toCircle hr).aestronglyMeasurable.convolution (lsmul ℝ ℝ) hf
 
-/-- Poisson dilation contracts every `Lᵖ` seminorm for `1 ≤ p ≤ ∞`, without a finite-moment
-assumption on the input. -/
+/-- Poisson dilation contracts every $`L^p` seminorm for $`1 \le p \le \infty`, without a
+finite-moment assumption on the input. -/
 theorem eLpNorm_poissonDilation_le {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1)
     {f : UnitAddCircle → E} (hf : AEStronglyMeasurable f AddCircle.haarAddCircle)
     {p : ℝ≥0∞} (hp : 1 ≤ p) :
@@ -153,7 +155,7 @@ theorem eLpNorm_poissonDilation_le {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1
     (by simpa only [hmass, mul_one, one_mul] using
       mul_le_mul' hsmul (le_refl (eLpNorm f p AddCircle.haarAddCircle)))
 
-/-- Poisson dilation preserves `Lᵖ` membership for every `1 ≤ p ≤ ∞`. -/
+/-- Poisson dilation preserves $`L^p` membership for every $`1 \le p \le \infty`. -/
 theorem memLp_poissonDilation {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1)
     {f : UnitAddCircle → E} {p : ℝ≥0∞} (hf : MemLp f p AddCircle.haarAddCircle)
     (hp : 1 ≤ p) : MemLp (poissonDilation ρ f) p AddCircle.haarAddCircle := by
@@ -170,7 +172,7 @@ theorem continuous_poissonDilation {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)
   exact (HasCompactSupport.of_compactSpace _).continuous_convolution_left (lsmul ℝ ℝ)
     (continuous_poissonKernel_toCircle hr) hf.locallyIntegrable
 
-/-- Poisson dilation is additive on integrable functions at radii in `[0, 1]`. -/
+/-- Poisson dilation is additive on integrable functions at radii in $`[0, 1]`. -/
 theorem poissonDilation_add {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1)
     {f g : UnitAddCircle → E} (hf : Integrable f AddCircle.haarAddCircle)
     (hg : Integrable g AddCircle.haarAddCircle) :
@@ -203,8 +205,8 @@ theorem norm_poissonDilation_le {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1)
   rw [norm_smul, norm_poissonKernel_toCircle ((Complex.norm_of_nonneg hρ0).trans_le hρ1),
     smul_eq_mul]
 
-/-- At radius zero, Poisson dilation contracts from every `Lᵖ`, `p ≥ 1`, into every
-positive moment space, including `L∞`. -/
+/-- At radius zero, Poisson dilation contracts from every $`L^p`, $`p \ge 1`, into every
+positive moment space, including $`L^\infty`. -/
 theorem eLpNorm_poissonDilation_zero_le {f : UnitAddCircle → E}
     (hf : AEStronglyMeasurable f AddCircle.haarAddCircle) {p q : ℝ≥0∞}
     (hp : 1 ≤ p) (hq : q ≠ 0) :

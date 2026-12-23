@@ -7,46 +7,51 @@ module
 
 public import TauCeti.Analysis.Complex.Fuchsian.Ramification
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Meromorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Meromorphic descent to the coarse Fuchsian quotient
 
-Let `Γ ≤ PSL(2, ℝ)` act properly discontinuously on the upper half-plane, so that the coarse orbit
-quotient `Γ \ ℍ` is a Riemann surface and the orbit projection `π : ℍ → Γ \ ℍ` is holomorphic.
-This file proves the meromorphic counterpart of the holomorphic descent criterion
-`Subgroup.mdifferentiable_iff_comp_quotientMk`, together with the order formula at elliptic
-points.
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` act properly discontinuously on the upper
+half-plane, so that the coarse orbit quotient $`\Gamma \backslash \mathbb{H}` is a Riemann surface
+and the orbit projection $`\pi : \mathbb{H} \to \Gamma \backslash \mathbb{H}` is holomorphic. This
+file proves the meromorphic counterpart of the holomorphic descent criterion
+{name (scope := "TauCeti.Analysis.Complex.Fuchsian.Descent")}`Subgroup.mdifferentiable_iff_comp_quotientMk`,
+together with the order formula at elliptic points.
 
-A function `F` on `Γ \ ℍ` is meromorphic at the orbit of `z` exactly when its pullback `F ∘ π` is
-meromorphic at `z` (`Subgroup.meromorphicAt_comp_quotientMk_iff`). One direction is pullback along
-the holomorphic map `π`. For the other, in the chart at the orbit of `z` the projection is
-`u ↦ u ^ m` in a disc coordinate `u` centred at `z`, where `m` is the order of the stabilizer of
-`z`, so the chart representative of `F` is the descent of a meromorphic function through the power
-map, which is meromorphic by `TauCeti.meromorphicAt_descendPow`.
+A function $`F` on $`\Gamma \backslash \mathbb{H}` is meromorphic at the orbit of $`z` exactly when
+its pullback $`F \circ \pi` is meromorphic at $`z`
+({forward}`Subgroup.meromorphicAt_comp_quotientMk_iff`). One direction is pullback along the
+holomorphic map $`\pi`. For the other, in the chart at the orbit of $`z` the projection is
+$`u \mapsto u^m` in a disc coordinate $`u` centred at $`z`, where $`m` is the order of the
+stabilizer of $`z`, so the chart representative of $`F` is the descent of a meromorphic function
+through the power map, which is meromorphic by {name}`TauCeti.meromorphicAt_descendPow`.
 
-The orders satisfy
-`ord_z (F ∘ π) = m * ord_{π z} F`
-(`Subgroup.meromorphicOrderAt_comp_quotientMk`), the local multiplicity of `π` at `z` being `m`
-(`Subgroup.localMultiplicity_quotientMk`). In particular an invariant function meromorphic on the
-upper half-plane descends uniquely to a meromorphic function on `Γ \ ℍ`
-(`Subgroup.existsUnique_meromorphicAt_quotientMk`), and its order at a point of stabilizer order
-`m` is `m` times the order of the descended function at the image orbit. Orders upstairs may be
-computed from `f ∘ ofComplex` by
-`TauCeti.UpperHalfPlane.meromorphicOrderAt_eq_meromorphicOrderAt_comp_ofComplex`.
+The orders satisfy $`\operatorname{ord}_z (F \circ \pi) = m \cdot \operatorname{ord}_{\pi z} F`
+({forward}`Subgroup.meromorphicOrderAt_comp_quotientMk`), the local multiplicity of $`\pi` at $`z`
+being $`m` ({name}`Subgroup.localMultiplicity_quotientMk`). In particular an invariant function
+meromorphic on the upper half-plane descends uniquely to a meromorphic function on
+$`\Gamma \backslash \mathbb{H}` ({forward}`Subgroup.existsUnique_meromorphicAt_quotientMk`), and its
+order at a point of stabilizer order $`m` is $`m` times the order of the descended function at the
+image orbit. Orders upstairs may be computed from
+{forward_lean (ns := UpperHalfPlane)}`f ∘ ofComplex` by
+{name}`TauCeti.UpperHalfPlane.meromorphicOrderAt_eq_meromorphicOrderAt_comp_ofComplex`.
 
 ## Main declarations
 
-* `Subgroup.meromorphicAt_comp_quotientMk_iff`: the pullback criterion for meromorphy.
-* `Subgroup.meromorphicOrderAt_comp_quotientMk`: pulling back multiplies the order by the order
-  of the stabilizer.
-* `Subgroup.existsUnique_meromorphicAt_quotientMk`: invariant meromorphic functions descend
+* {forward}`Subgroup.meromorphicAt_comp_quotientMk_iff`: the pullback criterion for meromorphy.
+* {forward}`Subgroup.meromorphicOrderAt_comp_quotientMk`: pulling back multiplies the order by the
+  order of the stabilizer.
+* {forward}`Subgroup.existsUnique_meromorphicAt_quotientMk`: invariant meromorphic functions descend
   uniquely.
 
 ## References
 
-* Hershel Farkas and Irwin Kra, *Riemann Surfaces*, Graduate Texts in Mathematics 71, Springer,
+* Hershel Farkas and Irwin Kra, _Riemann Surfaces_, Graduate Texts in Mathematics 71, Springer,
   second edition, 1992, Chapter I §§4–5.
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Graduate Studies in Mathematics 5,
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Graduate Studies in Mathematics 5,
   American Mathematical Society, 1995, Chapter III §§3–4.
 -/
 
@@ -61,9 +66,9 @@ namespace Subgroup
 variable (Γ : Subgroup PSL(2, ℝ)) [ProperlyDiscontinuousSMul Γ ℍ] {E : Type*}
   [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
 
-/-- **Meromorphic descent at an orbit.** A function on the coarse quotient is meromorphic at the
-orbit of `z` as soon as its pullback to the upper half-plane is meromorphic at `z`, including at
-elliptic points. -/
+/-- *Meromorphic descent at an orbit.* A function on the coarse quotient is meromorphic at the orbit
+of {lean}`z` as soon as its pullback to the upper half-plane is meromorphic at {lean}`z`, including
+at elliptic points. -/
 theorem meromorphicAt_of_meromorphicAt_comp_quotientMk {F : orbitRel.Quotient Γ ℍ → E} {z : ℍ}
     (hF : RiemannSurface.MeromorphicAt (F ∘ Quotient.mk _) z) :
     RiemannSurface.MeromorphicAt F (Quotient.mk _ z) := by
@@ -107,8 +112,8 @@ theorem meromorphicAt_of_meromorphicAt_comp_quotientMk {F : orbitRel.Quotient Γ
     (.of_forall fun u ζ ↦ congrArg (F ∘ e.symm) (rootsOfUnity.smul_pow ζ u))
   rwa [descendPow_comp_pow] at hd
 
-/-- **The pullback criterion for meromorphy.** A function on the coarse quotient is meromorphic at
-the orbit of `z` exactly when its pullback to the upper half-plane is meromorphic at `z`. -/
+/-- *The pullback criterion for meromorphy.* A function on the coarse quotient is meromorphic at the
+orbit of {lean}`z` exactly when its pullback to the upper half-plane is meromorphic at {lean}`z`. -/
 @[simp]
 theorem meromorphicAt_comp_quotientMk_iff {F : orbitRel.Quotient Γ ℍ → E} {z : ℍ} :
     RiemannSurface.MeromorphicAt (F ∘ Quotient.mk _) z ↔
@@ -116,12 +121,13 @@ theorem meromorphicAt_comp_quotientMk_iff {F : orbitRel.Quotient Γ ℍ → E} {
   ⟨Γ.meromorphicAt_of_meromorphicAt_comp_quotientMk,
     fun hF ↦ hF.comp (.of_forall (mdifferentiable_quotientMk Γ))⟩
 
-/-- **The order formula for descent.** Pulling a function on the coarse quotient back to the upper
-half-plane multiplies its order at the orbit of `z` by the order `m` of the stabilizer of `z`:
-`ord_z (F ∘ π) = m * ord_{π z} F`. Applied to the descent of an invariant meromorphic function
-(`Subgroup.existsUnique_meromorphicAt_quotientMk`), this computes the order of the function
-upstairs from that of its descent. Both sides are the junk value `0` when `F` is not meromorphic
-at the orbit of `z`. -/
+/-- *The order formula for descent.* Pulling a function on the coarse quotient back to the upper
+half-plane multiplies its order at the orbit of {lean}`z` by the order $`m` of the stabilizer of
+{lean}`z`: $`\operatorname{ord}_z (F \circ \pi) = m \cdot \operatorname{ord}_{\pi z} F`. Applied to
+the descent of an invariant meromorphic function
+({forward}`Subgroup.existsUnique_meromorphicAt_quotientMk`), this computes the order of the function
+upstairs from that of its descent. Both sides are the junk value $`0` when {lean}`F` is not
+meromorphic at the orbit of {lean}`z`. -/
 theorem meromorphicOrderAt_comp_quotientMk (F : orbitRel.Quotient Γ ℍ → E) (z : ℍ) :
     RiemannSurface.meromorphicOrderAt (F ∘ Quotient.mk (orbitRel Γ ℍ)) z =
       Nat.card (stabilizer Γ z) *
@@ -133,10 +139,10 @@ theorem meromorphicOrderAt_comp_quotientMk (F : orbitRel.Quotient Γ ℍ → E) 
       RiemannSurface.meromorphicOrderAt_of_not_meromorphicAt
         (mt (Γ.meromorphicAt_comp_quotientMk_iff).1 hF), mul_zero]
 
-/-- **Meromorphic descent.** Every invariant function on the upper half-plane that is meromorphic
+/-- *Meromorphic descent.* Every invariant function on the upper half-plane that is meromorphic
 at every point descends uniquely to a function on the coarse quotient that is meromorphic at every
 point, with no freeness assumption. Its orders are related to those upstairs by
-`Subgroup.meromorphicOrderAt_comp_quotientMk`. -/
+{name}`Subgroup.meromorphicOrderAt_comp_quotientMk`. -/
 theorem existsUnique_meromorphicAt_quotientMk (f : ℍ → E)
     (hinv : ∀ (g : Γ) (z : ℍ), f (g • z) = f z)
     (hf : ∀ z, RiemannSurface.MeromorphicAt f z) :

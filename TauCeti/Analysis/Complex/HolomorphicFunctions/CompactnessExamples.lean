@@ -13,64 +13,72 @@ import TauCeti.Analysis.Calculus.FDeriv.RestrictScalars
 import TauCeti.Analysis.Complex.IteratedDeriv
 import TauCeti.Topology.Closure
 import TauCeti.Topology.Compactness.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hypotheses of compactness for holomorphic sequences
 
 The compactness theorem for pseudoholomorphic curves (McDuff–Salamon, *J-holomorphic Curves and
-Symplectic Topology*, Theorem B.4.2 and Theorem 4.1.1) extracts a `C^∞`-convergent subsequence
-from a sequence of solutions whose derivatives are uniformly bounded on compact sets, whose
-images of compact sets stay in a fixed compact set, and, for discs with boundary on a totally
-real `L`, whose boundary values lie in a closed `L`. This file records, for holomorphic maps
-(`J = i`, `η = 0`), that dropping the closedness of `L` or the image bound breaks the conclusion,
-that a sequence violating the gradient bound has no convergent subsequence, and that maps
-satisfying all of the hypotheses do converge in the expected example. For holomorphic maps into
-`ℂ` the image bound already implies interior gradient bounds by the Cauchy estimates, so no
-example of this kind isolates the gradient bound: the sequence below violates the gradient and
+Symplectic Topology*, Theorem B.4.2 and Theorem 4.1.1) extracts a $`C^{\infty}`-convergent
+subsequence from a sequence of solutions whose derivatives are uniformly bounded on compact sets,
+whose images of compact sets stay in a fixed compact set, and, for discs with boundary on a totally
+real $`L`, whose boundary values lie in a closed $`L`. This file records, for holomorphic maps
+($`J = i`, $`\eta = 0`), that dropping the closedness of $`L` or the image bound breaks the
+conclusion, that a sequence violating the gradient bound has no convergent subsequence, and that
+maps satisfying all of the hypotheses do converge in the expected example. For holomorphic maps into
+$`\mathbb{C}` the image bound already implies interior gradient bounds by the Cauchy estimates, so
+no example of this kind isolates the gradient bound: the sequence below violates the gradient and
 image bounds simultaneously. Each witness is also stated in the form of the planar compactness
-theorem for the weak Cauchy–Riemann equation, with real Fréchet derivatives `fderiv ℝ`, boundary
-conditions on sets of boundary points, and images in no fixed compact set; that these sequences
-solve the weak equation is in `TauCeti.Analysis.Complex.CauchyRiemann.Weak.Compactness.Checks`.
+theorem for the weak Cauchy–Riemann equation, with real Fréchet derivatives
+$`\operatorname{fderiv}(\mathbb{R})`, boundary conditions on sets of boundary points, and images in
+no fixed compact set; that these sequences solve the weak equation is in
+{module -checked}`TauCeti.Analysis.Complex.CauchyRiemann.Weak.Compactness.Checks`.
 
-* Closedness of the boundary condition. Boundary values in a closed set pass to pointwise
-  limits (`TauCeti.mapsTo_of_tendsto_of_isClosed`). For `L = (0, 1) ⊆ ℝ ⊆ ℂ` the constant maps
-  `u m = 1 / (m + 2)` take values in `L` and have derivative zero, but converge uniformly to the
-  constant `0 ∉ L`; for the closed `L = ℝ` the general statement keeps the boundary values of
-  the limit in `L`.
-* The gradient bound. The maps `u m z = m z` are holomorphic with `‖deriv (u m)‖ = m`, so their
-  `L^p` norms on `D_{1/2}` equal `m · vol(D_{1/2})^{1/p}` and are unbounded, and no subsequence
-  converges locally uniformly on `D_1`. They send `D_1` onto `D_m`, so they violate the image
-  bound as well. The maps `u m z = z / m` satisfy `‖deriv (u m)‖ ≤ 1`, send `D_1` into the
-  closed unit disc, and every iterated derivative tends to `0` locally uniformly on `ℂ`.
-* The image bound. The constant maps `u m = m` have derivative zero (`deriv_const'`), so the
-  gradient bound holds with constant `0`, but no subsequence converges locally uniformly.
+* Closedness of the boundary condition. Boundary values in a closed set pass to pointwise limits
+  ({name}`TauCeti.mapsTo_of_tendsto_of_isClosed`). For
+  $`L = (0, 1) \subseteq \mathbb{R} \subseteq \mathbb{C}` the constant maps $`u(m) = 1 / (m + 2)`
+  take values in $`L` and have derivative zero, but converge uniformly to the constant
+  $`0 \notin L`; for the closed $`L = \mathbb{R}` the general statement keeps the boundary values of
+  the limit in $`L`.
+* The gradient bound. The maps $`u(m)(z) = m z` are holomorphic with
+  $`\|\operatorname{deriv}(u(m))\| = m`, so their $`L^p` norms on $`D_{1/2}` equal
+  $`m \cdot \operatorname{vol}(D_{1/2})^{1/p}` and are unbounded, and no subsequence converges
+  locally uniformly on $`D_1`. They send $`D_1` onto $`D_m`, so they violate the image bound as
+  well. The maps $`u(m)(z) = z / m` satisfy $`\|\operatorname{deriv}(u(m))\| \le 1`, send $`D_1`
+  into the closed unit disc, and every iterated derivative tends to $`0` locally uniformly on
+  $`\mathbb{C}`.
+* The image bound. The constant maps $`u(m) = m` have derivative zero ({name}`deriv_const'`), so the
+  gradient bound holds with constant $`0`, but no subsequence converges locally uniformly.
 
 The non-convergence statements all come from one observation: a sequence whose values at one
 point have norms tending to infinity has no subsequence converging pointwise there
-(`TauCeti.not_tendstoLocallyUniformlyOn_comp_of_tendsto_norm_atTop`).
+({name}`TauCeti.not_tendstoLocallyUniformlyOn_comp_of_tendsto_norm_atTop`).
 
 ## Main results
 
-* `TauCeti.HolomorphicCompactness.ofReal_inv_add_two_mem_image_Ioo`,
-  `TauCeti.HolomorphicCompactness.tendstoUniformly_ofReal_inv_add_two`,
-  `TauCeti.HolomorphicCompactness.not_mapsTo_zero_ofReal_image_Ioo`: the closedness witness.
-* `TauCeti.HolomorphicCompactness.eLpNorm_deriv_natCast_mul`,
-  `TauCeti.HolomorphicCompactness.not_exists_eLpNorm_deriv_natCast_mul_le`,
-  `TauCeti.HolomorphicCompactness.not_tendstoLocallyUniformlyOn_natCast_mul`: the maps
-  `u m z = m z`, which violate the gradient and image bounds simultaneously.
-* `TauCeti.HolomorphicCompactness.not_exists_norm_fderiv_natCast_mul_le`,
-  `TauCeti.HolomorphicCompactness.not_exists_isCompact_forall_mapsTo_natCast_mul`: the maps
-  `u m z = m z` violate the pointwise gradient bound and the image bound of the planar form.
-* `TauCeti.HolomorphicCompactness.tendstoLocallyUniformly_iteratedDeriv_div_natCast`,
-  `TauCeti.HolomorphicCompactness.tendstoLocallyUniformly_iteratedFDeriv_div_natCast`: the maps
-  `z / m` converge to `0` with all complex and all real derivatives.
-* `TauCeti.HolomorphicCompactness.not_tendstoLocallyUniformlyOn_natCast`,
-  `TauCeti.HolomorphicCompactness.not_exists_isCompact_forall_mapsTo_natCast`: the image-bound
-  witness `u m = m`.
+* {forward}`TauCeti.HolomorphicCompactness.ofReal_inv_add_two_mem_image_Ioo`,
+  {forward}`TauCeti.HolomorphicCompactness.tendstoUniformly_ofReal_inv_add_two`,
+  {forward}`TauCeti.HolomorphicCompactness.not_mapsTo_zero_ofReal_image_Ioo`: the closedness
+  witness.
+* {forward}`TauCeti.HolomorphicCompactness.eLpNorm_deriv_natCast_mul`,
+  {forward}`TauCeti.HolomorphicCompactness.not_exists_eLpNorm_deriv_natCast_mul_le`,
+  {forward}`TauCeti.HolomorphicCompactness.not_tendstoLocallyUniformlyOn_natCast_mul`: the maps
+  $`u(m)(z) = m z`, which violate the gradient and image bounds simultaneously.
+* {forward}`TauCeti.HolomorphicCompactness.not_exists_norm_fderiv_natCast_mul_le`,
+  {forward}`TauCeti.HolomorphicCompactness.not_exists_isCompact_forall_mapsTo_natCast_mul`: the maps
+  $`u(m)(z) = m z` violate the pointwise gradient bound and the image bound of the planar form.
+* {forward}`TauCeti.HolomorphicCompactness.tendstoLocallyUniformly_iteratedDeriv_div_natCast`,
+  {forward}`TauCeti.HolomorphicCompactness.tendstoLocallyUniformly_iteratedFDeriv_div_natCast`: the
+  maps $`z / m` converge to $`0` with all complex and all real derivatives.
+* {forward}`TauCeti.HolomorphicCompactness.not_tendstoLocallyUniformlyOn_natCast`,
+  {forward}`TauCeti.HolomorphicCompactness.not_exists_isCompact_forall_mapsTo_natCast`: the
+  image-bound witness $`u(m) = m`.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem 4.1.1 and Theorem B.4.2.
 -/
 
@@ -84,13 +92,13 @@ namespace TauCeti.HolomorphicCompactness
 
 /-! ### Closedness of the boundary condition -/
 
-/-- The values `1 / (m + 2)` lie in `(0, 1) ⊆ ℝ ⊆ ℂ`, so the constant maps with these values
-satisfy the boundary condition for `L = (0, 1)`. -/
+/-- The values $`1 / (m + 2)` lie in $`(0, 1) \subseteq \mathbb{R} \subseteq \mathbb{C}`, so the
+constant maps with these values satisfy the boundary condition for $`L = (0, 1)`. -/
 theorem ofReal_inv_add_two_mem_image_Ioo (m : ℕ) :
     (((m + 2 : ℝ)⁻¹ : ℝ) : ℂ) ∈ ofReal '' Ioo 0 1 :=
   ⟨_, ⟨by positivity, inv_lt_one_of_one_lt₀ (by linarith [m.cast_nonneg (α := ℝ)])⟩, rfl⟩
 
-/-- The constant maps `1 / (m + 2)` converge uniformly to the constant `0`. -/
+/-- The constant maps $`1 / (m + 2)` converge uniformly to the constant $`0`. -/
 theorem tendstoUniformly_ofReal_inv_add_two :
     TendstoUniformly (fun (m : ℕ) (_ : ℂ) ↦ (((m + 2 : ℝ)⁻¹ : ℝ) : ℂ)) (fun _ ↦ 0) atTop := by
   have h : Tendsto (fun m : ℕ ↦ (((m + 2 : ℝ)⁻¹ : ℝ) : ℂ)) atTop (𝓝 0) := by
@@ -99,28 +107,31 @@ theorem tendstoUniformly_ofReal_inv_add_two :
         tendsto_natCast_atTop_atTop))
   exact h.tendstoUniformly_const
 
-/-- The limit `0` of the constant maps `1 / (m + 2)` violates the boundary condition for
-`L = (0, 1)`: closedness of `L` cannot be dropped. -/
+/-- The limit $`0` of the constant maps $`1 / (m + 2)` violates the boundary condition for
+$`L = (0, 1)`: closedness of $`L` cannot be dropped. -/
 theorem zero_notMem_ofReal_image_Ioo : (0 : ℂ) ∉ ofReal '' Ioo 0 1 := by
   rintro ⟨x, hx, h⟩
   exact hx.1.ne' (ofReal_eq_zero.1 h)
 
-/-- The constant maps `1 / (m + 2)` satisfy the boundary condition for `L = (0, 1) ⊆ ℝ ⊆ ℂ` on
-every set of boundary points. Like every constant map, they solve the homogeneous weak equation
-on every set, in particular on the half-disc, by `TauCeti.isWeakCauchyRiemannOn_const`. -/
+/-- The constant maps $`1 / (m + 2)` satisfy the boundary condition for
+$`L = (0, 1) \subseteq \mathbb{R} \subseteq \mathbb{C}` on every set of boundary points. Like every
+constant map, they solve the homogeneous weak equation on every set, in particular on the half-disc,
+by
+{name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.Weak")}`TauCeti.isWeakCauchyRiemannOn_const`.
+-/
 theorem mapsTo_ofReal_inv_add_two (m : ℕ) (S : Set ℂ) :
     MapsTo (fun _ => (((m + 2 : ℝ)⁻¹ : ℝ) : ℂ)) S (ofReal '' Ioo 0 1) :=
   fun _ _ => ofReal_inv_add_two_mem_image_Ioo m
 
-/-- The limit `0` of the constant maps `1 / (m + 2)` violates the boundary condition for
-`L = (0, 1)` on every nonempty set of boundary points, although it solves the weak equation: the
-closedness of `L` is needed. -/
+/-- The limit $`0` of the constant maps $`1 / (m + 2)` violates the boundary condition for
+$`L = (0, 1)` on every nonempty set of boundary points, although it solves the weak equation: the
+closedness of $`L` is needed. -/
 theorem not_mapsTo_zero_ofReal_image_Ioo {S : Set ℂ} (hS : S.Nonempty) :
     ¬ MapsTo (fun _ => (0 : ℂ)) S (ofReal '' Ioo 0 1) := fun h =>
   zero_notMem_ofReal_image_Ioo (h hS.some_mem)
 
-/-- For the closed `L = ℝ`, the boundary values of the limit of the constant maps `1 / (m + 2)`
-stay in `L`, by the closedness of `L`. -/
+/-- For the closed $`L = \mathbb{R}`, the boundary values of the limit of the constant maps
+$`1 / (m + 2)` stay in $`L`, by the closedness of $`L`. -/
 theorem mapsTo_zero_range_ofReal (S : Set ℂ) : MapsTo (fun _ => (0 : ℂ)) S (range ofReal) :=
   mapsTo_of_tendsto_of_isClosed (l := atTop) isometry_ofReal.isClosedEmbedding.isClosed_range
     (fun m => (mapsTo_ofReal_inv_add_two m S).mono_right (image_subset_range _ _))
@@ -128,12 +139,13 @@ theorem mapsTo_zero_range_ofReal (S : Set ℂ) : MapsTo (fun _ => (0 : ℂ)) S (
 
 /-! ### The gradient bound -/
 
-/-- The derivative of `z ↦ m z` has norm `m` everywhere, so it violates any pointwise gradient
-bound on `D_{1/2}` once `m` is large. -/
+/-- The derivative of $`z \mapsto m z` has norm {lean}`m` everywhere, so it violates any pointwise
+gradient bound on $`D_{1/2}` once {lean}`m` is large. -/
 theorem norm_deriv_natCast_mul (m : ℕ) (z : ℂ) : ‖deriv (fun z : ℂ ↦ m * z) z‖ = m := by
   simp
 
-/-- The `L^p` norm of the derivative of `z ↦ m z` on `D_{1/2}` is `m · vol(D_{1/2})^{1/p}`. -/
+/-- The $`L^p` norm of the derivative of $`z \mapsto m z` on $`D_{1/2}` is
+$`m \cdot \operatorname{vol}(D_{1/2})^{1/p}`. -/
 theorem eLpNorm_deriv_natCast_mul (m : ℕ) {p : ENNReal} (hp : p ≠ 0) :
     eLpNorm (deriv (fun z : ℂ ↦ m * z)) p (volume.restrict (ball 0 (1 / 2))) =
       m * volume (ball (0 : ℂ) (1 / 2)) ^ (1 / p.toReal) := by
@@ -142,8 +154,8 @@ theorem eLpNorm_deriv_natCast_mul (m : ℕ) {p : ENNReal} (hp : p ≠ 0) :
   rw [deriv_const_mul_id' (m : ℂ), eLpNorm_const _ hp hμ, Measure.restrict_apply_univ]
   simp [eNorm_eq_nnNorm]
 
-/-- The `L^p` norms on `D_{1/2}` of the derivatives of `z ↦ m z` admit no finite bound, so this
-sequence violates the gradient bound. -/
+/-- The $`L^p` norms on $`D_{1/2}` of the derivatives of $`z \mapsto m z` admit no finite bound, so
+this sequence violates the gradient bound. -/
 theorem not_exists_eLpNorm_deriv_natCast_mul_le {p : ENNReal} (hp : p ≠ 0) :
     ¬ ∃ C : NNReal, ∀ m : ℕ,
       eLpNorm (deriv (fun z : ℂ ↦ m * z)) p (volume.restrict (ball 0 (1 / 2))) ≤ C := by
@@ -156,7 +168,7 @@ theorem not_exists_eLpNorm_deriv_natCast_mul_le {p : ENNReal} (hp : p ≠ 0) :
   obtain ⟨m, hm⟩ := ENNReal.exists_nat_gt (ENNReal.div_lt_top ENNReal.coe_ne_top hV0).ne
   exact ((ENNReal.div_lt_iff (Or.inl hV0) (Or.inl hVt)).1 hm).not_ge (hC m)
 
-/-- No subsequence of `z ↦ m z` converges locally uniformly on `D_1`. -/
+/-- No subsequence of $`z \mapsto m z` converges locally uniformly on $`D_1`. -/
 theorem not_tendstoLocallyUniformlyOn_natCast_mul {φ : ℕ → ℕ} (hφ : StrictMono φ)
     (g : ℂ → ℂ) :
     ¬ TendstoLocallyUniformlyOn (fun m (z : ℂ) ↦ (φ m : ℂ) * z) g atTop (ball 0 1) := by
@@ -165,8 +177,8 @@ theorem not_tendstoLocallyUniformlyOn_natCast_mul {φ : ℕ → ℕ} (hφ : Stri
   simp only [norm_mul, Complex.norm_natCast]
   exact tendsto_natCast_atTop_atTop.atTop_mul_const (by norm_num)
 
-/-- The real derivatives of `z ↦ m z` admit no uniform bound on any nonempty set, such as
-`D_{1/2}`, so this sequence of weak solutions violates the gradient bound of the planar
+/-- The real derivatives of $`z \mapsto m z` admit no uniform bound on any nonempty set, such as
+$`D_{1/2}`, so this sequence of weak solutions violates the gradient bound of the planar
 compactness theorem. -/
 theorem not_exists_norm_fderiv_natCast_mul_le {S : Set ℂ} (hS : S.Nonempty) :
     ¬ ∃ C : ℝ, ∀ m : ℕ, ∀ z ∈ S, ‖fderiv ℝ (fun z : ℂ => m * z) z‖ ≤ C := by
@@ -177,7 +189,7 @@ theorem not_exists_norm_fderiv_natCast_mul_le {S : Set ℂ} (hS : S.Nonempty) :
     norm_deriv_natCast_mul] at this
   exact hm.not_ge this
 
-/-- The maps `z ↦ m z` send `D_{1/2}` into `D_{m/2}`. -/
+/-- The maps $`z \mapsto m z` send $`D_{1/2}` into $`D_{m/2}`. -/
 theorem mapsTo_natCast_mul_ball {m : ℕ} (hm : 0 < m) :
     MapsTo (fun z : ℂ => m * z) (ball 0 (1 / 2)) (ball 0 (m / 2)) := by
   intro z hz
@@ -186,9 +198,9 @@ theorem mapsTo_natCast_mul_ball {m : ℕ} (hm : 0 < m) :
   calc (m : ℝ) * ‖z‖ < m * (1 / 2) := by gcongr
     _ = m / 2 := by ring
 
-/-- The images under the maps `z ↦ m z` of a set containing a nonzero point, such as `D_{1/2}` or
-a compact subset of `D_1`, lie in no fixed compact set, so this sequence also violates the image
-bound. -/
+/-- The images under the maps $`z \mapsto m z` of a set containing a nonzero point, such as
+$`D_{1/2}` or a compact subset of $`D_1`, lie in no fixed compact set, so this sequence also
+violates the image bound. -/
 theorem not_exists_isCompact_forall_mapsTo_natCast_mul {S : Set ℂ} {z : ℂ} (hz : z ∈ S)
     (hz0 : z ≠ 0) :
     ¬ ∃ K : Set ℂ, IsCompact K ∧ ∀ m : ℕ, MapsTo (fun z : ℂ => m * z) S K := by
@@ -197,21 +209,23 @@ theorem not_exists_isCompact_forall_mapsTo_natCast_mul {S : Set ℂ} {z : ℂ} (
   simp only [norm_mul, Complex.norm_natCast]
   exact tendsto_natCast_atTop_atTop.atTop_mul_const (norm_pos_iff.2 hz0)
 
-/-- The maps `z ↦ z / m` satisfy the gradient bound: their derivatives have norm at most `1`. -/
+/-- The maps $`z \mapsto z / m` satisfy the gradient bound: their derivatives have norm at most
+$`1`. -/
 theorem norm_deriv_div_natCast_le_one (m : ℕ) (z : ℂ) :
     ‖deriv (fun z : ℂ ↦ z / m) z‖ ≤ 1 := by
   rcases m.eq_zero_or_pos with rfl | hm
   · simp
   · simpa using inv_le_one_of_one_le₀ (Nat.one_le_cast.2 hm)
 
-/-- The real derivatives of `z ↦ z / m` have norm at most `1`, so this sequence satisfies the
-gradient bound of the planar compactness theorem. -/
+/-- The real derivatives of $`z \mapsto z / m` have norm at most $`1`, so this sequence satisfies
+the gradient bound of the planar compactness theorem. -/
 theorem norm_fderiv_div_natCast_le_one (m : ℕ) (z : ℂ) :
     ‖fderiv ℝ (fun z : ℂ => z / m) z‖ ≤ 1 := by
   rw [(differentiableAt_id.div_const _).norm_fderiv_restrictScalars_eq_norm_deriv ℝ]
   exact norm_deriv_div_natCast_le_one m z
 
-/-- The maps `z ↦ z / m` satisfy the image bound: they send `D_1` into the closed unit disc. -/
+/-- The maps $`z \mapsto z / m` satisfy the image bound: they send $`D_1` into the closed unit disc.
+-/
 theorem mapsTo_div_natCast_ball (m : ℕ) :
     MapsTo (fun z : ℂ ↦ z / m) (ball 0 1) (closedBall 0 1) := by
   intro z hz
@@ -221,16 +235,16 @@ theorem mapsTo_div_natCast_ball (m : ℕ) :
   · simp
   · exact (div_le_one (Nat.cast_pos.2 hm)).2 (hz.le.trans (Nat.one_le_cast.2 hm))
 
-/-- The maps `z ↦ z / m` converge to `0` in `C^∞` on compact sets: every iterated derivative
-tends to `0` locally uniformly on `ℂ`. -/
+/-- The maps $`z \mapsto z / m` converge to $`0` in $`C^{\infty}` on compact sets: every iterated
+derivative tends to $`0` locally uniformly on $`\mathbb{C}`. -/
 theorem tendstoLocallyUniformly_iteratedDeriv_div_natCast (k : ℕ) :
     TendstoLocallyUniformly (fun (m : ℕ) ↦ iteratedDeriv k (fun z : ℂ ↦ z / m))
       (fun _ ↦ 0) atTop :=
   (tendstoLocallyUniformly_div_natCast (contDiff_id.continuous_iteratedDeriv' k)).congr
     fun _ _ ↦ (iteratedDeriv_div_const _ _).symm
 
-/-- The maps `z ↦ z / m` converge to the solution `0` in `C^∞` on compact sets: every real
-iterated derivative tends to `0` locally uniformly on `ℂ`. -/
+/-- The maps $`z \mapsto z / m` converge to the solution $`0` in $`C^{\infty}` on compact sets:
+every real iterated derivative tends to $`0` locally uniformly on $`\mathbb{C}`. -/
 theorem tendstoLocallyUniformly_iteratedFDeriv_div_natCast (k : ℕ) :
     TendstoLocallyUniformly (fun (m : ℕ) ↦ iteratedFDeriv ℝ k (fun z : ℂ ↦ z / m))
       (fun _ ↦ 0) atTop := by
@@ -243,17 +257,18 @@ theorem tendstoLocallyUniformly_iteratedFDeriv_div_natCast (k : ℕ) :
 
 /-! ### The image bound -/
 
-/-- No subsequence of the constant maps `m` converges locally uniformly on `D_1`: their images
+/-- No subsequence of the constant maps $`m` converges locally uniformly on $`D_1`: their images
 lie in no fixed compact set. -/
 theorem not_tendstoLocallyUniformlyOn_natCast {φ : ℕ → ℕ} (hφ : StrictMono φ) (g : ℂ → ℂ) :
     ¬ TendstoLocallyUniformlyOn (fun m (_ : ℂ) ↦ (φ m : ℂ)) g atTop (ball 0 1) :=
   not_tendstoLocallyUniformlyOn_comp_of_tendsto_norm_atTop (F := fun m (_ : ℂ) ↦ (m : ℂ))
     (z := 0) (mem_ball_self one_pos) (by simpa using tendsto_natCast_atTop_atTop) hφ g
 
-/-- The images of a nonempty set under the constant maps `m` lie in no fixed compact set, so
-this sequence of weak solutions violates the image bound. These maps solve the homogeneous weak
-equation on every set by `TauCeti.isWeakCauchyRiemannOn_const`, and their derivatives vanish, so
-they satisfy the gradient bound with constant `0`. -/
+/-- The images of a nonempty set under the constant maps $`m` lie in no fixed compact set, so this
+sequence of weak solutions violates the image bound. These maps solve the homogeneous weak equation
+on every set by
+{name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.Weak")}`TauCeti.isWeakCauchyRiemannOn_const`,
+and their derivatives vanish, so they satisfy the gradient bound with constant $`0`. -/
 theorem not_exists_isCompact_forall_mapsTo_natCast {S : Set ℂ} (hS : S.Nonempty) :
     ¬ ∃ K : Set ℂ, IsCompact K ∧ ∀ m : ℕ, MapsTo (fun _ => (m : ℂ)) S K :=
   not_exists_isCompact_forall_mapsTo_of_tendsto_norm_atTop (u := fun (m : ℕ) (_ : ℂ) => (m : ℂ))

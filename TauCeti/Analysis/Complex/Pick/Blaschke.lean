@@ -7,31 +7,39 @@ module
 
 public import TauCeti.Analysis.Complex.Conformal.BlaschkeProduct
 public import TauCeti.Analysis.Complex.Pick.Parameters
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite Blaschke products and Schur parameters
 
-A finite Blaschke product of degree `n` on the open unit disc (`TauCeti.IsFiniteBlaschkeProduct`)
-is a Schur function. For positive degree `n`, its Schur step is a finite Blaschke product of
-degree `n - 1`, and the inverse Schur step at a point of the open disc raises the degree by one.
-Hence a Schur function is a finite Blaschke product of degree `n` exactly when its Schur parameters
-`γ₀, …, γₙ₋₁` lie in the open unit disc and `γₙ` has modulus one. In particular the degree of a
-finite Blaschke product is determined by the function on the disc.
+A finite Blaschke product of degree $`n` on the open unit disc
+({name}`TauCeti.IsFiniteBlaschkeProduct`) is a Schur function. For positive degree $`n`, its Schur
+step is a finite Blaschke product of degree $`n - 1`, and the inverse Schur step at a point of the
+open disc raises the degree by one. Hence a Schur function is a finite Blaschke product of degree
+$`n` exactly when its Schur parameters $`\gamma_0, \ldots, \gamma_{n-1}` lie in the open unit disc
+and $`\gamma_n` has modulus one. In particular the degree of a finite Blaschke product is determined
+by the function on the disc.
 
 ## Main statements
 
-* `TauCeti.IsFiniteBlaschkeProduct.isSchurFunction`: a finite Blaschke product is a Schur function.
-* `TauCeti.IsFiniteBlaschkeProduct.schurStep`: the Schur step of a finite Blaschke product of
-  degree `n + 1` is a finite Blaschke product of degree `n`.
-* `TauCeti.IsFiniteBlaschkeProduct.schurUnstep`: for `‖γ‖ < 1`, the inverse Schur step at `γ` of a
-  finite Blaschke product of degree `n` is a finite Blaschke product of degree `n + 1`.
-* `TauCeti.IsSchurFunction.isFiniteBlaschkeProduct_iff_schurParam`: a Schur function is a finite
-  Blaschke product of degree `n` if and only if `‖γₙ‖ = 1` and `‖γₖ‖ < 1` for `k < n`.
-* `TauCeti.IsFiniteBlaschkeProduct.unique`: the degree of a finite Blaschke product is unique.
+* {forward}`TauCeti.IsFiniteBlaschkeProduct.isSchurFunction`: a finite Blaschke product is a Schur
+  function.
+* {forward}`TauCeti.IsFiniteBlaschkeProduct.schurStep`: the Schur step of a finite Blaschke product
+  of degree $`n + 1` is a finite Blaschke product of degree $`n`.
+* {forward}`TauCeti.IsFiniteBlaschkeProduct.schurUnstep`: for $`\|\gamma\| < 1`, the inverse Schur
+  step at $`\gamma` of a finite Blaschke product of degree $`n` is a finite Blaschke product of
+  degree $`n + 1`.
+* {forward}`TauCeti.IsSchurFunction.isFiniteBlaschkeProduct_iff_schurParam`: a Schur function is a
+  finite Blaschke product of degree $`n` if and only if $`\|\gamma_n\| = 1` and $`\|\gamma_k\| < 1`
+  for $`k < n`.
+* {forward}`TauCeti.IsFiniteBlaschkeProduct.unique`: the degree of a finite Blaschke product is
+  unique.
 
 ## References
 
-* B. Simon, *OPUC on one foot*, arXiv:math/0502485, version 1 (February 2005), published in
+* B. Simon, _OPUC on one foot_, arXiv:math/0502485, version 1 (February 2005), published in
   Bull. Amer. Math. Soc. 42 (2005): the Schur algorithm (3.1), p. 7, and the finite Blaschke
   products as the Schur functions of measures with finite support, (2.9), p. 4.
 -/
@@ -49,8 +57,8 @@ theorem IsFiniteBlaschkeProduct.isSchurFunction (hf : IsFiniteBlaschkeProduct f 
     IsSchurFunction f :=
   ⟨hf.differentiableOn, hf.mapsTo⟩
 
-/-- The Schur step of a finite Blaschke product of degree `n + 1` is a finite Blaschke product of
-degree `n`. -/
+/-- The Schur step of a finite Blaschke product of degree $`n + 1` is a finite Blaschke product of
+degree {lean}`n`. -/
 theorem IsFiniteBlaschkeProduct.schurStep (hf : IsFiniteBlaschkeProduct f (n + 1)) :
     IsFiniteBlaschkeProduct (TauCeti.schurStep f) n := by
   have h0 : (0 : ℂ) ∈ ball 0 1 := mem_ball_self zero_lt_one
@@ -77,8 +85,8 @@ theorem IsFiniteBlaschkeProduct.schurStep (hf : IsFiniteBlaschkeProduct f (n + 1
     exact (hne w hw1 hw).symm
   · exact (hne z hz hz0).symm
 
-/-- For `‖γ‖ < 1`, the inverse Schur step at `γ` of a finite Blaschke product of degree `n` is a
-finite Blaschke product of degree `n + 1`. -/
+/-- For $`\|\gamma\| < 1`, the inverse Schur step at {lean}`γ` of a finite Blaschke product of
+degree {lean}`n` is a finite Blaschke product of degree $`n + 1`. -/
 theorem IsFiniteBlaschkeProduct.schurUnstep (hg : IsFiniteBlaschkeProduct g n) {γ : ℂ}
     (hγ : ‖γ‖ < 1) : IsFiniteBlaschkeProduct (TauCeti.schurUnstep γ g) (n + 1) := by
   have hγ' : ‖-γ‖ < 1 := by rwa [norm_neg]
@@ -88,8 +96,8 @@ theorem IsFiniteBlaschkeProduct.schurUnstep (hg : IsFiniteBlaschkeProduct g n) {
   rw [schurUnstep_eq_unitDiscMoebiusFormula]
   simpa only [blaschkeFactor_of_norm_lt_one hγ'] using hmul.blaschkeFactor_comp hγ'
 
-/-- The Schur parameters of a finite Blaschke product of degree `n`: `γₙ` has modulus one and
-`γₖ` lies in the open unit disc for `k < n`. -/
+/-- The Schur parameters of a finite Blaschke product of degree {lean}`n`: $`\gamma_n` has modulus
+one and $`\gamma_k` lies in the open unit disc for $`k < n`. -/
 theorem IsFiniteBlaschkeProduct.norm_schurParam_eq_one_and_lt_one
     (hf : IsFiniteBlaschkeProduct f n) :
     ‖schurParam f n‖ = 1 ∧ ∀ k < n, ‖schurParam f k‖ < 1 := by
@@ -109,8 +117,9 @@ theorem IsFiniteBlaschkeProduct.norm_schurParam_eq_one_and_lt_one
       rw [schurParam_succ]
       exact h₂ k (by omega)
 
-/-- A Schur function whose Schur parameters `γ₀, …, γₙ₋₁` lie in the open unit disc and whose
-parameter `γₙ` has modulus one is a finite Blaschke product of degree `n`. -/
+/-- A Schur function whose Schur parameters $`\gamma_0, \ldots, \gamma_{n-1}` lie in the open unit
+disc and whose parameter $`\gamma_n` has modulus one is a finite Blaschke product of degree
+{lean}`n`. -/
 theorem IsSchurFunction.isFiniteBlaschkeProduct_of_norm_schurParam (hf : IsSchurFunction f)
     (h₁ : ‖schurParam f n‖ = 1) (h₂ : ∀ k < n, ‖schurParam f k‖ < 1) :
     IsFiniteBlaschkeProduct f n := by
@@ -126,8 +135,9 @@ theorem IsSchurFunction.isFiniteBlaschkeProduct_of_norm_schurParam (hf : IsSchur
       exact h₂ _ (by omega)
     exact (hs.schurUnstep h₀).congr (eqOn_schurUnstep_schurStep hf.mapsTo h₀)
 
-/-- A Schur function is a finite Blaschke product of degree `n` if and only if its Schur parameters
-`γ₀, …, γₙ₋₁` lie in the open unit disc and `γₙ` has modulus one. -/
+/-- A Schur function is a finite Blaschke product of degree {lean}`n` if and only if its Schur
+parameters $`\gamma_0, \ldots, \gamma_{n-1}` lie in the open unit disc and $`\gamma_n` has modulus
+one. -/
 theorem IsSchurFunction.isFiniteBlaschkeProduct_iff_schurParam (hf : IsSchurFunction f) (n : ℕ) :
     IsFiniteBlaschkeProduct f n ↔ ‖schurParam f n‖ = 1 ∧ ∀ k < n, ‖schurParam f k‖ < 1 :=
   ⟨IsFiniteBlaschkeProduct.norm_schurParam_eq_one_and_lt_one,

@@ -16,6 +16,9 @@ import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 import TauCeti.Analysis.Normed.Operator.Holder
 import TauCeti.Analysis.SpecialFunctions.Pow.Holder
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy transform gains one Hölder derivative
@@ -23,14 +26,15 @@ import TauCeti.Topology.MetricSpace.Holder
 The gain is first proved for real Hölder sources on one fixed support disc and then extended
 to finite-dimensional complex normed targets through continuous complex coordinates.
 The actual normalized Cauchy integral is
-`C¹` on an output neighborhood, and its derivative has a uniform Hölder and supremum bound on
+$`C^1` on an output neighborhood, and its derivative has a uniform Hölder and supremum bound on
 the output disc. Smooth normalized bump approximations preserve the source bounds. Their
 Cauchy derivatives have a uniformly convergent subsequence by Arzelà–Ascoli; the derivative
 limit theorem identifies the limit with the derivative of the actual Cauchy integral.
 
-As a check, `TauCeti.contDiffOn_holderOnWith_fderiv_cauchyTransform_norm_rpow_mul` applies the
-gain to the cone-point source `‖z‖ ^ α χ(z)` for a compactly supported `C¹` cutoff `χ`: its
-Cauchy transform is `C¹` with `α`-Hölder derivative near every closed disc about `0`.
+As a check, {forward}`TauCeti.contDiffOn_holderOnWith_fderiv_cauchyTransform_norm_rpow_mul` applies
+the gain to the cone-point source $`\|z\|^{\alpha} \chi(z)` for a compactly supported $`C^1` cutoff
+$`\chi`: its Cauchy transform is $`C^1` with $`\alpha`-Hölder derivative near every closed disc
+about $`0`.
 -/
 
 public noncomputable section
@@ -95,7 +99,7 @@ private theorem exists_tendstoUniformlyOn_fderiv_holderOnWith
   exact ⟨φ, hφ, G, hUnifOn, hGHolder, hGNorm⟩
 
 /-- The actual Cauchy transform gains one Hölder derivative for real sources, with separately
-fixed support and output discs. Its `C¹` neighborhood contains the closed output disc. -/
+fixed support and output discs. Its $`C^1` neighborhood contains the closed output disc. -/
 theorem exists_contDiffOn_holderOnWith_fderiv_pi_inv_smul_integral_sub_inv_smul_real
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) (c : ℂ) {r R : ℝ}
     (hr : 0 ≤ r) (hR : 0 ≤ R) :
@@ -177,8 +181,8 @@ theorem exists_contDiffOn_holderOnWith_fderiv_pi_inv_smul_integral_sub_inv_smul_
     have heq := tendsto_nhds_unique hleft hright
     simpa only [conjWirtingerDeriv_apply, hDf x hx, smul_eq_mul, mul_one, L] using heq
 
-/-- The actual Cauchy transform of complex Hölder data is `C¹` near the output disc, and its
-derivative has supremum and `α`-Hölder constant at most `C (H + M)` on that disc. -/
+/-- The actual Cauchy transform of complex Hölder data is $`C^1` near the output disc, and its
+derivative has supremum and {lean}`α`-Hölder constant at most $`C(H + M)` on that disc. -/
 private theorem exists_contDiffOn_holderOnWith_fderiv_pi_inv_smul_integral_sub_inv_smul_complex
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) (c : ℂ) {r R : ℝ}
     (hr : 0 ≤ r) (hR : 0 ≤ R) :
@@ -353,12 +357,11 @@ private theorem cauchyCoordinate_reconstruct
     simpa only [conjWirtingerDeriv_apply, ContinuousLinearMap.pi_apply,
       Pi.smul_apply, Pi.add_apply] using hI i x hx
 
-/-- For finite-dimensional complex normed targets, the actual Cauchy integral is `C¹` near
-an output disc, its real derivative has a uniform supremum and Hölder bound, and it solves
-`conjWirtingerDeriv T x 1 = f x`. The constant depends only on the target norm, exponent and
-the two fixed discs.
-The compatible real scalar action remains a parameter because it determines the derivative's
-continuous-linear-map carrier. -/
+/-- For finite-dimensional complex normed targets, the actual Cauchy integral is $`C^1` near an
+output disc, its real derivative has a uniform supremum and Hölder bound, and it solves
+$`\operatorname{conjWirtingerDeriv}(T, x, 1) = f(x)`. The constant depends only on the target norm,
+exponent and the two fixed discs. The compatible real scalar action remains a parameter because it
+determines the derivative's continuous-linear-map carrier. -/
 theorem exists_contDiffOn_holderOnWith_fderiv_pi_inv_smul_integral_sub_inv_smul
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [NormedSpace ℝ F]
     [IsScalarTower ℝ ℂ F] [FiniteDimensional ℂ F]
@@ -417,8 +420,8 @@ theorem exists_contDiffOn_holderOnWith_fderiv_pi_inv_smul_integral_sub_inv_smul
 
 section ConePoint
 
-/-- The source `‖z‖ ^ α χ(z)` of the cone-point check is globally `α`-Hölder for a compactly
-supported `C¹` cutoff `χ`. -/
+/-- The source $`\|z\|^{\alpha} \chi(z)` of the cone-point check is globally {lean}`α`-Hölder for a
+compactly supported $`C^1` cutoff {lean}`χ`. -/
 private theorem exists_holderWith_norm_rpow_mul {α : ℝ≥0} (hα1 : α ≤ 1) {χ : ℂ → ℝ}
     (hχ : ContDiff ℝ 1 χ) (hc : HasCompactSupport χ) :
     ∃ H : ℝ≥0, HolderWith H α (fun z : ℂ ↦ ((‖z‖ ^ (α : ℝ) * χ z : ℝ) : ℂ)) := by
@@ -448,9 +451,9 @@ private theorem exists_holderWith_norm_rpow_mul {α : ℝ≥0} (hα1 : α ≤ 1)
     funext fun z ↦ by rw [Complex.real_smul, ← Complex.ofReal_mul, mul_comm]
   exact ⟨_, he ▸ h⟩
 
-/-- **The cone-point check for the Hölder gain.** For `0 < α < 1` and a compactly supported `C¹`
-cutoff `χ`, the Cauchy transform of the source `‖z‖ ^ α χ(z)` is `C¹` near every closed disc
-about `0`, with `α`-Hölder derivative there. -/
+/-- *The cone-point check for the Hölder gain.* For $`0 < \alpha < 1` and a compactly supported
+$`C^1` cutoff {lean}`χ`, the Cauchy transform of the source $`\|z\|^{\alpha} \chi(z)` is $`C^1` near
+every closed disc about $`0`, with {lean}`α`-Hölder derivative there. -/
 theorem contDiffOn_holderOnWith_fderiv_cauchyTransform_norm_rpow_mul {α : ℝ≥0} (hα : 0 < α)
     (hα1 : α < 1) {χ : ℂ → ℝ} (hχ : ContDiff ℝ 1 χ) (hc : HasCompactSupport χ) {R : ℝ}
     (hR : 0 ≤ R) :

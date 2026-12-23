@@ -9,23 +9,25 @@ public import TauCeti.Analysis.Complex.HolomorphicFunctions.Jet
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Analysis.Complex.Schwarz
 
+set_option doc.verso true
+
 /-!
 # Small restriction on a subspace of finite codimension
 
-If the first `n + 1` derivatives of a bounded holomorphic function vanish at the centre of
-a disc of radius `R`, its norm on the concentric disc of radius `r < R` is at most
-`(r / R) ^ (n + 1)` times its bound on the larger disc. Thus restriction is arbitrarily
+If the first $`n + 1` derivatives of a bounded holomorphic function vanish at the centre of
+a disc of radius $`R`, its norm on the concentric disc of radius $`r < R` is at most
+$`(r / R)^{n + 1}` times its bound on the larger disc. Thus restriction is arbitrarily
 small after imposing finitely many linear conditions. The subspace is the kernel of a
 finite jet, so its finite codimension is part of the conclusion, rather than an assumption.
 
-This is the local estimate used in finite-cover proofs of finiteness of analytic cohomology.
-The proof uses the higher-order Schwarz lemma (`Complex.norm_le_mul_div_pow_of_le_analyticOrderAt`)
-and the derivative characterization of vanishing order; no Banach space of bounded holomorphic
-functions is introduced.
+This is the local estimate used in finite-cover proofs of finiteness of analytic cohomology. The
+proof uses the higher-order Schwarz lemma
+({name}`Complex.norm_le_mul_div_pow_of_le_analyticOrderAt`) and the derivative characterization of
+vanishing order; no Banach space of bounded holomorphic functions is introduced.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, §14, for the use of small restriction
+* Otto Forster, _Lectures on Riemann Surfaces_, §14, for the use of small restriction
   outside a finite-dimensional space of Taylor coefficients.
 -/
 
@@ -59,7 +61,7 @@ theorem norm_le_mul_pow_of_mem_ker_jet (hR : 0 < R) (hU : ball a R ⊆ U)
 
 /-- Restriction from a disc to a strictly smaller concentric closed disc is arbitrarily
 small on a subspace of finite codimension. Its elements satisfy the same estimate for
-every bound `M` on the original disc. -/
+every bound $`M` on the original disc. -/
 theorem exists_finiteDimensional_quotient_norm_le (hR : 0 < R) (hU : ball a R ⊆ U)
     (hr0 : 0 ≤ r) (hr : r < R) {ε : ℝ} (hε : 0 < ε) :
     ∃ K : Submodule ℂ (holomorphicFunctions U),

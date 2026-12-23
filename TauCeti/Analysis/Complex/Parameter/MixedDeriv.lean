@@ -15,39 +15,44 @@ import TauCeti.Analysis.Calculus.FDeriv.RestrictScalars
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Prod
 import TauCeti.Analysis.Calculus.ParametricFDeriv
 import TauCeti.Analysis.Complex.Parameter.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parameter derivatives of families of holomorphic functions
 
-Let `H : X × ℂ → G` be a map from the product of a real normed space `X` of parameters and the
-complex plane into a complex normed space `G`. Suppose that `H` is jointly `C^n` on an open
-product `W ×ˢ V`, and that `z ↦ H (x, z)` is holomorphic on `V` for every `x ∈ W`.
+Let $`H : X \times \mathbb{C} \to G` be a map from the product of a real normed space $`X` of
+parameters and the complex plane into a complex normed space $`G`. Suppose that $`H` is jointly
+$`C^n` on an open product {forward_lean}`W ×ˢ V`, and that $`z \mapsto H (x, z)` is holomorphic on
+$`V` for every $`x \in W`.
 
-The complex derivative of a real `C²` holomorphic function is holomorphic without any
-completeness of `G` (`ContDiffOn.differentiableOn_deriv`). This is the holomorphy of parameter
-derivatives (`TauCeti.differentiableAt_fderiv_slice`) applied to the family of translates
-`(y, w) ↦ f (y + w)`, whose parameter derivative at `0` is the real derivative of `f`. Applied to
-the slices of `H`, the complex derivative `deriv (H (x, ·))` is holomorphic in `z`
-(`ContDiffOn.differentiableOn_deriv_snd`), and it is jointly `C^m` for `m + 1 ≤ n`
-(`ContDiffOn.contDiffOn_deriv_snd`).
+The complex derivative of a real $`C^2` holomorphic function is holomorphic without any completeness
+of $`G` ({forward}`ContDiffOn.differentiableOn_deriv`). This is the holomorphy of parameter
+derivatives ({name}`TauCeti.differentiableAt_fderiv_slice`) applied to the family of translates
+$`(y, w) \mapsto f (y + w)`, whose parameter derivative at $`0` is the real derivative of $`f`.
+Applied to the slices of $`H`, the complex derivative $`\operatorname{deriv}(H(x, \cdot))` is
+holomorphic in $`z` ({forward}`ContDiffOn.differentiableOn_deriv_snd`), and it is jointly $`C^m` for
+$`m + 1 \le n` ({forward}`ContDiffOn.contDiffOn_deriv_snd`).
 
-Every parameter derivative of order `k < n` is again holomorphic in `z`
-(`ContDiffOn.differentiableOn_iteratedFDeriv_slice`), and it commutes with the complex derivative
-(`ContDiffOn.iteratedFDeriv_deriv_comm`).
+Every parameter derivative of order $`k < n` is again holomorphic in $`z`
+({name}`ContDiffOn.differentiableOn_iteratedFDeriv_slice`), and it commutes with the complex
+derivative ({forward}`ContDiffOn.iteratedFDeriv_deriv_comm`).
 
-Holomorphy of parameter derivatives is what lets estimates for holomorphic functions of `z`,
-such as Runge approximation (`TauCeti.Analysis.Complex.Runge.Parameter`), be applied to every
-parameter derivative of a family. Such estimates bound parameter derivatives only. The Cauchy
-estimates recover from them every mixed derivative in `(x, z)`: if `H` is `C^m`, `0 < r`,
-`closedBall z r ⊆ V` and the parameter derivatives of order at most `m` at `x` are bounded by `B`
-on `closedBall z r`, then
-`‖iteratedFDeriv ℝ m H (x, z)‖ ≤ (1 + 2 ^ m / r) ^ m * B`
-(`ContDiffOn.norm_iteratedFDeriv_le_of_norm_iteratedFDeriv_partial_le`). Neither
-finite-dimensionality of `X` nor completeness of `G` is needed. The proof splits off one
-derivative at a time: the derivative of `(x, z) ↦ ∂ₓʲ H (x, z)` consists of `∂ₓʲ⁺¹ H` and
-`∂_z ∂ₓʲ H = ∂ₓʲ ∂_z H`, and the Cauchy estimate on a circle of radius `r / 2` bounds the
-parameter derivatives of `∂_z H` on `closedBall z (r / 2)` by `2 / r` times those of `H` on
-`closedBall z r`.
+Holomorphy of parameter derivatives is what lets estimates for holomorphic functions of $`z`, such
+as Runge approximation ({module -checked}`TauCeti.Analysis.Complex.Runge.Parameter`), be applied to
+every parameter derivative of a family. Such estimates bound parameter derivatives only. The Cauchy
+estimates recover from them every mixed derivative in $`(x, z)`: if $`H` is $`C^m`, $`0 < r`,
+$`\operatorname{closedBall}(z, r) \subseteq V` and the parameter derivatives of order at most $`m`
+at $`x` are bounded by $`B` on $`\operatorname{closedBall}(z, r)`, then
+$`\|\operatorname{iteratedFDeriv}(\mathbb{R}, m, H, (x, z))\| \le (1 + 2^m / r)^m B`
+({forward}`ContDiffOn.norm_iteratedFDeriv_le_of_norm_iteratedFDeriv_partial_le`). Neither
+finite-dimensionality of $`X` nor completeness of $`G` is needed. The proof splits off one
+derivative at a time: the derivative of $`(x, z) \mapsto \partial_x^j H(x, z)` consists of
+$`\partial_x^{j+1} H` and $`\partial_z \partial_x^j H = \partial_x^j \partial_z H`, and the Cauchy
+estimate on a circle of radius $`r / 2` bounds the parameter derivatives of $`\partial_z H` on
+$`\operatorname{closedBall}(z, r / 2)` by $`2 / r` times those of $`H` on
+$`\operatorname{closedBall}(z, r)`.
 
 Such bounds give convergence of all derivatives of series of holomorphic corrections with
 parameters, as in the construction of solutions of the inhomogeneous Cauchy–Riemann equation
@@ -55,7 +60,7 @@ depending smoothly or holomorphically on parameters by exhaustion.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed.,
   North-Holland, 1990, Chapter I, Section 1.2 (the Cauchy inequalities) and Theorem 1.4.4 (the
   inhomogeneous Cauchy–Riemann equation on an open subset of the plane).
 
@@ -73,9 +78,9 @@ variable {X G : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddComm
 
 /-! ### Holomorphy of derivatives in the parameters and in the complex variable -/
 
-/-- **Holomorphy of the complex derivative.** If `f : ℂ → G` is real `C²` and holomorphic on an
-open set `V`, then its complex derivative `deriv f` is holomorphic on `V`. Unlike
-`DifferentiableOn.deriv`, this needs no completeness of `G`. -/
+/-- *Holomorphy of the complex derivative.* If $`f : \mathbb{C} \to G` is real $`C^2` and
+holomorphic on an open set {lean}`V`, then its complex derivative {lean}`deriv f` is holomorphic on
+{lean}`V`. Unlike {name}`DifferentiableOn.deriv`, this needs no completeness of {lean}`G`. -/
 theorem differentiableOn_deriv {f : ℂ → G} (hf : ContDiffOn ℝ 2 f V) (hV : IsOpen V)
     (hhol : DifferentiableOn ℂ f V) : DifferentiableOn ℂ (deriv f) V := by
   intro z hz
@@ -95,19 +100,20 @@ theorem differentiableOn_deriv {f : ℂ → G} (hf : ContDiffOn ℝ 2 f V) (hV :
   filter_upwards [hV.mem_nhds hz] with w hw
   simp [(hhol.differentiableAt (hV.mem_nhds hw)).fderiv_restrictScalars_eq_smul_deriv ℝ]
 
-/-- **Holomorphy of the complex derivative of a family.** If `H : X × ℂ → G` is `C²` on
-`W ×ˢ V` with `V` open, and `x ∈ W` is such that `z ↦ H (x, z)` is holomorphic on `V`, then the
-complex derivative `deriv (fun w ↦ H (x, w))` is holomorphic on `V`. This needs no completeness of
-`G`. -/
+/-- *Holomorphy of the complex derivative of a family.* If $`H : X \times \mathbb{C} \to G` is
+$`C^2` on {lean}`W ×ˢ V` with {lean}`V` open, and $`x \in W` is such that $`z \mapsto H (x, z)` is
+holomorphic on {lean}`V`, then the complex derivative $`\operatorname{deriv}(w \mapsto H(x, w))` is
+holomorphic on {lean}`V`. This needs no completeness of {lean}`G`. -/
 theorem differentiableOn_deriv_snd (hH : ContDiffOn ℝ 2 H (W ×ˢ V)) (hV : IsOpen V) {x : X}
     (hx : x ∈ W) (hhol : DifferentiableOn ℂ (fun z ↦ H (x, z)) V) :
     DifferentiableOn ℂ (deriv fun w ↦ H (x, w)) V :=
   (hH.comp (contDiffOn_const.prodMk contDiffOn_id) fun _ hz ↦ ⟨hx, hz⟩).differentiableOn_deriv
     hV hhol
 
-/-- **Regularity of the complex derivative.** If `H : X × ℂ → G` is `C^n` on an open product
-`W ×ˢ V` and holomorphic in its complex variable on `V`, then for `m + 1 ≤ n` its complex
-derivative `(x, z) ↦ deriv (fun w ↦ H (x, w)) z` is `C^m` on `W ×ˢ V`. -/
+/-- *Regularity of the complex derivative.* If $`H : X \times \mathbb{C} \to G` is $`C^n` on an open
+product {lean}`W ×ˢ V` and holomorphic in its complex variable on {lean}`V`, then for $`m + 1 \le n`
+its complex derivative {lean}`fun ((x, z) : X × ℂ) ↦ deriv (fun w ↦ H (x, w)) z` is $`C^m` on
+{lean}`W ×ˢ V`. -/
 theorem contDiffOn_deriv_snd {m n : WithTop ℕ∞} (hH : ContDiffOn ℝ n H (W ×ˢ V))
     (hW : IsOpen W) (hV : IsOpen V) (hhol : ∀ x ∈ W, DifferentiableOn ℂ (fun z ↦ H (x, z)) V)
     (hmn : m + 1 ≤ n) :
@@ -123,7 +129,7 @@ theorem contDiffOn_deriv_snd {m n : WithTop ℕ∞} (hH : ContDiffOn ℝ n H (W 
 /-! ### Commutation of parameter derivatives with the complex derivative -/
 
 /-- First-order commutation of the parameter derivative with the complex derivative: both are
-the second derivative of `H` in the directions `(v, 0)` and `(0, 1)`. -/
+the second derivative of {lean}`H` in the directions $`(v, 0)` and $`(0, 1)`. -/
 private theorem fderiv_deriv_comm (hH : ContDiffOn ℝ 2 H (W ×ˢ V)) (hW : IsOpen W)
     (hV : IsOpen V) (hhol : ∀ x ∈ W, DifferentiableOn ℂ (fun z ↦ H (x, z)) V) {x : X}
     (hx : x ∈ W) {z : ℂ} (hz : z ∈ V) :
@@ -146,10 +152,11 @@ private theorem fderiv_deriv_comm (hH : ContDiffOn ℝ 2 H (W ×ˢ V)) (hW : IsO
   ext v
   simp
 
-/-- **Commutation of parameter derivatives with the complex derivative.** If `H : X × ℂ → G` is
-`C^n` on an open product `W ×ˢ V` and holomorphic in its complex variable on `V`, then for
-`k + 1 ≤ n`, `x ∈ W` and `z ∈ V`, the `k`-th parameter derivative of the complex derivative of
-`H` is the complex derivative of its `k`-th parameter derivative. -/
+/-- *Commutation of parameter derivatives with the complex derivative.* If
+$`H : X \times \mathbb{C} \to G` is $`C^n` on an open product {lean}`W ×ˢ V` and holomorphic in its
+complex variable on {lean}`V`, then for $`k + 1 \le n`, $`x \in W` and $`z \in V`, the {lean}`k`-th
+parameter derivative of the complex derivative of {lean}`H` is the complex derivative of its
+{lean}`k`-th parameter derivative. -/
 theorem iteratedFDeriv_deriv_comm {n : WithTop ℕ∞} (hH : ContDiffOn ℝ n H (W ×ˢ V))
     (hW : IsOpen W) (hV : IsOpen V) (hhol : ∀ x ∈ W, DifferentiableOn ℂ (fun z ↦ H (x, z)) V)
     {k : ℕ} (hk : k + 1 ≤ n) {x : X} (hx : x ∈ W) {z : ℂ} (hz : z ∈ V) :
@@ -196,10 +203,10 @@ theorem iteratedFDeriv_deriv_comm {n : WithTop ℕ∞} (hH : ContDiffOn ℝ n H 
 
 /-! ### Mixed derivatives from parameter derivatives -/
 
-/-- **Cauchy estimate for parameter derivatives of the complex derivative.** If the `k`-th
-parameter derivatives of `H` at `x` are bounded by `B` on the circle `sphere w ρ`, then the
-`k`-th parameter derivative at `x` of the complex derivative of `H` at `w` has norm at most
-`B / ρ`. -/
+/-- *Cauchy estimate for parameter derivatives of the complex derivative.* If the {lean}`k`-th
+parameter derivatives of {lean}`H` at {lean}`x` are bounded by {lean}`B` on the circle
+{lean}`sphere w ρ`, then the {lean}`k`-th parameter derivative at {lean}`x` of the complex
+derivative of {lean}`H` at {lean}`w` has norm at most $`B / \rho`. -/
 private theorem norm_iteratedFDeriv_deriv_le {n : WithTop ℕ∞} (hH : ContDiffOn ℝ n H (W ×ˢ V))
     (hW : IsOpen W) (hV : IsOpen V) (hhol : ∀ x ∈ W, DifferentiableOn ℂ (fun z ↦ H (x, z)) V)
     {k : ℕ} (hk : k + 1 ≤ n) {x : X} (hx : x ∈ W) {w : ℂ} {ρ B : ℝ} (hρ : 0 < ρ)
@@ -211,8 +218,8 @@ private theorem norm_iteratedFDeriv_deriv_le {n : WithTop ℕ∞} (hH : ContDiff
     ((hH.differentiableOn_iteratedFDeriv_slice (h := fun y w ↦ H (y, w)) hW hV hhol hk hx).mono
       (closure_ball_subset_closedBall.trans hball)).diffContOnCl hB
 
-/-- Near a point of `W ×ˢ V`, the derivative of `(x, z) ↦ ∂ₓʲ H (x, z)` sends `(a, b)` to
-`∂ₓʲ⁺¹ H (x, z) (a, ·) + b • ∂ₓʲ ∂_z H (x, z)`. -/
+/-- Near a point of {lean}`W ×ˢ V`, the derivative of $`(x, z) \mapsto \partial_x^j H(x, z)` sends
+$`(a, b)` to $`\partial_x^{j+1} H(x, z)(a, \cdot) + b \cdot \partial_x^j \partial_z H(x, z)`. -/
 private theorem fderiv_iteratedFDeriv_partial_apply (hW : IsOpen W) (hV : IsOpen V) {j : ℕ}
     {n : WithTop ℕ∞} (hH : ContDiffOn ℝ n H (W ×ˢ V)) (hjn : (j : WithTop ℕ∞) + 1 ≤ n)
     (hhol : ∀ x ∈ W, DifferentiableOn ℂ (fun z ↦ H (x, z)) V) {p : X × ℂ} (hp : p ∈ W ×ˢ V)
@@ -233,8 +240,9 @@ private theorem fderiv_iteratedFDeriv_partial_apply (hW : IsOpen W) (hV : IsOpen
     ← hH.iteratedFDeriv_deriv_comm hW hV hhol hjn hp.1 hp.2, iteratedFDeriv_succ_eq_comp_left]
   simp
 
-/-- The `m`-th derivative of the derivative of `(x, z) ↦ ∂ₓʲ H (x, z)` in a fixed direction `u`
-is bounded by `‖u‖` times the sum of the `m`-th derivatives of `∂ₓʲ⁺¹ H` and of `∂ₓʲ ∂_z H`. -/
+/-- The {lean}`m`-th derivative of the derivative of $`(x, z) \mapsto \partial_x^j H(x, z)` in a
+fixed direction {lean}`u` is bounded by $`\|u\|` times the sum of the {lean}`m`-th derivatives of
+$`\partial_x^{j+1} H` and of $`\partial_x^j \partial_z H`. -/
 private theorem norm_iteratedFDeriv_fderiv_apply_le (hW : IsOpen W) (hV : IsOpen V) {m j : ℕ}
     (hH : ContDiffOn ℝ (m + 1 + j : ℕ) H (W ×ˢ V))
     (hhol : ∀ x ∈ W, DifferentiableOn ℂ (fun z ↦ H (x, z)) V) {x : X} (hx : x ∈ W) {z : ℂ}
@@ -281,8 +289,9 @@ private theorem norm_iteratedFDeriv_fderiv_apply_le (hW : IsOpen W) (hV : IsOpen
       (mul_le_mul_of_nonneg_right (hT.trans (norm_fst_le u)) (norm_nonneg _))
   · exact norm_snd_le u
 
-/-- Splitting off one derivative: the `(m + 1)`-th derivative of `(x, z) ↦ ∂ₓʲ H (x, z)` is
-bounded by the `m`-th derivatives of `∂ₓʲ⁺¹ H` and of `∂ₓʲ ∂_z H`. -/
+/-- Splitting off one derivative: the $`(m + 1)`-th derivative of
+$`(x, z) \mapsto \partial_x^j H(x, z)` is bounded by the {lean}`m`-th derivatives of
+$`\partial_x^{j+1} H` and of $`\partial_x^j \partial_z H`. -/
 private theorem norm_iteratedFDeriv_succ_le (hW : IsOpen W) (hV : IsOpen V) {m j : ℕ}
     (hH : ContDiffOn ℝ (m + 1 + j : ℕ) H (W ×ˢ V))
     (hhol : ∀ x ∈ W, DifferentiableOn ℂ (fun z ↦ H (x, z)) V) {x : X} (hx : x ∈ W) {z : ℂ}
@@ -311,7 +320,8 @@ private theorem norm_iteratedFDeriv_succ_le (hW : IsOpen W) (hV : IsOpen V) {m j
     (norm_iteratedFDeriv_fderiv_apply_le hW hV hH hhol hx hz u) (by positivity))).trans_eq ?_
   ring
 
-/-- The mixed-derivative bound for `(x, z) ↦ ∂ₓʲ H (x, z)`, by induction on the order `m`. -/
+/-- The mixed-derivative bound for $`(x, z) \mapsto \partial_x^j H(x, z)`, by induction on the order
+{lean}`m`. -/
 private theorem norm_iteratedFDeriv_iteratedFDeriv_partial_le (hW : IsOpen W) (hV : IsOpen V)
     (m : ℕ) : ∀ (j : ℕ) {H : X × ℂ → G} {x : X} {z : ℂ} {r B : ℝ},
       ContDiffOn ℝ (m + j : ℕ) H (W ×ˢ V) →
@@ -364,11 +374,13 @@ private theorem norm_iteratedFDeriv_iteratedFDeriv_partial_le (hW : IsOpen W) (h
           gcongr
       _ = (1 + 2 ^ (m + 1) / r) ^ (m + 1) * B := by ring
 
-/-- **Cauchy estimates for mixed derivatives.** Let `H : X × ℂ → G` be `C^m` on an open product
-`W ×ˢ V` and holomorphic in its complex variable on `V`. Let `x ∈ W`, `0 < r` and
-`closedBall z r ⊆ V`. If the parameter derivatives `iteratedFDeriv ℝ k (fun y ↦ H (y, w)) x` of
-order `k ≤ m` are bounded by `B` for `w ∈ closedBall z r`, then the total `m`-th derivative of `H`
-at `(x, z)` satisfies `‖iteratedFDeriv ℝ m H (x, z)‖ ≤ (1 + 2 ^ m / r) ^ m * B`. -/
+/-- *Cauchy estimates for mixed derivatives.* Let $`H : X \times \mathbb{C} \to G` be $`C^m` on an
+open product {lean}`W ×ˢ V` and holomorphic in its complex variable on {lean}`V`. Let $`x \in W`,
+$`0 < r` and {lean}`closedBall z r ⊆ V`. If the parameter derivatives
+$`\operatorname{iteratedFDeriv}(\mathbb{R}, k, y \mapsto H(y, w), x)` of order $`k \le m` are
+bounded by {lean}`B` for $`w \in \operatorname{closedBall}(z, r)`, then the total {lean}`m`-th
+derivative of {lean}`H` at $`(x, z)` satisfies
+{lean}`‖iteratedFDeriv ℝ m H (x, z)‖ ≤ (1 + 2 ^ m / r) ^ m * B`. -/
 theorem norm_iteratedFDeriv_le_of_norm_iteratedFDeriv_partial_le {m : ℕ}
     (hH : ContDiffOn ℝ m H (W ×ˢ V)) (hW : IsOpen W) (hV : IsOpen V)
     (hhol : ∀ x ∈ W, DifferentiableOn ℂ (fun z ↦ H (x, z)) V) {x : X} (hx : x ∈ W) {z : ℂ}

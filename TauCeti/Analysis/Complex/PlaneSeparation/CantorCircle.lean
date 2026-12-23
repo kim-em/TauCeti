@@ -11,33 +11,43 @@ public import TauCeti.Analysis.SpecialFunctions.CantorFunction
 import TauCeti.Analysis.Contour.Curve.Circle.Basic
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Circle
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Gluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A circle parametrized through the Cantor function
 
-Let `C` be the Cantor function and `φ t = (t + C t) / 2` (`TauCeti.cantorReparam`), an increasing
-homeomorphism of `[0, 1]` that is not absolutely continuous. Running once around the unit circle
-with angle `2π φ t` gives a curve `TauCeti.cantorCircle` on `[0, 1]` that is continuous, closed,
-injective on `[0, 1)` and rectifiable, of length `2π`, but not absolutely continuous.
+Let $`C` be the Cantor function and $`\varphi t = (t + C t) / 2` ({name}`TauCeti.cantorReparam`), an
+increasing homeomorphism of $`[0, 1]` that is not absolutely continuous. Running once around the
+unit circle with angle $`2\pi \varphi t` gives a curve {forward}`TauCeti.cantorCircle` on $`[0, 1]`
+that is continuous, closed, injective on $`[0, 1)` and rectifiable, of length $`2\pi`, but not
+absolutely continuous.
 
 Such a curve lies outside the absolutely continuous form of the planar isoperimetric theorem, while
-the bounded-variation form applies to it: its inside has area `π`, De Giorgi perimeter `2π`, and
-satisfies `4π A = L²` (`TauCeti.four_pi_mul_volume_real_filledHull_sdiff_cantorCircle`).
+the bounded-variation form applies to it: its inside has area $`\pi`, De Giorgi perimeter $`2\pi`,
+and satisfies $`4\pi A = L^2`
+({forward}`TauCeti.four_pi_mul_volume_real_filledHull_sdiff_cantorCircle`).
 
 ## Main results
 
-* `TauCeti.image_cantorCircle_Icc`: the trace of `cantorCircle` is the unit circle.
-* `TauCeti.injOn_cantorCircle`: `cantorCircle` is injective on `[0, 1)`.
-* `TauCeti.eVariationOn_cantorCircle`: `cantorCircle` has length `2π` on `[0, 1]`.
-* `TauCeti.ae_norm_deriv_cantorCircle`: `cantorCircle` has speed `π` almost everywhere.
-* `TauCeti.not_absolutelyContinuousOnInterval_cantorCircle`: `cantorCircle` is not absolutely
-  continuous on `[0, 1]`.
-* `TauCeti.four_pi_mul_volume_real_filledHull_sdiff_cantorCircle`: equality in the isoperimetric
-  inequality for `cantorCircle`.
-* `TauCeti.perimeter_filledHull_sdiff_cantorCircle`,
-  `TauCeti.volume_real_filledHull_sdiff_cantorCircle`, and
-  `TauCeti.abs_rectifiableSignedArea_cantorCircle`: De Giorgi perimeter `2π`, enclosed area `π`,
-  and absolute geometric signed area `π` of `cantorCircle`.
+* {forward}`TauCeti.image_cantorCircle_Icc`: the trace of
+  {forward (full := TauCeti.cantorCircle)}`cantorCircle` is the unit circle.
+* {forward}`TauCeti.injOn_cantorCircle`: {forward (full := TauCeti.cantorCircle)}`cantorCircle` is
+  injective on $`[0, 1)`.
+* {forward}`TauCeti.eVariationOn_cantorCircle`:
+  {forward (full := TauCeti.cantorCircle)}`cantorCircle` has length $`2\pi` on $`[0, 1]`.
+* {forward}`TauCeti.ae_norm_deriv_cantorCircle`:
+  {forward (full := TauCeti.cantorCircle)}`cantorCircle` has speed $`\pi` almost everywhere.
+* {forward}`TauCeti.not_absolutelyContinuousOnInterval_cantorCircle`:
+  {forward (full := TauCeti.cantorCircle)}`cantorCircle` is not absolutely continuous on $`[0, 1]`.
+* {forward}`TauCeti.four_pi_mul_volume_real_filledHull_sdiff_cantorCircle`: equality in the
+  isoperimetric inequality for {forward (full := TauCeti.cantorCircle)}`cantorCircle`.
+* {forward}`TauCeti.perimeter_filledHull_sdiff_cantorCircle`,
+  {forward}`TauCeti.volume_real_filledHull_sdiff_cantorCircle`, and
+  {forward}`TauCeti.abs_rectifiableSignedArea_cantorCircle`: De Giorgi perimeter $`2\pi`, enclosed
+  area $`\pi`, and absolute geometric signed area $`\pi` of
+  {forward (full := TauCeti.cantorCircle)}`cantorCircle`.
 -/
 
 public section
@@ -47,15 +57,15 @@ open scoped ENNReal Real
 
 namespace TauCeti
 
-/-- The unit circle traversed once on `[0, 1]` with angle `2π φ t`, where
-`φ = TauCeti.cantorReparam` is built from the Cantor function. -/
+/-- The unit circle traversed once on $`[0, 1]` with angle $`2\pi \varphi t`, where
+{forward_lean}`φ = TauCeti.cantorReparam` is built from the Cantor function. -/
 noncomputable def cantorCircle : ℝ → ℂ := circleMap 0 1 ∘ fun t ↦ 2 * π * cantorReparam t
 
-/-- Evaluation of `cantorCircle`. -/
+/-- Evaluation of {name}`cantorCircle`. -/
 theorem cantorCircle_apply (t : ℝ) : cantorCircle t = circleMap 0 1 (2 * π * cantorReparam t) :=
   (rfl)
 
-/-- Off the Cantor set, `cantorCircle` has derivative `π i γ`. -/
+/-- Off the Cantor set, {name}`cantorCircle` has derivative $`\pi i \gamma`. -/
 theorem hasDerivAt_cantorCircle_of_notMem {t : ℝ} (ht : t ∉ cantorSet) :
     HasDerivAt cantorCircle (π * I * cantorCircle t) t := by
   refine ((hasDerivAt_circleMap 0 1 _).scomp t
@@ -64,37 +74,37 @@ theorem hasDerivAt_cantorCircle_of_notMem {t : ℝ} (ht : t ∉ cantorSet) :
   push_cast
   ring
 
-/-- `cantorCircle` has speed `π` at almost every point. -/
+/-- {name}`cantorCircle` has speed $`\pi` at almost every point. -/
 theorem ae_norm_deriv_cantorCircle : ∀ᵐ t, ‖deriv cantorCircle t‖ = π :=
   (measure_eq_zero_iff_ae_notMem.mp volume_cantorSet).mono fun t ht ↦ by
     simp [(hasDerivAt_cantorCircle_of_notMem ht).deriv, cantorCircle_apply, abs_of_pos Real.pi_pos]
 
-/-- `cantorCircle` is continuous. -/
+/-- {name}`cantorCircle` is continuous. -/
 theorem continuous_cantorCircle : Continuous cantorCircle :=
   (continuous_circleMap 0 1).comp (continuous_const.mul cantorReparam.continuous)
 
-/-- `cantorCircle` starts at `1`. -/
+/-- {name}`cantorCircle` starts at $`1`. -/
 @[simp]
 theorem cantorCircle_zero : cantorCircle 0 = 1 := by
   simp [cantorCircle_apply, circleMap]
 
-/-- `cantorCircle` ends at `1`, so it is a closed curve on `[0, 1]`. -/
+/-- {name}`cantorCircle` ends at $`1`, so it is a closed curve on $`[0, 1]`. -/
 @[simp]
 theorem cantorCircle_one : cantorCircle 1 = 1 := by
   simp [cantorCircle_apply, circleMap]
 
-/-- The angle `2π φ t` of `cantorCircle` maps `[0, 1]` onto `[0, 2π]`. -/
+/-- The angle $`2\pi \varphi t` of {name}`cantorCircle` maps $`[0, 1]` onto $`[0, 2\pi]`. -/
 private theorem image_two_pi_mul_cantorReparam_Icc :
     (fun t ↦ 2 * π * cantorReparam t) '' Icc 0 1 = Icc 0 (2 * π) := by
   rw [← image_image (2 * π * ·), OrderIso.image_Icc, cantorReparam_zero, cantorReparam_one,
     image_mul_left_Icc Real.two_pi_pos.le zero_le_one, mul_zero, mul_one]
 
-/-- The trace of `cantorCircle` on `[0, 1]` is the unit circle. -/
+/-- The trace of {name}`cantorCircle` on $`[0, 1]` is the unit circle. -/
 theorem image_cantorCircle_Icc : cantorCircle '' Icc 0 1 = sphere 0 1 := by
   rw [cantorCircle, image_comp, image_two_pi_mul_cantorReparam_Icc,
     ← uIcc_of_le Real.two_pi_pos.le, image_circleMap_uIcc, abs_one]
 
-/-- `cantorCircle` is injective on `[0, 1)`: it is a simple closed curve. -/
+/-- {name}`cantorCircle` is injective on $`[0, 1)`: it is a simple closed curve. -/
 theorem injOn_cantorCircle : InjOn cantorCircle (Ico 0 1) := by
   refine (injOn_circleMap_of_abs_sub_le' one_ne_zero (a := 0) (b := 2 * π) (by simp)).comp
     ((mul_right_injective₀ Real.two_pi_pos.ne').comp cantorReparam.injective).injOn
@@ -104,18 +114,18 @@ theorem injOn_cantorCircle : InjOn cantorCircle (Ico 0 1) := by
   simp only [cantorReparam_zero, cantorReparam_one] at h₀ h₁
   exact ⟨by positivity, by nlinarith [Real.two_pi_pos]⟩
 
-/-- `cantorCircle` has length `2π` on `[0, 1]`. -/
+/-- {name}`cantorCircle` has length $`2\pi` on $`[0, 1]`. -/
 theorem eVariationOn_cantorCircle :
     eVariationOn cantorCircle (Icc 0 1) = ENNReal.ofReal (2 * π) := by
   simpa using continuous_cantorCircle.continuousOn.eVariationOn_eq_of_image_eq_sphere
     (injOn_cantorCircle.mono Ioo_subset_Ico_self) image_cantorCircle_Icc
 
-/-- `cantorCircle` has bounded variation on `[0, 1]`. -/
+/-- {name}`cantorCircle` has bounded variation on $`[0, 1]`. -/
 theorem boundedVariationOn_cantorCircle : BoundedVariationOn cantorCircle (Icc 0 1) := by
   rw [BoundedVariationOn, eVariationOn_cantorCircle]
   exact ENNReal.ofReal_ne_top
 
-/-- `cantorCircle` is not absolutely continuous on `[0, 1]`. -/
+/-- {name}`cantorCircle` is not absolutely continuous on $`[0, 1]`. -/
 theorem not_absolutelyContinuousOnInterval_cantorCircle :
     ¬ AbsolutelyContinuousOnInterval cantorCircle 0 1 := fun h ↦ by
   -- On each half of the parameter interval the angle stays in an open arc of length `2π`, so
@@ -148,10 +158,10 @@ theorem not_absolutelyContinuousOnInterval_cantorCircle :
     (((h₁.trans h₂).const_mul (2 * π)⁻¹).congr fun t _ ↦ ?_)
   field_simp
 
-/-- **Equality in the isoperimetric inequality for `cantorCircle`.** The inside of the unit circle
-has area `A` with `4π A = L²`, where `L` is the total variation of `cantorCircle` on `[0, 1]`. The
-bounded-variation form of the isoperimetric theorem applies although `cantorCircle` is not
-absolutely continuous. -/
+/-- *Equality in the isoperimetric inequality for {name}`cantorCircle`.* The inside of the unit
+circle has area $`A` with $`4\pi A = L^2`, where $`L` is the total variation of {name}`cantorCircle`
+on $`[0, 1]`. The bounded-variation form of the isoperimetric theorem applies although
+{name}`cantorCircle` is not absolutely continuous. -/
 theorem four_pi_mul_volume_real_filledHull_sdiff_cantorCircle :
     4 * π * volume.real (filledHull (cantorCircle '' Icc 0 1) \ cantorCircle '' Icc 0 1) =
       (eVariationOn cantorCircle (Icc 0 1)).toReal ^ 2 :=
@@ -159,17 +169,17 @@ theorem four_pi_mul_volume_real_filledHull_sdiff_cantorCircle :
     continuous_cantorCircle.continuousOn (by simp) injOn_cantorCircle).2
       ⟨0, 1, one_pos, image_cantorCircle_Icc⟩
 
-/-- **Perimeter of the inside of `cantorCircle`.** The bounded inside of `cantorCircle` — a
-continuous simple closed curve of bounded variation that is not absolutely continuous — has
-De Giorgi perimeter `2π`. -/
+/-- *Perimeter of the inside of {name}`cantorCircle`.* The bounded inside of {name}`cantorCircle` —
+a continuous simple closed curve of bounded variation that is not absolutely continuous — has De
+Giorgi perimeter $`2\pi`. -/
 theorem perimeter_filledHull_sdiff_cantorCircle :
     perimeter volume ⊤ (filledHull (cantorCircle '' Icc 0 1) \ cantorCircle '' Icc 0 1) =
       ENNReal.ofReal (2 * π) := by
   rw [boundedVariationOn_cantorCircle.perimeter_filledHull_sdiff zero_lt_one
     continuous_cantorCircle.continuousOn (by simp) injOn_cantorCircle, eVariationOn_cantorCircle]
 
-/-- **Area of the inside of `cantorCircle`.** The bounded inside of `cantorCircle` has Lebesgue area
-`π`. -/
+/-- *Area of the inside of {name}`cantorCircle`.* The bounded inside of {name}`cantorCircle` has
+Lebesgue area $`\pi`. -/
 theorem volume_real_filledHull_sdiff_cantorCircle :
     volume.real (filledHull (cantorCircle '' Icc 0 1) \ cantorCircle '' Icc 0 1) = π := by
   have h := four_pi_mul_volume_real_filledHull_sdiff_cantorCircle
@@ -177,8 +187,8 @@ theorem volume_real_filledHull_sdiff_cantorCircle :
   have hπ : 0 < 4 * π := by positivity
   nlinarith
 
-/-- **Geometric signed area of `cantorCircle` up to sign.** The arclength signed area of the
-non-absolutely-continuous simple closed curve `cantorCircle` has absolute value `π`. -/
+/-- *Geometric signed area of {name}`cantorCircle` up to sign.* The arclength signed area of the
+non-absolutely-continuous simple closed curve {name}`cantorCircle` has absolute value $`\pi`. -/
 theorem abs_rectifiableSignedArea_cantorCircle :
     |rectifiableSignedArea cantorCircle 0 1| = π := by
   rw [boundedVariationOn_cantorCircle.abs_rectifiableSignedArea_eq_volume_real zero_lt_one

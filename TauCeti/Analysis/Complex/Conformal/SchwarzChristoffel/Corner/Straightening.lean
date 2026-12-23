@@ -11,18 +11,21 @@ public import TauCeti.Analysis.SpecialFunctions.Pow.Sector
 import TauCeti.Analysis.Complex.Conformal.Reflection.Corner
 import TauCeti.Analysis.Complex.Conformal.Reflection.Injective
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Straightening a conformal corner
 
-Suppose that, after translation, a conformal map takes the upper half of a neighbourhood of a
-real point into a sector of opening `βπ`, centred on the positive real axis.  The principal power
-`(f - w) ^ (1 / β)` maps that sector into the right half-plane, and multiplication by `I` maps it
-into the upper half-plane.  If the two boundary sides go to the real axis, Schwarz reflection
-extends this straightened coordinate holomorphically across the corner.  Injectivity makes its
-zero at the corner simple.  Rotating back gives a holomorphic base `h` with
+Suppose that, after translation, a conformal map takes the upper half of a neighbourhood of a real
+point into a sector of opening $`\beta\pi`, centred on the positive real axis. The principal power
+$`(f - w)^{1 / \beta}` maps that sector into the right half-plane, and multiplication by $`I` maps
+it into the upper half-plane. If the two boundary sides go to the real axis, Schwarz reflection
+extends this straightened coordinate holomorphically across the corner. Injectivity makes its zero
+at the corner simple. Rotating back gives a holomorphic base $`h` with
 
-`f = w + h ^ β`.
+$`f = w + h^{\beta}`.
 
 This is the local analytic bridge between polygonal boundary geometry and the corner-power
 hypothesis used to compute the pre-Schwarzian residue.  The second theorem feeds the constructed
@@ -30,15 +33,15 @@ base directly to that residue theorem.
 
 ## Main results
 
-* `TauCeti.exists_corner_power_of_arg_mem_sector` -- Schwarz reflection produces a holomorphic
-  simple-zero base for the corner power.
-* `TauCeti.tendsto_sub_mul_nhdsNE_of_arg_mem_sector` -- a continued pre-Schwarzian has residue
-  `β - 1` at such a corner.
+* {forward}`TauCeti.exists_corner_power_of_arg_mem_sector` -- Schwarz reflection produces a
+  holomorphic simple-zero base for the corner power.
+* {forward}`TauCeti.tendsto_sub_mul_nhdsNE_of_arg_mem_sector` -- a continued pre-Schwarzian has
+  residue $`\beta - 1` at such a corner.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -57,15 +60,15 @@ private theorem mem_closed_and_ne_of_mem_upper {Ω : Set ℂ} {f : ℂ → ℂ} 
     ⟨hz.1, by simpa only [mem_ofPred_eq] using hz.2.le⟩
   exact ⟨hzclosed, hq_ne z hzclosed fun h => by simpa [h] using hz.2⟩
 
-/-- **Power-map straightening of a conformal corner.**  Let `f` be continuous and injective on
-the closed upper part of a conjugation-symmetric neighbourhood `Ω`, holomorphic on its open upper
-part, and send a real point `x` to the corner `w`.  Assume the translated interior values lie
-strictly inside the sector of opening `βπ`, and that the straightened coordinate
+/-- *Power-map straightening of a conformal corner.* Let {lean}`f` be continuous and injective on
+the closed upper part of a conjugation-symmetric neighbourhood {lean}`Ω`, holomorphic on its open
+upper part, and send a real point {lean}`x` to the corner {lean}`w`. Assume the translated interior
+values lie strictly inside the sector of opening $`\beta\pi`, and that the straightened coordinate
 
-`I * (f z - w) ^ (1 / β)`
+$`I (f(z) - w)^{1 / \beta}`
 
-is real on the boundary.  Then there is a holomorphic function `h` on `Ω`, with a simple zero at
-`x`, whose values above the axis lie in the slit plane and satisfy `f = w + h ^ β`. -/
+is real on the boundary. Then there is a holomorphic function $`h` on {lean}`Ω`, with a simple zero
+at {lean}`x`, whose values above the axis lie in the slit plane and satisfy $`f = w + h^{\beta}`. -/
 theorem exists_corner_power_of_arg_mem_sector {Ω : Set ℂ} {f : ℂ → ℂ} {x : ℝ} {w : ℂ} {β : ℝ}
     (hΩopen : IsOpen Ω) (hΩconj : MapsTo (starRingEnd ℂ) Ω Ω) (hxΩ : (x : ℂ) ∈ Ω)
     (hβ : β ∈ Ioo (0 : ℝ) 2)
@@ -140,9 +143,9 @@ theorem exists_corner_power_of_arg_mem_sector {Ω : Set ℂ} {f : ℂ → ℂ} {
     rw [hhroot hz, hrecover z (mem_closed_and_ne_of_mem_upper hq_ne hz).1]
     ring
 
-/-- **The pre-Schwarzian residue after sector straightening.**  Under the hypotheses of
-`exists_corner_power_of_arg_mem_sector`, a conjugation-symmetric holomorphic continuation `φ` of
-the pre-Schwarzian derivative has residue `β - 1` at the corner. -/
+/-- *The pre-Schwarzian residue after sector straightening.* Under the hypotheses of
+{name}`exists_corner_power_of_arg_mem_sector`, a conjugation-symmetric holomorphic continuation
+{lean}`φ` of the pre-Schwarzian derivative has residue $`\beta - 1` at the corner. -/
 theorem tendsto_sub_mul_nhdsNE_of_arg_mem_sector {Ω : Set ℂ} {f φ : ℂ → ℂ} {x r : ℝ}
     {w : ℂ} {β : ℝ} (hΩopen : IsOpen Ω) (hΩconj : MapsTo (starRingEnd ℂ) Ω Ω)
     (hxΩ : (x : ℂ) ∈ Ω) (hβ : β ∈ Ioo (0 : ℝ) 2)

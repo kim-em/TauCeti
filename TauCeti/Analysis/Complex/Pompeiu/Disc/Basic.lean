@@ -10,22 +10,25 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import TauCeti.Analysis.Complex.Pompeiu.Radial
 import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
+set_option doc.verso true
+
 /-!
 # The Cauchy integral of a disc indicator
 
-For the indicator of the disc of radius `r ≥ 0` centered at `c`, the actual normalized Cauchy
-integral `π⁻¹ ∫ (w - z)⁻¹` equals `conj (w - c)` on the closed disc and `r² / (w - c)` outside.
-The two formulas agree on the boundary circle, and total division handles the center and radius
-zero. The normalized mass `π⁻¹ ∫ 1_disc = r²` is exactly the coefficient of the reciprocal tail.
+For the indicator of the disc of radius $`r \ge 0` centered at $`c`, the actual normalized Cauchy
+integral $`\pi^{-1} \int (w - z)^{-1}` equals $`\operatorname{conj}(w - c)` on the closed disc and
+$`r^2 / (w - c)` outside. The two formulas agree on the boundary circle, and total division handles
+the center and radius zero. The normalized mass $`\pi^{-1} \int 1_{\mathrm{disc}} = r^2` is exactly
+the coefficient of the reciprocal tail.
 
 These formulas supply explicit examples for the one-derivative regularity and sharp global
-integrability assertions in `Disc.Regularity` and `Disc.Lp`.
+integrability assertions in the module Disc.Regularity and the module Disc.Lp.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix B.2, for the Cauchy–Beurling framework used
-  here and in the regularity and endpoint calculations of `Disc.Regularity` and `Disc.Lp`.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS Colloquium
+  Publications *52*, 2012, Appendix B.2, for the Cauchy–Beurling framework used here and in the
+  regularity and endpoint calculations of the module Disc.Regularity and the module Disc.Lp.
 -/
 
 public noncomputable section
@@ -35,10 +38,10 @@ open scoped Real Topology ComplexConjugate
 
 namespace TauCeti
 
-/-- The unnormalized reciprocal integral on a disc, computed by its circular averages.
-Total division includes a pole at the center and a zero radius. This is Newton's theorem
-`Function.IsRadial.integral_sub_inv_smul_eq_inv_smul_setIntegral_ball` for the indicator of the
-disc. -/
+/-- The unnormalized reciprocal integral on a disc, computed by its circular averages. Total
+division includes a pole at the center and a zero radius. This is Newton's theorem
+{name}`Function.IsRadial.integral_sub_inv_smul_eq_inv_smul_setIntegral_ball` for the indicator of
+the disc. -/
 theorem integral_sub_inv_ball_zero {r : ℝ} (hr : 0 ≤ r) (w : ℂ) :
     (∫ z in ball (0 : ℂ) r, (w - z)⁻¹) =
       (π : ℂ) * (min r ‖w‖ : ℝ)^2 / w := by

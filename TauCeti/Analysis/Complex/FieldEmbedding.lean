@@ -9,43 +9,47 @@ public import TauCeti.FieldTheory.IsAlgClosed.Embedding
 public import Mathlib.Analysis.Complex.Cardinality
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Algebra.Polynomial.Cardinal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Field embeddings into `ℂ` extending a given embedding
+# Field embeddings into $`\mathbb{C}` extending a given embedding
 
-Let `k` be a countable commutative ring with an injective ring homomorphism `σ : k →+* ℂ`,
-viewed as the `k`-algebra structure `σ.toAlgebra` on `ℂ`, and let `E` be a domain containing `k`.
+Let $`k` be a countable commutative ring with an injective ring homomorphism $`\sigma` from $`k` to
+$`\mathbb{C}`, viewed as the $`k`-algebra structure {name}`RingHom.toAlgebra` of $`\sigma` on
+$`\mathbb{C}`, and let $`E` be a domain containing $`k`.
 
-* If `#E ≤ 𝔠`, then `σ` extends to `E`: there is an injective `k`-algebra homomorphism
-  `E →ₐ[k] ℂ`.
-* If moreover `E` is algebraically closed with `#E = 𝔠`, then `σ` extends to a field
-  isomorphism `E ≃ₐ[k] ℂ`.
-* In both cases a prescribed element `α ∈ E` transcendental over `k` may be sent to any
-  prescribed `z ∈ ℂ` transcendental over `k`.
+* If $`\#E \le \mathfrak{c}`, then $`\sigma` extends to $`E`: there is an injective $`k`-algebra
+  homomorphism from $`E` to $`\mathbb{C}`.
+* If moreover $`E` is algebraically closed with $`\#E = \mathfrak{c}`, then $`\sigma` extends to a
+  field isomorphism between $`E` and $`\mathbb{C}` as $`k`-algebras.
+* In both cases a prescribed element $`\alpha \in E` transcendental over $`k` may be sent to any
+  prescribed $`z \in \mathbb{C}` transcendental over $`k`.
 
-The proofs extend a transcendence basis: `ℂ` has transcendence degree `𝔠` over every countable
-subring, while `E` has transcendence degree at most `#E`. These embeddings are the
-non-canonical and discontinuous complex embeddings of coefficient fields, such as algebraic
-closures of `ℚ_[p]`, through which `ℓ`-adic Frobenius eigenvalues are compared with complex
-absolute values.
+The proofs extend a transcendence basis: $`\mathbb{C}` has transcendence degree $`\mathfrak{c}` over
+every countable subring, while $`E` has transcendence degree at most $`\#E`. These embeddings are
+the non-canonical and discontinuous complex embeddings of coefficient fields, such as algebraic
+closures of $`\mathbb{Q}_p`, through which $`\mathcal{l}`-adic Frobenius eigenvalues are compared
+with complex absolute values.
 
 ## Main results
 
-* `TauCeti.Complex.trdeg_eq_continuum`: `ℂ` has transcendence degree `𝔠` over a countable
-  commutative ring acting faithfully.
-* `TauCeti.Complex.exists_algHom_injective`, `TauCeti.Complex.nonempty_algEquiv`: extension of a
-  complex embedding of a countable commutative ring to an injective homomorphism, respectively
-  an isomorphism.
-* `TauCeti.Complex.exists_algHom_apply_eq`, `TauCeti.Complex.exists_algEquiv_apply_eq`: the same
-  over a countable commutative ring, with a transcendental element sent to a prescribed
-  transcendental complex number.
+* {forward}`TauCeti.Complex.trdeg_eq_continuum`: $`\mathbb{C}` has transcendence degree
+  $`\mathfrak{c}` over a countable commutative ring acting faithfully.
+* {forward}`TauCeti.Complex.exists_algHom_injective`, {forward}`TauCeti.Complex.nonempty_algEquiv`:
+  extension of a complex embedding of a countable commutative ring to an injective homomorphism,
+  respectively an isomorphism.
+* {forward}`TauCeti.Complex.exists_algHom_apply_eq`,
+  {forward}`TauCeti.Complex.exists_algEquiv_apply_eq`: the same over a countable commutative ring,
+  with a transcendental element sent to a prescribed transcendental complex number.
 
-* `TauCeti.Complex.range_ringEquiv_apply_eq_range_embedding`: the automorphic orbit of one
+* {forward}`TauCeti.Complex.range_ringEquiv_apply_eq_range_embedding`: the automorphic orbit of one
   scalar equals the set of all its complex embedding values.
 
 ## References
 
-* Pierre Deligne, *La conjecture de Weil. II*, Publications Mathématiques de l'IHÉS 52 (1980),
+* Pierre Deligne, _La conjecture de Weil. II_, Publications Mathématiques de l'IHÉS 52 (1980),
   Remarque (1.2.11).
 -/
 
@@ -57,16 +61,16 @@ open Cardinal Algebra
 
 namespace TauCeti.Complex
 
-/-- `ℂ` has transcendence degree `𝔠` over every countable commutative ring `k` acting faithfully
-on `ℂ`. -/
+/-- $`\mathbb{C}` has transcendence degree $`\mathfrak{c}` over every countable commutative ring
+{lean}`k` acting faithfully on $`\mathbb{C}`. -/
 @[simp]
 theorem trdeg_eq_continuum {k : Type*} [CommRing k] [Countable k] [Algebra k ℂ]
     [FaithfulSMul k ℂ] : trdeg k ℂ = 𝔠 := by
   rw [trdeg_eq_cardinalMk (by rw [mk_complex]; exact aleph0_lt_continuum),
     mk_complex]
 
-/-- A domain of cardinality `𝔠` has the same transcendence degree as `ℂ` over a
-countable commutative ring acting faithfully on both. -/
+/-- A domain of cardinality $`\mathfrak{c}` has the same transcendence degree as $`\mathbb{C}` over
+a countable commutative ring acting faithfully on both. -/
 private theorem lift_trdeg_eq {k : Type*} {E : Type u} [CommRing k] [Countable k]
     [Algebra k ℂ] [FaithfulSMul k ℂ] [CommRing E] [IsDomain E] [Algebra k E]
     [FaithfulSMul k E] (hE : #E = 𝔠) :
@@ -77,33 +81,34 @@ section CommRing
 
 variable {k : Type*} {E : Type u} [CommRing k] [Countable k] [Algebra k ℂ] [FaithfulSMul k ℂ]
 
-/-- A commutative algebra of cardinality at most `𝔠` has transcendence degree at most that of
-`ℂ` over a countable commutative ring acting faithfully on `ℂ`. -/
+/-- A commutative algebra of cardinality at most $`\mathfrak{c}` has transcendence degree at most
+that of $`\mathbb{C}` over a countable commutative ring acting faithfully on $`\mathbb{C}`. -/
 private theorem lift_trdeg_le [CommRing E] [Algebra k E] (hE : #E ≤ 𝔠) :
     Cardinal.lift.{0} (trdeg k E) ≤ Cardinal.lift.{u} (trdeg k ℂ) := by
   rw [trdeg_eq_continuum, lift_continuum, lift_le_continuum]
   exact (trdeg_le_cardinalMk k E).trans hE
 
-/-- Every complex embedding of a countable commutative ring `k`, given as a faithful `k`-algebra
-structure on `ℂ`, extends to an injective homomorphism on every domain `E` containing `k`
-with `#E ≤ 𝔠`. -/
+/-- Every complex embedding of a countable commutative ring {lean}`k`, given as a faithful
+{lean}`k`-algebra structure on $`\mathbb{C}`, extends to an injective homomorphism on every domain
+{lean}`E` containing {lean}`k` with {lean}`#E ≤ 𝔠`. -/
 theorem exists_algHom_injective [CommRing E] [IsDomain E] [Algebra k E] [FaithfulSMul k E]
     (hE : #E ≤ 𝔠) :
     ∃ φ : E →ₐ[k] ℂ, Function.Injective φ :=
   IsAlgClosed.exists_algHom_injective_of_lift_trdeg_le (lift_trdeg_le hE)
 
-/-- Every complex embedding of a countable commutative ring `k`, given as a faithful `k`-algebra
-structure on `ℂ`, extends to an isomorphism with `ℂ` of every algebraically closed field `E`
-containing `k` with `#E = 𝔠`. -/
+/-- Every complex embedding of a countable commutative ring {lean}`k`, given as a faithful
+{lean}`k`-algebra structure on $`\mathbb{C}`, extends to an isomorphism with $`\mathbb{C}` of every
+algebraically closed field {lean}`E` containing {lean}`k` with {lean}`#E = 𝔠`. -/
 theorem nonempty_algEquiv [Field E] [IsAlgClosed E] [Algebra k E] [FaithfulSMul k E]
     (hE : #E = 𝔠) :
     Nonempty (E ≃ₐ[k] ℂ) :=
   IsAlgClosed.nonempty_algEquiv_of_lift_trdeg_eq (lift_trdeg_eq hE)
 
 omit [FaithfulSMul k ℂ] in
-/-- For a domain `E` over a countable commutative ring `k` with `#E ≤ 𝔠`, an element `α ∈ E`
-transcendental over `k` and a complex number `z` transcendental over `k`, some injective `k`-algebra
-homomorphism `E →ₐ[k] ℂ` sends `α` to `z`. -/
+/-- For a domain {lean}`E` over a countable commutative ring {lean}`k` with {lean}`#E ≤ 𝔠`, an
+element $`\alpha \in E` transcendental over {lean}`k` and a complex number {lean}`z` transcendental
+over {lean}`k`, some injective {lean}`k`-algebra homomorphism {lean}`E →ₐ[k] ℂ` sends {lean}`α` to
+{lean}`z`. -/
 theorem exists_algHom_apply_eq [CommRing E] [IsDomain E] [Algebra k E] (hE : #E ≤ 𝔠) {α : E}
     {z : ℂ} (hα : Transcendental k α) (hz : Transcendental k z) :
     ∃ φ : E →ₐ[k] ℂ, Function.Injective φ ∧ φ α = z := by
@@ -111,9 +116,10 @@ theorem exists_algHom_apply_eq [CommRing E] [IsDomain E] [Algebra k E] (hE : #E 
   exact hα.exists_algHom_apply_eq hz (lift_trdeg_le hE)
 
 omit [FaithfulSMul k ℂ] in
-/-- For an algebraically closed field `E` over a countable commutative ring `k` with `#E = 𝔠`,
-an element `α ∈ E` transcendental over `k` and a complex number `z` transcendental over `k`, some
-isomorphism `E ≃ₐ[k] ℂ` sends `α` to `z`. -/
+/-- For an algebraically closed field {lean}`E` over a countable commutative ring {lean}`k` with
+{lean}`#E = 𝔠`, an element $`\alpha \in E` transcendental over {lean}`k` and a complex number
+{lean}`z` transcendental over {lean}`k`, some isomorphism {lean}`E ≃ₐ[k] ℂ` sends {lean}`α` to
+{lean}`z`. -/
 theorem exists_algEquiv_apply_eq [Field E] [IsAlgClosed E] [Algebra k E] (hE : #E = 𝔠) {α : E}
     {z : ℂ} (hα : Transcendental k α) (hz : Transcendental k z) : ∃ φ : E ≃ₐ[k] ℂ, φ α = z := by
   have := hα.faithfulSMul

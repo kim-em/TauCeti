@@ -11,13 +11,15 @@ public import TauCeti.Topology.MetricSpace.Orbit.Quotient
 import TauCeti.Analysis.Complex.Fuchsian.Centralizer
 import TauCeti.Analysis.Complex.UpperHalfPlane.Isometry.Quotient.Homotopy
 
+set_option doc.verso true
+
 /-!
 # Homotopy rigidity of Fuchsian quotients
 
-An isometric self-equivalence of the hyperbolic quotient of a discrete torsion-free
-subgroup of `PSL(2, ℝ)` with at least three limit points is the identity if it is
-homotopic to the identity. The centralizing projective lift must be the identity in
-the full `PGL(2, ℝ)`.
+An isometric self-equivalence of the hyperbolic quotient of a discrete torsion-free subgroup of
+$`\operatorname{PSL}(2, \mathbb{R})` with at least three limit points is the identity if it is
+homotopic to the identity. The centralizing projective lift must be the identity in the full
+$`\operatorname{PGL}(2, \mathbb{R})`.
 -/
 
 public section
@@ -26,7 +28,8 @@ open UpperHalfPlane Matrix.ProjectiveSpecialLinearGroup
 open scoped MatrixGroups
 
 /-- A discrete torsion-free Fuchsian group with at least three limit points has no nonidentity
-quotient isometry homotopic to the identity. The quotient is by its image in `PGL(2, ℝ)`. -/
+quotient isometry homotopic to the identity. The quotient is by its image in
+$`\operatorname{PGL}(2, \mathbb{R})`. -/
 theorem IsometryEquiv.eq_refl_of_homotopic_id_of_three_le_encard_limitSet
     {Γ : Subgroup PSL(2, ℝ)} [DiscreteTopology Γ] [IsMulTorsionFree Γ]
     (e : MulAction.orbitRel.Quotient (Γ.map toPGL) ℍ ≃ᵢ

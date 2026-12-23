@@ -9,24 +9,26 @@ public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Disc.Basic
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.JordanPolygon
 import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Infinity.Power
 
+set_option doc.verso true
+
 /-!
 # Disc Schwarz--Christoffel maps with a vertex at infinity
 
-An unbounded polygonal Jordan domain that agrees at infinity with a sector of opening `β * π`
-has a disc Schwarz--Christoffel representation with one additional prevertex at `1`. Its exponent
-is `-β - 1`, whereas the finite vertices retain the exponents given by their interior angles.
-Thus the sum of all disc exponents is `-2`, even though the finite half-plane exponents sum to
-`β - 1`.
+An unbounded polygonal Jordan domain that agrees at infinity with a sector of opening
+$`\beta \cdot \pi` has a disc Schwarz--Christoffel representation with one additional prevertex at
+$`1`. Its exponent is $`-\beta - 1`, whereas the finite vertices retain the exponents given by their
+interior angles. Thus the sum of all disc exponents is $`-2`, even though the finite half-plane
+exponents sum to $`\beta - 1`.
 
-The representation below includes the limits at every finite vertex and divergence at `1`.
-In particular, its added exponent is allowed to be less than `-1`: that prevertex maps to
+The representation below includes the limits at every finite vertex and divergence at $`1`.
+In particular, its added exponent is allowed to be less than $`-1`: that prevertex maps to
 infinity, rather than to a finite corner. The finite prevertices are the Cayley images of distinct
-real prevertices, so none equals `1`.
+real prevertices, so none equals $`1`.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -36,12 +38,13 @@ open scoped OnePoint
 
 namespace TauCeti
 
-/-- **The disc Schwarz--Christoffel theorem for an unbounded polygonal Jordan domain.**
-Suppose a connected open set has Jordan frontier on the Riemann sphere, finitely many distinct
-corners of angles `(e i + 1) * π`, straight sides away from those corners, and a sector of opening
-`β * π` at infinity. Then it is the bijective image of the unit disc under an affine image of a
-disc Schwarz--Christoffel primitive. The finite prevertices have exponents `e i` and tend to the
-prescribed vertices; the additional prevertex `1` has exponent `-β - 1` and tends to infinity. -/
+/-- *The disc Schwarz--Christoffel theorem for an unbounded polygonal Jordan domain.* Suppose a
+connected open set has Jordan frontier on the Riemann sphere, finitely many distinct corners of
+angles $`(e(i) + 1) \cdot \pi`, straight sides away from those corners, and a sector of opening
+$`\beta \cdot \pi` at infinity. Then it is the bijective image of the unit disc under an affine
+image of a disc Schwarz--Christoffel primitive. The finite prevertices have exponents $`e(i)` and
+tend to the prescribed vertices; the additional prevertex $`1` has exponent $`-\beta - 1` and tends
+to infinity. -/
 theorem exists_bijOn_const_mul_schwarzChristoffelDiscPrimitive_add_of_isJordanCurve_insert_infty
     {ι : Type*} [Fintype ι] (e : ι → ℝ) (he : ∀ i, e i ∈ Ioo (-1 : ℝ) 1)
     {β : ℝ} (hβ : β ∈ Ioo (0 : ℝ) 2) {U : Set ℂ}

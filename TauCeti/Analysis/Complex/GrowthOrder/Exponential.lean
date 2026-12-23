@@ -11,42 +11,51 @@ public import TauCeti.Analysis.Complex.Liouville
 public import TauCeti.Analysis.Complex.BorelCaratheodory
 public import TauCeti.Analysis.Complex.BranchLogRoot
 public import TauCeti.Analysis.Convex.SimplyConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial exponents of finite-order exponentials
 
-An entire function whose exponential has order at most any real `ρ` is a polynomial of
-natural degree at most `⌊ρ⌋₊`, and the exponential of every such polynomial has that order
-bound. Consequently, every zero-free entire function of order at most `ρ` is the exponential
-of such a polynomial. This is the zero-free case of Hadamard factorization. At order at most
-one the exponent is affine; its linear coefficient is the logarithmic derivative at zero.
-For negative `ρ`, the natural floor is zero, so the exponent is constant. For functions with
-zeros, comparison with a canonical product additionally requires a growth bound on the quotient.
+An entire function whose exponential has order at most any real $`\rho` is a polynomial of natural
+degree at most $`\lfloor\rho\rfloor_+`, and the exponential of every such polynomial has that order
+bound. Consequently, every zero-free entire function of order at most $`\rho` is the exponential of
+such a polynomial. This is the zero-free case of Hadamard factorization. At order at most one the
+exponent is affine; its linear coefficient is the logarithmic derivative at zero. For negative
+$`\rho`, the natural floor is zero, so the exponent is constant. For functions with zeros,
+comparison with a canonical product additionally requires a growth bound on the quotient.
 
 ## Main results
 
-* `TauCeti.OrderLE.exists_eq_polynomial_eval_of_cexp` gives the polynomial exponent and its
+* {forward}`TauCeti.OrderLE.exists_eq_polynomial_eval_of_cexp` gives the polynomial exponent and its
   floor degree bound at every real order.
-* `TauCeti.OrderLE.eq_affine_of_cexp` identifies the exponent by its value and derivative
+* {forward}`TauCeti.OrderLE.eq_affine_of_cexp` identifies the exponent by its value and derivative
   at zero.
-* `TauCeti.OrderLE.exists_eq_cexp_add_logDeriv_mul` writes a zero-free entire function of
-  order at most one as `exp (a + b z)`, with `b` its logarithmic derivative at zero.
-* `TauCeti.OrderLE.exists_eq_cexp_affine_of_forall_ne_zero` classifies zero-free entire
+* {forward}`TauCeti.OrderLE.exists_eq_cexp_add_logDeriv_mul` writes a zero-free entire function of
+  order at most one as $`\exp(a + b(z))`, with $`b` its logarithmic derivative at zero.
+* {forward}`TauCeti.OrderLE.exists_eq_cexp_affine_of_forall_ne_zero` classifies zero-free entire
   functions of order at most one.
-* `TauCeti.orderLE_cexp_polynomial_eval_iff` gives the exact natural-degree criterion for a
+* {forward}`TauCeti.orderLE_cexp_polynomial_eval_iff` gives the exact natural-degree criterion for a
   polynomial exponential at every real order.
-* `TauCeti.orderLE_cexp_comp_iff` characterizes the entire exponents whose exponential has
-  order at most `ρ`; `TauCeti.orderLE_cexp_comp_one_iff` is the affine characterization.
-* `TauCeti.OrderLE.exists_eq_cexp_polynomial_eval_of_forall_ne_zero` classifies zero-free entire
-  functions at every real order.
+* {forward}`TauCeti.orderLE_cexp_comp_iff` characterizes the entire exponents whose exponential has
+  order at most $`\rho`; {forward}`TauCeti.orderLE_cexp_comp_one_iff` is the affine
+  characterization.
+* {forward}`TauCeti.OrderLE.exists_eq_cexp_polynomial_eval_of_forall_ne_zero` classifies zero-free
+  entire functions at every real order.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Chapter 11.
-* Matteo Cipollina, PNT+, [ExpPoly.lean](https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/e1ed50ef52b80922d0cf26293cdc74b84039b5d6/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ExpPoly.lean)
-  and [ExpPoly/Growth.lean](https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/e1ed50ef52b80922d0cf26293cdc74b84039b5d6/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ExpPoly/Growth.lean).
-  The polynomial-exponent extraction and natural-degree growth criterion adapt the statements
-  of `zero_free_polynomial_growth_is_exp_poly` and `natDegree_le_floor_of_growth_exp_eval`.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Chapter 11.
+* Matteo Cipollina, PNT+,
+  [ExpPoly.lean](https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/e1ed50ef52b80922d0cf26293cdc74b84039b5d6/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ExpPoly.lean)
+  and
+  [ExpPoly/Growth.lean](https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/e1ed50ef52b80922d0cf26293cdc74b84039b5d6/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ExpPoly/Growth.lean).
+  The polynomial-exponent extraction and natural-degree growth criterion adapt the statements of
+  [zero_free_polynomial_growth_is_exp_poly][PNT-ExpPoly-34] and the PNT+ lemma bounding the
+  natural degree of a polynomial by the floor of the growth order of its exponential.
+
+[PNT-ExpPoly-34]: https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/e1ed50ef52b80922d0cf26293cdc74b84039b5d6/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ExpPoly.lean#L34
 -/
 
 public section
@@ -55,8 +64,8 @@ open Complex Filter Bornology Topology Asymptotics
 
 namespace TauCeti
 
-/-- An entire exponent whose exponential has order at most `ρ : ℝ` is a polynomial of
-natural degree at most `⌊ρ⌋₊`. -/
+/-- An entire exponent whose exponential has order at most $`\rho : \mathbb{R}` is a polynomial of
+natural degree at most $`\lfloor\rho\rfloor_+`. -/
 theorem OrderLE.exists_eq_polynomial_eval_of_cexp {H : ℂ → ℂ} {ρ : ℝ}
     (h : OrderLE (fun z ↦ exp (H z)) ρ) (hH : Differentiable ℂ H) :
     ∃ P : Polynomial ℂ, P.natDegree ≤ ⌊ρ⌋₊ ∧ H = P.eval := by
@@ -83,8 +92,9 @@ theorem OrderLE.exists_eq_polynomial_eval_of_cexp {H : ℂ → ℂ} {ρ : ℝ}
       (tendsto_norm_cobounded_atTop : Tendsto (fun z : ℂ ↦ ‖z‖) (cobounded ℂ) atTop)
   exact hH.exists_eq_polynomial_eval_of_isLittleO_pow hlo
 
-/-- The exponential of a polynomial has order at most `ρ` exactly when its natural degree
-is at most `⌊ρ⌋₊`. This includes all negative `ρ`: every constant has every such order. -/
+/-- The exponential of a polynomial has order at most {lean}`ρ` exactly when its natural degree is
+at most $`\lfloor\rho\rfloor_+`. This includes all negative {lean}`ρ`: every constant has every such
+order. -/
 @[simp]
 theorem orderLE_cexp_polynomial_eval_iff {P : Polynomial ℂ} {ρ : ℝ} :
     OrderLE (fun z : ℂ ↦ exp (P.eval z)) ρ ↔ P.natDegree ≤ ⌊ρ⌋₊ := by
@@ -109,8 +119,8 @@ theorem OrderLE.eq_affine_of_cexp {H : ℂ → ℂ}
   exact P.isBigO_cobounded_pow_natDegree.trans_isLittleO
     (isLittleO_pow_pow_cobounded_of_lt (by simpa using Nat.lt_succ_of_le hP))
 
-/-- Every zero-free entire function of order at most `ρ` is the exponential of a polynomial
-of natural degree at most `⌊ρ⌋₊`. Constants and negative orders are included. -/
+/-- Every zero-free entire function of order at most {lean}`ρ` is the exponential of a polynomial
+of natural degree at most $`\lfloor\rho\rfloor_+`. Constants and negative orders are included. -/
 theorem OrderLE.exists_eq_cexp_polynomial_eval_of_forall_ne_zero {f : ℂ → ℂ} {ρ : ℝ}
     (h : OrderLE f ρ) (hf : Differentiable ℂ f) (hf0 : ∀ z, f z ≠ 0) :
     ∃ P : Polynomial ℂ, P.natDegree ≤ ⌊ρ⌋₊ ∧ ∀ z, f z = exp (P.eval z) := by
@@ -161,8 +171,8 @@ theorem orderLE_cexp_comp_one_iff {H : ℂ → ℂ} (hH : Differentiable ℂ H) 
     rw [he]
     exact (orderLE_cexp_iff.mpr le_rfl).comp_mul_add b a
 
-/-- The exponential of an entire function has order at most any real `ρ` exactly when the
-exponent is a polynomial of natural degree at most `⌊ρ⌋₊`. -/
+/-- The exponential of an entire function has order at most any real {lean}`ρ` exactly when the
+exponent is a polynomial of natural degree at most $`\lfloor\rho\rfloor_+`. -/
 theorem orderLE_cexp_comp_iff {H : ℂ → ℂ} {ρ : ℝ} (hH : Differentiable ℂ H) :
     OrderLE (fun z ↦ exp (H z)) ρ ↔
       ∃ P : Polynomial ℂ, P.natDegree ≤ ⌊ρ⌋₊ ∧ H = P.eval := by

@@ -15,35 +15,43 @@ import TauCeti.Analysis.Complex.Fuchsian.Compactification.Meromorphic
 import TauCeti.Analysis.Complex.Fuchsian.Elliptic.Finite
 import TauCeti.Analysis.Complex.UpperHalfPlane.Manifold
 import TauCeti.Analysis.Complex.UpperHalfPlane.SmulDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The reference section of a `1`-form on a compactified quotient
+# The reference section of a $`1`-form on a compactified quotient
 
-Let `Γ ≤ PSL(2, ℝ)` be discrete and let `π : ℍ → X(Γ)` be the projection to the compactified
-quotient. A `1`-form `ω` on `X(Γ)` pulls back to `π^* ω = f(τ) dτ`, where `f`
-(`Subgroup.CompactifiedQuotient.pullbackCoeff`) satisfies the weight-two transformation law
-`f(γ τ) = (c τ + d)² f(τ)` for `γ ∈ Γ`. So `f ^ n` is a meromorphic reference section of weight
-`2 n`, through which the even-weight automorphy sheaf becomes a divisor sheaf
-(`Subgroup.CompactifiedQuotient.automorphySectionsEquivDivisorSections`).
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be discrete and let
+$`\pi : \mathbb{H} \to X(\Gamma)` be the projection to the compactified quotient. A $`1`-form
+$`\omega` on $`X(\Gamma)` pulls back to $`\pi^* \omega = f(\tau)\, d\tau`, where $`f`
+({forward}`Subgroup.CompactifiedQuotient.pullbackCoeff`) satisfies the weight-two transformation law
+$`f(\gamma \tau) = (c \tau + d)^2 f(\tau)` for $`\gamma \in \Gamma`. So $`f^n` is a meromorphic
+reference section of weight $`2 n`, through which the even-weight automorphy sheaf becomes a divisor
+sheaf
+({name (scope := "TauCeti.Analysis.Complex.Fuchsian.Compactification.AutomorphySheaf.Reference.Divisor")}`Subgroup.CompactifiedQuotient.automorphySectionsEquivDivisorSections`).
 
-When `ω` is meromorphic, at a point `τ` whose stabilizer has order `e` the order of `f` is
-`e · ord_{π τ} ω + e - 1` (`Subgroup.CompactifiedQuotient.meromorphicOrderAt_pullbackCoeff`), the
-`e - 1` coming from the ramification of `π`. Near a cusp, `f` is the coefficient of `ω` in the
-cusp chart times `dq / dτ` (`Subgroup.CompactifiedQuotient.pullbackCoeff_eq_coeff_cuspChart_mul`),
-so `f ^ n` is the weight-`2 n` automorphy frame times `c(q) ^ n (2πi / w) ^ n q ^ n`
-(`Subgroup.CompactifiedQuotient.pullbackCoeff_pow_eq`).
+When $`\omega` is meromorphic, at a point $`\tau` whose stabilizer has order $`e` the order of $`f`
+is $`e \cdot \operatorname{ord}_{\pi \tau} \omega + e - 1`
+({forward}`Subgroup.CompactifiedQuotient.meromorphicOrderAt_pullbackCoeff`), the $`e - 1` coming
+from the ramification of $`\pi`. Near a cusp, $`f` is the coefficient of $`\omega` in the cusp chart
+times $`dq / d\tau` ({forward}`Subgroup.CompactifiedQuotient.pullbackCoeff_eq_coeff_cuspChart_mul`),
+so $`f^n` is the weight-$`2 n` automorphy frame times $`c(q)^n (2\pi i / w)^n q^n`
+({forward}`Subgroup.CompactifiedQuotient.pullbackCoeff_pow_eq`).
 
 ## Main declarations
 
-* `Subgroup.CompactifiedQuotient.pullbackCoeff`: the coefficient `f` of `π^* ω`.
-* `Subgroup.CompactifiedQuotient.pullbackCoeff_smul`: the weight-two transformation law of `f`.
-* `Subgroup.CompactifiedQuotient.pullbackCoeffPow`: `f ^ n` as a meromorphic function on `ℍ`.
-* `Subgroup.CompactifiedQuotient.meromorphicLift`: the function `(φ ∘ π) f ^ n` on `ℍ` attached
-  to a meromorphic function `φ` on `X(Γ)`.
+* {forward}`Subgroup.CompactifiedQuotient.pullbackCoeff`: the coefficient $`f` of $`\pi^* \omega`.
+* {forward}`Subgroup.CompactifiedQuotient.pullbackCoeff_smul`: the weight-two transformation law of
+  $`f`.
+* {forward}`Subgroup.CompactifiedQuotient.pullbackCoeffPow`: $`f^n` as a meromorphic function on
+  $`\mathbb{H}`.
+* {forward}`Subgroup.CompactifiedQuotient.meromorphicLift`: the function $`(\varphi \circ \pi) f^n`
+  on $`\mathbb{H}` attached to a meromorphic function $`\varphi` on $`X(\Gamma)`.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, Chapter 3.
 -/
 
@@ -58,13 +66,13 @@ namespace Subgroup.CompactifiedQuotient
 
 variable {Γ : Subgroup PSL(2, ℝ)} [DiscreteTopology Γ] (ω : OneForm Γ.CompactifiedQuotient)
 
-/-- The coefficient `f` of the pullback `π^* ω = f(τ) dτ` of a `1`-form `ω` on `X(Γ)` along the
-projection `π : ℍ → X(Γ)`. -/
+/-- The coefficient $`f` of the pullback $`\pi^* \omega = f(\tau)\, d\tau` of a $`1`-form {lean}`ω`
+on $`X(\Gamma)` along the projection $`\pi : \mathbb{H} \to X(\Gamma)`. -/
 def pullbackCoeff (τ : ℍ) : ℂ :=
   (ω.pullback fun σ : ℍ ↦ (ofQuotient (Quotient.mk (orbitRel Γ ℍ) σ) :
     Γ.CompactifiedQuotient)).coeff (chartAt ℂ τ) (chartAt ℂ τ τ)
 
-/-- **The weight-two transformation law.** -/
+/-- *The weight-two transformation law.* -/
 theorem pullbackCoeff_smul {g : SL(2, ℝ)} (hg : (g : PSL(2, ℝ)) ∈ Γ) (τ : ℍ) :
     pullbackCoeff ω (g • τ) =
       denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ 2 * pullbackCoeff ω τ := by
@@ -96,8 +104,8 @@ theorem pullbackCoeff_smul {g : SL(2, ℝ)} (hg : (g : PSL(2, ℝ)) ∈ Γ) (τ 
     pow_ne_zero _ (denom_ne_zero _ _)
   rw [h, mul_comm (_ ^ 2), inv_mul_cancel_right₀ hd]
 
-/-- On the upper half-plane, the coefficient of a `1`-form in the chart at `τ` is, near `τ`, the
-function of the point of `ℍ`. -/
+/-- On the upper half-plane, the coefficient of a $`1`-form in the chart at {lean}`τ` is, near
+{lean}`τ`, the function of the point of $`\mathbb{H}`. -/
 private theorem coeff_eventuallyEq_pullbackCoeff (τ : ℍ) :
     (pullbackCoeff ω) ∘ (chartAt ℂ τ).symm =ᶠ[𝓝 (chartAt ℂ τ τ)]
       (ω.pullback fun σ : ℍ ↦ (ofQuotient (Quotient.mk (orbitRel Γ ℍ) σ) :
@@ -106,7 +114,7 @@ private theorem coeff_eventuallyEq_pullbackCoeff (τ : ℍ) :
   simp only [Function.comp_apply, pullbackCoeff]
   exact congrArg _ ((chartAt ℂ τ).right_inv hw)
 
-/-- The coefficient of the pullback is meromorphic where `ω` is. -/
+/-- The coefficient of the pullback is meromorphic where {lean}`ω` is. -/
 theorem meromorphicAt_pullbackCoeff {τ : ℍ}
     (hω : ω.MeromorphicAt (ofQuotient (Quotient.mk _ τ))) :
     RiemannSurface.MeromorphicAt (pullbackCoeff ω) τ := by
@@ -117,7 +125,7 @@ theorem meromorphicAt_pullbackCoeff {τ : ℍ}
   rw [OneForm.meromorphicAt_def] at h
   exact h.congr ((coeff_eventuallyEq_pullbackCoeff ω τ).symm.filter_mono nhdsWithin_le_nhds)
 
-/-- The coefficient of the pullback is holomorphic where `ω` is. -/
+/-- The coefficient of the pullback is holomorphic where {lean}`ω` is. -/
 theorem mdifferentiableAt_pullbackCoeff {τ : ℍ}
     (hω : ω.HolomorphicAt (ofQuotient (Quotient.mk _ τ))) :
     MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) (pullbackCoeff ω) τ := by
@@ -128,8 +136,9 @@ theorem mdifferentiableAt_pullbackCoeff {τ : ℍ}
   rw [TauCeti.mdifferentiableAt_iff_differentiableAt_comp_extChartAt_symm]
   simpa using (h.congr (coeff_eventuallyEq_pullbackCoeff ω τ).symm).differentiableAt
 
-/-- The coefficient of `π^* η` at `τ` depends only on the value of `η` at `π τ`: if
-`η (π τ) = c • ω (π τ)`, then the coefficient of `π^* η` at `τ` is `c` times that of `π^* ω`. -/
+/-- The coefficient of $`\pi^* \eta` at {lean}`τ` depends only on the value of {lean}`η` at
+$`\pi \tau`: if $`\eta(\pi \tau) = c \cdot \omega(\pi \tau)`, then the coefficient of $`\pi^* \eta`
+at {lean}`τ` is {lean}`c` times that of $`\pi^* \omega`. -/
 theorem pullbackCoeff_eq_mul_of_apply_eq_smul {η : OneForm Γ.CompactifiedQuotient} {τ : ℍ}
     {c : ℂ} (h : η (ofQuotient (Quotient.mk _ τ)) = c • ω (ofQuotient (Quotient.mk _ τ))) :
     pullbackCoeff η τ = c * pullbackCoeff ω τ := by
@@ -141,8 +150,8 @@ theorem pullbackCoeff_eq_mul_of_apply_eq_smul {η : OneForm Γ.CompactifiedQuoti
   refine ContinuousLinearMap.ext fun v ↦ ?_
   simp [h]
 
-/-- **The order of the coefficient at an interior point.** If the stabilizer of `τ` has order
-`e`, then `ord_τ f = e · ord_{π τ} ω + e - 1`. -/
+/-- *The order of the coefficient at an interior point.* If the stabilizer of {lean}`τ` has order
+$`e`, then $`\operatorname{ord}_{\tau} f = e \cdot \operatorname{ord}_{\pi \tau} \omega + e - 1`. -/
 theorem meromorphicOrderAt_pullbackCoeff {τ : ℍ}
     (hω : ω.MeromorphicAt (ofQuotient (Quotient.mk _ τ))) :
     RiemannSurface.meromorphicOrderAt (pullbackCoeff ω) τ =
@@ -161,9 +170,9 @@ theorem meromorphicOrderAt_pullbackCoeff {τ : ℍ}
       Γ.CompactifiedQuotient)) (x := τ) hω
     (.of_forall Γ.mdifferentiable_ofQuotient_comp_quotientMk) hnc, hmult]
 
-/-- **The coefficient near a cusp.** On the horodisc of height `A ≥ w` at the cusp of `D`, the
-coefficient of `π^* ω` is the coefficient of `ω` in the cusp chart at the cusp coordinate `q`,
-times `dq / dτ`. -/
+/-- *The coefficient near a cusp.* On the horodisc of height $`A \ge w` at the cusp of {lean}`D`,
+the coefficient of $`\pi^* \omega` is the coefficient of {lean}`ω` in the cusp chart at the cusp
+coordinate $`q`, times $`dq / d\tau`. -/
 theorem pullbackCoeff_eq_coeff_cuspChart_mul (D : Γ.CuspDatum) {A : ℝ} (hA : D.width ≤ A)
     {τ : ℍ} (hτ : τ ∈ horodisc D A) :
     pullbackCoeff ω τ =
@@ -189,8 +198,8 @@ theorem pullbackCoeff_eq_coeff_cuspChart_mul (D : Γ.CuspDatum) {A : ℝ} (hA : 
   simp only [Function.comp_apply] at hw ⊢
   rw [cuspChart_ofQuotient_mk D hA hwA, hw]
 
-/-- On the horodisc, `π^* ω` is continuous at `τ` when its coefficient in the cusp chart is
-continuous at the cusp coordinate of `τ`. -/
+/-- On the horodisc, $`\pi^* \omega` is continuous at {lean}`τ` when its coefficient in the cusp
+chart is continuous at the cusp coordinate of {lean}`τ`. -/
 theorem continuousAt_pullbackCoeff (D : Γ.CuspDatum) {A : ℝ} (hA : D.width ≤ A) {τ : ℍ}
     (hτ : τ ∈ horodisc D A)
     (hc : ContinuousAt (ω.coeff (cuspChart D hA)) (coordinate D τ)) :
@@ -202,9 +211,9 @@ theorem continuousAt_pullbackCoeff (D : Γ.CuspDatum) {A : ℝ} (hA : D.width �
   filter_upwards [(TauCeti.Subgroup.CuspDatum.isOpen_horodisc D A).mem_nhds hτ] with σ hσ
   exact (pullbackCoeff_eq_coeff_cuspChart_mul ω D hA hσ).symm
 
-/-- **`f ^ n` in the automorphy frame at a cusp.** On the horodisc, the `n`-th power of the
-coefficient of `π^* ω` is the weight-`2 n` automorphy frame times `c(q) ^ n (2πi/w) ^ n q ^ n`,
-where `c` is the coefficient of `ω` in the cusp chart. -/
+/-- *$`f^n` in the automorphy frame at a cusp.* On the horodisc, the {lean}`n`-th power of the
+coefficient of $`\pi^* \omega` is the weight-$`2 n` automorphy frame times
+$`c(q)^n (2\pi i/w)^n q^n`, where $`c` is the coefficient of {lean}`ω` in the cusp chart. -/
 theorem pullbackCoeff_pow_eq (D : Γ.CuspDatum) {A : ℝ} (hA : D.width ≤ A) {s : SL(2, ℝ)}
     (hs : (s : PSL(2, ℝ)) = D.scaling) (n : ℕ) {τ : ℍ} (hτ : τ ∈ horodisc D A) :
     pullbackCoeff ω τ ^ n = TauCeti.Subgroup.CuspDatum.automorphyFrame D s (2 * n) 0 τ *
@@ -221,13 +230,14 @@ section Reference
 
 variable (hω : ∀ x, ω.MeromorphicAt x) (hω₀ : ∀ x, ω.order x ≠ ⊤)
 
-/-- The `n`-th power of the coefficient of `π^* ω`, as a meromorphic function on `ℍ`. -/
+/-- The {lean}`n`-th power of the coefficient of $`\pi^* \omega`, as a meromorphic function on
+$`\mathbb{H}`. -/
 def pullbackCoeffPow (n : ℕ) : MeromorphicFunction ℍ :=
   MeromorphicFunction.ofMeromorphic fun τ ↦
     (meromorphicAt_pullbackCoeff ω (hω (ofQuotient (Quotient.mk _ τ)))).pow n
 
 include hω hω₀ in
-/-- The coefficient of `π^* ω` has finite order everywhere. -/
+/-- The coefficient of $`\pi^* \omega` has finite order everywhere. -/
 theorem meromorphicOrderAt_pullbackCoeff_ne_top (τ : ℍ) :
     TauCeti.RiemannSurface.meromorphicOrderAt (pullbackCoeff ω) τ ≠ ⊤ := by
   rw [meromorphicOrderAt_pullbackCoeff ω (hω _)]
@@ -236,7 +246,7 @@ theorem meromorphicOrderAt_pullbackCoeff_ne_top (τ : ℍ) :
     (WithTop.natCast_ne_top _), WithTop.coe_ne_top⟩
 
 include hω hω₀ in
-/-- Near every point, the coefficient of `π^* ω` is continuous and nonzero off the point. -/
+/-- Near every point, the coefficient of $`\pi^* \omega` is continuous and nonzero off the point. -/
 theorem eventually_pullbackCoeff_ne_zero_and_continuousAt (τ : ℍ) :
     ∀ᶠ σ in 𝓝[≠] τ, pullbackCoeff ω σ ≠ 0 ∧ ContinuousAt (pullbackCoeff ω) σ :=
   ((meromorphicAt_pullbackCoeff ω (hω _)).eventually_ne_zero
@@ -248,7 +258,7 @@ theorem pullbackCoeffPow_apply_of_continuousAt {n : ℕ} {σ : ℍ}
     pullbackCoeffPow ω hω n σ = ↑(pullbackCoeff ω σ ^ n) :=
   MeromorphicFunction.ofMeromorphic_apply_of_continuousAt _ (hc.pow n)
 
-/-- The powers of the coefficient of `π^* ω` multiply: `f ^ (m + n) = f ^ m f ^ n`. -/
+/-- The powers of the coefficient of $`\pi^* \omega` multiply: $`f^{m + n} = f^m f^n`. -/
 theorem pullbackCoeffPow_add (m n : ℕ) :
     pullbackCoeffPow ω hω (m + n) = pullbackCoeffPow ω hω m * pullbackCoeffPow ω hω n := by
   simp only [pullbackCoeffPow, MeromorphicFunction.ofMeromorphic_pow
@@ -264,8 +274,8 @@ theorem pullbackCoeffPow_ne_zero (n : ℕ) : pullbackCoeffPow ω hω n ≠ 0 := 
   rw [h, MeromorphicFunction.coe_zero] at h1
   exact pow_ne_zero n hne (OnePoint.coe_injective h1).symm
 
-/-- The order of `f ^ n` at `τ` is `n (e · ord_{π τ} ω + e - 1)`, for `e` the order of the
-stabilizer of `τ`. -/
+/-- The order of $`f^n` at {lean}`τ` is $`n (e \cdot \operatorname{ord}_{\pi \tau} \omega + e - 1)`,
+for $`e` the order of the stabilizer of {lean}`τ`. -/
 theorem order_pullbackCoeffPow {n : ℕ} (τ : ℍ) :
     MeromorphicFunction.order τ (pullbackCoeffPow ω hω n) =
       n • (ω.order (ofQuotient (Quotient.mk _ τ)) * Nat.card (stabilizer Γ τ) +
@@ -277,10 +287,11 @@ theorem order_pullbackCoeffPow {n : ℕ} (τ : ℍ) :
       (MeromorphicFunction.finitePart_ofMeromorphic_eventuallyEq _ τ),
     meromorphicOrderAt_pullbackCoeff ω (hω _)]
 
-/-- The function on `ℍ` attached to a meromorphic function `φ` on `X(Γ)`: the finite part of
-`(φ ∘ π) f ^ n`, where `f(τ) dτ = π^* ω`. When `φ` satisfies the bound of the weight-`2 n`
-divisor it is a global section of weight `2 n`
-(`Subgroup.CompactifiedQuotient.isAutomorphySection_meromorphicLift`). -/
+/-- The function on $`\mathbb{H}` attached to a meromorphic function {lean}`φ` on $`X(\Gamma)`: the
+finite part of $`(\varphi \circ \pi) f^n`, where $`f(\tau)\, d\tau = \pi^* \omega`. When {lean}`φ`
+satisfies the bound of the weight-$`2 n` divisor it is a global section of weight $`2 n`
+({name (scope := "TauCeti.Analysis.Complex.Fuchsian.Compactification.AutomorphySheaf.Divisor.Basic")}`Subgroup.CompactifiedQuotient.isAutomorphySection_meromorphicLift`).
+-/
 def meromorphicLift (n : ℕ) (φ : MeromorphicFunction Γ.CompactifiedQuotient) : ℍ → ℂ :=
   (compactifiedQuotientUpperHalfPlaneComap Γ φ * pullbackCoeffPow ω hω n).finitePart
 
@@ -289,14 +300,15 @@ theorem meromorphicLift_def (n : ℕ) (φ : MeromorphicFunction Γ.CompactifiedQ
       (compactifiedQuotientUpperHalfPlaneComap Γ φ * pullbackCoeffPow ω hω n).finitePart :=
   (rfl)
 
-/-- The meromorphic function of the lift is `(φ ∘ π) f ^ n`. -/
+/-- The meromorphic function of the lift is $`(\varphi \circ \pi) f^n`. -/
 theorem ofMeromorphic_meromorphicLift {n : ℕ} (φ : MeromorphicFunction Γ.CompactifiedQuotient)
     (h : ∀ τ, MeromorphicAt (meromorphicLift ω hω n φ) τ) :
     MeromorphicFunction.ofMeromorphic h =
       compactifiedQuotientUpperHalfPlaneComap Γ φ * pullbackCoeffPow ω hω n :=
   MeromorphicFunction.ofMeromorphic_finitePart _
 
-/-- Away from the poles of `φ ∘ π` and the discontinuities of `f`, the lift is `φ(π σ) f(σ) ^ n`. -/
+/-- Away from the poles of $`\varphi \circ \pi` and the discontinuities of $`f`, the lift is
+$`\varphi(\pi \sigma) f(\sigma)^n`. -/
 theorem meromorphicLift_apply {n : ℕ} (φ : MeromorphicFunction Γ.CompactifiedQuotient) {σ : ℍ}
     (h1 : φ (ofQuotient (Quotient.mk _ σ)) ≠ ∞) (h2 : ContinuousAt (pullbackCoeff ω) σ) :
     meromorphicLift ω hω n φ σ =

@@ -10,6 +10,8 @@ import TauCeti.Analysis.PDE.Ellipticity.PosDef
 import TauCeti.Analysis.PDE.MaximumPrinciple.HopfLemma
 import Mathlib.Topology.Instances.Matrix
 
+set_option doc.verso true
+
 /-!
 # The strong maximum principle for a Levi-form operator
 

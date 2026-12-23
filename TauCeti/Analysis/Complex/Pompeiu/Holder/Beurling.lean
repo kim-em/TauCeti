@@ -10,42 +10,48 @@ public import TauCeti.Analysis.Complex.Wirtinger.Beurling.Basic
 public import TauCeti.Analysis.Complex.Wirtinger.IteratedFDeriv
 import TauCeti.Analysis.Complex.Wirtinger.Beurling.Lp
 import TauCeti.Analysis.Complex.Wirtinger.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Beurling operator on `C^{k,α}` data
+# The Beurling operator on $`C^{k,\alpha}` data
 
-The Beurling operator is `B = ∂ T`, the Wirtinger derivative `∂ = (∂_s - i ∂_t) / 2` of the
-normalized Cauchy transform `T f w = π⁻¹ ∫ (w - z)⁻¹ • f z`. For every `k : ℕ` and `0 < α < 1`
-it maps `C^{k,α}` data supported in a fixed disc `closedBall c r` boundedly to `C^{k,α}` functions
-on each output disc `closedBall c R`.
+The Beurling operator is $`B = \partial T`, the Wirtinger derivative
+$`\partial = (\partial_s - i \partial_t) / 2` of the normalized Cauchy transform
+$`T f (w) = \pi^{-1} \int (w - z)^{-1} f(z)`. For every $`k : \mathbb{N}` and $`0 < \alpha < 1` it
+maps $`C^{k,\alpha}` data supported in a fixed disc $`\operatorname{closedBall}(c, r)` boundedly to
+$`C^{k,\alpha}` functions on each output disc $`\operatorname{closedBall}(c, R)`.
 
-The operator is the Wirtinger component of `TauCeti.cauchyTransformCkCLM`: the derivative of
-order `i` of `B f` is the derivative of order `i + 1` of `T f`, curried on the right and followed
-by the fixed real-linear map `φ ↦ (φ 1 - i φ i) / 2` of norm at most one. So the operator norm of
-the Beurling operator is at most that of the Cauchy transform on the same discs.
+The operator is the Wirtinger component of {name}`TauCeti.cauchyTransformCkCLM`: the derivative of
+order $`i` of $`B f` is the derivative of order $`i + 1` of $`T f`, curried on the right and
+followed by the fixed real-linear map $`\varphi \mapsto (\varphi 1 - i \varphi i) / 2` of norm at
+most one. So the operator norm of the Beurling operator is at most that of the Cauchy transform on
+the same discs.
 
 ## Main results
 
-* `TauCeti.beurlingCkCLM`: the Beurling operator as a bounded real-linear operator from `C^{k,α}`
-  data supported in `closedBall c r` to the derivative fields of `B f` of orders through `k` on
-  `closedBall c R` with the supremum norm, together with the `α`-Hölder field of order `k`.
-* `TauCeti.beurlingCkCLM_apply_fst`, `TauCeti.beurlingCkCLM_apply_snd`,
-  `TauCeti.beurlingCkCLM_apply_fst_zero`: its components are the iterated derivatives of the
-  actual function `w ↦ ∂ (T f) w 1`.
-* `TauCeti.norm_beurlingCkCLM_apply_le`: `‖B f‖ ≤ ‖T f‖` in these norms, so its operator norm
-  is at most that of `TauCeti.cauchyTransformCkCLM`.
-* `TauCeti.continuous_beurlingCkCLM_comp`: continuity in parameters for families of data with
-  common support.
-* `TauCeti.beurlingCkCLM_apply_fst_zero_ae_eq_beurlingLp`: the value field agrees almost
-  everywhere on the output disc with the Beurling operator on `Lᵖ(ℂ)`, `1 < p < ∞`.
-* `TauCeti.holderOnWith_wirtingerDeriv_cauchyTransform_norm_rpow_mul`: the cone-point check, in
-  derivative form: for the source `‖z‖ ^ α χ(z)` the function `B f` is `α`-Hölder on every
-  closed disc about `0`.
+* {forward}`TauCeti.beurlingCkCLM`: the Beurling operator as a bounded real-linear operator from
+  $`C^{k,\alpha}` data supported in $`\operatorname{closedBall}(c, r)` to the derivative fields of
+  $`B f` of orders through $`k` on $`\operatorname{closedBall}(c, R)` with the supremum norm,
+  together with the $`\alpha`-Hölder field of order $`k`.
+* {forward}`TauCeti.beurlingCkCLM_apply_fst`, {forward}`TauCeti.beurlingCkCLM_apply_snd`,
+  {forward}`TauCeti.beurlingCkCLM_apply_fst_zero`: its components are the iterated derivatives of
+  the actual function $`w \mapsto \partial (T f) w 1`.
+* {forward}`TauCeti.norm_beurlingCkCLM_apply_le`: $`\|B f\| \le \|T f\|` in these norms, so its
+  operator norm is at most that of {name}`TauCeti.cauchyTransformCkCLM`.
+* {forward}`TauCeti.continuous_beurlingCkCLM_comp`: continuity in parameters for families of data
+  with common support.
+* {forward}`TauCeti.beurlingCkCLM_apply_fst_zero_ae_eq_beurlingLp`: the value field agrees almost
+  everywhere on the output disc with the Beurling operator on $`L^p(\mathbb{C})`, $`1 < p < \infty`.
+* {forward}`TauCeti.holderOnWith_wirtingerDeriv_cauchyTransform_norm_rpow_mul`: the cone-point
+  check, in derivative form: for the source $`\|z\|^{\alpha} \chi(z)` the function $`B f` is
+  $`\alpha`-Hölder on every closed disc about $`0`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, Appendix B.
-* D. Gilbarg and N. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, Appendix B.
+* D. Gilbarg and N. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 4.4.
 -/
 
@@ -61,8 +67,8 @@ section Operator
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [NormedSpace ℝ F]
   [IsScalarTower ℝ ℂ F] {k : ℕ} {α : ℝ≥0} {c : ℂ} {r R : ℝ}
 
-/-- The Beurling transform `B f = ∂ (T f)` of compactly supported `C^{k,α}` data is globally
-`C^k`, for `0 < α < 1`. -/
+/-- The Beurling transform $`B f = \partial (T f)` of compactly supported $`C^{k,\alpha}` data is
+globally $`C^k`, for $`0 < \alpha < 1`. -/
 theorem _root_.HasCompactSupport.contDiff_wirtingerDeriv_cauchyTransform_of_holderWith
     [FiniteDimensional ℂ F] {f : ℂ → F} (hc : HasCompactSupport f) (hα : 0 < α) (hα1 : α < 1)
     {H : ℝ≥0} (hf : ContDiff ℝ k f) (hH : HolderWith H α (iteratedFDeriv ℝ k f)) :
@@ -71,22 +77,22 @@ theorem _root_.HasCompactSupport.contDiff_wirtingerDeriv_cauchyTransform_of_hold
   rw [wirtingerDeriv_one_eq_comp]
   exact wirtingerOne.contDiff.comp (hT.fderiv_right (by push_cast; exact le_rfl))
 
-/-- Shortcut instance for bounded continuous fields of `n`-multilinear maps on `ℂ`, as in
-`TauCeti.cauchyTransformCkCLM`. It is local, and no public statement mentions it. -/
+/-- Shortcut instance for bounded continuous fields of {lean}`n`-multilinear maps on $`\mathbb{C}`,
+as in {name}`TauCeti.cauchyTransformCkCLM`. It is local, and no public statement mentions it. -/
 private local instance instNormedAddCommGroupBoundedContinuousFunction {X : Type*}
     [TopologicalSpace X] (n : ℕ) : NormedAddCommGroup (X →ᵇ (ℂ [×n]→L[ℝ] F)) :=
   inferInstance
 
-/-- Shortcut instance for bounded continuous fields of `n`-multilinear maps on `ℂ`. It is local
-for the same reason. -/
+/-- Shortcut instance for bounded continuous fields of {lean}`n`-multilinear maps on $`\mathbb{C}`.
+It is local for the same reason. -/
 private local instance instNormedSpaceBoundedContinuousFunction {X : Type*} [TopologicalSpace X]
     (n : ℕ) : NormedSpace ℝ (X →ᵇ (ℂ [×n]→L[ℝ] F)) :=
   inferInstance
 
 variable (k α c R) in
-/-- The fixed map taking the Cauchy fields of orders through `k + 1` and the Hölder field of
-order `k + 1` on `closedBall c R` to the Beurling fields of orders through `k` and the Hölder
-field of order `k`. -/
+/-- The fixed map taking the Cauchy fields of orders through $`k + 1` and the Hölder field of order
+$`k + 1` on {lean}`closedBall c R` to the Beurling fields of orders through {lean}`k` and the Hölder
+field of order {lean}`k`. -/
 private def beurlingPost :
     (((i : Fin (k + 2)) → closedBall c R →ᵇ (ℂ [×i]→L[ℝ] F)) ×
         HolderSpace α (closedBall c R) (ℂ [×k + 1]→L[ℝ] F)) →L[ℝ]
@@ -132,21 +138,22 @@ private theorem norm_beurlingPost_apply_le
 
 variable [FiniteDimensional ℂ F]
 
-/-- **The Beurling operator as a bounded operator `C^{k,α}(D_r) → C^{k,α}(D_R)`.** For
-`0 < α < 1`, it sends `C^{k,α}` data `f` supported in `closedBall c r` to the derivative fields
-`x ↦ D^i (B f) x` of orders `i ≤ k` on `closedBall c R`, each with the supremum norm, together
-with the `α`-Hölder field `D^k (B f)` on `closedBall c R`, where `B f = ∂ (T f)` is the Wirtinger
-derivative of the Cauchy transform. It is the Wirtinger component of
-`TauCeti.cauchyTransformCkCLM`, real linear and bounded, with operator norm at most that of the
-Cauchy transform (`TauCeti.norm_beurlingCkCLM_apply_le`). -/
+/-- *The Beurling operator as a bounded operator $`C^{k,\alpha}(D_r) \to C^{k,\alpha}(D_R)`.* For
+$`0 < \alpha < 1`, it sends $`C^{k,\alpha}` data $`f` supported in {lean}`closedBall c r` to the
+derivative fields $`x \mapsto D^i (B f)(x)` of orders $`i \le k` on {lean}`closedBall c R`, each
+with the supremum norm, together with the {lean}`α`-Hölder field $`D^k (B f)` on
+{lean}`closedBall c R`, where $`B f = \partial (T f)` is the Wirtinger derivative of the Cauchy
+transform. It is the Wirtinger component of {name}`TauCeti.cauchyTransformCkCLM`, real linear and
+bounded, with operator norm at most that of the Cauchy transform
+({forward}`TauCeti.norm_beurlingCkCLM_apply_le`). -/
 def beurlingCkCLM (k : ℕ) (hα : 0 < α) (hα1 : α < 1) (hr : 0 ≤ r) (hR : 0 ≤ R) :
     supportedCkHolderSubmodule (E := ℂ) (F := F) k α (closedBall c r) →L[ℝ]
       ((i : Fin (k + 1)) → closedBall c R →ᵇ (ℂ [×i]→L[ℝ] F)) ×
         HolderSpace α (closedBall c R) (ℂ [×k]→L[ℝ] F) :=
   (beurlingPost k α c R).comp (cauchyTransformCkCLM k hα hα1 hr hR)
 
-/-- The derivative-field component of `TauCeti.beurlingCkCLM` is the iterated derivative of the
-actual Beurling transform `w ↦ ∂ (T f) w 1`. -/
+/-- The derivative-field component of {name}`TauCeti.beurlingCkCLM` is the iterated derivative of
+the actual Beurling transform $`w \mapsto \partial (T f) w 1`. -/
 @[simp]
 theorem beurlingCkCLM_apply_fst (k : ℕ) (hα : 0 < α) (hα1 : α < 1) (hr : 0 ≤ r)
     (hR : 0 ≤ R) (f : supportedCkHolderSubmodule (E := ℂ) (F := F) k α (closedBall c r))
@@ -162,8 +169,8 @@ theorem beurlingCkCLM_apply_fst (k : ℕ) (hα : 0 < α) (hα1 : α < 1) (hr : 0
   exact congrArg (wirtingerOneCurryRight i)
     (cauchyTransformCkCLM_apply_fst k hα hα1 hr hR f ⟨i + 1, by omega⟩ x)
 
-/-- The Hölder component of `TauCeti.beurlingCkCLM` is the derivative of order `k` of the actual
-Beurling transform `w ↦ ∂ (T f) w 1`. -/
+/-- The Hölder component of {name}`TauCeti.beurlingCkCLM` is the derivative of order {lean}`k` of
+the actual Beurling transform $`w \mapsto \partial (T f) w 1`. -/
 @[simp]
 theorem beurlingCkCLM_apply_snd (k : ℕ) (hα : 0 < α) (hα1 : α < 1) (hr : 0 ≤ r)
     (hR : 0 ≤ R) (f : supportedCkHolderSubmodule (E := ℂ) (F := F) k α (closedBall c r))
@@ -177,7 +184,8 @@ theorem beurlingCkCLM_apply_snd (k : ℕ) (hα : 0 < α) (hα1 : α < 1) (hr : 0
     beurlingPost_apply_snd]
   exact congrArg (wirtingerOneCurryRight k) (cauchyTransformCkCLM_apply_snd k hα hα1 hr hR f x)
 
-/-- The value field of `TauCeti.beurlingCkCLM` is the Beurling transform `∂ (T f) x 1`. -/
+/-- The value field of {name}`TauCeti.beurlingCkCLM` is the Beurling transform
+$`\partial (T f) x 1`. -/
 theorem beurlingCkCLM_apply_fst_zero (k : ℕ) (hα : 0 < α) (hα1 : α < 1) (hr : 0 ≤ r)
     (hR : 0 ≤ R) (f : supportedCkHolderSubmodule (E := ℂ) (F := F) k α (closedBall c r))
     (x : closedBall c R) (m : Fin 0 → ℂ) :
@@ -186,16 +194,17 @@ theorem beurlingCkCLM_apply_fst_zero (k : ℕ) (hα : 0 < α) (hα1 : α < 1) (h
   rw [beurlingCkCLM_apply_fst]
   exact iteratedFDeriv_zero_apply m
 
-/-- The norm of the Beurling transform `TauCeti.beurlingCkCLM` of `f` is at most that of the
-Cauchy transform `TauCeti.cauchyTransformCkCLM` of `f` on the same discs; so the operator norm
-of the Beurling operator is at most that of the Cauchy transform. -/
+/-- The norm of the Beurling transform {name}`TauCeti.beurlingCkCLM` of {lean}`f` is at most that of
+the Cauchy transform {name}`TauCeti.cauchyTransformCkCLM` of {lean}`f` on the same discs; so the
+operator norm of the Beurling operator is at most that of the Cauchy transform. -/
 theorem norm_beurlingCkCLM_apply_le (k : ℕ) (hα : 0 < α) (hα1 : α < 1) (hr : 0 ≤ r)
     (hR : 0 ≤ R) (f : supportedCkHolderSubmodule (E := ℂ) (F := F) k α (closedBall c r)) :
     ‖beurlingCkCLM k hα hα1 hr hR f‖ ≤ ‖cauchyTransformCkCLM k hα hα1 hr hR f‖ :=
   norm_beurlingPost_apply_le _
 
-/-- **Continuity in parameters.** A continuous family of `C^{k,α}` data with common support in
-`closedBall c r` has a continuous family of Beurling transforms in `C^{k,α}(closedBall c R)`. -/
+/-- *Continuity in parameters.* A continuous family of $`C^{k,\alpha}` data with common support in
+{lean}`closedBall c r` has a continuous family of Beurling transforms in
+$`C^{k,\alpha}(\operatorname{closedBall}(c, R))`. -/
 theorem continuous_beurlingCkCLM_comp {P : Type*} [TopologicalSpace P] (k : ℕ) (hα : 0 < α)
     (hα1 : α < 1) (hr : 0 ≤ r) (hR : 0 ≤ R)
     {f : P → supportedCkHolderSubmodule (E := ℂ) (F := F) k α (closedBall c r)}
@@ -210,11 +219,12 @@ section Lp
 variable {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [NormedSpace ℝ G]
   [IsScalarTower ℝ ℂ G] [FiniteDimensional ℂ G] {k : ℕ} {α : ℝ≥0} {c : ℂ} {r R : ℝ}
 
-/-- **Agreement with the `Lᵖ` Beurling operator.** For data in the supported `C^{k,α}` space and
-`1 < p < ∞`, the value field of `TauCeti.beurlingCkCLM` agrees almost everywhere on the output
-disc with the Beurling operator on `Lᵖ(ℂ)` applied to the data. The data lie in `Lᵖ(ℂ)` because
-they are continuous with compact support. Completeness of `G`, needed by `TauCeti.beurlingLp`, is
-not an extra hypothesis: the finite-dimensional space `G` is complete. -/
+/-- *Agreement with the $`L^p` Beurling operator.* For data in the supported $`C^{k,\alpha}` space
+and $`1 < p < \infty`, the value field of {name}`TauCeti.beurlingCkCLM` agrees almost everywhere on
+the output disc with the Beurling operator on $`L^p(\mathbb{C})` applied to the data. The data lie
+in $`L^p(\mathbb{C})` because they are continuous with compact support. Completeness of {lean}`G`,
+needed by {name}`TauCeti.beurlingLp`, is not an extra hypothesis: the finite-dimensional space
+{lean}`G` is complete. -/
 theorem beurlingCkCLM_apply_fst_zero_ae_eq_beurlingLp (hα : 0 < α) (hα1 : α < 1) (hr : 0 ≤ r)
     (hR : 0 ≤ R) (f : supportedCkHolderSubmodule (E := ℂ) (F := G) k α (closedBall c r))
     {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
@@ -240,9 +250,9 @@ end Lp
 
 section ConePoint
 
-/-- **The cone-point check for the Beurling operator.** For `0 < α < 1` and a compactly supported
-`C¹` cutoff `χ`, the Beurling transform `∂ (T f) (·) 1` of the source `f z = ‖z‖ ^ α χ(z)` is
-`α`-Hölder on every closed disc about `0`. -/
+/-- *The cone-point check for the Beurling operator.* For $`0 < \alpha < 1` and a compactly
+supported $`C^1` cutoff {lean}`χ`, the Beurling transform $`\partial (T f) (\cdot) 1` of the source
+$`f z = \|z\|^{\alpha} \chi(z)` is {lean}`α`-Hölder on every closed disc about $`0`. -/
 theorem holderOnWith_wirtingerDeriv_cauchyTransform_norm_rpow_mul {α : ℝ≥0} (hα : 0 < α)
     (hα1 : α < 1) {χ : ℂ → ℝ} (hχ : ContDiff ℝ 1 χ) (hc : HasCompactSupport χ) {R : ℝ}
     (hR : 0 ≤ R) :

@@ -10,30 +10,36 @@ public import TauCeti.Analysis.Complex.LeviForm.Basic
 public import TauCeti.Analysis.InnerProductSpace.Orthonormal.Complex
 public import TauCeti.Analysis.InnerProductSpace.RelativeEigenvalues.Basic
 import TauCeti.Analysis.InnerProductSpace.SquaredDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace of the Levi form is a quarter of the Laplacian
 
-On a finite-dimensional complex inner product space `E`, view `E` as a real inner product space
-with `⟪v, w⟫_ℝ = Re ⟪v, w⟫_ℂ`. A complex orthonormal basis `b` gives the real orthonormal basis
-`(b j, I • b j)` (`OrthonormalBasis.complexToReal`). Evaluating the Laplacian `Δ f` in this basis
-and the real part of the diagonal of the Levi form through
-`LinearMap.BilinForm.sum_re_leviForm_apply_self` gives
-`∑ⱼ Re (leviForm f x (b j) (b j)) = Δ f x / 4`
-(`TauCeti.sum_re_leviForm_apply_self`). With the convention that the Hermitian form of
-`i∂∂bar f` is `2 L_f`, the relative eigenvalues of `2 L_f(x)` with respect to the inner product
-therefore sum to `Δ f x / 2` (`TauCeti.sum_relEigenvalues_two_smul_leviForm`): the complex
-Laplacian `Δ_ω f = ∑ⱼ λⱼ[i∂∂bar f]` of the standard metric is half the Euclidean Laplacian.
+On a finite-dimensional complex inner product space $`E`, view $`E` as a real inner product space
+with $`\langle v, w\rangle_{\mathbb{R}} = \operatorname{Re} \langle v, w\rangle_{\mathbb{C}}`. A
+complex orthonormal basis $`b` gives the real orthonormal basis $`(b j, I \cdot b j)`
+({name}`OrthonormalBasis.complexToReal`). Evaluating the Laplacian $`\Delta f` in this basis and the
+real part of the diagonal of the Levi form through
+{name}`LinearMap.BilinForm.sum_re_leviForm_apply_self` gives
+$`\sum_j \operatorname{Re}(\operatorname{leviForm}(f, x, b(j), b(j))) = \Delta f(x) / 4`
+({forward}`TauCeti.sum_re_leviForm_apply_self`). With the convention that the Hermitian form of
+$`i\partial\partial\operatorname{bar}(f)` is $`2 L_f`, the relative eigenvalues of $`2 L_f(x)` with
+respect to the inner product therefore sum to $`\Delta f x / 2`
+({forward}`TauCeti.sum_relEigenvalues_two_smul_leviForm`): the complex Laplacian
+$`\Delta_\omega f = \sum_j \lambda_j[i\partial\partial\operatorname{bar}(f)]` of the standard metric
+is half the Euclidean Laplacian.
 
-The real inner product structure `InnerProductSpace.complexToReal` is enabled locally.
+The real inner product structure {name}`InnerProductSpace.complexToReal` is enabled locally.
 
 ## Main results
 
-* `TauCeti.sum_re_leviForm_apply_self`: the trace of the Levi form is `Δ f x / 4`.
-* `TauCeti.sum_relEigenvalues_two_smul_leviForm`: the relative eigenvalues of `2 L_f(x)` sum to
-  `Δ f x / 2`.
-* `TauCeti.laplacian_norm_sq_nonneg`: the squared norm of a map that is complex `C²` at `x` has
-  nonnegative Laplacian at `x`.
+* {forward}`TauCeti.sum_re_leviForm_apply_self`: the trace of the Levi form is $`\Delta f x / 4`.
+* {forward}`TauCeti.sum_relEigenvalues_two_smul_leviForm`: the relative eigenvalues of $`2 L_f(x)`
+  sum to $`\Delta f x / 2`.
+* {forward}`TauCeti.laplacian_norm_sq_nonneg`: the squared norm of a map that is complex $`C^2` at
+  $`x` has nonnegative Laplacian at $`x`.
 -/
 
 public section
@@ -48,10 +54,12 @@ namespace TauCeti
 variable {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [InnerProductSpace ℂ E]
   [FiniteDimensional ℂ E] {f : E → ℝ} {x : E}
 
-/-- **The trace of the Levi form is a quarter of the Laplacian.** For any real function `f` and
-any complex orthonormal basis `b`, `∑ⱼ Re (leviForm f x (b j) (b j)) = Δ f x / 4`, where `Δ` is
-the Laplacian for the real inner product `Re ⟪·, ·⟫`. No differentiability is needed: both sides
-are read off the same second derivative. -/
+/-- *The trace of the Levi form is a quarter of the Laplacian.* For any real function {lean}`f` and
+any complex orthonormal basis {lean}`b`,
+$`\sum_j \operatorname{Re}(\operatorname{leviForm}(f, x, b(j), b(j))) = \Delta f(x) / 4`, where
+$`\Delta` is the Laplacian for the real inner product
+$`\operatorname{Re} \langle \cdot, \cdot \rangle`. No differentiability is needed: both sides are
+read off the same second derivative. -/
 theorem sum_re_leviForm_apply_self (b : OrthonormalBasis ι ℂ E) :
     ∑ j, (leviForm f x (b j) (b j)).re = Δ f x / 4 := by
   have h := (fderiv ℝ (fderiv ℝ f) x).toBilinForm.sum_re_leviForm_apply_self b.toBasis
@@ -61,9 +69,10 @@ theorem sum_re_leviForm_apply_self (b : OrthonormalBasis ι ℂ E) :
     InnerProductSpace.laplacian_eq_iteratedFDeriv_orthonormalBasis f b.complexToReal]
   simp [iteratedFDeriv_two_apply]
 
-/-- **The complex Laplacian of the standard metric.** The relative eigenvalues of `2 L_f(x)`, the
-Hermitian form of `i∂∂bar f` at `x`, with respect to the inner product sum to `Δ f x / 2`, half the
-Laplacian for the real inner product `Re ⟪·, ·⟫`. -/
+/-- *The complex Laplacian of the standard metric.* The relative eigenvalues of $`2 L_f(x)`, the
+Hermitian form of $`i\partial\partial\operatorname{bar}(f)` at {lean}`x`, with respect to the inner
+product sum to {lean}`Δ f x / 2`, half the Laplacian for the real inner product
+$`\operatorname{Re} \langle \cdot, \cdot \rangle`. -/
 theorem sum_relEigenvalues_two_smul_leviForm {n : ℕ} (hn : finrank ℂ E = n)
     (h : ((2 : ℂ) • leviForm f x).IsSymm) :
     ∑ i, h.relEigenvalues hn i = Δ f x / 2 := by
@@ -73,8 +82,8 @@ theorem sum_relEigenvalues_two_smul_leviForm {n : ℕ} (hn : finrank ℂ E = n)
   rw [← Finset.mul_sum, sum_re_leviForm_apply_self]
   ring
 
-/-- If `g`, with values in a complex inner product space, is complex `C²` at `x`, then the
-Laplacian of `‖g‖²` at `x` is nonnegative. -/
+/-- If {lean}`g`, with values in a complex inner product space, is complex $`C^2` at {lean}`x`, then
+the Laplacian of $`\|g\|^2` at {lean}`x` is nonnegative. -/
 theorem laplacian_norm_sq_nonneg {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     {g : E → V} (hg : ContDiffAt ℂ 2 g x) : 0 ≤ Δ (fun y ↦ ‖g y‖ ^ 2) x := by
   have h := sum_re_leviForm_apply_self (f := fun y ↦ ‖g y‖ ^ 2) (x := x) (stdOrthonormalBasis ℂ E)

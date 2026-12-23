@@ -8,13 +8,16 @@ module
 import Mathlib.Analysis.Complex.Convex
 import TauCeti.Analysis.Complex.Conformal.PreSchwarzian
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrating the Schwarz--Christoffel differential equation
 
 The pre-Schwarzian differential equation
 
-`F'' / F' = ∑ i, e i / (z - a i)`
+$`F'' / F' = \sum_i \frac{e_i}{z - a_i}`
 
 determines a locally conformal holomorphic map of the upper half-plane up to an affine
 postcomposition. Indeed, the right-hand side is the pre-Schwarzian derivative of the normalized
@@ -28,17 +31,17 @@ here recovers the map itself as an affine image of the normalized primitive.
 
 ## Main result
 
-* `TauCeti.exists_eqOn_const_mul_schwarzChristoffelPrimitive_add_iff` -- a locally conformal
-  holomorphic map solves the Schwarz--Christoffel pre-Schwarzian equation exactly when it is
-  `A * primitive + B` for a nonzero `A`.
-* `TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_logDeriv_deriv_eqOn` -- the same
-  integration result with `A` and `B` read off from the value and derivative at the normalization
-  point.
+* {forward}`TauCeti.exists_eqOn_const_mul_schwarzChristoffelPrimitive_add_iff` -- a locally
+  conformal holomorphic map solves the Schwarz--Christoffel pre-Schwarzian equation exactly when it
+  is $`A \cdot \operatorname{primitive} + B` for a nonzero $`A`.
+* {forward}`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_logDeriv_deriv_eqOn` -- the
+  same integration result with $`A` and $`B` read off from the value and derivative at the
+  normalization point.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -51,13 +54,13 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **Integration of the Schwarz--Christoffel differential equation.** A function
-`f` with nonvanishing derivative on the upper half-plane has pre-Schwarzian
-`∑ i, e i / (z - a i)` exactly when it is `A * F + B` for a nonzero constant `A`, where `F` is
-the normalized Schwarz--Christoffel primitive for the prevertices `a` and exponents `e`.
+/-- *Integration of the Schwarz--Christoffel differential equation.* A function {lean}`f` with
+nonvanishing derivative on the upper half-plane has pre-Schwarzian $`\sum_i \frac{e_i}{z - a_i}`
+exactly when it is $`A \cdot F + B` for a nonzero constant $`A`, where $`F` is the normalized
+Schwarz--Christoffel primitive for the prevertices {lean}`a` and exponents {lean}`e`.
 
-No separate regularity assumption is needed for `deriv f`: complex differentiability on an open
-set already implies complex differentiability of the derivative there. -/
+No separate regularity assumption is needed for {lean}`deriv f`: complex differentiability on an
+open set already implies complex differentiability of the derivative there. -/
 theorem exists_eqOn_const_mul_schwarzChristoffelPrimitive_add_iff (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) {f : ℂ → ℂ}
     (hfn : ∀ z ∈ upperHalfPlaneSet, deriv f z ≠ 0) :
@@ -78,11 +81,11 @@ theorem exists_eqOn_const_mul_schwarzChristoffelPrimitive_add_iff (a e : ι → 
   · intro h z hz
     exact (h hz).trans (logDeriv_deriv_schwarzChristoffelPrimitive a e z₀ hz).symm
 
-/-- **Normalized integration of the Schwarz--Christoffel differential equation.** If the
-pre-Schwarzian of `f` is the Schwarz--Christoffel partial-fraction sum, then throughout the upper
-half-plane
+/-- *Normalized integration of the Schwarz--Christoffel differential equation.* If the
+pre-Schwarzian of {lean}`f` is the Schwarz--Christoffel partial-fraction sum, then throughout the
+upper half-plane
 
-`f z = (f'(z₀) / integrand(z₀)) * primitive(z) + f(z₀)`.
+$`f(z) = (f'(z_0) / \operatorname{integrand}(z_0)) \cdot \operatorname{primitive}(z) + f(z_0)`.
 
 Thus the value and derivative at the primitive's base point determine the two constants.
 The denominator is nonzero because the Schwarz--Christoffel integrand has no zeros in the upper

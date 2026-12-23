@@ -9,38 +9,43 @@ public import TauCeti.Analysis.Complex.ContinuousLog.Basic
 public import Mathlib.Topology.Path
 import TauCeti.Analysis.Contour.Primitive
 import TauCeti.Analysis.Normed.Field.Inversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous logarithms of a Borsuk map off a connected set
 
-For two points `p` and `q` of the plane, the Borsuk map `z ↦ (z - p) / (z - q)` has a continuous
-logarithm off any path from `p` to `q`, and more generally off the closure of a bounded connected
-set that contains `p` in its closure and accumulates at `q`. The classical reason is that a closed
-curve avoiding such a set winds equally often around `p` and `q`. The main statements are:
+For two points $`p` and $`q` of the plane, the Borsuk map $`z \mapsto (z - p) / (z - q)` has a
+continuous logarithm off any path from $`p` to $`q`, and more generally off the closure of a bounded
+connected set that contains $`p` in its closure and accumulates at $`q`. The classical reason is
+that a closed curve avoiding such a set winds equally often around $`p` and $`q`. The main
+statements are:
 
-* `TauCeti.hasContinuousLogOn_sub_div_sub_compl_closure`: if `C` is bounded and preconnected,
-  `q ∈ closure C \ C` and `p ∈ closure C`, then the Borsuk map has a continuous logarithm on
-  `(closure C)ᶜ`;
-* `Path.hasContinuousLogOn_sub_div_sub_compl_range`: the Borsuk map of the two endpoints of any
-  path has a continuous logarithm off the range of that path.
+* {forward}`TauCeti.hasContinuousLogOn_sub_div_sub_compl_closure`: if $`C` is bounded and
+  preconnected, $`q \in \operatorname{closure}(C) \setminus C` and
+  $`p \in \operatorname{closure}(C)`, then the Borsuk map has a continuous logarithm on
+  $`(\operatorname{closure}(C))^{c}`;
+* {forward}`Path.hasContinuousLogOn_sub_div_sub_compl_range`: the Borsuk map of the two endpoints of
+  any path has a continuous logarithm off the range of that path.
 
-These are dual to `TauCeti.hasContinuousLogOn_sub_div_sub`, which produces a logarithm on a closed
-set when the two points are joined in its complement.
+These are dual to {name}`TauCeti.hasContinuousLogOn_sub_div_sub`, which produces a logarithm on a
+closed set when the two points are joined in its complement.
 
-The proof inverts about `q`. Writing `w = (z - q)⁻¹`, the Borsuk map becomes the affine function
-`w ↦ 1 + (q - p) * w`, whose only zero `(p - q)⁻¹` is the image of `p`. The image `A` of
-`closure C \ {q}` under the inversion is closed by
-`TauCeti.isClosed_setOf_ne_zero_and_add_inv_mem`. The image of `C` is preconnected, unbounded
-by `TauCeti.isBounded_image_inv_sub_iff`, and dense in `A`, so every connected
-component of `A` is unbounded. Thus the complement of `A` has no holes, and the affine function
-has a holomorphic logarithm there by
-`TauCeti.Contour.exists_differentiableOn_eqOn_exp_comp_of_filledHull_subset`.
+The proof inverts about $`q`. Writing $`w = (z - q)^{-1}`, the Borsuk map becomes the affine
+function $`w \mapsto 1 + (q - p) \cdot w`, whose only zero $`(p - q)^{-1}` is the image of $`p`. The
+image $`A` of $`\operatorname{closure}(C) \setminus \{q\}` under the inversion is closed by
+{name}`TauCeti.isClosed_setOf_ne_zero_and_add_inv_mem`. The image of $`C` is preconnected, unbounded
+by {name}`TauCeti.isBounded_image_inv_sub_iff`, and dense in $`A`, so every connected component of
+$`A` is unbounded. Thus the complement of $`A` has no holes, and the affine function has a
+holomorphic logarithm there by
+{name}`TauCeti.Contour.exists_differentiableOn_eqOn_exp_comp_of_filledHull_subset`.
 
 ## References
 
-* S. Janiszewski, *Sur les coupures du plan faites par les continus*, Prace Mat.-Fiz. **26**
+* S. Janiszewski, _Sur les coupures du plan faites par les continus_, Prace Mat.-Fiz. *26*
   (1913).
-* M. H. A. Newman, *Elements of the Topology of Plane Sets of Points*, Chapter V.
+* M. H. A. Newman, _Elements of the Topology of Plane Sets of Points_, Chapter V.
 -/
 
 public section
@@ -51,10 +56,10 @@ open Bornology Metric Set Topology
 
 variable {C : Set ℂ} {p q : ℂ}
 
-/-- **The Borsuk map has a continuous logarithm off a connected set joining its two points.** Let
-`C` be bounded and preconnected, with `q` in its closure but not in `C`, and with `p ≠ q` in its
-closure. Then `z ↦ (z - p) / (z - q)` has a continuous logarithm on the complement of
-`closure C`. -/
+/-- *The Borsuk map has a continuous logarithm off a connected set joining its two points.* Let
+{lean}`C` be bounded and preconnected, with {lean}`q` in its closure but not in {lean}`C`, and with
+$`p \ne q` in its closure. Then $`z \mapsto (z - p) / (z - q)` has a continuous logarithm on the
+complement of {lean}`closure C`. -/
 theorem hasContinuousLogOn_sub_div_sub_compl_closure (hCc : IsPreconnected C)
     (hCb : IsBounded C) (hqC : q ∈ closure C) (hqC' : q ∉ C) (hpC : p ∈ closure C)
     (hpq : p ≠ q) : HasContinuousLogOn (fun z => (z - p) / (z - q)) (closure C)ᶜ := by
@@ -110,9 +115,9 @@ open Set TauCeti
 
 variable {p q : ℂ}
 
-/-- **The Borsuk map of the endpoints of a path has a continuous logarithm off the path.** For
-any path `γ` from `p` to `q`, the map `z ↦ (z - p) / (z - q)` has a continuous logarithm on the
-complement of `range γ`. The path need not be injective. -/
+/-- *The Borsuk map of the endpoints of a path has a continuous logarithm off the path.* For any
+path {lean}`γ` from {lean}`p` to {lean}`q`, the map $`z \mapsto (z - p) / (z - q)` has a continuous
+logarithm on the complement of {lean}`range γ`. The path need not be injective. -/
 theorem hasContinuousLogOn_sub_div_sub_compl_range (γ : Path p q) :
     HasContinuousLogOn (fun z => (z - p) / (z - q)) (range γ)ᶜ := by
   rcases eq_or_ne p q with rfl | hpq

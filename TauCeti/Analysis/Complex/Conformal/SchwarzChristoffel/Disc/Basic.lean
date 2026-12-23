@@ -11,6 +11,9 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 import TauCeti.Analysis.Complex.Conformal.PreSchwarzian
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Cayley
 import TauCeti.Analysis.SpecialFunctions.Pow.LogDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwarz--Christoffel formula on the unit disc
@@ -18,49 +21,50 @@ import TauCeti.Analysis.SpecialFunctions.Pow.LogDeriv
 The disc form of the Schwarz--Christoffel formula writes a conformal map of the open unit disc
 onto a polygon as
 
-`f ζ = A * ∫₀^ζ ∏ i, (1 - ξ / w i) ^ e i dξ + B`,
+$`f(\zeta) = A \cdot \int_0^\zeta \prod_i (1 - \xi / w(i))^{e(i)} \, d\xi + B`,
 
-with prevertices `w i` on the unit circle and turning exponents `e i`, the interior angle at the
-corresponding vertex being `(e i + 1) * π`.  This file defines the integrand and its primitive
-normalized at the centre of the disc, and relates them to the upper-half-plane form of
-`TauCeti.schwarzChristoffelPrimitive` through the inverse Cayley transform
-`ζ ↦ i (1 + ζ) / (1 - ζ)`.
+with prevertices $`w(i)` on the unit circle and turning exponents $`e(i)`, the interior angle at the
+corresponding vertex being $`(e(i) + 1) \cdot \pi`. This file defines the integrand and its
+primitive normalized at the centre of the disc, and relates them to the upper-half-plane form of
+{name}`TauCeti.schwarzChristoffelPrimitive` through the inverse Cayley transform
+$`\zeta \mapsto i (1 + \zeta) / (1 - \zeta)`.
 
-On the open disc each factor `1 - ζ / w i` has positive real part, so the principal powers are
+On the open disc each factor $`1 - \zeta / w i` has positive real part, so the principal powers are
 holomorphic and nowhere zero, and the logarithmic derivative of the integrand is
-`∑ i, e i / (ζ - w i)`.  Composing a half-plane Schwarz--Christoffel map with the inverse Cayley
-transform turns the pre-Schwarzian `∑ i, e i / (z - a i)` into
-`∑ i, e i / (ζ - w i) + (∑ i, e i + 2) / (1 - ζ)`, where `w i` is the Cayley image
-`(a i - i) / (a i + i)` of the prevertex `a i`.  The spurious pole at `1`, the image of `∞`,
-disappears when the turning exponents sum to `-2`, which is the closing condition of a bounded
-polygon.  Under that condition the two forms of the formula differ by an affine map, so
-every half-plane Schwarz--Christoffel representation of a domain yields a disc representation,
-with the prevertex limits carried along. Without the closing condition, the pole is retained as
-an additional prevertex at `1`, with exponent `-∑ i, e i - 2`. This gives the disc form for
-unbounded polygons as well, including divergence at their vertex at infinity.
+$`\sum_i e(i) / (\zeta - w(i))`. Composing a half-plane Schwarz--Christoffel map with the inverse
+Cayley transform turns the pre-Schwarzian $`\sum_i e(i) / (z - a(i))` into
+$`\sum_i e(i) / (\zeta - w(i)) + \left(\sum_i e(i) + 2\right) / (1 - \zeta)`, where $`w(i)` is the
+Cayley image $`(a(i) - i) / (a(i) + i)` of the prevertex $`a(i)`. The spurious pole at $`1`, the
+image of $`\infty`, disappears when the turning exponents sum to $`-2`, which is the closing
+condition of a bounded polygon. Under that condition the two forms of the formula differ by an
+affine map, so every half-plane Schwarz--Christoffel representation of a domain yields a disc
+representation, with the prevertex limits carried along. Without the closing condition, the pole is
+retained as an additional prevertex at $`1`, with exponent $`-\sum_i e(i) - 2`. This gives the disc
+form for unbounded polygons as well, including divergence at their vertex at infinity.
 
 ## Main definitions
 
-* `TauCeti.schwarzChristoffelDiscIntegrand` -- the product `∏ i, (1 - ζ / w i) ^ e i`.
-* `TauCeti.schwarzChristoffelDiscPrimitive` -- its primitive on the disc vanishing at `0`.
+* {forward}`TauCeti.schwarzChristoffelDiscIntegrand` -- the product
+  $`\prod_i (1 - \zeta / w(i))^{e(i)}`.
+* {forward}`TauCeti.schwarzChristoffelDiscPrimitive` -- its primitive on the disc vanishing at $`0`.
 
 ## Main results
 
-* `TauCeti.hasDerivAt_schwarzChristoffelDiscPrimitive` -- the primitive has the integrand as its
-  derivative throughout the open unit disc.
-* `TauCeti.logDeriv_deriv_schwarzChristoffelDiscPrimitive` -- the Schwarz--Christoffel differential
-  equation on the disc.
-* `TauCeti.eqOn_schwarzChristoffelDiscPrimitive` -- the derivative and normalization characterize
-  the primitive on the disc.
-* `TauCeti.eqOn_schwarzChristoffelPrimitive_comp_I_mul_one_add_div_one_sub_with_infty` --
+* {forward}`TauCeti.hasDerivAt_schwarzChristoffelDiscPrimitive` -- the primitive has the integrand
+  as its derivative throughout the open unit disc.
+* {forward}`TauCeti.logDeriv_deriv_schwarzChristoffelDiscPrimitive` -- the Schwarz--Christoffel
+  differential equation on the disc.
+* {forward}`TauCeti.eqOn_schwarzChristoffelDiscPrimitive` -- the derivative and normalization
+  characterize the primitive on the disc.
+* {forward}`TauCeti.eqOn_schwarzChristoffelPrimitive_comp_I_mul_one_add_div_one_sub_with_infty` --
   unrestricted Cayley transport with the additional prevertex at infinity.
-* `TauCeti.exists_bijOn_const_mul_schwarzChristoffelDiscPrimitive_add_with_infty_of_bijOn` --
-  unrestricted transport of a bijection, its finite boundary limits, and divergence at infinity.
+* {forward}`TauCeti.exists_bijOn_const_mul_schwarzChristoffelDiscPrimitive_add_with_infty_of_bijOn`
+  -- unrestricted transport of a bijection, its finite boundary limits, and divergence at infinity.
 
 ## References
 
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
 -/
 
 public section
@@ -74,10 +78,10 @@ open UpperHalfPlane (upperHalfPlaneSet isOpen_upperHalfPlaneSet)
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The **disc Schwarz--Christoffel integrand** with prevertices `w i` on the unit circle and
-turning exponents `e i`, namely `∏ i, (1 - ζ / w i) ^ e i` with principal powers.  For a polygon
-with interior angle `α i` at the vertex corresponding to `w i`, the classical choice is
-`e i = α i / π - 1`; the definition itself imposes no condition on the exponents. -/
+/-- The *disc Schwarz--Christoffel integrand* with prevertices $`w(i)` on the unit circle and
+turning exponents $`e(i)`, namely $`\prod_i (1 - \zeta / w(i))^{e(i)}` with principal powers. For a
+polygon with interior angle $`\alpha i` at the vertex corresponding to $`w(i)`, the classical choice
+is $`e i = \alpha i / \pi - 1`; the definition itself imposes no condition on the exponents. -/
 noncomputable def schwarzChristoffelDiscIntegrand (w : ι → Circle) (e : ι → ℝ) (ζ : ℂ) : ℂ :=
   ∏ i, (1 - ζ / w i) ^ (e i : ℂ)
 
@@ -123,7 +127,7 @@ theorem schwarzChristoffelDiscIntegrand_ne_zero (w : ι → Circle) (e : ι → 
     (Or.inl (slitPlane_ne_zero (one_sub_div_mem_slitPlane (w i) hζ)))
 
 /-- The logarithmic derivative of the disc Schwarz--Christoffel integrand is the sum of the simple
-fractions `e i / (ζ - w i)`, whose poles lie on the unit circle. -/
+fractions $`e i / (\zeta - w i)`, whose poles lie on the unit circle. -/
 theorem logDeriv_schwarzChristoffelDiscIntegrand (w : ι → Circle) (e : ι → ℝ) {ζ : ℂ}
     (hζ : ζ ∈ ball (0 : ℂ) 1) :
     logDeriv (schwarzChristoffelDiscIntegrand w e) ζ = ∑ i, (e i : ℂ) / (ζ - w i) := by
@@ -148,10 +152,10 @@ theorem logDeriv_schwarzChristoffelDiscIntegrand (w : ι → Circle) (e : ι →
   · exact fun i _ => .cpow_const (f := fun ξ : ℂ => 1 - ξ / w i) (by fun_prop)
       (one_sub_div_mem_slitPlane (w i) hζ)
 
-/-- The **normalized disc Schwarz--Christoffel primitive**: the integral of
-`schwarzChristoffelDiscIntegrand w e` from the centre `0` of the disc to `ζ`, along a horizontal
-segment followed by a vertical one.  The definition is total on `ℂ`, but its analytic
-interpretation is asserted on the open unit disc. -/
+/-- The *normalized disc Schwarz--Christoffel primitive*: the integral of
+{lean}`schwarzChristoffelDiscIntegrand w e` from the centre $`0` of the disc to {lean}`ζ`, along a
+horizontal segment followed by a vertical one. The definition is total on $`\mathbb{C}`, but its
+analytic interpretation is asserted on the open unit disc. -/
 noncomputable def schwarzChristoffelDiscPrimitive (w : ι → Circle) (e : ι → ℝ) (ζ : ℂ) : ℂ :=
   wedgeIntegral 0 ζ (schwarzChristoffelDiscIntegrand w e)
 
@@ -203,9 +207,9 @@ theorem conformalAt_schwarzChristoffelDiscPrimitive (w : ι → Circle) (e : ι 
     (deriv_schwarzChristoffelDiscPrimitive w e hζ ▸
       schwarzChristoffelDiscIntegrand_ne_zero w e hζ)
 
-/-- **The Schwarz--Christoffel differential equation on the disc.**  Throughout the open unit disc
-the pre-Schwarzian `F'' / F'` of the normalized disc primitive `F` is the sum of simple fractions
-`∑ i, e i / (ζ - w i)`. -/
+/-- *The Schwarz--Christoffel differential equation on the disc.*  Throughout the open unit disc
+the pre-Schwarzian $`F'' / F'` of the normalized disc primitive $`F` is the sum of simple fractions
+{lean}`∑ i, e i / (ζ - w i)`. -/
 theorem logDeriv_deriv_schwarzChristoffelDiscPrimitive (w : ι → Circle) (e : ι → ℝ) {ζ : ℂ}
     (hζ : ζ ∈ ball (0 : ℂ) 1) :
     logDeriv (deriv (schwarzChristoffelDiscPrimitive w e)) ζ = ∑ i, (e i : ℂ) / (ζ - w i) := by
@@ -216,7 +220,7 @@ theorem logDeriv_deriv_schwarzChristoffelDiscPrimitive (w : ι → Circle) (e : 
   rw [(logDeriv_congr_nhds heq).eq_of_nhds, logDeriv_schwarzChristoffelDiscIntegrand w e hζ]
 
 /-- A primitive of the disc Schwarz--Christoffel integrand vanishing at the centre agrees with
-`schwarzChristoffelDiscPrimitive` throughout the open unit disc. -/
+{name}`schwarzChristoffelDiscPrimitive` throughout the open unit disc. -/
 theorem eqOn_schwarzChristoffelDiscPrimitive (w : ι → Circle) (e : ι → ℝ) {g : ℂ → ℂ}
     (hg : ∀ ζ ∈ ball (0 : ℂ) 1, HasDerivAt g (schwarzChristoffelDiscIntegrand w e ζ) ζ)
     (hg₀ : g 0 = 0) :
@@ -231,7 +235,7 @@ theorem eqOn_schwarzChristoffelDiscPrimitive (w : ι → Circle) (e : ι → ℝ
 /-! ### Comparison with the upper-half-plane form -/
 
 /-- The half-plane primitive in inverse Cayley coordinates differs by an affine map from
-its disc primitive, with the additional exponent `-∑ i, e i - 2` at the prevertex `1`. -/
+its disc primitive, with the additional exponent {lean}`-∑ i, e i - 2` at the prevertex $`1`. -/
 private theorem exists_affine_transport_with_infty
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) {w : Option ι → Circle}
     (hw₀ : w none = 1) (hw : ∀ i, (w (some i) : ℂ) = (a i - I) / (a i + I)) :
@@ -288,11 +292,11 @@ private theorem exists_affine_transport_with_infty
   push_cast
   ring
 
-/-- **Cayley transport with a prevertex at infinity.** For arbitrary real exponents, the
-half-plane primitive in disc coordinates equals the disc primitive with the finite Cayley
-prevertices and an additional prevertex `1` of exponent `-∑ i, e i - 2`, up to explicit affine
-constants. For an unbounded polygon with sector opening `β * π` at infinity, that exponent is
-`-β - 1`. No closing or angle restriction is required for this analytic identity. -/
+/-- *Cayley transport with a prevertex at infinity.* For arbitrary real exponents, the half-plane
+primitive in disc coordinates equals the disc primitive with the finite Cayley prevertices and an
+additional prevertex $`1` of exponent {lean}`-∑ i, e i - 2`, up to explicit affine constants. For an
+unbounded polygon with sector opening $`\beta \cdot \pi` at infinity, that exponent is
+$`-\beta - 1`. No closing or angle restriction is required for this analytic identity. -/
 theorem eqOn_schwarzChristoffelPrimitive_comp_I_mul_one_add_div_one_sub_with_infty
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) :
     EqOn (fun ζ => schwarzChristoffelPrimitive a e z₀ (I * (1 + ζ) / (1 - ζ)))
@@ -325,10 +329,10 @@ theorem eqOn_schwarzChristoffelPrimitive_comp_I_mul_one_add_div_one_sub_with_inf
     simpa [mul_comm, mul_left_comm, mul_assoc] using hderivEq.symm
   simpa only [hKexpr, hD] using hKD
 
-/-- **Disc transport including the point at infinity.** A half-plane Schwarz--Christoffel
-bijection gives a disc Schwarz--Christoffel bijection after adding the prevertex `1` with
-exponent `-∑ i, e i - 2`. Finite boundary limits pass to their Cayley prevertices, and divergence
-at infinity passes to divergence at `1`. -/
+/-- *Disc transport including the point at infinity.* A half-plane Schwarz--Christoffel bijection
+gives a disc Schwarz--Christoffel bijection after adding the prevertex $`1` with exponent
+{lean}`-∑ i, e i - 2`. Finite boundary limits pass to their Cayley prevertices, and divergence at
+infinity passes to divergence at $`1`. -/
 theorem exists_bijOn_const_mul_schwarzChristoffelDiscPrimitive_add_with_infty_of_bijOn
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) {U : Set ℂ} {A B : ℂ}
     (hAB : BijOn (fun z => A * schwarzChristoffelPrimitive a e z₀ z + B) upperHalfPlaneSet U) :

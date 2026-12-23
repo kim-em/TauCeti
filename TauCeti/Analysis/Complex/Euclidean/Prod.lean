@@ -7,24 +7,28 @@ module
 
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex numbers and Euclidean products
 
-`Complex.equivRealProdL2` identifies a complex number with its real and imaginary coordinates
-in the `L²` product `WithLp 2 (ℝ × ℝ)` of two real lines, preserving the Euclidean norm and
-hence the inner product.
+{forward}`Complex.equivRealProdL2` identifies a complex number with its real and imaginary
+coordinates in the $`L^2` product {lean}`WithLp 2 (ℝ × ℝ)` of two real lines, preserving the
+Euclidean norm and hence the inner product.
 
-`TauCeti.complexProdRealLinearIsometryEquiv` identifies the `L²` product `WithLp 2 (ℂ × ℝ)`
-with `EuclideanSpace ℝ (Fin 3)` via `(u, t) ↦ (Re u, Im u, t)`.
+{forward}`TauCeti.complexProdRealLinearIsometryEquiv` identifies the $`L^2` product
+{lean}`WithLp 2 (ℂ × ℝ)` with {lean}`EuclideanSpace ℝ (Fin 3)` via
+$`(u, t) \mapsto (\operatorname{Re} u, \operatorname{Im} u, t)`.
 -/
 
 public section
 
 namespace Complex
 
-/-- The complex plane as the Euclidean product: the real-linear isometry `z ↦ (re z, im z)` from
-`ℂ` to the `L²` product `WithLp 2 (ℝ × ℝ)`. -/
+/-- The complex plane as the Euclidean product: the real-linear isometry $`z \mapsto (re z, im z)`
+from $`\mathbb{C}` to the $`L^2` product {lean}`WithLp 2 (ℝ × ℝ)`. -/
 noncomputable def equivRealProdL2 : ℂ ≃ₗᵢ[ℝ] WithLp 2 (ℝ × ℝ) where
   toLinearEquiv := equivRealProdLm.trans (WithLp.linearEquiv 2 ℝ (ℝ × ℝ)).symm
   norm_map' z := by
@@ -34,7 +38,7 @@ noncomputable def equivRealProdL2 : ℂ ≃ₗᵢ[ℝ] WithLp 2 (ℝ × ℝ) whe
 @[simp]
 theorem equivRealProdL2_apply (z : ℂ) : equivRealProdL2 z = WithLp.toLp 2 (z.re, z.im) := (rfl)
 
-/-- The inverse coordinate isometry sends `(x, y)` to `x + iy`. -/
+/-- The inverse coordinate isometry sends $`(x, y)` to $`x + iy`. -/
 @[simp]
 theorem equivRealProdL2_symm_apply (p : WithLp 2 (ℝ × ℝ)) :
     equivRealProdL2.symm p = (p.fst : ℂ) + p.snd * I := by
@@ -46,7 +50,8 @@ end Complex
 
 namespace TauCeti
 
-/-- The linear isometry `WithLp 2 (ℂ × ℝ) ≃ₗᵢ[ℝ] ℝ³` sending `(u, t)` to `(Re u, Im u, t)`. -/
+/-- The linear isometry from {lean}`WithLp 2 (ℂ × ℝ)` to $`\mathbb{R}^3` sending $`(u, t)` to
+$`(\operatorname{Re} u, \operatorname{Im} u, t)`. -/
 noncomputable def complexProdRealLinearIsometryEquiv :
     WithLp 2 (ℂ × ℝ) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3) where
   toFun x := !₂[x.fst.re, x.fst.im, x.snd]
@@ -72,14 +77,15 @@ noncomputable def complexProdRealLinearIsometryEquiv :
       Matrix.tail_cons, Real.norm_eq_abs, sq_abs]
     ring
 
-/-- `TauCeti.complexProdRealLinearIsometryEquiv` sends `(u, t)` to `(Re u, Im u, t)`. -/
+/-- {name}`TauCeti.complexProdRealLinearIsometryEquiv` sends $`(u, t)` to
+$`(\operatorname{Re} u, \operatorname{Im} u, t)`. -/
 @[simp]
 theorem complexProdRealLinearIsometryEquiv_apply (x : WithLp 2 (ℂ × ℝ)) :
     complexProdRealLinearIsometryEquiv x = !₂[x.fst.re, x.fst.im, x.snd] :=
   (rfl)
 
-/-- The inverse of `TauCeti.complexProdRealLinearIsometryEquiv` sends `(x₀, x₁, x₂)` to
-`(x₀ + i x₁, x₂)`. -/
+/-- The inverse of {name}`TauCeti.complexProdRealLinearIsometryEquiv` sends $`(x_0, x_1, x_2)` to
+$`(x_0 + i x_1, x_2)`. -/
 @[simp]
 theorem complexProdRealLinearIsometryEquiv_symm_apply (y : EuclideanSpace ℝ (Fin 3)) :
     complexProdRealLinearIsometryEquiv.symm y = WithLp.toLp 2 (⟨y 0, y 1⟩, y 2) :=

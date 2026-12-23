@@ -11,19 +11,24 @@ import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import TauCeti.Analysis.Complex.Taylor.CauchyEstimate
 import TauCeti.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic charts reducing a family of quadratic forms
 
-`TauCeti.exists_bounded_analytic_quadratic_chart`: an analytic family `B x` of complex symmetric
-matrices on a ball in `ℂⁿ`, bounded by `M` and with `B 0` in a compact set of nonsingular
-matrices, admits an analytic chart `f` with `f 0 = 0` and `Df 0 = id`, bounded on a ball of
-uniform radius, such that `(B x) (x, x) = (B 0) (f x, f x)`. The chart is
-`f x = sqrtNearOne ((B 0)⁻¹ * B x) *ᵥ x`, which reduces the form by the square-root congruence
-`TauCeti.transpose_sqrtNearOne_mul_mul_sqrtNearOne`, and the uniform radius comes from the Cauchy
-estimates for `B`. Applied to the Taylor matrix of a
-holomorphic function (`TauCeti.exists_bounded_analytic_taylor_matrix`), this is a holomorphic Morse
-lemma with uniform bounds.
+{forward}`TauCeti.exists_bounded_analytic_quadratic_chart`: an analytic family $`B(x)` of complex
+symmetric matrices on a ball in $`\mathbb{C}^n`, bounded by $`M` and with $`B(0)` in a compact set
+of nonsingular matrices, admits an analytic chart $`f` with $`f(0) = 0` and
+$`Df(0) = \operatorname{id}`, bounded on a ball of uniform radius, such that
+$`B(x)(x, x) = B(0)(f(x), f(x))`. The chart is
+$`f(x) = \operatorname{sqrtNearOne}(B(0)^{-1} B(x)) \, x` (with {name}`TauCeti.sqrtNearOne`), which
+reduces the form by the square-root congruence
+{name}`TauCeti.transpose_sqrtNearOne_mul_mul_sqrtNearOne`, and the uniform radius comes from the
+Cauchy estimates for $`B`. Applied to the Taylor matrix of a holomorphic function
+({name (scope := "TauCeti.Analysis.Complex.Taylor.AveragedHessian")}`TauCeti.exists_bounded_analytic_taylor_matrix`),
+this is a holomorphic Morse lemma with uniform bounds.
 -/
 
 public section

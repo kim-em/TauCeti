@@ -12,6 +12,9 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Parabo
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Tessellation
 import TauCeti.Analysis.Complex.Fuchsian.Polygon.CuspDatum
 import TauCeti.Topology.Algebra.ConstMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactifying a quotient with a cuspidal fundamental polygon
@@ -21,42 +24,45 @@ representatives for the complement of arbitrary cusp neighbourhoods, provided it
 meets every orbit. The cusp data defining those neighbourhoods need not use the polygon's
 vertices as representatives, nor agree with the scalings chosen at those vertices.
 
-If there are finitely many cusp orbits, these compact representatives imply compactness of
-the cusp compactification. In particular, this applies to a cofinite group with such a polygon.
-The polygon need only meet every orbit: neither uniqueness of representatives nor a
-side pairing is needed for this compactness argument. Existence of such a polygon for an
-arbitrary cofinite group, and hence compactness, is proved separately from its Dirichlet domain
-(`Subgroup.IsCofinite.compactSpace_compactifiedQuotient`).
+If there are finitely many cusp orbits, these compact representatives imply compactness of the cusp
+compactification. In particular, this applies to a cofinite group with such a polygon. The polygon
+need only meet every orbit: neither uniqueness of representatives nor a side pairing is needed for
+this compactness argument. Existence of such a polygon for an arbitrary cofinite group, and hence
+compactness, is proved separately from its Dirichlet domain
+({name (scope := "TauCeti.Analysis.Complex.Fuchsian.DirichletDomain.Cofinite")}`TauCeti.Subgroup.IsCofinite.compactSpace_compactifiedQuotient`).
 
-A side-paired polygon whose translates under a group `Γ` containing the side-pairing maps form a
-locally finite family satisfies these hypotheses. Its translates cover `ℍ`, and each ideal vertex
-is fixed by its cycle transformation, which is parabolic. Conversely, every cusp point of `Γ` is
-`Γ`-equivalent to an ideal vertex, so `Γ` has finitely many cusp orbits and its compactified
-quotient is compact. Disjointness of the translated interiors is not needed for any of this.
+A side-paired polygon whose translates under a group $`\Gamma` containing the side-pairing maps form
+a locally finite family satisfies these hypotheses. Its translates cover $`\mathbb{H}`, and each
+ideal vertex is fixed by its cycle transformation, which is parabolic. Conversely, every cusp point
+of $`\Gamma` is $`\Gamma`-equivalent to an ideal vertex, so $`\Gamma` has finitely many cusp orbits
+and its compactified quotient is compact. Disjointness of the translated interiors is not needed for
+any of this.
 
 ## Main results
 
-* `ConvexPolygon.exists_cuspDatum_isCompact_carrier_diff_iUnion_horodisc`: a cuspidal polygon
-  minus horodiscs at its ideal vertices is compact.
-* `ConvexPolygon.exists_isCompact_cover_quotient_horodiscs`: compact representatives outside
-  an arbitrary family of cusp horodiscs.
-* `ConvexPolygon.compactSpace_compactifiedQuotient`: compactness with finitely many cusp orbits.
-* `ConvexPolygon.isCompact_compl_iUnion_image_horodisc`: compactness of the truncated
-  coarse quotient.
-* `ConvexPolygon.SidePairing.isCuspPoint_of_vertex_eq_inr`: the ideal vertices of a locally
-  finite side-paired polygon are cusp points.
-* `ConvexPolygon.SidePairing.exists_vertex_eq_inr_smul_of_isCuspPoint`: every cusp point is
-  equivalent to an ideal vertex.
-* `ConvexPolygon.SidePairing.finite_cuspOrbit`,
-  `ConvexPolygon.SidePairing.compactSpace_compactifiedQuotient`: finitely many cusp orbits, and
-  a compact compactified quotient.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.exists_cuspDatum_isCompact_carrier_diff_iUnion_horodisc)}`ConvexPolygon.exists_cuspDatum_isCompact_carrier_diff_iUnion_horodisc`:
+  a cuspidal polygon minus horodiscs at its ideal vertices is compact.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.exists_isCompact_cover_quotient_horodiscs)}`ConvexPolygon.exists_isCompact_cover_quotient_horodiscs`:
+  compact representatives outside an arbitrary family of cusp horodiscs.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.compactSpace_compactifiedQuotient)}`ConvexPolygon.compactSpace_compactifiedQuotient`:
+  compactness with finitely many cusp orbits.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.isCompact_compl_iUnion_image_horodisc)}`ConvexPolygon.isCompact_compl_iUnion_image_horodisc`:
+  compactness of the truncated coarse quotient.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.isCuspPoint_of_vertex_eq_inr)}`ConvexPolygon.SidePairing.isCuspPoint_of_vertex_eq_inr`:
+  the ideal vertices of a locally finite side-paired polygon are cusp points.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.exists_vertex_eq_inr_smul_of_isCuspPoint)}`ConvexPolygon.SidePairing.exists_vertex_eq_inr_smul_of_isCuspPoint`:
+  every cusp point is equivalent to an ideal vertex.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.finite_cuspOrbit)}`ConvexPolygon.SidePairing.finite_cuspOrbit`,
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.compactSpace_compactifiedQuotient)}`ConvexPolygon.SidePairing.compactSpace_compactifiedQuotient`:
+  finitely many cusp orbits, and a compact compactified quotient.
 
 ## References
 
-Katok, *Fuchsian Groups*, §4.2; Beardon, *The Geometry of Discrete Groups*, Chapter 9;
-Diamond–Shurman, *A First Course in Modular Forms*, §2.4.
-The geometric input is `ConvexPolygon.isCompact_carrier_diff_iUnion`, and the topological
-input is `Subgroup.CompactifiedQuotient.compactSpace_of_compact_truncations`.
+Katok, _Fuchsian Groups_, §4.2; Beardon, _The Geometry of Discrete Groups_, Chapter 9;
+Diamond–Shurman, _A First Course in Modular Forms_, §2.4. The geometric input is
+{name (full := TauCeti.UpperHalfPlane.ConvexPolygon.isCompact_carrier_diff_iUnion)}`ConvexPolygon.isCompact_carrier_diff_iUnion`,
+and the topological input is
+{name}`Subgroup.CompactifiedQuotient.compactSpace_of_compact_truncations`.
 -/
 
 public section
@@ -73,9 +79,9 @@ section Discrete
 
 variable [DiscreteTopology Γ]
 
-/-- **Truncating a cuspidal polygon at its ideal vertices.** If every ideal vertex of a convex
-polygon is a cusp point of `Γ`, then the ideal vertices carry cusp data based at them such that
-the polygon minus horodiscs at these data, of arbitrary heights, is compact. -/
+/-- *Truncating a cuspidal polygon at its ideal vertices.* If every ideal vertex of a convex polygon
+is a cusp point of {lean}`Γ`, then the ideal vertices carry cusp data based at them such that the
+polygon minus horodiscs at these data, of arbitrary heights, is compact. -/
 theorem exists_cuspDatum_isCompact_carrier_diff_iUnion_horodisc
     (hcusp : ∀ i c, P.vertex i = .inr c → Γ.IsCuspPoint c) :
     ∃ E : {i : Fin n // (P.vertex i).isRight} → Γ.CuspDatum,
@@ -156,10 +162,11 @@ namespace SidePairing
 
 variable {P} (σ : P.SidePairing)
 
-/-- **Ideal vertices of a locally finite side-paired polygon are cusp points.** If a subgroup `Γ`
-of `PSL(2, ℝ)` contains the cycle transformation at the ideal vertex `vertex j` and its translates
-of `P` form a locally finite family, then `vertex j` is fixed by a parabolic element of `Γ`, namely
-this cycle transformation. -/
+/-- *Ideal vertices of a locally finite side-paired polygon are cusp points.* If a subgroup
+{lean}`Γ` of $`\operatorname{PSL}(2, \mathbb{R})` contains the cycle transformation at the ideal
+vertex $`\operatorname{vertex}(j)` and its translates of {lean}`P` form a locally finite family,
+then $`\operatorname{vertex}(j)` is fixed by a parabolic element of {lean}`Γ`, namely this cycle
+transformation. -/
 theorem isCuspPoint_of_vertex_eq_inr {j : Fin n} {ξ : OnePoint ℝ} (hj : P.vertex j = .inr ξ)
     (hcycle : σ.cycleMap j ∈ Γ) (hlf : LocallyFinite fun γ : Γ ↦ (γ : PSL(2, ℝ)) • P.carrier) :
     Γ.IsCuspPoint ξ :=
@@ -167,10 +174,11 @@ theorem isCuspPoint_of_vertex_eq_inr {j : Fin n} {ξ : OnePoint ℝ} (hj : P.ver
     ⟨⟨σ.cycleMap j, hcycle⟩, σ.cycleMap_smul_eq_self_of_vertex_eq_inr hj,
       σ.isParabolic_cycleMap_of_locallyFinite hj hcycle hlf⟩
 
-/-- **Every cusp of a locally finite side-paired polygon is equivalent to an ideal vertex.** If a
-subgroup `Γ` of `PSL(2, ℝ)` contains every side-pairing map and its translates of `P` form a
-locally finite family, then every cusp point of `Γ` is carried to an ideal vertex of `P` by an
-element of `Γ`. Disjointness of the translated interiors is not needed. -/
+/-- *Every cusp of a locally finite side-paired polygon is equivalent to an ideal vertex.* If a
+subgroup {lean}`Γ` of $`\operatorname{PSL}(2, \mathbb{R})` contains every side-pairing map and its
+translates of {lean}`P` form a locally finite family, then every cusp point of {lean}`Γ` is carried
+to an ideal vertex of {lean}`P` by an element of {lean}`Γ`. Disjointness of the translated interiors
+is not needed. -/
 theorem exists_vertex_eq_inr_smul_of_isCuspPoint (hmap : ∀ i, σ.map i ∈ Γ)
     (hlf : LocallyFinite fun γ : Γ ↦ (γ : PSL(2, ℝ)) • P.carrier)
     {c : OnePoint ℝ} (hc : Γ.IsCuspPoint c) : ∃ γ : Γ, ∃ j, P.vertex j = .inr (γ • c) := by
@@ -216,9 +224,9 @@ theorem exists_vertex_eq_inr_smul_of_isCuspPoint (hmap : ∀ i, σ.map i ∈ Γ)
       mem_image_of_mem _ (hsub ((mem_horodisc D).mpr hz)))
   cases hp
 
-/-- **A locally finite side-paired polygon has finitely many cusp orbits.** If a subgroup `Γ` of
-`PSL(2, ℝ)` contains every side-pairing map and its translates of `P` form a locally finite
-family, then `Γ` has finitely many cusp orbits. -/
+/-- *A locally finite side-paired polygon has finitely many cusp orbits.* If a subgroup {lean}`Γ` of
+$`\operatorname{PSL}(2, \mathbb{R})` contains every side-pairing map and its translates of {lean}`P`
+form a locally finite family, then {lean}`Γ` has finitely many cusp orbits. -/
 theorem finite_cuspOrbit (hmap : ∀ i, σ.map i ∈ Γ)
     (hlf : LocallyFinite fun γ : Γ ↦ (γ : PSL(2, ℝ)) • P.carrier) : Finite Γ.CuspOrbit := by
   have hex (C : Γ.CuspOrbit) : ∃ j : Fin n, ∃ γ : Γ, ∃ c : Γ.cuspPoints,
@@ -235,9 +243,10 @@ theorem finite_cuspOrbit (hmap : ∀ i, σ.map i ∈ Γ)
   rw [← hC C, ← hC C', Subgroup.cuspOrbitMk_eq_iff, mem_orbit_iff]
   exact ⟨(γ C)⁻¹ * γ C', by rw [mul_smul, ← h', inv_smul_smul]⟩
 
-/-- **A locally finite side-paired polygon gives a compact compactified quotient.** If a subgroup
-`Γ` of `PSL(2, ℝ)` contains every side-pairing map and its translates of `P` form a locally finite
-family, then the quotient `Γ \ ℍ` with its cusp orbits adjoined is compact. -/
+/-- *A locally finite side-paired polygon gives a compact compactified quotient.* If a subgroup
+{lean}`Γ` of $`\operatorname{PSL}(2, \mathbb{R})` contains every side-pairing map and its translates
+of {lean}`P` form a locally finite family, then the quotient $`\Gamma \backslash \mathbb{H}` with
+its cusp orbits adjoined is compact. -/
 theorem compactSpace_compactifiedQuotient [DiscreteTopology Γ] (hmap : ∀ i, σ.map i ∈ Γ)
     (hlf : LocallyFinite fun γ : Γ ↦ (γ : PSL(2, ℝ)) • P.carrier) :
     CompactSpace Γ.CompactifiedQuotient := by

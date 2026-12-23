@@ -9,36 +9,39 @@ public import TauCeti.Analysis.Complex.Conformal.Jordan.TwoPointNormalization
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Uniqueness
 import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Infinity.Power
 import TauCeti.Analysis.Complex.UpperHalfPlane.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of Schwarz--Christoffel representations with a vertex at infinity
 
-An unbounded polygonal Jordan domain `U` with one vertex at infinity is the image of the upper
-half-plane under an affine image `A * F + B` of a normalized Schwarz--Christoffel primitive `F`,
-with the prevertex `a i` going to the vertex `v i` and the point at infinity of the half-plane
-going to the vertex at infinity; this is
-`TauCeti.exists_bijOn_const_mul_schwarzChristoffelPrimitive_add_of_isJordanCurve_insert_infty`
-and its half-strip variants. The total turning exponent of such a representation is at least `-1`,
-which is what makes `A * F + B` tend to infinity at infinity.
+An unbounded polygonal Jordan domain $`U` with one vertex at infinity is the image of the upper
+half-plane under an affine image $`A \cdot F + B` of a normalized Schwarz--Christoffel primitive
+$`F`, with the prevertex $`a_i` going to the vertex $`v_i` and the point at infinity of the
+half-plane going to the vertex at infinity; this is
+{name (scope := "TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.JordanPolygon")}`TauCeti.exists_bijOn_const_mul_schwarzChristoffelPrimitive_add_of_isJordanCurve_insert_infty`
+and its half-strip variants. The total turning exponent of such a representation is at least $`-1`,
+which is what makes $`A \cdot F + B` tend to infinity at infinity.
 
 Since the point at infinity is a prevertex shared by all such representations, two finite
 prevertices suffice to pin the representation down, where a bounded polygon needs three
-(`TauCeti.param_eq_of_bijOn_schwarzChristoffelPrimitive`). If two representations with the same
-vertices share two distinct prevertices, they share all prevertices, all exponents, and the
+({name}`TauCeti.param_eq_of_bijOn_schwarzChristoffelPrimitive`). If two representations with the
+same vertices share two distinct prevertices, they share all prevertices, all exponents, and the
 multiplicative constant, and the additive constants differ only by the change of base point.
 
 ## Main results
 
-* `TauCeti.eq_and_eqOn_of_bijOn_schwarzChristoffelPrimitive_of_isJordanCurve_insert_infty` --
-  two representations of an unbounded Jordan domain sharing two prevertices share all of them and
+* {forward}`TauCeti.eq_and_eqOn_of_bijOn_schwarzChristoffelPrimitive_of_isJordanCurve_insert_infty`
+  -- two representations of an unbounded Jordan domain sharing two prevertices share all of them and
   coincide on the upper half-plane.
-* `TauCeti.param_eq_of_bijOn_schwarzChristoffelPrimitive_of_isJordanCurve_insert_infty` -- such
-  representations have the same prevertices, exponents and constants.
+* {forward}`TauCeti.param_eq_of_bijOn_schwarzChristoffelPrimitive_of_isJordanCurve_insert_infty` --
+  such representations have the same prevertices, exponents and constants.
 
 ## References
 
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
 -/
 
 public section
@@ -51,7 +54,7 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- If the total exponent is at least `-1`, an affine image of the Schwarz--Christoffel primitive
+/-- If the total exponent is at least $`-1`, an affine image of the Schwarz--Christoffel primitive
 with nonzero multiplicative constant tends to infinity at infinity. -/
 private theorem tendsto_const_mul_schwarzChristoffelPrimitive_add_cobounded (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) (hsum : -1 ≤ ∑ i, e i) {A : ℂ} (hA : A ≠ 0) (B : ℂ) :
@@ -60,13 +63,14 @@ private theorem tendsto_const_mul_schwarzChristoffelPrimitive_add_cobounded (a e
   (tendsto_add_const_cobounded B).comp ((tendsto_mul_left_cobounded hA).comp
     (tendsto_schwarzChristoffelPrimitive_atInfinity_cobounded_of_neg_one_le_sum a e z₀ hsum))
 
-/-- **Two prevertices determine a Schwarz--Christoffel representation with a vertex at
-infinity.** Let `A * F + B` and `A' * F' + B'` be affine images of normalized Schwarz--Christoffel
-primitives whose total exponents at each prevertex are greater than `-1` and whose total exponents
-are at least `-1`. Suppose both map the upper half-plane bijectively onto the same domain `U`, whose
-frontier together with the point at infinity is a Jordan curve of the Riemann sphere. Suppose also
-that they send each prevertex to the same vertex. If `a` and `a'` agree at two distinct
-prevertices, then `a' = a` and the two maps coincide on the upper half-plane. -/
+/-- *Two prevertices determine a Schwarz--Christoffel representation with a vertex at infinity.* Let
+$`A \cdot F + B` and $`A' \cdot F' + B'` be affine images of normalized Schwarz--Christoffel
+primitives whose total exponents at each prevertex are greater than $`-1` and whose total exponents
+are at least $`-1`. Suppose both map the upper half-plane bijectively onto the same domain
+{lean}`U`, whose frontier together with the point at infinity is a Jordan curve of the Riemann
+sphere. Suppose also that they send each prevertex to the same vertex. If {lean}`a` and {lean}`a'`
+agree at two distinct prevertices, then $`a' = a` and the two maps coincide on the upper half-plane.
+-/
 theorem eq_and_eqOn_of_bijOn_schwarzChristoffelPrimitive_of_isJordanCurve_insert_infty
     {U : Set ℂ} (hUJ : IsJordanCurve (insert ∞ (((↑) : ℂ → OnePoint ℂ) '' frontier U)))
     {a e a' e' : ι → ℝ}
@@ -98,14 +102,14 @@ theorem eq_and_eqOn_of_bijOn_schwarzChristoffelPrimitive_of_isJordanCurve_insert
     (ht' m) ?_
   exact (ht m).congr' (eventually_nhdsWithin_of_forall fun z hz => (heq hz).symm)
 
-/-- **Uniqueness of the Schwarz--Christoffel parameters with a vertex at infinity.** Let
-`A * F + B` and `A' * F' + B'` be affine images of normalized Schwarz--Christoffel primitives, for
-`(a, e, z₀)` and `(a', e', z₀')`, whose total exponents at each prevertex are greater than `-1`
-and whose total exponents are at least `-1`. Suppose both map the upper half-plane bijectively onto
-the same domain, whose frontier together with the point at infinity is a Jordan curve of the
-Riemann sphere, and send each prevertex to the same vertex. If the prevertices `a i` are distinct
-and `a'` agrees with `a` at two of them, then `a' = a`, `e' = e`, `A' = A` and
-`B' = A * F z₀' + B`, which is `B` when `z₀' = z₀`. -/
+/-- *Uniqueness of the Schwarz--Christoffel parameters with a vertex at infinity.* Let
+$`A \cdot F + B` and $`A' \cdot F' + B'` be affine images of normalized Schwarz--Christoffel
+primitives, for $`(a, e, z_0)` and $`(a', e', z_0')`, whose total exponents at each prevertex are
+greater than $`-1` and whose total exponents are at least $`-1`. Suppose both map the upper
+half-plane bijectively onto the same domain, whose frontier together with the point at infinity is a
+Jordan curve of the Riemann sphere, and send each prevertex to the same vertex. If the prevertices
+{lean}`a i` are distinct and {lean}`a'` agrees with {lean}`a` at two of them, then $`a' = a`,
+$`e' = e`, $`A' = A` and $`B' = A \cdot F(z_0)' + B`, which is {lean}`B` when $`z_0' = z_0`. -/
 theorem param_eq_of_bijOn_schwarzChristoffelPrimitive_of_isJordanCurve_insert_infty
     {U : Set ℂ} (hUJ : IsJordanCurve (insert ∞ (((↑) : ℂ → OnePoint ℂ) '' frontier U)))
     {a e a' e' : ι → ℝ}

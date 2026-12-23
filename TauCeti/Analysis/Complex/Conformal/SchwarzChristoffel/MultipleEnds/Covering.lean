@@ -9,10 +9,12 @@ public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.SphericalExt
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Covering
 import TauCeti.Topology.Homotopy.Covering
 
+set_option doc.verso true
+
 /-!
 # Schwarz--Christoffel coverings with several ends
 
-If every finite prevertex has total exponent at least `-1`, the Schwarz--Christoffel
+If every finite prevertex has total exponent at least $`-1`, the Schwarz--Christoffel
 primitive has a continuous extension to the compactified closed upper half-plane.
 Logarithmic prevertices map to infinity; they need not be distinct as sphere-valued
 boundary points. Compactness of this extension makes the primitive proper over the
@@ -25,9 +27,9 @@ the total exponent, or assert that the image avoids its boundary values automati
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
-* O. Forster, *Lectures on Riemann Surfaces*, Section 4.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
+* O. Forster, _Lectures on Riemann Surfaces_, Section 4.
 -/
 
 public section
@@ -173,7 +175,7 @@ theorem image_schwarzChristoffelPrimitive_eq_of_subset_of_neg_one_le_prevertex_s
   have himage := hw'.resolve_right (disjoint_left.mp hWB (mem_image_of_mem _ hw.2))
   simpa using himage
 
-/-- **Univalence criterion with multiple logarithmic ends.** If the image lies in a simply
+/-- *Univalence criterion with multiple logarithmic ends.* If the image lies in a simply
 connected region avoiding the finite spherical boundary values, the Schwarz--Christoffel
 primitive maps the upper half-plane bijectively onto that region. Boundary injectivity is
 not assumed. -/

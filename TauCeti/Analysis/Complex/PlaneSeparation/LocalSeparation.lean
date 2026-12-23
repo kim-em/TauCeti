@@ -11,6 +11,9 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.Complex.LocalLine
 import TauCeti.Analysis.Complex.PlaneSeparation.Inside
 import TauCeti.Analysis.Contour.Winding.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complementary components at a straight point of a Jordan curve
@@ -20,28 +23,28 @@ agrees with its supporting line. This supplies the local line hypothesis for pol
 
 Points on opposite sides of a straight piece of a Jordan curve lie in different components of the
 complement by the segment-crossing theorem
-`TauCeti.Contour.notMem_connectedComponentIn_compl_of_isPreconnected_sdiff_singleton`. Since the
-inside of a Jordan curve is a single complementary component
-(`TauCeti.IsJordanCurve.filledHull_sdiff_eq_connectedComponentIn`), exactly one of the two sides
-lies inside the curve. This identifies the inside of a simple polygon from the side of any one of
-its edges, without a convexity assumption.
+{name}`TauCeti.Contour.notMem_connectedComponentIn_compl_of_isPreconnected_sdiff_singleton`. Since
+the inside of a Jordan curve is a single complementary component
+({name}`TauCeti.IsJordanCurve.filledHull_sdiff_eq_connectedComponentIn`), exactly one of the two
+sides lies inside the curve. This identifies the inside of a simple polygon from the side of any one
+of its edges, without a convexity assumption.
 
 ## Main results
 
-* `TauCeti.exists_ball_openSegment_eq_line` -- near an interior point, a segment agrees with its
-  supporting line.
-* `TauCeti.IsJordanCurve.notMem_connectedComponentIn_of_locally_eq_line` -- points on opposite
-  sides of a straight piece lie in different complementary components.
-* `TauCeti.mem_connectedComponentIn_of_locally_subset_line_of_im_pos` -- points on the same local
-  side of a line lie in the same complementary component.
-* `TauCeti.IsJordanCurve.mem_filledHull_iff_notMem_filledHull_of_locally_eq_line` -- exactly one
-  of the two sides lies inside the curve.
+* {forward}`TauCeti.exists_ball_openSegment_eq_line` -- near an interior point, a segment agrees
+  with its supporting line.
+* {forward}`TauCeti.IsJordanCurve.notMem_connectedComponentIn_of_locally_eq_line` -- points on
+  opposite sides of a straight piece lie in different complementary components.
+* {forward}`TauCeti.mem_connectedComponentIn_of_locally_subset_line_of_im_pos` -- points on the same
+  local side of a line lie in the same complementary component.
+* {forward}`TauCeti.IsJordanCurve.mem_filledHull_iff_notMem_filledHull_of_locally_eq_line` --
+  exactly one of the two sides lies inside the curve.
 
 ## References
 
-* K. Borsuk, *Über Schnitte der euklidischen Räume*, Math. Ann. **106** (1932), 239–248.
-* J. R. Munkres, *Topology*, Sections 61--63.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* K. Borsuk, _Über Schnitte der euklidischen Räume_, Math. Ann. *106* (1932), 239–248.
+* J. R. Munkres, _Topology_, Sections 61--63.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section
@@ -52,7 +55,7 @@ namespace TauCeti
 
 /-- Near an interior point of a nondegenerate complex line segment, the segment agrees with
 its supporting real line. The line is expressed in the coordinate obtained by dividing by
-`b - a`. -/
+$`b - a`. -/
 theorem exists_ball_openSegment_eq_line {a b w : ℂ}
     (hab : a ≠ b) (hw : w ∈ openSegment ℝ a b) :
     ∃ r > 0, ∀ z ∈ ball w r,
@@ -106,15 +109,16 @@ theorem exists_ball_openSegment_eq_line {a b w : ℂ}
 
 /-! ### A straight piece of a Jordan curve separates its two sides -/
 
-/-- A point whose coordinate `v * (z - p)` is shorter than `r * ‖v‖` lies in `ball p r`. -/
+/-- A point whose coordinate $`v \cdot (z - p)` is shorter than $`r \cdot \|v\|` lies in
+{lean}`ball p r`. -/
 private theorem mem_ball_of_norm_mul_sub_lt {p v z : ℂ} {r : ℝ}
     (hz : ‖v * (z - p)‖ < r * ‖v‖) : z ∈ ball p r := by
   rw [mem_ball, dist_eq_norm]
   rw [norm_mul, mul_comm] at hz
   exact lt_of_mul_lt_mul_right hz (norm_nonneg v)
 
-/-- Two points of `ball p r` on the same open side of a line through `p` lie in the same
-component of the complement of a curve contained in that line within `ball p r`: the open
+/-- Two points of {lean}`ball p r` on the same open side of a line through {lean}`p` lie in the same
+component of the complement of a curve contained in that line within {lean}`ball p r`: the open
 half-ball between them is convex and misses the curve. -/
 theorem mem_connectedComponentIn_of_locally_subset_line_of_im_pos
     {C : Set ℂ} {p v x y : ℂ} {r : ℝ}
@@ -134,8 +138,8 @@ theorem mem_connectedComponentIn_of_locally_subset_line_of_im_pos
       have hz₂' : 0 < (v * (z - p)).im := hz₂
       exact hz₂'.ne' (hline z hz₁ hzC)) ⟨hy, hy'⟩
 
-/-- For `0 < s < r * ‖v‖`, the point `p + I * s / v` lies in `ball p r`, on the positive side of
-the line `{z | (v * (z - p)).im = 0}`. -/
+/-- For $`0 < s < r \cdot \|v\|`, the point $`p + I \cdot s / v` lies in {lean}`ball p r`, on the
+positive side of the line {lean}`{z | (v * (z - p)).im = 0}`. -/
 private theorem add_I_mul_div_mem_ball {v : ℂ} (hv : v ≠ 0) (p : ℂ) {r s : ℝ} (hs : 0 < s)
     (hsr : s < r * ‖v‖) : p + I * s / v ∈ ball p r ∧ 0 < (v * (p + I * s / v - p)).im := by
   have hζ : v * (p + I * s / v - p) = I * s := by
@@ -145,8 +149,8 @@ private theorem add_I_mul_div_mem_ball {v : ℂ} (hv : v ≠ 0) (p : ℂ) {r s :
   · simpa [abs_of_pos hs] using hsr
   · simpa using hs
 
-/-- For `0 < s < r * ‖v‖`, the point `p - I * s / v` lies in `ball p r`, on the negative side of
-the line `{z | (v * (z - p)).im = 0}`. -/
+/-- For $`0 < s < r \cdot \|v\|`, the point $`p - I \cdot s / v` lies in {lean}`ball p r`, on the
+negative side of the line {lean}`{z | (v * (z - p)).im = 0}`. -/
 private theorem sub_I_mul_div_mem_ball {v : ℂ} (hv : v ≠ 0) (p : ℂ) {r s : ℝ} (hs : 0 < s)
     (hsr : s < r * ‖v‖) : p - I * s / v ∈ ball p r ∧ (v * (p - I * s / v - p)).im < 0 := by
   have hζ : v * (p - I * s / v - p) = -(I * s) := by
@@ -204,9 +208,9 @@ private theorem IsJordanCurve.notMem_model_connectedComponentIn_of_locally_eq_li
     hC.isClosed hzero hseg hpre hleft' hright'
   simpa only [mul_zero, zero_add, hstart, hend] using hsep
 
-/-- **A Jordan curve separates the two sides of a straight piece.** If a Jordan curve `C` agrees
-in `ball p r` with the line `{z | (v * (z - p)).im = 0}`, then two points of that ball on opposite
-sides of the line lie in different components of the complement of `C`. -/
+/-- *A Jordan curve separates the two sides of a straight piece.* If a Jordan curve {lean}`C` agrees
+in {lean}`ball p r` with the line {lean}`{z | (v * (z - p)).im = 0}`, then two points of that ball
+on opposite sides of the line lie in different components of the complement of {lean}`C`. -/
 theorem IsJordanCurve.notMem_connectedComponentIn_of_locally_eq_line {C : Set ℂ}
     (hC : IsJordanCurve C) {p v a b : ℂ} {r : ℝ}
     (hline : ∀ z ∈ ball p r, z ∈ C ↔ (v * (z - p)).im = 0)
@@ -233,10 +237,11 @@ theorem IsJordanCurve.notMem_connectedComponentIn_of_locally_eq_line {C : Set �
   exact (hC.notMem_model_connectedComponentIn_of_locally_eq_line hv hline hs hsr)
     (connectedComponentIn_eq haa₀ ▸ connectedComponentIn_eq hab ▸ hbb₀)
 
-/-- **Exactly one side of a straight piece of a Jordan curve lies inside it.** If a Jordan curve
-`C` agrees in `ball p r` with the line `{z | (v * (z - p)).im = 0}`, and `a`, `b` are points of
-that ball on opposite sides of the line, then exactly one of them lies in the filled hull of `C`,
-that is, in a bounded component of the complement of `C`. -/
+/-- *Exactly one side of a straight piece of a Jordan curve lies inside it.* If a Jordan curve
+{lean}`C` agrees in {lean}`ball p r` with the line {lean}`{z | (v * (z - p)).im = 0}`, and
+{lean}`a`, {lean}`b` are points of that ball on opposite sides of the line, then exactly one of them
+lies in the filled hull of {lean}`C`, that is, in a bounded component of the complement of
+{lean}`C`. -/
 theorem IsJordanCurve.mem_filledHull_iff_notMem_filledHull_of_locally_eq_line {C : Set ℂ}
     (hC : IsJordanCurve C) {p v a b : ℂ} {r : ℝ}
     (hline : ∀ z ∈ ball p r, z ∈ C ↔ (v * (z - p)).im = 0)

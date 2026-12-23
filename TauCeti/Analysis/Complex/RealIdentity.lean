@@ -10,35 +10,40 @@ public import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Complex.Convex
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic functions and their values on the real line
 
-Two holomorphic functions on a preconnected open set `Ω` meeting the real axis—in particular two
-entire functions—with values in a complex normed space that agree frequently in a punctured real
-neighborhood of a real point `t₀ ∈ Ω`—in particular on an open real ray `(a, ∞)` or on the whole
-real line—are equal (`DifferentiableOn.eqOn_of_frequently_ofReal_eq`,
-`Differentiable.eq_of_frequently_ofReal_eq`, `Differentiable.eq_of_ofReal_gt_eq`,
-`Differentiable.eq_of_ofReal_eq`). In particular, if such an `Ω` is also invariant under
-translation by a real `T`, a holomorphic function on `Ω` that is `T`-periodic on the real line is
-`T`-periodic on `Ω` (`DifferentiableOn.apply_add_eq_of_ofReal_add_eq`). Likewise, a holomorphic
-function on `Ω` vanishing on `Ω ∩ ℝ` vanishes identically on `Ω`
-(`DifferentiableOn.eqOn_zero_of_zero_on_real_axis`). This is the identity principle
-`AnalyticOnNhd.eq_of_frequently_eq`, applied at an accumulation point on the real axis. It is the
-uniqueness statement behind analytic continuation of real one-parameter orbits to complex time.
-On the complex slit plane, agreement on the positive real axis likewise determines a
-holomorphic function uniquely (`AnalyticOnNhd.eqOn_slitPlane_of_ofReal_pos_eq`), on the reflected
-slit plane `{z : ℂ | -z ∈ Complex.slitPlane}`, agreement on the cut unit ball
-`{z : ℂ | ‖z‖ < 1 ∧ -z ∈ Complex.slitPlane}` determines a holomorphic function uniquely
-(`AnalyticOnNhd.eqOn_neg_slitPlane_of_eqOn_cut_ball`), and on the complement of the nonpositive
-integers `{w : ℂ | ∀ n : ℕ, w ≠ -(n : ℂ)}`, agreement on the open right half-plane `0 < w.re`
-determines a holomorphic function uniquely (`AnalyticOnNhd.eqOn_forall_ne_neg_natCast_of_re_pos`).
+Two holomorphic functions on a preconnected open set $`\Omega` meeting the real axis—in particular
+two entire functions—with values in a complex normed space that agree frequently in a punctured real
+neighborhood of a real point $`t_0 \in \Omega`—in particular on an open real ray $`(a, \infty)` or
+on the whole real line—are equal ({forward}`DifferentiableOn.eqOn_of_frequently_ofReal_eq`,
+{forward}`Differentiable.eq_of_frequently_ofReal_eq`, {forward}`Differentiable.eq_of_ofReal_gt_eq`,
+{forward}`Differentiable.eq_of_ofReal_eq`). In particular, if such an $`\Omega` is also invariant
+under translation by a real $`T`, a holomorphic function on $`\Omega` that is $`T`-periodic on the
+real line is $`T`-periodic on $`\Omega` ({forward}`DifferentiableOn.apply_add_eq_of_ofReal_add_eq`).
+Likewise, a holomorphic function on $`\Omega` vanishing on $`\Omega \cap \mathbb{R}` vanishes
+identically on $`\Omega` ({forward}`DifferentiableOn.eqOn_zero_of_zero_on_real_axis`). This is the
+identity principle {name}`AnalyticOnNhd.eq_of_frequently_eq`, applied at an accumulation point on
+the real axis. It is the uniqueness statement behind analytic continuation of real one-parameter
+orbits to complex time. On the complex slit plane, agreement on the positive real axis likewise
+determines a holomorphic function uniquely
+({forward}`AnalyticOnNhd.eqOn_slitPlane_of_ofReal_pos_eq`), on the reflected slit plane
+{lean}`{z : ℂ | -z ∈ Complex.slitPlane}`, agreement on the cut unit ball
+{lean}`{z : ℂ | ‖z‖ < 1 ∧ -z ∈ Complex.slitPlane}` determines a holomorphic function uniquely
+({forward}`AnalyticOnNhd.eqOn_neg_slitPlane_of_eqOn_cut_ball`), and on the complement of the
+nonpositive integers {lean}`{w : ℂ | ∀ n : ℕ, w ≠ -(n : ℂ)}`, agreement on the open right half-plane
+{lean}`{w : ℂ | 0 < w.re}` determines a holomorphic function uniquely
+({forward}`AnalyticOnNhd.eqOn_forall_ne_neg_natCast_of_re_pos`).
 
-At a real point, restricting a holomorphic function to the real line yields a real-analytic
-function (`AnalyticAt.comp_ofReal`), and the order of vanishing of a holomorphic function equals
-the order of vanishing of its restriction to the real line
-(`AnalyticAt.analyticOrderAt_comp_ofReal`). This lets the order of a real analytic function be
-read off any holomorphic extension of it.
+At a real point, restricting a holomorphic function to the real line yields a real-analytic function
+({forward}`AnalyticAt.comp_ofReal`), and the order of vanishing of a holomorphic function equals the
+order of vanishing of its restriction to the real line
+({forward}`AnalyticAt.analyticOrderAt_comp_ofReal`). This lets the order of a real analytic function
+be read off any holomorphic extension of it.
 -/
 
 public section
@@ -47,8 +52,9 @@ open Filter Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- Two holomorphic functions on a preconnected open set `Ω` meeting the real axis at `t₀` that
-agree frequently in a punctured real neighborhood of `t₀` agree throughout `Ω`. -/
+/-- Two holomorphic functions on a preconnected open set {lean}`Ω` meeting the real axis at
+{lean}`t₀` that agree frequently in a punctured real neighborhood of {lean}`t₀` agree throughout
+{lean}`Ω`. -/
 theorem DifferentiableOn.eqOn_of_frequently_ofReal_eq {f g : ℂ → E} {Ω : Set ℂ}
     (hf : DifferentiableOn ℂ f Ω) (hg : DifferentiableOn ℂ g Ω)
     (hΩopen : IsOpen Ω) (hΩconn : IsPreconnected Ω) {t₀ : ℝ} (ht₀ : (t₀ : ℂ) ∈ Ω)
@@ -66,9 +72,9 @@ theorem DifferentiableOn.eqOn_of_frequently_ofReal_eq {f g : ℂ → E} {Ω : Se
       hΩconn ht₀ (hreal.frequently (h.mono fun _ ht => congrArg ι ht))
   exact fun z hz => ι.injective (hιfg hz)
 
-/-- If a preconnected open set `Ω` meeting the real axis is invariant under translation by a real
-`T`, then a holomorphic function on `Ω` that is `T`-periodic on the real line is `T`-periodic on
-`Ω`. -/
+/-- If a preconnected open set {lean}`Ω` meeting the real axis is invariant under translation by a
+real {lean}`T`, then a holomorphic function on {lean}`Ω` that is {lean}`T`-periodic on the real line
+is {lean}`T`-periodic on {lean}`Ω`. -/
 theorem DifferentiableOn.apply_add_eq_of_ofReal_add_eq {f : ℂ → E} {Ω : Set ℂ} {T : ℝ}
     (hf : DifferentiableOn ℂ f Ω) (hΩopen : IsOpen Ω) (hΩconn : IsPreconnected Ω)
     (hΩT : ∀ z ∈ Ω, z + T ∈ Ω) {t₀ : ℝ} (ht₀ : (t₀ : ℂ) ∈ Ω)
@@ -76,8 +82,8 @@ theorem DifferentiableOn.apply_add_eq_of_ofReal_add_eq {f : ℂ → E} {Ω : Set
   have hshift : DifferentiableOn ℂ (fun z ↦ f (z + T)) Ω := hf.comp (by fun_prop) hΩT
   exact hshift.eqOn_of_frequently_ofReal_eq hf hΩopen hΩconn ht₀ (Frequently.of_forall hper) hz
 
-/-- A holomorphic function on a preconnected open set `Ω` meeting the real axis at `t₀` that
-vanishes on `Ω ∩ ℝ` vanishes identically on `Ω`. -/
+/-- A holomorphic function on a preconnected open set {lean}`Ω` meeting the real axis at {lean}`t₀`
+that vanishes on $`\Omega \cap \mathbb{R}` vanishes identically on {lean}`Ω`. -/
 theorem DifferentiableOn.eqOn_zero_of_zero_on_real_axis {f : ℂ → E} {Ω : Set ℂ}
     (hf : DifferentiableOn ℂ f Ω) (hΩopen : IsOpen Ω) (hΩconn : IsPreconnected Ω)
     {t₀ : ℝ} (ht₀ : (t₀ : ℂ) ∈ Ω) (hzero : ∀ z ∈ Ω, z.im = 0 → f z = 0) :
@@ -89,15 +95,15 @@ theorem DifferentiableOn.eqOn_zero_of_zero_on_real_axis {f : ℂ → E} {Ω : Se
     exact hzero _ ht (Complex.ofReal_im t)
   exact hev.frequently
 
-/-- Two entire functions agreeing frequently in a punctured real neighborhood of a real point `t₀`
-are equal. -/
+/-- Two entire functions agreeing frequently in a punctured real neighborhood of a real point
+{lean}`t₀` are equal. -/
 theorem Differentiable.eq_of_frequently_ofReal_eq {f g : ℂ → E} (hf : Differentiable ℂ f)
     (hg : Differentiable ℂ g) {t₀ : ℝ} (h : ∃ᶠ t : ℝ in 𝓝[≠] t₀, f t = g t) : f = g :=
   funext fun z =>
     hf.differentiableOn.eqOn_of_frequently_ofReal_eq hg.differentiableOn isOpen_univ
       isPreconnected_univ (Set.mem_univ _) h (Set.mem_univ z)
 
-/-- Two entire functions agreeing on an open real ray `(a, ∞)` are equal. -/
+/-- Two entire functions agreeing on an open real ray $`(a, \infty)` are equal. -/
 theorem Differentiable.eq_of_ofReal_gt_eq {f g : ℂ → E} (hf : Differentiable ℂ f)
     (hg : Differentiable ℂ g) {a : ℝ} (h : ∀ t : ℝ, a < t → f t = g t) : f = g :=
   hf.eq_of_frequently_ofReal_eq hg (t₀ := a + 1)
@@ -123,9 +129,9 @@ theorem AnalyticOnNhd.eqOn_slitPlane_of_ofReal_pos_eq {f g : ℂ → E}
   exact hreal.frequently (eventually_nhdsWithin_of_eventually_nhds
     ((lt_mem_nhds one_pos).mono h)).frequently
 
-/-- Two holomorphic functions on the reflected slit plane `{z : ℂ | -z ∈ Complex.slitPlane}`
-that agree on the cut unit ball `{z : ℂ | ‖z‖ < 1 ∧ -z ∈ Complex.slitPlane}` agree throughout
-`{z : ℂ | -z ∈ Complex.slitPlane}`. -/
+/-- Two holomorphic functions on the reflected slit plane {lean}`{z : ℂ | -z ∈ Complex.slitPlane}`
+that agree on the cut unit ball {lean}`{z : ℂ | ‖z‖ < 1 ∧ -z ∈ Complex.slitPlane}` agree throughout
+{lean}`{z : ℂ | -z ∈ Complex.slitPlane}`. -/
 theorem AnalyticOnNhd.eqOn_neg_slitPlane_of_eqOn_cut_ball {f g : ℂ → E}
     (hf : AnalyticOnNhd ℂ f {z : ℂ | -z ∈ Complex.slitPlane})
     (hg : AnalyticOnNhd ℂ g {z : ℂ | -z ∈ Complex.slitPlane})
@@ -148,8 +154,9 @@ theorem AnalyticOnNhd.eqOn_neg_slitPlane_of_eqOn_cut_ball {f g : ℂ → E}
   exact hf.eqOn_of_preconnected_of_eventuallyEq hg hpre hz₀.2
     (Filter.eventually_of_mem (hopen.mem_nhds hz₀) hEq)
 
-/-- Two holomorphic functions on `ℂ \ (-ℕ)` (`{w : ℂ | ∀ n : ℕ, w ≠ -(n : ℂ)}`) that agree on
-the open right half-plane `{w : ℂ | 0 < w.re}` agree throughout `ℂ \ (-ℕ)`. -/
+/-- Two holomorphic functions on $`\mathbb{C} \setminus (-\mathbb{N})`
+({lean}`{w : ℂ | ∀ n : ℕ, w ≠ -(n : ℂ)}`) that agree on the open right half-plane
+{lean}`{w : ℂ | 0 < w.re}` agree throughout $`\mathbb{C} \setminus (-\mathbb{N})`. -/
 theorem AnalyticOnNhd.eqOn_forall_ne_neg_natCast_of_re_pos {f g : ℂ → E}
     (hf : AnalyticOnNhd ℂ f {w : ℂ | ∀ n : ℕ, w ≠ -(n : ℂ)})
     (hg : AnalyticOnNhd ℂ g {w : ℂ | ∀ n : ℕ, w ≠ -(n : ℂ)})
@@ -170,14 +177,14 @@ theorem AnalyticOnNhd.eqOn_forall_ne_neg_natCast_of_re_pos {f g : ℂ → E}
   simp only [Complex.one_re, Complex.neg_re, Complex.natCast_re] at hre
   linarith [n.cast_nonneg (α := ℝ)]
 
-/-- Restricting a complex-analytic function `f` at a real point `t` to the real line yields a
-real-analytic function at `t`. -/
+/-- Restricting a complex-analytic function {lean}`f` at a real point {lean}`t` to the real line
+yields a real-analytic function at {lean}`t`. -/
 theorem AnalyticAt.comp_ofReal {f : ℂ → E} {t : ℝ} (hf : AnalyticAt ℂ f t) :
     AnalyticAt ℝ (fun s : ℝ ↦ f s) t :=
   (hf.restrictScalars (𝕜 := ℝ)).comp (Complex.ofRealCLM.analyticAt t)
 
-/-- At a real point `t`, a holomorphic function `f` and its restriction `s ↦ f s` to the real line
-vanish to the same order. -/
+/-- At a real point {lean}`t`, a holomorphic function {lean}`f` and its restriction $`s \mapsto f s`
+to the real line vanish to the same order. -/
 theorem AnalyticAt.analyticOrderAt_comp_ofReal {f : ℂ → E} {t : ℝ} (hf : AnalyticAt ℂ f t) :
     analyticOrderAt (fun s : ℝ => f s) t = analyticOrderAt f t := by
   have hT : Tendsto ((↑) : ℝ → ℂ) (𝓝 t) (𝓝 t) := Complex.continuous_ofReal.tendsto t

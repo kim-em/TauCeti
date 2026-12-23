@@ -7,53 +7,60 @@ module
 
 public import Mathlib.Analysis.Complex.HasPrimitives
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Painlevé removability across a line
 
-A line is a removable set for *continuous* holomorphic functions: if `F` is continuous on an open
-set `Ω ⊆ ℂ` and holomorphic on `Ω` off a line, then `F` is holomorphic on all of `Ω`. This is the
-straight-line base case of removability across analytic arcs; circles and charted analytic arcs are
-treated in `Removability/Circle.lean` and `Removability/Arc.lean`. It is the analytic content that
-makes the Schwarz reflection principle work, and it is what lets two functions holomorphic on the
-two open sides of a line be glued along it as soon as the glued function is continuous.
+A line is a removable set for _continuous_ holomorphic functions: if $`F` is continuous on an open
+set $`\Omega \subseteq \mathbb{C}` and holomorphic on $`\Omega` off a line, then $`F` is holomorphic
+on all of $`\Omega`. This is the straight-line base case of removability across analytic arcs;
+circles and charted analytic arcs are treated in
+{module -checked}`TauCeti.Analysis.Complex.Conformal.Removability.Circle` and
+{module -checked}`TauCeti.Analysis.Complex.Conformal.Removability.Arc`. It is the analytic content
+that makes the Schwarz reflection principle work, and it is what lets two functions holomorphic on
+the two open sides of a line be glued along it as soon as the glued function is continuous.
 
 The proof is the classical Morera argument. By
-`Complex.isConservativeOn_and_continuousOn_iff_isDifferentiableOn`, holomorphy on an open set is
-equivalent to continuity together with the vanishing of every rectangle-boundary integral
-(`Complex.IsConservativeOn`). Continuity is a hypothesis; for the rectangle integrals we work with
-the real axis and split each rectangle there into its part above and its part below. Each half is
-bounded by the axis, so its *open interior* misses the axis entirely, where `F` is holomorphic;
+{name}`Complex.isConservativeOn_and_continuousOn_iff_isDifferentiableOn`, holomorphy on an open set
+is equivalent to continuity together with the vanishing of every rectangle-boundary integral
+({name}`Complex.IsConservativeOn`). Continuity is a hypothesis; for the rectangle integrals we work
+with the real axis and split each rectangle there into its part above and its part below. Each half
+is bounded by the axis, so its _open interior_ misses the axis entirely, where $`F` is holomorphic;
 Mathlib's continuous-on-closed Cauchy–Goursat lemma
-`Complex.integral_boundary_rect_eq_zero_of_continuousOn_of_differentiableOn` then makes each half's
-boundary integral vanish, and the shared axis edge cancels when the two halves are recombined. An
-arbitrary line is reduced to the real axis by the affine chart `w ↦ p + (q - p) * w`, which is a
-biholomorphism of `ℂ` carrying `ℝ` onto the line through `p` and `q`.
+{name}`Complex.integral_boundary_rect_eq_zero_of_continuousOn_of_differentiableOn` then makes each
+half's boundary integral vanish, and the shared axis edge cancels when the two halves are
+recombined. An arbitrary line is reduced to the real axis by the affine chart
+$`w \mapsto p + (q - p) \cdot w`, which is a biholomorphism of $`\mathbb{C}` carrying $`\mathbb{R}`
+onto the line through $`p` and $`q`.
 
-The results hold for functions `F : ℂ → E` valued in any complex Banach space `E`.
+The results hold for functions $`F : \mathbb{C} \to E` valued in any complex Banach space $`E`.
 
 ## Main results
 
-* `TauCeti.differentiableOn_of_continuousOn_of_differentiableOn_im_ne_zero`: removability of the
-  real axis, the base case carrying the Morera argument.
-* `TauCeti.differentiableOn_of_continuousOn_of_differentiableOn_im_pos_of_differentiableOn_im_neg`:
+* {forward}`TauCeti.differentiableOn_of_continuousOn_of_differentiableOn_im_ne_zero`: removability
+  of the real axis, the base case carrying the Morera argument.
+* {forward}`TauCeti.differentiableOn_of_continuousOn_of_differentiableOn_im_pos_of_differentiableOn_im_neg`:
   the gluing form — holomorphic above the axis, holomorphic below it, continuous across it, hence
   holomorphic.
-* `TauCeti.differentiableOn_of_continuousOn_of_differentiableOn_diff_of_subset_range_lineMap`:
-  removability of any subset of the line through two points `p` and `q`, including the singleton
-  case `p = q`.
-* `TauCeti.differentiableOn_of_continuousOn_of_differentiableOn_diff_im_eq` and
-  `TauCeti.differentiableOn_of_continuousOn_of_differentiableOn_diff_re_eq`: the horizontal and
-  vertical special cases `{z | z.im = c}` and `{z | z.re = c}`.
+* {forward}`TauCeti.differentiableOn_of_continuousOn_of_differentiableOn_diff_of_subset_range_lineMap`:
+  removability of any subset of the line through two points $`p` and $`q`, including the singleton
+  case $`p = q`.
+* {forward}`TauCeti.differentiableOn_of_continuousOn_of_differentiableOn_diff_im_eq` and
+  {forward}`TauCeti.differentiableOn_of_continuousOn_of_differentiableOn_diff_re_eq`: the horizontal
+  and vertical special cases {forward_lean (ns := TauCeti)}`{z : ℂ | z.im = c}` and
+  {forward_lean (ns := TauCeti)}`{z : ℂ | z.re = c}`.
 
 The Cauchy foundations consumed here are Mathlib's: the rectangle Cauchy–Goursat theorem
-(`Analysis/Complex/CauchyIntegral.lean`) and the disc Morera theorem
-(`Analysis/Complex/HasPrimitives.lean`).
+({module}`Mathlib.Analysis.Complex.CauchyIntegral`) and the disc Morera theorem
+({module}`Mathlib.Analysis.Complex.HasPrimitives`).
 
 ## References
 
-* Ahlfors, *Complex Analysis*, Chapter 4.6.
-* Rudin, *Real and Complex Analysis*, Chapter 11.
+* Ahlfors, _Complex Analysis_, Chapter 4.6.
+* Rudin, _Real and Complex Analysis_, Chapter 11.
 -/
 
 public section
@@ -65,10 +72,10 @@ open scoped Interval
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {Ω : Set ℂ} {F : ℂ → E}
 
-/-- A rectangle whose open imaginary range avoids `0` has a vanishing boundary integral for any
-function continuous on a domain `Ω` containing the (closed) rectangle and holomorphic on the part
-of `Ω` off the real axis. This is the per-rectangle input to Morera's theorem; it is applied both
-to axis-avoiding rectangles directly and to the two axis-bounded halves of a straddling
+/-- A rectangle whose open imaginary range avoids $`0` has a vanishing boundary integral for any
+function continuous on a domain {lean}`Ω` containing the (closed) rectangle and holomorphic on the
+part of {lean}`Ω` off the real axis. This is the per-rectangle input to Morera's theorem; it is
+applied both to axis-avoiding rectangles directly and to the two axis-bounded halves of a straddling
 rectangle. -/
 private lemma boundaryIntegral_eq_zero_off_axis
     (hcont : ContinuousOn F Ω) (hdiff : DifferentiableOn ℂ F (Ω ∩ {z : ℂ | z.im ≠ 0}))
@@ -82,11 +89,12 @@ private lemma boundaryIntegral_eq_zero_off_axis
   exact ⟨hsub (Complex.mem_reProdIm.mpr ⟨uIoo_subset_uIcc_self hp.1, uIoo_subset_uIcc_self hp.2⟩),
     fun h0 => haxis (h0 ▸ hp.2)⟩
 
-/-- The integral of `F` along a vertical edge of the rectangle — the edge with fixed real part `a`
-— splits at the real axis: the interval integral over `[[z.im, w.im]]` equals the sum of the
-integrals over `z.im → 0` and `0 → w.im`, whenever `F` is continuous on a domain `Ω` containing the
-rectangle and `0` lies in the imaginary range `[[z.im, w.im]]`. This is the edge-splitting step
-used to recombine the two halves of a straddling rectangle. -/
+/-- The integral of {lean}`F` along a vertical edge of the rectangle — the edge with fixed real part
+{lean}`a` — splits at the real axis: the interval integral over {lean}`[[z.im, w.im]]` equals the
+sum of the integrals over {lean}`z.im` to $`0` and $`0` to {lean}`w.im`, whenever {lean}`F` is
+continuous on a domain {lean}`Ω` containing the rectangle and $`0` lies in the imaginary range
+{lean}`[[z.im, w.im]]`. This is the edge-splitting step used to recombine the two halves of a
+straddling rectangle. -/
 private lemma vertical_edge_split_at_zero
     (hcont : ContinuousOn F Ω) {z w : ℂ} (hsub : Complex.Rectangle z w ⊆ Ω)
     (h0mem : (0 : ℝ) ∈ [[z.im, w.im]]) {a : ℝ} (ha : a ∈ [[z.re, w.re]]) :
@@ -102,10 +110,10 @@ private lemma vertical_edge_split_at_zero
   · exact (contV.mono (uIcc_subset_uIcc left_mem_uIcc h0mem)).intervalIntegrable
   · exact (contV.mono (uIcc_subset_uIcc h0mem right_mem_uIcc)).intervalIntegrable
 
-/-- A rectangle that *straddles* the real axis — `0` lies strictly inside its imaginary range — has
+/-- A rectangle that _straddles_ the real axis — $`0` lies strictly inside its imaginary range — has
 a vanishing boundary integral: split it at the axis into a lower and an upper half, each an
-axis-bounded rectangle handled by `boundaryIntegral_eq_zero_off_axis`, and recombine, the shared
-axis edge cancelling. -/
+axis-bounded rectangle handled by {name}`boundaryIntegral_eq_zero_off_axis`, and recombine, the
+shared axis edge cancelling. -/
 private lemma boundaryIntegral_eq_zero_of_straddling
     (hcont : ContinuousOn F Ω) (hdiff : DifferentiableOn ℂ F (Ω ∩ {z : ℂ | z.im ≠ 0}))
     {z w : ℂ} (hsub : Complex.Rectangle z w ⊆ Ω) (hstr : (0 : ℝ) ∈ uIoo z.im w.im) :
@@ -132,12 +140,14 @@ private lemma boundaryIntegral_eq_zero_of_straddling
 
 variable [CompleteSpace E]
 
-/-- **Painlevé removability of the real axis.** A function continuous on an open set `Ω ⊆ ℂ` and
-holomorphic on the part of `Ω` off the real axis is holomorphic on all of `Ω`.
+/-- *Painlevé removability of the real axis.* A function continuous on an open set
+$`\Omega \subseteq \mathbb{C}` and holomorphic on the part of {lean}`Ω` off the real axis is
+holomorphic on all of {lean}`Ω`.
 
-This is the base case of removability across a line: an arbitrary line is reduced to it by an
-affine change of variable in
-`TauCeti.differentiableOn_of_continuousOn_of_differentiableOn_diff_of_subset_range_lineMap`. -/
+This is the base case of removability across a line: an arbitrary line is reduced to it by an affine
+change of variable in
+{forward}`TauCeti.differentiableOn_of_continuousOn_of_differentiableOn_diff_of_subset_range_lineMap`.
+-/
 theorem differentiableOn_of_continuousOn_of_differentiableOn_im_ne_zero
     (hΩ : IsOpen Ω) (hcont : ContinuousOn F Ω)
     (hdiff : DifferentiableOn ℂ F (Ω ∩ {z : ℂ | z.im ≠ 0})) :
@@ -149,10 +159,11 @@ theorem differentiableOn_of_continuousOn_of_differentiableOn_im_ne_zero
   · exact boundaryIntegral_eq_zero_of_straddling hcont hdiff hsub hstr
   · exact boundaryIntegral_eq_zero_off_axis hcont hdiff hsub hstr
 
-/-- **Gluing across the real axis.** A function on an open set `Ω ⊆ ℂ` that is holomorphic on the
-open upper part and on the open lower part of `Ω`, and merely *continuous* on `Ω`, is holomorphic
-on all of `Ω`. This is the form in which removability is used to glue two separately defined
-holomorphic branches along the axis, as in the Schwarz reflection principle. -/
+/-- *Gluing across the real axis.* A function on an open set $`\Omega \subseteq \mathbb{C}` that is
+holomorphic on the open upper part and on the open lower part of {lean}`Ω`, and merely _continuous_
+on {lean}`Ω`, is holomorphic on all of {lean}`Ω`. This is the form in which removability is used to
+glue two separately defined holomorphic branches along the axis, as in the Schwarz reflection
+principle. -/
 theorem differentiableOn_of_continuousOn_of_differentiableOn_im_pos_of_differentiableOn_im_neg
     (hΩ : IsOpen Ω) (hcont : ContinuousOn F Ω)
     (hpos : DifferentiableOn ℂ F (Ω ∩ {z : ℂ | 0 < z.im}))
@@ -196,13 +207,13 @@ private theorem
   · simpa only [Set.mem_preimage, hφinv z] using hz
   · simp only [Function.comp_apply, hφinv z]
 
-/-- **Painlevé removability across a line.** Let `S` be any subset of the line through points
-`p` and `q`, such as the whole line or a segment. A function continuous on an open set `Ω ⊆ ℂ`
-and holomorphic on `Ω \ S` is holomorphic on all of `Ω`.
+/-- *Painlevé removability across a line.* Let {lean}`S` be any subset of the line through points
+{lean}`p` and {lean}`q`, such as the whole line or a segment. A function continuous on an open set
+$`\Omega \subseteq \mathbb{C}` and holomorphic on {lean}`Ω \ S` is holomorphic on all of {lean}`Ω`.
 
-For distinct `p` and `q`, the line is straightened to the real axis by the affine chart
-`w ↦ p + (q - p) * w`; when `p = q`, `S` is a singleton and is contained in any nondegenerate
-line through `p`. -/
+For distinct {lean}`p` and {lean}`q`, the line is straightened to the real axis by the affine chart
+$`w \mapsto p + (q - p) \cdot w`; when $`p = q`, {lean}`S` is a singleton and is contained in any
+nondegenerate line through {lean}`p`. -/
 theorem differentiableOn_of_continuousOn_of_differentiableOn_diff_of_subset_range_lineMap
     {p q : ℂ} {S : Set ℂ}
     (hS : S ⊆ Set.range (AffineMap.lineMap (k := ℝ) p q))
@@ -217,8 +228,9 @@ theorem differentiableOn_of_continuousOn_of_differentiableOn_diff_of_subset_rang
   · exact differentiableOn_of_continuousOn_of_differentiableOn_diff_of_subset_range_lineMap_of_ne
       hpq hS hΩ hcont hdiff
 
-/-- **Painlevé removability across a horizontal line.** A function continuous on an open set
-`Ω ⊆ ℂ` and holomorphic off the horizontal line `{z | z.im = c}` is holomorphic on all of `Ω`. -/
+/-- *Painlevé removability across a horizontal line.* A function continuous on an open set
+$`\Omega \subseteq \mathbb{C}` and holomorphic off the horizontal line
+{forward_lean (ns := TauCeti)}`{z : ℂ | z.im = c}` is holomorphic on all of {lean}`Ω`. -/
 theorem differentiableOn_of_continuousOn_of_differentiableOn_diff_im_eq {c : ℝ}
     (hΩ : IsOpen Ω) (hcont : ContinuousOn F Ω)
     (hdiff : DifferentiableOn ℂ F (Ω \ {z : ℂ | z.im = c})) :
@@ -229,8 +241,9 @@ theorem differentiableOn_of_continuousOn_of_differentiableOn_diff_im_eq {c : ℝ
   exact ⟨z.re, Complex.ext (by simp [AffineMap.lineMap_apply_module'])
     (by simp [AffineMap.lineMap_apply_module', hz])⟩
 
-/-- **Painlevé removability across a vertical line.** A function continuous on an open set
-`Ω ⊆ ℂ` and holomorphic off the vertical line `{z | z.re = c}` is holomorphic on all of `Ω`. -/
+/-- *Painlevé removability across a vertical line.* A function continuous on an open set
+$`\Omega \subseteq \mathbb{C}` and holomorphic off the vertical line
+{forward_lean (ns := TauCeti)}`{z : ℂ | z.re = c}` is holomorphic on all of {lean}`Ω`. -/
 theorem differentiableOn_of_continuousOn_of_differentiableOn_diff_re_eq {c : ℝ}
     (hΩ : IsOpen Ω) (hcont : ContinuousOn F Ω)
     (hdiff : DifferentiableOn ℂ F (Ω \ {z : ℂ | z.re = c})) :

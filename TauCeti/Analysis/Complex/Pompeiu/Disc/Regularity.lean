@@ -15,6 +15,8 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Normed.Module.RCLike.Real
 
+set_option doc.verso true
+
 /-!
 # Regularity of the Cauchy integral of a disc indicator
 
@@ -23,8 +25,8 @@ Wirtinger derivatives are computed off the boundary circle.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix B.2. This module derives the classical and
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix B.2. This module derives the classical and
   weak regularity of the explicit disc Cauchy integral in that Cauchy–Beurling framework.
 -/
 
@@ -96,7 +98,7 @@ theorem wirtingerDeriv_pi_inv_mul_integral_sub_inv_ball_of_lt {r : ℝ}
     (hasFDerivAt_pi_inv_mul_integral_sub_inv_ball_of_lt hw).fderiv]
   simp
 
-/-- The exterior holomorphic derivative has the tail `-r²/(w - c)²`. -/
+/-- The exterior holomorphic derivative has the tail $`-r^2/(w - c)^2`. -/
 @[simp]
 theorem wirtingerDeriv_pi_inv_mul_integral_sub_inv_ball_of_gt {r : ℝ} (hr : 0 ≤ r)
     {c w : ℂ} (hw : r < ‖w - c‖) :
@@ -126,7 +128,7 @@ theorem norm_pi_inv_mul_integral_sub_inv_ball_le {r : ℝ} (hr : 0 ≤ r) (c w :
     nlinarith [not_le.mp hw]
 
 /-- The Cauchy integral of a disc indicator is globally Lipschitz, uniformly in the disc.
-A convenient constant `3` follows directly from the two exact formulas. -/
+A convenient constant $`3` follows directly from the two exact formulas. -/
 theorem lipschitzWith_pi_inv_mul_integral_sub_inv_ball {r : ℝ} (hr : 0 ≤ r) (c : ℂ) :
     LipschitzWith 3 (fun w => (π : ℂ)⁻¹ * ∫ z in ball c r, (w - z)⁻¹) := by
   apply LipschitzWith.of_dist_le_mul
@@ -171,8 +173,8 @@ theorem ae_conjWirtingerDeriv_pi_inv_mul_integral_sub_inv_ball {r : ℝ} (hr : 0
     rw [conjWirtingerDeriv_pi_inv_mul_integral_sub_inv_ball_of_gt hr hout,
       indicator_of_notMem (by simpa only [mem_ball_iff_norm] using hin)]
 
-/-- The actual holomorphic Wirtinger derivative is zero inside and has the reciprocal square
-tail outside, almost everywhere. No comparison with a separate `Lp` or principal - value operator
+/-- The actual holomorphic Wirtinger derivative is zero inside and has the reciprocal square tail
+outside, almost everywhere. No comparison with a separate {name}`Lp` or principal - value operator
 is used. -/
 theorem ae_wirtingerDeriv_pi_inv_mul_integral_sub_inv_ball {r : ℝ} (hr : 0 ≤ r) (c : ℂ) :
     (fun w => wirtingerDeriv
@@ -187,7 +189,7 @@ theorem ae_wirtingerDeriv_pi_inv_mul_integral_sub_inv_ball {r : ℝ} (hr : 0 ≤
     rw [wirtingerDeriv_pi_inv_mul_integral_sub_inv_ball_of_gt hr hout,
       indicator_of_mem (by simpa only [mem_compl_iff, mem_closedBall_iff_norm, not_le] using hout)]
 
-/-- The actual disc indicator Cauchy integral fails to be `C¹` at every point of a nondegenerate
+/-- The actual disc indicator Cauchy integral fails to be $`C^1` at every point of a nondegenerate
 boundary circle: its holomorphic Wirtinger derivative has distinct interior and exterior limits. -/
 theorem not_contDiffAt_pi_inv_mul_integral_sub_inv_ball {r : ℝ} (hr : 0 < r)
     {c w : ℂ} (hw : ‖w - c‖ = r) :

@@ -9,22 +9,26 @@ public import TauCeti.Analysis.Complex.Fuchsian.LimitSet
 import TauCeti.Analysis.Complex.UpperHalfPlane.IdealBoundary.Displacement
 import TauCeti.Topology.Compactification.OnePoint.Stabilizer
 
+set_option doc.verso true
+
 /-!
 # Centralizers of subgroups with at least three limit points
 
-The centralizer in the full `PGL(2, ℝ)` of a subgroup of `PSL(2, ℝ)` fixes its limit set
-pointwise: commuting transformations have constant displacement along each subgroup orbit.
-Three distinct limit points therefore force the centralizer to be trivial, both in `PGL(2, ℝ)`
-and in `PSL(2, ℝ)`. No discreteness or torsion hypothesis is required.
+The centralizer in the full $`\operatorname{PGL}(2, \mathbb{R})` of a subgroup of
+$`\operatorname{PSL}(2, \mathbb{R})` fixes its limit set pointwise: commuting transformations have
+constant displacement along each subgroup orbit. Three distinct limit points therefore force the
+centralizer to be trivial, both in $`\operatorname{PGL}(2, \mathbb{R})` and in
+$`\operatorname{PSL}(2, \mathbb{R})`. No discreteness or torsion hypothesis is required.
 
 ## References
 
-The selection of three points indexed by `Fin 3` follows
-`LowDimensionalTopology/Geometry/GeodesicRigidity/Chapter03/ProjectiveLineAgreement.lean`
+The selection of three points indexed by {lean}`Fin 3` follows
+[LowDimensionalTopology/Geometry/GeodesicRigidity/Chapter03/ProjectiveLineAgreement.lean](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/HEAD/LowDimensionalTopology/Geometry/GeodesicRigidity/Chapter03/ProjectiveLineAgreement.lean)
 in [lean-low-dimensional-topology](https://github.com/shuxuezhuyi/lean-low-dimensional-topology),
 released under Apache 2.0. Its complex Möbius centralizer criterion in
-`Geometry/DiscreteGroups/Elementary/Mobius.lean` supplies a related elementary-group argument;
-the proof here instead uses the native real projective action, including orientation reversal.
+[Geometry/DiscreteGroups/Elementary/Mobius.lean](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/HEAD/LowDimensionalTopology/Geometry/DiscreteGroups/Elementary/Mobius.lean)
+supplies a related elementary-group argument; the proof here instead uses the native real projective
+action, including orientation reversal.
 -/
 
 public section
@@ -57,8 +61,9 @@ theorem centralizer_map_toPGL_le_fixingSubgroup_limitSet :
       UpperHalfPlane.toPGL_smul]
   rw [hs, dist_smul]
 
-/-- A subgroup with at least three limit points has trivial centralizer in the full `PGL(2, ℝ)`.
-In particular, orientation-reversing transformations cannot centralize such a subgroup. -/
+/-- A subgroup with at least three limit points has trivial centralizer in the full
+$`\operatorname{PGL}(2, \mathbb{R})`. In particular, orientation-reversing transformations cannot
+centralize such a subgroup. -/
 theorem centralizer_map_toPGL_eq_bot_of_three_le_encard_limitSet
     (hΓ : 3 ≤ Γ.limitSet.encard) :
     centralizer (Γ.map Matrix.ProjectiveSpecialLinearGroup.toPGL : Set PGL(2, ℝ)) = ⊥ := by
@@ -74,7 +79,8 @@ theorem centralizer_map_toPGL_eq_bot_of_three_le_encard_limitSet
     (hinj.ne (by decide : (1 : Fin 3) ≠ 2))]
   exact fixingSubgroup_antitone PGL(2, ℝ) (OnePoint ℝ) hthree
 
-/-- A subgroup with at least three limit points has trivial centralizer in `PSL(2, ℝ)`. -/
+/-- A subgroup with at least three limit points has trivial centralizer in
+$`\operatorname{PSL}(2, \mathbb{R})`. -/
 theorem centralizer_eq_bot_of_three_le_encard_limitSet (hΓ : 3 ≤ Γ.limitSet.encard) :
     centralizer (Γ : Set PSL(2, ℝ)) = ⊥ := by
   apply (map_eq_bot_iff_of_injective _

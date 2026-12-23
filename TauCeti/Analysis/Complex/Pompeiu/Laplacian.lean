@@ -10,30 +10,39 @@ public import TauCeti.Analysis.Complex.Pompeiu.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import TauCeti.Analysis.Calculus.FDeriv.OfReal
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplacian of the Cauchy transform
 
-The Laplacian on `ℂ` factors as `Δ = 4 ∂ \bar∂`, and the normalized Cauchy transform `T` inverts
-`\bar∂` on compactly supported `C¹` data. Since `T` also commutes with real directional
-derivatives on such data, applying `\bar∂` to each first derivative of `T h` gives
-`Δ (T h) = 4 ∂h = 2 (∂ₛh - i ∂ₜh)` for compactly supported `C²` data `h`.
+The Laplacian on $`\mathbb{C}` factors as $`\Delta = 4 \partial \bar\partial`, and the normalized
+Cauchy transform $`T` inverts $`\bar\partial` on compactly supported $`C^1` data. Since $`T` also
+commutes with real directional derivatives on such data, applying $`\bar\partial` to each first
+derivative of $`T(h)` gives $`\Delta(T(h)) = 4 \partial h = 2(\partial_s h - i \partial_t h)` for
+compactly supported $`C^2` data $`h`.
 
-For real data `f, g` and `h = f + i g`, taking real parts gives `Δ (Re T h) = 2 (∂ₛf + ∂ₜg)`, so
-`ξ₀ = ½ Re (T h)` solves the divergence-form equation `Δξ = ∂ₛf + ∂ₜg`.
+For real data $`f, g` and $`h = f + i g`, taking real parts gives
+$`\Delta(\operatorname{Re} T(h)) = 2(\partial_s f + \partial_t g)`, so
+$`\xi_0 = \frac{1}{2} \operatorname{Re}(T(h))` solves the divergence-form equation
+$`\Delta \xi = \partial_s f + \partial_t g`.
 
 ## Main results
 
-* `HasCompactSupport.laplacian_cauchyTransform`: `Δ (T h) = 4 ∂h` for compactly supported `C²`
-  data.
-* `ContDiff.laplacian_re_cauchyTransform`: `Δ (Re T h) = 2 (∂ₛf + ∂ₜg)` for real compactly
-  supported `C²` data `f, g`.
-* `ContDiff.laplacian_half_re_cauchyTransform`, `ContDiff.contDiff_half_re_cauchyTransform`: the
-  divergence-form solution formula `Δ (½ Re T h) = ∂ₛf + ∂ₜg`, and the smoothness of `½ Re T h`.
+* {forward}`HasCompactSupport.laplacian_cauchyTransform`: $`\Delta(T(h)) = 4 \partial h` for
+  compactly supported $`C^2` data.
+* {forward}`ContDiff.laplacian_re_cauchyTransform`:
+  $`\Delta(\operatorname{Re} T(h)) = 2(\partial_s f + \partial_t g)` for real compactly supported
+  $`C^2` data $`f, g`.
+* {forward}`ContDiff.laplacian_half_re_cauchyTransform`,
+  {forward}`ContDiff.contDiff_half_re_cauchyTransform`: the divergence-form solution formula
+  $`\Delta(\frac{1}{2} \operatorname{Re} T(h)) = \partial_s f + \partial_t g`, and the smoothness of
+  $`\frac{1}{2} \operatorname{Re} T(h)`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4.
 -/
 
@@ -45,8 +54,8 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
 
-/-- **`Δ = 4 ∂ \bar∂` on the Cauchy transform.** For compactly supported `C²` data `h`, the
-Laplacian of `T h` is `4 ∂h = 2 (∂ₛh - i ∂ₜh)`. -/
+/-- *$`\Delta = 4 \partial \bar\partial` on the Cauchy transform.* For compactly supported $`C^2`
+data {lean}`h`, the Laplacian of $`T(h)` is $`4 \partial h = 2(\partial_s h - i \partial_t h)`. -/
 theorem _root_.HasCompactSupport.laplacian_cauchyTransform {h : ℂ → F}
     (hc : HasCompactSupport h) (hh : ContDiff ℝ 2 h) (w : ℂ) :
     Δ (cauchyTransform h) w = (2 : ℂ) • (fderiv ℝ h w 1 - I • fderiv ℝ h w I) := by
@@ -86,8 +95,8 @@ section RealData
 
 variable {f g : ℂ → ℝ}
 
-/-- The real part of the Cauchy transform of `f + i g` has Laplacian `2 (∂ₛf + ∂ₜg)`, twice the
-divergence-form right-hand side. -/
+/-- The real part of the Cauchy transform of $`f + i g` has Laplacian
+$`2(\partial_s f + \partial_t g)`, twice the divergence-form right-hand side. -/
 theorem _root_.ContDiff.laplacian_re_cauchyTransform (hf : ContDiff ℝ 2 f) (hg : ContDiff ℝ 2 g)
     (hfc : HasCompactSupport f) (hgc : HasCompactSupport g) (w : ℂ) :
     Δ (fun w ↦ (cauchyTransform (fun z ↦ (f z : ℂ) + (g z : ℂ) * I) w).re) w =
@@ -107,16 +116,17 @@ theorem _root_.ContDiff.laplacian_re_cauchyTransform (hf : ContDiff ℝ 2 f) (hg
     mul_im, add_im, sub_im, re_ofNat, im_ofNat]
   ring
 
-/-- The smoothness half of the solution formula: for compactly supported real `Cⁿ` data `f, g`
-and `h = f + i g`, the function `½ Re (T h)` is `Cⁿ`. -/
+/-- The smoothness half of the solution formula: for compactly supported real $`C^n` data $`f, g`
+and $`h = f + i g`, the function $`\frac{1}{2} \operatorname{Re}(T(h))` is $`C^n`. -/
 theorem _root_.ContDiff.contDiff_half_re_cauchyTransform {n : ℕ∞} (hf : ContDiff ℝ n f)
     (hg : ContDiff ℝ n g) (hfc : HasCompactSupport f) (hgc : HasCompactSupport g) :
     ContDiff ℝ n fun w ↦ (cauchyTransform (fun z ↦ (f z : ℂ) + (g z : ℂ) * I) w).re / 2 :=
   (reCLM.contDiff.comp <| (hfc.ofReal_add_ofReal_mul_I hgc).contDiff_cauchyTransform
     (hf.ofReal_add_ofReal_mul_I hg)).div_const 2
 
-/-- **The divergence-form solution formula.** For real compactly supported `C²` data `f, g` and
-`h = f + i g`, the function `ξ₀ = ½ Re (T h)` solves `Δξ₀ = ∂ₛf + ∂ₜg` at every point. -/
+/-- *The divergence-form solution formula.* For real compactly supported $`C^2` data $`f, g` and
+$`h = f + i g`, the function $`\xi_0 = \frac{1}{2} \operatorname{Re}(T(h))` solves
+$`\Delta \xi_0 = \partial_s f + \partial_t g` at every point. -/
 theorem _root_.ContDiff.laplacian_half_re_cauchyTransform (hf : ContDiff ℝ 2 f)
     (hg : ContDiff ℝ 2 g) (hfc : HasCompactSupport f) (hgc : HasCompactSupport g) (w : ℂ) :
     Δ (fun w ↦ (cauchyTransform (fun z ↦ (f z : ℂ) + (g z : ℂ) * I) w).re / 2) w =

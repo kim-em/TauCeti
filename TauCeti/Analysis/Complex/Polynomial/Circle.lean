@@ -14,39 +14,53 @@ import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.Calculus.Deriv.Star
 import TauCeti.Algebra.Polynomial.Splits
 import TauCeti.Analysis.Complex.Circle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex polynomials on the unit circle
 
-On the unit circle the conjugate reflection `reflect N (P.map conj)` of a complex polynomial `P`
-of degree at most `N` takes the value `z ^ N * conj (P z)`. A complex polynomial is determined by
-its values on the unit circle. If the twisted values `conj z ^ n * P z` are real on the circle,
-then `P` has degree at most `2 * n` and equals its conjugate reflection of index `2 * n`. If they
-are nonnegative, then each root of `P` on the circle is a root of `P'`.
+On the unit circle the conjugate reflection
+$`\operatorname{reflect}(N, \operatorname{map}(\operatorname{conj}, P))` of a complex polynomial
+$`P` of degree at most $`N` takes the value $`z^N \cdot \operatorname{conj}(P(z))`. A complex
+polynomial is determined by its values on the unit circle. If the twisted values
+$`\operatorname{conj}(z)^n \cdot P(z)` are real on the circle, then $`P` has degree at most
+$`2 \cdot n` and equals its conjugate reflection of index $`2 \cdot n`. If they are nonnegative,
+then each root of $`P` on the circle is a root of $`P'`.
 
-A polynomial `q` with no zero in the open unit disc is determined by `q * reflect N (q.map conj)`
-and the phase of its constant coefficient.
+A polynomial $`q` with no zero in the open unit disc is determined by
+$`q \cdot \operatorname{reflect}(N, \operatorname{map}(\operatorname{conj}, q))` and the phase of
+its constant coefficient.
 
 ## Main statements
 
-* `Polynomial.eval_reflect_map_conj_circle`: the value `z ^ N * conj (P z)` of the conjugate
-  reflection on the unit circle, and its form `TauCeti.eval_reversedPoly` for the reversed
-  polynomial `TauCeti.reversedPoly N P`.
-* `Polynomial.eval_mul_reflect_map_conj_circle`: the value `z ^ n * ‖q z‖ ^ 2` of
-  `q * reflect n (q.map conj)` on the unit circle.
-* `Polynomial.eval_X_sub_C_mul_X_sub_C_inv_conj_circle`: the value
-  `-z * (conj η)⁻¹ * ‖z - η‖ ^ 2` of `(X - C η) * (X - C (conj η)⁻¹)` on the unit circle.
-* `Polynomial.funext_on_circle`: two complex polynomials that agree on the unit circle are
+* {forward}`Polynomial.eval_reflect_map_conj_circle`: the value
+  $`z^N \cdot \operatorname{conj}(P(z))` of the conjugate reflection on the unit circle, and its
+  form {forward}`TauCeti.eval_reversedPoly` for the reversed polynomial
+  {forward_lean}`TauCeti.reversedPoly N P`.
+* {forward}`Polynomial.eval_mul_reflect_map_conj_circle`: the value $`z^n \cdot \|q(z)\|^2` of
+  $`q \cdot \operatorname{reflect}(n, \operatorname{map}(\operatorname{conj}, q))` on the unit
+  circle.
+* {forward}`Polynomial.eval_X_sub_C_mul_X_sub_C_inv_conj_circle`: the value
+  $`-z \cdot \operatorname{conj}(\eta)^{-1} \cdot \|z - \eta\|^2` of
+  $`(X - C(\eta)) \cdot (X - C(\operatorname{conj}(\eta)^{-1}))` on the unit circle.
+* {forward}`Polynomial.funext_on_circle`: two complex polynomials that agree on the unit circle are
   equal.
-* `Polynomial.natDegree_le_two_mul_of_forall_im_eq_zero` and
-  `Polynomial.reflect_map_conj_eq_of_forall_im_eq_zero`: if `conj z ^ n * P z` is real on the
-  circle, then `P.natDegree ≤ 2 * n` and `reflect (2 * n) (P.map conj) = P`.
-* `Polynomial.eval_derivative_eq_zero_of_nonneg`: if `conj z ^ n * P z ≥ 0` on the circle, then
-  `P'` vanishes at each root of `P` on the circle.
-* `Polynomial.rootMultiplicity_eq_of_mul_reflect_map_conj_eq` and
-  `Polynomial.eq_of_mul_reflect_map_conj_eq`: two polynomials of degree at most `N` with no zero
-  in the open unit disc and the same product `q * reflect N (q.map conj)` have the same root
-  multiplicities, and they are equal if `0 < q₁.coeff 0 * conj (q₂.coeff 0)`.
+* {forward}`Polynomial.natDegree_le_two_mul_of_forall_im_eq_zero` and
+  {forward}`Polynomial.reflect_map_conj_eq_of_forall_im_eq_zero`: if
+  $`\operatorname{conj}(z)^n \cdot P(z)` is real on the circle, then
+  {forward_lean (ns := Polynomial)}`(P : Polynomial ℂ).natDegree ≤ 2 * n` and
+  $`\operatorname{reflect}(2 \cdot n, \operatorname{map}(\operatorname{conj}, P)) = P`.
+* {forward}`Polynomial.eval_derivative_eq_zero_of_nonneg`: if
+  $`\operatorname{conj}(z)^n \cdot P(z) \ge 0` on the circle, then $`P'` vanishes at each root of
+  $`P` on the circle.
+* {forward}`Polynomial.rootMultiplicity_eq_of_mul_reflect_map_conj_eq` and
+  {forward}`Polynomial.eq_of_mul_reflect_map_conj_eq`: two polynomials of degree at most $`N` with
+  no zero in the open unit disc and the same product
+  $`q \cdot \operatorname{reflect}(N, \operatorname{map}(\operatorname{conj}, q))` have the same
+  root multiplicities, and they are equal if
+  $`0 < \operatorname{coeff}(q_1, 0) \cdot \operatorname{conj}(\operatorname{coeff}(q_2, 0))`.
 -/
 
 public section
@@ -56,23 +70,24 @@ open scoped ComplexOrder
 
 namespace Polynomial
 
-/-- On the unit circle, the conjugate reflection `reflect N (P.map conj)` of a complex polynomial
-`P` of degree at most `N` takes the value `z ^ N * conj (P z)`. -/
+/-- On the unit circle, the conjugate reflection {lean}`reflect N (P.map conj)` of a complex
+polynomial {lean}`P` of degree at most {lean}`N` takes the value
+$`z^N \cdot \operatorname{conj}(P(z))`. -/
 @[simp]
 theorem eval_reflect_map_conj_circle {P : ℂ[X]} {N : ℕ} (hP : P.natDegree ≤ N) (z : Circle) :
     (reflect N (P.map (starRingEnd ℂ))).eval (z : ℂ) = (z : ℂ) ^ N * conj (P.eval (z : ℂ)) := by
   rw [eval_reflect_map_conj hP (Circle.coe_ne_zero z), Circle.inv_conj_coe]
 
-/-- On the unit circle, `q * reflect n (q.map conj)` takes the value `z ^ n * ‖q z‖ ^ 2` for a
-complex polynomial `q` of degree at most `n`. -/
+/-- On the unit circle, {lean}`q * reflect n (q.map conj)` takes the value $`z^n \cdot \|q(z)\|^2`
+for a complex polynomial {lean}`q` of degree at most {lean}`n`. -/
 theorem eval_mul_reflect_map_conj_circle {n : ℕ} {q : ℂ[X]} (hq : q.natDegree ≤ n) (z : Circle) :
     (q * reflect n (q.map (starRingEnd ℂ))).eval (z : ℂ) =
       (z : ℂ) ^ n * ((‖q.eval (z : ℂ)‖ ^ 2 : ℝ) : ℂ) := by
   rw [eval_mul, eval_reflect_map_conj_circle hq, Complex.ofReal_pow, ← Complex.mul_conj']
   ring
 
-/-- On the unit circle, `(X - C η) * (X - C (conj η)⁻¹)` takes the value
-`-z * (conj η)⁻¹ * ‖z - η‖ ^ 2` for `η ≠ 0`. -/
+/-- On the unit circle, {lean}`(X - C η) * (X - C (conj η)⁻¹)` takes the value
+{lean}`-z * (conj η)⁻¹ * ‖z - η‖ ^ 2` for $`\eta \ne 0`. -/
 theorem eval_X_sub_C_mul_X_sub_C_inv_conj_circle {η : ℂ} (hη : η ≠ 0) (z : Circle) :
     ((X - C η) * (X - C (conj η)⁻¹)).eval (z : ℂ) =
       -(z : ℂ) * (conj η)⁻¹ * ((‖(z : ℂ) - η‖ ^ 2 : ℝ) : ℂ) := by
@@ -90,8 +105,9 @@ theorem funext_on_circle {P Q : ℂ[X]} (h : ∀ z : Circle, P.eval (z : ℂ) = 
     infinite_range_of_injective (α := Circle) Circle.coe_injective
   exact eq_of_infinite_eval_eq _ _ (hinf.mono (by rintro _ ⟨z, rfl⟩; exact h z))
 
-/-- If the twisted values `conj z ^ n * P z` are real on the unit circle, then
-`z ^ d * conj (P z) = z ^ (d - 2 * n) * P z` there for `2 * n ≤ d`. -/
+/-- If the twisted values $`\operatorname{conj}(z)^n \cdot P(z)` are real on the unit circle, then
+$`z^d \cdot \operatorname{conj}(P(z)) = z^{d - 2 \cdot n} \cdot P(z)` there for $`2 \cdot n \le d`.
+-/
 private lemma pow_mul_conj_eval_eq {n d : ℕ} {P : ℂ[X]} (hd : 2 * n ≤ d)
     (h : ∀ z : Circle, (conj (z : ℂ) ^ n * P.eval (z : ℂ)).im = 0) (z : Circle) :
     (z : ℂ) ^ d * conj (P.eval (z : ℂ)) = (z : ℂ) ^ (d - 2 * n) * P.eval (z : ℂ) := by
@@ -109,8 +125,8 @@ private lemma pow_mul_conj_eval_eq {n d : ℕ} {P : ℂ[X]} (hd : 2 * n ≤ d)
     _ = (z : ℂ) ^ (d - 2 * n) * P.eval (z : ℂ) := by
         rw [Circle.coe_mul_conj, one_pow, mul_one]
 
-/-- A complex polynomial `P` whose twisted values `conj z ^ n * P z` are real on the unit circle
-has degree at most `2 * n`. -/
+/-- A complex polynomial {lean}`P` whose twisted values $`\operatorname{conj}(z)^n \cdot P(z)` are
+real on the unit circle has degree at most $`2 \cdot n`. -/
 theorem natDegree_le_two_mul_of_forall_im_eq_zero {n : ℕ} {P : ℂ[X]}
     (h : ∀ z : Circle, (conj (z : ℂ) ^ n * P.eval (z : ℂ)).im = 0) : P.natDegree ≤ 2 * n := by
   by_contra hlt
@@ -126,8 +142,9 @@ theorem natDegree_le_two_mul_of_forall_im_eq_zero {n : ℕ} {P : ℂ[X]}
   rw [coeff_reflect, revAt_zero, coeff_map, coeff_X_pow_mul', ite_eq_right (by omega)] at h0
   exact hP0 (leadingCoeff_eq_zero.1 ((_root_.map_eq_zero _).1 h0))
 
-/-- A complex polynomial `P` whose twisted values `conj z ^ n * P z` are real on the unit circle
-is equal to its conjugate reflection `reflect (2 * n) (P.map conj)`. -/
+/-- A complex polynomial {lean}`P` whose twisted values $`\operatorname{conj}(z)^n \cdot P(z)` are
+real on the unit circle is equal to its conjugate reflection {lean}`reflect (2 * n) (P.map conj)`.
+-/
 theorem reflect_map_conj_eq_of_forall_im_eq_zero {n : ℕ} {P : ℂ[X]}
     (h : ∀ z : Circle, (conj (z : ℂ) ^ n * P.eval (z : ℂ)).im = 0) :
     reflect (2 * n) (P.map (starRingEnd ℂ)) = P :=
@@ -135,8 +152,8 @@ theorem reflect_map_conj_eq_of_forall_im_eq_zero {n : ℕ} {P : ℂ[X]}
     rw [eval_reflect_map_conj_circle (natDegree_le_two_mul_of_forall_im_eq_zero h),
       pow_mul_conj_eval_eq le_rfl h z, Nat.sub_self, pow_zero, one_mul]
 
-/-- A function `f : ℝ → ℂ` with `0 ≤ f t` for all `t` (in the `ComplexOrder` scope) and
-`f 0 = 0` has derivative `0` at `0`. -/
+/-- A function $`f : \mathbb{R} \to \mathbb{C}` with $`0 \le f t` for all $`t` (in the
+ComplexOrder scope) and {lean}`f 0 = 0` has derivative $`0` at $`0`. -/
 private lemma hasDerivAt_eq_zero_of_nonneg {f : ℝ → ℂ} {f' : ℂ} (hf : HasDerivAt f f' 0)
     (hnn : ∀ t, 0 ≤ f t) (h0 : f 0 = 0) : f' = 0 := by
   have hre := IsLocalMin.hasDerivAt_eq_zero (f := fun t ↦ (f t).re) (a := 0)
@@ -151,9 +168,9 @@ private lemma hasDerivAt_eq_zero_of_nonneg {f : ℝ → ℂ} {f' : ℂ} (hf : Ha
       Complex.imCLM.hasFDerivAt.comp_hasDerivAt 0 hf
   exact Complex.ext hre (him'.unique him)
 
-/-- If the twisted values `conj z ^ n * P z` of a complex polynomial `P` are nonnegative on the
-unit circle (in the `ComplexOrder` scope), then the derivative of `P` vanishes at each root of
-`P` on the circle. -/
+/-- If the twisted values $`\operatorname{conj}(z)^n \cdot P(z)` of a complex polynomial {lean}`P`
+are nonnegative on the unit circle (in the ComplexOrder scope), then the derivative of {lean}`P`
+vanishes at each root of {lean}`P` on the circle. -/
 theorem eval_derivative_eq_zero_of_nonneg {n : ℕ} {P : ℂ[X]}
     (hnn : ∀ z : Circle, 0 ≤ conj (z : ℂ) ^ n * P.eval (z : ℂ)) {ζ : Circle}
     (hroot : P.eval (ζ : ℂ) = 0) : P.derivative.eval (ζ : ℂ) = 0 := by
@@ -175,9 +192,9 @@ theorem eval_derivative_eq_zero_of_nonneg {n : ℕ} {P : ℂ[X]}
   simpa [hf', Circle.coe_ne_zero, Complex.I_ne_zero] using
     hasDerivAt_eq_zero_of_nonneg hf hnn' hf0
 
-/-- Two polynomials `q₁`, `q₂` of degree at most `N` with no zero in the open unit disc
-and `q₁ * reflect N (q₁.map conj) = q₂ * reflect N (q₂.map conj)` have the same multiplicity at
-each point. -/
+/-- Two polynomials {lean}`q₁`, {lean}`q₂` of degree at most {lean}`N` with no zero in the open unit
+disc and {lean}`q₁ * reflect N (q₁.map conj) = q₂ * reflect N (q₂.map conj)` have the same
+multiplicity at each point. -/
 theorem rootMultiplicity_eq_of_mul_reflect_map_conj_eq {N : ℕ} {q₁ q₂ : ℂ[X]}
     (hq₁ : q₁.natDegree ≤ N) (hq₂ : q₂.natDegree ≤ N)
     (h₁ : ∀ w : ℂ, ‖w‖ < 1 → q₁.eval w ≠ 0) (h₂ : ∀ w : ℂ, ‖w‖ < 1 → q₂.eval w ≠ 0)
@@ -202,9 +219,9 @@ theorem rootMultiplicity_eq_of_mul_reflect_map_conj_eq {N : ℕ} {q₁ q₂ : �
       hzero q₁ h₁ _ hβ, hzero q₂ h₂ _ hβ] at h
     omega
 
-/-- Two polynomials `q₁`, `q₂` of degree at most `N` with no zero in the open unit disc,
-`0 < q₁.coeff 0 * conj (q₂.coeff 0)` (in the `ComplexOrder` scope) and
-`q₁ * reflect N (q₁.map conj) = q₂ * reflect N (q₂.map conj)` are equal. -/
+/-- Two polynomials {lean}`q₁`, {lean}`q₂` of degree at most {lean}`N` with no zero in the open unit
+disc, {lean}`0 < q₁.coeff 0 * conj (q₂.coeff 0)` (in the ComplexOrder scope) and
+{lean}`q₁ * reflect N (q₁.map conj) = q₂ * reflect N (q₂.map conj)` are equal. -/
 theorem eq_of_mul_reflect_map_conj_eq {N : ℕ} {q₁ q₂ : ℂ[X]} (hq₁ : q₁.natDegree ≤ N)
     (hq₂ : q₂.natDegree ≤ N) (h₁ : ∀ w : ℂ, ‖w‖ < 1 → q₁.eval w ≠ 0)
     (h₂ : ∀ w : ℂ, ‖w‖ < 1 → q₂.eval w ≠ 0) (hc : 0 < q₁.coeff 0 * conj (q₂.coeff 0))
@@ -249,8 +266,8 @@ namespace TauCeti
 
 open Polynomial
 
-/-- On the unit circle, `reversedPoly n p` takes the value `zⁿ conj (p z)` when
-`p.natDegree ≤ n`. -/
+/-- On the unit circle, {lean}`reversedPoly n p` takes the value $`z^n \operatorname{conj}(p(z))`
+when {lean}`p.natDegree ≤ n`. -/
 theorem eval_reversedPoly {n : ℕ} {p : ℂ[X]} (hp : p.natDegree ≤ n) (z : Circle) :
     (reversedPoly n p).eval (z : ℂ) = (z : ℂ) ^ n * conj (p.eval (z : ℂ)) := by
   rw [reversedPoly_def, eval_reflect_map_conj_circle hp]

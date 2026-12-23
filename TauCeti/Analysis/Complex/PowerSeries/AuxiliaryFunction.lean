@@ -18,55 +18,61 @@ import TauCeti.RingTheory.LaurentSeries.RatFunc
 import TauCeti.RingTheory.MvPowerSeries.LowestJet
 import TauCeti.RingTheory.MvPowerSeries.SiegelsLemma
 import TauCeti.RingTheory.PowerSeries.TangentCoordinate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Auxiliary functions with small integer coefficients along a uniformization
 
-Let `q, f_1, …, f_m ∈ ℚ⟦X⟧`. For `d` separate variables and a degree bound `D`, the auxiliary
-products are `G_j = ∏_s f_{i_s}(X_s) q(X_s)^{k_s}`, indexed by `j = (i, k) : Fin d → ι × Fin D`.
-This file constructs integers `a_j`, not all zero, such that `F = ∑ a_j G_j` vanishes to order `α`
-at the origin, with an explicit bound on the `a_j`; under linear independence over `ℚ(p)`, `F` is
-nonzero. This is the auxiliary function of the arithmetic algebraicity theorem of Calegari,
+Let $`q, f_1, \ldots, f_m \in \mathbb{Q}[[X]]`. For $`d` separate variables and a degree bound $`D`,
+the auxiliary products are $`G_j = \prod_s f_{i_s}(X_s) q(X_s)^{k_s}`, indexed by
+$`j = (i, k) : \operatorname{Fin}(d) \to \iota \times \operatorname{Fin}(D)`. This file constructs
+integers $`a_j`, not all zero, such that $`F = \sum a_j G_j` vanishes to order $`\alpha` at the
+origin, with an explicit bound on the $`a_j`; under linear independence over $`\mathbb{Q}(p)`, $`F`
+is nonzero. This is the auxiliary function of the arithmetic algebraicity theorem of Calegari,
 Dimitrov and Tang.
 
-* Suppose that `q` and the `f_i` lie in the integral lattice at scale `M`, and that the
-  coefficients of every `f_i q^k` satisfy Cauchy bounds `B P^k / r^n` with `r ≤ M`, `1 ≤ P` and
-  `1 ≤ B`. Multiplying the coefficient of a monomial `e` by `M^{deg e}` makes the coefficients of
-  the `G_j` integers of absolute value at most `(M / r)^α P^{dD} B^d` whenever `deg e < α`. Siegel's
-  lemma (`MvPowerSeries.exists_ne_zero_le_order_sum_zsmul`) then gives integers `a_j`, not all
-  zero, with `ord F ≥ α` and
-  `|a_j| ≤ ((m D)^d (M / r)^α P^{dD} B^d) ^ (N / ((m D)^d - N))`, where `N` is the number of
-  monomials of degree `< α` in `d` variables
-  (`TauCeti.exists_ne_zero_le_order_sum_zsmul_prod_toMvPowerSeries`, in
-  `TauCeti.RingTheory.MvPowerSeries.SiegelsLemma`).
-* In the setting of Calegari, Dimitrov and Tang, `q` is the expansion at `0` of a nonconstant
-  rational function `p` regular at `0`, the series `p(χ)` and `f_i(χ)` are integral for a
-  coordinate `χ = X + O(X²)`, and `p` and the `f_i` are uniformized along a common analytic `φ`
-  with `φ(0) = 0` and `φ'(0) ≠ 0` by functions holomorphic on a compact neighbourhood of `0`.
-  Uniform denominators of tangent coordinates
-  (`TauCeti.exists_mem_scaledIntegralSeries_of_integralSeries_subst`) and the common Cauchy
-  estimate for uniformized series (`TauCeti.exists_forall_norm_coeff_le_of_uniformizes`) give the
-  constants `M, r, P, B` once and for all, independently of `d`, `D` and `α`. If the `f_i` are
-  linearly independent over `ℚ(p)`, the auxiliary function is nonzero
-  (`Transcendental.linearIndependent_prod_toMvPowerSeries_mul_pow`), and its pullback
-  `F(χ(X_1), …, χ(X_d))` is integral (`MvPowerSeries.coeff_subst_sum_zsmul_prod_mem_range`), as
-  the lowest-jet estimate `MvPowerSeries.exists_pow_norm_le_norm_coeff_mul_subst` requires
-  (`TauCeti.exists_ne_zero_le_order_sum_zsmul_prod_of_uniformizes`).
+* Suppose that $`q` and the $`f_i` lie in the integral lattice at scale $`M`, and that the
+  coefficients of every $`f_i q^k` satisfy Cauchy bounds $`B P^k / r^n` with $`r \le M`, $`1 \le P`
+  and $`1 \le B`. Multiplying the coefficient of a monomial $`e` by $`M^{\deg e}` makes the
+  coefficients of the $`G_j` integers of absolute value at most $`(M / r)^{\alpha} P^{dD} B^d`
+  whenever $`\deg e < \alpha`. Siegel's lemma
+  ({name}`MvPowerSeries.exists_ne_zero_le_order_sum_zsmul`) then gives integers $`a_j`, not all
+  zero, with $`\operatorname{ord} F \ge \alpha` and
+  $`|a_j| \le ((m D)^d (M / r)^{\alpha} P^{dD} B^d)^{N / ((m D)^d - N)}`, where $`N` is the number
+  of monomials of degree $`< \alpha` in $`d` variables
+  ({name}`TauCeti.exists_ne_zero_le_order_sum_zsmul_prod_toMvPowerSeries`, in
+  {module}`TauCeti.RingTheory.MvPowerSeries.SiegelsLemma`).
+* In the setting of Calegari, Dimitrov and Tang, $`q` is the expansion at $`0` of a nonconstant
+  rational function $`p` regular at $`0`, the series $`p(\chi)` and $`f_i(\chi)` are integral for a
+  coordinate $`\chi = X + O(X^2)`, and $`p` and the $`f_i` are uniformized along a common analytic
+  $`\varphi` with $`\varphi(0) = 0` and $`\varphi'(0) \ne 0` by functions holomorphic on a compact
+  neighbourhood of $`0`. Uniform denominators of tangent coordinates
+  ({name}`TauCeti.exists_mem_scaledIntegralSeries_of_integralSeries_subst`) and the common Cauchy
+  estimate for uniformized series ({name}`TauCeti.exists_forall_norm_coeff_le_of_uniformizes`) give
+  the constants $`M, r, P, B` once and for all, independently of $`d`, $`D` and $`\alpha`. If the
+  $`f_i` are linearly independent over $`\mathbb{Q}(p)`, the auxiliary function is nonzero
+  ({name}`Transcendental.linearIndependent_prod_toMvPowerSeries_mul_pow`), and its pullback
+  $`F(\chi(X_1), \ldots, \chi(X_d))` is integral
+  ({name}`MvPowerSeries.coeff_subst_sum_zsmul_prod_mem_range`), as the lowest-jet estimate
+  {name}`MvPowerSeries.exists_pow_norm_le_norm_coeff_mul_subst` requires
+  ({forward}`TauCeti.exists_ne_zero_le_order_sum_zsmul_prod_of_uniformizes`).
 
-The statements are non-asymptotic: the auxiliary parameters `D` and `d` are to be chosen as
-functions of `α` afterwards. For `α ≥ 1` there are `N = (α - 1 + d).choose d` conditions
-(`Finsupp.card_degree_le_eq_choose`); when `(m D)^d` exceeds `N` by a fixed factor, the exponent
-`N / ((m D)^d - N)` stays bounded.
+The statements are non-asymptotic: the auxiliary parameters $`D` and $`d` are to be chosen as
+functions of $`\alpha` afterwards. For $`\alpha \ge 1` there are
+{forward_lean}`N = (α - 1 + d).choose d` conditions ({name}`Finsupp.card_degree_le_eq_choose`); when
+$`(m D)^d` exceeds $`N` by a fixed factor, the exponent $`N / ((m D)^d - N)` stays bounded.
 
 ## Main results
 
-* `TauCeti.exists_ne_zero_le_order_sum_zsmul_prod_of_uniformizes`: the auxiliary function for
-  series integral along `χ` and uniformized along `φ`, with constants independent of the
-  auxiliary parameters.
+* {forward}`TauCeti.exists_ne_zero_le_order_sum_zsmul_prod_of_uniformizes`: the auxiliary function
+  for series integral along $`\chi` and uniformized along $`\varphi`, with constants independent of
+  the auxiliary parameters.
 
 ## References
 
-* F. Calegari, V. Dimitrov, Y. Tang, *The unbounded denominators conjecture*, J. Amer. Math. Soc.
+* F. Calegari, V. Dimitrov, Y. Tang, _The unbounded denominators conjecture_, J. Amer. Math. Soc.
   38 (2025), Lemma 2.1.2 and its proof, pp. 637–638.
 -/
 
@@ -80,10 +86,10 @@ namespace TauCeti
 variable {ι : Type*} [Fintype ι]
 
 omit [Fintype ι] in
-/-- Common geometric coefficient bounds for the products `f i * q ^ k`: if `q` and the `f i` are
-uniformized along `φ` by functions holomorphic on a compact neighbourhood `U` of `0`, there are
-`0 < r ≤ 1`, `P ≥ 1` and `B ≥ 1` with `|coeff n (f i * q ^ k)| ≤ B Pᵏ / rⁿ` for all `i`, `k`
-and `n`. -/
+/-- Common geometric coefficient bounds for the products $`f(i) \cdot q^k`: if {lean}`q` and the
+$`f(i)` are uniformized along {lean}`φ` by functions holomorphic on a compact neighbourhood
+{lean}`U` of $`0`, there are $`0 < r \le 1`, $`P \ge 1` and $`B \ge 1` with
+$`|\operatorname{coeff}(n, f(i) \cdot q^k)| \le B P^k / r^n` for all $`i`, $`k` and $`n`. -/
 private theorem exists_abs_coeff_mul_pow_le_of_uniformizes [Finite ι] {φ : ℂ → ℂ}
     (hφ : AnalyticAt ℂ φ 0) (hφ0 : φ 0 = 0) (hφ' : deriv φ 0 ≠ 0) {U : Set ℂ} (hU : U ∈ 𝓝 0)
     (hUc : IsCompact U)
@@ -113,18 +119,20 @@ private theorem exists_abs_coeff_mul_pow_le_of_uniformizes [Finite ι] {φ : ℂ
   exact h.trans (div_le_div_of_nonneg_left (by positivity) (pow_pos hr n)
     (pow_le_pow_left₀ hr.le (min_le_left _ _) n))
 
-/-- **Auxiliary function along a uniformization.** Let `p ∈ ℚ(X)` be nonconstant and regular at
-`0`, with expansion `pSeries`, and let `χ = X + O(X²)` be such that `p(χ)` and every `f i (χ)`
-are integral. Let `φ` be analytic at `0` with `φ 0 = 0` and `φ'(0) ≠ 0`, and let `p` and the
-`f i` be uniformized along `φ` by functions holomorphic on a compact neighbourhood `U` of `0`.
-Suppose that the `f i` are linearly independent over `ℚ(p)`.
+/-- *Auxiliary function along a uniformization.* Let $`p \in \mathbb{Q}(X)` be nonconstant and
+regular at $`0`, with expansion {lean}`pSeries`, and let $`\chi = X + O(X^2)` be such that
+$`p(\chi)` and every $`f i (\chi)` are integral. Let {lean}`φ` be analytic at $`0` with
+{lean}`φ 0 = 0` and $`\varphi'(0) \ne 0`, and let {lean}`p` and the $`f(i)` be uniformized along
+{lean}`φ` by functions holomorphic on a compact neighbourhood {lean}`U` of $`0`. Suppose that the
+$`f(i)` are linearly independent over $`\mathbb{Q}(p)`.
 
-Then there are constants `M ≥ 1`, `0 < r ≤ 1`, `P ≥ 1` and `B ≥ 1`, independent of `d`, `D` and
-`α`, with the following property. Let `N` be the number of monomials of degree `< α` in `d`
-variables, and suppose `N < (m D) ^ d`, where `m = card ι`. Then some integers `a j` make
-`F = ∑ j, a j • ∏ s, f_{(j s).1}(X_s) p(X_s)^{(j s).2}` nonzero, of order at least `α`, with
-`F(χ(X_1), …, χ(X_d))` integral, and
-`|a j| ≤ ((m D) ^ d (M / r) ^ α P ^ (d D) B ^ d) ^ (N / ((m D) ^ d - N))`. -/
+Then there are constants $`M \ge 1`, $`0 < r \le 1`, $`P \ge 1` and $`B \ge 1`, independent of $`d`,
+$`D` and $`\alpha`, with the following property. Let $`N` be the number of monomials of degree
+$`< \alpha` in $`d` variables, and suppose $`N < (m D)^d`, where $`m = \operatorname{card} \iota`.
+Then some integers $`a(j)` make
+$`F = \sum_j a(j) \cdot \prod_s f_{(j(s))_1}(X_s)\, p(X_s)^{(j(s))_2}` nonzero, of order at least
+$`\alpha`, with $`F(\chi(X_1), \ldots, \chi(X_d))` integral, and
+$`|a j| \le ((m D)^d (M / r)^{\alpha} P^{d D} B^d)^{N / ((m D)^d - N)}`. -/
 theorem exists_ne_zero_le_order_sum_zsmul_prod_of_uniformizes {p : RatFunc ℚ}
     (hp : ¬∃ c, p = RatFunc.C c) {pSeries : ℚ⟦X⟧} (hreg : (pSeries : ℚ⸨X⸩) = p) {χ : ℚ⟦X⟧}
     (hχ₀ : coeff 0 χ = 0) (hχ₁ : coeff 1 χ = 1) (hpχ : IntegralSeries ℤ (pSeries.subst χ))

@@ -13,22 +13,27 @@ import Mathlib.Analysis.Calculus.Deriv.Linear
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import TauCeti.Analysis.Complex.OperatorNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The sign of a derivative across a horizontal line in `ℂ`
+# The sign of a derivative across a horizontal line in $`\mathbb{C}`
 
-Let `F : ℂ → ℝ` vanish near `x₀` on the horizontal line through `x₀`. Then its derivative at `x₀`
-vanishes on `1` (`TauCeti.Complex.fderiv_apply_one_eq_zero`). If moreover `F` is positive near `x₀`
-above that line and its derivative at `x₀` is nonzero, then the derivative is positive on `I`
-(`TauCeti.Complex.fderiv_apply_I_pos`): it is nonnegative on `I` by the one-sided slope, and a
-real-linear form vanishing on `1` and nonzero somewhere does not vanish on `I`. This is the sign
-test for a defining function of a curve read in a chart where the curve is horizontal.
+Let $`F : \mathbb{C} \to \mathbb{R}` vanish near $`x_0` on the horizontal line through $`x_0`. Then
+its derivative at $`x_0` vanishes on $`1` ({forward}`TauCeti.Complex.fderiv_apply_one_eq_zero`). If
+moreover $`F` is positive near $`x_0` above that line and its derivative at $`x_0` is nonzero, then
+the derivative is positive on $`I` ({forward}`TauCeti.Complex.fderiv_apply_I_pos`): it is
+nonnegative on $`I` by the one-sided slope, and a real-linear form vanishing on $`1` and nonzero
+somewhere does not vanish on $`I`. This is the sign test for a defining function of a curve read in
+a chart where the curve is horizontal.
 
 ## Main results
 
-* `TauCeti.Complex.fderiv_apply_one_eq_zero`: the tangential part of the derivative vanishes.
-* `TauCeti.Complex.fderiv_apply_I_pos`: the normal part has the sign of the function above the
-  line.
+* {forward}`TauCeti.Complex.fderiv_apply_one_eq_zero`: the tangential part of the derivative
+  vanishes.
+* {forward}`TauCeti.Complex.fderiv_apply_I_pos`: the normal part has the sign of the function above
+  the line.
 -/
 
 public section
@@ -39,8 +44,8 @@ namespace TauCeti.Complex
 
 variable {F : ℂ → ℝ} {x₀ : ℂ}
 
-/-- A function `F : ℂ → ℝ` vanishing near `x₀` on the horizontal line through `x₀` has derivative
-zero on `1` at `x₀`. -/
+/-- A function $`F : \mathbb{C} \to \mathbb{R}` vanishing near {lean}`x₀` on the horizontal line
+through {lean}`x₀` has derivative zero on $`1` at {lean}`x₀`. -/
 theorem fderiv_apply_one_eq_zero (hreal : ∀ᶠ w in 𝓝 x₀, w.im = x₀.im → F w = 0) :
     fderiv ℝ F x₀ 1 = 0 := by
   by_cases hd : DifferentiableAt ℝ F x₀
@@ -56,9 +61,9 @@ theorem fderiv_apply_one_eq_zero (hreal : ∀ᶠ w in 𝓝 x₀, w.im = x₀.im 
     exact h.unique ((hasDerivAt_const (0 : ℝ) (0 : ℝ)).congr_of_eventuallyEq hev)
   · rw [fderiv_zero_of_not_differentiableAt hd, zero_apply]
 
-/-- **The sign test across a horizontal line.** Let `F : ℂ → ℝ` have nonzero derivative at `x₀`,
-vanish near `x₀` on the horizontal line through `x₀`, and be positive near `x₀` above it. Then its
-derivative at `x₀` is positive on `I`. -/
+/-- *The sign test across a horizontal line.* Let $`F : \mathbb{C} \to \mathbb{R}` have nonzero
+derivative at {lean}`x₀`, vanish near {lean}`x₀` on the horizontal line through {lean}`x₀`, and be
+positive near {lean}`x₀` above it. Then its derivative at {lean}`x₀` is positive on {name}`I`. -/
 theorem fderiv_apply_I_pos {v : ℂ} (hne : fderiv ℝ F x₀ v ≠ 0)
     (hreal : ∀ᶠ w in 𝓝 x₀, w.im = x₀.im → F w = 0)
     (hpos : ∀ᶠ w in 𝓝 x₀, x₀.im < w.im → 0 < F w) :

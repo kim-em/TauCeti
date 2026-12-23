@@ -7,39 +7,45 @@ module
 
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Image
 import TauCeti.Analysis.Complex.PlaneSeparation.JordanCurve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwarz--Christoffel image of a simple boundary polygon
 
-Let `F = schwarzChristoffelPrimitive a e z₀` and let `P` be the range of the compactified boundary
-path `schwarzChristoffelCompactifiedBoundary a e z₀`, under the standing assumptions of
-`TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Image`: every finite prevertex is
-integrable and the total exponent is less than `-1`. No convexity is assumed: the turning
-exponents may have either sign, so the polygon may have reentrant corners.
+Let $`F = \operatorname{schwarzChristoffelPrimitive}(a, e, z_0)` and let $`P` be the range of the
+compactified boundary path $`\operatorname{schwarzChristoffelCompactifiedBoundary}(a, e, z_0)`,
+under the standing assumptions of
+{module}`TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Image`: every finite prevertex is
+integrable and the total exponent is less than $`-1`. No convexity is assumed: the turning exponents
+may have either sign, so the polygon may have reentrant corners.
 
-When the compactified boundary path is injective, `P` is a Jordan curve, and the image of the
-upper half-plane **does not meet `P`**: the image is open and lies in the filled hull of `P`, and
+When the compactified boundary path is injective, $`P` is a Jordan curve, and the image of the
+upper half-plane *does not meet $`P`*: the image is open and lies in the filled hull of $`P`, and
 an open set in the filled hull of a Jordan curve misses the curve
-(`TauCeti.IsJordanCurve.disjoint_of_isOpen_of_subset_filledHull`). Consequently the image is
-exactly one complementary component of `P`, and its frontier is all of `P`.
+({name}`TauCeti.IsJordanCurve.disjoint_of_isOpen_of_subset_filledHull`). Consequently the image is
+exactly one complementary component of $`P`, and its frontier is all of $`P`.
 
-Over that component, `TauCeti.isCoveringMapOn_schwarzChristoffelPrimitive` therefore exhibits the
-whole upper half-plane as a covering space. For convex data the covering is a bijection onto the
-interior of the polygon, `TauCeti.bijOn_schwarzChristoffelPrimitive_interior_closedConvexHull`.
+Over that component,
+{name (scope := "TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Covering")}`TauCeti.isCoveringMapOn_schwarzChristoffelPrimitive`
+therefore exhibits the whole upper half-plane as a covering space. For convex data the covering is a
+bijection onto the interior of the polygon,
+{name (scope := "TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Polygon.Mapping")}`TauCeti.bijOn_schwarzChristoffelPrimitive_interior_closedConvexHull`.
 
 ## Main results
 
-* `TauCeti.disjoint_image_schwarzChristoffelPrimitive_range` — the image of the upper half-plane
-  misses a simple compactified boundary path.
-* `TauCeti.image_schwarzChristoffelPrimitive_eq_connectedComponentIn` — the image is the
-  component of the complement of the path containing `F z₀`.
-* `TauCeti.frontier_image_schwarzChristoffelPrimitive_eq_range` — the frontier of the image is the
-  whole path.
+* {forward}`TauCeti.disjoint_image_schwarzChristoffelPrimitive_range` — the image of the upper
+  half-plane misses a simple compactified boundary path.
+* {forward}`TauCeti.image_schwarzChristoffelPrimitive_eq_connectedComponentIn` — the image is the
+  component of the complement of the path containing $`F z_0`.
+* {forward}`TauCeti.frontier_image_schwarzChristoffelPrimitive_eq_range` — the frontier of the image
+  is the whole path.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -51,8 +57,8 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **The Schwarz--Christoffel image misses a simple boundary path.** If every finite prevertex is
-integrable, the total exponent is less than `-1`, and the compactified boundary path is injective,
+/-- *The Schwarz--Christoffel image misses a simple boundary path.* If every finite prevertex is
+integrable, the total exponent is less than $`-1`, and the compactified boundary path is injective,
 then the primitive sends no point of the upper half-plane onto that path. -/
 theorem disjoint_image_schwarzChristoffelPrimitive_range (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     (hfinite : ∀ j, -1 < ∑ i with a i = a j, e i) (hinfty : ∑ i, e i < -1)
@@ -64,10 +70,10 @@ theorem disjoint_image_schwarzChristoffelPrimitive_range (a e : ι → ℝ) (z�
       (isOpen_image_schwarzChristoffelPrimitive a e z₀ isOpen_upperHalfPlaneSet subset_rfl)
       (image_schwarzChristoffelPrimitive_subset_filledHull a e z₀ hfinite hinfty)
 
-/-- **The Schwarz--Christoffel image is a complementary component of a simple boundary path.**
-Under the hypotheses of `TauCeti.disjoint_image_schwarzChristoffelPrimitive_range`, the image of the
-upper half-plane is the component of the complement of the compactified boundary path containing
-the image of the base point. -/
+/-- *The Schwarz--Christoffel image is a complementary component of a simple boundary path.* Under
+the hypotheses of {name}`TauCeti.disjoint_image_schwarzChristoffelPrimitive_range`, the image of the
+upper half-plane is the component of the complement of the compactified boundary path containing the
+image of the base point. -/
 theorem image_schwarzChristoffelPrimitive_eq_connectedComponentIn (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) (hfinite : ∀ j, -1 < ∑ i with a i = a j, e i)
     (hinfty : ∑ i, e i < -1)
@@ -83,9 +89,9 @@ theorem image_schwarzChristoffelPrimitive_eq_connectedComponentIn (a e : ι → 
     (differentiableOn_schwarzChristoffelPrimitive a e z₀).continuousOn).subset_connectedComponentIn
     (mem_image_of_mem _ z₀.im_pos) (subset_compl_iff_disjoint_right.mpr hdisj)
 
-/-- **The frontier of the Schwarz--Christoffel image is a simple boundary path.** Under the
-hypotheses of `TauCeti.disjoint_image_schwarzChristoffelPrimitive_range`, the frontier of the image
-of the upper half-plane is the whole range of the compactified boundary path. -/
+/-- *The frontier of the Schwarz--Christoffel image is a simple boundary path.* Under the hypotheses
+of {name}`TauCeti.disjoint_image_schwarzChristoffelPrimitive_range`, the frontier of the image of
+the upper half-plane is the whole range of the compactified boundary path. -/
 @[simp]
 theorem frontier_image_schwarzChristoffelPrimitive_eq_range (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     (hfinite : ∀ j, -1 < ∑ i with a i = a j, e i) (hinfty : ∑ i, e i < -1)

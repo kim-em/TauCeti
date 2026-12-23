@@ -12,69 +12,75 @@ import TauCeti.Analysis.Complex.Conformal.LocalFrontier
 import TauCeti.Analysis.Complex.Conformal.Reflection.HalfStripExterior
 import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
 import TauCeti.Logic.Function.Update
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conformal maps of the upper half-plane onto polygonal domains
 
-A **polygonal domain** is described here by its local geometry at its boundary points: near a
-boundary point `w` that is not a vertex the domain `U` coincides with an open half-plane
-`{z | 0 < ((z - q) / b).im}`, and near the vertex `v i` it coincides with the open sector of
-opening `(e i + 1) * π` at `v i`.  Both convex and reentrant vertices are allowed.
+A *polygonal domain* is described here by its local geometry at its boundary points: near a boundary
+point $`w` that is not a vertex the domain $`U` coincides with an open half-plane
+$`\{z \mid 0 < \operatorname{im}((z - q) / b)\}`, and near the vertex $`v(i)` it coincides with the
+open sector of opening $`(e(i) + 1) \cdot \pi` at $`v(i)`. Both convex and reentrant vertices are
+allowed.
 
-Let `f` be a holomorphic bijection of the upper half-plane onto such a domain `U` that extends to
-a continuous injection of the closed upper half-plane, with prevertices `f (a i) = v i`, and that
-tends at infinity to a boundary point `p` of `U` which is not a vertex and is not a boundary value
-of `f`.  These are the properties that Carathéodory's boundary correspondence supplies for a
+Let $`f` be a holomorphic bijection of the upper half-plane onto such a domain $`U` that extends to
+a continuous injection of the closed upper half-plane, with prevertices $`f(a(i)) = v(i)`, and that
+tends at infinity to a boundary point $`p` of $`U` which is not a vertex and is not a boundary value
+of $`f`.  These are the properties that Carathéodory's boundary correspondence supplies for a
 Riemann map of a polygon, once it is transported to the upper half-plane with infinity sent to a
 boundary point that is not a vertex; that transport is not carried out here.
 
-An **unbounded polygonal domain** has, besides finitely many vertices, a vertex at infinity:
-far from some point `c` it coincides with the open sector `{|arg ((z - c) / b)| < β * π / 2}` of
-opening `β * π`, where `0 < β < 2`, so that its two unbounded sides lie on lines through `c`.  For
-such a domain the map `f` is instead required to tend to infinity at infinity, so that the point
-at infinity of the half-plane is the prevertex of the vertex at infinity.  The vertex at infinity
-may also have opening `0`: far from `c` the domain coincides with the open half-strip
-`{0 < re ((z - c) / b), 0 < im ((z - c) / b) < π}`, whose two unbounded sides are parallel rays.
-It may also have opening `2`: far from `c` the domain coincides with the exterior of the closed
-half-strip `{0 ≤ re ((z - c) / b), 0 ≤ im ((z - c) / b) ≤ π}`, so that its two parallel
-unbounded sides point the same way and the domain surrounds the half-strip between them.
-That a Riemann map of such a domain has these properties is not established here.
+An *unbounded polygonal domain* has, besides finitely many vertices, a vertex at infinity: far from
+some point $`c` it coincides with the open sector
+$`\{z \mid |\arg((z - c) / b)| < \beta \cdot \pi / 2\}` of opening $`\beta \cdot \pi`, where
+$`0 < \beta < 2`, so that its two unbounded sides lie on lines through $`c`. For such a domain the
+map $`f` is instead required to tend to infinity at infinity, so that the point at infinity of the
+half-plane is the prevertex of the vertex at infinity. The vertex at infinity may also have opening
+$`0`: far from $`c` the domain coincides with the open half-strip
+$`\{0 < \operatorname{re}((z - c) / b),\ 0 < \operatorname{im}((z - c) / b) < \pi\}`, whose two
+unbounded sides are parallel rays. It may also have opening $`2`: far from $`c` the domain coincides
+with the exterior of the closed half-strip
+$`\{0 \le \operatorname{re}((z - c) / b),\ 0 \le \operatorname{im}((z - c) / b) \le \pi\}`, so that
+its two parallel unbounded sides point the same way and the domain surrounds the half-strip between
+them. That a Riemann map of such a domain has these properties is not established here.
 
 This file derives from these global conditions the local side and corner conditions of
-`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_boundary`, together with the
-limit of `z * f''(z) / f'(z)` at infinity, which is `-2` in the bounded case, `β - 1` for a sector
-at infinity, `-1` for a half-strip, and `1` for the exterior of a half-strip, and so proves that
-such an `f` is an affine image of the normalized Schwarz--Christoffel primitive for the
-prevertices `a i` and the turning exponents `e i`.  The only geometric input is local: a boundary
-value of `f` lies on the frontier of `U`, and near a side or a vertex, or far out along an
+{name}`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_boundary`, together with
+the limit of $`z \cdot f''(z) / f'(z)` at infinity, which is $`-2` in the bounded case, $`\beta - 1`
+for a sector at infinity, $`-1` for a half-strip, and $`1` for the exterior of a half-strip, and so
+proves that such an $`f` is an affine image of the normalized Schwarz--Christoffel primitive for the
+prevertices $`a(i)` and the turning exponents $`e(i)`. The only geometric input is local: a boundary
+value of $`f` lies on the frontier of $`U`, and near a side or a vertex, or far out along an
 unbounded side, that frontier lies on the bounding line or on the two bounding rays.
 
 ## Main results
 
-* `TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_domain` -- a conformal
-  map of the upper half-plane onto a polygonal domain, continuous and injective up to the real
-  axis and tending to a side at infinity, is an affine image of the Schwarz--Christoffel
+* {forward}`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_domain` -- a
+  conformal map of the upper half-plane onto a polygonal domain, continuous and injective up to the
+  real axis and tending to a side at infinity, is an affine image of the Schwarz--Christoffel
   primitive.
-* `TauCeti.exponent_sum_eq_neg_two_of_polygonal_domain` -- the turning exponents of such a polygonal
-  domain sum to `-2`: its interior angles sum to `(n - 2) * π`.
-* `TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_unbounded_polygonal_domain` -- a
-  conformal map of the upper half-plane onto an unbounded polygonal domain, continuous and
+* {forward}`TauCeti.exponent_sum_eq_neg_two_of_polygonal_domain` -- the turning exponents of such a
+  polygonal domain sum to $`-2`: its interior angles sum to $`(n - 2) \cdot \pi`.
+* {forward}`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_unbounded_polygonal_domain` --
+  a conformal map of the upper half-plane onto an unbounded polygonal domain, continuous and
   injective up to the real axis and tending to infinity at infinity, is an affine image of the
   Schwarz--Christoffel primitive.
-* `TauCeti.exponent_sum_eq_sub_one_of_unbounded_polygonal_domain` -- the turning exponents of the
-  finite vertices of such a domain sum to `β - 1`.
-* `TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_halfStrip_polygonal_domain` and
-  `TauCeti.exponent_sum_eq_neg_one_of_halfStrip_polygonal_domain` -- the same for a polygonal
-  domain with a half-strip end, whose finite turning exponents sum to `-1`.
-* `TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_halfStripExterior_polygonal_domain`
-  and `TauCeti.exponent_sum_eq_one_of_halfStripExterior_polygonal_domain` -- the same for a
-  polygonal domain whose end is the exterior of a half-strip, whose finite turning exponents sum
-  to `1`.
+* {forward}`TauCeti.exponent_sum_eq_sub_one_of_unbounded_polygonal_domain` -- the turning exponents
+  of the finite vertices of such a domain sum to $`\beta - 1`.
+* {forward}`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_halfStrip_polygonal_domain`
+  and {forward}`TauCeti.exponent_sum_eq_neg_one_of_halfStrip_polygonal_domain` -- the same for a
+  polygonal domain with a half-strip end, whose finite turning exponents sum to $`-1`.
+* {forward}`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_halfStripExterior_polygonal_domain`
+  and {forward}`TauCeti.exponent_sum_eq_one_of_halfStripExterior_polygonal_domain` -- the same for a
+  polygonal domain whose end is the exterior of a half-strip, whose finite turning exponents sum to
+  $`1`.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -85,13 +91,13 @@ namespace TauCeti
 
 variable {U : Set ℂ}
 
-/-! ### Boundary values of a conformal map onto `U` -/
+/-! ### Boundary values of a conformal map onto $`U` -/
 
 variable {f : ℂ → ℂ}
 
-/-- **Side condition.**  Near a real point `x` whose image lies on a side of `U`, the boundary
-values of `f` run along the line of that side and the nearby upper half-plane is carried to the
-side of that line on which `U` lies. -/
+/-- *Side condition.* Near a real point {lean}`x` whose image lies on a side of {lean}`U`, the
+boundary values of {lean}`f` run along the line of that side and the nearby upper half-plane is
+carried to the side of that line on which {lean}`U` lies. -/
 private theorem exists_ball_im_div_of_image_eq (hfc : ContinuousOn f {z : ℂ | 0 ≤ z.im})
     (hfi : InjOn f {z : ℂ | 0 ≤ z.im}) (hfU : f '' upperHalfPlaneSet = U) {x q b : ℂ} {ρ : ℝ}
     (hx : x.im = 0) (hρ : 0 < ρ) (hU : ∀ z ∈ ball (f x) ρ, (z ∈ U ↔ 0 < ((z - q) / b).im)) :
@@ -106,9 +112,9 @@ private theorem exists_ball_im_div_of_image_eq (hfc : ContinuousOn f {z : ℂ | 
         (notMem_image_upperHalfPlaneSet_of_im_eq_zero hfi hz0))
   · exact (hU _ (hball hz0.le hz)).mp (hfU ▸ mem_image_of_mem f hz0)
 
-/-- **Corner condition.**  Near a real point `x` whose image is a vertex of `U`, the nearby upper
-half-plane is carried into the open sector at that vertex and the other boundary values of `f`
-lie on its two bounding rays. -/
+/-- *Corner condition.* Near a real point {lean}`x` whose image is a vertex of {lean}`U`, the nearby
+upper half-plane is carried into the open sector at that vertex and the other boundary values of
+{lean}`f` lie on its two bounding rays. -/
 private theorem exists_ball_abs_arg_div_of_image_eq (hfc : ContinuousOn f {z : ℂ | 0 ≤ z.im})
     (hfi : InjOn f {z : ℂ | 0 ≤ z.im}) (hfU : f '' upperHalfPlaneSet = U) {x b : ℂ} {ρ α : ℝ}
     (hx : x.im = 0) (hρ : 0 < ρ)
@@ -126,10 +132,11 @@ private theorem exists_ball_abs_arg_div_of_image_eq (hfc : ContinuousOn f {z : �
           (fun w (hw : 0 < w.im) ↦ hw.le)) hz0
         (notMem_image_upperHalfPlaneSet_of_im_eq_zero hfi hz0))
 
-/-- **Condition at infinity.**  If `f` tends at infinity to a point `p` on a side of `U` which is
-not a value of `f`, then in the coordinate `w ↦ -w⁻¹` at infinity, and after normalizing that side
-to the real axis, `f` extends continuously and injectively across `0`, with real boundary values
-and the upper half-plane mapped into the upper half-plane. -/
+/-- *Condition at infinity.* If {lean}`f` tends at infinity to a point {lean}`p` on a side of
+{lean}`U` which is not a value of {lean}`f`, then in the coordinate $`w \mapsto -w^{-1}` at
+infinity, and after normalizing that side to the real axis, {lean}`f` extends continuously and
+injectively across $`0`, with real boundary values and the upper half-plane mapped into the upper
+half-plane. -/
 private theorem exists_eqOn_neg_inv_of_tendsto (hfc : ContinuousOn f {z : ℂ | 0 ≤ z.im})
     (hfi : InjOn f {z : ℂ | 0 ≤ z.im}) (hfU : f '' upperHalfPlaneSet = U) {p q b : ℂ} {ρ : ℝ}
     (hp : Tendsto f (cobounded ℂ ⊓ 𝓟 {z : ℂ | 0 ≤ z.im}) (𝓝 p))
@@ -180,9 +187,10 @@ private theorem exists_eqOn_neg_inv_of_tendsto (hfc : ContinuousOn f {z : ℂ | 
     simpa using hfi (im_neg_inv_nonneg.mpr hw₁.1.2) (im_neg_inv_nonneg.mpr hw₂.1.2) h
   · exact hnotp w hw.2 h.symm
 
-/-- **Condition at infinity, from the global data.**  If `f` tends at infinity to a point `p`
-which is not a value of `f` on the closed upper half-plane, and hence not a vertex, then `p` lies on
-a side of `U`, and `z * f''(z) / f'(z) → -2` as `z` tends to infinity in the upper half-plane. -/
+/-- *Condition at infinity, from the global data.* If {lean}`f` tends at infinity to a point
+{lean}`p` which is not a value of {lean}`f` on the closed upper half-plane, and hence not a vertex,
+then {lean}`p` lies on a side of {lean}`U`, and $`z \cdot f''(z) / f'(z) \to -2` as $`z` tends to
+infinity in the upper half-plane. -/
 private theorem tendsto_mul_logDeriv_deriv_of_tendsto_of_side {ι : Type*} {a : ι → ℝ}
     {v : ι → ℂ} {p : ℂ} (hf : DifferentiableOn ℂ f upperHalfPlaneSet)
     (hfc : ContinuousOn f {z : ℂ | 0 ≤ z.im}) (hfi : InjOn f {z : ℂ | 0 ≤ z.im})
@@ -207,9 +215,10 @@ private theorem tendsto_mul_logDeriv_deriv_of_tendsto_of_side {ι : Type*} {a : 
   exact tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_neg_inv hr hgf hgcont
     (differentiableOn_of_eqOn_neg_inv hf hgf) hgreal hgupper hginj
 
-/-- **Condition at a vertex at infinity.**  If `f` tends to infinity at infinity, and far from `c`
-the domain `U` coincides with the open sector `{|arg ((z - c) / b)| < β * π / 2}` of opening
-`β * π`, where `0 < β < 2`, then `z * f''(z) / f'(z) → β - 1` as `z` tends to infinity in the
+/-- *Condition at a vertex at infinity.* If {lean}`f` tends to infinity at infinity, and far from
+{lean}`c` the domain {lean}`U` coincides with the open sector
+$`\{z \mid |\arg((z - c) / b)| < \beta \cdot \pi / 2\}` of opening $`\beta \cdot \pi`, where
+$`0 < \beta < 2`, then $`z \cdot f''(z) / f'(z) \to \beta - 1` as $`z` tends to infinity in the
 upper half-plane. -/
 private theorem tendsto_mul_logDeriv_deriv_of_tendsto_cobounded {β ρ : ℝ} {c b : ℂ}
     (hβ : β ∈ Ioo (0 : ℝ) 2) (hb : b ≠ 0) (hf : DifferentiableOn ℂ f upperHalfPlaneSet)
@@ -264,11 +273,13 @@ private theorem tendsto_mul_logDeriv_deriv_of_tendsto_cobounded {β ρ : ℝ} {c
           (fun w (hw : 0 < w.im) ↦ hw.le)) him
         (notMem_image_upperHalfPlaneSet_of_im_eq_zero hfi him))
 
-/-- Let `f` map the upper half-plane onto `U`, continuously and injectively up to the real axis,
-and tend to infinity at infinity, and let `U` coincide far from `c` with the open half-strip
-`{0 < re ((z - c) / b), 0 < im ((z - c) / b) < π}`.  Then near `0` in the coordinate
-`w ↦ -w⁻¹`, the normalized map `ζ w = (f (-w⁻¹) - c) / b` takes the upper half-plane into the
-half-strip, and the nonzero real points onto its two bounding rays `im ζ ∈ {0, π}`. -/
+/-- Let {lean}`f` map the upper half-plane onto {lean}`U`, continuously and injectively up to the
+real axis, and tend to infinity at infinity, and let {lean}`U` coincide far from {lean}`c` with the
+open half-strip
+$`\{0 < \operatorname{re}((z - c) / b),\ 0 < \operatorname{im}((z - c) / b) < \pi\}`. Then near $`0`
+in the coordinate $`w \mapsto -w^{-1}`, the normalized map $`\zeta w = (f (-w^{-1}) - c) / b` takes
+the upper half-plane into the half-strip, and the nonzero real points onto its two bounding rays
+$`\operatorname{im} \zeta \in \{0, \pi\}`. -/
 private theorem exists_ball_mem_halfStrip_of_tendsto_cobounded {ρ : ℝ} {c b : ℂ}
     (hfc : ContinuousOn f {z : ℂ | 0 ≤ z.im}) (hfi : InjOn f {z : ℂ | 0 ≤ z.im})
     (hfU : f '' upperHalfPlaneSet = U)
@@ -298,10 +309,10 @@ private theorem exists_ball_mem_halfStrip_of_tendsto_cobounded {ρ : ℝ} {c b :
           (fun w (hw : 0 < w.im) ↦ hw.le)) him
         (notMem_image_upperHalfPlaneSet_of_im_eq_zero hfi him))
 
-/-- **Condition at a parallel-sided end at infinity.**  If `f` tends to infinity at infinity, and
-far from `c` the domain `U` coincides with the open half-strip
-`{0 < re ((z - c) / b), 0 < im ((z - c) / b) < π}`, then `z * f''(z) / f'(z) → -1` as `z` tends to
-infinity in the upper half-plane. -/
+/-- *Condition at a parallel-sided end at infinity.* If {lean}`f` tends to infinity at infinity, and
+far from {lean}`c` the domain {lean}`U` coincides with the open half-strip
+$`\{0 < \operatorname{re}((z - c) / b),\ 0 < \operatorname{im}((z - c) / b) < \pi\}`, then
+$`z \cdot f''(z) / f'(z) \to -1` as $`z` tends to infinity in the upper half-plane. -/
 private theorem tendsto_mul_logDeriv_deriv_of_tendsto_cobounded_of_halfStrip {ρ : ℝ} {c b : ℂ}
     (hb : b ≠ 0) (hf : DifferentiableOn ℂ f upperHalfPlaneSet)
     (hfc : ContinuousOn f {z : ℂ | 0 ≤ z.im}) (hfi : InjOn f {z : ℂ | 0 ≤ z.im})
@@ -349,9 +360,9 @@ private theorem tendsto_mul_logDeriv_deriv_of_tendsto_cobounded_of_halfStrip {ρ
 
 /-! ### The Schwarz--Christoffel formula -/
 
-/-- The Schwarz--Christoffel formula for a conformal map onto a polygonal domain, given the
-limit `L` of `z * f''(z) / f'(z)` at infinity; the bounded and unbounded cases differ only in how
-that limit is obtained. -/
+/-- The Schwarz--Christoffel formula for a conformal map onto a polygonal domain, given the limit
+{lean}`L` of $`z \cdot f''(z) / f'(z)` at infinity; the bounded and unbounded cases differ only in
+how that limit is obtained. -/
 private theorem eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_domain_of_tendsto
     {ι : Type*} [Fintype ι] (a e : ι → ℝ) (ha : Function.Injective a)
     (he : ∀ i, e i ∈ Ioo (-1 : ℝ) 1) (z₀ : UpperHalfPlane) {v : ι → ℂ} {L : ℂ}
@@ -387,8 +398,8 @@ private theorem eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_doma
       exists_ball_abs_arg_div_of_image_eq hfc hfi hfU (ofReal_im (a i)) hρ hU
     exact ⟨r, hr, b, hfc.mono inter_subset_right, hfi.mono inter_subset_right, hupper, hreal⟩
 
-/-- The turning exponents of a polygonal domain sum to the limit `L` of `z * f''(z) / f'(z)` at
-infinity, for a conformal map `f` onto it. -/
+/-- The turning exponents of a polygonal domain sum to the limit {lean}`L` of
+$`z \cdot f''(z) / f'(z)` at infinity, for a conformal map {lean}`f` onto it. -/
 private theorem exponent_sum_eq_of_polygonal_domain_of_tendsto
     {ι : Type*} [Fintype ι] (a e : ι → ℝ) (ha : Function.Injective a)
     (he : ∀ i, e i ∈ Ioo (-1 : ℝ) 1) {v : ι → ℂ} {L : ℂ}
@@ -414,17 +425,18 @@ private theorem exponent_sum_eq_of_polygonal_domain_of_tendsto
   exact exponent_sum_eq_of_logDeriv_deriv_eqOn (fun i => (a i : ℂ)) (fun i => (e i : ℂ)) hpre
     hinfty
 
-/-- **The Schwarz--Christoffel formula for a conformal map onto a polygonal domain.**  Let `U`
-coincide near each boundary point that is not a vertex with an open half-plane, and near the
-vertex `v i` with the open sector of opening `(e i + 1) * π` at `v i`.  Let `f` be holomorphic on
-the upper half-plane, map it onto `U`, and extend to a continuous injection of the closed upper
-half-plane with `f (a i) = v i`; suppose also that `f z` tends at infinity to a point `p` which
-is not a value of `f` on the closed upper half-plane.  Then throughout the upper half-plane
+/-- *The Schwarz--Christoffel formula for a conformal map onto a polygonal domain.* Let {lean}`U`
+coincide near each boundary point that is not a vertex with an open half-plane, and near the vertex
+$`v(i)` with the open sector of opening $`(e(i) + 1) \cdot \pi` at $`v(i)`. Let {lean}`f` be
+holomorphic on the upper half-plane, map it onto {lean}`U`, and extend to a continuous injection of
+the closed upper half-plane with $`f(a(i)) = v(i)`; suppose also that $`f(z)` tends at infinity to a
+point {lean}`p` which is not a value of {lean}`f` on the closed upper half-plane. Then throughout
+the upper half-plane
 
-`f z = (f'(z₀) / integrand(z₀)) * F z + f z₀`,
+$`f(z) = (f'(z_0) / \operatorname{integrand}(z_0)) \cdot F(z) + f(z_0)`,
 
-where `F` is the normalized Schwarz--Christoffel primitive for the prevertices `a` and the turning
-exponents `e`. -/
+where $`F` is the normalized Schwarz--Christoffel primitive for the prevertices {lean}`a` and the
+turning exponents {lean}`e`. -/
 theorem eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_domain
     {ι : Type*} [Fintype ι] (a e : ι → ℝ) (ha : Function.Injective a)
     (he : ∀ i, e i ∈ Ioo (-1 : ℝ) 1) (z₀ : UpperHalfPlane) {v : ι → ℂ} {p : ℂ}
@@ -443,10 +455,10 @@ theorem eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_domain
     hfc hfi hfU hfv hside hcorner
     (tendsto_mul_logDeriv_deriv_of_tendsto_of_side hf hfc hfi hfU hfv hp hpf hside)
 
-/-- **The angle sum of a polygonal domain.**  Under the hypotheses of
-`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_domain`, the turning exponents
-sum to `-2`.  Equivalently, the interior angles `(e i + 1) * π` of the polygon sum to
-`(n - 2) * π`, where `n` is the number of vertices. -/
+/-- *The angle sum of a polygonal domain.* Under the hypotheses of
+{name}`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_domain`, the turning
+exponents sum to $`-2`. Equivalently, the interior angles $`(e(i) + 1) \cdot \pi` of the polygon sum
+to $`(n - 2) \cdot \pi`, where $`n` is the number of vertices. -/
 theorem exponent_sum_eq_neg_two_of_polygonal_domain
     {ι : Type*} [Fintype ι] (a e : ι → ℝ) (ha : Function.Injective a)
     (he : ∀ i, e i ∈ Ioo (-1 : ℝ) 1) {v : ι → ℂ} {p : ℂ}
@@ -463,19 +475,20 @@ theorem exponent_sum_eq_neg_two_of_polygonal_domain
   exact_mod_cast exponent_sum_eq_of_polygonal_domain_of_tendsto a e ha he hf hfc hfi hfU hfv hside
     hcorner (tendsto_mul_logDeriv_deriv_of_tendsto_of_side hf hfc hfi hfU hfv hp hpf hside)
 
-/-- **The Schwarz--Christoffel formula for a conformal map onto an unbounded polygonal domain.**
-Let `U` coincide near each boundary point that is not a vertex with an open half-plane, near the
-vertex `v i` with the open sector of opening `(e i + 1) * π` at `v i`, and far from a point `c`
-with the open sector `{|arg ((z - c) / b)| < β * π / 2}` of opening `β * π`, where `0 < β < 2`:
-so `U` has, besides the finite vertices, a vertex at infinity between two unbounded sides on lines
-through `c`.  Let `f` be holomorphic on the upper half-plane, map it onto `U`, and extend to a
-continuous injection of the closed upper half-plane with `f (a i) = v i`; suppose also that `f z`
-tends to infinity at infinity.  Then throughout the upper half-plane
+/-- *The Schwarz--Christoffel formula for a conformal map onto an unbounded polygonal domain.* Let
+{lean}`U` coincide near each boundary point that is not a vertex with an open half-plane, near the
+vertex $`v(i)` with the open sector of opening $`(e(i) + 1) \cdot \pi` at $`v(i)`, and far from a
+point $`c` with the open sector $`\{z \mid |\arg((z - c) / b)| < \beta \cdot \pi / 2\}` of opening
+$`\beta \cdot \pi`, where $`0 < \beta < 2`: so {lean}`U` has, besides the finite vertices, a vertex
+at infinity between two unbounded sides on lines through $`c`. Let {lean}`f` be holomorphic on the
+upper half-plane, map it onto {lean}`U`, and extend to a continuous injection of the closed upper
+half-plane with $`f(a(i)) = v(i)`; suppose also that $`f(z)` tends to infinity at infinity. Then
+throughout the upper half-plane
 
-`f z = (f'(z₀) / integrand(z₀)) * F z + f z₀`,
+$`f(z) = (f'(z_0) / \operatorname{integrand}(z_0)) \cdot F(z) + f(z_0)`,
 
-where `F` is the normalized Schwarz--Christoffel primitive for the prevertices `a` and the turning
-exponents `e`. -/
+where $`F` is the normalized Schwarz--Christoffel primitive for the prevertices {lean}`a` and the
+turning exponents {lean}`e`. -/
 theorem eqOn_const_mul_schwarzChristoffelPrimitive_add_of_unbounded_polygonal_domain
     {ι : Type*} [Fintype ι] (a e : ι → ℝ) (ha : Function.Injective a)
     (he : ∀ i, e i ∈ Ioo (-1 : ℝ) 1) (z₀ : UpperHalfPlane) {v : ι → ℂ} {β : ℝ}
@@ -497,12 +510,13 @@ theorem eqOn_const_mul_schwarzChristoffelPrimitive_add_of_unbounded_polygonal_do
     hf hfc hfi hfU hfv hside hcorner
     (tendsto_mul_logDeriv_deriv_of_tendsto_cobounded hβ hb hf hfc hfi hfU hp hU)
 
-/-- **The angle sum of an unbounded polygonal domain.**  Under the hypotheses of
-`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_unbounded_polygonal_domain`, the
-turning exponents of the finite vertices sum to `β - 1`.  Equivalently, the finite vertices of the
-polygon, of interior angles `(e i + 1) * π`, together with the vertex at infinity of opening
-`β * π`, have interior angles summing to `(n - 2) * π` when the vertex at infinity is assigned the
-angle `-β * π`, where `n` is the number of vertices including the one at infinity. -/
+/-- *The angle sum of an unbounded polygonal domain.* Under the hypotheses of
+{name}`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_unbounded_polygonal_domain`, the
+turning exponents of the finite vertices sum to $`\beta - 1`. Equivalently, the finite vertices of
+the polygon, of interior angles $`(e(i) + 1) \cdot \pi`, together with the vertex at infinity of
+opening $`\beta \cdot \pi`, have interior angles summing to $`(n - 2) \cdot \pi` when the vertex at
+infinity is assigned the angle $`-\beta \cdot \pi`, where $`n` is the number of vertices including
+the one at infinity. -/
 theorem exponent_sum_eq_sub_one_of_unbounded_polygonal_domain
     {ι : Type*} [Fintype ι] (a e : ι → ℝ) (ha : Function.Injective a)
     (he : ∀ i, e i ∈ Ioo (-1 : ℝ) 1) {v : ι → ℂ} {β : ℝ} (hβ : β ∈ Ioo (0 : ℝ) 2)
@@ -521,19 +535,20 @@ theorem exponent_sum_eq_sub_one_of_unbounded_polygonal_domain
   exact_mod_cast exponent_sum_eq_of_polygonal_domain_of_tendsto a e ha he hf hfc hfi hfU hfv hside
     hcorner (tendsto_mul_logDeriv_deriv_of_tendsto_cobounded hβ hb hf hfc hfi hfU hp hU)
 
-/-- **The Schwarz--Christoffel formula for a conformal map onto a polygonal domain with a
-half-strip end.**  Let `U` coincide near each boundary point that is not a vertex with an open
-half-plane, near the vertex `v i` with the open sector of opening `(e i + 1) * π` at `v i`, and far
-from a point `c` with the open half-strip `{0 < re ((z - c) / b), 0 < im ((z - c) / b) < π}`: so
-`U` has, besides the finite vertices, a vertex at infinity of opening `0` between two parallel
-unbounded sides.  Let `f` be holomorphic on the upper half-plane, map it onto `U`, and extend to a
-continuous injection of the closed upper half-plane with `f (a i) = v i`; suppose also that `f z`
-tends to infinity at infinity.  Then throughout the upper half-plane
+/-- *The Schwarz--Christoffel formula for a conformal map onto a polygonal domain with a half-strip
+end.* Let {lean}`U` coincide near each boundary point that is not a vertex with an open half-plane,
+near the vertex $`v(i)` with the open sector of opening $`(e(i) + 1) \cdot \pi` at $`v(i)`, and far
+from a point $`c` with the open half-strip
+$`\{0 < \operatorname{re}((z - c) / b),\ 0 < \operatorname{im}((z - c) / b) < \pi\}`: so {lean}`U`
+has, besides the finite vertices, a vertex at infinity of opening $`0` between two parallel
+unbounded sides. Let {lean}`f` be holomorphic on the upper half-plane, map it onto {lean}`U`, and
+extend to a continuous injection of the closed upper half-plane with $`f(a(i)) = v(i)`; suppose also
+that $`f(z)` tends to infinity at infinity. Then throughout the upper half-plane
 
-`f z = (f'(z₀) / integrand(z₀)) * F z + f z₀`,
+$`f(z) = (f'(z_0) / \operatorname{integrand}(z_0)) \cdot F(z) + f(z_0)`,
 
-where `F` is the normalized Schwarz--Christoffel primitive for the prevertices `a` and the turning
-exponents `e`. -/
+where $`F` is the normalized Schwarz--Christoffel primitive for the prevertices {lean}`a` and the
+turning exponents {lean}`e`. -/
 theorem eqOn_const_mul_schwarzChristoffelPrimitive_add_of_halfStrip_polygonal_domain
     {ι : Type*} [Fintype ι] (a e : ι → ℝ) (ha : Function.Injective a)
     (he : ∀ i, e i ∈ Ioo (-1 : ℝ) 1) (z₀ : UpperHalfPlane) {v : ι → ℂ}
@@ -554,10 +569,10 @@ theorem eqOn_const_mul_schwarzChristoffelPrimitive_add_of_halfStrip_polygonal_do
     hf hfc hfi hfU hfv hside hcorner
     (tendsto_mul_logDeriv_deriv_of_tendsto_cobounded_of_halfStrip hb hf hfc hfi hfU hp hU)
 
-/-- **The angle sum of a polygonal domain with a half-strip end.**  Under the hypotheses of
-`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_halfStrip_polygonal_domain`, the
-turning exponents of the finite vertices sum to `-1`: this is the opening `β = 0` case of
-`TauCeti.exponent_sum_eq_sub_one_of_unbounded_polygonal_domain`. -/
+/-- *The angle sum of a polygonal domain with a half-strip end.*  Under the hypotheses of
+{name}`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_halfStrip_polygonal_domain`, the
+turning exponents of the finite vertices sum to $`-1`: this is the opening $`\beta = 0` case of
+{name}`TauCeti.exponent_sum_eq_sub_one_of_unbounded_polygonal_domain`. -/
 theorem exponent_sum_eq_neg_one_of_halfStrip_polygonal_domain
     {ι : Type*} [Fintype ι] (a e : ι → ℝ) (ha : Function.Injective a)
     (he : ∀ i, e i ∈ Ioo (-1 : ℝ) 1) {v : ι → ℂ}
@@ -576,20 +591,21 @@ theorem exponent_sum_eq_neg_one_of_halfStrip_polygonal_domain
   exact_mod_cast exponent_sum_eq_of_polygonal_domain_of_tendsto a e ha he hf hfc hfi hfU hfv hside
     hcorner (tendsto_mul_logDeriv_deriv_of_tendsto_cobounded_of_halfStrip hb hf hfc hfi hfU hp hU)
 
-/-- **The Schwarz--Christoffel formula for a conformal map onto a polygonal domain whose end is
-the exterior of a half-strip.**  Let `U` coincide near each boundary point that is not a vertex
-with an open half-plane, near the vertex `v i` with the open sector of opening `(e i + 1) * π` at
-`v i`, and far from a point `c` with the exterior of the closed half-strip
-`{0 ≤ re ((z - c) / b), 0 ≤ im ((z - c) / b) ≤ π}`: so `U` has, besides the finite vertices, a
-vertex at infinity of opening `2 * π` between two parallel unbounded sides pointing the same
-way.  Let `f` be holomorphic on the upper half-plane, map it onto `U`, and extend to a continuous
-injection of the closed upper half-plane with `f (a i) = v i`; suppose also that `f z` tends to
-infinity at infinity.  Then throughout the upper half-plane
+/-- *The Schwarz--Christoffel formula for a conformal map onto a polygonal domain whose end is the
+exterior of a half-strip.* Let {lean}`U` coincide near each boundary point that is not a vertex with
+an open half-plane, near the vertex $`v(i)` with the open sector of opening $`(e(i) + 1) \cdot \pi`
+at $`v(i)`, and far from a point $`c` with the exterior of the closed half-strip
+$`\{0 \le \operatorname{re}((z - c) / b),\ 0 \le \operatorname{im}((z - c) / b) \le \pi\}`: so
+{lean}`U` has, besides the finite vertices, a vertex at infinity of opening $`2 \cdot \pi` between
+two parallel unbounded sides pointing the same way. Let {lean}`f` be holomorphic on the upper
+half-plane, map it onto {lean}`U`, and extend to a continuous injection of the closed upper
+half-plane with $`f(a(i)) = v(i)`; suppose also that $`f(z)` tends to infinity at infinity. Then
+throughout the upper half-plane
 
-`f z = (f'(z₀) / integrand(z₀)) * F z + f z₀`,
+$`f(z) = (f'(z_0) / \operatorname{integrand}(z_0)) \cdot F(z) + f(z_0)`,
 
-where `F` is the normalized Schwarz--Christoffel primitive for the prevertices `a` and the turning
-exponents `e`. -/
+where $`F` is the normalized Schwarz--Christoffel primitive for the prevertices {lean}`a` and the
+turning exponents {lean}`e`. -/
 theorem eqOn_const_mul_schwarzChristoffelPrimitive_add_of_halfStripExterior_polygonal_domain
     {ι : Type*} [Fintype ι] (a e : ι → ℝ) (ha : Function.Injective a)
     (he : ∀ i, e i ∈ Ioo (-1 : ℝ) 1) (z₀ : UpperHalfPlane) {v : ι → ℂ}
@@ -610,11 +626,11 @@ theorem eqOn_const_mul_schwarzChristoffelPrimitive_add_of_halfStripExterior_poly
     hf hfc hfi hfU hfv hside hcorner
     (tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_halfStripExterior hb hf hfc hfi hfU hp hU)
 
-/-- **The angle sum of a polygonal domain whose end is the exterior of a half-strip.**  Under the
+/-- *The angle sum of a polygonal domain whose end is the exterior of a half-strip.* Under the
 hypotheses of
-`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_halfStripExterior_polygonal_domain`,
-the turning exponents of the finite vertices sum to `1`: this is the opening `β = 2` case of
-`TauCeti.exponent_sum_eq_sub_one_of_unbounded_polygonal_domain`. -/
+{name}`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_halfStripExterior_polygonal_domain`,
+the turning exponents of the finite vertices sum to $`1`: this is the opening $`\beta = 2` case of
+{name}`TauCeti.exponent_sum_eq_sub_one_of_unbounded_polygonal_domain`. -/
 theorem exponent_sum_eq_one_of_halfStripExterior_polygonal_domain
     {ι : Type*} [Fintype ι] (a e : ι → ℝ) (ha : Function.Injective a)
     (he : ∀ i, e i ∈ Ioo (-1 : ℝ) 1) {v : ι → ℂ}

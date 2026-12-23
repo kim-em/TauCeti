@@ -17,84 +17,94 @@ import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Topology.Order.Compact
 import TauCeti.Algebra.MvPolynomial.AevalConstX
 import TauCeti.Topology.Algebra.MvPolynomial.Nonvanishing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Polynomial hulls and polynomially convex sets in `ℂⁿ`
+# Polynomial hulls and polynomially convex sets in $`\mathbb{C}^n`
 
-The *polynomial hull* of a set `K ⊆ ℂⁿ` is the set of points `z` at which every polynomial is
-bounded in modulus by any bound it satisfies on `K`; for compact `K` this is the set of `z` with
-`|p(z)| ≤ max_K |p|` for every polynomial `p`. A set is *polynomially convex* if it contains its
-polynomial hull. Polynomially convex compact sets are the natural domains of polynomial
-approximation in several complex variables (the Oka–Weil theorem), and the interiors of their
-polynomial polyhedron neighbourhoods form cofinal systems of Stein neighbourhoods, along which
+The _polynomial hull_ of a set $`K \subseteq \mathbb{C}^n` is the set of points $`z` at which every
+polynomial is bounded in modulus by any bound it satisfies on $`K`; for compact $`K` this is the set
+of $`z` with $`|p(z)| \le \max_K |p|` for every polynomial $`p`. A set is _polynomially convex_ if
+it contains its polynomial hull. Polynomially convex compact sets are the natural domains of
+polynomial approximation in several complex variables (the Oka–Weil theorem), and the interiors of
+their polynomial polyhedron neighbourhoods form cofinal systems of Stein neighbourhoods, along which
 germs of holomorphic functions on compact sets are studied.
 
-Points are modelled as functions `ι → ℂ` for a finite index type `ι`, polynomials as
-`MvPolynomial ι ℂ` and evaluation as `MvPolynomial.eval`; the norm on `ι → ℂ` is the sup norm, so
-its closed balls are closed polydiscs.
+Points are modelled as functions $`\iota \to \mathbb{C}` for a finite index type $`\iota`,
+polynomials as {forward_lean}`MvPolynomial ι ℂ` and evaluation as {name}`MvPolynomial.eval`; the
+norm on $`\iota \to \mathbb{C}` is the sup norm, so its closed balls are closed polydiscs.
 
 The two main results are the following.
 
-* Every compact subset of the real locus `ℝⁿ ⊆ ℂⁿ` is polynomially convex. For `z` outside such a
-  set `K`, the polynomial `p(w) = 1 - ε ∑ᵢ (wᵢ - Re zᵢ)²` is real on `K` with values in `(0, 1]`
-  for small `ε > 0`, while `p(z) = 1 + ε ∑ᵢ (Im zᵢ)²`; one of the two inequalities
-  `|p| ≤ 1 ≤ |p(z)|` is strict at every point of `K` because `z ∉ K`, and compactness makes the
-  separation uniform.
-* A compact polynomially convex set `K` has arbitrarily small polynomially convex compact
-  neighbourhoods of the form `P = closedBall 0 R ∩ ⋂ᵢ {|pᵢ| ≤ 1}` for finitely many polynomials
-  `pᵢ`, with `K` contained in the open set `ball 0 R ∩ ⋂ᵢ {|pᵢ| < 1} ⊆ P`. The points of the
-  compact set `closedBall 0 R \ U` are separated from `K` by polynomials, and finitely many of
-  these separators suffice. When `K` is nonempty the `pᵢ` can be taken nonconstant, and then
-  this open set is exactly the interior of `P`: by the maximum modulus principle the modulus of a
-  nonconstant polynomial has no local maximum, so the interior of `{|p| ≤ 1}` is `{|p| < 1}`.
+* Every compact subset of the real locus $`\mathbb{R}^n \subseteq \mathbb{C}^n` is polynomially
+  convex. For $`z` outside such a set $`K`, the polynomial
+  $`p(w) = 1 - \varepsilon \sum_i (w_i - \operatorname{Re} z_i)^2` is real on $`K` with values in
+  $`(0, 1]` for small $`\varepsilon > 0`, while
+  $`p(z) = 1 + \varepsilon \sum_i (\operatorname{Im} z_i)^2`; one of the two inequalities
+  $`|p| \le 1 \le |p(z)|` is strict at every point of $`K` because $`z \notin K`, and compactness
+  makes the separation uniform.
+* A compact polynomially convex set $`K` has arbitrarily small polynomially convex compact
+  neighbourhoods of the form $`P = \operatorname{closedBall}(0, R) \cap \bigcap_i \{|p_i| \le 1\}`
+  for finitely many polynomials $`p_i`, with $`K` contained in the open set
+  $`\operatorname{ball}(0, R) \cap \bigcap_i \{|p_i| < 1\} \subseteq P`. The points of the compact
+  set $`\operatorname{closedBall}(0, R) \setminus U` are separated from $`K` by polynomials, and
+  finitely many of these separators suffice. When $`K` is nonempty the $`p_i` can be taken
+  nonconstant, and then this open set is exactly the interior of $`P`: by the maximum modulus
+  principle the modulus of a nonconstant polynomial has no local maximum, so the interior of
+  $`\{|p| \le 1\}` is $`\{|p| < 1\}`.
 
 ## Main declarations
 
-* `TauCeti.polynomialHull`: the polynomial hull, a closure operator on sets of points
-  (`extentClosure` of the relation `|p(z)| ≤ c`); the hull of `K` is closed
-  (`TauCeti.isClosed_polynomialHull`).
-* `TauCeti.IsPolynomiallyConvex K`: `K` contains its polynomial hull. Polynomial convexity is
-  preserved by arbitrary intersections (`TauCeti.isPolynomiallyConvex_iInter`) and holds for the
-  sublevel sets `{|p| ≤ c}` (`TauCeti.isPolynomiallyConvex_setOfPred_norm_eval_le`) and for closed
-  balls (`TauCeti.isPolynomiallyConvex_closedBall`).
-* `TauCeti.polynomialPolyhedron R s`: the polynomial polyhedron
-  `closedBall 0 R ∩ ⋂_{p ∈ s} {|p| ≤ 1}`; it is compact
-  (`TauCeti.isCompact_polynomialPolyhedron`) and polynomially convex
-  (`TauCeti.isPolynomiallyConvex_polynomialPolyhedron`), and its interior contains
-  `ball 0 R ∩ ⋂_{p ∈ s} {|p| < 1}`
-  (`TauCeti.ball_inter_biInter_subset_interior_polynomialPolyhedron`), with equality when the
-  radius is nonzero and the polynomials are nonconstant
-  (`TauCeti.interior_polynomialPolyhedron`).
+* {forward}`TauCeti.polynomialHull`: the polynomial hull, a closure operator on sets of points
+  ({name}`extentClosure` of the relation $`|p(z)| \le c`); the hull of $`K` is closed
+  ({forward}`TauCeti.isClosed_polynomialHull`).
+* {forward_lean}`TauCeti.IsPolynomiallyConvex K`: $`K` contains its polynomial hull. Polynomial
+  convexity is preserved by arbitrary intersections ({forward}`TauCeti.isPolynomiallyConvex_iInter`)
+  and holds for the sublevel sets $`\{|p| \le c\}`
+  ({forward}`TauCeti.isPolynomiallyConvex_setOfPred_norm_eval_le`) and for closed balls
+  ({forward}`TauCeti.isPolynomiallyConvex_closedBall`).
+* {forward}`TauCeti.polynomialPolyhedron` $`R` $`s`: the polynomial polyhedron
+  $`\operatorname{closedBall}(0, R) \cap \bigcap_{p \in s} \{|p| \le 1\}`; it is compact
+  ({forward}`TauCeti.isCompact_polynomialPolyhedron`) and polynomially convex
+  ({forward}`TauCeti.isPolynomiallyConvex_polynomialPolyhedron`), and its interior contains
+  $`\operatorname{ball}(0, R) \cap \bigcap_{p \in s} \{|p| < 1\}`
+  ({forward}`TauCeti.ball_inter_biInter_subset_interior_polynomialPolyhedron`), with equality when
+  the radius is nonzero and the polynomials are nonconstant
+  ({forward}`TauCeti.interior_polynomialPolyhedron`).
 
 ## Main results
 
-* `TauCeti.exists_norm_eval_lt_one_lt_of_notMem_polynomialHull`: a point outside the hull of `K`
-  is separated from `K` by a polynomial of modulus `< 1` on `K` and `> 1` at the point.
-* `TauCeti.isPolynomiallyConvex_iff_forall_notMem_exists_norm_eval_lt_one_lt`: `K` is
-  polynomially convex if and only if every point outside `K` is separated from `K` in this way.
-* `IsCompact.notMem_polynomialHull_of_forall_norm_eval_lt`: if `|p| < |p(z)|` at every point of a
-  compact `K`, then `z` is not in the hull of `K`.
-* `IsCompact.isPolynomiallyConvex_of_forall_im_eq_zero`: compact subsets of `ℝⁿ` are polynomially
-  convex.
-* `TauCeti.IsPolynomiallyConvex.exists_polynomialPolyhedron_subset`: the polynomial polyhedron
-  neighbourhoods of a compact polynomially convex set, and
-  `TauCeti.IsPolynomiallyConvex.exists_subset_interior_polynomialPolyhedron`: such a set lies in
-  the interior of a polynomial polyhedron inside any given open neighbourhood.
-* `TauCeti.IsPolynomiallyConvex.exists_polynomialPolyhedron_subset_of_nonempty`: for nonempty `K`,
-  the polynomial polyhedron neighbourhoods can be cut out by nonconstant polynomials.
-* `TauCeti.interior_setOfPred_norm_eval_le`: the interior of `{|p| ≤ c}` is `{|p| < c}` for a
-  nonconstant polynomial `p`.
-* `TauCeti.isPolynomiallyConvex_range_const` and
-  `TauCeti.polynomialHull_image_const_of_not_isBounded`: the diagonal `range (Function.const ι)`
-  is polynomially convex and equals the polynomial hull of `Function.const ι '' K` for every
-  unbounded `K ⊆ ℂ` (in particular, all of `ι → ℂ` for `[Subsingleton ι]` and the real axis,
-  `TauCeti.polynomialHull_image_const_range_ofReal`).
+* {forward}`TauCeti.exists_norm_eval_lt_one_lt_of_notMem_polynomialHull`: a point outside the hull
+  of $`K` is separated from $`K` by a polynomial of modulus $`< 1` on $`K` and $`> 1` at the point.
+* {forward}`TauCeti.isPolynomiallyConvex_iff_forall_notMem_exists_norm_eval_lt_one_lt`: $`K` is
+  polynomially convex if and only if every point outside $`K` is separated from $`K` in this way.
+* {forward}`IsCompact.notMem_polynomialHull_of_forall_norm_eval_lt`: if $`|p| < |p(z)|` at every
+  point of a compact $`K`, then $`z` is not in the hull of $`K`.
+* {forward}`IsCompact.isPolynomiallyConvex_of_forall_im_eq_zero`: compact subsets of $`\mathbb{R}^n`
+  are polynomially convex.
+* {forward}`TauCeti.IsPolynomiallyConvex.exists_polynomialPolyhedron_subset`: the polynomial
+  polyhedron neighbourhoods of a compact polynomially convex set, and
+  {forward}`TauCeti.IsPolynomiallyConvex.exists_subset_interior_polynomialPolyhedron`: such a set
+  lies in the interior of a polynomial polyhedron inside any given open neighbourhood.
+* {forward}`TauCeti.IsPolynomiallyConvex.exists_polynomialPolyhedron_subset_of_nonempty`: for
+  nonempty $`K`, the polynomial polyhedron neighbourhoods can be cut out by nonconstant polynomials.
+* {forward}`TauCeti.interior_setOfPred_norm_eval_le`: the interior of $`\{|p| \le c\}` is
+  $`\{|p| < c\}` for a nonconstant polynomial $`p`.
+* {forward}`TauCeti.isPolynomiallyConvex_range_const` and
+  {forward}`TauCeti.polynomialHull_image_const_of_not_isBounded`: the diagonal
+  $`\{(z)_{i \in \iota} : z \in \mathbb{C}\}` (the range of {name}`Function.const`) is
+  polynomially convex and equals the polynomial hull of its part
+  $`\{(z)_{i \in \iota} : z \in K\}` for every unbounded $`K \subseteq \mathbb{C}` (in
+  particular, all of $`\iota \to \mathbb{C}` for {forward_lean}`[Subsingleton ι]` and the real axis,
+  {forward}`TauCeti.polynomialHull_image_const_range_ofReal`).
 
 ## References
 
-* L. Hörmander, *An introduction to complex analysis in several variables*, 3rd ed.,
+* L. Hörmander, _An introduction to complex analysis in several variables_, 3rd ed.,
   North-Holland, 1990, §2.7.
-* E. L. Stout, *Polynomial convexity*, Progress in Mathematics 261, Birkhäuser, 2007, Chapter 1.
+* E. L. Stout, _Polynomial convexity_, Progress in Mathematics 261, Birkhäuser, 2007, Chapter 1.
 -/
 
 public section
@@ -105,18 +115,19 @@ namespace TauCeti
 
 variable {ι : Type*}
 
-/-- The polynomial hull of a set `K ⊆ ℂⁿ`: the points `z` such that `|p(z)| ≤ c` for every
-polynomial `p` and every bound `c` with `|p| ≤ c` on `K` (`TauCeti.mem_polynomialHull_iff`). For
-compact `K` these are the points with `|p(z)| ≤ max_K |p|` for every polynomial `p`. It is the
-closure operator `extentClosure` of the relation `|p(z)| ≤ c` between points `z` and pairs
-`(p, c)`. -/
+/-- The polynomial hull of a set $`K \subseteq \mathbb{C}^n`: the points $`z` such that
+$`|p(z)| \le c` for every polynomial $`p` and every bound $`c` with $`|p| \le c` on $`K`
+({forward}`TauCeti.mem_polynomialHull_iff`). For compact $`K` these are the points with
+$`|p(z)| \le \max_K |p|` for every polynomial $`p`. It is the closure operator {name}`extentClosure`
+of the relation $`|p(z)| \le c` between points $`z` and pairs $`(p, c)`. -/
 def polynomialHull : ClosureOperator (Set (ι → ℂ)) :=
   extentClosure fun z (pc : MvPolynomial ι ℂ × ℝ) ↦ ‖eval z pc.1‖ ≤ pc.2
 
-/-- A set `K ⊆ ℂⁿ` is polynomially convex if it contains its polynomial hull. For compact `K`
-this is the standard notion; for unbounded `K` it is stricter than the convention that the hull
-of every compact subset of `K` stays in `K` (for instance, `ℝⁿ` with `n ≥ 1` is not polynomially
-convex in this sense, since only constant polynomials are bounded on it). -/
+/-- A set $`K \subseteq \mathbb{C}^n` is polynomially convex if it contains its polynomial hull. For
+compact {lean}`K` this is the standard notion; for unbounded {lean}`K` it is stricter than the
+convention that the hull of every compact subset of {lean}`K` stays in {lean}`K` (for instance,
+$`\mathbb{R}^n` with $`n \ge 1` is not polynomially convex in this sense, since only constant
+polynomials are bounded on it). -/
 def IsPolynomiallyConvex (K : Set (ι → ℂ)) : Prop :=
   polynomialHull K ⊆ K
 
@@ -145,8 +156,8 @@ theorem isClosed_polynomialHull (K : Set (ι → ℂ)) : IsClosed (polynomialHul
   exact isClosed_iInter fun p ↦ isClosed_iInter fun c ↦ isClosed_iInter fun _ ↦
     isClosed_le (continuous_eval p).norm continuous_const
 
-/-- A point outside the polynomial hull of `K` is separated from `K` by a polynomial: there is
-`p` with `|p| < 1` on `K` and `|p(z)| > 1`. -/
+/-- A point outside the polynomial hull of {lean}`K` is separated from {lean}`K` by a polynomial:
+there is $`p` with $`|p| < 1` on {lean}`K` and $`|p(z)| > 1`. -/
 theorem exists_norm_eval_lt_one_lt_of_notMem_polynomialHull (hz : z ∉ polynomialHull K) :
     ∃ p : MvPolynomial ι ℂ, (∀ w ∈ K, ‖eval w p‖ < 1) ∧ 1 < ‖eval z p‖ := by
   simp only [mem_polynomialHull_iff, not_forall, not_le, exists_prop] at hz
@@ -171,8 +182,8 @@ theorem exists_norm_eval_lt_one_lt_of_notMem_polynomialHull (hz : z ∉ polynomi
   · rw [hnorm, one_lt_div (by positivity)]
     linarith
 
-/-- If a polynomial is strictly smaller in modulus at every point of a compact set `K` than at `z`,
-then `z` is not in the polynomial hull of `K`. -/
+/-- If a polynomial is strictly smaller in modulus at every point of a compact set {lean}`K` than at
+{lean}`z`, then {lean}`z` is not in the polynomial hull of {lean}`K`. -/
 theorem _root_.IsCompact.notMem_polynomialHull_of_forall_norm_eval_lt (hK : IsCompact K)
     {p : MvPolynomial ι ℂ} (hp : ∀ w ∈ K, ‖eval w p‖ < ‖eval z p‖) :
     z ∉ polynomialHull K := by
@@ -189,15 +200,15 @@ theorem isPolynomiallyConvex_polynomialHull (K : Set (ι → ℂ)) :
     IsPolynomiallyConvex (polynomialHull K) :=
   (polynomialHull.idempotent K).subset
 
-/-- A point outside a polynomially convex set `K` is separated from `K` by a polynomial of
-modulus `< 1` on `K` and `> 1` at the point. -/
+/-- A point outside a polynomially convex set {lean}`K` is separated from {lean}`K` by a polynomial
+of modulus $`< 1` on {lean}`K` and $`> 1` at the point. -/
 theorem IsPolynomiallyConvex.exists_norm_eval_lt_one_lt (hK : IsPolynomiallyConvex K)
     (hz : z ∉ K) : ∃ p : MvPolynomial ι ℂ, (∀ w ∈ K, ‖eval w p‖ < 1) ∧ 1 < ‖eval z p‖ :=
   exists_norm_eval_lt_one_lt_of_notMem_polynomialHull fun h ↦
     hz (isPolynomiallyConvex_iff.1 hK h)
 
-/-- A set `K` is polynomially convex if and only if every point outside `K` is separated from `K`
-by a polynomial of modulus `< 1` on `K` and `> 1` at the point. -/
+/-- A set {lean}`K` is polynomially convex if and only if every point outside {lean}`K` is separated
+from {lean}`K` by a polynomial of modulus $`< 1` on {lean}`K` and $`> 1` at the point. -/
 theorem isPolynomiallyConvex_iff_forall_notMem_exists_norm_eval_lt_one_lt :
     IsPolynomiallyConvex K ↔
       ∀ z ∉ K, ∃ p : MvPolynomial ι ℂ, (∀ w ∈ K, ‖eval w p‖ < 1) ∧ 1 < ‖eval z p‖ := by
@@ -222,13 +233,14 @@ theorem IsPolynomiallyConvex.inter (hK : IsPolynomiallyConvex K) (hL : IsPolynom
     ⟨isPolynomiallyConvex_iff.1 hK (polynomialHull.monotone inter_subset_left hz),
       isPolynomiallyConvex_iff.1 hL (polynomialHull.monotone inter_subset_right hz)⟩
 
-/-- A sublevel set `{w | |p(w)| ≤ c}` of the modulus of a polynomial is polynomially convex. -/
+/-- A sublevel set $`\{w \mid |p(w)| \le c\}` of the modulus of a polynomial is polynomially convex.
+-/
 theorem isPolynomiallyConvex_setOfPred_norm_eval_le (p : MvPolynomial ι ℂ) (c : ℝ) :
     IsPolynomiallyConvex {w | ‖eval w p‖ ≤ c} :=
   isPolynomiallyConvex_iff.2 fun _ hz ↦ mem_polynomialHull_iff.1 hz p c fun _ hw ↦ hw
 
-/-- The interior of a sublevel set `{w | |p(w)| ≤ c}` of the modulus of a nonconstant polynomial
-`p` is the strict sublevel set `{w | |p(w)| < c}`. -/
+/-- The interior of a sublevel set $`\{w \mid |p(w)| \le c\}` of the modulus of a nonconstant
+polynomial {lean}`p` is the strict sublevel set $`\{w \mid |p(w)| < c\}`. -/
 theorem interior_setOfPred_norm_eval_le [Finite ι] {p : MvPolynomial ι ℂ} (hp : p.totalDegree ≠ 0)
     (c : ℝ) : interior {w | ‖eval w p‖ ≤ c} = {w | ‖eval w p‖ < c} := by
   cases nonempty_fintype ι
@@ -247,7 +259,8 @@ theorem interior_setOfPred_norm_eval_le [Finite ι] {p : MvPolynomial ι ℂ} (h
   rw [eq_C_of_eventually_eval_eq (Complex.eventually_eq_of_isLocalMax_norm hd hmax),
     totalDegree_C]
 
-/-- Closed balls of `ℂⁿ` for the sup norm, that is, closed polydiscs, are polynomially convex. -/
+/-- Closed balls of $`\mathbb{C}^n` for the sup norm, that is, closed polydiscs, are polynomially
+convex. -/
 theorem isPolynomiallyConvex_closedBall [Fintype ι] (x : ι → ℂ) (r : ℝ) :
     IsPolynomiallyConvex (closedBall x r) := by
   rcases lt_or_ge r 0 with hr | hr
@@ -259,8 +272,8 @@ theorem isPolynomiallyConvex_closedBall [Fintype ι] (x : ι → ℂ) (r : ℝ) 
   rw [this]
   exact isPolynomiallyConvex_iInter fun i ↦ isPolynomiallyConvex_setOfPred_norm_eval_le _ r
 
-/-- The value of `∑ᵢ (Xᵢ - Re zᵢ)²` at a real point `w` is the real number
-`∑ᵢ (Re wᵢ - Re zᵢ)²`. -/
+/-- The value of $`\sum_i (X_i - \operatorname{Re} z_i)^2` at a real point {lean}`w` is the real
+number $`\sum_i (\operatorname{Re} w_i - \operatorname{Re} z_i)^2`. -/
 private theorem eval_sum_sq_sub_re_of_forall_im_eq_zero [Fintype ι] (z : ι → ℂ) {w : ι → ℂ}
     (hw : ∀ i, (w i).im = 0) :
     eval w (∑ i, (X i - C ((z i).re : ℂ)) ^ 2) = ((∑ i, ((w i).re - (z i).re) ^ 2 : ℝ) : ℂ) := by
@@ -270,7 +283,8 @@ private theorem eval_sum_sq_sub_re_of_forall_im_eq_zero [Fintype ι] (z : ι →
   rw [← Complex.re_add_im (w i), hw i]
   simp
 
-/-- The value of `∑ᵢ (Xᵢ - Re zᵢ)²` at `z` itself is the real number `-∑ᵢ (Im zᵢ)²`. -/
+/-- The value of $`\sum_i (X_i - \operatorname{Re} z_i)^2` at {lean}`z` itself is the real number
+$`-\sum_i (\operatorname{Im} z_i)^2`. -/
 private theorem eval_sum_sq_sub_re_self [Fintype ι] (z : ι → ℂ) :
     eval z (∑ i, (X i - C ((z i).re : ℂ)) ^ 2) = ((-∑ i, (z i).im ^ 2 : ℝ) : ℂ) := by
   simp only [map_sum, map_pow, map_sub, eval_X, eval_C, Complex.ofReal_neg, Complex.ofReal_sum,
@@ -278,7 +292,8 @@ private theorem eval_sum_sq_sub_re_self [Fintype ι] (z : ι → ℂ) :
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   apply Complex.ext <;> simp [sq]
 
-/-- Every compact subset of the real locus `ℝⁿ ⊆ ℂⁿ` is polynomially convex. -/
+/-- Every compact subset of the real locus $`\mathbb{R}^n \subseteq \mathbb{C}^n` is polynomially
+convex. -/
 theorem _root_.IsCompact.isPolynomiallyConvex_of_forall_im_eq_zero [Finite ι]
     (hK : IsCompact K) (hreal : ∀ w ∈ K, ∀ i, (w i).im = 0) : IsPolynomiallyConvex K := by
   have := Fintype.ofFinite ι
@@ -324,8 +339,9 @@ section polynomialPolyhedron
 
 variable [Fintype ι]
 
-/-- The polynomial polyhedron `closedBall 0 R ∩ ⋂_{p ∈ s} {|p| ≤ 1}` cut out of the closed
-polydisc of radius `R` by a finite set `s` of polynomials. -/
+/-- The polynomial polyhedron
+$`\operatorname{closedBall}(0, R) \cap \bigcap_{p \in s} \{|p| \le 1\}` cut out of the closed
+polydisc of radius {lean}`R` by a finite set {lean}`s` of polynomials. -/
 noncomputable def polynomialPolyhedron (R : ℝ) (s : Finset (MvPolynomial ι ℂ)) : Set (ι → ℂ) :=
   closedBall 0 R ∩ ⋂ p ∈ s, {w | ‖eval w p‖ ≤ 1}
 
@@ -346,8 +362,8 @@ theorem isCompact_polynomialPolyhedron (R : ℝ) (s : Finset (MvPolynomial ι �
   (isCompact_closedBall 0 R).inter_right <| isClosed_biInter fun p _ ↦
     isClosed_le (continuous_eval p).norm continuous_const
 
-/-- The open set `ball 0 R ∩ ⋂_{p ∈ s} {|p| < 1}` lies in the interior of the polynomial
-polyhedron `polynomialPolyhedron R s`. -/
+/-- The open set $`\operatorname{ball}(0, R) \cap \bigcap_{p \in s} \{|p| < 1\}` lies in the
+interior of the polynomial polyhedron {lean}`polynomialPolyhedron R s`. -/
 theorem ball_inter_biInter_subset_interior_polynomialPolyhedron (R : ℝ)
     (s : Finset (MvPolynomial ι ℂ)) :
     ball 0 R ∩ ⋂ p ∈ s, {w | ‖eval w p‖ < 1} ⊆ interior (polynomialPolyhedron R s) :=
@@ -363,8 +379,10 @@ theorem isPolynomiallyConvex_polynomialPolyhedron (R : ℝ) (s : Finset (MvPolyn
   (isPolynomiallyConvex_closedBall 0 R).inter <| isPolynomiallyConvex_iInter fun p ↦
     isPolynomiallyConvex_iInter fun _ ↦ isPolynomiallyConvex_setOfPred_norm_eval_le p 1
 
-/-- The interior of a polynomial polyhedron `closedBall 0 R ∩ ⋂_{p ∈ s} {|p| ≤ 1}` of nonzero
-radius whose defining polynomials are nonconstant is `ball 0 R ∩ ⋂_{p ∈ s} {|p| < 1}`. -/
+/-- The interior of a polynomial polyhedron
+$`\operatorname{closedBall}(0, R) \cap \bigcap_{p \in s} \{|p| \le 1\}` of nonzero radius whose
+defining polynomials are nonconstant is
+$`\operatorname{ball}(0, R) \cap \bigcap_{p \in s} \{|p| < 1\}`. -/
 theorem interior_polynomialPolyhedron (hR : R ≠ 0) (hs : ∀ p ∈ s, p.totalDegree ≠ 0) :
     interior (polynomialPolyhedron R s) = ball 0 R ∩ ⋂ p ∈ s, {w | ‖eval w p‖ < 1} := by
   rw [polynomialPolyhedron, interior_inter, interior_closedBall _ hR, Finset.interior_iInter]
@@ -372,12 +390,13 @@ theorem interior_polynomialPolyhedron (hR : R ≠ 0) (hs : ∀ p ∈ s, p.totalD
 
 end polynomialPolyhedron
 
-/-- **Polynomial polyhedron neighbourhoods.** A compact polynomially convex set `K ⊆ ℂⁿ` with an
-open neighbourhood `U` has a polynomial polyhedron neighbourhood
-`P = closedBall 0 R ∩ ⋂_{p ∈ s} {|p| ≤ 1}` inside `U`, for a radius `R > 0` and a finite set `s`
-of polynomials, such that `K` lies in the open subset `ball 0 R ∩ ⋂_{p ∈ s} {|p| < 1}` of `P`.
-The set `P` is compact (`TauCeti.isCompact_polynomialPolyhedron`) and polynomially convex
-(`TauCeti.isPolynomiallyConvex_polynomialPolyhedron`). -/
+/-- *Polynomial polyhedron neighbourhoods.* A compact polynomially convex set
+$`K \subseteq \mathbb{C}^n` with an open neighbourhood {lean}`U` has a polynomial polyhedron
+neighbourhood $`P = \operatorname{closedBall}(0, R) \cap \bigcap_{p \in s} \{|p| \le 1\}` inside
+{lean}`U`, for a radius $`R > 0` and a finite set $`s` of polynomials, such that {lean}`K` lies in
+the open subset $`\operatorname{ball}(0, R) \cap \bigcap_{p \in s} \{|p| < 1\}` of $`P`. The set
+$`P` is compact ({name}`TauCeti.isCompact_polynomialPolyhedron`) and polynomially convex
+({name}`TauCeti.isPolynomiallyConvex_polynomialPolyhedron`). -/
 theorem IsPolynomiallyConvex.exists_polynomialPolyhedron_subset [Fintype ι]
     (hKc : IsPolynomiallyConvex K) (hK : IsCompact K) {U : Set (ι → ℂ)} (hU : IsOpen U)
     (hKU : K ⊆ U) :
@@ -407,8 +426,8 @@ theorem IsPolynomiallyConvex.exists_polynomialPolyhedron_subset [Fintype ι]
     simp only [mem_ofPred_eq] at hpw hpw'
     linarith
 
-/-- A compact polynomially convex set `K ⊆ ℂⁿ` lies in the interior of a polynomial polyhedron
-contained in any given open neighbourhood `U` of `K`. -/
+/-- A compact polynomially convex set $`K \subseteq \mathbb{C}^n` lies in the interior of a
+polynomial polyhedron contained in any given open neighbourhood {lean}`U` of {lean}`K`. -/
 theorem IsPolynomiallyConvex.exists_subset_interior_polynomialPolyhedron [Fintype ι]
     (hKc : IsPolynomiallyConvex K) (hK : IsCompact K) {U : Set (ι → ℂ)} (hU : IsOpen U)
     (hKU : K ⊆ U) :
@@ -417,12 +436,13 @@ theorem IsPolynomiallyConvex.exists_subset_interior_polynomialPolyhedron [Fintyp
   obtain ⟨R, s, hR, hKs, hsU⟩ := hKc.exists_polynomialPolyhedron_subset hK hU hKU
   exact ⟨R, s, hR, hKs.trans (ball_inter_biInter_subset_interior_polynomialPolyhedron R s), hsU⟩
 
-/-- **Polynomial polyhedron neighbourhoods with nonconstant polynomials.** A nonempty compact
-polynomially convex set `K ⊆ ℂⁿ` with an open neighbourhood `U` has a polynomial polyhedron
-neighbourhood `P = closedBall 0 R ∩ ⋂_{p ∈ s} {|p| ≤ 1}` inside `U`, for a radius `R > 0` and a
-finite set `s` of nonconstant polynomials, such that `K` lies in the open subset
-`ball 0 R ∩ ⋂_{p ∈ s} {|p| < 1}` of `P`; this open subset is the interior of `P`
-(`TauCeti.interior_polynomialPolyhedron`). -/
+/-- *Polynomial polyhedron neighbourhoods with nonconstant polynomials.* A nonempty compact
+polynomially convex set $`K \subseteq \mathbb{C}^n` with an open neighbourhood {lean}`U` has a
+polynomial polyhedron neighbourhood
+$`P = \operatorname{closedBall}(0, R) \cap \bigcap_{p \in s} \{|p| \le 1\}` inside {lean}`U`, for a
+radius $`R > 0` and a finite set $`s` of nonconstant polynomials, such that {lean}`K` lies in the
+open subset $`\operatorname{ball}(0, R) \cap \bigcap_{p \in s} \{|p| < 1\}` of $`P`; this open
+subset is the interior of $`P` ({name}`TauCeti.interior_polynomialPolyhedron`). -/
 theorem IsPolynomiallyConvex.exists_polynomialPolyhedron_subset_of_nonempty [Fintype ι]
     (hKc : IsPolynomiallyConvex K) (hK : IsCompact K) (hKne : K.Nonempty) {U : Set (ι → ℂ)}
     (hU : IsOpen U) (hKU : K ⊆ U) :
@@ -443,7 +463,8 @@ theorem IsPolynomiallyConvex.exists_polynomialPolyhedron_subset_of_nonempty [Fin
     exact hpk.le
   · exact hw.2 p (Finset.mem_filter.2 ⟨hp, hpd⟩)
 
-/-- For any index type `ι`, the diagonal `range (Function.const ι)` is polynomially convex. -/
+/-- For any index type {lean}`ι`, the diagonal {lean}`Set.range (Function.const ι : ℂ → ι → ℂ)` is
+polynomially convex. -/
 theorem isPolynomiallyConvex_range_const :
     IsPolynomiallyConvex (range (Function.const ι : ℂ → ι → ℂ)) := by
   intro u hu
@@ -454,14 +475,17 @@ theorem isPolynomiallyConvex_range_const :
       mem_polynomialHull_iff.mp hu _ 0 (by rintro _ ⟨_, rfl⟩; simp)
     exact (sub_eq_zero.mp (norm_le_zero_iff.mp (by simpa using h0))).symm
 
-/-- For any index type `ι` and any `K ⊆ ℂ`, the polynomial hull of the diagonal image
-`Function.const ι '' K` lies in the diagonal `range (Function.const ι)`. -/
+/-- For any index type {lean}`ι` and any $`K \subseteq \mathbb{C}`, the polynomial hull of the
+diagonal image {lean}`Function.const ι '' K` lies in the diagonal
+{lean}`Set.range (Function.const ι : ℂ → ι → ℂ)`. -/
 theorem polynomialHull_image_const_subset_range (K : Set ℂ) :
     polynomialHull (Function.const ι '' K) ⊆ range (Function.const ι) :=
   (polynomialHull.monotone (image_subset_range _ K)).trans isPolynomiallyConvex_range_const
 
-/-- For any index type `ι` and any unbounded `K ⊆ ℂ`, the polynomial hull of the diagonal image
-`Function.const ι '' K` is the entire diagonal `range (Function.const ι)`. -/
+/-- For any index type {lean}`ι` and any unbounded $`K \subseteq \mathbb{C}`, the polynomial hull of
+the diagonal image {lean}`Function.const ι '' K` is the entire diagonal
+{lean}`Set.range (Function.const ι : ℂ → ι → ℂ)`.
+-/
 theorem polynomialHull_image_const_of_not_isBounded {K : Set ℂ} (hK : ¬ Bornology.IsBounded K) :
     polynomialHull (Function.const ι '' K) = range (Function.const ι) := by
   refine (polynomialHull_image_const_subset_range K).antisymm ?_
@@ -486,8 +510,9 @@ theorem polynomialHull_image_const_of_not_isBounded {K : Set ℂ} (hK : ¬ Borno
   rw [Polynomial.eq_C_of_degree_le_zero hdeg] at hq_le ⊢
   simpa using hq_le w₁ hw₁
 
-/-- For a subsingleton index type `ι` (such as `Fin 1`) and any unbounded `K ⊆ ℂ`, the polynomial
-hull of `Function.const ι '' K` is all of `ι → ℂ`. -/
+/-- For a subsingleton index type {lean}`ι` (such as {lean}`Fin 1`) and any unbounded
+$`K \subseteq \mathbb{C}`, the polynomial hull of {lean}`Function.const ι '' K` is all of
+$`\iota \to \mathbb{C}`. -/
 theorem polynomialHull_image_const_eq_univ_of_not_isBounded [Subsingleton ι] {K : Set ℂ}
     (hK : ¬ Bornology.IsBounded K) :
     polynomialHull (Function.const ι '' K) = univ := by
@@ -497,8 +522,8 @@ theorem polynomialHull_image_const_eq_univ_of_not_isBounded [Subsingleton ι] {K
   · exact ⟨0, Subsingleton.elim _ _⟩
   · exact ⟨u i₀, funext fun i ↦ congrArg u (Subsingleton.elim i₀ i)⟩
 
-/-- For a subsingleton index type `ι` (such as `Fin 1`), the polynomial hull of the real axis
-`Function.const ι '' range Complex.ofReal` is all of `ι → ℂ`. -/
+/-- For a subsingleton index type {lean}`ι` (such as {lean}`Fin 1`), the polynomial hull of the real
+axis {lean}`Function.const ι '' range Complex.ofReal` is all of $`\iota \to \mathbb{C}`. -/
 @[simp]
 theorem polynomialHull_image_const_range_ofReal [Subsingleton ι] :
     polynomialHull (Function.const ι '' range Complex.ofReal) = univ := by

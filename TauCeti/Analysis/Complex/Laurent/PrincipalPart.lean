@@ -8,53 +8,68 @@ module
 public import TauCeti.Analysis.Complex.Laurent.Expansion
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.RegularEval
 import TauCeti.Topology.Algebra.Polynomial.HasSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Circle Laurent coefficients and principal parts of meromorphic germs
 
 This file bridges analytic Laurent series expansions on concentric annuli and punctured disks
-(`TauCeti.HasLaurentSeriesOnAnnulus`, `TauCeti.circleLaurentCoeff`, `TauCeti.laurentPosPart`,
-`TauCeti.laurentNegPart`) with the algebraic principal-part / regular-part decomposition of
-meromorphic germs over `ℂ` (`TauCeti.meromorphicGerms.principalPart`,
-`TauCeti.holomorphicStructureSheaf.regularPart`, `TauCeti.holomorphicStructureSheaf.regularEval`).
+({name}`TauCeti.HasLaurentSeriesOnAnnulus`, {name}`TauCeti.circleLaurentCoeff`,
+{name}`TauCeti.laurentPosPart`, {name}`TauCeti.laurentNegPart`) with the algebraic principal-part /
+regular-part decomposition of meromorphic germs over $`\mathbb{C}`
+({name}`TauCeti.meromorphicGerms.principalPart`,
+{name}`TauCeti.holomorphicStructureSheaf.regularPart`,
+{name}`TauCeti.holomorphicStructureSheaf.regularEval`).
 
-While `TauCeti.meromorphicGerms.coeff_principalPart_succ_eq_circleIntegral` computes negative
-Laurent coefficients on sufficiently small circles around `c`, this file establishes the full
-punctured-disk comparison for any representative `f : ℂ → ℂ` of `φ : meromorphicGerms ℂ c` that is
-complex-differentiable on `Metric.eball c R \ {c}` and any interior circle radius `ρ ∈ (0, R)`:
+While
+{name (scope := "TauCeti.Analysis.Contour.Residue.PrincipalPart")}`TauCeti.meromorphicGerms.coeff_principalPart_succ_eq_circleIntegral`
+computes negative Laurent coefficients on sufficiently small circles around $`c`, this file
+establishes the full punctured-disk comparison for any representative
+$`f : \mathbb{C} \to \mathbb{C}` of $`\varphi : \operatorname{meromorphicGerms}(\mathbb{C}, c)` that
+is complex-differentiable on $`\operatorname{eball}(c, R) \setminus \{c\}` and any interior circle
+radius $`\rho \in (0, R)`:
 
-* the negative circle Laurent coefficients `circleLaurentCoeff f c ρ (-(k + 1))` agree with
-  `(principalPart φ).coeff (k + 1)`;
-* the `0`-th circle Laurent coefficient equals the stalk evaluation at `c` of `regularPart c φ`
-  (and `regularEval c φ` when `φ` is regular), both on `Metric.eball c R \ {c}` and on sufficiently
-  small circles around `c`;
-* the negative Laurent sum `laurentNegPart (circleLaurentCoeff f c ρ) c w` equals
-  `(principalPart φ).eval (w - c)⁻¹`;
-* on `Metric.eball c R \ {c}`, the nonnegative Laurent sum
-  `laurentPosPart (circleLaurentCoeff f c ρ) c` recovers `f - (principalPart φ).eval (· - c)⁻¹`.
+* the negative circle Laurent coefficients
+  $`\operatorname{circleLaurentCoeff}(f, c, \rho, -(k + 1))` agree with
+  $`\operatorname{coeff}(\operatorname{principalPart}(\varphi), k + 1)`;
+* the $`0`-th circle Laurent coefficient equals the stalk evaluation at $`c` of
+  {forward_lean (ns := TauCeti.holomorphicStructureSheaf)}`regularPart c φ` (and
+  {forward_lean (ns := TauCeti.holomorphicStructureSheaf)}`regularEval c φ` when $`\varphi` is
+  regular), both on $`\operatorname{eball}(c, R) \setminus \{c\}` and on sufficiently small circles
+  around $`c`;
+* the negative Laurent sum
+  $`\operatorname{laurentNegPart}(\operatorname{circleLaurentCoeff}(f, c, \rho), c, w)` equals
+  $`\operatorname{eval}(\operatorname{principalPart}(\varphi), (w - c)^{-1})`;
+* on $`\operatorname{eball}(c, R) \setminus \{c\}`, the nonnegative Laurent sum
+  $`\operatorname{laurentPosPart}(\operatorname{circleLaurentCoeff}(f, c, \rho), c)` recovers
+  $`f - \operatorname{eval}(\operatorname{principalPart}(\varphi), (\cdot - c)^{-1})`.
 
 ## Main results
 
-* `Polynomial.hasLaurentSeriesOnAnnulus_eval_inv_sub` and
-  `Polynomial.circleLaurentCoeff_eval_inv_sub`: Laurent expansion and circle Laurent coefficients of
-  `w ↦ P.eval (w - c)⁻¹` for `P : ℂ[X]`.
-* `TauCeti.meromorphicGerms.circleLaurentCoeff_neg_add_one_eq_coeff_principalPart`: negative circle
-  Laurent coefficients on punctured disks compute the coefficients of
-  `meromorphicGerms.principalPart`.
-* `TauCeti.meromorphicGerms.circleLaurentCoeff_zero_eq_eval_regularPart`,
-  `TauCeti.meromorphicGerms.eventually_circleLaurentCoeff_zero_eq_eval_regularPart`,
-  `TauCeti.holomorphicStructureSheaf.circleLaurentCoeff_zero_eq_regularEval`, and
-  `TauCeti.holomorphicStructureSheaf.eventually_circleLaurentCoeff_zero_eq_regularEval`: the `0`-th
-  circle Laurent coefficient computes the value at `c` of `regularPart` / `regularEval`.
-* `TauCeti.meromorphicGerms.laurentNegPart_circleLaurentCoeff_eq_eval_principalPart` and
-  `TauCeti.meromorphicGerms.laurentPosPart_circleLaurentCoeff_eq_sub_principalPart`: the analytic
-  Laurent splitting `laurentPosPart + laurentNegPart` on a punctured disk agrees with the algebraic
-  principal-part splitting of `φ`.
+* {forward}`Polynomial.hasLaurentSeriesOnAnnulus_eval_inv_sub` and
+  {forward}`Polynomial.circleLaurentCoeff_eval_inv_sub`: Laurent expansion and circle Laurent
+  coefficients of $`w \mapsto \operatorname{eval}(P, (w - c)^{-1})` for $`P : \mathbb{C}[X]`.
+* {forward}`TauCeti.meromorphicGerms.circleLaurentCoeff_neg_add_one_eq_coeff_principalPart`:
+  negative circle Laurent coefficients on punctured disks compute the coefficients of
+  {name (full := TauCeti.meromorphicGerms.principalPart)}`meromorphicGerms.principalPart`.
+* {forward}`TauCeti.meromorphicGerms.circleLaurentCoeff_zero_eq_eval_regularPart`,
+  {forward}`TauCeti.meromorphicGerms.eventually_circleLaurentCoeff_zero_eq_eval_regularPart`,
+  {forward}`TauCeti.holomorphicStructureSheaf.circleLaurentCoeff_zero_eq_regularEval`, and
+  {forward}`TauCeti.holomorphicStructureSheaf.eventually_circleLaurentCoeff_zero_eq_regularEval`:
+  the $`0`-th circle Laurent coefficient computes the value at $`c` of
+  {forward_lean (ns := TauCeti.holomorphicStructureSheaf)}`regularPart` /
+  {forward_lean (ns := TauCeti.holomorphicStructureSheaf)}`regularEval`.
+* {forward}`TauCeti.meromorphicGerms.laurentNegPart_circleLaurentCoeff_eq_eval_principalPart` and
+  {forward}`TauCeti.meromorphicGerms.laurentPosPart_circleLaurentCoeff_eq_sub_principalPart`: the
+  analytic Laurent splitting {name}`TauCeti.laurentPosPart` + {name}`TauCeti.laurentNegPart` on a
+  punctured disk agrees with the algebraic principal-part splitting of $`\varphi`.
 
 ## References
 
-* Lars V. Ahlfors, *Complex Analysis*, 3rd edition, McGraw-Hill, 1979, Chapter 5, §1.2–§1.3.
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Lars V. Ahlfors, _Complex Analysis_, 3rd edition, McGraw-Hill, 1979, Chapter 5, §1.2–§1.3.
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §1.
 -/
 
@@ -65,16 +80,18 @@ open scoped ContDiff ENNReal Manifold NNReal
 
 namespace TauCeti
 
-/-- The negative-degree Laurent terms `(w - c) ^ (-(k + 1)) • P.coeff (k + 1)` of a polynomial
-`P : ℂ[X]` have finite support and sum to `P.eval (w - c)⁻¹ - P.coeff 0`. -/
+/-- The negative-degree Laurent terms
+{lean}`fun k : ℕ => (w - c) ^ (-((k : ℤ) + 1)) • P.coeff (k + 1)` of a polynomial
+$`P : \mathbb{C}[X]` have finite support and sum to {lean}`P.eval (w - c)⁻¹ - P.coeff 0`. -/
 private theorem hasSum_zpow_neg_add_one_smul_coeff_succ (P : ℂ[X]) (c w : ℂ) :
     HasSum (fun k : ℕ => (w - c) ^ (-((k : ℤ) + 1)) • P.coeff (k + 1))
       (P.eval (w - c)⁻¹ - P.coeff 0) :=
   (P.hasSum_eval_sub_coeff_zero (w - c)⁻¹).congr_fun fun k => by
     simp only [← Int.negSucc_eq, zpow_negSucc, ← inv_pow, smul_eq_mul, mul_comm]
 
-/-- A polynomial `P : ℂ[X]` evaluated at the inverted coordinate `(w - c)⁻¹` has the finite Laurent
-series supported in nonpositive degrees `n ≤ 0` with coefficients `P.coeff (-n).toNat`. -/
+/-- A polynomial $`P : \mathbb{C}[X]` evaluated at the inverted coordinate $`(w - c)^{-1}` has the
+finite Laurent series supported in nonpositive degrees $`n \le 0` with coefficients
+{lean}`fun n : ℤ => P.coeff (-n).toNat`. -/
 theorem _root_.Polynomial.hasLaurentSeriesOnAnnulus_eval_inv_sub (P : ℂ[X]) (c : ℂ)
     {r : ℝ} {R : ℝ≥0∞} (hr : 0 ≤ r) (hrR : ENNReal.ofReal r < R) :
     HasLaurentSeriesOnAnnulus (fun w => P.eval (w - c)⁻¹)
@@ -99,9 +116,9 @@ theorem _root_.Polynomial.hasLaurentSeriesOnAnnulus_eval_inv_sub (P : ℂ[X]) (c
     simpa only [add_sub_cancel] using HasSum.of_nat_of_neg_add_one
       (f := fun n : ℤ => (w - c) ^ n • (if n ≤ 0 then P.coeff (-n).toNat else 0)) hp hn
 
-/-- On every circle of positive radius `ρ > 0` around `c`, the circle Laurent coefficients of
-`z ↦ P.eval (z - c)⁻¹` extract the coefficients of `P` in nonpositive degrees and vanish in positive
-degrees. -/
+/-- On every circle of positive radius $`\rho > 0` around {lean}`c`, the circle Laurent coefficients
+of {lean}`fun z => P.eval (z - c)⁻¹` extract the coefficients of {lean}`P` in nonpositive degrees
+and vanish in positive degrees. -/
 theorem _root_.Polynomial.circleLaurentCoeff_eval_inv_sub (P : ℂ[X]) (c : ℂ) {ρ : ℝ} (hρ : 0 < ρ)
     (n : ℤ) :
     circleLaurentCoeff (fun z => P.eval (z - c)⁻¹) c ρ n =
@@ -109,8 +126,9 @@ theorem _root_.Polynomial.circleLaurentCoeff_eval_inv_sub (P : ℂ[X]) (c : ℂ)
   (P.hasLaurentSeriesOnAnnulus_eval_inv_sub c le_rfl
     (r := 0) (R := ⊤) (by simp)).circleLaurentCoeff_eq hρ ENNReal.ofReal_lt_top n
 
-/-- When the negative-degree coefficients `a (-(k + 1))` match those of a polynomial `P : ℂ[X]` with
-`P.coeff 0 = 0`, the negative Laurent sum `laurentNegPart a c w` evaluates to `P.eval (w - c)⁻¹`. -/
+/-- When the negative-degree coefficients $`a(-(k + 1))` match those of a polynomial
+$`P : \mathbb{C}[X]` with {lean}`P.coeff 0 = 0`, the negative Laurent sum
+{lean}`laurentNegPart a c w` evaluates to {lean}`P.eval (w - c)⁻¹`. -/
 theorem laurentNegPart_eq_eval_inv_sub_of_coeff_eq {a : ℤ → ℂ} {P : ℂ[X]}
     (hP : P.coeff 0 = 0) (ha : ∀ k : ℕ, a (-((k : ℤ) + 1)) = P.coeff (k + 1)) (c w : ℂ) :
     laurentNegPart a c w = P.eval (w - c)⁻¹ := by
@@ -121,9 +139,9 @@ theorem laurentNegPart_eq_eval_inv_sub_of_coeff_eq {a : ℤ → ℂ} {P : ℂ[X]
 
 namespace meromorphicGerms
 
-/-- Local Laurent expansion of any representative `f` of a meromorphic germ `φ` at `c`, combining
-`principalPart φ` in negative degrees with a Taylor series of `regularPart c φ` in nonnegative
-degrees. -/
+/-- Local Laurent expansion of any representative {lean}`f` of a meromorphic germ {lean}`φ` at
+{lean}`c`, combining {lean}`principalPart φ` in negative degrees with a Taylor series of
+{forward_lean (ns := TauCeti.holomorphicStructureSheaf)}`regularPart c φ` in nonnegative degrees. -/
 private theorem exists_hasLaurentSeriesOnAnnulus_of_coe_eq {c : ℂ} {φ : meromorphicGerms ℂ c}
     {f : ℂ → ℂ} (hφ : (φ : Germ (𝓝[≠] c) ℂ) = f) :
     ∃ (p : FormalMultilinearSeries ℂ ℂ ℂ) (R₁ : ℝ≥0∞),
@@ -185,9 +203,10 @@ private theorem circleLaurentCoeff_eq_of_differentiableOn_punctured_eball
   exact (hdisk.mono le_rfl (min_le_left _ _) hmin_pos).coeff_unique
     (hlocal.mono le_rfl (min_le_right _ _) hmin_pos)
 
-/-- If `f` is complex-differentiable on the punctured disk `Metric.eball c R \ {c}` and represents
-`φ : meromorphicGerms ℂ c` at `c`, then on every interior circle of radius `ρ ∈ (0, R)` the negative
-circle Laurent coefficients equal the coefficients of `principalPart φ`. -/
+/-- If {lean}`f` is complex-differentiable on the punctured disk {lean}`Metric.eball c R \ {c}` and
+represents {lean}`φ : meromorphicGerms ℂ c` at {lean}`c`, then on every interior circle of radius
+$`\rho \in (0, R)` the negative circle Laurent coefficients equal the coefficients of
+{lean}`principalPart φ`. -/
 theorem circleLaurentCoeff_neg_add_one_eq_coeff_principalPart
     {c : ℂ} {φ : meromorphicGerms ℂ c} {f : ℂ → ℂ} {ρ : ℝ} {R : ℝ≥0∞}
     (hf : DifferentiableOn ℂ f (eball c R \ {c})) (hφ : (φ : Germ (𝓝[≠] c) ℂ) = f)
@@ -197,9 +216,10 @@ theorem circleLaurentCoeff_neg_add_one_eq_coeff_principalPart
   simpa only [← Int.negSucc_eq, Int.negSucc_lt_zero, ↓reduceIte, Int.neg_negSucc,
     Int.toNat_natCast] using congrFun heq (-((k : ℤ) + 1))
 
-/-- If `f` is complex-differentiable on `Metric.eball c R \ {c}` and represents
-`φ : meromorphicGerms ℂ c` at `c`, then on every interior circle of radius `ρ ∈ (0, R)` the `0`-th
-circle Laurent coefficient equals the stalk evaluation at `c` of `regularPart c φ`. -/
+/-- If {lean}`f` is complex-differentiable on {lean}`Metric.eball c R \ {c}` and represents
+{lean}`φ : meromorphicGerms ℂ c` at {lean}`c`, then on every interior circle of radius
+$`\rho \in (0, R)` the $`0`-th circle Laurent coefficient equals the stalk evaluation at {lean}`c`
+of {forward_lean (ns := TauCeti.holomorphicStructureSheaf)}`regularPart c φ`. -/
 theorem circleLaurentCoeff_zero_eq_eval_regularPart
     {c : ℂ} {φ : meromorphicGerms ℂ c} {f : ℂ → ℂ} {ρ : ℝ} {R : ℝ≥0∞}
     (hf : DifferentiableOn ℂ f (eball c R \ {c})) (hφ : (φ : Germ (𝓝[≠] c) ℂ) = f)
@@ -211,9 +231,9 @@ theorem circleLaurentCoeff_zero_eq_eval_regularPart
   rw [ite_eq_right (lt_irrefl (0 : ℤ)), Int.toNat_zero] at h0
   exact h0.trans hp0
 
-/-- For every sufficiently small circle radius `ρ > 0`, the `0`-th circle Laurent coefficient of any
-representative `f` of `φ : meromorphicGerms ℂ c` equals the stalk evaluation at `c` of
-`holomorphicStructureSheaf.regularPart c φ`. -/
+/-- For every sufficiently small circle radius $`\rho > 0`, the $`0`-th circle Laurent coefficient
+of any representative {lean}`f` of {lean}`φ : meromorphicGerms ℂ c` equals the stalk evaluation at
+{lean}`c` of {lean}`holomorphicStructureSheaf.regularPart c φ`. -/
 theorem eventually_circleLaurentCoeff_zero_eq_eval_regularPart
     {c : ℂ} {φ : meromorphicGerms ℂ c} {f : ℂ → ℂ} (hφ : (φ : Germ (𝓝[≠] c) ℂ) = f) :
     ∀ᶠ ρ in 𝓝[>] (0 : ℝ), circleLaurentCoeff f c ρ 0 =
@@ -227,10 +247,11 @@ theorem eventually_circleLaurentCoeff_zero_eq_eval_regularPart
   exact circleLaurentCoeff_zero_eq_eval_regularPart hf hφ hρ0
     ((ENNReal.ofReal_le_ofReal hρq.le).trans_lt hqR)
 
-/-- **Analytic negative Laurent part equals algebraic principal part.** If `f` is
-complex-differentiable on `Metric.eball c R \ {c}` and represents `φ : meromorphicGerms ℂ c`, then
-for every interior radius `ρ ∈ (0, R)`, `laurentNegPart (circleLaurentCoeff f c ρ) c w` agrees with
-`(principalPart φ).eval (w - c)⁻¹` for every `w : ℂ`. -/
+/-- *Analytic negative Laurent part equals algebraic principal part.* If {lean}`f` is
+complex-differentiable on {lean}`Metric.eball c R \ {c}` and represents
+{lean}`φ : meromorphicGerms ℂ c`, then for every interior radius $`\rho \in (0, R)`,
+{lean}`laurentNegPart (circleLaurentCoeff f c ρ) c w` agrees with
+{lean}`(principalPart φ).eval (w - c)⁻¹` for every $`w : \mathbb{C}`. -/
 theorem laurentNegPart_circleLaurentCoeff_eq_eval_principalPart
     {c : ℂ} {φ : meromorphicGerms ℂ c} {f : ℂ → ℂ} {ρ : ℝ} {R : ℝ≥0∞}
     (hf : DifferentiableOn ℂ f (eball c R \ {c})) (hφ : (φ : Germ (𝓝[≠] c) ℂ) = f)
@@ -239,11 +260,13 @@ theorem laurentNegPart_circleLaurentCoeff_eq_eval_principalPart
   laurentNegPart_eq_eval_inv_sub_of_coeff_eq (coeff_zero_principalPart φ)
     (circleLaurentCoeff_neg_add_one_eq_coeff_principalPart hf hφ hρ hρR) c w
 
-/-- **Analytic nonnegative Laurent part equals regular remainder.** If `f` is complex-differentiable
-on `Metric.eball c R \ {c}` and represents `φ : meromorphicGerms ℂ c`, then on
-`Metric.eball c R \ {c}` the nonnegative Laurent sum `laurentPosPart (circleLaurentCoeff f c ρ) c`
-equals `f w - (principalPart φ).eval (w - c)⁻¹` (and takes value `eval c (regularPart c φ)` at `c`
-by `laurentPosPart_at_center` and `circleLaurentCoeff_zero_eq_eval_regularPart`). -/
+/-- *Analytic nonnegative Laurent part equals regular remainder.* If {lean}`f` is
+complex-differentiable on {lean}`Metric.eball c R \ {c}` and represents
+{lean}`φ : meromorphicGerms ℂ c`, then on {lean}`Metric.eball c R \ {c}` the nonnegative Laurent sum
+{lean}`laurentPosPart (circleLaurentCoeff f c ρ) c` equals
+{lean}`f w - (principalPart φ).eval (w - c)⁻¹` (and takes value
+$`\operatorname{eval}(c, \operatorname{regularPart}(c, \varphi))` at {lean}`c` by
+{name}`laurentPosPart_at_center` and {name}`circleLaurentCoeff_zero_eq_eval_regularPart`). -/
 theorem laurentPosPart_circleLaurentCoeff_eq_sub_principalPart
     {c w : ℂ} {φ : meromorphicGerms ℂ c} {f : ℂ → ℂ} {ρ : ℝ} {R : ℝ≥0∞}
     (hf : DifferentiableOn ℂ f (eball c R \ {c})) (hφ : (φ : Germ (𝓝[≠] c) ℂ) = f)
@@ -262,9 +285,9 @@ end meromorphicGerms
 
 namespace holomorphicStructureSheaf
 
-/-- For every sufficiently small circle radius `ρ > 0`, the `0`-th circle Laurent coefficient of any
-representative `f` of a regular meromorphic germ `φ : (toMeromorphicGerms c).range` equals
-`regularEval c φ`. -/
+/-- For every sufficiently small circle radius $`\rho > 0`, the $`0`-th circle Laurent coefficient
+of any representative {lean}`f` of a regular meromorphic germ
+{lean}`φ : (toMeromorphicGerms c).range` equals {lean}`regularEval c φ`. -/
 theorem eventually_circleLaurentCoeff_zero_eq_regularEval {c : ℂ}
     (φ : (toMeromorphicGerms c).range) {f : ℂ → ℂ}
     (hφ : ((φ : meromorphicGerms ℂ c) : Germ (𝓝[≠] c) ℂ) = f) :
@@ -272,9 +295,10 @@ theorem eventually_circleLaurentCoeff_zero_eq_regularEval {c : ℂ}
   rw [regularEval_eq_eval_regularPart]
   exact meromorphicGerms.eventually_circleLaurentCoeff_zero_eq_eval_regularPart hφ
 
-/-- If `f` is complex-differentiable on `Metric.eball c R \ {c}` and represents a regular
-meromorphic germ `φ : (toMeromorphicGerms c).range` at `c`, then on every interior circle of radius
-`ρ ∈ (0, R)` the `0`-th circle Laurent coefficient equals `regularEval c φ`. -/
+/-- If {lean}`f` is complex-differentiable on {lean}`Metric.eball c R \ {c}` and represents a
+regular meromorphic germ {lean}`φ : (toMeromorphicGerms c).range` at {lean}`c`, then on every
+interior circle of radius $`\rho \in (0, R)` the $`0`-th circle Laurent coefficient equals
+{lean}`regularEval c φ`. -/
 theorem circleLaurentCoeff_zero_eq_regularEval {c : ℂ}
     (φ : (toMeromorphicGerms c).range) {f : ℂ → ℂ} {ρ : ℝ} {R : ℝ≥0∞}
     (hf : DifferentiableOn ℂ f (eball c R \ {c}))

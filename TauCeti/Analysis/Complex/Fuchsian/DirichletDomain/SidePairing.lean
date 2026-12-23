@@ -10,44 +10,49 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.DirichletDomain.Polygon
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Presentation
 import TauCeti.Analysis.Complex.UpperHalfPlane.DirichletDomain.Faces
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Sides
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The side pairing of a Dirichlet polygon
 
-Let `Γ ≤ PSL(2, ℝ)` be discrete, let `p ∈ ℍ` have trivial stabilizer in `Γ`, and let `P` be a
-convex polygon, possibly with ideal vertices, whose carrier is the Dirichlet domain of `Γ`
-centred at `p`. Every side of `P` is the Dirichlet face `dirichletFace p g` of a unique `g ≠ 1`,
-the part of the domain equidistant from `p` and `g • p`, and `g⁻¹` carries it onto the face of
-`g⁻¹`, again a side. This file shows that these identifications form a side pairing of `P` in
-the sense of `ConvexPolygon.SidePairing`: `g⁻¹` reverses the orientation of the sides, since it
-moves the centre `p` across the bisector of `p` and `g⁻¹ • p`. It is the only side pairing of `P`
-by elements of `Γ`.
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be discrete, let $`p \in \mathbb{H}` have
+trivial stabilizer in $`\Gamma`, and let $`P` be a convex polygon, possibly with ideal vertices,
+whose carrier is the Dirichlet domain of $`\Gamma` centred at $`p`. Every side of $`P` is the
+Dirichlet face $`\operatorname{dirichletFace}(p, g)` of a unique $`g \ne 1`, the part of the domain
+equidistant from $`p` and $`g \cdot p`, and $`g^{-1}` carries it onto the face of $`g^{-1}`, again a
+side. This file shows that these identifications form a side pairing of $`P` in the sense of
+{name (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing)}`ConvexPolygon.SidePairing`:
+$`g^{-1}` reverses the orientation of the sides, since it moves the centre $`p` across the bisector
+of $`p` and $`g^{-1} \cdot p`. It is the only side pairing of $`P` by elements of $`\Gamma`.
 
-The translates of a Dirichlet polygon by `Γ` are locally finite, and, since the centre has
-trivial stabilizer, every nonidentity element of `Γ` moves its interior off itself. These are
+The translates of a Dirichlet polygon by $`\Gamma` are locally finite, and, since the centre has
+trivial stabilizer, every nonidentity element of $`\Gamma` moves its interior off itself. These are
 the tessellation hypotheses of Poincaré's polygon theorem, under which the side-pairing maps
-generate `Γ` and present it, subject to the side relations and the vertex-cycle relations. For a
-cocompact group every Dirichlet domain is a compact convex polygon, so every cocompact group has
+generate $`\Gamma` and present it, subject to the side relations and the vertex-cycle relations. For
+a cocompact group every Dirichlet domain is a compact convex polygon, so every cocompact group has
 such a Dirichlet presentation.
 
 ## Main results
 
-* `ConvexPolygon.existsUnique_sidePairing_of_carrier_eq_dirichletDomain`: a Dirichlet polygon
-  has exactly one side pairing whose maps lie in `Γ`.
-* `ConvexPolygon.SidePairing.side_eq_dirichletFace`: for that side pairing, side `i` is the
-  Dirichlet face of the inverse of the side-pairing map of `i`.
-* `ConvexPolygon.disjoint_smul_interior_carrier_of_carrier_eq_dirichletDomain`: the translates of
-  a Dirichlet polygon have disjoint interiors.
-* `Subgroup.exists_sidePairing_of_compactSpace`: a Dirichlet polygon of a cocompact group is a
-  compact convex polygon whose sides are paired by elements of the group.
-* `Subgroup.exists_sidePairing_relatorQuotientTo_bijective_of_compactSpace`: a cocompact
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.existsUnique_sidePairing_of_carrier_eq_dirichletDomain)}`ConvexPolygon.existsUnique_sidePairing_of_carrier_eq_dirichletDomain`:
+  a Dirichlet polygon has exactly one side pairing whose maps lie in $`\Gamma`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.side_eq_dirichletFace)}`ConvexPolygon.SidePairing.side_eq_dirichletFace`:
+  for that side pairing, side $`i` is the Dirichlet face of the inverse of the side-pairing map of
+  $`i`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.disjoint_smul_interior_carrier_of_carrier_eq_dirichletDomain)}`ConvexPolygon.disjoint_smul_interior_carrier_of_carrier_eq_dirichletDomain`:
+  the translates of a Dirichlet polygon have disjoint interiors.
+* {forward}`Subgroup.exists_sidePairing_of_compactSpace`: a Dirichlet polygon of a cocompact group
+  is a compact convex polygon whose sides are paired by elements of the group.
+* {forward}`Subgroup.exists_sidePairing_relatorQuotientTo_bijective_of_compactSpace`: a cocompact
   Fuchsian group is presented by the side pairing of a compact Dirichlet polygon.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91,
+* Alan Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91,
   Springer, 1983, §9.4 (Dirichlet polygons and their side pairings).
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago
   Press, 1992, §§3.2 and 4.1 (generators of a Fuchsian group from its Dirichlet region).
 -/
 
@@ -62,9 +67,10 @@ variable {Γ : Subgroup PSL(2, ℝ)} {p : ℍ} {n : ℕ} [NeZero n] {P : ConvexP
 
 variable [ProperlyDiscontinuousSMul Γ ℍ]
 
-/-- If side `i` of a Dirichlet polygon is the face of `h⁻¹` and side `j` the face of `h`, then
-`h` carries side `i` onto side `j` with the orientation reversed. The same orientation would put
-both `p` and `h • p` strictly on one side of their perpendicular bisector. -/
+/-- If side {lean}`i` of a Dirichlet polygon is the face of $`h^{-1}` and side {lean}`j` the face of
+{lean}`h`, then {lean}`h` carries side {lean}`i` onto side {lean}`j` with the orientation reversed.
+The same orientation would put both {lean}`p` and $`h \cdot p` strictly on one side of their
+perpendicular bisector. -/
 private theorem smul_vertex_eq (hP : P.carrier = dirichletDomain Γ p)
     (hp : p ∈ TauCeti.freeLocus Γ ℍ) {h : Γ} (hh : h ≠ 1) {i j : Fin n}
     (hi : P.side i = dirichletFace p h⁻¹) (hj : P.side j = dirichletFace p h) :
@@ -120,11 +126,11 @@ private theorem smul_vertex_eq (hP : P.carrier = dirichletDomain Γ p)
     exact ⟨hfrom.right_eq_of_extGeodesicSegment_eq (P.isGeodesicFromTo_sideGeodesic j) hseg,
       hfrom.left_eq_of_extGeodesicSegment_eq (P.isGeodesicFromTo_sideGeodesic j) hseg⟩
 
-/-- **Sides of a Dirichlet polygon are paired along Dirichlet faces.** If the carrier of `P` is
-the Dirichlet domain of a properly discontinuous `Γ`, centred at a point with trivial stabilizer,
-and `σ` is a side pairing of `P` by elements of `Γ`, then side `i` is the Dirichlet face of the
-inverse of the side-pairing map of `i`: the points of the domain equidistant from the centre and
-its translate by that inverse. -/
+/-- *Sides of a Dirichlet polygon are paired along Dirichlet faces.* If the carrier of {lean}`P` is
+the Dirichlet domain of a properly discontinuous {lean}`Γ`, centred at a point with trivial
+stabilizer, and {name}`σ` is a side pairing of {lean}`P` by elements of {lean}`Γ`, then side
+{lean}`i` is the Dirichlet face of the inverse of the side-pairing map of {lean}`i`: the points of
+the domain equidistant from the centre and its translate by that inverse. -/
 theorem SidePairing.side_eq_dirichletFace (σ : P.SidePairing) (hmap : ∀ i, σ.map i ∈ Γ)
     (hP : P.carrier = dirichletDomain Γ p) (hp : p ∈ TauCeti.freeLocus Γ ℍ) (i : Fin n) :
     P.side i = dirichletFace p (⟨σ.map i, hmap i⟩ : Γ)⁻¹ := by
@@ -141,10 +147,11 @@ theorem SidePairing.side_eq_dirichletFace (σ : P.SidePairing) (hmap : ∀ i, σ
   rw [← hj, P.eq_of_nontrivial_side_inter_side (i := j) (j := i)
     (by rw [hj, inter_eq_right.2 hsub]; exact P.side_nontrivial i)]
 
-/-- **The side pairing of a Dirichlet polygon.** Let `Γ ≤ PSL(2, ℝ)` act properly discontinuously
-and let the carrier of a convex polygon `P`, possibly with ideal vertices, be the Dirichlet domain
-of `Γ` centred at a point with trivial stabilizer. Then `P` has exactly one side pairing whose
-maps lie in `Γ`: the element `g⁻¹` pairs the Dirichlet face of `g` with that of `g⁻¹`. -/
+/-- *The side pairing of a Dirichlet polygon.* Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})`
+act properly discontinuously and let the carrier of a convex polygon {lean}`P`, possibly with ideal
+vertices, be the Dirichlet domain of {lean}`Γ` centred at a point with trivial stabilizer. Then
+{lean}`P` has exactly one side pairing whose maps lie in {lean}`Γ`: the element $`g^{-1}` pairs the
+Dirichlet face of $`g` with that of $`g^{-1}`. -/
 theorem existsUnique_sidePairing_of_carrier_eq_dirichletDomain
     (hP : P.carrier = dirichletDomain Γ p) (hp : p ∈ TauCeti.freeLocus Γ ℍ) :
     ∃! σ : P.SidePairing, ∀ i, σ.map i ∈ Γ := by
@@ -189,9 +196,9 @@ theorem existsUnique_sidePairing_of_carrier_eq_dirichletDomain
   exact SidePairing.ext (Equiv.ext hpairτ) (funext hmap)
 
 omit [ProperlyDiscontinuousSMul Γ ℍ] in
-/-- **Distinct translates of the interior of a Dirichlet polygon are disjoint.** If the carrier
-of `P` is the Dirichlet domain of `Γ`, centred at a point with trivial stabilizer, then every
-nonidentity element of `Γ` moves the interior of `P` off itself. -/
+/-- *Distinct translates of the interior of a Dirichlet polygon are disjoint.* If the carrier of
+{lean}`P` is the Dirichlet domain of {lean}`Γ`, centred at a point with trivial stabilizer, then
+every nonidentity element of {lean}`Γ` moves the interior of {lean}`P` off itself. -/
 theorem disjoint_smul_interior_carrier_of_carrier_eq_dirichletDomain
     (hP : P.carrier = dirichletDomain Γ p) (hp : p ∈ TauCeti.freeLocus Γ ℍ) (γ : Γ)
     (hγ : γ ≠ 1) : Disjoint ((γ : PSL(2, ℝ)) • interior P.carrier) (interior P.carrier) := by
@@ -206,11 +213,13 @@ open TauCeti TauCeti.UpperHalfPlane
 
 variable (Γ : Subgroup PSL(2, ℝ)) [DiscreteTopology Γ]
 
-/-- **Side pairings of Dirichlet polygons of cocompact groups.** Let `Γ ≤ PSL(2, ℝ)` be discrete
-with compact orbit space, and let `p ∈ ℍ` have trivial stabilizer. The Dirichlet domain of `Γ`
-centred at `p` is the carrier of a compact convex polygon whose sides are paired by elements of
-`Γ`. This side pairing is unique, by
-`TauCeti.UpperHalfPlane.ConvexPolygon.existsUnique_sidePairing_of_carrier_eq_dirichletDomain`. -/
+/-- *Side pairings of Dirichlet polygons of cocompact groups.* Let
+$`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be discrete with compact orbit space, and let
+$`p \in \mathbb{H}` have trivial stabilizer. The Dirichlet domain of {lean}`Γ` centred at {lean}`p`
+is the carrier of a compact convex polygon whose sides are paired by elements of {lean}`Γ`. This
+side pairing is unique, by
+{name}`TauCeti.UpperHalfPlane.ConvexPolygon.existsUnique_sidePairing_of_carrier_eq_dirichletDomain`.
+-/
 theorem exists_sidePairing_of_compactSpace [CompactSpace (MulAction.orbitRel.Quotient Γ ℍ)]
     {p : ℍ} (hp : p ∈ freeLocus Γ ℍ) :
     ∃ (n : ℕ) (_ : NeZero n) (P : CompactConvexPolygon n) (σ : P.toConvexPolygon.SidePairing),
@@ -221,11 +230,11 @@ theorem exists_sidePairing_of_compactSpace [CompactSpace (MulAction.orbitRel.Quo
   obtain ⟨σ, hσ, -⟩ := ConvexPolygon.existsUnique_sidePairing_of_carrier_eq_dirichletDomain hP hp
   exact ⟨n, ‹NeZero n›, P, σ, hσ, hP⟩
 
-/-- **Dirichlet presentations of cocompact Fuchsian groups.** Let `Γ ≤ PSL(2, ℝ)` be discrete
-with compact orbit space, and let `p ∈ ℍ` have trivial stabilizer. The Dirichlet domain of `Γ`
-centred at `p` is a compact convex polygon `P` with a side pairing by elements of `Γ`, and `Γ` is
-presented by the side-pairing maps, subject to the side relations and the vertex-cycle
-relations. -/
+/-- *Dirichlet presentations of cocompact Fuchsian groups.* Let
+$`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be discrete with compact orbit space, and let
+$`p \in \mathbb{H}` have trivial stabilizer. The Dirichlet domain of {lean}`Γ` centred at {lean}`p`
+is a compact convex polygon $`P` with a side pairing by elements of {lean}`Γ`, and {lean}`Γ` is
+presented by the side-pairing maps, subject to the side relations and the vertex-cycle relations. -/
 theorem exists_sidePairing_relatorQuotientTo_bijective_of_compactSpace
     [CompactSpace (MulAction.orbitRel.Quotient Γ ℍ)] {p : ℍ} (hp : p ∈ freeLocus Γ ℍ) :
     ∃ (n : ℕ) (_ : NeZero n) (P : CompactConvexPolygon n) (σ : P.toConvexPolygon.SidePairing)

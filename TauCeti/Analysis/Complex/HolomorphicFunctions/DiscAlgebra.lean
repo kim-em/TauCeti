@@ -22,46 +22,58 @@ import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import TauCeti.Logic.Function.Extend
 import TauCeti.MeasureTheory.Integral.Circle.ContinuousMap
 import TauCeti.Topology.ContinuousOn.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The disc algebra
 
-For a centre `c : ℂ` and radius `R : ℝ`, `TauCeti.discAlgebra c R` is the disc algebra
-`A(closedBall c R)`: the complex subalgebra of `C(closedBall c R, ℂ)` consisting of continuous
-functions on the closed disc `closedBall c R` that are holomorphic on the open disc `ball c R`.
-It is defined by pulling back `TauCeti.holomorphicFunctions ⟨ball c R, isOpen_ball⟩` along
-restriction to `ball c R`. Holomorphy can be tested on any ambient representative agreeing with
-the function on `closedBall c R`, and in particular on the extension by zero
-(`TauCeti.DiscAlgebra.extend`).
+For a centre $`c : \mathbb{C}` and radius $`R : \mathbb{R}`, {forward_lean}`TauCeti.discAlgebra c R`
+is the disc algebra $`A(\operatorname{closedBall}(c, R))`: the complex subalgebra of
+$`C(\operatorname{closedBall}(c, R), \mathbb{C})` consisting of continuous functions on the closed
+disc $`\operatorname{closedBall}(c, R)` that are holomorphic on the open disc
+$`\operatorname{ball}(c, R)`. It is defined by pulling back
+{forward_lean (ns := Metric)}`TauCeti.holomorphicFunctions ⟨ball c R, isOpen_ball⟩` along
+restriction to $`\operatorname{ball}(c, R)`. Holomorphy can be tested on any ambient representative
+agreeing with the function on $`\operatorname{closedBall}(c, R)`, and in particular on the extension
+by zero ({forward}`TauCeti.DiscAlgebra.extend`).
 
-With the supremum norm inherited from `C(closedBall c R, ℂ)`, `discAlgebra c R` is closed
-(`TauCeti.isClosed_discAlgebra`) and hence a commutative unital Banach algebra.
+With the supremum norm inherited from $`C(\operatorname{closedBall}(c, R), \mathbb{C})`,
+{forward_lean (ns := TauCeti.DiscAlgebra)}`discAlgebra c R` is closed
+({forward}`TauCeti.isClosed_discAlgebra`) and hence a commutative unital Banach algebra.
 
 ## Main declarations
 
-* `TauCeti.discAlgebra`: the disc algebra as a `Subalgebra ℂ C(closedBall c R, ℂ)`.
-* `TauCeti.isClosed_discAlgebra` and `CompleteSpace (discAlgebra c R)`: closedness and
+* {forward}`TauCeti.discAlgebra`: the disc algebra as a
+  {forward_lean (ns := Metric)}`Subalgebra ℂ C(closedBall c R, ℂ)`.
+* {forward}`TauCeti.isClosed_discAlgebra` and
+  {forward_lean (ns := TauCeti.DiscAlgebra)}`CompleteSpace (discAlgebra c R)`: closedness and
   completeness in the supremum norm.
-* `TauCeti.DiscAlgebra.toHolomorphicFunctions`: continuous `ℂ`-algebra homomorphism restricting a
-  disc-algebra element to `holomorphicFunctions ⟨ball c R, isOpen_ball⟩`.
-* `TauCeti.DiscAlgebra.of`, `TauCeti.DiscAlgebra.extend`: construction from an ambient function
-  and canonical extension by zero outside `closedBall c R`.
-* `TauCeti.DiscAlgebra.coord`: the coordinate element `z ↦ z`.
-* `TauCeti.DiscAlgebra.dslope`: division by `z - a` after subtracting the value at an interior
-  point `a ∈ ball c R`, as a bounded `ℂ`-linear endomorphism (`ContinuousLinearMap`) satisfying
-  `(coord c R - a) * dslope ha f + f(a) = f`.
-* `TauCeti.DiscAlgebra.mkD`, `TauCeti.DiscAlgebra.analyticAt_mkD_of_analyticAt`: a jointly analytic
-  family `F : E × ℂ → ℂ` near `{a} × closedBall c R` (with `E` finite-dimensional over `ℂ`)
-  induces an analytic map `E → discAlgebra c R` at `a`.
-* `TauCeti.DiscAlgebra.analyticAt_extend_of_analyticAt`: conversely, for any complex normed space
-  `E`, an analytic map `W : E → discAlgebra c R` at `a` evaluates to a jointly analytic function
-  `(x, z) ↦ extend (W x) z` at every `(a, z₀)` with `z₀ ∈ ball c R`.
+* {forward}`TauCeti.DiscAlgebra.toHolomorphicFunctions`: continuous $`\mathbb{C}`-algebra
+  homomorphism restricting a disc-algebra element to
+  {forward_lean (ns := TauCeti)}`holomorphicFunctions ⟨Metric.ball c R, Metric.isOpen_ball⟩`.
+* {forward}`TauCeti.DiscAlgebra.of`, {forward}`TauCeti.DiscAlgebra.extend`: construction from an
+  ambient function and canonical extension by zero outside $`\operatorname{closedBall}(c, R)`.
+* {forward}`TauCeti.DiscAlgebra.coord`: the coordinate element $`z \mapsto z`.
+* {forward}`TauCeti.DiscAlgebra.dslope`: division by $`z - a` after subtracting the value at an
+  interior point $`a \in \operatorname{ball}(c, R)`, as a bounded $`\mathbb{C}`-linear endomorphism
+  ({name}`ContinuousLinearMap`) satisfying
+  $`(\operatorname{coord}(c, R) - a) \cdot \operatorname{dslope}(ha, f) + f(a) = f`.
+* {forward}`TauCeti.DiscAlgebra.mkD`, {forward}`TauCeti.DiscAlgebra.analyticAt_mkD_of_analyticAt`: a
+  jointly analytic family $`F : E \times \mathbb{C} \to \mathbb{C}` near
+  $`\{a\} \times \operatorname{closedBall}(c, R)` (with $`E` finite-dimensional over $`\mathbb{C}`)
+  induces an analytic map {forward_lean (ns := TauCeti.DiscAlgebra)}`E → discAlgebra c R` at $`a`.
+* {forward}`TauCeti.DiscAlgebra.analyticAt_extend_of_analyticAt`: conversely, for any complex normed
+  space $`E`, an analytic map $`W : E \to \operatorname{discAlgebra}(c, R)` at $`a` evaluates to a
+  jointly analytic function $`(x, z) \mapsto \operatorname{extend}(W(x), z)` at every $`(a, z_0)`
+  with $`z_0 \in \operatorname{ball}(c, R)`.
 
 ## References
 
-* K. Hoffman, *Banach Spaces of Analytic Functions*, Prentice-Hall, 1962, Chapter 6.
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, London Mathematical Society Monographs
-  **24**, Oxford University Press, 2000, §4.3.
+* K. Hoffman, _Banach Spaces of Analytic Functions_, Prentice-Hall, 1962, Chapter 6.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, London Mathematical Society Monographs
+  *24*, Oxford University Press, 2000, §4.3.
 -/
 
 public section
@@ -70,23 +82,24 @@ namespace TauCeti
 
 open Complex Filter Metric Set Topology
 
-/-- The disc algebra `A(closedBall c R)` of continuous functions on `closedBall c R` that are
-holomorphic on `ball c R`, as a complex subalgebra of `C(closedBall c R, ℂ)` with the supremum
-norm. -/
+/-- The disc algebra $`A(\operatorname{closedBall}(c, R))` of continuous functions on
+{lean}`closedBall c R` that are holomorphic on {lean}`ball c R`, as a complex subalgebra of
+{lean}`C(closedBall c R, ℂ)` with the supremum norm. -/
 noncomputable def discAlgebra (c : ℂ) (R : ℝ) : Subalgebra ℂ C(closedBall c R, ℂ) :=
   (holomorphicFunctions ⟨ball c R, isOpen_ball⟩).comap
     (ContinuousMap.compRightAlgHom ℂ ℂ (ContinuousMap.inclusion ball_subset_closedBall))
 
-/-- A continuous function on `closedBall c R` belongs to `discAlgebra c R` if and only if its
-restriction to `ball c R` belongs to `holomorphicFunctions ⟨ball c R, isOpen_ball⟩`. -/
+/-- A continuous function on {lean}`closedBall c R` belongs to {lean}`discAlgebra c R` if and only
+if its restriction to {lean}`ball c R` belongs to
+{lean}`holomorphicFunctions ⟨ball c R, isOpen_ball⟩`. -/
 theorem mem_discAlgebra_iff_comp_inclusion {c : ℂ} {R : ℝ} {f : C(closedBall c R, ℂ)} :
     f ∈ discAlgebra c R ↔
       f.comp (ContinuousMap.inclusion ball_subset_closedBall) ∈
         holomorphicFunctions ⟨ball c R, isOpen_ball⟩ := by
   rw [discAlgebra, Subalgebra.mem_comap, ContinuousMap.compRightAlgHom_apply]
 
-/-- Holomorphy on `ball c R` can be tested on any ambient function agreeing with `f` on
-`closedBall c R`. -/
+/-- Holomorphy on {lean}`ball c R` can be tested on any ambient function agreeing with {lean}`f` on
+{lean}`closedBall c R`. -/
 theorem mem_discAlgebra_iff_of_eqOn {c : ℂ} {R : ℝ} {f : C(closedBall c R, ℂ)} {g : ℂ → ℂ}
     (hgf : ∀ z : closedBall c R, g z = f z) :
     f ∈ discAlgebra c R ↔ DifferentiableOn ℂ g (ball c R) := by
@@ -94,14 +107,15 @@ theorem mem_discAlgebra_iff_of_eqOn {c : ℂ} {R : ℝ} {f : C(closedBall c R, �
   exact mem_holomorphicFunctions_iff_of_eqOn fun z =>
     hgf ⟨z.val, ball_subset_closedBall z.property⟩
 
-/-- Equivalently, the extension by zero outside `closedBall c R` is holomorphic on `ball c R`. -/
+/-- Equivalently, the extension by zero outside {lean}`closedBall c R` is holomorphic on
+{lean}`ball c R`. -/
 theorem mem_discAlgebra_iff_extend {c : ℂ} {R : ℝ} {f : C(closedBall c R, ℂ)} :
     f ∈ discAlgebra c R ↔
       DifferentiableOn ℂ (Function.extend Subtype.val f (fun _ => 0)) (ball c R) :=
   mem_discAlgebra_iff_of_eqOn fun z => Subtype.val_injective.extend_apply f (fun _ => 0) z
 
-/-- Membership in `discAlgebra c R` means having an ambient representative holomorphic on
-`ball c R`. -/
+/-- Membership in {lean}`discAlgebra c R` means having an ambient representative holomorphic on
+{lean}`ball c R`. -/
 theorem mem_discAlgebra_iff {c : ℂ} {R : ℝ} {f : C(closedBall c R, ℂ)} :
     f ∈ discAlgebra c R ↔
       ∃ g : ℂ → ℂ, DifferentiableOn ℂ g (ball c R) ∧ ∀ z : closedBall c R, g z = f z :=
@@ -109,8 +123,8 @@ theorem mem_discAlgebra_iff {c : ℂ} {R : ℝ} {f : C(closedBall c R, ℂ)} :
       fun z => Subtype.val_injective.extend_apply f (fun _ => 0) z⟩,
     fun ⟨_, hg, hgf⟩ => (mem_discAlgebra_iff_of_eqOn hgf).mpr hg⟩
 
-/-- The disc algebra is a closed subalgebra of `C(closedBall c R, ℂ)`: it is the preimage of the
-closed subalgebra of holomorphic functions on `ball c R` under continuous restriction. -/
+/-- The disc algebra is a closed subalgebra of {lean}`C(closedBall c R, ℂ)`: it is the preimage of
+the closed subalgebra of holomorphic functions on {lean}`ball c R` under continuous restriction. -/
 theorem isClosed_discAlgebra (c : ℂ) (R : ℝ) :
     IsClosed (discAlgebra c R : Set C(closedBall c R, ℂ)) :=
   (isClosed_holomorphicFunctions ⟨ball c R, isOpen_ball⟩).preimage
@@ -125,31 +139,32 @@ namespace DiscAlgebra
 
 variable {c : ℂ} {R : ℝ}
 
-/-- Construct an element of `discAlgebra c R` from an ambient function continuous on
-`closedBall c R` and holomorphic on `ball c R`. -/
+/-- Construct an element of {lean}`discAlgebra c R` from an ambient function continuous on
+{lean}`closedBall c R` and holomorphic on {lean}`ball c R`. -/
 def of (c : ℂ) (R : ℝ) (g : ℂ → ℂ) (hc : ContinuousOn g (closedBall c R))
     (hd : DifferentiableOn ℂ g (ball c R)) : discAlgebra c R :=
   ⟨⟨fun z => g z, hc.domRestrict⟩,
     (mem_discAlgebra_iff_of_eqOn (f := ⟨fun z => g z, hc.domRestrict⟩) fun _ => rfl).2 hd⟩
 
-/-- Evaluating `of c R g hc hd` at `z : closedBall c R` returns `g z`. -/
+/-- Evaluating {lean}`of c R g hc hd` at {lean}`z : closedBall c R` returns {lean}`g z`. -/
 @[simp]
 theorem of_apply (g : ℂ → ℂ) (hc : ContinuousOn g (closedBall c R))
     (hd : DifferentiableOn ℂ g (ball c R)) (z : closedBall c R) :
     (of c R g hc hd : C(closedBall c R, ℂ)) z = g z := (rfl)
 
-/-- The canonical ambient representative obtained by extending by zero outside `closedBall c R`. -/
+/-- The canonical ambient representative obtained by extending by zero outside
+{lean}`closedBall c R`. -/
 noncomputable def extend (f : discAlgebra c R) : ℂ → ℂ :=
   Function.extend Subtype.val (f : C(closedBall c R, ℂ)) (fun _ => 0)
 
-/-- On `closedBall c R`, the zero extension agrees with `f`. -/
+/-- On {lean}`closedBall c R`, the zero extension agrees with {lean}`f`. -/
 @[simp]
 theorem extend_apply (f : discAlgebra c R) (z : closedBall c R) :
     extend f z = (f : C(closedBall c R, ℂ)) z :=
   Subtype.val_injective.extend_apply _ _ _
 
-/-- Two elements of `discAlgebra c R` are equal if their zero extensions agree on
-`closedBall c R`. -/
+/-- Two elements of {lean}`discAlgebra c R` are equal if their zero extensions agree on
+{lean}`closedBall c R`. -/
 @[ext]
 theorem ext {f g : discAlgebra c R} (h : ∀ z ∈ closedBall c R, extend f z = extend g z) :
     f = g := by
@@ -158,8 +173,8 @@ theorem ext {f g : discAlgebra c R} (h : ∀ z ∈ closedBall c R, extend f z = 
   rw [← extend_apply f z, ← extend_apply g z]
   exact h z.val z.property
 
-/-- Restriction of a disc-algebra element to the open disc `ball c R`, as a continuous
-`ℂ`-algebra homomorphism into `holomorphicFunctions ⟨ball c R, isOpen_ball⟩`. -/
+/-- Restriction of a disc-algebra element to the open disc {lean}`ball c R`, as a continuous
+$`\mathbb{C}`-algebra homomorphism into {lean}`holomorphicFunctions ⟨ball c R, isOpen_ball⟩`. -/
 noncomputable def toHolomorphicFunctions (c : ℂ) (R : ℝ) :
     discAlgebra c R →A[ℂ] holomorphicFunctions ⟨ball c R, isOpen_ball⟩ :=
   (({ toAlgHom :=
@@ -171,35 +186,37 @@ noncomputable def toHolomorphicFunctions (c : ℂ) (R : ℝ) :
     (discAlgebra c R).valA).codRestrict (holomorphicFunctions ⟨ball c R, isOpen_ball⟩)
     fun f => mem_discAlgebra_iff_comp_inclusion.mp f.property
 
-/-- Evaluating the restriction of `f : discAlgebra c R` to `ball c R` at `z` returns `f z`. -/
+/-- Evaluating the restriction of {lean}`f : discAlgebra c R` to {lean}`ball c R` at {lean}`z`
+returns $`f(z)`. -/
 @[simp]
 theorem toHolomorphicFunctions_apply (f : discAlgebra c R) (z : ball c R) :
     (toHolomorphicFunctions c R f).val z =
       (f : C(closedBall c R, ℂ)) ⟨z.val, ball_subset_closedBall z.property⟩ :=
   (rfl)
 
-/-- Extending the restriction of `f : discAlgebra c R` to `ball c R` agrees with `extend f` on
-`ball c R`. -/
+/-- Extending the restriction of {lean}`f : discAlgebra c R` to {lean}`ball c R` agrees with
+{lean}`extend f` on {lean}`ball c R`. -/
 @[simp]
 theorem extend_toHolomorphicFunctions (f : discAlgebra c R) {z : ℂ} (hz : z ∈ ball c R) :
     HolomorphicFunctions.extend (toHolomorphicFunctions c R f) z = extend f z := by
   rw [HolomorphicFunctions.extend_apply _ ⟨z, hz⟩, toHolomorphicFunctions_apply,
     extend_apply f ⟨z, ball_subset_closedBall hz⟩]
 
-/-- On `closedBall c R`, the zero extension of `of c R g hc hd` agrees with `g`. -/
+/-- On {lean}`closedBall c R`, the zero extension of {lean}`of c R g hc hd` agrees with {lean}`g`.
+-/
 @[simp]
 theorem extend_of (g : ℂ → ℂ) (hc : ContinuousOn g (closedBall c R))
     (hd : DifferentiableOn ℂ g (ball c R)) {z : ℂ} (hz : z ∈ closedBall c R) :
     extend (of c R g hc hd) z = g z :=
   extend_apply (of c R g hc hd) ⟨z, hz⟩
 
-/-- The zero extension vanishes outside `closedBall c R`. -/
+/-- The zero extension vanishes outside {lean}`closedBall c R`. -/
 @[simp]
 theorem extend_apply_of_notMem (f : discAlgebra c R) {z : ℂ} (hz : z ∉ closedBall c R) :
     extend f z = 0 :=
   Function.extend_subtypeVal_eq _ _ fun hz' => (hz hz').elim
 
-/-- Zero extension sends `0` to `0`. -/
+/-- Zero extension sends $`0` to $`0`. -/
 @[simp]
 theorem extend_zero : extend (0 : discAlgebra c R) = 0 := by
   simp [extend, ← Pi.zero_def]
@@ -234,36 +251,37 @@ theorem extend_mul (f g : discAlgebra c R) : extend (f * g) = extend f * extend 
   simpa [extend, ← Pi.zero_def] using
     Function.extend_mul Subtype.val (f : C(closedBall c R, ℂ)) g 0 0
 
-/-- On `closedBall c R`, the zero extension commutes with powers. -/
+/-- On {lean}`closedBall c R`, the zero extension commutes with powers. -/
 @[simp]
 theorem extend_pow (f : discAlgebra c R) (n : ℕ) {z : ℂ} (hz : z ∈ closedBall c R) :
     extend (f ^ n) z = extend f z ^ n := by
   rw [extend_apply _ ⟨z, hz⟩, extend_apply f ⟨z, hz⟩, Subalgebra.coe_pow, pow_apply]
 
-/-- On `closedBall c R`, the zero extension of `1` is `1`. -/
+/-- On {lean}`closedBall c R`, the zero extension of $`1` is $`1`. -/
 @[simp]
 theorem extend_one {z : ℂ} (hz : z ∈ closedBall c R) :
     extend (1 : discAlgebra c R) z = 1 := by
   rw [extend_apply _ ⟨z, hz⟩, Subalgebra.coe_one, one_apply]
 
-/-- On `closedBall c R`, the zero extension of `algebraMap ℂ (discAlgebra c R) a` is `a`. -/
+/-- On {lean}`closedBall c R`, the zero extension of {lean}`algebraMap ℂ (discAlgebra c R) a` is
+{lean}`a`. -/
 @[simp]
 theorem extend_algebraMap (a : ℂ) {z : ℂ} (hz : z ∈ closedBall c R) :
     extend (algebraMap ℂ (discAlgebra c R) a) z = a := by
   rw [Algebra.algebraMap_eq_smul_one, extend_smul, Pi.smul_apply, extend_one hz, smul_eq_mul,
     mul_one]
 
-/-- The zero extension is continuous on `closedBall c R`. -/
+/-- The zero extension is continuous on {lean}`closedBall c R`. -/
 theorem continuousOn_extend (f : discAlgebra c R) :
     ContinuousOn (extend f) (closedBall c R) :=
   (f : C(closedBall c R, ℂ)).continuous.continuousOn_extend_subtypeVal _
 
-/-- The zero extension is holomorphic on `ball c R`. -/
+/-- The zero extension is holomorphic on {lean}`ball c R`. -/
 theorem differentiableOn_extend (f : discAlgebra c R) :
     DifferentiableOn ℂ (extend f) (ball c R) :=
   mem_discAlgebra_iff_extend.mp f.property
 
-/-- The zero extension is analytic on every subset of `ball c R`. -/
+/-- The zero extension is analytic on every subset of {lean}`ball c R`. -/
 theorem analyticOnNhd_extend {s : Set ℂ} (hs : s ⊆ ball c R) (f : discAlgebra c R) :
     AnalyticOnNhd ℂ (extend f) s :=
   ((differentiableOn_extend f).analyticOnNhd isOpen_ball).mono hs
@@ -285,22 +303,22 @@ theorem of_extend (f : discAlgebra c R) :
   ext z
   simp
 
-/-- The coordinate element `z ↦ z` in `discAlgebra c R`. -/
+/-- The coordinate element $`z \mapsto z` in {lean}`discAlgebra c R`. -/
 def coord (c : ℂ) (R : ℝ) : discAlgebra c R :=
   of c R id continuousOn_id differentiableOn_id
 
-/-- Evaluating the coordinate element `coord c R` at `z` returns `z`. -/
+/-- Evaluating the coordinate element {lean}`coord c R` at {lean}`z` returns {lean}`z`. -/
 @[simp]
 theorem coord_apply (c : ℂ) (R : ℝ) (z : closedBall c R) :
     (coord c R : C(closedBall c R, ℂ)) z = z := (rfl)
 
-/-- On `closedBall c R`, the zero extension of `coord c R` is the identity. -/
+/-- On {lean}`closedBall c R`, the zero extension of {lean}`coord c R` is the identity. -/
 @[simp]
 theorem extend_coord {z : ℂ} (hz : z ∈ closedBall c R) :
     extend (coord c R) z = z :=
   extend_of id continuousOn_id differentiableOn_id hz
 
-/-- Divided-difference element `_root_.dslope (extend f) a` in `discAlgebra c R`. -/
+/-- Divided-difference element {lean}`_root_.dslope (extend f) a` in {lean}`discAlgebra c R`. -/
 private noncomputable def dslopeFun {a : ℂ} (ha : a ∈ ball c R) (f : discAlgebra c R) :
     discAlgebra c R :=
   of c R (_root_.dslope (extend f) a)
@@ -368,7 +386,7 @@ private theorem eq_dslopeFun_and_eq_of_coord_sub_algebraMap_mul_add {a : ℂ} (h
       ← extend_apply (dslopeFun ha f) ⟨a, ball_subset_closedBall ha⟩, ha_eq]
   · exact hne z hza
 
-/-- Underlying linear map for `DiscAlgebra.dslope`. -/
+/-- Underlying linear map for {forward}`DiscAlgebra.dslope`. -/
 private noncomputable def dslopeLinear {a : ℂ} (ha : a ∈ ball c R) :
     discAlgebra c R →ₗ[ℂ] discAlgebra c R where
   toFun := dslopeFun ha
@@ -390,9 +408,9 @@ private theorem dslopeLinear_apply {a : ℂ} (ha : a ∈ ball c R) (f : discAlge
     (z : closedBall c R) :
     (dslopeLinear ha f : C(closedBall c R, ℂ)) z = _root_.dslope (extend f) a z := (rfl)
 
-/-- The divided-difference operator `f ↦ (z ↦ (f z - f a) / (z - a))` (with value `f'(a)` at
-`a`) at an interior point `a ∈ ball c R`, as a bounded `ℂ`-linear endomorphism of
-`discAlgebra c R`. -/
+/-- The divided-difference operator $`f \mapsto (z \mapsto (f z - f a) / (z - a))` (with value
+$`f'(a)` at {lean}`a`) at an interior point {lean}`a ∈ ball c R`, as a bounded $`\mathbb{C}`-linear
+endomorphism of {lean}`discAlgebra c R`. -/
 noncomputable def dslope {a : ℂ} (ha : a ∈ ball c R) :
     discAlgebra c R →L[ℂ] discAlgebra c R :=
   ContinuousLinearMap.ofIsClosedGraph (g := dslopeLinear ha) <| by
@@ -417,22 +435,23 @@ private theorem dslope_eq_dslopeLinear {a : ℂ} (ha : a ∈ ball c R) (f : disc
     dslope ha f = dslopeLinear ha f :=
   congrFun (ContinuousLinearMap.coeFn_ofIsClosedGraph _) f
 
-/-- Evaluating `dslope ha f` at `z : closedBall c R` returns `_root_.dslope (extend f) a z`. -/
+/-- Evaluating {lean}`dslope ha f` at {lean}`z : closedBall c R` returns
+{lean}`_root_.dslope (extend f) a z`. -/
 @[simp]
 theorem dslope_apply {a : ℂ} (ha : a ∈ ball c R) (f : discAlgebra c R) (z : closedBall c R) :
     (dslope ha f : C(closedBall c R, ℂ)) z = _root_.dslope (extend f) a z := by
   rw [dslope_eq_dslopeLinear, dslopeLinear_apply]
 
-/-- On `closedBall c R`, the zero extension of `dslope ha f` agrees with
-`_root_.dslope (extend f) a`. -/
+/-- On {lean}`closedBall c R`, the zero extension of {lean}`dslope ha f` agrees with
+{lean}`_root_.dslope (extend f) a`. -/
 @[simp]
 theorem extend_dslope {a : ℂ} (ha : a ∈ ball c R) (f : discAlgebra c R) {z : ℂ}
     (hz : z ∈ closedBall c R) :
     extend (dslope ha f) z = _root_.dslope (extend f) a z := by
   rw [extend_apply _ ⟨z, hz⟩, dslope_apply]
 
-/-- Dividing off the value at an interior point `a ∈ ball c R` recovers `f`:
-`(coord c R - a) * dslope ha f + f(a) = f`. -/
+/-- Dividing off the value at an interior point {lean}`a ∈ ball c R` recovers {lean}`f`:
+$`(\operatorname{coord}(c, R) - a) \cdot \operatorname{dslope}(ha, f) + f(a) = f`. -/
 @[simp]
 theorem coord_sub_algebraMap_mul_dslope_add {a : ℂ} (ha : a ∈ ball c R) (f : discAlgebra c R) :
     (coord c R - algebraMap ℂ (discAlgebra c R) a) * dslope ha f +
@@ -440,8 +459,9 @@ theorem coord_sub_algebraMap_mul_dslope_add {a : ℂ} (ha : a ∈ ball c R) (f :
   rw [dslope_eq_dslopeLinear]
   exact coord_sub_algebraMap_mul_dslopeFun_add ha f
 
-/-- Division with remainder by `coord c R - a` in `discAlgebra c R`:
-`(coord c R - a) * q + c₀ = f` holds if and only if `q = dslope ha f` and `c₀ = extend f a`. -/
+/-- Division with remainder by {forward_lean}`coord c R - a` in {lean}`discAlgebra c R`:
+{forward_lean}`(coord c R - a) * q + c₀ = f` holds if and only if {lean}`q = dslope ha f` and
+{lean}`c₀ = extend f a`. -/
 theorem coord_sub_algebraMap_mul_add_eq_iff {a : ℂ} (ha : a ∈ ball c R)
     {f q : discAlgebra c R} {c₀ : ℂ} :
     (coord c R - algebraMap ℂ (discAlgebra c R) a) * q +
@@ -452,16 +472,17 @@ theorem coord_sub_algebraMap_mul_add_eq_iff {a : ℂ} (ha : a ∈ ball c R)
     rintro ⟨rfl, rfl⟩
     exact coord_sub_algebraMap_mul_dslopeFun_add ha f⟩
 
-/-- Construct an element of `discAlgebra c R` from an ambient function `g : ℂ → ℂ`, returning a
-default element `d` if `g` is not continuous on `closedBall c R` and holomorphic on `ball c R`. -/
+/-- Construct an element of {lean}`discAlgebra c R` from an ambient function
+$`g : \mathbb{C} \to \mathbb{C}`, returning a default element {lean}`d` if {lean}`g` is not
+continuous on {lean}`closedBall c R` and holomorphic on {lean}`ball c R`. -/
 noncomputable def mkD (c : ℂ) (R : ℝ) (g : ℂ → ℂ) (d : discAlgebra c R) : discAlgebra c R :=
   open Classical in
   if h : ContinuousOn g (closedBall c R) ∧ DifferentiableOn ℂ g (ball c R) then
     of c R g h.1 h.2
   else d
 
-/-- When `g` is continuous on `closedBall c R` and holomorphic on `ball c R`, `mkD c R g d` agrees
-with `of c R g`. -/
+/-- When {lean}`g` is continuous on {lean}`closedBall c R` and holomorphic on {lean}`ball c R`,
+{lean}`mkD c R g d` agrees with {lean}`of c R g`. -/
 @[simp]
 theorem mkD_of_continuousOn_differentiableOn {g : ℂ → ℂ} {d : discAlgebra c R}
     (hc : ContinuousOn g (closedBall c R)) (hd : DifferentiableOn ℂ g (ball c R)) :
@@ -469,8 +490,8 @@ theorem mkD_of_continuousOn_differentiableOn {g : ℂ → ℂ} {d : discAlgebra 
   dsimp only [mkD]
   exact dite_eq_left ⟨hc, hd⟩
 
-/-- When `g` fails to be continuous on `closedBall c R` and holomorphic on `ball c R`,
-`mkD c R g d` returns the default value `d`. -/
+/-- When {lean}`g` fails to be continuous on {lean}`closedBall c R` and holomorphic on
+{lean}`ball c R`, {lean}`mkD c R g d` returns the default value {lean}`d`. -/
 @[simp]
 theorem mkD_of_not_continuousOn_and_differentiableOn {g : ℂ → ℂ} {d : discAlgebra c R}
     (h : ¬(ContinuousOn g (closedBall c R) ∧ DifferentiableOn ℂ g (ball c R))) :
@@ -478,30 +499,31 @@ theorem mkD_of_not_continuousOn_and_differentiableOn {g : ℂ → ℂ} {d : disc
   dsimp only [mkD]
   exact dite_eq_right h
 
-/-- Evaluation of `mkD c R g d` when `g` is continuous on `closedBall c R` and holomorphic on
-`ball c R`. -/
+/-- Evaluation of {lean}`mkD c R g d` when {lean}`g` is continuous on {lean}`closedBall c R` and
+holomorphic on {lean}`ball c R`. -/
 theorem mkD_apply_of_continuousOn_differentiableOn {g : ℂ → ℂ} {d : discAlgebra c R}
     (hc : ContinuousOn g (closedBall c R)) (hd : DifferentiableOn ℂ g (ball c R))
     (z : closedBall c R) :
     (mkD c R g d : C(closedBall c R, ℂ)) z = g z := by
   rw [mkD_of_continuousOn_differentiableOn hc hd, of_apply]
 
-/-- Evaluation of `mkD c R g d` when `g` is analytic on `closedBall c R`. -/
+/-- Evaluation of {lean}`mkD c R g d` when {lean}`g` is analytic on {lean}`closedBall c R`. -/
 theorem mkD_apply_of_analyticOnNhd {g : ℂ → ℂ} {d : discAlgebra c R}
     (hg : AnalyticOnNhd ℂ g (closedBall c R)) (z : closedBall c R) :
     (mkD c R g d : C(closedBall c R, ℂ)) z = g z :=
   mkD_apply_of_continuousOn_differentiableOn hg.continuousOn
     (hg.mono ball_subset_closedBall).differentiableOn z
 
-/-- Applying `mkD` to the zero extension of `f : discAlgebra c R` returns `f`. -/
+/-- Applying {name}`mkD` to the zero extension of {lean}`f : discAlgebra c R` returns {lean}`f`. -/
 @[simp]
 theorem mkD_extend (f d : discAlgebra c R) : mkD c R (extend f) d = f := by
   rw [mkD_of_continuousOn_differentiableOn (continuousOn_extend f) (differentiableOn_extend f),
     of_extend]
 
-/-- A jointly analytic family `F : E × ℂ → ℂ` on `{a} × closedBall c R`, with `E`
-finite-dimensional over `ℂ`, induces an analytic map `x ↦ mkD c R (fun z => F (x, z)) d` into
-`discAlgebra c R` at `a`. -/
+/-- A jointly analytic family $`F : E \times \mathbb{C} \to \mathbb{C}` on
+$`\{a\} \times \operatorname{closedBall}(c, R)`, with {lean}`E` finite-dimensional over
+$`\mathbb{C}`, induces an analytic map {lean}`fun x => mkD c R (fun z => F (x, z)) d` into
+{lean}`discAlgebra c R` at {lean}`a`. -/
 theorem analyticAt_mkD_of_analyticAt {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [FiniteDimensional ℂ E] {F : E × ℂ → ℂ} {a : E} {d : discAlgebra c R}
     (hF : ∀ z ∈ closedBall c R, AnalyticAt ℂ F (a, z)) :
@@ -530,8 +552,9 @@ theorem analyticAt_mkD_of_analyticAt {E : Type*} [NormedAddCommGroup E] [NormedS
   exact (hU x hx).2.differentiableAt.congr_of_eventuallyEq
     (Filter.eventually_of_mem (hopen.mem_nhds hx) fun y hy => hcoe y hy)
 
-/-- For any complex normed space `E`, an analytic map `W : E → discAlgebra c R` at `a` evaluates to
-a jointly analytic function `(x, z) ↦ extend (W x) z` at every `(a, z₀)` with `z₀ ∈ ball c R`. -/
+/-- For any complex normed space {lean}`E`, an analytic map {lean}`W : E → discAlgebra c R` at
+{lean}`a` evaluates to a jointly analytic function $`(x, z) \mapsto \operatorname{extend}(W(x), z)`
+at every $`(a, z_0)` with {lean}`z₀ ∈ ball c R`. -/
 theorem analyticAt_extend_of_analyticAt {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {W : E → discAlgebra c R} {a : E} {z₀ : ℂ}
     (hz₀ : z₀ ∈ ball c R) (hW : AnalyticAt ℂ W a) :

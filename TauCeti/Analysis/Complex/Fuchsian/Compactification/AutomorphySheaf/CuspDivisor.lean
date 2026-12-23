@@ -10,47 +10,56 @@ public import TauCeti.Analysis.Complex.Fuchsian.Compactification.AutomorphySheaf
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Compactness
 public import TauCeti.Analysis.Complex.Fuchsian.Cusp.Regular
 import TauCeti.Analysis.Complex.Fuchsian.Cusp.Automorphy.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of even weight vanishing at the cusps
 
-Let `Γ ≤ PSL(2, ℝ)` be discrete with compact compactified quotient `X(Γ)`, let `Γ' ≤ SL(2, ℝ)`
-have image `Γ`, and let `ω` be a `1`-form on `X(Γ)`, meromorphic and of finite order everywhere,
-with `π^* ω = f(τ) dτ` on `ℍ`. A global section `F` of weight `2 n` vanishes at a cusp exactly
-when the meromorphic function `F / f ^ n` on `X(Γ)` has order at least `1 - D_{2 n}(c)` at its
-cusp orbit `c` (`Subgroup.CompactifiedQuotient.isZeroAt_iff_le_order_ofCusp`). Both say that the
-coefficient `G` of `F` in the automorphy frame at the cusp vanishes at `q = 0`: the order of
-`F / f ^ n` at `c` is the order of `G` at `0` minus `D_{2 n}(c)`
-(`Subgroup.CompactifiedQuotient.order_ofCusp_automorphySectionsToMeromorphic`), and if the cusp
-is that of a cusp datum `D` and `s` lifts `D.scaling`, then `F ∣[2 * n] s⁻¹` tends to `G 0` at
-`i∞` (`TauCeti.Subgroup.CuspDatum.tendsto_slash_automorphySection`).
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be discrete with compact compactified quotient
+$`X(\Gamma)`, let $`\Gamma' \le \operatorname{SL}(2, \mathbb{R})` have image $`\Gamma`, and let
+$`\omega` be a $`1`-form on $`X(\Gamma)`, meromorphic and of finite order everywhere, with
+$`\pi^* \omega = f(\tau)\, d\tau` on $`\mathbb{H}`. A global section $`F` of weight $`2 n` vanishes
+at a cusp exactly when the meromorphic function $`F / f^n` on $`X(\Gamma)` has order at least
+$`1 - D_{2 n}(c)` at its cusp orbit $`c`
+({forward}`Subgroup.CompactifiedQuotient.isZeroAt_iff_le_order_ofCusp`). Both say that the
+coefficient $`G` of $`F` in the automorphy frame at the cusp vanishes at $`q = 0`: the order of
+$`F / f^n` at $`c` is the order of $`G` at $`0` minus $`D_{2 n}(c)`
+({name}`Subgroup.CompactifiedQuotient.order_ofCusp_automorphySectionsToMeromorphic`), and if the
+cusp is that of a cusp datum $`D` and $`s` lifts {name}`Subgroup.CuspDatum.scaling` of $`D`, then
+$`F \mid_{2 n} s^{-1}` tends to $`G(0)` at $`i\infty`
+({name}`TauCeti.Subgroup.CuspDatum.tendsto_slash_automorphySection`).
 
-So `F` vanishes at every cusp exactly when `F / f ^ n` is a global section of `𝒪(D_{2 n} - C)`,
-for the cusp divisor `C = Σ_c [c]` (`Subgroup.CompactifiedQuotient.forall_isZeroAt_iff`), which
-only needs finitely many cusps. In weight `2` the floor corrections `⌊δ(x)⌋` in `D_2` are `1` at
-the cusps and `0` elsewhere, so the divisor `D_2 - C` is `div ω`
-(`Subgroup.CompactifiedQuotient.automorphyDivisor_one_sub_cuspDivisor`), a canonical divisor:
-the sections of weight `2` vanishing at the cusps are the holomorphic `1`-forms on `X(Γ)`.
+So $`F` vanishes at every cusp exactly when $`F / f^n` is a global section of
+$`\mathcal{O}(D_{2 n} - C)`, for the cusp divisor $`C = \Sigma_c [c]`
+({forward}`Subgroup.CompactifiedQuotient.forall_isZeroAt_iff`), which only needs finitely many
+cusps. In weight $`2` the floor corrections $`\lfloor\delta(x)\rfloor` in $`D_2` are $`1` at the
+cusps and $`0` elsewhere, so the divisor $`D_2 - C` is $`\operatorname{div}(\omega)`
+({forward}`Subgroup.CompactifiedQuotient.automorphyDivisor_one_sub_cuspDivisor`), a canonical
+divisor: the sections of weight $`2` vanishing at the cusps are the holomorphic $`1`-forms on
+$`X(\Gamma)`.
 
-In odd weight the role of `C` is played by the divisor `C_reg` of the regular cusps
-(`Subgroup.CompactifiedQuotient.regularCuspDivisor`).
+In odd weight the role of $`C` is played by the divisor $`C_{\mathrm{reg}}` of the regular cusps
+({forward}`Subgroup.CompactifiedQuotient.regularCuspDivisor`).
 
 ## Main declarations
 
-* `Subgroup.CompactifiedQuotient.cuspDivisor`: the cusp divisor `C`, of degree the number of
-  cusps (`Subgroup.CompactifiedQuotient.degree_cuspDivisor`).
-* `Subgroup.CompactifiedQuotient.regularCuspDivisor`: the divisor `C_reg` of the cusps that are
-  regular for a subgroup `Γ'` of `SL(2, ℝ)` (`Subgroup.CuspOrbit.IsRegular`), supported on the
-  regular cusps (`Subgroup.CompactifiedQuotient.support_regularCuspDivisor`), of degree the
-  number of regular cusps (`Subgroup.CompactifiedQuotient.degree_regularCuspDivisor`).
-* `Subgroup.CompactifiedQuotient.isZeroAt_iff_le_order_ofCusp`: vanishing at a cusp in terms of
-  the order of `F / f ^ n`.
-* `Subgroup.CompactifiedQuotient.forall_isZeroAt_iff`: the global sections of weight `2 n`
-  vanishing at every cusp go to the global sections of `𝒪(D_{2 n} - C)`.
+* {forward}`Subgroup.CompactifiedQuotient.cuspDivisor`: the cusp divisor $`C`, of degree the number
+  of cusps ({forward}`Subgroup.CompactifiedQuotient.degree_cuspDivisor`).
+* {forward}`Subgroup.CompactifiedQuotient.regularCuspDivisor`: the divisor $`C_{\mathrm{reg}}` of
+  the cusps that are regular for a subgroup $`\Gamma'` of $`\operatorname{SL}(2, \mathbb{R})`
+  ({name}`Subgroup.CuspOrbit.IsRegular`), supported on the regular cusps
+  ({forward}`Subgroup.CompactifiedQuotient.support_regularCuspDivisor`), of degree the number of
+  regular cusps ({forward}`Subgroup.CompactifiedQuotient.degree_regularCuspDivisor`).
+* {forward}`Subgroup.CompactifiedQuotient.isZeroAt_iff_le_order_ofCusp`: vanishing at a cusp in
+  terms of the order of $`F / f^n`.
+* {forward}`Subgroup.CompactifiedQuotient.forall_isZeroAt_iff`: the global sections of weight $`2 n`
+  vanishing at every cusp go to the global sections of $`\mathcal{O}(D_{2 n} - C)`.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, §3.5, in particular the proof of Theorem 3.5.1.
 -/
 
@@ -72,7 +81,7 @@ section CuspDivisor
 variable [Finite Γ.CuspOrbit]
 
 variable (Γ) in
-/-- **The cusp divisor** `C = Σ_c [c]` of `X(Γ)`, the sum of its finitely many cusps. -/
+/-- *The cusp divisor* $`C = \Sigma_c [c]` of $`X(\Gamma)`, the sum of its finitely many cusps. -/
 def cuspDivisor : WeilDivisor Γ.CompactifiedQuotient :=
   WeilDivisor.ofFinset (Set.finite_range ofCusp).toFinset
 
@@ -106,26 +115,26 @@ section RegularCuspDivisor
 variable [Finite Γ.CuspOrbit] {Γ' : _root_.Subgroup SL(2, ℝ)}
 
 variable (Γ') in
-/-- **The regular cusp divisor** `C_reg = Σ_c [c]` of `X(Γ)`, the sum of the cusps that are
-regular for `Γ'` (`Subgroup.CuspOrbit.IsRegular`). -/
+/-- *The regular cusp divisor* $`C_{\mathrm{reg}} = \sum_c [c]` of $`X(\Gamma)`, the sum of the
+cusps that are regular for {lean}`Γ'` ({name}`Subgroup.CuspOrbit.IsRegular`). -/
 def regularCuspDivisor : WeilDivisor Γ.CompactifiedQuotient :=
   WeilDivisor.ofFinset (Set.toFinite (ofCusp '' {C : Γ.CuspOrbit | C.IsRegular Γ'})).toFinset
 
-/-- The regular cusp divisor vanishes at the points of `Γ \ ℍ`. -/
+/-- The regular cusp divisor vanishes at the points of $`\Gamma \backslash \mathbb{H}`. -/
 @[simp]
 theorem regularCuspDivisor_ofQuotient (q : orbitRel.Quotient Γ ℍ) :
     regularCuspDivisor Γ' (ofQuotient q) = 0 := by
   classical
   simp [regularCuspDivisor, ← WeilDivisor.coeff_eq_apply]
 
-/-- The regular cusp divisor is `1` at a regular cusp. -/
+/-- The regular cusp divisor is $`1` at a regular cusp. -/
 @[simp]
 theorem regularCuspDivisor_ofCusp_of_isRegular {C : Γ.CuspOrbit} (hC : C.IsRegular Γ') :
     regularCuspDivisor Γ' (ofCusp C) = 1 := by
   classical
   simp [regularCuspDivisor, ← WeilDivisor.coeff_eq_apply, hC]
 
-/-- The regular cusp divisor is `0` at an irregular cusp. -/
+/-- The regular cusp divisor is $`0` at an irregular cusp. -/
 @[simp]
 theorem regularCuspDivisor_ofCusp_of_not_isRegular {C : Γ.CuspOrbit} (hC : ¬C.IsRegular Γ') :
     regularCuspDivisor Γ' (ofCusp C) = 0 := by
@@ -140,8 +149,8 @@ theorem support_regularCuspDivisor :
   WeilDivisor.support_ofFinset _
 
 /-- A point is in the support of the regular cusp divisor exactly when it is a regular cusp.
-`simp` reaches this through `support_regularCuspDivisor`; this form is not a simp lemma, as simp
-normal form reads membership in a support as a nonzero coefficient. -/
+{tactic}`simp` reaches this through {name}`support_regularCuspDivisor`; this form is not a simp
+lemma, as simp normal form reads membership in a support as a nonzero coefficient. -/
 theorem mem_support_regularCuspDivisor {x : Γ.CompactifiedQuotient} :
     x ∈ (regularCuspDivisor Γ').support ↔ ∃ C : Γ.CuspOrbit, C.IsRegular Γ' ∧ ofCusp C = x := by
   simp
@@ -167,8 +176,9 @@ attribute [local instance] finite_cuspOrbit
 
 variable (ω : OneForm Γ.CompactifiedQuotient)
 
-/-- **The weight-`2` divisor minus the cusps is the divisor of `ω`**: `D_2 - C = div ω`. When `ω`
-is meromorphic and of finite order everywhere, `D_2 - C` is therefore a canonical divisor. -/
+/-- *The weight-$`2` divisor minus the cusps is the divisor of {lean}`ω`*:
+$`D_2 - C = \operatorname{div}(\omega)`. When {lean}`ω` is meromorphic and of finite order
+everywhere, $`D_2 - C` is therefore a canonical divisor. -/
 theorem automorphyDivisor_one_sub_cuspDivisor :
     automorphyDivisor ω 1 - cuspDivisor Γ = ω.divisor := by
   refine Finsupp.ext fun x ↦ ?_
@@ -189,9 +199,9 @@ variable {Γ' : _root_.Subgroup SL(2, ℝ)}
   (hΓ : Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2, ℝ))) = Γ) {n : ℕ}
   (hω : ∀ x, ω.MeromorphicAt x) (hω₀ : ∀ x, ω.order x ≠ ⊤)
 
-/-- **Vanishing at a cusp, in terms of the order.** A global section `F` of weight `2 n` vanishes
-at the cusp of `D` exactly when `F / f ^ n` has order at least `1 - D_{2 n}(c)` at its cusp
-orbit `c`. -/
+/-- *Vanishing at a cusp, in terms of the order.* A global section {lean}`F` of weight $`2 n`
+vanishes at the cusp of {lean}`D` exactly when $`F / f^n` has order at least $`1 - D_{2 n}(c)` at
+its cusp orbit $`c`. -/
 theorem isZeroAt_iff_le_order_ofCusp
     (F : automorphySections Γ' (2 * n) (univ : Set Γ.CompactifiedQuotient)) (D : Γ.CuspDatum) :
     OnePoint.IsZeroAt D.cusp F (2 * n) ↔
@@ -229,9 +239,9 @@ theorem isZeroAt_iff_le_order_ofCusp
     norm_cast
     omega
 
-/-- **The sections vanishing at the cusps are the sections of `𝒪(D_{2 n} - C)`.** A global
-section `F` of weight `2 n` vanishes at every cusp exactly when `F / f ^ n` is a global section of
-`𝒪(D_{2 n} - C)` for the cusp divisor `C`. -/
+/-- *The sections vanishing at the cusps are the sections of $`\mathcal{O}(D_{2 n} - C)`.* A global
+section {lean}`F` of weight $`2 n` vanishes at every cusp exactly when $`F / f^n` is a global
+section of $`\mathcal{O}(D_{2 n} - C)` for the cusp divisor $`C`. -/
 theorem forall_isZeroAt_iff
     (F : automorphySections Γ' (2 * n) (univ : Set Γ.CompactifiedQuotient)) :
     (∀ D : Γ.CuspDatum, OnePoint.IsZeroAt D.cusp F (2 * n)) ↔

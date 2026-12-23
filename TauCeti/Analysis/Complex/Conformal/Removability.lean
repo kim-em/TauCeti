@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Complex.Conformal.Removability.Arc
 
+set_option doc.verso true
+
 /-!
 # Painlevé removability
 

@@ -9,40 +9,44 @@ public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.PrevertexUni
 import TauCeti.Analysis.Complex.UpperHalfPlane.Affine
 import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
 import TauCeti.Analysis.Contour.PolarPart.PartialFraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of Schwarz--Christoffel parameters
 
-A Schwarz--Christoffel map `A * F + B`, where `F` is the normalized primitive for real prevertices
-`a i`, exponents `e i` and base point `z₀`, is described by the parameters `a`, `e`, `A` and `B`.
-This file shows that, once the prevertices are known and distinct, the map determines the other
-parameters: on the upper half-plane its derivative `A * ∏ i, (z - a i) ^ e i` has logarithmic
-derivative `∑ i, e i / (z - a i)`, whose coefficients are determined by the function.
+A Schwarz--Christoffel map $`A \cdot F + B`, where $`F` is the normalized primitive for real
+prevertices $`a(i)`, exponents $`e(i)` and base point $`z_0`, is described by the parameters $`a`,
+$`e`, $`A` and $`B`. This file shows that, once the prevertices are known and distinct, the map
+determines the other parameters: on the upper half-plane its derivative
+$`A \cdot \prod_i (z - a(i))^{e(i)}` has logarithmic derivative $`\sum_i \frac{e(i)}{z - a(i)}`,
+whose coefficients are determined by the function.
 
-Combined with `TauCeti.eq_and_eqOn_of_bijOn_schwarzChristoffelPrimitive`, this gives the
-uniqueness theorem for the Schwarz--Christoffel representation of a bounded polygonal Jordan
-domain: two representations `A * F + B` and `A' * F' + B'` with the same vertices that share
-three prevertices have the same prevertices, the same exponents and `A' = A`, while
-`B' = A * F z₀' + B` accounts for the base points `z₀` and `z₀'`; so `B' = B` when the base points
-coincide.
+Combined with {name}`TauCeti.eq_and_eqOn_of_bijOn_schwarzChristoffelPrimitive`, this gives the
+uniqueness theorem for the Schwarz--Christoffel representation of a bounded polygonal Jordan domain:
+two representations $`A \cdot F + B` and $`A' \cdot F' + B'` with the same vertices that share three
+prevertices have the same prevertices, the same exponents and $`A' = A`, while
+$`B' = A \cdot F(z_0)' + B` accounts for the base points $`z_0` and $`z_0'`; so $`B' = B` when the
+base points coincide.
 
 ## Main results
 
-* `TauCeti.eqOn_const_mul_schwarzChristoffelIntegrand_iff` -- with distinct prevertices and
-  `A ≠ 0`, two multiples of Schwarz--Christoffel integrands agree on the upper half-plane exactly
+* {forward}`TauCeti.eqOn_const_mul_schwarzChristoffelIntegrand_iff` -- with distinct prevertices and
+  $`A \ne 0`, two multiples of Schwarz--Christoffel integrands agree on the upper half-plane exactly
   when their exponents and their constants agree.
-* `TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_iff` -- the same for affine images of
-  normalized Schwarz--Christoffel primitives, where the additive constants differ by the change of
-  base point.
-* `TauCeti.param_eq_of_bijOn_schwarzChristoffelPrimitive` -- two Schwarz--Christoffel
+* {forward}`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_iff` -- the same for affine
+  images of normalized Schwarz--Christoffel primitives, where the additive constants differ by the
+  change of base point.
+* {forward}`TauCeti.param_eq_of_bijOn_schwarzChristoffelPrimitive` -- two Schwarz--Christoffel
   representations of a bounded Jordan domain with the same vertices that share three distinct
-  prevertices satisfy `a' = a`, `e' = e`, `A' = A` and `B' = A * F z₀' + B`, so `B' = B` for a
-  common base point.
+  prevertices satisfy $`a' = a`, $`e' = e`, $`A' = A` and $`B' = A \cdot F(z_0)' + B`, so $`B' = B`
+  for a common base point.
 
 ## References
 
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
 -/
 
 public section
@@ -54,10 +58,10 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **The integrand determines its exponents and constant.** For distinct real prevertices `a i`
-and `A ≠ 0`, two multiples `A' * ∏ i, (z - a i) ^ e' i` and `A * ∏ i, (z - a i) ^ e i` of
-Schwarz--Christoffel integrands agree on the upper half-plane if and only if `e' = e` and
-`A' = A`. -/
+/-- *The integrand determines its exponents and constant.* For distinct real prevertices $`a(i)` and
+$`A \ne 0`, two multiples $`A' \cdot \prod_i (z - a(i))^{e'(i)}` and
+$`A \cdot \prod_i (z - a(i))^{e(i)}` of Schwarz--Christoffel integrands agree on the upper
+half-plane if and only if $`e' = e` and $`A' = A`. -/
 theorem eqOn_const_mul_schwarzChristoffelIntegrand_iff {a : ι → ℝ} (ha : Injective a)
     {e e' : ι → ℝ} {A A' : ℂ} (hA : A ≠ 0) :
     EqOn (fun z => A' * schwarzChristoffelIntegrand a e' z)
@@ -84,11 +88,13 @@ theorem eqOn_const_mul_schwarzChristoffelIntegrand_iff {a : ι → ℝ} (ha : In
   subst hee
   exact ⟨rfl, mul_right_cancel₀ (schwarzChristoffelIntegrand_ne_zero a e' hI) (h hI)⟩
 
-/-- **A Schwarz--Christoffel map determines its exponents and constants.** For distinct real
-prevertices `a i` and `A ≠ 0`, the affine images `A' * F' + B'` and `A * F + B` of the normalized
-Schwarz--Christoffel primitives `F'` for `(a, e', z₀')` and `F` for `(a, e, z₀)` agree on the
-upper half-plane if and only if `e' = e`, `A' = A` and `B' = A * F z₀' + B`. In particular, with
-a common base point the two maps agree exactly when all of their parameters do. -/
+/-- *A Schwarz--Christoffel map determines its exponents and constants.* For distinct real
+prevertices $`a(i)` and $`A \ne 0`, the affine images $`A' \cdot F' + B'` and $`A \cdot F + B` of
+the normalized Schwarz--Christoffel primitives $`F'` for $`(a, e', z_0')` and $`F` for
+$`(a, e, z_0)` agree on the upper half-plane if and only if $`e' = e`, $`A' = A` and
+$`B' = A \cdot F(z_0)' + B`. In particular, with a common base point the two maps agree exactly when
+all of their parameters do.
+-/
 theorem eqOn_const_mul_schwarzChristoffelPrimitive_add_iff {a : ι → ℝ} (ha : Injective a)
     {e e' : ι → ℝ} (z₀ z₀' : UpperHalfPlane) {A A' B B' : ℂ} (hA : A ≠ 0) :
     EqOn (fun z => A' * schwarzChristoffelPrimitive a e' z₀' z + B')
@@ -110,13 +116,13 @@ theorem eqOn_const_mul_schwarzChristoffelPrimitive_add_iff {a : ι → ℝ} (ha 
     simp only [schwarzChristoffelPrimitive_change_base a e' z₀' z₀ hz]
     ring
 
-/-- **Uniqueness of the Schwarz--Christoffel parameters.** Let `A * F + B` and `A' * F' + B'` be
-affine images of normalized Schwarz--Christoffel primitives, for `(a, e, z₀)` and
-`(a', e', z₀')`, whose total exponents at each prevertex are greater than `-1`. Suppose both map
-the upper half-plane bijectively onto the same bounded domain whose frontier is a Jordan curve,
-and send each prevertex to the same vertex. If the prevertices `a i` are distinct and `a'` agrees
-with `a` at three of them, then `a' = a`, `e' = e`, `A' = A` and `B' = A * F z₀' + B`, which is
-`B` when `z₀' = z₀`. -/
+/-- *Uniqueness of the Schwarz--Christoffel parameters.* Let $`A \cdot F + B` and
+$`A' \cdot F' + B'` be affine images of normalized Schwarz--Christoffel primitives, for
+$`(a, e, z_0)` and $`(a', e', z_0')`, whose total exponents at each prevertex are greater than
+$`-1`. Suppose both map the upper half-plane bijectively onto the same bounded domain whose frontier
+is a Jordan curve, and send each prevertex to the same vertex. If the prevertices {lean}`a i` are
+distinct and {lean}`a'` agrees with {lean}`a` at three of them, then $`a' = a`, $`e' = e`, $`A' = A`
+and $`B' = A \cdot F(z_0)' + B`, which is {lean}`B` when $`z_0' = z_0`. -/
 theorem param_eq_of_bijOn_schwarzChristoffelPrimitive {U : Set ℂ} (hUb : IsBounded U)
     (hUJ : IsJordanCurve (frontier U)) {a e a' e' : ι → ℝ} (ha : Injective a)
     (he : ∀ i, -1 < ∑ l with a l = a i, e l)

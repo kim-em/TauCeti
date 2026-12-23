@@ -9,24 +9,27 @@ public import TauCeti.Analysis.Complex.Laurent.Darboux
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.Analysis.Complex.Laurent.Expansion
 
+set_option doc.verso true
+
 /-!
 # Checks for Darboux's method
 
-This file checks Darboux's comparison theorem `TauCeti.tendsto_zpow_smul_circleLaurentCoeff_sub`
-(DLMF 2.10.29) on explicit simple poles, using the Laurent coefficients of `(a - z)⁻¹` from
-`TauCeti.circleLaurentCoeff_inv_sub_of_lt_norm`.
+This file checks Darboux's comparison theorem
+{name}`TauCeti.tendsto_zpow_smul_circleLaurentCoeff_sub` (DLMF 2.10.29) on explicit simple poles,
+using the Laurent coefficients of $`(a - z)^{-1}` from
+{name}`TauCeti.circleLaurentCoeff_inv_sub_of_lt_norm`.
 
-* On every circle `|z| = ρ` with `0 < ρ < 1`, the Laurent coefficients of `1 / (1 - z)` are `1`
-  in every nonnegative degree and `0` in every negative degree.
-* For `f(z) = 1 / (1 - z) + 1 / (2 - z)` and `g(z) = 1 / (1 - z)`, the coefficient difference
-  `f_n - g_n` is computed exactly and shown to tend to `0` by Darboux's method with `r = 1`.
+* On every circle $`|z| = \rho` with $`0 < \rho < 1`, the Laurent coefficients of $`1 / (1 - z)` are
+  $`1` in every nonnegative degree and $`0` in every negative degree.
+* For $`f(z) = 1 / (1 - z) + 1 / (2 - z)` and $`g(z) = 1 / (1 - z)`, the coefficient difference
+  $`f_n - g_n` is computed exactly and shown to tend to $`0` by Darboux's method with $`r = 1`.
 
 It also checks the form with boundary singularities,
-`TauCeti.tendsto_zpow_smul_circleLaurentCoeff_of_isBigO_rpow`, on which DLMF 2.10.30 rests:
+{name}`TauCeti.tendsto_zpow_smul_circleLaurentCoeff_of_isBigO_rpow`, on which DLMF 2.10.30 rests:
 
-* the principal branch of `(1 - z) ^ (-1/2)` has no continuous extension to the unit circle, but it
-  is `O(|z - 1| ^ (1/2 - 1))` near `z = 1` and continuous elsewhere on the closed disc, so its
-  Laurent coefficients tend to `0`.
+* the principal branch of $`(1 - z)^{-1/2}` has no continuous extension to the unit circle, but it
+  is $`O(|z - 1|^{1/2 - 1})` near $`z = 1` and continuous elsewhere on the closed disc, so its
+  Laurent coefficients tend to $`0`.
 -/
 
 public section

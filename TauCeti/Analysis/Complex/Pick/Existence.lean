@@ -8,46 +8,52 @@ module
 public import TauCeti.Analysis.Complex.Pick.Parameters
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import TauCeti.Analysis.Analytic.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur's existence theorem
 
 Every Schur sequence is the sequence of Schur parameters of a Schur function. Together with
-`TauCeti.IsSchurFunction.isSchurSequence_schurParam`, this characterizes the sequences of Schur
-parameters of Schur functions as the Schur sequences.
+{name}`TauCeti.IsSchurFunction.isSchurSequence_schurParam`, this characterizes the sequences of
+Schur parameters of Schur functions as the Schur sequences.
 
 ## Main definitions
 
-* `TauCeti.schurUnsteps`: the inverse Schur steps at `γ 0, …, γ (n - 1)`, applied to a function.
+* {forward}`TauCeti.schurUnsteps`: the inverse Schur steps at $`\gamma 0, \ldots, \gamma (n - 1)`,
+  applied to a function.
 
 ## Main statements
 
-* `TauCeti.schurParam_schurUnsteps_of_lt` and `TauCeti.schurParam_schurUnsteps_add`: for
-  parameters in the open unit disc, the first `n` Schur parameters of `schurUnsteps γ n g` are
-  `γ 0, …, γ (n - 1)`, and its later ones are those of `g`.
-* `TauCeti.IsSchurSequence.exists_isSchurFunction_schurParam_eq`: Schur's existence theorem,
-  every Schur sequence is the sequence of Schur parameters of a Schur function.
-* `TauCeti.isSchurSequence_iff_exists_isSchurFunction_schurParam_eq`: a sequence is a Schur
+* {forward}`TauCeti.schurParam_schurUnsteps_of_lt` and
+  {forward}`TauCeti.schurParam_schurUnsteps_add`: for parameters in the open unit disc, the first
+  $`n` Schur parameters of {forward_lean (ns := TauCeti.IsSchurSequence)}`schurUnsteps γ n g` are
+  $`\gamma 0, \ldots, \gamma (n - 1)`, and its later ones are those of $`g`.
+* {forward}`TauCeti.IsSchurSequence.exists_isSchurFunction_schurParam_eq`: Schur's existence
+  theorem, every Schur sequence is the sequence of Schur parameters of a Schur function.
+* {forward}`TauCeti.isSchurSequence_iff_exists_isSchurFunction_schurParam_eq`: a sequence is a Schur
   sequence exactly when it is the sequence of Schur parameters of a Schur function.
 
 ## Implementation notes
 
-For a sequence that reaches the unit circle at `N`, the function is the constant `γ N` with the
-inverse Schur steps at `γ (N - 1), …, γ 0` applied to it. For a sequence in the open unit disc,
-the approximants `schurUnsteps γ n 0` have Schur parameters `γ 0, …, γ (n - 1), 0, 0, …`
-(Simon, (3.9)). Instead of the coefficient formula of Simon, (3.6), the proof uses that two Schur
-functions share their first `n` Schur parameters exactly when their difference vanishes to order
-at least `n` at `0` (`TauCeti.IsSchurFunction.natCast_le_analyticOrderAt_sub_iff_schurParam_eq`).
-The difference of two approximants is bounded by `2` on the disc, so by Schwarz's lemma for a zero
-of order `n` it is at most `2 * ‖z‖ ^ n`
-(`TauCeti.IsSchurFunction.norm_sub_le_two_mul_pow_of_schurParam_eq`). The approximants therefore
-converge locally uniformly on the disc, and the limit is a Schur function whose difference from the
-`n`-th approximant is again at most `2 * ‖z‖ ^ n`, so that it has the first `n` Schur parameters
-of that approximant.
+For a sequence that reaches the unit circle at $`N`, the function is the constant $`\gamma N` with
+the inverse Schur steps at $`\gamma (N - 1), \ldots, \gamma 0` applied to it. For a sequence in the
+open unit disc, the approximants {forward_lean (ns := TauCeti.IsSchurSequence)}`schurUnsteps γ n 0`
+have Schur parameters $`\gamma 0, \ldots, \gamma (n - 1), 0, 0, \ldots` (Simon, (3.9)). Instead of
+the coefficient formula of Simon, (3.6), the proof uses that two Schur functions share their first
+$`n` Schur parameters exactly when their difference vanishes to order at least $`n` at $`0`
+({name}`TauCeti.IsSchurFunction.natCast_le_analyticOrderAt_sub_iff_schurParam_eq`). The difference
+of two approximants is bounded by $`2` on the disc, so by Schwarz's lemma for a zero of order $`n`
+it is at most $`2 \cdot \|z\|^n`
+({name}`TauCeti.IsSchurFunction.norm_sub_le_two_mul_pow_of_schurParam_eq`). The approximants
+therefore converge locally uniformly on the disc, and the limit is a Schur function whose difference
+from the $`n`-th approximant is again at most $`2 \cdot \|z\|^n`, so that it has the first $`n`
+Schur parameters of that approximant.
 
 ## References
 
-* B. Simon, *OPUC on one foot*, arXiv:math/0502485, version 1 (February 2005), published in
+* B. Simon, _OPUC on one foot_, arXiv:math/0502485, version 1 (February 2005), published in
   Bull. Amer. Math. Soc. 42 (2005): the existence part of Lemma 3.2 and the approximants (3.9),
   p. 8.
 -/
@@ -58,8 +64,10 @@ open Metric Set Filter Topology
 
 namespace TauCeti
 
-/-- `schurUnsteps γ n g` applies the inverse Schur steps at `γ (n - 1), …, γ 0` to `g`:
-`schurUnstep (γ 0) (schurUnstep (γ 1) (⋯ (schurUnstep (γ (n - 1)) g)))`. -/
+/-- {forward_lean}`schurUnsteps γ n g` applies the inverse Schur steps at
+$`\gamma (n - 1), \ldots, \gamma 0` to $`g`:
+$`\operatorname{schurUnstep}(\gamma(0), \operatorname{schurUnstep}(\gamma(1), \cdots (\operatorname{schurUnstep}(\gamma(n - 1), g))))`.
+-/
 noncomputable def schurUnsteps : (ℕ → ℂ) → ℕ → (ℂ → ℂ) → ℂ → ℂ
   | _, 0, g => g
   | γ, n + 1, g => schurUnstep (γ 0) (schurUnsteps (fun k ↦ γ (k + 1)) n g)
@@ -69,12 +77,12 @@ noncomputable def schurUnsteps : (ℕ → ℂ) → ℕ → (ℂ → ℂ) → ℂ
 theorem schurUnsteps_zero (γ : ℕ → ℂ) (g : ℂ → ℂ) : schurUnsteps γ 0 g = g := by
   rw [schurUnsteps]
 
-/-- The outermost of `n + 1` inverse Schur steps is the one at `γ 0`. -/
+/-- The outermost of $`n + 1` inverse Schur steps is the one at {lean}`γ 0`. -/
 theorem schurUnsteps_succ (γ : ℕ → ℂ) (n : ℕ) (g : ℂ → ℂ) :
     schurUnsteps γ (n + 1) g = schurUnstep (γ 0) (schurUnsteps (fun k ↦ γ (k + 1)) n g) := by
   rw [schurUnsteps]
 
-/-- Inverse Schur steps of a function continuous at `0` are continuous at `0`. -/
+/-- Inverse Schur steps of a function continuous at $`0` are continuous at $`0`. -/
 theorem continuousAt_schurUnsteps_zero (γ : ℕ → ℂ) (n : ℕ) {g : ℂ → ℂ}
     (hg : ContinuousAt g 0) : ContinuousAt (schurUnsteps γ n g) 0 := by
   induction n generalizing γ with
@@ -92,8 +100,8 @@ theorem IsSchurFunction.schurUnsteps {γ : ℕ → ℂ} {n : ℕ} (hγ : ∀ k <
     rw [schurUnsteps_succ]
     exact (ih fun k hk ↦ hγ (k + 1) (by omega)).schurUnstep (hγ 0 n.succ_pos)
 
-/-- For `γ 0, …, γ (n - 1)` in the open unit disc and `g` continuous at `0`, the Schur parameter of
-index `k < n` of `schurUnsteps γ n g` is `γ k`. -/
+/-- For $`\gamma 0, \ldots, \gamma (n - 1)` in the open unit disc and {lean}`g` continuous at $`0`,
+the Schur parameter of index $`k < n` of {lean}`schurUnsteps γ n g` is {lean}`γ k`. -/
 theorem schurParam_schurUnsteps_of_lt {γ : ℕ → ℂ} {n : ℕ} (hγ : ∀ k < n, ‖γ k‖ < 1)
     {g : ℂ → ℂ} (hg : ContinuousAt g 0) {k : ℕ} (hk : k < n) :
     schurParam (schurUnsteps γ n g) k = γ k := by
@@ -107,8 +115,9 @@ theorem schurParam_schurUnsteps_of_lt {γ : ℕ → ℂ} {n : ℕ} (hγ : ∀ k 
       rw [schurParam_schurUnstep_succ (hγ 0 n.succ_pos) (continuousAt_schurUnsteps_zero _ n hg)]
       exact ih (fun j hj ↦ hγ (j + 1) (by omega)) (by omega)
 
-/-- For `γ 0, …, γ (n - 1)` in the open unit disc and `g` continuous at `0`, the Schur parameter of
-index `n + k` of `schurUnsteps γ n g` is the Schur parameter of index `k` of `g`. -/
+/-- For $`\gamma 0, \ldots, \gamma (n - 1)` in the open unit disc and {lean}`g` continuous at $`0`,
+the Schur parameter of index $`n + k` of {lean}`schurUnsteps γ n g` is the Schur parameter of index
+{lean}`k` of {lean}`g`. -/
 theorem schurParam_schurUnsteps_add {γ : ℕ → ℂ} {n : ℕ} (hγ : ∀ k < n, ‖γ k‖ < 1)
     {g : ℂ → ℂ} (hg : ContinuousAt g 0) (k : ℕ) :
     schurParam (schurUnsteps γ n g) (n + k) = schurParam g k := by
@@ -119,9 +128,9 @@ theorem schurParam_schurUnsteps_add {γ : ℕ → ℂ} {n : ℕ} (hγ : ∀ k < 
       schurParam_schurUnstep_succ (hγ 0 n.succ_pos) (continuousAt_schurUnsteps_zero _ n hg)]
     exact ih fun j hj ↦ hγ (j + 1) (by omega)
 
-/-- A sequence of functions with `‖F m z - F n z‖ ≤ 2 * ‖z‖ ^ n` on the open unit disc for all
-`n ≤ m` converges locally uniformly on the disc to a function `f` with
-`‖f z - F n z‖ ≤ 2 * ‖z‖ ^ n` there. -/
+/-- A sequence of functions with {lean}`∀ n m z, ‖F m z - F n z‖ ≤ 2 * ‖z‖ ^ n` on the open unit
+disc for all $`n \le m` converges locally uniformly on the disc to a function $`f` with
+$`\|f(z) - F(n, z)\| \le 2 \|z\|^n` there. -/
 private theorem exists_tendstoLocallyUniformlyOn_of_norm_sub_le {F : ℕ → ℂ → ℂ}
     (hF : ∀ n m, n ≤ m → ∀ z ∈ ball (0 : ℂ) 1, ‖F m z - F n z‖ ≤ 2 * ‖z‖ ^ n) :
     ∃ f : ℂ → ℂ, (∀ n, ∀ z ∈ ball (0 : ℂ) 1, ‖f z - F n z‖ ≤ 2 * ‖z‖ ^ n) ∧
@@ -153,8 +162,8 @@ private theorem exists_tendstoLocallyUniformlyOn_of_norm_sub_le {F : ℕ → ℂ
     _ < ε := hn
 
 /-- Schur's existence theorem for a sequence in the open unit disc: the approximants
-`schurUnsteps γ n 0` converge locally uniformly on the open unit disc to a Schur function with
-Schur parameters `γ`. -/
+{forward_lean}`schurUnsteps γ n 0` converge locally uniformly on the open unit disc to a Schur
+function with Schur parameters {lean}`γ`. -/
 private theorem exists_isSchurFunction_schurParam_eq_of_forall_norm_lt_one {γ : ℕ → ℂ}
     (hγ : ∀ n, ‖γ n‖ < 1) : ∃ f, IsSchurFunction f ∧ schurParam f = γ := by
   have hmem : (0 : ℂ) ∈ ball (0 : ℂ) 1 := mem_ball_self zero_lt_one
@@ -182,7 +191,7 @@ private theorem exists_isSchurFunction_schurParam_eq_of_forall_norm_lt_one {γ :
     hparam _ _ k.lt_succ_self]
 
 /-- Schur's existence theorem: every Schur sequence is the sequence of Schur parameters of a Schur
-function (Simon, *OPUC on one foot*, Lemma 3.2). -/
+function (Simon, _OPUC on one foot_, Lemma 3.2). -/
 theorem IsSchurSequence.exists_isSchurFunction_schurParam_eq {γ : ℕ → ℂ}
     (hγ : IsSchurSequence γ) : ∃ f, IsSchurFunction f ∧ schurParam f = γ := by
   rcases isSchurSequence_iff.mp hγ with hγ | ⟨N, hlt, hN, hzero⟩
@@ -197,7 +206,7 @@ theorem IsSchurSequence.exists_isSchurFunction_schurParam_eq {γ : ℕ → ℂ}
     · rw [schurParam_eq_zero_of_lt (by rw [hN']; exact hN) hn, hzero n hn]
 
 /-- A sequence is a Schur sequence exactly when it is the sequence of Schur parameters of a Schur
-function (Simon, *OPUC on one foot*, (3.2) and Lemma 3.2). -/
+function (Simon, _OPUC on one foot_, (3.2) and Lemma 3.2). -/
 theorem isSchurSequence_iff_exists_isSchurFunction_schurParam_eq {γ : ℕ → ℂ} :
     IsSchurSequence γ ↔ ∃ f, IsSchurFunction f ∧ schurParam f = γ :=
   ⟨IsSchurSequence.exists_isSchurFunction_schurParam_eq, fun ⟨_, hf, hfγ⟩ ↦

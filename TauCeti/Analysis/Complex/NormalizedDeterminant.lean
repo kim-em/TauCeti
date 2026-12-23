@@ -12,39 +12,44 @@ public import TauCeti.Analysis.Normed.Module.TensorProduct.FiniteDimension
 public import TauCeti.LinearAlgebra.Determinant.Semilinear
 public import TauCeti.LinearAlgebra.Determinant.TensorProduct
 public import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized determinant of a complex-linear automorphism
 
-The determinant of a complex-linear automorphism `A` is a nonzero complex number, so it is
-`‖det A‖` times the point `det A / ‖det A‖` of the unit circle
-(`ContinuousLinearEquiv.normalizedDet`). The normalized determinant depends continuously on `A`,
-so a loop of automorphisms gives a loop on the circle; its degree is the winding number of the
+The determinant of a complex-linear automorphism $`A` is a nonzero complex number, so it is
+$`\|\det A\|` times the point $`\det A / \|\det A\|` of the unit circle
+({forward}`ContinuousLinearEquiv.normalizedDet`). The normalized determinant depends continuously on
+$`A`, so a loop of automorphisms gives a loop on the circle; its degree is the winding number of the
 loop of determinants.
 
 ## Main declarations
 
-* `ContinuousLinearEquiv.normalizedDet`: the point `det A / ‖det A‖` of the circle.
-* `ContinuousLinearEquiv.det_eq_norm_mul_normalizedDet`: `det A = ‖det A‖ * normalizedDet A`.
-* `ContinuousLinearEquiv.normalizedDet_trans`, `ContinuousLinearEquiv.normalizedDet_refl`,
-  `ContinuousLinearEquiv.normalizedDet_symm`: the normalized determinant is multiplicative.
-* `ContinuousLinearEquiv.normalizedDet_trans_symm_mul_trans`: the cocycle law for the transitions
-  between isomorphisms `E ≃ G`.
-* `ContinuousLinearEquiv.normalizedDet_trans_trans_symm`: it is invariant under conjugation by an
-  isomorphism `E' ≃ E`.
-* `ContinuousLinearEquiv.normalizedDet_conjₛₗ`: conjugating by a conjugate-linear isomorphism
-  inverts the normalized determinant.
-* `ContinuousLinearEquiv.normalizedDet_prodCongr`: the normalized determinant of `A × B` is the
-  product of those of `A` and `B`.
-* `ContinuousLinearEquiv.normalizedDet_eq_pow_finrank_of_apply_eq_smul`: multiplication by a
-  scalar `z` of the unit circle has normalized determinant `z ^ dim E`.
-* `ContinuousLinearEquiv.normalizedDet_eq_pow_mul_pow_of_apply_tmul`: the normalized determinant
-  of `A₁ ⊗ A₂` on the projective tensor product is
-  `normalizedDet A₁ ^ dim E₂ * normalizedDet A₂ ^ dim E₁`.
-* `Continuous.normalizedDet`, `ContinuousOn.normalizedDet`: a continuous family of automorphisms
-  has continuous normalized determinant.
-* `Module.Basis.normalizedDet_coordConjL_trans_trans_coordConjL`: conjugating an automorphism by
-  the conjugation of the coordinates inverts its normalized determinant.
+* {forward}`ContinuousLinearEquiv.normalizedDet`: the point $`\det A / \|\det A\|` of the circle.
+* {forward}`ContinuousLinearEquiv.det_eq_norm_mul_normalizedDet`:
+  $`\det A = \|\det A\| \cdot \operatorname{normalizedDet}(A)`.
+* {forward}`ContinuousLinearEquiv.normalizedDet_trans`,
+  {forward}`ContinuousLinearEquiv.normalizedDet_refl`,
+  {forward}`ContinuousLinearEquiv.normalizedDet_symm`: the normalized determinant is multiplicative.
+* {forward}`ContinuousLinearEquiv.normalizedDet_trans_symm_mul_trans`: the cocycle law for the
+  transitions between isomorphisms $`E \simeq G`.
+* {forward}`ContinuousLinearEquiv.normalizedDet_trans_trans_symm`: it is invariant under conjugation
+  by an isomorphism $`E' \simeq E`.
+* {forward}`ContinuousLinearEquiv.normalizedDet_conjₛₗ`: conjugating by a conjugate-linear
+  isomorphism inverts the normalized determinant.
+* {forward}`ContinuousLinearEquiv.normalizedDet_prodCongr`: the normalized determinant of
+  $`A \times B` is the product of those of $`A` and $`B`.
+* {forward}`ContinuousLinearEquiv.normalizedDet_eq_pow_finrank_of_apply_eq_smul`: multiplication by
+  a scalar $`z` of the unit circle has normalized determinant $`z^{\dim E}`.
+* {forward}`ContinuousLinearEquiv.normalizedDet_eq_pow_mul_pow_of_apply_tmul`: the normalized
+  determinant of $`A_1 \otimes A_2` on the projective tensor product is
+  $`\operatorname{normalizedDet}(A_1)^{\dim E_2} \cdot \operatorname{normalizedDet}(A_2)^{\dim E_1}`.
+* {forward}`Continuous.normalizedDet`, {forward}`ContinuousOn.normalizedDet`: a continuous family of
+  automorphisms has continuous normalized determinant.
+* {forward}`Module.Basis.normalizedDet_coordConjL_trans_trans_coordConjL`: conjugating an
+  automorphism by the conjugation of the coordinates inverts its normalized determinant.
 -/
 
 public section
@@ -53,8 +58,8 @@ namespace ContinuousLinearEquiv
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- The normalized determinant `det A / ‖det A‖` of a complex-linear automorphism, a point of the
-circle. -/
+/-- The normalized determinant $`\det A / \|\det A\|` of a complex-linear automorphism, a point of
+the circle. -/
 noncomputable def normalizedDet (A : E ≃L[ℂ] E) : Circle :=
   ⟨LinearMap.det (A.toLinearEquiv : E →ₗ[ℂ] E) / ‖LinearMap.det (A.toLinearEquiv : E →ₗ[ℂ] E)‖,
     mem_sphere_zero_iff_norm.2 (by simp [A.toLinearEquiv.isUnit_det'.ne_zero])⟩
@@ -87,7 +92,7 @@ theorem normalizedDet_trans (A B : E ≃L[ℂ] E) :
   simp only [coe_normalizedDet, Circle.coe_mul, hdet, norm_mul, Complex.ofReal_mul]
   ring
 
-/-- The identity has normalized determinant `1`. -/
+/-- The identity has normalized determinant $`1`. -/
 @[simp]
 theorem normalizedDet_refl : (ContinuousLinearEquiv.refl ℂ E).normalizedDet = 1 := by
   have h : ((ContinuousLinearEquiv.refl ℂ E).toLinearEquiv : E →ₗ[ℂ] E) = LinearMap.id :=
@@ -100,16 +105,17 @@ theorem normalizedDet_refl : (ContinuousLinearEquiv.refl ℂ E).normalizedDet = 
 theorem normalizedDet_symm (A : E ≃L[ℂ] E) : A.symm.normalizedDet = A.normalizedDet⁻¹ :=
   eq_inv_of_mul_eq_one_right (by rw [← normalizedDet_trans, self_trans_symm, normalizedDet_refl])
 
-/-- **Cocycle law.** For isomorphisms `a b : E ≃ G` and `L : G ≃ E`, the normalized determinant
-of `L ∘ a` factors through `b`: it is that of the transition `b⁻¹ ∘ a` times that of `L ∘ b`. -/
+/-- *Cocycle law.* For isomorphisms $`a b : E \simeq G` and $`L : G \simeq E`, the normalized
+determinant of $`L \circ a` factors through {lean}`b`: it is that of the transition
+$`b^{-1} \circ a` times that of $`L \circ b`. -/
 theorem normalizedDet_trans_symm_mul_trans {G : Type*} [AddCommGroup G] [Module ℂ G]
     [TopologicalSpace G] (a b : E ≃L[ℂ] G) (L : G ≃L[ℂ] E) :
     (a.trans b.symm).normalizedDet * (b.trans L).normalizedDet = (a.trans L).normalizedDet := by
   rw [← normalizedDet_trans]
   exact congrArg _ (ext <| funext fun v ↦ by simp)
 
-/-- The normalized determinant is invariant under conjugation: transporting an automorphism `A` of
-`E` along an isomorphism `L : E' ≃ E` does not change it. -/
+/-- The normalized determinant is invariant under conjugation: transporting an automorphism
+{lean}`A` of {lean}`E` along an isomorphism $`L : E' \simeq E` does not change it. -/
 @[simp]
 theorem normalizedDet_trans_trans_symm {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℂ E']
     (L : E' ≃L[ℂ] E) (A : E ≃L[ℂ] E) :
@@ -120,8 +126,9 @@ theorem normalizedDet_trans_trans_symm {E' : Type*} [NormedAddCommGroup E'] [Nor
   ext1
   simp only [coe_normalizedDet, hdet]
 
-/-- **Conjugation by a conjugate-linear isomorphism.** Transporting `A` along a conjugate-linear
-isomorphism `K : E ≃ E'` conjugates its determinant, so it inverts its normalized determinant. -/
+/-- *Conjugation by a conjugate-linear isomorphism.* Transporting {lean}`A` along a conjugate-linear
+isomorphism $`K : E \simeq E'` conjugates its determinant, so it inverts its normalized determinant.
+-/
 @[simp]
 theorem normalizedDet_conjₛₗ {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℂ E']
     (A : E ≃L[ℂ] E) (K : E ≃L⋆[ℂ] E') :
@@ -148,9 +155,9 @@ theorem normalizedDet_prodCongr {E' : Type*} [NormedAddCommGroup E'] [NormedSpac
   simp only [coe_normalizedDet, Circle.coe_mul, hdet, norm_mul, Complex.ofReal_mul]
   ring
 
-/-- An automorphism acting as multiplication by a scalar `z` of the unit circle has normalized
-determinant `z ^ dim E`. In infinite dimension both sides are `1`, since then the determinant is `1`
-and the rank is `0`. -/
+/-- An automorphism acting as multiplication by a scalar {lean}`z` of the unit circle has normalized
+determinant $`z^{\dim E}`. In infinite dimension both sides are $`1`, since then the determinant is
+$`1` and the rank is $`0`. -/
 theorem normalizedDet_eq_pow_finrank_of_apply_eq_smul {A : E ≃L[ℂ] E} {z : Circle}
     (h : ∀ v, A v = (z : ℂ) • v) :
     A.normalizedDet = z ^ Module.finrank ℂ E := by
@@ -167,8 +174,10 @@ open scoped TensorProduct
 variable {E₁ E₂ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℂ E₁] [FiniteDimensional ℂ E₁]
   [NormedAddCommGroup E₂] [NormedSpace ℂ E₂] [FiniteDimensional ℂ E₂]
 
-/-- An automorphism of the projective tensor product `E₁ ⊗ E₂` acting on pure tensors as
-`A₁ ⊗ A₂` has normalized determinant `normalizedDet A₁ ^ dim E₂ * normalizedDet A₂ ^ dim E₁`. -/
+/-- An automorphism of the projective tensor product $`E_1 \otimes E_2` acting on pure tensors as
+$`A_1 \otimes A_2` has normalized determinant
+$`\operatorname{normalizedDet}(A_1)^{\dim E_2} \cdot \operatorname{normalizedDet}(A_2)^{\dim E_1}`.
+-/
 theorem normalizedDet_eq_pow_mul_pow_of_apply_tmul
     {A : TauCeti.ProjectiveTensor ℂ E₁ E₂ ≃L[ℂ] TauCeti.ProjectiveTensor ℂ E₁ E₂}
     {A₁ : E₁ ≃L[ℂ] E₁} {A₂ : E₂ ≃L[ℂ] E₂} (h : ∀ v w, A ⟨v ⊗ₜ w⟩ = ⟨A₁ v ⊗ₜ A₂ w⟩) :
@@ -221,10 +230,10 @@ namespace Module.Basis
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
   {ι : Type*} [Fintype ι] (b : Basis ι ℂ F)
 
-/-- **Conjugating an automorphism by the conjugation of the coordinates inverts its normalized
-determinant**, since it conjugates the determinant
-(`Module.Basis.det_coordConj_comp_comp_coordConj`) and complex conjugation inverts points of the
-circle. -/
+/-- *Conjugating an automorphism by the conjugation of the coordinates inverts its normalized
+determinant*, since it conjugates the determinant
+({name}`Module.Basis.det_coordConj_comp_comp_coordConj`) and complex conjugation inverts points of
+the circle. -/
 @[simp]
 theorem normalizedDet_coordConjL_trans_trans_coordConjL (A : F ≃L[ℂ] F) :
     (b.coordConjL.trans (A.trans b.coordConjL) : F ≃L[ℂ] F).normalizedDet =

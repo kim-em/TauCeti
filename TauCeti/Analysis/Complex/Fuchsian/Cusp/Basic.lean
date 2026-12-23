@@ -8,37 +8,44 @@ module
 public import Mathlib.Basic.Real.Basic
 public import TauCeti.Algebra.GroupAction.OrbitRelQuotient
 public import TauCeti.Topology.Compactification.OnePoint.ProjectiveLine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cusp points and cusp orbits of a projective subgroup
 
-A cusp point of a subgroup `Γ ≤ PSL(2, ℝ)` is a point of the projective boundary fixed by a
-parabolic element of `Γ`. Parabolicity is invariant under conjugation, so the cusp points form an
-invariant subspace of `OnePoint ℝ`. A cusp orbit is an orbit in the full projective boundary whose
-representatives are cusp points.
+A cusp point of a subgroup $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` is a point of the
+projective boundary fixed by a parabolic element of $`\Gamma`. Parabolicity is invariant under
+conjugation, so the cusp points form an invariant subspace of {lean}`OnePoint ℝ`. A cusp orbit is an
+orbit in the full projective boundary whose representatives are cusp points.
 
 The cusp-orbit carrier is deliberately a subtype of the boundary orbit space. This makes it the
 literal collection of boundary orbits that will be adjoined to a Fuchsian quotient during cusp
 compactification. It is canonically equivalent to the quotient of the invariant subspace of cusp
-points, and `Subgroup.cuspOrbitEquivQuotientCuspPoints` records that comparison.
+points, and {forward}`Subgroup.cuspOrbitEquivQuotientCuspPoints` records that comparison.
 
-This construction is the effective-projective analogue of Mathlib's `IsCusp`,
-`cuspsSubMulAction`, and `CuspOrbits` for subgroups of `GL(2, ℝ)`.
+This construction is the effective-projective analogue of Mathlib's
+{name (scope := "Mathlib.NumberTheory.ModularForms.Cusps")}`IsCusp`,
+{name (scope := "Mathlib.NumberTheory.ModularForms.Cusps")}`cuspsSubMulAction`, and
+{name (scope := "Mathlib.NumberTheory.ModularForms.Cusps")}`CuspOrbits` for subgroups of
+$`\operatorname{GL}(2, \mathbb{R})`.
 
 ## Main declarations
 
-* `Subgroup.IsCuspPoint`: a projective boundary point fixed by a parabolic element of `Γ`.
-* `Subgroup.cuspPoints`: the invariant subspace of cusp points.
-* `Subgroup.BoundaryOrbit`: the orbit space of `Γ` on the full projective boundary.
-* `Subgroup.CuspOrbit`: the subtype of boundary orbits represented by cusp points.
-* `Subgroup.cuspOrbitEquivQuotientCuspPoints`: the identification with the quotient of
-  `Subgroup.cuspPoints`.
+* {forward}`Subgroup.IsCuspPoint`: a projective boundary point fixed by a parabolic element of
+  $`\Gamma`.
+* {forward}`Subgroup.cuspPoints`: the invariant subspace of cusp points.
+* {forward}`Subgroup.BoundaryOrbit`: the orbit space of $`\Gamma` on the full projective boundary.
+* {forward}`Subgroup.CuspOrbit`: the subtype of boundary orbits represented by cusp points.
+* {forward}`Subgroup.cuspOrbitEquivQuotientCuspPoints`: the identification with the quotient of
+  {forward}`Subgroup.cuspPoints`.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91,
+* Alan Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91,
   Springer, 1983, Chapter 10.
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago
   Press, 1992, §§3.4 and 4.2.
 -/
 
@@ -49,13 +56,14 @@ open scoped MatrixGroups
 
 namespace Subgroup
 
-/-- A point of the projective boundary is a cusp point of `Γ ≤ PSL(2, ℝ)` when it is fixed by a
-parabolic element of `Γ`. -/
+/-- A point of the projective boundary is a cusp point of
+$`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` when it is fixed by a parabolic element of
+{lean}`Γ`. -/
 def IsCuspPoint (Γ : Subgroup PSL(2, ℝ)) (c : OnePoint ℝ) : Prop :=
   ∃ g : Γ, ProjectiveSpecialLinearGroup.IsParabolic (g : PSL(2, ℝ)) ∧ g • c = c
 
 /-- A point is a cusp point exactly when it is the unique fixed point of a parabolic element of
-`Γ`. -/
+{lean}`Γ`. -/
 theorem isCuspPoint_iff_exists_parabolicFixedPoint_eq {Γ : Subgroup PSL(2, ℝ)}
     {c : OnePoint ℝ} :
     Γ.IsCuspPoint c ↔ ∃ g : Γ, ProjectiveSpecialLinearGroup.IsParabolic (g : PSL(2, ℝ)) ∧
@@ -64,7 +72,8 @@ theorem isCuspPoint_iff_exists_parabolicFixedPoint_eq {Γ : Subgroup PSL(2, ℝ)
   refine exists_congr fun g ↦ and_congr_right fun hg ↦ ?_
   exact hg.smul_eq_self_iff.trans eq_comm
 
-/-- A point is a cusp point exactly when its stabilizer in `Γ` contains a parabolic element. -/
+/-- A point is a cusp point exactly when its stabilizer in {lean}`Γ` contains a parabolic element.
+-/
 theorem isCuspPoint_iff_exists_mem_stabilizer_isParabolic {Γ : Subgroup PSL(2, ℝ)}
     {c : OnePoint ℝ} :
     Γ.IsCuspPoint c ↔ ∃ g : Γ, g ∈ stabilizer Γ c ∧
@@ -86,7 +95,7 @@ theorem IsCuspPoint.mono {Γ Δ : Subgroup PSL(2, ℝ)} {c : OnePoint ℝ}
   obtain ⟨g, hgpar, hgc⟩ := hc
   exact ⟨⟨g, hΓΔ g.property⟩, hgpar, hgc⟩
 
-/-- The image of a cusp point under an element of `Γ` is again a cusp point. -/
+/-- The image of a cusp point under an element of {lean}`Γ` is again a cusp point. -/
 theorem IsCuspPoint.smul {Γ : Subgroup PSL(2, ℝ)} {c : OnePoint ℝ}
     (hc : Γ.IsCuspPoint c) (g : Γ) : Γ.IsCuspPoint (g • c) := by
   obtain ⟨p, hppar, hpc⟩ := hc
@@ -96,14 +105,14 @@ theorem IsCuspPoint.smul {Γ : Subgroup PSL(2, ℝ)} {c : OnePoint ℝ}
         (p : PSL(2, ℝ))).mpr hppar
   · simp [mul_smul, hpc]
 
-/-- Cusp-point membership is invariant under the action of `Γ`. -/
+/-- Cusp-point membership is invariant under the action of {lean}`Γ`. -/
 @[simp]
 theorem isCuspPoint_smul_iff {Γ : Subgroup PSL(2, ℝ)} (g : Γ) (c : OnePoint ℝ) :
     Γ.IsCuspPoint (g • c) ↔ Γ.IsCuspPoint c := by
   refine ⟨fun hc ↦ ?_, fun hc ↦ hc.smul g⟩
   simpa using hc.smul g⁻¹
 
-/-- The cusp points of `Γ`, as an invariant subspace of the projective boundary. -/
+/-- The cusp points of {lean}`Γ`, as an invariant subspace of the projective boundary. -/
 def cuspPoints (Γ : Subgroup PSL(2, ℝ)) : SubMulAction Γ (OnePoint ℝ) where
   carrier := {c | Γ.IsCuspPoint c}
   smul_mem' g _ hc := hc.smul g
@@ -113,7 +122,7 @@ theorem mem_cuspPoints {Γ : Subgroup PSL(2, ℝ)} {c : OnePoint ℝ} :
     c ∈ Γ.cuspPoints ↔ Γ.IsCuspPoint c :=
   Iff.rfl
 
-/-- The orbit space of `Γ` on the full projective boundary. -/
+/-- The orbit space of {lean}`Γ` on the full projective boundary. -/
 abbrev BoundaryOrbit (Γ : Subgroup PSL(2, ℝ)) :=
   orbitRel.Quotient Γ (OnePoint ℝ)
 
@@ -133,7 +142,8 @@ theorem isCuspOrbit_mk_iff {Γ : Subgroup PSL(2, ℝ)} (c : OnePoint ℝ) :
     exact (isCuspPoint_smul_iff g c).mp hd
   · exact fun hc ↦ ⟨c, hc, rfl⟩
 
-/-- The cusp orbits of `Γ`, as the subtype of its boundary orbits represented by cusp points. -/
+/-- The cusp orbits of {lean}`Γ`, as the subtype of its boundary orbits represented by cusp points.
+-/
 abbrev CuspOrbit (Γ : Subgroup PSL(2, ℝ)) :=
   {C : Γ.BoundaryOrbit // Γ.IsCuspOrbit C}
 
@@ -146,7 +156,8 @@ theorem cuspOrbitMk_val {Γ : Subgroup PSL(2, ℝ)} (c : Γ.cuspPoints) :
     (Γ.cuspOrbitMk c : Γ.BoundaryOrbit) = Quotient.mk'' (c : OnePoint ℝ) :=
   (rfl)
 
-/-- Two cusp points represent the same cusp orbit exactly when they lie in the same `Γ`-orbit. -/
+/-- Two cusp points represent the same cusp orbit exactly when they lie in the same {lean}`Γ`-orbit.
+-/
 theorem cuspOrbitMk_eq_iff {Γ : Subgroup PSL(2, ℝ)} (c d : Γ.cuspPoints) :
     Γ.cuspOrbitMk c = Γ.cuspOrbitMk d ↔ (c : OnePoint ℝ) ∈ orbit Γ (d : OnePoint ℝ) := by
   rw [Subtype.ext_iff, cuspOrbitMk_val, cuspOrbitMk_val, Quotient.eq'', orbitRel_apply]
@@ -227,7 +238,7 @@ theorem countable_setOf_isCuspPoint (Γ : Subgroup PSL(2, ℝ)) [Countable Γ] :
 instance instCountableCuspPoints (Γ : Subgroup PSL(2, ℝ)) [Countable Γ] : Countable Γ.cuspPoints :=
   (countable_setOf_isCuspPoint Γ).to_subtype
 
-/-- A countable subgroup of `PSL(2, ℝ)` has countably many cusp orbits. -/
+/-- A countable subgroup of $`\operatorname{PSL}(2, \mathbb{R})` has countably many cusp orbits. -/
 instance instCountableCuspOrbit (Γ : Subgroup PSL(2, ℝ)) [Countable Γ] : Countable Γ.CuspOrbit :=
   cuspOrbitMk_surjective.countable
 

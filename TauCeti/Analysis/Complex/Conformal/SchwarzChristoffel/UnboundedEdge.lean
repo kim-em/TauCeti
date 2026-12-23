@@ -10,16 +10,19 @@ public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Infinity.Bas
 public import TauCeti.Analysis.Convex.Segment
 public import TauCeti.Algebra.Order.BigOperators.Sum.Filter
 public import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unbounded Schwarz--Christoffel boundary edges
 
-Assume that all prevertices having nonzero exponent lie on one side of a real point `p`, and that
-the sum of the exponents at `p` is greater than `-1`.  The canonical boundary map then follows one
-straight edge on the corresponding half-line.  If the total exponent is less than `-1`, the edge
-has a finite endpoint at `schwarzChristoffelVertexAtInfinity`; together with the local exponent-sum
-hypothesis, its image is the segment from the value at `p` to that endpoint, with the endpoint at
-infinity omitted from the image.
+Assume that all prevertices having nonzero exponent lie on one side of a real point $`p`, and that
+the sum of the exponents at $`p` is greater than $`-1`. The canonical boundary map then follows one
+straight edge on the corresponding half-line. If the total exponent is less than $`-1`, the edge has
+a finite endpoint at {name}`TauCeti.schwarzChristoffelVertexAtInfinity`; together with the local
+exponent-sum hypothesis, its image is the segment from the value at $`p` to that endpoint, with the
+endpoint at infinity omitted from the image.
 
 This result supplies the boundary-edge description used when assembling the boundary of an
 unbounded Schwarz--Christoffel polygon.  The endpoint at infinity is identified with the common
@@ -28,35 +31,35 @@ is approached but not reached at a finite parameter.
 
 ## Main results
 
-* `TauCeti.schwarzChristoffelBoundary_image_Ici` and
-  `TauCeti.schwarzChristoffelBoundary_image_Iic` -- the right- and left-hand unbounded boundary
-  edges are half-open segments from their finite endpoints to the vertex at infinity.
-* `TauCeti.schwarzChristoffelBoundary_injOn_Ici` and
-  `TauCeti.schwarzChristoffelBoundary_injOn_Iic` -- the two unbounded boundary maps are injective
-  on their finite parameters.
-* `TauCeti.schwarzChristoffelVertexAtInfinity_sub_boundary_eq_norm_mul` and
-  `TauCeti.schwarzChristoffelBoundary_sub_vertexAtInfinity_eq_norm_mul` -- the endpoint vectors
-  of the two unbounded sides have the expected directions.
-* `TauCeti.schwarzChristoffelBoundary_image_Ici_prevertex` and
-  `TauCeti.schwarzChristoffelBoundary_image_Iic_prevertex` -- the same edge descriptions with the
-  finite endpoints expressed as Schwarz--Christoffel vertices.
-* `TauCeti.schwarzChristoffelBoundary_ne_vertexAtInfinity_of_forall_le` and
-  `TauCeti.schwarzChristoffelBoundary_ne_vertexAtInfinity_of_forall_ge` -- the finite endpoint of
-  either unbounded edge differs from its endpoint at infinity.
-* `TauCeti.schwarzChristoffelBoundary_lt_vertexAtInfinity` and
-  `TauCeti.schwarzChristoffelVertexAtInfinity_lt_boundary` -- the right-hand edge, and the
-  left-hand edge when the total exponent is `-2`, run in the positive real direction: their
+* {forward}`TauCeti.schwarzChristoffelBoundary_image_Ici` and
+  {forward}`TauCeti.schwarzChristoffelBoundary_image_Iic` -- the right- and left-hand unbounded
+  boundary edges are half-open segments from their finite endpoints to the vertex at infinity.
+* {forward}`TauCeti.schwarzChristoffelBoundary_injOn_Ici` and
+  {forward}`TauCeti.schwarzChristoffelBoundary_injOn_Iic` -- the two unbounded boundary maps are
+  injective on their finite parameters.
+* {forward}`TauCeti.schwarzChristoffelVertexAtInfinity_sub_boundary_eq_norm_mul` and
+  {forward}`TauCeti.schwarzChristoffelBoundary_sub_vertexAtInfinity_eq_norm_mul` -- the endpoint
+  vectors of the two unbounded sides have the expected directions.
+* {forward}`TauCeti.schwarzChristoffelBoundary_image_Ici_prevertex` and
+  {forward}`TauCeti.schwarzChristoffelBoundary_image_Iic_prevertex` -- the same edge descriptions
+  with the finite endpoints expressed as Schwarz--Christoffel vertices.
+* {forward}`TauCeti.schwarzChristoffelBoundary_ne_vertexAtInfinity_of_forall_le` and
+  {forward}`TauCeti.schwarzChristoffelBoundary_ne_vertexAtInfinity_of_forall_ge` -- the finite
+  endpoint of either unbounded edge differs from its endpoint at infinity.
+* {forward}`TauCeti.schwarzChristoffelBoundary_lt_vertexAtInfinity` and
+  {forward}`TauCeti.schwarzChristoffelVertexAtInfinity_lt_boundary` -- the right-hand edge, and the
+  left-hand edge when the total exponent is $`-2`, run in the positive real direction: their
   finite endpoints lie respectively left and right of the vertex at infinity on a horizontal line
-  (in the order `ComplexOrder`).
-* `TauCeti.schwarzChristoffelVertexAtInfinity_lt_boundary_of_le_first` and
-  `TauCeti.schwarzChristoffelBoundary_lt_vertexAtInfinity_of_last_le` -- for strictly ordered
-  prevertices, the unbounded arcs to the left of the first and to the right of the last
+  (in the order {name}`Complex.partialOrder`, scoped in ComplexOrder).
+* {forward}`TauCeti.schwarzChristoffelVertexAtInfinity_lt_boundary_of_le_first` and
+  {forward}`TauCeti.schwarzChristoffelBoundary_lt_vertexAtInfinity_of_last_le` -- for strictly
+  ordered prevertices, the unbounded arcs to the left of the first and to the right of the last
   prevertex lie respectively right and left of the vertex at infinity.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -96,9 +99,9 @@ theorem schwarzChristoffelBoundary_sub_eq_norm_mul_of_forall_le
     (fun i hi hmem => (not_lt_of_ge (ha i hi)) hmem.1) hp hsum
     ⟨hx, le_rfl⟩ ⟨le_rfl, hx⟩ hx
 
-/-- **The Schwarz--Christoffel boundary map is injective on a right-hand unbounded edge.**
-Under `-1 < ∑ i with a i = p, e i` and `∀ i, e i ≠ 0 → a i ≤ p`, distinct finite parameters in
-`Ici p` have distinct boundary values. -/
+/-- *The Schwarz--Christoffel boundary map is injective on a right-hand unbounded edge.* Under
+{lean}`-1 < ∑ i with a i = p, e i` and {lean}`∀ i, e i ≠ 0 → a i ≤ p`, distinct finite parameters in
+{lean}`Ici p` have distinct boundary values. -/
 theorem schwarzChristoffelBoundary_injOn_Ici (a e : ι → ℝ) (z₀ : UpperHalfPlane) {p : ℝ}
     (hp : -1 < ∑ i with a i = p, e i)
     (ha : ∀ i, e i ≠ 0 → a i ≤ p) :
@@ -232,9 +235,10 @@ theorem schwarzChristoffelBoundary_ne_vertexAtInfinity_of_forall_le (a e : ι �
   exact hpimage.2 rfl
 
 open scoped ComplexOrder in
-/-- **The right-hand unbounded edge runs in the positive real direction.**  If all prevertices with
-nonzero exponent lie at or to the left of `p`, the boundary value at `p` lies strictly to the left
-of the vertex at infinity on a horizontal line, in the sense of `ComplexOrder`. -/
+/-- *The right-hand unbounded edge runs in the positive real direction.* If all prevertices with
+nonzero exponent lie at or to the left of {lean}`p`, the boundary value at {lean}`p` lies strictly
+to the left of the vertex at infinity on a horizontal line, in the sense of
+{name}`Complex.partialOrder` (the order scoped in ComplexOrder). -/
 theorem schwarzChristoffelBoundary_lt_vertexAtInfinity (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     {p : ℝ} (hp : -1 < ∑ i with a i = p, e i)
     (ha : ∀ i, e i ≠ 0 → a i ≤ p) (hS : ∑ i, e i < -1) :
@@ -277,7 +281,7 @@ theorem continuousOn_schwarzChristoffelBoundary_Iic (a e : ι → ℝ) (z₀ : U
     Finset.univ (by norm_num) hp (fun i _ hi => ha i hi) hx
 
 /-- On a left outer edge, distance from the finite endpoint parametrizes the boundary map
-in direction `-exp (π * (∑ i, e i) * I)`, independently of the total exponent. -/
+in direction $`-\exp(\pi \cdot (\sum_i e_i) \cdot I)`, independently of the total exponent. -/
 theorem schwarzChristoffelBoundary_sub_eq_norm_mul_of_forall_ge
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) {p x : ℝ}
     (hp : -1 < ∑ i with a i = p, e i)
@@ -302,9 +306,9 @@ theorem schwarzChristoffelBoundary_sub_eq_norm_mul_of_forall_ge
     (fun i hi hmem => (not_lt_of_ge (ha i hi)) hmem.2) hsum hp
     (x := p) (y := x) ⟨hx, le_rfl⟩ ⟨le_rfl, hx⟩ hx
 
-/-- **The Schwarz--Christoffel boundary map is injective on a left-hand unbounded edge.**
-Under `-1 < ∑ i with a i = p, e i` and `∀ i, e i ≠ 0 → p ≤ a i`, distinct finite
-parameters in `Iic p` have distinct boundary values. -/
+/-- *The Schwarz--Christoffel boundary map is injective on a left-hand unbounded edge.*
+Under {lean}`-1 < ∑ i with a i = p, e i` and {lean}`∀ i, e i ≠ 0 → p ≤ a i`, distinct finite
+parameters in {lean}`Iic p` have distinct boundary values. -/
 theorem schwarzChristoffelBoundary_injOn_Iic (a e : ι → ℝ) (z₀ : UpperHalfPlane) {p : ℝ}
     (hp : -1 < ∑ i with a i = p, e i)
     (ha : ∀ i, e i ≠ 0 → p ≤ a i) :
@@ -443,10 +447,10 @@ theorem schwarzChristoffelBoundary_ne_vertexAtInfinity_of_forall_ge (a e : ι �
   exact hpimage.2 rfl
 
 open scoped ComplexOrder in
-/-- **The left-hand unbounded edge runs in the positive real direction.**  If all prevertices with
-nonzero exponent lie at or to the right of `p` and the total exponent is `-2`, the vertex at
-infinity lies strictly to the left of the boundary value at `p` on a horizontal line, in the sense
-of `ComplexOrder`. -/
+/-- *The left-hand unbounded edge runs in the positive real direction.* If all prevertices with
+nonzero exponent lie at or to the right of {lean}`p` and the total exponent is $`-2`, the vertex at
+infinity lies strictly to the left of the boundary value at {lean}`p` on a horizontal line, in the
+sense of {name}`Complex.partialOrder` (the order scoped in ComplexOrder). -/
 theorem schwarzChristoffelVertexAtInfinity_lt_boundary (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) {p : ℝ} (hp : -1 < ∑ i with a i = p, e i)
     (ha : ∀ i, e i ≠ 0 → p ≤ a i) (hsum : ∑ i, e i = -2) :

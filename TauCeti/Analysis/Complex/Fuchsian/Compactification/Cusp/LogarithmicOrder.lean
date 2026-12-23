@@ -10,13 +10,16 @@ public import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Order
 import TauCeti.Analysis.Complex.UpperHalfPlane.Cusp.Coordinate
 import TauCeti.Analysis.Meromorphic.LogarithmicOrder
 
+set_option doc.verso true
+
 /-!
 # Cusp orders from logarithmic growth
 
 For a function meromorphic at a cusp on a compactified Fuchsian quotient, its order at a cusp of
-width `w` is the limit of `log ‖f(σ⁻¹τ)‖ / log ‖exp(2πiτ/w)‖` as `Im τ → ∞`.
-Thus a norm asymptotic in the cusp scaling determines the actual integer order, including its
-width normalization. The meromorphic-function corollary uses the existing order valuation.
+width $`w` is the limit of $`\log \|f(\sigma^{-1}\tau)\| / \log \|\exp(2\pi i\tau/w)\|` as
+$`\operatorname{Im} \tau \to \infty`. Thus a norm asymptotic in the cusp scaling determines the
+actual integer order, including its width normalization. The meromorphic-function corollary uses the
+existing order valuation.
 -/
 
 public section

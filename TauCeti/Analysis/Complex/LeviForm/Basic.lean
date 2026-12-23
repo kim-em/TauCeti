@@ -17,106 +17,112 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Analysis.Calculus.ContDiff.Differentiable
 import TauCeti.Topology.MetricSpace.ContinuousRadius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Levi form of a real function on a complex vector space
 
-For a real-valued function `f` on a complex normed space `V`, the **Levi form** of `f` at `x` is
-the Levi form `LinearMap.BilinForm.leviForm` of its real second derivative `D²f(x)`:
-the sesquilinear form `leviForm f x` whose real and imaginary parts are
+For a real-valued function $`f` on a complex normed space $`V`, the *Levi form* of $`f` at $`x` is
+the Levi form {name}`LinearMap.BilinForm.leviForm` of its real second derivative $`D^2f(x)`:
+the sesquilinear form $`\operatorname{leviForm}(f, x)` whose real and imaginary parts are
 
-`Re (leviForm f x v w) = (D²f(x)(v, w) + D²f(x)(I • v, I • w)) / 4`,
-`Im (leviForm f x v w) = (D²f(x)(I • v, w) - D²f(x)(v, I • w)) / 4`.
+$`\operatorname{Re}(\operatorname{leviForm}(f, x, v, w)) = (D^2f(x)(v, w) + D^2f(x)(I \cdot v, I \cdot w)) / 4`,
+$`\operatorname{Im}(\operatorname{leviForm}(f, x, v, w)) = (D^2f(x)(I \cdot v, w) - D^2f(x)(v, I \cdot w)) / 4`.
 
-In holomorphic coordinates `z_j = x_j + I y_j` with coordinate vectors `e_j`, its matrix entries
-are the Wirtinger second derivatives, with the arguments reversed: for `C²` `f`,
-`leviForm f x (e_k) (e_j) = ∂²f / ∂z_j ∂(conj z_k)`. For `C²` `f` its diagonal value
-`leviForm f x v v` is the real number `(D²f(x)(v, v) + D²f(x)(I • v, I • v)) / 4`. Unlike the
-real Hessian, which is intrinsic only at critical points, the Levi form transforms as a Hermitian
-form under holomorphic changes of variables at every point. Positive definiteness of the Levi form
-is strict plurisubharmonicity.
+In holomorphic coordinates $`z_j = x_j + I y_j` with coordinate vectors $`e_j`, its matrix entries
+are the Wirtinger second derivatives, with the arguments reversed: for $`C^2` $`f`,
+$`\operatorname{leviForm}(f, x)(e_k, e_j) = \partial^2 f / \partial z_j \partial \operatorname{conj}(z_k)`.
+For $`C^2` $`f` its diagonal value $`\operatorname{leviForm}(f, x)(v, v)` is the real number
+$`(D^2f(x)(v, v) + D^2f(x)(I \cdot v, I \cdot v)) / 4`. Unlike the real Hessian, which is intrinsic
+only at critical points, the Levi form transforms as a Hermitian form under holomorphic changes of
+variables at every point. Positive definiteness of the Levi form is strict plurisubharmonicity.
 
 This file gives the calculus of the Levi form: its value on the diagonal in terms of the Hessian
 quadratic form, Hermitian symmetry, the sum rule, the product rule, the rule for post-composition
 with a function of one real variable, invariance under holomorphic maps, and the vanishing of the
 Levi form of the real part of a holomorphic function.
 
-It also shows that strict positivity of the Levi form survives small `C²` perturbations. The
-real part of the Levi diagonal moves by at most `‖D²g(y) - D²f(x)‖ ‖v‖² / 2` when `(f, x)` is
-replaced by `(g, y)`. On a finite-dimensional space a Levi form which depends continuously on
-the point and is positive definite at every point of a compact set has a uniform lower bound
-`c ‖v‖²` there, and the set of continuous bilinear forms with positive definite Levi form is open.
-Consequently, for `f` whose second derivative is continuous on a set `U`, strict Levi positivity
-of `f` on `U` is open in the fine (Whitney) `C²` topology: it survives every perturbation whose
-second derivative stays within a continuous positive tolerance `ε(x)` of that of `f`.
+It also shows that strict positivity of the Levi form survives small $`C^2` perturbations. The real
+part of the Levi diagonal moves by at most $`\|D^2g(y) - D^2f(x)\| \|v\|^2 / 2` when $`(f, x)` is
+replaced by $`(g, y)`. On a finite-dimensional space a Levi form which depends continuously on the
+point and is positive definite at every point of a compact set has a uniform lower bound
+$`c \|v\|^2` there, and the set of continuous bilinear forms with positive definite Levi form is
+open. Consequently, for $`f` whose second derivative is continuous on a set $`U`, strict Levi
+positivity of $`f` on $`U` is open in the fine (Whitney) $`C^2` topology: it survives every
+perturbation whose second derivative stays within a continuous positive tolerance $`\varepsilon(x)`
+of that of $`f`.
 
 Finally, it gives the inertia of a Levi flat function, such as the real part of a holomorphic
 function.
 
 ## Main definitions
 
-* `TauCeti.leviForm f x`: the Levi form of `f : V → ℝ` at `x`.
-* `TauCeti.imLeviFormCLM f x`: the imaginary part of the Levi form of `f` at `x`, as a continuous
-  real bilinear form.
+* {forward}`TauCeti.leviForm` $`f` $`x`: the Levi form of $`f : V \to \mathbb{R}` at $`x`.
+* {forward}`TauCeti.imLeviFormCLM` $`f` $`x`: the imaginary part of the Levi form of $`f` at $`x`,
+  as a continuous real bilinear form.
 
 ## Main results
 
-* `ContinuousAt.leviForm_apply`: the Levi form on fixed vectors is continuous wherever the second
-  derivative is.
-* `TauCeti.leviForm_apply_self`: the diagonal of the Levi form is one quarter of
-  `Hess f(v, v) + Hess f(I • v, I • v)`.
-* `TauCeti.re_leviForm_nonpos_of_isLocalMax`: at a local maximum, the Levi form is nonpositive
-  on every diagonal.
-* `TauCeti.isSymm_leviForm`: the Levi form of a `C²` function is Hermitian.
-* `TauCeti.leviForm_add`, `TauCeti.leviForm_sum`, `TauCeti.leviForm_neg`,
-  `TauCeti.leviForm_smul`: the Levi form is real linear in the function.
-* `TauCeti.imLeviFormCLM_add`, `TauCeti.imLeviFormCLM_neg`, `TauCeti.imLeviFormCLM_smul`: so is
-  its imaginary part.
-* `TauCeti.leviForm_const`: the Levi form vanishes on constants.
-* `TauCeti.leviForm_I_smul_I_smul`: the Levi form is invariant under `I • ·` in both arguments.
-* `TauCeti.leviForm_mul_apply`: the product rule
-  `L(f g) = f L g + g L f + (conj (∂f) ⊗ ∂g + conj (∂g) ⊗ ∂f)`.
-* `TauCeti.leviForm_scalar_comp_apply`: the composition rule
-  `L(φ ∘ f) = φ'(f) L f + φ''(f) conj (∂f) ⊗ ∂f`, and
-  `TauCeti.le_re_leviForm_scalar_comp_apply_self`: where `φ'' ≥ 0`, the diagonal of `L(φ ∘ f)`
-  dominates `φ'(f)` times the diagonal of `L f`.
-* `TauCeti.leviForm_comp_apply`: invariance under holomorphic maps,
-  `L(f ∘ g)(v, w) = L f(Dg v, Dg w)`; in particular the Levi form transforms as a Hermitian form
-  under holomorphic changes of coordinates.
-* `TauCeti.hessianQuadraticForm_re`, `TauCeti.leviForm_re_eq_zero`: the real Hessian of the real
-  part of a holomorphic function is the real part of its complex Hessian, and its Levi form
-  vanishes (it is pluriharmonic).
-* `TauCeti.leviForm_log_norm_sq_eq_zero`: `log ‖g‖²` is pluriharmonic where the holomorphic
-  function `g` does not vanish.
-* `TauCeti.leviForm_comp_apply_of_eventuallyEq_add_log_norm_sq`: a holomorphic map carries the
-  Levi form of `ψ` to that of `φ` when its pullback of `φ` is `ψ + log ‖h‖²` for a holomorphic,
-  nonvanishing `h`.
-* `TauCeti.abs_re_leviForm_apply_self_sub_le`: the Levi diagonal is Lipschitz in the second
-  derivative, with constant `‖v‖² / 2`.
-* `IsCompact.exists_pos_mul_sq_norm_le_re_leviForm`: a continuous family of bilinear forms whose
-  Levi forms are positive definite on a compact set has a uniform lower bound `c ‖v‖²` there.
-* `IsCompact.exists_pos_forall_sub_mul_sq_norm_le_re_leviForm`: for `f` with second derivative
-  continuous on a compact set `K` and Levi form positive definite there, the Levi form has a
-  uniform lower bound `c ‖v‖²` on `K`, which a perturbation lowers by at most half the change of
-  the second derivative.
-* `TauCeti.isOpen_setOf_forall_re_leviForm_toBilinForm_pos`: positive definiteness of the Levi
-  form is an open condition on continuous bilinear forms.
-* `TauCeti.exists_continuousOn_pos_forall_re_leviForm_pos`: strict Levi positivity is open in the
-  fine `C²` topology, with a continuous positive tolerance function.
-* `TauCeti.morseIndex_neg_eq_of_leviForm_eq_zero`,
-  `TauCeti.morseIndex_eq_finrank_of_leviForm_eq_zero`: if the Levi form vanishes, then
-  multiplication by `I` exchanges the positive and negative directions of the Hessian, so a
+* {forward}`ContinuousAt.leviForm_apply`: the Levi form on fixed vectors is continuous wherever the
+  second derivative is.
+* {forward}`TauCeti.leviForm_apply_self`: the diagonal of the Levi form is one quarter of
+  $`\operatorname{Hess} f(v, v) + \operatorname{Hess} f(I \cdot v, I \cdot v)`.
+* {forward}`TauCeti.re_leviForm_nonpos_of_isLocalMax`: at a local maximum, the Levi form is
+  nonpositive on every diagonal.
+* {forward}`TauCeti.isSymm_leviForm`: the Levi form of a $`C^2` function is Hermitian.
+* {forward}`TauCeti.leviForm_add`, {forward}`TauCeti.leviForm_sum`, {forward}`TauCeti.leviForm_neg`,
+  {forward}`TauCeti.leviForm_smul`: the Levi form is real linear in the function.
+* {forward}`TauCeti.imLeviFormCLM_add`, {forward}`TauCeti.imLeviFormCLM_neg`,
+  {forward}`TauCeti.imLeviFormCLM_smul`: so is its imaginary part.
+* {forward}`TauCeti.leviForm_const`: the Levi form vanishes on constants.
+* {forward}`TauCeti.leviForm_I_smul_I_smul`: the Levi form is invariant under $`I \cdot \cdot` in
+  both arguments.
+* {forward}`TauCeti.leviForm_mul_apply`: the product rule
+  $`L(f(g)) = f(L, g) + g(L, f) + (\operatorname{conj}(\partial f) \otimes \partial g + \operatorname{conj}(\partial g) \otimes \partial f)`.
+* {forward}`TauCeti.leviForm_scalar_comp_apply`: the composition rule
+  $`L(\varphi \circ f) = \varphi'(f) L f + \varphi''(f) \operatorname{conj}(\partial f) \otimes \partial f`,
+  and {forward}`TauCeti.le_re_leviForm_scalar_comp_apply_self`: where $`\varphi'' \ge 0`, the
+  diagonal of $`L(\varphi \circ f)` dominates $`\varphi'(f)` times the diagonal of $`L f`.
+* {forward}`TauCeti.leviForm_comp_apply`: invariance under holomorphic maps,
+  $`L(f \circ g)(v, w) = L f(Dg(v), Dg(w))`; in particular the Levi form transforms as a Hermitian
+  form under holomorphic changes of coordinates.
+* {forward}`TauCeti.hessianQuadraticForm_re`, {forward}`TauCeti.leviForm_re_eq_zero`: the real
+  Hessian of the real part of a holomorphic function is the real part of its complex Hessian, and
+  its Levi form vanishes (it is pluriharmonic).
+* {forward}`TauCeti.leviForm_log_norm_sq_eq_zero`: $`\log \|g\|^2` is pluriharmonic where the
+  holomorphic function $`g` does not vanish.
+* {forward}`TauCeti.leviForm_comp_apply_of_eventuallyEq_add_log_norm_sq`: a holomorphic map carries
+  the Levi form of $`\psi` to that of $`\varphi` when its pullback of $`\varphi` is
+  $`\psi + \log \|h\|^2` for a holomorphic, nonvanishing $`h`.
+* {forward}`TauCeti.abs_re_leviForm_apply_self_sub_le`: the Levi diagonal is Lipschitz in the second
+  derivative, with constant $`\|v\|^2 / 2`.
+* {forward}`IsCompact.exists_pos_mul_sq_norm_le_re_leviForm`: a continuous family of bilinear forms
+  whose Levi forms are positive definite on a compact set has a uniform lower bound $`c \|v\|^2`
+  there.
+* {forward}`IsCompact.exists_pos_forall_sub_mul_sq_norm_le_re_leviForm`: for $`f` with second
+  derivative continuous on a compact set $`K` and Levi form positive definite there, the Levi form
+  has a uniform lower bound $`c \|v\|^2` on $`K`, which a perturbation lowers by at most half the
+  change of the second derivative.
+* {forward}`TauCeti.isOpen_setOf_forall_re_leviForm_toBilinForm_pos`: positive definiteness of the
+  Levi form is an open condition on continuous bilinear forms.
+* {forward}`TauCeti.exists_continuousOn_pos_forall_re_leviForm_pos`: strict Levi positivity is open
+  in the fine $`C^2` topology, with a continuous positive tolerance function.
+* {forward}`TauCeti.morseIndex_neg_eq_of_leviForm_eq_zero`,
+  {forward}`TauCeti.morseIndex_eq_finrank_of_leviForm_eq_zero`: if the Levi form vanishes, then
+  multiplication by $`I` exchanges the positive and negative directions of the Hessian, so a
   nondegenerate Hessian has Morse index the complex dimension.
 
-Here `∂f = (Df(x)(·) - I * Df(x)(I • ·)) / 2` is the complex-linear part of the real
-differential. The statements use the complex-linear extension
-`StrongDual.extendRCLike (Df(x)) = 2 ∂f`, which accounts for their factor `1/4`.
+Here $`\partial f = (Df(x)(\cdot) - I \, Df(x)(I \cdot \cdot)) / 2` is the complex-linear part of
+the real differential. The statements use the complex-linear extension
+{name}`StrongDual.extendRCLike`$`(Df(x)) = 2 \partial f`, which accounts for their factor $`1/4`.
 
 ## References
 
-* R. Hain, *Notes on the Morse theory of complex manifolds*.
-* L. Hörmander, *An introduction to complex analysis in several variables*, Chapter II.
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, Section 7.
+* R. Hain, _Notes on the Morse theory of complex manifolds_.
+* L. Hörmander, _An introduction to complex analysis in several variables_, Chapter II.
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, Section 7.
 -/
 
 public section
@@ -128,11 +134,13 @@ namespace TauCeti
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   [NormedAddCommGroup W] [NormedSpace ℂ W] {f g : V → ℝ} {x : V}
 
-/-- The **Levi form** of a real function `f` at `x`: the sesquilinear form
-`(D²f(x)(v, w) + D²f(x)(I • v, I • w) + I * (D²f(x)(I • v, w) - D²f(x)(v, I • w))) / 4`,
-conjugate-linear in `v` and complex-linear in `w`. Its matrix entries in holomorphic coordinates
-are the Wirtinger derivatives, with the arguments reversed: for `C²` `f` and coordinate vectors
-`e_j`, `leviForm f x (e_k) (e_j) = ∂²f / ∂z_j ∂(conj z_k)`. -/
+/-- The *Levi form* of a real function {lean}`f` at {lean}`x`: the sesquilinear form
+$`(D^2f(x)(v, w) + D^2f(x)(I \cdot v, I \cdot w) + I (D^2f(x)(I \cdot v, w) - D^2f(x)(v, I \cdot w))) / 4`,
+conjugate-linear in $`v` and complex-linear in $`w`. Its matrix entries in holomorphic coordinates
+are the Wirtinger derivatives, with the arguments reversed: for $`C^2` {lean}`f` and coordinate
+vectors $`e_j`,
+$`\operatorname{leviForm}(f, x)(e_k, e_j) = \partial^2 f / \partial z_j \partial \operatorname{conj}(z_k)`.
+-/
 noncomputable def leviForm (f : V → ℝ) (x : V) : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ :=
   (fderiv ℝ (fderiv ℝ f) x).toBilinForm.leviForm
 
@@ -154,8 +162,8 @@ theorem im_leviForm_apply (f : V → ℝ) (x v w : V) :
       (fderiv ℝ (fderiv ℝ f) x (I • v) w - fderiv ℝ (fderiv ℝ f) x v (I • w)) / 4 := by
   simp [leviForm_def]
 
-/-- The Levi form of `f`, evaluated on fixed vectors, is continuous at a point where the second
-derivative of `f` is continuous. -/
+/-- The Levi form of {lean}`f`, evaluated on fixed vectors, is continuous at a point where the
+second derivative of {lean}`f` is continuous. -/
 theorem _root_.ContinuousAt.leviForm_apply (h : ContinuousAt (fderiv ℝ (fderiv ℝ f)) x)
     (v w : V) : ContinuousAt (fun y ↦ leviForm f y v w) x := by
   have hD (v' w' : V) : ContinuousAt (fun y ↦ fderiv ℝ (fderiv ℝ f) y v' w') x :=
@@ -170,13 +178,14 @@ theorem _root_.ContinuousAt.leviForm_apply (h : ContinuousAt (fderiv ℝ (fderiv
     (continuous_ofReal.continuousAt.comp hre).add
       ((continuous_ofReal.continuousAt.comp him).mul_const I)
 
-/-- The imaginary part `(v, w) ↦ Im L_f(x)(v, w)` of the Levi form of `f : V → ℝ` at `x`, as a
-continuous real bilinear form: `(D²f(I • v, w) - D²f(v, I • w)) / 4`. -/
+/-- The imaginary part $`(v, w) \mapsto \operatorname{Im} L_f(x)(v, w)` of the Levi form of
+$`f : V \to \mathbb{R}` at {lean}`x`, as a continuous real bilinear form:
+$`(D^2f(I \cdot v, w) - D^2f(v, I \cdot w)) / 4`. -/
 noncomputable def imLeviFormCLM (f : V → ℝ) (x : V) : V →L[ℝ] V →L[ℝ] ℝ :=
   (4 : ℝ)⁻¹ • ((fderiv ℝ (fderiv ℝ f) x).comp (ContinuousLinearMap.lsmul ℝ ℂ I) -
     ((fderiv ℝ (fderiv ℝ f) x).flip.comp (ContinuousLinearMap.lsmul ℝ ℂ I)).flip)
 
-/-- The bilinear form `TauCeti.imLeviFormCLM f x` is the imaginary part of the Levi form. -/
+/-- The bilinear form {lean}`TauCeti.imLeviFormCLM f x` is the imaginary part of the Levi form. -/
 @[simp]
 theorem imLeviFormCLM_apply (f : V → ℝ) (x v w : V) :
     imLeviFormCLM f x v w = (leviForm f x v w).im := by
@@ -184,8 +193,8 @@ theorem imLeviFormCLM_apply (f : V → ℝ) (x v w : V) :
   simp [imLeviFormCLM]
   ring
 
-/-- On an open set where `f` is `C²`, the imaginary part of its Levi form depends continuously on
-the point. -/
+/-- On an open set where {lean}`f` is $`C^2`, the imaginary part of its Levi form depends
+continuously on the point. -/
 theorem continuousOn_imLeviFormCLM {s : Set V} (hs : IsOpen s) (hf : ContDiffOn ℝ 2 f s) :
     ContinuousOn (imLeviFormCLM f) s := by
   have hD : ContinuousOn (fun x ↦ fderiv ℝ (fderiv ℝ f) x) s :=
@@ -207,8 +216,8 @@ theorem imLeviFormCLM_const (c : ℝ) (x : V) : imLeviFormCLM (fun _ : V ↦ c) 
   ext v w
   simp [imLeviFormCLM]
 
-/-- **The diagonal of the Levi form.** For a `C²` function, `leviForm f x v v` is the real number
-`(Hess f(v, v) + Hess f(I • v, I • v)) / 4`. -/
+/-- *The diagonal of the Levi form.* For a $`C^2` function, {lean}`leviForm f x v v` is the real
+number $`(\operatorname{Hess} f(v, v) + \operatorname{Hess} f(I \cdot v, I \cdot v)) / 4`. -/
 theorem leviForm_apply_self (hf : ContDiffAt ℝ 2 f x) (v : V) :
     leviForm f x v v =
       ((hessianQuadraticForm f x v + hessianQuadraticForm f x (I • v)) / 4 : ℝ) := by
@@ -216,7 +225,7 @@ theorem leviForm_apply_self (hf : ContDiffAt ℝ 2 f x) (v : V) :
   rw [leviForm_def, LinearMap.BilinForm.leviForm_apply_self hB]
   simp
 
-/-- At a local maximum of a real `C²` function, the Levi form is nonpositive on the diagonal. -/
+/-- At a local maximum of a real $`C^2` function, the Levi form is nonpositive on the diagonal. -/
 theorem re_leviForm_nonpos_of_isLocalMax (hf : ContDiffAt ℝ 2 f x)
     (hmax : IsLocalMax f x) (v : V) : (leviForm f x v v).re ≤ 0 := by
   rw [re_leviForm_apply]
@@ -225,7 +234,7 @@ theorem re_leviForm_nonpos_of_isLocalMax (hf : ContDiffAt ℝ 2 f x)
     (add_nonpos (fderiv_fderiv_self_nonpos_of_isLocalMax hnear hmax v)
       (fderiv_fderiv_self_nonpos_of_isLocalMax hnear hmax (Complex.I • v))) (by norm_num)
 
-/-- The Levi form of a `C²` function is Hermitian. -/
+/-- The Levi form of a $`C^2` function is Hermitian. -/
 theorem isSymm_leviForm (hf : ContDiffAt ℝ 2 f x) : (leviForm f x).IsSymm := by
   have hB : (fderiv ℝ (fderiv ℝ f) x).toBilinForm.IsSymm := ⟨hf.isSymmSndFDerivAt (by simp)⟩
   exact LinearMap.BilinForm.isSymm_leviForm hB
@@ -234,7 +243,7 @@ theorem isSymm_leviForm (hf : ContDiffAt ℝ 2 f x) : (leviForm f x).IsSymm := b
 theorem leviForm_congr_of_eventuallyEq (hfg : f =ᶠ[𝓝 x] g) : leviForm f x = leviForm g x := by
   rw [leviForm_def, leviForm_def, hfg.fderiv.fderiv_eq]
 
-/-- **The sum rule.** -/
+/-- *The sum rule.* -/
 theorem leviForm_add (hf : ContDiffAt ℝ 2 f x) (hg : ContDiffAt ℝ 2 g x) :
     leviForm (f + g) x = leviForm f x + leviForm g x := by
   ext v w
@@ -262,13 +271,13 @@ theorem leviForm_smul (a : ℝ) (f : V → ℝ) (x : V) :
   rw [leviForm_def, leviForm_def, fderiv_fderiv_const_smul, ← LinearMap.BilinForm.leviForm_smul]
   exact congrArg _ (map_smul ContinuousLinearMap.toLinearMap₁₂ a _)
 
-/-- The Levi form is invariant under applying the complex structure `I • ·` to both arguments,
-because it is sesquilinear. -/
+/-- The Levi form is invariant under applying the complex structure $`I \cdot \cdot` to both
+arguments, because it is sesquilinear. -/
 theorem leviForm_I_smul_I_smul (f : V → ℝ) (x v w : V) :
     leviForm f x (I • v) (I • w) = leviForm f x v w := by
   simp [← mul_assoc]
 
-/-- **The sum rule** for the imaginary part of the Levi form. -/
+/-- *The sum rule* for the imaginary part of the Levi form. -/
 theorem imLeviFormCLM_add (hf : ContDiffAt ℝ 2 f x) (hg : ContDiffAt ℝ 2 g x) :
     imLeviFormCLM (f + g) x = imLeviFormCLM f x + imLeviFormCLM g x := by
   ext v w
@@ -287,7 +296,7 @@ theorem imLeviFormCLM_smul (a : ℝ) (f : V → ℝ) (x : V) :
   ext v w
   simp
 
-/-- **The sum rule** for finite sums. -/
+/-- *The sum rule* for finite sums. -/
 theorem leviForm_sum {ι : Type*} (s : Finset ι) {f : ι → V → ℝ}
     (hf : ∀ i ∈ s, ContDiffAt ℝ 2 (f i) x) :
     leviForm (∑ i ∈ s, f i) x = ∑ i ∈ s, leviForm (f i) x := by
@@ -302,9 +311,11 @@ theorem leviForm_sum {ι : Type*} (s : Finset ι) {f : ι → V → ℝ}
       leviForm_add (hf i (Finset.mem_insert_self i s)) hs,
       ih fun j hj ↦ hf j (Finset.mem_insert_of_mem hj)]
 
-/-- **The product rule** for the Levi form. Writing `∂f` for the complex-linear extension
-`StrongDual.extendRCLike` of the real differential `Df(x)`, the Levi form of `f g` at `x` is
-`f(x) L g + g(x) L f + (conj (∂f v) ∂g w + conj (∂g v) ∂f w) / 4`. -/
+/-- *The product rule* for the Levi form. Writing $`\partial f` for the complex-linear extension
+{name}`StrongDual.extendRCLike` of the real differential $`Df(x)`, the Levi form of {lean}`f * g` at
+{lean}`x` is
+$`f(x) L g + g(x) L f + (\operatorname{conj}(\partial f(v)) \partial g(w) + \operatorname{conj}(\partial g(v)) \partial f(w)) / 4`.
+-/
 theorem leviForm_mul_apply (hf : ContDiffAt ℝ 2 f x) (hg : ContDiffAt ℝ 2 g x) (v w : V) :
     leviForm (f * g) x v w =
       f x * leviForm g x v w + g x * leviForm f x v w +
@@ -315,9 +326,10 @@ theorem leviForm_mul_apply (hf : ContDiffAt ℝ 2 f x) (hg : ContDiffAt ℝ 2 g 
   apply Complex.ext <;>
   simp [fderiv_fderiv_mul_apply hf hg, StrongDual.extendRCLike_apply] <;> ring
 
-/-- **The composition rule** for post-composition with a function of one real variable. Writing
-`∂f` for the complex-linear extension `StrongDual.extendRCLike` of `Df(x)`, the Levi form of
-`φ ∘ f` at `x` is `φ'(f x) L f + φ''(f x) conj (∂f v) ∂f w / 4`. -/
+/-- *The composition rule* for post-composition with a function of one real variable. Writing
+$`\partial f` for the complex-linear extension {name}`StrongDual.extendRCLike` of $`Df(x)`, the Levi
+form of $`\varphi \circ f` at {lean}`x` is
+$`\varphi'(f(x)) L f + \varphi''(f(x)) \operatorname{conj}(\partial f(v)) \partial f(w) / 4`. -/
 theorem leviForm_scalar_comp_apply {φ : ℝ → ℝ} (hφ : ContDiffAt ℝ 2 φ (f x))
     (hf : ContDiffAt ℝ 2 f x) (v w : V) :
     leviForm (φ ∘ f) x v w =
@@ -328,10 +340,10 @@ theorem leviForm_scalar_comp_apply {φ : ℝ → ℝ} (hφ : ContDiffAt ℝ 2 φ
   apply Complex.ext <;>
   simp [fderiv_fderiv_scalar_comp_apply hφ hf, StrongDual.extendRCLike_apply] <;> ring
 
-/-- **Post-composition with a convex function.** If `φ'' ≥ 0` at `f x`, then the diagonal of the
-Levi form of `φ ∘ f` dominates `φ'(f x)` times the diagonal of the Levi form of `f`. In particular,
-if moreover `φ'(f x) > 0`, post-composition with `φ` preserves strict positivity of the Levi
-form at `x`. -/
+/-- *Post-composition with a convex function.* If $`\varphi'' \ge 0` at {lean}`f x`, then the
+diagonal of the Levi form of $`\varphi \circ f` dominates $`\varphi'(f x)` times the diagonal of the
+Levi form of {lean}`f`. In particular, if moreover $`\varphi'(f x) > 0`, post-composition with
+{lean}`φ` preserves strict positivity of the Levi form at {lean}`x`. -/
 theorem le_re_leviForm_scalar_comp_apply_self {φ : ℝ → ℝ} (hφ : ContDiffAt ℝ 2 φ (f x))
     (hf : ContDiffAt ℝ 2 f x) (hφ₂ : 0 ≤ iteratedDeriv 2 φ (f x)) (v : V) :
     deriv φ (f x) * (leviForm f x v v).re ≤ (leviForm (φ ∘ f) x v v).re := by
@@ -339,10 +351,11 @@ theorem le_re_leviForm_scalar_comp_apply_self {φ : ℝ → ℝ} (hφ : ContDiff
   nlinarith [mul_nonneg hφ₂ (add_nonneg (sq_nonneg (fderiv ℝ f x v))
     (sq_nonneg (fderiv ℝ f x (I • v))))]
 
-/-- **Invariance under holomorphic maps.** If `g : W → V` is complex `C²` at `b` and `f` is real
-`C²` at `g b`, then the Levi form of `f ∘ g` at `b` is the Levi form of `f` at `g b` evaluated on
-the images under the complex derivative of `g`. The second derivative of `g` contributes to the
-real Hessian of `f ∘ g` but not to its Levi form, because it is complex bilinear. -/
+/-- *Invariance under holomorphic maps.* If $`g : W \to V` is complex $`C^2` at {lean}`b` and
+{lean}`f` is real $`C^2` at {lean}`g b`, then the Levi form of $`f \circ g` at {lean}`b` is the Levi
+form of {lean}`f` at {lean}`g b` evaluated on the images under the complex derivative of {lean}`g`.
+The second derivative of {lean}`g` contributes to the real Hessian of $`f \circ g` but not to its
+Levi form, because it is complex bilinear. -/
 theorem leviForm_comp_apply {g : W → V} {b : W} (hf : ContDiffAt ℝ 2 f (g b))
     (hg : ContDiffAt ℂ 2 g b) (v w : W) :
     leviForm (f ∘ g) b v w = leviForm f (g b) (fderiv ℂ g b v) (fderiv ℂ g b w) := by
@@ -363,7 +376,7 @@ theorem hessianQuadraticForm_re {g : V → ℂ} (hg : ContDiffAt ℂ 2 g x) (v :
     hessianQuadraticForm (fun z ↦ (g z).re) x v = (fderiv ℂ (fderiv ℂ g) x v v).re := by
   rw [hessianQuadraticForm_apply, fderiv_fderiv_re_apply hg]
 
-/-- **The real part of a holomorphic function is pluriharmonic**: its Levi form vanishes. -/
+/-- *The real part of a holomorphic function is pluriharmonic*: its Levi form vanishes. -/
 @[simp]
 theorem leviForm_re_eq_zero {g : V → ℂ} (hg : ContDiffAt ℂ 2 g x) :
     leviForm (fun z ↦ (g z).re) x = 0 := by
@@ -371,8 +384,8 @@ theorem leviForm_re_eq_zero {g : V → ℂ} (hg : ContDiffAt ℂ 2 g x) :
   intro v w
   simp [fderiv_fderiv_re_apply hg]
 
-/-- **`log ‖g‖²` is pluriharmonic** where the holomorphic function `g` does not vanish: its Levi
-form vanishes. -/
+/-- *$`\log \|g\|^2` is pluriharmonic* where the holomorphic function {lean}`g` does not vanish: its
+Levi form vanishes. -/
 theorem leviForm_log_norm_sq_eq_zero {g : V → ℂ} (hg : ContDiffAt ℂ 2 g x) (hx : g x ≠ 0) :
     leviForm (fun z ↦ Real.log (‖g z‖ ^ 2)) x = 0 := by
   -- Near `x`, `log ‖g‖² = 2 Re (log (g / g x)) + log ‖g x‖²`, and `g / g x` is near `1`.
@@ -390,10 +403,12 @@ theorem leviForm_log_norm_sq_eq_zero {g : V → ℂ} (hg : ContDiffAt ℂ 2 g x)
     leviForm_re_eq_zero hlog, leviForm_const]
   simp
 
-/-- **Potentials differing by a pluriharmonic `log ‖h‖²` have the same Levi form.** If the
-pullback of `φ` along a holomorphic map `g` agrees near `b` with `ψ + log ‖h‖²` for a holomorphic
-`h` with `h b ≠ 0`, then the Levi form of `φ` at `g b`, evaluated on the images of `v` and `w`
-under the derivative of `g` at `b`, is the Levi form of `ψ` at `b` evaluated on `v` and `w`. -/
+/-- *Potentials differing by a pluriharmonic $`\log \|h\|^2` have the same Levi form.* If the
+pullback of {lean}`φ` along a holomorphic map {lean}`g` agrees near {lean}`b` with
+$`\psi + \log \|h\|^2` for a holomorphic {lean}`h` with {lean}`h b ≠ 0`, then the Levi form of
+{lean}`φ` at {lean}`g b`, evaluated on the images of {lean}`v` and {lean}`w` under the derivative of
+{lean}`g` at {lean}`b`, is the Levi form of {lean}`ψ` at {lean}`b` evaluated on {lean}`v` and
+{lean}`w`. -/
 theorem leviForm_comp_apply_of_eventuallyEq_add_log_norm_sq {φ : V → ℝ} {g : W → V}
     {ψ : W → ℝ} {h : W → ℂ} {b : W} (hφ : ContDiffAt ℝ 2 φ (g b)) (hg : ContDiffAt ℂ 2 g b)
     (hψ : ContDiffAt ℝ 2 ψ b) (hh : ContDiffAt ℂ 2 h b) (hb : h b ≠ 0)
@@ -406,8 +421,8 @@ theorem leviForm_comp_apply_of_eventuallyEq_add_log_norm_sq {φ : V → ℝ} {g 
 
 /-! ### Perturbations of the Levi form -/
 
-/-- The real part of the Levi diagonal of a continuous real bilinear form `B` is at most
-`‖B‖ ‖v‖² / 2` in absolute value. -/
+/-- The real part of the Levi diagonal of a continuous real bilinear form {lean}`B` is at most
+$`\|B\| \|v\|^2 / 2` in absolute value. -/
 theorem _root_.ContinuousLinearMap.abs_re_leviForm_toBilinForm_apply_self_le
     (B : V →L[ℝ] V →L[ℝ] ℝ) (v : V) :
     |(B.toBilinForm.leviForm v v).re| ≤ ‖B‖ * ‖v‖ ^ 2 / 2 := by
@@ -420,8 +435,8 @@ theorem _root_.ContinuousLinearMap.abs_re_leviForm_toBilinForm_apply_self_le
   rw [abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 4)]
   nlinarith [abs_add_le (B v v) (B (I • v) (I • v))]
 
-/-- The diagonal of the real part of the Levi form, `(B, v) ↦ re (L_B(v, v))`, is jointly continuous
-in the continuous real bilinear form `B` and the vector `v`. -/
+/-- The diagonal of the real part of the Levi form, $`(B, v) \mapsto re (L_B(v, v))`, is jointly
+continuous in the continuous real bilinear form $`B` and the vector $`v`. -/
 theorem continuous_re_leviForm_toBilinForm_apply_self :
     Continuous fun z : (V →L[ℝ] V →L[ℝ] ℝ) × V ↦ (z.1.toBilinForm.leviForm z.2 z.2).re := by
   simp only [LinearMap.BilinForm.re_leviForm_apply]
@@ -437,8 +452,8 @@ private theorem re_leviForm_toBilinForm_apply_self_sub (B B' : V →L[ℝ] V →
     sub_apply]
   ring
 
-/-- A lower bound `c ‖v‖²` for the Levi diagonal of `B₀` gives the lower bound
-`(c - ‖B - B₀‖ / 2) ‖v‖²` for that of `B`. -/
+/-- A lower bound $`c \|v\|^2` for the Levi diagonal of {lean}`B₀` gives the lower bound
+$`(c - \|B - B_0\| / 2) \|v\|^2` for that of {lean}`B`. -/
 private theorem sub_mul_sq_norm_le_re_leviForm_toBilinForm_apply_self
     {B B₀ : V →L[ℝ] V →L[ℝ] ℝ} {c : ℝ} {v : V}
     (h : c * ‖v‖ ^ 2 ≤ (B₀.toBilinForm.leviForm v v).re) :
@@ -448,18 +463,19 @@ private theorem sub_mul_sq_norm_le_re_leviForm_toBilinForm_apply_self
   rw [← re_leviForm_toBilinForm_apply_self_sub] at h₂
   linarith
 
-/-- **The Levi diagonal is Lipschitz in the second derivative.** Replacing `f` at `x` by `g` at
-`y` changes the real part of the Levi diagonal by at most `‖D²g(y) - D²f(x)‖ ‖v‖² / 2`. -/
+/-- *The Levi diagonal is Lipschitz in the second derivative.* Replacing {lean}`f` at {lean}`x` by
+{lean}`g` at {lean}`y` changes the real part of the Levi diagonal by at most
+$`\|D^2g(y) - D^2f(x)\| \|v\|^2 / 2`. -/
 theorem abs_re_leviForm_apply_self_sub_le (f g : V → ℝ) (x y v : V) :
     |(leviForm g y v v).re - (leviForm f x v v).re| ≤
       ‖fderiv ℝ (fderiv ℝ g) y - fderiv ℝ (fderiv ℝ f) x‖ * ‖v‖ ^ 2 / 2 := by
   rw [leviForm_def, leviForm_def, re_leviForm_toBilinForm_apply_self_sub]
   exact ContinuousLinearMap.abs_re_leviForm_toBilinForm_apply_self_le _ v
 
-/-- **Uniform Levi positivity on compact sets.** Let `B` be a family of continuous real bilinear
-forms on a finite-dimensional complex space, continuous on a compact set `K`. If the Levi form of
-every `B x`, `x ∈ K`, is positive definite, then it is bounded below by `c ‖v‖²` for a single
-`c > 0`. -/
+/-- *Uniform Levi positivity on compact sets.* Let {lean}`B` be a family of continuous real bilinear
+forms on a finite-dimensional complex space, continuous on a compact set {lean}`K`. If the Levi form
+of every $`B(x)`, $`x \in K`, is positive definite, then it is bounded below by $`c \|v\|^2` for a
+single $`c > 0`. -/
 theorem _root_.IsCompact.exists_pos_mul_sq_norm_le_re_leviForm [FiniteDimensional ℂ V]
     {X : Type*} [TopologicalSpace X] {K : Set X} (hK : IsCompact K)
     {B : X → V →L[ℝ] V →L[ℝ] ℝ} (hB : ContinuousOn B K)
@@ -494,12 +510,12 @@ theorem _root_.IsCompact.exists_pos_mul_sq_norm_le_re_leviForm [FiniteDimensiona
   exact ⟨φ p, hpos p.1 hp.1 p.2 (ne_zero_of_mem_sphere one_ne_zero ⟨p.2, hp.2⟩),
     fun x hx v ↦ hhom _ x (fun u hu ↦ hmin (mk_mem_prod hx hu)) v⟩
 
-/-- **Continuity of the Levi lower bound under `C²` perturbations on compact sets.** Let `f` have
-second derivative continuous on a compact set `K` of a finite-dimensional complex space, with
-positive definite Levi form at every point of `K`. Then there is `c > 0` such that, for every
-function `g`, the Levi diagonal of `g` at `x ∈ K` is at least
-`(c - ‖D²g(x) - D²f(x)‖ / 2) ‖v‖²`. In particular every `g` whose second derivative stays within
-`2 c` of that of `f` on `K` has positive definite Levi form on `K`. -/
+/-- *Continuity of the Levi lower bound under $`C^2` perturbations on compact sets.* Let {lean}`f`
+have second derivative continuous on a compact set {lean}`K` of a finite-dimensional complex space,
+with positive definite Levi form at every point of {lean}`K`. Then there is $`c > 0` such that, for
+every function $`g`, the Levi diagonal of $`g` at $`x \in K` is at least
+$`(c - \|D^2g(x) - D^2f(x)\| / 2) \|v\|^2`. In particular every $`g` whose second derivative stays
+within $`2 c` of that of {lean}`f` on {lean}`K` has positive definite Levi form on {lean}`K`. -/
 theorem _root_.IsCompact.exists_pos_forall_sub_mul_sq_norm_le_re_leviForm
     [FiniteDimensional ℂ V] {K : Set V} (hK : IsCompact K) {f : V → ℝ}
     (hf : ContinuousOn (fun x ↦ fderiv ℝ (fderiv ℝ f) x) K)
@@ -511,7 +527,7 @@ theorem _root_.IsCompact.exists_pos_forall_sub_mul_sq_norm_le_re_leviForm
   obtain ⟨c, hc, hle⟩ := hK.exists_pos_mul_sq_norm_le_re_leviForm hf hpos
   exact ⟨c, hc, fun g x hx v ↦ sub_mul_sq_norm_le_re_leviForm_toBilinForm_apply_self (hle x hx v)⟩
 
-/-- **Positivity of the Levi form is an open condition.** On a finite-dimensional complex space,
+/-- *Positivity of the Levi form is an open condition.* On a finite-dimensional complex space,
 the continuous real bilinear forms whose Levi form is positive definite form an open set. -/
 theorem isOpen_setOf_forall_re_leviForm_toBilinForm_pos [FiniteDimensional ℂ V] :
     IsOpen {B : V →L[ℝ] V →L[ℝ] ℝ | ∀ v, v ≠ 0 → 0 < (B.toBilinForm.leviForm v v).re} := by
@@ -524,11 +540,11 @@ theorem isOpen_setOf_forall_re_leviForm_toBilinForm_pos [FiniteDimensional ℂ V
   have : 0 < (c - ‖B - B₀‖ / 2) * ‖v‖ ^ 2 := mul_pos (by linarith) (by positivity)
   linarith
 
-/-- **Strict Levi positivity is open in the fine `C²` topology.** Let `f` have second derivative
-continuous on a set `U` of a finite-dimensional complex space, with positive definite Levi form at
-every point of `U`. Then there is a tolerance `ε`, continuous and positive on `U`, such that the
-Levi form of any function `g` is positive definite at each `x ∈ U` where
-`‖D²g(x) - D²f(x)‖ < ε x`. -/
+/-- *Strict Levi positivity is open in the fine $`C^2` topology.* Let {lean}`f` have second
+derivative continuous on a set {lean}`U` of a finite-dimensional complex space, with positive
+definite Levi form at every point of {lean}`U`. Then there is a tolerance $`\varepsilon`, continuous
+and positive on {lean}`U`, such that the Levi form of any function $`g` is positive definite at each
+$`x \in U` where $`\|D^2g(x) - D^2f(x)\| < \varepsilon x`. -/
 theorem exists_continuousOn_pos_forall_re_leviForm_pos [FiniteDimensional ℂ V] {U : Set V}
     {f : V → ℝ} (hf : ContinuousOn (fun x ↦ fderiv ℝ (fderiv ℝ f) x) U)
     (hpos : ∀ x ∈ U, ∀ v, v ≠ 0 → 0 < (leviForm f x v v).re) :
@@ -548,9 +564,9 @@ theorem exists_continuousOn_pos_forall_re_leviForm_pos [FiniteDimensional ℂ V]
 
 /-! ### Inertia of a Levi-flat function -/
 
-/-- **Inertia of a Levi-flat function.** If the Levi form of `f` vanishes at `x`, then
-multiplication by `I` exchanges the positive and negative directions of the Hessian, so `f` and
-`-f` have the same Morse index at `x`. -/
+/-- *Inertia of a Levi-flat function.* If the Levi form of {lean}`f` vanishes at {lean}`x`, then
+multiplication by {name}`I` exchanges the positive and negative directions of the Hessian, so
+{lean}`f` and $`-f` have the same Morse index at {lean}`x`. -/
 theorem morseIndex_neg_eq_of_leviForm_eq_zero (h : leviForm f x = 0) :
     morseIndex (-f) x = morseIndex f x := by
   have hB := (LinearMap.BilinForm.leviForm_eq_zero_iff _).1 ((leviForm_def f x).symm.trans h)
@@ -559,9 +575,10 @@ theorem morseIndex_neg_eq_of_leviForm_eq_zero (h : leviForm f x = 0) :
     ((LinearEquiv.smulOfNeZero ℂ V I I_ne_zero).restrictScalars ℝ) fun v ↦ ?_).symm
   simpa [hessianQuadraticForm_apply] using hB v v
 
-/-- **The Morse index of a Levi-flat function.** If the Levi form of `f` vanishes at `x` and its
-Hessian there is nondegenerate, then the Morse index of `f` at `x` is the complex dimension. This
-applies to the real part of a holomorphic function, by `TauCeti.leviForm_re_eq_zero`. -/
+/-- *The Morse index of a Levi-flat function.* If the Levi form of {lean}`f` vanishes at {lean}`x`
+and its Hessian there is nondegenerate, then the Morse index of {lean}`f` at {lean}`x` is the
+complex dimension. This applies to the real part of a holomorphic function, by
+{name}`TauCeti.leviForm_re_eq_zero`. -/
 theorem morseIndex_eq_finrank_of_leviForm_eq_zero (h : leviForm f x = 0)
     (hnd : (hessianQuadraticForm f x).Nondegenerate) :
     morseIndex f x = Module.finrank ℂ V := by

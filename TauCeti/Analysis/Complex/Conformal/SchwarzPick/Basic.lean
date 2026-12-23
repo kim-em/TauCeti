@@ -10,23 +10,29 @@ public import Mathlib.Data.Set.Function
 public import TauCeti.Analysis.Complex.Conformal.PseudoHyperbolic
 import Mathlib.Analysis.Complex.Schwarz
 import TauCeti.Analysis.Complex.Conformal.Moebius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schwarz--Pick for the pseudo-hyperbolic expression
 
 This file proves the Schwarz--Pick contraction estimate for holomorphic self-maps of the
 complex unit disc, stated using Tau Ceti's pseudo-hyperbolic expression
-`pseudoHyperbolicExpr z w = ‖(z - w) / (1 - conj w * z)‖`.
+$`\operatorname{pseudoHyperbolicExpr}(z, w) = \left\|\frac{z - w}{1 - \overline{w} z}\right\|`.
 
-It provides the pseudo-hyperbolic expression statement, plus a bundled `Complex.UnitDisc` form
+It provides the pseudo-hyperbolic expression statement, plus a bundled {name}`Complex.UnitDisc` form
 for callers working directly with disc points.
 
-It also sets up the Schwarz--Pick conjugate `schwarzPickConjugate f a`, the self-map of the disc
-obtained by conjugating `f` by the Moebius factors centred at `a` and at `f a`, together with
-the scaffold lemma saying it is a holomorphic self-map fixing the origin and the lemma computing
-its value at a Moebius image.  This is the construction Schwarz's lemma is applied to, shared by
-the contraction estimate here, the infinitesimal estimate in `SchwarzPick/Derivative.lean`, the
-equality case in `SchwarzPick/Rigidity.lean` and the automorphism classification.
+It also sets up the Schwarz--Pick conjugate
+{forward_lean (ns := TauCeti)}`schwarzPickConjugate f a`, the self-map of the disc obtained by
+conjugating $`f` by the Moebius factors centred at $`a` and at $`f(a)`, together with the scaffold
+lemma saying it is a holomorphic self-map fixing the origin and the lemma computing its value at a
+Moebius image. This is the construction Schwarz's lemma is applied to, shared by the contraction
+estimate here, the infinitesimal estimate in
+{module -checked}`TauCeti.Analysis.Complex.Conformal.SchwarzPick.Derivative`, the equality case in
+{module -checked}`TauCeti.Analysis.Complex.Conformal.SchwarzPick.Rigidity` and the automorphism
+classification.
 
 It reuses Mathlib's Schwarz lemma and Tau Ceti's unit-disc Moebius API.
 -/
@@ -38,21 +44,21 @@ namespace TauCeti
 open Complex Metric Set
 open scoped ComplexConjugate
 
-/-- **The Schwarz--Pick conjugate** of a self-map `f` of the open unit disc at a point `a`:
-`f` conjugated by the scalar Moebius formulas centred at `-a` on the source and at `f a` on the
-target.  When `f` is a holomorphic self-map of the disc and `‖a‖ < 1` the conjugate is again a
-holomorphic self-map of the disc, but now fixing the origin
-(`differentiableOn_and_mapsTo_ball_and_apply_zero_schwarzPickConjugate`), so Schwarz's lemma
-applies to it at `0`.  This is the construction shared by the finite and infinitesimal
+/-- *The Schwarz--Pick conjugate* of a self-map {lean}`f` of the open unit disc at a point
+{lean}`a`: {lean}`f` conjugated by the scalar Moebius formulas centred at $`-a` on the source and at
+{lean}`f a` on the target. When {lean}`f` is a holomorphic self-map of the disc and $`\|a\| < 1` the
+conjugate is again a holomorphic self-map of the disc, but now fixing the origin
+({forward}`differentiableOn_and_mapsTo_ball_and_apply_zero_schwarzPickConjugate`), so Schwarz's
+lemma applies to it at $`0`. This is the construction shared by the finite and infinitesimal
 Schwarz--Pick estimates and by the equality case of the finite estimate. -/
 noncomputable def schwarzPickConjugate (f : ℂ → ℂ) (a : ℂ) : ℂ → ℂ :=
   (fun η => (η - f a) / (1 - (starRingEnd ℂ) (f a) * η)) ∘ f ∘
     fun ξ => (ξ - (-a)) / (1 - (starRingEnd ℂ) (-a) * ξ)
 
-/-- The Schwarz--Pick conjugate as a composite: the scalar Moebius formula centred at `-a` on the
-source, then `f`, then the scalar Moebius formula centred at `f a` on the target.  The body of
-`schwarzPickConjugate` is not `@[expose]`d, so downstream files rewrite with this lemma rather
-than unfolding the definition. -/
+/-- The Schwarz--Pick conjugate as a composite: the scalar Moebius formula centred at $`-a` on the
+source, then {lean}`f`, then the scalar Moebius formula centred at {lean}`f a` on the target. The
+body of {name}`schwarzPickConjugate` is not {attr}`@[expose]`d, so downstream files rewrite with
+this lemma rather than unfolding the definition. -/
 lemma schwarzPickConjugate_def (f : ℂ → ℂ) (a : ℂ) :
     schwarzPickConjugate f a =
       (fun η => (η - f a) / (1 - (starRingEnd ℂ) (f a) * η)) ∘ f ∘
@@ -66,19 +72,20 @@ lemma schwarzPickConjugate_zero_apply (f : ℂ → ℂ) (z : ℂ) :
   simp only [schwarzPickConjugate_def, Function.comp_apply, neg_zero, sub_zero, map_zero,
     zero_mul, div_one]
 
-/-- The Schwarz--Pick conjugate of `f` at `a` fixes the origin: the source factor sends `0` to
-`a`, and the target factor sends `f a` to `0`.  No hypothesis on `f` or `a` is needed. -/
+/-- The Schwarz--Pick conjugate of {lean}`f` at {lean}`a` fixes the origin: the source factor sends
+$`0` to {lean}`a`, and the target factor sends {lean}`f a` to $`0`. No hypothesis on {lean}`f` or
+{lean}`a` is needed. -/
 @[simp]
 lemma schwarzPickConjugate_apply_zero (f : ℂ → ℂ) (a : ℂ) :
     schwarzPickConjugate f a 0 = 0 := by
   simp [schwarzPickConjugate]
 
-/-- **Schwarz--Pick conjugation scaffold.** For a holomorphic self-map `f` of the open unit
-disc and a disc point `a`, conjugating `f` by the Moebius automorphisms centred at `a` (on the
-source) and at `f a` (on the target) yields a holomorphic self-map of the disc that fixes the
-origin.  This is the common scaffold of the finite and infinitesimal Schwarz--Pick estimates:
-applying Schwarz's lemma at `0` to the conjugate unwinds to the contraction estimate for
-`f`. -/
+/-- *Schwarz--Pick conjugation scaffold.* For a holomorphic self-map {lean}`f` of the open unit disc
+and a disc point {lean}`a`, conjugating {lean}`f` by the Moebius automorphisms centred at {lean}`a`
+(on the source) and at {lean}`f a` (on the target) yields a holomorphic self-map of the disc that
+fixes the origin. This is the common scaffold of the finite and infinitesimal Schwarz--Pick
+estimates: applying Schwarz's lemma at $`0` to the conjugate unwinds to the contraction estimate for
+{lean}`f`. -/
 lemma differentiableOn_and_mapsTo_ball_and_apply_zero_schwarzPickConjugate {f : ℂ → ℂ}
     (hf : DifferentiableOn ℂ f (ball (0 : ℂ) 1))
     (hmaps : MapsTo f (ball (0 : ℂ) 1) (ball (0 : ℂ) 1)) {a : ℂ} (ha : ‖a‖ < 1) :
@@ -106,11 +113,11 @@ lemma differentiableOn_and_mapsTo_ball_and_apply_zero_schwarzPickConjugate {f : 
   refine ⟨htarget_diff.comp (hf.comp hsource_diff hsource_maps) (hmaps.comp hsource_maps),
     fun ξ hξ => htarget_maps (hmaps (hsource_maps hξ)), schwarzPickConjugate_apply_zero f a⟩
 
-/-- **Value of the Schwarz--Pick conjugate at a Moebius image.** The Schwarz--Pick conjugate
-`schwarzPickConjugate f a` sends the Moebius image of a disc point `z` to the Moebius image of
-`f z`.  Taking norms turns a Schwarz-lemma estimate for the conjugate at `0` into a
-pseudo-hyperbolic statement about `f` at `z`, `a`, so this is the evaluation step shared by the
-Schwarz--Pick contraction estimate and its equality case. -/
+/-- *Value of the Schwarz--Pick conjugate at a Moebius image.* The Schwarz--Pick conjugate
+{lean}`schwarzPickConjugate f a` sends the Moebius image of a disc point {lean}`z` to the Moebius
+image of {lean}`f z`. Taking norms turns a Schwarz-lemma estimate for the conjugate at $`0` into a
+pseudo-hyperbolic statement about {lean}`f` at {lean}`z`, {lean}`a`, so this is the evaluation step
+shared by the Schwarz--Pick contraction estimate and its equality case. -/
 lemma schwarzPickConjugate_apply_unitDiscMoebiusFormula {f : ℂ → ℂ} {a z : ℂ}
     (ha : ‖a‖ < 1) (hz : ‖z‖ < 1) :
     schwarzPickConjugate f a ((z - a) / (1 - (starRingEnd ℂ) a * z))

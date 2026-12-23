@@ -13,24 +13,27 @@ import TauCeti.Analysis.Complex.Fuchsian.DirichletDomain.Cofinite
 import TauCeti.Analysis.Complex.Fuchsian.Cusp.Finite
 import TauCeti.Analysis.Complex.Fuchsian.Elliptic.Cofinite
 
+set_option doc.verso true
+
 /-!
 # Total ramification in terms of cusp counts and elliptic orders
 
-For a finite-index inclusion `Δ ≤ Γ` of cofinite Fuchsian groups, let `d = [Γ : Δ]`, let
-`s` denote a group's number of cusp orbits, and let `a = ∑ (1 - 1/m)` over its elliptic
-orbits, with effective stabilizer orders `m`. The compactified quotient map satisfies
+For a finite-index inclusion $`\Delta \le \Gamma` of cofinite Fuchsian groups, let
+$`d = [\Gamma : \Delta]`, let $`s` denote a group's number of cusp orbits, and let
+$`a = \sum (1 - 1/m)` over its elliptic orbits, with effective stabilizer orders $`m`. The
+compactified quotient map satisfies
 
-`ramificationDegree + s_Δ + a_Δ = d * (s_Γ + a_Γ)`.
+$`\operatorname{ramificationDegree} + s_\Delta + a_\Delta = d \cdot (s_\Gamma + a_\Gamma)`.
 
-This is the ramification calculation needed to turn the ordinary Riemann–Hurwitz formula
-for the compactified surfaces into multiplicativity of the orbifold Euler characteristic.
-It does not define genus or assume a genus formula. Cofiniteness of `Γ` implies that of `Δ`,
-and makes the compactified quotient compact with finitely many cusp and elliptic orbits.
+This is the ramification calculation needed to turn the ordinary Riemann–Hurwitz formula for the
+compactified surfaces into multiplicativity of the orbifold Euler characteristic. It does not define
+genus or assume a genus formula. Cofiniteness of $`\Gamma` implies that of $`\Delta`, and makes the
+compactified quotient compact with finitely many cusp and elliptic orbits.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, §3.1.
-* Svetlana Katok, *Fuchsian Groups*, §4.3.
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, §3.1.
+* Svetlana Katok, _Fuchsian Groups_, §4.3.
 -/
 
 public noncomputable section
@@ -43,7 +46,7 @@ namespace TauCeti.Fuchsian
 
 variable {Δ Γ : Subgroup PSL(2, ℝ)} [DiscreteTopology Γ]
 
-/-- **The total ramification formula in orbifold defects.** Total ramification plus the
+/-- *The total ramification formula in orbifold defects.* Total ramification plus the
 source's defects equals the subgroup index times the target's defects. -/
 theorem ramificationDegree_add_finsum_orbifoldDefect (h : Δ ≤ Γ) [Δ.IsFiniteRelIndex Γ]
     (hΓ : Γ.IsCofinite) :
@@ -80,9 +83,10 @@ theorem ramificationDegree_add_finsum_orbifoldDefect (h : Δ ≤ Γ) [Δ.IsFinit
   rw [hsum]
   exact finsum_localMultiplicity_mul_orbifoldDefect h hΓ.finite_ellipticOrbits
 
-/-- **Total ramification through cusp counts and elliptic orders.** For a finite-index inclusion
-of cofinite groups, `R + s_Δ + ∑(1 - 1/m_Δ) = [Γ : Δ] * (s_Γ + ∑(1 - 1/m_Γ))`, where `R`
-is the ramification degree of the induced map of compactified surfaces. -/
+/-- *Total ramification through cusp counts and elliptic orders.* For a finite-index inclusion of
+cofinite groups,
+$`R + s_\Delta + \sum(1 - 1/m_\Delta) = [\Gamma : \Delta] \cdot (s_\Gamma + \sum(1 - 1/m_\Gamma))`,
+where $`R` is the ramification degree of the induced map of compactified surfaces. -/
 theorem ramificationDegree_eq_index_mul_cusps_add_elliptic_sub (h : Δ ≤ Γ) [Δ.IsFiniteRelIndex Γ]
     (hΓ : Γ.IsCofinite) :
     letI : DiscreteTopology Δ := DiscreteTopology.of_subset ‹DiscreteTopology Γ› h

@@ -9,6 +9,8 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.Poisson.Cayley
 import TauCeti.Analysis.Complex.UpperHalfPlane.Poisson.Uniqueness
 import Mathlib.MeasureTheory.Measure.Prokhorov
 
+set_option doc.verso true
+
 /-!
 # Weak convergence of finite circle measures from their Herglotz transforms
 

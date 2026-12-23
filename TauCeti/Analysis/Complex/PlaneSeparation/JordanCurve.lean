@@ -15,52 +15,57 @@ import Mathlib.Analysis.LocallyConvex.WithSeminorms
 import TauCeti.Analysis.Complex.ContinuousLog.Path
 import TauCeti.Topology.Bornology.Basic
 import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arcs do not separate the plane, and a Jordan curve does, bounding each complementary component
 
-Borsuk's criterion `TauCeti.mem_connectedComponentIn_of_hasContinuousLogOn` turns the continuous
-logarithm of the Borsuk map on a simple arc
-(`TauCeti.hasContinuousLogOn_sub_div_sub_range_of_injective_path`) into the classical fact that
-**a simple arc does not separate the plane**. Since a proper subcontinuum of a Jordan curve is a
+Borsuk's criterion {name}`TauCeti.mem_connectedComponentIn_of_hasContinuousLogOn` turns the
+continuous logarithm of the Borsuk map on a simple arc
+({name}`TauCeti.hasContinuousLogOn_sub_div_sub_range_of_injective_path`) into the classical fact
+that *a simple arc does not separate the plane*. Since a proper subcontinuum of a Jordan curve is a
 point or an arc, no such subcontinuum separates the plane either.
 
-This is what shows that a Jordan curve `C ⊆ ℂ` is **adherent to every component of its
-complement**, as soon as the complement has more than one component: given a point `q ∈ C` and
-`r > 0`, cut out of `C` a closed arc `S` whose complement in the curve lies in `ball q r`. Two
-points `x`, `y` in different components of `Cᶜ` lie in one component `D` of `Sᶜ`, so `D` must meet
-`C \ S ⊆ ball q r`; walking inside `D` from the component `E` of `Cᶜ` containing `x`, one meets
-the frontier of `E` in `C \ S`. Hence `E` comes within `r` of `q`. Thus the frontier of every
+This is what shows that a Jordan curve $`C \subseteq \mathbb{C}` is *adherent to every component of
+its complement*, as soon as the complement has more than one component: given a point $`q \in C` and
+$`r > 0`, cut out of $`C` a closed arc $`S` whose complement in the curve lies in
+$`\operatorname{ball}(q, r)`. Two points $`x`, $`y` in different components of $`C^c` lie in one
+component $`D` of $`S^c`, so $`D` must meet $`C \setminus S \subseteq \operatorname{ball}(q, r)`;
+walking inside $`D` from the component $`E` of $`C^c` containing $`x`, one meets the frontier of
+$`E` in $`C \setminus S`. Hence $`E` comes within $`r` of $`q`. Thus the frontier of every
 complementary component is the whole curve.
 
-That the complement has more than one component is the **Jordan separation theorem**: two points
-`p ≠ q` cut the curve into two closed arcs meeting exactly in `{p, q}`, a disconnected set, so by
-Janiszewski's second theorem `TauCeti.not_isPreconnected_compl_union_of_not_isPreconnected_inter`
-their union separates the plane. In particular the curve has an inside, a nonempty bounded
-complementary component. It also follows that an open set contained in the filled hull of a
-Jordan curve does not meet the curve: every point of the curve is adherent to the unbounded
-complementary component, which such an open set misses.
+That the complement has more than one component is the *Jordan separation theorem*: two points
+$`p \ne q` cut the curve into two closed arcs meeting exactly in $`\{p, q\}`, a disconnected set, so
+by Janiszewski's second theorem
+{name}`TauCeti.not_isPreconnected_compl_union_of_not_isPreconnected_inter` their union separates the
+plane. In particular the curve has an inside, a nonempty bounded complementary component. It also
+follows that an open set contained in the filled hull of a Jordan curve does not meet the curve:
+every point of the curve is adherent to the unbounded complementary component, which such an open
+set misses.
 
 ## Main results
 
-* `Path.isConnected_compl_range_of_injective` — the complement of a simple arc in the plane
+* {forward}`Path.isConnected_compl_range_of_injective` — the complement of a simple arc in the plane
   is connected.
-* `TauCeti.IsJordanCurve.isConnected_compl_of_ne` — the complement of a proper subcontinuum of a
-  Jordan curve in the plane is connected.
-* `TauCeti.IsJordanCurve.not_isPreconnected_compl` — **the Jordan separation theorem**: a Jordan
-  curve separates the plane.
-* `TauCeti.IsJordanCurve.nonempty_filledHull_sdiff` — a Jordan curve has a nonempty inside.
-* `TauCeti.IsJordanCurve.subset_closure_connectedComponentIn` — a Jordan curve lies in the closure
-  of each of its complementary components.
-* `TauCeti.IsJordanCurve.frontier_connectedComponentIn` — the frontier of each complementary
-  component is the whole curve.
-* `TauCeti.IsJordanCurve.disjoint_of_isOpen_of_subset_filledHull` — an open set contained in the
-  filled hull of a Jordan curve misses the curve.
+* {forward}`TauCeti.IsJordanCurve.isConnected_compl_of_ne` — the complement of a proper subcontinuum
+  of a Jordan curve in the plane is connected.
+* {forward}`TauCeti.IsJordanCurve.not_isPreconnected_compl` — *the Jordan separation theorem*: a
+  Jordan curve separates the plane.
+* {forward}`TauCeti.IsJordanCurve.nonempty_filledHull_sdiff` — a Jordan curve has a nonempty inside.
+* {forward}`TauCeti.IsJordanCurve.subset_closure_connectedComponentIn` — a Jordan curve lies in the
+  closure of each of its complementary components.
+* {forward}`TauCeti.IsJordanCurve.frontier_connectedComponentIn` — the frontier of each
+  complementary component is the whole curve.
+* {forward}`TauCeti.IsJordanCurve.disjoint_of_isOpen_of_subset_filledHull` — an open set contained
+  in the filled hull of a Jordan curve misses the curve.
 
 ## References
 
-* J. R. Munkres, *Topology*, §61–63.
-* S. Janiszewski, *Sur les coupures du plan faites par les continus*, Prace Mat.-Fiz. **26**
+* J. R. Munkres, _Topology_, §61–63.
+* S. Janiszewski, _Sur les coupures du plan faites par les continus_, Prace Mat.-Fiz. *26*
   (1913).
 -/
 
@@ -70,8 +75,8 @@ namespace TauCeti
 
 open Metric Set
 
-/-- **A simple arc does not separate the plane.** The complement of the range of an injective
-path in `ℂ` is connected. -/
+/-- *A simple arc does not separate the plane.* The complement of the range of an injective
+path in $`\mathbb{C}` is connected. -/
 theorem _root_.Path.isConnected_compl_range_of_injective {p q : ℂ} (γ : Path p q)
     (hγ : Function.Injective γ) : IsConnected (range γ)ᶜ := by
   have hK : IsCompact (range γ) := isCompact_range γ.continuous
@@ -83,8 +88,9 @@ theorem _root_.Path.isConnected_compl_range_of_injective {p q : ℂ} (γ : Path 
       (hasContinuousLogOn_sub_div_sub_range_of_injective_path γ hγ ha hb),
     isPreconnected_connectedComponentIn⟩
 
-/-- **A proper subcontinuum of a Jordan curve does not separate the plane.** If `S` is a compact
-preconnected subset of a Jordan curve `C ⊆ ℂ` with `S ≠ C`, then `Sᶜ` is connected. -/
+/-- *A proper subcontinuum of a Jordan curve does not separate the plane.* If {lean}`S` is a compact
+preconnected subset of a Jordan curve $`C \subseteq \mathbb{C}` with $`S \ne C`, then $`S^c` is
+connected. -/
 theorem IsJordanCurve.isConnected_compl_of_ne {C S : Set ℂ} (h : IsJordanCurve C) (hSC : S ⊆ C)
     (hS : IsCompact S) (hpre : IsPreconnected S) (hSne : S ≠ C) : IsConnected Sᶜ := by
   -- such a subcontinuum is a point or a simple arc, and neither separates `ℂ`
@@ -95,7 +101,7 @@ theorem IsJordanCurve.isConnected_compl_of_ne {C S : Set ℂ} (h : IsJordanCurve
     exact Cardinal.one_lt_two
   · exact γ.isConnected_compl_range_of_injective hγ
 
-/-- **The Jordan separation theorem.** The complement of a Jordan curve in the plane is not
+/-- *The Jordan separation theorem.* The complement of a Jordan curve in the plane is not
 preconnected. -/
 theorem IsJordanCurve.not_isPreconnected_compl {C : Set ℂ} (h : IsJordanCurve C) :
     ¬ IsPreconnected Cᶜ := by
@@ -120,8 +126,9 @@ private theorem IsJordanCurve.exists_notMem_connectedComponentIn {C : Set ℂ} (
     (connectedComponentIn_subset _ _).antisymm fun y hy => hcon y hy
   exact h.not_isPreconnected_compl (hE ▸ isPreconnected_connectedComponentIn)
 
-/-- **A Jordan curve has an inside.** The filled hull of a Jordan curve `C ⊆ ℂ` minus `C` — the
-union of the bounded components of the complement of `C` — is nonempty. -/
+/-- *A Jordan curve has an inside.* The filled hull of a Jordan curve $`C \subseteq \mathbb{C}`
+minus {lean}`C` — the union of the bounded components of the complement of {lean}`C` — is nonempty.
+-/
 theorem IsJordanCurve.nonempty_filledHull_sdiff {C : Set ℂ} (h : IsJordanCurve C) :
     (filledHull C \ C).Nonempty := by
   obtain ⟨x, hx⟩ : Cᶜ.Nonempty := Set.ne_empty_iff_nonempty.mp fun hC =>
@@ -135,8 +142,9 @@ theorem IsJordanCurve.nonempty_filledHull_sdiff {C : Set ℂ} (h : IsJordanCurve
   · exact ⟨x, hxH, hx⟩
   · exact ⟨y, hyH, hy⟩
 
-/-- **A Jordan curve lies in the closure of each of its complementary components.** Every point of
-a Jordan curve `C ⊆ ℂ` is adherent to the component of `Cᶜ` containing any given `x ∉ C`. -/
+/-- *A Jordan curve lies in the closure of each of its complementary components.* Every point of a
+Jordan curve $`C \subseteq \mathbb{C}` is adherent to the component of $`C^c` containing any given
+$`x \notin C`. -/
 theorem IsJordanCurve.subset_closure_connectedComponentIn {C : Set ℂ} (h : IsJordanCurve C)
     {x : ℂ} (hx : x ∉ C) : C ⊆ closure (connectedComponentIn Cᶜ x) := by
   obtain ⟨y, hy, hxy⟩ := h.exists_notMem_connectedComponentIn x
@@ -171,8 +179,8 @@ theorem IsJordanCurve.subset_closure_connectedComponentIn {C : Set ℂ} (h : IsJ
   obtain ⟨u, huq, huE⟩ := _root_.mem_closure_iff.mp hwE _ isOpen_ball hwq
   exact ⟨u, huE, by rw [dist_comm]; exact huq⟩
 
-/-- **The frontier of a complementary component of a Jordan curve is the whole curve**: for
-`x ∉ C`, the component of `Cᶜ` containing `x` has frontier `C`. -/
+/-- *The frontier of a complementary component of a Jordan curve is the whole curve*: for
+$`x \notin C`, the component of $`C^c` containing {lean}`x` has frontier {lean}`C`. -/
 theorem IsJordanCurve.frontier_connectedComponentIn {C : Set ℂ} (h : IsJordanCurve C) {x : ℂ}
     (hx : x ∉ C) : frontier (connectedComponentIn Cᶜ x) = C := by
   have hEo : IsOpen (connectedComponentIn Cᶜ x) :=
@@ -183,8 +191,9 @@ theorem IsJordanCurve.frontier_connectedComponentIn {C : Set ℂ} (h : IsJordanC
   · rw [hEo.interior_eq]
     exact fun hqE => connectedComponentIn_subset _ _ hqE hq
 
-/-- **An open set in the filled hull of a Jordan curve misses the curve.** If `U` is open and
-contained in `filledHull C` for a Jordan curve `C ⊆ ℂ`, then `U` does not meet `C`. -/
+/-- *An open set in the filled hull of a Jordan curve misses the curve.* If {lean}`U` is open and
+contained in {lean}`filledHull C` for a Jordan curve $`C \subseteq \mathbb{C}`, then {lean}`U` does
+not meet {lean}`C`. -/
 theorem IsJordanCurve.disjoint_of_isOpen_of_subset_filledHull {C U : Set ℂ} (h : IsJordanCurve C)
     (hU : IsOpen U) (hUC : U ⊆ filledHull C) : Disjoint U C := by
   refine disjoint_left.mpr fun z hzU hzC => ?_

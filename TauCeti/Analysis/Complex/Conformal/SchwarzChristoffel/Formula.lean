@@ -13,73 +13,78 @@ import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.Complex.Conformal.Reflection.LogDeriv
 import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
 import TauCeti.Analysis.Contour.PolarPart.PartialFraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwarz--Christoffel formula from local polygonal boundary data
 
-A locally conformal map `f` of the upper half-plane satisfying the prescribed straight-side,
-corner and end boundary conditions, and an asymptotic condition at infinity, is completely
-determined, up to an affine map of the target, by the real **prevertices** `a i` and the
-**turning exponents** `e i`: it is `A * F + B`, where `F` is the normalized Schwarz--Christoffel
-primitive for `a` and `e`.
+A locally conformal map $`f` of the upper half-plane satisfying the prescribed straight-side, corner
+and end boundary conditions, and an asymptotic condition at infinity, is completely determined, up
+to an affine map of the target, by the real *prevertices* $`a(i)` and the *turning exponents*
+$`e(i)`: it is $`A \cdot F + B`, where $`F` is the normalized Schwarz--Christoffel primitive for
+$`a` and $`e`.
 
-Away from the prevertices, `f` extends continuously and injectively to the real axis with boundary
-values on an affine line, the nearby upper half-plane lying strictly to one side of it; that is,
-the boundary interval is carried into a side.  At a prevertex `a i` the polygon has either a finite
+Away from the prevertices, $`f` extends continuously and injectively to the real axis with boundary
+values on an affine line, the nearby upper half-plane lying strictly to one side of it; that is, the
+boundary interval is carried into a side. At a prevertex $`a(i)` the polygon has either a finite
 vertex or a vertex at infinity.
 
-* At a finite vertex, the image `f - f (a i)`, rotated and scaled by some `b ≠ 0`, lies inside the
-  sector of opening `(e i + 1) * π` and has boundary values on its two rays; that is, the two
-  sides meeting at the vertex `f (a i)` make the interior angle `(e i + 1) * π`.  The exponent
-  condition `e i ∈ Ioo (-1) 1` says that angle lies strictly between `0` and `2 * π`, so both
-  convex and reentrant vertices are allowed.
-* At a vertex at infinity of opening `β * π`, with `0 < β < 2`, the inverted map `b / (f - c)`
-  extends continuously and injectively across `a i` with value `0` there, fills the sector of
-  opening `β * π` above the axis, and has its other boundary values on the two bounding rays.
-  The two unbounded sides then lie on lines through `c`, and the turning exponent is
-  `e i = -β - 1 ∈ Ioo (-3) (-1)`.
-* At a vertex at infinity of opening `0`, between two parallel sides, the exponential
-  `exp ((f - c) / b)` extends continuously and injectively across `a i` with value `0` there,
+* At a finite vertex, the image $`f - f(a(i))`, rotated and scaled by some $`b \ne 0`, lies inside
+  the sector of opening $`(e(i) + 1) \cdot \pi` and has boundary values on its two rays; that is,
+  the two sides meeting at the vertex $`f(a(i))` make the interior angle $`(e(i) + 1) \cdot \pi`.
+  The exponent condition $`e(i) \in (-1, 1)` says that angle lies strictly between $`0` and
+  $`2 \cdot \pi`, so both convex and reentrant vertices are allowed.
+* At a vertex at infinity of opening $`\beta \cdot \pi`, with $`0 < \beta < 2`, the inverted map
+  $`b / (f - c)` extends continuously and injectively across $`a(i)` with value $`0` there, fills
+  the sector of opening $`\beta \cdot \pi` above the axis, and has its other boundary values on the
+  two bounding rays. The two unbounded sides then lie on lines through $`c`, and the turning
+  exponent is $`e(i) = -\beta - 1 \in (-3, -1)`.
+* At a vertex at infinity of opening $`0`, between two parallel sides, the exponential
+  $`\exp ((f - c) / b)` extends continuously and injectively across $`a(i)` with value $`0` there,
   with real boundary values and the nearby upper half-plane carried into the upper half-plane.
-  The turning exponent is then `e i = -1`.
-* At a vertex at infinity of opening `2 * π`, between two parallel sides pointing the same way,
-  `f` extends continuously and injectively to the closed upper half-disc about `a i` with `a i`
-  removed and tends to infinity at `a i`, and far out the image of the open upper half-disc is the
-  exterior of the closed half-strip `{0 ≤ re ((w - c) / b), 0 ≤ im ((w - c) / b) ≤ π}`.
-  The turning exponent is then `e i = -3`.
+  The turning exponent is then $`e(i) = -1`.
+* At a vertex at infinity of opening $`2 \cdot \pi`, between two parallel sides pointing the same
+  way, $`f` extends continuously and injectively to the closed upper half-disc about $`a(i)` with
+  $`a(i)` removed and tends to infinity at $`a(i)`, and far out the image of the open upper
+  half-disc is the exterior of the closed half-strip
+  $`\{0 \le \operatorname{re}((w - c) / b),\ 0 \le \operatorname{im}((w - c) / b) \le \pi\}`. The
+  turning exponent is then $`e(i) = -3`.
 
 With several prevertices of the last three kinds, this describes polygons with several vertices at
 infinity, such as strips.
 
-At infinity the condition is that `z * f''(z) / f'(z)` has a finite limit `L` as `z` tends to
-infinity in the upper half-plane.  The geometric conditions at infinity supply it, by
-`TauCeti.Analysis.Complex.Conformal.Reflection.Infinity`: if the point at infinity is carried into
-a side of the polygon then `L = -2`, and if it is carried to a vertex at infinity, between two
-unbounded sides spanning a sector of opening `β * π`, then `L = β - 1`.  In either case `L` is the
-sum of the turning exponents.
+At infinity the condition is that $`z \cdot f''(z) / f'(z)` has a finite limit $`L` as $`z` tends to
+infinity in the upper half-plane. The geometric conditions at infinity supply it, by
+{module}`TauCeti.Analysis.Complex.Conformal.Reflection.Infinity`: if the point at infinity is
+carried into a side of the polygon then $`L = -2`, and if it is carried to a vertex at infinity,
+between two unbounded sides spanning a sector of opening $`\beta \cdot \pi`, then $`L = \beta - 1`.
+In either case $`L` is the sum of the turning exponents.
 
-These are local conditions; they do not assert global injectivity or surjectivity onto a
-polygon.  Under these conditions, the proof runs the classical argument: the pre-Schwarzian
-derivative `f'' / f'` continues by Schwarz reflection across every boundary side to a
-conjugation-symmetric function holomorphic off the prevertices, a straightened corner, a power
-coordinate at a vertex at infinity, the logarithm at a parallel-sided end, or comparison with a
-model map at an end of opening `2 * π` gives it the residue `e i` at `a i`, the condition at
-infinity makes it decay there, so partial fractions identify it with `∑ i, e i / (z - a i)`, and
-integrating that differential equation recovers `f`.
+These are local conditions; they do not assert global injectivity or surjectivity onto a polygon.
+Under these conditions, the proof runs the classical argument: the pre-Schwarzian derivative
+$`f'' / f'` continues by Schwarz reflection across every boundary side to a conjugation-symmetric
+function holomorphic off the prevertices, a straightened corner, a power coordinate at a vertex at
+infinity, the logarithm at a parallel-sided end, or comparison with a model map at an end of opening
+$`2 \cdot \pi` gives it the residue $`e(i)` at $`a(i)`, the condition at infinity makes it decay
+there, so partial fractions identify it with $`\sum_i e(i) / (z - a(i))`, and integrating that
+differential equation recovers $`f`.
 
 ## Main results
 
-* `TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_boundary` -- a locally
-  conformal map of the upper half-plane satisfying the prescribed local side, corner and end
-  conditions, with `z * f''(z) / f'(z)` convergent at infinity, is an affine image of the
-  Schwarz--Christoffel primitive for `a` and `e`.
-* `TauCeti.exponent_sum_eq_of_logDeriv_deriv_eqOn` -- if the pre-Schwarzian derivative of such a
-  map is `∑ i, e i / (z - a i)`, then `∑ i, e i` is the limit of `z * f''(z) / f'(z)` at infinity.
+* {forward}`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_boundary` -- a
+  locally conformal map of the upper half-plane satisfying the prescribed local side, corner and end
+  conditions, with $`z \cdot f''(z) / f'(z)` convergent at infinity, is an affine image of the
+  Schwarz--Christoffel primitive for $`a` and $`e`.
+* {forward}`TauCeti.exponent_sum_eq_of_logDeriv_deriv_eqOn` -- if the pre-Schwarzian derivative of
+  such a map is $`\sum_i e(i) / (z - a(i))`, then $`\sum_i e(i)` is the limit of
+  $`z \cdot f''(z) / f'(z)` at infinity.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -88,15 +93,15 @@ open Bornology Complex Filter Set Topology UpperHalfPlane
 
 namespace TauCeti
 
-/-- **The exponent sum is the limit at infinity.**  Let `f` have pre-Schwarzian derivative
-`f'' / f' = ∑ i, e i / (z - a i)` on the upper half-plane, where the poles `a i` and coefficients
-`e i` may be complex, and suppose that `z * f''(z) / f'(z) → L` as `z` tends to infinity in the
-upper half-plane.  Then `∑ i, e i = L`.
+/-- *The exponent sum is the limit at infinity.* Let {lean}`f` have pre-Schwarzian derivative
+$`f'' / f' = \sum_i e(i) / (z - a(i))` on the upper half-plane, where the poles $`a(i)` and
+coefficients $`e(i)` may be complex, and suppose that $`z \cdot f''(z) / f'(z) \to L` as $`z` tends
+to infinity in the upper half-plane. Then {lean}`∑ i, e i = L`.
 
-When the point at infinity is carried into a side of a polygon, `L = -2`
-(`TauCeti.tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_neg_inv`); for the turning
-exponents `e i = α i / π - 1` of a polygon with interior angles `α i`, this is the angle sum
-`∑ i, α i = (n - 2) * π`. -/
+When the point at infinity is carried into a side of a polygon, $`L = -2`
+({name (scope := "TauCeti.Analysis.Complex.Conformal.Reflection.Infinity")}`TauCeti.tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_neg_inv`);
+for the turning exponents $`e i = \alpha i / \pi - 1` of a polygon with interior angles $`\alpha i`,
+this is the angle sum $`\sum_i \alpha(i) = (n - 2) \cdot \pi`. -/
 theorem exponent_sum_eq_of_logDeriv_deriv_eqOn
     {ι : Type*} [Fintype ι] (a e : ι → ℂ) {f : ℂ → ℂ} {L : ℂ}
     (hpre : EqOn (logDeriv (deriv f))
@@ -109,31 +114,33 @@ theorem exponent_sum_eq_of_logDeriv_deriv_eqOn
     rw [eventuallyEq_inf_principal_iff]
     exact Eventually.of_forall fun z hz => by rw [hpre hz])
 
-/-- **The Schwarz--Christoffel formula.**  Let `f` be holomorphic with nonvanishing derivative on
-the upper half-plane.  Assume that away from the distinct real prevertices `a i` its boundary
-values run along affine lines with the upper half-plane on one side, and that each `a i` is
+/-- *The Schwarz--Christoffel formula.* Let {lean}`f` be holomorphic with nonvanishing derivative on
+the upper half-plane. Assume that away from the distinct real prevertices $`a(i)` its boundary
+values run along affine lines with the upper half-plane on one side, and that each $`a(i)` is
 carried to a vertex of one of four kinds:
-* a finite vertex: `f` opens the sector of angle `(e i + 1) * π` at `f (a i)`, with boundary values
-  on the two bounding rays, where `-1 < e i < 1`;
-* a vertex at infinity of opening `β * π` with `0 < β < 2`, where `e i = -β - 1`: the inverted map
-  `b / (f - c)` extends across `a i` with value `0`, opens the sector of angle `β * π` there, and
-  has its other boundary values on the two bounding rays;
-* a vertex at infinity between two parallel sides, where `e i = -1`: the exponential
-  `exp ((f - c) / b)` extends across `a i` with value `0`, injectively, with real boundary values
-  and upper half-plane values above the axis;
-* a vertex at infinity of opening `2 * π`, where `e i = -3`: `f` is continuous and injective on
-  the closed upper half-disc about `a i` with `a i` removed, tends to infinity at `a i`, and far
-  out the image of the open upper half-disc is the exterior of the closed half-strip
-  `{0 ≤ re ((w - c) / b), 0 ≤ im ((w - c) / b) ≤ π}`.
+* a finite vertex: {lean}`f` opens the sector of angle $`(e(i) + 1) \cdot \pi` at $`f(a(i))`, with
+  boundary values on the two bounding rays, where $`-1 < e(i) < 1`;
+* a vertex at infinity of opening $`\beta \cdot \pi` with $`0 < \beta < 2`, where
+  $`e i = -\beta - 1`: the inverted map $`b / (f - c)` extends across $`a(i)` with value $`0`, opens
+  the sector of angle $`\beta \cdot \pi` there, and has its other boundary values on the two
+  bounding rays;
+* a vertex at infinity between two parallel sides, where $`e(i) = -1`: the exponential
+  $`\exp ((f - c) / b)` extends across $`a(i)` with value $`0`, injectively, with real boundary
+  values and upper half-plane values above the axis;
+* a vertex at infinity of opening $`2 \cdot \pi`, where $`e(i) = -3`: {lean}`f` is continuous and
+  injective on the closed upper half-disc about $`a(i)` with $`a(i)` removed, tends to infinity at
+  $`a(i)`, and far out the image of the open upper half-disc is the exterior of the closed
+  half-strip
+  $`\{0 \le \operatorname{re}((w - c) / b),\ 0 \le \operatorname{im}((w - c) / b) \le \pi\}`.
 
-Assume finally that `z * f''(z) / f'(z)` has a finite limit as `z` tends to infinity in the upper
-half-plane.  Then throughout the upper half-plane
+Assume finally that $`z \cdot f''(z) / f'(z)` has a finite limit as $`z` tends to infinity in the
+upper half-plane. Then throughout the upper half-plane
 
-`f z = (f'(z₀) / integrand(z₀)) * F z + f z₀`,
+$`f(z) = (f'(z_0) / \operatorname{integrand}(z_0)) \cdot F(z) + f(z_0)`,
 
-where `F` is the normalized Schwarz--Christoffel primitive for the data `a` and `e`.  So `f` is an
-affine image of `F`, and the two constants are read off from the value and derivative of `f` at
-the normalization point `z₀`. -/
+where $`F` is the normalized Schwarz--Christoffel primitive for the data {lean}`a` and {lean}`e`. So
+{lean}`f` is an affine image of $`F`, and the two constants are read off from the value and
+derivative of {lean}`f` at the normalization point {lean}`z₀`. -/
 theorem eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_boundary
     {ι : Type*} [Fintype ι] (a e : ι → ℝ) (ha : Function.Injective a)
     (z₀ : UpperHalfPlane) {f : ℂ → ℂ}

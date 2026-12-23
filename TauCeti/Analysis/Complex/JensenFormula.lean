@@ -14,74 +14,81 @@ import TauCeti.MeasureTheory.Integral.Circle.Average
 import TauCeti.MeasureTheory.Integral.PolarCoord
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jensen's inequality at a zero of the centre, and relative zero counts
 
-Mathlib's `AnalyticOnNhd.sum_divisor_le` bounds the number of zeros of `f` in `closedBall c r` by
-`log (M / ‖f c‖) / log (R / r)` when `f` is analytic on `closedBall c R`, bounded by `M ≥ 1` on
-`sphere c R`, and nonzero at the centre. This file removes the last hypothesis: if `f` vanishes to
-finite order `m` at `c`, with trailing coefficient `a = meromorphicTrailingCoeffAt f c`, then the
-number of zeros in `closedBall c r` is at most `m + (log (M / ‖a‖) - m log R) / log (R / r)`.
-For `m = 0` the trailing coefficient is `f c` and this is Mathlib's bound.
+Mathlib's {name}`AnalyticOnNhd.sum_divisor_le` bounds the number of zeros of $`f` in
+$`\operatorname{closedBall}(c, r)` by $`\log (M / \|f c\|) / \log (R / r)` when $`f` is analytic on
+$`\operatorname{closedBall}(c, R)`, bounded by $`M \ge 1` on $`\operatorname{sphere}(c, R)`, and
+nonzero at the centre. This file removes the last hypothesis: if $`f` vanishes to finite order $`m`
+at $`c`, with trailing coefficient $`a = \operatorname{meromorphicTrailingCoeffAt}(f, c)`, then the
+number of zeros in $`\operatorname{closedBall}(c, r)` is at most
+$`m + (\log (M / \|a\|) - m \log R) / \log (R / r)`. For $`m = 0` the trailing coefficient is
+$`f(c)` and this is Mathlib's bound.
 
-At a centre where `f` does not vanish, the file also counts zeros under a bound
-`‖f w‖ ≤ M ‖f z₀‖` on `sphere z₀ R` relative to the value at the centre. The hypothesis `1 ≤ M`
-of Mathlib's bound is then automatic, by the maximum modulus principle
-(`DiffContOnCl.one_le_of_forall_mem_sphere_norm_le_mul`).
+At a centre where $`f` does not vanish, the file also counts zeros under a bound
+$`\|f w\| \le M \|f z_0\|` on $`\operatorname{sphere}(z_0, R)` relative to the value at the centre.
+The hypothesis $`1 \le M` of Mathlib's bound is then automatic, by the maximum modulus principle
+({name}`DiffContOnCl.one_le_of_forall_mem_sphere_norm_le_mul`).
 
-The value `‖a‖` cannot simply replace `‖f c‖` in Mathlib's bound: for `f z = z`, `c = 0`,
-`r = 1/4`, `R = 1/2` and `M = 1` there is one zero in `closedBall 0 (1/4)` while
-`log (M / ‖a‖) / log (R / r) = 0`. Here the bound is `1 + log 2 / log 2 = 2`.
+The value $`\|a\|` cannot simply replace $`\|f c\|` in Mathlib's bound: for $`f(z) = z`, $`c = 0`,
+$`r = 1/4`, $`R = 1/2` and $`M = 1` there is one zero in $`\operatorname{closedBall}(0, 1/4)` while
+$`\log (M / \|a\|) / \log (R / r) = 0`. Here the bound is $`1 + \log 2 / \log 2 = 2`.
 
-When `f` is holomorphic and zero-free on a closed disc, the mean value property of Jensen's
-formula replaces the circle average of `log ‖f‖` by `log ‖f c‖`, so the boundary `L¹` norm of
-`log ‖f‖` is determined by the mean of `log⁺ ‖f‖`.
+When $`f` is holomorphic and zero-free on a closed disc, the mean value property of Jensen's formula
+replaces the circle average of $`\log \|f\|` by $`\log \|f c\|`, so the boundary $`L^1` norm of
+$`\log \|f\|` is determined by the mean of $`\log^+ \|f\|`.
 
-Exponentiating the sub-mean-value inequality for `log ‖f‖` with Jensen's inequality for `exp`
-gives the sub-mean-value inequality for `‖f‖ ^ p`, for every `p ≥ 0`, on circles and, after
-polar integration, on discs. For `p < 1` this does not follow from the mean value property of `f`
+Exponentiating the sub-mean-value inequality for $`\log \|f\|` with Jensen's inequality for $`\exp`
+gives the sub-mean-value inequality for $`\|f\|^p`, for every $`p \ge 0`, on circles and, after
+polar integration, on discs. For $`p < 1` this does not follow from the mean value property of $`f`
 and Hölder's inequality.
 
 ## Main results
 
-* `AnalyticOnNhd.sum_divisor_le_analyticOrderNatAt_add` — Jensen's bound for the number of zeros
-  of `f` in a disc about a point where `f` has finite order.
-* `AnalyticOnNhd.sum_divisor_le_log_div_log`: at most `log M / log (R / r)` zeros in
-  `closedBall z₀ r` under a relative bound `‖f w‖ ≤ M ‖f z₀‖` on `sphere z₀ R`, with
-  `f z₀ ≠ 0`.
-* `AnalyticOnNhd.sum_divisor_le_log_div_log_of_closedBall_subset`: the same count for any closed
-  disc contained in `closedBall z₀ r`, not necessarily centred at `z₀`.
-* `AnalyticOnNhd.sum_divisor_half_le`: at most `log M / log 2` zeros in `closedBall z₀ (R / 2)`
-  under the same bound.
-* `AnalyticOnNhd.le_circleAverage_log_norm`: Jensen's inequality from below, the circle average of
-  `log ‖f‖` is at least `k * log r + log ‖τ‖`, where `k` is the order of `f` at the centre and `τ`
-  its trailing coefficient there.
-* `AnalyticOnNhd.log_norm_le_circleAverage_log_norm`: sub-mean-value inequality
-  `Real.log ‖f c‖ ≤ circleAverage (fun z ↦ Real.log ‖f z‖) c r` when `f` is analytic near
-  `closedBall c |r|` and `f c ≠ 0` (the order-zero case, valid also at `r = 0`).
-* `AnalyticOnNhd.exists_forall_le_circleAverage_log_norm`: for `f` analytic on `ball c R` and
-  `s > 0`, a uniform lower bound for these averages on the circles with radii in `[s, R)`.
-* `AnalyticOnNhd.circleAverage_abs_log_norm_of_ne_zero`: for `f` holomorphic and zero-free on a
-  closed disc about `c`, the circle average of `|log ‖f‖|` is twice that of `log⁺ ‖f‖` minus
-  `log ‖f c‖`.
-* `AnalyticOnNhd.norm_rpow_le_circleAverage`: for `0 ≤ p`, `‖f c‖ ^ p` is at most the circle
-  average of `‖f‖ ^ p`, by Jensen's inequality for `exp` applied to the sub-mean-value inequality
-  for `log ‖f‖`.
-* `AnalyticOnNhd.norm_rpow_le_setAverage_ball`: the same sub-mean-value inequality for the average
-  of `‖f‖ ^ p` over a disc, by polar integration.
+* {forward}`AnalyticOnNhd.sum_divisor_le_analyticOrderNatAt_add` — Jensen's bound for the number of
+  zeros of $`f` in a disc about a point where $`f` has finite order.
+* {forward}`AnalyticOnNhd.sum_divisor_le_log_div_log`: at most $`\log M / \log (R / r)` zeros in
+  $`\operatorname{closedBall}(z_0, r)` under a relative bound $`\|f w\| \le M \|f z_0\|` on
+  $`\operatorname{sphere}(z_0, R)`, with $`f z_0 \ne 0`.
+* {forward}`AnalyticOnNhd.sum_divisor_le_log_div_log_of_closedBall_subset`: the same count for any
+  closed disc contained in $`\operatorname{closedBall}(z_0, r)`, not necessarily centred at $`z_0`.
+* {forward}`AnalyticOnNhd.sum_divisor_half_le`: at most $`\log M / \log 2` zeros in
+  $`\operatorname{closedBall}(z_0, R / 2)` under the same bound.
+* {forward}`AnalyticOnNhd.le_circleAverage_log_norm`: Jensen's inequality from below, the circle
+  average of $`\log \|f\|` is at least $`k \cdot \log r + \log \|\tau\|`, where $`k` is the order of
+  $`f` at the centre and $`\tau` its trailing coefficient there.
+* {forward}`AnalyticOnNhd.log_norm_le_circleAverage_log_norm`: sub-mean-value inequality
+  $`\log \|f(c)\| \le \operatorname{circleAverage}(z \mapsto \log \|f(z)\|, c, r)` when $`f` is
+  analytic near $`\operatorname{closedBall}(c, |r|)` and $`f c \ne 0` (the order-zero case, valid
+  also at $`r = 0`).
+* {forward}`AnalyticOnNhd.exists_forall_le_circleAverage_log_norm`: for $`f` analytic on
+  $`\operatorname{ball}(c, R)` and $`s > 0`, a uniform lower bound for these averages on the circles
+  with radii in $`[s, R)`.
+* {forward}`AnalyticOnNhd.circleAverage_abs_log_norm_of_ne_zero`: for $`f` holomorphic and zero-free
+  on a closed disc about $`c`, the circle average of $`|\log \|f\||` is twice that of
+  $`\log^+ \|f\|` minus $`\log \|f c\|`.
+* {forward}`AnalyticOnNhd.norm_rpow_le_circleAverage`: for $`0 \le p`, $`\|f c\|^p` is at most the
+  circle average of $`\|f\|^p`, by Jensen's inequality for $`\exp` applied to the sub-mean-value
+  inequality for $`\log \|f\|`.
+* {forward}`AnalyticOnNhd.norm_rpow_le_setAverage_ball`: the same sub-mean-value inequality for the
+  average of $`\|f\|^p` over a disc, by polar integration.
 
 ## Implementation notes
 
 The termwise comparison of the two discs adapts the proof of Mathlib's
-`AnalyticOnNhd.sum_divisor_le` by Stefan Kebekus. The centre, whose term in Jensen's sum vanishes,
-is kept separately with its order `m` and trailing coefficient instead of being excluded by
-`f c ≠ 0`.
+{name}`AnalyticOnNhd.sum_divisor_le` by Stefan Kebekus. The centre, whose term in Jensen's sum
+vanishes, is kept separately with its order $`m` and trailing coefficient instead of being excluded
+by $`f c \ne 0`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., GTM 74, §11.
-* E. C. Titchmarsh, *The Theory of Functions*, 2nd ed., §3.61.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., GTM 74, §11.
+* E. C. Titchmarsh, _The Theory of Functions_, 2nd ed., §3.61.
 -/
 
 public section
@@ -90,10 +97,10 @@ open Metric MeromorphicOn Real
 
 variable {c : ℂ} {r R : ℝ} {f : ℂ → ℂ}
 
-/-- Termwise comparison behind Jensen's bound: a zero `u ≠ c` of `f` in `closedBall c r`
-contributes at least `log (R / r)` to the sum in Jensen's formula on `closedBall c R`, other
-points of `closedBall c R` contribute nonnegatively, and the centre, whose term in that sum
-vanishes, is accounted for separately. -/
+/-- Termwise comparison behind Jensen's bound: a zero $`u \ne c` of {lean}`f` in
+{lean}`closedBall c r` contributes at least {lean}`log (R / r)` to the sum in Jensen's formula on
+{lean}`closedBall c R`, other points of {lean}`closedBall c R` contribute nonnegatively, and the
+centre, whose term in that sum vanishes, is accounted for separately. -/
 private lemma divisor_mul_log_le (hr : 0 < r) (hrR : r < R)
     (hf : AnalyticOnNhd ℂ f (closedBall c R)) (u : ℂ) :
     (divisor f (closedBall c r) u : ℝ) * log (R / r) ≤
@@ -123,9 +130,9 @@ private lemma divisor_mul_log_le (hr : 0 < r) (hrR : r < R)
     simp [Function.locallyFinsuppWithin.apply_eq_zero_of_notMem _ hur,
       Function.locallyFinsuppWithin.apply_eq_zero_of_notMem _ huR]
 
-/-- The sum of `divisor_mul_log_le` over all points: the number of zeros in `closedBall c r`,
-times `log (R / r)`, is at most the zero sum of Jensen's formula on `closedBall c R` plus
-`m log (R / r)`, where `m` is the order at the centre. -/
+/-- The sum of {name}`divisor_mul_log_le` over all points: the number of zeros in
+{lean}`closedBall c r`, times {lean}`log (R / r)`, is at most the zero sum of Jensen's formula on
+{lean}`closedBall c R` plus $`m \log (R / r)`, where $`m` is the order at the centre. -/
 private lemma sum_divisor_mul_log_le (hr : 0 < r) (hrR : r < R)
     (hf : AnalyticOnNhd ℂ f (closedBall c R)) :
     ((∑ᶠ u, divisor f (closedBall c r) u : ℤ) : ℝ) * log (R / r) ≤
@@ -149,14 +156,14 @@ private lemma sum_divisor_mul_log_le (hr : 0 < r) (hrR : r < R)
     ((Function.support_add _ _).trans (Set.union_subset_union (hmul _) hite)))
     fun u ↦ divisor_mul_log_le hr hrR hf u
 
-/-- **Jensen's bound at a zero of the centre.** Let `f` be analytic on `closedBall c R`, bounded
-by `M ≥ 1` on `sphere c R`, and of finite order `m` at `c` with trailing coefficient `a`. Then for
-`0 < r < R` the number of zeros of `f` in `closedBall c r`, counted with multiplicity, is at most
-`m + (log (M / ‖a‖) - m log R) / log (R / r)`.
+/-- *Jensen's bound at a zero of the centre.* Let {lean}`f` be analytic on {lean}`closedBall c R`,
+bounded by $`M \ge 1` on {lean}`sphere c R`, and of finite order $`m` at {lean}`c` with trailing
+coefficient $`a`. Then for $`0 < r < R` the number of zeros of {lean}`f` in {lean}`closedBall c r`,
+counted with multiplicity, is at most $`m + (\log (M / \|a\|) - m \log R) / \log (R / r)`.
 
-This follows from Jensen's formula `MeromorphicOn.circleAverage_log_norm`, in which the centre
-contributes `m log R + log ‖a‖` and every other zero of the smaller disc at least
-`log (R / r)`. -/
+This follows from Jensen's formula {name}`MeromorphicOn.circleAverage_log_norm`, in which the centre
+contributes $`m \log R + \log \|a\|` and every other zero of the smaller disc at least
+{lean}`log (R / r)`. -/
 theorem AnalyticOnNhd.sum_divisor_le_analyticOrderNatAt_add {M : ℝ}
     (hr : 0 < r) (hrR : r < R) (hM : 1 ≤ M) (hf : AnalyticOnNhd ℂ f (closedBall c R))
     (hfc : analyticOrderAt f c ≠ ⊤) (hbound : ∀ z ∈ sphere c R, ‖f z‖ ≤ M) :
@@ -191,9 +198,10 @@ open Set
 
 variable {z₀ : ℂ}
 
-/-- **Jensen's count with a relative bound.** Let `f` be analytic on `closedBall z₀ R` with
-`0 < r < R`, `f z₀ ≠ 0` and `‖f w‖ ≤ M ‖f z₀‖` on `sphere z₀ R`. Then the number of zeros of `f`
-in `closedBall z₀ r`, counted with multiplicity, is at most `log M / log (R / r)`. -/
+/-- *Jensen's count with a relative bound.* Let {lean}`f` be analytic on {lean}`closedBall z₀ R`
+with $`0 < r < R`, {lean}`f z₀ ≠ 0` and $`\|f w\| \le M \|f z_0\|` on {lean}`sphere z₀ R`. Then the
+number of zeros of {lean}`f` in {lean}`closedBall z₀ r`, counted with multiplicity, is at most
+$`\log M / \log (R / r)`. -/
 theorem sum_divisor_le_log_div_log (hf : AnalyticOnNhd ℂ f (closedBall z₀ R))
     (hr : 0 < r) (hrR : r < R) (hz₀ : f z₀ ≠ 0) {M : ℝ}
     (hM : ∀ w ∈ sphere z₀ R, ‖f w‖ ≤ M * ‖f z₀‖) :
@@ -212,10 +220,10 @@ theorem sum_divisor_le_log_div_log (hf : AnalyticOnNhd ℂ f (closedBall z₀ R)
   rwa [abs_of_pos hr, divisor_const_smul hc, Pi.smul_apply, smul_eq_mul,
     inv_mul_cancel₀ hz₀, norm_one, div_one] at this
 
-/-- **Jensen's count on an off-centre disc.** Let `f` be analytic on `closedBall z₀ R` with
-`0 < r < R`, `f z₀ ≠ 0` and `‖f w‖ ≤ M ‖f z₀‖` on `sphere z₀ R`. Then every closed disc
-`closedBall s t` inside `closedBall z₀ r` contains at most `log M / log (R / r)` zeros of `f`,
-counted with multiplicity. -/
+/-- *Jensen's count on an off-centre disc.* Let {lean}`f` be analytic on {lean}`closedBall z₀ R`
+with $`0 < r < R`, {lean}`f z₀ ≠ 0` and $`\|f w\| \le M \|f z_0\|` on {lean}`sphere z₀ R`. Then
+every closed disc {lean}`closedBall s t` inside {lean}`closedBall z₀ r` contains at most
+$`\log M / \log (R / r)` zeros of {lean}`f`, counted with multiplicity. -/
 theorem sum_divisor_le_log_div_log_of_closedBall_subset
     (hf : AnalyticOnNhd ℂ f (closedBall z₀ R)) (hr : 0 < r) (hrR : r < R) (hz₀ : f z₀ ≠ 0)
     {M : ℝ} (hM : ∀ w ∈ sphere z₀ R, ‖f w‖ ≤ M * ‖f z₀‖) {s : ℂ} {t : ℝ}
@@ -236,27 +244,30 @@ theorem sum_divisor_le_log_div_log_of_closedBall_subset
     · exact le_rfl
   exact (Int.cast_le.mpr hle).trans (hf.sum_divisor_le_log_div_log hr hrR hz₀ hM)
 
-/-- **Jensen's count in the classical normalization.** Let `f` be analytic on `closedBall z₀ R`
-with `0 < R`, `f z₀ ≠ 0` and `‖f w‖ ≤ M ‖f z₀‖` on `sphere z₀ R`. Then `f` has at most
-`log M / log 2` zeros in `closedBall z₀ (R / 2)`, counted with multiplicity. -/
+/-- *Jensen's count in the classical normalization.* Let {lean}`f` be analytic on
+{lean}`closedBall z₀ R` with $`0 < R`, {lean}`f z₀ ≠ 0` and $`\|f w\| \le M \|f z_0\|` on
+{lean}`sphere z₀ R`. Then {lean}`f` has at most $`\log M / \log 2` zeros in
+{lean}`closedBall z₀ (R / 2)`, counted with multiplicity. -/
 theorem sum_divisor_half_le (hf : AnalyticOnNhd ℂ f (closedBall z₀ R))
     (hR : 0 < R) (hz₀ : f z₀ ≠ 0) {M : ℝ} (hM : ∀ w ∈ sphere z₀ R, ‖f w‖ ≤ M * ‖f z₀‖) :
     ((∑ᶠ ρ, divisor f (closedBall z₀ (R / 2)) ρ : ℤ) : ℝ) ≤ Real.log M / Real.log 2 := by
   have := hf.sum_divisor_le_log_div_log (r := R / 2) (by linarith) (by linarith) hz₀ hM
   rwa [div_div_cancel₀ hR.ne'] at this
 
-/-- **Jensen's inequality from below.** If `f` is analytic on the closed disc of radius `|r|`
-about `c`, with `r ≠ 0`, the circle average of `log ‖f‖` is at least `k * log r + log ‖τ‖`, where
-`k` is the order of `f` at `c` and `τ` its trailing coefficient there.
+/-- *Jensen's inequality from below.* If {lean}`f` is analytic on the closed disc of radius $`|r|`
+about {lean}`c`, with $`r \ne 0`, the circle average of $`\log \|f\|` is at least
+$`k \cdot \log r + \log \|\tau\|`, where $`k` is the order of {lean}`f` at {lean}`c` and $`\tau` its
+trailing coefficient there.
 
-This is Jensen's formula `MeromorphicOn.circleAverage_log_norm` with the contributions of the zeros
-other than `c` dropped, each of which is nonnegative.
+This is Jensen's formula {name}`MeromorphicOn.circleAverage_log_norm` with the contributions of the
+zeros other than {lean}`c` dropped, each of which is nonnegative.
 
-Two conventions are in force. The radius `r` may be negative, and then `Real.log r = Real.log |r|`,
-which matches the circle of radius `|r|` that the average is taken over. If `f` vanishes
-identically near `c`, then `analyticOrderNatAt f c = 0` by convention and the trailing coefficient
-is `0`, so the inequality reads `0 ≤ 0` through `Real.log 0 = 0` rather than the mathematical
-`-∞ ≤ -∞`. -/
+Two conventions are in force. The radius {lean}`r` may be negative, and then
+{lean}`Real.log r = Real.log |r|`, which matches the circle of radius $`|r|` that the average is
+taken over. If {lean}`f` vanishes identically near {lean}`c`, then
+{lean}`analyticOrderNatAt f c = 0` by convention and the trailing coefficient is $`0`, so the
+inequality reads $`0 \le 0` through {lean}`Real.log 0 = 0` rather than the mathematical
+$`-\infty \le -\infty`. -/
 theorem le_circleAverage_log_norm (hf : AnalyticOnNhd ℂ f (closedBall c |r|)) (hr : r ≠ 0) :
     analyticOrderNatAt f c * Real.log r + Real.log ‖meromorphicTrailingCoeffAt f c‖ ≤
       circleAverage (fun z ↦ Real.log ‖f z‖) c r := by
@@ -275,9 +286,9 @@ theorem le_circleAverage_log_norm (hf : AnalyticOnNhd ℂ f (closedBall c |r|)) 
     · simp [hu]
   linarith
 
-/-- **Sub-mean-value inequality for `log ‖f‖`** (Jensen's inequality at a nonvanishing centre).
-If `f` is analytic on a neighbourhood of `closedBall c |r|` and `f c ≠ 0`, then
-`Real.log ‖f c‖ ≤ circleAverage (fun z ↦ Real.log ‖f z‖) c r`. -/
+/-- *Sub-mean-value inequality for $`\log \|f\|`* (Jensen's inequality at a nonvanishing centre).
+If {lean}`f` is analytic on a neighbourhood of {lean}`closedBall c |r|` and {lean}`f c ≠ 0`, then
+{lean}`Real.log ‖f c‖ ≤ circleAverage (fun z ↦ Real.log ‖f z‖) c r`. -/
 theorem log_norm_le_circleAverage_log_norm (hf : AnalyticOnNhd ℂ f (closedBall c |r|))
     (hfc : f c ≠ 0) :
     Real.log ‖f c‖ ≤ circleAverage (fun z ↦ Real.log ‖f z‖) c r := by
@@ -290,8 +301,9 @@ theorem log_norm_le_circleAverage_log_norm (hf : AnalyticOnNhd ℂ f (closedBall
       (hf c (mem_closedBall_self (abs_nonneg r))).meromorphicTrailingCoeffAt_of_ne_zero hfc
     simpa [hord, htrail] using hf.le_circleAverage_log_norm hr
 
-/-- By Jensen's inequality, the circle averages of `log ‖f‖` of a function analytic on `ball c R`
-are bounded below on the circles about `c` with radii in `[s, R)`, for any `s > 0`. -/
+/-- By Jensen's inequality, the circle averages of $`\log \|f\|` of a function analytic on
+{lean}`ball c R` are bounded below on the circles about {lean}`c` with radii in $`[s, R)`, for any
+$`s > 0`. -/
 theorem exists_forall_le_circleAverage_log_norm (hf : AnalyticOnNhd ℂ f (ball c R)) {s : ℝ}
     (hs : 0 < s) : ∃ L, ∀ r ∈ Ico s R, L ≤ circleAverage (fun z ↦ Real.log ‖f z‖) c r := by
   refine ⟨analyticOrderNatAt f c * Real.log s + Real.log ‖meromorphicTrailingCoeffAt f c‖,
@@ -301,10 +313,11 @@ theorem exists_forall_le_circleAverage_log_norm (hf : AnalyticOnNhd ℂ f (ball 
   · rw [abs_of_pos (hs.trans_le hr.1)]
     exact closedBall_subset_ball hr.2
 
-/-- If `f` is holomorphic and zero-free on the closed disc of radius `|r|` about `c`, then the
-circle average of `|log ‖f‖|` is twice the circle average of `log⁺ ‖f‖` minus `log ‖f c‖`. In
-particular, if `‖f c‖ = 1`, then the circle average of `|log ‖f‖|` is twice that of `log⁺ ‖f‖`:
-the positive and negative parts of `log ‖f‖` have the same mean. -/
+/-- If {lean}`f` is holomorphic and zero-free on the closed disc of radius $`|r|` about {lean}`c`,
+then the circle average of $`|\log \|f\||` is twice the circle average of $`\log^+ \|f\|` minus
+$`\log \|f c\|`. In particular, if {lean}`‖f c‖ = 1`, then the circle average of $`|\log \|f\||` is
+twice that of $`\log^+ \|f\|`: the positive and negative parts of $`\log \|f\|` have the same mean.
+-/
 theorem circleAverage_abs_log_norm_of_ne_zero
     (h₁f : AnalyticOnNhd ℂ f (closedBall c |r|)) (h₂f : ∀ u ∈ closedBall c |r|, f u ≠ 0) :
     circleAverage (fun z ↦ |Real.log ‖f z‖|) c r =
@@ -317,13 +330,14 @@ section SubMeanValue
 open MeasureTheory Filter
 open scoped Interval
 
-/-- **Sub-mean-value inequality for `‖f‖ ^ p` on circles.** If `f` is analytic on a neighbourhood
-of `closedBall c |r|` and `0 ≤ p`, then `‖f c‖ ^ p` is at most the circle average of `‖f‖ ^ p`.
+/-- *Sub-mean-value inequality for $`\|f\|^p` on circles.* If {lean}`f` is analytic on a
+neighbourhood of {lean}`closedBall c |r|` and $`0 \le p`, then {lean}`‖f c‖ ^ p` is at most the
+circle average of $`\|f\|^p`.
 
-At a nonvanishing centre this is `AnalyticOnNhd.log_norm_le_circleAverage_log_norm` combined with
-Jensen's inequality for the convex function `exp`. For `0 < p`, the zeros of `f` on the circle,
-where `exp (Real.log ‖f‖ * p) = 1` differs from `‖f‖ ^ p = 0`, form a discrete set. For `p = 0`
-both functions are constantly `1`. -/
+At a nonvanishing centre this is {name}`AnalyticOnNhd.log_norm_le_circleAverage_log_norm` combined
+with Jensen's inequality for the convex function {name}`exp`. For $`0 < p`, the zeros of {lean}`f`
+on the circle, where $`\exp(\log \|f\| \cdot p) = 1` differs from $`\|f\|^p = 0`, form a discrete
+set. For $`p = 0` both functions are constantly $`1`. -/
 theorem norm_rpow_le_circleAverage (hf : AnalyticOnNhd ℂ f (closedBall c |r|)) {p : ℝ}
     (hp : 0 ≤ p) : ‖f c‖ ^ p ≤ circleAverage (fun z ↦ ‖f z‖ ^ p) c r := by
   rcases eq_or_ne r 0 with rfl | hr
@@ -363,13 +377,13 @@ theorem norm_rpow_le_circleAverage (hf : AnalyticOnNhd ℂ f (closedBall c |r|))
         ((hcont.intervalIntegrable 0 (2 * π)).def'.congr (hae.mono fun _ h ↦ h.symm))
     _ = circleAverage (fun z ↦ ‖f z‖ ^ p) c r := circleAverage_congr_codiscreteWithin hcod hr
 
-/-- **Sub-mean-value inequality for `‖f‖ ^ p` on discs.** If `f` is analytic on a neighbourhood
-of `closedBall c r`, `0 < r` and `0 ≤ p`, then `‖f c‖ ^ p` is at most the average of `‖f‖ ^ p`
-over `ball c r`.
+/-- *Sub-mean-value inequality for $`\|f\|^p` on discs.* If {lean}`f` is analytic on a neighbourhood
+of {lean}`closedBall c r`, $`0 < r` and $`0 \le p`, then {lean}`‖f c‖ ^ p` is at most the average of
+$`\|f\|^p` over {lean}`ball c r`.
 
-This integrates `AnalyticOnNhd.norm_rpow_le_circleAverage` over the radii in polar coordinates
-(`TauCeti.integral_annulus_eq_integral_circleMap`). For `1 ≤ p` it also follows from the mean
-value property of `f` and Hölder's inequality, but it holds for `0 < p < 1` as well. -/
+This integrates {name}`AnalyticOnNhd.norm_rpow_le_circleAverage` over the radii in polar coordinates
+({name}`TauCeti.integral_annulus_eq_integral_circleMap`). For $`1 \le p` it also follows from the
+mean value property of {lean}`f` and Hölder's inequality, but it holds for $`0 < p < 1` as well. -/
 theorem norm_rpow_le_setAverage_ball (hf : AnalyticOnNhd ℂ f (closedBall c r)) (hr : 0 < r)
     {p : ℝ} (hp : 0 ≤ p) : ‖f c‖ ^ p ≤ ⨍ z in ball c r, ‖f z‖ ^ p := by
   set g : ℂ → ℝ := fun z ↦ ‖f z‖ ^ p
@@ -411,9 +425,9 @@ end AnalyticOnNhd
 
 /-! ### Example
 
-For the polynomial `f z = z - 1` on `closedBall 0 4` one may take `M = 5`, since
-`‖w - 1‖ ≤ 5 = 5 ‖f 0‖` on `sphere 0 4`, so `f` has at most `log 5 / log 2` zeros in
-`closedBall 0 2`. -/
+For the polynomial $`f(z) = z - 1` on {lean}`closedBall 0 4` one may take $`M = 5`, since
+$`\|w - 1\| \le 5 = 5 \|f 0\|` on {lean}`sphere 0 4`, so $`f` has at most {lean}`log 5 / log 2`
+zeros in {lean}`closedBall 0 2`. -/
 
 example :
     ((∑ᶠ ρ, MeromorphicOn.divisor (· - 1 : ℂ → ℂ) (closedBall 0 2) ρ : ℤ) : ℝ) ≤

@@ -18,168 +18,184 @@ import TauCeti.Analysis.Complex.RootsOfUnity.Quotient
 import TauCeti.Analysis.Complex.UpperHalfPlane.MoebiusAction
 import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Translation
 import TauCeti.NumberTheory.ModularForms.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The weight-`k` automorphy sheaf in the width parameter at a cusp
+# The weight-$`k` automorphy sheaf in the width parameter at a cusp
 
-Let `D` be a normalized cusp datum of `Γ ≤ PSL(2, ℝ)`, with scaling `σ`, generator `γ` and width
-`w`, and let `s, g ∈ SL(2, ℝ)` lift `σ` and `γ`. Then `s * g * s⁻¹ = ε • [1, w; 0, 1]` for a sign
-`ε = ±1`, the lower-right entry of `s * g * s⁻¹`. A function `f` holomorphic on the horodisc of
-height `A ≥ 0` at the cusp which satisfies the weight-`k` transformation law
-`f (g • τ) = denom g τ ^ k * f τ` there, and for which `f ∣[k] s⁻¹` is bounded at `i∞`, is a local
-section of the weight-`k` automorphy sheaf at the cusp. This file computes these sections in the
-width parameter. In the scaling coordinate `f ∣[k] s⁻¹` is periodic of period `w` up to the sign
-`ε ^ k`, so it is periodic of period `2 * w` and is a function of the width parameter
-`q₂(τ) = exp (2 * π * I * σ τ / (2 * w))` (`TauCeti.Subgroup.CuspDatum.sqrtCoordinate`), whose
-square is the cusp coordinate
-`q(τ) = exp (2 * π * I * σ τ / w)` (`TauCeti.Subgroup.CuspDatum.sqrtCoordinate_sq`). The local
-sections are the multiples by holomorphic functions of `q` of the single frame
+Let $`D` be a normalized cusp datum of $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})`, with scaling
+$`\sigma`, generator $`\gamma` and width $`w`, and let $`s, g \in \operatorname{SL}(2, \mathbb{R})`
+lift $`\sigma` and $`\gamma`. Then
+$`s \cdot g \cdot s^{-1} = \varepsilon \cdot \begin{pmatrix} 1 & w \\ 0 & 1 \end{pmatrix}` for a
+sign $`\varepsilon = \pm1`, the lower-right entry of $`s \cdot g \cdot s^{-1}`. A function $`f`
+holomorphic on the horodisc of height $`A \ge 0` at the cusp which satisfies the weight-$`k`
+transformation law $`f(g \cdot \tau) = \operatorname{denom}(g, \tau)^k \cdot f(\tau)` there, and for
+which $`f \mid[k] s^{-1}` is bounded at $`i\infty`, is a local section of the weight-$`k` automorphy
+sheaf at the cusp. This file computes these sections in the width parameter. In the scaling
+coordinate $`f \mid[k] s^{-1}` is periodic of period $`w` up to the sign $`\varepsilon^k`, so it is
+periodic of period $`2 \cdot w` and is a function of the width parameter
+$`q_2(\tau) = \exp(2 \cdot \pi \cdot I \cdot \sigma(\tau) / (2 \cdot w))`
+({name}`TauCeti.Subgroup.CuspDatum.sqrtCoordinate`), whose square is the cusp coordinate
+$`q(\tau) = \exp(2 \cdot \pi \cdot I \cdot \sigma(\tau) / w)`
+({name}`TauCeti.Subgroup.CuspDatum.sqrtCoordinate_sq`). The local sections are the multiples by
+holomorphic functions of $`q` of the single frame
 
-`automorphyFrame D s k r τ = denom s τ ^ (-k) * q₂(τ) ^ r`,
+$`\operatorname{automorphyFrame}(D, s, k, r, \tau) = \operatorname{denom}(s, \tau)^{-k} \cdot q_2(\tau)^r`,
 
-where `r ∈ {0, 1}` is fixed by `ε ^ k = (-1) ^ r`. Precisely:
+where $`r \in \{0, 1\}` is fixed by $`\varepsilon^k = (-1)^r`. Precisely:
 
-* the frame is itself a local section: it is holomorphic and vanishes nowhere on `ℍ`
-  (`TauCeti.Subgroup.CuspDatum.mdifferentiable_automorphyFrame`,
-  `TauCeti.Subgroup.CuspDatum.automorphyFrame_ne_zero`), and satisfies the weight-`k`
-  transformation law for `g` (`TauCeti.Subgroup.CuspDatum.automorphyFrame_smul`);
-* every local section is the frame times a holomorphic function of `q`:
-  `f τ = automorphyFrame D s k r τ * automorphyDescent D s k r f (q τ)` on the horodisc
-  (`TauCeti.Subgroup.CuspDatum.automorphyFrame_mul_automorphyDescent`, which needs only the
-  transformation law), where `automorphyDescent D s k r f` is holomorphic on the disc of
-  `q`-values of the horodisc, including the cusp `q = 0`
-  (`TauCeti.Subgroup.CuspDatum.differentiableOn_automorphyDescent`), and is the unique continuous
-  function with this property (`TauCeti.Subgroup.CuspDatum.eqOn_automorphyDescent`);
-* the coefficient is the twisted descent through `q₂ ↦ q₂ ^ 2` of the sum
-  `automorphyUntwist D s k f` of the `q₂`-expansion of `f ∣[k] s⁻¹`, which is holomorphic at the
-  cusp (`TauCeti.Subgroup.CuspDatum.differentiableOn_automorphyUntwist`) and transforms by
-  `(-1) ^ r` under `q₂ ↦ -q₂` (`TauCeti.Subgroup.CuspDatum.automorphyUntwist_neg`); so the order
-  of the coefficient at the cusp is read off from that expansion as
-  `ord₀ (automorphyUntwist D s k f) = r + ord₀ (automorphyDescent D s k r f) * 2`
-  (`TauCeti.Subgroup.CuspDatum.analyticOrderAt_automorphyUntwist`);
-* in even weight `k = 2 * j` the frame is compared with the frame `(dq) ^ j` of the `j`-th power
-  of the sheaf of differentials, whose weight-`k` function is
-  `differentialFrame D j τ = (dq / dτ) ^ j`, a local section of weight `k`
-  (`TauCeti.Subgroup.CuspDatum.differentialFrame_smul`,
-  `TauCeti.Subgroup.CuspDatum.mdifferentiable_differentialFrame`): since
-  `dq / dτ = (2 * π * I / w) * q / denom s τ ^ 2`, it is
-  `automorphyFrame D s k 0 τ * ((2 * π * I / w) ^ j * q ^ j)`
-  (`TauCeti.Subgroup.CuspDatum.differentialFrame_eq_automorphyFrame_mul`), so the transition
-  function between the two frames is `q ↦ (2 * π * I / w) ^ j * q ^ j`
-  (`TauCeti.Subgroup.CuspDatum.eqOn_automorphyDescent_differentialFrame`), of order `j = k / 2`
-  at the cusp (`TauCeti.Subgroup.CuspDatum.analyticOrderAt_automorphyDescent_differentialFrame`).
+* the frame is itself a local section: it is holomorphic and vanishes nowhere on $`\mathbb{H}`
+  ({forward}`TauCeti.Subgroup.CuspDatum.mdifferentiable_automorphyFrame`,
+  {forward}`TauCeti.Subgroup.CuspDatum.automorphyFrame_ne_zero`), and satisfies the weight-$`k`
+  transformation law for $`g` ({forward}`TauCeti.Subgroup.CuspDatum.automorphyFrame_smul`);
+* every local section is the frame times a holomorphic function of $`q`:
+  $`f(\tau) = \operatorname{automorphyFrame}(D, s, k, r, \tau) \cdot \operatorname{automorphyDescent}(D, s, k, r, f, q(\tau))`
+  on the horodisc ({forward}`TauCeti.Subgroup.CuspDatum.automorphyFrame_mul_automorphyDescent`,
+  which needs only the transformation law), where
+  {forward_lean (ns := TauCeti.Subgroup.CuspDatum)}`automorphyDescent D s k r f` is holomorphic on
+  the disc of $`q`-values of the horodisc, including the cusp $`q = 0`
+  ({forward}`TauCeti.Subgroup.CuspDatum.differentiableOn_automorphyDescent`), and is the unique
+  continuous function with this property
+  ({forward}`TauCeti.Subgroup.CuspDatum.eqOn_automorphyDescent`);
+* the coefficient is the twisted descent through $`q_2 \mapsto q_2^2` of the sum
+  {forward_lean (ns := TauCeti.Subgroup.CuspDatum)}`automorphyUntwist D s k f` of the
+  $`q_2`-expansion of $`f \mid[k] s^{-1}`, which is holomorphic at the cusp
+  ({forward}`TauCeti.Subgroup.CuspDatum.differentiableOn_automorphyUntwist`) and transforms by
+  $`(-1)^r` under $`q_2 \mapsto -q_2` ({forward}`TauCeti.Subgroup.CuspDatum.automorphyUntwist_neg`);
+  so the order of the coefficient at the cusp is read off from that expansion as
+  $`\operatorname{ord}_0(\operatorname{automorphyUntwist}(D, s, k, f)) = r + \operatorname{ord}_0(\operatorname{automorphyDescent}(D, s, k, r, f)) \cdot 2`
+  ({forward}`TauCeti.Subgroup.CuspDatum.analyticOrderAt_automorphyUntwist`);
+* in even weight $`k = 2 \cdot j` the frame is compared with the frame $`(dq)^j` of the $`j`-th
+  power of the sheaf of differentials, whose weight-$`k` function is
+  $`\operatorname{differentialFrame}(D, j, \tau) = (dq / d\tau)^j`, a local section of weight $`k`
+  ({forward}`TauCeti.Subgroup.CuspDatum.differentialFrame_smul`,
+  {forward}`TauCeti.Subgroup.CuspDatum.mdifferentiable_differentialFrame`): since
+  $`dq / d\tau = (2 \cdot \pi \cdot I / w) \cdot q / \operatorname{denom}(s, \tau)^2`, it is
+  {forward_lean (ns := TauCeti.Subgroup.CuspDatum)}`automorphyFrame D s k 0 τ * ((2 * π * I / w) ^ j * q ^ j)`
+  ({forward}`TauCeti.Subgroup.CuspDatum.differentialFrame_eq_automorphyFrame_mul`), so the
+  transition function between the two frames is $`q \mapsto (2 \cdot \pi \cdot I / w)^j \cdot q^j`
+  ({forward}`TauCeti.Subgroup.CuspDatum.eqOn_automorphyDescent_differentialFrame`), of order
+  $`j = k / 2` at the cusp
+  ({forward}`TauCeti.Subgroup.CuspDatum.analyticOrderAt_automorphyDescent_differentialFrame`).
 
-The frames at two cusps of the same `Γ`-orbit, or at two cusp data at the same cusp, differ by
-a nonzero constant after transport along `Γ`: if `γ ∈ Γ` carries the cusp of `D` to that of `D'`
-and `h` lifts `γ`, then `automorphyFrame D' s' k r (h • τ)` is `denom h τ ^ k` times a nonzero
-constant times `automorphyFrame D s k r τ`
-(`TauCeti.Subgroup.CuspDatum.automorphyFrame_smul_of_smul_cusp_eq`). This is the transition
+The frames at two cusps of the same $`\Gamma`-orbit, or at two cusp data at the same cusp, differ by
+a nonzero constant after transport along $`\Gamma`: if $`\gamma \in \Gamma` carries the cusp of $`D`
+to that of $`D'` and $`h` lifts $`\gamma`, then
+$`\operatorname{automorphyFrame}(D', s', k, r, h \cdot \tau)` is $`\operatorname{denom}(h, \tau)^k`
+times a nonzero constant times
+{forward_lean (ns := TauCeti.Subgroup.CuspDatum)}`automorphyFrame D s k r τ`
+({forward}`TauCeti.Subgroup.CuspDatum.automorphyFrame_smul_of_smul_cusp_eq`). This is the transition
 function between the trivializations of the automorphy sheaf in the charts at two cusp data
-representing the same cusp of `X(Γ)`.
+representing the same cusp of $`X(\Gamma)`.
 
 The transition functions to the chart at the cusp from any other chart are specified for
-`Γ' ≤ SL(2, ℝ)` with image `Γ`, as for elliptic charts. The frame satisfies the weight-`k`
-transformation law for every element of `Γ'` fixing the cusp as soon as every lift in `Γ'` of
-the generator satisfies the sign condition
-(`TauCeti.Subgroup.CuspDatum.automorphyFrame_smul_of_mem`), so on a precisely invariant horodisc
-it is compatible with the weight-`k` action of `Γ'`
-(`TauCeti.Subgroup.CuspDatum.automorphyFrame_compatible`; for a discrete `Γ` every horodisc of
-height at least the width is precisely invariant,
-`TauCeti.Subgroup.CuspDatum.smul_cusp_eq_of_mem_horodisc_of_smul_mem_horodisc`) and has an
-automorphic extension (`Subgroup.automorphyExtension`). For a frame `F'` of another chart,
-compatible with that action, the transition function is the coefficient of the automorphic
-extension of `F'` with respect to the frame at the cusp:
+$`\Gamma' \le \operatorname{SL}(2, \mathbb{R})` with image $`\Gamma`, as for elliptic charts. The
+frame satisfies the weight-$`k` transformation law for every element of $`\Gamma'` fixing the cusp
+as soon as every lift in $`\Gamma'` of the generator satisfies the sign condition
+({forward}`TauCeti.Subgroup.CuspDatum.automorphyFrame_smul_of_mem`), so on a precisely invariant
+horodisc it is compatible with the weight-$`k` action of $`\Gamma'`
+({forward}`TauCeti.Subgroup.CuspDatum.automorphyFrame_compatible`; for a discrete $`\Gamma` every
+horodisc of height at least the width is precisely invariant,
+{name}`TauCeti.Subgroup.CuspDatum.smul_cusp_eq_of_mem_horodisc_of_smul_mem_horodisc`) and has an
+automorphic extension ({name}`Subgroup.automorphyExtension`). For a frame $`F'` of another chart,
+compatible with that action, the transition function is the coefficient of the automorphic extension
+of $`F'` with respect to the frame at the cusp:
 
-* the coefficient of a function satisfying the transformation law for `g` on the horodisc is
+* the coefficient of a function satisfying the transformation law for $`g` on the horodisc is
   holomorphic at the cusp coordinate of every point of the horodisc at which the function is
-  holomorphic (`TauCeti.Subgroup.CuspDatum.differentiableAt_automorphyDescent`), so the transition
-  function is holomorphic on the overlap
-  (`TauCeti.Subgroup.CuspDatum.differentiableAt_automorphyDescent_automorphyExtension`);
-* the frame at the cusp times it is `F'` transported in weight `k`
-  (`TauCeti.Subgroup.CuspDatum.automorphyFrame_mul_automorphyDescent_automorphyExtension`), and it
-  vanishes nowhere `F'` does not vanish after transport
-  (`TauCeti.Subgroup.CuspDatum.automorphyDescent_automorphyExtension_ne_zero`);
+  holomorphic ({forward}`TauCeti.Subgroup.CuspDatum.differentiableAt_automorphyDescent`), so the
+  transition function is holomorphic on the overlap
+  ({forward}`TauCeti.Subgroup.CuspDatum.differentiableAt_automorphyDescent_automorphyExtension`);
+* the frame at the cusp times it is $`F'` transported in weight $`k`
+  ({forward}`TauCeti.Subgroup.CuspDatum.automorphyFrame_mul_automorphyDescent_automorphyExtension`),
+  and it vanishes nowhere $`F'` does not vanish after transport
+  ({forward}`TauCeti.Subgroup.CuspDatum.automorphyDescent_automorphyExtension_ne_zero`);
 * the coefficients of every section in the two charts differ by it
-  (`TauCeti.Subgroup.CuspDatum.automorphyDescent_eq_automorphyDescent_automorphyExtension_mul`);
-  since the frame at the cusp vanishes nowhere on `ℍ`, this needs no continuity argument;
+  ({forward}`TauCeti.Subgroup.CuspDatum.automorphyDescent_eq_automorphyDescent_automorphyExtension_mul`);
+  since the frame at the cusp vanishes nowhere on $`\mathbb{H}`, this needs no continuity argument;
 * for the chart at a second cusp, on a precisely invariant horodisc, this is the coefficient law
-  `TauCeti.Subgroup.CuspDatum.automorphyDescent_eq_mul_automorphyDescent`, and the transition
-  functions satisfy the cocycle law on triple overlaps
-  (`TauCeti.Subgroup.CuspDatum.automorphyDescent_automorphyExtension_eq_mul`);
-* the cusp `q = 0` lies only in the charts at cusps of its orbit. The exponent `r` depends only on
-  that orbit (`TauCeti.Subgroup.CuspDatum.exponent_eq_of_smul_cusp_eq`), and the transition
+  {forward}`TauCeti.Subgroup.CuspDatum.automorphyDescent_eq_mul_automorphyDescent`, and the
+  transition functions satisfy the cocycle law on triple overlaps
+  ({forward}`TauCeti.Subgroup.CuspDatum.automorphyDescent_automorphyExtension_eq_mul`);
+* the cusp $`q = 0` lies only in the charts at cusps of its orbit. The exponent $`r` depends only on
+  that orbit ({forward}`TauCeti.Subgroup.CuspDatum.exponent_eq_of_smul_cusp_eq`), and the transition
   function between two such charts is, on the whole disc of cusp-coordinate values including
-  `q = 0`, the nonzero constant of `TauCeti.Subgroup.CuspDatum.automorphyFrame_smul_of_smul_cusp_eq`
-  (`TauCeti.Subgroup.CuspDatum.eqOn_automorphyDescent_automorphyExtension_automorphyFrame`);
-* for the chart of a local linearizing coordinate at a point `z'` of `ℍ`, on a precisely
-  invariant disc, the transition functions in the two directions are inverse to each other, also
-  at the orbit of `z'`, where the elliptic frame may vanish
-  (`automorphyDescent_automorphyExtension_mul_linearizingCoordinate_automorphyDescent_eq_one`),
+  $`q = 0`, the nonzero constant of
+  {forward}`TauCeti.Subgroup.CuspDatum.automorphyFrame_smul_of_smul_cusp_eq`
+  ({forward}`TauCeti.Subgroup.CuspDatum.eqOn_automorphyDescent_automorphyExtension_automorphyFrame`);
+* for the chart of a local linearizing coordinate at a point $`z'` of $`\mathbb{H}`, on a precisely
+  invariant disc, the transition functions in the two directions are inverse to each other, also at
+  the orbit of $`z'`, where the elliptic frame may vanish
+  ({forward (full := TauCeti.Subgroup.CuspDatum.automorphyDescent_automorphyExtension_mul_linearizingCoordinate_automorphyDescent_eq_one)}`automorphyDescent_automorphyExtension_mul_linearizingCoordinate_automorphyDescent_eq_one`),
   so they vanish nowhere on the overlap.
 
-At a regular cusp, or in even weight, `ε ^ k = 1`, so `r = 0`: the frame is `denom s τ ^ (-k)` and
-the coefficient is the usual expansion of `f ∣[k] s⁻¹` in `q`. At an irregular cusp in odd weight
-`ε ^ k = -1`, so `r = 1`: the `q₂`-expansion of `f ∣[k] s⁻¹` has only odd terms, the order of a
-section in `q₂` is odd, and with the convention of the Diamond–Shurman errata, in which the order
-at an irregular cusp is half the order in `q₂` whatever the weight, the order of a section at the
-cusp is `1 / 2` plus the order of its coefficient. This half-integral correction is the
-irregular-cusp contribution to the divisor of the automorphy sheaf in the odd-weight dimension
-formulas of Diamond–Shurman §3.6. The analytic input is the twisted descent through `u ↦ u ^ 2`,
-`TauCeti.pow_smul_descendPowTwist_pow`. In even weight the order `k / 2` of the transition
-function to `(dq) ^ (k / 2)` is the cusp correction `(k / 2) * ε∞` of the even-weight dimension
-formulas of Diamond–Shurman §3.5.
+At a regular cusp, or in even weight, $`\varepsilon^k = 1`, so $`r = 0`: the frame is
+$`\operatorname{denom}(s, \tau)^{-k}` and the coefficient is the usual expansion of
+$`f \mid[k] s^{-1}` in $`q`. At an irregular cusp in odd weight $`\varepsilon^k = -1`, so $`r = 1`:
+the $`q_2`-expansion of $`f \mid[k] s^{-1}` has only odd terms, the order of a section in $`q_2` is
+odd, and with the convention of the Diamond–Shurman errata, in which the order at an irregular cusp
+is half the order in $`q_2` whatever the weight, the order of a section at the cusp is $`1 / 2` plus
+the order of its coefficient. This half-integral correction is the irregular-cusp contribution to
+the divisor of the automorphy sheaf in the odd-weight dimension formulas of Diamond–Shurman §3.6.
+The analytic input is the twisted descent through $`u \mapsto u^2`,
+{name}`TauCeti.pow_smul_descendPowTwist_pow`. In even weight the order $`k / 2` of the transition
+function to $`(dq)^{k / 2}` is the cusp correction $`(k / 2) \cdot \varepsilon_\infty` of the
+even-weight dimension formulas of Diamond–Shurman §3.5.
 
 ## Main declarations
 
-* `TauCeti.Subgroup.CuspDatum.automorphyFrame`: the local frame of the weight-`k` automorphy
-  sheaf at the cusp.
-* `TauCeti.Subgroup.CuspDatum.automorphyUntwist`: the sum `q₂ ↦ (f ∣[k] s⁻¹)(τ)` of the
-  `q₂`-expansion of a local section, with `TauCeti.Subgroup.CuspDatum.automorphyUntwist_neg`, its
-  parity.
-* `TauCeti.Subgroup.CuspDatum.automorphyDescent`: the coefficient of a local section with respect
-  to the frame, as a function of the cusp coordinate.
-* `TauCeti.Subgroup.CuspDatum.automorphyFrame_mul_automorphyDescent`,
-  `TauCeti.Subgroup.CuspDatum.differentiableOn_automorphyDescent` and
-  `TauCeti.Subgroup.CuspDatum.eqOn_automorphyDescent`: the local trivialization.
-* `TauCeti.Subgroup.CuspDatum.analyticOrderAt_automorphyUntwist`: the order relation.
-* `TauCeti.Subgroup.CuspDatum.differentialFrame`,
-  `TauCeti.Subgroup.CuspDatum.differentialFrame_smul` and
-  `TauCeti.Subgroup.CuspDatum.mdifferentiable_differentialFrame`: the weight-`2 * j` function of
-  `(dq) ^ j`, a local section of weight `2 * j` holomorphic on all of `ℍ`.
-* `TauCeti.Subgroup.CuspDatum.eqOn_automorphyDescent_differentialFrame` and
-  `TauCeti.Subgroup.CuspDatum.analyticOrderAt_automorphyDescent_differentialFrame`: its
-  coefficient `(2 * π * I / w) ^ j * q ^ j` with respect to the automorphy frame.
-* `TauCeti.Subgroup.CuspDatum.automorphyFrame_smul_of_smul_cusp_eq`: the frames at two cusps of
-  the same orbit differ by a nonzero constant after transport along `Γ`.
-* `TauCeti.Subgroup.CuspDatum.differentiableAt_automorphyDescent`: holomorphy of the coefficient
-  at the points of the horodisc.
-* `TauCeti.Subgroup.CuspDatum.automorphyFrame_smul_of_mem` and
-  `TauCeti.Subgroup.CuspDatum.automorphyFrame_compatible`: the transformation law of the frame
-  for the whole cusp stabilizer in `Γ'`, and its compatibility on a precisely invariant horodisc.
-* `TauCeti.Subgroup.CuspDatum.differentiableAt_automorphyDescent_automorphyExtension`,
-  `TauCeti.Subgroup.CuspDatum.automorphyFrame_mul_automorphyDescent_automorphyExtension` and
-  `TauCeti.Subgroup.CuspDatum.automorphyDescent_automorphyExtension_ne_zero`: the transition
-  function from another chart.
-* `TauCeti.Subgroup.CuspDatum.automorphyDescent_eq_automorphyDescent_automorphyExtension_mul`,
-  `TauCeti.Subgroup.CuspDatum.automorphyDescent_eq_mul_automorphyDescent` and
-  `TauCeti.Subgroup.CuspDatum.automorphyDescent_automorphyExtension_eq_mul`: the coefficients of a
-  section in two charts differ by the transition function, and the cocycle law.
-* `TauCeti.Subgroup.CuspDatum.exponent_eq_of_smul_cusp_eq` and
-  `TauCeti.Subgroup.CuspDatum.eqOn_automorphyDescent_automorphyExtension_automorphyFrame`: the
-  exponent is an invariant of the cusp orbit, and the transition function between the charts at
+* {forward}`TauCeti.Subgroup.CuspDatum.automorphyFrame`: the local frame of the weight-$`k`
+  automorphy sheaf at the cusp.
+* {forward}`TauCeti.Subgroup.CuspDatum.automorphyUntwist`: the sum
+  $`q_2 \mapsto (f \mid[k] s^{-1})(\tau)` of the $`q_2`-expansion of a local section, with
+  {forward}`TauCeti.Subgroup.CuspDatum.automorphyUntwist_neg`, its parity.
+* {forward}`TauCeti.Subgroup.CuspDatum.automorphyDescent`: the coefficient of a local section with
+  respect to the frame, as a function of the cusp coordinate.
+* {forward}`TauCeti.Subgroup.CuspDatum.automorphyFrame_mul_automorphyDescent`,
+  {forward}`TauCeti.Subgroup.CuspDatum.differentiableOn_automorphyDescent` and
+  {forward}`TauCeti.Subgroup.CuspDatum.eqOn_automorphyDescent`: the local trivialization.
+* {forward}`TauCeti.Subgroup.CuspDatum.analyticOrderAt_automorphyUntwist`: the order relation.
+* {forward}`TauCeti.Subgroup.CuspDatum.differentialFrame`,
+  {forward}`TauCeti.Subgroup.CuspDatum.differentialFrame_smul` and
+  {forward}`TauCeti.Subgroup.CuspDatum.mdifferentiable_differentialFrame`: the weight-$`2 \cdot j`
+  function of $`(dq)^j`, a local section of weight $`2 \cdot j` holomorphic on all of $`\mathbb{H}`.
+* {forward}`TauCeti.Subgroup.CuspDatum.eqOn_automorphyDescent_differentialFrame` and
+  {forward}`TauCeti.Subgroup.CuspDatum.analyticOrderAt_automorphyDescent_differentialFrame`: its
+  coefficient $`(2 \cdot \pi \cdot I / w)^j \cdot q^j` with respect to the automorphy frame.
+* {forward}`TauCeti.Subgroup.CuspDatum.automorphyFrame_smul_of_smul_cusp_eq`: the frames at two
+  cusps of the same orbit differ by a nonzero constant after transport along $`\Gamma`.
+* {forward}`TauCeti.Subgroup.CuspDatum.differentiableAt_automorphyDescent`: holomorphy of the
+  coefficient at the points of the horodisc.
+* {forward}`TauCeti.Subgroup.CuspDatum.automorphyFrame_smul_of_mem` and
+  {forward}`TauCeti.Subgroup.CuspDatum.automorphyFrame_compatible`: the transformation law of the
+  frame for the whole cusp stabilizer in $`\Gamma'`, and its compatibility on a precisely invariant
+  horodisc.
+* {forward}`TauCeti.Subgroup.CuspDatum.differentiableAt_automorphyDescent_automorphyExtension`,
+  {forward}`TauCeti.Subgroup.CuspDatum.automorphyFrame_mul_automorphyDescent_automorphyExtension`
+  and {forward}`TauCeti.Subgroup.CuspDatum.automorphyDescent_automorphyExtension_ne_zero`: the
+  transition function from another chart.
+* {forward}`TauCeti.Subgroup.CuspDatum.automorphyDescent_eq_automorphyDescent_automorphyExtension_mul`,
+  {forward}`TauCeti.Subgroup.CuspDatum.automorphyDescent_eq_mul_automorphyDescent` and
+  {forward}`TauCeti.Subgroup.CuspDatum.automorphyDescent_automorphyExtension_eq_mul`: the
+  coefficients of a section in two charts differ by the transition function, and the cocycle law.
+* {forward}`TauCeti.Subgroup.CuspDatum.exponent_eq_of_smul_cusp_eq` and
+  {forward}`TauCeti.Subgroup.CuspDatum.eqOn_automorphyDescent_automorphyExtension_automorphyFrame`:
+  the exponent is an invariant of the cusp orbit, and the transition function between the charts at
   two cusps of the same orbit is constant, also at the cusp.
-* `automorphyDescent_automorphyExtension_mul_linearizingCoordinate_automorphyDescent_eq_one`:
-  the transition functions between the chart at the cusp and an elliptic chart are inverse to
-  each other.
-* `automorphyDescent_automorphyExtension_linearizingCoordinate_automorphyFrame_ne_zero`:
+* {forward (full := TauCeti.Subgroup.CuspDatum.automorphyDescent_automorphyExtension_mul_linearizingCoordinate_automorphyDescent_eq_one)}`automorphyDescent_automorphyExtension_mul_linearizingCoordinate_automorphyDescent_eq_one`:
+  the transition functions between the chart at the cusp and an elliptic chart are inverse to each
+  other.
+* {forward (full := TauCeti.Subgroup.CuspDatum.automorphyDescent_automorphyExtension_linearizingCoordinate_automorphyFrame_ne_zero)}`automorphyDescent_automorphyExtension_linearizingCoordinate_automorphyFrame_ne_zero`:
   the transition from an elliptic chart to the chart at a cusp vanishes nowhere on the overlap.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, §§2.4, 3.1 and 3.5–3.6, with the corrected irregular-cusp order
   convention of the errata to pp. 74–75.
-* Goro Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Princeton
+* Goro Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, Princeton
   University Press, 1971, §2.1.
 -/
 
@@ -194,10 +210,10 @@ namespace Subgroup.CuspDatum
 
 variable {Γ : Subgroup PSL(2, ℝ)}
 
-/-- **Boundedness at a cusp depends only on its cusp orbit.** If `F` satisfies the weight-`k`
-transformation law for `Γ' ≤ SL(2, ℝ)`, whose image contains `Γ`, and is bounded at the cusp of
-a cusp datum `D`, then it is bounded at the cusp of every cusp datum `D'` representing the same cusp
-orbit. -/
+/-- *Boundedness at a cusp depends only on its cusp orbit.* If {lean}`F` satisfies the
+weight-{lean}`k` transformation law for $`\Gamma' \le \operatorname{SL}(2, \mathbb{R})`, whose image
+contains {lean}`Γ`, and is bounded at the cusp of a cusp datum {lean}`D`, then it is bounded at the
+cusp of every cusp datum {lean}`D'` representing the same cusp orbit. -/
 theorem isBoundedAt_of_cuspOrbit_eq {Γ' : _root_.Subgroup SL(2, ℝ)}
     (hΓ : Γ ≤ Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2, ℝ)))) {k : ℤ} {F : ℍ → ℂ}
     (hF : ∀ g ∈ Γ', ∀ τ : ℍ, F (g • τ) = denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ k * F τ)
@@ -218,13 +234,14 @@ namespace TauCeti.Subgroup.CuspDatum
 
 variable {Γ : Subgroup PSL(2, ℝ)} (D : Γ.CuspDatum)
 
-/-- **The local frame of the weight-`k` automorphy sheaf at the cusp of `D`**, for a lift `s` of
-the scaling and an exponent `r`: `τ ↦ denom s τ ^ (-k) * q₂(τ) ^ r` for the width parameter `q₂`.
-When `ε ^ k = (-1) ^ r` for the sign `ε` of the conjugated lift `s * g * s⁻¹` of the generator, it
-satisfies the weight-`k` transformation law for `g`
-(`TauCeti.Subgroup.CuspDatum.automorphyFrame_smul`), and for `r < 2` every local section of
-weight `k` at the cusp is the frame times a holomorphic function of the cusp coordinate
-(`TauCeti.Subgroup.CuspDatum.automorphyFrame_mul_automorphyDescent`). -/
+/-- *The local frame of the weight-{lean}`k` automorphy sheaf at the cusp of {lean}`D`*, for a lift
+{lean}`s` of the scaling and an exponent {lean}`r`:
+$`\tau \mapsto \operatorname{denom}(s, \tau)^{-k} \cdot q_2(\tau)^r` for the width parameter $`q_2`.
+When $`\varepsilon^k = (-1)^r` for the sign $`\varepsilon` of the conjugated lift
+$`s \cdot g \cdot s^{-1}` of the generator, it satisfies the weight-{lean}`k` transformation law for
+$`g` ({forward}`TauCeti.Subgroup.CuspDatum.automorphyFrame_smul`), and for $`r < 2` every local
+section of weight {lean}`k` at the cusp is the frame times a holomorphic function of the cusp
+coordinate ({forward}`TauCeti.Subgroup.CuspDatum.automorphyFrame_mul_automorphyDescent`). -/
 def automorphyFrame (s : SL(2, ℝ)) (k : ℤ) (r : ℕ) (τ : ℍ) : ℂ :=
   denom (Matrix.SpecialLinearGroup.mapGL ℝ s) τ ^ (-k) * sqrtCoordinate D τ ^ r
 
@@ -233,12 +250,13 @@ theorem automorphyFrame_def (s : SL(2, ℝ)) (k : ℤ) (r : ℕ) (τ : ℍ) :
       denom (Matrix.SpecialLinearGroup.mapGL ℝ s) τ ^ (-k) * sqrtCoordinate D τ ^ r :=
   (rfl)
 
-/-- The frame vanishes nowhere on the upper half-plane: the cusp itself is not a point of `ℍ`. -/
+/-- The frame vanishes nowhere on the upper half-plane: the cusp itself is not a point of
+$`\mathbb{H}`. -/
 theorem automorphyFrame_ne_zero (s : SL(2, ℝ)) (k : ℤ) (r : ℕ) (τ : ℍ) :
     automorphyFrame D s k r τ ≠ 0 :=
   mul_ne_zero (zpow_ne_zero _ (denom_ne_zero _ τ)) (pow_ne_zero _ (sqrtCoordinate_ne_zero D τ))
 
-/-- **The frame is holomorphic** on the upper half-plane. -/
+/-- *The frame is holomorphic* on the upper half-plane. -/
 theorem mdifferentiable_automorphyFrame (s : SL(2, ℝ)) (k : ℤ) (r : ℕ) :
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (automorphyFrame D s k r) :=
   (mdifferentiable_denom_zpow _ (-k)).mul ((mdifferentiable_sqrtCoordinate D).pow r)
@@ -247,23 +265,25 @@ section
 
 variable {D} {s g : SL(2, ℝ)} {k : ℤ} {r : ℕ}
 
-/-- The conjugated lift `s * g * s⁻¹` of the generator lifts the translation by the width. -/
+/-- The conjugated lift $`s \cdot g \cdot s^{-1}` of the generator lifts the translation by the
+width. -/
 theorem coe_conj_eq_upperRightHom (hs : (s : PSL(2, ℝ)) = D.scaling)
     (hg : (g : PSL(2, ℝ)) = D.generator) :
     ((s * g * s⁻¹ : SL(2, ℝ)) : PSL(2, ℝ)) = upperRightHom D.width := by
   rw [← D.scaling_mul_generator_mul_inv, ← hs, ← hg]
   simp
 
-/-- The sign `ε` of the conjugated lift `s * g * s⁻¹` of the generator, its lower-right entry, is
-`±1`. -/
+/-- The sign $`\varepsilon` of the conjugated lift $`s \cdot g \cdot s^{-1}` of the generator, its
+lower-right entry, is $`\pm1`. -/
 theorem conj_eq_one_or_eq_neg_one (hs : (s : PSL(2, ℝ)) = D.scaling)
     (hg : (g : PSL(2, ℝ)) = D.generator) :
     ((s * g * s⁻¹) 1 1 : ℝ) = 1 ∨ ((s * g * s⁻¹) 1 1 : ℝ) = -1 :=
   mul_self_eq_one_iff.mp (TauCeti.UpperHalfPlane.entries_of_coe_eq_upperRightHom
     (coe_conj_eq_upperRightHom hs hg)).2
 
-/-- The automorphy factor of `g` relative to the frame: `denom s (g • τ) * denom g τ` is
-`ε * denom s τ`, for the sign `ε` of `s * g * s⁻¹`. -/
+/-- The automorphy factor of {lean}`g` relative to the frame:
+$`\operatorname{denom}(s, g \cdot \tau) \cdot \operatorname{denom}(g, \tau)` is
+{forward_lean}`ε * denom s τ`, for the sign $`\varepsilon` of $`s \cdot g \cdot s^{-1}`. -/
 private theorem denom_smul_mul_denom (hs : (s : PSL(2, ℝ)) = D.scaling)
     (hg : (g : PSL(2, ℝ)) = D.generator) (τ : ℍ) :
     denom (Matrix.SpecialLinearGroup.mapGL ℝ s) ((g • τ : ℍ) : ℂ) *
@@ -275,22 +295,23 @@ private theorem denom_smul_mul_denom (hs : (s : PSL(2, ℝ)) = D.scaling)
   rw [Matrix.SpecialLinearGroup.denom_mapGL_mul,
     TauCeti.UpperHalfPlane.denom_of_coe_eq_upperRightHom (coe_conj_eq_upperRightHom hs hg)]
 
-/-- The sign condition, read in `ℂ`. -/
+/-- The sign condition, read in $`\mathbb{C}`. -/
 private theorem ofReal_zpow_eq (hk : ((s * g * s⁻¹) 1 1 : ℝ) ^ k = (-1) ^ r) :
     (((s * g * s⁻¹) 1 1 : ℝ) : ℂ) ^ k = (-1) ^ r := by
   rw [← Complex.ofReal_zpow, hk]
   push_cast
   rfl
 
-/-- The sign `ε ^ k = (-1) ^ r` makes `ε ^ (-k)` equal to `(-1) ^ r` too. -/
+/-- The sign $`\varepsilon^k = (-1)^r` makes $`\varepsilon^{-k}` equal to $`(-1)^r` too. -/
 private theorem zpow_neg_eq (hk : ((s * g * s⁻¹) 1 1 : ℝ) ^ k = (-1) ^ r) :
     (((s * g * s⁻¹) 1 1 : ℝ) : ℂ) ^ (-k) = (-1) ^ r := by
   rw [zpow_neg, ofReal_zpow_eq hk, ← inv_pow, inv_neg, inv_one]
 
-/-- **The transformation law of the frame.** If `s` and `g` lift the scaling and the generator of
-`D`, and `ε ^ k = (-1) ^ r` for the sign `ε = ±1` of `s * g * s⁻¹`, then the frame satisfies the
-weight-`k` transformation law for `g` on all of `ℍ`: it is a local section of the weight-`k`
-automorphy sheaf. -/
+/-- *The transformation law of the frame.* If {lean}`s` and {lean}`g` lift the scaling and the
+generator of {lean}`D`, and $`\varepsilon^k = (-1)^r` for the sign $`\varepsilon = \pm1` of
+$`s \cdot g \cdot s^{-1}`, then the frame satisfies the weight-{lean}`k` transformation law for
+{lean}`g` on all of $`\mathbb{H}`: it is a local section of the weight-{lean}`k` automorphy sheaf.
+-/
 theorem automorphyFrame_smul (hs : (s : PSL(2, ℝ)) = D.scaling)
     (hg : (g : PSL(2, ℝ)) = D.generator) (hk : ((s * g * s⁻¹) 1 1 : ℝ) ^ k = (-1) ^ r)
     (τ : ℍ) :
@@ -312,12 +333,14 @@ theorem automorphyFrame_smul (hs : (s : PSL(2, ℝ)) = D.scaling)
 
 end
 
-/-- **The sum of the `q₂`-expansion of a local section** of weight `k` at the cusp of `D`: the
-q-extension `q₂ ↦ (f ∣[k] s⁻¹) z`, for `q₂ = exp (2 * π * I * z / (2 * w))`, of the function
-`f ∣[k] s⁻¹` in the scaling coordinate. At the width parameter of a point `τ` of the horodisc it
-is `denom s τ ^ k * f τ` (`TauCeti.Subgroup.CuspDatum.automorphyUntwist_sqrtCoordinate`); it
-transforms by the sign `(-1) ^ r` under `q₂ ↦ -q₂`, and its twisted descent through
-`q₂ ↦ q₂ ^ 2` is `TauCeti.Subgroup.CuspDatum.automorphyDescent`. -/
+/-- *The sum of the $`q_2`-expansion of a local section* of weight {lean}`k` at the cusp of
+{lean}`D`: the q-extension $`q_2 \mapsto (f \mid[k] s^{-1}) z`, for
+$`q_2 = \exp (2 \cdot \pi \cdot I \cdot z / (2 \cdot w))`, of the function $`f \mid[k] s^{-1}` in
+the scaling coordinate. At the width parameter of a point $`\tau` of the horodisc it is
+$`\operatorname{denom}(s, \tau)^k \cdot f(\tau)`
+({forward}`TauCeti.Subgroup.CuspDatum.automorphyUntwist_sqrtCoordinate`); it transforms by the sign
+$`(-1)^r` under $`q_2 \mapsto -q_2`, and its twisted descent through $`q_2 \mapsto q_2^2` is
+{forward}`TauCeti.Subgroup.CuspDatum.automorphyDescent`. -/
 def automorphyUntwist (s : SL(2, ℝ)) (k : ℤ) (f : ℍ → ℂ) : ℂ → ℂ :=
   UpperHalfPlane.cuspFunction (2 * D.width) (f ∣[k] Matrix.SpecialLinearGroup.mapGL ℝ s⁻¹)
 
@@ -326,13 +349,13 @@ theorem automorphyUntwist_def (s : SL(2, ℝ)) (k : ℤ) (f : ℍ → ℂ) :
       UpperHalfPlane.cuspFunction (2 * D.width) (f ∣[k] Matrix.SpecialLinearGroup.mapGL ℝ s⁻¹) :=
   (rfl)
 
-/-- **The coefficient of a local section of the weight-`k` automorphy sheaf at the cusp with
-respect to the frame** `TauCeti.Subgroup.CuspDatum.automorphyFrame D s k r`, as a function of the
-cusp coordinate: for a local section `f` and `τ` in the horodisc,
-`f τ = automorphyFrame D s k r τ * automorphyDescent D s k r f (coordinate D τ)`
-(`TauCeti.Subgroup.CuspDatum.automorphyFrame_mul_automorphyDescent`). It is the twisted descent
-`TauCeti.descendPowTwist` through `q₂ ↦ q₂ ^ 2` of
-`TauCeti.Subgroup.CuspDatum.automorphyUntwist D s k f`. -/
+/-- *The coefficient of a local section of the weight-{lean}`k` automorphy sheaf at the cusp with
+respect to the frame* {lean}`TauCeti.Subgroup.CuspDatum.automorphyFrame D s k r`, as a function of
+the cusp coordinate: for a local section {lean}`f` and $`\tau` in the horodisc,
+{forward_lean}`f τ = automorphyFrame D s k r τ * automorphyDescent D s k r f (coordinate D τ)`
+({forward}`TauCeti.Subgroup.CuspDatum.automorphyFrame_mul_automorphyDescent`). It is the twisted
+descent {name}`TauCeti.descendPowTwist` through $`q_2 \mapsto q_2^2` of
+{lean}`TauCeti.Subgroup.CuspDatum.automorphyUntwist D s k f`. -/
 def automorphyDescent (s : SL(2, ℝ)) (k : ℤ) (r : ℕ) (f : ℍ → ℂ) : ℂ → ℂ :=
   descendPowTwist 2 r (automorphyUntwist D s k f)
 
@@ -344,13 +367,14 @@ section
 
 variable {D} {s g : SL(2, ℝ)} {k : ℤ} {A : ℝ} {f : ℍ → ℂ}
 
-/-- The point `s⁻¹ • z` lies in the horodisc of height `A` exactly when `A < z.im`. -/
+/-- The point $`s^{-1} \cdot z` lies in the horodisc of height {lean}`A` exactly when
+{lean}`A < z.im`. -/
 private theorem inv_smul_mem_horodisc_iff (hs : (s : PSL(2, ℝ)) = D.scaling) {z : ℍ} :
     s⁻¹ • z ∈ horodisc D A ↔ A < z.im := by
   rw [mem_horodisc, ← hs, pslMk_smul, smul_inv_smul]
 
-/-- In the scaling coordinate, the translation by the width multiplies `f ∣[k] s⁻¹` by `ε ^ k`
-above the height `A`. -/
+/-- In the scaling coordinate, the translation by the width multiplies $`f \mid[k] s^{-1}` by
+$`\varepsilon^k` above the height {lean}`A`. -/
 private theorem slash_inv_vadd (hs : (s : PSL(2, ℝ)) = D.scaling)
     (hg : (g : PSL(2, ℝ)) = D.generator)
     (hf : ∀ τ ∈ horodisc D A, f (g • τ) = denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ k * f τ)
@@ -366,7 +390,7 @@ private theorem slash_inv_vadd (hs : (s : PSL(2, ℝ)) = D.scaling)
     ← mul_zpow, denom_smul_mul_denom hs hg, mul_zpow, mul_assoc,
     ← Matrix.SpecialLinearGroup.slash_mapGL_inv_apply_smul, ← hz']
 
-/-- Above the height `A`, `f ∣[k] s⁻¹` is periodic of period twice the width. -/
+/-- Above the height {lean}`A`, $`f \mid[k] s^{-1}` is periodic of period twice the width. -/
 private theorem slash_inv_two_mul_vadd (hs : (s : PSL(2, ℝ)) = D.scaling)
     (hg : (g : PSL(2, ℝ)) = D.generator)
     (hf : ∀ τ ∈ horodisc D A, f (g • τ) = denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ k * f τ)
@@ -378,7 +402,7 @@ private theorem slash_inv_two_mul_vadd (hs : (s : PSL(2, ℝ)) = D.scaling)
     (TauCeti.UpperHalfPlane.entries_of_coe_eq_upperRightHom (coe_conj_eq_upperRightHom hs hg)).2,
     Complex.ofReal_one, one_zpow, one_mul]
 
-/-- Above the height `A`, `f ∣[k] s⁻¹` is holomorphic. -/
+/-- Above the height {lean}`A`, $`f \mid[k] s^{-1}` is holomorphic. -/
 private theorem mdifferentiableAt_slash_inv (hs : (s : PSL(2, ℝ)) = D.scaling)
     (hfd : MDifferentiableOn 𝓘(ℂ) 𝓘(ℂ) f (horodisc D A)) {z : ℍ} (hz : A < z.im) :
     MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) (f ∣[k] Matrix.SpecialLinearGroup.mapGL ℝ s⁻¹) z := by
@@ -389,8 +413,8 @@ private theorem mdifferentiableAt_slash_inv (hs : (s : PSL(2, ℝ)) = D.scaling)
 
 end
 
-/-- The radius of the disc of cusp-coordinate values of the horodisc of height `A` is the square
-of that of its width-parameter values. -/
+/-- The radius of the disc of cusp-coordinate values of the horodisc of height {lean}`A` is the
+square of that of its width-parameter values. -/
 private theorem sq_exp_radius (A : ℝ) :
     Real.exp (-2 * Real.pi * A / (2 * D.width)) ^ 2 = Real.exp (-2 * Real.pi * A / D.width) := by
   rw [← Real.exp_natCast_mul]
@@ -403,8 +427,8 @@ section
 
 variable {D} {s g : SL(2, ℝ)} {k : ℤ} {r : ℕ} {A : ℝ} {f : ℍ → ℂ}
 
-/-- **The sum of the `q₂`-expansion of a local section is holomorphic** on the disc of
-width-parameter values of the horodisc, including at the cusp `q₂ = 0`. -/
+/-- *The sum of the $`q_2`-expansion of a local section is holomorphic* on the disc of
+width-parameter values of the horodisc, including at the cusp $`q_2 = 0`. -/
 theorem differentiableOn_automorphyUntwist (hs : (s : PSL(2, ℝ)) = D.scaling)
     (hg : (g : PSL(2, ℝ)) = D.generator)
     (hf : ∀ τ ∈ horodisc D A, f (g • τ) = denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ k * f τ)
@@ -417,8 +441,8 @@ theorem differentiableOn_automorphyUntwist (hs : (s : PSL(2, ℝ)) = D.scaling)
     (by positivity [D.width_pos]) hA (fun z hz ↦ slash_inv_two_mul_vadd hs hg hf hz)
     (fun z hz ↦ mdifferentiableAt_slash_inv hs hfd hz) hbdd
 
-/-- **The sum of the `q₂`-expansion at the width parameter of a point of the horodisc** is the
-untwisted value `denom s τ ^ k * f τ`. -/
+/-- *The sum of the $`q_2`-expansion at the width parameter of a point of the horodisc* is the
+untwisted value {lean}`denom s τ ^ k * f τ`. -/
 theorem automorphyUntwist_sqrtCoordinate (hs : (s : PSL(2, ℝ)) = D.scaling)
     (hg : (g : PSL(2, ℝ)) = D.generator)
     (hf : ∀ τ ∈ horodisc D A, f (g • τ) = denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ k * f τ)
@@ -431,8 +455,8 @@ theorem automorphyUntwist_sqrtCoordinate (hs : (s : PSL(2, ℝ)) = D.scaling)
       (fun z hz ↦ slash_inv_two_mul_vadd hs hg hf hz) hτ',
     Matrix.SpecialLinearGroup.slash_mapGL_inv_apply_smul]
 
-/-- At the width parameter of a point of the horodisc, `q₂ ↦ -q₂` multiplies the sum of the
-`q₂`-expansion by `(-1) ^ r`. -/
+/-- At the width parameter of a point of the horodisc, $`q_2 \mapsto -q_2` multiplies the sum of the
+$`q_2`-expansion by $`(-1)^r`. -/
 private theorem automorphyUntwist_neg_sqrtCoordinate (hs : (s : PSL(2, ℝ)) = D.scaling)
     (hg : (g : PSL(2, ℝ)) = D.generator) (hk : ((s * g * s⁻¹) 1 1 : ℝ) ^ k = (-1) ^ r)
     (hf : ∀ τ ∈ horodisc D A, f (g • τ) = denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ k * f τ)
@@ -454,9 +478,9 @@ private theorem automorphyUntwist_neg_sqrtCoordinate (hs : (s : PSL(2, ℝ)) = D
     TauCeti.UpperHalfPlane.cuspFunction_qParam_of_lt_im hw hper hz,
     slash_inv_vadd hs hg hf hz, ofReal_zpow_eq hk]
 
-/-- Away from `0`, on the disc of width-parameter values of the horodisc, `q₂ ↦ -q₂` multiplies
-the sum of the `q₂`-expansion by `(-1) ^ r`: there `u` is the width parameter of a point of the
-horodisc. -/
+/-- Away from $`0`, on the disc of width-parameter values of the horodisc, $`q_2 \mapsto -q_2`
+multiplies the sum of the $`q_2`-expansion by $`(-1)^r`: there {lean}`u` is the width parameter of a
+point of the horodisc. -/
 private theorem automorphyUntwist_neg_of_ne_zero (hs : (s : PSL(2, ℝ)) = D.scaling)
     (hg : (g : PSL(2, ℝ)) = D.generator) (hk : ((s * g * s⁻¹) 1 1 : ℝ) ^ k = (-1) ^ r)
     (hf : ∀ τ ∈ horodisc D A, f (g • τ) = denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ k * f τ)
@@ -475,8 +499,8 @@ private theorem automorphyUntwist_neg_of_ne_zero (hs : (s : PSL(2, ℝ)) = D.sca
   rw [← hqz]
   exact automorphyUntwist_neg_sqrtCoordinate hs hg hk hf hτ
 
-/-- **The parity of the `q₂`-expansion of a local section**: on the disc of width-parameter
-values of the horodisc, `q₂ ↦ -q₂` multiplies the sum of the expansion by `(-1) ^ r`. For `r = 1`
+/-- *The parity of the $`q_2`-expansion of a local section*: on the disc of width-parameter values
+of the horodisc, $`q_2 \mapsto -q_2` multiplies the sum of the expansion by $`(-1)^r`. For $`r = 1`
 the expansion has only odd terms. -/
 theorem automorphyUntwist_neg (hs : (s : PSL(2, ℝ)) = D.scaling)
     (hg : (g : PSL(2, ℝ)) = D.generator) (hk : ((s * g * s⁻¹) 1 1 : ℝ) ^ k = (-1) ^ r)
@@ -504,8 +528,8 @@ theorem automorphyUntwist_neg (hs : (s : PSL(2, ℝ)) = D.scaling)
   exact ((h₁.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE
     (continuousAt_const.mul hc)).mp heq).eq_of_nhds
 
-/-- **The coefficient of a local section is holomorphic** on the disc of cusp-coordinate values
-of the horodisc, including at the cusp `q = 0`. -/
+/-- *The coefficient of a local section is holomorphic* on the disc of cusp-coordinate values
+of the horodisc, including at the cusp $`q = 0`. -/
 theorem differentiableOn_automorphyDescent (hs : (s : PSL(2, ℝ)) = D.scaling)
     (hg : (g : PSL(2, ℝ)) = D.generator) (hk : ((s * g * s⁻¹) 1 1 : ℝ) ^ k = (-1) ^ r)
     (hf : ∀ τ ∈ horodisc D A, f (g • τ) = denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ k * f τ)
@@ -521,13 +545,14 @@ theorem differentiableOn_automorphyDescent (hs : (s : PSL(2, ℝ)) = D.scaling)
       rw [smul_eq_mul]
       exact automorphyUntwist_neg hs hg hk hf hfd hbdd hA hu
 
-/-- **The local trivialization of the weight-`k` automorphy sheaf at a cusp.** If `s` and `g`
-lift the scaling and the generator of `D`, `ε ^ k = (-1) ^ r` with `r < 2` for the sign `ε` of
-`s * g * s⁻¹`, and `f` satisfies the weight-`k` transformation law for `g` on the horodisc of
-height `A`, then on the horodisc `f` is the frame times its coefficient, a function of the cusp
-coordinate. If `f` is moreover holomorphic there and `f ∣[k] s⁻¹` is bounded at `i∞`, the
+/-- *The local trivialization of the weight-{lean}`k` automorphy sheaf at a cusp.* If {lean}`s` and
+{lean}`g` lift the scaling and the generator of {lean}`D`, $`\varepsilon^k = (-1)^r` with $`r < 2`
+for the sign $`\varepsilon` of $`s \cdot g \cdot s^{-1}`, and {lean}`f` satisfies the
+weight-{lean}`k` transformation law for {lean}`g` on the horodisc of height {lean}`A`, then on the
+horodisc {lean}`f` is the frame times its coefficient, a function of the cusp coordinate. If
+{lean}`f` is moreover holomorphic there and $`f \mid[k] s^{-1}` is bounded at $`i\infty`, the
 coefficient is holomorphic, including at the cusp
-(`TauCeti.Subgroup.CuspDatum.differentiableOn_automorphyDescent`). -/
+({name}`TauCeti.Subgroup.CuspDatum.differentiableOn_automorphyDescent`). -/
 theorem automorphyFrame_mul_automorphyDescent (hs : (s : PSL(2, ℝ)) = D.scaling)
     (hg : (g : PSL(2, ℝ)) = D.generator) (hk : ((s * g * s⁻¹) 1 1 : ℝ) ^ k = (-1) ^ r)
     (hf : ∀ τ ∈ horodisc D A, f (g • τ) = denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ k * f τ)
@@ -541,11 +566,11 @@ theorem automorphyFrame_mul_automorphyDescent (hs : (s : PSL(2, ℝ)) = D.scalin
   rw [automorphyFrame_def, automorphyDescent_def, mul_assoc, h, ← mul_assoc,
     ← zpow_add₀ (denom_ne_zero _ _), neg_add_cancel, zpow_zero, one_mul]
 
-/-- **Uniqueness of the local trivialization at a cusp.** Under the hypotheses of
-`TauCeti.Subgroup.CuspDatum.differentiableOn_automorphyDescent`, with `r < 2`, any function `G`
-continuous on the disc of cusp-coordinate values of the horodisc with
-`f τ = automorphyFrame D s k r τ * G (coordinate D τ)` on the horodisc is the coefficient of `f`
-there. -/
+/-- *Uniqueness of the local trivialization at a cusp.* Under the hypotheses of
+{name}`TauCeti.Subgroup.CuspDatum.differentiableOn_automorphyDescent`, with $`r < 2`, any function
+{lean}`G` continuous on the disc of cusp-coordinate values of the horodisc with
+$`f(\tau) = \operatorname{automorphyFrame}(D, s, k, r, \tau) \cdot G(\operatorname{coordinate}(D, \tau))`
+on the horodisc is the coefficient of {lean}`f` there. -/
 theorem eqOn_automorphyDescent (hs : (s : PSL(2, ℝ)) = D.scaling)
     (hg : (g : PSL(2, ℝ)) = D.generator) (hk : ((s * g * s⁻¹) 1 1 : ℝ) ^ k = (-1) ^ r)
     (hf : ∀ τ ∈ horodisc D A, f (g • τ) = denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ k * f τ)
@@ -583,10 +608,10 @@ theorem eqOn_automorphyDescent (hs : (s : PSL(2, ℝ)) = D.scaling)
   exact (((hG.continuousAt hball).eventuallyEq_nhds_iff_eventuallyEq_nhdsNE hD).mp
     heq).eq_of_nhds
 
-/-- **The order of the coefficient of a local section at a cusp.** Under the hypotheses of
-`TauCeti.Subgroup.CuspDatum.differentiableOn_automorphyDescent`, with `r < 2`, the order at
-`q₂ = 0` of the sum of the `q₂`-expansion of `f ∣[k] s⁻¹` is `r` plus twice the order at `q = 0`
-of the coefficient `automorphyDescent D s k r f`. -/
+/-- *The order of the coefficient of a local section at a cusp.* Under the hypotheses of
+{name}`TauCeti.Subgroup.CuspDatum.differentiableOn_automorphyDescent`, with $`r < 2`, the order at
+$`q_2 = 0` of the sum of the $`q_2`-expansion of $`f \mid[k] s^{-1}` is {lean}`r` plus twice the
+order at $`q = 0` of the coefficient {lean}`automorphyDescent D s k r f`. -/
 theorem analyticOrderAt_automorphyUntwist (hs : (s : PSL(2, ℝ)) = D.scaling)
     (hg : (g : PSL(2, ℝ)) = D.generator) (hk : ((s * g * s⁻¹) 1 1 : ℝ) ^ k = (-1) ^ r)
     (hf : ∀ τ ∈ horodisc D A, f (g • τ) = denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ k * f τ)
@@ -606,16 +631,16 @@ end
 
 /-! ### The powers of the differential of the cusp coordinate -/
 
-/-- **The `j`-th power of the differential of the cusp coordinate**, as a function of weight
-`2 * j` on the upper half-plane: `τ ↦ (dq / dτ) ^ j` for the cusp coordinate
-`q(τ) = exp (2 * π * I * σ τ / w)`, read on `ℂ` through `UpperHalfPlane.ofComplex`. It is the
-weight-`2 * j` function attached to the frame `(dq) ^ j` of the `j`-th power of the sheaf of
-differentials in the chart at the cusp. It is the automorphy frame times
-`(2 * π * I / w) ^ j * q ^ j`
-(`TauCeti.Subgroup.CuspDatum.differentialFrame_eq_automorphyFrame_mul`), so its coefficient with
-respect to the automorphy frame, the transition function between the two frames, vanishes to
-order `j` at the cusp
-(`TauCeti.Subgroup.CuspDatum.analyticOrderAt_automorphyDescent_differentialFrame`). -/
+/-- *The {lean}`j`-th power of the differential of the cusp coordinate*, as a function of weight
+$`2 \cdot j` on the upper half-plane: $`\tau \mapsto (dq / d\tau)^j` for the cusp coordinate
+$`q(\tau) = \exp(2 \cdot \pi \cdot I \cdot \sigma(\tau) / w)`, read on $`\mathbb{C}` through
+{name}`UpperHalfPlane.ofComplex`. It is the weight-$`2 \cdot j` function attached to the frame
+$`(dq)^j` of the {lean}`j`-th power of the sheaf of differentials in the chart at the cusp. It is
+the automorphy frame times $`(2 \cdot \pi \cdot I / w)^j \cdot q^j`
+({forward}`TauCeti.Subgroup.CuspDatum.differentialFrame_eq_automorphyFrame_mul`), so its coefficient
+with respect to the automorphy frame, the transition function between the two frames, vanishes to
+order {lean}`j` at the cusp
+({forward}`TauCeti.Subgroup.CuspDatum.analyticOrderAt_automorphyDescent_differentialFrame`). -/
 def differentialFrame (j : ℕ) (τ : ℍ) : ℂ :=
   deriv (fun t : ℂ ↦ coordinate D (ofComplex t)) τ ^ j
 
@@ -627,9 +652,9 @@ section
 
 variable {D} {s g : SL(2, ℝ)}
 
-/-- **The powers of the differential of the cusp coordinate in the automorphy frame.** For a lift
-`s` of the scaling, `(dq / dτ) ^ j` is the automorphy frame of weight `2 * j` and exponent `0`
-times `(2 * π * I / w) ^ j * q ^ j`. -/
+/-- *The powers of the differential of the cusp coordinate in the automorphy frame.* For a lift
+{lean}`s` of the scaling, $`(dq / d\tau)^j` is the automorphy frame of weight $`2 \cdot j` and
+exponent $`0` times $`(2 \cdot \pi \cdot I / w)^j \cdot q^j`. -/
 theorem differentialFrame_eq_automorphyFrame_mul (hs : (s : PSL(2, ℝ)) = D.scaling) (j : ℕ)
     (τ : ℍ) :
     differentialFrame D j τ = automorphyFrame D s (2 * j) 0 τ *
@@ -639,7 +664,8 @@ theorem differentialFrame_eq_automorphyFrame_mul (hs : (s : PSL(2, ℝ)) = D.sca
   simp only [pow_zero, mul_one, zpow_neg, zpow_mul, zpow_ofNat, zpow_natCast]
   ring
 
-/-- In even weight the sign of the conjugated lift `s * g * s⁻¹` of the generator disappears. -/
+/-- In even weight the sign of the conjugated lift $`s \cdot g \cdot s^{-1}` of the generator
+disappears. -/
 theorem zpow_two_mul_conj (hs : (s : PSL(2, ℝ)) = D.scaling)
     (hg : (g : PSL(2, ℝ)) = D.generator) (j : ℤ) :
     ((s * g * s⁻¹) 1 1 : ℝ) ^ (2 * j) = (-1) ^ 0 := by
@@ -647,10 +673,11 @@ theorem zpow_two_mul_conj (hs : (s : PSL(2, ℝ)) = D.scaling)
     (TauCeti.UpperHalfPlane.entries_of_coe_eq_upperRightHom (coe_conj_eq_upperRightHom hs hg)).2,
     one_zpow, pow_zero]
 
-/-- **The transformation law of the powers of the differential of the cusp coordinate.** If `g`
-lifts the generator of `D`, then `differentialFrame D j` satisfies the weight-`2 * j`
-transformation law for `g` on all of `ℍ`: the cusp coordinate is invariant under `g`, and the
-automorphy frame of weight `2 * j` and exponent `0` satisfies that law. -/
+/-- *The transformation law of the powers of the differential of the cusp coordinate.* If {lean}`g`
+lifts the generator of {lean}`D`, then {lean}`differentialFrame D j` satisfies the
+weight-$`2 \cdot j` transformation law for {lean}`g` on all of $`\mathbb{H}`: the cusp coordinate is
+invariant under {lean}`g`, and the automorphy frame of weight $`2 \cdot j` and exponent $`0`
+satisfies that law. -/
 theorem differentialFrame_smul (hg : (g : PSL(2, ℝ)) = D.generator) (j : ℕ) (τ : ℍ) :
     differentialFrame D j (g • τ) =
       denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ (2 * (j : ℤ)) * differentialFrame D j τ := by
@@ -663,7 +690,7 @@ theorem differentialFrame_smul (hg : (g : PSL(2, ℝ)) = D.generator) (j : ℕ) 
 
 end
 
-/-- **The powers of the differential of the cusp coordinate are holomorphic** on the upper
+/-- *The powers of the differential of the cusp coordinate are holomorphic* on the upper
 half-plane. -/
 theorem mdifferentiable_differentialFrame (j : ℕ) :
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (differentialFrame D j) := by
@@ -678,11 +705,11 @@ section
 
 variable {D} {s g : SL(2, ℝ)} {k : ℤ} {r : ℕ} {A : ℝ} {f : ℍ → ℂ}
 
-/-- **The transition function from the automorphy frame to the powers of the differential at a
-cusp.** For a lift `s` of the scaling, the coefficient of
-`differentialFrame D j`, the weight-`2 * j` function of the frame `(dq) ^ j`, with respect to the
-automorphy frame `automorphyFrame D s (2 * j) 0` is `q ↦ (2 * π * I / w) ^ j * q ^ j` on the open
-unit disc. -/
+/-- *The transition function from the automorphy frame to the powers of the differential at a cusp.*
+For a lift {lean}`s` of the scaling, the coefficient of {lean}`differentialFrame D j`, the
+weight-$`2 \cdot j` function of the frame $`(dq)^j`, with respect to the automorphy frame
+{lean}`automorphyFrame D s (2 * j) 0` is $`q \mapsto (2 \cdot \pi \cdot I / w)^j \cdot q^j` on the
+open unit disc. -/
 theorem eqOn_automorphyDescent_differentialFrame (hs : (s : PSL(2, ℝ)) = D.scaling) (j : ℕ) :
     EqOn (automorphyDescent D s (2 * j) 0 (differentialFrame D j))
       (fun q ↦ (2 * Real.pi * Complex.I / D.width) ^ j * q ^ j) (ball 0 1) := by
@@ -707,10 +734,10 @@ theorem eqOn_automorphyDescent_differentialFrame (hs : (s : PSL(2, ℝ)) = D.sca
   rw [mul_zero, zero_div, Real.exp_zero] at h
   exact h.symm
 
-/-- **The order of the transition function at a cusp.** The coefficient of the weight-`2 * j`
-function of `(dq) ^ j` with respect to the automorphy frame vanishes to order exactly `j` at the
-cusp. This is the correction `k / 2`, for `k = 2 * j`, of the divisor of the weight-`k` automorphy
-sheaf at a cusp relative to the `j`-th power of the sheaf of differentials. -/
+/-- *The order of the transition function at a cusp.* The coefficient of the weight-$`2 \cdot j`
+function of $`(dq)^j` with respect to the automorphy frame vanishes to order exactly {lean}`j` at
+the cusp. This is the correction $`k / 2`, for $`k = 2 \cdot j`, of the divisor of the weight-$`k`
+automorphy sheaf at a cusp relative to the {lean}`j`-th power of the sheaf of differentials. -/
 theorem analyticOrderAt_automorphyDescent_differentialFrame (hs : (s : PSL(2, ℝ)) = D.scaling)
     (j : ℕ) :
     analyticOrderAt (automorphyDescent D s (2 * j) 0 (differentialFrame D j)) 0 = j := by
@@ -725,20 +752,21 @@ theorem analyticOrderAt_automorphyDescent_differentialFrame (hs : (s : PSL(2, �
   rw [analyticOrderAt_congr heq, analyticOrderAt_mul analyticAt_const (by fun_prop),
     analyticAt_const.analyticOrderAt_eq_zero.mpr hc, analyticOrderAt_centeredMonomial, zero_add]
 
-/-! ### Transport of the frame along `Γ` -/
+/-! ### Transport of the frame along $`\Gamma` -/
 
 section
 
 variable {D' : Γ.CuspDatum} {s' h : SL(2, ℝ)} {γ : Γ}
 
-/-- The lift `s' * h * s⁻¹` of `σ' γ σ⁻¹`. -/
+/-- The lift $`s' \cdot h \cdot s^{-1}` of $`\sigma' \gamma \sigma^{-1}`. -/
 private theorem coe_scaling_mul_mul_inv (hs : (s : PSL(2, ℝ)) = D.scaling)
     (hs' : (s' : PSL(2, ℝ)) = D'.scaling) (hh : (h : PSL(2, ℝ)) = γ) :
     ((s' * h * s⁻¹ : SL(2, ℝ)) : PSL(2, ℝ)) = D'.scaling * γ * D.scaling⁻¹ := by
   rw [QuotientGroup.mk_mul, QuotientGroup.mk_mul, QuotientGroup.mk_inv, hs, hs', hh]
 
-/-- If `γ` carries the cusp of `D` to that of `D'`, then `σ' γ σ⁻¹` fixes `∞`, so its lift
-`s' * h * s⁻¹` is upper triangular. -/
+/-- If {lean}`γ` carries the cusp of {lean}`D` to that of {lean}`D'`, then
+$`\sigma' \gamma \sigma^{-1}` fixes $`\infty`, so its lift $`s' \cdot h \cdot s^{-1}` is upper
+triangular. -/
 private theorem scaling_mul_mul_inv_apply_one_zero (hs : (s : PSL(2, ℝ)) = D.scaling)
     (hs' : (s' : PSL(2, ℝ)) = D'.scaling) (hh : (h : PSL(2, ℝ)) = γ)
     (hγ : γ • D.cusp = D'.cusp) : (s' * h * s⁻¹) 1 0 = 0 := by
@@ -752,19 +780,23 @@ private theorem scaling_mul_mul_inv_apply_one_zero (hs : (s : PSL(2, ℝ)) = D.s
 
 end
 
-/-- **The transition function between the frames at two cusps of the same orbit is constant.**
-Let `D` and `D'` be cusp data whose cusps are related by `γ ∈ Γ`, `γ • c = c'`, and let `s`, `s'`
-and `h` lift their scalings `σ`, `σ'` and `γ`. Then `t = s' * h * s⁻¹` is upper triangular, and
-the frame at the cusp of `D'`, read at `h • τ`, is the weight-`k` automorphy factor
-`denom h τ ^ k` times the frame at the cusp of `D`, read at `τ`, times the nonzero constant
-`t₁₁ ^ (-k) * exp (π * I * t₀₁ * t₁₁ / w) ^ r`, for the width `w` of `D`.
+/-- *The transition function between the frames at two cusps of the same orbit is constant.* Let
+{lean}`D` and {lean}`D'` be cusp data whose cusps are related by $`\gamma \in \Gamma`,
+$`\gamma \cdot c = c'`, and let {lean}`s`, {lean}`s'` and {lean}`h` lift their scalings {name}`σ`,
+$`\sigma'` and {lean}`γ`. Then $`t = s' \cdot h \cdot s^{-1}` is upper triangular, and the frame at
+the cusp of {lean}`D'`, read at $`h \cdot \tau`, is the weight-{lean}`k` automorphy factor
+{lean}`denom h τ ^ k` times the frame at the cusp of {lean}`D`, read at {lean}`τ`, times the nonzero
+constant $`t_{11}^{-k} \cdot \exp (\pi \cdot I \cdot t_{01} \cdot t_{11} / w)^r`, for the width $`w`
+of {lean}`D`.
 
-In the scaling coordinates `γ` is the affine map `x ↦ t₀₀ ^ 2 * x + t₀₀ * t₀₁`, the widths
-satisfy `w' = t₀₀ ^ 2 * w`, and the width parameters satisfy
-`q₂'(h • τ) = exp (π * I * t₀₁ * t₁₁ / w) * q₂(τ)`. For `γ = 1` this compares the frames of two
-cusp data at the same cusp. For `D' = D`, `s' = s` and `h` a lift of the generator of `D`, the
-constant is `ε ^ (-k) * (-1) ^ r` for the sign `ε` of `s * h * s⁻¹`, which is `1` exactly under
-the sign condition of `TauCeti.Subgroup.CuspDatum.automorphyFrame_smul`. -/
+In the scaling coordinates {lean}`γ` is the affine map
+$`x \mapsto t_{00}^2 \cdot x + t_{00} \cdot t_{01}`, the widths satisfy $`w' = t_{00}^2 \cdot w`,
+and the width parameters satisfy
+$`q_2'(h \cdot \tau) = \exp (\pi \cdot I \cdot t_{01} \cdot t_{11} / w) \cdot q_2(\tau)`. For
+$`\gamma = 1` this compares the frames of two cusp data at the same cusp. For $`D' = D`, $`s' = s`
+and {lean}`h` a lift of the generator of {lean}`D`, the constant is $`\varepsilon^{-k} \cdot (-1)^r`
+for the sign $`\varepsilon` of $`s \cdot h \cdot s^{-1}`, which is $`1` exactly under the sign
+condition of {name}`TauCeti.Subgroup.CuspDatum.automorphyFrame_smul`. -/
 theorem automorphyFrame_smul_of_smul_cusp_eq (hs : (s : PSL(2, ℝ)) = D.scaling)
     {D' : Γ.CuspDatum} {s' h : SL(2, ℝ)} {γ : Γ} (hs' : (s' : PSL(2, ℝ)) = D'.scaling)
     (hh : (h : PSL(2, ℝ)) = γ) (hγ : γ • D.cusp = D'.cusp) (τ : ℍ) :
@@ -817,14 +849,14 @@ theorem automorphyFrame_smul_of_smul_cusp_eq (hs : (s : PSL(2, ℝ)) = D.scaling
     inv_zpow', neg_neg, mul_pow]
   ring
 
-/-! ### Holomorphy of the coefficient at the points of `ℍ` -/
+/-! ### Holomorphy of the coefficient at the points of $`\mathbb{H}` -/
 
-/-- **The sum of the `q₂`-expansion is holomorphic at the width parameter of every point of the
-horodisc at which the section is holomorphic.** Unlike
-`TauCeti.Subgroup.CuspDatum.differentiableOn_automorphyUntwist`, this needs neither holomorphy on
-the whole horodisc nor boundedness at `i∞`, so it applies to the automorphic extension of a local
-section of another chart (`Subgroup.automorphyExtension`), holomorphic only on the saturation of
-that chart. -/
+/-- *The sum of the $`q_2`-expansion is holomorphic at the width parameter of every point of the
+horodisc at which the section is holomorphic.* Unlike
+{name}`TauCeti.Subgroup.CuspDatum.differentiableOn_automorphyUntwist`, this needs neither holomorphy
+on the whole horodisc nor boundedness at $`i\infty`, so it applies to the automorphic extension of a
+local section of another chart ({name}`Subgroup.automorphyExtension`), holomorphic only on the
+saturation of that chart. -/
 theorem differentiableAt_automorphyUntwist_sqrtCoordinate (hs : (s : PSL(2, ℝ)) = D.scaling)
     (hg : (g : PSL(2, ℝ)) = D.generator)
     (hf : ∀ τ ∈ horodisc D A, f (g • τ) = denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ k * f τ)
@@ -836,10 +868,11 @@ theorem differentiableAt_automorphyUntwist_sqrtCoordinate (hs : (s : PSL(2, ℝ)
     (by positivity [D.width_pos]) (fun z hz ↦ slash_inv_two_mul_vadd hs hg hf hz) hτ'
     (MDifferentiableAt.slash (by rwa [Matrix.SpecialLinearGroup.mapGL_smul, inv_smul_smul]) k)
 
-/-- **The coefficient of a section is holomorphic at the cusp coordinate of every point of the
-horodisc at which the section is holomorphic.** If `f` satisfies the weight-`k` transformation
-law for `g` on the horodisc of height `A` and is holomorphic at a point `τ` of it, then
-`automorphyDescent D s k r f` is holomorphic at the cusp coordinate of `τ`. -/
+/-- *The coefficient of a section is holomorphic at the cusp coordinate of every point of the
+horodisc at which the section is holomorphic.* If {lean}`f` satisfies the weight-{lean}`k`
+transformation law for {lean}`g` on the horodisc of height {lean}`A` and is holomorphic at a point
+{lean}`τ` of it, then {lean}`automorphyDescent D s k r f` is holomorphic at the cusp coordinate of
+{lean}`τ`. -/
 theorem differentiableAt_automorphyDescent (hs : (s : PSL(2, ℝ)) = D.scaling)
     (hg : (g : PSL(2, ℝ)) = D.generator) (hk : ((s * g * s⁻¹) 1 1 : ℝ) ^ k = (-1) ^ r)
     (hf : ∀ τ ∈ horodisc D A, f (g • τ) = denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ k * f τ)
@@ -870,14 +903,16 @@ section
 
 variable {Γ' : _root_.Subgroup SL(2, ℝ)}
 
-/-- **The transformation law of the frame for the whole cusp stabilizer.** Let `Γ' ≤ SL(2, ℝ)`
-have image `Γ` in `PSL(2, ℝ)`, and let every lift `g ∈ Γ'` of the generator of `D` satisfy the
-sign condition `ε ^ k = (-1) ^ r` of `TauCeti.Subgroup.CuspDatum.automorphyFrame_smul`. Then the
-frame satisfies the weight-`k` transformation law for every element of `Γ'` fixing the cusp.
+/-- *The transformation law of the frame for the whole cusp stabilizer.* Let
+$`\Gamma' \le \operatorname{SL}(2, \mathbb{R})` have image {lean}`Γ` in
+$`\operatorname{PSL}(2, \mathbb{R})`, and let every lift $`g \in \Gamma'` of the generator of
+{lean}`D` satisfy the sign condition $`\varepsilon^k = (-1)^r` of
+{name}`TauCeti.Subgroup.CuspDatum.automorphyFrame_smul`. Then the frame satisfies the
+weight-{lean}`k` transformation law for every element of {lean}`Γ'` fixing the cusp.
 
-If `-1 ∈ Γ'` and `k` is odd, the two lifts `g` and `-g` of the generator have opposite signs, so the
-hypothesis fails for every `r`: there is no frame, in accordance with the vanishing of the
-weight-`k` forms by parity. -/
+If $`-1 \in \Gamma'` and {lean}`k` is odd, the two lifts $`g` and $`-g` of the generator have
+opposite signs, so the hypothesis fails for every {lean}`r`: there is no frame, in accordance with
+the vanishing of the weight-{lean}`k` forms by parity. -/
 theorem automorphyFrame_smul_of_mem
     (hΓ : Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2, ℝ))) = Γ)
     (hs : (s : PSL(2, ℝ)) = D.scaling)
@@ -910,13 +945,14 @@ theorem automorphyFrame_smul_of_mem
       (zpow_mem (hlift g₀ hg₀ hg₀gen) _)
   exact TauCeti.UpperHalfPlane.mem_transformationLawSubgroup.mp hmem τ
 
-/-- **The frame is compatible on a precisely invariant horodisc.** Under the hypotheses of
-`TauCeti.Subgroup.CuspDatum.automorphyFrame_smul_of_mem`, if the horodisc of height `A` is
-precisely invariant under `Γ'`, in that an element of `Γ'` moving one of its points into it fixes
-the cusp, then the frame is compatible with the weight-`k` action of `Γ'` on it, so that it has an
-automorphic extension (`Subgroup.automorphyExtension`) and the transition-function lemmas apply to
-it. For a discrete `Γ` and `A` at least the width the horodisc is precisely invariant
-(`TauCeti.Subgroup.CuspDatum.smul_cusp_eq_of_mem_horodisc_of_smul_mem_horodisc`). -/
+/-- *The frame is compatible on a precisely invariant horodisc.* Under the hypotheses of
+{name}`TauCeti.Subgroup.CuspDatum.automorphyFrame_smul_of_mem`, if the horodisc of height {lean}`A`
+is precisely invariant under {lean}`Γ'`, in that an element of {lean}`Γ'` moving one of its points
+into it fixes the cusp, then the frame is compatible with the weight-{lean}`k` action of {lean}`Γ'`
+on it, so that it has an automorphic extension ({name}`Subgroup.automorphyExtension`) and the
+transition-function lemmas apply to it. For a discrete {lean}`Γ` and {lean}`A` at least the width
+the horodisc is precisely invariant
+({name}`TauCeti.Subgroup.CuspDatum.smul_cusp_eq_of_mem_horodisc_of_smul_mem_horodisc`). -/
 theorem automorphyFrame_compatible
     (hΓ : Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2, ℝ))) = Γ)
     (hs : (s : PSL(2, ℝ)) = D.scaling)
@@ -928,11 +964,12 @@ theorem automorphyFrame_compatible
         denom (Matrix.SpecialLinearGroup.mapGL ℝ g) σ ^ k * automorphyFrame D s k r σ :=
   fun g hg σ hσ hgσ ↦ automorphyFrame_smul_of_mem hΓ hs hk hg (hprec g hg σ hσ hgσ) σ
 
-/-- **The exponent of the frame at a cusp.** Let `s` lift the scaling of `D`. If `k` is even or
-`-1 ∉ Γ'`, some `r < 2` satisfies the sign condition `ε ^ k = (-1) ^ r` of
-`TauCeti.Subgroup.CuspDatum.automorphyFrame_smul_of_mem` for every lift `g ∈ Γ'` of the
-generator. In even weight `r = 0`; in odd weight the generator has at most one lift in `Γ'`, and
-`r = 1` exactly when its sign `ε` is `-1`, that is, when the cusp is irregular. -/
+/-- *The exponent of the frame at a cusp.* Let {lean}`s` lift the scaling of {lean}`D`. If {lean}`k`
+is even or $`-1 \notin \Gamma'`, some $`r < 2` satisfies the sign condition
+$`\varepsilon^k = (-1)^r` of {name}`TauCeti.Subgroup.CuspDatum.automorphyFrame_smul_of_mem` for
+every lift $`g \in \Gamma'` of the generator. In even weight $`r = 0`; in odd weight the generator
+has at most one lift in {lean}`Γ'`, and $`r = 1` exactly when its sign $`\varepsilon` is $`-1`, that
+is, when the cusp is irregular. -/
 theorem exists_lt_two_forall_zpow_eq_neg_one_pow (hs : (s : PSL(2, ℝ)) = D.scaling)
     (hk : -1 ∈ Γ' → Even k) :
     ∃ r < 2, ∀ g ∈ Γ', (g : PSL(2, ℝ)) = D.generator →
@@ -958,12 +995,13 @@ theorem exists_lt_two_forall_zpow_eq_neg_one_pow (hs : (s : PSL(2, ℝ)) = D.sca
 
 end
 
-/-- **The transition function is holomorphic.** Let `F'` be a function on an open set `U'`,
-holomorphic there and compatible with the weight-`k` action of `Γ'` (for instance the frame of
-another chart). The coefficient with respect to the frame at the cusp of its automorphic extension
-`Subgroup.automorphyExtension Γ' U' k F'` is the transition function from the trivialization of
-the chart of `F'` to that at the cusp; it is holomorphic at the cusp coordinate of every point `τ`
-moved into `U'` by an element of `Γ'`, that is, on the overlap of the two charts. -/
+/-- *The transition function is holomorphic.* Let {lean}`F'` be a function on an open set
+{lean}`U'`, holomorphic there and compatible with the weight-{lean}`k` action of {lean}`Γ'` (for
+instance the frame of another chart). The coefficient with respect to the frame at the cusp of its
+automorphic extension {lean}`Subgroup.automorphyExtension Γ' U' k F'` is the transition function
+from the trivialization of the chart of {lean}`F'` to that at the cusp; it is holomorphic at the
+cusp coordinate of every point {lean}`τ` moved into {lean}`U'` by an element of {lean}`Γ'`, that is,
+on the overlap of the two charts. -/
 theorem differentiableAt_automorphyDescent_automorphyExtension
     (hs : (s : PSL(2, ℝ)) = D.scaling) (hg : (g : PSL(2, ℝ)) = D.generator)
     (hk : ((s * g * s⁻¹) 1 1 : ℝ) ^ k = (-1) ^ r)
@@ -981,10 +1019,11 @@ theorem differentiableAt_automorphyDescent_automorphyExtension
       (hU'.smul_left.mem_nhds
         (_root_.Subgroup.mem_smul_set_iff_exists_smul_mem.mpr ⟨h, hh, hτ⟩)))
 
-/-- **The defining identity of the transition function.** Let `F'` be a function on `U'`
-compatible with the weight-`k` action of `Γ'`, let `r < 2`, and let `h ∈ Γ'` move `τ` into `U'`.
-Then the frame at the cusp at `τ` times the transition function at the cusp coordinate of `τ` is
-the function `F'` at `h • τ`, transported back to `τ` in weight `k`. -/
+/-- *The defining identity of the transition function.* Let {lean}`F'` be a function on {lean}`U'`
+compatible with the weight-{lean}`k` action of {lean}`Γ'`, let $`r < 2`, and let $`h \in \Gamma'`
+move {lean}`τ` into {lean}`U'`. Then the frame at the cusp at {lean}`τ` times the transition
+function at the cusp coordinate of {lean}`τ` is the function {lean}`F'` at $`h \cdot \tau`,
+transported back to {lean}`τ` in weight {lean}`k`. -/
 theorem automorphyFrame_mul_automorphyDescent_automorphyExtension
     (hs : (s : PSL(2, ℝ)) = D.scaling) (hg : (g : PSL(2, ℝ)) = D.generator)
     (hk : ((s * g * s⁻¹) 1 1 : ℝ) ^ k = (-1) ^ r)
@@ -1000,8 +1039,8 @@ theorem automorphyFrame_mul_automorphyDescent_automorphyExtension
     ((mem_horodisc D).mpr (D.scaling • τ).im_pos),
     _root_.Subgroup.automorphyExtension_eq hF' hh hτ]
 
-/-- **The transition function does not vanish** at the cusp coordinate of a point `τ` of the
-overlap with `F' (h • τ) ≠ 0`. -/
+/-- *The transition function does not vanish* at the cusp coordinate of a point {lean}`τ` of the
+overlap with {lean}`F' (h • τ) ≠ 0`. -/
 theorem automorphyDescent_automorphyExtension_ne_zero
     (hs : (s : PSL(2, ℝ)) = D.scaling) (hg : (g : PSL(2, ℝ)) = D.generator)
     (hk : ((s * g * s⁻¹) 1 1 : ℝ) ^ k = (-1) ^ r)
@@ -1014,15 +1053,16 @@ theorem automorphyDescent_automorphyExtension_ne_zero
   have h0 := automorphyFrame_mul_automorphyDescent_automorphyExtension hs hg hk hgΓ hF' hr hh hτ
   exact right_ne_zero_of_mul (h0 ▸ mul_ne_zero (zpow_ne_zero _ (denom_ne_zero _ _)) hF'0)
 
-/-- **The transformation law of the coefficients of a section between the chart at the cusp and
-another chart.** Let `f` satisfy the weight-`k` transformation law for `Γ'`, and let the second
-chart have frame `F'` on `U'`, compatible with the weight-`k` action of `Γ'`. If `h ∈ Γ'` moves
-`τ` into `U'` and `c` is the coefficient of `f` at `h • τ` in the second chart,
-`F' (h • τ) * c = f (h • τ)`, then the coefficient of `f` at the cusp coordinate of `τ` is the
-transition function times `c`. Since the frame at the cusp vanishes nowhere on `ℍ`, no holomorphy
-is needed; the second chart may be a chart at a cusp
-(`TauCeti.Subgroup.CuspDatum.automorphyDescent_eq_mul_automorphyDescent`) or at an elliptic or
-free point. -/
+/-- *The transformation law of the coefficients of a section between the chart at the cusp and
+another chart.* Let {lean}`f` satisfy the weight-{lean}`k` transformation law for {lean}`Γ'`, and
+let the second chart have frame {lean}`F'` on {lean}`U'`, compatible with the weight-{lean}`k`
+action of {lean}`Γ'`. If $`h \in \Gamma'` moves {lean}`τ` into {lean}`U'` and {lean}`c` is the
+coefficient of {lean}`f` at $`h \cdot \tau` in the second chart, {lean}`F' (h • τ) * c = f (h • τ)`,
+then the coefficient of {lean}`f` at the cusp coordinate of {lean}`τ` is the transition function
+times {lean}`c`. Since the frame at the cusp vanishes nowhere on $`\mathbb{H}`, no holomorphy is
+needed; the second chart may be a chart at a cusp
+({forward}`TauCeti.Subgroup.CuspDatum.automorphyDescent_eq_mul_automorphyDescent`) or at an elliptic
+or free point. -/
 theorem automorphyDescent_eq_automorphyDescent_automorphyExtension_mul
     (hs : (s : PSL(2, ℝ)) = D.scaling) (hg : (g : PSL(2, ℝ)) = D.generator)
     (hk : ((s * g * s⁻¹) 1 1 : ℝ) ^ k = (-1) ^ r)
@@ -1042,16 +1082,17 @@ theorem automorphyDescent_eq_automorphyDescent_automorphyExtension_mul
     mul_assoc, hc, hlaw h hh τ, ← mul_assoc, zpow_neg_mul_zpow_self k (denom_ne_zero _ _),
     one_mul]
 
-/-- **The transformation law of the coefficients of a section between the charts at two cusps.**
-Let `Γ'` have image `Γ`, let `D'` be a second cusp datum with lift `s'` of its scaling, exponent
-`r' < 2` and the sign condition for every lift in `Γ'` of its generator, and let the horodisc of
-height `A'` at its cusp be precisely invariant: an element of `Γ'` moving one of its points into it
-fixes the cusp; for a discrete `Γ` and `A'` at least the width this is
-`TauCeti.Subgroup.CuspDatum.smul_cusp_eq_of_mem_horodisc_of_smul_mem_horodisc`. If `f` satisfies
-the weight-`k` transformation law for `Γ'` and `h ∈ Γ'` moves `τ` into the horodisc, then the
-coefficient of `f` at the cusp of `D` is the transition function, the coefficient of the
-automorphic extension of the frame at the cusp of `D'`, times the coefficient of `f` at the cusp of
-`D'` at `h • τ`. -/
+/-- *The transformation law of the coefficients of a section between the charts at two cusps.* Let
+{lean}`Γ'` have image {lean}`Γ`, let {lean}`D'` be a second cusp datum with lift {lean}`s'` of its
+scaling, exponent $`r' < 2` and the sign condition for every lift in {lean}`Γ'` of its generator,
+and let the horodisc of height {lean}`A'` at its cusp be precisely invariant: an element of
+{lean}`Γ'` moving one of its points into it fixes the cusp; for a discrete {lean}`Γ` and {lean}`A'`
+at least the width this is
+{name}`TauCeti.Subgroup.CuspDatum.smul_cusp_eq_of_mem_horodisc_of_smul_mem_horodisc`. If {lean}`f`
+satisfies the weight-{lean}`k` transformation law for {lean}`Γ'` and $`h \in \Gamma'` moves
+{lean}`τ` into the horodisc, then the coefficient of {lean}`f` at the cusp of {lean}`D` is the
+transition function, the coefficient of the automorphic extension of the frame at the cusp of
+{lean}`D'`, times the coefficient of {lean}`f` at the cusp of {lean}`D'` at $`h \cdot \tau`. -/
 theorem automorphyDescent_eq_mul_automorphyDescent
     (hs : (s : PSL(2, ℝ)) = D.scaling) (hg : (g : PSL(2, ℝ)) = D.generator)
     (hk : ((s * g * s⁻¹) 1 1 : ℝ) ^ k = (-1) ^ r)
@@ -1077,13 +1118,13 @@ theorem automorphyDescent_eq_mul_automorphyDescent
   exact automorphyFrame_mul_automorphyDescent hs' hg' (hk' g' hg'Γ hg') (A := 0)
     (fun σ _ ↦ hlaw g' hg'Γ σ) hr' ((mem_horodisc D').mpr (D'.scaling • h • τ).im_pos)
 
-/-- **The cocycle law of the transition functions at two cusps.** Let `D'` be as in
-`TauCeti.Subgroup.CuspDatum.automorphyDescent_eq_mul_automorphyDescent`, and let `F''` be a
-function on `U''` compatible with the weight-`k` action of `Γ'`, the frame of a third chart. The
-transition function from the chart of `F''` to that at the cusp of `D` is the product of the
-transition function from the chart at the cusp of `D'` to that at the cusp of `D` and the
-transition function from the chart of `F''` to that at the cusp of `D'`, read at the corresponding
-point `h • τ`. -/
+/-- *The cocycle law of the transition functions at two cusps.* Let {lean}`D'` be as in
+{name}`TauCeti.Subgroup.CuspDatum.automorphyDescent_eq_mul_automorphyDescent`, and let {lean}`F''`
+be a function on {lean}`U''` compatible with the weight-{lean}`k` action of {lean}`Γ'`, the frame of
+a third chart. The transition function from the chart of {lean}`F''` to that at the cusp of
+{lean}`D` is the product of the transition function from the chart at the cusp of {lean}`D'` to that
+at the cusp of {lean}`D` and the transition function from the chart of {lean}`F''` to that at the
+cusp of {lean}`D'`, read at the corresponding point $`h \cdot \tau`. -/
 theorem automorphyDescent_automorphyExtension_eq_mul
     (hs : (s : PSL(2, ℝ)) = D.scaling) (hg : (g : PSL(2, ℝ)) = D.generator)
     (hk : ((s * g * s⁻¹) 1 1 : ℝ) ^ k = (-1) ^ r)
@@ -1107,12 +1148,13 @@ theorem automorphyDescent_automorphyExtension_eq_mul
   automorphyDescent_eq_mul_automorphyDescent hs hg hk hgΓ hΓ hr hs' hk' hr' hprec'
     (fun _ hg σ ↦ _root_.Subgroup.automorphyExtension_smul hF'' hg σ) hh hτ
 
-/-- **The exponent depends only on the cusp orbit.** Let `D'` be a cusp datum whose cusp is the
-image `γ • c` of the cusp of `D` under `γ ∈ Γ`, with a lift `h ∈ Γ'` of `γ`, let `s'` lift its
-scaling, and let `r' < 2` satisfy the sign condition for every lift in `Γ'` of its generator.
-Then `r = r'`: the conjugate `h * g * h⁻¹ ∈ Γ'` lifts the generator of `D'`, and its conjugate by
-`s'` has the same lower-right entry `ε` as `s * g * s⁻¹`, since `s' * h * s⁻¹` is upper
-triangular. -/
+/-- *The exponent depends only on the cusp orbit.* Let {lean}`D'` be a cusp datum whose cusp is the
+image $`\gamma \cdot c` of the cusp of {lean}`D` under $`\gamma \in \Gamma`, with a lift
+$`h \in \Gamma'` of {lean}`γ`, let {lean}`s'` lift its scaling, and let $`r' < 2` satisfy the sign
+condition for every lift in {lean}`Γ'` of its generator. Then $`r = r'`: the conjugate
+$`h \cdot g \cdot h^{-1} \in \Gamma'` lifts the generator of {lean}`D'`, and its conjugate by
+{lean}`s'` has the same lower-right entry $`\varepsilon` as $`s \cdot g \cdot s^{-1}`, since
+$`s' \cdot h \cdot s^{-1}` is upper triangular. -/
 theorem exponent_eq_of_smul_cusp_eq
     (hs : (s : PSL(2, ℝ)) = D.scaling) (hg : (g : PSL(2, ℝ)) = D.generator)
     (hk : ((s * g * s⁻¹) 1 1 : ℝ) ^ k = (-1) ^ r)
@@ -1148,16 +1190,17 @@ theorem exponent_eq_of_smul_cusp_eq
   rw [hentry, hk] at hsign
   interval_cases r <;> interval_cases r' <;> first | rfl | norm_num at hsign
 
-/-- **The transition function between the charts at two cusp data of the same cusp orbit is
-constant, also at the cusp.** Let `D'` be as in
-`TauCeti.Subgroup.CuspDatum.automorphyDescent_eq_mul_automorphyDescent`, and let `h ∈ Γ'` carry
-the cusp of `D` to that of `D'` and the horodisc of height `A ≥ 0` at the cusp of `D` into the
-horodisc of height `A'` at the cusp of `D'`. Then `r = r'`
-(`TauCeti.Subgroup.CuspDatum.exponent_eq_of_smul_cusp_eq`), and on the disc of cusp-coordinate
-values of the horodisc of height `A`, including the cusp `q = 0`, the transition function from the
-chart at the cusp of `D'` to that at the cusp of `D` is the nonzero constant of
-`TauCeti.Subgroup.CuspDatum.automorphyFrame_smul_of_smul_cusp_eq`. In particular it is holomorphic
-and vanishes nowhere there, and for `D' = D`, `s' = s` and `h = 1` the constant is `1`. -/
+/-- *The transition function between the charts at two cusp data of the same cusp orbit is constant,
+also at the cusp.* Let {lean}`D'` be as in
+{name}`TauCeti.Subgroup.CuspDatum.automorphyDescent_eq_mul_automorphyDescent`, and let
+$`h \in \Gamma'` carry the cusp of {lean}`D` to that of {lean}`D'` and the horodisc of height
+$`A \ge 0` at the cusp of {lean}`D` into the horodisc of height {lean}`A'` at the cusp of
+{lean}`D'`. Then $`r = r'` ({name}`TauCeti.Subgroup.CuspDatum.exponent_eq_of_smul_cusp_eq`), and on
+the disc of cusp-coordinate values of the horodisc of height {lean}`A`, including the cusp $`q = 0`,
+the transition function from the chart at the cusp of {lean}`D'` to that at the cusp of {lean}`D` is
+the nonzero constant of {name}`TauCeti.Subgroup.CuspDatum.automorphyFrame_smul_of_smul_cusp_eq`. In
+particular it is holomorphic and vanishes nowhere there, and for $`D' = D`, $`s' = s` and $`h = 1`
+the constant is $`1`. -/
 theorem eqOn_automorphyDescent_automorphyExtension_automorphyFrame
     (hs : (s : PSL(2, ℝ)) = D.scaling) (hg : (g : PSL(2, ℝ)) = D.generator)
     (hk : ((s * g * s⁻¹) 1 1 : ℝ) ^ k = (-1) ^ r)
@@ -1217,16 +1260,17 @@ theorem eqOn_automorphyDescent_automorphyExtension_automorphyFrame
 variable {Γ' : _root_.Subgroup SL(2, ℝ)}
 variable {z' : ℍ} {ε' : ℝ} [Finite (stabilizer Γ z')]
 
-/-- **The transition functions between the chart at a cusp and an elliptic chart are inverse to
-each other.** Let `Γ'` have image `Γ`, let every lift in `Γ'` of the generator of `D` satisfy the
-sign condition with `r < 2`, and let the horodisc of height `A` be precisely invariant. Let
-`ψ'` be a local linearizing coordinate at `z'` on a precisely invariant disc, with exponent
-`r' < m'` satisfying the frame condition. If `τ` is a point of the horodisc and `σ = h • τ`, for
-`h ∈ Γ'`, is a point of the disc about `z'`, then the transition function from the chart of `ψ'`
-to that at the cusp, at the cusp coordinate of `τ`, times the transition function from the chart
-at the cusp to that of `ψ'`, at the quotient coordinate of `σ`, is `1`. This holds also when `σ`
-is the centre `z'`, where for `r' ≠ 0` the frame of `ψ'` vanishes; so both transition functions
-are units on the whole overlap of the two charts. -/
+/-- *The transition functions between the chart at a cusp and an elliptic chart are inverse to each
+other.* Let {lean}`Γ'` have image {lean}`Γ`, let every lift in {lean}`Γ'` of the generator of
+{lean}`D` satisfy the sign condition with $`r < 2`, and let the horodisc of height {lean}`A` be
+precisely invariant. Let {lean}`ψ'` be a local linearizing coordinate at {lean}`z'` on a precisely
+invariant disc, with exponent $`r' < m'` satisfying the frame condition. If {lean}`τ` is a point of
+the horodisc and $`\sigma = h \cdot \tau`, for $`h \in \Gamma'`, is a point of the disc about
+{lean}`z'`, then the transition function from the chart of {lean}`ψ'` to that at the cusp, at the
+cusp coordinate of {lean}`τ`, times the transition function from the chart at the cusp to that of
+{lean}`ψ'`, at the quotient coordinate of {name}`σ`, is $`1`. This holds also when {name}`σ` is the
+centre {lean}`z'`, where for $`r' \ne 0` the frame of {lean}`ψ'` vanishes; so both transition
+functions are units on the whole overlap of the two charts. -/
 theorem automorphyDescent_automorphyExtension_mul_linearizingCoordinate_automorphyDescent_eq_one
     (hs : (s : PSL(2, ℝ)) = D.scaling) (ψ' : Γ.LinearizingCoordinate z' ε')
     (hΓ : Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2, ℝ))) = Γ)
@@ -1270,8 +1314,8 @@ theorem automorphyDescent_automorphyExtension_mul_linearizingCoordinate_automorp
     (fun σ _ ↦ _root_.Subgroup.automorphyExtension_smul hF hgΓ σ) hr hτ,
     _root_.Subgroup.automorphyExtension_of_mem hF hτ, mul_one]
 
-/-- **The transition function from an elliptic chart to the chart at a cusp vanishes nowhere
-on their overlap.** The horodisc and the elliptic disc are precisely invariant, and their
+/-- *The transition function from an elliptic chart to the chart at a cusp vanishes nowhere
+on their overlap.* The horodisc and the elliptic disc are precisely invariant, and their
 exponents satisfy the frame conditions. Nonvanishing holds also at the elliptic centre,
 where the elliptic frame may vanish. -/
 theorem automorphyDescent_automorphyExtension_linearizingCoordinate_automorphyFrame_ne_zero

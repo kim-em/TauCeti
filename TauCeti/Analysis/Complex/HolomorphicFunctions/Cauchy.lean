@@ -12,43 +12,55 @@ public import TauCeti.Analysis.Contour.Cycle.Grid
 public import TauCeti.Analysis.Contour.Cycle.Residue
 import TauCeti.Analysis.Convex.Segment
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cauchy kernels and Cauchy Riemann sums in algebras of holomorphic functions
 
-This file approximates holomorphic functions near a compact subset `K ⊆ U` on an inner open
-neighbourhood `V` by finite complex-linear combinations of Cauchy kernels `(w - ·)⁻¹` in the
-compact-open topology, without invoking Runge's theorem. Because any algebra homomorphism on
-`holomorphicGerms K` sending the coordinate germ to an element `a` of a Banach algebra is forced to
-send Cauchy kernels to resolvents, these approximations feed uniqueness of algebra homomorphisms
-on `holomorphicGerms K` (such as `holomorphicCalculus`) whose precomposition with `toGerm` is
-continuous on each open neighbourhood of `K` for the compact-open topology.
+This file approximates holomorphic functions near a compact subset $`K \subseteq U` on an inner open
+neighbourhood $`V` by finite complex-linear combinations of Cauchy kernels $`(w - \cdot)^{-1}` in
+the compact-open topology, without invoking Runge's theorem. Because any algebra homomorphism on
+$`\operatorname{holomorphicGerms}(K)` sending the coordinate germ to an element $`a` of a Banach
+algebra is forced to send Cauchy kernels to resolvents, these approximations feed uniqueness of
+algebra homomorphisms on $`\operatorname{holomorphicGerms}(K)` (such as the holomorphic functional
+calculus) whose precomposition with {forward_lean (ns := TauCeti.HolomorphicFunctions)}`toGerm` is
+continuous on each open neighbourhood of $`K` for the compact-open topology.
 
-For a pole `w` outside an open set `V ⊆ ℂ`, `HolomorphicFunctions.cauchyKernel V w hw` is the
-holomorphic function `z ↦ (w - z)⁻¹` on `V`. Given a finite family `E` of closed segments disjoint
-from `V` and a scalar function `g : ℂ → ℂ`, `HolomorphicFunctions.cauchyRiemannSum V g E hEV N` is
-the normalized `(N + 1)`-point left-endpoint Riemann sum of `w ↦ g w • cauchyKernel V w _` summed
-over the segments of `E`.
+For a pole $`w` outside an open set $`V \subseteq \mathbb{C}`,
+{forward}`TauCeti.HolomorphicFunctions.cauchyKernel` applied to $`V`, $`w` and $`hw` is the
+holomorphic function $`z \mapsto (w - z)^{-1}` on $`V`. Given a finite family $`E` of closed
+segments disjoint from $`V` and a scalar function $`g : \mathbb{C} \to \mathbb{C}`,
+{forward}`TauCeti.HolomorphicFunctions.cauchyRiemannSum` applied to $`V`, $`g`, $`E`, $`hEV` and
+$`N` is the normalized $`(N + 1)`-point left-endpoint Riemann sum of
+$`w \mapsto g(w) \bullet \operatorname{cauchyKernel}(V, w)` summed over the segments of $`E`.
 
-When `V ≤ U`, `f : holomorphicFunctions U`, and `E` carries a cycle `Γ` in `U \ V` that is
-null-homologous in `U`, winds once around every point of `V`, and integrates continuous functions as
-the sum of their segment integrals over `E`, the sequence `cauchyRiemannSum V (extend f) E hEV`
-converges to `restrict hVU f` in `holomorphicFunctions V` (uniformly on compact subsets of `V`).
-Combined with `IsCompact.exists_open_segments_cycle_windingNumber_eq_one`, every compact subset
-`K ⊆ U` admits a smaller open neighbourhood `V` of `K` with `V ≤ U` and a finite segment family
-`E` in `U \ V` on which these rational Cauchy sums converge to `restrict hVU f` for every
-`f : holomorphicFunctions U`.
+When $`V \le U`, $`f : \operatorname{holomorphicFunctions}(U)`, and $`E` carries a cycle $`\Gamma`
+in $`U \setminus V` that is null-homologous in $`U`, winds once around every point of $`V`, and
+integrates continuous functions as the sum of their segment integrals over $`E`, the sequence
+$`\operatorname{cauchyRiemannSum}(V, \operatorname{extend}(f), E, hEV)` converges to
+$`\operatorname{restrict}(hVU, f)` in
+{forward_lean (ns := TauCeti.HolomorphicFunctions)}`holomorphicFunctions V` (uniformly on compact
+subsets of $`V`). Combined with {name}`IsCompact.exists_open_segments_cycle_windingNumber_eq_one`,
+every compact subset $`K \subseteq U` admits a smaller open neighbourhood $`V` of $`K` with
+$`V \le U` and a finite segment family $`E` in $`U \setminus V` on which these rational Cauchy sums
+converge to $`\operatorname{restrict}(hVU, f)` for every
+$`f : \operatorname{holomorphicFunctions}(U)`.
 
-Finally, `AlgHom.toGerm_cauchyKernel` and `AlgHom.toGerm_cauchyRiemannSum` show that any unital
-complex-algebra homomorphism `Φ : holomorphicGerms s →ₐ[ℂ] A` sending the coordinate germ to `a`
-evaluates `toGerm hsV (cauchyKernel V w hw)` to `resolvent a w` and
-`toGerm hsV (cauchyRiemannSum V g E hEV N)` to the corresponding resolvent Riemann sum.
+Finally, {forward}`AlgHom.toGerm_cauchyKernel` and {forward}`AlgHom.toGerm_cauchyRiemannSum` show
+that any unital complex-algebra homomorphism $`\Phi` from $`\operatorname{holomorphicGerms}(s)` to a
+complex algebra $`A` sending the coordinate germ to $`a` evaluates
+$`\operatorname{toGerm}(hsV, \operatorname{cauchyKernel}(V, w, hw))` to
+$`\operatorname{resolvent}(a, w)` and
+$`\operatorname{toGerm}(hsV, \operatorname{cauchyRiemannSum}(V, g, E, hEV, N))` to the corresponding
+resolvent Riemann sum.
 
 ## References
 
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §2.4.
-* J. B. Conway, *A Course in Functional Analysis*, second edition, VII.4.
-* L. Ahlfors, *Complex Analysis*, Ch. 4.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §2.4.
+* J. B. Conway, _A Course in Functional Analysis_, second edition, VII.4.
+* L. Ahlfors, _Complex Analysis_, Ch. 4.
 -/
 
 public noncomputable section
@@ -60,11 +72,13 @@ namespace TauCeti.HolomorphicFunctions
 
 open Contour
 
-/-- The holomorphic Cauchy kernel `z ↦ (w - z)⁻¹` on an open set `V` avoiding `w`. -/
+/-- The holomorphic Cauchy kernel $`z \mapsto (w - z)^{-1}` on an open set {lean}`V` avoiding
+{lean}`w`. -/
 def cauchyKernel (V : Opens ℂ) (w : ℂ) (hw : w ∉ (V : Set ℂ)) : holomorphicFunctions V :=
   of V (fun z ↦ (w - z)⁻¹) (analyticOnNhd_sub_inv_iff.mpr hw).differentiableOn
 
-/-- Express `cauchyKernel` as `HolomorphicFunctions.of` applied to `z ↦ (w - z)⁻¹`. -/
+/-- Express {name}`cauchyKernel` as {name}`HolomorphicFunctions.of` applied to
+$`z \mapsto (w - z)^{-1}`. -/
 theorem cauchyKernel_def (V : Opens ℂ) (w : ℂ) (hw : w ∉ (V : Set ℂ)) :
     cauchyKernel V w hw =
       of V (fun z ↦ (w - z)⁻¹) (analyticOnNhd_sub_inv_iff.mpr hw).differentiableOn := (rfl)
@@ -80,7 +94,8 @@ theorem restrict_cauchyKernel {V W : Opens ℂ} (hWV : W ≤ V) (w : ℂ) (hw : 
     restrict hWV (cauchyKernel V w hw) = cauchyKernel W w (fun hwW ↦ hw (hWV hwW)) := by
   rw [cauchyKernel_def, cauchyKernel_def, restrict_of]
 
-/-- The germ of a Cauchy kernel near `s ⊆ V` is represented by `z ↦ (w - z)⁻¹`. -/
+/-- The germ of a Cauchy kernel near $`s \subseteq V` is represented by $`z \mapsto (w - z)^{-1}`.
+-/
 @[simp]
 theorem toGerm_cauchyKernel {s : Set ℂ} {V : Opens ℂ} (hs : s ⊆ V) (w : ℂ)
     (hw : w ∉ (V : Set ℂ)) :
@@ -89,8 +104,9 @@ theorem toGerm_cauchyKernel {s : Set ℂ} {V : Opens ℂ} (hs : s ⊆ V) (w : �
         (analyticOnNhd_sub_inv_iff.mpr fun hws ↦ hw (hs hws)) := by
   rw [cauchyKernel_def, toGerm_of]
 
-/-- Normalized `(N + 1)`-point left-endpoint Riemann sum of `w ↦ g w • cauchyKernel V w _` over a
-finite family `E` of segments disjoint from `V`. -/
+/-- Normalized $`(N + 1)`-point left-endpoint Riemann sum of
+$`w \mapsto g(w) \bullet \operatorname{cauchyKernel}(V, w)` over a finite family {lean}`E` of
+segments disjoint from {lean}`V`. -/
 def cauchyRiemannSum (V : Opens ℂ) (g : ℂ → ℂ) (E : Finset (ℂ × ℂ))
     (hEV : Disjoint (⋃ e ∈ E, segment ℝ e.1 e.2) (V : Set ℂ)) (N : ℕ) :
     holomorphicFunctions V :=
@@ -102,8 +118,8 @@ def cauchyRiemannSum (V : Opens ℂ) (g : ℂ → ℂ) (E : Finset (ℂ × ℂ))
             TauCeti.lineMap_div_mem_segment (Nat.cast_nonneg _)
               (by exact_mod_cast (Finset.mem_range.mp k.property).le))
 
-/-- Image of `cauchyRiemannSum` under any complex-linear map `ψ` whose values on the Cauchy kernels
-with poles on `E` are given by `r : ℂ → B`. -/
+/-- Image of {name}`cauchyRiemannSum` under any complex-linear map {lean}`ψ` whose values on the
+Cauchy kernels with poles on {lean}`E` are given by $`r : \mathbb{C} \to B`. -/
 theorem map_cauchyRiemannSum {V : Opens ℂ} {F B : Type*} [AddCommMonoid B] [Module ℂ B]
     [FunLike F (holomorphicFunctions V) B] [LinearMapClass F ℂ (holomorphicFunctions V) B]
     (ψ : F) (g : ℂ → ℂ) (E : Finset (ℂ × ℂ))
@@ -210,11 +226,12 @@ private theorem integral_segmentSum_eq_restrict {U V : Opens ℂ} (hVU : V ≤ U
     hw z.val z.property, mul_one, extend_apply f ⟨z.val, hVU z.property⟩,
     inv_mul_cancel_left₀ two_pi_I_ne_zero, restrict_apply]
 
-/-- **Convergence of Cauchy Riemann sums in `holomorphicFunctions V`.** If `V ≤ U`, `f` is
-holomorphic on `U`, and a finite segment family `E` in `U \ V` carries a cycle `Γ` that is
-null-homologous in `U`, winds once around every point of `V`, and integrates continuous scalar
-functions as the sum of their segment integrals over `E`, then `cauchyRiemannSum V (extend f) E hEV`
-converges to `restrict hVU f` in `holomorphicFunctions V`. -/
+/-- *Convergence of Cauchy Riemann sums in {lean}`holomorphicFunctions V`.* If $`V \le U`, {lean}`f`
+is holomorphic on {lean}`U`, and a finite segment family {lean}`E` in $`U \setminus V` carries a
+cycle {lean}`Γ` that is null-homologous in {lean}`U`, winds once around every point of {lean}`V`,
+and integrates continuous scalar functions as the sum of their segment integrals over {lean}`E`,
+then {lean}`cauchyRiemannSum V (extend f) E hEV` converges to {lean}`restrict hVU f` in
+{lean}`holomorphicFunctions V`. -/
 theorem tendsto_cauchyRiemannSum {U V : Opens ℂ} (hVU : V ≤ U) (f : holomorphicFunctions U)
     (E : Finset (ℂ × ℂ)) (hEU : (⋃ e ∈ E, segment ℝ e.1 e.2) ⊆ (U : Set ℂ))
     (hEV : Disjoint (⋃ e ∈ E, segment ℝ e.1 e.2) (V : Set ℂ)) (Γ : Cycle)
@@ -254,10 +271,12 @@ theorem tendsto_cauchyRiemannSum {U V : Opens ℂ} (hVU : V ≤ U) (f : holomorp
 end TauCeti.HolomorphicFunctions
 
 open TauCeti TauCeti.HolomorphicFunctions in
-/-- **Cauchy Riemann sum approximation on a neighbourhood of a compact set.** For a compact subset
-`K ⊆ U`, there exist an open neighbourhood `V` of `K` with `V ≤ U` and a finite segment family `E`
-in `U \ V` such that `cauchyRiemannSum V (extend f) E hEV` converges to `restrict hVU f` in
-`holomorphicFunctions V` for every `f : holomorphicFunctions U`. -/
+/-- *Cauchy Riemann sum approximation on a neighbourhood of a compact set.* For a compact subset
+$`K \subseteq U`, there exist an open neighbourhood $`V` of {lean}`K` with $`V \le U` and a finite
+segment family $`E` in $`U \setminus V` such that
+$`\operatorname{cauchyRiemannSum}(V, \operatorname{extend}(f), E, hEV)` converges to
+$`\operatorname{restrict}(hVU, f)` in {forward_lean}`holomorphicFunctions V` for every
+$`f : \operatorname{holomorphicFunctions}(U)`. -/
 theorem IsCompact.exists_cauchyRiemannSum_tendsto {K : Set ℂ} (hK : IsCompact K) (U : Opens ℂ)
     (hKU : K ⊆ U) :
     ∃ (V : Opens ℂ) (_ : K ⊆ V) (hVU : V ≤ U) (E : Finset (ℂ × ℂ))
@@ -274,8 +293,9 @@ namespace AlgHom
 
 open TauCeti TauCeti.HolomorphicFunctions
 
-/-- Any unital complex-algebra homomorphism on `holomorphicGerms s` sending the coordinate germ
-to `a` maps the germ of `cauchyKernel V w hw` (on `s ⊆ V`) to `resolvent a w`. -/
+/-- Any unital complex-algebra homomorphism on {lean}`holomorphicGerms s` sending the coordinate
+germ to {lean}`a` maps the germ of {lean}`cauchyKernel V w hw` (on $`s \subseteq V`) to
+{lean}`resolvent a w`. -/
 theorem toGerm_cauchyKernel {s : Set ℂ} {A : Type*} [Ring A] [Algebra ℂ A] {a : A}
     (Φ : holomorphicGerms s →ₐ[ℂ] A)
     (hid : Φ (holomorphicGerms.ofFun id analyticOnNhd_id) = a)
@@ -284,9 +304,9 @@ theorem toGerm_cauchyKernel {s : Set ℂ} {A : Type*} [Ring A] [Algebra ℂ A] {
   rw [HolomorphicFunctions.toGerm_cauchyKernel,
     Φ.map_holomorphicGermsOfFun_sub_inv_eq_resolvent hid]
 
-/-- Image of `cauchyRiemannSum` under `Φ ∘ toGerm hsV` for any unital complex-algebra homomorphism
-`Φ : holomorphicGerms s →ₐ[ℂ] A` sending the coordinate germ to `a`: every Cauchy kernel term
-evaluates to the corresponding resolvent of `a`. -/
+/-- Image of {name}`cauchyRiemannSum` under {lean}`Φ ∘ toGerm hsV` for any unital complex-algebra
+homomorphism {lean}`Φ : holomorphicGerms s →ₐ[ℂ] A` sending the coordinate germ to {lean}`a`: every
+Cauchy kernel term evaluates to the corresponding resolvent of {lean}`a`. -/
 theorem toGerm_cauchyRiemannSum {s : Set ℂ} {A : Type*} [Ring A] [Algebra ℂ A] {a : A}
     (Φ : holomorphicGerms s →ₐ[ℂ] A)
     (hid : Φ (holomorphicGerms.ofFun id analyticOnNhd_id) = a)

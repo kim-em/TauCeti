@@ -8,10 +8,12 @@ module
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Polygon.ClosingSide
 public import TauCeti.Analysis.Complex.PlaneSeparation.Segment
 
+set_option doc.verso true
+
 /-!
 # Separating nonconvex Schwarz--Christoffel sides from the closing sides
 
-The total turning exponent `-2` puts the first finite vertex, the last finite vertex, and the
+The total turning exponent $`-2` puts the first finite vertex, the last finite vertex, and the
 vertex at infinity on one horizontal line. If every intermediate vertex lies strictly above this
 line, a bounded polygon side can meet either closing side only at their common finite endpoint.
 This condition allows reentrant corners: the bounded sides need not have monotone directions.
@@ -22,8 +24,8 @@ upper half-plane bijectively onto the complementary component containing its bas
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section

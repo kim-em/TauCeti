@@ -8,30 +8,34 @@ module
 public import Mathlib.Analysis.Analytic.Order
 public import TauCeti.Analysis.Complex.HolomorphicFunctions.Basic
 import Mathlib.Analysis.Calculus.DSlope
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic order and divisibility of holomorphic functions
 
-For a holomorphic function `f` on an open set `U ⊆ ℂ` and a point `a ∈ U`, this file relates the
-analytic order of `f` at `a` to the ring structure of `holomorphicFunctions U`. The order is
-additive on products, is zero exactly when `f` does not vanish at `a`, and, on a connected domain,
-is infinite only for `f = 0` by the identity theorem. Hence the holomorphic functions on a
-connected open set form an integral domain.
+For a holomorphic function $`f` on an open set $`U \subseteq \mathbb{C}` and a point $`a \in U`,
+this file relates the analytic order of $`f` at $`a` to the ring structure of
+{forward_lean (ns := TauCeti.HolomorphicFunctions)}`holomorphicFunctions U`. The order is additive
+on products, is zero exactly when $`f` does not vanish at $`a`, and, on a connected domain, is
+infinite only for $`f = 0` by the identity theorem. Hence the holomorphic functions on a connected
+open set form an integral domain.
 
-The power `(z - a) ^ n` of the coordinate divides `f` exactly when `f` vanishes to order at least
-`n` at `a`, so a function vanishing to finite order `n` at `a` is `(z - a) ^ n` times a
-holomorphic function that does not vanish at `a`.
+The power $`(z - a)^n` of the coordinate divides $`f` exactly when $`f` vanishes to order at least
+$`n` at $`a`, so a function vanishing to finite order $`n` at $`a` is $`(z - a)^n` times a
+holomorphic function that does not vanish at $`a`.
 
 ## Main results
 
-* `TauCeti.HolomorphicFunctions.analyticOrderAt_extend_eq_top_iff`: on a connected domain, a
-  holomorphic function vanishing to infinite order at a point is zero.
-* `TauCeti.HolomorphicFunctions.instIsDomain`: on a connected open set, holomorphic functions
-  form an integral domain.
-* `TauCeti.HolomorphicFunctions.pow_dvd_iff_le_analyticOrderAt_extend`: `(z - a) ^ n` divides `f`
-  exactly when `f` vanishes to order at least `n` at `a`.
-* `TauCeti.HolomorphicFunctions.exists_eq_pow_mul_of_analyticOrderAt_extend_eq`: a function of
-  finite order `n` at `a` is `(z - a) ^ n` times a function that does not vanish at `a`.
+* {forward}`TauCeti.HolomorphicFunctions.analyticOrderAt_extend_eq_top_iff`: on a connected domain,
+  a holomorphic function vanishing to infinite order at a point is zero.
+* {forward}`TauCeti.HolomorphicFunctions.instIsDomain`: on a connected open set, holomorphic
+  functions form an integral domain.
+* {forward}`TauCeti.HolomorphicFunctions.pow_dvd_iff_le_analyticOrderAt_extend`: $`(z - a)^n`
+  divides $`f` exactly when $`f` vanishes to order at least $`n` at $`a`.
+* {forward}`TauCeti.HolomorphicFunctions.exists_eq_pow_mul_of_analyticOrderAt_extend_eq`: a function
+  of finite order $`n` at $`a` is $`(z - a)^n` times a function that does not vanish at $`a`.
 -/
 
 public noncomputable section
@@ -51,14 +55,14 @@ theorem analyticOrderAt_extend_mul (ha : a ∈ U) (f g : holomorphicFunctions U)
   rw [extend_mul, analyticOrderAt_mul (analyticOnNhd_extend le_rfl f a ha)
     (analyticOnNhd_extend le_rfl g a ha)]
 
-/-- A holomorphic function has analytic order zero at `a` exactly when it does not vanish
+/-- A holomorphic function has analytic order zero at {lean}`a` exactly when it does not vanish
 there. -/
 theorem analyticOrderAt_extend_eq_zero_iff (ha : a ∈ U) (f : holomorphicFunctions U) :
     analyticOrderAt (extend f) a = 0 ↔ eval a ha f ≠ 0 := by
   rw [(analyticOnNhd_extend le_rfl f a ha).analyticOrderAt_eq_zero, eval_apply,
     extend_apply f ⟨a, ha⟩]
 
-/-- The coordinate `z - a` vanishes to order exactly one at `a`. -/
+/-- The coordinate $`z - a` vanishes to order exactly one at {lean}`a`. -/
 @[simp]
 theorem analyticOrderAt_extend_coordinate_sub (ha : a ∈ U) :
     analyticOrderAt (extend (coordinate U - algebraMap ℂ _ a)) a = 1 := by
@@ -67,7 +71,8 @@ theorem analyticOrderAt_extend_coordinate_sub (ha : a ∈ U) :
     simp [extend_apply _ ⟨z, hz⟩]
   rw [analyticOrderAt_congr h, analyticOrderAt_id_sub_const_self]
 
-/-- The coordinate `z - a` raised to the `n`-th power vanishes to order exactly `n` at `a`. -/
+/-- The coordinate $`z - a` raised to the {lean}`n`-th power vanishes to order exactly {lean}`n` at
+{lean}`a`. -/
 @[simp]
 theorem analyticOrderAt_extend_coordinate_sub_pow (ha : a ∈ U) (n : ℕ) :
     analyticOrderAt (extend ((coordinate U - algebraMap ℂ _ a) ^ n)) a = n := by
@@ -104,10 +109,10 @@ instance [PreconnectedSpace U] : NoZeroDivisors (holomorphicFunctions U) where
 instance instIsDomain [ConnectedSpace U] : IsDomain (holomorphicFunctions U) :=
   NoZeroDivisors.to_isDomain (holomorphicFunctions U)
 
-/-! ### Division by powers of `z - a` -/
+/-! ### Division by powers of $`z - a` -/
 
-/-- The coordinate `z - a` divides a holomorphic function exactly when the function vanishes
-at `a`. The quotient is the `dslope` of the function at `a`. -/
+/-- The coordinate $`z - a` divides a holomorphic function exactly when the function vanishes
+at {lean}`a`. The quotient is the {name}`dslope` of the function at {lean}`a`. -/
 theorem coordinate_sub_dvd_iff (ha : a ∈ U) (f : holomorphicFunctions U) :
     coordinate U - algebraMap ℂ _ a ∣ f ↔ eval a ha f = 0 := by
   refine ⟨fun ⟨g, hg⟩ ↦ by simp [hg], fun hf ↦ ?_⟩
@@ -119,8 +124,8 @@ theorem coordinate_sub_dvd_iff (ha : a ∈ U) (f : holomorphicFunctions U) :
   rw [hf, sub_zero, smul_eq_mul, extend_apply] at h
   simpa using h.symm
 
-/-- The power `(z - a) ^ n` divides a holomorphic function exactly when the function vanishes to
-order at least `n` at `a`. -/
+/-- The power $`(z - a)^n` divides a holomorphic function exactly when the function vanishes to
+order at least {lean}`n` at {lean}`a`. -/
 theorem pow_dvd_iff_le_analyticOrderAt_extend (ha : a ∈ U) (f : holomorphicFunctions U)
     (n : ℕ) :
     (coordinate U - algebraMap ℂ _ a) ^ n ∣ f ↔ n ≤ analyticOrderAt (extend f) a := by
@@ -140,8 +145,8 @@ theorem pow_dvd_iff_le_analyticOrderAt_extend (ha : a ∈ U) (f : holomorphicFun
     rw [pow_succ']
     exact mul_dvd_mul_left _ (ih g hg)
 
-/-- A holomorphic function vanishing to finite order `n` at `a` is `(z - a) ^ n` times a
-holomorphic function that does not vanish at `a`. -/
+/-- A holomorphic function vanishing to finite order {lean}`n` at {lean}`a` is $`(z - a)^n` times a
+holomorphic function that does not vanish at {lean}`a`. -/
 theorem exists_eq_pow_mul_of_analyticOrderAt_extend_eq (ha : a ∈ U) {f : holomorphicFunctions U}
     {n : ℕ} (hf : analyticOrderAt (extend f) a = n) :
     ∃ g : holomorphicFunctions U, f = (coordinate U - algebraMap ℂ _ a) ^ n * g ∧

@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Complex.Poisson.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Topology.MetricSpace.Pseudo.Defs
 
+set_option doc.verso true
+
 /-!
 # Poisson representation from almost everywhere radial boundary values
 
@@ -23,8 +25,8 @@ weight on its boundary.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Springer, 1976, §4.3.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, Springer,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Springer, 1976, §4.3.
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, Springer,
   2016, Lemma C.2.9, p. 544.
 -/
 

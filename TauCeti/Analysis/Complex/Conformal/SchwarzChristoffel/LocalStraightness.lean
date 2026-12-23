@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Compactifica
 import TauCeti.Topology.MetricSpace.Embedding
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 
+set_option doc.verso true
+
 /-!
 # Local straightness of a simple Schwarz--Christoffel boundary
 
@@ -21,8 +23,8 @@ for identifying the complementary component mapped from the upper half-plane.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section

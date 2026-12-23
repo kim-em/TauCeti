@@ -9,13 +9,16 @@ public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Manifold
 public import TauCeti.Analysis.Complex.Fuchsian.DirichletDomain.Cofinite
 import TauCeti.Geometry.Manifold.Complex.Analytic
 
+set_option doc.verso true
+
 /-!
 # Cusp-free compactification and cocompact Fuchsian groups
 
-The coarse quotient of a discrete subgroup of `PSL(2, ℝ)` is compact exactly when the group is
-cofinite and has no cusp orbits. Compactness forces the dense coarse quotient to be closed in
-its Hausdorff compactification, so no cusp can be adjoined. Conversely, the compactification
-of a cofinite group is compact, and without cusps its coarse-quotient inclusion is surjective.
+The coarse quotient of a discrete subgroup of $`\operatorname{PSL}(2, \mathbb{R})` is compact
+exactly when the group is cofinite and has no cusp orbits. Compactness forces the dense coarse
+quotient to be closed in its Hausdorff compactification, so no cusp can be adjoined. Conversely, the
+compactification of a cofinite group is compact, and without cusps its coarse-quotient inclusion is
+surjective.
 
 When the cusp set is empty, this inclusion is a biholomorphism, with the ordinary inclusion
 as its forward map. Thus topological invariants and complex-analytic constructions on a compact
@@ -24,7 +27,7 @@ In particular, cell decompositions obtained from compact fundamental polygons de
 same compactified surface.
 
 The construction uses the open embedding and transported interior charts from
-`Subgroup.CompactifiedQuotient`, and the compactness theorem for cofinite groups. Cofiniteness
+{name}`Subgroup.CompactifiedQuotient`, and the compactness theorem for cofinite groups. Cofiniteness
 of a cocompact group follows from its compact Dirichlet fundamental domain and local finiteness
 of hyperbolic area.
 
@@ -33,8 +36,8 @@ cocompact: it is cofinite, and each of its cusps would be a cusp of the larger g
 
 ## References
 
-* Svetlana Katok, *Fuchsian Groups*, §§4.2–4.3.
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, §§2.4–2.5.
+* Svetlana Katok, _Fuchsian Groups_, §§4.2–4.3.
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, §§2.4–2.5.
 -/
 
 public noncomputable section
@@ -89,8 +92,8 @@ theorem compactSpace_quotient_iff_isCofinite_and_isEmpty_cuspOrbit :
     let := hΓ.compactSpace_compactifiedQuotient
     exact (CompactifiedQuotient.ofQuotientBiholomorph (Γ := Γ)).toHomeomorph.symm.compactSpace
 
-/-- **A finite-index subgroup of a cocompact Fuchsian group is cocompact.** It is cofinite, and
-it has no cusps since every cusp of the subgroup is a cusp of `Γ`. -/
+/-- *A finite-index subgroup of a cocompact Fuchsian group is cocompact.* It is cofinite, and
+it has no cusps since every cusp of the subgroup is a cusp of {lean}`Γ`. -/
 theorem compactSpace_orbitRel_quotient_of_le {Δ : Subgroup PSL(2, ℝ)}
     [CompactSpace (orbitRel.Quotient Γ ℍ)] (h : Δ ≤ Γ) [Δ.IsFiniteRelIndex Γ] :
     CompactSpace (orbitRel.Quotient Δ ℍ) := by

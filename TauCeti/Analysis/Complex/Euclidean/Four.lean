@@ -8,16 +8,21 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Lp.ProdLp
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The real coordinates of `ℂ²`
+# The real coordinates of $`\mathbb{C}^2`
 
-The `L²` product `WithLp 2 (ℂ × ℂ)` is linearly isometric to Euclidean four-space through the
-real coordinates `(z, w) ↦ (Re z, Im z, Re w, Im w)`.
+The $`L^2` product {lean}`WithLp 2 (ℂ × ℂ)` is linearly isometric to Euclidean four-space through
+the real coordinates
+$`(z, w) \mapsto (\operatorname{Re} z, \operatorname{Im} z, \operatorname{Re} w, \operatorname{Im} w)`.
 
 ## Main definitions
 
-* `TauCeti.complexProdToEuclideanFour`: the linear isometry `ℂ² ≃ ℝ⁴`.
+* {forward}`TauCeti.complexProdToEuclideanFour`: the linear isometry
+  $`\mathbb{C}^2 \simeq \mathbb{R}^4`.
 -/
 
 public section
@@ -26,9 +31,11 @@ noncomputable section
 
 namespace TauCeti
 
-/-- The linear isometry `ℂ² ≃ ℝ⁴`, `(z, w) ↦ (Re z, Im z, Re w, Im w)`, from the `L²` product
-`WithLp 2 (ℂ × ℂ)` to Euclidean four-space. It applies `Complex.orthonormalBasisOneI.repr` to
-each factor and then concatenates the two coordinate vectors along `finSumFinEquiv`. -/
+/-- The linear isometry $`\mathbb{C}^2 \simeq \mathbb{R}^4`,
+$`(z, w) \mapsto (\operatorname{Re} z, \operatorname{Im} z, \operatorname{Re} w, \operatorname{Im} w)`,
+from the $`L^2` product {lean}`WithLp 2 (ℂ × ℂ)` to Euclidean four-space. It applies
+{lean}`Complex.orthonormalBasisOneI.repr` to each factor and then concatenates the two coordinate
+vectors along {name}`finSumFinEquiv`. -/
 def complexProdToEuclideanFour : WithLp 2 (ℂ × ℂ) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4) :=
   (LinearIsometryEquiv.withLpProdCongr 2 Complex.orthonormalBasisOneI.repr
     Complex.orthonormalBasisOneI.repr).trans

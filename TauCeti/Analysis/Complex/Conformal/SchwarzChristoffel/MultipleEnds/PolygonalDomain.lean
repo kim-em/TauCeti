@@ -20,58 +20,61 @@ import TauCeti.Analysis.Complex.Conformal.LocalFrontier
 import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Converse
 import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Formula
 import TauCeti.Analysis.Normed.Field.Inversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwarz--Christoffel theorem for polygonal domains with several ends
 
-A polygonal domain can have several vertices at infinity: a strip has two.  Such a domain `U` is
-described here by its local geometry together with its shape far out.  Near each frontier point
-other than the finitely many vertices `v i` it coincides with an open half-plane, and near `v i`
-with the open sector of opening `(e i + 1) * π` at `v i`, where `e i ∈ (-1, 1)`.  Far out it is
-covered by finitely many pairwise disjoint ends `E k ⊆ U`, each of one of three kinds:
-* the far part `{ρ < ‖w - c‖, |arg ((w - c) / b)| < β * π / 2}` of a sector of opening `β * π`,
-  `0 < β < 2`, with turning exponent `e' k = -β - 1`;
-* a half-strip `{ρ < re ((w - c) / b), 0 < im ((w - c) / b) < π}` between two parallel sides, with
-  turning exponent `e' k = -1`;
-* the far part of the exterior of a closed half-strip, of opening `2 * π`, with turning exponent
-  `e' k = -3`.
-Its frontier is a finite union of closed segments and closed rays, `U` is simply connected, and
-some point lies outside the closure of `U`.
+A polygonal domain can have several vertices at infinity: a strip has two. Such a domain $`U` is
+described here by its local geometry together with its shape far out. Near each frontier point other
+than the finitely many vertices $`v(i)` it coincides with an open half-plane, and near $`v(i)` with
+the open sector of opening $`(e(i) + 1) \cdot \pi` at $`v(i)`, where $`e i \in (-1, 1)`. Far out it
+is covered by finitely many pairwise disjoint ends $`E k \subseteq U`, each of one of three kinds:
+* the far part $`\{\rho < \|w - c\|,\ |\arg((w - c) / b)| < \beta \cdot \pi / 2\}` of a sector of
+  opening $`\beta \cdot \pi`, $`0 < \beta < 2`, with turning exponent $`e' k = -\beta - 1`;
+* a half-strip
+  $`\{\rho < \operatorname{re}((w - c) / b),\ 0 < \operatorname{im}((w - c) / b) < \pi\}` between
+  two parallel sides, with turning exponent $`e'(k) = -1`;
+* the far part of the exterior of a closed half-strip, of opening $`2 \cdot \pi`, with turning
+  exponent $`e'(k) = -3`. Its frontier is a finite union of closed segments and closed rays, $`U` is
+  simply connected, and some point lies outside the closure of $`U`.
 
-Then an affine image `A * F + B` of the normalized Schwarz--Christoffel primitive `F` maps the
-upper half-plane bijectively onto `U`, where `F` has one real prevertex for each finite vertex and
-one for each end, with the exponents `e i` and `e' k`.  The point at infinity of the half-plane is
-sent to a point on a side, so all the turning exponents together sum to `-2`.
+Then an affine image $`A \cdot F + B` of the normalized Schwarz--Christoffel primitive $`F` maps the
+upper half-plane bijectively onto $`U`, where $`F` has one real prevertex for each finite vertex and
+one for each end, with the exponents $`e(i)` and $`e'(k)`. The point at infinity of the half-plane
+is sent to a point on a side, so all the turning exponents together sum to $`-2`.
 
-The proof inverts `U` about an exterior point `q`.  The inverted domain has locally connected
-frontier, so Carathéodory's theorem gives a Riemann map `f` whose inverted coordinate
-`g = (f - q)⁻¹` is continuous on the closed upper half-plane, and which sends the point at infinity
-of the half-plane to a chosen frontier point `w` on a side
-(`TauCeti.exists_bijOn_upperHalfPlaneSet_tendsto_of_isPreconnectedApproachAt`).  The real zeros of
-`g` are the accesses to infinity, and they correspond bijectively to the ends: distinct zeros lie in
-distinct ends by a crosscut argument, and every end is reached because `f` is bounded away from the
-zeros.  The side through `w` gives the condition at infinity
-(`TauCeti.tendsto_mul_logDeriv_deriv_of_inverted_coordinate_of_side`), and the local side, corner
-and end conditions of
-`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_boundary` follow from the
-local geometry of `U`.
+The proof inverts $`U` about an exterior point $`q`. The inverted domain has locally connected
+frontier, so Carathéodory's theorem gives a Riemann map $`f` whose inverted coordinate
+$`g = (f - q)^{-1}` is continuous on the closed upper half-plane, and which sends the point at
+infinity of the half-plane to a chosen frontier point $`w` on a side
+({name}`TauCeti.exists_bijOn_upperHalfPlaneSet_tendsto_of_isPreconnectedApproachAt`). The real zeros
+of $`g` are the accesses to infinity, and they correspond bijectively to the ends: distinct zeros
+lie in distinct ends by a crosscut argument, and every end is reached because $`f` is bounded away
+from the zeros. The side through $`w` gives the condition at infinity
+({name}`TauCeti.tendsto_mul_logDeriv_deriv_of_inverted_coordinate_of_side`), and the local side,
+corner and end conditions of
+{name}`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_boundary` follow from the
+local geometry of $`U`.
 
 ## Main results
 
-* `TauCeti.exists_bijOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_ends` -- a polygonal
-  domain with several ends is the image of the upper half-plane under an affine image of a
+* {forward}`TauCeti.exists_bijOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_ends` -- a
+  polygonal domain with several ends is the image of the upper half-plane under an affine image of a
   Schwarz--Christoffel primitive, with the prevertices of the finite vertices sent to the vertices
   and the prevertex of each end sent into that end.
-* `TauCeti.exponent_sum_eq_neg_two_of_polygonal_ends` -- the turning exponents of the finite
-  vertices and of the ends of such a domain sum to `-2`.
+* {forward}`TauCeti.exponent_sum_eq_neg_two_of_polygonal_ends` -- the turning exponents of the
+  finite vertices and of the ends of such a domain sum to $`-2`.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 * C. Carathéodory, Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung,
   Math. Ann. 73 (1913).
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Springer, 1992, Ch. 2.
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Springer, 1992, Ch. 2.
 -/
 
 public section
@@ -80,11 +83,12 @@ open Bornology Complex Filter Function Metric Set Topology UpperHalfPlane
 
 namespace TauCeti
 
-/-- **The side condition away from the prevertices.**  Let `g` be continuous on the closed upper
-half-plane and injective away from its zeros, with `q + g⁻¹` mapping the upper half-plane onto
-`U` and its nonzero real boundary values in the frontier of `U`.  At a real parameter `x` with
-`g x ≠ 0` which is not a prevertex `a i` of a vertex `v i`, the local half-plane description of
-`U` gives the side condition of the Schwarz--Christoffel formula for `q + g⁻¹`. -/
+/-- *The side condition away from the prevertices.* Let {lean}`g` be continuous on the closed upper
+half-plane and injective away from its zeros, with $`q + g^{-1}` mapping the upper half-plane onto
+{lean}`U` and its nonzero real boundary values in the frontier of {lean}`U`. At a real parameter
+{lean}`x` with {lean}`g x ≠ 0` which is not a prevertex $`a(i)` of a vertex $`v(i)`, the local
+half-plane description of {lean}`U` gives the side condition of the Schwarz--Christoffel formula for
+$`q + g^{-1}`. -/
 private theorem exists_ball_side_of_inverted_coordinate_of_ne_prevertex {ι : Type*} {g : ℂ → ℂ}
     {q : ℂ} {U : Set ℂ} (hgc : ContinuousOn g {z : ℂ | 0 ≤ z.im})
     (hgi : InjOn g {z : ℂ | 0 ≤ z.im ∧ g z ≠ 0})
@@ -106,13 +110,14 @@ private theorem exists_ball_side_of_inverted_coordinate_of_ne_prevertex {ι : Ty
   obtain ⟨r, hr, h₁, h₂, h₃, h₄⟩ := exists_ball_side_of_inverted_coordinate hgc hgi hgU hx hρ hU
   exact ⟨r, hr, p, b, hb, h₁, h₂, h₃, h₄⟩
 
-/-- **A Riemann map with a side point at infinity.**  Under the hypotheses of
-`TauCeti.exists_bijOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_ends`, there is a
-coordinate `g`, continuous on the closed upper half-plane, holomorphic and nonzero in the open one,
-and injective away from its zeros, such that `F = q + g⁻¹` maps the upper half-plane onto `U`.  Its
-nonzero real boundary values give frontier points of `U`, it has a nonzero limit at infinity, so
-that the point at infinity of the half-plane is sent to a side of `U`, and accordingly
-`z * F''(z) / F'(z) → -2` there.  Finally the vertices have distinct real prevertices `a i`. -/
+/-- *A Riemann map with a side point at infinity.* Under the hypotheses of
+{forward}`TauCeti.exists_bijOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_ends`, there
+is a coordinate $`g`, continuous on the closed upper half-plane, holomorphic and nonzero in the open
+one, and injective away from its zeros, such that $`F = q + g^{-1}` maps the upper half-plane onto
+{lean}`U`. Its nonzero real boundary values give frontier points of {lean}`U`, it has a nonzero
+limit at infinity, so that the point at infinity of the half-plane is sent to a side of {lean}`U`,
+and accordingly $`z \cdot F''(z) / F'(z) \to -2` there. Finally the vertices have distinct real
+prevertices $`a(i)`. -/
 private theorem exists_inverted_coordinate_of_polygonal_ends {ι : Type*} [Finite ι]
     {e : ι → ℝ} (he : ∀ i, e i ∈ Ioo (-1 : ℝ) 1) {U : Set ℂ} (hUo : IsOpen U)
     (hUs : IsSimplyConnected U) (hUb : ¬IsBounded U) {v : ι → ℂ} (hv : Injective v)
@@ -190,13 +195,14 @@ private theorem exists_inverted_coordinate_of_polygonal_ends {ι : Type*} [Finit
   exact tendsto_mul_logDeriv_deriv_of_inverted_coordinate_of_side hgc hgd hgne hgi hgU hginf hwg
     (hqU hw) hρ hn hUw
 
-/-- **The local conditions of the Schwarz--Christoffel formula at an end.**  Let `g = (f - q)⁻¹`
-be the inverted coordinate of the map `f = q + g⁻¹` of the upper half-plane, with a real zero `x`,
-and suppose that `f` maps the points of the upper half-plane near `x` into one of the three kinds
-of far end `E` (the far part of a sector of opening `(-e' - 1) * π`, of a half-strip, or of the
-exterior of a half-strip), which lies in the image of `f`.  Then `f` satisfies the local condition
-for a vertex at infinity with turning exponent `e'`, as required by
-`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_boundary`. -/
+/-- *The local conditions of the Schwarz--Christoffel formula at an end.* Let $`g = (f - q)^{-1}` be
+the inverted coordinate of the map $`f = q + g^{-1}` of the upper half-plane, with a real zero
+{lean}`x`, and suppose that {lean}`f` maps the points of the upper half-plane near {lean}`x` into
+one of the three kinds of far end {lean}`E` (the far part of a sector of opening
+$`(-e' - 1) \cdot \pi`, of a half-strip, or of the exterior of a half-strip), which lies in the
+image of {lean}`f`. Then {lean}`f` satisfies the local condition for a vertex at infinity with
+turning exponent {lean}`e'`, as required by
+{name}`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_boundary`. -/
 private theorem exists_ball_end_of_inverted_coordinate {g f : ℂ → ℂ} {q : ℂ}
     (hgc : ContinuousOn g {z : ℂ | 0 ≤ z.im}) (hgd : DifferentiableOn ℂ g upperHalfPlaneSet)
     (hf : f = fun z => q + (g z)⁻¹) (hgf : EqOn g (fun z => (f z - q)⁻¹) upperHalfPlaneSet)
@@ -246,9 +252,10 @@ private theorem exists_ball_end_of_inverted_coordinate {g f : ℂ → ℂ} {q : 
     exact Or.inr (Or.inr ⟨he', r, hr, ρ', c, b, hb, h₁, h₂, h₃, h₄⟩)
 
 /-- The Schwarz--Christoffel representation of a Riemann map of a polygonal domain with several
-ends, before its constants are named: a holomorphic bijection `f` of the upper half-plane onto `U`
-which is an affine image of the primitive, has the limit `-2` of `z * f''(z) / f'(z)` at infinity,
-tends to `v i` at `a i`, and takes values in `E k` near `a' k`. -/
+ends, before its constants are named: a holomorphic bijection $`f` of the upper half-plane onto
+{lean}`U` which is an affine image of the primitive, has the limit $`-2` of
+$`z \cdot f''(z) / f'(z)` at infinity, tends to $`v(i)` at $`a(i)`, and takes values in $`E(k)` near
+$`a'(k)`. -/
 private theorem exists_eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_ends
     {ι κ : Type*} [Fintype ι] [Fintype κ] (e : ι → ℝ) (he : ∀ i, e i ∈ Ioo (-1 : ℝ) 1)
     (e' : κ → ℝ) (z₀ : UpperHalfPlane) {U : Set ℂ} (hUo : IsOpen U) (hUs : IsSimplyConnected U)
@@ -327,20 +334,21 @@ private theorem exists_eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygon
     exact tendsto_const_nhds.add
       (((hgc _ (by simp)).tendsto.mono_left (nhdsWithin_mono _ hH)).inv₀ (hga i).1)
 
-/-- **The Schwarz--Christoffel theorem for polygonal domains with several ends.**  Let `U` be a
-simply connected, unbounded open set, with a point `q` outside its closure, whose frontier is a
-finite union of closed segments and closed rays.  Suppose that `U` coincides near each frontier
-point other than the distinct vertices `v i` with an open half-plane, and near the vertex `v i` with
-the open sector of opening `(e i + 1) * π` at `v i`, where `e i ∈ (-1, 1)`.  Suppose finally that
-far out `U` is covered by pairwise disjoint ends `E k ⊆ U`, each either the far part of a sector of
-opening `(-e' k - 1) * π` with `e' k ∈ (-3, -1)`, a half-strip between two parallel sides with
-`e' k = -1`, or the far part of the exterior of a closed half-strip with `e' k = -3`.
+/-- *The Schwarz--Christoffel theorem for polygonal domains with several ends.* Let {lean}`U` be a
+simply connected, unbounded open set, with a point {lean}`q` outside its closure, whose frontier is
+a finite union of closed segments and closed rays. Suppose that {lean}`U` coincides near each
+frontier point other than the distinct vertices $`v(i)` with an open half-plane, and near the vertex
+$`v(i)` with the open sector of opening $`(e(i) + 1) \cdot \pi` at $`v(i)`, where
+$`e i \in (-1, 1)`. Suppose finally that far out {lean}`U` is covered by pairwise disjoint ends
+$`E k \subseteq U`, each either the far part of a sector of opening $`(-e'(k) - 1) \cdot \pi` with
+$`e' k \in (-3, -1)`, a half-strip between two parallel sides with $`e'(k) = -1`, or the far part of
+the exterior of a closed half-strip with $`e'(k) = -3`.
 
-Then there are distinct real prevertices `a i` of the vertices and `a' k` of the ends, and
-constants `A ≠ 0` and `B`, such that `z ↦ A * F z + B` maps the upper half-plane bijectively onto
-`U`, where `F` is the normalized Schwarz--Christoffel primitive for these prevertices and the
-turning exponents `e i` and `e' k`.  The Schwarz--Christoffel vertex at `a i` is sent to `v i`, and
-near `a' k` the map takes its values in the end `E k`. -/
+Then there are distinct real prevertices $`a(i)` of the vertices and $`a'(k)` of the ends, and
+constants $`A \ne 0` and $`B`, such that $`z \mapsto A \cdot F(z) + B` maps the upper half-plane
+bijectively onto {lean}`U`, where $`F` is the normalized Schwarz--Christoffel primitive for these
+prevertices and the turning exponents $`e(i)` and $`e'(k)`. The Schwarz--Christoffel vertex at
+$`a(i)` is sent to $`v(i)`, and near $`a'(k)` the map takes its values in the end $`E(k)`. -/
 theorem exists_bijOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_ends
     {ι κ : Type*} [Fintype ι] [Fintype κ] (e : ι → ℝ) (he : ∀ i, e i ∈ Ioo (-1 : ℝ) 1)
     (e' : κ → ℝ) (z₀ : UpperHalfPlane) {U : Set ℂ} (hUo : IsOpen U) (hUs : IsSimplyConnected U)
@@ -393,10 +401,10 @@ theorem exists_bijOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_ends
   · filter_upwards [hfa' k, self_mem_nhdsWithin] with z hz hzH
     exact (congrArg (· ∈ E k) (hform hzH)).mp hz
 
-/-- **The angle sum of a polygonal domain with several ends.**  Under the hypotheses of
-`TauCeti.exists_bijOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_ends`, the turning
-exponents of the finite vertices and of the ends sum to `-2`.  For a strip, with two half-strip
-ends of exponent `-1` and no finite vertices, this is `-1 + -1 = -2`. -/
+/-- *The angle sum of a polygonal domain with several ends.* Under the hypotheses of
+{name}`TauCeti.exists_bijOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_ends`, the
+turning exponents of the finite vertices and of the ends sum to $`-2`. For a strip, with two
+half-strip ends of exponent $`-1` and no finite vertices, this is $`-1 + -1 = -2`. -/
 theorem exponent_sum_eq_neg_two_of_polygonal_ends
     {ι κ : Type*} [Fintype ι] [Fintype κ] (e : ι → ℝ) (he : ∀ i, e i ∈ Ioo (-1 : ℝ) 1)
     (e' : κ → ℝ) {U : Set ℂ} (hUo : IsOpen U) (hUs : IsSimplyConnected U)

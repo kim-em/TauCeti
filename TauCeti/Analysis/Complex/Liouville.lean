@@ -14,46 +14,51 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.Complex.LeviForm.MeanValue
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Liouville's theorem and affine rigidity
 
-An entire function `f` with `f(s) = -g(1 / s) / s²` near infinity, where `g` is continuous at
-`0`, vanishes identically (`Differentiable.eq_zero_of_eq_neg_inv_sq_smul`): it tends to `0` at
-infinity, so it is zero by Liouville's theorem. This is the transformation law of the coefficient
-of a one-form `f(t) dt = g(s) ds` under the change of coordinate `s = 1 / t`, and it shows that a
-holomorphic one-form on the Riemann sphere vanishes.
+An entire function $`f` with $`f(s) = -g(1 / s) / s^2` near infinity, where $`g` is continuous at
+$`0`, vanishes identically ({forward}`Differentiable.eq_zero_of_eq_neg_inv_sq_smul`): it tends to
+$`0` at infinity, so it is zero by Liouville's theorem. This is the transformation law of the
+coefficient of a one-form $`f(t)\,dt = g(s)\,ds` under the change of coordinate $`s = 1 / t`, and it
+shows that a holomorphic one-form on the Riemann sphere vanishes.
 
-An entire function that is little-o of `z ^ (n + 1)` is a polynomial of degree at most `n`
-(`Differentiable.exists_eq_polynomial_eval_of_isLittleO_pow`). In particular, an entire function
-that is little-o of `z²` is affine, with its value and derivative at zero as coefficients
-(`Differentiable.eq_affine_of_isLittleO_sq`). This strict-growth form of Liouville's theorem
-identifies the exponent in an order-one Hadamard factorization.
+An entire function that is little-o of $`z^{n + 1}` is a polynomial of degree at most $`n`
+({forward}`Differentiable.exists_eq_polynomial_eval_of_isLittleO_pow`). In particular, an entire
+function that is little-o of $`z^2` is affine, with its value and derivative at zero as coefficients
+({forward}`Differentiable.eq_affine_of_isLittleO_sq`). This strict-growth form of Liouville's
+theorem identifies the exponent in an order-one Hadamard factorization.
 
-An entire function whose iterated derivatives at `0` vanish beyond order `n` is the polynomial of
-degree at most `n` given by its Taylor coefficients
-(`Differentiable.exists_eq_polynomial_eval_of_iteratedDeriv_eq_zero`). Cauchy's estimates then
-show that an entire function bounded by `C R ^ s` on the circles `‖z‖ = R` for arbitrarily large
-`R` is a polynomial of degree at most `⌊s⌋₊`
-(`Differentiable.exists_eq_polynomial_eval_of_frequently_norm_le_rpow`); no bound between those
-circles is needed.
+An entire function whose iterated derivatives at $`0` vanish beyond order $`n` is the polynomial of
+degree at most $`n` given by its Taylor coefficients
+({forward}`Differentiable.exists_eq_polynomial_eval_of_iteratedDeriv_eq_zero`). Cauchy's estimates
+then show that an entire function bounded by $`C R^s` on the circles $`\|z\| = R` for arbitrarily
+large $`R` is a polynomial of degree at most $`\lfloor s\rfloor_+`
+({forward}`Differentiable.exists_eq_polynomial_eval_of_frequently_norm_le_rpow`); no bound between
+those circles is needed.
 
-An entire map `f : E → V` between complex inner product spaces, with `E` finite-dimensional and
-nonzero, vanishes when `‖f w‖² (1 + ‖w‖)^(-a)` is integrable for some `a < dim_ℝ E`
-(`Differentiable.eq_zero_of_integrable_norm_sq_mul_rpow`). This is Liouville's theorem in weighted
-`L²`: by the sub-mean inequality on balls, `‖f x‖²` is bounded by a multiple of `R^(a - dim_ℝ E)`
-for every large radius `R`.
+An entire map $`f : E \to V` between complex inner product spaces, with $`E` finite-dimensional and
+nonzero, vanishes when $`\|f(w)\|^2 (1 + \|w\|)^{-a}` is integrable for some
+$`a < \dim_{\mathbb{R}} E` ({forward}`Differentiable.eq_zero_of_integrable_norm_sq_mul_rpow`). This
+is Liouville's theorem in weighted $`L^2`: by the sub-mean inequality on balls, $`\|f(x)\|^2` is
+bounded by a multiple of $`R^{a - \dim_{\mathbb{R}} E}` for every large radius $`R`.
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Universitext, Springer, 2005,
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Universitext, Springer, 2005,
   Section 2.6.
-* `Growth.lean` and `Order.lean` in
-  [PrimeNumberTheoremAnd, revision df0ccba](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/df0ccba486bb86e273ecab565b6ab222c37f8320/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization),
+* Growth.lean and [Order.lean][Order] in [PrimeNumberTheoremAnd, revision
+  df0ccba](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/df0ccba486bb86e273ecab565b6ab222c37f8320/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization),
   whose order-rigidity step for the Hadamard quotient is the source of
-  `Differentiable.exists_eq_polynomial_eval_of_iteratedDeriv_eq_zero` and
-  `Differentiable.exists_eq_polynomial_eval_of_frequently_norm_le_rpow`; here only an unbounded
-  set of circles is assumed.
+  {forward}`Differentiable.exists_eq_polynomial_eval_of_iteratedDeriv_eq_zero` and
+  {forward}`Differentiable.exists_eq_polynomial_eval_of_frequently_norm_le_rpow`; here only an
+  unbounded set of circles is assumed.
+
+[Order]: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/df0ccba486bb86e273ecab565b6ab222c37f8320/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Order.lean
 -/
 
 public section
@@ -62,9 +67,9 @@ open Set Filter Topology
 
 namespace Differentiable
 
-/-- **Liouville's theorem for the transformation law of a one-form under `t ↦ 1 / t`.** If an entire
-function `f` satisfies `f(s) = -g(1 / s) / s²` near infinity, with `g` continuous at `0`, then
-`f` tends to `0` at infinity, so it vanishes. -/
+/-- *Liouville's theorem for the transformation law of a one-form under $`t \mapsto 1 / t`.* If an
+entire function {lean}`f` satisfies $`f(s) = -g(1 / s) / s^2` near infinity, with {lean}`g`
+continuous at $`0`, then {lean}`f` tends to $`0` at infinity, so it vanishes. -/
 theorem eq_zero_of_eq_neg_inv_sq_smul {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
     {f g : ℂ → F} (hf : Differentiable ℂ f) (hg : ContinuousAt g 0)
     (h : ∀ᶠ s in cocompact ℂ, f s = -(s ^ 2)⁻¹ • g s⁻¹) (t : ℂ) : f t = 0 := by
@@ -81,7 +86,8 @@ end Differentiable
 
 open Complex Bornology Asymptotics
 
-/-- An entire function that is little-o of `z ^ (n + 1)` is a polynomial of degree at most `n`. -/
+/-- An entire function that is little-o of $`z^{n + 1}` is a polynomial of degree at most {lean}`n`.
+-/
 theorem Differentiable.exists_eq_polynomial_eval_of_isLittleO_pow {n : ℕ} {f : ℂ → ℂ}
     (hf : Differentiable ℂ f) (h : f =o[cobounded ℂ] (· ^ (n + 1))) :
     ∃ p : Polynomial ℂ, p.natDegree ≤ n ∧ f = p.eval := by
@@ -99,8 +105,8 @@ theorem Differentiable.exists_eq_polynomial_eval_of_isLittleO_pow {n : ℕ} {f :
   refine isLittleO_irrefl ?_ (hlead.trans_isLittleO h)
   exact (eventually_ne_cobounded (0 : ℂ)).frequently.mono fun z hz ↦ pow_ne_zero _ hz
 
-/-- An entire function whose iterated derivatives at `0` vanish beyond order `n` is a polynomial
-of degree at most `n`. -/
+/-- An entire function whose iterated derivatives at $`0` vanish beyond order {lean}`n` is a
+polynomial of degree at most {lean}`n`. -/
 theorem Differentiable.exists_eq_polynomial_eval_of_iteratedDeriv_eq_zero {n : ℕ} {f : ℂ → ℂ}
     (hf : Differentiable ℂ f) (h : ∀ k, n < k → iteratedDeriv k f 0 = 0) :
     ∃ p : Polynomial ℂ, p.natDegree ≤ n ∧ f = p.eval := by
@@ -113,8 +119,9 @@ theorem Differentiable.exists_eq_polynomial_eval_of_iteratedDeriv_eq_zero {n : �
   · intro k hk
     simp [h k (by simpa using hk)]
 
-/-- **Liouville's theorem along a sequence of circles.** An entire function bounded by `C R ^ s`
-on the circles `‖z‖ = R` for arbitrarily large `R` is a polynomial of degree at most `⌊s⌋₊`. -/
+/-- *Liouville's theorem along a sequence of circles.* An entire function bounded by $`C R^s` on the
+circles $`\|z\| = R` for arbitrarily large $`R` is a polynomial of degree at most
+$`\lfloor s\rfloor_+`. -/
 theorem Differentiable.exists_eq_polynomial_eval_of_frequently_norm_le_rpow {f : ℂ → ℂ}
     (hf : Differentiable ℂ f) {C s : ℝ}
     (h : ∃ᶠ R in atTop, ∀ z ∈ Metric.sphere (0 : ℂ) R, ‖f z‖ ≤ C * R ^ s) :
@@ -152,8 +159,9 @@ theorem Differentiable.eq_affine_of_isLittleO_sq {f : ℂ → ℂ} (hf : Differe
 
 open MeasureTheory Metric Module
 
-/-- The sub-mean inequality on the ball `B(x, R)`, where the weight `(1 + ‖w‖)^(-b)` is at least
-`(1 + ‖x‖ + R)^(-b)`: `R^d μ(B(0, 1)) ‖f x‖² ≤ (1 + ‖x‖ + R)^b ∫ ‖f‖² (1 + ‖w‖)^(-b)`. -/
+/-- The sub-mean inequality on the ball $`B(x, R)`, where the weight $`(1 + \|w\|)^{-b}` is at least
+$`(1 + \|x\| + R)^{-b}`:
+$`R^d \mu(B(0, 1)) \|f(x)\|^2 \le (1 + \|x\| + R)^b \int \|f\|^2 (1 + \|w\|)^{-b}`. -/
 private theorem pow_mul_measureReal_ball_mul_norm_sq_le {E V : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E]
     [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
@@ -187,11 +195,12 @@ private theorem pow_mul_measureReal_ball_mul_norm_sq_le {E V : Type*}
       mul_le_mul_of_nonneg_left (setIntegral_le_integral hbi (ae_of_all _ fun w ↦ by positivity))
         (by positivity)
 
-/-- **Liouville's theorem in weighted `L²`.** Let `E` be a nonzero finite-dimensional complex
-inner product space with an additive Haar measure `μ`, and `f : E → V` an entire map to a complex
-inner product space. If `‖f w‖² (1 + ‖w‖)^(-a)` is integrable for some `a < dim_ℝ E`, then `f`
-vanishes. For `a > dim_ℝ E` the statement fails: on `ℂ` the constant `1` is square integrable for
-the weight `(1 + ‖w‖)^(-3)`. -/
+/-- *Liouville's theorem in weighted $`L^2`.* Let {lean}`E` be a nonzero finite-dimensional complex
+inner product space with an additive Haar measure {lean}`μ`, and $`f : E \to V` an entire map to a
+complex inner product space. If $`\|f(w)\|^2 (1 + \|w\|)^{-a}` is integrable for some
+$`a < \dim_{\mathbb{R}} E`, then {lean}`f` vanishes. For $`a > \dim_{\mathbb{R}} E` the statement
+fails: on $`\mathbb{C}` the constant $`1` is square integrable for the weight $`(1 + \|w\|)^{-3}`.
+-/
 theorem Differentiable.eq_zero_of_integrable_norm_sq_mul_rpow {E V : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] [Nontrivial E]
     [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]

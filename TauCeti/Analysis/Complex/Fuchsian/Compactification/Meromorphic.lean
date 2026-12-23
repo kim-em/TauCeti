@@ -8,45 +8,51 @@ module
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Manifold
 public import TauCeti.Analysis.Complex.Fuchsian.Cusp.Growth
 public import TauCeti.Analysis.Complex.Fuchsian.MeromorphicDescent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Meromorphic functions on the compactified quotient of a Fuchsian group
 
-Let `Γ ≤ PSL(2, ℝ)` be discrete, and let `F` be a function on the compactified quotient
-`Subgroup.CompactifiedQuotient Γ`, whose pullback to the upper half-plane is
-`f z = F (ofQuotient ⟦z⟧)`. This file decides when `F` is meromorphic, and computes its orders, in
-terms of `f` alone, at both kinds of points of the compactified quotient.
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be discrete, and let $`F` be a function on the
+compactified quotient {forward_lean}`Subgroup.CompactifiedQuotient Γ`, whose pullback to the upper
+half-plane is $`f(z) = F(\operatorname{ofQuotient}([z]))`. This file decides when $`F` is
+meromorphic, and computes its orders, in terms of $`f` alone, at both kinds of points of the
+compactified quotient.
 
-At the orbit of `z ∈ ℍ` the compactified quotient is the coarse quotient `Γ \ ℍ`, so meromorphic
-descent applies: `F` is meromorphic at the orbit of `z` exactly when `f` is meromorphic at `z`,
-and `ord_z f = m * ord_[z] F` for the order `m` of the stabilizer of `z`.
+At the orbit of $`z \in \mathbb{H}` the compactified quotient is the coarse quotient
+$`\Gamma \backslash \mathbb{H}`, so meromorphic descent applies: $`F` is meromorphic at the orbit of
+$`z` exactly when $`f` is meromorphic at $`z`, and
+$`\operatorname{ord}_z f = m \cdot \operatorname{ord}_z F` for the order $`m` of the stabilizer of
+$`z`.
 
-At an adjoined cusp, read in the q-coordinate chart of any normalized cusp datum `D` representing
-it, `F` is the cusp extension `TauCeti.Subgroup.CuspDatum.cuspExtension D f` on a punctured disc
-around `q = 0` (`Subgroup.CompactifiedQuotient.comp_cuspChart_symm_eventuallyEq`). Hence `F` is
-meromorphic at the cusp exactly when the cusp extension is meromorphic at `0`, with the same
-order. The q-expansion criteria for invariant functions holomorphic sufficiently high turn
-exponential growth of rate `2πk / w` in the scaling coordinate into meromorphy at the cusp with
-a pole of order at
-most `k`, and exponential decay of rate `2πn / w` into a zero of order at least `n`.
+At an adjoined cusp, read in the q-coordinate chart of any normalized cusp datum $`D` representing
+it, $`F` is the cusp extension {forward_lean}`TauCeti.Subgroup.CuspDatum.cuspExtension D f` on a
+punctured disc around $`q = 0`
+({forward}`Subgroup.CompactifiedQuotient.comp_cuspChart_symm_eventuallyEq`). Hence $`F` is
+meromorphic at the cusp exactly when the cusp extension is meromorphic at $`0`, with the same order.
+The q-expansion criteria for invariant functions holomorphic sufficiently high turn exponential
+growth of rate $`2\pi k / w` in the scaling coordinate into meromorphy at the cusp with a pole of
+order at most $`k`, and exponential decay of rate $`2\pi n / w` into a zero of order at least $`n`.
 
 ## Main declarations
 
-* `Subgroup.CompactifiedQuotient.meromorphicAt_ofQuotient_mk_iff` and
-  `Subgroup.CompactifiedQuotient.meromorphicOrderAt_comp_ofQuotient_mk`: meromorphy and the
+* {forward}`Subgroup.CompactifiedQuotient.meromorphicAt_ofQuotient_mk_iff` and
+  {forward}`Subgroup.CompactifiedQuotient.meromorphicOrderAt_comp_ofQuotient_mk`: meromorphy and the
   order formula at the orbit of a point of the upper half-plane.
-* `Subgroup.CompactifiedQuotient.meromorphicAt_ofCusp_iff` and
-  `Subgroup.CompactifiedQuotient.meromorphicOrderAt_ofCusp`: meromorphy and order at a cusp, in
-  the q-coordinate of any cusp datum representing it.
-* `Subgroup.CompactifiedQuotient.neg_le_meromorphicOrderAt_ofCusp` and
-  `Subgroup.CompactifiedQuotient.natCast_le_meromorphicOrderAt_ofCusp`: growth bounds the pole
-  order and decay bounds the zero order at a cusp.
+* {forward}`Subgroup.CompactifiedQuotient.meromorphicAt_ofCusp_iff` and
+  {forward}`Subgroup.CompactifiedQuotient.meromorphicOrderAt_ofCusp`: meromorphy and order at a
+  cusp, in the q-coordinate of any cusp datum representing it.
+* {forward}`Subgroup.CompactifiedQuotient.neg_le_meromorphicOrderAt_ofCusp` and
+  {forward}`Subgroup.CompactifiedQuotient.natCast_le_meromorphicOrderAt_ofCusp`: growth bounds the
+  pole order and decay bounds the zero order at a cusp.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, §§2.4–2.5.
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81,
   Springer, 1981, §19.
 -/
 
@@ -89,17 +95,18 @@ theorem meromorphicOrderAt_ofQuotient (F : Γ.CompactifiedQuotient → E)
 
 variable [CompleteSpace E]
 
-/-- **Meromorphy at the orbit of a point of the upper half-plane.** A function on the compactified
-quotient is meromorphic at the orbit of `z` exactly when its pullback to the upper half-plane is
-meromorphic at `z`, including at elliptic points. -/
+/-- *Meromorphy at the orbit of a point of the upper half-plane.* A function on the compactified
+quotient is meromorphic at the orbit of {lean}`z` exactly when its pullback to the upper half-plane
+is meromorphic at {lean}`z`, including at elliptic points. -/
 theorem meromorphicAt_ofQuotient_mk_iff {z : ℍ} :
     RiemannSurface.MeromorphicAt F (ofQuotient (Quotient.mk _ z)) ↔
       RiemannSurface.MeromorphicAt (F ∘ ofQuotient ∘ Quotient.mk _) z := by
   rw [meromorphicAt_ofQuotient_iff, ← Γ.meromorphicAt_comp_quotientMk_iff, Function.comp_assoc]
 
-/-- **The elliptic order formula on the compactified quotient.** Pulling a function on the
-compactified quotient back to the upper half-plane multiplies its order at the orbit of `z` by
-the order `m` of the stabilizer of `z`: `ord_z (F ∘ π) = m * ord_[z] F`. -/
+/-- *The elliptic order formula on the compactified quotient.* Pulling a function on the
+compactified quotient back to the upper half-plane multiplies its order at the orbit of {lean}`z` by
+the order $`m` of the stabilizer of {lean}`z`:
+$`\operatorname{ord}_z (F \circ \pi) = m \cdot \operatorname{ord}_z F`. -/
 theorem meromorphicOrderAt_comp_ofQuotient_mk (F : Γ.CompactifiedQuotient → E) (z : ℍ) :
     RiemannSurface.meromorphicOrderAt (F ∘ ofQuotient ∘ Quotient.mk (orbitRel Γ ℍ)) z =
       Nat.card (stabilizer Γ z) *
@@ -113,9 +120,10 @@ end Interior
 
 variable {F : Γ.CompactifiedQuotient → ℂ} {f : ℍ → ℂ}
 
-/-- **A function on the compactified quotient read in a cusp chart.** If `f` is the pullback of
-`F` to the upper half-plane, then near `q = 0`, away from `0`, the representative of `F` in the
-cusp chart of the cusp datum `D` is the cusp extension of `f` at `D`. -/
+/-- *A function on the compactified quotient read in a cusp chart.* If {lean}`f` is the pullback of
+{lean}`F` to the upper half-plane, then near $`q = 0`, away from $`0`, the representative of
+{lean}`F` in the cusp chart of the cusp datum {lean}`D` is the cusp extension of {lean}`f` at
+{lean}`D`. -/
 theorem comp_cuspChart_symm_eventuallyEq (D : Γ.CuspDatum) {A : ℝ} (hA : D.width ≤ A)
     (hF : ∀ z, F (ofQuotient (Quotient.mk _ z)) = f z) :
     F ∘ (cuspChart D hA).symm =ᶠ[𝓝[≠] 0] cuspExtension D f := by
@@ -124,9 +132,10 @@ theorem comp_cuspChart_symm_eventuallyEq (D : Γ.CuspDatum) {A : ℝ} (hA : D.wi
     cuspExtension_def, UpperHalfPlane.cuspFunction,
     Function.Periodic.cuspFunction_eq_of_ne_zero _ _ hq0, Function.comp_apply]
 
-/-- **Meromorphy at a cusp.** A function on the compactified quotient is meromorphic at the cusp
-orbit of a cusp datum `D` exactly when the cusp extension at `D` of its pullback `f` to the upper
-half-plane is meromorphic at `q = 0`. Any cusp datum representing the cusp orbit may be used. -/
+/-- *Meromorphy at a cusp.* A function on the compactified quotient is meromorphic at the cusp orbit
+of a cusp datum {lean}`D` exactly when the cusp extension at {lean}`D` of its pullback {lean}`f` to
+the upper half-plane is meromorphic at $`q = 0`. Any cusp datum representing the cusp orbit may be
+used. -/
 theorem meromorphicAt_ofCusp_iff (D : Γ.CuspDatum)
     (hF : ∀ z, F (ofQuotient (Quotient.mk _ z)) = f z) :
     RiemannSurface.MeromorphicAt F (ofCusp D.cuspOrbit) ↔ MeromorphicAt (cuspExtension D f) 0 := by
@@ -135,9 +144,9 @@ theorem meromorphicAt_ofCusp_iff (D : Γ.CuspDatum)
     cuspChart_ofCusp]
   exact MeromorphicAt.meromorphicAt_congr (comp_cuspChart_symm_eventuallyEq D le_rfl hF)
 
-/-- **The order at a cusp.** The order of a function on the compactified quotient at the cusp
-orbit of a cusp datum `D` is the order at `q = 0` of the cusp extension at `D` of its pullback `f`
-to the upper half-plane. Any cusp datum representing the cusp orbit may be used. -/
+/-- *The order at a cusp.* The order of a function on the compactified quotient at the cusp orbit of
+a cusp datum {lean}`D` is the order at $`q = 0` of the cusp extension at {lean}`D` of its pullback
+{lean}`f` to the upper half-plane. Any cusp datum representing the cusp orbit may be used. -/
 theorem meromorphicOrderAt_ofCusp (D : Γ.CuspDatum)
     (hF : ∀ z, F (ofQuotient (Quotient.mk _ z)) = f z) :
     RiemannSurface.meromorphicOrderAt F (ofCusp D.cuspOrbit) =
@@ -152,9 +161,9 @@ section Growth
 variable (hF : ∀ z, F (ofQuotient (Quotient.mk _ z)) = f z)
 include hF
 
-/-- **Meromorphic extension across a cusp.** If the pullback `f` of a function on the compactified
-quotient is holomorphic at sufficiently large normalized heights and grows at most like
-`exp (2πky / w)` in the scaling coordinate of a cusp datum of width `w`, then the function is
+/-- *Meromorphic extension across a cusp.* If the pullback {lean}`f` of a function on the
+compactified quotient is holomorphic at sufficiently large normalized heights and grows at most like
+$`\exp(2\pi k y / w)` in the scaling coordinate of a cusp datum of width $`w`, then the function is
 meromorphic at that cusp. -/
 theorem meromorphicAt_ofCusp_of_isBigO (D : Γ.CuspDatum) (k : ℤ)
     (hhol : ∀ᶠ z in atImInfty, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f (D.scaling⁻¹ • z))
@@ -164,11 +173,11 @@ theorem meromorphicAt_ofCusp_of_isBigO (D : Γ.CuspDatum) (k : ℤ)
   (meromorphicAt_ofCusp_iff D hF).2 <| meromorphicAt_cuspExtension_zero D k f
     (fun g ↦ apply_smul_of_forall_eq hF g) hhol hbound
 
-/-- **Growth bounds the pole order at a cusp.** If the pullback `f` of a function on the
-compactified quotient is holomorphic sufficiently high and grows at most like `exp (2πky / w)`
-in the scaling coordinate of a cusp datum of width `w`, then the order of the function at that
+/-- *Growth bounds the pole order at a cusp.* If the pullback {lean}`f` of a function on the
+compactified quotient is holomorphic sufficiently high and grows at most like $`\exp(2\pi k y / w)`
+in the scaling coordinate of a cusp datum of width $`w`, then the order of the function at that
 cusp is at
-least `-k`. -/
+least $`-k`. -/
 theorem neg_le_meromorphicOrderAt_ofCusp (D : Γ.CuspDatum) (k : ℤ)
     (hhol : ∀ᶠ z in atImInfty, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f (D.scaling⁻¹ • z))
     (hbound : (fun z : ℍ ↦ f (D.scaling⁻¹ • z)) =O[atImInfty]
@@ -178,10 +187,10 @@ theorem neg_le_meromorphicOrderAt_ofCusp (D : Γ.CuspDatum) (k : ℤ)
   exact neg_le_meromorphicOrderAt_cuspExtension D k f (fun g ↦ apply_smul_of_forall_eq hF g)
     hhol hbound
 
-/-- **Decay bounds the zero order at a cusp.** If the pullback `f` of a function on the
+/-- *Decay bounds the zero order at a cusp.* If the pullback {lean}`f` of a function on the
 compactified quotient is holomorphic sufficiently high and decays at least like
-`exp (-2πny / w)` in the scaling coordinate of a cusp datum of width `w`, then the function
-vanishes to order at least `n` at that
+$`\exp(-2\pi n y / w)` in the scaling coordinate of a cusp datum of width $`w`, then the function
+vanishes to order at least {lean}`n` at that
 cusp. -/
 theorem natCast_le_meromorphicOrderAt_ofCusp (D : Γ.CuspDatum) (n : ℕ)
     (hhol : ∀ᶠ z in atImInfty, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f (D.scaling⁻¹ • z))

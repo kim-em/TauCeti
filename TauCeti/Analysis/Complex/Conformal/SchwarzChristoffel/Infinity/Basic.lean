@@ -11,59 +11,65 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwarz--Christoffel vertex at infinity
 
 The real axis is only part of the boundary of the upper half-plane: the prevertices divide it into
 finitely many bounded intervals and two unbounded ones, and the two unbounded ones are a single
-boundary arc through the point at infinity.  The polygon a Schwarz--Christoffel map is meant to
+boundary arc through the point at infinity. The polygon a Schwarz--Christoffel map is meant to
 parametrize can therefore close up only if the map has a limit at infinity, and this file proves
-that it does, under the hypothesis that the total turning exponent `∑ i, e i` is less than `-1`.
-That hypothesis is the classical closing condition: for a bounded polygon with interior angles
-`α i` and no prevertex at infinity, `e i = α i / π - 1` and the angle sum forces `∑ i, e i = -2`.
+that it does, under the hypothesis that the total turning exponent $`\sum_i e(i)` is less than
+$`-1`. That hypothesis is the classical closing condition: for a bounded polygon with interior
+angles $`\alpha i` and no prevertex at infinity, $`e i = \alpha i / \pi - 1` and the angle sum
+forces $`\sum_i e(i) = -2`.
 
-Far from all the prevertices, `dist z (a i)` is caught between `‖z‖ / 2` and `2 ‖z‖`, so the
-integrand `∏ i, (z - a i) ^ (e i)` is bounded by `C * ‖z‖ ^ ∑ i, e i`
-(`TauCeti.exists_norm_schwarzChristoffelIntegrand_le_of_le_norm`), for any exponents whatever.
-Only the sign of `∑ i, e i` makes that a decay estimate, and with `∑ i, e i < -1` the
-dominating function is integrable along a vertical ray, and the map is estimated between any two
+Far from all the prevertices, $`\operatorname{dist}(z, a(i))` is caught between $`\|z\| / 2` and
+$`2 \|z\|`, so the integrand $`\prod_i (z - a(i))^{e(i)}` is bounded by $`C \|z\|^{\sum_i e(i)}`
+({forward}`TauCeti.exists_norm_schwarzChristoffelIntegrand_le_of_le_norm`), for any exponents
+whatever. Only the sign of $`\sum_i e(i)` makes that a decay estimate, and with $`\sum_i e(i) < -1`
+the dominating function is integrable along a vertical ray, and the map is estimated between any two
 far-away points of the half-plane by running up a vertical ray from the first, across a horizontal
-segment at the common height `‖z‖ + ‖w‖`, and back down to the second: all three pieces stay far
-from the prevertices, and all three contributions are `O(R ^ (∑ i, e i + 1))` when both points have
-norm at least `R`.  That is the Cauchy criterion along `cobounded ℂ ⊓ 𝓟 upperHalfPlaneSet`, and
-completeness of `ℂ` turns it into the limit `TauCeti.schwarzChristoffelVertexAtInfinity`.
+segment at the common height $`\|z\| + \|w\|`, and back down to the second: all three pieces stay
+far from the prevertices, and all three contributions are $`O(R^{\sum_i e(i) + 1})` when both points
+have norm at least $`R`. That is the Cauchy criterion along the filter {name}`Bornology.cobounded`
+on $`\mathbb{C}` intersected with the principal filter of the upper half-plane, and completeness of
+$`\mathbb{C}` turns it into the limit {forward}`TauCeti.schwarzChristoffelVertexAtInfinity`.
 
-The boundary consequence is `TauCeti.tendsto_schwarzChristoffelBoundaryValue_atInfinity`: any
-family of boundary values of the map along the real axis converges to that same point as the
-real parameter leaves every bounded set.  Applied to the two unbounded boundary intervals it says
-that the two unbounded image edges run to one and the same point, which is what closes the
-boundary path up into a polygon; identifying the closed path with a prescribed polygon, and the
-image of the half-plane with its interior, is left to later work.
+The boundary consequence is {forward}`TauCeti.tendsto_schwarzChristoffelBoundaryValue_atInfinity`:
+any family of boundary values of the map along the real axis converges to that same point as the
+real parameter leaves every bounded set. Applied to the two unbounded boundary intervals it says
+that the two unbounded image edges run to one and the same point, which is what closes the boundary
+path up into a polygon; identifying the closed path with a prescribed polygon, and the image of the
+half-plane with its interior, is left to later work.
 
 ## Main definitions
 
-* `TauCeti.schwarzChristoffelVertexAtInfinity` -- the boundary value of the Schwarz--Christoffel
-  primitive at the point at infinity.
+* {forward}`TauCeti.schwarzChristoffelVertexAtInfinity` -- the boundary value of the
+  Schwarz--Christoffel primitive at the point at infinity.
 
 ## Main results
 
-* `TauCeti.exists_norm_schwarzChristoffelIntegrand_le_of_le_norm` -- far from every prevertex the
-  integrand is dominated by a constant multiple of `‖z‖ ^ ∑ i, e i`.
-* `TauCeti.tendsto_schwarzChristoffelPrimitive_atInfinity` -- the map converges to
-  `schwarzChristoffelVertexAtInfinity` along the upper half-plane at infinity.
-* `TauCeti.schwarzChristoffelVertexAtInfinity_change_base` -- changing the base point translates
-  that boundary value by the same constant as every other one.
-* `TauCeti.tendsto_schwarzChristoffelBoundaryValue_atInfinity` -- boundary values along the real
-  axis converge to it, and hence
-  `TauCeti.tendsto_limUnder_schwarzChristoffelPrimitive_atTop` and
-  `TauCeti.tendsto_limUnder_schwarzChristoffelPrimitive_atBot`: the two unbounded image edges close
-  up at one point.
+* {forward}`TauCeti.exists_norm_schwarzChristoffelIntegrand_le_of_le_norm` -- far from every
+  prevertex the integrand is dominated by a constant multiple of $`\|z\|^{\sum_i e(i)}`.
+* {forward}`TauCeti.tendsto_schwarzChristoffelPrimitive_atInfinity` -- the map converges to
+  {forward (full := TauCeti.schwarzChristoffelVertexAtInfinity)}`schwarzChristoffelVertexAtInfinity`
+  along the upper half-plane at infinity.
+* {forward}`TauCeti.schwarzChristoffelVertexAtInfinity_change_base` -- changing the base point
+  translates that boundary value by the same constant as every other one.
+* {forward}`TauCeti.tendsto_schwarzChristoffelBoundaryValue_atInfinity` -- boundary values along the
+  real axis converge to it, and hence
+  {forward}`TauCeti.tendsto_limUnder_schwarzChristoffelPrimitive_atTop` and
+  {forward}`TauCeti.tendsto_limUnder_schwarzChristoffelPrimitive_atBot`: the two unbounded image
+  edges close up at one point.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -80,11 +86,12 @@ variable {ι : Type*} [Fintype ι]
 
 /-! ### The size of the integrand at infinity -/
 
-/-- **The Schwarz--Christoffel integrand is bounded by a multiple of `‖z‖ ^ ∑ i, e i` at
-infinity.**  Once `‖z‖` is large compared with the prevertices, every distance `dist z (a i)` lies
-between `‖z‖ / 2` and `2 ‖z‖`, so each factor `dist z (a i) ^ e i` differs from `‖z‖ ^ e i` by at
-most the fixed factor `2 ^ |e i|`.  No sign hypothesis is placed on `e`, so the bound is a genuine
-decay estimate only when `∑ i, e i < 0`. -/
+/-- *The Schwarz--Christoffel integrand is bounded by a multiple of $`\|z\|^{\sum_i e(i)}` at
+infinity.* Once $`\|z\|` is large compared with the prevertices, every distance
+$`\operatorname{dist}(z, a(i))` lies between $`\|z\| / 2` and $`2 \|z\|`, so each factor
+$`\operatorname{dist} z (a i)^e i` differs from $`\|z\|^e i` by at most the fixed factor
+$`2^{|e(i)|}`. No sign hypothesis is placed on {lean}`e`, so the bound is a genuine decay estimate
+only when {lean}`∑ i, e i < 0`. -/
 theorem exists_norm_schwarzChristoffelIntegrand_le_of_le_norm (a e : ι → ℝ) :
     ∃ C > 0, ∃ R > 0, ∀ z : ℂ, R ≤ ‖z‖ →
       ‖schwarzChristoffelIntegrand a e z‖ ≤ C * ‖z‖ ^ ∑ i, e i := by
@@ -126,10 +133,10 @@ theorem exists_norm_schwarzChristoffelIntegrand_le_of_le_norm (a e : ι → ℝ)
 
 /-! ### Displacement along segments of the half-plane -/
 
-/-- Running up the vertical ray from a far-away point `z` of the upper half-plane to the height
-`T` moves the Schwarz--Christoffel primitive by `O (‖z‖ ^ (∑ i, e i + 1))`, uniformly in `T`.  The
-ray stays at distance at least `(‖z‖ + s) / 2` from the origin, so the integrand is dominated
-there by an integrable function of the height. -/
+/-- Running up the vertical ray from a far-away point {lean}`z` of the upper half-plane to the
+height {lean}`T` moves the Schwarz--Christoffel primitive by $`O(\|z\|^{\sum_i e(i) + 1})`,
+uniformly in {lean}`T`. The ray stays at distance at least $`(\|z\| + s) / 2` from the origin, so
+the integrand is dominated there by an integrable function of the height. -/
 private theorem norm_schwarzChristoffelPrimitive_sub_le_vertical (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) {C R : ℝ} (hC : 0 < C)
     (hbd : ∀ w : ℂ, R ≤ ‖w‖ → ‖schwarzChristoffelIntegrand a e w‖ ≤ C * ‖w‖ ^ ∑ i, e i)
@@ -188,9 +195,9 @@ private theorem norm_schwarzChristoffelPrimitive_sub_le_vertical (a e : ι → �
   rw [hKdef]
   ring
 
-/-- Crossing the upper half-plane along a horizontal segment at height `T` moves the
-Schwarz--Christoffel primitive by at most `C * T ^ (∑ i, e i)` times the length of the segment:
-every point of the segment has norm at least `T`. -/
+/-- Crossing the upper half-plane along a horizontal segment at height {lean}`T` moves the
+Schwarz--Christoffel primitive by at most {lean}`C * T ^ (∑ i, e i)` times the length of the
+segment: every point of the segment has norm at least {lean}`T`. -/
 private theorem norm_schwarzChristoffelPrimitive_sub_le_horizontal (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) {C R : ℝ} (hC : 0 < C)
     (hbd : ∀ w : ℂ, R ≤ ‖w‖ → ‖schwarzChristoffelIntegrand a e w‖ ≤ C * ‖w‖ ^ ∑ i, e i)
@@ -237,9 +244,9 @@ private theorem norm_schwarzChristoffelPrimitive_sub_le_horizontal (a e : ι →
 
 /-! ### The limit at infinity -/
 
-/-- **The Schwarz--Christoffel primitive converges at infinity** when the total turning exponent
-is less than `-1`.  The estimate runs from `z` up a vertical ray, across at the height
-`‖z‖ + ‖w‖`, and down to `w`. -/
+/-- *The Schwarz--Christoffel primitive converges at infinity* when the total turning exponent
+is less than $`-1`.  The estimate runs from $`z` up a vertical ray, across at the height
+$`\|z\| + \|w\|`, and down to $`w`. -/
 private theorem exists_tendsto_schwarzChristoffelPrimitive_atInfinity (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) (hS : ∑ i, e i < -1) :
     ∃ v : ℂ, Tendsto (schwarzChristoffelPrimitive a e z₀)
@@ -291,15 +298,15 @@ private theorem exists_tendsto_schwarzChristoffelPrimitive_atInfinity (a e : ι 
     _ = M * R' ^ (S + 1) := by rw [hMdef]; ring
     _ < ε := hR'ε
 
-/-- The **Schwarz--Christoffel vertex at infinity**: the boundary value at the point at infinity
-of the primitive normalized at `z₀`.  It is a genuine limit when the total turning exponent
-`∑ i, e i` is less than `-1`, which is the classical condition for the image polygon to close
+/-- The *Schwarz--Christoffel vertex at infinity*: the boundary value at the point at infinity
+of the primitive normalized at {lean}`z₀`.  It is a genuine limit when the total turning exponent
+{lean}`∑ i, e i` is less than $`-1`, which is the classical condition for the image polygon to close
 up. -/
 def schwarzChristoffelVertexAtInfinity (a e : ι → ℝ) (z₀ : UpperHalfPlane) : ℂ :=
   limUnder (cobounded ℂ ⊓ 𝓟 upperHalfPlaneSet) (schwarzChristoffelPrimitive a e z₀)
 
-/-- The Schwarz--Christoffel primitive converges to `schwarzChristoffelVertexAtInfinity` along the
-upper half-plane at infinity. -/
+/-- The Schwarz--Christoffel primitive converges to {name}`schwarzChristoffelVertexAtInfinity` along
+the upper half-plane at infinity. -/
 theorem tendsto_schwarzChristoffelPrimitive_atInfinity (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     (hS : ∑ i, e i < -1) :
     Tendsto (schwarzChristoffelPrimitive a e z₀) (cobounded ℂ ⊓ 𝓟 upperHalfPlaneSet)
@@ -321,10 +328,10 @@ theorem schwarzChristoffelVertexAtInfinity_change_base (a e : ι → ℝ) (b c :
 
 /-! ### Closing the boundary path up -/
 
-/-- **Boundary values of the Schwarz--Christoffel map converge to its vertex at infinity.**  If
-`L x` is the boundary value at the real point `x` — the limit of the map along the upper
-half-plane at `x` — for all `x` in a filter along which `|x|` tends to infinity, then `L` tends to
-`schwarzChristoffelVertexAtInfinity` along that filter. -/
+/-- *Boundary values of the Schwarz--Christoffel map converge to its vertex at infinity.* If $`L(x)`
+is the boundary value at the real point $`x` — the limit of the map along the upper half-plane at
+$`x` — for all $`x` in a filter along which $`|x|` tends to infinity, then {lean}`L` tends to
+{name}`schwarzChristoffelVertexAtInfinity` along that filter. -/
 theorem tendsto_schwarzChristoffelBoundaryValue_atInfinity (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     (hS : ∑ i, e i < -1) {l : Filter ℝ} {L : ℝ → ℂ}
     (hl : Tendsto (fun x : ℝ => |x|) l atTop)
@@ -361,8 +368,8 @@ theorem tendsto_schwarzChristoffelBoundaryValue_atInfinity (a e : ι → ℝ) (z
     exact hkey z hzR hzU
   linarith
 
-/-- **The right-hand unbounded image edge of the Schwarz--Christoffel map runs to its vertex at
-infinity.**  Beyond every prevertex the map has a boundary value at each real point, by the
+/-- *The right-hand unbounded image edge of the Schwarz--Christoffel map runs to its vertex at
+infinity.*  Beyond every prevertex the map has a boundary value at each real point, by the
 straight-edge continuation, and those values converge to the vertex at infinity. -/
 theorem tendsto_limUnder_schwarzChristoffelPrimitive_atTop (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     (hS : ∑ i, e i < -1) :
@@ -378,8 +385,8 @@ theorem tendsto_limUnder_schwarzChristoffelPrimitive_atTop (a e : ι → ℝ) (z
   have h := hL x ⟨hx, by linarith⟩
   rwa [h.limUnder_eq]
 
-/-- **The left-hand unbounded image edge of the Schwarz--Christoffel map runs to its vertex at
-infinity.**  Together with `tendsto_limUnder_schwarzChristoffelPrimitive_atTop` this closes the
+/-- *The left-hand unbounded image edge of the Schwarz--Christoffel map runs to its vertex at
+infinity.*  Together with {name}`tendsto_limUnder_schwarzChristoffelPrimitive_atTop` this closes the
 boundary path up: the two unbounded image edges have one and the same endpoint. -/
 theorem tendsto_limUnder_schwarzChristoffelPrimitive_atBot (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     (hS : ∑ i, e i < -1) :

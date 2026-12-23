@@ -10,46 +10,52 @@ public import TauCeti.Analysis.Complex.Wirtinger.Holomorphic
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Complex.CauchyKernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy transform with parameters
 
-For a compactly supported `C¹` map `f : ℂ → F` into a complex Banach space, the Cauchy transform
-`T f w = π⁻¹ ∫ (w - z)⁻¹ • f z` solves the inhomogeneous Cauchy–Riemann equation
-`\bar∂ (T f) = f` on the whole plane and is holomorphic off the support of `f`
-(`TauCeti.Analysis.Complex.Pompeiu.Basic`). This file studies the transform when `f` depends
-on parameters, as needed to solve `\bar∂ u = f` with smooth or holomorphic dependence on
-parameters. Normalizing constants play no role in regularity, so the statements are about the
-unnormalized integral `∫ (w - z)⁻¹ • f z`.
+For a compactly supported $`C^1` map $`f : \mathbb{C} \to F` into a complex Banach space, the Cauchy
+transform $`(T f)(w) = \pi^{-1} \int (w - z)^{-1} \cdot f(z)` solves the inhomogeneous
+Cauchy–Riemann equation $`\bar\partial (T f) = f` on the whole plane and is holomorphic off the
+support of $`f` ({module}`TauCeti.Analysis.Complex.Pompeiu.Basic`). This file studies the transform
+when $`f` depends on parameters, as needed to solve $`\bar\partial u = f` with smooth or holomorphic
+dependence on parameters. Normalizing constants play no role in regularity, so the statements are
+about the unnormalized integral $`\int (w - z)^{-1} \cdot f(z)`.
 
-* Let `g : P → ℂ → F` be jointly `C^n` on `s ×ˢ univ`, for an open set `s` of a real normed space
-  `P`, with `g p z = 0` for `p ∈ s` and `z` outside a fixed compact set `k`. The transform
-  `(p, w) ↦ ∫ (w - z)⁻¹ • g p z` is jointly `C^n` on `s ×ˢ univ`: this is smoothness of the
-  convolution of the locally integrable Cauchy kernel with a compactly supported family, after the
-  substitution `ζ = w - z`. Its derivative in `p` is the transform of the derivative of `g` in `p`,
-  so every parameter derivative commutes with the transform. By
-  `TauCeti.differentiableOn_cauchyTransform_compl_tsupport`, for every `p ∈ s` the transform of
-  `g p` is holomorphic off `tsupport (g p) ⊆ k`, so off `k`, a region that does not depend on `p`.
-* When the parameter space `Q` is complex, the conjugate Wirtinger derivative in `q` commutes with
-  the transform. In particular, if `g q z` is holomorphic in `q` for every `z`, so is the
-  transform of `g q` at every point `w`.
+* Let $`g : P \to \mathbb{C} \to F` be jointly $`C^n` on $`s \times \operatorname{univ}`, for an
+  open set $`s` of a real normed space $`P`, with $`g(p, z) = 0` for $`p \in s` and $`z` outside a
+  fixed compact set $`k`. The transform $`(p, w) \mapsto \int (w - z)^{-1} \cdot g(p, z)` is jointly
+  $`C^n` on $`s \times \operatorname{univ}`: this is smoothness of the convolution of the locally
+  integrable Cauchy kernel with a compactly supported family, after the substitution
+  $`\zeta = w - z`. Its derivative in $`p` is the transform of the derivative of $`g` in $`p`, so
+  every parameter derivative commutes with the transform. By
+  {name}`TauCeti.differentiableOn_cauchyTransform_compl_tsupport`, for every $`p \in s` the
+  transform of $`g(p)` is holomorphic off $`\operatorname{tsupport}(g(p)) \subseteq k`, so off $`k`,
+  a region that does not depend on $`p`.
+* When the parameter space $`Q` is complex, the conjugate Wirtinger derivative in $`q` commutes with
+  the transform. In particular, if $`g(q, z)` is holomorphic in $`q` for every $`z`, so is the
+  transform of $`g(q)` at every point $`w`.
 
 ## Main results
 
-* `TauCeti.contDiffOn_integral_sub_inv_smul_with_param`: joint smoothness in the parameter and the
-  point.
-* `TauCeti.hasFDerivAt_integral_sub_inv_smul_with_param`: parameter derivatives commute with the
-  transform.
-* `TauCeti.conjWirtingerDeriv_integral_sub_inv_smul_with_param` and
-  `TauCeti.differentiableAt_integral_sub_inv_smul_with_param`: the conjugate Wirtinger derivative
-  in a complex parameter commutes with the transform, which preserves holomorphy in parameters.
+* {forward}`TauCeti.contDiffOn_integral_sub_inv_smul_with_param`: joint smoothness in the parameter
+  and the point.
+* {forward}`TauCeti.hasFDerivAt_integral_sub_inv_smul_with_param`: parameter derivatives commute
+  with the transform.
+* {forward}`TauCeti.conjWirtingerDeriv_integral_sub_inv_smul_with_param` and
+  {forward}`TauCeti.differentiableAt_integral_sub_inv_smul_with_param`: the conjugate Wirtinger
+  derivative in a complex parameter commutes with the transform, which preserves holomorphy in
+  parameters.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed.,
   North-Holland, 1990, Theorem 1.2.2.
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 0,
-  §§1–2 (the `\bar∂`-Poincaré lemma in one and in several variables, where the solution depends
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 0, §§1–2 (the
+  $`\bar\partial`-Poincaré lemma in one and in several variables, where the solution depends
   holomorphically on the remaining variables).
 -/
 
@@ -69,9 +75,10 @@ section Parameter
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] {g : P → ℂ → F} {s : Set P}
   {k : Set ℂ}
 
-/-- **Joint smoothness of the Cauchy transform in parameters.** If `g` is `C^n` on `s ×ˢ univ`
-for an open set `s` of parameters, and `g p` vanishes outside a fixed compact set `k` for every
-`p ∈ s`, then `(p, w) ↦ ∫ (w - z)⁻¹ • g p z` is `C^n` on `s ×ˢ univ`. -/
+/-- *Joint smoothness of the Cauchy transform in parameters.* If {lean}`g` is $`C^n` on
+{lean}`s ×ˢ univ` for an open set {lean}`s` of parameters, and $`g(p)` vanishes outside a fixed
+compact set {lean}`k` for every $`p \in s`, then $`(p, w) \mapsto \int (w - z)^{-1} \cdot g(p, z)`
+is $`C^n` on {lean}`s ×ˢ univ`. -/
 theorem contDiffOn_integral_sub_inv_smul_with_param {n : ℕ∞} (hs : IsOpen s) (hk : IsCompact k)
     (hgs : ∀ p x, p ∈ s → x ∉ k → g p x = 0) (hg : ContDiffOn ℝ n ↿g (s ×ˢ univ)) :
     ContDiffOn ℝ n (fun q : P × ℂ ↦ ∫ z, (q.2 - z)⁻¹ • g q.1 z) (s ×ˢ univ) := by
@@ -80,8 +87,8 @@ theorem contDiffOn_integral_sub_inv_smul_with_param {n : ℕ∞} (hs : IsOpen s)
       fun q _ ↦ ?_
   simp only [convolution_eq_swap, ContinuousLinearMap.lsmul_apply]
 
-/-- The derivative of `g` on `s ×ˢ univ`, multiplied by the Cauchy kernel at `w`, is integrable
-in the space variable, for `p ∈ s`. -/
+/-- The derivative of {lean}`g` on {lean}`s ×ˢ univ`, multiplied by the Cauchy kernel at {lean}`w`,
+is integrable in the space variable, for $`p \in s`. -/
 private theorem integrable_sub_inv_smul_fderiv_uncurry (hs : IsOpen s) (hk : IsCompact k)
     (hgs : ∀ p x, p ∈ s → x ∉ k → g p x = 0) (hg : ContDiffOn ℝ 1 ↿g (s ×ˢ univ)) {p : P}
     (hp : p ∈ s) (w : ℂ) :
@@ -96,16 +103,18 @@ private theorem integrable_sub_inv_smul_fderiv_uncurry (hs : IsOpen s) (hk : IsC
     filter_upwards [(hs.prod hk.isClosed.isOpen_compl).mem_nhds (mk_mem_prod hp hz)] with q hq
     exact hgs q.1 q.2 hq.1 hq.2
 
-/-- On `s ×ˢ univ`, the derivative of `g` in the parameter is the derivative of `↿g` restricted to
-`P × {0}`: `fderiv_slice_left` under the hypotheses of this section. -/
+/-- On {lean}`s ×ˢ univ`, the derivative of {lean}`g` in the parameter is the derivative of
+{lean}`↿g` restricted to $`P \times \{0\}`: {name}`fderiv_slice_left` under the hypotheses of this
+section.
+-/
 private theorem fderiv_slice_eq_fderiv_uncurry_comp_inl (hs : IsOpen s)
     (hg : ContDiffOn ℝ 1 ↿g (s ×ˢ univ)) {p : P} (hp : p ∈ s) (z : ℂ) :
     fderiv ℝ (fun p ↦ g p z) p = (fderiv ℝ ↿g (p, z)).comp (ContinuousLinearMap.inl ℝ P ℂ) :=
   fderiv_slice_left ((hg.differentiableOn one_ne_zero).differentiableAt
     ((hs.prod isOpen_univ).mem_nhds (mk_mem_prod hp (mem_univ z))))
 
-/-- The derivative of `g` in the parameter, multiplied by the Cauchy kernel at `w`, is integrable
-in the space variable, for `p ∈ s`. -/
+/-- The derivative of {lean}`g` in the parameter, multiplied by the Cauchy kernel at {lean}`w`, is
+integrable in the space variable, for $`p \in s`. -/
 private theorem integrable_sub_inv_smul_fderiv_slice (hs : IsOpen s) (hk : IsCompact k)
     (hgs : ∀ p x, p ∈ s → x ∉ k → g p x = 0) (hg : ContDiffOn ℝ 1 ↿g (s ×ˢ univ)) {p : P}
     (hp : p ∈ s) (w : ℂ) :
@@ -117,10 +126,10 @@ private theorem integrable_sub_inv_smul_fderiv_slice (hs : IsOpen s) (hk : IsCom
     ContinuousLinearMap.smul_comp,
     ← fderiv_slice_eq_fderiv_uncurry_comp_inl hs hg hp] using h
 
-/-- **Parameter derivatives commute with the Cauchy transform.** Under the hypotheses of
-`TauCeti.contDiffOn_integral_sub_inv_smul_with_param` with `n = 1`, the derivative in `p ∈ s` of
-`∫ (w - z)⁻¹ • g p z` is the transform `∫ (w - z)⁻¹ • D_p g p z` of the derivative of `g` in
-`p`. -/
+/-- *Parameter derivatives commute with the Cauchy transform.* Under the hypotheses of
+{name}`TauCeti.contDiffOn_integral_sub_inv_smul_with_param` with $`n = 1`, the derivative in
+$`p \in s` of {lean}`∫ z, (w - z)⁻¹ • g p z` is the transform $`\int (w - z)^{-1} \cdot D_p g(p, z)`
+of the derivative of {lean}`g` in {lean}`p`. -/
 theorem hasFDerivAt_integral_sub_inv_smul_with_param [CompleteSpace F] (hs : IsOpen s)
     (hk : IsCompact k) (hgs : ∀ p x, p ∈ s → x ∉ k → g p x = 0)
     (hg : ContDiffOn ℝ 1 ↿g (s ×ˢ univ)) {p : P} (hp : p ∈ s) (w : ℂ) :
@@ -152,9 +161,10 @@ section Holomorphic
 variable [CompleteSpace F] {Q : Type*} [NormedAddCommGroup Q] [NormedSpace ℂ Q] {g : Q → ℂ → F}
   {s : Set Q} {k : Set ℂ}
 
-/-- **The conjugate Wirtinger derivative in a complex parameter commutes with the Cauchy
-transform**: `\bar∂_q ∫ (w - z)⁻¹ • g q z = ∫ (w - z)⁻¹ • \bar∂_q g q z`, under the hypotheses of
-`TauCeti.contDiffOn_integral_sub_inv_smul_with_param` with `n = 1`. -/
+/-- *The conjugate Wirtinger derivative in a complex parameter commutes with the Cauchy transform*:
+$`\bar\partial_q \int (w - z)^{-1} \cdot g(q, z) = \int (w - z)^{-1} \cdot \bar\partial_q g(q, z)`,
+under the hypotheses of {name}`TauCeti.contDiffOn_integral_sub_inv_smul_with_param` with $`n = 1`.
+-/
 theorem conjWirtingerDeriv_integral_sub_inv_smul_with_param (hs : IsOpen s) (hk : IsCompact k)
     (hgs : ∀ q x, q ∈ s → x ∉ k → g q x = 0) (hg : ContDiffOn ℝ 1 ↿g (s ×ˢ univ)) {q : Q}
     (hq : q ∈ s) (w : ℂ) (v : Q) :
@@ -175,10 +185,10 @@ theorem conjWirtingerDeriv_integral_sub_inv_smul_with_param (hs : IsOpen s) (hk 
     integral_congr_ae (.of_forall hz), integral_smul, integral_add (hv v) hI,
     integral_smul]
 
-/-- **The Cauchy transform preserves holomorphy in parameters.** Under the hypotheses of
-`TauCeti.contDiffOn_integral_sub_inv_smul_with_param` with `n = 1`, if `g q z` is complex
-differentiable in `q` at a point `q ∈ s` for every `z`, then so is `∫ (w - z)⁻¹ • g q z`, for every
-`w`. -/
+/-- *The Cauchy transform preserves holomorphy in parameters.* Under the hypotheses of
+{name}`TauCeti.contDiffOn_integral_sub_inv_smul_with_param` with $`n = 1`, if $`g(q, z)` is complex
+differentiable in {lean}`q` at a point $`q \in s` for every $`z`, then so is
+{lean}`∫ z, (w - z)⁻¹ • g q z`, for every {lean}`w`. -/
 theorem differentiableAt_integral_sub_inv_smul_with_param (hs : IsOpen s) (hk : IsCompact k)
     (hgs : ∀ q x, q ∈ s → x ∉ k → g q x = 0) (hg : ContDiffOn ℝ 1 ↿g (s ×ˢ univ)) {q : Q}
     (hq : q ∈ s) (hgq : ∀ z, DifferentiableAt ℂ (fun q ↦ g q z) q) (w : ℂ) :

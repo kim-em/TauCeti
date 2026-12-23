@@ -8,24 +8,28 @@ module
 public import Mathlib.Analysis.Complex.CauchyIntegral
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import TauCeti.Analysis.Complex.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic functions that are even in one variable
 
-An entire function `f` of `(p, t) ∈ V × ℂ`, with `V` a finite-dimensional complex normed space,
-that is even in `t` is an entire function of `(p, t²)`: there is an entire `g` on `V × ℂ` with
-`g (p, t ^ 2) = f (p, t)`.
+An entire function $`f` of $`(p, t) \in V \times \mathbb{C}`, with $`V` a finite-dimensional complex
+normed space, that is even in $`t` is an entire function of $`(p, t^2)`: there is an entire $`g` on
+$`V \times \mathbb{C}` with $`g (p, t^2) = f (p, t)`.
 
 ## Main results
 
-* `DiffContOnCl.circleIntegral_div_sq_sub_sq_smul`: for `f` holomorphic on the disc `|t| < R` and
-  continuous on its closure, and `|r| < R`,
-  `∮ t in C(0, R), (t / (t ^ 2 - r ^ 2)) • f t = π i • (f r + f (-r))`.
-* `AnalyticOnNhd.exists_comp_sq_eq_of_even`: the factorization through the square.
+* {forward}`DiffContOnCl.circleIntegral_div_sq_sub_sq_smul`: for $`f` holomorphic on the disc
+  $`|t| < R` and continuous on its closure, and $`|r| < R`,
+  $`\oint_{C(0, R)} \frac{t}{t^2 - r^2} \cdot f(t)\,dt = \pi i \cdot (f(r) + f(-r))`.
+* {forward}`AnalyticOnNhd.exists_comp_sq_eq_of_even`: the factorization through the square.
 
-The function `g` is `(p, s) ↦ f (p, √s)` for any choice of the square root. Near a point with
-`|s| < R ^ 2` it is the contour integral `(2 π i)⁻¹ • ∮ t in C(0, R), (t / (t ^ 2 - s)) • f (p, t)`
-by the first result, and this integral depends analytically on `(p, s)`.
+The function $`g` is $`(p, s) \mapsto f (p, \sqrt{s})` for any choice of the square root. Near a
+point with $`|s| < R^2` it is the contour integral
+$`(2 \pi i)^{-1} \cdot \oint_{C(0, R)} \frac{t}{t^2 - s} \cdot f(p, t)\,dt` by the first result, and
+this integral depends analytically on $`(p, s)`.
 -/
 
 public section
@@ -35,9 +39,9 @@ open scoped Real
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
 
-/-- **Cauchy's formula for the kernel `t / (t ^ 2 - r ^ 2)`.** For `f` holomorphic on the open disc
-of radius `R` about `0` and continuous on its closure, and `r` in the open disc,
-`∮ t in C(0, R), (t / (t ^ 2 - r ^ 2)) • f t = π i • (f r + f (-r))`. -/
+/-- *Cauchy's formula for the kernel $`t / (t^2 - r^2)`.* For {lean}`f` holomorphic on the open disc
+of radius {lean}`R` about $`0` and continuous on its closure, and {lean}`r` in the open disc,
+$`\oint_{C(0, R)} \frac{t}{t^2 - r^2} \cdot f(t)\,dt = \pi i \cdot (f(r) + f(-r))`. -/
 theorem DiffContOnCl.circleIntegral_div_sq_sub_sq_smul {f : ℂ → E} {R : ℝ} {r : ℂ}
     (hf : DiffContOnCl ℂ f (ball 0 R)) (hr : r ∈ ball (0 : ℂ) R) :
     (∮ t in C(0, R), (t / (t ^ 2 - r ^ 2)) • f t) = (π * I : ℂ) • (f r + f (-r)) := by
@@ -72,9 +76,10 @@ theorem DiffContOnCl.circleIntegral_div_sq_sub_sq_smul {f : ℂ → E} {R : ℝ}
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
 
-/-- **An entire function even in one variable is an entire function of its square.** If
-`f : V × ℂ → E` is analytic on `V × ℂ` and `f (p, -t) = f (p, t)` for all `p` and `t`, then there
-is `g`, analytic on `V × ℂ`, with `g (p, t ^ 2) = f (p, t)` for all `p` and `t`. -/
+/-- *An entire function even in one variable is an entire function of its square.* If
+$`f : V \times \mathbb{C} \to E` is analytic on $`V \times \mathbb{C}` and $`f(p, -t) = f(p, t)` for
+all $`p` and $`t`, then there is $`g`, analytic on $`V \times \mathbb{C}`, with
+$`g (p, t^2) = f (p, t)` for all $`p` and $`t`. -/
 theorem AnalyticOnNhd.exists_comp_sq_eq_of_even {f : V × ℂ → E} (hf : AnalyticOnNhd ℂ f univ)
     (heven : ∀ p t, f (p, -t) = f (p, t)) :
     ∃ g : V × ℂ → E, AnalyticOnNhd ℂ g univ ∧ ∀ p t, g (p, t ^ 2) = f (p, t) := by

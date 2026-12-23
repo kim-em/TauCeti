@@ -7,33 +7,42 @@ module
 
 public import TauCeti.Analysis.Complex.Conformal.SchwarzPick.Basic
 public import TauCeti.Analysis.Complex.Conformal.UnitDisc.Automorphism.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disc automorphisms are pseudo-hyperbolic isometries
 
-The Schwarz--Pick contraction estimate `pseudoHyperbolicExpr_map_le` says a holomorphic
+The Schwarz--Pick contraction estimate
+{name (full := TauCeti.pseudoHyperbolicExpr_map_le)}`pseudoHyperbolicExpr_map_le` says a holomorphic
 self-map of the unit disc does not increase the pseudo-hyperbolic expression
-`pseudoHyperbolicExpr z w = ‖(z - w) / (1 - conj w * z)‖`.  A holomorphic self-map that
-additionally has a holomorphic self-map inverse must then *preserve* the expression: applying
-the estimate to the map and to its inverse forces equality.  This file records that equality
-and specializes it to the concrete disc automorphisms.
+$`\operatorname{pseudoHyperbolicExpr}(z, w) = \left\|\frac{z - w}{1 - \operatorname{conj}(w) z}\right\|`.
+A holomorphic self-map that additionally has a holomorphic self-map inverse must then _preserve_ the
+expression: applying the estimate to the map and to its inverse forces equality. This file records
+that equality and specializes it to the concrete disc automorphisms.
 
 The results are:
 
-* `pseudoHyperbolicExpr_map_eq` — the Schwarz--Pick equality for any holomorphic self-map of
-  the disc with a holomorphic self-map left inverse;
-* `pseudoHyperbolicExpr_unitDiscMoebiusFormula_of_norm_lt_one` /
-  `pseudoHyperbolicExpr_unitDiscMoebius` — the Moebius factor `z ↦ (z - a) / (1 - conj a * z)`
-  is a pseudo-hyperbolic isometry, in scalar and bundled `Complex.UnitDisc` form;
-* `pseudoHyperbolicExpr_unitDiscStandardAutomorphismEquiv` — every standard disc automorphism
-  `z ↦ u * (z - a) / (1 - conj a * z)` is a pseudo-hyperbolic isometry.
+* {forward (full := TauCeti.pseudoHyperbolicExpr_map_eq)}`pseudoHyperbolicExpr_map_eq` — the
+  Schwarz--Pick equality for any holomorphic self-map of the disc with a holomorphic self-map left
+  inverse;
+* {forward (full := TauCeti.pseudoHyperbolicExpr_unitDiscMoebiusFormula_of_norm_lt_one)}`pseudoHyperbolicExpr_unitDiscMoebiusFormula_of_norm_lt_one`
+  /
+  {forward (full := TauCeti.pseudoHyperbolicExpr_unitDiscMoebius)}`pseudoHyperbolicExpr_unitDiscMoebius`
+  — the Moebius factor $`z \mapsto \frac{z - a}{1 - \operatorname{conj}(a) z}` is a
+  pseudo-hyperbolic isometry, in scalar and bundled {name}`Complex.UnitDisc` form;
+* {forward (full := TauCeti.pseudoHyperbolicExpr_unitDiscStandardAutomorphismEquiv)}`pseudoHyperbolicExpr_unitDiscStandardAutomorphismEquiv`
+  — every standard disc automorphism $`z \mapsto \frac{u (z - a)}{1 - \operatorname{conj}(a) z}` is
+  a pseudo-hyperbolic isometry.
 
 Together these say that the pseudo-hyperbolic expression is preserved by holomorphic
 self-maps of the disc with a holomorphic self-map left inverse, and by the standard
-automorphisms bundled as `unitDiscStandardAutomorphismEquiv`.
+automorphisms bundled as {forward_lean (ns := TauCeti)}`unitDiscStandardAutomorphismEquiv`.
 
-These results build directly on Tau Ceti's `pseudoHyperbolicExpr_map_le` (Mathlib's Schwarz lemma)
-and the unit-disc Moebius / automorphism API.
+These results build directly on Tau Ceti's
+{name (full := TauCeti.pseudoHyperbolicExpr_map_le)}`pseudoHyperbolicExpr_map_le` (Mathlib's Schwarz
+lemma) and the unit-disc Moebius / automorphism API.
 -/
 
 public section
@@ -43,7 +52,7 @@ namespace TauCeti
 open _root_.Complex Metric Set
 open scoped ComplexConjugate
 
-/-- **Schwarz--Pick equality.** A holomorphic self-map of the unit disc that admits a
+/-- *Schwarz--Pick equality.* A holomorphic self-map of the unit disc that admits a
 holomorphic self-map left inverse preserves the pseudo-hyperbolic expression: the Schwarz--Pick
 contraction, applied to the map and to its inverse, forces equality. -/
 theorem pseudoHyperbolicExpr_map_eq {f g : ℂ → ℂ}
@@ -56,8 +65,9 @@ theorem pseudoHyperbolicExpr_map_eq {f g : ℂ → ℂ}
   have h := pseudoHyperbolicExpr_map_le hg hgmaps (hfmaps hz) (hfmaps hw)
   rwa [hgf hz, hgf hw] at h
 
-/-- **Moebius invariance (scalar form).** The Moebius factor `z ↦ (z - a) / (1 - conj a * z)`
-with `‖a‖ < 1` is a pseudo-hyperbolic isometry of the open unit disc. -/
+/-- *Moebius invariance (scalar form).* The Moebius factor
+$`z \mapsto \frac{z - a}{1 - \operatorname{conj}(a) z}` with $`\|a\| < 1` is a pseudo-hyperbolic
+isometry of the open unit disc. -/
 @[simp]
 theorem pseudoHyperbolicExpr_unitDiscMoebiusFormula_of_norm_lt_one {a : ℂ} (ha : ‖a‖ < 1)
     {z w : ℂ} (hz : z ∈ ball (0 : ℂ) 1) (hw : w ∈ ball (0 : ℂ) 1) :
@@ -74,8 +84,8 @@ theorem pseudoHyperbolicExpr_unitDiscMoebiusFormula_of_norm_lt_one {a : ℂ} (ha
     (mapsTo_ball_unitDiscMoebiusFormula_of_norm_lt_one ha') ?_ hz hw
   exact leftInvOn_unitDiscMoebiusFormula_of_norm_lt_one ha
 
-/-- **Moebius invariance (bundled form).** The bundled unit-disc Moebius factor
-`unitDiscMoebius a` preserves the pseudo-hyperbolic expression. -/
+/-- *Moebius invariance (bundled form).* The bundled unit-disc Moebius factor
+{lean}`unitDiscMoebius a` preserves the pseudo-hyperbolic expression. -/
 @[simp]
 theorem pseudoHyperbolicExpr_unitDiscMoebius (a z w : Complex.UnitDisc) :
     pseudoHyperbolicExpr (((z : ℂ) - (a : ℂ)) / (1 - (starRingEnd ℂ) (a : ℂ) * (z : ℂ)))
@@ -84,8 +94,8 @@ theorem pseudoHyperbolicExpr_unitDiscMoebius (a z w : Complex.UnitDisc) :
   exact pseudoHyperbolicExpr_unitDiscMoebiusFormula_of_norm_lt_one a.norm_lt_one
     z.property w.property
 
-/-- **Standard automorphism invariance.** Every standard disc automorphism bundled as
-`unitDiscStandardAutomorphismEquiv u a` preserves the pseudo-hyperbolic expression. -/
+/-- *Standard automorphism invariance.* Every standard disc automorphism bundled as
+{lean}`unitDiscStandardAutomorphismEquiv u a` preserves the pseudo-hyperbolic expression. -/
 theorem pseudoHyperbolicExpr_unitDiscStandardAutomorphismEquiv
     (u : Circle) (a z w : Complex.UnitDisc) :
     pseudoHyperbolicExpr (unitDiscStandardAutomorphismEquiv u a z : ℂ)

@@ -13,40 +13,47 @@ import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.Complex.AbsMax
 import Mathlib.NumberTheory.Harmonic.Bounds
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.DirichletSineSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fejér polynomials
 
-For each natural number `m`, the `m`-th **Fejér polynomial** is
+For each natural number $`m`, the $`m`-th *Fejér polynomial* is
 
-`fejerPoly m w = ∑ j ∈ Finset.Icc 1 m, (w ^ (m - j) - w ^ (m + j)) / j`.
+{forward_lean (ns := TauCeti)}`fejerPoly m w = ∑ j ∈ Finset.Icc 1 m, (w ^ (m - j) - w ^ (m + j)) / j`.
 
-Its degree is at most `2 * m` and its real coefficients `fejerPolyCoeff m n` satisfy:
+Its degree is at most $`2 \cdot m` and its real coefficients
+{forward_lean (ns := TauCeti)}`fejerPolyCoeff m n` satisfy:
 
-* `|fejerPolyCoeff m n| ≤ 1` for all `n`;
-* the first `m` coefficients sum to the harmonic number `harmonic m`;
-* all `2 * m + 1` coefficients sum to `fejerPoly m 1 = 0`;
-* on the unit circle `w = exp (θ * I)`, `fejerPoly m w` factors as
-  `-2 * I * exp (m * θ * I) * ∑ j ∈ Icc 1 m, sin (j * θ) / j`, so the uniform Gibbs–Fejér bound
-  (`TauCeti.abs_sum_Icc_sin_div_le`) and the maximum modulus principle yield
-  `‖fejerPoly m w‖ ≤ 2 * (1 + 2 * π)` on the closed unit disc `Metric.closedBall 0 1`, uniformly
-  in `m`.
+* {forward_lean (ns := TauCeti)}`|fejerPolyCoeff m n| ≤ 1` for all $`n`;
+* the first $`m` coefficients sum to the harmonic number {forward_lean}`harmonic m`;
+* all $`2 \cdot m + 1` coefficients sum to {forward_lean (ns := TauCeti)}`fejerPoly m 1 = 0`;
+* on the unit circle $`w = \exp (\theta \cdot I)`, {forward_lean (ns := TauCeti)}`fejerPoly m w`
+  factors as
+  $`-2 \cdot I \cdot \exp(m \cdot \theta \cdot I) \cdot \sum_{j = 1}^{m} \frac{\sin(j \cdot \theta)}{j}`,
+  so the uniform Gibbs–Fejér bound ({name}`TauCeti.abs_sum_Icc_sin_div_le`) and the maximum modulus
+  principle yield {forward_lean (ns := TauCeti)}`‖fejerPoly m w‖ ≤ 2 * (1 + 2 * π)` on the closed
+  unit disc {lean}`Metric.closedBall 0 1`, uniformly in $`m`.
 
 ## Main declarations
 
-* `TauCeti.fejerPoly`: the `m`-th Fejér polynomial.
-* `TauCeti.fejerPolyCoeff`: its `n`-th real Taylor coefficient.
-* `TauCeti.fejerPoly_eq_sum_range`: expansion of `fejerPoly m w` in powers of `w`.
-* `TauCeti.sum_range_fejerPolyCoeff`: the partial sum of the first `m` coefficients is `harmonic m`.
-* `TauCeti.norm_fejerPoly_le_of_norm_le_one`: uniform bound `2 * (1 + 2 * π)` on the closed unit
-  disc.
+* {forward}`TauCeti.fejerPoly`: the $`m`-th Fejér polynomial.
+* {forward}`TauCeti.fejerPolyCoeff`: its $`n`-th real Taylor coefficient.
+* {forward}`TauCeti.fejerPoly_eq_sum_range`: expansion of
+  {forward_lean (ns := TauCeti)}`fejerPoly m w` in powers of $`w`.
+* {forward}`TauCeti.sum_range_fejerPolyCoeff`: the partial sum of the first $`m` coefficients is
+  {forward_lean}`harmonic m`.
+* {forward}`TauCeti.norm_fejerPoly_le_of_norm_le_one`: uniform bound $`2 \cdot (1 + 2 \cdot \pi)` on
+  the closed unit disc.
 
 ## References
 
-* L. Fejér, *Sur les singularités de la série de Fourier des fonctions continues*, Ann. Sci.
+* L. Fejér, _Sur les singularités de la série de Fourier des fonctions continues_, Ann. Sci.
   École Norm. Sup. (3) 28 (1911), 63–104.
-* Y. Katznelson, *An Introduction to Harmonic Analysis*, 3rd ed., Ch. II, §2.
-* A. Zygmund, *Trigonometric Series*, 3rd ed., Vol. I, Ch. VIII, §1.
+* Y. Katznelson, _An Introduction to Harmonic Analysis_, 3rd ed., Ch. II, §2.
+* A. Zygmund, _Trigonometric Series_, 3rd ed., Vol. I, Ch. VIII, §1.
 -/
 
 public section
@@ -67,7 +74,7 @@ private theorem natDegree_fejerRealPoly_le (m : ℕ) : (fejerRealPoly m).natDegr
     (max_le ((Polynomial.natDegree_monomial_le _).trans (by omega))
       ((Polynomial.natDegree_monomial_le _).trans (by omega)))
 
-/-- The `m`-th Fejér polynomial `∑ j ∈ Icc 1 m, (w ^ (m - j) - w ^ (m + j)) / j`. -/
+/-- The {lean}`m`-th Fejér polynomial {lean}`∑ j ∈ Icc 1 m, (w ^ (m - j) - w ^ (m + j)) / j`. -/
 noncomputable def fejerPoly (m : ℕ) (w : ℂ) : ℂ :=
   (fejerRealPoly m).eval₂ Complex.ofRealHom w
 
@@ -78,8 +85,8 @@ theorem fejerPoly_def (m : ℕ) (w : ℂ) :
   refine sum_congr rfl fun j _ ↦ ?_
   ring
 
-/-- The `n`-th real Taylor coefficient of `fejerPoly m`: it is `(m - n)⁻¹` for `n < m`,
-`-(n - m)⁻¹` for `m < n ≤ 2 * m`, and `0` otherwise. -/
+/-- The {lean}`n`-th real Taylor coefficient of {lean}`fejerPoly m`: it is $`(m - n)^{-1}` for
+$`n < m`, $`-(n - m)^{-1}` for $`m < n \le 2 \cdot m`, and $`0` otherwise. -/
 noncomputable def fejerPolyCoeff (m n : ℕ) : ℝ :=
   (fejerRealPoly m).coeff n
 
@@ -159,7 +166,7 @@ theorem fejerPolyCoeff_def (m n : ℕ) :
       have hnot2 : ¬ (m < n ∧ n ≤ 2 * m) := by omega
       simp [hnot1, hnot2, fejerPolyCoeff_of_gt hgt]
 
-/-- Every coefficient of a Fejér polynomial has absolute value at most `1`. -/
+/-- Every coefficient of a Fejér polynomial has absolute value at most $`1`. -/
 theorem abs_fejerPolyCoeff_le_one (m n : ℕ) : |fejerPolyCoeff m n| ≤ 1 := by
   rw [fejerPolyCoeff_def]
   split_ifs with h₁ h₂
@@ -169,14 +176,15 @@ theorem abs_fejerPolyCoeff_le_one (m n : ℕ) : |fejerPolyCoeff m n| ≤ 1 := by
     exact inv_le_one_of_one_le₀ (by exact_mod_cast Nat.sub_pos_of_lt h₂.1)
   · simp
 
-/-- Power-series expansion of `fejerPoly m w` in terms of `fejerPolyCoeff m`. -/
+/-- Power-series expansion of {lean}`fejerPoly m w` in terms of {lean}`fejerPolyCoeff m`. -/
 theorem fejerPoly_eq_sum_range (m : ℕ) (w : ℂ) :
     fejerPoly m w = ∑ n ∈ range (2 * m + 1), (fejerPolyCoeff m n : ℂ) * w ^ n := by
   simpa [fejerPoly, fejerPolyCoeff] using
     Polynomial.eval₂_eq_sum_range' Complex.ofRealHom
       (Nat.lt_succ_of_le (natDegree_fejerRealPoly_le m)) w
 
-/-- The sum of the first `m` coefficients of `fejerPoly m` equals the `m`-th harmonic number. -/
+/-- The sum of the first {lean}`m` coefficients of {lean}`fejerPoly m` equals the {lean}`m`-th
+harmonic number. -/
 theorem sum_range_fejerPolyCoeff (m : ℕ) :
     ∑ n ∈ range m, fejerPolyCoeff m n = (harmonic m : ℝ) := by
   have href := (Finset.sum_Ico_reflect (fejerPolyCoeff m) 1 (m := m + 1) (n := m) le_rfl).symm
@@ -188,7 +196,7 @@ theorem sum_range_fejerPolyCoeff (m : ℕ) :
   have hmem := mem_Icc.mp hj
   rw [fejerPolyCoeff_of_lt (by omega : m - j < m), Nat.sub_sub_self hmem.2]
 
-/-- The sum of all coefficients of `fejerPoly m` vanishes. -/
+/-- The sum of all coefficients of {lean}`fejerPoly m` vanishes. -/
 theorem sum_range_two_mul_add_one_fejerPolyCoeff (m : ℕ) :
     ∑ n ∈ range (2 * m + 1), fejerPolyCoeff m n = 0 := by
   apply ofReal_injective
@@ -196,8 +204,8 @@ theorem sum_range_two_mul_add_one_fejerPolyCoeff (m : ℕ) :
   rw [fejerPoly_one] at h
   simpa [ofReal_sum] using h.symm
 
-/-- On the unit circle `w = exp (θ * I)`, `fejerPoly m w` factors as `-2 * I * exp (m * θ * I)`
-times the `m`-th Dirichlet sine sum. -/
+/-- On the unit circle $`w = \exp (\theta \cdot I)`, {forward_lean}`fejerPoly m w` factors as
+{lean}`-2 * I * exp (m * θ * I)` times the {lean}`m`-th Dirichlet sine sum. -/
 theorem fejerPoly_exp_mul_I (m : ℕ) (θ : ℝ) :
     fejerPoly m (exp ((θ : ℂ) * I)) =
       -2 * I * exp ((m : ℂ) * θ * I) * ((∑ j ∈ Icc 1 m, Real.sin (j * θ) / j : ℝ) : ℂ) := by
@@ -230,9 +238,9 @@ theorem differentiable_fejerPoly (m : ℕ) : Differentiable ℂ (fejerPoly m) :=
 theorem continuous_fejerPoly (m : ℕ) : Continuous (fejerPoly m) :=
   (differentiable_fejerPoly m).continuous
 
-/-- **Uniform bound on Fejér polynomials on the closed unit disc.** By `fejerPoly_exp_mul_I`,
-`abs_sum_Icc_sin_div_le`, and the maximum modulus principle, `‖fejerPoly m w‖ ≤ 2 * (1 + 2 * π)`
-for every `m : ℕ` and `‖w‖ ≤ 1`. -/
+/-- *Uniform bound on Fejér polynomials on the closed unit disc.* By {name}`fejerPoly_exp_mul_I`,
+{name}`abs_sum_Icc_sin_div_le`, and the maximum modulus principle,
+{lean}`‖fejerPoly m w‖ ≤ 2 * (1 + 2 * π)` for every $`m : \mathbb{N}` and $`\|w\| \le 1`. -/
 theorem norm_fejerPoly_le_of_norm_le_one (m : ℕ) {w : ℂ} (hw : ‖w‖ ≤ 1) :
     ‖fejerPoly m w‖ ≤ 2 * (1 + 2 * π) := by
   have hmem : w ∈ closure (ball (0 : ℂ) 1) := by

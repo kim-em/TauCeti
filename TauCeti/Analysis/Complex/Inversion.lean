@@ -15,24 +15,28 @@ import Mathlib.Topology.Bornology.BoundedOperation
 import Mathlib.Topology.Algebra.GroupWithZero
 import TauCeti.Analysis.Normed.Field.Inversion
 import TauCeti.Topology.Separation.InvFunOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Reading a map of the closed unit disc back through the inversion `w ↦ w⁻¹`
+# Reading a map of the closed unit disc back through the inversion $`w \mapsto w^{-1}`
 
-Let `G` be a map of the unit disc with `G 0 = 0` which does not vanish on the punctured disc, and
-`p` a point of the plane. The map `w ↦ p + (G w⁻¹)⁻¹` is then defined on the exterior of the closed
-unit disc. This file records the elementary properties of this map that are used to pass between a
-Riemann map of a domain `W` and the Riemann map of the exterior of the inverted domain.
+Let $`G` be a map of the unit disc with $`G(0) = 0` which does not vanish on the punctured disc, and
+$`p` a point of the plane. The map $`w \mapsto p + (G w^{-1})^{-1}` is then defined on the exterior
+of the closed unit disc. This file records the elementary properties of this map that are used to
+pass between a Riemann map of a domain $`W` and the Riemann map of the exterior of the inverted
+domain.
 
 ## Main results
 
-* `TauCeti.differentiableOn_add_inv_comp_inv`: the map is holomorphic off the closed unit disc if
-  `G` is holomorphic on the punctured open disc.
-* `TauCeti.tendsto_add_inv_comp_inv`: the map tends to infinity at infinity if `G` is continuous at
-  `0`.
-* `TauCeti.exists_homeomorph_compl_ball_add_inv_comp_inv`: if `G` is a bijection of the closed disc
-  onto a set `K` whose punctured copy is the inversion of `S`, the map is a homeomorphism of the
-  closed exterior onto `S`.
+* {forward}`TauCeti.differentiableOn_add_inv_comp_inv`: the map is holomorphic off the closed unit
+  disc if $`G` is holomorphic on the punctured open disc.
+* {forward}`TauCeti.tendsto_add_inv_comp_inv`: the map tends to infinity at infinity if $`G` is
+  continuous at $`0`.
+* {forward}`TauCeti.exists_homeomorph_compl_ball_add_inv_comp_inv`: if $`G` is a bijection of the
+  closed disc onto a set $`K` whose punctured copy is the inversion of $`S`, the map is a
+  homeomorphism of the closed exterior onto $`S`.
 -/
 
 public section
@@ -41,8 +45,8 @@ open Bornology Filter Function Metric Set Topology
 
 namespace TauCeti
 
-/-- The map `w ↦ p + (G w⁻¹)⁻¹` is holomorphic off the closed unit disc when `G` is holomorphic on
-the punctured open disc and does not vanish there. -/
+/-- The map $`w \mapsto p + (G w^{-1})^{-1}` is holomorphic off the closed unit disc when {lean}`G`
+is holomorphic on the punctured open disc and does not vanish there. -/
 theorem differentiableOn_add_inv_comp_inv {G : ℂ → ℂ} (p : ℂ)
     (hGd : DifferentiableOn ℂ G (ball 0 1 \ {0}))
     (hne : ∀ x ∈ ball (0 : ℂ) 1, x ≠ 0 → G x ≠ 0) :
@@ -53,8 +57,8 @@ theorem differentiableOn_add_inv_comp_inv {G : ℂ → ℂ} (p : ℂ)
   exact (differentiableOn_const p).add ((hGd.comp (differentiableOn_inv.mono hw0)
     fun w hw => hI.mapsTo hw).inv fun w hw => hne _ (hI.mapsTo hw).1 (hI.mapsTo hw).2)
 
-/-- The map `w ↦ p + (G w⁻¹)⁻¹` tends to infinity at infinity when `G` is continuous at `0` with
-`G 0 = 0` and does not vanish on a punctured neighbourhood of `0`. -/
+/-- The map $`w \mapsto p + (G w^{-1})^{-1}` tends to infinity at infinity when {lean}`G` is
+continuous at $`0` with {lean}`G 0 = 0` and does not vanish on a punctured neighbourhood of $`0`. -/
 theorem tendsto_add_inv_comp_inv {G : ℂ → ℂ} (p : ℂ)
     (hGc : ContinuousAt G 0) (hG0 : G 0 = 0)
     (hne : ∀ᶠ x in 𝓝[≠] (0 : ℂ), G x ≠ 0) :
@@ -66,10 +70,11 @@ theorem tendsto_add_inv_comp_inv {G : ℂ → ℂ} (p : ℂ)
     (tendsto_nhdsWithin_iff.mpr ⟨hG0t.comp tendsto_inv₀_cobounded,
       tendsto_inv₀_cobounded'.eventually hne⟩))
 
-/-- **Reading a Riemann map of an inverted set back.** Let `K` be a set whose punctured copy
-`K \ {0}` is the inversion `z ↦ (z - p)⁻¹` of a set `S`, and `G` a bijection of the closed unit disc
-onto `K` with `G 0 = 0`, continuous on the closed disc. Then `w ↦ p + (G w⁻¹)⁻¹` is continuous on
-the closed exterior `(ball 0 1)ᶜ` and restricts to a homeomorphism of it onto `S`. -/
+/-- *Reading a Riemann map of an inverted set back.* Let {lean}`K` be a set whose punctured copy
+{lean}`K \ {0}` is the inversion $`z \mapsto (z - p)^{-1}` of a set {lean}`S`, and {lean}`G` a
+bijection of the closed unit disc onto {lean}`K` with {lean}`G 0 = 0`, continuous on the closed
+disc. Then $`w \mapsto p + (G w^{-1})^{-1}` is continuous on the closed exterior {lean}`(ball 0 1)ᶜ`
+and restricts to a homeomorphism of it onto {lean}`S`. -/
 theorem exists_homeomorph_compl_ball_add_inv_comp_inv {G : ℂ → ℂ} {K S : Set ℂ} {p : ℂ}
     (hG0 : G 0 = 0) (hGc : ContinuousOn G (closedBall 0 1))
     (hGcl : BijOn G (closedBall 0 1) K)

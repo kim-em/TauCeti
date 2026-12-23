@@ -7,26 +7,30 @@ module
 
 public import TauCeti.Analysis.Complex.Pompeiu.Cycle
 public import TauCeti.Analysis.Contour.Cycle.Jordan
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy–Pompeiu formula on finitely connected Jordan regions
 
 Specializing the frontier-based contour-cycle Cauchy–Pompeiu formula
-(`TauCeti.cauchyPompeiu_smul_of_trace_subset_frontier` and
-`TauCeti.cauchyPompeiu_of_trace_subset_frontier`) to `Contour.jordanRegion γ₀ s γ` and its
-positively oriented boundary cycle `Contour.jordanBoundaryCycle γ₀ s γ` gives the
-Cauchy–Pompeiu formula on finitely connected Jordan regions.
+({name}`TauCeti.cauchyPompeiu_smul_of_trace_subset_frontier` and
+{name}`TauCeti.cauchyPompeiu_of_trace_subset_frontier`) to
+{forward_lean (ns := TauCeti)}`Contour.jordanRegion γ₀ s γ` and its positively oriented boundary
+cycle {forward_lean (ns := TauCeti)}`Contour.jordanBoundaryCycle γ₀ s γ` gives the Cauchy–Pompeiu
+formula on finitely connected Jordan regions.
 
 ## Main results
 
-* `TauCeti.cauchyPompeiu_jordanBoundaryCycle_smul`
-* `TauCeti.cauchyPompeiu_jordanBoundaryCycle`
+* {forward}`TauCeti.cauchyPompeiu_jordanBoundaryCycle_smul`
+* {forward}`TauCeti.cauchyPompeiu_jordanBoundaryCycle`
 
 ## References
 
-* A. Rainer, *Advanced Complex Analysis*, Proposition 10.1, p. 23.
-* L. Ahlfors, *Complex Analysis*, 3rd ed., McGraw-Hill, 1979, Chapter 4.
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
+* A. Rainer, _Advanced Complex Analysis_, Proposition 10.1, p. 23.
+* L. Ahlfors, _Complex Analysis_, 3rd ed., McGraw-Hill, 1979, Chapter 4.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed.,
   North-Holland, 1990, Section 1.2.
 -/
 
@@ -43,13 +47,14 @@ section JordanRegion
 
 variable {ι : Type*}
 
-/-- **Cauchy–Pompeiu formula on a finitely connected Jordan region (Banach-valued).** Given an
-outer simple closed absolutely continuous curve `γ₀` and simple closed absolutely continuous hole
-curves `(γ i)_{i ∈ s}` whose filled hulls are pairwise disjoint and contained in the inside of `γ₀`,
-let `Δ := Contour.jordanRegion γ₀ s γ` be the resulting finitely connected Jordan region. For any
-real `C¹` map `f : ℂ → E` on an open neighborhood `Ω` of `closure Δ` into a complex Banach space `E`
-and any `ξ ∈ Δ`, `f ξ` is represented by integrating over `Contour.jordanBoundaryCycle γ₀ s γ` and
-over `Δ`. -/
+/-- *Cauchy–Pompeiu formula on a finitely connected Jordan region (Banach-valued).* Given an outer
+simple closed absolutely continuous curve {lean}`γ₀` and simple closed absolutely continuous hole
+curves $`(\gamma i)_{i \in s}` whose filled hulls are pairwise disjoint and contained in the inside
+of {lean}`γ₀`, let $`\Delta` := {lean}`Contour.jordanRegion γ₀ s γ` be the resulting finitely
+connected Jordan region. For any real $`C^1` map $`f : \mathbb{C} \to E` on an open neighborhood
+{lean}`Ω` of $`\operatorname{closure}(\Delta)` into a complex Banach space {lean}`E` and any
+$`\xi \in \Delta`, {lean}`f ξ` is represented by integrating over
+{lean}`Contour.jordanBoundaryCycle γ₀ s γ` and over $`\Delta`. -/
 theorem cauchyPompeiu_jordanBoundaryCycle_smul {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [CompleteSpace E] {γ₀ : Contour.AbsolutelyContinuousClosedCurve}
     {s : Finset ι} {γ : ι → Contour.AbsolutelyContinuousClosedCurve} {Ω : Set ℂ}
@@ -71,13 +76,14 @@ theorem cauchyPompeiu_jordanBoundaryCycle_smul {E : Type*} [NormedAddCommGroup E
     (fun _ hz ↦ Contour.Cycle.windingNumber_jordanBoundaryCycle hab₀ hinj₀ hab hinj hsub hdisj hz)
     f hf hξ
 
-/-- **Cauchy–Pompeiu formula on a finitely connected Jordan region.** Given an outer simple closed
-absolutely continuous curve `γ₀` and simple closed absolutely continuous hole curves
-`(γ i)_{i ∈ s}` whose filled hulls are pairwise disjoint and contained in the inside of `γ₀`, let
-`Δ := Contour.jordanRegion γ₀ s γ` be the resulting finitely connected Jordan region. For any real
-`C¹` function `f : ℂ → ℂ` on an open neighborhood `Ω` of `closure Δ` and any `ξ ∈ Δ`, `f ξ` is
-represented by integrating over `Contour.jordanBoundaryCycle γ₀ s γ` and over `Δ`, written with the
-real directional derivatives `f_x + i f_y = 2 \bar∂ f`. -/
+/-- *Cauchy–Pompeiu formula on a finitely connected Jordan region.* Given an outer simple closed
+absolutely continuous curve {lean}`γ₀` and simple closed absolutely continuous hole curves
+$`(\gamma i)_{i \in s}` whose filled hulls are pairwise disjoint and contained in the inside of
+{lean}`γ₀`, let $`\Delta` := {lean}`Contour.jordanRegion γ₀ s γ` be the resulting finitely connected
+Jordan region. For any real $`C^1` function $`f : \mathbb{C} \to \mathbb{C}` on an open neighborhood
+{lean}`Ω` of $`\operatorname{closure}(\Delta)` and any $`\xi \in \Delta`, {lean}`f ξ` is represented
+by integrating over {lean}`Contour.jordanBoundaryCycle γ₀ s γ` and over $`\Delta`, written with the
+real directional derivatives $`f_x + i f_y = 2 \bar\partial f`. -/
 theorem cauchyPompeiu_jordanBoundaryCycle {γ₀ : Contour.AbsolutelyContinuousClosedCurve}
     {s : Finset ι} {γ : ι → Contour.AbsolutelyContinuousClosedCurve} {Ω : Set ℂ}
     (hab₀ : γ₀.a ≠ γ₀.b) (hinj₀ : InjOn γ₀ (Ico (min γ₀.a γ₀.b) (max γ₀.a γ₀.b)))

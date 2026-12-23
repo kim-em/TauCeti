@@ -10,47 +10,52 @@ public import Mathlib.Topology.Path
 import Mathlib.Analysis.Complex.BranchLogRoot
 import Mathlib.Topology.Algebra.Module.LocallyConvex
 import Mathlib.Topology.Homeomorph.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous logarithms on simple arcs
 
-A zero-free continuous complex-valued function on a **simple arc** has a continuous logarithm.
-Here an arc is presented as the range of a path `γ : Path x y` whose parametrization is an
-embedding; the main theorem is `TauCeti.hasContinuousLogOn_range_of_isEmbedding_path`.
+A zero-free continuous complex-valued function on a *simple arc* has a continuous logarithm.
+Here an arc is presented as the range of a path $`\gamma` from $`x` to $`y` (a {name}`Path`)
+whose parametrization is an embedding; the main theorem is
+{forward}`TauCeti.hasContinuousLogOn_range_of_isEmbedding_path`.
 
-The proof extends `γ` constantly to `ℝ` and lifts `g ∘ γ.extend` through the covering map
-`Complex.exp : ℂ → ℂ \ {0}`. Since `ℝ` is simply connected, Mathlib's
-`Complex.exists_continuousOn_eqOn_exp_comp` supplies the lift, and the embedding hypothesis makes
-the parametrization a homeomorphism onto the range, along which the lift descends to the arc
-itself. The Borsuk-map specialization
-`TauCeti.hasContinuousLogOn_sub_div_sub_range_of_injective_path` records the form used by plane
-separation; there the embedding comes for free, an injective path from the compact unit interval
-into a Hausdorff space being a closed embedding. No formalization is vendored.
+The proof extends $`\gamma` constantly to $`\mathbb{R}` and lifts $`g` composed with
+{name}`Path.extend` of $`\gamma` through the covering map
+$`\exp : \mathbb{C} \to \mathbb{C} \setminus \{0\}`. Since $`\mathbb{R}` is simply connected,
+Mathlib's {name}`Complex.exists_continuousOn_eqOn_exp_comp` supplies the lift, and the embedding
+hypothesis makes the parametrization a homeomorphism onto the range, along which the lift descends
+to the arc itself. The Borsuk-map specialization
+{forward}`TauCeti.hasContinuousLogOn_sub_div_sub_range_of_injective_path` records the form used by
+plane separation; there the embedding comes for free, an injective path from the compact unit
+interval into a Hausdorff space being a closed embedding. No formalization is vendored.
 
 ## Arcs do not separate the plane
 
 This file supplies the logarithm construction for the classical separation route: fed to Borsuk's
-criterion, `TauCeti.hasContinuousLogOn_sub_div_sub_range_of_injective_path` shows that any two
-points off a simple arc lie in the same component of its complement. That is
-`Path.isConnected_compl_range_of_injective` in
-`TauCeti/Analysis/Complex/PlaneSeparation/JordanCurve.lean`.
+criterion, {forward}`TauCeti.hasContinuousLogOn_sub_div_sub_range_of_injective_path` shows that any
+two points off a simple arc lie in the same component of its complement. That is
+{name (scope := "TauCeti.Analysis.Complex.PlaneSeparation.JordanCurve")}`Path.isConnected_compl_range_of_injective`
+in {module -checked}`TauCeti.Analysis.Complex.PlaneSeparation.JordanCurve`.
 
 The main theorem is deliberately stated for paths in an arbitrary topological space, since neither
 the lifting argument nor descent to the range uses planar geometry. The logarithm is still
-complex-valued, as required by `TauCeti.HasContinuousLogOn` and by the Borsuk map.
+complex-valued, as required by {name}`TauCeti.HasContinuousLogOn` and by the Borsuk map.
 
 ## Main results
 
-* `TauCeti.hasContinuousLogOn_range_of_isEmbedding_path` — every zero-free continuous function on
-  the range of a path with embedded parametrization has a continuous logarithm.
-* `TauCeti.hasContinuousLogOn_sub_div_sub_range_of_injective_path` — the Borsuk map of two points
-  outside a simple complex arc has a continuous logarithm on that arc.
+* {forward}`TauCeti.hasContinuousLogOn_range_of_isEmbedding_path` — every zero-free continuous
+  function on the range of a path with embedded parametrization has a continuous logarithm.
+* {forward}`TauCeti.hasContinuousLogOn_sub_div_sub_range_of_injective_path` — the Borsuk map of two
+  points outside a simple complex arc has a continuous logarithm on that arc.
 
 ## References
 
-* S. Janiszewski, *Sur les coupures du plan faites par les continus*, Prace Mat.-Fiz. **26**
+* S. Janiszewski, _Sur les coupures du plan faites par les continus_, Prace Mat.-Fiz. *26*
   (1913).
-* J. R. Munkres, *Topology*, §61–63.
+* J. R. Munkres, _Topology_, §61–63.
 -/
 
 public section
@@ -61,9 +66,10 @@ open Set Topology
 
 variable {X : Type*} [TopologicalSpace X] {x y : X} {g : X → ℂ}
 
-/-- **A zero-free continuous function on a simple arc has a continuous logarithm.** Let `γ` be a
-path whose parametrization is an embedding. If `g` is continuous and nonzero on `range γ`, then
-there is a function continuous on `range γ` whose exponential is `g` there. -/
+/-- *A zero-free continuous function on a simple arc has a continuous logarithm.* Let {lean}`γ` be a
+path whose parametrization is an embedding. If {lean}`g` is continuous and nonzero on
+{lean}`range γ`, then there is a function continuous on {lean}`range γ` whose exponential is
+{lean}`g` there. -/
 theorem hasContinuousLogOn_range_of_isEmbedding_path (γ : Path x y)
     (hγe : IsEmbedding γ) (hg : ContinuousOn g (range γ))
     (hzero : ∀ z ∈ range γ, g z ≠ 0) : HasContinuousLogOn g (range γ) := by
@@ -97,9 +103,9 @@ theorem hasContinuousLogOn_range_of_isEmbedding_path (γ : Path x y)
     have hlift := hH (mem_univ (e.symm ⟨z, hz⟩ : ℝ))
     simpa only [h, hz, ↓reduceDIte, Function.comp_apply, G, hextend] using hlift
 
-/-- **The Borsuk map of two points off a simple complex arc has a continuous logarithm on the
-arc.** The two nonmembership hypotheses say exactly that the numerator and the denominator of
-`z ↦ (z - a) / (z - b)` do not vanish along the arc.
+/-- *The Borsuk map of two points off a simple complex arc has a continuous logarithm on the
+arc.* The two nonmembership hypotheses say exactly that the numerator and the denominator of
+$`z \mapsto (z - a) / (z - b)` do not vanish along the arc.
 
 Together with Borsuk's converse criterion for bounded closed sets, this is the standard proof that
 an arc does not separate the plane. -/

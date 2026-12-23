@@ -11,33 +11,41 @@ public import Mathlib.Algebra.Algebra.Spectrum.Basic
 public import TauCeti.Order.Filter.Germ
 import Mathlib.Analysis.Calculus.DSlope
 import TauCeti.Analysis.Analytic.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic germs near a set
 
-For a set `s` in a complex normed space `V`, `holomorphicGerms s` is the complex subalgebra of
-`Filter.Germ (𝓝ˢ s) ℂ` represented by functions `V → ℂ` analytic at every point of `s`. Its
-elements remember the function near the whole set, not just its values on that set. For `s ⊆ ℂ`
-this is the domain for a holomorphic functional calculus near a spectrum, including disconnected
-spectra.
+For a set $`s` in a complex normed space $`V`, {forward}`TauCeti.holomorphicGerms` $`s` is the
+complex subalgebra of $`\operatorname{Germ}(𝓝ˢ(s), \mathbb{C})` represented by functions
+$`V \to \mathbb{C}` analytic at every point of $`s`. Its elements remember the function near the
+whole set, not just its values on that set. For $`s \subseteq \mathbb{C}` this is the domain for a
+holomorphic functional calculus near a spectrum, including disconnected spectra.
 
 We construct evaluation and restriction homomorphisms and characterize units by nonvanishing on
-`s`; the inverse of a unit is represented by the pointwise reciprocal. For `s ⊆ ℂ` we also
-construct composition homomorphisms and the nonunital subalgebra `holomorphicGerms.vanishingAt`
-of germs vanishing at a marked point, show that a germ vanishes at a point `x ∈ s` exactly when it
-is divisible by `z - x`, and show that the spectrum of a represented germ is exactly the image of
-`s`, so the coordinate germ has spectrum `s`; restricting a germ along an equality of base sets
-preserves its spectrum (`holomorphicGerms.spectrum_restrict_of_eq`). Polynomial functions evaluate
-via `Polynomial.aeval` at the coordinate germ (`holomorphicGerms.ofFun_eval_polynomial`). We also
-record how unital complex-algebra homomorphisms out of `holomorphicGerms s` act on quotients whose
-denominators are nonvanishing on `s`, and—when sending the coordinate germ to `a`—on the Cauchy
-kernel `(w - ·)⁻¹` (sending it to `resolvent a w` when `(w - ·)⁻¹` is analytic near `s`). When
-`s = spectrum ℂ a`, any such coordinate-preserving homomorphism reflects units
-(`AlgHom.isLocalHom_of_map_holomorphicGermsOfFun_id`) and hence preserves spectra. Neither
-compactness nor nonemptiness is required. At the empty set, the germ algebra is the zero algebra.
+$`s`; the inverse of a unit is represented by the pointwise reciprocal. For
+$`s \subseteq \mathbb{C}` we also construct composition homomorphisms and the nonunital subalgebra
+{forward (full := TauCeti.holomorphicGerms.vanishingAt)}`holomorphicGerms.vanishingAt` of germs
+vanishing at a marked point, show that a germ vanishes at a point $`x \in s` exactly when it is
+divisible by $`z - x`, and show that the spectrum of a represented germ is exactly the image of
+$`s`, so the coordinate germ has spectrum $`s`; restricting a germ along an equality of base sets
+preserves its spectrum
+({forward (full := TauCeti.holomorphicGerms.spectrum_restrict_of_eq)}`holomorphicGerms.spectrum_restrict_of_eq`).
+Polynomial functions evaluate via {name}`Polynomial.aeval` at the coordinate germ
+({forward (full := TauCeti.holomorphicGerms.ofFun_eval_polynomial)}`holomorphicGerms.ofFun_eval_polynomial`).
+We also record how unital complex-algebra homomorphisms out of {forward}`TauCeti.holomorphicGerms`
+$`s` act on quotients whose denominators are nonvanishing on $`s`, and—when sending the coordinate
+germ to $`a`—on the Cauchy kernel $`(w - \cdot)^{-1}` (sending it to
+$`\operatorname{resolvent}(a, w)` when $`(w - \cdot)^{-1}` is analytic near $`s`). When
+$`s = \operatorname{spectrum}(\mathbb{C}, a)`, any such coordinate-preserving homomorphism reflects
+units ({forward}`AlgHom.isLocalHom_of_map_holomorphicGermsOfFun_id`) and hence preserves spectra.
+Neither compactness nor nonemptiness is required. At the empty set, the germ algebra is the zero
+algebra.
 
-The construction uses Mathlib's `AnalyticOnNhd.congr'` for independence of representatives
-and `Filter.Germ` (including `Filter.Germ.compTendsto'`) for the quotient, its pointwise
+The construction uses Mathlib's {name}`AnalyticOnNhd.congr'` for independence of representatives
+and {name}`Filter.Germ` (including {name}`Filter.Germ.compTendsto'`) for the quotient, its pointwise
 operations, and germ composition.
 -/
 
@@ -52,7 +60,7 @@ section General
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
-/-- Germs along `𝓝ˢ s` represented by functions holomorphic near every point of `s`. -/
+/-- Germs along {lean}`𝓝ˢ s` represented by functions holomorphic near every point of {lean}`s`. -/
 def holomorphicGerms (s : Set V) : Subalgebra ℂ (Germ (𝓝ˢ s) ℂ) where
   carrier := {g | ∃ f : V → ℂ, AnalyticOnNhd ℂ f s ∧ (f : Germ (𝓝ˢ s) ℂ) = g}
   algebraMap_mem' c := ⟨fun _ ↦ c, analyticOnNhd_const, rfl⟩
@@ -97,7 +105,7 @@ section General
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {s t : Set V}
 
-/-- A function holomorphic near `s`, as an element of the algebra of germs. -/
+/-- A function holomorphic near {lean}`s`, as an element of the algebra of germs. -/
 def ofFun (f : V → ℂ) (hf : AnalyticOnNhd ℂ f s) : holomorphicGerms s :=
   ⟨f, coe_mem_holomorphicGerms_iff.mpr hf⟩
 
@@ -111,7 +119,7 @@ theorem exists_ofFun_eq (g : holomorphicGerms s) :
   obtain ⟨f, hf, hfg⟩ := g.property
   exact ⟨f, hf, Subtype.ext hfg⟩
 
-/-- Two holomorphic representatives define the same germ exactly when they agree near `s`. -/
+/-- Two holomorphic representatives define the same germ exactly when they agree near {lean}`s`. -/
 theorem ofFun_eq_iff {f g : V → ℂ} (hf : AnalyticOnNhd ℂ f s)
     (hg : AnalyticOnNhd ℂ g s) : ofFun f hf = ofFun g hg ↔ f =ᶠ[𝓝ˢ s] g := by
   rw [Subtype.ext_iff, coe_ofFun, coe_ofFun, Germ.coe_eq]
@@ -136,7 +144,7 @@ theorem ofFun_const (c : ℂ) :
     ofFun (fun _ ↦ c) (analyticOnNhd_const : AnalyticOnNhd ℂ (fun _ ↦ c) s) =
       algebraMap ℂ (holomorphicGerms s) c := (rfl)
 
-/-- The constant function `1` represents the multiplicative identity germ. -/
+/-- The constant function $`1` represents the multiplicative identity germ. -/
 @[simp]
 theorem ofFun_one :
     ofFun (1 : V → ℂ) (analyticOnNhd_const : AnalyticOnNhd ℂ (1 : V → ℂ) s) = 1 := (rfl)
@@ -146,12 +154,12 @@ theorem ofFun_smul (c : ℂ) (f : V → ℂ) (hf : AnalyticOnNhd ℂ f s) :
     ofFun (c • f) ((analyticOnNhd_const (v := c)).smul hf) = c • ofFun f hf :=
   Subtype.ext (Germ.coe_smul c f)
 
-/-- A holomorphic germ vanishes exactly when its representatives vanish near `s`. -/
+/-- A holomorphic germ vanishes exactly when its representatives vanish near {lean}`s`. -/
 theorem ofFun_eq_zero_iff {f : V → ℂ} (hf : AnalyticOnNhd ℂ f s) :
     ofFun f hf = 0 ↔ f =ᶠ[𝓝ˢ s] 0 :=
   ofFun_eq_iff hf analyticOnNhd_const
 
-/-- Functions agreeing on an open neighbourhood of `s` define the same holomorphic germ. -/
+/-- Functions agreeing on an open neighbourhood of {lean}`s` define the same holomorphic germ. -/
 theorem ofFun_eq_of_eqOn {f g : V → ℂ} (hf : AnalyticOnNhd ℂ f s) (hg : AnalyticOnNhd ℂ g s)
     {U : Set V} (hU : IsOpen U) (hsU : s ⊆ U) (h : EqOn f g U) : ofFun f hf = ofFun g hg :=
   (ofFun_eq_iff hf hg).2 (eventually_of_mem (hU.mem_nhdsSet.2 hsU) h)
@@ -188,7 +196,7 @@ noncomputable def eval (x : V) (hx : x ∈ s) : holomorphicGerms s →ₐ[ℂ] �
 theorem eval_ofFun (x : V) (hx : x ∈ s) (f : V → ℂ) (hf : AnalyticOnNhd ℂ f s) :
     eval x hx (ofFun f hf) = f x := (rfl)
 
-/-- Restriction of a germ near `s` to a subset `t`. -/
+/-- Restriction of a germ near {lean}`s` to a subset {lean}`t`. -/
 def restrict (h : t ⊆ s) : holomorphicGerms s →ₐ[ℂ] holomorphicGerms t where
   toFun g := ⟨Germ.map' id (fun _ _ he ↦ he.filter_mono (nhdsSet_mono h)) g.val, by
     obtain ⟨f, hf, hfg⟩ := g.property
@@ -231,7 +239,7 @@ theorem eval_restrict (h : t ⊆ s) (x : V) (hx : x ∈ t) (g : holomorphicGerms
   obtain ⟨f, hf, rfl⟩ := exists_ofFun_eq g
   rfl
 
-/-- A representative with no zero on `s` times its pointwise inverse is the unit germ. -/
+/-- A representative with no zero on {lean}`s` times its pointwise inverse is the unit germ. -/
 theorem ofFun_mul_ofFun_inv {f : V → ℂ} (hf : AnalyticOnNhd ℂ f s)
     (hne : ∀ x ∈ s, f x ≠ 0) :
     ofFun f hf * ofFun (fun z ↦ (f z)⁻¹) (hf.inv hne) = 1 := by
@@ -276,8 +284,8 @@ section Specific
 variable {s t : Set ℂ}
 
 /-- A holomorphic germ vanishes at a point of the base set exactly when the coordinate minus
-that point divides it. The quotient is represented by the `dslope` of a representative, which
-is holomorphic by `AnalyticOnNhd.dslope`. -/
+that point divides it. The quotient is represented by the {name}`dslope` of a representative, which
+is holomorphic by {name}`AnalyticOnNhd.dslope`. -/
 theorem dvd_iff_eval_eq_zero {x : ℂ} (hx : x ∈ s) (g : holomorphicGerms s) :
     ofFun id analyticOnNhd_id - algebraMap ℂ (holomorphicGerms s) x ∣ g ↔ eval x hx g = 0 := by
   constructor
@@ -317,51 +325,54 @@ theorem spectrum_restrict_of_eq {h : t ⊆ s} (heq : t = s) (g : holomorphicGerm
   subst heq
   simp
 
-/-- The nonunital complex subalgebra of `holomorphicGerms s` consisting of germs vanishing at a
-marked point `x ∈ s`. -/
+/-- The nonunital complex subalgebra of {lean}`holomorphicGerms s` consisting of germs vanishing at
+a marked point $`x \in s`. -/
 def vanishingAt (s : Set ℂ) (x : ℂ) (hx : x ∈ s) :
     NonUnitalSubalgebra ℂ (holomorphicGerms s) :=
   NonUnitalAlgHom.equalizer (eval x hx).toNonUnitalAlgHom 0
 
-/-- Membership in `holomorphicGerms.vanishingAt s x hx` means vanishing under `eval x hx`. -/
+/-- Membership in {lean}`holomorphicGerms.vanishingAt s x hx` means vanishing under
+{lean}`eval x hx`. -/
 @[simp]
 theorem mem_vanishingAt_iff {s : Set ℂ} {x : ℂ} {hx : x ∈ s} {g : holomorphicGerms s} :
     g ∈ vanishingAt s x hx ↔ eval x hx g = 0 := by
   simp [vanishingAt, NonUnitalAlgHom.mem_equalizer]
 
-/-- Coercing a germ in `vanishingAt s x hx` to `holomorphicGerms s` gives a germ vanishing at
-`x`. -/
+/-- Coercing a germ in {lean}`vanishingAt s x hx` to {lean}`holomorphicGerms s` gives a germ
+vanishing at {lean}`x`. -/
 @[simp]
 theorem eval_coe_vanishingAt {s : Set ℂ} {x : ℂ} {hx : x ∈ s} (g : vanishingAt s x hx) :
     eval x hx (g : holomorphicGerms s) = 0 :=
   mem_vanishingAt_iff.mp g.property
 
-/-- Construct an element of `holomorphicGerms.vanishingAt` from an analytic representative `f`
-satisfying `f x = 0`. -/
+/-- Construct an element of {name}`holomorphicGerms.vanishingAt` from an analytic representative
+{lean}`f` satisfying {lean}`f x = 0`. -/
 def ofFunVanishingAt {s : Set ℂ} {x : ℂ} (hx : x ∈ s) (f : ℂ → ℂ) (hf : AnalyticOnNhd ℂ f s)
     (hf0 : f x = 0) : vanishingAt s x hx :=
   ⟨ofFun f hf, mem_vanishingAt_iff.mpr (by simpa using hf0)⟩
 
-/-- Coercing `ofFunVanishingAt` back to `holomorphicGerms s` recovers `ofFun f hf`. -/
+/-- Coercing {name}`ofFunVanishingAt` back to {lean}`holomorphicGerms s` recovers
+{lean}`ofFun f hf`. -/
 @[simp]
 theorem coe_ofFunVanishingAt {s : Set ℂ} {x : ℂ} (hx : x ∈ s) (f : ℂ → ℂ)
     (hf : AnalyticOnNhd ℂ f s) (hf0 : f x = 0) :
     (ofFunVanishingAt hx f hf hf0 : holomorphicGerms s) = ofFun f hf := (rfl)
 
-/-- Two analytic representatives vanishing at `x` define the same germ in `vanishingAt`
-precisely when they agree near `s`. -/
+/-- Two analytic representatives vanishing at {lean}`x` define the same germ in {name}`vanishingAt`
+precisely when they agree near {lean}`s`. -/
 theorem ofFunVanishingAt_eq_iff {s : Set ℂ} {x : ℂ} (hx : x ∈ s) {f g : ℂ → ℂ}
     (hf : AnalyticOnNhd ℂ f s) (hf0 : f x = 0)
     (hg : AnalyticOnNhd ℂ g s) (hg0 : g x = 0) :
     ofFunVanishingAt hx f hf hf0 = ofFunVanishingAt hx g hg hg0 ↔ f =ᶠ[𝓝ˢ s] g := by
   rw [Subtype.ext_iff, coe_ofFunVanishingAt, coe_ofFunVanishingAt, ofFun_eq_iff]
 
-/-- The zero function represents `0` in `vanishingAt`. -/
+/-- The zero function represents $`0` in {name}`vanishingAt`. -/
 @[simp]
 theorem ofFunVanishingAt_zero {s : Set ℂ} {x : ℂ} (hx : x ∈ s) :
     ofFunVanishingAt hx (0 : ℂ → ℂ) analyticOnNhd_const rfl = 0 := (rfl)
 
-/-- Pointwise addition of analytic representatives corresponds to addition in `vanishingAt`. -/
+/-- Pointwise addition of analytic representatives corresponds to addition in {name}`vanishingAt`.
+-/
 @[simp]
 theorem ofFunVanishingAt_add {s : Set ℂ} {x : ℂ} (hx : x ∈ s) (f g : ℂ → ℂ)
     (hf : AnalyticOnNhd ℂ f s) (hf0 : f x = 0)
@@ -370,7 +381,7 @@ theorem ofFunVanishingAt_add {s : Set ℂ} {x : ℂ} (hx : x ∈ s) (f g : ℂ �
       ofFunVanishingAt hx f hf hf0 + ofFunVanishingAt hx g hg hg0 :=
   Subtype.ext (ofFun_add f g hf hg)
 
-/-- Negation of analytic representatives corresponds to negation in `vanishingAt`. -/
+/-- Negation of analytic representatives corresponds to negation in {name}`vanishingAt`. -/
 @[simp]
 theorem ofFunVanishingAt_neg {s : Set ℂ} {x : ℂ} (hx : x ∈ s) (f : ℂ → ℂ)
     (hf : AnalyticOnNhd ℂ f s) (hf0 : f x = 0) :
@@ -379,7 +390,7 @@ theorem ofFunVanishingAt_neg {s : Set ℂ} {x : ℂ} (hx : x ∈ s) (f : ℂ →
   Subtype.ext (ofFun_neg f hf)
 
 /-- Pointwise subtraction of analytic representatives corresponds to subtraction in
-`vanishingAt`. -/
+{name}`vanishingAt`. -/
 @[simp]
 theorem ofFunVanishingAt_sub {s : Set ℂ} {x : ℂ} (hx : x ∈ s) (f g : ℂ → ℂ)
     (hf : AnalyticOnNhd ℂ f s) (hf0 : f x = 0)
@@ -389,7 +400,7 @@ theorem ofFunVanishingAt_sub {s : Set ℂ} {x : ℂ} (hx : x ∈ s) (f g : ℂ �
   Subtype.ext (ofFun_sub f g hf hg)
 
 /-- Pointwise multiplication of analytic representatives corresponds to multiplication in
-`vanishingAt`. -/
+{name}`vanishingAt`. -/
 @[simp]
 theorem ofFunVanishingAt_mul {s : Set ℂ} {x : ℂ} (hx : x ∈ s) (f g : ℂ → ℂ)
     (hf : AnalyticOnNhd ℂ f s) (hf0 : f x = 0)
@@ -399,7 +410,7 @@ theorem ofFunVanishingAt_mul {s : Set ℂ} {x : ℂ} (hx : x ∈ s) (f g : ℂ �
   Subtype.ext (ofFun_mul f g hf hg)
 
 /-- Pointwise scalar multiplication of an analytic representative corresponds to scalar
-multiplication in `vanishingAt`. -/
+multiplication in {name}`vanishingAt`. -/
 @[simp]
 theorem ofFunVanishingAt_smul {s : Set ℂ} {x : ℂ} (hx : x ∈ s) (c : ℂ) (f : ℂ → ℂ)
     (hf : AnalyticOnNhd ℂ f s) (hf0 : f x = 0) :
@@ -407,8 +418,8 @@ theorem ofFunVanishingAt_smul {s : Set ℂ} {x : ℂ} (hx : x ∈ s) (c : ℂ) (
       c • ofFunVanishingAt hx f hf hf0 :=
   Subtype.ext (Subtype.ext (Germ.coe_smul c f))
 
-/-- Every holomorphic germ vanishing at `x ∈ s` is represented by a function analytic near `s`
-that vanishes at `x`. -/
+/-- Every holomorphic germ vanishing at $`x \in s` is represented by a function analytic near
+{lean}`s` that vanishes at {lean}`x`. -/
 theorem exists_ofFunVanishingAt_eq {s : Set ℂ} {x : ℂ} {hx : x ∈ s} (g : vanishingAt s x hx) :
     ∃ (f : ℂ → ℂ) (hf : AnalyticOnNhd ℂ f s) (hf0 : f x = 0),
       ofFunVanishingAt hx f hf hf0 = g := by
@@ -416,7 +427,8 @@ theorem exists_ofFunVanishingAt_eq {s : Set ℂ} {x : ℂ} {hx : x ∈ s} (g : v
   have hf0 : f x = 0 := by simpa [← hfg] using eval_coe_vanishingAt g
   exact ⟨f, hf, hf0, Subtype.ext hfg⟩
 
-/-- Restriction of a holomorphic germ vanishing at `x` to a subset `t ⊆ s` containing `x`. -/
+/-- Restriction of a holomorphic germ vanishing at {lean}`x` to a subset $`t \subseteq s` containing
+{lean}`x`. -/
 def restrictVanishingAt {x : ℂ} (h : t ⊆ s) (hx : x ∈ t) :
     vanishingAt s x (h hx) →ₙₐ[ℂ] vanishingAt t x hx :=
   ((restrict h).toNonUnitalAlgHom.comp
@@ -424,14 +436,15 @@ def restrictVanishingAt {x : ℂ} (h : t ⊆ s) (hx : x ∈ t) :
       (vanishingAt t x hx) fun g => mem_vanishingAt_iff.mpr <| by
         simp
 
-/-- Coercing `restrictVanishingAt` back to `holomorphicGerms t` recovers `restrict`. -/
+/-- Coercing {name}`restrictVanishingAt` back to {lean}`holomorphicGerms t` recovers
+{name}`restrict`. -/
 @[simp]
 theorem coe_restrictVanishingAt {x : ℂ} (h : t ⊆ s) (hx : x ∈ t)
     (g : vanishingAt s x (h hx)) :
     (restrictVanishingAt h hx g : holomorphicGerms t) = restrict h g.val := (rfl)
 
-/-- Restricting an `ofFunVanishingAt` representative agrees with `ofFunVanishingAt` on the
-smaller base set. -/
+/-- Restricting an {name}`ofFunVanishingAt` representative agrees with {name}`ofFunVanishingAt` on
+the smaller base set. -/
 @[simp]
 theorem restrictVanishingAt_ofFunVanishingAt {x : ℂ} (h : t ⊆ s) (hx : x ∈ t)
     (f : ℂ → ℂ) (hf : AnalyticOnNhd ℂ f s) (hf0 : f x = 0) :
@@ -439,7 +452,7 @@ theorem restrictVanishingAt_ofFunVanishingAt {x : ℂ} (h : t ⊆ s) (hx : x ∈
       ofFunVanishingAt hx f (hf.mono h) hf0 :=
   Subtype.ext (restrict_ofFun h f hf)
 
-/-- Restricting `vanishingAt` along `Subset.rfl` is the identity homomorphism. -/
+/-- Restricting {name}`vanishingAt` along {name}`Subset.rfl` is the identity homomorphism. -/
 @[simp]
 theorem restrictVanishingAt_refl {x : ℂ} (hx : x ∈ s) :
     restrictVanishingAt (Subset.rfl : s ⊆ s) hx =
@@ -447,7 +460,7 @@ theorem restrictVanishingAt_refl {x : ℂ} (hx : x ∈ s) :
   ext g
   simp
 
-/-- Successive restrictions of `vanishingAt` compose to restriction along the composite
+/-- Successive restrictions of {name}`vanishingAt` compose to restriction along the composite
 inclusion. -/
 @[simp]
 theorem restrictVanishingAt_comp_restrictVanishingAt {u : Set ℂ} {x : ℂ}
@@ -457,8 +470,8 @@ theorem restrictVanishingAt_comp_restrictVanishingAt {u : Set ℂ} {x : ℂ}
   ext g
   simp [← AlgHom.comp_apply]
 
-/-- The holomorphic germ of a polynomial function `z ↦ p.eval z` equals `Polynomial.aeval` at the
-coordinate germ. -/
+/-- The holomorphic germ of a polynomial function {lean}`fun z ↦ p.eval z` equals
+{name}`Polynomial.aeval` at the coordinate germ. -/
 theorem ofFun_eval_polynomial (p : Polynomial ℂ) :
     ofFun (fun z ↦ p.eval z) ((AnalyticOnNhd.eval_polynomial p).mono (subset_univ _)) =
       Polynomial.aeval (ofFun id (analyticOnNhd_id : AnalyticOnNhd ℂ id s)) p := by
@@ -476,7 +489,8 @@ theorem ofFun_eval_polynomial (p : Polynomial ℂ) :
     _ = _ := by
           rw [Polynomial.aeval_subalgebra_coe, coe_ofFun, Germ.coe_coeAlgHom]
 
-/-- A holomorphic germ near `s` whose spectrum lies in `t` tends to `𝓝ˢ t` along `𝓝ˢ s`. -/
+/-- A holomorphic germ near {lean}`s` whose spectrum lies in {lean}`t` tends to {lean}`𝓝ˢ t` along
+{lean}`𝓝ˢ s`. -/
 theorem tendsto_nhdsSet (f : holomorphicGerms s) (hf : spectrum ℂ f ⊆ t) :
     f.val.Tendsto (𝓝ˢ t) := by
   obtain ⟨f₀, hf₀, rfl⟩ := exists_ofFun_eq f
@@ -484,8 +498,8 @@ theorem tendsto_nhdsSet (f : holomorphicGerms s) (hf : spectrum ℂ f ⊆ t) :
   exact Filter.Tendsto.germ_tendsto fun V hV ↦ mem_nhdsSet_iff_forall.mpr fun x hx ↦
     (hf₀ x hx).continuousAt (mem_nhdsSet_iff_forall.mp hV _ (hst hx))
 
-/-- Pullback of holomorphic germs near `t` along a holomorphic germ `f` near `s` whose spectrum
-lies in `t`. -/
+/-- Pullback of holomorphic germs near {lean}`t` along a holomorphic germ {lean}`f` near {lean}`s`
+whose spectrum lies in {lean}`t`. -/
 def comp (f : holomorphicGerms s) (hf : spectrum ℂ f ⊆ t) :
     holomorphicGerms t →ₐ[ℂ] holomorphicGerms s :=
   ((Germ.compTendsto'AlgHom f.val (tendsto_nhdsSet f hf)).comp
@@ -510,7 +524,7 @@ theorem comp_ofFun (f : ℂ → ℂ) (hf : AnalyticOnNhd ℂ f s)
       ofFun (g ∘ f) (hg.comp hf (mapsTo_iff_image_subset.mpr (spectrum_ofFun f hf ▸ hst))) :=
   Subtype.ext <| by simp only [coe_comp, coe_ofFun, Germ.coe_compTendsto', Germ.map_coe]
 
-/-- Pulling back the coordinate germ along `f` recovers `f`. -/
+/-- Pulling back the coordinate germ along {lean}`f` recovers {lean}`f`. -/
 @[simp]
 theorem comp_id (f : holomorphicGerms s) (hf : spectrum ℂ f ⊆ t) :
     comp f hf (ofFun id analyticOnNhd_id) = f := by
@@ -576,8 +590,9 @@ namespace AlgHom
 
 open TauCeti
 
-/-- Any unital complex-algebra homomorphism `Φ : holomorphicGerms s →ₐ[ℂ] A` sends the reciprocal
-of a representative nonvanishing on `s` to `Ring.inverse (Φ (ofFun f hf))`. -/
+/-- Any unital complex-algebra homomorphism {lean}`Φ : holomorphicGerms s →ₐ[ℂ] A` sends the
+reciprocal of a representative nonvanishing on {lean}`s` to
+{lean}`Ring.inverse (Φ (holomorphicGerms.ofFun f hf))`. -/
 theorem map_holomorphicGermsOfFun_inv {s : Set ℂ} {A : Type*} [Semiring A] [Algebra ℂ A]
     (Φ : holomorphicGerms s →ₐ[ℂ] A) {f : ℂ → ℂ} (hf : AnalyticOnNhd ℂ f s)
     (hf0 : ∀ z ∈ s, f z ≠ 0) :
@@ -587,8 +602,9 @@ theorem map_holomorphicGermsOfFun_inv {s : Set ℂ} {A : Type*} [Semiring A] [Al
     (holomorphicGerms.isUnit_iff _).mpr fun z hz ↦ by simpa using hf0 z hz
   rw [holomorphicGerms.ofFun_inv hf hf0, hu.map_ringInverse Φ]
 
-/-- Any unital complex-algebra homomorphism `Φ : holomorphicGerms s →ₐ[ℂ] A` sends a quotient
-`f / g` with `g` nonvanishing on `s` to `Φ f * Ring.inverse (Φ g)`. -/
+/-- Any unital complex-algebra homomorphism {lean}`Φ : holomorphicGerms s →ₐ[ℂ] A` sends a quotient
+$`f / g` with {lean}`g` nonvanishing on {lean}`s` to
+{lean}`Φ (holomorphicGerms.ofFun f hf) * Ring.inverse (Φ (holomorphicGerms.ofFun g hg))`. -/
 theorem map_holomorphicGermsOfFun_div {s : Set ℂ} {A : Type*} [Semiring A] [Algebra ℂ A]
     (Φ : holomorphicGerms s →ₐ[ℂ] A) {f g : ℂ → ℂ} (hf : AnalyticOnNhd ℂ f s)
     (hg : AnalyticOnNhd ℂ g s) (hg0 : ∀ z ∈ s, g z ≠ 0) :
@@ -597,8 +613,8 @@ theorem map_holomorphicGermsOfFun_div {s : Set ℂ} {A : Type*} [Semiring A] [Al
   rw [holomorphicGerms.ofFun_div hf hg hg0, ← holomorphicGerms.ofFun_inv hg hg0, map_mul,
     Φ.map_holomorphicGermsOfFun_inv hg hg0]
 
-/-- Any unital complex-algebra homomorphism on `holomorphicGerms (spectrum ℂ a)` sending the
-coordinate germ to `a` reflects units. -/
+/-- Any unital complex-algebra homomorphism on {lean}`holomorphicGerms (spectrum ℂ a)` sending the
+coordinate germ to {lean}`a` reflects units. -/
 theorem isLocalHom_of_map_holomorphicGermsOfFun_id {A : Type*} [Ring A] [Algebra ℂ A] {a : A}
     (Φ : holomorphicGerms (spectrum ℂ a) →ₐ[ℂ] A)
     (hΦ : Φ (holomorphicGerms.ofFun id analyticOnNhd_id) = a) : IsLocalHom Φ where
@@ -612,8 +628,9 @@ theorem isLocalHom_of_map_holomorphicGermsOfFun_id {A : Type*} [Ring A] [Algebra
     rw [map_sub, hΦ, AlgHom.commutes] at hunit
     exact spectrum.mem_iff.mp hx (by simpa only [neg_sub] using hunit.neg)
 
-/-- Any unital complex-algebra homomorphism on `holomorphicGerms s` sending the coordinate germ to
-`a` maps the Cauchy kernel `(w - ·)⁻¹` (analytic near `s`, so with `w ∉ s`) to `resolvent a w`. -/
+/-- Any unital complex-algebra homomorphism on {lean}`holomorphicGerms s` sending the coordinate
+germ to {lean}`a` maps the Cauchy kernel $`(w - \cdot)^{-1}` (analytic near {lean}`s`, so with
+$`w \notin s`) to {lean}`resolvent a w`. -/
 theorem map_holomorphicGermsOfFun_sub_inv_eq_resolvent {s : Set ℂ} {A : Type*} [Ring A]
     [Algebra ℂ A] {a : A} (Φ : holomorphicGerms s →ₐ[ℂ] A)
     (hid : Φ (holomorphicGerms.ofFun id analyticOnNhd_id) = a)

@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Complex.Taylor.CauchyEstimate
 public import TauCeti.RingTheory.PowerSeries.ScaledIntegral
 import TauCeti.RingTheory.PowerSeries.Trunc
 
+set_option doc.verso true
+
 /-!
 # Integral series beyond the unit disc
 
@@ -23,9 +25,9 @@ open Filter Metric PowerSeries
 
 namespace TauCeti
 
-/-- An `IntegralSeries ℤ f` uniformized along the identity by a function `g` differentiable on
-`ball 0 R`, with `1 < R`, is the image of an integer polynomial (Calegari–Dimitrov–Tang,
-Lemma 1.1.2). -/
+/-- An {lean}`IntegralSeries ℤ f` uniformized along the identity by a function {lean}`g`
+differentiable on {lean}`ball 0 R`, with $`1 < R`, is the image of an integer polynomial
+(Calegari–Dimitrov–Tang, Lemma 1.1.2). -/
 theorem exists_intPolynomial_map_coe_eq_of_integralSeries_of_differentiableOn
     {f : ℂ⟦X⟧} {g : ℂ → ℂ} {R : ℝ} (hf : IntegralSeries ℤ f)
     (hg : Uniformizes id f g) (hR : 1 < R) (hhol : DifferentiableOn ℂ g (ball 0 R)) :

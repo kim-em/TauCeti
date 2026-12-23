@@ -10,34 +10,38 @@ import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 import TauCeti.Analysis.Complex.HorizontalStrip
 import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Infinity.ExteriorPoint
 import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Infinity.SimpleBoundary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strip-complement end of a quadratic Schwarz--Christoffel image
 
-When the total turning exponent is `1`, the two outer boundary rays are horizontal, point to
-the right, and have heights `im c` and `im c + π * C`. Here `c` is the quadratic constant at
-infinity and `C = ((∑ i, e i * a i) ^ 2 - ∑ i, e i * a i ^ 2) / 2` is the logarithmic
-coefficient. The boundary agrees with these two lines sufficiently far to the right, without
-any simplicity assumption.
+When the total turning exponent is $`1`, the two outer boundary rays are horizontal, point to the
+right, and have heights $`\operatorname{im} c` and $`im c + \pi \cdot C`. Here $`c` is the quadratic
+constant at infinity and
+$`C = \frac{\left(\sum_i e(i) \cdot a(i)\right)^2 - \sum_i e(i) \cdot a(i)^2}{2}` is the logarithmic
+coefficient. The boundary agrees with these two lines sufficiently far to the right, without any
+simplicity assumption.
 
-If the boundary is simple and `C < 0`, the image of the upper half-plane agrees there with the
+If the boundary is simple and $`C < 0`, the image of the upper half-plane agrees there with the
 complement of the closed strip between those lines. Thus the direct mapping theorem gives a
-polygonal domain whose end is the exterior of a half-strip, an end of opening `2π`, rather than
+polygonal domain whose end is the exterior of a half-strip, an end of opening $`2\pi`, rather than
 only a complementary-component description. This is the counterpart of the half-strip end at
-total exponent `-1`.
+total exponent $`-1`.
 
 ## Main results
 
-* `TauCeti.exists_mem_range_schwarzChristoffelBoundary_iff_of_sum_eq_one`: far to the right,
-  the boundary range is the pair of horizontal lines at the two outer heights.
-* `TauCeti.exists_mem_image_schwarzChristoffelPrimitive_iff_of_sum_eq_one`: for a simple
-  boundary with `C < 0`, the image far to the right is the complement of the closed strip
+* {forward}`TauCeti.exists_mem_range_schwarzChristoffelBoundary_iff_of_sum_eq_one`: far to the
+  right, the boundary range is the pair of horizontal lines at the two outer heights.
+* {forward}`TauCeti.exists_mem_image_schwarzChristoffelPrimitive_iff_of_sum_eq_one`: for a simple
+  boundary with $`C < 0`, the image far to the right is the complement of the closed strip
   between those lines.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section
@@ -49,9 +53,10 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- With total exponent `1`, sufficiently far to the right the real boundary range is exactly
-the pair of horizontal lines at heights `im c` and `im c + π * C`, where `c` is the quadratic
-constant at infinity and `C = ((∑ i, e i * a i) ^ 2 - ∑ i, e i * a i ^ 2) / 2`. Repeated
+/-- With total exponent $`1`, sufficiently far to the right the real boundary range is exactly the
+pair of horizontal lines at heights $`\operatorname{im} c` and $`im c + \pi \cdot C`, where $`c` is
+the quadratic constant at infinity and
+$`C = \frac{\left(\sum_i e(i) \cdot a(i)\right)^2 - \sum_i e(i) \cdot a(i)^2}{2}`. Repeated
 prevertices and nonsimple boundary chains are allowed. -/
 theorem exists_mem_range_schwarzChristoffelBoundary_iff_of_sum_eq_one
     (a e : ι → ℝ) (z₀ : UpperHalfPlane)
@@ -73,13 +78,14 @@ theorem exists_mem_range_schwarzChristoffelBoundary_iff_of_sum_eq_one
       hsum] at hR
   exact ⟨R, hR⟩
 
-/-- **The strip-complement end of a simple quadratic Schwarz--Christoffel map.** Suppose the
-finite prevertices are integrable, the total exponent is `1`, the real boundary parametrization
-is injective, and the logarithmic coefficient `C = ((∑ i, e i * a i) ^ 2 - ∑ i, e i * a i ^ 2) / 2`
-is negative. Then sufficiently far to the right the image is exactly the set of points below
-height `im c + π * C` or above height `im c`, where `c` is the quadratic constant at infinity:
-the complement of the closed strip between the two outer sides. No ordering assumption on the
-finite data is needed. -/
+/-- *The strip-complement end of a simple quadratic Schwarz--Christoffel map.* Suppose the finite
+prevertices are integrable, the total exponent is $`1`, the real boundary parametrization is
+injective, and the logarithmic coefficient
+$`C = \frac{\left(\sum_i e(i) \cdot a(i)\right)^2 - \sum_i e(i) \cdot a(i)^2}{2}` is negative. Then
+sufficiently far to the right the image is exactly the set of points below height
+$`im c + \pi \cdot C` or above height $`\operatorname{im} c`, where $`c` is the quadratic constant
+at infinity: the complement of the closed strip between the two outer sides. No ordering assumption
+on the finite data is needed. -/
 theorem exists_mem_image_schwarzChristoffelPrimitive_iff_of_sum_eq_one
     (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     (hfinite : ∀ j, -1 < ∑ i with a i = a j, e i) (hsum : ∑ i, e i = 1)

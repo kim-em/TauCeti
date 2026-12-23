@@ -8,19 +8,21 @@ module
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.MultipleEnds.Covering
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite boundary values of a Schwarz--Christoffel map with several ends
 
 A logarithmic prevertex is a boundary parameter whose image in the Riemann sphere is infinity.
-When every finite prevertex exponent sum is at least `-1`, the finite spherical boundary values
+When every finite prevertex exponent sum is at least $`-1`, the finite spherical boundary values
 are precisely the ordinary values at integrable real parameters, together with the value at
-parameter infinity when the total exponent is less than `-1`. This description makes the
+parameter infinity when the total exponent is less than $`-1`. This description makes the
 exceptional set in the multiple-end covering theorem explicit in the complex plane.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section
@@ -70,7 +72,7 @@ theorem schwarzChristoffelFiniteBoundary_change_base (a e : ι → ℝ)
     · exact Or.inr ⟨hsum,
         (schwarzChristoffelVertexAtInfinity_change_base a e b c hsum).symm⟩
 
-/-- The finite trace is exactly the preimage in `ℂ` of the sphere-valued boundary range.
+/-- The finite trace is exactly the preimage in $`\mathbb{C}` of the sphere-valued boundary range.
 Logarithmic prevertices contribute no finite value. -/
 theorem schwarzChristoffelFiniteBoundary_eq_preimage_range (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) (hfinite : ∀ j, -1 ≤ ∑ i with a i = a j, e i) :

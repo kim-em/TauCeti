@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Cpow
 public import TauCeti.Analysis.SpecialFunctions.Pow.LogDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwarz--Christoffel integrand
@@ -15,17 +18,17 @@ public import TauCeti.Analysis.SpecialFunctions.Pow.LogDeriv
 The derivative in the Schwarz--Christoffel formula is, up to a nonzero constant, a finite
 product
 
-`∏ i, (z - a i) ^ e i`,
+$`\prod_i (z - a(i))^{e(i)}`,
 
-where the prevertices `a i` lie on the real axis and `e i` is the normalized turning exponent
-at the corresponding polygon vertex.  For an interior angle `α i`, measured in radians, the
-usual choice is `e i = α i / π - 1`.
+where the prevertices $`a(i)` lie on the real axis and $`e(i)` is the normalized turning exponent
+at the corresponding polygon vertex.  For an interior angle $`\alpha i`, measured in radians, the
+usual choice is $`e i = \alpha i / \pi - 1`.
 
 This file defines that product using the principal complex power and establishes its analytic
-properties on the upper half-plane.  Each difference `z - a i` lies in
-`Complex.slitPlane` there, so the chosen branch is holomorphic.  The integrand is nowhere zero,
-its norm is the product of the expected real powers, and its logarithmic derivative is the sum
-of the simple fractions `e i / (z - a i)`.
+properties on the upper half-plane. Each difference $`z - a(i)` lies in {name}`Complex.slitPlane`
+there, so the chosen branch is holomorphic. The integrand is nowhere zero, its norm is the product
+of the expected real powers, and its logarithmic derivative is the sum of the simple fractions
+$`e(i) / (z - a(i))`.
 
 These facts are the analytic input for constructing the Schwarz--Christoffel map as a primitive
 of the integrand.  Nonvanishing will make that primitive locally conformal, while the real-power
@@ -35,22 +38,23 @@ those must instead be stated using punctured limits.
 
 ## Main definitions
 
-* `TauCeti.schwarzChristoffelIntegrand` -- the finite product of the principal power factors.
+* {forward}`TauCeti.schwarzChristoffelIntegrand` -- the finite product of the principal power
+  factors.
 
 ## Main results
 
-* `TauCeti.differentiableOn_schwarzChristoffelIntegrand` -- the integrand is holomorphic on the
-  upper half-plane.
-* `TauCeti.schwarzChristoffelIntegrand_ne_zero` -- it has no zero there.
-* `TauCeti.norm_schwarzChristoffelIntegrand` -- its norm is the product of real powers of the
-  distances to the prevertices.
-* `TauCeti.logDeriv_schwarzChristoffelIntegrand` -- its logarithmic derivative is the expected
-  sum of simple fractions.
+* {forward}`TauCeti.differentiableOn_schwarzChristoffelIntegrand` -- the integrand is holomorphic on
+  the upper half-plane.
+* {forward}`TauCeti.schwarzChristoffelIntegrand_ne_zero` -- it has no zero there.
+* {forward}`TauCeti.norm_schwarzChristoffelIntegrand` -- its norm is the product of real powers of
+  the distances to the prevertices.
+* {forward}`TauCeti.logDeriv_schwarzChristoffelIntegrand` -- its logarithmic derivative is the
+  expected sum of simple fractions.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -61,11 +65,11 @@ open Complex Finset UpperHalfPlane
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The **Schwarz--Christoffel integrand** associated to real prevertices `a i` and real
-exponents `e i`.
+/-- The *Schwarz--Christoffel integrand* associated to real prevertices $`a(i)` and real
+exponents $`e(i)`.
 
-For a polygon with interior angle `α i` at the vertex corresponding to `a i`, the classical
-choice is `e i = α i / π - 1`.  The definition itself does not impose the polygonal angle
+For a polygon with interior angle $`\alpha i` at the vertex corresponding to $`a(i)`, the classical
+choice is $`e i = \alpha i / \pi - 1`.  The definition itself does not impose the polygonal angle
 conditions: its analytic properties hold for every finite family of real exponents.  At a
 prevertex, Mathlib's totalized zero-base power determines the value, which should not be
 interpreted as analytic boundary data. -/
@@ -119,7 +123,7 @@ theorem schwarzChristoffelIntegrand_add (a e d : ι → ℝ) {z : ℂ} (hz : ∀
 
 /-- The norm of a Schwarz--Christoffel integrand is the product of the corresponding real powers
 of the distances to its prevertices.  Both sides are totalized in the same way at a prevertex,
-so no hypothesis on `z` is needed; the common value there is not analytic boundary data, which
+so no hypothesis on {lean}`z` is needed; the common value there is not analytic boundary data, which
 has to be described by a punctured limit instead. -/
 theorem norm_schwarzChristoffelIntegrand (a e : ι → ℝ) (z : ℂ) :
     ‖schwarzChristoffelIntegrand a e z‖ = ∏ i, dist z (a i : ℂ) ^ e i := by

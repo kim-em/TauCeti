@@ -8,32 +8,38 @@ module
 public import Mathlib.Analysis.Complex.LocallyUniformLimit
 public import Mathlib.Analysis.SpecialFunctions.Exp
 import TauCeti.Topology.Algebra.InfiniteSum.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential series with super-geometrically decaying coefficients
 
-A sequence `c : ℤ → ℂ` decays super-geometrically (`TauCeti.SuperGeometricDecay`) if for every
-`r > 0` there is `C` with `‖c n‖ ≤ C r^{|n|}` for all `n`. For such `c` and `α β : ℂ`, the
-exponential series `∑_{n ∈ ℤ} c_n e^{(α + nβ)z}` converges absolutely and locally uniformly on `ℂ`,
-its sum is entire, and it can be differentiated termwise. The Fourier series of quasi-periodic
-entire functions are series of this kind (with `β = 2πi/T` for the period `T`).
+A sequence $`c : \mathbb{Z} \to \mathbb{C}` decays super-geometrically
+({forward}`TauCeti.SuperGeometricDecay`) if for every $`r > 0` there is $`C` with
+$`\|c n\| \le C r^{|n|}` for all $`n`. For such $`c` and $`\alpha \beta : \mathbb{C}`, the
+exponential series $`\sum_{n \in \mathbb{Z}} c_n e^{(\alpha + n\beta)z}` converges absolutely and
+locally uniformly on $`\mathbb{C}`, its sum is entire, and it can be differentiated termwise. The
+Fourier series of quasi-periodic entire functions are series of this kind (with $`\beta = 2\pi i/T`
+for the period $`T`).
 
 ## Main definitions
 
-* `TauCeti.SuperGeometricDecay c`: `c : ℤ → ℂ` decays faster than every geometric sequence.
+* {forward_lean}`TauCeti.SuperGeometricDecay c`: $`c : \mathbb{Z} \to \mathbb{C}` decays faster than
+  every geometric sequence.
 
 ## Main results
 
-* `TauCeti.SuperGeometricDecay.of_summable_norm_mul_zpow`: `c` decays super-geometrically if
-  `∑ ‖c_n‖ ρ^n` converges for every `ρ > 0`.
-* `TauCeti.SuperGeometricDecay.mul_add_mul`: multiplying `c_n` by `α + nβ`, as termwise
-  differentiation does, preserves super-geometric decay.
-* `TauCeti.SuperGeometricDecay.summable_norm`: `c` is absolutely summable.
-* `TauCeti.SuperGeometricDecay.summable_norm_mul_cexp`,
-  `TauCeti.SuperGeometricDecay.tendstoLocallyUniformly_sum_mul_cexp`: the series converges
-  absolutely, and locally uniformly on `ℂ`.
-* `TauCeti.SuperGeometricDecay.differentiable_tsum_mul_cexp`,
-  `TauCeti.SuperGeometricDecay.deriv_tsum_mul_cexp`: its sum is entire, with the termwise
+* {forward}`TauCeti.SuperGeometricDecay.of_summable_norm_mul_zpow`: $`c` decays super-geometrically
+  if $`\sum \|c_n\| \rho^n` converges for every $`\rho > 0`.
+* {forward}`TauCeti.SuperGeometricDecay.mul_add_mul`: multiplying $`c_n` by $`\alpha + n\beta`, as
+  termwise differentiation does, preserves super-geometric decay.
+* {forward}`TauCeti.SuperGeometricDecay.summable_norm`: $`c` is absolutely summable.
+* {forward}`TauCeti.SuperGeometricDecay.summable_norm_mul_cexp`,
+  {forward}`TauCeti.SuperGeometricDecay.tendstoLocallyUniformly_sum_mul_cexp`: the series converges
+  absolutely, and locally uniformly on $`\mathbb{C}`.
+* {forward}`TauCeti.SuperGeometricDecay.differentiable_tsum_mul_cexp`,
+  {forward}`TauCeti.SuperGeometricDecay.deriv_tsum_mul_cexp`: its sum is entire, with the termwise
   derivative.
 -/
 
@@ -45,18 +51,19 @@ namespace TauCeti
 
 variable {c : ℤ → ℂ}
 
-/-- `c : ℤ → ℂ` decays faster than every geometric sequence: for every `r > 0` there is `C` with
-`‖c n‖ ≤ C r^{|n|}` for all `n : ℤ`. -/
+/-- $`c : \mathbb{Z} \to \mathbb{C}` decays faster than every geometric sequence: for every $`r > 0`
+there is $`C` with $`\|c n\| \le C r^{|n|}` for all $`n : \mathbb{Z}`. -/
 def SuperGeometricDecay (c : ℤ → ℂ) : Prop :=
   ∀ r : ℝ, 0 < r → ∃ C, ∀ n : ℤ, ‖c n‖ ≤ C * r ^ n.natAbs
 
-/-- Unfolding `SuperGeometricDecay`. -/
+/-- Unfolding {name}`SuperGeometricDecay`. -/
 theorem superGeometricDecay_def : SuperGeometricDecay c ↔
     ∀ r : ℝ, 0 < r → ∃ C, ∀ n : ℤ, ‖c n‖ ≤ C * r ^ n.natAbs :=
   Iff.rfl
 
-/-- A sequence `c` decays super-geometrically if `∑ ‖c_n‖ ρ^n` converges for every `ρ > 0`, as the
-coefficients of a Laurent series converging on `ℂ \ {0}` do. -/
+/-- A sequence {lean}`c` decays super-geometrically if $`\sum \|c_n\| \rho^n` converges for every
+$`\rho > 0`, as the coefficients of a Laurent series converging on $`\mathbb{C} \setminus \{0\}` do.
+-/
 theorem SuperGeometricDecay.of_summable_norm_mul_zpow
     (h : ∀ ρ : ℝ, 0 < ρ → Summable fun n : ℤ ↦ ‖c n‖ * ρ ^ n) : SuperGeometricDecay c := by
   intro r hr
@@ -79,8 +86,8 @@ private lemma norm_add_intCast_mul_le (α β : ℂ) (n : ℤ) :
     ‖α + n * β‖ ≤ ‖α‖ + n.natAbs * ‖β‖ :=
   (norm_add_le _ _).trans_eq (by rw [norm_mul, norm_intCast, Nat.cast_natAbs, Int.cast_abs])
 
-/-- Multiplying the coefficients by `α + nβ`, as termwise differentiation of
-`∑ c_n e^{(α + nβ)z}` does, preserves super-geometric decay. -/
+/-- Multiplying the coefficients by $`\alpha + n\beta`, as termwise differentiation of
+$`\sum c_n e^{(\alpha + n\beta)z}` does, preserves super-geometric decay. -/
 theorem SuperGeometricDecay.mul_add_mul (hc : SuperGeometricDecay c) (α β : ℂ) :
     SuperGeometricDecay fun n ↦ c n * (α + n * β) := by
   intro r hr
@@ -97,8 +104,8 @@ theorem SuperGeometricDecay.mul_add_mul (hc : SuperGeometricDecay c) (α β : �
           (by positivity)
     _ = C * (‖α‖ + ‖β‖) * r ^ n.natAbs := by rw [div_pow]; field_simp
 
-/-- On the closed ball of radius `R`, the terms of `∑ c_n e^{(α + nβ)z}` are bounded by a summable
-sequence when `c` decays super-geometrically. -/
+/-- On the closed ball of radius {lean}`R`, the terms of $`\sum c_n e^{(\alpha + n\beta)z}` are
+bounded by a summable sequence when {lean}`c` decays super-geometrically. -/
 theorem SuperGeometricDecay.exists_summable_bound (hc : SuperGeometricDecay c) (α β : ℂ) (R : ℝ) :
     ∃ u : ℤ → ℝ, Summable u ∧
       ∀ n z, ‖z‖ ≤ R → ‖c n * cexp ((α + n * β) * z)‖ ≤ u n := by
@@ -123,8 +130,8 @@ theorem SuperGeometricDecay.exists_summable_bound (hc : SuperGeometricDecay c) (
       ring
     _ = C * Real.exp (‖α‖ * R) * 2⁻¹ ^ n.natAbs := by rw [hcancel, mul_one]
 
-/-- The series `∑ c_n e^{(α + nβ)z}` converges absolutely at every `z ∈ ℂ` when `c` decays
-super-geometrically. -/
+/-- The series $`\sum c_n e^{(\alpha + n\beta)z}` converges absolutely at every $`z \in \mathbb{C}`
+when {lean}`c` decays super-geometrically. -/
 theorem SuperGeometricDecay.summable_norm_mul_cexp (hc : SuperGeometricDecay c) (α β z : ℂ) :
     Summable fun n ↦ ‖c n * cexp ((α + n * β) * z)‖ := by
   obtain ⟨u, hu, hb⟩ := hc.exists_summable_bound α β ‖z‖
@@ -135,8 +142,8 @@ theorem SuperGeometricDecay.summable_norm (hc : SuperGeometricDecay c) :
     Summable fun n ↦ ‖c n‖ := by
   simpa using hc.summable_norm_mul_cexp 0 0 0
 
-/-- The series `∑ c_n e^{(α + nβ)z}` converges locally uniformly on `ℂ` when `c` decays
-super-geometrically. -/
+/-- The series $`\sum c_n e^{(\alpha + n\beta)z}` converges locally uniformly on $`\mathbb{C}` when
+{lean}`c` decays super-geometrically. -/
 theorem SuperGeometricDecay.tendstoLocallyUniformly_sum_mul_cexp (hc : SuperGeometricDecay c)
     (α β : ℂ) :
     TendstoLocallyUniformly (fun (s : Finset ℤ) (z : ℂ) ↦ ∑ n ∈ s, c n * cexp ((α + n * β) * z))
@@ -152,7 +159,8 @@ private lemma hasDerivAt_mul_cexp (b k z : ℂ) :
   convert ((hasDerivAt_id' z).const_mul k).cexp.const_mul b using 1
   ring
 
-/-- The sum of `∑ c_n e^{(α + nβ)z}` is entire when `c` decays super-geometrically. -/
+/-- The sum of $`\sum c_n e^{(\alpha + n\beta)z}` is entire when {lean}`c` decays
+super-geometrically. -/
 theorem SuperGeometricDecay.differentiable_tsum_mul_cexp (hc : SuperGeometricDecay c)
     (α β : ℂ) : Differentiable ℂ fun z ↦ ∑' n, c n * cexp ((α + n * β) * z) := by
   intro z
@@ -162,8 +170,8 @@ theorem SuperGeometricDecay.differentiable_tsum_mul_cexp (hc : SuperGeometricDec
     Metric.isOpen_ball fun n y hy ↦ hb n y (mem_ball_zero_iff.1 hy).le).differentiableAt
     (Metric.isOpen_ball.mem_nhds (by simp))
 
-/-- The series `∑ c_n e^{(α + nβ)z}` can be differentiated termwise when `c` decays
-super-geometrically. -/
+/-- The series $`\sum c_n e^{(\alpha + n\beta)z}` can be differentiated termwise when {lean}`c`
+decays super-geometrically. -/
 theorem SuperGeometricDecay.deriv_tsum_mul_cexp (hc : SuperGeometricDecay c) (α β : ℂ) :
     deriv (fun z ↦ ∑' n, c n * cexp ((α + n * β) * z)) =
       fun z ↦ ∑' n, c n * (α + n * β) * cexp ((α + n * β) * z) := by

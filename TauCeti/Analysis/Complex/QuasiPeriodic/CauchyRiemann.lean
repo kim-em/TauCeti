@@ -10,46 +10,56 @@ public import TauCeti.Analysis.Complex.Wirtinger.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import TauCeti.Algebra.Module.ZLattice.Basic
 import TauCeti.Analysis.Complex.Wirtinger.Holomorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Periodic solutions of `∂bar + c` on a torus
+# Periodic solutions of $`\partial\operatorname{bar} + c` on a torus
 
-Let `L ⊆ ℂ` be a lattice and `c ∈ ℂ`. In a periodic unitary frame, the Cauchy–Riemann operator of
-a flat unitary line bundle on the torus `ℂ ⧸ L` is `∂bar + c` with a constant coefficient `c`. This
-file shows that, when the holonomy `exp (2i Im (c conj ω))` of that line is nontrivial, the operator
-`∂bar + c` has no nonzero periodic solution
-(`TauCeti.eq_zero_of_conjWirtingerDeriv_add_mul_eq_zero`). When the holonomy has infinite order,
-this holds on every finite covering torus `ℂ ⧸ L'`, `L' ≤ L` of finite index
-(`TauCeti.eq_zero_of_conjWirtingerDeriv_add_mul_eq_zero_of_irrational`), since the holonomy of the
-cover around a positive multiple of a period is again of infinite order
-(`TauCeti.exists_mem_forall_im_mul_conj_ne_of_irrational`).
+Let $`L \subseteq \mathbb{C}` be a lattice and $`c \in \mathbb{C}`. In a periodic unitary frame, the
+Cauchy–Riemann operator of a flat unitary line bundle on the torus $`\mathbb{C} / L` is
+$`\partial\operatorname{bar} + c` with a constant coefficient $`c`. This file shows that, when the
+holonomy $`\exp(2i \operatorname{Im}(c \operatorname{conj}(\omega)))` of that line is nontrivial,
+the operator $`\partial\operatorname{bar} + c` has no nonzero periodic solution
+({forward}`TauCeti.eq_zero_of_conjWirtingerDeriv_add_mul_eq_zero`). When the holonomy has infinite
+order, this holds on every finite covering torus $`\mathbb{C} / L'`, $`L' \le L` of finite index
+({forward}`TauCeti.eq_zero_of_conjWirtingerDeriv_add_mul_eq_zero_of_irrational`), since the holonomy
+of the cover around a positive multiple of a period is again of infinite order
+({forward}`TauCeti.exists_mem_forall_im_mul_conj_ne_of_irrational`).
 
-Multiplying by the twisted exponential `e(z) = exp (c conj z - conj c z)`, of modulus one, turns a
-solution `v` of `∂bar v + c v = 0` into a holomorphic map `e v`, since `∂bar e = c e`
-(`TauCeti.conjWirtingerDeriv_cexp_mul_sub_conj_mul_conj`). If `v` is `L`-periodic, then `e v` is
-quasi-periodic, `(e v)(z + ω) = exp (2i Im (c conj ω)) (e v)(z)`
-(`TauCeti.cexp_mul_add_sub_conj_mul_conj_add`), so it is a holomorphic section of the flat line of
-holonomy `exp (2i Im (c conj ω))`, which vanishes when that line is nontrivial
-(`Differentiable.eq_zero_of_add_eq_smul`).
+Multiplying by the twisted exponential
+$`e(z) = \exp(c \operatorname{conj}(z) - \operatorname{conj}(c) z)`, of modulus one, turns a
+solution $`v` of $`\partial\operatorname{bar}(v) + c(v) = 0` into a holomorphic map $`e v`, since
+$`\partial\operatorname{bar}(e) = c(e)`
+({name}`TauCeti.conjWirtingerDeriv_cexp_mul_sub_conj_mul_conj`). If $`v` is $`L`-periodic, then
+$`e v` is quasi-periodic,
+$`(e v)(z + \omega) = \exp(2i \operatorname{Im}(c \operatorname{conj}(\omega))) (e v)(z)`
+({name}`TauCeti.cexp_mul_add_sub_conj_mul_conj_add`), so it is a holomorphic section of the flat
+line of holonomy $`\exp(2i \operatorname{Im}(c \operatorname{conj}(\omega)))`, which vanishes when
+that line is nontrivial ({name}`Differentiable.eq_zero_of_add_eq_smul`).
 
 Infinite order of the holonomy is the condition that a square-zero torus whose normal operator is
-`∂bar + c` in a periodic frame is nondegenerate on all its finite unbranched covers. It holds for
-instance whenever the holonomy of the flat normal connection is irrational along one period of the
-lattice.
+$`\partial\operatorname{bar} + c` in a periodic frame is nondegenerate on all its finite unbranched
+covers. It holds for instance whenever the holonomy of the flat normal connection is irrational
+along one period of the lattice.
 
 ## Main results
 
-* `TauCeti.eq_zero_of_conjWirtingerDeriv_add_mul_eq_zero`: if `Im (c conj ω₀)` is not an integer
-  multiple of `π` for some `ω₀ ∈ L`, every `L`-periodic solution of `∂bar v + c v = 0` vanishes.
-* `TauCeti.exists_mem_forall_im_mul_conj_ne_of_irrational`: irrational holonomy stays nontrivial
-  on finite covers, on powers and after rational shifts.
-* `TauCeti.eq_zero_of_conjWirtingerDeriv_add_mul_eq_zero_of_irrational`: if `Im (c conj ω₀) / π`
-  is irrational for some `ω₀ ∈ L`, every periodic solution of `∂bar v + c v = 0` on a finite
-  covering torus of `ℂ ⧸ L` vanishes.
+* {forward}`TauCeti.eq_zero_of_conjWirtingerDeriv_add_mul_eq_zero`: if
+  $`\operatorname{Im}(c \operatorname{conj}(\omega_0))` is not an integer multiple of $`\pi` for
+  some $`\omega_0 \in L`, every $`L`-periodic solution of
+  $`\partial\operatorname{bar}(v) + c(v) = 0` vanishes.
+* {forward}`TauCeti.exists_mem_forall_im_mul_conj_ne_of_irrational`: irrational holonomy stays
+  nontrivial on finite covers, on powers and after rational shifts.
+* {forward}`TauCeti.eq_zero_of_conjWirtingerDeriv_add_mul_eq_zero_of_irrational`: if
+  $`\operatorname{Im}(c \operatorname{conj}(\omega_0)) / \pi` is irrational for some
+  $`\omega_0 \in L`, every periodic solution of $`\partial\operatorname{bar}(v) + c(v) = 0` on a
+  finite covering torus of $`\mathbb{C} / L` vanishes.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893 (square-zero tori and their finite covers).
 -/
 
@@ -59,11 +69,13 @@ open Complex ComplexConjugate Real
 
 namespace TauCeti
 
-/-- **No periodic solutions of `∂bar + c` for nontrivial holonomy.** Let `L ⊆ ℂ` be a full lattice
-and `c ∈ ℂ` such that `Im (c conj ω₀)` is not an integer multiple of `π` for some `ω₀ ∈ L`, so that
-the flat unitary line of the operator `∂bar + c`, of holonomy `exp (2i Im (c conj ω))` around `ω`,
-is nontrivial. Then every `L`-periodic, real-differentiable solution of `∂bar v + c v = 0` on `ℂ`
-vanishes. -/
+/-- *No periodic solutions of $`\partial\operatorname{bar} + c` for nontrivial holonomy.* Let
+$`L \subseteq \mathbb{C}` be a full lattice and $`c \in \mathbb{C}` such that
+$`\operatorname{Im}(c \operatorname{conj}(\omega_0))` is not an integer multiple of $`\pi` for some
+$`\omega_0 \in L`, so that the flat unitary line of the operator $`\partial\operatorname{bar} + c`,
+of holonomy $`\exp(2i \operatorname{Im}(c \operatorname{conj}(\omega)))` around $`\omega`, is
+nontrivial. Then every {lean}`L`-periodic, real-differentiable solution of
+$`\partial\operatorname{bar}(v) + c(v) = 0` on $`\mathbb{C}` vanishes. -/
 theorem eq_zero_of_conjWirtingerDeriv_add_mul_eq_zero {L : Submodule ℤ ℂ} [DiscreteTopology L]
     [IsZLattice ℝ L] {c ω₀ : ℂ} (hω₀L : ω₀ ∈ L) (hω₀ : ∀ n : ℤ, (c * conj ω₀).im ≠ n * π)
     {v : ℂ → ℂ} (hv : Differentiable ℝ v) (heq : ∀ z, conjWirtingerDeriv v z 1 + c * v z = 0)
@@ -107,11 +119,15 @@ theorem eq_zero_of_conjWirtingerDeriv_add_mul_eq_zero {L : Submodule ℤ ℂ} [D
   funext z
   simpa [he, Complex.exp_ne_zero] using congrFun hzero z
 
-/-- **Irrational holonomy is nontrivial on covers, powers and rational shifts.** Let
-`Im (c conj ω₀) / π` be irrational for a period `ω₀` of a subgroup `L ⊆ ℂ`, let `Λ` have finite
-index in `L`, let `j ≠ 0` be an integer and let `κ ∈ ℂ` have `Im (κ conj ω) / π` rational for every
-`ω ∈ Λ`. Then some `ω ∈ Λ` has `Im ((j c + κ) conj ω)` not an integer multiple of `π`: the flat
-line of `∂bar + j c + κ` on `ℂ ⧸ Λ` has nontrivial holonomy. -/
+/-- *Irrational holonomy is nontrivial on covers, powers and rational shifts.* Let
+$`\operatorname{Im}(c \operatorname{conj}(\omega_0)) / \pi` be irrational for a period {lean}`ω₀` of
+a subgroup $`L \subseteq \mathbb{C}`, let {lean}`Λ` have finite index in {lean}`L`, let $`j \ne 0`
+be an integer and let $`\kappa \in \mathbb{C}` have
+$`\operatorname{Im}(\kappa \operatorname{conj}(\omega)) / \pi` rational for every
+$`\omega \in \Lambda`. Then some $`\omega \in \Lambda` has
+$`\operatorname{Im}((j c + \kappa) \operatorname{conj}(\omega))` not an integer multiple of $`\pi`:
+the flat line of $`\partial\operatorname{bar} + j c + \kappa` on $`\mathbb{C} / \Lambda` has
+nontrivial holonomy. -/
 theorem exists_mem_forall_im_mul_conj_ne_of_irrational {L Λ : AddSubgroup ℂ} {c κ ω₀ : ℂ}
     (hω₀L : ω₀ ∈ L) (hω₀ : Irrational ((c * conj ω₀).im / π)) (hidx : Λ.relIndex L ≠ 0) {j : ℤ}
     (hj : j ≠ 0) (hκ : ∀ γ ∈ Λ, ∃ q : ℚ, (κ * conj γ).im = q * π) :
@@ -131,10 +147,13 @@ theorem exists_mem_forall_im_mul_conj_ne_of_irrational {L Λ : AddSubgroup ℂ} 
   field_simp
   linarith
 
-/-- **No periodic solutions of `∂bar + c` on finite covers.** Let `L ⊆ ℂ` be a lattice and `c ∈ ℂ`
-such that `Im (c conj ω₀) / π` is irrational for some `ω₀ ∈ L`, so that the flat unitary line of
-the operator `∂bar + c` has holonomy of infinite order. Then for every subgroup `L' ≤ L` of finite
-index, every `L'`-periodic, real-differentiable solution of `∂bar v + c v = 0` on `ℂ` vanishes. -/
+/-- *No periodic solutions of $`\partial\operatorname{bar} + c` on finite covers.* Let
+$`L \subseteq \mathbb{C}` be a lattice and $`c \in \mathbb{C}` such that
+$`\operatorname{Im}(c \operatorname{conj}(\omega_0)) / \pi` is irrational for some
+$`\omega_0 \in L`, so that the flat unitary line of the operator $`\partial\operatorname{bar} + c`
+has holonomy of infinite order. Then for every subgroup $`L' \le L` of finite index, every
+{lean}`L'`-periodic, real-differentiable solution of $`\partial\operatorname{bar}(v) + c(v) = 0` on
+$`\mathbb{C}` vanishes. -/
 theorem eq_zero_of_conjWirtingerDeriv_add_mul_eq_zero_of_irrational {L : Submodule ℤ ℂ}
     [DiscreteTopology L] [IsZLattice ℝ L] {c ω₀ : ℂ} (hω₀L : ω₀ ∈ L)
     (hω₀ : Irrational ((c * conj ω₀).im / π)) {L' : AddSubgroup ℂ} (hL' : L' ≤ L.toAddSubgroup)

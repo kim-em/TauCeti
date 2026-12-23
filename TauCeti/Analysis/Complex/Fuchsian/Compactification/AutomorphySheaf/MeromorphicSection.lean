@@ -8,36 +8,42 @@ module
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.AutomorphySheaf.LineBundle
 public import TauCeti.Analysis.Complex.RiemannSurface.Meromorphic
 import TauCeti.Analysis.Complex.RiemannSurface.Cohomology.MeromorphicSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Meromorphic reference sections of the automorphy line bundle
 
-Let `Γ ≤ PSL(2, ℝ)` be discrete with compact compactified quotient `X(Γ)`, let `Γ' ≤ SL(2, ℝ)`
-have image `Γ`, and let `k` be even or `-1 ∉ Γ'`. Write `π τ` for the image of `τ ∈ ℍ` in `X(Γ)`.
-The weight-`k` automorphy line bundle (`Subgroup.CompactifiedQuotient.automorphyBundleCore`) is a
-holomorphic line bundle on the compact Riemann surface `X(Γ)`, so for every point `p` it has a
-nonzero holomorphic section over `X(Γ) \ {p}` that is meromorphic at `p`
-(`TauCeti.RiemannSurface.exists_ne_zero_meromorphicAt_trivializationAt`). Its local automorphic
-form (`Subgroup.CompactifiedQuotient.automorphyBundleSectionsEquiv`) is a nonzero function
-`r : ℍ → ℂ`, a local weight-`k` automorphic form over `X(Γ) \ {p}`, whose coefficient in the frame
-chosen about every point `y` is meromorphic at `y`; in particular `r` is meromorphic on `ℍ`. This
-is a meromorphic reference section of the weight-`k` automorphy sheaf. No square root of a
-weight-two section is assumed: the section comes from the Riemann–Roch staircase of the line
-bundle itself, so odd weights are covered whenever `-1 ∉ Γ'`.
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be discrete with compact compactified quotient
+$`X(\Gamma)`, let $`\Gamma' \le \operatorname{SL}(2, \mathbb{R})` have image $`\Gamma`, and let $`k`
+be even or $`-1 \notin \Gamma'`. Write $`\pi \tau` for the image of $`\tau \in \mathbb{H}` in
+$`X(\Gamma)`. The weight-$`k` automorphy line bundle
+({name}`Subgroup.CompactifiedQuotient.automorphyBundleCore`) is a holomorphic line bundle on the
+compact Riemann surface $`X(\Gamma)`, so for every point $`p` it has a nonzero holomorphic section
+over $`X(\Gamma) \setminus \{p\}` that is meromorphic at $`p`
+({name}`TauCeti.RiemannSurface.exists_ne_zero_meromorphicAt_trivializationAt`). Its local
+automorphic form ({name}`Subgroup.CompactifiedQuotient.automorphyBundleSectionsEquiv`) is a nonzero
+function $`r : \mathbb{H} \to \mathbb{C}`, a local weight-$`k` automorphic form over
+$`X(\Gamma) \setminus \{p\}`, whose coefficient in the frame chosen about every point $`y` is
+meromorphic at $`y`; in particular $`r` is meromorphic on $`\mathbb{H}`. This is a meromorphic
+reference section of the weight-$`k` automorphy sheaf. No square root of a weight-two section is
+assumed: the section comes from the Riemann–Roch staircase of the line bundle itself, so odd weights
+are covered whenever $`-1 \notin \Gamma'`.
 
 ## Main results
 
-* `Subgroup.CompactifiedQuotient.meromorphicAt_of_meromorphicAt_automorphyCoeff`: a local
-  automorphic form whose coefficient in the frame chosen about `π τ` is meromorphic at `π τ` is
-  meromorphic at `τ`.
-* `Subgroup.CompactifiedQuotient.exists_ne_zero_isAutomorphySection_compl_singleton`: the
+* {forward}`Subgroup.CompactifiedQuotient.meromorphicAt_of_meromorphicAt_automorphyCoeff`: a local
+  automorphic form whose coefficient in the frame chosen about $`\pi \tau` is meromorphic at
+  $`\pi \tau` is meromorphic at $`\tau`.
+* {forward}`Subgroup.CompactifiedQuotient.exists_ne_zero_isAutomorphySection_compl_singleton`: the
   meromorphic reference section.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, §§3.5–3.6.
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, §§16, 29.
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, §§16, 29.
 -/
 
 public noncomputable section
@@ -51,9 +57,9 @@ variable {Γ : Subgroup PSL(2, ℝ)} [DiscreteTopology Γ] {Γ' : _root_.Subgrou
   (hΓ : Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2, ℝ))) = Γ)
   (hk : -1 ∈ Γ' → Even k) {U : Opens Γ.CompactifiedQuotient} {G : ℍ → ℂ}
 
-/-- **Meromorphy on `ℍ`.** A local automorphic form whose coefficient in the frame chosen about
-`π τ` is meromorphic at `π τ` is meromorphic at `τ`: near `τ` it is that coefficient, pulled back
-along the holomorphic projection `π`, times the frame. -/
+/-- *Meromorphy on $`\mathbb{H}`.* A local automorphic form whose coefficient in the frame chosen
+about $`\pi \tau` is meromorphic at $`\pi \tau` is meromorphic at {lean}`τ`: near {lean}`τ` it is
+that coefficient, pulled back along the holomorphic projection $`\pi`, times the frame. -/
 theorem meromorphicAt_of_meromorphicAt_automorphyCoeff
     (hG : IsAutomorphySection Γ' k (U : Set Γ.CompactifiedQuotient) G) {τ : ℍ}
     (h : TauCeti.RiemannSurface.MeromorphicAt
@@ -80,13 +86,14 @@ theorem meromorphicAt_of_meromorphicAt_automorphyCoeff
 
 variable [CompactSpace Γ.CompactifiedQuotient]
 
-/-- **A meromorphic reference section of the automorphy line bundle.** If `X(Γ)` is compact, then
-for every point `p` there is a nonzero local weight-`k` automorphic form `r` over `X(Γ) \ {p}` whose
-coefficient in the frame chosen about every point `y` is meromorphic at `y`; in particular `r` is
-meromorphic on `ℍ`. It is the local automorphic form of a nonzero holomorphic section of the
-automorphy line bundle over `X(Γ) \ {p}` that is meromorphic at `p`
-(`TauCeti.RiemannSurface.exists_ne_zero_meromorphicAt_trivializationAt`). No parity condition
-beyond `hk` is needed, so this applies to every odd `k` when `-1 ∉ Γ'`. -/
+/-- *A meromorphic reference section of the automorphy line bundle.* If $`X(\Gamma)` is compact,
+then for every point {lean}`p` there is a nonzero local weight-{lean}`k` automorphic form $`r` over
+$`X(\Gamma) \setminus \{p\}` whose coefficient in the frame chosen about every point $`y` is
+meromorphic at $`y`; in particular $`r` is meromorphic on $`\mathbb{H}`. It is the local automorphic
+form of a nonzero holomorphic section of the automorphy line bundle over
+$`X(\Gamma) \setminus \{p\}` that is meromorphic at {lean}`p`
+({name}`TauCeti.RiemannSurface.exists_ne_zero_meromorphicAt_trivializationAt`). No parity condition
+beyond {lean}`hk` is needed, so this applies to every odd {lean}`k` when $`-1 \notin \Gamma'`. -/
 theorem exists_ne_zero_isAutomorphySection_compl_singleton (p : Γ.CompactifiedQuotient) :
     ∃ (r : ℍ → ℂ) (hr : IsAutomorphySection Γ' k {p}ᶜ r), r ≠ 0 ∧
       (∀ y, TauCeti.RiemannSurface.MeromorphicAt

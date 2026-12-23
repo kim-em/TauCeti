@@ -10,14 +10,17 @@ import TauCeti.Algebra.Field.LinearFractional
 import TauCeti.Analysis.Complex.Conformal.PreSchwarzian
 import TauCeti.Analysis.Complex.UpperHalfPlane.Affine
 import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inversion covariance of Schwarz--Christoffel maps
 
-The upper-half-plane automorphism `z ↦ p - 1 / z` exchanges the real prevertex `p`
-with parameter infinity. The other prevertices `a i` become `-1 / (a i - p)` and
-retain their exponents. The old parameter infinity becomes the prevertex `0`, with
-exponent `-2 - (t + ∑ i, e i)`, where `t` is the exponent at `p`.
+The upper-half-plane automorphism $`z \mapsto p - 1 / z` exchanges the real prevertex $`p`
+with parameter infinity. The other prevertices $`a_i` become $`-1 / (a_i - p)` and
+retain their exponents. The old parameter infinity becomes the prevertex $`0`, with
+exponent $`-2 - (t + \sum_i e_i)`, where $`t` is the exponent at $`p`.
 
 This file computes the pre-Schwarzian after this change of coordinates, integrates
 it to an explicit affine identity between normalized primitives, and proves that
@@ -25,15 +28,15 @@ the represented domain is preserved. No integrability or univalence assumptions
 are needed for the identity. In particular, logarithmic finite prevertices can be
 moved to parameter infinity when studying polygonal domains with several ends.
 
-The distinguished prevertex is indexed by `none`, and all other prevertices by
-`some i`. Only separation from the distinguished prevertex is required; the other
-prevertices may coincide. The new total exponent is `-2 - t`, so a logarithmic
-prevertex (`t = -1`) becomes a logarithmic end at parameter infinity.
+The distinguished prevertex is indexed by {name}`none`, and all other prevertices by
+{forward_lean}`some i`. Only separation from the distinguished prevertex is required; the other
+prevertices may coincide. The new total exponent is $`-2 - t`, so a logarithmic
+prevertex ($`t = -1`) becomes a logarithmic end at parameter infinity.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section
@@ -54,8 +57,8 @@ private theorem hasDerivAt_primitive_const_sub_inv (a e : ι → ℝ)
     (hasDerivAt_schwarzChristoffelPrimitive a e z₀
       ((bijOn_const_sub_inv_upperHalfPlaneSet p).mapsTo hz)).comp z hφ
 
-/-- **The pre-Schwarzian under inversion at a prevertex.** The exponent at the
-new prevertex `0` is the old exponent at parameter infinity, `-2 - (t + ∑ i, e i)`.
+/-- *The pre-Schwarzian under inversion at a prevertex.* The exponent at the
+new prevertex $`0` is the old exponent at parameter infinity, {lean}`-2 - (t + ∑ i, e i)`.
 All other exponents are unchanged. -/
 theorem logDeriv_deriv_schwarzChristoffelPrimitive_const_sub_inv
     (a e : ι → ℝ) (p t : ℝ) (ha : ∀ i, a i ≠ p) (z₀ : UpperHalfPlane)
@@ -108,7 +111,7 @@ theorem logDeriv_deriv_schwarzChristoffelPrimitive_const_sub_inv
       rw [add_div, hpterm, hsum]
     _ = _ := by push_cast; ring
 
-/-- **Normalized Schwarz--Christoffel covariance under inversion.** The value and
+/-- *Normalized Schwarz--Christoffel covariance under inversion.* The value and
 derivative at the new base point determine the affine constants explicitly. The
 formula holds for arbitrary real exponents, including logarithmic prevertices. -/
 theorem schwarzChristoffelPrimitive_const_sub_inv
@@ -140,10 +143,10 @@ theorem schwarzChristoffelPrimitive_const_sub_inv
     (fun _ hw => logDeriv_deriv_schwarzChristoffelPrimitive_const_sub_inv a e p t ha b hw) hz
   simpa only [(hd c c.im_pos).deriv, div_div, f] using h
 
-/-- **Inversion preserves the Schwarz--Christoffel represented domain.** Moving the
-distinguished prevertex `p` to parameter infinity changes only the affine constants
-in the target and replaces the old parameter infinity by the finite prevertex `0`.
-The total exponent of the new data is `-2 - t`. -/
+/-- *Inversion preserves the Schwarz--Christoffel represented domain.* Moving the
+distinguished prevertex {lean}`p` to parameter infinity changes only the affine constants
+in the target and replaces the old parameter infinity by the finite prevertex $`0`.
+The total exponent of the new data is $`-2 - t`. -/
 theorem exists_bijOn_const_mul_schwarzChristoffelPrimitive_add_inverted_prevertices
     (a e : ι → ℝ) (p t : ℝ) (ha : ∀ i, a i ≠ p) (b c : UpperHalfPlane)
     {A B : ℂ} {U : Set ℂ}

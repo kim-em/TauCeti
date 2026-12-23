@@ -10,14 +10,17 @@ public import Mathlib.Topology.Sets.Opens
 public import Mathlib.Analysis.Convex.Star
 import Mathlib.Analysis.Normed.Module.Convex
 
+set_option doc.verso true
+
 /-!
 # Open polydiscs
 
-For a finite index type `ι`, the open polydisc `TauCeti.polydisc c r` in `ι → ℂ` with centre `c`
-and polyradius `r` is the product of the open discs `B(c i, r i)`, bundled as an open subset. As an
-open subset of `ι → ℂ` it is an open complex submanifold, the domain of the Dolbeault–Grothendieck
-lemma on polydiscs. It is empty when some radius is nonpositive, and it is the one-point space
-`ι → ℂ` when `ι` is empty.
+For a finite index type $`\iota`, the open polydisc {forward}`TauCeti.polydisc` $`c` $`r` in
+$`\iota \to \mathbb{C}` with centre $`c` and polyradius $`r` is the product of the open discs
+$`B(c(i), r(i))`, bundled as an open subset. As an open subset of $`\iota \to \mathbb{C}` it is an
+open complex submanifold, the domain of the Dolbeault–Grothendieck lemma on polydiscs. It is empty
+when some radius is nonpositive, and it is the one-point space $`\iota \to \mathbb{C}` when $`\iota`
+is empty.
 -/
 
 public section
@@ -30,8 +33,9 @@ namespace TauCeti
 
 variable {ι : Type*} [Finite ι]
 
-/-- The open polydisc in `ι → ℂ` with centre `c` and polyradius `r`: the product of the open discs
-`B(c i, r i)`, as an open subset. It is empty when some `r i ≤ 0`. -/
+/-- The open polydisc in $`\iota \to \mathbb{C}` with centre {lean}`c` and polyradius {lean}`r`: the
+product of the open discs $`B(c(i), r(i))`, as an open subset. It is empty when some $`r i \le 0`.
+-/
 def polydisc (c : ι → ℂ) (r : ι → ℝ) : TopologicalSpace.Opens (ι → ℂ) :=
   ⟨univ.pi fun i ↦ ball (c i) (r i), isOpen_set_pi finite_univ fun _ _ ↦ isOpen_ball⟩
 
@@ -53,8 +57,9 @@ theorem polydisc_eq_bot_iff {c : ι → ℂ} {r : ι → ℝ} :
     Set.pi_eq_empty_iff']
   simp only [mem_univ, true_and, Metric.ball_eq_empty]
 
-/-- Every open polydisc `TauCeti.polydisc a r` is star-convex with respect to its centre `a` (it is
-convex and contains `a` when all radii are positive, and empty when some radius is nonpositive). -/
+/-- Every open polydisc {name}`TauCeti.polydisc` $`a` $`r` is star-convex with respect to its centre
+{lean}`a` (it is convex and contains {lean}`a` when all radii are positive, and empty when some
+radius is nonpositive). -/
 theorem starConvex_polydisc (a : ι → ℂ) (r : ι → ℝ) :
     StarConvex ℝ a (polydisc a r) := by
   by_cases hr : ∃ i, r i ≤ 0

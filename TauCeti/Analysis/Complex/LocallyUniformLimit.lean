@@ -9,28 +9,31 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.UniformOn
 import Mathlib.Analysis.Complex.LocallyUniformLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Termwise differentiation of locally uniformly convergent series
 
-A series of holomorphic functions on an open set `U ⊆ ℂ` that converges locally uniformly on `U`
-can be differentiated termwise: by Weierstrass' theorem
-(`TendstoLocallyUniformlyOn.deriv`), the series of derivatives converges locally uniformly on `U`
-to the derivative of the sum.
+A series of holomorphic functions on an open set $`U \subseteq \mathbb{C}` that converges locally
+uniformly on $`U` can be differentiated termwise: by Weierstrass' theorem
+({name}`TendstoLocallyUniformlyOn.deriv`), the series of derivatives converges locally uniformly on
+$`U` to the derivative of the sum.
 
 ## Main results
 
-* `HasSumLocallyUniformlyOn.deriv`: termwise differentiation of a locally uniformly convergent
-  series of holomorphic functions.
+* {forward}`HasSumLocallyUniformlyOn.deriv`: termwise differentiation of a locally uniformly
+  convergent series of holomorphic functions.
 -/
 
 public section
 
 open Filter
 
-/-- **Termwise differentiation of a series (Weierstrass).** If `∑ₖ F k` converges locally
-uniformly to `g` on an open set `U ⊆ ℂ` and every `F k` is holomorphic on `U`, then `∑ₖ (F k)′`
-converges locally uniformly to `g′` on `U`. -/
+/-- *Termwise differentiation of a series (Weierstrass).* If $`\sum_k F(k)` converges locally
+uniformly to {lean}`g` on an open set $`U \subseteq \mathbb{C}` and every $`F(k)` is holomorphic on
+{lean}`U`, then $`\sum_k (F(k))'` converges locally uniformly to $`g'` on {lean}`U`. -/
 theorem HasSumLocallyUniformlyOn.deriv {ι E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [CompleteSpace E] {F : ι → ℂ → E} {g : ℂ → E} {U : Set ℂ}
     (hF : HasSumLocallyUniformlyOn F g U) (hU : IsOpen U)

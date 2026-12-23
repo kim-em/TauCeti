@@ -15,50 +15,52 @@ import TauCeti.Analysis.Analytic.IsolatedZeros
 import TauCeti.Analysis.Analytic.Uniqueness
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import TauCeti.Analysis.Complex.RemovableSingularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riemann extension theorem
 
-A holomorphic function which is locally bounded near the common zero set `A` of a family of
-holomorphic functions on an open subset `U` of a finite-dimensional complex normed space extends
-holomorphically across `A`. This is the Riemann extension theorem of several complex variables;
-in dimension one, `z ↦ z⁻¹` on `{0}ᶜ` shows that the boundedness assumption is needed
+A holomorphic function which is locally bounded near the common zero set $`A` of a family of
+holomorphic functions on an open subset $`U` of a finite-dimensional complex normed space extends
+holomorphically across $`A`. This is the Riemann extension theorem of several complex variables;
+in dimension one, $`z \mapsto z^{-1}` on `{0}ᶜ` shows that the boundedness assumption is needed
 (`TauCeti.not_exists_differentiable_and_eqOn_inv_compl_zero`).
 
-No assumption on the size of `A` is needed. Near a point where some function of the family does not
-vanish identically, `A` lies in a hypersurface. Near any other point, the identity theorem makes
-every function of the family vanish on a ball, so the ball lies in `A` and there is nothing to
+No assumption on the size of $`A` is needed. Near a point where some function of the family does not
+vanish identically, $`A` lies in a hypersurface. Near any other point, the identity theorem makes
+every function of the family vanish on a ball, so the ball lies in $`A` and there is nothing to
 extend.
 
-The local statement covers any set `A` contained in the zero set of one holomorphic function `h`
-that does not vanish identically near the point `x₀`. Choose a direction `v` along which
-`t ↦ h (x₀ + t • v)` does not vanish identically, and a circle `‖t‖ = r` on which it has no zero.
-Then `h (z + t • v)` has no zero on that circle for all `z` near `x₀`, and the extension is the
-Cauchy integral
-`z ↦ (2πi)⁻¹ • ∮ ζ in C(0, r), ζ⁻¹ • f (z + ζ • v)`,
-which is analytic in `z` because `f` is analytic near the compact set swept out by the circle.
-It agrees with `f` off `A` because each slice `t ↦ f (z + t • v)` extends across the discrete
-zero set of `t ↦ h (z + t • v)` by the one-variable removable singularity theorem
-(`TauCeti.exists_differentiableOn_eqOn_sdiff_of_bddAbove`). This first gives agreement off the
-whole zero set of `h`, and then off `A` by continuity, since the zeros of `h` have empty interior
-near `x₀`.
+The local statement covers any set $`A` contained in the zero set of one holomorphic function $`h`
+that does not vanish identically near the point $`x_0`. Choose a direction $`v` along which
+$`t \mapsto h (x_0 + t \cdot v)` does not vanish identically, and a circle $`\|t\| = r` on which it
+has no zero. Then $`h (z + t \cdot v)` has no zero on that circle for all $`z` near $`x_0`, and the
+extension is the Cauchy integral `z ↦ (2πi)⁻¹ • ∮ ζ in C(0, r), ζ⁻¹ • f (z + ζ • v)`, which is
+analytic in $`z` because $`f` is analytic near the compact set swept out by the circle. It agrees
+with $`f` off $`A` because each slice $`t \mapsto f (z + t \cdot v)` extends across the discrete
+zero set of $`t \mapsto h (z + t \cdot v)` by the one-variable removable singularity theorem
+({name}`TauCeti.exists_differentiableOn_eqOn_sdiff_of_bddAbove`). This first gives agreement off the
+whole zero set of $`h`, and then off $`A` by continuity, since the zeros of $`h` have empty interior
+near $`x_0`.
 
 The parametric Cauchy integral step follows the coordinate-hyperplane case
-`TauCeti.exists_analyticOnNhd_prod_eqOn` in `TauCeti.Analysis.Complex.RemovableSingularity`, and
-its central analytic tool is the analyticity of parametric circle integrals,
-`TauCeti.analyticAt_circleIntegral`.
+{name}`TauCeti.exists_analyticOnNhd_prod_eqOn` in
+{module}`TauCeti.Analysis.Complex.RemovableSingularity`, and its central analytic tool is the
+analyticity of parametric circle integrals, {name}`TauCeti.analyticAt_circleIntegral`.
 
 ## Main results
 
-* `TauCeti.exists_analyticAt_and_eventuallyEq_nhdsWithin_of_bddAbove`: the local Riemann extension
-  theorem across a subset of a hypersurface.
-* `TauCeti.exists_analyticOnNhd_eqOn_sdiff_setOf_forall_eq_zero`: **the Riemann extension
-  theorem** across the common zero set of a family of holomorphic functions.
+* {forward}`TauCeti.exists_analyticAt_and_eventuallyEq_nhdsWithin_of_bddAbove`: the local Riemann
+  extension theorem across a subset of a hypersurface.
+* {forward}`TauCeti.exists_analyticOnNhd_eqOn_sdiff_setOf_forall_eq_zero`: *the Riemann extension
+  theorem* across the common zero set of a family of holomorphic functions.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter II, (4.2).
-* R. C. Gunning, H. Rossi, *Analytic Functions of Several Complex Variables*, Chapter I, §C,
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter II, (4.2).
+* R. C. Gunning, H. Rossi, _Analytic Functions of Several Complex Variables_, Chapter I, §C,
   Theorem 3.
 -/
 
@@ -71,9 +73,10 @@ namespace TauCeti
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- Near a point `x₀` of `U` near which `h` does not vanish identically, there are a direction `v`
-and a radius `r > 0` such that, for every `z` near `x₀`, the disc `z + ball 0 (2 * r) • v` lies in
-`U` and `h` has no zero on the circle `z + sphere 0 r • v`. -/
+/-- Near a point {lean}`x₀` of {lean}`U` near which {lean}`h` does not vanish identically, there are
+a direction $`v` and a radius $`r > 0` such that, for every $`z` near {lean}`x₀`, the disc
+$`z + \operatorname{ball}(0, 2 \cdot r) \cdot v` lies in {lean}`U` and {lean}`h` has no zero on the
+circle $`z + \operatorname{sphere}(0, r) \cdot v`. -/
 private theorem exists_line_sphere_ne_zero {h : E → ℂ} {U : Set E} {x₀ : E} (hU : IsOpen U)
     (hh : AnalyticOnNhd ℂ h U) (hx₀ : x₀ ∈ U) (hne : ∃ᶠ z in 𝓝 x₀, h z ≠ 0) :
     ∃ v : E, ∃ r > 0, ∀ᶠ z in 𝓝 x₀, (∀ t ∈ ball (0 : ℂ) (2 * r), z + t • v ∈ U) ∧
@@ -119,8 +122,9 @@ private theorem exists_line_sphere_ne_zero {h : E → ℂ} {U : Set E} {x₀ : E
   exact hc.eventually_ne (hεψ (by simpa [hζ] using hrε) (by simpa [← norm_eq_zero, hζ] using
     hr.ne'))
 
-/-- Off `A`, the Cauchy integral along the circle `z + sphere 0 r • v` reproduces `f z`: the slice
-`t ↦ f (z + t • v)` extends across the discrete zero set of `t ↦ h (z + t • v)` in the disc. -/
+/-- Off {lean}`A`, the Cauchy integral along the circle $`z + \operatorname{sphere}(0, r) \cdot v`
+reproduces {lean}`f z`: the slice $`t \mapsto f (z + t \cdot v)` extends across the discrete zero
+set of $`t \mapsto h (z + t \cdot v)` in the disc. -/
 private theorem two_pi_I_inv_smul_circleIntegral_inv_smul_eq {f : E → F} {h : E → ℂ}
     {U A : Set E} {z v : E} {r : ℝ} (hr : 0 < r) (hh : AnalyticOnNhd ℂ h U)
     (hAh : ∀ z ∈ U ∩ A, h z = 0) (hfa : AnalyticOnNhd ℂ f (U \ A))
@@ -159,11 +163,12 @@ private theorem two_pi_I_inv_smul_circleIntegral_inv_smul_eq {f : E → F} {h : 
 
 variable [FiniteDimensional ℂ E]
 
-/-- **The local Riemann extension theorem across a hypersurface.** Let `U` be open in a
-finite-dimensional complex normed space, `h` analytic on `U`, and `A` a set whose points in `U`
-are zeros of `h`. If `f` is complex differentiable on `U \ A` and bounded off `A` near every point
-of `U`, then at every `x₀ ∈ U` near which `h` does not vanish identically, `f` agrees near `x₀`
-off `A` with a function analytic at `x₀`. -/
+/-- *The local Riemann extension theorem across a hypersurface.* Let {lean}`U` be open in a
+finite-dimensional complex normed space, {lean}`h` analytic on {lean}`U`, and {lean}`A` a set whose
+points in {lean}`U` are zeros of {lean}`h`. If {lean}`f` is complex differentiable on {lean}`U \ A`
+and bounded off {lean}`A` near every point of {lean}`U`, then at every $`x_0 \in U` near which
+{lean}`h` does not vanish identically, {lean}`f` agrees near {lean}`x₀` off {lean}`A` with a
+function analytic at {lean}`x₀`. -/
 theorem exists_analyticAt_and_eventuallyEq_nhdsWithin_of_bddAbove {f : E → F} {h : E → ℂ}
     {U A : Set E} {x₀ : E} (hU : IsOpen U) (hh : AnalyticOnNhd ℂ h U)
     (hAh : ∀ z ∈ U ∩ A, h z = 0) (hf : DifferentiableOn ℂ f (U \ A))
@@ -211,13 +216,14 @@ theorem exists_analyticAt_and_eventuallyEq_nhdsWithin_of_bddAbove {f : E → F} 
   rw [EventuallyEq, eventually_nhdsWithin_iff]
   filter_upwards [ball_mem_nhds x₀ hε] with z hz hzA using hGf ⟨hz, hzA⟩
 
-/-- **The Riemann extension theorem.** Let `U` be an open subset of a finite-dimensional complex
-normed space and `A = {z | ∀ i, g i z = 0}` the common zero set of a family of functions analytic
-on `U`. Every map into a complete complex normed space that is complex differentiable on `U \ A`
-and bounded off `A` near every point of `U` agrees on `U \ A` with a function analytic on `U`.
+/-- *The Riemann extension theorem.* Let {lean}`U` be an open subset of a finite-dimensional complex
+normed space and `A = {z | ∀ i, g i z = 0}` the common zero set of a family of functions analytic on
+{lean}`U`. Every map into a complete complex normed space that is complex differentiable on `U \ A`
+and bounded off $`A` near every point of {lean}`U` agrees on `U \ A` with a function analytic on
+{lean}`U`.
 
-When `A` has empty interior, `U \ A` is dense in `U` and the extension is unique on `U` by
-`Set.EqOn.of_subset_closure`. -/
+When $`A` has empty interior, `U \ A` is dense in {lean}`U` and the extension is unique on {lean}`U`
+by {name}`Set.EqOn.of_subset_closure`. -/
 theorem exists_analyticOnNhd_eqOn_sdiff_setOf_forall_eq_zero {ι : Type*} {g : ι → E → ℂ}
     {U : Set E} (hU : IsOpen U) (hg : ∀ i, AnalyticOnNhd ℂ (g i) U) {f : E → F}
     (hf : DifferentiableOn ℂ f (U \ {z | ∀ i, g i z = 0}))

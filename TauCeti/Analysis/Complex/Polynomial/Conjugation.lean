@@ -7,29 +7,34 @@ module
 
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Algebra.Polynomial.Lifts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real coefficient descent for complex polynomials
 
-A complex polynomial fixed by conjugation of its coefficients comes from a real polynomial.
-In particular, a conjugation-invariant multiset of complex numbers gives the complex roots of
-a real monic polynomial. Conversely, complex conjugation permutes the complex roots of a real
-polynomial (`Polynomial.map_conj_aroots`), so its roots in the open lower half-plane are the
-conjugates of those in the open upper half-plane (`Polynomial.filter_im_neg_aroots`). Hence the
-complex roots split into the roots in the open upper half-plane, the real roots and the conjugates
-of the former (`Polynomial.aroots_eq_filter_add`), and the degree is twice the number of roots in
-the open upper half-plane plus the number of real roots
-(`Polynomial.natDegree_eq_two_mul_card_filter_im_pos_add_card_filter_im_eq_zero`).
-More generally, the roots of the image of a polynomial under the conjugate `star φ` of a ring
-homomorphism `φ` into `ℂ` are the conjugates of those of its image under `φ`
-(`Polynomial.roots_map_star`).
+A complex polynomial fixed by conjugation of its coefficients comes from a real polynomial. In
+particular, a conjugation-invariant multiset of complex numbers gives the complex roots of a real
+monic polynomial. Conversely, complex conjugation permutes the complex roots of a real polynomial
+({forward}`Polynomial.map_conj_aroots`), so its roots in the open lower half-plane are the
+conjugates of those in the open upper half-plane ({forward}`Polynomial.filter_im_neg_aroots`). Hence
+the complex roots split into the roots in the open upper half-plane, the real roots and the
+conjugates of the former ({forward}`Polynomial.aroots_eq_filter_add`), and the degree is twice the
+number of roots in the open upper half-plane plus the number of real roots
+({forward}`Polynomial.natDegree_eq_two_mul_card_filter_im_pos_add_card_filter_im_eq_zero`). More
+generally, the roots of the image of a polynomial under the conjugate
+$`\operatorname{star}(\varphi)` of a ring homomorphism $`\varphi` into $`\mathbb{C}` are the
+conjugates of those of its image under $`\varphi` ({forward}`Polynomial.roots_map_star`).
 
-If a ring homomorphism `φ` into `ℂ` sends the coefficients of a polynomial `P` to real numbers,
-then the roots of `P` that `φ` sends to the unit circle are closed under inversion
-(`Polynomial.IsRoot.inv_of_norm_eq_one`), since `φ` sends the inverse to the complex conjugate.
+If a ring homomorphism $`\varphi` into $`\mathbb{C}` sends the coefficients of a polynomial $`P` to
+real numbers, then the roots of $`P` that $`\varphi` sends to the unit circle are closed under
+inversion ({forward}`Polynomial.IsRoot.inv_of_norm_eq_one`), since $`\varphi` sends the inverse to
+the complex conjugate.
 
-In the other direction, a polynomial over a ring `R` that maps compatibly to `ℝ` and `ℂ` takes at a
-real argument the same value in `ℂ` as in `ℝ` (`Polynomial.ofReal_aeval`).
+In the other direction, a polynomial over a ring $`R` that maps compatibly to $`\mathbb{R}` and
+$`\mathbb{C}` takes at a real argument the same value in $`\mathbb{C}` as in $`\mathbb{R}`
+({forward}`Polynomial.ofReal_aeval`).
 -/
 
 public section
@@ -78,9 +83,9 @@ theorem exists_monic_map_roots_of_map_conj_eq (s : Multiset ℂ)
   rw [hq]
   exact monic_multisetProd_X_sub_C s
 
-/-- **Inverse roots on the unit circle.** If a ring homomorphism `φ` into `ℂ` sends the
-coefficients of `P` to real numbers, then the inverse of a root `z` of `P` with `‖φ z‖ = 1` is
-again a root of `P`. -/
+/-- *Inverse roots on the unit circle.* If a ring homomorphism {lean}`φ` into $`\mathbb{C}` sends
+the coefficients of {lean}`P` to real numbers, then the inverse of a root {lean}`z` of {lean}`P`
+with {lean}`‖φ z‖ = 1` is again a root of {lean}`P`. -/
 theorem IsRoot.inv_of_norm_eq_one {K : Type*} [Field K] {P : K[X]} {z : K} (h : P.IsRoot z)
     (φ : K →+* ℂ) (hP : ∀ i, star (φ (P.coeff i)) = φ (P.coeff i)) (hz : ‖φ z‖ = 1) :
     P.IsRoot z⁻¹ := by
@@ -92,8 +97,9 @@ theorem IsRoot.inv_of_norm_eq_one {K : Type*} [Field K] {P : K[X]} {z : K} (h : 
   rw [← eval₂_at_apply, eval₂_eq_sum_range, map_inv₀, Complex.inv_eq_conj hz, map_zero]
   exact h'
 
-/-- The roots of the image of `P` under the conjugate `star φ` of a ring homomorphism
-`φ : E → ℂ` are the complex conjugates of those of `φ(P)`, with multiplicity. -/
+/-- The roots of the image of {lean}`P` under the conjugate {lean}`star φ` of a ring homomorphism
+$`\varphi : E \to \mathbb{C}` are the complex conjugates of those of $`\varphi(P)`, with
+multiplicity. -/
 theorem roots_map_star {E : Type*} [Semiring E] (P : E[X]) (φ : E →+* ℂ) :
     (P.map (star φ)).roots = (P.map φ).roots.map (starRingEnd ℂ) := by
   rw [RingHom.star_def, ← map_map]
@@ -142,7 +148,7 @@ theorem natDegree_eq_two_mul_card_filter_im_pos_add_card_filter_im_eq_zero (P : 
   omega
 
 /-- The value of a polynomial at a real argument, regarded as a complex number, is its value at
-that argument in `ℂ`. -/
+that argument in $`\mathbb{C}`. -/
 theorem ofReal_aeval {R : Type*} [CommSemiring R] [Algebra R ℝ] [Algebra R ℂ]
     [IsScalarTower R ℝ ℂ] (p : R[X]) (x : ℝ) : ((aeval x p : ℝ) : ℂ) = aeval (x : ℂ) p := by
   rw [← Complex.coe_algebraMap, aeval_algebraMap_apply]

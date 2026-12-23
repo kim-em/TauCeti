@@ -7,42 +7,47 @@ module
 
 public import TauCeti.Analysis.Complex.Pick.Interpolation
 import TauCeti.Analysis.Complex.HolomorphicFunctions.Montel.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive Pick kernels
 
-A function `f : ℂ → ℂ` is a Schur function if and only if its Pick matrix
-`((1 - f (z i) * conj (f (z j))) / (1 - z i * conj (z j)))` is positive semidefinite at every
-finite family of points `z i` of the open unit disc. No regularity of `f` is assumed: positivity of
-the Pick kernel alone forces `f` to be holomorphic on the disc.
+A function $`f : \mathbb{C} \to \mathbb{C}` is a Schur function if and only if its Pick matrix
+$`((1 - f(z(i)) \cdot \operatorname{conj}(f(z(j)))) / (1 - z(i) \cdot \operatorname{conj}(z(j))))`
+is positive semidefinite at every finite family of points $`z(i)` of the open unit disc. No
+regularity of $`f` is assumed: positivity of the Pick kernel alone forces $`f` to be holomorphic on
+the disc.
 
-The forward direction is Pick's theorem `TauCeti.exists_isSchurFunction_interpolating_iff`
-applied to `f` itself. For the converse, Pick's theorem gives on every finite subset of the disc a
-Schur function agreeing with `f` there, and a compactness argument with Montel's theorem
-(`TauCeti.montel`) assembles these into one Schur function equal to `f` on the whole disc.
+The forward direction is Pick's theorem {name}`TauCeti.exists_isSchurFunction_interpolating_iff`
+applied to $`f` itself. For the converse, Pick's theorem gives on every finite subset of the disc a
+Schur function agreeing with $`f` there, and a compactness argument with Montel's theorem
+({name}`TauCeti.montel`) assembles these into one Schur function equal to $`f` on the whole disc.
 
 ## Main statements
 
-* `TauCeti.isSchurFunction_of_forall_finset_exists_eqOn`: a function that agrees with some Schur
-  function on each finite subset of the open unit disc is a Schur function.
-* `TauCeti.IsSchurFunction.posSemidef_pickMatrix`: the Pick matrix of a Schur function at finitely
-  many points of the open unit disc is positive semidefinite.
-* `TauCeti.isSchurFunction_iff_forall_posSemidef_pickMatrix`: a function is a Schur function if
-  and only if all its Pick matrices at points of the open unit disc are positive semidefinite.
+* {forward}`TauCeti.isSchurFunction_of_forall_finset_exists_eqOn`: a function that agrees with some
+  Schur function on each finite subset of the open unit disc is a Schur function.
+* {forward}`TauCeti.IsSchurFunction.posSemidef_pickMatrix`: the Pick matrix of a Schur function at
+  finitely many points of the open unit disc is positive semidefinite.
+* {forward}`TauCeti.isSchurFunction_iff_forall_posSemidef_pickMatrix`: a function is a Schur
+  function if and only if all its Pick matrices at points of the open unit disc are positive
+  semidefinite.
 
 ## Implementation notes
 
-Fix a sequence `d` whose range is dense in the disc. For a point `p` of the disc, interpolate `f`
-at `p, d 0, …, d (n - 1)` by a Schur function `G n`; a subsequence converges locally uniformly on
-the disc (Montel), and its limit is a Schur function equal to `f` at `p` and at every `d k`. Two
-such limits, for different points `p`, are continuous and agree on the range of `d`, so they agree
-on the disc, and each takes the value of `f` at its own point.
+Fix a sequence $`d` whose range is dense in the disc. For a point $`p` of the disc, interpolate $`f`
+at $`p, d 0, \ldots, d (n - 1)` by a Schur function $`G(n)`; a subsequence converges locally
+uniformly on the disc (Montel), and its limit is a Schur function equal to $`f` at $`p` and at every
+$`d(k)`. Two such limits, for different points $`p`, are continuous and agree on the range of $`d`,
+so they agree on the disc, and each takes the value of $`f` at its own point.
 
 ## References
 
 * G. Pick, *Über die Beschränkungen analytischer Funktionen, welche durch vorgegebene
   Funktionswerte bewirkt werden*, Math. Ann. 77 (1916), 7–23.
-* D. Sarason, *Generalized interpolation in H∞*, Trans. Amer. Math. Soc. 127 (1967), 179–203,
+* D. Sarason, _Generalized interpolation in H∞_, Trans. Amer. Math. Soc. 127 (1967), 179–203,
   §4, for the Pick matrix as a Gram matrix of Szegő kernels.
 -/
 
@@ -53,9 +58,9 @@ open scoped ComplexOrder
 
 namespace TauCeti
 
-/-- For a point `p` of the open unit disc and a sequence `d` in it, if `f` agrees with a Schur
-function on each finite subset of the disc, then some Schur function agrees with `f` at `p` and
-at every `d k`. -/
+/-- For a point {lean}`p` of the open unit disc and a sequence {lean}`d` in it, if {lean}`f` agrees
+with a Schur function on each finite subset of the disc, then some Schur function agrees with
+{lean}`f` at {lean}`p` and at every $`d(k)`. -/
 private lemma exists_isSchurFunction_eq_apply_and_eq_apply_seq {f : ℂ → ℂ}
     (h : ∀ s : Finset ℂ, ↑s ⊆ ball (0 : ℂ) 1 → ∃ g, IsSchurFunction g ∧ EqOn g f s)
     {d : ℕ → ℂ} (hd : ∀ k, d k ∈ ball (0 : ℂ) 1) {p : ℂ} (hp : p ∈ ball (0 : ℂ) 1) :
@@ -105,9 +110,9 @@ theorem IsSchurFunction.posSemidef_pickMatrix {ι : Type*} [Finite ι] {f : ℂ 
     (pickMatrix z (f ∘ z)).PosSemidef :=
   (exists_isSchurFunction_interpolating_iff hz _).mp ⟨f, hf, fun _ ↦ rfl⟩
 
-/-- **Positive Pick kernels.** A function `f : ℂ → ℂ` is a Schur function if and only if its Pick
-matrix at every finite family of points of the open unit disc is positive semidefinite. No
-regularity of `f` is assumed. -/
+/-- *Positive Pick kernels.* A function $`f : \mathbb{C} \to \mathbb{C}` is a Schur function if and
+only if its Pick matrix at every finite family of points of the open unit disc is positive
+semidefinite. No regularity of {lean}`f` is assumed. -/
 theorem isSchurFunction_iff_forall_posSemidef_pickMatrix (f : ℂ → ℂ) :
     IsSchurFunction f ↔
       ∀ (n : ℕ) (z : Fin n → ℂ), (∀ i, ‖z i‖ < 1) → (pickMatrix z (f ∘ z)).PosSemidef := by

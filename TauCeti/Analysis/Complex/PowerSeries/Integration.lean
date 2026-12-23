@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Analytic.ContinuousMap
 
+set_option doc.verso true
+
 /-!
 # Integrating native power series against torus weights
 
@@ -20,12 +22,12 @@ extract multivariate Cauchy coefficients. The boundary radii can differ; a commo
 must be strictly inside the ball of representation. Zero radii and dimension zero are allowed
 for continuous weights. Cauchy coefficient weights require positive radii.
 
-The construction uses `HasFPowerSeriesOnBall.hasSum_compact` and
-`TauCeti.torusIntegralCLM`.
+The construction uses {name}`HasFPowerSeriesOnBall.hasSum_compact` and
+{name}`TauCeti.torusIntegralCLM`.
 
 ## References
 
-L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, §2.2.
+L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, §2.2.
 -/
 
 public section
@@ -67,9 +69,9 @@ theorem HasFPowerSeriesOnBall.hasSum_torusIntegral_smul
   · exact (TauCeti.torusIntegralCLM_eq_torusIntegral c R _
       (fun z ↦ w z • f z) (fun _ ↦ rfl)).symm
 
-/-- The weighted torus integral extracting a multivariate Cauchy coefficient commutes with
-summation of a native multilinear series. No symmetry of the multilinear terms is required.
-The coefficient is unnormalized: divide by `(2 * π * I) ^ n` to obtain the usual coefficient. -/
+/-- The weighted torus integral extracting a multivariate Cauchy coefficient commutes with summation
+of a native multilinear series. No symmetry of the multilinear terms is required. The coefficient is
+unnormalized: divide by $`(2 \cdot \pi \cdot I)^n` to obtain the usual coefficient. -/
 theorem HasFPowerSeriesOnBall.hasSum_torusIntegral_cauchyCoeff
     (hf : HasFPowerSeriesOnBall f p c r) {s : ℝ≥0}
     (hs : (s : ℝ≥0∞) < r) (hR : ∀ i, 0 < R i) (hRs : ∀ i, R i ≤ s)

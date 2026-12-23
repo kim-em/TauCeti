@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Holomorphic
 public import TauCeti.Analysis.Complex.RiemannSurface.LocalMultiplicity
 
+set_option doc.verso true
+
 /-!
 # Local multiplicity of a compactified quotient map at an elliptic orbit
 
@@ -15,7 +17,7 @@ For an inclusion of discrete Fuchsian groups, the induced map of compactified qu
 local multiplicity at an interior orbit equal to the relative index of the two point stabilizers.
 This follows from the power-map expression in the compatible elliptic charts.
 
-The local cyclic quotient model follows Farkas--Kra, *Riemann Surfaces*, Chapter I, §§4--5.
+The local cyclic quotient model follows Farkas--Kra, _Riemann Surfaces_, Chapter I, §§4--5.
 -/
 
 public noncomputable section

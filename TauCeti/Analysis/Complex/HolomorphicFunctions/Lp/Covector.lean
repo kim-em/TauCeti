@@ -14,36 +14,40 @@ import Mathlib.Analysis.Normed.Module.RCLike.Extend
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import TauCeti.Analysis.Complex.HolomorphicFunctions.Lp.Removable
 import TauCeti.Analysis.Complex.Wirtinger.Holomorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Liouville's theorem for covector fields solving a twisted Cauchy–Riemann equation
 
-Let `F` be a complex normed space, `g : ℂ → ℝ` a differentiable function with derivative `g'`,
-and `η` a real-differentiable field of real covectors on `F` solving
+Let $`F` be a complex normed space, $`g : \mathbb{C} \to \mathbb{R}` a differentiable function with
+derivative $`g'`, and $`\eta` a real-differentiable field of real covectors on $`F` solving
 
-`∂ₓ η + (∂_y η) ∘ i + (∂ₓ g) η + (∂_y g) η ∘ i = 0`.
+$`\partial_x \eta + (\partial_y \eta) \circ i + (\partial_x g) \eta + (\partial_y g) \eta \circ i = 0`.
 
-Then the weighted field `θ = e^g η` solves the Cauchy–Riemann equation `∂ₓ θ + (∂_y θ) ∘ i = 0`,
-so for every vector `v` the value `θ(w) v - i θ(w) (i v)` of its complex-linear extension is
-holomorphic in `w` (`TauCeti.differentiableAt_extendRCLike_apply`). Formal adjoints of linearized
-Floer operators of quadratic Hamiltonians `(c / 2) ‖y‖²` with the complex structure `i` take this
-form along the constant map `0`: their zeroth-order coefficient is multiplication by the complex
-scalar `-(∂ₓ g + i ∂_y g)` for an exponent `g` built from the slopes `c` and the longitudinal
-coordinates of the ends, and their cokernel elements are such covector fields.
+Then the weighted field $`\theta = e^g \eta` solves the Cauchy–Riemann equation
+$`\partial_x \theta + (\partial_y \theta) \circ i = 0`, so for every vector $`v` the value
+$`\theta(w) v - i \theta(w) (i v)` of its complex-linear extension is holomorphic in $`w`
+({name}`TauCeti.differentiableAt_extendRCLike_apply`). Formal adjoints of linearized Floer operators
+of quadratic Hamiltonians $`(c / 2) \|y\|^2` with the complex structure $`i` take this form along
+the constant map $`0`: their zeroth-order coefficient is multiplication by the complex scalar
+$`-(\partial_x g + i \partial_y g)` for an exponent $`g` built from the slopes $`c` and the
+longitudinal coordinates of the ends, and their cokernel elements are such covector fields.
 
-Combined with Liouville's theorem in weighted `L²` off a finite set
-(`TauCeti.HolomorphicFunctions.eqOn_zero_of_integrableOn_sq_norm_div_one_add_norm_sq`), this gives
-a vanishing theorem: if `η` solves the equation off a finite set `S`, is square integrable there,
-and `g ≤ log (1 + |w|)` off `S`, then `η` vanishes off `S`
-(`TauCeti.HolomorphicFunctions.eqOn_zero_preimage_of_integrableOn_sq_norm_of_le_log`). It
-is stated in the real coordinates `ℝ × ℝ ≃ ℂ`, in which cokernel elements of Floer operators are
-given.
+Combined with Liouville's theorem in weighted $`L^2` off a finite set
+({name}`TauCeti.HolomorphicFunctions.eqOn_zero_of_integrableOn_sq_norm_div_one_add_norm_sq`), this
+gives a vanishing theorem: if $`\eta` solves the equation off a finite set $`S`, is square
+integrable there, and $`g \le \log (1 + |w|)` off $`S`, then $`\eta` vanishes off $`S`
+({forward}`TauCeti.HolomorphicFunctions.eqOn_zero_preimage_of_integrableOn_sq_norm_of_le_log`). It
+is stated in the real coordinates $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, in which
+cokernel elements of Floer operators are given.
 
 ## References
 
-* I. N. Vekua, *Generalized Analytic Functions*, Chapter I, on the similarity principle.
+* I. N. Vekua, _Generalized Analytic Functions_, Chapter I, on the similarity principle.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, where
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, where
   the linearized operators of quadratic Hamiltonians serve as models for the index.
 -/
 
@@ -55,8 +59,8 @@ namespace TauCeti.HolomorphicFunctions
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- If `g ≤ log (1 + |w|)`, the complex-linear extension of the covector `e^g η`, evaluated at `v`,
-satisfies `‖·‖² / (1 + |w|)² ≤ ‖v‖² ‖η‖²`. -/
+/-- If $`g \le \log (1 + |w|)`, the complex-linear extension of the covector $`e^g \eta`, evaluated
+at {lean}`v`, satisfies $`\|\cdot\|^2 / (1 + |w|)^2 \le \|v\|^2 \|\eta\|^2`. -/
 private theorem norm_sq_extendRCLike_exp_smul_div_le {w : ℂ} {g : ℝ}
     (hw : g ≤ Real.log (1 + ‖w‖)) (η : F →L[ℝ] ℝ) (v : F) :
     ‖StrongDual.extendRCLike (𝕜 := ℂ) (Real.exp g • η) v‖ ^ 2 / (1 + ‖w‖) ^ 2 ≤
@@ -72,13 +76,14 @@ private theorem norm_sq_extendRCLike_exp_smul_div_le {w : ℂ} {g : ℝ}
     _ = ‖v‖ ^ 2 * ‖η‖ ^ 2 * Real.exp g ^ 2 := by ring
     _ ≤ ‖v‖ ^ 2 * ‖η‖ ^ 2 * (1 + ‖w‖) ^ 2 := by gcongr
 
-/-- **Vanishing of square-integrable solutions, in real coordinates.** Let `S ⊆ ℂ` be finite, let
-`g : ℂ → ℝ` have derivative `g' w` at every `w ∉ S` with `g(w) ≤ log (1 + |w|)` there, and let the
-covector field `η : ℝ × ℝ → F →L[ℝ] ℝ`, read in the real coordinates `ℝ × ℝ ≃ ℂ`
-(`Complex.equivRealProdCLM`), be real-differentiable off `S` with
-`∂ₓ η + (∂_y η) ∘ i + g'(1) η + g'(i) η ∘ i = 0` there. If `‖η‖²` is integrable off `S`, then `η`
-vanishes off `S`: Liouville's theorem in weighted `L²` applies to the holomorphic functions
-`e^g (η v - i η (i v))`. -/
+/-- *Vanishing of square-integrable solutions, in real coordinates.* Let $`S \subseteq \mathbb{C}`
+be finite, let $`g : \mathbb{C} \to \mathbb{R}` have derivative $`g'(w)` at every $`w \notin S` with
+$`g(w) \le \log (1 + |w|)` there, and let the covector field {lean}`η : ℝ × ℝ → F →L[ℝ] ℝ`, read in
+the real coordinates $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`
+({name}`Complex.equivRealProdCLM`), be real-differentiable off {lean}`S` with
+$`\partial_x \eta + (\partial_y \eta) \circ i + g'(1) \eta + g'(i) \eta \circ i = 0` there. If
+$`\|\eta\|^2` is integrable off {lean}`S`, then {lean}`η` vanishes off {lean}`S`: Liouville's
+theorem in weighted $`L^2` applies to the holomorphic functions $`e^g (\eta(v) - i \eta(i v))`. -/
 theorem eqOn_zero_preimage_of_integrableOn_sq_norm_of_le_log {S : Set ℂ} (hS : S.Finite)
     {g : ℂ → ℝ} {g' : ℂ → ℂ →L[ℝ] ℝ} (hg : ∀ w ∉ S, HasFDerivAt g (g' w) w)
     {η : ℝ × ℝ → F →L[ℝ] ℝ} (hη : ∀ z, equivRealProdCLM.symm z ∉ S → DifferentiableAt ℝ η z)

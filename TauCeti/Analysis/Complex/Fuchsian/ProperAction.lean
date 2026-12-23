@@ -7,12 +7,14 @@ module
 
 public import TauCeti.Analysis.Complex.UpperHalfPlane.ProperAction
 
+set_option doc.verso true
+
 /-!
 # Properly discontinuous actions of Fuchsian groups
 
-Every discrete subgroup of `PSL(2, ℝ)` acts properly discontinuously on the upper half-plane,
-as a consequence of the proper projective action constructed in
-`TauCeti.Analysis.Complex.UpperHalfPlane.ProperAction`.
+Every discrete subgroup of $`\operatorname{PSL}(2, \mathbb{R})` acts properly discontinuously on the
+upper half-plane, as a consequence of the proper projective action constructed in
+{module}`TauCeti.Analysis.Complex.UpperHalfPlane.ProperAction`.
 
 This supplies the proper-discontinuity input needed to construct Hausdorff orbit quotients and
 to control stabilizers of Fuchsian groups.
@@ -28,8 +30,8 @@ open UpperHalfPlane
 
 namespace TauCeti
 
-/-- Every discrete subgroup of `PSL(2, ℝ)` acts properly discontinuously on the upper
-half-plane. -/
+/-- Every discrete subgroup of $`\operatorname{PSL}(2, \mathbb{R})` acts properly discontinuously on
+the upper half-plane. -/
 instance (G : Subgroup PSL(2, ℝ)) [DiscreteTopology G] : ProperlyDiscontinuousSMul G ℍ := by
   have : IsClosed (G : Set PSL(2, ℝ)) := Subgroup.isClosed_of_discreteTopology
   rw [properlyDiscontinuousSMul_iff_properSMul]

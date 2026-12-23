@@ -7,35 +7,38 @@ module
 
 public import TauCeti.Analysis.Complex.Fuchsian.Cusp.Coordinate
 public import Mathlib.NumberTheory.ModularForms.QExpansion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of invariant functions at a Fuchsian cusp
 
-Let `D` be normalized cusp data for a subgroup of `PSL(2, ℝ)`. Pulling a function on the
-upper half-plane back by `D.scaling⁻¹` turns invariance under the cusp stabilizer into
-periodicity by `D.width`. Mathlib's periodic cusp function therefore descends the function to
-the punctured q-disc. If the original function is holomorphic at sufficiently large normalized
-heights and bounded as the scaled height tends to infinity, the descended function extends
-holomorphically across `q = 0`.
+Let $`D` be normalized cusp data for a subgroup of $`\operatorname{PSL}(2, \mathbb{R})`. Pulling a
+function on the upper half-plane back by the inverse of the scaling of $`D` turns invariance under
+the cusp stabilizer into periodicity by the width of $`D`. Mathlib's periodic cusp function
+therefore descends the function to the punctured q-disc. If the original function is holomorphic at
+sufficiently large normalized heights and bounded as the scaled height tends to infinity, the
+descended function extends holomorphically across $`q = 0`.
 
 The construction uses the same q-coordinate as
-`TauCeti.Subgroup.CuspDatum.qCoordinate`. In particular, no choice of representatives of the
+{name}`TauCeti.Subgroup.CuspDatum.qCoordinate`. In particular, no choice of representatives of the
 stabilizer quotient occurs.
 
 ## Main declarations
 
-* `TauCeti.Subgroup.CuspDatum.cuspExtension`: the function of the q-variable, including its
-  value at `q = 0`.
-* `TauCeti.Subgroup.CuspDatum.descend`: its restriction to the punctured unit disc.
-* `TauCeti.Subgroup.CuspDatum.mdifferentiable_descend`: an invariant holomorphic function
+* {forward}`TauCeti.Subgroup.CuspDatum.cuspExtension`: the function of the q-variable, including its
+  value at $`q = 0`.
+* {forward}`TauCeti.Subgroup.CuspDatum.descend`: its restriction to the punctured unit disc.
+* {forward}`TauCeti.Subgroup.CuspDatum.mdifferentiable_descend`: an invariant holomorphic function
   descends holomorphically.
-* `TauCeti.Subgroup.CuspDatum.analyticAt_cuspExtension_zero`: boundedness in the normalized
-  scaling coordinate makes the singularity at `q = 0` removable.
+* {forward}`TauCeti.Subgroup.CuspDatum.analyticAt_cuspExtension_zero`: boundedness in the normalized
+  scaling coordinate makes the singularity at $`q = 0` removable.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, §2.4.
-* Otto Forster, *Lectures on Riemann Surfaces*, §19.
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, §2.4.
+* Otto Forster, _Lectures on Riemann Surfaces_, §19.
 -/
 
 public noncomputable section
@@ -75,7 +78,7 @@ theorem mdifferentiable_inv_smul (D : Γ.CuspDatum) (f : ℍ → ℂ)
 
 /-- The function of the q-variable associated to a function on the upper half-plane and normalized
 cusp data. Away from zero it is obtained by a logarithmic lift in the scaling coordinate; its
-value at zero is Mathlib's `limUnder` extension. -/
+value at zero is Mathlib's {name}`limUnder` extension. -/
 def cuspExtension (D : Γ.CuspDatum) (f : ℍ → ℂ) : ℂ → ℂ :=
   UpperHalfPlane.cuspFunction D.width fun z ↦ f (D.scaling⁻¹ • z)
 
@@ -150,9 +153,9 @@ theorem mdifferentiable_descend (D : Γ.CuspDatum) (f : ℍ → ℂ)
         (fun h ↦ q.property (Complex.UnitDisc.coe_injective h)) q.val.norm_lt_one)
   exact TauCeti.Complex.UnitDisc.mdifferentiable_coe_punctured q
 
-/-- If an invariant function is holomorphic at all sufficiently large normalized heights and
-bounded as the normalized scaling coordinate tends to `i∞`, then its cusp extension is analytic
-at `q = 0`. -/
+/-- If an invariant function is holomorphic at all sufficiently large normalized heights and bounded
+as the normalized scaling coordinate tends to $`i\infty`, then its cusp extension is analytic at
+$`q = 0`. -/
 theorem analyticAt_cuspExtension_zero (D : Γ.CuspDatum) (f : ℍ → ℂ)
     (hf : ∀ (g : stabilizer Γ D.cusp) (z : ℍ), f (g • z) = f z)
     (hhol : ∀ᶠ z in atImInfty, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f (D.scaling⁻¹ • z))
@@ -169,7 +172,7 @@ theorem analyticAt_cuspExtension_zero (D : Γ.CuspDatum) (f : ℍ → ℂ)
   · exact hbounded
 
 /-- For an invariant function holomorphic sufficiently high and bounded at the cusp, the value
-of its holomorphic extension at `q = 0` is the limit of the function in the normalized scaling
+of its holomorphic extension at $`q = 0` is the limit of the function in the normalized scaling
 coordinate. -/
 theorem cuspExtension_zero_eq_valueAtInfty (D : Γ.CuspDatum) (f : ℍ → ℂ)
     (hf : ∀ (g : stabilizer Γ D.cusp) (z : ℍ), f (g • z) = f z)
@@ -197,7 +200,7 @@ theorem isBigO_sub_cuspExtension_zero (D : Γ.CuspDatum) (f : ℍ → ℂ)
   · exact hbounded
 
 /-- If a function tends to zero in the normalized scaling coordinate, then the value of its cusp
-extension at `q = 0` is zero. -/
+extension at $`q = 0` is zero. -/
 @[simp]
 theorem cuspExtension_zero_eq_zero (D : Γ.CuspDatum) (f : ℍ → ℂ)
     (hzero : IsZeroAtImInfty fun z ↦ f (D.scaling⁻¹ • z)) :

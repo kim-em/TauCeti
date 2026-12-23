@@ -9,31 +9,34 @@ public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.TopBranchedCover.D
 public import TauCeti.Analysis.Complex.RiemannSurface.BelyiPair.Iso
 
 import TauCeti.GroupTheory.GroupAction.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automorphism groups of analytic Belyi pairs
 
 Since every homeomorphism over the sphere is holomorphic, the automorphisms of a pair are the deck
-transformations of its Belyi map (`TauCeti.AnalyticBelyiPair.isoMulEquivDeck`). These restrict to
-the deck transformations of the attached cover of `ℂ ∖ {0, 1}`
-(`TauCeti.AnalyticBelyiPair.isoMulEquivDeckRestrict`), and those are the automorphisms of its
-monodromy triple. So the automorphism group of a pair is the automorphism group of its monodromy
-triple, for any numbering of the fibre over `1/2`
-(`TauCeti.AnalyticBelyiPair.isoMulEquivAutomorphismGroup`), and a pair has as many automorphisms
-as its degree exactly when its triple is regular.
+transformations of its Belyi map ({forward}`TauCeti.AnalyticBelyiPair.isoMulEquivDeck`). These
+restrict to the deck transformations of the attached cover of `ℂ ∖ {0, 1}`
+({forward}`TauCeti.AnalyticBelyiPair.isoMulEquivDeckRestrict`), and those are the automorphisms of
+its monodromy triple. So the automorphism group of a pair is the automorphism group of its monodromy
+triple, for any numbering of the fibre over $`1/2`
+({forward}`TauCeti.AnalyticBelyiPair.isoMulEquivAutomorphismGroup`), and a pair has as many
+automorphisms as its degree exactly when its triple is regular.
 
 ## Main declarations
 
-* `TauCeti.AnalyticBelyiPair.Iso.natCard_dvd_degree`: the order of the automorphism group
-  `P.Iso P` divides the degree of `P`.
-* `TauCeti.AnalyticBelyiPair.isoMulEquivDeck`: the automorphisms of a pair are the deck
+* {forward}`TauCeti.AnalyticBelyiPair.Iso.natCard_dvd_degree`: the order of the automorphism group
+  `P.Iso P` divides the degree of $`P`.
+* {forward}`TauCeti.AnalyticBelyiPair.isoMulEquivDeck`: the automorphisms of a pair are the deck
   transformations of its Belyi map.
-* `TauCeti.AnalyticBelyiPair.isoMulEquivDeckRestrict`: the automorphisms of a pair are the deck
-  transformations of its cover of `ℂ ∖ {0, 1}`.
-* `TauCeti.AnalyticBelyiPair.isoMulEquivAutomorphismGroup`: the automorphism group of a pair is
-  the automorphism group of its monodromy triple.
-* `TauCeti.AnalyticBelyiPair.isRegular_monodromyTriple_iff_natCard_iso`: the monodromy triple is
-  regular exactly when the pair has as many automorphisms as its degree.
+* {forward}`TauCeti.AnalyticBelyiPair.isoMulEquivDeckRestrict`: the automorphisms of a pair are the
+  deck transformations of its cover of `ℂ ∖ {0, 1}`.
+* {forward}`TauCeti.AnalyticBelyiPair.isoMulEquivAutomorphismGroup`: the automorphism group of a
+  pair is the automorphism group of its monodromy triple.
+* {forward}`TauCeti.AnalyticBelyiPair.isRegular_monodromyTriple_iff_natCard_iso`: the monodromy
+  triple is regular exactly when the pair has as many automorphisms as its degree.
 -/
 
 public noncomputable section
@@ -52,9 +55,9 @@ namespace AnalyticBelyiPair.Iso
 
 variable {P : AnalyticBelyiPair.{u}}
 
-/-- **The automorphism group of an analytic Belyi pair**: its automorphisms form a group under
-composition, `e * e'` being `e'` followed by `e`. It is finite, with order dividing the degree
-(`TauCeti.AnalyticBelyiPair.Iso.natCard_dvd_degree`). -/
+/-- *The automorphism group of an analytic Belyi pair*: its automorphisms form a group under
+composition, $`e \cdot e'` being $`e'` followed by $`e`. It is finite, with order dividing the
+degree ({forward}`TauCeti.AnalyticBelyiPair.Iso.natCard_dvd_degree`). -/
 instance : Group (P.Iso P) where
   mul e e' := e'.trans e
   one := .refl P
@@ -115,7 +118,7 @@ instance instIsCancelSMulRestrictFiber (P : AnalyticBelyiPair.{u}) (b : ThricePu
   right_cancel' e e' x h := eq_of_apply_eq x <| by
     simpa only [coe_smul] using congrArg (fun y : P.restrict ⁻¹' {b} ↦ (y : P.X)) h
 
-/-- **The order of the automorphism group of an analytic Belyi pair divides its degree.** -/
+/-- *The order of the automorphism group of an analytic Belyi pair divides its degree.* -/
 theorem natCard_dvd_degree : Nat.card (P.Iso P) ∣ degree P.β := by
   have := (P.finite_restrict_preimage_singleton basePt).to_subtype
   rw [← P.ncard_restrict_preimage_singleton basePt, ← Nat.card_coe_set_eq]
@@ -131,9 +134,9 @@ section Deck
 
 variable (P : AnalyticBelyiPair.{u})
 
-/-- **The automorphisms of an analytic Belyi pair are the deck transformations of its Belyi
-map**, the homeomorphisms of the surface over the sphere: these are automatically biholomorphic
-(`TauCeti.AnalyticBelyiPair.Iso.ofHomeomorph`). -/
+/-- *The automorphisms of an analytic Belyi pair are the deck transformations of its Belyi
+map*, the homeomorphisms of the surface over the sphere: these are automatically biholomorphic
+({name}`TauCeti.AnalyticBelyiPair.Iso.ofHomeomorph`). -/
 def isoMulEquivDeck : P.Iso P ≃* deck P.β where
   toFun e := ⟨e.toHomeomorph, deck.mem_iff.2 (by simpa only [Iso.coe_toHomeomorph] using e.β_comp)⟩
   invFun φ := .ofHomeomorph φ.val (congrFun φ.property)
@@ -155,17 +158,19 @@ theorem coe_isoMulEquivDeck_symm_apply (φ : deck P.β) :
 
 variable {P} {Q : AnalyticBelyiPair.{v}}
 
-/-- Conjugation by `e : P.Iso Q` identifies the automorphism groups `P.Iso P` and `Q.Iso Q`. -/
+/-- Conjugation by {lean}`e : P.Iso Q` identifies the automorphism groups {lean}`P.Iso P` and
+{lean}`Q.Iso Q`. -/
 def Iso.autMulEquiv (e : P.Iso Q) : P.Iso P ≃* Q.Iso Q :=
   P.isoMulEquivDeck.trans <|
     (Deck.conjMulEquiv e.toHomeomorph (fun x ↦ by simp)).trans Q.isoMulEquivDeck.symm
 
-/-- Conjugating an automorphism by `e : P ≅ Q` evaluates as `e ∘ f ∘ e.symm`. -/
+/-- Conjugating an automorphism by $`e : P \cong Q` evaluates as {lean}`e ∘ f ∘ e.symm`. -/
 @[simp] theorem Iso.autMulEquiv_apply (e : P.Iso Q) (f : P.Iso P)
     (y : Q.X) : e.autMulEquiv f y = e (f (e.symm y)) := by
   simp [autMulEquiv]
 
-/-- The inverse of `autMulEquiv` evaluates as `e.symm ∘ g ∘ e`. -/
+/-- The inverse of {name (full := TauCeti.AnalyticBelyiPair.Iso.autMulEquiv)}`autMulEquiv` evaluates
+as {lean}`e.symm ∘ g ∘ e`. -/
 @[simp] theorem Iso.autMulEquiv_symm_apply (e : P.Iso Q)
     (g : Q.Iso Q) (x : P.X) : e.autMulEquiv.symm g x = e.symm (g (e x)) := by
   simp [autMulEquiv]
@@ -177,11 +182,12 @@ theorem Iso.natCard_iso_eq (e : P.Iso Q) :
 
 variable (P)
 
-/-- **The automorphisms of an analytic Belyi pair are the deck transformations of its cover of
-`ℂ ∖ {0, 1}`.** An automorphism goes to its restriction to the points over `ℂ ∖ {0, 1}`
-(`TauCeti.AnalyticBelyiPair.coe_isoMulEquivDeckRestrict_apply`). It is the composite of
-`TauCeti.AnalyticBelyiPair.isoMulEquivDeck` and the restriction of deck transformations of the
-underlying topological branched cover (`TauCeti.TopBranchedCover.deckMulEquivDeckRestrict`). -/
+/-- *The automorphisms of an analytic Belyi pair are the deck transformations of its cover of
+`ℂ ∖ {0, 1}`.* An automorphism goes to its restriction to the points over `ℂ ∖ {0, 1}`
+({forward}`TauCeti.AnalyticBelyiPair.coe_isoMulEquivDeckRestrict_apply`). It is the composite of
+{name}`TauCeti.AnalyticBelyiPair.isoMulEquivDeck` and the restriction of deck transformations of the
+underlying topological branched cover ({name}`TauCeti.TopBranchedCover.deckMulEquivDeckRestrict`).
+-/
 def isoMulEquivDeckRestrict : P.Iso P ≃* deck P.restrict :=
   P.isoMulEquivDeck.trans <|
     (P.toTopBranchedCover rfl).deckMulEquivDeckRestrict.trans <|
@@ -212,19 +218,20 @@ section AutomorphismGroup
 
 variable (P : AnalyticBelyiPair.{u}) {n : ℕ} (ν : P.restrict ⁻¹' {basePt} ≃ Fin n)
 
-/-- **The automorphism group of an analytic Belyi pair is the automorphism group of its monodromy
-triple**, for any numbering `ν` of the fibre over `1/2`. An automorphism goes to the permutation it
-induces on the labels (`TauCeti.AnalyticBelyiPair.coe_isoMulEquivAutomorphismGroup_apply`). It is
-the composite of three identifications: automorphisms of the pair are the deck transformations of
-the Belyi map, these restrict to the deck transformations of the cover of `ℂ ∖ {0, 1}` attached to
-the pair (`TauCeti.TopBranchedCover.deckMulEquivDeckRestrict`), and those are the automorphisms of
-its monodromy triple (`IsCoveringMap.deckMulEquivAutomorphismGroup`). -/
+/-- *The automorphism group of an analytic Belyi pair is the automorphism group of its monodromy
+triple*, for any numbering {lean}`ν` of the fibre over $`1/2`. An automorphism goes to the
+permutation it induces on the labels
+({forward}`TauCeti.AnalyticBelyiPair.coe_isoMulEquivAutomorphismGroup_apply`). It is the composite
+of three identifications: automorphisms of the pair are the deck transformations of the Belyi map,
+these restrict to the deck transformations of the cover of `ℂ ∖ {0, 1}` attached to the pair
+({name}`TauCeti.TopBranchedCover.deckMulEquivDeckRestrict`), and those are the automorphisms of its
+monodromy triple ({name}`IsCoveringMap.deckMulEquivAutomorphismGroup`). -/
 noncomputable def isoMulEquivAutomorphismGroup :
     P.Iso P ≃* (P.isCoveringMap_restrict.monodromyTriple ν).automorphismGroup :=
   P.isoMulEquivDeckRestrict.trans <| P.isCoveringMap_restrict.deckMulEquivAutomorphismGroup ν
 
-/-- The automorphism of the monodromy triple attached to an automorphism `e` of a pair sends the
-label `i` to the label of the image under `e` of the point labelled `i`. -/
+/-- The automorphism of the monodromy triple attached to an automorphism {lean}`e` of a pair sends
+the label {lean}`i` to the label of the image under {lean}`e` of the point labelled {lean}`i`. -/
 @[simp]
 theorem coe_isoMulEquivAutomorphismGroup_apply (e : P.Iso P) (i : Fin n) :
     (P.isoMulEquivAutomorphismGroup ν e : Equiv.Perm (Fin n)) i = ν (e • ν.symm i) := by
@@ -233,8 +240,8 @@ theorem coe_isoMulEquivAutomorphismGroup_apply (e : P.Iso P) (i : Fin n) :
   exact (congrArg Subtype.val (deck.fiber_smul_coe _ (ν.symm i))).trans <|
     (P.coe_isoMulEquivDeckRestrict_apply e _).trans (Iso.coe_smul _ e _).symm
 
-/-- The automorphism of a pair attached to an automorphism `τ` of its monodromy triple sends the
-point labelled `i` to the point labelled `τ i`. -/
+/-- The automorphism of a pair attached to an automorphism {lean}`τ` of its monodromy triple sends
+the point labelled {lean}`i` to the point labelled $`\tau i`. -/
 @[simp]
 theorem isoMulEquivAutomorphismGroup_symm_smul
     (τ : (P.isCoveringMap_restrict.monodromyTriple ν).automorphismGroup) (i : Fin n) :
@@ -244,8 +251,8 @@ theorem isoMulEquivAutomorphismGroup_symm_smul
     ← coe_isoMulEquivAutomorphismGroup_apply, MulEquiv.apply_symm_apply]
 
 variable {P} in
-/-- **The monodromy triple of an analytic Belyi pair is regular exactly when the pair has as many
-automorphisms as its degree**, the number `n` of points of the fibre over `1/2`. -/
+/-- *The monodromy triple of an analytic Belyi pair is regular exactly when the pair has as many
+automorphisms as its degree*, the number {lean}`n` of points of the fibre over $`1/2`. -/
 theorem isRegular_monodromyTriple_iff_natCard_iso :
     (P.isCoveringMap_restrict.monodromyTriple ν).IsRegular ↔ Nat.card (P.Iso P) = n := by
   rw [PermutationTriple.isRegular_iff_card_automorphismGroup,
@@ -254,14 +261,15 @@ theorem isRegular_monodromyTriple_iff_natCard_iso :
 
 end AutomorphismGroup
 
-/-- An analytic Belyi pair is *regular* (or *Galois*) when `Nat.card (P.Iso P) = degree P.β`. -/
+/-- An analytic Belyi pair is _regular_ (or _Galois_) when {lean}`Nat.card (P.Iso P) = degree P.β`.
+-/
 def IsRegular (P : AnalyticBelyiPair.{u}) : Prop := Nat.card (P.Iso P) = degree P.β
 
-/-- Unfold `AnalyticBelyiPair.IsRegular` to `Nat.card (P.Iso P) = degree P.β`. -/
+/-- Unfold {name}`AnalyticBelyiPair.IsRegular` to {lean}`Nat.card (P.Iso P) = degree P.β`. -/
 theorem isRegular_iff {P : AnalyticBelyiPair.{u}} : P.IsRegular ↔ Nat.card (P.Iso P) = degree P.β :=
   Iff.rfl
 
-/-- `P` is regular if and only if its monodromy triple is regular. -/
+/-- {lean}`P` is regular if and only if its monodromy triple is regular. -/
 theorem isRegular_iff_monodromyTriple {P : AnalyticBelyiPair.{u}} {n : ℕ}
     (ν : P.restrict ⁻¹' {basePt} ≃ Fin n) :
     P.IsRegular ↔ (P.isCoveringMap_restrict.monodromyTriple ν).IsRegular := by
@@ -286,20 +294,21 @@ def isoClassNatCardAut (n : ℕ) : Quotient (isoSetoid.{u} n) → ℕ :=
   Quotient.lift (fun P ↦ Nat.card (P.val.Iso P.val))
     fun _ _ h ↦ (isoSetoid_r.1 h).elim Iso.natCard_iso_eq
 
-/-- Evaluating `isoClassNatCardAut` on `⟦P⟧` gives `Nat.card (P.val.Iso P.val)`. -/
+/-- Evaluating {name}`isoClassNatCardAut` on {lean}`⟦P⟧` gives {lean}`Nat.card (P.val.Iso P.val)`.
+-/
 @[simp] theorem isoClassNatCardAut_mk {n : ℕ} (P : {P : AnalyticBelyiPair.{u} // degree P.β = n}) :
     isoClassNatCardAut n ⟦P⟧ = Nat.card (P.val.Iso P.val) := (rfl)
 
-/-- Regularity on isomorphism classes of degree-`n` analytic Belyi pairs. -/
+/-- Regularity on isomorphism classes of degree-{lean}`n` analytic Belyi pairs. -/
 def IsoClassIsRegular (n : ℕ) : Quotient (isoSetoid.{u} n) → Prop :=
   Quotient.lift (fun P ↦ P.val.IsRegular)
     fun _ _ h ↦ (isoSetoid_r.1 h).elim fun e ↦ propext e.isRegular_iff
 
-/-- Evaluating `IsoClassIsRegular` on `⟦P⟧` recovers `P.val.IsRegular`. -/
+/-- Evaluating {name}`IsoClassIsRegular` on {lean}`⟦P⟧` recovers {lean}`P.val.IsRegular`. -/
 @[simp] theorem isoClassIsRegular_mk {n : ℕ} (P : {P : AnalyticBelyiPair.{u} // degree P.β = n}) :
     IsoClassIsRegular n ⟦P⟧ ↔ P.val.IsRegular := Iff.rfl
 
-/-- Forgetting the complex structure matches `isoClassNatCardAut` with `natCardDeck`. -/
+/-- Forgetting the complex structure matches {name}`isoClassNatCardAut` with `natCardDeck`. -/
 @[simp] theorem natCardDeck_toTopBranchedCoverIsoClass {n : ℕ} (P : Quotient (isoSetoid.{u} n)) :
     (toTopBranchedCoverIsoClass n P).natCardDeck = isoClassNatCardAut n P :=
   Quotient.inductionOn P fun P ↦ by

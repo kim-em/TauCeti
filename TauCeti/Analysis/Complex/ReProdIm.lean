@@ -7,26 +7,32 @@ module
 
 public import Mathlib.Algebra.Ring.Periodic
 public import Mathlib.Analysis.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The sets `s ×ℂ t` and periodicity in the coordinate directions
+# The sets $`s \times\mathbb{C} t` and periodicity in the coordinate directions
 
-Facts about the sets `s ×ℂ t = {z | z.re ∈ s ∧ z.im ∈ t}` that are used for functions on `ℂ`
-periodic under `z ↦ z + 1` or `z ↦ z + i`.
+Facts about the sets {forward_lean}`s ×ℂ t = {z | z.re ∈ s ∧ z.im ∈ t}` that are used for functions
+on $`\mathbb{C}` periodic under $`z \mapsto z + 1` or $`z \mapsto z + i`.
 
-* `Complex.reProdIm_union_right`: `s ×ℂ (t ∪ t') = s ×ℂ t ∪ s ×ℂ t'`.
-* `Complex.conj_bijOn_reProdIm_Ioc`: conjugation bijects a product with a half-open height
+* {forward}`Complex.reProdIm_union_right`:
+  $`s \times\mathbb{C} (t \cup t') = s \times\mathbb{C} t \cup s \times\mathbb{C} t'`.
+* {forward}`Complex.conj_bijOn_reProdIm_Ioc`: conjugation bijects a product with a half-open height
   interval onto the product with the reflected height interval.
-* `Complex.sub_floor_mem_reProdIm`: subtracting the lattice vector `⌊z.re⌋ + ⌊z.im⌋ i` moves `z`
-  into the unit square `[0, 1) ×ℂ [0, 1)`.
-* `Function.Periodic.exists_re_eq_and_im_mem_Ico_and_apply_eq`: a map periodic under
-  `z ↦ z + i` takes each of its values at a point with the same real part and imaginary part in
-  `[0, 1)`.
-* `Function.Periodic.exists_bound_of_continuousOn_reProdIm_univ`: a function periodic under
-  `z ↦ z + i` and continuous on a vertical band `s ×ℂ univ` over a compact `s` is bounded there.
-* `Function.Periodic.exists_isLocalMax_of_continuous`: a continuous function periodic under
-  `z ↦ z + i` which on two circles `|ℜ w| = S` is smaller than at a point between them has a local
-  maximum between them, at least as large as that value.
+* {forward}`Complex.sub_floor_mem_reProdIm`: subtracting the lattice vector
+  $`\lfloor \operatorname{re}(z) \rfloor + \lfloor \operatorname{im}(z) \rfloor i` moves $`z` into
+  the unit square $`[0, 1) \times\mathbb{C} [0, 1)`.
+* {forward}`Function.Periodic.exists_re_eq_and_im_mem_Ico_and_apply_eq`: a map periodic under
+  $`z \mapsto z + i` takes each of its values at a point with the same real part and imaginary part
+  in $`[0, 1)`.
+* {forward}`Function.Periodic.exists_bound_of_continuousOn_reProdIm_univ`: a function periodic under
+  $`z \mapsto z + i` and continuous on a vertical band $`s \times\mathbb{C} \operatorname{univ}`
+  over a compact $`s` is bounded there.
+* {forward}`Function.Periodic.exists_isLocalMax_of_continuous`: a continuous function periodic under
+  $`z \mapsto z + i` which on two circles $`|\mathfrak{R} w| = S` is smaller than at a point between
+  them has a local maximum between them, at least as large as that value.
 -/
 
 public section
@@ -35,14 +41,14 @@ open Function Set
 
 namespace Complex
 
-/-- The set `s ×ℂ t` distributes over unions in the imaginary factor. -/
+/-- The set $`s \times\mathbb{C} t` distributes over unions in the imaginary factor. -/
 theorem reProdIm_union_right (s t t' : Set ℝ) : s ×ℂ (t ∪ t') = s ×ℂ t ∪ s ×ℂ t' := by
   ext z
   simp only [mem_reProdIm, mem_union, and_or_left]
 
 open scoped ComplexConjugate in
-/-- Complex conjugation bijects the product with the height interval `Ioc a b` onto the
-product with the reflected height interval `Ico (-b) (-a)`, keeping the real factor fixed. -/
+/-- Complex conjugation bijects the product with the height interval {lean}`Ioc a b` onto the
+product with the reflected height interval {lean}`Ico (-b) (-a)`, keeping the real factor fixed. -/
 theorem conj_bijOn_reProdIm_Ioc {S : Set ℝ} {a b : ℝ} :
     BijOn (conj : ℂ → ℂ) (S ×ℂ Ioc a b) (S ×ℂ Ico (-b) (-a)) := by
   have hmem (z : ℂ) : conj z ∈ S ×ℂ Ico (-b) (-a) ↔ z ∈ S ×ℂ Ioc a b := by
@@ -50,7 +56,9 @@ theorem conj_bijOn_reProdIm_Ioc {S : Set ℝ} {a b : ℝ} :
       neg_lt_neg_iff, and_comm]
   exact (starRingAut : ℂ ≃+* ℂ).toEquiv.bijOn hmem
 
-/-- Subtracting the lattice vector `⌊z.re⌋ + ⌊z.im⌋ i` moves `z` into the unit square. -/
+/-- Subtracting the lattice vector
+$`\lfloor \operatorname{re}(z) \rfloor + \lfloor \operatorname{im}(z) \rfloor i` moves {lean}`z`
+into the unit square. -/
 theorem sub_floor_mem_reProdIm (z : ℂ) :
     z - ((⌊z.re⌋ : ℂ) + ⌊z.im⌋ * I) ∈ Ico 0 1 ×ℂ Ico 0 1 := by
   simp only [mem_reProdIm, sub_re, add_re, intCast_re, mul_re, intCast_im, I_re, I_im, mul_zero,
@@ -64,8 +72,8 @@ namespace Function
 
 open Complex
 
-/-- A map periodic under `z ↦ z + i` takes each of its values at a point with the same real part
-and imaginary part in `[0, 1)`. -/
+/-- A map periodic under $`z \mapsto z + i` takes each of its values at a point with the same real
+part and imaginary part in $`[0, 1)`. -/
 theorem Periodic.exists_re_eq_and_im_mem_Ico_and_apply_eq {X : Type*} {g : ℂ → X}
     (hg : Periodic g I) (z : ℂ) : ∃ w : ℂ, w.re = z.re ∧ w.im ∈ Ico 0 1 ∧ g w = g z := by
   refine ⟨z - ⌊z.im⌋ * I, by simp, ?_, hg.sub_int_mul_eq _⟩
@@ -73,8 +81,8 @@ theorem Periodic.exists_re_eq_and_im_mem_Ico_and_apply_eq {X : Type*} {g : ℂ �
     mem_Ico, sub_nonneg]
   exact ⟨Int.floor_le _, by linarith [Int.lt_floor_add_one z.im]⟩
 
-/-- A function periodic under `z ↦ z + i` and continuous on the vertical band `s ×ℂ univ` over a
-compact set `s` is bounded on that band. -/
+/-- A function periodic under $`z \mapsto z + i` and continuous on the vertical band
+{lean}`s ×ℂ univ` over a compact set {lean}`s` is bounded on that band. -/
 theorem Periodic.exists_bound_of_continuousOn_reProdIm_univ {E : Type*} [SeminormedAddGroup E]
     {g : ℂ → E} (hg : Periodic g I) {s : Set ℝ} (hs : IsCompact s)
     (hc : ContinuousOn g (s ×ℂ univ)) : ∃ C, ∀ z ∈ s ×ℂ univ, ‖g z‖ ≤ C := by
@@ -85,10 +93,11 @@ theorem Periodic.exists_bound_of_continuousOn_reProdIm_univ {E : Type*} [Seminor
   rw [← hw]
   exact hC w ⟨(hre ▸ hz.1 : w.re ∈ s), Ico_subset_Icc_self him⟩
 
-/-- A continuous function on the plane, periodic under `z ↦ z + i`, which on the two circles
-`|ℜ w| = S` is smaller than its value at a point `z` with `|ℜ z| ≤ S`, has a local maximum `z₁`
-with `|ℜ z₁| < S` and `g z ≤ g z₁`: it is maximized on the fundamental domain `[-S, S] × [0, 1]`,
-and by periodicity a maximizer off the two circles is a local maximum on the plane. -/
+/-- A continuous function on the plane, periodic under $`z \mapsto z + i`, which on the two circles
+$`|\mathfrak{R} w| = S` is smaller than its value at a point {lean}`z` with
+$`|\mathfrak{R} z| \le S`, has a local maximum $`z_1` with $`|\mathfrak{R} z_1| < S` and
+$`g z \le g z_1`: it is maximized on the fundamental domain $`[-S, S] \times [0, 1]`, and by
+periodicity a maximizer off the two circles is a local maximum on the plane. -/
 theorem Periodic.exists_isLocalMax_of_continuous {g : ℂ → ℝ} (hper : Periodic g I)
     (hgc : Continuous g) {S : ℝ} {z : ℂ} (hz : |z.re| ≤ S)
     (hS : ∀ w : ℂ, |w.re| = S → g w < g z) : ∃ z₁, g z ≤ g z₁ ∧ |z₁.re| < S ∧ IsLocalMax g z₁ := by

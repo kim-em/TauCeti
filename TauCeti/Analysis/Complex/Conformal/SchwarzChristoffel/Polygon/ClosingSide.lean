@@ -12,19 +12,25 @@ import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Polygon.Boundary
 import TauCeti.Analysis.Complex.PlaneSeparation.Segment
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.TurningChain
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separation of Schwarz--Christoffel sides from the closing side
 
-With the total exponent `-2`, the two unbounded pieces of the Schwarz--Christoffel boundary both
-run in the positive real direction (`schwarzChristoffelBoundary_lt_vertexAtInfinity` and
-`schwarzChristoffelVertexAtInfinity_lt_boundary`): the last finite vertex, the vertex at infinity
-and the first finite vertex lie on one horizontal line in this order.
+With the total exponent $`-2`, the two unbounded pieces of the Schwarz--Christoffel boundary both
+run in the positive real direction
+({name (full := TauCeti.schwarzChristoffelBoundary_lt_vertexAtInfinity)}`schwarzChristoffelBoundary_lt_vertexAtInfinity`
+and
+{name (full := TauCeti.schwarzChristoffelVertexAtInfinity_lt_boundary)}`schwarzChristoffelVertexAtInfinity_lt_boundary`):
+the last finite vertex, the vertex at infinity and the first finite vertex lie on one horizontal
+line in this order.
 
 Under the classical convex-polygon hypotheses (strictly ordered prevertices and exponents in
-`(-1, 0)`), every other finite vertex lies strictly above that line.  The bounded side vectors have
-arguments strictly increasing in `(-2π, 0)`, so the heights of the vertices first increase and then
-decrease; since the first and last vertices have equal heights, all intermediate heights are
+$`(-1, 0)`), every other finite vertex lies strictly above that line. The bounded side vectors have
+arguments strictly increasing in $`(-2\pi, 0)`, so the heights of the vertices first increase and
+then decrease; since the first and last vertices have equal heights, all intermediate heights are
 larger.
 
 Consequently a bounded side meets the closing line at most in an endpoint shared with the closing
@@ -34,16 +40,16 @@ polygon.
 
 ## Main results
 
-* `TauCeti.im_schwarzChristoffelVertex_zero_lt` -- every finite vertex other than the first and
-  the last lies strictly above the closing line.
-* `TauCeti.disjoint_schwarzChristoffelPolygon_edgeSet_last_prevertex` and
-  `TauCeti.disjoint_schwarzChristoffelPolygon_edgeSet_last` -- bounded sides are disjoint from the
-  nonadjacent closing sides.
+* {forward}`TauCeti.im_schwarzChristoffelVertex_zero_lt` -- every finite vertex other than the first
+  and the last lies strictly above the closing line.
+* {forward}`TauCeti.disjoint_schwarzChristoffelPolygon_edgeSet_last_prevertex` and
+  {forward}`TauCeti.disjoint_schwarzChristoffelPolygon_edgeSet_last` -- bounded sides are disjoint
+  from the nonadjacent closing sides.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -72,7 +78,7 @@ theorem schwarzChristoffelVertex_last_lt_vertexAtInfinity_lt_vertex_zero
   rw [schwarzChristoffelBoundary_apply_prevertex a e z₀ _ (hfinite _)] at hr hl
   exact ⟨hr, hl⟩
 
-/-- **The vertex at infinity lies on the closing line.** Its imaginary part equals that of the
+/-- *The vertex at infinity lies on the closing line.* Its imaginary part equals that of the
 first finite vertex. -/
 @[simp]
 theorem im_schwarzChristoffelVertexAtInfinity_eq_im_zero
@@ -84,7 +90,7 @@ theorem im_schwarzChristoffelVertexAtInfinity_eq_im_zero
     (schwarzChristoffelVertex_last_lt_vertexAtInfinity_lt_vertex_zero a e z₀ ha
       (fun k ↦ (he k).1) hsum).2).2
 
-/-- **The first and last finite vertices lie on the same closing line.** Their imaginary parts
+/-- *The first and last finite vertices lie on the same closing line.* Their imaginary parts
 agree. -/
 @[simp]
 theorem im_schwarzChristoffelVertex_last_eq_im_zero
@@ -120,8 +126,8 @@ private lemma exists_im_schwarzChristoffelVertex_succ_sub (a e : Fin (n + 1) →
     rw [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul,
       add_zero, Complex.exp_ofReal_mul_I_im]
 
-/-- **The finite vertices lie above the closing line.**  For strictly ordered prevertices with
-exponents in `(-1, 0)` summing to `-2`, every finite Schwarz--Christoffel vertex other than the
+/-- *The finite vertices lie above the closing line.*  For strictly ordered prevertices with
+exponents in $`(-1, 0)` summing to $`-2`, every finite Schwarz--Christoffel vertex other than the
 first and the last lies strictly above the horizontal line through the first vertex, which also
 contains the last vertex and the vertex at infinity. -/
 theorem im_schwarzChristoffelVertex_zero_lt (a e : Fin (n + 1) → ℝ) (z₀ : UpperHalfPlane)
@@ -170,7 +176,7 @@ theorem im_schwarzChristoffelVertex_zero_lt (a e : Fin (n + 1) → ℝ) (z₀ : 
     exact height_lt_of_monotone_turning_of_neg_pi_lt W θ hθmono hθlast hkn' (not_le.1 hθk) hstep
       hWn
 
-/-- **Every finite Schwarz--Christoffel vertex lies on or above the closing line.** The line is
+/-- *Every finite Schwarz--Christoffel vertex lies on or above the closing line.* The line is
 identified by the imaginary part of the first finite vertex. -/
 @[grind .]
 theorem im_schwarzChristoffelVertex_zero_le (a e : Fin (n + 1) → ℝ) (z₀ : UpperHalfPlane)
@@ -183,8 +189,8 @@ theorem im_schwarzChristoffelVertex_zero_le (a e : Fin (n + 1) → ℝ) (z₀ : 
   · exact (im_schwarzChristoffelVertex_last_eq_im_zero a e z₀ ha he hsum).ge
   · exact (im_schwarzChristoffelVertex_zero_lt a e z₀ ha he hsum hk₀ hkn).le
 
-/-- A point of a bounded side lying no higher than the closing line is the endpoint `V k` of that
-side, provided the other endpoint `V k'` is neither the first nor the last vertex. -/
+/-- A point of a bounded side lying no higher than the closing line is the endpoint $`V(k)` of that
+side, provided the other endpoint $`V(k')` is neither the first nor the last vertex. -/
 private lemma eq_of_mem_segment_schwarzChristoffelVertex_of_im_le (a e : Fin (n + 1) → ℝ)
     (z₀ : UpperHalfPlane) (ha : StrictMono a) (he : ∀ k, e k ∈ Ioo (-1 : ℝ) 0)
     (hsum : ∑ k, e k = -2) (k : Fin (n + 1)) {k' : Fin (n + 1)} (hk₀ : k' ≠ 0)
@@ -196,10 +202,10 @@ private lemma eq_of_mem_segment_schwarzChristoffelVertex_of_im_le (a e : Fin (n 
   have hk' := im_schwarzChristoffelVertex_zero_lt a e z₀ ha he hsum hk₀ hkn
   exact eq_left_of_mem_segment_of_im_le_of_lt hk hk' hz hzh
 
-/-- **A bounded side misses the nonadjacent right-hand closing side.**  Under the classical
-convex-polygon hypotheses, the bounded side from vertex `i` to vertex `i + 1`, where `i + 1` is not
-the last finite vertex, is disjoint from the polygon side joining the last finite vertex to the
-vertex at infinity. -/
+/-- *A bounded side misses the nonadjacent right-hand closing side.* Under the classical
+convex-polygon hypotheses, the bounded side from vertex {lean}`i` to vertex $`i + 1`, where $`i + 1`
+is not the last finite vertex, is disjoint from the polygon side joining the last finite vertex to
+the vertex at infinity. -/
 theorem disjoint_schwarzChristoffelPolygon_edgeSet_last_prevertex (a e : Fin (n + 1) → ℝ)
     (z₀ : UpperHalfPlane) (ha : StrictMono a) (he : ∀ k, e k ∈ Ioo (-1 : ℝ) 0)
     (hsum : ∑ k, e k = -2) (i : Fin n) (hi : i.val + 1 < n) :
@@ -228,10 +234,10 @@ theorem disjoint_schwarzChristoffelPolygon_edgeSet_last_prevertex (a e : Fin (n 
     rw [← hzeq, hzim] at hlt
     exact hlt.false
 
-/-- **A bounded side misses the nonadjacent left-hand closing side.**  Under the classical
-convex-polygon hypotheses, the bounded side from vertex `i` to vertex `i + 1`, where `i` is not the
-first finite vertex, is disjoint from the polygon side joining the vertex at infinity to the first
-finite vertex. -/
+/-- *A bounded side misses the nonadjacent left-hand closing side.* Under the classical
+convex-polygon hypotheses, the bounded side from vertex {lean}`i` to vertex $`i + 1`, where
+{lean}`i` is not the first finite vertex, is disjoint from the polygon side joining the vertex at
+infinity to the first finite vertex. -/
 theorem disjoint_schwarzChristoffelPolygon_edgeSet_last (a e : Fin (n + 1) → ℝ)
     (z₀ : UpperHalfPlane) (ha : StrictMono a) (he : ∀ k, e k ∈ Ioo (-1 : ℝ) 0)
     (hsum : ∑ k, e k = -2) (i : Fin n) (hi : 0 < i.val) :
@@ -359,8 +365,9 @@ lemma schwarzChristoffelVertex_zero_sub_vertexAtInfinity_eq_norm
   Complex.eq_coe_norm_of_nonneg <| sub_nonneg.mpr
     (schwarzChristoffelVertex_last_lt_vertexAtInfinity_lt_vertex_zero a e z₀ ha he hsum).2.le
 
-/-- Both pieces incident to infinity point along the positive real axis when the total exponent
-is `-2`, so their sum, rotated by `-θ` with `θ ∈ (-π, 0)`, has strictly positive height. -/
+/-- Both pieces incident to infinity point along the positive real axis when the total exponent is
+$`-2`, so their sum, rotated by $`-\theta` with $`\theta \in (-\pi, 0)`, has strictly positive
+height. -/
 lemma im_exp_neg_mul_schwarzChristoffelVertex_zero_sub_last_pos
     (a e : Fin (n + 1) → ℝ) (z₀ : UpperHalfPlane) (ha : StrictMono a) (he : ∀ k, -1 < e k)
     (hsum : ∑ k, e k = -2) (θ : ℝ) (hθ₀ : θ < 0) (hθπ : -Real.pi < θ) :

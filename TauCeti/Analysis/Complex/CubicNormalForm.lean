@@ -35,87 +35,111 @@ import TauCeti.Analysis.Calculus.JointImplicitFunction
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import TauCeti.Analysis.Complex.HolomorphicFunctions.DiscAlgebra
 import TauCeti.Analysis.Complex.LocalNormalForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The holomorphic Chester-Friedman-Ursell cubic normal form
 
-Let `p(α, t)` be a holomorphic function on `E × ℂ` (with `E` a finite-dimensional complex normed
-space) near `(α₀, t₀)` at which two critical points in `t` coalesce: `∂p/∂t = ∂²p/∂t² = 0` and
-`∂³p/∂t³ ≠ 0` at `(α₀, t₀)`. The theorem of Chester, Friedman and Ursell (proved holomorphically in
-several variables by Levinson) provides a parameter-dependent biholomorphic change of the
-integration variable `t ↦ w(α, t)` near `(α₀, t₀)` together with holomorphic coefficient functions
-`ζ(α)` and `η(α)` near `α₀` such that `ζ(α₀) = 0`, `η(α₀) = p(α₀, t₀)`, `w(α₀, t₀) = 0`,
-`∂w/∂t (α₀, t₀) ≠ 0`, and locally `p(α, t) = w(α, t) ^ 3 / 3 - ζ(α) * w(α, t) + η(α)`.
+Let $`p(\alpha, t)` be a holomorphic function on $`E \times \mathbb{C}` (with $`E` a
+finite-dimensional complex normed space) near $`(\alpha_0, t_0)` at which two critical points in
+$`t` coalesce: $`\partial p/\partial t = \partial^2 p/\partial t^2 = 0` and
+$`\partial^3 p/\partial t^3 \ne 0` at $`(\alpha_0, t_0)`. The theorem of Chester, Friedman and
+Ursell (proved holomorphically in several variables by Levinson) provides a parameter-dependent
+biholomorphic change of the integration variable $`t \mapsto w(\alpha, t)` near $`(\alpha_0, t_0)`
+together with holomorphic coefficient functions $`\zeta(\alpha)` and $`\eta(\alpha)` near
+$`\alpha_0` such that $`\zeta(\alpha_0) = 0`, $`\eta(\alpha_0) = p(\alpha_0, t_0)`,
+$`w(\alpha_0, t_0) = 0`, $`\partial w/\partial t (\alpha_0, t_0) \ne 0`, and locally
+$`p(\alpha, t) = w(\alpha, t)^3 / 3 - \zeta(\alpha) \cdot w(\alpha, t) + \eta(\alpha)`.
 
 This reduction is the geometric heart of uniform Airy asymptotic approximations for contour
-integrals with two coalescing saddle points: for an amplitude `q(α, t)` holomorphic near
-`(α₀, t₀)`, on the portion of a contour inside the local chart, the substitution `u = w(α, t)` with
-local inverse `t = T(α, u)` (see `AnalyticAt.exists_analyticAt_mul_deriv_eq` in
-`TauCeti.Analysis.Calculus.JointImplicitFunction`) transforms an oscillatory integral
-`∫ exp(-z p(α, t)) q(α, t) dt` into
-`exp(-z η(α)) ∫ exp(-z (u ^ 3 / 3 - ζ(α) u)) f(α, u) du` over the image contour, with holomorphic
-transformed amplitude `f(α, u) = q(α, T(α, u)) ∂T/∂u (α, u)`, and the critical points
-`∂p/∂t = 0` near `(α₀, t₀)` map bijectively to the full root set `{u | u ^ 2 = ζ(α)}` (over `ℂ`,
-two distinct roots when `ζ(α) ≠ 0` and one root when `ζ(α) = 0`).
+integrals with two coalescing saddle points: for an amplitude $`q(\alpha, t)` holomorphic near
+$`(\alpha_0, t_0)`, on the portion of a contour inside the local chart, the substitution
+$`u = w(\alpha, t)` with local inverse $`t = T(\alpha, u)` (see
+{name}`AnalyticAt.exists_analyticAt_mul_deriv_eq` in
+{module}`TauCeti.Analysis.Calculus.JointImplicitFunction`) transforms an oscillatory integral
+$`\int \exp(-z p(\alpha, t)) q(\alpha, t) \, dt` into
+$`\exp(-z \eta(\alpha)) \int \exp(-z (u^3 / 3 - \zeta(\alpha) u)) f(\alpha, u) \, du` over the image
+contour, with holomorphic transformed amplitude
+$`f(\alpha, u) = q(\alpha, T(\alpha, u)) \partial T/\partial u (\alpha, u)`, and the critical points
+$`\partial p/\partial t = 0` near $`(\alpha_0, t_0)` map bijectively to the full root set
+$`\{u \mid u^2 = \zeta(\alpha)\}` (over $`\mathbb{C}`, two distinct roots when
+$`\zeta(\alpha) \ne 0` and one root when $`\zeta(\alpha) = 0`).
 
-The existence of the cubic normal form requires only `∂p/∂t = ∂²p/∂t² = 0` and `∂³p/∂t³ ≠ 0`. For
-a general normed parameter space `E` over any nontrivially normed field `𝕜` of characteristic
-`≠ 3`, given `p(α, t) = w(α, t) ^ 3 / 3 - ζ(α) * w(α, t) + η(α)` near `(α₀, t₀)` with
-`ζ(α₀) = 0`, `w(α₀, t₀) = 0`, `∂w/∂t (α₀, t₀) ≠ 0`, `t ↦ w(α, t)` differentiable at `t₀` for `α`
-near `α₀`, `α ↦ w(α, t₀)` differentiable at `α₀`, and `α ↦ ∂w/∂t (α, t₀)` continuous at `α₀`,
-the totalized Fréchet derivatives satisfy
-`fderiv 𝕜 (fun α => ∂p/∂t (α, t₀)) α₀ = -(∂w/∂t (α₀, t₀)) • fderiv 𝕜 ζ α₀`
-(`TauCeti.CubicNormalForm.fderiv_deriv_eq_neg_deriv_smul_fderiv`), with no differentiability or
-continuity hypothesis on `ζ`; hence `fderiv 𝕜 ζ α₀ ≠ 0` is equivalent to
-`fderiv 𝕜 (fun α => ∂p/∂t (α, t₀)) α₀ ≠ 0`
-(`TauCeti.CubicNormalForm.fderiv_ne_zero_iff_fderiv_deriv_ne_zero`). In one parameter dimension,
-this specializes to the totalized derivative equality
-`∂²p/∂α∂t (α₀, t₀) = -ζ'(α₀) * ∂w/∂t (α₀, t₀)` and the equivalence
-`ζ'(α₀) ≠ 0 ↔ ∂²p/∂α∂t (α₀, t₀) ≠ 0`
-(`TauCeti.CubicNormalForm.deriv_ne_zero_iff_deriv_deriv_ne_zero`). In the one-parameter holomorphic
-setting over `ℂ`, this condition governs whether `ζ` is a local coordinate in `α` so that the
-critical points coalesce at the generic square-root rate `√(α - α₀)`.
+The existence of the cubic normal form requires only
+$`\partial p/\partial t = \partial^2 p/\partial t^2 = 0` and $`\partial^3 p/\partial t^3 \ne 0`. For
+a general normed parameter space $`E` over any nontrivially normed field $`\mathbb{k}` of
+characteristic $`\ne 3`, given
+$`p(\alpha, t) = w(\alpha, t)^3 / 3 - \zeta(\alpha) \cdot w(\alpha, t) + \eta(\alpha)` near
+$`(\alpha_0, t_0)` with $`\zeta(\alpha_0) = 0`, $`w(\alpha_0, t_0) = 0`,
+$`\partial w/\partial t (\alpha_0, t_0) \ne 0`, $`t \mapsto w(\alpha, t)` differentiable at $`t_0`
+for $`\alpha` near $`\alpha_0`, $`\alpha \mapsto w(\alpha, t_0)` differentiable at $`\alpha_0`, and
+$`\alpha \mapsto \partial w/\partial t (\alpha, t_0)` continuous at $`\alpha_0`, the totalized
+Fréchet derivatives satisfy
+$`\operatorname{fderiv}(\mathbb{k}, \alpha \mapsto \partial p/\partial t (\alpha, t_0), \alpha_0) = -(\partial w/\partial t (\alpha_0, t_0)) \cdot \operatorname{fderiv}(\mathbb{k}, \zeta, \alpha_0)`
+({forward}`TauCeti.CubicNormalForm.fderiv_deriv_eq_neg_deriv_smul_fderiv`), with no
+differentiability or continuity hypothesis on $`\zeta`; hence
+$`\operatorname{fderiv}(\mathbb{k}, \zeta, \alpha_0) \ne 0` is equivalent to
+$`\operatorname{fderiv}(\mathbb{k}, \alpha \mapsto \partial p/\partial t (\alpha, t_0), \alpha_0) \ne 0`
+({forward}`TauCeti.CubicNormalForm.fderiv_ne_zero_iff_fderiv_deriv_ne_zero`). In one parameter
+dimension, this specializes to the totalized derivative equality
+$`\partial^2 p/\partial \alpha \partial t (\alpha_0, t_0) = -\zeta'(\alpha_0) \cdot \partial w/\partial t (\alpha_0, t_0)`
+and the equivalence
+$`\zeta'(\alpha_0) \ne 0 \leftrightarrow \partial^2 p/\partial \alpha \partial t (\alpha_0, t_0) \ne 0`
+({forward}`TauCeti.CubicNormalForm.deriv_ne_zero_iff_deriv_deriv_ne_zero`). In the one-parameter
+holomorphic setting over $`\mathbb{C}`, this condition governs whether $`\zeta` is a local
+coordinate in $`\alpha` so that the critical points coalesce at the generic square-root rate
+$`\sqrt{\alpha - \alpha_0}`.
 
 ## Main results
 
-* `AnalyticAt.exists_deriv_eq_add_sq_mul`: local inflection curve `τ(α)` with
-  `∂²p/∂t² (α, τ(α)) = 0` and quadratic remainder `∂p/∂t (α, τ(α) + s) = c(α) + s ^ 2 * U(α, s)`.
-* `AnalyticAt.exists_cubic_normal_form`, `TauCeti.exists_cubic_normal_form`: the holomorphic
-  Chester-Friedman-Ursell cubic normal form `p(α, t) = w(α, t) ^ 3 / 3 - ζ(α) * w(α, t) + η(α)`
-  for an arbitrary finite-dimensional complex parameter space `E`.
-* `TauCeti.add_pow_three_div_three_sub_mul_add`, `TauCeti.exists_translated_cubic_normal_form`:
-  equivalence with the translated cubic normal form `u ^ 3 / 3 + a(α) u ^ 2 + b(α) u + c(α)`.
-* `TauCeti.CubicNormalForm.hasDerivAt_sq_sub_mul`,
-  `TauCeti.CubicNormalForm.deriv_eq_sq_sub_mul_deriv`,
-  `TauCeti.CubicNormalForm.deriv_eq_zero_iff_sq_eq`,
-  `TauCeti.CubicNormalForm.eventuallyEq_deriv_sq_sub_mul_deriv`,
-  `TauCeti.CubicNormalForm.eventually_deriv_eq_zero_iff_sq_eq`,
-  `TauCeti.CubicNormalForm.exists_bijOn_deriv_eq_zero_sq_eq`,
-  `TauCeti.CubicNormalForm.exists_bijOn_deriv_eq_zero_sq_eq_of_eq_zero`: derivative factorization
-  `∂p/∂t = (w ^ 2 - ζ) ∂w/∂t`, critical-point correspondence
-  `∂p/∂t (α, t) = 0 ↔ w(α, t) ^ 2 = ζ(α)`, and local bijection between the critical and root
-  loci (including onto the full set of square roots near a centered point).
-* `TauCeti.CubicNormalForm.hasDerivAt_deriv_deriv_two_mul_deriv_pow_three`,
-  `TauCeti.CubicNormalForm.deriv_deriv_deriv_eq_two_mul_deriv_pow_three`,
-  `TauCeti.CubicNormalForm.hasFDerivAt_deriv_neg_deriv_smul`,
-  `TauCeti.CubicNormalForm.fderiv_deriv_eq_neg_deriv_smul_fderiv`,
-  `TauCeti.CubicNormalForm.fderiv_ne_zero_iff_fderiv_deriv_ne_zero`,
-  `TauCeti.CubicNormalForm.hasDerivAt_deriv_neg_mul_deriv`,
-  `TauCeti.CubicNormalForm.deriv_deriv_eq_neg_deriv_mul_deriv`,
-  `TauCeti.CubicNormalForm.deriv_ne_zero_iff_deriv_deriv_ne_zero`: jet identities
-  `∂³p/∂t³ = 2 (∂w/∂t) ^ 3` (under `C²` regularity over any normed field of characteristic `≠ 3`)
-  and `D_α(∂p/∂t) = -(∂w/∂t) • Dζ` (and its 1D specialization `∂²p/∂α∂t = -ζ'(α₀) ∂w/∂t`),
+* {forward}`AnalyticAt.exists_deriv_eq_add_sq_mul`: local inflection curve $`\tau(\alpha)` with
+  $`\partial^2 p/\partial t^2 (\alpha, \tau(\alpha)) = 0` and quadratic remainder
+  $`\partial p/\partial t(\alpha, \tau(\alpha) + s) = c(\alpha) + s^2 \cdot U(\alpha, s)`.
+* {forward}`AnalyticAt.exists_cubic_normal_form`, {forward}`TauCeti.exists_cubic_normal_form`: the
+  holomorphic Chester-Friedman-Ursell cubic normal form
+  $`p(\alpha, t) = w(\alpha, t)^3 / 3 - \zeta(\alpha) \cdot w(\alpha, t) + \eta(\alpha)` for an
+  arbitrary finite-dimensional complex parameter space $`E`.
+* {forward}`TauCeti.add_pow_three_div_three_sub_mul_add`,
+  {forward}`TauCeti.exists_translated_cubic_normal_form`: equivalence with the translated cubic
+  normal form $`u^3 / 3 + a(\alpha) u^2 + b(\alpha) u + c(\alpha)`.
+* {forward}`TauCeti.CubicNormalForm.hasDerivAt_sq_sub_mul`,
+  {forward}`TauCeti.CubicNormalForm.deriv_eq_sq_sub_mul_deriv`,
+  {forward}`TauCeti.CubicNormalForm.deriv_eq_zero_iff_sq_eq`,
+  {forward}`TauCeti.CubicNormalForm.eventuallyEq_deriv_sq_sub_mul_deriv`,
+  {forward}`TauCeti.CubicNormalForm.eventually_deriv_eq_zero_iff_sq_eq`,
+  {forward}`TauCeti.CubicNormalForm.exists_bijOn_deriv_eq_zero_sq_eq`,
+  {forward}`TauCeti.CubicNormalForm.exists_bijOn_deriv_eq_zero_sq_eq_of_eq_zero`: derivative
+  factorization $`\partial p/\partial t = (w^2 - \zeta) \partial w/\partial t`, critical-point
+  correspondence
+  $`\partial p/\partial t (\alpha, t) = 0 \leftrightarrow w(\alpha, t)^2 = \zeta(\alpha)`, and local
+  bijection between the critical and root loci (including onto the full set of square roots near a
+  centered point).
+* {forward}`TauCeti.CubicNormalForm.hasDerivAt_deriv_deriv_two_mul_deriv_pow_three`,
+  {forward}`TauCeti.CubicNormalForm.deriv_deriv_deriv_eq_two_mul_deriv_pow_three`,
+  {forward}`TauCeti.CubicNormalForm.hasFDerivAt_deriv_neg_deriv_smul`,
+  {forward}`TauCeti.CubicNormalForm.fderiv_deriv_eq_neg_deriv_smul_fderiv`,
+  {forward}`TauCeti.CubicNormalForm.fderiv_ne_zero_iff_fderiv_deriv_ne_zero`,
+  {forward}`TauCeti.CubicNormalForm.hasDerivAt_deriv_neg_mul_deriv`,
+  {forward}`TauCeti.CubicNormalForm.deriv_deriv_eq_neg_deriv_mul_deriv`,
+  {forward}`TauCeti.CubicNormalForm.deriv_ne_zero_iff_deriv_deriv_ne_zero`: jet identities
+  $`\partial^3 p/\partial t^3 = 2 (\partial w/\partial t)^3` (under $`C^2` regularity over any
+  normed field of characteristic $`\ne 3`) and
+  $`D_\alpha(\partial p/\partial t) = -(\partial w/\partial t) \cdot D\zeta` (and its 1D
+  specialization
+  $`\partial^2 p/\partial \alpha \partial t = -\zeta'(\alpha_0) \, \partial w/\partial t`),
   characterizing nondegenerate square-root coalescence.
 
 ## References
 
-* C. Chester, B. Friedman, F. Ursell, *An extension of the method of steepest descents*, Proc.
-  Cambridge Philos. Soc. **53** (1957), 599-611.
-* N. Levinson, *Transformation of an analytic function of several variables to a canonical form*,
-  Duke Math. J. **28** (1961), 345-353.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press (1974), Chapter 9, §12.
+* C. Chester, B. Friedman, F. Ursell, _An extension of the method of steepest descents_, Proc.
+  Cambridge Philos. Soc. *53* (1957), 599-611.
+* N. Levinson, _Transformation of an analytic function of several variables to a canonical form_,
+  Duke Math. J. *28* (1961), 345-353.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press (1974), Chapter 9, §12.
 * NIST Digital Library of Mathematical Functions, §2.4(v), equations (2.4.17)-(2.4.20),
-  <https://dlmf.nist.gov/2.4.v>.
+  {url}`https://dlmf.nist.gov/2.4.v`.
 -/
 
 public section
@@ -128,12 +152,17 @@ open TauCeti
 
 /-! ### Local inflection decomposition -/
 
-/-- **Local inflection curve and quadratic remainder of `∂p/∂t`.** Let `p : E × 𝕜 → 𝕜` (over
-`RCLike 𝕜`, with `E` a complete `𝕜`-normed space) be analytic at `(α₀, t₀)` with
-`∂²p/∂t² (α₀, t₀) = 0` and `∂³p/∂t³ (α₀, t₀) ≠ 0`. Then there exist analytic functions `τ` and `c`
-at `α₀` and `U` at `(α₀, 0)` such that `τ(α₀) = t₀`, `∂²p/∂t² (α, τ(α)) = 0` near `α₀`, and
-`∂p/∂t (α, τ(α) + s) = c(α) + s ^ 2 * U(α, s)` near `(α₀, 0)`, with `c(α₀) = ∂p/∂t (α₀, t₀)`,
-`fderiv 𝕜 c α₀ = fderiv 𝕜 (fun α => ∂p/∂t (α, t₀)) α₀`, and `U(α₀, 0) = ½ ∂³p/∂t³ (α₀, t₀)`. -/
+/-- *Local inflection curve and quadratic remainder of $`\partial p/\partial t`.* Let
+$`p : E \times \mathbb{k} \to \mathbb{k}` (over {lean}`RCLike 𝕜`, with {lean}`E` a complete
+{lean}`𝕜`-normed space) be analytic at $`(\alpha_0, t_0)` with
+$`\partial^2 p/\partial t^2 (\alpha_0, t_0) = 0` and
+$`\partial^3 p/\partial t^3 (\alpha_0, t_0) \ne 0`. Then there exist analytic functions $`\tau` and
+$`c` at {lean}`α₀` and $`U` at $`(\alpha_0, 0)` such that $`\tau(\alpha_0) = t_0`,
+$`\partial^2 p/\partial t^2 (\alpha, \tau(\alpha)) = 0` near {lean}`α₀`, and
+$`\partial p/\partial t(\alpha, \tau(\alpha) + s) = c(\alpha) + s^2 \cdot U(\alpha, s)` near
+$`(\alpha_0, 0)`, with $`c(\alpha_0) = \partial p/\partial t (\alpha_0, t_0)`,
+$`\operatorname{fderiv}(\mathbb{k}, c, \alpha_0) = \operatorname{fderiv}(\mathbb{k}, \alpha \mapsto \partial p/\partial t (\alpha, t_0), \alpha_0)`,
+and $`U(\alpha_0, 0) = \tfrac{1}{2} \partial^3 p/\partial t^3 (\alpha_0, t_0)`. -/
 theorem exists_deriv_eq_add_sq_mul {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] [CompleteSpace E] {p : E × 𝕜 → 𝕜} {α₀ : E} {t₀ : 𝕜}
     (hp : AnalyticAt 𝕜 p (α₀, t₀))
@@ -201,8 +230,9 @@ namespace TauCeti
 
 section DiscAlgebraOperator
 
-/-- Linearization `(δu, (δζ, δη)) ↦ z ^ 2 * δu - δζ * z + δη` of the cubic normal-form operator at
-`(DiscAlgebra.coord 0 R, (0, 0))`. -/
+/-- Linearization
+$`(\delta u, (\delta \zeta, \delta \eta)) \mapsto z^2 \cdot \delta u - \delta \zeta \cdot z + \delta \eta`
+of the cubic normal-form operator at {lean}`(DiscAlgebra.coord 0 R, (0, 0))`. -/
 private noncomputable def cubicLinearCLM (R : ℝ) :
     (discAlgebra 0 R × (ℂ × ℂ)) →L[ℂ] discAlgebra 0 R :=
   (ContinuousLinearMap.mul ℂ (discAlgebra 0 R) (DiscAlgebra.coord 0 R ^ 2)).comp (.fst ℂ _ _) -
@@ -254,8 +284,8 @@ private noncomputable def cubicLinearEquiv {R : ℝ} (hR : 0 < R) :
       DiscAlgebra.coord_sub_algebraMap_mul_dslope_add h0 u₁,
       DiscAlgebra.coord_sub_algebraMap_mul_dslope_add h0 u]
 
-/-- The nonlinear cubic normal-form operator `(u, (ζ, η)) ↦ u ^ 3 / 3 - ζ u + η` on
-`discAlgebra 0 R`. -/
+/-- The nonlinear cubic normal-form operator $`(u, (\zeta, \eta)) \mapsto u^3 / 3 - \zeta u + \eta`
+on {lean}`discAlgebra 0 R`. -/
 private noncomputable def cubicMap (R : ℝ) (x : discAlgebra 0 R × (ℂ × ℂ)) : discAlgebra 0 R :=
   (3⁻¹ : ℂ) • x.1 ^ 3 - x.2.1 • x.1 + algebraMapCLM ℂ (discAlgebra 0 R) x.2.2
 
@@ -302,8 +332,9 @@ private theorem hasFDerivAt_cubicMap (R : ℝ) :
   rw [cubicLinearCLM_apply_coe, add_apply, sub_apply, add_apply]
   simp [x₀, ← Nat.cast_smul_eq_nsmul ℂ]
 
-/-- Choose radii `δ, R > 0` so that `F` is jointly analytic on `ball 0 δ ×ˢ closedBall 0 R` and
-`F(0, s) = s ^ 3 / 3` on `closedBall 0 R`. -/
+/-- Choose radii $`\delta, R > 0` so that {lean}`F` is jointly analytic on
+{forward_lean}`ball 0 δ ×ˢ closedBall 0 R` and $`F(0, s) = s^3 / 3` on
+{forward_lean}`closedBall 0 R`. -/
 private theorem exists_analyticAt_ball_closedBall {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {F : E × ℂ → ℂ} (hF : AnalyticAt ℂ F (0, 0))
     (hF0 : ∀ᶠ s in 𝓝 (0 : ℂ), F (0, s) = s ^ 3 / 3) :
@@ -321,8 +352,9 @@ private theorem exists_analyticAt_ball_closedBall {E : Type*} [NormedAddCommGrou
     exact max_lt ((mem_ball.1 hβ).trans hR_lt_r₁) ((mem_closedBall.1 hs).trans_lt hR_lt_r₁)
   · exact mem_ball.2 ((mem_closedBall.1 hs).trans_lt hR_lt_r₂)
 
-/-- Local right inverse of `cubicMap R` sending `β` near `0` to `(W(β, ·), (ζ₀(β), η₀(β)))`
-solving `cubicMap R (Φ β) = F(β, ·)` on `closedBall 0 R`. -/
+/-- Local right inverse of {lean}`cubicMap R` sending $`\beta` near $`0` to
+$`(W(\beta, \cdot), (\zeta_0(\beta), \eta_0(\beta)))` solving
+$`\operatorname{cubicMap}(R, \Phi(\beta)) = F(\beta, \cdot)` on {lean}`closedBall 0 R`. -/
 private theorem exists_analyticAt_cubicMap_eq {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [FiniteDimensional ℂ E] {F : E × ℂ → ℂ} {δ R : ℝ}
     (hδ : 0 < δ) (hR : 0 < R)
@@ -357,7 +389,7 @@ private theorem exists_analyticAt_cubicMap_eq {E : Type*} [NormedAddCommGroup E]
     have hright : cubicMap R (Φ β) = slice β := by simpa [Φ, hΘ] using Θ.right_inv hβ_tgt
     rw [hright, hslice_apply hβ_δ s]
 
-/-- Normalized cubic normal-form existence when `F(0, s) = s ^ 3 / 3` near `s = 0`. -/
+/-- Normalized cubic normal-form existence when $`F(0, s) = s^3 / 3` near $`s = 0`. -/
 private theorem exists_cubic_normal_form_of_normalized {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [FiniteDimensional ℂ E] {F : E × ℂ → ℂ} (hF : AnalyticAt ℂ F (0, 0))
     (hF0 : ∀ᶠ s in 𝓝 (0 : ℂ), F (0, s) = s ^ 3 / 3) :
@@ -395,8 +427,8 @@ end DiscAlgebraOperator
 
 /-! ### The holomorphic cubic normal form -/
 
-/-- Local coordinate `e` in `t` at `t₀` normalizing the slice `p(α₀, t) - p(α₀, t₀)` to
-`s ^ 3 / 3`. -/
+/-- Local coordinate $`e` in $`t` at {lean}`t₀` normalizing the slice
+$`p(\alpha_0, t) - p(\alpha_0, t_0)` to $`s^3 / 3`. -/
 private theorem exists_slice_cubic_coord {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {p : E × ℂ → ℂ} {α₀ : E} {t₀ : ℂ} (hp : AnalyticAt ℂ p (α₀, t₀))
     (h₁ : deriv (fun t => p (α₀, t)) t₀ = 0)
@@ -451,12 +483,16 @@ namespace AnalyticAt
 
 open TauCeti
 
-/-- **The analytic Chester-Friedman-Ursell cubic normal form.** If `p : E × ℂ → ℂ` (with `E` a
-finite-dimensional complex normed space) is analytic at `(α₀, t₀)` with `∂p/∂t (α₀, t₀) = 0`,
-`∂²p/∂t² (α₀, t₀) = 0`, and `∂³p/∂t³ (α₀, t₀) ≠ 0`, then there exist functions `ζ` and `η`
-analytic at `α₀` and `w` analytic at `(α₀, t₀)` with `ζ(α₀) = 0`, `η(α₀) = p(α₀, t₀)`,
-`w(α₀, t₀) = 0`, `∂w/∂t (α₀, t₀) ≠ 0`, and `p(α, t) = w(α, t) ^ 3 / 3 - ζ(α) * w(α, t) + η(α)`
-near `(α₀, t₀)`. -/
+/-- *The analytic Chester-Friedman-Ursell cubic normal form.* If
+$`p : E \times \mathbb{C} \to \mathbb{C}` (with {lean}`E` a finite-dimensional complex normed space)
+is analytic at $`(\alpha_0, t_0)` with $`\partial p/\partial t (\alpha_0, t_0) = 0`,
+$`\partial^2 p/\partial t^2 (\alpha_0, t_0) = 0`, and
+$`\partial^3 p/\partial t^3 (\alpha_0, t_0) \ne 0`, then there exist functions $`\zeta` and $`\eta`
+analytic at {lean}`α₀` and $`w` analytic at $`(\alpha_0, t_0)` with $`\zeta(\alpha_0) = 0`,
+$`\eta(\alpha_0) = p(\alpha_0, t_0)`, $`w(\alpha_0, t_0) = 0`,
+$`\partial w/\partial t (\alpha_0, t_0) \ne 0`, and
+$`p(\alpha, t) = w(\alpha, t)^3 / 3 - \zeta(\alpha) \cdot w(\alpha, t) + \eta(\alpha)` near
+$`(\alpha_0, t_0)`. -/
 theorem exists_cubic_normal_form {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [FiniteDimensional ℂ E] {p : E × ℂ → ℂ} {α₀ : E} {t₀ : ℂ} (hp : AnalyticAt ℂ p (α₀, t₀))
     (h₁ : deriv (fun t => p (α₀, t)) t₀ = 0)
@@ -512,12 +548,16 @@ end AnalyticAt
 
 namespace TauCeti
 
-/-- **The Chester-Friedman-Ursell holomorphic cubic normal form** (DLMF 2.4.18). Let `p : E × ℂ → ℂ`
-(with `E` a finite-dimensional complex normed space) be complex differentiable on a neighbourhood
-`U` of `(α₀, t₀)` with `∂p/∂t (α₀, t₀) = 0`, `∂²p/∂t² (α₀, t₀) = 0`, and `∂³p/∂t³ (α₀, t₀) ≠ 0`.
-Then there exist `ζ` and `η` complex differentiable near `α₀` and `w` complex differentiable near
-`(α₀, t₀)` with `ζ(α₀) = 0`, `η(α₀) = p(α₀, t₀)`, `w(α₀, t₀) = 0`, `∂w/∂t (α₀, t₀) ≠ 0`, and
-`p(α, t) = w(α, t) ^ 3 / 3 - ζ(α) * w(α, t) + η(α)` near `(α₀, t₀)`. -/
+/-- *The Chester-Friedman-Ursell holomorphic cubic normal form* (DLMF 2.4.18). Let
+$`p : E \times \mathbb{C} \to \mathbb{C}` (with {lean}`E` a finite-dimensional complex normed space)
+be complex differentiable on a neighbourhood {lean}`U` of $`(\alpha_0, t_0)` with
+$`\partial p/\partial t (\alpha_0, t_0) = 0`, $`\partial^2 p/\partial t^2 (\alpha_0, t_0) = 0`, and
+$`\partial^3 p/\partial t^3 (\alpha_0, t_0) \ne 0`. Then there exist $`\zeta` and $`\eta` complex
+differentiable near {lean}`α₀` and $`w` complex differentiable near $`(\alpha_0, t_0)` with
+$`\zeta(\alpha_0) = 0`, $`\eta(\alpha_0) = p(\alpha_0, t_0)`, $`w(\alpha_0, t_0) = 0`,
+$`\partial w/\partial t (\alpha_0, t_0) \ne 0`, and
+$`p(\alpha, t) = w(\alpha, t)^3 / 3 - \zeta(\alpha) \cdot w(\alpha, t) + \eta(\alpha)` near
+$`(\alpha_0, t_0)`. -/
 theorem exists_cubic_normal_form {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [FiniteDimensional ℂ E] {p : E × ℂ → ℂ} {U : Set (E × ℂ)} {α₀ : E} {t₀ : ℂ}
     (hU : U ∈ 𝓝 (α₀, t₀)) (hp : DifferentiableOn ℂ p U)
@@ -538,9 +578,9 @@ theorem exists_cubic_normal_form {E : Type*} [NormedAddCommGroup E] [NormedSpace
   · filter_upwards [hw.eventually_analyticAt, hpq] with q hwq heq
     exact ⟨hwq.differentiableAt, heq⟩
 
-/-- Algebraic translation identity relating the depressed cubic `w ^ 3 / 3 - ζ * w + η` (with
-`w = u + a`) and DLMF's general cubic `u ^ 3 / 3 + a * u ^ 2 + b * u + c` (DLMF 2.4.18), over any
-field of characteristic `≠ 3`. -/
+/-- Algebraic translation identity relating the depressed cubic $`w^3 / 3 - \zeta \cdot w + \eta`
+(with $`w = u + a`) and DLMF's general cubic $`u^3 / 3 + a \cdot u^2 + b \cdot u + c` (DLMF 2.4.18),
+over any field of characteristic $`\ne 3`. -/
 theorem add_pow_three_div_three_sub_mul_add {K : Type*} [Field K] [NeZero (3 : K)]
     (u a b c : K) :
     (u + a) ^ 3 / 3 - (a ^ 2 - b) * (u + a) + (c - a * b + 2 * a ^ 3 / 3) =
@@ -549,9 +589,11 @@ theorem add_pow_three_div_three_sub_mul_add {K : Type*} [Field K] [NeZero (3 : K
   field_simp [h3]
   ring
 
-/-- **Translated cubic normal form** (DLMF 2.4.18). Given any holomorphic shift `a : E → ℂ` near
-`α₀` (with `E` finite-dimensional over `ℂ`), translating `w` by `-a(α)` writes `p(α, t)` in the
-form `u(α, t) ^ 3 / 3 + a(α) * u(α, t) ^ 2 + b(α) * u(α, t) + c(α)`. -/
+/-- *Translated cubic normal form* (DLMF 2.4.18). Given any holomorphic shift
+$`a : E \to \mathbb{C}` near {lean}`α₀` (with {lean}`E` finite-dimensional over $`\mathbb{C}`),
+translating $`w` by $`-a(\alpha)` writes $`p(\alpha, t)` in the form
+$`u(\alpha, t)^3 / 3 + a(\alpha) \cdot u(\alpha, t)^2 + b(\alpha) \cdot u(\alpha, t) + c(\alpha)`.
+-/
 theorem exists_translated_cubic_normal_form {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [FiniteDimensional ℂ E] {p : E × ℂ → ℂ} {U : Set (E × ℂ)} {a : E → ℂ}
     {α₀ : E} {t₀ : ℂ} (hU : U ∈ 𝓝 (α₀, t₀)) (hp : DifferentiableOn ℂ p U)
@@ -583,9 +625,9 @@ theorem exists_translated_cubic_normal_form {E : Type*} [NormedAddCommGroup E] [
 
 namespace CubicNormalForm
 
-/-- Differentiating `g(s) = u(s) ^ 3 / 3 - ζ * u(s) + c` at `t` gives
-`HasDerivAt g ((u(t) ^ 2 - ζ) * u') t` whenever `HasDerivAt u u' t`, over any nontrivially normed
-field of characteristic `≠ 3`. -/
+/-- Differentiating $`g(s) = u(s)^3 / 3 - \zeta \cdot u(s) + c` at {lean}`t` gives
+{lean}`HasDerivAt g ((u t ^ 2 - ζ) * u') t` whenever {lean}`HasDerivAt u u' t`, over any
+nontrivially normed field of characteristic $`\ne 3`. -/
 theorem hasDerivAt_sq_sub_mul {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NeZero (3 : 𝕜)]
     {g u : 𝕜 → 𝕜} {t u' ζ c : 𝕜} (hu : HasDerivAt u u' t)
     (hgu : ∀ᶠ s in 𝓝 t, g s = u s ^ 3 / 3 - ζ * u s + c) :
@@ -597,16 +639,16 @@ theorem hasDerivAt_sq_sub_mul {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NeZ
     push_cast; field_simp
   exact (hval ▸ hd).congr_of_eventuallyEq hgu
 
-/-- Differentiating `g(s) = u(s) ^ 3 / 3 - ζ * u(s) + c` at `t` factors `g'(t)` as
-`(u(t) ^ 2 - ζ) * u'(t)`, over any nontrivially normed field of characteristic `≠ 3`. -/
+/-- Differentiating $`g(s) = u(s)^3 / 3 - \zeta \cdot u(s) + c` at {lean}`t` factors $`g'(t)` as
+$`(u(t)^2 - \zeta) \cdot u'(t)`, over any nontrivially normed field of characteristic $`\ne 3`. -/
 theorem deriv_eq_sq_sub_mul_deriv {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NeZero (3 : 𝕜)]
     {g u : 𝕜 → 𝕜} {t ζ c : 𝕜} (hu : DifferentiableAt 𝕜 u t)
     (hgu : ∀ᶠ s in 𝓝 t, g s = u s ^ 3 / 3 - ζ * u s + c) :
     deriv g t = (u t ^ 2 - ζ) * deriv u t :=
   (hasDerivAt_sq_sub_mul hu.hasDerivAt hgu).deriv
 
-/-- At any point where `u'(t) ≠ 0` and `g(s) = u(s) ^ 3 / 3 - ζ * u(s) + c` near `t`, the
-critical-point equation `g'(t) = 0` is equivalent to `u(t) ^ 2 = ζ`. -/
+/-- At any point where $`u'(t) \ne 0` and $`g(s) = u(s)^3 / 3 - \zeta \cdot u(s) + c` near
+{lean}`t`, the critical-point equation $`g'(t) = 0` is equivalent to $`u(t)^2 = \zeta`. -/
 theorem deriv_eq_zero_iff_sq_eq {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NeZero (3 : 𝕜)]
     {g u : 𝕜 → 𝕜} {t ζ c : 𝕜} (hdu : deriv u t ≠ 0)
     (hgu : ∀ᶠ s in 𝓝 t, g s = u s ^ 3 / 3 - ζ * u s + c) :
@@ -625,10 +667,11 @@ private theorem eventuallyEq_deriv_sq_sub_mul_deriv_of_tendsto {X 𝕜 : Type*} 
   exact deriv_eq_sq_sub_mul_deriv hqw
     (by simpa using (Continuous.prodMk_right q.1).continuousAt.eventually hqp)
 
-/-- Near `(α₀, t₀)`, if `t ↦ w(α, t)` is slice-differentiable on a neighbourhood and
-`p(α, t) = w(α, t) ^ 3 / 3 - ζ(α) * w(α, t) + η(α)` near `(α₀, t₀)`, then
-`∂p/∂t (α, t) = (w(α, t) ^ 2 - ζ(α)) * ∂w/∂t (α, t)` near `(α₀, t₀)`, over any nontrivially
-normed field of characteristic `≠ 3`. -/
+/-- Near $`(\alpha_0, t_0)`, if $`t \mapsto w(\alpha, t)` is slice-differentiable on a neighbourhood
+and $`p(\alpha, t) = w(\alpha, t)^3 / 3 - \zeta(\alpha) \cdot w(\alpha, t) + \eta(\alpha)` near
+$`(\alpha_0, t_0)`, then
+$`\partial p/\partial t (\alpha, t) = (w(\alpha, t)^2 - \zeta(\alpha)) \cdot \partial w/\partial t (\alpha, t)`
+near $`(\alpha_0, t_0)`, over any nontrivially normed field of characteristic $`\ne 3`. -/
 theorem eventuallyEq_deriv_sq_sub_mul_deriv {X 𝕜 : Type*} [TopologicalSpace X]
     [NontriviallyNormedField 𝕜] [NeZero (3 : 𝕜)] {p w : X × 𝕜 → 𝕜} {ζ η : X → 𝕜}
     {α₀ : X} {t₀ : 𝕜}
@@ -638,9 +681,10 @@ theorem eventuallyEq_deriv_sq_sub_mul_deriv {X 𝕜 : Type*} [TopologicalSpace X
       fun q : X × 𝕜 => (w q ^ 2 - ζ q.1) * deriv (fun t => w (q.1, t)) q.2 :=
   eventuallyEq_deriv_sq_sub_mul_deriv_of_tendsto tendsto_id hw hpw
 
-/-- Near `(α₀, t₀)`, if `∂w/∂t (α, t) ≠ 0` on a neighbourhood of `(α₀, t₀)`, then critical points
-`∂p/∂t (α, t) = 0` of a cubic normal form `p = w ^ 3 / 3 - ζ * w + η` correspond to the square
-roots `w(α, t) ^ 2 = ζ(α)`. -/
+/-- Near $`(\alpha_0, t_0)`, if $`\partial w/\partial t (\alpha, t) \ne 0` on a neighbourhood of
+$`(\alpha_0, t_0)`, then critical points $`\partial p/\partial t (\alpha, t) = 0` of a cubic normal
+form $`p = w^3 / 3 - \zeta \cdot w + \eta` correspond to the square roots
+$`w(\alpha, t)^2 = \zeta(\alpha)`. -/
 theorem eventually_deriv_eq_zero_iff_sq_eq {X 𝕜 : Type*} [TopologicalSpace X]
     [NontriviallyNormedField 𝕜] [NeZero (3 : 𝕜)] {p w : X × 𝕜 → 𝕜} {ζ η : X → 𝕜}
     {α₀ : X} {t₀ : 𝕜}
@@ -651,13 +695,16 @@ theorem eventually_deriv_eq_zero_iff_sq_eq {X 𝕜 : Type*} [TopologicalSpace X]
     (hdw.mono fun _ => differentiableAt_of_deriv_ne_zero) hpw] with q hq_ne hqp
   rw [hqp, mul_eq_zero, or_iff_left hq_ne, sub_eq_zero]
 
-/-- **Local bijection between critical points and square roots.** Near `(α₀, t₀)` where `w` is
-analytic with `∂w/∂t (α₀, t₀) ≠ 0` and `p(α, t) = w(α, t) ^ 3 / 3 - ζ(α) * w(α, t) + η(α)`,
-there is an analytic local inverse `T` of `w` at `(α₀, w (α₀, t₀))` with `T (α₀, w (α₀, t₀)) = t₀`,
-together with neighbourhoods `U ∈ 𝓝 (α₀, t₀)` and `V ∈ 𝓝 (α₀, w (α₀, t₀))` on which
-`(α, t) ↦ (α, w (α, t))` and `(α, u) ↦ (α, T (α, u))` are mutually inverse (`Set.InvOn`) and
-restrict to a bijection (`Set.BijOn`) between the critical locus `{q ∈ U | ∂p/∂t q = 0}` and the
-root locus `{u ∈ V | u.2 ^ 2 = ζ u.1}`. -/
+/-- *Local bijection between critical points and square roots.* Near $`(\alpha_0, t_0)` where
+{lean}`w` is analytic with $`\partial w/\partial t (\alpha_0, t_0) \ne 0` and
+$`p(\alpha, t) = w(\alpha, t)^3 / 3 - \zeta(\alpha) \cdot w(\alpha, t) + \eta(\alpha)`, there is an
+analytic local inverse $`T` of {lean}`w` at {lean}`(α₀, w (α₀, t₀))` with
+$`T (\alpha_0, w (\alpha_0, t_0)) = t_0`, together with neighbourhoods
+$`U \in \mathcal{N} (\alpha_0, t_0)` and $`V \in \mathcal{N} (\alpha_0, w (\alpha_0, t_0))` on which
+$`(\alpha, t) \mapsto (\alpha, w (\alpha, t))` and $`(\alpha, u) \mapsto (\alpha, T (\alpha, u))`
+are mutually inverse ({name}`Set.InvOn`) and restrict to a bijection ({name}`Set.BijOn`) between the
+critical locus $`\{q \in U \mid \partial p/\partial t \, (q) = 0\}` and the root locus
+$`\{u \in V \mid u_2^2 = \zeta(u_1)\}`. -/
 theorem exists_bijOn_deriv_eq_zero_sq_eq {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
     [CompleteSpace 𝕜] [NeZero (3 : 𝕜)] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     [CompleteSpace E] {p w : E × 𝕜 → 𝕜} {ζ η : E → 𝕜} {α₀ : E} {t₀ : 𝕜}
@@ -690,12 +737,14 @@ theorem exists_bijOn_deriv_eq_zero_sq_eq {𝕜 E : Type*} [NontriviallyNormedFie
     df.jointImplicitFunctionOfProdDomain_apply_self hinv,
     hbij_UV.mapsTo, hV_maps, hinv_UV, hbij⟩
 
-/-- **Centered local bijection onto all square roots.** Under the hypotheses of
-`exists_bijOn_deriv_eq_zero_sq_eq`, if in addition `ζ` is continuous at `α₀`, `ζ α₀ = 0`, and
-`w (α₀, t₀) = 0`, then there exist neighbourhoods `A ∈ 𝓝 α₀` and `W ∈ 𝓝 t₀` such that for every
-`α ∈ A`, `t ↦ w (α, t)` and `u ↦ T (α, u)` are inverse (`Set.InvOn`) and `t ↦ w (α, t)`
-restricts to a bijection (`Set.BijOn`) between `{t ∈ W | ∂p/∂t (α, t) = 0}` and the full set
-`{u | u ^ 2 = ζ α}` of square roots of `ζ α`. -/
+/-- *Centered local bijection onto all square roots.* Under the hypotheses of
+{name}`exists_bijOn_deriv_eq_zero_sq_eq`, if in addition {lean}`ζ` is continuous at {lean}`α₀`,
+{lean}`ζ α₀ = 0`, and {lean}`w (α₀, t₀) = 0`, then there exist neighbourhoods
+$`A \in \mathcal{N} \alpha_0` and $`W \in \mathcal{N} t_0` such that for every $`\alpha \in A`,
+$`t \mapsto w (\alpha, t)` and $`u \mapsto T (\alpha, u)` are inverse ({name}`Set.InvOn`) and
+$`t \mapsto w (\alpha, t)` restricts to a bijection ({name}`Set.BijOn`) between
+$`\{t \in W \mid \partial p/\partial t (\alpha, t) = 0\}` and the full set
+$`\{u \mid u^2 = \zeta \alpha\}` of square roots of $`\zeta \alpha`. -/
 theorem exists_bijOn_deriv_eq_zero_sq_eq_of_eq_zero {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
     [CompleteSpace 𝕜] [NeZero (3 : 𝕜)] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     [CompleteSpace E] {p w : E × 𝕜 → 𝕜} {ζ η : E → 𝕜} {α₀ : E} {t₀ : 𝕜}
@@ -743,9 +792,10 @@ theorem exists_bijOn_deriv_eq_zero_sq_eq_of_eq_zero {𝕜 E : Type*} [Nontrivial
     ⟨huV₁.2.2, (hbij₂.mapsTo ⟨huV₁.1, hu⟩).2⟩
   exact ⟨hT_maps, hinv_W, (hinv_W.mono inter_subset_left Subset.rfl).bijOn hmaps₁ hmaps₂⟩
 
-/-- For a one-variable germ `g(t) = u(t) ^ 3 / 3 + c` with `u` twice continuously differentiable at
-`t₀` and `u(t₀) = 0`, `deriv (deriv g)` has derivative `2 * u'(t₀) ^ 3` at `t₀`, over any
-nontrivially normed field of characteristic `≠ 3`. -/
+/-- For a one-variable germ $`g(t) = u(t)^3 / 3 + c` with {lean}`u` twice continuously
+differentiable at {lean}`t₀` and $`u(t_0) = 0`, {lean}`deriv (deriv g)` has derivative
+$`2 \cdot u'(t_0)^3` at {lean}`t₀`, over any nontrivially normed field of characteristic $`\ne 3`.
+-/
 theorem hasDerivAt_deriv_deriv_two_mul_deriv_pow_three {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     [NeZero (3 : 𝕜)] {g u : 𝕜 → 𝕜} {t₀ c : 𝕜}
     (hu0 : u t₀ = 0) (hu : ContDiffAt 𝕜 2 u t₀)
@@ -786,9 +836,9 @@ theorem hasDerivAt_deriv_deriv_two_mul_deriv_pow_three {𝕜 : Type*} [Nontrivia
     simpa [hu0] using h
   simpa [add_zero] using (h_left.fun_add h_right).congr_of_eventuallyEq hd₂
 
-/-- For a one-variable germ `g(t) = u(t) ^ 3 / 3 + c` with `u` twice continuously differentiable at
-`t₀` and `u(t₀) = 0`, the third derivative of `g` at `t₀` is `2 * u'(t₀) ^ 3`, over any nontrivially
-normed field of characteristic `≠ 3`. -/
+/-- For a one-variable germ $`g(t) = u(t)^3 / 3 + c` with {lean}`u` twice continuously
+differentiable at {lean}`t₀` and $`u(t_0) = 0`, the third derivative of {lean}`g` at {lean}`t₀` is
+$`2 \cdot u'(t_0)^3`, over any nontrivially normed field of characteristic $`\ne 3`. -/
 theorem deriv_deriv_deriv_eq_two_mul_deriv_pow_three {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     [NeZero (3 : 𝕜)] {g u : 𝕜 → 𝕜} {t₀ c : 𝕜}
     (hu0 : u t₀ = 0) (hu : ContDiffAt 𝕜 2 u t₀)
@@ -796,8 +846,9 @@ theorem deriv_deriv_deriv_eq_two_mul_deriv_pow_three {𝕜 : Type*} [Nontriviall
     deriv (deriv (deriv g)) t₀ = 2 * deriv u t₀ ^ 3 :=
   (hasDerivAt_deriv_deriv_two_mul_deriv_pow_three hu0 hu hgu).deriv
 
-/-- Along `t = t₀`, `∂p/∂t (α, t₀)` agrees near `α₀` with
-`(w(α, t₀) ^ 2 - ζ(α)) * ∂w/∂t (α, t₀)`, for any parameter space `X`. -/
+/-- Along $`t = t_0`, $`\partial p/\partial t (\alpha, t_0)` agrees near {lean}`α₀` with
+$`(w(\alpha, t_0)^2 - \zeta(\alpha)) \cdot \partial w/\partial t (\alpha, t_0)`, for any parameter
+space {lean}`X`. -/
 private theorem eventuallyEq_deriv_snd_slice {X 𝕜 : Type*} [TopologicalSpace X]
     [NontriviallyNormedField 𝕜] [NeZero (3 : 𝕜)] {p w : X × 𝕜 → 𝕜} {ζ η : X → 𝕜}
     {α₀ : X} {t₀ : 𝕜}
@@ -809,13 +860,15 @@ private theorem eventuallyEq_deriv_snd_slice {X 𝕜 : Type*} [TopologicalSpace 
     (l := Filter.map (fun α => (α, t₀)) (𝓝 α₀))
     (Continuous.prodMk_left t₀).continuousAt.tendsto hw hpw
 
-/-- **Mixed-derivative `HasFDerivAt` identity for the cubic normal form.** For any cubic normal
-form `p(α, t) = w(α, t) ^ 3 / 3 - ζ(α) * w(α, t) + η(α)` with parameter space `E` over a
-nontrivially normed field `𝕜` of characteristic `≠ 3`, where `t ↦ w(α, t)` is differentiable at
-`t₀` for `α` near `α₀`, `α ↦ w(α, t₀)` is differentiable at `α₀`, `α ↦ ∂w/∂t (α, t₀)` is
-continuous at `α₀`, `ζ(α₀) = 0`, `w(α₀, t₀) = 0`, and `HasFDerivAt ζ ζ' α₀`, the slice
-`α ↦ ∂p/∂t (α, t₀)` is differentiable at `α₀` with Fréchet derivative
-`-(∂w/∂t (α₀, t₀)) • ζ'`. -/
+/-- *Mixed-derivative {name}`HasFDerivAt` identity for the cubic normal form.* For any cubic normal
+form $`p(\alpha, t) = w(\alpha, t)^3 / 3 - \zeta(\alpha) \cdot w(\alpha, t) + \eta(\alpha)` with
+parameter space {lean}`E` over a nontrivially normed field {lean}`𝕜` of characteristic $`\ne 3`,
+where $`t \mapsto w(\alpha, t)` is differentiable at {lean}`t₀` for $`\alpha` near {lean}`α₀`,
+$`\alpha \mapsto w(\alpha, t_0)` is differentiable at {lean}`α₀`,
+$`\alpha \mapsto \partial w/\partial t (\alpha, t_0)` is continuous at {lean}`α₀`,
+$`\zeta(\alpha_0) = 0`, $`w(\alpha_0, t_0) = 0`, and {lean}`HasFDerivAt ζ ζ' α₀`, the slice
+$`\alpha \mapsto \partial p/\partial t (\alpha, t_0)` is differentiable at {lean}`α₀` with Fréchet
+derivative $`-(\partial w/\partial t (\alpha_0, t_0)) \cdot \zeta'`. -/
 theorem hasFDerivAt_deriv_neg_deriv_smul {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
     [NeZero (3 : 𝕜)] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {p w : E × 𝕜 → 𝕜} {ζ η : E → 𝕜} {α₀ : E} {t₀ : 𝕜} {ζ' : E →L[𝕜] 𝕜}
@@ -838,10 +891,12 @@ theorem hasFDerivAt_deriv_neg_deriv_smul {𝕜 E : Type*} [NontriviallyNormedFie
     simp [mul_comm]
   exact hprod.congr_of_eventuallyEq (eventuallyEq_deriv_snd_slice hw hpw)
 
-/-- **Mixed-derivative `fderiv` identity for the cubic normal form.** Under the regularity
-hypotheses of `hasFDerivAt_deriv_neg_deriv_smul` with `∂w/∂t (α₀, t₀) ≠ 0`, one has
-`fderiv 𝕜 (fun α => ∂p/∂t (α, t₀)) α₀ = -(∂w/∂t (α₀, t₀)) • fderiv 𝕜 ζ α₀` as totalized `fderiv`
-values (requiring no differentiability or continuity hypothesis on `ζ`). -/
+/-- *Mixed-derivative {name}`fderiv` identity for the cubic normal form.* Under the regularity
+hypotheses of {name}`hasFDerivAt_deriv_neg_deriv_smul` with
+$`\partial w/\partial t (\alpha_0, t_0) \ne 0`, one has
+$`\operatorname{fderiv}(\mathbb{k}, \alpha \mapsto \partial p/\partial t (\alpha, t_0), \alpha_0) = -(\partial w/\partial t (\alpha_0, t_0)) \cdot \operatorname{fderiv}(\mathbb{k}, \zeta, \alpha_0)`
+as totalized {name}`fderiv` values (requiring no differentiability or continuity hypothesis on
+{lean}`ζ`). -/
 theorem fderiv_deriv_eq_neg_deriv_smul_fderiv {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
     [NeZero (3 : 𝕜)] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {p w : E × 𝕜 → 𝕜} {ζ η : E → 𝕜} {α₀ : E} {t₀ : 𝕜}
@@ -874,12 +929,16 @@ theorem fderiv_deriv_eq_neg_deriv_smul_fderiv {𝕜 E : Type*} [NontriviallyNorm
   ext x
   simp
 
-/-- **Multivariate nondegeneracy criterion.** In any cubic normal form
-`p(α, t) = w(α, t) ^ 3 / 3 - ζ(α) * w(α, t) + η(α)` over a normed space `E` and nontrivially
-normed field `𝕜` of characteristic `≠ 3`, where `t ↦ w(α, t)` is differentiable at `t₀` for `α`
-near `α₀`, `α ↦ w(α, t₀)` is differentiable at `α₀`, `α ↦ ∂w/∂t (α, t₀)` is continuous at `α₀`,
-`ζ(α₀) = 0`, `w(α₀, t₀) = 0`, and `∂w/∂t (α₀, t₀) ≠ 0`, one has `fderiv 𝕜 ζ α₀ ≠ 0` if and only
-if `fderiv 𝕜 (fun α => ∂p/∂t (α, t₀)) α₀ ≠ 0`. -/
+/-- *Multivariate nondegeneracy criterion.* In any cubic normal form
+$`p(\alpha, t) = w(\alpha, t)^3 / 3 - \zeta(\alpha) \cdot w(\alpha, t) + \eta(\alpha)` over a normed
+space {lean}`E` and nontrivially normed field {lean}`𝕜` of characteristic $`\ne 3`, where
+$`t \mapsto w(\alpha, t)` is differentiable at {lean}`t₀` for $`\alpha` near {lean}`α₀`,
+$`\alpha \mapsto w(\alpha, t_0)` is differentiable at {lean}`α₀`,
+$`\alpha \mapsto \partial w/\partial t (\alpha, t_0)` is continuous at {lean}`α₀`,
+$`\zeta(\alpha_0) = 0`, $`w(\alpha_0, t_0) = 0`, and $`\partial w/\partial t (\alpha_0, t_0) \ne 0`,
+one has {lean}`fderiv 𝕜 ζ α₀ ≠ 0` if and only if
+$`\operatorname{fderiv}(\mathbb{k}, \alpha \mapsto \partial p/\partial t (\alpha, t_0), \alpha_0) \ne 0`.
+-/
 theorem fderiv_ne_zero_iff_fderiv_deriv_ne_zero {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
     [NeZero (3 : 𝕜)] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {p w : E × 𝕜 → 𝕜} {ζ η : E → 𝕜} {α₀ : E} {t₀ : 𝕜}
@@ -895,10 +954,10 @@ theorem fderiv_ne_zero_iff_fderiv_deriv_ne_zero {𝕜 E : Type*} [NontriviallyNo
     simp [ContinuousLinearMap.ext_iff, hdw]
   exact h.not.symm
 
-/-- **Mixed-derivative `HasDerivAt` identity for the cubic normal form.** Specialization of
-`hasFDerivAt_deriv_neg_deriv_smul` to a one-dimensional parameter `E = 𝕜`: when
-`HasDerivAt ζ ζ' α₀`, the slice `α ↦ ∂p/∂t (α, t₀)` has derivative `-ζ' * ∂w/∂t (α₀, t₀)` at
-`α₀`. -/
+/-- *Mixed-derivative {name}`HasDerivAt` identity for the cubic normal form.* Specialization of
+{name}`hasFDerivAt_deriv_neg_deriv_smul` to a one-dimensional parameter $`E = \mathbb{k}`: when
+{lean}`HasDerivAt ζ ζ' α₀`, the slice $`\alpha \mapsto \partial p/\partial t (\alpha, t_0)` has
+derivative $`-\zeta' \cdot \partial w/\partial t(\alpha_0, t_0)` at {lean}`α₀`. -/
 theorem hasDerivAt_deriv_neg_mul_deriv {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NeZero (3 : 𝕜)]
     {p w : 𝕜 × 𝕜 → 𝕜} {ζ η : 𝕜 → 𝕜} {α₀ t₀ ζ' : 𝕜}
     (hζ0 : ζ α₀ = 0) (hw0 : w (α₀, t₀) = 0) (hζ : HasDerivAt ζ ζ' α₀)
@@ -912,11 +971,13 @@ theorem hasDerivAt_deriv_neg_mul_deriv {𝕜 : Type*} [NontriviallyNormedField �
     (hasFDerivAt_deriv_neg_deriv_smul hζ0 hw0 hζ.hasFDerivAt hw hw_fst hdw_fst hpw).hasDerivAt
   simpa [mul_comm] using h
 
-/-- **Mixed-derivative `deriv` identity for the cubic normal form.** Specialization of
-`fderiv_deriv_eq_neg_deriv_smul_fderiv` to a one-dimensional parameter `E = 𝕜`: when
-`∂w/∂t (α₀, t₀) ≠ 0`, `∂²p/∂α∂t (α₀, t₀) = -ζ'(α₀) * ∂w/∂t (α₀, t₀)` (requiring no continuity or
-differentiability hypothesis on `ζ`). See `hasDerivAt_deriv_neg_mul_deriv` for the `HasDerivAt`
-form when `ζ` is differentiable. -/
+/-- *Mixed-derivative {name}`deriv` identity for the cubic normal form.* Specialization of
+{name}`fderiv_deriv_eq_neg_deriv_smul_fderiv` to a one-dimensional parameter $`E = \mathbb{k}`: when
+$`\partial w/\partial t (\alpha_0, t_0) \ne 0`,
+$`\partial^2 p/\partial \alpha \partial t (\alpha_0, t_0) = -\zeta'(\alpha_0) \cdot \partial w/\partial t (\alpha_0, t_0)`
+(requiring no continuity or differentiability hypothesis on {lean}`ζ`). See
+{name}`hasDerivAt_deriv_neg_mul_deriv` for the {name}`HasDerivAt` form when {lean}`ζ` is
+differentiable. -/
 theorem deriv_deriv_eq_neg_deriv_mul_deriv {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     [NeZero (3 : 𝕜)] {p w : 𝕜 × 𝕜 → 𝕜} {ζ η : 𝕜 → 𝕜} {α₀ t₀ : 𝕜}
     (hζ0 : ζ α₀ = 0) (hw0 : w (α₀, t₀) = 0)
@@ -931,12 +992,14 @@ theorem deriv_deriv_eq_neg_deriv_mul_deriv {𝕜 : Type*} [NontriviallyNormedFie
     (fderiv_deriv_eq_neg_deriv_smul_fderiv hζ0 hw0 hdw hw hw_fst hdw_fst hpw)
   simpa [fderiv_apply_one_eq_deriv, mul_comm] using h
 
-/-- **Nondegeneracy criterion for square-root coalescence.** In any cubic normal form
-`p(α, t) = w(α, t) ^ 3 / 3 - ζ(α) * w(α, t) + η(α)` over a nontrivially normed field of
-characteristic `≠ 3`, where `t ↦ w(α, t)` is differentiable at `t₀` for `α` near `α₀`,
-`α ↦ w(α, t₀)` is differentiable at `α₀`, `α ↦ ∂w/∂t (α, t₀)` is continuous at `α₀`,
-`ζ(α₀) = 0`, `w(α₀, t₀) = 0`, and `∂w/∂t (α₀, t₀) ≠ 0`, one has `ζ'(α₀) ≠ 0` if and only if
-`∂²p/∂α∂t (α₀, t₀) ≠ 0`. -/
+/-- *Nondegeneracy criterion for square-root coalescence.* In any cubic normal form
+$`p(\alpha, t) = w(\alpha, t)^3 / 3 - \zeta(\alpha) \cdot w(\alpha, t) + \eta(\alpha)` over a
+nontrivially normed field of characteristic $`\ne 3`, where $`t \mapsto w(\alpha, t)` is
+differentiable at {lean}`t₀` for $`\alpha` near {lean}`α₀`, $`\alpha \mapsto w(\alpha, t_0)` is
+differentiable at {lean}`α₀`, $`\alpha \mapsto \partial w/\partial t (\alpha, t_0)` is continuous at
+{lean}`α₀`, $`\zeta(\alpha_0) = 0`, $`w(\alpha_0, t_0) = 0`, and
+$`\partial w/\partial t (\alpha_0, t_0) \ne 0`, one has $`\zeta'(\alpha_0) \ne 0` if and only if
+$`\partial^2 p/\partial \alpha \partial t (\alpha_0, t_0) \ne 0`. -/
 theorem deriv_ne_zero_iff_deriv_deriv_ne_zero {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     [NeZero (3 : 𝕜)] {p w : 𝕜 × 𝕜 → 𝕜} {ζ η : 𝕜 → 𝕜} {α₀ t₀ : 𝕜}
     (hζ0 : ζ α₀ = 0) (hw0 : w (α₀, t₀) = 0)

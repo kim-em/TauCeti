@@ -50,8 +50,9 @@ reflected extension is injective, so its derivative does not vanish on the inter
 pre-Schwarzian is holomorphic across it. Assembling those intervals, the pre-Schwarzian continues to
 a conjugation-symmetric function holomorphic on the plane minus the prevertices
 ({forward}`TauCeti.exists_differentiableOn_eqOn_logDeriv_deriv`). Reading off its poles at the
-prevertices is what identifies it with `∑ i, e i / (z - a i)`, the pre-Schwarzian derivative of the
-Schwarz--Christoffel map (`TauCeti.logDeriv_deriv_schwarzChristoffelPrimitive`).
+prevertices is what identifies it with $`\sum_i e(i) / (z - a(i))`, the pre-Schwarzian derivative of
+the Schwarz--Christoffel map
+({name (scope := "TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Primitive")}`TauCeti.logDeriv_deriv_schwarzChristoffelPrimitive`).
 
 The source line is the real axis throughout, as in
 {module}`TauCeti.Analysis.Complex.Conformal.Reflection.Basic`: unlike holomorphy, the pre-Schwarzian
@@ -77,7 +78,8 @@ from the upper half-plane.
   a function intertwining conjugation with an affine reflection satisfy the same intertwining
   relation, with the additive constant gone.
 * {forward}`TauCeti.logDeriv_conj_eq_conj_logDeriv` -- the logarithmic derivative of a function
-  intertwining conjugation with `w ↦ u * conj w` intertwines conjugation with conjugation.
+  intertwining conjugation with $`w \mapsto u \cdot \operatorname{conj}(w)` intertwines conjugation
+  with conjugation.
 * {forward}`TauCeti.logDeriv_deriv_conj_eq_conj_logDeriv_deriv` -- applied to the first derivative:
   the pre-Schwarzian derivative intertwines conjugation with conjugation.
 * {forward}`TauCeti.im_logDeriv_deriv_eq_zero` -- so it is real on the real axis.
@@ -85,8 +87,10 @@ from the upper half-plane.
   {forward}`TauCeti.logDeriv_deriv_conj_eq_conj_logDeriv_deriv_of_isOpen_of_forall_im_ne_zero` -- a
   reflection identity holding at the non-real points of an open set $`\Omega` gives these identities
   at every point of $`\Omega` (for the second, every $`z \in \Omega` whose conjugate also lies in
-  $`\Omega`), real points included; the `_of_forall_im_ne_zero` forms are the case of the whole
-  plane.
+  $`\Omega`), real points included;
+  {forward}`TauCeti.deriv_conj_eq_mul_conj_deriv_of_forall_im_ne_zero` and
+  {forward}`TauCeti.logDeriv_deriv_conj_eq_conj_logDeriv_deriv_of_forall_im_ne_zero` are the case
+  of the whole plane.
 * {forward}`TauCeti.im_div_deriv_lineSchwarzReflection_eq_zero` -- on the real axis the derivative
   of the reflected extension is a real multiple of the direction of the target line.
 * {forward}`TauCeti.logDeriv_deriv_lineSchwarzReflection_conj` -- the pre-Schwarzian derivative of
@@ -117,11 +121,12 @@ open Complex Set Topology
 variable {Ω : Set ℂ} {F f : ℂ → ℂ} {c u q b : ℂ}
 
 /-- *The derivative inherits an affine reflection identity, without its constant.* If {lean}`F`
-carries conjugation to the affine reflection `w ↦ c + u * conj w` on an open set, then
-{lean}`deriv F` carries conjugation to `w ↦ u * conj w`. No differentiability is assumed: the
-identity also holds, with both sides $`0`, wherever {lean}`F` fails to be differentiable. The set
-need not be conjugation-symmetric: {lean}`hrefl` expresses {lean}`F` on the open neighbourhood
-`{w | conj w ∈ Ω}` of $`\operatorname{conj}(z)` through the values of {lean}`F` on {lean}`Ω`. -/
+carries conjugation to the affine reflection $`w \mapsto c + u \cdot \operatorname{conj}(w)` on an
+open set, then {lean}`deriv F` carries conjugation to $`w \mapsto u \cdot \operatorname{conj}(w)`.
+No differentiability is assumed: the identity also holds, with both sides $`0`, wherever {lean}`F`
+fails to be differentiable. The set need not be conjugation-symmetric: {lean}`hrefl` expresses
+{lean}`F` on the open neighbourhood $`\{w \mid \operatorname{conj}(w) \in \Omega\}` of
+$`\operatorname{conj}(z)` through the values of {lean}`F` on {lean}`Ω`. -/
 theorem deriv_conj_eq_mul_conj_deriv (hΩopen : IsOpen Ω)
     (hrefl : ∀ z ∈ Ω, F ((starRingEnd ℂ) z) = c + u * (starRingEnd ℂ) (F z))
     {z : ℂ} (hz : z ∈ Ω) :
@@ -160,10 +165,11 @@ theorem deriv_deriv_conj_eq_mul_conj_deriv_deriv (hΩopen : IsOpen Ω)
     (fun w hw => by simpa using deriv_conj_eq_mul_conj_deriv hΩopen hrefl hw) hz
 
 /-- *The logarithmic derivative of a reflection-symmetric function is conjugation-symmetric, for a
-nondegenerate multiplier.* If {lean}`F` carries conjugation to `w ↦ u * conj w` on an open set and
-$`u \ne 0`, then {lean}`deriv F` carries conjugation to the same map, the factor {lean}`u` cancels
-between {lean}`deriv F` and {lean}`F`, and {lean}`logDeriv F = deriv F / F` intertwines conjugation
-with conjugation. No symmetry of {lean}`Ω` is needed. -/
+nondegenerate multiplier.* If {lean}`F` carries conjugation to
+$`w \mapsto u \cdot \operatorname{conj}(w)` on an open set and $`u \ne 0`, then {lean}`deriv F`
+carries conjugation to the same map, the factor {lean}`u` cancels between {lean}`deriv F` and
+{lean}`F`, and {lean}`logDeriv F = deriv F / F` intertwines conjugation with conjugation. No
+symmetry of {lean}`Ω` is needed. -/
 theorem logDeriv_conj_eq_conj_logDeriv_of_ne_zero (hu : u ≠ 0) (hΩopen : IsOpen Ω)
     (hrefl : ∀ z ∈ Ω, F ((starRingEnd ℂ) z) = u * (starRingEnd ℂ) (F z))
     {z : ℂ} (hz : z ∈ Ω) :
@@ -174,10 +180,10 @@ theorem logDeriv_conj_eq_conj_logDeriv_of_ne_zero (hu : u ≠ 0) (hΩopen : IsOp
   exact (map_div₀ _ _ _).symm
 
 /-- *The logarithmic derivative of a reflection-symmetric function is conjugation-symmetric.* If
-{lean}`F` carries conjugation to `w ↦ u * conj w` on an open set, then {lean}`logDeriv F`
-intertwines conjugation with conjugation at every point {lean}`z` of the set whose conjugate also
-lies in it. The degenerate factor $`u = 0` is allowed: then {lean}`F` vanishes at {lean}`z` and at
-$`\operatorname{conj}(z)`, and both sides are $`0`; this is the only place where
+{lean}`F` carries conjugation to $`w \mapsto u \cdot \operatorname{conj}(w)` on an open set, then
+{lean}`logDeriv F` intertwines conjugation with conjugation at every point {lean}`z` of the set
+whose conjugate also lies in it. The degenerate factor $`u = 0` is allowed: then {lean}`F` vanishes
+at {lean}`z` and at $`\operatorname{conj}(z)`, and both sides are $`0`; this is the only place where
 $`\operatorname{conj}(z) \in \Omega` is used. -/
 theorem logDeriv_conj_eq_conj_logDeriv (hΩopen : IsOpen Ω)
     (hrefl : ∀ z ∈ Ω, F ((starRingEnd ℂ) z) = u * (starRingEnd ℂ) (F z))
@@ -227,8 +233,9 @@ theorem im_logDeriv_deriv_eq_zero (hΩopen : IsOpen Ω)
   exact Complex.conj_eq_iff_im.mp h.symm
 
 /-- *A reflection identity off the real axis passes to the derivative, real points included.* If
-{lean}`F` carries conjugation to the affine reflection `w ↦ c + u * conj w` at every non-real point
-of an open set {lean}`Ω`, then {lean}`deriv F` carries conjugation to `w ↦ u * conj w` at every
+{lean}`F` carries conjugation to the affine reflection
+$`w \mapsto c + u \cdot \operatorname{conj}(w)` at every non-real point of an open set {lean}`Ω`,
+then {lean}`deriv F` carries conjugation to $`w \mapsto u \cdot \operatorname{conj}(w)` at every
 point of {lean}`Ω`, the real points included. Neither differentiability nor continuity of {lean}`F`
 is assumed: where {lean}`F` is not differentiable both sides are $`0`. At a real point the identity
 is read off from the upper half-plane, which accumulates there. -/
@@ -273,8 +280,9 @@ theorem deriv_conj_eq_mul_conj_deriv_of_isOpen_of_forall_im_ne_zero (hΩopen : I
 
 /-- *A reflection identity off the real axis passes to the derivative everywhere.* This is
 {name}`deriv_conj_eq_mul_conj_deriv_of_isOpen_of_forall_im_ne_zero` on the whole plane: if {lean}`F`
-carries conjugation to `w ↦ c + u * conj w` at every non-real point, then {lean}`deriv F` carries
-conjugation to `w ↦ u * conj w` at every point, the real axis included. -/
+carries conjugation to $`w \mapsto c + u \cdot \operatorname{conj}(w)` at every non-real point, then
+{lean}`deriv F` carries conjugation to $`w \mapsto u \cdot \operatorname{conj}(w)` at every point,
+the real axis included. -/
 theorem deriv_conj_eq_mul_conj_deriv_of_forall_im_ne_zero
     (hrefl : ∀ z : ℂ, z.im ≠ 0 → F ((starRingEnd ℂ) z) = c + u * (starRingEnd ℂ) (F z)) (z : ℂ) :
     deriv F ((starRingEnd ℂ) z) = u * (starRingEnd ℂ) (deriv F z) :=
@@ -282,11 +290,12 @@ theorem deriv_conj_eq_mul_conj_deriv_of_forall_im_ne_zero
     (mem_univ z)
 
 /-- *The pre-Schwarzian derivative is conjugation-symmetric when a reflection identity holds off the
-real axis.* If {lean}`F` carries conjugation to the affine reflection `w ↦ c + u * conj w` at every
-non-real point of an open set {lean}`Ω`, then {lean}`logDeriv (deriv F)` intertwines conjugation
-with conjugation at every point {lean}`z` of {lean}`Ω` whose conjugate also lies in {lean}`Ω`, real
-points included. The degenerate factor $`u = 0` is allowed: then {lean}`deriv F` vanishes at
-{lean}`z` and at $`\operatorname{conj}(z)`, and both sides are $`0`. -/
+real axis.* If {lean}`F` carries conjugation to the affine reflection
+$`w \mapsto c + u \cdot \operatorname{conj}(w)` at every non-real point of an open set {lean}`Ω`,
+then {lean}`logDeriv (deriv F)` intertwines conjugation with conjugation at every point {lean}`z` of
+{lean}`Ω` whose conjugate also lies in {lean}`Ω`, real points included. The degenerate factor
+$`u = 0` is allowed: then {lean}`deriv F` vanishes at {lean}`z` and at $`\operatorname{conj}(z)`,
+and both sides are $`0`. -/
 theorem logDeriv_deriv_conj_eq_conj_logDeriv_deriv_of_isOpen_of_forall_im_ne_zero
     (hΩopen : IsOpen Ω)
     (hrefl : ∀ z ∈ Ω, z.im ≠ 0 → F ((starRingEnd ℂ) z) = c + u * (starRingEnd ℂ) (F z))
@@ -298,9 +307,9 @@ theorem logDeriv_deriv_conj_eq_conj_logDeriv_deriv_of_isOpen_of_forall_im_ne_zer
 /-- *The pre-Schwarzian derivative is conjugation-symmetric everywhere when a reflection identity
 holds off the real axis.* This is
 {name}`logDeriv_deriv_conj_eq_conj_logDeriv_deriv_of_isOpen_of_forall_im_ne_zero` on the whole
-plane: if {lean}`F` carries conjugation to `w ↦ c + u * conj w` at every non-real point, then
-{lean}`logDeriv (deriv F)` intertwines conjugation with conjugation at every point, the real axis
-included. -/
+plane: if {lean}`F` carries conjugation to $`w \mapsto c + u \cdot \operatorname{conj}(w)` at every
+non-real point, then {lean}`logDeriv (deriv F)` intertwines conjugation with conjugation at every
+point, the real axis included. -/
 theorem logDeriv_deriv_conj_eq_conj_logDeriv_deriv_of_forall_im_ne_zero
     (hrefl : ∀ z : ℂ, z.im ≠ 0 → F ((starRingEnd ℂ) z) = c + u * (starRingEnd ℂ) (F z)) (z : ℂ) :
     logDeriv (deriv F) ((starRingEnd ℂ) z) = (starRingEnd ℂ) (logDeriv (deriv F) z) :=
@@ -310,9 +319,9 @@ theorem logDeriv_deriv_conj_eq_conj_logDeriv_deriv_of_forall_im_ne_zero
 section LineReflection
 
 /-- The reflection identity of the Schwarz-reflection extension across the real axis at a non-real
-point, rewritten in the affine form `w ↦ c + u * conj w` demanded by the lemmas above. Off the axis
-it needs no hypothesis on {lean}`f`. For $`b \ne 0` the reflection in the line through {lean}`q`
-with direction {lean}`b` has $`u = b / \operatorname{conj}(b)` and
+point, rewritten in the affine form $`w \mapsto c + u \cdot \operatorname{conj}(w)` demanded by the
+lemmas above. Off the axis it needs no hypothesis on {lean}`f`. For $`b \ne 0` the reflection in the
+line through {lean}`q` with direction {lean}`b` has $`u = b / \operatorname{conj}(b)` and
 $`c = q - u \cdot \operatorname{conj}(q)`. For $`b = 0` the extension is the constant {lean}`q`, and
 the identity holds trivially. -/
 private theorem lineSchwarzReflection_conj_eq {z : ℂ} (hz : z.im ≠ 0) :

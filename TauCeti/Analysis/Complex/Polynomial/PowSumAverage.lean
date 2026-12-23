@@ -7,19 +7,23 @@ module
 
 public import Mathlib.Analysis.Polynomial.Fourier
 import TauCeti.Analysis.Complex.Circle.DirichletPowSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Circle averages of products with power sums
 
-For `0 < L`, at each point `z` of the unit circle one of the sums `∑ k < L, z ^ (k d)` with
-`1 ≤ d ≤ 4 L - 1` has norm at least `L / 2` (`Complex.exists_div_two_le_norm_sum_range_pow_mul`).
-So the circle average of `‖p z‖ ^ 2`, times `L ^ 2 / 4`, is at most the sum over these `d` of the
-circle averages of the squared norms of the products `p * ∑ k < L, X ^ (k d)`.
+For $`0 < L`, at each point $`z` of the unit circle one of the sums $`\sum_{k < L} z^{k d}` with
+$`1 \le d \le 4 L - 1` has norm at least $`L / 2`
+({name}`Complex.exists_div_two_le_norm_sum_range_pow_mul`). So the circle average of $`\|p z\|^2`,
+times $`L^2 / 4`, is at most the sum over these $`d` of the circle averages of the squared norms of
+the products $`p \cdot \sum_{k < L} X^{k d}`.
 
 ## Main statements
 
-* `Polynomial.sq_div_four_mul_circleAverage_le_sum_circleAverage`: the lower bound of the sum of
-  the circle averages of the products `p * ∑ k < L, X ^ (k d)`.
+* {forward}`Polynomial.sq_div_four_mul_circleAverage_le_sum_circleAverage`: the lower bound of the
+  sum of the circle averages of the products $`p \cdot \sum_{k < L} X^{k d}`.
 -/
 
 public section
@@ -28,10 +32,11 @@ open Finset
 
 namespace Polynomial
 
-/-- For every `L`, `L ^ 2 / 4` times the average of `‖p.eval z‖ ^ 2` over the unit circle is at
-most the sum over `1 ≤ d ≤ 4 L - 1` of the averages of `‖(p * ∑ k < L, X ^ (k * d)).eval z‖ ^ 2`.
-For `0 < L`, at every point of the circle one of the factors `∑ k < L, z ^ (k * d)` has norm at
-least `L / 2`; for `L = 0` both sides are `0`. -/
+/-- For every {lean}`L`, $`L^2 / 4` times the average of $`\|p(z)\|^2` over the unit circle is at
+most the sum over $`1 \le d \le 4 L - 1` of the averages of
+$`\left\|\left(p \cdot \sum_{k < L} X^{k \cdot d}\right)(z)\right\|^2`. For $`0 < L`, at every point
+of the circle one of the factors $`\sum_{k < L} z^{k \cdot d}` has norm at least $`L / 2`; for
+$`L = 0` both sides are $`0`. -/
 theorem sq_div_four_mul_circleAverage_le_sum_circleAverage (p : ℂ[X]) (L : ℕ) :
     (L : ℝ) ^ 2 / 4 * Real.circleAverage (fun z ↦ ‖p.eval z‖ ^ 2) 0 1 ≤
       ∑ i ∈ range (4 * L - 1), Real.circleAverage

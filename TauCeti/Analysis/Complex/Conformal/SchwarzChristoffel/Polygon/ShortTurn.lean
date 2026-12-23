@@ -13,35 +13,39 @@ import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
 import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.ClosedEdge
 import TauCeti.Data.Fin.Basic
 import TauCeti.LinearAlgebra.AffineSpace.Independent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short-turn separation of Schwarz--Christoffel sides
 
 The bounded sides of a Schwarz--Christoffel polygon are positive multiples of unit vectors whose
-arguments are the Schwarz--Christoffel edge angles.  If `i + 1 < j` and the edge angles from `i`
-through `j` are strictly increasing by less than `π`, then the intermediate chord from vertex
-`i + 1` to vertex `j` lies strictly on one side of the supporting line of side `i`.  Consequently
+arguments are the Schwarz--Christoffel edge angles.  If $`i + 1 < j` and the edge angles from $`i`
+through $`j` are strictly increasing by less than $`\pi`, then the intermediate chord from vertex
+$`i + 1` to vertex $`j` lies strictly on one side of the supporting line of side $`i`.  Consequently
 the first and last sides cannot meet when at least one complete side lies between them.
 
 This file records that geometric part of the global boundary-simplicity argument.  It is stated in
 terms of strict monotonicity of the edge angles along the chain and a short-turn bound, so that
 the analytic angle calculation and the planar separation argument remain independent.  The
-complementary case, where the direct boundary arc turns by at least `π`, can use the same idea on
+complementary case, where the direct boundary arc turns by at least $`\pi`, can use the same idea on
 the other arc through the closing side.
 
 ## Main results
 
-* `TauCeti.schwarzChristoffelVertex_succ_sub_eq_norm_mul` identifies each bounded side vector.
-* `TauCeti.im_exp_neg_mul_schwarzChristoffelVertex_sub_pos_of_short_turn` puts the intermediate
-  chord from vertex `i + 1` to vertex `j` strictly to the left of side `i` when `i + 1 < j` and
-  the edge angles are strictly ordered with total turn less than `π`.
-* `TauCeti.disjoint_schwarzChristoffelPolygon_edgeSet_of_short_turn` separates two nonadjacent
-  bounded polygon sides whenever the intervening turn is less than `π`.
+* {forward}`TauCeti.schwarzChristoffelVertex_succ_sub_eq_norm_mul` identifies each bounded side
+  vector.
+* {forward}`TauCeti.im_exp_neg_mul_schwarzChristoffelVertex_sub_pos_of_short_turn` puts the
+  intermediate chord from vertex $`i + 1` to vertex $`j` strictly to the left of side $`i` when
+  $`i + 1 < j` and the edge angles are strictly ordered with total turn less than $`\pi`.
+* {forward}`TauCeti.disjoint_schwarzChristoffelPolygon_edgeSet_of_short_turn` separates two
+  nonadjacent bounded polygon sides whenever the intervening turn is less than $`\pi`.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -55,8 +59,8 @@ namespace TauCeti
 variable {n : ℕ}
 
 /-- Adjacent bounded sides meet only at their common vertex when the prevertices are
-nondecreasing, both sides have distinct endpoints, the endpoint exponent sums exceed `-1`,
-and the corner exponent sum lies in `(-1, 1)` and is nonzero. -/
+nondecreasing, both sides have distinct endpoints, the endpoint exponent sums exceed $`-1`,
+and the corner exponent sum lies in $`(-1, 1)` and is nonzero. -/
 theorem schwarzChristoffelPolygon_bounded_edgeSet_inter_subset_vertex_of_adjacent
     (a e : Fin (n + 1) → ℝ) (z₀ : UpperHalfPlane) (ha : Monotone a)
     (i j : Fin n) (hadj : i.val + 1 = j.val)
@@ -175,10 +179,10 @@ private lemma im_exp_neg_mul_schwarzChristoffelVertex_succ_sub_pos
 /-- A chord across a nonempty part of a short-turn Schwarz--Christoffel side chain lies strictly
 to the left of the first side.
 
-Here `i + 1 < j`, so the chord from vertex `i + 1` to vertex `j` contains at least one complete
-side.  After rotating the direction of side `i` to the positive real axis, every side in that
-chord has positive imaginary part: strict angle monotonicity along the chain gives the lower
-bound and `hshort` keeps the final angle below the opposite direction. -/
+Here $`i + 1 < j`, so the chord from vertex $`i + 1` to vertex {lean}`j` contains at least one
+complete side. After rotating the direction of side {lean}`i` to the positive real axis, every side
+in that chord has positive imaginary part: strict angle monotonicity along the chain gives the lower
+bound and {lean}`hshort` keeps the final angle below the opposite direction. -/
 theorem im_exp_neg_mul_schwarzChristoffelVertex_sub_pos_of_short_turn
     (a e : Fin (n + 1) → ℝ) (z₀ : UpperHalfPlane) (ha : StrictMono a) (i j : Fin n)
     (hangle : StrictMonoOn (fun k ↦ schwarzChristoffelEdgeAngle a e (a k))
@@ -240,7 +244,7 @@ theorem im_exp_neg_mul_schwarzChristoffelVertex_sub_pos_of_short_turn
 
 /-- Two nonadjacent bounded sides of a Schwarz--Christoffel polygon are disjoint when their edge
 angles are strictly ordered along the intervening chain and the directions from the first through
-the last side turn through less than `π`.  The index condition excludes adjacent sides and the
+the last side turn through less than $`\pi`.  The index condition excludes adjacent sides and the
 closing side. -/
 theorem disjoint_schwarzChristoffelPolygon_edgeSet_of_short_turn
     (a e : Fin (n + 1) → ℝ) (z₀ : UpperHalfPlane) (ha : StrictMono a) (i j : Fin n)

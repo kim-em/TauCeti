@@ -43,10 +43,11 @@ open scoped ComplexConjugate
 
 The source line has base point {lean}`p` and direction {lean}`a`, while the target line has base
 point {lean}`q` and direction {lean}`b`. In affine coordinates, this is exactly the real-axis
-extension: {lean}`q + b * schwarzReflection (fun w => (f (p + a * w) - q) / b) ((z - p) / a)`. The definition
-is total. Agreement with the original branch needs $`a \ne 0` and $`b \ne 0`, while holomorphy needs
-neither: for $`a = 0` or $`b = 0` the function is constant. The reflection symmetry only needs
-$`a \ne 0`: for $`b = 0` the function is the constant {lean}`q`, and the symmetry reads $`q = q`. -/
+extension: {lean}`q + b * schwarzReflection (fun w => (f (p + a * w) - q) / b) ((z - p) / a)`. The
+definition is total. Agreement with the original branch needs $`a \ne 0` and $`b \ne 0`, while
+holomorphy needs neither: for $`a = 0` or $`b = 0` the function is constant. The reflection symmetry
+only needs $`a \ne 0`: for $`b = 0` the function is the constant {lean}`q`, and the symmetry reads
+$`q = q`. -/
 noncomputable def lineSchwarzReflection (p a q b : ℂ) (f : ℂ → ℂ) (z : ℂ) : ℂ :=
   q + b * schwarzReflection (fun w => (f (p + a * w) - q) / b) ((z - p) / a)
 
@@ -106,9 +107,9 @@ private lemma affineChart_right_inv {p a : ℂ} (ha : a ≠ 0) (w : ℂ) : (p + 
 /-- *The affine chart carries a pulled-back imaginary-coordinate cut to the original one.* For any
 predicate {lean}`P` on the imaginary part, the chart $`w \mapsto p + a\cdot w` maps
 $`\varphi^{-1}(\Omega)` cut by $`P \circ im` into {lean}`Ω` cut by {lean}`P` on the _rotated_
-imaginary part {lean}`fun z : ℂ => ((z - p)/a).im`. Taking {lean}`P` to be $`0 \le \cdot` and $`0 < \cdot` gives the
-closed and open half-planes, which is how the continuity and holomorphy transports below use it; the
-statement itself constrains {lean}`P` no further. -/
+imaginary part {lean}`fun z : ℂ => ((z - p)/a).im`. Taking {lean}`P` to be $`0 \le \cdot` and
+$`0 < \cdot` gives the closed and open half-planes, which is how the continuity and holomorphy
+transports below use it; the statement itself constrains {lean}`P` no further. -/
 private lemma mapsTo_affineChart_inter_im {p a : ℂ} (ha : a ≠ 0) {Ω : Set ℂ} {P : ℝ → Prop} :
     MapsTo (fun w : ℂ => p + a * w)
       ((fun w : ℂ => p + a * w) ⁻¹' Ω ∩ {w : ℂ | P w.im})
@@ -152,10 +153,10 @@ private lemma differentiableOn_targetChart_comp_affineChart {p a q b : ℂ} (ha 
 
 /-- *The boundary condition transports to the real axis.* In the source coordinate the line
 $`p + a\cdot\mathbb{R}` is the real axis, so the hypothesis that the normalized values
-{lean}`fun z => (f z - q) / b` are real on the line becomes the hypothesis that the transported function is real on
-the reals. For $`b \ne 0` that says {lean}`f` maps the source line into the target line
-$`q + b\cdot\mathbb{R}`; at $`b = 0` the normalization is identically $`0`, so both conditions are
-vacuous. -/
+{lean}`fun z => (f z - q) / b` are real on the line becomes the hypothesis that the transported
+function is real on the reals. For $`b \ne 0` that says {lean}`f` maps the source line into the
+target line $`q + b\cdot\mathbb{R}`; at $`b = 0` the normalization is identically $`0`, so both
+conditions are vacuous. -/
 private lemma im_targetChart_comp_affineChart_eq_zero {p a q b : ℂ} (ha : a ≠ 0) {Ω : Set ℂ}
     {f : ℂ → ℂ} (hline : ∀ z ∈ Ω, ((z - p) / a).im = 0 → ((f z - q) / b).im = 0) :
     ∀ w ∈ (fun w : ℂ => p + a * w) ⁻¹' Ω, w.im = 0 →
@@ -169,10 +170,10 @@ and its boundary values have real target coordinate, then {lean}`lineSchwarzRefl
 holomorphic throughout {lean}`Ω`.
 
 The side and boundary conditions are expressed in the affine coordinates $`(z - p) / a` and
-{lean}`fun z => (f z - q) / b`. Neither direction need be nonzero for holomorphy: when $`a = 0` the conclusion is
-the constant {lean}`q + b * ((f p - q) / b)`, and when $`b = 0` it is the constant {lean}`q`. The
-packaged reflection theorem below assumes $`a \ne 0` and $`b \ne 0` to obtain branch agreement and
-target-line symmetry. -/
+{lean}`fun z => (f z - q) / b`. Neither direction need be nonzero for holomorphy: when $`a = 0` the
+conclusion is the constant {lean}`q + b * ((f p - q) / b)`, and when $`b = 0` it is the constant
+{lean}`q`. The packaged reflection theorem below assumes $`a \ne 0` and $`b \ne 0` to obtain branch
+agreement and target-line symmetry. -/
 theorem differentiableOn_lineSchwarzReflection_of_symmetric {Ω : Set ℂ} {p a q b : ℂ} {f : ℂ → ℂ}
     (hΩopen : IsOpen Ω)
     (hΩ : MapsTo (fun z => p + a * (starRingEnd ℂ) ((z - p) / a)) Ω Ω)

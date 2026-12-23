@@ -15,23 +15,35 @@ import Mathlib.Analysis.Complex.Schwarz
 import TauCeti.Analysis.Complex.Conformal.Moebius
 import TauCeti.Analysis.Complex.Conformal.SchwarzPick.Derivative
 import TauCeti.Analysis.Complex.Taylor.CauchyEstimate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur functions on the unit disc
 
-`IsSchurFunction` describes holomorphic functions from the open unit disc to the closed unit disc,
-the basic objects of the Schur algorithm and Nevanlinna–Pick interpolation.
-A Schur function with `‖f 0‖ = 1` is constant on the disc
-(`IsSchurFunction.eqOn_const_of_norm_apply_zero_eq_one`), and the norm of its `n`-th derivative
-at zero is at most `n.factorial` (`IsSchurFunction.norm_iteratedDeriv_zero_le_factorial`).
-The Schur step `schurStep` agrees with a divided difference of the Schwarz–Pick conjugate
-(`schurStep_eq_dslope_schwarzPickConjugate`). It is again a Schur function
-(`IsSchurFunction.schurStep`), using divided-difference closure (`IsSchurFunction.dslope_zero`)
-and vanishing at unit modulus (`IsSchurFunction.eqOn_schurStep_zero_of_norm_apply_zero_eq_one`).
-A Schur function composed with a holomorphic self-map of the disc (`IsSchurFunction.comp`), and a
-disc automorphism applied after such a self-map (`isSchurFunction_unitDiscMoebiusFormula_comp`),
+{forward (full := TauCeti.IsSchurFunction)}`IsSchurFunction` describes holomorphic functions from
+the open unit disc to the closed unit disc, the basic objects of the Schur algorithm and
+Nevanlinna–Pick interpolation. A Schur function with $`\|f 0\| = 1` is constant on the disc
+({forward (full := TauCeti.IsSchurFunction.eqOn_const_of_norm_apply_zero_eq_one)}`IsSchurFunction.eqOn_const_of_norm_apply_zero_eq_one`),
+and the norm of its $`n`-th derivative at zero is at most
+{forward_lean (ns := TauCeti)}`Nat.factorial n`
+({forward (full := TauCeti.IsSchurFunction.norm_iteratedDeriv_zero_le_factorial)}`IsSchurFunction.norm_iteratedDeriv_zero_le_factorial`).
+The Schur step {forward_lean (ns := TauCeti.IsSchurFunction)}`schurStep` agrees with a divided
+difference of the Schwarz–Pick conjugate
+({forward (full := TauCeti.schurStep_eq_dslope_schwarzPickConjugate)}`schurStep_eq_dslope_schwarzPickConjugate`).
+It is again a Schur function
+({forward (full := TauCeti.IsSchurFunction.schurStep)}`IsSchurFunction.schurStep`), using
+divided-difference closure
+({forward (full := TauCeti.IsSchurFunction.dslope_zero)}`IsSchurFunction.dslope_zero`) and vanishing
+at unit modulus
+({forward (full := TauCeti.IsSchurFunction.eqOn_schurStep_zero_of_norm_apply_zero_eq_one)}`IsSchurFunction.eqOn_schurStep_zero_of_norm_apply_zero_eq_one`).
+A Schur function composed with a holomorphic self-map of the disc
+({forward (full := TauCeti.IsSchurFunction.comp)}`IsSchurFunction.comp`), and a disc automorphism
+applied after such a self-map
+({forward (full := TauCeti.isSchurFunction_unitDiscMoebiusFormula_comp)}`isSchurFunction_unitDiscMoebiusFormula_comp`),
 are Schur functions. Every iterate of the Schur step of a Schur function is a Schur function
-(`IsSchurFunction.iterate_schurStep`).
+({forward (full := TauCeti.IsSchurFunction.iterate_schurStep)}`IsSchurFunction.iterate_schurStep`).
 -/
 
 public section
@@ -40,12 +52,12 @@ open Metric Set
 
 namespace TauCeti
 
-/-- A complex function is a Schur function if it is holomorphic on `ball 0 1` and maps that disc
-into `closedBall 0 1`; see Simon, *OPUC on one foot*, (2.5). -/
+/-- A complex function is a Schur function if it is holomorphic on {lean}`ball 0 1` and maps that
+disc into {lean}`closedBall 0 1`; see Simon, _OPUC on one foot_, (2.5). -/
 structure IsSchurFunction (f : ℂ → ℂ) : Prop where
   /-- A Schur function is holomorphic on the open unit disc. -/
   differentiableOn : DifferentiableOn ℂ f (ball 0 1)
-  /-- A Schur function maps the open unit disc into `closedBall 0 1`. -/
+  /-- A Schur function maps the open unit disc into {lean}`closedBall 0 1`. -/
   mapsTo : MapsTo f (ball 0 1) (closedBall 0 1)
 
 /-- A Schur function is analytic at every point of the open unit disc. -/
@@ -57,7 +69,7 @@ theorem IsSchurFunction.analyticAt {f : ℂ → ℂ} (hf : IsSchurFunction f) {z
 theorem IsSchurFunction.const {c : ℂ} (hc : ‖c‖ ≤ 1) : IsSchurFunction (fun _ ↦ c) :=
   ⟨differentiableOn_const c, fun _ _ ↦ mem_closedBall_zero_iff.mpr hc⟩
 
-/-- A function that agrees with a Schur function on `ball 0 1` is also a Schur function. -/
+/-- A function that agrees with a Schur function on {lean}`ball 0 1` is also a Schur function. -/
 theorem IsSchurFunction.congr {f g : ℂ → ℂ} (hf : IsSchurFunction f)
     (h : EqOn f g (ball 0 1)) : IsSchurFunction g :=
   ⟨hf.differentiableOn.congr h.symm, hf.mapsTo.congr h⟩
@@ -69,8 +81,8 @@ theorem IsSchurFunction.comp {f h : ℂ → ℂ} (hf : IsSchurFunction f)
     IsSchurFunction (f ∘ h) :=
   ⟨hf.differentiableOn.comp hh hmaps, hf.mapsTo.comp hmaps⟩
 
-/-- The Moebius formula `w ↦ (w - b) / (1 - conj b * w)` with `‖b‖ < 1`, composed with a
-holomorphic self-map of the open unit disc, is a Schur function. -/
+/-- The Moebius formula $`w \mapsto (w - b) / (1 - \overline{b} w)` with $`\|b\| < 1`, composed with
+a holomorphic self-map of the open unit disc, is a Schur function. -/
 theorem isSchurFunction_unitDiscMoebiusFormula_comp {b : ℂ} (hb : ‖b‖ < 1) {f : ℂ → ℂ}
     (hf : DifferentiableOn ℂ f (ball 0 1)) (hmaps : MapsTo f (ball 0 1) (ball 0 1)) :
     IsSchurFunction fun z ↦ (f z - b) / (1 - (starRingEnd ℂ) b * f z) :=
@@ -83,7 +95,7 @@ theorem IsSchurFunction.norm_apply_le_one {f : ℂ → ℂ} (hf : IsSchurFunctio
     (hz : z ∈ ball 0 1) : ‖f z‖ ≤ 1 := by
   exact mem_closedBall_zero_iff.mp (hf.mapsTo hz)
 
-/-- A Schur function with `‖f 0‖ = 1` is constant on the open unit disc. -/
+/-- A Schur function with {lean}`‖f 0‖ = 1` is constant on the open unit disc. -/
 theorem IsSchurFunction.eqOn_const_of_norm_apply_zero_eq_one {f : ℂ → ℂ}
     (hf : IsSchurFunction f) (h₀ : ‖f 0‖ = 1) :
     EqOn f (Function.const ℂ (f 0)) (ball 0 1) := by
@@ -93,7 +105,8 @@ theorem IsSchurFunction.eqOn_const_of_norm_apply_zero_eq_one {f : ℂ → ℂ}
     simpa only [Function.comp_apply, h₀] using hf.norm_apply_le_one hz
   exact Complex.eq_const_of_exists_max hf.differentiableOn hmem hmax
 
-/-- The norm of the `n`-th derivative of a Schur function at zero is at most `n.factorial`. -/
+/-- The norm of the {lean}`n`-th derivative of a Schur function at zero is at most
+{lean}`n.factorial`. -/
 theorem IsSchurFunction.norm_iteratedDeriv_zero_le_factorial {f : ℂ → ℂ}
     (hf : IsSchurFunction f) (n : ℕ) :
     ‖iteratedDeriv n f 0‖ ≤ n.factorial := by
@@ -127,18 +140,19 @@ theorem IsSchurFunction.dslope_zero {f : ℂ → ℂ} (hf : IsSchurFunction f) (
     fun z hz ↦ mem_closedBall_zero_iff.mpr ?_⟩
   simpa only [div_one] using Complex.norm_dslope_le_div_of_mapsTo_ball hf.differentiableOn hmaps hz
 
-/-- The Schur step divides the Möbius normalization of `f` at `f 0` by the input `z`.
-At zero the divided difference uses `deriv f 0` in place of `(f z - f 0) / z`. -/
+/-- The Schur step divides the Möbius normalization of {lean}`f` at {lean}`f 0` by the input
+{lean}`z`. At zero the divided difference uses {lean}`deriv f 0` in place of
+{lean}`(f z - f 0) / z`. -/
 noncomputable def schurStep (f : ℂ → ℂ) (z : ℂ) : ℂ :=
   dslope f 0 z / (1 - (starRingEnd ℂ) (f 0) * f z)
 
-/-- At zero the Schur step is the normalized derivative of `f`. -/
+/-- At zero the Schur step is the normalized derivative of {lean}`f`. -/
 @[simp]
 theorem schurStep_apply_zero (f : ℂ → ℂ) :
     schurStep f 0 = deriv f 0 / (1 - (starRingEnd ℂ) (f 0) * f 0) := by
   rw [schurStep, dslope_same]
 
-/-- Away from zero the Schur step is the Möbius normalization divided by `z`. -/
+/-- Away from zero the Schur step is the Möbius normalization divided by {lean}`z`. -/
 @[simp]
 theorem schurStep_apply_of_ne {f : ℂ → ℂ} {z : ℂ} (hz : z ≠ 0) :
     schurStep f z = ((f z - f 0) / (1 - (starRingEnd ℂ) (f 0) * f z)) / z := by
@@ -154,7 +168,8 @@ theorem schurStep_eq_dslope_schwarzPickConjugate (f : ℂ → ℂ) :
   · simp only [schurStep_apply_of_ne hne, dslope_of_ne _ hne, slope_def_field,
       schwarzPickConjugate_apply_zero, sub_zero, schwarzPickConjugate_zero_apply]
 
-/-- If `‖f 0‖ = 1` for a Schur function `f`, its Schur step vanishes on the open unit disc. -/
+/-- If {lean}`‖f 0‖ = 1` for a Schur function {lean}`f`, its Schur step vanishes on the open unit
+disc. -/
 theorem IsSchurFunction.eqOn_schurStep_zero_of_norm_apply_zero_eq_one {f : ℂ → ℂ}
     (hf : IsSchurFunction f) (h₀ : ‖f 0‖ = 1) :
     EqOn (schurStep f) 0 (ball 0 1) := by
@@ -167,8 +182,8 @@ theorem IsSchurFunction.eqOn_schurStep_zero_of_norm_apply_zero_eq_one {f : ℂ �
       Pi.zero_apply]
 
 /-- The Schur step preserves holomorphic maps from the open unit disc into the closed unit disc.
-For `‖f 0‖ < 1` this is the Schur algorithm step of Simon, *OPUC on one foot*, (3.1);
-for `‖f 0‖ = 1` the step is zero on the disc. -/
+For {lean}`‖f 0‖ < 1` this is the Schur algorithm step of Simon, _OPUC on one foot_, (3.1);
+for {lean}`‖f 0‖ = 1` the step is zero on the disc. -/
 theorem IsSchurFunction.schurStep {f : ℂ → ℂ} (hf : IsSchurFunction f) :
     IsSchurFunction (schurStep f) := by
   have hmem : (0 : ℂ) ∈ ball 0 1 := mem_ball_self zero_lt_one

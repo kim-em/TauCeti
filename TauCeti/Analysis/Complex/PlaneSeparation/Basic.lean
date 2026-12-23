@@ -19,109 +19,121 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.Topology.Algebra.Module.LocallyConvex
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Topology.Piecewise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Borsuk's separation criterion and Janiszewski's theorem
 
-Two points `a`, `b` of the plane lie in the same connected component of the complement of a compact
-set `K` **exactly when** the *Borsuk map* `z ↦ (z - a) / (z - b)` admits a continuous logarithm on
-`K`. `TauCeti/Analysis/Complex/ContinuousLog/Basic.lean` introduces the predicate
-`TauCeti.HasContinuousLogOn` and proves the implication that needs no duality — a logarithm exists
-as soon as the two points are joined inside `Kᶜ` (`TauCeti.hasContinuousLogOn_sub_div_sub`) — and
-records the converse as the missing input. This file proves the converse,
-`TauCeti.mem_connectedComponentIn_of_hasContinuousLogOn`, and reads the resulting equivalence off
-as **Janiszewski's theorem**: two bounded closed sets whose intersection is preconnected, neither of
-which separates `a` from `b`, have a union that does not separate them either.
+Two points $`a`, $`b` of the plane lie in the same connected component of the complement of a
+compact set $`K` *exactly when* the _Borsuk map_ $`z \mapsto (z - a) / (z - b)` admits a continuous
+logarithm on $`K`. {module}`TauCeti.Analysis.Complex.ContinuousLog.Basic` introduces the predicate
+{name}`TauCeti.HasContinuousLogOn` and proves the implication that needs no duality — a logarithm
+exists as soon as the two points are joined inside $`K^c`
+({name}`TauCeti.hasContinuousLogOn_sub_div_sub`) — and records the converse as the missing input.
+This file proves the converse, {forward}`TauCeti.mem_connectedComponentIn_of_hasContinuousLogOn`,
+and reads the resulting equivalence off as *Janiszewski's theorem*: two bounded closed sets whose
+intersection is preconnected, neither of which separates $`a` from $`b`, have a union that does not
+separate them either.
 
 ## The argument
 
-Boundedness of `K` is essential: the real axis separates `i` from `-i`, yet the Borsuk map of that
-pair is a homeomorphism of `ℝ` onto the circle minus a point and so has a logarithm. What
-boundedness buys is that at most one component of `Kᶜ` is unbounded
-(`TauCeti.connectedComponentIn_compl_eq_of_unbounded_component`), so of two points in *different*
-components at least one — say `a`, after exchanging them and inverting the Borsuk map — has a
-**bounded** component `V`.
+Boundedness of $`K` is essential: the real axis separates $`i` from $`-i`, yet the Borsuk map of
+that pair is a homeomorphism of $`\mathbb{R}` onto the circle minus a point and so has a logarithm.
+What boundedness buys is that at most one component of $`K^c` is unbounded
+({name}`TauCeti.connectedComponentIn_compl_eq_of_unbounded_component`), so of two points in
+_different_ components at least one — say $`a`, after exchanging them and inverting the Borsuk map —
+has a *bounded* component $`V`.
 
-Suppose then that the Borsuk map has a logarithm `h` on `K`. Extend `h` to a continuous
-`H : ℂ → ℂ` by Tietze and put `G = exp ∘ H`: a *nowhere-vanishing* continuous function on the whole
-plane agreeing with `(z - a) / (z - b)` on `K`. The component `V` is open, its frontier lies in `K`
-(`TauCeti.frontier_connectedComponentIn_subset_compl`), and `b` misses `closure V = V ∪ frontier V`.
-The globally continuous functions `z ↦ G z * (z - b)` and `z ↦ z - a` agree on
-`frontier (closure V) ⊆ frontier V ⊆ K`, because there
-`G z * (z - b) = ((z - a) / (z - b)) * (z - b) = z - a`. Therefore
-`Continuous.piecewise` shows that their piecewise combination
+Suppose then that the Borsuk map has a logarithm $`h` on $`K`. Extend $`h` to a continuous
+$`H : \mathbb{C} \to \mathbb{C}` by Tietze and put $`G = \exp \circ H`: a _nowhere-vanishing_
+continuous function on the whole plane agreeing with $`(z - a) / (z - b)` on $`K`. The component
+$`V` is open, its frontier lies in $`K`
+({name}`TauCeti.frontier_connectedComponentIn_subset_compl`), and $`b` misses
+$`\operatorname{closure}(V) = V \cup \operatorname{frontier}(V)`. The globally continuous functions
+$`z \mapsto G(z) \cdot (z - b)` and $`z \mapsto z - a` agree on
+$`\operatorname{frontier}(\operatorname{closure}(V)) \subseteq \operatorname{frontier}(V) \subseteq K`,
+because there $`G(z) \cdot (z - b) = ((z - a) / (z - b)) \cdot (z - b) = z - a`. Therefore
+{name}`Continuous.piecewise` shows that their piecewise combination
 
-> `Φ = (closure V).piecewise (fun z => G z * (z - b)) (fun z => z - a)`
+>
+$`\Phi(z) = \begin{cases} G(z) \cdot (z - b) & z \in \operatorname{closure}(V) \\ z - a & \text{otherwise} \end{cases}`
 
-is continuous, and it vanishes nowhere: on `closure V` because `G` is zero-free and
-`b ∉ closure V`, off `closure V` because `a ∈ V`.
+is continuous, and it vanishes nowhere: on $`\operatorname{closure}(V)` because $`G` is zero-free
+and $`b \notin \operatorname{closure}(V)`, off $`\operatorname{closure}(V)` because $`a \in V`.
 
 A zero-free continuous function on the plane has a continuous logarithm by
-`Complex.exists_continuousOn_eqOn_exp_comp`, hence so does its restriction to any circle. But `V`
-is bounded, so a large enough circle about `a` misses `closure V`, and there `Φ z = z - a`, which
-has **no** continuous logarithm on a circle about `a`
-(`TauCeti.not_hasContinuousLogOn_sub_sphere`, the classical winding obstruction, proved in
-`TauCeti/Analysis/Complex/ContinuousLog/Circle.lean`). That contradiction is the theorem.
+{name}`Complex.exists_continuousOn_eqOn_exp_comp`, hence so does its restriction to any circle. But
+$`V` is bounded, so a large enough circle about $`a` misses $`\operatorname{closure}(V)`, and there
+$`\Phi z = z - a`, which has *no* continuous logarithm on a circle about $`a`
+({name}`TauCeti.not_hasContinuousLogOn_sub_sphere`, the classical winding obstruction, proved in
+{module}`TauCeti.Analysis.Complex.ContinuousLog.Circle`). That contradiction is the theorem.
 
-Nothing in the argument looks at curves inside `K`, or asks `K` to be connected, locally connected,
-or to contain an arc; `K` enters only through the frontier of one component of its complement.
+Nothing in the argument looks at curves inside $`K`, or asks $`K` to be connected, locally
+connected, or to contain an arc; $`K` enters only through the frontier of one component of its
+complement.
 
 ## Relation to the Carathéodory correspondence
 
 The crosscut argument for the Carathéodory boundary correspondence does not depend on plane
 separation:
-`TauCeti.image_inter_ball_subset_filledHull_of_diam_lt_of_isPreconnected_sdiff_singleton` of
-`TauCeti/Analysis/Complex/Conformal/Crosscut/Inside.lean` avoids a plane-separation hypothesis by
-taking `IsPreconnected (K \ {f z₀})` instead, which
-`IsJordanCurve.isPathConnected_sdiff_singleton` discharges. The classical route through
-Janiszewski's theorem, set up in `TauCeti/Analysis/Complex/ContinuousLog/Basic.lean`, needs the
-converse direction of its Borsuk-map criterion; this file supplies it, so
-`TauCeti.janiszewski` is available to that route as well.
+{name (scope := "TauCeti.Analysis.Complex.Conformal.Crosscut.Inside")}`TauCeti.image_inter_ball_subset_filledHull_of_diam_lt_of_isPreconnected_sdiff_singleton`
+of {module -checked}`TauCeti.Analysis.Complex.Conformal.Crosscut.Inside` avoids a plane-separation
+hypothesis by taking $`K \setminus \{f(z_0)\}` is preconnected instead, which
+{name (scope := "TauCeti.Topology.JordanCurve.Separation")}`IsJordanCurve.isPathConnected_sdiff_singleton`
+discharges. The classical route through Janiszewski's theorem, set up in
+{module}`TauCeti.Analysis.Complex.ContinuousLog.Basic`, needs the converse direction of its
+Borsuk-map criterion; this file supplies it, so {forward}`TauCeti.janiszewski` is available to that
+route as well.
 
 Mathlib has no separation theory for the plane and no Jordan curve theorem. The lifting of a
-zero-free continuous function through `Complex.exp` is supplied by Mathlib's
-`Complex.exists_continuousOn_eqOn_exp_comp`.
+zero-free continuous function through {name}`Complex.exp` is supplied by Mathlib's
+{name}`Complex.exists_continuousOn_eqOn_exp_comp`.
 
 ## Janiszewski's second theorem
 
-The same logarithms give the companion statement: if `S` and `T` are closed and connected and their
-intersection is bounded but **not** connected, then `S ∪ T` separates the plane. Split `S ∩ T` into
-two disjoint closed pieces `P ∋ a` and `Q ∋ b`; the frontier `Z` of a thin neighbourhood of `P` is a
-compact set missing `S ∩ T` that separates `a` from `b`, so by Borsuk's theorem the Borsuk map of
-`a` and `b` has no continuous logarithm on `Z`. If the complement of `S ∪ T` were connected, one
-would exist: cut `Z` into the closed part `Z_S` nearer to `T` than to `S`, which misses `S`, and the
-closed part `Z_T` nearer to `S`, which misses `T`; their overlap misses `S ∪ T`, so it lies in a
-compact connected set `L` off `S ∪ T`. Then `Z_S ∪ L` misses the connected set `S` through `a` and
-`b`, so the map has a logarithm there, likewise on `Z_T ∪ L`, and the two logarithms glue along
-their connected overlap `L`. The argument is the Mayer–Vietoris sequence for `Sᶜ` and `Tᶜ`, read in
-degree zero through continuous logarithms.
+The same logarithms give the companion statement: if $`S` and $`T` are closed and connected and
+their intersection is bounded but *not* connected, then $`S \cup T` separates the plane. Split
+$`S \cap T` into two disjoint closed pieces $`P \ni a` and $`Q \ni b`; the frontier $`Z` of a thin
+neighbourhood of $`P` is a compact set missing $`S \cap T` that separates $`a` from $`b`, so by
+Borsuk's theorem the Borsuk map of $`a` and $`b` has no continuous logarithm on $`Z`. If the
+complement of $`S \cup T` were connected, one would exist: cut $`Z` into the closed part $`Z_S`
+nearer to $`T` than to $`S`, which misses $`S`, and the closed part $`Z_T` nearer to $`S`, which
+misses $`T`; their overlap misses $`S \cup T`, so it lies in a compact connected set $`L` off
+$`S \cup T`. Then $`Z_S \cup L` misses the connected set $`S` through $`a` and $`b`, so the map has
+a logarithm there, likewise on $`Z_T \cup L`, and the two logarithms glue along their connected
+overlap $`L`. The argument is the Mayer–Vietoris sequence for $`S^c` and $`T^c`, read in degree zero
+through continuous logarithms.
 
 ## Filled hulls through logarithms
 
-Taking for `b` a point far to the left of a bounded closed set `K`, Borsuk's theorem says that
-`z ↦ z - a` has a continuous logarithm on `K` exactly when `a` lies outside the filled hull of `K`.
+Taking for $`b` a point far to the left of a bounded closed set $`K`, Borsuk's theorem says that
+$`z \mapsto z - a` has a continuous logarithm on $`K` exactly when $`a` lies outside the filled hull
+of $`K`.
 
 ## Main results
 
-* `TauCeti.mem_connectedComponentIn_of_hasContinuousLogOn` — **Borsuk's separation theorem**: a
-  continuous logarithm of the Borsuk map on a bounded closed set puts the two points in one
+* {forward}`TauCeti.mem_connectedComponentIn_of_hasContinuousLogOn` — *Borsuk's separation theorem*:
+  a continuous logarithm of the Borsuk map on a bounded closed set puts the two points in one
   component of the complement.
-* `TauCeti.hasContinuousLogOn_sub_div_sub_iff` — the resulting equivalence.
-* `TauCeti.janiszewski` — **Janiszewski's theorem**.
-* `TauCeti.hasContinuousLogOn_sub_div_sub_of_isPreconnected_compl_union` — if two closed connected
-  sets do not together separate the plane, the Borsuk map of two of their common points has a
-  continuous logarithm on every compact set missing their intersection.
-* `TauCeti.not_isPreconnected_compl_union_of_not_isPreconnected_inter` — **Janiszewski's second
-  theorem**: two closed connected sets with bounded disconnected intersection separate the plane.
-* `TauCeti.hasContinuousLogOn_sub_iff_notMem_filledHull` — a point lies outside the filled hull of a
-  bounded closed set exactly when the map to it has a continuous logarithm there.
+* {forward}`TauCeti.hasContinuousLogOn_sub_div_sub_iff` — the resulting equivalence.
+* {forward}`TauCeti.janiszewski` — *Janiszewski's theorem*.
+* {forward}`TauCeti.hasContinuousLogOn_sub_div_sub_of_isPreconnected_compl_union` — if two closed
+  connected sets do not together separate the plane, the Borsuk map of two of their common points
+  has a continuous logarithm on every compact set missing their intersection.
+* {forward}`TauCeti.not_isPreconnected_compl_union_of_not_isPreconnected_inter` — *Janiszewski's
+  second theorem*: two closed connected sets with bounded disconnected intersection separate the
+  plane.
+* {forward}`TauCeti.hasContinuousLogOn_sub_iff_notMem_filledHull` — a point lies outside the filled
+  hull of a bounded closed set exactly when the map to it has a continuous logarithm there.
 
 ## References
 
-* K. Borsuk, *Über Schnitte der euklidischen Räume*, Math. Ann. **106** (1932), 239–248.
-* S. Janiszewski, *Sur les coupures du plan faites par les continus*, Prace Mat.-Fiz. **26** (1913).
-* R. B. Burckel, *An Introduction to Classical Complex Analysis I*, §4.
-* J. R. Munkres, *Topology*, §61–63.
+* K. Borsuk, _Über Schnitte der euklidischen Räume_, Math. Ann. *106* (1932), 239–248.
+* S. Janiszewski, _Sur les coupures du plan faites par les continus_, Prace Mat.-Fiz. *26* (1913).
+* R. B. Burckel, _An Introduction to Classical Complex Analysis I_, §4.
+* J. R. Munkres, _Topology_, §61–63.
 -/
 
 public section
@@ -136,9 +148,9 @@ variable {K : Set ℂ} {a b : ℂ}
 
 /-! ## Borsuk's separation theorem -/
 
-/-- The heart of `TauCeti.mem_connectedComponentIn_of_hasContinuousLogOn`, in the case where the
-component of the *first* point is bounded. The two points are then exchanged, and the Borsuk map
-inverted, to cover the other case. -/
+/-- The heart of {forward}`TauCeti.mem_connectedComponentIn_of_hasContinuousLogOn`, in the case
+where the component of the _first_ point is bounded. The two points are then exchanged, and the
+Borsuk map inverted, to cover the other case. -/
 private theorem not_hasContinuousLogOn_of_isBounded_connectedComponentIn (hK : IsClosed K)
     (ha : a ∉ K) (hb : b ∉ K) (hab : b ∉ connectedComponentIn Kᶜ a)
     (hVb : IsBounded (connectedComponentIn Kᶜ a)) :
@@ -196,15 +208,16 @@ private theorem not_hasContinuousLogOn_of_isBounded_connectedComponentIn (hK : I
   exact not_hasContinuousLogOn_sub_sphere hR.le a
     ((hΦlog.mono (subset_univ _)).congr hsphere)
 
-/-- **Borsuk's separation theorem.** If the Borsuk map `z ↦ (z - a) / (z - b)` of two points
-outside a bounded closed set `K ⊆ ℂ` has a continuous logarithm on `K`, then `K` does not separate
-them: `b` lies in the connected component of `a` in `Kᶜ`.
+/-- *Borsuk's separation theorem.* If the Borsuk map $`z \mapsto (z - a) / (z - b)` of two points
+outside a bounded closed set $`K \subseteq \mathbb{C}` has a continuous logarithm on {lean}`K`, then
+{lean}`K` does not separate them: {lean}`b` lies in the connected component of {lean}`a` in $`K^c`.
 
-That the two points lie outside `K` is not assumed: the Borsuk map vanishes at `a` and, by the
-division convention, at `b` as well, so a logarithm on `K` already excludes both from `K`.
+That the two points lie outside {lean}`K` is not assumed: the Borsuk map vanishes at {lean}`a` and,
+by the division convention, at {lean}`b` as well, so a logarithm on {lean}`K` already excludes both
+from {lean}`K`.
 
-This is the converse of `TauCeti.hasContinuousLogOn_sub_div_sub`, and the direction that fails
-without boundedness — the real axis separates `i` from `-i` while carrying a logarithm of their
+This is the converse of {name}`TauCeti.hasContinuousLogOn_sub_div_sub`, and the direction that fails
+without boundedness — the real axis separates $`i` from $`-i` while carrying a logarithm of their
 Borsuk map. -/
 theorem mem_connectedComponentIn_of_hasContinuousLogOn (hK : IsClosed K) (hKb : IsBounded K)
     (hlog : HasContinuousLogOn (fun z => (z - a) / (z - b)) K) :
@@ -224,19 +237,20 @@ theorem mem_connectedComponentIn_of_hasContinuousLogOn (hK : IsClosed K) (hKb : 
       (mem_filledHull_iff.mp hB) ?_
     exact hlog.inv.congr fun z _ => inv_div _ _
 
-/-- **The Borsuk criterion.** For two points outside a bounded closed set `K ⊆ ℂ`, the Borsuk map
-`z ↦ (z - a) / (z - b)` has a continuous logarithm on `K` exactly when `K` fails to separate the
-two points; both sides already force `a` and `b` outside `K`. The easy direction is
-`TauCeti.hasContinuousLogOn_sub_div_sub`, the hard one
-`TauCeti.mem_connectedComponentIn_of_hasContinuousLogOn`. -/
+/-- *The Borsuk criterion.* For two points outside a bounded closed set $`K \subseteq \mathbb{C}`,
+the Borsuk map $`z \mapsto (z - a) / (z - b)` has a continuous logarithm on {lean}`K` exactly when
+{lean}`K` fails to separate the two points; both sides already force {lean}`a` and {lean}`b` outside
+{lean}`K`. The easy direction is {name}`TauCeti.hasContinuousLogOn_sub_div_sub`, the hard one
+{name}`TauCeti.mem_connectedComponentIn_of_hasContinuousLogOn`. -/
 theorem hasContinuousLogOn_sub_div_sub_iff (hK : IsClosed K) (hKb : IsBounded K) :
     HasContinuousLogOn (fun z => (z - a) / (z - b)) K ↔ b ∈ connectedComponentIn Kᶜ a :=
   ⟨mem_connectedComponentIn_of_hasContinuousLogOn hK hKb, hasContinuousLogOn_sub_div_sub hK⟩
 
 /-! ## Janiszewski's theorem -/
 
-/-- **Janiszewski's theorem.** If two bounded closed subsets `S`, `T` of the plane have preconnected
-intersection and neither separates `a` from `b`, then their union does not separate them either. -/
+/-- *Janiszewski's theorem.* If two bounded closed subsets {lean}`S`, {lean}`T` of the plane have
+preconnected intersection and neither separates {lean}`a` from {lean}`b`, then their union does not
+separate them either. -/
 theorem janiszewski {S T : Set ℂ} (hS : IsClosed S) (hT : IsClosed T) (hSb : IsBounded S)
     (hTb : IsBounded T) (hST : IsPreconnected (S ∩ T))
     (hSsep : b ∈ connectedComponentIn Sᶜ a) (hTsep : b ∈ connectedComponentIn Tᶜ a) :
@@ -247,10 +261,11 @@ theorem janiszewski {S T : Set ℂ} (hS : IsClosed S) (hT : IsClosed T) (hSb : I
 
 /-! ## Janiszewski's second theorem -/
 
-/-- **If two closed connected sets do not separate the plane, logarithms of the Borsuk map of two
-common points exist off their intersection.** Let `S`, `T` be closed and preconnected, both
-containing `a` and `b`, with `(S ∪ T)ᶜ` preconnected. Then `z ↦ (z - a) / (z - b)` has a continuous
-logarithm on every compact `Z` disjoint from `S ∩ T`. -/
+/-- *If two closed connected sets do not separate the plane, logarithms of the Borsuk map of two
+common points exist off their intersection.* Let {lean}`S`, {lean}`T` be closed and preconnected,
+both containing {lean}`a` and {lean}`b`, with $`(S \cup T)^c` preconnected. Then
+$`z \mapsto (z - a) / (z - b)` has a continuous logarithm on every compact {lean}`Z` disjoint from
+$`S \cap T`. -/
 theorem hasContinuousLogOn_sub_div_sub_of_isPreconnected_compl_union {S T Z : Set ℂ}
     (hS : IsClosed S) (hT : IsClosed T) (hSc : IsPreconnected S) (hTc : IsPreconnected T)
     (ha : a ∈ S ∩ T) (hb : b ∈ S ∩ T) (hD : IsPreconnected (S ∪ T)ᶜ) (hZ : IsCompact Z)
@@ -294,9 +309,9 @@ theorem hasContinuousLogOn_sub_div_sub_of_isPreconnected_compl_union {S T Z : Se
   · exact Or.inl (Or.inl ⟨hz, h⟩)
   · exact Or.inr (Or.inl ⟨hz, h⟩)
 
-/-- **Janiszewski's second theorem.** If two closed preconnected subsets `S`, `T` of the plane have
-a bounded intersection that is not preconnected, then their union separates the plane: the
-complement of `S ∪ T` is not preconnected. -/
+/-- *Janiszewski's second theorem.* If two closed preconnected subsets {lean}`S`, {lean}`T` of the
+plane have a bounded intersection that is not preconnected, then their union separates the plane:
+the complement of $`S \cup T` is not preconnected. -/
 theorem not_isPreconnected_compl_union_of_not_isPreconnected_inter {S T : Set ℂ}
     (hS : IsClosed S) (hT : IsClosed T) (hSc : IsPreconnected S) (hTc : IsPreconnected T)
     (hSTb : IsBounded (S ∩ T)) (hST : ¬ IsPreconnected (S ∩ T)) : ¬ IsPreconnected (S ∪ T)ᶜ := by
@@ -343,9 +358,9 @@ theorem not_isPreconnected_compl_union_of_not_isPreconnected_inter {S T : Set �
 
 /-! ## Filled hulls through logarithms -/
 
-/-- Some point `b` outside the filled hull of a bounded set `K ⊆ ℂ` makes `z ↦ z - b` have a
-continuous logarithm on `K`: far to the left of `K`, the values `z - b` lie in the right
-half-plane. -/
+/-- Some point $`b` outside the filled hull of a bounded set $`K \subseteq \mathbb{C}` makes
+$`z \mapsto z - b` have a continuous logarithm on {lean}`K`: far to the left of {lean}`K`, the
+values $`z - b` lie in the right half-plane. -/
 private theorem exists_notMem_filledHull_hasContinuousLogOn_sub (hKb : IsBounded K) :
     ∃ b ∉ filledHull K, HasContinuousLogOn (fun z => z - b) K := by
   obtain ⟨R, hR⟩ := (isBounded_filledHull.mpr hKb).subset_closedBall 0
@@ -359,9 +374,10 @@ private theorem exists_notMem_filledHull_hasContinuousLogOn_sub (hKb : IsBounded
     simp only [sub_re, neg_re, ofReal_re]
     linarith [neg_abs_le z.re, abs_re_le_norm z, le_abs_self R]
 
-/-- **A point lies outside the filled hull of a bounded closed set exactly when the map to it has a
-continuous logarithm there.** For `K ⊆ ℂ` bounded and closed, `z ↦ z - a` has a continuous
-logarithm on `K` if and only if `a` lies in the unbounded component of `Kᶜ`. -/
+/-- *A point lies outside the filled hull of a bounded closed set exactly when the map to it has a
+continuous logarithm there.* For $`K \subseteq \mathbb{C}` bounded and closed, $`z \mapsto z - a`
+has a continuous logarithm on {lean}`K` if and only if {lean}`a` lies in the unbounded component of
+$`K^c`. -/
 theorem hasContinuousLogOn_sub_iff_notMem_filledHull (hK : IsClosed K) (hKb : IsBounded K) :
     HasContinuousLogOn (fun z => z - a) K ↔ a ∉ filledHull K := by
   obtain ⟨b, hb, hlogb⟩ := exists_notMem_filledHull_hasContinuousLogOn_sub hKb

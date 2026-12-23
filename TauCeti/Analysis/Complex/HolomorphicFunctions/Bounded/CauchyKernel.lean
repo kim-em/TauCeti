@@ -10,28 +10,35 @@ public import TauCeti.Analysis.Contour.Cycle.Basic
 import TauCeti.Analysis.Analytic.Constructions
 import TauCeti.Analysis.Contour.Cycle.Residue
 import TauCeti.Analysis.Normed.Field.Inversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy kernel as a holomorphic map into bounded holomorphic functions
 
-Let `U ⊆ ℂ` be open. For a point `ζ` outside the closure of `U`, the Cauchy kernel
-`z ↦ (ζ - z)⁻¹` is holomorphic on `U` and bounded there by the inverse of the distance from `ζ`
-to `U`. This file packages it as an element
-`TauCeti.BoundedHolomorphicFunctions.cauchyKernel U ζ` of the Banach space `H^∞(U)` and proves
-that `ζ ↦ cauchyKernel U ζ` is holomorphic, as a map into `H^∞(U)`, off the closure of `U`
-(`TauCeti.BoundedHolomorphicFunctions.differentiableOn_cauchyKernel`).
+Let $`U \subseteq \mathbb{C}` be open. For a point $`\zeta` outside the closure of $`U`, the Cauchy
+kernel $`z \mapsto (\zeta - z)^{-1}` is holomorphic on $`U` and bounded there by the inverse of the
+distance from $`\zeta` to $`U`. This file packages it as an element
+{forward_lean}`TauCeti.BoundedHolomorphicFunctions.cauchyKernel U ζ` of the Banach space
+$`H^{\infty}(U)` and proves that
+{forward_lean (ns := TauCeti.BoundedHolomorphicFunctions)}`fun ζ ↦ cauchyKernel U ζ` is holomorphic,
+as a map into $`H^{\infty}(U)`, off the closure of $`U`
+({forward}`TauCeti.BoundedHolomorphicFunctions.differentiableOn_cauchyKernel`).
 
 Together with the Cauchy integral formula, this writes a function holomorphic near the closure of
-`U` as an `H^∞(U)`-valued contour integral of Cauchy kernels over a cycle outside the closure of `U`
-(`TauCeti.BoundedHolomorphicFunctions.eqOn_extend_integral_smul_cauchyKernel`), so that a
-continuous linear functional on `H^∞(U)` can be moved inside the Cauchy integral. Applied to
-the functional `φ ↦ T(φ)` this gives the classical Fantappiè transform `ζ ↦ (2πi)⁻¹ T((ζ - ·)⁻¹)`
-of an analytic functional `T` (`TauCeti.Hyperfunction.fantappieTransform`), which is holomorphic
-and vanishes at infinity.
+$`U` as an $`H^{\infty}(U)`-valued contour integral of Cauchy kernels over a cycle outside the
+closure of $`U`
+({forward}`TauCeti.BoundedHolomorphicFunctions.eqOn_extend_integral_smul_cauchyKernel`), so that a
+continuous linear functional on $`H^{\infty}(U)` can be moved inside the Cauchy integral. Applied to
+the functional $`\varphi \mapsto T(\varphi)` this gives the classical Fantappiè transform
+$`\zeta \mapsto (2\pi i)^{-1} T((\zeta - \cdot)^{-1})` of an analytic functional $`T`
+({name (scope := "TauCeti.Analysis.Hyperfunction.GermDuality")}`TauCeti.Hyperfunction.fantappieTransform`),
+which is holomorphic and vanishes at infinity.
 
 ## References
 
-* G. Köthe, *Dualität in der Funktionentheorie*, J. Reine Angew. Math. **191** (1953), 30–49.
+* G. Köthe, _Dualität in der Funktionentheorie_, J. Reine Angew. Math. *191* (1953), 30–49.
 -/
 
 public section
@@ -46,9 +53,9 @@ namespace TauCeti.BoundedHolomorphicFunctions
 variable {U : Opens ℂ} {ζ z : ℂ}
 
 open scoped Classical in
-/-- The **Cauchy kernel** `z ↦ (ζ - z)⁻¹` as a bounded holomorphic function on the open set `U`,
-for a point `ζ` outside the closure of `U`. For `ζ` in the closure of `U` it is `0` by
-convention. -/
+/-- The *Cauchy kernel* $`z \mapsto (\zeta - z)^{-1}` as a bounded holomorphic function on the open
+set {lean}`U`, for a point {lean}`ζ` outside the closure of {lean}`U`. For {lean}`ζ` in the closure
+of {lean}`U` it is $`0` by convention. -/
 def cauchyKernel (U : Opens ℂ) (ζ : ℂ) : boundedHolomorphicFunctions ℂ U :=
   if hζ : ζ ∈ closure (U : Set ℂ) then 0 else
     of U (fun z ↦ (ζ - z)⁻¹)
@@ -69,8 +76,8 @@ theorem extend_cauchyKernel (hζ : ζ ∉ closure (U : Set ℂ)) (hz : z ∈ U) 
 theorem cauchyKernel_of_mem_closure (hζ : ζ ∈ closure (U : Set ℂ)) : cauchyKernel U ζ = 0 := by
   simp [cauchyKernel, hζ]
 
-/-- The supremum norm of the Cauchy kernel on `U` is at most the inverse distance from `ζ`
-to `U`. -/
+/-- The supremum norm of the Cauchy kernel on {lean}`U` is at most the inverse distance from
+{lean}`ζ` to {lean}`U`. -/
 theorem norm_cauchyKernel_le (U : Opens ℂ) (ζ : ℂ) : ‖cauchyKernel U ζ‖ ≤ (infDist ζ U)⁻¹ := by
   by_cases hζ : ζ ∈ closure (U : Set ℂ)
   · rw [cauchyKernel_of_mem_closure hζ, norm_zero]
@@ -80,8 +87,9 @@ theorem norm_cauchyKernel_le (U : Opens ℂ) (ζ : ℂ) : ‖cauchyKernel U ζ�
     rw [cauchyKernel_apply hζ]
     exact norm_inv_sub_le_inv_infDist hζ z.property
 
-/-- **The Cauchy kernel is holomorphic in its pole.** As a map into `H^∞(U)`, `ζ ↦ (ζ - ·)⁻¹` is
-complex differentiable at every point outside the closure of `U`. -/
+/-- *The Cauchy kernel is holomorphic in its pole.* As a map into $`H^{\infty}(U)`,
+$`\zeta \mapsto (\zeta - \cdot)^{-1}` is complex differentiable at every point outside the closure
+of {lean}`U`. -/
 theorem differentiableAt_cauchyKernel {ζ₀ : ℂ} (hζ₀ : ζ₀ ∉ closure (U : Set ℂ)) :
     DifferentiableAt ℂ (cauchyKernel U) ζ₀ := by
   obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.1 isClosed_closure.isOpen_compl ζ₀ hζ₀
@@ -116,16 +124,19 @@ theorem differentiableAt_cauchyKernel {ζ₀ : ℂ} (hζ₀ : ζ₀ ∉ closure 
   exact norm_inv_sub_sub_inv_sub_add_le (half_pos hδ) hδ (hfar' ζ hζ z z.property)
     (hfar z z.property)
 
-/-- As a map into `H^∞(U)`, the Cauchy kernel is holomorphic off the closure of `U`. -/
+/-- As a map into $`H^{\infty}(U)`, the Cauchy kernel is holomorphic off the closure of {lean}`U`.
+-/
 theorem differentiableOn_cauchyKernel (U : Opens ℂ) :
     DifferentiableOn ℂ (cauchyKernel U) (closure (U : Set ℂ))ᶜ :=
   fun _ hζ ↦ (differentiableAt_cauchyKernel hζ).differentiableWithinAt
 
 open TauCeti.Contour in
-/-- **Cauchy's integral formula in `H^∞`.** Let `f` be holomorphic on an open set `W`, and let `Γ`
-be a cycle in `W` outside the closure of `U`, null-homologous in `W` and winding once around every
-point of `U`. Then the `H^∞(U)`-valued contour integral `(2πi)⁻¹ ∮_Γ f(ζ) (ζ - ·)⁻¹ dζ` agrees
-with `f` on `U`. -/
+/-- *Cauchy's integral formula in $`H^{\infty}`.* Let {lean}`f` be holomorphic on an open set
+{lean}`W`, and let {lean}`Γ` be a cycle in {lean}`W` outside the closure of {lean}`U`,
+null-homologous in {lean}`W` and winding once around every point of {lean}`U`. Then the
+$`H^{\infty}(U)`-valued contour integral
+$`(2\pi i)^{-1} \oint_\Gamma f(\zeta) (\zeta - \cdot)^{-1} \, d\zeta` agrees with {lean}`f` on
+{lean}`U`. -/
 theorem eqOn_extend_integral_smul_cauchyKernel {W : Set ℂ} (hW : IsOpen W) {f : ℂ → ℂ}
     (hf : DifferentiableOn ℂ f W) {Γ : Cycle} (hΓ : Γ.IsIn (W \ closure (U : Set ℂ)))
     (hΓW : Γ.IsNullHomologous W) (hΓU : ∀ z ∈ U, Cycle.windingNumber z Γ = 1) :

@@ -8,34 +8,40 @@ module
 public import Mathlib.Analysis.Complex.OperatorNorm
 import TauCeti.Analysis.RCLike.OperatorNorm
 import TauCeti.LinearAlgebra.Complex.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds for real-linear maps out of the complex line
 
-The values on `1` and `I` determine a continuous real-linear map on every complex vector
-(`ContinuousLinearMap.apply_eq_re_smul_one_add_im_smul_I`), so one vanishing at `1` and nonzero
-somewhere is nonzero at `I` (`ContinuousLinearMap.apply_I_ne_zero_of_apply_one_eq_zero`).
-A real-linear map is the sum of its values at `1` and `I` weighted by the real and imaginary
-parts (`ContinuousLinearMap.eq_reCLM_smulRight_add_imCLM_smulRight`, and for families
-`ContinuousLinearMap.fun_eq_smulRightL_reCLM_add_smulRightL_imCLM`), so the coefficients of a
-continuous family `x ↦ re ⬝ P x + im ⬝ Q x` are continuous
-(`Continuous.continuous_coeffs_of_eq_reCLM_smulRight_add_imCLM_smulRight`). A complex antilinear
-one is determined by its value at `1`: it is `w ↦ conj w • L 1`, the image of `L 1` under
-`ContinuousLinearMap.antilinearOfOneL`
-(`ContinuousLinearMap.antilinearOfOneL_apply_eq_of_antilinear`).
-For a real bilinear map `B` on `ℂ` with `B 1 I = B I 1`, the trace `B a a + B (I a) (I a)` over the
-orthogonal pair `a, I a` is `‖a‖²` times the trace over `1, I`
-(`ContinuousLinearMap.apply_add_apply_I_mul_eq_norm_sq_smul`).
+The values on $`1` and $`I` determine a continuous real-linear map on every complex vector
+({forward}`ContinuousLinearMap.apply_eq_re_smul_one_add_im_smul_I`), so one vanishing at $`1` and
+nonzero somewhere is nonzero at $`I`
+({forward}`ContinuousLinearMap.apply_I_ne_zero_of_apply_one_eq_zero`). A real-linear map is the sum
+of its values at $`1` and $`I` weighted by the real and imaginary parts
+({forward}`ContinuousLinearMap.eq_reCLM_smulRight_add_imCLM_smulRight`, and for families
+{forward}`ContinuousLinearMap.fun_eq_smulRightL_reCLM_add_smulRightL_imCLM`), so the coefficients of
+a continuous family $`x \mapsto re \cdot P x + im \cdot Q x` are continuous
+({forward}`Continuous.continuous_coeffs_of_eq_reCLM_smulRight_add_imCLM_smulRight`). A complex
+antilinear one is determined by its value at $`1`: it is
+$`w \mapsto \operatorname{conj}(w) \cdot L(1)`, the image of $`L(1)` under
+{forward}`ContinuousLinearMap.antilinearOfOneL`
+({forward}`ContinuousLinearMap.antilinearOfOneL_apply_eq_of_antilinear`). For a real bilinear map
+$`B` on $`\mathbb{C}` with $`B(1, I) = B(I, 1)`, the trace $`B(a, a) + B(I a, I a)` over the
+orthogonal pair $`a, I a` is $`\|a\|^2` times the trace over $`1, I`
+({forward}`ContinuousLinearMap.apply_add_apply_I_mul_eq_norm_sq_smul`).
 
-Multiplication by `c : ℂ` is a similarity of ratio `‖c‖`, so precomposing a real-linear map with
-it multiplies the operator norm by `‖c‖`
-(`ContinuousLinearMap.norm_comp_restrictScalars_smulRight_one`). Conversely, if `L I = A (L 1)`
-for an endomorphism `A` with `A² = -1` and `‖A‖ ≤ M`, then `L` is complex linear for `A`, and its
-value at any `a` controls its value at `1`: `‖a‖ * ‖L 1‖ ≤ (1 + M) * ‖L a‖`
-(`ContinuousLinearMap.norm_mul_norm_apply_one_le_of_apply_I_eq`).
+Multiplication by $`c : \mathbb{C}` is a similarity of ratio $`\|c\|`, so precomposing a real-linear
+map with it multiplies the operator norm by $`\|c\|`
+({forward}`ContinuousLinearMap.norm_comp_restrictScalars_smulRight_one`). Conversely, if
+$`L(I) = A(L(1))` for an endomorphism $`A` with $`A^2 = -1` and $`\|A\| \le M`, then $`L` is complex
+linear for $`A`, and its value at any $`a` controls its value at $`1`:
+$`\|a\| \cdot \|L(1)\| \le (1 + M) \cdot \|L(a)\|`
+({forward}`ContinuousLinearMap.norm_mul_norm_apply_one_le_of_apply_I_eq`).
 
-The norm bounds in terms of the values on `1` and `I` hold over any `RCLike` field and live in
-`TauCeti.Analysis.RCLike.OperatorNorm`.
+The norm bounds in terms of the values on $`1` and $`I` hold over any {name}`RCLike` field and live
+in {module}`TauCeti.Analysis.RCLike.OperatorNorm`.
 -/
 
 public section
@@ -43,59 +49,63 @@ public section
 namespace ContinuousLinearMap
 
 /-- A continuous real-linear map out of the complex plane is evaluated in the real basis
-`(1,I)`. -/
+$`(1,I)`. -/
 theorem apply_eq_re_smul_one_add_im_smul_I {F : Type*} [TopologicalSpace F] [AddCommMonoid F]
     [Module ℝ F] (L : ℂ →L[ℝ] F) (z : ℂ) : L z = z.re • L 1 + z.im • L Complex.I :=
   L.toLinearMap.apply_eq_re_smul_one_add_im_smul_I z
 
-/-- A continuous real-linear map out of `ℂ` vanishing at `1` and nonzero somewhere is nonzero at
-`I`. -/
+/-- A continuous real-linear map out of $`\mathbb{C}` vanishing at $`1` and nonzero somewhere is
+nonzero at $`I`. -/
 theorem apply_I_ne_zero_of_apply_one_eq_zero {F : Type*} [TopologicalSpace F] [AddCommMonoid F]
     [Module ℝ F] {L : ℂ →L[ℝ] F} (h1 : L 1 = 0) {v : ℂ} (hv : L v ≠ 0) : L Complex.I ≠ 0 :=
   fun hI ↦ hv (by rw [L.apply_eq_re_smul_one_add_im_smul_I, h1, hI, smul_zero, smul_zero, add_zero])
 
-/-- A real-linear map out of `ℂ` is determined by its values at `1` and `I`:
-`L = re ⬝ L 1 + im ⬝ L I`. -/
+/-- A real-linear map out of $`\mathbb{C}` is determined by its values at $`1` and $`I`:
+$`L = re \cdot L 1 + im \cdot L I`. -/
 theorem eq_reCLM_smulRight_add_imCLM_smulRight {V : Type*} [SeminormedAddCommGroup V]
     [NormedSpace ℝ V] (L : ℂ →L[ℝ] V) :
     L = Complex.reCLM.smulRight (L 1) + Complex.imCLM.smulRight (L Complex.I) := by
   ext z
   simp [L.apply_eq_re_smul_one_add_im_smul_I z]
 
-/-- The complex antilinear real-linear map out of `ℂ` with value `v` at `1`, `w ↦ conj w • v`, as
-a continuous linear map in `v`: `ContinuousLinearMap.smulRightL` applied to complex conjugation. -/
+/-- The complex antilinear real-linear map out of $`\mathbb{C}` with value $`v` at $`1`,
+$`w \mapsto \operatorname{conj}(w) \cdot v`, as a continuous linear map in $`v`:
+{name}`ContinuousLinearMap.smulRightL` applied to complex conjugation. -/
 noncomputable def antilinearOfOneL (V : Type*) [SeminormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedSpace ℂ V] [IsScalarTower ℝ ℂ V] : V →L[ℝ] ℂ →L[ℝ] V :=
   smulRightL ℝ ℝ ℂ ℂ V (Complex.conjCLE : ℂ →L[ℝ] ℂ)
 
-/-- **The antilinear map with value `v` at `1`** is `w ↦ conj w • v`. -/
+/-- *The antilinear map with value {lean}`v` at $`1`* is
+$`w \mapsto \operatorname{conj}(w) \cdot v`. -/
 @[simp]
 theorem antilinearOfOneL_apply_apply {V : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedSpace ℂ V] [IsScalarTower ℝ ℂ V] (v : V) (w : ℂ) :
     antilinearOfOneL V v w = (starRingEnd ℂ w) • v := by
   simp [antilinearOfOneL]
 
-/-- `antilinearOfOneL V v` has value `v` at `1`. -/
+/-- {lean}`antilinearOfOneL V v` has value {lean}`v` at $`1`. -/
 theorem antilinearOfOneL_apply_apply_one {V : Type*} [SeminormedAddCommGroup V]
     [NormedSpace ℝ V] [NormedSpace ℂ V] [IsScalarTower ℝ ℂ V] (v : V) :
     antilinearOfOneL V v 1 = v := by
   simp
 
-/-- `antilinearOfOneL V` is injective: `antilinearOfOneL V v` has value `v` at `1`. -/
+/-- {lean}`antilinearOfOneL V` is injective: {lean}`antilinearOfOneL V` applied to $`v` has value
+$`v` at $`1`. -/
 theorem antilinearOfOneL_injective {V : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedSpace ℂ V] [IsScalarTower ℝ ℂ V] : Function.Injective (antilinearOfOneL V) :=
   fun u v h ↦ by
     simpa only [antilinearOfOneL_apply_apply_one] using congrArg (fun L : ℂ →L[ℝ] V ↦ L 1) h
 
-/-- `antilinearOfOneL V v` is complex antilinear: `w ↦ conj w • v` anticommutes with `i`, since
-`conj (i w) = -i conj w`. -/
+/-- {lean}`antilinearOfOneL V v` is complex antilinear: $`w \mapsto \operatorname{conj}(w) \cdot v`
+anticommutes with $`i`, since $`\operatorname{conj}(i w) = -i \operatorname{conj}(w)`. -/
 theorem antilinearOfOneL_apply_I_smul {V : Type*} [SeminormedAddCommGroup V]
     [NormedSpace ℝ V] [NormedSpace ℂ V] [IsScalarTower ℝ ℂ V] (v : V) (w : ℂ) :
     antilinearOfOneL V v (Complex.I • w) = -(Complex.I • antilinearOfOneL V v w) := by
   simp [smul_smul]
 
-/-- **Antilinear maps are determined by their value at `1`.** A complex antilinear real-linear map
-out of `ℂ` is the antilinear map with its value at `1`: `L w = conj w • L 1`. -/
+/-- *Antilinear maps are determined by their value at $`1`.* A complex antilinear real-linear map
+out of $`\mathbb{C}` is the antilinear map with its value at $`1`:
+$`L(w) = \operatorname{conj}(w) \cdot L(1)`. -/
 theorem antilinearOfOneL_apply_eq_of_antilinear {V : Type*} [SeminormedAddCommGroup V]
     [NormedSpace ℝ V] [NormedSpace ℂ V] [IsScalarTower ℝ ℂ V] (L : ℂ →L[ℝ] V)
     (hL : ∀ v, L (Complex.I • v) = -(Complex.I • L v)) : antilinearOfOneL V (L 1) = L := by
@@ -103,8 +113,9 @@ theorem antilinearOfOneL_apply_eq_of_antilinear {V : Type*} [SeminormedAddCommGr
   ext w
   simpa using (L.toLinearMap.map_smul_eq_conj_smul_of_map_I_smul hL w 1).symm
 
-/-- A family of real-linear maps out of `ℂ` splits through its values at `1` and `I`, written
-with the continuous linear maps `smulRightL` so that it can be postcomposed in families. -/
+/-- A family of real-linear maps out of $`\mathbb{C}` splits through its values at $`1` and $`I`,
+written with the continuous linear maps {name}`smulRightL` so that it can be postcomposed in
+families. -/
 theorem fun_eq_smulRightL_reCLM_add_smulRightL_imCLM {X V : Type*} [SeminormedAddCommGroup V]
     [NormedSpace ℝ V] (D : X → ℂ →L[ℝ] V) :
     D = (fun x => smulRightL ℝ ℝ ℝ ℂ V Complex.reCLM (D x 1)) +
@@ -114,9 +125,9 @@ theorem fun_eq_smulRightL_reCLM_add_smulRightL_imCLM {X V : Type*} [SeminormedAd
   ext z
   simp
 
-/-- **The coefficients of a continuous family `P dx + Q dy` are continuous.** If a continuous
-family of real-linear maps out of `ℂ` is `x ↦ re ⬝ P x + im ⬝ Q x`, then `P` and `Q` are
-continuous: they are its values at `1` and `I`. -/
+/-- *The coefficients of a continuous family $`P\,dx + Q\,dy` are continuous.* If a continuous
+family of real-linear maps out of $`\mathbb{C}` is $`x \mapsto re \cdot P x + im \cdot Q x`, then
+{lean}`P` and {lean}`Q` are continuous: they are its values at $`1` and $`I`. -/
 theorem _root_.Continuous.continuous_coeffs_of_eq_reCLM_smulRight_add_imCLM_smulRight
     {X V : Type*} [TopologicalSpace X] [SeminormedAddCommGroup V] [NormedSpace ℝ V]
     {D : X → ℂ →L[ℝ] V} (hD : Continuous D) {P Q : X → V}
@@ -125,8 +136,8 @@ theorem _root_.Continuous.continuous_coeffs_of_eq_reCLM_smulRight_add_imCLM_smul
   ⟨((apply ℝ V (1 : ℂ)).continuous.comp hD).congr fun x ↦ by simp [h x],
     ((apply ℝ V Complex.I).continuous.comp hD).congr fun x ↦ by simp [h x]⟩
 
-/-- For a real bilinear map `B` on `ℂ` with `B 1 I = B I 1`, the trace over the orthogonal pair
-`a, I a` is `‖a‖²` times the trace over `1, I`. -/
+/-- For a real bilinear map {lean}`B` on $`\mathbb{C}` with $`B(1, I) = B(I, 1)`, the trace over the
+orthogonal pair $`a, I a` is $`\|a\|^2` times the trace over $`1, I`. -/
 theorem apply_add_apply_I_mul_eq_norm_sq_smul {V : Type*} [SeminormedAddCommGroup V]
     [NormedSpace ℝ V] (B : ℂ →L[ℝ] ℂ →L[ℝ] V) (hB : B 1 Complex.I = B Complex.I 1) (a : ℂ) :
     B a a + B (Complex.I * a) (Complex.I * a) = ‖a‖ ^ 2 • (B 1 1 + B Complex.I Complex.I) := by
@@ -141,8 +152,8 @@ theorem apply_add_apply_I_mul_eq_norm_sq_smul {V : Type*} [SeminormedAddCommGrou
   simp only [map_add, map_smul, add_apply, smul_apply, hB]
   module
 
-/-- Precomposing a real-linear map out of the complex plane with multiplication by `c`, a
-similarity of ratio `‖c‖`, multiplies its operator norm by `‖c‖`. -/
+/-- Precomposing a real-linear map out of the complex plane with multiplication by {lean}`c`, a
+similarity of ratio $`\|c\|`, multiplies its operator norm by $`\|c\|`. -/
 theorem norm_comp_restrictScalars_smulRight_one {V : Type*} [SeminormedAddCommGroup V]
     [NormedSpace ℝ V] (L : ℂ →L[ℝ] V) (c : ℂ) :
     ‖L.comp ((smulRight (1 : ℂ →L[ℂ] ℂ) c).restrictScalars ℝ)‖ = ‖L‖ * ‖c‖ := by
@@ -161,9 +172,9 @@ theorem norm_comp_restrictScalars_smulRight_one {V : Type*} [SeminormedAddCommGr
         ((smulRight (1 : ℂ →L[ℂ] ℂ) c⁻¹).restrictScalars ℝ)‖ := congrArg norm hL
     _ ≤ _ := opNorm_comp_le _ _
 
-/-- **Inverse Cauchy--Riemann bound.** If a real-linear map out of the complex plane sends `I` to
-`A (L 1)`, where `A² = -1` and `‖A‖ ≤ M`, then its value at any `a` controls its value at `1`:
-`‖a‖ * ‖L 1‖ ≤ (1 + M) * ‖L a‖`. -/
+/-- *Inverse Cauchy--Riemann bound.* If a real-linear map out of the complex plane sends $`I` to
+{lean}`A (L 1)`, where $`A^2 = -1` and $`\|A\| \le M`, then its value at any {lean}`a` controls its
+value at $`1`: {lean}`‖a‖ * ‖L 1‖ ≤ (1 + M) * ‖L a‖`. -/
 theorem norm_mul_norm_apply_one_le_of_apply_I_eq {V : Type*} [SeminormedAddCommGroup V]
     [NormedSpace ℝ V] {L : ℂ →L[ℝ] V} {A : V →L[ℝ] V} {M : ℝ} (hL : L Complex.I = A (L 1))
     (hA : ∀ v, A (A v) = -v) (hAM : ‖A‖ ≤ M) (a : ℂ) : ‖a‖ * ‖L 1‖ ≤ (1 + M) * ‖L a‖ := by

@@ -8,16 +8,20 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Complex.Basic
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real coordinates of complex vectors
 
-`complexToRealEuclidean` identifies a finite complex vector with its real and imaginary
-coordinate blocks as a real continuous linear equivalence. It uses the product topology
-on complex vectors and the Euclidean topology on the real coordinates, so both directions
-are measurable for the Borel structures. `complexToRealPi` is the same splitting with plain
-functions `ι ⊕ ι → ℝ` as target, the coordinate spaces in which semialgebraic subsets of
-complex coordinate spaces are formed.
+{forward (full := TauCeti.complexToRealEuclidean)}`complexToRealEuclidean` identifies a finite
+complex vector with its real and imaginary coordinate blocks as a real continuous linear
+equivalence. It uses the product topology on complex vectors and the Euclidean topology on the real
+coordinates, so both directions are measurable for the Borel structures.
+{forward (full := TauCeti.complexToRealPi)}`complexToRealPi` is the same splitting with plain
+functions $`\iota \oplus \iota \to \mathbb{R}` as target, the coordinate spaces in which
+semialgebraic subsets of complex coordinate spaces are formed.
 -/
 
 public section
@@ -83,9 +87,9 @@ theorem complexToRealEuclidean_symm_apply_im (x : EuclideanSpace ℝ (ι ⊕ ι)
   simp [complexToRealEuclidean_symm_apply]
 
 /-- Split a complex vector into its real and imaginary coordinate blocks, with plain functions
-`ι ⊕ ι → ℝ` as target: `Sum.inl i` is the real part and `Sum.inr i` the imaginary part of the
-`i`-th coordinate. This is `TauCeti.complexToRealEuclidean` followed by forgetting the Euclidean
-structure. -/
+$`\iota \oplus \iota \to \mathbb{R}` as target: {forward_lean}`Sum.inl i` is the real part and
+{forward_lean}`Sum.inr i` the imaginary part of the $`i`-th coordinate. This is
+{name}`TauCeti.complexToRealEuclidean` followed by forgetting the Euclidean structure. -/
 noncomputable def complexToRealPi : (ι → ℂ) ≃L[ℝ] (ι ⊕ ι → ℝ) :=
   (complexToRealEuclidean ι).trans (EuclideanSpace.equiv (ι ⊕ ι) ℝ)
 
@@ -93,8 +97,8 @@ noncomputable def complexToRealPi : (ι → ℂ) ≃L[ℝ] (ι ⊕ ι → ℝ) :
 theorem complexToRealPi_apply (z : ι → ℂ) (k : ι ⊕ ι) :
     complexToRealPi ι z k = Sum.elim (fun i ↦ (z i).re) (fun i ↦ (z i).im) k := (rfl)
 
-/-- Forgetting the Euclidean structure of `TauCeti.complexToRealEuclidean` gives
-`TauCeti.complexToRealPi`. -/
+/-- Forgetting the Euclidean structure of {name}`TauCeti.complexToRealEuclidean` gives
+{name}`TauCeti.complexToRealPi`. -/
 theorem ofLp_complexToRealEuclidean (z : ι → ℂ) :
     (complexToRealEuclidean ι z).ofLp = complexToRealPi ι z := (rfl)
 

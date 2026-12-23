@@ -12,64 +12,84 @@ import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.Meromorphic.Conj
 import TauCeti.Analysis.Complex.GrowthOrder.Zero.Summability
 import TauCeti.Analysis.Meromorphic.Divisor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real-part cancellation in Hadamard expansions under functional symmetry
 
-For an entire function `f : ℂ → ℂ` of growth order at most `1` with `f 0 ≠ 0`, the generic Hadamard
-partial-fraction expansion
-`logDeriv f s = logDeriv f 0 + ∑' ρ, m_ρ * (1 / (s - ρ) + 1 / ρ)` contains the a priori unknown
-linear coefficient `logDeriv f 0`. When `f` obeys a functional-conjugation symmetry
-`f (a - z) = c * conj (f (conj z))` (as occurs for completed L-functions, with `a = 1` or more
-generally `a = w + 1` and `c` a root number up to sign, in particular `c = ±1` in the self-dual
-case) and `ρ ↦ m_ρ * Re (1 / ρ)` is summable on the divisor support (in particular whenever the
-zeros of `f` satisfy a one-sided bound `Re ρ ≤ B`), the real part of `logDeriv f 0` cancels
-completely:
+For an entire function $`f : \mathbb{C} \to \mathbb{C}` of growth order at most $`1` with
+$`f 0 \ne 0`, the generic Hadamard partial-fraction expansion
+$`\operatorname{logDeriv}(f, s) = \operatorname{logDeriv}(f, 0) + \sum_{\rho} m_{\rho} \cdot (1 / (s - \rho) + 1 / \rho)`
+contains the a priori unknown linear coefficient $`\operatorname{logDeriv}(f, 0)`. When $`f` obeys a
+functional-conjugation symmetry $`f(a - z) = c \cdot \operatorname{conj}(f(\operatorname{conj}(z)))`
+(as occurs for completed L-functions, with $`a = 1` or more generally $`a = w + 1` and $`c` a root
+number up to sign, in particular $`c = \pm1` in the self-dual case) and
+$`\rho \mapsto m_{\rho} \cdot \operatorname{Re} (1 / \rho)` is summable on the divisor support (in
+particular whenever the zeros of $`f` satisfy a one-sided bound $`\operatorname{Re} \rho \le B`),
+the real part of $`\operatorname{logDeriv}(f, 0)` cancels completely:
 
-* `f 0 ≠ 0` ensures `0` is not a zero of `f` (so `E₁(ρ⁻¹ * s)` and `1 / ρ` are nonsingular at every
-  zero) and, via `f (a - z) = c * conj (f (conj z))`, forces `c ≠ 0` and `f a ≠ 0`.
-* Combining `Re ρ ≤ B` with `a - conj` zero symmetry confines all zeros to
-  `|Re ρ| ≤ max B |Re a - B|` (`TauCeti.abs_re_le_max_of_re_le_of_sub_conj`), so
-  `∑' ρ, m_ρ * Re (1 / ρ)` and `∑' ρ, m_ρ * Re (1 / (s - ρ))` converge separately
-  (`TauCeti.OrderLE.summable_divisor_toNat_mul_re_one_div_of_re_le`,
-  `TauCeti.OrderLE.summable_divisor_toNat_mul_re_one_div_sub_of_re_le`).
-* Differentiating `f (a - z) = c * conj (f (conj z))` gives
-  `logDeriv f (a - conj z) = -conj (logDeriv f z)`, hence `Re (logDeriv f a) = -Re (logDeriv f 0)`,
-  while permuting the divisor support by `ρ ↦ a - conj ρ` (`TauCeti.divisor_sub_conj`) identifies
-  `∑' ρ, m_ρ * Re (1 / (a - ρ))` with `∑' ρ, m_ρ * Re (1 / ρ)`. Evaluating the real-part expansion
-  at `s = a` yields `Re (logDeriv f 0) = -∑' ρ, m_ρ * Re (1 / ρ)` and cancels the constant term
-  from `Re (logDeriv f s)` at every `s` with `f s ≠ 0`.
+* $`f 0 \ne 0` ensures $`0` is not a zero of $`f` (so $`E_1(\rho^{-1} \cdot s)` and $`1 / \rho` are
+  nonsingular at every zero) and, via
+  $`f(a - z) = c \cdot \operatorname{conj}(f(\operatorname{conj}(z)))`, forces $`c \ne 0` and
+  $`f a \ne 0`.
+* Combining $`\operatorname{Re} \rho \le B` with $`a - \operatorname{conj}` zero symmetry confines
+  all zeros to $`|\operatorname{Re} \rho| \le \max B |\operatorname{Re} a - B|`
+  ({name}`TauCeti.abs_re_le_max_of_re_le_of_sub_conj`), so
+  $`\sum_{\rho} m_{\rho} \cdot \operatorname{Re} (1 / \rho)` and
+  $`\sum_{\rho} m_{\rho} \cdot \operatorname{Re} (1 / (s - \rho))` converge separately
+  ({forward}`TauCeti.OrderLE.summable_divisor_toNat_mul_re_one_div_of_re_le`,
+  {forward}`TauCeti.OrderLE.summable_divisor_toNat_mul_re_one_div_sub_of_re_le`).
+* Differentiating $`f(a - z) = c \cdot \operatorname{conj}(f(\operatorname{conj}(z)))` gives
+  $`\operatorname{logDeriv}(f, a - \operatorname{conj}(z)) = -\operatorname{conj}(\operatorname{logDeriv}(f, z))`,
+  hence
+  $`\operatorname{Re}(\operatorname{logDeriv}(f, a)) = -\operatorname{Re}(\operatorname{logDeriv}(f, 0))`,
+  while permuting the divisor support by $`\rho \mapsto a - \operatorname{conj}(\rho)`
+  ({name}`TauCeti.divisor_sub_conj`) identifies
+  $`\sum_{\rho} m_{\rho} \cdot \operatorname{Re} (1 / (a - \rho))` with
+  $`\sum_{\rho} m_{\rho} \cdot \operatorname{Re} (1 / \rho)`. Evaluating the real-part expansion at
+  $`s = a` yields
+  $`\operatorname{Re}(\operatorname{logDeriv}(f, 0)) = -\sum_{\rho} m_{\rho} \cdot \operatorname{Re} (1 / \rho)`
+  and cancels the constant term from $`\operatorname{Re}(\operatorname{logDeriv}(f, s))` at every
+  $`s` with $`f s \ne 0`.
 
 Under weaker hypotheses than a functional equation, the same cancellation holds when the zeros
-satisfy `0 ≤ Re ρ`, the divisor is preserved by `s ↦ 1 - conj s` and the logarithmic derivative
-satisfies `logDeriv f (1 - conj s) = -conj (logDeriv f s)`
-(`TauCeti.OrderLE.re_logDeriv_zero_eq_neg_tsum_of_reflect`,
-`TauCeti.OrderLE.re_logDeriv_eq_tsum_of_reflect`, `TauCeti.OrderLE.re_logDeriv_nonneg_of_reflect`).
-If merely the real parts of the zeros are bounded, `m_ρ Re (1 / ρ)` and `m_ρ Re (1 / (s - ρ))` are
-separately summable (`TauCeti.OrderLE.summable_divisor_mul_re_one_div`,
-`TauCeti.OrderLE.summable_divisor_mul_re_one_div_sub`).
+satisfy $`0 \le \operatorname{Re} \rho`, the divisor is preserved by
+$`s \mapsto 1 - \operatorname{conj}(s)` and the logarithmic derivative satisfies
+$`\operatorname{logDeriv}(f, 1 - \operatorname{conj}(s)) = -\operatorname{conj}(\operatorname{logDeriv}(f, s))`
+({forward}`TauCeti.OrderLE.re_logDeriv_zero_eq_neg_tsum_of_reflect`,
+{forward}`TauCeti.OrderLE.re_logDeriv_eq_tsum_of_reflect`,
+{forward}`TauCeti.OrderLE.re_logDeriv_nonneg_of_reflect`). If merely the real parts of the zeros are
+bounded, $`m_{\rho} \operatorname{Re} (1 / \rho)` and $`m_{\rho} \operatorname{Re} (1 / (s - \rho))`
+are separately summable ({forward}`TauCeti.OrderLE.summable_divisor_mul_re_one_div`,
+{forward}`TauCeti.OrderLE.summable_divisor_mul_re_one_div_sub`).
 
 ## Main results
 
-* `TauCeti.OrderLE.summable_divisor_toNat_mul_re_one_div_of_re_le`,
-  `TauCeti.OrderLE.summable_divisor_toNat_mul_re_one_div_sub_of_re_le`: separate summability of
-  `m_ρ * Re (1 / ρ)` and `m_ρ * Re (1 / (s - ρ))` from a one-sided bound `Re ρ ≤ B` and
-  `f (a - z) = c * conj (f (conj z))`.
-* `TauCeti.OrderLE.re_logDeriv_zero_eq_neg_tsum`:
-  `Re (logDeriv f 0) = -∑' ρ, m_ρ * Re (1 / ρ)` for an entire `f` of order at most `1` with
-  `f 0 ≠ 0`, `m_ρ * Re (1 / ρ)` summable on the divisor support, and
-  `f (a - z) = c * conj (f (conj z))`.
-* `TauCeti.OrderLE.re_logDeriv_eq_tsum`,
-  `TauCeti.OrderLE.sum_divisor_toNat_mul_re_one_div_sub_le_re_logDeriv`,
-  `TauCeti.OrderLE.re_logDeriv_nonneg`: the constant-free expansion
-  `Re (logDeriv f s) = ∑' ρ, m_ρ * Re (1 / (s - ρ))` away from the zeros of `f`, its finite
-  retained-zero subsum lower bound when `Re ρ ≤ Re s` on zeros outside `S`, and nonnegativity of
-  `Re (logDeriv f s)` to the right of all zeros.
+* {forward}`TauCeti.OrderLE.summable_divisor_toNat_mul_re_one_div_of_re_le`,
+  {forward}`TauCeti.OrderLE.summable_divisor_toNat_mul_re_one_div_sub_of_re_le`: separate
+  summability of $`m_{\rho} \cdot \operatorname{Re} (1 / \rho)` and
+  $`m_{\rho} \cdot \operatorname{Re} (1 / (s - \rho))` from a one-sided bound
+  $`\operatorname{Re} \rho \le B` and
+  $`f(a - z) = c \cdot \operatorname{conj}(f(\operatorname{conj}(z)))`.
+* {forward}`TauCeti.OrderLE.re_logDeriv_zero_eq_neg_tsum`:
+  $`\operatorname{Re}(\operatorname{logDeriv}(f, 0)) = -\sum_{\rho} m_{\rho} \cdot \operatorname{Re} (1 / \rho)`
+  for an entire $`f` of order at most $`1` with $`f 0 \ne 0`,
+  $`m_{\rho} \cdot \operatorname{Re} (1 / \rho)` summable on the divisor support, and
+  $`f(a - z) = c \cdot \operatorname{conj}(f(\operatorname{conj}(z)))`.
+* {forward}`TauCeti.OrderLE.re_logDeriv_eq_tsum`,
+  {forward}`TauCeti.OrderLE.sum_divisor_toNat_mul_re_one_div_sub_le_re_logDeriv`,
+  {forward}`TauCeti.OrderLE.re_logDeriv_nonneg`: the constant-free expansion
+  $`\operatorname{Re}(\operatorname{logDeriv}(f, s)) = \sum_{\rho} m_{\rho} \cdot \operatorname{Re} (1 / (s - \rho))`
+  away from the zeros of $`f`, its finite retained-zero subsum lower bound when
+  $`\operatorname{Re} \rho \le \operatorname{Re} s` on zeros outside $`S`, and nonnegativity of
+  $`\operatorname{Re}(\operatorname{logDeriv}(f, s))` to the right of all zeros.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., GTM 74, Chapters 11–12.
-* H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I*, Cambridge University
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., GTM 74, Chapters 11–12.
+* H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I_, Cambridge University
   Press, 2007, §§10.2 and 11.1.
 -/
 
@@ -80,9 +100,10 @@ open scoped BigOperators
 
 namespace TauCeti.OrderLE
 
-/-- Under `f (a - z) = c * conj (f (conj z))` and a one-sided bound `Re ρ ≤ B` on all zeros of an
-entire function `f` of order less than two, the real-part series `ρ ↦ m_ρ * Re (1 / ρ)` is
-summable on the divisor support. -/
+/-- Under $`f(a - z) = c \cdot \operatorname{conj}(f(\operatorname{conj}(z)))` and a one-sided bound
+$`\operatorname{Re} \rho \le B` on all zeros of an entire function {lean}`f` of order less than two,
+the real-part series $`\rho \mapsto m_{\rho} \cdot \operatorname{Re} (1 / \rho)` is summable on the
+divisor support. -/
 theorem summable_divisor_toNat_mul_re_one_div_of_re_le {f : ℂ → ℂ} {A : ℝ} (h : OrderLE f A)
     (hf : Differentiable ℂ f) (hA : A < 2) {B : ℝ} (hre : ∀ ρ : ℂ, f ρ = 0 → ρ.re ≤ B)
     {a c : ℂ} (hfe : ∀ z : ℂ, f (a - z) = c * conj (f (conj z))) :
@@ -91,9 +112,10 @@ theorem summable_divisor_toNat_mul_re_one_div_of_re_le {f : ℂ → ℂ} {A : �
   h.summable_divisor_toNat_mul_re_one_div hf hA
     fun _ hρ ↦ abs_re_le_max_of_re_le_of_sub_conj hre hfe hρ
 
-/-- Under `f (a - z) = c * conj (f (conj z))` and a one-sided bound `Re ρ ≤ B` on all zeros of an
-entire function `f` of order less than two, the real-part series `ρ ↦ m_ρ * Re (1 / (s - ρ))` is
-summable on the divisor support for every `s : ℂ`. -/
+/-- Under $`f(a - z) = c \cdot \operatorname{conj}(f(\operatorname{conj}(z)))` and a one-sided bound
+$`\operatorname{Re} \rho \le B` on all zeros of an entire function {lean}`f` of order less than two,
+the real-part series $`\rho \mapsto m_{\rho} \cdot \operatorname{Re} (1 / (s - \rho))` is summable
+on the divisor support for every $`s : \mathbb{C}`. -/
 theorem summable_divisor_toNat_mul_re_one_div_sub_of_re_le {f : ℂ → ℂ} {A : ℝ} (h : OrderLE f A)
     (hf : Differentiable ℂ f) (hA : A < 2) {B : ℝ} (hre : ∀ ρ : ℂ, f ρ = 0 → ρ.re ≤ B)
     {a c : ℂ} (hfe : ∀ z : ℂ, f (a - z) = c * conj (f (conj z))) (s : ℂ) :
@@ -102,10 +124,12 @@ theorem summable_divisor_toNat_mul_re_one_div_sub_of_re_le {f : ℂ → ℂ} {A 
   h.summable_divisor_toNat_mul_re_one_div_sub hf hA
     (fun _ hρ ↦ abs_re_le_max_of_re_le_of_sub_conj hre hfe hρ) s
 
-/-- **Real-part formula for the Hadamard linear constant.** Let `f` be entire of growth order at
-most `1` with `f 0 ≠ 0`, `ρ ↦ m_ρ * Re (1 / ρ)` summable on its divisor support, and
-`f (a - z) = c * conj (f (conj z))` for constants `a, c`. Then
-`Re (logDeriv f 0) = -∑' ρ, m_ρ * Re (1 / ρ)`. -/
+/-- *Real-part formula for the Hadamard linear constant.* Let {lean}`f` be entire of growth order at
+most $`1` with {lean}`f 0 ≠ 0`, $`\rho \mapsto m_{\rho} \cdot \operatorname{Re} (1 / \rho)` summable
+on its divisor support, and $`f(a - z) = c \cdot \operatorname{conj}(f(\operatorname{conj}(z)))` for
+constants $`a, c`. Then
+$`\operatorname{Re}(\operatorname{logDeriv}(f, 0)) = -\sum_{\rho} m_{\rho} \cdot \operatorname{Re} (1 / \rho)`.
+-/
 theorem re_logDeriv_zero_eq_neg_tsum {f : ℂ → ℂ}
     (h : OrderLE f 1) (hf : Differentiable ℂ f) (hf0 : f 0 ≠ 0)
     (hinv : Summable (fun ρ : (MeromorphicOn.divisor f Set.univ).support ↦
@@ -146,10 +170,13 @@ theorem re_logDeriv_zero_eq_neg_tsum {f : ℂ → ℂ}
   rw [hperm, hloga] at hexpa
   linarith
 
-/-- **Cancelled real-part expansion of the logarithmic derivative.** Let `f` be entire of growth
-order at most `1` with `f 0 ≠ 0`, `ρ ↦ m_ρ * Re (1 / ρ)` summable on its divisor support, and
-`f (a - z) = c * conj (f (conj z))`. Then for every `s` with `f s ≠ 0` one has
-`Re (logDeriv f s) = ∑' ρ, m_ρ * Re (1 / (s - ρ))`, with no additive constant. -/
+/-- *Cancelled real-part expansion of the logarithmic derivative.* Let {lean}`f` be entire of growth
+order at most $`1` with {lean}`f 0 ≠ 0`, $`\rho \mapsto m_{\rho} \cdot \operatorname{Re} (1 / \rho)`
+summable on its divisor support, and
+$`f(a - z) = c \cdot \operatorname{conj}(f(\operatorname{conj}(z)))`. Then for every {lean}`s` with
+{lean}`f s ≠ 0` one has
+$`\operatorname{Re}(\operatorname{logDeriv}(f, s)) = \sum_{\rho} m_{\rho} \cdot \operatorname{Re} (1 / (s - \rho))`,
+with no additive constant. -/
 theorem re_logDeriv_eq_tsum {f : ℂ → ℂ}
     (h : OrderLE f 1) (hf : Differentiable ℂ f) (hf0 : f 0 ≠ 0)
     (hinv : Summable (fun ρ : (MeromorphicOn.divisor f Set.univ).support ↦
@@ -162,10 +189,12 @@ theorem re_logDeriv_eq_tsum {f : ℂ → ℂ}
     h.re_logDeriv_zero_eq_neg_tsum hf hf0 hinv hfe]
   ring
 
-/-- **Retained-zero finite-subsum bound.** Let `f` be entire of growth order at most `1` with
-`f 0 ≠ 0` and `f (a - z) = c * conj (f (conj z))`. At any `s` with `f s ≠ 0` such that every zero
-`ρ` of `f` outside `S : Finset ℂ` satisfies `ρ.re ≤ s.re`, the finite subsum
-`∑ ρ ∈ S, m_ρ * Re (1 / (s - ρ))` is at most `Re (logDeriv f s)`. -/
+/-- *Retained-zero finite-subsum bound.* Let {lean}`f` be entire of growth order at most $`1` with
+{lean}`f 0 ≠ 0` and $`f(a - z) = c \cdot \operatorname{conj}(f(\operatorname{conj}(z)))`. At any
+{lean}`s` with {lean}`f s ≠ 0` such that every zero $`\rho` of {lean}`f` outside
+{lean}`S : Finset ℂ` satisfies $`\operatorname{Re} \rho \le \operatorname{Re} s`, the finite subsum
+$`\sum_{\rho \in S} m_{\rho} \cdot \operatorname{Re} (1 / (s - \rho))` is at most
+$`\operatorname{Re}(\operatorname{logDeriv}(f, s))`. -/
 theorem sum_divisor_toNat_mul_re_one_div_sub_le_re_logDeriv {f : ℂ → ℂ}
     (h : OrderLE f 1) (hf : Differentiable ℂ f) (hf0 : f 0 ≠ 0)
     {a c : ℂ} (hfe : ∀ z : ℂ, f (a - z) = c * conj (f (conj z)))
@@ -184,10 +213,12 @@ theorem sum_divisor_toNat_mul_re_one_div_sub_le_re_logDeriv {f : ℂ → ℂ}
     ((h.summable_divisor_toNat_mul_re_one_div_sub_iff hf (by norm_num) s).mpr hinv) S
     fun ρ hρS hρ ↦ hle ρ hρS ((hf.analyticAt ρ).apply_eq_zero_of_divisor_ne_zero hρ.ne')
 
-/-- **Nonnegativity of `Re (logDeriv f s)` to the right of all zeros.** Let `f` be entire of growth
-order at most `1` with `f 0 ≠ 0` and `f (a - z) = c * conj (f (conj z))`. At any `s` with
-`f s ≠ 0` such that every zero `ρ` of `f` satisfies `ρ.re ≤ s.re`, one has
-`0 ≤ Re (logDeriv f s)`. -/
+/-- *Nonnegativity of $`\operatorname{Re}(\operatorname{logDeriv}(f, s))` to the right of all
+zeros.* Let {lean}`f` be entire of growth order at most $`1` with {lean}`f 0 ≠ 0` and
+$`f(a - z) = c \cdot \operatorname{conj}(f(\operatorname{conj}(z)))`. At any {lean}`s` with
+{lean}`f s ≠ 0` such that every zero $`\rho` of {lean}`f` satisfies
+$`\operatorname{Re} \rho \le \operatorname{Re} s`, one has
+$`0 \le \operatorname{Re}(\operatorname{logDeriv}(f, s))`. -/
 theorem re_logDeriv_nonneg {f : ℂ → ℂ}
     (h : OrderLE f 1) (hf : Differentiable ℂ f) (hf0 : f 0 ≠ 0)
     {a c : ℂ} (hfe : ∀ z : ℂ, f (a - z) = c * conj (f (conj z)))
@@ -202,7 +233,8 @@ namespace TauCeti
 
 variable {f : ℂ → ℂ}
 
-/-- Reindexing the zeros by a reflection `ρ ↦ 1 - conj ρ` that preserves the divisor. -/
+/-- Reindexing the zeros by a reflection $`\rho \mapsto 1 - \operatorname{conj}(\rho)` that
+preserves the divisor. -/
 private theorem tsum_divisor_mul_comp_one_sub_conj
     (hdiv : ∀ s, MeromorphicOn.divisor f Set.univ (1 - conj s) =
       MeromorphicOn.divisor f Set.univ s) (g : ℂ → ℝ) :
@@ -217,8 +249,8 @@ private theorem tsum_divisor_mul_comp_one_sub_conj
   conv_rhs => rw [← e.tsum_eq]
   simp only [e, Equiv.subtypeEquiv_apply, Function.Involutive.coe_toPerm, hdiv]
 
-/-- If the divisor is preserved by `s ↦ 1 - conj s` and every zero has `0 ≤ Re ρ`, then every
-zero has `|Re ρ| ≤ 1`. -/
+/-- If the divisor is preserved by $`s \mapsto 1 - \operatorname{conj}(s)` and every zero has
+$`0 \le \operatorname{Re} \rho`, then every zero has $`|\operatorname{Re} \rho| \le 1`. -/
 private theorem abs_re_le_one_of_divisor_pos
     (hdiv : ∀ s, MeromorphicOn.divisor f Set.univ (1 - conj s) =
       MeromorphicOn.divisor f Set.univ s)
@@ -228,8 +260,8 @@ private theorem abs_re_le_one_of_divisor_pos
   simp only [sub_re, one_re, conj_re] at h1
   exact abs_le.mpr ⟨by linarith [hre ρ hρ], by linarith⟩
 
-/-- If the real parts of the zeros are bounded, the real parts `m_ρ Re (1 / ρ)` form a summable
-family. -/
+/-- If the real parts of the zeros are bounded, the real parts
+$`m_{\rho} \operatorname{Re} (1 / \rho)` form a summable family. -/
 theorem OrderLE.summable_divisor_mul_re_one_div {A C : ℝ} (h : OrderLE f A)
     (hf : Differentiable ℂ f) (hA : A < 2)
     (hre : ∀ ρ, 0 < MeromorphicOn.divisor f Set.univ ρ → |ρ.re| ≤ C) :
@@ -247,8 +279,9 @@ theorem OrderLE.summable_divisor_mul_re_one_div {A C : ℝ} (h : OrderLE f A)
     Complex.sq_norm, ← div_eq_mul_inv]
   exact div_le_div_of_nonneg_right hC (normSq_nonneg _)
 
-/-- If the real parts of the zeros are bounded, the real parts `m_ρ Re (1 / (s - ρ))` form a
-summable family. The complex terms `m_ρ / (s - ρ)` need not be absolutely summable. -/
+/-- If the real parts of the zeros are bounded, the real parts
+$`m_{\rho} \operatorname{Re} (1 / (s - \rho))` form a summable family. The complex terms
+$`m_{\rho} / (s - \rho)` need not be absolutely summable. -/
 theorem OrderLE.summable_divisor_mul_re_one_div_sub {A C : ℝ} (h : OrderLE f A)
     (hf : Differentiable ℂ f) (hA : A < 2)
     (hre : ∀ ρ, 0 < MeromorphicOn.divisor f Set.univ ρ → |ρ.re| ≤ C) (s : ℂ) :
@@ -259,10 +292,13 @@ theorem OrderLE.summable_divisor_mul_re_one_div_sub {A C : ℝ} (h : OrderLE f A
   simp only [reCLM_apply, mul_re, natCast_re, natCast_im, add_re, zero_mul, sub_zero]
   ring
 
-/-- **The real part of `b`.** Let `f` be entire of order at most one with `f 0 ≠ 0`, whose zeros
-satisfy `0 ≤ Re ρ`, whose divisor is preserved by `s ↦ 1 - conj s`, and whose logarithmic
-derivative satisfies `logDeriv f (1 - conj s) = -conj (logDeriv f s)`. Then
-`Re (logDeriv f 0) = -∑_ρ m_ρ Re (1 / ρ)`. -/
+/-- *The real part of $`b`.* Let {lean}`f` be entire of order at most one with {lean}`f 0 ≠ 0`,
+whose zeros satisfy $`0 \le \operatorname{Re} \rho`, whose divisor is preserved by
+$`s \mapsto 1 - \operatorname{conj}(s)`, and whose logarithmic derivative satisfies
+$`\operatorname{logDeriv}(f, 1 - \operatorname{conj}(s)) = -\operatorname{conj}(\operatorname{logDeriv}(f, s))`.
+Then
+$`\operatorname{Re}(\operatorname{logDeriv}(f, 0)) = -\sum_{\rho} m_{\rho} \operatorname{Re} (1 / \rho)`.
+-/
 theorem OrderLE.re_logDeriv_zero_eq_neg_tsum_of_reflect (h : OrderLE f 1)
     (hf : Differentiable ℂ f)
     (hf0 : f 0 ≠ 0)
@@ -287,9 +323,10 @@ theorem OrderLE.re_logDeriv_zero_eq_neg_tsum_of_reflect (h : OrderLE f 1)
   simp only [one_div] at hFE ⊢
   linarith
 
-/-- **The real part of `logDeriv f` as a sum over zeros.** Under the hypotheses of
-`TauCeti.OrderLE.re_logDeriv_zero_eq_neg_tsum_of_reflect`, off the zeros
-`Re (logDeriv f s) = ∑_ρ m_ρ Re (1 / (s - ρ))`. -/
+/-- *The real part of {lean}`logDeriv f` as a sum over zeros.* Under the hypotheses of
+{name}`TauCeti.OrderLE.re_logDeriv_zero_eq_neg_tsum_of_reflect`, off the zeros
+$`\operatorname{Re}(\operatorname{logDeriv}(f, s)) = \sum_{\rho} m_{\rho} \operatorname{Re} (1 / (s - \rho))`.
+-/
 theorem OrderLE.re_logDeriv_eq_tsum_of_reflect (h : OrderLE f 1) (hf : Differentiable ℂ f)
     (hf0 : f 0 ≠ 0)
     (hdiv : ∀ s, MeromorphicOn.divisor f Set.univ (1 - conj s) =
@@ -304,8 +341,9 @@ theorem OrderLE.re_logDeriv_eq_tsum_of_reflect (h : OrderLE f 1) (hf : Different
     h.re_logDeriv_zero_eq_neg_tsum_of_reflect hf hf0 hdiv hlog hre]
   ring
 
-/-- Under the hypotheses of `TauCeti.OrderLE.re_logDeriv_eq_tsum_of_reflect`, if every zero
-satisfies `Re ρ ≤ Re s` and `f s ≠ 0`, then `0 ≤ Re (logDeriv f s)`. -/
+/-- Under the hypotheses of {name}`TauCeti.OrderLE.re_logDeriv_eq_tsum_of_reflect`, if every zero
+satisfies $`\operatorname{Re} \rho \le \operatorname{Re} s` and {lean}`f s ≠ 0`, then
+$`0 \le \operatorname{Re}(\operatorname{logDeriv}(f, s))`. -/
 theorem OrderLE.re_logDeriv_nonneg_of_reflect (h : OrderLE f 1) (hf : Differentiable ℂ f)
     (hf0 : f 0 ≠ 0)
     (hdiv : ∀ s, MeromorphicOn.divisor f Set.univ (1 - conj s) =

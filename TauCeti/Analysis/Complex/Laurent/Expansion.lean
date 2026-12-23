@@ -9,64 +9,78 @@ public import TauCeti.Analysis.Complex.Laurent.Series
 import Mathlib.Analysis.Normed.Algebra.Spectrum
 import TauCeti.Analysis.Contour.Cauchy.Circle
 import TauCeti.Topology.MetricSpace.EBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent series expansion, uniqueness, removable singularities, and differentiation
 
-Let `E` be a complex normed space. Building on the two-circle Cauchy integral formula from
-`TauCeti.Analysis.Contour.Cauchy.Circle` and radius invariance of `TauCeti.circleLaurentCoeff`
-from `TauCeti.Analysis.Complex.Laurent.Basic` together with `TauCeti.HasLaurentSeriesOnAnnulus`
-from `TauCeti.Analysis.Complex.Laurent.Series`, this file proves:
+Let $`E` be a complex normed space. Building on the two-circle Cauchy integral formula from
+{module}`TauCeti.Analysis.Contour.Cauchy.Circle` and radius invariance of
+{name}`TauCeti.circleLaurentCoeff` from {module}`TauCeti.Analysis.Complex.Laurent.Basic` together
+with {name}`TauCeti.HasLaurentSeriesOnAnnulus` from
+{module}`TauCeti.Analysis.Complex.Laurent.Series`, this file proves:
 
-1. **Cauchy-Laurent geometric expansions on circles** (without completeness): the nonnegative circle
-   Laurent series on `C(c, R)` sums inside `Metric.ball c R` to the outer Cauchy integral, and the
-   negative circle Laurent series on `C(c, r)` (`0 < r`) sums outside `Metric.closedBall c r` to
-   minus the inner Cauchy integral, adapting Mathlib's
-   `hasSum_two_pi_I_cauchyPowerSeries_integral` (by Yury Kudryashov) to the exterior of `C(c, r)`.
-2. **Coefficient extraction and uniqueness** (for complete `E`): on every interior circle of radius
-   `ρ ∈ (r, R)`, `circleLaurentCoeff f c ρ` recovers the coefficients of any convergent Laurent
-   series of `f`, so Laurent series coefficients on an open annulus are unique.
-3. **Laurent's theorem** (for complete `E`): every function continuous on an open concentric annulus
-   `Metric.eball c R \ Metric.closedBall c r` (`0 ≤ r`, `ENNReal.ofReal r < R`, allowing `r = 0` and
-   `R = ⊤`) and complex-differentiable outside a countable subset admits a convergent Laurent series
-   with coefficients `circleLaurentCoeff f c ρ` for any `ρ ∈ (r, R)`.
-4. **Removable-singularity characterization and global singular representatives** (for complete
-   `E`): a convergent Laurent series on a punctured disk `Metric.eball c R \ {c}` agrees near `c`
-   with a function analytic at `c` if and only if all negative-degree coefficients vanish (so two
-   such series differ by an analytic germ exactly when their negative coefficients agree), and
-   every punctured-neighborhood holomorphic germ splits into a global representative analytic on
-   `{c}ᶜ` (vanishing along `Filter.cocompact ℂ`) plus a germ analytic at `c`.
-5. **Term-by-term differentiation** (for complete `E`): differentiating a convergent Laurent series
-   shifts coefficients by `n ↦ (n + 1) • a (n + 1)`.
+1. *Cauchy-Laurent geometric expansions on circles* (without completeness): the nonnegative circle
+   Laurent series on $`C(c, R)` sums inside
+   {forward_lean (ns := TauCeti)}`Metric.ball (c : ℂ) (R : ℝ)` to the outer Cauchy integral, and the
+   negative circle Laurent series on $`C(c, r)` ($`0 < r`) sums outside
+   {forward_lean (ns := TauCeti)}`Metric.closedBall (c : ℂ) (r : ℝ)` to minus the inner Cauchy
+   integral, adapting Mathlib's {name}`hasSum_two_pi_I_cauchyPowerSeries_integral` (by Yury
+   Kudryashov) to the exterior of $`C(c, r)`.
+2. *Coefficient extraction and uniqueness* (for complete $`E`): on every interior circle of radius
+   $`\rho \in (r, R)`, $`\operatorname{circleLaurentCoeff}(f, c, \rho)` recovers the coefficients of
+   any convergent Laurent series of $`f`, so Laurent series coefficients on an open annulus are
+   unique.
+3. *Laurent's theorem* (for complete $`E`): every function continuous on an open concentric annulus
+   {forward_lean (ns := TauCeti)}`Metric.eball (c : ℂ) (R : ENNReal) \ Metric.closedBall c (r : ℝ)`
+   ($`0 \le r`, {forward_lean}`ENNReal.ofReal r < R`, allowing $`r = 0` and $`R = \top`) and
+   complex-differentiable outside a countable subset admits a convergent Laurent series with
+   coefficients $`\operatorname{circleLaurentCoeff}(f, c, \rho)` for any $`\rho \in (r, R)`.
+4. *Removable-singularity characterization and global singular representatives* (for complete $`E`):
+   a convergent Laurent series on a punctured disk
+   {forward_lean (ns := TauCeti)}`Metric.eball (c : ℂ) (R : ENNReal) \ {c}` agrees near $`c` with a
+   function analytic at $`c` if and only if all negative-degree coefficients vanish (so two such
+   series differ by an analytic germ exactly when their negative coefficients agree), and every
+   punctured-neighborhood holomorphic germ splits into a global representative analytic on
+   {forward_lean (ns := TauCeti)}`({c}ᶜ : Set ℂ)` (vanishing along {lean}`Filter.cocompact ℂ`) plus
+   a germ analytic at $`c`.
+5. *Term-by-term differentiation* (for complete $`E`): differentiating a convergent Laurent series
+   shifts coefficients by $`n \mapsto (n + 1) \cdot a (n + 1)`.
 
 ## Main results
 
-* `TauCeti.hasSum_circleLaurentCoeff_natCast` and
-  `TauCeti.hasSum_circleLaurentCoeff_neg_add_one`: expansion of outer and inner Cauchy integrals.
-* `TauCeti.HasLaurentSeriesOnAnnulus.circleLaurentCoeff_eq` and
-  `TauCeti.HasLaurentSeriesOnAnnulus.coeff_unique`: circle-integral coefficient formula and
+* {forward}`TauCeti.hasSum_circleLaurentCoeff_natCast` and
+  {forward}`TauCeti.hasSum_circleLaurentCoeff_neg_add_one`: expansion of outer and inner Cauchy
+  integrals.
+* {forward}`TauCeti.HasLaurentSeriesOnAnnulus.circleLaurentCoeff_eq` and
+  {forward}`TauCeti.HasLaurentSeriesOnAnnulus.coeff_unique`: circle-integral coefficient formula and
   uniqueness of Laurent expansions.
-* `TauCeti.circleLaurentCoeff_inv_sub_of_lt_norm`: the Laurent coefficients of a simple pole
-  `(a - z)⁻¹` on a circle about `c` of radius `ρ` with `0 < ρ < ‖a - c‖`.
-* `TauCeti.hasLaurentSeriesOnAnnulus_of_differentiable_off_countable`,
-  `DifferentiableOn.hasLaurentSeriesOnAnnulus`,
-  `DifferentiableOn.hasLaurentSeriesOnAnnulus_compl_singleton`, and
-  `TauCeti.differentiableOn_iff_exists_hasLaurentSeriesOnAnnulus`: Laurent's theorem on concentric
-  open annuli.
-* `TauCeti.HasLaurentSeriesOnAnnulus.exists_analyticAt_eventuallyEq_iff` and
-  `TauCeti.exists_analyticOnNhd_compl_singleton_tendsto_cocompact_sub_analyticAt`: removable
-  singularities on punctured disks and global `{c}ᶜ`-analytic singular representatives.
-* `TauCeti.HasLaurentSeriesOnAnnulus.exists_analyticAt_sub_eventuallyEq_iff` and
-  `TauCeti.HasLaurentSeriesOnAnnulus.laurentNegPart_eq_iff`: equality of singular germs modulo
-  analytic germs on punctured disks via negative Laurent coefficients and `laurentNegPart`.
-* `TauCeti.HasLaurentSeriesOnAnnulus.deriv` and
-  `TauCeti.HasLaurentSeriesOnAnnulus.hasSum_deriv`: term-by-term differentiation of Laurent series.
+* {forward}`TauCeti.circleLaurentCoeff_inv_sub_of_lt_norm`: the Laurent coefficients of a simple
+  pole $`(a - z)^{-1}` on a circle about $`c` of radius $`\rho` with $`0 < \rho < \|a - c\|`.
+* {forward}`TauCeti.hasLaurentSeriesOnAnnulus_of_differentiable_off_countable`,
+  {forward}`DifferentiableOn.hasLaurentSeriesOnAnnulus`,
+  {forward}`DifferentiableOn.hasLaurentSeriesOnAnnulus_compl_singleton`, and
+  {forward}`TauCeti.differentiableOn_iff_exists_hasLaurentSeriesOnAnnulus`: Laurent's theorem on
+  concentric open annuli.
+* {forward}`TauCeti.HasLaurentSeriesOnAnnulus.exists_analyticAt_eventuallyEq_iff` and
+  {forward}`TauCeti.exists_analyticOnNhd_compl_singleton_tendsto_cocompact_sub_analyticAt`:
+  removable singularities on punctured disks and global
+  {forward_lean (ns := TauCeti)}`({c}ᶜ : Set ℂ)`-analytic singular representatives.
+* {forward}`TauCeti.HasLaurentSeriesOnAnnulus.exists_analyticAt_sub_eventuallyEq_iff` and
+  {forward}`TauCeti.HasLaurentSeriesOnAnnulus.laurentNegPart_eq_iff`: equality of singular germs
+  modulo analytic germs on punctured disks via negative Laurent coefficients and
+  {name}`TauCeti.laurentNegPart`.
+* {forward}`TauCeti.HasLaurentSeriesOnAnnulus.deriv` and
+  {forward}`TauCeti.HasLaurentSeriesOnAnnulus.hasSum_deriv`: term-by-term differentiation of Laurent
+  series.
 
 ## References
 
-* John B. Conway, *Functions of One Complex Variable I*, Graduate Texts in Mathematics 11,
+* John B. Conway, _Functions of One Complex Variable I_, Graduate Texts in Mathematics 11,
   Springer, 2nd edition, 1978, Chapter V, §1.
-* Lars V. Ahlfors, *Complex Analysis*, 3rd edition, McGraw-Hill, 1979, Chapter 5, §1.2.
+* Lars V. Ahlfors, _Complex Analysis_, 3rd edition, McGraw-Hill, 1979, Chapter 5, §1.2.
 -/
 
 public section
@@ -80,9 +94,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 /-! ### Geometric series expansions of outer and inner Cauchy integrals -/
 
-/-- For any circle-integrable function `f` on `C(c, R)` and any `w ∈ Metric.ball c R`, the
-nonnegative circle Laurent series converges to the outer Cauchy integral
-`(2 * π * I : ℂ)⁻¹ • ∮ z in C(c, R), (z - w)⁻¹ • f z`. -/
+/-- For any circle-integrable function {lean}`f` on $`C(c, R)` and any {lean}`w ∈ Metric.ball c R`,
+the nonnegative circle Laurent series converges to the outer Cauchy integral
+{lean}`(2 * π * I : ℂ)⁻¹ • ∮ z in C(c, R), (z - w)⁻¹ • f z`. -/
 theorem hasSum_circleLaurentCoeff_natCast {f : ℂ → E} {c w : ℂ} {R : ℝ}
     (hf : CircleIntegrable f c R) (hw : w ∈ ball c R) :
     HasSum (fun n : ℕ => (w - c) ^ n • circleLaurentCoeff f c R n)
@@ -93,9 +107,9 @@ theorem hasSum_circleLaurentCoeff_natCast {f : ℂ → E} {c w : ℂ} {R : ℝ}
   refine hsum.congr_fun fun n => ?_
   rw [(cauchyPowerSeries f c R).apply_eq_pow_smul_coeff, circleLaurentCoeff_natCast]
 
-/-- For any circle-integrable function `f` on `C(c, r)` (`0 < r`) and any `w` outside the closed
-disk `Metric.closedBall c r`, the geometric series expansion of `(w - z)⁻¹` converges under the
-circle integral to `∮ z in C(c, r), (w - z)⁻¹ • f z`. -/
+/-- For any circle-integrable function {lean}`f` on $`C(c, r)` ($`0 < r`) and any {lean}`w` outside
+the closed disk {lean}`Metric.closedBall c r`, the geometric series expansion of $`(w - z)^{-1}`
+converges under the circle integral to {lean}`∮ z in C(c, r), (w - z)⁻¹ • f z`. -/
 theorem hasSum_circleIntegral_geometric_inv_sub {f : ℂ → E} {c w : ℂ} {r : ℝ}
     (hr : 0 < r) (hf : CircleIntegrable f c r) (hw : r < dist w c) :
     HasSum (fun n : ℕ => ∮ z in C(c, r), ((z - c) / (w - c)) ^ n • (w - c)⁻¹ • f z)
@@ -138,9 +152,9 @@ theorem hasSum_circleIntegral_geometric_inv_sub {f : ℂ → E} {c w : ℂ} {r :
     rw [← hlim]
     exact (hasSum_geometric_of_norm_lt_one hlt).mul_right (w - c)⁻¹
 
-/-- For any circle-integrable function `f` on `C(c, r)` (`0 < r`) and any `w` with `r < dist w c`,
-the negative-degree circle Laurent series converges to minus the inner Cauchy integral
-`-((2 * π * I : ℂ)⁻¹ • ∮ z in C(c, r), (z - w)⁻¹ • f z)`. -/
+/-- For any circle-integrable function {lean}`f` on $`C(c, r)` ($`0 < r`) and any {lean}`w` with
+{lean}`r < dist w c`, the negative-degree circle Laurent series converges to minus the inner Cauchy
+integral {lean}`-((2 * π * I : ℂ)⁻¹ • ∮ z in C(c, r), (z - w)⁻¹ • f z)`. -/
 theorem hasSum_circleLaurentCoeff_neg_add_one {f : ℂ → E} {c w : ℂ} {r : ℝ}
     (hr : 0 < r) (hf : CircleIntegrable f c r) (hw : r < dist w c) :
     HasSum (fun n : ℕ => (w - c) ^ (-((n : ℤ) + 1)) • circleLaurentCoeff f c r (-((n : ℤ) + 1)))
@@ -173,9 +187,10 @@ section CompleteSpace
 
 variable [CompleteSpace E]
 
-/-- If `∑_{k ∈ ℤ} (z - c) ^ k • a k` converges to `f z` on `Metric.sphere c ρ` (`0 < ρ`) with
-summable norm bounds `∑_{k ∈ ℤ} ‖a k‖ * ρ ^ k < ∞`, then `circleLaurentCoeff f c ρ n = a n` for
-every `n : ℤ`. -/
+/-- If $`\sum_{k \in \mathbb{Z}} (z - c)^k \cdot a k` converges to $`f(z)` on
+{lean}`Metric.sphere c ρ` ($`0 < \rho`) with summable norm bounds
+$`\sum_{k \in \mathbb{Z}} \|a(k)\| \cdot \rho^k < \infty`, then
+{lean}`circleLaurentCoeff f c ρ n = a n` for every $`n : \mathbb{Z}`. -/
 theorem circleLaurentCoeff_eq_of_hasSum_sphere {f : ℂ → E} {a : ℤ → E} {c : ℂ} {ρ : ℝ}
     (hρ : 0 < ρ) (hs : ∀ z ∈ sphere c ρ, HasSum (fun k : ℤ => (z - c) ^ k • a k) (f z))
     (hnorm : Summable (fun k : ℤ => ‖a k‖ * ρ ^ k)) (n : ℤ) :
@@ -229,9 +244,9 @@ theorem circleLaurentCoeff_eq_of_hasSum_sphere {f : ℂ → E} {a : ℤ → E} {
 
 namespace HasLaurentSeriesOnAnnulus
 
-/-- **Cauchy-Laurent coefficient formula.** For any convergent Laurent series on
-`Metric.eball c R \ Metric.closedBall c r` and any interior circle radius `ρ ∈ (r, R)`, the
-`n`-th Laurent coefficient is `circleLaurentCoeff f c ρ n`. -/
+/-- *Cauchy-Laurent coefficient formula.* For any convergent Laurent series on
+{lean}`Metric.eball c R \ Metric.closedBall c r` and any interior circle radius $`\rho \in (r, R)`,
+the {lean}`n`-th Laurent coefficient is {lean}`circleLaurentCoeff f c ρ n`. -/
 theorem circleLaurentCoeff_eq {f : ℂ → E} {a : ℤ → E} {c : ℂ} {r ρ : ℝ} {R : ℝ≥0∞}
     (h : HasLaurentSeriesOnAnnulus f a c r R) (hrρ : r < ρ) (hρR : ENNReal.ofReal ρ < R)
     (n : ℤ) : circleLaurentCoeff f c ρ n = a n :=
@@ -239,7 +254,7 @@ theorem circleLaurentCoeff_eq {f : ℂ → E} {a : ℤ → E} {c : ℂ} {r ρ : 
     (fun _ hz => h.hasSum (sphere_subset_eball_sdiff_closedBall hrρ hρR hz))
     (h.summable_norm_mul_zpow hrρ hρR) n
 
-/-- **Uniqueness of Laurent series coefficients.** Two Laurent series converging to the same
+/-- *Uniqueness of Laurent series coefficients.* Two Laurent series converging to the same
 function on the same open annulus have identical coefficients. -/
 theorem coeff_unique {f : ℂ → E} {a b : ℤ → E} {c : ℂ} {r : ℝ} {R : ℝ≥0∞}
     (ha : HasLaurentSeriesOnAnnulus f a c r R) (hb : HasLaurentSeriesOnAnnulus f b c r R) :
@@ -250,9 +265,9 @@ theorem coeff_unique {f : ℂ → E} {a b : ℤ → E} {c : ℂ} {r : ℝ} {R : 
 
 end HasLaurentSeriesOnAnnulus
 
-/-- The Laurent coefficients of the simple pole `z ↦ (a - z)⁻¹` on a circle about `c` of radius
-`ρ` with `0 < ρ < ‖a - c‖` (so `a` lies outside the disc) are those of its geometric expansion
-`∑_{n ≥ 0} (z - c) ^ n / (a - c) ^ (n + 1)`. -/
+/-- The Laurent coefficients of the simple pole $`z \mapsto (a - z)^{-1}` on a circle about
+{lean}`c` of radius {lean}`ρ` with $`0 < \rho < \|a - c\|` (so {lean}`a` lies outside the disc) are
+those of its geometric expansion $`\sum_{n \ge 0} (z - c)^n / (a - c)^{n + 1}`. -/
 theorem circleLaurentCoeff_inv_sub_of_lt_norm {a c : ℂ} {ρ : ℝ} (hρ : 0 < ρ) (hρa : ρ < ‖a - c‖)
     (n : ℤ) :
     circleLaurentCoeff (fun z => (a - z)⁻¹) c ρ n = if 0 ≤ n then (a - c) ^ (-n - 1) else 0 := by
@@ -280,15 +295,16 @@ theorem circleLaurentCoeff_inv_sub_of_lt_norm {a c : ℂ} {ρ : ℝ} (hρ : 0 < 
     simp [ContinuousMultilinearMap.mkPiRing_apply, zpow_sub_one₀ hd, mul_comm]
   · rfl
 
-/-- **Pointwise Laurent expansion on a closed annulus.** If `f` is continuous on the closed annulus
-`Metric.closedBall c R \ Metric.ball c r` and complex-differentiable outside a countable set in the
-open annulus, then at every `w ∈ Metric.ball c R` with `r < dist w c` and for every positive
-integrating radius `ρ ∈ [r, R]`, the Laurent series with coefficients `circleLaurentCoeff f c ρ`
-converges to `f w`. The condition `r < dist w c` is only required when `0 < r`: for `r ≤ 0`, `f` is
-continuous on `Metric.closedBall c R`, `w` ranges over the whole disc `Metric.ball c R` (centre
-included), and the series is the Taylor series of `f`. That case is Mathlib's Cauchy integral
+/-- *Pointwise Laurent expansion on a closed annulus.* If {lean}`f` is continuous on the closed
+annulus {lean}`Metric.closedBall c R \ Metric.ball c r` and complex-differentiable outside a
+countable set in the open annulus, then at every {lean}`w ∈ Metric.ball c R` with
+{lean}`r < dist w c` and for every positive integrating radius $`\rho \in [r, R]`, the Laurent
+series with coefficients {lean}`circleLaurentCoeff f c ρ` converges to {lean}`f w`. The condition
+{lean}`r < dist w c` is only required when $`0 < r`: for $`r \le 0`, {lean}`f` is continuous on
+{lean}`Metric.closedBall c R`, {lean}`w` ranges over the whole disc {lean}`Metric.ball c R` (centre
+included), and the series is the Taylor series of {lean}`f`. That case is Mathlib's Cauchy integral
 formula on a disc,
-`Complex.two_pi_I_inv_smul_circleIntegral_sub_inv_smul_of_differentiable_on_off_countable`. -/
+{name}`Complex.two_pi_I_inv_smul_circleIntegral_sub_inv_smul_of_differentiable_on_off_countable`. -/
 theorem hasSum_circleLaurentCoeff_of_differentiable_on_annulus_off_countable
     {f : ℂ → E} {c w : ℂ} {r ρ R : ℝ} {s : Set ℂ}
     (hρ : 0 < ρ) (hrρ : r ≤ ρ) (hρR : ρ ≤ R) (hs : s.Countable)
@@ -347,12 +363,13 @@ theorem hasSum_circleLaurentCoeff_of_differentiable_on_annulus_off_countable
     rw [← add_zero (f w), ← hcauchy]
     exact hpos.of_nat_of_neg_add_one hneg
 
-/-- **Laurent's theorem on an open concentric annulus (with countable exceptional set).**
-Let `0 ≤ r` and `r < ρ` with `ENNReal.ofReal ρ < R` (allowing `r = 0` for punctured disks and
-`R = ⊤` for exteriors of closed disks or `ℂ \ {c}`). If `f : ℂ → E` is continuous on the open
-annulus `Metric.eball c R \ Metric.closedBall c r` and complex-differentiable outside a countable
-set `s`, then `f` has the convergent Laurent series with coefficients `circleLaurentCoeff f c ρ`
-throughout `Metric.eball c R \ Metric.closedBall c r`. -/
+/-- *Laurent's theorem on an open concentric annulus (with countable exceptional set).* Let
+$`0 \le r` and $`r < \rho` with {lean}`ENNReal.ofReal ρ < R` (allowing $`r = 0` for punctured disks
+and $`R = \top` for exteriors of closed disks or $`\mathbb{C} \setminus \{c\}`). If
+$`f : \mathbb{C} \to E` is continuous on the open annulus
+{lean}`Metric.eball c R \ Metric.closedBall c r` and complex-differentiable outside a countable set
+{lean}`s`, then {lean}`f` has the convergent Laurent series with coefficients
+{lean}`circleLaurentCoeff f c ρ` throughout {lean}`Metric.eball c R \ Metric.closedBall c r`. -/
 theorem hasLaurentSeriesOnAnnulus_of_differentiable_off_countable
     {f : ℂ → E} {c : ℂ} {r ρ : ℝ} {R : ℝ≥0∞} {s : Set ℂ}
     (hr : 0 ≤ r) (hrρ : r < ρ) (hρR : ENNReal.ofReal ρ < R) (hs : s.Countable)
@@ -386,10 +403,11 @@ theorem hasLaurentSeriesOnAnnulus_of_differentiable_off_countable
       (fun z hz => hd z ⟨hsub ⟨ball_subset_closedBall hz.1.1,
         fun h => hz.1.2 (ball_subset_closedBall h)⟩, hz.2⟩)
 
-/-- **Laurent's theorem on an open concentric annulus.** Every function `f : ℂ → E` into a complex
-Banach space that is complex-differentiable on `Metric.eball c R \ Metric.closedBall c r` (`0 ≤ r`,
-`r < ρ`, `ENNReal.ofReal ρ < R`) expands in a convergent Laurent series with coefficients
-`circleLaurentCoeff f c ρ`. -/
+/-- *Laurent's theorem on an open concentric annulus.* Every function $`f : \mathbb{C} \to E` into a
+complex Banach space that is complex-differentiable on
+{lean}`Metric.eball c R \ Metric.closedBall c r` ($`0 \le r`, $`r < \rho`,
+{lean}`ENNReal.ofReal ρ < R`) expands in a convergent Laurent series with coefficients
+{lean}`circleLaurentCoeff f c ρ`. -/
 theorem _root_.DifferentiableOn.hasLaurentSeriesOnAnnulus
     {f : ℂ → E} {c : ℂ} {r ρ : ℝ} {R : ℝ≥0∞}
     (hf : DifferentiableOn ℂ f (eball c R \ closedBall c r))
@@ -399,9 +417,11 @@ theorem _root_.DifferentiableOn.hasLaurentSeriesOnAnnulus
   exact hasLaurentSeriesOnAnnulus_of_differentiable_off_countable hr hrρ hρR countable_empty
     hf.continuousOn fun z hz => (hf z hz.1).differentiableAt (hopen.mem_nhds hz.1)
 
-/-- **Laurent's theorem on the punctured plane `{c}ᶜ`.** Every function `f : ℂ → E` into a complex
-Banach space that is complex-differentiable on `{c}ᶜ` expands in a globally convergent Laurent
-series on `{c}ᶜ` with coefficients `circleLaurentCoeff f c ρ` for any positive radius `ρ`. -/
+/-- *Laurent's theorem on the punctured plane {forward_lean (ns := TauCeti)}`({c}ᶜ : Set ℂ)`.* Every
+function $`f : \mathbb{C} \to E` into a complex Banach space that is complex-differentiable on
+{forward_lean (ns := TauCeti)}`({c}ᶜ : Set ℂ)` expands in a globally convergent Laurent series on
+{forward_lean (ns := TauCeti)}`({c}ᶜ : Set ℂ)` with coefficients {lean}`circleLaurentCoeff f c ρ`
+for any positive radius {lean}`ρ`. -/
 theorem _root_.DifferentiableOn.hasLaurentSeriesOnAnnulus_compl_singleton
     {f : ℂ → E} {c : ℂ} {ρ : ℝ} (hf : DifferentiableOn ℂ f {c}ᶜ) (hρ : 0 < ρ) :
     HasLaurentSeriesOnAnnulus f (circleLaurentCoeff f c ρ) c 0 ⊤ := by
@@ -409,8 +429,8 @@ theorem _root_.DifferentiableOn.hasLaurentSeriesOnAnnulus_compl_singleton
     rwa [eball_top, closedBall_zero, ← compl_eq_univ_sdiff]
   exact hdiff.hasLaurentSeriesOnAnnulus le_rfl hρ ENNReal.ofReal_lt_top
 
-/-- For a complete target space `E`, complex differentiability on a nonempty open concentric annulus
-is equivalent to admitting a convergent Laurent series on that annulus. -/
+/-- For a complete target space {lean}`E`, complex differentiability on a nonempty open concentric
+annulus is equivalent to admitting a convergent Laurent series on that annulus. -/
 theorem differentiableOn_iff_exists_hasLaurentSeriesOnAnnulus
     {f : ℂ → E} {c : ℂ} {r : ℝ} {R : ℝ≥0∞} (hr : 0 ≤ r) (hrR : ENNReal.ofReal r < R) :
     DifferentiableOn ℂ f (eball c R \ closedBall c r) ↔
@@ -420,8 +440,8 @@ theorem differentiableOn_iff_exists_hasLaurentSeriesOnAnnulus
   exact ⟨circleLaurentCoeff f c ρ,
     hf.hasLaurentSeriesOnAnnulus hr (ENNReal.ofReal_lt_ofReal_iff'.1 hrρ).1 hρR⟩
 
-/-- For a complete target space `E`, complex analyticity on a nonempty open concentric annulus is
-equivalent to admitting a convergent Laurent series on that annulus. -/
+/-- For a complete target space {lean}`E`, complex analyticity on a nonempty open concentric annulus
+is equivalent to admitting a convergent Laurent series on that annulus. -/
 theorem analyticOnNhd_iff_exists_hasLaurentSeriesOnAnnulus
     {f : ℂ → E} {c : ℂ} {r : ℝ} {R : ℝ≥0∞} (hr : 0 ≤ r) (hrR : ENNReal.ofReal r < R) :
     AnalyticOnNhd ℂ f (eball c R \ closedBall c r) ↔
@@ -449,8 +469,9 @@ private theorem coeff_eq_of_hasFPowerSeriesOnBall_eventuallyEq
     ((min_le_right _ _).trans (min_le_right _ _)) hz.1, by simpa using hz.2⟩
   exact h₁.coeff_unique h₂
 
-/-- If `f` has a Laurent series on `Metric.eball c R \ {c}` and agrees on a punctured neighborhood
-of `c` with a function analytic at `c`, then all negative-degree coefficients of `a` vanish. -/
+/-- If {lean}`f` has a Laurent series on {lean}`Metric.eball c R \ {c}` and agrees on a punctured
+neighborhood of {lean}`c` with a function analytic at {lean}`c`, then all negative-degree
+coefficients of {lean}`a` vanish. -/
 theorem coeff_neg_add_one_eq_zero_of_analyticAt {f g : ℂ → E} {a : ℤ → E} {c : ℂ} {R : ℝ≥0∞}
     (h : HasLaurentSeriesOnAnnulus f a c 0 R) (hg : AnalyticAt ℂ g c) (hfg : f =ᶠ[𝓝[≠] c] g)
     (k : ℕ) : a (-((k : ℤ) + 1)) = 0 := by
@@ -458,8 +479,9 @@ theorem coeff_neg_add_one_eq_zero_of_analyticAt {f g : ℂ → E} {a : ℤ → E
   simpa only [← Int.negSucc_eq, Int.negSucc_not_nonneg, ↓reduceIte] using
     congrFun (h.coeff_eq_of_hasFPowerSeriesOnBall_eventuallyEq hp hfg) (-((k : ℤ) + 1))
 
-/-- If `f` has a Laurent series on `Metric.eball c R \ {c}` and agrees on a punctured neighborhood
-of `c` with a function `g` analytic at `c`, then `a 0 = g c`. -/
+/-- If {lean}`f` has a Laurent series on {lean}`Metric.eball c R \ {c}` and agrees on a punctured
+neighborhood of {lean}`c` with a function {lean}`g` analytic at {lean}`c`, then {lean}`a 0 = g c`.
+-/
 theorem coeff_zero_eq_of_analyticAt {f g : ℂ → E} {a : ℤ → E} {c : ℂ} {R : ℝ≥0∞}
     (h : HasLaurentSeriesOnAnnulus f a c 0 R) (hg : AnalyticAt ℂ g c) (hfg : f =ᶠ[𝓝[≠] c] g) :
     a 0 = g c := by
@@ -467,9 +489,10 @@ theorem coeff_zero_eq_of_analyticAt {f g : ℂ → E} {a : ℤ → E} {c : ℂ} 
   have heq := congrFun (h.coeff_eq_of_hasFPowerSeriesOnBall_eventuallyEq hp hfg) 0
   simpa [FormalMultilinearSeries.coeff] using heq.trans (hp.coeff_zero 1)
 
-/-- **Characterization of removable singularities via Laurent coefficients.** A function with a
-convergent Laurent series on `Metric.eball c R \ {c}` agrees on a punctured neighborhood of `c`
-with a function analytic at `c` if and only if all of its negative-degree coefficients vanish. -/
+/-- *Characterization of removable singularities via Laurent coefficients.* A function with a
+convergent Laurent series on {lean}`Metric.eball c R \ {c}` agrees on a punctured neighborhood of
+{lean}`c` with a function analytic at {lean}`c` if and only if all of its negative-degree
+coefficients vanish. -/
 theorem exists_analyticAt_eventuallyEq_iff {f : ℂ → E} {a : ℤ → E} {c : ℂ} {R : ℝ≥0∞}
     (h : HasLaurentSeriesOnAnnulus f a c 0 R) :
     (∃ g : ℂ → E, AnalyticAt ℂ g c ∧ f =ᶠ[𝓝[≠] c] g) ↔
@@ -480,9 +503,10 @@ theorem exists_analyticAt_eventuallyEq_iff {f : ℂ → E} {a : ℤ → E} {c : 
   exact eventually_nhdsWithin_iff.2
     (Eventually.of_forall fun z hzc => (Function.update_of_ne hzc _ _).symm)
 
-/-- **Equality of singular germs modulo analytic germs via Laurent coefficients.** Two functions
-admitting Laurent expansions on punctured disks around `c` differ on `𝓝[≠] c` by a function
-analytic at `c` if and only if they have the same negative-degree Laurent coefficients. -/
+/-- *Equality of singular germs modulo analytic germs via Laurent coefficients.* Two functions
+admitting Laurent expansions on punctured disks around {lean}`c` differ on $`\mathcal{N}[\ne] c` by
+a function analytic at {lean}`c` if and only if they have the same negative-degree Laurent
+coefficients. -/
 theorem exists_analyticAt_sub_eventuallyEq_iff {f₁ f₂ : ℂ → E} {a₁ a₂ : ℤ → E} {c : ℂ}
     {R₁ R₂ : ℝ≥0∞} (h₁ : HasLaurentSeriesOnAnnulus f₁ a₁ c 0 R₁)
     (h₂ : HasLaurentSeriesOnAnnulus f₂ a₂ c 0 R₂) :
@@ -494,9 +518,9 @@ theorem exists_analyticAt_sub_eventuallyEq_iff {f₁ f₂ : ℂ → E} {a₁ a�
     (h₂.mono le_rfl (min_le_right _ _) hmin)
   simpa only [Pi.sub_def, sub_eq_zero] using hsub.exists_analyticAt_eventuallyEq_iff
 
-/-- Two functions admitting Laurent expansions on punctured disks around `c` have the same global
-negative Laurent part `laurentNegPart` if and only if their difference agrees on `𝓝[≠] c` with a
-function analytic at `c`. -/
+/-- Two functions admitting Laurent expansions on punctured disks around {lean}`c` have the same
+global negative Laurent part {name}`laurentNegPart` if and only if their difference agrees on
+$`\mathcal{N}[\ne] c` with a function analytic at {lean}`c`. -/
 theorem laurentNegPart_eq_iff {f₁ f₂ : ℂ → E} {a₁ a₂ : ℤ → E} {c : ℂ} {R₁ R₂ : ℝ≥0∞}
     (h₁ : HasLaurentSeriesOnAnnulus f₁ a₁ c 0 R₁)
     (h₂ : HasLaurentSeriesOnAnnulus f₂ a₂ c 0 R₂) :
@@ -515,11 +539,12 @@ theorem laurentNegPart_eq_iff {f₁ f₂ : ℂ → E} {a₁ a₂ : ℤ → E} {c
 
 end HasLaurentSeriesOnAnnulus
 
-/-- **Global singular representative of an isolated singularity.** If `f : ℂ → E` is
-complex-differentiable on a punctured neighborhood of `c : ℂ`, its negative Laurent part on a small
-punctured disk around `c` defines a function `q : ℂ → E` that is complex-analytic on the entire
-punctured plane `{c}ᶜ`, vanishes along `Filter.cocompact ℂ`, and differs from `f` on `𝓝[≠] c` by a
-function complex-analytic at `c`. -/
+/-- *Global singular representative of an isolated singularity.* If $`f : \mathbb{C} \to E` is
+complex-differentiable on a punctured neighborhood of $`c : \mathbb{C}`, its negative Laurent part
+on a small punctured disk around {lean}`c` defines a function $`q : \mathbb{C} \to E` that is
+complex-analytic on the entire punctured plane {forward_lean (ns := TauCeti)}`({c}ᶜ : Set ℂ)`,
+vanishes along {lean}`Filter.cocompact ℂ`, and differs from {lean}`f` on $`\mathcal{N}[\ne] c` by a
+function complex-analytic at {lean}`c`. -/
 theorem exists_analyticOnNhd_compl_singleton_tendsto_cocompact_sub_analyticAt
     {f : ℂ → E} {c : ℂ} (hf : ∀ᶠ z in 𝓝[≠] c, DifferentiableAt ℂ f z) :
     ∃ q : ℂ → E, AnalyticOnNhd ℂ q {c}ᶜ ∧ Tendsto q (cocompact ℂ) (𝓝 0) ∧
@@ -547,9 +572,10 @@ theorem exists_analyticOnNhd_compl_singleton_tendsto_cocompact_sub_analyticAt
 
 namespace HasLaurentSeriesOnAnnulus
 
-/-- **Term-by-term differentiation of a convergent Laurent series.** If `f` has the Laurent series
-with coefficients `a` on an open annulus, then `deriv f` has the Laurent series with coefficients
-`n ↦ ((n + 1 : ℤ) : ℂ) • a (n + 1)` on the same open annulus. -/
+/-- *Term-by-term differentiation of a convergent Laurent series.* If {lean}`f` has the Laurent
+series with coefficients {lean}`a` on an open annulus, then {lean}`_root_.deriv f` has the Laurent
+series with coefficients $`n \mapsto ((n + 1 : \mathbb{Z}) : \mathbb{C}) \cdot a (n + 1)` on the
+same open annulus. -/
 theorem deriv {f : ℂ → E} {a : ℤ → E} {c : ℂ} {r : ℝ} {R : ℝ≥0∞}
     (h : HasLaurentSeriesOnAnnulus f a c r R) :
     HasLaurentSeriesOnAnnulus (_root_.deriv f)
@@ -565,7 +591,8 @@ theorem deriv {f : ℂ → E} {a : ℤ → E} {c : ℂ} {r : ℝ} {R : ℝ≥0�
   rwa [hcoeff] at hser
 
 /-- Unshifted term-by-term differentiation formula: on the open annulus,
-`∑_{n ∈ ℤ} (n * (w - c) ^ (n - 1)) • a n` converges to `deriv f w`. -/
+$`\sum_{n \in \mathbb{Z}} (n \cdot (w - c)^{n - 1}) \cdot a(n)` converges to
+{lean}`_root_.deriv f w`. -/
 theorem hasSum_deriv {f : ℂ → E} {a : ℤ → E} {c w : ℂ} {r : ℝ} {R : ℝ≥0∞}
     (h : HasLaurentSeriesOnAnnulus f a c r R) (hw : w ∈ eball c R \ closedBall c r) :
     HasSum (fun n : ℤ => ((n : ℂ) * (w - c) ^ (n - 1)) • a n) (_root_.deriv f w) := by

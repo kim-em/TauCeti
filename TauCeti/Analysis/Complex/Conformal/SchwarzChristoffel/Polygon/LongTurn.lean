@@ -10,34 +10,38 @@ public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Polygon.Shor
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.UnboundedEdge
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Polygon.ClosingSide
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separation of bounded Schwarz--Christoffel sides
 
-Two nonadjacent bounded sides of a Schwarz--Christoffel polygon can be separated by following
-either of the two boundary arcs between them.  `Polygon.ShortTurn` treats the direct arc when its
-directions turn through less than `π`.  This file treats the complementary arc through the vertex
-at infinity when the direct turn is at least `π`.  The closing condition makes its two unbounded
-pieces point in the same direction, and the complementary turn is at most `π`.
+Two nonadjacent bounded sides of a Schwarz--Christoffel polygon can be separated by following either
+of the two boundary arcs between them.
+{module}`TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Polygon.ShortTurn` treats the direct
+arc when its directions turn through less than $`\pi`. This file treats the complementary arc
+through the vertex at infinity when the direct turn is at least $`\pi`. The closing condition makes
+its two unbounded pieces point in the same direction, and the complementary turn is at most $`\pi`.
 
 Combining the two cases shows that every pair of nonadjacent bounded sides is disjoint under the
-classical convex-polygon hypotheses: strictly ordered prevertices, exponents in `(-1, 0)`, and
-total exponent `-2`.  These lemmas supply the bounded-side part of the global
+classical convex-polygon hypotheses: strictly ordered prevertices, exponents in $`(-1, 0)`, and
+total exponent $`-2`.  These lemmas supply the bounded-side part of the global
 boundary-simplicity argument.
 
 ## Main results
 
-* `TauCeti.im_exp_neg_mul_schwarzChristoffelVertex_sub_pos_of_long_turn` puts the chord along the
-  complementary boundary arc strictly to one side of the later bounded edge.
-* `TauCeti.disjoint_schwarzChristoffelPolygon_edgeSet_of_long_turn` separates nonadjacent bounded
-  sides when their direct turn is at least `π`.
-* `TauCeti.disjoint_schwarzChristoffelPolygon_bounded_edgeSet` separates every pair of
+* {forward}`TauCeti.im_exp_neg_mul_schwarzChristoffelVertex_sub_pos_of_long_turn` puts the chord
+  along the complementary boundary arc strictly to one side of the later bounded edge.
+* {forward}`TauCeti.disjoint_schwarzChristoffelPolygon_edgeSet_of_long_turn` separates nonadjacent
+  bounded sides when their direct turn is at least $`\pi`.
+* {forward}`TauCeti.disjoint_schwarzChristoffelPolygon_bounded_edgeSet` separates every pair of
   nonadjacent bounded sides.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -50,8 +54,8 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- After rotating by `-θ`, the height of a bounded Schwarz--Christoffel side vector is its length
-times the sine of its edge angle measured from `θ`. -/
+/-- After rotating by $`-\theta`, the height of a bounded Schwarz--Christoffel side vector is its
+length times the sine of its edge angle measured from {lean}`θ`. -/
 theorem im_exp_neg_mul_schwarzChristoffelVertex_succ_sub_eq
     (a e : Fin (n + 1) → ℝ) (z₀ : UpperHalfPlane) (ha : StrictMono a)
     (θ : ℝ) (k : Fin n)
@@ -87,9 +91,9 @@ theorem im_exp_neg_mul_schwarzChristoffelVertex_succ_sub_eq
   rw [hexp, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero,
     Complex.exp_ofReal_mul_I_im]
 
-/-- Summing the bounded sides from vertex `p` to vertex `q` (with `p ≤ q`), the height of the
-chord from `p` to `q`, rotated by `-θ`, is nonnegative as soon as every side in between has
-nonnegative height, that is, `sin (edge angle - θ) ≥ 0`. -/
+/-- Summing the bounded sides from vertex {lean}`p` to vertex {lean}`q` (with $`p \le q`), the
+height of the chord from {lean}`p` to {lean}`q`, rotated by $`-\theta`, is nonnegative as soon as
+every side in between has nonnegative height, that is, $`\sin(\text{edge angle} - \theta) \ge 0`. -/
 private lemma im_exp_neg_mul_vertex_sub_nonneg
     (a e : Fin (n + 1) → ℝ) (z₀ : UpperHalfPlane) (ha : StrictMono a)
     (he : ∀ k, -1 < e k) (θ : ℝ) (p q : Fin (n + 1)) (hpq : p ≤ q)
@@ -122,9 +126,9 @@ private lemma im_exp_neg_mul_vertex_sub_nonneg
   rw [him]
   exact mul_nonneg (norm_nonneg _) (hsin k' (Fin.le_def.mpr hk.1) (Fin.le_def.mpr hk.2))
 
-/-- If the direct turn from side `i` to side `j` is at least `π`, then for every side `k ≤ i` the
-edge angle of side `k` measured from that of side `j` has nonnegative sine: shifted by `2π`, it
-lies in `(0, π]`. -/
+/-- If the direct turn from side {lean}`i` to side {lean}`j` is at least $`\pi`, then for every side
+$`k \le i` the edge angle of side {lean}`k` measured from that of side {lean}`j` has nonnegative
+sine: shifted by $`2\pi`, it lies in $`(0, \pi]`. -/
 private lemma sin_edgeAngle_sub_nonneg_of_long_turn
     (a e : Fin (n + 1) → ℝ) (ha : StrictMono a)
     (he : ∀ k, e k ∈ Ioo (-1 : ℝ) 0) (hsum : ∑ k, e k = -2)
@@ -144,9 +148,9 @@ private lemma sin_edgeAngle_sub_nonneg_of_long_turn
   rw [← Real.sin_add_two_pi]
   exact Real.sin_nonneg_of_mem_Icc ⟨by linarith [hdiff.2], by linarith⟩
 
-/-- The bounded sides from the first vertex to the start of side `i`, rotated by `-θ` for `θ` the
-edge angle of side `j`, have nonnegative total height: read one full turn later, their adjusted
-angles lie in `(0, π)`. -/
+/-- The bounded sides from the first vertex to the start of side {lean}`i`, rotated by $`-\theta`
+for $`\theta` the edge angle of side {lean}`j`, have nonnegative total height: read one full turn
+later, their adjusted angles lie in $`(0, \pi)`. -/
 private lemma im_exp_neg_mul_vertex_sub_nonneg_of_long_turn
     (a e : Fin (n + 1) → ℝ) (z₀ : UpperHalfPlane) (ha : StrictMono a)
     (he : ∀ k, e k ∈ Ioo (-1 : ℝ) 0) (hsum : ∑ k, e k = -2)
@@ -161,13 +165,13 @@ private lemma im_exp_neg_mul_vertex_sub_nonneg_of_long_turn
   exact sin_edgeAngle_sub_nonneg_of_long_turn a e ha he hsum k i j
     (Fin.mk_le_mk.mpr (Nat.le_of_succ_le (Fin.le_def.mp hki))) hij hlong
 
-/-- If the direct turn from bounded side `i` to bounded side `j` is at least `π`, the chord from
-the end of side `j` to the start of side `i`, following the complementary boundary arc through
-infinity, lies strictly to the left of side `j`.
+/-- If the direct turn from bounded side {lean}`i` to bounded side {lean}`j` is at least $`\pi`, the
+chord from the end of side {lean}`j` to the start of side {lean}`i`, following the complementary
+boundary arc through infinity, lies strictly to the left of side {lean}`j`.
 
 The index condition leaves at least one complete bounded side on the direct arc.  The exponent
 conditions make all edge directions strictly ordered through one full turn, while the total
-exponent `-2` identifies the two unbounded pieces as a single positive-direction closing side. -/
+exponent $`-2` identifies the two unbounded pieces as a single positive-direction closing side. -/
 theorem im_exp_neg_mul_schwarzChristoffelVertex_sub_pos_of_long_turn
     (a e : Fin (n + 1) → ℝ) (z₀ : UpperHalfPlane) (ha : StrictMono a)
     (he : ∀ k, e k ∈ Ioo (-1 : ℝ) 0) (hsum : ∑ k, e k = -2)
@@ -224,8 +228,9 @@ theorem im_exp_neg_mul_schwarzChristoffelVertex_sub_pos_of_long_turn
   rw [hdecomp, mul_add, mul_add, Complex.add_im, Complex.add_im]
   exact add_pos_of_pos_of_nonneg (add_pos_of_nonneg_of_pos hleft hclose) hright
 
-/-- If the direct turn from bounded side `i` to bounded side `j` is at least `π`, the bounded
-side `i`, rotated by `-θ` for `θ` the edge angle of side `j`, has nonnegative height. -/
+/-- If the direct turn from bounded side {lean}`i` to bounded side {lean}`j` is at least $`\pi`, the
+bounded side {lean}`i`, rotated by $`-\theta` for $`\theta` the edge angle of side {lean}`j`, has
+nonnegative height. -/
 private lemma im_exp_neg_mul_vertex_succ_sub_nonneg_of_long_turn
     (a e : Fin (n + 1) → ℝ) (z₀ : UpperHalfPlane) (ha : StrictMono a)
     (he : ∀ k, e k ∈ Ioo (-1 : ℝ) 0) (hsum : ∑ k, e k = -2)
@@ -244,8 +249,8 @@ private lemma im_exp_neg_mul_vertex_succ_sub_nonneg_of_long_turn
     (sin_edgeAngle_sub_nonneg_of_long_turn a e ha he hsum i i j le_rfl hij hlong)
 
 /-- Two nonadjacent bounded Schwarz--Christoffel sides are disjoint when their direct edge-angle
-turn is at least `π`.  The separating chord follows the complementary boundary arc through the
-vertex at infinity, whose turn is at most `π`. -/
+turn is at least $`\pi`.  The separating chord follows the complementary boundary arc through the
+vertex at infinity, whose turn is at most $`\pi`. -/
 theorem disjoint_schwarzChristoffelPolygon_edgeSet_of_long_turn
     (a e : Fin (n + 1) → ℝ) (z₀ : UpperHalfPlane) (ha : StrictMono a)
     (he : ∀ k, e k ∈ Ioo (-1 : ℝ) 0) (hsum : ∑ k, e k = -2)
@@ -304,7 +309,7 @@ theorem disjoint_schwarzChristoffelPolygon_edgeSet_of_long_turn
   exact hpos.false
 
 /-- Under the classical convex Schwarz--Christoffel hypotheses, every two nonadjacent bounded
-sides are disjoint.  The proof uses the direct boundary arc when its turn is less than `π` and
+sides are disjoint.  The proof uses the direct boundary arc when its turn is less than $`\pi` and
 the complementary arc through infinity otherwise. -/
 theorem disjoint_schwarzChristoffelPolygon_bounded_edgeSet
     (a e : Fin (n + 1) → ℝ) (z₀ : UpperHalfPlane) (ha : StrictMono a)

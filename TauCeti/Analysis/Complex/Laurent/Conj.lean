@@ -9,13 +9,16 @@ public import TauCeti.Analysis.Complex.Laurent.MeromorphicGerm
 public import TauCeti.Analysis.Meromorphic.Conj
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
+set_option doc.verso true
+
 /-!
 # Laurent coefficients under reflection
 
-Conjugate reflection carries the Laurent expansion at `c` to the expansion with conjugate
-coefficients at `conj c`. This holds for arbitrary meromorphic representatives, since the
-coefficients depend only on the punctured germ. The circle calculation uses the periodic
-change of angle as in Mathlib's `circleAverage_zero_one_congr_inv`.
+Conjugate reflection carries the Laurent expansion at $`c` to the expansion with conjugate
+coefficients at $`\operatorname{conj}(c)`. This holds for arbitrary meromorphic representatives,
+since the coefficients depend only on the punctured germ. The circle calculation uses the periodic
+change of angle as in Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Integral.CircleAverage")}`Real.circleAverage_zero_one_congr_inv`.
 -/
 
 public section

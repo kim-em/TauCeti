@@ -8,24 +8,26 @@ module
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Meromorphic
 public import TauCeti.Analysis.Complex.Fuchsian.Cusp.Order
 
+set_option doc.verso true
+
 /-!
 # Laurent coefficients compute orders at compactifying cusps
 
-If a function on the compactified Fuchsian quotient pulls back to `f` on the upper half-plane,
+If a function on the compactified Fuchsian quotient pulls back to $`f` on the upper half-plane,
 its order at a cusp is the least exponent with a nonzero coefficient in the Laurent q-expansion
-of `f`, provided its twisted q-extension is analytic at zero. Functions holomorphic sufficiently
+of $`f`, provided its twisted q-extension is analytic at zero. Functions holomorphic sufficiently
 high with controlled exponential growth satisfy this hypothesis. All normalized cusp data
 representing the given cusp orbit compute the same order.
 
 The comparison combines the existing q-chart order formula
-`Subgroup.CompactifiedQuotient.meromorphicOrderAt_ofCusp` with the order of the convergent Laurent
-expansion. It allows local orders of descended functions to be read directly from coefficients,
-including poles, zeros, and the zero germ.
+{name}`Subgroup.CompactifiedQuotient.meromorphicOrderAt_ofCusp` with the order of the convergent
+Laurent expansion. It allows local orders of descended functions to be read directly from
+coefficients, including poles, zeros, and the zero germ.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, §§2.4–2.5.
-* Otto Forster, *Lectures on Riemann Surfaces*, §19.
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, §§2.4–2.5.
+* Otto Forster, _Lectures on Riemann Surfaces_, §19.
 -/
 
 public noncomputable section

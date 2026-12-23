@@ -9,61 +9,71 @@ public import Mathlib.Analysis.Complex.PhragmenLindelof
 import TauCeti.Analysis.Complex.VerticalStrip.Basic
 import TauCeti.Analysis.Complex.VerticalStrip.Log
 import TauCeti.Analysis.Convex.Midpoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Phragmén–Lindelöf principle with products of powers on the edges
 
-Let `f` be holomorphic on the open vertical strip `a < re s < b` and continuous on its closure,
-with `f s = O(exp (B exp (c |im s|)))` as `|im s| → ∞` inside the open strip, for some `B` and some
-`c < π / (b - a)`. Suppose that on the two boundary lines `f` is bounded by products of real powers
-of functions `G i` that are holomorphic on the open strip and continuous and nowhere zero on the
-closed strip,
+Let $`f` be holomorphic on the open vertical strip $`a < \operatorname{re}(s) < b` and continuous on
+its closure, with $`f(s) = O(\exp(B \exp(c |\operatorname{im}(s)|)))` as $`|im s| \to \infty` inside
+the open strip, for some $`B` and some $`c < \pi / (b - a)`. Suppose that on the two boundary lines
+$`f` is bounded by products of real powers of functions $`G_i` that are holomorphic on the open
+strip and continuous and nowhere zero on the closed strip,
 
-`‖f (a + it)‖ ≤ ∏ i, ‖G i (a + it)‖ ^ α i`   and   `‖f (b + it)‖ ≤ ∏ i, ‖G i (b + it)‖ ^ β i`.
+$`\|f(a + it)\| \le \prod_i \|G_i(a + it)\|^{\alpha_i}` and
+$`\|f(b + it)\| \le \prod_i \|G_i(b + it)\|^{\beta_i}`.
 
-If `σ ↦ ‖G i (σ + it)‖` is increasing on `[a, b]` whenever `α i > β i` and decreasing whenever
-`α i < β i`, then the exponents interpolate linearly across the strip:
+If $`\sigma \mapsto \|G i (\sigma + it)\|` is increasing on $`[a, b]` whenever $`\alpha i > \beta i`
+and decreasing whenever $`\alpha i < \beta i`, then the exponents interpolate linearly across the
+strip:
 
-`‖f (σ + it)‖ ≤ ∏ i, ‖G i (σ + it)‖ ^ ((α i (b - σ) + β i (σ - a)) / (b - a))`   for `a ≤ σ ≤ b`.
+$`\|f(\sigma + it)\| \le \prod_i \|G_i(\sigma + it)\|^{(\alpha_i (b - \sigma) + \beta_i (\sigma - a)) / (b - a)}`
+for $`a \le \sigma \le b`.
 
 This is the explicit form of the convexity principle used for pointwise bounds of the Riemann zeta
-function and of `L`-functions inside the critical strip: the factors `G i` are typically positive
-constants (such as a power of the conductor), linear functions `Q + s`, or holomorphic versions of
-`log t`, and the conclusion carries no implicit constant. Unlike the version with polynomial edge
-bounds (`TauCeti.PhragmenLindelof.exists_norm_le_interp_mul_one_add_abs_im_rpow`), nothing is lost
-in passing from the edges to the interior. The factors satisfy asymptotic bounds of the same kind,
-each with its own exponent strictly below `π / (b - a)`: as `|im s| → ∞` inside the open strip,
-`(G i s)⁻¹ = O(exp (B' exp (c' |im s|)))` when `α i > 0` or `β i > 0`, and
-`G i s = O(exp (B' exp (c' |im s|)))` when `α i < 0` or `β i < 0`.
+function and of $`L`-functions inside the critical strip: the factors $`G_i` are typically positive
+constants (such as a power of the conductor), linear functions $`Q + s`, or holomorphic versions of
+$`\log t`, and the conclusion carries no implicit constant. Unlike the version with polynomial edge
+bounds
+({name (scope := "TauCeti.Analysis.Complex.PhragmenLindelof.PolynomialEdge")}`TauCeti.PhragmenLindelof.exists_norm_le_interp_mul_one_add_abs_im_rpow`),
+nothing is lost in passing from the edges to the interior. The factors satisfy asymptotic bounds of
+the same kind, each with its own exponent strictly below $`\pi / (b - a)`: as $`|im s| \to \infty`
+inside the open strip, $`(G i s)^{-1} = O(\exp (B' \exp (c' |im s|)))` when $`\alpha i > 0` or
+$`\beta i > 0`, and $`G_i(s) = O(\exp(B' \exp(c' |\operatorname{im}(s)|)))` when $`\alpha i < 0` or
+$`\beta i < 0`.
 
-The monotonicity hypothesis cannot be dropped when the exponents differ: on `[0, 1]` the constant
-`f = 1` satisfies both edge bounds for the single factor `G s = exp (-s)` with `α = 1`, `β = 0`, but
-at `σ = 1 / 2` the interpolated bound is `exp (-1 / 4) < 1`.
+The monotonicity hypothesis cannot be dropped when the exponents differ: on $`[0, 1]` the constant
+$`f = 1` satisfies both edge bounds for the single factor $`G(s) = \exp(-s)` with $`\alpha = 1`,
+$`\beta = 0`, but at $`\sigma = 1 / 2` the interpolated bound is $`\exp (-1 / 4) < 1`.
 
-The proof first treats the midpoint `σ = (a + b) / 2`. There the function
-`F (s) = f s * conj (f (a + b - conj s))` is holomorphic, has the same modulus
-`‖f (a + it)‖ ‖f (b + it)‖` on both boundary lines and equals `‖f‖ ^ 2` on the middle line.
-Choose logarithms `L i` of the `G i` that are holomorphic in the open strip and continuous up to
-its edges (`DiffContOnCl.exists_eqOn_exp_comp_verticalClosedStrip`), and divide `F` by the
-exponential of the weighted sum `∑ i ((α i + β i) / 2) (L i s + conj (L i (a + b - conj s)))`,
-whose modulus is `∏ i (‖G i s‖ ‖G i (a + b - conj s)‖) ^ ((α i + β i) / 2)`. The monotonicity
-hypothesis makes the modulus of the quotient at most `1` on both boundary lines, and Mathlib's
-`PhragmenLindelof.vertical_strip` bounds it by `1` inside. Applied to substrips, the midpoint case
-shows that the set of `σ ∈ [a, b]` for which the bound holds contains the midpoint of any two of
-its points; it is closed by continuity in `σ`, hence convex (`IsClosed.convex_of_midpoint_mem`),
-so it is all of `[a, b]`.
+The proof first treats the midpoint $`\sigma = (a + b) / 2`. There the function
+$`F(s) = f(s) \cdot \operatorname{conj}(f(a + b - \operatorname{conj}(s)))` is holomorphic, has the
+same modulus $`\|f (a + it)\| \|f (b + it)\|` on both boundary lines and equals $`\|f\|^2` on the
+middle line. Choose logarithms $`L_i` of the $`G_i` that are holomorphic in the open strip and
+continuous up to its edges ({name}`DiffContOnCl.exists_eqOn_exp_comp_verticalClosedStrip`), and
+divide $`F` by the exponential of the weighted sum
+$`\sum_i \frac{\alpha_i + \beta_i}{2} \left(L_i(s) + \operatorname{conj}(L_i(a + b - \operatorname{conj}(s)))\right)`,
+whose modulus is
+$`\prod_i \left(\|G_i(s)\| \, \|G_i(a + b - \operatorname{conj}(s))\|\right)^{(\alpha_i + \beta_i) / 2}`.
+The monotonicity hypothesis makes the modulus of the quotient at most $`1` on both boundary lines,
+and Mathlib's {name}`PhragmenLindelof.vertical_strip` bounds it by $`1` inside. Applied to
+substrips, the midpoint case shows that the set of $`\sigma \in [a, b]` for which the bound holds
+contains the midpoint of any two of its points; it is closed by continuity in $`\sigma`, hence
+convex ({name}`IsClosed.convex_of_midpoint_mem`), so it is all of $`[a, b]`.
 
 ## Main results
 
-* `TauCeti.PhragmenLindelof.norm_le_prod_rpow_interp`: the interpolation bound above.
+* {forward}`TauCeti.PhragmenLindelof.norm_le_prod_rpow_interp`: the interpolation bound above.
 
 ## References
 
-* A. Fiori, *A Note on the Phragmen-Lindelof Theorem*, 2025, arXiv:2502.13282, Theorem 1 with
-  Remark 2 (negative exponents) and Lemma 5. Its proof (the midpoint case for the symmetrised
-  function, then bisection) is followed here; the reflection symmetry `G i (conj s) = conj (G i s)`
-  assumed there is not needed.
-* E. C. Titchmarsh, *The Theory of Functions*, 2nd ed., §5.65.
+* A. Fiori, _A Note on the Phragmen-Lindelof Theorem_, 2025, arXiv:2502.13282, Theorem 1 with Remark
+  2 (negative exponents) and Lemma 5. Its proof (the midpoint case for the symmetrised function,
+  then bisection) is followed here; the reflection symmetry
+  $`G(i, \operatorname{conj}(s)) = \operatorname{conj}(G(i, s))` assumed there is not needed.
+* E. C. Titchmarsh, _The Theory of Functions_, 2nd ed., §5.65.
 -/
 
 public section
@@ -78,9 +88,9 @@ variable {ι : Type*} {a b : ℝ}
 
 /-! ### Growth along the strip -/
 
-/-- Mathlib's growth hypothesis of `PhragmenLindelof.vertical_strip`:
-`g z = O(exp (B exp (c |im z|)))` as `|im z| → ∞` in the open strip `a < re z < b`, for some `B`
-and some `c < π / (b - a)`. -/
+/-- Mathlib's growth hypothesis of {name}`PhragmenLindelof.vertical_strip`:
+$`g(z) = O(\exp(B \exp(c |\operatorname{im}(z)|)))` as $`|im z| \to \infty` in the open strip
+$`a < \operatorname{re}(z) < b`, for some $`B` and some $`c < \pi / (b - a)`. -/
 private def StripGrowth {E : Type*} [Norm E] (a b : ℝ) (g : ℂ → E) : Prop :=
   ∃ c < π / (b - a), ∃ B, g =O[comap (_root_.abs ∘ im) atTop ⊓ 𝓟 (re ⁻¹' Ioo a b)]
     fun z ↦ Real.exp (B * Real.exp (c * |z.im|))
@@ -167,8 +177,8 @@ private theorem StripGrowth.mono {E : Type*} [Norm E] {u v : ℝ} {g : ℂ → E
     hO.mono (inf_le_inf_left _ (principal_mono.2 (preimage_mono (Ioo_subset_Ioo hau hvb))))⟩
   exact div_le_div_of_nonneg_left Real.pi_pos.le (sub_pos.2 huv) (by linarith)
 
-/-- The power `‖g z‖ ^ (-γ)` grows admissibly when `(g z)⁻¹` does, if `γ > 0`, and when `g z`
-does, if `γ < 0`. -/
+/-- The power $`\|g z\|^{-\gamma}` grows admissibly when $`(g z)^{-1}` does, if $`\gamma > 0`, and
+when $`g(z)` does, if $`\gamma < 0`. -/
 private theorem stripGrowth_norm_rpow_neg {g : ℂ → ℂ} {γ : ℝ}
     (hlow : 0 < γ → StripGrowth a b fun z ↦ (g z)⁻¹) (hup : γ < 0 → StripGrowth a b g) :
     StripGrowth a b fun z ↦ ‖g z‖ ^ (-γ) := by
@@ -180,7 +190,9 @@ private theorem stripGrowth_norm_rpow_neg {g : ℂ → ℂ} {γ : ℝ}
     rw [h]
     exact (hlow hγ).norm.rpow hγ.le
 
-/-- The reflection `z ↦ a + b - conj z` in the middle line `re z = (a + b) / 2` of the strip. -/
+/-- The reflection {lean}`fun z : ℂ ↦ a + b - conj z` in the middle line {lean}`re z = (a + b) / 2`
+of the strip.
+-/
 private def reflect (a b : ℝ) (z : ℂ) : ℂ := ((a + b : ℝ) : ℂ) - conj z
 
 private theorem reflect_def (z : ℂ) : reflect a b z = ((a + b : ℝ) : ℂ) - conj z := rfl
@@ -217,14 +229,14 @@ private theorem StripGrowth.comp_reflect {u : ℂ → ℝ} (hu : StripGrowth a b
   exact ⟨c, hc, B, (hO.comp_tendsto ht).congr_right fun z ↦ by
     simp only [Function.comp_apply, reflect_im]⟩
 
-/-- The point `σ + t i` lies on the closed strip when `σ ∈ [a, b]`. -/
+/-- The point $`\sigma + t i` lies on the closed strip when $`\sigma \in [a, b]`. -/
 private theorem ofReal_add_mul_I_mem {σ : ℝ} (hσ : σ ∈ Icc a b) (t : ℝ) :
     (σ : ℂ) + t * I ∈ re ⁻¹' Icc a b := by
   rwa [mem_preimage, add_re, ofReal_re, mul_I_re, ofReal_im, neg_zero, add_zero]
 
 /-! ### Holomorphic ingredients -/
 
-/-- `z ↦ conj (g (a + b - conj z))` is holomorphic on the strip when `g` is. -/
+/-- {lean}`fun z : ℂ ↦ conj (g (a + b - conj z))` is holomorphic on the strip when {lean}`g` is. -/
 private theorem diffContOnCl_conj_comp_reflect {g : ℂ → ℂ}
     (hg : DiffContOnCl ℂ g (re ⁻¹' Ioo a b)) :
     DiffContOnCl ℂ (fun z ↦ conj (g (reflect a b z))) (re ⁻¹' Ioo a b) := by
@@ -234,9 +246,9 @@ private theorem diffContOnCl_conj_comp_reflect {g : ℂ → ℂ}
 
 /-! ### The midpoint case -/
 
-/-- The scalar heart of the boundary estimate: with `‖x‖ ^ p ≤ ‖y‖ ^ p` for `p = (α - β) / 2`, the
-edge bounds `‖x‖ ^ α` and `‖y‖ ^ β` divided by the interpolating weight `(‖x‖ ‖y‖) ^ ((α + β) / 2)`
-give at most `1`. -/
+/-- The scalar heart of the boundary estimate: with $`\|x\|^p \le \|y\|^p` for
+$`p = (\alpha - \beta) / 2`, the edge bounds $`\|x\|^{\alpha}` and $`\|y\|^{\beta}` divided by the
+interpolating weight $`(\|x\| \|y\|)^{(\alpha + \beta) / 2}` give at most $`1`. -/
 private theorem rpow_mul_rpow_mul_rpow_neg_le_one {x y : ℂ} {α β : ℝ}
     (h : ‖x‖ ^ ((α - β) / 2) ≤ ‖y‖ ^ ((α - β) / 2)) :
     ‖x‖ ^ α * ‖y‖ ^ β * (‖x‖ ^ (-((α + β) / 2)) * ‖y‖ ^ (-((α + β) / 2))) ≤ 1 := by
@@ -264,8 +276,11 @@ private theorem rpow_mul_rpow_mul_rpow_neg_le_one {x y : ℂ} {α β : ℝ}
     _ ≤ ‖y‖ ^ ((α - β) / 2) * (‖y‖ ^ ((α - β) / 2))⁻¹ := by gcongr
     _ = 1 := mul_inv_cancel₀ (Real.rpow_pos_of_pos hy' _).ne'
 
-/-- The holomorphic weight `∑ i, γ i (L i z + conj (L i (a + b - conj z)))` whose exponential has
-modulus `∏ i, (‖G i z‖ ‖G i (a + b - conj z)‖) ^ γ i` when `L i` is a logarithm of `G i`. -/
+/-- The holomorphic weight
+$`\sum_i \gamma_i \left(L_i(z) + \operatorname{conj}(L_i(a + b - \operatorname{conj}(z)))\right)`
+whose exponential has modulus
+$`\prod_i \left(\|G_i(z)\| \, \|G_i(a + b - \operatorname{conj}(z))\|\right)^{\gamma_i}` when $`L_i`
+is a logarithm of $`G_i`. -/
 private def weight (s : Finset ι) (a b : ℝ) (γ : ι → ℝ) (L : ι → ℂ → ℂ) (z : ℂ) : ℂ :=
   ∑ i ∈ s, (γ i : ℂ) * (L i z + conj (L i (reflect a b z)))
 
@@ -291,8 +306,8 @@ private theorem diffContOnCl_weight {s : Finset ι} {γ : ι → ℝ} {L : ι �
   exact ⟨DifferentiableOn.fun_sum fun i h ↦ (hi i h).differentiableOn,
     continuousOn_finsetSum _ fun i h ↦ (hi i h).continuousOn⟩
 
-/-- The boundary estimate of the midpoint case: the product of the edge values of `f` divided by
-the interpolating weight is at most `1`. -/
+/-- The boundary estimate of the midpoint case: the product of the edge values of {lean}`f` divided
+by the interpolating weight is at most $`1`. -/
 private theorem norm_mul_norm_mul_prod_rpow_neg_le_one {s : Finset ι} {f : ℂ → ℂ}
     {G : ι → ℂ → ℂ} {α β : ι → ℝ}
     (hcmp : ∀ i ∈ s, ∀ t : ℝ,
@@ -312,7 +327,8 @@ private theorem norm_mul_norm_mul_prod_rpow_neg_le_one {s : Finset ι} {f : ℂ 
     _ ≤ 1 := Finset.prod_le_one₀ (fun i _ ↦ by positivity) fun i hi ↦
         rpow_mul_rpow_mul_rpow_neg_le_one (hcmp i hi t)
 
-/-- From `x ^ 2 ∏ (y i ^ γ i) ^ (-2) ≤ 1` to `x ≤ ∏ y i ^ γ i`, for `y i > 0`. -/
+/-- From $`x^2 \prod_i (y_i^{\gamma_i})^{-2} \le 1` to {lean}`x ≤ ∏ i ∈ s, y i ^ γ i`, for
+$`y_i > 0`. -/
 private theorem le_prod_rpow_of_mul_self_mul_prod_le_one {s : Finset ι} {x : ℝ} {y γ : ι → ℝ}
     (hy : ∀ i ∈ s, 0 < y i)
     (h : x * x * ∏ i ∈ s, y i ^ (-γ i) * y i ^ (-γ i) ≤ 1) : x ≤ ∏ i ∈ s, y i ^ γ i := by
@@ -324,9 +340,9 @@ private theorem le_prod_rpow_of_mul_self_mul_prod_le_one {s : Finset ι} {x : �
   rw [hprod, ← mul_inv, mul_inv_le_iff₀ (by positivity), one_mul] at h
   nlinarith
 
-/-- **The midpoint case.** Under the hypotheses of the main theorem, with the monotonicity replaced
+/-- *The midpoint case.* Under the hypotheses of the main theorem, with the monotonicity replaced
 by the comparison of the two edges that it implies, the bound holds on the middle line with the
-average exponents `(α i + β i) / 2`. -/
+average exponents $`(\alpha i + \beta i) / 2`. -/
 private theorem norm_le_prod_rpow_midpoint {s : Finset ι} (hab : a < b) {f : ℂ → ℂ}
     {G L : ι → ℂ → ℂ} {α β : ι → ℝ}
     (hf : DiffContOnCl ℂ f (re ⁻¹' Ioo a b)) (hfB : StripGrowth a b f)
@@ -387,15 +403,15 @@ private theorem norm_le_prod_rpow_midpoint {s : Finset ι} (hab : a < b) {f : �
 
 /-! ### The interpolation bound -/
 
-/-- The interpolated exponent `(α (b - σ) + β (σ - a)) / (b - a)` at `σ = (u + v) / 2` is the
-average of its values at `σ = u` and `σ = v`. -/
+/-- The interpolated exponent $`(\alpha (b - \sigma) + \beta (\sigma - a)) / (b - a)` at
+$`\sigma = (u + v) / 2` is the average of its values at $`\sigma = u` and $`\sigma = v`. -/
 private theorem interp_mid (α β u v : ℝ) :
     (α * (b - (u + v) / 2) + β * ((u + v) / 2 - a)) / (b - a) =
       ((α * (b - u) + β * (u - a)) / (b - a) + (α * (b - v) + β * (v - a)) / (b - a)) / 2 := by
   ring
 
-/-- The interpolated exponent `(α (b - σ) + β (σ - a)) / (b - a)` at a point `σ` of `[a, b]` lies
-between `α` and `β`. -/
+/-- The interpolated exponent $`(\alpha (b - \sigma) + \beta (\sigma - a)) / (b - a)` at a point
+{lean}`σ` of $`[a, b]` lies between {lean}`α` and {lean}`β`. -/
 private theorem interp_mem_Icc (hab : a < b) (α β : ℝ) {σ : ℝ} (hσ : σ ∈ Icc a b) :
     (α * (b - σ) + β * (σ - a)) / (b - a) ∈ Icc (min α β) (max α β) := by
   have h₁ := sub_nonneg.2 hσ.2
@@ -408,8 +424,9 @@ private theorem interp_mem_Icc (hab : a < b) (α β : ℝ) {σ : ℝ} (hσ : σ 
     nlinarith [mul_le_mul_of_nonneg_right (le_max_left α β) h₁,
       mul_le_mul_of_nonneg_right (le_max_right α β) h₂]
 
-/-- One bisection step: the bound on two lines `re z = u` and `re z = v` of the strip gives it on
-the line `re z = (u + v) / 2`, by the midpoint case on the strip `u ≤ re z ≤ v`. -/
+/-- One bisection step: the bound on two lines {forward_lean}`re z = u` and {forward_lean}`re z = v`
+of the strip gives it on the line {forward_lean}`re z = (u + v) / 2`, by the midpoint case on the
+strip $`u \le re z \le v`. -/
 private theorem norm_le_prod_rpow_interp_midpoint {s : Finset ι} {f : ℂ → ℂ} {G L : ι → ℂ → ℂ}
     {α β : ι → ℝ} (hf : DiffContOnCl ℂ f (re ⁻¹' Ioo a b)) (hfB : StripGrowth a b f)
     (hL : ∀ i ∈ s, DiffContOnCl ℂ (L i) (re ⁻¹' Ioo a b))
@@ -458,8 +475,8 @@ private theorem norm_le_prod_rpow_interp_midpoint {s : Finset ι} {f : ℂ → �
     · exact Real.rpow_le_rpow_of_nonpos hv₀ (hanti i hi h t hua hva huv.le)
         (mul_nonpos_of_nonpos_of_nonneg (by linarith) hpos.le)
 
-/-- The lines `re z = σ`, `σ ∈ [a, b]`, on which the interpolation bound holds form a closed set,
-by continuity in `σ`. -/
+/-- The lines $`re z = \sigma`, $`\sigma \in [a, b]`, on which the interpolation bound holds form a
+closed set, by continuity in $`\sigma`. -/
 private theorem isClosed_setOf_norm_le_prod_rpow {s : Finset ι} {f : ℂ → ℂ}
     {G : ι → ℂ → ℂ} {α β : ι → ℝ} (hf : DiffContOnCl ℂ f (re ⁻¹' Ioo a b))
     (hG : ∀ i ∈ s, DiffContOnCl ℂ (G i) (re ⁻¹' Ioo a b))
@@ -489,18 +506,21 @@ private theorem isClosed_setOf_norm_le_prod_rpow {s : Finset ι} {f : ℂ → �
       (((hG' i hi).continuousOn_verticalClosedStrip hab).comp (hcont t) (hmaps t)).norm
       (by fun_prop) fun σ hσ ↦ Or.inl (norm_ne_zero_iff.2 (hG₀ i hi _ (ofReal_add_mul_I_mem hσ t))))
 
-/-- **The Phragmén–Lindelöf principle with products of powers on the edges** (Fiori). Let `f` be
-holomorphic on the open strip `a < re s < b`, continuous on its closure, with
-`f s = O(exp (B exp (c |im s|)))` as `|im s| → ∞` inside the open strip, for some `B` and some
-`c < π / (b - a)`. Let `G i`, `i ∈ s`, be holomorphic on the open strip, continuous and nowhere
-zero on its closure. If `α i > 0` or `β i > 0`, suppose `(G i s)⁻¹ = O(exp (B' exp (c' |im s|)))`,
-and if `α i < 0` or `β i < 0`, suppose `G i s = O(exp (B' exp (c' |im s|)))`, in both cases as
-`|im s| → ∞` inside the open strip, for some `B'` and some `c' < π / (b - a)` that may depend on
-`i`. Suppose that
-`σ ↦ ‖G i (σ + it)‖` is monotone on `[a, b]` when `β i < α i` and antitone when `α i < β i`. If
-`‖f (a + it)‖ ≤ ∏ i ∈ s, ‖G i (a + it)‖ ^ α i` and `‖f (b + it)‖ ≤ ∏ i ∈ s, ‖G i (b + it)‖ ^ β i`
-for all real `t`, then for `a ≤ re z ≤ b`,
-`‖f z‖ ≤ ∏ i ∈ s, ‖G i z‖ ^ ((α i (b - re z) + β i (re z - a)) / (b - a))`. -/
+/-- *The Phragmén–Lindelöf principle with products of powers on the edges* (Fiori). Let {lean}`f` be
+holomorphic on the open strip $`a < \operatorname{re}(s) < b`, continuous on its closure, with
+$`f(s) = O(\exp(B \exp(c |\operatorname{im}(s)|)))` as $`|im s| \to \infty` inside the open strip,
+for some $`B` and some $`c < \pi / (b - a)`. Let $`G_i`, $`i \in s`, be holomorphic on the open
+strip, continuous and nowhere zero on its closure. If $`\alpha i > 0` or $`\beta i > 0`, suppose
+$`(G i s)^{-1} = O(\exp (B' \exp (c' |im s|)))`, and if $`\alpha i < 0` or $`\beta i < 0`, suppose
+$`G_i(s) = O(\exp(B' \exp(c' |\operatorname{im}(s)|)))`, in both cases as $`|im s| \to \infty`
+inside the open strip, for some $`B'` and some $`c' < \pi / (b - a)` that may depend on $`i`.
+Suppose that $`\sigma \mapsto \|G i (\sigma + it)\|` is monotone on $`[a, b]` when
+$`\beta i < \alpha i` and antitone when $`\alpha i < \beta i`. If
+$`\|f(a + it)\| \le \prod_{i \in s} \|G_i(a + it)\|^{\alpha_i}` and
+$`\|f(b + it)\| \le \prod_{i \in s} \|G_i(b + it)\|^{\beta_i}` for all real $`t`, then for
+$`a \le re z \le b`,
+$`\|f(z)\| \le \prod_{i \in s} \|G_i(z)\|^{(\alpha_i (b - \operatorname{re}(z)) + \beta_i (\operatorname{re}(z) - a)) / (b - a)}`.
+-/
 theorem norm_le_prod_rpow_interp {s : Finset ι} (hab : a < b) {f : ℂ → ℂ} {G : ι → ℂ → ℂ}
     {α β : ι → ℝ} (hf : DiffContOnCl ℂ f (re ⁻¹' Ioo a b))
     (hfB : ∃ c < π / (b - a), ∃ B, f =O[comap (_root_.abs ∘ im) atTop ⊓ 𝓟 (re ⁻¹' Ioo a b)]

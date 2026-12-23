@@ -7,20 +7,23 @@ module
 
 public import TauCeti.Analysis.Analytic.Hadamard
 public import TauCeti.Analysis.Complex.Polydisc.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic Hadamard division on polydiscs
 
 Open polydiscs are star-convex, so the global Hadamard lemma from
-`TauCeti.Analysis.Analytic.Hadamard` gives coordinate division on them.
-`TauCeti.exists_analyticOnNhd_polydisc_sub_eq_sum` expresses `f z - f a` as a sum of
+{module}`TauCeti.Analysis.Analytic.Hadamard` gives coordinate division on them.
+{forward}`TauCeti.exists_analyticOnNhd_polydisc_sub_eq_sum` expresses $`f(z) - f(a)` as a sum of
 coordinate differences multiplied by analytic cofactors, with their values at the centre
 fixed by the derivative. No positivity restriction on the radii is required.
 
 ## References
 
-* Olivier Benoist, *Stein spaces and Stein algebras*, arXiv:2410.05521, Theorem 3.1.
-* Hans Grauert and Reinhold Remmert, *Theory of Stein Spaces*, Grundlehren der mathematischen
+* Olivier Benoist, _Stein spaces and Stein algebras_, arXiv:2410.05521, Theorem 3.1.
+* Hans Grauert and Reinhold Remmert, _Theory of Stein Spaces_, Grundlehren der mathematischen
   Wissenschaften 236, Springer, 1979, Chapter V, §7.
 -/
 
@@ -30,10 +33,12 @@ open Metric Set
 
 namespace TauCeti
 
-/-- **Holomorphic Hadamard division on a polydisc.** For `f : (ι → ℂ) → ℂ` analytic on an open
-polydisc `TauCeti.polydisc a r`, there exist analytic functions `g j` on `polydisc a r` with
-`g j a = fderiv ℂ f a (Pi.single j 1)` such that `f z - f a = ∑ j, (z j - a j) * g j z` for every
-`z ∈ polydisc a r`. No positivity assumption on `r` is needed. -/
+/-- *Holomorphic Hadamard division on a polydisc.* For $`f : (\iota \to \mathbb{C}) \to \mathbb{C}`
+analytic on an open polydisc {lean}`TauCeti.polydisc a r`, there exist analytic functions $`g(j)` on
+{lean}`polydisc a r` with
+$`g(j)(a) = \operatorname{fderiv}_{\mathbb{C}} f(a)(\operatorname{Pi.single}(j, 1))` such that
+$`f(z) - f(a) = \sum_j (z(j) - a(j)) \cdot g(j)(z)` for every
+$`z \in \operatorname{polydisc}(a, r)`. No positivity assumption on {lean}`r` is needed. -/
 theorem exists_analyticOnNhd_polydisc_sub_eq_sum {ι : Type*} [Fintype ι] {a : ι → ℂ} {r : ι → ℝ}
     {f : (ι → ℂ) → ℂ} (hf : AnalyticOnNhd ℂ f (polydisc a r)) :
     ∃ g : ι → (ι → ℂ) → ℂ, (∀ j, AnalyticOnNhd ℂ (g j) (polydisc a r)) ∧

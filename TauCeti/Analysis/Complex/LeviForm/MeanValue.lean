@@ -15,13 +15,15 @@ import TauCeti.Analysis.Complex.LeviForm.Laplacian
 import TauCeti.Analysis.InnerProductSpace.Harmonic.MeanValue.Basic
 import TauCeti.MeasureTheory.Integral.IntegrableOn
 
+set_option doc.verso true
+
 /-!
 # Ball sub-mean inequality for holomorphic maps
 
-On a finite-dimensional complex inner product space `E`, viewed as a real inner product space
-through `Re ⟪·, ·⟫`, the squared norm of a holomorphic map has nonnegative Laplacian. Its integral
-over a ball therefore bounds the value at the centre for any additive Haar measure, also when the
-map takes values in another complex inner product space.
+On a finite-dimensional complex inner product space $`E`, viewed as a real inner product space
+through $`\operatorname{Re} \langle \cdot, \cdot \rangle`, the squared norm of a holomorphic map has
+nonnegative Laplacian. Its integral over a ball therefore bounds the value at the centre for any
+additive Haar measure, also when the map takes values in another complex inner product space.
 -/
 
 public section
@@ -37,9 +39,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
   [FiniteDimensional ℂ E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E}
   [μ.IsAddHaarMeasure]
 
-/-- **Ball sub-mean inequality for the squared norm of a holomorphic map.** Let `g` take values in
-a complex inner product space, be holomorphic on `B(x, r)`, and continuous on its closure. Then
-`μ (B(x, r)) ‖g x‖² ≤ ∫_{B(x, r)} ‖g‖² dμ` for any additive Haar measure `μ`. -/
+/-- *Ball sub-mean inequality for the squared norm of a holomorphic map.* Let {lean}`g` take values
+in a complex inner product space, be holomorphic on $`B(x, r)`, and continuous on its closure. Then
+$`\mu(B(x, r)) \, \|g(x)\|^2 \le \int_{B(x, r)} \|g\|^2 \, d\mu` for any additive Haar measure
+{lean}`μ`. -/
 theorem mul_norm_sq_le_setIntegral_ball {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℂ V] {g : E → V} (hg : DifferentiableOn ℂ g (ball x r))
     (hgc : ContinuousOn g (closedBall x r)) :

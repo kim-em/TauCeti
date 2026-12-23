@@ -9,6 +9,9 @@ public import TauCeti.Analysis.Analytic.OfScalars
 public import TauCeti.RingTheory.PowerSeries.Log.Basic
 public import Mathlib.Analysis.Complex.TaylorSeries
 import Mathlib.Analysis.Analytic.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of formal logarithmic derivatives
@@ -16,21 +19,21 @@ import Mathlib.Analysis.Analytic.Uniqueness
 This file connects the formal logarithmic derivative of a complex power series to its analytic
 sum. If a power series has constant coefficient one and its analytic sum has no zero in a disk
 about the origin, then its formal logarithmic derivative converges throughout that disk. Since the
-analytic sum is `0` wherever the series diverges, no separate convergence hypothesis is needed.
+analytic sum is $`0` wherever the series diverges, no separate convergence hypothesis is needed.
 
 The zero-free hypothesis is essential: the radius of the logarithmic derivative is limited by the
 nearest zero of the original series, even when the original series converges farther.
-Quantitatively, if the coefficients of `f - 1` have absolute sum less than one on a circle, the
-file gives an explicit bound for the absolute coefficient sum of `f'/f` there.
+Quantitatively, if the coefficients of $`f - 1` have absolute sum less than one on a circle, the
+file gives an explicit bound for the absolute coefficient sum of $`f'/f` there.
 
 ## Main results
 
-* `PowerSeries.hasSum_coeff_logDeriv_mul_pow_of_zeroFree`: evaluation of the formal
+* {forward}`PowerSeries.hasSum_coeff_logDeriv_mul_pow_of_zeroFree`: evaluation of the formal
   logarithmic derivative throughout a zero-free disk.
-* `PowerSeries.summable_norm_coeff_logDeriv_mul_pow_of_zeroFree`: absolute convergence of the
-  formal logarithmic derivative throughout a zero-free disk.
-* `PowerSeries.tsum_norm_coeff_logDeriv_mul_pow_succ_le`: an explicit bound for the absolute
-  coefficient sum of the formal logarithmic derivative when `f` is close to `1`.
+* {forward}`PowerSeries.summable_norm_coeff_logDeriv_mul_pow_of_zeroFree`: absolute convergence of
+  the formal logarithmic derivative throughout a zero-free disk.
+* {forward}`PowerSeries.tsum_norm_coeff_logDeriv_mul_pow_succ_le`: an explicit bound for the
+  absolute coefficient sum of the formal logarithmic derivative when $`f` is close to $`1`.
 -/
 
 public section
@@ -180,11 +183,11 @@ private theorem hasFPowerSeriesOnBall_logDeriv_of_zeroFree (f : ℂ⟦X⟧)
   obtain ⟨r₀, hr₀⟩ := hTaylor
   exact hr₀.exchange_radius hRseries
 
-/-- **A formal logarithmic derivative sums to the analytic logarithmic derivative throughout a
-zero-free disk.** Let `f` be a complex power series with constant coefficient one. If its analytic
-sum has no zero in a disk about the origin (the sum is `0` where the series does not converge, so
-this already puts the disk inside the disk of convergence), then the coefficient series of
-`f.logDeriv` sums to the analytic logarithmic derivative at every point of that disk. -/
+/-- *A formal logarithmic derivative sums to the analytic logarithmic derivative throughout a
+zero-free disk.* Let {lean}`f` be a complex power series with constant coefficient one. If its
+analytic sum has no zero in a disk about the origin (the sum is $`0` where the series does not
+converge, so this already puts the disk inside the disk of convergence), then the coefficient series
+of {lean}`f.logDeriv` sums to the analytic logarithmic derivative at every point of that disk. -/
 theorem hasSum_coeff_logDeriv_mul_pow_of_zeroFree (f : ℂ⟦X⟧)
     (hf0 : constantCoeff f = 1) {r : ENNReal}
     (hne : ∀ z : ℂ, ‖z‖ₑ < r →
@@ -234,9 +237,9 @@ theorem summable_coeff_logDeriv_mul_pow_of_zeroFree (f : ℂ⟦X⟧)
     Summable fun n : ℕ ↦ coeff n (logDeriv f) * z ^ n :=
   (summable_norm_coeff_logDeriv_mul_pow_of_zeroFree f hf0 hne hz).of_norm
 
-/-- One step of the coefficient recurrence, in absolute value: the degree-`m` coefficient of
-`f'/f`, weighted by `r ^ (m + 1)`, is bounded by the matching term of `r f'(r)` plus the earlier
-weighted coefficients against the weighted coefficients of `f - 1`. -/
+/-- One step of the coefficient recurrence, in absolute value: the degree-{lean}`m` coefficient of
+$`f'/f`, weighted by $`r^{m + 1}`, is bounded by the matching term of $`r f'(r)` plus the earlier
+weighted coefficients against the weighted coefficients of $`f - 1`. -/
 private theorem norm_coeff_logDeriv_mul_pow_succ_le (f : ℂ⟦X⟧) (hf0 : constantCoeff f = 1)
     {r : ℝ} (hr : 0 ≤ r) (m : ℕ) :
     ‖coeff m (logDeriv f)‖ * r ^ (m + 1) ≤
@@ -273,7 +276,7 @@ private theorem norm_coeff_logDeriv_mul_pow_succ_le (f : ℂ⟦X⟧) (hf0 : cons
       ring
 
 /-- The partial sums of the majorant series of the formal logarithmic derivative are bounded by
-`T / (1 - t)`, where `T = ∑ n |aₙ| rⁿ` and `t = ∑_{n ≥ 1} |aₙ| rⁿ`. -/
+$`T / (1 - t)`, where $`T = \sum_n |a_n| r^n` and $`t = \sum_{n \ge 1} |a_n| r^n`. -/
 private theorem sum_range_norm_coeff_logDeriv_mul_pow_succ_le (f : ℂ⟦X⟧) (hf0 : constantCoeff f = 1)
     {r : ℝ} (hr : 0 ≤ r) (hsum : Summable fun n : ℕ ↦ n * ‖coeff n f‖ * r ^ n)
     (ht : ∑' n : ℕ, ‖coeff (n + 1) f‖ * r ^ (n + 1) < 1) (N : ℕ) :
@@ -324,8 +327,8 @@ private theorem sum_range_norm_coeff_logDeriv_mul_pow_succ_le (f : ℂ⟦X⟧) (
   rw [le_div_iff₀ (sub_pos.mpr ht)]
   linarith
 
-/-- Under the hypotheses of `PowerSeries.tsum_norm_coeff_logDeriv_mul_pow_succ_le`, the series
-`∑ m, |[Xᵐ] (f'/f)| r ^ (m + 1)` converges. -/
+/-- Under the hypotheses of {forward}`PowerSeries.tsum_norm_coeff_logDeriv_mul_pow_succ_le`, the
+series $`\sum_m |[X^m] (f'/f)| r^{m + 1}` converges. -/
 theorem summable_norm_coeff_logDeriv_mul_pow_succ (f : ℂ⟦X⟧) (hf0 : constantCoeff f = 1)
     {r : ℝ} (hr : 0 ≤ r) (hsum : Summable fun n : ℕ ↦ n * ‖coeff n f‖ * r ^ n)
     (ht : ∑' n : ℕ, ‖coeff (n + 1) f‖ * r ^ (n + 1) < 1) :
@@ -333,14 +336,15 @@ theorem summable_norm_coeff_logDeriv_mul_pow_succ (f : ℂ⟦X⟧) (hf0 : consta
   summable_of_sum_range_le (fun _ ↦ by positivity)
     (sum_range_norm_coeff_logDeriv_mul_pow_succ_le f hf0 hr hsum ht)
 
-/-- **A majorant for the coefficients of a formal logarithmic derivative.** Write `aₙ` for the
-coefficients of `f`, where `a₀ = 1`, and let `r ≥ 0`. If
-`T = ∑ n, n |aₙ| rⁿ` converges and `t = ∑_{n ≥ 1} |aₙ| rⁿ < 1`, then
-`∑ m, |[Xᵐ] (f'/f)| r ^ (m + 1) ≤ T / (1 - t)`.
+/-- *A majorant for the coefficients of a formal logarithmic derivative.* Write $`a_n` for the
+coefficients of {lean}`f`, where $`a_0 = 1`, and let $`r \ge 0`. If
+$`T = \sum_n n |a_n| r^n` converges and $`t = \sum_{n \ge 1} |a_n| r^n < 1`, then
+$`\sum_m |[X^m] (f'/f)| r^{m + 1} \le T / (1 - t)`.
 
-For the majorant `F(X) = ∑ |aₙ| Xⁿ` this reads `∑ m, |[Xᵐ] (X f'/f)| rᵐ ≤ r F'(r) / (2 - F(r))`.
-No zero-freeness hypothesis is needed beyond `t < 1`. For a family, the bound is uniform only
-when `t` is bounded uniformly below `1` and the corresponding values of `T` are controlled. -/
+For the majorant $`F(X) = \sum |a_n| X^n` this reads
+$`\sum_m |[X^m] (X f'/f)| r^m \le r F'(r) / (2 - F(r))`. No zero-freeness hypothesis is needed
+beyond $`t < 1`. For a family, the bound is uniform only when $`t` is bounded uniformly below $`1`
+and the corresponding values of $`T` are controlled. -/
 theorem tsum_norm_coeff_logDeriv_mul_pow_succ_le (f : ℂ⟦X⟧) (hf0 : constantCoeff f = 1)
     {r : ℝ} (hr : 0 ≤ r) (hsum : Summable fun n : ℕ ↦ n * ‖coeff n f‖ * r ^ n)
     (ht : ∑' n : ℕ, ‖coeff (n + 1) f‖ * r ^ (n + 1) < 1) :

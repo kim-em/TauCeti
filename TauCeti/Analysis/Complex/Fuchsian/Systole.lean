@@ -15,49 +15,56 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.Displacement
 import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Endpoint
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
 import TauCeti.Topology.MetricSpace.IsometricSMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hyperbolic elements of a cofinite Fuchsian group move every point far
 
-Let `Γ ≤ PSL(2, ℝ)` be cofinite. Then there is `δ > 0` such that every hyperbolic element of `Γ`,
-the class of a matrix `A` with `|tr A| > 2`, moves every point of `ℍ` a hyperbolic distance at
-least `δ`. Equivalently, the translation lengths of the hyperbolic elements of `Γ`, the lengths
-of the closed geodesics of `Γ \ ℍ`, are bounded below by a positive constant: the systole of
-`Γ \ ℍ` is positive. Consequently an element of `Γ` moving some point less than `δ` fixes a point
-of `ℍ` or is parabolic: for small `ε`, the `ε`-thin part of `Γ \ ℍ` comes only from elliptic and
-parabolic elements.
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be cofinite. Then there is $`\delta > 0` such
+that every hyperbolic element of $`\Gamma`, the class of a matrix $`A` with
+$`|\operatorname{tr} A| > 2`, moves every point of $`\mathbb{H}` a hyperbolic distance at least
+$`\delta`. Equivalently, the translation lengths of the hyperbolic elements of $`\Gamma`, the
+lengths of the closed geodesics of $`\Gamma \backslash \mathbb{H}`, are bounded below by a positive
+constant: the systole of $`\Gamma \backslash \mathbb{H}` is positive. Consequently an element of
+$`\Gamma` moving some point less than $`\delta` fixes a point of $`\mathbb{H}` or is parabolic: for
+small $`\varepsilon`, the $`\varepsilon`-thin part of $`\Gamma \backslash \mathbb{H}` comes only
+from elliptic and parabolic elements.
 
-The proof shows that a sufficiently short hyperbolic element moves some point exactly `1 / 4` and
-that this point, which lies far from the axis, is `1 / 4`-thick. (The points on the axis itself
-are moved less than `1 / 4`, so they are thin.) Conjugate a hyperbolic element to the dilation
-`z ↦ exp s * z`, and among the dilations of `Γ` along the same axis take the one with the least
-`s₀ > 0`. If `s₀` is small, choose `y` with `Im y = 1` so far from the imaginary axis that this
-dilation moves it exactly `1 / 4`. Every
-other dilation in `Γ` along the axis moves `y` at least as far, by minimality, and so does every
-element exchanging the ends of the axis, because `y` is far from it. By the Margulis lemma
-`Subgroup.conj_eq_or_conj_eq_inv_of_dist_le`, an element of `Γ` moving `y` less than `1 / 4`
-preserves the axis, so it is one of these. Hence `y` lies in the `1 / 4`-thick part of `Γ`.
+The proof shows that a sufficiently short hyperbolic element moves some point exactly $`1 / 4` and
+that this point, which lies far from the axis, is $`1 / 4`-thick. (The points on the axis itself are
+moved less than $`1 / 4`, so they are thin.) Conjugate a hyperbolic element to the dilation
+$`z \mapsto \exp s \cdot z`, and among the dilations of $`\Gamma` along the same axis take the one
+with the least $`s_0 > 0`. If $`s_0` is small, choose $`y` with $`\operatorname{Im} y = 1` so far
+from the imaginary axis that this dilation moves it exactly $`1 / 4`. Every other dilation in
+$`\Gamma` along the axis moves $`y` at least as far, by minimality, and so does every element
+exchanging the ends of the axis, because $`y` is far from it. By the Margulis lemma
+{name}`Subgroup.conj_eq_or_conj_eq_inv_of_dist_le`, an element of $`\Gamma` moving $`y` less than
+$`1 / 4` preserves the axis, so it is one of these. Hence $`y` lies in the $`1 / 4`-thick part of
+$`\Gamma`.
 
 The thick part of a Dirichlet domain of a cofinite group is bounded
-(`Subgroup.IsCofinite.isBounded_dirichletDomain_inter_thickPart`), so a translate of `y` lies in
-a fixed ball `B`. The corresponding conjugate of the minimal dilation moves a point of `B` by
-`1 / 4`, so it is one of the finitely many elements of `Γ` moving the slightly larger ball to meet
-itself. Each of these that is hyperbolic moves every point by at least a fixed positive amount,
-and this bounds `s₀` below.
+({name}`Subgroup.IsCofinite.isBounded_dirichletDomain_inter_thickPart`), so a translate of $`y` lies
+in a fixed ball $`B`. The corresponding conjugate of the minimal dilation moves a point of $`B` by
+$`1 / 4`, so it is one of the finitely many elements of $`\Gamma` moving the slightly larger ball to
+meet itself. Each of these that is hyperbolic moves every point by at least a fixed positive amount,
+and this bounds $`s_0` below.
 
 ## Main results
 
-* `Subgroup.IsCofinite.exists_pos_le_dist_smul_of_two_lt_abs_trace`: the hyperbolic elements of a
-  cofinite group move every point at least a fixed positive distance.
-* `Subgroup.IsCofinite.exists_pos_exists_smul_eq_or_isParabolic_of_dist_smul_lt`: an element of a
-  cofinite group moving some point a small distance fixes a point of `ℍ` or is parabolic.
+* {forward}`Subgroup.IsCofinite.exists_pos_le_dist_smul_of_two_lt_abs_trace`: the hyperbolic
+  elements of a cofinite group move every point at least a fixed positive distance.
+* {forward}`Subgroup.IsCofinite.exists_pos_exists_smul_eq_or_isParabolic_of_dist_smul_lt`: an
+  element of a cofinite group moving some point a small distance fixes a point of $`\mathbb{H}` or
+  is parabolic.
 
 ## References
 
-* Riccardo Benedetti and Carlo Petronio, *Lectures on Hyperbolic Geometry*, Universitext,
+* Riccardo Benedetti and Carlo Petronio, _Lectures on Hyperbolic Geometry_, Universitext,
   Springer, 1992, Chapter D (the thick-thin decomposition of a finite-volume hyperbolic
   manifold).
-* Alan Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91,
+* Alan Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91,
   Springer, 1983, §5.4 (consequences of Jørgensen's inequality) and Chapter 7 (the displacement
   of a point by a Möbius transformation).
 -/
@@ -76,8 +83,9 @@ namespace Subgroup
 
 variable {Γ : Subgroup PSL(2, ℝ)}
 
-/-- If a conjugate `g = σ (z ↦ exp t * z) σ⁻¹` with `t ≠ 0` lies in `Γ`, then so does the
-conjugate `σ (z ↦ exp |t| * z) σ⁻¹`, which is `g` or `g⁻¹`. -/
+/-- If a conjugate $`g = \sigma \, (z \mapsto \exp(t) \cdot z) \, \sigma^{-1}` with $`t \ne 0` lies
+in {lean}`Γ`, then so does the conjugate $`\sigma \, (z \mapsto \exp(|t|) \cdot z) \, \sigma^{-1}`,
+which is {lean}`g` or $`g^{-1}`. -/
 private theorem conj_dilation_abs_mem {g σ : PSL(2, ℝ)} {t : ℝ} (hg : g ∈ Γ)
     (h : g = σ * ((dilation t : SL(2, ℝ)) : PSL(2, ℝ)) * σ⁻¹) (ht : t ≠ 0) :
     σ * ((dilation |t| : SL(2, ℝ)) : PSL(2, ℝ)) * σ⁻¹ ∈ Γ := by
@@ -89,9 +97,9 @@ private theorem conj_dilation_abs_mem {g σ : PSL(2, ℝ)} {t : ℝ} (hg : g ∈
     exact Γ.inv_mem hg
   · rwa [abs_of_pos hpos, ← h]
 
-/-- **A minimal dilation along an axis.** If `Γ` is discrete and contains the conjugate
-`σ (z ↦ exp s * z) σ⁻¹` for some `s > 0`, then among the `t > 0` with
-`σ (z ↦ exp t * z) σ⁻¹ ∈ Γ` there is a least one. -/
+/-- *A minimal dilation along an axis.* If {lean}`Γ` is discrete and contains the conjugate
+$`\sigma \, (z \mapsto \exp(s) \cdot z) \, \sigma^{-1}` for some $`s > 0`, then among the $`t > 0`
+with $`\sigma \, (z \mapsto \exp(t) \cdot z) \, \sigma^{-1} \in \Gamma` there is a least one. -/
 private theorem exists_min_dilation [DiscreteTopology Γ] (σ : PSL(2, ℝ)) {s : ℝ} (hs : 0 < s)
     (hmem : σ * ((dilation s : SL(2, ℝ)) : PSL(2, ℝ)) * σ⁻¹ ∈ Γ) :
     ∃ s₀, 0 < s₀ ∧ s₀ ≤ s ∧ σ * ((dilation s₀ : SL(2, ℝ)) : PSL(2, ℝ)) * σ⁻¹ ∈ Γ ∧
@@ -122,9 +130,10 @@ private theorem exists_min_dilation [DiscreteTopology Γ] (σ : PSL(2, ℝ)) {s 
   · exact hmin t ⟨ht, hts, htΓ⟩
   · exact hs₀.2.1.trans hst
 
-/-- **A point far from the axis of a short dilation.** If `s₀ > 0` is small, there is a point of
-`ℍ` moved exactly `1 / 4` by the dilation `z ↦ exp s₀ * z`, at least `1 / 4` by every dilation
-`z ↦ exp t * z` with `|t| ≥ s₀`, and at least `1 / 4` by every antidiagonal matrix. -/
+/-- *A point far from the axis of a short dilation.* If $`s_0 > 0` is small, there is a point of
+$`\mathbb{H}` moved exactly $`1 / 4` by the dilation $`z \mapsto \exp s_0 \cdot z`, at least
+$`1 / 4` by every dilation $`z \mapsto \exp t \cdot z` with $`|t| \ge s_0`, and at least $`1 / 4` by
+every antidiagonal matrix. -/
 private theorem exists_dist_dilation_smul_eq {s₀ : ℝ} (hs₀ : 0 < s₀)
     (hsmall : (Real.cosh s₀ - 1) * (2 + (Real.cosh (1 / 4) - 1)) ≤ Real.cosh (1 / 4) - 1) :
     ∃ y : ℍ, dist (((dilation s₀ : SL(2, ℝ)) : PSL(2, ℝ)) • y) y = 1 / 4 ∧
@@ -163,10 +172,10 @@ private theorem exists_dist_dilation_smul_eq {s₀ : ℝ} (hs₀ : 0 < s₀)
     rw [hy]
     linarith
 
-/-- **A thick point near a short closed geodesic.** Let `Γ` be discrete, and let
-`g = σ (z ↦ exp s₀ * z) σ⁻¹` lie in `Γ`, with `s₀ > 0` least among such dilations along the same
-axis. If `s₀` is small, some point moved exactly `1 / 4` by `g` lies in the `1 / 4`-thick part
-of `Γ`. -/
+/-- *A thick point near a short closed geodesic.* Let {lean}`Γ` be discrete, and let
+$`g = \sigma \, (z \mapsto \exp(s_0) \cdot z) \, \sigma^{-1}` lie in {lean}`Γ`, with $`s_0 > 0`
+least among such dilations along the same axis. If {lean}`s₀` is small, some point moved exactly
+$`1 / 4` by $`g` lies in the $`1 / 4`-thick part of {lean}`Γ`. -/
 private theorem exists_mem_thickPart_dist_eq [DiscreteTopology Γ] (σ : PSL(2, ℝ)) {s₀ : ℝ}
     (hs₀ : 0 < s₀) (hmem : σ * ((dilation s₀ : SL(2, ℝ)) : PSL(2, ℝ)) * σ⁻¹ ∈ Γ)
     (hmin : ∀ t, 0 < t → σ * ((dilation t : SL(2, ℝ)) : PSL(2, ℝ)) * σ⁻¹ ∈ Γ → s₀ ≤ t)
@@ -213,10 +222,12 @@ private theorem exists_mem_thickPart_dist_eq [DiscreteTopology Γ] (σ : PSL(2, 
     rw [← hX, pslMk_smul] at hlt
     exact (hyX X h₀₀ h₁₁).not_gt hlt
 
-/-- **Dilations moving a thick point.** For a cofinite `Γ` there is `ε > 0` such that whenever a
-conjugate `σ (z ↦ exp s₀ * z) σ⁻¹ ∈ Γ`, with `s₀ > 0`, moves some point of the `1 / 4`-thick part
-at most `1 / 4`, then `s₀ ≥ ε`. Indeed, a translate of that point lies in a fixed ball, so a
-conjugate of the dilation is one of finitely many elements of `Γ`. -/
+/-- *Dilations moving a thick point.* For a cofinite {lean}`Γ` there is $`\varepsilon > 0` such that
+whenever a conjugate $`\sigma \, (z \mapsto \exp(s_0) \cdot z) \, \sigma^{-1} \in \Gamma`, with
+$`s_0 > 0`, moves some point of the $`1 / 4`-thick part at most $`1 / 4`, then
+$`s_0 \ge \varepsilon`. Indeed, a translate of that point lies in a fixed ball, so a conjugate of
+the dilation is one of finitely many elements of {lean}`Γ`.
+-/
 private theorem IsCofinite.exists_pos_le_of_mem_thickPart (hΓ : Γ.IsCofinite) :
     ∃ ε > 0, ∀ (σ : PSL(2, ℝ)) (s₀ : ℝ), 0 < s₀ →
       σ * ((dilation s₀ : SL(2, ℝ)) : PSL(2, ℝ)) * σ⁻¹ ∈ Γ → ∀ y ∈ (thickPart Γ (1 / 4) : Set ℍ),
@@ -263,10 +274,11 @@ private theorem IsCofinite.exists_pos_le_of_mem_thickPart (hΓ : Γ.IsCofinite) 
   have h := hεF f hfF hP (((γ : PSL(2, ℝ)) * σ) • I)
   rwa [Subgroup.smul_def, hf, dist_conj_dilation_smul_smul_I, abs_of_pos hs₀] at h
 
-/-- **Hyperbolic elements of a cofinite group move every point far.** For a cofinite
-`Γ ≤ PSL(2, ℝ)` there is `δ > 0` such that the class of every `A ∈ SL(2, ℝ)` with `|tr A| > 2`
-lying in `Γ` moves every point of `ℍ` a hyperbolic distance at least `δ`. Equivalently, the
-translation lengths of the hyperbolic elements of `Γ` are bounded below by `δ`. -/
+/-- *Hyperbolic elements of a cofinite group move every point far.* For a cofinite
+$`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` there is $`\delta > 0` such that the class of every
+$`A \in \operatorname{SL}(2, \mathbb{R})` with $`|\operatorname{tr} A| > 2` lying in {lean}`Γ` moves
+every point of $`\mathbb{H}` a hyperbolic distance at least $`\delta`. Equivalently, the translation
+lengths of the hyperbolic elements of {lean}`Γ` are bounded below by $`\delta`. -/
 theorem IsCofinite.exists_pos_le_dist_smul_of_two_lt_abs_trace (hΓ : Γ.IsCofinite) :
     ∃ δ > 0, ∀ A : SL(2, ℝ), (A : PSL(2, ℝ)) ∈ Γ →
       2 < |(A : Matrix (Fin 2) (Fin 2) ℝ).trace| → ∀ z : ℍ, δ ≤ dist (A • z) z := by
@@ -301,9 +313,10 @@ theorem IsCofinite.exists_pos_le_dist_smul_of_two_lt_abs_trace (hΓ : Γ.IsCofin
   obtain ⟨y, hythick, hydist⟩ := exists_mem_thickPart_dist_eq σ hs₀ hmem₀ hmin hsmall
   exact (hεs σ s₀ hs₀ hmem₀ y hythick hydist.le).not_gt (hlt.trans_le hδε)
 
-/-- **Short displacements in a cofinite group are elliptic or parabolic.** For a cofinite
-`Γ ≤ PSL(2, ℝ)` there is `δ > 0` such that every element of `Γ` moving some point of `ℍ` a
-hyperbolic distance less than `δ` fixes a point of `ℍ` or is parabolic. -/
+/-- *Short displacements in a cofinite group are elliptic or parabolic.* For a cofinite
+$`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` there is $`\delta > 0` such that every element of
+{lean}`Γ` moving some point of $`\mathbb{H}` a hyperbolic distance less than $`\delta` fixes a point
+of $`\mathbb{H}` or is parabolic. -/
 theorem IsCofinite.exists_pos_exists_smul_eq_or_isParabolic_of_dist_smul_lt
     (hΓ : Γ.IsCofinite) :
     ∃ δ > 0, ∀ g ∈ Γ, ∀ z : ℍ, dist (g • z) z < δ → (∃ w : ℍ, g • w = w) ∨ IsParabolic g := by

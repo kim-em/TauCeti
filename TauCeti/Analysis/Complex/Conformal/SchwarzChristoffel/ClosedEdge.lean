@@ -8,57 +8,61 @@ module
 public import Mathlib.Analysis.Convex.Segment
 public import Mathlib.Analysis.Normed.Module.Ray
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Boundary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed edges of the Schwarz--Christoffel map are segments
 
 The boundary values of the Schwarz--Christoffel map along a real interval free of prevertices with
 nonzero exponent are collinear and injective on the open interval.  This file pins down the whole
-closed arc: the image of a closed prevertex-free interval is exactly the *segment* joining the two
+closed arc: the image of a closed prevertex-free interval is exactly the _segment_ joining the two
 boundary values at its endpoints, and the image of the open interval is the corresponding open
 segment.  When the endpoints are prevertices, the two boundary values are the Schwarz--Christoffel
 vertices, so each closed boundary interval is carried injectively onto the straight polygon side
 joining two consecutive vertices; that side is nondegenerate as soon as the two prevertices
 themselves are distinct.
 
-All the results below share the same hypotheses on the interval `[p, q]`: no prevertex of nonzero
-exponent lies in `Ioo p q`, and each of `p` and `q` carries total exponent greater than `-1`, which
-is what makes the boundary map continuous up to that endpoint.  Under those hypotheses every
+All the results below share the same hypotheses on the interval $`[p, q]`: no prevertex of nonzero
+exponent lies in $`(p, q)`, and each of $`p` and $`q` carries total exponent greater than $`-1`,
+which is what makes the boundary map continuous up to that endpoint. Under those hypotheses every
 increment of the boundary map in the increasing direction is a nonnegative real multiple of the one
-unimodular direction `exp (i * schwarzChristoffelEdgeAngle a e p)`, so the distance from the left
-endpoint is an arclength parameter on the arc:
-`TauCeti.schwarzChristoffelBoundary_sub_eq_norm_mul` records the direction and
-`TauCeti.norm_schwarzChristoffelBoundary_sub_add` records that the distances add.  That is the form
-in which the length of an edge and the direction in which it leaves a vertex are read off.
+unimodular direction $`\exp(i \cdot \operatorname{schwarzChristoffelEdgeAngle}(a, e, p))`, so the
+distance from the left endpoint is an arclength parameter on the arc:
+{forward}`TauCeti.schwarzChristoffelBoundary_sub_eq_norm_mul` records the direction and
+{forward}`TauCeti.norm_schwarzChristoffelBoundary_sub_add` records that the distances add. That is
+the form in which the length of an edge and the direction in which it leaves a vertex are read off.
 
 These results describe the bounded part of the boundary of the Schwarz--Christoffel image edge by
 edge: over the prevertices ordered along the real line the boundary values run through a chain of
-straight sides joining consecutive vertices.  The two unbounded boundary intervals are not covered
-here.  About those, `TauCeti.tendsto_schwarzChristoffelBoundaryValue_atInfinity` says only that the
-boundary values converge to a common vertex at infinity in both directions; identifying the image
-of either unbounded interval as a segment or a ray remains open.
+straight sides joining consecutive vertices. The two unbounded boundary intervals are not covered
+here. About those,
+{name (scope := "TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Infinity.Basic")}`TauCeti.tendsto_schwarzChristoffelBoundaryValue_atInfinity`
+says only that the boundary values converge to a common vertex at infinity in both directions;
+identifying the image of either unbounded interval as a segment or a ray remains open.
 
 ## Main results
 
-* `TauCeti.schwarzChristoffelBoundary_sub_eq_norm_mul` -- along a closed prevertex-free interval an
-  increment of the boundary map is its own length times the unimodular edge direction.
-* `TauCeti.norm_schwarzChristoffelBoundary_sub_add` -- those lengths add.
-* `TauCeti.schwarzChristoffelBoundary_injOn_Icc` -- the boundary map is injective on the closed
-  interval, endpoints included.
-* `TauCeti.schwarzChristoffelBoundary_image_Icc` and
-  `TauCeti.schwarzChristoffelBoundary_image_Ioo` -- the closed and the open boundary arcs are the
-  segment and the open segment joining the two endpoint values.
-* `TauCeti.schwarzChristoffelBoundary_image_Icc_prevertex` and
-  `TauCeti.schwarzChristoffelBoundary_image_Ioo_prevertex` -- between two prevertices the closed
-  and open boundary arcs are the straight side joining the corresponding Schwarz--Christoffel
+* {forward}`TauCeti.schwarzChristoffelBoundary_sub_eq_norm_mul` -- along a closed prevertex-free
+  interval an increment of the boundary map is its own length times the unimodular edge direction.
+* {forward}`TauCeti.norm_schwarzChristoffelBoundary_sub_add` -- those lengths add.
+* {forward}`TauCeti.schwarzChristoffelBoundary_injOn_Icc` -- the boundary map is injective on the
+  closed interval, endpoints included.
+* {forward}`TauCeti.schwarzChristoffelBoundary_image_Icc` and
+  {forward}`TauCeti.schwarzChristoffelBoundary_image_Ioo` -- the closed and the open boundary arcs
+  are the segment and the open segment joining the two endpoint values.
+* {forward}`TauCeti.schwarzChristoffelBoundary_image_Icc_prevertex` and
+  {forward}`TauCeti.schwarzChristoffelBoundary_image_Ioo_prevertex` -- between two prevertices the
+  closed and open boundary arcs are the straight side joining the corresponding Schwarz--Christoffel
   vertices and its interior.
-* `TauCeti.schwarzChristoffelVertex_ne` -- that side is nondegenerate when the two prevertices
-  are distinct.
+* {forward}`TauCeti.schwarzChristoffelVertex_ne` -- that side is nondegenerate when the two
+  prevertices are distinct.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -73,7 +77,7 @@ variable {ι : Type*} [Fintype ι]
 
 /-- On a real interval free of prevertices with nonzero exponent, an increment of the
 Schwarz--Christoffel boundary map in the increasing direction is a nonnegative real multiple of the
-unimodular edge direction with argument `schwarzChristoffelEdgeAngle a e p`. -/
+unimodular edge direction with argument {lean}`schwarzChristoffelEdgeAngle a e p`. -/
 private theorem exists_nonneg_schwarzChristoffelBoundary_sub_eq_Ioo (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) {p q : ℝ} (ha : ∀ i, e i ≠ 0 → a i ∉ Ioo p q)
     {x y : ℝ} (hx : x ∈ Ioo p q) (hy : y ∈ Ioo p q) (hyx : y ≤ x) :
@@ -85,8 +89,8 @@ private theorem exists_nonneg_schwarzChristoffelBoundary_sub_eq_Ioo (a e : ι �
     intervalIntegral.integral_nonneg_of_forall hyx (schwarzChristoffelDensity_nonneg a e),
     schwarzChristoffelBoundary_sub_eq a e z₀ ha hx hy⟩
 
-/-- The same statement on the *closed* interval, both of whose endpoints are assumed to carry total
-exponent greater than `-1`. -/
+/-- The same statement on the _closed_ interval, both of whose endpoints are assumed to carry total
+exponent greater than $`-1`. -/
 private theorem exists_nonneg_schwarzChristoffelBoundary_sub_eq (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) {p q : ℝ} (ha : ∀ i, e i ≠ 0 → a i ∉ Ioo p q)
     (hp : -1 < ∑ i with a i = p, e i) (hq : -1 < ∑ i with a i = q, e i)
@@ -145,11 +149,11 @@ private theorem exists_nonneg_schwarzChristoffelBoundary_sub_eq (a e : ι → �
   · exact step₂ x hx hlt
   · exact step₁ y ⟨hpy, hlt.trans_le hx.2⟩ x ⟨hyx, hx.2⟩
 
-/-- **An increment of the Schwarz--Christoffel boundary map along a closed edge is its own length
-times the edge direction.**  On a real interval free of prevertices with nonzero exponent, and with
-both endpoints carrying total exponent greater than `-1`, the boundary map moves in the increasing
-direction by exactly `‖B x - B y‖` along the unimodular direction with argument
-`schwarzChristoffelEdgeAngle a e p`. -/
+/-- *An increment of the Schwarz--Christoffel boundary map along a closed edge is its own length
+times the edge direction.*  On a real interval free of prevertices with nonzero exponent, and with
+both endpoints carrying total exponent greater than $`-1`, the boundary map moves in the increasing
+direction by exactly $`\|B x - B y\|` along the unimodular direction with argument
+{lean}`schwarzChristoffelEdgeAngle a e p`. -/
 theorem schwarzChristoffelBoundary_sub_eq_norm_mul (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     {p q : ℝ} (ha : ∀ i, e i ≠ 0 → a i ∉ Ioo p q)
     (hp : -1 < ∑ i with a i = p, e i) (hq : -1 < ∑ i with a i = q, e i)
@@ -166,9 +170,9 @@ theorem schwarzChristoffelBoundary_sub_eq_norm_mul (a e : ι → ℝ) (z₀ : Up
   rw [hnorm]
   exact hc
 
-/-- **Lengths add along a closed Schwarz--Christoffel edge.**  For three points in increasing order
+/-- *Lengths add along a closed Schwarz--Christoffel edge.*  For three points in increasing order
 in a closed interval free of prevertices with nonzero exponent, and with both endpoints carrying
-total exponent greater than `-1`, the distance between the two outer boundary values is the sum of
+total exponent greater than $`-1`, the distance between the two outer boundary values is the sum of
 the two distances cut out by the middle one. -/
 theorem norm_schwarzChristoffelBoundary_sub_add (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     {p q : ℝ} (ha : ∀ i, e i ≠ 0 → a i ∉ Ioo p q)
@@ -195,7 +199,7 @@ theorem norm_schwarzChristoffelBoundary_sub_add (a e : ι → ℝ) (z₀ : Upper
         hray.norm_add
 
 /-- Distinct points of a closed interval free of prevertices with nonzero exponent, both of whose
-endpoints carry total exponent greater than `-1`, have distinct boundary values. -/
+endpoints carry total exponent greater than $`-1`, have distinct boundary values. -/
 private theorem schwarzChristoffelBoundary_ne_of_lt (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     {p q : ℝ} (ha : ∀ i, e i ≠ 0 → a i ∉ Ioo p q)
     (hp : -1 < ∑ i with a i = p, e i) (hq : -1 < ∑ i with a i = q, e i)
@@ -224,11 +228,11 @@ private theorem schwarzChristoffelBoundary_ne_of_lt (a e : ι → ℝ) (z₀ : U
     schwarzChristoffelBoundary a e z₀ m₂)
   linarith
 
-/-- **The Schwarz--Christoffel boundary map is injective on a closed prevertex-free interval.**
-On a real interval free of prevertices with nonzero exponent, both of whose endpoints carry total
-exponent greater than `-1`, distinct points have distinct boundary values; this is
-`TauCeti.schwarzChristoffelBoundary_injOn` with the two endpoints included, so a closed boundary
-arc between two prevertices is an embedded straight side. -/
+/-- *The Schwarz--Christoffel boundary map is injective on a closed prevertex-free interval.* On a
+real interval free of prevertices with nonzero exponent, both of whose endpoints carry total
+exponent greater than $`-1`, distinct points have distinct boundary values; this is
+{name}`TauCeti.schwarzChristoffelBoundary_injOn` with the two endpoints included, so a closed
+boundary arc between two prevertices is an embedded straight side. -/
 theorem schwarzChristoffelBoundary_injOn_Icc (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     {p q : ℝ} (ha : ∀ i, e i ≠ 0 → a i ∉ Ioo p q)
     (hp : -1 < ∑ i with a i = p, e i) (hq : -1 < ∑ i with a i = q, e i) :
@@ -239,9 +243,9 @@ theorem schwarzChristoffelBoundary_injOn_Icc (a e : ι → ℝ) (z₀ : UpperHal
   · exact h
   · exact absurd hxy (schwarzChristoffelBoundary_ne_of_lt a e z₀ ha hp hq hx hy h)
 
-/-- The arclength reparametrisation of a closed Schwarz--Christoffel edge: the distance `d` from
+/-- The arclength reparametrisation of a closed Schwarz--Christoffel edge: the distance $`d` from
 the left endpoint is continuous and strictly increasing on the interval, vanishes at the left
-endpoint, and presents the boundary map as the affine parametrisation of the edge by `d`, at unit
+endpoint, and presents the boundary map as the affine parametrisation of the edge by $`d`, at unit
 speed along the unimodular edge direction. -/
 private theorem exists_strictMonoOn_schwarzChristoffelBoundary_eq (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) {p q : ℝ} (ha : ∀ i, e i ≠ 0 → a i ∉ Ioo p q)
@@ -270,8 +274,8 @@ private theorem exists_strictMonoOn_schwarzChristoffelBoundary_eq (a e : ι → 
     push_cast
     linear_combination hstep
 
-/-- **A closed Schwarz--Christoffel boundary arc is a segment.**  Over a real interval free of
-prevertices with nonzero exponent, both of whose endpoints carry total exponent greater than `-1`,
+/-- *A closed Schwarz--Christoffel boundary arc is a segment.*  Over a real interval free of
+prevertices with nonzero exponent, both of whose endpoints carry total exponent greater than $`-1`,
 the image of the boundary map is exactly the segment joining its two endpoint values. -/
 theorem schwarzChristoffelBoundary_image_Icc (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     {p q : ℝ} (hpq : p ≤ q) (ha : ∀ i, e i ≠ 0 → a i ∉ Ioo p q)
@@ -297,8 +301,8 @@ theorem schwarzChristoffelBoundary_image_Icc (a e : ι → ℝ) (z₀ : UpperHal
     _ = segment ℝ (schwarzChristoffelBoundary a e z₀ p) (schwarzChristoffelBoundary a e z₀ q) := by
         rw [hBq, hL, AffineMap.lineMap_apply_zero]
 
-/-- **An open Schwarz--Christoffel boundary arc is an open segment.**  The companion of
-`TauCeti.schwarzChristoffelBoundary_image_Icc` that omits the two endpoint values. -/
+/-- *An open Schwarz--Christoffel boundary arc is an open segment.*  The companion of
+{name}`TauCeti.schwarzChristoffelBoundary_image_Icc` that omits the two endpoint values. -/
 theorem schwarzChristoffelBoundary_image_Ioo (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     {p q : ℝ} (hpq : p < q) (ha : ∀ i, e i ≠ 0 → a i ∉ Ioo p q)
     (hp : -1 < ∑ i with a i = p, e i) (hq : -1 < ∑ i with a i = q, e i) :
@@ -323,9 +327,9 @@ theorem schwarzChristoffelBoundary_image_Ioo (a e : ι → ℝ) (z₀ : UpperHal
     exact ⟨fun h => hne (left_mem_openSegment_iff.mp (h ▸ hz)),
       fun h => hne (right_mem_openSegment_iff.mp (h ▸ hz))⟩
 
-/-- **The straight sides of the Schwarz--Christoffel polygon.**  Between two prevertices with no
+/-- *The straight sides of the Schwarz--Christoffel polygon.*  Between two prevertices with no
 prevertex of nonzero exponent strictly between them, and with both total exponents greater than
-`-1`, the closed boundary arc is exactly the segment joining the two Schwarz--Christoffel
+$`-1`, the closed boundary arc is exactly the segment joining the two Schwarz--Christoffel
 vertices. -/
 theorem schwarzChristoffelBoundary_image_Icc_prevertex (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     {j k : ι} (hjk : a j ≤ a k) (ha : ∀ i, e i ≠ 0 → a i ∉ Ioo (a j) (a k))
@@ -336,9 +340,9 @@ theorem schwarzChristoffelBoundary_image_Icc_prevertex (a e : ι → ℝ) (z₀ 
     schwarzChristoffelBoundary_apply_prevertex a e z₀ j hj,
     schwarzChristoffelBoundary_apply_prevertex a e z₀ k hk]
 
-/-- **The interiors of the straight sides of the Schwarz--Christoffel polygon.**  Between two
+/-- *The interiors of the straight sides of the Schwarz--Christoffel polygon.*  Between two
 prevertices with no prevertex of nonzero exponent strictly between them, and with both total
-exponents greater than `-1`, the open boundary arc is exactly the open segment joining the two
+exponents greater than $`-1`, the open boundary arc is exactly the open segment joining the two
 Schwarz--Christoffel vertices. -/
 theorem schwarzChristoffelBoundary_image_Ioo_prevertex (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     {j k : ι} (hjk : a j < a k) (ha : ∀ i, e i ≠ 0 → a i ∉ Ioo (a j) (a k))
@@ -349,8 +353,8 @@ theorem schwarzChristoffelBoundary_image_Ioo_prevertex (a e : ι → ℝ) (z₀ 
     schwarzChristoffelBoundary_apply_prevertex a e z₀ j hj,
     schwarzChristoffelBoundary_apply_prevertex a e z₀ k hk]
 
-/-- **A Schwarz--Christoffel side is nondegenerate.**  Two prevertices with no prevertex of nonzero
-exponent strictly between them, and with both total exponents greater than `-1`, carry distinct
+/-- *A Schwarz--Christoffel side is nondegenerate.*  Two prevertices with no prevertex of nonzero
+exponent strictly between them, and with both total exponents greater than $`-1`, carry distinct
 vertices. -/
 theorem schwarzChristoffelVertex_ne (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     {j k : ι} (hjk : a j < a k) (ha : ∀ i, e i ≠ 0 → a i ∉ Ioo (a j) (a k))

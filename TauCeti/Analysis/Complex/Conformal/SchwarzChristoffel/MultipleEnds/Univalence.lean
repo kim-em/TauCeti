@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.MultipleEnds.SheetCount
 
+set_option doc.verso true
+
 /-!
 # Single-sheet univalence for Schwarz--Christoffel maps with several ends
 
@@ -22,9 +24,9 @@ Boundary avoidance remains a genuine hypothesis, not a consequence of local univ
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
-* O. Forster, *Lectures on Riemann Surfaces*, Section 4.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
+* O. Forster, _Lectures on Riemann Surfaces_, Section 4.
 -/
 
 public section
@@ -35,7 +37,7 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **Single-sheet univalence.** If the image avoids its finite boundary trace, the primitive
+/-- *Single-sheet univalence.* If the image avoids its finite boundary trace, the primitive
 is injective exactly when one interior value has one preimage. Any number of logarithmic ends,
 coincident prevertices, and an unrestricted total exponent are allowed. -/
 theorem injOn_schwarzChristoffelPrimitive_iff_fiber_ncard_eq_one
@@ -71,7 +73,7 @@ theorem injOn_schwarzChristoffelPrimitive_iff_fiber_ncard_eq_one
     rw [hτ, mem_singleton_iff] at hzmem hymem
     exact congrArg ((↑) : ℍ → ℂ) (hzmem.trans hymem.symm)
 
-/-- **A degree-one mapping criterion with several logarithmic ends.** A preconnected region
+/-- *A degree-one mapping criterion with several logarithmic ends.* A preconnected region
 containing the image and avoiding the finite boundary trace is the bijective image of the
 upper half-plane exactly when the fiber over one specified point has cardinality one.
 No openness or simple-connectivity hypothesis on the region is necessary. -/

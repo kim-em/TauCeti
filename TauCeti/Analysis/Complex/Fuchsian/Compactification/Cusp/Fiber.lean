@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Map
 
+set_option doc.verso true
+
 /-!
 # Fibres over cusps in compactified Fuchsian quotient maps
 

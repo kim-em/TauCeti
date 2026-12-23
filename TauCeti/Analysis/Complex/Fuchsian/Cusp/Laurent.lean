@@ -8,42 +8,45 @@ module
 public import TauCeti.Analysis.Complex.Fuchsian.Cusp.Growth
 public import TauCeti.Topology.Algebra.InfiniteSum.NatInt
 public import Mathlib.RingTheory.LaurentSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent expansions at a Fuchsian cusp
 
-Let `D` be normalized cusp data of width `w`, and suppose that an invariant holomorphic function
-`f` grows no faster than `exp (2 * π * k * y / w)` in the scaling coordinate. Multiplication by
-the `k`-th power of the q-coordinate gives a bounded holomorphic function. Its Taylor series at
-zero, shifted down by `k`, is the Laurent expansion of `f` at the cusp.
+Let $`D` be normalized cusp data of width $`w`, and suppose that an invariant holomorphic function
+$`f` grows no faster than $`\exp (2 \cdot \pi \cdot k \cdot y / w)` in the scaling coordinate.
+Multiplication by the $`k`-th power of the q-coordinate gives a bounded holomorphic function. Its
+Taylor series at zero, shifted down by $`k`, is the Laurent expansion of $`f` at the cusp.
 
-This file packages that construction as a formal `LaurentSeries ℂ`. It proves that all
-coefficients below exponent `-k` vanish and, more importantly, that the resulting Laurent series
+This file packages that construction as a formal {lean}`LaurentSeries ℂ`. It proves that all
+coefficients below exponent $`-k` vanish and, more importantly, that the resulting Laurent series
 converges to the descended function throughout the punctured unit disc. Thus the formal series is
 connected to the actual quotient function rather than merely recording its coefficients. The
 coefficients are uniquely characterized by this convergence together with the prescribed lower
-support bound, so the resulting series is independent of the valid growth bound `k` used to
+support bound, so the resulting series is independent of the valid growth bound $`k` used to
 construct it.
 
 ## Main declarations
 
-* `TauCeti.Subgroup.CuspDatum.twistedQExpansion`: the Taylor series of the bounded twisted
+* {forward}`TauCeti.Subgroup.CuspDatum.twistedQExpansion`: the Taylor series of the bounded twisted
   extension.
-* `TauCeti.Subgroup.CuspDatum.laurentQExpansion`: that power series shifted by `-k`, as a formal
-  Laurent series.
-* `TauCeti.Subgroup.CuspDatum.hasSum_laurentQExpansion`: convergence of the Laurent expansion on
-  the punctured q-disc.
-* `TauCeti.Subgroup.CuspDatum.hasSum_laurentQExpansion_coordinate`: the corresponding expansion
-  of the original function on the upper half-plane.
-* `TauCeti.Subgroup.CuspDatum.laurentQExpansion_coeff_unique`: any convergent Laurent expansion
-  supported in the prescribed range has these coefficients.
-* `TauCeti.Subgroup.CuspDatum.laurentQExpansion_eq`: the expansion is independent of the valid
-  growth bound used in its construction.
+* {forward}`TauCeti.Subgroup.CuspDatum.laurentQExpansion`: that power series shifted by $`-k`, as a
+  formal Laurent series.
+* {forward}`TauCeti.Subgroup.CuspDatum.hasSum_laurentQExpansion`: convergence of the Laurent
+  expansion on the punctured q-disc.
+* {forward}`TauCeti.Subgroup.CuspDatum.hasSum_laurentQExpansion_coordinate`: the corresponding
+  expansion of the original function on the upper half-plane.
+* {forward}`TauCeti.Subgroup.CuspDatum.laurentQExpansion_coeff_unique`: any convergent Laurent
+  expansion supported in the prescribed range has these coefficients.
+* {forward}`TauCeti.Subgroup.CuspDatum.laurentQExpansion_eq`: the expansion is independent of the
+  valid growth bound used in its construction.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, §2.4.
-* Otto Forster, *Lectures on Riemann Surfaces*, §19.
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, §2.4.
+* Otto Forster, _Lectures on Riemann Surfaces_, §19.
 -/
 
 public noncomputable section
@@ -55,9 +58,9 @@ namespace TauCeti.Subgroup.CuspDatum
 
 variable {Γ : Subgroup PSL(2, ℝ)}
 
-/-- The Taylor series at zero of the q-extension obtained after twisting by `q^k`. Under the
-hypotheses of `hasSum_twistedQExpansion` (invariance, holomorphy, and the growth bound for `k`),
-this series converges on the open unit disc to `twistedExtension D k f`. -/
+/-- The Taylor series at zero of the q-extension obtained after twisting by $`q^k`. Under the
+hypotheses of {forward}`hasSum_twistedQExpansion` (invariance, holomorphy, and the growth bound for
+{lean}`k`), this series converges on the open unit disc to {lean}`twistedExtension D k f`. -/
 def twistedQExpansion (D : Γ.CuspDatum) (k : ℤ) (f : ℍ → ℂ) : PowerSeries ℂ :=
   UpperHalfPlane.qExpansion D.width fun z ↦ cuspTwist D k f (D.scaling⁻¹ • z)
 
@@ -82,13 +85,13 @@ theorem twistedQExpansion_coeff_zero (D : Γ.CuspDatum) (k : ℤ) (f : ℍ → �
   rw [twistedQExpansion_coeff]
   simp
 
-/-- The Taylor series of the twisted extension, shifted by `X⁻ᵏ`, so that it is supported in
-exponents at least `-k`. Under the growth bound for `k`, it is independent of `k` by
-`laurentQExpansion_eq`. -/
+/-- The Taylor series of the twisted extension, shifted by $`X^{-k}`, so that it is supported in
+exponents at least $`-k`. Under the growth bound for {lean}`k`, it is independent of {lean}`k` by
+{forward}`laurentQExpansion_eq`. -/
 def laurentQExpansion (D : Γ.CuspDatum) (k : ℤ) (f : ℍ → ℂ) : LaurentSeries ℂ :=
   HahnSeries.single (-k) 1 * (twistedQExpansion D k f : LaurentSeries ℂ)
 
-/-- The Laurent q-expansion is the twisted q-expansion shifted down by `k`. -/
+/-- The Laurent q-expansion is the twisted q-expansion shifted down by {lean}`k`. -/
 theorem laurentQExpansion_def (D : Γ.CuspDatum) (k : ℤ) (f : ℍ → ℂ) :
     laurentQExpansion D k f =
       HahnSeries.single (-k) 1 * (twistedQExpansion D k f : LaurentSeries ℂ) := (rfl)
@@ -100,7 +103,7 @@ theorem laurentQExpansion_coeff (D : Γ.CuspDatum) (k : ℤ) (f : ℍ → ℂ) (
   rw [laurentQExpansion_def, HahnSeries.coeff_single_mul, one_mul, PowerSeries.coeff_coe]
   split_ifs <;> congr <;> omega
 
-/-- The coefficient of exponent `n - k` in the Laurent expansion is the `n`-th coefficient of
+/-- The coefficient of exponent $`n - k` in the Laurent expansion is the {lean}`n`-th coefficient of
 the Taylor series of the twisted extension. -/
 @[simp]
 theorem laurentQExpansion_coeff_natCast_sub (D : Γ.CuspDatum) (k : ℤ) (f : ℍ → ℂ) (n : ℕ) :
@@ -109,7 +112,7 @@ theorem laurentQExpansion_coeff_natCast_sub (D : Γ.CuspDatum) (k : ℤ) (f : �
   rw [laurentQExpansion_coeff]
   simp
 
-/-- There are no Laurent coefficients below the prescribed lower exponent `-k`. -/
+/-- There are no Laurent coefficients below the prescribed lower exponent $`-k`. -/
 @[simp]
 theorem laurentQExpansion_coeff_eq_zero_of_lt_neg (D : Γ.CuspDatum) (k : ℤ) (f : ℍ → ℂ)
     {j : ℤ} (hj : j < -k) :
@@ -125,8 +128,8 @@ theorem laurentQExpansion_coeff_neg (D : Γ.CuspDatum) (k : ℤ) (f : ℍ → �
   simpa using (laurentQExpansion_coeff_natCast_sub D k f 0).trans
     (twistedQExpansion_coeff_zero D k f)
 
-/-- Under the exponential bound corresponding to `k`, the Taylor series of the twisted extension
-converges to that extension at every point of the open unit disc. -/
+/-- Under the exponential bound corresponding to {lean}`k`, the Taylor series of the twisted
+extension converges to that extension at every point of the open unit disc. -/
 theorem hasSum_twistedQExpansion (D : Γ.CuspDatum) (k : ℤ) (f : ℍ → ℂ)
     (hf : ∀ (g : stabilizer Γ D.cusp) (z : ℍ), f (g • z) = f z)
     (hhol : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f)
@@ -143,9 +146,10 @@ theorem hasSum_twistedQExpansion (D : Γ.CuspDatum) (k : ℤ) (f : ℍ → ℂ)
         (mdifferentiable_cuspTwist D k f hhol))
       (isBoundedAtImInfty_cuspTwist_inv_smul D k f hbound) hq_norm
 
-/-- The coefficient at the lowest permitted exponent `-k` is the `valueAtInfty` of the twisted
-function in the scaling coordinate. This is a genuine limit under the holomorphy and growth
-hypotheses of `analyticAt_twistedExtension_zero`; without them `valueAtInfty` is a junk value. -/
+/-- The coefficient at the lowest permitted exponent $`-k` is the {name}`valueAtInfty` of the
+twisted function in the scaling coordinate. This is a genuine limit under the holomorphy and growth
+hypotheses of {name}`analyticAt_twistedExtension_zero`; without them {name}`valueAtInfty` is a junk
+value. -/
 theorem laurentQExpansion_coeff_neg_eq_valueAtInfty (D : Γ.CuspDatum) (k : ℤ) (f : ℍ → ℂ)
     (hf : ∀ (g : stabilizer Γ D.cusp) (z : ℍ), f (g • z) = f z) :
     (laurentQExpansion D k f).coeff (-k) =
@@ -172,8 +176,8 @@ theorem hasSum_laurentQExpansion_natCast_sub (D : Γ.CuspDatum) (k : ℤ) (f : �
     zpow_neg_mul_zpow_self k hq, one_mul] using
     hasSum_twistedQExpansion D k f hf hhol hbound hq_norm
 
-/-- Reindex a Laurent q-expansion supported in exponents at least `-k` by `n - k'`, for any
-`k'` at least `k`. -/
+/-- Reindex a Laurent q-expansion supported in exponents at least $`-k` by $`n - k'`, for any
+{lean}`k'` at least {lean}`k`. -/
 theorem hasSum_laurentQExpansion_natCast_sub_iff (D : Γ.CuspDatum) {k k' : ℤ}
     (hkk' : k ≤ k') (f : ℍ → ℂ) {q s : ℂ} :
     HasSum (fun j : ℤ ↦ (laurentQExpansion D k f).coeff j * q ^ j) s ↔
@@ -225,8 +229,8 @@ theorem hasSum_laurentQExpansion_coordinate (D : Γ.CuspDatum) (k : ℤ) (f : �
     hasSum_laurentQExpansion D k f hf hhol hbound (coordinate_ne_zero D z)
       (norm_coordinate_lt_one D z)
 
-/-- A Laurent series supported in exponents at least `-k` and converging to `f` in the cusp
-coordinate has the coefficients of `laurentQExpansion D k f`. -/
+/-- A Laurent series supported in exponents at least $`-k` and converging to {lean}`f` in the cusp
+coordinate has the coefficients of {lean}`laurentQExpansion D k f`. -/
 theorem laurentQExpansion_coeff_unique (D : Γ.CuspDatum) (k : ℤ) (f : ℍ → ℂ)
     (hf : ∀ (g : stabilizer Γ D.cusp) (z : ℍ), f (g • z) = f z)
     (hhol : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f)
@@ -276,8 +280,8 @@ theorem laurentQExpansion_eq_of_le (D : Γ.CuspDatum) {k k' : ℤ} (f : ℍ → 
     (fun j hj ↦ laurentQExpansion_coeff_eq_zero_of_lt_neg D k f (by omega))
     (hasSum_laurentQExpansion_coordinate D k f hf hhol hbound) j
 
-/-- If `k ≤ k'`, the coefficients of the Laurent expansion constructed using the `k`-bound,
-reindexed by `n - k'`, are the Taylor coefficients of the `k'`-twisted extension. -/
+/-- If $`k \le k'`, the coefficients of the Laurent expansion constructed using the {lean}`k`-bound,
+reindexed by $`n - k'`, are the Taylor coefficients of the {lean}`k'`-twisted extension. -/
 theorem laurentQExpansion_coeff_natCast_sub_of_le (D : Γ.CuspDatum) {k k' : ℤ}
     (hkk' : k ≤ k') (f : ℍ → ℂ)
     (hf : ∀ (g : stabilizer Γ D.cusp) (z : ℍ), f (g • z) = f z)

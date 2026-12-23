@@ -12,6 +12,9 @@ import TauCeti.Analysis.Complex.Fuchsian.ProperAction
 import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
 import TauCeti.Analysis.Complex.UpperHalfPlane.Translation
 import TauCeti.Topology.MetricSpace.IsometricSMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite Dirichlet constraints near a cusp
@@ -27,38 +30,38 @@ in this strip. The remaining orbit points have uniformly bounded height by Shimi
 translation by the cusp stabilizer reduces them to a compact rectangle, which meets the orbit
 in only finitely many acting elements.
 
-The same comparison controls the translates of a high horodisc at the cusp. If `g • y`, with `y`
-high above the cusp, lies in the Dirichlet domain of `p`, then `g⁻¹ • p` cannot be much lower than
-`p` above the cusp, so `g` lies in finitely many cosets of the cusp stabilizer. Hence a Dirichlet
-domain meets only finitely many translates of a high horodisc, and its part in all translates of
-a lower horodisc consists of those finitely many horodiscs together with a bounded set. Combined
-with the description of the thin part of a cusp stabilizer as a horodisc
-(`TauCeti.Subgroup.CuspDatum.mem_horodisc_iff_exists_dist_smul_lt`), this confines the points of
-a Dirichlet domain moved a short distance by a parabolic element fixing a cusp `Γ`-equivalent to
-that of the datum to finitely many horodiscs and a bounded set.
+The same comparison controls the translates of a high horodisc at the cusp. If $`g \cdot y`, with
+$`y` high above the cusp, lies in the Dirichlet domain of $`p`, then $`g^{-1} \cdot p` cannot be
+much lower than $`p` above the cusp, so $`g` lies in finitely many cosets of the cusp stabilizer.
+Hence a Dirichlet domain meets only finitely many translates of a high horodisc, and its part in all
+translates of a lower horodisc consists of those finitely many horodiscs together with a bounded
+set. Combined with the description of the thin part of a cusp stabilizer as a horodisc
+({name}`TauCeti.Subgroup.CuspDatum.mem_horodisc_iff_exists_dist_smul_lt`), this confines the points
+of a Dirichlet domain moved a short distance by a parabolic element fixing a cusp
+$`\Gamma`-equivalent to that of the datum to finitely many horodiscs and a bounded set.
 
 ## Main results
 
-In the following, all names are in the namespace `TauCeti.Subgroup`.
+In the following, all names are in the namespace TauCeti.Subgroup.
 
-* `CuspDatum.exists_finset_dirichletDomain_inter_horodisc_eq`: finitely many distance constraints
-  describe the Dirichlet domain on a high horodisc.
-* `CuspDatum.exists_finset_dirichletDomain_inter_iUnion_smul_horodisc_subset`: only finitely many
-  translates of a high horodisc meet a Dirichlet domain.
-* `CuspDatum.exists_finset_isBounded_dirichletDomain_inter_iUnion_smul_horodisc_diff`: away from
-  finitely many high horodiscs, the part of a Dirichlet domain in the translates of any horodisc
-  is bounded.
-* `CuspDatum.exists_finset_isBounded_dirichletDomain_inter_setOf_dist_smul_lt_diff`: away from
-  finitely many high horodiscs, the points of a Dirichlet domain moved a short distance by a
-  parabolic element fixing a cusp equivalent to that of the datum form a bounded set.
+* {forward (full := TauCeti.Subgroup.CuspDatum.exists_finset_dirichletDomain_inter_horodisc_eq)}`CuspDatum.exists_finset_dirichletDomain_inter_horodisc_eq`:
+  finitely many distance constraints describe the Dirichlet domain on a high horodisc.
+* {forward (full := TauCeti.Subgroup.CuspDatum.exists_finset_dirichletDomain_inter_iUnion_smul_horodisc_subset)}`CuspDatum.exists_finset_dirichletDomain_inter_iUnion_smul_horodisc_subset`:
+  only finitely many translates of a high horodisc meet a Dirichlet domain.
+* {forward (full := TauCeti.Subgroup.CuspDatum.exists_finset_isBounded_dirichletDomain_inter_iUnion_smul_horodisc_diff)}`CuspDatum.exists_finset_isBounded_dirichletDomain_inter_iUnion_smul_horodisc_diff`:
+  away from finitely many high horodiscs, the part of a Dirichlet domain in the translates of any
+  horodisc is bounded.
+* {forward (full := TauCeti.Subgroup.CuspDatum.exists_finset_isBounded_dirichletDomain_inter_setOf_dist_smul_lt_diff)}`CuspDatum.exists_finset_isBounded_dirichletDomain_inter_setOf_dist_smul_lt_diff`:
+  away from finitely many high horodiscs, the points of a Dirichlet domain moved a short distance by
+  a parabolic element fixing a cusp equivalent to that of the datum form a bounded set.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, §9.4.
-* Svetlana Katok, *Fuchsian Groups*, §§3.2 and 4.2.
+* Alan Beardon, _The Geometry of Discrete Groups_, §9.4.
+* Svetlana Katok, _Fuchsian Groups_, §§3.2 and 4.2.
 
 We use the orbit-height bound
-`TauCeti.Subgroup.CuspDatum.exists_isOpen_mem_forall_im_scaling_smul_smul_le`, the hyperbolic
+{name}`TauCeti.Subgroup.CuspDatum.exists_isOpen_mem_forall_im_scaling_smul_smul_le`, the hyperbolic
 cosine distance formula, and Mathlib's proper-discontinuity finiteness theorem.
 -/
 
@@ -72,8 +75,8 @@ namespace TauCeti.Subgroup.CuspDatum
 
 variable {Γ : Subgroup PSL(2, ℝ)} (D : Γ.CuspDatum)
 
-/-- The scaled image of the Dirichlet domain lies in the vertical strip of width `D.width`
-centred at `(D.scaling • p).re`. -/
+/-- The scaled image of the Dirichlet domain lies in the vertical strip of width {lean}`D.width`
+centred at {lean}`(D.scaling • p).re`. -/
 theorem abs_re_scaling_smul_sub_le {p z : ℍ} (hz : z ∈ dirichletDomain Γ p) :
     |(D.scaling • z).re - (D.scaling • p).re| ≤ D.width / 2 := by
   apply (dist_le_dist_vadd_and_neg_vadd_iff D.width_pos _ _).mp
@@ -104,7 +107,7 @@ theorem isBounded_dirichletDomain_inter_horodisc_diff (p : ℍ) {A : ℝ} (hA : 
   exact ⟨⟨by linarith, by linarith⟩, ((D.mem_horodisc).mp hzA).le,
     not_lt.mp (by simpa only [D.mem_horodisc] using hzB)⟩
 
-/-- The points of a Dirichlet domain lying in some `Γ`-translate of the band between two cusp
+/-- The points of a Dirichlet domain lying in some {lean}`Γ`-translate of the band between two cusp
 heights form a bounded set, provided the lower height is positive. -/
 theorem isBounded_dirichletDomain_inter_iUnion_smul_horodisc_diff (p : ℍ) {A : ℝ} (hA : 0 < A)
     (B : ℝ) :
@@ -139,7 +142,7 @@ private theorem finite_setOf_scaling_smul_mem_rectangle (p : ℍ) {a b c d : ℝ
     fun g hg ↦ ⟨g • p, ⟨p, mem_singleton p, rfl⟩, hg⟩
 
 /-- A single finite family of distance constraints defines the Dirichlet domain on every
-horodisc of height at least `(D.scaling • p).im + D.width / 2`. This holds for every centre,
+horodisc of height at least {lean}`(D.scaling • p).im + D.width / 2`. This holds for every centre,
 without cofiniteness or a trivial-centre-stabilizer assumption. -/
 theorem exists_finset_dirichletDomain_inter_horodisc_eq (p : ℍ) :
     ∃ s : Finset Γ, ∀ A : ℝ, (D.scaling • p).im + D.width / 2 ≤ A →
@@ -195,10 +198,11 @@ theorem exists_finset_dirichletDomain_inter_horodisc_eq (p : ℍ) :
     exact Or.inr (Or.inr (hT.mem_toFinset.mpr hkT)))
   exact hkdist.trans (by simpa only [hk, Int.cast_zero, zero_mul, zero_vadd] using hndist 0)
 
-/-- **Finitely many translates of a high horodisc meet a Dirichlet domain.** For a discrete `Γ`,
-a cusp datum `D` and any centre `p`, there is a finite set `s ⊆ Γ` such that, at every height
-`A ≥ (D.scaling • p).im + D.width / 2`, every point of the Dirichlet domain lying in some
-`Γ`-translate of the horodisc of height `A` already lies in a translate by an element of `s`. -/
+/-- *Finitely many translates of a high horodisc meet a Dirichlet domain.* For a discrete {lean}`Γ`,
+a cusp datum {lean}`D` and any centre {lean}`p`, there is a finite set $`s \subseteq \Gamma` such
+that, at every height $`A` at least {lean}`(D.scaling • p).im + D.width / 2`, every point of the
+Dirichlet domain lying in some {lean}`Γ`-translate of the horodisc of height $`A` already lies in a
+translate by an element of $`s`. -/
 theorem exists_finset_dirichletDomain_inter_iUnion_smul_horodisc_subset (p : ℍ) :
     ∃ s : Finset Γ, ∀ A : ℝ, (D.scaling • p).im + D.width / 2 ≤ A →
       dirichletDomain Γ p ∩ ⋃ g : Γ, g • horodisc D A ⊆ ⋃ g ∈ s, g • horodisc D A := by
@@ -250,14 +254,16 @@ theorem exists_finset_dirichletDomain_inter_iUnion_smul_horodisc_subset (p : ℍ
     smul_horodisc_of_mem_stabilizer D (inv_mem (zpow_mem D.generator_mem_stabilizer m))]
   exact smul_mem_smul_set hy
 
-/-- **The cusp ends of a Dirichlet domain.** For a discrete `Γ`, a cusp datum `D` and any centre
-`p`, there is a finite set `s ⊆ Γ` such that, at every height
-`A ≥ (D.scaling • p).im + D.width / 2` and every positive height `B`, the points of the Dirichlet
-domain lying in a `Γ`-translate of the horodisc of height `B` lie in the translates of the horodisc
-of height `A` by elements of `s`, apart from a bounded set.
+/-- *The cusp ends of a Dirichlet domain.* For a discrete {lean}`Γ`, a cusp datum {lean}`D` and any
+centre {lean}`p`, there is a finite set $`s \subseteq \Gamma` such that, at every height $`A` at
+least {lean}`(D.scaling • p).im + D.width / 2` and every positive height $`B`, the points of the
+Dirichlet domain lying in a {lean}`Γ`-translate of the horodisc of height $`B` lie in the translates
+of the horodisc of height $`A` by elements of $`s`, apart from a bounded set.
 
-By `TauCeti.Subgroup.CuspDatum.horodisc_conj`, each translate `g • horodisc D A` is the horodisc
-of height `A` of the conjugate cusp datum at `g • D.cusp`. -/
+By
+{name (scope := "TauCeti.Analysis.Complex.Fuchsian.Cusp.Conj")}`TauCeti.Subgroup.CuspDatum.horodisc_conj`,
+each translate $`g \cdot \operatorname{horodisc}(D, A)` is the horodisc of height $`A` of the
+conjugate cusp datum at the image of {lean}`D.cusp` under $`g`. -/
 theorem exists_finset_isBounded_dirichletDomain_inter_iUnion_smul_horodisc_diff (p : ℍ) :
     ∃ s : Finset Γ, ∀ A : ℝ, (D.scaling • p).im + D.width / 2 ≤ A → ∀ B : ℝ, 0 < B →
       Bornology.IsBounded (sdiff (dirichletDomain Γ p ∩ ⋃ g : Γ, g • horodisc D B)
@@ -270,11 +276,12 @@ theorem exists_finset_isBounded_dirichletDomain_inter_iUnion_smul_horodisc_diff 
   exact ⟨hx, mem_iUnion.mpr ⟨g, y, ⟨hy, fun hyA ↦
     hxs (hs A hA ⟨hx, mem_iUnion.mpr ⟨g, smul_mem_smul_set hyA⟩⟩)⟩, rfl⟩⟩
 
-/-- **The parabolic thin part of a Dirichlet domain.** For a discrete `Γ`, a cusp datum `D`, any
-centre `p` and `ε > 0`, there is a finite set `s ⊆ Γ` such that, at every height
-`A ≥ (D.scaling • p).im + D.width / 2`, the points of the Dirichlet domain moved less than `ε` by a
-nonidentity element of `Γ` fixing a cusp `Γ`-equivalent to that of `D` lie in the translates of the
-horodisc of height `A` by elements of `s`, apart from a bounded set. -/
+/-- *The parabolic thin part of a Dirichlet domain.* For a discrete {lean}`Γ`, a cusp datum
+{lean}`D`, any centre {lean}`p` and $`\varepsilon > 0`, there is a finite set $`s \subseteq \Gamma`
+such that, at every height $`A` at least {lean}`(D.scaling • p).im + D.width / 2`, the points of the
+Dirichlet domain moved less than {lean}`ε` by a nonidentity element of {lean}`Γ` fixing a cusp
+{lean}`Γ`-equivalent to that of {lean}`D` lie in the translates of the horodisc of height $`A` by
+elements of $`s`, apart from a bounded set. -/
 theorem exists_finset_isBounded_dirichletDomain_inter_setOf_dist_smul_lt_diff (p : ℍ) {ε : ℝ}
     (hε : 0 < ε) :
     ∃ s : Finset Γ, ∀ A : ℝ, (D.scaling • p).im + D.width / 2 ≤ A →

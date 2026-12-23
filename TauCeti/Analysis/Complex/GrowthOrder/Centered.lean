@@ -7,42 +7,52 @@ module
 
 public import TauCeti.Analysis.Complex.GrowthOrder
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centered global bounds for entire functions of order at most one
 
-An entire function `f : ℂ → ℂ` satisfies `TauCeti.IsCenteredOrderOne f` when for every `ε > 0`
-there exists `C > 0` such that `‖f z‖ ≤ exp (C * (1 + ‖z‖ ^ (1 + ε)))` for all `z : ℂ`. Unlike
-`TauCeti.OrderLE`, this formulation bundles entirety with a single global bound valid across both
-compact sets and infinity.
+An entire function $`f : \mathbb{C} \to \mathbb{C}` satisfies
+{forward_lean}`TauCeti.IsCenteredOrderOne f` when for every $`\varepsilon > 0` there exists $`C > 0`
+such that $`\|f(z)\| \le \exp(C \cdot (1 + \|z\|^{1 + \varepsilon}))` for all $`z : \mathbb{C}`.
+Unlike {name}`TauCeti.OrderLE`, this formulation bundles entirety with a single global bound valid
+across both compact sets and infinity.
 
-The main theorem `TauCeti.isCenteredOrderOne_iff` proves that `IsCenteredOrderOne f` is equivalent
-to `Differentiable ℂ f ∧ OrderLE f 1`: a centered bound with exponent `1 + (A' - 1) / 2` is
-dominated at infinity by `exp (‖z‖ ^ A')`, while conversely the asymptotic bound at `1 + ε` holds
-outside a closed ball on which continuity of `f` supplies a uniform bound absorbed into `exp C`.
+The main theorem {forward}`TauCeti.isCenteredOrderOne_iff` proves that
+{forward_lean (ns := TauCeti.IsCenteredOrderOne)}`IsCenteredOrderOne f` is equivalent to
+{forward_lean (ns := TauCeti.OrderLE)}`Differentiable ℂ f ∧ OrderLE f 1`: a centered bound with
+exponent $`1 + (A' - 1) / 2` is dominated at infinity by $`\exp(\|z\|^{A'})`, while conversely the
+asymptotic bound at $`1 + \varepsilon` holds outside a closed ball on which continuity of $`f`
+supplies a uniform bound absorbed into $`\exp C`.
 
-Consequently `IsCenteredOrderOne` is closed under ring operations, affine substitutions,
-polynomials, and linear exponentials, while excluding higher-order functions such as `exp (z ^ 2)`.
+Consequently {forward (full := TauCeti.IsCenteredOrderOne)}`IsCenteredOrderOne` is closed under ring
+operations, affine substitutions, polynomials, and linear exponentials, while excluding higher-order
+functions such as $`\exp (z^2)`.
 
 ## Main results
 
-* `TauCeti.IsCenteredOrderOne`: global centered order-at-most-one predicate for entire functions.
-* `TauCeti.isCenteredOrderOne_def`, `TauCeti.IsCenteredOrderOne.exists_norm_le`, and
-  `TauCeti.IsCenteredOrderOne.of_bound`: defining bound interface.
-* `TauCeti.isCenteredOrderOne_iff`: equivalence with `Differentiable ℂ f ∧ OrderLE f 1`.
-* `TauCeti.IsCenteredOrderOne.add`, `TauCeti.IsCenteredOrderOne.neg`,
-  `TauCeti.IsCenteredOrderOne.sub`, `TauCeti.IsCenteredOrderOne.const_mul`,
-  `TauCeti.IsCenteredOrderOne.mul`, `TauCeti.IsCenteredOrderOne.pow`,
-  `TauCeti.IsCenteredOrderOne.comp_mul_add`, `TauCeti.IsCenteredOrderOne.comp_neg`,
-  `Polynomial.isCenteredOrderOne_eval`, `TauCeti.isCenteredOrderOne_cexp_mul`: algebraic and
-  analytic closure properties.
-* `TauCeti.not_isCenteredOrderOne_cexp_sq`: `exp (z ^ 2)` does not satisfy `IsCenteredOrderOne`.
+* {forward}`TauCeti.IsCenteredOrderOne`: global centered order-at-most-one predicate for entire
+  functions.
+* {forward}`TauCeti.isCenteredOrderOne_def`, {forward}`TauCeti.IsCenteredOrderOne.exists_norm_le`,
+  and {forward}`TauCeti.IsCenteredOrderOne.of_bound`: defining bound interface.
+* {forward}`TauCeti.isCenteredOrderOne_iff`: equivalence with
+  {forward_lean (ns := TauCeti.OrderLE)}`Differentiable ℂ f ∧ OrderLE f 1`.
+* {forward}`TauCeti.IsCenteredOrderOne.add`, {forward}`TauCeti.IsCenteredOrderOne.neg`,
+  {forward}`TauCeti.IsCenteredOrderOne.sub`, {forward}`TauCeti.IsCenteredOrderOne.const_mul`,
+  {forward}`TauCeti.IsCenteredOrderOne.mul`, {forward}`TauCeti.IsCenteredOrderOne.pow`,
+  {forward}`TauCeti.IsCenteredOrderOne.comp_mul_add`,
+  {forward}`TauCeti.IsCenteredOrderOne.comp_neg`, {forward}`Polynomial.isCenteredOrderOne_eval`,
+  {forward}`TauCeti.isCenteredOrderOne_cexp_mul`: algebraic and analytic closure properties.
+* {forward}`TauCeti.not_isCenteredOrderOne_cexp_sq`: $`\exp (z^2)` does not satisfy
+  {forward (full := TauCeti.IsCenteredOrderOne)}`IsCenteredOrderOne`.
 
 ## References
 
-* Z. Yun and W. Zhang, *Shtukas and the Taylor expansion of L-functions*, Ann. of Math. (2) **186**
+* Z. Yun and W. Zhang, _Shtukas and the Taylor expansion of L-functions_, Ann. of Math. (2) *186*
   (2017), no. 3, 767–911, Appendix B.1.
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Chapter 11.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Chapter 11.
 -/
 
 public section
@@ -52,16 +62,16 @@ open scoped BigOperators
 
 namespace TauCeti
 
-/-- Entire growth of order at most one in global centered form: `f` is complex differentiable on
-`ℂ` and for every `ε > 0` there exists `C > 0` such that
-`‖f z‖ ≤ exp (C * (1 + ‖z‖ ^ (1 + ε)))` for all `z : ℂ`. -/
+/-- Entire growth of order at most one in global centered form: {lean}`f` is complex differentiable
+on $`\mathbb{C}` and for every $`\varepsilon > 0` there exists $`C > 0` such that
+$`\|f(z)\| \le \exp(C \cdot (1 + \|z\|^{1 + \varepsilon}))` for all $`z : \mathbb{C}`. -/
 def IsCenteredOrderOne (f : ℂ → ℂ) : Prop :=
   Differentiable ℂ f ∧ ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧
     ∀ z : ℂ, ‖f z‖ ≤ Real.exp (C * (1 + ‖z‖ ^ (1 + ε)))
 
 variable {f g : ℂ → ℂ}
 
-/-- The defining property of `IsCenteredOrderOne`. -/
+/-- The defining property of {name}`IsCenteredOrderOne`. -/
 theorem isCenteredOrderOne_def :
     IsCenteredOrderOne f ↔
       Differentiable ℂ f ∧ ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧
@@ -70,18 +80,18 @@ theorem isCenteredOrderOne_def :
 
 namespace IsCenteredOrderOne
 
-/-- A function satisfying `IsCenteredOrderOne` is entire. -/
+/-- A function satisfying {name}`IsCenteredOrderOne` is entire. -/
 theorem differentiable (hf : IsCenteredOrderOne f) : Differentiable ℂ f :=
   hf.1
 
-/-- A function satisfying `IsCenteredOrderOne` satisfies the centered exponential bound
-`‖f z‖ ≤ exp (C * (1 + ‖z‖ ^ (1 + ε)))` for every `ε > 0`. -/
+/-- A function satisfying {name}`IsCenteredOrderOne` satisfies the centered exponential bound
+$`\|f(z)\| \le \exp(C \cdot (1 + \|z\|^{1 + \varepsilon}))` for every $`\varepsilon > 0`. -/
 theorem exists_norm_le (hf : IsCenteredOrderOne f) {ε : ℝ} (hε : 0 < ε) :
     ∃ C : ℝ, 0 < C ∧ ∀ z : ℂ, ‖f z‖ ≤ Real.exp (C * (1 + ‖z‖ ^ (1 + ε))) :=
   hf.2 ε hε
 
-/-- An entire function satisfying the global centered growth bound for every `ε > 0` satisfies
-`IsCenteredOrderOne`. -/
+/-- An entire function satisfying the global centered growth bound for every $`\varepsilon > 0`
+satisfies {name}`IsCenteredOrderOne`. -/
 theorem of_bound (hf : Differentiable ℂ f)
     (hb : ∀ ε : ℝ, 0 < ε → ∃ C : ℝ,
       ∀ z : ℂ, ‖f z‖ ≤ Real.exp (C * (1 + ‖z‖ ^ (1 + ε)))) :
@@ -92,7 +102,7 @@ theorem of_bound (hf : Differentiable ℂ f)
   refine Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right (le_max_left C 1) ?_)
   exact add_nonneg zero_le_one (Real.rpow_nonneg (norm_nonneg z) _)
 
-/-- A global centered order-one bound implies `OrderLE f 1`. -/
+/-- A global centered order-one bound implies {lean}`OrderLE f 1`. -/
 theorem orderLE_one (hf : IsCenteredOrderOne f) : OrderLE f 1 := by
   rw [orderLE_def]
   intro A' hA'
@@ -108,7 +118,7 @@ theorem orderLE_one (hf : IsCenteredOrderOne f) : OrderLE f 1 := by
 end IsCenteredOrderOne
 
 /-- An entire function of order at most one satisfies the global centered bound
-`IsCenteredOrderOne`. -/
+{name}`IsCenteredOrderOne`. -/
 theorem OrderLE.isCenteredOrderOne (h : OrderLE f 1) (hf : Differentiable ℂ f) :
     IsCenteredOrderOne f := by
   refine ⟨hf, fun ε hε ↦ ?_⟩
@@ -128,86 +138,92 @@ theorem OrderLE.isCenteredOrderOne (h : OrderLE f 1) (hf : Differentiable ℂ f)
       rw [← Real.exp_add]
       ring_nf
 
-/-- `IsCenteredOrderOne f` holds if and only if `f` is entire and has order at most one. -/
+/-- {lean}`IsCenteredOrderOne f` holds if and only if {lean}`f` is entire and has order at most one.
+-/
 theorem isCenteredOrderOne_iff :
     IsCenteredOrderOne f ↔ Differentiable ℂ f ∧ OrderLE f 1 :=
   ⟨fun h ↦ ⟨h.differentiable, h.orderLE_one⟩, fun ⟨hf, h⟩ ↦ h.isCenteredOrderOne hf⟩
 
 namespace IsCenteredOrderOne
 
-/-- Any entire function of order at most `A ≤ 1` satisfies `IsCenteredOrderOne`. -/
+/-- Any entire function of order at most $`A \le 1` satisfies {name}`IsCenteredOrderOne`. -/
 theorem of_orderLE {A : ℝ} (hf : Differentiable ℂ f) (h : OrderLE f A) (hA : A ≤ 1) :
     IsCenteredOrderOne f :=
   (h.mono hA).isCenteredOrderOne hf
 
-/-- A sum of two functions satisfying `IsCenteredOrderOne` satisfies `IsCenteredOrderOne`. -/
+/-- A sum of two functions satisfying {name}`IsCenteredOrderOne` satisfies
+{name}`IsCenteredOrderOne`. -/
 theorem add (hf : IsCenteredOrderOne f) (hg : IsCenteredOrderOne g) :
     IsCenteredOrderOne (fun z ↦ f z + g z) :=
   (hf.orderLE_one.add hg.orderLE_one).isCenteredOrderOne (hf.differentiable.add hg.differentiable)
 
-/-- The negative of a function satisfying `IsCenteredOrderOne` satisfies `IsCenteredOrderOne`. -/
+/-- The negative of a function satisfying {name}`IsCenteredOrderOne` satisfies
+{name}`IsCenteredOrderOne`. -/
 theorem neg (hf : IsCenteredOrderOne f) :
     IsCenteredOrderOne (fun z ↦ -f z) :=
   hf.orderLE_one.neg.isCenteredOrderOne hf.differentiable.neg
 
-/-- A difference of two functions satisfying `IsCenteredOrderOne` satisfies `IsCenteredOrderOne`. -/
+/-- A difference of two functions satisfying {name}`IsCenteredOrderOne` satisfies
+{name}`IsCenteredOrderOne`. -/
 theorem sub (hf : IsCenteredOrderOne f) (hg : IsCenteredOrderOne g) :
     IsCenteredOrderOne (fun z ↦ f z - g z) :=
   (hf.orderLE_one.sub hg.orderLE_one).isCenteredOrderOne (hf.differentiable.sub hg.differentiable)
 
-/-- Scaling by a complex constant preserves `IsCenteredOrderOne`. -/
+/-- Scaling by a complex constant preserves {name}`IsCenteredOrderOne`. -/
 theorem const_mul (hf : IsCenteredOrderOne f) (c : ℂ) :
     IsCenteredOrderOne (fun z ↦ c * f z) :=
   (hf.orderLE_one.const_mul c).isCenteredOrderOne (hf.differentiable.const_mul c)
 
-/-- A product of two functions satisfying `IsCenteredOrderOne` satisfies `IsCenteredOrderOne`. -/
+/-- A product of two functions satisfying {name}`IsCenteredOrderOne` satisfies
+{name}`IsCenteredOrderOne`. -/
 theorem mul (hf : IsCenteredOrderOne f) (hg : IsCenteredOrderOne g) :
     IsCenteredOrderOne (fun z ↦ f z * g z) :=
   (hf.orderLE_one.mul hg.orderLE_one).isCenteredOrderOne (hf.differentiable.mul hg.differentiable)
 
-/-- Natural powers preserve `IsCenteredOrderOne`. -/
+/-- Natural powers preserve {name}`IsCenteredOrderOne`. -/
 theorem pow (hf : IsCenteredOrderOne f) (n : ℕ) :
     IsCenteredOrderOne (fun z ↦ f z ^ n) :=
   (hf.orderLE_one.pow n).isCenteredOrderOne (hf.differentiable.pow n)
 
-/-- Pullback along an affine map `z ↦ a * z + b` preserves `IsCenteredOrderOne`. -/
+/-- Pullback along an affine map $`z \mapsto a \cdot z + b` preserves {name}`IsCenteredOrderOne`. -/
 theorem comp_mul_add (hf : IsCenteredOrderOne f) (a b : ℂ) :
     IsCenteredOrderOne (fun z ↦ f (a * z + b)) :=
   (hf.orderLE_one.comp_mul_add a b).isCenteredOrderOne
     (hf.differentiable.comp ((differentiable_id.const_mul a).add_const b))
 
-/-- Pullback along negation `z ↦ -z` preserves `IsCenteredOrderOne`. -/
+/-- Pullback along negation $`z \mapsto -z` preserves {name}`IsCenteredOrderOne`. -/
 theorem comp_neg (hf : IsCenteredOrderOne f) :
     IsCenteredOrderOne (fun z ↦ f (-z)) := by
   simpa using hf.comp_mul_add (-1) 0
 
 end IsCenteredOrderOne
 
-/-- Every constant function satisfies `IsCenteredOrderOne`. -/
+/-- Every constant function satisfies {name}`IsCenteredOrderOne`. -/
 @[simp]
 theorem isCenteredOrderOne_const (c : ℂ) : IsCenteredOrderOne (fun _ ↦ c) :=
   (orderLE_const c 1).isCenteredOrderOne (differentiable_const c)
 
-/-- Every complex polynomial satisfies `IsCenteredOrderOne`. -/
+/-- Every complex polynomial satisfies {name}`IsCenteredOrderOne`. -/
 theorem _root_.Polynomial.isCenteredOrderOne_eval (p : Polynomial ℂ) :
     IsCenteredOrderOne p.eval :=
   IsCenteredOrderOne.of_orderLE (Polynomial.differentiable p) p.orderLE_eval zero_le_one
 
-/-- The identity map `z ↦ z` satisfies `IsCenteredOrderOne`. -/
+/-- The identity map $`z \mapsto z` satisfies {name}`IsCenteredOrderOne`. -/
 @[simp]
 theorem isCenteredOrderOne_id : IsCenteredOrderOne (fun z ↦ z) := by
   simpa using (Polynomial.X : Polynomial ℂ).isCenteredOrderOne_eval
 
-/-- For every `a : ℂ`, the linear exponential `z ↦ exp (a * z)` satisfies `IsCenteredOrderOne`. -/
+/-- For every $`a : \mathbb{C}`, the linear exponential $`z \mapsto \exp (a \cdot z)` satisfies
+{name}`IsCenteredOrderOne`. -/
 theorem isCenteredOrderOne_cexp_mul (a : ℂ) : IsCenteredOrderOne (fun z ↦ cexp (a * z)) :=
   (orderLE_cexp_mul a).isCenteredOrderOne (by fun_prop)
 
-/-- The complex exponential satisfies `IsCenteredOrderOne`. -/
+/-- The complex exponential satisfies {name}`IsCenteredOrderOne`. -/
 theorem isCenteredOrderOne_cexp : IsCenteredOrderOne cexp := by
   simpa using isCenteredOrderOne_cexp_mul 1
 
-/-- The Gaussian exponential `z ↦ exp (z ^ 2)` has order two and therefore fails
-`IsCenteredOrderOne`. -/
+/-- The Gaussian exponential $`z \mapsto \exp (z^2)` has order two and therefore fails
+{name}`IsCenteredOrderOne`. -/
 theorem not_isCenteredOrderOne_cexp_sq : ¬ IsCenteredOrderOne (fun z ↦ cexp (z ^ 2)) := by
   rw [isCenteredOrderOne_iff, orderLE_cexp_pow_iff (by norm_num)]
   norm_num

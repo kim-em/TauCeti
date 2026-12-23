@@ -8,27 +8,32 @@ module
 public import Mathlib.Analysis.Complex.AbsMax
 import Mathlib.Analysis.Calculus.FDeriv.Pi
 
+set_option doc.verso true
+
 /-!
 # Bounds after division in one coordinate of a polydisc
 
 The maximum modulus principle applied to a coordinate slice propagates a bound from the face
-`‖z i‖ = R` to the whole closed polydisc. Consequently, removing factors
-`∏ ζ ∈ S, (z i - ζ) ^ m` whose roots lie in a smaller disc gives a bound for the analytic
-cofactor. On the smaller polydisc this gives a quantitative bound for the original function.
-These estimates are useful when successively dividing an analytic function by its coordinate
-zeros in interpolation arguments.
+$`\|z i\| = R` to the whole closed polydisc. Consequently, removing factors
+$`\prod_{\zeta \in S} (z(i) - \zeta)^m` whose roots lie in a smaller disc gives a bound for the
+analytic cofactor. On the smaller polydisc this gives a quantitative bound for the original
+function. These estimates are useful when successively dividing an analytic function by its
+coordinate zeros in interpolation arguments.
 
-The special case of a power of a coordinate retains the sharper ratio `r / R`, rather than
-the ratio `2 * r / (R - r)` obtained from the triangle inequality for arbitrary roots in the
+The special case of a power of a coordinate retains the sharper ratio $`r / R`, rather than
+the ratio $`2 \cdot r / (R - r)` obtained from the triangle inequality for arbitrary roots in the
 smaller disc.
 
-The argument uses Mathlib's `Complex.norm_le_of_forall_mem_frontier_norm_le` on each slice.
+The argument uses Mathlib's {name}`Complex.norm_le_of_forall_mem_frontier_norm_le` on each slice.
 
 ## References
 
 These estimates follow Michail Karatarakis's formalization of Baker's theorem
-(`mkaratarakis/mathlib4`, branch `baker`, commit `1d51891b5be7ceeca95b4583cad39e0681c5e453`,
-`Mathlib/NumberTheory/Transcendental/Baker/Polydisc.lean`, Apache 2.0).
+([mkaratarakis/mathlib4](https://github.com/mkaratarakis/mathlib4), branch
+[baker](https://github.com/mkaratarakis/mathlib4/tree/baker), commit
+[1d51891b5be7ceeca95b4583cad39e0681c5e453](https://github.com/mkaratarakis/mathlib4/commit/1d51891b5be7ceeca95b4583cad39e0681c5e453),
+[Mathlib/NumberTheory/Transcendental/Baker/Polydisc.lean](https://github.com/mkaratarakis/mathlib4/blob/1d51891b5be7ceeca95b4583cad39e0681c5e453/Mathlib/NumberTheory/Transcendental/Baker/Polydisc.lean),
+Apache 2.0).
 -/
 
 public section
@@ -40,7 +45,7 @@ namespace TauCeti
 variable {ι F : Type*} [Fintype ι] [NormedAddCommGroup F] [NormedSpace ℂ F]
   {f g : (ι → ℂ) → F} {R r M : ℝ}
 
-/-- A bound on the face where one coordinate has modulus `R` holds on the whole closed
+/-- A bound on the face where one coordinate has modulus {lean}`R` holds on the whole closed
 polydisc for a function analytic on a neighbourhood of that polydisc. -/
 theorem norm_le_of_forall_norm_coord_eq (i : ι)
     (hf : AnalyticOnNhd ℂ f (closedBall 0 R))
@@ -68,8 +73,8 @@ theorem norm_le_of_forall_norm_coord_eq (i : ι)
     rw [frontier_ball _ hR.ne'] at hw
     exact hM _ (hmem (sphere_subset_closedBall hw)) (by simpa using hw)) hzi
 
-/-- Removing powers of one-coordinate linear factors, with roots of modulus at most `r < R`,
-bounds the analytic cofactor by `M / (R - r) ^ (m * S.card)` on the large polydisc. -/
+/-- Removing powers of one-coordinate linear factors, with roots of modulus at most $`r < R`,
+bounds the analytic cofactor by {lean}`M / (R - r) ^ (m * S.card)` on the large polydisc. -/
 theorem norm_le_of_eq_prod_smul (i : ι) (S : Finset ℂ) (m : ℕ)
     (hrR : r < R) (hg : AnalyticOnNhd ℂ g (closedBall 0 R))
     (hS : ∀ ζ ∈ S, ‖ζ‖ ≤ r)
@@ -93,8 +98,8 @@ theorem norm_le_of_eq_prod_smul (i : ι) (S : Finset ℂ) (m : ℕ)
     _ = ‖f w‖ := by rw [hfg w hw, norm_smul, mul_comm]
     _ ≤ M := hf w hw
 
-/-- On the closed disc of radius `r`, a product of powers of linear factors with roots in that
-disc is bounded by `(2 * r) ^ (m * S.card)`. -/
+/-- On the closed disc of radius {lean}`r`, a product of powers of linear factors with roots in that
+disc is bounded by {lean}`(2 * r) ^ (m * S.card)`. -/
 theorem norm_prod_sub_pow_le {S : Finset ℂ} (m : ℕ) (hS : ∀ ζ ∈ S, ‖ζ‖ ≤ r) {x : ℂ}
     (hx : ‖x‖ ≤ r) : ‖∏ ζ ∈ S, (x - ζ) ^ m‖ ≤ (2 * r) ^ (m * S.card) := by
   rw [norm_prod, pow_mul, ← prod_const]
@@ -103,9 +108,9 @@ theorem norm_prod_sub_pow_le {S : Finset ℂ} (m : ℕ) (hS : ∀ ζ ∈ S, ‖�
   gcongr
   exact (norm_sub_le _ _).trans (add_le_add hx (hS ζ hζ))
 
-/-- If one-coordinate factors have roots in the disc of radius `r < R`, their product times an
-analytic cofactor is bounded on the small polydisc by `M * (2 * r / (R - r)) ^ (m * S.card)`,
-where `M` bounds the product on the large polydisc. -/
+/-- If one-coordinate factors have roots in the disc of radius $`r < R`, their product times an
+analytic cofactor is bounded on the small polydisc by {lean}`M * (2 * r / (R - r)) ^ (m * S.card)`,
+where {lean}`M` bounds the product on the large polydisc. -/
 theorem norm_le_mul_pow_of_eq_prod_smul (i : ι) (S : Finset ℂ) (m : ℕ)
     (hrR : r < R) (hg : AnalyticOnNhd ℂ g (closedBall 0 R))
     (hS : ∀ ζ ∈ S, ‖ζ‖ ≤ r)
@@ -123,7 +128,7 @@ theorem norm_le_mul_pow_of_eq_prod_smul (i : ι) (S : Finset ℂ) (m : ℕ)
       mul_le_mul hprod hgz (norm_nonneg _) (by positivity)
     _ = M * (2 * r / (R - r)) ^ (m * S.card) := by rw [div_pow]; ring
 
-/-- Dividing by a pure power of one coordinate bounds the analytic cofactor by `M / R ^ m`
+/-- Dividing by a pure power of one coordinate bounds the analytic cofactor by $`M / R^m`
 on the entire large polydisc. -/
 theorem norm_le_of_eq_pow_smul (i : ι) (m : ℕ) (hR : 0 < R)
     (hg : AnalyticOnNhd ℂ g (closedBall 0 R))
@@ -133,7 +138,7 @@ theorem norm_le_of_eq_pow_smul (i : ι) (m : ℕ) (hR : 0 < R)
   simpa using norm_le_of_eq_prod_smul i {0} m hR hg (by simp)
     (by simpa using hfg) hf hz
 
-/-- For a pure coordinate power the small-polydisc bound has the sharp ratio `r / R`.
+/-- For a pure coordinate power the small-polydisc bound has the sharp ratio $`r / R`.
 The two radii may be equal, including when both are zero. -/
 theorem norm_le_mul_pow_of_eq_pow_smul (i : ι) (m : ℕ) (hrR : r ≤ R)
     (hg : AnalyticOnNhd ℂ g (closedBall 0 R))

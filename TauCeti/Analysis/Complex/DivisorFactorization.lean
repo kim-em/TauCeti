@@ -12,18 +12,20 @@ public import Mathlib.Analysis.Meromorphic.NormalForm
 public import Mathlib.Analysis.Meromorphic.FactorizedRational
 import Mathlib.Analysis.Complex.CauchyIntegral
 import TauCeti.Analysis.Convex.SimplyConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic functions with equal divisors differ by an exponential factor
 
-On a simply connected open domain, two holomorphic functions that are nonzero
-somewhere and have equal divisors satisfy `f = g * exp L` for a holomorphic
-function `L`, unique on any preconnected open domain up to an additive constant
-in `2πiℤ`. The equality includes common zeros of `f` and `g`. Specializing to
-`Set.univ` gives the entire equal-divisor factorization `f z = exp (g z) * F z`
-(either from equal whole-plane divisors or from equal `analyticOrderAt` at every
-point), with `g` entire and unique up to `2πiℤ`. The whole-plane divisor of an entire function
-at a point is its analytic order there.
+On a simply connected open domain, two holomorphic functions that are nonzero somewhere and have
+equal divisors satisfy $`f = g \cdot \exp L` for a holomorphic function $`L`, unique on any
+preconnected open domain up to an additive constant in $`2\pi i \mathbb{Z}`. The equality includes
+common zeros of $`f` and $`g`. Specializing to {name}`Set.univ` gives the entire equal-divisor
+factorization $`f(z) = \exp(g(z)) \cdot F(z)` (either from equal whole-plane divisors or from equal
+{name}`analyticOrderAt` at every point), with $`g` entire and unique up to $`2\pi i \mathbb{Z}`. The
+whole-plane divisor of an entire function at a point is its analytic order there.
 
 Equal divisors allow the zeros to cancel, reducing comparison of holomorphic
 functions to a nowhere-zero exponential factor. This is the step that separates
@@ -34,13 +36,13 @@ exponent, for example to an affine function in Hadamard's theorem.
 Both functions must be nonzero somewhere: Mathlib's divisor assigns zero to
 an infinite-order germ, so the divisor of an identically zero function is zero.
 
-On nested closed discs, `AnalyticOnNhd.finprod_zpow_factorization` gives the canonical quotient
-after dividing out the inner-disc divisor. It applies to normed complex vector-valued functions,
-normalizes only on the divisor support, and preserves the raw quotient everywhere else. The
-factorization `f = (∏ᶠ ρ, (· - ρ) ^ m_ρ) • G` holds globally, including at the removed zeros.
-The product is stated as a function, in the normal form of Mathlib's
-`Function.FactorizedRational`, so the API of
-`Mathlib.Analysis.Meromorphic.FactorizedRational` applies to it directly.
+On nested closed discs, {forward}`AnalyticOnNhd.finprod_zpow_factorization` gives the canonical
+quotient after dividing out the inner-disc divisor. It applies to normed complex vector-valued
+functions, normalizes only on the divisor support, and preserves the raw quotient everywhere else.
+The factorization $`f = \left(\prod_{\rho} (\cdot - \rho)^{m_\rho}\right) \bullet G` holds globally,
+including at the removed zeros. The product is stated as a function, in the normal form of Mathlib's
+{name (scope := "Mathlib.Analysis.Meromorphic.FactorizedRational")}`Function.FactorizedRational`, so
+the API of {module}`Mathlib.Analysis.Meromorphic.FactorizedRational` applies to it directly.
 -/
 
 public section
@@ -96,9 +98,9 @@ theorem exists_differentiableOn_eqOn_mul_exp_of_divisor_eq {U : Set ℂ} {f g : 
     f z = g z * q z := hprod z hz
     _ = g z * exp (L z) := congrArg (fun a ↦ g z * a) (heq hz).symm
 
-/-- On a preconnected open domain, the holomorphic exponent in `g · * exp (L ·)` is unique up to
-an integer multiple of `2 * π * I` whenever `g` is continuous on the domain and not identically
-zero there. -/
+/-- On a preconnected open domain, the holomorphic exponent in $`g \cdot \cdot \exp (L \cdot)` is
+unique up to an integer multiple of $`2 \cdot \pi \cdot I` whenever {lean}`g` is continuous on the
+domain and not identically zero there. -/
 theorem exists_int_eqOn_add_mul_two_pi_I_of_eqOn_mul_exp {U : Set ℂ} {g L₁ L₂ : ℂ → ℂ}
     (hUc : IsPreconnected U) (hUo : IsOpen U) (hg : ContinuousOn g U) (hg0 : ∃ z ∈ U, g z ≠ 0)
     (hL₁ : DifferentiableOn ℂ L₁ U) (hL₂ : DifferentiableOn ℂ L₂ U)
@@ -120,9 +122,9 @@ end TauCeti
 
 namespace Differentiable
 
-/-- If `F` is continuous and not identically zero, two entire functions `g₁` and `g₂` satisfying
-`Complex.exp (g₁ z) * F z = Complex.exp (g₂ z) * F z` everywhere differ by an integer multiple of
-`2 * π * I`. -/
+/-- If {lean}`F` is continuous and not identically zero, two entire functions {lean}`g₁` and
+{lean}`g₂` satisfying {lean}`∀ z, Complex.exp (g₁ z) * F z = Complex.exp (g₂ z) * F z` everywhere
+differ by an integer multiple of $`2 \cdot \pi \cdot I`. -/
 theorem exists_int_eq_add_mul_two_pi_I_of_exp_mul_eq {F g₁ g₂ : ℂ → ℂ}
     (hg₁ : Differentiable ℂ g₁) (hg₂ : Differentiable ℂ g₂) (hF : Continuous F)
     (hF0 : ∃ z, F z ≠ 0) (heq : ∀ z, Complex.exp (g₁ z) * F z = Complex.exp (g₂ z) * F z) :
@@ -135,8 +137,8 @@ theorem exists_int_eq_add_mul_two_pi_I_of_exp_mul_eq {F g₁ g₂ : ℂ → ℂ}
   exact ⟨k, fun z ↦ hk (mem_univ z)⟩
 
 /-- Two entire functions with equal whole-plane divisors, neither identically zero, satisfy
-`f z = Complex.exp (g z) * F z` for an entire function `g`, unique up to an additive constant in
-`2 * π * I * ℤ`. -/
+$`f(z) = \exp(g(z)) \cdot F(z)` for an entire function $`g`, unique up to an additive constant in
+$`2 \cdot \pi \cdot I \cdot \mathbb{Z}`. -/
 theorem exists_differentiable_eq_exp_mul_of_divisor_eq {f F : ℂ → ℂ}
     (hf : Differentiable ℂ f) (hF : Differentiable ℂ F) (hf0 : ∃ z, f z ≠ 0) (hF0 : ∃ z, F z ≠ 0)
     (hd : MeromorphicOn.divisor f Set.univ = MeromorphicOn.divisor F Set.univ) :
@@ -157,23 +159,24 @@ theorem exists_differentiable_eq_exp_mul_of_divisor_eq {f F : ℂ → ℂ}
     fun z ↦ (hfg₁ z).symm.trans (hfg z)
 
 /-- The whole-plane divisor of an entire function equals its natural-valued analytic order
-`analyticOrderNatAt f z`. -/
+{lean}`analyticOrderNatAt f z`. -/
 theorem divisor_univ_eq_analyticOrderNatAt {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [CompleteSpace E] {f : ℂ → E} (hf : Differentiable ℂ f) (z : ℂ) :
     MeromorphicOn.divisor f Set.univ z = (analyticOrderNatAt f z : ℤ) :=
   (AnalyticOnNhd.meromorphicOn fun w _ ↦ hf.analyticAt w).divisor_eq_analyticOrderNatAt
     (hf.analyticAt z) (mem_univ z)
 
-/-- The whole-plane divisor of an entire function at `z` is `n` whenever its analytic order at `z`
-is the natural number `n`. -/
+/-- The whole-plane divisor of an entire function at {lean}`z` is {lean}`n` whenever its analytic
+order at {lean}`z` is the natural number {lean}`n`. -/
 theorem divisor_univ_eq_of_analyticOrderAt_eq {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [CompleteSpace E] {f : ℂ → E} (hf : Differentiable ℂ f) {z : ℂ} {n : ℕ}
     (hord : analyticOrderAt f z = n) :
     MeromorphicOn.divisor f Set.univ z = (n : ℤ) := by
   rw [hf.divisor_univ_eq_analyticOrderNatAt z, analyticOrderNatAt, hord, ENat.toNat_natCast]
 
-/-- Variant of `Differentiable.exists_differentiable_eq_exp_mul_of_divisor_eq` assuming equal
-`analyticOrderAt` at every complex point rather than equality of `MeromorphicOn.divisor`. -/
+/-- Variant of {name}`Differentiable.exists_differentiable_eq_exp_mul_of_divisor_eq` assuming equal
+{name}`analyticOrderAt` at every complex point rather than equality of
+{name}`MeromorphicOn.divisor`. -/
 theorem exists_differentiable_eq_exp_mul_of_analyticOrderAt_eq {f F : ℂ → ℂ}
     (hf : Differentiable ℂ f) (hF : Differentiable ℂ F) (hf0 : ∃ z, f z ≠ 0)
     (hord : ∀ z, analyticOrderAt f z = analyticOrderAt F z) :
@@ -195,7 +198,7 @@ namespace AnalyticOnNhd
 
 open Metric MeromorphicOn
 
-/-- **Canonical removal of the inner-disc divisor.** For a function into a normed complex space,
+/-- *Canonical removal of the inner-disc divisor.* For a function into a normed complex space,
 normalize the raw quotient only on the support of its inner-disc divisor. The resulting function
 is analytic on the outer disc and nonzero on the inner disc. The factorization holds globally,
 and outside the divisor support the cofactor is exactly the raw quotient. A nonzero value on the

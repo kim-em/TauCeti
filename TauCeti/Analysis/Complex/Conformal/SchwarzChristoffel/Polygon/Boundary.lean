@@ -10,6 +10,9 @@ public import TauCeti.Analysis.Convex.PolygonalRange
 public import TauCeti.Data.Fin.Basic
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Polygon.Basic
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.UnboundedEdge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwarz--Christoffel compactified boundary is polygonal
@@ -26,18 +29,18 @@ nonadjacent sides do not meet is the separate global injectivity problem.
 
 ## Main results
 
-* `TauCeti.range_schwarzChristoffelCompactifiedBoundary` -- the compactified boundary map traces
-  exactly the boundary of `schwarzChristoffelPolygon`.
-* `TauCeti.exists_mem_edgeSet_schwarzChristoffelBoundary_of_mem_Icc`,
-  `TauCeti.schwarzChristoffelBoundary_mem_edgeSet_last_of_le` and
-  `TauCeti.schwarzChristoffelBoundary_mem_edgeSet_last_prevertex_of_ge` -- each finite parameter is
-  sent to the bounded side over its prevertex interval or to the closing side adjacent to the
-  nearest end prevertex.
+* {forward}`TauCeti.range_schwarzChristoffelCompactifiedBoundary` -- the compactified boundary map
+  traces exactly the boundary of {forward_lean (ns := TauCeti)}`schwarzChristoffelPolygon`.
+* {forward}`TauCeti.exists_mem_edgeSet_schwarzChristoffelBoundary_of_mem_Icc`,
+  {forward}`TauCeti.schwarzChristoffelBoundary_mem_edgeSet_last_of_le` and
+  {forward}`TauCeti.schwarzChristoffelBoundary_mem_edgeSet_last_prevertex_of_ge` -- each finite
+  parameter is sent to the bounded side over its prevertex interval or to the closing side adjacent
+  to the nearest end prevertex.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -51,11 +54,11 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- **The compactified Schwarz--Christoffel boundary traces the polygon boundary.**  For ordered
+/-- *The compactified Schwarz--Christoffel boundary traces the polygon boundary.*  For ordered
 prevertices, integrability at every finite prevertex and decay at infinity make each
 closed finite interval map onto its corresponding bounded side.  Each unbounded interval traces
 its side with the common vertex at infinity omitted, and the compactified point supplies that
-vertex.  Their union is the complete boundary of `schwarzChristoffelPolygon`.
+vertex.  Their union is the complete boundary of {name}`schwarzChristoffelPolygon`.
 
 No simplicity hypothesis is needed: this is an equality of ranges even when nonadjacent polygon
 sides intersect. -/

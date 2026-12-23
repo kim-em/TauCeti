@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Cusp.Fiber
 public import TauCeti.Analysis.Complex.Fuchsian.Cusp.FiniteIndex
 public import TauCeti.GroupTheory.DoubleCoset.Fiber
 
+set_option doc.verso true
+
 /-!
 # Fibres of compactified quotient maps
 
@@ -17,10 +19,10 @@ quotients has finite fibres. Both the coarse and cusp fibres are covered by the
 finite set of subgroup cosets. The same argument works for the boundary action
 even though its stabilizers need not be trivial.
 
-Over an interior point `z` the fibre is identified with the orbit space of the stabilizer of
-`z` in the larger group acting on the subgroup cosets, which counts it exactly whenever it is
+Over an interior point $`z` the fibre is identified with the orbit space of the stabilizer of
+$`z` in the larger group acting on the subgroup cosets, which counts it exactly whenever it is
 finite; for an infinite fibre both sides of the cardinality formula are zero by the convention
-for `Nat.card`. At a free point the stabilizer action is trivial and the count is the subgroup
+for {name}`Nat.card`. At a free point the stabilizer action is trivial and the count is the subgroup
 index; in general stabilizer orbits record exactly which cosets represent the same fibre point.
 -/
 
@@ -70,8 +72,8 @@ theorem orbitFiberEquivCompactifiedFiber_apply (h : Δ ≤ Γ)
     (orbitFiberEquivCompactifiedFiber h p q).val = .ofQuotient q.val :=
   (rfl)
 
-/-- The fibre of a compactified Fuchsian quotient map over the interior orbit of `z` is the
-orbit space of the stabilizer of `z` acting on the subgroup cosets. -/
+/-- The fibre of a compactified Fuchsian quotient map over the interior orbit of {lean}`z` is the
+orbit space of the stabilizer of {lean}`z` acting on the subgroup cosets. -/
 noncomputable def stabilizerOrbitRelQuotientEquivCompactifiedFiber (h : Δ ≤ Γ) (z : ℍ) :
     orbitRel.Quotient (stabilizer Γ z) (Γ ⧸ Δ.subgroupOf Γ) ≃
       {y : Δ.CompactifiedQuotient //
@@ -80,7 +82,7 @@ noncomputable def stabilizerOrbitRelQuotientEquivCompactifiedFiber (h : Δ ≤ �
     (orbitFiberEquivCompactifiedFiber h (Quotient.mk'' z))
 
 /-- The stabilizer-orbit equivalence sends the orbit of a coset to the compactified point
-represented by the corresponding inverse translate of `z`. -/
+represented by the corresponding inverse translate of {lean}`z`. -/
 @[simp]
 theorem stabilizerOrbitRelQuotientEquivCompactifiedFiber_mk (h : Δ ≤ Γ) (z : ℍ)
     (q : Γ ⧸ Δ.subgroupOf Γ) :
@@ -90,8 +92,8 @@ theorem stabilizerOrbitRelQuotientEquivCompactifiedFiber_mk (h : Δ ≤ Γ) (z :
 
 /-- The cardinality of a compactified interior fibre is the number of stabilizer-orbits on
 the subgroup coset space. No discreteness or ramification hypothesis is required. In geometric
-applications satisfying the relevant hypotheses, where `z` is an elliptic fixed point of a
-discrete `Γ`, this counts the ramified fibre without treating the quotient map as a covering
+applications satisfying the relevant hypotheses, where {lean}`z` is an elliptic fixed point of a
+discrete {lean}`Γ`, this counts the ramified fibre without treating the quotient map as a covering
 there. -/
 theorem card_fiber_compactifiedQuotientMap_eq_card_stabilizerOrbitRelQuotient
     (h : Δ ≤ Γ) (z : ℍ) :

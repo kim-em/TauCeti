@@ -7,14 +7,16 @@ module
 
 public import TauCeti.Analysis.Complex.HolomorphicFunctions.RestrictionEstimate
 
+set_option doc.verso true
+
 /-!
 # Small restriction to compact subsets
 
-For a compact subset `s` of an open complex domain `U`, restriction to `s` is arbitrarily
-small on a subspace of finite codimension: given `ε > 0`, finitely many linear conditions
-on a holomorphic function ensure that every uniform bound `M` on `U` improves to `ε * M`
-on `s`. The conditions are imposed simultaneously at finitely many centres of discs
-covering `s`. No connectedness of `U`, boundary regularity, or boundedness of `U` is needed.
+For a compact subset $`s` of an open complex domain $`U`, restriction to $`s` is arbitrarily small
+on a subspace of finite codimension: given $`\varepsilon > 0`, finitely many linear conditions on a
+holomorphic function ensure that every uniform bound $`M` on $`U` improves to $`\varepsilon \cdot M`
+on $`s`. The conditions are imposed simultaneously at finitely many centres of discs covering $`s`.
+No connectedness of $`U`, boundary regularity, or boundedness of $`U` is needed.
 
 This is the compact-set version of the disc restriction estimate, used when comparing
 holomorphic cochains on nested finite covers. The functions keep their compact-open
@@ -22,7 +24,7 @@ topology; the estimate does not require a new normed function space.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, §14, for small restriction on a subspace
+* Otto Forster, _Lectures on Riemann Surfaces_, §14, for small restriction on a subspace
   of finite codimension in the finiteness proof for analytic cohomology.
 -/
 
@@ -40,7 +42,7 @@ local instance (U : Opens ℂ) : AddCommMonoid (holomorphicFunctions U) :=
   (inferInstance : AddCommGroup (holomorphicFunctions U)).toAddCommMonoid
 
 /-- Restriction to any compact subset of an open complex domain is arbitrarily small on a
-subspace of finite codimension. The same subspace works for every uniform bound `M` on the
+subspace of finite codimension. The same subspace works for every uniform bound $`M` on the
 original domain. In particular, the zero or a negative bound is not excluded. -/
 theorem exists_finiteDimensional_quotient_norm_le_of_isCompact {U : Opens ℂ} {s : Set ℂ}
     (hs : IsCompact s) (hsU : s ⊆ U) {ε : ℝ} (hε : 0 < ε) :

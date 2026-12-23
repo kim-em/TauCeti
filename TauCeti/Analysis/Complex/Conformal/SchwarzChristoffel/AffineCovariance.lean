@@ -8,34 +8,38 @@ module
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Vertex
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Affine
 public import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine covariance of the Schwarz--Christoffel map
 
-A positive affine change `x ↦ c * x + d` of the real prevertices extends to an automorphism of
-the upper half-plane.  This file computes its effect on the Schwarz--Christoffel integrand and on
-the normalized primitive.  If `S = ∑ i, e i`, then the integrand acquires the factor `c ^ S`,
-while the primitive acquires `c ^ (S + 1)` because the change of variable contributes one further
-factor of `c`.
+A positive affine change $`x \mapsto c \cdot x + d` of the real prevertices extends to an
+automorphism of the upper half-plane. This file computes its effect on the Schwarz--Christoffel
+integrand and on the normalized primitive. If $`S = \sum_i e_i`, then the integrand acquires the
+factor $`c^S`, while the primitive acquires $`c^{S + 1}` because the change of variable contributes
+one further factor of $`c`.
 
 This covariance removes the translation and positive-scaling redundancy from the prevertex
 parameters.
 
 ## Main results
 
-* `TauCeti.schwarzChristoffelIntegrand_affine_prevertices` -- covariance of the integrand.
-* `TauCeti.schwarzChristoffelPrimitive_affine_prevertices` -- covariance of the normalized
+* {forward}`TauCeti.schwarzChristoffelIntegrand_affine_prevertices` -- covariance of the integrand.
+* {forward}`TauCeti.schwarzChristoffelPrimitive_affine_prevertices` -- covariance of the normalized
   primitive.
-* `TauCeti.schwarzChristoffelPrimitive_affine_prevertices_of_exponent_sum_eq_neg_two` -- under
-  the closing condition, the affine change scales the primitive by the inverse scale factor.
-* `TauCeti.schwarzChristoffelVertex_affine_prevertices` -- covariance of the boundary values.
-* `TauCeti.exists_bijOn_const_mul_schwarzChristoffelPrimitive_add_affine_prevertices` -- a positive
-  affine change of all prevertices preserves an affine image of the primitive and its boundary
+* {forward}`TauCeti.schwarzChristoffelPrimitive_affine_prevertices_of_exponent_sum_eq_neg_two` --
+  under the closing condition, the affine change scales the primitive by the inverse scale factor.
+* {forward}`TauCeti.schwarzChristoffelVertex_affine_prevertices` -- covariance of the boundary
   values.
+* {forward}`TauCeti.exists_bijOn_const_mul_schwarzChristoffelPrimitive_add_affine_prevertices` -- a
+  positive affine change of all prevertices preserves an affine image of the primitive and its
+  boundary values.
 
 ## References
 
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -130,9 +134,9 @@ theorem schwarzChristoffelPrimitive_affine_prevertices (a e : ι → ℝ)
       _ = C * schwarzChristoffelPrimitive a e z₀ z := congr_arg (C * ·) heq
   simpa only [a', z₀', C] using hscaled
 
-/-- Under the polygonal closing condition `∑ i, e i = -2`, a positive affine change
-`x ↦ c * x + d` of the prevertices, base point, and argument multiplies the normalized
-Schwarz--Christoffel primitive by `c⁻¹`. -/
+/-- Under the polygonal closing condition {lean}`∑ i, e i = -2`, a positive affine change
+$`x \mapsto c \cdot x + d` of the prevertices, base point, and argument multiplies the normalized
+Schwarz--Christoffel primitive by $`c^{-1}`. -/
 theorem schwarzChristoffelPrimitive_affine_prevertices_of_exponent_sum_eq_neg_two (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) {c : ℝ} (hc : 0 < c) (d : ℝ) (hsum : ∑ i, e i = -2)
     {z : ℂ} (hz : z ∈ upperHalfPlaneSet) :

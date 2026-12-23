@@ -8,10 +8,12 @@ module
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.LogarithmicEnd.Basic
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.ClosedEdge
 
+set_option doc.verso true
+
 /-!
 # Boundary rays and lines at logarithmic prevertices
 
-A prevertex of total exponent `-1` represents infinity. The ordinary boundary values escape
+A prevertex of total exponent $`-1` represents infinity. The ordinary boundary values escape
 to infinity on both sides of this parameter. An edge joining an integrable parameter to such
 a prevertex therefore traces a complete closed ray, with direction determined by the usual
 Schwarz--Christoffel edge angle. The finite endpoint is attained and the logarithmic parameter
@@ -23,8 +25,8 @@ Coincident prevertices are allowed: only the total exponent at either endpoint m
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section

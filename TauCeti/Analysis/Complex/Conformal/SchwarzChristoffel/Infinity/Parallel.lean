@@ -8,16 +8,17 @@ module
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Infinity.Logarithmic
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Infinity.EdgeIntersection
 
+set_option doc.verso true
+
 /-!
 # Separation of logarithmic Schwarz--Christoffel ends
 
-When the total turning exponent is `-1`, assume the left and right finite endpoints bound
-every prevertex with nonzero exponent from below and above, respectively, and that the
-exponent sum at each endpoint is greater than `-1` (endpoint integrability). Then the two
-outer sides of the normalized Schwarz--Christoffel boundary are parallel horizontal rays
-pointing to the right. Their heights are exactly `im c` and `im c + π`, where `c` is the
-logarithmic constant at infinity.
-Thus their supporting lines are distinct, with separation `π`.
+When the total turning exponent is $`-1`, assume the left and right finite endpoints bound every
+prevertex with nonzero exponent from below and above, respectively, and that the exponent sum at
+each endpoint is greater than $`-1` (endpoint integrability). Then the two outer sides of the
+normalized Schwarz--Christoffel boundary are parallel horizontal rays pointing to the right. Their
+heights are exactly $`\operatorname{im} c` and $`im c + \pi`, where $`c` is the logarithmic constant
+at infinity. Thus their supporting lines are distinct, with separation $`\pi`.
 
 The exact heights identify the two levels of a parallel-sided polygonal end. In particular,
 the outer boundary images are automatically disjoint under these hypotheses. The
@@ -27,8 +28,8 @@ univalence is inferred from the logarithmic asymptotic alone.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section
@@ -66,7 +67,7 @@ theorem im_schwarzChristoffelBoundary_of_forall_le_of_sum_eq_neg_one
   filter_upwards [eventually_ge_atTop p] with x hx
   simpa using hheight x hx
 
-/-- The left outer side in the logarithmic case lies exactly `π` above the height of the
+/-- The left outer side in the logarithmic case lies exactly $`\pi` above the height of the
 logarithmic constant at infinity. Only integrability at its finite endpoint is needed. -/
 theorem im_schwarzChristoffelBoundary_of_forall_ge_of_sum_eq_neg_one
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) {p : ℝ}
@@ -93,8 +94,8 @@ theorem im_schwarzChristoffelBoundary_of_forall_ge_of_sum_eq_neg_one
       simpa using hheight x hx))
   simpa using hconst
 
-/-- The outer boundary images are disjoint when the total exponent is `-1`: they lie
-on horizontal lines separated by `π`. The finite prevertices need not be ordered or distinct. -/
+/-- The outer boundary images are disjoint when the total exponent is $`-1`: they lie
+on horizontal lines separated by $`\pi`. The finite prevertices need not be ordered or distinct. -/
 theorem disjoint_schwarzChristoffelBoundary_outer_images_of_sum_eq_neg_one
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) {p q : ℝ}
     (hp : -1 < ∑ i with a i = p, e i) (hq : -1 < ∑ i with a i = q, e i)

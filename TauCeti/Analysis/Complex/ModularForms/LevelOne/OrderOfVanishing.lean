@@ -8,19 +8,23 @@ module
 public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
 public import TauCeti.NumberTheory.ModularForms.Order.OfVanishing
 import TauCeti.Analysis.Complex.ModularForms.LevelOne.JInputs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The orders of vanishing of `E₄` at `ρ` and of `E₆` at `i`
+# The orders of vanishing of $`E_4` at $`\rho` and of $`E_6` at $`i`
 
-`E₄` has a simple zero at the elliptic point `ρ = e^{2πi/3}` and `E₆` a simple zero at `i`, as
-analytic orders in the coordinate of `ℂ` (`TauCeti.ModularForm.analyticOrderAt_E₄_comp_ofComplex_ρ`,
-`TauCeti.ModularForm.analyticOrderAt_E₆_comp_ofComplex_I`). This file reads them as the orders of
-vanishing `TauCeti.orderOfVanishingAt` that enter the valence formulas.
+$`E_4` has a simple zero at the elliptic point $`\rho = e^{2\pi i/3}` and $`E_6` a simple zero at
+$`i`, as analytic orders in the coordinate of $`\mathbb{C}`
+({name}`TauCeti.ModularForm.analyticOrderAt_E₄_comp_ofComplex_ρ`,
+{name}`TauCeti.ModularForm.analyticOrderAt_E₆_comp_ofComplex_I`). This file reads them as the orders
+of vanishing {name}`TauCeti.orderOfVanishingAt` that enter the valence formulas.
 
 ## Main results
 
-* `TauCeti.ModularForm.orderOfVanishingAt_E₄_ρ`: `E₄` vanishes to order `1` at `ρ`.
-* `TauCeti.ModularForm.orderOfVanishingAt_E₆_I`: `E₆` vanishes to order `1` at `i`.
+* {forward}`TauCeti.ModularForm.orderOfVanishingAt_E₄_ρ`: $`E_4` vanishes to order $`1` at $`\rho`.
+* {forward}`TauCeti.ModularForm.orderOfVanishingAt_E₆_I`: $`E_6` vanishes to order $`1` at $`i`.
 -/
 
 public section
@@ -30,14 +34,14 @@ open _root_.UpperHalfPlane (I)
 
 namespace TauCeti.ModularForm
 
-/-- `E₄` has a simple zero at `ρ`. -/
+/-- {name}`E₄` has a simple zero at {name}`ρ`. -/
 theorem orderOfVanishingAt_E₄_ρ : orderOfVanishingAt E₄ ρ = 1 := by
   rw [orderOfVanishingAt_def,
     (UpperHalfPlane.analyticAt_comp_ofComplex (ModularFormClass.holo E₄)
       ρ.im_pos).meromorphicOrderAt_eq, analyticOrderAt_E₄_comp_ofComplex_ρ]
   simp
 
-/-- `E₆` has a simple zero at `i`. -/
+/-- {name}`E₆` has a simple zero at $`i`. -/
 theorem orderOfVanishingAt_E₆_I : orderOfVanishingAt E₆ I = 1 := by
   rw [orderOfVanishingAt_def,
     (UpperHalfPlane.analyticAt_comp_ofComplex (ModularFormClass.holo E₆)

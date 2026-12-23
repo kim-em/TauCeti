@@ -9,65 +9,77 @@ public import Mathlib.Analysis.Normed.Group.FunctionSeries
 public import TauCeti.Analysis.Complex.Laurent.Basic
 import Mathlib.Analysis.Normed.Module.Completion
 import TauCeti.Topology.MetricSpace.EBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergent Laurent series on concentric annuli
 
-Let `E` be a complex normed space. This file defines convergent Laurent series on open concentric
-annuli `Metric.eball c R \ Metric.closedBall c r` (`0 ≤ r`, `ENNReal.ofReal r < R`, including
-punctured open disks when `r = 0`, exteriors of closed disks when `R = ⊤`, and the whole punctured
-plane `ℂ \ {c}` when `r = 0` and `R = ⊤`) and establishes their analytic properties.
+Let $`E` be a complex normed space. This file defines convergent Laurent series on open concentric
+annuli {name}`Metric.eball` $`c` $`R` minus {name}`Metric.closedBall` $`c` $`r` ($`0 \le r`,
+{forward_lean}`ENNReal.ofReal r < R`, including punctured open disks when $`r = 0`, exteriors of
+closed disks when $`R = \top`, and the whole punctured plane $`\mathbb{C} \setminus \{c\}` when
+$`r = 0` and $`R = \top`) and establishes their analytic properties.
 
 Any integer-indexed Laurent series that converges pointwise on an open annulus automatically has
-summable norm bounds `∑_{n ∈ ℤ} ‖a n‖ * ρ ^ n < ∞` on every interior circle `ρ ∈ (r, R)` and
-converges uniformly on every closed concentric subannulus. For complete `E`, it splits on the open
-annulus as `f = laurentPosPart a c + laurentNegPart a c`, where `laurentPosPart a c` converges as a
-formal power series on the entire outer disk `Metric.eball c R` and `laurentNegPart a c` is
-complex-analytic on the entire exterior `(Metric.closedBall c r)ᶜ` and vanishes at infinity. When
-all negative-degree coefficients vanish on a punctured disk (`r = 0`), updating `f` at `c` with
-`a 0` extends `f` to a power-series-analytic function on all of `Metric.eball c R`.
+summable norm bounds $`\sum_{n \in \mathbb{Z}} \|a(n)\| \cdot \rho^n < \infty` on every interior
+circle $`\rho \in (r, R)` and converges uniformly on every closed concentric subannulus. For
+complete $`E`, it splits on the open annulus as
+$`f = \operatorname{laurentPosPart}(a, c) + \operatorname{laurentNegPart}(a, c)`, where
+{forward}`TauCeti.laurentPosPart` of $`a` and $`c` converges as a formal power series on the entire
+outer disk {name}`Metric.eball` $`c` $`R` and $`\operatorname{laurentNegPart}(a, c)` is
+complex-analytic on the entire exterior, the complement of {name}`Metric.closedBall` $`c` $`r`, and
+vanishes at infinity. When all negative-degree coefficients vanish on a punctured disk ($`r = 0`),
+updating $`f` at $`c` with $`a(0)` extends $`f` to a power-series-analytic function on all of
+{name}`Metric.eball` $`c` $`R`.
 
 Circle-integral coefficient extraction, uniqueness, Laurent's theorem for holomorphic functions on
 annuli, removable-singularity characterization, and term-by-term differentiation are developed in
-`TauCeti.Analysis.Complex.Laurent.Expansion`.
+{module -checked}`TauCeti.Analysis.Complex.Laurent.Expansion`.
 
 ## Main definitions
 
-* `TauCeti.HasLaurentSeriesOnAnnulus f a c r R`: `0 ≤ r`, `ENNReal.ofReal r < R`, and the
-  integer-indexed series `∑_{n ∈ ℤ} (w - c) ^ n • a n` has sum `f w` at every point `w` of the open
-  annulus `Metric.eball c R \ Metric.closedBall c r`.
-* `TauCeti.laurentPosPowerSeries a`: the formal multilinear power series with `n`-th coefficient
-  `a n` (`n : ℕ`), which equals `cauchyPowerSeries f c R` for `a = circleLaurentCoeff f c R`.
-* `TauCeti.laurentPosPart a c`: the nonnegative sum `w ↦ ∑' n : ℕ, (w - c) ^ n • a n`.
-* `TauCeti.laurentNegPart a c`: the principal sum
-  `w ↦ ∑' n : ℕ, (w - c) ^ (-((n : ℤ) + 1)) • a (-((n : ℤ) + 1))`.
+* {forward}`TauCeti.HasLaurentSeriesOnAnnulus` applied to $`f`, $`a`, $`c`, $`r`, $`R`: $`0 \le r`,
+  {forward_lean}`ENNReal.ofReal r < R`, and the integer-indexed series
+  $`\sum_{n \in \mathbb{Z}} (w - c)^n \cdot a n` has sum $`f(w)` at every point $`w` of the open
+  annulus {name}`Metric.eball` $`c` $`R` minus {name}`Metric.closedBall` $`c` $`r`.
+* {forward}`TauCeti.laurentPosPowerSeries` of $`a`: the formal multilinear power series with $`n`-th
+  coefficient $`a(n)` ($`n : \mathbb{N}`), which equals $`\operatorname{cauchyPowerSeries}(f, c, R)`
+  for $`a = \operatorname{circleLaurentCoeff}(f, c, R)`.
+* {forward}`TauCeti.laurentPosPart` of $`a` and $`c`: the nonnegative sum
+  $`w \mapsto \sum_{n \in \mathbb{N}} (w - c)^n \cdot a(n)`.
+* {forward}`TauCeti.laurentNegPart` of $`a` and $`c`: the principal sum
+  $`w \mapsto \sum_{n \in \mathbb{N}} (w - c)^{-(n + 1)} \cdot a(-(n + 1))`.
 
 ## Main results
 
-* `HasFPowerSeriesOnBall.hasLaurentSeriesOnAnnulus`: views a formal power series on
-  `Metric.eball c R` as a Laurent series on `Metric.eball c R \ {c}` with vanishing negative
-  coefficients.
-* `TauCeti.HasLaurentSeriesOnAnnulus.summable_norm_mul_zpow` and
-  `TauCeti.HasLaurentSeriesOnAnnulus.tendstoUniformlyOn_closedAnnulus`: automatic absolute
+* {forward}`HasFPowerSeriesOnBall.hasLaurentSeriesOnAnnulus`: views a formal power series on
+  {name}`Metric.eball` of $`c` and $`R` as a Laurent series on {name}`Metric.eball` $`c` $`R` minus
+  the point $`c` with vanishing negative coefficients.
+* {forward}`TauCeti.HasLaurentSeriesOnAnnulus.summable_norm_mul_zpow` and
+  {forward}`TauCeti.HasLaurentSeriesOnAnnulus.tendstoUniformlyOn_closedAnnulus`: automatic absolute
   summability on interior circles and uniform convergence on closed concentric subannuli.
-* `TauCeti.HasLaurentSeriesOnAnnulus.hasFPowerSeriesOnBall_laurentPosPart`,
-  `TauCeti.HasLaurentSeriesOnAnnulus.tendstoUniformlyOn_laurentNegPart`,
-  `TauCeti.HasLaurentSeriesOnAnnulus.analyticOnNhd_laurentNegPart`, and
-  `TauCeti.HasLaurentSeriesOnAnnulus.tendsto_laurentNegPart_cocompact`: convergence and analyticity
-  of the positive part on `Metric.eball c R` and of the negative part on `(Metric.closedBall c r)ᶜ`
-  (uniform on `(Metric.ball c r')ᶜ` for `r' > r`), with vanishing at infinity.
-* `TauCeti.HasLaurentSeriesOnAnnulus.eq_laurentPosPart_add_laurentNegPart`,
-  `TauCeti.HasLaurentSeriesOnAnnulus.eventuallyEq_laurentPosPart_add_laurentNegPart`, and
-  `TauCeti.HasLaurentSeriesOnAnnulus.analyticOnNhd`: Laurent splitting on the open annulus (as a
-  germ on `𝓝[≠] c` for punctured disks) and analyticity of the sum on the open annulus.
-* `TauCeti.HasLaurentSeriesOnAnnulus.hasFPowerSeriesOnBall_update_of_neg_eq_zero`:
-  removable-singularity extension across `c` when negative coefficients vanish.
+* {forward}`TauCeti.HasLaurentSeriesOnAnnulus.hasFPowerSeriesOnBall_laurentPosPart`,
+  {forward}`TauCeti.HasLaurentSeriesOnAnnulus.tendstoUniformlyOn_laurentNegPart`,
+  {forward}`TauCeti.HasLaurentSeriesOnAnnulus.analyticOnNhd_laurentNegPart`, and
+  {forward}`TauCeti.HasLaurentSeriesOnAnnulus.tendsto_laurentNegPart_cocompact`: convergence and
+  analyticity of the positive part on {name}`Metric.eball` $`c` $`R` and of the negative part on the
+  complement of {name}`Metric.closedBall` of $`c` and $`r` (uniform on the complement of
+  {name}`Metric.ball` of $`c` and $`r'` for $`r' > r`), with vanishing at infinity.
+* {forward}`TauCeti.HasLaurentSeriesOnAnnulus.eq_laurentPosPart_add_laurentNegPart`,
+  {forward}`TauCeti.HasLaurentSeriesOnAnnulus.eventuallyEq_laurentPosPart_add_laurentNegPart`, and
+  {forward}`TauCeti.HasLaurentSeriesOnAnnulus.analyticOnNhd`: Laurent splitting on the open annulus
+  (as a germ on $`\mathcal{N}[\ne] c` for punctured disks) and analyticity of the sum on the open
+  annulus.
+* {forward}`TauCeti.HasLaurentSeriesOnAnnulus.hasFPowerSeriesOnBall_update_of_neg_eq_zero`:
+  removable-singularity extension across $`c` when negative coefficients vanish.
 
 ## References
 
-* John B. Conway, *Functions of One Complex Variable I*, Graduate Texts in Mathematics 11,
+* John B. Conway, _Functions of One Complex Variable I_, Graduate Texts in Mathematics 11,
   Springer, 2nd edition, 1978, Chapter V, §1.
-* Lars V. Ahlfors, *Complex Analysis*, 3rd edition, McGraw-Hill, 1979, Chapter 5, §1.2.
+* Lars V. Ahlfors, _Complex Analysis_, 3rd edition, McGraw-Hill, 1979, Chapter 5, §1.2.
 -/
 
 public section
@@ -79,14 +91,16 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- `HasLaurentSeriesOnAnnulus f a c r R` states that `0 ≤ r`, `ENNReal.ofReal r < R`, and at every
-point `w` of the open concentric annulus `Metric.eball c R \ Metric.closedBall c r` the
-integer-indexed Laurent series `∑_{n ∈ ℤ} (w - c) ^ n • a n` has sum `f w`.
+/-- {lean}`HasLaurentSeriesOnAnnulus f a c r R` states that $`0 \le r`,
+{lean}`ENNReal.ofReal r < R`, and at every point $`w` of the open concentric annulus
+{lean}`Metric.eball c R \ Metric.closedBall c r` the integer-indexed Laurent series
+$`\sum_{n \in \mathbb{Z}} (w - c)^n \cdot a n` has sum $`f(w)`.
 
-When `r = 0`, `Metric.closedBall c 0 = {c}`, so the domain is the punctured open disk
-`Metric.eball c R \ {c}` (or the whole punctured plane `ℂ \ {c}` when `R = ⊤`). -/
+When $`r = 0`, {lean}`Metric.closedBall c 0 = {c}`, so the domain is the punctured open disk
+{lean}`Metric.eball c R \ {c}` (or the whole punctured plane $`\mathbb{C} \setminus \{c\}` when
+$`R = \top`). -/
 structure HasLaurentSeriesOnAnnulus (f : ℂ → E) (a : ℤ → E) (c : ℂ) (r : ℝ) (R : ℝ≥0∞) : Prop where
-  /-- The inner radius is nonnegative, excluding the center `c` from the open annulus. -/
+  /-- The inner radius is nonnegative, excluding the center {lean}`c` from the open annulus. -/
   r_nonneg : 0 ≤ r
   /-- The open annulus is nonempty. -/
   r_lt : ENNReal.ofReal r < R
@@ -94,7 +108,7 @@ structure HasLaurentSeriesOnAnnulus (f : ℂ → E) (a : ℤ → E) (c : ℂ) (r
   hasSum : ∀ {w : ℂ}, w ∈ eball c R \ closedBall c r →
     HasSum (fun n : ℤ => (w - c) ^ n • a n) (f w)
 
-/-- Unbundled characterization of `HasLaurentSeriesOnAnnulus`. -/
+/-- Unbundled characterization of {name}`HasLaurentSeriesOnAnnulus`. -/
 theorem hasLaurentSeriesOnAnnulus_iff {f : ℂ → E} {a : ℤ → E} {c : ℂ} {r : ℝ} {R : ℝ≥0∞} :
     HasLaurentSeriesOnAnnulus f a c r R ↔
       0 ≤ r ∧ ENNReal.ofReal r < R ∧
@@ -103,8 +117,8 @@ theorem hasLaurentSeriesOnAnnulus_iff {f : ℂ → E} {a : ℤ → E} {c : ℂ} 
   ⟨fun h => ⟨h.r_nonneg, h.r_lt, fun _ hw => h.hasSum hw⟩,
     fun ⟨hr, hlt, hs⟩ => ⟨hr, hlt, fun hw => hs hw⟩⟩
 
-/-- A Laurent series centred at `c` that converges to `f w` at every `w ≠ c` is a Laurent series
-of `f` on the whole punctured plane `ℂ \ {c}`. -/
+/-- A Laurent series centred at {lean}`c` that converges to $`f(w)` at every $`w \ne c` is a Laurent
+series of {lean}`f` on the whole punctured plane $`\mathbb{C} \setminus \{c\}`. -/
 theorem hasLaurentSeriesOnAnnulus_of_hasSum {f : ℂ → E} {a : ℤ → E} {c : ℂ}
     (h : ∀ w ≠ c, HasSum (fun n : ℤ => (w - c) ^ n • a n) (f w)) :
     HasLaurentSeriesOnAnnulus f a c 0 ⊤ where
@@ -112,9 +126,10 @@ theorem hasLaurentSeriesOnAnnulus_of_hasSum {f : ℂ → E} {a : ℤ → E} {c :
   r_lt := by simp
   hasSum {w} hw := h w (by simpa using hw.2)
 
-/-- A formal power series expansion on `Metric.eball c R` restricts to a Laurent series expansion on
-the punctured disk `Metric.eball c R \ Metric.closedBall c 0` whose negative-degree coefficients
-vanish and whose nonnegative-degree coefficients are `p.coeff n`. -/
+/-- A formal power series expansion on {lean}`Metric.eball c R` restricts to a Laurent series
+expansion on the punctured disk {lean}`Metric.eball c R \ Metric.closedBall c 0` whose
+negative-degree coefficients vanish and whose nonnegative-degree coefficients are
+{name}`FormalMultilinearSeries.coeff` of {lean}`p` at $`n`. -/
 theorem _root_.HasFPowerSeriesOnBall.hasLaurentSeriesOnAnnulus
     {f : ℂ → E} {p : FormalMultilinearSeries ℂ ℂ E} {c : ℂ} {R : ℝ≥0∞}
     (hf : HasFPowerSeriesOnBall f p c R) :
@@ -142,34 +157,35 @@ theorem _root_.HasFPowerSeriesOnBall.hasLaurentSeriesOnAnnulus
     have htot := HasSum.of_nat_of_neg_add_one (f := fun n : ℤ => (w - c) ^ n • b n) hp hn
     rwa [add_zero] at htot
 
-/-- The formal multilinear power series whose `n`-th coefficient is `a n` (`n : ℕ`), representing
-the nonnegative part of a Laurent series. -/
+/-- The formal multilinear power series whose {lean}`n`-th coefficient is {lean}`a n`
+($`n : \mathbb{N}`), representing the nonnegative part of a Laurent series. -/
 noncomputable def laurentPosPowerSeries (a : ℤ → E) : FormalMultilinearSeries ℂ ℂ E :=
   fun n => ContinuousMultilinearMap.mkPiRing ℂ (Fin n) (a n)
 
-/-- Defining formula for the `n`-th term of `laurentPosPowerSeries`. -/
+/-- Defining formula for the {lean}`n`-th term of {name}`laurentPosPowerSeries`. -/
 theorem laurentPosPowerSeries_def (a : ℤ → E) (n : ℕ) :
     laurentPosPowerSeries a n = ContinuousMultilinearMap.mkPiRing ℂ (Fin n) (a n) := (rfl)
 
-/-- The `n`-th scalar coefficient of `laurentPosPowerSeries a` is `a n`. -/
+/-- The {lean}`n`-th scalar coefficient of {lean}`laurentPosPowerSeries a` is {lean}`a n`. -/
 @[simp]
 theorem coeff_laurentPosPowerSeries (a : ℤ → E) (n : ℕ) :
     (laurentPosPowerSeries a).coeff n = a n := by
   simp [laurentPosPowerSeries, FormalMultilinearSeries.coeff]
 
-/-- The operator norm of `laurentPosPowerSeries a n` equals `‖a n‖`. -/
+/-- The operator norm of {lean}`laurentPosPowerSeries a n` equals {lean}`‖a n‖`. -/
 theorem norm_laurentPosPowerSeries (a : ℤ → E) (n : ℕ) :
     ‖laurentPosPowerSeries a n‖ = ‖a n‖ :=
   ContinuousMultilinearMap.norm_mkPiRing (a n)
 
-/-- Evaluating `laurentPosPowerSeries a n` on the constant tuple `fun _ => y` yields `y ^ n • a n`.
+/-- Evaluating {lean}`laurentPosPowerSeries a n` on the constant tuple {lean}`fun _ => y` yields
+{lean}`y ^ n • a n`.
 -/
 theorem laurentPosPowerSeries_apply (a : ℤ → E) (n : ℕ) (y : ℂ) :
     laurentPosPowerSeries a n (fun _ => y) = y ^ n • a n := by
   simp [laurentPosPowerSeries]
 
-/-- For circle Laurent coefficients, `laurentPosPowerSeries` is literally Mathlib's
-`cauchyPowerSeries`. -/
+/-- For circle Laurent coefficients, {name}`laurentPosPowerSeries` is literally Mathlib's
+{name}`cauchyPowerSeries`. -/
 @[simp]
 theorem laurentPosPowerSeries_circleLaurentCoeff (f : ℂ → E) (c : ℂ) (R : ℝ) :
     laurentPosPowerSeries (circleLaurentCoeff f c R) = cauchyPowerSeries f c R := by
@@ -177,24 +193,25 @@ theorem laurentPosPowerSeries_circleLaurentCoeff (f : ℂ → E) (c : ℂ) (R : 
   rw [laurentPosPowerSeries, circleLaurentCoeff_natCast]
   exact (cauchyPowerSeries f c R).mkPiRing_coeff_eq n
 
-/-- The nonnegative-degree sum `∑' n : ℕ, (w - c) ^ n • a n` of a Laurent series. -/
+/-- The nonnegative-degree sum {lean}`∑' n : ℕ, (w - c) ^ n • a n` of a Laurent series. -/
 noncomputable def laurentPosPart (a : ℤ → E) (c w : ℂ) : E :=
   ∑' n : ℕ, (w - c) ^ n • a n
 
-/-- Defining series formula for `laurentPosPart`. -/
+/-- Defining series formula for {name}`laurentPosPart`. -/
 theorem laurentPosPart_def (a : ℤ → E) (c w : ℂ) :
     laurentPosPart a c w = ∑' n : ℕ, (w - c) ^ n • a n := (rfl)
 
-/-- The negative-degree (principal) sum `∑' n : ℕ, (w - c) ^ (-(n + 1)) • a (-(n + 1))` of a
-Laurent series. -/
+/-- The negative-degree (principal) sum
+{lean}`∑' n : ℕ, (w - c) ^ (-((n : ℤ) + 1)) • a (-((n : ℤ) + 1))` of a Laurent series. -/
 noncomputable def laurentNegPart (a : ℤ → E) (c w : ℂ) : E :=
   ∑' n : ℕ, (w - c) ^ (-((n : ℤ) + 1)) • a (-((n : ℤ) + 1))
 
-/-- Defining series formula for `laurentNegPart`. -/
+/-- Defining series formula for {name}`laurentNegPart`. -/
 theorem laurentNegPart_def (a : ℤ → E) (c w : ℂ) :
     laurentNegPart a c w = ∑' n : ℕ, (w - c) ^ (-((n : ℤ) + 1)) • a (-((n : ℤ) + 1)) := (rfl)
 
-/-- At the center `c`, `laurentPosPart a c c` evaluates to the constant term `a 0`. -/
+/-- At the center {lean}`c`, {lean}`laurentPosPart a c c` evaluates to the constant term
+{lean}`a 0`. -/
 @[simp]
 theorem laurentPosPart_at_center (a : ℤ → E) (c : ℂ) :
     laurentPosPart a c c = a 0 := by
@@ -203,7 +220,8 @@ theorem laurentPosPart_at_center (a : ℤ → E) (c : ℂ) :
   · intro n hn
     rw [zero_pow hn, zero_smul]
 
-/-- When all negative-degree Laurent coefficients vanish, `laurentNegPart` is identically zero. -/
+/-- When all negative-degree Laurent coefficients vanish, {name}`laurentNegPart` is identically
+zero. -/
 theorem laurentNegPart_eq_zero_of_neg_eq_zero {a : ℤ → E}
     (ha : ∀ k : ℕ, a (-((k : ℤ) + 1)) = 0) (c w : ℂ) :
     laurentNegPart a c w = 0 := by
@@ -217,8 +235,8 @@ theorem outerRadius_pos {f : ℂ → E} {a : ℤ → E} {c : ℂ} {r : ℝ} {R :
     (h : HasLaurentSeriesOnAnnulus f a c r R) : 0 < R :=
   lt_of_le_of_lt zero_le h.r_lt
 
-/-- Every convergent Laurent series on `Metric.eball c R \ Metric.closedBall c r` admits an
-interior circle radius `ρ` with `r < ρ` and `ENNReal.ofReal ρ < R`. -/
+/-- Every convergent Laurent series on {lean}`Metric.eball c R \ Metric.closedBall c r` admits an
+interior circle radius $`\rho` with $`r < \rho` and {forward_lean}`ENNReal.ofReal ρ < R`. -/
 theorem exists_radius {f : ℂ → E} {a : ℤ → E} {c : ℂ} {r : ℝ} {R : ℝ≥0∞}
     (h : HasLaurentSeriesOnAnnulus f a c r R) :
     ∃ ρ : ℝ, r < ρ ∧ ENNReal.ofReal ρ < R :=
@@ -235,8 +253,9 @@ theorem mono {f : ℂ → E} {a : ℤ → E} {c : ℂ} {r r' : ℝ} {R R' : ℝ�
   hasSum hw := h.hasSum ⟨eball_subset_eball hR hw.1,
     fun hmem => hw.2 (closedBall_subset_closedBall hr hmem)⟩
 
-/-- Given `r' > r`, every convergent Laurent series on `Metric.eball c R \ Metric.closedBall c r`
-admits an interior circle radius `ρ` with `r < ρ`, `ρ < r'`, and `ENNReal.ofReal ρ < R`. -/
+/-- Given $`r' > r`, every convergent Laurent series on
+{lean}`Metric.eball c R \ Metric.closedBall c r` admits an interior circle radius $`\rho` with
+$`r < \rho`, $`\rho < r'`, and {forward_lean}`ENNReal.ofReal ρ < R`. -/
 theorem exists_radius_lt {f : ℂ → E} {a : ℤ → E} {c : ℂ} {r r' : ℝ} {R : ℝ≥0∞}
     (h : HasLaurentSeriesOnAnnulus f a c r R) (hrr' : r < r') :
     ∃ ρ : ℝ, r < ρ ∧ ρ < r' ∧ ENNReal.ofReal ρ < R := by
@@ -301,7 +320,8 @@ theorem const_smul {f : ℂ → E} {a : ℤ → E} {c : ℂ} {r : ℝ} {R : ℝ�
   hasSum hw := by
     simpa only [smul_comm _ b] using (hf.hasSum hw).const_smul b
 
-/-- A Laurent monomial `(w - c) ^ m • v` has the single-term Laurent expansion supported at `m`. -/
+/-- A Laurent monomial $`(w - c)^m \cdot v` has the single-term Laurent expansion supported at
+{lean}`m`. -/
 theorem sub_zpow_smul (v : E) (c : ℂ) (m : ℤ) {r : ℝ} {R : ℝ≥0∞}
     (hr : 0 ≤ r) (hrR : ENNReal.ofReal r < R) :
     HasLaurentSeriesOnAnnulus (fun w => (w - c) ^ m • v)
@@ -314,8 +334,8 @@ theorem sub_zpow_smul (v : E) (c : ℂ) (m : ℤ) {r : ℝ} {R : ℝ≥0∞}
     · subst n; rfl
     · simp
 
-/-- The radius of convergence of the nonnegative formal power series `laurentPosPowerSeries a` is
-at least the outer radius `R`. -/
+/-- The radius of convergence of the nonnegative formal power series {lean}`laurentPosPowerSeries a`
+is at least the outer radius {lean}`R`. -/
 theorem le_radius_laurentPosPowerSeries {f : ℂ → E} {a : ℤ → E} {c : ℂ} {r : ℝ} {R : ℝ≥0∞}
     (h : HasLaurentSeriesOnAnnulus f a c r R) :
     R ≤ (laurentPosPowerSeries a).radius := by
@@ -338,7 +358,8 @@ theorem le_radius_laurentPosPowerSeries {f : ℂ → E} {a : ℤ → E} {c : ℂ
   exact hqq'.trans_le ((laurentPosPowerSeries a).le_radius_of_tendsto htend₁)
 
 /-- Pointwise convergence of a Laurent series on an open annulus implies absolute norm-power
-summability of its nonnegative-degree terms on every interior circle of radius `ρ ∈ (r, R)`. -/
+summability of its nonnegative-degree terms on every interior circle of radius $`\rho \in (r, R)`.
+-/
 theorem summable_norm_mul_pow {f : ℂ → E} {a : ℤ → E} {c : ℂ} {r ρ : ℝ} {R : ℝ≥0∞}
     (h : HasLaurentSeriesOnAnnulus f a c r R) (hrρ : r < ρ) (hρR : ENNReal.ofReal ρ < R) :
     Summable (fun n : ℕ => ‖a n‖ * ρ ^ n) := by
@@ -351,8 +372,8 @@ theorem summable_norm_mul_pow {f : ℂ → E} {a : ℤ → E} {c : ℂ} {r ρ : 
   simpa only [norm_laurentPosPowerSeries, hcoe] using
     (laurentPosPowerSeries a).summable_norm_mul_pow hlt
 
-/-- Auxiliary formal power series in the inverted coordinate `(w - c)⁻¹`, with zero constant term
-and `(n + 1)`-th coefficient `a (-(n + 1))`. -/
+/-- Auxiliary formal power series in the inverted coordinate $`(w - c)^{-1}`, with zero constant
+term and $`(n + 1)`-th coefficient {lean}`a (-(n + 1))`. -/
 private noncomputable def negCoordPowerSeries (a : ℤ → E) : FormalMultilinearSeries ℂ ℂ E
   | 0 => 0
   | n + 1 => ContinuousMultilinearMap.mkPiRing ℂ (Fin (n + 1)) (a (-((n : ℤ) + 1)))
@@ -393,7 +414,7 @@ private theorem le_radius_negCoordPowerSeries {f : ℂ → E} {a : ℤ → E} {c
   rwa [← ENNReal.ofReal_coe_nnreal, hcoe] at hrad
 
 /-- Pointwise convergence of a Laurent series on an open annulus implies absolute norm-power
-summability of its negative-degree terms on every interior circle of radius `ρ ∈ (r, R)`. -/
+summability of its negative-degree terms on every interior circle of radius $`\rho \in (r, R)`. -/
 theorem summable_norm_mul_zpow_neg_add_one {f : ℂ → E} {a : ℤ → E} {c : ℂ} {r ρ : ℝ} {R : ℝ≥0∞}
     (h : HasLaurentSeriesOnAnnulus f a c r R) (hrρ : r < ρ) (hρR : ENNReal.ofReal ρ < R) :
     Summable (fun n : ℕ => ‖a (-((n : ℤ) + 1))‖ * ρ ^ (-((n : ℤ) + 1))) := by
@@ -415,8 +436,8 @@ theorem summable_norm_mul_zpow_neg_add_one {f : ℂ → E} {a : ℤ → E} {c : 
   simp only [norm_negCoordPowerSeries_succ, hcoe, inv_pow, ← zpow_negSucc, Int.negSucc_eq]
 
 /-- Pointwise convergence of a Laurent series on an open annulus automatically yields absolute
-norm-power summability `∑_{n ∈ ℤ} ‖a n‖ * ρ ^ n < ∞` on every interior circle of radius
-`ρ ∈ (r, R)`. -/
+norm-power summability $`\sum_{n \in \mathbb{Z}} \|a(n)\| \cdot \rho^n < \infty` on every interior
+circle of radius $`\rho \in (r, R)`. -/
 theorem summable_norm_mul_zpow {f : ℂ → E} {a : ℤ → E} {c : ℂ} {r ρ : ℝ} {R : ℝ≥0∞}
     (h : HasLaurentSeriesOnAnnulus f a c r R) (hrρ : r < ρ) (hρR : ENNReal.ofReal ρ < R) :
     Summable (fun n : ℤ => ‖a n‖ * ρ ^ n) :=
@@ -424,8 +445,8 @@ theorem summable_norm_mul_zpow {f : ℂ → E} {a : ℤ → E} {c : ℂ} {r ρ :
     (by simpa only [zpow_natCast] using h.summable_norm_mul_pow hrρ hρR)
     (h.summable_norm_mul_zpow_neg_add_one hrρ hρR)
 
-/-- On any closed concentric subannulus `Metric.closedBall c R' \ Metric.ball c r'` inside the open
-annulus, the Laurent terms admit a uniform summable norm majorant. -/
+/-- On any closed concentric subannulus {lean}`Metric.closedBall c R' \ Metric.ball c r'` inside the
+open annulus, the Laurent terms admit a uniform summable norm majorant. -/
 theorem exists_summable_norm_bound_on_closedAnnulus {f : ℂ → E} {a : ℤ → E} {c : ℂ}
     {r r' R' : ℝ} {R : ℝ≥0∞} (h : HasLaurentSeriesOnAnnulus f a c r R)
     (hrr' : r < r') (hr'R' : r' ≤ R') (hR'R : ENNReal.ofReal R' < R) :
@@ -457,7 +478,7 @@ theorem exists_summable_norm_bound_on_closedAnnulus {f : ℂ → E} {a : ℤ →
         (norm_nonneg _)
 
 /-- On any closed concentric subannulus inside the open annulus, the finite partial sums of the
-Laurent series converge uniformly to `f`. -/
+Laurent series converge uniformly to {lean}`f`. -/
 theorem tendstoUniformlyOn_closedAnnulus {f : ℂ → E} {a : ℤ → E} {c : ℂ}
     {r r' R' : ℝ} {R : ℝ≥0∞} (h : HasLaurentSeriesOnAnnulus f a c r R)
     (hrr' : r < r') (hr'R' : r' ≤ R') (hR'R : ENNReal.ofReal R' < R) :
@@ -479,8 +500,9 @@ theorem tendstoUniformlyOn_closedAnnulus {f : ℂ → E} {a : ℤ → E} {c : �
   filter_upwards [he ε hε] with t ht w hw
   simpa only [← map_sum, e.isometry.dist_eq] using ht w hw
 
-/-- Outside any open disk `Metric.ball c r'` of radius `r' > r`, the negative-degree Laurent terms
-admit a uniform summable norm majorant on the entire unbounded exterior `(Metric.ball c r')ᶜ`. -/
+/-- Outside any open disk {lean}`Metric.ball c r'` of radius $`r' > r`, the negative-degree Laurent
+terms admit a uniform summable norm majorant on the entire unbounded exterior
+{lean}`(Metric.ball c r')ᶜ`. -/
 theorem exists_summable_norm_bound_laurentNegPart {f : ℂ → E} {a : ℤ → E} {c : ℂ}
     {r r' : ℝ} {R : ℝ≥0∞} (h : HasLaurentSeriesOnAnnulus f a c r R) (hrr' : r < r') :
     ∃ B : ℕ → ℝ, Summable B ∧
@@ -525,8 +547,9 @@ section CompleteSpace
 
 variable [CompleteSpace E]
 
-/-- The positive-degree part of a Laurent series on `Metric.eball c R \ Metric.closedBall c r`
-converges as a formal power series on the entire open disk `Metric.eball c R`, including at `c`. -/
+/-- The positive-degree part of a Laurent series on {lean}`Metric.eball c R \ Metric.closedBall c r`
+converges as a formal power series on the entire open disk {lean}`Metric.eball c R`, including at
+{lean}`c`. -/
 theorem hasFPowerSeriesOnBall_laurentPosPart {f : ℂ → E} {a : ℤ → E} {c : ℂ} {r : ℝ} {R : ℝ≥0∞}
     (h : HasLaurentSeriesOnAnnulus f a c r R) :
     HasFPowerSeriesOnBall (laurentPosPart a c) (laurentPosPowerSeries a) c R where
@@ -538,7 +561,8 @@ theorem hasFPowerSeriesOnBall_laurentPosPart {f : ℂ → E} {a : ℤ → E} {c 
     rw [FormalMultilinearSeries.sum] at hp
     simpa only [laurentPosPowerSeries_apply, laurentPosPart, add_sub_cancel_left] using hp
 
-/-- The nonnegative part `laurentPosPart a c` has convergent series throughout `Metric.eball c R`.
+/-- The nonnegative part {lean}`laurentPosPart a c` has convergent series throughout
+{lean}`Metric.eball c R`.
 -/
 theorem hasSum_laurentPosPart {f : ℂ → E} {a : ℤ → E} {c w : ℂ} {r : ℝ} {R : ℝ≥0∞}
     (h : HasLaurentSeriesOnAnnulus f a c r R) (hw : w ∈ eball c R) :
@@ -546,15 +570,15 @@ theorem hasSum_laurentPosPart {f : ℂ → E} {a : ℤ → E} {c w : ℂ} {r : �
   simpa only [laurentPosPowerSeries_apply] using
     h.hasFPowerSeriesOnBall_laurentPosPart.hasSum_sub hw
 
-/-- The nonnegative part `laurentPosPart a c` is complex-analytic on the entire disk
-`Metric.eball c R`. -/
+/-- The nonnegative part {lean}`laurentPosPart a c` is complex-analytic on the entire disk
+{lean}`Metric.eball c R`. -/
 theorem analyticOnNhd_laurentPosPart {f : ℂ → E} {a : ℤ → E} {c : ℂ} {r : ℝ} {R : ℝ≥0∞}
     (h : HasLaurentSeriesOnAnnulus f a c r R) :
     AnalyticOnNhd ℂ (laurentPosPart a c) (eball c R) :=
   h.hasFPowerSeriesOnBall_laurentPosPart.analyticOnNhd
 
-/-- The nonnegative part `laurentPosPart a c` is complex-differentiable on the entire disk
-`Metric.eball c R`. -/
+/-- The nonnegative part {lean}`laurentPosPart a c` is complex-differentiable on the entire disk
+{lean}`Metric.eball c R`. -/
 theorem differentiableOn_laurentPosPart {f : ℂ → E} {a : ℤ → E} {c : ℂ} {r : ℝ} {R : ℝ≥0∞}
     (h : HasLaurentSeriesOnAnnulus f a c r R) :
     DifferentiableOn ℂ (laurentPosPart a c) (eball c R) :=
@@ -577,8 +601,10 @@ private theorem laurentNegPart_eq_negCoordPowerSeries_sum
   rw [laurentNegPart]
   exact (h.hasSum_negCoordPowerSeries_sum hw).tsum_eq
 
-/-- The negative part `laurentNegPart a c` converges at every point outside `Metric.closedBall c r`
-(in particular on the whole punctured plane `ℂ \ {c}` when `r = 0`). -/
+/-- The negative part {lean}`laurentNegPart a c` converges at every point outside
+{lean}`Metric.closedBall c r` (in particular on the whole punctured plane
+$`\mathbb{C} \setminus \{c\}` when $`r = 0`).
+-/
 theorem hasSum_laurentNegPart {f : ℂ → E} {a : ℤ → E} {c w : ℂ} {r : ℝ} {R : ℝ≥0∞}
     (h : HasLaurentSeriesOnAnnulus f a c r R) (hw : w ∉ closedBall c r) :
     HasSum (fun n : ℕ => (w - c) ^ (-((n : ℤ) + 1)) • a (-((n : ℤ) + 1)))
@@ -586,8 +612,9 @@ theorem hasSum_laurentNegPart {f : ℂ → E} {a : ℤ → E} {c w : ℂ} {r : �
   rw [h.laurentNegPart_eq_negCoordPowerSeries_sum hw]
   exact h.hasSum_negCoordPowerSeries_sum hw
 
-/-- On the unbounded exterior `(Metric.ball c r')ᶜ` of any open disk of radius `r' > r`, the finite
-partial sums of the negative-degree Laurent terms converge uniformly to `laurentNegPart a c`. -/
+/-- On the unbounded exterior {lean}`(Metric.ball c r')ᶜ` of any open disk of radius $`r' > r`, the
+finite partial sums of the negative-degree Laurent terms converge uniformly to
+{lean}`laurentNegPart a c`. -/
 theorem tendstoUniformlyOn_laurentNegPart {f : ℂ → E} {a : ℤ → E} {c : ℂ}
     {r r' : ℝ} {R : ℝ≥0∞} (h : HasLaurentSeriesOnAnnulus f a c r R) (hrr' : r < r') :
     TendstoUniformlyOn
@@ -597,8 +624,9 @@ theorem tendstoUniformlyOn_laurentNegPart {f : ℂ → E} {a : ℤ → E} {c : �
   refine (tendstoUniformlyOn_tsum hB hbound).congr_right fun w hw => ?_
   exact (h.hasSum_laurentNegPart fun hwc => hw (closedBall_subset_ball hrr' hwc)).tsum_eq
 
-/-- The negative part `laurentNegPart a c` is complex-analytic on `(Metric.closedBall c r)ᶜ`
-(the whole punctured plane `ℂ \ {c}` when `r = 0`). -/
+/-- The negative part {lean}`laurentNegPart a c` is complex-analytic on
+{lean}`(Metric.closedBall c r)ᶜ` (the whole punctured plane $`\mathbb{C} \setminus \{c\}` when
+$`r = 0`). -/
 theorem analyticOnNhd_laurentNegPart {f : ℂ → E} {a : ℤ → E} {c : ℂ} {r : ℝ} {R : ℝ≥0∞}
     (h : HasLaurentSeriesOnAnnulus f a c r R) :
     AnalyticOnNhd ℂ (laurentNegPart a c) (closedBall c r)ᶜ := by
@@ -614,14 +642,16 @@ theorem analyticOnNhd_laurentNegPart {f : ℂ → E} {a : ℤ → E} {c : ℂ} {
   filter_upwards [isClosed_closedBall.isOpen_compl.mem_nhds hw₀] with z hz
   exact (h.laurentNegPart_eq_negCoordPowerSeries_sum hz).symm
 
-/-- The negative part `laurentNegPart a c` is complex-differentiable on `(Metric.closedBall c r)ᶜ`.
+/-- The negative part {lean}`laurentNegPart a c` is complex-differentiable on
+{lean}`(Metric.closedBall c r)ᶜ`.
 -/
 theorem differentiableOn_laurentNegPart {f : ℂ → E} {a : ℤ → E} {c : ℂ} {r : ℝ} {R : ℝ≥0∞}
     (h : HasLaurentSeriesOnAnnulus f a c r R) :
     DifferentiableOn ℂ (laurentNegPart a c) (closedBall c r)ᶜ :=
   h.analyticOnNhd_laurentNegPart.differentiableOn
 
-/-- The negative part `laurentNegPart a c` vanishes at infinity (`Filter.cocompact ℂ`). -/
+/-- The negative part {lean}`laurentNegPart a c` vanishes at infinity ({lean}`Filter.cocompact ℂ`).
+-/
 theorem tendsto_laurentNegPart_cocompact {f : ℂ → E} {a : ℤ → E} {c : ℂ} {r : ℝ} {R : ℝ≥0∞}
     (h : HasLaurentSeriesOnAnnulus f a c r R) :
     Tendsto (laurentNegPart a c) (cocompact ℂ) (𝓝 0) := by
@@ -645,7 +675,8 @@ theorem tendsto_laurentNegPart_cocompact {f : ℂ → E} {a : ℤ → E} {c : �
   filter_upwards [(isCompact_closedBall c r).compl_mem_cocompact] with z hz
   exact (h.laurentNegPart_eq_negCoordPowerSeries_sum hz).symm
 
-/-- On the open annulus, `f` splits as the sum of its nonnegative and negative Laurent parts. -/
+/-- On the open annulus, {lean}`f` splits as the sum of its nonnegative and negative Laurent parts.
+-/
 theorem eq_laurentPosPart_add_laurentNegPart {f : ℂ → E} {a : ℤ → E} {c w : ℂ} {r : ℝ} {R : ℝ≥0∞}
     (h : HasLaurentSeriesOnAnnulus f a c r R) (hw : w ∈ eball c R \ closedBall c r) :
     f w = laurentPosPart a c w + laurentNegPart a c w := by
@@ -654,8 +685,8 @@ theorem eq_laurentPosPart_add_laurentNegPart {f : ℂ → E} {a : ℤ → E} {c 
   have hn := h.hasSum_laurentNegPart hw.2
   exact (h.hasSum hw).unique (hp.of_nat_of_neg_add_one hn)
 
-/-- On a punctured disk (`r = 0`), `f` agrees on `𝓝[≠] c` with the sum of its nonnegative and
-negative Laurent parts. -/
+/-- On a punctured disk ($`r = 0`), {lean}`f` agrees on $`\mathcal{N}[\ne] c` with the sum of its
+nonnegative and negative Laurent parts. -/
 theorem eventuallyEq_laurentPosPart_add_laurentNegPart {f : ℂ → E} {a : ℤ → E} {c : ℂ}
     {R : ℝ≥0∞} (h : HasLaurentSeriesOnAnnulus f a c 0 R) :
     f =ᶠ[𝓝[≠] c] laurentPosPart a c + laurentNegPart a c := by
@@ -689,15 +720,16 @@ theorem continuousOn {f : ℂ → E} {a : ℤ → E} {c : ℂ} {r : ℝ} {R : �
   h.differentiableOn.continuousOn
 
 /-- If all negative-degree coefficients vanish, a function with a Laurent series on an open annulus
-agrees on that annulus with its nonnegative-degree sum `laurentPosPart a c`. -/
+agrees on that annulus with its nonnegative-degree sum {lean}`laurentPosPart a c`. -/
 theorem eqOn_laurentPosPart_of_neg_eq_zero {f : ℂ → E} {a : ℤ → E} {c : ℂ} {r : ℝ} {R : ℝ≥0∞}
     (h : HasLaurentSeriesOnAnnulus f a c r R) (ha : ∀ k : ℕ, a (-((k : ℤ) + 1)) = 0) :
     EqOn f (laurentPosPart a c) (eball c R \ closedBall c r) := by
   intro w hw
   rw [h.eq_laurentPosPart_add_laurentNegPart hw, laurentNegPart_eq_zero_of_neg_eq_zero ha, add_zero]
 
-/-- On a punctured disk (`r = 0`), if all negative-degree coefficients vanish, updating `f` at the
-center `c` with `a 0` makes it agree with `laurentPosPart a c` on the whole disk `Metric.eball c R`.
+/-- On a punctured disk ($`r = 0`), if all negative-degree coefficients vanish, updating {lean}`f`
+at the center {lean}`c` with {lean}`a 0` makes it agree with {lean}`laurentPosPart a c` on the whole
+disk {lean}`Metric.eball c R`.
 -/
 theorem eqOn_update_laurentPosPart_of_neg_eq_zero {f : ℂ → E} {a : ℤ → E} {c : ℂ} {R : ℝ≥0∞}
     (h : HasLaurentSeriesOnAnnulus f a c 0 R) (ha : ∀ k : ℕ, a (-((k : ℤ) + 1)) = 0) :
@@ -708,18 +740,19 @@ theorem eqOn_update_laurentPosPart_of_neg_eq_zero {f : ℂ → E} {a : ℤ → E
   · rw [Function.update_of_ne hwc]
     exact h.eqOn_laurentPosPart_of_neg_eq_zero ha ⟨hw, by simpa using hwc⟩
 
-/-- **Removable-singularity power series extension.** If a convergent Laurent series on the
-punctured disk `Metric.eball c R \ {c}` has vanishing negative-degree coefficients, then
-`Function.update f c (a 0)` has the formal power series `laurentPosPowerSeries a` on all of
-`Metric.eball c R`. -/
+/-- *Removable-singularity power series extension.* If a convergent Laurent series on the punctured
+disk {lean}`Metric.eball c R \ {c}` has vanishing negative-degree coefficients, then
+{lean}`Function.update f c (a 0)` has the formal power series {lean}`laurentPosPowerSeries a` on all
+of {lean}`Metric.eball c R`. -/
 theorem hasFPowerSeriesOnBall_update_of_neg_eq_zero {f : ℂ → E} {a : ℤ → E} {c : ℂ} {R : ℝ≥0∞}
     (h : HasLaurentSeriesOnAnnulus f a c 0 R) (ha : ∀ k : ℕ, a (-((k : ℤ) + 1)) = 0) :
     HasFPowerSeriesOnBall (Function.update f c (a 0)) (laurentPosPowerSeries a) c R :=
   h.hasFPowerSeriesOnBall_laurentPosPart.congr
     (h.eqOn_update_laurentPosPart_of_neg_eq_zero ha).symm
 
-/-- If a convergent Laurent series on `Metric.eball c R \ {c}` has vanishing negative-degree
-coefficients, then `Function.update f c (a 0)` is complex-analytic on `Metric.eball c R`. -/
+/-- If a convergent Laurent series on {lean}`Metric.eball c R \ {c}` has vanishing negative-degree
+coefficients, then {lean}`Function.update f c (a 0)` is complex-analytic on
+{lean}`Metric.eball c R`. -/
 theorem analyticOnNhd_update_of_neg_eq_zero {f : ℂ → E} {a : ℤ → E} {c : ℂ} {R : ℝ≥0∞}
     (h : HasLaurentSeriesOnAnnulus f a c 0 R) (ha : ∀ k : ℕ, a (-((k : ℤ) + 1)) = 0) :
     AnalyticOnNhd ℂ (Function.update f c (a 0)) (eball c R) :=

@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Degree
 public import TauCeti.Analysis.Complex.RiemannSurface.Ramification
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.FiniteHolomorphicMap
 
+set_option doc.verso true
+
 /-!
 # Divisors of finite-index maps of Fuchsian quotients
 
@@ -18,14 +20,14 @@ ramification-divisor constructions to that bundled map. Pullback weights at inte
 indices of elliptic stabilizers; at cusps they are the indices of boundary stabilizers, or,
 equivalently, the ratios of widths in compatible normalized cusp data.
 
-When the source compactification is compact, the ramification divisor has coefficient `e - 1`
+When the source compactification is compact, the ramification divisor has coefficient $`e - 1`
 at each point. Its total degree splits into the interior and cusp contributions. Compactness is
 an explicit hypothesis here: neither finite index nor the construction of the compactified
 carrier alone supplies it.
 
-The constructions use `TauCeti.RiemannSurface.divisorPullback` and
-`TauCeti.RiemannSurface.ramificationDivisor`, without introducing separate Fuchsian divisors.
-The ramification count follows Diamond and Shurman, *A First Course in Modular Forms*, §3.1.
+The constructions use {name}`TauCeti.RiemannSurface.divisorPullback` and
+{name}`TauCeti.RiemannSurface.ramificationDivisor`, without introducing separate Fuchsian divisors.
+The ramification count follows Diamond and Shurman, _A First Course in Modular Forms_, §3.1.
 -/
 
 public noncomputable section

@@ -14,38 +14,43 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 import TauCeti.Analysis.Complex.RealIdentity
 import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
 import TauCeti.Analysis.Complex.VerticalStrip.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwarz reflection principle across the real axis
 
-This file proves the Schwarz reflection principle across the real axis: on a
-conjugation-symmetric open set `Ω`, a function that is continuous on the closed upper part,
-holomorphic on the open upper part, and real on `Ω ∩ ℝ` extends *holomorphically* across the real
-axis. The extension is the explicit witness `schwarzReflection f` from `Reflection/Basic.lean`,
-whose gluing calculus (continuity on all of `Ω`, holomorphy off the axis, the derivative formulas
-and the conjugation symmetry) is already established there. What remains — and is proved here — is
-holomorphy *at* the axis — and that is exactly Painlevé removability of the real axis,
-`TauCeti.differentiableOn_of_continuousOn_of_differentiableOn_im_ne_zero` from
-`Conformal/Removability/Basic.lean`, where the Morera argument that supplies it is proved. So the
-reflection principle is now a two-line consequence of the two halves of its input: continuity of
-the extension across the axis, and holomorphy off it.
+This file proves the Schwarz reflection principle across the real axis: on a conjugation-symmetric
+open set $`\Omega`, a function that is continuous on the closed upper part, holomorphic on the open
+upper part, and real on $`\Omega \cap \mathbb{R}` extends _holomorphically_ across the real axis.
+The extension is the explicit witness {forward_lean (ns := TauCeti)}`schwarzReflection f` from
+{module}`TauCeti.Analysis.Complex.Conformal.Reflection.Basic`, whose gluing calculus (continuity on
+all of $`\Omega`, holomorphy off the axis, the derivative formulas and the conjugation symmetry) is
+already established there. What remains — and is proved here — is holomorphy _at_ the axis — and
+that is exactly Painlevé removability of the real axis,
+{name}`TauCeti.differentiableOn_of_continuousOn_of_differentiableOn_im_ne_zero` from
+{module}`TauCeti.Analysis.Complex.Conformal.Removability.Basic`, where the Morera argument that
+supplies it is proved. So the reflection principle is now a two-line consequence of the two halves
+of its input: continuity of the extension across the axis, and holomorphy off it.
 
-Combined with the principle of isolated zeros for the holomorphic extension, it also shows that
-the zeros on the real axis of such a function, zero-free in the upper half-plane, are isolated:
-`TauCeti.eventually_ne_zero_of_real_on_axis`. Consequently a function continuous up to the axis
-and holomorphic and zero-free in the upper half-plane cannot vanish on a whole boundary interval,
-`TauCeti.exists_mem_Ioo_ne_zero_of_ne_zero`, so it is nonzero at real points on both sides of any
-real point, `TauCeti.exists_lt_lt_ne_zero_of_ne_zero`.
+Combined with the principle of isolated zeros for the holomorphic extension, it also shows that the
+zeros on the real axis of such a function, zero-free in the upper half-plane, are isolated:
+{forward}`TauCeti.eventually_ne_zero_of_real_on_axis`. Consequently a function continuous up to the
+axis and holomorphic and zero-free in the upper half-plane cannot vanish on a whole boundary
+interval, {forward}`TauCeti.exists_mem_Ioo_ne_zero_of_ne_zero`, so it is nonzero at real points on
+both sides of any real point, {forward}`TauCeti.exists_lt_lt_ne_zero_of_ne_zero`.
 
-Combined with the identity theorem, it gives boundary uniqueness: a function continuous up to
-the real axis, holomorphic above it and vanishing on it vanishes identically,
-`TauCeti.eqOn_zero_of_zero_on_real_axis`. The horizontal-strip form
-`TauCeti.eqOn_zero_im_preimage_uIcc_of_zero_on_real_axis`, for strips on either side of the
-axis, determines a bounded holomorphic function on a strip by its values on one edge, as for
-the KMS functions of C⋆-algebra dynamics. Applying boundary uniqueness to
-`z ↦ f z - conj (f (conj z))` yields global conjugation symmetry `f (conj z) = conj (f z)` for a
-holomorphic function real on the real axis (`TauCeti.apply_conj_eq_conj_of_real_on_axis`), and by
-continuity on the closure of a vertical strip (`TauCeti.apply_conj_eq_conj_of_im_eq_zero_on_strip`).
+Combined with the identity theorem, it gives boundary uniqueness: a function continuous up to the
+real axis, holomorphic above it and vanishing on it vanishes identically,
+{forward}`TauCeti.eqOn_zero_of_zero_on_real_axis`. The horizontal-strip form
+{forward}`TauCeti.eqOn_zero_im_preimage_uIcc_of_zero_on_real_axis`, for strips on either side of the
+axis, determines a bounded holomorphic function on a strip by its values on one edge, as for the KMS
+functions of C⋆-algebra dynamics. Applying boundary uniqueness to
+$`z \mapsto f(z) - \operatorname{conj}(f(\operatorname{conj}(z)))` yields global conjugation
+symmetry $`f(\operatorname{conj}(z)) = \operatorname{conj}(f(z))` for a holomorphic function real on
+the real axis ({forward}`TauCeti.apply_conj_eq_conj_of_real_on_axis`), and by continuity on the
+closure of a vertical strip ({forward}`TauCeti.apply_conj_eq_conj_of_im_eq_zero_on_strip`).
 -/
 
 public section
@@ -57,14 +62,14 @@ namespace TauCeti
 
 variable {f : ℂ → ℂ}
 
-/-- **Schwarz reflection principle (real axis).** On a conjugation-symmetric open set `Ω`, if `f`
-is continuous on the closed upper part, holomorphic on the open upper part, and real-valued on
-the real axis of `Ω`, then the explicit reflection extension `schwarzReflection f` is holomorphic
-on all of `Ω` — in particular across the real axis.
+/-- *Schwarz reflection principle (real axis).* On a conjugation-symmetric open set {lean}`Ω`, if
+{lean}`f` is continuous on the closed upper part, holomorphic on the open upper part, and
+real-valued on the real axis of {lean}`Ω`, then the explicit reflection extension
+{lean}`schwarzReflection f` is holomorphic on all of {lean}`Ω` — in particular across the real axis.
 
 The gluing calculus (continuity everywhere, holomorphy off the axis, the conjugation symmetry) is
-`Reflection/Basic.lean`; the missing holomorphy at the axis is Painlevé removability,
-`differentiableOn_of_continuousOn_of_differentiableOn_im_ne_zero`. -/
+{module}`TauCeti.Analysis.Complex.Conformal.Reflection.Basic`; the missing holomorphy at the axis is
+Painlevé removability, {name}`differentiableOn_of_continuousOn_of_differentiableOn_im_ne_zero`. -/
 theorem differentiableOn_schwarzReflection_of_symmetric {Ω : Set ℂ}
     (hΩopen : IsOpen Ω) (hΩ : Set.MapsTo (starRingEnd ℂ) Ω Ω)
     (hcont : ContinuousOn f (Ω ∩ {z : ℂ | 0 ≤ z.im}))
@@ -75,11 +80,12 @@ theorem differentiableOn_schwarzReflection_of_symmetric {Ω : Set ℂ}
     (continuousOn_schwarzReflection_of_symmetric hΩ hcont hreal)
     (differentiableOn_schwarzReflection_inter_im_ne_zero_of_symmetric hΩ hholo)
 
-/-- **Schwarz reflection principle**, packaged existential form. On a conjugation-symmetric open
-`Ω`, a function continuous on the closed upper part, holomorphic on the open upper part, and real
-on the real axis extends to a function holomorphic on all of `Ω` that agrees with `f` on the closed
-upper part and satisfies the reflection symmetry `F (conj z) = conj (F z)`. The explicit witness is
-`schwarzReflection f`. -/
+/-- *Schwarz reflection principle*, packaged existential form. On a conjugation-symmetric open
+{lean}`Ω`, a function continuous on the closed upper part, holomorphic on the open upper part, and
+real on the real axis extends to a function holomorphic on all of {lean}`Ω` that agrees with
+{lean}`f` on the closed upper part and satisfies the reflection symmetry
+$`F(\operatorname{conj}(z)) = \operatorname{conj}(F(z))`. The explicit witness is
+{lean}`schwarzReflection f`. -/
 theorem exists_differentiableOn_eqOn_conj_of_symmetric {Ω : Set ℂ}
     (hΩopen : IsOpen Ω) (hΩ : Set.MapsTo (starRingEnd ℂ) Ω Ω)
     (hcont : ContinuousOn f (Ω ∩ {z : ℂ | 0 ≤ z.im}))
@@ -92,10 +98,10 @@ theorem exists_differentiableOn_eqOn_conj_of_symmetric {Ω : Set ℂ}
   · exact eqOn_schwarzReflection_of_subset_im_nonneg fun _ hz => hz.2
   · exact fun z hz => schwarzReflection_conj_of_real_on_axis hreal hz
 
-/-- **Boundary zeros of a function real on the axis are isolated.** Let `f` be continuous on the
-closed upper half of a disc about a real point `x`, holomorphic and zero-free on its open upper
-half, and real on its diameter. Then `f` has no zeros in the closed upper half-plane near `x`,
-except possibly at `x` itself. -/
+/-- *Boundary zeros of a function real on the axis are isolated.* Let {lean}`f` be continuous on the
+closed upper half of a disc about a real point {lean}`x`, holomorphic and zero-free on its open
+upper half, and real on its diameter. Then {lean}`f` has no zeros in the closed upper half-plane
+near {lean}`x`, except possibly at {lean}`x` itself. -/
 theorem eventually_ne_zero_of_real_on_axis {x r : ℝ} (hr : 0 < r)
     (hcont : ContinuousOn f (Metric.ball (x : ℂ) r ∩ {z : ℂ | 0 ≤ z.im}))
     (hholo : DifferentiableOn ℂ f (Metric.ball (x : ℂ) r ∩ {z : ℂ | 0 < z.im}))
@@ -119,9 +125,9 @@ theorem eventually_ne_zero_of_real_on_axis {x r : ℝ} (hr : 0 < r)
       self_mem_nhdsWithin] with z hz hzr hzH
     rwa [← hFf ⟨hzr, hzH.1⟩]
 
-/-- **A zero-free function does not vanish on a whole boundary interval.** Let `f` be continuous
-on the closed upper half of a disc about a real point `x`, and holomorphic and zero-free on its
-open upper half. Then `f` is nonzero somewhere on the diameter `(x - r, x + r)`. -/
+/-- *A zero-free function does not vanish on a whole boundary interval.* Let {lean}`f` be continuous
+on the closed upper half of a disc about a real point {lean}`x`, and holomorphic and zero-free on
+its open upper half. Then {lean}`f` is nonzero somewhere on the diameter $`(x - r, x + r)`. -/
 theorem exists_mem_Ioo_ne_zero_of_ne_zero {x r : ℝ} (hr : 0 < r)
     (hcont : ContinuousOn f (Metric.ball (x : ℂ) r ∩ {z : ℂ | 0 ≤ z.im}))
     (hholo : DifferentiableOn ℂ f (Metric.ball (x : ℂ) r ∩ {z : ℂ | 0 < z.im}))
@@ -144,9 +150,10 @@ theorem exists_mem_Ioo_ne_zero_of_ne_zero {x r : ℝ} (hr : 0 < r)
   · simp
   · simpa using ht.ne'
 
-/-- **Boundary non-zeros on both sides of a point.** Let `f` be continuous on the closed upper half
-of a disc of radius `r` about a real point `x`, and holomorphic and zero-free on its open upper
-half. Then `f` is nonzero at a real point of `(x - r, x)` and at a real point of `(x, x + r)`. -/
+/-- *Boundary non-zeros on both sides of a point.* Let {lean}`f` be continuous on the closed upper
+half of a disc of radius {lean}`r` about a real point {lean}`x`, and holomorphic and zero-free on
+its open upper half. Then {lean}`f` is nonzero at a real point of $`(x - r, x)` and at a real point
+of $`(x, x + r)`. -/
 theorem exists_lt_lt_ne_zero_of_ne_zero {x r : ℝ} (hr : 0 < r)
     (hcont : ContinuousOn f (Metric.ball (x : ℂ) r ∩ {z : ℂ | 0 ≤ z.im}))
     (hholo : DifferentiableOn ℂ f (Metric.ball (x : ℂ) r ∩ {z : ℂ | 0 < z.im}))
@@ -165,8 +172,8 @@ theorem exists_lt_lt_ne_zero_of_ne_zero {x r : ℝ} (hr : 0 < r)
     abs_of_pos (half_pos hr)])
   exact ⟨y₁, y₂, by linarith, by linarith, by linarith, by linarith, hy₁, hy₂⟩
 
-/-- **Boundary uniqueness on the real axis.** On a preconnected conjugation-symmetric open set
-`Ω` meeting the real axis, a function continuous on the closed upper part, holomorphic on the
+/-- *Boundary uniqueness on the real axis.* On a preconnected conjugation-symmetric open set
+{lean}`Ω` meeting the real axis, a function continuous on the closed upper part, holomorphic on the
 open upper part and vanishing on the real axis vanishes on the whole closed upper part. -/
 theorem eqOn_zero_of_zero_on_real_axis {Ω : Set ℂ} (hΩopen : IsOpen Ω) (hΩconn : IsPreconnected Ω)
     (hΩ : Set.MapsTo (starRingEnd ℂ) Ω Ω) {x : ℝ} (hx : (x : ℂ) ∈ Ω)
@@ -180,8 +187,8 @@ theorem eqOn_zero_of_zero_on_real_axis {Ω : Set ℂ} (hΩopen : IsOpen Ω) (hΩ
     fun z hz hz0 => (hFf ⟨hz, hz0.ge⟩).trans (hzero z hz hz0)
   exact fun z hz => (hFf hz).symm.trans (hF0 hz.1)
 
-/-- **Boundary uniqueness on an upper horizontal strip.** For `0 < c`, a function continuous
-on the closed strip `0 ≤ im z ≤ c`, holomorphic on the open strip and vanishing on the real axis
+/-- *Boundary uniqueness on an upper horizontal strip.* For $`0 < c`, a function continuous on the
+closed strip $`0 \le im z \le c`, holomorphic on the open strip and vanishing on the real axis
 vanishes on the closed strip. -/
 theorem eqOn_zero_im_preimage_Icc_of_zero_on_real_axis {c : ℝ} (hc : 0 < c)
     (hcont : ContinuousOn f (im ⁻¹' Icc 0 c)) (hholo : DifferentiableOn ℂ f (im ⁻¹' Ioo 0 c))
@@ -205,10 +212,10 @@ theorem eqOn_zero_im_preimage_Icc_of_zero_on_real_axis {c : ℝ} (hc : 0 < c)
     (preimage_mono Ico_subset_Icc_self) ?_
   rw [closure_preimage_im, closure_Ico hc.ne]
 
-/-- **Boundary uniqueness on a horizontal strip.** A function continuous on the closed strip
-between the real axis and the line `im z = c`, holomorphic on the open strip and vanishing on
-the real axis vanishes on the closed strip. Both signs of `c` are allowed; for `c = 0` the strip
-is the real axis. -/
+/-- *Boundary uniqueness on a horizontal strip.* A function continuous on the closed strip between
+the real axis and the line $`\operatorname{im} z = c`, holomorphic on the open strip and vanishing
+on the real axis vanishes on the closed strip. Both signs of {lean}`c` are allowed; for $`c = 0` the
+strip is the real axis. -/
 theorem eqOn_zero_im_preimage_uIcc_of_zero_on_real_axis {c : ℝ}
     (hcont : ContinuousOn f (im ⁻¹' uIcc 0 c)) (hholo : DifferentiableOn ℂ f (im ⁻¹' uIoo 0 c))
     (hzero : ∀ t : ℝ, f t = 0) : EqOn f 0 (im ⁻¹' uIcc 0 c) := by
@@ -232,9 +239,9 @@ theorem eqOn_zero_im_preimage_uIcc_of_zero_on_real_axis {c : ℝ}
       eqOn_zero_im_preimage_Icc_of_zero_on_real_axis hc (by simpa [uIcc_of_le hc.le] using hcont)
         (by simpa [uIoo_of_le hc.le] using hholo) hzero
 
-/-- **Conjugation symmetry of a holomorphic function real on the axis.** On a preconnected
-conjugation-symmetric open set `Ω` meeting the real axis, a holomorphic function that is real on
-`Ω ∩ ℝ` satisfies `f (conj z) = conj (f z)` throughout `Ω`. -/
+/-- *Conjugation symmetry of a holomorphic function real on the axis.* On a preconnected
+conjugation-symmetric open set {lean}`Ω` meeting the real axis, a holomorphic function that is real
+on $`\Omega \cap \mathbb{R}` satisfies {lean}`f (conj z) = conj (f z)` throughout {lean}`Ω`. -/
 theorem apply_conj_eq_conj_of_real_on_axis {Ω : Set ℂ} (hΩopen : IsOpen Ω)
     (hΩconn : IsPreconnected Ω) (hΩ : Set.MapsTo (starRingEnd ℂ) Ω Ω) {x : ℝ} (hx : (x : ℂ) ∈ Ω)
     (hf : DifferentiableOn ℂ f Ω) (hreal : ∀ z ∈ Ω, z.im = 0 → (f z).im = 0)
@@ -249,9 +256,10 @@ theorem apply_conj_eq_conj_of_real_on_axis {Ω : Set ℂ} (hΩopen : IsOpen Ω)
   have h0 : f z = (starRingEnd ℂ) (f ((starRingEnd ℂ) z)) := sub_eq_zero.mp (hG0 hz)
   simpa only [starRingEnd_self_apply] using (congrArg (starRingEnd ℂ) h0).symm
 
-/-- **Schwarz reflection symmetry on a closed vertical strip.** If `f` is holomorphic on the open
-strip `verticalStrip a b` (`a < b`), continuous on the closed strip `verticalClosedStrip a b`, and
-real on `(a, b)`, then `f (conj z) = conj (f z)` throughout `verticalClosedStrip a b`. -/
+/-- *Schwarz reflection symmetry on a closed vertical strip.* If {lean}`f` is holomorphic on the
+open strip $`\operatorname{verticalStrip}(a, b)` ($`a < b`), continuous on the closed strip
+$`\operatorname{verticalClosedStrip}(a, b)`, and real on $`(a, b)`, then
+{lean}`f (conj z) = conj (f z)` throughout $`\operatorname{verticalClosedStrip}(a, b)`. -/
 theorem apply_conj_eq_conj_of_im_eq_zero_on_strip {a b : ℝ} (hab : a < b)
     (hf : DifferentiableOn ℂ f (Complex.HadamardThreeLines.verticalStrip a b))
     (hcont : ContinuousOn f (Complex.HadamardThreeLines.verticalClosedStrip a b))

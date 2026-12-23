@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.MultipleEnds.Univalence
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.RegularEdge
 
+set_option doc.verso true
+
 /-!
 # A single boundary sheet for Schwarz--Christoffel maps with several ends
 
@@ -22,13 +24,14 @@ regular boundary value must have a unique parameter. In particular, logarithmic 
 all map to infinity, and other boundary values may have several parameters. Boundary
 avoidance is still necessary and is not inferred from the local edge geometry.
 
-Local injectivity comes from `exists_injOn_schwarzChristoffelPrimitive_continuation` in
-`TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.RegularEdge`.
+Local injectivity comes from
+{name (full := TauCeti.exists_injOn_schwarzChristoffelPrimitive_continuation)}`exists_injOn_schwarzChristoffelPrimitive_continuation`
+in {module}`TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.RegularEdge`.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section
@@ -167,7 +170,7 @@ theorem exists_schwarzChristoffelPrimitive_fiber_eq_singleton_of_unique_boundary
   · rintro rfl
     rfl
 
-/-- **One boundary sheet implies global univalence.** If the image avoids its finite boundary
+/-- *One boundary sheet implies global univalence.* If the image avoids its finite boundary
 trace, a single uniquely parametrized regular boundary value forces injectivity throughout
 the upper half-plane. The spherical boundary need not be injective at any other value. -/
 theorem injOn_schwarzChristoffelPrimitive_of_unique_boundary_value
@@ -190,7 +193,7 @@ theorem injOn_schwarzChristoffelPrimitive_of_unique_boundary_value
   exact (injOn_schwarzChristoffelPrimitive_iff_fiber_ncard_eq_one a e z₀ hfinite havoid
     (mem_image_of_mem _ τ.im_pos)).mpr (by rw [hτ, ncard_singleton])
 
-/-- **The component mapping theorem from one boundary sheet.** Under boundary avoidance,
+/-- *The component mapping theorem from one boundary sheet.* Under boundary avoidance,
 one uniquely parametrized regular boundary value makes the primitive a bijection onto the
 complementary component of the finite boundary trace containing its base-point image.
 Neither simple connectivity of that component nor global boundary injectivity is assumed. -/

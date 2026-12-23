@@ -9,31 +9,35 @@ public import Mathlib.Analysis.Calculus.FDeriv.Defs
 public import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Analytic.IsolatedZeros
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entire functions on a complex normed space have no zero divisors
 
-Let `E` be a complex normed space, of any dimension, and `A` a normed algebra over `ℂ` without
-zero divisors. If `f, g : E → A` are complex differentiable on `E` and `f * g = 0`, then `f = 0`
-or `g = 0` (`Differentiable.eq_zero_or_eq_zero_of_mul_eq_zero`).
+Let $`E` be a complex normed space, of any dimension, and $`A` a normed algebra over $`\mathbb{C}`
+without zero divisors. If $`f, g : E \to A` are complex differentiable on $`E` and $`f \cdot g = 0`,
+then $`f = 0` or $`g = 0` ({forward}`Differentiable.eq_zero_or_eq_zero_of_mul_eq_zero`).
 
-No analyticity on `E` is used, so no hypothesis of finite dimension is needed: if `g w ≠ 0`, then
-`g` does not vanish near `w`, so `f` vanishes near `w`. For every `z` the restriction of `f` to the
-complex line through `z` and `w` is an entire function of one variable that vanishes near the
-parameter of `w`, so it vanishes, in particular at `z`. That restriction is read in the completion
-of `A`, where entire functions of one variable are analytic; the completion may have zero
-divisors, which is why the product is used in `A` only. For analytic functions on a preconnected
-open set, see `AnalyticOnNhd.eqOn_zero_or_eqOn_zero_of_mul_eq_zero`.
+No analyticity on $`E` is used, so no hypothesis of finite dimension is needed: if $`g w \ne 0`,
+then $`g` does not vanish near $`w`, so $`f` vanishes near $`w`. For every $`z` the restriction of
+$`f` to the complex line through $`z` and $`w` is an entire function of one variable that vanishes
+near the parameter of $`w`, so it vanishes, in particular at $`z`. That restriction is read in the
+completion of $`A`, where entire functions of one variable are analytic; the completion may have
+zero divisors, which is why the product is used in $`A` only. For analytic functions on a
+preconnected open set, see
+{name (scope := "TauCeti.Analysis.Analytic.Uniqueness")}`AnalyticOnNhd.eqOn_zero_or_eqOn_zero_of_mul_eq_zero`.
 
 ## Main results
 
-* `Differentiable.eq_zero_or_eq_zero_of_mul_eq_zero`: if `f` and `g` are complex differentiable on
-  a complex normed space, with values in a normed algebra without zero divisors, and `f * g = 0`,
-  then `f = 0` or `g = 0`.
+* {forward}`Differentiable.eq_zero_or_eq_zero_of_mul_eq_zero`: if $`f` and $`g` are complex
+  differentiable on a complex normed space, with values in a normed algebra without zero divisors,
+  and $`f \cdot g = 0`, then $`f = 0` or $`g = 0`.
 
 ## References
 
-* J. Mujica, *Complex Analysis in Banach Spaces*, North-Holland Mathematics Studies 120, 1986
+* J. Mujica, _Complex Analysis in Banach Spaces_, North-Holland Mathematics Studies 120, 1986
   (the identity principle for holomorphic mappings between normed spaces).
 -/
 
@@ -45,9 +49,9 @@ open scoped Topology
 variable {E A : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedRing A] [NormedAlgebra ℂ A]
   [NoZeroDivisors A]
 
-/-- **Entire functions on a complex normed space have no zero divisors.** If `f` and `g` are
-complex differentiable on a complex normed space, with values in a normed algebra without zero
-divisors, and `f * g = 0`, then `f = 0` or `g = 0`. -/
+/-- *Entire functions on a complex normed space have no zero divisors.* If {lean}`f` and {lean}`g`
+are complex differentiable on a complex normed space, with values in a normed algebra without zero
+divisors, and $`f \cdot g = 0`, then $`f = 0` or $`g = 0`. -/
 theorem Differentiable.eq_zero_or_eq_zero_of_mul_eq_zero {f g : E → A} (hf : Differentiable ℂ f)
     (hg : Differentiable ℂ g) (hfg : f * g = 0) : f = 0 ∨ g = 0 := by
   refine or_iff_not_imp_right.mpr fun hg_ne ↦ funext fun z ↦ ?_

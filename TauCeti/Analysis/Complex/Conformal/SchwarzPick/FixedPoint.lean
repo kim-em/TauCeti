@@ -8,36 +8,40 @@ module
 public import Mathlib.Dynamics.FixedPoints.Defs
 public import TauCeti.Analysis.Complex.Conformal.SchwarzPick.Rigidity
 import TauCeti.Analysis.Complex.Conformal.UnitDisc.Automorphism.Parametrization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed points of holomorphic self-maps of the unit disc
 
-A holomorphic self-map of the open unit disc that fixes **two** distinct points of the disc is
-the identity on the disc (`TauCeti.eqOn_id_of_isFixedPt_of_isFixedPt`).  More precisely, a
+A holomorphic self-map of the open unit disc that fixes *two* distinct points of the disc is
+the identity on the disc ({forward}`TauCeti.eqOn_id_of_isFixedPt_of_isFixedPt`).  More precisely, a
 holomorphic self-map of the disc differs from the identity on the disc exactly when its
 fixed-point set in the disc is a subsingleton
-(`TauCeti.subsingleton_inter_fixedPoints_iff_not_eqOn_id`), which gives the
+({forward}`TauCeti.subsingleton_inter_fixedPoints_iff_not_eqOn_id`), which gives the
 dichotomy that a holomorphic self-map of the disc is either the identity or fixes at most one
-point of the disc (`TauCeti.eqOn_id_or_subsingleton_inter_fixedPoints`).
+point of the disc ({forward}`TauCeti.eqOn_id_or_subsingleton_inter_fixedPoints`).
 
-This generalises `TauCeti.eq_one_of_mem_unitDiscAut_of_isFixedPt`, which says the same for a
-member of `Aut(𝔻)`, from automorphisms to arbitrary holomorphic self-maps.
+This generalises {name}`TauCeti.eq_one_of_mem_unitDiscAut_of_isFixedPt`, which says the same for a
+member of $`\operatorname{Aut}(\mathbb{D})`, from automorphisms to arbitrary holomorphic self-maps.
 
 ## The argument
 
-Two fixed points make the Schwarz--Pick contraction estimate an equality at that pair of points
-for a trivial reason: both sides are the same pseudo-hyperbolic expression.  The classification
-form of Schwarz--Pick rigidity,
-`exists_forall_unitDisc_eq_unitDiscStandardAutomorphismEquiv_of_pseudoHyperbolicExpr_map_eq`,
-therefore turns `f` into a standard disc automorphism `ζ ↦ u * (ζ - b) / (1 - conj b * ζ)`.
-Its two fixed points force it to be the identity of `Aut(𝔻)` by the automorphism statement.
+Two fixed points make the Schwarz--Pick contraction estimate an equality at that pair of points for
+a trivial reason: both sides are the same pseudo-hyperbolic expression. The classification form of
+Schwarz--Pick rigidity,
+{name (full := TauCeti.exists_forall_unitDisc_eq_unitDiscStandardAutomorphismEquiv_of_pseudoHyperbolicExpr_map_eq)}`exists_forall_unitDisc_eq_unitDiscStandardAutomorphismEquiv_of_pseudoHyperbolicExpr_map_eq`,
+therefore turns $`f` into a standard disc automorphism
+$`\zeta \mapsto u (\zeta - b) / (1 - \overline{b} \zeta)`. Its two fixed points force it to be the
+identity of $`\operatorname{Aut}(\mathbb{D})` by the automorphism statement.
 
 ## References
 
 * [Mathlib PR #33505](https://github.com/leanprover-community/mathlib4/pull/33505), the preceding
   human-curated Riemann-mapping development and its local analytic prerequisites.
-* L. Ahlfors, *Complex Analysis*, Ch. 6 §1.2.
-* J. B. Conway, *Functions of One Complex Variable I* (GTM 11), Ch. VI §2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6 §1.2.
+* J. B. Conway, _Functions of One Complex Variable I_ (GTM 11), Ch. VI §2.
 -/
 
 public section
@@ -48,12 +52,13 @@ open Metric Set
 
 variable {f : ℂ → ℂ} {z w : ℂ}
 
-/-- **A holomorphic self-map of the disc with two distinct fixed points is the identity.**
+/-- *A holomorphic self-map of the disc with two distinct fixed points is the identity.*
 
-If `f` is differentiable on the open unit ball `ball (0 : ℂ) 1`, maps that ball into itself and
-fixes two distinct points `z ≠ w` of it, then `f` agrees with the identity on the whole ball.
-This is `TauCeti.eq_one_of_mem_unitDiscAut_of_isFixedPt` with its hypothesis weakened from
-membership in `Aut(𝔻)` to an arbitrary holomorphic self-map. -/
+If {lean}`f` is differentiable on the open unit ball {lean}`ball (0 : ℂ) 1`, maps that ball into
+itself and fixes two distinct points $`z \ne w` of it, then {lean}`f` agrees with the identity on
+the whole ball. This is {name}`TauCeti.eq_one_of_mem_unitDiscAut_of_isFixedPt` with its hypothesis
+weakened from membership in $`\operatorname{Aut}(\mathbb{D})` to an arbitrary holomorphic self-map.
+-/
 theorem eqOn_id_of_isFixedPt_of_isFixedPt (hf : DifferentiableOn ℂ f (ball (0 : ℂ) 1))
     (hmaps : MapsTo f (ball (0 : ℂ) 1) (ball (0 : ℂ) 1)) (hz : z ∈ ball (0 : ℂ) 1)
     (hw : w ∈ ball (0 : ℂ) 1) (hne : z ≠ w) (hfz : Function.IsFixedPt f z)
@@ -73,11 +78,11 @@ theorem eqOn_id_of_isFixedPt_of_isFixedPt (hf : DifferentiableOn ℂ f (ball (0 
   intro ζ hζ
   simpa [hone] using hb (.mk ζ (mem_ball_zero_iff.mp hζ))
 
-/-- **A holomorphic self-map of the disc is not the identity iff it has at most one fixed point
-in the disc.**
+/-- *A holomorphic self-map of the disc is not the identity iff it has at most one fixed point
+in the disc.*
 
-The hypotheses constrain `f` only on `ball (0 : ℂ) 1`, so only the fixed points lying in that
-ball are controlled: fixed points of `f` outside the disc are arbitrary. -/
+The hypotheses constrain {lean}`f` only on {lean}`ball (0 : ℂ) 1`, so only the fixed points lying in
+that ball are controlled: fixed points of {lean}`f` outside the disc are arbitrary. -/
 theorem subsingleton_inter_fixedPoints_iff_not_eqOn_id
     (hf : DifferentiableOn ℂ f (ball (0 : ℂ) 1))
     (hmaps : MapsTo f (ball (0 : ℂ) 1) (ball (0 : ℂ) 1)) :
@@ -89,7 +94,7 @@ theorem subsingleton_inter_fixedPoints_iff_not_eqOn_id
   · by_contra hne
     exact hid (eqOn_id_of_isFixedPt_of_isFixedPt hf hmaps hp hq hne hfp hfq)
 
-/-- **The fixed-point dichotomy for a holomorphic self-map of the disc.** Either the map is the
+/-- *The fixed-point dichotomy for a holomorphic self-map of the disc.* Either the map is the
 identity, or it fixes at most one point of the disc. -/
 theorem eqOn_id_or_subsingleton_inter_fixedPoints (hf : DifferentiableOn ℂ f (ball (0 : ℂ) 1))
     (hmaps : MapsTo f (ball (0 : ℂ) 1) (ball (0 : ℂ) 1)) :

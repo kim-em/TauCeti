@@ -13,51 +13,57 @@ import Mathlib.Analysis.Complex.RemovableSingularity
 import TauCeti.Geometry.Manifold.Complex.Analytic
 import TauCeti.Analysis.Complex.Fuchsian.Ramification
 import TauCeti.Analysis.Complex.Fuchsian.Elliptic.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compactified quotient of a Fuchsian group is a Riemann surface
 
-Let `Γ ≤ PSL(2, ℝ)` be discrete. This file extends the atlas of the coarse quotient `Γ \ ℍ` to
-its compactification `Subgroup.CompactifiedQuotient Γ` by the q-coordinate charts
-`Subgroup.CompactifiedQuotient.cuspChart` at the cusp orbits, and proves that the resulting atlas
-is holomorphic. The compactified quotient is therefore a Riemann surface, Hausdorff and second
-countable by `Subgroup.CompactifiedQuotient.instT2Space` and
-`Subgroup.CompactifiedQuotient.instSecondCountableTopology`, and the inclusion of the coarse
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be discrete. This file extends the atlas of the
+coarse quotient $`\Gamma \backslash \mathbb{H}` to its compactification
+{forward_lean}`Subgroup.CompactifiedQuotient Γ` by the q-coordinate charts
+{name}`Subgroup.CompactifiedQuotient.cuspChart` at the cusp orbits, and proves that the resulting
+atlas is holomorphic. The compactified quotient is therefore a Riemann surface, Hausdorff and second
+countable by {name}`Subgroup.CompactifiedQuotient.instT2Space` and
+{name}`Subgroup.CompactifiedQuotient.instSecondCountableTopology`, and the inclusion of the coarse
 quotient is a holomorphic open embedding.
 
-The atlas consists of the charts of `Γ \ ℍ`, transported along the open embedding `ofQuotient`
-(`Subgroup.CompactifiedQuotient.ofQuotientChart`), together with the cusp charts at every cusp
-datum and every height at least its width. Every chart of this atlas is holomorphic when pulled
-back to the coarse quotient (`Subgroup.CompactifiedQuotient.mdifferentiableAt_comp_ofQuotient`):
-for a cusp chart this is holomorphic descent at a free orbit, since high horodiscs lie in the free
-locus. Consequently the transition map out of a transported chart is holomorphic by the chain rule,
-and the transition map out of a cusp chart agrees, near every nonzero point of its source, with
-Mathlib's periodic cusp function of a `w`-periodic function that is holomorphic at the logarithmic
-lift of that point, hence is holomorphic there
-(`Function.Periodic.differentiableAt_cuspFunction`); at `q = 0` the singularity is removable
-because a transition map is continuous.
+The atlas consists of the charts of $`\Gamma \backslash \mathbb{H}`, transported along the open
+embedding {forward_lean (ns := Subgroup.CompactifiedQuotient)}`ofQuotient`
+({forward}`Subgroup.CompactifiedQuotient.ofQuotientChart`), together with the cusp charts at every
+cusp datum and every height at least its width. Every chart of this atlas is holomorphic when pulled
+back to the coarse quotient
+({forward}`Subgroup.CompactifiedQuotient.mdifferentiableAt_comp_ofQuotient`): for a cusp chart this
+is holomorphic descent at a free orbit, since high horodiscs lie in the free locus. Consequently the
+transition map out of a transported chart is holomorphic by the chain rule, and the transition map
+out of a cusp chart agrees, near every nonzero point of its source, with Mathlib's periodic cusp
+function of a $`w`-periodic function that is holomorphic at the logarithmic lift of that point,
+hence is holomorphic there ({name}`Function.Periodic.differentiableAt_cuspFunction`); at $`q = 0`
+the singularity is removable because a transition map is continuous.
 
 ## Main declarations
 
-* `Subgroup.CompactifiedQuotient.ofQuotientChart`: a chart of `Γ \ ℍ` regarded as a chart of the
-  compactified quotient.
-* `Subgroup.CompactifiedQuotient.instChartedSpace`: the atlas, described by
-  `Subgroup.CompactifiedQuotient.mem_atlas_iff`, `Subgroup.CompactifiedQuotient.chartAt_ofQuotient`
-  and `Subgroup.CompactifiedQuotient.chartAt_ofCusp`.
-* `Subgroup.CompactifiedQuotient.instIsManifold`: the atlas is analytic, so the compactified
-  quotient is a Riemann surface.
-* `Subgroup.CompactifiedQuotient.mdifferentiable_ofQuotient`: the inclusion of the coarse quotient
-  is holomorphic, and `Subgroup.CompactifiedQuotient.mdifferentiableAt_comp_ofQuotient_iff`: a map
-  out of the compactified quotient is holomorphic along the coarse quotient exactly when its
-  restriction is.
+* {forward}`Subgroup.CompactifiedQuotient.ofQuotientChart`: a chart of
+  $`\Gamma \backslash \mathbb{H}` regarded as a chart of the compactified quotient.
+* {forward}`Subgroup.CompactifiedQuotient.instChartedSpace`: the atlas, described by
+  {forward}`Subgroup.CompactifiedQuotient.mem_atlas_iff`,
+  {forward}`Subgroup.CompactifiedQuotient.chartAt_ofQuotient` and
+  {forward}`Subgroup.CompactifiedQuotient.chartAt_ofCusp`.
+* {forward}`Subgroup.CompactifiedQuotient.instIsManifold`: the atlas is analytic, so the
+  compactified quotient is a Riemann surface.
+* {forward}`Subgroup.CompactifiedQuotient.mdifferentiable_ofQuotient`: the inclusion of the coarse
+  quotient is holomorphic, and
+  {forward}`Subgroup.CompactifiedQuotient.mdifferentiableAt_comp_ofQuotient_iff`: a map out of the
+  compactified quotient is holomorphic along the coarse quotient exactly when its restriction is.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, §§2.4–2.5.
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81,
   Springer, 1981, §§18–19.
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago
   Press, 1992, Chapter 4.
 -/
 
@@ -72,8 +78,8 @@ variable {Γ : Subgroup PSL(2, ℝ)} [DiscreteTopology Γ]
 
 /-! ### Charts of the coarse quotient -/
 
-/-- A chart of the coarse quotient `Γ \ ℍ`, regarded as a chart of the compactified quotient along
-the open embedding `ofQuotient`. -/
+/-- A chart of the coarse quotient $`\Gamma \backslash \mathbb{H}`, regarded as a chart of the
+compactified quotient along the open embedding {name}`ofQuotient`. -/
 def ofQuotientChart (e : OpenPartialHomeomorph (orbitRel.Quotient Γ ℍ) ℂ) :
     OpenPartialHomeomorph Γ.CompactifiedQuotient ℂ :=
   (isOpenEmbedding_ofQuotient.toOpenPartialHomeomorph _).symm ≫ₕ e
@@ -115,11 +121,11 @@ theorem ofQuotientChart_source : (ofQuotientChart e).source = ofQuotient '' e.so
 
 /-! ### The atlas -/
 
-/-- **The atlas of the compactified quotient.** It consists of the charts of the coarse quotient
-`Γ \ ℍ`, transported along the open embedding `ofQuotient`, together with the cusp charts at every
-cusp datum and every height at least its width. The chart at a point of the coarse quotient is the
-transported chart there, and the chart at a cusp orbit is the cusp chart at a chosen cusp datum
-representing it, at the height equal to its width. -/
+/-- *The atlas of the compactified quotient.* It consists of the charts of the coarse quotient
+$`\Gamma \backslash \mathbb{H}`, transported along the open embedding {name}`ofQuotient`, together
+with the cusp charts at every cusp datum and every height at least its width. The chart at a point
+of the coarse quotient is the transported chart there, and the chart at a cusp orbit is the cusp
+chart at a chosen cusp datum representing it, at the height equal to its width. -/
 instance instChartedSpace : ChartedSpace ℂ Γ.CompactifiedQuotient where
   atlas := ofQuotientChart '' atlas ℂ (orbitRel.Quotient Γ ℍ) ∪
     {c | ∃ (D : Γ.CuspDatum) (A : ℝ) (hA : D.width ≤ A), cuspChart D hA = c}
@@ -159,9 +165,9 @@ theorem cuspChart_mem_atlas (D : Γ.CuspDatum) {A : ℝ} (hA : D.width ≤ A) :
 
 /-! ### Holomorphy of the transition maps -/
 
-/-- **Every chart of the atlas is holomorphic along the coarse quotient**: pulled back along the
-inclusion `ofQuotient`, a chart of the compactified quotient is holomorphic at every point of the
-coarse quotient in its source. -/
+/-- *Every chart of the atlas is holomorphic along the coarse quotient*: pulled back along the
+inclusion {name}`ofQuotient`, a chart of the compactified quotient is holomorphic at every point of
+the coarse quotient in its source. -/
 theorem mdifferentiableAt_comp_ofQuotient {c : OpenPartialHomeomorph Γ.CompactifiedQuotient ℂ}
     (hc : c ∈ atlas ℂ Γ.CompactifiedQuotient) {p : orbitRel.Quotient Γ ℍ}
     (hp : ofQuotient p ∈ c.source) : MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) (c ∘ ofQuotient) p := by
@@ -235,7 +241,7 @@ private theorem differentiableAt_cuspChart_symm_trans_of_ne_zero (D : Γ.CuspDat
   exact h.congr_of_eventuallyEq heq
 
 /-- The transition map out of a cusp chart to any chart of the atlas is holomorphic on its source,
-the point `q = 0` included. -/
+the point $`q = 0` included. -/
 private theorem differentiableOn_cuspChart_symm_trans (D : Γ.CuspDatum) {A : ℝ}
     (hA : D.width ≤ A) {c' : OpenPartialHomeomorph Γ.CompactifiedQuotient ℂ}
     (hc' : c' ∈ atlas ℂ Γ.CompactifiedQuotient) :
@@ -251,7 +257,7 @@ private theorem differentiableOn_cuspChart_symm_trans (D : Γ.CuspDatum) {A : �
   · exact (differentiableAt_cuspChart_symm_trans_of_ne_zero D hA hc' hu
       hu0).differentiableWithinAt
 
-/-- **The transition maps of the atlas are holomorphic.** -/
+/-- *The transition maps of the atlas are holomorphic.* -/
 theorem differentiableOn_symm_trans {c c' : OpenPartialHomeomorph Γ.CompactifiedQuotient ℂ}
     (hc : c ∈ atlas ℂ Γ.CompactifiedQuotient) (hc' : c' ∈ atlas ℂ Γ.CompactifiedQuotient) :
     DifferentiableOn ℂ (c.symm ≫ₕ c') (c.symm ≫ₕ c').source := by
@@ -259,7 +265,7 @@ theorem differentiableOn_symm_trans {c c' : OpenPartialHomeomorph Γ.Compactifie
   · exact fun u hu ↦ (differentiableAt_ofQuotientChart_symm_trans he hc' hu).differentiableWithinAt
   · exact differentiableOn_cuspChart_symm_trans D hA hc'
 
-/-- **The compactified quotient of a Fuchsian group is a Riemann surface.** -/
+/-- *The compactified quotient of a Fuchsian group is a Riemann surface.* -/
 instance instIsManifold : IsManifold 𝓘(ℂ) ω Γ.CompactifiedQuotient := by
   refine isManifold_of_contDiffOn 𝓘(ℂ) ω _ fun c c' hc hc' ↦ ?_
   simp only [mfld_simps]
@@ -267,8 +273,8 @@ instance instIsManifold : IsManifold 𝓘(ℂ) ω Γ.CompactifiedQuotient := by
 
 example : IsManifold 𝓘(ℂ) ∞ Γ.CompactifiedQuotient := inferInstance
 
-/-- **The inclusion of the coarse quotient is holomorphic.** Together with
-`Subgroup.CompactifiedQuotient.isOpenEmbedding_ofQuotient`, the coarse quotient is an open
+/-- *The inclusion of the coarse quotient is holomorphic.* Together with
+{name}`Subgroup.CompactifiedQuotient.isOpenEmbedding_ofQuotient`, the coarse quotient is an open
 submanifold of the compactified quotient. -/
 theorem mdifferentiable_ofQuotient :
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (ofQuotient : orbitRel.Quotient Γ ℍ → Γ.CompactifiedQuotient) := by
@@ -321,8 +327,8 @@ theorem localMultiplicity_ofQuotient {Y : Type*} [TopologicalSpace Y] [ChartedSp
     ofQuotientChart_ofQuotient]
   simp only [ofQuotientChart_symm_apply, Function.comp_apply]
 
-/-- The local multiplicity of the projection `ℍ → X(Γ)` at `τ` is the order of the stabilizer of
-`τ`. -/
+/-- The local multiplicity of the projection $`\mathbb{H} \to X(\Gamma)` at {lean}`τ` is the order
+of the stabilizer of {lean}`τ`. -/
 theorem localMultiplicity_ofQuotient_quotientMk (τ : ℍ) :
     localMultiplicity (fun σ : ℍ ↦
       (ofQuotient (Quotient.mk (orbitRel Γ ℍ) σ) : Γ.CompactifiedQuotient)) τ =
@@ -356,8 +362,8 @@ namespace Subgroup.CompactifiedQuotient
 variable {Γ : Subgroup PSL(2, ℝ)} [DiscreteTopology Γ]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {F : Γ.CompactifiedQuotient → E}
 
-/-- For a germ holomorphic at the image of `τ`, the order of its pullback is its analytic
-order times the cardinality of the stabilizer of `τ` in `Γ`. -/
+/-- For a germ holomorphic at the image of {lean}`τ`, the order of its pullback is its analytic
+order times the cardinality of the stabilizer of {lean}`τ` in {lean}`Γ`. -/
 theorem analyticOrderAt_comp_ofQuotient_quotientMk_comp_chartAt_symm (τ : ℍ)
     (hF : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ, E) ω F (ofQuotient (Quotient.mk (orbitRel Γ ℍ) τ))) :
     analyticOrderAt ((F ∘ (ofQuotient ∘ Quotient.mk (orbitRel Γ ℍ))) ∘ (chartAt ℂ τ).symm)

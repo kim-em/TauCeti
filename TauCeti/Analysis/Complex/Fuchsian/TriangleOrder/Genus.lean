@@ -8,36 +8,44 @@ module
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.CellStructure
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Signature
 public import TauCeti.Analysis.Complex.Fuchsian.TriangleOrder.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triangle groups have genus zero
 
-Let `P` be a convex hyperbolic triangle whose angles at the ends of side `0` are acute, and let
-`Γ ≤ PSL(2, ℝ)` contain the side-pairing maps of its double, with locally finite translates of the
-double whose interiors are pairwise disjoint. The cell structure that the double induces on the
-compactified quotient `X(Γ)` has three `0`-cells, one for each vertex cycle `{P 0}`, `{P 1}` and
-`{P 2, P 2'}` (finite or a cusp), two `1`-cells, one for each pair of paired sides, and one
-`2`-cell. So `χ(X(Γ)) = 3 - 2 + 1 = 2`, and `X(Γ)` has topological genus zero.
+Let $`P` be a convex hyperbolic triangle whose angles at the ends of side $`0` are acute, and let
+$`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` contain the side-pairing maps of its double, with
+locally finite translates of the double whose interiors are pairwise disjoint. The cell structure
+that the double induces on the compactified quotient $`X(\Gamma)` has three $`0`-cells, one for each
+vertex cycle $`\{P(0)\}`, $`\{P(1)\}` and $`\{P(2), P(2')\}` (finite or a cusp), two $`1`-cells, one
+for each pair of paired sides, and one $`2`-cell. So $`\chi(X(\Gamma)) = 3 - 2 + 1 = 2`, and
+$`X(\Gamma)` has topological genus zero.
 
-This applies to every hyperbolic triangle group: if the angles of `P` are given by a typed triple
-`p`, `q`, `r`, the compactified quotient of `P.triangleGroup` has genus zero. This is the genus in
-the orbifold signature `(0; p, q, r)` of a triangle group, whose elliptic orders and cusps are
-counted in `TauCeti.Analysis.Complex.Fuchsian.TriangleOrder.Group`.
+This applies to every hyperbolic triangle group: if the angles of $`P` are given by a typed triple
+$`p`, $`q`, $`r`, the compactified quotient of
+{name (full := TauCeti.UpperHalfPlane.ConvexPolygon.triangleGroup)}`ConvexPolygon.triangleGroup`
+of $`P` has genus zero. This is the genus in the orbifold signature $`(0; p, q, r)` of a triangle
+group, whose elliptic orders and cusps are counted in
+{module}`TauCeti.Analysis.Complex.Fuchsian.TriangleOrder.Group`.
 
 ## Main results
 
-* `ConvexPolygon.eulerChar_compactifiedQuotient_of_doubleTriangle` and
-  `ConvexPolygon.genus_compactifiedQuotient_of_doubleTriangle`: a group tiled by a doubled
-  triangle has `χ(X(Γ)) = 2` and genus zero.
-* `ConvexPolygon.eulerChar_compactifiedQuotient_triangleGroup` and
-  `ConvexPolygon.genus_compactifiedQuotient_triangleGroup`: the same for the triangle group of a
-  triangle with typed angles.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.eulerChar_compactifiedQuotient_of_doubleTriangle)}`ConvexPolygon.eulerChar_compactifiedQuotient_of_doubleTriangle`
+  and
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.genus_compactifiedQuotient_of_doubleTriangle)}`ConvexPolygon.genus_compactifiedQuotient_of_doubleTriangle`:
+  a group tiled by a doubled triangle has $`\chi(X(\Gamma)) = 2` and genus zero.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.eulerChar_compactifiedQuotient_triangleGroup)}`ConvexPolygon.eulerChar_compactifiedQuotient_triangleGroup`
+  and
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.genus_compactifiedQuotient_triangleGroup)}`ConvexPolygon.genus_compactifiedQuotient_triangleGroup`:
+  the same for the triangle group of a triangle with typed angles.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91, Springer,
+* Alan Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91, Springer,
   1983, §10.6 (triangle groups).
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago
   Press, 1992, §4.3 (the signature of a Fuchsian group).
 -/
 
@@ -62,8 +70,9 @@ variable {h₀ : P.interiorAngle 0 < π / 2} {h₁ : P.interiorAngle 1 < π / 2}
 
 include hmap hlf hdisj
 
-/-- **A group tiled by a doubled triangle has a sphere as compactified quotient**, in the sense
-that `χ(X(Γ)) = 2`: the double gives `X(Γ)` three `0`-cells, two `1`-cells and one `2`-cell. -/
+/-- *A group tiled by a doubled triangle has a sphere as compactified quotient*, in the sense that
+$`\chi(X(\Gamma)) = 2`: the double gives $`X(\Gamma)` three $`0`-cells, two $`1`-cells and one
+$`2`-cell. -/
 theorem eulerChar_compactifiedQuotient_of_doubleTriangle :
     haveI := (P.doubleTriangleSidePairing h₀ h₁).finiteCWType_compactifiedQuotient hmap hlf hdisj
     eulerChar Γ.CompactifiedQuotient = 2 := by
@@ -82,8 +91,8 @@ theorem eulerChar_compactifiedQuotient_of_doubleTriangle :
     natCard_idealVertexCycle_doubleTriangleSidePairing, hk]
   omega
 
-/-- **A group tiled by a doubled triangle has genus zero:** its compactified quotient has
-topological genus `0`. -/
+/-- *A group tiled by a doubled triangle has genus zero:* its compactified quotient has
+topological genus $`0`. -/
 theorem genus_compactifiedQuotient_of_doubleTriangle :
     haveI := (P.doubleTriangleSidePairing h₀ h₁).finiteCWType_compactifiedQuotient hmap hlf hdisj
     RiemannSurface.genus Γ.CompactifiedQuotient = 0 := by
@@ -97,8 +106,9 @@ end Double
 
 variable {p q r : TriangleOrder}
 
-/-- **The Euler characteristic of a triangle group.** If the angles of `P` are given by a typed
-triple, the compactified quotient of the triangle group of `P` has Euler characteristic `2`. -/
+/-- *The Euler characteristic of a triangle group.* If the angles of {lean}`P` are given by a typed
+triple, the compactified quotient of the triangle group of {lean}`P` has Euler characteristic $`2`.
+-/
 theorem eulerChar_compactifiedQuotient_triangleGroup (hp : P.interiorAngle 0 = p.angle)
     (hq : P.interiorAngle 1 = q.angle) (hr : P.interiorAngle 2 = r.angle) :
     haveI := (isCofinite_triangleGroup hp hq hr).discreteTopology
@@ -114,8 +124,8 @@ theorem eulerChar_compactifiedQuotient_triangleGroup (hp : P.interiorAngle 0 = p
   subst hΓ
   exact eulerChar_compactifiedQuotient_of_doubleTriangle hmap hlf hdisj
 
-/-- **Triangle groups have genus zero.** If the angles of `P` are given by a typed triple, the
-compactified quotient of the triangle group of `P` has topological genus `0`. -/
+/-- *Triangle groups have genus zero.* If the angles of {lean}`P` are given by a typed triple, the
+compactified quotient of the triangle group of {lean}`P` has topological genus $`0`. -/
 theorem genus_compactifiedQuotient_triangleGroup (hp : P.interiorAngle 0 = p.angle)
     (hq : P.interiorAngle 1 = q.angle) (hr : P.interiorAngle 2 = r.angle) :
     haveI := (isCofinite_triangleGroup hp hq hr).discreteTopology

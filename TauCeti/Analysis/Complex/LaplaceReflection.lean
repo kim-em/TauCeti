@@ -24,66 +24,74 @@ import TauCeti.Analysis.Distribution.TestFunction.LinearEquiv
 import TauCeti.Analysis.InnerProductSpace.Harmonic.Weyl
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflecting the weak Laplace equation across the real axis
 
-Let `R` be a continuous real-linear map of a real normed space `V` (in the application,
-`R = conj` on `ℂⁿ`), and let `ξ f g : ℂ → V` be given on the upper half of a conjugation-invariant
-open set `Ω`. The reflection of `ξ` twisted by `R` is `ξ` above the real axis and
-`z ↦ R (ξ (conj z))` below it (`TauCeti.twistedReflection`). Reflect `ξ` and `f` this way, and `g`
-with `-R`, because `g` pairs with the derivative `∂ₜ` in the odd variable `t = im z`.
+Let $`R` be a continuous real-linear map of a real normed space $`V` (in the application,
+$`R = \operatorname{conj}` on $`\mathbb{C}^n`), and let $`\xi f g : \mathbb{C} \to V` be given on
+the upper half of a conjugation-invariant open set $`\Omega`. The reflection of $`\xi` twisted by
+$`R` is $`\xi` above the real axis and $`z \mapsto R(\xi(\operatorname{conj}(z)))` below it
+({forward}`TauCeti.twistedReflection`). Reflect $`\xi` and $`f` this way, and $`g` with $`-R`,
+because $`g` pairs with the derivative $`\partial_t` in the odd variable $`t = \operatorname{im} z`.
 
 The main theorem identifies when the reflected triple satisfies the weak divergence-form Laplace
-equation `Δξ = ∂ₛ f + ∂ₜ g` on all of `Ω`, in the test-function form
+equation $`\Delta\xi = \partial_s f + \partial_t g` on all of $`\Omega`, in the test-function form
 
-`∀ φ : 𝓓(Ω, ℝ), ∫ Δφ • ξ = -∫ (∂ₛφ • f + ∂ₜφ • g)`.
+$`\forall \varphi \in \mathcal{D}(\Omega, \mathbb{R}),\ \int \Delta\varphi \bullet \xi = -\int (\partial_s\varphi \bullet f + \partial_t\varphi \bullet g)`.
 
-Splitting a test function into its even and odd parts in `t`, the lower half-plane is moved onto
-the upper one by the measure preserving map `conj`, under which `Δφ` and `∂ₛφ` keep their parity
-and `∂ₜφ` changes it. The doubled identity therefore holds if and only if
+Splitting a test function into its even and odd parts in $`t`, the lower half-plane is moved onto
+the upper one by the measure preserving map $`\operatorname{conj}`, under which $`\Delta\varphi` and
+$`\partial_s\varphi` keep their parity and $`\partial_t\varphi` changes it. The doubled identity
+therefore holds if and only if
 
-* the identity for `ξ + Rξ`, `f + Rf`, `g + Rg` holds on the upper half-plane against every test
-  function even in `t`, and
-* the identity for `ξ - Rξ`, `f - Rf`, `g - Rg` holds there against every test function odd in
-  `t`.
+* the identity for $`\xi + R\xi`, $`f + Rf`, $`g + Rg` holds on the upper half-plane against every
+  test function even in $`t`, and
+* the identity for $`\xi - R\xi`, $`f - Rf`, $`g - Rg` holds there against every test function odd
+  in $`t`.
 
-When `R` is an involution these are the identities for the components `(1 ± R) / 2` of the data.
+When $`R` is an involution these are the identities for the components $`(1 \pm R) / 2` of the data.
 This is the order-zero reflection step of McDuff–Salamon, Lemma B.4.6, at the level of the weak
-Laplace equation; it needs no hypothesis on `R`.
+Laplace equation; it needs no hypothesis on $`R`.
 
 ## Main definitions
 
-* `TauCeti.twistedReflection`: the reflection of a function across the real axis twisted by `R`.
+* {forward}`TauCeti.twistedReflection`: the reflection of a function across the real axis twisted by
+  $`R`.
 
 ## Main results
 
-* `TauCeti.ite_conj_ae_eq_twistedReflection`: the reflection that keeps the values of `ξ` on the
-  real axis agrees almost everywhere with the twisted reflection.
-* `TauCeti.twistedReflection_starL'_ae_eq_starSchwarzReflection` and
-  `TauCeti.twistedReflection_id_ae_eq_evenReflection`: twisted by `star` or by the identity, the
-  reflection agrees almost everywhere with `TauCeti.starSchwarzReflection` or
-  `TauCeti.evenReflection`.
-* `TauCeti.locallyIntegrableOn_twistedReflection`: the reflection of a function locally integrable
-  up to the real axis is locally integrable on the doubled domain.
-* `MeasureTheory.AEStronglyMeasurable.twistedReflection`: the same for almost everywhere strong
-  measurability.
-* `TauCeti.forall_integral_laplacian_smul_twistedReflection_eq_iff`: the reflected triple solves
-  the weak Laplace equation on `Ω` if and only if the even and odd half-plane identities hold.
-* `TauCeti.integral_laplacian_smul_twistedReflection_eq`: the direction used for regularity up to
-  the boundary.
+* {forward}`TauCeti.ite_conj_ae_eq_twistedReflection`: the reflection that keeps the values of
+  $`\xi` on the real axis agrees almost everywhere with the twisted reflection.
+* {forward}`TauCeti.twistedReflection_starL'_ae_eq_starSchwarzReflection` and
+  {forward}`TauCeti.twistedReflection_id_ae_eq_evenReflection`: twisted by {name}`star` or by the
+  identity, the reflection agrees almost everywhere with {name}`TauCeti.starSchwarzReflection` or
+  {name}`TauCeti.evenReflection`.
+* {forward}`TauCeti.locallyIntegrableOn_twistedReflection`: the reflection of a function locally
+  integrable up to the real axis is locally integrable on the doubled domain.
+* {forward}`MeasureTheory.AEStronglyMeasurable.twistedReflection`: the same for almost everywhere
+  strong measurability.
+* {forward}`TauCeti.forall_integral_laplacian_smul_twistedReflection_eq_iff`: the reflected triple
+  solves the weak Laplace equation on $`\Omega` if and only if the even and odd half-plane
+  identities hold.
+* {forward}`TauCeti.integral_laplacian_smul_twistedReflection_eq`: the direction used for regularity
+  up to the boundary.
 
 ## Checks
 
-* `TauCeti.integral_laplacian_smul_twistedReflection_conjCLE_id_eq_zero`: reflecting the solution
-  `z` of the real boundary problem with `R = conj` gives `z` again, which solves the doubled
-  equation.
-* `TauCeti.exists_integral_laplacian_smul_twistedReflection_id_ne_zero`: the reflection with
-  `R = id`, almost everywhere the even reflection `s + i |t|` of `z`, does not.
+* {forward}`TauCeti.integral_laplacian_smul_twistedReflection_conjCLE_id_eq_zero`: reflecting the
+  solution $`z` of the real boundary problem with $`R = \operatorname{conj}` gives $`z` again, which
+  solves the doubled equation.
+* {forward}`TauCeti.exists_integral_laplacian_smul_twistedReflection_id_ne_zero`: the reflection
+  with $`R = \operatorname{id}`, almost everywhere the even reflection $`s + i|t|` of $`z`, does
+  not.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4.
 -/
 
@@ -98,22 +106,23 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The reflection of `ξ : ℂ → V` across the real axis twisted by `R`: it is `ξ z` for
-`0 < im z`, `R (ξ (conj z))` for `im z < 0`, and `0` on the real axis, a null set. -/
+/-- The reflection of $`\xi : \mathbb{C} \to V` across the real axis twisted by {lean}`R`: it is
+{lean}`ξ z` for {lean}`0 < im z`, {lean}`R (ξ (conj z))` for {lean}`im z < 0`, and $`0` on the real
+axis, a null set. -/
 def twistedReflection (R : V →L[ℝ] V) (ξ : ℂ → V) (z : ℂ) : V :=
   {w : ℂ | 0 < w.im}.indicator ξ z + R ({w : ℂ | 0 < w.im}.indicator ξ (conj z))
 
 variable {R : V →L[ℝ] V} {ξ f g : ℂ → V} {z : ℂ}
 
-/-- Above the real axis the twisted reflection of `ξ` is `ξ`. -/
+/-- Above the real axis the twisted reflection of {lean}`ξ` is {lean}`ξ`. -/
 @[simp]
 theorem twistedReflection_of_im_pos (hz : 0 < z.im) : twistedReflection R ξ z = ξ z := by
   have hz' : conj z ∉ {w : ℂ | 0 < w.im} := by simpa using hz.le
   have hz'' : z ∈ {w : ℂ | 0 < w.im} := mem_ofPred.2 hz
   rw [twistedReflection, indicator_of_mem hz'', indicator_of_notMem hz', map_zero, add_zero]
 
-/-- Below the real axis the twisted reflection of `ξ` is `R` applied to `ξ` at the mirror
-point. -/
+/-- Below the real axis the twisted reflection of {lean}`ξ` is {lean}`R` applied to {lean}`ξ` at the
+mirror point. -/
 @[simp]
 theorem twistedReflection_of_im_neg (hz : z.im < 0) :
     twistedReflection R ξ z = R (ξ (conj z)) := by
@@ -121,7 +130,7 @@ theorem twistedReflection_of_im_neg (hz : z.im < 0) :
   have hz'' : conj z ∈ {w : ℂ | 0 < w.im} := by simpa using hz
   rw [twistedReflection, indicator_of_notMem hz', indicator_of_mem hz'', zero_add]
 
-/-- On the real axis the twisted reflection of `ξ` is `0`. -/
+/-- On the real axis the twisted reflection of {lean}`ξ` is $`0`. -/
 @[simp]
 theorem twistedReflection_of_im_eq_zero (hz : z.im = 0) : twistedReflection R ξ z = 0 := by
   have hz' : z ∉ {w : ℂ | 0 < w.im} := by simp [hz]
@@ -134,14 +143,14 @@ theorem twistedReflection_def (R : V →L[ℝ] V) (ξ : ℂ → V) (z : ℂ) :
       {w : ℂ | 0 < w.im}.indicator ξ z + R ({w : ℂ | 0 < w.im}.indicator ξ (conj z)) :=
   (rfl)
 
-/-- The twisted reflection by `0` is the cutoff to the open upper half-plane. -/
+/-- The twisted reflection by $`0` is the cutoff to the open upper half-plane. -/
 @[simp]
 theorem twistedReflection_zero_left (ξ : ℂ → V) :
     twistedReflection 0 ξ = {w : ℂ | 0 < w.im}.indicator ξ := by
   ext z
   rw [twistedReflection_def, zero_apply, add_zero]
 
-/-- The twisted reflection of `0` is `0`. -/
+/-- The twisted reflection of $`0` is $`0`. -/
 @[simp]
 theorem twistedReflection_zero_right (R : V →L[ℝ] V) : twistedReflection R (0 : ℂ → V) = 0 := by
   ext z
@@ -171,13 +180,14 @@ theorem twistedReflection_smul (R : V →L[ℝ] V) (c : ℝ) (ξ : ℂ → V) :
   ext z
   simp only [twistedReflection_def, Pi.smul_def, indicator_const_smul_apply, map_smul, smul_add]
 
-/-- For an involution `R`, the twisted reflection intertwines `conj` with `R`. -/
+/-- For an involution {lean}`R`, the twisted reflection intertwines
+{name (full := Filter.Tendsto.conj)}`conj` with {lean}`R`. -/
 theorem twistedReflection_conj (hR : Function.Involutive R) (ξ : ℂ → V) (z : ℂ) :
     twistedReflection R ξ (conj z) = R (twistedReflection R ξ z) := by
   rw [twistedReflection_def, twistedReflection_def, RCLike.conj_conj, map_add, hR, add_comm]
 
-/-- On the closed upper half-plane the twisted reflection of `ξ` agrees almost everywhere with
-`ξ`, since the real axis is a null set. -/
+/-- On the closed upper half-plane the twisted reflection of {lean}`ξ` agrees almost everywhere with
+{lean}`ξ`, since the real axis is a null set. -/
 theorem twistedReflection_ae_eq_restrict (R : V →L[ℝ] V) (ξ : ℂ → V) :
     twistedReflection R ξ =ᵐ[volume.restrict {z : ℂ | 0 ≤ z.im}] ξ := by
   have hm : MeasurableSet {z : ℂ | 0 ≤ z.im} := measurableSet_le measurable_const measurable_im
@@ -185,9 +195,10 @@ theorem twistedReflection_ae_eq_restrict (R : V →L[ℝ] V) (ξ : ℂ → V) :
   filter_upwards [ae_restrict_mem hm, ae_restrict_of_ae hne] with z hz hz'
   exact twistedReflection_of_im_pos (lt_of_le_of_ne (mem_ofPred.1 hz) hz'.symm)
 
-/-- The reflection twisted by `R` that keeps the values of `ξ` on the real axis, `ξ` on the closed
-upper half-plane and `R (ξ (conj z))` below it, agrees almost everywhere with
-`TauCeti.twistedReflection R ξ`, which vanishes on the null real axis. -/
+/-- The reflection twisted by {lean}`R` that keeps the values of {lean}`ξ` on the real axis,
+{lean}`ξ` on the closed upper half-plane and $`R(\xi(\operatorname{conj}(z)))` below it, agrees
+almost everywhere with {lean}`TauCeti.twistedReflection R ξ`, which vanishes on the null real axis.
+-/
 theorem ite_conj_ae_eq_twistedReflection (R : V →L[ℝ] V) (ξ : ℂ → V) :
     (fun z ↦ if 0 ≤ z.im then ξ z else R (ξ (conj z))) =ᵐ[volume] twistedReflection R ξ := by
   filter_upwards [Complex.ae_im_ne_zero] with z hz
@@ -195,8 +206,8 @@ theorem ite_conj_ae_eq_twistedReflection (R : V →L[ℝ] V) (ξ : ℂ → V) :
   · simp [twistedReflection_of_im_neg hz, not_le.2 hz]
   · simp [twistedReflection_of_im_pos hz, hz.le]
 
-/-- Twisted by `star`, the reflection agrees almost everywhere with `starSchwarzReflection`: they
-differ only on the real axis. -/
+/-- Twisted by {name}`star`, the reflection agrees almost everywhere with
+{name}`starSchwarzReflection`: they differ only on the real axis. -/
 theorem twistedReflection_starL'_ae_eq_starSchwarzReflection [StarAddMonoid V] [StarModule ℝ V]
     [ContinuousStar V] (ξ : ℂ → V) :
     twistedReflection ((starL' ℝ : V ≃L[ℝ] V) : V →L[ℝ] V) ξ =ᵐ[volume]
@@ -204,8 +215,8 @@ theorem twistedReflection_starL'_ae_eq_starSchwarzReflection [StarAddMonoid V] [
   (ite_conj_ae_eq_twistedReflection _ ξ).symm.trans <|
     .of_eq <| funext fun z ↦ (starSchwarzReflection_def ξ z).symm
 
-/-- Twisted by the identity, the reflection agrees almost everywhere with `evenReflection`: they
-differ only on the real axis. -/
+/-- Twisted by the identity, the reflection agrees almost everywhere with {name}`evenReflection`:
+they differ only on the real axis. -/
 theorem twistedReflection_id_ae_eq_evenReflection (ξ : ℂ → V) :
     twistedReflection (ContinuousLinearMap.id ℝ V) ξ =ᵐ[volume] evenReflection ξ :=
   (ite_conj_ae_eq_twistedReflection _ ξ).symm.trans <| .of_eq <| funext fun z ↦ by
@@ -215,24 +226,24 @@ theorem twistedReflection_id_ae_eq_evenReflection (ξ : ℂ → V) :
 
 /-! ### Local integrability -/
 
-/-- The open upper half-plane `{z | 0 < im z}`. -/
+/-- The open upper half-plane {lean}`{z | 0 < im z}`. -/
 private abbrev upper : Set ℂ := {z : ℂ | 0 < z.im}
 
 private theorem measurableSet_upper : MeasurableSet upper :=
   measurableSet_lt measurable_const Complex.measurable_im
 
 omit [NormedSpace ℝ V] in
-/-- A function locally integrable on `s` up to the real axis, cut off to the open upper
-half-plane, is locally integrable on `s`. -/
+/-- A function locally integrable on {lean}`s` up to the real axis, cut off to the open upper
+half-plane, is locally integrable on {lean}`s`. -/
 private theorem locallyIntegrableOn_indicator_upper {s : Set ℂ} {f : ℂ → V}
     (hf : LocallyIntegrableOn f (s ∩ {z | 0 ≤ z.im})) :
     LocallyIntegrableOn (upper.indicator f) s :=
   LocallyIntegrableOn.indicator_of_closure (by rwa [closure_setOfPred_lt_im])
     measurableSet_upper.nullMeasurableSet
 
-/-- **Local integrability of the twisted reflection.** If `ξ` is locally integrable on `s` up to
-the real axis, its twisted reflection is locally integrable on the conjugation-invariant set
-`s`. -/
+/-- *Local integrability of the twisted reflection.* If {lean}`ξ` is locally integrable on {lean}`s`
+up to the real axis, its twisted reflection is locally integrable on the conjugation-invariant set
+{lean}`s`. -/
 theorem locallyIntegrableOn_twistedReflection {s : Set ℂ} (hs : ∀ z ∈ s, conj z ∈ s)
     (R : V →L[ℝ] V) (hξ : LocallyIntegrableOn ξ (s ∩ {z | 0 ≤ z.im})) :
     LocallyIntegrableOn (twistedReflection R ξ) s := by
@@ -242,9 +253,9 @@ theorem locallyIntegrableOn_twistedReflection {s : Set ℂ} (hs : ∀ z ∈ s, c
       (fun z hz ↦ by simpa only [conjCLE_apply] using hs z hz)
   exact h.add (R.locallyIntegrableOn_comp hc)
 
-/-- **Measurability of the twisted reflection.** If `f` is almost everywhere strongly measurable on
-`s` up to the real axis, its twisted reflection is almost everywhere strongly measurable on the
-conjugation-invariant set `s`. -/
+/-- *Measurability of the twisted reflection.* If {lean}`f` is almost everywhere strongly measurable
+on {lean}`s` up to the real axis, its twisted reflection is almost everywhere strongly measurable on
+the conjugation-invariant set {lean}`s`. -/
 theorem _root_.MeasureTheory.AEStronglyMeasurable.twistedReflection {s : Set ℂ}
     (hs : ∀ z ∈ s, conj z ∈ s) (R : V →L[ℝ] V)
     (hf : AEStronglyMeasurable f (volume.restrict (s ∩ {z | 0 ≤ z.im}))) :
@@ -267,8 +278,10 @@ theorem _root_.MeasureTheory.AEStronglyMeasurable.twistedReflection {s : Set ℂ
 
 variable {Ω : Opens ℂ}
 
-/-- The integrand `Δφ • a + (∂ₛφ • b + ∂ₜφ • c)` of the weak divergence-form Laplace equation
-`Δa = ∂ₛ b + ∂ₜ c` against the test function `φ`. -/
+/-- The integrand
+$`\Delta\varphi \bullet a + (\partial_s\varphi \bullet b + \partial_t\varphi \bullet c)` of the weak
+divergence-form Laplace equation $`\Delta a = \partial_s b + \partial_t c` against the test function
+{lean}`φ`. -/
 private def lapIntegrand (φ : ℂ → ℝ) (a b c : ℂ → V) (z : ℂ) : V :=
   Δ φ z • a z + (fderiv ℝ φ z 1 • b z + fderiv ℝ φ z I • c z)
 
@@ -283,8 +296,9 @@ private theorem integrable_lapIntegrand (φ : 𝓓(Ω, ℝ)) {a b c : ℂ → V}
     (hc : LocallyIntegrableOn c Ω) : Integrable (lapIntegrand (φ : ℂ → ℝ) a b c) :=
   (φ.integrable_laplacian_smul le_top ha).add (integrable_rhs φ hb hc)
 
-/-- The weak identity `∫ Δφ • a = -∫ (∂ₛφ • b + ∂ₜφ • c)` says that the integrand `lapIntegrand`
-has integral zero. -/
+/-- The weak identity
+$`\int \Delta\varphi \bullet a = -\int (\partial_s\varphi \bullet b + \partial_t\varphi \bullet c)`
+says that the integrand {name}`lapIntegrand` has integral zero. -/
 private theorem integral_eq_neg_iff (φ : 𝓓(Ω, ℝ)) {a b c : ℂ → V}
     (ha : LocallyIntegrableOn a Ω) (hb : LocallyIntegrableOn b Ω)
     (hc : LocallyIntegrableOn c Ω) :
@@ -306,7 +320,7 @@ private theorem setIntegral_eq_neg_iff (φ : 𝓓(Ω, ℝ)) (a b c : ℂ → V) 
   rw [← integral_indicator measurableSet_upper, ← integral_indicator measurableSet_upper,
     indicator_smul, indicator_add, indicator_smul, indicator_smul]
 
-/-- The integral of `lapIntegrand` is additive in the test function. -/
+/-- The integral of {name}`lapIntegrand` is additive in the test function. -/
 private theorem integral_lapIntegrand_add (φ ψ : 𝓓(Ω, ℝ)) {a b c : ℂ → V}
     (ha : LocallyIntegrableOn a Ω) (hb : LocallyIntegrableOn b Ω)
     (hc : LocallyIntegrableOn c Ω) :
@@ -327,7 +341,7 @@ private theorem integral_lapIntegrand_add (φ ψ : 𝓓(Ω, ℝ)) {a b c : ℂ �
   simp only [FunLike.coe_add, Pi.add_apply, add_smul]
   abel
 
-/-- The integral of `lapIntegrand` is additive in the data. -/
+/-- The integral of {name}`lapIntegrand` is additive in the data. -/
 private theorem integral_lapIntegrand_add_data (φ : 𝓓(Ω, ℝ)) {a b c a' b' c' : ℂ → V}
     (ha : LocallyIntegrableOn a Ω) (hb : LocallyIntegrableOn b Ω)
     (hc : LocallyIntegrableOn c Ω) (ha' : LocallyIntegrableOn a' Ω)
@@ -339,9 +353,9 @@ private theorem integral_lapIntegrand_add_data (φ : 𝓓(Ω, ℝ)) {a b c a' b'
   simp only [lapIntegrand, Pi.add_apply, smul_add]
   abel
 
-/-- **The reflection formula.** The weak Laplace integrand of the reflected data against `φ`
-integrates to the half-plane integrand of the data against `φ`, plus that of `R` applied to the
-data against `φ ∘ conj`. -/
+/-- *The reflection formula.* The weak Laplace integrand of the reflected data against {lean}`φ`
+integrates to the half-plane integrand of the data against {lean}`φ`, plus that of {lean}`R` applied
+to the data against {lean}`φ ∘ conj`. -/
 private theorem integral_lapIntegrand_twistedReflection (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (R : V →L[ℝ] V) (φ : 𝓓(Ω, ℝ))
     (hξ : LocallyIntegrableOn ξ ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
@@ -375,8 +389,8 @@ private theorem integral_lapIntegrand_twistedReflection (hΩ : MapsTo (starRingE
   rw [integral_congr_ae (Eventually.of_forall hpt),
     integral_add (integrable_lapIntegrand φ hξ' hf' hg') hJc, integral_comp conjLIE J]
 
-/-- Cut off to the upper half-plane, `u + s R u` is `u⁺ + s R u⁺`, where `u⁺` is the cutoff of
-`u`. -/
+/-- Cut off to the upper half-plane, $`u + s R u` is $`u^+ + s R u^+`, where $`u^+` is the cutoff of
+{lean}`u`. -/
 private theorem indicator_upper_add_smul (R : V →L[ℝ] V) (s : ℝ) (u : ℂ → V) :
     upper.indicator (fun z ↦ u z + s • R (u z)) =
       upper.indicator u + s • fun z ↦ R (upper.indicator u z) := by
@@ -385,9 +399,10 @@ private theorem indicator_upper_add_smul (R : V →L[ℝ] V) (s : ℝ) (u : ℂ 
   ext z
   simp only [Pi.add_apply, Pi.smul_apply, Function.comp_apply]
 
-/-- **The reflection formula for a test function of parity `s`.** If `φ (conj z) = s φ z`, the
-reflected triple satisfies the weak identity against `φ` exactly when `ξ + s Rξ`, `f + s Rf`,
-`g + s Rg` satisfy it against `φ` on the upper half-plane. -/
+/-- *The reflection formula for a test function of parity {lean}`s`.* If
+$`\varphi(\operatorname{conj}(z)) = s(\varphi, z)`, the reflected triple satisfies the weak identity
+against {lean}`φ` exactly when $`\xi + s R\xi`, $`f + s Rf`, $`g + s Rg` satisfy it against
+{lean}`φ` on the upper half-plane. -/
 private theorem integral_lapIntegrand_twistedReflection_eq_zero_iff
     (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (R : V →L[ℝ] V)
     (hξ : LocallyIntegrableOn ξ ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
@@ -428,14 +443,15 @@ private theorem integral_lapIntegrand_twistedReflection_eq_zero_iff
     indicator_upper_add_smul, indicator_upper_add_smul, indicator_upper_add_smul,
     integral_eq_neg_iff φ (hξ'.add hRξ) (hf'.add hRf) (hg'.add hRg)]
 
-/-- **Reflecting the weak divergence-form Laplace equation across the real axis.** Let `Ω` be
-a conjugation-invariant open set, `R` a continuous linear map of `V`, and `ξ`, `f`, `g` locally
-integrable on `Ω` up to the real axis. Reflect `ξ` and `f` by `R` and `g` by `-R`
-(`twistedReflection`). The reflected triple solves `Δξ = ∂ₛ f + ∂ₜ g` weakly on `Ω` if and only
-if, on the upper half-plane, `ξ + Rξ`, `f + Rf`, `g + Rg` satisfy the weak identity against every
-test function even in `t = im z`, and `ξ - Rξ`, `f - Rf`, `g - Rg` satisfy it against every test
-function odd in `t`. For an involution `R` these are the identities for the components
-`(1 ± R) / 2` of the data. -/
+/-- *Reflecting the weak divergence-form Laplace equation across the real axis.* Let {lean}`Ω` be a
+conjugation-invariant open set, {lean}`R` a continuous linear map of {lean}`V`, and {lean}`ξ`,
+{lean}`f`, {lean}`g` locally integrable on {lean}`Ω` up to the real axis. Reflect {lean}`ξ` and
+{lean}`f` by {lean}`R` and {lean}`g` by $`-R` ({name}`twistedReflection`). The reflected triple
+solves $`\Delta\xi = \partial_s f + \partial_t g` weakly on {lean}`Ω` if and only if, on the upper
+half-plane, $`\xi + R\xi`, $`f + Rf`, $`g + Rg` satisfy the weak identity against every test
+function even in $`t = \operatorname{im} z`, and $`\xi - R\xi`, $`f - Rf`, $`g - Rg` satisfy it
+against every test function odd in $`t`. For an involution {lean}`R` these are the identities for
+the components $`(1 \pm R) / 2` of the data. -/
 theorem forall_integral_laplacian_smul_twistedReflection_eq_iff (hΩ : ∀ z ∈ Ω, conj z ∈ Ω)
     (R : V →L[ℝ] V) (hξ : LocallyIntegrableOn ξ ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
     (hf : LocallyIntegrableOn f ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
@@ -483,11 +499,12 @@ theorem forall_integral_laplacian_smul_twistedReflection_eq_iff (hΩ : ∀ z ∈
       rw [two_smul, h2]
     exact (smul_eq_zero.1 h2').resolve_left two_ne_zero
 
-/-- **The doubled weak Laplace equation.** If, on the upper half-plane, `ξ + Rξ`, `f + Rf`,
-`g + Rg` satisfy the weak divergence-form Laplace identity against every test function on `Ω`
-even in `t = im z`, and `ξ - Rξ`, `f - Rf`, `g - Rg` satisfy it against every test function odd in
-`t`, then the reflections of `ξ` and `f` by `R` and of `g` by `-R` solve `Δξ = ∂ₛ f + ∂ₜ g`
-weakly on all of the conjugation-invariant open set `Ω`. -/
+/-- *The doubled weak Laplace equation.* If, on the upper half-plane, $`\xi + R\xi`, $`f + Rf`,
+$`g + Rg` satisfy the weak divergence-form Laplace identity against every test function on {lean}`Ω`
+even in $`t = \operatorname{im} z`, and $`\xi - R\xi`, $`f - Rf`, $`g - Rg` satisfy it against every
+test function odd in $`t`, then the reflections of {lean}`ξ` and {lean}`f` by {lean}`R` and of
+{lean}`g` by $`-R` solve $`\Delta\xi = \partial_s f + \partial_t g` weakly on all of the
+conjugation-invariant open set {lean}`Ω`. -/
 theorem integral_laplacian_smul_twistedReflection_eq (hΩ : ∀ z ∈ Ω, conj z ∈ Ω)
     (R : V →L[ℝ] V) (hξ : LocallyIntegrableOn ξ ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
     (hf : LocallyIntegrableOn f ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
@@ -506,18 +523,20 @@ theorem integral_laplacian_smul_twistedReflection_eq (hΩ : ∀ z ∈ Ω, conj z
         fderiv ℝ (φ : ℂ → ℝ) z I • twistedReflection (-R) g z) :=
   (forall_integral_laplacian_smul_twistedReflection_eq_iff hΩ R hξ hf hg).2 ⟨heven, hodd⟩ φ
 
-/-! ### Checks: the reflection of `z` -/
+/-! ### Checks: the reflection of $`z` -/
 
-/-- Off the real axis, the reflection of `z` twisted by `conj` is `z`. -/
+/-- Off the real axis, the reflection of {lean}`z` twisted by
+{name (full := Filter.Tendsto.conj)}`conj` is {lean}`z`. -/
 theorem twistedReflection_conjCLE_id (hz : z.im ≠ 0) :
     twistedReflection (conjCLE : ℂ →L[ℝ] ℂ) id z = z := by
   rcases hz.lt_or_gt with hz | hz
   · simp [hz]
   · simp [hz]
 
-/-- **Check: the reflection by `conj` of the real-boundary solution `z` solves the doubled
-equation.** With `f = g = 0`, the reflection of `z` by `R = conj` is `z` off the real axis, and
-`z` is harmonic, so `∫ Δφ • ξ = 0` for every test function `φ` on `Ω`. -/
+/-- *Check: the reflection by {name (full := Filter.Tendsto.conj)}`conj` of the real-boundary
+solution $`z` solves the doubled equation.* With $`f = g = 0`, the reflection of $`z` by
+$`R = \operatorname{conj}` is $`z` off the real axis, and $`z` is harmonic, so
+$`\int \Delta\varphi \bullet \xi = 0` for every test function {lean}`φ` on {lean}`Ω`. -/
 theorem integral_laplacian_smul_twistedReflection_conjCLE_id_eq_zero (φ : 𝓓(Ω, ℝ)) :
     ∫ z, Δ (φ : ℂ → ℝ) z • twistedReflection (conjCLE : ℂ →L[ℝ] ℂ) id z = 0 := by
   have hae : (fun z ↦ Δ (φ : ℂ → ℝ) z • twistedReflection (conjCLE : ℂ →L[ℝ] ℂ) id z) =ᵐ[volume]
@@ -528,11 +547,11 @@ theorem integral_laplacian_smul_twistedReflection_conjCLE_id_eq_zero (φ : 𝓓(
   have hh : HarmonicOnNhd (id : ℂ → ℂ) Ω := fun x _ ↦ (contDiffAt_id (𝕜 := ℂ)).harmonicAt
   exact (hh.weaklyHarmonicOn (μ := volume)).integral_laplacian_smul_eq_zero φ
 
-/-- **Check: the even reflection `s + i |t|` does not solve the doubled equation.** With
-`f = g = 0` and `R = id`, the reflection of `z` agrees almost everywhere with the even reflection
-`evenReflection id`, that is `s + i |t|`, which is not weakly harmonic on `ℂ`: a weakly harmonic
-function agrees almost everywhere with a harmonic one, and the continuous function `s + i |t|`
-would then be smooth, while `|t|` is not differentiable at `0`. -/
+/-- *Check: the even reflection $`s + i|t|` does not solve the doubled equation.* With $`f = g = 0`
+and $`R = \operatorname{id}`, the reflection of $`z` agrees almost everywhere with the even
+reflection {lean}`evenReflection id`, that is $`s + i|t|`, which is not weakly harmonic on
+$`\mathbb{C}`: a weakly harmonic function agrees almost everywhere with a harmonic one, and the
+continuous function $`s + i|t|` would then be smooth, while $`|t|` is not differentiable at $`0`. -/
 theorem exists_integral_laplacian_smul_twistedReflection_id_ne_zero :
     ∃ φ : 𝓓((⊤ : Opens ℂ), ℝ),
       ∫ z, Δ (φ : ℂ → ℝ) z • twistedReflection (ContinuousLinearMap.id ℝ ℂ) id z ≠ 0 := by

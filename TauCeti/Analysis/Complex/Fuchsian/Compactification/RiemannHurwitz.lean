@@ -8,37 +8,42 @@ module
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Divisor
 public import TauCeti.Analysis.Complex.Fuchsian.Elliptic.Finite
 public import TauCeti.Analysis.Complex.RiemannSurface.Branch.EulerCharacteristic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riemann--Hurwitz formula for finite-index maps of Fuchsian quotients
 
-For a discrete `Δ ≤ Γ` in `PSL(2, ℝ)` of finite index with compactified quotient `X(Δ)` compact,
-`X(Γ)` is also compact and the map `X(Δ) → X(Γ)` is a finite holomorphic map of degree `[Γ : Δ]`
-ramified only over elliptic orbits and cusps of `Γ`. Applying the unconditional topological
-branched-cover formula
-`FiniteHolomorphicMap.eulerChar_eq_degree_mul_eulerChar_sub_ramificationDegree` gives the
-Riemann--Hurwitz formula for Fuchsian groups in Euler-characteristic form,
+For a discrete $`\Delta \le \Gamma` in $`\operatorname{PSL}(2, \mathbb{R})` of finite index with
+compactified quotient $`X(\Delta)` compact, $`X(\Gamma)` is also compact and the map
+$`X(\Delta) \to X(\Gamma)` is a finite holomorphic map of degree $`[\Gamma : \Delta]` ramified only
+over elliptic orbits and cusps of $`\Gamma`. Applying the unconditional topological branched-cover
+formula
+{name (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.eulerChar_eq_degree_mul_eulerChar_sub_ramificationDegree)}`FiniteHolomorphicMap.eulerChar_eq_degree_mul_eulerChar_sub_ramificationDegree`
+gives the Riemann--Hurwitz formula for Fuchsian groups in Euler-characteristic form,
 
-`χ(X(Δ)) = [Γ : Δ] · χ(X(Γ)) - ∑_{interior} (e - 1) - ∑_{cusps} (e - 1)`,
+$`\chi(X(\Delta)) = [\Gamma : \Delta] \cdot \chi(X(\Gamma)) - \sum_{\text{interior}} (e - 1) - \sum_{\text{cusps}} (e - 1)`,
 
-where `e` is the index of the elliptic stabilizer of `Δ` in that of `Γ` at an interior orbit and
-the index of the boundary stabilizers at a cusp. Euler characteristics are the finite-CW Euler
-characteristics `TauCeti.eulerChar`.
+where $`e` is the index of the elliptic stabilizer of $`\Delta` in that of $`\Gamma` at an interior
+orbit and the index of the boundary stabilizers at a cusp. Euler characteristics are the finite-CW
+Euler characteristics {name}`TauCeti.eulerChar`.
 
 ## Main results
 
-* `TauCeti.Fuchsian.branchValues_subset_ellipticOrbits_union_cusps`: a finite-index map of
+* {forward}`TauCeti.Fuchsian.branchValues_subset_ellipticOrbits_union_cusps`: a finite-index map of
   compactified quotients branches only over elliptic orbits and cusps.
-* `TauCeti.Fuchsian.eulerChar_compactifiedQuotient_eq_index_mul_sub_ramificationDegree`: the
-  Riemann--Hurwitz formula `χ(X(Δ)) = [Γ : Δ] · χ(X(Γ)) - R`, with `R` the ramification degree.
-* `TauCeti.Fuchsian.eulerChar_compactifiedQuotient_eq_index_mul_sub_interior_sub_cusps`: the
-  same, with `R` split into elliptic stabilizer indices and cusp stabilizer indices.
+* {forward}`TauCeti.Fuchsian.eulerChar_compactifiedQuotient_eq_index_mul_sub_ramificationDegree`:
+  the Riemann--Hurwitz formula $`\chi(X(\Delta)) = [\Gamma : \Delta] \cdot \chi(X(\Gamma)) - R`,
+  with $`R` the ramification degree.
+* {forward}`TauCeti.Fuchsian.eulerChar_compactifiedQuotient_eq_index_mul_sub_interior_sub_cusps`:
+  the same, with $`R` split into elliptic stabilizer indices and cusp stabilizer indices.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
-  Mathematics 228, Springer, 2005, §3.1 (the genus of `X(Γ)` from Riemann--Hurwitz).
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer,
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
+  Mathematics 228, Springer, 2005, §3.1 (the genus of $`X(\Gamma)` from Riemann--Hurwitz).
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer,
   1981, §17 (the topological Riemann--Hurwitz formula).
 -/
 
@@ -54,8 +59,8 @@ variable {Δ Γ : Subgroup PSL(2, ℝ)} [DiscreteTopology Γ]
 
 variable (h : Δ ≤ Γ) [Δ.IsFiniteRelIndex Γ]
 
-/-- **A finite-index map of compactified Fuchsian quotients branches only over elliptic orbits
-and cusps.** Over an orbit of points with trivial stabilizer in `Γ`, every elliptic stabilizer
+/-- *A finite-index map of compactified Fuchsian quotients branches only over elliptic orbits
+and cusps.* Over an orbit of points with trivial stabilizer in {lean}`Γ`, every elliptic stabilizer
 index is one. -/
 theorem branchValues_subset_ellipticOrbits_union_cusps :
     letI : DiscreteTopology Δ := DiscreteTopology.of_subset ‹DiscreteTopology Γ› h
@@ -84,9 +89,11 @@ variable [hcompact : letI : DiscreteTopology Δ := DiscreteTopology.of_subset �
   CompactSpace Δ.CompactifiedQuotient]
 
 include hcompact in
-/-- **The Riemann--Hurwitz formula for Fuchsian groups.** Let `Δ ≤ Γ` be discrete subgroups of
-`PSL(2, ℝ)` of finite index, with `X(Δ)` compact. Then `X(Γ)` is compact as well and
-`χ(X(Δ)) = [Γ : Δ] · χ(X(Γ)) - R`, where `R` is the ramification degree of `X(Δ) → X(Γ)`. -/
+/-- *The Riemann--Hurwitz formula for Fuchsian groups.* Let $`\Delta \le \Gamma` be discrete
+subgroups of $`\operatorname{PSL}(2, \mathbb{R})` of finite index, with $`X(\Delta)` compact. Then
+$`X(\Gamma)` is compact as well and
+$`\chi(X(\Delta)) = [\Gamma : \Delta] \cdot \chi(X(\Gamma)) - R`, where $`R` is the ramification
+degree of $`X(\Delta) \to X(\Gamma)`. -/
 theorem eulerChar_compactifiedQuotient_eq_index_mul_sub_ramificationDegree :
     letI : DiscreteTopology Δ := DiscreteTopology.of_subset ‹DiscreteTopology Γ› h
     haveI := compactSpace_compactifiedQuotient_of_le h
@@ -100,14 +107,14 @@ theorem eulerChar_compactifiedQuotient_eq_index_mul_sub_ramificationDegree :
   rwa [coe_compactifiedQuotientFiniteHolomorphicMap, degree_compactifiedQuotientMap] at hR
 
 include hcompact in
-/-- **The Riemann--Hurwitz formula for Fuchsian groups, with explicit ramification.** Under the
+/-- *The Riemann--Hurwitz formula for Fuchsian groups, with explicit ramification.* Under the
 hypotheses of
-`TauCeti.Fuchsian.eulerChar_compactifiedQuotient_eq_index_mul_sub_ramificationDegree`,
-`χ(X(Δ)) = [Γ : Δ] · χ(X(Γ)) - ∑_q (e_q - 1) - ∑_C (e_C - 1)`. Here `q` runs over the orbits of
-`Δ` on `ℍ`, with `e_q` the index of the stabilizer in `Δ` of a representative in its stabilizer
-in `Γ`, and `C` runs over the cusp orbits of `Δ`, with `e_C` the index of the boundary
-stabilizers at a representative cusp. Both sums have finite support, and the formula holds for
-any choice of representatives. -/
+{name}`TauCeti.Fuchsian.eulerChar_compactifiedQuotient_eq_index_mul_sub_ramificationDegree`,
+$`\chi(X(\Delta)) = [\Gamma : \Delta] \cdot \chi(X(\Gamma)) - \sum_q (e_q - 1) - \sum_C (e_C - 1)`.
+Here $`q` runs over the orbits of {lean}`Δ` on $`\mathbb{H}`, with $`e_q` the index of the
+stabilizer in {lean}`Δ` of a representative in its stabilizer in {lean}`Γ`, and $`C` runs over the
+cusp orbits of {lean}`Δ`, with $`e_C` the index of the boundary stabilizers at a representative
+cusp. Both sums have finite support, and the formula holds for any choice of representatives. -/
 theorem eulerChar_compactifiedQuotient_eq_index_mul_sub_interior_sub_cusps
     (z : orbitRel.Quotient Δ ℍ → ℍ) (hz : ∀ q, Quotient.mk'' (z q) = q)
     (c : Δ.CuspOrbit → Δ.cuspPoints) (hc : ∀ C, Δ.cuspOrbitMk (c C) = C) :

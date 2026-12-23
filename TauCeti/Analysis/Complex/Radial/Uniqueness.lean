@@ -12,17 +12,20 @@ import TauCeti.Analysis.Complex.IsolatedZero
 import TauCeti.Analysis.Complex.JensenFormula
 import TauCeti.Analysis.SpecialFunctions.Integrability.PosLog
 import TauCeti.Topology.MetricSpace.Pseudo.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial limits determine a holomorphic function: the F. and M. Riesz uniqueness theorem
 
-A bounded holomorphic function on a disc whose radial limits equal `a` on a set of angles of
-positive measure is the constant `a`. More generally it suffices that the circle averages of
-`log⁺ ‖f‖` stay bounded on circles whose radii accumulate at the radius of the disc, as they do
-for the functions of bounded characteristic (the Nevanlinna class); for a nonzero such function
-the set of angles at which its radial limit is `0` is null. Radial limits are taken along
-`r ↦ circleMap c r θ` as `r` increases to the radius `R`, and the set of angles is an arbitrary
-subset of `ℝ` of positive outer measure.
+A bounded holomorphic function on a disc whose radial limits equal $`a` on a set of angles of
+positive measure is the constant $`a`. More generally it suffices that the circle averages of
+$`\log^+ \|f\|` stay bounded on circles whose radii accumulate at the radius of the disc, as they do
+for the functions of bounded characteristic (the Nevanlinna class); for a nonzero such function the
+set of angles at which its radial limit is $`0` is null. Radial limits are taken along
+{forward_lean (ns := TauCeti)}`fun r ↦ circleMap c r θ` as $`r` increases to the radius $`R`, and
+the set of angles is an arbitrary subset of $`\mathbb{R}` of positive outer measure.
 
 This is not a consequence of the identity principle: the boundary values say nothing about an
 accumulation point of zeros inside the open disc. In the boundary theory of conformal maps it is
@@ -32,36 +35,37 @@ boundary point along almost every radius ending in an arc of the circle.
 
 ## Main results
 
-* `TauCeti.eqOn_zero_ball_of_tendsto_circleMap_of_circleAverage_posLog_le` — the sequential form:
-  a function holomorphic on the disc whose circle averages of `log⁺ ‖f‖` are bounded on a sequence
-  of circles with radii in `[s, R)`, and whose values on these circles tend to `0` at every angle
-  of a set of positive measure, vanishes on the disc.
-* `TauCeti.eqOn_zero_ball_of_tendsto_circleMap_of_frequently_circleAverage_posLog_le` — a function
-  holomorphic on the disc whose circle averages of `log⁺ ‖f‖` are bounded on circles with radii
-  accumulating at `R`, and whose radial limit is `0` on a set of angles of positive measure,
-  vanishes on the disc.
-* `TauCeti.eqOn_const_ball_of_tendsto_circleMap_of_frequently_circleAverage_posLog_le` — a function
-  holomorphic on the disc whose circle averages of `log⁺ ‖f‖` are bounded on circles with radii
-  accumulating at `R`, and whose radial limit is `a` on a set of angles of positive measure, is the
-  constant `a`.
-* `TauCeti.eqOn_const_ball_of_tendsto_circleMap` — a bounded holomorphic function with radial limit
-  `a` on a set of angles of positive measure is the constant `a`.
+* {forward}`TauCeti.eqOn_zero_ball_of_tendsto_circleMap_of_circleAverage_posLog_le` — the sequential
+  form: a function holomorphic on the disc whose circle averages of $`\log^+ \|f\|` are bounded on a
+  sequence of circles with radii in $`[s, R)`, and whose values on these circles tend to $`0` at
+  every angle of a set of positive measure, vanishes on the disc.
+* {forward}`TauCeti.eqOn_zero_ball_of_tendsto_circleMap_of_frequently_circleAverage_posLog_le` — a
+  function holomorphic on the disc whose circle averages of $`\log^+ \|f\|` are bounded on circles
+  with radii accumulating at $`R`, and whose radial limit is $`0` on a set of angles of positive
+  measure, vanishes on the disc.
+* {forward}`TauCeti.eqOn_const_ball_of_tendsto_circleMap_of_frequently_circleAverage_posLog_le` — a
+  function holomorphic on the disc whose circle averages of $`\log^+ \|f\|` are bounded on circles
+  with radii accumulating at $`R`, and whose radial limit is $`a` on a set of angles of positive
+  measure, is the constant $`a`.
+* {forward}`TauCeti.eqOn_const_ball_of_tendsto_circleMap` — a bounded holomorphic function with
+  radial limit $`a` on a set of angles of positive measure is the constant $`a`.
 
 ## Implementation notes
 
-Suppose `f` does not vanish identically. Jensen's formula bounds the circle averages of `log ‖f‖`
-from below on circles near the boundary (`AnalyticOnNhd.exists_forall_le_circleAverage_log_norm`
-in `TauCeti.Analysis.Complex.JensenFormula`), and `log⁺ ‖f‖⁻¹ = log⁺ ‖f‖ - log ‖f‖`, so the
-averages of `log⁺ ‖f‖⁻¹` stay bounded along a sequence of radii tending to `R`. On the angles with
-radial limit `0`, which up to the countably many zeros of `f` on those circles form a set of
-positive measure in one period, `log⁺ ‖f‖⁻¹` tends to `∞`, and Fatou's lemma makes the averages
-unbounded.
+Suppose $`f` does not vanish identically. Jensen's formula bounds the circle averages of
+$`\log \|f\|` from below on circles near the boundary
+({name}`AnalyticOnNhd.exists_forall_le_circleAverage_log_norm` in
+{module}`TauCeti.Analysis.Complex.JensenFormula`), and
+$`\log^+ \|f\|^{-1} = \log^+ \|f\| - \log \|f\|`, so the averages of $`\log^+ \|f\|^{-1}` stay
+bounded along a sequence of radii tending to $`R`. On the angles with radial limit $`0`, which up to
+the countably many zeros of $`f` on those circles form a set of positive measure in one period,
+$`\log^+ \|f\|^{-1}` tends to $`\infty`, and Fatou's lemma makes the averages unbounded.
 
 ## References
 
-* F. Riesz and M. Riesz, *Über die Randwerte einer analytischen Funktion*, Quatrième Congrès des
+* F. Riesz and M. Riesz, _Über die Randwerte einer analytischen Funktion_, Quatrième Congrès des
   Mathématiciens Scandinaves, Stockholm (1916), 27–44.
-* P. L. Duren, *Theory of Hᵖ Spaces*, Chapter 2.
+* P. L. Duren, _Theory of Hᵖ Spaces_, Chapter 2.
 -/
 
 public section
@@ -74,8 +78,9 @@ variable {f : ℂ → ℂ} {c : ℂ} {r R : ℝ}
 
 namespace TauCeti
 
-/-- The angles at which `f` tends to a given value along the circles of radii `ρ n` form a
-`2π`-periodic set, so if they have positive measure then so do those in one period `(0, 2π]`. -/
+/-- The angles at which {lean}`f` tends to a given value along the circles of radii $`\rho n` form a
+$`2\pi`-periodic set, so if they have positive measure then so do those in one period $`(0, 2\pi]`.
+-/
 private lemma volume_setOf_tendsto_circleMap_inter_Ioc_ne_zero {ρ : ℕ → ℝ} {a : ℂ} {E : Set ℝ}
     (hE : volume E ≠ 0) (hlim : ∀ θ ∈ E, Tendsto (fun n ↦ f (circleMap c (ρ n) θ)) atTop (𝓝 a)) :
     volume ({θ | Tendsto (fun n ↦ f (circleMap c (ρ n) θ)) atTop (𝓝 a)} ∩ Ioc 0 (2 * π)) ≠ 0 := by
@@ -91,13 +96,14 @@ private lemma volume_setOf_tendsto_circleMap_inter_Ioc_ne_zero {ρ : ℕ → ℝ
     exact (periodic_circleMap c r).zsmul k |>.sub_eq θ
   simp [Set.mem_vadd_set_iff_neg_vadd_mem, AddSubgroup.vadd_def, hθ]
 
-/-- **F. and M. Riesz uniqueness theorem, sequential form.** Let `f` be holomorphic on the disc
-`ball c R`, and let `ρ n ∈ [s, R)` be radii, with `s > 0`, on whose circles about `c` the averages
-of `log⁺ ‖f‖` are at most `C`. If `f (circleMap c (ρ n) θ)` tends to `0` for every angle `θ` of a
-set `E` of positive measure, then `f` vanishes on the disc.
+/-- *F. and M. Riesz uniqueness theorem, sequential form.* Let {lean}`f` be holomorphic on the disc
+{lean}`ball c R`, and let $`\rho n \in [s, R)` be radii, with $`s > 0`, on whose circles about
+{lean}`c` the averages of $`\log^+ \|f\|` are at most {lean}`C`. If
+$`f(\operatorname{circleMap}(c, \rho(n), \theta))` tends to $`0` for every angle $`\theta` of a set
+{lean}`E` of positive measure, then {lean}`f` vanishes on the disc.
 
 The radii need not converge. This form applies to boundary values that are only reached along a
-sequence of circles almost everywhere, as for limits in `L²` of the circle restrictions. -/
+sequence of circles almost everywhere, as for limits in $`L^2` of the circle restrictions. -/
 theorem eqOn_zero_ball_of_tendsto_circleMap_of_circleAverage_posLog_le
     {ρ : ℕ → ℝ} {s C : ℝ} {E : Set ℝ} (hf : DifferentiableOn ℂ f (ball c R)) (hs : 0 < s)
     (hρ : ∀ n, ρ n ∈ Ico s R) (hC : ∀ n, circleAverage (fun z ↦ log⁺ ‖f z‖) c (ρ n) ≤ C)
@@ -130,14 +136,15 @@ theorem eqOn_zero_ball_of_tendsto_circleMap_of_circleAverage_posLog_le
       |>.circleAverage_posLog_inv_norm]
     linarith [hC n, hL (ρ n) (hρ n)]
 
-/-- **F. and M. Riesz uniqueness theorem.** Let `f` be holomorphic on the disc `ball c R`, with
-circle averages of `log⁺ ‖f‖` at most `C` on circles about `c` whose radii accumulate at `R` from
-below. If the radial limit of `f` is `0` at every angle of a set `E` of positive measure, then `f`
-vanishes on the disc.
+/-- *F. and M. Riesz uniqueness theorem.* Let {lean}`f` be holomorphic on the disc {lean}`ball c R`,
+with circle averages of $`\log^+ \|f\|` at most {lean}`C` on circles about {lean}`c` whose radii
+accumulate at {lean}`R` from below. If the radial limit of {lean}`f` is $`0` at every angle of a set
+{lean}`E` of positive measure, then {lean}`f` vanishes on the disc.
 
 The bound holds for every function of bounded characteristic, in particular for every bounded
-function (`TauCeti.eqOn_const_ball_of_tendsto_circleMap`). The radial limit at the angle `θ` is
-taken along `r ↦ circleMap c r θ` as `r` increases to `R`. -/
+function ({forward}`TauCeti.eqOn_const_ball_of_tendsto_circleMap`). The radial limit at the angle
+$`\theta` is taken along {forward_lean (ns := TauCeti)}`fun r ↦ circleMap c r θ` as $`r` increases
+to {lean}`R`. -/
 theorem eqOn_zero_ball_of_tendsto_circleMap_of_frequently_circleAverage_posLog_le
     {C : ℝ} {E : Set ℝ} (hf : DifferentiableOn ℂ f (ball c R))
     (hC : ∃ᶠ r in 𝓝[<] R, circleAverage (fun z ↦ log⁺ ‖f z‖) c r ≤ C)
@@ -153,11 +160,12 @@ theorem eqOn_zero_ball_of_tendsto_circleMap_of_frequently_circleAverage_posLog_l
     (fun n ↦ ⟨(hρ n).2.1.le, (hρ n).2.2⟩) (fun n ↦ (hρ n).1) hE
     fun θ hθ ↦ (hlim θ hθ).comp hρlim
 
-/-- **F. and M. Riesz uniqueness theorem, for an arbitrary limit.** Let `f` be holomorphic on the
-disc `ball c R`, with circle averages of `log⁺ ‖f‖` at most `C` on circles about `c` whose radii
-accumulate at `R` from below. If the radial limit of `f` is `a` at every angle of a set `E` of
-positive measure, then `f` is the constant `a` on the disc. The radial limit at the angle `θ` is
-taken along `r ↦ circleMap c r θ` as `r` increases to `R`. -/
+/-- *F. and M. Riesz uniqueness theorem, for an arbitrary limit.* Let {lean}`f` be holomorphic on
+the disc {lean}`ball c R`, with circle averages of $`\log^+ \|f\|` at most {lean}`C` on circles
+about {lean}`c` whose radii accumulate at {lean}`R` from below. If the radial limit of {lean}`f` is
+{lean}`a` at every angle of a set {lean}`E` of positive measure, then {lean}`f` is the constant
+{lean}`a` on the disc. The radial limit at the angle $`\theta` is taken along
+{forward_lean (ns := TauCeti)}`fun r ↦ circleMap c r θ` as $`r` increases to {lean}`R`. -/
 theorem eqOn_const_ball_of_tendsto_circleMap_of_frequently_circleAverage_posLog_le
     {a : ℂ} {C : ℝ} {E : Set ℝ} (hf : DifferentiableOn ℂ f (ball c R))
     (hC : ∃ᶠ r in 𝓝[<] R, circleAverage (fun z ↦ log⁺ ‖f z‖) c r ≤ C)
@@ -177,10 +185,10 @@ theorem eqOn_const_ball_of_tendsto_circleMap_of_frequently_circleAverage_posLog_
   exact sub_eq_zero.1 <| eqOn_zero_ball_of_tendsto_circleMap_of_frequently_circleAverage_posLog_le
     hg hC' hE (fun θ hθ ↦ by simpa using (hlim θ hθ).sub_const a) hz
 
-/-- **F. and M. Riesz uniqueness theorem, bounded form.** A bounded holomorphic function on the
-disc `ball c R` whose radial limit is `a` at every angle of a set of positive measure is the
-constant `a`. The radial limit at the angle `θ` is taken along `r ↦ circleMap c r θ` as `r`
-increases to `R`. -/
+/-- *F. and M. Riesz uniqueness theorem, bounded form.* A bounded holomorphic function on the disc
+{lean}`ball c R` whose radial limit is {lean}`a` at every angle of a set of positive measure is the
+constant {lean}`a`. The radial limit at the angle $`\theta` is taken along
+{forward_lean (ns := TauCeti)}`fun r ↦ circleMap c r θ` as $`r` increases to {lean}`R`. -/
 theorem eqOn_const_ball_of_tendsto_circleMap {a : ℂ} {M : ℝ} {E : Set ℝ}
     (hf : DifferentiableOn ℂ f (ball c R)) (hM : ∀ z ∈ ball c R, ‖f z‖ ≤ M)
     (hE : volume E ≠ 0)

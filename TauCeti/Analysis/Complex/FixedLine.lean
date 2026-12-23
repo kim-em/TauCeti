@@ -6,16 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed lines of twisted complex conjugation
 
-For `‖r‖ = 1`, the map `v ↦ r * r * conj v` is the reflection of `ℂ` in the real line through
-`r`, so its fixed points are the real multiples of `r`
-(`TauCeti.eq_mul_mul_conj_iff_exists_mul_ofReal`). On the unit circle the equation
-`v = w ^ k * conj v` therefore says that `v` lies on the real line through the complex power
-`w ^ (k / 2)` (`TauCeti.eq_zpow_mul_conj_iff_exists_cpow_mul_ofReal`). This is the rotating
-real boundary condition of the Riemann–Hilbert problem on the disc, stated without square roots.
+For $`\|r\| = 1`, the map $`v \mapsto r \cdot r \cdot \operatorname{conj}(v)` is the reflection of
+$`\mathbb{C}` in the real line through $`r`, so its fixed points are the real multiples of $`r`
+({forward}`TauCeti.eq_mul_mul_conj_iff_exists_mul_ofReal`). On the unit circle the equation
+$`v = w^k \cdot \operatorname{conj}(v)` therefore says that $`v` lies on the real line through the
+complex power $`w^{k / 2}` ({forward}`TauCeti.eq_zpow_mul_conj_iff_exists_cpow_mul_ofReal`). This is
+the rotating real boundary condition of the Riemann–Hilbert problem on the disc, stated without
+square roots.
 -/
 
 public section
@@ -25,8 +29,8 @@ namespace TauCeti
 open Complex
 open scoped ComplexConjugate
 
-/-- For `‖r‖ = 1`, the fixed vectors of conjugation followed by multiplication by `r * r` form
-the real line through `r`. -/
+/-- For $`\|r\| = 1`, the fixed vectors of conjugation followed by multiplication by $`r \cdot r`
+form the real line through {lean}`r`. -/
 theorem eq_mul_mul_conj_iff_exists_mul_ofReal {r v : ℂ} (hr : ‖r‖ = 1) :
     v = r * r * conj v ↔ ∃ a : ℝ, v = r * (a : ℂ) := by
   have hr₀ : r ≠ 0 := norm_ne_zero_iff.1 (hr.trans_ne one_ne_zero)
@@ -44,7 +48,7 @@ theorem eq_mul_mul_conj_iff_exists_mul_ofReal {r v : ℂ} (hr : ‖r‖ = 1) :
     field_simp
 
 /-- On the unit circle, the fixed vectors of conjugation followed by multiplication by
-`w ^ k` form the real line through the complex power `w ^ (k / 2)`. -/
+$`w^k` form the real line through the complex power $`w^{k / 2}`. -/
 theorem eq_zpow_mul_conj_iff_exists_cpow_mul_ofReal {w v : ℂ}
     (hw : ‖w‖ = 1) (k : ℤ) :
     v = w ^ k * conj v ↔ ∃ a : ℝ, v = w ^ ((k : ℂ) / 2) * (a : ℂ) := by

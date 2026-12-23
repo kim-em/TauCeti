@@ -12,26 +12,28 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex.ProductTaylor
 import TauCeti.Analysis.Normed.Field.AtInfinity
 
+set_option doc.verso true
+
 /-!
 # Complex asymptotics of the Schwarz--Christoffel integrand at infinity
 
-Writing `S = ∑ i, e i`, the integrand has the expansion
+Writing $`S = \sum_i e(i)`, the integrand has the expansion
 
-`schwarzChristoffelIntegrand a e z / z ^ S = 1 - (∑ i, e i * a i) / z + o(1 / z)`
+$`\operatorname{schwarzChristoffelIntegrand}(a, e, z) / z^S = 1 - \left(\sum_i e(i) a(i)\right) / z + o(1 / z)`
 
-as `z` tends to infinity through the whole upper half-plane. In particular, the normalized
-integrand tends to one, with error `O(1 / z)`. These estimates retain the complex phase, even
+as $`z` tends to infinity through the whole upper half-plane. In particular, the normalized
+integrand tends to one, with error $`O(1 / z)`. These estimates retain the complex phase, even
 for approaches arbitrarily close to the negative real axis. They provide derivative estimates
 for the power-law growth of the primitive and for properness of unbounded polygonal maps.
 
-The normalization equals `∏ i, (1 - a i / z) ^ e i` on the upper half-plane. This product is
-holomorphic as a function of `1 / z` near zero; its value and derivative there give the two
+The normalization equals $`\prod_i (1 - a(i) / z)^{e(i)}` on the upper half-plane. This product is
+holomorphic as a function of $`1 / z` near zero; its value and derivative there give the two
 terms. No ordering, distinctness, integrability, or sign conditions on the data are needed.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section
@@ -60,7 +62,7 @@ theorem schwarzChristoffelIntegrand_div_cpow_eq_prod (a e : ι → ℝ) {z : ℂ
   congr 1
   field_simp
 
-/-- **First correction at infinity.** The coefficient of `1 / z` in the normalized
+/-- *First correction at infinity.* The coefficient of $`1 / z` in the normalized
 Schwarz--Christoffel integrand is the negative weighted sum of the real prevertices. The limit
 holds uniformly over all directions in the upper half-plane. -/
 theorem tendsto_mul_schwarzChristoffelIntegrand_div_cpow_sub_one_atInfinity (a e : ι → ℝ) :
@@ -77,8 +79,8 @@ theorem tendsto_mul_schwarzChristoffelIntegrand_div_cpow_sub_one_atInfinity (a e
   rw [schwarzChristoffelIntegrand_div_cpow_eq_prod a e hz]
   simp only [Function.comp_apply, inv_inv]
 
-/-- **Complex leading term at infinity.** The Schwarz--Christoffel integrand divided by
-`z ^ (∑ i, e i)` tends to one through the entire upper half-plane. -/
+/-- *Complex leading term at infinity.* The Schwarz--Christoffel integrand divided by
+$`z` raised to the power {lean}`∑ i, e i` tends to one through the entire upper half-plane. -/
 theorem tendsto_schwarzChristoffelIntegrand_div_cpow_atInfinity (a e : ι → ℝ) :
     Tendsto (fun z : ℂ => schwarzChristoffelIntegrand a e z / z ^ ((∑ i, e i : ℝ) : ℂ))
       (cobounded ℂ ⊓ 𝓟 upperHalfPlaneSet) (𝓝 1) := by
@@ -87,7 +89,7 @@ theorem tendsto_schwarzChristoffelIntegrand_div_cpow_atInfinity (a e : ι → �
   simpa only [sub_add_cancel, zero_add] using h.add (tendsto_const_nhds (x := (1 : ℂ)))
 
 /-- The relative error of the leading power of the Schwarz--Christoffel integrand is
-`O(1 / z)` throughout the upper half-plane at infinity. -/
+$`O(1 / z)` throughout the upper half-plane at infinity. -/
 theorem isBigO_schwarzChristoffelIntegrand_div_cpow_sub_one_atInfinity (a e : ι → ℝ) :
     (fun z : ℂ => schwarzChristoffelIntegrand a e z / z ^ ((∑ i, e i : ℝ) : ℂ) - 1)
       =O[cobounded ℂ ⊓ 𝓟 upperHalfPlaneSet] (fun z : ℂ => z⁻¹) := by
@@ -100,7 +102,7 @@ theorem isBigO_schwarzChristoffelIntegrand_div_cpow_sub_one_atInfinity (a e : ι
     simp [div_inv_eq_mul, mul_comm]
 
 /-- Outside a large semicircle enclosing every finite prevertex, the integrand is uniformly
-close to `y ^ S` relative to `‖y‖ ^ S`, where `S` is the total turning exponent. -/
+close to $`y^S` relative to $`\|y\|^S`, where $`S` is the total turning exponent. -/
 theorem exists_radius_norm_schwarzChristoffelIntegrand_sub_le (a e : ι → ℝ) {η : ℝ}
     (hη : 0 < η) :
     ∃ R : ℝ, 0 < R ∧ (∀ i, |a i| < R) ∧ ∀ y ∈ upperHalfPlaneSet, R ≤ ‖y‖ →

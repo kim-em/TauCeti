@@ -8,16 +8,19 @@ module
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Asymptotic
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Boundary
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corner asymptotics of the Schwarz--Christoffel map
 
-At a real boundary point `p` carrying total exponent `t > -1`, the Schwarz--Christoffel integrand is
-asymptotic to `C * (z - p) ^ t`, where `C` is the nonzero prevertex coefficient.  This file
+At a real boundary point $`p` carrying total exponent $`t > -1`, the Schwarz--Christoffel integrand
+is asymptotic to $`C \cdot (z - p)^t`, where $`C` is the nonzero prevertex coefficient. This file
 integrates that derivative asymptotic and identifies the first-order power law of the normalized
 primitive:
 
-`F z - F p ~ (C / (t + 1)) * (z - p) ^ (t + 1)`.
+$`F(z) - F(p) \sim \frac{C}{t + 1} \cdot (z - p)^{t + 1}`.
 
 The limit is taken through the whole upper half-plane.  In particular, it records both the
 vanishing order at the corner and its leading direction, information needed to identify the
@@ -25,15 +28,15 @@ boundary chain of a Schwarz--Christoffel map with a polygon.
 
 ## Main result
 
-* `TauCeti.tendsto_schwarzChristoffelPrimitive_sub_boundary_div_cpow` -- the normalized primitive
-  has the expected leading power at an integrable real boundary point.
-* `TauCeti.tendsto_schwarzChristoffelPrimitive_sub_vertex_div_cpow` -- the corresponding indexed
-  prevertex form.
+* {forward}`TauCeti.tendsto_schwarzChristoffelPrimitive_sub_boundary_div_cpow` -- the normalized
+  primitive has the expected leading power at an integrable real boundary point.
+* {forward}`TauCeti.tendsto_schwarzChristoffelPrimitive_sub_vertex_div_cpow` -- the corresponding
+  indexed prevertex form.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -154,8 +157,9 @@ private theorem tendsto_schwarzChristoffelCornerRemainder_deriv_div_cpow
     field_simp
   simpa only [sub_self] using h.congr' heq.symm
 
-/-- For a point `z` of `ball p ρ ∩ upperHalfPlaneSet`, the points `p + t * (z - p)` with
-`0 < t ≤ 1` of the radial segment from `p` (the endpoint `p` excluded) lie in that set. -/
+/-- For a point {lean}`z` of {lean}`Metric.ball (p : ℂ) ρ ∩ upperHalfPlaneSet`, the points
+$`p + t \cdot (z - p)` with $`0 < t \le 1` of the radial segment from {lean}`p` (the endpoint
+{lean}`p` excluded) lie in that set. -/
 private theorem radial_mem_ball_inter_upperHalfPlaneSet {p ρ : ℝ} {z : ℂ}
     (hz : z ∈ Metric.ball (p : ℂ) ρ ∩ upperHalfPlaneSet) {t : ℝ} (ht0 : 0 < t) (ht1 : t ≤ 1) :
     (p : ℂ) + (t : ℂ) * (z - (p : ℂ)) ∈ Metric.ball (p : ℂ) ρ ∩ upperHalfPlaneSet := by
@@ -169,7 +173,7 @@ private theorem radial_mem_ball_inter_upperHalfPlaneSet {p ρ : ℝ} {z : ℂ}
   · have hzim : 0 < z.im := hz.2
     simpa using mul_pos ht0 hzim
 
-/-- The derivative of the corner remainder along a radial segment from `p`. -/
+/-- The derivative of the corner remainder along a radial segment from {lean}`p`. -/
 private theorem hasDerivAt_schwarzChristoffelCornerRemainder_radial (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) (p : ℝ) (he : -1 < ∑ i with a i = p, e i) {z : ℂ}
     (hz : z ∈ upperHalfPlaneSet) {t : ℝ} (ht0 : 0 < t) :
@@ -315,14 +319,14 @@ private theorem eventually_norm_schwarzChristoffelCornerRemainder_le (a e : ι �
         ⟨hδ0, hδ1⟩
   simpa [R, q, T] using le_of_tendsto hnormlim hle
 
-/-- **Leading boundary asymptotic of the Schwarz--Christoffel primitive.**  At a real point whose
-total exponent `t` is greater than `-1`, subtracting its boundary value and dividing by
-`(z - p) ^ (t + 1)` tends, through the whole upper half-plane, to the integrand's nonzero leading
-coefficient divided by `t + 1`.  Coincident prevertices contribute through the sum of all their
-exponents at `p`.
+/-- *Leading boundary asymptotic of the Schwarz--Christoffel primitive.*  At a real point whose
+total exponent $`t` is greater than $`-1`, subtracting its boundary value and dividing by
+$`(z - p)^{t + 1}` tends, through the whole upper half-plane, to the integrand's nonzero leading
+coefficient divided by $`t + 1`.  Coincident prevertices contribute through the sum of all their
+exponents at {lean}`p`.
 
 Thus the primitive has the expected power law
-`F z - F p ~ (C / (t + 1)) * (z - p) ^ (t + 1)` at the corner. -/
+$`F(z) - F(p) \sim \frac{C}{t + 1} \cdot (z - p)^{t + 1}` at the corner. -/
 theorem tendsto_schwarzChristoffelPrimitive_sub_boundary_div_cpow (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) (p : ℝ) (he : -1 < ∑ i with a i = p, e i) :
     Tendsto
@@ -379,9 +383,10 @@ theorem tendsto_schwarzChristoffelPrimitive_sub_boundary_div_cpow (a e : ι → 
     ring
   simpa [q, T, C] using hlim.congr' heq
 
-/-- **Leading corner asymptotic of the Schwarz--Christoffel primitive.**  At an indexed
-prevertex whose total exponent is greater than `-1`, the canonical boundary value in
-`tendsto_schwarzChristoffelPrimitive_sub_boundary_div_cpow` is its Schwarz--Christoffel vertex. -/
+/-- *Leading corner asymptotic of the Schwarz--Christoffel primitive.* At an indexed prevertex whose
+total exponent is greater than $`-1`, the canonical boundary value in
+{name}`tendsto_schwarzChristoffelPrimitive_sub_boundary_div_cpow` is its Schwarz--Christoffel
+vertex. -/
 theorem tendsto_schwarzChristoffelPrimitive_sub_vertex_div_cpow (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) (j : ι) (he : -1 < ∑ i with a i = a j, e i) :
     Tendsto

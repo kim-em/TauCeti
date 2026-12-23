@@ -11,70 +11,79 @@ public import TauCeti.Analysis.Complex.Pick.InverseStep
 public import TauCeti.LinearAlgebra.Matrix.PosDef.MoebiusCongruence
 public import TauCeti.RingTheory.PowerSeries.Matrix.Toeplitz
 import TauCeti.Analysis.RCLike.UnitBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Carathéodory–Fejér problem for Schur functions
 
-Which beginnings `c₀ + c₁ z + ⋯ + cₙ zⁿ` of a Taylor series at the origin belong to a Schur
-function? Schur's answer: exactly those whose lower triangular Toeplitz matrix
-`T = coeffToeplitz c n` is a contraction, that is, `1 - Tᴴ * T` is positive semidefinite
-(`TauCeti.exists_isSchurFunction_taylorCoeff_iff`).
+Which beginnings $`c_0 + c_1 z + \cdots + c_n z^n` of a Taylor series at the origin belong to a
+Schur function? Schur's answer: exactly those whose lower triangular Toeplitz matrix
+$`T = \operatorname{coeffToeplitz}(c, n)` is a contraction, that is, $`1 - T^{\mathsf{H}} T` is
+positive semidefinite ({forward}`TauCeti.exists_isSchurFunction_taylorCoeff_iff`).
 
-The proof runs the Schur algorithm on Taylor series. If `f = schurUnstep γ g`, then
-`f * (1 + conj γ z g) = γ + z g`, so the Taylor series satisfy the same identity
-(`TauCeti.taylorSeries_schurUnstep_mul`), and so do their Toeplitz matrices, which multiply as
-truncated power series. For `T (1 + conj γ X) = γ + X` with `‖γ‖ < 1`, the Möbius identity
-`(1 + conj γ X)ᴴ (1 - Tᴴ T) (1 + conj γ X) = (1 - ‖γ‖²) (1 - Xᴴ X)` shows that `1 - Tᴴ * T` and
-`1 - Xᴴ * X` are positive semidefinite together
-(`TauCeti.posSemidef_one_sub_conjTranspose_mul_self_iff_of_mul_eq`), and positive definite
-together. For `X` the matrix of `z g`, the latter reduces to the criterion for `g` one order lower
-(`TauCeti.posSemidef_one_sub_coeffToeplitzRingHom_iff_of_mul_eq`,
-`TauCeti.posDef_one_sub_coeffToeplitzRingHom_iff_of_mul_eq`). When `‖c₀‖ = 1`, the first
-diagonal entry `1 - ‖c₀‖² - ⋯ - ‖cₙ‖²` of `1 - Tᴴ * T` forces `c₁ = ⋯ = cₙ = 0`, the data of the
-constant `c₀`, and a Schur function of modulus one at the origin is constant.
+The proof runs the Schur algorithm on Taylor series. If
+{forward_lean (ns := TauCeti.IsSchurFunction)}`f = schurUnstep γ g`, then
+$`f \cdot (1 + \operatorname{conj}(\gamma, z, g)) = \gamma + z(g)`, so the Taylor series satisfy the
+same identity ({forward}`TauCeti.taylorSeries_schurUnstep_mul`), and so do their Toeplitz matrices,
+which multiply as truncated power series. For $`T(1 + \operatorname{conj}(\gamma, X)) = \gamma + X`
+with $`\|\gamma\| < 1`, the Möbius identity
+$`(1 + \operatorname{conj}(\gamma) X)^{\mathsf{H}} (1 - T^{\mathsf{H}} T) (1 + \operatorname{conj}(\gamma) X) = (1 - \|\gamma\|^2) (1 - X^{\mathsf{H}} X)`
+shows that $`1 - T^{\mathsf{H}} T` and $`1 - X^{\mathsf{H}} X` are positive semidefinite together
+({name}`TauCeti.posSemidef_one_sub_conjTranspose_mul_self_iff_of_mul_eq`), and positive definite
+together. For $`X` the matrix of $`z g`, the latter reduces to the criterion for $`g` one order
+lower ({forward}`TauCeti.posSemidef_one_sub_coeffToeplitzRingHom_iff_of_mul_eq`,
+{forward}`TauCeti.posDef_one_sub_coeffToeplitzRingHom_iff_of_mul_eq`). When $`\|c_0\| = 1`, the
+first diagonal entry $`1 - \|c_0\|^2 - \cdots - \|c_n\|^2` of $`1 - T^{\mathsf{H}} T` forces
+$`c_1 = \cdots = c_n = 0`, the data of the constant $`c_0`, and a Schur function of modulus one at
+the origin is constant.
 
 The same induction decides when the problem has at most one solution
-(`TauCeti.taylorCoeff_interpolant_unique_iff_not_posDef`): exactly when `1 - Tᴴ * T` is not
-positive definite. This includes data with no solution at all, where `1 - Tᴴ * T` is not even
-positive semidefinite (`TauCeti.exists_isSchurFunction_taylorCoeff_iff`). When `‖c₀‖ < 1`, the
-identity `F * (1 + conj γ X G) = γ + X G` determines the coefficients of `G` up to order `n - 1`
-from those of `F` up to order `n`
-(`TauCeti.coeffToeplitzRingHom_X_mul_eq_of_mul_eq`), so the Schur step and the inverse Schur step,
-which is injective on the disc, match the solutions for `c` with those for the coefficients of
-`G`. At `n = 0` every Schur function may serve as the Schur step, giving two different solutions.
-When `‖c₀‖ ≥ 1`, any solution is the constant `c₀`, so there is at most one; the top left entry
-`1 - ‖c₀‖² - ⋯ - ‖cₙ‖²` of `1 - Tᴴ * T` is then not positive, and if `1 - Tᴴ * T` is positive
-semidefinite it is `0`.
+({forward}`TauCeti.taylorCoeff_interpolant_unique_iff_not_posDef`): exactly when
+$`1 - T^{\mathsf{H}} T` is not positive definite. This includes data with no solution at all, where
+$`1 - T^{\mathsf{H}} T` is not even positive semidefinite
+({forward}`TauCeti.exists_isSchurFunction_taylorCoeff_iff`). When $`\|c_0\| < 1`, the identity
+$`F \cdot (1 + \operatorname{conj}(\gamma, X, G)) = \gamma + X(G)` determines the coefficients of
+$`G` up to order $`n - 1` from those of $`F` up to order $`n`
+({name}`TauCeti.coeffToeplitzRingHom_X_mul_eq_of_mul_eq`), so the Schur step and the inverse Schur
+step, which is injective on the disc, match the solutions for $`c` with those for the coefficients
+of $`G`. At $`n = 0` every Schur function may serve as the Schur step, giving two different
+solutions. When $`\|c_0\| \ge 1`, any solution is the constant $`c_0`, so there is at most one; the
+top left entry $`1 - \|c_0\|^2 - \cdots - \|c_n\|^2` of $`1 - T^{\mathsf{H}} T` is then not
+positive, and if $`1 - T^{\mathsf{H}} T` is positive semidefinite it is $`0`.
 
 ## Main results
 
-* `TauCeti.taylorSeries_schurUnstep_mul`: the Taylor series identity of the inverse Schur step.
-* `TauCeti.exists_mul_eq_of_norm_constantCoeff_lt_one`: the Schur step of a power series.
-* `TauCeti.posSemidef_one_sub_coeffToeplitzRingHom_iff_of_mul_eq`,
-  `TauCeti.posDef_one_sub_coeffToeplitzRingHom_iff_of_mul_eq`: the Schur step preserves the
+* {forward}`TauCeti.taylorSeries_schurUnstep_mul`: the Taylor series identity of the inverse Schur
+  step.
+* {forward}`TauCeti.exists_mul_eq_of_norm_constantCoeff_lt_one`: the Schur step of a power series.
+* {forward}`TauCeti.posSemidef_one_sub_coeffToeplitzRingHom_iff_of_mul_eq`,
+  {forward}`TauCeti.posDef_one_sub_coeffToeplitzRingHom_iff_of_mul_eq`: the Schur step preserves the
   criterion, and its strict form.
-* `TauCeti.coeffToeplitzRingHom_taylorSeries_schurUnstep`: the inverse Schur step carries
+* {forward}`TauCeti.coeffToeplitzRingHom_taylorSeries_schurUnstep`: the inverse Schur step carries
   approximate solutions to approximate solutions.
-* `TauCeti.sum_norm_sq_le_one_of_posSemidef_one_sub_coeffToeplitz`: if `1 - Tᴴ * T` is positive
-  semidefinite, then `‖c₀‖² + ⋯ + ‖cₙ‖² ≤ 1`.
-* `TauCeti.norm_constantCoeff_lt_one_or_of_posSemidef`: the case split of the Schur algorithm. If
-  `1 - Tᴴ * T` is positive semidefinite for the Toeplitz matrix `T` of `F`, then either
-  `‖F₀‖ < 1`, or `‖F₀‖ = 1` and `F` agrees with the constant `F₀` up to order `n`.
-* `TauCeti.exists_isSchurFunction_coeff_taylorSeries_iff`: the criterion for the coefficients of
-  a power series.
-* `TauCeti.exists_isSchurFunction_taylorCoeff_iff`: the criterion for prescribed Taylor
-  coefficients `iteratedDeriv k f 0 / k! = c k`, `k ≤ n`.
-* `TauCeti.coeff_taylorSeries_interpolant_unique_iff_not_posDef`,
-  `TauCeti.taylorCoeff_interpolant_unique_iff_not_posDef`: any two solutions agree on the open
-  unit disc if and only if `1 - Tᴴ * T` is not positive definite.
+* {forward}`TauCeti.sum_norm_sq_le_one_of_posSemidef_one_sub_coeffToeplitz`: if
+  $`1 - T^{\mathsf{H}} T` is positive semidefinite, then $`\|c_0\|^2 + \cdots + \|c_n\|^2 \le 1`.
+* {forward}`TauCeti.norm_constantCoeff_lt_one_or_of_posSemidef`: the case split of the Schur
+  algorithm. If $`1 - T^{\mathsf{H}} T` is positive semidefinite for the Toeplitz matrix $`T` of
+  $`F`, then either $`\|F_0\| < 1`, or $`\|F_0\| = 1` and $`F` agrees with the constant $`F_0` up to
+  order $`n`.
+* {forward}`TauCeti.exists_isSchurFunction_coeff_taylorSeries_iff`: the criterion for the
+  coefficients of a power series.
+* {forward}`TauCeti.exists_isSchurFunction_taylorCoeff_iff`: the criterion for prescribed Taylor
+  coefficients $`\operatorname{iteratedDeriv}(k, f, 0) / k! = c(k)`, $`k \le n`.
+* {forward}`TauCeti.coeff_taylorSeries_interpolant_unique_iff_not_posDef`,
+  {forward}`TauCeti.taylorCoeff_interpolant_unique_iff_not_posDef`: any two solutions agree on the
+  open unit disc if and only if $`1 - T^{\mathsf{H}} T` is not positive definite.
 
 ## References
 
-* D. Sarason, *Generalized interpolation in H∞*, Trans. Amer. Math. Soc. 127 (1967), 179–203,
+* D. Sarason, _Generalized interpolation in H∞_, Trans. Amer. Math. Soc. 127 (1967), 179–203,
   §3, p. 186: the problem, due to Carathéodory and Fejér (1911) and to Schur (1917–1918), and
   its solution for bounded functions in operator form; §5, Corollary, p. 189: uniqueness of the
   solution when the matrix is singular.
-* B. Simon, *OPUC on one foot*, Bull. Amer. Math. Soc. 42 (2005), the Schur algorithm (3.1), p. 7.
+* B. Simon, _OPUC on one foot_, Bull. Amer. Math. Soc. 42 (2005), the Schur algorithm (3.1), p. 7.
 -/
 
 public section
@@ -86,9 +95,11 @@ namespace TauCeti
 
 /-! ### The Taylor series of the inverse Schur step -/
 
-/-- **Taylor series of the inverse Schur step.** For `g` analytic at `0`, the inverse Schur step
-`f = schurUnstep γ g` satisfies `f * (1 + conj γ z g) = γ + z g` near `0`, and so its Taylor
-series `F` and the Taylor series `G` of `g` satisfy `F * (1 + conj γ X G) = γ + X G`. -/
+/-- *Taylor series of the inverse Schur step.* For {lean}`g` analytic at $`0`, the inverse Schur
+step {forward_lean}`f = schurUnstep γ g` satisfies
+$`f \cdot (1 + \operatorname{conj}(\gamma, z, g)) = \gamma + z(g)` near $`0`, and so its Taylor
+series $`F` and the Taylor series $`G` of {lean}`g` satisfy
+$`F \cdot (1 + \operatorname{conj}(\gamma, X, G)) = \gamma + X(G)`. -/
 theorem taylorSeries_schurUnstep_mul (γ : ℂ) {g : ℂ → ℂ} (hg : AnalyticAt ℂ g 0) :
     taylorSeries (schurUnstep γ g) 0 * (1 + C (starRingEnd ℂ γ) * X * taylorSeries g 0) =
       C γ + X * taylorSeries g 0 := by
@@ -119,8 +130,8 @@ theorem taylorSeries_schurUnstep_mul (γ : ℂ) {g : ℂ → ℂ} (hg : Analytic
       taylorSeries_const, taylorSeries_id]
   rw [← hDs, ← hNs, ← taylorSeries_mul hf hD, taylorSeries_congr hev]
 
-/-- A Schur function `f` with `‖f 0‖ < 1` and its Schur step `g` have Taylor series `F` and `G`
-with `F * (1 + conj (f 0) X G) = f 0 + X G`. -/
+/-- A Schur function {lean}`f` with {lean}`‖f 0‖ < 1` and its Schur step $`g` have Taylor series
+$`F` and $`G` with $`F \cdot (1 + \operatorname{conj}(f(0), X, G)) = f(0) + X(G)`. -/
 theorem IsSchurFunction.taylorSeries_mul_eq_of_norm_apply_zero_lt_one {f : ℂ → ℂ}
     (hf : IsSchurFunction f) (h₀ : ‖f 0‖ < 1) :
     taylorSeries f 0 * (1 + C (starRingEnd ℂ (f 0)) * X * taylorSeries (TauCeti.schurStep f) 0) =
@@ -132,9 +143,9 @@ theorem IsSchurFunction.taylorSeries_mul_eq_of_norm_apply_zero_lt_one {f : ℂ �
 
 /-! ### The coefficient criterion -/
 
-/-- The first diagonal entry of `1 - Tᴴ * T` for the Toeplitz matrix `T` of `c 0, …, c n` is
-`1 - ‖c 0‖² - ⋯ - ‖c n‖²`; so if `1 - Tᴴ * T` is positive semidefinite, then
-`‖c 0‖² + ⋯ + ‖c n‖² ≤ 1`. -/
+/-- The first diagonal entry of $`1 - T^{\mathsf{H}} T` for the Toeplitz matrix $`T` of
+$`c 0, \ldots, c n` is $`1 - \|c(0)\|^2 - \cdots - \|c(n)\|^2`; so if $`1 - T^{\mathsf{H}} T` is
+positive semidefinite, then $`\|c(0)\|^2 + \cdots + \|c(n)\|^2 \le 1`. -/
 theorem sum_norm_sq_le_one_of_posSemidef_one_sub_coeffToeplitz {c : ℕ → ℂ} {n : ℕ}
     (h : (1 - (coeffToeplitz c n)ᴴ * coeffToeplitz c n).PosSemidef) :
     ∑ k ∈ Finset.range (n + 1), ‖c k‖ ^ 2 ≤ 1 := by
@@ -148,8 +159,9 @@ theorem sum_norm_sq_le_one_of_posSemidef_one_sub_coeffToeplitz {c : ℕ → ℂ}
   rw [hentry, Complex.zero_le_real] at hd
   linarith
 
-/-- If `1 - Tᴴ * T` is positive semidefinite for the Toeplitz matrix `T` of `F`, then either
-`‖F₀‖ < 1`, or `‖F₀‖ = 1` and `F` agrees with the constant `F₀` up to order `n`. -/
+/-- If $`1 - T^{\mathsf{H}} T` is positive semidefinite for the Toeplitz matrix $`T` of {lean}`F`,
+then either $`\|F_0\| < 1`, or $`\|F_0\| = 1` and {lean}`F` agrees with the constant $`F_0` up to
+order {lean}`n`. -/
 theorem norm_constantCoeff_lt_one_or_of_posSemidef {F : ℂ⟦X⟧} {n : ℕ}
     (h : (1 - (coeffToeplitzRingHom ℂ n F)ᴴ * coeffToeplitzRingHom ℂ n F).PosSemidef) :
     ‖constantCoeff F‖ < 1 ∨
@@ -167,9 +179,9 @@ theorem norm_constantCoeff_lt_one_or_of_posSemidef {F : ℂ⟦X⟧} {n : ℕ}
   · simp
   · simpa [coeff_C] using hzero k (Finset.mem_range.mpr (by omega))
 
-/-- Positive semidefiniteness of `1 - Tᴴ * T` survives the Schur step: if
-`F * (1 + conj γ X G) = γ + X G` with `‖γ‖ < 1`, the criterion for `F` at order `n` is the
-criterion for `X * G` at order `n`. -/
+/-- Positive semidefiniteness of $`1 - T^{\mathsf{H}} T` survives the Schur step: if
+$`F \cdot (1 + \operatorname{conj}(\gamma, X, G)) = \gamma + X(G)` with $`\|\gamma\| < 1`, the
+criterion for {lean}`F` at order {lean}`n` is the criterion for $`X \cdot G` at order {lean}`n`. -/
 theorem posSemidef_one_sub_coeffToeplitzRingHom_iff_of_mul_eq {F G : ℂ⟦X⟧} {γ : ℂ}
     (hγ : ‖γ‖ < 1) (h : F * (1 + C (starRingEnd ℂ γ) * X * G) = C γ + X * G) (n : ℕ) :
     (1 - (coeffToeplitzRingHom ℂ n F)ᴴ * coeffToeplitzRingHom ℂ n F).PosSemidef ↔
@@ -177,9 +189,10 @@ theorem posSemidef_one_sub_coeffToeplitzRingHom_iff_of_mul_eq {F G : ℂ⟦X⟧}
   posSemidef_one_sub_conjTranspose_mul_self_iff_of_mul_eq hγ
     (coeffToeplitzRingHom_mul_one_add_smul_of_mul_eq n h)
 
-/-- Positive definiteness of `1 - Tᴴ * T` survives the Schur step: if
-`F * (1 + conj γ X G) = γ + X G` with `‖γ‖ < 1`, the strict criterion for `F` at order `n` is the
-strict criterion for `X * G` at order `n`. -/
+/-- Positive definiteness of $`1 - T^{\mathsf{H}} T` survives the Schur step: if
+$`F \cdot (1 + \operatorname{conj}(\gamma, X, G)) = \gamma + X(G)` with $`\|\gamma\| < 1`, the
+strict criterion for {lean}`F` at order {lean}`n` is the strict criterion for $`X \cdot G` at order
+{lean}`n`. -/
 theorem posDef_one_sub_coeffToeplitzRingHom_iff_of_mul_eq {F G : ℂ⟦X⟧} {γ : ℂ}
     (hγ : ‖γ‖ < 1) (h : F * (1 + C (starRingEnd ℂ γ) * X * G) = C γ + X * G) (n : ℕ) :
     (1 - (coeffToeplitzRingHom ℂ n F)ᴴ * coeffToeplitzRingHom ℂ n F).PosDef ↔
@@ -187,8 +200,9 @@ theorem posDef_one_sub_coeffToeplitzRingHom_iff_of_mul_eq {F G : ℂ⟦X⟧} {γ
   posDef_one_sub_conjTranspose_mul_self_iff_of_mul_eq hγ
     (coeffToeplitzRingHom_mul_one_add_smul_of_mul_eq n h)
 
-/-- The power series `G` of the Schur step: for `‖constantCoeff F‖ < 1`, the series `G` with
-`X * G = (F - γ) / (1 - conj γ F)` satisfies `F * (1 + conj γ X G) = γ + X G`. -/
+/-- The power series $`G` of the Schur step: for {lean}`‖constantCoeff F‖ < 1`, the series $`G` with
+$`X \cdot G = (F - \gamma) / (1 - \operatorname{conj}(\gamma, F))` satisfies
+$`F \cdot (1 + \operatorname{conj}(\gamma, X, G)) = \gamma + X(G)`. -/
 theorem exists_mul_eq_of_norm_constantCoeff_lt_one {F : ℂ⟦X⟧}
     (hF : ‖constantCoeff F‖ < 1) :
     ∃ G : ℂ⟦X⟧, F * (1 + C (starRingEnd ℂ (constantCoeff F)) * X * G) =
@@ -234,8 +248,9 @@ private theorem IsSchurFunction.posSemidef_one_sub_coeffToeplitz {f : ℂ → �
     exact ih hf.schurStep
 
 /-- The inverse Schur step carries approximate solutions to approximate solutions: if
-`F * (1 + conj γ X G) = γ + X G` and the Taylor series of `g` agrees with `G` up to order `m`,
-then the Taylor series of `schurUnstep γ g` agrees with `F` up to order `m + 1`. -/
+$`F \cdot (1 + \operatorname{conj}(\gamma, X, G)) = \gamma + X(G)` and the Taylor series of
+{lean}`g` agrees with {lean}`G` up to order {lean}`m`, then the Taylor series of
+{lean}`schurUnstep γ g` agrees with {lean}`F` up to order $`m + 1`. -/
 theorem coeffToeplitzRingHom_taylorSeries_schurUnstep {F G : ℂ⟦X⟧} {γ : ℂ}
     (hG : F * (1 + C (starRingEnd ℂ γ) * X * G) = C γ + X * G) {g : ℂ → ℂ}
     (hg : AnalyticAt ℂ g 0) {m : ℕ}
@@ -283,10 +298,10 @@ private theorem exists_isSchurFunction_of_posSemidef_one_sub_coeffToeplitz {F : 
         (hg.analyticAt (mem_ball_self one_pos)) (coeffToeplitzRingHom_eq_iff.mpr hgG)
     · exact hconst hγ.le hk
 
-/-- **The Carathéodory–Fejér criterion, power series form.** Some Schur function has Taylor
-coefficients at `0` agreeing with those of `F` up to order `n` if and only if `1 - Tᴴ * T` is
-positive semidefinite, where `T` is the lower triangular Toeplitz matrix of the coefficients of
-`F` of order at most `n`. -/
+/-- *The Carathéodory–Fejér criterion, power series form.* Some Schur function has Taylor
+coefficients at $`0` agreeing with those of {lean}`F` up to order {lean}`n` if and only if
+$`1 - T^{\mathsf{H}} T` is positive semidefinite, where $`T` is the lower triangular Toeplitz matrix
+of the coefficients of {lean}`F` of order at most {lean}`n`. -/
 theorem exists_isSchurFunction_coeff_taylorSeries_iff (F : ℂ⟦X⟧) (n : ℕ) :
     (∃ f, IsSchurFunction f ∧ ∀ k ≤ n, coeff k (taylorSeries f 0) = coeff k F) ↔
       (1 - (coeffToeplitzRingHom ℂ n F)ᴴ * coeffToeplitzRingHom ℂ n F).PosSemidef := by
@@ -294,10 +309,11 @@ theorem exists_isSchurFunction_coeff_taylorSeries_iff (F : ℂ⟦X⟧) (n : ℕ)
   rw [← coeffToeplitzRingHom_eq_iff.mpr hk]
   exact hf.posSemidef_one_sub_coeffToeplitz n
 
-/-- **The Carathéodory–Fejér problem for Schur functions** (Schur's form). Some Schur function has
-Taylor coefficients `iteratedDeriv k f 0 / k! = c k` at `0` for every `k ≤ n` if and only if
-`1 - Tᴴ * T` is positive semidefinite for the lower triangular Toeplitz matrix
-`T = coeffToeplitz c n`, that is, if and only if `T` has operator norm at most `1`. -/
+/-- *The Carathéodory–Fejér problem for Schur functions* (Schur's form). Some Schur function has
+Taylor coefficients $`\operatorname{iteratedDeriv}(k, f, 0) / k! = c(k)` at $`0` for every
+$`k \le n` if and only if $`1 - T^{\mathsf{H}} T` is positive semidefinite for the lower triangular
+Toeplitz matrix $`T = \operatorname{coeffToeplitz}(c, n)`, that is, if and only if $`T` has operator
+norm at most $`1`. -/
 theorem exists_isSchurFunction_taylorCoeff_iff (c : ℕ → ℂ) (n : ℕ) :
     (∃ f, IsSchurFunction f ∧ ∀ k ≤ n, iteratedDeriv k f 0 / k ! = c k) ↔
       (1 - (coeffToeplitz c n)ᴴ * coeffToeplitz c n).PosSemidef := by
@@ -307,15 +323,17 @@ theorem exists_isSchurFunction_taylorCoeff_iff (c : ℕ → ℂ) (n : ℕ) :
 
 /-! ### Uniqueness of the solution -/
 
-/-- Any two Schur functions whose Taylor coefficients at `0` agree with those of `F` up to order
-`n` agree on the open unit disc. -/
+/-- Any two Schur functions whose Taylor coefficients at $`0` agree with those of {lean}`F` up to
+order {lean}`n` agree on the open unit disc. -/
 private def CoeffUnique (F : ℂ⟦X⟧) (n : ℕ) : Prop :=
   ∀ f g, IsSchurFunction f → IsSchurFunction g →
     coeffToeplitzRingHom ℂ n (taylorSeries f 0) = coeffToeplitzRingHom ℂ n F →
     coeffToeplitzRingHom ℂ n (taylorSeries g 0) = coeffToeplitzRingHom ℂ n F →
     EqOn f g (ball 0 1)
 
-/-- If `‖F₀‖ ≥ 1`, there is at most one solution, and `1 - Tᴴ * T` is not positive definite. -/
+/-- If $`\|F_0\| \ge 1`, there is at most one solution, and $`1 - T^{\mathsf{H}} T` is not positive
+definite.
+-/
 private theorem coeffUnique_and_not_posDef_of_one_le_norm {F : ℂ⟦X⟧} {n : ℕ}
     (hγ : ¬‖constantCoeff F‖ < 1) :
     CoeffUnique F n ∧
@@ -341,8 +359,8 @@ private theorem coeffUnique_and_not_posDef_of_one_le_norm {F : ℂ⟦X⟧} {n : 
       one_sub_conjTranspose_mul_self_coeffToeplitzRingHom_C_eq_zero h₁] at hP
     simpa using hP.diag_pos (i := 0)
 
-/-- At order `0` with `‖F₀‖ < 1` the solution is not unique: `schurUnstep F₀ 0` and
-`schurUnstep F₀ (1 / 2)` are two solutions that differ on the open unit disc. -/
+/-- At order $`0` with $`\|F_0\| < 1` the solution is not unique: {forward_lean}`schurUnstep F₀ 0`
+and {forward_lean}`schurUnstep F₀ (1 / 2)` are two solutions that differ on the open unit disc. -/
 private theorem not_coeffUnique_zero {F : ℂ⟦X⟧} (hγ : ‖constantCoeff F‖ < 1) :
     ¬CoeffUnique F 0 := by
   intro hU
@@ -359,9 +377,10 @@ private theorem not_coeffUnique_zero {F : ℂ⟦X⟧} (hγ : ‖constantCoeff F�
     (mem_ball_self one_pos)
   norm_num at h
 
-/-- The inductive step of the uniqueness criterion: if `F * (1 + conj γ X G) = γ + X G` with
-`‖γ‖ < 1`, the solution for `F` at order `m + 1` is unique exactly when the solution for `G` at
-order `m` is. -/
+/-- The inductive step of the uniqueness criterion: if
+$`F \cdot (1 + \operatorname{conj}(\gamma, X, G)) = \gamma + X(G)` with $`\|\gamma\| < 1`, the
+solution for {lean}`F` at order $`m + 1` is unique exactly when the solution for {lean}`G` at order
+{lean}`m` is. -/
 private theorem coeffUnique_succ_iff_of_mul_eq {F G : ℂ⟦X⟧} {γ : ℂ} (hγ : ‖γ‖ < 1)
     (hG : F * (1 + C (starRingEnd ℂ γ) * X * G) = C γ + X * G) (m : ℕ) :
     CoeffUnique F (m + 1) ↔ CoeffUnique G m := by
@@ -419,10 +438,10 @@ private theorem coeffUnique_iff_not_posDef (F : ℂ⟦X⟧) (n : ℕ) :
   · rw [coeffUnique_succ_iff_of_mul_eq hγ hG, posDef_one_sub_coeffToeplitzRingHom_X_mul_iff]
     exact ih G
 
-/-- **Uniqueness in the Carathéodory–Fejér problem, power series form.** Any two Schur functions
-whose Taylor coefficients at `0` agree with those of `F` up to order `n` agree on the open unit
-disc if and only if `1 - Tᴴ * T` is not positive definite, where `T` is the lower triangular
-Toeplitz matrix of the coefficients of `F` of order at most `n`. -/
+/-- *Uniqueness in the Carathéodory–Fejér problem, power series form.* Any two Schur functions whose
+Taylor coefficients at $`0` agree with those of {lean}`F` up to order {lean}`n` agree on the open
+unit disc if and only if $`1 - T^{\mathsf{H}} T` is not positive definite, where $`T` is the lower
+triangular Toeplitz matrix of the coefficients of {lean}`F` of order at most {lean}`n`. -/
 theorem coeff_taylorSeries_interpolant_unique_iff_not_posDef (F : ℂ⟦X⟧) (n : ℕ) :
     (∀ f g, IsSchurFunction f → IsSchurFunction g →
         (∀ k ≤ n, coeff k (taylorSeries f 0) = coeff k F) →
@@ -431,12 +450,12 @@ theorem coeff_taylorSeries_interpolant_unique_iff_not_posDef (F : ℂ⟦X⟧) (n
   simp only [← coeffToeplitzRingHom_eq_iff]
   exact coeffUnique_iff_not_posDef F n
 
-/-- **Uniqueness in the Carathéodory–Fejér problem for Schur functions.** Any two Schur functions
-with Taylor coefficients `iteratedDeriv k f 0 / k! = c k` at `0` for every `k ≤ n` agree on the
-open unit disc if and only if `1 - Tᴴ * T` is not positive definite for the lower triangular
-Toeplitz matrix `T = coeffToeplitz c n`. When it is positive definite there are two solutions that
-differ on the disc; when it is not positive semidefinite there is no solution at all, by
-`exists_isSchurFunction_taylorCoeff_iff`. -/
+/-- *Uniqueness in the Carathéodory–Fejér problem for Schur functions.* Any two Schur functions with
+Taylor coefficients $`\operatorname{iteratedDeriv}(k, f, 0) / k! = c(k)` at $`0` for every
+$`k \le n` agree on the open unit disc if and only if $`1 - T^{\mathsf{H}} T` is not positive
+definite for the lower triangular Toeplitz matrix $`T = \operatorname{coeffToeplitz}(c, n)`. When it
+is positive definite there are two solutions that differ on the disc; when it is not positive
+semidefinite there is no solution at all, by {name}`exists_isSchurFunction_taylorCoeff_iff`. -/
 theorem taylorCoeff_interpolant_unique_iff_not_posDef (c : ℕ → ℂ) (n : ℕ) :
     (∀ f g, IsSchurFunction f → IsSchurFunction g →
         (∀ k ≤ n, iteratedDeriv k f 0 / k ! = c k) →

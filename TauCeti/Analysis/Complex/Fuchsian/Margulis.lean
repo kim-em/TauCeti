@@ -16,50 +16,57 @@ import TauCeti.Analysis.Complex.Fuchsian.Jorgensen
 import TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
 import TauCeti.Analysis.Complex.UpperHalfPlane.Displacement
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Margulis lemma for Fuchsian groups
 
-Let `Γ ≤ PSL(2, ℝ)` be a discrete subgroup. Two elements of `Γ` that both move some point
-`z ∈ ℍ` a small distance cannot be in general position: if one of them, `g`, fixes no point of
-`ℍ`, then the other, `h`, conjugates `g` to itself or to its inverse. Thus `h` fixes the fixed point
-of `g` on the ideal boundary when `g` is parabolic, and preserves the pair of fixed points of `g`
-when `g` is hyperbolic. This is the Margulis lemma for discrete subgroups of `PSL(2, ℝ)`, in the
-pairwise form used to describe the thin part of a Fuchsian quotient: the points moved a small
-distance by some nonidentity element.
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be a discrete subgroup. Two elements of
+$`\Gamma` that both move some point $`z \in \mathbb{H}` a small distance cannot be in general
+position: if one of them, $`g`, fixes no point of $`\mathbb{H}`, then the other, $`h`, conjugates
+$`g` to itself or to its inverse. Thus $`h` fixes the fixed point of $`g` on the ideal boundary when
+$`g` is parabolic, and preserves the pair of fixed points of $`g` when $`g` is hyperbolic. This is
+the Margulis lemma for discrete subgroups of $`\operatorname{PSL}(2, \mathbb{R})`, in the pairwise
+form used to describe the thin part of a Fuchsian quotient: the points moved a small distance by
+some nonidentity element.
 
 The proof combines Jørgensen's inequality
-`Subgroup.one_le_abs_trace_sq_sub_four_add_abs_trace_commutatorElement_sub_two`, which bounds
-`|tr² A - 4| + |tr [A, B] - 2|` below by `1` outside these exceptional cases, with two upper bounds
-in terms of the displacements `δ_A = dist (A • z) z` and `δ_B = dist (B • z) z`:
+{name}`Subgroup.one_le_abs_trace_sq_sub_four_add_abs_trace_commutatorElement_sub_two`, which bounds
+$`|tr^2 A - 4| + |tr [A, B] - 2|` below by $`1` outside these exceptional cases, with two upper
+bounds in terms of the displacements $`\delta_A = \operatorname{dist} (A \cdot z) z` and
+$`\delta_B = \operatorname{dist} (B \cdot z) z`:
 
-* `|tr [A, B] - 2| ≤ 4 (cosh δ_A cosh δ_B - 1)`
-  (`Matrix.SpecialLinearGroup.abs_trace_commutatorElement_sub_two_le`), and
-* `tr² A - 4 ≤ 2 (cosh δ_A - 1)` (`Matrix.SpecialLinearGroup.trace_sq_sub_four_le`).
+* $`|\operatorname{tr} [A, B] - 2| \le 4 (\operatorname{cosh}(\delta_A) \operatorname{cosh}(\delta_B) - 1)`
+  ({name}`Matrix.SpecialLinearGroup.abs_trace_commutatorElement_sub_two_le`), and
+* $`tr^2 A - 4 \le 2 (\operatorname{cosh}(\delta_A) - 1)`
+  ({name}`Matrix.SpecialLinearGroup.trace_sq_sub_four_le`).
 
-The first bound holds for all `A` and `B`. The second controls `|tr² A - 4|` only when
-`tr² A ≥ 4`, that is when `A` is not elliptic. An elliptic element rotating through a large angle
-about a point near `z` moves `z` very little while `4 - tr² A` stays large, so the general
-statement keeps `|tr² A - 4|` as a hypothesis, and the fixed-point-free statement uses the
-explicit radius `1 / 4`.
+The first bound holds for all $`A` and $`B`. The second controls $`|tr^2 A - 4|` only when
+$`tr^2 A \ge 4`, that is when $`A` is not elliptic. An elliptic element rotating through a large
+angle about a point near $`z` moves $`z` very little while $`4 - tr^2 A` stays large, so the general
+statement keeps $`|tr^2 A - 4|` as a hypothesis, and the fixed-point-free statement uses the
+explicit radius $`1 / 4`.
 
 ## Main results
 
-* `Subgroup.conj_eq_or_conj_eq_inv_of_cosh_dist`: if
-  `|tr² A - 4| + 4 (cosh δ_A cosh δ_B - 1) < 1`, then `B A B⁻¹ = A` or `B A B⁻¹ = A⁻¹`.
-* `Subgroup.smul_eq_self_of_cosh_dist`: in the same situation, if `A ≠ 1` fixes
-  a point `w`, then `B` fixes `w` as well.
-* `Subgroup.conj_eq_or_conj_eq_inv_of_dist_le`: **the Margulis lemma.** If `g, h ∈ Γ` both move
-  `z` a distance at most `1 / 4` and `g` fixes no point of `ℍ`, then `h g h⁻¹ = g` or
-  `h g h⁻¹ = g⁻¹`.
+* {forward}`Subgroup.conj_eq_or_conj_eq_inv_of_cosh_dist`: if
+  $`|\operatorname{tr}^2 A - 4| + 4 (\operatorname{cosh}(\delta_A) \operatorname{cosh}(\delta_B) - 1) < 1`,
+  then $`B A B^{-1} = A` or $`B A B^{-1} = A^{-1}`.
+* {forward}`Subgroup.smul_eq_self_of_cosh_dist`: in the same situation, if $`A \ne 1` fixes
+  a point $`w`, then $`B` fixes $`w` as well.
+* {forward}`Subgroup.conj_eq_or_conj_eq_inv_of_dist_le`: *the Margulis lemma.* If $`g, h \in \Gamma`
+  both move $`z` a distance at most $`1 / 4` and $`g` fixes no point of $`\mathbb{H}`, then
+  $`h g h^{-1} = g` or $`h g h^{-1} = g^{-1}`.
 
 ## References
 
-* Troels Jørgensen, *On discrete groups of Möbius transformations*, American Journal of
+* Troels Jørgensen, _On discrete groups of Möbius transformations_, American Journal of
   Mathematics 98 (1976), 739–749.
-* Alan Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91,
+* Alan Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91,
   Springer, 1983, §5.4 (Jørgensen's inequality and its consequences).
-* Riccardo Benedetti and Carlo Petronio, *Lectures on Hyperbolic Geometry*, Universitext,
+* Riccardo Benedetti and Carlo Petronio, _Lectures on Hyperbolic Geometry_, Universitext,
   Springer, 1992, Chapter D (the Margulis lemma and the thick-thin decomposition).
 -/
 
@@ -71,10 +78,13 @@ namespace Subgroup
 
 variable {Γ : Subgroup PSL(2, ℝ)}
 
-/-- **Two elements moving a point a small distance, in trace form.** Let `Γ ≤ PSL(2, ℝ)` be a
-discrete subgroup, let `A, B ∈ SL(2, ℝ)` lift elements of `Γ`, and let `z ∈ ℍ`. If
-`|tr² A - 4| + 4 (cosh (dist (A • z) z) cosh (dist (B • z) z) - 1) < 1`, then `B` conjugates the
-class of `A` to itself or to its inverse in `PSL(2, ℝ)`. -/
+/-- *Two elements moving a point a small distance, in trace form.* Let
+$`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be a discrete subgroup, let
+$`A, B \in \operatorname{SL}(2, \mathbb{R})` lift elements of {lean}`Γ`, and let
+$`z \in \mathbb{H}`. If
+$`|\operatorname{tr}^2 A - 4| + 4 (\operatorname{cosh}(\operatorname{dist}(A \cdot z, z)) \operatorname{cosh}(\operatorname{dist}(B \cdot z, z)) - 1) < 1`,
+then {lean}`B` conjugates the class of {lean}`A` to itself or to its inverse in
+$`\operatorname{PSL}(2, \mathbb{R})`. -/
 theorem conj_eq_or_conj_eq_inv_of_cosh_dist [DiscreteTopology Γ] {A B : SL(2, ℝ)}
     (hA : (A : PSL(2, ℝ)) ∈ Γ) (hB : (B : PSL(2, ℝ)) ∈ Γ) (z : ℍ)
     (h : |(A : Matrix (Fin 2) (Fin 2) ℝ).trace ^ 2 - 4| +
@@ -88,9 +98,10 @@ theorem conj_eq_or_conj_eq_inv_of_cosh_dist [DiscreteTopology Γ] {A B : SL(2, �
   have hC := Matrix.SpecialLinearGroup.abs_trace_commutatorElement_sub_two_le A B z
   linarith
 
-/-- **The Margulis lemma for Fuchsian groups.** Let `Γ ≤ PSL(2, ℝ)` be a discrete subgroup and let
-`g, h ∈ Γ` both move a point `z ∈ ℍ` a distance at most `1 / 4`. If `g` fixes no point of `ℍ`, that
-is, if `g` is parabolic or hyperbolic, then `h g h⁻¹ = g` or `h g h⁻¹ = g⁻¹`. -/
+/-- *The Margulis lemma for Fuchsian groups.* Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be
+a discrete subgroup and let $`g, h \in \Gamma` both move a point $`z \in \mathbb{H}` a distance at
+most $`1 / 4`. If {lean}`g` fixes no point of $`\mathbb{H}`, that is, if {lean}`g` is parabolic or
+hyperbolic, then $`h g h^{-1} = g` or $`h g h^{-1} = g^{-1}`. -/
 theorem conj_eq_or_conj_eq_inv_of_dist_le [DiscreteTopology Γ] {g h : PSL(2, ℝ)} (hg : g ∈ Γ)
     (hh : h ∈ Γ) (hfix : ∀ w : ℍ, g • w ≠ w) {z : ℍ} (hgz : dist (g • z) z ≤ 1 / 4)
     (hhz : dist (h • z) z ≤ 1 / 4) :
@@ -127,9 +138,10 @@ theorem conj_eq_or_conj_eq_inv_of_dist_le [DiscreteTopology Γ] {g h : PSL(2, �
   rw [abs_of_nonneg (by linarith)]
   nlinarith
 
-/-- **Margulis step at an elliptic point.** In a discrete `Γ ≤ PSL(2, ℝ)`, if a nonidentity `A ∈ Γ`
-fixes `w` and `B ∈ Γ` is such that the Margulis inequality holds at some point `y`, then `B` fixes
-`w` as well, since it conjugates `A` to `A` or `A⁻¹`. -/
+/-- *Margulis step at an elliptic point.* In a discrete
+$`\Gamma \le \operatorname{PSL}(2, \mathbb{R})`, if a nonidentity $`A \in \Gamma` fixes {lean}`w`
+and $`B \in \Gamma` is such that the Margulis inequality holds at some point {lean}`y`, then
+{lean}`B` fixes {lean}`w` as well, since it conjugates {lean}`A` to {lean}`A` or $`A^{-1}`. -/
 theorem smul_eq_self_of_cosh_dist [DiscreteTopology Γ] {A B : SL(2, ℝ)}
     (hg : (A : PSL(2, ℝ)) ∈ Γ) (hk : (B : PSL(2, ℝ)) ∈ Γ) (hg₁ : (A : PSL(2, ℝ)) ≠ 1) {w : ℍ}
     (hgw : (A : PSL(2, ℝ)) • w = w) (y : ℍ)

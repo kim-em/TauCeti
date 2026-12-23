@@ -6,40 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Edge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwarz--Christoffel integrand at a prevertex
 
-Near a real prevertex `p`, all factors of the Schwarz--Christoffel integrand based away from
-`p` tend to nonzero limits.  The factors based at `p` combine into the single power
-`(z - p) ^ t`, where `t` is the sum of their exponents.  This file identifies the remaining
+Near a real prevertex $`p`, all factors of the Schwarz--Christoffel integrand based away from
+$`p` tend to nonzero limits.  The factors based at $`p` combine into the single power
+$`(z - p)^t`, where $`t` is the sum of their exponents.  This file identifies the remaining
 nonzero coefficient and proves the corresponding normalized limit from the upper half-plane.
 
 The coefficient includes the unimodular phase of the boundary edge immediately to the right of
-`p`.  Its remaining factor is a positive real product of the distances from `p` to the other
+$`p`.  Its remaining factor is a positive real product of the distances from $`p` to the other
 prevertices.  Consequently the coefficient never vanishes.  This is the local analytic input for
 integrating the leading term and obtaining the power-law corner asymptotic of the
 Schwarz--Christoffel primitive.
 
 ## Main definitions
 
-* `TauCeti.schwarzChristoffelPrevertexCoefficient` -- the nonzero coefficient of the leading
-  power of the integrand at a real point.
+* {forward}`TauCeti.schwarzChristoffelPrevertexCoefficient` -- the nonzero coefficient of the
+  leading power of the integrand at a real point.
 
 ## Main results
 
-* `TauCeti.schwarzChristoffelPrevertexCoefficient_ne_zero` -- the coefficient is nonzero.
-* `TauCeti.norm_schwarzChristoffelPrevertexCoefficient` -- its norm is the positive product of
-  distances to the other prevertices.
-* `TauCeti.exists_analyticAt_schwarzChristoffelIntegrand_eq_cpow_mul` -- the integrand factors
-  into its singular power and a function analytic at the prevertex.
-* `TauCeti.tendsto_schwarzChristoffelIntegrand_div_cpow` -- after division by the total power at
-  a prevertex, the integrand tends to its leading coefficient.
+* {forward}`TauCeti.schwarzChristoffelPrevertexCoefficient_ne_zero` -- the coefficient is nonzero.
+* {forward}`TauCeti.norm_schwarzChristoffelPrevertexCoefficient` -- its norm is the positive product
+  of distances to the other prevertices.
+* {forward}`TauCeti.exists_analyticAt_schwarzChristoffelIntegrand_eq_cpow_mul` -- the integrand
+  factors into its singular power and a function analytic at the prevertex.
+* {forward}`TauCeti.tendsto_schwarzChristoffelIntegrand_div_cpow` -- after division by the total
+  power at a prevertex, the integrand tends to its leading coefficient.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -53,9 +56,9 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The regular part of the continued Schwarz--Christoffel integrand at a real point `p`.
-Factors whose prevertex equals `p` are omitted; every remaining factor has positive real base at
-`p`, after reflecting the factors whose prevertices lie to its right. -/
+/-- The regular part of the continued Schwarz--Christoffel integrand at a real point {lean}`p`.
+Factors whose prevertex equals {lean}`p` are omitted; every remaining factor has positive real base
+at {lean}`p`, after reflecting the factors whose prevertices lie to its right. -/
 private def schwarzChristoffelRegularFactor (a e : ι → ℝ) (p : ℝ) (z : ℂ) : ℂ :=
   schwarzChristoffelContinuedIntegrand
     (fun i : {i // a i ≠ p} ↦ a i) (fun i ↦ e i) p z
@@ -121,12 +124,12 @@ private theorem prod_rpow_dist_prevertex_pos (a e : ι → ℝ) (p : ℝ) :
   exact Real.rpow_pos_of_pos
     (abs_pos.mpr (sub_ne_zero.mpr (Finset.mem_filter.mp hi).2.symm)) _
 
-/-- The **leading coefficient of the Schwarz--Christoffel integrand at a real point** `p`.
+/-- The *leading coefficient of the Schwarz--Christoffel integrand at a real point* {lean}`p`.
 
-The exponential records the direction of the boundary edge immediately to the right of `p`.
-The positive real product is the contribution at `p` of every factor based at a different
-prevertex.  If `p` is not itself a prevertex, this is simply the boundary value of the integrand
-there. -/
+The exponential records the direction of the boundary edge immediately to the right of {lean}`p`.
+The positive real product is the contribution at {lean}`p` of every factor based at a different
+prevertex. If {lean}`p` is not itself a prevertex, this is simply the boundary value of the
+integrand there. -/
 def schwarzChristoffelPrevertexCoefficient (a e : ι → ℝ) (p : ℝ) : ℂ :=
   Complex.exp (schwarzChristoffelEdgeAngle a e p * Complex.I) *
     ((∏ i with a i ≠ p, |p - a i| ^ e i : ℝ) : ℂ)
@@ -140,7 +143,7 @@ theorem schwarzChristoffelPrevertexCoefficient_def (a e : ι → ℝ) (p : ℝ) 
   (rfl)
 
 /-- The norm of the leading coefficient is the positive real product of the powered distances
-from `p` to the other prevertices. -/
+from {lean}`p` to the other prevertices. -/
 @[simp] theorem norm_schwarzChristoffelPrevertexCoefficient (a e : ι → ℝ) (p : ℝ) :
     ‖schwarzChristoffelPrevertexCoefficient a e p‖ =
       ∏ i with a i ≠ p, |p - a i| ^ e i := by
@@ -155,8 +158,8 @@ from `p` to the other prevertices. -/
   rw [← norm_ne_zero_iff, norm_schwarzChristoffelPrevertexCoefficient]
   exact ne_of_gt (prod_rpow_dist_prevertex_pos a e p)
 
-/-- The continued Schwarz--Christoffel integrand splits into its power singularity at `p` and a
-factor continuous and nonzero there. -/
+/-- The continued Schwarz--Christoffel integrand splits into its power singularity at {lean}`p` and
+a factor continuous and nonzero there. -/
 private theorem schwarzChristoffelContinuedIntegrand_eq_cpow_mul_regularFactor
     (a e : ι → ℝ) (p : ℝ) {z : ℂ} (hz : z ≠ (p : ℂ)) :
     schwarzChristoffelContinuedIntegrand a e p z =
@@ -187,7 +190,7 @@ private theorem schwarzChristoffelContinuedIntegrand_eq_cpow_mul_regularFactor
 
 /-- At every real point, the Schwarz--Christoffel integrand factors into its total principal
 power and a function analytic there, whose value is the nonzero prevertex coefficient.
-Dividing that function by the coefficient makes it commute with conjugation near `p`.
+Dividing that function by the coefficient makes it commute with conjugation near {lean}`p`.
 This factorization also applies to nonintegrable exponents and coincident prevertices. -/
 theorem exists_analyticAt_schwarzChristoffelIntegrand_eq_cpow_mul (a e : ι → ℝ) (p : ℝ) :
     ∃ g : ℂ → ℂ, AnalyticAt ℂ g (p : ℂ) ∧
@@ -213,10 +216,10 @@ theorem exists_analyticAt_schwarzChristoffelIntegrand_eq_cpow_mul (a e : ι → 
     dsimp only [g]
     ring
 
-/-- **Leading asymptotic of the Schwarz--Christoffel integrand at a prevertex.**  Dividing the
-integrand by `(z - p)` raised to the total exponent carried by `p` leaves a function tending to the
-nonzero prevertex coefficient as `z` approaches `p` from the upper half-plane.  Coincident
-prevertices are handled by summing all of their exponents. -/
+/-- *Leading asymptotic of the Schwarz--Christoffel integrand at a prevertex.* Dividing the
+integrand by $`(z - p)` raised to the total exponent carried by {lean}`p` leaves a function tending
+to the nonzero prevertex coefficient as $`z` approaches {lean}`p` from the upper half-plane.
+Coincident prevertices are handled by summing all of their exponents. -/
 theorem tendsto_schwarzChristoffelIntegrand_div_cpow (a e : ι → ℝ) (p : ℝ) :
     Tendsto
       (fun z => schwarzChristoffelIntegrand a e z /

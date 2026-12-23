@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Elliptic.LocalMultiplicity
 import TauCeti.Analysis.Complex.Fuchsian.Compactification.Fiber
 
+set_option doc.verso true
+
 /-!
 # Degree of a finite-index quotient map over an interior point
 
@@ -28,7 +30,7 @@ namespace Subgroup
 
 variable {Δ Γ : Subgroup PSL(2, ℝ)}
 
-/-- The fibres of the coset map to the interior fibre over `z` are the sets of cosets with the
+/-- The fibres of the coset map to the interior fibre over {lean}`z` are the sets of cosets with the
 same orbit translate. -/
 private theorem card_fiber_eq_card_orbitOfCosetTranslate
     (h : Δ ≤ Γ) (z : ℍ)
@@ -51,7 +53,7 @@ private theorem card_fiber_eq_card_orbitOfCosetTranslate
     apply Subtype.ext
     simpa only [TauCeti.cosetToOrbitRelMapFiber_apply] using heq
 
-/-- The number of cosets in the fibre of the coset map over the image of `c` is the local
+/-- The number of cosets in the fibre of the coset map over the image of {lean}`c` is the local
 multiplicity of the quotient map there. -/
 private theorem card_fiber_eq_localMultiplicity
     [DiscreteTopology Δ] [DiscreteTopology Γ] (h : Δ ≤ Γ) (z : ℍ)

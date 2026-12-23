@@ -8,12 +8,14 @@ module
 public import TauCeti.Analysis.Complex.Fuchsian.LevelOne.Triangle.Group
 public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Projective.Principal
 
+set_option doc.verso true
+
 /-!
 # Filling the cusp of the modular triangle
 
-In the marking of `TauCeti.ModularGroup.triangleGroupEquiv`, the peripheral generator
-`z` goes to the inverse translation. Imposing the relation `T ^ N = 1` replaces the cusp by
-a cone point of order `N` for `N > 6`. The resulting epimorphism kills exactly the normal
+In the marking of {name}`TauCeti.ModularGroup.triangleGroupEquiv`, the peripheral generator
+$`z` goes to the inverse translation. Imposing the relation $`T^N = 1` replaces the cusp by
+a cone point of order $`N` for $`N > 6`. The resulting epimorphism kills exactly the normal
 closure of that power. It therefore preserves the quotient by the projective principal
 congruence subgroup. Interpreting this abstract quotient as the deck group at prime level
 requires identifying the geometric cover with the compact modular curve cover.
@@ -43,8 +45,8 @@ open TriangleGroup TauCeti.CongruenceSubgroup
 
 variable (N : ℕ)
 
-/-- The cusp-filling homomorphism from the modular group to `Δ(3, 2, N)`.
-The marking sends `S T` to `x`, `S` to `y` and `T⁻¹` to `z`. -/
+/-- The cusp-filling homomorphism from the modular group to $`\Delta(3, 2, N)`. The marking sends
+{lean}`(S * T : PSL(2, ℤ))` to {name}`x`, {name}`S` to {name}`y` and $`T^{-1}` to {name}`z`. -/
 def cuspFilling : PSL(2, ℤ) →* TriangleGroup 3 2 N :=
   (TriangleGroup.lift (x 3 2 N) (y 3 2 N) (z 3 2 N) (x_pow ..) (y_pow ..)
     (pow_zero _) (z_mul_y_mul_x ..)).comp triangleGroupEquiv.symm.toMonoidHom
@@ -96,7 +98,7 @@ theorem ker_cuspFilling :
       (by simp [MonoidHom.mem_ker, inv_pow]))
 
 /-- The kernel of a modular representation contains the filling kernel exactly when
-`f(T)^N = 1`. At level zero this condition is automatic and the cusp remains. -/
+$`f(T)^N = 1`. At level zero this condition is automatic and the cusp remains. -/
 theorem ker_cuspFilling_le_iff {G : Type*} [Monoid G] (f : PSL(2, ℤ) →* G) :
     (cuspFilling N).ker ≤ f.ker ↔ f (T : PSL(2, ℤ)) ^ N = 1 := by
   rw [ker_cuspFilling, ← Subgroup.normalClosure_subset_iff, Set.singleton_subset_iff,
@@ -106,7 +108,7 @@ namespace cuspFilling
 
 variable {N} {G : Type*} [Monoid G] (f : PSL(2, ℤ) →* G) (hf : f (T : PSL(2, ℤ)) ^ N = 1)
 
-/-- Descend a modular representation killing the peripheral power to `Δ(3, 2, N)`. -/
+/-- Descend a modular representation killing the peripheral power to $`\Delta(3, 2, N)`. -/
 def lift : TriangleGroup 3 2 N →* G :=
   (QuotientGroup.lift _ f ((ker_cuspFilling_le_iff N f).mpr hf)).comp
     (QuotientGroup.liftEquiv _ (cuspFilling_surjective N) rfl).symm.toMonoidHom
@@ -155,8 +157,8 @@ theorem cuspFilling_mem_map_GammaProjective_iff (g : PSL(2, ℤ)) :
     cuspFilling N g ∈ (GammaProjective N).map (cuspFilling N) ↔ g ∈ GammaProjective N := by
   rw [← Subgroup.mem_comap, Subgroup.comap_map_eq_self (ker_cuspFilling_le_GammaProjective N)]
 
-/-- The peripheral generator `z` has exact order `N` for positive `N` and infinite order
-at level zero. -/
+/-- The peripheral generator {name}`z` has exact order {lean}`N` for positive {lean}`N` and infinite
+order at level zero. -/
 @[simp]
 theorem _root_.TauCeti.TriangleGroup.orderOf_z_three_two : orderOf (z 3 2 N) = N := by
   refine Nat.dvd_antisymm (orderOf_z_dvd ..) ?_
@@ -165,7 +167,7 @@ theorem _root_.TauCeti.TriangleGroup.orderOf_z_three_two : orderOf (z 3 2 N) = N
   rw [MonoidHom.mem_ker, map_pow, cuspFilling_coe_T, inv_pow, pow_orderOf_eq_one, inv_one]
 
 /-- The image of principal level under filling is normal in the abstract triangle group
-`Δ(3, 2, N)`. -/
+$`\Delta(3, 2, N)`. -/
 instance normal_map_cuspFilling :
     ((GammaProjective N).map (cuspFilling N)).Normal :=
   (GammaProjective_normal N).map _ (cuspFilling_surjective N)
@@ -186,14 +188,15 @@ theorem quotientCuspFillingEquiv_mk (g : PSL(2, ℤ)) :
     quotientCuspFillingEquiv N (QuotientGroup.mk g) = QuotientGroup.mk (cuspFilling N g) :=
   QuotientGroup.liftEquiv_mk _ _ _ g
 
-/-- Whenever `ZMod N` has no zero divisors (in particular at prime level), the quotient
-by the filled principal subgroup is `PSL(2, ZMod N)`. -/
+/-- Whenever {lean}`ZMod N` has no zero divisors (in particular at prime level), the quotient
+by the filled principal subgroup is {lean}`PSL(2, ZMod N)`. -/
 def quotientCuspFillingEquivPSL [NoZeroDivisors (ZMod N)] :
     TriangleGroup 3 2 N ⧸ (GammaProjective N).map (cuspFilling N) ≃* PSL(2, ZMod N) :=
   (quotientCuspFillingEquiv N).symm.trans
     ((quotientGammaProjectiveEquiv N).trans (Matrix.SignedQuotient.equivPSL (ZMod N)))
 
-/-- The equivalence sends the class of an integral lift to its entrywise reduction modulo `N`. -/
+/-- The equivalence sends the class of an integral lift to its entrywise reduction modulo {lean}`N`.
+-/
 @[simp]
 theorem quotientCuspFillingEquivPSL_mk [NoZeroDivisors (ZMod N)] (A : SL(2, ℤ)) :
     quotientCuspFillingEquivPSL N (QuotientGroup.mk (cuspFilling N A)) =

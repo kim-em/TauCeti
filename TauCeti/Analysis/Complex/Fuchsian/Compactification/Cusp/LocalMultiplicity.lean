@@ -8,16 +8,18 @@ module
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Holomorphic
 public import TauCeti.Analysis.Complex.RiemannSurface.LocalMultiplicity
 
+set_option doc.verso true
+
 /-!
 # Local multiplicity of a compactified quotient map at a cusp
 
-For an inclusion of discrete Fuchsian groups, compatible normalized cusp data give local
-coordinates in which the induced map of compactified quotients is a power map. Consequently its
-local multiplicity at the adjoined cusp is the canonical cusp width index. Since that index is the
-relative index of the cusp stabilizers, the local multiplicity at the orbit of a cusp point `c`
-is `[stabilizer Γ c : stabilizer Δ c]`, with no choice of cusp data. When `Δ` is normal in `Γ`,
-conjugating the stabilizers shows that all cusps of `Δ` over one cusp of `Γ` have the same local
-multiplicity.
+For an inclusion of discrete Fuchsian groups, compatible normalized cusp data give local coordinates
+in which the induced map of compactified quotients is a power map. Consequently its local
+multiplicity at the adjoined cusp is the canonical cusp width index. Since that index is the
+relative index of the cusp stabilizers, the local multiplicity at the orbit of a cusp point $`c` is
+$`[\operatorname{stabilizer}(\Gamma, c) : \operatorname{stabilizer}(\Delta, c)]`, with no choice of
+cusp data. When $`\Delta` is normal in $`\Gamma`, conjugating the stabilizers shows that all cusps
+of $`\Delta` over one cusp of $`\Gamma` have the same local multiplicity.
 
 The cusp-coordinate and width conventions follow Diamond and Shurman, *A First Course in Modular
 Forms*, §2.4.
@@ -76,9 +78,9 @@ theorem localMultiplicity_compactifiedQuotientMap_ofCusp_eq_widthIndex [Discrete
   exact localMultiplicity_eq_of_coordinate_eventuallyEq_pow_zero
     he he' hxe hfxe hf hex hefx hpow
 
-/-- The local multiplicity of a compactified quotient map at the orbit of a cusp point `c` is the
-relative index of the smaller group in the stabilizer of `c` in the larger group, that is,
-`[stabilizer Γ c : stabilizer Δ c]`. -/
+/-- The local multiplicity of a compactified quotient map at the orbit of a cusp point {lean}`c` is
+the relative index of the smaller group in the stabilizer of {lean}`c` in the larger group, that is,
+$`[\operatorname{stabilizer}(\Gamma, c) : \operatorname{stabilizer}(\Delta, c)]`. -/
 theorem localMultiplicity_compactifiedQuotientMap_ofCusp_cuspOrbitMk [DiscreteTopology Γ]
     (h : Δ ≤ Γ) (c : Δ.cuspPoints) :
     letI : DiscreteTopology Δ := DiscreteTopology.of_subset ‹DiscreteTopology Γ› h
@@ -93,10 +95,10 @@ theorem localMultiplicity_compactifiedQuotientMap_ofCusp_cuspOrbitMk [DiscreteTo
   rw [← hD, localMultiplicity_compactifiedQuotientMap_ofCusp_eq_widthIndex h D E
     (hDσ.trans hEσ.symm), widthIndex_eq_relIndex, hEc]
 
-/-- **Cusps over one cusp of a normal cover have the same local multiplicity.** When `Δ` is normal
-in `Γ`, two cusps of `Δ` over the same cusp of `Γ` are translates `c₁ = g • c₂` by some `g ∈ Γ`.
-Conjugation by `g` carries the stabilizer of `c₂` to that of `c₁` and preserves `Δ`, so the
-relative indices of the stabilizers agree. -/
+/-- *Cusps over one cusp of a normal cover have the same local multiplicity.* When {lean}`Δ` is
+normal in {lean}`Γ`, two cusps of {lean}`Δ` over the same cusp of {lean}`Γ` are translates
+$`c_1 = g \cdot c_2` by some $`g \in \Gamma`. Conjugation by $`g` carries the stabilizer of $`c_2`
+to that of $`c_1` and preserves {lean}`Δ`, so the relative indices of the stabilizers agree. -/
 theorem localMultiplicity_compactifiedQuotientMap_ofCusp_eq_of_cuspOrbitMap_eq
     [DiscreteTopology Γ] (h : Δ ≤ Γ) [(Δ.subgroupOf Γ).Normal] {C₁ C₂ : Δ.CuspOrbit}
     (hC : cuspOrbitMap h C₁ = cuspOrbitMap h C₂) :

@@ -6,24 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A sign identity for integer powers of `Complex.I`
+# A sign identity for integer powers of {name}`Complex.I`
 
-Since `-1 = I ^ 2` and `I ^ 4 = 1`, multiplying `I ^ (a - b)` by the sign `(-1) ^ (a + b)` reverses
-the exponent: `I ^ (a - b) * (-1) ^ (a + b) = I ^ (b - a)` for natural numbers `a` and `b`. This
+Since $`-1 = I^2` and $`I^4 = 1`, multiplying $`I^{a - b}` by the sign $`(-1)^{a + b}` reverses
+the exponent: $`I^{a - b} \cdot (-1)^{a + b} = I^{b - a}` for natural numbers $`a` and $`b`. This
 sign appears when the magnetic quantum numbers of a matrix element are reflected.
 
 ## Main results
 
-* `Complex.I_zpow_sub_mul_neg_one_pow`: `I ^ (a - b) * (-1) ^ (a + b) = I ^ (b - a)`.
+* {forward}`Complex.I_zpow_sub_mul_neg_one_pow`: $`I^{a - b} \cdot (-1)^{a + b} = I^{b - a}`.
 -/
 
 public section
 
 namespace Complex
 
-/-- Multiplying `I ^ (a - b)` by the sign `(-1) ^ (a + b)` reverses the exponent. -/
+/-- Multiplying $`I^{a - b}` by the sign $`(-1)^{a + b}` reverses the exponent. -/
 theorem I_zpow_sub_mul_neg_one_pow (a b : ℕ) :
     I ^ ((a : ℤ) - b) * (-1) ^ (a + b) = I ^ ((b : ℤ) - a) := by
   -- with `-1 = I ^ 2` the exponents differ by `4 a`, and `I ^ 4 = 1`

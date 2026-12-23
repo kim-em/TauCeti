@@ -12,56 +12,66 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 import TauCeti.Analysis.SpecialFunctions.Exp.ExponentialPolynomial
 import TauCeti.LinearAlgebra.LinearIndependent.Rat
 import TauCeti.RingTheory.MvPolynomial.DirectionalOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear independence of multivariate complex exponential polynomials
 
-For finitely many pairwise distinct complex frequency vectors `w : ι → ℂ`, the functions
-`z ↦ exp (∑ v, w v * z v)` on `ι → ℂ` are linearly independent over `MvPolynomial ι ℂ`: if
-`∑ w ∈ T, MvPolynomial.eval z (P w) * exp (∑ v, w v * z v) = 0` for every `z : ι → ℂ`, then every
-coefficient polynomial `P w` on `T` is zero (`TauCeti.eq_zero_of_sum_eval_mul_cexp`), and
-similarly for frequencies indexed by an injective map on a finite set
-(`TauCeti.eq_zero_of_sum_eval_mul_cexp_of_injOn`).
+For finitely many pairwise distinct complex frequency vectors $`w : \iota \to \mathbb{C}`, the
+functions $`z \mapsto \exp\left(\sum_v w(v) z(v)\right)` on $`\iota \to \mathbb{C}` are linearly
+independent over {forward_lean}`MvPolynomial ι ℂ`: if
+$`\sum_{w \in T} \operatorname{eval}_z(P(w)) \exp\left(\sum_v w(v) z(v)\right) = 0` for every
+$`z : \iota \to \mathbb{C}`, then every coefficient polynomial $`P(w)` on $`T` is zero
+({forward}`TauCeti.eq_zero_of_sum_eval_mul_cexp`), and similarly for frequencies indexed by an
+injective map on a finite set ({forward}`TauCeti.eq_zero_of_sum_eval_mul_cexp_of_injOn`).
 
 The proof reduces to the one-variable theorem
-`TauCeti.eq_zero_of_sum_eval_mul_cexp_eq_zero_of_injOn` along a single complex line through the
-origin chosen via `MvPolynomial.exists_forall_trailingDegree_aeval_C_add_C_mul_X_eq` applied
-simultaneously at the origin to the coefficient polynomials `P k` and the pairwise differences of
-the linear forms `z ↦ ∑ v, w k v * z v`, so every nonzero `P k` stays nonzero as a univariate
-polynomial and the restricted complex frequencies remain pairwise distinct. Fibering a finite
-linear combination of exponential monomials by frequency and expanding in the monomial basis via
-`Finsupp.equivFunOnFinite` also yields `ℂ`-linear independence of the family of exponential
-monomials `(∏ v, z v ^ p.1 v) * exp (∑ v, p.2 v * z v)`
-(`TauCeti.linearIndependent_prod_pow_mul_cexp`,
-`TauCeti.eq_zero_of_sum_mul_prod_pow_mul_cexp_eq_zero`). In transcendence arguments such as the
-Schneider–Lang criterion, this guarantees that an auxiliary exponential polynomial with nontrivial
-coefficients and pairwise distinct frequencies is not identically zero.
+{name}`TauCeti.eq_zero_of_sum_eval_mul_cexp_eq_zero_of_injOn` along a single complex line through
+the origin chosen via {name}`MvPolynomial.exists_forall_trailingDegree_aeval_C_add_C_mul_X_eq`
+applied simultaneously at the origin to the coefficient polynomials $`P(k)` and the pairwise
+differences of the linear forms $`z \mapsto \sum_v w(k, v) z(v)`, so every nonzero $`P(k)` stays
+nonzero as a univariate polynomial and the restricted complex frequencies remain pairwise distinct.
+Fibering a finite linear combination of exponential monomials by frequency and expanding in the
+monomial basis via {name}`Finsupp.equivFunOnFinite` also yields $`\mathbb{C}`-linear independence of
+the family of exponential monomials
+$`\left(\prod_v z(v)^{p_1(v)}\right) \exp\left(\sum_v p_2(v) z(v)\right)`
+({forward}`TauCeti.linearIndependent_prod_pow_mul_cexp`,
+{forward}`TauCeti.eq_zero_of_sum_mul_prod_pow_mul_cexp_eq_zero`). In transcendence arguments such as
+the Schneider–Lang criterion, this guarantees that an auxiliary exponential polynomial with
+nontrivial coefficients and pairwise distinct frequencies is not identically zero.
 
 ## Main results
 
-* `TauCeti.eq_zero_of_sum_eval_mul_cexp_of_injOn`: multivariate exponential polynomials with
-  frequencies injective on `s` have trivial `MvPolynomial ι ℂ`-relations.
-* `TauCeti.eq_zero_of_sum_eval_mul_cexp`: specialization to sums indexed directly by a finite set
-  `T : Finset (ι → ℂ)` of frequencies.
-* `TauCeti.sum_eval_mul_cexp_sum_eq_zero_iff_of_injOn`,
-  `TauCeti.sum_eval_mul_cexp_sum_eq_zero_iff`,
-  `TauCeti.sum_eval_mul_cexp_sum_eq_iff_of_injOn`, and
-  `TauCeti.sum_eval_mul_cexp_sum_eq_iff`: characterization of vanishing and uniqueness of
+* {forward}`TauCeti.eq_zero_of_sum_eval_mul_cexp_of_injOn`: multivariate exponential polynomials
+  with frequencies injective on $`s` have trivial {forward_lean}`MvPolynomial ι ℂ`-relations.
+* {forward}`TauCeti.eq_zero_of_sum_eval_mul_cexp`: specialization to sums indexed directly by a
+  finite set $`T : \operatorname{Finset}(\iota \to \mathbb{C})` of frequencies.
+* {forward}`TauCeti.sum_eval_mul_cexp_sum_eq_zero_iff_of_injOn`,
+  {forward}`TauCeti.sum_eval_mul_cexp_sum_eq_zero_iff`,
+  {forward}`TauCeti.sum_eval_mul_cexp_sum_eq_iff_of_injOn`, and
+  {forward}`TauCeti.sum_eval_mul_cexp_sum_eq_iff`: characterization of vanishing and uniqueness of
   polynomial coefficients.
-* `TauCeti.linearIndependent_prod_pow_mul_cexp` and
-  `TauCeti.eq_zero_of_sum_mul_prod_pow_mul_cexp_eq_zero`: linear independence over `ℂ` of
-  multivariate exponential monomials `(∏ v, z v ^ τ k v) * exp (∑ v, w k v * z v)` with pairwise
-  distinct `(exponent, frequency)` pairs.
-* `TauCeti.sum_mul_prod_pow_mul_cexp_ne_zero`: a nonzero complex combination of exponential
-  monomials whose frequencies are natural combinations of `ℚ`-linearly independent generators,
-  with pairwise distinct `(exponent, multiplier)` pairs, is not identically zero.
+* {forward}`TauCeti.linearIndependent_prod_pow_mul_cexp` and
+  {forward}`TauCeti.eq_zero_of_sum_mul_prod_pow_mul_cexp_eq_zero`: linear independence over
+  $`\mathbb{C}` of multivariate exponential monomials
+  $`\left(\prod_v z(v)^{\tau(k, v)}\right) \exp\left(\sum_v w(k, v) z(v)\right)` with pairwise
+  distinct (exponent, frequency) pairs.
+* {forward}`TauCeti.sum_mul_prod_pow_mul_cexp_ne_zero`: a nonzero complex combination of exponential
+  monomials whose frequencies are natural combinations of $`\mathbb{Q}`-linearly independent
+  generators, with pairwise distinct (exponent, multiplier) pairs, is not identically zero.
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Grundlehren 326,
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, Grundlehren 326,
   Springer (2000), Chapter 4, §4.6 (compare also Exercise 2.5, p. 60).
-* M. Karatarakis, formalization of Baker's theorem (`mkaratarakis/mathlib4`, branch `baker`,
-  commit `1d51891b5b`, `Mathlib/NumberTheory/Transcendental/Baker/ExpIndep.lean`, Apache 2.0).
+* M. Karatarakis, formalization of Baker's theorem
+  ([mkaratarakis/mathlib4](https://github.com/mkaratarakis/mathlib4),
+  [branch baker](https://github.com/mkaratarakis/mathlib4/tree/baker),
+  [commit 1d51891b5b](https://github.com/mkaratarakis/mathlib4/commit/1d51891b5b),
+  [Mathlib/NumberTheory/Transcendental/Baker/ExpIndep.lean](https://github.com/mkaratarakis/mathlib4/blob/1d51891b5b/Mathlib/NumberTheory/Transcendental/Baker/ExpIndep.lean),
+  Apache 2.0).
 -/
 
 public section
@@ -70,10 +80,10 @@ open Finset
 
 namespace TauCeti
 
-/-- **Linear independence of multivariate complex exponential polynomials** for a family of
-frequencies injective on a finite index set `s`. If
-`∑ k ∈ s, MvPolynomial.eval z (P k) * exp (∑ v, w k v * z v) = 0` for every `z : ι → ℂ`, then
-`P k = 0` for all `k ∈ s`. -/
+/-- *Linear independence of multivariate complex exponential polynomials* for a family of
+frequencies injective on a finite index set {lean}`s`. If
+$`\sum_{k \in s} \operatorname{eval}_z(P(k)) \exp\left(\sum_v w(k, v) z(v)\right) = 0` for every
+$`z : \iota \to \mathbb{C}`, then {lean}`P k = 0` for all $`k \in s`. -/
 theorem eq_zero_of_sum_eval_mul_cexp_of_injOn {ι κ : Type*} [Fintype ι] {s : Finset κ}
     {w : κ → ι → ℂ} (hw : Set.InjOn w s) {P : κ → MvPolynomial ι ℂ}
     (hP : ∀ z : ι → ℂ, ∑ k ∈ s, MvPolynomial.eval z (P k) * Complex.exp (∑ v, w k v * z v) = 0) :
@@ -123,17 +133,18 @@ theorem eq_zero_of_sum_eval_mul_cexp_of_injOn {ι κ : Type*} [Fintype ι] {s : 
   by_contra hPk
   exact hu (Sum.inl k) (Finset.mem_disjSum.2 (Or.inl ⟨k, hk, rfl⟩)) hPk (hr k hk)
 
-/-- **Linear independence of multivariate complex exponential polynomials** indexed by a finite set
-`T` of frequency vectors: if `∑ w ∈ T, MvPolynomial.eval z (P w) * exp (∑ v, w v * z v) = 0` for
-every `z : ι → ℂ`, then `P w = 0` for all `w ∈ T`. -/
+/-- *Linear independence of multivariate complex exponential polynomials* indexed by a finite set
+{lean}`T` of frequency vectors: if
+$`\sum_{w \in T} \operatorname{eval}_z(P(w)) \exp\left(\sum_v w(v) z(v)\right) = 0` for every
+$`z : \iota \to \mathbb{C}`, then {lean}`P w = 0` for all $`w \in T`. -/
 theorem eq_zero_of_sum_eval_mul_cexp {ι : Type*} [Fintype ι] {T : Finset (ι → ℂ)}
     {P : (ι → ℂ) → MvPolynomial ι ℂ}
     (hP : ∀ z : ι → ℂ, ∑ w ∈ T, MvPolynomial.eval z (P w) * Complex.exp (∑ v, w v * z v) = 0) :
     ∀ w ∈ T, P w = 0 :=
   eq_zero_of_sum_eval_mul_cexp_of_injOn (fun _ _ _ _ ↦ id) hP
 
-/-- A multivariate complex exponential polynomial with pairwise distinct frequencies on `s`
-vanishes everywhere if and only if all of its coefficient polynomials on `s` vanish. -/
+/-- A multivariate complex exponential polynomial with pairwise distinct frequencies on {lean}`s`
+vanishes everywhere if and only if all of its coefficient polynomials on {lean}`s` vanish. -/
 theorem sum_eval_mul_cexp_sum_eq_zero_iff_of_injOn {ι κ : Type*} [Fintype ι] {s : Finset κ}
     {w : κ → ι → ℂ} (hw : Set.InjOn w s) {P : κ → MvPolynomial ι ℂ} :
     (∀ z : ι → ℂ, ∑ k ∈ s, MvPolynomial.eval z (P k) * Complex.exp (∑ v, w k v * z v) = 0) ↔
@@ -150,7 +161,7 @@ theorem sum_eval_mul_cexp_sum_eq_zero_iff {ι : Type*} [Fintype ι] {T : Finset 
   sum_eval_mul_cexp_sum_eq_zero_iff_of_injOn (fun _ _ _ _ ↦ id)
 
 /-- Uniqueness of polynomial coefficients in a multivariate complex exponential polynomial
-expansion with pairwise distinct frequencies on `s`. -/
+expansion with pairwise distinct frequencies on {lean}`s`. -/
 theorem sum_eval_mul_cexp_sum_eq_iff_of_injOn {ι κ : Type*} [Fintype ι] {s : Finset κ}
     {w : κ → ι → ℂ} (hw : Set.InjOn w s) {P Q : κ → MvPolynomial ι ℂ} :
     (∀ z : ι → ℂ, ∑ k ∈ s, MvPolynomial.eval z (P k) * Complex.exp (∑ v, w k v * z v) =
@@ -174,10 +185,11 @@ theorem sum_eval_mul_cexp_sum_eq_iff {ι : Type*} [Fintype ι] {T : Finset (ι �
         ∀ w ∈ T, P w = Q w :=
   sum_eval_mul_cexp_sum_eq_iff_of_injOn (fun _ _ _ _ ↦ id)
 
-/-- **Linear independence of multivariate complex exponential monomials.** As functions
-`(ι → ℂ) → ℂ`, the exponential monomials
-`z ↦ (∏ v, z v ^ p.1 v) * exp (∑ v, p.2 v * z v)` indexed by `(ι → ℕ) × (ι → ℂ)` are linearly
-independent over `ℂ`. -/
+/-- *Linear independence of multivariate complex exponential monomials.* As functions
+$`(\iota \to \mathbb{C}) \to \mathbb{C}`, the exponential monomials
+$`z \mapsto \left(\prod_v z(v)^{p_1(v)}\right) \exp\left(\sum_v p_2(v) z(v)\right)` indexed by
+$`(\iota \to \mathbb{N}) \times (\iota \to \mathbb{C})` are linearly independent over $`\mathbb{C}`.
+-/
 theorem linearIndependent_prod_pow_mul_cexp {ι : Type*} [Fintype ι] :
     LinearIndependent ℂ
       (fun p : (ι → ℕ) × (ι → ℂ) ↦ fun z : ι → ℂ ↦
@@ -221,10 +233,10 @@ theorem linearIndependent_prod_pow_mul_cexp {ι : Type*} [Fintype ι] :
     simp [MvPolynomial.coeff_monomial, hne1.symm]
   · exact fun h ↦ (h (mem_filter.2 ⟨hp, rfl⟩)).elim
 
-/-- **Linear independence of multivariate complex exponential monomials** for a finite family whose
-`(exponent, frequency)` pairs `k ↦ (τ k, w k)` are pairwise distinct on `s`: if
-`∑ k ∈ s, c k * ((∏ v, z v ^ τ k v) * exp (∑ v, w k v * z v)) = 0` for every `z : ι → ℂ`, then
-`c k = 0` for all `k ∈ s`. -/
+/-- *Linear independence of multivariate complex exponential monomials* for a finite family whose
+(exponent, frequency) pairs $`k \mapsto (\tau k, w k)` are pairwise distinct on {lean}`s`: if
+$`\sum_{k \in s} c(k) \left(\left(\prod_v z(v)^{\tau(k, v)}\right) \exp\left(\sum_v w(k, v) z(v)\right)\right) = 0`
+for every $`z : \iota \to \mathbb{C}`, then {lean}`c k = 0` for all $`k \in s`. -/
 theorem eq_zero_of_sum_mul_prod_pow_mul_cexp_eq_zero {ι κ : Type*} [Fintype ι] {s : Finset κ}
     {τ : κ → ι → ℕ} {w : κ → ι → ℂ} (h : Set.InjOn (fun k ↦ (τ k, w k)) s) {c : κ → ℂ}
     (hc : ∀ z : ι → ℂ,
@@ -239,10 +251,10 @@ theorem eq_zero_of_sum_mul_prod_pow_mul_cexp_eq_zero {ι κ : Type*} [Fintype ι
   simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply]
   exact hc z
 
-/-- **Nonvanishing.** A complex combination of the exponential monomials
-`z ^ τ_λ exp ((t_λ x) · z)`, with pairwise distinct pairs `(τ_λ, t_λ)` and `ℚ`-linearly
-independent `xᵢ`, is not identically zero unless all its coefficients vanish. No common bound on
-the exponents and multipliers is assumed. -/
+/-- *Nonvanishing.* A complex combination of the exponential monomials
+$`z^{\tau_\lambda} \exp((t_\lambda x) \cdot z)`, with pairwise distinct pairs
+$`(\tau_\lambda, t_\lambda)` and $`\mathbb{Q}`-linearly independent $`x_i`, is not identically zero
+unless all its coefficients vanish. No common bound on the exponents and multipliers is assumed. -/
 theorem sum_mul_prod_pow_mul_cexp_ne_zero {ι κ Λ : Type*} [Fintype ι] [Fintype κ] [Fintype Λ]
     {τ : Λ → ι → ℕ} {t : Λ → κ → ℕ} (hτt : Function.Injective fun a ↦ (τ a, t a))
     {x : κ → ι → ℂ} (hx : LinearIndependent ℚ x) {p : Λ → ℂ} (hp : p ≠ 0) :

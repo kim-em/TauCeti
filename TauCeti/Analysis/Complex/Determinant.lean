@@ -13,32 +13,38 @@ import Mathlib.LinearAlgebra.Complex.Determinant
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.LinearAlgebra.Complex.Determinant
 import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real determinant of a complex dilation-rotation
 
-Multiplication by `c : ℂ`, read as a real-linear map of the plane, has determinant `‖c‖ ^ 2`
-(`ContinuousLinearMap.det_restrictScalars_smulRight_one`): it is the rotation by `arg c` scaled by
-`‖c‖`, and a dilation of ratio `‖c‖` multiplies area by `‖c‖ ^ 2`. It is the continuous-linear
-form, at the complex line, of `LinearMap.det_restrictScalars_eq_normSq`.
+Multiplication by $`c : \mathbb{C}`, read as a real-linear map of the plane, has determinant
+$`\|c\|^2` ({forward}`ContinuousLinearMap.det_restrictScalars_smulRight_one`): it is the rotation by
+$`\arg c` scaled by $`\|c\|`, and a dilation of ratio $`\|c\|` multiplies area by $`\|c\|^2`. It is
+the continuous-linear form, at the complex line, of {name}`LinearMap.det_restrictScalars_eq_normSq`.
 
-The map is written as `ContinuousLinearMap.smulRight 1 c` because that is the shape in which
-`HasDerivAt.hasFDerivAt` presents the Fréchet derivative of a function of one complex variable, so
-this is the Jacobian determinant of a complex differentiable map of the plane.
+The map is written as {name}`ContinuousLinearMap.smulRight` applied to $`1` and $`c` because that is
+the shape in which
+{name (scope := "Mathlib.Analysis.Calculus.Deriv.Basic")}`HasDerivAt.hasFDerivAt` presents the
+Fréchet derivative of a function of one complex variable, so this is the Jacobian determinant of a
+complex differentiable map of the plane.
 
-Complex conjugation reverses orientation: as a real-linear map it has determinant `-1`
-(`Complex.det_conjCLE`), so composing with it negates a real determinant
-(`ContinuousLinearMap.det_conjCLE_comp`). Together with the previous formula this gives the
-Jacobian `-‖c‖ ^ 2` of an antiholomorphic map `z ↦ conj (f z)` with `f' z = c`. In terms of
-orientations, conjugation carries every orientation of the plane to its opposite
-(`Orientation.map_conjCLE_eq_neg`).
+Complex conjugation reverses orientation: as a real-linear map it has determinant $`-1`
+({forward}`Complex.det_conjCLE`), so composing with it negates a real determinant
+({forward}`ContinuousLinearMap.det_conjCLE_comp`). Together with the previous formula this gives the
+Jacobian $`-\|c\|^2` of an antiholomorphic map $`z \mapsto \operatorname{conj}(f(z))` with
+$`f'(z) = c`. In terms of orientations, conjugation carries every orientation of the plane to its
+opposite ({forward}`Orientation.map_conjCLE_eq_neg`).
 
-A two-form on the plane is a multiple of the oriented area `Im (conj v * v')`, by a positive factor
-exactly when it is positive on the frame `(1, i)`, for instance when it tames multiplication by
-`i`. So a real-linear map `T` of nonnegative determinant keeps such a form nonnegative on the
-images of the pairs on which another such form is positive
-(`ContinuousAlternatingMap.apply_map_nonneg_of_det_nonneg`): this is how a map of nonnegative
-Jacobian pulls back an area form taming the complex structure of a Riemann surface to a
+A two-form on the plane is a multiple of the oriented area
+$`\operatorname{Im}(\operatorname{conj}(v) \cdot v')`, by a positive factor exactly when it is
+positive on the frame $`(1, i)`, for instance when it tames multiplication by $`i`. So a real-linear
+map $`T` of nonnegative determinant keeps such a form nonnegative on the images of the pairs on
+which another such form is positive
+({forward}`ContinuousAlternatingMap.apply_map_nonneg_of_det_nonneg`): this is how a map of
+nonnegative Jacobian pulls back an area form taming the complex structure of a Riemann surface to a
 nonnegative one.
 -/
 
@@ -46,8 +52,8 @@ public section
 
 namespace ContinuousLinearMap
 
-/-- **The Jacobian of a complex dilation-rotation.** Multiplication by `c : ℂ`, read as an
-`ℝ`-linear map of the plane, has determinant `‖c‖ ^ 2`. -/
+/-- *The Jacobian of a complex dilation-rotation.* Multiplication by $`c : \mathbb{C}`, read as an
+$`\mathbb{R}`-linear map of the plane, has determinant $`\|c\|^2`. -/
 theorem det_restrictScalars_smulRight_one (c : ℂ) :
     ((smulRight (1 : ℂ →L[ℂ] ℂ) c).restrictScalars ℝ).det = ‖c‖ ^ 2 := by
   rw [det, coe_restrictScalars, LinearMap.det_restrictScalars_eq_normSq,
@@ -64,10 +70,10 @@ end ContinuousLinearMap
 
 namespace ContinuousAlternatingMap
 
-/-- **Maps of nonnegative Jacobian keep oriented areas nonnegative.** Let `ω` and `ω'` be two-forms
-on the plane `ℂ`, positive and nonnegative respectively on the frame `(1, i)`. A real-linear map
-`T` of the plane of nonnegative determinant sends every pair `(v, v')` with `ω(v, v') > 0` to a
-pair with `ω'(T v, T v') ≥ 0`. -/
+/-- *Maps of nonnegative Jacobian keep oriented areas nonnegative.* Let {lean}`ω` and {lean}`ω'` be
+two-forms on the plane $`\mathbb{C}`, positive and nonnegative respectively on the frame $`(1, i)`.
+A real-linear map {lean}`T` of the plane of nonnegative determinant sends every pair $`(v, v')` with
+$`\omega(v, v') > 0` to a pair with $`\omega'(T v, T v') \ge 0`. -/
 theorem apply_map_nonneg_of_det_nonneg (ω ω' : ℂ [⋀^Fin 2]→L[ℝ] ℝ)
     (hω : 0 < ω ![1, Complex.I]) (hω' : 0 ≤ ω' ![1, Complex.I]) {T : ℂ →L[ℝ] ℂ}
     (hT : 0 ≤ T.det) {v v' : ℂ} (h : 0 < ω ![v, v']) : 0 ≤ ω' ![T v, T v'] := by
@@ -86,7 +92,7 @@ end ContinuousAlternatingMap
 
 namespace Complex
 
-/-- Complex conjugation, as a real-linear map of the plane, has determinant `-1`. -/
+/-- Complex conjugation, as a real-linear map of the plane, has determinant $`-1`. -/
 @[simp]
 theorem det_conjCLE : (conjCLE : ℂ →L[ℝ] ℂ).det = -1 := by
   simp [ContinuousLinearMap.det]
@@ -95,8 +101,8 @@ end Complex
 
 namespace Orientation
 
-/-- **Complex conjugation reverses the orientations of the plane.** Transporting an orientation of
-`ℂ`, as a real vector space, along complex conjugation gives the opposite orientation. -/
+/-- *Complex conjugation reverses the orientations of the plane.* Transporting an orientation of
+$`\mathbb{C}`, as a real vector space, along complex conjugation gives the opposite orientation. -/
 theorem map_conjCLE_eq_neg {ι : Type*} [Fintype ι] (ω : Orientation ℝ ℂ ι)
     (h : Fintype.card ι = 2) :
     ω.map ι (Complex.conjCLE : ℂ ≃L[ℝ] ℂ).toLinearEquiv = -ω := by

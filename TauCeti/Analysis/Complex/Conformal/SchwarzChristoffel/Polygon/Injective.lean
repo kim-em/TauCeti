@@ -13,10 +13,12 @@ public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Polygon.Boun
 import Mathlib.Order.SuccPred.Fin
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 
+set_option doc.verso true
+
 /-!
 # Simplicity of the convex Schwarz--Christoffel boundary
 
-Strictly ordered prevertices and exponents in `(-1, 0)` summing to `-2` give an injective
+Strictly ordered prevertices and exponents in $`(-1, 0)` summing to $`-2` give an injective
 compactified Schwarz--Christoffel boundary. Nonadjacent bounded sides are disjoint, adjacent
 bounded sides meet only at their common corner, and the bounded boundary arc lies strictly above
 the horizontal closing side except at its endpoints. The two unbounded arcs occupy opposite sides
@@ -24,8 +26,8 @@ of the vertex at infinity. Thus the complete polygon boundary is a Jordan curve.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -63,7 +65,7 @@ theorem schwarzChristoffelBoundary_injOn_prevertex_interval
       (by simp only [Fin.lt_def] at hij; omega)
     exact False.elim (Set.disjoint_left.mp hd hzi hzj)
 
-/-- Strictly ordered prevertices with exponents in `(-1, 0)` summing to `-2` give an injective
+/-- Strictly ordered prevertices with exponents in $`(-1, 0)` summing to $`-2` give an injective
 Schwarz--Christoffel boundary on the one-point compactification of the real line. -/
 theorem schwarzChristoffelCompactifiedBoundary_injective
     (a e : Fin (n + 1) → ℝ) (z₀ : UpperHalfPlane) (ha : StrictMono a)

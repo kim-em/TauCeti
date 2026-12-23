@@ -8,29 +8,32 @@ module
 public import TauCeti.Analysis.Complex.GrowthOrder.Zero.Count
 public import TauCeti.Analysis.PSeries
 import TauCeti.Analysis.Complex.DivisorFactorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Summability over zeros of an entire function of finite order
 
-The zeros of an entire function of order at most `A`, counted with multiplicity,
-have summable reciprocal `p`th powers
-whenever `p > A`. Nonpositive exponents reduce to constants by Liouville's theorem.
-For order below two this is, with natural multiplicities, the inverse-square summability that the
-genus-one product `TauCeti.divisorProductOne` assumes.
-The family is indexed by the support of Mathlib's native divisor on the whole plane.
-Its integer values are nonnegative because the function is entire.
-The same family indexed by all nonzero complex numbers, with analytic orders as weights, is
-`TauCeti.OrderLE.summable_analyticOrderNatAt_mul_norm_inv_rpow`.
+The zeros of an entire function of order at most $`A`, counted with multiplicity, have summable
+reciprocal $`p`th powers whenever $`p > A`. Nonpositive exponents reduce to constants by Liouville's
+theorem. For order below two this is, with natural multiplicities, the inverse-square summability
+that the genus-one product
+{name (scope := "TauCeti.Analysis.Complex.CanonicalProduct.Divisor")}`TauCeti.divisorProductOne`
+assumes. The family is indexed by the support of Mathlib's native divisor on the whole plane. Its
+integer values are nonnegative because the function is entire. The same family indexed by all
+nonzero complex numbers, with analytic orders as weights, is
+{forward}`TauCeti.OrderLE.summable_analyticOrderNatAt_mul_norm_inv_rpow`.
 
-The proof uses `TauCeti.OrderLE.eventually_sum_divisor_le` at an intermediate
-exponent `B < p`, followed by the dyadic counting criterion
-`TauCeti.summable_mul_rpow_of_count_growth`. Local finiteness of the
+The proof uses {name}`TauCeti.OrderLE.eventually_sum_divisor_le` at an intermediate
+exponent $`B < p`, followed by the dyadic counting criterion
+{name}`TauCeti.summable_mul_rpow_of_count_growth`. Local finiteness of the
 native divisor handles the zeros in the unit disk. No enumeration of the
 zeros is required.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Chapter 11.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Chapter 11.
 -/
 
 public section
@@ -40,8 +43,8 @@ open scoped BigOperators
 
 namespace TauCeti
 
-/-- The reciprocal `p`th powers of the zeros of an entire function of order at most `A`
-are summable with their divisor multiplicities for every `p > A`. For positive `p`, the
+/-- The reciprocal {lean}`p`th powers of the zeros of an entire function of order at most {lean}`A`
+are summable with their divisor multiplicities for every $`p > A`. For positive {lean}`p`, the
 term at the origin is zero under the totalized real-power convention. -/
 theorem OrderLE.summable_divisor_mul_norm_rpow {f : ℂ → ℂ} {A p : ℝ}
     (h : OrderLE f A) (hf : Differentiable ℂ f) (hAp : A < p) :
@@ -95,9 +98,9 @@ theorem OrderLE.summable_divisor_mul_norm_rpow {f : ℂ → ℂ} {A p : ℝ}
     rw [heq]
     simp [MeromorphicOn.divisor_const]
 
-/-- The reciprocal `p`th powers of the nonzero complex numbers, weighted by the analytic orders of
-an entire function of order at most `A`, are summable for every `p > A`. Only the zeros of `f`
-have nonzero weight. -/
+/-- The reciprocal {lean}`p`th powers of the nonzero complex numbers, weighted by the analytic
+orders of an entire function of order at most {lean}`A`, are summable for every $`p > A`. Only the
+zeros of {lean}`f` have nonzero weight. -/
 theorem OrderLE.summable_analyticOrderNatAt_mul_norm_inv_rpow {f : ℂ → ℂ} {A p : ℝ}
     (h : OrderLE f A) (hf : Differentiable ℂ f) (hAp : A < p) :
     Summable (fun α : {a : ℂ // a ≠ 0} ↦ (analyticOrderNatAt f α : ℝ) * ‖(α : ℂ)‖⁻¹ ^ p) := by
@@ -112,7 +115,7 @@ theorem OrderLE.summable_analyticOrderNatAt_mul_norm_inv_rpow {f : ℂ → ℂ} 
 
 /-- The zeros of an entire function of order less than two are inverse-square summable with their
 natural multiplicities. This is the summability hypothesis of the genus-one product
-`TauCeti.divisorProductOne`. -/
+{name (scope := "TauCeti.Analysis.Complex.CanonicalProduct.Divisor")}`TauCeti.divisorProductOne`. -/
 theorem OrderLE.summable_divisor_toNat_mul_norm_inv_sq {f : ℂ → ℂ} {A : ℝ} (h : OrderLE f A)
     (hf : Differentiable ℂ f) (hA : A < 2) :
     Summable (fun ρ : (MeromorphicOn.divisor f Set.univ).support ↦

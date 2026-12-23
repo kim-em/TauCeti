@@ -8,21 +8,24 @@ module
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.AutomorphySheaf.LineBundle
 public import TauCeti.Geometry.Manifold.VectorBundle.PreferredChartReading
 import TauCeti.Analysis.Complex.Fuchsian.Elliptic.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orders of local automorphic forms at elliptic points
 
-Let `τ` lie over `x` on the compactified quotient, with stabilizer of order `e` in the
-effective group. A local section of the automorphy line bundle of order `m` at `x`
-gives a form of order `m * e + r` at `τ`, where `r` is the order of the local frame
+Let $`\tau` lie over $`x` on the compactified quotient, with stabilizer of order $`e` in the
+effective group. A local section of the automorphy line bundle of order $`m` at $`x`
+gives a form of order $`m \cdot e + r` at $`\tau`, where $`r` is the order of the local frame
 viewed as an automorphic form on the upper half-plane. This last order can be positive
 even though the frame generates the sheaf on the quotient.
 
-* `Subgroup.CompactifiedQuotient.IsAutomorphyFrame.analyticOrderAt_section` gives the formula
+* {name}`Subgroup.CompactifiedQuotient.IsAutomorphyFrame.analyticOrderAt_section` gives the formula
   in terms of the coefficient of a local form.
-* `Subgroup.CompactifiedQuotient.analyticOrderAt_automorphyBundleSectionsEquiv` gives it
+* {forward}`Subgroup.CompactifiedQuotient.analyticOrderAt_automorphyBundleSectionsEquiv` gives it
   directly for a section in the preferred trivialization of the automorphy line bundle.
-* `Subgroup.CompactifiedQuotient.le_analyticOrderAt_automorphyBundleSectionsEquiv_iff`
+* {forward}`Subgroup.CompactifiedQuotient.le_analyticOrderAt_automorphyBundleSectionsEquiv_iff`
   detects an arbitrary vanishing condition on the section by testing the form.
 
 The formulas allow the zero germ, whose order is infinite.
@@ -44,7 +47,7 @@ variable {Γ' : _root_.Subgroup SL(2, ℝ)} {k : ℤ}
   (hk : -1 ∈ Γ' → Even k) {U : Opens Γ.CompactifiedQuotient}
 
 /-- Vanishing order of the local form associated to a holomorphic section of the automorphy
-line bundle. The preferred chart reading uses the section extended by zero outside `U`. -/
+line bundle. The preferred chart reading uses the section extended by zero outside {lean}`U`. -/
 theorem analyticOrderAt_automorphyBundleSectionsEquiv
     (s : (holomorphicSectionSheaf 𝓘(ℂ) ℂ (automorphyBundleCore hΓ hk).Fiber).obj.obj (op U))
     {τ : ℍ} (hτ : ofQuotient (Quotient.mk (orbitRel Γ ℍ) τ) ∈ U) :
@@ -71,9 +74,9 @@ theorem analyticOrderAt_automorphyBundleSectionsEquiv
   exact (isAutomorphyFrame_automorphyFrameAt hΓ hk x).analyticOrderAt_section hΓ.le hG
     ⟨hτ, mem_automorphyFrameDomain hΓ hk x⟩
 
-/-- A section vanishes to order at least `n` precisely when the order of its associated
+/-- A section vanishes to order at least {lean}`n` precisely when the order of its associated
 form is at least the ramification-weighted prescription plus the order of the frame.
-Taking `n = ⊤` detects vanishing of the germ. -/
+Taking $`n = \top` detects vanishing of the germ. -/
 theorem le_analyticOrderAt_automorphyBundleSectionsEquiv_iff
     (s : (holomorphicSectionSheaf 𝓘(ℂ) ℂ (automorphyBundleCore hΓ hk).Fiber).obj.obj (op U))
     {τ : ℍ} (hτ : ofQuotient (Quotient.mk (orbitRel Γ ℍ) τ) ∈ U) (n : ℕ∞) :

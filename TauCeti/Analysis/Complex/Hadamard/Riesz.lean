@@ -9,17 +9,20 @@ public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 public import TauCeti.Analysis.Complex.Hadamard.OrderOne
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
+set_option doc.verso true
+
 /-!
 # The zero contribution for the first Riesz kernel
 
-A zero `ρ` of multiplicity `m` contributes `m y^ρ / (ρ (1 - ρ))` to a first Riesz explicit
-formula. This file proves absolute convergence, continuity and power bounds for the zero sum, and
-relates its Mellin transform to the logarithmic derivative after subtracting the affine interpolant
-at `0` and `1`. It treats the entire factor of the completed function, not the gamma factors
-or the trivial-zero correction.
+A zero $`\rho` of multiplicity $`m` contributes $`m y^{\rho} / (\rho (1 - \rho))` to a first Riesz
+explicit formula. This file proves absolute convergence, continuity and power bounds for the zero
+sum, and relates its Mellin transform to the logarithmic derivative after subtracting the affine
+interpolant at $`0` and $`1`. It treats the entire factor of the completed function, not the gamma
+factors or the trivial-zero correction.
 
-The partial-fraction calculation uses `OrderLE.logDeriv_eq_add_tsum`, the genus-one Hadamard
-expansion of the logarithmic derivative.
+The partial-fraction calculation uses
+{name (full := TauCeti.OrderLE.logDeriv_eq_add_tsum)}`OrderLE.logDeriv_eq_add_tsum`, the genus-one
+Hadamard expansion of the logarithmic derivative.
 -/
 
 public section
@@ -77,8 +80,8 @@ theorem OrderLE.summable_norm_rieszZeroSeries {A σ : ℝ} (h : OrderLE f A)
   refine ((h.summable_norm_divisor_div_mul_one_sub hf hA).mul_right (y ^ σ)).of_nonneg_of_le
     (fun _ ↦ norm_nonneg _) (fun ρ ↦ norm_rieszTerm_le hf hσ ρ hy)
 
-/-- A right bound `σ` on the zeros gives a `y^σ` bound for the first Riesz zero series on `y ≥ 1`.
-The coefficient sum is independent of `σ`. -/
+/-- A right bound {lean}`σ` on the zeros gives a $`y^{\sigma}` bound for the first Riesz zero series
+on $`y \ge 1`. The coefficient sum is independent of {lean}`σ`. -/
 theorem OrderLE.norm_rieszZeroSeries_le {A σ : ℝ} (h : OrderLE f A)
     (hf : Differentiable ℂ f) (hA : A < 2) (hσ : ∀ ρ, f ρ = 0 → ρ.re ≤ σ)
     {y : ℝ} (hy : 1 ≤ y) :
@@ -91,9 +94,10 @@ theorem OrderLE.norm_rieszZeroSeries_le {A σ : ℝ} (h : OrderLE f A)
     (hs.tsum_le_tsum (fun ρ ↦ norm_rieszTerm_le hf hσ ρ hy)
       ((h.summable_norm_divisor_div_mul_one_sub hf hA).mul_right (y ^ σ)))
 
-/-- The affine interpolation of the logarithmic derivative at `0` and `1` minus the logarithmic
-derivative at `s` is the partial-fraction series with first Riesz weights, multiplied by
-`s (s - 1)`. No division by `s` or `s - 1` is needed, so the identity includes both endpoints. -/
+/-- The affine interpolation of the logarithmic derivative at $`0` and $`1` minus the logarithmic
+derivative at {lean}`s` is the partial-fraction series with first Riesz weights, multiplied by
+$`s(s - 1)`. No division by {lean}`s` or $`s - 1` is needed, so the identity includes both
+endpoints. -/
 theorem OrderLE.hasSum_riesz_divisor_logDeriv (h : OrderLE f 1) (hf : Differentiable ℂ f)
     (h0 : f 0 ≠ 0) (h1 : f 1 ≠ 0) {s : ℂ} (hs : f s ≠ 0) :
     HasSum (fun ρ : (MeromorphicOn.divisor f univ).support ↦
@@ -118,7 +122,7 @@ theorem OrderLE.hasSum_riesz_divisor_logDeriv (h : OrderLE f 1) (hf : Differenti
     ring
   · ring
 
-/-- The first Riesz zero series is continuous up to `y = 1`. -/
+/-- The first Riesz zero series is continuous up to $`y = 1`. -/
 theorem OrderLE.continuousOn_rieszZeroSeries {A σ : ℝ} (h : OrderLE f A)
     (hf : Differentiable ℂ f) (hA : A < 2) (hσ : ∀ ρ, f ρ = 0 → ρ.re ≤ σ) :
     ContinuousOn (rieszZeroSeries f) (Ici 1) := by
@@ -160,7 +164,7 @@ theorem OrderLE.integrableOn_rieszZeroSeries_mul_cpow {A σ : ℝ} (h : OrderLE 
     simp [sub_eq_add_neg, add_assoc]
 
 /-- The upper-tail Mellin integral of the first Riesz zero series is the sum of the simple
-fractions with residues `m_ρ / (ρ (1 - ρ))`. -/
+fractions with residues $`m_{\rho} / (\rho (1 - \rho))`. -/
 theorem OrderLE.hasSum_integral_rieszZeroSeries_mul_cpow {A σ : ℝ} (h : OrderLE f A)
     (hf : Differentiable ℂ f) (hA : A < 2) (hσ : ∀ ρ, f ρ = 0 → ρ.re ≤ σ)
     {s : ℂ} (hs : σ < s.re) :

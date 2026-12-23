@@ -12,39 +12,42 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import TauCeti.Analysis.Complex.QuadraticLeviForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Levi form of `-log (1 - ‖g‖²)`
+# The Levi form of $`-\log(1 - \|g\|^2)`
 
-For a smooth map `g` into a real inner product space, the function `y ↦ -log (1 - ‖g y‖²)` is
-smooth where `‖g‖ < 1`. For a holomorphic map `g` from a complex normed space into a complex
-inner product space, writing this function as `h ∘ ‖g‖²` with
-`h t = -log (1 - t)` convex and increasing, its Levi diagonal at `v` is at least
-`h'(‖g‖²) ‖Dg(v)‖² ≥ ‖Dg(v)‖²`, since the Levi diagonal of `‖g‖²` is exactly `‖Dg(v)‖²`
-(`TauCeti.re_leviForm_norm_sq_sub_comp_apply_self`). Such functions are the building blocks of
-plurisubharmonic exhaustions of domains cut out by inequalities `‖g‖ < 1`.
+For a smooth map $`g` into a real inner product space, the function
+$`y \mapsto -\log(1 - \|g(y)\|^2)` is smooth where $`\|g\| < 1`. For a holomorphic map $`g` from a
+complex normed space into a complex inner product space, writing this function as $`h \circ \|g\|^2`
+with $`h(t) = -\log(1 - t)` convex and increasing, its Levi diagonal at $`v` is at least
+$`h'(\|g\|^2) \|Dg(v)\|^2 \ge \|Dg(v)\|^2`, since the Levi diagonal of $`\|g\|^2` is exactly
+$`\|Dg(v)\|^2` ({name}`TauCeti.re_leviForm_norm_sq_sub_comp_apply_self`). Such functions are the
+building blocks of plurisubharmonic exhaustions of domains cut out by inequalities $`\|g\| < 1`.
 
-On the open unit ball of a complex inner product space, `-log (1 - ‖z‖²)` is the Kähler potential
-of complex hyperbolic space, and its Levi form is the Bergman-type Hermitian metric
+On the open unit ball of a complex inner product space, $`-\log(1 - \|z\|^2)` is the Kähler
+potential of complex hyperbolic space, and its Levi form is the Bergman-type Hermitian metric
 
-`h_x(v, w) = ⟪v, w⟫ / (1 - ‖x‖²) + ⟪v, x⟫ ⟪x, w⟫ / (1 - ‖x‖²)²`,
+$`h_x(v, w) = \langle v, w\rangle / (1 - \|x\|^2) + \langle v, x\rangle \langle x, w\rangle / (1 - \|x\|^2)^2`,
 
-whose determinant in an orthonormal basis of `ℂⁿ` is `(1 - ‖x‖²)^(-(n + 1))`.
+whose determinant in an orthonormal basis of $`\mathbb{C}^n` is $`(1 - \|x\|^2)^{-(n + 1)}`.
 
 ## Main declarations
 
-* `TauCeti.contDiffAt_neg_log_one_sub_norm_sq`: `-log (1 - ‖g‖²)` is as smooth as `g` where
-  `‖g‖ < 1`.
-* `TauCeti.norm_fderiv_apply_sq_le_re_leviForm_neg_log_one_sub_norm_sq`: the Levi form of
-  `-log (1 - ‖g‖²)` dominates `‖Dg(·)‖²` for holomorphic `g` with `‖g‖ < 1`.
-* `TauCeti.leviForm_neg_log_one_sub_norm_sq_apply`: the Levi form of `-log (1 - ‖z‖²)` on the unit
-  ball of a complex inner product space, in closed form.
-* `TauCeti.det_toMatrix₂_leviForm_neg_log_one_sub_norm_sq`: its determinant in an orthonormal
-  basis is `(1 - ‖x‖²)^(-(n + 1))`.
+* {forward}`TauCeti.contDiffAt_neg_log_one_sub_norm_sq`: $`-\log(1 - \|g\|^2)` is as smooth as $`g`
+  where $`\|g\| < 1`.
+* {forward}`TauCeti.norm_fderiv_apply_sq_le_re_leviForm_neg_log_one_sub_norm_sq`: the Levi form of
+  $`-\log(1 - \|g\|^2)` dominates $`\|Dg(\cdot)\|^2` for holomorphic $`g` with $`\|g\| < 1`.
+* {forward}`TauCeti.leviForm_neg_log_one_sub_norm_sq_apply`: the Levi form of $`-\log(1 - \|z\|^2)`
+  on the unit ball of a complex inner product space, in closed form.
+* {forward}`TauCeti.det_toMatrix₂_leviForm_neg_log_one_sub_norm_sq`: its determinant in an
+  orthonormal basis is $`(1 - \|x\|^2)^{-(n + 1)}`.
 
 ## References
 
-* L. Hörmander, *An introduction to complex analysis in several variables*, 3rd ed.,
+* L. Hörmander, _An introduction to complex analysis in several variables_, 3rd ed.,
   North-Holland, 1990, §2.6.
 -/
 
@@ -54,8 +57,8 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- `y ↦ -log (1 - ‖g y‖²)` is as smooth as the map `g` into a real or complex inner product space
-where `‖g‖ < 1`. -/
+/-- $`y \mapsto -\log(1 - \|g(y)\|^2)` is as smooth as the map {lean}`g` into a real or complex
+inner product space where $`\|g\| < 1`. -/
 theorem contDiffAt_neg_log_one_sub_norm_sq (𝕜 : Type*) {G F : Type*} [RCLike 𝕜]
     [NormedAddCommGroup G] [NormedSpace ℝ G] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
     [NormedSpace ℝ F] {g : G → F} {x : G} {n : WithTop ℕ∞} (hg : ContDiffAt ℝ n g x)
@@ -66,10 +69,11 @@ theorem contDiffAt_neg_log_one_sub_norm_sq (𝕜 : Type*) {G F : Type*} [RCLike 
 variable {V E : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   [NormedAddCommGroup E] [InnerProductSpace ℂ E] {g : V → E} {x : V}
 
-/-- **The Levi form of `-log (1 - ‖g‖²)`.** For a holomorphic map `g` into a complex inner product
-space with `‖g x‖ < 1`, the Levi diagonal of `y ↦ -log (1 - ‖g y‖²)` at `x` in the direction `v`
-is at least `‖Dg(x) v‖²`. In particular its Levi form at `x` is positive semidefinite, and
-positive definite (the function is strictly plurisubharmonic at `x`) when `Dg(x)` is injective. -/
+/-- *The Levi form of $`-\log(1 - \|g\|^2)`.* For a holomorphic map {lean}`g` into a complex inner
+product space with {lean}`‖g x‖ < 1`, the Levi diagonal of $`y \mapsto -\log(1 - \|g(y)\|^2)` at
+{lean}`x` in the direction {lean}`v` is at least $`\|Dg(x)\, v\|^2`. In particular its Levi form at
+{lean}`x` is positive semidefinite, and positive definite (the function is strictly plurisubharmonic
+at {lean}`x`) when $`Dg(x)` is injective. -/
 theorem norm_fderiv_apply_sq_le_re_leviForm_neg_log_one_sub_norm_sq (hg : ContDiffAt ℂ 2 g x)
     (hx : ‖g x‖ < 1) (v : V) :
     ‖fderiv ℂ g x v‖ ^ 2 ≤ (leviForm (fun y ↦ -Real.log (1 - ‖g y‖ ^ 2)) x v v).re := by
@@ -93,9 +97,9 @@ section InnerProductSpace
 
 variable {x : E}
 
-/-- **The Levi form of `-log (1 - ‖z‖²)`** on the open unit ball of a complex inner product space:
-`h_x(v, w) = ⟪v, w⟫ / (1 - ‖x‖²) + ⟪v, x⟫ ⟪x, w⟫ / (1 - ‖x‖²)²`. This is the invariant Kähler
-metric of complex hyperbolic space in the ball model. -/
+/-- *The Levi form of $`-\log(1 - \|z\|^2)`* on the open unit ball of a complex inner product space:
+$`h_x(v, w) = \langle v, w\rangle / (1 - \|x\|^2) + \langle v, x\rangle \langle x, w\rangle / (1 - \|x\|^2)^2`.
+This is the invariant Kähler metric of complex hyperbolic space in the ball model. -/
 theorem leviForm_neg_log_one_sub_norm_sq_apply (hx : ‖x‖ < 1) (v w : E) :
     leviForm (fun z ↦ -Real.log (1 - ‖z‖ ^ 2)) x v w =
       inner ℂ v w / (1 - ‖x‖ ^ 2 : ℂ) + inner ℂ v x * inner ℂ x w / (1 - ‖x‖ ^ 2 : ℂ) ^ 2 := by
@@ -108,9 +112,9 @@ theorem leviForm_neg_log_one_sub_norm_sq_apply (hx : ‖x‖ < 1) (v w : E) :
   simp [extendRCLike_fderiv_norm_sq, inner_conj_symm, map_ofNat]
   ring
 
-/-- **The determinant of the Levi form of `-log (1 - ‖z‖²)`**: in an orthonormal basis of an
-`n`-dimensional complex inner product space, the matrix of its Levi form at a point `x` of the
-open unit ball has determinant `(1 - ‖x‖²)^(-(n + 1))`. -/
+/-- *The determinant of the Levi form of $`-\log(1 - \|z\|^2)`*: in an orthonormal basis of an
+$`n`-dimensional complex inner product space, the matrix of its Levi form at a point {lean}`x` of
+the open unit ball has determinant $`(1 - \|x\|^2)^{-(n + 1)}`. -/
 theorem det_toMatrix₂_leviForm_neg_log_one_sub_norm_sq {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : OrthonormalBasis ι ℂ E) (hx : ‖x‖ < 1) :
     (LinearMap.toMatrix₂ b.toBasis b.toBasis

@@ -12,47 +12,52 @@ import Mathlib.Analysis.Analytic.Polynomial
 import TauCeti.Analysis.Complex.NegLogOneSubNormSq
 import TauCeti.Analysis.Complex.PiBall
 import TauCeti.Analysis.SpecialFunctions.Log.NegLogOneSub
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The plurisubharmonic exhaustion of a polynomial polyhedron
 
-For a radius `R` and a finite set `s` of polynomials on `ℂⁿ`, the open set
-`D = ball 0 R ∩ ⋂_{p ∈ s} {|p| < 1}` is cut out by the strict inequalities defining the
-polynomial polyhedron `TauCeti.polynomialPolyhedron R s`; it is the interior of the polyhedron
-when `R ≠ 0` and the polynomials are nonconstant (`TauCeti.interior_polynomialPolyhedron`). Since
-the norm on `ι → ℂ` is the sup norm, `ball 0 R` is the open polydisc `{|zᵢ| < R for all i}`.
+For a radius $`R` and a finite set $`s` of polynomials on $`\mathbb{C}^n`, the open set
+$`D = \operatorname{ball}(0, R) \cap \bigcap_{p \in s} \{|p| < 1\}` is cut out by the strict
+inequalities defining the polynomial polyhedron {name}`TauCeti.polynomialPolyhedron` of $`R` and
+$`s`; it is the interior of the polyhedron when $`R \ne 0` and the polynomials are nonconstant
+({name}`TauCeti.interior_polynomialPolyhedron`). Since the norm on $`\iota \to \mathbb{C}` is the
+sup norm, $`\operatorname{ball}(0, R)` is the open polydisc $`\{|z_i| < R \text{ for all } i\}`.
 
 This file shows that
 
-`ψ(z) = ∑ᵢ -log (1 - |zᵢ / R|²) + ∑_{p ∈ s} -log (1 - |p(z)|²)`
+$`\psi(z) = \sum_i -\log(1 - |z_i / R|^2) + \sum_{p \in s} -\log(1 - |p(z)|^2)`
 
-(`TauCeti.polynomialPolyhedronExhaustion R s`) is a smooth strictly plurisubharmonic exhaustion
-function of `D`: it is smooth on `D`, its Levi form is positive definite at every point of `D`,
-and each sublevel set `{z ∈ D | ψ(z) ≤ c}` is compact. A smooth strictly plurisubharmonic
-exhaustion is the input of the `L²` criterion for a domain to be Stein (Hörmander, Chapters IV and
-V), which is how the interiors of polynomial polyhedra serve as Stein neighbourhoods of
-polynomially convex compact sets; that criterion is not proved here.
+({forward}`TauCeti.polynomialPolyhedronExhaustion` of $`R` and $`s`) is a smooth strictly
+plurisubharmonic exhaustion function of $`D`: it is smooth on $`D`, its Levi form is positive
+definite at every point of $`D`, and each sublevel set $`\{z \in D \mid \psi(z) \le c\}` is compact.
+A smooth strictly plurisubharmonic exhaustion is the input of the $`L^2` criterion for a domain to
+be Stein (Hörmander, Chapters IV and V), which is how the interiors of polynomial polyhedra serve as
+Stein neighbourhoods of polynomially convex compact sets; that criterion is not proved here.
 
-The basic input is the Levi form of `-log (1 - ‖g‖²)` for a holomorphic map `g` with `‖g‖ < 1`,
-whose diagonal at `v` is at least `‖Dg(v)‖²`
-(`TauCeti.norm_fderiv_apply_sq_le_re_leviForm_neg_log_one_sub_norm_sq`). The
-polynomial terms of `ψ` are therefore plurisubharmonic, while the coordinate terms together
-contribute `∑ᵢ |vᵢ / R|²`, which is positive for `v ≠ 0`. Every term of `ψ` is nonnegative on `D`,
-so `ψ(z) ≤ c` bounds each `|zᵢ / R|²` and each `|p(z)|²` by `1 - exp (-c) < 1`; these bounds cut
-out a compact subset of `D`.
+The basic input is the Levi form of $`-\log(1 - \|g\|^2)` for a holomorphic map $`g` with
+$`\|g\| < 1`, whose diagonal at $`v` is at least $`\|Dg(v)\|^2`
+({name}`TauCeti.norm_fderiv_apply_sq_le_re_leviForm_neg_log_one_sub_norm_sq`). The polynomial terms
+of $`\psi` are therefore plurisubharmonic, while the coordinate terms together contribute
+$`\sum_i |v_i / R|^2`, which is positive for $`v \ne 0`. Every term of $`\psi` is nonnegative on
+$`D`, so $`\psi(z) \le c` bounds each $`|z_i / R|^2` and each $`|p(z)|^2` by $`1 - \exp (-c) < 1`;
+these bounds cut out a compact subset of $`D`.
 
 ## Main declarations
 
-* `TauCeti.polynomialPolyhedronExhaustion R s`: the exhaustion function `ψ`.
-* `TauCeti.contDiffOn_polynomialPolyhedronExhaustion`: `ψ` is smooth on `D`.
-* `TauCeti.isStrictlyPlurisubharmonicAt_polynomialPolyhedronExhaustion`: `ψ` is strictly
-  plurisubharmonic at every point of `D`.
-* `TauCeti.isCompact_inter_setOf_polynomialPolyhedronExhaustion_le`: the sublevel sets of `ψ` in
-  `D` are compact.
+* {forward}`TauCeti.polynomialPolyhedronExhaustion` of $`R` and $`s`: the exhaustion function
+  $`\psi`.
+* {forward}`TauCeti.contDiffOn_polynomialPolyhedronExhaustion`: $`\psi` is smooth on $`D`.
+* {forward}`TauCeti.isStrictlyPlurisubharmonicAt_polynomialPolyhedronExhaustion`: $`\psi` is
+  strictly plurisubharmonic at every point of $`D`.
+* {forward}`TauCeti.isCompact_inter_setOf_polynomialPolyhedronExhaustion_le`: the sublevel sets of
+  $`\psi` in $`D` are compact.
 
 ## References
 
-* L. Hörmander, *An introduction to complex analysis in several variables*, 3rd ed.,
+* L. Hörmander, _An introduction to complex analysis in several variables_, 3rd ed.,
   North-Holland, 1990, §2.6, §2.7 and Chapters IV and V.
 -/
 
@@ -67,9 +72,10 @@ section polynomialPolyhedron
 variable {ι : Type*} [Fintype ι] {R : ℝ} {s : Finset (MvPolynomial ι ℂ)} {z : ι → ℂ}
 
 /-- The plurisubharmonic exhaustion function
-`ψ(z) = ∑ᵢ -log (1 - |zᵢ / R|²) + ∑_{p ∈ s} -log (1 - |p(z)|²)` of the open set
-`ball 0 R ∩ ⋂_{p ∈ s} {|p| < 1}`, the interior of the polynomial polyhedron
-`TauCeti.polynomialPolyhedron R s` when `R ≠ 0` and the polynomials of `s` are nonconstant. -/
+$`\psi(z) = \sum_i -\log(1 - |z_i / R|^2) + \sum_{p \in s} -\log(1 - |p(z)|^2)` of the open set
+$`\operatorname{ball}(0, R) \cap \bigcap_{p \in s} \{|p| < 1\}`, the interior of the polynomial
+polyhedron {lean}`TauCeti.polynomialPolyhedron R s` when $`R \ne 0` and the polynomials of {lean}`s`
+are nonconstant. -/
 noncomputable def polynomialPolyhedronExhaustion (R : ℝ) (s : Finset (MvPolynomial ι ℂ))
     (z : ι → ℂ) : ℝ :=
   ∑ i, -Real.log (1 - ‖z i / R‖ ^ 2) + ∑ p ∈ s, -Real.log (1 - ‖eval z p‖ ^ 2)
@@ -80,7 +86,8 @@ theorem polynomialPolyhedronExhaustion_def (R : ℝ) (s : Finset (MvPolynomial �
       ∑ i, -Real.log (1 - ‖z i / R‖ ^ 2) + ∑ p ∈ s, -Real.log (1 - ‖eval z p‖ ^ 2) :=
   (rfl)
 
-/-- The exhaustion function is smooth on `ball 0 R ∩ ⋂_{p ∈ s} {|p| < 1}`. -/
+/-- The exhaustion function is smooth on
+$`\operatorname{ball}(0, R) \cap \bigcap_{p \in s} \{|p| < 1\}`. -/
 theorem contDiffOn_polynomialPolyhedronExhaustion {n : WithTop ℕ∞} :
     ContDiffOn ℝ n (polynomialPolyhedronExhaustion R s)
       (ball 0 R ∩ ⋂ p ∈ s, {w | ‖eval w p‖ < 1}) := fun z hz ↦ by
@@ -93,8 +100,8 @@ theorem contDiffOn_polynomialPolyhedronExhaustion {n : WithTop ℕ∞} :
       ((AnalyticOnNhd.eval_mvPolynomial p z (mem_univ z)).contDiffAt.restrict_scalars ℝ)
         (hp p hps))
 
-/-- The exhaustion function is **strictly plurisubharmonic** at every point of
-`ball 0 R ∩ ⋂_{p ∈ s} {|p| < 1}`. -/
+/-- The exhaustion function is *strictly plurisubharmonic* at every point of
+$`\operatorname{ball}(0, R) \cap \bigcap_{p \in s} \{|p| < 1\}`. -/
 theorem isStrictlyPlurisubharmonicAt_polynomialPolyhedronExhaustion
     (hz : z ∈ ball 0 R ∩ ⋂ p ∈ s, {w | ‖eval w p‖ < 1}) :
     IsStrictlyPlurisubharmonicAt (polynomialPolyhedronExhaustion R s) z := by
@@ -150,8 +157,8 @@ theorem isStrictlyPlurisubharmonicAt_polynomialPolyhedronExhaustion
         ((AnalyticOnNhd.eval_mvPolynomial p z (mem_univ z)).contDiffAt) (hp p hps) v)
   linarith
 
-/-- **The exhaustion property.** Every sublevel set of the exhaustion function in
-`ball 0 R ∩ ⋂_{p ∈ s} {|p| < 1}` is compact. -/
+/-- *The exhaustion property.* Every sublevel set of the exhaustion function in
+$`\operatorname{ball}(0, R) \cap \bigcap_{p \in s} \{|p| < 1\}` is compact. -/
 theorem isCompact_inter_setOf_polynomialPolyhedronExhaustion_le (c : ℝ) :
     IsCompact ((ball 0 R ∩ ⋂ p ∈ s, {w | ‖eval w p‖ < 1}) ∩
       {z | polynomialPolyhedronExhaustion R s z ≤ c}) := by

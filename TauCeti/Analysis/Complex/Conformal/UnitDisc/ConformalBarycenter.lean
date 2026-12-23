@@ -11,51 +11,58 @@ public import Mathlib.MeasureTheory.Measure.Typeclasses.NoAtoms
 import TauCeti.AlgebraicTopology.Singular.BrouwerFixedPoint
 import TauCeti.Analysis.Complex.Conformal.BlaschkeProduct
 import TauCeti.MeasureTheory.Measure.Typeclasses.NullSingletonClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conformal barycenters of measures on the circle
 
-The conformal barycenter of a probability measure with null singletons on `Circle` is the unique
-point `w` in the open unit disc satisfying
-`∫ ζ : Circle, ((ζ : ℂ) - w) / (1 - conj w * (ζ : ℂ)) ∂μ = 0`.
+The conformal barycenter of a probability measure with null singletons on {name}`Circle` is the
+unique point $`w` in the open unit disc satisfying
+$`\int_{\zeta \in \operatorname{Circle}} \frac{\zeta - w}{1 - \operatorname{conj}(w) \cdot \zeta} \, d\mu(\zeta) = 0`.
 In particular, singular measures and measures without full support are allowed.
 
-The integrand has norm at most one everywhere. Dominated convergence gives a continuous field,
-whose boundary value is `-w` for probability measures. Since the boundary values point inward,
-Brouwer's fixed-point theorem yields an interior zero via
-`ContinuousOn.exists_mem_ball_eq_zero_of_not_sameRay`.
-Uniqueness uses the native disc automorphism action and the identity
-`‖x - y‖² = 2 * Re (conj c * (x - y))` when `y = (x - c) / (1 - conj c * x)` on the circle.
-The comparison of equal boundary means is
-`Complex.UnitDisc.ae_unitDiscAutEquivProd_symm_mul_smul_eq_of_integral_eq`.
-For an infinite measure with null singletons, the totalized Bochner field is identically zero
-because its integrand is not integrable. Existence holds for every measure with null singletons,
-including zero and infinite measures under this convention. Uniqueness concerns nonzero finite
-measures, for which the integrands are integrable.
+The integrand has norm at most one everywhere. Dominated convergence gives a continuous field, whose
+boundary value is $`-w` for probability measures. Since the boundary values point inward, Brouwer's
+fixed-point theorem yields an interior zero via
+{name}`ContinuousOn.exists_mem_ball_eq_zero_of_not_sameRay`. Uniqueness uses the native disc
+automorphism action and the identity
+$`\|x - y\|^2 = 2 \operatorname{Re}(\operatorname{conj}(c) \cdot (x - y))` when
+$`y = (x - c) / (1 - \operatorname{conj}(c) \cdot x)` on the circle. The comparison of equal
+boundary means is
+{forward}`Complex.UnitDisc.ae_unitDiscAutEquivProd_symm_mul_smul_eq_of_integral_eq`. For an infinite
+measure with null singletons, the totalized Bochner field is identically zero because its integrand
+is not integrable. Existence holds for every measure with null singletons, including zero and
+infinite measures under this convention. Uniqueness concerns nonzero finite measures, for which the
+integrands are integrable.
 
 ## Source notes
 
 Adrien Douady and Clifford J. Earle, *Conformally natural extension of homeomorphisms of the
-circle*, Acta Mathematica 157 (1986), 23–48,
-[DOI 10.1007/BF02392590](https://doi.org/10.1007/BF02392590), §2, equation (2.3), Proposition 1
-and Definition. The paper's vector field `ξ_μ(w)` is `1 - ‖w‖²` times the integral used here,
+circle*, Acta Mathematica 157 (1986), 23–48, [DOI
+10.1007/BF02392590](https://doi.org/10.1007/BF02392590), §2, equation (2.3), Proposition 1 and
+Definition. The paper's vector field $`\xi_{\mu}(w)` is $`1 - \|w\|^2` times the integral used here,
 so its zeros in the open unit disc coincide with those of
-`MeasureTheory.Measure.circleBarycenterField`.
+{forward}`MeasureTheory.Measure.circleBarycenterField`.
 
-Related Lean statements appear in
-[DouadyEarle/Basic.lean, lines 2205, 2804 and 2930](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/LiZhongQC/DouadyEarle/Basic.lean#L2205)
-and [Extension.lean, line 207](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/LiZhongQC/DouadyEarle/Extension.lean#L207).
+Related Lean statements appear in [DouadyEarle/Basic.lean, lines 2205, 2804 and
+2930](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/LiZhongQC/DouadyEarle/Basic.lean#L2205)
+and [Extension.lean, line
+207](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/LiZhongQC/DouadyEarle/Extension.lean#L207).
 Those results concern angular density families or circle-homeomorphism pushforwards of Poisson
 measure; they do not state the arbitrary-measure result proved here.
 
-The recorded source is Wu Xiaobin's public
-[Li-Zhong-QC-formalization archive](https://github.com/xiaodaonaoyangyang-prog/Li-Zhong-QC-formalization/tree/1c0d5473c020b66ed5106331a38a61536760b9b2),
-copyright 2026 Wu Xiaobin, distributed under its
-[complete root Apache-2.0 license](https://github.com/xiaodaonaoyangyang-prog/Li-Zhong-QC-formalization/blob/1c0d5473c020b66ed5106331a38a61536760b9b2/LICENSE).
-The public adaptation retains its
-[source-chain notice](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/LiZhongQC/PROVENANCE_EXTENSION.md#L57),
-[DouadyEarle provenance](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/LiZhongQC/DouadyEarle/UPSTREAM_PROVENANCE.md)
-and [complete archive license](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/LiZhongQC/DouadyEarle/LICENSE).
+The recorded source is Wu Xiaobin's public [Li-Zhong-QC-formalization
+archive](https://github.com/xiaodaonaoyangyang-prog/Li-Zhong-QC-formalization/tree/1c0d5473c020b66ed5106331a38a61536760b9b2),
+copyright 2026 Wu Xiaobin, distributed under its [complete root Apache-2.0
+license](https://github.com/xiaodaonaoyangyang-prog/Li-Zhong-QC-formalization/blob/1c0d5473c020b66ed5106331a38a61536760b9b2/LICENSE).
+The public adaptation retains its [source-chain
+notice](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/LiZhongQC/PROVENANCE_EXTENSION.md#L57),
+[DouadyEarle
+provenance](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/LiZhongQC/DouadyEarle/UPSTREAM_PROVENANCE.md)
+and [complete archive
+license](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/LiZhongQC/DouadyEarle/LICENSE).
 -/
 
 public section
@@ -80,7 +87,7 @@ end MeasureTheory.Measure
 
 namespace Complex
 
-/-- Away from the point `w = ζ`, the conformal-barycenter integrand has norm one. -/
+/-- Away from the point $`w = \zeta`, the conformal-barycenter integrand has norm one. -/
 theorem norm_circleBarycenter_integrand (w : ℂ) {ζ : Circle} (hζ : (ζ : ℂ) ≠ w) :
     ‖((ζ : ℂ) - w) / (1 - conj w * (ζ : ℂ))‖ = 1 := by
   rw [norm_div, Complex.norm_one_sub_conj_mul_comm,
@@ -192,8 +199,8 @@ theorem integrable_unitDiscAut_smul_circle (e : unitDiscAut) (μ : Measure Circl
     (μ.integrable_circleBarycenter_integrand ((unitDiscAutEquivProd e).2 : ℂ)).const_mul
       ((unitDiscAutEquivProd e).1 : ℂ)
 
-/-- If the composite `unitDiscAutEquivProd.symm (1, c) * e` and `e` have the same boundary
-mean for a finite circle measure, their boundary actions agree almost everywhere. -/
+/-- If the composite {lean}`unitDiscAutEquivProd.symm (1, c) * e` and {lean}`e` have the same
+boundary mean for a finite circle measure, their boundary actions agree almost everywhere. -/
 theorem _root_.Complex.UnitDisc.ae_unitDiscAutEquivProd_symm_mul_smul_eq_of_integral_eq
     (c : Complex.UnitDisc) (e : unitDiscAut) (μ : Measure Circle) [IsFiniteMeasure μ]
     (hmean : ∫ ζ : Circle, (((unitDiscAutEquivProd.symm (1, c) * e) • ζ : Circle) : ℂ) ∂μ =

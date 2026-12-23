@@ -7,11 +7,13 @@ module
 
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 
+set_option doc.verso true
+
 /-!
 # Complex polynomials with roots in the lower half-plane
 
-If a complex polynomial `h` has no root in the closed upper half-plane, then neither has
-`h + h'`. This follows from the logarithmic derivative formula and is used to prove closure of
+If a complex polynomial $`h` has no root in the closed upper half-plane, then neither has
+$`h + h'`. This follows from the logarithmic derivative formula and is used to prove closure of
 real stability under nonnegative directional derivatives.
 -/
 
@@ -21,8 +23,8 @@ namespace Polynomial
 
 open Complex
 
-/-- If a complex polynomial `h` has no root in the closed upper half-plane, then neither has
-`h + h'`. -/
+/-- If a complex polynomial {lean}`h` has no root in the closed upper half-plane, then neither has
+$`h + h'`. -/
 theorem eval_add_derivative_ne_zero {h : ℂ[X]} (hh : ∀ u : ℂ, 0 ≤ u.im → h.eval u ≠ 0) {u : ℂ}
     (hu : 0 ≤ u.im) : (h + derivative h).eval u ≠ 0 := by
   have h0 := hh u hu

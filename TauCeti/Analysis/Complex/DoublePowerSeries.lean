@@ -12,38 +12,45 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Topology.Algebra.Module.Equiv.Pi
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import TauCeti.Analysis.Complex.IteratedDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Double power series in two complex variables
 
-A double power series `∑_{m,n} c_{m,n} xᵐ yⁿ` whose coefficients satisfy
-`∑ ‖c_{m,n}‖ r₁ᵐ r₂ⁿ < ∞` is analytic on the open polydisc `‖x‖ < r₁`, `‖y‖ < r₂`. The sum is
-continuous there and holomorphic in each variable separately, by the Weierstrass test, so it is
-analytic by Osgood's lemma. In the first variable it may be differentiated term by term.
+A double power series $`\sum_{m,n} c_{m,n} x^m y^n` whose coefficients satisfy
+$`\sum \|c_{m,n}\| r_1^m r_2^n < \infty` is analytic on the open polydisc $`\|x\| < r_1`,
+$`\|y\| < r_2`. The sum is continuous there and holomorphic in each variable separately, by the
+Weierstrass test, so it is analytic by Osgood's lemma. In the first variable it may be
+differentiated term by term.
 
-On an open set `D ⊆ ℂ × ℂ` at every point of which the series converges absolutely, the Euler
-operators `ϑₓ = x ∂ₓ` and `ϑᵧ = y ∂ᵧ` act termwise, multiplying `c_{m,n}` by `m` and by `n`.
-A coefficient recurrence `(m + 1) c_{m+1,n} = (α + β m + γ n) d_{m,n}` then turns into the
-identity `ϑₓ f = x (α + β ϑₓ + γ ϑᵧ) g` between the sums `f` of `c` and `g` of `d`, and likewise
-in the second variable. This is how the differential systems of hypergeometric double series
-are obtained from their coefficients; the approach follows B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>),
-`DLMFMathlib/Analysis/Complex/BivariateDerivatives.lean`.
+On an open set $`D \subseteq \mathbb{C} \times \mathbb{C}` at every point of which the series
+converges absolutely, the Euler operators $`\vartheta_x = x \partial_x` and
+$`\vartheta_y = y \partial_y` act termwise, multiplying $`c_{m,n}` by $`m` and by $`n`. A
+coefficient recurrence $`(m + 1) c_{m+1,n} = (\alpha + \beta m + \gamma n) d_{m,n}` then turns into
+the identity $`\vartheta_x f = x (\alpha + \beta \vartheta_x + \gamma \vartheta_y) g` between the
+sums $`f` of $`c` and $`g` of $`d`, and likewise in the second variable. This is how the
+differential systems of hypergeometric double series are obtained from their coefficients; the
+approach follows B. Braams, lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`),
+DLMFMathlib/Analysis/Complex/BivariateDerivatives.lean.
 
 ## Main results
 
-* `Complex.analyticOnNhd_tsum_mul_pow_mul_pow`: analyticity of a double power series on a
+* {forward}`Complex.analyticOnNhd_tsum_mul_pow_mul_pow`: analyticity of a double power series on a
   polydisc of absolute convergence.
-* `Complex.analyticOnNhd_tsum_mul_pow_mul_pow_div`: the criterion in quotient form, with
-  summability of the norms at real radii `r₁`, `r₂`.
-* `Complex.tsum_mul_pow_mul_pow_div_zero_zero`: evaluation at the origin.
-* `Complex.hasDerivAt_tsum_mul_pow_mul_pow_left`: termwise differentiation in the first variable,
-  `∂ₓ ∑ c_{m,n} xᵐ yⁿ = ∑ (m + 1) c_{m+1,n} xᵐ yⁿ`.
-* `Complex.mul_deriv_fst_eq_tsum`, `Complex.mul_deriv_snd_eq_tsum`: the Euler operators act
-  termwise on an open set of absolute convergence.
-* `Complex.eq_tsum_of_eq_affine_mul`: `α + β ϑₓ + γ ϑᵧ` multiplies `c_{m,n}` by `α + β m + γ n`.
-* `Complex.mul_deriv_fst_eq_mul_of_succ_fst`, `Complex.mul_deriv_snd_eq_mul_of_succ_snd`: a
-  coefficient recurrence in one index gives a first-order Euler-operator identity.
+* {forward}`Complex.analyticOnNhd_tsum_mul_pow_mul_pow_div`: the criterion in quotient form, with
+  summability of the norms at real radii $`r_1`, $`r_2`.
+* {forward}`Complex.tsum_mul_pow_mul_pow_div_zero_zero`: evaluation at the origin.
+* {forward}`Complex.hasDerivAt_tsum_mul_pow_mul_pow_left`: termwise differentiation in the first
+  variable, $`\partial_x \sum c_{m,n} x^m y^n = \sum (m + 1) c_{m+1,n} x^m y^n`.
+* {forward}`Complex.mul_deriv_fst_eq_tsum`, {forward}`Complex.mul_deriv_snd_eq_tsum`: the Euler
+  operators act termwise on an open set of absolute convergence.
+* {forward}`Complex.eq_tsum_of_eq_affine_mul`: $`\alpha + \beta \vartheta_x + \gamma \vartheta_y`
+  multiplies $`c_{m,n}` by $`\alpha + \beta m + \gamma n`.
+* {forward}`Complex.mul_deriv_fst_eq_mul_of_succ_fst`,
+  {forward}`Complex.mul_deriv_snd_eq_mul_of_succ_snd`: a coefficient recurrence in one index gives a
+  first-order Euler-operator identity.
 -/
 
 public section
@@ -52,8 +59,9 @@ open Filter Topology
 
 namespace Complex
 
-/-- A double power series `∑_{m,n} c_{m,n} xᵐ yⁿ` with `∑ ‖c_{m,n}‖ r₁ᵐ r₂ⁿ < ∞` is analytic on
-the polydisc `‖x‖ < r₁`, `‖y‖ < r₂`. -/
+/-- A double power series $`\sum_{m,n} c_{m,n} x^m y^n` with
+$`\sum \|c_{m,n}\| r_1^m r_2^n < \infty` is analytic on the polydisc $`\|x\| < r_1`, $`\|y\| < r_2`.
+-/
 theorem analyticOnNhd_tsum_mul_pow_mul_pow {c : ℕ × ℕ → ℂ} {r₁ r₂ : ℝ}
     (h : Summable fun p : ℕ × ℕ => ‖c p‖ * r₁ ^ p.1 * r₂ ^ p.2) :
     AnalyticOnNhd ℂ (fun q : ℂ × ℂ => ∑' p : ℕ × ℕ, c p * q.1 ^ p.1 * q.2 ^ p.2)
@@ -110,8 +118,9 @@ theorem analyticOnNhd_tsum_mul_pow_mul_pow_div {c d : ℕ × ℕ → ℂ} {r₁ 
   exact hc.mono fun q hq => ⟨hq.1.trans_le (le_abs_self _), hq.2.trans_le (le_abs_self _)⟩
 
 /-- Termwise differentiation of a double power series in its first variable: if
-`∑ ‖c_{m,n} zᵐ yⁿ‖ < ∞` and `‖x‖ < ‖z‖`, then `s ↦ ∑_{m,n} c_{m,n} sᵐ yⁿ` has derivative
-`∑_{m,n} (m + 1) c_{m+1,n} xᵐ yⁿ` at `x`. -/
+$`\sum \|c_{m,n} z^m y^n\| < \infty` and $`\|x\| < \|z\|`, then
+$`s \mapsto \sum_{m,n} c_{m,n} s^m y^n` has derivative $`\sum_{m,n} (m + 1) c_{m+1,n} x^m y^n` at
+{lean}`x`. -/
 theorem hasDerivAt_tsum_mul_pow_mul_pow_left {c : ℕ × ℕ → ℂ} {x y z : ℂ}
     (h : Summable fun p : ℕ × ℕ => ‖c p * z ^ p.1 * y ^ p.2‖) (hx : ‖x‖ < ‖z‖) :
     HasDerivAt (fun s => ∑' p : ℕ × ℕ, c p * s ^ p.1 * y ^ p.2)
@@ -148,7 +157,8 @@ section Euler
 
 variable {D : Set (ℂ × ℂ)} {c d e : ℕ × ℕ → ℂ}
 
-/-- An open subset of `ℂ × ℂ` containing `(x, y)` contains `(t x, y)` for some real `t > 1`. -/
+/-- An open subset of $`\mathbb{C} \times \mathbb{C}` containing $`(x, y)` contains $`(t x, y)` for
+some real $`t > 1`. -/
 theorem exists_one_lt_ofReal_mul_mem (hD : IsOpen D) {x y : ℂ} (h : (x, y) ∈ D) :
     ∃ t : ℝ, 1 < t ∧ ((t : ℂ) * x, y) ∈ D := by
   have hc : Continuous fun t : ℝ => ((t : ℂ) * x, y) := by fun_prop
@@ -172,8 +182,8 @@ theorem summable_norm_mul_pow_mul_pow_swap {x y : ℂ} :
   rw [← (Equiv.prodComm ℕ ℕ).summable_iff]
   exact summable_congr fun p => congrArg norm (mul_right_comm _ _ _)
 
-/-- If `∑ c_{m,n} xᵐ yⁿ` converges absolutely at every point of an open set `D`, so does
-`∑ m c_{m,n} xᵐ yⁿ`. -/
+/-- If $`\sum c_{m,n} x^m y^n` converges absolutely at every point of an open set {lean}`D`, so does
+$`\sum m c_{m,n} x^m y^n`. -/
 theorem summable_norm_natCast_fst_mul (hD : IsOpen D)
     (hc : ∀ q ∈ D, Summable fun p : ℕ × ℕ => ‖c p * q.1 ^ p.1 * q.2 ^ p.2‖) :
     ∀ q ∈ D, Summable fun p : ℕ × ℕ => ‖(p.1 : ℂ) * c p * q.1 ^ p.1 * q.2 ^ p.2‖ := by
@@ -196,8 +206,8 @@ theorem summable_norm_natCast_fst_mul (hD : IsOpen D)
         gcongr
         exact hK ⟨p.1, rfl⟩
 
-/-- If `∑ c_{m,n} xᵐ yⁿ` converges absolutely at every point of an open set `D`, so does
-`∑ n c_{m,n} xᵐ yⁿ`. -/
+/-- If $`\sum c_{m,n} x^m y^n` converges absolutely at every point of an open set {lean}`D`, so does
+$`\sum n c_{m,n} x^m y^n`. -/
 theorem summable_norm_natCast_snd_mul (hD : IsOpen D)
     (hc : ∀ q ∈ D, Summable fun p : ℕ × ℕ => ‖c p * q.1 ^ p.1 * q.2 ^ p.2‖) :
     ∀ q ∈ D, Summable fun p : ℕ × ℕ => ‖(p.2 : ℂ) * c p * q.1 ^ p.1 * q.2 ^ p.2‖ := fun q hq =>
@@ -206,8 +216,8 @@ theorem summable_norm_natCast_snd_mul (hD : IsOpen D)
     (hD.preimage continuous_swap) (c := fun p => c p.swap)
     (fun q' hq' => summable_norm_mul_pow_mul_pow_swap.1 (hc q'.swap hq')) q.swap hq
 
-/-- Multiplication by `x` raises the first index of a double power series: if `e₀,ₙ = 0` and
-`e_{m+1,n} = d_{m,n}`, then `∑ e_{m,n} xᵐ yⁿ = x ∑ d_{m,n} xᵐ yⁿ`. -/
+/-- Multiplication by {lean}`x` raises the first index of a double power series: if $`e_{0,n} = 0`
+and $`e_{m+1,n} = d_{m,n}`, then $`\sum e_{m,n} x^m y^n = x \sum d_{m,n} x^m y^n`. -/
 theorem tsum_mul_pow_mul_pow_eq_mul_fst (h0 : ∀ n, e (0, n) = 0)
     (h : ∀ m n, e (m + 1, n) = d (m, n)) (x y : ℂ) :
     ∑' p : ℕ × ℕ, e p * x ^ p.1 * y ^ p.2 = x * ∑' p : ℕ × ℕ, d p * x ^ p.1 * y ^ p.2 := by
@@ -219,8 +229,8 @@ theorem tsum_mul_pow_mul_pow_eq_mul_fst (h0 : ∀ n, e (0, n) = 0)
     · simp [h0] at hp
     · exact ⟨(m, n), rfl⟩
 
-/-- Multiplication by `y` raises the second index of a double power series: if `e_{m,0} = 0`
-and `e_{m,n+1} = d_{m,n}`, then `∑ e_{m,n} xᵐ yⁿ = y ∑ d_{m,n} xᵐ yⁿ`. -/
+/-- Multiplication by {lean}`y` raises the second index of a double power series: if $`e_{m,0} = 0`
+and $`e_{m,n+1} = d_{m,n}`, then $`\sum e_{m,n} x^m y^n = y \sum d_{m,n} x^m y^n`. -/
 theorem tsum_mul_pow_mul_pow_eq_mul_snd (h0 : ∀ m, e (m, 0) = 0)
     (h : ∀ m n, e (m, n + 1) = d (m, n)) (x y : ℂ) :
     ∑' p : ℕ × ℕ, e p * x ^ p.1 * y ^ p.2 = y * ∑' p : ℕ × ℕ, d p * x ^ p.1 * y ^ p.2 := by
@@ -228,9 +238,9 @@ theorem tsum_mul_pow_mul_pow_eq_mul_snd (h0 : ∀ m, e (m, 0) = 0)
   exact tsum_mul_pow_mul_pow_eq_mul_fst (e := fun p => e p.swap) (d := fun p => d p.swap) h0
     (fun m n => h n m) y x
 
-/-- Termwise differentiation in the first variable: if `f(x, y) = ∑ c_{m,n} xᵐ yⁿ` on an open
-set `D` at every point of which the series converges absolutely, then
-`x ∂ₓ f(x, y) = ∑ m c_{m,n} xᵐ yⁿ` on `D`. -/
+/-- Termwise differentiation in the first variable: if $`f(x, y) = \sum c_{m,n} x^m y^n` on an open
+set {lean}`D` at every point of which the series converges absolutely, then
+$`x \partial_x f(x, y) = \sum m c_{m,n} x^m y^n` on {lean}`D`. -/
 theorem mul_deriv_fst_eq_tsum (hD : IsOpen D)
     (hc : ∀ q ∈ D, Summable fun p : ℕ × ℕ => ‖c p * q.1 ^ p.1 * q.2 ^ p.2‖) {f : ℂ → ℂ → ℂ}
     (hf : ∀ q ∈ D, f q.1 q.2 = ∑' p : ℕ × ℕ, c p * q.1 ^ p.1 * q.2 ^ p.2) {x y : ℂ}
@@ -254,9 +264,9 @@ theorem mul_deriv_fst_eq_tsum (hD : IsOpen D)
     (d := fun p => (p.1 + 1 : ℂ) * c (p.1 + 1, p.2))
     (by simp) (by simp) x y).symm
 
-/-- Termwise differentiation in the second variable: if `f(x, y) = ∑ c_{m,n} xᵐ yⁿ` on an open
-set `D` at every point of which the series converges absolutely, then
-`y ∂ᵧ f(x, y) = ∑ n c_{m,n} xᵐ yⁿ` on `D`. -/
+/-- Termwise differentiation in the second variable: if $`f(x, y) = \sum c_{m,n} x^m y^n` on an open
+set {lean}`D` at every point of which the series converges absolutely, then
+$`y \partial_y f(x, y) = \sum n c_{m,n} x^m y^n` on {lean}`D`. -/
 theorem mul_deriv_snd_eq_tsum (hD : IsOpen D)
     (hc : ∀ q ∈ D, Summable fun p : ℕ × ℕ => ‖c p * q.1 ^ p.1 * q.2 ^ p.2‖) {f : ℂ → ℂ → ℂ}
     (hf : ∀ q ∈ D, f q.1 q.2 = ∑' p : ℕ × ℕ, c p * q.1 ^ p.1 * q.2 ^ p.2) {x y : ℂ}
@@ -269,10 +279,11 @@ theorem mul_deriv_snd_eq_tsum (hD : IsOpen D)
     (fun q hq => summable_norm_mul_pow_mul_pow_swap.1 (hc q.swap hq))
     (fun q hq => (hf q.swap hq).trans (tsum_mul_pow_mul_pow_swap c _ _)) (x := y) (y := x) hq
 
-/-- The operator `α + β ϑₓ + γ ϑᵧ` multiplies the coefficient `c_{m,n}` by `α + β m + γ n`: if
-`f(x, y) = ∑ c_{m,n} xᵐ yⁿ` on an open set `D` at every point of which the series converges
-absolutely, and `e_{m,n} = (α + β m + γ n) c_{m,n}`, then
-`α f + β x ∂ₓ f + γ y ∂ᵧ f = ∑ e_{m,n} xᵐ yⁿ` on `D`. -/
+/-- The operator $`\alpha + \beta \vartheta_x + \gamma \vartheta_y` multiplies the coefficient
+$`c_{m,n}` by $`\alpha + \beta m + \gamma n`: if $`f(x, y) = \sum c_{m,n} x^m y^n` on an open set
+{lean}`D` at every point of which the series converges absolutely, and
+$`e_{m,n} = (\alpha + \beta m + \gamma n) c_{m,n}`, then
+$`\alpha f + \beta x \partial_x f + \gamma y \partial_y f = \sum e_{m,n} x^m y^n` on {lean}`D`. -/
 theorem eq_tsum_of_eq_affine_mul (hD : IsOpen D)
     (hc : ∀ q ∈ D, Summable fun p : ℕ × ℕ => ‖c p * q.1 ^ p.1 * q.2 ^ p.2‖) {f : ℂ → ℂ → ℂ}
     (hf : ∀ q ∈ D, f q.1 q.2 = ∑' p : ℕ × ℕ, c p * q.1 ^ p.1 * q.2 ^ p.2) {α β γ : ℂ}
@@ -288,8 +299,8 @@ theorem eq_tsum_of_eq_affine_mul (hD : IsOpen D)
     ← ((hs.mul_left α).add (hs₁.mul_left β)).tsum_add (hs₂.mul_left γ)]
   exact tsum_congr fun p => by rw [he]; ring
 
-/-- If `∑ c_{m,n} xᵐ yⁿ` converges absolutely at every point of an open set `D`, so does
-`∑ e_{m,n} xᵐ yⁿ` with `e_{m,n} = (α + β m + γ n) c_{m,n}`. -/
+/-- If $`\sum c_{m,n} x^m y^n` converges absolutely at every point of an open set {lean}`D`, so does
+$`\sum e_{m,n} x^m y^n` with $`e_{m,n} = (\alpha + \beta m + \gamma n) c_{m,n}`. -/
 theorem summable_norm_of_eq_affine_mul (hD : IsOpen D)
     (hc : ∀ q ∈ D, Summable fun p : ℕ × ℕ => ‖c p * q.1 ^ p.1 * q.2 ^ p.2‖) {α β γ : ℂ}
     (he : ∀ p : ℕ × ℕ, e p = (α + β * p.1 + γ * p.2) * c p) :
@@ -304,9 +315,10 @@ theorem summable_norm_of_eq_affine_mul (hD : IsOpen D)
   ring
 
 /-- A coefficient recurrence in the first index gives an Euler-operator identity. Let
-`f = ∑ c_{m,n} xᵐ yⁿ` and `g = ∑ d_{m,n} xᵐ yⁿ` on an open set `D` at every point of which both
-series converge absolutely. If `(m + 1) c_{m+1,n} = (α + β m + γ n) d_{m,n}` for all `m, n`, then
-`x ∂ₓ f = x (α g + β x ∂ₓ g + γ y ∂ᵧ g)` on `D`. -/
+$`f = \sum c_{m,n} x^m y^n` and $`g = \sum d_{m,n} x^m y^n` on an open set {lean}`D` at every point
+of which both series converge absolutely. If
+$`(m + 1) c_{m+1,n} = (\alpha + \beta m + \gamma n) d_{m,n}` for all $`m, n`, then
+$`x \partial_x f = x (\alpha g + \beta x \partial_x g + \gamma y \partial_y g)` on {lean}`D`. -/
 theorem mul_deriv_fst_eq_mul_of_succ_fst (hD : IsOpen D)
     (hc : ∀ q ∈ D, Summable fun p : ℕ × ℕ => ‖c p * q.1 ^ p.1 * q.2 ^ p.2‖)
     (hd : ∀ q ∈ D, Summable fun p : ℕ × ℕ => ‖d p * q.1 ^ p.1 * q.2 ^ p.2‖) {f g : ℂ → ℂ → ℂ}
@@ -321,9 +333,10 @@ theorem mul_deriv_fst_eq_mul_of_succ_fst (hD : IsOpen D)
   exact tsum_mul_pow_mul_pow_eq_mul_fst (by simp) (fun m n => by rw [← hrec]; push_cast; ring) x y
 
 /-- A coefficient recurrence in the second index gives an Euler-operator identity. Let
-`f = ∑ c_{m,n} xᵐ yⁿ` and `g = ∑ d_{m,n} xᵐ yⁿ` on an open set `D` at every point of which both
-series converge absolutely. If `(n + 1) c_{m,n+1} = (α + β m + γ n) d_{m,n}` for all `m, n`, then
-`y ∂ᵧ f = y (α g + β x ∂ₓ g + γ y ∂ᵧ g)` on `D`. -/
+$`f = \sum c_{m,n} x^m y^n` and $`g = \sum d_{m,n} x^m y^n` on an open set {lean}`D` at every point
+of which both series converge absolutely. If
+$`(n + 1) c_{m,n+1} = (\alpha + \beta m + \gamma n) d_{m,n}` for all $`m, n`, then
+$`y \partial_y f = y (\alpha g + \beta x \partial_x g + \gamma y \partial_y g)` on {lean}`D`. -/
 theorem mul_deriv_snd_eq_mul_of_succ_snd (hD : IsOpen D)
     (hc : ∀ q ∈ D, Summable fun p : ℕ × ℕ => ‖c p * q.1 ^ p.1 * q.2 ^ p.2‖)
     (hd : ∀ q ∈ D, Summable fun p : ℕ × ℕ => ‖d p * q.1 ^ p.1 * q.2 ^ p.2‖) {f g : ℂ → ℂ → ℂ}

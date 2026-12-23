@@ -8,13 +8,15 @@ module
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.LogarithmicEnd.Basic
 import TauCeti.Analysis.Complex.Conformal.LocalDegree
 
+set_option doc.verso true
+
 /-!
 # Exponential coordinates at logarithmic Schwarz--Christoffel ends
 
-At a real prevertex of total exponent `-1`, exponentiating the normalized
+At a real prevertex of total exponent $`-1`, exponentiating the normalized
 Schwarz--Christoffel primitive removes its logarithmic singularity. After a translation
-in the target, this exponential extends to a holomorphic coordinate with value `0` and
-derivative `1` at the prevertex. The coordinate is injective on a full disc, so the
+in the target, this exponential extends to a holomorphic coordinate with value $`0` and
+derivative $`1` at the prevertex. The coordinate is injective on a full disc, so the
 primitive itself is injective on a sufficiently small upper half-disc.
 The coordinate commutes with conjugation. This symmetry is needed to identify its local
 image in the upper half-plane.
@@ -25,8 +27,8 @@ at the finite parameters representing ends at infinity.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section
@@ -38,11 +40,11 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **A normalized exponential coordinate at a logarithmic prevertex.** If the total
-exponent at `p` is `-1`, then for some translation `c`, the exponential of `(F - c) / C`
-extends across `p` to a holomorphic injection on a disc, with value `0` and derivative `1`
-at `p`. The coordinate commutes with conjugation on that disc. Here `F` is the
-Schwarz--Christoffel primitive and `C` its nonzero prevertex
+/-- *A normalized exponential coordinate at a logarithmic prevertex.* If the total
+exponent at {lean}`p` is $`-1`, then for some translation $`c`, the exponential of $`(F - c) / C`
+extends across {lean}`p` to a holomorphic injection on a disc, with value $`0` and derivative $`1`
+at {lean}`p`. The coordinate commutes with conjugation on that disc. Here $`F` is the
+Schwarz--Christoffel primitive and $`C` its nonzero prevertex
 coefficient. No hypotheses on the other prevertices or global injectivity are needed. -/
 theorem exists_analyticOnNhd_injOn_exp_schwarzChristoffelPrimitive_of_sum_eq_neg_one
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) (p : ℝ)
@@ -95,8 +97,8 @@ theorem exists_analyticOnNhd_injOn_exp_schwarzChristoffelPrimitive_of_sum_eq_neg
       ring
     rw [hformula, exp_add, exp_log hzp]
 
-/-- **Local univalence at a logarithmic Schwarz--Christoffel end.** The primitive is
-injective on some upper half-disc about any real point of total exponent `-1`, even if
+/-- *Local univalence at a logarithmic Schwarz--Christoffel end.* The primitive is
+injective on some upper half-disc about any real point of total exponent $`-1`, even if
 its other prevertices are nonintegrable or its global image overlaps itself. -/
 theorem exists_injOn_schwarzChristoffelPrimitive_halfDisc_of_sum_eq_neg_one
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) (p : ℝ)

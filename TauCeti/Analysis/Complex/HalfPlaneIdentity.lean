@@ -8,26 +8,31 @@ module
 public import Mathlib.Analysis.Analytic.Uniqueness
 public import Mathlib.Analysis.Complex.CauchyIntegral
 public import Mathlib.Analysis.Complex.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Identity theorem and gluing on half-planes
 
-Functions holomorphic on the right half-plane `Re s > a` that agree on some right half-plane
-`Re s > b` agree throughout `Re s > a`; functions holomorphic on the left half-plane `Re s < a`
-that agree on a strip `b < Re s < a` agree throughout `Re s < a`. The codomain is any complete
-complex normed space.
+Functions holomorphic on the right half-plane $`\operatorname{Re} s > a` that agree on some right
+half-plane $`\operatorname{Re} s > b` agree throughout $`\operatorname{Re} s > a`; functions
+holomorphic on the left half-plane $`\operatorname{Re} s < a` that agree on a strip
+$`b < \operatorname{Re} s < a` agree throughout $`\operatorname{Re} s < a`. The codomain is any
+complete complex normed space.
 
 Conversely, a function analytic on a vertical strip and a function analytic on a right half-plane
 that agree where both are defined glue to one function analytic on the union
-(`TauCeti.exists_analyticOnNhd_glue`).
+({forward}`TauCeti.exists_analyticOnNhd_glue`).
 -/
 
 public section
 
 open Set
 
-/-- **Identity theorem on a right half-plane.** Two functions holomorphic on `Re s > a` that
-agree on some right half-plane `Re s > b` agree throughout `Re s > a`. -/
+/-- *Identity theorem on a right half-plane.* Two functions holomorphic on
+$`\operatorname{Re} s > a` that agree on some right half-plane $`\operatorname{Re} s > b` agree
+throughout $`\operatorname{Re} s > a`. -/
 theorem DifferentiableOn.eqOn_of_eqOn_re_gt {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [CompleteSpace E] {f g : ℂ → E} {a b : ℝ}
     (hf : DifferentiableOn ℂ f {s | a < s.re}) (hg : DifferentiableOn ℂ g {s | a < s.re})
@@ -38,8 +43,8 @@ theorem DifferentiableOn.eqOn_of_eqOn_re_gt {E : Type*} [NormedAddCommGroup E]
     (z₀ := ((max a b + 1 : ℝ) : ℂ)) ?_ (hfg.eventuallyEq_of_mem ((hopen b).mem_nhds ?_)) <;>
     simp <;> grind
 
-/-- **Identity theorem on a left half-plane.** Two functions holomorphic on `Re s < a` that agree
-on a strip `b < Re s < a` agree throughout `Re s < a`. -/
+/-- *Identity theorem on a left half-plane.* Two functions holomorphic on $`\operatorname{Re} s < a`
+that agree on a strip $`b < \operatorname{Re} s < a` agree throughout $`\operatorname{Re} s < a`. -/
 theorem DifferentiableOn.eqOn_of_eqOn_re_lt {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [CompleteSpace E] {f g : ℂ → E} {a b : ℝ} (hab : b < a)
     (hf : DifferentiableOn ℂ f {s | s.re < a}) (hg : DifferentiableOn ℂ g {s | s.re < a})
@@ -54,10 +59,10 @@ theorem DifferentiableOn.eqOn_of_eqOn_re_lt {E : Type*} [NormedAddCommGroup E]
 
 namespace TauCeti
 
-/-- Gluing two analytic functions along a vertical strip where they agree: if `Q` is analytic on
-`θ < re s < σ₂`, `G` is analytic on `α < re s`, and they agree on `max α θ < re s < σ₂` with
-`max α θ < σ₂`, then there is a function analytic on `θ < re s` that agrees with `G` on
-`max α θ < re s`. -/
+/-- Gluing two analytic functions along a vertical strip where they agree: if {lean}`Q` is analytic
+on $`\theta < re s < \sigma_2`, {lean}`G` is analytic on $`\alpha < re s`, and they agree on
+$`\max \alpha \theta < re s < \sigma_2` with {lean}`max α θ < σ₂`, then there is a function analytic
+on $`\theta < re s` that agrees with {lean}`G` on $`\max \alpha \theta < re s`. -/
 theorem exists_analyticOnNhd_glue {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {Q G : ℂ → E} {α θ σ₂ : ℝ} (hασ : max α θ < σ₂)
     (hQ : ∀ s : ℂ, θ < s.re → s.re < σ₂ → AnalyticAt ℂ Q s)

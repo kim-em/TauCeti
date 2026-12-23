@@ -9,31 +9,37 @@ public import TauCeti.Analysis.Complex.ModularForms.CongruenceSubgroups.Dimensio
 public import TauCeti.Analysis.Complex.ModularForms.CongruenceSubgroups.Genus
 import TauCeti.NumberTheory.ModularForms.FiniteDimensional
 import TauCeti.NumberTheory.ModularForms.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The dimension of `S_k(Γ₀(N))` in closed form
+# The dimension of $`S_k(\Gamma_0(N))` in closed form
 
-The invariants of the modular curve `X₀(N)` have closed forms in `N`: the genus
-`CongruenceSubgroup.gamma0Genus` and the numbers `CongruenceSubgroup.gamma0EllipticTwo`,
-`CongruenceSubgroup.gamma0EllipticThree` and `CongruenceSubgroup.gamma0Cusps` of elliptic points of
-orders `2` and `3` and of cusps (Diamond–Shurman, §§3.7–3.9). Riemann–Roch on `X₀(N)`
-(`Subgroup.finrank_cuspForm_map_mapGL`, `Subgroup.finrank_cuspForm_map_mapGL_two`) then gives the
-dimension of `S_k(Γ₀(N))` as an explicit function of `N` in even weight `k ≥ 2`. It vanishes in
-odd weight, since `-1 ∈ Γ₀(N)`, and in weight `k ≤ 0`.
+The invariants of the modular curve $`X_0(N)` have closed forms in $`N`: the genus
+{name}`CongruenceSubgroup.gamma0Genus` and the numbers {name}`CongruenceSubgroup.gamma0EllipticTwo`,
+{name}`CongruenceSubgroup.gamma0EllipticThree` and {name}`CongruenceSubgroup.gamma0Cusps` of
+elliptic points of orders $`2` and $`3` and of cusps (Diamond–Shurman, §§3.7–3.9). Riemann–Roch on
+$`X_0(N)` ({name}`Subgroup.finrank_cuspForm_map_mapGL`,
+{name}`Subgroup.finrank_cuspForm_map_mapGL_two`) then gives the dimension of $`S_k(\Gamma_0(N))` as
+an explicit function of $`N` in even weight $`k \ge 2`. It vanishes in odd weight, since
+$`-1 \in \Gamma_0(N)`, and in weight $`k \le 0`.
 
 ## Main definitions
 
-* `CongruenceSubgroup.gamma0CuspDim`: the closed form of `dim S_k(Γ₀(N))`, which is `g` at `k = 2`,
-  `(k - 1)(g - 1) + ⌊k / 4⌋ ε₂ + ⌊k / 3⌋ ε₃ + (k / 2 - 1) ε∞` at even `k ≥ 4`, and `0` otherwise.
+* {forward}`CongruenceSubgroup.gamma0CuspDim`: the closed form of $`\dim S_k(\Gamma_0(N))`, which is
+  $`g` at $`k = 2`,
+  $`(k - 1)(g - 1) + \lfloor k / 4 \rfloor \varepsilon_2 + \lfloor k / 3 \rfloor \varepsilon_3 + (k / 2 - 1) \varepsilon_\infty`
+  at even $`k \ge 4`, and $`0` otherwise.
 
 ## Main results
 
-* `CongruenceSubgroup.finrank_cuspForm_eq_gamma0CuspDim`: `dim S_k(Γ₀(N)) = gamma0CuspDim k N` in
-  every integral weight `k`.
+* {forward}`CongruenceSubgroup.finrank_cuspForm_eq_gamma0CuspDim`:
+  $`\dim S_k(\Gamma_0(N)) = \operatorname{gamma0CuspDim}(k, N)` in every integral weight $`k`.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, Theorems 3.1.1 and 3.5.1, and §§3.7–3.9.
 -/
 
@@ -44,9 +50,11 @@ open scoped MatrixGroups
 
 namespace CongruenceSubgroup
 
-/-- The closed form of `dim S_k(Γ₀(N))` (`CongruenceSubgroup.finrank_cuspForm_eq_gamma0CuspDim`):
-the genus `g` of `X₀(N)` in weight `2`, `(k - 1)(g - 1) + ⌊k / 4⌋ ε₂ + ⌊k / 3⌋ ε₃ + (k / 2 - 1) ε∞`
-in even weight `k ≥ 4`, and `0` in every other weight. -/
+/-- The closed form of $`\dim S_k(\Gamma_0(N))`
+({forward}`CongruenceSubgroup.finrank_cuspForm_eq_gamma0CuspDim`): the genus $`g` of $`X_0(N)` in
+weight $`2`,
+$`(k - 1)(g - 1) + \lfloor k / 4 \rfloor \varepsilon_2 + \lfloor k / 3 \rfloor \varepsilon_3 + (k / 2 - 1) \varepsilon_\infty`
+in even weight $`k \ge 4`, and $`0` in every other weight. -/
 def gamma0CuspDim (k : ℤ) (N : ℕ) : ℚ :=
   if k = 2 then gamma0Genus N
   else if 4 ≤ k ∧ Even k then
@@ -67,9 +75,10 @@ theorem gamma0CuspDim_def (k : ℤ) (N : ℕ) :
 theorem gamma0CuspDim_two (N : ℕ) : gamma0CuspDim 2 N = gamma0Genus N := by
   simp [gamma0CuspDim_def]
 
-/-- **The dimension of `S_k(Γ₀(N))` in closed form**, in every integral weight `k`: the genus of
-`X₀(N)` in weight `2`, `(k - 1)(g - 1) + ⌊k / 4⌋ ε₂ + ⌊k / 3⌋ ε₃ + (k / 2 - 1) ε∞` in even weight
-`k ≥ 4`, and `0` otherwise. -/
+/-- *The dimension of $`S_k(\Gamma_0(N))` in closed form*, in every integral weight {lean}`k`: the
+genus of $`X_0(N)` in weight $`2`,
+$`(k - 1)(g - 1) + \lfloor k / 4 \rfloor \varepsilon_2 + \lfloor k / 3 \rfloor \varepsilon_3 + (k / 2 - 1) \varepsilon_\infty`
+in even weight $`k \ge 4`, and $`0` otherwise. -/
 theorem finrank_cuspForm_eq_gamma0CuspDim (N : ℕ) [NeZero N] (k : ℤ) :
     (Module.finrank ℂ (CuspForm ((Gamma0 N).map (mapGL ℝ)) k) : ℚ) = gamma0CuspDim k N := by
   by_cases h2 : k = 2

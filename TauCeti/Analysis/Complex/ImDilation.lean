@@ -14,26 +14,31 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.LinearAlgebra.Complex.Module
 import TauCeti.MeasureTheory.Integral.Bochner.Affine
 import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dilating the normal coordinate of the upper half-plane
 
-`TauCeti.imDilation c` is the real-linear map `x + y i ↦ x + c y i`. It fixes the real axis
-pointwise and, for `c < 0`, exchanges the open upper and lower half-planes. This file records its
-algebra, its determinant `c`, the resulting change of variables for integrals, integrability and
-`Lᵖ` membership on preimages, and the chain rule for undoing it. These are the coordinate changes
-behind higher-order reflection across the real axis, `TauCeti.planarReflection`.
+{forward_lean}`TauCeti.imDilation c` is the real-linear map $`x + y i \mapsto x + c y i`. It fixes
+the real axis pointwise and, for $`c < 0`, exchanges the open upper and lower half-planes. This file
+records its algebra, its determinant $`c`, the resulting change of variables for integrals,
+integrability and $`L^p` membership on preimages, and the chain rule for undoing it. These are the
+coordinate changes behind higher-order reflection across the real axis,
+{name (scope := "TauCeti.Analysis.Sobolev.Local.Reflection")}`TauCeti.planarReflection`.
 
-It also records the elementary bound `|χ z| ≤ M z.im` on the upper half-plane for a function
-vanishing on the real axis with derivative bounded by `M`, which controls boundary layers when
-integrating by parts up to the axis.
+It also records the elementary bound $`|\chi(z)| \le M \operatorname{im}(z)` on the upper half-plane
+for a function vanishing on the real axis with derivative bounded by $`M`, which controls boundary
+layers when integrating by parts up to the axis.
 
-The reflection core `TopologicalSpace.Opens.reflectionCore V` of an open set `V ⊆ ℂ` is the open
-set of points of `V` in the open upper half-plane together with the points whose vertical segment
-to the conjugate point lies in `V`. It lies between `V ∩ {0 ≤ im}` and `V`, is the largest open
-subset of `V` with this segment property (`TopologicalSpace.Opens.le_reflectionCore_iff`), and is
-stable under the dilations by factors in `[-1, 1]` below the real axis
-(`TopologicalSpace.Opens.imDilation_mem_reflectionCore`).
+The reflection core {forward_lean}`TopologicalSpace.Opens.reflectionCore V` of an open set
+$`V \subseteq \mathbb{C}` is the open set of points of $`V` in the open upper half-plane together
+with the points whose vertical segment to the conjugate point lies in $`V`. It lies between
+$`V \cap \{0 \le \operatorname{im}\}` and $`V`, is the largest open subset of $`V` with this segment
+property ({forward}`TopologicalSpace.Opens.le_reflectionCore_iff`), and is stable under the
+dilations by factors in $`[-1, 1]` below the real axis
+({forward}`TopologicalSpace.Opens.imDilation_mem_reflectionCore`).
 -/
 
 public section
@@ -45,8 +50,8 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The real-linear map `x + y i ↦ x + c y i`, which dilates the normal coordinate of the upper
-half-plane by `c` and fixes the real axis pointwise. -/
+/-- The real-linear map $`x + y i \mapsto x + c y i`, which dilates the normal coordinate of the
+upper half-plane by {lean}`c` and fixes the real axis pointwise. -/
 def imDilation (c : ℝ) : ℂ →L[ℝ] ℂ :=
   LinearMap.toContinuousLinearMap
     { toFun := fun z => ⟨z.re, c * z.im⟩
@@ -71,7 +76,7 @@ theorem imDilation_imDilation (c c' : ℝ) (z : ℂ) :
   Complex.ext rfl (by simp [mul_assoc])
 
 /-- The normal dilation depends continuously on the factor, in the operator norm: it is
-`x + y i ↦ x + c y i = re + c • (im • I)`. -/
+$`x + y i \mapsto x + c y i = re + c \cdot (im \cdot I)`. -/
 @[continuity, fun_prop]
 theorem continuous_imDilation : Continuous imDilation := by
   have h : imDilation =
@@ -149,8 +154,8 @@ theorem norm_imDilation_le {c : ℝ} (hc : |c| ≤ 1) (w : ℂ) : ‖imDilation 
   simp only [Complex.normSq_apply, imDilation_apply_re, imDilation_apply_im]
   nlinarith [mul_self_nonneg w.im]
 
-/-- A function vanishing on the real axis with derivative bounded by `M` is at most `M z.im` on
-the upper half-plane. -/
+/-- A function vanishing on the real axis with derivative bounded by {lean}`M` is at most
+{lean}`M * z.im` on the upper half-plane. -/
 theorem abs_le_mul_im_of_eq_zero_on_real {M : ℝ} {χ : ℂ → ℝ} (hχ : Differentiable ℝ χ)
     (hM : ∀ y, ‖fderiv ℝ χ y‖ ≤ M) (hχ0 : ∀ x : ℝ, χ x = 0) {z : ℂ} (hz : 0 ≤ z.im) :
     |χ z| ≤ M * z.im := by
@@ -163,8 +168,9 @@ theorem abs_le_mul_im_of_eq_zero_on_real {M : ℝ} {χ : ℂ → ℝ} (hχ : Dif
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Change of variables for a dilation of the normal coordinate** on a preimage: the case of
-`LinearMap.integral_preimage_affine` for `TauCeti.imDilation`. For `c = 0` both sides are `0`. -/
+/-- *Change of variables for a dilation of the normal coordinate* on a preimage: the case of
+{name}`LinearMap.integral_preimage_affine` for {name}`TauCeti.imDilation`. For $`c = 0` both sides
+are $`0`. -/
 theorem setIntegral_comp_imDilation (c : ℝ) (f : ℂ → F) (s : Set ℂ) :
     ∫ z in imDilation c ⁻¹' s, f (imDilation c z) = |c|⁻¹ • ∫ w in s, f w := by
   simpa only [zero_add, ContinuousLinearMap.coe_coe, det_imDilation] using
@@ -180,7 +186,7 @@ theorem integrableOn_comp_imDilation_iff {c : ℝ} (hc : c ≠ 0) {f : ℂ → F
     integrable_smul_measure (by simpa using hc) ENNReal.ofReal_ne_top]
 
 omit [NormedSpace ℝ F] in
-/-- `Lᵖ` membership transfers along a dilation of the normal coordinate. -/
+/-- $`L^p` membership transfers along a dilation of the normal coordinate. -/
 theorem memLp_comp_imDilation_iff {c : ℝ} (hc : c ≠ 0) {f : ℂ → F} {s : Set ℂ} {p : ℝ≥0∞} :
     MemLp (fun z => f (imDilation c z)) p (volume.restrict (imDilation c ⁻¹' s)) ↔
       MemLp f p (volume.restrict s) := by
@@ -200,14 +206,16 @@ theorem fderiv_comp_imDilation_apply {φ : ℂ → ℝ} (hφ : Differentiable �
   rw [Function.comp_def] at h
   rw [h.fderiv, ContinuousLinearMap.comp_apply]
 
-/-! ### Reflection cores -/
+/-! ## Reflection cores -/
 
-/-- The reflection core of an open set `V ⊆ ℂ`: the points of `V` in the open upper half-plane,
-together with the points `z` of `V` whose vertical segment `{imDilation c z | -1 ≤ c ≤ 1}`, from `z`
-to its conjugate, lies in `V`. It is open, lies between `V ∩ {0 ≤ im}` and `V`, and is stable under
-the dilations by factors in `[-1, 1]` below the real axis
-(`TopologicalSpace.Opens.imDilation_mem_reflectionCore`), in particular under the node dilations,
-so the higher reflections extend local Sobolev maps from its closed upper half to the whole core. -/
+/-- The reflection core of an open set $`V \subseteq \mathbb{C}`: the points of {lean}`V` in the
+open upper half-plane, together with the points $`z` of {lean}`V` whose vertical segment
+$`\{\operatorname{imDilation}(c, z) \mid -1 \le c \le 1\}`, from $`z` to its conjugate, lies in
+{lean}`V`. It is open, lies between $`V \cap \{0 \le \operatorname{im}\}` and {lean}`V`, and is
+stable under the dilations by factors in $`[-1, 1]` below the real axis
+({forward}`TopologicalSpace.Opens.imDilation_mem_reflectionCore`), in particular under the node
+dilations, so the higher reflections extend local Sobolev maps from its closed upper half to the
+whole core. -/
 def _root_.TopologicalSpace.Opens.reflectionCore (V : Opens ℂ) : Opens ℂ where
   carrier := (V : Set ℂ) ∩ {z | 0 < z.im} ∪ {z | ∀ c ∈ Icc (-1 : ℝ) 1, imDilation c z ∈ V}
   is_open' := by
@@ -229,7 +237,7 @@ theorem _root_.TopologicalSpace.Opens.mem_reflectionCore {V : Opens ℂ} {z : �
     z ∈ V.reflectionCore ↔ (z ∈ V ∧ 0 < z.im) ∨ ∀ c ∈ Icc (-1 : ℝ) 1, imDilation c z ∈ V :=
   Iff.rfl
 
-/-- The reflection core of `V` lies in `V`. -/
+/-- The reflection core of {lean}`V` lies in {lean}`V`. -/
 theorem _root_.TopologicalSpace.Opens.reflectionCore_le (V : Opens ℂ) : V.reflectionCore ≤ V := by
   intro z hz
   rcases Opens.mem_reflectionCore.1 hz with hz | hz
@@ -242,8 +250,8 @@ theorem _root_.TopologicalSpace.Opens.reflectionCore_mono {V W : Opens ℂ} (h :
   Opens.mem_reflectionCore.2 <| (Opens.mem_reflectionCore.1 hz).imp
     (fun hz => ⟨h hz.1, hz.2⟩) fun hz c hc => h (hz c hc)
 
-/-- The reflection core of `V` contains `V ∩ {0 ≤ im}`: points on the real axis are fixed by the
-normal dilations. -/
+/-- The reflection core of {lean}`V` contains $`V \cap \{0 \le \operatorname{im}\}`: points on the
+real axis are fixed by the normal dilations. -/
 theorem _root_.TopologicalSpace.Opens.inter_setOf_im_nonneg_subset_reflectionCore (V : Opens ℂ) :
     (V : Set ℂ) ∩ {z | 0 ≤ z.im} ⊆ V.reflectionCore := by
   rintro z ⟨hzV, hz⟩
@@ -260,10 +268,10 @@ theorem _root_.TopologicalSpace.Opens.imDilation_mem_of_mem_reflectionCore {V : 
     imDilation c z ∈ V :=
   (Opens.mem_reflectionCore.1 hz).resolve_left (fun h => not_lt.2 him h.2) c hc
 
-/-- **Characterisation of the reflection core.** An open set `W` lies in the reflection core of `V`
-exactly when it lies in `V` and the vertical segment from each of its points on or below the real
-axis to the conjugate point lies in `V`. So the reflection core is the largest open subset of `V`
-with this property. -/
+/-- *Characterisation of the reflection core.* An open set {lean}`W` lies in the reflection core of
+{lean}`V` exactly when it lies in {lean}`V` and the vertical segment from each of its points on or
+below the real axis to the conjugate point lies in {lean}`V`. So the reflection core is the largest
+open subset of {lean}`V` with this property. -/
 theorem _root_.TopologicalSpace.Opens.le_reflectionCore_iff {V W : Opens ℂ} :
     W ≤ V.reflectionCore ↔
       W ≤ V ∧ ∀ z ∈ W, z.im ≤ 0 → ∀ c ∈ Icc (-1 : ℝ) 1, imDilation c z ∈ V := by
@@ -273,7 +281,7 @@ theorem _root_.TopologicalSpace.Opens.le_reflectionCore_iff {V W : Opens ℂ} :
   · exact Opens.mem_reflectionCore.2 (Or.inl ⟨hWV hz, him⟩)
   · exact Opens.mem_reflectionCore.2 (Or.inr (h z hz him))
 
-/-- The reflection core is stable under the dilations by factors in `[-1, 1]` below the real
+/-- The reflection core is stable under the dilations by factors in $`[-1, 1]` below the real
 axis. -/
 theorem _root_.TopologicalSpace.Opens.imDilation_mem_reflectionCore {V : Opens ℂ} {c : ℝ}
     (hc : c ∈ Icc (-1 : ℝ) 1) {z : ℂ} (hz : z ∈ V.reflectionCore) (him : z.im ≤ 0) :
@@ -296,7 +304,7 @@ theorem _root_.TopologicalSpace.Opens.reflectionCore_reflectionCore (V : Opens �
   · exact Opens.mem_reflectionCore.2
       (Or.inr fun c hc => Opens.imDilation_mem_reflectionCore hc hz h)
 
-/-- The reflection core of `V` has the same upper half as `V`. -/
+/-- The reflection core of {lean}`V` has the same upper half as {lean}`V`. -/
 @[simp]
 theorem _root_.TopologicalSpace.Opens.upperHalf_reflectionCore (V : Opens ℂ) :
     V.reflectionCore.upperHalf = V.upperHalf := by
@@ -304,15 +312,16 @@ theorem _root_.TopologicalSpace.Opens.upperHalf_reflectionCore (V : Opens ℂ) :
   obtain ⟨hzV, h⟩ := Opens.mem_upperHalf.1 hz
   exact Opens.mem_upperHalf.2 ⟨Opens.mem_reflectionCore.2 (Or.inl ⟨hzV, h⟩), h⟩
 
-/-- The reflection core of `V` meets the closed upper half-plane in `V ∩ {0 ≤ im}`. -/
+/-- The reflection core of {lean}`V` meets the closed upper half-plane in
+$`V \cap \{0 \le \operatorname{im}\}`. -/
 @[simp]
 theorem _root_.TopologicalSpace.Opens.coe_reflectionCore_inter_setOf_im_nonneg (V : Opens ℂ) :
     (V.reflectionCore : Set ℂ) ∩ {z | 0 ≤ z.im} = (V : Set ℂ) ∩ {z | 0 ≤ z.im} :=
   (inter_subset_inter_left _ V.reflectionCore_le).antisymm
     (subset_inter V.inter_setOf_im_nonneg_subset_reflectionCore inter_subset_right)
 
-/-- A compact subset `K` of the reflection core of `Ω` lies in the reflection core of an open
-subset `V` of `Ω` whose closure is compact and contained in `Ω`. -/
+/-- A compact subset {lean}`K` of the reflection core of {lean}`Ω` lies in the reflection core of an
+open subset $`V` of {lean}`Ω` whose closure is compact and contained in {lean}`Ω`. -/
 theorem _root_.TopologicalSpace.Opens.exists_subset_reflectionCore_and_isCompact_closure
     {Ω : Opens ℂ} {K : Set ℂ} (hK : IsCompact K) (hKΩ : K ⊆ Ω.reflectionCore) :
     ∃ V : Opens ℂ, IsCompact (closure (V : Set ℂ)) ∧ closure (V : Set ℂ) ⊆ Ω ∧
@@ -330,15 +339,16 @@ theorem _root_.TopologicalSpace.Opens.exists_subset_reflectionCore_and_isCompact
   · exact Or.inl ⟨hKV (Or.inl hz), h⟩
   · exact Or.inr fun c hc => hKV (Or.inr ⟨(c, z), ⟨hc, hz, h⟩, rfl⟩)
 
-/-- The closure of `U ∩ {0 ≤ im}` lies in the reflection core of `Ω` when the closure of `U` lies
-in `Ω`: it lies in `Ω ∩ {0 ≤ im}` (`TauCeti.closure_inter_setOf_im_nonneg_subset`). -/
+/-- The closure of {lean}`U ∩ {z | 0 ≤ z.im}` lies in the reflection core of {lean}`Ω` when the
+closure of {lean}`U` lies in {lean}`Ω`: it lies in {lean}`(Ω : Set ℂ) ∩ {z | 0 ≤ z.im}`
+({name}`TauCeti.closure_inter_setOf_im_nonneg_subset`). -/
 theorem _root_.TopologicalSpace.Opens.closure_inter_setOf_im_nonneg_subset_reflectionCore
     {Ω : Opens ℂ} {U : Set ℂ} (hUΩ : closure U ⊆ Ω) :
     closure (U ∩ {z | 0 ≤ z.im}) ⊆ Ω.reflectionCore :=
   (closure_inter_setOf_im_nonneg_subset hUΩ).trans Ω.inter_setOf_im_nonneg_subset_reflectionCore
 
-/-- The closure of the upper half of an open set whose closure lies in `Ω` lies in the reflection
-core of `Ω`. -/
+/-- The closure of the upper half of an open set whose closure lies in {lean}`Ω` lies in the
+reflection core of {lean}`Ω`. -/
 theorem _root_.TopologicalSpace.Opens.closure_upperHalf_subset_reflectionCore {Ω W : Opens ℂ}
     (hWΩ : closure (W : Set ℂ) ⊆ Ω) : closure (W.upperHalf : Set ℂ) ⊆ Ω.reflectionCore := by
   rw [Opens.coe_upperHalf]

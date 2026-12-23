@@ -8,30 +8,36 @@ module
 public import Mathlib.Analysis.Complex.CoveringMap
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Topology.Homotopy.Lifting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monodromy of the exponential covering map
 
-The exponential map `exp : ℂ → ℂ ∖ {0}` is a covering map (`Complex.isCoveringMap_exp`) whose
-fibre over a point `x` is a coset of `2πiℤ`. This file computes its monodromy: transporting a
-point of the fibre along a path `γ` of `ℂ ∖ {0}` adds the displacement `f 1 - f 0` of any
-continuous logarithm `f` of `γ`. In particular the loop `t ↦ x e^{2πint}`, which winds `n` times
-around the origin, acts on the fibre over `x` by translation by `2πin`. So the fundamental group of
-`ℂ ∖ {0}` acts on the fibre `2πiℤ` over `1` through translations by `2πiℤ`.
+The exponential map $`\exp : \mathbb{C} \to \mathbb{C} \setminus \{0\}` is a covering map
+({name}`Complex.isCoveringMap_exp`) whose fibre over a point $`x` is a coset of $`2\pi i\mathbb{Z}`.
+This file computes its monodromy: transporting a point of the fibre along a path $`\gamma` of
+$`\mathbb{C} \setminus \{0\}` adds the displacement $`f(1) - f(0)` of any continuous logarithm $`f`
+of $`\gamma`. In particular the loop $`t \mapsto x e^{2\pi i n t}`, which winds $`n` times around
+the origin, acts on the fibre over $`x` by translation by $`2\pi i n`. So the fundamental group of
+$`\mathbb{C} \setminus \{0\}` acts on the fibre $`2\pi i\mathbb{Z}` over $`1` through translations
+by $`2\pi i\mathbb{Z}`.
 
 ## Main results
 
-* `Complex.coe_monodromy_exp`: monodromy along a path adds the displacement of a logarithm of the
-  path.
-* `Complex.coe_monodromy_exp_of_winding`: monodromy along the loop winding `n` times around the
-  origin adds `2πin`.
-* `Complex.coe_monodromyPerm_exp`: under the quotient-cover identification of the fundamental
-  group with `ℤ`, an arbitrary loop class acts on the fibre by integer translation.
+* {forward}`Complex.coe_monodromy_exp`: monodromy along a path adds the displacement of a logarithm
+  of the path.
+* {forward}`Complex.coe_monodromy_exp_of_winding`: monodromy along the loop winding $`n` times
+  around the origin adds $`2\pi i n`.
+* {forward}`Complex.coe_monodromyPerm_exp`: under the quotient-cover identification of the
+  fundamental group with $`\mathbb{Z}`, an arbitrary loop class acts on the fibre by integer
+  translation.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §1.1 (the computation of
-  `π₁(S¹)` by lifting loops along the exponential).
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §1.1 (the computation of
+  $`\pi_1(S^1)` by lifting loops along the exponential).
 -/
 
 public section
@@ -40,9 +46,10 @@ open Real
 
 namespace Complex
 
-/-- **Monodromy of the exponential cover is translation by the displacement of a logarithm.** If
-`f` is a continuous logarithm of a path `γ` from `x` to `y` in `ℂ ∖ {0}`, then transporting a point
-`e` of the fibre of `exp` over `x` along `γ` gives `e + (f 1 - f 0)`. -/
+/-- *Monodromy of the exponential cover is translation by the displacement of a logarithm.* If
+{lean}`f` is a continuous logarithm of a path {lean}`γ` from {lean}`x` to {lean}`y` in
+$`\mathbb{C} \setminus \{0\}`, then transporting a point {lean}`e` of the fibre of {name}`exp` over
+{lean}`x` along {lean}`γ` gives {lean}`e + (f 1 - f 0)`. -/
 theorem coe_monodromy_exp {x y : {z : ℂ // z ≠ 0}} (γ : Path x y) (f : C(unitInterval, ℂ))
     (hf : ∀ t, exp (f t) = γ t)
     (e : (fun z : ℂ ↦ (⟨exp z, exp_ne_zero z⟩ : {z : ℂ // z ≠ 0})) ⁻¹' {x}) :
@@ -57,9 +64,10 @@ theorem coe_monodromy_exp {x y : {z : ℂ // z ≠ 0}} (γ : Path x y) (f : C(un
     ring
   · simp [exp_add, exp_sub, he, hf, x.property]
 
-/-- **The loop winding `n` times around the origin translates the fibre by `2πin`.** If `γ` is the
-loop `t ↦ x e^{2πint}` at `x` in `ℂ ∖ {0}`, then transporting a point `e` of the fibre of `exp`
-over `x` along `γ` gives `e + 2πin`. -/
+/-- *The loop winding {lean}`n` times around the origin translates the fibre by $`2\pi i n`.* If
+{lean}`γ` is the loop $`t \mapsto x e^{2\pi i n t}` at {lean}`x` in $`\mathbb{C} \setminus \{0\}`,
+then transporting a point {lean}`e` of the fibre of {name}`exp` over {lean}`x` along {lean}`γ` gives
+$`e + 2\pi i n`. -/
 theorem coe_monodromy_exp_of_winding {x : {z : ℂ // z ≠ 0}} (n : ℤ) (γ : Path x x)
     (hγ : ∀ t : unitInterval, (γ t : ℂ) = x * exp (2 * π * I * n * (t : ℝ)))
     (e : (fun z : ℂ ↦ (⟨exp z, exp_ne_zero z⟩ : {z : ℂ // z ≠ 0})) ⁻¹' {x}) :
@@ -69,10 +77,11 @@ theorem coe_monodromy_exp_of_winding {x : {z : ℂ // z ≠ 0}} (n : ℤ) (γ : 
     (fun t ↦ by simp [exp_add, he, hγ])]
   simp
 
-/-- **The exponential monodromy representation is integer translation.** Choosing a lift `e₀`
-identifies the fundamental group with `ℤ` via Mathlib's quotient-cover equivalence and
-`AddSubgroup.zmultiplesEquivInt`. A class with integer coordinate `n` translates every point of
-the fibre by `n * (2πi)`. At `x = 1` with `e₀ = 0`, the fibre is `2πiℤ` itself. -/
+/-- *The exponential monodromy representation is integer translation.* Choosing a lift {lean}`e₀`
+identifies the fundamental group with $`\mathbb{Z}` via Mathlib's quotient-cover equivalence and
+{name}`AddSubgroup.zmultiplesEquivInt`. A class with integer coordinate $`n` translates every point
+of the fibre by $`n \cdot (2\pi i)`. At $`x = 1` with $`e_0 = 0`, the fibre is $`2\pi i\mathbb{Z}`
+itself. -/
 theorem coe_monodromyPerm_exp {x : {z : ℂ // z ≠ 0}}
     (e₀ : (fun z : ℂ ↦ (⟨exp z, exp_ne_zero z⟩ : {z : ℂ // z ≠ 0})) ⁻¹' {x})
     (γ : FundamentalGroup {z : ℂ // z ≠ 0} x)

@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.SimpleMapping
 import TauCeti.Analysis.Complex.PlaneSeparation.Inside
 
+set_option doc.verso true
+
 /-!
 # The filled interior of a simple Schwarz--Christoffel polygon
 
@@ -19,8 +21,8 @@ reentrant corners.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section

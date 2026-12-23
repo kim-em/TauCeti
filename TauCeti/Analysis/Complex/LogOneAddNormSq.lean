@@ -9,33 +9,40 @@ public import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Analysis.Calculus.FDeriv.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Laplacian of `log (1 + ‖f‖²)` for a holomorphic function
+# The Laplacian of $`\log(1 + \|f\|^2)` for a holomorphic function
 
-For a function `f : ℂ → ℂ` that is complex analytic at `z`, the squared modulus has Laplacian
-`Δ ‖f‖² = 4 ‖f'‖²` at `z`, and
+For a function $`f : \mathbb{C} \to \mathbb{C}` that is complex analytic at $`z`, the squared
+modulus has Laplacian $`\Delta \|f\|^2 = 4 \|f'\|^2` at $`z`, and
 
-`Δ log (1 + ‖f‖²) = 4 ‖f'‖² / (1 + ‖f‖²)²`.
+$`\Delta \log(1 + \|f\|^2) = 4 \|f'\|^2 / (1 + \|f\|^2)^2`.
 
-The right-hand side is the pullback by `f` of the density of the Fubini–Study area form of the
-Riemann sphere, up to the constant `4`. The first-order identity
-`‖∇ ‖f‖²‖² = 4 ‖f‖² ‖f'‖²` used on the way only needs `f` to be complex differentiable at `z`.
+The right-hand side is the pullback by $`f` of the density of the Fubini–Study area form of the
+Riemann sphere, up to the constant $`4`. The first-order identity
+$`\|\nabla \|f\|^2\|^2 = 4 \|f\|^2 \|f'\|^2` used on the way only needs $`f` to be complex
+differentiable at $`z`.
 
-When `f` is entire, `-log (1 + ‖f‖²) / 2` is a smooth real function on the whole plane. When `f`
-is moreover a monic polynomial of degree `m ≥ 1`, it differs from `-m log ‖z‖` by a function
-tending to zero at infinity; this makes it a background for semilinear equations whose
-solutions have logarithmic growth prescribed by the zeros of `f`.
+When $`f` is entire, $`-\log(1 + \|f\|^2) / 2` is a smooth real function on the whole plane. When
+$`f` is moreover a monic polynomial of degree $`m \ge 1`, it differs from $`-m \log \|z\|` by a
+function tending to zero at infinity; this makes it a background for semilinear equations whose
+solutions have logarithmic growth prescribed by the zeros of $`f`.
 
 ## Main results
 
-* `TauCeti.laplacian_norm_sq_of_analyticAt`: `Δ ‖f‖² = 4 ‖f'‖²`.
-* `TauCeti.norm_gradient_norm_sq_sq_of_differentiableAt`: `‖∇ ‖f‖²‖² = 4 ‖f‖² ‖f'‖²`.
-* `TauCeti.laplacian_log_one_add_norm_sq_of_analyticAt`:
-  `Δ log (1 + ‖f‖²) = 4 ‖f'‖² / (1 + ‖f‖²)²`.
-* `TauCeti.laplacian_log_norm_sub_sq_add`: for `C > 0`,
-  `Δ log (‖z - a‖² + C) = 4 C / (‖z - a‖² + C)²`, the case `f(z) = (z - a) / √C`.
-* `TauCeti.tendsto_log_norm_sub_sq_add_sub`: `log (‖z - a‖² + C) - 2 log ‖z‖ → 0` at infinity.
+* {forward}`TauCeti.laplacian_norm_sq_of_analyticAt`: $`\Delta \|f\|^2 = 4 \|f'\|^2`.
+* {forward}`TauCeti.norm_gradient_norm_sq_sq_of_differentiableAt`:
+  $`\|\nabla \|f\|^2\|^2 = 4 \|f\|^2 \|f'\|^2`.
+* {forward}`TauCeti.laplacian_log_one_add_norm_sq_of_analyticAt`:
+  $`\Delta \log(1 + \|f\|^2) = 4 \|f'\|^2 / (1 + \|f\|^2)^2`.
+* {forward}`TauCeti.laplacian_log_norm_sub_sq_add`: for $`C > 0`,
+  $`\Delta \log(\|z - a\|^2 + C) = 4 C / (\|z - a\|^2 + C)^2`, the case
+  $`f(z) = (z - a) / \sqrt{C}`.
+* {forward}`TauCeti.tendsto_log_norm_sub_sq_add_sub`: $`\log(\|z - a\|^2 + C) - 2 \log \|z\| \to 0`
+  at infinity.
 -/
 
 public section
@@ -46,7 +53,7 @@ open Complex InnerProductSpace Laplacian Filter Topology Gradient
 
 variable {f : ℂ → ℂ} {z : ℂ}
 
-/-- The squared modulus of a holomorphic function has Laplacian `4 ‖f'‖²`. -/
+/-- The squared modulus of a holomorphic function has Laplacian $`4 \|f'\|^2`. -/
 theorem laplacian_norm_sq_of_analyticAt (hf : AnalyticAt ℂ f z) :
     Δ (fun w ↦ ‖f w‖ ^ 2) z = 4 * ‖deriv f z‖ ^ 2 := by
   have hfR : ContDiffAt ℝ 2 f z := hf.contDiffAt.restrict_scalars ℝ
@@ -59,8 +66,8 @@ theorem laplacian_norm_sq_of_analyticAt (hf : AnalyticAt ℂ f z) :
     h1, hI, smul_eq_mul, norm_mul, norm_I, one_mul, inner_zero_right]
   ring
 
-/-- The squared norm of the gradient of `‖f‖²` for a complex differentiable function `f` is
-`4 ‖f‖² ‖f'‖²`. -/
+/-- The squared norm of the gradient of $`\|f\|^2` for a complex differentiable function {lean}`f`
+is $`4 \|f\|^2 \|f'\|^2`. -/
 theorem norm_gradient_norm_sq_sq_of_differentiableAt (hf : DifferentiableAt ℂ f z) :
     ‖∇ (fun w ↦ ‖f w‖ ^ 2) z‖ ^ 2 = 4 * ‖f z‖ ^ 2 * ‖deriv f z‖ ^ 2 := by
   have hfd : DifferentiableAt ℝ f z := hf.restrictScalars ℝ
@@ -79,8 +86,8 @@ theorem norm_gradient_norm_sq_sq_of_differentiableAt (hf : DifferentiableAt ℂ 
   simp only [mul_re, mul_im, conj_re, conj_im, I_re, I_im]
   ring
 
-/-- **The Laplacian of `log (1 + ‖f‖²)`.** For a holomorphic function `f`,
-`Δ log (1 + ‖f‖²) = 4 ‖f'‖² / (1 + ‖f‖²)²`. -/
+/-- *The Laplacian of $`\log(1 + \|f\|^2)`.* For a holomorphic function {lean}`f`,
+$`\Delta \log(1 + \|f\|^2) = 4 \|f'\|^2 / (1 + \|f\|^2)^2`. -/
 theorem laplacian_log_one_add_norm_sq_of_analyticAt (hf : AnalyticAt ℂ f z) :
     Δ (fun w ↦ Real.log (1 + ‖f w‖ ^ 2)) z = 4 * ‖deriv f z‖ ^ 2 / (1 + ‖f z‖ ^ 2) ^ 2 := by
   set q : ℂ → ℝ := fun w ↦ ‖f w‖ ^ 2
@@ -106,7 +113,7 @@ theorem laplacian_log_one_add_norm_sq_of_analyticAt (hf : AnalyticAt ℂ f z) :
   field_simp
   ring
 
-/-- The Laplacian of `log (‖z - a‖² + C)` is `4 C / (‖z - a‖² + C)²`. -/
+/-- The Laplacian of $`\log(\|z - a\|^2 + C)` is $`4 C / (\|z - a\|^2 + C)^2`. -/
 theorem laplacian_log_norm_sub_sq_add {C : ℝ} (hC : 0 < C) (a z : ℂ) :
     Δ (fun w : ℂ ↦ Real.log (‖w - a‖ ^ 2 + C)) z = 4 * C / (‖z - a‖ ^ 2 + C) ^ 2 := by
   set c : ℂ := (((Real.sqrt C)⁻¹ : ℝ) : ℂ)
@@ -133,7 +140,7 @@ theorem laplacian_log_norm_sub_sq_add {C : ℝ} (hC : 0 < C) (a z : ℂ) :
   field_simp
   ring
 
-/-- `log (‖z - a‖² + C) - 2 log ‖z‖ → 0` at infinity. -/
+/-- $`\log(\|z - a\|^2 + C) - 2 \log \|z\| \to 0` at infinity. -/
 theorem tendsto_log_norm_sub_sq_add_sub {C : ℝ} (hC : 0 < C) (a : ℂ) :
     Tendsto (fun z : ℂ ↦ Real.log (‖z - a‖ ^ 2 + C) - 2 * Real.log ‖z‖) (cocompact ℂ) (𝓝 0) := by
   have hinv : Tendsto (fun z : ℂ ↦ z⁻¹) (cocompact ℂ) (𝓝 0) := by

@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A set containing a local line accumulates on both rays of the line
 
-If a set `C ⊆ ℂ` contains, in a ball around `p`, the points of the line
-`{z | (v * (z - p)).im = 0}` through `p`, then `p` lies in the closure of the part of `C` on each
-open side of the perpendicular line through `p`, that is, `p` is approached by points of `C` along
-both rays of the line issuing from `p`.
+If a set $`C \subseteq \mathbb{C}` contains, in a ball around $`p`, the points of the line
+{forward_lean (ns := TauCeti)}`{z : ℂ | ((v : ℂ) * (z - (p : ℂ))).im = 0}` through $`p`, then $`p`
+lies in the closure of the part of $`C` on each open side of the perpendicular line through $`p`,
+that is, $`p` is approached by points of $`C` along both rays of the line issuing from $`p`.
 
 ## Main results
 
-* `TauCeti.mem_closure_inter_of_line_subset`: such a point `p` is in the closure of `C` on each
-  open side of the perpendicular line through `p`, the sides being read off from the sign of
-  `((q - p) / -(I / v)).im`.
+* {forward}`TauCeti.mem_closure_inter_of_line_subset`: such a point $`p` is in the closure of $`C`
+  on each open side of the perpendicular line through $`p`, the sides being read off from the sign
+  of {forward_lean (ns := TauCeti)}`(((q : ℂ) - (p : ℂ)) / -(Complex.I / (v : ℂ))).im`.
 -/
 
 public section
@@ -28,10 +31,11 @@ open Complex Filter Metric Set Topology
 
 namespace TauCeti
 
-/-- If a set `C` contains the points of the line `{z | (v * (z - p)).im = 0}` lying in a ball
-around `p`, then `p` lies in the closure of `C` on each open side of the perpendicular line through
-`p`, the sides being measured in the coordinate `(q - p) / -(I / v)`; equivalently, `C`
-accumulates at `p` along both rays of the line from `p`. -/
+/-- If a set {lean}`C` contains the points of the line {lean}`{z | (v * (z - p)).im = 0}` lying in a
+ball around {lean}`p`, then {lean}`p` lies in the closure of {lean}`C` on each open side of the
+perpendicular line through {lean}`p`, the sides being measured in the coordinate
+$`(q - p) / -(I / v)`; equivalently, {lean}`C` accumulates at {lean}`p` along both rays of the line
+from {lean}`p`. -/
 theorem mem_closure_inter_of_line_subset {C : Set ℂ} {p v : ℂ} {r : ℝ}
     (hv : v ≠ 0) (hr : 0 < r) (hline : ∀ z ∈ ball p r, (v * (z - p)).im = 0 → z ∈ C) :
     p ∈ closure (C ∩ {q | 0 < ((q - p) / -(I / v)).im}) ∧

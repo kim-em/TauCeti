@@ -13,6 +13,9 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.Analysis.Calculus.FDeriv.Pi
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multivariate Cauchy expansions on polydiscs
@@ -26,23 +29,25 @@ any complex Banach space, and dimension zero is included.
 
 The kernel expansion and interchange of integration and summation require only torus
 integrability of the boundary values. The identification with the original function then
-uses `ContinuousOn.torusIntegral_prod_sub_inv_smul`.
+uses {name}`ContinuousOn.torusIntegral_prod_sub_inv_smul`.
 
 The partial sums of the expansion are polynomials, hence entire. So a function holomorphic on an
 open polydisc is uniformly approximated by entire functions on every closed polydisc of smaller
-polyradius (`DifferentiableOn.exists_differentiable_norm_sub_lt_of_pi`), the several-variable form
-of `DifferentiableOn.exists_differentiable_norm_sub_lt`.
+polyradius ({forward}`DifferentiableOn.exists_differentiable_norm_sub_lt_of_pi`), the
+several-variable form of
+{name (scope := "TauCeti.Analysis.Complex.PowerSeries.Approximation")}`DifferentiableOn.exists_differentiable_norm_sub_lt`.
 
-For a function complex differentiable on an open polydisc, the Cauchy coefficients on every
-smaller torus are its multi-index Taylor coefficients `TauCeti.mvTaylorCoeff`
-(`DifferentiableOn.mvTaylorCoeff_eq_torusIntegral`). So its Taylor series at the centre converges
-on the whole open polydisc (`DifferentiableOn.hasSum_mvTaylorCoeff`), and a bound `M` on the
-polydisc of radius `r` gives Cauchy's inequality `‖mvTaylorCoeff f z α‖ ≤ M r⁻¹ ^ |α|`
-(`DifferentiableOn.norm_mvTaylorCoeff_le`).
+For a function complex differentiable on an open polydisc, the Cauchy coefficients on every smaller
+torus are its multi-index Taylor coefficients {name}`TauCeti.mvTaylorCoeff`
+({forward}`DifferentiableOn.mvTaylorCoeff_eq_torusIntegral`). So its Taylor series at the centre
+converges on the whole open polydisc ({forward}`DifferentiableOn.hasSum_mvTaylorCoeff`), and a bound
+$`M` on the polydisc of radius $`r` gives Cauchy's inequality
+$`\|\operatorname{mvTaylorCoeff}(f, z, \alpha)\| \le M (r^{-1})^{|\alpha|}`
+({forward}`DifferentiableOn.norm_mvTaylorCoeff_le`).
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, §2.2.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, §2.2.
 -/
 
 public section
@@ -147,7 +152,7 @@ theorem norm_torusIntegral_cauchyCoeff_le {f : (Fin n → ℂ) → E}
 
 variable [CompleteSpace E]
 
-/-- **The multivariate Cauchy expansion.** A function continuous on the closed polydisc and
+/-- *The multivariate Cauchy expansion.* A function continuous on the closed polydisc and
 holomorphic separately in each open coordinate disc is represented throughout the open polydisc
 by its Cauchy coefficients. The exponent vector indexes an unconditionally convergent series,
 so no choice of an enumeration is required. -/
@@ -246,8 +251,9 @@ theorem tendstoUniformlyOn_torusIntegral_cauchyCoeff {P : Type*} {S : Set P}
         rw [mul_left_comm, ← Finset.prod_mul_distrib]
         simp only [← mul_pow, div_eq_mul_inv]
 
-/-- The case `ι = Fin n` of `DifferentiableOn.exists_differentiable_norm_sub_lt_of_pi`: partial
-sums of the Cauchy expansion on a polydisc of intermediate polyradius. -/
+/-- The case {forward_lean}`ι = Fin n` of
+{forward}`DifferentiableOn.exists_differentiable_norm_sub_lt_of_pi`: partial sums of the Cauchy
+expansion on a polydisc of intermediate polyradius. -/
 private theorem exists_differentiable_norm_sub_lt_of_fin {h : (Fin n → ℂ) → E} {c : Fin n → ℂ}
     {r s : Fin n → ℝ} {ε : ℝ} (hh : DifferentiableOn ℂ h (univ.pi fun i ↦ ball (c i) (s i)))
     (hrs : ∀ i, r i < s i) (hε : 0 < ε) :
@@ -292,10 +298,10 @@ private theorem exists_differentiable_norm_sub_lt_of_fin {h : (Fin n → ℂ) �
     rw [dist_eq_norm, add_sub_cancel] at this
     exact this
 
-/-- **Polynomial approximation on polydiscs.** A function holomorphic on the open polydisc
-`∏ B(c_i, s_i)` of `ι → ℂ` is uniformly approximated on every smaller closed polydisc
-`∏ closedBall(c_i, r_i)`, `r_i < s_i`, by entire functions: partial sums of its multivariate Cauchy
-expansion at `c`. -/
+/-- *Polynomial approximation on polydiscs.* A function holomorphic on the open polydisc
+$`\prod_i B(c_i, s_i)` of $`\iota \to \mathbb{C}` is uniformly approximated on every smaller closed
+polydisc $`\prod_i \operatorname{closedBall}(c_i, r_i)`, $`r_i < s_i`, by entire functions: partial
+sums of its multivariate Cauchy expansion at {lean}`c`. -/
 theorem _root_.DifferentiableOn.exists_differentiable_norm_sub_lt_of_pi {ι : Type*} [Finite ι]
     {h : (ι → ℂ) → E} {c : ι → ℂ} {r s : ι → ℝ} {ε : ℝ}
     (hh : DifferentiableOn ℂ h (univ.pi fun i ↦ ball (c i) (s i))) (hrs : ∀ i, r i < s i)
@@ -327,8 +333,8 @@ section TaylorCoeff
 
 variable {f : (Fin n → ℂ) → E} {U : Set (Fin n → ℂ)} {z : Fin n → ℂ} {r : ℝ}
 
-/-- On a closed polydisc inside an open set where `f` is complex differentiable, the Cauchy
-coefficients of `f` are its multi-index Taylor coefficients. -/
+/-- On a closed polydisc inside an open set where {lean}`f` is complex differentiable, the Cauchy
+coefficients of {lean}`f` are its multi-index Taylor coefficients. -/
 private theorem mvTaylorCoeff_eq_cauchyCoeff (hU : IsOpen U) (hf : DifferentiableOn ℂ f U)
     (hr : 0 < r) (hzr : closedBall z r ⊆ U) :
     (∀ w : Fin n → ℂ, ‖w‖ < r → HasSum (fun α : Fin n → ℕ ↦ (∏ i, w i ^ α i) •
@@ -370,19 +376,20 @@ private theorem mvTaylorCoeff_eq_cauchyCoeff (hU : IsOpen U) (hf : Differentiabl
         congr 1
         field_simp
 
-/-- **Cauchy's integral formula for Taylor coefficients on a polydisc.** If `f` is complex
-differentiable on the open polydisc `ball z R` of `Fin n → ℂ` and `0 < r < R`, then the
-multi-index Taylor coefficient `mvTaylorCoeff f z α` is the Cauchy integral
-`(2πi)⁻ⁿ ∯ ζ in T(z, r), (∏ i, (ζ i - z i) ^ (α i + 1))⁻¹ • f ζ`. -/
+/-- *Cauchy's integral formula for Taylor coefficients on a polydisc.* If {lean}`f` is complex
+differentiable on the open polydisc {lean}`ball z R` of {lean}`Fin n → ℂ` and $`0 < r < R`, then the
+multi-index Taylor coefficient {lean}`mvTaylorCoeff f z α` is the Cauchy integral
+$`(2\pi i)^{-n} \oint_{\zeta \in T(z, r)} \left(\prod_i (\zeta_i - z_i)^{\alpha_i + 1}\right)^{-1} \cdot f(\zeta)`.
+-/
 theorem _root_.DifferentiableOn.mvTaylorCoeff_eq_torusIntegral {R : ℝ}
     (hf : DifferentiableOn ℂ f (ball z R)) (hr : 0 < r) (hrR : r < R) (α : Fin n → ℕ) :
     mvTaylorCoeff f z α = (2 * π * I : ℂ)⁻¹ ^ n •
       ∯ ζ in T(z, fun _ ↦ r), (∏ i, (ζ i - z i) ^ (α i + 1))⁻¹ • f ζ :=
   (mvTaylorCoeff_eq_cauchyCoeff isOpen_ball hf hr (closedBall_subset_ball hrR)).2 α
 
-/-- **Taylor expansion on a polydisc.** If `f` is complex differentiable on the open polydisc
-`ball z r` of `Fin n → ℂ`, then its multi-index Taylor series at `z` converges to `f (z + w)`
-throughout that polydisc, `‖w‖ < r`. -/
+/-- *Taylor expansion on a polydisc.* If {lean}`f` is complex differentiable on the open polydisc
+{lean}`ball z r` of {lean}`Fin n → ℂ`, then its multi-index Taylor series at {lean}`z` converges to
+{lean}`f (z + w)` throughout that polydisc, $`\|w\| < r`. -/
 theorem _root_.DifferentiableOn.hasSum_mvTaylorCoeff (hf : DifferentiableOn ℂ f (ball z r))
     {w : Fin n → ℂ} (hw : ‖w‖ < r) :
     HasSum (fun α : Fin n → ℕ ↦ (∏ i, w i ^ α i) • mvTaylorCoeff f z α) (f (z + w)) := by
@@ -391,9 +398,9 @@ theorem _root_.DifferentiableOn.hasSum_mvTaylorCoeff (hf : DifferentiableOn ℂ 
     ((norm_nonneg w).trans_lt hwr') (closedBall_subset_ball hr')
   simpa only [hcoeff] using hexp w hwr'
 
-/-- **Cauchy's inequality on a polydisc.** If `f` is complex differentiable on the open polydisc
-`ball z r` of `Fin n → ℂ`, `0 < r`, and `‖f‖ ≤ M` there, then
-`‖mvTaylorCoeff f z α‖ ≤ M * r⁻¹ ^ (∑ i, α i)` for every multi-index `α`. -/
+/-- *Cauchy's inequality on a polydisc.* If {lean}`f` is complex differentiable on the open polydisc
+{lean}`ball z r` of {lean}`Fin n → ℂ`, $`0 < r`, and $`\|f\| \le M` there, then
+{lean}`‖mvTaylorCoeff f z α‖ ≤ M * r⁻¹ ^ (∑ i, α i)` for every multi-index {lean}`α`. -/
 theorem _root_.DifferentiableOn.norm_mvTaylorCoeff_le (hf : DifferentiableOn ℂ f (ball z r))
     (hr : 0 < r) {M : ℝ} (hM : ∀ w ∈ ball z r, ‖f w‖ ≤ M) (α : Fin n → ℕ) :
     ‖mvTaylorCoeff f z α‖ ≤ M * r⁻¹ ^ (∑ i, α i) := by

@@ -10,6 +10,8 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
 import TauCeti.Analysis.Complex.UpperHalfPlane.Displacement
 import TauCeti.Topology.MetricSpace.IsometricSMul
 
+set_option doc.verso true
+
 /-!
 # Separation of elliptic thin neighbourhoods
 
@@ -25,14 +27,14 @@ of the elliptic points upstairs, and hence uniformly sized disjoint stabilizer b
 No compactness of the cusp compactification or finiteness of the elliptic orbits is assumed.
 
 The argument combines the positive systole theorem with the commutator trace formula
-`Matrix.SpecialLinearGroup.trace_commutatorElement_of_smul_eq_self`: the commutator of a
+{name}`Matrix.SpecialLinearGroup.trace_commutatorElement_of_smul_eq_self`: the commutator of a
 nontrivial elliptic element with an element moving its centre is hyperbolic, while its
 displacement is at most twice the sum of the two factor displacements.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Chapters 7 and 9.
-* Riccardo Benedetti and Carlo Petronio, *Lectures on Hyperbolic Geometry*, Chapter D
+* Alan Beardon, _The Geometry of Discrete Groups_, Chapters 7 and 9.
+* Riccardo Benedetti and Carlo Petronio, _Lectures on Hyperbolic Geometry_, Chapter D
   (thick-thin decomposition).
 -/
 

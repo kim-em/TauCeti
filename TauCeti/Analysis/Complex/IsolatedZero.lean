@@ -10,26 +10,30 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.Analysis.Analytic.IsolatedZeros
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Estimates and null sets for isolated zeros
 
-Two facts about the zeros of a function on a circle. A continuous function with no zero on a
-sphere is bounded below there by a positive constant: this is the standing hypothesis of every
-Rouché comparison on a disc, the margin a competitor has to beat, used by both
-`TauCeti.Analysis.Complex.Conformal.LocalDegree` and `TauCeti.Analysis.Complex.Conformal.Hurwitz`.
-And a nonzero analytic function vanishes on an interior circle only at a null set of angles.
+Two facts about the zeros of a function on a circle. A continuous function with no zero on a sphere
+is bounded below there by a positive constant: this is the standing hypothesis of every Rouché
+comparison on a disc, the margin a competitor has to beat, used by both
+{module -checked}`TauCeti.Analysis.Complex.Conformal.LocalDegree` and
+{module -checked}`TauCeti.Analysis.Complex.Conformal.Hurwitz`. And a nonzero analytic function
+vanishes on an interior circle only at a null set of angles.
 
 The finiteness of the analytic order at an isolated zero, the other standing hypothesis of such a
-comparison, is field-generic and lives in `TauCeti.Analysis.Analytic.Order`
-(`TauCeti.analyticOrderAt_ne_top_of_forall_ne_zero`).
+comparison, is field-generic and lives in {module -checked}`TauCeti.Analysis.Analytic.Order`
+({name (scope := "TauCeti.Analysis.Analytic.Order")}`TauCeti.analyticOrderAt_ne_top_of_forall_ne_zero`).
 
 ## Main results
 
-* `TauCeti.exists_pos_le_norm_of_mem_sphere`: a continuous function with no zero on a sphere is
-  bounded below there by a positive constant.
-* `AnalyticOnNhd.volume_setOf_circleMap_eq_zero`: the angles where a nonzero analytic function
-  vanishes on an interior circle form a null set.
+* {forward}`TauCeti.exists_pos_le_norm_of_mem_sphere`: a continuous function with no zero on a
+  sphere is bounded below there by a positive constant.
+* {forward}`AnalyticOnNhd.volume_setOf_circleMap_eq_zero`: the angles where a nonzero analytic
+  function vanishes on an interior circle form a null set.
 -/
 
 public section
@@ -40,10 +44,10 @@ namespace TauCeti
 
 /-- A continuous zero-free function on a sphere is bounded below there by a positive constant.
 
-No hypothesis on the radius. At `ρ = 0` the sphere is the set of points at zero distance from
-`a` — the single point `a` when `E` is a metric space, but not in general, since the domain is
-only assumed pseudometric. For `ρ < 0` it is empty, nothing is attained, and the bound holds
-vacuously. -/
+No hypothesis on the radius. At $`\rho = 0` the sphere is the set of points at zero distance from
+{lean}`a` — the single point {lean}`a` when {lean}`E` is a metric space, but not in general, since
+the domain is only assumed pseudometric. For $`\rho < 0` it is empty, nothing is attained, and the
+bound holds vacuously. -/
 theorem exists_pos_le_norm_of_mem_sphere {E F : Type*} [PseudoMetricSpace E] [ProperSpace E]
     [NormedAddGroup F] {f : E → F} {a : E} {ρ : ℝ}
     (hcont : ContinuousOn f (sphere a ρ)) (hne : ∀ z ∈ sphere a ρ, f z ≠ 0) :
@@ -52,8 +56,8 @@ theorem exists_pos_le_norm_of_mem_sphere {E F : Type*} [PseudoMetricSpace E] [Pr
 
 end TauCeti
 
-/-- If `f` is analytic on `ball c R` and nonzero somewhere there, the angles at which it vanishes on
-a circle about `c` of radius `r ∈ (0, R)` form a null set. -/
+/-- If {lean}`f` is analytic on {lean}`ball c R` and nonzero somewhere there, the angles at which it
+vanishes on a circle about {lean}`c` of radius $`r \in (0, R)` form a null set. -/
 theorem AnalyticOnNhd.volume_setOf_circleMap_eq_zero {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {f : ℂ → E} {c : ℂ} {r R : ℝ}
     (hf : AnalyticOnNhd ℂ f (ball c R)) {w : ℂ}

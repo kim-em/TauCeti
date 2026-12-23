@@ -9,50 +9,55 @@ public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Primitive
 public import TauCeti.Analysis.InnerProductSpace.SegmentDistIntegral
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
 import TauCeti.Topology.ClusterSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vertices of the Schwarz--Christoffel map
 
 The Schwarz--Christoffel primitive is holomorphic on the open upper half-plane, and the polygon
-it is meant to parametrize would be read off from its *boundary* values at the real prevertices.
+it is meant to parametrize would be read off from its _boundary_ values at the real prevertices.
 This file shows that those boundary values exist as limits; identifying the image of the map as a
 polygon, and these limits as its corners, is left to later work.
 
-Write `p = a j` for a prevertex and `t` for the total turning exponent carried by it, that is
-the sum of the `e i` over all `i` with `a i = p`.  Near `p` the integrand has norm
-`∏ i, dist z (a i) ^ e i`, which is `dist z p ^ t` times a factor that stays bounded, so it is
-dominated by `C * dist z p ^ t`.  When `-1 < t` this dominating function is integrable along any
-segment ending at `p`, uniformly enough that the primitive satisfies the Cauchy criterion at `p`;
-completeness of `ℂ` then produces the limit.  For *pairwise distinct* prevertices `t` is a single
-exponent `e j`, and the classical choice `e i = α i / π - 1` coming from an interior angle
-`α i ∈ (0, 2 π)` satisfies `-1 < t` automatically; when several prevertices coincide their
-exponents add up, and `-1 < t` is then a genuine hypothesis on the sum.
+Write $`p = a(j)` for a prevertex and $`t` for the total turning exponent carried by it, that is the
+sum of the $`e(i)` over all $`i` with $`a(i) = p`. Near $`p` the integrand has norm
+$`\prod_i \operatorname{dist}(z, a(i))^{e(i)}`, which is $`\operatorname{dist} z p^t` times a factor
+that stays bounded, so it is dominated by $`C \cdot \operatorname{dist}(z, p)^t`. When $`-1 < t`
+this dominating function is integrable along any segment ending at $`p`, uniformly enough that the
+primitive satisfies the Cauchy criterion at $`p`; completeness of $`\mathbb{C}` then produces the
+limit. For _pairwise distinct_ prevertices $`t` is a single exponent $`e(j)`, and the classical
+choice $`e i = \alpha i / \pi - 1` coming from an interior angle $`\alpha i \in (0, 2 \pi)`
+satisfies $`-1 < t` automatically; when several prevertices coincide their exponents add up, and
+$`-1 < t` is then a genuine hypothesis on the sum.
 
-The quantitative heart is the segment estimate `TauCeti.integral_dist_rpow_segment_le`:
-integrating `dist ⬝ p ^ u` along a segment of length `L` gives at most `2 / (u + 1) * L ^ (u + 1)`
-for `-1 < u ≤ 0`.  Fed into the segment displacement bound
-`TauCeti.norm_schwarzChristoffelPrimitive_sub_le_integral` it turns into a Hölder bound
-`‖F z - F w‖ ≤ C * (2 / (u + 1)) * ‖z - w‖ ^ (u + 1)` for `z, w` in a small half-disc, which is
-what forces the Cauchy criterion.
+The quantitative heart is the segment estimate {name}`TauCeti.integral_dist_rpow_segment_le`:
+integrating $`\operatorname{dist} \cdot p^u` along a segment of length $`L` gives at most
+$`2 / (u + 1) \cdot L^{u + 1}` for $`-1 < u \le 0`. Fed into the segment displacement bound
+{name}`TauCeti.norm_schwarzChristoffelPrimitive_sub_le_integral` it turns into a Hölder bound
+$`\|F(z) - F(w)\| \le C \cdot (2 / (u + 1)) \cdot \|z - w\|^{u + 1}` for $`z, w` in a small
+half-disc, which is what forces the Cauchy criterion.
 
 ## Main definitions
 
-* `TauCeti.schwarzChristoffelVertex` -- the boundary value of the Schwarz--Christoffel primitive
-  at a prevertex.
+* {forward}`TauCeti.schwarzChristoffelVertex` -- the boundary value of the Schwarz--Christoffel
+  primitive at a prevertex.
 
 ## Main results
 
-* `TauCeti.exists_norm_schwarzChristoffelIntegrand_le` -- near a prevertex the integrand is
+* {forward}`TauCeti.exists_norm_schwarzChristoffelIntegrand_le` -- near a prevertex the integrand is
   dominated by a constant times the corresponding real power of the distance to it.
-* `TauCeti.tendsto_schwarzChristoffelPrimitive` -- that limit is `schwarzChristoffelVertex`.
-* `TauCeti.schwarzChristoffelVertex_congr` -- coincident prevertices carry the same vertex.
-* `TauCeti.schwarzChristoffelVertex_change_base` -- changing the base point translates every
-  boundary value by one and the same constant.
+* {forward}`TauCeti.tendsto_schwarzChristoffelPrimitive` -- that limit is
+  {forward (full := TauCeti.schwarzChristoffelVertex)}`schwarzChristoffelVertex`.
+* {forward}`TauCeti.schwarzChristoffelVertex_congr` -- coincident prevertices carry the same vertex.
+* {forward}`TauCeti.schwarzChristoffelVertex_change_base` -- changing the base point translates
+  every boundary value by one and the same constant.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -69,10 +74,10 @@ variable {ι : Type*} [Fintype ι]
 
 /-! ### The local bound at a prevertex -/
 
-/-- Near a real prevertex `p`, the Schwarz--Christoffel integrand is dominated by a constant
-multiple of `dist z p ^ t`, where `t = ∑ i with a i = p, e i` is the total turning exponent
-carried by the indices sitting at `p`.  The prevertex itself is excluded because both sides are
-totalized there and carry no analytic information. -/
+/-- Near a real prevertex {lean}`p`, the Schwarz--Christoffel integrand is dominated by a constant
+multiple of $`\operatorname{dist} z p^t`, where $`t` = {lean}`∑ i with a i = p, e i` is the total
+turning exponent carried by the indices sitting at {lean}`p`. The prevertex itself is excluded
+because both sides are totalized there and carry no analytic information. -/
 theorem exists_norm_schwarzChristoffelIntegrand_le (a e : ι → ℝ) (p : ℝ) :
     ∃ C > 0, ∀ᶠ z in 𝓝[≠] ((p : ℂ)), ‖schwarzChristoffelIntegrand a e z‖
       ≤ C * dist z (p : ℂ) ^ ∑ i with a i = p, e i := by
@@ -104,9 +109,9 @@ theorem exists_norm_schwarzChristoffelIntegrand_le (a e : ι → ℝ) (p : ℝ) 
 
 /-! ### A Hölder estimate near a prevertex -/
 
-/-- Where the Schwarz--Christoffel integrand is dominated by `C * dist ⬝ p ^ u` with `-1 < u ≤ 0`,
-its primitive is Hölder of exponent `u + 1` on the part of the half-plane inside a disc about the
-boundary point `p`. -/
+/-- Where the Schwarz--Christoffel integrand is dominated by
+$`C \cdot \operatorname{dist} \cdot p^u` with $`-1 < u \le 0`, its primitive is Hölder of exponent
+$`u + 1` on the part of the half-plane inside a disc about the boundary point {lean}`p`. -/
 private theorem dist_schwarzChristoffelPrimitive_le (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     {p : ℂ} {C u ρ : ℝ} (hu : -1 < u) (hu0 : u ≤ 0) (hC : 0 ≤ C) (hp : p.im ≤ 0)
     (hbd : ∀ y ∈ Metric.ball p ρ ∩ upperHalfPlaneSet,
@@ -163,12 +168,12 @@ private theorem dist_schwarzChristoffelPrimitive_le (a e : ι → ℝ) (z₀ : U
 
 /-! ### Existence of the vertex -/
 
-/-- The **Schwarz--Christoffel primitive converges at a prevertex** whose total turning exponent
-exceeds `-1`.  The exponent is summed over all indices sitting at the prevertex `a j`, so for a
-family of pairwise distinct prevertices the hypothesis reads `-1 < e j`, which the classical
-exponents `e i = α i / π - 1` attached to interior angles `α i ∈ (0, 2 π)` always satisfy; when
-several prevertices coincide the hypothesis constrains their sum instead.  The limit is the
-boundary value the map takes at `a j`. -/
+/-- The *Schwarz--Christoffel primitive converges at a prevertex* whose total turning exponent
+exceeds $`-1`. The exponent is summed over all indices sitting at the prevertex {lean}`a j`, so for
+a family of pairwise distinct prevertices the hypothesis reads {lean}`-1 < e j`, which the classical
+exponents $`e i = \alpha i / \pi - 1` attached to interior angles $`\alpha i \in (0, 2 \pi)` always
+satisfy; when several prevertices coincide the hypothesis constrains their sum instead. The limit is
+the boundary value the map takes at {lean}`a j`. -/
 private theorem exists_tendsto_schwarzChristoffelPrimitive (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) (j : ι)
     (he : -1 < ∑ i with a i = a j, e i) :
@@ -221,20 +226,20 @@ private theorem exists_tendsto_schwarzChristoffelPrimitive (a e : ι → ℝ)
         mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (norm_nonneg _) hzw hu1.le) hK.le
     _ ≤ ε := hρε.le
 
-/-- The **Schwarz--Christoffel vertex** attached to the prevertex `a j`: the boundary value at
-`a j` of the primitive normalized at `z₀`.  It is a genuine limit when the total turning exponent
-at `a j` exceeds `-1`. -/
+/-- The *Schwarz--Christoffel vertex* attached to the prevertex {lean}`a j`: the boundary value at
+{lean}`a j` of the primitive normalized at {lean}`z₀`. It is a genuine limit when the total turning
+exponent at {lean}`a j` exceeds $`-1`. -/
 def schwarzChristoffelVertex (a e : ι → ℝ) (z₀ : UpperHalfPlane) (j : ι) : ℂ :=
   limUnder (𝓝[upperHalfPlaneSet] ((a j : ℂ))) (schwarzChristoffelPrimitive a e z₀)
 
-/-- Coincident prevertices carry the same vertex: `schwarzChristoffelVertex` depends on the index
-`j` only through the prevertex `a j`. -/
+/-- Coincident prevertices carry the same vertex: {name}`schwarzChristoffelVertex` depends on the
+index {lean}`j` only through the prevertex {lean}`a j`. -/
 theorem schwarzChristoffelVertex_congr (a e : ι → ℝ) (z₀ : UpperHalfPlane) {j k : ι}
     (h : a j = a k) :
     schwarzChristoffelVertex a e z₀ j = schwarzChristoffelVertex a e z₀ k := by
   simp only [schwarzChristoffelVertex, h]
 
-/-- The Schwarz--Christoffel primitive converges to `schwarzChristoffelVertex` at the
+/-- The Schwarz--Christoffel primitive converges to {name}`schwarzChristoffelVertex` at the
 prevertex. -/
 theorem tendsto_schwarzChristoffelPrimitive (a e : ι → ℝ) (z₀ : UpperHalfPlane) (j : ι)
     (he : -1 < ∑ i with a i = a j, e i) :

@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.Integral.Torus.Basic
 import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 import Mathlib.Data.Fintype.Pi
 
+set_option doc.verso true
+
 /-!
 # Cauchy coefficients of multilinear homogeneous terms
 
@@ -22,7 +24,7 @@ zero-dimensional coordinate spaces.
 
 ## References
 
-L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, §2.2.
+L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, §2.2.
 -/
 
 public section

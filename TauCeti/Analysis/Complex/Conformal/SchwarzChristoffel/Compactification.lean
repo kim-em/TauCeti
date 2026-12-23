@@ -10,13 +10,16 @@ public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Infinity.Bas
 public import TauCeti.Topology.JordanCurve.OnePoint
 -- Non-public: the fibre-sum bound is used only to spread integrability off the prevertices.
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compactified Schwarz--Christoffel boundary
 
-When the total Schwarz--Christoffel exponent is less than `-1`, the two ends of the real boundary
-have the same finite image.  This file therefore joins the ordinary boundary map on `ℝ` with its
-value at infinity to give a map on the real projective line `OnePoint ℝ`.
+When the total Schwarz--Christoffel exponent is less than $`-1`, the two ends of the real boundary
+have the same finite image. This file therefore joins the ordinary boundary map on $`\mathbb{R}`
+with its value at infinity to give a map on the real projective line {lean}`OnePoint ℝ`.
 
 If every finite prevertex is integrable, the compactified boundary map is continuous.  Its exact
 injectivity criterion separates the remaining global simplicity problem into two concrete claims:
@@ -26,22 +29,22 @@ object used to identify the image of a Schwarz--Christoffel primitive with a pol
 
 ## Main definitions
 
-* `TauCeti.schwarzChristoffelCompactifiedBoundary` -- the Schwarz--Christoffel boundary on
-  `OnePoint ℝ`.
+* {forward}`TauCeti.schwarzChristoffelCompactifiedBoundary` -- the Schwarz--Christoffel boundary on
+  {lean}`OnePoint ℝ`.
 
 ## Main results
 
-* `TauCeti.continuous_schwarzChristoffelCompactifiedBoundary` -- integrable finite prevertices and
-  decay at infinity make the compactified boundary continuous.
-* `TauCeti.schwarzChristoffelCompactifiedBoundary_injective_iff` -- exact global simplicity
+* {forward}`TauCeti.continuous_schwarzChristoffelCompactifiedBoundary` -- integrable finite
+  prevertices and decay at infinity make the compactified boundary continuous.
+* {forward}`TauCeti.schwarzChristoffelCompactifiedBoundary_injective_iff` -- exact global simplicity
   criterion in terms of the finite boundary and the vertex at infinity.
-* `TauCeti.isJordanCurve_range_schwarzChristoffelCompactifiedBoundary` -- an injective
+* {forward}`TauCeti.isJordanCurve_range_schwarzChristoffelCompactifiedBoundary` -- an injective
   compactified boundary traces a Jordan curve.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -55,9 +58,9 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The Schwarz--Christoffel boundary on the real projective line.  It agrees with
-`schwarzChristoffelBoundary` at every finite real point and sends the compactifying point to the
-common boundary value `schwarzChristoffelVertexAtInfinity`. -/
+/-- The Schwarz--Christoffel boundary on the real projective line. It agrees with
+{name}`schwarzChristoffelBoundary` at every finite real point and sends the compactifying point to
+the common boundary value {name}`schwarzChristoffelVertexAtInfinity`. -/
 def schwarzChristoffelCompactifiedBoundary (a e : ι → ℝ) (z₀ : UpperHalfPlane) :
     OnePoint ℝ → ℂ :=
   fun x => x.elim (schwarzChristoffelVertexAtInfinity a e z₀)
@@ -83,9 +86,9 @@ theorem schwarzChristoffelCompactifiedBoundary_coe (a e : ι → ℝ)
 /-- The compactified Schwarz--Christoffel boundary is continuous when every prevertex has
 integrable total exponent and the primitive has a finite limit at infinity.
 
-The first hypothesis supplies continuity of the boundary map on `ℝ`.  The inequality on the
-total exponent supplies convergence to the same vertex along the cocompact filter, which is
-exactly continuity at the added point of `OnePoint ℝ`. -/
+The first hypothesis supplies continuity of the boundary map on $`\mathbb{R}`. The inequality on the
+total exponent supplies convergence to the same vertex along the cocompact filter, which is exactly
+continuity at the added point of {lean}`OnePoint ℝ`. -/
 theorem continuous_schwarzChristoffelCompactifiedBoundary (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) (hfinite : ∀ j, -1 < ∑ i with a i = a j, e i)
     (hinfty : ∑ i, e i < -1) :
@@ -124,7 +127,7 @@ theorem schwarzChristoffelCompactifiedBoundary_injective_iff (a e : ι → ℝ)
 
 /-- An injective compactified Schwarz--Christoffel boundary traces a Jordan curve.  Continuity is
 supplied by integrability at every finite prevertex and decay at infinity; injectivity is left in
-the exact form characterized by `schwarzChristoffelCompactifiedBoundary_injective_iff`. -/
+the exact form characterized by {name}`schwarzChristoffelCompactifiedBoundary_injective_iff`. -/
 theorem isJordanCurve_range_schwarzChristoffelCompactifiedBoundary (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) (hfinite : ∀ j, -1 < ∑ i with a i = a j, e i)
     (hinfty : ∑ i, e i < -1)

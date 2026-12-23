@@ -15,52 +15,58 @@ import TauCeti.Analysis.Analytic.Order
 import TauCeti.Analysis.Complex.InfiniteProd
 import TauCeti.Analysis.Complex.Runge.Approximation
 import TauCeti.Analysis.Complex.Runge.ZeroFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic functions with prescribed zeros on open subsets of the plane
 
-This file proves the Weierstrass theorem on an arbitrary open set `Ω ⊆ ℂ`: for every
-multiplicity function `m : Function.locallyFinsuppWithin Ω ℕ`, that is, natural multiplicities
-supported on a subset of `Ω` that is closed and discrete in `Ω`, some function holomorphic on `Ω`
-vanishes to order exactly `m z` at every `z ∈ Ω`, and in particular has no zeros in `Ω` off the
-support of `m` (`TauCeti.exists_holomorphic_with_zero_orders`). No connectedness of `Ω` is
-assumed, and `Ω` may be empty.
+This file proves the Weierstrass theorem on an arbitrary open set $`\Omega \subseteq \mathbb{C}`:
+for every multiplicity function $`m` of type {name}`Function.locallyFinsuppWithin` on $`\Omega` with
+values in $`\mathbb{N}`, that is, natural multiplicities supported on a subset of $`\Omega` that is
+closed and discrete in $`\Omega`, some function holomorphic on $`\Omega` vanishes to order exactly
+$`m(z)` at every $`z \in \Omega`, and in particular has no zeros in $`\Omega` off the support of
+$`m` ({forward}`TauCeti.exists_holomorphic_with_zero_orders`). No connectedness of $`\Omega` is
+assumed, and $`\Omega` may be empty.
 
 The construction patches finite products along the filled compact exhaustion
-`TauCeti.filledExhaustion Ω`. The step that makes this possible is
-`TauCeti.IsRungeCompactPair.exists_differentiableOn_analyticOrderAt_eq_norm_sub_one_lt`: for a
-Runge compact pair `(Ω, K)` and finitely many points off `K` with multiplicities, some function
-holomorphic on `Ω` has exactly these zeros in `Ω` and is uniformly as close to `1` on `K` as
-desired. It multiplies the polynomial `∏ a ∈ s, (z - a) ^ m a` by a zero-free Runge approximant of
-its reciprocal (`TauCeti.IsRungeCompactPair.exists_differentiableOn_ne_zero_norm_sub_lt`).
-Applied to the points of the support of `m` in each shell
-`filledExhaustion Ω (n + 1) \ filledExhaustion Ω n`, with distance `2⁻ⁿ` from `1` on
-`filledExhaustion Ω n`, it produces factors whose infinite product converges locally uniformly on
-`Ω`, and whose analytic orders add up to `m`
-(`TauCeti.analyticOrderAt_tprod_one_add`).
+$`\operatorname{filledExhaustion}(\Omega)`. The step that makes this possible is
+{forward}`TauCeti.IsRungeCompactPair.exists_differentiableOn_analyticOrderAt_eq_norm_sub_one_lt`:
+for a Runge compact pair $`(\Omega, K)` and finitely many points off $`K` with multiplicities, some
+function holomorphic on $`\Omega` has exactly these zeros in $`\Omega` and is uniformly as close to
+$`1` on $`K` as desired. It multiplies the polynomial $`\prod_{a \in s} (z - a)^{m(a)}` by a
+zero-free Runge approximant of its reciprocal
+({name}`TauCeti.IsRungeCompactPair.exists_differentiableOn_ne_zero_norm_sub_lt`). Applied to the
+points of the support of $`m` in each shell
+$`\operatorname{filledExhaustion}(\Omega, n + 1) \setminus \operatorname{filledExhaustion}(\Omega, n)`,
+with distance $`2^{-n}` from $`1` on $`\operatorname{filledExhaustion}(\Omega, n)`, it produces
+factors whose infinite product converges locally uniformly on $`\Omega`, and whose analytic orders
+add up to $`m` ({name}`TauCeti.analyticOrderAt_tprod_one_add`).
 
 Two consequences follow. Realizing the positive and negative parts of an integer divisor and
 dividing gives a meromorphic function with that divisor and finite order everywhere
-(`TauCeti.exists_meromorphic_with_divisor`). Multiplying a meromorphic function by a holomorphic
-function vanishing to the order of each of its poles removes the poles, so every meromorphic
-function on `Ω` is a quotient of holomorphic functions off a subset closed and discrete in `Ω`
-(`TauCeti.exists_holomorphic_quotient`).
+({forward}`TauCeti.exists_meromorphic_with_divisor`). Multiplying a meromorphic function by a
+holomorphic function vanishing to the order of each of its poles removes the poles, so every
+meromorphic function on $`\Omega` is a quotient of holomorphic functions off a subset closed and
+discrete in $`\Omega` ({forward}`TauCeti.exists_holomorphic_quotient`).
 
 ## Main results
 
-* `TauCeti.IsRungeCompactPair.exists_differentiableOn_analyticOrderAt_eq_norm_sub_one_lt`: a
-  finite divisor off `K` is realized by a function holomorphic on `Ω` that is uniformly close to
-  `1` on `K`.
-* `TauCeti.exists_holomorphic_with_zero_orders`: every natural multiplicity function on an open
-  set `Ω ⊆ ℂ` is the zero-order function of some function holomorphic on `Ω`.
-* `TauCeti.exists_meromorphic_with_divisor`: every integer divisor on `Ω` is the divisor of some
-  function meromorphic on `Ω` with finite order at every point.
-* `TauCeti.exists_holomorphic_quotient`: every function meromorphic on `Ω` is, off a subset closed
-  and discrete in `Ω`, a quotient of two functions holomorphic on `Ω`.
+* {forward}`TauCeti.IsRungeCompactPair.exists_differentiableOn_analyticOrderAt_eq_norm_sub_one_lt`:
+  a finite divisor off $`K` is realized by a function holomorphic on $`\Omega` that is uniformly
+  close to $`1` on $`K`.
+* {forward}`TauCeti.exists_holomorphic_with_zero_orders`: every natural multiplicity function on an
+  open set $`\Omega \subseteq \mathbb{C}` is the zero-order function of some function holomorphic on
+  $`\Omega`.
+* {forward}`TauCeti.exists_meromorphic_with_divisor`: every integer divisor on $`\Omega` is the
+  divisor of some function meromorphic on $`\Omega` with finite order at every point.
+* {forward}`TauCeti.exists_holomorphic_quotient`: every function meromorphic on $`\Omega` is, off a
+  subset closed and discrete in $`\Omega`, a quotient of two functions holomorphic on $`\Omega`.
 
 ## References
 
-* A. Rainer, *Advanced Complex Analysis*, lecture notes, Proposition 15.2 and Theorems 15.3
+* A. Rainer, _Advanced Complex Analysis_, lecture notes, Proposition 15.2 and Theorems 15.3
   and 15.6.
 -/
 
@@ -73,10 +79,11 @@ namespace TauCeti
 
 variable {Ω K : Set ℂ}
 
-/-- **Finite divisors off a Runge compact set, close to `1` on it.** Let `(Ω, K)` be a Runge compact
-pair and `s` a finite set of points off `K`, with multiplicities `m`. For every `ε > 0` some
-function holomorphic on `Ω` vanishes to order exactly `m a` at every `a ∈ s ∩ Ω`, has no other zeros
-in `Ω`, and is uniformly within `ε` of `1` on `K`. -/
+/-- *Finite divisors off a Runge compact set, close to $`1` on it.* Let $`(\Omega, K)` be a Runge
+compact pair and {lean}`s` a finite set of points off {lean}`K`, with multiplicities {lean}`m`. For
+every $`\varepsilon > 0` some function holomorphic on {lean}`Ω` vanishes to order exactly $`m(a)` at
+every $`a \in s \cap \Omega`, has no other zeros in {lean}`Ω`, and is uniformly within {lean}`ε` of
+$`1` on {lean}`K`. -/
 theorem IsRungeCompactPair.exists_differentiableOn_analyticOrderAt_eq_norm_sub_one_lt
     (hRunge : IsRungeCompactPair Ω K) (s : Finset ℂ) (hsK : ∀ a ∈ s, a ∉ K) (m : ℂ → ℕ)
     {ε : ℝ} (hε : 0 < ε) :
@@ -117,9 +124,9 @@ theorem IsRungeCompactPair.exists_differentiableOn_analyticOrderAt_eq_norm_sub_o
           exact hgq z hz
       _ = ε := by field_simp
 
-/-- Splitting the support of `m` into its part in the stage `filledExhaustion Ω 0` and its parts in
-the shells between consecutive stages, the multiplicities of the pieces at `z ∈ Ω` add up to
-`m z`. -/
+/-- Splitting the support of {lean}`m` into its part in the stage {lean}`filledExhaustion Ω 0` and
+its parts in the shells between consecutive stages, the multiplicities of the pieces at
+$`z \in \Omega` add up to {lean}`m z`. -/
 private theorem ite_add_tsum_ite_sdiff_eq (hΩ : IsOpen Ω) (m : Function.locallyFinsuppWithin Ω ℕ)
     {T : ℕ → Finset ℂ} (hT : ∀ n z, z ∈ T n ↔ z ∈ filledExhaustion Ω n ∧ m z ≠ 0) {z : ℂ}
     (hz : z ∈ Ω) :
@@ -140,10 +147,11 @@ private theorem ite_add_tsum_ite_sdiff_eq (hΩ : IsOpen Ω) (m : Function.locall
   · have hiff (n : ℕ) : (N + 1 ≤ n + 1 ∧ ¬N + 1 ≤ n) ↔ n = N := by omega
     simp only [hiff, tsum_ite_eq, Nat.le_zero, Nat.add_one_ne_zero, ite_false, zero_add]
 
-/-- **Weierstrass theorem on open subsets of the plane.** For every natural multiplicity function
-`m` on an open set `Ω ⊆ ℂ`, supported on a subset closed and discrete in `Ω`, some function
-holomorphic on `Ω` vanishes to order exactly `m z` at every `z ∈ Ω`. In particular it has no zeros
-in `Ω` off the support of `m`, and it vanishes identically near no point of `Ω`. -/
+/-- *Weierstrass theorem on open subsets of the plane.* For every natural multiplicity function
+{lean}`m` on an open set $`\Omega \subseteq \mathbb{C}`, supported on a subset closed and discrete
+in {lean}`Ω`, some function holomorphic on {lean}`Ω` vanishes to order exactly $`m(z)` at every
+$`z \in \Omega`. In particular it has no zeros in {lean}`Ω` off the support of {lean}`m`, and it
+vanishes identically near no point of {lean}`Ω`. -/
 theorem exists_holomorphic_with_zero_orders (hΩ : IsOpen Ω)
     (m : Function.locallyFinsuppWithin Ω ℕ) :
     ∃ f : ℂ → ℂ, DifferentiableOn ℂ f Ω ∧ ∀ z ∈ Ω, analyticOrderAt f z = (m z : ℕ∞) := by
@@ -184,8 +192,8 @@ theorem exists_holomorphic_with_zero_orders (hΩ : IsOpen Ω)
   simp_rw [hone, fun n ↦ hord n z hz]
   exact ite_add_tsum_ite_sdiff_eq hΩ m hmemT hz
 
-/-- The positive part of an integer divisor on an open set `Ω ⊆ ℂ` is the zero-order function of
-some function analytic on `Ω`. -/
+/-- The positive part of an integer divisor on an open set $`\Omega \subseteq \mathbb{C}` is the
+zero-order function of some function analytic on {lean}`Ω`. -/
 private theorem exists_analyticOnNhd_analyticOrderAt_eq_toNat (hΩ : IsOpen Ω)
     (D : Function.locallyFinsuppWithin Ω ℤ) : ∃ g : ℂ → ℂ, AnalyticOnNhd ℂ g Ω ∧
       ∀ z ∈ Ω, analyticOrderAt g z = ((D z).toNat : ℕ∞) := by
@@ -193,10 +201,11 @@ private theorem exists_analyticOnNhd_analyticOrderAt_eq_toNat (hΩ : IsOpen Ω)
   exact ⟨g, hg.analyticOnNhd hΩ, fun z hz ↦ by
     rw [hord z hz, Function.locallyFinsuppWithin.mapRange_apply]⟩
 
-/-- **Meromorphic functions with a prescribed divisor.** For every integer divisor `ν` on an open
-set `Ω ⊆ ℂ`, that is, integer multiplicities supported on a subset closed and discrete in `Ω`,
-some function meromorphic on `Ω` has divisor exactly `ν`, and its meromorphic order is finite at
-every point of `Ω`, so it vanishes identically on no component of `Ω`. -/
+/-- *Meromorphic functions with a prescribed divisor.* For every integer divisor {lean}`ν` on an
+open set $`\Omega \subseteq \mathbb{C}`, that is, integer multiplicities supported on a subset
+closed and discrete in {lean}`Ω`, some function meromorphic on {lean}`Ω` has divisor exactly
+{lean}`ν`, and its meromorphic order is finite at every point of {lean}`Ω`, so it vanishes
+identically on no component of {lean}`Ω`. -/
 theorem exists_meromorphic_with_divisor (hΩ : IsOpen Ω) (ν : Function.locallyFinsuppWithin Ω ℤ) :
     ∃ f : ℂ → ℂ, MeromorphicOn f Ω ∧ MeromorphicOn.divisor f Ω = ν ∧
       ∀ z ∈ Ω, meromorphicOrderAt f z ≠ ⊤ := by
@@ -224,11 +233,11 @@ theorem exists_meromorphic_with_divisor (hΩ : IsOpen Ω) (ν : Function.locally
       meromorphicOrderAt_inv]
     simpa using ⟨hne₁ z hz, hne₂ z hz⟩
 
-/-- **Meromorphic functions are quotients of holomorphic functions.** Every function `F`
-meromorphic on an open set `Ω ⊆ ℂ` agrees, off a subset closed and discrete in `Ω`, with a
-quotient `f / g` of functions holomorphic on `Ω`. The denominator `g` has finite analytic order at
-every point of `Ω`, so it vanishes identically on no component of `Ω`, even on components where
-`F` vanishes identically. -/
+/-- *Meromorphic functions are quotients of holomorphic functions.* Every function {lean}`F`
+meromorphic on an open set $`\Omega \subseteq \mathbb{C}` agrees, off a subset closed and discrete
+in {lean}`Ω`, with a quotient $`f / g` of functions holomorphic on {lean}`Ω`. The denominator $`g`
+has finite analytic order at every point of {lean}`Ω`, so it vanishes identically on no component of
+{lean}`Ω`, even on components where {lean}`F` vanishes identically. -/
 theorem exists_holomorphic_quotient (hΩ : IsOpen Ω) {F : ℂ → ℂ} (hF : MeromorphicOn F Ω) :
     ∃ f g : ℂ → ℂ, DifferentiableOn ℂ f Ω ∧ DifferentiableOn ℂ g Ω ∧
       (∀ z ∈ Ω, analyticOrderAt g z ≠ ⊤) ∧

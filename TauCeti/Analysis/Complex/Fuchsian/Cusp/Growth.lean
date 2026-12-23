@@ -10,52 +10,55 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.Growth
 public import TauCeti.Analysis.Meromorphic.Order
 public import Mathlib.Analysis.Meromorphic.Order
 import Mathlib.NumberTheory.ModularForms.Petersson
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Meromorphic extension of functions of controlled growth at a cusp
 
-Let `D` be normalized cusp data of width `w`. If an invariant function is holomorphic at
-sufficiently large normalized heights and grows no faster than `exp (2 * π * n * y / w)` in
-the scaling coordinate, multiplication by `q^n` makes it bounded. The removable-singularity
-theorem then gives an analytic numerator in the
-q-coordinate, so the original function extends meromorphically with pole order at most `n`.
+Let $`D` be normalized cusp data of width $`w`. If an invariant function is holomorphic at
+sufficiently large normalized heights and grows no faster than
+$`\exp (2 \cdot \pi \cdot n \cdot y / w)` in the scaling coordinate, multiplication by $`q^n` makes
+it bounded. The removable-singularity theorem then gives an analytic numerator in the q-coordinate,
+so the original function extends meromorphically with pole order at most $`n`.
 
-The integer-indexed `twistedExtension D k f` treats poles and zeros uniformly. Positive `k`
-cancels growth by multiplying by `q^k`, while negative `k` cancels decay by dividing by a power
-of `q`. This also makes the relevant coefficient available to later q-expansion and local-order
-arguments.
+The integer-indexed {forward_lean (ns := TauCeti.Subgroup.CuspDatum)}`twistedExtension D k f` treats
+poles and zeros uniformly. Positive $`k` cancels growth by multiplying by $`q^k`, while negative
+$`k` cancels decay by dividing by a power of $`q`. This also makes the relevant coefficient
+available to later q-expansion and local-order arguments.
 
 Conversely, a meromorphic cusp germ is holomorphic at sufficiently large normalized heights.
-Multiplying it by `q^k` gives a finite limit when its order is at least `-k`, hence boundedness
+Multiplying it by $`q^k` gives a finite limit when its order is at least $`-k`, hence boundedness
 and the corresponding exponential growth bound. This characterizes both meromorphic extension
 and its order, including zeros, poles, and the zero germ.
 
 ## Main declarations
 
-* `TauCeti.Subgroup.CuspDatum.twistedExtension`: the q-extension after an integer coordinate
-  twist.
-* `TauCeti.Subgroup.CuspDatum.analyticAt_twistedExtension_zero`: the matching exponential bound
-  makes that extension analytic at the cusp.
-* `TauCeti.Subgroup.CuspDatum.meromorphicAt_cuspExtension_zero`: the original q-extension is
-  meromorphic at zero.
-* `TauCeti.Subgroup.CuspDatum.neg_natCast_le_meromorphicOrderAt_cuspExtension`: its order is at
-  least `-n`; when it is meromorphic this says its pole order is at most `n`, and otherwise the
-  order takes Mathlib's default value `0`.
-* `TauCeti.Subgroup.CuspDatum.natCast_le_meromorphicOrderAt_cuspExtension`: exponential decay of
-  order `n` forces the cusp extension to have order at least `n`.
-* `TauCeti.Subgroup.CuspDatum.eventually_mdifferentiableAt_of_meromorphicAt_cuspExtension`:
+* {forward}`TauCeti.Subgroup.CuspDatum.twistedExtension`: the q-extension after an integer
+  coordinate twist.
+* {forward}`TauCeti.Subgroup.CuspDatum.analyticAt_twistedExtension_zero`: the matching exponential
+  bound makes that extension analytic at the cusp.
+* {forward}`TauCeti.Subgroup.CuspDatum.meromorphicAt_cuspExtension_zero`: the original q-extension
+  is meromorphic at zero.
+* {forward}`TauCeti.Subgroup.CuspDatum.neg_natCast_le_meromorphicOrderAt_cuspExtension`: its order
+  is at least $`-n`; when it is meromorphic this says its pole order is at most $`n`, and otherwise
+  the order takes Mathlib's default value $`0`.
+* {forward}`TauCeti.Subgroup.CuspDatum.natCast_le_meromorphicOrderAt_cuspExtension`: exponential
+  decay of order $`n` forces the cusp extension to have order at least $`n`.
+* {forward}`TauCeti.Subgroup.CuspDatum.eventually_mdifferentiableAt_of_meromorphicAt_cuspExtension`:
   a meromorphic cusp germ gives holomorphy at sufficiently large normalized heights.
-* `TauCeti.Subgroup.CuspDatum.isBigO_exp_of_neg_le_meromorphicOrderAt_cuspExtension`:
+* {forward}`TauCeti.Subgroup.CuspDatum.isBigO_exp_of_neg_le_meromorphicOrderAt_cuspExtension`:
   a lower bound on the cusp order gives the corresponding exponential growth bound.
-* `TauCeti.Subgroup.CuspDatum.isBigO_exp_iff_neg_le_meromorphicOrderAt_cuspExtension`:
+* {forward}`TauCeti.Subgroup.CuspDatum.isBigO_exp_iff_neg_le_meromorphicOrderAt_cuspExtension`:
   exact exponential growth criterion for the order of a meromorphic cusp germ.
-* `TauCeti.Subgroup.CuspDatum.meromorphicAt_cuspExtension_zero_iff`: meromorphic extension
+* {forward}`TauCeti.Subgroup.CuspDatum.meromorphicAt_cuspExtension_zero_iff`: meromorphic extension
   is equivalent to eventual holomorphy and an exponential growth bound.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, §2.4.
-* Otto Forster, *Lectures on Riemann Surfaces*, §19.
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, §2.4.
+* Otto Forster, _Lectures on Riemann Surfaces_, §19.
 -/
 
 public noncomputable section
@@ -106,14 +109,14 @@ theorem mdifferentiable_cuspTwist (D : Γ.CuspDatum) (k : ℤ) (f : ℍ → ℂ)
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (cuspTwist D k f) :=
   fun z ↦ mdifferentiableAt_cuspTwist D k f z (hf z)
 
-/-- In the normalized scaling coordinate, twisting is multiplication by the usual width-`w`
+/-- In the normalized scaling coordinate, twisting is multiplication by the usual width-$`w`
 q-parameter. -/
 theorem cuspTwist_inv_smul (D : Γ.CuspDatum) (k : ℤ) (f : ℍ → ℂ) (z : ℍ) :
     cuspTwist D k f (D.scaling⁻¹ • z) =
       Function.Periodic.qParam D.width z ^ k * f (D.scaling⁻¹ • z) := by
   rw [cuspTwist_apply, coordinate_inv_smul]
 
-/-- Multiplying by the cusp coordinate to the power `k` cancels the corresponding exponential
+/-- Multiplying by the cusp coordinate to the power {lean}`k` cancels the corresponding exponential
 growth in the scaling coordinate. In particular, the twisted function is bounded at the cusp. -/
 theorem isBoundedAtImInfty_cuspTwist_inv_smul (D : Γ.CuspDatum) (k : ℤ) (f : ℍ → ℂ)
     (hbound : (fun z : ℍ ↦ f (D.scaling⁻¹ • z)) =O[atImInfty]
@@ -127,7 +130,7 @@ theorem isBoundedAtImInfty_cuspTwist_inv_smul (D : Γ.CuspDatum) (k : ℤ) (f : 
   exact (TauCeti.UpperHalfPlane.isBoundedAtImInfty_qParam_zpow_mul_iff D.width k).2 hbound
 
 /-- The q-extension after twisting by an integer power of the cusp coordinate. Under the
-corresponding hypothesis of `analyticAt_twistedExtension_zero`, it is analytic at zero. -/
+corresponding hypothesis of {forward}`analyticAt_twistedExtension_zero`, it is analytic at zero. -/
 def twistedExtension (D : Γ.CuspDatum) (k : ℤ) (f : ℍ → ℂ) : ℂ → ℂ :=
   cuspExtension D (cuspTwist D k f)
 
@@ -135,14 +138,14 @@ def twistedExtension (D : Γ.CuspDatum) (k : ℤ) (f : ℍ → ℂ) : ℂ → �
 theorem twistedExtension_def (D : Γ.CuspDatum) (k : ℤ) (f : ℍ → ℂ) :
     twistedExtension D k f = cuspExtension D (cuspTwist D k f) := (rfl)
 
-/-- Pulling the twisted extension back along the cusp coordinate recovers `q^k f`. -/
+/-- Pulling the twisted extension back along the cusp coordinate recovers $`q^k f`. -/
 @[simp]
 theorem twistedExtension_coordinate (D : Γ.CuspDatum) (k : ℤ) (f : ℍ → ℂ)
     (hf : ∀ (g : stabilizer Γ D.cusp) (z : ℍ), f (g • z) = f z) (z : ℍ) :
     twistedExtension D k f (coordinate D z) = coordinate D z ^ k * f z := by
   exact cuspExtension_coordinate D (cuspTwist D k f) (cuspTwist_smul D k f hf) z
 
-/-- The exponential bound corresponding to the integer twist `k` makes the twisted q-extension
+/-- The exponential bound corresponding to the integer twist {lean}`k` makes the twisted q-extension
 analytic at zero. -/
 theorem analyticAt_twistedExtension_zero (D : Γ.CuspDatum) (k : ℤ) (f : ℍ → ℂ)
     (hf : ∀ (g : stabilizer Γ D.cusp) (z : ℍ), f (g • z) = f z)
@@ -175,7 +178,7 @@ theorem twistedExtension_zero_eq_valueAtInfty (D : Γ.CuspDatum) (k : ℤ) (f : 
   -- the two sides differ only by unfolding `UpperHalfPlane.cuspFunction`
   rfl
 
-/-- On the punctured unit disc, the original cusp extension is `q⁻ᵏ` times its twisted
+/-- On the punctured unit disc, the original cusp extension is $`q^{-k}` times its twisted
 extension. -/
 theorem cuspExtension_eq_zpow_mul_twistedExtension_of_ne_zero_of_norm_lt_one
     (D : Γ.CuspDatum) (k : ℤ) (f : ℍ → ℂ) {q : ℂ} (hq : q ≠ 0) (hq_norm : ‖q‖ < 1) :
@@ -189,7 +192,7 @@ theorem cuspExtension_eq_zpow_mul_twistedExtension_of_ne_zero_of_norm_lt_one
   rw [← mul_assoc, ← zpow_add₀ hq]
   simp
 
-/-- Near the puncture, the original cusp extension is `q⁻ᵏ` times its twisted extension. -/
+/-- Near the puncture, the original cusp extension is $`q^{-k}` times its twisted extension. -/
 theorem cuspExtension_eventuallyEq_zpow_mul_twistedExtension (D : Γ.CuspDatum) (k : ℤ)
     (f : ℍ → ℂ) :
     cuspExtension D f =ᶠ[𝓝[≠] 0]
@@ -225,7 +228,7 @@ theorem meromorphicAt_twistedExtension_zero_of_meromorphicAt_cuspExtension (D : 
   rw [hq, ← mul_assoc, ← zpow_add₀ hq0]
   simp
 
-/-- Twisting by `q^k` adds `k` to the cusp order. When the twisted extension is meromorphic
+/-- Twisting by $`q^k` adds {lean}`k` to the cusp order. When the twisted extension is meromorphic
 at zero, the remaining order is its meromorphic order. -/
 theorem meromorphicOrderAt_cuspExtension_eq_neg_add_meromorphicOrderAt_twistedExtension
     (D : Γ.CuspDatum) (k : ℤ) (f : ℍ → ℂ)
@@ -240,7 +243,7 @@ theorem meromorphicOrderAt_cuspExtension_eq_neg_add_meromorphicOrderAt_twistedEx
     meromorphicOrderAt_mul ((MeromorphicAt.id 0).zpow (-k)) hT,
     meromorphicOrderAt_zpow (MeromorphicAt.id 0), meromorphicOrderAt_id, mul_one]
 
-/-- Twisting by `q^k` adds `k` to the cusp order. When the twisted extension is analytic
+/-- Twisting by $`q^k` adds {lean}`k` to the cusp order. When the twisted extension is analytic
 at zero, the remaining order is its analytic order, including infinite order. -/
 theorem meromorphicOrderAt_cuspExtension_eq_neg_add_analyticOrderAt_twistedExtension
     (D : Γ.CuspDatum) (k : ℤ) (f : ℍ → ℂ)
@@ -250,9 +253,9 @@ theorem meromorphicOrderAt_cuspExtension_eq_neg_add_analyticOrderAt_twistedExten
   rw [meromorphicOrderAt_cuspExtension_eq_neg_add_meromorphicOrderAt_twistedExtension D k f
     han.meromorphicAt, han.meromorphicOrderAt_eq]
 
-/-- A meromorphic cusp extension has order at least `-k` under the exponential bound
-corresponding to the integer coordinate twist `k`. Neither the invariance nor the holomorphy
-of `f` is needed once the cusp extension is known to be meromorphic. -/
+/-- A meromorphic cusp extension has order at least $`-k` under the exponential bound
+corresponding to the integer coordinate twist {lean}`k`. Neither the invariance nor the holomorphy
+of {lean}`f` is needed once the cusp extension is known to be meromorphic. -/
 theorem neg_le_meromorphicOrderAt_cuspExtension_of_meromorphicAt (D : Γ.CuspDatum) (k : ℤ)
     (f : ℍ → ℂ)
     (hbound : (fun z : ℍ ↦ f (D.scaling⁻¹ • z)) =O[atImInfty]
@@ -268,8 +271,8 @@ theorem neg_le_meromorphicOrderAt_cuspExtension_of_meromorphicAt (D : Γ.CuspDat
   rw [meromorphicOrderAt_cuspExtension_eq_neg_add_meromorphicOrderAt_twistedExtension D k f hT]
   exact le_add_of_nonneg_right hbdd.meromorphicOrderAt_nonneg
 
-/-- The meromorphic order of a cusp extension is at least `-k` under the exponential bound
-corresponding to the integer coordinate twist `k`. -/
+/-- The meromorphic order of a cusp extension is at least $`-k` under the exponential bound
+corresponding to the integer coordinate twist {lean}`k`. -/
 theorem neg_le_meromorphicOrderAt_cuspExtension (D : Γ.CuspDatum) (k : ℤ)
     (f : ℍ → ℂ) (hf : ∀ (g : stabilizer Γ D.cusp) (z : ℍ), f (g • z) = f z)
     (hhol : ∀ᶠ z in atImInfty, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f (D.scaling⁻¹ • z))
@@ -295,8 +298,8 @@ theorem eventually_mdifferentiableAt_of_meromorphicAt_cuspExtension (D : Γ.Cusp
     exact hz.differentiableAt.mdifferentiableAt
   exact hpull ▸ hq.comp (D.scaling⁻¹ • z) (mdifferentiable_coordinate D _)
 
-/-- A meromorphic cusp germ of order at least `-k` has exponential growth of rate at most
-`2πk / w` in the normalized scaling coordinate. No holomorphy assumption upstairs is needed
+/-- A meromorphic cusp germ of order at least $`-k` has exponential growth of rate at most
+$`2\pi k / w` in the normalized scaling coordinate. No holomorphy assumption upstairs is needed
 for this direction. -/
 theorem isBigO_exp_of_neg_le_meromorphicOrderAt_cuspExtension (D : Γ.CuspDatum) (k : ℤ)
     (f : ℍ → ℂ) (hf : ∀ (g : stabilizer Γ D.cusp) (z : ℍ), f (g • z) = f z)
@@ -325,8 +328,8 @@ theorem isBigO_exp_of_neg_le_meromorphicOrderAt_cuspExtension (D : Γ.CuspDatum)
   dsimp only [g, comp_apply, Pi.mul_apply, Pi.pow_apply, id_eq]
   rw [← coordinate_inv_smul D z, cuspExtension_coordinate D f hf]
 
-/-- For a meromorphic cusp germ, the exponential bound of integer rate `k` is equivalent to
-order at least `-k`. Negative rates characterize zeros, positive rates bound poles, and the zero
+/-- For a meromorphic cusp germ, the exponential bound of integer rate {lean}`k` is equivalent to
+order at least $`-k`. Negative rates characterize zeros, positive rates bound poles, and the zero
 germ satisfies every bound. -/
 theorem isBigO_exp_iff_neg_le_meromorphicOrderAt_cuspExtension (D : Γ.CuspDatum) (k : ℤ)
     (f : ℍ → ℂ) (hf : ∀ (g : stabilizer Γ D.cusp) (z : ℍ), f (g • z) = f z)
@@ -358,9 +361,9 @@ theorem meromorphicAt_cuspExtension_zero_iff (D : Γ.CuspDatum)
   · rintro ⟨hhol, k, hk⟩
     exact meromorphicAt_cuspExtension_zero D k f hf hhol hk
 
-/-- Exponential growth of rate at most `2πn / w` forces the meromorphic order of the cusp
-extension to be at least `-n`. When the extension is meromorphic this says that its pole order is
-at most `n`; otherwise its order is Mathlib's default value `0`. -/
+/-- Exponential growth of rate at most $`2\pi n / w` forces the meromorphic order of the cusp
+extension to be at least $`-n`. When the extension is meromorphic this says that its pole order is
+at most {lean}`n`; otherwise its order is Mathlib's default value $`0`. -/
 theorem neg_natCast_le_meromorphicOrderAt_cuspExtension (D : Γ.CuspDatum) (n : ℕ)
     (f : ℍ → ℂ)
     (hgrowth : (fun z : ℍ ↦ f (D.scaling⁻¹ • z)) =O[atImInfty]
@@ -377,8 +380,8 @@ theorem neg_natCast_le_meromorphicOrderAt_cuspExtension (D : Γ.CuspDatum) (n : 
 
 /-! ## Controlled zeros -/
 
-/-- A cusp-invariant function holomorphic sufficiently high with exponential decay of order `n`
-has a holomorphic q-extension at the cusp. -/
+/-- A cusp-invariant function holomorphic sufficiently high with exponential decay of order
+{lean}`n` has a holomorphic q-extension at the cusp. -/
 theorem analyticAt_cuspExtension_zero_of_isBigO_exp_neg (D : Γ.CuspDatum) (n : ℕ) (f : ℍ → ℂ)
     (hf : ∀ (g : stabilizer Γ D.cusp) (z : ℍ), f (g • z) = f z)
     (hhol : ∀ᶠ z in atImInfty, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f (D.scaling⁻¹ • z))
@@ -421,8 +424,9 @@ theorem analyticAt_cuspExtension_zero_of_isBigO_exp_neg (D : Γ.CuspDatum) (n : 
           hvalue]
       · simpa only [Pi.mul_apply, Pi.pow_apply, id_eq, neg_neg, zpow_natCast] using hq hq0
 
-/-- Exponential decay of rate at least `2πn / w` forces the meromorphic order of the cusp
-extension to be at least `n`; equivalently, the extension has a zero of order at least `n`. -/
+/-- Exponential decay of rate at least $`2\pi n / w` forces the meromorphic order of the cusp
+extension to be at least {lean}`n`; equivalently, the extension has a zero of order at least
+{lean}`n`. -/
 theorem natCast_le_meromorphicOrderAt_cuspExtension (D : Γ.CuspDatum) (n : ℕ)
     (f : ℍ → ℂ) (hf : ∀ (g : stabilizer Γ D.cusp) (z : ℍ), f (g • z) = f z)
     (hhol : ∀ᶠ z in atImInfty, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f (D.scaling⁻¹ • z))

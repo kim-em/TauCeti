@@ -21,48 +21,53 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import TauCeti.Topology.ContinuousMap.Bounded.ArzelaAscoli
 import TauCeti.Analysis.Complex.UniformLimit
 import TauCeti.Analysis.Normed.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded holomorphic maps on an open set
 
-For an open subset `U` of a complex normed space `V` and a complex normed space `E`,
-`boundedHolomorphicFunctions E U` is the space `H^∞(U, E)` of bounded holomorphic maps
-`U → E`, as a complex subspace of the bounded continuous maps `U →ᵇ E` with the supremum norm.
-Holomorphy can be checked on any ambient representative `V → E`. An ambient map that is
-holomorphic and bounded on `U` gives an element (`TauCeti.BoundedHolomorphicFunctions.of`), and
-every element has the zero extension `TauCeti.BoundedHolomorphicFunctions.extend` as a canonical
-ambient representative.
+For an open subset $`U` of a complex normed space $`V` and a complex normed space $`E`,
+{forward}`TauCeti.boundedHolomorphicFunctions` applied to $`E` and $`U` is the space
+$`H^{\infty}(U, E)` of bounded holomorphic maps $`U \to E`, as a complex subspace of the bounded
+continuous maps $`U \to^{b} E` with the supremum norm. Holomorphy can be checked on any ambient
+representative $`V \to E`. An ambient map that is holomorphic and bounded on $`U` gives an element
+({forward}`TauCeti.BoundedHolomorphicFunctions.of`), and every element has the zero extension
+{forward}`TauCeti.BoundedHolomorphicFunctions.extend` as a canonical ambient representative.
 
-When `E` is complete, `H^∞(U, E)` is closed in `U →ᵇ E`
-(`TauCeti.isClosed_boundedHolomorphicFunctions`), hence a Banach space. Restriction to a smaller
-open set `U' ⊆ U` is a continuous linear map of norm at most one
-(`TauCeti.BoundedHolomorphicFunctions.restrict`), and these maps are functorial. Holomorphic
-germs along a compact set form the inductive limit of these Banach spaces over shrinking
+When $`E` is complete, $`H^{\infty}(U, E)` is closed in $`U \to^{b} E`
+({forward}`TauCeti.isClosed_boundedHolomorphicFunctions`), hence a Banach space. Restriction to a
+smaller open set $`U' \subseteq U` is a continuous linear map of norm at most one
+({forward}`TauCeti.BoundedHolomorphicFunctions.restrict`), and these maps are functorial.
+Holomorphic germs along a compact set form the inductive limit of these Banach spaces over shrinking
 neighbourhoods; the two further properties below say that its bonding maps are compact and
 injective:
 
-* **Compactness (Montel).** If `U'` lies in a compact subset of `U` and `E` is proper (for a
+* *Compactness (Montel).* If $`U'` lies in a compact subset of $`U` and $`E` is proper (for a
   complex normed space, finite-dimensional), restriction is a compact operator
-  (`TauCeti.BoundedHolomorphicFunctions.isCompactOperator_restrict`).
-* **Injectivity (identity theorem).** If `E` is complete and every
-  connected component of `U` meets `U'`, restriction is injective
-  (`TauCeti.BoundedHolomorphicFunctions.restrict_injective`).
+  ({forward}`TauCeti.BoundedHolomorphicFunctions.isCompactOperator_restrict`).
+* *Injectivity (identity theorem).* If $`E` is complete and every
+  connected component of $`U` meets $`U'`, restriction is injective
+  ({forward}`TauCeti.BoundedHolomorphicFunctions.restrict_injective`).
 
-For `E` complete, the **point jets** `TauCeti.BoundedHolomorphicFunctions.iteratedLineDeriv`, the
-`k`-th derivatives at `t = 0` of `t ↦ f (x + t • v)` for a point `x` of `U` and a direction `v`, are
-continuous linear maps `H^∞(U, E) → E` by Cauchy's estimate
-(`TauCeti.BoundedHolomorphicFunctions.norm_iteratedLineDeriv_apply_le`), and commute with
-restriction. If all of them vanish at `x`, then `f` vanishes near `x`; consequently, if every
-connected component of `U` meets `K`, the point jets at the points of `K ∩ U` separate `H^∞(U, E)`
-(`TauCeti.BoundedHolomorphicFunctions.eq_zero_of_forall_iteratedLineDeriv_eq_zero`). Since they
-only depend on the map near `x`, this is the input for the Hausdorff property of the inductive limit
-of holomorphic germs along `K`.
+For $`E` complete, the *point jets*
+{forward}`TauCeti.BoundedHolomorphicFunctions.iteratedLineDeriv`, the $`k`-th derivatives at
+$`t = 0` of $`t \mapsto f (x + t \cdot v)` for a point $`x` of $`U` and a direction $`v`, are
+continuous linear maps $`H^{\infty}(U, E) \to E` by Cauchy's estimate
+({forward}`TauCeti.BoundedHolomorphicFunctions.norm_iteratedLineDeriv_apply_le`), and commute with
+restriction. If all of them vanish at $`x`, then $`f` vanishes near $`x`; consequently, if every
+connected component of $`U` meets $`K`, the point jets at the points of $`K \cap U` separate
+$`H^{\infty}(U, E)`
+({forward}`TauCeti.BoundedHolomorphicFunctions.eq_zero_of_forall_iteratedLineDeriv_eq_zero`). Since
+they only depend on the map near $`x`, this is the input for the Hausdorff property of the inductive
+limit of holomorphic germs along $`K`.
 
 ## References
 
-* J. Mujica, *Complex Analysis in Banach Spaces*, North-Holland Mathematics Studies **120**,
+* J. Mujica, _Complex Analysis in Banach Spaces_, North-Holland Mathematics Studies *120*,
   North-Holland, 1986.
-* G. Köthe, *Dualität in der Funktionentheorie*, J. Reine Angew. Math. **191** (1953), 30–49.
+* G. Köthe, _Dualität in der Funktionentheorie_, J. Reine Angew. Math. *191* (1953), 30–49.
 -/
 
 public section
@@ -76,10 +81,10 @@ variable {V E : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddComm
   [NormedSpace ℂ E]
 
 variable (E) in
-/-- The space `H^∞(U, E)` of bounded holomorphic maps on an open set `U` of a complex normed
-space, as a subspace of the bounded continuous maps `U →ᵇ E` with the supremum norm. A bounded
-continuous map belongs to it when some ambient map `V → E` agreeing with it on `U` is
-holomorphic on `U`. -/
+/-- The space $`H^{\infty}(U, E)` of bounded holomorphic maps on an open set {lean}`U` of a complex
+normed space, as a subspace of the bounded continuous maps {lean}`U →ᵇ E` with the supremum norm. A
+bounded continuous map belongs to it when some ambient map $`V \to E` agreeing with it on {lean}`U`
+is holomorphic on {lean}`U`. -/
 def boundedHolomorphicFunctions (U : Opens V) : Submodule ℂ (U →ᵇ E) where
   carrier := {f | ∃ g : V → E, DifferentiableOn ℂ g U ∧ ∀ z : U, g z = f z}
   zero_mem' := ⟨0, differentiableOn_const _, fun _ => rfl⟩
@@ -95,7 +100,7 @@ theorem mem_boundedHolomorphicFunctions_iff {U : Opens V} {f : U →ᵇ E} :
     f ∈ boundedHolomorphicFunctions E U ↔
       ∃ g : V → E, DifferentiableOn ℂ g U ∧ ∀ z : U, g z = f z := Iff.rfl
 
-/-- Holomorphy can be tested on any ambient map agreeing with `f` on `U`. -/
+/-- Holomorphy can be tested on any ambient map agreeing with {lean}`f` on {lean}`U`. -/
 theorem mem_boundedHolomorphicFunctions_iff_of_eqOn {U : Opens V} {f : U →ᵇ E} {g : V → E}
     (hgf : ∀ z : U, g z = f z) :
     f ∈ boundedHolomorphicFunctions E U ↔ DifferentiableOn ℂ g U := by
@@ -104,14 +109,14 @@ theorem mem_boundedHolomorphicFunctions_iff_of_eqOn {U : Opens V} {f : U →ᵇ 
     exact hk.congr fun z hz => (hgf ⟨z, hz⟩).trans (hkf ⟨z, hz⟩).symm
   · exact fun hg => ⟨g, hg, hgf⟩
 
-/-- Equivalently, the extension by zero is holomorphic on `U`. -/
+/-- Equivalently, the extension by zero is holomorphic on {lean}`U`. -/
 theorem mem_boundedHolomorphicFunctions_iff_extend {U : Opens V} {f : U →ᵇ E} :
     f ∈ boundedHolomorphicFunctions E U ↔
       DifferentiableOn ℂ (Function.extend Subtype.val f (fun _ => 0)) U :=
   mem_boundedHolomorphicFunctions_iff_of_eqOn fun z =>
     Subtype.val_injective.extend_apply f (fun _ => 0) z
 
-/-- For complete `E`, the bounded holomorphic maps form a closed subspace of the bounded
+/-- For complete {lean}`E`, the bounded holomorphic maps form a closed subspace of the bounded
 continuous maps: a uniform limit of holomorphic maps is holomorphic. -/
 theorem isClosed_boundedHolomorphicFunctions [CompleteSpace E] (U : Opens V) :
     IsClosed (boundedHolomorphicFunctions E U : Set (U →ᵇ E)) := by
@@ -129,7 +134,7 @@ theorem isClosed_boundedHolomorphicFunctions [CompleteSpace E] (U : Opens V) :
   rw [← hcomp, ← hcoe] at hT
   exact hT
 
-/-- For complete `E`, `H^∞(U, E)` is a Banach space. -/
+/-- For complete {lean}`E`, $`H^{\infty}(U, E)` is a Banach space. -/
 instance [CompleteSpace E] (U : Opens V) : CompleteSpace (boundedHolomorphicFunctions E U) :=
   (isClosed_boundedHolomorphicFunctions U).completeSpace_coe
 
@@ -137,8 +142,8 @@ namespace BoundedHolomorphicFunctions
 
 variable {U U' U'' : Opens V}
 
-/-- Restrict an ambient map, holomorphic on `U` and bounded there by `C`, to an element of
-`H^∞(U, E)`. -/
+/-- Restrict an ambient map, holomorphic on {lean}`U` and bounded there by {name}`C`, to an element
+of $`H^{\infty}(U, E)`. -/
 def of (U : Opens V) (g : V → E) (hg : DifferentiableOn ℂ g U) (C : ℝ)
     (hC : ∀ z ∈ U, ‖g z‖ ≤ C) : boundedHolomorphicFunctions E U :=
   ⟨.ofNormedAddCommGroup (fun z : U => g z) hg.continuousOn.domRestrict C fun z => hC z z.property,
@@ -157,7 +162,7 @@ theorem extend_apply (f : boundedHolomorphicFunctions E U) (z : U) :
     extend f z = (f : U →ᵇ E) z :=
   Subtype.val_injective.extend_apply _ _ _
 
-/-- The zero extension vanishes outside `U`. -/
+/-- The zero extension vanishes outside {lean}`U`. -/
 @[simp]
 theorem extend_apply_of_notMem (f : boundedHolomorphicFunctions E U) {z : V} (hz : z ∉ U) :
     extend f z = 0 := by
@@ -165,7 +170,7 @@ theorem extend_apply_of_notMem (f : boundedHolomorphicFunctions E U) {z : V} (hz
   rintro ⟨w, rfl⟩
   exact hz w.property
 
-/-- The zero extension is holomorphic on `U`. -/
+/-- The zero extension is holomorphic on {lean}`U`. -/
 theorem differentiableOn_extend (f : boundedHolomorphicFunctions E U) :
     DifferentiableOn ℂ (extend f) U :=
   mem_boundedHolomorphicFunctions_iff_extend.mp f.property
@@ -179,7 +184,7 @@ theorem norm_extend_apply_le (f : boundedHolomorphicFunctions E U) (z : V) :
   · rw [extend_apply_of_notMem f hz, norm_zero]
     exact norm_nonneg _
 
-/-- Bounded holomorphic functions on a finite-measure open set have an `Lᵖ` zero extension
+/-- Bounded holomorphic functions on a finite-measure open set have an $`L^p` zero extension
 for every exponent, including infinity. The range need not be complete or finite-dimensional. -/
 theorem memLp_extend [MeasurableSpace V] [OpensMeasurableSpace V]
     [SecondCountableTopologyEither V E]
@@ -197,14 +202,14 @@ theorem of_extend (f : boundedHolomorphicFunctions E U) :
       (fun z _ => (norm_extend_apply_le f z).trans_eq (Submodule.norm_coe f).symm) = f :=
   Subtype.ext (BoundedContinuousFunction.ext fun z => by simp)
 
-/-- The zero extension of `of U g …` agrees with `g` on `U`. -/
+/-- The zero extension of $`of U g \ldots` agrees with {lean}`g` on {lean}`U`. -/
 @[simp]
 theorem extend_of (g : V → E) (hg : DifferentiableOn ℂ g U) (C : ℝ) (hC : ∀ z ∈ U, ‖g z‖ ≤ C)
     {z : V} (hz : z ∈ U) : extend (of U g hg C hC) z = g z := by
   rw [extend_apply _ ⟨z, hz⟩, of_apply]
 
-/-- A map holomorphic on `U` and continuous on its compact closure restricts to an element of
-`H^∞(U, E)`. -/
+/-- A map holomorphic on {lean}`U` and continuous on its compact closure restricts to an element of
+$`H^{\infty}(U, E)`. -/
 theorem exists_eqOn_extend_of_isCompact_closure {g : V → E} (hU : IsCompact (closure (U : Set V)))
     (hg : DiffContOnCl ℂ g U) :
     ∃ f : boundedHolomorphicFunctions E U, EqOn (extend f) g U := by
@@ -212,8 +217,8 @@ theorem exists_eqOn_extend_of_isCompact_closure {g : V → E} (hU : IsCompact (c
   exact ⟨of U g hg.differentiableOn C fun z hz => hC z (subset_closure hz),
     fun z hz => extend_of _ _ _ _ hz⟩
 
-/-- **Cauchy estimate.** On a ball of radius `R` inside `U`, a bounded holomorphic map `f` is
-Lipschitz at the centre with constant `2 * ‖f‖ / R`. -/
+/-- *Cauchy estimate.* On a ball of radius {lean}`R` inside {lean}`U`, a bounded holomorphic map
+{lean}`f` is Lipschitz at the centre with constant $`2 \cdot \|f\| / R`. -/
 theorem dist_apply_le_of_ball_subset (f : boundedHolomorphicFunctions E U) {x z : U} {R : ℝ}
     (hR : ball (x : V) R ⊆ U) (hz : dist z x < R) :
     dist ((f : U →ᵇ E) z) ((f : U →ᵇ E) x) ≤ 2 * ‖f‖ / R * dist z x := by
@@ -263,8 +268,9 @@ theorem restrict_comp_restrict (h : U' ≤ U) (h' : U'' ≤ U') :
     (restrict (E := E) h').comp (restrict h) = restrict (h'.trans h) :=
   ContinuousLinearMap.ext fun _ => Subtype.ext (BoundedContinuousFunction.ext fun _ => rfl)
 
-/-- **Montel's theorem for bounded holomorphic maps.** If `U'` lies in a compact subset `K` of
-`U` and `E` is proper, restriction `H^∞(U, E) → H^∞(U', E)` is a compact operator. -/
+/-- *Montel's theorem for bounded holomorphic maps.* If {lean}`U'` lies in a compact subset
+{lean}`K` of {lean}`U` and {lean}`E` is proper, restriction
+$`H^{\infty}(U, E) \to H^{\infty}(U', E)` is a compact operator. -/
 theorem isCompactOperator_restrict [ProperSpace E] {K : Set V} (hK : IsCompact K)
     (hU'K : (U' : Set V) ⊆ K) (hKU : K ⊆ U) :
     IsCompactOperator (restrict (E := E) (hU'K.trans hKU)) := by
@@ -295,8 +301,8 @@ theorem isCompactOperator_restrict [ProperSpace E] {K : Set V} (hK : IsCompact K
     gcongr
     linarith
 
-/-- If `E` is proper, restriction to an open set with compact closure inside `U` is a compact
-operator. -/
+/-- If {lean}`E` is proper, restriction to an open set with compact closure inside {lean}`U` is a
+compact operator. -/
 theorem isCompactOperator_restrict_of_isCompact_closure [ProperSpace E]
     (hU' : IsCompact (closure (U' : Set V))) (hU'U : closure (U' : Set V) ⊆ U) :
     IsCompactOperator (restrict (E := E) (subset_closure.trans hU'U)) :=
@@ -334,13 +340,13 @@ theorem extend_sub (f g : boundedHolomorphicFunctions E U) :
 
 section IteratedLineDeriv
 
-/-- The parameters `t` for which `x + t • v` lies in `U` form an open set. -/
+/-- The parameters $`t` for which $`x + t \cdot v` lies in {lean}`U` form an open set. -/
 private theorem isOpen_preimage_line (x v : V) :
     IsOpen ((fun t : ℂ => x + t • v) ⁻¹' (U : Set V)) :=
   U.isOpen.preimage (by fun_prop)
 
-/-- On the complex line through `x` in the direction `v`, the zero extension of a bounded
-holomorphic map is holomorphic wherever the line lies in `U`. -/
+/-- On the complex line through {lean}`x` in the direction {lean}`v`, the zero extension of a
+bounded holomorphic map is holomorphic wherever the line lies in {lean}`U`. -/
 private theorem differentiableOn_extend_line (f : boundedHolomorphicFunctions E U) (x v : V) :
     DifferentiableOn ℂ (fun t : ℂ => extend f (x + t • v))
       ((fun t : ℂ => x + t • v) ⁻¹' (U : Set V)) :=
@@ -354,8 +360,8 @@ private theorem contDiffAt_extend_line (f : boundedHolomorphicFunctions E U) (x 
   ((differentiableOn_extend_line f x v).contDiffOn (isOpen_preimage_line (x : V) v)).contDiffAt
     ((isOpen_preimage_line (x : V) v).mem_nhds (by simp))
 
-/-- Cauchy's estimate for the derivatives along the line through `x` in the direction `v`, when
-the closed disc of parameters of radius `R` is mapped into `U`. -/
+/-- Cauchy's estimate for the derivatives along the line through {lean}`x` in the direction
+{lean}`v`, when the closed disc of parameters of radius {lean}`R` is mapped into {lean}`U`. -/
 private theorem norm_iteratedDeriv_extend_line_le (f : boundedHolomorphicFunctions E U)
     {x v : V} (k : ℕ) {R : ℝ} (hR : 0 < R) (hRU : ∀ t : ℂ, ‖t‖ ≤ R → x + t • v ∈ U) :
     ‖iteratedDeriv k (fun t : ℂ => extend f (x + t • v)) 0‖ ≤ k.factorial * ‖f‖ / R ^ k := by
@@ -364,7 +370,8 @@ private theorem norm_iteratedDeriv_extend_line_le (f : boundedHolomorphicFunctio
   refine ((differentiableOn_extend_line f x v).mono fun t ht => hRU t ?_).diffContOnCl
   rwa [closure_ball _ hR.ne', mem_closedBall_zero_iff] at ht
 
-/-- The derivative of order `k` at `x` in the direction `v`, as a linear map on `H^∞(U, E)`. -/
+/-- The derivative of order {lean}`k` at {lean}`x` in the direction {lean}`v`, as a linear map on
+$`H^{\infty}(U, E)`. -/
 private noncomputable def iteratedLineDerivₗ (x : U) (v : V) (k : ℕ) :
     boundedHolomorphicFunctions E U →ₗ[ℂ] E where
   toFun f := iteratedDeriv k (fun t : ℂ => extend f ((x : V) + t • v)) 0
@@ -375,10 +382,11 @@ private noncomputable def iteratedLineDerivₗ (x : U) (v : V) (k : ℕ) :
     simp only [extend_smul, Pi.smul_apply, RingHom.id_apply]
     exact iteratedDeriv_fun_const_smul_field c _
 
-/-- **Point jets.** For a point `x` of `U`, a direction `v` and an order `k`, the `k`-th
-derivative at `x` in the direction `v`, that is, the `k`-th derivative at `0` of
-`t ↦ f (x + t • v)`, as a continuous linear map `H^∞(U, E) → E`. It is continuous by Cauchy's
-estimate `norm_iteratedLineDeriv_apply_le`. -/
+/-- *Point jets.* For a point {lean}`x` of {lean}`U`, a direction {lean}`v` and an order {lean}`k`,
+the {lean}`k`-th derivative at {lean}`x` in the direction {lean}`v`, that is, the {lean}`k`-th
+derivative at $`0` of $`t \mapsto f (x + t \cdot v)`, as a continuous linear map
+$`H^{\infty}(U, E) \to E`. It is continuous by Cauchy's estimate
+{forward}`norm_iteratedLineDeriv_apply_le`. -/
 noncomputable def iteratedLineDeriv (x : U) (v : V) (k : ℕ) :
     boundedHolomorphicFunctions E U →L[ℂ] E :=
   (iteratedLineDerivₗ x v k).mkContinuousOfExistsBound <| by
@@ -389,7 +397,8 @@ noncomputable def iteratedLineDeriv (x : U) (v : V) (k : ℕ) :
     exact norm_iteratedDeriv_extend_line_le f k hR fun t ht =>
       hRU (mem_closedBall_zero_iff.2 ht)
 
-/-- The point jet of order `k` is the `k`-th derivative at `0` along the line `t ↦ x + t • v`. -/
+/-- The point jet of order {lean}`k` is the {lean}`k`-th derivative at $`0` along the line
+$`t \mapsto x + t \cdot v`. -/
 theorem iteratedLineDeriv_apply (x : U) (v : V) (k : ℕ) (f : boundedHolomorphicFunctions E U) :
     iteratedLineDeriv x v k f = iteratedDeriv k (fun t : ℂ => extend f ((x : V) + t • v)) 0 :=
   (rfl)
@@ -400,7 +409,7 @@ theorem iteratedLineDeriv_zero (x : U) (v : V) (f : boundedHolomorphicFunctions 
     iteratedLineDeriv x v 0 f = (f : U →ᵇ E) x := by
   simp [iteratedLineDeriv_apply]
 
-/-- Point jets of a map agreeing with `f` on `U` are its derivatives along the line. -/
+/-- Point jets of a map agreeing with {lean}`f` on {lean}`U` are its derivatives along the line. -/
 theorem iteratedLineDeriv_eq_of_eqOn (x : U) (v : V) (k : ℕ)
     {f : boundedHolomorphicFunctions E U} {g : V → E} (h : EqOn (extend f) g U) :
     iteratedLineDeriv x v k f = iteratedDeriv k (fun t : ℂ => g ((x : V) + t • v)) 0 := by
@@ -417,8 +426,9 @@ theorem iteratedLineDeriv_of (x : U) (v : V) (k : ℕ) (g : V → E)
       iteratedDeriv k (fun t : ℂ => g ((x : V) + t • v)) 0 :=
   iteratedLineDeriv_eq_of_eqOn x v k fun _ hz => extend_of _ _ _ _ hz
 
-/-- **Cauchy's estimate for point jets.** If `x + t • v ∈ U` whenever `‖t‖ < R`, then the
-derivative of order `k` at `x` in the direction `v` has norm at most `k! * ‖f‖ / R ^ k`. -/
+/-- *Cauchy's estimate for point jets.* If $`x + t \cdot v \in U` whenever $`\|t\| < R`, then the
+derivative of order {lean}`k` at {lean}`x` in the direction {lean}`v` has norm at most
+$`k! \cdot \|f\| / R^k`. -/
 theorem norm_iteratedLineDeriv_apply_le (x : U) (v : V) (k : ℕ) {R : ℝ} (hR : 0 < R)
     (hRU : ∀ t : ℂ, ‖t‖ < R → (x : V) + t • v ∈ U) (f : boundedHolomorphicFunctions E U) :
     ‖iteratedLineDeriv x v k f‖ ≤ k.factorial * ‖f‖ / R ^ k := by
@@ -480,8 +490,8 @@ private theorem extend_eq_zero_on_ball_of_forall_iteratedLineDeriv_eq_zero (x : 
   simp only [← iteratedLineDeriv_apply, hf, smul_zero] at H
   simpa [v] using H.unique hasSum_zero
 
-/-- **Vanishing jets force local vanishing.** If all derivatives of all orders of `f` at `x` in
-all directions vanish, then `f` vanishes near `x`. -/
+/-- *Vanishing jets force local vanishing.* If all derivatives of all orders of {lean}`f` at
+{lean}`x` in all directions vanish, then {lean}`f` vanishes near {lean}`x`. -/
 theorem extend_eventuallyEq_zero_of_forall_iteratedLineDeriv_eq_zero (x : U)
     {f : boundedHolomorphicFunctions E U} (hf : ∀ v k, iteratedLineDeriv x v k f = 0) :
     extend f =ᶠ[𝓝 (x : V)] 0 := by
@@ -498,9 +508,9 @@ private theorem iteratedLineDeriv_eq_zero_of_eventuallyEq (x : U)
   simpa [iteratedLineDeriv_apply, Function.comp_def] using
     (hf.comp_tendsto hline).iteratedDeriv_eq k
 
-/-- **Point jets along `K` separate bounded holomorphic maps.** If every connected component of
-`U` meets `K`, then a bounded holomorphic map on `U` all of whose derivatives of all orders, in
-all directions, vanish at every point of `K ∩ U` is zero. -/
+/-- *Point jets along {lean}`K` separate bounded holomorphic maps.* If every connected component of
+{lean}`U` meets {lean}`K`, then a bounded holomorphic map on {lean}`U` all of whose derivatives of
+all orders, in all directions, vanish at every point of $`K \cap U` is zero. -/
 theorem eq_zero_of_forall_iteratedLineDeriv_eq_zero {K : Set V}
     (hK : ∀ x ∈ U, (connectedComponentIn (U : Set V) x ∩ K).Nonempty)
     {f : boundedHolomorphicFunctions E U}
@@ -533,8 +543,8 @@ theorem eq_zero_of_forall_iteratedLineDeriv_eq_zero {K : Set V}
   rw [← extend_apply, Submodule.coe_zero, zero_apply]
   exact interior_subset (hsub (mem_connectedComponentIn x.property)).2
 
-/-- **Identity theorem.** If `E` is complete and every connected component of `U` meets `U'`,
-then restriction `H^∞(U, E) → H^∞(U', E)` is injective. -/
+/-- *Identity theorem.* If {lean}`E` is complete and every connected component of {lean}`U` meets
+{lean}`U'`, then restriction $`H^{\infty}(U, E) \to H^{\infty}(U', E)` is injective. -/
 theorem restrict_injective (h : U' ≤ U)
     (hU' : ∀ x ∈ U, (connectedComponentIn (U : Set V) x ∩ U').Nonempty) :
     Function.Injective (restrict (E := E) h) := by

@@ -8,23 +8,26 @@ module
 public import TauCeti.Analysis.Complex.Conformal.UnitDisc.Automorphism.Basic
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
+set_option doc.verso true
+
 /-!
 # Disc automorphisms are infinitesimal isometries of the Poincaré metric
 
-The infinitesimal Schwarz--Pick inequality `norm_deriv_div_one_sub_norm_sq_le` shows that
-every holomorphic self-map of the open unit disc contracts the Poincaré (hyperbolic) metric
-`|dz| / (1 - |z| ^ 2)`.  This file proves that the **disc automorphisms attain equality**: for
-the standard automorphism formula `z ↦ u * (z - a) / (1 - conj a * z)` (with `u` on the unit
-circle and `‖a‖ < 1`),
-`‖deriv f z‖ / (1 - ‖f z‖ ^ 2) = 1 / (1 - ‖z‖ ^ 2)` at every disc point `z`.  In other words
-the standard automorphisms act as isometries of the Poincaré metric — the equality case of the
-infinitesimal Schwarz--Pick lemma and the differential counterpart of the finite Moebius
-invariance `pseudoHyperbolicExpr_unitDiscMoebius`.
+The infinitesimal Schwarz--Pick inequality
+{name (scope := "TauCeti.Analysis.Complex.Conformal.SchwarzPick.Derivative")}`TauCeti.norm_deriv_div_one_sub_norm_sq_le`
+shows that every holomorphic self-map of the open unit disc contracts the Poincaré (hyperbolic)
+metric $`|dz| / (1 - |z|^2)`. This file proves that the *disc automorphisms attain equality*: for
+the standard automorphism formula $`z \mapsto u (z - a) / (1 - \overline{a} z)` (with $`u` on the
+unit circle and $`\|a\| < 1`), $`\|f'(z)\| / (1 - \|f(z)\|^2) = 1 / (1 - \|z\|^2)` at every disc
+point $`z`. In other words the standard automorphisms act as isometries of the Poincaré metric — the
+equality case of the infinitesimal Schwarz--Pick lemma and the differential counterpart of the
+finite Moebius invariance
+{name (scope := "TauCeti.Analysis.Complex.Conformal.SchwarzPick.Isometry")}`TauCeti.pseudoHyperbolicExpr_unitDiscMoebius`.
 
 The proof is a direct computation from Tau Ceti's Moebius derivative
-`hasDerivAt_unitDiscMoebiusFormula` and the Pythagorean identity
-`‖1 - conj a * z‖ ^ 2 - ‖z - a‖ ^ 2 = (1 - ‖z‖ ^ 2) * (1 - ‖a‖ ^ 2)`, which forces the metric
-factors to cancel exactly rather than merely bound one another.
+{name (full := TauCeti.hasDerivAt_unitDiscMoebiusFormula)}`hasDerivAt_unitDiscMoebiusFormula` and
+the Pythagorean identity $`\|1 - \overline{a} z\|^2 - \|z - a\|^2 = (1 - \|z\|^2)(1 - \|a\|^2)`,
+which forces the metric factors to cancel exactly rather than merely bound one another.
 -/
 
 public section
@@ -34,9 +37,9 @@ namespace TauCeti
 open _root_.Complex Metric Set
 open scoped ComplexConjugate
 
-/-- **Value-level equality case of the infinitesimal Schwarz--Pick lemma.** The quotient built
-from the Moebius derivative value `(1 - conj a * a) / (1 - conj a * z) ^ 2` and the Moebius
-image `(z - a) / (1 - conj a * z)` collapses to the reciprocal Poincaré factor `1 / (1 - ‖z‖ ^ 2)`.
+/-- *Value-level equality case of the infinitesimal Schwarz--Pick lemma.* The quotient built from
+the Moebius derivative value {lean}`(1 - conj a * a) / (1 - conj a * z) ^ 2` and the Moebius image
+{lean}`(z - a) / (1 - conj a * z)` collapses to the reciprocal Poincaré factor $`1 / (1 - \|z\|^2)`.
 Both public isometry theorems below rewrite their derivative to this value and apply this
 computation. -/
 private lemma poincare_defect_quotient {a : ℂ} (ha : ‖a‖ < 1) {z : ℂ} (hz : ‖z‖ < 1) :
@@ -61,10 +64,11 @@ private lemma poincare_defect_quotient {a : ℂ} (ha : ‖a‖ < 1) {z : ℂ} (h
   rw [hnum, hM]
   field_simp
 
-/-- **The standard disc automorphism is an infinitesimal isometry of the Poincaré metric.** For a
-rotation factor `u` of norm `1` and `‖a‖ < 1` the automorphism `z ↦ u * (z - a) / (1 - conj a * z)`
-attains equality in the infinitesimal Schwarz--Pick inequality at every disc point: its Poincaré
-metric distortion is exactly `1`.  The rotation factor `u` does not change the distortion. -/
+/-- *The standard disc automorphism is an infinitesimal isometry of the Poincaré metric.* For a
+rotation factor {lean}`u` of norm $`1` and $`\|a\| < 1` the automorphism
+$`z \mapsto u (z - a) / (1 - \overline{a} z)` attains equality in the infinitesimal Schwarz--Pick
+inequality at every disc point: its Poincaré metric distortion is exactly $`1`. The rotation factor
+{lean}`u` does not change the distortion. -/
 theorem norm_deriv_div_one_sub_norm_sq_unitDiscStandardAutomorphismFormula_of_norm_lt_one
     {u : ℂ} (hu : ‖u‖ = 1) {a : ℂ} (ha : ‖a‖ < 1) {z : ℂ} (hz : ‖z‖ < 1) :
     ‖deriv (fun ξ : ℂ => u * ((ξ - a) / (1 - (starRingEnd ℂ) a * ξ))) z‖
@@ -76,11 +80,13 @@ theorem norm_deriv_div_one_sub_norm_sq_unitDiscStandardAutomorphismFormula_of_no
   rw [hA.deriv, norm_mul, norm_mul, hu, one_mul, one_mul]
   exact poincare_defect_quotient ha hz
 
-/-- **The Moebius factor is an infinitesimal isometry of the Poincaré metric.** For `‖a‖ < 1`
-the disc automorphism `z ↦ (z - a) / (1 - conj a * z)` attains equality in the infinitesimal
-Schwarz--Pick inequality `norm_deriv_div_one_sub_norm_sq_le`: at every point of the open unit
-disc its Poincaré metric distortion is exactly `1`.  This is the `u = 1` (no rotation) case of
-`norm_deriv_div_one_sub_norm_sq_unitDiscStandardAutomorphismFormula_of_norm_lt_one`. -/
+/-- *The Moebius factor is an infinitesimal isometry of the Poincaré metric.* For $`\|a\| < 1` the
+disc automorphism $`z \mapsto (z - a) / (1 - \overline{a} z)` attains equality in the infinitesimal
+Schwarz--Pick inequality
+{name (scope := "TauCeti.Analysis.Complex.Conformal.SchwarzPick.Derivative")}`TauCeti.norm_deriv_div_one_sub_norm_sq_le`:
+at every point of the open unit disc its Poincaré metric distortion is exactly $`1`. This is the
+$`u = 1` (no rotation) case of
+{name}`norm_deriv_div_one_sub_norm_sq_unitDiscStandardAutomorphismFormula_of_norm_lt_one`. -/
 theorem norm_deriv_div_one_sub_norm_sq_unitDiscMoebiusFormula_of_norm_lt_one {a : ℂ}
     (ha : ‖a‖ < 1) {z : ℂ} (hz : ‖z‖ < 1) :
     ‖deriv (fun ξ : ℂ => (ξ - a) / (1 - (starRingEnd ℂ) a * ξ)) z‖
@@ -90,8 +96,10 @@ theorem norm_deriv_div_one_sub_norm_sq_unitDiscMoebiusFormula_of_norm_lt_one {a 
     norm_deriv_div_one_sub_norm_sq_unitDiscStandardAutomorphismFormula_of_norm_lt_one
       norm_one ha hz
 
-/-- Bundled unit-disc form of the automorphism Poincaré-isometry: for disc points `a z` the
-standard automorphism formula centred at `a` has Poincaré metric distortion exactly `1` at `z`. -/
+/-- Bundled unit-disc form of the automorphism Poincaré-isometry: for disc points {lean}`a` and
+{lean}`z` the standard automorphism formula centred at {lean}`a` has Poincaré metric distortion
+exactly $`1` at {lean}`z`.
+-/
 theorem norm_deriv_div_one_sub_norm_sq_unitDiscStandardAutomorphismFormula_unitDisc
     (u : Circle) (a z : Complex.UnitDisc) :
     ‖deriv (fun ξ : ℂ => (u : ℂ) * (((ξ : ℂ) - (a : ℂ)) /

@@ -8,16 +8,19 @@ module
 public import TauCeti.Analysis.Complex.Germ.HolomorphicRestrictions.Basic
 public import TauCeti.Analysis.Complex.Germ.InductiveLimit
 import Mathlib.Topology.ContinuousMap.LocallyConvex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous value map for holomorphic germs
 
-`TauCeti.HolomorphicGermSpace.toContinuousMap` bundles `TauCeti.holomorphicGerms.toContinuousMap`
-as a continuous map from the inductive-limit topology to the compact-open topology.
-For compact `K`, the latter is the supremum-norm topology on `C(K, ℂ)`. Thus, in passing from
-germ approximation to Runge approximation in `O(K)`, closure membership in the germ space
-implies closure membership of the restrictions in `C(K, ℂ)` by
-`image_closure_subset_closure_image`.
+{forward}`TauCeti.HolomorphicGermSpace.toContinuousMap` bundles
+{name}`TauCeti.holomorphicGerms.toContinuousMap` as a continuous map from the inductive-limit
+topology to the compact-open topology. For compact $`K`, the latter is the supremum-norm topology on
+$`C(K, \mathbb{C})`. Thus, in passing from germ approximation to Runge approximation in $`O(K)`,
+closure membership in the germ space implies closure membership of the restrictions in
+$`C(K, \mathbb{C})` by {name}`image_closure_subset_closure_image`.
 -/
 
 public noncomputable section
@@ -29,7 +32,7 @@ open BoundedContinuousFunction TopologicalSpace
 variable {K : Set ℂ}
 
 /-- The algebraic value map sends the germ of a bounded holomorphic function on an open
-`U ⊇ K` to its values on `K`. -/
+$`U \supseteq K` to its values on {lean}`K`. -/
 private theorem value_ofBounded {U : Opens ℂ} (h : K ⊆ U)
     (f : boundedHolomorphicFunctions ℂ U) (x : K) :
     holomorphicGerms.toContinuousMap K (equivHolomorphicGerms (ofBounded h f)) x =
@@ -37,9 +40,9 @@ private theorem value_ofBounded {U : Opens ℂ} (h : K ⊆ U)
   rw [equivHolomorphicGerms_ofBounded, holomorphicGerms.toContinuousMap_ofFun]
   exact BoundedHolomorphicFunctions.extend_apply f (Set.inclusion h x)
 
-/-- Restrict a holomorphic germ near `K` to its values on `K`, continuously for the inductive-limit
-and compact-open topologies. For compact `K`, this is the value map into the supremum-norm algebra
-`C(K, ℂ)` of Rainer, *Advanced Complex Analysis*, §11. -/
+/-- Restrict a holomorphic germ near {lean}`K` to its values on {lean}`K`, continuously for the
+inductive-limit and compact-open topologies. For compact {lean}`K`, this is the value map into the
+supremum-norm algebra $`C(K, \mathbb{C})` of Rainer, _Advanced Complex Analysis_, §11. -/
 def toContinuousMap {K : Set ℂ} : HolomorphicGermSpace K →A[ℂ] C(K, ℂ) where
   toAlgHom := (holomorphicGerms.toContinuousMap K).comp equivHolomorphicGerms.toAlgHom
   cont := (continuous_iff_continuous_comp_ofBounded
@@ -52,14 +55,14 @@ def toContinuousMap {K : Set ℂ} : HolomorphicGermSpace K →A[ℂ] C(K, ℂ) w
         exact ContinuousMap.continuous_of_continuous_uncurry _
           (hEval.congr fun ⟨f, x⟩ => (value_ofBounded h f x).symm)
 
-/-- The underlying algebra homomorphism is the existing value map on `holomorphicGerms K`. -/
+/-- The underlying algebra homomorphism is the existing value map on {lean}`holomorphicGerms K`. -/
 @[simp]
 theorem coe_toContinuousMap :
     (toContinuousMap (K := K) : HolomorphicGermSpace K →ₐ[ℂ] C(K, ℂ)) =
       (holomorphicGerms.toContinuousMap K).comp equivHolomorphicGerms.toAlgHom := (rfl)
 
-/-- On the germ of a bounded holomorphic function on an open `U ⊇ K`, restriction to `K`
-gives the original function's values. -/
+/-- On the germ of a bounded holomorphic function on an open $`U \supseteq K`, restriction to
+{lean}`K` gives the original function's values. -/
 @[simp]
 theorem toContinuousMap_ofBounded_apply {U : Opens ℂ} (h : K ⊆ U)
     (f : boundedHolomorphicFunctions ℂ U) (x : K) :

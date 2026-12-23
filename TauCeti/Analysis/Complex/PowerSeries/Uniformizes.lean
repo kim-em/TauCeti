@@ -8,37 +8,40 @@ module
 public import TauCeti.Analysis.Analytic.Uniformizes
 public import TauCeti.RingTheory.PowerSeries.Radius
 import TauCeti.Analysis.Complex.Taylor.CauchyEstimate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Common Cauchy estimates for series uniformized along a map
 
-Let `φ` be holomorphic near `0` with `φ 0 = 0` and `φ'(0) ≠ 0`, and let `U` be a neighbourhood
-of `0`. A series `f` uniformized along `φ` by a function `g` holomorphic on `U` need not converge
-on the image of `φ`, but it converges on a disc whose radius depends only on `φ` and `U`. Indeed,
-for a local inverse `ψ` of `φ` defined on a ball and with values in `U`, the composite `g ∘ ψ` is
-holomorphic on that ball and realizes `f` there
-(`TauCeti.exists_forall_uniformizes_iff_uniformizes_id_comp`). Cauchy's estimate for `g ∘ ψ` then
-bounds the coefficients of `f` by the supremum of `|g|` on `U`, with the same radius for every
-such `f`.
+Let $`\varphi` be holomorphic near $`0` with $`\varphi 0 = 0` and $`\varphi'(0) \ne 0`, and let $`U`
+be a neighbourhood of $`0`. A series $`f` uniformized along $`\varphi` by a function $`g`
+holomorphic on $`U` need not converge on the image of $`\varphi`, but it converges on a disc whose
+radius depends only on $`\varphi` and $`U`. Indeed, for a local inverse $`\psi` of $`\varphi`
+defined on a ball and with values in $`U`, the composite $`g \circ \psi` is holomorphic on that ball
+and realizes $`f` there ({name}`TauCeti.exists_forall_uniformizes_iff_uniformizes_id_comp`).
+Cauchy's estimate for $`g \circ \psi` then bounds the coefficients of $`f` by the supremum of $`|g|`
+on $`U`, with the same radius for every such $`f`.
 
 These uniform bounds are the analytic input to the construction of auxiliary functions in the
 arithmetic algebraicity criterion of Calegari, Dimitrov and Tang: there, finitely many series
-uniformized along a common `φ` are evaluated on one small circle `|x| = r`, with `r` independent of
-the auxiliary parameters.
+uniformized along a common $`\varphi` are evaluated on one small circle $`|x| = r`, with $`r`
+independent of the auxiliary parameters.
 
 ## Main results
 
-* `TauCeti.Uniformizes.norm_coeff_le`: Cauchy's estimate for a series realized by a function
-  holomorphic and bounded on a ball.
-* `TauCeti.exists_forall_norm_coeff_le_of_uniformizes`: a radius `r > 0`, depending only on `φ`
-  and `U`, such that `‖aₙ‖ ≤ M / r ^ n` whenever `g` is holomorphic on `U`, bounded by `M` there,
-  and uniformizes `∑ aₙ xⁿ` along `φ`.
-* `TauCeti.exists_forall_le_radius_of_uniformizes`: all series uniformized along `φ` by functions
-  holomorphic on `U` have radius of convergence at least a common `r > 0`.
+* {forward}`TauCeti.Uniformizes.norm_coeff_le`: Cauchy's estimate for a series realized by a
+  function holomorphic and bounded on a ball.
+* {forward}`TauCeti.exists_forall_norm_coeff_le_of_uniformizes`: a radius $`r > 0`, depending only
+  on $`\varphi` and $`U`, such that $`\|a_n\| \le M / r^n` whenever $`g` is holomorphic on $`U`,
+  bounded by $`M` there, and uniformizes $`\sum a_n x^n` along $`\varphi`.
+* {forward}`TauCeti.exists_forall_le_radius_of_uniformizes`: all series uniformized along $`\varphi`
+  by functions holomorphic on $`U` have radius of convergence at least a common $`r > 0`.
 
 ## References
 
-* F. Calegari, V. Dimitrov, Y. Tang, *The unbounded denominators conjecture*, J. Amer. Math. Soc.
+* F. Calegari, V. Dimitrov, Y. Tang, _The unbounded denominators conjecture_, J. Amer. Math. Soc.
   38 (2025), §2.1, proof of Lemma 2.1.2.
 -/
 
@@ -51,9 +54,9 @@ namespace TauCeti
 
 variable {K : Type*} [CommSemiring K] [Algebra K ℂ] {φ : ℂ → ℂ}
 
-/-- **Cauchy's estimate for a realization.** If `G` uniformizes `f` along the identity and is
-holomorphic and bounded by `M` on `ball 0 R`, then the `n`-th coefficient of `f` has norm at most
-`M / R ^ n`. -/
+/-- *Cauchy's estimate for a realization.* If {lean}`G` uniformizes {lean}`f` along the identity and
+is holomorphic and bounded by {lean}`M` on {lean}`ball 0 R`, then the {lean}`n`-th coefficient of
+{lean}`f` has norm at most $`M / R^n`. -/
 theorem Uniformizes.norm_coeff_le {f : PowerSeries K} {G : ℂ → ℂ} {R M : ℝ}
     (h : Uniformizes id f G) (hG : DifferentiableOn ℂ G (ball 0 R)) (hR : 0 < R)
     (hM : ∀ z ∈ ball 0 R, ‖G z‖ ≤ M) (n : ℕ) :
@@ -61,10 +64,11 @@ theorem Uniformizes.norm_coeff_le {f : PowerSeries K} {G : ℂ → ℂ} {R M : �
   rw [← PowerSeries.coeff_map, ← h.taylorSeries_eq_of_id]
   exact hG.norm_coeff_taylorSeries_le_of_forall_mem_ball_norm_le hR hM n
 
-/-- **Common Cauchy estimate for uniformized series.** Let `φ` be analytic at `0` with `φ 0 = 0`
-and `deriv φ 0 ≠ 0`, and let `U` be a neighbourhood of `0`. There is `r > 0` such that whenever
-`g` is holomorphic on `U`, bounded by `M` there, and uniformizes `f = ∑ aₙ xⁿ` along `φ`, every
-coefficient satisfies `‖aₙ‖ ≤ M / r ^ n`. The radius `r` depends only on `φ` and `U`. -/
+/-- *Common Cauchy estimate for uniformized series.* Let {lean}`φ` be analytic at $`0` with
+{lean}`φ 0 = 0` and {lean}`deriv φ 0 ≠ 0`, and let {lean}`U` be a neighbourhood of $`0`. There is
+$`r > 0` such that whenever $`g` is holomorphic on {lean}`U`, bounded by $`M` there, and uniformizes
+$`f = \sum a_n x^n` along {lean}`φ`, every coefficient satisfies $`\|a_n\| \le M / r^n`. The radius
+$`r` depends only on {lean}`φ` and {lean}`U`. -/
 theorem exists_forall_norm_coeff_le_of_uniformizes (hφ : AnalyticAt ℂ φ 0) (hφ0 : φ 0 = 0)
     (hφ' : deriv φ 0 ≠ 0) {U : Set ℂ} (hU : U ∈ 𝓝 0) :
     ∃ r > 0, ∀ {f : PowerSeries K} {g : ℂ → ℂ} {M : ℝ}, Uniformizes φ f g →
@@ -79,9 +83,10 @@ theorem exists_forall_norm_coeff_le_of_uniformizes (hφ : AnalyticAt ℂ φ 0) (
   exact ((hg.differentiableAt (mem_interior_iff_mem_nhds.mp (hψU hz))).comp z
     (hψ z hz).differentiableAt).differentiableWithinAt
 
-/-- **Common radius of convergence.** Let `φ` be analytic at `0` with `φ 0 = 0` and
-`deriv φ 0 ≠ 0`, and let `U` be a neighbourhood of `0`. There is `r > 0` such that every series
-uniformized along `φ` by a function holomorphic on `U` has radius of convergence at least `r`. -/
+/-- *Common radius of convergence.* Let {lean}`φ` be analytic at $`0` with {lean}`φ 0 = 0` and
+{lean}`deriv φ 0 ≠ 0`, and let {lean}`U` be a neighbourhood of $`0`. There is $`r > 0` such that
+every series uniformized along {lean}`φ` by a function holomorphic on {lean}`U` has radius of
+convergence at least $`r`. -/
 theorem exists_forall_le_radius_of_uniformizes (hφ : AnalyticAt ℂ φ 0) (hφ0 : φ 0 = 0)
     (hφ' : deriv φ 0 ≠ 0) {U : Set ℂ} (hU : U ∈ 𝓝 0) :
     ∃ r : ℝ≥0, 0 < r ∧ ∀ {f : PowerSeries K} {g : ℂ → ℂ}, Uniformizes φ f g →

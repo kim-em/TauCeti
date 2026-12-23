@@ -10,24 +10,27 @@ public import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
 public import TauCeti.Topology.Algebra.GroupAction.FreeLocus
 import TauCeti.Analysis.Complex.Fuchsian.ProperAction
 import TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of elliptic orbits
 
-For a discrete subgroup of `PSL(2, ℝ)`, stabilizers of points of `ℍ` are finite, so their orders
-are positive (`Subgroup.card_stabilizer_pos`, `Subgroup.cardStabilizerOnOrbit_pos`), and points
-with nontrivial stabilizer are locally isolated: proper discontinuity reduces nearby stabilizers to
-the stabilizer of the centre, and a nonidentity projective Möbius transformation fixes at most one
-point of the upper half-plane. Their orbits are therefore locally isolated in the coarse quotient.
-High cusp horodiscs contain no such points, so a compact cusp compactification has only finitely
-many elliptic orbits.
+For a discrete subgroup of $`\operatorname{PSL}(2, \mathbb{R})`, stabilizers of points of
+$`\mathbb{H}` are finite, so their orders are positive ({forward}`Subgroup.card_stabilizer_pos`,
+{forward}`Subgroup.cardStabilizerOnOrbit_pos`), and points with nontrivial stabilizer are locally
+isolated: proper discontinuity reduces nearby stabilizers to the stabilizer of the centre, and a
+nonidentity projective Möbius transformation fixes at most one point of the upper half-plane. Their
+orbits are therefore locally isolated in the coarse quotient. High cusp horodiscs contain no such
+points, so a compact cusp compactification has only finitely many elliptic orbits.
 
 This finiteness is needed to form the elliptic-order list in an orbifold signature. It applies
 whenever the compactification is compact, independently of how compactness was established.
 
 ## References
 
-Svetlana Katok, *Fuchsian Groups*, §2.4 and Chapter 4.
+Svetlana Katok, _Fuchsian Groups_, §2.4 and Chapter 4.
 -/
 
 public section
@@ -43,7 +46,7 @@ section Local
 
 variable [ProperlyDiscontinuousSMul Γ ℍ]
 
-/-- The stabilizer of a point of `ℍ` is finite, so its order is positive. -/
+/-- The stabilizer of a point of $`\mathbb{H}` is finite, so its order is positive. -/
 theorem card_stabilizer_pos (z : ℍ) : 0 < Nat.card (stabilizer Γ z) :=
   have : Finite (stabilizer Γ z) := (ProperlyDiscontinuousSMul.finite_stabilizer z).to_subtype
   Nat.card_pos
@@ -113,7 +116,7 @@ theorem compl_ellipticOrbits :
       (mem_freeLocus_iff_of_quotientMk_eq Γ ℍ heq).mp hw⟩
 
 omit [DiscreteTopology Γ] in
-/-- An orbit is elliptic exactly when its stabilizer order is not `1`. -/
+/-- An orbit is elliptic exactly when its stabilizer order is not $`1`. -/
 theorem mem_ellipticOrbits_iff_cardStabilizerOnOrbit_ne_one (e : orbitRel.Quotient Γ ℍ) :
     e ∈ Γ.ellipticOrbits ↔ cardStabilizerOnOrbit e ≠ 1 := by
   induction e using Quotient.inductionOn with

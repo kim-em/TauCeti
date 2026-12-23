@@ -25,71 +25,78 @@ import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ConjAct
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
 import TauCeti.Topology.Algebra.Matrix.SpecialLinearGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jørgensen's inequality
 
-Let `Γ ≤ PSL(2, ℝ)` be a discrete subgroup and let `A, B ∈ SL(2, ℝ)` lift elements of `Γ`.
-**Jørgensen's inequality** says that unless `B` normalises `⟨A⟩` in a degenerate way,
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be a discrete subgroup and let
+$`A, B \in \operatorname{SL}(2, \mathbb{R})` lift elements of $`\Gamma`. *Jørgensen's inequality*
+says that unless $`B` normalises $`\langle A\rangle` in a degenerate way,
 
-`|tr² A - 4| + |tr [A, B] - 2| ≥ 1`.
+$`|tr^2 A - 4| + |tr [A, B] - 2| \ge 1`.
 
-For hyperbolic `A`, that is `|tr A| > 2`, the exceptional cases are `B A B⁻¹ = A` and
-`B A B⁻¹ = A⁻¹` in `PSL(2, ℝ)`: the elements `B` preserving the pair of fixed points of `A` on
-the ideal boundary, which they fix or exchange. For elliptic `A`, that is `|tr A| < 2`, the only
-exceptional case is `B A B⁻¹ = A`: the elements `B` fixing the fixed point of `A` in `ℍ`. Thus in
-a discrete group a hyperbolic element of small translation length, or an elliptic element of
-small rotation angle, forces every element outside these exceptional cases to have commutator
-trace far from `2`. This is a standard input for collar and Margulis-type estimates in Fuchsian
-groups. For parabolic `A`, where `tr² A = 4`, the only exceptional case is again `B A B⁻¹ = A`:
-the elements `B` fixing the fixed point of `A` on the ideal boundary. This case is Shimizu's lemma,
-`Subgroup.inv_le_abs_apply_one_zero_of_upperRightHom_mem`: after conjugating `A` to the
-translation `z ↦ z + w`, the trace `tr [A, B] - 2` is `w² c²`, where `c` is the lower-left entry
-of the conjugated `B`. Since `A = ±1` commutes with every `B`, the three cases together give the
-inequality for every pair of elements outside the exceptional cases.
+For hyperbolic $`A`, that is $`|\operatorname{tr} A| > 2`, the exceptional cases are
+$`B A B^{-1} = A` and $`B A B^{-1} = A^{-1}` in $`\operatorname{PSL}(2, \mathbb{R})`: the elements
+$`B` preserving the pair of fixed points of $`A` on the ideal boundary, which they fix or exchange.
+For elliptic $`A`, that is $`|\operatorname{tr} A| < 2`, the only exceptional case is
+$`B A B^{-1} = A`: the elements $`B` fixing the fixed point of $`A` in $`\mathbb{H}`. Thus in a
+discrete group a hyperbolic element of small translation length, or an elliptic element of small
+rotation angle, forces every element outside these exceptional cases to have commutator trace far
+from $`2`. This is a standard input for collar and Margulis-type estimates in Fuchsian groups. For
+parabolic $`A`, where $`tr^2 A = 4`, the only exceptional case is again $`B A B^{-1} = A`: the
+elements $`B` fixing the fixed point of $`A` on the ideal boundary. This case is Shimizu's lemma,
+{name}`Subgroup.inv_le_abs_apply_one_zero_of_upperRightHom_mem`: after conjugating $`A` to the
+translation $`z \mapsto z + w`, the trace $`\operatorname{tr} [A, B] - 2` is $`w^2 c^2`, where $`c`
+is the lower-left entry of the conjugated $`B`. Since $`A = \pm1` commutes with every $`B`, the
+three cases together give the inequality for every pair of elements outside the exceptional cases.
 
-The hyperbolic and elliptic proofs are Jørgensen's, and use his sequence `B₀ = B`,
-`Bₙ₊₁ = Bₙ A Bₙ⁻¹` (`TauCeti.jorgensenSeq`), which stays in `Γ`.
+The hyperbolic and elliptic proofs are Jørgensen's, and use his sequence $`B_0 = B`,
+$`B_{n+1} = B_n A B_n^{-1}` ({name}`TauCeti.jorgensenSeq`), which stays in $`\Gamma`.
 
-For hyperbolic `A`, conjugate `A` to the dilation `D = diag(u, u⁻¹)`, `u = exp (s / 2)`
-(`TauCeti.UpperHalfPlane.exists_eq_conj_dilation_of_two_lt_abs_trace`). For
-`B = !![a, b; c, d]` one has `tr² D - 4 = (u - u⁻¹)²` and `tr [D, B] - 2 = -(u - u⁻¹)² b c`, so
-the inequality reads `(u - u⁻¹)² (1 + |b c|) ≥ 1`. If it fails, the products `βₙ = bₙ cₙ` of the
-iterates satisfy `βₙ₊₁ = -(1 + βₙ) βₙ (u - u⁻¹)²`, so they tend to `0` geometrically.
-Conjugating `Bₙ₊₁` by a suitable power of `D` balances its two off-diagonal entries, and the
-resulting elements of `Γ` converge to `D`. Discreteness makes one of them equal to `D`, so some
-`Bₙ₊₁` is diagonal. Running the iteration backwards, `B` is diagonal or antidiagonal, which is to
-say `B D B⁻¹ = D^{±1}`.
+For hyperbolic $`A`, conjugate $`A` to the dilation $`D = \operatorname{diag}(u, u^{-1})`,
+$`u = \exp (s / 2)` ({name}`TauCeti.UpperHalfPlane.exists_eq_conj_dilation_of_two_lt_abs_trace`).
+For {forward_lean}`B = !![a, b; c, d]` one has $`tr^2 D - 4 = (u - u^{-1})^2` and
+$`tr [D, B] - 2 = -(u - u^{-1})^2 b c`, so the inequality reads $`(u - u^{-1})^2 (1 + |b c|) \ge 1`.
+If it fails, the products $`\beta_n = b_n c_n` of the iterates satisfy
+$`\beta_{n+1} = -(1 + \beta_n) \beta_n (u - u^{-1})^2`, so they tend to $`0` geometrically.
+Conjugating $`B_{n+1}` by a suitable power of $`D` balances its two off-diagonal entries, and the
+resulting elements of $`\Gamma` converge to $`D`. Discreteness makes one of them equal to $`D`, so
+some $`B_{n+1}` is diagonal. Running the iteration backwards, $`B` is diagonal or antidiagonal,
+which is to say $`B D B^{-1} = D^{\pm1}`.
 
-For elliptic `A` fixing `z ∈ ℍ`, put `κ = (4 - tr² A) / 2 > 0` and `cₙ = cosh (dist (Bₙ • z) z)`.
-The point `z` is moved by `Bₙ₊₁` as far as `Bₙ⁻¹ • z` is moved by `A`, so the displacement
-formula `Matrix.SpecialLinearGroup.cosh_dist_smul_of_smul_eq_self` gives
-`cₙ₊₁ - 1 = κ (cₙ + 1) (cₙ - 1)`, and by
-`Matrix.SpecialLinearGroup.trace_commutatorElement_of_smul_eq_self` the inequality reads
-`κ (1 + c₀) ≥ 1`. If it fails and `B` does not fix `z`, the numbers `cₙ - 1 > 0` decrease
-strictly, so the `Bₙ` are infinitely many distinct elements of `Γ` moving `z` a bounded distance,
-contradicting proper discontinuity. No convergence argument is needed.
+For elliptic $`A` fixing $`z \in \mathbb{H}`, put $`\kappa = (4 - tr^2 A) / 2 > 0` and
+$`c_n = \operatorname{cosh}(\operatorname{dist}(B_n \cdot z, z))`. The point $`z` is moved by
+$`B_{n+1}` as far as $`B_n^{-1} \cdot z` is moved by $`A`, so the displacement formula
+{name}`Matrix.SpecialLinearGroup.cosh_dist_smul_of_smul_eq_self` gives
+$`c_{n+1} - 1 = \kappa (c_n + 1) (c_n - 1)`, and by
+{name}`Matrix.SpecialLinearGroup.trace_commutatorElement_of_smul_eq_self` the inequality reads
+$`\kappa (1 + c_0) \ge 1`. If it fails and $`B` does not fix $`z`, the numbers $`c_n - 1 > 0`
+decrease strictly, so the $`B_n` are infinitely many distinct elements of $`\Gamma` moving $`z` a
+bounded distance, contradicting proper discontinuity. No convergence argument is needed.
 
 ## Main results
 
-* `Subgroup.one_le_four_mul_sinh_sq_mul_of_dilation_mem`: Jørgensen's inequality for the
-  dilation `z ↦ exp s * z`, in coordinates.
-* `one_le_abs_trace_sq_sub_four_add_abs_trace_commutatorElement_sub_two_of_two_lt_abs_trace`, in
-  the namespace `Subgroup`: Jørgensen's inequality for a hyperbolic element, in trace form.
-* `Subgroup.one_le_four_sub_trace_sq_mul_cosh_sq_of_smul_eq_self`: Jørgensen's inequality for an
-  elliptic element fixing `z`, in terms of the distance `B` moves `z`.
-* `one_le_abs_trace_sq_sub_four_add_abs_trace_commutatorElement_sub_two_of_abs_trace_lt_two`, in
-  the namespace `Subgroup`: Jørgensen's inequality for an elliptic element, in trace form.
-* `Subgroup.one_le_abs_trace_commutatorElement_sub_two_of_isParabolic`: Jørgensen's inequality for
-  a parabolic element, which is Shimizu's lemma in trace form.
-* `Subgroup.one_le_abs_trace_sq_sub_four_add_abs_trace_commutatorElement_sub_two`: Jørgensen's
-  inequality for every element, in trace form.
+* {forward}`Subgroup.one_le_four_mul_sinh_sq_mul_of_dilation_mem`: Jørgensen's inequality for the
+  dilation $`z \mapsto \exp s \cdot z`, in coordinates.
+* {forward (full := Subgroup.one_le_abs_trace_sq_sub_four_add_abs_trace_commutatorElement_sub_two_of_two_lt_abs_trace)}`one_le_abs_trace_sq_sub_four_add_abs_trace_commutatorElement_sub_two_of_two_lt_abs_trace`,
+  in the namespace {name}`Subgroup`: Jørgensen's inequality for a hyperbolic element, in trace form.
+* {forward}`Subgroup.one_le_four_sub_trace_sq_mul_cosh_sq_of_smul_eq_self`: Jørgensen's inequality
+  for an elliptic element fixing $`z`, in terms of the distance $`B` moves $`z`.
+* {forward (full := Subgroup.one_le_abs_trace_sq_sub_four_add_abs_trace_commutatorElement_sub_two_of_abs_trace_lt_two)}`one_le_abs_trace_sq_sub_four_add_abs_trace_commutatorElement_sub_two_of_abs_trace_lt_two`,
+  in the namespace {name}`Subgroup`: Jørgensen's inequality for an elliptic element, in trace form.
+* {forward}`Subgroup.one_le_abs_trace_commutatorElement_sub_two_of_isParabolic`: Jørgensen's
+  inequality for a parabolic element, which is Shimizu's lemma in trace form.
+* {forward}`Subgroup.one_le_abs_trace_sq_sub_four_add_abs_trace_commutatorElement_sub_two`:
+  Jørgensen's inequality for every element, in trace form.
 
 ## References
 
-* Troels Jørgensen, *On discrete groups of Möbius transformations*, American Journal of
+* Troels Jørgensen, _On discrete groups of Möbius transformations_, American Journal of
   Mathematics 98 (1976), 739–749.
-* Alan Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91,
+* Alan Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91,
   Springer, 1983, §5.4.
 -/
 
@@ -113,7 +120,8 @@ open Matrix.SpecialLinearGroup (dilation dilation_inv dilation_zpow conj_dilatio
 
 /-! ### Jørgensen's sequence for a dilation -/
 
-/-- The off-diagonal products `βₙ` of the iteration satisfy `βₙ₊₁ = -(1 + βₙ) βₙ (u - u⁻¹)²`. -/
+/-- The off-diagonal products $`\beta_n` of the iteration satisfy
+$`\beta_{n+1} = -(1 + \beta_n) \beta_n (u - u^{-1})^2`. -/
 private theorem jorgensenSeq_succ_mul (s : ℝ) (B : SL(2, ℝ)) (n : ℕ) :
     jorgensenSeq (dilation s) B (n + 1) 0 1 * jorgensenSeq (dilation s) B (n + 1) 1 0 =
       -((1 + jorgensenSeq (dilation s) B n 0 1 * jorgensenSeq (dilation s) B n 1 0) *
@@ -124,8 +132,8 @@ private theorem jorgensenSeq_succ_mul (s : ℝ) (B : SL(2, ℝ)) (n : ℕ) :
   linear_combination (-(Real.exp (s / 2) - Real.exp (-(s / 2))) ^ 2 *
     (jorgensenSeq (dilation s) B n 0 1 * jorgensenSeq (dilation s) B n 1 0)) * h
 
-/-- If `t (1 + |β₀|) ≤ 1`, where `t = (u - u⁻¹)²`, the products `βₙ` decay geometrically with
-ratio `t (1 + |β₀|)`. -/
+/-- If $`t (1 + |\beta_0|) \le 1`, where $`t = (u - u^{-1})^2`, the products $`\beta_n` decay
+geometrically with ratio $`t (1 + |\beta_0|)`. -/
 private theorem abs_jorgensenSeq_mul_le (s : ℝ) (B : SL(2, ℝ))
     (hμ : (Real.exp (s / 2) - Real.exp (-(s / 2))) ^ 2 * (1 + |B 0 1 * B 1 0|) ≤ 1) (n : ℕ) :
     |jorgensenSeq (dilation s) B n 0 1 * jorgensenSeq (dilation s) B n 1 0| ≤
@@ -153,9 +161,9 @@ private theorem abs_jorgensenSeq_mul_le (s : ℝ) (B : SL(2, ℝ))
 
 variable {Γ : Subgroup PSL(2, ℝ)} {s : ℝ} {B : SL(2, ℝ)}
 
-/-- If Jørgensen's inequality fails for the dilation `D` with `s > 0`, suitable conjugates of the
-iterates `Bₙ₊₁` by powers of `D` converge to `D`: the products `βₙ` of the off-diagonal entries
-tend to `0` geometrically, so the diagonal entries of `Bₙ₊₁` tend to those of `D`. -/
+/-- If Jørgensen's inequality fails for the dilation $`D` with $`s > 0`, suitable conjugates of the
+iterates $`B_{n+1}` by powers of $`D` converge to $`D`: the products $`\beta_n` of the off-diagonal
+entries tend to $`0` geometrically, so the diagonal entries of $`B_{n+1}` tend to those of $`D`. -/
 private theorem exists_tendsto_dilation_conj_jorgensenSeq (hs : 0 < s)
     (hlt : (Real.exp (s / 2) - Real.exp (-(s / 2))) ^ 2 * (1 + |B 0 1 * B 1 0|) < 1) :
     ∃ k : ℕ → ℤ, Tendsto (fun n ↦ dilation (k n * s) * jorgensenSeq (dilation s) B (n + 1) *
@@ -171,7 +179,8 @@ private theorem exists_tendsto_dilation_conj_jorgensenSeq (hs : 0 < s)
   exact exists_tendsto_dilation_conj hs h00 (by simp) (by simp)
     ((tendsto_add_atTop_iff_nat 1).2 hβ)
 
-/-- The conjugates `Dᵏ Bₙ D⁻ᵏ` of the iterates by the powers of `D = dilation s` lie in `Γ`. -/
+/-- The conjugates $`D^k B_n D^{-k}` of the iterates by the powers of {forward_lean}`D = dilation s`
+lie in {lean}`Γ`. -/
 private theorem mk_dilation_mul_jorgensenSeq_mul_dilation_mem (hD : (dilation s : PSL(2, ℝ)) ∈ Γ)
     (hB : (B : PSL(2, ℝ)) ∈ Γ) (k : ℤ) (n : ℕ) :
     ((dilation (k * s) * jorgensenSeq (dilation s) B n * dilation (-(k * s)) : SL(2, ℝ)) :
@@ -185,9 +194,9 @@ private theorem mk_dilation_mul_jorgensenSeq_mul_dilation_mem (hD : (dilation s 
   simp only [← dilation_inv, QuotientGroup.mk_mul, QuotientGroup.mk_inv]
   exact Γ.mul_mem (Γ.mul_mem hDk hJ) (Γ.inv_mem hDk)
 
-/-- **Convergence.** If Jørgensen's inequality fails for the dilation `D` with `s > 0`, some
-iterate `Bₙ₊₁` is diagonal: suitable conjugates of the iterates by powers of `D` converge to `D`
-inside the discrete group `Γ`, so one of them is `±D`. -/
+/-- *Convergence.* If Jørgensen's inequality fails for the dilation $`D` with $`s > 0`, some iterate
+$`B_{n+1}` is diagonal: suitable conjugates of the iterates by powers of $`D` converge to $`D`
+inside the discrete group {lean}`Γ`, so one of them is $`\pm D`. -/
 private theorem exists_jorgensenSeq_diag [DiscreteTopology Γ] (hs : 0 < s)
     (hD : (dilation s : PSL(2, ℝ)) ∈ Γ) (hB : (B : PSL(2, ℝ)) ∈ Γ)
     (hlt : (Real.exp (s / 2) - Real.exp (-(s / 2))) ^ 2 * (1 + |B 0 1 * B 1 0|) < 1) :
@@ -209,9 +218,9 @@ private theorem exists_jorgensenSeq_diag [DiscreteTopology Γ] (hs : 0 < s)
     Real.exp_ne_zero, false_or] at hoff
   exact ⟨n, hoff⟩
 
-/-- **Jørgensen's inequality for a dilation, failing case.** If `Γ` is discrete, contains the
-dilation `D = dilation s` with `s > 0` and the class of `B`, and `(u - u⁻¹)² (1 + |b c|) < 1`, then
-`B` is diagonal or antidiagonal. -/
+/-- *Jørgensen's inequality for a dilation, failing case.* If {lean}`Γ` is discrete, contains the
+dilation {forward_lean}`D = dilation s` with $`s > 0` and the class of {lean}`B`, and
+$`(u - u^{-1})^2 (1 + |b c|) < 1`, then {lean}`B` is diagonal or antidiagonal. -/
 private theorem diag_or_antidiag_of_lt [DiscreteTopology Γ] (hs : 0 < s)
     (hD : (dilation s : PSL(2, ℝ)) ∈ Γ) (hB : (B : PSL(2, ℝ)) ∈ Γ)
     (hlt : (Real.exp (s / 2) - Real.exp (-(s / 2))) ^ 2 * (1 + |B 0 1 * B 1 0|) < 1) :
@@ -233,9 +242,11 @@ private theorem diag_or_antidiag_of_lt [DiscreteTopology Γ] (hs : 0 < s)
       have := Real.exp_pos (-(s / 2))
       linarith
 
-/-- **Jørgensen's inequality for a dilation.** Let `Γ ≤ PSL(2, ℝ)` be discrete and contain the
-dilation `z ↦ exp s * z` and the class of `B = !![a, b; c, d] ∈ SL(2, ℝ)`. Unless `B` conjugates
-this dilation to itself or to its inverse, `4 sinh² (s / 2) (1 + |b c|) ≥ 1`. -/
+/-- *Jørgensen's inequality for a dilation.* Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be
+discrete and contain the dilation $`z \mapsto \exp s \cdot z` and the class of
+$`B = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{R})`. Unless
+{lean}`B` conjugates this dilation to itself or to its inverse,
+$`4 \sinh^2(s / 2) (1 + |b c|) \ge 1`. -/
 theorem one_le_four_mul_sinh_sq_mul_of_dilation_mem [DiscreteTopology Γ]
     (hD : (dilation s : PSL(2, ℝ)) ∈ Γ) (hB : (B : PSL(2, ℝ)) ∈ Γ)
     (h₁ : (B : PSL(2, ℝ)) * (dilation s : PSL(2, ℝ)) * (B : PSL(2, ℝ))⁻¹ ≠ dilation s)
@@ -260,8 +271,9 @@ theorem one_le_four_mul_sinh_sq_mul_of_dilation_mem [DiscreteTopology Γ]
 
 /-! ### The trace form -/
 
-/-- The two traces in Jørgensen's inequality, for `A` with the same class in `PSL(2, ℝ)` as the
-conjugate `P D P⁻¹` of a dilation `D`, in terms of the entries of `X = P⁻¹ B P`. -/
+/-- The two traces in Jørgensen's inequality, for {lean}`A` with the same class in
+$`\operatorname{PSL}(2, \mathbb{R})` as the conjugate $`P D P^{-1}` of a dilation $`D`, in terms of
+the entries of $`X = P^{-1} B P`. -/
 private theorem abs_trace_sq_sub_four_add_abs_trace_commutatorElement_sub_two_eq
     {A B P : SL(2, ℝ)} {s : ℝ}
     (hA : (A : PSL(2, ℝ)) = ((P * dilation s * P⁻¹ : SL(2, ℝ)) : PSL(2, ℝ))) :
@@ -293,11 +305,12 @@ private theorem abs_trace_sq_sub_four_add_abs_trace_commutatorElement_sub_two_eq
     abs_neg, abs_mul, abs_sq, ← Real.four_mul_sinh_half_sq]
   ring
 
-/-- **Jørgensen's inequality for hyperbolic elements.** Let `Γ ≤ PSL(2, ℝ)` be a discrete subgroup
-and let `A, B ∈ SL(2, ℝ)` lift elements of `Γ`, with `A` hyperbolic: `|tr A| > 2`. Unless `B`
-conjugates the class of `A` to itself or to its inverse, that is, unless `B` fixes or exchanges
-the two fixed points of `A` on the ideal boundary,
-`|tr² A - 4| + |tr [A, B] - 2| ≥ 1`. -/
+/-- *Jørgensen's inequality for hyperbolic elements.* Let
+$`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be a discrete subgroup and let
+$`A, B \in \operatorname{SL}(2, \mathbb{R})` lift elements of {lean}`Γ`, with {lean}`A` hyperbolic:
+$`|\operatorname{tr} A| > 2`. Unless {lean}`B` conjugates the class of {lean}`A` to itself or to its
+inverse, that is, unless {lean}`B` fixes or exchanges the two fixed points of {lean}`A` on the ideal
+boundary, $`|tr^2 A - 4| + |tr [A, B] - 2| \ge 1`. -/
 theorem one_le_abs_trace_sq_sub_four_add_abs_trace_commutatorElement_sub_two_of_two_lt_abs_trace
     [DiscreteTopology Γ] {A : SL(2, ℝ)} (hA : (A : PSL(2, ℝ)) ∈ Γ) (hB : (B : PSL(2, ℝ)) ∈ Γ)
     (hhyp : 2 < |(A : Matrix (Fin 2) (Fin 2) ℝ).trace|)
@@ -339,9 +352,10 @@ theorem one_le_abs_trace_sq_sub_four_add_abs_trace_commutatorElement_sub_two_of_
 
 /-! ### Elliptic elements -/
 
-/-- Along Jørgensen's sequence `Bₙ` of an element `A` fixing `z`, the displacements
-`cₙ = cosh (dist (Bₙ • z) z)` satisfy `cₙ₊₁ = 1 + (4 - tr² A) / 2 · (cₙ² - 1)`: the point `z` is
-moved by `Bₙ₊₁ = Bₙ A Bₙ⁻¹` as far as `Bₙ⁻¹ • z` is moved by `A`. -/
+/-- Along Jørgensen's sequence $`B_n` of an element {lean}`A` fixing {lean}`z`, the displacements
+$`c_n = \operatorname{cosh}(\operatorname{dist}(B_n \cdot z, z))` satisfy
+$`c_{n+1} = 1 + (4 - tr^2 A) / 2 \cdot (c_n^2 - 1)`: the point {lean}`z` is moved by
+$`B_{n+1} = B_n A B_n^{-1}` as far as $`B_n^{-1} \cdot z` is moved by {lean}`A`. -/
 private theorem cosh_dist_jorgensenSeq_succ_smul {A : SL(2, ℝ)} {z : ℍ}
     (hAz : A • z = z) (B : PSL(2, ℝ)) (n : ℕ) :
     Real.cosh (dist (jorgensenSeq (A : PSL(2, ℝ)) B (n + 1) • z) z) =
@@ -354,10 +368,10 @@ private theorem cosh_dist_jorgensenSeq_succ_smul {A : SL(2, ℝ)} {z : ℍ}
     UpperHalfPlane.pslMk_smul, Matrix.SpecialLinearGroup.cosh_dist_smul_of_smul_eq_self hAz, hd,
     Real.sinh_sq]
 
-/-- Jørgensen's inequality for an element `A` fixing `z`, in the form
-`(4 - tr² A) (1 + cosh (dist (B • z) z)) / 2 ≥ 1`. If it fails, the displacements of `z` along
-Jørgensen's sequence decrease strictly, giving infinitely many elements of `Γ` that move `z` a
-bounded distance. -/
+/-- Jørgensen's inequality for an element {lean}`A` fixing {lean}`z`, in the form
+$`(4 - tr^2 A)(1 + \operatorname{cosh}(\operatorname{dist}(B \cdot z, z))) / 2 \ge 1`. If it fails,
+the displacements of {lean}`z` along Jørgensen's sequence decrease strictly, giving infinitely many
+elements of {lean}`Γ` that move {lean}`z` a bounded distance. -/
 private theorem one_le_four_sub_trace_sq_mul_one_add_cosh_div_two [DiscreteTopology Γ]
     {A : SL(2, ℝ)} {B : PSL(2, ℝ)} {z : ℍ} (hA : (A : PSL(2, ℝ)) ∈ Γ) (hB : B ∈ Γ)
     (hAz : A • z = z) (hA₁ : (A : PSL(2, ℝ)) ≠ 1) (hBz : B • z ≠ z) :
@@ -394,10 +408,13 @@ private theorem one_le_four_sub_trace_sq_mul_one_add_cosh_div_two [DiscreteTopol
     ← abs_of_nonneg (dist_nonneg (x := B • z)), ← Real.cosh_le_cosh, ← hc₀]
   exact hanti.antitone n.zero_le
 
-/-- **Jørgensen's inequality for an element fixing a point.** Let `Γ ≤ PSL(2, ℝ)` be discrete and
-let `A ∈ SL(2, ℝ)` lift a nontrivial element of `Γ` fixing `z ∈ ℍ`. Every `B ∈ Γ` not fixing `z`
-satisfies `(4 - tr² A) cosh² (dist (B • z) z / 2) ≥ 1`. When `A` acts as the rotation through
-angle `2θ` about `z` this reads `2 |sin θ| cosh (dist (B • z) z / 2) ≥ 1`. -/
+/-- *Jørgensen's inequality for an element fixing a point.* Let
+$`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be discrete and let
+$`A \in \operatorname{SL}(2, \mathbb{R})` lift a nontrivial element of {lean}`Γ` fixing
+$`z \in \mathbb{H}`. Every $`B \in \Gamma` not fixing {lean}`z` satisfies
+$`(4 - \operatorname{tr}^2 A) \cosh^2(\operatorname{dist}(B \cdot z, z) / 2) \ge 1`. When {lean}`A`
+acts as the rotation through angle $`2\theta` about {lean}`z` this reads
+$`2 |\sin \theta| \cosh(\operatorname{dist}(B \cdot z, z) / 2) \ge 1`. -/
 theorem one_le_four_sub_trace_sq_mul_cosh_sq_of_smul_eq_self [DiscreteTopology Γ]
     {A : SL(2, ℝ)} {B : PSL(2, ℝ)} {z : ℍ} (hA : (A : PSL(2, ℝ)) ∈ Γ) (hB : B ∈ Γ)
     (hAz : A • z = z) (hA₁ : (A : PSL(2, ℝ)) ≠ 1) (hBz : B • z ≠ z) :
@@ -408,10 +425,12 @@ theorem one_le_four_sub_trace_sq_mul_cosh_sq_of_smul_eq_self [DiscreteTopology �
   rw [hcosh] at h
   linear_combination h
 
-/-- **Jørgensen's inequality for elliptic elements.** Let `Γ ≤ PSL(2, ℝ)` be a discrete subgroup
-and let `A, B ∈ SL(2, ℝ)` lift elements of `Γ`, with `A` elliptic: `|tr A| < 2`. Unless `B`
-commutes with `A` in `PSL(2, ℝ)`, that is, unless `B` fixes the fixed point of `A` in `ℍ`,
-`|tr² A - 4| + |tr [A, B] - 2| ≥ 1`. -/
+/-- *Jørgensen's inequality for elliptic elements.* Let
+$`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be a discrete subgroup and let
+$`A, B \in \operatorname{SL}(2, \mathbb{R})` lift elements of {lean}`Γ`, with {lean}`A` elliptic:
+$`|\operatorname{tr} A| < 2`. Unless {lean}`B` commutes with {lean}`A` in
+$`\operatorname{PSL}(2, \mathbb{R})`, that is, unless {lean}`B` fixes the fixed point of {lean}`A`
+in $`\mathbb{H}`, $`|tr^2 A - 4| + |tr [A, B] - 2| \ge 1`. -/
 theorem one_le_abs_trace_sq_sub_four_add_abs_trace_commutatorElement_sub_two_of_abs_trace_lt_two
     [DiscreteTopology Γ] {A : SL(2, ℝ)} (hA : (A : PSL(2, ℝ)) ∈ Γ) (hB : (B : PSL(2, ℝ)) ∈ Γ)
     (hell : |(A : Matrix (Fin 2) (Fin 2) ℝ).trace| < 2)
@@ -449,10 +468,12 @@ theorem one_le_abs_trace_sq_sub_four_add_abs_trace_commutatorElement_sub_two_of_
 
 /-! ### Parabolic elements -/
 
-/-- **Jørgensen's inequality for parabolic elements.** Let `Γ ≤ PSL(2, ℝ)` be a discrete subgroup
-and let `A, B ∈ SL(2, ℝ)` lift elements of `Γ`, with `A` parabolic, so that `tr² A = 4`. Unless `B`
-commutes with `A` in `PSL(2, ℝ)`, that is, unless `B` fixes the fixed point of `A` on the ideal
-boundary, `|tr [A, B] - 2| ≥ 1`. This is Shimizu's lemma in trace form. -/
+/-- *Jørgensen's inequality for parabolic elements.* Let
+$`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be a discrete subgroup and let
+$`A, B \in \operatorname{SL}(2, \mathbb{R})` lift elements of {lean}`Γ`, with {lean}`A` parabolic,
+so that $`tr^2 A = 4`. Unless {lean}`B` commutes with {lean}`A` in
+$`\operatorname{PSL}(2, \mathbb{R})`, that is, unless {lean}`B` fixes the fixed point of {lean}`A`
+on the ideal boundary, $`|tr [A, B] - 2| \ge 1`. This is Shimizu's lemma in trace form. -/
 theorem one_le_abs_trace_commutatorElement_sub_two_of_isParabolic [DiscreteTopology Γ]
     {A : SL(2, ℝ)} (hA : (A : PSL(2, ℝ)) ∈ Γ) (hB : (B : PSL(2, ℝ)) ∈ Γ)
     (hpar : ProjectiveSpecialLinearGroup.IsParabolic (A : PSL(2, ℝ)))
@@ -495,9 +516,10 @@ theorem one_le_abs_trace_commutatorElement_sub_two_of_isParabolic [DiscreteTopol
 
 /-! ### Every element -/
 
-/-- **Jørgensen's inequality.** Let `Γ ≤ PSL(2, ℝ)` be a discrete subgroup and let
-`A, B ∈ SL(2, ℝ)` lift elements of `Γ`. Unless `B` conjugates the class of `A` to itself or to
-its inverse, `|tr² A - 4| + |tr [A, B] - 2| ≥ 1`. -/
+/-- *Jørgensen's inequality.* Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be a discrete
+subgroup and let $`A, B \in \operatorname{SL}(2, \mathbb{R})` lift elements of {lean}`Γ`. Unless
+{lean}`B` conjugates the class of {lean}`A` to itself or to its inverse,
+$`|tr^2 A - 4| + |tr [A, B] - 2| \ge 1`. -/
 theorem one_le_abs_trace_sq_sub_four_add_abs_trace_commutatorElement_sub_two
     [DiscreteTopology Γ] {A : SL(2, ℝ)} (hA : (A : PSL(2, ℝ)) ∈ Γ) (hB : (B : PSL(2, ℝ)) ∈ Γ)
     (h₁ : (B : PSL(2, ℝ)) * A * (B : PSL(2, ℝ))⁻¹ ≠ A)

@@ -9,44 +9,49 @@ public import TauCeti.Analysis.Complex.PhragmenLindelof.VerticalStrip
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Phragmén–Lindelöf with polynomial edge bounds
 
-Let `f` be holomorphic on the open vertical strip `a < re s < b`, continuous on its closure and
-of finite order there. If `‖f‖ ≤ C₁ (1 + |im s|) ^ α` on the left edge and
-`‖f‖ ≤ C₂ (1 + |im s|) ^ β` on the right edge, then on the closed strip
+Let $`f` be holomorphic on the open vertical strip $`a < \operatorname{re} s < b`, continuous on its
+closure and of finite order there. If $`\|f\| \le C_1 (1 + |im s|)^{\alpha}` on the left edge and
+$`\|f\| \le C_2 (1 + |im s|)^{\beta}` on the right edge, then on the closed strip
 
-`‖f s‖ ≤ K C₁ ^ (1 - θ) C₂ ^ θ (1 + |im s|) ^ ((1 - θ) α + θ β)`, where `θ = (re s - a) / (b - a)`,
+$`\|f(s)\| \le K C_1^{1 - \theta} C_2^{\theta} (1 + |\operatorname{im} s|)^{(1 - \theta) \alpha + \theta \beta}`,
+where $`\theta = (re s - a) / (b - a)`,
 
-with a constant `K` depending only on `a`, `b`, `α` and `β`, chosen before `f`, `C₁` and `C₂`.
-The edge constants are interpolated geometrically and the edge exponents linearly. This is the
-form in which convexity bounds for L-functions are derived: the edge constants carry the
-arithmetic conductor and the exponents carry the archimedean growth, and the constant `K` is
-uniform in both.
+with a constant $`K` depending only on $`a`, $`b`, $`\alpha` and $`\beta`, chosen before $`f`,
+$`C_1` and $`C_2`. The edge constants are interpolated geometrically and the edge exponents
+linearly. This is the form in which convexity bounds for L-functions are derived: the edge constants
+carry the arithmetic conductor and the exponents carry the archimedean growth, and the constant $`K`
+is uniform in both.
 
-The proof divides `f` by the holomorphic weight `x(s) ^ (ℓ(s) / 2)`, where
-`x(s) = (1 + (s - a)) (1 + (b - s))` and `ℓ` is the complex affine function with
-`re ℓ(s) = (1 - θ) α + θ β`. On the closed strip `x(s)` has real part at least `1 + (im s) ^ 2`,
-so it stays in the slit plane, its norm is comparable to `(1 + |im s|) ^ 2`, and its argument is
-`O(1 / |im s|)`. The last point makes the factor `exp (arg x(s) * im ℓ(s) / 2)` that the
-imaginary part of the exponent contributes bounded, so the weight has norm comparable to
-`(1 + |im s|) ^ re ℓ(s)` with constants independent of the height. The quotient has constant
-edge bounds and is still of finite order, and the three-lines theorem of
-`TauCeti.PhragmenLindelof.norm_le_interp_of_isBigO_exp_rpow` interpolates them.
+The proof divides $`f` by the holomorphic weight $`x(s)^{\mathcal{l}(s) / 2}`, where
+$`x(s) = (1 + (s - a)) (1 + (b - s))` and $`\mathcal{l}` is the complex affine function with
+$`re \mathcal{l}(s) = (1 - \theta) \alpha + \theta \beta`. On the closed strip $`x(s)` has real part
+at least $`1 + (im s)^2`, so it stays in the slit plane, its norm is comparable to
+$`(1 + |im s|)^2`, and its argument is $`O(1 / |\operatorname{im} s|)`. The last point makes the
+factor $`\exp (\arg x(s) \cdot im \mathcal{l}(s) / 2)` that the imaginary part of the exponent
+contributes bounded, so the weight has norm comparable to
+$`(1 + |\operatorname{im} s|)^{\operatorname{re} \ell(s)}` with constants independent of the height.
+The quotient has constant edge bounds and is still of finite order, and the three-lines theorem of
+{name}`TauCeti.PhragmenLindelof.norm_le_interp_of_isBigO_exp_rpow` interpolates them.
 
 ## Main results
 
-* `TauCeti.PhragmenLindelof.exists_norm_le_interp_mul_one_add_abs_im_rpow`: the bound above, with
-  two edge constants.
-* `TauCeti.PhragmenLindelof.exists_norm_le_mul_one_add_abs_im_rpow`: the same with one constant
-  `C` on both edges.
+* {forward}`TauCeti.PhragmenLindelof.exists_norm_le_interp_mul_one_add_abs_im_rpow`: the bound
+  above, with two edge constants.
+* {forward}`TauCeti.PhragmenLindelof.exists_norm_le_mul_one_add_abs_im_rpow`: the same with one
+  constant $`C` on both edges.
 
 ## References
 
-* E. C. Titchmarsh, *The Theory of Functions*, 2nd ed., §5.65, for the principle with power
+* E. C. Titchmarsh, _The Theory of Functions_, 2nd ed., §5.65, for the principle with power
   bounds on the edges.
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, §5.2, for its use in convexity bounds of
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, §5.2, for its use in convexity bounds of
   L-functions.
 -/
 
@@ -59,8 +64,8 @@ namespace TauCeti.PhragmenLindelof
 
 /-! ### The weight -/
 
-/-- The quadratic base of the weight. On the closed strip `a ≤ re s ≤ b` its real part is at least
-`1 + (im s) ^ 2`. -/
+/-- The quadratic base of the weight. On the closed strip $`a \le re s \le b` its real part is at
+least {lean}`1 + (im s) ^ 2`. -/
 private noncomputable def stripBase (a b : ℝ) (s : ℂ) : ℂ := (1 + (s - a)) * (1 + (b - s))
 
 private theorem stripBase_re (a b : ℝ) (s : ℂ) :
@@ -86,8 +91,8 @@ private theorem stripBase_re_pos {a b : ℝ} {s : ℂ} (hs : s.re ∈ Icc a b) :
     0 < (stripBase a b s).re :=
   lt_of_lt_of_le (by positivity) (one_add_sq_le_stripBase_re hs)
 
-/-- The norm of the base is comparable to `(1 + |im s|) ^ 2`, with ratio at most
-`2 (1 + (b - a)) ^ 2` in either direction. -/
+/-- The norm of the base is comparable to {lean}`(1 + |im s|) ^ 2`, with ratio at most
+$`2 (1 + (b - a))^2` in either direction. -/
 private theorem norm_stripBase_bounds {a b : ℝ} {s : ℂ} (hs : s.re ∈ Icc a b) :
     (1 + |s.im|) ^ 2 ≤ 2 * (1 + (b - a)) ^ 2 * ‖stripBase a b s‖ ∧
       ‖stripBase a b s‖ ≤ 2 * (1 + (b - a)) ^ 2 * (1 + |s.im|) ^ 2 := by
@@ -108,7 +113,7 @@ private theorem norm_stripBase_bounds {a b : ℝ} {s : ℂ} (hs : s.re ∈ Icc a
     nlinarith [mul_le_mul_of_nonneg_left him ht0, sq_nonneg (1 + (b - a)),
       mul_nonneg ht0 (sq_nonneg (1 + (b - a))), mul_nonneg (sq_nonneg s.im) hab]
 
-/-- The argument of the base is `O(1 / |im s|)`, uniformly on the closed strip. -/
+/-- The argument of the base is $`O(1 / |\operatorname{im} s|)`, uniformly on the closed strip. -/
 private theorem abs_arg_stripBase_mul_abs_im_le {a b : ℝ} {s : ℂ} (hs : s.re ∈ Icc a b) :
     |arg (stripBase a b s)| * |s.im| ≤ Real.pi / 2 * (b - a) := by
   set x := stripBase a b s
@@ -147,8 +152,8 @@ private theorem abs_arg_stripBase_mul_abs_im_le {a b : ℝ} {s : ℂ} (hs : s.re
         linarith
   exact le_of_mul_le_mul_right key hx
 
-/-- Real powers of `‖x(s)‖` are comparable to the same powers of `(1 + |im s|) ^ 2`, up to the
-factor `(2 (1 + (b - a)) ^ 2) ^ P` for every exponent of absolute value at most `P`. -/
+/-- Real powers of $`\|x(s)\|` are comparable to the same powers of {lean}`(1 + |im s|) ^ 2`, up to
+the factor $`(2 (1 + (b - a))^2)^P` for every exponent of absolute value at most {lean}`P`. -/
 private theorem rpow_norm_stripBase_bounds {a b p P : ℝ} {s : ℂ} (hs : s.re ∈ Icc a b)
     (hp : |p| ≤ P) :
     ‖stripBase a b s‖ ^ p ≤ (2 * (1 + (b - a)) ^ 2) ^ P * ((1 + |s.im|) ^ 2) ^ p ∧
@@ -169,14 +174,14 @@ private theorem rpow_norm_stripBase_bounds {a b p P : ℝ} {s : ℂ} (hs : s.re 
   obtain ⟨hlo, hhi⟩ := norm_stripBase_bounds hs
   exact ⟨key (by positivity) hlo hhi, key hx hhi hlo⟩
 
-/-- The real exponent `(1 - θ) α + θ β`, `θ = (σ - a) / (b - a)`, written as an affine function
-of `σ`. -/
+/-- The real exponent $`(1 - \theta) \alpha + \theta \beta`, $`\theta = (\sigma - a) / (b - a)`,
+written as an affine function of {lean}`σ`. -/
 private theorem interp_exponent_eq (a b α β σ : ℝ) :
     α + (β - α) / (b - a) * (σ - a) =
       (1 - (σ - a) / (b - a)) * α + (σ - a) / (b - a) * β := by
   ring
 
-/-- On `[a, b]` the interpolated exponent is a convex combination of `α` and `β`. -/
+/-- On $`[a, b]` the interpolated exponent is a convex combination of {lean}`α` and {lean}`β`. -/
 private theorem abs_interp_exponent_le {a b α β σ : ℝ} (hab : a < b) (hσ : σ ∈ Icc a b) :
     |α + (β - α) / (b - a) * (σ - a)| ≤ |α| + |β| := by
   have hba : 0 < b - a := sub_pos.mpr hab
@@ -187,12 +192,12 @@ private theorem abs_interp_exponent_le {a b α β σ : ℝ} (hab : a < b) (hσ :
   rw [abs_mul, abs_mul, abs_of_nonneg (by linarith), abs_of_nonneg hθ0]
   nlinarith [abs_nonneg α, abs_nonneg β]
 
-/-- The weight `x(s) ^ (-ℓ(s) / 2)`, where `ℓ` is the complex affine function with
-`ℓ(a) = α` and `ℓ(b) = β` on the real axis. -/
+/-- The weight $`x(s)^{-\mathcal{l}(s) / 2}`, where $`\mathcal{l}` is the complex affine function
+with $`\mathcal{l}(a) = \alpha` and $`\mathcal{l}(b) = \beta` on the real axis. -/
 private noncomputable def stripWeight (a b α β : ℝ) (s : ℂ) : ℂ :=
   stripBase a b s ^ (-(α + ((β - α) / (b - a) : ℝ) * (s - a)) / 2)
 
-/-- The constant comparing the weight with a power of `1 + |im s|`. -/
+/-- The constant comparing the weight with a power of $`1 + |\operatorname{im} s|`. -/
 private noncomputable def weightConst (a b α β : ℝ) : ℝ :=
   Real.exp (Real.pi / 4 * |β - α|) * (2 * (1 + (b - a)) ^ 2) ^ ((|α| + |β|) / 2)
 
@@ -207,7 +212,7 @@ private theorem weightConst_pos {a b : ℝ} (hab : a ≤ b) (α β : ℝ) :
     0 < weightConst a b α β :=
   one_pos.trans_le (one_le_weightConst hab α β)
 
-/-- The norm of the weight, split into a real power of `‖x(s)‖` and the factor contributed by the
+/-- The norm of the weight, split into a real power of $`\|x(s)\|` and the factor contributed by the
 imaginary part of the exponent. -/
 private theorem norm_stripWeight_eq {a b α β : ℝ} {s : ℂ} (hs : s.re ∈ Icc a b) :
     ‖stripWeight a b α β s‖ =
@@ -238,7 +243,7 @@ private theorem abs_arg_stripBase_mul_le {a b α β : ℝ} (hab : a < b) {s : �
     _ = Real.pi / 4 * (|(β - α) / (b - a)| * (b - a)) := by ring
     _ = Real.pi / 4 * |β - α| := by rw [hc]
 
-/-- On the closed strip the weight has norm comparable to `(1 + |im s|) ^ (-re ℓ(s))`. -/
+/-- On the closed strip the weight has norm comparable to $`(1 + |im s|)^{-re \mathcal{l}(s)}`. -/
 private theorem norm_stripWeight_bounds {a b α β : ℝ} (hab : a < b) {s : ℂ}
     (hs : s.re ∈ Icc a b) :
     ‖stripWeight a b α β s‖ ≤
@@ -279,7 +284,7 @@ private theorem differentiableOn_stripWeight (a b α β : ℝ) :
   refine DifferentiableAt.differentiableWithinAt ?_
   exact DifferentiableAt.cpow (by unfold stripBase; fun_prop) (by fun_prop) hslit
 
-/-- On the closed strip the weight grows at most like `exp ((|α| + |β|) ‖s‖)`. -/
+/-- On the closed strip the weight grows at most like $`\exp ((|\alpha| + |\beta|) \|s\|)`. -/
 private theorem norm_stripWeight_le_exp {a b α β : ℝ} (hab : a < b) {s : ℂ}
     (hs : s.re ∈ Icc a b) :
     ‖stripWeight a b α β s‖ ≤ weightConst a b α β * Real.exp ((|α| + |β|) * ‖s‖) := by
@@ -378,12 +383,14 @@ private theorem norm_le_of_norm_stripWeight_smul_le {E : Type*} [NormedAddCommGr
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- **Phragmén–Lindelöf with polynomial edge bounds.** Let `f` be holomorphic on the open strip
-`a < re s < b`, continuous on its closure and of finite order there. If
-`‖f s‖ ≤ C₁ (1 + |im s|) ^ α` on `re s = a` and `‖f s‖ ≤ C₂ (1 + |im s|) ^ β` on `re s = b`,
-then on the closed strip, with `θ = (re s - a) / (b - a)`,
-`‖f s‖ ≤ K C₁ ^ (1 - θ) C₂ ^ θ (1 + |im s|) ^ ((1 - θ) α + θ β)`.
-The constant `K` depends only on `a`, `b`, `α` and `β`, and is chosen before `f`, `C₁` and `C₂`. -/
+/-- *Phragmén–Lindelöf with polynomial edge bounds.* Let $`f` be holomorphic on the open strip
+$`a < \operatorname{re} s < b`, continuous on its closure and of finite order there. If
+$`\|f s\| \le C_1 (1 + |im s|)^{\alpha}` on {forward_lean}`re s = a` and
+$`\|f s\| \le C_2 (1 + |im s|)^{\beta}` on {forward_lean}`re s = b`, then on the closed strip, with
+$`\theta = (re s - a) / (b - a)`,
+$`\|f(s)\| \le K C_1^{1 - \theta} C_2^{\theta} (1 + |\operatorname{im} s|)^{(1 - \theta) \alpha + \theta \beta}`.
+The constant $`K` depends only on {lean}`a`, {lean}`b`, {lean}`α` and {lean}`β`, and is chosen
+before $`f`, $`C_1` and $`C_2`. -/
 theorem exists_norm_le_interp_mul_one_add_abs_im_rpow (a b α β : ℝ) :
     ∃ K : ℝ, 0 < K ∧ ∀ {f : ℂ → E} {C₁ C₂ : ℝ}, DiffContOnCl ℂ f (re ⁻¹' Ioo a b) →
       (∃ A B : ℝ, f =O[cobounded ℂ ⊓ 𝓟 (re ⁻¹' Ioo a b)]
@@ -426,11 +433,13 @@ theorem exists_norm_le_interp_mul_one_add_abs_im_rpow (a b α β : ℝ) :
         (1 + |z.im|) ^ ((1 - θ) * α + θ * β) := h
     _ = K₀ * K₀ * C₁ ^ (1 - θ) * C₂ ^ θ * (1 + |z.im|) ^ ((1 - θ) * α + θ * β) := by ring
 
-/-- **Phragmén–Lindelöf with polynomial edge bounds**, with one constant on both edges. If `f` is
-holomorphic on the open strip `a < re s < b`, continuous on its closure, of finite order there,
-and bounded by `C (1 + |im s|) ^ α` on `re s = a` and by `C (1 + |im s|) ^ β` on `re s = b`, then
-`‖f s‖ ≤ K C (1 + |im s|) ^ ((1 - θ) α + θ β)` on the closed strip, `θ = (re s - a) / (b - a)`.
-The constant `K` depends only on `a`, `b`, `α` and `β`. -/
+/-- *Phragmén–Lindelöf with polynomial edge bounds*, with one constant on both edges. If $`f` is
+holomorphic on the open strip $`a < \operatorname{re} s < b`, continuous on its closure, of finite
+order there, and bounded by $`C (1 + |im s|)^{\alpha}` on {forward_lean}`re s = a` and by
+$`C (1 + |im s|)^{\beta}` on {forward_lean}`re s = b`, then
+$`\|f(s)\| \le K C (1 + |\operatorname{im} s|)^{(1 - \theta) \alpha + \theta \beta}` on the closed
+strip, $`\theta = (re s - a) / (b - a)`. The constant $`K` depends only on {lean}`a`, {lean}`b`,
+{lean}`α` and {lean}`β`. -/
 theorem exists_norm_le_mul_one_add_abs_im_rpow (a b α β : ℝ) :
     ∃ K : ℝ, 0 < K ∧ ∀ {f : ℂ → E} {C : ℝ}, DiffContOnCl ℂ f (re ⁻¹' Ioo a b) →
       (∃ A B : ℝ, f =O[cobounded ℂ ⊓ 𝓟 (re ⁻¹' Ioo a b)]

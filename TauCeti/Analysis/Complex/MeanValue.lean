@@ -7,24 +7,28 @@ module
 
 public import Mathlib.Analysis.Complex.MeanValue
 import Mathlib.Analysis.Calculus.FDeriv.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cauchy's formula for iterated derivatives as a circle average
 
-Mathlib's `DiffContOnCl.circleAverage_smul_div` writes the value of a holomorphic `f : ℂ → E` at a
-point `z` of the disc `ball c ρ` as the circle average of `f` against the kernel
-`(w - c) / (w - z)`. This file records the analogue for iterated derivatives:
-`f^{(k)}(z)` is `k!` times the circle average of `f` against `(w - c) / (w - z) ^ (k + 1)`
-(`DiffContOnCl.iteratedDeriv_eq_factorial_smul_circleAverage`). It is Mathlib's
-`DiffContOnCl.circleIntegral_one_div_sub_pow_smul` rewritten with `dw = i (w - c) dθ` on
-`sphere c ρ`.
+Mathlib's {name}`DiffContOnCl.circleAverage_smul_div` writes the value of a holomorphic
+$`f : \mathbb{C} \to E` at a point $`z` of the disc $`\operatorname{ball}(c, \rho)` as the circle
+average of $`f` against the kernel $`(w - c) / (w - z)`. This file records the analogue for iterated
+derivatives: $`f^{(k)}(z)` is $`k!` times the circle average of $`f` against
+$`(w - c) / (w - z)^{k + 1}`
+({forward}`DiffContOnCl.iteratedDeriv_eq_factorial_smul_circleAverage`). It is Mathlib's
+{name}`DiffContOnCl.circleIntegral_one_div_sub_pow_smul` rewritten with $`dw = i(w - c)\,d\theta` on
+$`\operatorname{sphere}(c, \rho)`.
 
-For `k ≥ 1`, the same kernel is orthogonal to conjugates of holomorphic functions: the circle
-average of `(w - c) / (w - z) ^ (k + 1)` against `conj (g w)` vanishes for every `g : ℂ → ℂ`
-holomorphic on the disc and continuous on its closure
-(`DiffContOnCl.circleAverage_div_sub_pow_mul_conj_eq_zero`). Together with the Cauchy formula
-this expresses `f^{(k)}(z)` through the real part of `f` alone, which is the starting point of
-the derivative form of the Borel–Carathéodory inequality.
+For $`k \ge 1`, the same kernel is orthogonal to conjugates of holomorphic functions: the circle
+average of $`(w - c) / (w - z)^{k + 1}` against $`\operatorname{conj}(g(w))` vanishes for every
+$`g : \mathbb{C} \to \mathbb{C}` holomorphic on the disc and continuous on its closure
+({forward}`DiffContOnCl.circleAverage_div_sub_pow_mul_conj_eq_zero`). Together with the Cauchy
+formula this expresses $`f^{(k)}(z)` through the real part of $`f` alone, which is the starting
+point of the derivative form of the Borel–Carathéodory inequality.
 -/
 
 public section
@@ -34,9 +38,10 @@ open Complex Metric Real ComplexConjugate
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
   {f : ℂ → E} {c z : ℂ} {ρ : ℝ}
 
-/-- **Cauchy's integral formula for iterated derivatives as a circle average.** If `f` is
-holomorphic on `ball c ρ` and continuous on its closure, then for `z ∈ ball c ρ`, `f^{(k)}(z)` is
-`k!` times the circle average of `f` against the kernel `(w - c) / (w - z) ^ (k + 1)`. -/
+/-- *Cauchy's integral formula for iterated derivatives as a circle average.* If {lean}`f` is
+holomorphic on {lean}`ball c ρ` and continuous on its closure, then for {lean}`z ∈ ball c ρ`,
+$`f^{(k)}(z)` is $`k!` times the circle average of {lean}`f` against the kernel
+$`(w - c) / (w - z)^{k + 1}`. -/
 theorem DiffContOnCl.iteratedDeriv_eq_factorial_smul_circleAverage
     (hf : DiffContOnCl ℂ f (ball c ρ)) (k : ℕ) (hz : z ∈ ball c ρ) :
     iteratedDeriv k f z = (k.factorial : ℂ) •
@@ -55,8 +60,8 @@ theorem DiffContOnCl.iteratedDeriv_eq_factorial_smul_circleAverage
     congr 1
     field_simp
 
-/-- The Cauchy kernel `(w - c) / (w - z) ^ (k + 1)` of a point `z` of `ball c ρ` is continuous on
-the circle `sphere c ρ`. -/
+/-- The Cauchy kernel $`(w - c) / (w - z)^{k + 1}` of a point {lean}`z` of {lean}`ball c ρ` is
+continuous on the circle {lean}`sphere c ρ`. -/
 theorem Complex.continuousOn_div_sub_pow_sphere {k : ℕ} (hz : z ∈ ball c ρ) :
     ContinuousOn (fun w ↦ (w - c) / (w - z) ^ (k + 1)) (sphere c |ρ|) := by
   have hρ : 0 < ρ := dist_nonneg.trans_lt (mem_ball.mp hz)
@@ -67,9 +72,9 @@ theorem Complex.continuousOn_div_sub_pow_sphere {k : ℕ} (hz : z ∈ ball c ρ)
   rw [mem_sphere, hwz] at hw
   exact (mem_ball.mp hz).ne hw
 
-/-- The circle average of the Cauchy kernel `(w - c) / (w - z) ^ (k + 1)` against the conjugate of a
-holomorphic function vanishes once `k ≥ 1`: on the circle, the conjugate kernel agrees with a
-rational function that is holomorphic on the closed disc and vanishes at `c`. -/
+/-- The circle average of the Cauchy kernel $`(w - c) / (w - z)^{k + 1}` against the conjugate of a
+holomorphic function vanishes once $`k \ge 1`: on the circle, the conjugate kernel agrees with a
+rational function that is holomorphic on the closed disc and vanishes at {lean}`c`. -/
 theorem DiffContOnCl.circleAverage_div_sub_pow_mul_conj_eq_zero {g : ℂ → ℂ} {k : ℕ}
     (hg : DiffContOnCl ℂ g (ball c ρ)) (hk : 1 ≤ k) (hz : z ∈ ball c ρ) :
     Real.circleAverage (fun w ↦ (w - c) / (w - z) ^ (k + 1) * conj (g w)) c ρ = 0 := by

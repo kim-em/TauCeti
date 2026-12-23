@@ -14,38 +14,46 @@ import TauCeti.Analysis.Complex.RiemannSurface.Differential.Residue.Duality
 import TauCeti.Analysis.Complex.RiemannSurface.Divisor.DegreeBound
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 import TauCeti.NumberTheory.ModularForms.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimension formulas for modular forms of odd weight
 
-Let `H ≤ SL(2, ℤ)` have finite index with `-1 ∉ H`, and let `X(H)` be its modular curve, of genus
-`g`, with `ε₂` and `ε₃` elliptic points of orders `2` and `3` and `ε∞ = c_reg + c_irr` cusps, of
-which `c_reg` are regular and `c_irr` irregular (`Subgroup.CuspOrbit.IsRegular`). A meromorphic
-reference section of odd weight `k` identifies the modular forms of weight `k` on `H` with the
-global sections of `𝒪(D_k)`, and the cusp forms with the global sections of `𝒪(D_k - C_reg)`
-(`Subgroup.CompactifiedQuotient.IsMeromorphicReference.cuspFormEquivDivisorSections`). Since
-`-1 ∉ H`, no conjugate of `S` lies in `H`, as its square is `-1`, so `ε₂ = 0`
-(`Subgroup.card_orderTwoElliptic_map_eq_zero_of_neg_one_notMem`), and
-`2 deg D_k = 2 k (g - 1) + (k - 1) ε∞ + c_reg + 2 ⌊k / 3⌋ ε₃`. For `k ≥ 3` the genus formula
-`12 g + 4 ε₃ + 6 ε∞ = 12 + d` shows that Riemann–Roch computes both dimensions, with halves read in
-`ℚ` (Diamond–Shurman, Theorem 3.6.1, with the author errata for pp. 74–75 and 90):
+Let $`H \le \operatorname{SL}(2, \mathbb{Z})` have finite index with $`-1 \notin H`, and let $`X(H)`
+be its modular curve, of genus $`g`, with $`\varepsilon_2` and $`\varepsilon_3` elliptic points of
+orders $`2` and $`3` and $`\varepsilon_\infty = c_{\mathrm{reg}} + c_{\mathrm{irr}}` cusps, of which
+$`c_{\mathrm{reg}}` are regular and $`c_{\mathrm{irr}}` irregular
+({name}`Subgroup.CuspOrbit.IsRegular`). A meromorphic reference section of odd weight $`k`
+identifies the modular forms of weight $`k` on $`H` with the global sections of $`\mathcal{O}(D_k)`,
+and the cusp forms with the global sections of $`\mathcal{O}(D_k - C_{\mathrm{reg}})`
+({forward}`Subgroup.CompactifiedQuotient.IsMeromorphicReference.cuspFormEquivDivisorSections`).
+Since $`-1 \notin H`, no conjugate of $`S` lies in $`H`, as its square is $`-1`, so
+$`\varepsilon_2 = 0` ({name}`Subgroup.card_orderTwoElliptic_map_eq_zero_of_neg_one_notMem`), and
+$`2 \deg D_k = 2 k (g - 1) + (k - 1) \varepsilon_\infty + c_{\mathrm{reg}} + 2 \lfloor k / 3 \rfloor \varepsilon_3`.
+For $`k \ge 3` the genus formula $`12 g + 4 \varepsilon_3 + 6 \varepsilon_\infty = 12 + d` shows
+that Riemann–Roch computes both dimensions, with halves read in $`\mathbb{Q}` (Diamond–Shurman,
+Theorem 3.6.1, with the author errata for pp. 74–75 and 90):
 
-* `dim M_k = (k - 1) (g - 1) + ⌊k / 3⌋ ε₃ + (k / 2) c_reg + ((k - 1) / 2) c_irr`
-  (`Subgroup.finrank_modularForm_map_mapGL_of_odd`);
-* `dim S_k = (k - 1) (g - 1) + ⌊k / 3⌋ ε₃ + ((k - 2) / 2) c_reg + ((k - 1) / 2) c_irr`
-  (`Subgroup.finrank_cuspForm_map_mapGL_of_odd`).
+* $`\dim M_k = (k - 1) (g - 1) + \lfloor k / 3 \rfloor \varepsilon_3 + (k / 2) c_{\mathrm{reg}} + ((k - 1) / 2) c_{\mathrm{irr}}`
+  ({forward}`Subgroup.finrank_modularForm_map_mapGL_of_odd`);
+* $`\dim S_k = (k - 1) (g - 1) + \lfloor k / 3 \rfloor \varepsilon_3 + ((k - 2) / 2) c_{\mathrm{reg}} + ((k - 1) / 2) c_{\mathrm{irr}}`
+  ({forward}`Subgroup.finrank_cuspForm_map_mapGL_of_odd`).
 
-Both right sides are dimensions, so nonnegative integers; termwise, `c_reg` is even
-(`Subgroup.even_card_isRegular`). In weight one `2 D_1 - C_reg` is a canonical divisor, and
-Riemann–Roch with Serre duality gives only the exact relation `dim M_1 - dim S_1 = c_reg / 2`
-(`Subgroup.finrank_modularForm_map_mapGL_one_sub_finrank_cuspForm`). If `c_reg > 2 g - 2`, then
-`D_1 - C_reg` has negative degree, so `dim S_1 = 0` and `dim M_1 = c_reg / 2`; in general this file
-proves only `dim S_1 ≤ g` and `dim M_1 ≤ g + c_reg / 2`, and no formula for these dimensions in
-the invariants of `X(H)`.
+Both right sides are dimensions, so nonnegative integers; termwise, $`c_{\mathrm{reg}}` is even
+({forward}`Subgroup.even_card_isRegular`). In weight one $`2 D_1 - C_{\mathrm{reg}}` is a canonical
+divisor, and Riemann–Roch with Serre duality gives only the exact relation
+$`\dim M_1 - \dim S_1 = c_{\mathrm{reg}} / 2`
+({forward}`Subgroup.finrank_modularForm_map_mapGL_one_sub_finrank_cuspForm`). If
+$`c_{\mathrm{reg}} > 2 g - 2`, then $`D_1 - C_{\mathrm{reg}}` has negative degree, so
+$`\dim S_1 = 0` and $`\dim M_1 = c_{\mathrm{reg}} / 2`; in general this file proves only
+$`\dim S_1 \le g` and $`\dim M_1 \le g + c_{\mathrm{reg}} / 2`, and no formula for these dimensions
+in the invariants of $`X(H)`.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, Theorem 3.6.1, with the author errata for pp. 74–75 and 90.
 -/
 
@@ -60,7 +68,7 @@ namespace Subgroup
 
 variable (H : Subgroup SL(2, ℤ))
 
-/-! ### Cusp forms of odd weight as sections of `𝒪(D_k - C_reg)` -/
+/-! ### Cusp forms of odd weight as sections of $`\mathcal{O}(D_k - C_{\mathrm{reg}})` -/
 
 namespace CompactifiedQuotient.IsMeromorphicReference
 
@@ -70,10 +78,11 @@ variable {H} {k : ℕ} {V : TopologicalSpace.Opens (H.map sl2zToPSL2R).Compactif
   {ω : OneForm (H.map sl2zToPSL2R).CompactifiedQuotient} (hω : ∀ x, ω.MeromorphicAt x)
   (hω₀ : ∀ x, ω.order x ≠ ⊤) [H.FiniteIndex]
 
-/-- **Cusp forms of odd weight are the global sections of `𝒪(D_k - C_reg)`.** For odd `k`, a
-meromorphic reference section `r` of weight `k` and a `1`-form `ω` on `X(H)`, meromorphic and of
-finite order everywhere, dividing by `r` identifies the cusp forms of weight `k` on `H` with the
-global sections of `𝒪(D_k - C_reg)`, for the divisor `C_reg` of the regular cusps. -/
+/-- *Cusp forms of odd weight are the global sections of $`\mathcal{O}(D_k - C_{\mathrm{reg}})`.*
+For odd {lean}`k`, a meromorphic reference section {lean}`r` of weight {lean}`k` and a $`1`-form
+{lean}`ω` on $`X(H)`, meromorphic and of finite order everywhere, dividing by {lean}`r` identifies
+the cusp forms of weight {lean}`k` on {lean}`H` with the global sections of
+$`\mathcal{O}(D_k - C_{\mathrm{reg}})`, for the divisor $`C_{\mathrm{reg}}` of the regular cusps. -/
 def cuspFormEquivDivisorSections (hk : Odd k) :
     CuspForm H k ≃ₗ[ℂ]
       divisorSections (hr.referenceDivisor ω H.map_mk'_map_specialLinearGroupMap hω hω₀ -
@@ -85,8 +94,8 @@ def cuspFormEquivDivisorSections (hk : Odd k) :
       exact divisorSections.range_toMeromorphic_mono (sub_le_self _ regularCuspDivisor_nonneg))
     (hr.forall_isZeroAt_iff ω H.map_mk'_map_specialLinearGroupMap hω hω₀ hk)
 
-/-- The global section of `𝒪(D_k - C_reg)` attached to a cusp form `f` of odd weight `k` is, as a
-meromorphic function on `X(H)`, the quotient `f / r`. -/
+/-- The global section of $`\mathcal{O}(D_k - C_{\mathrm{reg}})` attached to a cusp form {lean}`f`
+of odd weight {lean}`k` is, as a meromorphic function on $`X(H)`, the quotient $`f / r`. -/
 @[simp]
 theorem toMeromorphic_cuspFormEquivDivisorSections (hk : Odd k) (f : CuspForm H k) :
     divisorSections.toMeromorphic _ (hr.cuspFormEquivDivisorSections hω hω₀ hk f) =
@@ -94,8 +103,9 @@ theorem toMeromorphic_cuspFormEquivDivisorSections (hk : Odd k) (f : CuspForm H 
         (modularFormEquivAutomorphySections H k (f : ModularForm H k)) :=
   CuspForm.toMeromorphic_equivDivisorSections _ _ _ f
 
-/-- The cusp form of odd weight `k` attached to a global section of `𝒪(D_k - C_reg)` is the lift
-of its meromorphic function against the reference section. -/
+/-- The cusp form of odd weight {lean}`k` attached to a global section of
+$`\mathcal{O}(D_k - C_{\mathrm{reg}})` is the lift of its meromorphic function against the reference
+section. -/
 @[simp]
 theorem coe_cuspFormEquivDivisorSections_symm_apply (hk : Odd k)
     (φ : divisorSections (hr.referenceDivisor ω H.map_mk'_map_specialLinearGroupMap hω hω₀ -
@@ -109,14 +119,15 @@ theorem coe_cuspFormEquivDivisorSections_symm_apply (hk : Odd k)
 
 end CompactifiedQuotient.IsMeromorphicReference
 
-/-! ### The invariants of `X(H)` without `-1` -/
+/-! ### The invariants of $`X(H)` without $`-1` -/
 
 variable [H.FiniteIndex]
 
-/-- The divisor of odd weight `n` on `X(H)`, for `-1 ∉ H`: a divisor `D` with
-`2 deg D = 2 n (g - 1) + (n - 1) ε∞ + c_reg + 2 ⌊n / 3⌋ ε₃`, whose global sections are the modular
-forms of weight `n`, such that the global sections of `𝒪(D - C_reg)` are the cusp forms, and with
-`2 D - C_reg` canonical in weight one. -/
+/-- The divisor of odd weight {lean}`n` on $`X(H)`, for $`-1 \notin H`: a divisor $`D` with
+$`2 \deg D = 2 n (g - 1) + (n - 1) \varepsilon_\infty + c_{\mathrm{reg}} + 2 \lfloor n / 3 \rfloor \varepsilon_3`,
+whose global sections are the modular forms of weight {lean}`n`, such that the global sections of
+$`\mathcal{O}(D - C_{\mathrm{reg}})` are the cusp forms, and with $`2 D - C_{\mathrm{reg}}`
+canonical in weight one. -/
 private theorem exists_referenceDivisor (hH : -1 ∉ H) {n : ℕ} (hn : Odd n) :
     ∃ D : WeilDivisor (H.map sl2zToPSL2R).CompactifiedQuotient,
       2 * WeilDivisor.degree D =
@@ -154,8 +165,9 @@ private theorem exists_referenceDivisor (hH : -1 ∉ H) {n : ℕ} (hn : Odd n) :
   · rintro rfl
     exact hr.isCanonicalDivisor_two_nsmul_sub ω hΓ hω hω₀
 
-/-- The genus formula for `-1 ∉ H`, where `ε₂ = 0`: `12 g + 4 ε₃ + 6 ε∞ = 12 + d` for the degree
-`d` of `X(H) → X(1)`, and `d ≥ 1`. -/
+/-- The genus formula for $`-1 \notin H`, where $`\varepsilon_2 = 0`:
+$`12 g + 4 \varepsilon_3 + 6 \varepsilon_\infty = 12 + d` for the degree $`d` of $`X(H) \to X(1)`,
+and $`d \ge 1`. -/
 private theorem twelve_mul_genus_add_of_neg_one_notMem (hH : -1 ∉ H) :
     12 * (genus (H.map sl2zToPSL2R).CompactifiedQuotient : ℤ) +
         4 * Nat.card {q : orbitRel.Quotient (H.map sl2zToPSL2R) ℍ //
@@ -168,8 +180,8 @@ private theorem twelve_mul_genus_add_of_neg_one_notMem (hH : -1 ∉ H) :
   rw [Nat.one_le_iff_ne_zero, ← H.relIndex_map_sl2zToPSL2R]
   exact relIndex_ne_zero
 
-/-- **The regular cusps come in pairs**: if `-1 ∉ H`, then `c_reg` is even, since `2 D_1 - C_reg`
-is a canonical divisor, of degree `2 g - 2`. -/
+/-- *The regular cusps come in pairs*: if $`-1 \notin H`, then $`c_{\mathrm{reg}}` is even, since
+$`2 D_1 - C_{\mathrm{reg}}` is a canonical divisor, of degree $`2 g - 2`. -/
 theorem even_card_isRegular (hH : -1 ∉ H) :
     Even (Nat.card {C : (H.map sl2zToPSL2R).CuspOrbit //
       C.IsRegular (H.map (Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ)))}) := by
@@ -180,11 +192,12 @@ theorem even_card_isRegular (hH : -1 ∉ H) :
     add_zero] at hD
   linarith
 
-/-! ### The dimension formulas for odd `k ≥ 3` -/
+/-! ### The dimension formulas for odd $`k \ge 3` -/
 
-/-- **The degree bound for Riemann–Roch in odd weight `n ≥ 3`**: for `-1 ∉ H` and a divisor `D`
-of the degree in `Subgroup.exists_referenceDivisor`, `deg D - c_reg > 2 g - 2`, since twelve times
-the difference is `(n - 2) d + 4 ε₃ (3 ⌊n / 3⌋ - n + 2) + 6 c_irr`. -/
+/-- *The degree bound for Riemann–Roch in odd weight $`n \ge 3`*: for $`-1 \notin H` and a divisor
+{lean}`D` of the degree in {name}`Subgroup.exists_referenceDivisor`,
+$`\deg D - c_{\mathrm{reg}} > 2 g - 2`, since twelve times the difference is
+$`(n - 2) d + 4 \varepsilon_3 (3 \lfloor n / 3 \rfloor - n + 2) + 6 c_{\mathrm{irr}}`. -/
 private theorem two_mul_genus_sub_two_lt_degree_sub (hH : -1 ∉ H) {n : ℕ} (hn : 3 ≤ n)
     {D : WeilDivisor (H.map sl2zToPSL2R).CompactifiedQuotient}
     (hD : 2 * WeilDivisor.degree D =
@@ -210,12 +223,12 @@ private theorem two_mul_genus_sub_two_lt_degree_sub (hH : -1 ∉ H) {n : ℕ} (h
   have hng := congrArg ((n - 2 : ℤ) * ·) hg
   nlinarith
 
-/-- **The dimension of the modular forms of odd weight** (Diamond–Shurman, Theorem 3.6.1). For
-`-1 ∉ H` and odd `k ≥ 3`,
-`dim M_k(H) = (k - 1) (g - 1) + ⌊k / 3⌋ ε₃ + (k / 2) c_reg + ((k - 1) / 2) c_irr` in `ℚ`, where `g`
-is the genus of `X(H)`, `ε₃` counts its elliptic points of order `3`, and `c_reg` and `c_irr`
-count its regular and irregular cusps. The right side is a dimension, so a nonnegative integer;
-termwise, `c_reg` is even. -/
+/-- *The dimension of the modular forms of odd weight* (Diamond–Shurman, Theorem 3.6.1). For
+$`-1 \notin H` and odd $`k \ge 3`,
+$`\dim M_k(H) = (k - 1) (g - 1) + \lfloor k / 3 \rfloor \varepsilon_3 + (k / 2) c_{\mathrm{reg}} + ((k - 1) / 2) c_{\mathrm{irr}}`
+in $`\mathbb{Q}`, where $`g` is the genus of $`X(H)`, $`\varepsilon_3` counts its elliptic points of
+order $`3`, and $`c_{\mathrm{reg}}` and $`c_{\mathrm{irr}}` count its regular and irregular cusps.
+The right side is a dimension, so a nonnegative integer; termwise, $`c_{\mathrm{reg}}` is even. -/
 theorem finrank_modularForm_map_mapGL_of_odd (hH : -1 ∉ H) {k : ℤ} (hk : Odd k) (hk₃ : 3 ≤ k) :
     (Module.finrank ℂ (ModularForm H k) : ℚ) =
       (k - 1) * ((genus (H.map sl2zToPSL2R).CompactifiedQuotient : ℚ) - 1) +
@@ -242,12 +255,12 @@ theorem finrank_modularForm_map_mapGL_of_odd (hH : -1 ∉ H) {k : ℤ} (hk : Odd
   push_cast at hR hD' hc' ⊢
   linear_combination hR + (1 / 2 : ℚ) * hD' - ((n : ℚ) - 1) / 2 * hc'
 
-/-- **The dimension of the cusp forms of odd weight** (Diamond–Shurman, Theorem 3.6.1). For
-`-1 ∉ H` and odd `k ≥ 3`,
-`dim S_k(H) = (k - 1) (g - 1) + ⌊k / 3⌋ ε₃ + ((k - 2) / 2) c_reg + ((k - 1) / 2) c_irr` in `ℚ`,
-where `g` is the genus of `X(H)`, `ε₃` counts its elliptic points of order `3`, and `c_reg` and
-`c_irr` count its regular and irregular cusps. The right side is a dimension, so a nonnegative
-integer; termwise, `c_reg` is even. -/
+/-- *The dimension of the cusp forms of odd weight* (Diamond–Shurman, Theorem 3.6.1). For
+$`-1 \notin H` and odd $`k \ge 3`,
+$`\dim S_k(H) = (k - 1) (g - 1) + \lfloor k / 3 \rfloor \varepsilon_3 + ((k - 2) / 2) c_{\mathrm{reg}} + ((k - 1) / 2) c_{\mathrm{irr}}`
+in $`\mathbb{Q}`, where $`g` is the genus of $`X(H)`, $`\varepsilon_3` counts its elliptic points of
+order $`3`, and $`c_{\mathrm{reg}}` and $`c_{\mathrm{irr}}` count its regular and irregular cusps.
+The right side is a dimension, so a nonnegative integer; termwise, $`c_{\mathrm{reg}}` is even. -/
 theorem finrank_cuspForm_map_mapGL_of_odd (hH : -1 ∉ H) {k : ℤ} (hk : Odd k) (hk₃ : 3 ≤ k) :
     (Module.finrank ℂ (CuspForm H k) : ℚ) =
       (k - 1) * ((genus (H.map sl2zToPSL2R).CompactifiedQuotient : ℚ) - 1) +
@@ -281,8 +294,9 @@ theorem finrank_cuspForm_map_mapGL_of_odd (hH : -1 ∉ H) {k : ℤ} (hk : Odd k)
 
 /-! ### Weight one -/
 
-/-- The weight-one divisor, for `-1 ∉ H`: there is an integer `d = deg D_1` with
-`2 d - c_reg = 2 g - 2`, `dim S_1 - dim M_1 = d - c_reg + 1 - g` and `dim S_1 ≤ d - c_reg + 1`. -/
+/-- The weight-one divisor, for $`-1 \notin H`: there is an integer $`d = \deg D_1` with
+$`2 d - c_{\mathrm{reg}} = 2 g - 2`, $`\dim S_1 - \dim M_1 = d - c_{\mathrm{reg}} + 1 - g` and
+$`\dim S_1 \le d - c_{\mathrm{reg}} + 1`. -/
 private theorem exists_degree_weight_one (hH : -1 ∉ H) :
     ∃ d : ℤ, 2 * d - Nat.card {C : (H.map sl2zToPSL2R).CuspOrbit //
           C.IsRegular (H.map (Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ)))} =
@@ -311,8 +325,9 @@ private theorem exists_degree_weight_one (hH : -1 ∉ H) :
   rw [map_sub, hC] at hle
   exact ⟨WeilDivisor.degree D, hdeg, by rw [hS, hM]; exact hRR, by rw [hS]; exact hle⟩
 
-/-- **The exceptional relation in weight one** (Diamond–Shurman, Theorem 3.6.1): for `-1 ∉ H`,
-`dim M_1(H) - dim S_1(H) = c_reg / 2`, for the number `c_reg` of regular cusps of `X(H)`. -/
+/-- *The exceptional relation in weight one* (Diamond–Shurman, Theorem 3.6.1): for $`-1 \notin H`,
+$`\dim M_1(H) - \dim S_1(H) = c_{\mathrm{reg}} / 2`, for the number $`c_{\mathrm{reg}}` of regular
+cusps of $`X(H)`. -/
 theorem finrank_modularForm_map_mapGL_one_sub_finrank_cuspForm (hH : -1 ∉ H) :
     (Module.finrank ℂ (ModularForm H 1) : ℚ) - Module.finrank ℂ (CuspForm H 1) =
       Nat.card {C : (H.map sl2zToPSL2R).CuspOrbit //
@@ -323,9 +338,9 @@ theorem finrank_modularForm_map_mapGL_one_sub_finrank_cuspForm (hH : -1 ∉ H) :
   push_cast at h hd'
   linear_combination -h - hd' / 2
 
-/-- **No cusp forms of weight one with many regular cusps**: if `c_reg > 2 g - 2`, then
-`dim S_1(H) = 0`. For `-1 ∉ H`, `D_1 - C_reg` has negative degree; for `-1 ∈ H` every form of
-odd weight vanishes. -/
+/-- *No cusp forms of weight one with many regular cusps*: if $`c_{\mathrm{reg}} > 2 g - 2`, then
+$`\dim S_1(H) = 0`. For $`-1 \notin H`, $`D_1 - C_{\mathrm{reg}}` has negative degree; for
+$`-1 \in H` every form of odd weight vanishes. -/
 theorem finrank_cuspForm_map_mapGL_one_eq_zero
     (h : 2 * (genus (H.map sl2zToPSL2R).CompactifiedQuotient : ℤ) - 2 <
       Nat.card {C : (H.map sl2zToPSL2R).CuspOrbit //
@@ -337,8 +352,8 @@ theorem finrank_cuspForm_map_mapGL_one_eq_zero
   obtain ⟨d, hd, -, hle⟩ := H.exists_degree_weight_one hH
   omega
 
-/-- **The dimension of the modular forms of weight one with many regular cusps**: for `-1 ∉ H`,
-if `c_reg > 2 g - 2`, then `dim M_1(H) = c_reg / 2`. -/
+/-- *The dimension of the modular forms of weight one with many regular cusps*: for $`-1 \notin H`,
+if $`c_{\mathrm{reg}} > 2 g - 2`, then $`\dim M_1(H) = c_{\mathrm{reg}} / 2`. -/
 theorem finrank_modularForm_map_mapGL_one (hH : -1 ∉ H)
     (h : 2 * (genus (H.map sl2zToPSL2R).CompactifiedQuotient : ℤ) - 2 <
       Nat.card {C : (H.map sl2zToPSL2R).CuspOrbit //
@@ -349,9 +364,9 @@ theorem finrank_modularForm_map_mapGL_one (hH : -1 ∉ H)
   have h' := H.finrank_modularForm_map_mapGL_one_sub_finrank_cuspForm hH
   rwa [H.finrank_cuspForm_map_mapGL_one_eq_zero h, Nat.cast_zero, sub_zero] at h'
 
-/-- **The cusp forms of weight one have dimension at most the genus**: `dim S_1(H) ≤ g`. For
-`-1 ∉ H`, `D_1 - C_reg` has degree `g - 1 - c_reg / 2`; for `-1 ∈ H` every form of odd weight
-vanishes. -/
+/-- *The cusp forms of weight one have dimension at most the genus*: $`\dim S_1(H) \le g`. For
+$`-1 \notin H`, $`D_1 - C_{\mathrm{reg}}` has degree $`g - 1 - c_{\mathrm{reg}} / 2`; for
+$`-1 \in H` every form of odd weight vanishes. -/
 theorem finrank_cuspForm_map_mapGL_one_le :
     Module.finrank ℂ (CuspForm H 1) ≤ genus (H.map sl2zToPSL2R).CompactifiedQuotient := by
   by_cases hH : -1 ∈ H
@@ -361,8 +376,8 @@ theorem finrank_cuspForm_map_mapGL_one_le :
   obtain ⟨d, hd, -, hle⟩ := H.exists_degree_weight_one hH
   omega
 
-/-- **A bound for the modular forms of weight one**: `dim M_1(H) ≤ g + c_reg / 2`, which for
-`-1 ∈ H` holds as every form of odd weight vanishes. -/
+/-- *A bound for the modular forms of weight one*: $`\dim M_1(H) \le g + c_{\mathrm{reg}} / 2`,
+which for $`-1 \in H` holds as every form of odd weight vanishes. -/
 theorem finrank_modularForm_map_mapGL_one_le :
     (Module.finrank ℂ (ModularForm H 1) : ℚ) ≤
       genus (H.map sl2zToPSL2R).CompactifiedQuotient +

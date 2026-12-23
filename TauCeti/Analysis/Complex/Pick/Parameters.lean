@@ -12,48 +12,55 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Normed.Module.Convex
 import TauCeti.Analysis.Complex.Conformal.Moebius
 import TauCeti.Analysis.Complex.Schwarz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur parameters and Schur's uniqueness theorem
 
-The `n`-th Schur parameter `schurParam f n` of a function `f : ℂ → ℂ` is the value at `0` of the
-`n`-th iterate of the Schur step `schurStep`. The Schur parameters of a Schur function form a
-Schur sequence: either every parameter lies in the open unit disc, or the parameters before some
-index `N` lie in the open unit disc, the parameter at `N` has norm one, and every later parameter
-is `0`. Two Schur functions with the same Schur parameters agree on the open unit disc.
+The $`n`-th Schur parameter {forward_lean (ns := TauCeti.IsSchurFunction)}`schurParam f n` of a
+function $`f : \mathbb{C} \to \mathbb{C}` is the value at $`0` of the $`n`-th iterate of the Schur
+step {forward_lean (ns := TauCeti.IsSchurFunction)}`schurStep`. The Schur parameters of a Schur
+function form a Schur sequence: either every parameter lies in the open unit disc, or the parameters
+before some index $`N` lie in the open unit disc, the parameter at $`N` has norm one, and every
+later parameter is $`0`. Two Schur functions with the same Schur parameters agree on the open unit
+disc.
 
 ## Main definitions
 
-* `TauCeti.schurParam`: the `n`-th Schur parameter of a function.
-* `TauCeti.IsSchurSequence`: the sequences whose terms all lie in the open unit disc, or whose terms
-  before some index `N` lie in the open unit disc, whose term at `N` has norm one, and whose later
-  terms are `0`.
+* {forward}`TauCeti.schurParam`: the $`n`-th Schur parameter of a function.
+* {forward}`TauCeti.IsSchurSequence`: the sequences whose terms all lie in the open unit disc, or
+  whose terms before some index $`N` lie in the open unit disc, whose term at $`N` has norm one, and
+  whose later terms are $`0`.
 
 ## Main statements
 
-* `TauCeti.IsSchurFunction.isSchurSequence_schurParam`: the Schur parameters of a Schur function
-  form a Schur sequence.
-* `TauCeti.analyticOrderAt_schurUnstep_sub_schurUnstep`: for `‖γ‖ ≠ 1`, the inverse Schur step
-  at `γ` raises the order of vanishing at `0` of a difference by exactly one.
-* `TauCeti.IsSchurFunction.natCast_le_analyticOrderAt_sub_iff_schurParam_eq`: the first `n`
-  Schur parameters of two Schur functions agree exactly when their difference vanishes to order at
-  least `n` at `0`.
-* `TauCeti.IsSchurFunction.norm_sub_le_two_mul_pow_of_schurParam_eq`: if the first `n` Schur
-  parameters of two Schur functions agree, their difference is at most `2 * ‖z‖ ^ n` on the disc.
-* `TauCeti.IsSchurFunction.eqOn_of_schurParam_eq`: Schur's uniqueness theorem, two Schur functions
-  with the same Schur parameters agree on the open unit disc.
+* {forward}`TauCeti.IsSchurFunction.isSchurSequence_schurParam`: the Schur parameters of a Schur
+  function form a Schur sequence.
+* {forward}`TauCeti.analyticOrderAt_schurUnstep_sub_schurUnstep`: for $`\|\gamma\| \ne 1`, the
+  inverse Schur step at $`\gamma` raises the order of vanishing at $`0` of a difference by exactly
+  one.
+* {forward}`TauCeti.IsSchurFunction.natCast_le_analyticOrderAt_sub_iff_schurParam_eq`: the first
+  $`n` Schur parameters of two Schur functions agree exactly when their difference vanishes to order
+  at least $`n` at $`0`.
+* {forward}`TauCeti.IsSchurFunction.norm_sub_le_two_mul_pow_of_schurParam_eq`: if the first $`n`
+  Schur parameters of two Schur functions agree, their difference is at most $`2 \cdot \|z\|^n` on
+  the disc.
+* {forward}`TauCeti.IsSchurFunction.eqOn_of_schurParam_eq`: Schur's uniqueness theorem, two Schur
+  functions with the same Schur parameters agree on the open unit disc.
 
 ## Implementation notes
 
-The uniqueness proof does not use the coefficient formula of Simon, (3.6). Write `f` and `g` as
-inverse Schur steps of their Schur steps; their difference is `z` times an analytic function times
-the difference of the Schur steps. So the order of vanishing of `f - g` at `0` grows by one with
-each Schur parameter that agrees. If all parameters agree, the order is infinite, and `f = g` on
+The uniqueness proof does not use the coefficient formula of Simon, (3.6). Write $`f` and $`g` as
+inverse Schur steps of their Schur steps; their difference is $`z` times an analytic function times
+the difference of the Schur steps. So the order of vanishing of $`f - g` at $`0` grows by one with
+each Schur parameter that agrees. If all parameters agree, the order is infinite, and $`f = g` on
 the disc by the identity theorem.
 
 ## References
 
-* B. Simon, *OPUC on one foot*, arXiv:math/0502485, version 1 (February 2005), published in
+* B. Simon, _OPUC on one foot_, arXiv:math/0502485, version 1 (February 2005), published in
   Bull. Amer. Math. Soc. 42 (2005): the Schur parameters (3.2), p. 7, the set of Schur sequences,
   p. 6, and the uniqueness part of Lemma 3.2, p. 8.
 -/
@@ -66,27 +73,28 @@ namespace TauCeti
 
 /-! ### Schur parameters -/
 
-/-- The `n`-th Schur parameter `γₙ(f)` of `f`: the value at `0` of the `n`-th iterate of the Schur
-step (Simon, *OPUC on one foot*, (3.2)). -/
+/-- The {lean}`n`-th Schur parameter $`\gamma_n(f)` of {lean}`f`: the value at $`0` of the
+{lean}`n`-th iterate of the Schur step (Simon, _OPUC on one foot_, (3.2)). -/
 noncomputable def schurParam (f : ℂ → ℂ) (n : ℕ) : ℂ :=
   (schurStep^[n] f) 0
 
-/-- The `n`-th Schur parameter is the value at `0` of the `n`-th iterate of the Schur step. -/
+/-- The {lean}`n`-th Schur parameter is the value at $`0` of the {lean}`n`-th iterate of the Schur
+step. -/
 theorem schurParam_apply (f : ℂ → ℂ) (n : ℕ) : schurParam f n = (schurStep^[n] f) 0 := by
   rw [schurParam]
 
-/-- The Schur parameter of index `0` is the value at `0`. -/
+/-- The Schur parameter of index $`0` is the value at $`0`. -/
 @[simp]
 theorem schurParam_zero (f : ℂ → ℂ) : schurParam f 0 = f 0 := by
   rw [schurParam_apply, Function.iterate_zero_apply]
 
-/-- The Schur parameter of index `n + 1` of `f` is the Schur parameter of index `n` of the Schur
-step of `f`. -/
+/-- The Schur parameter of index $`n + 1` of {lean}`f` is the Schur parameter of index {lean}`n` of
+the Schur step of {lean}`f`. -/
 theorem schurParam_succ (f : ℂ → ℂ) (n : ℕ) :
     schurParam f (n + 1) = schurParam (schurStep f) n := by
   rw [schurParam_apply, schurParam_apply, Function.iterate_succ_apply]
 
-/-- Two functions that agree near `0` have the same Schur parameters. -/
+/-- Two functions that agree near $`0` have the same Schur parameters. -/
 theorem schurParam_congr {f g : ℂ → ℂ} (h : f =ᶠ[𝓝 0] g) : schurParam f = schurParam g := by
   ext n
   induction n generalizing f g with
@@ -99,15 +107,16 @@ theorem schurParam_congr {f g : ℂ → ℂ} (h : f =ᶠ[𝓝 0] g) : schurParam
     · rw [schurStep_apply_zero, schurStep_apply_zero, h.deriv_eq, hz]
     · simp only [schurStep_apply_of_ne hne, hz, h.eq_of_nhds]
 
-/-- For `‖γ‖ < 1` and a function `g` that is continuous at `0`, the Schur parameter of index
-`n + 1` of `schurUnstep γ g` is the Schur parameter of index `n` of `g`. -/
+/-- For $`\|\gamma\| < 1` and a function {lean}`g` that is continuous at $`0`, the Schur parameter
+of index $`n + 1` of {lean}`schurUnstep γ g` is the Schur parameter of index {lean}`n` of {lean}`g`.
+-/
 theorem schurParam_schurUnstep_succ {γ : ℂ} (hγ : ‖γ‖ < 1) {g : ℂ → ℂ} (hg₀ : ContinuousAt g 0)
     (n : ℕ) : schurParam (schurUnstep γ g) (n + 1) = schurParam g n := by
   rw [schurParam_succ]
   exact congrFun (schurParam_congr (eventuallyEq_schurStep_schurUnstep hγ hg₀)) n
 
-/-- If `g 0 = 0` and near `0` every value of `g` is `0` or has norm at least one, then the Schur
-step of `g` has the same two properties. -/
+/-- If {lean}`g 0 = 0` and near $`0` every value of {lean}`g` is $`0` or has norm at least one, then
+the Schur step of {lean}`g` has the same two properties. -/
 private theorem schurStep_apply_zero_eq_zero_and_eventually {g : ℂ → ℂ} (h₀ : g 0 = 0)
     (hg : ∀ᶠ z in 𝓝 0, g z = 0 ∨ 1 ≤ ‖g z‖) :
     schurStep g 0 = 0 ∧ ∀ᶠ z in 𝓝 0, schurStep g z = 0 ∨ 1 ≤ ‖schurStep g z‖ := by
@@ -133,8 +142,8 @@ private theorem schurStep_apply_zero_eq_zero_and_eventually {g : ℂ → ℂ} (h
       exact Or.inr ((one_le_div (norm_pos_iff.mpr hne)).mpr (hz1.le.trans hz) |>.trans_eq
         (norm_div _ _).symm)
 
-/-- If `‖f 0‖ = 1`, then the Schur step of `f` vanishes at `0`, and near `0` each of its values is
-`0` or has norm at least one: off `0` it is `0` or `-f 0 / z`. -/
+/-- If {lean}`‖f 0‖ = 1`, then the Schur step of {lean}`f` vanishes at $`0`, and near $`0` each of
+its values is $`0` or has norm at least one: off $`0` it is $`0` or $`-f(0) / z`. -/
 private theorem schurStep_apply_zero_eq_zero_and_eventually_of_norm_eq_one {f : ℂ → ℂ}
     (h : ‖f 0‖ = 1) :
     schurStep f 0 = 0 ∧ ∀ᶠ z in 𝓝 0, schurStep f z = 0 ∨ 1 ≤ ‖schurStep f z‖ := by
@@ -156,8 +165,8 @@ private theorem schurStep_apply_zero_eq_zero_and_eventually_of_norm_eq_one {f : 
       rw [mem_ball_zero_iff] at hz1
       exact Or.inr (by rw [norm_div, hnum]; exact (one_le_div (norm_pos_iff.mpr hne)).mpr hz1.le)
 
-/-- If `g 0 = 0` and near `0` every value of `g` is `0` or has norm at least one, then every Schur
-parameter of `g` is `0`. -/
+/-- If {lean}`g 0 = 0` and near $`0` every value of {lean}`g` is $`0` or has norm at least one, then
+every Schur parameter of {lean}`g` is $`0`. -/
 private theorem schurParam_eq_zero_of_eventually {g : ℂ → ℂ} (h₀ : g 0 = 0)
     (hg : ∀ᶠ z in 𝓝 0, g z = 0 ∨ 1 ≤ ‖g z‖) (n : ℕ) : schurParam g n = 0 := by
   induction n generalizing g with
@@ -167,9 +176,9 @@ private theorem schurParam_eq_zero_of_eventually {g : ℂ → ℂ} (h₀ : g 0 =
     rw [schurParam_succ]
     exact ih h₁ hg₁
 
-/-- After a Schur parameter of norm one, every later Schur parameter is `0`. This holds for every
-function `f`, through the conventions `x / 0 = 0` and `deriv g 0 = 0` for a function `g` that is
-not differentiable at `0`. -/
+/-- After a Schur parameter of norm one, every later Schur parameter is $`0`. This holds for every
+function {lean}`f`, through the conventions $`x / 0 = 0` and $`\operatorname{deriv}(g, 0) = 0` for a
+function $`g` that is not differentiable at $`0`. -/
 theorem schurParam_eq_zero_of_lt {f : ℂ → ℂ} {N n : ℕ} (hN : ‖schurParam f N‖ = 1) (hn : N < n) :
     schurParam f n = 0 := by
   induction N generalizing f n with
@@ -192,9 +201,9 @@ theorem IsSchurFunction.norm_schurParam_le_one {f : ℂ → ℂ} (hf : IsSchurFu
 
 /-! ### Schur sequences -/
 
-/-- A sequence `γ` is a Schur sequence if either every term lies in the open unit disc, or the
-terms before some index `N` lie in the open unit disc, the term at `N` has norm one, and every
-later term is `0` (Simon, *OPUC on one foot*, p. 6). -/
+/-- A sequence {lean}`γ` is a Schur sequence if either every term lies in the open unit disc, or the
+terms before some index $`N` lie in the open unit disc, the term at $`N` has norm one, and every
+later term is $`0` (Simon, _OPUC on one foot_, p. 6). -/
 def IsSchurSequence (γ : ℕ → ℂ) : Prop :=
   (∀ n, ‖γ n‖ < 1) ∨ ∃ N, (∀ n < N, ‖γ n‖ < 1) ∧ ‖γ N‖ = 1 ∧ ∀ n, N < n → γ n = 0
 
@@ -205,7 +214,7 @@ theorem isSchurSequence_iff {γ : ℕ → ℂ} :
   rw [IsSchurSequence]
 
 /-- The Schur parameters of a Schur function form a Schur sequence
-(Simon, *OPUC on one foot*, (3.2)). -/
+(Simon, _OPUC on one foot_, (3.2)). -/
 theorem IsSchurFunction.isSchurSequence_schurParam {f : ℂ → ℂ} (hf : IsSchurFunction f) :
     IsSchurSequence (schurParam f) := by
   classical
@@ -219,8 +228,9 @@ theorem IsSchurFunction.isSchurSequence_schurParam {f : ℂ → ℂ} (hf : IsSch
 
 /-! ### Uniqueness -/
 
-/-- Near `0`, the difference of the inverse Schur steps at `γ` of two functions analytic at `0` is
-`z` times an analytic factor with value `1 - conj γ * γ` at `0`, times their difference. -/
+/-- Near $`0`, the difference of the inverse Schur steps at {lean}`γ` of two functions analytic at
+$`0` is $`z` times an analytic factor with value $`1 - \operatorname{conj}(\gamma) \cdot \gamma` at
+$`0`, times their difference. -/
 private theorem exists_schurUnstep_sub_schurUnstep_eventuallyEq (γ : ℂ) {f g : ℂ → ℂ}
     (hf : AnalyticAt ℂ f 0) (hg : AnalyticAt ℂ g 0) :
     ∃ a : ℂ → ℂ, AnalyticAt ℂ a 0 ∧ a 0 = 1 - (starRingEnd ℂ) γ * γ ∧
@@ -239,8 +249,8 @@ private theorem exists_schurUnstep_sub_schurUnstep_eventuallyEq (γ : ℂ) {f g 
   simp only [D]
   ring
 
-/-- If `f` and `g` are analytic at `0`, then the difference of their inverse Schur steps at `γ`
-vanishes at `0` to an order at least one more than the order of `f - g`. -/
+/-- If {lean}`f` and {lean}`g` are analytic at $`0`, then the difference of their inverse Schur
+steps at {lean}`γ` vanishes at $`0` to an order at least one more than the order of $`f - g`. -/
 theorem analyticOrderAt_sub_add_one_le_analyticOrderAt_schurUnstep_sub_schurUnstep (γ : ℂ)
     {f g : ℂ → ℂ} (hf : AnalyticAt ℂ f 0) (hg : AnalyticAt ℂ g 0) :
     analyticOrderAt (f - g) 0 + 1 ≤
@@ -250,8 +260,8 @@ theorem analyticOrderAt_sub_add_one_le_analyticOrderAt_schurUnstep_sub_schurUnst
     analyticOrderAt_mul ha (hf.sub hg), analyticOrderAt_id, add_comm 1]
   exact add_le_add le_add_self le_rfl
 
-/-- For `‖γ‖ ≠ 1` and `f`, `g` analytic at `0`, the difference of the inverse Schur steps at `γ`
-vanishes at `0` to order exactly one more than `f - g`. -/
+/-- For $`\|\gamma\| \ne 1` and {lean}`f`, {lean}`g` analytic at $`0`, the difference of the inverse
+Schur steps at {lean}`γ` vanishes at $`0` to order exactly one more than $`f - g`. -/
 theorem analyticOrderAt_schurUnstep_sub_schurUnstep {γ : ℂ} (hγ : ‖γ‖ ≠ 1) {f g : ℂ → ℂ}
     (hf : AnalyticAt ℂ f 0) (hg : AnalyticAt ℂ g 0) :
     analyticOrderAt (schurUnstep γ f - schurUnstep γ g) 0 = analyticOrderAt (f - g) 0 + 1 := by
@@ -263,8 +273,8 @@ theorem analyticOrderAt_schurUnstep_sub_schurUnstep {γ : ℂ} (hγ : ‖γ‖ �
     analyticOrderAt_mul ha (hf.sub hg), ha.analyticOrderAt_eq_zero.mpr ha₀', zero_add,
     analyticOrderAt_id, add_comm]
 
-/-- Near `0`, the difference of two Schur functions with the same value `f 0` in the open unit
-disc is the difference of the inverse Schur steps at `f 0` of their Schur steps. -/
+/-- Near $`0`, the difference of two Schur functions with the same value {lean}`f 0` in the open
+unit disc is the difference of the inverse Schur steps at {lean}`f 0` of their Schur steps. -/
 private theorem IsSchurFunction.sub_eventuallyEq_schurUnstep_sub_schurUnstep {f g : ℂ → ℂ}
     (hf : IsSchurFunction f) (hg : IsSchurFunction g) (h₀ : f 0 = g 0) (hγ : ‖f 0‖ < 1) :
     f - g =ᶠ[𝓝 0]
@@ -275,8 +285,8 @@ private theorem IsSchurFunction.sub_eventuallyEq_schurUnstep_sub_schurUnstep {f 
   rw [← h₀] at hgz
   rw [Pi.sub_apply, Pi.sub_apply, eqOn_schurUnstep_schurStep hf.mapsTo hγ hz, hgz]
 
-/-- If the first `n` Schur parameters of two Schur functions agree, then their difference
-vanishes to order at least `n` at `0`. -/
+/-- If the first {lean}`n` Schur parameters of two Schur functions agree, then their difference
+vanishes to order at least {lean}`n` at $`0`. -/
 theorem IsSchurFunction.natCast_le_analyticOrderAt_sub_of_schurParam_eq {f g : ℂ → ℂ}
     (hf : IsSchurFunction f) (hg : IsSchurFunction g) {n : ℕ}
     (h : ∀ k < n, schurParam f k = schurParam g k) :
@@ -302,8 +312,8 @@ theorem IsSchurFunction.natCast_le_analyticOrderAt_sub_of_schurParam_eq {f g : �
       rw [analyticOrderAt_congr hev, analyticOrderAt_zero]
       exact le_top
 
-/-- If the difference of two Schur functions vanishes to order at least `n` at `0`, then their
-first `n` Schur parameters agree. -/
+/-- If the difference of two Schur functions vanishes to order at least {lean}`n` at $`0`, then
+their first {lean}`n` Schur parameters agree. -/
 theorem IsSchurFunction.schurParam_eq_of_natCast_le_analyticOrderAt_sub {f g : ℂ → ℂ}
     (hf : IsSchurFunction f) (hg : IsSchurFunction g) {n : ℕ}
     (h : (n : ℕ∞) ≤ analyticOrderAt (f - g) 0) {k : ℕ} (hk : k < n) :
@@ -332,16 +342,16 @@ theorem IsSchurFunction.schurParam_eq_of_natCast_le_analyticOrderAt_sub {f g : �
           Function.const_apply, h₀]
       rw [schurParam_congr hev]
 
-/-- The first `n` Schur parameters of two Schur functions agree exactly when their difference
-vanishes to order at least `n` at `0`. -/
+/-- The first {lean}`n` Schur parameters of two Schur functions agree exactly when their difference
+vanishes to order at least {lean}`n` at $`0`. -/
 theorem IsSchurFunction.natCast_le_analyticOrderAt_sub_iff_schurParam_eq {f g : ℂ → ℂ}
     (hf : IsSchurFunction f) (hg : IsSchurFunction g) {n : ℕ} :
     (n : ℕ∞) ≤ analyticOrderAt (f - g) 0 ↔ ∀ k < n, schurParam f k = schurParam g k :=
   ⟨fun h _ hk ↦ hf.schurParam_eq_of_natCast_le_analyticOrderAt_sub hg h hk,
     hf.natCast_le_analyticOrderAt_sub_of_schurParam_eq hg⟩
 
-/-- If the first `n` Schur parameters of two Schur functions agree, then their difference is at
-most `2 * ‖z‖ ^ n` at each point `z` of the open unit disc. -/
+/-- If the first {lean}`n` Schur parameters of two Schur functions agree, then their difference is
+at most $`2 \cdot \|z\|^n` at each point {lean}`z` of the open unit disc. -/
 theorem IsSchurFunction.norm_sub_le_two_mul_pow_of_schurParam_eq {f g : ℂ → ℂ}
     (hf : IsSchurFunction f) (hg : IsSchurFunction g) {n : ℕ}
     (h : ∀ k < n, schurParam f k = schurParam g k) {z : ℂ} (hz : z ∈ ball (0 : ℂ) 1) :
@@ -353,7 +363,7 @@ theorem IsSchurFunction.norm_sub_le_two_mul_pow_of_schurParam_eq {f g : ℂ → 
     (hf.natCast_le_analyticOrderAt_sub_of_schurParam_eq hg h) hz
 
 /-- Schur's uniqueness theorem: two Schur functions with the same Schur parameters agree on the
-open unit disc (Simon, *OPUC on one foot*, Lemma 3.2). -/
+open unit disc (Simon, _OPUC on one foot_, Lemma 3.2). -/
 theorem IsSchurFunction.eqOn_of_schurParam_eq {f g : ℂ → ℂ} (hf : IsSchurFunction f)
     (hg : IsSchurFunction g) (h : schurParam f = schurParam g) : EqOn f g (ball 0 1) := by
   have htop : analyticOrderAt (f - g) 0 = ⊤ := ENat.eq_top_iff_forall_ge.mpr fun n ↦

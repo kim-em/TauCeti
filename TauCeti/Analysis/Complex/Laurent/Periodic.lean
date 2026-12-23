@@ -11,15 +11,21 @@ public import TauCeti.Analysis.Complex.Laurent.Series
 import TauCeti.Analysis.Complex.Laurent.Expansion
 import TauCeti.Analysis.Complex.Periodic.Basic
 import TauCeti.Analysis.Complex.PowerSeries.FourierCoeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Circle Laurent coefficients and expansions of periodic cusp functions
 
-For an `h`-periodic function `f : ℂ → ℂ` (`0 < h`), the unit-circle Laurent coefficients of its
-cusp function `Function.Periodic.cuspFunction h f` equal the interval Fourier coefficients
-`fourierCoeffOn` of `t ↦ f t` on `[0, h]` (`circleLaurentCoeff_cuspFunction_eq_fourierCoeffOn`).
-When `f` is entire, `cuspFunction h f` admits a convergent Laurent series on `ℂ \ {0}` with
-coefficients `fourierCoeffOn hh (fun t : ℝ => f t)` (`hasLaurentSeriesOnAnnulus_cuspFunction`).
+For an $`h`-periodic function $`f : \mathbb{C} \to \mathbb{C}` ($`0 < h`), the unit-circle Laurent
+coefficients of its cusp function {forward_lean}`Function.Periodic.cuspFunction h f` equal the
+interval Fourier coefficients {name}`AddCircle.fourierCoeffOn` of $`t \mapsto f t` on $`[0, h]`
+({forward (full := TauCeti.circleLaurentCoeff_cuspFunction_eq_fourierCoeffOn)}`circleLaurentCoeff_cuspFunction_eq_fourierCoeffOn`).
+When $`f` is entire, $`\operatorname{cuspFunction}(h, f)` admits a convergent Laurent series on
+$`\mathbb{C} \setminus \{0\}` with coefficients the interval Fourier coefficients
+{name}`AddCircle.fourierCoeffOn` of $`t \mapsto f(t)` on $`[0, h]`
+({forward (full := TauCeti.hasLaurentSeriesOnAnnulus_cuspFunction)}`hasLaurentSeriesOnAnnulus_cuspFunction`).
 -/
 
 public section
@@ -29,9 +35,11 @@ open scoped Real ENNReal
 
 namespace TauCeti
 
-/-- For any `h`-periodic function `f : ℂ → ℂ` (`0 < h`), the `m`-th circle Laurent coefficient of
-its cusp function `Function.Periodic.cuspFunction h f` on the unit circle equals the `m`-th
-Fourier coefficient `fourierCoeffOn` of the real restriction `t ↦ f t` on `[0, h]`. -/
+/-- For any {lean}`h`-periodic function $`f : \mathbb{C} \to \mathbb{C}` ($`0 < h`), the
+{lean}`m`-th circle Laurent coefficient of its cusp function
+{lean}`Function.Periodic.cuspFunction h f` on the unit circle equals the {lean}`m`-th Fourier
+coefficient {name}`AddCircle.fourierCoeffOn` of the real restriction $`t \mapsto f t`
+on $`[0, h]`. -/
 theorem circleLaurentCoeff_cuspFunction_eq_fourierCoeffOn {h : ℝ} (hh : 0 < h)
     {f : ℂ → ℂ} (hf : Function.Periodic f h) (m : ℤ) :
     circleLaurentCoeff (Function.Periodic.cuspFunction h f) 0 1 m =
@@ -64,10 +72,10 @@ theorem circleLaurentCoeff_cuspFunction_eq_fourierCoeffOn {h : ℝ} (hh : 0 < h)
   rw [hcmap, Function.Periodic.eq_cuspFunction hh.ne' hf, Periodic.qParam_zpow]
   simp only [AddCircle.fourier_coe_apply, smul_eq_mul]
 
-/-- For an entire `h`-periodic function `f : ℂ → ℂ` (`0 < h`), its cusp function
-`Function.Periodic.cuspFunction h f` expands on the punctured plane `ℂ \ {0}` in a convergent
-Laurent series whose coefficients are the interval Fourier coefficients
-`fourierCoeffOn hh (fun t : ℝ => f t)`. -/
+/-- For an entire {lean}`h`-periodic function $`f : \mathbb{C} \to \mathbb{C}` ($`0 < h`), its cusp
+function {lean}`Function.Periodic.cuspFunction h f` expands on the punctured plane
+$`\mathbb{C} \setminus \{0\}` in a convergent Laurent series whose coefficients are the interval
+Fourier coefficients {lean}`AddCircle.fourierCoeffOn hh (fun t : ℝ => f t)`. -/
 theorem hasLaurentSeriesOnAnnulus_cuspFunction {h : ℝ} (hh : 0 < h) {f : ℂ → ℂ}
     (hd : Differentiable ℂ f) (hf : Function.Periodic f h) :
     HasLaurentSeriesOnAnnulus (Function.Periodic.cuspFunction h f)

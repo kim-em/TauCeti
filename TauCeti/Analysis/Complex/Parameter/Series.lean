@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 
+set_option doc.verso true
+
 /-!
 # Uniform Cauchy expansions with parameters
 
@@ -18,12 +20,12 @@ compact parameter set automatically satisfies the boundedness hypothesis.
 
 For a jointly analytic family, the scalar-variable coefficients are analytic functions of the
 parameter. On compact parameter sets the resulting series converges uniformly to the original
-family on smaller discs. These results use Mathlib's `cauchyPowerSeries` and its pointwise
+family on smaller discs. These results use Mathlib's {name}`cauchyPowerSeries` and its pointwise
 Cauchy integral expansion; no new power-series representation is introduced.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, §2.2.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, §2.2.
 -/
 
 public section

@@ -8,51 +8,59 @@ module
 public import TauCeti.Analysis.Complex.Fuchsian.Cusp.Automorphy.Basic
 import TauCeti.NumberTheory.ModularForms.Basic
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local sections of the automorphy sheaf at a cusp from functions of the cusp coordinate
 
-Let `D` be a normalized cusp datum of `Γ ≤ PSL(2, ℝ)`, and let `s, g ∈ SL(2, ℝ)` lift its scaling
-and generator, with `ε ^ k = (-1) ^ r` for the sign `ε` of `s * g * s⁻¹`. The file
-`TauCeti.Analysis.Complex.Fuchsian.Cusp.Automorphy.Basic` writes every local section `f` of the
-weight-`k` automorphy sheaf on a horodisc as the frame
-`TauCeti.Subgroup.CuspDatum.automorphyFrame D s k r` times a function of the cusp coordinate `q`,
-its coefficient `TauCeti.Subgroup.CuspDatum.automorphyDescent D s k r f`. This file proves the
-converse direction of this local trivialization: the frame times a function `G` of `q`,
-`TauCeti.Subgroup.CuspDatum.automorphySection D s k r G`, is a local section when `G` is
-holomorphic on the disc of cusp-coordinate values of the horodisc, including at the cusp `q = 0`.
-So the local sections at a regular or irregular cusp are exactly the frame times the functions of
-the cusp coordinate that are holomorphic on that disc, in the width parameter and with the errata
-order convention built into the frame:
-this is the local description at the cusp of the invertible sheaf on the compact quotient that the
-weight-`k` transformation data induces (Diamond–Shurman §§3.5–3.6).
+Let $`D` be a normalized cusp datum of $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})`, and let
+$`s, g \in \operatorname{SL}(2, \mathbb{R})` lift its scaling and generator, with
+$`\varepsilon^k = (-1)^r` for the sign $`\varepsilon` of $`s \cdot g \cdot s^{-1}`. The file
+{module}`TauCeti.Analysis.Complex.Fuchsian.Cusp.Automorphy.Basic` writes every local section $`f` of
+the weight-$`k` automorphy sheaf on a horodisc as the frame
+{forward_lean}`TauCeti.Subgroup.CuspDatum.automorphyFrame D s k r` times a function of the cusp
+coordinate $`q`, its coefficient
+{forward_lean}`TauCeti.Subgroup.CuspDatum.automorphyDescent D s k r f`. This file proves the
+converse direction of this local trivialization: the frame times a function $`G` of $`q`,
+{forward_lean}`TauCeti.Subgroup.CuspDatum.automorphySection D s k r G`, is a local section when $`G`
+is holomorphic on the disc of cusp-coordinate values of the horodisc, including at the cusp
+$`q = 0`. So the local sections at a regular or irregular cusp are exactly the frame times the
+functions of the cusp coordinate that are holomorphic on that disc, in the width parameter and with
+the errata order convention built into the frame: this is the local description at the cusp of the
+invertible sheaf on the compact quotient that the weight-$`k` transformation data induces
+(Diamond–Shurman §§3.5–3.6).
 
 * In a product of frames or sections, each pair of factors of the width parameter
-  `sqrtCoordinate` contributes one power of the cusp coordinate to the coefficient
-  (`automorphyFrame_mul_automorphyFrame`, `automorphySection_mul_automorphySection`).
-  For exponents `r, t` and coefficients `F, G` analytic at zero, the product coefficient
-  thus has order `⌊(r + t) / 2⌋ + ord F + ord G` at zero
-  (`TauCeti.analyticOrderAt_sub_pow_smul` and `analyticOrderAt_mul`).
-* The section is additive and `ℂ`-linear in `G`
-  (`TauCeti.Subgroup.CuspDatum.automorphySection_add`,
-  `TauCeti.Subgroup.CuspDatum.automorphySection_const_smul`).
-* If `G` is holomorphic on the disc of cusp-coordinate values of the horodisc of height `A`, the
+  {forward_lean (ns := TauCeti.Subgroup.CuspDatum)}`sqrtCoordinate` contributes one power of the
+  cusp coordinate to the coefficient
+  ({forward (full := TauCeti.Subgroup.CuspDatum.automorphyFrame_mul_automorphyFrame)}`automorphyFrame_mul_automorphyFrame`,
+  {forward (full := TauCeti.Subgroup.CuspDatum.automorphySection_mul_automorphySection)}`automorphySection_mul_automorphySection`).
+  For exponents $`r, t` and coefficients $`F, G` analytic at zero, the product coefficient thus has
+  order $`\lfloor(r + t) / 2\rfloor + \operatorname{ord} F + \operatorname{ord} G` at zero
+  ({name}`TauCeti.analyticOrderAt_sub_pow_smul` and {name}`analyticOrderAt_mul`).
+* The section is additive and $`\mathbb{C}`-linear in $`G`
+  ({forward}`TauCeti.Subgroup.CuspDatum.automorphySection_add`,
+  {forward}`TauCeti.Subgroup.CuspDatum.automorphySection_const_smul`).
+* If $`G` is holomorphic on the disc of cusp-coordinate values of the horodisc of height $`A`, the
   section is holomorphic on that horodisc
-  (`TauCeti.Subgroup.CuspDatum.mdifferentiableOn_automorphySection`).
-* It satisfies the weight-`k` transformation law for `g` on all of `ℍ`
-  (`TauCeti.Subgroup.CuspDatum.automorphySection_smul`).
-* When `G` is continuous at the cusp, after slashing by `s⁻¹` it tends to `0 ^ r * G 0` at `i∞`,
-  so it is bounded at the cusp, and vanishes there exactly when `r > 0` or `G 0 = 0`
-  (`TauCeti.Subgroup.CuspDatum.tendsto_slash_automorphySection`,
-  `TauCeti.Subgroup.CuspDatum.isBoundedAtImInfty_slash_automorphySection`).
-* Its coefficient is `G`, including at the cusp
-  (`TauCeti.Subgroup.CuspDatum.eqOn_automorphyDescent_automorphySection`). Conversely, every local
-  section is the section of its coefficient: unfolding `automorphySection`, this is
-  `TauCeti.Subgroup.CuspDatum.automorphyFrame_mul_automorphyDescent`.
+  ({forward}`TauCeti.Subgroup.CuspDatum.mdifferentiableOn_automorphySection`).
+* It satisfies the weight-$`k` transformation law for $`g` on all of $`\mathbb{H}`
+  ({forward}`TauCeti.Subgroup.CuspDatum.automorphySection_smul`).
+* When $`G` is continuous at the cusp, after slashing by $`s^{-1}` it tends to $`0^r \cdot G(0)` at
+  $`i\infty`, so it is bounded at the cusp, and vanishes there exactly when $`r > 0` or $`G(0) = 0`
+  ({forward}`TauCeti.Subgroup.CuspDatum.tendsto_slash_automorphySection`,
+  {forward}`TauCeti.Subgroup.CuspDatum.isBoundedAtImInfty_slash_automorphySection`).
+* Its coefficient is $`G`, including at the cusp
+  ({forward}`TauCeti.Subgroup.CuspDatum.eqOn_automorphyDescent_automorphySection`). Conversely,
+  every local section is the section of its coefficient: unfolding
+  {forward (full := TauCeti.Subgroup.CuspDatum.automorphySection)}`automorphySection`, this is
+  {name}`TauCeti.Subgroup.CuspDatum.automorphyFrame_mul_automorphyDescent`.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, §§2.4, 3.5–3.6, with the corrected irregular-cusp order
   convention of the errata to pp. 74–75.
 -/
@@ -69,9 +77,9 @@ namespace TauCeti.Subgroup.CuspDatum
 
 variable {Γ : Subgroup PSL(2, ℝ)} (D : Γ.CuspDatum)
 
-/-- **The local section of the weight-`k` automorphy sheaf at the cusp of `D` with coefficient
-`G`**: the frame `TauCeti.Subgroup.CuspDatum.automorphyFrame D s k r` times `G` of the cusp
-coordinate. -/
+/-- *The local section of the weight-{lean}`k` automorphy sheaf at the cusp of {lean}`D` with
+coefficient {lean}`G`*: the frame {lean}`TauCeti.Subgroup.CuspDatum.automorphyFrame D s k r` times
+{lean}`G` of the cusp coordinate. -/
 def automorphySection (s : SL(2, ℝ)) (k : ℤ) (r : ℕ) (G : ℂ → ℂ) (τ : ℍ) : ℂ :=
   automorphyFrame D s k r τ * G (coordinate D τ)
 
@@ -100,8 +108,8 @@ theorem automorphySection_const_smul (s : SL(2, ℝ)) (k : ℤ) (r : ℕ) (c : �
   simp only [automorphySection_def, Pi.smul_apply, smul_eq_mul]
   ring
 
-/-- Since the width parameter `sqrtCoordinate` squares to the cusp coordinate
-`coordinate`, each pair of powers contributes one power of the cusp coordinate. -/
+/-- Since the width parameter {name}`sqrtCoordinate` squares to the cusp coordinate
+{name}`coordinate`, each pair of powers contributes one power of the cusp coordinate. -/
 theorem automorphyFrame_mul_automorphyFrame (s : SL(2, ℝ)) (k l : ℤ) (r t : ℕ) (τ : ℍ) :
     automorphyFrame D s k r τ * automorphyFrame D s l t τ =
       automorphyFrame D s (k + l) ((r + t) % 2) τ * coordinate D τ ^ ((r + t) / 2) := by
@@ -112,7 +120,7 @@ theorem automorphyFrame_mul_automorphyFrame (s : SL(2, ℝ)) (k l : ℤ) (r t : 
   rw [mul_mul_mul_comm, ← pow_add, hq, ← mul_assoc]
 
 /-- Multiplying local sections in reduced frames transfers a power of the cusp coordinate
-to the coefficient. In particular two exponents equal to one give a factor of `id`. -/
+to the coefficient. In particular two exponents equal to one give a factor of {name}`id`. -/
 theorem automorphySection_mul_automorphySection (s : SL(2, ℝ)) (k l : ℤ) (r t : ℕ)
     (F G : ℂ → ℂ) (τ : ℍ) :
     automorphySection D s k r F τ * automorphySection D s l t G τ =
@@ -122,8 +130,9 @@ theorem automorphySection_mul_automorphySection (s : SL(2, ℝ)) (k l : ℤ) (r 
 
 variable {D} {s g : SL(2, ℝ)} {k : ℤ} {r : ℕ} {A : ℝ} {G : ℂ → ℂ}
 
-/-- **The local section with a holomorphic coefficient is holomorphic** on the horodisc of height
-`A`, when the coefficient is holomorphic on the disc of cusp-coordinate values of that horodisc. -/
+/-- *The local section with a holomorphic coefficient is holomorphic* on the horodisc of height
+{lean}`A`, when the coefficient is holomorphic on the disc of cusp-coordinate values of that
+horodisc. -/
 theorem mdifferentiableOn_automorphySection (s : SL(2, ℝ)) (k : ℤ) (r : ℕ)
     (hG : DifferentiableOn ℂ G (ball 0 (Real.exp (-2 * Real.pi * A / D.width)))) :
     MDifferentiableOn 𝓘(ℂ) 𝓘(ℂ) (automorphySection D s k r G) (horodisc D A) := fun τ hτ ↦ by
@@ -135,10 +144,11 @@ theorem mdifferentiableOn_automorphySection (s : SL(2, ℝ)) (k : ℤ) (r : ℕ)
       (mdifferentiable_coordinate D τ)
   exact ((mdifferentiable_automorphyFrame D s k r τ).mul hGq).mdifferentiableWithinAt
 
-/-- **The transformation law of the local section with coefficient `G`.** If `s` and `g` lift the
-scaling and the generator of `D`, and `ε ^ k = (-1) ^ r` for the sign `ε` of `s * g * s⁻¹`, then
-the local section with any coefficient satisfies the weight-`k` transformation law for `g` on all
-of `ℍ`, the cusp coordinate being invariant under `g`. -/
+/-- *The transformation law of the local section with coefficient {lean}`G`.* If {lean}`s` and
+{lean}`g` lift the scaling and the generator of {lean}`D`, and $`\varepsilon^k = (-1)^r` for the
+sign $`\varepsilon` of $`s \cdot g \cdot s^{-1}`, then the local section with any coefficient
+satisfies the weight-{lean}`k` transformation law for {lean}`g` on all of $`\mathbb{H}`, the cusp
+coordinate being invariant under {lean}`g`. -/
 theorem automorphySection_smul (hs : (s : PSL(2, ℝ)) = D.scaling)
     (hg : (g : PSL(2, ℝ)) = D.generator) (hk : ((s * g * s⁻¹) 1 1 : ℝ) ^ k = (-1) ^ r)
     (τ : ℍ) :
@@ -149,8 +159,8 @@ theorem automorphySection_smul (hs : (s : PSL(2, ℝ)) = D.scaling)
       neg_sq]
   rw [automorphySection_def, automorphySection_def, automorphyFrame_smul hs hg hk, hq, mul_assoc]
 
-/-- In the scaling coordinate, the local section with coefficient `G` is `q₂ ^ r * G (q₂ ^ 2)`
-for the width parameter `q₂`. -/
+/-- In the scaling coordinate, the local section with coefficient {lean}`G` is
+$`q_2^r \cdot G(q_2^2)` for the width parameter $`q_2`. -/
 private theorem slash_inv_automorphySection (hs : (s : PSL(2, ℝ)) = D.scaling) (z : ℍ) :
     (automorphySection D s k r G ∣[k] Matrix.SpecialLinearGroup.mapGL ℝ s⁻¹) z =
       Function.Periodic.qParam (2 * D.width) z ^ r *
@@ -161,11 +171,11 @@ private theorem slash_inv_automorphySection (hs : (s : PSL(2, ℝ)) = D.scaling)
     automorphyFrame_def, ← mul_assoc, ← mul_assoc, ← zpow_add₀ (denom_ne_zero _ _),
     add_neg_cancel, zpow_zero, one_mul, ← sqrtCoordinate_sq, sqrtCoordinate_def, hsc]
 
-/-- **The value at the cusp of the local section with a coefficient continuous there**: if `s`
-lifts the scaling of `D` and `G` is continuous at `0`, then
-`automorphySection D s k r G ∣[k] s⁻¹` tends to `0 ^ r * G 0` at `i∞`, that is to `G 0` for
-`r = 0` and to `0` for `r > 0`. In the scaling coordinate this slash is `q₂ ^ r * G q`, and
-`q₂ → 0` at `i∞`. -/
+/-- *The value at the cusp of the local section with a coefficient continuous there*: if {lean}`s`
+lifts the scaling of {lean}`D` and {lean}`G` is continuous at $`0`, then
+{lean}`automorphySection D s k r G ∣[k] Matrix.SpecialLinearGroup.mapGL ℝ s⁻¹` tends to
+{lean}`0 ^ r * G 0` at $`i\infty`, that is to {lean}`G 0` for $`r = 0` and to $`0` for $`r > 0`. In
+the scaling coordinate this slash is $`q_2^r \cdot G(q)`, and $`q_2 \to 0` at $`i\infty`. -/
 theorem tendsto_slash_automorphySection (hs : (s : PSL(2, ℝ)) = D.scaling)
     (hG : ContinuousAt G 0) :
     Tendsto (automorphySection D s k r G ∣[k] Matrix.SpecialLinearGroup.mapGL ℝ s⁻¹) atImInfty
@@ -177,18 +187,20 @@ theorem tendsto_slash_automorphySection (hs : (s : PSL(2, ℝ)) = D.scaling)
   rw [funext (slash_inv_automorphySection hs)]
   exact (hq.pow r).mul (hG.tendsto.comp hq2)
 
-/-- **The local section with a coefficient continuous at the cusp is bounded at the cusp**: if `s`
-lifts the scaling of `D` and `G` is continuous at `0`, then
-`automorphySection D s k r G ∣[k] s⁻¹` is bounded at `i∞`, having a limit there
-(`TauCeti.Subgroup.CuspDatum.tendsto_slash_automorphySection`). -/
+/-- *The local section with a coefficient continuous at the cusp is bounded at the cusp*: if
+{lean}`s` lifts the scaling of {lean}`D` and {lean}`G` is continuous at $`0`, then
+{lean}`automorphySection D s k r G ∣[k] Matrix.SpecialLinearGroup.mapGL ℝ s⁻¹` is bounded at
+$`i\infty`, having a limit there
+({name}`TauCeti.Subgroup.CuspDatum.tendsto_slash_automorphySection`). -/
 theorem isBoundedAtImInfty_slash_automorphySection (hs : (s : PSL(2, ℝ)) = D.scaling)
     (hG : ContinuousAt G 0) :
     IsBoundedAtImInfty
       (automorphySection D s k r G ∣[k] Matrix.SpecialLinearGroup.mapGL ℝ s⁻¹) :=
   (tendsto_slash_automorphySection hs hG).isBigO_one ℝ
 
-/-- On the unit disc, the sum of the `q₂`-expansion of the local section with coefficient `G`
-continuous at `0` is `q₂ ↦ q₂ ^ r * G (q₂ ^ 2)`, including at the cusp `q₂ = 0`. -/
+/-- On the unit disc, the sum of the $`q_2`-expansion of the local section with coefficient
+{lean}`G` continuous at $`0` is {lean}`fun q₂ : ℂ ↦ q₂ ^ r * G (q₂ ^ 2)`, including at the cusp
+$`q_2 = 0`. -/
 private theorem automorphyUntwist_automorphySection (hs : (s : PSL(2, ℝ)) = D.scaling)
     (hG : ContinuousAt G 0) {u : ℂ} (hu : ‖u‖ < 1) :
     automorphyUntwist D s k (automorphySection D s k r G) u = u ^ r * G (u ^ 2) := by
@@ -216,9 +228,9 @@ private theorem automorphyUntwist_automorphySection (hs : (s : PSL(2, ℝ)) = D.
     with v hv0 hv
   exact (hne hv0 (mem_ball_zero_iff.mp hv)).symm
 
-/-- **The coefficient of the local section with coefficient `G` is `G`** on the disc of
-cusp-coordinate values of the horodisc of height `A ≥ 0`, including at the cusp `q = 0`, when `s`
-lifts the scaling of `D`, `r < 2` and `G` is holomorphic there. -/
+/-- *The coefficient of the local section with coefficient {lean}`G` is {lean}`G`* on the disc of
+cusp-coordinate values of the horodisc of height $`A \ge 0`, including at the cusp $`q = 0`, when
+{lean}`s` lifts the scaling of {lean}`D`, $`r < 2` and {lean}`G` is holomorphic there. -/
 theorem eqOn_automorphyDescent_automorphySection (hs : (s : PSL(2, ℝ)) = D.scaling)
     (hA : 0 ≤ A) (hr : r < 2)
     (hG : DifferentiableOn ℂ G (ball 0 (Real.exp (-2 * Real.pi * A / D.width)))) :

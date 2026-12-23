@@ -7,31 +7,35 @@ module
 
 public import TauCeti.Analysis.Complex.Poisson.Integral
 import TauCeti.Geometry.Euclidean.Inversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The circle mean of the inverse-square distance
 
-For a point `w` off the circle of radius `R` about `c`, the circle average of `‖z - w‖⁻²` over
-that circle is the reciprocal of `|R ^ 2 - ‖w - c‖ ^ 2|`:
+For a point $`w` off the circle of radius $`R` about $`c`, the circle average of $`\|z - w\|^{-2}`
+over that circle is the reciprocal of $`|R^2 - \|w - c\|^2|`:
 
-* `TauCeti.circleAverage_inv_norm_sub_sq_of_mem_ball`: for `w` inside the circle the average is
-  `(R ^ 2 - ‖w - c‖ ^ 2)⁻¹`; this is the statement that the Poisson kernel has mean one, since on
-  the circle the Poisson kernel is `(R ^ 2 - ‖w - c‖ ^ 2) / ‖z - w‖ ^ 2`.
-* `TauCeti.circleAverage_inv_norm_sub_sq_of_notMem_closedBall`: for `w` outside the closed disc
-  the average is `(‖w - c‖ ^ 2 - R ^ 2)⁻¹`. On the circle, `‖z - w‖` is a constant multiple of
-  the distance from `z` to the inversion `EuclideanGeometry.inversion c |R| w` of `w` in the
-  circle, which lies inside, so this case reduces to the first one.
+* {forward}`TauCeti.circleAverage_inv_norm_sub_sq_of_mem_ball`: for $`w` inside the circle the
+  average is $`(R^2 - \|w - c\|^2)^{-1}`; this is the statement that the Poisson kernel has mean
+  one, since on the circle the Poisson kernel is $`(R^2 - \|w - c\|^2) / \|z - w\|^2`.
+* {forward}`TauCeti.circleAverage_inv_norm_sub_sq_of_notMem_closedBall`: for $`w` outside the closed
+  disc the average is $`(\|w - c\|^2 - R^2)^{-1}`. On the circle, $`\|z - w\|` is a constant
+  multiple of the distance from $`z` to the inversion {name}`EuclideanGeometry.inversion` with
+  centre $`c` and radius $`|R|`, applied to $`w`, of $`w` in the circle, which lies inside, so this
+  case reduces to the first one.
 
 The second formula is the exact kernel integral in the classical estimate of the proximity
 function of a logarithmic derivative: differentiating the Herglotz–Riesz representation of a
-logarithm on the circle of radius `R` produces the kernel `2 w / (w - z) ^ 2`, whose norm is
-`2 R / ‖z - w‖ ^ 2`, and averaging over `z` on a smaller circle of radius `r` gives
-`2 R / (R ^ 2 - r ^ 2)`.
+logarithm on the circle of radius $`R` produces the kernel $`2 w / (w - z)^2`, whose norm is
+$`2 R / \|z - w\|^2`, and averaging over $`z` on a smaller circle of radius $`r` gives
+$`2 R / (R^2 - r^2)`.
 
 ## References
 
-* F. Calegari, V. Dimitrov and Y. Tang, *The unbounded denominators conjecture*,
-  J. Amer. Math. Soc. **38** (2025), 627–702, equation (6.1.12) and the proof of Lemma 6.1.7.
+* F. Calegari, V. Dimitrov and Y. Tang, _The unbounded denominators conjecture_,
+  J. Amer. Math. Soc. *38* (2025), 627–702, equation (6.1.12) and the proof of Lemma 6.1.7.
 -/
 
 public section
@@ -42,8 +46,8 @@ open Complex Metric Real Set
 
 variable {c w : ℂ} {R : ℝ}
 
-/-- For `w` strictly inside the circle of radius `|R|` about `c`, the circle average of
-`‖z - w‖⁻²` is `(R ^ 2 - ‖w - c‖ ^ 2)⁻¹`. -/
+/-- For {lean}`w` strictly inside the circle of radius $`|R|` about {lean}`c`, the circle average of
+$`\|z - w\|^{-2}` is $`(R^2 - \|w - c\|^2)^{-1}`. -/
 theorem circleAverage_inv_norm_sub_sq_of_mem_ball (hw : w ∈ ball c |R|) :
     circleAverage (fun z ↦ (‖z - w‖ ^ 2)⁻¹) c R = (R ^ 2 - ‖w - c‖ ^ 2)⁻¹ := by
   have hK : EqOn (poissonKernel c w) (fun z ↦ (R ^ 2 - ‖w - c‖ ^ 2) • (‖z - w‖ ^ 2)⁻¹)
@@ -55,8 +59,8 @@ theorem circleAverage_inv_norm_sub_sq_of_mem_ball (hw : w ∈ ball c |R|) :
   rw [circleAverage_congr_sphere hK, circleAverage_fun_smul, smul_eq_mul] at h
   exact eq_inv_of_mul_eq_one_right h
 
-/-- For `w` outside the closed disc of radius `|R|` about `c`, the circle average of `‖z - w‖⁻²`
-over the boundary circle is `(‖w - c‖ ^ 2 - R ^ 2)⁻¹`. -/
+/-- For {lean}`w` outside the closed disc of radius $`|R|` about {lean}`c`, the circle average of
+$`\|z - w\|^{-2}` over the boundary circle is $`(\|w - c\|^2 - R^2)^{-1}`. -/
 theorem circleAverage_inv_norm_sub_sq_of_notMem_closedBall (hw : w ∉ closedBall c |R|) :
     circleAverage (fun z ↦ (‖z - w‖ ^ 2)⁻¹) c R = (‖w - c‖ ^ 2 - R ^ 2)⁻¹ := by
   rw [mem_closedBall_iff_norm, not_le] at hw

@@ -14,56 +14,62 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.Displacement
 import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic
 import TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A cofinite Fuchsian group has finitely many elliptic orbits
 
-Let `Γ ≤ PSL(2, ℝ)` be cofinite. An *elliptic point* of `Γ` is a point `w ∈ ℍ` fixed by a
-nonidentity element of `Γ`. This file shows that the thin part of `Γ \ ℍ` near the elliptic points
-is controlled uniformly, and deduces that `Γ` has only finitely many orbits of elliptic points.
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be cofinite. An _elliptic point_ of $`\Gamma` is
+a point $`w \in \mathbb{H}` fixed by a nonidentity element of $`\Gamma`. This file shows that the
+thin part of $`\Gamma \backslash \mathbb{H}` near the elliptic points is controlled uniformly, and
+deduces that $`\Gamma` has only finitely many orbits of elliptic points.
 
-* **Separation.** There is `c > 0` such that every element of `Γ` either fixes a given elliptic
-  point `w` or moves it at least `c`. If `g ≠ 1` fixes `w` and `k • w ≠ w`, then the commutator
-  `⁅g, k⁆` has trace `2 + (4 - tr² g) / 2 · (cosh (dist (k • w) w) - 1) > 2`, so it is hyperbolic.
-  It moves `k • w` to `g • k • w`, at most twice as far as `k` moves `w`. Since the hyperbolic
-  elements of a cofinite group move every point at least a fixed positive distance
-  (`Subgroup.IsCofinite.exists_pos_le_dist_smul_of_two_lt_abs_trace`), this bounds the
-  displacement of `w` below.
-* **Elliptic thin parts.** There is `τ > 0` such that a point moved less than `τ` by a nonidentity
-  element `g` fixing `w` is moved at least `τ` by every element of `Γ` not fixing `w`. If `g`
-  rotates through a small angle, so that `4 - tr² g` is small, this is the Margulis lemma in trace
-  form (`Subgroup.conj_eq_or_conj_eq_inv_of_cosh_dist`): an element `k` moving the point little
-  conjugates `g` to `g` or `g⁻¹`, so `k` fixes the fixed point `w` of `g`. Otherwise the point is
-  close to `w`, and an element moving it little moves `w` less than the separation constant.
-* **Finiteness.** At each elliptic point `w` choose a nonidentity `g` fixing `w` whose rotation
-  angle is least, and a point `y` that `g` moves exactly `τ / 2`. Every other element fixing `w`
-  moves `y` at least as far, and every element not fixing `w` moves it at least `τ`, so `y` is
-  `τ / 2`-thick. The ball of radius `τ / 4` about `y` lies in the `τ`-thin part of `w`, so by the
-  previous point the balls chosen at representatives of distinct elliptic orbits have pairwise
-  disjoint translates. They all have the same positive area, and a fundamental domain has finite
-  area, so there are only finitely many elliptic orbits.
+* *Separation.* There is $`c > 0` such that every element of $`\Gamma` either fixes a given elliptic
+  point $`w` or moves it at least $`c`. If $`g \ne 1` fixes $`w` and $`k \cdot w \ne w`, then the
+  commutator $`[g, k]` has trace
+  $`2 + (4 - tr^2 g) / 2 \cdot (\operatorname{cosh}(\operatorname{dist}(k \cdot w, w)) - 1) > 2`, so
+  it is hyperbolic. It moves $`k \cdot w` to $`g \cdot k \cdot w`, at most twice as far as $`k`
+  moves $`w`. Since the hyperbolic elements of a cofinite group move every point at least a fixed
+  positive distance ({name}`Subgroup.IsCofinite.exists_pos_le_dist_smul_of_two_lt_abs_trace`), this
+  bounds the displacement of $`w` below.
+* *Elliptic thin parts.* There is $`\tau > 0` such that a point moved less than $`\tau` by a
+  nonidentity element $`g` fixing $`w` is moved at least $`\tau` by every element of $`\Gamma` not
+  fixing $`w`. If $`g` rotates through a small angle, so that $`4 - tr^2 g` is small, this is the
+  Margulis lemma in trace form ({name}`Subgroup.conj_eq_or_conj_eq_inv_of_cosh_dist`): an element
+  $`k` moving the point little conjugates $`g` to $`g` or $`g^{-1}`, so $`k` fixes the fixed point
+  $`w` of $`g`. Otherwise the point is close to $`w`, and an element moving it little moves $`w`
+  less than the separation constant.
+* *Finiteness.* At each elliptic point $`w` choose a nonidentity $`g` fixing $`w` whose rotation
+  angle is least, and a point $`y` that $`g` moves exactly $`\tau / 2`. Every other element fixing
+  $`w` moves $`y` at least as far, and every element not fixing $`w` moves it at least $`\tau`, so
+  $`y` is $`\tau / 2`-thick. The ball of radius $`\tau / 4` about $`y` lies in the $`\tau`-thin part
+  of $`w`, so by the previous point the balls chosen at representatives of distinct elliptic orbits
+  have pairwise disjoint translates. They all have the same positive area, and a fundamental domain
+  has finite area, so there are only finitely many elliptic orbits.
 
-Compare `Subgroup.finite_ellipticOrbits`, which deduces the same finiteness from compactness of
-the cusp compactification. Here finite covolume suffices, as is needed to bound the part of a
+Compare {name}`Subgroup.finite_ellipticOrbits`, which deduces the same finiteness from compactness
+of the cusp compactification. Here finite covolume suffices, as is needed to bound the part of a
 Dirichlet domain lying in the thin part near elliptic points.
 
 ## Main results
 
-* `Subgroup.IsCofinite.exists_pos_le_dist_smul_of_smul_eq_self`: the elliptic points of a cofinite
-  group are moved at least a fixed positive distance by every element not fixing them.
-* `Subgroup.IsCofinite.exists_pos_le_dist_smul_of_dist_smul_lt`: a point moved little by an
-  element fixing an elliptic point `w` is moved far by every element not fixing `w`.
-* `Subgroup.IsCofinite.finite_ellipticOrbits`: a cofinite Fuchsian group has finitely many
+* {forward}`Subgroup.IsCofinite.exists_pos_le_dist_smul_of_smul_eq_self`: the elliptic points of a
+  cofinite group are moved at least a fixed positive distance by every element not fixing them.
+* {forward}`Subgroup.IsCofinite.exists_pos_le_dist_smul_of_dist_smul_lt`: a point moved little by an
+  element fixing an elliptic point $`w` is moved far by every element not fixing $`w`.
+* {forward}`Subgroup.IsCofinite.finite_ellipticOrbits`: a cofinite Fuchsian group has finitely many
   elliptic orbits.
 
 ## References
 
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago
   Press, 1992, §4.2 (finitely many elliptic cycles, deduced there from Siegel's theorem).
-* Riccardo Benedetti and Carlo Petronio, *Lectures on Hyperbolic Geometry*, Universitext,
+* Riccardo Benedetti and Carlo Petronio, _Lectures on Hyperbolic Geometry_, Universitext,
   Springer, 1992, Chapter D (the thick-thin decomposition of a finite-volume hyperbolic
   manifold).
-* Alan Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91,
+* Alan Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91,
   Springer, 1983, §5.4 (Jørgensen's inequality and its consequences).
 -/
 
@@ -73,8 +79,9 @@ open Filter MeasureTheory Metric MulAction Set TauCeti TauCeti.UpperHalfPlane Up
 open _root_.UpperHalfPlane (I)
 open scoped ENNReal MatrixGroups Pointwise Topology commutatorElement
 
-/-- For small `τ > 0`, the constants in the thin-part argument at an elliptic point are bounded:
-`τ ≤ c / 2`, `4 (cosh τ * cosh τ - 1) < 1 / 2` and `4 (cosh τ - 1) < sinh (c / 4) ^ 2`. -/
+/-- For small $`\tau > 0`, the constants in the thin-part argument at an elliptic point are bounded:
+$`\tau \le c / 2`, $`4 (\cosh(\tau) \cdot \cosh(\tau) - 1) < 1 / 2` and
+$`4 (\cosh(\tau) - 1) < \sinh(c / 4)^2`. -/
 private lemma eventually_pos_le_cosh_lt {c : ℝ} (hc : 0 < c) :
     ∀ᶠ τ in 𝓝[>] (0 : ℝ), 0 < τ ∧ τ ≤ c / 2 ∧
       4 * (Real.cosh τ * Real.cosh τ - 1) < 1 / 2 ∧
@@ -94,9 +101,10 @@ namespace Subgroup
 
 variable {Γ : Subgroup PSL(2, ℝ)}
 
-/-- **Elliptic points of a cofinite group are not moved a short distance.** For a cofinite
-`Γ ≤ PSL(2, ℝ)` there is `c > 0` such that if a nonidentity element of `Γ` fixes `w ∈ ℍ`, then
-every element of `Γ` not fixing `w` moves it a hyperbolic distance at least `c`. -/
+/-- *Elliptic points of a cofinite group are not moved a short distance.* For a cofinite
+$`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` there is $`c > 0` such that if a nonidentity element
+of {lean}`Γ` fixes $`w \in \mathbb{H}`, then every element of {lean}`Γ` not fixing $`w` moves it a
+hyperbolic distance at least $`c`. -/
 theorem IsCofinite.exists_pos_le_dist_smul_of_smul_eq_self (hΓ : Γ.IsCofinite) :
     ∃ c > 0, ∀ g ∈ Γ, g ≠ 1 → ∀ w : ℍ, g • w = w → ∀ k ∈ Γ, k • w ≠ w →
       c ≤ dist (k • w) w := by
@@ -131,10 +139,11 @@ theorem IsCofinite.exists_pos_le_dist_smul_of_smul_eq_self (hΓ : Γ.IsCofinite)
   rw [hAB, dist_comm w] at this
   linarith
 
-/-- **The thin part at an elliptic point.** For a cofinite `Γ ≤ PSL(2, ℝ)` there is `τ > 0` with
-the following property. If a nonidentity element `g ∈ Γ` fixes `w ∈ ℍ` and moves `y ∈ ℍ` less
-than `τ`, then every element of `Γ` not fixing `w` moves `y` a hyperbolic distance at least `τ`.
-In particular the `τ`-thin parts of distinct elliptic points are disjoint. -/
+/-- *The thin part at an elliptic point.* For a cofinite
+$`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` there is $`\tau > 0` with the following property. If
+a nonidentity element $`g \in \Gamma` fixes $`w \in \mathbb{H}` and moves $`y \in \mathbb{H}` less
+than $`\tau`, then every element of {lean}`Γ` not fixing $`w` moves $`y` a hyperbolic distance at
+least $`\tau`. In particular the $`\tau`-thin parts of distinct elliptic points are disjoint. -/
 theorem IsCofinite.exists_pos_le_dist_smul_of_dist_smul_lt (hΓ : Γ.IsCofinite) :
     ∃ τ > 0, ∀ g ∈ Γ, g ≠ 1 → ∀ w : ℍ, g • w = w → ∀ k ∈ Γ, k • w ≠ w → ∀ y : ℍ,
       dist (g • y) y < τ → τ ≤ dist (k • y) y := by
@@ -179,10 +188,11 @@ theorem IsCofinite.exists_pos_le_dist_smul_of_dist_smul_lt (hΓ : Γ.IsCofinite)
     rw [dist_smul, dist_comm w y] at this
     linarith
 
-/-- At an elliptic point `w` of `Γ`, given `τ` as in
-`Subgroup.IsCofinite.exists_pos_le_dist_smul_of_dist_smul_lt`, there are a nonidentity `g ∈ Γ`
-fixing `w` and a `τ / 2`-thick point `y` that `g` moves exactly `τ / 2`. The element `g` is one
-of least rotation angle about `w`, and `y` lies on a geodesic through `w`. -/
+/-- At an elliptic point {lean}`w` of {lean}`Γ`, given {lean}`τ` as in
+{name}`Subgroup.IsCofinite.exists_pos_le_dist_smul_of_dist_smul_lt`, there are a nonidentity
+$`g \in \Gamma` fixing {lean}`w` and a $`\tau / 2`-thick point $`y` that {lean}`g` moves exactly
+$`\tau / 2`. The element {lean}`g` is one of least rotation angle about {lean}`w`, and $`y` lies on
+a geodesic through {lean}`w`. -/
 private theorem exists_dist_smul_eq_and_forall_le [DiscreteTopology Γ] {τ : ℝ} (hτ : 0 < τ)
     (hP : ∀ g ∈ Γ, g ≠ 1 → ∀ w : ℍ, g • w = w → ∀ k ∈ Γ, k • w ≠ w → ∀ y : ℍ,
       dist (g • y) y < τ → τ ≤ dist (k • y) y)
@@ -239,11 +249,11 @@ private theorem exists_dist_smul_eq_and_forall_le [DiscreteTopology Γ] {τ : �
   · exact (half_le_self hτ.le).trans
       (hP g₀ hg₀ hg₀₁ w hg₀w k hk hkw y (by rw [hgy]; exact half_lt_self hτ))
 
-/-- Let `τ` be as in `Subgroup.IsCofinite.exists_pos_le_dist_smul_of_dist_smul_lt`, and for
-`i = 1, 2` let a nonidentity `gᵢ ∈ Γ` fix `wᵢ` and move `yᵢ` exactly `τ / 2`. If the ball of
-radius `τ / 4` about `y₂` meets the `k`-translate of the ball about `y₁`, for some `k ∈ Γ`, then
-`k • w₁ = w₂`: the meeting point is moved less than `τ` by `g₂` and by `k g₁ k⁻¹`, which fixes
-`k • w₁`. -/
+/-- Let {lean}`τ` be as in {name}`Subgroup.IsCofinite.exists_pos_le_dist_smul_of_dist_smul_lt`, and
+for $`i = 1, 2` let a nonidentity $`g_i \in \Gamma` fix $`w_i` and move $`y_i` exactly $`\tau / 2`.
+If the ball of radius $`\tau / 4` about {lean}`y₂` meets the {lean}`k`-translate of the ball about
+{lean}`y₁`, for some $`k \in \Gamma`, then $`k \cdot w_1 = w_2`: the meeting point is moved less
+than {lean}`τ` by {lean}`g₂` and by $`k g_1 k^{-1}`, which fixes $`k \cdot w_1`. -/
 private theorem smul_eq_of_dist_lt {τ : ℝ}
     (hP : ∀ g ∈ Γ, g ≠ 1 → ∀ w : ℍ, g • w = w → ∀ k ∈ Γ, k • w ≠ w → ∀ y : ℍ,
       dist (g • y) y < τ → τ ≤ dist (k • y) y)
@@ -275,9 +285,9 @@ private theorem smul_eq_of_dist_lt {τ : ℝ}
   exact hh₁ (Matrix.ProjectiveSpecialLinearGroup.eq_one_of_smul_eq_self_of_smul_eq_self hhw₁ hhw
     (Ne.symm hne))
 
-/-- **A cofinite Fuchsian group has finitely many elliptic orbits.** For a cofinite
-`Γ ≤ PSL(2, ℝ)`, only finitely many `Γ`-orbits in `ℍ` consist of points with nontrivial stabilizer
-in `Γ`. -/
+/-- *A cofinite Fuchsian group has finitely many elliptic orbits.* For a cofinite
+$`\Gamma \le \operatorname{PSL}(2, \mathbb{R})`, only finitely many {lean}`Γ`-orbits in
+$`\mathbb{H}` consist of points with nontrivial stabilizer in {lean}`Γ`. -/
 theorem IsCofinite.finite_ellipticOrbits (hΓ : Γ.IsCofinite) : Γ.ellipticOrbits.Finite := by
   have := hΓ.discreteTopology
   obtain ⟨τ, hτ, hP⟩ := hΓ.exists_pos_le_dist_smul_of_dist_smul_lt

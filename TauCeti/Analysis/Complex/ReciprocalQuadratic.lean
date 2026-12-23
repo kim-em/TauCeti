@@ -6,27 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Roots of the reciprocal quadratic `X² - y X + 1` on the unit circle
+# Roots of the reciprocal quadratic $`X^2 - y X + 1` on the unit circle
 
-For real `y`, the roots of `X² - y X + 1` are `z` and `z⁻¹`. When `|y| ≤ 2` the discriminant
-`y² - 4` is not positive, so either the roots are complex conjugate, and then `z conj z = 1`, or
-`y = ± 2` and the root is `± 1`. In both cases the roots lie on the unit circle. This is the fact
-behind the conjugates of Salem numbers on the unit circle and the eigenvalues of `2 × 2` matrices
-of determinant one and trace at most `2` in absolute value.
+For real $`y`, the roots of $`X^2 - y X + 1` are $`z` and $`z^{-1}`. When $`|y| \le 2` the
+discriminant $`y^2 - 4` is not positive, so either the roots are complex conjugate, and then
+$`z \overline{z} = 1`, or $`y = \pm 2` and the root is $`\pm 1`. In both cases the roots lie on the
+unit circle. This is the fact behind the conjugates of Salem numbers on the unit circle and the
+eigenvalues of $`2 \times 2` matrices of determinant one and trace at most $`2` in absolute value.
 
 ## Main results
 
-* `TauCeti.norm_eq_one_of_sq_sub_mul_add_one_eq_zero`: the roots of `X² - y X + 1` lie on the unit
-  circle when `y` is real with `|y| ≤ 2`.
+* {forward}`TauCeti.norm_eq_one_of_sq_sub_mul_add_one_eq_zero`: the roots of $`X^2 - y X + 1` lie on
+  the unit circle when $`y` is real with $`|y| \le 2`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The complex roots of `X² - y X + 1`, for real `y` with `|y| ≤ 2`, lie on the unit circle. -/
+/-- The complex roots of $`X^2 - y X + 1`, for real {lean}`y` with $`|y| \le 2`, lie on the unit
+circle. -/
 theorem norm_eq_one_of_sq_sub_mul_add_one_eq_zero {y : ℝ} (hy : |y| ≤ 2) {z : ℂ}
     (hz : z ^ 2 - y * z + 1 = 0) : ‖z‖ = 1 := by
   -- `2 z.re = y`, as `(2 z.re - y) ^ 2 = y ^ 2 - 4 ≤ 0` for a real root, and then

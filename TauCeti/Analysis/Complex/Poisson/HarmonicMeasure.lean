@@ -12,6 +12,8 @@ import TauCeti.Analysis.Bochner.Herglotz
 import TauCeti.Analysis.Complex.Poisson.Integral
 import Mathlib.Analysis.Calculus.FDeriv.Pow
 
+set_option doc.verso true
+
 /-!
 # Harmonic measure on the unit circle
 
@@ -32,8 +34,9 @@ open scoped ComplexConjugate
 
 namespace Complex.UnitDisc
 
-/-- Harmonic measure on the unit circle, with density `poissonKernel 0 z` relative to normalized
-arc length. At a boundary point `ζ` its density is `(1 - ‖z‖ ^ 2) / ‖(ζ : ℂ) - z‖ ^ 2`. -/
+/-- Harmonic measure on the unit circle, with density {lean}`poissonKernel 0 z` relative to
+normalized arc length. At a boundary point $`\zeta` its density is
+$`(1 - \|z\|^2) / \|(\zeta : \mathbb{C}) - z\|^2`. -/
 def harmonicMeasure (z : UnitDisc) : Measure Circle :=
   TauCeti.circleDensityMeasure (poissonKernel 0 z)
 

@@ -21,47 +21,58 @@ import TauCeti.Analysis.Complex.Fuchsian.Elliptic.Finite
 import TauCeti.Analysis.Complex.RiemannSurface.Differential.Residue.Duality
 import TauCeti.Data.Int.NegEDiv
 import TauCeti.Topology.OpenPartialHomeomorph.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The even-weight automorphy sheaf as a divisor sheaf
 
-Let `Γ ≤ PSL(2, ℝ)` be discrete with compact compactified quotient `X(Γ)`, let `Γ' ≤ SL(2, ℝ)`
-have image `Γ`, and let `ω` be a `1`-form on `X(Γ)`, meromorphic and of finite order everywhere,
-with `π^* ω = f(τ) dτ` on `ℍ`. Dividing by the reference section `f ^ n` identifies the global
-sections of weight `2 n`, the holomorphic functions on `ℍ` with the weight-`2 n` transformation
-law for `Γ'` that are bounded at the cusps, with the global sections of `𝒪(D_{2 n})` for
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be discrete with compact compactified quotient
+$`X(\Gamma)`, let $`\Gamma' \le \operatorname{SL}(2, \mathbb{R})` have image $`\Gamma`, and let
+$`\omega` be a $`1`-form on $`X(\Gamma)`, meromorphic and of finite order everywhere, with
+$`\pi^* \omega = f(\tau) \, d\tau` on $`\mathbb{H}`. Dividing by the reference section $`f^n`
+identifies the global sections of weight $`2 n`, the holomorphic functions on $`\mathbb{H}` with the
+weight-$`2 n` transformation law for $`\Gamma'` that are bounded at the cusps, with the global
+sections of $`\mathcal{O}(D_{2 n})` for
 
-`D_{2 n} = n · div ω + Σ_x ⌊n δ(x)⌋ [x]`,
+$`D_{2 n} = n \cdot \operatorname{div}(\omega) + \sum_x \lfloor n \delta(x) \rfloor [x]`,
 
-where `δ` is the orbifold defect: `1 - 1 / e` at an orbit whose stabilizer has order `e`, and `1`
-at a cusp (`Subgroup.CompactifiedQuotient.automorphySectionsEquivDivisorSections`). The descent of
-`F / f ^ n` is meromorphic on `X(Γ)` more generally for a section `F` of weight `2 n` over an open
-set containing the cusps that is meromorphic on `ℍ`
-(`Subgroup.CompactifiedQuotient.meromorphicAt_descend_div`), such as the product of two sections
-of odd weight with poles at finitely many orbits of `ℍ`. The floors
-record holomorphy on `ℍ`: at a point with stabilizer of order `e`, `F = (φ ∘ π) f ^ n` has order
-`e · ord φ + n (e · ord ω + e - 1)`, which is nonnegative exactly when
-`ord φ ≥ -(n · ord ω + ⌊n (e - 1) / e⌋)`
-(`Subgroup.CompactifiedQuotient.coe_neg_automorphyDivisor_le_iff`). At a cusp the coefficient of
-`F` in the automorphy frame is `φ c ^ n (2πi / w) ^ n q ^ n` in the cusp chart, for `c` the
-coefficient of `ω`, so that the order of `φ` there is the order of that coefficient at `q = 0`
-minus `D_{2 n}` (`Subgroup.CompactifiedQuotient.order_ofCusp_automorphySectionsToMeromorphic`).
+where $`\delta` is the orbifold defect: $`1 - 1 / e` at an orbit whose stabilizer has order $`e`,
+and $`1` at a cusp
+({forward}`Subgroup.CompactifiedQuotient.automorphySectionsEquivDivisorSections`). The descent of
+$`F / f^n` is meromorphic on $`X(\Gamma)` more generally for a section $`F` of weight $`2 n` over an
+open set containing the cusps that is meromorphic on $`\mathbb{H}`
+({forward}`Subgroup.CompactifiedQuotient.meromorphicAt_descend_div`), such as the product of two
+sections of odd weight with poles at finitely many orbits of $`\mathbb{H}`. The floors record
+holomorphy on $`\mathbb{H}`: at a point with stabilizer of order $`e`,
+$`F = (\varphi \circ \pi) f^n` has order
+$`e \cdot \operatorname{ord} \varphi + n(e \cdot \operatorname{ord} \omega + e - 1)`, which is
+nonnegative exactly when
+$`\operatorname{ord} \varphi \ge -(n \cdot \operatorname{ord} \omega + \lfloor n (e - 1) / e\rfloor)`
+({forward}`Subgroup.CompactifiedQuotient.coe_neg_automorphyDivisor_le_iff`). At a cusp the
+coefficient of $`F` in the automorphy frame is $`\varphi c^n (2 \pi i / w)^n q^n` in the cusp chart,
+for $`c` the coefficient of $`\omega`, so that the order of $`\varphi` there is the order of that
+coefficient at $`q = 0` minus $`D_{2 n}`
+({forward}`Subgroup.CompactifiedQuotient.order_ofCusp_automorphySectionsToMeromorphic`).
 
-The degree is `n (2 g - 2) + n ε∞ + Σ ⌊n (e - 1) / e⌋`, the sum running over the elliptic orbits
-(`Subgroup.CompactifiedQuotient.degree_automorphyDivisor`); Riemann–Roch then gives the
+The degree is $`n (2 g - 2) + n \varepsilon_\infty + \sum \lfloor n (e - 1) / e \rfloor`, the sum
+running over the elliptic orbits
+({forward}`Subgroup.CompactifiedQuotient.degree_automorphyDivisor`); Riemann–Roch then gives the
 even-weight dimension formulas.
 
 ## Main declarations
 
-* `Subgroup.CompactifiedQuotient.automorphyDivisor`: the divisor `D_{2 n}`.
-* `Subgroup.CompactifiedQuotient.automorphySectionsToMeromorphic`: a global section `F` of weight
-  `2 n` as the meromorphic function `F / f ^ n` on `X(Γ)`.
-* `Subgroup.CompactifiedQuotient.automorphySectionsEquivDivisorSections`: the global sections of
-  weight `2 n` are the global sections of `𝒪(D_{2 n})`, by `F ↦ F / f ^ n`
-  (`Subgroup.CompactifiedQuotient.toMeromorphic_automorphySectionsEquivDivisorSections`) with
-  inverse `φ ↦ (φ ∘ π) f ^ n`
-  (`Subgroup.CompactifiedQuotient.coe_automorphySectionsEquivDivisorSections_symm_apply`).
-* `Subgroup.CompactifiedQuotient.degree_automorphyDivisor`: the degree of `D_{2 n}`.
+* {forward}`Subgroup.CompactifiedQuotient.automorphyDivisor`: the divisor $`D_{2 n}`.
+* {forward}`Subgroup.CompactifiedQuotient.automorphySectionsToMeromorphic`: a global section $`F` of
+  weight $`2 n` as the meromorphic function $`F / f^n` on $`X(\Gamma)`.
+* {forward}`Subgroup.CompactifiedQuotient.automorphySectionsEquivDivisorSections`: the global
+  sections of weight $`2 n` are the global sections of $`\mathcal{O}(D_{2 n})`, by
+  $`F \mapsto F / f^n`
+  ({forward}`Subgroup.CompactifiedQuotient.toMeromorphic_automorphySectionsEquivDivisorSections`)
+  with inverse $`\varphi \mapsto (\varphi \circ \pi) f^n`
+  ({forward}`Subgroup.CompactifiedQuotient.coe_automorphySectionsEquivDivisorSections_symm_apply`).
+* {forward}`Subgroup.CompactifiedQuotient.degree_automorphyDivisor`: the degree of $`D_{2 n}`.
 
 ## Implementation notes
 
@@ -69,7 +80,7 @@ Only global sections are identified, which is what the dimension formulas use.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, Chapter 3, in particular the proof of Theorem 3.5.1.
 -/
 
@@ -85,7 +96,7 @@ namespace Subgroup.CompactifiedQuotient
 
 variable {Γ : Subgroup PSL(2, ℝ)} [DiscreteTopology Γ] (ω : OneForm Γ.CompactifiedQuotient)
 
-/-! ### The divisor of weight `2 n` -/
+/-! ### The divisor of weight $`2 n` -/
 
 section Divisor
 
@@ -100,10 +111,11 @@ theorem finite_support_floor_mul_orbifoldDefect (n : ℕ) :
   rw [h0, mul_zero, Int.floor_zero] at hx
   exact hx rfl
 
-/-- **The divisor of the weight-`2 n` automorphy sheaf** relative to a `1`-form `ω`:
-`n · div ω + Σ_x ⌊n δ(x)⌋ [x]`, where `δ` is the orbifold defect, `1 - 1/e` at an orbit with
-stabilizer of order `e` and `1` at a cusp. Its global sections are the automorphy sections of
-weight `2 n` (`Subgroup.CompactifiedQuotient.automorphySectionsEquivDivisorSections`). -/
+/-- *The divisor of the weight-$`2 n` automorphy sheaf* relative to a $`1`-form {lean}`ω`:
+$`n \cdot \operatorname{div}(\omega) + \sum_x \lfloor n \delta(x) \rfloor [x]`, where $`\delta` is
+the orbifold defect, $`1 - 1/e` at an orbit with stabilizer of order $`e` and $`1` at a cusp. Its
+global sections are the automorphy sections of weight $`2 n`
+({forward}`Subgroup.CompactifiedQuotient.automorphySectionsEquivDivisorSections`). -/
 def automorphyDivisor (n : ℕ) : WeilDivisor Γ.CompactifiedQuotient :=
   n • ω.divisor + Finsupp.ofSupportFinite _ (finite_support_floor_mul_orbifoldDefect n)
 
@@ -113,7 +125,7 @@ theorem automorphyDivisor_apply (n : ℕ) (x : Γ.CompactifiedQuotient) :
   simp [automorphyDivisor, Finsupp.ofSupportFinite_coe]
 
 omit [CompactSpace Γ.CompactifiedQuotient] in
-/-- At an orbit with stabilizer of order `e`, the correction is `⌊n (e - 1) / e⌋`. -/
+/-- At an orbit with stabilizer of order $`e`, the correction is $`\lfloor n (e - 1) / e\rfloor`. -/
 theorem floor_mul_orbifoldDefect_ofQuotient (n : ℕ) (q : orbitRel.Quotient Γ ℍ) :
     ⌊(n : ℝ) * orbifoldDefect (ofQuotient q : Γ.CompactifiedQuotient)⌋ =
       ((n * (cardStabilizerOnOrbit q - 1) : ℕ) : ℤ) / cardStabilizerOnOrbit q := by
@@ -136,20 +148,21 @@ theorem floor_mul_orbifoldDefect_ofQuotient_mk (n : ℕ) (τ : ℍ) :
   rw [floor_mul_orbifoldDefect_ofQuotient n, hc]
 
 omit [DiscreteTopology Γ] [CompactSpace Γ.CompactifiedQuotient] in
-/-- At a cusp, the correction is `n`. -/
+/-- At a cusp, the correction is {lean}`n`. -/
 theorem floor_mul_orbifoldDefect_ofCusp (n : ℕ) (C : Γ.CuspOrbit) :
     ⌊(n : ℝ) * orbifoldDefect (ofCusp C : Γ.CompactifiedQuotient)⌋ = n := by
   rw [orbifoldDefect_ofCusp, mul_one, Int.floor_natCast]
 
 end Divisor
 
-/-! ### The coefficient of `ω` at a cusp -/
+/-! ### The coefficient of $`\omega` at a cusp -/
 
 section Cusp
 
 variable (D : Γ.CuspDatum)
 
-/-- In the chart at the cusp of `D`, the coefficient of `ω` is meromorphic at `q = 0`. -/
+/-- In the chart at the cusp of {lean}`D`, the coefficient of {lean}`ω` is meromorphic at $`q = 0`.
+-/
 theorem meromorphicAt_coeff_cuspChart (hω : ω.MeromorphicAt (ofCusp D.cuspOrbit)) :
     _root_.MeromorphicAt (ω.coeff (cuspChart D le_rfl)) 0 := by
   have h := (OneForm.meromorphicAt_iff_of_mem_maximalAtlas
@@ -157,8 +170,8 @@ theorem meromorphicAt_coeff_cuspChart (hω : ω.MeromorphicAt (ofCusp D.cuspOrbi
     (ofCusp_mem_cuspChart_source D le_rfl)).mp hω
   rwa [cuspChart_ofCusp] at h
 
-/-- In the chart at the cusp of `D`, the order at `q = 0` of the coefficient of `ω` is the
-multiplicity of `div ω` at the cusp. -/
+/-- In the chart at the cusp of {lean}`D`, the order at $`q = 0` of the coefficient of {lean}`ω` is
+the multiplicity of $`\operatorname{div}(\omega)` at the cusp. -/
 theorem meromorphicOrderAt_coeff_cuspChart [CompactSpace Γ.CompactifiedQuotient]
     (hω : ∀ x, ω.MeromorphicAt x) (hω₀ : ∀ x, ω.order x ≠ ⊤) :
     _root_.meromorphicOrderAt (ω.coeff (cuspChart D le_rfl)) 0 =
@@ -169,8 +182,9 @@ theorem meromorphicOrderAt_coeff_cuspChart [CompactSpace Γ.CompactifiedQuotient
     WeilDivisor.coeff] at h
   exact h.symm
 
-/-- In the chart at the cusp of `D`, the coefficient `c(q) ^ n (2πi/w) ^ n q ^ n` of `f ^ n` in the
-weight-`2 n` automorphy frame, for `c` the coefficient of `ω`, is meromorphic at `q = 0`. -/
+/-- In the chart at the cusp of {lean}`D`, the coefficient $`c(q)^n (2 \pi i / w)^n q^n` of $`f^n`
+in the weight-$`2 n` automorphy frame, for $`c` the coefficient of {lean}`ω`, is meromorphic at
+$`q = 0`. -/
 theorem meromorphicAt_coeff_cuspChart_pow_mul (hω : ω.MeromorphicAt (ofCusp D.cuspOrbit))
     (n : ℕ) :
     _root_.MeromorphicAt (ω.coeff (cuspChart D le_rfl) ^ n *
@@ -178,8 +192,9 @@ theorem meromorphicAt_coeff_cuspChart_pow_mul (hω : ω.MeromorphicAt (ofCusp D.
   ((meromorphicAt_coeff_cuspChart ω D hω).pow n).mul (by fun_prop : AnalyticAt ℂ
     (fun q : ℂ ↦ (2 * Real.pi * Complex.I / D.width) ^ n * q ^ n) 0).meromorphicAt
 
-/-- The coefficient `c(q) ^ n (2πi/w) ^ n q ^ n` has order `n (ord ω + 1)` at `q = 0`, where
-`ord ω` is the multiplicity of `div ω` at the cusp. -/
+/-- The coefficient $`c(q)^n (2 \pi i / w)^n q^n` has order $`n(\operatorname{ord} \omega + 1)` at
+$`q = 0`, where $`\operatorname{ord} \omega` is the multiplicity of $`\operatorname{div}(\omega)` at
+the cusp. -/
 theorem meromorphicOrderAt_coeff_cuspChart_pow_mul [CompactSpace Γ.CompactifiedQuotient]
     (hω : ∀ x, ω.MeromorphicAt x) (hω₀ : ∀ x, ω.order x ≠ ⊤) (n : ℕ) :
     _root_.meromorphicOrderAt (ω.coeff (cuspChart D le_rfl) ^ n *
@@ -210,8 +225,8 @@ variable {Γ' : _root_.Subgroup SL(2, ℝ)}
   (hΓ : Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2, ℝ))) = Γ) {n : ℕ} {F : ℍ → ℂ}
 
 include hΓ in
-/-- The quotient of a function of weight `2 n` by the `n`-th power of the coefficient of `π^* ω`
-is invariant under `Γ`. -/
+/-- The quotient of a function of weight $`2 n` by the {lean}`n`-th power of the coefficient of
+$`\pi^* \omega` is invariant under {lean}`Γ`. -/
 theorem div_pullbackCoeff_pow_smul
     (hF : ∀ g ∈ Γ', ∀ τ : ℍ,
       F (g • τ) = denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ (2 * (n : ℤ)) * F τ) :
@@ -227,8 +242,9 @@ theorem div_pullbackCoeff_pow_smul
     mul_pow, zpow_mul, zpow_ofNat, zpow_natCast, mul_div_mul_left _ _ hd]
 
 include hΓ in
-/-- The coefficient of a global section of weight `2 n` in the automorphy frame at the cusp of a
-cusp datum `D` is analytic at `q = 0`, for every lift `s` of the scaling of `D`. -/
+/-- The coefficient of a global section of weight $`2 n` in the automorphy frame at the cusp of a
+cusp datum {lean}`D` is analytic at $`q = 0`, for every lift {lean}`s` of the scaling of {lean}`D`.
+-/
 theorem analyticAt_automorphyDescent_zero_of_automorphySections
     (F : automorphySections Γ' (2 * n) (univ : Set Γ.CompactifiedQuotient)) (D : Γ.CuspDatum)
     {s : SL(2, ℝ)} (hs : (s : PSL(2, ℝ)) = D.scaling) :
@@ -239,9 +255,9 @@ theorem analyticAt_automorphyDescent_zero_of_automorphySections
     (isAutomorphySection_coe F)
 
 include hΓ in
-/-- **The quotient in the chart at a cusp.** In the cusp coordinate `q`, the descent of
-`F / f ^ n` is the coefficient of `F` in the automorphy frame divided by `(c(q) (2πi/w) q) ^ n`,
-where `c` is the coefficient of `ω` in the cusp chart. -/
+/-- *The quotient in the chart at a cusp.* In the cusp coordinate {lean}`q`, the descent of
+$`F / f^n` is the coefficient of {lean}`F` in the automorphy frame divided by
+$`(c(q) (2 \pi i / w) q)^n`, where $`c` is the coefficient of {lean}`ω` in the cusp chart. -/
 theorem descend_div_cuspChart_symm
     (hF : ∀ g ∈ Γ', ∀ τ : ℍ,
       F (g • τ) = denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ (2 * (n : ℤ)) * F τ)
@@ -262,7 +278,7 @@ theorem descend_div_cuspChart_symm
 
 include hΓ in
 /-- In the chart at a cusp, the descended quotient agrees on a punctured neighbourhood of the cusp
-with the coefficient of the section divided by `(c(q) (2πi/w) q) ^ n`. -/
+with the coefficient of the section divided by $`(c(q) (2 \pi i / w) q)^n`. -/
 theorem descend_div_comp_cuspChart_symm_eventuallyEq
     (hF : ∀ g ∈ Γ', ∀ τ : ℍ,
       F (g • τ) = denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ (2 * (n : ℤ)) * F τ)
@@ -276,7 +292,7 @@ theorem descend_div_comp_cuspChart_symm_eventuallyEq
   exact descend_div_cuspChart_symm ω hΓ hF D le_rfl hs (mem_ball_zero_iff.mp hq) hq0
 
 omit [DiscreteTopology Γ] in
-/-- A global section is meromorphic on `ℍ`, where it is holomorphic. -/
+/-- A global section is meromorphic on $`\mathbb{H}`, where it is holomorphic. -/
 theorem meromorphicAt_coe_automorphySections {k : ℤ}
     (F : automorphySections Γ' k (univ : Set Γ.CompactifiedQuotient)) (τ : ℍ) :
     TauCeti.RiemannSurface.MeromorphicAt (F : ℍ → ℂ) τ :=
@@ -284,7 +300,7 @@ theorem meromorphicAt_coe_automorphySections {k : ℤ}
     (.of_forall fun σ ↦ (isAutomorphySection_coe F).mdifferentiableAt σ trivial)
 
 omit [DiscreteTopology Γ] in
-/-- A global section whose meromorphic function on `ℍ` is zero is zero. -/
+/-- A global section whose meromorphic function on $`\mathbb{H}` is zero is zero. -/
 theorem eq_zero_of_ofMeromorphic_eq_zero {k : ℤ}
     {F : automorphySections Γ' k (univ : Set Γ.CompactifiedQuotient)}
     (h : MeromorphicFunction.ofMeromorphic (meromorphicAt_coe_automorphySections F) = 0) :
@@ -296,9 +312,9 @@ theorem eq_zero_of_ofMeromorphic_eq_zero {k : ℤ}
   exact OnePoint.coe_injective hσ
 
 include hΓ in
-/-- The descent of `F / f ^ n` is meromorphic at every point of `X(Γ)`, for a section `F` of
-weight `2 n` over an open set containing the cusps that is meromorphic on `ℍ`: a global section,
-or a section with poles at finitely many orbits of `ℍ`. -/
+/-- The descent of $`F / f^n` is meromorphic at every point of $`X(\Gamma)`, for a section {lean}`F`
+of weight $`2 n` over an open set containing the cusps that is meromorphic on $`\mathbb{H}`: a
+global section, or a section with poles at finitely many orbits of $`\mathbb{H}`. -/
 theorem meromorphicAt_descend_div (hω : ∀ x, ω.MeromorphicAt x)
     {V : TopologicalSpace.Opens Γ.CompactifiedQuotient} (hV : ∀ C : Γ.CuspOrbit, ofCusp C ∈ V)
     (hF : IsAutomorphySection Γ' (2 * n) (V : Set Γ.CompactifiedQuotient) F)
@@ -332,8 +348,8 @@ variable (hω : ∀ x, ω.MeromorphicAt x) (hω₀ : ∀ x, ω.order x ≠ ⊤)
 variable {V : TopologicalSpace.Opens Γ.CompactifiedQuotient}
 
 include hΓ hω₀ in
-/-- **The defining identity.** The pullback to `ℍ` of the descent of `F / f ^ n`, times `f ^ n`,
-is `F`. -/
+/-- *The defining identity.* The pullback to $`\mathbb{H}` of the descent of $`F / f^n`, times
+$`f^n`, is {lean}`F`. -/
 theorem comap_ofMeromorphic_descend_mul (hV : ∀ C : Γ.CuspOrbit, ofCusp C ∈ V)
     (hF : IsAutomorphySection Γ' (2 * n) (V : Set Γ.CompactifiedQuotient) F)
     (hFm : ∀ τ : ℍ, TauCeti.RiemannSurface.MeromorphicAt F τ) :
@@ -358,8 +374,8 @@ theorem comap_ofMeromorphic_descend_mul (hV : ∀ C : Γ.CuspOrbit, ofCusp C ∈
     Pi.pow_apply, div_mul_cancel₀ _ (pow_ne_zero _ hne)]
 
 include hΓ hω₀ in
-/-- The descent of `F / f ^ n` is the meromorphic function `φ` on `X(Γ)` with
-`(φ ∘ π) f ^ n = F`. -/
+/-- The descent of $`F / f^n` is the meromorphic function {lean}`φ` on $`X(\Gamma)` with
+$`(\varphi \circ \pi) f^n = F`. -/
 theorem ofMeromorphic_descend_div_eq_iff (hV : ∀ C : Γ.CuspOrbit, ofCusp C ∈ V)
     (hF : IsAutomorphySection Γ' (2 * n) (V : Set Γ.CompactifiedQuotient) F)
     (hFm : ∀ τ : ℍ, TauCeti.RiemannSurface.MeromorphicAt F τ)
@@ -372,8 +388,8 @@ theorem ofMeromorphic_descend_div_eq_iff (hV : ∀ C : Γ.CuspOrbit, ofCusp C �
   exact ((compactifiedQuotientUpperHalfPlaneComap Γ).toRingHom.injective
     (mul_right_cancel₀ (pullbackCoeffPow_ne_zero ω hω hω₀ n) h)).symm
 
-/-- **Global sections of weight `2 n` as meromorphic functions on `X(Γ)`**: a global section `F`
-goes to the descent of `F / f ^ n`, where `f(τ) dτ = π^* ω`. -/
+/-- *Global sections of weight $`2 n` as meromorphic functions on $`X(\Gamma)`*: a global section
+$`F` goes to the descent of $`F / f^n`, where $`f(\tau) \, d\tau = \pi^* \omega`. -/
 def automorphySectionsToMeromorphic :
     automorphySections Γ' (2 * n) (univ : Set Γ.CompactifiedQuotient) →ₗ[ℂ]
       MeromorphicFunction Γ.CompactifiedQuotient where
@@ -402,7 +418,7 @@ theorem automorphySectionsToMeromorphic_apply
         (fun _ ↦ trivial) (isAutomorphySection_coe F) (meromorphicAt_coe_automorphySections F)) :=
   (rfl)
 
-/-- The section is recovered from its meromorphic function: `(φ ∘ π) f ^ n = F`. -/
+/-- The section is recovered from its meromorphic function: $`(\varphi \circ \pi) f^n = F`. -/
 theorem comap_automorphySectionsToMeromorphic_mul
     (F : automorphySections Γ' (2 * n) (univ : Set Γ.CompactifiedQuotient)) :
     compactifiedQuotientUpperHalfPlaneComap Γ (automorphySectionsToMeromorphic ω hΓ hω hω₀ F) *
@@ -411,7 +427,7 @@ theorem comap_automorphySectionsToMeromorphic_mul
   comap_ofMeromorphic_descend_mul ω hΓ hω hω₀ (V := ⊤) (fun _ ↦ trivial)
     (isAutomorphySection_coe F) (meromorphicAt_coe_automorphySections F)
 
-/-- **The map to meromorphic functions is injective.** -/
+/-- *The map to meromorphic functions is injective.* -/
 theorem automorphySectionsToMeromorphic_injective :
     Function.Injective (automorphySectionsToMeromorphic ω hΓ hω hω₀ (n := n)) := by
   rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
@@ -425,10 +441,10 @@ section Divisor
 variable [CompactSpace Γ.CompactifiedQuotient]
 
 include hω₀ in
-/-- **The divisor bound at an orbit of `ℍ`, with the denominator cleared.** At `x = [τ]`, where the
-stabilizer of `τ` has order `e`, a lower bound `-D_{2 n}(x) ≤ m` holds exactly when `e m`, the
-order at `τ` of the pullback of a function of order `m` at `x`, plus the order at `τ` of `f ^ n` is
-nonnegative. -/
+/-- *The divisor bound at an orbit of $`\mathbb{H}`, with the denominator cleared.* At
+$`x = [\tau]`, where the stabilizer of {lean}`τ` has order $`e`, a lower bound $`-D_{2 n}(x) \le m`
+holds exactly when $`e m`, the order at {lean}`τ` of the pullback of a function of order {lean}`m`
+at $`x`, plus the order at {lean}`τ` of $`f^n` is nonnegative. -/
 theorem coe_neg_automorphyDivisor_le_iff (τ : ℍ) (m : WithTop ℤ) :
     ((-automorphyDivisor ω n (ofQuotient (Quotient.mk _ τ)) : ℤ) : WithTop ℤ) ≤ m ↔
       0 ≤ (Nat.card (stabilizer Γ τ) : WithTop ℤ) * m +
@@ -454,7 +470,7 @@ theorem coe_neg_automorphyDivisor_le_iff (τ : ℍ) (m : WithTop ℤ) :
   rw [hord, hdiv, WithTop.coe_neg_ediv_le_iff_mul_add_nonneg (Nat.cast_pos.mpr he),
     WithTop.coe_natCast]
 
-/-- **The bound at an orbit of `ℍ`.** -/
+/-- *The bound at an orbit of $`\mathbb{H}`.* -/
 theorem neg_automorphyDivisor_le_order_ofQuotient
     (F : automorphySections Γ' (2 * n) (univ : Set Γ.CompactifiedQuotient)) (τ : ℍ) :
     ((-automorphyDivisor ω n (ofQuotient (Quotient.mk _ τ)) : ℤ) : WithTop ℤ) ≤
@@ -471,9 +487,9 @@ theorem neg_automorphyDivisor_le_order_ofQuotient
   exact (coe_neg_automorphyDivisor_le_iff ω hω hω₀ τ _).mpr h0
 
 include hω₀ in
-/-- **The order at a cusp.** If `s` lifts the scaling of a cusp datum `D`, the order of
-`F / f ^ n` at the cusp orbit of `D` is the order at `q = 0` of the coefficient of `F` in the
-automorphy frame, minus `D_{2 n}` there. -/
+/-- *The order at a cusp.* If {lean}`s` lifts the scaling of a cusp datum {lean}`D`, the order of
+$`F / f^n` at the cusp orbit of {lean}`D` is the order at $`q = 0` of the coefficient of {lean}`F`
+in the automorphy frame, minus $`D_{2 n}` there. -/
 theorem order_ofCusp_ofMeromorphic_descend_div (hV : ∀ C : Γ.CuspOrbit, ofCusp C ∈ V)
     (hF : IsAutomorphySection Γ' (2 * n) (V : Set Γ.CompactifiedQuotient) F)
     (hFm : ∀ τ : ℍ, TauCeti.RiemannSurface.MeromorphicAt F τ) (D : Γ.CuspDatum)
@@ -498,8 +514,9 @@ theorem order_ofCusp_ofMeromorphic_descend_div (hV : ∀ C : Γ.CuspOrbit, ofCus
     automorphyDivisor_apply, floor_mul_orbifoldDefect_ofCusp,
     WithTop.LinearOrderedAddCommGroup.coe_neg]
 
-/-- **The order at a cusp of a global section**: the order of `F / f ^ n` at the cusp orbit of
-`D` is the order at `q = 0` of the coefficient of `F` in the automorphy frame, minus `D_{2 n}`. -/
+/-- *The order at a cusp of a global section*: the order of $`F / f^n` at the cusp orbit of
+{lean}`D` is the order at $`q = 0` of the coefficient of {lean}`F` in the automorphy frame, minus
+$`D_{2 n}`. -/
 theorem order_ofCusp_automorphySectionsToMeromorphic
     (F : automorphySections Γ' (2 * n) (univ : Set Γ.CompactifiedQuotient)) (D : Γ.CuspDatum)
     {s : SL(2, ℝ)} (hs : (s : PSL(2, ℝ)) = D.scaling) :
@@ -510,7 +527,7 @@ theorem order_ofCusp_automorphySectionsToMeromorphic
   order_ofCusp_ofMeromorphic_descend_div ω hΓ hω hω₀ (V := ⊤) (fun _ ↦ trivial)
     (isAutomorphySection_coe F) (meromorphicAt_coe_automorphySections F) D hs
 
-/-- **The bound at a cusp.** -/
+/-- *The bound at a cusp.* -/
 theorem neg_automorphyDivisor_le_order_ofCusp
     (F : automorphySections Γ' (2 * n) (univ : Set Γ.CompactifiedQuotient)) (C : Γ.CuspOrbit) :
     ((-automorphyDivisor ω n (ofCusp C) : ℤ) : WithTop ℤ) ≤
@@ -527,7 +544,7 @@ variable {φ : MeromorphicFunction Γ.CompactifiedQuotient}
   (hφ : ∀ x, ((-automorphyDivisor ω n x : ℤ) : WithTop ℤ) ≤ MeromorphicFunction.order x φ)
 
 include hω₀ hφ in
-/-- Under the divisor bound, `(φ ∘ π) f ^ n` has no poles. -/
+/-- Under the divisor bound, $`(\varphi \circ \pi) f^n` has no poles. -/
 theorem comap_mul_pullbackCoeffPow_ne_infty (τ : ℍ) :
     (compactifiedQuotientUpperHalfPlaneComap Γ φ * pullbackCoeffPow ω hω n) τ ≠ ∞ := by
   rw [← MeromorphicFunction.order_nonneg_iff, AddValuation.map_mul,
@@ -542,7 +559,7 @@ theorem mdifferentiable_meromorphicLift :
     (comap_mul_pullbackCoeffPow_ne_infty ω hω hω₀ hφ τ)
 
 include hΓ hω₀ hφ in
-/-- **The transformation law of the lift.** -/
+/-- *The transformation law of the lift.* -/
 theorem meromorphicLift_smul {g : SL(2, ℝ)} (hg : g ∈ Γ') (τ : ℍ) :
     meromorphicLift ω hω n φ (g • τ) =
       denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ (2 * (n : ℤ)) *
@@ -563,9 +580,9 @@ theorem meromorphicLift_smul {g : SL(2, ℝ)} (hg : g ∈ Γ') (τ : ℍ) :
   ring
 
 include hω hω₀ hφ in
-/-- Near the cusp of `D`, the coefficient of the lift in the automorphy frame, read in the cusp
-chart, is `φ c ^ n (2πi/w) ^ n q ^ n` for the coefficient `c` of `ω`. It has a limit at `q = 0`,
-since its order there is nonnegative by the divisor bound at the cusp. -/
+/-- Near the cusp of {lean}`D`, the coefficient of the lift in the automorphy frame, read in the
+cusp chart, is $`\varphi c^n (2 \pi i / w)^n q^n` for the coefficient $`c` of {lean}`ω`. It has a
+limit at $`q = 0`, since its order there is nonnegative by the divisor bound at the cusp. -/
 private theorem exists_tendsto_cuspCoeff (D : Γ.CuspDatum) :
     ∃ L, Tendsto ((φ.finitePart ∘ (cuspChart D le_rfl).symm) * (ω.coeff (cuspChart D le_rfl) ^ n *
       fun q ↦ (2 * Real.pi * Complex.I / D.width) ^ n * q ^ n)) (𝓝[≠] 0) (𝓝 L) := by
@@ -590,8 +607,10 @@ private theorem exists_tendsto_cuspCoeff (D : Γ.CuspDatum) :
     linarith
 
 include hΓ hω₀ hφ in
-/-- **The lift is bounded at every cusp.** For `φ` satisfying the bound of the divisor `D_{2 n}`,
-the lift `(φ ∘ π) f ^ n` is bounded at the cusp of `D` in weight `2 n`. -/
+/-- *The lift is bounded at every cusp.* For {lean}`φ` satisfying the bound of the divisor
+$`D_{2 n}`, the lift $`(\varphi \circ \pi) f^n` is bounded at the cusp of {lean}`D` in weight
+$`2 n`.
+-/
 theorem isBoundedAt_meromorphicLift (D : Γ.CuspDatum) :
     OnePoint.IsBoundedAt D.cusp (meromorphicLift ω hω n φ) (2 * n) := by
   obtain ⟨s, hs⟩ := QuotientGroup.mk_surjective D.scaling
@@ -631,14 +650,14 @@ theorem isBoundedAt_meromorphicLift (D : Γ.CuspDatum) :
     (continuousAt_update_same.mpr hGL)
 
 include hΓ hω₀ hφ in
-/-- **The lift is a global section of weight `2 n`.** -/
+/-- *The lift is a global section of weight $`2 n`.* -/
 theorem isAutomorphySection_meromorphicLift :
     IsAutomorphySection Γ' (2 * n) (univ : Set Γ.CompactifiedQuotient)
       (meromorphicLift ω hω n φ) :=
   isAutomorphySection_univ_iff.mpr ⟨fun _ hg τ ↦ meromorphicLift_smul ω hΓ hω hω₀ hφ hg τ,
     mdifferentiable_meromorphicLift ω hω hω₀ hφ, isBoundedAt_meromorphicLift ω hΓ hω hω₀ hφ⟩
 
-/-- **The lift of `φ` is sent back to `φ`.** -/
+/-- *The lift of {lean}`φ` is sent back to {lean}`φ`.* -/
 theorem automorphySectionsToMeromorphic_meromorphicLift :
     automorphySectionsToMeromorphic ω hΓ hω hω₀ ⟨meromorphicLift ω hω n φ,
       mem_automorphySections_iff.mpr (isAutomorphySection_meromorphicLift ω hΓ hω hω₀ hφ)⟩ = φ :=
@@ -650,8 +669,9 @@ theorem automorphySectionsToMeromorphic_meromorphicLift :
 
 end Lift
 
-/-- **The image of the global sections of weight `2 n`** is the image of the global sections of
-`𝒪(D_{2 n})`: the meromorphic functions `φ` with `ord_x φ ≥ -D_{2 n}(x)` everywhere. -/
+/-- *The image of the global sections of weight $`2 n`* is the image of the global sections of
+$`\mathcal{O}(D_{2 n})`: the meromorphic functions $`\varphi` with
+$`\operatorname{ord}_x \varphi \ge -D_{2 n}(x)` everywhere. -/
 theorem range_automorphySectionsToMeromorphic :
     LinearMap.range (automorphySectionsToMeromorphic ω hΓ hω hω₀ (n := n)) =
       LinearMap.range (divisorSections.toMeromorphic (automorphyDivisor ω n)) := by
@@ -665,9 +685,10 @@ theorem range_automorphySectionsToMeromorphic :
     exact neg_automorphyDivisor_le_order_ofQuotient ω hΓ hω hω₀ F τ
   | ofCusp C => exact neg_automorphyDivisor_le_order_ofCusp ω hΓ hω hω₀ F C
 
-/-- **The weight-`2 n` automorphy sheaf is `𝒪(D_{2 n})` on global sections.** Dividing by
-`f ^ n`, where `f(τ) dτ = π^* ω`, identifies the global sections of weight `2 n` with the global
-sections of the divisor `D_{2 n} = n · div ω + Σ_x ⌊n δ(x)⌋ [x]`. -/
+/-- *The weight-$`2 n` automorphy sheaf is $`\mathcal{O}(D_{2 n})` on global sections.* Dividing by
+$`f^n`, where $`f(\tau) \, d\tau = \pi^* \omega`, identifies the global sections of weight $`2 n`
+with the global sections of the divisor
+$`D_{2 n} = n \cdot \operatorname{div}(\omega) + \sum_x \lfloor n \delta(x) \rfloor [x]`. -/
 def automorphySectionsEquivDivisorSections :
     automorphySections Γ' (2 * n) (univ : Set Γ.CompactifiedQuotient) ≃ₗ[ℂ]
       divisorSections (automorphyDivisor ω n) ⊤ :=
@@ -675,8 +696,8 @@ def automorphySectionsEquivDivisorSections :
     ((LinearEquiv.ofEq _ _ (range_automorphySectionsToMeromorphic ω hΓ hω hω₀)).trans
       (LinearEquiv.ofInjective _ (divisorSections.toMeromorphic_injective _)).symm)
 
-/-- The global section of `𝒪(D_{2 n})` attached to `F` is, as a meromorphic function on `X(Γ)`, the
-descent of `F / f ^ n`. -/
+/-- The global section of $`\mathcal{O}(D_{2 n})` attached to {lean}`F` is, as a meromorphic
+function on $`X(\Gamma)`, the descent of $`F / f^n`. -/
 @[simp]
 theorem toMeromorphic_automorphySectionsEquivDivisorSections
     (F : automorphySections Γ' (2 * n) (univ : Set Γ.CompactifiedQuotient)) :
@@ -685,8 +706,9 @@ theorem toMeromorphic_automorphySectionsEquivDivisorSections
   simp only [automorphySectionsEquivDivisorSections, LinearEquiv.trans_apply,
     LinearEquiv.ofInjective_symm_apply, LinearEquiv.coe_ofEq_apply, LinearEquiv.ofInjective_apply]
 
-/-- The inverse of `automorphySectionsEquivDivisorSections` sends a global section of
-`𝒪(D_{2 n})`, with meromorphic function `φ`, to the lift `(φ ∘ π) f ^ n`. -/
+/-- The inverse of {name}`automorphySectionsEquivDivisorSections` sends a global section of
+$`\mathcal{O}(D_{2 n})`, with meromorphic function $`\varphi`, to the lift
+$`(\varphi \circ \pi) f^n`. -/
 theorem coe_automorphySectionsEquivDivisorSections_symm_apply
     (s : divisorSections (automorphyDivisor ω n) ⊤) :
     ((automorphySectionsEquivDivisorSections ω hΓ hω hω₀).symm s : ℍ → ℂ) =
@@ -713,8 +735,9 @@ section Degree
 
 variable [CompactSpace Γ.CompactifiedQuotient]
 
-/-- **The total floor correction**, transformed by a function `g` with `g 0 = 0`: `g n` at every
-cusp plus `g ⌊n (e - 1) / e⌋` at every elliptic orbit of order `e`. -/
+/-- *The total floor correction*, transformed by a function {lean}`g` with {lean}`g 0 = 0`:
+{lean}`g n` at every cusp plus $`g \lfloor n (e - 1) / e\rfloor` at every elliptic orbit of order
+$`e`. -/
 theorem finsum_comp_floor_mul_orbifoldDefect (g : ℤ → ℤ) (hg : g 0 = 0) (n : ℕ) :
     ∑ᶠ x : Γ.CompactifiedQuotient, g ⌊(n : ℝ) * orbifoldDefect x⌋ =
       g n * Nat.card Γ.CuspOrbit + ∑ᶠ q ∈ Γ.ellipticOrbits,
@@ -745,8 +768,9 @@ theorem finsum_comp_floor_mul_orbifoldDefect (g : ℤ → ℤ) (hg : g 0 = 0) (n
 variable (hω : ∀ x, ω.MeromorphicAt x) (hω₀ : ∀ x, ω.order x ≠ ⊤)
 
 include hω hω₀ in
-/-- **The degree of the weight-`2 n` divisor**: `n (2 g - 2)` for `n · div ω`, plus `n` at every
-cusp and `⌊n (e - 1) / e⌋` at every elliptic orbit of order `e`. -/
+/-- *The degree of the weight-$`2 n` divisor*: $`n (2 g - 2)` for
+$`n \cdot \operatorname{div}(\omega)`, plus {lean}`n` at every cusp and
+$`\lfloor n (e - 1) / e\rfloor` at every elliptic orbit of order $`e`. -/
 theorem degree_automorphyDivisor (n : ℕ) :
     WeilDivisor.degree (automorphyDivisor ω n) =
       n * (2 * analyticGenus Γ.CompactifiedQuotient - 2) + n * Nat.card Γ.CuspOrbit +

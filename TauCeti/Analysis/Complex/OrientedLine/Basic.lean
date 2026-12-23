@@ -8,26 +8,30 @@ module
 public import Mathlib.Analysis.Complex.Circle
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import TauCeti.Analysis.Complex.Circle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Oriented lines of the complex plane
 
-An oriented line of the plane `ℂ` is represented by a pair `(e, c) ∈ Circle × ℝ`: the line
-`{z | e × z = c}` (`TauCeti.orientedLineSet`), oriented by its direction `e`, where
-`a × b = Im (conj a * b)`. The line through `z` with direction `e` is `(e, e × z)`
-(`TauCeti.orientedLineThrough`), and:
+An oriented line of the plane $`\mathbb{C}` is represented by a pair
+$`(e, c) \in \operatorname{Circle} \times \mathbb{R}`: the line $`\{z \mid e \times z = c\}`
+({forward}`TauCeti.orientedLineSet`), oriented by its direction $`e`, where
+$`a \times b = \operatorname{Im}(\operatorname{conj}(a) \cdot b)`. The line through $`z` with
+direction $`e` is $`(e, e \times z)` ({forward}`TauCeti.orientedLineThrough`), and:
 
-* `TauCeti.orientedLineSet_eq_range`: the line `(e, c)` is `{z + t e : t ∈ ℝ}` for any of its
-  points `z`;
-* `TauCeti.orientedLineThrough_eq_iff`: two (direction, point) pairs give the same oriented line
-  exactly when the directions agree and the points differ by a multiple of the direction;
-* `TauCeti.orientedLineSet_neg`, `TauCeti.orientedLineSet_eq_orientedLineSet_iff`: reversing the
-  orientation, `(e, c) ↦ (−e, −c)`, keeps the point set, and two representations have the same
-  point set exactly when they are equal or opposite;
-* `TauCeti.isOpen_setOf_orientedLineSet_inter_nonempty`: the oriented lines meeting an open set
-  form an open set, and `TauCeti.neg_mem_setOf_orientedLineSet_inter_nonempty_iff`: reversing the
-  orientation preserves the oriented lines meeting any set, so it is a homeomorphism of the space
-  of those lines (`TauCeti.orientedLineReversal`).
+* {forward}`TauCeti.orientedLineSet_eq_range`: the line $`(e, c)` is
+  $`\{z + t e : t \in \mathbb{R}\}` for any of its points $`z`;
+* {forward}`TauCeti.orientedLineThrough_eq_iff`: two (direction, point) pairs give the same oriented
+  line exactly when the directions agree and the points differ by a multiple of the direction;
+* {forward}`TauCeti.orientedLineSet_neg`, {forward}`TauCeti.orientedLineSet_eq_orientedLineSet_iff`:
+  reversing the orientation, $`(e, c) \mapsto (-e, -c)`, keeps the point set, and two
+  representations have the same point set exactly when they are equal or opposite;
+* {forward}`TauCeti.isOpen_setOf_orientedLineSet_inter_nonempty`: the oriented lines meeting an open
+  set form an open set, and {forward}`TauCeti.neg_mem_setOf_orientedLineSet_inter_nonempty_iff`:
+  reversing the orientation preserves the oriented lines meeting any set, so it is a homeomorphism
+  of the space of those lines ({forward}`TauCeti.orientedLineReversal`).
 -/
 
 public section
@@ -39,8 +43,10 @@ open scoped ComplexConjugate
 
 namespace TauCeti
 
-/-- The point set `{z | e × z = c}` of the oriented line `p = (e, c) ∈ Circle × ℝ`, where
-`a × b = Im (conj a * b)`; the line is oriented by its direction `e`. -/
+/-- The point set $`\{z \mid e \times z = c\}` of the oriented line
+$`p = (e, c) \in \operatorname{Circle} \times \mathbb{R}`, where
+$`a \times b = \operatorname{Im}(\operatorname{conj}(a) \cdot b)`; the line is oriented by its
+direction $`e`. -/
 def orientedLineSet (p : Circle × ℝ) : Set ℂ :=
   {z | (conj (p.1 : ℂ) * z).im = p.2}
 
@@ -48,7 +54,7 @@ theorem mem_orientedLineSet {p : Circle × ℝ} {z : ℂ} :
     z ∈ orientedLineSet p ↔ (conj (p.1 : ℂ) * z).im = p.2 :=
   Iff.rfl
 
-/-- The oriented line `(e, e × z)` through `z` with direction `e`. -/
+/-- The oriented line $`(e, e \times z)` through {lean}`z` with direction {lean}`e`. -/
 def orientedLineThrough (e : Circle) (z : ℂ) : Circle × ℝ :=
   (e, (conj (e : ℂ) * z).im)
 
@@ -60,7 +66,8 @@ theorem mem_orientedLineSet_orientedLineThrough (e : Circle) (z : ℂ) :
     z ∈ orientedLineSet (orientedLineThrough e z) := by
   rw [mem_orientedLineSet, orientedLineThrough_def]
 
-/-- The oriented line `(e, c)` is `{z + t e : t ∈ ℝ}` for any of its points `z`. -/
+/-- The oriented line $`(e, c)` is $`\{z + t e : t \in \mathbb{R}\}` for any of its points
+{lean}`z`. -/
 theorem orientedLineSet_eq_range {p : Circle × ℝ} {z : ℂ} (hz : z ∈ orientedLineSet p) :
     orientedLineSet p = range fun t : ℝ => z + t • (p.1 : ℂ) := by
   ext w
@@ -76,9 +83,9 @@ theorem orientedLineSet_eq_range {p : Circle × ℝ} {z : ℂ} (hz : z ∈ orien
     rw [mem_orientedLineSet, Circle.im_conj_mul_add_smul, hz]
 
 /-- Two (direction, point) pairs give the same oriented line exactly when the directions agree and
-the points differ by a real multiple of the direction: the oriented lines through `z` with
-direction `e` and through `z'` with direction `e'` agree exactly when `e = e'` and
-`z' = z + t e` for some real `t`. -/
+the points differ by a real multiple of the direction: the oriented lines through {lean}`z` with
+direction {lean}`e` and through {lean}`z'` with direction {lean}`e'` agree exactly when $`e = e'`
+and $`z' = z + t e` for some real $`t`. -/
 theorem orientedLineThrough_eq_iff {e e' : Circle} {z z' : ℂ} :
     orientedLineThrough e z = orientedLineThrough e' z' ↔
       e = e' ∧ ∃ t : ℝ, z' = z + t • (e : ℂ) := by
@@ -95,14 +102,14 @@ theorem orientedLineThrough_eq_iff {e e' : Circle} {z z' : ℂ} :
   · rintro ⟨rfl, t, rfl⟩
     rw [orientedLineThrough_def, orientedLineThrough_def, Circle.im_conj_mul_add_smul]
 
-/-- **Reversing the orientation** `(e, c) ↦ (−e, −c)` keeps the point set of the line. -/
+/-- *Reversing the orientation* $`(e, c) \mapsto (-e, -c)` keeps the point set of the line. -/
 @[simp]
 theorem orientedLineSet_neg (p : Circle × ℝ) : orientedLineSet (-p) = orientedLineSet p := by
   ext z
   simp only [mem_orientedLineSet, Prod.fst_neg, Prod.snd_neg, Circle.coe_neg, map_neg, neg_mul,
     neg_im, neg_inj]
 
-/-- A point of the line `(e, c)`: `c i e`. -/
+/-- A point of the line $`(e, c)`: $`c \, i \, e`. -/
 theorem smul_I_mul_mem_orientedLineSet (p : Circle × ℝ) :
     p.2 • (I * (p.1 : ℂ)) ∈ orientedLineSet p :=
   mem_orientedLineSet.2 (Circle.im_conj_mul_smul_I_mul p.1 p.2)
@@ -141,14 +148,15 @@ theorem orientedLineSet_eq_orientedLineSet_iff {p q : Circle × ℝ} :
     · rfl
     · exact (orientedLineSet_neg p).symm
 
-/-- Reversing the orientation `(e, c) ↦ (−e, −c)` preserves the oriented lines meeting `U`. -/
+/-- Reversing the orientation $`(e, c) \mapsto (-e, -c)` preserves the oriented lines meeting
+{lean}`U`. -/
 theorem neg_mem_setOf_orientedLineSet_inter_nonempty_iff {U : Set ℂ} {p : Circle × ℝ} :
     -p ∈ {q : Circle × ℝ | (orientedLineSet q ∩ U).Nonempty} ↔
       p ∈ {q : Circle × ℝ | (orientedLineSet q ∩ U).Nonempty} := by
   rw [mem_ofPred_eq, mem_ofPred_eq, orientedLineSet_neg]
 
-/-- **Reversing the orientation** `(e, c) ↦ (−e, −c)`, as a homeomorphism of the space of oriented
-lines meeting a set `U`. -/
+/-- *Reversing the orientation* $`(e, c) \mapsto (-e, -c)`, as a homeomorphism of the space of
+oriented lines meeting a set {lean}`U`. -/
 def orientedLineReversal (U : Set ℂ) :
     {p : Circle × ℝ // (orientedLineSet p ∩ U).Nonempty} ≃ₜ
       {p : Circle × ℝ // (orientedLineSet p ∩ U).Nonempty} :=
@@ -173,7 +181,7 @@ theorem orientedLineReversal_symm (U : Set ℂ) :
   Homeomorph.ext fun p =>
     (orientedLineReversal U).symm_apply_eq.2 (orientedLineReversal_orientedLineReversal U p).symm
 
-/-- **The lines meeting an open set form an open set.** -/
+/-- *The lines meeting an open set form an open set.* -/
 theorem isOpen_setOf_orientedLineSet_inter_nonempty {U : Set ℂ} (hU : IsOpen U) :
     IsOpen {p : Circle × ℝ | (orientedLineSet p ∩ U).Nonempty} := by
   refine isOpen_iff_mem_nhds.2 fun p ⟨z₀, hz₀, hU₀⟩ => ?_

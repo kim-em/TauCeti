@@ -7,25 +7,29 @@ module
 
 public import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments of power series with real coefficients
 
-A convergent power series with real coefficients is real on the real axis, where it sums to the
-real part of its complex sum (`HasSum.re_mul_pow_ofReal`, `HasSum.ofReal_re_eq_of_mul_pow`).
+A convergent power series with real coefficients is real on the real axis, where it sums to the real
+part of its complex sum ({forward}`HasSum.re_mul_pow_ofReal`,
+{forward}`HasSum.ofReal_re_eq_of_mul_pow`).
 
-For nonnegative coefficients `aₙ`, at least two of them nonzero, the ratio
-`(∑ n aₙ rⁿ) / (∑ aₙ rⁿ)` of the first moment to the zeroth is strictly increasing in `r`, for
-positive real `r` at which the first moment converges.
-`TauCeti.tsum_natCast_mul_mul_pow_mul_tsum_lt` states this after cross multiplication.
+For nonnegative coefficients $`a_n`, at least two of them nonzero, the ratio
+$`\left(\sum n a_n r^n\right) / \left(\sum a_n r^n\right)` of the first moment to the zeroth is
+strictly increasing in $`r`, for positive real $`r` at which the first moment converges.
+{forward}`TauCeti.tsum_natCast_mul_mul_pow_mul_tsum_lt` states this after cross multiplication.
 
-For nonnegative coefficients each `aₙ` is at most `(∑ aⱼ rʲ) / rⁿ`, at every `r > 0` at which the
-series converges (`TauCeti.le_div_pow_of_hasSum`); in the saddle-point method this is the
-saddle-point bound.
+For nonnegative coefficients each $`a_n` is at most $`\left(\sum a_j r^j\right) / r^n`, at every
+$`r > 0` at which the series converges ({forward}`TauCeti.le_div_pow_of_hasSum`); in the
+saddle-point method this is the saddle-point bound.
 
 ## References
 
-* P. Flajolet and R. Sedgewick, *Analytic Combinatorics*, Cambridge University Press, 2009,
+* P. Flajolet and R. Sedgewick, _Analytic Combinatorics_, Cambridge University Press, 2009,
   Chapter VIII: Corollary VIII.1, p. 549, and Note VIII.4, p. 550.
 -/
 
@@ -49,7 +53,7 @@ theorem _root_.HasSum.ofReal_re_eq_of_mul_pow {r : ℝ} {w : ℂ}
   simpa only [Complex.ofReal_mul, Complex.ofReal_pow] using
     Complex.hasSum_ofReal.mpr h.re_mul_pow_ofReal
 
-/-- For `0 ≤ r ≤ s`, `(m - n)(sᵐ rⁿ - rᵐ sⁿ) ≥ 0`. -/
+/-- For $`0 \le r \le s`, $`(m - n)(s^m r^n - r^m s^n) \ge 0`. -/
 theorem sub_mul_sub_pow_nonneg {r s : ℝ} (hr : 0 ≤ r) (hrs : r ≤ s) (m n : ℕ) :
     0 ≤ ((m : ℝ) - n) * (s ^ m * r ^ n - r ^ m * s ^ n) := by
   wlog h : n ≤ m generalizing m n
@@ -62,7 +66,7 @@ theorem sub_mul_sub_pow_nonneg {r s : ℝ} (hr : 0 ≤ r) (hrs : r ≤ s) (m n :
   exact mul_nonneg (mul_nonneg (pow_nonneg hr _) (pow_nonneg (hr.trans hrs) _))
     (sub_nonneg.mpr (pow_le_pow_left₀ hr hrs k))
 
-/-- For `0 < r < s` and `m ≠ n`, `(m - n)(sᵐ rⁿ - rᵐ sⁿ) > 0`. -/
+/-- For $`0 < r < s` and $`m \ne n`, $`(m - n)(s^m r^n - r^m s^n) > 0`. -/
 theorem sub_mul_sub_pow_pos {r s : ℝ} (hr : 0 < r) (hrs : r < s) {m n : ℕ} (hmn : m ≠ n) :
     0 < ((m : ℝ) - n) * (s ^ m * r ^ n - r ^ m * s ^ n) := by
   wlog h : n ≤ m generalizing m n
@@ -76,9 +80,10 @@ theorem sub_mul_sub_pow_pos {r s : ℝ} (hr : 0 < r) (hrs : r < s) {m n : ℕ} (
   exact mul_pos (mul_pos (pow_pos hr _) (pow_pos (hr.trans hrs) _))
     (sub_pos.mpr (pow_lt_pow_left₀ hrs hr.le (Nat.succ_ne_zero k)))
 
-/-- **The Boltzmann mean increases.** For `aₙ ≥ 0` with two nonzero coefficients and
-`0 < r < s` such that `∑ n aₙ sⁿ` converges,
-`(∑ n aₙ rⁿ)(∑ aₙ sⁿ) < (∑ n aₙ sⁿ)(∑ aₙ rⁿ)`. -/
+/-- *The Boltzmann mean increases.* For $`a_n \ge 0` with two nonzero coefficients and $`0 < r < s`
+such that $`\sum n a_n s^n` converges,
+$`\left(\sum n a_n r^n\right)\left(\sum a_n s^n\right) < \left(\sum n a_n s^n\right)\left(\sum a_n r^n\right)`.
+-/
 theorem tsum_natCast_mul_mul_pow_mul_tsum_lt (ha : ∀ n, 0 ≤ a n) {r s : ℝ} (hr : 0 < r)
     (hrs : r < s) (h1 : Summable fun n : ℕ ↦ (n : ℝ) * a n * s ^ n)
     {m₀ n₀ : ℕ} (hmn : m₀ ≠ n₀) (hm : a m₀ ≠ 0) (hn : a n₀ ≠ 0) :
@@ -120,10 +125,10 @@ theorem tsum_natCast_mul_mul_pow_mul_tsum_lt (ha : ∀ n, 0 ≤ a n) {r s : ℝ}
   rw [hF.tsum_add hFs, ← hswap] at h2
   linarith
 
-/-- **The saddle-point bound** (Flajolet–Sedgewick, Corollary VIII.1). If `aₙ ≥ 0` and
-`∑ aⱼ rʲ = S` for one `r > 0`, then `aₙ ≤ S/rⁿ` for every `n`. For the real coefficients of a
-complex power series `G z = ∑ aₙ zⁿ` that converges at `r`, `HasSum.re_mul_pow_ofReal` gives the
-hypothesis with `S = Re G(r)`. -/
+/-- *The saddle-point bound* (Flajolet–Sedgewick, Corollary VIII.1). If $`a_n \ge 0` and
+$`\sum a_j r^j = S` for one $`r > 0`, then $`a_n \le S/r^n` for every {lean}`n`. For the real
+coefficients of a complex power series $`G(z) = \sum a_n z^n` that converges at {lean}`r`,
+{name}`HasSum.re_mul_pow_ofReal` gives the hypothesis with $`S = \operatorname{Re} G(r)`. -/
 theorem le_div_pow_of_hasSum (ha : ∀ n, 0 ≤ a n) {r S : ℝ} (hr : 0 < r)
     (h : HasSum (fun j ↦ a j * r ^ j) S) (n : ℕ) : a n ≤ S / r ^ n := by
   rw [le_div_iff₀ (pow_pos hr n)]

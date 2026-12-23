@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Complex.Conformal.BoundaryCorrespondence
 import TauCeti.Analysis.Complex.Conformal.ImageSimplyConnected
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 
+set_option doc.verso true
+
 /-!
 # Conformal maps of the closed upper half-plane
 

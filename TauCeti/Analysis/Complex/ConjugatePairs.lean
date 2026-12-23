@@ -6,26 +6,31 @@ Authors: Bastiaan J Braams
 module
 
 public import Mathlib.Analysis.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products over complex-conjugate pairs
 
-A finite set of complex numbers that is stable under conjugation and contains no real number
-splits into conjugate pairs `z, conj z` with `0 < z.im`. If `f` commutes with conjugation, the
-product of `f` over such a set is therefore the product of the squared absolute values
-`normSq (f z)` over the points with positive imaginary part, a nonnegative real number. This
-applies to the values of an integer polynomial (`Polynomial.aeval_conj_int`) at the primitive
-`n`-th roots of unity, `n ≥ 3`, which are not real (`IsPrimitiveRoot.im_ne_zero`).
+A finite set of complex numbers that is stable under conjugation and contains no real number splits
+into conjugate pairs $`z, \operatorname{conj}(z)` with $`0 < \operatorname{Im}(z)`. If $`f` commutes
+with conjugation, the product of $`f` over such a set is therefore the product of the squared
+absolute values $`\operatorname{normSq}(f(z))` over the points with positive imaginary part, a
+nonnegative real number. This applies to the values of an integer polynomial
+({name (scope := "TauCeti.Analysis.RCLike.Polynomial")}`Polynomial.aeval_conj_int`) at the primitive
+$`n`-th roots of unity, $`n \ge 3`, which are not real
+({name (scope := "TauCeti.RingTheory.RootsOfUnity.Complex.Im")}`IsPrimitiveRoot.im_ne_zero`).
 
 ## Main results
 
-* `Complex.prod_eq_ofReal_prod_normSq`: the product over a conjugation-stable set without real
-  points of a function commuting with conjugation.
+* {forward}`Complex.prod_eq_ofReal_prod_normSq`: the product over a conjugation-stable set without
+  real points of a function commuting with conjugation.
 
 ## References
 
-The proofs are adapted from B. Braams, `lean-POLY` (<https://github.com/bjbraams/lean-POLY>),
-file `POLY/Cyclotomic/Discriminant.lean`.
+The proofs are adapted from B. Braams, lean-POLY ({url}`https://github.com/bjbraams/lean-POLY`),
+file POLY/Cyclotomic/Discriminant.lean.
 -/
 
 public section
@@ -34,9 +39,9 @@ open ComplexConjugate
 
 namespace Complex
 
-/-- If a finite set `s` of complex numbers is stable under conjugation and contains no real
-number, and `f` commutes with conjugation on `s`, then `∏ z ∈ s, f z` is the real number
-`∏ z ∈ s with 0 < z.im, normSq (f z)`. -/
+/-- If a finite set {lean}`s` of complex numbers is stable under conjugation and contains no real
+number, and {lean}`f` commutes with conjugation on {lean}`s`, then {lean}`∏ z ∈ s, f z` is the real
+number {lean}`∏ z ∈ s with 0 < z.im, normSq (f z)`. -/
 theorem prod_eq_ofReal_prod_normSq {s : Finset ℂ} (hs : ∀ z ∈ s, conj z ∈ s)
     (hre : ∀ z ∈ s, z.im ≠ 0) {f : ℂ → ℂ} (hf : ∀ z ∈ s, f (conj z) = conj (f z)) :
     ∏ z ∈ s, f z = ((∏ z ∈ s with 0 < z.im, normSq (f z) : ℝ) : ℂ) := by

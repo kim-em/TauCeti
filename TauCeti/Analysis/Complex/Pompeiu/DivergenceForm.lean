@@ -13,58 +13,65 @@ import TauCeti.Analysis.Complex.Pompeiu.Lp
 import TauCeti.Analysis.Complex.Wirtinger.Laplacian
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.InnerProductSpace.Harmonic.WeakInteriorLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy transform and the divergence-form Laplace equation
 
-Let `ξ` be locally integrable on an open set `Ω ⊆ ℂ` and solve the divergence-form Laplace
-equation `Δ ξ = ∂ₛ f + ∂ₜ g` weakly, that is,
+Let $`\xi` be locally integrable on an open set $`\Omega \subseteq \mathbb{C}` and solve the
+divergence-form Laplace equation $`\Delta \xi = \partial_s f + \partial_t g` weakly, that is,
 
-`∫ Δφ • ξ = -∫ (∂ₛφ • f + ∂ₜφ • g)` for every test function `φ` on `Ω`.
+$`\int \Delta\varphi \cdot \xi = -\int (\partial_s\varphi \cdot f + \partial_t\varphi \cdot g)` for
+every test function $`\varphi` on $`\Omega`.
 
-This file splits `ξ` into a particular solution built from the Cauchy transform
-`T h = π⁻¹ ∫ (w - z)⁻¹ h z` and a harmonic remainder, using only `bar∂ (T h) = h` and Weyl's
-lemma, with no general second-order theory.
+This file splits $`\xi` into a particular solution built from the Cauchy transform
+$`T(h) = \pi^{-1} \int (w - z)^{-1} h(z)` and a harmonic remainder, using only
+$`\bar\partial(T(h)) = h` and Weyl's lemma, with no general second-order theory.
 
-For real `f` and `g` and integrable `h` equal to `f + i g` almost everywhere near the test
-functions' supports, the particular solution is `ξ₀ = ½ Re (T h)`. Indeed, for a real test
-function `φ` put `ψ = ∂ₛφ - i ∂ₜφ = 2 ∂φ`, so that `bar∂ ψ = Δφ / 2` because `Δ = 4 ∂ bar∂`
-(`TauCeti.conjWirtingerDeriv_fderiv_sub_I_mul_fderiv_apply_one`). The weak form of
-`bar∂ (T h) = h` (`TauCeti.integral_conjWirtingerDeriv_smul_cauchyTransform`) gives
-`∫ (Δφ / 2) T h = -∫ ψ h`, and taking real parts,
-`∫ Δφ • Re (T h) = -2 ∫ (∂ₛφ • Re h + ∂ₜφ • Im h)`
-(`TauCeti.integral_laplacian_smul_re_cauchyTransform`). Hence `ξ - ξ₀` is weakly harmonic, and
-by Weyl's lemma it agrees almost everywhere with a harmonic function.
+For real $`f` and $`g` and integrable $`h` equal to $`f + i g` almost everywhere near the test
+functions' supports, the particular solution is $`\xi_0 = \tfrac12 \operatorname{Re}(T(h))`. Indeed,
+for a real test function $`\varphi` put
+$`\psi = \partial_s\varphi - i \partial_t\varphi = 2 \partial\varphi`, so that
+$`\bar\partial \psi = \Delta\varphi / 2` because $`\Delta = 4 \partial \bar\partial`
+({name}`TauCeti.conjWirtingerDeriv_fderiv_sub_I_mul_fderiv_apply_one`). The weak form of
+$`\bar\partial(T(h)) = h` ({name}`TauCeti.integral_conjWirtingerDeriv_smul_cauchyTransform`) gives
+$`\int (\Delta\varphi / 2)\, T(h) = -\int \psi h`, and taking real parts,
+$`\int \Delta\varphi \cdot \operatorname{Re}(T(h)) = -2 \int (\partial_s\varphi \cdot \operatorname{Re}(h) + \partial_t\varphi \cdot \operatorname{Im}(h))`
+({forward}`TauCeti.integral_laplacian_smul_re_cauchyTransform`). Hence $`\xi - \xi_0` is weakly
+harmonic, and by Weyl's lemma it agrees almost everywhere with a harmonic function.
 
-In practice `h = χ (f + i g)` for a cutoff `χ` equal to `1` on the region of interest. For
-vector-valued data the construction is applied in coordinates, with `χ` the indicator of the
-closure of an open set `U ⋐ Ω`: since `f, g ∈ Lʳ_loc(Ω)`, the data is compactly supported and in
-`Lʳ`, so `ξ₀` is locally `Lʳ` on the whole plane.
+In practice $`h = \chi (f + i g)` for a cutoff $`\chi` equal to $`1` on the region of interest. For
+vector-valued data the construction is applied in coordinates, with $`\chi` the indicator of the
+closure of an open set $`U \Subset \Omega`: since $`f, g \in L^r_{\mathrm{loc}}(\Omega)`, the data
+is compactly supported and in $`L^r`, so $`\xi_0` is locally $`L^r` on the whole plane.
 
 ## Main results
 
-* `TauCeti.integral_laplacian_smul_re_cauchyTransform`: `Re (T h)` solves
-  `Δ u = 2 (∂ₛ Re h + ∂ₜ Im h)` weakly.
-* `TauCeti.integral_laplacian_smul_half_re_cauchyTransform`: `½ Re (T h)` solves
-  `Δ u = ∂ₛ f + ∂ₜ g` weakly where `h = f + i g`.
-* `TauCeti.weaklyHarmonicOn_sub_half_re_cauchyTransform`: the remainder `ξ - ½ Re (T h)` is
-  weakly harmonic.
-* `TauCeti.exists_memLpLoc_weaklyHarmonicOn_sub_of_integral_laplacian_smul_eq`: the
-  decomposition `ξ = ξ₀ + v` on every `U ⋐ Ω` for finite-dimensional real coefficients, with
-  `ξ₀ ∈ Lʳ_loc` and `v` harmonic.
-* `TauCeti.exists_ae_eq_add_harmonicOnNhd_norm_fderiv_le_of_integral_laplacian_smul_eq`: on a
-  ball, together with the mean-value bounds on `v` and its derivative on a smaller closed ball,
+* {forward}`TauCeti.integral_laplacian_smul_re_cauchyTransform`: $`\operatorname{Re}(T(h))` solves
+  $`\Delta u = 2 (\partial_s \operatorname{Re}(h) + \partial_t \operatorname{Im}(h))` weakly.
+* {forward}`TauCeti.integral_laplacian_smul_half_re_cauchyTransform`:
+  $`\tfrac12 \operatorname{Re}(T(h))` solves $`\Delta u = \partial_s f + \partial_t g` weakly where
+  $`h = f + i g`.
+* {forward}`TauCeti.weaklyHarmonicOn_sub_half_re_cauchyTransform`: the remainder
+  $`\xi - \tfrac12 \operatorname{Re}(T(h))` is weakly harmonic.
+* {forward}`TauCeti.exists_memLpLoc_weaklyHarmonicOn_sub_of_integral_laplacian_smul_eq`: the
+  decomposition $`\xi = \xi_0 + v` on every $`U \Subset \Omega` for finite-dimensional real
+  coefficients, with $`\xi_0 \in L^r_{\mathrm{loc}}` and $`v` harmonic.
+* {forward}`TauCeti.exists_ae_eq_add_harmonicOnNhd_norm_fderiv_le_of_integral_laplacian_smul_eq`: on
+  a ball, together with the mean-value bounds on $`v` and its derivative on a smaller closed ball,
   with a constant independent of the data.
-* `TauCeti.exists_integral_laplacian_smul_re_cauchyTransform_ne`: the factor `½` cannot be
-  dropped.
+* {forward}`TauCeti.exists_integral_laplacian_smul_re_cauchyTransform_ne`: the factor $`\tfrac12`
+  cannot be dropped.
 
-The derivative of `ξ₀` lies in `Lʳ` for `1 < r < ∞` by the boundedness of the Beurling transform
-on `Lʳ`; that `W^{1,r}` statement is not part of this file.
+The derivative of $`\xi_0` lies in $`L^r` for $`1 < r < \infty` by the boundedness of the Beurling
+transform on $`L^r`; that $`W^{1,r}` statement is not part of this file.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix B.2 and B.4.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix B.2 and B.4.
 -/
 
 public noncomputable section
@@ -74,11 +81,12 @@ open scoped ENNReal NNReal Real Distributions ContDiff
 
 namespace TauCeti
 
-/-- **The real part of the Cauchy transform against the Laplacian.** For integrable complex data
-`h` and a compactly supported real `C²` function `φ`,
-`∫ Δφ • Re (T h) = -2 ∫ (∂ₛφ • Re h + ∂ₜφ • Im h)`.
-Writing `h = f + i g`, this says that `Re (T h)` solves `Δ u = 2 (∂ₛ f + ∂ₜ g)` weakly; the factor
-`2` comes from `Δ = 4 ∂ bar∂` and `bar∂ (T h) = h`. -/
+/-- *The real part of the Cauchy transform against the Laplacian.* For integrable complex data
+{lean}`h` and a compactly supported real $`C^2` function {lean}`φ`,
+$`\int \Delta\varphi \cdot \operatorname{Re}(T(h)) = -2 \int (\partial_s\varphi \cdot \operatorname{Re}(h) + \partial_t\varphi \cdot \operatorname{Im}(h))`.
+Writing $`h = f + i g`, this says that $`\operatorname{Re}(T(h))` solves
+$`\Delta u = 2 (\partial_s f + \partial_t g)` weakly; the factor $`2` comes from
+$`\Delta = 4 \partial \bar\partial` and $`\bar\partial(T(h)) = h`. -/
 theorem integral_laplacian_smul_re_cauchyTransform {h : ℂ → ℂ} (hh : Integrable h) {φ : ℂ → ℝ}
     (hc : HasCompactSupport φ) (hφ : ContDiff ℝ 2 φ) :
     ∫ w, Δ φ w • (cauchyTransform h w).re =
@@ -118,10 +126,12 @@ theorem integral_laplacian_smul_re_cauchyTransform {h : ℂ → ℂ} (hh : Integ
   rw [e1, neg_re, e2, integral_const_mul] at hre
   linarith
 
-/-- **The particular solution of the divergence-form Laplace equation.** Let `h` be integrable
-complex data with `h = f + i g` almost everywhere on `Ω` for real `f` and `g`. Then
-`ξ₀ = ½ Re (T h)` solves `Δ ξ₀ = ∂ₛ f + ∂ₜ g` weakly on `Ω`:
-`∫ Δφ • ξ₀ = -∫ (∂ₛφ • f + ∂ₜφ • g)` for every test function `φ` on `Ω`. -/
+/-- *The particular solution of the divergence-form Laplace equation.* Let {lean}`h` be integrable
+complex data with $`h = f + i g` almost everywhere on {lean}`Ω` for real {lean}`f` and {lean}`g`.
+Then $`\xi_0 = \tfrac12 \operatorname{Re}(T(h))` solves
+$`\Delta \xi_0 = \partial_s f + \partial_t g` weakly on {lean}`Ω`:
+$`\int \Delta\varphi \cdot \xi_0 = -\int (\partial_s\varphi \cdot f + \partial_t\varphi \cdot g)`
+for every test function {lean}`φ` on {lean}`Ω`. -/
 theorem integral_laplacian_smul_half_re_cauchyTransform {Ω : Opens ℂ} {h : ℂ → ℂ}
     (hh : Integrable h) {f g : ℂ → ℝ} (hfg : h =ᵐ[volume.restrict Ω] fun z ↦ f z + I * g z)
     (φ : 𝓓(Ω, ℝ)) :
@@ -144,11 +154,12 @@ theorem integral_laplacian_smul_half_re_cauchyTransform {Ω : Opens ℂ} {h : �
   rw [hcore]
   ring
 
-/-- **Divergence-form Laplace equation: the harmonic remainder.** Let `ξ` be locally integrable
-on `Ω` and solve `Δ ξ = ∂ₛ f + ∂ₜ g` weakly on `Ω`. If integrable complex data `h` agrees almost
-everywhere with `f + i g` on an open `Ω'' ≤ Ω`, then `ξ - ½ Re (T h)` is weakly harmonic on
-`Ω''`. Weyl's lemma (`TauCeti.WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq`) then makes it
-harmonic after modification on a null set. -/
+/-- *Divergence-form Laplace equation: the harmonic remainder.* Let {lean}`ξ` be locally integrable
+on {lean}`Ω` and solve $`\Delta \xi = \partial_s f + \partial_t g` weakly on {lean}`Ω`. If
+integrable complex data {lean}`h` agrees almost everywhere with $`f + i g` on an open
+$`\Omega'' \le \Omega`, then $`\xi - \tfrac12 \operatorname{Re}(T(h))` is weakly harmonic on
+{lean}`Ω''`. Weyl's lemma ({name}`TauCeti.WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq`) then makes
+it harmonic after modification on a null set. -/
 theorem weaklyHarmonicOn_sub_half_re_cauchyTransform {Ω Ω'' : Opens ℂ} (hΩ : Ω'' ≤ Ω)
     {ξ f g : ℂ → ℝ} (hξ : LocallyIntegrableOn ξ Ω)
     (hdiv : ∀ φ : 𝓓(Ω, ℝ), ∫ z, Δ (φ : ℂ → ℝ) z • ξ z =
@@ -165,14 +176,16 @@ theorem weaklyHarmonicOn_sub_half_re_cauchyTransform {Ω Ω'' : Opens ℂ} (hΩ 
   simpa only [TestFunction.monoCLM_apply, le_refl, hΩ, and_self, ite_true] using
     hdiv (TestFunction.monoCLM ℝ φ)
 
-/-- **Divergence-form Laplace equation: decomposition.** Let `V` be a finite-dimensional real
-normed space, `1 ≤ r ≤ ∞`, and let `ξ`, locally integrable on `Ω`, solve `Δ ξ = ∂ₛ f + ∂ₜ g`
-weakly on `Ω` with `f, g ∈ Lʳ_loc(Ω; V)`. On every open `U` with compact closure in `Ω`,
-`ξ = ξ₀ + v` almost everywhere, where `ξ₀` is locally `Lʳ` on the whole plane and solves
-`Δ ξ₀ = ∂ₛ f + ∂ₜ g` weakly on `U`, `ξ - ξ₀` is weakly harmonic on `U`, and `v` is harmonic on
-`U`.
+/-- *Divergence-form Laplace equation: decomposition.* Let {lean}`V` be a finite-dimensional real
+normed space, $`1 \le r \le \infty`, and let {lean}`ξ`, locally integrable on {lean}`Ω`, solve
+$`\Delta \xi = \partial_s f + \partial_t g` weakly on {lean}`Ω` with
+$`f, g \in L^r_{\mathrm{loc}}(\Omega; V)`. On every open {lean}`U` with compact closure in
+{lean}`Ω`, $`\xi = \xi_0 + v` almost everywhere, where $`\xi_0` is locally $`L^r` on the whole plane
+and solves $`\Delta \xi_0 = \partial_s f + \partial_t g` weakly on {lean}`U`, $`\xi - \xi_0` is
+weakly harmonic on {lean}`U`, and $`v` is harmonic on {lean}`U`.
 
-In coordinates, `ξ₀ = ½ Re T (1_{closure U} (f + i g))`, componentwise. -/
+In coordinates, $`\xi_0 = \tfrac12 \operatorname{Re} T(1_{\operatorname{closure} U} (f + i g))`,
+componentwise. -/
 theorem exists_memLpLoc_weaklyHarmonicOn_sub_of_integral_laplacian_smul_eq {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] {Ω U : Opens ℂ}
     (hUc : IsCompact (closure (U : Set ℂ))) (hUΩ : closure (U : Set ℂ) ⊆ Ω) {r : ℝ≥0∞}
@@ -255,13 +268,14 @@ theorem exists_memLpLoc_weaklyHarmonicOn_sub_of_integral_laplacian_smul_eq {V : 
   obtain ⟨v, hv, hξv⟩ := hwh.exists_harmonicOnNhd_ae_eq
   exact ⟨ξ₀, hξ₀, hid, hwh, v, hv, hξv.mono fun _ ↦ eq_add_of_sub_eq'⟩
 
-/-- **Divergence-form Laplace equation on a ball, with interior bounds.** Under the hypotheses of
-`TauCeti.exists_memLpLoc_weaklyHarmonicOn_sub_of_integral_laplacian_smul_eq`, if the closed ball
-of radius `R` about `c` lies in `Ω` and `ρ < R`, then on the open ball `ξ = ξ₀ + v` almost
-everywhere, with `ξ₀` locally `Lʳ` solving `Δ ξ₀ = ∂ₛ f + ∂ₜ g` weakly on the ball and `v`
-harmonic there, and by the mean value property `v` and its derivative are bounded on the closed
-ball of radius `ρ` by a constant times the `L¹` norm of `ξ - ξ₀` on the ball of radius `R`. The
-constant is chosen before `ξ`, `f` and `g`, so it does not depend on them. -/
+/-- *Divergence-form Laplace equation on a ball, with interior bounds.* Under the hypotheses of
+{name}`TauCeti.exists_memLpLoc_weaklyHarmonicOn_sub_of_integral_laplacian_smul_eq`, if the closed
+ball of radius {lean}`R` about {lean}`c` lies in {lean}`Ω` and $`\rho < R`, then on the open ball
+$`\xi = \xi_0 + v` almost everywhere, with $`\xi_0` locally $`L^r` solving
+$`\Delta \xi_0 = \partial_s f + \partial_t g` weakly on the ball and $`v` harmonic there, and by the
+mean value property $`v` and its derivative are bounded on the closed ball of radius {lean}`ρ` by a
+constant times the $`L^1` norm of $`\xi - \xi_0` on the ball of radius {lean}`R`. The constant is
+chosen before $`\xi`, $`f` and $`g`, so it does not depend on them. -/
 theorem exists_ae_eq_add_harmonicOnNhd_norm_fderiv_le_of_integral_laplacian_smul_eq {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] {Ω : Opens ℂ} {c : ℂ}
     {ρ R : ℝ} (hρR : ρ < R) (hRΩ : closedBall c R ⊆ Ω) {r : ℝ≥0∞} (hr : 1 ≤ r) :
@@ -293,10 +307,12 @@ theorem exists_ae_eq_add_harmonicOnNhd_norm_fderiv_le_of_integral_laplacian_smul
   obtain ⟨v, hv, hξv, hN⟩ := hC hwh hint
   exact ⟨ξ₀, v, hξ₀, hid, hv, hξv.mono fun _ ↦ eq_add_of_sub_eq', hN⟩
 
-/-- **Check: the factor `½` is needed.** Without it, `Re (T h)` does not solve the
-divergence-form equation `Δ u = ∂ₛ (Re h) + ∂ₜ (Im h)`: by
-`TauCeti.integral_laplacian_smul_re_cauchyTransform` it solves the same equation with right-hand
-side doubled, and the two differ for `h = ∂ₛφ` with `φ` a bump function. -/
+/-- *Check: the factor $`\tfrac12` is needed.* Without it, $`\operatorname{Re}(T(h))` does not solve
+the divergence-form equation
+$`\Delta u = \partial_s (\operatorname{Re}(h)) + \partial_t (\operatorname{Im}(h))`: by
+{name}`TauCeti.integral_laplacian_smul_re_cauchyTransform` it solves the same equation with
+right-hand side doubled, and the two differ for $`h = \partial_s\varphi` with $`\varphi` a bump
+function. -/
 theorem exists_integral_laplacian_smul_re_cauchyTransform_ne :
     ∃ (h : ℂ → ℂ) (φ : ℂ → ℝ), Integrable h ∧ HasCompactSupport φ ∧ ContDiff ℝ ∞ φ ∧
       ∫ w, Δ φ w • (cauchyTransform h w).re ≠

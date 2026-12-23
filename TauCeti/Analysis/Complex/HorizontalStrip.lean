@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Convex.Basic
 import Mathlib.Analysis.Complex.Convex
 import TauCeti.Topology.Frontier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Horizontal strips
@@ -17,21 +20,23 @@ Positive real scalings and complex translations map horizontal strips bijectivel
 onto the strips whose endpoints undergo the corresponding real affine map. These
 maps rescale logarithmic strip coordinates to arbitrary boundary heights.
 
-The symmetric strip `|Im z| < a` is open and convex (`TauCeti.isOpen_setOf_abs_im_lt`,
-`TauCeti.convex_setOf_abs_im_lt`), hence preconnected.
+The symmetric strip $`|\operatorname{Im} z| < a` is open and convex
+({forward}`TauCeti.isOpen_setOf_abs_im_lt`, {forward}`TauCeti.convex_setOf_abs_im_lt`), hence
+preconnected.
 
-A map recovered up to integer multiples of `i`, such as an exponential end lift of a
+A map recovered up to integer multiples of $`i`, such as an exponential end lift of a
 cylindrical end, is injective on every set whose imaginary parts vary by less than one, such as a
-horizontal strip of height one (`TauCeti.Complex.injOn_of_exists_eq_add_intCast_mul_I`).
+horizontal strip of height one ({forward}`TauCeti.Complex.injOn_of_exists_eq_add_intCast_mul_I`).
 
-An open set of the plane whose frontier is, to the right of some `R`, exactly the two horizontal
-lines bounding a strip, and which misses a point of the strip to the right of `R`, agrees to the
-right of `R` with the complement of the closed strip.
+An open set of the plane whose frontier is, to the right of some $`R`, exactly the two horizontal
+lines bounding a strip, and which misses a point of the strip to the right of $`R`, agrees to the
+right of $`R` with the complement of the closed strip.
 
-If, as `s → ±∞`, the maps `t ↦ u (s + i t)` on the strip `ℝ × [0, 1]` converge jointly in `s` and
-`t ∈ [0, 1]` to limits lying in an open set `U`, as the ends of finite-energy Floer strips converge
-to chords, then `u` maps the ends `|ℜ z| ≥ T` into `U` for some `T`
-(`TauCeti.exists_forall_mem_of_tendsto_strip_ends`), by compactness of `[0, 1]`.
+If, as $`s \to \pm\infty`, the maps $`t \mapsto u(s + i t)` on the strip $`\mathbb{R} \times [0, 1]`
+converge jointly in $`s` and $`t \in [0, 1]` to limits lying in an open set $`U`, as the ends of
+finite-energy Floer strips converge to chords, then $`u` maps the ends $`|\mathfrak{R} z| \ge T`
+into $`U` for some $`T` ({forward}`TauCeti.exists_forall_mem_of_tendsto_strip_ends`), by compactness
+of $`[0, 1]`.
 -/
 
 public section
@@ -48,11 +53,11 @@ theorem bijOn_ofReal_mul_add_horizontalStrip {s : ℝ} (hs : 0 < s) (c : ℂ) (l
   ((Equiv.mulLeft₀ (s : ℂ) (ofReal_ne_zero.mpr hs.ne')).trans (Equiv.addRight c)).bijOn
     fun w => by simp [hs]
 
-/-- The horizontal strip `|Im z| < a` is open. -/
+/-- The horizontal strip $`|\operatorname{Im} z| < a` is open. -/
 theorem isOpen_setOf_abs_im_lt (a : ℝ) : IsOpen {z : ℂ | |z.im| < a} :=
   isOpen_lt (continuous_abs.comp continuous_im) continuous_const
 
-/-- The horizontal strip `|Im z| < a` is convex. -/
+/-- The horizontal strip $`|\operatorname{Im} z| < a` is convex. -/
 theorem convex_setOf_abs_im_lt (a : ℝ) : Convex ℝ {z : ℂ | |z.im| < a} := by
   have hS : {z : ℂ | |z.im| < a} = {z | -a < z.im} ∩ {z | z.im < a} := by
     ext; simp [abs_lt]
@@ -62,11 +67,12 @@ section StripEnds
 
 open Filter Topology
 
-/-- **The ends of a strip converging into an open set.** Let `u` be a map from the strip
-`ℝ × [0, 1]` to a topological space, and suppose that as `s → -∞` and as `s → +∞` the maps
-`t ↦ u (s + i t)` converge to `x` and to `y`, jointly in `s` and `t ∈ [0, 1]`, as the ends of a
-strip converge to the chords at its ends. If an open set `U` contains `x t` and `y t` for every
-`t ∈ [0, 1]`, then `u` maps the two ends `|ℜ z| ≥ T` of the strip into `U`, for some `T`. -/
+/-- *The ends of a strip converging into an open set.* Let {lean}`u` be a map from the strip
+$`\mathbb{R} \times [0, 1]` to a topological space, and suppose that as $`s \to -\infty` and as
+$`s \to +\infty` the maps $`t \mapsto u(s + i t)` converge to {lean}`x` and to {lean}`y`, jointly in
+$`s` and $`t \in [0, 1]`, as the ends of a strip converge to the chords at its ends. If an open set
+{lean}`U` contains $`x(t)` and $`y(t)` for every $`t \in [0, 1]`, then {lean}`u` maps the two ends
+$`|\mathfrak{R} z| \ge T` of the strip into {lean}`U`, for some $`T`. -/
 theorem exists_forall_mem_of_tendsto_strip_ends {X : Type*} [TopologicalSpace X] {u : ℂ → X}
     {x y : ℝ → X} {U : Set X} (hU : IsOpen U) (hx : ∀ t ∈ Icc (0 : ℝ) 1, x t ∈ U)
     (hy : ∀ t ∈ Icc (0 : ℝ) 1, y t ∈ U)
@@ -104,11 +110,11 @@ namespace TauCeti.Complex
 
 open Set
 
-/-- A map `f` on `ℂ` whose composite with some `g` recovers every point of a set `s` up to an
-integer multiple of `i` is injective on `s` if the imaginary parts of any two points of `s` differ
-by less than one: two points with the same image differ by an integer multiple of `i`. This is the
-injectivity of the exponential end lifts of cylindrical ends on horizontal strips of height one,
-with `g` a logarithmic end coordinate. -/
+/-- A map {lean}`f` on $`\mathbb{C}` whose composite with some {lean}`g` recovers every point of a
+set {lean}`s` up to an integer multiple of $`i` is injective on {lean}`s` if the imaginary parts of
+any two points of {lean}`s` differ by less than one: two points with the same image differ by an
+integer multiple of $`i`. This is the injectivity of the exponential end lifts of cylindrical ends
+on horizontal strips of height one, with {lean}`g` a logarithmic end coordinate. -/
 theorem injOn_of_exists_eq_add_intCast_mul_I {α : Type*} {f : ℂ → α} {g : α → ℂ} {s : Set ℂ}
     (h : ∀ z ∈ s, ∃ k : ℤ, g (f z) = z + k * Complex.I)
     (hs : ∀ a ∈ s, ∀ b ∈ s, a.im - b.im ∈ Ioo (-1) 1) :
@@ -137,9 +143,10 @@ namespace IsPreconnected
 
 open Complex Set
 
-/-- If, to the right of `R`, the frontier of a set `U ⊆ ℂ` lies on the two horizontal lines at
-heights `a` and `b`, then a preconnected set `s` lying to the right of `R` and avoiding both lines
-is contained in `U` as soon as it meets `U`. -/
+/-- If, to the right of {lean}`R`, the frontier of a set $`U \subseteq \mathbb{C}` lies on the two
+horizontal lines at heights {lean}`a` and {lean}`b`, then a preconnected set {lean}`s` lying to the
+right of {lean}`R` and avoiding both lines is contained in {lean}`U` as soon as it meets {lean}`U`.
+-/
 theorem subset_of_forall_mem_frontier_im_eq_or_eq {U s : Set ℂ} {R a b : ℝ}
     (hs : IsPreconnected s) (hfr : ∀ w ∈ frontier U, R < w.re → w.im = a ∨ w.im = b)
     (havoid : ∀ w ∈ s, R < w.re ∧ w.im ≠ a ∧ w.im ≠ b) (hmeet : (s ∩ U).Nonempty) : s ⊆ U :=
@@ -153,10 +160,10 @@ namespace IsOpen
 
 open Complex Set
 
-/-- If the frontier of an open set `U ⊆ ℂ` is, to the right of `R`, exactly the two horizontal
-lines at heights `lo` and `hi`, and a point `z` of the band between them to the right of `R` is not
-in `U`, then every point of `U` to the right of `R` lies strictly below or strictly above the
-band. -/
+/-- If the frontier of an open set $`U \subseteq \mathbb{C}` is, to the right of {lean}`R`, exactly
+the two horizontal lines at heights {lean}`lo` and {lean}`hi`, and a point {lean}`z` of the band
+between them to the right of {lean}`R` is not in {lean}`U`, then every point of {lean}`U` to the
+right of {lean}`R` lies strictly below or strictly above the band. -/
 private theorem im_lt_or_lt_im_of_mem_of_mem_frontier_iff_im_eq_or_eq {U : Set ℂ}
     (hUo : IsOpen U) {R hi lo : ℝ}
     (hline : ∀ w : ℂ, R < w.re → (w ∈ frontier U ↔ w.im = hi ∨ w.im = lo)) {z : ℂ}
@@ -173,10 +180,10 @@ private theorem im_lt_or_lt_im_of_mem_of_mem_frontier_iff_im_eq_or_eq {U : Set �
     ⟨w, ⟨hwR, lt_of_le_of_ne hw.1 (Ne.symm hne.2), lt_of_le_of_ne hw.2 hne.1⟩, hwU⟩
   exact hz (hS ⟨hzR, hzlo, hzhi⟩)
 
-/-- If the frontier of an open set `U ⊆ ℂ` is, to the right of `R`, exactly the two horizontal
-lines at heights `lo` and `hi`, and a point `z` of the band between them to the right of `R` is
-not in `U`, then to the right of `R` the set `U` is exactly the set of points strictly below or
-strictly above the band. -/
+/-- If the frontier of an open set $`U \subseteq \mathbb{C}` is, to the right of {lean}`R`, exactly
+the two horizontal lines at heights {lean}`lo` and {lean}`hi`, and a point {lean}`z` of the band
+between them to the right of {lean}`R` is not in {lean}`U`, then to the right of {lean}`R` the set
+{lean}`U` is exactly the set of points strictly below or strictly above the band. -/
 theorem mem_iff_im_lt_or_lt_im_of_mem_frontier_iff_im_eq_or_eq {U : Set ℂ} (hUo : IsOpen U)
     {R hi lo : ℝ} (hline : ∀ w : ℂ, R < w.re → (w ∈ frontier U ↔ w.im = hi ∨ w.im = lo))
     {z : ℂ} (hzR : R < z.re) (hzlo : lo < z.im) (hzhi : z.im < hi) (hz : z ∉ U) {w : ℂ}

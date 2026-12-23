@@ -7,17 +7,19 @@ module
 
 public import TauCeti.Analysis.Complex.Conformal.Removability.Basic
 
+set_option doc.verso true
+
 /-!
 # Painlevé removability across a circle
 
-A circle is a removable set for continuous holomorphic functions: if `F`, with values in a complex
-Banach space, is continuous on an open set `Ω ⊆ ℂ` and holomorphic on `Ω` off a circle, then `F` is
-holomorphic on all of `Ω`. A circle of non-positive radius is empty or a point, handled by line
-removability.
+A circle is a removable set for continuous holomorphic functions: if $`F`, with values in a complex
+Banach space, is continuous on an open set $`\Omega \subseteq \mathbb{C}` and holomorphic on
+$`\Omega` off a circle, then $`F` is holomorphic on all of $`\Omega`. A circle of non-positive
+radius is empty or a point, handled by line removability.
 
 The proof reduces to Painlevé removability of the real axis from
-`Conformal/Removability/Basic.lean`. Two fractional-linear charts cover the circle, with each
-chart carrying the real axis to the circle and omitting one point.
+{module}`TauCeti.Analysis.Complex.Conformal.Removability.Basic`. Two fractional-linear charts cover
+the circle, with each chart carrying the real axis to the circle and omitting one point.
 -/
 
 public section
@@ -28,12 +30,12 @@ open Complex Metric Set
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
 
-/-- A fractional-linear parametrisation of the circle centred at `c` through `c + a`.
-It maps the real axis to that circle and omits `c + a`. -/
+/-- A fractional-linear parametrisation of the circle centred at {lean}`c` through $`c + a`.
+It maps the real axis to that circle and omits $`c + a`. -/
 private noncomputable def circleLineMap (c a w : ℂ) : ℂ :=
   c + a * ((w - I) / (w + I))
 
-/-- The inverse coordinate to `circleLineMap`, away from its omitted point `c + a`. -/
+/-- The inverse coordinate to {name}`circleLineMap`, away from its omitted point $`c + a`. -/
 private noncomputable def circleLineMapInv (c a z : ℂ) : ℂ :=
   I * ((a + (z - c)) / (a - (z - c)))
 
@@ -165,9 +167,10 @@ private theorem differentiableOn_of_continuousOn_of_differentiableOn_diff_sphere
     dsimp only [φ, ψ]
     rw [circleLineMap_circleLineMapInv ha (by simpa using hz.2)]
 
-/-- **Painlevé removability across a circle.** A function from `ℂ` to a complex Banach space,
-continuous on an open set `Ω ⊆ ℂ` and holomorphic off a circle, is holomorphic throughout `Ω`. For
-a negative radius the circle is empty, and for radius `0` it is a single point. -/
+/-- *Painlevé removability across a circle.* A function from $`\mathbb{C}` to a complex Banach
+space, continuous on an open set $`\Omega \subseteq \mathbb{C}` and holomorphic off a circle, is
+holomorphic throughout {lean}`Ω`. For a negative radius the circle is empty, and for radius $`0` it
+is a single point. -/
 theorem differentiableOn_of_continuousOn_of_differentiableOn_diff_sphere
     {Ω : Set ℂ} {F : ℂ → E} {c : ℂ} {r : ℝ}
     (hΩ : IsOpen Ω) (hcont : ContinuousOn F Ω)

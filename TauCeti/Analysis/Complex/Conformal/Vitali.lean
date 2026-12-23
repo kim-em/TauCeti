@@ -9,6 +9,9 @@ public import TauCeti.Analysis.Complex.HolomorphicFunctions.Montel.Basic
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Topology.UniformSpace.Ascoli
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vitali's convergence theorem
@@ -16,59 +19,60 @@ import Mathlib.Topology.UniformSpace.Ascoli
 Vitali's theorem upgrades pointwise convergence on a set with an accumulation point to locally
 uniform convergence for a locally bounded sequence of holomorphic maps.
 
-The proof applies `TauCeti.montel` twice. First choose one locally uniform subsequential limit `g`.
-For an arbitrary subsequence, Montel supplies a further locally uniform limit `q`. Both limits
-agree on the pointwise convergence set, hence on the whole preconnected domain by Mathlib's
-analytic identity theorem
-`AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq`. Thus every subsequence has a further
-subsequence converging to `g` uniformly on each compact subset, and the sequential convergence
-criterion `tendsto_of_subseq_tendsto` gives locally uniform convergence of the original sequence.
+The proof applies {name}`TauCeti.montel` twice. First choose one locally uniform subsequential limit
+$`g`. For an arbitrary subsequence, Montel supplies a further locally uniform limit $`q`. Both
+limits agree on the pointwise convergence set, hence on the whole preconnected domain by Mathlib's
+analytic identity theorem {name}`AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq`. Thus every
+subsequence has a further subsequence converging to $`g` uniformly on each compact subset, and the
+sequential convergence criterion
+{name (full := Filter.tendsto_of_subseq_tendsto)}`tendsto_of_subseq_tendsto` gives locally uniform
+convergence of the original sequence.
 
-When the family already converges pointwise on the *whole* of `Ω`, none of that machinery is
-needed. Local boundedness makes the family equicontinuous on `Ω`
-(`TauCeti.IsLocallyBoundedOn.equicontinuousOn`, the equicontinuity half of Montel's theorem), and
-on an equicontinuous family pointwise convergence *is* uniform convergence on each compact subset,
-by Mathlib's Arzelà–Ascoli lemma `Equicontinuous.tendsto_uniformFun_iff_pi`. This is why the
-whole-domain statements below are not corollaries of `TauCeti.vitali`: they spend no identity
-theorem, hence need neither an accumulation point nor connectivity of `Ω`, and no selection
-theorem, hence do not run on `TauCeti.montel` at all.
+When the family already converges pointwise on the _whole_ of $`\Omega`, none of that machinery is
+needed. Local boundedness makes the family equicontinuous on $`\Omega`
+({name}`TauCeti.IsLocallyBoundedOn.equicontinuousOn`, the equicontinuity half of Montel's theorem),
+and on an equicontinuous family pointwise convergence _is_ uniform convergence on each compact
+subset, by Mathlib's Arzelà–Ascoli lemma {name}`Equicontinuous.tendsto_uniformFun_iff_pi`. This is
+why the whole-domain statements below are not corollaries of {forward}`TauCeti.vitali`: they spend
+no identity theorem, hence need neither an accumulation point nor connectivity of $`\Omega`, and no
+selection theorem, hence do not run on {name}`TauCeti.montel` at all.
 
 ## Main results
 
-* `TauCeti.vitali` — a locally bounded sequence of holomorphic maps on an open *preconnected*
-  `Ω` which converges pointwise on a set with an accumulation point in the domain converges locally
-  uniformly to a holomorphic map.
-* `TauCeti.vitali_of_tendsto` — the same theorem with a prescribed pointwise limit on the
+* {forward}`TauCeti.vitali` — a locally bounded sequence of holomorphic maps on an open
+  _preconnected_ $`\Omega` which converges pointwise on a set with an accumulation point in the
+  domain converges locally uniformly to a holomorphic map.
+* {forward}`TauCeti.vitali_of_tendsto` — the same theorem with a prescribed pointwise limit on the
   convergence set.
-* `TauCeti.tendstoLocallyUniformlyOn_of_isLocallyBoundedOn_of_forall_tendsto` — a locally bounded
-  family of holomorphic maps converging pointwise on the whole of `Ω` along any filter converges to
-  that limit **locally uniformly**: on such a family, pointwise convergence and locally uniform
-  convergence are the same thing.
-* `TauCeti.exists_differentiableOn_tendstoLocallyUniformlyOn_of_isLocallyBoundedOn` — its
-  existential companion, for a consumer who knows the family converges at each point of `Ω`
+* {forward}`TauCeti.tendstoLocallyUniformlyOn_of_isLocallyBoundedOn_of_forall_tendsto` — a locally
+  bounded family of holomorphic maps converging pointwise on the whole of $`\Omega` along any filter
+  converges to that limit *locally uniformly*: on such a family, pointwise convergence and locally
+  uniform convergence are the same thing.
+* {forward}`TauCeti.exists_differentiableOn_tendstoLocallyUniformlyOn_of_isLocallyBoundedOn` — its
+  existential companion, for a consumer who knows the family converges at each point of $`\Omega`
   without a name for the limit.
 
 Holomorphy of such a pointwise limit, and termwise differentiation along it, are then Mathlib's
-`TendstoLocallyUniformlyOn.differentiableOn` and `TendstoLocallyUniformlyOn.deriv` applied to the
-third of these.
+{name}`TendstoLocallyUniformlyOn.differentiableOn` and {name}`TendstoLocallyUniformlyOn.deriv`
+applied to the third of these.
 
 ## The target space
 
-`TauCeti.vitali` runs `TauCeti.montel`, which needs a proper target, so it is stated for a proper
-complex normed space `E`; over `ℂ` these are exactly the finite-dimensional ones, `ℂ` itself
-included. Vitali's theorem does hold for an arbitrary Banach target (Arendt and Nikolski,
-*Vector-valued holomorphic functions revisited*, Math. Z. **234** (2000), §2), but by a different
-argument — convergence of the Taylor coefficients at an accumulation point, and a clopen
-propagation — so that generality is a separate theorem rather than a weakening of this one. The
-whole-domain statements spend no selection theorem, so they hold for an arbitrary complex normed
+{forward}`TauCeti.vitali` runs {name}`TauCeti.montel`, which needs a proper target, so it is stated
+for a proper complex normed space $`E`; over $`\mathbb{C}` these are exactly the finite-dimensional
+ones, $`\mathbb{C}` itself included. Vitali's theorem does hold for an arbitrary Banach target
+(Arendt and Nikolski, _Vector-valued holomorphic functions revisited_, Math. Z. *234* (2000), §2),
+but by a different argument — convergence of the Taylor coefficients at an accumulation point, and a
+clopen propagation — so that generality is a separate theorem rather than a weakening of this one.
+The whole-domain statements spend no selection theorem, so they hold for an arbitrary complex normed
 target, complete where holomorphy of the limit is concluded.
 
 ## References
 
 * [Mathlib PR #33505](https://github.com/leanprover-community/mathlib4/pull/33505), the preceding
   human-curated Riemann-mapping development and its local analytic prerequisites.
-* L. Ahlfors, *Complex Analysis*, Ch. 5 §5.
-* J. B. Conway, *Functions of One Complex Variable I* (GTM 11), Ch. VII §2.
+* L. Ahlfors, _Complex Analysis_, Ch. 5 §5.
+* J. B. Conway, _Functions of One Complex Variable I_ (GTM 11), Ch. VII §2.
 -/
 
 public section
@@ -85,12 +89,13 @@ section Vitali
 
 variable [ProperSpace E] {F : ℕ → ℂ → E}
 
-/-- **Vitali's convergence theorem.** Let `Ω` be an open preconnected subset of `ℂ`. A locally
-bounded sequence of holomorphic maps from `Ω` into a proper complex normed space `E` (for instance
-`ℂ`) which converges pointwise on a subset `A ⊆ Ω` having an accumulation point in `Ω` converges
-locally uniformly on `Ω` to a holomorphic map.
+/-- *Vitali's convergence theorem.* Let {lean}`Ω` be an open preconnected subset of $`\mathbb{C}`. A
+locally bounded sequence of holomorphic maps from {lean}`Ω` into a proper complex normed space
+{lean}`E` (for instance $`\mathbb{C}`) which converges pointwise on a subset $`A \subseteq \Omega`
+having an accumulation point in {lean}`Ω` converges locally uniformly on {lean}`Ω` to a holomorphic
+map.
 
-The pointwise limit on `A` need not be supplied: its existence is enough to determine the
+The pointwise limit on {lean}`A` need not be supplied: its existence is enough to determine the
 holomorphic limit uniquely. -/
 theorem vitali (hΩ : IsOpen Ω) (hconn : IsPreconnected Ω)
     (hF : ∀ n, DifferentiableOn ℂ (F n) Ω) (hb : IsLocallyBoundedOn F Ω)
@@ -119,13 +124,13 @@ theorem vitali (hΩ : IsOpen Ω) (hconn : IsPreconnected Ω)
     ((tendstoLocallyUniformlyOn_iff_tendstoUniformlyOn_of_compact hK).1
       ((hθconv.congr_right hqg).mono hKΩ)))⟩
 
-/-- **Vitali's theorem with prescribed pointwise values.** Under the hypotheses of `vitali`, if
-the sequence converges pointwise on `A` to a specified function `g`, its locally uniform
-holomorphic limit agrees with `g` throughout `A`.
+/-- *Vitali's theorem with prescribed pointwise values.* Under the hypotheses of {name}`vitali`, if
+the sequence converges pointwise on {lean}`A` to a specified function {lean}`g`, its locally uniform
+holomorphic limit agrees with {lean}`g` throughout {lean}`A`.
 
-No regularity of `g` away from `A` is assumed or concluded; when `A` is all of `Ω` the limit is
-`g` itself, which is
-`TauCeti.tendstoLocallyUniformlyOn_of_isLocallyBoundedOn_of_forall_tendsto`. -/
+No regularity of {lean}`g` away from {lean}`A` is assumed or concluded; when {lean}`A` is all of
+{lean}`Ω` the limit is {lean}`g` itself, which is
+{forward}`TauCeti.tendstoLocallyUniformlyOn_of_isLocallyBoundedOn_of_forall_tendsto`. -/
 theorem vitali_of_tendsto (hΩ : IsOpen Ω) (hconn : IsPreconnected Ω)
     (hF : ∀ n, DifferentiableOn ℂ (F n) Ω) (hb : IsLocallyBoundedOn F Ω)
     (hAΩ : A ⊆ Ω) {z₀ : ℂ} (hz₀ : z₀ ∈ Ω) (hacc : AccPt z₀ (𝓟 A))
@@ -144,23 +149,23 @@ section WholeDomain
 
 variable {ι : Type*} {l : Filter ι} {F : ι → ℂ → E}
 
-/-- **On a locally bounded family of holomorphic maps, pointwise convergence is locally uniform
-convergence.** If a locally bounded family of holomorphic maps on an open `Ω` converges pointwise
-along a filter `l` at every point of `Ω`, it converges locally uniformly along `l` to that
-pointwise limit.
+/-- *On a locally bounded family of holomorphic maps, pointwise convergence is locally uniform
+convergence.* If a locally bounded family of holomorphic maps on an open {lean}`Ω` converges
+pointwise along a filter {lean}`l` at every point of {lean}`Ω`, it converges locally uniformly along
+{lean}`l` to that pointwise limit.
 
-This is not a case of `TauCeti.vitali`, which asks `Ω` preconnected in order to propagate an
-identification made on a small set `A` to the whole domain: here the identification is available at
-every point already, so the identity theorem — and with it the connectivity — is not needed. The
-converse implication is immediate, locally uniform convergence being pointwise convergence at each
-point of `Ω`.
+This is not a case of {name}`TauCeti.vitali`, which asks {lean}`Ω` preconnected in order to
+propagate an identification made on a small set $`A` to the whole domain: here the identification is
+available at every point already, so the identity theorem — and with it the connectivity — is not
+needed. The converse implication is immediate, locally uniform convergence being pointwise
+convergence at each point of {lean}`Ω`.
 
-Neither is it a case of `TauCeti.montel`: only the equicontinuity half of Montel's theorem is
-spent, not the selection theorem, so the target need not be proper. On a compact `K ⊆ Ω` local
-boundedness makes the restricted family equicontinuous
-(`TauCeti.IsLocallyBoundedOn.equicontinuousOn`), and on an equicontinuous family the topology of
-uniform convergence and the topology of pointwise convergence have the same convergent filters,
-which is Mathlib's Arzelà–Ascoli lemma `Equicontinuous.tendsto_uniformFun_iff_pi`. -/
+Neither is it a case of {name}`TauCeti.montel`: only the equicontinuity half of Montel's theorem is
+spent, not the selection theorem, so the target need not be proper. On a compact
+$`K \subseteq \Omega` local boundedness makes the restricted family equicontinuous
+({name}`TauCeti.IsLocallyBoundedOn.equicontinuousOn`), and on an equicontinuous family the topology
+of uniform convergence and the topology of pointwise convergence have the same convergent filters,
+which is Mathlib's Arzelà–Ascoli lemma {name}`Equicontinuous.tendsto_uniformFun_iff_pi`. -/
 theorem tendstoLocallyUniformlyOn_of_isLocallyBoundedOn_of_forall_tendsto (hΩ : IsOpen Ω)
     (hF : ∀ i, DifferentiableOn ℂ (F i) Ω) (hb : IsLocallyBoundedOn F Ω) {g : ℂ → E}
     (hpoint : ∀ z ∈ Ω, Tendsto (fun i => F i z) l (𝓝 (g z))) :
@@ -174,14 +179,16 @@ theorem tendstoLocallyUniformlyOn_of_isLocallyBoundedOn_of_forall_tendsto (hΩ :
     ((heq.tendsto_uniformFun_iff_pi l (K.domRestrict g)).2
       (tendsto_pi_nhds.2 fun z => hpoint z (hKΩ z.property)))
 
-/-- **The pointwise limit need not be named.** A locally bounded family of holomorphic maps on an
-open `Ω` into a complete complex normed space, which converges along a nontrivial filter `l` at
-each point of `Ω`, converges locally uniformly on `Ω` to a holomorphic map — the existential
-companion of the statement above, in the shape `TauCeti.vitali` takes on a subset `A`.
+/-- *The pointwise limit need not be named.* A locally bounded family of holomorphic maps on an open
+{lean}`Ω` into a complete complex normed space, which converges along a nontrivial filter {lean}`l`
+at each point of {lean}`Ω`, converges locally uniformly on {lean}`Ω` to a holomorphic map — the
+existential companion of the statement above, in the shape {name}`TauCeti.vitali` takes on a subset
+$`A`.
 
-The limit is `fun z => limUnder l fun i => F i z`, which the hypothesis identifies as the
-pointwise limit on `Ω`; no connectivity of `Ω` and no accumulation point is involved, exactly as
-above, and holomorphy of the limit is `TendstoLocallyUniformlyOn.differentiableOn`. -/
+The limit is {lean}`fun z => limUnder l fun i => F i z`, which the hypothesis identifies as the
+pointwise limit on {lean}`Ω`; no connectivity of {lean}`Ω` and no accumulation point is involved,
+exactly as above, and holomorphy of the limit is {name}`TendstoLocallyUniformlyOn.differentiableOn`.
+-/
 theorem exists_differentiableOn_tendstoLocallyUniformlyOn_of_isLocallyBoundedOn [CompleteSpace E]
     [l.NeBot] (hΩ : IsOpen Ω) (hF : ∀ i, DifferentiableOn ℂ (F i) Ω)
     (hb : IsLocallyBoundedOn F Ω) (hpoint : ∀ z ∈ Ω, ∃ w, Tendsto (fun i => F i z) l (𝓝 w)) :

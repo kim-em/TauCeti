@@ -6,26 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.LaplaceTransform.Truncated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian transforms over a compact interval
 
-For `g : ℝ → ℂ` and `c : ℂ`, this file studies the Gaussian transform
-`z ↦ ∫ y in a..b, g y * exp (-c (z - y)²)` of `g` over a compact interval `[a, b]`.
-Expanding the square identifies it with `exp (-c z²)` times a truncated Laplace transform, so it
-is entire. For real `c ≥ 0` and bounded `g`, it decays like a Gaussian in the distance from
-`re z` to `[a, b]`, uniformly on horizontal strips.
+For $`g : \mathbb{R} \to \mathbb{C}` and $`c : \mathbb{C}`, this file studies the Gaussian transform
+$`z \mapsto \int_a^b g(y) \exp(-c(z - y)^2)\,dy` of $`g` over a compact interval $`[a, b]`.
+Expanding the square identifies it with $`\exp(-c(z^2))` times a truncated Laplace transform, so it
+is entire. For real $`c \ge 0` and bounded $`g`, it decays like a Gaussian in the distance from
+$`\operatorname{re} z` to $`[a, b]`, uniformly on horizontal strips.
 
-On `ℝ`, heat kernel smoothings of functions supported in `[a, b]` are Gaussian transforms of this
-form (`TauCeti.heatKernel_convolution_eq_intervalIntegral`), so these results extend them to
-entire functions with explicit bounds.
+On $`\mathbb{R}`, heat kernel smoothings of functions supported in $`[a, b]` are Gaussian transforms
+of this form
+({name (scope := "TauCeti.Analysis.PDE.HeatKernel.Basic")}`TauCeti.heatKernel_convolution_eq_intervalIntegral`),
+so these results extend them to entire functions with explicit bounds.
 
 ## Main declarations
 
-* `TauCeti.differentiable_intervalIntegral_mul_cexp_neg_mul_sub_sq`: Gaussian transforms over a
-  compact interval are entire.
-* `TauCeti.norm_intervalIntegral_mul_cexp_neg_mul_sub_sq_le`: their Gaussian bound in terms of
-  the distance from `re z` to `[a, b]` and of `im z`.
+* {forward}`TauCeti.differentiable_intervalIntegral_mul_cexp_neg_mul_sub_sq`: Gaussian transforms
+  over a compact interval are entire.
+* {forward}`TauCeti.norm_intervalIntegral_mul_cexp_neg_mul_sub_sq_le`: their Gaussian bound in terms
+  of the distance from $`\operatorname{re} z` to $`[a, b]` and of $`\operatorname{im} z`.
 -/
 
 public section
@@ -34,8 +38,8 @@ open Complex MeasureTheory Set
 
 namespace TauCeti
 
-/-- **Gaussian transforms over a compact interval are entire.** The function
-`z ↦ ∫ y in a..b, g y * exp (-c (z - y)²)` is complex differentiable everywhere. -/
+/-- *Gaussian transforms over a compact interval are entire.* The function
+$`z \mapsto \int_a^b g(y) \exp(-c(z - y)^2)\,dy` is complex differentiable everywhere. -/
 theorem differentiable_intervalIntegral_mul_cexp_neg_mul_sub_sq {g : ℝ → ℂ} {a b : ℝ}
     (c : ℂ) :
     Differentiable ℂ fun z : ℂ ↦ ∫ y in a..b, g y * cexp (-c * (z - y) ^ 2) := by
@@ -56,9 +60,10 @@ theorem differentiable_intervalIntegral_mul_cexp_neg_mul_sub_sq {g : ℝ → ℂ
   exact (by fun_prop : Differentiable ℂ fun z : ℂ ↦ cexp (-c * z ^ 2)).mul
     (hL.comp (by fun_prop))
 
-/-- **Gaussian bound for Gaussian transforms.** If `‖g‖ ≤ M` on `[a, b]`, `c ≥ 0`, and `re z` has
-distance at least `D ≥ 0` from every point of `[a, b]`, then
-`‖∫ y in a..b, g y * exp (-c (z - y)²)‖ ≤ M exp (-c (D² - (im z)²)) (b - a)`. -/
+/-- *Gaussian bound for Gaussian transforms.* If $`\|g\| \le M` on $`[a, b]`, $`c \ge 0`, and
+{lean}`re z` has distance at least $`D \ge 0` from every point of $`[a, b]`, then
+$`\left\|\int_a^b g(y) \exp(-c(z - y)^2)\,dy\right\| \le M \exp(-c(D^2 - (\operatorname{im} z)^2)) (b - a)`.
+-/
 theorem norm_intervalIntegral_mul_cexp_neg_mul_sub_sq_le {g : ℝ → ℂ} {a b c M D : ℝ}
     (hab : a ≤ b) (hc : 0 ≤ c) (hD : 0 ≤ D) (hM : ∀ y ∈ Icc a b, ‖g y‖ ≤ M) {z : ℂ}
     (hz : ∀ y ∈ Icc a b, D ≤ |z.re - y|) :

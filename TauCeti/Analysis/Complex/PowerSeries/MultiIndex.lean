@@ -10,51 +10,66 @@ public import TauCeti.Analysis.Analytic.MultiIndex.Coeff
 public import TauCeti.Analysis.Complex.PowerSeries.TaylorRemainder
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import TauCeti.RingTheory.RootsOfUnity.Orthogonality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multi-index Cauchy inequalities and truncated Taylor bounds on polydiscs
 
-On `ι → ℂ` with its sup norm, the open ball of radius `R` is the open polydisc of equal radii `R`.
-This file proves **Cauchy's inequality for multi-index coefficients** and the resulting
-**truncated Taylor bound** for power series on `ι → ℂ` with values in any complex normed space `V`:
+On $`\iota \to \mathbb{C}` with its sup norm, the open ball of radius $`R` is the open polydisc of
+equal radii $`R`. This file proves *Cauchy's inequality for multi-index coefficients* and the
+resulting *truncated Taylor bound* for power series on $`\iota \to \mathbb{C}` with values in any
+complex normed space $`V`:
 
-* If the homogeneous polynomial `p (∑ i, α i) (fun _ ↦ z)` is bounded by `M` on the distinguished
-  torus `∀ i, ‖z i‖ = ρ i` (`0 ≤ ρ i`), averaging it against the conjugate character over the
-  index grid `j : ι → Fin (∑ i, α i + 1)` (of cardinality `(∑ i, α i + 1) ^ Fintype.card ι`,
-  counting repeated points `z j i = ρ i * ω ^ (j i)` with multiplicity when some `ρ i = 0`) for a
-  primitive `(∑ i, α i + 1)`-th root of unity `ω` extracts the radius-weighted coefficient
-  `(∏ i, (ρ i : ℂ) ^ α i) • p.mvCoeff α`
-  (`FormalMultilinearSeries.sum_smul_apply_grid_eq_mvCoeff`) and yields
-  `‖p.mvCoeff α‖ * ∏ i, ρ i ^ α i ≤ M`
-  (`FormalMultilinearSeries.norm_mvCoeff_mul_prod_pow_le_of_forall_norm_coord_eq`). Unlike the
-  contour identification on `Fin n → ℂ` in `TauCeti.Analysis.Complex.PowerSeries.Identification`,
-  this discrete Fourier average applies to any finite index type `ι`, includes `ρ i = 0`, and needs
-  no completeness of `V`.
+* If the homogeneous polynomial $`p\left(\sum_i \alpha_i\right)(z, \ldots, z)` is bounded by $`M` on
+  the distinguished torus $`\forall i, \|z(i)\| = \rho(i)` ($`0 \le \rho i`), averaging it against
+  the conjugate character over the index grid
+  $`j : \iota \to \operatorname{Fin}\left(\sum_i \alpha_i + 1\right)` (of cardinality
+  $`\left(\sum_i \alpha_i + 1\right)^{\operatorname{card} \iota}`, counting repeated points
+  $`z(j)(i) = \rho(i) \cdot \omega^{j(i)}` with multiplicity when some $`\rho i = 0`) for a
+  primitive $`\left(\sum_i \alpha_i + 1\right)`-th root of unity $`\omega` extracts the
+  radius-weighted coefficient
+  $`\left(\prod_i (\rho(i) : \mathbb{C})^{\alpha(i)}\right) \cdot \operatorname{mvCoeff}(p, \alpha)`
+  ({forward}`FormalMultilinearSeries.sum_smul_apply_grid_eq_mvCoeff`) and yields
+  $`\|\operatorname{mvCoeff}(p, \alpha)\| \cdot \prod_i \rho(i)^{\alpha(i)} \le M`
+  ({forward}`FormalMultilinearSeries.norm_mvCoeff_mul_prod_pow_le_of_forall_norm_coord_eq`). Unlike
+  the contour identification on {forward_lean}`Fin n → ℂ` in
+  {module -checked}`TauCeti.Analysis.Complex.PowerSeries.Identification`, this discrete Fourier
+  average applies to any finite index type $`\iota`, includes $`\rho i = 0`, and needs no
+  completeness of $`V`.
 * Combining the discrete Fourier extraction with
-  `HasFPowerSeriesOnBall.norm_apply_le_of_forall_norm_eq_one` on radially contracted tori gives
-  Cauchy's inequality `‖p.mvCoeff α‖ * ∏ i, ρ i ^ α i ≤ M` requiring `‖f (x + z)‖ ≤ M` only on
-  the coordinatewise polydisc `‖z‖ₑ < r` and `∀ i, ‖z i‖ ≤ ρ i`
-  (`HasFPowerSeriesOnBall.norm_mvCoeff_mul_prod_pow_le_of_forall_norm_coord_le_eball`, and
-  finite-ball `HasFPowerSeriesOnBall.norm_mvCoeff_mul_prod_pow_le_of_forall_norm_coord_le`), from
-  which the ball-wide bounds
-  `HasFPowerSeriesOnBall.norm_mvCoeff_mul_prod_pow_le_of_forall_mem_eball`,
-  `HasFPowerSeriesOnBall.norm_mvCoeff_mul_prod_pow_le`,
-  `HasFPowerSeriesOnBall.norm_mvCoeff_mul_pow_le_of_forall_mem_eball`, and
-  `HasFPowerSeriesOnBall.norm_mvCoeff_mul_pow_le` follow by restriction.
-* Combining `HasFPowerSeriesOnBall.norm_add_sub_partialSum_le` with
-  `FormalMultilinearSeries.norm_partialSum_le_sum_mvCoeff` bounds `‖f (x + z)‖` on a smaller closed
-  polydisc `‖z‖ ≤ r < R` by `(1 + T) * M * (r / R) ^ T` plus
-  `∑ k ∈ range T, ∑ α ∈ univ.piAntidiag k, ‖p.mvCoeff α‖ * r ^ k`
-  (`HasFPowerSeriesOnBall.norm_add_le_add_sum_mvCoeff`,
-  `HasFPowerSeriesOnBall.norm_le_add_sum_mvCoeff`).
+  {name}`HasFPowerSeriesOnBall.norm_apply_le_of_forall_norm_eq_one` on radially contracted tori
+  gives Cauchy's inequality
+  $`\|\operatorname{mvCoeff}(p, \alpha)\| \cdot \prod_i \rho(i)^{\alpha(i)} \le M` requiring
+  $`\|f (x + z)\| \le M` only on the coordinatewise polydisc $`\|z\|_{e} < r` and
+  $`\forall i, \|z(i)\| \le \rho(i)`
+  ({forward}`HasFPowerSeriesOnBall.norm_mvCoeff_mul_prod_pow_le_of_forall_norm_coord_le_eball`, and
+  finite-ball
+  {forward}`HasFPowerSeriesOnBall.norm_mvCoeff_mul_prod_pow_le_of_forall_norm_coord_le`), from which
+  the ball-wide bounds
+  {forward}`HasFPowerSeriesOnBall.norm_mvCoeff_mul_prod_pow_le_of_forall_mem_eball`,
+  {forward}`HasFPowerSeriesOnBall.norm_mvCoeff_mul_prod_pow_le`,
+  {forward}`HasFPowerSeriesOnBall.norm_mvCoeff_mul_pow_le_of_forall_mem_eball`, and
+  {forward}`HasFPowerSeriesOnBall.norm_mvCoeff_mul_pow_le` follow by restriction.
+* Combining {name}`HasFPowerSeriesOnBall.norm_add_sub_partialSum_le` with
+  {name}`FormalMultilinearSeries.norm_partialSum_le_sum_mvCoeff` bounds $`\|f (x + z)\|` on a
+  smaller closed polydisc $`\|z\| \le r < R` by $`(1 + T) \cdot M \cdot (r / R)^T` plus
+  $`\sum_{k \in \operatorname{range}(T)} \sum_{\alpha \in \operatorname{piAntidiag}(\operatorname{univ}, k)} \|\operatorname{mvCoeff}(p, \alpha)\| \cdot r^k`
+  ({forward}`HasFPowerSeriesOnBall.norm_add_le_add_sum_mvCoeff`,
+  {forward}`HasFPowerSeriesOnBall.norm_le_add_sum_mvCoeff`).
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, §2.2.
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Grundlehren 326,
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, §2.2.
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, Grundlehren 326,
   Springer (2000), §4.5, Lemma 4.13, pp. 134–135.
-* Michail Karatarakis's formalization of Baker's theorem (`mkaratarakis/mathlib4`, branch `baker`,
-  commit `1d51891b5b`, `Mathlib/NumberTheory/Transcendental/Baker/Interpolation.lean`, Apache 2.0).
+* Michail Karatarakis's formalization of Baker's theorem
+  ([mkaratarakis/mathlib4](https://github.com/mkaratarakis/mathlib4), branch
+  [baker](https://github.com/mkaratarakis/mathlib4/tree/baker),
+  [commit 1d51891b5b](https://github.com/mkaratarakis/mathlib4/commit/1d51891b5b),
+  [Mathlib/NumberTheory/Transcendental/Baker/Interpolation.lean](https://github.com/mkaratarakis/mathlib4/blob/1d51891b5b/Mathlib/NumberTheory/Transcendental/Baker/Interpolation.lean),
+  Apache 2.0).
 -/
 
 public section
@@ -66,11 +81,12 @@ variable {ι : Type*} [Fintype ι] {V : Type*} [NormedAddCommGroup V] [NormedSpa
 
 namespace FormalMultilinearSeries
 
-/-- Unnormalized discrete Fourier sum of `p (∑ i, α i)` over the index grid
-`ι → Fin (∑ i, α i + 1)`, evaluating at `z j i = ρ i * ω ^ (j i : ℕ)` (counting repeated grid
-points with multiplicity when some `ρ i = 0`), equal to `(∑ i, α i + 1) ^ Fintype.card ι`
-(the cardinality of `ι → Fin (∑ i, α i + 1)`) times the radius-weighted coefficient
-`(∏ i, ρ i ^ α i) • p.mvCoeff α`. -/
+/-- Unnormalized discrete Fourier sum of {lean}`p (∑ i, α i)` over the index grid
+{lean}`ι → Fin (∑ i, α i + 1)`, evaluating at
+$`z(j)(i) = \rho(i) \cdot \omega^{(j(i) : \mathbb{N})}` (counting repeated grid points with
+multiplicity when some $`\rho i = 0`), equal to {lean}`(∑ i, α i + 1) ^ Fintype.card ι` (the
+cardinality of {lean}`ι → Fin (∑ i, α i + 1)`) times the radius-weighted coefficient
+{lean}`(∏ i, ρ i ^ α i) • p.mvCoeff α`. -/
 theorem sum_smul_apply_grid_eq_mvCoeff [DecidableEq ι]
     (p : FormalMultilinearSeries ℂ (ι → ℂ) V) (α : ι → ℕ) (ρ : ι → ℂ) {ω : ℂ}
     (hprim : IsPrimitiveRoot ω (∑ i, α i + 1)) :
@@ -120,9 +136,9 @@ theorem sum_smul_apply_grid_eq_mvCoeff [DecidableEq ι]
         · intro β _ hβα; simp [hβα]
         · intro hnot; exact (hnot hα_mem).elim
 
-/-- **Polynomial Cauchy inequality on a torus (unequal polyradii)**: if the homogeneous term
-`p (∑ i, α i) (fun _ ↦ z)` has norm at most `M` whenever every coordinate satisfies `‖z i‖ = ρ i`
-(`0 ≤ ρ i`), then `‖p.mvCoeff α‖ * ∏ i, ρ i ^ α i ≤ M`. -/
+/-- *Polynomial Cauchy inequality on a torus (unequal polyradii)*: if the homogeneous term
+$`p\left(\sum_i \alpha_i\right)(z, \ldots, z)` has norm at most {lean}`M` whenever every coordinate
+satisfies $`\|z i\| = \rho i` ($`0 \le \rho i`), then {lean}`‖p.mvCoeff α‖ * ∏ i, ρ i ^ α i ≤ M`. -/
 theorem norm_mvCoeff_mul_prod_pow_le_of_forall_norm_coord_eq
     (p : FormalMultilinearSeries ℂ (ι → ℂ) V) (α : ι → ℕ) {ρ : ι → ℝ} {M : ℝ}
     (hρ0 : ∀ i, 0 ≤ ρ i)
@@ -160,10 +176,11 @@ namespace HasFPowerSeriesOnBall
 
 open FormalMultilinearSeries
 
-/-- **Cauchy's inequality on a coordinatewise polydisc (`Metric.eball` form)**: if `f` has the
-power series `p` on `Metric.eball x r` in `ι → ℂ`, `0 ≤ ρ i`, `ENNReal.ofReal (ρ i) ≤ r`, and
-`‖f (x + z)‖ ≤ M` whenever `‖z‖ₑ < r` and `∀ i, ‖z i‖ ≤ ρ i`, then
-`‖p.mvCoeff α‖ * ∏ i, ρ i ^ α i ≤ M`. Completeness of `V` is not needed. -/
+/-- *Cauchy's inequality on a coordinatewise polydisc ({name}`Metric.eball` form)*: if {lean}`f` has
+the power series {lean}`p` on {lean}`Metric.eball x r` in $`\iota \to \mathbb{C}`, $`0 \le \rho i`,
+{lean}`∀ i, ENNReal.ofReal (ρ i) ≤ r`, and $`\|f (x + z)\| \le M` whenever $`\|z\|_{e} < r` and
+$`\forall i, \|z(i)\| \le \rho(i)`, then {lean}`‖p.mvCoeff α‖ * ∏ i, ρ i ^ α i ≤ M`. Completeness of
+{lean}`V` is not needed. -/
 theorem norm_mvCoeff_mul_prod_pow_le_of_forall_norm_coord_le_eball {f : (ι → ℂ) → V}
     {p : FormalMultilinearSeries ℂ (ι → ℂ) V} {x : ι → ℂ} {r : ℝ≥0∞}
     (hf : HasFPowerSeriesOnBall f p x r) {M : ℝ} (α : ι → ℕ) {ρ : ι → ℝ}
@@ -202,10 +219,10 @@ theorem norm_mvCoeff_mul_prod_pow_le_of_forall_norm_coord_le_eball {f : (ι → 
   exact le_of_tendsto htend (eventually_of_mem (Ioo_mem_nhdsLT zero_lt_one)
     fun _ ht ↦ hcontract ht.1 ht.2)
 
-/-- **Cauchy's inequality on a coordinatewise polydisc**: if `f` has the power series `p` on
-`Metric.ball x R` in `ι → ℂ`, `0 ≤ ρ i ≤ R`, and `‖f (x + z)‖ ≤ M` whenever `‖z‖ < R` and
-`∀ i, ‖z i‖ ≤ ρ i`, then `‖p.mvCoeff α‖ * ∏ i, ρ i ^ α i ≤ M`. Completeness of `V` is not
-needed. -/
+/-- *Cauchy's inequality on a coordinatewise polydisc*: if {lean}`f` has the power series {lean}`p`
+on {lean}`Metric.ball x R` in $`\iota \to \mathbb{C}`, $`0 \le \rho i \le R`, and
+$`\|f (x + z)\| \le M` whenever $`\|z\| < R` and $`\forall i, \|z(i)\| \le \rho(i)`, then
+{lean}`‖p.mvCoeff α‖ * ∏ i, ρ i ^ α i ≤ M`. Completeness of {lean}`V` is not needed. -/
 theorem norm_mvCoeff_mul_prod_pow_le_of_forall_norm_coord_le {f : (ι → ℂ) → V}
     {p : FormalMultilinearSeries ℂ (ι → ℂ) V} {x : ι → ℂ} {R : ℝ≥0}
     (hf : HasFPowerSeriesOnBall f p x R) {M : ℝ} (α : ι → ℕ) {ρ : ι → ℝ}
@@ -216,10 +233,11 @@ theorem norm_mvCoeff_mul_prod_pow_le_of_forall_norm_coord_le {f : (ι → ℂ) �
     (fun i ↦ ENNReal.ofReal_le_coe.2 (hρ i)) fun z hz hzi ↦
       hM z (by rwa [← ofReal_norm, ENNReal.ofReal_lt_coe_iff (norm_nonneg z)] at hz) hzi
 
-/-- **Cauchy's inequality on a polydisc (unequal polyradii, `Metric.eball` form)**: if `f` has
-the power series `p` on `Metric.eball x r` in `ι → ℂ` and `‖f‖ ≤ M` there, then
-`‖p.mvCoeff α‖ * ∏ i, ρ i ^ α i ≤ M` for every multi-index `α : ι → ℕ` and every `ρ : ι → ℝ` with
-`0 ≤ ρ i` and `ENNReal.ofReal (ρ i) ≤ r`. Completeness of `V` is not needed. -/
+/-- *Cauchy's inequality on a polydisc (unequal polyradii, {name}`Metric.eball` form)*: if {lean}`f`
+has the power series {lean}`p` on {lean}`Metric.eball x r` in $`\iota \to \mathbb{C}` and
+$`\|f\| \le M` there, then {lean}`‖p.mvCoeff α‖ * ∏ i, ρ i ^ α i ≤ M` for every multi-index
+$`\alpha : \iota \to \mathbb{N}` and every $`\rho : \iota \to \mathbb{R}` with $`0 \le \rho i` and
+{lean}`∀ i, ENNReal.ofReal (ρ i) ≤ r`. Completeness of {lean}`V` is not needed. -/
 theorem norm_mvCoeff_mul_prod_pow_le_of_forall_mem_eball {f : (ι → ℂ) → V}
     {p : FormalMultilinearSeries ℂ (ι → ℂ) V} {x : ι → ℂ} {r : ℝ≥0∞}
     (hf : HasFPowerSeriesOnBall f p x r) {M : ℝ} (hM : ∀ y ∈ Metric.eball x r, ‖f y‖ ≤ M)
@@ -228,9 +246,10 @@ theorem norm_mvCoeff_mul_prod_pow_le_of_forall_mem_eball {f : (ι → ℂ) → V
   hf.norm_mvCoeff_mul_prod_pow_le_of_forall_norm_coord_le_eball α hρ0 hρ fun z hz _ ↦
     hM (x + z) (by rw [Metric.mem_eball, eDist_eq_eNorm_sub, add_sub_cancel_left]; exact hz)
 
-/-- **Cauchy's inequality on a polydisc (unequal polyradii)**: if `f` has the power series `p` on
-`Metric.ball x R` in `ι → ℂ` and `‖f‖ ≤ M` there, then `‖p.mvCoeff α‖ * ∏ i, ρ i ^ α i ≤ M` for
-every multi-index `α : ι → ℕ` and every `ρ : ι → ℝ` with `0 ≤ ρ i ≤ R`. Completeness of `V` is
+/-- *Cauchy's inequality on a polydisc (unequal polyradii)*: if {lean}`f` has the power series
+{lean}`p` on {lean}`Metric.ball x R` in $`\iota \to \mathbb{C}` and $`\|f\| \le M` there, then
+{lean}`‖p.mvCoeff α‖ * ∏ i, ρ i ^ α i ≤ M` for every multi-index $`\alpha : \iota \to \mathbb{N}`
+and every $`\rho : \iota \to \mathbb{R}` with $`0 \le \rho i \le R`. Completeness of {lean}`V` is
 not needed. -/
 theorem norm_mvCoeff_mul_prod_pow_le {f : (ι → ℂ) → V}
     {p : FormalMultilinearSeries ℂ (ι → ℂ) V} {x : ι → ℂ} {R : ℝ≥0}
@@ -240,9 +259,10 @@ theorem norm_mvCoeff_mul_prod_pow_le {f : (ι → ℂ) → V}
   hf.norm_mvCoeff_mul_prod_pow_le_of_forall_norm_coord_le α hρ0 hρ fun z hz _ ↦
     hM (x + z) (by simpa [Metric.mem_ball, dist_eq_norm] using hz)
 
-/-- **Cauchy's inequality on a polydisc** (`Metric.eball` form): if `f` has the power series `p`
-on `Metric.eball x r` in `ι → ℂ` and `‖f‖ ≤ M` there, then
-`‖p.mvCoeff α‖ * ρ ^ (∑ i, α i) ≤ M` whenever `0 ≤ ρ` and `ENNReal.ofReal ρ ≤ r`. -/
+/-- *Cauchy's inequality on a polydisc* ({name}`Metric.eball` form): if {lean}`f` has the power
+series {lean}`p` on {lean}`Metric.eball x r` in $`\iota \to \mathbb{C}` and $`\|f\| \le M` there,
+then {lean}`‖p.mvCoeff α‖ * ρ ^ (∑ i, α i) ≤ M` whenever $`0 \le \rho` and
+{lean}`ENNReal.ofReal ρ ≤ r`. -/
 theorem norm_mvCoeff_mul_pow_le_of_forall_mem_eball {f : (ι → ℂ) → V}
     {p : FormalMultilinearSeries ℂ (ι → ℂ) V} {x : ι → ℂ} {r : ℝ≥0∞}
     (hf : HasFPowerSeriesOnBall f p x r) {M : ℝ} (hM : ∀ y ∈ Metric.eball x r, ‖f y‖ ≤ M)
@@ -251,9 +271,10 @@ theorem norm_mvCoeff_mul_pow_le_of_forall_mem_eball {f : (ι → ℂ) → V}
   simpa only [Finset.prod_pow_eq_pow_sum] using
     hf.norm_mvCoeff_mul_prod_pow_le_of_forall_mem_eball hM α (fun _ ↦ hρ0) (fun _ ↦ hρ)
 
-/-- **Cauchy's inequality on a polydisc**: if `f` has the power series `p` on `Metric.ball x R`
-in `ι → ℂ` and `‖f‖ ≤ M` there, then `‖p.mvCoeff α‖ * ρ ^ (∑ i, α i) ≤ M` for every `α : ι → ℕ`
-and every `0 ≤ ρ ≤ R`. -/
+/-- *Cauchy's inequality on a polydisc*: if {lean}`f` has the power series {lean}`p` on
+{lean}`Metric.ball x R` in $`\iota \to \mathbb{C}` and $`\|f\| \le M` there, then
+{lean}`‖p.mvCoeff α‖ * ρ ^ (∑ i, α i) ≤ M` for every $`\alpha : \iota \to \mathbb{N}` and every
+$`0 \le \rho \le R`. -/
 theorem norm_mvCoeff_mul_pow_le {f : (ι → ℂ) → V}
     {p : FormalMultilinearSeries ℂ (ι → ℂ) V} {x : ι → ℂ} {R : ℝ≥0}
     (hf : HasFPowerSeriesOnBall f p x R) {M : ℝ} (hM : ∀ y ∈ Metric.ball x R, ‖f y‖ ≤ M)
@@ -262,10 +283,11 @@ theorem norm_mvCoeff_mul_pow_le {f : (ι → ℂ) → V}
   simpa only [Finset.prod_pow_eq_pow_sum] using
     hf.norm_mvCoeff_mul_prod_pow_le hM α (fun _ ↦ hρ0) (fun _ ↦ hρ)
 
-/-- **Truncated Taylor bound on a polydisc** about an arbitrary centre `x`: if `f` has the power
-series `p` on `Metric.ball x R` in `ι → ℂ` and `‖f‖ ≤ M` there, then for `‖z‖ ≤ r < R`,
-`‖f (x + z)‖` is bounded by `(1 + T) * M * (r / R) ^ T` plus
-`∑ k ∈ range T, ∑ α ∈ univ.piAntidiag k, ‖p.mvCoeff α‖ * r ^ k`. -/
+/-- *Truncated Taylor bound on a polydisc* about an arbitrary centre {lean}`x`: if {lean}`f` has the
+power series {lean}`p` on {lean}`Metric.ball x R` in $`\iota \to \mathbb{C}` and $`\|f\| \le M`
+there, then for $`\|z\| \le r < R`, {lean}`‖f (x + z)‖` is bounded by
+$`(1 + T) \cdot M \cdot (r / R)^T` plus
+{lean}`∑ k ∈ range T, ∑ α ∈ univ.piAntidiag k, ‖p.mvCoeff α‖ * r ^ k`. -/
 theorem norm_add_le_add_sum_mvCoeff [DecidableEq ι] {f : (ι → ℂ) → V}
     {p : FormalMultilinearSeries ℂ (ι → ℂ) V} {x : ι → ℂ} {R : ℝ≥0}
     (hf : HasFPowerSeriesOnBall f p x R) {M : ℝ} (hM : ∀ y ∈ Metric.ball x R, ‖f y‖ ≤ M)
@@ -284,10 +306,10 @@ theorem norm_add_le_add_sum_mvCoeff [DecidableEq ι] {f : (ι → ℂ) → V}
           ∑ k ∈ range T, ∑ α ∈ univ.piAntidiag k, ‖p.mvCoeff α‖ * r ^ k := by
         gcongr
 
-/-- **Truncated Taylor bound on a polydisc** about the origin: if `f` has the power series `p` on
-`Metric.ball 0 R` in `ι → ℂ` and `‖f‖ ≤ M` there, then for `‖z‖ ≤ r < R`, `‖f z‖` is bounded by
-`(1 + T) * M * (r / R) ^ T` plus
-`∑ k ∈ range T, ∑ α ∈ univ.piAntidiag k, ‖p.mvCoeff α‖ * r ^ k`. -/
+/-- *Truncated Taylor bound on a polydisc* about the origin: if {lean}`f` has the power series
+{lean}`p` on {lean}`Metric.ball 0 R` in $`\iota \to \mathbb{C}` and $`\|f\| \le M` there, then for
+$`\|z\| \le r < R`, {lean}`‖f z‖` is bounded by $`(1 + T) \cdot M \cdot (r / R)^T` plus
+{lean}`∑ k ∈ range T, ∑ α ∈ univ.piAntidiag k, ‖p.mvCoeff α‖ * r ^ k`. -/
 theorem norm_le_add_sum_mvCoeff [DecidableEq ι] {f : (ι → ℂ) → V}
     {p : FormalMultilinearSeries ℂ (ι → ℂ) V} {R : ℝ≥0}
     (hf : HasFPowerSeriesOnBall f p 0 R) {M : ℝ} (hM : ∀ y ∈ Metric.ball (0 : ι → ℂ) R, ‖f y‖ ≤ M)

@@ -12,42 +12,48 @@ public import TauCeti.Analysis.Complex.HolomorphicFunctions.Lp.Convergence
 public import TauCeti.MeasureTheory.Measure.Lebesgue.WeightedArea
 import Mathlib.MeasureTheory.Measure.OpenPos
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bergman spaces on open subsets of the complex plane
 
-For an open set `U ⊆ ℂ` and a measure `μ` on `ℂ`, the weighted Bergman space
-`TauCeti.weightedBergmanSpace F U μ` is the subspace of native `L²(μ)` classes with a
-representative holomorphic on `U`. Its norm is the actual `L²(μ)` norm, rather than an auxiliary
-supremum norm. Values may lie in a complete complex normed space; in particular, scalar values give
-the classical spaces. The Bergman space `TauCeti.bergmanSpace F U` is the case
-`μ = volume.restrict U`.
+For an open set $`U \subseteq \mathbb{C}` and a measure $`\mu` on $`\mathbb{C}`, the weighted
+Bergman space {forward}`TauCeti.weightedBergmanSpace` of F, U and μ is the subspace of native
+$`L^2(\mu)` classes with a representative holomorphic on $`U`. Its norm is the actual $`L^2(\mu)`
+norm, rather than an auxiliary supremum norm. Values may lie in a complete complex normed space; in
+particular, scalar values give the classical spaces. The Bergman space
+{forward}`TauCeti.bergmanSpace` of F and U is the case
+{forward_lean (ns := TauCeti)}`μ = MeasureTheory.volume.restrict (U : Set ℂ)`.
 
-The theory uses two hypotheses on `μ`, bundled as the class `TauCeti.IsBergmanMeasure U μ`: `μ` is
-concentrated on `U`, and on each compact subset of `U` Lebesgue measure is at most a finite
-multiple of `μ`. Lebesgue measure on `U` satisfies both. Every weighted area measure `w dA` on `U`
-is concentrated on `U` (`TauCeti.ae_mem_weightedAreaMeasure`), and a weight continuous and positive
-on `U` gives the domination (`TauCeti.exists_restrict_le_smul_weightedAreaMeasure`), so such a
-weighted area measure is a Bergman measure (`TauCeti.isBergmanMeasure_weightedAreaMeasure`).
+The theory uses two hypotheses on $`\mu`, bundled as the class
+{forward_lean}`TauCeti.IsBergmanMeasure U μ`: $`\mu` is concentrated on $`U`, and on each compact
+subset of $`U` Lebesgue measure is at most a finite multiple of $`\mu`. Lebesgue measure on $`U`
+satisfies both. Every weighted area measure $`w\,dA` on $`U` is concentrated on $`U`
+({name}`TauCeti.ae_mem_weightedAreaMeasure`), and a weight continuous and positive on $`U` gives the
+domination ({name}`TauCeti.exists_restrict_le_smul_weightedAreaMeasure`), so such a weighted area
+measure is a Bergman measure ({forward}`TauCeti.isBergmanMeasure_weightedAreaMeasure`).
 
 Under these hypotheses the mean-value property bounds the values of a holomorphic representative
-on a compact subset of `U` by its `L²(μ)` norm, so the weighted Bergman space is closed
-(`TauCeti.WeightedBergmanSpace.isClosed`), hence a Banach space
-(`TauCeti.WeightedBergmanSpace.instCompleteSpace`), and evaluation of the holomorphic
-representative at a point of `U` is a continuous linear map
-(`TauCeti.WeightedBergmanSpace.evalCLM`).
+on a compact subset of $`U` by its $`L^2(\mu)` norm, so the weighted Bergman space is closed
+({forward}`TauCeti.WeightedBergmanSpace.isClosed`), hence a Banach space
+({forward}`TauCeti.WeightedBergmanSpace.instCompleteSpace`), and evaluation of the holomorphic
+representative at a point of $`U` is a continuous linear map
+({forward}`TauCeti.WeightedBergmanSpace.evalCLM`).
 
 The unweighted spaces are the analytic Banach stages used for holomorphic Čech cochains in the
 finiteness argument for compact Riemann-surface cohomology. Weighted area measures such as
-`y ^ α dx dy` on the upper half-plane give the setting of the holomorphic discrete series of
-`PSL₂(ℝ)`.
+$`y^{\alpha} dx dy` on the upper half-plane give the setting of the holomorphic discrete series of
+$`\operatorname{PSL}_2(\mathbb{R})`.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, GTM 81, §14.
-* J. B. Conway, *Functions of One Complex Variable II*, Chapter I.
-* Goodman–de la Harpe–Jones, *Coxeter Graphs and Towers of Algebras*, §3.3, pp. 142–148
-  (square-integrable representations and the holomorphic discrete series of `PSL₂(ℝ)`).
+* O. Forster, _Lectures on Riemann Surfaces_, GTM 81, §14.
+* J. B. Conway, _Functions of One Complex Variable II_, Chapter I.
+* Goodman–de la Harpe–Jones, _Coxeter Graphs and Towers of Algebras_, §3.3, pp. 142–148
+  (square-integrable representations and the holomorphic discrete series of
+  $`\operatorname{PSL}_2(\mathbb{R})`).
 -/
 
 public noncomputable section
@@ -57,25 +63,27 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- A measure `μ` on `ℂ` is a *Bergman measure* for the open set `U` if it is concentrated on `U`
-and, on each compact subset of `U`, Lebesgue measure is at most a finite multiple of `μ`. Under
-these hypotheses the classes in `L²(μ)` with a holomorphic representative on `U` have continuous
-point evaluations and, for complete `F`, form a Banach space. -/
+/-- A measure {lean}`μ` on $`\mathbb{C}` is a _Bergman measure_ for the open set {lean}`U` if it is
+concentrated on {lean}`U` and, on each compact subset of {lean}`U`, Lebesgue measure is at most a
+finite multiple of {lean}`μ`. Under these hypotheses the classes in $`L^2(\mu)` with a holomorphic
+representative on {lean}`U` have continuous point evaluations and, for complete $`F`, form a Banach
+space. -/
 class IsBergmanMeasure (U : Opens ℂ) (μ : Measure ℂ) : Prop where
-  /-- The measure is concentrated on `U`. -/
+  /-- The measure is concentrated on {lean}`U`. -/
   ae_mem : ∀ᵐ x ∂μ, x ∈ U
-  /-- On each compact subset of `U`, Lebesgue measure is at most a finite multiple of `μ`. -/
+  /-- On each compact subset of {lean}`U`, Lebesgue measure is at most a finite multiple of
+  {lean}`μ`. -/
   exists_restrict_le_smul :
     ∀ K : Set ℂ, IsCompact K → K ⊆ U → ∃ c ≠ ∞, volume.restrict K ≤ c • μ
 
-/-- Lebesgue measure on `U` is a Bergman measure for `U`. -/
+/-- Lebesgue measure on {lean}`U` is a Bergman measure for {lean}`U`. -/
 instance (U : Opens ℂ) : IsBergmanMeasure U (volume.restrict (U : Set ℂ)) where
   ae_mem := ae_restrict_mem U.isOpen.measurableSet
   exists_restrict_le_smul _ _ hKU :=
     ⟨1, ENNReal.one_ne_top, by simpa using Measure.restrict_mono_set volume hKU⟩
 
-/-- A weighted area measure on `U` whose weight is continuous and positive on `U` is a Bergman
-measure for `U`. -/
+/-- A weighted area measure on {lean}`U` whose weight is continuous and positive on {lean}`U` is a
+Bergman measure for {lean}`U`. -/
 theorem isBergmanMeasure_weightedAreaMeasure {U : Opens ℂ} {w : ℂ → ℝ} (hw : ContinuousOn w U)
     (hpos : ∀ z ∈ U, 0 < w z) : IsBergmanMeasure U (weightedAreaMeasure U w) where
   ae_mem := ae_mem_weightedAreaMeasure U.isOpen.measurableSet
@@ -83,8 +91,8 @@ theorem isBergmanMeasure_weightedAreaMeasure {U : Opens ℂ} {w : ℂ → ℝ} (
 
 variable (F : Type*) [NormedAddCommGroup F] [NormedSpace ℂ F] (U : Opens ℂ) (μ : Measure ℂ)
 
-/-- The weighted Bergman space: the native `L²(μ)` subspace of classes admitting a representative
-holomorphic on `U`. -/
+/-- The weighted Bergman space: the native $`L^2(\mu)` subspace of classes admitting a
+representative holomorphic on {lean}`U`. -/
 def weightedBergmanSpace : Submodule ℂ (Lp F 2 μ) where
   carrier := {u | ∃ f : ℂ → F, DifferentiableOn ℂ f U ∧ u =ᵐ[μ] f}
   zero_mem' := ⟨0, differentiableOn_const 0, by simpa using Lp.coeFn_zero F 2 μ⟩
@@ -96,14 +104,14 @@ def weightedBergmanSpace : Submodule ℂ (Lp F 2 μ) where
     exact ⟨c • f, hf.const_smul c, (Lp.coeFn_smul c u).trans (hu.const_smul c)⟩
 
 /-- Membership in the weighted Bergman space means that the class has a representative
-holomorphic on `U`. -/
+holomorphic on {lean}`U`. -/
 @[simp]
 theorem mem_weightedBergmanSpace_iff {u : Lp F 2 μ} :
     u ∈ weightedBergmanSpace F U μ ↔ ∃ f : ℂ → F, DifferentiableOn ℂ f U ∧ u =ᵐ[μ] f :=
   Iff.rfl
 
-/-- The Bergman space: the native `L²` subspace, for Lebesgue measure on `U`, of classes admitting
-a holomorphic representative on `U`. -/
+/-- The Bergman space: the native $`L^2` subspace, for Lebesgue measure on {lean}`U`, of classes
+admitting a holomorphic representative on {lean}`U`. -/
 abbrev bergmanSpace : Submodule ℂ (Lp F 2 (volume.restrict (U : Set ℂ))) :=
   weightedBergmanSpace F U (volume.restrict (U : Set ℂ))
 
@@ -113,19 +121,19 @@ variable {F U μ}
 
 section Representatives
 
-/-- An ambient representative, holomorphic on `U`. For a Bergman measure its values on `U` are
-unique (`TauCeti.WeightedBergmanSpace.eqOn_representative`). -/
+/-- An ambient representative, holomorphic on {lean}`U`. For a Bergman measure its values on
+{lean}`U` are unique ({forward}`TauCeti.WeightedBergmanSpace.eqOn_representative`). -/
 def representative (u : weightedBergmanSpace F U μ) : ℂ → F := u.property.choose
 
 /-- The chosen representative is holomorphic on the defining open set. -/
 theorem differentiableOn_representative (u : weightedBergmanSpace F U μ) :
     DifferentiableOn ℂ (representative u) U := u.property.choose_spec.1
 
-/-- The chosen representative represents the original native `L²` class. -/
+/-- The chosen representative represents the original native $`L^2` class. -/
 theorem coeFn_ae_eq_representative (u : weightedBergmanSpace F U μ) :
     (u : Lp F 2 μ) =ᵐ[μ] representative u := u.property.choose_spec.2
 
-/-- The norm of an element of the Bergman space is the `L²(μ)` norm of its chosen
+/-- The norm of an element of the Bergman space is the $`L^2(\mu)` norm of its chosen
 representative. -/
 theorem eLpNorm_representative (u : weightedBergmanSpace F U μ) :
     eLpNorm (representative u) 2 μ = ENNReal.ofReal ‖u‖ := by
@@ -153,7 +161,7 @@ theorem coeFn_of (f : ℂ → F) (hf : DifferentiableOn ℂ f U) (hm : MemLp f 2
     (of f hf hm : Lp F 2 μ) =ᵐ[μ] f :=
   hm.coeFn_toLp
 
-/-- The norm of a constructed weighted Bergman class is the actual `L²(μ)` norm of its
+/-- The norm of a constructed weighted Bergman class is the actual $`L^2(\mu)` norm of its
 function. -/
 theorem norm_of (f : ℂ → F) (hf : DifferentiableOn ℂ f U) (hm : MemLp f 2 μ) :
     ‖of f hf hm‖ = (eLpNorm f 2 μ).toReal :=
@@ -161,7 +169,8 @@ theorem norm_of (f : ℂ → F) (hf : DifferentiableOn ℂ f U) (hm : MemLp f 2 
 
 variable [IsBergmanMeasure U μ]
 
-/-- For a Bergman measure, any holomorphic representative agrees with the chosen one on `U`. -/
+/-- For a Bergman measure, any holomorphic representative agrees with the chosen one on {lean}`U`.
+-/
 theorem eqOn_representative {u : weightedBergmanSpace F U μ} {f : ℂ → F}
     (hf : DifferentiableOn ℂ f U) (hu : (u : Lp F 2 μ) =ᵐ[μ] f) :
     EqOn (representative u) f U := by
@@ -229,8 +238,8 @@ end Representatives
 
 variable [CompleteSpace F] [IsBergmanMeasure U μ]
 
-/-- **Weighted Bergman spaces are closed.** For a Bergman measure, the classes with a holomorphic
-representative form a closed subspace of native `L²(μ)`. -/
+/-- *Weighted Bergman spaces are closed.* For a Bergman measure, the classes with a holomorphic
+representative form a closed subspace of native $`L^2(\mu)`. -/
 theorem isClosed : IsClosed (weightedBergmanSpace F U μ : Set (Lp F 2 μ)) := by
   refine IsSeqClosed.isClosed fun v u hv hlim ↦ ?_
   choose f hf hu using hv
@@ -247,9 +256,9 @@ theorem isClosed : IsClosed (weightedBergmanSpace F U μ : Set (Lp F 2 μ)) := b
 instance instCompleteSpace : CompleteSpace (weightedBergmanSpace F U μ) :=
   isClosed.completeSpace_coe
 
-/-- On a compact subset, values of every holomorphic representative are uniformly controlled
-by its native `L²(μ)` norm. The constant depends only on the compact set, the containing open set
-and `μ`. -/
+/-- On a compact subset, values of every holomorphic representative are uniformly controlled by its
+native $`L^2(\mu)` norm. The constant depends only on the compact set, the containing open set and
+{lean}`μ`. -/
 theorem exists_norm_representative_le {K : Set ℂ} (hK : IsCompact K) (hKU : K ⊆ U) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ u : weightedBergmanSpace F U μ, ∀ x ∈ K,
       ‖representative u x‖ ≤ C * ‖u‖ := by

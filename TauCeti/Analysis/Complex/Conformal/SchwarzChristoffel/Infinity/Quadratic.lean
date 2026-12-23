@@ -16,34 +16,37 @@ import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Complex.RemovableSingularity
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
+set_option doc.verso true
+
 /-!
-# Quadratic growth of Schwarz--Christoffel primitives and ends of opening `2π`
+# Quadratic growth of Schwarz--Christoffel primitives and ends of opening $`2\pi`
 
-Write `M = ∑ i, e i * a i` and `C = (M ^ 2 - ∑ i, e i * a i ^ 2) / 2`. When the total turning
-exponent is `1`, the Schwarz--Christoffel primitive has the expansion
+Write $`M = \sum_i e_i a_i` and $`C = (M^2 - \sum_i e_i a_i^2) / 2`. When the total turning
+exponent is $`1`, the Schwarz--Christoffel primitive has the expansion
 
-`F(z) = z ^ 2 / 2 - M * z + C * log z + c + o(1)`
+$`F(z) = z^2 / 2 - M \cdot z + C \cdot \log z + c + o(1)`
 
-as `z` tends to infinity through the whole upper half-plane, including tangential approaches
+as $`z` tends to infinity through the whole upper half-plane, including tangential approaches
 to the real axis. After subtracting these three terms, the primitive is holomorphic in the
-reciprocal coordinate `-1 / z` at zero.
+reciprocal coordinate $`-1 / z` at zero.
 
-The same expansion holds for the canonical boundary values on the real axis beyond every
-prevertex, with `log x` on the right and `log (-x) + π * I` on the left. Consequently the two
-outer sides of the normalized boundary are horizontal rays pointing to the right, at the heights
-`im c` and `im c + π * C`. They are disjoint exactly when `C ≠ 0`; when `C = 0` they overlap,
-as for the slit plane `z ↦ z ^ 2`. Thus `π * C` is the signed distance between the supporting
-lines of the two parallel outer sides of an end of opening `2π`, and `C ≠ 0` replaces the
-outer-ray disjointness condition of the boundary-simplicity criterion.
+The same expansion holds for the canonical boundary values on the real axis beyond every prevertex,
+with $`\log x` on the right and $`\log (-x) + \pi \cdot I` on the left. Consequently the two outer
+sides of the normalized boundary are horizontal rays pointing to the right, at the heights
+$`\operatorname{im} c` and $`im c + \pi \cdot C`. They are disjoint exactly when $`C \ne 0`; when
+$`C = 0` they overlap, as for the slit plane $`z \mapsto z^2`. Thus $`\pi \cdot C` is the signed
+distance between the supporting lines of the two parallel outer sides of an end of opening $`2\pi`,
+and $`C \ne 0` replaces the outer-ray disjointness condition of the boundary-simplicity criterion.
 
-When `C < 0`, far out in the upper half-plane, the comparison function
-`z ^ 2 / 2 - M * z + C * log z` takes no value with real part greater than `1 / 2` in a band
-strictly between the heights `π * C` and `0` that stays a fixed distance away from both.
+When $`C < 0`, far out in the upper half-plane, the comparison function
+$`z^2 / 2 - M \cdot z + C \cdot \log z` takes no value with real part greater than $`1 / 2` in a
+band strictly between the heights $`\pi \cdot C` and $`0` that stays a fixed distance away from
+both.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section
@@ -57,9 +60,9 @@ namespace TauCeti
 variable {ι : Type*} [Fintype ι]
 
 /-- The remainder of the Schwarz--Christoffel primitive in the reciprocal coordinate. In
-`w = -1 / z` the primitive minus the quadratic, linear and logarithmic comparison terms has
-derivative `-(q w - 1 - M * w - C * w ^ 2) / w ^ 3`, where `q` is the normalized integrand
-(`schwarzChristoffelIntegrand a e (-w⁻¹) = -w⁻¹ * q w`). -/
+$`w = -1 / z` the primitive minus the quadratic, linear and logarithmic comparison terms has
+derivative {lean}`-(q w - 1 - M * w - C * w ^ 2) / w ^ 3`, where {lean}`q` is the normalized
+integrand ({lean}`schwarzChristoffelIntegrand a e (-w⁻¹) = -w⁻¹ * q w`). -/
 private theorem hasDerivAt_schwarzChristoffelPrimitive_sub_comp_neg_inv (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) (q : ℂ → ℂ) (M C : ℂ) {w : ℂ} (hw : w ∈ upperHalfPlaneSet)
     (hint : schwarzChristoffelIntegrand a e (-w⁻¹) = -w⁻¹ * q w) :
@@ -81,7 +84,7 @@ private theorem hasDerivAt_schwarzChristoffelPrimitive_sub_comp_neg_inv (a e : �
     ring
 
 /-- If the total exponent is one, subtracting the quadratic, linear and logarithmic terms from
-the Schwarz--Christoffel primitive gives a holomorphic function of `-1 / z` near infinity in the
+the Schwarz--Christoffel primitive gives a holomorphic function of $`-1 / z` near infinity in the
 upper half-plane. -/
 private theorem exists_differentiableOn_eq_schwarzChristoffelPrimitive_sub_comp_neg_inv
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) (hsum : ∑ i, e i = 1) :
@@ -143,7 +146,7 @@ private theorem exists_differentiableOn_eq_schwarzChristoffelPrimitive_sub_comp_
 
 /-- The constant term of a Schwarz--Christoffel primitive at infinity after subtracting its
 quadratic, linear and logarithmic terms. It is a genuine limit through the upper half-plane when
-the total turning exponent is `1`. -/
+the total turning exponent is $`1`. -/
 def schwarzChristoffelQuadraticConstantAtInfinity (a e : ι → ℝ) (z₀ : UpperHalfPlane) : ℂ :=
   limUnder (cobounded ℂ ⊓ 𝓟 upperHalfPlaneSet)
     (fun z => schwarzChristoffelPrimitive a e z₀ z -
@@ -174,9 +177,9 @@ private theorem exists_differentiableOn_eq_comp_neg_inv_and_eq_quadraticConstant
     mem_inf_of_right (mem_principal_self upperHalfPlaneSet)] with z hzr hz
   exact (heq z hz (by simpa [mem_ball_zero_iff] using hzr)).symm
 
-/-- **Quadratic asymptotic at infinity.** If the total turning exponent is `1`, then
-`F(z) - (z ^ 2 / 2 - M * z + C * log z)` has a finite limit through the entire upper
-half-plane, where `M = ∑ i, e i * a i` and `C = (M ^ 2 - ∑ i, e i * a i ^ 2) / 2`. -/
+/-- *Quadratic asymptotic at infinity.* If the total turning exponent is $`1`, then
+$`F(z) - (z^2 / 2 - M \cdot z + C \cdot \log z)` has a finite limit through the entire upper
+half-plane, where $`M = \sum_i e_i a_i` and $`C = (M^2 - \sum_i e_i a_i^2) / 2`. -/
 theorem tendsto_schwarzChristoffelPrimitive_sub_quadratic_atInfinity_of_sum_eq_one
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) (hsum : ∑ i, e i = 1) :
     Tendsto (fun z => schwarzChristoffelPrimitive a e z₀ z -
@@ -215,10 +218,10 @@ theorem schwarzChristoffelQuadraticConstantAtInfinity_change_base
 
 /-! ### Quadratic asymptotics on the boundary -/
 
-/-- Suppose the primitive minus a comparison function `P` equals `H (-1 / z)` near infinity in
-the upper half-plane, with `H` holomorphic near zero, and `p x` is the boundary limit of `P` at
-`x`. Then the boundary value minus `p x` tends to `H 0` along every filter on which `|x|` tends
-to infinity. -/
+/-- Suppose the primitive minus a comparison function {lean}`P` equals $`H(-1 / z)` near infinity in
+the upper half-plane, with {lean}`H` holomorphic near zero, and $`p(x)` is the boundary limit of
+{lean}`P` at $`x`. Then the boundary value minus $`p(x)` tends to {lean}`H 0` along every filter on
+which $`|x|` tends to infinity. -/
 private theorem tendsto_schwarzChristoffelBoundary_sub_of_eq_comp_neg_inv
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) {P : ℂ → ℂ} {H : ℂ → ℂ} {r : ℝ} (hr : 0 < r)
     (hH : DifferentiableOn ℂ H (ball 0 r))
@@ -263,7 +266,7 @@ private theorem tendsto_schwarzChristoffelBoundary_sub_of_eq_comp_neg_inv
   exact (tendsto_nhds_unique (hB.congr' hnear) hHx).symm
 
 /-- On the right outer edge, the normalized Schwarz--Christoffel boundary with total exponent
-one has the asymptotic `x ^ 2 / 2 - M * x + C * log x + c`, where `c` is the quadratic
+one has the asymptotic $`x^2 / 2 - M \cdot x + C \cdot \log x + c`, where $`c` is the quadratic
 constant at infinity. -/
 theorem tendsto_schwarzChristoffelBoundary_sub_quadratic_atTop_of_sum_eq_one
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) (hsum : ∑ i, e i = 1) :
@@ -288,10 +291,10 @@ theorem tendsto_schwarzChristoffelBoundary_sub_quadratic_atTop_of_sum_eq_one
   rw [ofReal_log hx.le]
   exact hcont.tendsto.mono_left nhdsWithin_le_nhds
 
-/-- On the left outer edge, the normalized Schwarz--Christoffel boundary with total exponent
-one has the asymptotic `x ^ 2 / 2 - M * x + C * log (-x) + c + C * π * I`. The extra term comes
-from the argument `π` of the principal logarithm's boundary value from the upper half-plane on
-the negative real axis. -/
+/-- On the left outer edge, the normalized Schwarz--Christoffel boundary with total exponent one has
+the asymptotic $`x^2 / 2 - M \cdot x + C \cdot \log (-x) + c + C \cdot \pi \cdot I`. The extra term
+comes from the argument $`\pi` of the principal logarithm's boundary value from the upper half-plane
+on the negative real axis. -/
 theorem tendsto_schwarzChristoffelBoundary_sub_quadratic_atBot_of_sum_eq_one
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) (hsum : ∑ i, e i = 1) :
     Tendsto (fun x : ℝ => schwarzChristoffelBoundary a e z₀ x -
@@ -322,7 +325,7 @@ theorem tendsto_schwarzChristoffelBoundary_sub_quadratic_atBot_of_sum_eq_one
   have hpoly : Continuous fun z : ℂ => z ^ 2 / 2 - M * z := by fun_prop
   exact (hpoly.continuousAt.tendsto.mono_left nhdsWithin_le_nhds).add (hlog.const_mul C)
 
-/-! ### The outer sides of an end of opening `2π` -/
+/-! ### The outer sides of an end of opening $`2\pi` -/
 
 /-- The quadratic comparison terms are real at real arguments, for any real value of the
 logarithm. -/
@@ -367,8 +370,8 @@ theorem im_schwarzChristoffelBoundary_of_forall_le_of_sum_eq_one
   exact hheight x hx
 
 /-- The left outer side of a Schwarz--Christoffel boundary with total exponent one lies exactly
-`π * C` above the height of the quadratic constant at infinity, where
-`C = ((∑ i, e i * a i) ^ 2 - ∑ i, e i * a i ^ 2) / 2`. Only integrability at its finite endpoint
+$`\pi \cdot C` above the height of the quadratic constant at infinity, where
+$`C = ((\sum_i e_i a_i)^2 - \sum_i e_i a_i^2) / 2`. Only integrability at its finite endpoint
 is needed. -/
 theorem im_schwarzChristoffelBoundary_of_forall_ge_of_sum_eq_one
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) {p : ℝ}
@@ -405,10 +408,10 @@ theorem im_schwarzChristoffelBoundary_of_forall_ge_of_sum_eq_one
   simp only [Function.comp_apply, sub_im, im_quadratic_ofReal, sub_zero]
   exact hheight x hx
 
-/-- **The outer sides of an end of opening `2π`.** When the total exponent is one, the two outer
-images of the Schwarz--Christoffel boundary are disjoint exactly when the logarithmic
-coefficient `C = ((∑ i, e i * a i) ^ 2 - ∑ i, e i * a i ^ 2) / 2` is nonzero. Both are horizontal
-rays pointing to the right, at heights differing by `π * C`; when `C = 0` they overlap. The finite
+/-- *The outer sides of an end of opening $`2\pi`.* When the total exponent is one, the two outer
+images of the Schwarz--Christoffel boundary are disjoint exactly when the logarithmic coefficient
+$`C = ((\sum_i e_i a_i)^2 - \sum_i e_i a_i^2) / 2` is nonzero. Both are horizontal rays pointing
+to the right, at heights differing by $`\pi \cdot C`; when $`C = 0` they overlap. The finite
 prevertices need not be ordered or distinct. -/
 theorem disjoint_schwarzChristoffelBoundary_outer_images_iff_of_sum_eq_one
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) {p q : ℝ}
@@ -459,8 +462,8 @@ theorem disjoint_schwarzChristoffelBoundary_outer_images_iff_of_sum_eq_one
     · exact hC (by linarith)
 
 /-- When the total exponent is one and the logarithmic coefficient
-`((∑ i, e i * a i) ^ 2 - ∑ i, e i * a i ^ 2) / 2` is nonzero, a Schwarz--Christoffel boundary is
-simple if bounded sides meet only at consecutive vertices and each outer ray meets the bounded
+{lean}`((∑ i, e i * a i) ^ 2 - ∑ i, e i * a i ^ 2) / 2` is nonzero, a Schwarz--Christoffel boundary
+is simple if bounded sides meet only at consecutive vertices and each outer ray meets the bounded
 sides only at its finite endpoint. No additional intersection condition between the outer rays is
 needed. -/
 theorem schwarzChristoffelBoundary_injective_of_edge_intersections_of_sum_eq_one
@@ -492,21 +495,23 @@ theorem schwarzChristoffelBoundary_injective_of_edge_intersections_of_sum_eq_one
     hS hinter (hright := hright) (houter := houter)
   simpa [hsum, Complex.exp_pi_mul_I] using hleft
 
-/-- The real part of the quadratic comparison function `z ^ 2 / 2 - M * z + C * log z`. -/
+/-- The real part of the quadratic comparison function {lean}`z ^ 2 / 2 - M * z + C * log z`. -/
 private theorem re_quadratic_log (M C : ℝ) (z : ℂ) :
     (z ^ 2 / 2 - (M : ℂ) * z + (C : ℂ) * log z).re =
       ((z.re - M) ^ 2 - z.im ^ 2) / 2 - M ^ 2 / 2 + C * Real.log ‖z‖ := by
   simp [sq, Complex.mul_re, log_re]
   ring
 
-/-- The imaginary part of the quadratic comparison function `z ^ 2 / 2 - M * z + C * log z`. -/
+/-- The imaginary part of the quadratic comparison function {lean}`z ^ 2 / 2 - M * z + C * log z`.
+-/
 private theorem im_quadratic_log (M C : ℝ) (z : ℂ) :
     (z ^ 2 / 2 - (M : ℂ) * z + (C : ℂ) * log z).im = (z.re - M) * z.im + C * arg z := by
   simp [sq, Complex.mul_im, log_im]
   ring
 
-/-- Near the positive real axis the imaginary part of the comparison function stays above the
-band: the linear term `(re z - M) * im z` is positive and `C * arg z` is within `η` of `0`. -/
+/-- Near the positive real axis the imaginary part of the comparison function stays above the band:
+the linear term {lean}`(re z - M) * im z` is positive and {lean}`C * arg z` is within {lean}`η` of
+$`0`. -/
 private theorem neg_le_im_quadratic_log_of_re_nonneg {M C η : ℝ} {z : ℂ} (hC : C < 0)
     (hz : 0 < z.im) (hx : 0 ≤ z.re) (hnorm : ‖z‖ ≤ |z.re| + z.im)
     (h2 : -(Real.pi * C) + |M| + 1 ≤ ‖z‖) (hy : z.im < -(Real.pi * C))
@@ -522,7 +527,7 @@ private theorem neg_le_im_quadratic_log_of_re_nonneg {M C η : ℝ} {z : ℂ} (h
   nlinarith [mul_pos hsx hz, mul_le_mul_of_nonneg_left hJ (neg_nonneg.mpr hC.le)]
 
 /-- Near the negative real axis the imaginary part of the comparison function stays below the
-band: the linear term is negative and `C * arg z` is within `η` of `π * C`. -/
+band: the linear term is negative and {lean}`C * arg z` is within {lean}`η` of $`\pi \cdot C`. -/
 private theorem im_quadratic_log_le_of_re_neg {M C η : ℝ} {z : ℂ} (hC : C < 0)
     (hz : 0 < z.im) (hx : z.re < 0) (hnorm : ‖z‖ ≤ |z.re| + z.im)
     (h2 : -(Real.pi * C) + |M| + 1 ≤ ‖z‖) (hy : z.im < -(Real.pi * C))
@@ -543,9 +548,10 @@ private theorem im_quadratic_log_le_of_re_neg {M C η : ℝ} {z : ℂ} (hC : C <
     linarith [neg_abs_le M]
   nlinarith [mul_neg_of_neg_of_pos hsx hz, mul_le_mul_of_nonneg_left hJ (neg_nonneg.mpr hC.le)]
 
-/-- **The band omitted by the quadratic comparison function.** For real `M`, `C` and `η > 0`, far
-out in the upper half-plane, the comparison function `z ^ 2 / 2 - M * z + C * log z` takes no value
-with real part greater than `1 / 2` and height strictly between `π * C + η` and `-η`. -/
+/-- *The band omitted by the quadratic comparison function.* For real {lean}`M`, {lean}`C` and
+$`\eta > 0`, far out in the upper half-plane, the comparison function
+$`z^2 / 2 - M \cdot z + C \cdot \log z` takes no value with real part greater than $`1 / 2` and
+height strictly between $`\pi \cdot C + \eta` and $`-\eta`. -/
 theorem exists_forall_im_quadratic_log_notMem_Ioo {M C η : ℝ} (hη : 0 < η) :
     ∃ R : ℝ, ∀ z : ℂ, 0 < z.im → R ≤ ‖z‖ →
       1 / 2 < (z ^ 2 / 2 - (M : ℂ) * z + (C : ℂ) * log z).re →

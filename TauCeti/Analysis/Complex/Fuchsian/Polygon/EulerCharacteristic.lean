@@ -13,52 +13,63 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Side.P
 public import TauCeti.Analysis.Normed.Module.Ball.Homeomorph
 import TauCeti.Topology.MetricSpace.Pseudo.Pi
 import TauCeti.Topology.Separation.InvFunOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler characteristic of the quotient by a compact fundamental polygon
 
-Let `σ` pair the sides of a compact convex hyperbolic `n`-gon `P`, and let `Γ ≤ PSL(2, ℝ)`
-contain the side-pairing maps, with locally finite translates of `P` whose interiors are pairwise
-disjoint. The coarse quotient `Γ \ ℍ` is then a finite CW complex whose cells are read off the
-polygon:
+Let $`\sigma` pair the sides of a compact convex hyperbolic $`n`-gon $`P`, and let
+$`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` contain the side-pairing maps, with locally finite
+translates of $`P` whose interiors are pairwise disjoint. The coarse quotient
+$`\Gamma \backslash \mathbb{H}` is then a finite CW complex whose cells are read off the polygon:
 
-* one `0`-cell for each vertex cycle, and one for the fixed point of each self-paired side;
-* one `1`-cell for each pair of sides: the image of the side for a side paired with another one,
+* one $`0`-cell for each vertex cycle, and one for the fixed point of each self-paired side;
+* one $`1`-cell for each pair of sides: the image of the side for a side paired with another one,
   and the image of the half of the side from its first vertex to its fixed point for a
   self-paired side, which is folded onto itself by its pairing map;
-* one `2`-cell, the image of `P`, whose interior maps injectively to `Γ \ ℍ`.
+* one $`2`-cell, the image of $`P`, whose interior maps injectively to
+  $`\Gamma \backslash \mathbb{H}`.
 
 The characteristic maps are the orbit projection composed with unit-speed parametrizations of the
-sides and with a homeomorphism from the closed unit disk onto `P`
-(`TauCeti.UpperHalfPlane.CompactConvexPolygon.exists_homeomorph_closedBall`). That the open cells
-are disjoint, and that the characteristic maps are injective on them, is the description of
-the `Γ`-equivalent points of `P`
-(`TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.mem_orbit_iff_of_mem_carrier`).
+sides and with a homeomorphism from the closed unit disk onto $`P`
+({name}`TauCeti.UpperHalfPlane.CompactConvexPolygon.exists_homeomorph_closedBall`). That the open
+cells are disjoint, and that the characteristic maps are injective on them, is the description of
+the $`\Gamma`-equivalent points of $`P`
+({name}`TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.mem_orbit_iff_of_mem_carrier`).
 
-Consequently `Γ \ ℍ` has finite CW type, and with `V` vertex cycles, `k` self-paired sides and
-`(n + k) / 2` side pairs its Euler characteristic is `χ(Γ \ ℍ) = V + k - (n + k) / 2 + 1`.
-Combined with the orbifold area formula for a fundamental polygon, this identifies the polygon
-count there with the Euler characteristic: the covolume of `Γ` is
-`2π (-χ(Γ \ ℍ) + ∑ₑ (1 - 1 / mₑ))`, the sum running over the elliptic orbits with stabilizer
-orders `mₑ`. Writing `χ = 2 - 2g` for the topological genus `g` of the compact surface `Γ \ ℍ`,
-this is the signature form `2π (2g - 2 + ∑ₑ (1 - 1 / mₑ))` of the area of a cocompact Fuchsian
-group.
+Consequently $`\Gamma \backslash \mathbb{H}` has finite CW type, and with $`V` vertex cycles, $`k`
+self-paired sides and $`(n + k) / 2` side pairs its Euler characteristic is
+$`\chi(\Gamma \backslash \mathbb{H}) = V + k - (n + k) / 2 + 1`. Combined with the orbifold area
+formula for a fundamental polygon, this identifies the polygon count there with the Euler
+characteristic: the covolume of $`\Gamma` is
+$`2\pi \left(-\chi(\Gamma \backslash \mathbb{H}) + \sum_e \left(1 - \frac{1}{m_e}\right)\right)`,
+the sum running over the elliptic orbits with stabilizer orders $`m_e`. Writing $`\chi = 2 - 2g` for
+the topological genus $`g` of the compact surface $`\Gamma \backslash \mathbb{H}`, this is the
+signature form $`2\pi \left(2g - 2 + \sum_e \left(1 - \frac{1}{m_e}\right)\right)` of the area of a
+cocompact Fuchsian group.
 
 ## Main results
 
-* `ConvexPolygon.SidePairing.finiteCWType_orbitRel_quotient`: `Γ \ ℍ` has finite CW type.
-* `ConvexPolygon.SidePairing.eulerChar_orbitRel_quotient`: `χ(Γ \ ℍ)` is the number of vertex
-  cycles plus the number of self-paired sides, minus the number of side pairs, plus one.
-* `ConvexPolygon.SidePairing.eulerChar_orbitRel_quotient_eq_cellEulerChar`: `χ(Γ \ ℍ)` is the
-  cell count `ConvexPolygon.SidePairing.cellEulerChar` of the polygon.
-* `ConvexPolygon.SidePairing.covolume_eq_two_pi_mul_neg_eulerChar_add`: the area formula
-  `covolume Γ = 2π (-χ(Γ \ ℍ) + ∑ₑ (1 - 1 / mₑ))`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.finiteCWType_orbitRel_quotient)}`ConvexPolygon.SidePairing.finiteCWType_orbitRel_quotient`:
+  $`\Gamma \backslash \mathbb{H}` has finite CW type.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.eulerChar_orbitRel_quotient)}`ConvexPolygon.SidePairing.eulerChar_orbitRel_quotient`:
+  $`\chi(\Gamma \backslash \mathbb{H})` is the number of vertex cycles plus the number of
+  self-paired sides, minus the number of side pairs, plus one.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.eulerChar_orbitRel_quotient_eq_cellEulerChar)}`ConvexPolygon.SidePairing.eulerChar_orbitRel_quotient_eq_cellEulerChar`:
+  $`\chi(\Gamma \backslash \mathbb{H})` is the cell count
+  {name (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.cellEulerChar)}`ConvexPolygon.SidePairing.cellEulerChar`
+  of the polygon.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.covolume_eq_two_pi_mul_neg_eulerChar_add)}`ConvexPolygon.SidePairing.covolume_eq_two_pi_mul_neg_eulerChar_add`:
+  the area formula
+  $`\operatorname{covolume}(\Gamma) = 2\pi \left(-\chi(\Gamma \backslash \mathbb{H}) + \sum_e \left(1 - \frac{1}{m_e}\right)\right)`.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91, Springer,
+* Alan Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91, Springer,
   1983, §§9.2–9.3 and 10.4 (the quotient of a fundamental polygon and its genus).
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago
   Press, 1992, §4.3 (the cell decomposition of the quotient by a fundamental region and the
   signature of a cocompact group).
 -/
@@ -76,11 +87,12 @@ variable {n : ℕ} [NeZero n] {P : CompactConvexPolygon n}
 
 /-! ### Unit-speed parametrizations of the sides -/
 
-/-- The unit-speed parametrization of side `i`, starting at `vertex i` at time `0`. -/
+/-- The unit-speed parametrization of side {lean}`i`, starting at $`\operatorname{vertex}(i)` at
+time $`0`. -/
 private def sideLine (P : CompactConvexPolygon n) (i : Fin n) : ℝ → ℍ :=
   geodesicLine (geodesicBetween (P.vertex i) (P.vertex (i + 1)))
 
-/-- The length of side `i`. -/
+/-- The length of side {lean}`i`. -/
 private def sideLength (P : CompactConvexPolygon n) (i : Fin n) : ℝ :=
   dist (P.vertex i) (P.vertex (i + 1))
 
@@ -149,8 +161,8 @@ variable (σ : P.toConvexPolygon.SidePairing) {Γ : Subgroup PSL(2, ℝ)}
 
 local notation "π" => (Quotient.mk'' : ℍ → orbitRel.Quotient Γ ℍ)
 
-/-- The length of the edge carried by side `i` in the cell structure of the quotient: the whole
-side, or its half up to the fixed point of the pairing map for a self-paired side. -/
+/-- The length of the edge carried by side {lean}`i` in the cell structure of the quotient: the
+whole side, or its half up to the fixed point of the pairing map for a self-paired side. -/
 private def edgeLength (i : Fin n) : ℝ :=
   if σ.pair i = i then sideLength P i / 2 else sideLength P i
 
@@ -205,10 +217,10 @@ private theorem exists_mk_eq_of_mem_side {j : Fin n} {z : ℍ}
     obtain ⟨u, hu, hu'⟩ := hz'
     exact ⟨⟨σ.pair j, hle⟩, u, by simpa [edgeLength, hp] using hu, by rw [hu', hmk]⟩
 
-/-! ### The `0`-cells -/
+/-! ### The $`0`-cells -/
 
 variable (P Γ) in
-/-- The orbits of the vertices of `P`. -/
+/-- The orbits of the vertices of {lean}`P`. -/
 private def vertexOrbits : Set (orbitRel.Quotient Γ ℍ) :=
   range fun j : Fin n ↦ π (P.vertex j)
 
@@ -218,7 +230,7 @@ private def midpointOrbits : Set (orbitRel.Quotient Γ ℍ) :=
   range fun i : {i : Fin n // σ.pair i = i} ↦ π (σ.selfPairedSideFixedPoint i)
 
 variable (Γ) in
-/-- The `0`-cells: the orbits of the vertices and of the fixed points of self-paired sides. -/
+/-- The $`0`-cells: the orbits of the vertices and of the fixed points of self-paired sides. -/
 private def zeroCells : Set (orbitRel.Quotient Γ ℍ) :=
   vertexOrbits P Γ ∪ σ.midpointOrbits Γ
 
@@ -232,7 +244,7 @@ private theorem selfPairedSideFixedPoint_eq_sideLine (i : {i : Fin n // σ.pair 
   σ.selfPairedSideFixedPoint_eq i (by rw [map_smul_sideLine_of_pair_eq σ i.property, sub_half])
 
 include hmap hdisj in
-/-- No point strictly inside an edge is a `0`-cell. -/
+/-- No point strictly inside an edge is a $`0`-cell. -/
 private theorem mk_sideLine_notMem_zeroCells {i : Fin n} {t : ℝ} (ht : t ∈ Ioo 0 (σ.edgeLength i)) :
     π (sideLine P i t) ∉ σ.zeroCells Γ := by
   have ht' := σ.Ioo_edgeLength_subset i ht
@@ -268,7 +280,7 @@ private theorem finite_zeroCells : (σ.zeroCells Γ).Finite :=
   (finite_range _).union (finite_range _)
 
 include hmap hdisj in
-/-- There is one `0`-cell for each vertex cycle and one for each self-paired side. -/
+/-- There is one $`0`-cell for each vertex cycle and one for each self-paired side. -/
 private theorem natCard_zeroCells :
     Nat.card (σ.zeroCells Γ) =
       Nat.card σ.FiniteVertexCycle + Nat.card {i : Fin n // σ.pair i = i} := by
@@ -283,9 +295,10 @@ private theorem natCard_zeroCells :
       (σ.injective_quotientMk_selfPairedSideFixedPoint hmap hdisj), hV,
     Nat.card_congr (σ.finiteVertexCycleEquiv hmap hdisj)]
 
-/-! ### The `1`-cells -/
+/-! ### The $`1`-cells -/
 
-/-- The affine parametrization of the edge interval `[0, edgeLength i]` by `[-1, 1]`. -/
+/-- The affine parametrization of the edge interval $`[0, \operatorname{edgeLength}(i)]` by
+$`[-1, 1]`. -/
 private def edgeParam (i : Fin n) (x : Fin 1 → ℝ) : ℝ :=
   σ.edgeLength i * (x 0 + 1) / 2
 
@@ -293,8 +306,8 @@ private theorem continuous_edgeParam (i : Fin n) : Continuous (σ.edgeParam i) :
   unfold edgeParam
   fun_prop
 
-/-- `edgeParam` is evaluation at the only coordinate, followed by the affine map
-`s ↦ edgeLength i / 2 * (s + 1)`. -/
+/-- {name}`edgeParam` is evaluation at the only coordinate, followed by the affine map
+{lean}`fun s ↦ σ.edgeLength i / 2 * (s + 1)`. -/
 private theorem edgeParam_eq_comp (i : Fin n) :
     σ.edgeParam i = (σ.edgeLength i / 2 * ·) ∘ (· + 1) ∘ Function.eval default := by
   ext x
@@ -338,7 +351,7 @@ private theorem injective_edgeParam (i : Fin n) : Function.Injective (σ.edgePar
   linarith
 
 variable (Γ) in
-/-- The characteristic map of the edge carried by side `i`. -/
+/-- The characteristic map of the edge carried by side {lean}`i`. -/
 private def edgeMap (i : Fin n) (x : Fin 1 → ℝ) : orbitRel.Quotient Γ ℍ :=
   π (sideLine P i (σ.edgeParam i x))
 
@@ -356,7 +369,7 @@ private theorem image_edgeMap_closedBall (i : Fin n) :
   rw [← σ.image_edgeParam_closedBall i, image_image]
   rfl
 
-/-- The endpoints of an edge are `0`-cells. -/
+/-- The endpoints of an edge are $`0`-cells. -/
 private theorem edgeMap_mem_zeroCells (i : Fin n) {x : Fin 1 → ℝ} (hx : x ∈ sphere 0 1) :
     σ.edgeMap Γ i x ∈ σ.zeroCells Γ := by
   rcases σ.edgeParam_of_mem_sphere i hx with h | h <;> rw [edgeMap, h]
@@ -405,11 +418,11 @@ private theorem disjoint_image_edgeMap_ball {i j : σ.SideRepresentative} (hij :
     rw [h, σ.pair_pair] at hj
     exact hij (Subtype.ext (h.trans (le_antisymm hj i.property)).symm)
 
-/-! ### The `2`-cell -/
+/-! ### The $`2`-cell -/
 
 variable (P) in
-/-- A homeomorphism from the closed unit ball of the sup norm on `Fin 2 → ℝ` onto `P`, carrying
-the open ball onto the interior and the sphere onto the sides. -/
+/-- A homeomorphism from the closed unit ball of the sup norm on {lean}`Fin 2 → ℝ` onto {lean}`P`,
+carrying the open ball onto the interior and the sphere onto the sides. -/
 private def faceHomeomorph : closedBall (0 : Fin 2 → ℝ) 1 ≃ₜ P.carrier :=
   (closedBallHomeomorphOfFinrankEq (by simp)).trans P.exists_homeomorph_closedBall.choose.symm
 
@@ -435,8 +448,8 @@ private theorem exists_faceHomeomorph_mem_side (x : closedBall (0 : Fin 2 → �
 
 variable (Γ) in
 open scoped Classical in
-/-- The characteristic map of the face: the orbit projection of `P`, read on the closed unit
-ball through `faceHomeomorph`. -/
+/-- The characteristic map of the face: the orbit projection of {lean}`P`, read on the closed unit
+ball through {name}`faceHomeomorph`. -/
 private def faceMap (x : Fin 2 → ℝ) : orbitRel.Quotient Γ ℍ :=
   if hx : x ∈ closedBall 0 1 then π (faceHomeomorph P ⟨x, hx⟩)
   else π (faceHomeomorph P ⟨0, mem_closedBall_self zero_le_one⟩)
@@ -494,7 +507,7 @@ private theorem injOn_faceMap : InjOn (faceMap (P := P) Γ) (ball 0 1) := by
 
 /-! ### Disjointness of the open cells -/
 
-/-- Every `0`-cell is the orbit of a point on a side. -/
+/-- Every $`0`-cell is the orbit of a point on a side. -/
 private theorem exists_mem_side_of_mem_zeroCells {q : orbitRel.Quotient Γ ℍ}
     (hq : q ∈ σ.zeroCells Γ) : ∃ j, ∃ z ∈ P.toConvexPolygon.side j, π z = q := by
   rcases hq with ⟨j, rfl⟩ | ⟨i, rfl⟩
@@ -505,8 +518,8 @@ private theorem exists_mem_side_of_mem_zeroCells {q : orbitRel.Quotient Γ ℍ}
 /-! ### The CW structure -/
 
 variable (Γ) in
-/-- The cells of the quotient: the `0`-cells, one `1`-cell for each pair of sides, and one
-`2`-cell. -/
+/-- The cells of the quotient: the $`0`-cells, one $`1`-cell for each pair of sides, and one
+$`2`-cell. -/
 private abbrev Cell : ℕ → Type
   | 0 => σ.zeroCells Γ
   | 1 => σ.SideRepresentative
@@ -632,7 +645,8 @@ private theorem iUnion_image_cellMap :
 end CellMap
 
 include hlf in
-/-- A group with locally finite translates of `P` is discrete, so `Γ \ ℍ` is Hausdorff. -/
+/-- A group with locally finite translates of {lean}`P` is discrete, so
+$`\Gamma \backslash \mathbb{H}` is Hausdorff. -/
 private theorem discreteTopology_of_locallyFinite_carrier : DiscreteTopology Γ :=
   discreteTopology_of_locallyFinite_smul (fun _ ↦ by fun_prop)
     (P.toConvexPolygon.nonempty_interior_carrier.mono interior_subset) hlf
@@ -689,21 +703,23 @@ private theorem cwEulerChar_cwComplex :
 /-! ### The Euler characteristic -/
 
 include hmap hlf hdisj in
-/-- **The quotient by a compact fundamental polygon has finite CW type.** Let `σ` pair the sides
-of a compact convex polygon `P`, and let the translates of `P` by a group `Γ` containing the
-side-pairing maps be locally finite, with disjoint interiors. Then `Γ \ ℍ` is homeomorphic to a
-finite CW complex, with the vertex cycles and the fixed points of self-paired sides as `0`-cells,
-one `1`-cell for each pair of sides and one `2`-cell. -/
+/-- *The quotient by a compact fundamental polygon has finite CW type.* Let {name}`σ` pair the sides
+of a compact convex polygon {lean}`P`, and let the translates of {lean}`P` by a group {lean}`Γ`
+containing the side-pairing maps be locally finite, with disjoint interiors. Then
+$`\Gamma \backslash \mathbb{H}` is homeomorphic to a finite CW complex, with the vertex cycles and
+the fixed points of self-paired sides as $`0`-cells, one $`1`-cell for each pair of sides and one
+$`2`-cell. -/
 theorem finiteCWType_orbitRel_quotient : FiniteCWType (orbitRel.Quotient Γ ℍ) := by
   have := discreteTopology_of_locallyFinite_carrier hlf
   let := σ.cwComplex hmap hlf hdisj
   have := σ.finite_cwComplex hmap hlf hdisj
   exact (Homeomorph.Set.univ _).symm.finiteCWType
 
-/-- **The Euler characteristic of the quotient by a compact fundamental polygon.** Under the
-hypotheses of `finiteCWType_orbitRel_quotient`, `χ(Γ \ ℍ) = V + k - E + 1`, where `V` is the
-number of vertex cycles, `k` the number of self-paired sides and `E` the number of pairs of
-sides, which is `(n + k) / 2` (`two_mul_natCard_sideRepresentative`). -/
+/-- *The Euler characteristic of the quotient by a compact fundamental polygon.* Under the
+hypotheses of {name}`finiteCWType_orbitRel_quotient`,
+$`\chi(\Gamma \backslash \mathbb{H}) = V + k - E + 1`, where $`V` is the number of vertex cycles,
+$`k` the number of self-paired sides and $`E` the number of pairs of sides, which is $`(n + k) / 2`
+({name}`two_mul_natCard_sideRepresentative`). -/
 theorem eulerChar_orbitRel_quotient :
     haveI := σ.finiteCWType_orbitRel_quotient hmap hlf hdisj
     eulerChar (orbitRel.Quotient Γ ℍ) =
@@ -716,9 +732,10 @@ theorem eulerChar_orbitRel_quotient :
   rw [eulerChar_eq_cwEulerChar (Homeomorph.Set.univ _).symm.toHomotopyEquiv,
     σ.cwEulerChar_cwComplex hmap hlf hdisj]
 
-/-- **The Euler characteristic of the quotient by a compact fundamental polygon is its cell
-count.** Under the hypotheses of `finiteCWType_orbitRel_quotient`, `χ(Γ \ ℍ) = σ.cellEulerChar`:
-a compact polygon has no ideal vertex cycles. -/
+/-- *The Euler characteristic of the quotient by a compact fundamental polygon is its cell count.*
+Under the hypotheses of {name}`finiteCWType_orbitRel_quotient`,
+$`\chi(\Gamma \backslash \mathbb{H})` equals {lean}`σ.cellEulerChar`: a compact polygon has no ideal
+vertex cycles. -/
 theorem eulerChar_orbitRel_quotient_eq_cellEulerChar :
     haveI := σ.finiteCWType_orbitRel_quotient hmap hlf hdisj
     eulerChar (orbitRel.Quotient Γ ℍ) = σ.cellEulerChar := by
@@ -727,10 +744,11 @@ theorem eulerChar_orbitRel_quotient_eq_cellEulerChar :
   push_cast
   ring
 
-/-- **The area of a cocompact Fuchsian group through the Euler characteristic.** Under the
-hypotheses of `finiteCWType_orbitRel_quotient`, the covolume of `Γ` is
-`2π (-χ(Γ \ ℍ) + ∑ₑ (1 - 1 / mₑ))`, the sum running over the elliptic orbits `e` of `Γ` with
-stabilizer orders `mₑ`. With `χ = 2 - 2g` this is `2π (2g - 2 + ∑ₑ (1 - 1 / mₑ))`. -/
+/-- *The area of a cocompact Fuchsian group through the Euler characteristic.* Under the hypotheses
+of {name}`finiteCWType_orbitRel_quotient`, the covolume of {lean}`Γ` is
+$`2\pi \left(-\chi(\Gamma \backslash \mathbb{H}) + \sum_e \left(1 - \frac{1}{m_e}\right)\right)`,
+the sum running over the elliptic orbits $`e` of {lean}`Γ` with stabilizer orders $`m_e`. With
+$`\chi = 2 - 2g` this is $`2\pi \left(2g - 2 + \sum_e \left(1 - \frac{1}{m_e}\right)\right)`. -/
 theorem covolume_eq_two_pi_mul_neg_eulerChar_add :
     haveI := σ.finiteCWType_orbitRel_quotient hmap hlf hdisj
     covolume Γ ℍ = ENNReal.ofReal (2 * Real.pi * (-(eulerChar (orbitRel.Quotient Γ ℍ) : ℝ) +

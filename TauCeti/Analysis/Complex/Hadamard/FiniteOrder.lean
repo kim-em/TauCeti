@@ -12,46 +12,56 @@ import TauCeti.Analysis.Complex.CanonicalProduct.GoodCircle
 import TauCeti.Analysis.Complex.CanonicalProduct.PrimaryProduct
 import TauCeti.Analysis.Complex.GrowthOrder.Zero.Summability
 import TauCeti.Analysis.Normed.Group.SummableNormInvRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hadamard factorization of entire functions of finite order
 
-Let `f` be an entire function, not identically zero, with `‖f z‖ ≤ C_b * exp (‖z‖ ^ b)` for every
-`b > ρ`, and let `n = ⌊ρ⌋₊`. Its nonzero zeros `α`, counted with their analytic orders `m_α`,
-satisfy `∑ m_α * ‖α‖ ^ (-(n + 1)) < ∞`, and
-`f z = z ^ m₀ * exp (P z) * ∏ α, E_n(z / α) ^ m_α`,
-where `m₀` is the order of `f` at `0`, `E_n` is Weierstrass's primary factor of genus `n`, the
-product over finite sets of nonzero complex numbers converges locally uniformly, and `P` is a
-polynomial of degree at most `n` (`TauCeti.finite_order_hadamard`).
+Let $`f` be an entire function, not identically zero, with $`\|f(z)\| \le C_b \cdot \exp(\|z\|^b)`
+for every $`b > \rho`, and let $`n = \lfloor\rho\rfloor_+`. Its nonzero zeros $`\alpha`, counted
+with their analytic orders $`m_{\alpha}`, satisfy
+$`\sum_{\alpha} m_{\alpha} \cdot \|\alpha\|^{-(n + 1)} < \infty`, and
+$`f(z) = z^{m_0} \cdot \exp(P(z)) \cdot \prod_{\alpha} E_n(z / \alpha)^{m_{\alpha}}`, where $`m_0`
+is the order of $`f` at $`0`, $`E_n` is Weierstrass's primary factor of genus $`n`, the product over
+finite sets of nonzero complex numbers converges locally uniformly, and $`P` is a polynomial of
+degree at most $`n` ({forward}`TauCeti.finite_order_hadamard`).
 
-The product is indexed by all nonzero complex numbers; only the zeros of `f` have nonzero
-multiplicity. Every genus `p > ρ - 1` gives such a factorization with an entire exponent
-(`Differentiable.exists_eq_pow_mul_exp_mul_tprod_nonzero_weierstrassFactor_div_pow`, in
-`TauCeti.Analysis.Complex.CanonicalProduct.PrimaryProduct`), and the exponent is then a
-polynomial of degree at most `p`
-(`TauCeti.OrderLE.exists_eq_polynomial_eval_of_eq_pow_mul_exp_mul_tprod`).
+The product is indexed by all nonzero complex numbers; only the zeros of $`f` have nonzero
+multiplicity. Every genus $`p > \rho - 1` gives such a factorization with an entire exponent
+({name}`Differentiable.exists_eq_pow_mul_exp_mul_tprod_nonzero_weierstrassFactor_div_pow`, in
+{module}`TauCeti.Analysis.Complex.CanonicalProduct.PrimaryProduct`), and the exponent is then a
+polynomial of degree at most $`p`
+({forward}`TauCeti.OrderLE.exists_eq_polynomial_eval_of_eq_pow_mul_exp_mul_tprod`).
 
 ## Main results
 
-* `TauCeti.OrderLE.exists_eq_polynomial_eval_of_eq_pow_mul_exp_mul_tprod`: for an entire function
-  of order at most `ρ < p + 1`, the exponent in its genus-`p` factorization is a polynomial of
-  degree at most `p`.
-* `TauCeti.finite_order_hadamard`: Hadamard's factorization theorem.
+* {forward}`TauCeti.OrderLE.exists_eq_polynomial_eval_of_eq_pow_mul_exp_mul_tprod`: for an entire
+  function of order at most $`\rho < p + 1`, the exponent in its genus-$`p` factorization is a
+  polynomial of degree at most $`p`.
+* {forward}`TauCeti.finite_order_hadamard`: Hadamard's factorization theorem.
 
 ## Provenance
 
-Adapted from Matteo Cipollina's `HadamardFactorization.lean`, `HadamardFactorization/Growth.lean`
-and `HadamardFactorization/Order.lean` in
-[PrimeNumberTheoremAnd, revision df0ccba](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/df0ccba486bb86e273ecab565b6ab222c37f8320/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex),
-which build the product over an enumeration of the divisor and bound the quotient `f / (z ^ m₀ * P)`
-on Cartan's circles. Here the product is over all nonzero complex numbers with analytic orders as
-exponents, and the exponent is bounded through its real part on those circles.
+Adapted from Matteo Cipollina's [HadamardFactorization.lean][Main],
+[HadamardFactorization/Growth.lean][Growth] and [HadamardFactorization/Order.lean][Order] in
+[PrimeNumberTheoremAnd, revision
+df0ccba](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/df0ccba486bb86e273ecab565b6ab222c37f8320/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex),
+which build the product over an enumeration of the divisor and bound the quotient
+$`f / (z^m_0 \cdot P)` on Cartan's circles. Here the product is over all nonzero complex numbers
+with analytic orders as exponents, and the exponent is bounded through its real part on those
+circles.
 
 ## References
 
-* Z. Yun, W. Zhang, *Shtukas and the Taylor expansion of L-functions*, *Ann. of Math.* (2) **186**
+* Z. Yun, W. Zhang, _Shtukas and the Taylor expansion of L-functions_, _Ann. of Math._ (2) *186*
   (2017), no. 3, 767–911, Appendix B.1.
-* A. Kupers, *Complex analysis* lecture notes, Theorem 14.1.1 and Corollary 14.1.6.
+* A. Kupers, _Complex analysis_ lecture notes, Theorem 14.1.1 and Corollary 14.1.6.
+
+[Main]: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/df0ccba486bb86e273ecab565b6ab222c37f8320/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization.lean
+[Growth]: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/df0ccba486bb86e273ecab565b6ab222c37f8320/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Growth.lean
+[Order]: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/df0ccba486bb86e273ecab565b6ab222c37f8320/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Order.lean
 -/
 
 public section
@@ -62,8 +72,8 @@ namespace TauCeti
 
 variable {f : ℂ → ℂ} {ρ : ℝ}
 
-/-- If `w = z ^ m * exp u * q` with `1 ≤ ‖z‖`, `‖w‖ ≤ B * exp t` and `exp (-c) ≤ ‖q‖`, then
-`u.re ≤ log B + t + c`. -/
+/-- If {lean}`w = z ^ m * exp u * q` with $`1 \le \|z\|`, $`\|w\| \le B \cdot \exp t` and
+$`\exp (-c) \le \|q\|`, then {lean}`u.re ≤ Real.log B + t + c`. -/
 private theorem re_le_log_add_add_of_eq_pow_mul_exp_mul {w z u q : ℂ} {m : ℕ} {B t c : ℝ}
     (hw : w = z ^ m * cexp u * q) (hz : 1 ≤ ‖z‖) (hwB : ‖w‖ ≤ B * Real.exp t)
     (hq : Real.exp (-c) ≤ ‖q‖) : u.re ≤ Real.log B + t + c := by
@@ -84,13 +94,13 @@ private theorem re_le_log_add_add_of_eq_pow_mul_exp_mul {w z u q : ℂ} {m : ℕ
       _ ≤ B * Real.exp t := hwB
   linarith [Real.exp_le_exp.mp h]
 
-/-- **Hadamard's degree bound.** Let `f` be entire of order at most `ρ < p + 1`, factored as
-`f z = z ^ m₀ * exp (g z) * ∏' α, E_p(z / α) ^ m_α` with `g` entire, the product running over all
-nonzero complex numbers with the analytic orders `m_α` of `f` as exponents. Then `g` is a
-polynomial of degree at most `p`.
+/-- *Hadamard's degree bound.* Let {lean}`f` be entire of order at most $`\rho < p + 1`, factored as
+$`f(z) = z^{m_0} \cdot \exp(g(z)) \cdot \prod_{\alpha} E_p(z / \alpha)^{m_{\alpha}}` with {lean}`g`
+entire, the product running over all nonzero complex numbers with the analytic orders $`m_{\alpha}`
+of {lean}`f` as exponents. Then {lean}`g` is a polynomial of degree at most {lean}`p`.
 
-The bound `ρ < p + 1` is needed: `exp (z ^ 2)` has order `2`, an empty product, and exponent
-`z ^ 2` of degree `2 > 1`. -/
+The bound $`\rho < p + 1` is needed: $`\exp (z^2)` has order $`2`, an empty product, and exponent
+$`z^2` of degree $`2 > 1`. -/
 theorem OrderLE.exists_eq_polynomial_eval_of_eq_pow_mul_exp_mul_tprod (h : OrderLE f ρ)
     (hf : Differentiable ℂ f) {p : ℕ} (hρp : ρ < p + 1) {g : ℂ → ℂ} (hg : Differentiable ℂ g)
     (hfg : ∀ z, f z = z ^ analyticOrderNatAt f 0 * cexp (g z) *
@@ -127,15 +137,17 @@ theorem OrderLE.exists_eq_polynomial_eval_of_eq_pow_mul_exp_mul_tprod (h : Order
   exact ⟨P, hP.trans (Nat.lt_succ_iff.mp ((Nat.floor_lt' (Nat.succ_ne_zero p)).mpr
     (by exact_mod_cast hsp))), rfl⟩
 
-/-- **Hadamard's factorization theorem.** Let `f` be an entire function, not identically zero,
-with `‖f z‖ ≤ C_b * exp (‖z‖ ^ b)` for every `b > ρ`, and let `n = ⌊ρ⌋₊`. Then its nonzero zeros
-`α`, with their analytic orders `m_α`, satisfy `∑ m_α * ‖α‖ ^ (-(n + 1)) < ∞`, and
-`f z = z ^ m₀ * exp (P z) * g z`, where `m₀` is the order of `f` at `0`, `P` is a polynomial of
-degree at most `n`, and `g` is the locally uniform limit of the finite products
-`∏ α ∈ S, E_n(z / α) ^ m_α`.
+/-- *Hadamard's factorization theorem.* Let {lean}`f` be an entire function, not identically zero,
+with $`\|f(z)\| \le C_b \cdot \exp(\|z\|^b)` for every $`b > \rho`, and let
+$`n = \lfloor\rho\rfloor_+`. Then its nonzero zeros $`\alpha`, with their analytic orders
+$`m_{\alpha}`, satisfy $`\sum_{\alpha} m_{\alpha} \cdot \|\alpha\|^{-(n + 1)} < \infty`, and
+$`f(z) = z^m_0 \cdot \exp(P(z)) \cdot g(z)`, where $`m_0` is the order of {lean}`f` at $`0`, $`P` is
+a polynomial of degree at most $`n`, and $`g` is the locally uniform limit of the finite products
+$`\prod_{\alpha \in S} E_n(z / \alpha)^{m_{\alpha}}`.
 
-Each hypothesis is needed: `f = 0` has no such factorization, `conj` is not entire, and
-`exp (exp z)` with `ρ = 0` would be the exponential of a constant. -/
+Each hypothesis is needed: $`f = 0` has no such factorization,
+{name (full := Filter.Tendsto.conj)}`conj` is not entire, and {forward_lean}`exp (exp z)` with
+$`\rho = 0` would be the exponential of a constant. -/
 theorem finite_order_hadamard (f : ℂ → ℂ) (hf : Differentiable ℂ f)
     (hne : ∃ z, f z ≠ 0) {ρ : ℝ}
     (hgrowth : ∀ b : ℝ, ρ < b → ∃ C > 0, ∀ z : ℂ, ‖f z‖ ≤ C * Real.exp (‖z‖ ^ b)) :

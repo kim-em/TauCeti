@@ -16,6 +16,8 @@ import TauCeti.Topology.Algebra.Matrix.Realify
 import TauCeti.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompContinuousLinearEquiv
 
+set_option doc.verso true
+
 /-!
 # Real principal coefficients of the Levi form
 
@@ -77,8 +79,8 @@ theorem coe_leviFormMatrix (f : V → ℝ) (x : V) (v : ι → V) (hf : ContDiff
     (leviFormMatrix f x v hf : Matrix ι ι ℂ) = Matrix.of (fun i j ↦ leviForm f x (v i) (v j)) :=
   (rfl)
 
-/-- Reading a function through the coordinates of a finite basis `b`, its Levi matrix on the
-standard vectors is its Levi matrix on `b`. -/
+/-- Reading a function through the coordinates of a finite basis {lean}`b`, its Levi matrix on the
+standard vectors is its Levi matrix on {lean}`b`. -/
 theorem _root_.Module.Basis.leviFormMatrix_comp_equivFunL_symm [DecidableEq ι]
     (b : Module.Basis ι ℂ V) {f : V → ℝ} {ζ : ι → ℂ} {x : V} (hx : b.equivFunL.symm ζ = x)
     (hf : ContDiffAt ℝ 2 f x) (hcd : ContDiffAt ℝ 2 (f ∘ b.equivFunL.symm) ζ) :

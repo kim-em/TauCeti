@@ -8,14 +8,16 @@ module
 public import TauCeti.Analysis.Complex.Fuchsian.Elliptic.Basic
 public import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
 
+set_option doc.verso true
+
 /-!
 # Ramification in elliptic charts of Fuchsian quotients
 
-For an inclusion `Δ ≤ Γ` of subgroups of `PSL(2, ℝ)`, the relative index of their point
-stabilizers is the local power-map exponent when the stabilizers are finite. This file computes
-the induced map in the elliptic charts of the coarse quotients.
+For an inclusion $`\Delta \le \Gamma` of subgroups of $`\operatorname{PSL}(2, \mathbb{R})`, the
+relative index of their point stabilizers is the local power-map exponent when the stabilizers are
+finite. This file computes the induced map in the elliptic charts of the coarse quotients.
 
-The local cyclic-disc model follows Farkas--Kra, *Riemann Surfaces*, Chapter I, §§4--5.
+The local cyclic-disc model follows Farkas--Kra, _Riemann Surfaces_, Chapter I, §§4--5.
 -/
 
 public noncomputable section
@@ -27,7 +29,8 @@ namespace Subgroup
 
 variable {Δ Γ : Subgroup PSL(2, ℝ)}
 
-/-- The point stabilizer of a subgroup, regarded as a subgroup of `PSL(2, ℝ)`. -/
+/-- The point stabilizer of a subgroup, regarded as a subgroup of
+$`\operatorname{PSL}(2, \mathbb{R})`. -/
 private def ambientStabilizer (Γ : Subgroup PSL(2, ℝ)) (z : ℍ) : Subgroup PSL(2, ℝ) :=
   (stabilizer Γ z).map Γ.subtype
 
@@ -59,7 +62,7 @@ private theorem ambientStabilizer_smul (Γ : Subgroup PSL(2, ℝ)) (g : Γ) (z :
     _ = _ := (Subgroup.map_map (stabilizer Γ z) f Γ.subtype).symm
 
 /-- The relative index of the smaller point stabilizer in the larger one. For finite stabilizers,
-this is the exponent of the local power map at the orbit of `z`. -/
+this is the exponent of the local power map at the orbit of {lean}`z`. -/
 def ellipticRamificationIndex (_h : Δ ≤ Γ) (z : ℍ) : ℕ :=
   ((stabilizer Δ z).map Δ.subtype).relIndex ((stabilizer Γ z).map Γ.subtype)
 
@@ -105,7 +108,7 @@ theorem ellipticRamificationIndex_eq_one_of_stabilizer_eq_bot (h : Δ ≤ Γ) (z
   simp only [ambientStabilizer] at *
   simp [hz]
 
-/-- The `Nat.card` of the larger point stabilizer equals that of the smaller stabilizer times
+/-- The {name}`Nat.card` of the larger point stabilizer equals that of the smaller stabilizer times
 the relative index. For finite stabilizers, this is an identity of group orders. -/
 theorem card_stabilizer_mul_ellipticRamificationIndex (h : Δ ≤ Γ) (z : ℍ) :
     Nat.card (stabilizer Δ z) * ellipticRamificationIndex h z =
@@ -162,7 +165,7 @@ theorem ellipticRamificationIndex_tower {Θ : Subgroup PSL(2, ℝ)}
     (ambientStabilizer_mono k z)
 
 /-- For a representative lying in both chart balls centered at the same point, the map induced
-by `Δ ≤ Γ` has chart expression `u ↦ u ^ e`. The two chart radii may differ. -/
+by $`\Delta \le \Gamma` has chart expression $`u \mapsto u^e`. The two chart radii may differ. -/
 theorem stabilizerBallQuotientChart_map_mk_eq_pow_ellipticRamificationIndex
     (h : Δ ≤ Γ) (z : ℍ) [Finite (stabilizer Γ z)]
     {εΔ εΓ : ℝ} (hεΔ : 0 < εΔ) (hεΓ : 0 < εΓ)
@@ -185,7 +188,7 @@ theorem stabilizerBallQuotientChart_map_mk_eq_pow_ellipticRamificationIndex
     ← pow_mul, card_stabilizer_mul_ellipticRamificationIndex h z]
 
 /-- On the entire target of the smaller elliptic chart, the coordinate expression of the
-quotient map is `u ↦ u ^ ellipticRamificationIndex h z`. -/
+quotient map is {lean}`fun u : ℂ => u ^ ellipticRamificationIndex h z`. -/
 theorem stabilizerBallQuotientChart_map_of_le_symm (h : Δ ≤ Γ) (z : ℍ)
     [Finite (stabilizer Γ z)] :
     letI : Finite (stabilizer Δ z) := finite_stabilizer_of_le h z
@@ -214,7 +217,7 @@ theorem stabilizerBallQuotientChart_map_of_le_symm (h : Δ ≤ Γ) (z : ℍ)
 
 variable {Δ Γ : Subgroup PSL(2, ℝ)} (h : Δ ≤ Γ) (z : ℍ)
 
-/-- Two properly discontinuous actions admit a common positive chart radius at `z`. -/
+/-- Two properly discontinuous actions admit a common positive chart radius at {lean}`z`. -/
 theorem exists_common_elliptic_chart_radius
     [ProperlyDiscontinuousSMul Δ ℍ] [ProperlyDiscontinuousSMul Γ ℍ] :
     ∃ ε : ℝ, 0 < ε ∧
@@ -224,7 +227,7 @@ theorem exists_common_elliptic_chart_radius
     ((eventually_isOpenEmbedding_orbitRelQuotientMap_stabilizerBall Δ z).and
       (eventually_isOpenEmbedding_orbitRelQuotientMap_stabilizerBall Γ z))).exists
 
-/-- The map of orbit quotients sends the source of a chart centered at `z` into the
+/-- The map of orbit quotients sends the source of a chart centered at {lean}`z` into the
 corresponding chart source for the larger group, when both use the same radius. -/
 theorem map_mem_stabilizerBallQuotientChart_source
     [Finite (stabilizer Γ z)]

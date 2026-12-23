@@ -10,45 +10,54 @@ public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.Algebra.Group.Subgroup.Actions
 public import Mathlib.Algebra.Group.Action.End
 public import Mathlib.GroupTheory.GroupAction.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The automorphism group of the complex unit disc
 
-`Conformal/UnitDisc/Automorphism/Classification.lean` shows that a holomorphic self-map of the open
-unit disc with a holomorphic two-sided inverse has the standard form
-`z ↦ u * (z - a) / (1 - conj a * z)`. That is a statement about individual maps. This file turns the
-family into the *group* `Aut(𝔻)`, and identifies it with the standard family.
+{module}`TauCeti.Analysis.Complex.Conformal.UnitDisc.Automorphism.Classification` shows that a
+holomorphic self-map of the open unit disc with a holomorphic two-sided inverse has the standard
+form $`z \mapsto u \cdot (z - a) / (1 - \operatorname{conj}(a) \cdot z)`. That is a statement about
+individual maps. This file turns the family into the _group_ $`\operatorname{Aut}(\mathbb{D})`, and
+identifies it with the standard family.
 
-The group is `unitDiscAut`, a `Subgroup (Equiv.Perm Complex.UnitDisc)`: a permutation of the
-bundled disc belongs to it exactly when both it and its inverse are restrictions of functions
-`ℂ → ℂ` that are holomorphic on `Metric.ball 0 1` (the predicate `IsHolomorphicUnitDiscPerm`).
-Stated this way the subgroup axioms are elementary — a composite of holomorphic maps is
-holomorphic — while the classification supplies the description of the underlying set.
+The group is {forward (full := TauCeti.unitDiscAut)}`unitDiscAut`, a
+{lean}`Subgroup (Equiv.Perm Complex.UnitDisc)`: a permutation of the bundled disc belongs to it
+exactly when both it and its inverse are restrictions of functions $`\mathbb{C} \to \mathbb{C}` that
+are holomorphic on {lean}`Metric.ball 0 1` (the predicate
+{forward (full := TauCeti.IsHolomorphicUnitDiscPerm)}`IsHolomorphicUnitDiscPerm`). Stated this way
+the subgroup axioms are elementary — a composite of holomorphic maps is holomorphic — while the
+classification supplies the description of the underlying set.
 
 ## Main results
 
-* `TauCeti.unitDiscAut` — the group of holomorphic automorphisms of the unit disc.
-* `TauCeti.mem_unitDiscAut_iff` — `Aut(𝔻) = {z ↦ u * (z - a) / (1 - conj a * z)}`: a permutation
-  of the disc is a holomorphic automorphism iff it is a standard automorphism.
-* `TauCeti.unitDiscStandardAutomorphismEquiv_symm_eq` — the standard family is closed under
-  inversion, with the explicit parameters `(u, a) ↦ (u⁻¹, u • (-a))`.
-* `TauCeti.exists_mul_eq_unitDiscStandardAutomorphismEquiv` — it is closed under composition; the
-  parameters of the composite are supplied abstractly by the group structure rather than by a
-  direct computation.
-* `TauCeti.unitDiscAut.isPretransitive` — `Aut(𝔻)` acts transitively on the disc, as the standard
-  `MulAction.IsPretransitive` instance (with `TauCeti.exists_mem_unitDiscAut_apply_eq` the
-  corresponding statement about the ambient permutations).
-* `TauCeti.stabilizer_zero_eq_unitDiscRotation_subgroupOf` — the stabiliser of the origin is the
-  rotation subgroup `unitDiscRotation`, the image of `Circle` under its action on the disc
-  (with `TauCeti.mem_unitDiscRotation_iff` the ambient membership criterion).
+* {forward}`TauCeti.unitDiscAut` — the group of holomorphic automorphisms of the unit disc.
+* {forward}`TauCeti.mem_unitDiscAut_iff` —
+  $`\operatorname{Aut}(\mathbb{D}) = \{z \mapsto u \cdot (z - a) / (1 - \operatorname{conj}(a) \cdot z)\}`:
+  a permutation of the disc is a holomorphic automorphism iff it is a standard automorphism.
+* {forward}`TauCeti.unitDiscStandardAutomorphismEquiv_symm_eq` — the standard family is closed under
+  inversion, with the explicit parameters $`(u, a) \mapsto (u^{-1}, u \cdot (-a))`.
+* {forward}`TauCeti.exists_mul_eq_unitDiscStandardAutomorphismEquiv` — it is closed under
+  composition; the parameters of the composite are supplied abstractly by the group structure rather
+  than by a direct computation.
+* {forward}`TauCeti.unitDiscAut.isPretransitive` — $`\operatorname{Aut}(\mathbb{D})` acts
+  transitively on the disc, as the standard {name}`MulAction.IsPretransitive` instance (with
+  {forward}`TauCeti.exists_mem_unitDiscAut_apply_eq` the corresponding statement about the ambient
+  permutations).
+* {forward}`TauCeti.stabilizer_zero_eq_unitDiscRotation_subgroupOf` — the stabiliser of the origin
+  is the rotation subgroup {forward (full := TauCeti.unitDiscRotation)}`unitDiscRotation`, the image
+  of {name}`Circle` under its action on the disc (with {forward}`TauCeti.mem_unitDiscRotation_iff`
+  the ambient membership criterion).
 
-Transitivity together with the stabiliser description is how `Aut(𝔻)` gets used downstream:
-normalise a map at a chosen base point (transitivity), then read off the freedom that is left
-over (a rotation).
+Transitivity together with the stabiliser description is how $`\operatorname{Aut}(\mathbb{D})` gets
+used downstream: normalise a map at a chosen base point (transitivity), then read off the freedom
+that is left over (a rotation).
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6 §2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6 §2.
 -/
 
 public section
@@ -58,15 +67,16 @@ namespace TauCeti
 open _root_.Complex Metric Set
 open scoped ComplexConjugate
 
-/-- A permutation of the complex unit disc is *holomorphic* when it is the restriction of a
-function `ℂ → ℂ` that is holomorphic on the open unit ball.
+/-- A permutation of the complex unit disc is _holomorphic_ when it is the restriction of a
+function $`\mathbb{C} \to \mathbb{C}` that is holomorphic on the open unit ball.
 
-Holomorphy of a map of the bundled disc is phrased through a scalar representative `f : ℂ → ℂ`,
-matching the hypotheses of `exists_forall_unitDisc_eq_unitDiscStandardAutomorphismEquiv`. -/
+Holomorphy of a map of the bundled disc is phrased through a scalar representative
+$`f : \mathbb{C} \to \mathbb{C}`, matching the hypotheses of
+{name}`exists_forall_unitDisc_eq_unitDiscStandardAutomorphismEquiv`. -/
 def IsHolomorphicUnitDiscPerm (e : Equiv.Perm Complex.UnitDisc) : Prop :=
   ∃ f : ℂ → ℂ, DifferentiableOn ℂ f (ball (0 : ℂ) 1) ∧ ∀ z : Complex.UnitDisc, (e z : ℂ) = f z
 
-/-- **The automorphism group of the unit disc.** A permutation of `Complex.UnitDisc` is a
+/-- *The automorphism group of the unit disc.* A permutation of {name}`Complex.UnitDisc` is a
 holomorphic automorphism when both it and its inverse extend to functions that are holomorphic
 on the open unit ball. -/
 def unitDiscAut : Subgroup (Equiv.Perm Complex.UnitDisc) where
@@ -88,10 +98,11 @@ lemma mem_unitDiscAut {e : Equiv.Perm Complex.UnitDisc} :
     e ∈ unitDiscAut ↔ IsHolomorphicUnitDiscPerm e ∧ IsHolomorphicUnitDiscPerm e.symm :=
   Iff.rfl
 
-/-- The inverse of a standard disc automorphism is again one: inverting `z ↦ u * (z - a) /
-(1 - conj a * z)` replaces the rotation `u` by `u⁻¹` and the centre `a` by `u • (-a)`, the image
-of the origin under the original automorphism.  (The inverse itself sends `0` to `a`, since the
-original sends `a` to `0`.) -/
+/-- The inverse of a standard disc automorphism is again one: inverting
+$`z \mapsto u \cdot (z - a) / (1 - \operatorname{conj}(a) \cdot z)` replaces the rotation {lean}`u`
+by $`u^{-1}` and the centre {lean}`a` by $`u \cdot (-a)`, the image of the origin under the original
+automorphism. (The inverse itself sends $`0` to {lean}`a`, since the original sends {lean}`a` to
+$`0`.) -/
 lemma unitDiscStandardAutomorphismEquiv_symm_eq (u : Circle) (a : Complex.UnitDisc) :
     (unitDiscStandardAutomorphismEquiv u a).symm =
       unitDiscStandardAutomorphismEquiv u⁻¹ (u • (-a)) := by
@@ -124,12 +135,12 @@ lemma unitDiscStandardAutomorphismEquiv_mem_unitDiscAut (u : Circle) (a : Comple
     rw [unitDiscStandardAutomorphismEquiv_symm_eq]
     exact isHolomorphicUnitDiscPerm_unitDiscStandardAutomorphismEquiv _ _⟩
 
-/-- **`Aut(𝔻) = {e^{iθ}(z − a)/(1 − āz)}`.** A permutation of the complex unit disc is a
-holomorphic automorphism exactly when it is a standard automorphism.
+/-- *$`\operatorname{Aut}(\mathbb{D}) = \{e^{i\theta}(z - a)/(1 - \bar{a}z)\}`.* A permutation of
+the complex unit disc is a holomorphic automorphism exactly when it is a standard automorphism.
 
 The forward direction is the classification theorem
-`exists_forall_unitDisc_eq_unitDiscStandardAutomorphismEquiv`, which rests on the Schwarz lemma;
-the converse is the holomorphy of the standard formula and of its inverse. -/
+{name}`exists_forall_unitDisc_eq_unitDiscStandardAutomorphismEquiv`, which rests on the Schwarz
+lemma; the converse is the holomorphy of the standard formula and of its inverse. -/
 @[simp]
 theorem mem_unitDiscAut_iff {e : Equiv.Perm Complex.UnitDisc} :
     e ∈ unitDiscAut ↔
@@ -155,8 +166,8 @@ theorem mem_unitDiscAut_iff {e : Equiv.Perm Complex.UnitDisc} :
   · rintro ⟨u, a, rfl⟩
     exact unitDiscStandardAutomorphismEquiv_mem_unitDiscAut u a
 
-/-- The underlying set of `Aut(𝔻)` is the range of the standard parametrisation by a rotation
-and a centre. -/
+/-- The underlying set of $`\operatorname{Aut}(\mathbb{D})` is the range of the standard
+parametrisation by a rotation and a centre. -/
 theorem coe_unitDiscAut :
     (unitDiscAut : Set (Equiv.Perm Complex.UnitDisc)) =
       range fun p : Circle × Complex.UnitDisc => unitDiscStandardAutomorphismEquiv p.1 p.2 := by
@@ -181,9 +192,9 @@ theorem exists_mul_eq_unitDiscStandardAutomorphismEquiv
     (mul_mem (unitDiscStandardAutomorphismEquiv_mem_unitDiscAut u₁ a₁)
       (unitDiscStandardAutomorphismEquiv_mem_unitDiscAut u₂ a₂))
 
-/-- **`Aut(𝔻)` acts transitively on the disc.** Any point of the disc can be moved to any other
-by a holomorphic automorphism, namely the composite of the Moebius factor centred at the source
-with the inverse of the one centred at the target. -/
+/-- *$`\operatorname{Aut}(\mathbb{D})` acts transitively on the disc.* Any point of the disc can be
+moved to any other by a holomorphic automorphism, namely the composite of the Moebius factor centred
+at the source with the inverse of the one centred at the target. -/
 instance unitDiscAut.isPretransitive :
     MulAction.IsPretransitive unitDiscAut Complex.UnitDisc where
   exists_smul_eq z w := by
@@ -194,20 +205,22 @@ instance unitDiscAut.isPretransitive :
       exact unitDiscStandardAutomorphismEquiv_mem_unitDiscAut 1 z
     · simp
 
-/-- Transitivity of `Aut(𝔻)` on the disc, phrased for the ambient permutations. -/
+/-- Transitivity of $`\operatorname{Aut}(\mathbb{D})` on the disc, phrased for the ambient
+permutations. -/
 theorem exists_mem_unitDiscAut_apply_eq (z w : Complex.UnitDisc) :
     ∃ e ∈ unitDiscAut, e z = w :=
   let ⟨e, he⟩ := MulAction.exists_smul_eq unitDiscAut z w
   ⟨e, e.property, he⟩
 
-/-- The rotations `z ↦ u * z`, as a subgroup of the permutations of the unit disc.  It is the
-image of `Circle` under its multiplicative action on the disc. -/
+/-- The rotations $`z \mapsto u \cdot z`, as a subgroup of the permutations of the unit disc. It is
+the image of {name}`Circle` under its multiplicative action on the disc. -/
 noncomputable def unitDiscRotation : Subgroup (Equiv.Perm Complex.UnitDisc) :=
   (MulAction.toPermHom Circle Complex.UnitDisc).range
 
 /-- The rotation subgroup is the range of the circle action, in the form that transfers general
-constructions about `MonoidHom.range` — such as Mathlib's Cayley-theorem construction
-`Equiv.Perm.subgroupOfMulAction` — to `TauCeti.unitDiscRotation`. -/
+constructions about {name}`MonoidHom.range` — such as Mathlib's Cayley-theorem construction
+{name (scope := "Mathlib.GroupTheory.Perm.Subgroup")}`Equiv.Perm.subgroupOfMulAction` — to
+{name}`TauCeti.unitDiscRotation`. -/
 theorem unitDiscRotation_eq_range :
     unitDiscRotation = (MulAction.toPermHom Circle Complex.UnitDisc).range := by
   rw [unitDiscRotation]
@@ -216,11 +229,12 @@ lemma unitDiscStandardAutomorphismEquiv_zero_mem_unitDiscRotation (u : Circle) :
     unitDiscStandardAutomorphismEquiv u 0 ∈ unitDiscRotation :=
   MonoidHom.mem_range.2 ⟨u, (unitDiscStandardAutomorphismEquiv_zero u).symm⟩
 
-/-- **The stabiliser of the origin in `Aut(𝔻)` is the rotation group.** A permutation of the disc
-is a rotation exactly when it is a holomorphic automorphism fixing the origin.
+/-- *The stabiliser of the origin in $`\operatorname{Aut}(\mathbb{D})` is the rotation group.* A
+permutation of the disc is a rotation exactly when it is a holomorphic automorphism fixing the
+origin.
 
 The forward implication is immediate; the converse is the classification, which forces the centre
-of a standard automorphism fixing `0` to be `0`.  This is the group-theoretic form of the
+of a standard automorphism fixing $`0` to be $`0`.  This is the group-theoretic form of the
 rigidity statement behind the Schwarz lemma. -/
 @[simp]
 theorem mem_unitDiscRotation_iff {e : Equiv.Perm Complex.UnitDisc} :
@@ -240,9 +254,10 @@ theorem mem_unitDiscRotation_iff {e : Equiv.Perm Complex.UnitDisc} :
 theorem unitDiscRotation_le_unitDiscAut : unitDiscRotation ≤ unitDiscAut :=
   fun _ he => (mem_unitDiscRotation_iff.1 he).1
 
-/-- **The stabiliser of the origin in `Aut(𝔻)` is the rotation group**, as subgroups of `Aut(𝔻)`
-itself: the rotations sit inside `Aut(𝔻)` as `unitDiscRotation.subgroupOf unitDiscAut`, and that
-subgroup is exactly `MulAction.stabilizer unitDiscAut 0`. -/
+/-- *The stabiliser of the origin in $`\operatorname{Aut}(\mathbb{D})` is the rotation group*, as
+subgroups of $`\operatorname{Aut}(\mathbb{D})` itself: the rotations sit inside
+$`\operatorname{Aut}(\mathbb{D})` as {lean}`unitDiscRotation.subgroupOf unitDiscAut`, and that
+subgroup is exactly {lean}`MulAction.stabilizer unitDiscAut (0 : Complex.UnitDisc)`. -/
 theorem stabilizer_zero_eq_unitDiscRotation_subgroupOf :
     MulAction.stabilizer unitDiscAut (0 : Complex.UnitDisc) =
       unitDiscRotation.subgroupOf unitDiscAut := by

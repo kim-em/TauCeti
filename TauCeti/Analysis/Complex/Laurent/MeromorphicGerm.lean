@@ -8,27 +8,30 @@ module
 public import TauCeti.Analysis.Complex.Laurent.Basic
 public import TauCeti.Analysis.Meromorphic.LaurentSeries
 
+set_option doc.verso true
+
 /-!
 # Laurent expansions of meromorphic germs as circle integrals
 
-Let `a : ℂ` and let `φ` be a meromorphic germ at `a`, represented by a function `f`. The
-coefficients of its formal Laurent expansion `TauCeti.meromorphicGerms.laurentSeries a φ` are the
-circle Laurent coefficients `TauCeti.circleLaurentCoeff f a ρ n`,
-`(2πi)⁻¹ ∮_{|z - a| = ρ} (z - a) ^ (-n - 1) f(z) dz`, for every sufficiently small radius `ρ > 0`
-and every `n : ℤ`. So the algebraic expansion, computed from Taylor coefficients, agrees with the
-analytic one, computed by contour integration.
+Let $`a : \mathbb{C}` and let $`\varphi` be a meromorphic germ at $`a`, represented by a function
+$`f`. The coefficients of its formal Laurent expansion $`\operatorname{laurentSeries}(a, \varphi)`
+are the circle Laurent coefficients $`\operatorname{circleLaurentCoeff}(f, a, \rho, n)`,
+$`(2\pi i)^{-1} \oint_{|z - a| = \rho} (z - a)^{-n - 1} f(z) \, dz`, for every sufficiently small
+radius $`\rho > 0` and every $`n : \mathbb{Z}`. So the algebraic expansion, computed from Taylor
+coefficients, agrees with the analytic one, computed by contour integration.
 
-The representative `f` is any function whose germ on the punctured neighbourhood of `a` is `φ`;
-its value at `a` plays no role. The radius bound is uniform in `n`: a single eventual statement in
-`ρ → 0⁺` gives the equality for all integer orders at once, so one small circle computes every
-Laurent coefficient of `φ`. On each such circle, vanishing of all coefficients below an integer
-characterizes that integer as a lower bound on the meromorphic order. The coefficients of a
-product are finite convolutions of the factor coefficients on the same sufficiently small
-circles, with summation limits given by lower bounds on the orders of the factors.
+The representative $`f` is any function whose germ on the punctured neighbourhood of $`a` is
+$`\varphi`; its value at $`a` plays no role. The radius bound is uniform in $`n`: a single eventual
+statement in $`\rho \to 0^+` gives the equality for all integer orders at once, so one small circle
+computes every Laurent coefficient of $`\varphi`. On each such circle, vanishing of all coefficients
+below an integer characterizes that integer as a lower bound on the meromorphic order. The
+coefficients of a product are finite convolutions of the factor coefficients on the same
+sufficiently small circles, with summation limits given by lower bounds on the orders of the
+factors.
 
 ## References
 
-* Lars V. Ahlfors, *Complex Analysis*, 3rd edition, McGraw-Hill, 1979, Chapter 5, §1.3.
+* Lars V. Ahlfors, _Complex Analysis_, 3rd edition, McGraw-Hill, 1979, Chapter 5, §1.3.
 -/
 
 public section
@@ -39,9 +42,10 @@ namespace TauCeti.meromorphicGerms
 
 variable {a : ℂ}
 
-/-- **Laurent coefficients as circle integrals.** For every sufficiently small radius `ρ > 0`,
-every coefficient of the Laurent expansion of a meromorphic germ `φ` at `a` is the circle Laurent
-coefficient `(2πi)⁻¹ ∮_{|z - a| = ρ} (z - a) ^ (-n - 1) f(z) dz` of any representative `f`. -/
+/-- *Laurent coefficients as circle integrals.* For every sufficiently small radius $`\rho > 0`,
+every coefficient of the Laurent expansion of a meromorphic germ {lean}`φ` at {lean}`a` is the
+circle Laurent coefficient $`(2\pi i)^{-1} \oint_{|z - a| = \rho} (z - a)^{-n - 1} f(z) \, dz` of
+any representative {lean}`f`. -/
 theorem eventually_coeff_laurentSeries_eq_circleLaurentCoeff {φ : meromorphicGerms ℂ a}
     {f : ℂ → ℂ} (hφ : (φ : Germ (𝓝[≠] a) ℂ) = f) :
     ∀ᶠ ρ in 𝓝[>] (0 : ℝ), ∀ n : ℤ, (laurentSeries a φ).coeff n = circleLaurentCoeff f a ρ n := by
@@ -94,8 +98,8 @@ theorem MeromorphicAt.eventually_le_meromorphicOrderAt_iff_circleLaurentCoeff_eq
   simp only [← hρ, ← order_mk f hf, ← orderTop_laurentSeries, le_orderTop_iff_forall,
     WithTop.coe_lt_coe]
 
-/-- On every sufficiently small circle, the Laurent coefficient of degree `n` of a product is
-the convolution over `[l, n - r]` for any lower bounds `l` and `r` on the factor orders. -/
+/-- On every sufficiently small circle, the Laurent coefficient of degree $`n` of a product is
+the convolution over $`[l, n - r]` for any lower bounds $`l` and $`r` on the factor orders. -/
 theorem MeromorphicAt.eventually_circleLaurentCoeff_mul_eq_sum
     {a : ℂ} {f g : ℂ → ℂ} (hf : MeromorphicAt f a) (hg : MeromorphicAt g a) :
     ∀ᶠ ρ in 𝓝[>] (0 : ℝ), ∀ {l r : ℤ}, (l : WithTop ℤ) ≤ meromorphicOrderAt f a →

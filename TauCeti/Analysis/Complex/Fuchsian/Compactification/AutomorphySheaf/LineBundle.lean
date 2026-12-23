@@ -7,69 +7,80 @@ module
 
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.AutomorphySheaf.Invertible
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.LineBundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The automorphy line bundle
 
-Let `Γ ≤ PSL(2, ℝ)` be discrete, let `Γ' ≤ SL(2, ℝ)` have image `Γ`, and let `k` be even or
-`-1 ∉ Γ'`, so that the ineffective stabilizer acts trivially. This file constructs the weight-`k`
-automorphy line bundle on the compactified quotient `X(Γ)`
-(`Subgroup.CompactifiedQuotient.automorphyBundleCore`), a holomorphic line bundle whose sheaf of
-holomorphic sections is the automorphy sheaf of local weight-`k` automorphic forms
-(`Subgroup.CompactifiedQuotient.automorphyBundleSheafIso`). When `-1 ∈ Γ'` and `k` is odd the
-automorphy sheaf is zero, and no line bundle is attached to it.
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be discrete, let
+$`\Gamma' \le \operatorname{SL}(2, \mathbb{R})` have image $`\Gamma`, and let $`k` be even or
+$`-1 \notin \Gamma'`, so that the ineffective stabilizer acts trivially. This file constructs the
+weight-$`k` automorphy line bundle on the compactified quotient $`X(\Gamma)`
+({forward}`Subgroup.CompactifiedQuotient.automorphyBundleCore`), a holomorphic line bundle whose
+sheaf of holomorphic sections is the automorphy sheaf of local weight-$`k` automorphic forms
+({forward}`Subgroup.CompactifiedQuotient.automorphyBundleSheafIso`). When $`-1 \in \Gamma'` and $`k`
+is odd the automorphy sheaf is zero, and no line bundle is attached to it.
 
 The bundle is glued from local frames of the automorphy sheaf
-(`Subgroup.CompactifiedQuotient.IsAutomorphyFrame`). About each point `x` of `X(Γ)`, the frame
-`automorphyFrameAt hΓ hk x` over the open set `automorphyFrameDomain hΓ hk x` is an arbitrary choice
-among the local frames about `x`, which exist by
-`Subgroup.CompactifiedQuotient.exists_isAutomorphyFrame`. That existence proof exhibits examples,
-the automorphic extension of `(τ - conj z) ^ (-k) * u ^ r` in the disc coordinate `u` near the
-orbit of `z ∈ ℍ` and of `denom s τ ^ (-k) * q₂ ^ r` in the width parameter `q₂` near a cusp, but the
-chosen frames need not be these: the construction uses only that they are local frames. Write `π τ`
-for the image of `τ ∈ ℍ` in `X(Γ)`. The fibres of a vector bundle core are `ℂ` by definition, and
-`show ℂ from v` reads a vector `v` of a fibre as a complex number.
+({name}`Subgroup.CompactifiedQuotient.IsAutomorphyFrame`). About each point $`x` of $`X(\Gamma)`,
+the frame {forward}`Subgroup.CompactifiedQuotient.automorphyFrameAt` hΓ hk $`x` over the open set
+{forward}`Subgroup.CompactifiedQuotient.automorphyFrameDomain` hΓ hk $`x` is an arbitrary choice
+among the local frames about $`x`, which exist by
+{name}`Subgroup.CompactifiedQuotient.exists_isAutomorphyFrame`. That existence proof exhibits
+examples, the automorphic extension of $`(\tau - \operatorname{conj}(z))^{-k} \cdot u^r` in the disc
+coordinate $`u` near the orbit of $`z \in \mathbb{H}` and of
+$`\operatorname{denom}(s, \tau)^{-k} \cdot q_2^r` in the width parameter $`q_2` near a cusp, but the
+chosen frames need not be these: the construction uses only that they are local frames. Write
+$`\pi \tau` for the image of $`\tau \in \mathbb{H}` in $`X(\Gamma)`. The fibres of a vector bundle
+core are $`\mathbb{C}` by definition, and {forward_lean}`show ℂ from v` reads a vector $`v` of a
+fibre as a complex number.
 
-* **Coefficients.** On the preimage of `U ⊓ automorphyFrameDomain hΓ hk y`, a local section `G`
-  over `U` is a unique holomorphic function `automorphyCoeff hΓ hk hG y` times the frame at `y`;
-  off that overlap the function vanishes. It is the coefficient
-  `Subgroup.CompactifiedQuotient.IsAutomorphyFrame.coeff` of `G` in the chosen frame.
-* **Transitions.** On the overlap of the domains of the frames at `x` and `y`, the frame at `x` is
-  the frame at `y` times the holomorphic function `automorphyTransition hΓ hk x y`, the coefficient
-  of the frame at `x` in the frame at `y`. By the change of frame law for coefficients
-  (`Subgroup.CompactifiedQuotient.IsAutomorphyFrame.coeff_mul_coeff`) the transitions satisfy the
-  cocycle law `automorphyTransition y z * automorphyTransition x y = automorphyTransition x z` over
-  the domain of the frame at `y`.
-* **The bundle.** `automorphyBundleCore hΓ hk` is the vector bundle core indexed by the points of
-  `X(Γ)` whose chart at `x` has as base set the domain of the frame at `x`, with coordinate changes
-  the multiplications by the transitions. It is holomorphic. A vector `v` of the fibre over `z`
-  stands for `v` times the frame at `z`.
-* **Sections.** A holomorphic section `s` over `U` gives the local automorphic form
-  `τ ↦ s (π τ) * automorphyFrameAt hΓ hk (π τ) τ`, and every local automorphic form over `U` comes
-  from exactly one holomorphic section, whose value at `y` is the coefficient at `y` of the form in
-  the frame at `y` (`Subgroup.CompactifiedQuotient.automorphyBundleSectionsEquiv`). In the chart at
-  `y`, the section reads as the coefficient of the form in the frame at `y`
-  (`Subgroup.CompactifiedQuotient.trivializationAt_extendSectionByZero_eq_automorphyCoeff`).
+* *Coefficients.* On the preimage of
+  $`U \sqcap \operatorname{automorphyFrameDomain}(h_\Gamma, h_k, y)`, a local section $`G` over $`U`
+  is a unique holomorphic function {forward}`Subgroup.CompactifiedQuotient.automorphyCoeff` hΓ hk hG
+  $`y` times the frame at $`y`; off that overlap the function vanishes. It is the coefficient
+  {name}`Subgroup.CompactifiedQuotient.IsAutomorphyFrame.coeff` of $`G` in the chosen frame.
+* *Transitions.* On the overlap of the domains of the frames at $`x` and $`y`, the frame at $`x` is
+  the frame at $`y` times the holomorphic function
+  {forward}`Subgroup.CompactifiedQuotient.automorphyTransition` hΓ hk $`x` $`y`, the coefficient of
+  the frame at $`x` in the frame at $`y`. By the change of frame law for coefficients
+  ({name}`Subgroup.CompactifiedQuotient.IsAutomorphyFrame.coeff_mul_coeff`) the transitions satisfy
+  the cocycle law
+  $`\operatorname{automorphyTransition}(y, z) \cdot \operatorname{automorphyTransition}(x, y) = \operatorname{automorphyTransition}(x, z)`
+  over the domain of the frame at $`y`.
+* *The bundle.* {forward}`Subgroup.CompactifiedQuotient.automorphyBundleCore` hΓ hk is the vector
+  bundle core indexed by the points of $`X(\Gamma)` whose chart at $`x` has as base set the domain
+  of the frame at $`x`, with coordinate changes the multiplications by the transitions. It is
+  holomorphic. A vector $`v` of the fibre over $`z` stands for $`v` times the frame at $`z`.
+* *Sections.* A holomorphic section $`s` over $`U` gives the local automorphic form
+  $`\tau \mapsto s(\pi \tau) \cdot \operatorname{automorphyFrameAt}(h_\Gamma, h_k, \pi \tau)(\tau)`,
+  and every local automorphic form over $`U` comes from exactly one holomorphic section, whose value
+  at $`y` is the coefficient at $`y` of the form in the frame at $`y`
+  ({forward}`Subgroup.CompactifiedQuotient.automorphyBundleSectionsEquiv`). In the chart at $`y`,
+  the section reads as the coefficient of the form in the frame at $`y`
+  ({forward}`Subgroup.CompactifiedQuotient.trivializationAt_extendSectionByZero_eq_automorphyCoeff`).
 
 ## Main definitions
 
-* `Subgroup.CompactifiedQuotient.automorphyTransition`: the transition functions.
-* `Subgroup.CompactifiedQuotient.automorphyBundleCore`: the automorphy line bundle.
-* `Subgroup.CompactifiedQuotient.automorphyBundleSectionsEquiv`: its holomorphic sections over an
-  open set are the local automorphic forms over the open set.
-* `Subgroup.CompactifiedQuotient.automorphyBundleSheafIso`: its sheaf of holomorphic sections is
-  the automorphy sheaf.
+* {forward}`Subgroup.CompactifiedQuotient.automorphyTransition`: the transition functions.
+* {forward}`Subgroup.CompactifiedQuotient.automorphyBundleCore`: the automorphy line bundle.
+* {forward}`Subgroup.CompactifiedQuotient.automorphyBundleSectionsEquiv`: its holomorphic sections
+  over an open set are the local automorphic forms over the open set.
+* {forward}`Subgroup.CompactifiedQuotient.automorphyBundleSheafIso`: its sheaf of holomorphic
+  sections is the automorphy sheaf.
 
 ## Main results
 
-* `Subgroup.CompactifiedQuotient.automorphyTransition_mul_automorphyTransition`: the cocycle law of
-  the transition functions.
-* `Subgroup.CompactifiedQuotient.automorphyBundleCore.isContMDiff`: the automorphy line bundle is
-  holomorphic.
+* {forward}`Subgroup.CompactifiedQuotient.automorphyTransition_mul_automorphyTransition`: the
+  cocycle law of the transition functions.
+* {forward}`Subgroup.CompactifiedQuotient.automorphyBundleCore.isContMDiff`: the automorphy line
+  bundle is holomorphic.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, §§3.1–3.6, with the corrected irregular-cusp order convention
   of the errata to pp. 74–75.
 -/
@@ -89,33 +100,34 @@ variable {Γ : Subgroup PSL(2, ℝ)} [DiscreteTopology Γ] {Γ' : _root_.Subgrou
 variable (hΓ : Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2, ℝ))) = Γ)
   (hk : -1 ∈ Γ' → Even k)
 
-/-- The domain of the local frame of the automorphy sheaf chosen about `x`
-(`Subgroup.CompactifiedQuotient.exists_isAutomorphyFrame`), an open neighbourhood of `x`. -/
+/-- The domain of the local frame of the automorphy sheaf chosen about {lean}`x`
+({name}`Subgroup.CompactifiedQuotient.exists_isAutomorphyFrame`), an open neighbourhood of
+{lean}`x`. -/
 def automorphyFrameDomain (x : Γ.CompactifiedQuotient) : Opens Γ.CompactifiedQuotient :=
   (exists_isAutomorphyFrame hΓ hk x).choose
 
-/-- The local frame of the automorphy sheaf chosen about `x`, a local frame over
-`Subgroup.CompactifiedQuotient.automorphyFrameDomain hΓ hk x`. -/
+/-- The local frame of the automorphy sheaf chosen about {lean}`x`, a local frame over
+{lean}`Subgroup.CompactifiedQuotient.automorphyFrameDomain hΓ hk x`. -/
 def automorphyFrameAt (x : Γ.CompactifiedQuotient) : ℍ → ℂ :=
   (exists_isAutomorphyFrame hΓ hk x).choose_spec.choose
 
-/-- The domain of the local frame chosen about `x` contains `x`. -/
+/-- The domain of the local frame chosen about {lean}`x` contains {lean}`x`. -/
 @[simp]
 theorem mem_automorphyFrameDomain (x : Γ.CompactifiedQuotient) :
     x ∈ automorphyFrameDomain hΓ hk x :=
   (exists_isAutomorphyFrame hΓ hk x).choose_spec.choose_spec.1
 
-/-- The local frame chosen about `x` is a local frame over its domain. -/
+/-- The local frame chosen about {lean}`x` is a local frame over its domain. -/
 theorem isAutomorphyFrame_automorphyFrameAt (x : Γ.CompactifiedQuotient) :
     IsAutomorphyFrame Γ' k (automorphyFrameDomain hΓ hk x) (automorphyFrameAt hΓ hk x) :=
   (exists_isAutomorphyFrame hΓ hk x).choose_spec.choose_spec.2
 
 variable {U : Opens Γ.CompactifiedQuotient} {G : ℍ → ℂ}
 
-/-- The coefficient of a local section `G` over `U` in the local frame chosen about `y`
-(`Subgroup.CompactifiedQuotient.IsAutomorphyFrame.coeff`): holomorphic on the overlap of `U` with
-the domain of the frame, with product `G` with the frame on the preimage of the overlap, and zero
-off the overlap. -/
+/-- The coefficient of a local section {lean}`G` over {lean}`U` in the local frame chosen about
+{lean}`y` ({name}`Subgroup.CompactifiedQuotient.IsAutomorphyFrame.coeff`): holomorphic on the
+overlap of {lean}`U` with the domain of the frame, with product {lean}`G` with the frame on the
+preimage of the overlap, and zero off the overlap. -/
 def automorphyCoeff (hG : IsAutomorphySection Γ' k (U : Set Γ.CompactifiedQuotient) G)
     (y : Γ.CompactifiedQuotient) : Γ.CompactifiedQuotient → ℂ :=
   (isAutomorphyFrame_automorphyFrameAt hΓ hk y).coeff hΓ.le hG
@@ -126,24 +138,24 @@ theorem automorphyCoeff_def (hG : IsAutomorphySection Γ' k (U : Set Γ.Compacti
     automorphyCoeff hΓ hk hG y = (isAutomorphyFrame_automorphyFrameAt hΓ hk y).coeff hΓ.le hG :=
   (rfl)
 
-/-- The coefficient of a local section in the frame chosen about `y` is holomorphic on the overlap
-of its domain with the domain of the frame. -/
+/-- The coefficient of a local section in the frame chosen about {lean}`y` is holomorphic on the
+overlap of its domain with the domain of the frame. -/
 theorem mdifferentiableAt_automorphyCoeff
     (hG : IsAutomorphySection Γ' k (U : Set Γ.CompactifiedQuotient) G)
     {y p : Γ.CompactifiedQuotient} (hpU : p ∈ U) (hpy : p ∈ automorphyFrameDomain hΓ hk y) :
     MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) (automorphyCoeff hΓ hk hG y) p :=
   (isAutomorphyFrame_automorphyFrameAt hΓ hk y).mdifferentiableAt_coeff hΓ.le hG ⟨hpU, hpy⟩
 
-/-- The coefficient of a local section in the frame chosen about `y` vanishes off the overlap of its
-domain with the domain of the frame. -/
+/-- The coefficient of a local section in the frame chosen about {lean}`y` vanishes off the overlap
+of its domain with the domain of the frame. -/
 theorem automorphyCoeff_of_notMem
     (hG : IsAutomorphySection Γ' k (U : Set Γ.CompactifiedQuotient) G)
     {y p : Γ.CompactifiedQuotient} (hp : p ∉ U ⊓ automorphyFrameDomain hΓ hk y) :
     automorphyCoeff hΓ hk hG y p = 0 :=
   (isAutomorphyFrame_automorphyFrameAt hΓ hk y).coeff_of_notMem hΓ.le hG hp
 
-/-- On the preimage of the domain of the frame chosen about `y`, a local section is its coefficient
-times that frame. -/
+/-- On the preimage of the domain of the frame chosen about {lean}`y`, a local section is its
+coefficient times that frame. -/
 theorem eq_automorphyCoeff_mul
     (hG : IsAutomorphySection Γ' k (U : Set Γ.CompactifiedQuotient) G)
     {y : Γ.CompactifiedQuotient} {τ : ℍ}
@@ -152,9 +164,9 @@ theorem eq_automorphyCoeff_mul
       automorphyFrameAt hΓ hk y τ :=
   (isAutomorphyFrame_automorphyFrameAt hΓ hk y).eq_coeff_mul hΓ.le hG hτ
 
-/-- **Uniqueness of coefficients.** A function continuous on an open `W` inside the overlap, whose
-product with the frame chosen about `y` is the local section `G` on the preimage of `W`, is the
-coefficient of `G` on `W`. -/
+/-- *Uniqueness of coefficients.* A function continuous on an open {lean}`W` inside the overlap,
+whose product with the frame chosen about {lean}`y` is the local section {lean}`G` on the preimage
+of {lean}`W`, is the coefficient of {lean}`G` on {lean}`W`. -/
 theorem eqOn_automorphyCoeff
     (hG : IsAutomorphySection Γ' k (U : Set Γ.CompactifiedQuotient) G)
     {y : Γ.CompactifiedQuotient} {W : Opens Γ.CompactifiedQuotient} (hWU : W ≤ U)
@@ -167,14 +179,15 @@ theorem eqOn_automorphyCoeff
 
 /-! ### The transition functions -/
 
-/-- **The transition functions of the automorphy line bundle.** On the overlap of the domains of
-the frames chosen about `x` and `y`, `automorphyTransition hΓ hk x y` is the coefficient of the
-frame at `x` in the frame at `y`, a holomorphic function; off the overlap it vanishes. -/
+/-- *The transition functions of the automorphy line bundle.* On the overlap of the domains of the
+frames chosen about {lean}`x` and {lean}`y`, {lean}`automorphyTransition hΓ hk x y` is the
+coefficient of the frame at {lean}`x` in the frame at {lean}`y`, a holomorphic function; off the
+overlap it vanishes. -/
 def automorphyTransition (x y : Γ.CompactifiedQuotient) : Γ.CompactifiedQuotient → ℂ :=
   automorphyCoeff hΓ hk (isAutomorphyFrame_automorphyFrameAt hΓ hk x).isAutomorphySection y
 
-/-- On the preimage of the domain of the frame chosen about `y`, the frame chosen about `x` is the
-frame chosen about `y` times the transition function. -/
+/-- On the preimage of the domain of the frame chosen about {lean}`y`, the frame chosen about
+{lean}`x` is the frame chosen about {lean}`y` times the transition function. -/
 theorem automorphyFrameAt_eq_automorphyTransition_mul {x y : Γ.CompactifiedQuotient} {τ : ℍ}
     (hy : ofQuotient (Quotient.mk (orbitRel Γ ℍ) τ) ∈ automorphyFrameDomain hΓ hk y) :
     automorphyFrameAt hΓ hk x τ = automorphyTransition hΓ hk x y
@@ -195,15 +208,15 @@ theorem contMDiffOn_automorphyTransition (x y : Γ.CompactifiedQuotient) :
     (mdifferentiableAt_automorphyTransition hΓ hk hp.1 hp.2).mdifferentiableWithinAt)
     ((automorphyFrameDomain hΓ hk x).isOpen.inter (automorphyFrameDomain hΓ hk y).isOpen)
 
-/-- The transition function from a chart to itself is `1` on the domain of the frame. -/
+/-- The transition function from a chart to itself is $`1` on the domain of the frame. -/
 @[simp]
 theorem automorphyTransition_self {x p : Γ.CompactifiedQuotient}
     (hp : p ∈ automorphyFrameDomain hΓ hk x) : automorphyTransition hΓ hk x x p = 1 :=
   (isAutomorphyFrame_automorphyFrameAt hΓ hk x).coeff_self hΓ.le hp
 
-/-- **Change of frame.** Over the domain of the frame chosen about `x`, the coefficient of a local
-section in the frame chosen about `y` is the transition from `x` to `y` times its coefficient in
-the frame chosen about `x`. -/
+/-- *Change of frame.* Over the domain of the frame chosen about {lean}`x`, the coefficient of a
+local section in the frame chosen about {lean}`y` is the transition from {lean}`x` to {lean}`y`
+times its coefficient in the frame chosen about {lean}`x`. -/
 theorem automorphyTransition_mul_automorphyCoeff
     (hG : IsAutomorphySection Γ' k (U : Set Γ.CompactifiedQuotient) G)
     {x y p : Γ.CompactifiedQuotient} (hx : p ∈ automorphyFrameDomain hΓ hk x) :
@@ -212,8 +225,9 @@ theorem automorphyTransition_mul_automorphyCoeff
   (isAutomorphyFrame_automorphyFrameAt hΓ hk x).coeff_mul_coeff hΓ.le
     (isAutomorphyFrame_automorphyFrameAt hΓ hk y) hG hx
 
-/-- **The cocycle law.** Over the domain of the frame chosen about `y`, the transition from `x` to
-`z` is the transition from `x` to `y` followed by the transition from `y` to `z`. -/
+/-- *The cocycle law.* Over the domain of the frame chosen about {lean}`y`, the transition from
+{lean}`x` to {lean}`z` is the transition from {lean}`x` to {lean}`y` followed by the transition from
+{lean}`y` to {lean}`z`. -/
 theorem automorphyTransition_mul_automorphyTransition {x y z p : Γ.CompactifiedQuotient}
     (hy : p ∈ automorphyFrameDomain hΓ hk y) :
     automorphyTransition hΓ hk y z p * automorphyTransition hΓ hk x y p =
@@ -222,11 +236,11 @@ theorem automorphyTransition_mul_automorphyTransition {x y z p : Γ.Compactified
 
 /-! ### The line bundle -/
 
-/-- **The weight-`k` automorphy line bundle** on the compactified quotient, as a vector bundle core
-indexed by the points of `X(Γ)`. Its chart at `x` has as base set the domain of the frame chosen
-about `x`, and a vector `v` of the fibre over `z` stands for `v` times the frame chosen about `z`,
-so that the coordinate change from the chart at `x` to the chart at `y` is multiplication by
-`automorphyTransition hΓ hk x y`. -/
+/-- *The weight-{lean}`k` automorphy line bundle* on the compactified quotient, as a vector bundle
+core indexed by the points of $`X(\Gamma)`. Its chart at $`x` has as base set the domain of the
+frame chosen about $`x`, and a vector $`v` of the fibre over $`z` stands for $`v` times the frame
+chosen about $`z`, so that the coordinate change from the chart at $`x` to the chart at $`y` is
+multiplication by {forward}`Subgroup.CompactifiedQuotient.automorphyTransition` hΓ hk $`x` $`y`. -/
 def automorphyBundleCore :
     VectorBundleCore ℂ Γ.CompactifiedQuotient ℂ Γ.CompactifiedQuotient where
   baseSet x := automorphyFrameDomain hΓ hk x
@@ -242,41 +256,42 @@ def automorphyBundleCore :
     simp only [FunLike.coe_smul, Pi.smul_apply, ContinuousLinearMap.id_apply, smul_smul]
     rw [automorphyTransition_mul_automorphyTransition hΓ hk hp.1.2]
 
-/-- **The automorphy line bundle is holomorphic**: its coordinate changes are analytic. -/
+/-- *The automorphy line bundle is holomorphic*: its coordinate changes are analytic. -/
 instance automorphyBundleCore.isContMDiff :
     (automorphyBundleCore hΓ hk).IsContMDiff 𝓘(ℂ) ω where
   contMDiffOn_coordChange x y :=
     (contMDiffOn_automorphyTransition hΓ hk x y).smul contMDiffOn_const
 
-/-- The base set of the automorphy line bundle at the index `x` is the domain of the frame chosen
-about `x`. -/
+/-- The base set of the automorphy line bundle at the index {lean}`x` is the domain of the frame
+chosen about {lean}`x`. -/
 theorem automorphyBundleCore_baseSet (x : Γ.CompactifiedQuotient) :
     (automorphyBundleCore hΓ hk).baseSet x = automorphyFrameDomain hΓ hk x :=
   (rfl)
 
-/-- The base set of the local trivialization at the index `x` is the domain of the frame chosen
-about `x`. This is the simp normal form of `automorphyBundleCore_baseSet`: Mathlib's simp lemma
-`VectorBundleCore.baseSet_at` rewrites the base sets of a core to those of its local
-trivializations. -/
+/-- The base set of the local trivialization at the index {lean}`x` is the domain of the frame
+chosen about {lean}`x`. This is the simp normal form of {name}`automorphyBundleCore_baseSet`:
+Mathlib's simp lemma {name}`VectorBundleCore.baseSet_at` rewrites the base sets of a core to those
+of its local trivializations. -/
 @[simp]
 theorem automorphyBundleCore_localTriv_baseSet (x : Γ.CompactifiedQuotient) :
     ((automorphyBundleCore hΓ hk).localTriv x).baseSet = automorphyFrameDomain hΓ hk x :=
   (rfl)
 
-/-- The automorphy line bundle is indexed by the points of `X(Γ)`: the index at `p` is `p`. -/
+/-- The automorphy line bundle is indexed by the points of $`X(\Gamma)`: the index at {lean}`p` is
+{lean}`p`. -/
 @[simp]
 theorem automorphyBundleCore_indexAt (p : Γ.CompactifiedQuotient) :
     (automorphyBundleCore hΓ hk).indexAt p = p :=
   (rfl)
 
-/-- The coordinate change of the automorphy line bundle from the index `x` to the index `y` at `p`
-is multiplication by `automorphyTransition hΓ hk x y p`. -/
+/-- The coordinate change of the automorphy line bundle from the index {lean}`x` to the index
+{lean}`y` at {lean}`p` is multiplication by {lean}`automorphyTransition hΓ hk x y p`. -/
 @[simp]
 theorem automorphyBundleCore_coordChange (x y p : Γ.CompactifiedQuotient) (v : ℂ) :
     (automorphyBundleCore hΓ hk).coordChange x y p v = automorphyTransition hΓ hk x y p * v :=
   (rfl)
 
-/-- The base set of the chart at `x` is the domain of the frame chosen about `x`. -/
+/-- The base set of the chart at {lean}`x` is the domain of the frame chosen about {lean}`x`. -/
 @[simp]
 theorem automorphyBundleCore_trivializationAt_baseSet (x : Γ.CompactifiedQuotient) :
     (trivializationAt ℂ (automorphyBundleCore hΓ hk).Fiber x).baseSet =
@@ -284,8 +299,9 @@ theorem automorphyBundleCore_trivializationAt_baseSet (x : Γ.CompactifiedQuotie
   rw [VectorBundleCore.trivializationAt, ← VectorBundleCore.localTrivAt_def,
     automorphyBundleCore_indexAt, automorphyBundleCore_localTriv_baseSet]
 
-/-- On the overlap of the domains of the frames chosen about `x` and `y`, the change of coordinates
-from the chart at `x` to the chart at `y` is multiplication by `automorphyTransition hΓ hk x y`. -/
+/-- On the overlap of the domains of the frames chosen about {lean}`x` and {lean}`y`, the change of
+coordinates from the chart at {lean}`x` to the chart at {lean}`y` is multiplication by
+{lean}`automorphyTransition hΓ hk x y`. -/
 theorem automorphyBundleCore_trivializationAt_coordChangeL {x y p : Γ.CompactifiedQuotient}
     (hx : p ∈ automorphyFrameDomain hΓ hk x) (hy : p ∈ automorphyFrameDomain hΓ hk y) (v : ℂ) :
     (trivializationAt ℂ (automorphyBundleCore hΓ hk).Fiber x).coordChangeL ℂ
@@ -294,9 +310,10 @@ theorem automorphyBundleCore_trivializationAt_coordChangeL {x y p : Γ.Compactif
   rw [VectorBundleCore.trivializationAt_coordChange_eq _ (by simp [hx, hy])]
   exact automorphyBundleCore_coordChange hΓ hk x y p v
 
-/-- In the chart at `x`, a vector `v` of the fibre over `z` reads as the transition from `z` to `x`
-at `z` times `v`. When `z` lies in the base set of the chart, this is the coordinate of `v` in the
-chart; otherwise the transition, and so the reading, vanishes. -/
+/-- In the chart at {lean}`x`, a vector {lean}`v` of the fibre over {lean}`z` reads as the
+transition from {lean}`z` to {lean}`x` at {lean}`z` times {lean}`v`. When {lean}`z` lies in the base
+set of the chart, this is the coordinate of {lean}`v` in the chart; otherwise the transition, and so
+the reading, vanishes. -/
 @[simp]
 theorem automorphyBundleCore_trivializationAt_apply_snd (x z : Γ.CompactifiedQuotient)
     (v : (automorphyBundleCore hΓ hk).Fiber z) :
@@ -308,8 +325,8 @@ theorem automorphyBundleCore_trivializationAt_apply_snd (x z : Γ.CompactifiedQu
 
 /-! ### Holomorphic sections -/
 
-/-- The reading in the chart at `x` of a holomorphic section over `U` is holomorphic on the overlap
-of `U` with the base set of the chart. -/
+/-- The reading in the chart at {lean}`x` of a holomorphic section over {lean}`U` is holomorphic on
+the overlap of {lean}`U` with the base set of the chart. -/
 private theorem mdifferentiableAt_reading
     (s : (holomorphicSectionSheaf 𝓘(ℂ) ℂ (automorphyBundleCore hΓ hk).Fiber).obj.obj (op U))
     {x p : Γ.CompactifiedQuotient} (hpU : p ∈ U) (hpx : p ∈ automorphyFrameDomain hΓ hk x) :
@@ -322,9 +339,9 @@ private theorem mdifferentiableAt_reading
   simp only [automorphyBundleCore_trivializationAt_apply_snd] at h
   exact h.mdifferentiableAt (by simp)
 
-/-- The section of the automorphy line bundle whose value at each point of `U` is the coefficient
-there of a local section in the frame chosen about the point is holomorphic: in the chart at `p` it
-reads as the coefficient in the frame at `p`. -/
+/-- The section of the automorphy line bundle whose value at each point of {lean}`U` is the
+coefficient there of a local section in the frame chosen about the point is holomorphic: in the
+chart at $`p` it reads as the coefficient in the frame at $`p`. -/
 private theorem contMDiff_automorphyCoeff
     (hG : IsAutomorphySection Γ' k (U : Set Γ.CompactifiedQuotient) G) :
     ContMDiff 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ, ℂ)) ω fun y : U ↦
@@ -346,9 +363,9 @@ private theorem contMDiff_automorphyCoeff
 
 variable (U) in
 open scoped Classical in
-/-- The local automorphic form of a holomorphic section over `U`, as a linear map to the functions
-on `ℍ`: at `τ` over a point of `U` it evaluates the section there and multiplies by the frame chosen
-about the point, and elsewhere it is zero. -/
+/-- The local automorphic form of a holomorphic section over {lean}`U`, as a linear map to the
+functions on $`\mathbb{H}`: at $`\tau` over a point of {lean}`U` it evaluates the section there and
+multiplies by the frame chosen about the point, and elsewhere it is zero. -/
 private def toAutomorphySection :
     (holomorphicSectionSheaf 𝓘(ℂ) ℂ (automorphyBundleCore hΓ hk).Fiber).obj.obj (op U) →ₗ[ℂ]
       (ℍ → ℂ) :=
@@ -357,8 +374,8 @@ private def toAutomorphySection :
       TauCeti.holomorphicSectionSheaf.sectionEval 𝓘(ℂ) ℂ (automorphyBundleCore hΓ hk).Fiber U _ h
   else 0
 
-/-- At `τ` over a point of `U`, the local automorphic form of `s` is the value of `s` there times
-the frame chosen about the point. -/
+/-- At {lean}`τ` over a point of {lean}`U`, the local automorphic form of {lean}`s` is the value of
+{lean}`s` there times the frame chosen about the point. -/
 private theorem toAutomorphySection_apply_of_mem
     (s : (holomorphicSectionSheaf 𝓘(ℂ) ℂ (automorphyBundleCore hΓ hk).Fiber).obj.obj (op U))
     {τ : ℍ} (h : ofQuotient (Quotient.mk (orbitRel Γ ℍ) τ) ∈ U) :
@@ -368,15 +385,15 @@ private theorem toAutomorphySection_apply_of_mem
   rw [toAutomorphySection, LinearMap.pi_apply, dite_eq_left h]
   exact congrArg (fun v : ℂ ↦ v * _) (TauCeti.holomorphicSectionSheaf.sectionEval_apply _ _ h s)
 
-/-- Off the preimage of `U`, the local automorphic form of `s` vanishes. -/
+/-- Off the preimage of {lean}`U`, the local automorphic form of {lean}`s` vanishes. -/
 private theorem toAutomorphySection_apply_of_notMem
     (s : (holomorphicSectionSheaf 𝓘(ℂ) ℂ (automorphyBundleCore hΓ hk).Fiber).obj.obj (op U))
     {τ : ℍ} (h : ofQuotient (Quotient.mk (orbitRel Γ ℍ) τ) ∉ U) :
     toAutomorphySection hΓ hk U s τ = 0 := by
   rw [toAutomorphySection, LinearMap.pi_apply, dite_eq_right h, LinearMap.zero_apply]
 
-/-- On the preimage of the domain of the frame chosen about `x`, the local automorphic form of `s`
-is its reading in the chart at `x` times that frame. -/
+/-- On the preimage of the domain of the frame chosen about {lean}`x`, the local automorphic form of
+{lean}`s` is its reading in the chart at {lean}`x` times that frame. -/
 private theorem toAutomorphySection_apply_eq_reading_mul
     (s : (holomorphicSectionSheaf 𝓘(ℂ) ℂ (automorphyBundleCore hΓ hk).Fiber).obj.obj (op U))
     {x : Γ.CompactifiedQuotient} {τ : ℍ}
@@ -395,8 +412,8 @@ private theorem toAutomorphySection_apply_eq_reading_mul
   · rw [toAutomorphySection_apply_of_notMem hΓ hk s h, TauCeti.extendSectionByZero_of_notMem (⇑s) h]
     exact (mul_eq_zero_of_left (mul_zero _) _).symm
 
-/-- The local automorphic form of a holomorphic section over `U` is a local section of the
-automorphy sheaf over `U`: near each point it is a holomorphic function times a frame. -/
+/-- The local automorphic form of a holomorphic section over {lean}`U` is a local section of the
+automorphy sheaf over {lean}`U`: near each point it is a holomorphic function times a frame. -/
 private theorem isAutomorphySection_toAutomorphySection
     (s : (holomorphicSectionSheaf 𝓘(ℂ) ℂ (automorphyBundleCore hΓ hk).Fiber).obj.obj (op U)) :
     IsAutomorphySection Γ' k (U : Set Γ.CompactifiedQuotient)
@@ -412,8 +429,8 @@ private theorem isAutomorphySection_toAutomorphySection
   exact toAutomorphySection_apply_eq_reading_mul hΓ hk s hτ.2
 
 variable (U) in
-/-- The local automorphic form of a holomorphic section over `U`, as a linear map to the local
-sections over `U`. -/
+/-- The local automorphic form of a holomorphic section over {lean}`U`, as a linear map to the local
+sections over {lean}`U`. -/
 private def toAutomorphySections :
     (holomorphicSectionSheaf 𝓘(ℂ) ℂ (automorphyBundleCore hΓ hk).Fiber).obj.obj (op U) →ₗ[ℂ]
       automorphySections Γ' k (U : Set Γ.CompactifiedQuotient) :=
@@ -421,13 +438,15 @@ private def toAutomorphySections :
     mem_automorphySections_iff.mpr (isAutomorphySection_toAutomorphySection hΓ hk s)
 
 variable (U) in
-/-- **The holomorphic sections of the automorphy line bundle are the local automorphic forms.**
-A holomorphic section `s` over an open set `U` gives the local weight-`k` automorphic form
-`τ ↦ s (π τ) * automorphyFrameAt hΓ hk (π τ) τ` over `U`
-(`Subgroup.CompactifiedQuotient.automorphyBundleSectionsEquiv_apply_of_mem`), and every local
-automorphic form `G` over `U` comes from exactly one holomorphic section, whose value at `y` is the
-coefficient of `G` at `y` in the frame chosen about `y`
-(`Subgroup.CompactifiedQuotient.automorphyBundleSectionsEquiv_symm_apply`). -/
+/-- *The holomorphic sections of the automorphy line bundle are the local automorphic forms.* A
+holomorphic section $`s` over an open set {lean}`U` gives the local weight-{lean}`k` automorphic
+form
+$`\tau \mapsto s(\pi \tau) \cdot \operatorname{automorphyFrameAt}(h_\Gamma, h_k, \pi \tau)(\tau)`
+over {lean}`U`
+({forward}`Subgroup.CompactifiedQuotient.automorphyBundleSectionsEquiv_apply_of_mem`), and every
+local automorphic form $`G` over {lean}`U` comes from exactly one holomorphic section, whose value
+at $`y` is the coefficient of $`G` at $`y` in the frame chosen about $`y`
+({forward}`Subgroup.CompactifiedQuotient.automorphyBundleSectionsEquiv_symm_apply`). -/
 def automorphyBundleSectionsEquiv :
     (holomorphicSectionSheaf 𝓘(ℂ) ℂ (automorphyBundleCore hΓ hk).Fiber).obj.obj (op U) ≃ₗ[ℂ]
       automorphySections Γ' k (U : Set Γ.CompactifiedQuotient) :=
@@ -455,8 +474,8 @@ def automorphyBundleSectionsEquiv :
       · exact (toAutomorphySection_apply_of_notMem hΓ hk _ h).trans
           ((mem_automorphySections_iff.mp G.property).eq_zero_of_notMem τ h).symm }
 
-/-- The local automorphic form of a holomorphic section `s` takes at `τ` over a point of `U` the
-value of `s` there times the frame chosen about that point. -/
+/-- The local automorphic form of a holomorphic section {lean}`s` takes at {lean}`τ` over a point of
+{lean}`U` the value of {lean}`s` there times the frame chosen about that point. -/
 theorem automorphyBundleSectionsEquiv_apply_of_mem
     (s : (holomorphicSectionSheaf 𝓘(ℂ) ℂ (automorphyBundleCore hΓ hk).Fiber).obj.obj (op U))
     {τ : ℍ} (h : ofQuotient (Quotient.mk (orbitRel Γ ℍ) τ) ∈ U) :
@@ -465,16 +484,16 @@ theorem automorphyBundleSectionsEquiv_apply_of_mem
         automorphyFrameAt hΓ hk (ofQuotient (Quotient.mk (orbitRel Γ ℍ) τ)) τ :=
   toAutomorphySection_apply_of_mem hΓ hk s h
 
-/-- The local automorphic form of a holomorphic section over `U` vanishes off the preimage of
-`U`. -/
+/-- The local automorphic form of a holomorphic section over {lean}`U` vanishes off the preimage of
+{lean}`U`. -/
 theorem automorphyBundleSectionsEquiv_apply_of_notMem
     (s : (holomorphicSectionSheaf 𝓘(ℂ) ℂ (automorphyBundleCore hΓ hk).Fiber).obj.obj (op U))
     {τ : ℍ} (h : ofQuotient (Quotient.mk (orbitRel Γ ℍ) τ) ∉ U) :
     (automorphyBundleSectionsEquiv hΓ hk U s : ℍ → ℂ) τ = 0 :=
   toAutomorphySection_apply_of_notMem hΓ hk s h
 
-/-- The holomorphic section of a local automorphic form takes at `y` the coefficient of the form at
-`y` in the frame chosen about `y`. -/
+/-- The holomorphic section of a local automorphic form takes at {lean}`y` the coefficient of the
+form at {lean}`y` in the frame chosen about {lean}`y`. -/
 @[simp]
 theorem automorphyBundleSectionsEquiv_symm_apply
     (G : automorphySections Γ' k (U : Set Γ.CompactifiedQuotient)) (y : U) :
@@ -482,9 +501,9 @@ theorem automorphyBundleSectionsEquiv_symm_apply
       automorphyCoeff hΓ hk (mem_automorphySections_iff.mp G.property) y y :=
   TauCeti.holomorphicSectionSheaf.ofContMDiff_apply _ _ y
 
-/-- In the chart at `y`, a holomorphic section `s` of the automorphy line bundle over `U` reads as
-the coefficient of its local automorphic form in the frame chosen about `y`; both vanish off the
-overlap of `U` with the domain of the frame. -/
+/-- In the chart at {lean}`y`, a holomorphic section {lean}`s` of the automorphy line bundle over
+{lean}`U` reads as the coefficient of its local automorphic form in the frame chosen about
+{lean}`y`; both vanish off the overlap of {lean}`U` with the domain of the frame. -/
 theorem trivializationAt_extendSectionByZero_eq_automorphyCoeff
     (s : (holomorphicSectionSheaf 𝓘(ℂ) ℂ (automorphyBundleCore hΓ hk).Fiber).obj.obj (op U))
     (y z : Γ.CompactifiedQuotient) :
@@ -500,10 +519,10 @@ theorem trivializationAt_extendSectionByZero_eq_automorphyCoeff
   · rw [TauCeti.extendSectionByZero_of_notMem _ hz]
     exact (mul_zero _).trans (automorphyCoeff_of_notMem hΓ hk _ fun h ↦ hz h.1).symm
 
-/-- **Restriction.** The local automorphic form of the restriction of a holomorphic section over
-`U` to an open `W ≤ U` is the local automorphic form of the section times the indicator function of
-the preimage of `W`, its restriction in the automorphy sheaf
-(`Subgroup.CompactifiedQuotient.automorphySheafSectionsEquiv_map`). -/
+/-- *Restriction.* The local automorphic form of the restriction of a holomorphic section over
+{lean}`U` to an open $`W \le U` is the local automorphic form of the section times the indicator
+function of the preimage of {lean}`W`, its restriction in the automorphy sheaf
+({name}`Subgroup.CompactifiedQuotient.automorphySheafSectionsEquiv_map`). -/
 theorem automorphyBundleSectionsEquiv_map {W : Opens Γ.CompactifiedQuotient} (h : W ⟶ U)
     (s : (holomorphicSectionSheaf 𝓘(ℂ) ℂ (automorphyBundleCore hΓ hk).Fiber).obj.obj (op U)) :
     (automorphyBundleSectionsEquiv hΓ hk W
@@ -520,11 +539,11 @@ theorem automorphyBundleSectionsEquiv_map {W : Opens Γ.CompactifiedQuotient} (h
   · rw [indicator_of_notMem (mem_preimage.not.2 hτ : τ ∉ _),
       automorphyBundleSectionsEquiv_apply_of_notMem hΓ hk _ hτ]
 
-/-- **The sheaf of holomorphic sections of the automorphy line bundle is the automorphy sheaf**, by
-`Subgroup.CompactifiedQuotient.automorphyBundleSectionsEquiv` on each open set. The sections
+/-- *The sheaf of holomorphic sections of the automorphy line bundle is the automorphy sheaf*, by
+{name}`Subgroup.CompactifiedQuotient.automorphyBundleSectionsEquiv` on each open set. The sections
 equivalences are assembled into a sheaf isomorphism as in
-`TauCeti.holomorphicSectionSheaf.trivialIso`, with naturality from
-`Subgroup.CompactifiedQuotient.automorphyBundleSectionsEquiv_map`. -/
+{name}`TauCeti.holomorphicSectionSheaf.trivialIso`, with naturality from
+{name}`Subgroup.CompactifiedQuotient.automorphyBundleSectionsEquiv_map`. -/
 def automorphyBundleSheafIso :
     holomorphicSectionSheaf 𝓘(ℂ) ℂ (automorphyBundleCore hΓ hk).Fiber ≅
       automorphySheaf hΓ.le k :=

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Complex.Fuchsian.Cusp.WidthRatio
 
+set_option doc.verso true
+
 /-!
 # Cusp ramification indices in a tower of Fuchsian groups
 
@@ -43,7 +45,7 @@ theorem width_factor_tower (D : Δ.CuspDatum) (E : Γ.CuspDatum) (F : Θ.CuspDat
 
 /-- The positive integer by which the cusp width grows under a subgroup inclusion, for
 normalized cusp data with the same scaling (and hence the same representative,
-`Subgroup.CuspDatum.cusp_eq_of_scaling_eq`). -/
+{name}`Subgroup.CuspDatum.cusp_eq_of_scaling_eq`). -/
 def widthIndex (h : Δ ≤ Γ) (D : Δ.CuspDatum) (E : Γ.CuspDatum)
     (hσ : D.scaling = E.scaling) : ℕ :=
   (exists_width_eq_nat_mul h D E hσ).choose
@@ -60,11 +62,12 @@ theorem width_eq_widthIndex_mul (h : Δ ≤ Γ) (D : Δ.CuspDatum) (E : Γ.CuspD
     D.width = widthIndex h D E hσ * E.width :=
   (exists_width_eq_nat_mul h D E hσ).choose_spec.2
 
-/-- **The cusp width index is the index of the cusp stabilizers.** For compatible normalized
-cusp data, the factor by which the width grows under `Δ ≤ Γ` is the relative index of `Δ` in the
-stabilizer of the cusp in `Γ`, that is, `[stabilizer Γ c : stabilizer Δ c]`. The generator for
-`Δ` is the `n`-th power of the generator for `Γ`, and the infinite cyclic stabilizer for `Γ`
-contains its subgroup of `n`-th powers with index `n`. -/
+/-- *The cusp width index is the index of the cusp stabilizers.* For compatible normalized cusp
+data, the factor by which the width grows under $`\Delta \le \Gamma` is the relative index of
+{lean}`Δ` in the stabilizer of the cusp in {lean}`Γ`, that is,
+$`[\operatorname{stabilizer}(\Gamma, c) : \operatorname{stabilizer}(\Delta, c)]`. The generator for
+{lean}`Δ` is the $`n`-th power of the generator for {lean}`Γ`, and the infinite cyclic stabilizer
+for {lean}`Γ` contains its subgroup of $`n`-th powers with index $`n`. -/
 theorem widthIndex_eq_relIndex (h : Δ ≤ Γ) (D : Δ.CuspDatum) (E : Γ.CuspDatum)
     (hσ : D.scaling = E.scaling) :
     widthIndex h D E hσ = (Δ.subgroupOf Γ).relIndex (stabilizer Γ E.cusp) := by

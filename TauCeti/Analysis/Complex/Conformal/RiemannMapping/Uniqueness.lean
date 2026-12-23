@@ -8,22 +8,24 @@ module
 public import TauCeti.Analysis.Complex.Conformal.UnitDisc.Automorphism.Classification
 import TauCeti.Analysis.Complex.Conformal.Inverse.Function
 
+set_option doc.verso true
+
 /-!
 # Uniqueness in the Riemann mapping theorem
 
 This file proves the uniqueness companion to the Riemann mapping theorem. Two biholomorphic maps
-from the same open subset of `ℂ` onto the unit disc differ by a standard disc automorphism. If
-both maps send the same base point to zero, that automorphism is a rotation.
+from the same open subset of $`\mathbb{C}` onto the unit disc differ by a standard disc
+automorphism. If both maps send the same base point to zero, that automorphism is a rotation.
 
 The proof uses the classical transition-map argument: the inverse of one map is holomorphic on its
 image, so composing it with the other map gives a holomorphic automorphism of the disc. The
 classification in
-`TauCeti.Analysis.Complex.Conformal.UnitDisc.Automorphism.Classification` then supplies the
-standard Moebius formula. The inverse is represented by Mathlib's `Function.invFunOn`; its
+{module}`TauCeti.Analysis.Complex.Conformal.UnitDisc.Automorphism.Classification` then supplies the
+standard Moebius formula. The inverse is represented by Mathlib's {name}`Function.invFunOn`; its
 holomorphy follows from Mathlib's analytic inverse-function theorem and Tau Ceti's local
 injectivity criterion.
 
-The argument follows Ahlfors, *Complex Analysis*, Chapter 6.
+The argument follows Ahlfors, _Complex Analysis_, Chapter 6.
 -/
 
 public section
@@ -33,10 +35,10 @@ namespace TauCeti
 open _root_.Complex Filter Function Metric Set
 open scoped ComplexConjugate Topology
 
-/-- **The transition map between two parametrisations of a common target.** If `f` and `g` are
-injective and differentiable on `U`, with `f` surjecting onto `V` and `g` mapping into it, then
-`g ∘ f⁻¹` is differentiable on `V`, maps `V` into itself, and is left-inverted there by
-`f ∘ g⁻¹`. -/
+/-- *The transition map between two parametrisations of a common target.* If {lean}`f` and {lean}`g`
+are injective and differentiable on {lean}`U`, with {lean}`f` surjecting onto {lean}`V` and
+{lean}`g` mapping into it, then $`g \circ f^{-1}` is differentiable on {lean}`V`, maps {lean}`V`
+into itself, and is left-inverted there by $`f \circ g^{-1}`. -/
 private theorem differentiableOn_mapsTo_leftInvOn_comp_invFunOn {U V : Set ℂ} (hU : IsOpen U)
     {f g : ℂ → ℂ} (hf : DifferentiableOn ℂ f U) (hg : DifferentiableOn ℂ g U)
     (hfi : InjOn f U) (hgi : InjOn g U) (hf_surj : SurjOn f U V) (hg_maps : MapsTo g U V) :
@@ -50,13 +52,13 @@ private theorem differentiableOn_mapsTo_leftInvOn_comp_invFunOn {U V : Set ℂ} 
       hf_surj.mapsTo_invFunOn⟩
 
 /--
-**Uniqueness in the Riemann mapping theorem, up to a disc automorphism.** If `f` and `g` are
-holomorphic injections from an open set `U` onto the open unit disc, then there are `u` on the
-unit circle and `a` in the unit disc such that
+*Uniqueness in the Riemann mapping theorem, up to a disc automorphism.* If {lean}`f` and {lean}`g`
+are holomorphic injections from an open set {lean}`U` onto the open unit disc, then there are $`u`
+on the unit circle and $`a` in the unit disc such that
 
-`g z = u * (f z - a) / (1 - conj a * f z)`
+$`g(z) = u \cdot (f(z) - a) / (1 - \operatorname{conj}(a) \cdot f(z))`
 
-for every `z ∈ U`.
+for every $`z \in U`.
 -/
 theorem exists_eqOn_unitDiscStandardAutomorphismFormula_comp {U : Set ℂ} (hU : IsOpen U)
     {f g : ℂ → ℂ} (hf : DifferentiableOn ℂ f U) (hg : DifferentiableOn ℂ g U)
@@ -89,7 +91,7 @@ theorem exists_eqOn_unitDiscStandardAutomorphismFormula_comp {U : Set ℂ} (hU :
   simpa using hclass_z
 
 /--
-**Normalized uniqueness in the Riemann mapping theorem.** If two biholomorphic maps onto the unit
+*Normalized uniqueness in the Riemann mapping theorem.* If two biholomorphic maps onto the unit
 disc send the same point of their domain to zero, then they differ by a rotation of the disc.
 -/
 theorem exists_eqOn_const_mul_of_image_eq_ball_of_apply_eq_zero {U : Set ℂ} (hU : IsOpen U)

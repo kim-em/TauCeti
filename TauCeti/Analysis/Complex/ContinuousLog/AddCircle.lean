@@ -11,33 +11,39 @@ import TauCeti.Analysis.Fourier.AddCircle
 import Mathlib.Analysis.Complex.BranchLogRoot
 import Mathlib.Topology.Algebra.Module.LocallyConvex
 import Mathlib.Topology.Homeomorph.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The winding number of a zero-free loop on the circle
 
-A zero-free continuous function `g` on the circle `AddCircle T` winds some integral number `d` of
-times around the origin. This file states that through continuous logarithms
-(`TauCeti.HasContinuousLogOn`): `g` divided by the Fourier monomial `fourier d`, the loop
-`x ↦ e^{2πidx/T}`, has a continuous logarithm, and the integer `d` with this property is unique
-when `T ≠ 0`. In other words every zero-free loop is `fourier d * exp L` for a continuous `L`, and
-`d` is its winding number.
+A zero-free continuous function $`g` on the circle {forward_lean (ns := TauCeti)}`AddCircle (T : ℝ)`
+winds some integral number $`d` of times around the origin. This file states that through continuous
+logarithms ({name}`TauCeti.HasContinuousLogOn`): $`g` divided by the Fourier monomial
+{forward_lean}`fourier d`, the loop $`x \mapsto e^{2\pi i d x/T}`, has a continuous logarithm, and
+the integer $`d` with this property is unique when $`T \ne 0`. In other words every zero-free loop
+is $`\operatorname{fourier}(d) \cdot \exp L` for a continuous $`L`, and $`d` is its winding number.
 
-Existence (`TauCeti.exists_hasContinuousLogOn_div_fourier`) lifts `g`, read as a periodic function
-on `ℝ`, through the exponential (Mathlib's `Complex.exists_continuousOn_eqOn_exp_comp`). The lift
-`ℓ` satisfies `ℓ(t + T) = ℓ(t) + 2πid` for an integer `d`, because both sides are continuous
-logarithms of the same function (`TauCeti.exists_int_forall_eq_add_of_exp_eq`), and then
-`ℓ(t) - 2πidt/T` is periodic and descends to the circle. Uniqueness comes from the fact that a
-monomial `fourier n` with `n ≠ 0` has no continuous logarithm
-(`TauCeti.not_hasContinuousLogOn_fourier`): a logarithm `L` would make `L(t) - 2πint/T` a continuous
-logarithm of `1` on `ℝ`, hence constant, while going once around the circle changes it by `-2πin`.
+Existence ({forward}`TauCeti.exists_hasContinuousLogOn_div_fourier`) lifts $`g`, read as a periodic
+function on $`\mathbb{R}`, through the exponential (Mathlib's
+{name}`Complex.exists_continuousOn_eqOn_exp_comp`). The lift $`\mathcal{l}` satisfies
+$`\ell(t + T) = \ell(t) + 2\pi i d` for an integer $`d`, because both sides are continuous
+logarithms of the same function ({name}`TauCeti.exists_int_forall_eq_add_of_exp_eq`), and then
+$`\ell(t) - 2\pi i d t/T` is periodic and descends to the circle. Uniqueness comes from the fact
+that a monomial {forward_lean}`fourier n` with $`n \ne 0` has no continuous logarithm
+({forward}`TauCeti.not_hasContinuousLogOn_fourier`): a logarithm $`L` would make
+$`L(t) - 2\pi i n t/T` a continuous logarithm of $`1` on $`\mathbb{R}`, hence constant, while going
+once around the circle changes it by $`-2\pi i n`.
 
 ## Main statements
 
-* `TauCeti.not_hasContinuousLogOn_fourier`: for `T ≠ 0` and `n ≠ 0`, the monomial `fourier n` has
-  no continuous logarithm on the circle.
-* `TauCeti.exists_hasContinuousLogOn_div_fourier`: a zero-free continuous function on the circle
-  has a continuous logarithm after division by some monomial `fourier d`.
-* `TauCeti.eq_of_hasContinuousLogOn_div_fourier`: for `T ≠ 0` this integer `d` is unique.
+* {forward}`TauCeti.not_hasContinuousLogOn_fourier`: for $`T \ne 0` and $`n \ne 0`, the monomial
+  {forward_lean}`fourier n` has no continuous logarithm on the circle.
+* {forward}`TauCeti.exists_hasContinuousLogOn_div_fourier`: a zero-free continuous function on the
+  circle has a continuous logarithm after division by some monomial {forward_lean}`fourier d`.
+* {forward}`TauCeti.eq_of_hasContinuousLogOn_div_fourier`: for $`T \ne 0` this integer $`d` is
+  unique.
 -/
 
 public section
@@ -52,9 +58,9 @@ namespace TauCeti
 
 variable {T : ℝ}
 
-/-- **The monomials of nonzero degree have no continuous logarithm.** For `T ≠ 0` and `n ≠ 0`, no
-continuous `L` on `AddCircle T` satisfies `exp (L x) = fourier n x`: going once around the circle,
-`L` would have to increase by `2πin`. -/
+/-- *The monomials of nonzero degree have no continuous logarithm.* For $`T \ne 0` and $`n \ne 0`,
+no continuous $`L` on {lean}`AddCircle T` satisfies $`\exp(L(x)) = \operatorname{fourier}(n, x)`:
+going once around the circle, $`L` would have to increase by $`2\pi i n`. -/
 theorem not_hasContinuousLogOn_fourier (hT : T ≠ 0) {n : ℤ} (hn : n ≠ 0) :
     ¬HasContinuousLogOn (AddCircle.fourier (T := T) n) univ := by
   intro h
@@ -71,8 +77,9 @@ theorem not_hasContinuousLogOn_fourier (hT : T ≠ 0) {n : ℤ} (hn : n ≠ 0) :
     sub_zero, mul_div_assoc, div_self hT', mul_one, sub_eq_self] at h
   simp [Real.pi_ne_zero, I_ne_zero, hn] at h
 
-/-- **Every zero-free loop has a winding number.** A zero-free continuous function `g` on the circle
-has a continuous logarithm after division by the monomial `fourier d`, for some integer `d`. -/
+/-- *Every zero-free loop has a winding number.* A zero-free continuous function {lean}`g` on the
+circle has a continuous logarithm after division by the monomial {forward_lean}`fourier d`, for some
+integer $`d`. -/
 theorem exists_hasContinuousLogOn_div_fourier {g : AddCircle T → ℂ} (hg : Continuous g)
     (hg₀ : ∀ x, g x ≠ 0) : ∃ d : ℤ,
         HasContinuousLogOn (fun x ↦ g x / AddCircle.fourier d x) univ := by
@@ -106,8 +113,8 @@ theorem exists_hasContinuousLogOn_div_fourier {g : AddCircle T → ℂ} (hg : Co
   · induction x using QuotientAddGroup.induction_on with | H t => ?_
     rw [Function.Periodic.lift_coe, exp_sub, hℓe', AddCircle.fourier_coe_apply]
 
-/-- **The winding number is unique.** For `T ≠ 0`, if `g / fourier d` and `g / fourier d'` both
-have continuous logarithms on the circle, then `d = d'`. -/
+/-- *The winding number is unique.* For $`T \ne 0`, if $`g / \operatorname{fourier}(d)` and
+$`g / \operatorname{fourier}(d')` both have continuous logarithms on the circle, then $`d = d'`. -/
 theorem eq_of_hasContinuousLogOn_div_fourier (hT : T ≠ 0) {g : AddCircle T → ℂ} {d d' : ℤ}
     (h : HasContinuousLogOn (fun x ↦ g x / AddCircle.fourier d x) univ)
     (h' : HasContinuousLogOn (fun x ↦ g x / AddCircle.fourier d' x) univ) : d = d' := by

@@ -7,35 +7,38 @@ module
 
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Convex.Segment
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Open segments between real points of `ℂ`
+# Open segments between real points of $`\mathbb{C}`
 
-The open segment of `ℂ` joining two real points is the image of the corresponding open segment
-of `ℝ`. This file records its description in coordinates.
+The open segment of $`\mathbb{C}` joining two real points is the image of the corresponding open
+segment of $`\mathbb{R}`. This file records its description in coordinates.
 
 ## Main results
 
-* `Complex.mem_openSegment_ofReal`: `w ∈ openSegment ℝ (a : ℂ) b` exactly when `w` is real with
-  `re w ∈ openSegment ℝ a b`.
-* `Complex.mem_openSegment_zero_one`: `w ∈ openSegment ℝ 0 1` exactly when `w` is real
-  with `0 < re w < 1`.
+* {forward}`Complex.mem_openSegment_ofReal`: {forward_lean}`w ∈ openSegment ℝ (a : ℂ) b` exactly
+  when $`w` is real with $`re(w) \in \operatorname{openSegment}(\mathbb{R}, a, b)`.
+* {forward}`Complex.mem_openSegment_zero_one`: $`w \in \operatorname{openSegment}(\mathbb{R}, 0, 1)`
+  exactly when $`w` is real with $`0 < re(w) < 1`.
 -/
 
 public section
 
 namespace Complex
 
-/-- A point of `ℂ` lies on the open segment joining two real points exactly when it is real and
-its real part lies on the open segment joining them in `ℝ`. -/
+/-- A point of $`\mathbb{C}` lies on the open segment joining two real points exactly when it is
+real and its real part lies on the open segment joining them in $`\mathbb{R}`. -/
 @[simp]
 theorem mem_openSegment_ofReal {w : ℂ} {a b : ℝ} :
     w ∈ openSegment ℝ (a : ℂ) b ↔ w.im = 0 ∧ w.re ∈ openSegment ℝ a b := by
   simp only [openSegment, Set.mem_ofPred_eq, Complex.ext_iff]
   grind [add_re, add_im, real_smul, mul_re, mul_im, ofReal_re, ofReal_im, smul_eq_mul]
 
-/-- A point of `ℂ` lies on the open segment from `0` to `1` exactly when it is real and strictly
-between `0` and `1`. -/
+/-- A point of $`\mathbb{C}` lies on the open segment from $`0` to $`1` exactly when it is real and
+strictly between $`0` and $`1`. -/
 @[simp]
 theorem mem_openSegment_zero_one {w : ℂ} :
     w ∈ openSegment ℝ (0 : ℂ) 1 ↔ w.im = 0 ∧ 0 < w.re ∧ w.re < 1 := by

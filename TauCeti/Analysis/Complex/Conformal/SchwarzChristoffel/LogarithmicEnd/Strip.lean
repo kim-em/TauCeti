@@ -8,20 +8,22 @@ module
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.LogarithmicEnd.Basic
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Log
 
+set_option doc.verso true
+
 /-!
 # Strip bounds near logarithmic Schwarz--Christoffel ends
 
-At a finite prevertex with total exponent `-1`, translating and scaling the primitive by its
-logarithmic coefficient makes its leading term `log (z - p)`. The imaginary part of this
-logarithm lies between `0` and `π` in the upper half-plane. The holomorphic remainder tends to
+At a finite prevertex with total exponent $`-1`, translating and scaling the primitive by its
+logarithmic coefficient makes its leading term $`\log (z - p)`. The imaginary part of this
+logarithm lies between $`0` and $`\pi` in the upper half-plane. The holomorphic remainder tends to
 zero after the corresponding target translation, so a sufficiently small upper half-disc maps
 into any prescribed enlargement of that horizontal strip. This local estimate is useful when
 identifying polygonal images with several ends.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section
@@ -33,7 +35,7 @@ namespace TauCeti
 variable {ι : Type*} [Fintype ι]
 
 /-- Near a logarithmic prevertex, the normalized primitive lies in any prescribed enlargement
-of the horizontal strip of height `π`, after a suitable target translation. -/
+of the horizontal strip of height $`\pi`, after a suitable target translation. -/
 theorem exists_eventually_im_normalized_schwarzChristoffelPrimitive_mem_Ioo_of_sum_eq_neg_one
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) (p : ℝ)
     (he : ∑ i with a i = p, e i = -1) {ε : ℝ} (hε : 0 < ε) :

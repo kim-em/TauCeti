@@ -289,10 +289,11 @@ only through {lean}`g` on the upper half of the ball of radius {lean}`r`, and sa
 rest of the image of {lean}`f`. The typical source of such a {lean}`g` is a map {lean}`f` which far
 out fills a half-strip between two parallel rays, with the far parts of the real axis carried to
 those rays, where {lean}`c` and {lean}`b` are chosen so that $`w \mapsto (w - c) / b` carries that
-half-strip to $`\{w \mid \operatorname{Re}(w) < 0 \land 0 < \operatorname{Im}(w) \land \operatorname{Im}(w) < \pi\}`, which the exponential maps onto the upper half
-of the unit disc; the polygonal-domain theorems derive the hypotheses on {lean}`g` from such
-geometry. This is the opening $`\beta = 0` counterpart of
-{name}`TauCeti.tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_div_neg_inv`. -/
+half-strip to
+$`\{w \mid \operatorname{Re}(w) < 0 \land 0 < \operatorname{Im}(w) \land \operatorname{Im}(w) < \pi\}`,
+which the exponential maps onto the upper half of the unit disc; the polygonal-domain theorems
+derive the hypotheses on {lean}`g` from such geometry. This is the opening $`\beta = 0` counterpart
+of {name}`TauCeti.tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_div_neg_inv`. -/
 theorem tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_exp_neg_inv
     {f : ℂ → ℂ} {c b : ℂ} {r : ℝ} (hr : 0 < r) (hb : b ≠ 0)
     (hf : DifferentiableOn ℂ f upperHalfPlaneSet)

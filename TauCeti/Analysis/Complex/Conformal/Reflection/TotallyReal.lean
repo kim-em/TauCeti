@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.TotallyReal.Complex
 public import Mathlib.Analysis.Complex.CauchyIntegral
 import TauCeti.Analysis.Complex.Conformal.Reflection.Principle
 
+set_option doc.verso true
+
 /-!
 # Schwarz reflection with a totally real linear boundary condition
 
@@ -18,17 +20,17 @@ holomorphically across the axis. In particular it is smooth up to the boundary, 
 boundary differentiability assumption. This is the constant-coefficient local model for
 Cauchy--Riemann boundary regularity.
 
-The extension domain can be any conjugation-invariant open subset of `ℂ`; smoothness up to the
-boundary holds on any open domain. The target boundary condition is `f z - q ∈ L`, where `L`
-is complementary to `i L`; neither a symplectic form nor a choice
-of inner product is needed. A real basis of `L` gives complex coordinates on the target via
-`TauCeti.IsMaximalTotallyReal.complexBasis`. Coordinatewise application of
-`TauCeti.differentiableOn_schwarzReflection_of_symmetric` gives the extension.
+The extension domain can be any conjugation-invariant open subset of $`\mathbb{C}`; smoothness up to
+the boundary holds on any open domain. The target boundary condition is $`f z - q \in L`, where $`L`
+is complementary to $`i L`; neither a symplectic form nor a choice of inner product is needed. A
+real basis of $`L` gives complex coordinates on the target via
+{name}`TauCeti.IsMaximalTotallyReal.complexBasis`. Coordinatewise application of
+{name}`TauCeti.differentiableOn_schwarzReflection_of_symmetric` gives the extension.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
-  AMS Colloquium Publications **52**, 2012, Appendix B (reflection for totally real boundary
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
+  AMS Colloquium Publications *52*, 2012, Appendix B (reflection for totally real boundary
   conditions).
 -/
 
@@ -43,9 +45,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedSpace ℂ
   [IsScalarTower ℝ ℂ E] [FiniteDimensional ℂ E]
   {L : Submodule ℝ E} {Ω : Set ℂ} {f : ℂ → E} {q : E}
 
-/-- **Schwarz reflection for an affine maximal totally real subspace.** A map holomorphic on
+/-- *Schwarz reflection for an affine maximal totally real subspace.* A map holomorphic on
 the open upper part of a conjugation-invariant open domain, continuous on its closed upper
-part, and with boundary values in `q + L`, has an analytic extension to the whole domain. -/
+part, and with boundary values in $`q + L`, has an analytic extension to the whole domain. -/
 theorem IsMaximalTotallyReal.exists_analyticOnNhd_eqOn_of_boundary_mem
     (hL : IsMaximalTotallyReal ((LinearMap.lsmul ℂ E I).restrictScalars ℝ) L)
     (hΩopen : IsOpen Ω) (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
@@ -84,7 +86,7 @@ theorem IsMaximalTotallyReal.exists_analyticOnNhd_eqOn_of_boundary_mem
     simp [hGz, g]
 
 /-- A holomorphic map with a constant affine maximal totally real boundary condition is
-`C^∞` on the closed upper part of its domain, including the real axis. -/
+$`C^{\infty}` on the closed upper part of its domain, including the real axis. -/
 theorem IsMaximalTotallyReal.contDiffOn_of_boundary_mem
     (hL : IsMaximalTotallyReal ((LinearMap.lsmul ℂ E I).restrictScalars ℝ) L)
     (hΩopen : IsOpen Ω)

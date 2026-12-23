@@ -8,18 +8,21 @@ module
 public import Mathlib.Geometry.Polygon.Basic
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Boundary
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Infinity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The combinatorial polygon of Schwarz--Christoffel boundary values
 
 A finite indexed family of Schwarz--Christoffel prevertices supplies a list of complex boundary
-values.  This file appends the common boundary value at infinity and packages the resulting cyclic
-list as Mathlib's `Polygon`.  The indexing here is purely combinatorial: no ordering or distinctness
-assumption is imposed on the prevertices.
+values. This file appends the common boundary value at infinity and packages the resulting cyclic
+list as Mathlib's {name}`Polygon`. The indexing here is purely combinatorial: no ordering or
+distinctness assumption is imposed on the prevertices.
 
 When the indices list distinct prevertices in increasing order and the relevant integrability and
 decay hypotheses hold, the extra vertex at infinity records the subdivision of the closing boundary
-side into the two unbounded real intervals.  For the classical exponent sum `-2` it need not be a
+side into the two unbounded real intervals.  For the classical exponent sum $`-2` it need not be a
 geometric corner: the two adjacent polygon edges may be collinear.
 
 The edge formulas below separate the three positions in the index list.  There is one edge between
@@ -31,24 +34,24 @@ compactified Schwarz--Christoffel boundary with a polygonal boundary.
 
 ## Main definitions
 
-* `TauCeti.schwarzChristoffelPolygon` -- the polygon whose vertices are the finite
+* {forward}`TauCeti.schwarzChristoffelPolygon` -- the polygon whose vertices are the finite
   Schwarz--Christoffel vertices followed by the vertex at infinity.
 
 ## Main results
 
-* `TauCeti.schwarzChristoffelPolygon_edgeSet_castSucc_castSucc` -- the bounded edges join
+* {forward}`TauCeti.schwarzChristoffelPolygon_edgeSet_castSucc_castSucc` -- the bounded edges join
   consecutive finite vertices.
-* `TauCeti.schwarzChristoffelPolygon_edgeSet_last_prevertex` -- the penultimate edge joins the
-  last finite vertex to the vertex at infinity.
-* `TauCeti.schwarzChristoffelPolygon_edgeSet_last` -- the final edge joins the vertex at infinity
-  back to the first finite vertex.
-* `TauCeti.schwarzChristoffelPolygon_boundary` -- the polygon boundary is the union of those
-  three kinds of edge.
+* {forward}`TauCeti.schwarzChristoffelPolygon_edgeSet_last_prevertex` -- the penultimate edge joins
+  the last finite vertex to the vertex at infinity.
+* {forward}`TauCeti.schwarzChristoffelPolygon_edgeSet_last` -- the final edge joins the vertex at
+  infinity back to the first finite vertex.
+* {forward}`TauCeti.schwarzChristoffelPolygon_boundary` -- the polygon boundary is the union of
+  those three kinds of edge.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -64,10 +67,10 @@ variable {n : ℕ}
 /-- The polygon formed by the Schwarz--Christoffel boundary values at a nonempty, finitely indexed
 family of prevertices, with the common boundary value at infinity appended as the final vertex.
 
-The prevertices are indexed by `Fin (n + 1)`, so there is always a first and a last finite vertex.
-The resulting polygon has `n + 2` vertices.  As with the underlying total definitions, its finite
-vertices and its vertex at infinity represent actual limits under the corresponding integrability
-and decay hypotheses. -/
+The prevertices are indexed by {lean}`Fin (n + 1)`, so there is always a first and a last finite
+vertex. The resulting polygon has $`n + 2` vertices. As with the underlying total definitions, its
+finite vertices and its vertex at infinity represent actual limits under the corresponding
+integrability and decay hypotheses. -/
 def schwarzChristoffelPolygon (a e : Fin (n + 1) → ℝ) (z₀ : UpperHalfPlane) :
     Polygon ℂ (n + 2) where
   vertices := Fin.lastCases (schwarzChristoffelVertexAtInfinity a e z₀)

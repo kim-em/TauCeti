@@ -10,17 +10,21 @@ public import Mathlib.Analysis.Calculus.FDeriv.Defs
 public import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
 import Mathlib.Analysis.Complex.CauchyIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximating holomorphic functions on a disc or bounded set by Taylor polynomials
 
-A holomorphic function on an open disc `ball c s` in `ℂ`, with values in a complex Banach space,
-is the uniform limit on every smaller closed disc `closedBall c r`, `r < s`, of the partial sums of
-its Taylor series at `c`. These partial sums are polynomial in `z - c`, hence entire. So the
-function is uniformly approximated on `closedBall c r` by entire functions. For a scalar entire
-function `f : ℂ → ℂ`, its Taylor series at `0` has infinite radius of convergence, giving uniform
-approximation by `Polynomial ℂ` on every bounded set `K ⊆ ℂ`
-(`Differentiable.exists_polynomial_norm_sub_lt`).
+A holomorphic function on an open disc $`\operatorname{ball}(c, s)` in $`\mathbb{C}`, with values in
+a complex Banach space, is the uniform limit on every smaller closed disc
+$`\operatorname{closedBall}(c, r)`, $`r < s`, of the partial sums of its Taylor series at $`c`.
+These partial sums are polynomial in $`z - c`, hence entire. So the function is uniformly
+approximated on $`\operatorname{closedBall}(c, r)` by entire functions. For a scalar entire function
+$`f : \mathbb{C} \to \mathbb{C}`, its Taylor series at $`0` has infinite radius of convergence,
+giving uniform approximation by {lean}`Polynomial ℂ` on every bounded set $`K \subseteq \mathbb{C}`
+({forward}`Differentiable.exists_polynomial_norm_sub_lt`).
 
 This is the disc case of Runge's approximation theorem. It is the correction step in the
 solution of the inhomogeneous Cauchy–Riemann equation on a disc by exhaustion, where local
@@ -29,9 +33,9 @@ approximations of their holomorphic differences.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   proof of Theorem 13.2.
-* A. Rainer, *Advanced Complex Analysis*, proof of Theorem 11.1.
+* A. Rainer, _Advanced Complex Analysis_, proof of Theorem 11.1.
 -/
 
 public section
@@ -41,8 +45,8 @@ open scoped NNReal ENNReal
 
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W]
 
-/-- A holomorphic function on an open disc `ball c s` is approximated uniformly on every smaller
-closed disc `closedBall c r`, `r < s`, by entire functions. -/
+/-- A holomorphic function on an open disc {lean}`ball c s` is approximated uniformly on every
+smaller closed disc {lean}`closedBall c r`, $`r < s`, by entire functions. -/
 theorem DifferentiableOn.exists_differentiable_norm_sub_lt {h : ℂ → W} {c : ℂ} {r s ε : ℝ}
     (hh : DifferentiableOn ℂ h (ball c s)) (hrs : r < s) (hε : 0 < ε) :
     ∃ P : ℂ → W, Differentiable ℂ P ∧ ∀ z ∈ closedBall c r, ‖h z - P z‖ < ε := by
@@ -72,8 +76,8 @@ theorem DifferentiableOn.exists_differentiable_norm_sub_lt {h : ℂ → W} {c : 
       linarith [show ‖z - c‖ ≤ r by simpa [dist_eq_norm] using hz]
     simpa [dist_eq_norm] using hN (z - c) (by simpa using hz')
 
-/-- Every entire function `f : ℂ → ℂ` can be approximated uniformly on any bounded set `K ⊆ ℂ` by
-polynomials in `Polynomial ℂ`. -/
+/-- Every entire function $`f : \mathbb{C} \to \mathbb{C}` can be approximated uniformly on any
+bounded set $`K \subseteq \mathbb{C}` by polynomials in {lean}`Polynomial ℂ`. -/
 theorem Differentiable.exists_polynomial_norm_sub_lt {f : ℂ → ℂ} (hf : Differentiable ℂ f)
     {K : Set ℂ} (hK : Bornology.IsBounded K) {ε : ℝ} (hε : 0 < ε) :
     ∃ p : Polynomial ℂ, ∀ z ∈ K, ‖f z - p.eval z‖ < ε := by

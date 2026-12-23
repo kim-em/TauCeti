@@ -7,25 +7,26 @@ module
 
 public import TauCeti.Analysis.Complex.Fuchsian.Cusp.Coordinate
 
+set_option doc.verso true
+
 /-!
 # Changing the scaling of a cusp
 
-Two normalized data at the same cusp have the same positive primitive generator. Their scalings
-are related by `σ' = aσ + b`, with `a > 0`, and their widths satisfy `w' = aw`. More generally, if
-an element `k ∈ Γ` carries the cusp of one datum to the cusp of another, then `σ' k σ⁻¹` is such a
-positive real affine transformation.
-Consequently their exponential coordinates differ by the constant
-`exp (2πib / (aw))`, of modulus one. This is the coordinate transition needed to compare cusp
-charts on the upper half-plane.
+Two normalized data at the same cusp have the same positive primitive generator. Their scalings are
+related by $`\sigma' = a\sigma + b`, with $`a > 0`, and their widths satisfy $`w' = aw`. More
+generally, if an element $`k \in \Gamma` carries the cusp of one datum to the cusp of another, then
+$`\sigma' k \sigma^{-1}` is such a positive real affine transformation. Consequently their
+exponential coordinates differ by the constant $`\exp(2\pi i b / (aw))`, of modulus one. This is the
+coordinate transition needed to compare cusp charts on the upper half-plane.
 
-The coordinate accessor `TauCeti.Subgroup.CuspDatum.coordinate` uses
-`Function.Periodic.qParam`, so the statements apply before choosing a complex structure on the
+The coordinate accessor {name}`TauCeti.Subgroup.CuspDatum.coordinate` uses
+{name}`Function.Periodic.qParam`, so the statements apply before choosing a complex structure on the
 cusp quotient. No discreteness hypothesis is needed once normalized cusp data
 have been supplied.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Springer, 2005, §2.4.
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Springer, 2005, §2.4.
 -/
 
 public section
@@ -57,8 +58,9 @@ theorem cuspDatum_generator_eq (hc : D.cusp = D'.cusp) : D.generator = D'.genera
   have hE : E = D' := Subgroup.CuspDatum.ext rfl
   simpa only [E] using congrArg (fun F : Γ.CuspDatum ↦ F.generator) hE
 
-/-- If `k ∈ Γ` carries the cusp of `D` to the cusp of `D'`, then `σ' k σ⁻¹` fixes `∞`, so it acts
-on the upper half-plane by a positive real affine transformation. -/
+/-- If $`k \in \Gamma` carries the cusp of {lean}`D` to the cusp of {lean}`D'`, then
+$`\sigma' k \sigma^{-1}` fixes $`\infty`, so it acts on the upper half-plane by a positive real
+affine transformation. -/
 theorem cuspDatum_exists_scaling_smul_eq_affine {k : Γ} (hk : k • D.cusp = D'.cusp) :
     ∃ a b : ℝ, 0 < a ∧ ∀ z : ℍ,
       (↑(D'.scaling • k • z) : ℂ) = a * (↑(D.scaling • z) : ℂ) + b := by
@@ -84,7 +86,7 @@ theorem cuspDatum_exists_scaling_eq_affine (hc : D.cusp = D'.cusp) :
       (↑(D'.scaling • z) : ℂ) = a * (↑(D.scaling • z) : ℂ) + b := by
   simpa using cuspDatum_exists_scaling_smul_eq_affine (k := (1 : Γ)) (by simpa using hc)
 
-/-- Under `σ' = aσ + b`, the cusp width changes from `w` to `aw`. -/
+/-- Under $`\sigma' = a\sigma + b`, the cusp width changes from $`w` to $`aw`. -/
 theorem cuspDatum_width_eq_mul (hc : D.cusp = D'.cusp) {a b : ℝ}
     (hσ : ∀ z : ℍ, (↑(D'.scaling • z) : ℂ) = a * (↑(D.scaling • z) : ℂ) + b) :
     D'.width = a * D.width := by

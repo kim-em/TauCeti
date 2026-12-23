@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Convex.Segment
 import Mathlib.Tactic.Module
 
+set_option doc.verso true
+
 /-!
 # Separating planar segments by a supporting line
 

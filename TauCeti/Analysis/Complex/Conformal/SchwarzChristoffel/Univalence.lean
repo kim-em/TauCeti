@@ -11,25 +11,27 @@ import TauCeti.Analysis.Calculus.Deriv.InjOn
 import TauCeti.Algebra.Order.BigOperators.Sum.AbsSumMulLt
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 
+set_option doc.verso true
+
 /-!
 # An exponent criterion for Schwarz--Christoffel univalence
 
-If the total absolute turning exponent satisfies `∑ i, |e i| ≤ 1`, the
+If the total absolute turning exponent satisfies $`\sum_i |e(i)| \le 1`, the
 Schwarz--Christoffel primitive is injective on the upper half-plane. The exponents may have
 both signs, so the criterion permits reentrant corners. It imposes no separation or simplicity
 condition on the boundary, and does not require distinct or ordered prevertices.
 
-The argument of each factor `z - a i` lies strictly between `0` and `π`. Centering these
-arguments at `π / 2` shows that rotation by `exp (-π / 2 * (∑ i, e i) * I)` puts the
-integrand in the open right half-plane. The strict interior bound also handles equality in the
+The argument of each factor $`z - a(i)` lies strictly between $`0` and $`\pi`. Centering these
+arguments at $`\pi / 2` shows that rotation by $`\exp(-\pi / 2 \cdot (\sum_i e(i)) \cdot I)` puts
+the integrand in the open right half-plane. The strict interior bound also handles equality in the
 coefficient criterion. The Noshiro--Warschawski criterion then gives global injectivity.
 
 This is a sufficient criterion for unbounded Schwarz--Christoffel maps. It does not apply to
-the classical bounded-polygon data `∑ i, e i = -2`.
+the classical bounded-polygon data $`\sum_i e(i) = -2`.
 
 ## References
 
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -71,7 +73,7 @@ theorem re_exp_mul_schwarzChristoffelIntegrand_pos_of_sum_abs_le_one
   rw [him]
   exact abs_lt.mp hangle
 
-/-- **An exponent criterion for Schwarz--Christoffel univalence.** If the total absolute
+/-- *An exponent criterion for Schwarz--Christoffel univalence.* If the total absolute
 turning exponent is at most one, the primitive is injective on the upper half-plane, including
 when positive exponents produce reentrant corners. No hypothesis on the boundary curve is
 needed. -/

@@ -8,25 +8,29 @@ module
 public import TauCeti.Analysis.Complex.PlaneSeparation.Isoperimetric
 public import TauCeti.Analysis.Green.Examples.CurveArea.Ellipse
 import TauCeti.Analysis.Complex.PlaneSeparation.Inside
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isoperimetric inequality for ellipses
 
-For nonzero real `a` and `b`, the ellipse `t ↦ a cos t + (b sin t) i` traverses, over `[0, 2π]`,
-the image `C` of the unit circle under the diagonal real-linear map `z ↦ a re z + (b im z) i`. So
-`C` is a Jordan curve (`TauCeti.isJordanCurve_image_ellipse_uIcc`) whose inside is the image of the
-open unit disc (`TauCeti.filledHull_image_ellipse_uIcc_sdiff`), of area `π |ab|`
-(`TauCeti.volume_filledHull_image_ellipse_uIcc_sdiff`).
+For nonzero real $`a` and $`b`, the ellipse $`t \mapsto a \cos t + (b \sin t) i` traverses, over
+$`[0, 2\pi]`, the image $`C` of the unit circle under the diagonal real-linear map
+$`z \mapsto a re z + (b im z) i`. So $`C` is a Jordan curve
+({forward}`TauCeti.isJordanCurve_image_ellipse_uIcc`) whose inside is the image of the open unit
+disc ({forward}`TauCeti.filledHull_image_ellipse_uIcc_sdiff`), of area $`\pi |ab|`
+({forward}`TauCeti.volume_filledHull_image_ellipse_uIcc_sdiff`).
 
-The ellipse is a circle exactly when its axes have equal length, `|a| = |b|`
-(`TauCeti.Green.Examples.exists_image_ellipse_uIcc_eq_sphere_iff`). So the isoperimetric inequality
-`4π A ≤ L²` for the inside of `C`, of area `A`, and the length `L = H¹(C)` of `C` is an equality
-exactly when `|a| = |b|`, and is strict for every ellipse with unequal axes
-(`TauCeti.ofReal_four_pi_mul_volume_filledHull_image_ellipse_uIcc_sdiff_lt_iff`).
+The ellipse is a circle exactly when its axes have equal length, $`|a| = |b|`
+({name}`TauCeti.Green.Examples.exists_image_ellipse_uIcc_eq_sphere_iff`). So the isoperimetric
+inequality $`4\pi A \le L^2` for the inside of $`C`, of area $`A`, and the length $`L = H^1(C)` of
+$`C` is an equality exactly when $`|a| = |b|`, and is strict for every ellipse with unequal axes
+({forward}`TauCeti.ofReal_four_pi_mul_volume_filledHull_image_ellipse_uIcc_sdiff_lt_iff`).
 
 ## References
 
-* R. Osserman, *The isoperimetric inequality*, Bull. Amer. Math. Soc. **84** (1978), 1182–1238.
+* R. Osserman, _The isoperimetric inequality_, Bull. Amer. Math. Soc. *84* (1978), 1182–1238.
 -/
 
 public section
@@ -63,17 +67,17 @@ theorem filledHull_image_ellipse_uIcc_sdiff (ha : a ≠ 0) (hb : b ≠ 0) :
   rw [hfr] at hU
   exact hU.symm
 
-/-- **The area inside an ellipse.** The inside of the trace of an ellipse with nonzero axes `a`
-and `b` has area `π |ab|`. -/
+/-- *The area inside an ellipse.* The inside of the trace of an ellipse with nonzero axes {lean}`a`
+and {lean}`b` has area $`\pi |ab|`. -/
 theorem volume_filledHull_image_ellipse_uIcc_sdiff (ha : a ≠ 0) (hb : b ≠ 0) :
     volume (filledHull (ellipse a b '' uIcc 0 (2 * π)) \ ellipse a b '' uIcc 0 (2 * π)) =
       ENNReal.ofReal (π * |a * b|) := by
   rw [filledHull_image_ellipse_uIcc_sdiff ha hb, ← volume_ellipse_image_ball a b ha hb]
   simp
 
-/-- **Equality in the isoperimetric inequality for an ellipse.** The inside of the trace `C` of
-an ellipse with nonzero axes `a` and `b` satisfies `4π |inside C| = H¹(C)²` exactly when
-`|a| = |b|`. -/
+/-- *Equality in the isoperimetric inequality for an ellipse.* The inside of the trace $`C` of an
+ellipse with nonzero axes {lean}`a` and {lean}`b` satisfies
+$`4\pi \, |\operatorname{inside} C| = H^1(C)^2` exactly when $`|a| = |b|`. -/
 theorem ofReal_four_pi_mul_volume_filledHull_image_ellipse_uIcc_sdiff_eq_iff (ha : a ≠ 0)
     (hb : b ≠ 0) :
     ENNReal.ofReal (4 * π) *
@@ -82,9 +86,9 @@ theorem ofReal_four_pi_mul_volume_filledHull_image_ellipse_uIcc_sdiff_eq_iff (ha
   (isJordanCurve_image_ellipse_uIcc ha hb).ofReal_four_pi_mul_volume_filledHull_sdiff_eq_iff.trans
     (exists_image_ellipse_uIcc_eq_sphere_iff ha hb)
 
-/-- **The isoperimetric inequality is strict for noncircular ellipses.** The inside of the trace
-`C` of an ellipse with nonzero axes `a` and `b` satisfies `4π |inside C| < H¹(C)²` exactly when
-`|a| ≠ |b|`. -/
+/-- *The isoperimetric inequality is strict for noncircular ellipses.* The inside of the trace $`C`
+of an ellipse with nonzero axes {lean}`a` and {lean}`b` satisfies
+$`4\pi \, |\operatorname{inside} C| < H^1(C)^2` exactly when $`|a| \ne |b|`. -/
 theorem ofReal_four_pi_mul_volume_filledHull_image_ellipse_uIcc_sdiff_lt_iff (ha : a ≠ 0)
     (hb : b ≠ 0) :
     ENNReal.ofReal (4 * π) *

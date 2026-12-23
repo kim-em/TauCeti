@@ -8,36 +8,42 @@ module
 public import Mathlib.Analysis.Complex.HasPrimitives
 import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Complex.Rectangle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitives of holomorphic functions and wedge integrals on product domains
 
-Mathlib's `DifferentiableOn.isExactOn_ball` gives every holomorphic function on a disc a
-primitive there, built from `Complex.wedgeIntegral`. This file records:
+Mathlib's {name}`DifferentiableOn.isExactOn_ball` gives every holomorphic function on a disc a
+primitive there, built from {name}`Complex.wedgeIntegral`. This file records:
 
-* `DifferentiableOn.exists_hasDerivAt_eqOn_ball_inter` -- a primitive of a holomorphic integrand
-  on `ball c r ∩ U`, for convex `U`, is the restriction of a primitive on `ball c r`.
-* `Differentiable.hasDerivAt_smul_integral_comp_mul` -- for an entire `f`, the segment integral
-  `w ↦ w ∫₀¹ f(tw) dt` is a primitive of `f`.
-* `Differentiable.hasDerivAt_integral_mul_comp_mul` -- the same for a scalar entire `f`, with `w`
-  inside the integral: `w ↦ ∫₀¹ w f(tw) dt` is a primitive of `f`.
-* `TauCeti.norm_wedgeIntegral_le_of_norm_le_const` and
-  `TauCeti.norm_wedgeIntegral_le_of_norm_le_mul_norm` -- norm bounds on
-  `Complex.wedgeIntegral z w f` from constant or linear bounds on `Complex.Rectangle z w`.
-* `Complex.isConservativeOn_of_continuousOn_of_differentiableOn_interior` -- Cauchy–Goursat
-  conservativity on any set `S` for functions continuous on `S` and holomorphic on `interior S`.
-* `Complex.IsConservativeOn.wedgeIntegral_sub_wedgeIntegral_eq_of_mem_reProdIm`,
-  `Complex.IsConservativeOn.continuousOn_wedgeIntegral_of_mem_reProdIm`, and
-  `Complex.IsConservativeOn.hasDerivAt_wedgeIntegral_of_mem_reProdIm` -- path additivity (adapting
-  `Complex.IsConservativeOn.eventually_nhds_wedgeIntegral_sub_wedgeIntegral` from
-  `Mathlib.Analysis.Complex.HasPrimitives`), continuity, and differentiation of
-  `Complex.wedgeIntegral` on any axis-aligned product `A ×ℂ B` of order-connected real sets
-  (covering half-planes, open and closed strips, and rectangles, including base points on the
-  boundary).
+* {forward}`DifferentiableOn.exists_hasDerivAt_eqOn_ball_inter` -- a primitive of a holomorphic
+  integrand on $`\operatorname{ball}(c, r) \cap U`, for convex $`U`, is the restriction of a
+  primitive on $`\operatorname{ball}(c, r)`.
+* {forward}`Differentiable.hasDerivAt_smul_integral_comp_mul` -- for an entire $`f`, the segment
+  integral $`w \mapsto w \int_0^1 f(tw)\,dt` is a primitive of $`f`.
+* {forward}`Differentiable.hasDerivAt_integral_mul_comp_mul` -- the same for a scalar entire $`f`,
+  with $`w` inside the integral: $`w \mapsto \int_0^1 w\, f(tw)\,dt` is a primitive of $`f`.
+* {forward}`TauCeti.norm_wedgeIntegral_le_of_norm_le_const` and
+  {forward}`TauCeti.norm_wedgeIntegral_le_of_norm_le_mul_norm` -- norm bounds on
+  {name}`Complex.wedgeIntegral` $`z`, $`w`, $`f` from constant or linear bounds on
+  {forward_lean}`Complex.Rectangle z w`.
+* {forward}`Complex.isConservativeOn_of_continuousOn_of_differentiableOn_interior` -- Cauchy–Goursat
+  conservativity on any set $`S` for functions continuous on $`S` and holomorphic on
+  $`\operatorname{interior}(S)`.
+* {forward}`Complex.IsConservativeOn.wedgeIntegral_sub_wedgeIntegral_eq_of_mem_reProdIm`,
+  {forward}`Complex.IsConservativeOn.continuousOn_wedgeIntegral_of_mem_reProdIm`, and
+  {forward}`Complex.IsConservativeOn.hasDerivAt_wedgeIntegral_of_mem_reProdIm` -- path additivity
+  (adapting {name}`Complex.IsConservativeOn.eventually_nhds_wedgeIntegral_sub_wedgeIntegral` from
+  {module}`Mathlib.Analysis.Complex.HasPrimitives`), continuity, and differentiation of
+  {name}`Complex.wedgeIntegral` on any axis-aligned product $`A \times\mathbb{C} B` of
+  order-connected real sets (covering half-planes, open and closed strips, and rectangles, including
+  base points on the boundary).
 
 The segment-integral lemma is adapted from the lean-DLMF project
-(<https://github.com/bjbraams/lean-DLMF>), file
-`DLMFMathlib/Analysis/Complex/SegmentPrimitive.lean`.
+({url}`https://github.com/bjbraams/lean-DLMF`), file
+DLMFMathlib/Analysis/Complex/SegmentPrimitive.lean.
 -/
 
 public section
@@ -49,8 +55,8 @@ section BallInter
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
 
-/-- A holomorphic integrand `g` on a disc has a primitive on the disc agreeing with any given
-primitive `f` of `g` on the intersection of the disc with a convex set `U`. -/
+/-- A holomorphic integrand {lean}`g` on a disc has a primitive on the disc agreeing with any given
+primitive {lean}`f` of {lean}`g` on the intersection of the disc with a convex set {lean}`U`. -/
 theorem DifferentiableOn.exists_hasDerivAt_eqOn_ball_inter {f g : ℂ → E} {c : ℂ} {r : ℝ}
     {U : Set ℂ} (hg : DifferentiableOn ℂ g (ball c r)) (hU : Convex ℝ U)
     (hf : ∀ z ∈ ball c r ∩ U, HasDerivWithinAt f (g z) (ball c r ∩ U) z) :
@@ -67,8 +73,8 @@ theorem DifferentiableOn.exists_hasDerivAt_eqOn_ball_inter {f g : ℂ → E} {c 
   rw [zero_mul, norm_le_zero_iff, sub_eq_zero, Pi.sub_apply, Pi.sub_apply] at this
   simp [← this]
 
-/-- For an entire function `f`, the straight-segment integral `w ↦ w ∫₀¹ f(tw) dt` is a primitive
-of `f`. -/
+/-- For an entire function {lean}`f`, the straight-segment integral
+$`w \mapsto w \int_0^1 f(tw)\,dt` is a primitive of {lean}`f`. -/
 theorem Differentiable.hasDerivAt_smul_integral_comp_mul {f : ℂ → E}
     (hf : Differentiable ℂ f) (z : ℂ) :
     HasDerivAt (fun w : ℂ => w • (∫ t : ℝ in 0..1, f (t * w))) (f z) z := by
@@ -82,9 +88,9 @@ theorem Differentiable.hasDerivAt_smul_integral_comp_mul {f : ℂ → E}
   rw [he]
   exact (hg' z).sub_const _
 
-/-- For an entire function `f : ℂ → ℂ`, the straight-segment integral `w ↦ ∫₀¹ w f(tw) dt` is a
-primitive of `f`: `Differentiable.hasDerivAt_smul_integral_comp_mul` with `w` moved inside the
-integral. -/
+/-- For an entire function $`f : \mathbb{C} \to \mathbb{C}`, the straight-segment integral
+$`w \mapsto \int_0^1 w\, f(tw)\,dt` is a primitive of {lean}`f`:
+{name}`Differentiable.hasDerivAt_smul_integral_comp_mul` with $`w` moved inside the integral. -/
 theorem Differentiable.hasDerivAt_integral_mul_comp_mul {f : ℂ → ℂ} (hf : Differentiable ℂ f)
     (z : ℂ) : HasDerivAt (fun w : ℂ => ∫ t : ℝ in 0..1, w * f (t * w)) (f z) z := by
   simpa only [intervalIntegral.integral_const_mul, smul_eq_mul] using
@@ -98,7 +104,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {f : ℂ → E}
 
 namespace TauCeti
 
-/-- If `‖f u‖ ≤ M` throughout `Rectangle z w`, then `‖wedgeIntegral z w f‖ ≤ 2 * M * ‖w - z‖`. -/
+/-- If $`\|f u\| \le M` throughout {lean}`Rectangle z w`, then
+{lean}`‖wedgeIntegral z w f‖ ≤ 2 * M * ‖w - z‖`. -/
 theorem norm_wedgeIntegral_le_of_norm_le_const {M : ℝ} {z w : ℂ}
     (hf : ∀ u ∈ Rectangle z w, ‖f u‖ ≤ M) : ‖wedgeIntegral z w f‖ ≤ 2 * M * ‖w - z‖ := by
   have hre : ‖∫ x in z.re..w.re, f (x + z.im * I)‖ ≤ M * |w.re - z.re| :=
@@ -116,8 +123,8 @@ theorem norm_wedgeIntegral_le_of_norm_le_const {M : ℝ} {z w : ℂ}
         rw [← sub_re, ← sub_im]; gcongr <;> [exact abs_re_le_norm _; exact abs_im_le_norm _]
     _ = 2 * M * ‖w - z‖ := by ring
 
-/-- Under a linear norm bound `‖f u‖ ≤ C₀ * ‖u‖` on `Rectangle z w`, the wedge integral satisfies
-`‖wedgeIntegral z w f‖ ≤ 2 * C₀ * (‖z‖ + ‖w - z‖) * ‖w - z‖`. -/
+/-- Under a linear norm bound $`\|f(u)\| \le C_0 \|u\|` on {lean}`Rectangle z w`, the wedge integral
+satisfies {lean}`‖wedgeIntegral z w f‖ ≤ 2 * C₀ * (‖z‖ + ‖w - z‖) * ‖w - z‖`. -/
 theorem norm_wedgeIntegral_le_of_norm_le_mul_norm {C₀ : ℝ} {z w : ℂ}
     (hf : ∀ u ∈ Rectangle z w, ‖f u‖ ≤ C₀ * ‖u‖) :
     ‖wedgeIntegral z w f‖ ≤ 2 * C₀ * (‖z‖ + ‖w - z‖) * ‖w - z‖ := by
@@ -135,8 +142,9 @@ theorem norm_wedgeIntegral_le_of_norm_le_mul_norm {C₀ : ℝ} {z w : ℂ}
 
 end TauCeti
 
-/-- Cauchy–Goursat conservativity up to the boundary: a function continuous on `S` and holomorphic
-on `interior S` has zero integral around every closed axis-aligned rectangle contained in `S`. -/
+/-- Cauchy–Goursat conservativity up to the boundary: a function continuous on {lean}`S` and
+holomorphic on {lean}`interior S` has zero integral around every closed axis-aligned rectangle
+contained in {lean}`S`. -/
 theorem Complex.isConservativeOn_of_continuousOn_of_differentiableOn_interior {S : Set ℂ}
     (hcont : ContinuousOn f S) (hdiff : DifferentiableOn ℂ f (interior S)) :
     IsConservativeOn f S := fun z w hzw ↦ by
@@ -148,8 +156,9 @@ theorem Complex.isConservativeOn_of_continuousOn_of_differentiableOn_interior {S
 
 -- This proof adapts `Complex.IsConservativeOn.eventually_nhds_wedgeIntegral_sub_wedgeIntegral`
 -- from `Mathlib.Analysis.Complex.HasPrimitives` from a ball to `A ×ℂ B`.
-/-- On an axis-aligned product `A ×ℂ B` of order-connected real sets, wedge integrals of a
-continuous conservative function are additive across arbitrary points of `A ×ℂ B`. -/
+/-- On an axis-aligned product $`A \times\mathbb{C} B` of order-connected real sets, wedge integrals
+of a continuous conservative function are additive across arbitrary points of
+$`A \times\mathbb{C} B`. -/
 theorem Complex.IsConservativeOn.wedgeIntegral_sub_wedgeIntegral_eq_of_mem_reProdIm
     {A B : Set ℝ} (hf : IsConservativeOn f (A ×ℂ B)) (hA : A.OrdConnected) (hB : B.OrdConnected)
     (hcont : ContinuousOn f (A ×ℂ B)) {b z w : ℂ} (hb : b ∈ A ×ℂ B) (hz : z ∈ A ×ℂ B)
@@ -178,8 +187,9 @@ theorem Complex.IsConservativeOn.wedgeIntegral_sub_wedgeIntegral_eq_of_mem_rePro
           hB.uIcc_subset hb.2 hz.2 (by simpa using hp.2)⟩
   grind [wedgeIntegral]
 
-/-- On an axis-aligned product `A ×ℂ B` of order-connected real sets, the wedge integral of a
-continuous conservative function from any base point `b ∈ A ×ℂ B` is continuous on `A ×ℂ B`. -/
+/-- On an axis-aligned product $`A \times\mathbb{C} B` of order-connected real sets, the wedge
+integral of a continuous conservative function from any base point $`b \in A \times\mathbb{C} B` is
+continuous on $`A \times\mathbb{C} B`. -/
 theorem Complex.IsConservativeOn.continuousOn_wedgeIntegral_of_mem_reProdIm
     {A B : Set ℝ} (hf : IsConservativeOn f (A ×ℂ B)) (hA : A.OrdConnected) (hB : B.OrdConnected)
     (hcont : ContinuousOn f (A ×ℂ B)) {b : ℂ} (hb : b ∈ A ×ℂ B) :
@@ -202,9 +212,10 @@ theorem Complex.IsConservativeOn.continuousOn_wedgeIntegral_of_mem_reProdIm
     exact (eq_add_of_sub_eq'
       (hf.wedgeIntegral_sub_wedgeIntegral_eq_of_mem_reProdIm hA hB hcont hb hz hw)).symm
 
-/-- On an axis-aligned product `A ×ℂ B` of order-connected real sets, the wedge integral of a
-continuous conservative function from any base point `b ∈ A ×ℂ B` has complex derivative `f z` at
-every interior point `z` (`A ×ℂ B ∈ 𝓝 z`), even when `b` lies on the boundary of `A ×ℂ B`. -/
+/-- On an axis-aligned product $`A \times\mathbb{C} B` of order-connected real sets, the wedge
+integral of a continuous conservative function from any base point $`b \in A \times\mathbb{C} B` has
+complex derivative {lean}`f z` at every interior point {lean}`z` ({lean}`A ×ℂ B ∈ 𝓝 z`), even when
+{lean}`b` lies on the boundary of $`A \times\mathbb{C} B`. -/
 theorem Complex.IsConservativeOn.hasDerivAt_wedgeIntegral_of_mem_reProdIm [CompleteSpace E]
     {A B : Set ℝ} (hf : IsConservativeOn f (A ×ℂ B)) (hA : A.OrdConnected) (hB : B.OrdConnected)
     (hcont : ContinuousOn f (A ×ℂ B)) {b z : ℂ} (hb : b ∈ A ×ℂ B) (hz : A ×ℂ B ∈ 𝓝 z) :

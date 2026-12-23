@@ -9,30 +9,40 @@ public import TauCeti.Analysis.Complex.Fuchsian.LevelOne.Extension
 public import TauCeti.Analysis.Complex.RiemannSurface.Degree
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.Basic
 import TauCeti.Topology.Maps.Proper.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The modular invariant identifies the level-one surface with the sphere
 
-The normalized modular invariant defines a holomorphic map `jSphere` from the constructed
-compactified modular quotient to `OnePoint ℂ`. It sends the unique cusp to infinity and restricts
-to `jQuotient` on the coarse quotient. In the cusp q-coordinate, its reciprocal is `q / F(q)`,
-where `F` is the analytic cusp function of `q j` and `F(0) = 1`. Thus its only point above infinity
-has local multiplicity one. The fibre-counting degree theorem gives degree one, and
-`jBiholomorph` is the resulting biholomorphism, normalized by the images of the cusp and the two
-elliptic orbits.
+The normalized modular invariant defines a holomorphic map
+{forward (full := TauCeti.ModularGroup.jSphere)}`jSphere` from the constructed compactified modular
+quotient to {lean}`OnePoint ℂ`. It sends the unique cusp to infinity and restricts to
+{forward_lean (ns := TauCeti.ModularGroup)}`jQuotient` on the coarse quotient. In the cusp
+q-coordinate, its reciprocal is $`q / F(q)`, where $`F` is the analytic cusp function of
+$`q \cdot j` and $`F(0) = 1`. Thus its only point above infinity has local multiplicity one. The
+fibre-counting degree theorem gives degree one, and
+{forward (full := TauCeti.ModularGroup.jBiholomorph)}`jBiholomorph` is the resulting biholomorphism,
+normalized by the images of the cusp and the two elliptic orbits.
 
-Restricted to the coarse quotient, the biholomorphism shows that `j` is injective there
-(`jQuotient_injective`): two points of the upper half-plane have the same value of `j` exactly
-when they lie in one `SL(2, ℤ)`-orbit (`j_eq_j_iff`). Away from the cusp it is in fact a bijection
-from the coarse quotient onto `ℂ` (`jQuotient_bijective`), so the modular invariant `j : ℍ → ℂ` is
-surjective (`TauCeti.ModularForm.j_surjective`). As the restriction of a map of compact Hausdorff
-spaces to the preimage of `ℂ`, this bijection is moreover proper (`isProperMap_jQuotient`).
+Restricted to the coarse quotient, the biholomorphism shows that $`j` is injective there
+({forward (full := TauCeti.ModularGroup.jQuotient_injective)}`jQuotient_injective`): two points of
+the upper half-plane have the same value of $`j` exactly when they lie in one
+$`\operatorname{SL}(2, \mathbb{Z})`-orbit
+({forward (full := TauCeti.ModularGroup.j_eq_j_iff)}`j_eq_j_iff`). Away from the cusp it is in fact
+a bijection from the coarse quotient onto $`\mathbb{C}`
+({forward (full := TauCeti.ModularGroup.jQuotient_bijective)}`jQuotient_bijective`), so the modular
+invariant $`j : \mathbb{H} \to \mathbb{C}` is surjective
+({forward}`TauCeti.ModularForm.j_surjective`). As the restriction of a map of compact Hausdorff
+spaces to the preimage of $`\mathbb{C}`, this bijection is moreover proper
+({forward (full := TauCeti.ModularGroup.isProperMap_jQuotient)}`isProperMap_jQuotient`).
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, §§2.4–2.5.
-* Jean-Pierre Serre, *A Course in Arithmetic*, Chapter VII, §§3–4.
-* Otto Forster, *Lectures on Riemann Surfaces*, §4, Theorem 4.24.
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, §§2.4–2.5.
+* Jean-Pierre Serre, _A Course in Arithmetic_, Chapter VII, §§3–4.
+* Otto Forster, _Lectures on Riemann Surfaces_, §4, Theorem 4.24.
 -/
 
 public noncomputable section
@@ -196,7 +206,7 @@ theorem jBiholomorph_ρ :
     jBiholomorph (ofQuotient (Quotient.mk _ ρ)) = ((0 : ℂ) : OnePoint ℂ) := by
   simp [j_ρ]
 
-/-- The elliptic orbit of order two maps to `1728`. -/
+/-- The elliptic orbit of order two maps to $`1728`. -/
 theorem jBiholomorph_I :
     jBiholomorph (ofQuotient (Quotient.mk _ I)) = ((1728 : ℂ) : OnePoint ℂ) := by
   simp [j_I]
@@ -206,8 +216,9 @@ theorem jQuotient_injective : Function.Injective jQuotient := fun p q h ↦ by
   have : jBiholomorph (ofQuotient p) = jBiholomorph (ofQuotient q) := by simp [h]
   exact ofQuotient.inj (jBiholomorph.injective this)
 
-/-- The descended modular invariant is a bijection from the coarse level-one quotient onto `ℂ`:
-these are the points of the Riemann sphere other than the image `∞` of the cusp. -/
+/-- The descended modular invariant is a bijection from the coarse level-one quotient onto
+$`\mathbb{C}`: these are the points of the Riemann sphere other than the image $`\infty` of the
+cusp. -/
 theorem jQuotient_bijective : Bijective jQuotient := by
   refine ⟨jQuotient_injective, fun w ↦ ?_⟩
   obtain ⟨x, hx⟩ := jBiholomorph.surjective (w : OnePoint ℂ)
@@ -215,10 +226,11 @@ theorem jQuotient_bijective : Bijective jQuotient := by
   | ofQuotient p => exact ⟨p, by simpa using hx⟩
   | ofCusp C => simp at hx
 
-/-- **The modular invariant is proper on the coarse level-one quotient.** The map
-`jQuotient : Y(1) → ℂ` is the restriction of `jSphere : X(1) → ℙ¹(ℂ)`, a continuous map of
-compact Hausdorff spaces, to `Y(1)`, which is the preimage of `ℂ` since only the cusp is sent to
-`∞`. So the preimage of every compact subset of `ℂ` is compact. -/
+/-- *The modular invariant is proper on the coarse level-one quotient.* The map
+{lean}`(jQuotient : _ → ℂ)` from $`Y(1)` to $`\mathbb{C}` is the restriction of
+$`\operatorname{jSphere} : X(1) \to \mathbb{P}^1(\mathbb{C})`, a continuous map of compact Hausdorff
+spaces, to $`Y(1)`, which is the preimage of $`\mathbb{C}` since only the cusp is sent to $`\infty`.
+So the preimage of every compact subset of $`\mathbb{C}` is compact. -/
 theorem isProperMap_jQuotient : IsProperMap jQuotient := by
   refine mdifferentiable_jSphere.continuous.isProperMap.of_isEmbedding_of_range_eq
     isOpenEmbedding_ofQuotient.isInducing OnePoint.isOpenEmbedding_coe.isEmbedding
@@ -226,15 +238,15 @@ theorem isProperMap_jQuotient : IsProperMap jQuotient := by
   -- a point of `X(1)` lies in `Y(1)` exactly when its image is not `∞`
   ext (p | C) <;> simp
 
-/-- **The modular invariant `j : ℍ → ℂ` is surjective.** -/
+/-- *The modular invariant $`j : \mathbb{H} \to \mathbb{C}` is surjective.* -/
 theorem _root_.TauCeti.ModularForm.j_surjective : Surjective j := by
   intro w
   obtain ⟨p, hp⟩ := jQuotient_bijective.2 w
   induction p using Quotient.inductionOn with
   | h z => exact ⟨z, by rwa [jQuotient_mk] at hp⟩
 
-/-- **The modular invariant classifies `SL(2, ℤ)`-orbits**: `j z = j w` exactly when `w` lies in
-the `SL(2, ℤ)`-orbit of `z`. -/
+/-- *The modular invariant classifies $`\operatorname{SL}(2, \mathbb{Z})`-orbits*: {lean}`j z = j w`
+exactly when {lean}`w` lies in the $`\operatorname{SL}(2, \mathbb{Z})`-orbit of {lean}`z`. -/
 theorem j_eq_j_iff {z w : ℍ} : j z = j w ↔ ∃ γ : SL(2, ℤ), γ • z = w := by
   rw [← jQuotient_mk, ← jQuotient_mk, jQuotient_injective.eq_iff, Quotient.eq,
     orbitRel_psl2zToPSL2RRange_iff_orbitRel_sl, orbitRel_apply, mem_orbit_iff]

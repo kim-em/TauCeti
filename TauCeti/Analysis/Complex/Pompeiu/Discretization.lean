@@ -10,44 +10,49 @@ import Mathlib.Topology.MetricSpace.Thickening
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Complex.HolomorphicFunctions.NormalFamilies
 import TauCeti.MeasureTheory.Integral.RiemannSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discretizing the Cauchy–Pompeiu formula on a compact set
 
-Let `K` be a compact subset of an open set `V ⊆ ℂ`. This file approximates every holomorphic
-function on `V` with values in a complex normed space `F` uniformly on `K` by a combination of
-simple fractions with *fixed* poles: for every `ε > 0` there are finitely many points
-`ζ i ∈ V \ K` and coefficients `c i` such that
+Let $`K` be a compact subset of an open set $`V \subseteq \mathbb{C}`. This file approximates every
+holomorphic function on $`V` with values in a complex normed space $`F` uniformly on $`K` by a
+combination of simple fractions with _fixed_ poles: for every $`\varepsilon > 0` there are finitely
+many points $`\zeta(i) \in V \setminus K` and coefficients $`c(i)` such that
 
-`‖f w - ∑ i, c i (w - ζ i)⁻¹ f (ζ i)‖ ≤ ε M`  for all `w ∈ K`,
+$`\left\|f(w) - \sum_i c(i) (w - \zeta(i))^{-1} f(\zeta(i))\right\| \le \varepsilon M` for all
+$`w \in K`,
 
-whenever `f : ℂ → F` is holomorphic on `V` and bounded by `M` there
-(`IsCompact.exists_norm_sub_sum_mul_sub_inv_smul_le`). The approximation is linear in `f`, its
-poles and coefficients depend neither on `f` nor on `F`, and the values of `f` enter only at the
-points `ζ i`. This is the first half of the construction of a finite-rank Runge operator:
-replacing each simple fraction `(z - ζ i)⁻¹` by a function holomorphic on a larger domain, which
-Runge's theorem allows when `K` has no holes in that domain, gives a linear operator through
-finitely many point evaluations with the same uniform estimate, of finite rank for scalar `f`.
+whenever $`f : \mathbb{C} \to F` is holomorphic on $`V` and bounded by $`M` there
+({forward}`IsCompact.exists_norm_sub_sum_mul_sub_inv_smul_le`). The approximation is linear in $`f`,
+its poles and coefficients depend neither on $`f` nor on $`F`, and the values of $`f` enter only at
+the points $`\zeta i`. This is the first half of the construction of a finite-rank Runge operator:
+replacing each simple fraction $`(z - \zeta i)^{-1}` by a function holomorphic on a larger domain,
+which Runge's theorem allows when $`K` has no holes in that domain, gives a linear operator through
+finitely many point evaluations with the same uniform estimate, of finite rank for scalar $`f`.
 
 The proof has two steps.
 
-* **Reconstruction through a cutoff.** If `χ` is a compactly supported `C¹` function whose
-  topological support lies in `V`, the Cauchy–Pompeiu formula applied to `χ f` gives
-  `χ w f w = π⁻¹ ∫ (w - z)⁻¹ \bar∂χ(z) f z` for every `w`, because `\bar∂ (χ f) = (\bar∂χ) f` for
-  holomorphic `f` (`HasCompactSupport.cauchyTransform_conjWirtingerDeriv_smul`). When `χ` is equal
-  to one near `K`, the weight `\bar∂χ` vanishes off a compact set `S ⊆ V` disjoint from `K`.
-  For a target `F` that is not complete, the estimate is proved in its completion.
-* **Uniform Riemann sums.** On `S` the integrands `z ↦ (w - z)⁻¹ f z`, for `w ∈ K` and `f` bounded
-  by `M` on `V`, are uniformly Lipschitz with constant proportional to `M`: the kernel because `S`
-  is at positive distance from `K`, and `f` by Cauchy's estimate. A single Riemann sum for the
-  weight `\bar∂χ` on `S` therefore approximates all of them at once
-  (`TotallyBounded.exists_norm_setIntegral_smul_sub_sum_le`).
+* *Reconstruction through a cutoff.* If $`\chi` is a compactly supported $`C^1` function whose
+  topological support lies in $`V`, the Cauchy–Pompeiu formula applied to $`\chi f` gives
+  $`\chi(w) f(w) = \pi^{-1} \int (w - z)^{-1} \bar\partial\chi(z) f(z)` for every $`w`, because
+  $`\bar\partial(\chi f) = (\bar\partial\chi) f` for holomorphic $`f`
+  ({name}`HasCompactSupport.cauchyTransform_conjWirtingerDeriv_smul`). When $`\chi` is equal to one
+  near $`K`, the weight $`\bar\partial\chi` vanishes off a compact set $`S \subseteq V` disjoint
+  from $`K`. For a target $`F` that is not complete, the estimate is proved in its completion.
+* *Uniform Riemann sums.* On $`S` the integrands $`z \mapsto (w - z)^{-1} f z`, for $`w \in K` and
+  $`f` bounded by $`M` on $`V`, are uniformly Lipschitz with constant proportional to $`M`: the
+  kernel because $`S` is at positive distance from $`K`, and $`f` by Cauchy's estimate. A single
+  Riemann sum for the weight $`\bar\partial\chi` on $`S` therefore approximates all of them at once
+  ({name}`TotallyBounded.exists_norm_setIntegral_smul_sub_sum_le`).
 
 ## References
 
-* A. Rainer, *Advanced Complex Analysis*, lecture notes, Theorem 10.3 (the Cauchy–Pompeiu formula
+* A. Rainer, _Advanced Complex Analysis_, lecture notes, Theorem 10.3 (the Cauchy–Pompeiu formula
   with a cutoff) and Theorem 11.1 (Runge's theorem).
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed.,
   North-Holland, 1990, Theorem 1.2.1.
 -/
 
@@ -60,9 +65,9 @@ universe u
 
 namespace TauCeti
 
-/-- The cutoff representation on `K`: integration against a continuous weight `a` over a compact
-set `S ⊆ V` disjoint from `K` reproduces every function holomorphic on `V` with values in a complex
-Banach space at the points of `K`. -/
+/-- The cutoff representation on {lean}`K`: integration against a continuous weight $`a` over a
+compact set $`S \subseteq V` disjoint from {lean}`K` reproduces every function holomorphic on
+{lean}`V` with values in a complex Banach space at the points of {lean}`K`. -/
 private theorem exists_continuous_setIntegral_representation {K V : Set ℂ} (hK : IsCompact K)
     (hV : IsOpen V) (hKV : K ⊆ V) :
     ∃ (a : ℂ → ℂ) (S : Set ℂ), Continuous a ∧ IsCompact S ∧ S ⊆ V ∧ K ⊆ Sᶜ ∧
@@ -100,14 +105,16 @@ private theorem exists_continuous_setIntegral_representation {K V : Set ℂ} (hK
   congr 1
   exact integral_congr_ae (Eventually.of_forall fun z ↦ smul_comm _ _ _)
 
-/-- **Discretized Cauchy–Pompeiu formula.** Let `K` be a compact subset of an open set `V ⊆ ℂ`.
-For every `ε > 0` there are finitely many poles `ζ i ∈ V \ K` and coefficients `c i` such that every
-`f : ℂ → F` into a complex normed space, holomorphic on `V` and bounded by `M` there, satisfies
-`‖f w - ∑ i, (c i * (w - ζ i)⁻¹) • f (ζ i)‖ ≤ ε * M` for every `w ∈ K`.
+/-- *Discretized Cauchy–Pompeiu formula.* Let {lean}`K` be a compact subset of an open set
+$`V \subseteq \mathbb{C}`. For every $`\varepsilon > 0` there are finitely many poles
+$`\zeta(i) \in V \setminus K` and coefficients $`c(i)` such that every $`f : \mathbb{C} \to F` into
+a complex normed space, holomorphic on {lean}`V` and bounded by $`M` there, satisfies
+$`\left\|f(w) - \sum_i (c(i) \cdot (w - \zeta(i))^{-1}) \cdot f(\zeta(i))\right\| \le \varepsilon \cdot M`
+for every $`w \in K`.
 
-The poles and coefficients depend only on `K`, `V` and `ε`, not on `f` or `F`, so the approximation
-is a linear operator in `f` through the finitely many values `f (ζ i)`, uniformly accurate on the
-bounded holomorphic functions; for scalar `f` it has finite rank. -/
+The poles and coefficients depend only on {lean}`K`, {lean}`V` and {lean}`ε`, not on $`f` or $`F`,
+so the approximation is a linear operator in $`f` through the finitely many values $`f(\zeta(i))`,
+uniformly accurate on the bounded holomorphic functions; for scalar $`f` it has finite rank. -/
 theorem _root_.IsCompact.exists_norm_sub_sum_mul_sub_inv_smul_le {K V : Set ℂ} (hK : IsCompact K)
     (hV : IsOpen V) (hKV : K ⊆ V) {ε : ℝ} (hε : 0 < ε) :
     ∃ (N : ℕ) (ζ : Fin N → ℂ) (c : Fin N → ℂ), (∀ i, ζ i ∈ V \ K) ∧

@@ -11,56 +11,68 @@ public import TauCeti.Topology.ContinuousMap.Polynomial
 public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 public import Mathlib.Topology.Perfect
 import Mathlib.Analysis.Analytic.IsolatedZeros
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restrictions to a set of functions holomorphic near it
 
-For `s : Set ℂ`, a germ in `holomorphicGerms s` is represented by a function holomorphic on some
-open neighbourhood of `s`, the neighbourhood depending on the germ. Its values on `s` form a
-continuous function on `s`, and the value map `holomorphicGerms.toContinuousMap s` is a complex
-algebra homomorphism `holomorphicGerms s →ₐ[ℂ] C(s, ℂ)`. Its range
-`holomorphicRestrictions s`, written `O(s)`, is the algebra of restrictions to `s` of functions
-holomorphic near `s`. For compact `s` this is the space in which Runge approximation is stated:
-the restrictions of functions holomorphic on a larger open set `Ω` are then asked to be dense in
-`O(s)` for its sup-norm topology. Being in `O(s)` is stronger than being continuous on `s` and
-holomorphic on its interior.
+For $`s \subseteq \mathbb{C}`, a germ in $`\operatorname{holomorphicGerms}(s)` is represented by a
+function holomorphic on some open neighbourhood of $`s`, the neighbourhood depending on the germ.
+Its values on $`s` form a continuous function on $`s`, and the value map
+{forward_lean (ns := TauCeti.HolomorphicFunctions)}`holomorphicGerms.toContinuousMap s` is a complex
+algebra homomorphism from $`\operatorname{holomorphicGerms}(s)` to $`C(s, \mathbb{C})`. Its range
+{forward_lean (ns := TauCeti.HolomorphicFunctions)}`holomorphicRestrictions s`, written $`O(s)`, is
+the algebra of restrictions to $`s` of functions holomorphic near $`s`. For compact $`s` this is the
+space in which Runge approximation is stated: the restrictions of functions holomorphic on a larger
+open set $`\Omega` are then asked to be dense in $`O(s)` for its sup-norm topology. Being in $`O(s)`
+is stronger than being continuous on $`s` and holomorphic on its interior.
 
-The value map forgets the germ away from `s`. It is injective exactly when `s` has no isolated
-point (`holomorphicGerms.toContinuousMap_injective_iff`), so for instance on every connected set
-with two points, such as a closed disc, while on `{c}` the germs of `z ↦ z - c` and of `0` have
-the same value. For finite `s`, Lagrange interpolation (`polynomialFunctions.eq_top_of_finite`)
-shows `O(s) = C(s, ℂ)`.
+The value map forgets the germ away from $`s`. It is injective exactly when $`s` has no isolated
+point
+({forward (full := TauCeti.holomorphicGerms.toContinuousMap_injective_iff)}`holomorphicGerms.toContinuousMap_injective_iff`),
+so for instance on every connected set with two points, such as a closed disc, while on $`\{c\}` the
+germs of $`z \mapsto z - c` and of $`0` have the same value. For finite $`s`, Lagrange interpolation
+({name}`polynomialFunctions.eq_top_of_finite`) shows $`O(s) = C(s, \mathbb{C})`.
 
-The algebra `O(s)` is neither open nor closed in general. As soon as `s` has interior, the
-small multiples `ε • conj z` of the conjugate coordinate tend to `0` without ever lying in
-`O(s)`, so `O(s)` is not open (`not_isOpen_holomorphicRestrictions`). For the closed unit
-disc a uniform limit of polynomials outside `O(s)` shows that it is not closed either; this
-example is in `TauCeti.Analysis.Complex.Germ.HolomorphicRestrictions.NotClosed`.
+The algebra $`O(s)` is neither open nor closed in general. As soon as $`s` has interior, the small
+multiples $`\varepsilon \cdot \operatorname{conj}(z)` of the conjugate coordinate tend to $`0`
+without ever lying in $`O(s)`, so $`O(s)` is not open
+({forward (full := TauCeti.not_isOpen_holomorphicRestrictions)}`not_isOpen_holomorphicRestrictions`).
+For the closed unit disc a uniform limit of polynomials outside $`O(s)` shows that it is not closed
+either; this example is in
+{module -checked}`TauCeti.Analysis.Complex.Germ.HolomorphicRestrictions.NotClosed`.
 
 ## Main definitions
 
-* `TauCeti.holomorphicGerms.toContinuousMap s`: the value map on germs near `s`.
-* `TauCeti.holomorphicRestrictions s`: its range `O(s)`, a subalgebra of `C(s, ℂ)`.
-* `TauCeti.HolomorphicFunctions.restrictToHolomorphicRestrictions`: the continuous algebra
-  homomorphism from `H(U)` to `O(s)` for `s ⊆ U`.
+* {forward_lean}`TauCeti.holomorphicGerms.toContinuousMap s`: the value map on germs near $`s`.
+* {forward_lean}`TauCeti.holomorphicRestrictions s`: its range $`O(s)`, a subalgebra of
+  $`C(s, \mathbb{C})`.
+* {forward}`TauCeti.HolomorphicFunctions.restrictToHolomorphicRestrictions`: the continuous algebra
+  homomorphism from $`H(U)` to $`O(s)` for $`s \subseteq U`.
 
 ## Main results
 
-* `TauCeti.mem_holomorphicRestrictions_iff_exists_open`: a continuous function on `s` lies in
-  `O(s)` exactly when it agrees on `s` with a function holomorphic on an open set containing `s`.
-* `TauCeti.comp_inclusion_mem_holomorphicRestrictions`: restriction to a smaller set preserves
-  `O(·)`, and `TauCeti.HolomorphicFunctions.comp_inclusion_mem_holomorphicRestrictions`: the
-  restriction to `s` of a holomorphic function on an open `U ⊇ s` lies in `O(s)`.
-* `TauCeti.holomorphicRestrictions_coe_opens`: on an open set `U`, `O(U)` is
-  `holomorphicFunctions U`, so restricting an element of `O(s)` to an open `U ⊆ s` gives a
-  holomorphic function (`TauCeti.comp_inclusion_mem_holomorphicFunctions`).
-* `TauCeti.holomorphicGerms.toContinuousMap_injective_iff`: injectivity of the value map.
-* `TauCeti.holomorphicRestrictions_eq_top_of_finite`: `O(s) = C(s, ℂ)` for finite `s`.
-* `TauCeti.not_isOpen_holomorphicRestrictions`: `O(s)` is not open when `s` has interior.
+* {forward}`TauCeti.mem_holomorphicRestrictions_iff_exists_open`: a continuous function on $`s` lies
+  in $`O(s)` exactly when it agrees on $`s` with a function holomorphic on an open set containing
+  $`s`.
+* {forward}`TauCeti.comp_inclusion_mem_holomorphicRestrictions`: restriction to a smaller set
+  preserves $`O(\cdot)`, and
+  {forward}`TauCeti.HolomorphicFunctions.comp_inclusion_mem_holomorphicRestrictions`: the
+  restriction to $`s` of a holomorphic function on an open $`U \supseteq s` lies in $`O(s)`.
+* {forward}`TauCeti.holomorphicRestrictions_coe_opens`: on an open set $`U`, $`O(U)` is
+  {forward_lean (ns := TauCeti.HolomorphicFunctions)}`holomorphicFunctions U`, so restricting an
+  element of $`O(s)` to an open $`U \subseteq s` gives a holomorphic function
+  ({forward}`TauCeti.comp_inclusion_mem_holomorphicFunctions`).
+* {forward}`TauCeti.holomorphicGerms.toContinuousMap_injective_iff`: injectivity of the value map.
+* {forward}`TauCeti.holomorphicRestrictions_eq_top_of_finite`: $`O(s) = C(s, \mathbb{C})` for finite
+  $`s`.
+* {forward}`TauCeti.not_isOpen_holomorphicRestrictions`: $`O(s)` is not open when $`s` has interior.
 
 ## References
 
-* A. Rainer, *Advanced Complex Analysis*, §11 (the algebra of functions holomorphic near a
+* A. Rainer, _Advanced Complex Analysis_, §11 (the algebra of functions holomorphic near a
   compact set, in which Runge's theorem is formulated).
 -/
 
@@ -74,7 +86,8 @@ namespace holomorphicGerms
 
 variable {s t : Set ℂ}
 
-/-- The value map: a germ near `s` is sent to the continuous function `x ↦ g(x)` on `s`. -/
+/-- The value map: a germ near {lean}`s` is sent to the continuous function $`x \mapsto g(x)` on
+{lean}`s`. -/
 def toContinuousMap (s : Set ℂ) : holomorphicGerms s →ₐ[ℂ] C(s, ℂ) where
   toFun g := ⟨fun x ↦ eval (x : ℂ) x.property g, by
     obtain ⟨f, hf, rfl⟩ := exists_ofFun_eq g
@@ -101,8 +114,8 @@ theorem toContinuousMap_restrict (h : t ⊆ s) (g : holomorphicGerms s) :
   ext
   simp
 
-/-- The values on `s` of the germ of a holomorphic function on an open `U ⊇ s` are the
-restriction of that function. -/
+/-- The values on {lean}`s` of the germ of a holomorphic function on an open $`U \supseteq s` are
+the restriction of that function. -/
 @[simp]
 theorem toContinuousMap_toGerm {U : Opens ℂ} (hs : s ⊆ U) (f : holomorphicFunctions U) :
     toContinuousMap s (HolomorphicFunctions.toGerm hs f) =
@@ -111,7 +124,8 @@ theorem toContinuousMap_toGerm {U : Opens ℂ} (hs : s ⊆ U) (f : holomorphicFu
   simp only [toContinuousMap_apply, HolomorphicFunctions.eval_toGerm, ContinuousMap.comp_apply]
   exact congrArg f.val (Subtype.ext (ContinuousMap.inclusion_apply_coe hs x).symm)
 
-/-- The value map is injective when every point of `s` is an accumulation point of `s`. -/
+/-- The value map is injective when every point of {lean}`s` is an accumulation point of {lean}`s`.
+-/
 theorem toContinuousMap_injective (hs : Preperfect s) : Function.Injective (toContinuousMap s) := by
   refine (injective_iff_map_eq_zero _).mpr fun g hg ↦ ?_
   obtain ⟨f, hf, rfl⟩ := exists_ofFun_eq g
@@ -122,8 +136,8 @@ theorem toContinuousMap_injective (hs : Preperfect s) : Function.Injective (toCo
     (hf x hx).frequently_zero_iff_eventually_zero.mp
       ((accPt_iff_frequently_nhdsNE.mp (hs x hx)).mono h0)
 
-/-- At an isolated point `x` of `s`, the function equal to `z - x` near `x` and to `0` elsewhere
-is holomorphic near `s`, vanishes on `s`, and has nonzero germ. -/
+/-- At an isolated point {lean}`x` of {lean}`s`, the function equal to $`z - x` near {lean}`x` and
+to $`0` elsewhere is holomorphic near {lean}`s`, vanishes on {lean}`s`, and has nonzero germ. -/
 private theorem exists_ne_zero_of_not_accPt {x : ℂ} (hx : x ∈ s) (hacc : ¬AccPt x (𝓟 s)) :
     ∃ (f : ℂ → ℂ) (hf : AnalyticOnNhd ℂ f s), (∀ y ∈ s, f y = 0) ∧ ofFun f hf ≠ 0 := by
   rw [accPt_iff_nhds] at hacc
@@ -167,7 +181,7 @@ private theorem exists_ne_zero_of_not_accPt {x : ℂ} (hx : x ∈ s) (hacc : ¬A
       (self_mem_nhdsWithin : {x}ᶜ ∈ 𝓝[≠] x)).exists
     exact hz hzx
 
-/-- The value map is injective exactly when `s` has no isolated point. -/
+/-- The value map is injective exactly when {lean}`s` has no isolated point. -/
 theorem toContinuousMap_injective_iff : Function.Injective (toContinuousMap s) ↔ Preperfect s := by
   refine ⟨fun hinj x hx ↦ ?_, toContinuousMap_injective⟩
   by_contra hacc
@@ -194,25 +208,25 @@ end holomorphicGerms
 
 variable {s t : Set ℂ}
 
-/-- The algebra `O(s)` of restrictions to `s` of functions holomorphic near `s`: the range of
-the value map on `holomorphicGerms s`. -/
+/-- The algebra $`O(s)` of restrictions to {lean}`s` of functions holomorphic near {lean}`s`: the
+range of the value map on {lean}`holomorphicGerms s`. -/
 def holomorphicRestrictions (s : Set ℂ) : Subalgebra ℂ C(s, ℂ) :=
   (holomorphicGerms.toContinuousMap s).range
 
-/-- The range of the value map on `holomorphicGerms s` is `O(s)`. -/
+/-- The range of the value map on {lean}`holomorphicGerms s` is $`O(s)`. -/
 @[simp]
 theorem holomorphicGerms.range_toContinuousMap (s : Set ℂ) :
     (holomorphicGerms.toContinuousMap s).range = holomorphicRestrictions s := (rfl)
 
-/-- The values on `s` of a germ near `s` lie in `O(s)`. -/
+/-- The values on {lean}`s` of a germ near {lean}`s` lie in $`O(s)`. -/
 @[simp]
 theorem holomorphicGerms.toContinuousMap_mem_holomorphicRestrictions (g : holomorphicGerms s) :
     holomorphicGerms.toContinuousMap s g ∈ holomorphicRestrictions s := by
   rw [← holomorphicGerms.range_toContinuousMap]
   exact AlgHom.mem_range_self _ g
 
-/-- A continuous function on `s` lies in `O(s)` exactly when it agrees on `s` with a function
-analytic on a neighbourhood of `s`. -/
+/-- A continuous function on {lean}`s` lies in $`O(s)` exactly when it agrees on {lean}`s` with a
+function analytic on a neighbourhood of {lean}`s`. -/
 theorem mem_holomorphicRestrictions_iff {φ : C(s, ℂ)} :
     φ ∈ holomorphicRestrictions s ↔ ∃ f : ℂ → ℂ, AnalyticOnNhd ℂ f s ∧ ∀ x : s, f x = φ x := by
   rw [← holomorphicGerms.range_toContinuousMap]
@@ -224,8 +238,8 @@ theorem mem_holomorphicRestrictions_iff {φ : C(s, ℂ)} :
     exact ⟨holomorphicGerms.ofFun f hf,
       ContinuousMap.ext fun x ↦ (holomorphicGerms.toContinuousMap_ofFun f hf x).trans (hfφ x)⟩
 
-/-- A continuous function on `s` lies in `O(s)` exactly when it agrees on `s` with a function
-holomorphic on some open set containing `s`. -/
+/-- A continuous function on {lean}`s` lies in $`O(s)` exactly when it agrees on {lean}`s` with a
+function holomorphic on some open set containing {lean}`s`. -/
 theorem mem_holomorphicRestrictions_iff_exists_open {φ : C(s, ℂ)} :
     φ ∈ holomorphicRestrictions s ↔ ∃ (U : Set ℂ) (f : ℂ → ℂ), IsOpen U ∧ s ⊆ U ∧
       DifferentiableOn ℂ f U ∧ ∀ x : s, f x = φ x := by
@@ -237,7 +251,7 @@ theorem mem_holomorphicRestrictions_iff_exists_open {φ : C(s, ℂ)} :
   · rintro ⟨U, f, hU, hsU, hf, hfφ⟩
     exact ⟨f, (hf.analyticOnNhd hU).mono hsU, hfφ⟩
 
-/-- Restriction to a smaller set carries `O(s)` into `O(t)`. -/
+/-- Restriction to a smaller set carries $`O(s)` into $`O(t)`. -/
 theorem comp_inclusion_mem_holomorphicRestrictions {φ : C(s, ℂ)}
     (hφ : φ ∈ holomorphicRestrictions s) (h : t ⊆ s) :
     φ.comp (ContinuousMap.inclusion h) ∈ holomorphicRestrictions t := by
@@ -246,35 +260,38 @@ theorem comp_inclusion_mem_holomorphicRestrictions {φ : C(s, ℂ)}
   rw [← holomorphicGerms.toContinuousMap_restrict h g]
   exact holomorphicGerms.toContinuousMap_mem_holomorphicRestrictions _
 
-/-- The restriction to `s` of a holomorphic function on an open set `U ⊇ s` lies in `O(s)`. -/
+/-- The restriction to {lean}`s` of a holomorphic function on an open set $`U \supseteq s` lies in
+$`O(s)`. -/
 theorem HolomorphicFunctions.comp_inclusion_mem_holomorphicRestrictions {U : Opens ℂ}
     (hs : s ⊆ U) (f : holomorphicFunctions U) :
     (f : C(U, ℂ)).comp (ContinuousMap.inclusion hs) ∈ holomorphicRestrictions s := by
   rw [← holomorphicGerms.toContinuousMap_toGerm hs f]
   exact holomorphicGerms.toContinuousMap_mem_holomorphicRestrictions _
 
-/-- Restriction of holomorphic functions on an open set `U` to the algebra `O(s)` for `s ⊆ U`. -/
+/-- Restriction of holomorphic functions on an open set {lean}`U` to the algebra $`O(s)` for
+$`s \subseteq U`. -/
 def HolomorphicFunctions.restrictToHolomorphicRestrictions {U : Opens ℂ} (hs : s ⊆ U) :
     holomorphicFunctions U →ₐ[ℂ] holomorphicRestrictions s :=
   ((ContinuousMap.compRightAlgHom ℂ ℂ (ContinuousMap.inclusion hs)).comp
     (holomorphicFunctions U).val).codRestrict _ (comp_inclusion_mem_holomorphicRestrictions hs)
 
-/-- The continuous map underlying restriction into `O(s)` is precomposition with inclusion.
-This is the same continuous map as in `holomorphicGerms.toContinuousMap_toGerm`.
+/-- The continuous map underlying restriction into $`O(s)` is precomposition with inclusion.
+This is the same continuous map as in {name}`holomorphicGerms.toContinuousMap_toGerm`.
 Use this lemma for bundled maps. The pointwise simp rule normalizes evaluations directly to
-`Set.inclusion`. -/
+{name}`Set.inclusion`. -/
 theorem HolomorphicFunctions.val_restrictToHolomorphicRestrictions {U : Opens ℂ}
     (hs : s ⊆ U) (f : holomorphicFunctions U) :
     (restrictToHolomorphicRestrictions hs f).val =
       (f : C(U, ℂ)).comp (ContinuousMap.inclusion hs) := (rfl)
 
-/-- Evaluation of a restricted holomorphic function uses the original value on `U`. -/
+/-- Evaluation of a restricted holomorphic function uses the original value on {lean}`U`. -/
 @[simp]
 theorem HolomorphicFunctions.restrictToHolomorphicRestrictions_apply {U : Opens ℂ}
     (hs : s ⊆ U) (f : holomorphicFunctions U) (x : s) :
     (restrictToHolomorphicRestrictions hs f).val x = f.val (Set.inclusion hs x) := (rfl)
 
-/-- Restricting from `U` to `V` and then into `O(s)` agrees with direct restriction to `s`. -/
+/-- Restricting from {lean}`U` to {lean}`V` and then into $`O(s)` agrees with direct restriction to
+{lean}`s`. -/
 @[simp]
 theorem HolomorphicFunctions.restrictToHolomorphicRestrictions_comp_restrict {U V : Opens ℂ}
     (hVU : V ≤ U) (hs : s ⊆ V) :
@@ -283,7 +300,7 @@ theorem HolomorphicFunctions.restrictToHolomorphicRestrictions_comp_restrict {U 
   ext f x
   simp only [AlgHom.comp_apply, restrictToHolomorphicRestrictions_apply, restrict_apply]
 
-/-- Restriction into `O(s)` is continuous in the compact-open topologies. -/
+/-- Restriction into $`O(s)` is continuous in the compact-open topologies. -/
 @[fun_prop]
 theorem HolomorphicFunctions.continuous_restrictToHolomorphicRestrictions {U : Opens ℂ}
     (hs : s ⊆ U) : Continuous (restrictToHolomorphicRestrictions hs) := by
@@ -291,7 +308,7 @@ theorem HolomorphicFunctions.continuous_restrictToHolomorphicRestrictions {U : O
   exact ((ContinuousMap.continuous_precomp (ContinuousMap.inclusion hs)).comp
     continuous_subtypeVal).subtype_mk _
 
-/-- On an open set `U`, `O(U)` is the algebra of holomorphic functions on `U`. -/
+/-- On an open set {lean}`U`, $`O(U)` is the algebra of holomorphic functions on {lean}`U`. -/
 @[simp]
 theorem holomorphicRestrictions_coe_opens (U : Opens ℂ) :
     holomorphicRestrictions (U : Set ℂ) = holomorphicFunctions U := by
@@ -300,13 +317,14 @@ theorem holomorphicRestrictions_coe_opens (U : Opens ℂ) :
   exact ⟨fun ⟨f, hf, hfφ⟩ ↦ ⟨f, hf.differentiableOn, hfφ⟩,
     fun ⟨f, hf, hfφ⟩ ↦ ⟨f, hf.analyticOnNhd U.isOpen, hfφ⟩⟩
 
-/-- The restriction of an element of `O(s)` to an open subset `U ⊆ s` is holomorphic on `U`. -/
+/-- The restriction of an element of $`O(s)` to an open subset $`U \subseteq s` is holomorphic on
+{lean}`U`. -/
 theorem comp_inclusion_mem_holomorphicFunctions {φ : C(s, ℂ)}
     (hφ : φ ∈ holomorphicRestrictions s) {U : Opens ℂ} (hU : (U : Set ℂ) ⊆ s) :
     φ.comp (ContinuousMap.inclusion hU) ∈ holomorphicFunctions U :=
   holomorphicRestrictions_coe_opens U ▸ comp_inclusion_mem_holomorphicRestrictions hφ hU
 
-/-- Polynomial functions on `s` lie in `O(s)`. -/
+/-- Polynomial functions on {lean}`s` lie in $`O(s)`. -/
 theorem polynomialFunctions_le_holomorphicRestrictions (s : Set ℂ) :
     polynomialFunctions s ≤ holomorphicRestrictions s := by
   intro φ hφ
@@ -315,14 +333,14 @@ theorem polynomialFunctions_le_holomorphicRestrictions (s : Set ℂ) :
   exact mem_holomorphicRestrictions_iff.mpr
     ⟨fun z ↦ p.eval z, fun z _ ↦ (Polynomial.differentiable p).analyticAt z, fun _ ↦ by simp⟩
 
-/-- On a finite set `s`, including the empty set, `O(s) = C(s, ℂ)`. -/
+/-- On a finite set {lean}`s`, including the empty set, $`O(s) = C(s, \mathbb{C})`. -/
 theorem holomorphicRestrictions_eq_top_of_finite (hs : s.Finite) :
     holomorphicRestrictions s = ⊤ :=
   eq_top_mono (polynomialFunctions_le_holomorphicRestrictions s)
     (polynomialFunctions.eq_top_of_finite hs)
 
-/-- The conjugate coordinate `z ↦ conj z` on a set with nonempty interior does not lie in
-`O(s)`. -/
+/-- The conjugate coordinate {lean}`fun z : ℂ => conj z` on a set with nonempty interior does not
+lie in $`O(s)`. -/
 theorem star_restrict_id_notMem_holomorphicRestrictions (hs : (interior s).Nonempty) :
     star (ContinuousMap.restrict s (ContinuousMap.id ℂ)) ∉ holomorphicRestrictions s := by
   rw [mem_holomorphicRestrictions_iff_exists_open]
@@ -334,7 +352,7 @@ theorem star_restrict_id_notMem_holomorphicRestrictions (hs : (interior s).Nonem
   exact Complex.not_differentiableAt_conj z
     ((hf.differentiableAt (hU.mem_nhds (hsU (interior_subset hz)))).congr_of_eventuallyEq heq)
 
-/-- On a set with nonempty interior, `O(s)` is not open in `C(s, ℂ)`. -/
+/-- On a set with nonempty interior, $`O(s)` is not open in $`C(s, \mathbb{C})`. -/
 theorem not_isOpen_holomorphicRestrictions (hs : (interior s).Nonempty) :
     ¬IsOpen (holomorphicRestrictions s : Set C(s, ℂ)) := by
   intro hopen

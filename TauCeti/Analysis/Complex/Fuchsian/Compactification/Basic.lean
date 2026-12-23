@@ -7,59 +7,69 @@ module
 
 public import TauCeti.Analysis.Complex.Fuchsian.Cusp.Horodisc
 import TauCeti.Analysis.Complex.Fuchsian.Covolume
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compactified quotient of a Fuchsian group: carrier and topology
 
-Let `Γ ≤ PSL(2, ℝ)`. The *compactified quotient* `Subgroup.CompactifiedQuotient Γ` is the
-disjoint union of the coarse orbit space `Γ \ ℍ` and the set `Γ.CuspOrbit` of cusp orbits of `Γ`,
-one point being adjoined for each cusp orbit. It is the explicit inductive type with constructors
-`ofQuotient` and `ofCusp`, canonically equivalent to the corresponding sum type.
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})`. The _compactified quotient_
+{forward_lean}`Subgroup.CompactifiedQuotient Γ` is the disjoint union of the coarse orbit space
+$`\Gamma \backslash \mathbb{H}` and the set $`\operatorname{CuspOrbit}(\Gamma)` of cusp orbits of
+$`\Gamma`, one point being adjoined for each cusp orbit. It is the explicit inductive type with
+constructors {forward (full := Subgroup.CompactifiedQuotient.ofQuotient)}`ofQuotient` and
+{forward (full := Subgroup.CompactifiedQuotient.ofCusp)}`ofCusp`, canonically equivalent to the
+corresponding sum type.
 
-For a discrete `Γ` its topology is the usual one: a set is open when its trace on `Γ \ ℍ` is
-open and, for every cusp orbit it contains, it contains the image of a sufficiently high horodisc
-at some normalized cusp datum representing that orbit, together with the cusp orbit. The basic
-neighbourhoods `cuspNhd D A` of a cusp orbit are exactly these sets, and every cusp datum
-representing the orbit, and every lower bound on the height, gives a neighbourhood basis
-(`Subgroup.CompactifiedQuotient.nhds_basis_cuspNhd`): the topology is independent of the
-choice of representative, scaling, and height. This uses that equivalent cusps have proportional
-heights (`TauCeti.Subgroup.CuspDatum.exists_image_quotientMk_horodisc_eq`). Discreteness is
-needed for the whole space to be open: it guarantees that every cusp orbit is represented by a
-normalized cusp datum (`TauCeti.Subgroup.CuspDatum.cuspOrbit_surjective`), whereas for a
-nondiscrete `Γ` a cusp may have a noncyclic stabilizer and no such datum.
+For a discrete $`\Gamma` its topology is the usual one: a set is open when its trace on
+$`\Gamma \backslash \mathbb{H}` is open and, for every cusp orbit it contains, it contains the image
+of a sufficiently high horodisc at some normalized cusp datum representing that orbit, together with
+the cusp orbit. The basic neighbourhoods
+{forward_lean (ns := Subgroup.CompactifiedQuotient)}`cuspNhd D A` of a cusp orbit are exactly these
+sets, and every cusp datum representing the orbit, and every lower bound on the height, gives a
+neighbourhood basis ({forward}`Subgroup.CompactifiedQuotient.nhds_basis_cuspNhd`): the topology is
+independent of the choice of representative, scaling, and height. This uses that equivalent cusps
+have proportional heights ({name}`TauCeti.Subgroup.CuspDatum.exists_image_quotientMk_horodisc_eq`).
+Discreteness is needed for the whole space to be open: it guarantees that every cusp orbit is
+represented by a normalized cusp datum
+({name (scope := "TauCeti.Analysis.Complex.Fuchsian.Cusp.Datum")}`TauCeti.Subgroup.CuspDatum.cuspOrbit_surjective`),
+whereas for a nondiscrete $`\Gamma` a cusp may have a noncyclic stabilizer and no such datum.
 
-The coarse quotient embeds as an open subset (`isOpenEmbedding_ofQuotient`), whose complement is
-the closed set of cusp orbits, and is dense. Its connectedness therefore extends to the
-compactified quotient. The compactified quotient is Hausdorff and second
-countable: two cusps are separated by high horodiscs
-(`TauCeti.Subgroup.CuspDatum.disjoint_image_quotientMk_horodisc_iff`), and a point of the orbit
-space is separated from a cusp because orbits stay uniformly low near a point
-(`TauCeti.Subgroup.CuspDatum.exists_isOpen_mem_disjoint_image_quotientMk_horodisc`).
-Compactness for a cofinite group (`Subgroup.IsCofinite.compactSpace_compactifiedQuotient`) and
-the complex structure at the cusps are not part of this file.
+The coarse quotient embeds as an open subset
+({forward (full := Subgroup.CompactifiedQuotient.isOpenEmbedding_ofQuotient)}`isOpenEmbedding_ofQuotient`),
+whose complement is the closed set of cusp orbits, and is dense. Its connectedness therefore extends
+to the compactified quotient. The compactified quotient is Hausdorff and second countable: two cusps
+are separated by high horodiscs
+({name}`TauCeti.Subgroup.CuspDatum.disjoint_image_quotientMk_horodisc_iff`), and a point of the
+orbit space is separated from a cusp because orbits stay uniformly low near a point
+({name}`TauCeti.Subgroup.CuspDatum.exists_isOpen_mem_disjoint_image_quotientMk_horodisc`).
+Compactness for a cofinite group
+({name (scope := "TauCeti.Analysis.Complex.Fuchsian.DirichletDomain.Cofinite")}`Subgroup.IsCofinite.compactSpace_compactifiedQuotient`)
+and the complex structure at the cusps are not part of this file.
 
 ## Main declarations
 
-* `Subgroup.CompactifiedQuotient`: the carrier, with its topology for a discrete `Γ`.
-* `Subgroup.CompactifiedQuotient.equivSum`: the identification with the sum type.
-* `Subgroup.CompactifiedQuotient.cuspNhd`: the basic neighbourhoods of a cusp orbit.
-* `Subgroup.CompactifiedQuotient.nhds_basis_cuspNhd`: they form a neighbourhood basis, for
+* {forward}`Subgroup.CompactifiedQuotient`: the carrier, with its topology for a discrete $`\Gamma`.
+* {forward}`Subgroup.CompactifiedQuotient.equivSum`: the identification with the sum type.
+* {forward}`Subgroup.CompactifiedQuotient.cuspNhd`: the basic neighbourhoods of a cusp orbit.
+* {forward}`Subgroup.CompactifiedQuotient.nhds_basis_cuspNhd`: they form a neighbourhood basis, for
   every cusp datum representing the orbit and every lower bound on the height.
-* `Subgroup.CompactifiedQuotient.isOpenEmbedding_ofQuotient` and
-  `Subgroup.CompactifiedQuotient.dense_range_ofQuotient`: the coarse quotient is an open dense
-  subspace.
-* `Subgroup.CompactifiedQuotient.instConnectedSpace`,
-  `Subgroup.CompactifiedQuotient.instT2Space` and
-  `Subgroup.CompactifiedQuotient.instSecondCountableTopology`: the compactified quotient is
+* {forward}`Subgroup.CompactifiedQuotient.isOpenEmbedding_ofQuotient` and
+  {forward}`Subgroup.CompactifiedQuotient.dense_range_ofQuotient`: the coarse quotient is an open
+  dense subspace.
+* {forward}`Subgroup.CompactifiedQuotient.instConnectedSpace`,
+  {forward}`Subgroup.CompactifiedQuotient.instT2Space` and
+  {forward}`Subgroup.CompactifiedQuotient.instSecondCountableTopology`: the compactified quotient is
   connected, Hausdorff and second countable.
 
 ## References
 
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago
   Press, 1992, Chapter 4.
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, §§2.4–2.5.
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81,
   Springer, 1981, §§18–19.
 -/
 
@@ -71,10 +81,10 @@ open scoped MatrixGroups Pointwise
 
 namespace Subgroup
 
-/-- The compactified quotient of `Γ ≤ PSL(2, ℝ)`: the coarse orbit space `Γ \ ℍ` with one point
-adjoined for each cusp orbit of `Γ`. -/
+/-- The compactified quotient of $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})`: the coarse orbit
+space $`\Gamma \backslash \mathbb{H}` with one point adjoined for each cusp orbit of {lean}`Γ`. -/
 inductive CompactifiedQuotient (Γ : Subgroup PSL(2, ℝ)) where
-  /-- A point of the coarse orbit space `Γ \ ℍ`. -/
+  /-- A point of the coarse orbit space $`\Gamma \backslash \mathbb{H}`. -/
   | ofQuotient (point : orbitRel.Quotient Γ ℍ)
   /-- The point adjoined for a cusp orbit. -/
   | ofCusp (cusp : Γ.CuspOrbit)
@@ -113,11 +123,11 @@ theorem equivSum_symm_inr (C : Γ.CuspOrbit) : (equivSum Γ).symm (Sum.inr C) = 
   (rfl)
 
 /-- Injectivity of the coarse-quotient inclusion, in the form consumed by the open-embedding API
-(compare `Sum.inl_injective`). -/
+(compare {name}`Sum.inl_injective`). -/
 theorem ofQuotient_injective : Function.Injective (ofQuotient (Γ := Γ)) :=
   fun _ _ h ↦ ofQuotient.inj h
 
-/-- The pullback of a function on the compactified quotient is invariant under `Γ`. -/
+/-- The pullback of a function on the compactified quotient is invariant under {lean}`Γ`. -/
 theorem apply_smul_of_forall_eq {α : Type*} {F : Γ.CompactifiedQuotient → α} {f : ℍ → α}
     (hF : ∀ z, F (ofQuotient (Quotient.mk _ z)) = f z) (g : Γ) (z : ℍ) : f (g • z) = f z := by
   rw [← hF, ← hF]
@@ -140,8 +150,8 @@ theorem compl_range_ofQuotient : (range (ofQuotient (Γ := Γ)))ᶜ = range ofCu
 
 /-! ### Cusp neighbourhoods -/
 
-/-- The basic neighbourhood of the cusp orbit of the cusp datum `D` at height `A`: the cusp orbit
-together with the image of the horodisc of height `A` at `D`. -/
+/-- The basic neighbourhood of the cusp orbit of the cusp datum {lean}`D` at height {lean}`A`: the
+cusp orbit together with the image of the horodisc of height {lean}`A` at {lean}`D`. -/
 noncomputable def cuspNhd (D : Γ.CuspDatum) (A : ℝ) : Set Γ.CompactifiedQuotient :=
   insert (ofCusp D.cuspOrbit) (ofQuotient '' (Quotient.mk (orbitRel Γ ℍ) '' horodisc D A))
 
@@ -169,7 +179,7 @@ theorem preimage_ofQuotient_cuspNhd :
 theorem cuspNhd_antitone : Antitone (cuspNhd D) := fun _ _ h ↦
   insert_subset_insert (image_mono (image_mono (horodisc_antitone D h)))
 
-/-- **Independence of the cusp datum.** Two cusp data representing the same cusp orbit have the
+/-- *Independence of the cusp datum.* Two cusp data representing the same cusp orbit have the
 same cusp neighbourhoods, up to rescaling the height by a fixed positive factor. -/
 theorem exists_cuspNhd_eq {D' : Γ.CuspDatum} (h : D'.cuspOrbit = D.cuspOrbit) :
     ∃ a : ℝ, 0 < a ∧ ∀ A : ℝ, cuspNhd D' (a * A) = cuspNhd D A := by
@@ -243,7 +253,7 @@ theorem isOpenMap_ofQuotient : IsOpenMap (ofQuotient (Γ := Γ)) := fun V hV ↦
     obtain ⟨p, -, hp⟩ := hC
     cases hp⟩
 
-/-- **The coarse orbit space is an open subspace of the compactified quotient.** -/
+/-- *The coarse orbit space is an open subspace of the compactified quotient.* -/
 theorem isOpenEmbedding_ofQuotient : IsOpenEmbedding (ofQuotient (Γ := Γ)) :=
   .of_continuous_injective_isOpenMap continuous_ofQuotient ofQuotient_injective
     isOpenMap_ofQuotient
@@ -268,9 +278,9 @@ theorem isOpen_cuspNhd : IsOpen (cuspNhd D A) := by
 theorem cuspNhd_mem_nhds : cuspNhd D A ∈ 𝓝 (ofCusp D.cuspOrbit) :=
   (isOpen_cuspNhd D A).mem_nhds (ofCusp_mem_cuspNhd D A)
 
-/-- **The cusp neighbourhoods form a neighbourhood basis of the cusp orbit**, for every cusp datum
-representing that orbit and every lower bound `A₀` on the height. In particular the topology at a
-cusp is independent of the choice of representative, scaling, and height. -/
+/-- *The cusp neighbourhoods form a neighbourhood basis of the cusp orbit*, for every cusp datum
+representing that orbit and every lower bound {lean}`A₀` on the height. In particular the topology
+at a cusp is independent of the choice of representative, scaling, and height. -/
 theorem nhds_basis_cuspNhd (A₀ : ℝ) :
     (𝓝 (ofCusp D.cuspOrbit)).HasBasis (fun A : ℝ ↦ A₀ ≤ A) (cuspNhd D) := by
   refine hasBasis_iff.mpr fun U ↦ ⟨fun hU ↦ ?_, fun ⟨A, _, hA⟩ ↦
@@ -297,7 +307,7 @@ theorem tendsto_ofQuotient_quotientMk_nhds_ofCusp :
 
 /-! ### Density, separation and countability -/
 
-/-- **The coarse orbit space is dense in the compactified quotient.** -/
+/-- *The coarse orbit space is dense in the compactified quotient.* -/
 theorem dense_range_ofQuotient : Dense (range (ofQuotient (Γ := Γ))) := by
   refine dense_iff_inter_open.mpr fun U hU ⟨x, hx⟩ ↦ ?_
   cases x with
@@ -312,7 +322,8 @@ of the connected upper half-plane. -/
 instance instPreconnectedSpace : PreconnectedSpace Γ.CompactifiedQuotient :=
   DenseRange.preconnectedSpace dense_range_ofQuotient continuous_ofQuotient
 
-/-- The compactified quotient is connected: it is preconnected and contains the orbit of `I`. -/
+/-- The compactified quotient is connected: it is preconnected and contains the orbit of {name}`I`.
+-/
 instance instConnectedSpace : ConnectedSpace Γ.CompactifiedQuotient where
   toNonempty := ⟨ofQuotient (Quotient.mk _ I)⟩
 
@@ -331,7 +342,7 @@ private theorem exists_isOpen_disjoint_ofQuotient_ofCusp (p : orbitRel.Quotient 
   rw [ofQuotient_mem_cuspNhd_iff] at hq'
   exact disjoint_left.mp hA hq hq'
 
-/-- **The compactified quotient is Hausdorff.** -/
+/-- *The compactified quotient is Hausdorff.* -/
 instance instT2Space : T2Space Γ.CompactifiedQuotient where
   t2 x y hxy := by
     cases x with
@@ -368,7 +379,7 @@ theorem isEmpty_cuspOrbit_of_compactSpace [CompactSpace (orbitRel.Quotient Γ �
     exact dense_range_ofQuotient.closure_eq
   exact range_eq_univ.mp hrange
 
-/-- **The compactified quotient is second countable**: the coarse orbit space is second
+/-- *The compactified quotient is second countable*: the coarse orbit space is second
 countable, there are countably many cusp orbits, and each has the countable neighbourhood basis of
 cusp neighbourhoods at integer heights. -/
 instance instSecondCountableTopology : SecondCountableTopology Γ.CompactifiedQuotient := by

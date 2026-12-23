@@ -6,40 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Complex.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real polynomials without roots on the imaginary axis
 
-A real polynomial without complex roots on the imaginary axis splits as a product `p = pₛ * pᵤ`
-of two coprime real polynomials, where every complex root of `pₛ` lies in the open left
-half-plane and every complex root of `pᵤ` in the open right half-plane
-(`Polynomial.exists_isCoprime_mul_eq_of_re_ne_zero`).
+A real polynomial without complex roots on the imaginary axis splits as a product
+$`p = p_s \cdot p_u` of two coprime real polynomials, where every complex root of $`p_s` lies in the
+open left half-plane and every complex root of $`p_u` in the open right half-plane
+({forward}`Polynomial.exists_isCoprime_mul_eq_of_re_ne_zero`).
 
-This is the algebraic half of the stable/unstable splitting of a hyperbolic linear operator `A`:
-applied to an annihilating polynomial of `A`, such as its characteristic polynomial, it decomposes
-the space into the kernels of `pₛ(A)` and `pᵤ(A)`, on which the flow of `A` contracts in forward
-and in backward time respectively.
+This is the algebraic half of the stable/unstable splitting of a hyperbolic linear operator $`A`:
+applied to an annihilating polynomial of $`A`, such as its characteristic polynomial, it decomposes
+the space into the kernels of $`p_s(A)` and $`p_u(A)`, on which the flow of $`A` contracts in
+forward and in backward time respectively.
 
-The factors are the products of the irreducible factors of `p` whose roots lie in either
+The factors are the products of the irreducible factors of $`p` whose roots lie in either
 half-plane. This is well defined because all complex roots of an irreducible real polynomial have
-the same real part (`Irreducible.re_eq_of_aeval_eq_zero`): such a polynomial is either linear,
-with a single real root, or quadratic, with a pair of complex conjugate roots.
+the same real part ({forward}`Irreducible.re_eq_of_aeval_eq_zero`): such a polynomial is either
+linear, with a single real root, or quadratic, with a pair of complex conjugate roots.
 
 ## Main results
 
-* `Irreducible.re_eq_of_aeval_eq_zero`: the complex roots of an irreducible real polynomial have
-  equal real parts.
-* `Polynomial.exists_isCoprime_mul_eq_of_re_ne_zero`: the factorization of a real polynomial
-  without roots on the imaginary axis into a left half-plane and a right half-plane factor.
-* `Polynomial.exists_pos_forall_re_lt_neg_of_re_lt_zero`: the roots of a complex polynomial in
-  the open left half-plane stay a positive distance away from the imaginary axis.
+* {forward}`Irreducible.re_eq_of_aeval_eq_zero`: the complex roots of an irreducible real polynomial
+  have equal real parts.
+* {forward}`Polynomial.exists_isCoprime_mul_eq_of_re_ne_zero`: the factorization of a real
+  polynomial without roots on the imaginary axis into a left half-plane and a right half-plane
+  factor.
+* {forward}`Polynomial.exists_pos_forall_re_lt_neg_of_re_lt_zero`: the roots of a complex polynomial
+  in the open left half-plane stay a positive distance away from the imaginary axis.
 -/
 
 public section
 
 open Polynomial
 
-/-- **The complex roots of an irreducible real polynomial have the same real part.** Such a
+/-- *The complex roots of an irreducible real polynomial have the same real part.* Such a
 polynomial is linear with a single real root, or quadratic with a pair of complex conjugate
 roots. -/
 theorem Irreducible.re_eq_of_aeval_eq_zero {p : ℝ[X]} (hp : Irreducible p) {z w : ℂ}
@@ -76,8 +80,8 @@ theorem Irreducible.re_eq_of_aeval_eq_zero {p : ℝ[X]} (hp : Irreducible p) {z 
 
 namespace Polynomial
 
-/-- **A uniform margin from the imaginary axis.** If every root of a complex polynomial `q` lies
-in the open left half-plane, then all of them lie to the left of `-β` for some `β > 0`. -/
+/-- *A uniform margin from the imaginary axis.* If every root of a complex polynomial {lean}`q` lies
+in the open left half-plane, then all of them lie to the left of $`-\beta` for some $`\beta > 0`. -/
 theorem exists_pos_forall_re_lt_neg_of_re_lt_zero {q : ℂ[X]}
     (hq : ∀ z : ℂ, q.eval z = 0 → z.re < 0) :
     ∃ β : ℝ, 0 < β ∧ ∀ z : ℂ, q.eval z = 0 → z.re < -β := by
@@ -92,10 +96,10 @@ theorem exists_pos_forall_re_lt_neg_of_re_lt_zero {q : ℂ[X]}
     refine ⟨-z₀.re / 2, by linarith [hq z₀ hz₀q], fun z hz ↦ ?_⟩
     linarith [hq z₀ hz₀q, hmax z (by simp [hq0, hz])]
 
-/-- **Stable–unstable factorization of a real polynomial.** A real polynomial `p` without complex
-roots on the imaginary axis is the product `pₛ * pᵤ` of two coprime real polynomials, where every
-complex root of `pₛ` has negative real part and every complex root of `pᵤ` has positive real
-part. -/
+/-- *Stable–unstable factorization of a real polynomial.* A real polynomial {lean}`p` without
+complex roots on the imaginary axis is the product $`p_s \cdot p_u` of two coprime real polynomials,
+where every complex root of $`p_s` has negative real part and every complex root of $`p_u` has
+positive real part. -/
 theorem exists_isCoprime_mul_eq_of_re_ne_zero (p : ℝ[X])
     (hp : ∀ z : ℂ, aeval z p = 0 → z.re ≠ 0) :
     ∃ ps pu : ℝ[X], IsCoprime ps pu ∧ ps * pu = p ∧ (∀ z : ℂ, aeval z ps = 0 → z.re < 0) ∧

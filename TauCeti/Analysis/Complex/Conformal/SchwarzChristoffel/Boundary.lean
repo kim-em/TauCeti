@@ -9,48 +9,51 @@ public import Mathlib.Topology.ExtendFrom
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Edge
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Vertex
 import TauCeti.Algebra.BigOperators.Finset.Filter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary values of the Schwarz--Christoffel map
 
 The Schwarz--Christoffel primitive has two kinds of boundary point on the real axis.  Away from
 the prevertices it continues holomorphically across a neighbourhood, while at a prevertex it still
-has a finite limit when the total exponent there is greater than `-1`.  This file packages both
+has a finite limit when the total exponent there is greater than $`-1`.  This file packages both
 cases in a single boundary map.
 
-The canonical value `schwarzChristoffelBoundary a e z₀ x` is Mathlib's `extendFrom` extension of
-the primitive from the upper half-plane.  That extension is a genuine limit of the primitive
-wherever such a limit exists, which is the case whenever the total exponent at `x` is greater
-than `-1`; this includes every point which is not a prevertex.  On a prevertex whose total
-exponent is greater than `-1` it agrees with `schwarzChristoffelVertex`, and on an interval free
-of nonzero prevertices it is continuous,
-injective, and has the explicit straight-edge increment formula from the boundary continuation.
-Thus the boundary map is the common object in which the vertices and the open edges of the
-eventual polygon meet.
+The canonical value $`\operatorname{schwarzChristoffelBoundary}(a, e, z_0, x)` is Mathlib's
+{name}`extendFrom` extension of the primitive from the upper half-plane. That extension is a genuine
+limit of the primitive wherever such a limit exists, which is the case whenever the total exponent
+at $`x` is greater than $`-1`; this includes every point which is not a prevertex. On a prevertex
+whose total exponent is greater than $`-1` it agrees with {name}`TauCeti.schwarzChristoffelVertex`,
+and on an interval free of nonzero prevertices it is continuous, injective, and has the explicit
+straight-edge increment formula from the boundary continuation. Thus the boundary map is the common
+object in which the vertices and the open edges of the eventual polygon meet.
 
 ## Main definitions
 
-* `TauCeti.schwarzChristoffelBoundary` -- the boundary value of the Schwarz--Christoffel
+* {forward}`TauCeti.schwarzChristoffelBoundary` -- the boundary value of the Schwarz--Christoffel
   primitive at a real point.
 
 ## Main results
 
-* `TauCeti.tendsto_schwarzChristoffelPrimitive_boundary` -- the primitive tends to the boundary
-  value wherever the total exponent is greater than `-1`.
-* `TauCeti.schwarzChristoffelBoundary_apply_prevertex` -- at a prevertex whose total exponent is
-  greater than `-1`, the boundary value is the previously constructed Schwarz--Christoffel
-  vertex.
-* `TauCeti.schwarzChristoffelBoundary_change_base` -- changing the normalization point of the
-  primitive subtracts a constant from the boundary map.
-* `TauCeti.schwarzChristoffelBoundary_sub_eq` -- an increment of the boundary map along an open
-  edge is a real integral times the fixed edge direction.
-* `TauCeti.schwarzChristoffelBoundary_injOn` and
-  `TauCeti.collinear_schwarzChristoffelBoundary_image` -- an open edge is embedded in a line.
+* {forward}`TauCeti.tendsto_schwarzChristoffelPrimitive_boundary` -- the primitive tends to the
+  boundary value wherever the total exponent is greater than $`-1`.
+* {forward}`TauCeti.schwarzChristoffelBoundary_apply_prevertex` -- at a prevertex whose total
+  exponent is greater than $`-1`, the boundary value is the previously constructed
+  Schwarz--Christoffel vertex.
+* {forward}`TauCeti.schwarzChristoffelBoundary_change_base` -- changing the normalization point of
+  the primitive subtracts a constant from the boundary map.
+* {forward}`TauCeti.schwarzChristoffelBoundary_sub_eq` -- an increment of the boundary map along an
+  open edge is a real integral times the fixed edge direction.
+* {forward}`TauCeti.schwarzChristoffelBoundary_injOn` and
+  {forward}`TauCeti.collinear_schwarzChristoffelBoundary_image` -- an open edge is embedded in a
+  line.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -70,11 +73,11 @@ theorem sum_filter_eq_zero_of_mem_Ioo (a e : ι → ℝ) {p q x : ℝ}
     ∑ i with a i = x, e i = 0 := by
   exact Finset.sum_filter_eq_zero_of_ne fun i _ he hax ↦ ha i he (hax ▸ hx)
 
-/-- The **boundary value of the Schwarz--Christoffel map** at a real point: the value at that
-point of Mathlib's `extendFrom` extension of the normalized primitive from the upper half-plane.
-The extension is total, so this is a limit of the primitive only where such a limit exists; that
-happens whenever the total exponent at the point is greater than `-1`, by
-`tendsto_schwarzChristoffelPrimitive_boundary`, and the value is unspecified elsewhere. -/
+/-- The *boundary value of the Schwarz--Christoffel map* at a real point: the value at that point of
+Mathlib's {name}`extendFrom` extension of the normalized primitive from the upper half-plane. The
+extension is total, so this is a limit of the primitive only where such a limit exists; that happens
+whenever the total exponent at the point is greater than $`-1`, by
+{forward}`tendsto_schwarzChristoffelPrimitive_boundary`, and the value is unspecified elsewhere. -/
 def schwarzChristoffelBoundary (a e : ι → ℝ) (z₀ : UpperHalfPlane) (x : ℝ) : ℂ :=
   extendFrom upperHalfPlaneSet (schwarzChristoffelPrimitive a e z₀) (x : ℂ)
 
@@ -87,7 +90,7 @@ theorem schwarzChristoffelBoundary_eq_of_tendsto (a e : ι → ℝ) (z₀ : Uppe
   rw [schwarzChristoffelBoundary]
   exact extendFrom_eq (by rw [Complex.closure_setOfPred_lt_im]; simp) h
 
-/-- At a prevertex whose total exponent is greater than `-1`, the canonical
+/-- At a prevertex whose total exponent is greater than $`-1`, the canonical
 Schwarz--Christoffel boundary value is the Schwarz--Christoffel vertex. -/
 @[simp]
 theorem schwarzChristoffelBoundary_apply_prevertex (a e : ι → ℝ) (z₀ : UpperHalfPlane)
@@ -120,7 +123,7 @@ private theorem exists_tendsto_schwarzChristoffelPrimitive_boundary (a e : ι �
     exact ⟨L x, hL x hxIoo⟩
 
 /-- The Schwarz--Christoffel primitive tends to its canonical boundary value at every real point
-where the total exponent is greater than `-1`.  At a prevertex this is the integrable-singularity
+where the total exponent is greater than $`-1`.  At a prevertex this is the integrable-singularity
 estimate; away from all prevertices the integrand continues holomorphically across a real
 neighbourhood. -/
 theorem tendsto_schwarzChristoffelPrimitive_boundary (a e : ι → ℝ)
@@ -130,8 +133,10 @@ theorem tendsto_schwarzChristoffelPrimitive_boundary (a e : ι → ℝ)
   rw [schwarzChristoffelBoundary]
   exact tendsto_extendFrom (exists_tendsto_schwarzChristoffelPrimitive_boundary a e z₀ x he)
 
-/-- On the part of the circle of radius `R` in the closed upper half-plane, the primitive extends
-continuously, provided every finite prevertex lies strictly inside the circle (`|a i| < R`). -/
+/-- On the part of the circle of radius {lean}`R` in the closed upper half-plane, the primitive
+extends continuously, provided every finite prevertex lies strictly inside the circle
+({lean}`∀ i, |a i| < R`).
+-/
 theorem continuousOn_extendFrom_schwarzChristoffelPrimitive_sphere
     (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     {R : ℝ} (haR : ∀ i, |a i| < R) :
@@ -169,9 +174,9 @@ theorem continuousOn_extendFrom_schwarzChristoffelPrimitive_sphere
         tendsto_schwarzChristoffelPrimitive_boundary a e z₀ z.re (by rw [hlocal]; norm_num)⟩
 
 /-- Changing the base point of the normalized primitive subtracts, from the canonical
-Schwarz--Christoffel boundary map, the value of the primitive at the old base point.  This is the
-boundary counterpart of `schwarzChristoffelPrimitive_change_base`, and holds wherever the total
-exponent is greater than `-1`. -/
+Schwarz--Christoffel boundary map, the value of the primitive at the old base point. This is the
+boundary counterpart of {name}`schwarzChristoffelPrimitive_change_base`, and holds wherever the
+total exponent is greater than $`-1`. -/
 theorem schwarzChristoffelBoundary_change_base (a e : ι → ℝ) (b c : UpperHalfPlane) (x : ℝ)
     (he : -1 < ∑ i with a i = x, e i) :
     schwarzChristoffelBoundary a e b x =
@@ -182,7 +187,7 @@ theorem schwarzChristoffelBoundary_change_base (a e : ι → ℝ) (b c : UpperHa
   exact (schwarzChristoffelPrimitive_change_base a e b c hz).symm
 
 /-- The canonical Schwarz--Christoffel boundary map is continuous on any set of real points at
-which the total exponent is greater than `-1`.  This simultaneously gives continuity along open
+which the total exponent is greater than $`-1`.  This simultaneously gives continuity along open
 edges and attachment of those edges to every integrable prevertex. -/
 theorem continuousOn_schwarzChristoffelBoundary_of_exponent_sum_gt_neg_one (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) {s : Set ℝ} (he : ∀ x ∈ s, -1 < ∑ i with a i = x, e i) :
@@ -208,10 +213,10 @@ theorem continuousOn_schwarzChristoffelBoundary (a e : ι → ℝ) (z₀ : Upper
   refine hLcont.congr fun x hx => ?_
   exact schwarzChristoffelBoundary_eq_of_tendsto a e z₀ x (hL x hx)
 
-/-- Along a real interval free of prevertices with nonzero exponent, the increment of the
-canonical Schwarz--Christoffel boundary map between two points is the real integral of
-`∏ i, |t - a i| ^ e i` between them, times the fixed unimodular direction with argument
-`schwarzChristoffelEdgeAngle a e p`. -/
+/-- Along a real interval free of prevertices with nonzero exponent, the increment of the canonical
+Schwarz--Christoffel boundary map between two points is the real integral of
+{lean}`fun t : ℝ => ∏ i, |t - a i| ^ e i` between them, times the fixed unimodular direction with
+argument {lean}`schwarzChristoffelEdgeAngle a e p`. -/
 theorem schwarzChristoffelBoundary_sub_eq (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     {p q : ℝ} (ha : ∀ i, e i ≠ 0 → a i ∉ Ioo p q) {x y : ℝ}
     (hx : x ∈ Ioo p q) (hy : y ∈ Ioo p q) :
@@ -283,10 +288,10 @@ theorem collinear_schwarzChristoffelBoundary_image (a e : ι → ℝ)
   · rintro ⟨x, hx, rfl⟩
     exact ⟨x, hx, schwarzChristoffelBoundary_eq_of_tendsto a e z₀ x (hL x hx)⟩
 
-/-- Between two real endpoints whose total exponents are greater than `-1`, with no prevertex of
+/-- Between two real endpoints whose total exponents are greater than $`-1`, with no prevertex of
 nonzero exponent strictly between them, the canonical Schwarz--Christoffel boundary map is
 continuous on the closed interval.  When the endpoints are prevertices, this says that the open
-straight edge supplied by `schwarzChristoffelBoundary_sub_eq` attaches continuously to its two
+straight edge supplied by {name}`schwarzChristoffelBoundary_sub_eq` attaches continuously to its two
 vertices. -/
 theorem continuousOn_schwarzChristoffelBoundary_Icc (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) {p q : ℝ} (ha : ∀ i, e i ≠ 0 → a i ∉ Ioo p q)

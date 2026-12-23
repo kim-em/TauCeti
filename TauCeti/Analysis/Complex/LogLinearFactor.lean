@@ -7,31 +7,37 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 public import TauCeti.Topology.FilledHull
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic logarithms of linear factors near a closed set
 
 This file builds holomorphic logarithms of linear factors and of their quotients on an open
-neighbourhood of a closed set `K ⊆ ℂ`, depending on where their roots lie in `Kᶜ`.
+neighbourhood of a closed set $`K \subseteq \mathbb{C}`, depending on where their roots lie in
+$`K^c`.
 
 ## Main results
 
-* `TauCeti.exists_eqOn_sub_mul_exp_of_mem_connectedComponentIn`: if `a` and `b` lie in one
-  connected component of the complement of a closed set `K`, then `(z - b) / (z - a)` has a
-  holomorphic logarithm on an open neighbourhood of `K`.
-* `TauCeti.exists_eqOn_sub_exp_of_notMem_filledHull`: if `b` lies in an unbounded component of
-  the complement of a compact set `K`, then `z - b` has a holomorphic logarithm near `K`.
+* {forward}`TauCeti.exists_eqOn_sub_mul_exp_of_mem_connectedComponentIn`: if $`a` and $`b` lie in
+  one connected component of the complement of a closed set $`K`, then $`(z - b) / (z - a)` has a
+  holomorphic logarithm on an open neighbourhood of $`K`.
+* {forward}`TauCeti.exists_eqOn_sub_exp_of_notMem_filledHull`: if $`b` lies in an unbounded
+  component of the complement of a compact set $`K`, then $`z - b` has a holomorphic logarithm near
+  $`K`.
 
 ## Implementation notes
 
 The logarithms are built along a chain of small discs in the complementary component: if
-`‖a - a'‖ < ‖z - a'‖` then `(z - a) / (z - a')` lies in the disc of radius one about `1`, where the
-principal logarithm is holomorphic. These are holomorphic counterparts of the continuous logarithm
-`TauCeti.hasContinuousLogOn_sub_div_sub`.
+$`\|a - a'\| < \|z - a'\|` then $`(z - a) / (z - a')` lies in the disc of radius one about $`1`,
+where the principal logarithm is holomorphic. These are holomorphic counterparts of the continuous
+logarithm
+{name (scope := "TauCeti.Analysis.Complex.ContinuousLog.Basic")}`TauCeti.hasContinuousLogOn_sub_div_sub`.
 
 ## References
 
-* A. Rainer, *Advanced Complex Analysis*, lecture notes, Lemma 15.1.
+* A. Rainer, _Advanced Complex Analysis_, lecture notes, Lemma 15.1.
 -/
 
 public section
@@ -42,8 +48,9 @@ namespace TauCeti
 
 variable {K : Set ℂ}
 
-/-- One link of a disc chain: off the closed disc of radius `‖a - a'‖` about `a'`, the quotient
-`(z - a) / (z - a')` lies in the disc of radius one about `1`, so it has a principal logarithm. -/
+/-- One link of a disc chain: off the closed disc of radius $`\|a - a'\|` about {lean}`a'`, the
+quotient $`(z - a) / (z - a')` lies in the disc of radius one about $`1`, so it has a principal
+logarithm. -/
 private theorem exists_eqOn_sub_mul_exp_of_norm_sub_lt (a a' : ℂ) :
     ∃ ℓ : ℂ → ℂ, DifferentiableOn ℂ ℓ {z | ‖a - a'‖ < ‖z - a'‖} ∧
       EqOn (fun z ↦ z - a) (fun z ↦ (z - a') * exp (ℓ z)) {z | ‖a - a'‖ < ‖z - a'‖} := by
@@ -61,10 +68,11 @@ private theorem exists_eqOn_sub_mul_exp_of_norm_sub_lt (a a' : ℂ) :
     field_simp
     ring
 
-/-- **Logarithms of quotients of linear factors.** If `b` lies in the connected component of `a`
-in the complement of a closed set `K ⊆ ℂ`, then `z - b = (z - a) * exp (ℓ z)` on an open
-neighbourhood of `K`, for some `ℓ` holomorphic there. That is, `(z - b) / (z - a)` has a
-holomorphic logarithm near `K`. -/
+/-- *Logarithms of quotients of linear factors.* If {lean}`b` lies in the connected component of
+{lean}`a` in the complement of a closed set $`K \subseteq \mathbb{C}`, then
+$`z - b = (z - a) \cdot \exp(\mathcal{l}(z))` on an open neighbourhood of {lean}`K`, for some
+$`\mathcal{l}` holomorphic there. That is, $`(z - b) / (z - a)` has a holomorphic logarithm near
+{lean}`K`. -/
 theorem exists_eqOn_sub_mul_exp_of_mem_connectedComponentIn (hK : IsClosed K) {a b : ℂ}
     (hb : b ∈ connectedComponentIn Kᶜ a) :
     ∃ W : Set ℂ, IsOpen W ∧ K ⊆ W ∧ ∃ ℓ : ℂ → ℂ, DifferentiableOn ℂ ℓ W ∧
@@ -99,9 +107,10 @@ theorem exists_eqOn_sub_mul_exp_of_mem_connectedComponentIn (hK : IsClosed K) {a
     rw [e₂, e₁, exp_add]
     ring
 
-/-- **Logarithms of linear factors with root in the unbounded component.** If `b` lies outside
-the filled hull of a compact set `K ⊆ ℂ`, i.e. in an unbounded component of `Kᶜ`, then
-`z - b = exp (ℓ z)` on an open neighbourhood of `K`, for some `ℓ` holomorphic there. -/
+/-- *Logarithms of linear factors with root in the unbounded component.* If {lean}`b` lies outside
+the filled hull of a compact set $`K \subseteq \mathbb{C}`, i.e. in an unbounded component of
+$`K^c`, then $`z - b = \exp(\mathcal{l}(z))` on an open neighbourhood of {lean}`K`, for some
+$`\mathcal{l}` holomorphic there. -/
 theorem exists_eqOn_sub_exp_of_notMem_filledHull (hK : IsCompact K) {b : ℂ}
     (hb : b ∉ filledHull K) :
     ∃ W : Set ℂ, IsOpen W ∧ K ⊆ W ∧ ∃ ℓ : ℂ → ℂ, DifferentiableOn ℂ ℓ W ∧

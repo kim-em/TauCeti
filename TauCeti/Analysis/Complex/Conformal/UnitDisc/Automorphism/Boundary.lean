@@ -10,56 +10,63 @@ public import TauCeti.Analysis.Complex.Conformal.UnitDisc.Automorphism.Parametri
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.Complex.Conformal.BlaschkeProduct
 import TauCeti.Analysis.Complex.Circle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary values of disc automorphisms and the stability of marked discs
 
-A holomorphic automorphism `z ↦ u (z - a) / (1 - conj a z)` of the unit disc `𝔻` extends
-continuously to the unit circle, where the same formula is a permutation of `S¹`. This file makes
-the automorphism group `Aut(𝔻)` (`TauCeti.unitDiscAut`) act on `Circle` by these boundary values.
-The action is characterized by continuity at the boundary: `e • ζ` is the limit of `e • z` as
-`z ∈ 𝔻` tends to `ζ` (`TauCeti.tendsto_unitDiscAut_smul_comap_nhds_iff`).
+A holomorphic automorphism $`z \mapsto u(z - a) / (1 - \operatorname{conj}(a) z)` of the unit disc
+$`\mathbb{D}` extends continuously to the unit circle, where the same formula is a permutation of
+$`S^1`. This file makes the automorphism group $`\operatorname{Aut}(\mathbb{D})`
+({name}`TauCeti.unitDiscAut`) act on {name}`Circle` by these boundary values. The action is
+characterized by continuity at the boundary: $`e \cdot \zeta` is the limit of $`e \cdot z` as
+$`z \in \mathbb{D}` tends to $`\zeta` ({forward}`TauCeti.tendsto_unitDiscAut_smul_comap_nhds_iff`).
 
-A disc with interior marks `P ⊆ 𝔻` and boundary marks `B ⊆ S¹` has as automorphisms the elements
-of `Aut(𝔻)` fixing every mark, the subgroup `fixingSubgroup unitDiscAut P ⊓ fixingSubgroup
-unitDiscAut B`. The marked disc is *stable*, that is, it has only finitely many automorphisms,
-exactly when `|B| + 2 |P| ≥ 3`, and then its only automorphism is the identity. This is the
-stability condition for a disc component of a bordered nodal curve with `|B|` boundary and `|P|`
-interior special points. It matches the criterion for the sphere
-(`Diffeomorph.finite_fixingSubgroup_iff_two_lt_encard`): the double of the disc along its boundary
-is a sphere with `|B| + 2 |P|` marks.
+A disc with interior marks $`P \subseteq \mathbb{D}` and boundary marks $`B \subseteq S^1` has as
+automorphisms the elements of $`\operatorname{Aut}(\mathbb{D})` fixing every mark, the subgroup
+$`\operatorname{fixingSubgroup}(\operatorname{unitDiscAut}, P) \sqcap \operatorname{fixingSubgroup}(\operatorname{unitDiscAut}, B)`.
+The marked disc is _stable_, that is, it has only finitely many automorphisms, exactly when
+$`|B| + 2 |P| \ge 3`, and then its only automorphism is the identity. This is the stability
+condition for a disc component of a bordered nodal curve with $`|B|` boundary and $`|P|` interior
+special points. It matches the criterion for the sphere
+({name (scope := "TauCeti.Geometry.Manifold.Instances.OnePoint.Automorphism")}`Diffeomorph.finite_fixingSubgroup_iff_two_lt_encard`):
+the double of the disc along its boundary is a sphere with $`|B| + 2 |P|` marks.
 
 In the unstable cases there are infinitely many automorphisms: the rotations about the mark when
 there is one interior mark, and a one-parameter family of hyperbolic automorphisms fixing two
 boundary points when there are at most two boundary marks. For two boundary marks, sent to the two
-ends of the strip `ℝ × (0, 1)`, these are the real translations of the strip
-(`TauCeti.exists_eqOn_add_of_bijOn_strip`).
+ends of the strip $`\mathbb{R} \times (0, 1)`, these are the real translations of the strip
+({name (scope := "TauCeti.Analysis.Complex.Conformal.Strip.Automorphism")}`TauCeti.exists_eqOn_add_of_bijOn_strip`).
 
 ## Main results
 
-* `TauCeti.unitDiscStandardAutomorphismBoundary`: the boundary value `u (ζ - a) / (1 - conj a ζ)`
-  of a standard automorphism at a point `ζ` of the unit circle.
-* `Complex.UnitDisc.norm_sub_unitDiscStandardAutomorphismBoundary_sq`: the squared displacement
-  under a standard automorphism with rotation parameter one.
-* `TauCeti.unitDiscAut.instMulActionCircle`: the action of `Aut(𝔻)` on `Circle` by boundary
-  values, with `TauCeti.tendsto_unitDiscAut_smul_comap_nhds_iff` its characterization by
-  continuity.
-* `TauCeti.eq_one_of_smul_eq_of_smul_circle_eq` and
-  `TauCeti.fixingSubgroup_unitDiscAut_circle_eq_bot_of_two_lt_encard`: an automorphism fixing a
-  point of the disc and a point of the circle, or three points of the circle, is the identity.
-* `TauCeti.fixingSubgroup_unitDiscAut_inf_fixingSubgroup_eq_bot` and
-  `TauCeti.finite_fixingSubgroup_unitDiscAut_inf_fixingSubgroup_iff`: **stability of marked
-  discs**, the automorphisms fixing `P ⊆ 𝔻` and `B ⊆ S¹` are trivial when `2 < |B| + 2 |P|`, and
-  finite exactly then.
-* `TauCeti.infinite_fixingSubgroup_unitDiscAut_singleton` and
-  `TauCeti.infinite_fixingSubgroup_unitDiscAut_pair`: one interior mark, or at most two boundary
-  marks, leave infinitely many automorphisms.
-* `TauCeti.existsUnique_smul_eq_zero_and_smul_circle_eq_one`: a disc with one interior and one
-  boundary mark has a unique normalization sending them to `0` and `1`.
+* {forward}`TauCeti.unitDiscStandardAutomorphismBoundary`: the boundary value
+  $`u(\zeta - a) / (1 - \operatorname{conj}(a, \zeta))` of a standard automorphism at a point
+  $`\zeta` of the unit circle.
+* {forward}`Complex.UnitDisc.norm_sub_unitDiscStandardAutomorphismBoundary_sq`: the squared
+  displacement under a standard automorphism with rotation parameter one.
+* {forward}`TauCeti.unitDiscAut.instMulActionCircle`: the action of
+  $`\operatorname{Aut}(\mathbb{D})` on {name}`Circle` by boundary values, with
+  {forward}`TauCeti.tendsto_unitDiscAut_smul_comap_nhds_iff` its characterization by continuity.
+* {forward}`TauCeti.eq_one_of_smul_eq_of_smul_circle_eq` and
+  {forward}`TauCeti.fixingSubgroup_unitDiscAut_circle_eq_bot_of_two_lt_encard`: an automorphism
+  fixing a point of the disc and a point of the circle, or three points of the circle, is the
+  identity.
+* {forward}`TauCeti.fixingSubgroup_unitDiscAut_inf_fixingSubgroup_eq_bot` and
+  {forward}`TauCeti.finite_fixingSubgroup_unitDiscAut_inf_fixingSubgroup_iff`: *stability of marked
+  discs*, the automorphisms fixing $`P \subseteq \mathbb{D}` and $`B \subseteq S^1` are trivial when
+  $`2 < |B| + 2 |P|`, and finite exactly then.
+* {forward}`TauCeti.infinite_fixingSubgroup_unitDiscAut_singleton` and
+  {forward}`TauCeti.infinite_fixingSubgroup_unitDiscAut_pair`: one interior mark, or at most two
+  boundary marks, leave infinitely many automorphisms.
+* {forward}`TauCeti.existsUnique_smul_eq_zero_and_smul_circle_eq_one`: a disc with one interior and
+  one boundary mark has a unique normalization sending them to $`0` and $`1`.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, 3rd ed., McGraw–Hill, 1979, Ch. 3, Section 3 (fixed points of
+* L. Ahlfors, _Complex Analysis_, 3rd ed., McGraw–Hill, 1979, Ch. 3, Section 3 (fixed points of
   linear fractional transformations) and Ch. 4, Section 3 (the automorphisms of the disc).
 * C.-C. M. Liu, *Moduli of J-holomorphic curves with Lagrangian boundary conditions and open
   Gromov–Witten invariants for an S¹-equivariant pair*, arXiv:math/0210257 (stable bordered
@@ -75,8 +82,9 @@ namespace TauCeti
 
 /-! ### Boundary values of the standard automorphisms -/
 
-/-- The boundary value at a point `ζ` of the unit circle of the standard disc automorphism
-`z ↦ u (z - a) / (1 - conj a z)`: the point `u (ζ - a) / (1 - conj a ζ)` of the unit circle. -/
+/-- The boundary value at a point {lean}`ζ` of the unit circle of the standard disc automorphism
+$`z \mapsto u(z - a) / (1 - \operatorname{conj}(a) z)`: the point
+$`u(\zeta - a) / (1 - \operatorname{conj}(a, \zeta))` of the unit circle. -/
 noncomputable def unitDiscStandardAutomorphismBoundary (u : Circle) (a : Complex.UnitDisc)
     (ζ : Circle) : Circle :=
   ⟨(u : ℂ) * ((ζ - a) / (1 - conj (a : ℂ) * ζ)), mem_sphere_zero_iff_norm.2 <| by
@@ -116,8 +124,9 @@ theorem _root_.Complex.UnitDisc.norm_sub_unitDiscStandardAutomorphismBoundary_sq
   simpa only [two_mul, Complex.add_re, Complex.mul_re, Complex.conj_re, Complex.conj_im,
     mul_neg, neg_mul, sub_neg_eq_add, mul_comm] using hr
 
-/-- **Continuity at the boundary.** As `z ∈ 𝔻` tends to a point `ζ` of the unit circle, the
-standard automorphism `z ↦ u (z - a) / (1 - conj a z)` tends to its boundary value at `ζ`. -/
+/-- *Continuity at the boundary.* As $`z \in \mathbb{D}` tends to a point {lean}`ζ` of the unit
+circle, the standard automorphism $`z \mapsto u(z - a) / (1 - \operatorname{conj}(a) z)` tends to
+its boundary value at {lean}`ζ`. -/
 theorem tendsto_unitDiscStandardAutomorphismEquiv_comap_nhds (u : Circle) (a : Complex.UnitDisc)
     (ζ : Circle) :
     Tendsto (fun z ↦ (unitDiscStandardAutomorphismEquiv u a z : ℂ)) (comap (↑) (𝓝 (ζ : ℂ)))
@@ -127,37 +136,41 @@ theorem tendsto_unitDiscStandardAutomorphismEquiv_comap_nhds (u : Circle) (a : C
     ζ.norm_coe.le).tendsto.comp tendsto_comap).congr fun z ↦
       (coe_unitDiscStandardAutomorphismEquiv_apply u a z).symm
 
-/-! ### The action of `Aut(𝔻)` on the unit circle -/
+/-! ### The action of $`\operatorname{Aut}(\mathbb{D})` on the unit circle -/
 
-/-- `Aut(𝔻)` acts on the unit circle by boundary values: `e • ζ` is the boundary value at `ζ` of
-the standard form `z ↦ u (z - a) / (1 - conj a z)` of `e`. -/
+/-- $`\operatorname{Aut}(\mathbb{D})` acts on the unit circle by boundary values: $`e \cdot \zeta`
+is the boundary value at $`\zeta` of the standard form
+$`z \mapsto u(z - a) / (1 - \operatorname{conj}(a) z)` of $`e`. -/
 noncomputable instance unitDiscAut.instSMulCircle : SMul unitDiscAut Circle where
   smul e ζ := unitDiscStandardAutomorphismBoundary (unitDiscAutEquivProd e).1
     (unitDiscAutEquivProd e).2 ζ
 
-/-- The boundary action, read through the standard parametrisation `TauCeti.unitDiscAutEquivProd`
-of `Aut(𝔻)` by a rotation and a centre. -/
+/-- The boundary action, read through the standard parametrisation
+{name}`TauCeti.unitDiscAutEquivProd` of $`\operatorname{Aut}(\mathbb{D})` by a rotation and a
+centre. -/
 theorem unitDiscAut_smul_circle_def (e : unitDiscAut) (ζ : Circle) :
     e • ζ = unitDiscStandardAutomorphismBoundary (unitDiscAutEquivProd e).1
       (unitDiscAutEquivProd e).2 ζ :=
   (rfl)
 
-/-- The boundary value of an automorphism with standard form `z ↦ u (z - a) / (1 - conj a z)`. -/
+/-- The boundary value of an automorphism with standard form
+$`z \mapsto u(z - a) / (1 - \operatorname{conj}(a) z)`. -/
 theorem unitDiscAut_smul_circle_eq_unitDiscStandardAutomorphismBoundary {e : unitDiscAut}
     {u : Circle} {a : Complex.UnitDisc}
     (he : (e : Equiv.Perm Complex.UnitDisc) = unitDiscStandardAutomorphismEquiv u a)
     (ζ : Circle) : e • ζ = unitDiscStandardAutomorphismBoundary u a ζ := by
   rw [unitDiscAut_smul_circle_def, (unitDiscAutEquivProd_eq_iff (p := (u, a))).2 he]
 
-/-- The boundary value of the automorphism `z ↦ u (z - a) / (1 - conj a z)` with parameters
-`p = (u, a)`. -/
+/-- The boundary value of the automorphism $`z \mapsto u(z - a) / (1 - \operatorname{conj}(a) z)`
+with parameters $`p = (u, a)`. -/
 @[simp]
 theorem unitDiscAutEquivProd_symm_smul_circle (p : Circle × Complex.UnitDisc) (ζ : Circle) :
     unitDiscAutEquivProd.symm p • ζ = unitDiscStandardAutomorphismBoundary p.1 p.2 ζ :=
   unitDiscAut_smul_circle_eq_unitDiscStandardAutomorphismBoundary
     (coe_unitDiscAutEquivProd_symm_apply p) ζ
 
-/-- As `z ∈ 𝔻` tends to a point `ζ` of the unit circle, `e • z` tends to `e • ζ`. -/
+/-- As $`z \in \mathbb{D}` tends to a point {lean}`ζ` of the unit circle, $`e \cdot z` tends to
+$`e \cdot \zeta`. -/
 theorem tendsto_unitDiscAut_smul_comap_nhds (e : unitDiscAut) (ζ : Circle) :
     Tendsto (fun z : Complex.UnitDisc ↦ ((e • z : Complex.UnitDisc) : ℂ))
       (comap (↑) (𝓝 (ζ : ℂ))) (𝓝 ((e • ζ : Circle) : ℂ)) := by
@@ -166,8 +179,9 @@ theorem tendsto_unitDiscAut_smul_comap_nhds (e : unitDiscAut) (ζ : Circle) :
     unitDiscAut_smul_eq_unitDiscStandardAutomorphismEquiv he] using
     tendsto_unitDiscStandardAutomorphismEquiv_comap_nhds u a ζ
 
-/-- **The boundary action is characterized by continuity.** The limit of `e • z` as `z ∈ 𝔻` tends
-to a point `ζ` of the unit circle is `e • ζ`, and only `e • ζ`. -/
+/-- *The boundary action is characterized by continuity.* The limit of $`e \cdot z` as
+$`z \in \mathbb{D}` tends to a point {lean}`ζ` of the unit circle is $`e \cdot \zeta`, and only
+$`e \cdot \zeta`. -/
 theorem tendsto_unitDiscAut_smul_comap_nhds_iff {e : unitDiscAut} {ζ : Circle} {w : ℂ} :
     Tendsto (fun z : Complex.UnitDisc ↦ ((e • z : Complex.UnitDisc) : ℂ))
       (comap (↑) (𝓝 (ζ : ℂ))) (𝓝 w) ↔ ((e • ζ : Circle) : ℂ) = w := by
@@ -175,8 +189,9 @@ theorem tendsto_unitDiscAut_smul_comap_nhds_iff {e : unitDiscAut} {ζ : Circle} 
   have := Complex.UnitDisc.comap_coe_nhds_neBot ζ.norm_coe.le
   exact tendsto_nhds_unique (tendsto_unitDiscAut_smul_comap_nhds e ζ) h
 
-/-- **`Aut(𝔻)` acts on the unit circle** by the boundary values of its elements: `e • ζ` is the
-limit of `e • z` as `z ∈ 𝔻` tends to `ζ` (`TauCeti.tendsto_unitDiscAut_smul_comap_nhds_iff`). -/
+/-- *$`\operatorname{Aut}(\mathbb{D})` acts on the unit circle* by the boundary values of its
+elements: $`e \cdot \zeta` is the limit of $`e \cdot z` as $`z \in \mathbb{D}` tends to $`\zeta`
+({name}`TauCeti.tendsto_unitDiscAut_smul_comap_nhds_iff`). -/
 noncomputable instance unitDiscAut.instMulActionCircle : MulAction unitDiscAut Circle where
   -- Both action laws pass to the limit from the action of `Aut(𝔻)` on the disc.
   one_smul ζ := Circle.ext <| tendsto_unitDiscAut_smul_comap_nhds_iff.1 <| by
@@ -216,8 +231,8 @@ private theorem eq_one_of_coe_eq_unitDiscStandardAutomorphismEquiv {e : unitDisc
   OneMemClass.coe_eq_one.1 <| he.trans <| unitDiscStandardAutomorphismEquiv_eq_one_iff.2
     ⟨Circle.coe_eq_one.1 hu, Complex.UnitDisc.coe_eq_zero.1 ha⟩
 
-/-- **An automorphism of the disc fixing a point of the disc and a point of the unit circle is the
-identity.** -/
+/-- *An automorphism of the disc fixing a point of the disc and a point of the unit circle is the
+identity.* -/
 theorem eq_one_of_smul_eq_of_smul_circle_eq {e : unitDiscAut} {p : Complex.UnitDisc}
     {ζ : Circle} (hp : e • p = p) (hζ : e • ζ = ζ) : e = 1 := by
   obtain ⟨u, a, he⟩ := mem_unitDiscAut_iff.1 e.property
@@ -233,7 +248,7 @@ theorem eq_one_of_smul_eq_of_smul_circle_eq {e : unitDiscAut} {p : Complex.UnitD
       (by rw [Circle.norm_coe, mul_one]; exact p.norm_ne_one) hp' hζ'
   exact eq_one_of_coe_eq_unitDiscStandardAutomorphismEquiv he ha hu
 
-/-- **An automorphism of the disc fixing three points of the unit circle is the identity**: the
+/-- *An automorphism of the disc fixing three points of the unit circle is the identity*: the
 automorphisms fixing every point of a set of at least three points of the circle form the trivial
 group. -/
 theorem fixingSubgroup_unitDiscAut_circle_eq_bot_of_two_lt_encard {B : Set Circle}
@@ -252,9 +267,10 @@ theorem fixingSubgroup_unitDiscAut_circle_eq_bot_of_two_lt_encard {B : Set Circl
     (hfix (by simp)) (hfix (by simp)) (hfix (by simp))
   exact eq_one_of_coe_eq_unitDiscStandardAutomorphismEquiv he' ha hu
 
-/-- **Stability of marked discs.** The automorphisms of the disc fixing every point of
-`P ⊆ 𝔻` and of `B ⊆ S¹` form the trivial group as soon as `2 < |B| + 2 |P|`: when there are two
-interior marks, one interior and one boundary mark, or three boundary marks. -/
+/-- *Stability of marked discs.* The automorphisms of the disc fixing every point of
+$`P \subseteq \mathbb{D}` and of $`B \subseteq S^1` form the trivial group as soon as
+$`2 < |B| + 2 |P|`: when there are two interior marks, one interior and one boundary mark, or three
+boundary marks. -/
 theorem fixingSubgroup_unitDiscAut_inf_fixingSubgroup_eq_bot {P : Set Complex.UnitDisc}
     {B : Set Circle} (h : 2 < B.encard + 2 * P.encard) :
     fixingSubgroup unitDiscAut P ⊓ fixingSubgroup unitDiscAut B = ⊥ := by
@@ -281,7 +297,7 @@ theorem fixingSubgroup_unitDiscAut_inf_fixingSubgroup_eq_bot {P : Set Complex.Un
 
 /-! ### The unstable marked discs -/
 
-/-- **A disc with one interior mark has infinitely many automorphisms**: the rotations about the
+/-- *A disc with one interior mark has infinitely many automorphisms*: the rotations about the
 mark. -/
 theorem infinite_fixingSubgroup_unitDiscAut_singleton (p : Complex.UnitDisc) :
     Infinite (fixingSubgroup unitDiscAut ({p} : Set Complex.UnitDisc)) := by
@@ -295,23 +311,25 @@ theorem infinite_fixingSubgroup_unitDiscAut_singleton (p : Complex.UnitDisc) :
   · have h := mul_right_cancel (mul_left_cancel (congrArg Subtype.val hvw))
     exact congrArg Prod.fst (unitDiscAutEquivProd.symm.injective h)
 
-/-- The rotation parameter `u = (x - t y) / (t x - y)` of the hyperbolic automorphism fixing two
-distinct points `x`, `y` of the unit circle, for `t > 0`, lies on the unit circle. -/
+/-- The rotation parameter $`u = (x - t y) / (t x - y)` of the hyperbolic automorphism fixing two
+distinct points {lean}`x`, {lean}`y` of the unit circle, for $`t > 0`, lies on the unit circle. -/
 private theorem norm_sub_mul_div_mul_sub {x y : ℂ} (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) (hxy : x ≠ y)
     {t : ℝ} (ht : 0 < t) : ‖(x - t * y) / (t * x - y)‖ = 1 := by
   rw [norm_div, norm_sub_ofReal_mul_eq_norm_ofReal_mul_sub (hx.trans hy.symm),
     div_self (norm_ne_zero_iff.2 (ofReal_mul_sub_ne_zero hx hy hxy ht))]
 
-/-- The centre parameter `a = (t - 1) / conj (t x - y)` of the hyperbolic automorphism fixing two
-distinct points `x`, `y` of the unit circle, for `t > 0`, lies in the unit disc. -/
+/-- The centre parameter $`a = (t - 1) / \operatorname{conj}(t(x) - y)` of the hyperbolic
+automorphism fixing two distinct points {lean}`x`, {lean}`y` of the unit circle, for $`t > 0`, lies
+in the unit disc. -/
 private theorem norm_sub_one_div_conj_mul_sub_lt_one {x y : ℂ} (hx : ‖x‖ = 1) (hy : ‖y‖ = 1)
     (hxy : x ≠ y) {t : ℝ} (ht : 0 < t) : ‖((t : ℂ) - 1) / conj ((t : ℂ) * x - y)‖ < 1 := by
   have hd := abs_sub_one_lt_norm_ofReal_mul_sub hx hy hxy ht
   rw [norm_div, norm_conj, div_lt_one ((abs_nonneg _).trans_lt hd)]
   exact_mod_cast hd
 
-/-- The hyperbolic automorphism `w ↦ u (w - a) / (1 - conj a w)` with `u = (x - t y) / (t x - y)`
-and `a = (t - 1) / conj (t x - y)` fixes the two distinct points `x`, `y` of the unit circle. -/
+/-- The hyperbolic automorphism $`w \mapsto u(w - a) / (1 - \operatorname{conj}(a) w)` with
+$`u = (x - t y) / (t x - y)` and $`a = (t - 1) / \operatorname{conj}(t(x) - y)` fixes the two
+distinct points {lean}`x`, {lean}`y` of the unit circle. -/
 private theorem hyperbolicFormula_eq_self {x y : ℂ} (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) (hxy : x ≠ y)
     {t : ℝ} (ht : 0 < t) {w : ℂ} (hw : w = x ∨ w = y) :
     (x - t * y) / (t * x - y) * ((w - ((t : ℂ) - 1) / conj ((t : ℂ) * x - y)) /
@@ -374,7 +392,7 @@ private theorem infinite_fixingSubgroup_unitDiscAut_pair_of_ne {ζ₁ ζ₂ : Ci
     exact Subtype.ext <| ofReal_injective <|
       sub_eq_zero.1 ((mul_eq_zero.1 hst).resolve_right (sub_ne_zero.2 hne))
 
-/-- **A disc with at most two boundary marks has infinitely many automorphisms**: the hyperbolic
+/-- *A disc with at most two boundary marks has infinitely many automorphisms*: the hyperbolic
 automorphisms fixing two points of the unit circle. -/
 theorem infinite_fixingSubgroup_unitDiscAut_pair (ζ₁ ζ₂ : Circle) :
     Infinite (fixingSubgroup unitDiscAut ({ζ₁, ζ₂} : Set Circle)) := by
@@ -387,7 +405,7 @@ theorem infinite_fixingSubgroup_unitDiscAut_pair (ζ₁ ζ₂ : Circle) :
     have := infinite_fixingSubgroup_unitDiscAut_pair_of_ne (Circle.neg_ne_self ζ₁).symm
     exact Infinite.of_injective _ (Subgroup.inclusion_injective hle)
 
-/-- The unstable mark counts: `m + 2 n ≤ 2` in `ℕ∞` means no interior mark and at most two
+/-- The unstable mark counts: $`m + 2 n \le 2` in {lean}`ℕ∞` means no interior mark and at most two
 boundary marks, or one interior mark and no boundary mark. -/
 private theorem eq_zero_and_le_two_or_eq_one_and_eq_zero_of_add_two_mul_le_two {m n : ℕ∞}
     (h : m + 2 * n ≤ 2) : n = 0 ∧ m ≤ 2 ∨ n = 1 ∧ m = 0 := by
@@ -400,10 +418,10 @@ private theorem eq_zero_and_le_two_or_eq_one_and_eq_zero_of_add_two_mul_le_two {
       norm_cast at h ⊢
       omega
 
-/-- **Stability of marked discs.** The automorphisms of the disc fixing every point of `P ⊆ 𝔻`
-and of `B ⊆ S¹` form a finite group exactly when `2 < |B| + 2 |P|`. Otherwise there is no
-interior mark and at most two boundary marks, or one interior mark and no boundary mark, and
-there are infinitely many automorphisms. -/
+/-- *Stability of marked discs.* The automorphisms of the disc fixing every point of
+$`P \subseteq \mathbb{D}` and of $`B \subseteq S^1` form a finite group exactly when
+$`2 < |B| + 2 |P|`. Otherwise there is no interior mark and at most two boundary marks, or one
+interior mark and no boundary mark, and there are infinitely many automorphisms. -/
 theorem finite_fixingSubgroup_unitDiscAut_inf_fixingSubgroup_iff {P : Set Complex.UnitDisc}
     {B : Set Circle} :
     Finite ↥(fixingSubgroup unitDiscAut P ⊓ fixingSubgroup unitDiscAut B) ↔
@@ -431,8 +449,9 @@ theorem finite_fixingSubgroup_unitDiscAut_inf_fixingSubgroup_iff {P : Set Comple
   · rw [fixingSubgroup_unitDiscAut_inf_fixingSubgroup_eq_bot h]
     infer_instance
 
-/-- **Normalizing an interior and a boundary mark.** For a point `p` of the disc and a point `ζ`
-of the unit circle, exactly one automorphism of the disc sends `p` to `0` and `ζ` to `1`. -/
+/-- *Normalizing an interior and a boundary mark.* For a point {lean}`p` of the disc and a point
+{lean}`ζ` of the unit circle, exactly one automorphism of the disc sends {lean}`p` to $`0` and
+{lean}`ζ` to $`1`. -/
 theorem existsUnique_smul_eq_zero_and_smul_circle_eq_one (p : Complex.UnitDisc) (ζ : Circle) :
     ∃! e : unitDiscAut, e • p = 0 ∧ e • ζ = 1 := by
   obtain ⟨g, hg⟩ := MulAction.exists_smul_eq unitDiscAut p 0

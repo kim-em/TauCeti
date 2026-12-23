@@ -10,11 +10,13 @@ public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Degree
 import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.Analysis.Complex.Fuchsian.Compactification.Fiber
 
+set_option doc.verso true
+
 /-!
 # Orbifold defects on compactified Fuchsian quotients
 
-The defect at an interior orbit with stabilizer order `m` is `1 - 1/m`; the defect at an
-adjoined cusp is `1`. Thus the sum of defects is the elliptic correction plus the cusp count
+The defect at an interior orbit with stabilizer order $`m` is $`1 - 1/m`; the defect at an
+adjoined cusp is $`1`. Thus the sum of defects is the elliptic correction plus the cusp count
 in the orbifold Euler characteristic. The orders are those of the effective projective action.
 
 Under a subgroup inclusion, local multiplicity times the complementary target defect equals
@@ -23,8 +25,8 @@ and cusp corrections in the Riemann–Hurwitz formula.
 
 ## References
 
-* Svetlana Katok, *Fuchsian Groups*, §4.3.
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, §3.1.
+* Svetlana Katok, _Fuchsian Groups_, §4.3.
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, §3.1.
 -/
 
 public noncomputable section
@@ -36,7 +38,7 @@ namespace Subgroup.CompactifiedQuotient
 
 variable {Δ Γ : Subgroup PSL(2, ℝ)}
 
-/-- The orbifold defect is `1 - 1/m` at an interior orbit of stabilizer order `m`, and `1` at
+/-- The orbifold defect is $`1 - 1/m` at an interior orbit of stabilizer order $`m`, and $`1` at
 a cusp. Its sum is the correction to the Euler characteristic of the compactified surface. -/
 def orbifoldDefect : Γ.CompactifiedQuotient → ℝ
   | ofQuotient q => 1 - (cardStabilizerOnOrbit q : ℝ)⁻¹

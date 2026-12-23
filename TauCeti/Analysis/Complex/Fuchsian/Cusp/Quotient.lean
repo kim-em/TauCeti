@@ -8,20 +8,23 @@ module
 public import TauCeti.Analysis.Complex.Fuchsian.Cusp.Horodisc
 public import TauCeti.Topology.Algebra.GroupAction.Quotient
 
+set_option doc.verso true
+
 /-!
 # High horodiscs in a Fuchsian quotient
 
-For a normalized cusp datum `D` and a height at least its width, the horodisc at that height is
+For a normalized cusp datum $`D` and a height at least its width, the horodisc at that height is
 precisely invariant under the cusp stabilizer. This file packages the horodisc as an invariant
 subspace for that stabilizer and proves that its orbit space maps by an open embedding into the
-coarse quotient `Γ \\ ℍ`. The image is an open subset that can serve as a punctured cusp chart
-domain after compactification, with the q-coordinate supplied by the stabilizer quotient.
+coarse quotient $`\Gamma \backslash \mathbb{H}`. The image is an open subset that can serve as a
+punctured cusp chart domain after compactification, with the q-coordinate supplied by the stabilizer
+quotient.
 
 ## References
 
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago
   Press, 1992, §4.2.
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, §2.4.
 -/
 
@@ -36,7 +39,7 @@ namespace TauCeti.Subgroup.CuspDatum
 
 variable {Γ : Subgroup PSL(2, ℝ)} (D : Γ.CuspDatum)
 
-/-- The horodisc at `D`'s cusp, as an invariant subspace for its full stabilizer. -/
+/-- The horodisc at {lean}`D`'s cusp, as an invariant subspace for its full stabilizer. -/
 abbrev horodiscSubMulAction (A : ℝ) : SubMulAction (stabilizer Γ D.cusp) ℍ where
   carrier := horodisc D A
   smul_mem' g z hz := by

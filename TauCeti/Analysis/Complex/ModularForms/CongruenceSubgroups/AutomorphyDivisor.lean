@@ -9,31 +9,37 @@ public import TauCeti.Analysis.Complex.Fuchsian.Compactification.AutomorphySheaf
 public import TauCeti.Analysis.Complex.ModularForms.CongruenceSubgroups.Genus
 import TauCeti.Analysis.Complex.Fuchsian.Arithmetic.Basic
 import TauCeti.Analysis.Complex.RiemannSurface.Differential.Residue.Duality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree of the even-weight divisor of a modular curve
 
-Let `H ≤ SL(2, ℤ)` have finite index and let `X(H)` be its compactified modular curve, of genus
-`g`, with `ε₂` and `ε₃` elliptic points of orders `2` and `3` and `ε∞` cusps. For even `k = 2 n`
-and a nonzero meromorphic `1`-form `ω` on `X(H)`, the weight-`k` automorphy sections of `H` are the
-global sections of `𝒪(D_k)` for `D_k = n · div ω + Σ_x ⌊n δ(x)⌋ [x]`
-(`Subgroup.CompactifiedQuotient.automorphySectionsEquivDivisorSections`). Every elliptic point of
-`H` has order `2` or `3`, where the floor corrections are `⌊n / 2⌋ = ⌊k / 4⌋` and
-`⌊2 n / 3⌋ = ⌊k / 3⌋`, so
+Let $`H \le \operatorname{SL}(2, \mathbb{Z})` have finite index and let $`X(H)` be its compactified
+modular curve, of genus $`g`, with $`\varepsilon_2` and $`\varepsilon_3` elliptic points of orders
+$`2` and $`3` and $`\varepsilon_\infty` cusps. For even $`k = 2 n` and a nonzero meromorphic
+$`1`-form $`\omega` on $`X(H)`, the weight-$`k` automorphy sections of $`H` are the global sections
+of $`\mathcal{O}(D_k)` for
+$`D_k = n \cdot \operatorname{div} \omega + \sum_x \lfloor n \delta(x) \rfloor [x]`
+({name}`Subgroup.CompactifiedQuotient.automorphySectionsEquivDivisorSections`). Every elliptic point
+of $`H` has order $`2` or $`3`, where the floor corrections are
+$`\lfloor n / 2\rfloor = \lfloor k / 4\rfloor` and $`\lfloor2 n / 3\rfloor = \lfloor k / 3\rfloor`,
+so
 
-`deg D_k = k (g - 1) + ⌊k / 4⌋ ε₂ + ⌊k / 3⌋ ε₃ + (k / 2) ε∞`
+$`\deg D_k = k (g - 1) + \lfloor k / 4\rfloor \varepsilon_2 + \lfloor k / 3\rfloor \varepsilon_3 + (k / 2) \varepsilon_\infty`
 
-(`Subgroup.degree_automorphyDivisor_map_sl2zToPSL2R`), the degree entering the dimension formula
-for modular forms of even weight.
+({forward}`Subgroup.degree_automorphyDivisor_map_sl2zToPSL2R`), the degree entering the dimension
+formula for modular forms of even weight.
 
 ## Main results
 
-* `Subgroup.degree_automorphyDivisor_map_sl2zToPSL2R`: the degree of `D_k`.
+* {forward}`Subgroup.degree_automorphyDivisor_map_sl2zToPSL2R`: the degree of $`D_k`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §§3.1 and
-  3.5.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §§3.1
+  and 3.5.
 -/
 
 public noncomputable section
@@ -46,9 +52,10 @@ namespace Subgroup
 
 variable (H : Subgroup SL(2, ℤ)) [H.FiniteIndex]
 
-/-- **The degree of the weight-`k` divisor of a modular curve**, for even `k = 2 n`:
-`deg D_k = k (g - 1) + ⌊k / 4⌋ ε₂ + ⌊k / 3⌋ ε₃ + (k / 2) ε∞`, where `g` is the genus of `X(H)`,
-`ε₂` and `ε₃` count its elliptic points of orders `2` and `3`, and `ε∞` counts its cusps. -/
+/-- *The degree of the weight-$`k` divisor of a modular curve*, for even $`k = 2 n`:
+$`\deg D_k = k (g - 1) + \lfloor k / 4\rfloor \varepsilon_2 + \lfloor k / 3\rfloor \varepsilon_3 + (k / 2) \varepsilon_\infty`,
+where $`g` is the genus of $`X(H)`, $`\varepsilon_2` and $`\varepsilon_3` count its elliptic points
+of orders $`2` and $`3`, and $`\varepsilon_\infty` counts its cusps. -/
 theorem degree_automorphyDivisor_map_sl2zToPSL2R
     {ω : OneForm (H.map sl2zToPSL2R).CompactifiedQuotient} (hω : ∀ x, ω.MeromorphicAt x)
     (hω₀ : ∀ x, ω.order x ≠ ⊤) (n : ℕ) :

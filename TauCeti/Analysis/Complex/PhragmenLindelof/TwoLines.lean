@@ -8,13 +8,15 @@ module
 public import TauCeti.Analysis.Complex.PhragmenLindelof.Basic
 import TauCeti.Analysis.Complex.Coordinates
 
+set_option doc.verso true
+
 /-!
 # Entire functions of exponential type bounded on two lines
 
 A bound on the real axis and on a second line through the origin extends to the whole
 plane. This is useful for detecting unbounded rays of even entire functions, for example
 the zonal Bessel functions. We iterate the horizontal estimate
-`TauCeti.PhragmenLindelof.norm_le_mul_exp_abs_im_of_norm_le_exp` in the two directions.
+{name}`TauCeti.PhragmenLindelof.norm_le_mul_exp_abs_im_of_norm_le_exp` in the two directions.
 At every point of the unit circle at least one of the distances to the lines is strictly
 less than one, so compactness gives a uniform contraction of the exponential type.
 -/
@@ -28,8 +30,8 @@ namespace TauCeti.PhragmenLindelof
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {f : ℂ → E} {C : ℝ}
 
-/-- An entire function of exponential type bounded by `C` on the real axis and on the line
-`u ℝ` with `u` nonreal is bounded by `C` everywhere. -/
+/-- An entire function of exponential type bounded by {lean}`C` on the real axis and on the line
+$`u \mathbb{R}` with {lean}`u` nonreal is bounded by {lean}`C` everywhere. -/
 theorem norm_le_of_norm_le_on_two_lines {u : ℂ} {a B : ℝ} (hu : u.im ≠ 0)
     (hf : Differentiable ℂ f) (hg : ∀ z, ‖f z‖ ≤ B * Real.exp (a * ‖z‖))
     (hr : ∀ x : ℝ, ‖f x‖ ≤ C) (hl : ∀ x : ℝ, ‖f (u * x)‖ ≤ C) (z : ℂ) :

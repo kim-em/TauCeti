@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.Complex.Fuchsian.TriangleOrder.Basic
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Triangle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hyperbolic triangle orders and convex polygons
@@ -18,11 +21,11 @@ identifies the cusp entries with ideal vertices.
 
 ## Main results
 
-* `TauCeti.TriangleOrder.isHyperbolic_iff_exists_interiorAngle_eq`: a triple of elliptic orders
-  and cusps is hyperbolic exactly when some convex hyperbolic triangle has the corresponding
+* {forward}`TauCeti.TriangleOrder.isHyperbolic_iff_exists_interiorAngle_eq`: a triple of elliptic
+  orders and cusps is hyperbolic exactly when some convex hyperbolic triangle has the corresponding
   angles.
-* `TauCeti.UpperHalfPlane.ConvexPolygon.isRight_vertex_iff_eq_cusp`: the ideal vertices of such a
-  triangle are those at the cusp entries.
+* {forward}`TauCeti.UpperHalfPlane.ConvexPolygon.isRight_vertex_iff_eq_cusp`: the ideal vertices of
+  such a triangle are those at the cusp entries.
 -/
 
 public section
@@ -31,10 +34,10 @@ noncomputable section
 
 namespace TauCeti.TriangleOrder
 
-/-- **Hyperbolic triangles with elliptic and cusp vertices.** A triple of elliptic orders and
+/-- *Hyperbolic triangles with elliptic and cusp vertices.* A triple of elliptic orders and
 cusps is hyperbolic exactly when some convex hyperbolic triangle has the corresponding angles:
-`π / m` at a vertex of elliptic order `m`, and `0` at a cusp, which is then an ideal vertex by
-`UpperHalfPlane.ConvexPolygon.interiorAngle_eq_zero_iff`. -/
+$`\pi / m` at a vertex of elliptic order $`m`, and $`0` at a cusp, which is then an ideal vertex by
+{name}`UpperHalfPlane.ConvexPolygon.interiorAngle_eq_zero_iff`. -/
 theorem isHyperbolic_iff_exists_interiorAngle_eq {p q r : TriangleOrder} :
     IsHyperbolic p q r ↔ ∃ P : UpperHalfPlane.ConvexPolygon 3,
       P.interiorAngle 0 = p.angle ∧ P.interiorAngle 1 = q.angle ∧
@@ -48,8 +51,8 @@ namespace TauCeti.UpperHalfPlane.ConvexPolygon
 
 variable {P : ConvexPolygon 3} {p q r : TriangleOrder}
 
-/-- A vertex of a triangle with angles given by `p`, `q`, `r` is ideal exactly at the cusp
-entries. -/
+/-- A vertex of a triangle with angles given by {lean}`p`, {lean}`q`, {lean}`r` is ideal exactly at
+the cusp entries. -/
 theorem isRight_vertex_iff_eq_cusp (hp : P.interiorAngle 0 = p.angle)
     (hq : P.interiorAngle 1 = q.angle) (hr : P.interiorAngle 2 = r.angle) {i : Fin 3} :
     (P.vertex i).isRight ↔ ![p, q, r] i = .cusp := by

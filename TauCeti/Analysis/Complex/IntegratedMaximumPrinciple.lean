@@ -17,60 +17,70 @@ import TauCeti.Analysis.Calculus.FDeriv.LevelSet
 import TauCeti.Analysis.Calculus.IntervalIntegral.ParametricPrimitive
 import TauCeti.Analysis.Complex.OperatorNorm
 import TauCeti.Analysis.SpecialFunctions.BarTent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integrated maximum principle on the cylinder
 
-Write `w = s + i t` for the coordinate of `ℂ`, and `∂ₛ F = dF(1)`, `∂ₜ F = dF(i)` for the partial
-derivatives of a function `F : ℂ → ℝ`. Let `G : ℂ → ℝ` be a `C¹` function, periodic under
-`w ↦ w + i`, `θ = θₛ ds + θₜ dt` a `C¹` one-form on the plane, with `θₛ` also periodic, and
-`κ : ℂ → ℝ` a `C¹` function. Suppose that
+Write $`w = s + i t` for the coordinate of $`\mathbb{C}`, and $`\partial_s F = dF(1)`,
+$`\partial_t F = dF(i)` for the partial derivatives of a function $`F : \mathbb{C} \to \mathbb{R}`.
+Let $`G : \mathbb{C} \to \mathbb{R}` be a $`C^1` function, periodic under $`w \mapsto w + i`,
+$`\theta = \theta_s ds + \theta_t dt` a $`C^1` one-form on the plane, with $`\theta_s` also
+periodic, and $`\kappa : \mathbb{C} \to \mathbb{R}` a $`C^1` function. Suppose that
 
-* the curl `dθ = (∂ₛ θₜ - ∂ₜ θₛ) ds ∧ dt` is nonnegative wherever `G > a`;
-* on the band `a < G < b`, the form is `θ = -∂ₜ G ds + (∂ₛ G + κ Ψ(G)) dt` for a continuous
-  function `Ψ`;
-* `Ψ(x) ∂ₛκ(w) ≤ 0` for every `x` in the band `(a, b)` and every `w` with `G w > a`;
-* `G ≤ a` on the two ends `|ℜ w| ≥ S` of the cylinder.
+* the curl $`d\theta = (\partial_s \theta_t - \partial_t \theta_s) ds \wedge dt` is nonnegative
+  wherever $`G > a`;
+* on the band $`a < G < b`, the form is
+  $`\theta = -\partial_t G ds + (\partial_s G + \kappa \Psi(G)) dt` for a continuous function
+  $`\Psi`;
+* $`\Psi(x) \partial_s\kappa(w) \le 0` for every $`x` in the band $`(a, b)` and every $`w` with
+  $`G(w) > a`;
+* $`G \le a` on the two ends $`|\mathfrak{R} w| \ge S` of the cylinder.
 
-Then `G ≤ a` everywhere (`TauCeti.le_of_curl_nonneg_of_le_cylinder_ends`). For a constant `κ` the
-third condition is empty.
+Then $`G \le a` everywhere ({forward}`TauCeti.le_of_curl_nonneg_of_le_cylinder_ends`). For a
+constant $`\kappa` the third condition is empty.
 
 This is the analytic core of the integrated maximum principle of Abouzaid and Seidel (their Lemma
-7.2), on the cylinder with the one-form `β = κ dt`. For a solution `u` of Floer's equation
-`∂ₜ u = J ∂ₛ u + κ X_K(u)` in an exact symplectic manifold `(M, dα)`, the form is
-`θ = u^*α + κ K(u) dt`, whose curl is `dα(∂ₛ u, J ∂ₛ u) + ∂ₛκ K(u)`: the energy density plus the
-term `K(u) dβ` that comes from the variation of `κ`. Here `G = ρ ∘ u` for a function `ρ` near whose
-levels `a < ρ < b` the almost complex structure is of contact type and the Hamiltonian is a function
-`h(ρ)` of `ρ`; there `Ψ(x) = h(x) - x h'(x)`. With `κ = 1` these are Floer cylinders, and with `κ`
-depending on `s` continuation cylinders between the Hamiltonians `κ K` at the two ends. Nothing
-is assumed about `θ` beyond the curl where `G ≥ b`. For constant `κ` the curl is the energy density,
-so the band `a < G < b` is a wall that the solution cannot cross, whatever the Hamiltonian does
-behind it. For variable `κ` the Hamiltonian behind the band is constrained only through the sign of
-the term `∂ₛκ K(u)` in the curl. The pointwise maximum principle
-(`TauCeti.Pseudoholomorphic.comp_le_of_mfderiv_eq_add_smul_of_comp_le_cylinder_ends`) needs the
-Hamiltonian to be radial on all of `{ρ > a}`.
+7.2), on the cylinder with the one-form $`\beta = \kappa dt`. For a solution $`u` of Floer's
+equation $`\partial_t u = J \partial_s u + \kappa X_K(u)` in an exact symplectic manifold
+$`(M, d\alpha)`, the form is $`\theta = u^*\alpha + \kappa K(u) dt`, whose curl is
+$`d\alpha(\partial_s u, J \partial_s u) + \partial_s\kappa K(u)`: the energy density plus the term
+$`K(u) d\beta` that comes from the variation of $`\kappa`. Here $`G = \rho \circ u` for a function
+$`\rho` near whose levels $`a < \rho < b` the almost complex structure is of contact type and the
+Hamiltonian is a function $`h(\rho)` of $`\rho`; there $`\Psi(x) = h(x) - x h'(x)`. With
+$`\kappa = 1` these are Floer cylinders, and with $`\kappa` depending on $`s` continuation cylinders
+between the Hamiltonians $`\kappa K` at the two ends. Nothing is assumed about $`\theta` beyond the
+curl where $`G \ge b`. For constant $`\kappa` the curl is the energy density, so the band
+$`a < G < b` is a wall that the solution cannot cross, whatever the Hamiltonian does behind it. For
+variable $`\kappa` the Hamiltonian behind the band is constrained only through the sign of the term
+$`\partial_s\kappa K(u)` in the curl. The pointwise maximum principle
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.FloerMaximumPrinciple")}`TauCeti.Pseudoholomorphic.comp_le_of_mfderiv_eq_add_smul_of_comp_le_cylinder_ends`)
+needs the Hamiltonian to be radial on all of $`\{\rho > a\}`.
 
-The proof integrates `ψ(G) dθ` over a fundamental domain `[-S, S] × [c, c + 1]` of the cylinder,
-for a `C¹` function `ψ ≥ 0` vanishing on `(-∞, a']` whose derivative `φ = ψ'` is a bump supported
-in `[a', b'] ⊆ (a, b)`. By Stokes' theorem (Mathlib's divergence theorem on a rectangle) and the
-periodicity, the integral of `d(ψ(G) θ - κ Φ(G) dt)` vanishes, where `Φ' = φ Ψ`. On the band,
-`dG ∧ θ = |∇G|² ds ∧ dt + κ Ψ(G) dG ∧ dt`, so
+The proof integrates $`\psi(G) d\theta` over a fundamental domain $`[-S, S] \times [c, c + 1]` of
+the cylinder, for a $`C^1` function $`\psi \ge 0` vanishing on $`(-\infty, a']` whose derivative
+$`\varphi = \psi'` is a bump supported in $`[a', b'] \subseteq (a, b)`. By Stokes' theorem
+(Mathlib's divergence theorem on a rectangle) and the periodicity, the integral of
+$`d(\psi(G) \theta - \kappa \Phi(G) dt)` vanishes, where $`\Phi' = \varphi \Psi`. On the band,
+$`dG \wedge \theta = |\nabla G|^2 ds \wedge dt + \kappa \Psi(G) dG \wedge dt`, so
 
-`∫ ψ(G) dθ + ∫ φ(G) |∇G|² - ∫ ∂ₛκ Φ(G) = 0`.
+$`\int \psi(G) d\theta + \int \varphi(G) |\nabla G|^2 - \int \partial_s\kappa \Phi(G) = 0`.
 
-All three integrands are nonnegative, the last one because `Φ(G)` is an integral of `φ Ψ` over the
-band, so `∇G` vanishes wherever `a' < G < b'`. Since `a' < b'` are arbitrary, `G` is locally
-constant on `{a < G < b}`, and a connectedness argument shows that `G` never enters the band, hence
-never exceeds `a`.
+All three integrands are nonnegative, the last one because $`\Phi(G)` is an integral of
+$`\varphi \Psi` over the band, so $`\nabla G` vanishes wherever $`a' < G < b'`. Since $`a' < b'` are
+arbitrary, $`G` is locally constant on $`\{a < G < b\}`, and a connectedness argument shows that
+$`G` never enters the band, hence never exceeds $`a`.
 
 ## Main results
 
-* `TauCeti.le_of_curl_nonneg_of_le_cylinder_ends`: the integrated maximum principle.
+* {forward}`TauCeti.le_of_curl_nonneg_of_le_cylinder_ends`: the integrated maximum principle.
 
 ## References
 
-* M. Abouzaid and P. Seidel, *An open string analogue of Viterbo functoriality*, Geom. Topol.
-  **14** (2010), 627--718; arXiv:0712.3177v2, Lemma 7.2.
+* M. Abouzaid and P. Seidel, _An open string analogue of Viterbo functoriality_, Geom. Topol.
+  *14* (2010), 627--718; arXiv:0712.3177v2, Lemma 7.2.
 -/
 
 public section
@@ -83,7 +93,8 @@ namespace TauCeti
 
 /-! ### The cutoff functions -/
 
-/-- The primitive `x ↦ ∫_{a'}^x f` of a function vanishing on `(-∞, a']` vanishes there too. -/
+/-- The primitive $`x \mapsto \int_{a'}^x f` of a function vanishing on $`(-\infty, a']` vanishes
+there too. -/
 private theorem primitive_eq_zero {f : ℝ → ℝ} {a' x : ℝ} (hf : ∀ τ ≤ a', f τ = 0)
     (hx : x ≤ a') : ∫ τ in a'..x, f τ = 0 := by
   rw [intervalIntegral.integral_congr (g := fun _ ↦ (0 : ℝ)) fun τ hτ ↦ ?_]
@@ -91,9 +102,9 @@ private theorem primitive_eq_zero {f : ℝ → ℝ} {a' x : ℝ} (hf : ∀ τ �
   · rw [uIcc_of_ge hx] at hτ
     exact hf τ hτ.2
 
-/-! ### The coordinates `(s, t)` of the plane -/
+/-! ### The coordinates $`(s, t)` of the plane -/
 
-/-- The real coordinates `(s, t) ↦ s + t i` of the plane, as a continuous linear map. -/
+/-- The real coordinates $`(s, t) \mapsto s + t i` of the plane, as a continuous linear map. -/
 private abbrev planeCoord : ℝ × ℝ →L[ℝ] ℂ :=
   (equivRealProdCLM.symm : ℝ × ℝ →L[ℝ] ℂ)
 
@@ -106,7 +117,7 @@ private theorem planeCoord_one_zero : planeCoord (1, 0) = 1 := by
 private theorem planeCoord_zero_one : planeCoord (0, 1) = I := by
   simp [planeCoord_apply]
 
-/-- The derivative of a function on `ℂ` read in the coordinates `(s, t)`. -/
+/-- The derivative of a function on $`\mathbb{C}` read in the coordinates $`(s, t)`. -/
 private theorem hasFDerivAt_comp_planeCoord {F : ℂ → ℝ} {p : ℝ × ℝ}
     (hF : DifferentiableAt ℝ F (planeCoord p)) :
     HasFDerivAt (F ∘ planeCoord) ((fderiv ℝ F (planeCoord p)).comp planeCoord) p :=
@@ -117,8 +128,11 @@ private theorem hasFDerivAt_comp_planeCoord {F : ℂ → ℝ} {p : ℝ × ℝ}
 
 variable {G θs θt κ : ℂ → ℝ} {Ψ : ℝ → ℝ} {a b : ℝ}
 
-/-- The integrand `φ(G) |∇G|² + ψ(G) (∂ₛ θₜ - ∂ₜ θₛ) - ∂ₛκ Φ(G)` of the integral identity, for the
-tent `φ` on `[a', b']`, its primitive `ψ` and the primitive `Φ` of `φ Ψ`. -/
+/-- The integrand
+$`\varphi(G) |\nabla G|^2 + \psi(G) (\partial_s \theta_t - \partial_t \theta_s) - \partial_s\kappa \Phi(G)`
+of the integral identity, for the tent $`\varphi` on $`[a', b']`, its primitive $`\psi` and the
+primitive $`\Phi` of $`\varphi \Psi`.
+-/
 private def imIntegrand (G θs θt κ : ℂ → ℝ) (Ψ : ℝ → ℝ) (a' b' : ℝ) (w : ℂ) : ℝ :=
   barTent (a', b') (G w) * (fderiv ℝ G w 1 ^ 2 + fderiv ℝ G w I ^ 2) +
     (∫ τ in a'..G w, barTent (a', b') τ) * (fderiv ℝ θt w 1 - fderiv ℝ θs w I) -
@@ -140,8 +154,8 @@ private theorem continuous_imIntegrand (hG : ContDiff ℝ 1 G) (hθs : ContDiff 
       ((hdθt.clm_apply continuous_const).sub (hdθs.clm_apply continuous_const)))).sub
     ((hdκ.clm_apply continuous_const).mul (hΦ.comp hG.continuous))
 
-/-- The slope term `-∂ₛκ Φ(G)` is nonnegative when `Ψ ∂ₛκ ≤ 0` on the band at the points where
-`G > a`. -/
+/-- The slope term $`-\partial_s\kappa \Phi(G)` is nonnegative when $`\Psi \partial_s\kappa \le 0`
+on the band at the points where $`G > a`. -/
 private theorem neg_fderiv_mul_primitive_nonneg {a' b' : ℝ} (ha' : a ≤ a') (hb' : b' ≤ b)
     (hκΨ : ∀ w, a < G w → ∀ x, a < x → x < b → Ψ x * fderiv ℝ κ w 1 ≤ 0) (w : ℂ) :
     0 ≤ -(fderiv ℝ κ w 1 * ∫ τ in a'..G w, barTent (a', b') τ * Ψ τ) := by
@@ -156,8 +170,9 @@ private theorem neg_fderiv_mul_primitive_nonneg {a' b' : ℝ} (ha' : a ≤ a') (
       have hτΨ := hκΨ w (by linarith) τ (by linarith) (by linarith)
       nlinarith [barTent_nonneg (a', b') τ]
 
-/-- The integrand is nonnegative when `a ≤ a'`, `b' ≤ b`, the curl is nonnegative where `G > a`,
-and `Ψ(x) ∂ₛκ(w) ≤ 0` for `x` in the band `(a, b)` and `G w > a`. -/
+/-- The integrand is nonnegative when $`a \le a'`, $`b' \le b`, the curl is nonnegative where
+$`G > a`, and $`\Psi(x) \partial_s\kappa(w) \le 0` for $`x` in the band $`(a, b)` and
+{lean}`G w > a`. -/
 private theorem imIntegrand_nonneg {a' b' : ℝ} (ha' : a ≤ a') (hb' : b' ≤ b)
     (hcurl : ∀ w, a < G w → 0 ≤ fderiv ℝ θt w 1 - fderiv ℝ θs w I)
     (hκΨ : ∀ w, a < G w → ∀ x, a < x → x < b → Ψ x * fderiv ℝ κ w 1 ≤ 0) (w : ℂ) :
@@ -171,12 +186,12 @@ private theorem imIntegrand_nonneg {a' b' : ℝ} (ha' : a ≤ a') (hb' : b' ≤ 
   · exact mul_nonneg (intervalIntegral.integral_nonneg h.le fun τ _ ↦ barTent_nonneg _ _)
       (hcurl w (by linarith))
 
-/-- The flux `ψ(G) θₜ - κ Φ(G)` in the direction `s`, for the primitive `ψ` of the tent on
-`[a', b']` and the primitive `Φ` of the tent times `Ψ`. -/
+/-- The flux $`\psi(G) \theta_t - \kappa \Phi(G)` in the direction $`s`, for the primitive $`\psi`
+of the tent on $`[a', b']` and the primitive $`\Phi` of the tent times {lean}`Ψ`. -/
 private def imFluxS (G θt κ : ℂ → ℝ) (Ψ : ℝ → ℝ) (a' b' : ℝ) (w : ℂ) : ℝ :=
   (∫ τ in a'..G w, barTent (a', b') τ) * θt w - κ w * ∫ τ in a'..G w, barTent (a', b') τ * Ψ τ
 
-/-- The flux `-ψ(G) θₛ` in the direction `t`. -/
+/-- The flux $`-\psi(G) \theta_s` in the direction $`t`. -/
 private def imFluxT (G θs : ℂ → ℝ) (a' b' : ℝ) (w : ℂ) : ℝ :=
   -((∫ τ in a'..G w, barTent (a', b') τ) * θs w)
 
@@ -192,16 +207,18 @@ private theorem contDiff_imFluxT (hG : ContDiff ℝ 1 G) (hθs : ContDiff ℝ 1 
   unfold imFluxT
   exact ((((continuous_barTent (a', b')).contDiff_primitive a').comp hG).mul hθs).neg
 
-/-- The flux in the direction `s` vanishes where `G ≤ a'`. -/
+/-- The flux in the direction $`s` vanishes where $`G \le a'`. -/
 private theorem imFluxS_eq_zero {a' b' : ℝ} {w : ℂ} (hw : G w ≤ a') :
     imFluxS G θt κ Ψ a' b' w = 0 := by
   have hφ0 : ∀ τ ≤ a', barTent (a', b') τ = 0 := fun τ hτ ↦ barTent_eq_zero_iff.2 (.inl hτ)
   rw [imFluxS, primitive_eq_zero hφ0 hw,
     primitive_eq_zero (fun τ hτ ↦ by rw [hφ0 τ hτ, zero_mul]) hw, zero_mul, mul_zero, sub_zero]
 
-/-- **The divergence of the fluxes** is `φ(G) |∇G|² + ψ(G) dθ - ∂ₛκ Φ(G)`. On the band, where the
-tent `φ` may be nonzero, `dG ∧ θ = |∇G|² ds ∧ dt + κ Ψ(G) dG ∧ dt`, and the derivative of `κ Φ(G)`
-removes the last term, leaving `∂ₛκ Φ(G)`. -/
+/-- *The divergence of the fluxes* is
+$`\varphi(G) |\nabla G|^2 + \psi(G) d\theta - \partial_s\kappa \Phi(G)`. On the band, where the tent
+$`\varphi` may be nonzero,
+$`dG \wedge \theta = |\nabla G|^2 ds \wedge dt + \kappa \Psi(G) dG \wedge dt`, and the derivative of
+$`\kappa \Phi(G)` removes the last term, leaving $`\partial_s\kappa \Phi(G)`. -/
 private theorem fderiv_imFluxS_add_fderiv_imFluxT (hG : ContDiff ℝ 1 G) (hθs : ContDiff ℝ 1 θs)
     (hθt : ContDiff ℝ 1 θt) (hκ : ContDiff ℝ 1 κ) (hΨ : Continuous Ψ)
     (hcollar : ∀ w, a < G w → G w < b →
@@ -234,10 +251,11 @@ private theorem fderiv_imFluxS_add_fderiv_imFluxT (hG : ContDiff ℝ 1 G) (hθs 
     simp only [φ]
     ring
 
-/-- **The integral identity**: the integral of `φ(G) |∇G|² + ψ(G) dθ - ∂ₛκ Φ(G)` over a fundamental
-domain `[-S, S] × [c, c + 1]` of the cylinder, beyond whose ends `G ≤ a'`, vanishes. By Mathlib's
+/-- *The integral identity*: the integral of
+$`\varphi(G) |\nabla G|^2 + \psi(G) d\theta - \partial_s\kappa \Phi(G)` over a fundamental domain
+$`[-S, S] \times [c, c + 1]` of the cylinder, beyond whose ends $`G \le a'`, vanishes. By Mathlib's
 divergence theorem on a rectangle it is the flux through the boundary, and the fluxes vanish on the
-two ends and are periodic in `t`. -/
+two ends and are periodic in $`t`. -/
 private theorem integral_imIntegrand_eq_zero (hG : ContDiff ℝ 1 G) (hθs : ContDiff ℝ 1 θs)
     (hθt : ContDiff ℝ 1 θt) (hκ : ContDiff ℝ 1 κ) (hΨ : Continuous Ψ) (hGper : Periodic G I)
     (hθsper : Periodic θs I)
@@ -282,7 +300,7 @@ private theorem integral_imIntegrand_eq_zero (hG : ContDiff ℝ 1 G) (hθs : Con
 
 /-! ### The integrated maximum principle -/
 
-/-- The integrand is positive at a point of the band `a' < G < b'` at which `dG ≠ 0`. -/
+/-- The integrand is positive at a point of the band $`a' < G < b'` at which $`dG \ne 0`. -/
 private theorem imIntegrand_pos {a' b' : ℝ} (ha' : a ≤ a') (hb' : b' ≤ b)
     (hcurl : ∀ w, a < G w → 0 ≤ fderiv ℝ θt w 1 - fderiv ℝ θs w I)
     (hκΨ : ∀ w, a < G w → ∀ x, a < x → x < b → Ψ x * fderiv ℝ κ w 1 ≤ 0) {w : ℂ}
@@ -303,14 +321,17 @@ private theorem imIntegrand_pos {a' b' : ℝ} (ha' : a ≤ a') (hb' : b' ≤ b)
   have hφ : 0 < barTent (a', b') (G w) := barTent_pos_iff.2 ⟨h₁, h₂⟩
   nlinarith [mul_pos hφ hgrad, neg_fderiv_mul_primitive_nonneg ha' hb' hκΨ w]
 
-/-- **The integrated maximum principle on the cylinder.** Let `G : ℂ → ℝ` be a `C¹` function,
-`θ = θₛ ds + θₜ dt` a `C¹` one-form on the plane, with `G` and `θₛ` periodic under `w ↦ w + i`, and
-`κ : ℂ → ℝ` a `C¹` function. Suppose that the curl `∂ₛ θₜ - ∂ₜ θₛ` is nonnegative where `G > a`,
-that on the band `a < G < b` the form is `θ = -∂ₜ G ds + (∂ₛ G + κ Ψ(G)) dt` for a continuous `Ψ`,
-that `Ψ(x) ∂ₛκ(w) ≤ 0` for `x` in the band and `w` with `G w > a`, and that `G ≤ a` on the ends
-`|ℜ w| ≥ S`. Then `G ≤ a` everywhere.
+/-- *The integrated maximum principle on the cylinder.* Let $`G : \mathbb{C} \to \mathbb{R}` be a
+$`C^1` function, $`\theta = \theta_s ds + \theta_t dt` a $`C^1` one-form on the plane, with
+{lean}`G` and $`\theta_s` periodic under $`w \mapsto w + i`, and
+$`\kappa : \mathbb{C} \to \mathbb{R}` a $`C^1` function. Suppose that the curl
+$`\partial_s \theta_t - \partial_t \theta_s` is nonnegative where $`G > a`, that on the band
+$`a < G < b` the form is $`\theta = -\partial_t G ds + (\partial_s G + \kappa \Psi(G)) dt` for a
+continuous {lean}`Ψ`, that $`\Psi(x) \partial_s\kappa(w) \le 0` for $`x` in the band and {lean}`w`
+with {lean}`G w > a`, and that $`G \le a` on the ends $`|\mathfrak{R} w| \ge S`. Then $`G \le a`
+everywhere.
 
-For a constant `κ` the sign condition is empty. -/
+For a constant {lean}`κ` the sign condition is empty. -/
 theorem le_of_curl_nonneg_of_le_cylinder_ends (hG : ContDiff ℝ 1 G) (hθs : ContDiff ℝ 1 θs)
     (hθt : ContDiff ℝ 1 θt) (hκ : ContDiff ℝ 1 κ) (hΨ : Continuous Ψ) (hGper : Periodic G I)
     (hθsper : Periodic θs I) (hab : a < b)

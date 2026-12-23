@@ -7,28 +7,31 @@ module
 
 public import Mathlib.Analysis.Complex.CauchyIntegral
 public import Mathlib.Analysis.Normed.Module.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of a holomorphic function from its values on a dense set
 
 The derivative of a function holomorphic on an open set is continuous there, so a continuous
-function on that set that agrees with it on a set `s` agrees with it at every point of the open
-set in the closure of `s`.
+function on that set that agrees with it on a set $`s` agrees with it at every point of the open
+set in the closure of $`s`.
 
 ## Main results
 
-* `DifferentiableOn.hasDerivAt_of_mem_closure`: if `f` is holomorphic on an open set `U`, has
-  derivative `g w` at every `w ∈ s`, and `g` is continuous on `U`, then `f` has derivative `g z`
-  at every `z ∈ U` in the closure of `s`.
+* {forward}`DifferentiableOn.hasDerivAt_of_mem_closure`: if $`f` is holomorphic on an open set $`U`,
+  has derivative $`g(w)` at every $`w \in s`, and $`g` is continuous on $`U`, then $`f` has
+  derivative $`g(z)` at every $`z \in U` in the closure of $`s`.
 -/
 
 public section
 
 open Set UniformSpace
 
-/-- Let `f : ℂ → E` be holomorphic on an open set `U` and `g` continuous on `U`. If `f` has
-derivative `g w` at every point `w ∈ s`, then `f` has derivative `g z` at every point `z ∈ U` of
-the closure of `s`. -/
+/-- Let $`f : \mathbb{C} \to E` be holomorphic on an open set {lean}`U` and {lean}`g` continuous on
+{lean}`U`. If {lean}`f` has derivative $`g(w)` at every point $`w \in s`, then {lean}`f` has
+derivative {lean}`g z` at every point $`z \in U` of the closure of {lean}`s`. -/
 theorem DifferentiableOn.hasDerivAt_of_mem_closure {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {f g : ℂ → E} {U s : Set ℂ} (hf : DifferentiableOn ℂ f U) (hU : IsOpen U)
     (hg : ContinuousOn g U) (h : ∀ w ∈ s, HasDerivAt f (g w) w) {z : ℂ}

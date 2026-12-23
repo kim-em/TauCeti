@@ -8,18 +8,21 @@ module
 public import TauCeti.Analysis.Complex.Fuchsian.Cusp.Basic
 public import Mathlib.GroupTheory.Index
 
+set_option doc.verso true
+
 /-!
 # Cusps and finite-index subgroups
 
 A boundary point is parabolic for a finite-index subgroup exactly when it is parabolic for the
-larger group. A positive power of a parabolic element fixing the point lies in the smaller
-group. Consequently the two groups have the same cusp points, although their cusp orbit sets
-can differ. The fibre of the cusp-orbit map is therefore the full boundary-orbit fibre. This
-is the projective counterpart of Mathlib's `IsCusp.of_isFiniteRelIndex` for subgroups of
-`GL(2, ℝ)`.
+larger group. A positive power of a parabolic element fixing the point lies in the smaller group.
+Consequently the two groups have the same cusp points, although their cusp orbit sets can differ.
+The fibre of the cusp-orbit map is therefore the full boundary-orbit fibre. This is the projective
+counterpart of Mathlib's
+{name (scope := "Mathlib.NumberTheory.ModularForms.Cusps")}`IsCusp.of_isFiniteRelIndex` for
+subgroups of $`\operatorname{GL}(2, \mathbb{R})`.
 
-The positive-power argument follows `Mathlib/NumberTheory/ModularForms/Cusps.lean`, adapted to
-Tau Ceti's effective projective action and cusp-point carrier.
+The positive-power argument follows {module -checked}`Mathlib.NumberTheory.ModularForms.Cusps`,
+adapted to Tau Ceti's effective projective action and cusp-point carrier.
 -/
 
 public noncomputable section

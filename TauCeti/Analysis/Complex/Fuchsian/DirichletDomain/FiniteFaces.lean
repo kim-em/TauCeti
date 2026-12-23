@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Complex.Fuchsian.DirichletDomain.Finite
 public import TauCeti.Analysis.Complex.UpperHalfPlane.DirichletDomain.Irredundant
 
+set_option doc.verso true
+
 /-!
 # Finite face covers of Fuchsian Dirichlet domains
 
@@ -22,8 +24,8 @@ its retained faces contain relative open geodesic intervals.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, §9.4.
-* Svetlana Katok, *Fuchsian Groups*, §§3.2 and 4.2.
+* Alan Beardon, _The Geometry of Discrete Groups_, §9.4.
+* Svetlana Katok, _Fuchsian Groups_, §§3.2 and 4.2.
 -/
 
 public section

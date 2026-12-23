@@ -9,48 +9,54 @@ public import TauCeti.Analysis.Complex.RootsOfUnity.Descent
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Elliptic
 public import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Manifold
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local charts at elliptic orbits
 
-Let `Γ ≤ PSL(2, ℝ)` be a subgroup and `z` a point of the upper half-plane with finite stabilizer
-of order `m`. The orbit space of a small hyperbolic disc about `z` under that stabilizer maps to an
-open subset of the coarse orbit quotient `Γ \ ℍ` as soon as the disc is precisely invariant
-(`Subgroup.eventually_isOpenEmbedding_orbitRelQuotientMap_stabilizerBall`). This file packages the
-local quotient coordinate on that open subset as a chart `Subgroup.stabilizerBallQuotientChart`,
-an open partial homeomorphism from `Γ \ ℍ` to `ℂ` sending the orbit of a point `τ` of the disc to
-`discCoordinate z τ ^ m` (`Subgroup.stabilizerBallQuotientChart_mk`). On the free locus `m = 1` and
-the chart is the disc coordinate pushed forward along the orbit projection; at an elliptic point it
-is the cyclic quotient model `u ↦ u ^ m`.
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be a subgroup and $`z` a point of the upper
+half-plane with finite stabilizer of order $`m`. The orbit space of a small hyperbolic disc about
+$`z` under that stabilizer maps to an open subset of the coarse orbit quotient
+$`\Gamma \backslash \mathbb{H}` as soon as the disc is precisely invariant
+({name}`Subgroup.eventually_isOpenEmbedding_orbitRelQuotientMap_stabilizerBall`). This file packages
+the local quotient coordinate on that open subset as a chart
+{forward}`Subgroup.stabilizerBallQuotientChart`, an open partial homeomorphism from
+$`\Gamma \backslash \mathbb{H}` to $`\mathbb{C}` sending the orbit of a point $`\tau` of the disc to
+$`\operatorname{discCoordinate}(z, \tau)^m` ({forward}`Subgroup.stabilizerBallQuotientChart_mk`). On
+the free locus $`m = 1` and the chart is the disc coordinate pushed forward along the orbit
+projection; at an elliptic point it is the cyclic quotient model $`u \mapsto u^m`.
 
-Near a point `τ` whose orbit lies in the source of the chart at `z`, the chart composed with the
-orbit projection is `discCoordinate z (g • ·) ^ m` for a group element `g` moving `τ` into the
-disc, hence holomorphic. Consequently the transition map between the charts at `z` and `z'` is the
-descent through `u ↦ u ^ m` of a holomorphic function invariant under the `m`-th roots of unity,
-and descent preserves holomorphy (`TauCeti.differentiableOn_descendPow`). These are the local
-inputs that make the atlas of all such charts a holomorphic atlas on `Γ \ ℍ`.
+Near a point $`\tau` whose orbit lies in the source of the chart at $`z`, the chart composed with
+the orbit projection is $`\operatorname{discCoordinate}(z, g \cdot (\cdot))^m` for a group element
+$`g` moving $`\tau` into the disc, hence holomorphic. Consequently the transition map between the
+charts at $`z` and $`z'` is the descent through $`u \mapsto u^m` of a holomorphic function invariant
+under the $`m`-th roots of unity, and descent preserves holomorphy
+({name}`TauCeti.differentiableOn_descendPow`). These are the local inputs that make the atlas of all
+such charts a holomorphic atlas on $`\Gamma \backslash \mathbb{H}`.
 
-The cyclic quotient model follows Farkas–Kra, *Riemann Surfaces*, Chapter IV §9, and Katok,
-*Fuchsian Groups*, §2.4.
+The cyclic quotient model follows Farkas–Kra, _Riemann Surfaces_, Chapter IV §9, and Katok,
+_Fuchsian Groups_, §2.4.
 
 ## Main declarations
 
-* `Subgroup.stabilizerBallQuotientChart`: the chart at the orbit of `z`, with
-  `Subgroup.stabilizerBallQuotientChart_mk` computing it on orbits,
-  `Subgroup.mem_stabilizerBallQuotientChart_source_iff` describing its source, and
-  `Subgroup.stabilizerBallQuotientChart_symm_pow` computing its inverse.
-* `Subgroup.exists_stabilizerBallQuotientChart_quotientMk_eventuallyEq` and
-  `Subgroup.mdifferentiableAt_stabilizerBallQuotientChart_comp_quotientMk`: the chart composed with
-  the orbit projection is locally a power of a disc coordinate, hence holomorphic.
-* `Subgroup.differentiableOn_stabilizerBallQuotientChart_symm_trans`: transition maps between two
-  charts are holomorphic, being descents through `u ↦ u ^ m` of holomorphic pullbacks to the disc
-  coordinate.
+* {forward}`Subgroup.stabilizerBallQuotientChart`: the chart at the orbit of $`z`, with
+  {forward}`Subgroup.stabilizerBallQuotientChart_mk` computing it on orbits,
+  {forward}`Subgroup.mem_stabilizerBallQuotientChart_source_iff` describing its source, and
+  {forward}`Subgroup.stabilizerBallQuotientChart_symm_pow` computing its inverse.
+* {forward}`Subgroup.exists_stabilizerBallQuotientChart_quotientMk_eventuallyEq` and
+  {forward}`Subgroup.mdifferentiableAt_stabilizerBallQuotientChart_comp_quotientMk`: the chart
+  composed with the orbit projection is locally a power of a disc coordinate, hence holomorphic.
+* {forward}`Subgroup.differentiableOn_stabilizerBallQuotientChart_symm_trans`: transition maps
+  between two charts are holomorphic, being descents through $`u \mapsto u^m` of holomorphic
+  pullbacks to the disc coordinate.
 
 ## References
 
-* Hershel Farkas and Irwin Kra, *Riemann Surfaces*, Graduate Texts in Mathematics 71, Springer,
+* Hershel Farkas and Irwin Kra, _Riemann Surfaces_, Graduate Texts in Mathematics 71, Springer,
   second edition, 1992, Chapter IV §9.
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago
   Press, 1992, §2.4.
 -/
 
@@ -65,11 +71,12 @@ namespace Subgroup
 variable {Γ : Subgroup PSL(2, ℝ)} {z : ℍ} {ε : ℝ} [Finite (stabilizer Γ z)] (hε : 0 < ε)
   (hopen : IsOpenEmbedding (stabilizerBall Γ z ε).orbitRelQuotientMap)
 
-/-- **The chart at the orbit of `z`.** Its source is the image in `Γ \ ℍ` of the local orbit space
-of the hyperbolic disc of radius `ε` about `z`, assumed to embed openly, and its target is the
-Euclidean disc of radius `tanh (ε / 2) ^ m`, where `m` is the order of the stabilizer of `z`. It
-sends the orbit of a point `τ` of the disc to `discCoordinate z τ ^ m`
-(`Subgroup.stabilizerBallQuotientChart_mk`). -/
+/-- *The chart at the orbit of {lean}`z`.* Its source is the image in
+$`\Gamma \backslash \mathbb{H}` of the local orbit space of the hyperbolic disc of radius {lean}`ε`
+about {lean}`z`, assumed to embed openly, and its target is the Euclidean disc of radius
+$`\tanh(\varepsilon / 2)^m`, where $`m` is the order of the stabilizer of {lean}`z`. It sends the
+orbit of a point $`\tau` of the disc to {forward_lean}`discCoordinate z τ ^ m`
+({forward}`Subgroup.stabilizerBallQuotientChart_mk`). -/
 def stabilizerBallQuotientChart : OpenPartialHomeomorph (orbitRel.Quotient Γ ℍ) ℂ :=
   haveI : Nonempty (orbitRel.Quotient (stabilizer Γ z) (stabilizerBall Γ z ε)) :=
     ⟨Quotient.mk _ ⟨z, (mem_stabilizerBall Γ z ε).2 (by rwa [dist_self])⟩⟩
@@ -96,8 +103,9 @@ theorem stabilizerBallQuotientChart_target :
       ball 0 (Real.tanh (ε / 2) ^ Nat.card (stabilizer Γ z)) := by
   simp [stabilizerBallQuotientChart, ← ball_zero_eq]
 
-/-- In the chart at the orbit of `z`, the orbit of a point `τ` of the hyperbolic disc has
-coordinate the `m`-th power of its disc coordinate, `m` the order of the stabilizer of `z`. -/
+/-- In the chart at the orbit of {lean}`z`, the orbit of a point {lean}`τ` of the hyperbolic disc
+has coordinate the $`m`-th power of its disc coordinate, $`m` the order of the stabilizer of
+{lean}`z`. -/
 @[simp]
 theorem stabilizerBallQuotientChart_mk {τ : ℍ} (hτ : dist τ z < ε) :
     stabilizerBallQuotientChart hε hopen (Quotient.mk _ τ) =
@@ -110,8 +118,9 @@ theorem stabilizerBallQuotientChart_mk {τ : ℍ} (hτ : dist τ z < ε) :
     hopen.toOpenPartialHomeomorph_left_inv, IsOpenEmbedding.toOpenPartialHomeomorph_apply,
     coe_stabilizerBallQuotientHomeomorph_mk]
 
-/-- The orbit of `τ` lies in the source of the chart at the orbit of `z` exactly when some element
-of `Γ` moves `τ` into the hyperbolic disc of radius `ε` about `z`. -/
+/-- The orbit of {lean}`τ` lies in the source of the chart at the orbit of {lean}`z` exactly when
+some element of {lean}`Γ` moves {lean}`τ` into the hyperbolic disc of radius {lean}`ε` about
+{lean}`z`. -/
 theorem mem_stabilizerBallQuotientChart_source_iff {τ : ℍ} :
     Quotient.mk _ τ ∈ (stabilizerBallQuotientChart hε hopen).source ↔
       ∃ g : Γ, dist (g • τ) z < ε := by
@@ -130,8 +139,9 @@ theorem mem_stabilizerBallQuotientChart_source_iff {τ : ℍ} :
     rw [SubMulAction.orbitRelQuotientMap_mk]
     exact Quotient.sound (orbitRel_apply.mpr (mem_orbit τ g))
 
-/-- The inverse of the chart at the orbit of `z` sends the `m`-th power of a point `w` of the disc
-of radius `tanh (ε / 2)` to the orbit of the point with disc coordinate `w`. -/
+/-- The inverse of the chart at the orbit of {lean}`z` sends the $`m`-th power of a point {lean}`w`
+of the disc of radius $`\operatorname{tanh}(\varepsilon / 2)` to the orbit of the point with disc
+coordinate {lean}`w`. -/
 theorem stabilizerBallQuotientChart_symm_pow {w : ℂ} (hw : ‖w‖ < Real.tanh (ε / 2)) :
     (stabilizerBallQuotientChart hε hopen).symm (w ^ Nat.card (stabilizer Γ z)) =
       Quotient.mk _
@@ -145,9 +155,10 @@ theorem stabilizerBallQuotientChart_symm_pow {w : ℂ} (hw : ‖w‖ < Real.tanh
   exact (stabilizerBallQuotientChart hε hopen).left_inv
     ((mem_stabilizerBallQuotientChart_source_iff hε hopen).2 ⟨(1 : Γ), by simpa using hτε⟩)
 
-/-- Near a point `τ` whose orbit lies in the source of the chart at the orbit of `z`, the chart
-composed with the orbit projection is `discCoordinate z (g • ·) ^ m`, where `g ∈ Γ` moves `τ` into
-the hyperbolic disc about `z` and `m` is the order of the stabilizer of `z`. -/
+/-- Near a point {lean}`τ` whose orbit lies in the source of the chart at the orbit of {lean}`z`,
+the chart composed with the orbit projection is
+$`\operatorname{discCoordinate}(z, g \cdot (\cdot))^m`, where $`g \in \Gamma` moves {lean}`τ` into
+the hyperbolic disc about {lean}`z` and $`m` is the order of the stabilizer of {lean}`z`. -/
 theorem exists_stabilizerBallQuotientChart_quotientMk_eventuallyEq {τ : ℍ}
     (hτ : Quotient.mk _ τ ∈ (stabilizerBallQuotientChart hε hopen).source) :
     ∃ g : Γ, (fun σ : ℍ ↦ stabilizerBallQuotientChart hε hopen (Quotient.mk _ σ)) =ᶠ[𝓝 τ]
@@ -159,8 +170,8 @@ theorem exists_stabilizerBallQuotientChart_quotientMk_eventuallyEq {τ : ℍ}
   rw [← stabilizerBallQuotientChart_mk hε hopen (mem_ball.1 hσ)]
   exact congrArg _ (Quotient.sound (orbitRel_apply.mpr (mem_orbit σ g))).symm
 
-/-- The chart at the orbit of `z` composed with the orbit projection is holomorphic at every point
-whose orbit lies in the source of the chart. -/
+/-- The chart at the orbit of {lean}`z` composed with the orbit projection is holomorphic at every
+point whose orbit lies in the source of the chart. -/
 theorem mdifferentiableAt_stabilizerBallQuotientChart_comp_quotientMk {τ : ℍ}
     (hτ : Quotient.mk _ τ ∈ (stabilizerBallQuotientChart hε hopen).source) :
     MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ)
@@ -208,8 +219,9 @@ theorem differentiableAt_comp_stabilizerBallQuotientChart_symm_pow
     ((hF.comp (ψ w₀)
       (mdifferentiableAt_ofComplex him)).comp w₀ hψd)).congr_of_eventuallyEq heq
 
-/-- The transition map between the charts at the orbits of `z` and `z'` is holomorphic on its
-domain: it is the descent through `u ↦ u ^ m` of its pullback to the disc coordinate at `z`. -/
+/-- The transition map between the charts at the orbits of {lean}`z` and {lean}`z'` is holomorphic
+on its domain: it is the descent through $`u \mapsto u^m` of its pullback to the disc coordinate at
+{lean}`z`. -/
 theorem differentiableOn_stabilizerBallQuotientChart_symm_trans {z' : ℍ} {ε' : ℝ}
     [Finite (stabilizer Γ z')] (hε' : 0 < ε')
     (hopen' : IsOpenEmbedding (stabilizerBall Γ z' ε').orbitRelQuotientMap) :
@@ -253,12 +265,12 @@ theorem differentiableOn_stabilizerBallQuotientChart_symm_trans {z' : ℍ} {ε' 
   rw [hdesc]
   exact (differentiableOn_descendPow hs_open hFd hinv).mono hsub
 
-/-- **The elliptic chart at the orbit of `z` does not depend on the invariant disc.** The charts
-at the orbit of `z` built from the invariant discs of radii `ε` and `ε'`, both positive, agree at
-every point of the domain of the transition between them, that is at every point `u` of the target
-of the first chart whose inverse image belongs to the source of the second, so the two charts
-define the same local complex structure on the coarse quotient. Being the characteristic
-computation rule for that independence, it is recorded as a simp lemma. -/
+/-- *The elliptic chart at the orbit of {lean}`z` does not depend on the invariant disc.* The charts
+at the orbit of {lean}`z` built from the invariant discs of radii {lean}`ε` and {lean}`ε'`, both
+positive, agree at every point of the domain of the transition between them, that is at every point
+{lean}`u` of the target of the first chart whose inverse image belongs to the source of the second,
+so the two charts define the same local complex structure on the coarse quotient. Being the
+characteristic computation rule for that independence, it is recorded as a simp lemma. -/
 @[simp]
 theorem stabilizerBallQuotientChart_trans_apply {ε' : ℝ} (hε' : 0 < ε')
     (hopen' : IsOpenEmbedding (stabilizerBall Γ z ε').orbitRelQuotientMap) {u : ℂ}

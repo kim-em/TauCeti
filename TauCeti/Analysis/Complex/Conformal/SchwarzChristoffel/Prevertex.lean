@@ -16,56 +16,60 @@ import TauCeti.Analysis.Complex.Conformal.Reflection.Corner
 import TauCeti.Analysis.Complex.Conformal.Reflection.HalfStripExterior
 import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
 import TauCeti.Analysis.Contour.PolarPart.PartialFraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The prevertex residues of the pre-Schwarzian derivative
 
 A conformal map of the upper half-plane onto a polygon is holomorphic across each open boundary
 interval between two consecutive prevertices, and its pre-Schwarzian derivative
-`logDeriv (deriv f) = f'' / f'` continues across those intervals to a conjugation-symmetric
-function `φ` holomorphic off the prevertices.  This file computes the residue of `φ` at a
-prevertex and turns the resulting partial-fraction expansion into the Schwarz--Christoffel
-formula.
+$`\operatorname{logDeriv}(\operatorname{deriv}(f)) = f'' / f'` continues across those intervals to a
+conjugation-symmetric function $`\varphi` holomorphic off the prevertices. This file computes the
+residue of $`\varphi` at a prevertex and turns the resulting partial-fraction expansion into the
+Schwarz--Christoffel formula.
 
-At a prevertex the map has a **corner power form**: `f = w + h ^ β` near the prevertex inside the
-upper half-plane, for a holomorphic `h` with a simple zero there, where `β` is the interior angle
-divided by `π`.  The pre-Schwarzian derivative of such an `f` has residue asymptotic
-`(z - x) * f''(z) / f'(z) → β - 1` from above, and conjugation symmetry propagates that
-asymptotic to the punctured neighbourhood, so `β - 1` is the residue of `φ` at the prevertex.
-A prevertex may instead be carried to a vertex at infinity.  If that vertex has opening `β * π`
-with `0 < β < 2`, then `f` is a negative power `h ^ (-β)` up to an affine map and the residue is
-`-β - 1`; if it lies between two parallel sides, then `f` is a logarithm of a holomorphic function
-with a simple zero, up to an affine map, and the residue is `-1`.  If the two parallel sides point
-the same way, so that the vertex at infinity has opening `2 * π`, comparison with an explicit model
-of that end gives the residue `-3`.
-Once each prevertex contributes its residue and `φ` decays at infinity, partial fractions identify
-`φ` with `∑ i, e i / (z - a i)` and the integration theorem identifies `f` itself with an affine
-image of the Schwarz--Christoffel primitive.
+At a prevertex the map has a *corner power form*: $`f = w + h^{\beta}` near the prevertex inside the
+upper half-plane, for a holomorphic $`h` with a simple zero there, where $`\beta` is the interior
+angle divided by $`\pi`. The pre-Schwarzian derivative of such an $`f` has residue asymptotic
+$`(z - x) \cdot f''(z) / f'(z) \to \beta - 1` from above, and conjugation symmetry propagates that
+asymptotic to the punctured neighbourhood, so $`\beta - 1` is the residue of $`\varphi` at the
+prevertex. A prevertex may instead be carried to a vertex at infinity. If that vertex has opening
+$`\beta \cdot \pi` with $`0 < \beta < 2`, then $`f` is a negative power $`h^{-\beta}` up to an
+affine map and the residue is $`-\beta - 1`; if it lies between two parallel sides, then $`f` is a
+logarithm of a holomorphic function with a simple zero, up to an affine map, and the residue is
+$`-1`. If the two parallel sides point the same way, so that the vertex at infinity has opening
+$`2 \cdot \pi`, comparison with an explicit model of that end gives the residue $`-3`. Once each
+prevertex contributes its residue and $`\varphi` decays at infinity, partial fractions identify
+$`\varphi` with $`\sum_i e(i) / (z - a(i))` and the integration theorem identifies $`f` itself with
+an affine image of the Schwarz--Christoffel primitive.
 
 ## Main results
 
-* `TauCeti.tendsto_sub_mul_nhdsNE_of_tendsto_nhdsWithin_im_pos` -- for a conjugation-symmetric
-  `φ`, a residue asymptotic from the upper half-plane holds on the punctured neighbourhood.
-* `TauCeti.tendsto_sub_mul_nhdsNE_of_eqOn_add_cpow` -- the continuation of the pre-Schwarzian
-  derivative of a map with a corner power form has residue asymptotic `β - 1` at the
-  corner.
-* `TauCeti.tendsto_sub_mul_nhdsNE_of_sector` -- the same residue, derived from the geometric
-  sector and boundary-ray conditions at a polygonal corner.
-* `TauCeti.tendsto_sub_mul_nhdsNE_of_eqOn_div` -- the residue `-β - 1` at a prevertex carried to
-  a vertex at infinity of opening `β * π`.
-* `TauCeti.tendsto_sub_mul_nhdsNE_of_eqOn_exp` -- the residue `-1` at a prevertex carried to an
-  end between two parallel sides.
-* `TauCeti.tendsto_sub_mul_nhdsNE_of_halfStripExterior` -- the residue `-3` at a prevertex carried
-  to an end of opening `2 * π`.
-* `TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_tendsto` -- a map of the upper
+* {forward}`TauCeti.tendsto_sub_mul_nhdsNE_of_tendsto_nhdsWithin_im_pos` -- for a
+  conjugation-symmetric $`\varphi`, a residue asymptotic from the upper half-plane holds on the
+  punctured neighbourhood.
+* {forward}`TauCeti.tendsto_sub_mul_nhdsNE_of_eqOn_add_cpow` -- the continuation of the
+  pre-Schwarzian derivative of a map with a corner power form has residue asymptotic $`\beta - 1` at
+  the corner.
+* {forward}`TauCeti.tendsto_sub_mul_nhdsNE_of_sector` -- the same residue, derived from the
+  geometric sector and boundary-ray conditions at a polygonal corner.
+* {forward}`TauCeti.tendsto_sub_mul_nhdsNE_of_eqOn_div` -- the residue $`-\beta - 1` at a prevertex
+  carried to a vertex at infinity of opening $`\beta \cdot \pi`.
+* {forward}`TauCeti.tendsto_sub_mul_nhdsNE_of_eqOn_exp` -- the residue $`-1` at a prevertex carried
+  to an end between two parallel sides.
+* {forward}`TauCeti.tendsto_sub_mul_nhdsNE_of_halfStripExterior` -- the residue $`-3` at a prevertex
+  carried to an end of opening $`2 \cdot \pi`.
+* {forward}`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_tendsto` -- a map of the upper
   half-plane whose pre-Schwarzian derivative continues with at most simple poles of residues
-  `e i` at the prevertices `a i` and decays at infinity is an affine image of the
+  $`e(i)` at the prevertices $`a(i)` and decays at infinity is an affine image of the
   Schwarz--Christoffel primitive for those data.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -76,9 +80,10 @@ namespace TauCeti
 
 /-! ### The residue at a single prevertex -/
 
-/-- **A residue asymptotic from above extends to a punctured disc.**  Let `φ` be holomorphic on a
-punctured disc about a real point `x` and symmetric under conjugation.  If `(z - x) * φ z` tends to
-`L` as `z` tends to `x` through the upper half-plane, then it tends to `L` from any direction. -/
+/-- *A residue asymptotic from above extends to a punctured disc.* Let {lean}`φ` be holomorphic on a
+punctured disc about a real point {lean}`x` and symmetric under conjugation. If
+$`(z - x) \cdot \varphi(z)` tends to {lean}`L` as $`z` tends to {lean}`x` through the upper
+half-plane, then it tends to {lean}`L` from any direction. -/
 theorem tendsto_sub_mul_nhdsNE_of_tendsto_nhdsWithin_im_pos {φ : ℂ → ℂ} {x r : ℝ} {L : ℂ}
     (hr : 0 < r) (hφ : DifferentiableOn ℂ φ (Metric.ball (x : ℂ) r \ {(x : ℂ)}))
     (hφconj : ∀ z ∈ Metric.ball (x : ℂ) r \ {(x : ℂ)},
@@ -97,11 +102,12 @@ theorem tendsto_sub_mul_nhdsNE_of_tendsto_nhdsWithin_im_pos {φ : ℂ → ℂ} {
       _ = (starRingEnd ℂ) ((z - (x : ℂ)) * φ z) := by rw [← map_sub, ← map_mul]
   exact tendsto_nhdsNE_of_tendsto_nhdsWithin_im_pos hr hmul hconj hlim
 
-/-- **The pre-Schwarzian derivative has residue asymptotic `β - 1` at a corner.**  Let `φ`
-be holomorphic on a punctured disc about a real point `x`, symmetric under conjugation, and agree
-with the pre-Schwarzian derivative of `f` above the axis near `x`.  If `f` has the corner power
-form `w + h ^ β` there, with `h` holomorphic and having a simple zero at `x`, then `(z - x) * φ z`
-tends to `β - 1` as `z` tends to `x` from any direction. -/
+/-- *The pre-Schwarzian derivative has residue asymptotic $`\beta - 1` at a corner.* Let {lean}`φ`
+be holomorphic on a punctured disc about a real point {lean}`x`, symmetric under conjugation, and
+agree with the pre-Schwarzian derivative of {lean}`f` above the axis near {lean}`x`. If {lean}`f`
+has the corner power form $`w + h^{\beta}` there, with {lean}`h` holomorphic and having a simple
+zero at {lean}`x`, then $`(z - x) \cdot \varphi(z)` tends to $`\beta - 1` as $`z` tends to {lean}`x`
+from any direction. -/
 theorem tendsto_sub_mul_nhdsNE_of_eqOn_add_cpow {φ f h : ℂ → ℂ} {x r : ℝ} {U : Set ℂ} {w β : ℂ}
     (hr : 0 < r) (hφ : DifferentiableOn ℂ φ (Metric.ball (x : ℂ) r \ {(x : ℂ)}))
     (hφconj : ∀ z ∈ Metric.ball (x : ℂ) r \ {(x : ℂ)},
@@ -125,14 +131,14 @@ theorem tendsto_sub_mul_nhdsNE_of_eqOn_add_cpow {φ f h : ℂ → ℂ} {x r : �
   rw [hfilter] at hcornerφ
   exact tendsto_sub_mul_nhdsNE_of_tendsto_nhdsWithin_im_pos hr hφ hφconj hcornerφ
 
-/-- **The pre-Schwarzian residue at a polygonal corner is its normalized angle minus one.**
-After translating the vertex `f x` and rotating and scaling by `b`, suppose a holomorphic
-map is continuous and injective on the closed upper part of a conjugation-symmetric open
-neighborhood `Ω` of `x`. Suppose it takes the open upper part into the sector
-`|arg w| < β * π / 2`, with boundary values on its two rays.
-If its pre-Schwarzian has a conjugation-symmetric holomorphic continuation `φ` to a punctured
-disc about `x`, then `(z - x) * φ z → β - 1` from every direction. Both convex and reentrant
-corners are allowed. No power representation or boundary differentiability is assumed. -/
+/-- *The pre-Schwarzian residue at a polygonal corner is its normalized angle minus one.* After
+translating the vertex {lean}`f x` and rotating and scaling by {lean}`b`, suppose a holomorphic map
+is continuous and injective on the closed upper part of a conjugation-symmetric open neighborhood
+{lean}`Ω` of {lean}`x`. Suppose it takes the open upper part into the sector
+$`|\arg w| < \beta \cdot \pi / 2`, with boundary values on its two rays. If its pre-Schwarzian has a
+conjugation-symmetric holomorphic continuation {lean}`φ` to a punctured disc about {lean}`x`, then
+$`(z - x) \cdot \varphi(z) \to \beta - 1` from every direction. Both convex and reentrant corners
+are allowed. No power representation or boundary differentiability is assumed. -/
 theorem tendsto_sub_mul_nhdsNE_of_sector {φ f : ℂ → ℂ} {x r β : ℝ} {Ω : Set ℂ} {b : ℂ}
     (hr : 0 < r) (hφ : DifferentiableOn ℂ φ (Metric.ball (x : ℂ) r \ {(x : ℂ)}))
     (hφconj : ∀ z ∈ Metric.ball (x : ℂ) r \ {(x : ℂ)},
@@ -185,20 +191,22 @@ theorem tendsto_sub_mul_nhdsNE_of_sector {φ f : ℂ → ℂ} {x r β : ℝ} {Ω
     have hz0 : 0 < z.im := hz.1
     simpa only [zero_add] using (hpow ⟨hz.2, hz0.le⟩).symm
 
-/-- **The pre-Schwarzian residue at a sector end at infinity is `-β - 1`.**  Let `φ` be
-holomorphic on a punctured disc about a real point `x`, symmetric under conjugation, and agree with
-the pre-Schwarzian derivative of `f` above the axis near `x`.  Invert the target about `c` and
-rotate and scale it, by `w ↦ b / (w - c)`.  Suppose the result extends to a function `g` with
-`g x = 0` which is continuous and injective on the closed upper part of a conjugation-symmetric
-open neighbourhood `Ω` of `x`, takes the open upper part into the sector `|arg w| < β * π / 2`,
-where `0 < β < 2`, and has its other boundary values on the two bounding rays.  Then
-`(z - x) * φ z → -β - 1` as `z` tends to `x` from any direction.
+/-- *The pre-Schwarzian residue at a sector end at infinity is $`-\beta - 1`.* Let {lean}`φ` be
+holomorphic on a punctured disc about a real point {lean}`x`, symmetric under conjugation, and agree
+with the pre-Schwarzian derivative of {lean}`f` above the axis near {lean}`x`. Invert the target
+about {lean}`c` and rotate and scale it, by $`w \mapsto b / (w - c)`. Suppose the result extends to
+a function {lean}`g` with {lean}`g x = 0` which is continuous and injective on the closed upper part
+of a conjugation-symmetric open neighbourhood {lean}`Ω` of {lean}`x`, takes the open upper part into
+the sector $`|\arg w| < \beta \cdot \pi / 2`, where $`0 < \beta < 2`, and has its other boundary
+values on the two bounding rays. Then $`(z - x) \cdot \varphi(z) \to -\beta - 1` as $`z` tends to
+{lean}`x` from any direction.
 
-In terms of `f`, the hypotheses say that `f` tends to infinity at `x` and near `x` fills a sector
-of opening `β * π` at infinity, between two unbounded sides on lines through `c`, with the real
-points on either side of `x` carried to those sides.  So the prevertex `x` represents a vertex at
-infinity of opening `β * π`, and its turning exponent is `-β - 1`.  This is the finite-prevertex
-counterpart of `TauCeti.tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_div_neg_inv`. -/
+In terms of {lean}`f`, the hypotheses say that {lean}`f` tends to infinity at {lean}`x` and near
+{lean}`x` fills a sector of opening $`\beta \cdot \pi` at infinity, between two unbounded sides on
+lines through {lean}`c`, with the real points on either side of {lean}`x` carried to those sides. So
+the prevertex {lean}`x` represents a vertex at infinity of opening $`\beta \cdot \pi`, and its
+turning exponent is $`-\beta - 1`. This is the finite-prevertex counterpart of
+{name}`TauCeti.tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_div_neg_inv`. -/
 theorem tendsto_sub_mul_nhdsNE_of_eqOn_div {φ f g : ℂ → ℂ} {x r β : ℝ} {Ω : Set ℂ} {c b : ℂ}
     (hr : 0 < r) (hφ : DifferentiableOn ℂ φ (Metric.ball (x : ℂ) r \ {(x : ℂ)}))
     (hφconj : ∀ z ∈ Metric.ball (x : ℂ) r \ {(x : ℂ)},
@@ -251,22 +259,25 @@ theorem tendsto_sub_mul_nhdsNE_of_eqOn_div {φ f g : ℂ → ℂ} {x r β : ℝ}
     (fun z hz => mem_slitPlane_iff.mpr (Or.inl (hright z hz.2 hz.1)))
     (neg_ne_zero.mpr (ofReal_ne_zero.mpr hβ.1.ne')) hpowF
 
-/-- **The pre-Schwarzian residue at a parallel-sided end is `-1`.**  Let `φ` be holomorphic on a
-punctured disc about a real point `x`, symmetric under conjugation, and agree with the
-pre-Schwarzian derivative of `f` above the axis near `x`.  Normalize the target by
-`w ↦ (w - c) / b` and exponentiate.  Suppose the result extends to a function `g` with `g x = 0`
-which is continuous and injective on the closed upper part of a conjugation-symmetric open
-neighbourhood `Ω` of `x`, upper half-plane valued above the axis and real on it.  Then
-`(z - x) * φ z → -1` as `z` tends to `x` from any direction.
+/-- *The pre-Schwarzian residue at a parallel-sided end is $`-1`.* Let {lean}`φ` be holomorphic on a
+punctured disc about a real point {lean}`x`, symmetric under conjugation, and agree with the
+pre-Schwarzian derivative of {lean}`f` above the axis near {lean}`x`. Normalize the target by
+$`w \mapsto (w - c) / b` and exponentiate. Suppose the result extends to a function {lean}`g` with
+{lean}`g x = 0` which is continuous and injective on the closed upper part of a
+conjugation-symmetric open neighbourhood {lean}`Ω` of {lean}`x`, upper half-plane valued above the
+axis and real on it. Then $`(z - x) \cdot \varphi(z) \to -1` as $`z` tends to {lean}`x` from any
+direction.
 
-The typical source of such a `g` is a map `f` which tends to infinity at `x` and near `x` fills a
-half-strip between two parallel rays, with the real points on either side of `x` carried to those
-rays.  Then `c` and `b` are chosen so that `w ↦ (w - c) / b` carries the half-strip to
-`{w | w.re < 0 ∧ 0 < w.im ∧ w.im < π}`, which the exponential maps onto the upper half of the unit
-disc.  So the prevertex `x` represents a vertex at infinity of opening `0`, and its turning
-exponent is `-1`.  This is the opening-`0` counterpart of
-`TauCeti.tendsto_sub_mul_nhdsNE_of_sector`, and the finite-prevertex counterpart of
-`TauCeti.tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_exp_neg_inv`. -/
+The typical source of such a {lean}`g` is a map {lean}`f` which tends to infinity at {lean}`x` and
+near {lean}`x` fills a half-strip between two parallel rays, with the real points on either side of
+{lean}`x` carried to those rays. Then {lean}`c` and {lean}`b` are chosen so that
+$`w \mapsto (w - c) / b` carries the half-strip to
+$`\{w \mid \operatorname{re}(w) < 0 \land 0 < \operatorname{im}(w) \land \operatorname{im}(w) < \pi\}`,
+which the exponential maps onto the upper half of the unit disc. So the prevertex {lean}`x`
+represents a vertex at infinity of opening $`0`, and its turning exponent is $`-1`. This is the
+opening-$`0` counterpart of {name}`TauCeti.tendsto_sub_mul_nhdsNE_of_sector`, and the
+finite-prevertex counterpart of
+{name}`TauCeti.tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_exp_neg_inv`. -/
 theorem tendsto_sub_mul_nhdsNE_of_eqOn_exp {φ f g : ℂ → ℂ} {x r : ℝ} {Ω : Set ℂ} {c b : ℂ}
     (hr : 0 < r) (hφ : DifferentiableOn ℂ φ (Metric.ball (x : ℂ) r \ {(x : ℂ)}))
     (hφconj : ∀ z ∈ Metric.ball (x : ℂ) r \ {(x : ℂ)},
@@ -318,18 +329,19 @@ theorem tendsto_sub_mul_nhdsNE_of_eqOn_exp {φ f g : ℂ → ℂ} {x r : ℝ} {�
     at hlim
   exact tendsto_sub_mul_nhdsNE_of_tendsto_nhdsWithin_im_pos hr hφ hφconj hlim
 
-/-- **The pre-Schwarzian residue at an end of opening `2 * π` is `-3`.**  Let `φ` be holomorphic
-on a punctured disc about a real point `x`, symmetric under conjugation, and agree with the
-pre-Schwarzian derivative of `f` above the axis near `x`.  Suppose that `f` is holomorphic on the
-upper half of the disc of radius `δ` about `x`, continuous and injective on the closed upper
-half-disc with `x` removed, and tends to infinity at `x`, and that far from `c` the image of the
-open upper half-disc coincides with the exterior of the closed half-strip
-`{0 ≤ re ((w - c) / b), 0 ≤ im ((w - c) / b) ≤ π}`.  Then `(z - x) * φ z → -3` as `z` tends to `x`
-from any direction.
+/-- *The pre-Schwarzian residue at an end of opening $`2 \cdot \pi` is $`-3`.* Let {lean}`φ` be
+holomorphic on a punctured disc about a real point {lean}`x`, symmetric under conjugation, and agree
+with the pre-Schwarzian derivative of {lean}`f` above the axis near {lean}`x`. Suppose that
+{lean}`f` is holomorphic on the upper half of the disc of radius {lean}`δ` about {lean}`x`,
+continuous and injective on the closed upper half-disc with {lean}`x` removed, and tends to infinity
+at {lean}`x`, and that far from {lean}`c` the image of the open upper half-disc coincides with the
+exterior of the closed half-strip
+$`\{0 \le \operatorname{re}((w - c) / b),\ 0 \le \operatorname{im}((w - c) / b) \le \pi\}`. Then
+$`(z - x) \cdot \varphi(z) \to -3` as $`z` tends to {lean}`x` from any direction.
 
-So the prevertex `x` represents a vertex at infinity between two parallel rays pointing the same
-way, of opening `2 * π`, and its turning exponent is `-3`.  This is the finite-prevertex
-counterpart of `TauCeti.tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_halfStripExterior`. -/
+So the prevertex {lean}`x` represents a vertex at infinity between two parallel rays pointing the
+same way, of opening $`2 \cdot \pi`, and its turning exponent is $`-3`. This is the finite-prevertex
+counterpart of {name}`TauCeti.tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_halfStripExterior`. -/
 theorem tendsto_sub_mul_nhdsNE_of_halfStripExterior {φ f : ℂ → ℂ} {x r δ ρ : ℝ} {c b : ℂ}
     (hr : 0 < r) (hφ : DifferentiableOn ℂ φ (Metric.ball (x : ℂ) r \ {(x : ℂ)}))
     (hφconj : ∀ z ∈ Metric.ball (x : ℂ) r \ {(x : ℂ)},
@@ -367,12 +379,12 @@ theorem tendsto_sub_mul_nhdsNE_of_halfStripExterior {φ f : ℂ → ℂ} {x r δ
 
 /-! ### Assembling the Schwarz--Christoffel formula -/
 
-/-- **The converse Schwarz--Christoffel theorem from the prevertex residues.**  Let `f` be
+/-- *The converse Schwarz--Christoffel theorem from the prevertex residues.* Let {lean}`f` be
 holomorphic with nonvanishing derivative on the upper half-plane and suppose its pre-Schwarzian
-derivative continues to a function `φ` holomorphic off the distinct real prevertices `a i`, with
-singularities at worst simple poles of residues `e i`, and decaying at infinity.  Then `f` is the
-affine image `A * F + B` of the normalized Schwarz--Christoffel primitive `F` for the data `a` and
-`e`, with `A` and `B` read off at the normalization point. -/
+derivative continues to a function {lean}`φ` holomorphic off the distinct real prevertices $`a(i)`,
+with singularities at worst simple poles of residues $`e(i)`, and decaying at infinity. Then
+{lean}`f` is the affine image $`A \cdot F + B` of the normalized Schwarz--Christoffel primitive $`F`
+for the data {lean}`a` and {lean}`e`, with $`A` and $`B` read off at the normalization point. -/
 theorem eqOn_const_mul_schwarzChristoffelPrimitive_add_of_tendsto {ι : Type*} [Fintype ι]
     (a e : ι → ℝ) (ha : Function.Injective a) (z₀ : UpperHalfPlane) {f φ : ℂ → ℂ}
     (hfn : ∀ z ∈ upperHalfPlaneSet, deriv f z ≠ 0)

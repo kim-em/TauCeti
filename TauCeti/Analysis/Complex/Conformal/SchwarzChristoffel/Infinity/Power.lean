@@ -12,17 +12,19 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
 
+set_option doc.verso true
+
 /-!
 # Power growth of Schwarz--Christoffel primitives at infinity
 
-When the total turning exponent `S` is greater than `-1`, the Schwarz--Christoffel primitive
+When the total turning exponent $`S` is greater than $`-1`, the Schwarz--Christoffel primitive
 has the leading asymptotic
 
-`F(z) / z ^ (S + 1) → 1 / (S + 1)`
+$`F(z) / z^{S + 1} \to 1 / (S + 1)`
 
-as `z` tends to infinity through the whole upper half-plane. In particular, the primitive
+as $`z` tends to infinity through the whole upper half-plane. In particular, the primitive
 escapes every bounded subset of the plane, uniformly even for approaches tangential to the
-real axis. Together with the logarithmic endpoint `S = -1`, this supplies the growth estimate
+real axis. Together with the logarithmic endpoint $`S = -1`, this supplies the growth estimate
 used in properness arguments for maps onto unbounded polygonal domains.
 
 The proof integrates the uniform integrand asymptotic along radial segments. Their inner
@@ -31,8 +33,8 @@ condition at the finite prevertices is needed.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section
@@ -192,9 +194,10 @@ private theorem norm_schwarzChristoffelPowerRemainder_sub_le (a e : ι → ℝ)
       (mul_nonneg hη (Real.rpow_nonneg (norm_nonneg z) _)) hδ0.le).trans_eq (by ring)
   simpa [Q, δ, S] using hmain.trans hint
 
-/-- For `z` in the upper half-plane with `R ≤ ‖z‖`, the power remainder `Q` satisfies
-`‖Q z‖ / ‖z‖ ^ (S + 1) ≤ M / ‖z‖ ^ (S + 1) + η / (S + 1)`, where `S = ∑ i, e i`, `M` bounds `Q`
-on the semicircle of radius `R`, and `η` is the constant of the radial error estimate. -/
+/-- For {lean}`z` in the upper half-plane with $`R \le \|z\|`, the power remainder $`Q` satisfies
+$`\|Q z\| / \|z\|^{S + 1} \le M / \|z\|^{S + 1} + \eta / (S + 1)`, where $`S = \sum_i e(i)`,
+{lean}`M` bounds $`Q` on the semicircle of radius {lean}`R`, and {lean}`η` is the constant of the
+radial error estimate. -/
 private theorem norm_schwarzChristoffelPowerRemainder_div_le (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) (hsum : -1 < ∑ i, e i) {R η M : ℝ} (hR : 0 < R) (hη : 0 ≤ η)
     (herror : ∀ y ∈ upperHalfPlaneSet, R ≤ ‖y‖ →
@@ -226,8 +229,8 @@ private theorem norm_schwarzChristoffelPowerRemainder_div_le (a e : ι → ℝ)
       div_le_div_of_nonneg_right hQz hzpow.le
     _ = _ := by field_simp
 
-/-- The primitive divided by `z ^ (S + 1)` is the remainder divided by `z ^ (S + 1)` plus
-`(S + 1)⁻¹`. -/
+/-- The primitive divided by $`z^{S + 1}` is the remainder divided by $`z^{S + 1}` plus
+$`(S + 1)^{-1}`. -/
 private theorem schwarzChristoffelPowerRemainder_div_cpow_add_inv (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) (hsum : -1 < ∑ i, e i) {z : ℂ} (hz : z ∈ upperHalfPlaneSet) :
     schwarzChristoffelPowerRemainder a e z₀ z / z ^ (((∑ i, e i) + 1 : ℝ) : ℂ) +
@@ -242,9 +245,9 @@ private theorem schwarzChristoffelPowerRemainder_div_cpow_add_inv (a e : ι → 
   field_simp [hpow0, hden]
   ring
 
-/-- **Power asymptotic at infinity.** If the total turning exponent is greater than `-1`,
+/-- *Power asymptotic at infinity.* If the total turning exponent is greater than $`-1`,
 the Schwarz--Christoffel primitive is asymptotic to
-`z ^ ((∑ i, e i) + 1) / ((∑ i, e i) + 1)` throughout the upper half-plane. No ordering,
+$`z^{(\sum_i e(i)) + 1} / ((\sum_i e(i)) + 1)` throughout the upper half-plane. No ordering,
 distinctness, or sign assumptions on the finite data are needed. -/
 theorem tendsto_schwarzChristoffelPrimitive_div_cpow_atInfinity_of_neg_one_lt_sum
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) (hsum : -1 < ∑ i, e i) :
@@ -301,8 +304,8 @@ theorem tendsto_schwarzChristoffelPrimitive_div_cpow_atInfinity_of_neg_one_lt_su
   simpa [α, S] using this
 
 
-/-- **Uniform escape in the power-growth case.** If the total turning exponent is greater
-than `-1`, the Schwarz--Christoffel primitive tends to infinity through the entire upper
+/-- *Uniform escape in the power-growth case.* If the total turning exponent is greater
+than $`-1`, the Schwarz--Christoffel primitive tends to infinity through the entire upper
 half-plane. -/
 theorem tendsto_schwarzChristoffelPrimitive_atInfinity_cobounded_of_neg_one_lt_sum
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) (hsum : -1 < ∑ i, e i) :
@@ -329,8 +332,8 @@ theorem tendsto_schwarzChristoffelPrimitive_atInfinity_cobounded_of_neg_one_lt_s
   rw [norm_div, div_mul_cancel₀ _ (norm_ne_zero_iff.mpr
     (Complex.cpow_ne_zero_iff.mpr (Or.inl hz0)))]
 
-/-- **Uniform escape in the complete nonintegrable range.** If the total turning exponent is
-at least `-1`, the Schwarz--Christoffel primitive tends to infinity through the entire upper
+/-- *Uniform escape in the complete nonintegrable range.* If the total turning exponent is
+at least $`-1`, the Schwarz--Christoffel primitive tends to infinity through the entire upper
 half-plane. The endpoint is logarithmic and the strict range has power growth. -/
 theorem tendsto_schwarzChristoffelPrimitive_atInfinity_cobounded_of_neg_one_le_sum
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) (hsum : -1 ≤ ∑ i, e i) :

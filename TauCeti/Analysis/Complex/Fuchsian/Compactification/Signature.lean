@@ -14,36 +14,43 @@ import TauCeti.Analysis.Complex.Fuchsian.Cusp.Finite
 import TauCeti.Analysis.Complex.Fuchsian.DirichletDomain.Cofinite
 import TauCeti.Analysis.Complex.Fuchsian.Elliptic.Cofinite
 import TauCeti.Analysis.Complex.Fuchsian.Polygon.LocallyFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signature area formula and Riemann–Hurwitz for cofinite Fuchsian groups
 
-Centring a Dirichlet domain of a cofinite Fuchsian group `Γ ≤ PSL(2, ℝ)` in its free locus gives a
-fundamental polygon `(P, σ)` (`Subgroup.IsCofinite.exists_sidePairing_of_mem_freeLocus`). Applying
-the CW structure of `TauCeti.Analysis.Complex.Fuchsian.Compactification.CellStructure` yields:
+Centring a Dirichlet domain of a cofinite Fuchsian group
+$`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` in its free locus gives a fundamental polygon
+$`(P, \sigma)` ({name}`Subgroup.IsCofinite.exists_sidePairing_of_mem_freeLocus`). Applying the CW
+structure of {module}`TauCeti.Analysis.Complex.Fuchsian.Compactification.CellStructure` yields:
 
-* `Subgroup.IsCofinite.finiteCWType_compactifiedQuotient`: `X(Γ)` has finite CW type;
-* `Subgroup.IsCofinite.eulerChar_compactifiedQuotient_eq_two_sub_two_mul_genus`:
-  `χ(X(Γ)) = 2 - 2 · genus X(Γ)`;
-* `Subgroup.IsCofinite.covolume_eq_two_pi_mul_neg_eulerChar_add_cusps` and
-  `Subgroup.IsCofinite.covolume_eq_two_pi_mul_signature`: the orbifold area formulas;
-* `Subgroup.IsCofinite.eulerChar_compactifiedQuotient_lt_finsum_mem_ellipticOrbits_add_cusps` and
-  `Subgroup.IsCofinite.two_mul_genus_compactifiedQuotient_sub_two_add_pos`: signature positivity;
-* `Subgroup.IsCofinite.covolume_eq_pi_div_three_iff`: a cofinite group with a cusp has covolume
-  `π / 3` exactly when its signature is `(0; 2, 3; 1)`, that of `PSL(2, ℤ)`;
-* `Subgroup.IsCofinite.eulerChar_sub_finsum_mem_ellipticOrbits_sub_cusps_eq_index_mul`:
+* {forward}`Subgroup.IsCofinite.finiteCWType_compactifiedQuotient`: $`X(\Gamma)` has finite CW type;
+* {forward}`Subgroup.IsCofinite.eulerChar_compactifiedQuotient_eq_two_sub_two_mul_genus`:
+  $`\chi(X(\Gamma)) = 2 - 2 \cdot \operatorname{genus}(X(\Gamma))`;
+* {forward}`Subgroup.IsCofinite.covolume_eq_two_pi_mul_neg_eulerChar_add_cusps` and
+  {forward}`Subgroup.IsCofinite.covolume_eq_two_pi_mul_signature`: the orbifold area formulas;
+* {forward}`Subgroup.IsCofinite.eulerChar_compactifiedQuotient_lt_finsum_mem_ellipticOrbits_add_cusps`
+  and {forward}`Subgroup.IsCofinite.two_mul_genus_compactifiedQuotient_sub_two_add_pos`: signature
+  positivity;
+* {forward}`Subgroup.IsCofinite.covolume_eq_pi_div_three_iff`: a cofinite group with a cusp has
+  covolume $`\pi / 3` exactly when its signature is $`(0; 2, 3; 1)`, that of
+  $`\operatorname{PSL}(2, \mathbb{Z})`;
+* {forward}`Subgroup.IsCofinite.eulerChar_sub_finsum_mem_ellipticOrbits_sub_cusps_eq_index_mul`:
   multiplicativity of the orbifold Euler characteristic;
-* `Fuchsian.eulerChar_compactifiedQuotient_eq_index_mul_sub_ramificationDegree_of_isCofinite` and
-  `Fuchsian.two_mul_genus_compactifiedQuotient_sub_two_eq_index_mul_add_ramificationDegree`:
+* {forward (full := TauCeti.Fuchsian.eulerChar_compactifiedQuotient_eq_index_mul_sub_ramificationDegree_of_isCofinite)}`Fuchsian.eulerChar_compactifiedQuotient_eq_index_mul_sub_ramificationDegree_of_isCofinite`
+  and
+  {forward (full := TauCeti.Fuchsian.two_mul_genus_compactifiedQuotient_sub_two_eq_index_mul_add_ramificationDegree)}`Fuchsian.two_mul_genus_compactifiedQuotient_sub_two_eq_index_mul_add_ramificationDegree`:
   unconditional Riemann–Hurwitz for finite-index inclusions of cofinite Fuchsian groups.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, GTM 91, Springer, 1983, §10.4.
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, GTM 228, Springer, 2005,
+* Alan Beardon, _The Geometry of Discrete Groups_, GTM 91, Springer, 1983, §10.4.
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, GTM 228, Springer, 2005,
   Theorem 3.1.1.
-* Svetlana Katok, *Fuchsian Groups*, University of Chicago Press, 1992, §§4.2–4.3.
-* Gaven J. Martin, *The geometry and arithmetic of Kleinian groups*, arXiv:1311.2636, 2013,
+* Svetlana Katok, _Fuchsian Groups_, University of Chicago Press, 1992, §§4.2–4.3.
+* Gaven J. Martin, _The geometry and arithmetic of Kleinian groups_, arXiv:1311.2636, 2013,
   Theorem 2.2.
 -/
 
@@ -68,21 +75,23 @@ private theorem exists_convexPolygon_sidePairing (hΓ : Γ.IsCofinite) :
   exact ⟨n, hn, P, σ, hmap, P.locallyFinite_smul_carrier_of_isCuspPoint hcusp,
     ConvexPolygon.disjoint_smul_interior_carrier_of_carrier_eq_dirichletDomain hP hp⟩
 
-/-- **The compactified quotient of a cofinite Fuchsian group has finite CW type.** -/
+/-- *The compactified quotient of a cofinite Fuchsian group has finite CW type.* -/
 theorem finiteCWType_compactifiedQuotient (hΓ : Γ.IsCofinite) :
     FiniteCWType Γ.CompactifiedQuotient := by
   obtain ⟨_, _, _, σ, hmap, hlf, hdisj⟩ := hΓ.exists_convexPolygon_sidePairing
   exact σ.finiteCWType_compactifiedQuotient hmap hlf hdisj
 
-/-- **The genus bridge for a cofinite Fuchsian group:** `χ(X(Γ)) = 2 - 2 · genus X(Γ)`. -/
+/-- *The genus bridge for a cofinite Fuchsian group:*
+$`\chi(X(\Gamma)) = 2 - 2 \cdot \operatorname{genus}(X(\Gamma))`. -/
 theorem eulerChar_compactifiedQuotient_eq_two_sub_two_mul_genus (hΓ : Γ.IsCofinite) :
     haveI := hΓ.finiteCWType_compactifiedQuotient
     eulerChar Γ.CompactifiedQuotient = 2 - 2 * RiemannSurface.genus Γ.CompactifiedQuotient := by
   obtain ⟨_, _, _, σ, hmap, hlf, hdisj⟩ := hΓ.exists_convexPolygon_sidePairing
   exact σ.eulerChar_compactifiedQuotient_eq_two_sub_two_mul_genus hmap hlf hdisj
 
-/-- **The orbifold area formula through the Euler characteristic:**
-`covolume Γ ℍ = 2π (-χ(X(Γ)) + ∑ₑ (1 - 1 / mₑ) + c)`. -/
+/-- *The orbifold area formula through the Euler characteristic:*
+$`\operatorname{covolume}(\Gamma, \mathbb{H}) = 2\pi \left(-\chi(X(\Gamma)) + \sum_e (1 - 1 / m_e) + c\right)`.
+-/
 theorem covolume_eq_two_pi_mul_neg_eulerChar_add_cusps (hΓ : Γ.IsCofinite) :
     haveI := hΓ.finiteCWType_compactifiedQuotient
     covolume Γ ℍ = ENNReal.ofReal (2 * Real.pi * (-(eulerChar Γ.CompactifiedQuotient : ℝ) +
@@ -91,8 +100,9 @@ theorem covolume_eq_two_pi_mul_neg_eulerChar_add_cusps (hΓ : Γ.IsCofinite) :
   obtain ⟨_, _, _, σ, hmap, hlf, hdisj⟩ := hΓ.exists_convexPolygon_sidePairing
   exact σ.covolume_eq_two_pi_mul_neg_eulerChar_add_cusps hmap hlf hdisj
 
-/-- **The signature area formula for a cofinite Fuchsian group:**
-`covolume Γ ℍ = 2π (2g - 2 + ∑ₑ (1 - 1 / mₑ) + c)`. -/
+/-- *The signature area formula for a cofinite Fuchsian group:*
+$`\operatorname{covolume}(\Gamma, \mathbb{H}) = 2\pi \left(2g - 2 + \sum_e (1 - 1 / m_e) + c\right)`.
+-/
 theorem covolume_eq_two_pi_mul_signature (hΓ : Γ.IsCofinite) :
     haveI := hΓ.finiteCWType_compactifiedQuotient
     covolume Γ ℍ = ENNReal.ofReal (2 * Real.pi *
@@ -102,8 +112,8 @@ theorem covolume_eq_two_pi_mul_signature (hΓ : Γ.IsCofinite) :
   obtain ⟨_, _, _, σ, hmap, hlf, hdisj⟩ := hΓ.exists_convexPolygon_sidePairing
   exact σ.covolume_eq_two_pi_mul_signature hmap hlf hdisj
 
-/-- **The hyperbolicity inequality in Euler-characteristic form:**
-`χ(X(Γ)) < ∑ₑ (1 - 1 / mₑ) + c`. -/
+/-- *The hyperbolicity inequality in Euler-characteristic form:*
+$`\chi(X(\Gamma)) < \sum_e (1 - 1 / m_e) + c`. -/
 theorem eulerChar_compactifiedQuotient_lt_finsum_mem_ellipticOrbits_add_cusps (hΓ : Γ.IsCofinite) :
     haveI := hΓ.finiteCWType_compactifiedQuotient
     (eulerChar Γ.CompactifiedQuotient : ℝ) <
@@ -112,7 +122,7 @@ theorem eulerChar_compactifiedQuotient_lt_finsum_mem_ellipticOrbits_add_cusps (h
   rw [hΓ.covolume_eq_two_pi_mul_neg_eulerChar_add_cusps, ENNReal.ofReal_pos] at hpos
   nlinarith [Real.pi_pos]
 
-/-- **The hyperbolicity inequality for the signature:** `2g - 2 + ∑ₑ (1 - 1 / mₑ) + c > 0`. -/
+/-- *The hyperbolicity inequality for the signature:* $`2g - 2 + \sum_e (1 - 1 / m_e) + c > 0`. -/
 theorem two_mul_genus_compactifiedQuotient_sub_two_add_pos (hΓ : Γ.IsCofinite) :
     haveI := hΓ.finiteCWType_compactifiedQuotient
     0 < 2 * (RiemannSurface.genus Γ.CompactifiedQuotient : ℝ) - 2 +
@@ -122,11 +132,12 @@ theorem two_mul_genus_compactifiedQuotient_sub_two_add_pos (hΓ : Γ.IsCofinite)
   rw [hΓ.eulerChar_compactifiedQuotient_eq_two_sub_two_mul_genus] at hlt
   push_cast at hlt; linarith
 
-/-- **The equality case of the minimal area with a cusp.** A cofinite Fuchsian group with at
-least one cusp has covolume `π / 3` exactly when its signature is `(0; 2, 3; 1)`, that of
-`PSL(2, ℤ)`: the compactified quotient has genus zero, there is exactly one cusp orbit, and there
-is one elliptic orbit of each order `2` and `3` and none of any other order. The cusp hypothesis
-is needed: the cuspless signature `(0; 2, 2, 2, 3)` has the same deficit `1 / 6`. -/
+/-- *The equality case of the minimal area with a cusp.* A cofinite Fuchsian group with at least one
+cusp has covolume $`\pi / 3` exactly when its signature is $`(0; 2, 3; 1)`, that of
+$`\operatorname{PSL}(2, \mathbb{Z})`: the compactified quotient has genus zero, there is exactly one
+cusp orbit, and there is one elliptic orbit of each order $`2` and $`3` and none of any other order.
+The cusp hypothesis is needed: the cuspless signature $`(0; 2, 2, 2, 3)` has the same deficit
+$`1 / 6`. -/
 theorem covolume_eq_pi_div_three_iff (hΓ : Γ.IsCofinite) [Nonempty Γ.CuspOrbit] :
     haveI := hΓ.finiteCWType_compactifiedQuotient
     covolume Γ ℍ = ENNReal.ofReal (Real.pi / 3) ↔
@@ -154,8 +165,9 @@ theorem covolume_eq_pi_div_three_iff (hΓ : Γ.IsCofinite) [Nonempty Γ.CuspOrbi
     rw [h]
     ring
 
-/-- **Multiplicativity of the orbifold Euler characteristic** under finite-index subgroups:
-`χ(X(Δ)) - ∑ₑ (1 - 1 / mₑ) - c(Δ) = [Γ : Δ] · (χ(X(Γ)) - ∑ₑ (1 - 1 / mₑ) - c(Γ))`. -/
+/-- *Multiplicativity of the orbifold Euler characteristic* under finite-index subgroups:
+$`\chi(X(\Delta)) - \sum_e (1 - 1 / m_e) - c(\Delta) = [\Gamma : \Delta] \cdot \left(\chi(X(\Gamma)) - \sum_e (1 - 1 / m_e) - c(\Gamma)\right)`.
+-/
 theorem eulerChar_sub_finsum_mem_ellipticOrbits_sub_cusps_eq_index_mul (hΓ : Γ.IsCofinite)
     {Δ : Subgroup PSL(2, ℝ)} (h : Δ ≤ Γ) [Δ.IsFiniteRelIndex Γ] :
     letI : DiscreteTopology Δ := DiscreteTopology.of_subset ‹DiscreteTopology Γ› h
@@ -190,8 +202,8 @@ namespace TauCeti.Fuchsian
 
 variable {Δ Γ : Subgroup PSL(2, ℝ)} [DiscreteTopology Γ]
 
-/-- **The Riemann–Hurwitz formula in Euler-characteristic form** for cofinite Fuchsian groups:
-`χ(X(Δ)) = [Γ : Δ] · χ(X(Γ)) - R`. -/
+/-- *The Riemann–Hurwitz formula in Euler-characteristic form* for cofinite Fuchsian groups:
+$`\chi(X(\Delta)) = [\Gamma : \Delta] \cdot \chi(X(\Gamma)) - R`. -/
 theorem eulerChar_compactifiedQuotient_eq_index_mul_sub_ramificationDegree_of_isCofinite
     (h : Δ ≤ Γ) [Δ.IsFiniteRelIndex Γ] (hΓ : Γ.IsCofinite) :
     letI : DiscreteTopology Δ := DiscreteTopology.of_subset ‹DiscreteTopology Γ› h
@@ -211,7 +223,7 @@ theorem eulerChar_compactifiedQuotient_eq_index_mul_sub_ramificationDegree_of_is
         ramificationDegree (compactifiedQuotientMap h) := by rw [hR]; linear_combination hχ
   exact_mod_cast hreal
 
-/-- **The Riemann–Hurwitz formula in Euler-characteristic form** with explicit elliptic and cusp
+/-- *The Riemann–Hurwitz formula in Euler-characteristic form* with explicit elliptic and cusp
 ramification. -/
 theorem eulerChar_compactifiedQuotient_eq_index_mul_sub_interior_sub_cusps_of_isCofinite
     (h : Δ ≤ Γ) [Δ.IsFiniteRelIndex Γ] (hΓ : Γ.IsCofinite)
@@ -233,8 +245,8 @@ theorem eulerChar_compactifiedQuotient_eq_index_mul_sub_interior_sub_cusps_of_is
     ramificationDegree_eq_interior_add_cusps h z hz c hc]
   push_cast; ring
 
-/-- **The Riemann–Hurwitz formula in genus form** for cofinite Fuchsian groups:
-`2g(X(Δ)) - 2 = [Γ : Δ] · (2g(X(Γ)) - 2) + R`. -/
+/-- *The Riemann–Hurwitz formula in genus form* for cofinite Fuchsian groups:
+$`2g(X(\Delta)) - 2 = [\Gamma : \Delta] \cdot (2g(X(\Gamma)) - 2) + R`. -/
 theorem two_mul_genus_compactifiedQuotient_sub_two_eq_index_mul_add_ramificationDegree
     (h : Δ ≤ Γ) [Δ.IsFiniteRelIndex Γ] (hΓ : Γ.IsCofinite) :
     letI : DiscreteTopology Δ := DiscreteTopology.of_subset ‹DiscreteTopology Γ› h
@@ -251,7 +263,7 @@ theorem two_mul_genus_compactifiedQuotient_sub_two_eq_index_mul_add_ramification
     hΓ.eulerChar_compactifiedQuotient_eq_two_sub_two_mul_genus] at hχ
   linarith
 
-/-- **The Riemann–Hurwitz formula in genus form with explicit elliptic and cusp ramification**
+/-- *The Riemann–Hurwitz formula in genus form with explicit elliptic and cusp ramification*
 (Diamond–Shurman, Theorem 3.1.1). -/
 theorem two_mul_genus_compactifiedQuotient_sub_two_eq_index_mul_add_interior_add_cusps
     (h : Δ ≤ Γ) [Δ.IsFiniteRelIndex Γ] (hΓ : Γ.IsCofinite)

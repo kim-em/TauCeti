@@ -11,77 +11,87 @@ import Mathlib.Analysis.Polynomial.Basic
 import TauCeti.Analysis.Complex.PowerSeries.FourierCoeff
 import TauCeti.Analysis.Fourier.RiemannLebesgue
 import TauCeti.MeasureTheory.Integral.Circle.BoundarySingularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Darboux's method
 
-For `f` holomorphic on an annulus `a < |z - c| < r` (`0 ≤ a`; the punctured disc when `a = 0`), the
-Laurent coefficient
-`f_n = TauCeti.circleLaurentCoeff f c ρ n = (2πi)⁻¹ ∮_{|z - c| = ρ} (z - c)^{-n-1} f(z) dz` does not
-depend on `ρ ∈ (a, r)`. Darboux's method compares `f` with a function `g`, holomorphic on the same
-annulus, whose coefficients `g_n` are known: if the difference `f - g` extends continuously to
-`ρ ≤ |z - c| ≤ r`, then `f_n = g_n + o(r^{-n})` as `n → ±∞` (DLMF 2.10.29). Typically `g` collects
-the singular parts of `f` on the circle `|z - c| = r`, and the theorem says that they alone
-determine the coefficients of `f` up to an error that is `o(r^{-n})`.
-More generally (DLMF 2.10.31), if the `m`-th derivative `f⁽ᵐ⁾ - g⁽ᵐ⁾` extends continuously to
-`ρ ≤ |z - c| ≤ r`, then `f_n = g_n + o(r^{-n} |n|^{-m})`.
+For $`f` holomorphic on an annulus $`a < |z - c| < r` ($`0 \le a`; the punctured disc when
+$`a = 0`), the Laurent coefficient $`f_n`, that is {name}`TauCeti.circleLaurentCoeff` applied to
+$`f`, $`c`, $`\rho`, $`n`, equal to
+$`(2\pi i)^{-1} \oint_{|z - c| = \rho} (z - c)^{-n-1} f(z) \, dz` does not depend on
+$`\rho \in (a, r)`. Darboux's method compares $`f` with a function $`g`, holomorphic on the same
+annulus, whose coefficients $`g_n` are known: if the difference $`f - g` extends continuously to
+$`\rho \le |z - c| \le r`, then $`f_n = g_n + o(r^{-n})` as $`n \to \pm\infty` (DLMF 2.10.29).
+Typically $`g` collects the singular parts of $`f` on the circle $`|z - c| = r`, and the theorem
+says that they alone determine the coefficients of $`f` up to an error that is $`o(r^{-n})`. More
+generally (DLMF 2.10.31), if the $`m`-th derivative $`f^{(m)} - g^{(m)}` extends continuously to
+$`\rho \le |z - c| \le r`, then $`f_n = g_n + o(r^{-n} |n|^{-m})`.
 
-Both statements survive finitely many exceptional points `w` on the outer circle (DLMF 2.10.30
-and 2.10.32), provided the extension is continuous away from them and
-`O(|z - w|^{σ - 1})` near each of them, for some `σ > 0`. This covers comparison functions `g` that
-remove only the poles of `f` on the circle and leave algebraic singularities such as
-`(1 - z)^{-1/2}`, whose difference with `f` is unbounded but integrable on the circle.
+Both statements survive finitely many exceptional points $`w` on the outer circle (DLMF 2.10.30 and
+2.10.32), provided the extension is continuous away from them and $`O(|z - w|^{\sigma - 1})` near
+each of them, for some $`\sigma > 0`. This covers comparison functions $`g` that remove only the
+poles of $`f` on the circle and leave algebraic singularities such as $`(1 - z)^{-1/2}`, whose
+difference with $`f` is unbounded but integrable on the circle.
 
-The proof moves the integration circle out to the boundary circle `|z - c| = r`, which
-`TauCeti.circleLaurentCoeff_eq_of_differentiable_on_annulus_off_countable` allows because the
-continuous extension of `f - g` is continuous up to that circle. More generally, the coefficients
-extracted on the inner circle of a closed annulus `ρ ≤ |z - c| ≤ r`, of any function continuous on
-the annulus and holomorphic inside it, are `o(r^{-n})`. On a circle of radius `R ≠ 0`,
-`R ^ n` times the `n`-th Laurent coefficient of any function is the `n`-th Fourier coefficient of
-`θ ↦ f(c + R e^{iθ})` on `[0, 2π]`, and these tend to `0` by the Riemann--Lebesgue lemma.
-For the derivative form, the coefficients of `f⁽ᵐ⁾` are those of `f` multiplied by falling
-factorials (`TauCeti.circleLaurentCoeff_iteratedDeriv`), which are asymptotic to `nᵐ`.
+The proof moves the integration circle out to the boundary circle $`|z - c| = r`, which
+{name}`TauCeti.circleLaurentCoeff_eq_of_differentiable_on_annulus_off_countable` allows because the
+continuous extension of $`f - g` is continuous up to that circle. More generally, the coefficients
+extracted on the inner circle of a closed annulus $`\rho \le |z - c| \le r`, of any function
+continuous on the annulus and holomorphic inside it, are $`o(r^{-n})`. On a circle of radius
+$`R \ne 0`, $`R^n` times the $`n`-th Laurent coefficient of any function is the $`n`-th Fourier
+coefficient of $`\theta \mapsto f(c + R e^{i\theta})` on $`[0, 2\pi]`, and these tend to $`0` by the
+Riemann--Lebesgue lemma. For the derivative form, the coefficients of $`f^{(m)}` are those of $`f`
+multiplied by falling factorials ({name}`TauCeti.circleLaurentCoeff_iteratedDeriv`), which are
+asymptotic to $`n^m`.
 
-With exceptional points, the circle can only be moved out to every radius `t < r`. As `t → r⁻`, the
-restrictions `θ ↦ f(c + t e^{iθ})` converge to that on the outer circle off the finitely many
-exceptional angles, and they are dominated by an integrable function: the distance from
-`c + t e^{iθ}` to an exceptional point `w` is at least `t |sin ((θ - arg (w - c)) / 2)|`, and
-`|sin|^{σ - 1}` is integrable for `σ > 0` (`TauCeti.intervalIntegrable_abs_sin_rpow`). This
-common bound is `TauCeti.exists_intervalIntegrable_bound_norm_circleMap`. Dominated convergence
-(`TauCeti.tendsto_fourierCoeffOn_circleMap`) then extracts the coefficients on the outer circle
-itself (`TauCeti.circleLaurentCoeff_eq_of_isBigO_rpow`), where the Riemann--Lebesgue lemma applies
-as before.
+With exceptional points, the circle can only be moved out to every radius $`t < r`. As $`t \to r^-`,
+the restrictions $`\theta \mapsto f(c + t e^{i\theta})` converge to that on the outer circle off the
+finitely many exceptional angles, and they are dominated by an integrable function: the distance
+from $`c + t e^{i\theta}` to an exceptional point $`w` is at least
+$`t |\sin ((\theta - \arg (w - c)) / 2)|`, and $`|\sin|^{\sigma - 1}` is integrable for
+$`\sigma > 0`
+({name (scope := "TauCeti.Analysis.SpecialFunctions.Integrability.Rpow")}`TauCeti.intervalIntegrable_abs_sin_rpow`).
+This common bound is {name}`TauCeti.exists_intervalIntegrable_bound_norm_circleMap`. Dominated
+convergence ({name}`TauCeti.tendsto_fourierCoeffOn_circleMap`) then extracts the coefficients on the
+outer circle itself ({forward}`TauCeti.circleLaurentCoeff_eq_of_isBigO_rpow`), where the
+Riemann--Lebesgue lemma applies as before.
 
 ## Main results
 
-* `TauCeti.zpow_smul_circleLaurentCoeff_eq_fourierCoeffOn`: on a circle of radius `R ≠ 0`,
-  `R ^ n • circleLaurentCoeff f c R n` is the `n`-th Fourier coefficient of `θ ↦ f(c + R e^{iθ})`
-  on `[0, 2π]`.
-* `TauCeti.tendsto_zpow_smul_circleLaurentCoeff`: `R ^ n • circleLaurentCoeff f c R n → 0` as
-  `n → ±∞`, for every function `f` and radius `R`.
-* `TauCeti.tendsto_zpow_smul_circleLaurentCoeff_of_differentiable_on_annulus_off_countable`:
-  `r ^ n • circleLaurentCoeff f c ρ n → 0` as `n → ±∞` for `f` continuous on the closed annulus
-  `ρ ≤ |z - c| ≤ r` and holomorphic off a countable set inside it.
-* `TauCeti.circleLaurentCoeff_eq_of_isBigO_rpow`: the coefficients may be extracted on an outer
-  circle carrying finitely many singularities `O(|z - w|^{σ - 1})`, `σ > 0`.
-* `TauCeti.tendsto_zpow_smul_circleLaurentCoeff_of_isBigO_rpow`: hence still
-  `r ^ n • circleLaurentCoeff f c ρ n → 0` in that case.
-* `TauCeti.tendsto_zpow_smul_circleLaurentCoeff_sub`: Darboux's comparison theorem (DLMF 2.10.29).
-* `TauCeti.tendsto_zpow_smul_circleLaurentCoeff_sub_of_isBigO_rpow`: its form with exceptional
-  points on the circle (DLMF 2.10.30).
-* `TauCeti.tendsto_pow_mul_zpow_smul_circleLaurentCoeff_sub_of_iteratedDeriv`: its refinement for
-  continuous `m`-th derivatives (DLMF 2.10.31).
-* `TauCeti.tendsto_pow_mul_zpow_smul_circleLaurentCoeff_sub_of_iteratedDeriv_of_isBigO_rpow`: the
-  refinement with exceptional points (DLMF 2.10.32).
+* {forward}`TauCeti.zpow_smul_circleLaurentCoeff_eq_fourierCoeffOn`: on a circle of radius
+  $`R \ne 0`, $`R^n \cdot \operatorname{circleLaurentCoeff}(f, c, R, n)` is the $`n`-th Fourier
+  coefficient of $`\theta \mapsto f(c + R e^{i\theta})` on $`[0, 2\pi]`.
+* {forward}`TauCeti.tendsto_zpow_smul_circleLaurentCoeff`:
+  $`R^n \cdot \operatorname{circleLaurentCoeff}(f, c, R, n) \to 0` as $`n \to \pm\infty`, for every
+  function $`f` and radius $`R`.
+* {forward}`TauCeti.tendsto_zpow_smul_circleLaurentCoeff_of_differentiable_on_annulus_off_countable`:
+  $`r^n \cdot \operatorname{circleLaurentCoeff}(f, c, \rho, n) \to 0` as $`n \to \pm\infty` for $`f`
+  continuous on the closed annulus $`\rho \le |z - c| \le r` and holomorphic off a countable set
+  inside it.
+* {forward}`TauCeti.circleLaurentCoeff_eq_of_isBigO_rpow`: the coefficients may be extracted on an
+  outer circle carrying finitely many singularities $`O(|z - w|^{\sigma - 1})`, $`\sigma > 0`.
+* {forward}`TauCeti.tendsto_zpow_smul_circleLaurentCoeff_of_isBigO_rpow`: hence still
+  $`r^n \cdot \operatorname{circleLaurentCoeff}(f, c, \rho, n) \to 0` in that case.
+* {forward}`TauCeti.tendsto_zpow_smul_circleLaurentCoeff_sub`: Darboux's comparison theorem (DLMF
+  2.10.29).
+* {forward}`TauCeti.tendsto_zpow_smul_circleLaurentCoeff_sub_of_isBigO_rpow`: its form with
+  exceptional points on the circle (DLMF 2.10.30).
+* {forward}`TauCeti.tendsto_pow_mul_zpow_smul_circleLaurentCoeff_sub_of_iteratedDeriv`: its
+  refinement for continuous $`m`-th derivatives (DLMF 2.10.31).
+* {forward}`TauCeti.tendsto_pow_mul_zpow_smul_circleLaurentCoeff_sub_of_iteratedDeriv_of_isBigO_rpow`:
+  the refinement with exceptional points (DLMF 2.10.32).
 
-Worked examples with explicit simple poles, and with the branch point of `(1 - z)^{-1/2}`, are in
-`TauCeti.Analysis.Complex.Laurent.Examples.Darboux`.
+Worked examples with explicit simple poles, and with the branch point of $`(1 - z)^{-1/2}`, are in
+{module -checked}`TauCeti.Analysis.Complex.Laurent.Examples.Darboux`.
 
 ## References
 
-* [DLMF] *NIST Digital Library of Mathematical Functions*, §2.10(iv),
-  <https://dlmf.nist.gov/2.10.iv>.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974, Chapter 8.
+* \[DLMF\] _NIST Digital Library of Mathematical Functions_, §2.10(iv),
+  {url}`https://dlmf.nist.gov/2.10.iv`.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974, Chapter 8.
 -/
 
 public section
@@ -93,9 +103,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- On a circle of radius `R ≠ 0`, the Laurent coefficient of degree `n`, scaled by `R ^ n`, is the
-`n`-th Fourier coefficient on `[0, 2π]` of the restriction `θ ↦ f(c + R e^{iθ})` of `f` to the
-circle. -/
+/-- On a circle of radius $`R \ne 0`, the Laurent coefficient of degree {lean}`n`, scaled by $`R^n`,
+is the {lean}`n`-th Fourier coefficient on $`[0, 2\pi]` of the restriction
+$`\theta \mapsto f(c + R e^{i\theta})` of {lean}`f` to the circle. -/
 theorem zpow_smul_circleLaurentCoeff_eq_fourierCoeffOn (f : ℂ → E) (c : ℂ) {R : ℝ} (hR : R ≠ 0)
     (n : ℤ) :
     R ^ n • circleLaurentCoeff f c R n =
@@ -117,9 +127,10 @@ theorem zpow_smul_circleLaurentCoeff_eq_fourierCoeffOn (f : ℂ → E) (c : ℂ)
   rw [zpow_neg]
   field_simp
 
-/-- **Riemann--Lebesgue for Laurent coefficients**: on any circle of radius `R`, the Laurent
-coefficients of any function satisfy `R ^ n • circleLaurentCoeff f c R n → 0` as `n → ±∞`, that is,
-`circleLaurentCoeff f c R n = o(R ^ (-n))` when `R ≠ 0`. -/
+/-- *Riemann--Lebesgue for Laurent coefficients*: on any circle of radius {lean}`R`, the Laurent
+coefficients of any function satisfy
+$`R^n \cdot \operatorname{circleLaurentCoeff}(f, c, R, n) \to 0` as $`n \to \pm\infty`, that is,
+$`\operatorname{circleLaurentCoeff}(f, c, R, n) = o(R^{-n})` when $`R \ne 0`. -/
 theorem tendsto_zpow_smul_circleLaurentCoeff (f : ℂ → E) (c : ℂ) (R : ℝ) :
     Tendsto (fun n : ℤ ↦ R ^ n • circleLaurentCoeff f c R n) cofinite (𝓝 0) := by
   rcases eq_or_ne R 0 with (rfl | hR)
@@ -127,9 +138,10 @@ theorem tendsto_zpow_smul_circleLaurentCoeff (f : ℂ → E) (c : ℂ) (R : ℝ)
   simp_rw [zpow_smul_circleLaurentCoeff_eq_fourierCoeffOn f c hR]
   exact tendsto_fourierCoeffOn_cofinite _ _
 
-/-- **Riemann--Lebesgue on an annulus**: let `f` be continuous on the closed annulus
-`ρ ≤ |z - c| ≤ r` (`0 < ρ`) and complex differentiable off a countable set in its interior. Then
-the Laurent coefficients extracted on the inner circle satisfy `f_n = o(r ^ (-n))` as `n → ±∞`. -/
+/-- *Riemann--Lebesgue on an annulus*: let {lean}`f` be continuous on the closed annulus
+$`\rho \le |z - c| \le r` ($`0 < \rho`) and complex differentiable off a countable set in its
+interior. Then the Laurent coefficients extracted on the inner circle satisfy $`f_n = o(r^{-n})` as
+$`n \to \pm\infty`. -/
 theorem tendsto_zpow_smul_circleLaurentCoeff_of_differentiable_on_annulus_off_countable
     {f : ℂ → E} {c : ℂ} {ρ r : ℝ} (hρ : 0 < ρ) (hρr : ρ ≤ r) {s : Set ℂ} (hs : s.Countable)
     (hc : ContinuousOn f (closedBall c r \ ball c ρ))
@@ -141,12 +153,13 @@ theorem tendsto_zpow_smul_circleLaurentCoeff_of_differentiable_on_annulus_off_co
 
 /-! ### Integrable singularities on the outer circle -/
 
-/-- **Laurent coefficients up to a singular outer circle.** Let `f` be continuous on the closed
-annulus `ρ ≤ |z - c| ≤ r` (`0 < ρ`) except at finitely many points `w` of the outer circle, and
-complex differentiable off a countable set in the open annulus. If near each exceptional point
-`f(z) = O(|z - w| ^ (σ - 1))` inside the disc, for some `σ > 0`, then the Laurent coefficients may
-still be extracted on the outer circle. When `ρ < r`, `f` is integrable on that circle but need not
-be continuous there; when `ρ = r` the two circles coincide and the statement is trivial. -/
+/-- *Laurent coefficients up to a singular outer circle.* Let {lean}`f` be continuous on the closed
+annulus $`\rho \le |z - c| \le r` ($`0 < \rho`) except at finitely many points $`w` of the outer
+circle, and complex differentiable off a countable set in the open annulus. If near each exceptional
+point $`f(z) = O(|z - w|^{\sigma - 1})` inside the disc, for some $`\sigma > 0`, then the Laurent
+coefficients may still be extracted on the outer circle. When $`\rho < r`, {lean}`f` is integrable
+on that circle but need not be continuous there; when $`\rho = r` the two circles coincide and the
+statement is trivial. -/
 theorem circleLaurentCoeff_eq_of_isBigO_rpow {f : ℂ → E} {c : ℂ} {ρ r : ℝ} (hρ : 0 < ρ)
     (hρr : ρ ≤ r) {s : Set ℂ} (hs : s.Countable) {S : Set ℂ} (hSfin : S.Finite)
     (hS : S ⊆ sphere c r) (hc : ContinuousOn f ((closedBall c r \ ball c ρ) \ S))
@@ -173,11 +186,12 @@ theorem circleLaurentCoeff_eq_of_isBigO_rpow {f : ℂ → E} {c : ℂ} {ρ r : �
   rw [← zpow_smul_circleLaurentCoeff_eq_fourierCoeffOn f c hr.ne'] at h
   exact smul_right_injective E (zpow_ne_zero n hr.ne') h.symm
 
-/-- **Riemann--Lebesgue on an annulus with boundary singularities**: let `f` be continuous on the
-closed annulus `ρ ≤ |z - c| ≤ r` (`0 < ρ`) except at finitely many points `w` of the outer circle,
-near each of which `f(z) = O(|z - w| ^ (σ - 1))` inside the disc for some `σ > 0`, and let `f` be
-complex differentiable off a countable set in the open annulus. Then the Laurent coefficients
-extracted on the inner circle satisfy `f_n = o(r ^ (-n))` as `n → ±∞`. -/
+/-- *Riemann--Lebesgue on an annulus with boundary singularities*: let {lean}`f` be continuous on
+the closed annulus $`\rho \le |z - c| \le r` ($`0 < \rho`) except at finitely many points $`w` of
+the outer circle, near each of which $`f(z) = O(|z - w|^{\sigma - 1})` inside the disc for some
+$`\sigma > 0`, and let {lean}`f` be complex differentiable off a countable set in the open annulus.
+Then the Laurent coefficients extracted on the inner circle satisfy $`f_n = o(r^{-n})` as
+$`n \to \pm\infty`. -/
 theorem tendsto_zpow_smul_circleLaurentCoeff_of_isBigO_rpow {f : ℂ → E} {c : ℂ} {ρ r : ℝ}
     (hρ : 0 < ρ) (hρr : ρ ≤ r) {s : Set ℂ} (hs : s.Countable) {S : Set ℂ} (hSfin : S.Finite)
     (hS : S ⊆ sphere c r) (hc : ContinuousOn f ((closedBall c r \ ball c ρ) \ S))
@@ -189,12 +203,13 @@ theorem tendsto_zpow_smul_circleLaurentCoeff_of_isBigO_rpow {f : ℂ → E} {c :
 
 /-! ### Darboux's method -/
 
-/-- **Darboux's method with boundary singularities** (DLMF 2.10.30). Let `f` and `g` be holomorphic
-on the annulus `a < |z - c| < r` (`0 ≤ a`), and let `f - g` agree there with a function `h`
-continuous on the closed annulus `ρ ≤ |z - c| ≤ r`, for some `ρ ∈ (a, r)`, except at finitely many
-points `w` of the outer circle, near each of which `h(z) = O(|z - w| ^ (σ - 1))` inside the disc for
-some `σ > 0`. Then the Laurent coefficients extracted on the circle of radius `ρ` satisfy
-`f_n = g_n + o(r ^ (-n))` as `n → ±∞`. The punctured-disc form of DLMF is the case `a = 0`. -/
+/-- *Darboux's method with boundary singularities* (DLMF 2.10.30). Let {lean}`f` and {lean}`g` be
+holomorphic on the annulus $`a < |z - c| < r` ($`0 \le a`), and let $`f - g` agree there with a
+function {lean}`h` continuous on the closed annulus $`\rho \le |z - c| \le r`, for some
+$`\rho \in (a, r)`, except at finitely many points $`w` of the outer circle, near each of which
+$`h(z) = O(|z - w|^{\sigma - 1})` inside the disc for some $`\sigma > 0`. Then the Laurent
+coefficients extracted on the circle of radius {lean}`ρ` satisfy $`f_n = g_n + o(r^{-n})` as
+$`n \to \pm\infty`. The punctured-disc form of DLMF is the case $`a = 0`. -/
 theorem tendsto_zpow_smul_circleLaurentCoeff_sub_of_isBigO_rpow {f g h : ℂ → E} {c : ℂ}
     {a r ρ : ℝ} (ha : 0 ≤ a) (haρ : a < ρ) (hρr : ρ < r)
     (hf : DifferentiableOn ℂ f (ball c r \ closedBall c a))
@@ -221,11 +236,11 @@ theorem tendsto_zpow_smul_circleLaurentCoeff_sub_of_isBigO_rpow {f g h : ℂ →
       circleLaurentCoeff_congr (f := fun z ↦ f z - g z) (g := h) hρ.le
         (fun z hz ↦ hfgh (hsph hz))]
 
-/-- **Darboux's method** (DLMF 2.10.29). Let `f` and `g` be holomorphic on the annulus
-`a < |z - c| < r` (`0 ≤ a`), and let `f - g` agree there with a function `h` continuous on the
-closed annulus `ρ ≤ |z - c| ≤ r` for some `ρ ∈ (a, r)`. Then the Laurent coefficients extracted on
-the circle of radius `ρ` satisfy `f_n = g_n + o(r ^ (-n))` as `n → ±∞`. The punctured-disc form of
-DLMF is the case `a = 0`. -/
+/-- *Darboux's method* (DLMF 2.10.29). Let {lean}`f` and {lean}`g` be holomorphic on the annulus
+$`a < |z - c| < r` ($`0 \le a`), and let $`f - g` agree there with a function {lean}`h` continuous
+on the closed annulus $`\rho \le |z - c| \le r` for some $`\rho \in (a, r)`. Then the Laurent
+coefficients extracted on the circle of radius {lean}`ρ` satisfy $`f_n = g_n + o(r^{-n})` as
+$`n \to \pm\infty`. The punctured-disc form of DLMF is the case $`a = 0`. -/
 theorem tendsto_zpow_smul_circleLaurentCoeff_sub {f g h : ℂ → E} {c : ℂ} {a r ρ : ℝ}
     (ha : 0 ≤ a) (haρ : a < ρ) (hρr : ρ < r)
     (hf : DifferentiableOn ℂ f (ball c r \ closedBall c a))
@@ -237,13 +252,14 @@ theorem tendsto_zpow_smul_circleLaurentCoeff_sub {f g h : ℂ → E} {c : ℂ} {
   tendsto_zpow_smul_circleLaurentCoeff_sub_of_isBigO_rpow ha haρ hρr hf hg finite_empty
     (empty_subset _) (by rwa [sdiff_empty]) (fun _ h ↦ h.elim) hfgh
 
-/-- **Darboux's method with derivatives and boundary singularities** (DLMF 2.10.32). Let `f` and `g`
-be holomorphic on the annulus `a < |z - c| < r` (`0 ≤ a`), and let `f⁽ᵐ⁾ - g⁽ᵐ⁾` agree there with a
-function `h` continuous on the closed annulus `ρ ≤ |z - c| ≤ r`, for some `ρ ∈ (a, r)`, except at
-finitely many points `w` of the outer circle, near each of which `h(z) = O(|z - w| ^ (σ - 1))`
-inside the disc for some `σ > 0`. Then the Laurent coefficients extracted on the circle of radius
-`ρ` satisfy `f_n = g_n + o(r ^ (-n) |n| ^ (-m))` as `n → ±∞`. The punctured-disc form of DLMF is
-the case `a = 0`. -/
+/-- *Darboux's method with derivatives and boundary singularities* (DLMF 2.10.32). Let {lean}`f` and
+{lean}`g` be holomorphic on the annulus $`a < |z - c| < r` ($`0 \le a`), and let
+$`f^{(m)} - g^{(m)}` agree there with a function {lean}`h` continuous on the closed annulus
+$`\rho \le |z - c| \le r`, for some $`\rho \in (a, r)`, except at finitely many points $`w` of the
+outer circle, near each of which $`h(z) = O(|z - w|^{\sigma - 1})` inside the disc for some
+$`\sigma > 0`. Then the Laurent coefficients extracted on the circle of radius {lean}`ρ` satisfy
+$`f_n = g_n + o(r^{-n} |n|^{-m})` as $`n \to \pm\infty`. The punctured-disc form of DLMF is the case
+$`a = 0`. -/
 theorem tendsto_pow_mul_zpow_smul_circleLaurentCoeff_sub_of_iteratedDeriv_of_isBigO_rpow
     [CompleteSpace E] {f g h : ℂ → E} {c : ℂ} {a r ρ : ℝ} (m : ℕ) (ha : 0 ≤ a) (haρ : a < ρ)
     (hρr : ρ < r) (hf : DifferentiableOn ℂ f (ball c r \ closedBall c a))
@@ -298,11 +314,12 @@ theorem tendsto_pow_mul_zpow_smul_circleLaurentCoeff_sub_of_iteratedDeriv_of_isB
     _ = _ := by rw [← hpow]; ring
 
 
-/-- **Darboux's method with derivatives** (DLMF 2.10.31). Let `f` and `g` be holomorphic on the
-annulus `a < |z - c| < r` (`0 ≤ a`), and let `f⁽ᵐ⁾ - g⁽ᵐ⁾` agree there with a function `h`
-continuous on the closed annulus `ρ ≤ |z - c| ≤ r` for some `ρ ∈ (a, r)`. Then the Laurent
-coefficients extracted on the circle of radius `ρ` satisfy `f_n = g_n + o(r ^ (-n) |n| ^ (-m))` as
-`n → ±∞`. The punctured-disc form of DLMF is the case `a = 0`. -/
+/-- *Darboux's method with derivatives* (DLMF 2.10.31). Let {lean}`f` and {lean}`g` be holomorphic
+on the annulus $`a < |z - c| < r` ($`0 \le a`), and let $`f^{(m)} - g^{(m)}` agree there with a
+function {lean}`h` continuous on the closed annulus $`\rho \le |z - c| \le r` for some
+$`\rho \in (a, r)`. Then the Laurent coefficients extracted on the circle of radius {lean}`ρ`
+satisfy $`f_n = g_n + o(r^{-n} |n|^{-m})` as $`n \to \pm\infty`. The punctured-disc form of DLMF is
+the case $`a = 0`. -/
 theorem tendsto_pow_mul_zpow_smul_circleLaurentCoeff_sub_of_iteratedDeriv [CompleteSpace E]
     {f g h : ℂ → E} {c : ℂ} {a r ρ : ℝ} (m : ℕ) (ha : 0 ≤ a) (haρ : a < ρ) (hρr : ρ < r)
     (hf : DifferentiableOn ℂ f (ball c r \ closedBall c a))

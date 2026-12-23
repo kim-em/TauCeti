@@ -7,63 +7,69 @@ module
 
 import TauCeti.Topology.MetricSpace.ContinuousRadius
 public import TauCeti.Analysis.Complex.LeviForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Strict plurisubharmonicity, strong `q`-pseudoconvexity and the Morse index
+# Strict plurisubharmonicity, strong $`q`-pseudoconvexity and the Morse index
 
-Let `f` be a real function on a complex vector space `V` of complex dimension `n`. The function
-is **strictly plurisubharmonic** at `x` if its Levi form `TauCeti.leviForm f x` is positive
-definite, and **strongly `q`-pseudoconvex** at `x` if the Levi form is positive definite on some
-complex subspace of dimension at least `n - q`; here positivity means that the real part of the
-Levi diagonal is positive. When `f` is `C²` the Levi form is Hermitian (`TauCeti.isSymm_leviForm`),
-and this says that it has at least `n - q` positive eigenvalues. With this convention, which counts
-positive directions at the point itself, strong `0`-pseudoconvexity is strict plurisubharmonicity.
-In the Andreotti–Grauert convention, which counts `n - q + 1` positive directions, it is strong
-`(q + 1)`-convexity.
+Let $`f` be a real function on a complex vector space $`V` of complex dimension $`n`. The function
+is *strictly plurisubharmonic* at $`x` if its Levi form {name}`TauCeti.leviForm` of $`f` at $`x` is
+positive definite, and *strongly $`q`-pseudoconvex* at $`x` if the Levi form is positive definite on
+some complex subspace of dimension at least $`n - q`; here positivity means that the real part of
+the Levi diagonal is positive. When $`f` is $`C^2` the Levi form is Hermitian
+({name}`TauCeti.isSymm_leviForm`), and this says that it has at least $`n - q` positive eigenvalues.
+With this convention, which counts positive directions at the point itself, strong
+$`0`-pseudoconvexity is strict plurisubharmonicity. In the Andreotti–Grauert convention, which
+counts $`n - q + 1` positive directions, it is strong $`(q + 1)`-convexity.
 
-The main result bounds the real Morse index: if `f` is strongly `q`-pseudoconvex at `x`, then the
-negative index of inertia of the real Hessian of `f` at `x` is at most `n + q`; in particular a
-strictly plurisubharmonic function has Morse index at most `n`. The linear-algebraic input is
-`LinearMap.BilinForm.sigNeg_add_finrank_le_of_re_leviForm_pos`. Both conditions are preserved
+The main result bounds the real Morse index: if $`f` is strongly $`q`-pseudoconvex at $`x`, then the
+negative index of inertia of the real Hessian of $`f` at $`x` is at most $`n + q`; in particular a
+strictly plurisubharmonic function has Morse index at most $`n`. The linear-algebraic input is
+{name}`LinearMap.BilinForm.sigNeg_add_finrank_le_of_re_leviForm_pos`. Both conditions are preserved
 by restriction along holomorphic immersions and by post-composition with increasing convex
 functions of one real variable, and strict plurisubharmonicity is preserved by sums.
 
-Strong `q`-pseudoconvexity is stable under `C²` perturbations. For a fixed positive complex
-subspace this follows by testing the Levi diagonal on its compact real unit sphere. Consequently
-the bilinear forms with at least `dim_ℂ V - q` positive directions form an open set. If the
-second derivative of `f` varies continuously on a set `U`, its distance from the complement of
-this open set gives a continuous positive tolerance on `U` within which every perturbation remains
-strongly `q`-pseudoconvex.
+Strong $`q`-pseudoconvexity is stable under $`C^2` perturbations. For a fixed positive complex
+subspace this follows by testing the Levi diagonal on its compact real unit sphere. Consequently the
+bilinear forms with at least $`\dim_{\mathbb{C}} V - q` positive directions form an open set. If the
+second derivative of $`f` varies continuously on a set $`U`, its distance from the complement of
+this open set gives a continuous positive tolerance on $`U` within which every perturbation remains
+strongly $`q`-pseudoconvex.
 
 ## Main definitions
 
-* `TauCeti.IsStrictlyPlurisubharmonicAt f x`: the Levi form of `f` at `x` is positive definite.
-* `TauCeti.IsStronglyPseudoconvexAt q f x`: the Levi form of `f` at `x` is positive definite on a
-  complex subspace of codimension at most `q`.
+* {forward}`TauCeti.IsStrictlyPlurisubharmonicAt` of $`f` at $`x`: the Levi form of $`f` at $`x` is
+  positive definite.
+* {forward}`TauCeti.IsStronglyPseudoconvexAt` with $`q`, $`f` and $`x`: the Levi form of $`f` at
+  $`x` is positive definite on a complex subspace of codimension at most $`q`.
 
 ## Main results
 
-* `TauCeti.isStrictlyPlurisubharmonicAt_iff_hessianQuadraticForm`: strict plurisubharmonicity
-  is positivity of `Hess f(v, v) + Hess f(I • v, I • v)`.
-* `TauCeti.isStronglyPseudoconvexAt_zero_iff`: strong `0`-pseudoconvexity is strict
+* {forward}`TauCeti.isStrictlyPlurisubharmonicAt_iff_hessianQuadraticForm`: strict
+  plurisubharmonicity is positivity of
+  $`\operatorname{Hess} f(v, v) + \operatorname{Hess} f(I \cdot v, I \cdot v)`.
+* {forward}`TauCeti.isStronglyPseudoconvexAt_zero_iff`: strong $`0`-pseudoconvexity is strict
   plurisubharmonicity.
-* `TauCeti.IsStronglyPseudoconvexAt.morseIndex_le`: the index bound `λ ≤ n + q`.
-* `TauCeti.IsStrictlyPlurisubharmonicAt.morseIndex_le`: the index bound `λ ≤ n`.
-* `TauCeti.IsStronglyPseudoconvexAt.comp`, `TauCeti.IsStrictlyPlurisubharmonicAt.comp`:
-  restriction along a holomorphic map with injective derivative.
-* `TauCeti.IsStronglyPseudoconvexAt.scalar_comp`,
-  `TauCeti.IsStrictlyPlurisubharmonicAt.scalar_comp`: post-composition with a function `φ` with
-  `φ' > 0` and `φ'' ≥ 0`.
-* `TauCeti.isOpen_setOf_re_leviForm_posOnSubspace`: having an admissible Levi-positive complex
-  subspace is open on continuous bilinear forms.
-* `TauCeti.exists_continuousOn_pos_forall_isStronglyPseudoconvexAt`: strong
-  `q`-pseudoconvexity is open in the fine `C²` topology, with a varying positive tolerance.
+* {forward}`TauCeti.IsStronglyPseudoconvexAt.morseIndex_le`: the index bound $`\lambda \le n + q`.
+* {forward}`TauCeti.IsStrictlyPlurisubharmonicAt.morseIndex_le`: the index bound $`\lambda \le n`.
+* {forward}`TauCeti.IsStronglyPseudoconvexAt.comp`,
+  {forward}`TauCeti.IsStrictlyPlurisubharmonicAt.comp`: restriction along a holomorphic map with
+  injective derivative.
+* {forward}`TauCeti.IsStronglyPseudoconvexAt.scalar_comp`,
+  {forward}`TauCeti.IsStrictlyPlurisubharmonicAt.scalar_comp`: post-composition with a function
+  $`\varphi` with $`\varphi' > 0` and $`\varphi'' \ge 0`.
+* {forward}`TauCeti.isOpen_setOf_re_leviForm_posOnSubspace`: having an admissible Levi-positive
+  complex subspace is open on continuous bilinear forms.
+* {forward}`TauCeti.exists_continuousOn_pos_forall_isStronglyPseudoconvexAt`: strong
+  $`q`-pseudoconvexity is open in the fine $`C^2` topology, with a varying positive tolerance.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, Section 7.
-* R. Hain, *Notes on the Morse theory of complex manifolds*, Section 2.
-* A. Andreotti and H. Grauert, *Théorèmes de finitude pour la cohomologie des espaces complexes*,
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, Section 7.
+* R. Hain, _Notes on the Morse theory of complex manifolds_, Section 2.
+* A. Andreotti and H. Grauert, _Théorèmes de finitude pour la cohomologie des espaces complexes_,
   Bull. Soc. Math. France 90 (1962).
 -/
 
@@ -76,19 +82,21 @@ namespace TauCeti
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   [NormedAddCommGroup W] [NormedSpace ℂ W] {f g : V → ℝ} {x : V} {q r : ℕ}
 
-/-- A real function `f` is **strictly plurisubharmonic** at `x` if its Levi form at `x` is
-positive definite: `0 < Re (leviForm f x v v)` for every `v ≠ 0`. For `C²` functions the Levi
-form is Hermitian, so its diagonal is real. -/
+/-- A real function {lean}`f` is *strictly plurisubharmonic* at {lean}`x` if its Levi form at
+{lean}`x` is positive definite: $`0 < \operatorname{Re}(\operatorname{leviForm}(f, x, v, v))` for
+every $`v \ne 0`. For $`C^2` functions the Levi form is Hermitian, so its diagonal is real. -/
 def IsStrictlyPlurisubharmonicAt (f : V → ℝ) (x : V) : Prop :=
   ∀ v : V, v ≠ 0 → 0 < (leviForm f x v v).re
 
-/-- A real function `f` on a finite-dimensional complex space `V` is **strongly
-`q`-pseudoconvex** at `x` if there is a complex subspace `P` with `dim_ℂ V ≤ dim_ℂ P + q` on which
-the Levi form at `x` is positive definite: `0 < Re (leviForm f x v v)` for every nonzero `v ∈ P`.
-When `f` is `C²` the Levi form is Hermitian, and by Sylvester's law of inertia for Hermitian forms
-the largest dimension of such a subspace is the number of positive eigenvalues, so the condition
-says that the Levi form has at least `dim_ℂ V - q` positive eigenvalues. For `q ≥ dim_ℂ V` the
-condition always holds, and strong `0`-pseudoconvexity is strict plurisubharmonicity. -/
+/-- A real function {lean}`f` on a finite-dimensional complex space {lean}`V` is *strongly
+{lean}`q`-pseudoconvex* at {lean}`x` if there is a complex subspace $`P` with
+$`\dim_{\mathbb{C}} V \le \dim_{\mathbb{C}} P + q` on which the Levi form at {lean}`x` is positive
+definite: $`0 < \operatorname{Re}(\operatorname{leviForm}(f, x, v, v))` for every nonzero
+$`v \in P`. When {lean}`f` is $`C^2` the Levi form is Hermitian, and by Sylvester's law of inertia
+for Hermitian forms the largest dimension of such a subspace is the number of positive eigenvalues,
+so the condition says that the Levi form has at least $`\dim_{\mathbb{C}} V - q` positive
+eigenvalues. For $`q \ge \dim_{\mathbb{C}} V` the condition always holds, and strong
+$`0`-pseudoconvexity is strict plurisubharmonicity. -/
 def IsStronglyPseudoconvexAt [FiniteDimensional ℂ V] (q : ℕ) (f : V → ℝ) (x : V) : Prop :=
   ∃ P : Submodule ℂ V,
     Fintype.card (Module.Free.ChooseBasisIndex ℂ V) ≤ finrank ℂ P + q ∧
@@ -99,21 +107,23 @@ theorem isStrictlyPlurisubharmonicAt_iff :
     IsStrictlyPlurisubharmonicAt f x ↔ ∀ v : V, v ≠ 0 → 0 < (leviForm f x v v).re :=
   Iff.rfl
 
-/-- The defining property of strong `q`-pseudoconvexity. -/
+/-- The defining property of strong {lean}`q`-pseudoconvexity. -/
 theorem isStronglyPseudoconvexAt_iff [FiniteDimensional ℂ V] :
     IsStronglyPseudoconvexAt q f x ↔ ∃ P : Submodule ℂ V, finrank ℂ V ≤ finrank ℂ P + q ∧
       ∀ v ∈ P, v ≠ 0 → 0 < (leviForm f x v v).re := by
   rw [IsStronglyPseudoconvexAt, Module.finrank_eq_card_chooseBasisIndex]
 
-/-- Strict plurisubharmonicity in terms of the real Hessian: `f` is strictly plurisubharmonic at
-`x` exactly when `Hess f(v, v) + Hess f(I • v, I • v) > 0` for every `v ≠ 0`. -/
+/-- Strict plurisubharmonicity in terms of the real Hessian: {lean}`f` is strictly plurisubharmonic
+at {lean}`x` exactly when
+$`\operatorname{Hess} f(v, v) + \operatorname{Hess} f(I \cdot v, I \cdot v) > 0` for every
+$`v \ne 0`. -/
 theorem isStrictlyPlurisubharmonicAt_iff_hessianQuadraticForm :
     IsStrictlyPlurisubharmonicAt f x ↔
       ∀ v : V, v ≠ 0 → 0 < hessianQuadraticForm f x v + hessianQuadraticForm f x (I • v) := by
   simp only [isStrictlyPlurisubharmonicAt_iff, re_leviForm_apply, hessianQuadraticForm_apply]
   exact forall₂_congr fun _ _ ↦ div_pos_iff_of_pos_right (by norm_num)
 
-/-- Strong `q`-pseudoconvexity is weaker for larger `q`. -/
+/-- Strong {lean}`q`-pseudoconvexity is weaker for larger {lean}`q`. -/
 theorem IsStronglyPseudoconvexAt.mono [FiniteDimensional ℂ V]
     (h : IsStronglyPseudoconvexAt q f x) (hqr : q ≤ r) :
     IsStronglyPseudoconvexAt r f x := by
@@ -121,14 +131,14 @@ theorem IsStronglyPseudoconvexAt.mono [FiniteDimensional ℂ V]
   obtain ⟨P, hP, hpos⟩ := h
   exact ⟨P, by omega, hpos⟩
 
-/-- A strictly plurisubharmonic function is strongly `q`-pseudoconvex for every `q`. -/
+/-- A strictly plurisubharmonic function is strongly {lean}`q`-pseudoconvex for every {lean}`q`. -/
 theorem IsStrictlyPlurisubharmonicAt.isStronglyPseudoconvexAt
     [FiniteDimensional ℂ V] (h : IsStrictlyPlurisubharmonicAt f x) (q : ℕ) :
     IsStronglyPseudoconvexAt q f x := by
   rw [isStronglyPseudoconvexAt_iff]
   exact ⟨⊤, by simp, fun v _ hv ↦ h v hv⟩
 
-/-- Strong `0`-pseudoconvexity is strict plurisubharmonicity. -/
+/-- Strong $`0`-pseudoconvexity is strict plurisubharmonicity. -/
 @[simp]
 theorem isStronglyPseudoconvexAt_zero_iff [FiniteDimensional ℂ V] :
     IsStronglyPseudoconvexAt 0 f x ↔ IsStrictlyPlurisubharmonicAt f x := by
@@ -146,7 +156,7 @@ theorem IsStrictlyPlurisubharmonicAt.congr_of_eventuallyEq
   rw [IsStrictlyPlurisubharmonicAt, leviForm_congr_of_eventuallyEq hfg]
   exact h
 
-/-- Strong `q`-pseudoconvexity at a point depends only on the germ of the function there. -/
+/-- Strong {lean}`q`-pseudoconvexity at a point depends only on the germ of the function there. -/
 theorem IsStronglyPseudoconvexAt.congr_of_eventuallyEq [FiniteDimensional ℂ V]
     (h : IsStronglyPseudoconvexAt q f x) (hfg : g =ᶠ[𝓝 x] f) :
     IsStronglyPseudoconvexAt q g x := by
@@ -154,8 +164,9 @@ theorem IsStronglyPseudoconvexAt.congr_of_eventuallyEq [FiniteDimensional ℂ V]
   rw [leviForm_congr_of_eventuallyEq hfg]
   exact h
 
-/-- **The Morse index bound `λ ≤ n + q`.** If `f` is strongly `q`-pseudoconvex at `x`, then the
-negative index of inertia of the real Hessian of `f` at `x` is at most `dim_ℂ V + q`. -/
+/-- *The Morse index bound $`\lambda \le n + q`.* If {lean}`f` is strongly {lean}`q`-pseudoconvex at
+{lean}`x`, then the negative index of inertia of the real Hessian of {lean}`f` at {lean}`x` is at
+most $`\dim_{\mathbb{C}} V + q`. -/
 theorem IsStronglyPseudoconvexAt.morseIndex_le [FiniteDimensional ℂ V]
     (h : IsStronglyPseudoconvexAt q f x) : morseIndex f x ≤ finrank ℂ V + q := by
   rw [isStronglyPseudoconvexAt_iff] at h
@@ -168,8 +179,8 @@ theorem IsStronglyPseudoconvexAt.morseIndex_le [FiniteDimensional ℂ V]
   rw [morseIndex_def, hQ]
   omega
 
-/-- **The Morse index bound `λ ≤ n`.** The real Hessian of a strictly plurisubharmonic function
-has negative index of inertia at most the complex dimension. -/
+/-- *The Morse index bound $`\lambda \le n`.* The real Hessian of a strictly plurisubharmonic
+function has negative index of inertia at most the complex dimension. -/
 theorem IsStrictlyPlurisubharmonicAt.morseIndex_le
     (h : IsStrictlyPlurisubharmonicAt f x) : morseIndex f x ≤ finrank ℂ V := by
   by_cases hV : FiniteDimensional ℂ V
@@ -178,9 +189,9 @@ theorem IsStrictlyPlurisubharmonicAt.morseIndex_le
       hV (Module.Finite.of_restrictScalars_finite ℝ ℂ V)]
     exact Nat.zero_le _
 
-/-- **Restriction along a holomorphic immersion.** If `f` is strictly plurisubharmonic at `g b`
-and the complex derivative of the holomorphic map `g` at `b` is injective, then `f ∘ g` is
-strictly plurisubharmonic at `b`. -/
+/-- *Restriction along a holomorphic immersion.* If {lean}`f` is strictly plurisubharmonic at
+{lean}`g b` and the complex derivative of the holomorphic map {lean}`g` at {lean}`b` is injective,
+then $`f \circ g` is strictly plurisubharmonic at {lean}`b`. -/
 theorem IsStrictlyPlurisubharmonicAt.comp {f : V → ℝ} {g : W → V} {b : W}
     (h : IsStrictlyPlurisubharmonicAt f (g b)) (hf : ContDiffAt ℝ 2 f (g b))
     (hg : ContDiffAt ℂ 2 g b) (hg' : Injective (fderiv ℂ g b)) :
@@ -188,10 +199,11 @@ theorem IsStrictlyPlurisubharmonicAt.comp {f : V → ℝ} {g : W → V} {b : W}
   rw [leviForm_comp_apply hf hg]
   exact h _ ((map_ne_zero_iff _ hg').2 hv)
 
-/-- **Restriction along a holomorphic immersion.** If `f` is strongly `q`-pseudoconvex at `g b`
-and the complex derivative of the holomorphic map `g` at `b` is injective, then `f ∘ g` is
-strongly `q`-pseudoconvex at `b`: the preimage of a positive subspace of codimension at most `q`
-is a positive subspace of codimension at most `q`. -/
+/-- *Restriction along a holomorphic immersion.* If {lean}`f` is strongly {lean}`q`-pseudoconvex at
+{lean}`g b` and the complex derivative of the holomorphic map {lean}`g` at {lean}`b` is injective,
+then $`f \circ g` is strongly {lean}`q`-pseudoconvex at {lean}`b`: the preimage of a positive
+subspace of codimension at most {lean}`q` is a positive subspace of codimension at most {lean}`q`.
+-/
 theorem IsStronglyPseudoconvexAt.comp [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]
     {f : V → ℝ} {g : W → V} {b : W}
     (h : IsStronglyPseudoconvexAt q f (g b)) (hf : ContDiffAt ℝ 2 f (g b))
@@ -206,16 +218,16 @@ theorem IsStronglyPseudoconvexAt.comp [FiniteDimensional ℂ V] [FiniteDimension
   · rw [leviForm_comp_apply hf hg]
     exact hpos _ hv ((map_ne_zero_iff _ hg').2 hv0)
 
-/-- Post-composition with a function `φ` of one real variable with `φ'(f x) > 0` and
-`φ''(f x) ≥ 0` preserves strict plurisubharmonicity at `x`. -/
+/-- Post-composition with a function {lean}`φ` of one real variable with $`\varphi'(f x) > 0` and
+$`\varphi''(f x) \ge 0` preserves strict plurisubharmonicity at {lean}`x`. -/
 theorem IsStrictlyPlurisubharmonicAt.scalar_comp {φ : ℝ → ℝ}
     (h : IsStrictlyPlurisubharmonicAt f x) (hφ : ContDiffAt ℝ 2 φ (f x))
     (hf : ContDiffAt ℝ 2 f x) (hφ₁ : 0 < deriv φ (f x)) (hφ₂ : 0 ≤ iteratedDeriv 2 φ (f x)) :
     IsStrictlyPlurisubharmonicAt (φ ∘ f) x := fun v hv ↦
   (mul_pos hφ₁ (h v hv)).trans_le (le_re_leviForm_scalar_comp_apply_self hφ hf hφ₂ v)
 
-/-- Post-composition with a function `φ` of one real variable with `φ'(f x) > 0` and
-`φ''(f x) ≥ 0` preserves strong `q`-pseudoconvexity at `x`. -/
+/-- Post-composition with a function {lean}`φ` of one real variable with $`\varphi'(f x) > 0` and
+$`\varphi''(f x) \ge 0` preserves strong {lean}`q`-pseudoconvexity at {lean}`x`. -/
 theorem IsStronglyPseudoconvexAt.scalar_comp [FiniteDimensional ℂ V] {φ : ℝ → ℝ}
     (h : IsStronglyPseudoconvexAt q f x) (hφ : ContDiffAt ℝ 2 φ (f x))
     (hf : ContDiffAt ℝ 2 f x) (hφ₁ : 0 < deriv φ (f x)) (hφ₂ : 0 ≤ iteratedDeriv 2 φ (f x)) :
@@ -225,8 +237,8 @@ theorem IsStronglyPseudoconvexAt.scalar_comp [FiniteDimensional ℂ V] {φ : ℝ
   exact ⟨P, hP, fun v hv hv0 ↦ (mul_pos hφ₁ (hpos v hv hv0)).trans_le
     (le_re_leviForm_scalar_comp_apply_self hφ hf hφ₂ v)⟩
 
-/-- The sum of two `C²` functions strictly plurisubharmonic at `x` is strictly plurisubharmonic
-at `x`. -/
+/-- The sum of two $`C^2` functions strictly plurisubharmonic at {lean}`x` is strictly
+plurisubharmonic at {lean}`x`. -/
 theorem IsStrictlyPlurisubharmonicAt.add (hf : IsStrictlyPlurisubharmonicAt f x)
     (hg : IsStrictlyPlurisubharmonicAt g x) (hf' : ContDiffAt ℝ 2 f x)
     (hg' : ContDiffAt ℝ 2 g x) : IsStrictlyPlurisubharmonicAt (f + g) x := fun v hv ↦ by
@@ -235,13 +247,13 @@ theorem IsStrictlyPlurisubharmonicAt.add (hf : IsStrictlyPlurisubharmonicAt f x)
 
 /-! ### Perturbation openness -/
 
-/-- **Strong `q`-pseudoconvexity is open on bilinear forms.** On a finite-dimensional complex
+/-- *Strong {lean}`q`-pseudoconvexity is open on bilinear forms.* On a finite-dimensional complex
 space, the continuous real bilinear forms whose Levi form is positive definite on some complex
-subspace of codimension at most `q` form an open set. (If `V` is not finite-dimensional, then
-`finrank ℂ V = 0` and the set is everything.)
+subspace of codimension at most {lean}`q` form an open set. (If {lean}`V` is not finite-dimensional,
+then {lean}`finrank ℂ V = 0` and the set is everything.)
 
-The statement uses the additive dimension inequality from `IsStronglyPseudoconvexAt`, which also
-covers `q ≥ dim_ℂ V` without truncated subtraction. -/
+The statement uses the additive dimension inequality from {name}`IsStronglyPseudoconvexAt`, which
+also covers $`q \ge \dim_{\mathbb{C}} V` without truncated subtraction. -/
 theorem isOpen_setOf_re_leviForm_posOnSubspace (q : ℕ) :
     IsOpen {B : V →L[ℝ] V →L[ℝ] ℝ |
       ∃ P : Submodule ℂ V, finrank ℂ V ≤ finrank ℂ P + q ∧
@@ -285,11 +297,11 @@ theorem isOpen_setOf_re_leviForm_posOnSubspace (q : ℕ) :
   rw [Submodule.coe_smul_of_tower, LinearMap.BilinForm.re_leviForm_smul_smul] at hc
   exact pos_of_mul_pos_right hc (sq_nonneg _)
 
-/-- **Strong `q`-pseudoconvexity is open in the fine `C²` topology.** Let the second derivative
-of `f` vary continuously on `U`, and suppose `f` is strongly `q`-pseudoconvex at every point of
-`U`. Then there is a tolerance `ε`, continuous and positive on `U`, such that every function whose
-second derivative differs from that of `f` by less than `ε x` remains strongly
-`q`-pseudoconvex at `x`.
+/-- *Strong {lean}`q`-pseudoconvexity is open in the fine $`C^2` topology.* Let the second
+derivative of {lean}`f` vary continuously on {lean}`U`, and suppose {lean}`f` is strongly
+{lean}`q`-pseudoconvex at every point of {lean}`U`. Then there is a tolerance $`\varepsilon`,
+continuous and positive on {lean}`U`, such that every function whose second derivative differs from
+that of {lean}`f` by less than $`\varepsilon x` remains strongly {lean}`q`-pseudoconvex at $`x`.
 
 No regularity of the perturbing function is required beyond the displayed pointwise control of its
 totalized second derivative. -/

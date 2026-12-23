@@ -14,34 +14,49 @@ public import TauCeti.MeasureTheory.Function.Lp.CastMeasure
 public import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 public import TauCeti.Analysis.Complex.Wirtinger.Beurling.FiniteDimensional
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cauchy and Beurling operators in finite-dimensional complex norms
 
-For every finite-dimensional complex normed target and `1 < p < ∞`,
-`TauCeti.beurlingL` is a bounded complex-linear operator on whole-plane `Lᵖ`.
-`TauCeti.CauchyTransform.graphL` maps data supported in a fixed closed disc to the native
+For every finite-dimensional complex normed target and $`1 < p < \infty`,
+{name}`TauCeti.beurlingL` is a bounded complex-linear operator on whole-plane $`L^p`.
+{forward}`TauCeti.CauchyTransform.graphL` maps data supported in a fixed closed disc to the native
 real weak-derivative graph on any bounded open output disc, with its original target norm.
-Its value is the Cauchy integral with kernel `π⁻¹ (w - z)⁻¹` and its weak derivative is
-`v ↦ v • B f + conj v • f`.
+Its value is the Cauchy integral with kernel $`\pi^{-1} (w - z)^{-1}` and its weak derivative is
+$`v \mapsto v \cdot B(f) + \operatorname{conj}(v) \cdot f`.
 
 ## Main results
 
-* `graphL_prev`, `graphL_weakFDeriv`: the value and derivative projections.
-* `norm_global_jet_le`, `norm_graphL_le`: one global derivative constant and the graph bound
-  `‖T f‖ ≤ (2 (r + R) + C) ‖f‖`, where `C = ‖jetL (beurlingL hp hp_top)‖`.
-* `functional_beurling`, `beurling_naturality`, `graphL_prev_naturality`,
-  `graphL_weakFDeriv_naturality`: complex coefficient and constant-frame compatibility.
-* `graphL_prev_smul`, `graphL_weakFDeriv_smul`: complex homogeneity of both projections.
-* `global_jet_exponent_ae`, `beurling_exponent_ae`: agreement across finite exponents.
-* `graphL_center_overlap`: agreement on overlapping discs with different centres.
+* {forward (full := TauCeti.CauchyTransform.graphL_prev)}`graphL_prev`,
+  {forward (full := TauCeti.CauchyTransform.graphL_weakFDeriv)}`graphL_weakFDeriv`: the value and
+  derivative projections.
+* {forward (full := TauCeti.CauchyTransform.norm_global_jet_le)}`norm_global_jet_le`,
+  {forward (full := TauCeti.CauchyTransform.norm_graphL_le)}`norm_graphL_le`: one global derivative
+  constant and the graph bound $`\|T f\| \le (2 (r + R) + C) \|f\|`, where
+  $`C = \|\operatorname{jetL}(\operatorname{beurlingL}(\mathrm{hp}, \mathrm{hp\_top}))\|`.
+* {name (full := TauCeti.functional_beurling)}`functional_beurling`,
+  {name (full := TauCeti.beurling_naturality)}`beurling_naturality`,
+  {forward (full := TauCeti.CauchyTransform.graphL_prev_naturality)}`graphL_prev_naturality`,
+  {forward (full := TauCeti.CauchyTransform.graphL_weakFDeriv_naturality)}`graphL_weakFDeriv_naturality`:
+  complex coefficient and constant-frame compatibility.
+* {forward (full := TauCeti.CauchyTransform.graphL_prev_smul)}`graphL_prev_smul`,
+  {forward (full := TauCeti.CauchyTransform.graphL_weakFDeriv_smul)}`graphL_weakFDeriv_smul`:
+  complex homogeneity of both projections.
+* {forward (full := TauCeti.CauchyTransform.global_jet_exponent_ae)}`global_jet_exponent_ae`,
+  {forward (full := TauCeti.CauchyTransform.beurling_exponent_ae)}`beurling_exponent_ae`: agreement
+  across finite exponents.
+* {forward (full := TauCeti.CauchyTransform.graphL_center_overlap)}`graphL_center_overlap`:
+  agreement on overlapping discs with different centres.
 
 The input and output radii may be zero, and the coefficient space may have dimension zero.
-The global bound is for the derivative; the Cauchy integral itself need not be globally `Lᵖ`.
+The global bound is for the derivative; the Cauchy integral itself need not be globally $`L^p`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.2.
 -/
 
@@ -80,7 +95,7 @@ abbrev Graph (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpa
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- Extension from the input disc to the whole-plane `Lp` carrier. -/
+/-- Extension from the input disc to the whole-plane {name}`Lp` carrier. -/
 def zeroExtend (c : ℂ) (r : ℝ≥0) :
     Lp F p ((volume :
     Measure ℂ).restrict (closedBall c (r : ℝ))) →ₗᵢ[ℂ] Lp F p (volume : Measure ℂ) :=
@@ -120,7 +135,7 @@ theorem coe_zeroExtend (c : ℂ) (r : ℝ≥0)
   exact hx
 
 omit [Fact (1 ≤ p)] [NormedSpace ℂ F] in
-/-- The zero-extended representative is in whole-plane `Lp`. -/
+/-- The zero-extended representative is in whole-plane {name}`Lp`. -/
 theorem memLp_zeroExtendFn (c : ℂ) (r : ℝ≥0)
     (u : Lp F p ((volume : Measure ℂ).restrict (closedBall c (r : ℝ)))) :
     MemLp (zeroExtendFn c r u) p (volume : Measure ℂ) :=

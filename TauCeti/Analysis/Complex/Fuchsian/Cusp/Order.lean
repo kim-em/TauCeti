@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Complex.Fuchsian.Cusp.Laurent
 public import TauCeti.Analysis.Complex.UpperHalfPlane.QExpansion.Order
 
+set_option doc.verso true
+
 /-!
 # Cusp orders from Laurent q-expansions
 
@@ -23,8 +25,8 @@ orders of descended meromorphic functions, rather than defining another notion o
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, §2.4.
-* Otto Forster, *Lectures on Riemann Surfaces*, §19.
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, §2.4.
+* Otto Forster, _Lectures on Riemann Surfaces_, §19.
 -/
 
 public noncomputable section
@@ -37,8 +39,9 @@ namespace TauCeti.Subgroup.CuspDatum
 variable {Γ : Subgroup PSL(2, ℝ)}
 
 /-- The meromorphic order of the cusp extension is the least exponent with a nonzero Laurent
-coefficient, with value `⊤` when all coefficients vanish, provided the twisted extension is
-analytic at zero. It is independent of the valid integer twist used to construct the series. -/
+coefficient, with value {lean}`(⊤ : WithTop ℤ)` when all coefficients vanish, provided the twisted
+extension is analytic at zero. It is independent of the valid integer twist used to construct the
+series. -/
 theorem meromorphicOrderAt_cuspExtension_eq_orderTop_laurentQExpansion
     (D : Γ.CuspDatum) (k : ℤ) (f : ℍ → ℂ)
     (han : AnalyticAt ℂ (twistedExtension D k f) 0) :
@@ -72,8 +75,8 @@ theorem meromorphicOrderAt_cuspExtension_eq_orderTop_laurentQExpansion
           have := WithTop.coe_lt_coe.mp hj
           omega)
 
-/-- A meromorphic cusp order is at least `m` exactly when every Laurent coefficient of exponent
-less than `m` vanishes. The bound may be positive, zero, or negative. -/
+/-- A meromorphic cusp order is at least {lean}`m` exactly when every Laurent coefficient of
+exponent less than {lean}`m` vanishes. The bound may be positive, zero, or negative. -/
 theorem le_meromorphicOrderAt_cuspExtension_iff (D : Γ.CuspDatum) (k : ℤ) (f : ℍ → ℂ)
     (han : AnalyticAt ℂ (twistedExtension D k f) 0) (m : ℤ) :
     (m : WithTop ℤ) ≤ meromorphicOrderAt (cuspExtension D f) 0 ↔

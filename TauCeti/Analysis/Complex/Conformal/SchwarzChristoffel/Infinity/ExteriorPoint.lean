@@ -12,34 +12,36 @@ import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Infinity.Power
 import TauCeti.Analysis.Normed.Field.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Sector
 
+set_option doc.verso true
+
 /-!
 # Exterior points of Schwarz--Christoffel images
 
-If all finite prevertices are integrable and the total turning exponent is less than `1`,
+If all finite prevertices are integrable and the total turning exponent is less than $`1`,
 the closure of the Schwarz--Christoffel image is a proper subset of the plane. This provides
 an exterior point about which to invert an unbounded polygonal image, reducing boundary
 separation questions to bounded images. Boundary simplicity is not required.
 
-For total exponent greater than `-1`, the leading power has opening strictly less than `2π`.
+For total exponent greater than $`-1`, the leading power has opening strictly less than $`2\pi`.
 The uniform power asymptotic confines the image at infinity to a slightly wider cone, while
-continuity up to the real axis bounds the remaining compact part. At total exponent `-1`,
+continuity up to the real axis bounds the remaining compact part. At total exponent $`-1`,
 the real part tends to positive infinity, so the image has a global lower bound on its real part.
-For total exponent less than `-1`, the image is bounded and its closure is compact.
+For total exponent less than $`-1`, the image is bounded and its closure is compact.
 
-At total exponent `1` the leading term `z ^ 2 / 2` maps the upper half-plane onto a slit plane,
+At total exponent $`1` the leading term $`z^2 / 2` maps the upper half-plane onto a slit plane,
 whose closure contains a full neighbourhood of infinity, and the logarithmic coefficient
-`C = ((∑ i, e i * a i) ^ 2 - ∑ i, e i * a i ^ 2) / 2` decides what is left out. When `C < 0`,
-for each `δ > 0` the closure of the image misses the points of height strictly between
-`im c + π * C + δ` and `im c - δ` that lie sufficiently far to the right, where `c` is the
-quadratic constant at infinity and how far to the right depends on `δ`. The heights
-`im c + π * C` and `im c` carry the outer sides of an end of opening `2π`, so each such open
-sub-band supplies exterior points. Without the sign condition there need not be an exterior
-point, as for the slit plane `z ↦ z ^ 2`.
+$`C = \left(\left(\sum_i e(i) a(i)\right)^2 - \sum_i e(i) a(i)^2\right) / 2` decides what is left
+out. When $`C < 0`, for each $`\delta > 0` the closure of the image misses the points of height
+strictly between $`im c + \pi \cdot C + \delta` and $`im c - \delta` that lie sufficiently far to
+the right, where $`c` is the quadratic constant at infinity and how far to the right depends on
+$`\delta`. The heights $`im c + \pi \cdot C` and $`\operatorname{im} c` carry the outer sides of an
+end of opening $`2\pi`, so each such open sub-band supplies exterior points. Without the sign
+condition there need not be an exterior point, as for the slit plane $`z \mapsto z^2`.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section
@@ -70,7 +72,7 @@ private theorem exists_norm_bound_schwarzChristoffelPrimitive_on_bounded_part
     (differentiableOn_schwarzChristoffelPrimitive a e z₀).continuousOn z hz] at h
   exact h
 
-/-- In the power regime with opening less than `2π`, a rotation of the primitive eventually
+/-- In the power regime with opening less than $`2\pi`, a rotation of the primitive eventually
 lies in a closed cone strictly smaller than the full plane. -/
 private theorem exists_eventually_cone_schwarzChristoffelPrimitive
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) (hlow : -1 < ∑ i, e i)
@@ -137,8 +139,8 @@ private theorem exists_eventually_cone_schwarzChristoffelPrimitive
     nlinarith [sq_nonneg (1 + c)]
   nlinarith
 
-/-- **A Schwarz--Christoffel image has an exterior point** if the finite prevertices
-are integrable and the total exponent is less than `1`. The point lies outside the closure
+/-- *A Schwarz--Christoffel image has an exterior point* if the finite prevertices
+are integrable and the total exponent is less than $`1`. The point lies outside the closure
 of the image, not merely outside the image. No simplicity or sign assumptions are imposed on
 the finite turning data. -/
 theorem exists_notMem_closure_image_schwarzChristoffelPrimitive_of_sum_lt_one
@@ -192,12 +194,13 @@ theorem exists_notMem_closure_image_schwarzChristoffelPrimitive_of_sum_lt_one
   have hTmul : T * (1 - k) = M + 1 := div_mul_cancel₀ _ (by linarith)
   nlinarith
 
-/-- **The far-right band missed by an image with an end of opening `2π`.** Suppose the finite
-prevertices are integrable, the total exponent is `1`, and the logarithmic coefficient
-`C = ((∑ i, e i * a i) ^ 2 - ∑ i, e i * a i ^ 2) / 2`. Then for each `δ > 0`, sufficiently far
-to the right, no point whose height lies strictly between `im c + π * C + δ` and `im c - δ` is in
-the closure of the image, where `c` is the quadratic constant at infinity (the band is empty
-unless `C < 0`). No simplicity or ordering assumption on the finite data is imposed. -/
+/-- *The far-right band missed by an image with an end of opening $`2\pi`.* Suppose the finite
+prevertices are integrable, the total exponent is $`1`, and the logarithmic coefficient
+$`C = \left(\left(\sum_i e(i) a(i)\right)^2 - \sum_i e(i) a(i)^2\right) / 2`. Then for each
+$`\delta > 0`, sufficiently far to the right, no point whose height lies strictly between
+$`im c + \pi \cdot C + \delta` and $`im c - \delta` is in the closure of the image, where $`c` is
+the quadratic constant at infinity (the band is empty unless $`C < 0`). No simplicity or ordering
+assumption on the finite data is imposed. -/
 theorem exists_forall_notMem_closure_image_schwarzChristoffelPrimitive_of_sum_eq_one
     (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     (hfinite : ∀ j, -1 < ∑ i with a i = a j, e i) (hsum : ∑ i, e i = 1)
@@ -254,10 +257,10 @@ theorem exists_forall_notMem_closure_image_schwarzChristoffelPrimitive_of_sum_eq
   exact (closure_minimal hsub hS hw).elim (fun h => not_le.mpr hwR h)
     (fun h => h.elim (fun h => not_le.mpr hwhi h) (fun h => not_le.mpr hwlo h))
 
-/-- **A Schwarz--Christoffel image with an end of opening `2π` has an exterior point** if the
-finite prevertices are integrable, the total exponent is `1`, and the logarithmic coefficient
-`((∑ i, e i * a i) ^ 2 - ∑ i, e i * a i ^ 2) / 2` is negative. The point lies outside the closure
-of the image. No simplicity or ordering assumption on the finite data is imposed. -/
+/-- *A Schwarz--Christoffel image with an end of opening $`2\pi` has an exterior point* if the
+finite prevertices are integrable, the total exponent is $`1`, and the logarithmic coefficient
+{lean}`((∑ i, e i * a i) ^ 2 - ∑ i, e i * a i ^ 2) / 2` is negative. The point lies outside the
+closure of the image. No simplicity or ordering assumption on the finite data is imposed. -/
 theorem exists_notMem_closure_image_schwarzChristoffelPrimitive_of_sum_eq_one
     (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     (hfinite : ∀ j, -1 < ∑ i with a i = a j, e i) (hsum : ∑ i, e i = 1)

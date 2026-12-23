@@ -8,30 +8,33 @@ module
 public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 public import TauCeti.Analysis.Complex.Conformal.Removability.Circle
 import TauCeti.Analysis.Complex.Conformal.Inverse.Function
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Painlevé removability across an analytic arc
 
 An analytic arc is locally straightened by a biholomorphic coordinate chart. This file proves
 that every subset of the real locus of such a chart is removable for continuous holomorphic
-functions: if `F` is continuous on an open part of the chart source and holomorphic away from the
-subset, then `F` is holomorphic throughout that open set. Here `F` may take values in any complex
+functions: if $`F` is continuous on an open part of the chart source and holomorphic away from the
+subset, then $`F` is holomorphic throughout that open set. Here $`F` may take values in any complex
 Banach space.
 
-The proof reads `F` in the chart coordinate as `F ∘ e.symm`. The inverse chart is holomorphic on
-the image of the domain by `DifferentiableOn.invFunOn`, and the removable set becomes a subset of
-the real axis. Painlevé removability of the real axis then applies, after which the result is
-transported back through `e`.
+The proof reads $`F` in the chart coordinate as $`F \circ e^{-1}`. The inverse chart is holomorphic
+on the image of the domain by {name}`DifferentiableOn.invFunOn`, and the removable set becomes a
+subset of the real axis. Painlevé removability of the real axis then applies, after which the result
+is transported back through $`e`.
 
 This is the analytic-arc case of removability. It follows the standard coordinate reduction of
-removability across an analytic arc to the real axis; see Ahlfors, *Complex Analysis*, Chapter 6,
-§1.4, and Rudin, *Real and Complex Analysis*, Chapter 11, Exercise 11.
+removability across an analytic arc to the real axis; see Ahlfors, _Complex Analysis_, Chapter 6,
+§1.4, and Rudin, _Real and Complex Analysis_, Chapter 11, Exercise 11.
 
 ## Main results
 
-* `TauCeti.differentiableOn_of_continuousOn_of_differentiableOn_diff_of_subset_coord_im_eq_zero`:
+* {forward}`TauCeti.differentiableOn_of_continuousOn_of_differentiableOn_diff_of_subset_coord_im_eq_zero`:
   every subset of the charted real locus is removable.
-* `TauCeti.differentiableOn_of_continuousOn_of_differentiableOn_diff_coord_im_eq_zero`:
+* {forward}`TauCeti.differentiableOn_of_continuousOn_of_differentiableOn_diff_coord_im_eq_zero`:
   removability of the full charted real locus.
 * The corresponding gluing theorem for the two sides of the arc.
 -/
@@ -44,13 +47,13 @@ open Complex Set
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E] {F : ℂ → E}
 
-/-- **Painlevé removability across a charted analytic arc.** Let `e` be an open partial
-homeomorphism of `ℂ` that is holomorphic on an open subset `Ω` of its source, and let `S` meet `Ω`
-only where the chart coordinate is real. A function continuous on `Ω` and holomorphic there away
-from `S` is holomorphic throughout `Ω`.
+/-- *Painlevé removability across a charted analytic arc.* Let {lean}`e` be an open partial
+homeomorphism of $`\mathbb{C}` that is holomorphic on an open subset {lean}`Ω` of its source, and
+let {lean}`S` meet {lean}`Ω` only where the chart coordinate is real. A function continuous on
+{lean}`Ω` and holomorphic there away from {lean}`S` is holomorphic throughout {lean}`Ω`.
 
-The hypothesis on `S` only constrains its intersection with `Ω`, since points outside the domain
-under consideration do not affect the conclusion. -/
+The hypothesis on {lean}`S` only constrains its intersection with {lean}`Ω`, since points outside
+the domain under consideration do not affect the conclusion. -/
 theorem
     differentiableOn_of_continuousOn_of_differentiableOn_diff_of_subset_coord_im_eq_zero
     (e : OpenPartialHomeomorph ℂ ℂ) {Ω S : Set ℂ} (he : DifferentiableOn ℂ e Ω)
@@ -89,7 +92,7 @@ theorem
   exact (hpull.comp he (mapsTo_image e Ω)).congr fun z hz => by
     simp only [Function.comp_apply, e.left_inv (hΩe hz)]
 
-/-- **Painlevé removability of the full real locus of a holomorphic chart.** If a function is
+/-- *Painlevé removability of the full real locus of a holomorphic chart.* If a function is
 continuous on an open part of the chart source and holomorphic wherever the chart coordinate has
 nonzero imaginary part, then it is holomorphic throughout that open set. -/
 theorem differentiableOn_of_continuousOn_of_differentiableOn_diff_coord_im_eq_zero
@@ -100,7 +103,7 @@ theorem differentiableOn_of_continuousOn_of_differentiableOn_diff_coord_im_eq_ze
   differentiableOn_of_continuousOn_of_differentiableOn_diff_of_subset_coord_im_eq_zero
     e he hΩ hΩe hcont hdiff (fun _ hz => hz.2)
 
-/-- **Gluing across a charted analytic arc.** A continuous function on an open part of the source
+/-- *Gluing across a charted analytic arc.* A continuous function on an open part of the source
 of a holomorphic chart that is holomorphic on both open sides of the charted real locus is
 holomorphic throughout that open set. -/
 theorem

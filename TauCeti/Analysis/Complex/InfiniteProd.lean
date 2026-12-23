@@ -11,52 +11,64 @@ public import TauCeti.Analysis.Calculus.LogDerivUniformlyOn
 public import TauCeti.Analysis.Meromorphic.Divisor
 public import TauCeti.Analysis.Normed.Module.MultipliableUniformlyOn
 import TauCeti.Analysis.Normed.Ring.InfiniteProd.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic infinite products on plane domains
 
-Let `Ω ⊆ ℂ` be an open set and `u : ι → ℂ → ℂ` a family of holomorphic functions on `Ω` whose norm
-series `∑' i, ‖u i z‖` converges uniformly on every compact subset `K ⊆ Ω`. This file establishes
-the function-theoretic properties of the infinite product `z ↦ ∏' i, (1 + u i z)` on `Ω`:
+Let $`\Omega \subseteq \mathbb{C}` be an open set and $`u : \iota \to \mathbb{C} \to \mathbb{C}` a
+family of holomorphic functions on $`\Omega` whose norm series $`\sum'_i \|u(i, z)\|` converges
+uniformly on every compact subset $`K \subseteq \Omega`. This file establishes the
+function-theoretic properties of the infinite product $`z \mapsto \prod'_i (1 + u(i, z))` on
+$`\Omega`:
 
-1. **Holomorphy and analyticity**: `z ↦ ∏' i, (1 + u i z)` converges locally uniformly on `Ω`
-   (both unordered and sequentially, via
-   `TauCeti.hasProdLocallyUniformlyOn_one_add_of_forall_isCompact` and
-   `TauCeti.tendstoLocallyUniformlyOn_prod_range_one_add_of_tail_lt`) and is holomorphic, hence
-   `AnalyticOnNhd`, on `Ω`.
-2. **Local analytic unit-tail factorization**: for every compact `K ⊆ Ω`, outside a finite set
-   `t : Finset ι` the complementary product `g w = ∏' i : {i // i ∉ t}, (1 + u i w)` is analytic on
-   `Ω` and nowhere vanishing on `K`, with `∏' i, (1 + u i w) = (∏ i ∈ t, (1 + u i w)) * g w` on `Ω`.
-3. **Additivity of analytic orders and divisors**: for every `z ∈ Ω`, only finitely many factors
-   have nonzero `analyticOrderAt` at `z`, and
-   `analyticOrderAt (fun w ↦ ∏' i, (1 + u i w)) z = ∑' i, analyticOrderAt (fun w ↦ 1 + u i w) z`
-   in `ℕ∞` unconditionally (including `⊤` when some factor vanishes on a neighborhood of `z`). When
-   no factor has infinite analytic order at `z`, `analyticOrderNatAt` and `MeromorphicOn.divisor` on
-   `Ω` are likewise additive across the infinite product.
-4. **Logarithmic derivative**: on any subset `V ⊆ Ω` where no factor `1 + u i` vanishes, the series
-   `∑' i, deriv (u i) z / (1 + u i z)` converges locally uniformly on `V` to
-   `logDeriv (fun z ↦ ∏' i, (1 + u i z))`.
+1. *Holomorphy and analyticity*: $`z \mapsto \prod'_i (1 + u(i, z))` converges locally uniformly on
+   $`\Omega` (both unordered and sequentially, via
+   {name}`TauCeti.hasProdLocallyUniformlyOn_one_add_of_forall_isCompact` and
+   {name}`TauCeti.tendstoLocallyUniformlyOn_prod_range_one_add_of_tail_lt`) and is holomorphic,
+   hence {name}`AnalyticOnNhd`, on $`\Omega`.
+2. *Local analytic unit-tail factorization*: for every compact $`K \subseteq \Omega`, outside a
+   finite set $`t : \operatorname{Finset}(\iota)` the complementary product
+   $`g(w) = \prod'_{i \notin t} (1 + u(i, w))` is analytic on $`\Omega` and nowhere vanishing on
+   $`K`, with $`\prod'_i (1 + u(i, w)) = \left(\prod_{i \in t} (1 + u(i, w))\right) \cdot g(w)` on
+   $`\Omega`.
+3. *Additivity of analytic orders and divisors*: for every $`z \in \Omega`, only finitely many
+   factors have nonzero {name}`analyticOrderAt` at $`z`, and
+   $`\operatorname{analyticOrderAt}(w \mapsto \prod'_i (1 + u(i, w)), z) = \sum'_i \operatorname{analyticOrderAt}(w \mapsto 1 + u(i, w), z)`
+   in {lean}`ℕ∞` unconditionally (including {lean}`(⊤ : ℕ∞)` when some factor vanishes on a
+   neighborhood of $`z`). When no factor has infinite analytic order at $`z`,
+   {name}`analyticOrderNatAt` and {name}`MeromorphicOn.divisor` on $`\Omega` are likewise additive
+   across the infinite product.
+4. *Logarithmic derivative*: on any subset $`V \subseteq \Omega` where no factor $`1 + u(i)`
+   vanishes, the series $`\sum'_i \frac{\operatorname{deriv}(u(i))(z)}{1 + u(i, z)}` converges
+   locally uniformly on $`V` to $`\operatorname{logDeriv}(z \mapsto \prod'_i (1 + u(i, z)))`.
 
 ## Main results
 
-* `TauCeti.differentiableOn_tprod_one_add`, `TauCeti.analyticOnNhd_tprod_one_add`: holomorphy and
-  analyticity of `∏' i, (1 + u i z)` on `Ω`.
-* `TauCeti.exists_finset_tprod_one_add_eq_prod_mul_compl`: finite-head times zero-free analytic-tail
-  factorization on any compact subset `K ⊆ Ω`.
-* `TauCeti.finite_analyticOrderAt_one_add_ne_zero`, `TauCeti.analyticOrderAt_tprod_one_add`,
-  `TauCeti.analyticOrderNatAt_tprod_one_add`, `TauCeti.divisor_tprod_one_add_apply`: finiteness of
-  factor vanishing orders and additivity of `analyticOrderAt`, `analyticOrderNatAt`, and
-  `MeromorphicOn.divisor` at `z ∈ Ω`.
-* `TauCeti.hasSumLocallyUniformlyOn_logDeriv_one_add`, `TauCeti.logDeriv_tprod_one_add`: locally
-  uniform and pointwise logarithmic-derivative expansion off the factor zeros.
-* `TauCeti.differentiableOn_tprod_nat_one_add_of_tail_lt`,
-  `TauCeti.analyticOrderAt_tprod_nat_one_add_of_tail_lt`: specialization to `ℕ`-indexed products
-  with uniformly vanishing sequential norm tails on compact subsets of `Ω`.
+* {forward}`TauCeti.differentiableOn_tprod_one_add`, {forward}`TauCeti.analyticOnNhd_tprod_one_add`:
+  holomorphy and analyticity of $`\prod'_i (1 + u(i, z))` on $`\Omega`.
+* {forward}`TauCeti.exists_finset_tprod_one_add_eq_prod_mul_compl`: finite-head times zero-free
+  analytic-tail factorization on any compact subset $`K \subseteq \Omega`.
+* {forward}`TauCeti.finite_analyticOrderAt_one_add_ne_zero`,
+  {forward}`TauCeti.analyticOrderAt_tprod_one_add`,
+  {forward}`TauCeti.analyticOrderNatAt_tprod_one_add`,
+  {forward}`TauCeti.divisor_tprod_one_add_apply`: finiteness of factor vanishing orders and
+  additivity of {name}`analyticOrderAt`, {name}`analyticOrderNatAt`, and
+  {name}`MeromorphicOn.divisor` at $`z \in \Omega`.
+* {forward}`TauCeti.hasSumLocallyUniformlyOn_logDeriv_one_add`,
+  {forward}`TauCeti.logDeriv_tprod_one_add`: locally uniform and pointwise logarithmic-derivative
+  expansion off the factor zeros.
+* {forward}`TauCeti.differentiableOn_tprod_nat_one_add_of_tail_lt`,
+  {forward}`TauCeti.analyticOrderAt_tprod_nat_one_add_of_tail_lt`: specialization to
+  $`\mathbb{N}`-indexed products with uniformly vanishing sequential norm tails on compact subsets
+  of $`\Omega`.
 
 ## References
 
-* A. Rainer, *Advanced Complex Analysis*, Theorem 14.3 and Remark 15.4.
-* R. Remmert, *Classical Topics in Complex Function Theory*, Graduate Texts in Mathematics **172**,
+* A. Rainer, _Advanced Complex Analysis_, Theorem 14.3 and Remark 15.4.
+* R. Remmert, _Classical Topics in Complex Function Theory_, Graduate Texts in Mathematics *172*,
   Springer, 1998, Chapter 1.
 -/
 
@@ -71,8 +83,9 @@ section GeneralIndex
 
 variable {ι : Type*} {u : ι → ℂ → ℂ} {Ω V K : Set ℂ}
 
-/-- Under compact-uniform norm summability on an open set `Ω ⊆ ℂ`, the infinite product
-`z ↦ ∏' i, (1 + u i z)` of holomorphic factors is holomorphic on `Ω`. -/
+/-- Under compact-uniform norm summability on an open set $`\Omega \subseteq \mathbb{C}`, the
+infinite product $`z \mapsto \prod'_i (1 + u(i, z))` of holomorphic factors is holomorphic on
+{lean}`Ω`. -/
 theorem differentiableOn_tprod_one_add (hΩ : IsOpen Ω)
     (hd : ∀ i, DifferentiableOn ℂ (u i) Ω)
     (htail : ∀ K ⊆ Ω, IsCompact K → SummableUniformlyOn (fun i z ↦ ‖u i z‖) K) :
@@ -80,19 +93,21 @@ theorem differentiableOn_tprod_one_add (hΩ : IsOpen Ω)
   (hasProdLocallyUniformlyOn_one_add_of_forall_isCompact hΩ htail
     fun i ↦ (hd i).continuousOn).differentiableOn (.of_forall fun _ ↦ by fun_prop) hΩ
 
-/-- Under compact-uniform norm summability on an open set `Ω ⊆ ℂ`, the infinite product
-`z ↦ ∏' i, (1 + u i z)` is analytic on a neighborhood of every point of `Ω`. -/
+/-- Under compact-uniform norm summability on an open set $`\Omega \subseteq \mathbb{C}`, the
+infinite product $`z \mapsto \prod'_i (1 + u(i, z))` is analytic on a neighborhood of every point of
+{lean}`Ω`.
+-/
 theorem analyticOnNhd_tprod_one_add (hΩ : IsOpen Ω)
     (hd : ∀ i, DifferentiableOn ℂ (u i) Ω)
     (htail : ∀ K ⊆ Ω, IsCompact K → SummableUniformlyOn (fun i z ↦ ‖u i z‖) K) :
     AnalyticOnNhd ℂ (fun z ↦ ∏' i, (1 + u i z)) Ω :=
   (differentiableOn_tprod_one_add hΩ hd htail).analyticOnNhd hΩ
 
-/-- **Holomorphic head times zero-free tail factorization.** For every compact subset `K ⊆ Ω`,
-there is a finite index set `t : Finset ι` such that the complementary infinite product
-`w ↦ ∏' i : {i // i ∉ t}, (1 + u i w)` is analytic on all of `Ω`, neither it nor any factor
-`1 + u i` (`i ∉ t`) vanishes on `K`, and on `Ω` the full product factors as the finite product over
-`t` times this analytic tail. -/
+/-- *Holomorphic head times zero-free tail factorization.* For every compact subset
+$`K \subseteq \Omega`, there is a finite index set $`t : \operatorname{Finset}(\iota)` such that the
+complementary infinite product $`w \mapsto \prod'_{i \notin t} (1 + u(i, w))` is analytic on all of
+{lean}`Ω`, neither it nor any factor $`1 + u(i)` ($`i \notin t`) vanishes on {lean}`K`, and on
+{lean}`Ω` the full product factors as the finite product over $`t` times this analytic tail. -/
 theorem exists_finset_tprod_one_add_eq_prod_mul_compl (hΩ : IsOpen Ω)
     (hd : ∀ i, DifferentiableOn ℂ (u i) Ω)
     (htail : ∀ K ⊆ Ω, IsCompact K → SummableUniformlyOn (fun i z ↦ ‖u i z‖) K)
@@ -112,8 +127,8 @@ theorem exists_finset_tprod_one_add_eq_prod_mul_compl (hΩ : IsOpen Ω)
     ((htail {w} (singleton_subset_iff.mpr hw) isCompact_singleton).summable (mem_singleton w))
     t).symm
 
-/-- At every point `z ∈ Ω`, at most finitely many factors `1 + u i` have nonzero `analyticOrderAt`
-at `z`. -/
+/-- At every point $`z \in \Omega`, at most finitely many factors $`1 + u(i)` have nonzero
+{name}`analyticOrderAt` at {lean}`z`. -/
 theorem finite_analyticOrderAt_one_add_ne_zero (hΩ : IsOpen Ω)
     (hd : ∀ i, DifferentiableOn ℂ (u i) Ω)
     (htail : ∀ K ⊆ Ω, IsCompact K → SummableUniformlyOn (fun i z ↦ ‖u i z‖) K)
@@ -127,10 +142,10 @@ theorem finite_analyticOrderAt_one_add_ne_zero (hΩ : IsOpen Ω)
     analyticAt_const.add ((hd i).analyticOnNhd hΩ z hz)
   exact hi (hana.analyticOrderAt_eq_zero.mpr (hfac i hit z (mem_singleton z)))
 
-/-- **Additivity of `analyticOrderAt` for holomorphic infinite products.** At every point `z ∈ Ω`,
-the `ℕ∞`-valued analytic order of `w ↦ ∏' i, (1 + u i w)` at `z` equals the infinite sum of the
-analytic orders of its factors, unconditionally (including `⊤` when some factor vanishes on a
-neighborhood of `z`). -/
+/-- *Additivity of {name}`analyticOrderAt` for holomorphic infinite products.* At every point
+$`z \in \Omega`, the {lean}`ℕ∞`-valued analytic order of {lean}`fun w ↦ ∏' i, (1 + u i w)` at
+{lean}`z` equals the infinite sum of the analytic orders of its factors, unconditionally (including
+{lean}`(⊤ : ℕ∞)` when some factor vanishes on a neighborhood of {lean}`z`). -/
 theorem analyticOrderAt_tprod_one_add (hΩ : IsOpen Ω)
     (hd : ∀ i, DifferentiableOn ℂ (u i) Ω)
     (htail : ∀ K ⊆ Ω, IsCompact K → SummableUniformlyOn (fun i z ↦ ‖u i z‖) K)
@@ -156,8 +171,8 @@ theorem analyticOrderAt_tprod_one_add (hΩ : IsOpen Ω)
   rw [analyticOrderAt_congr heq, analyticOrderAt_mul hhead_ana htail_ana, htail_ord, add_zero,
     analyticOrderAt_prod fun i _ ↦ hfac_ana i, tsum_eq_sum hfac_ord]
 
-/-- If no factor `1 + u i` vanishes identically near `z ∈ Ω`, then neither does the infinite
-product `∏' i, (1 + u i ·)`. -/
+/-- If no factor $`1 + u(i)` vanishes identically near $`z \in \Omega`, then neither does the
+infinite product {lean}`∏' i, (1 + u i ·)`. -/
 theorem analyticOrderAt_tprod_one_add_ne_top (hΩ : IsOpen Ω)
     (hd : ∀ i, DifferentiableOn ℂ (u i) Ω)
     (htail : ∀ K ⊆ Ω, IsCompact K → SummableUniformlyOn (fun i z ↦ ‖u i z‖) K)
@@ -174,8 +189,8 @@ theorem analyticOrderAt_tprod_one_add_ne_top (hΩ : IsOpen Ω)
   rw [hcast]
   exact ENat.natCast_ne_top _
 
-/-- Additivity of `analyticOrderNatAt` for a holomorphic infinite product at `z ∈ Ω` when no factor
-vanishes identically near `z`. -/
+/-- Additivity of {name}`analyticOrderNatAt` for a holomorphic infinite product at $`z \in \Omega`
+when no factor vanishes identically near {lean}`z`. -/
 theorem analyticOrderNatAt_tprod_one_add (hΩ : IsOpen Ω)
     (hd : ∀ i, DifferentiableOn ℂ (u i) Ω)
     (htail : ∀ K ⊆ Ω, IsCompact K → SummableUniformlyOn (fun i z ↦ ‖u i z‖) K)
@@ -197,9 +212,11 @@ theorem analyticOrderNatAt_tprod_one_add (hΩ : IsOpen Ω)
     exact Finset.sum_congr rfl fun i _ ↦ (Nat.cast_analyticOrderNatAt (htop i)).symm
   rw [analyticOrderNatAt, hord, hcast, ENat.toNat_natCast, tsum_eq_sum hzero_nat]
 
-/-- **Additivity of `MeromorphicOn.divisor` for holomorphic infinite products.** At any `z ∈ Ω`
-where no factor `1 + u i` vanishes identically nearby, the divisor multiplicity of
-`w ↦ ∏' i, (1 + u i w)` at `z` equals the finitely supported sum of the factor multiplicities. -/
+/-- *Additivity of {name}`MeromorphicOn.divisor` for holomorphic infinite products.* At any
+$`z \in \Omega` where no factor $`1 + u(i)` vanishes identically nearby, the divisor multiplicity of
+{lean}`fun w ↦ ∏' i, (1 + u i w)` at {lean}`z` equals the finitely supported sum of the factor
+multiplicities.
+-/
 theorem divisor_tprod_one_add_apply (hΩ : IsOpen Ω)
     (hd : ∀ i, DifferentiableOn ℂ (u i) Ω)
     (htail : ∀ K ⊆ Ω, IsCompact K → SummableUniformlyOn (fun i z ↦ ‖u i z‖) K)
@@ -228,10 +245,12 @@ theorem divisor_tprod_one_add_apply (hΩ : IsOpen Ω)
     tsum_eq_sum hzero_nat, finsum_eq_sum_of_support_subset _ hsupp, Nat.cast_sum]
   exact Finset.sum_congr rfl fun i _ ↦ (hdiv_fac i).symm
 
-/-- **Locally uniform logarithmic derivative of `∏' i, (1 + u i z)`.** On any subset `V ⊆ Ω` where
-every factor `1 + u i` is nonzero, the series `∑' i, deriv (u i) z / (1 + u i z)` converges locally
-uniformly on `V` to `logDeriv (fun z ↦ ∏' i, (1 + u i z))`. Nonvanishing of the infinite product on
-`V` is automatic from `SummableUniformlyOn.tprod_one_add_eq_zero_iff`. -/
+/-- *Locally uniform logarithmic derivative of $`\prod'_i (1 + u(i, z))`.* On any subset
+$`V \subseteq \Omega` where every factor $`1 + u(i)` is nonzero, the series
+$`\sum'_i \frac{\operatorname{deriv}(u(i))(z)}{1 + u(i, z)}` converges locally uniformly on
+{lean}`V` to $`\operatorname{logDeriv}(z \mapsto \prod'_i (1 + u(i, z)))`. Nonvanishing of the
+infinite product on {lean}`V` is automatic from
+{name}`SummableUniformlyOn.tprod_one_add_eq_zero_iff`. -/
 theorem hasSumLocallyUniformlyOn_logDeriv_one_add (hΩ : IsOpen Ω)
     (hd : ∀ i, DifferentiableOn ℂ (u i) Ω)
     (htail : ∀ K ⊆ Ω, IsCompact K → SummableUniformlyOn (fun i z ↦ ‖u i z‖) K)
@@ -254,8 +273,8 @@ theorem hasSumLocallyUniformlyOn_logDeriv_one_add (hΩ : IsOpen Ω)
   rwa [hfun] at hsum
 
 /-- Pointwise logarithmic-derivative expansion
-`logDeriv (fun w ↦ ∏' i, (1 + u i w)) z = ∑' i, deriv (u i) z / (1 + u i z)` at any `z ∈ Ω` where
-all factors `1 + u i z` are nonzero. -/
+{lean}`logDeriv (fun w ↦ ∏' i, (1 + u i w)) z = ∑' i, deriv (u i) z / (1 + u i z)` at any
+$`z \in \Omega` where all factors $`1 + u(i, z)` are nonzero. -/
 theorem logDeriv_tprod_one_add (hΩ : IsOpen Ω)
     (hd : ∀ i, DifferentiableOn ℂ (u i) Ω)
     (htail : ∀ K ⊆ Ω, IsCompact K → SummableUniformlyOn (fun i z ↦ ‖u i z‖) K)
@@ -270,9 +289,10 @@ section SequentialNat
 
 variable {u : ℕ → ℂ → ℂ} {Ω : Set ℂ}
 
-/-- If `u n` is holomorphic on an open set `Ω ⊆ ℂ`, `∑' n, ‖u n z‖` converges on `Ω`, and the
-sequential tails `∑' k, ‖u (k + N) z‖` vanish uniformly on every compact subset `K ⊆ Ω`, then
-`z ↦ ∏' n, (1 + u n z)` is holomorphic on `Ω`. -/
+/-- If $`u(n)` is holomorphic on an open set $`\Omega \subseteq \mathbb{C}`, $`\sum'_n \|u(n, z)\|`
+converges on {lean}`Ω`, and the sequential tails $`\sum'_k \|u(k + N, z)\|` vanish uniformly on
+every compact subset $`K \subseteq \Omega`, then {lean}`fun z ↦ ∏' n, (1 + u n z)` is holomorphic on
+{lean}`Ω`. -/
 theorem differentiableOn_tprod_nat_one_add_of_tail_lt (hΩ : IsOpen Ω)
     (hd : ∀ n, DifferentiableOn ℂ (u n) Ω)
     (hsum : ∀ z ∈ Ω, Summable fun n ↦ ‖u n z‖)
@@ -282,8 +302,8 @@ theorem differentiableOn_tprod_nat_one_add_of_tail_lt (hΩ : IsOpen Ω)
     (summableUniformlyOn_nat_iff_tail_tsum_lt fun _ _ _ ↦ norm_nonneg _).mpr
       ⟨fun z hz ↦ hsum z (hKΩ hz), htail K hKΩ hK⟩
 
-/-- Sequential-tail version of `TauCeti.analyticOrderAt_tprod_one_add` for `ℕ`-indexed holomorphic
-products on an open set `Ω ⊆ ℂ`. -/
+/-- Sequential-tail version of {name}`TauCeti.analyticOrderAt_tprod_one_add` for
+$`\mathbb{N}`-indexed holomorphic products on an open set $`\Omega \subseteq \mathbb{C}`. -/
 theorem analyticOrderAt_tprod_nat_one_add_of_tail_lt (hΩ : IsOpen Ω)
     (hd : ∀ n, DifferentiableOn ℂ (u n) Ω)
     (hsum : ∀ z ∈ Ω, Summable fun n ↦ ‖u n z‖)
@@ -301,9 +321,9 @@ end TauCeti
 
 /-! ### Degenerate zero-factor check
 
-When one factor `1 + u 0` vanishes identically (`u 0 = -1`, `u (n + 1) = 0`), the infinite product
-vanishes identically on `ℂ` and `TauCeti.analyticOrderAt_tprod_one_add` evaluates to `⊤ = ⊤` in
-`ℕ∞`. -/
+When one factor $`1 + u(0)` vanishes identically ($`u(0) = -1`, $`u(n + 1) = 0`), the infinite
+product vanishes identically on $`\mathbb{C}` and {forward}`TauCeti.analyticOrderAt_tprod_one_add`
+evaluates to {lean}`(⊤ : ℕ∞) = ⊤` in {lean}`ℕ∞`. -/
 
 example (z : ℂ) :
     let u : ℕ → ℂ → ℂ := fun n _ ↦ if n = 0 then -1 else 0

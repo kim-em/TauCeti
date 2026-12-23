@@ -11,19 +11,21 @@ import TauCeti.Analysis.Complex.Conformal.Reflection.LocalImage
 import Mathlib.Analysis.Complex.Convex
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
+set_option doc.verso true
+
 /-!
 # Half-strip images at logarithmic Schwarz--Christoffel ends
 
-Near a finite real prevertex of total exponent `-1`, a translated primitive divided by its
-prevertex coefficient maps a small upper half-disc into the strip `0 < im w < π`.
+Near a finite real prevertex of total exponent $`-1`, a translated primitive divided by its
+prevertex coefficient maps a small upper half-disc into the strip $`0 < im w < \pi`.
 Sufficiently far to the left, it maps bijectively onto the whole half-strip. In particular,
 this identifies the interior geometry of an individual parallel-sided end, without global
 univalence or assumptions on the other prevertices.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section
@@ -93,9 +95,9 @@ private theorem exists_log_coordinate (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     linear_combination h
   · simpa only [hGp] using himage
 
-/-- **The interior of a logarithmic Schwarz--Christoffel end is an exact half-strip.**
+/-- *The interior of a logarithmic Schwarz--Christoffel end is an exact half-strip.*
 For any prescribed source radius, a smaller upper half-disc maps into the strip of height
-`π` after translation and division by the prevertex coefficient. Restricting to points
+$`\pi` after translation and division by the prevertex coefficient. Restricting to points
 whose normalized image has sufficiently negative real part gives a bijection onto the
 entire corresponding half-strip. Other prevertices may be nonintegrable, repeated, or
 logarithmic, and global injectivity is not assumed. -/

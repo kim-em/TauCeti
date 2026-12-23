@@ -14,59 +14,70 @@ import TauCeti.Analysis.Calculus.DSlope.Integral
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import TauCeti.Analysis.Complex.IteratedDeriv
 import TauCeti.Analysis.Normed.Group.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dividing an entire function by a coordinate
 
-For a function `f : (ι → ℂ) → E`, a coordinate `i : ι` and `ζ : ℂ`, let `f₀ z = f (update z i ζ)`
-be `f` with its `i`-th variable replaced by `ζ`. The *divided difference of `f` in the `i`-th
-variable at `ζ`* is the function `g = TauCeti.partialDslope i f ζ` with
+For a function $`f : (\iota \to \mathbb{C}) \to E`, a coordinate $`i : \iota` and
+$`\zeta : \mathbb{C}`, let $`f_0(z) = f(\operatorname{update}(z, i, \zeta))` be $`f` with its
+$`i`-th variable replaced by $`\zeta`. The *divided difference of $`f` in the $`i`-th variable at
+$`\zeta`* is the function $`g = \operatorname{partialDslope}(i, f, \zeta)` with
 
-  `f z = f₀ z + (zᵢ - ζ) • g z`:
+  $`f z = f_0 z + (z_i - \zeta) \cdot g z`:
 
-on `zᵢ ≠ ζ` it is the difference quotient `(f z - f₀ z) / (zᵢ - ζ)`, and on the hyperplane
-`zᵢ = ζ` it is the derivative of `f` along the `i`-th coordinate axis, which is the partial
-derivative `∂ᵢ f z` for `f` differentiable at `z`. On each line parallel to the `i`-th coordinate
-axis it is Mathlib's `dslope`. Repeating this division along the roots of a polynomial `P(zᵢ)` is
-how an entire function is divided by `P(zᵢ)` with a remainder that is a polynomial in `zᵢ`, the
-first step of Schwarz's lemma for Cartesian products in the transcendence method of Schneider,
-Lang and Baker.
+on $`z_i \ne \zeta` it is the difference quotient $`(f z - f_0 z) / (z_i - \zeta)`, and on the
+hyperplane $`z_i = \zeta` it is the derivative of $`f` along the $`i`-th coordinate axis, which is
+the partial derivative $`\partial_i f(z)` for $`f` differentiable at $`z`. On each line parallel to
+the $`i`-th coordinate axis it is Mathlib's {name}`dslope`. Repeating this division along the roots
+of a polynomial $`P(z_i)` is how an entire function is divided by $`P(z_i)` with a remainder that is
+a polynomial in $`z_i`, the first step of Schwarz's lemma for Cartesian products in the
+transcendence method of Schneider, Lang and Baker.
 
-For entire `f` the quotient is again entire. This follows from its integral representation
-`g z = ∫₀¹ ∂ᵢ f (z with zᵢ replaced by ζ + t (zᵢ - ζ)) dt`, an integral of a jointly analytic
-integrand over a compact parameter interval. The quotient is moreover controlled in size and in
-degree:
+For entire $`f` the quotient is again entire. This follows from its integral representation
+$`g(z) = \int_0^1 \partial_i f(z \text{ with } z_i \text{ replaced by } \zeta + t (z_i - \zeta))\,dt`,
+an integral of a jointly analytic integrand over a compact parameter interval. The quotient is
+moreover controlled in size and in degree:
 
-* if `‖ζ‖ ≤ r < R` and `‖f‖ ≤ M` on the closed polydisc of radius `R`, then `‖f₀‖ ≤ M` and
-  `‖g‖ ≤ 2 M / (R - r)` there: on the circle `|zᵢ| = R` the difference quotient is bounded by
-  `2 M / (R - r)`, and the maximum modulus principle in the variable `zᵢ` extends the bound inside;
-* the partial derivatives `∂ⱼ` with `j ≠ i` commute with `f ↦ f₀` and `f ↦ g`, while `∂ᵢ f₀ = 0`;
-  so for `j ≠ i`, if `f` is a polynomial of degree at most `e` in `zⱼ`, in the sense that
-  `∂ⱼ^(e+1) f = 0`, so are `f₀` and `g`. Separately, if `∂ᵢ^(e+1) f = 0` then `∂ᵢ^e g = 0`: `g` has
-  degree less than `e` in `zᵢ`.
+* if $`\|\zeta\| \le r < R` and $`\|f\| \le M` on the closed polydisc of radius $`R`, then
+  $`\|f_0\| \le M` and $`\|g\| \le 2 M / (R - r)` there: on the circle $`|z_i| = R` the difference
+  quotient is bounded by $`2 M / (R - r)`, and the maximum modulus principle in the variable $`z_i`
+  extends the bound inside;
+* the partial derivatives $`\partial_j` with $`j \ne i` commute with $`f \mapsto f_0` and
+  $`f \mapsto g`, while $`\partial_i f_0 = 0`; so for $`j \ne i`, if $`f` is a polynomial of degree
+  at most $`e` in $`z_j`, in the sense that $`\partial_j^{e+1} f = 0`, so are $`f_0` and $`g`.
+  Separately, if $`\partial_i^{e+1} f = 0` then $`\partial_i^e g = 0`: $`g` has degree less than
+  $`e` in $`z_i`.
 
 ## Main definitions and results
 
-* `TauCeti.partialDslope`: the divided difference `g` of `f` in the `i`-th variable at `ζ`.
-* `TauCeti.add_sub_smul_partialDslope`: `f₀ z + (zᵢ - ζ) • g z = f z`.
-* `TauCeti.partialDslope_comp_update`: `g` only sees `f` on lines parallel to the `i`-th axis.
-* `TauCeti.partialDslope_of_ne`, `TauCeti.partialDslope_of_eq`: the values of `g` off and on the
-  hyperplane `zᵢ = ζ`.
-* `TauCeti.eq_partialDslope`: for entire `f`, `g` is the only continuous function with this
-  property.
-* `TauCeti.partialDslope_eq_integral`: the integral representation of `g`.
-* `TauCeti.differentiable_partialDslope`: `g` is entire when `f` is.
-* `TauCeti.norm_apply_update_le`, `TauCeti.norm_partialDslope_le`: the bounds `‖f₀‖ ≤ M` and
-  `‖g‖ ≤ 2 M / (R - r)` on the polydisc of radius `R`.
-* `TauCeti.partialDeriv_partialDslope_of_ne`, `TauCeti.iterate_partialDeriv_partialDslope_of_ne`:
-  `∂ⱼ` commutes with `f ↦ g` for `j ≠ i`; the corresponding statements for `f ↦ f₀` are
-  `TauCeti.partialDeriv_comp_update_of_ne`, `TauCeti.iterate_partialDeriv_comp_update_of_ne` and
-  `TauCeti.partialDeriv_comp_update_self`.
-* `TauCeti.iterate_partialDeriv_partialDslope_eq_zero`: `g` has lower degree in `zᵢ` than `f`.
+* {forward}`TauCeti.partialDslope`: the divided difference $`g` of $`f` in the $`i`-th variable at
+  $`\zeta`.
+* {forward}`TauCeti.add_sub_smul_partialDslope`: $`f_0 z + (z_i - \zeta) \cdot g z = f z`.
+* {forward}`TauCeti.partialDslope_comp_update`: $`g` only sees $`f` on lines parallel to the $`i`-th
+  axis.
+* {forward}`TauCeti.partialDslope_of_ne`, {forward}`TauCeti.partialDslope_of_eq`: the values of $`g`
+  off and on the hyperplane $`z_i = \zeta`.
+* {forward}`TauCeti.eq_partialDslope`: for entire $`f`, $`g` is the only continuous function with
+  this property.
+* {forward}`TauCeti.partialDslope_eq_integral`: the integral representation of $`g`.
+* {forward}`TauCeti.differentiable_partialDslope`: $`g` is entire when $`f` is.
+* {forward}`TauCeti.norm_apply_update_le`, {forward}`TauCeti.norm_partialDslope_le`: the bounds
+  $`\|f_0\| \le M` and $`\|g\| \le 2 M / (R - r)` on the polydisc of radius $`R`.
+* {forward}`TauCeti.partialDeriv_partialDslope_of_ne`,
+  {forward}`TauCeti.iterate_partialDeriv_partialDslope_of_ne`: $`\partial_j` commutes with
+  $`f \mapsto g` for $`j \ne i`; the corresponding statements for $`f \mapsto f_0` are
+  {name}`TauCeti.partialDeriv_comp_update_of_ne`,
+  {name}`TauCeti.iterate_partialDeriv_comp_update_of_ne` and
+  {name}`TauCeti.partialDeriv_comp_update_self`.
+* {forward}`TauCeti.iterate_partialDeriv_partialDslope_eq_zero`: $`g` has lower degree in $`z_i`
+  than $`f`.
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Grundlehren der
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, Grundlehren der
   mathematischen Wissenschaften 326, Springer, 2000, §4.3, proof of Lemma 4.8, Step 2
   (pp. 124–125).
 -/
@@ -79,11 +90,13 @@ namespace TauCeti
 
 variable {ι E : Type*} [DecidableEq ι] [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- The divided difference of `f : (ι → ℂ) → E` in the `i`-th variable at `ζ`: the function `g`
-with `f z = f (update z i ζ) + (z i - ζ) • g z`. It is the difference quotient
-`(z i - ζ)⁻¹ • (f z - f (update z i ζ))` off the hyperplane `z i = ζ` and, for `f` differentiable
-at `z`, the partial derivative `∂ᵢ f z` on it. On each line parallel to the `i`-th axis it is
-Mathlib's `dslope`. -/
+/-- The divided difference of $`f : (\iota \to \mathbb{C}) \to E` in the {lean}`i`-th variable at
+{lean}`ζ`: the function $`g` with
+$`f(z) = f(\operatorname{update}(z, i, \zeta)) + (z(i) - \zeta) \cdot g(z)`. It is the difference
+quotient $`(z(i) - \zeta)^{-1} \cdot (f(z) - f(\operatorname{update}(z, i, \zeta)))` off the
+hyperplane $`z i = \zeta` and, for {lean}`f` differentiable at $`z`, the partial derivative
+$`\partial_i f(z)` on it. On each line parallel to the {lean}`i`-th axis it is Mathlib's
+{name}`dslope`. -/
 noncomputable def partialDslope (i : ι) (f : (ι → ℂ) → E) (ζ : ℂ) : (ι → ℂ) → E :=
   fun z ↦ dslope (fun s ↦ f (update z i s)) ζ (z i)
 
@@ -92,35 +105,37 @@ variable {i : ι} {f : (ι → ℂ) → E} {ζ : ℂ} {z : ι → ℂ}
 theorem partialDslope_apply (i : ι) (f : (ι → ℂ) → E) (ζ : ℂ) (z : ι → ℂ) :
     partialDslope i f ζ z = dslope (fun s ↦ f (update z i s)) ζ (z i) := (rfl)
 
-/-- On a line parallel to the `i`-th axis, the divided difference is `dslope`. -/
+/-- On a line parallel to the {lean}`i`-th axis, the divided difference is {name}`dslope`. -/
 theorem partialDslope_update (i : ι) (f : (ι → ℂ) → E) (ζ : ℂ) (z : ι → ℂ) (s : ℂ) :
     partialDslope i f ζ (update z i s) = dslope (fun t ↦ f (update z i t)) ζ s := by
   simp [partialDslope_apply]
 
-/-- The divided difference in the `i`-th variable only sees `f` on lines parallel to the `i`-th
-axis: freezing the other variables at those of `z` commutes with it. -/
+/-- The divided difference in the {lean}`i`-th variable only sees {lean}`f` on lines parallel to the
+{lean}`i`-th axis: freezing the other variables at those of {lean}`z` commutes with it. -/
 theorem partialDslope_comp_update (i : ι) (f : (ι → ℂ) → E) (ζ : ℂ) (z w : ι → ℂ) :
     partialDslope i (fun w ↦ f (update z i (w i))) ζ w =
       partialDslope i f ζ (update z i (w i)) := by
   simp [partialDslope_apply]
 
-/-- The defining identity of the divided difference, in the form of Mathlib's `sub_smul_dslope`. -/
+/-- The defining identity of the divided difference, in the form of Mathlib's
+{name}`sub_smul_dslope`. -/
 theorem sub_smul_partialDslope (i : ι) (f : (ι → ℂ) → E) (ζ : ℂ) (z : ι → ℂ) :
     (z i - ζ) • partialDslope i f ζ z = f z - f (update z i ζ) := by
   rw [partialDslope_apply, sub_smul_dslope, update_eq_self]
 
-/-- **Division by a coordinate.** `f z = f (update z i ζ) + (z i - ζ) • partialDslope i f ζ z`. -/
+/-- *Division by a coordinate.* {lean}`f z = f (update z i ζ) + (z i - ζ) • partialDslope i f ζ z`.
+-/
 theorem add_sub_smul_partialDslope (i : ι) (f : (ι → ℂ) → E) (ζ : ℂ) (z : ι → ℂ) :
     f (update z i ζ) + (z i - ζ) • partialDslope i f ζ z = f z := by
   rw [sub_smul_partialDslope, add_sub_cancel]
 
-/-- Off the hyperplane `z i = ζ`, the divided difference is the difference quotient. -/
+/-- Off the hyperplane {lean}`z i = ζ`, the divided difference is the difference quotient. -/
 theorem partialDslope_of_ne (h : z i ≠ ζ) :
     partialDslope i f ζ z = (z i - ζ)⁻¹ • (f z - f (update z i ζ)) := by
   rw [← sub_smul_partialDslope, smul_smul, inv_mul_cancel₀ (sub_ne_zero.2 h), one_smul]
 
-/-- On the hyperplane `z i = ζ`, the divided difference of a function differentiable at `z` is
-its partial derivative in the `i`-th variable. -/
+/-- On the hyperplane {lean}`z i = ζ`, the divided difference of a function differentiable at
+{lean}`z` is its partial derivative in the {lean}`i`-th variable. -/
 theorem partialDslope_of_eq [Finite ι] (hf : DifferentiableAt ℂ f z) (h : z i = ζ) :
     partialDslope i f ζ z = partialDeriv i f z := by
   rw [partialDslope_apply, h, dslope_same, ← h, partialDeriv_eq_deriv_update hf]
@@ -134,8 +149,9 @@ theorem partialDslope_zero_fun (i : ι) (ζ : ℂ) : partialDslope i (0 : (ι �
     simp
   · simp [partialDslope_of_ne h]
 
-/-- **Uniqueness of the divided difference.** For entire `f`, a continuous function `g` with
-`f z = f (update z i ζ) + (z i - ζ) • g z` for every `z` is the divided difference of `f`. -/
+/-- *Uniqueness of the divided difference.* For entire {lean}`f`, a continuous function {lean}`g`
+with $`f(z) = f(\operatorname{update}(z, i, \zeta)) + (z(i) - \zeta) \cdot g(z)` for every $`z` is
+the divided difference of {lean}`f`. -/
 theorem eq_partialDslope [Finite ι] [CompleteSpace E] {g : (ι → ℂ) → E} (hf : Differentiable ℂ f)
     (hg : Continuous g) (hfg : ∀ z, f (update z i ζ) + (z i - ζ) • g z = f z) :
     g = partialDslope i f ζ := by
@@ -156,8 +172,9 @@ theorem eq_partialDslope [Finite ι] [CompleteSpace E] {g : (ι → ℂ) → E} 
       exact smul_right_injective E hs (add_left_cancel (h₁.trans h₂.symm))
   simpa using congrFun hline (z i)
 
-/-- **Integral representation of the divided difference.** For an entire `f`,
-`partialDslope i f ζ z = ∫₀¹ ∂ᵢ f (update z i (ζ + t (z i - ζ))) dt`. -/
+/-- *Integral representation of the divided difference.* For an entire {lean}`f`,
+$`\operatorname{partialDslope}(i, f, \zeta, z) = \int_0^1 \partial_i f(\operatorname{update}(z, i, \zeta + t (z(i) - \zeta)))\,dt`.
+-/
 theorem partialDslope_eq_integral [Finite ι] [CompleteSpace E] (hf : Differentiable ℂ f)
     (i : ι) (ζ : ℂ) (z : ι → ℂ) :
     partialDslope i f ζ z =
@@ -167,7 +184,7 @@ theorem partialDslope_eq_integral [Finite ι] [CompleteSpace E] (hf : Differenti
   congr 1 with t
   rw [Complex.real_smul, (hasDerivAt_comp_update (hf _)).deriv]
 
-/-- **The divided difference of an entire function is entire.** -/
+/-- *The divided difference of an entire function is entire.* -/
 theorem differentiable_partialDslope [Finite ι] [CompleteSpace E] (hf : Differentiable ℂ f)
     (i : ι) (ζ : ℂ) : Differentiable ℂ (partialDslope i f ζ) := by
   have := Fintype.ofFinite ι
@@ -210,14 +227,15 @@ section Bounds
 variable [Fintype ι] {r R M : ℝ}
 
 omit [NormedSpace ℂ E] in
-/-- If `‖ζ‖ ≤ R` and `‖f‖ ≤ M` on the closed polydisc of radius `R`, then `f` with its `i`-th
-variable replaced by `ζ` is bounded by `M` there. -/
+/-- If $`\|\zeta\| \le R` and $`\|f\| \le M` on the closed polydisc of radius {lean}`R`, then
+{lean}`f` with its {lean}`i`-th variable replaced by {lean}`ζ` is bounded by {lean}`M` there. -/
 theorem norm_apply_update_le (hζ : ‖ζ‖ ≤ R) (hM : ∀ w : ι → ℂ, ‖w‖ ≤ R → ‖f w‖ ≤ M)
     (hz : ‖z‖ ≤ R) : ‖f (update z i ζ)‖ ≤ M :=
   hM _ (Pi.norm_update_le hz hζ)
 
-/-- **Size of the divided difference.** If `f` is entire, `‖ζ‖ ≤ r < R` and `‖f‖ ≤ M` on the
-closed polydisc of radius `R`, then `‖partialDslope i f ζ‖ ≤ 2 M / (R - r)` on that polydisc. -/
+/-- *Size of the divided difference.* If {lean}`f` is entire, $`\|\zeta\| \le r < R` and
+$`\|f\| \le M` on the closed polydisc of radius {lean}`R`, then
+$`\|\operatorname{partialDslope}(i, f, \zeta)\| \le 2 M / (R - r)` on that polydisc. -/
 theorem norm_partialDslope_le [CompleteSpace E] (hf : Differentiable ℂ f) (hζ : ‖ζ‖ ≤ r)
     (hrR : r < R) (hM : ∀ w : ι → ℂ, ‖w‖ ≤ R → ‖f w‖ ≤ M) (hz : ‖z‖ ≤ R) :
     ‖partialDslope i f ζ z‖ ≤ 2 * M / (R - r) := by
@@ -256,8 +274,8 @@ section Degree
 
 variable [Finite ι] [CompleteSpace E]
 
-/-- The partial derivative `∂ⱼ` in another variable `j ≠ i` commutes with the divided difference
-in the `i`-th variable. -/
+/-- The partial derivative $`\partial_j` in another variable $`j \ne i` commutes with the divided
+difference in the {lean}`i`-th variable. -/
 theorem partialDeriv_partialDslope_of_ne (hf : Differentiable ℂ f) {i j : ι} (hji : j ≠ i)
     (ζ : ℂ) : partialDeriv j (partialDslope i f ζ) = partialDslope i (partialDeriv j f) ζ := by
   ext z
@@ -283,9 +301,10 @@ theorem partialDeriv_partialDslope_of_ne (hf : Differentiable ℂ f) {i j : ι} 
       (z i - ζ)⁻¹).deriv.trans ?_
     rw [update_eq_self, hz]
 
-/-- The iterated partial derivatives `∂ⱼ^m` in another variable `j ≠ i` commute with the divided
-difference in the `i`-th variable. In particular, if `f` is a polynomial of degree at most `e` in
-`zⱼ`, in the sense that `∂ⱼ^(e+1) f = 0`, then so is `partialDslope i f ζ`. -/
+/-- The iterated partial derivatives $`\partial_j^m` in another variable $`j \ne i` commute with the
+divided difference in the {lean}`i`-th variable. In particular, if {lean}`f` is a polynomial of
+degree at most $`e` in $`z_j`, in the sense that $`\partial_j^{e+1} f = 0`, then so is
+{lean}`partialDslope i f ζ`. -/
 theorem iterate_partialDeriv_partialDslope_of_ne (hf : Differentiable ℂ f) {i j : ι}
     (hji : j ≠ i) (ζ : ℂ) (m : ℕ) :
     (partialDeriv j)^[m] (partialDslope i f ζ) = partialDslope i ((partialDeriv j)^[m] f) ζ := by
@@ -295,9 +314,10 @@ theorem iterate_partialDeriv_partialDslope_of_ne (hf : Differentiable ℂ f) {i 
     rw [iterate_succ_apply', iterate_succ_apply', ih,
       partialDeriv_partialDslope_of_ne (differentiable_iterate_partialDeriv hf j m) hji]
 
-/-- **Dividing by `zᵢ - ζ` lowers the degree in `zᵢ`.** If `f` is entire and a polynomial of
-degree at most `e` in `zᵢ`, in the sense that `∂ᵢ^(e+1) f = 0`, then `partialDslope i f ζ` is a
-polynomial of degree less than `e` in `zᵢ`: `∂ᵢ^e (partialDslope i f ζ) = 0`. -/
+/-- *Dividing by $`z_i - \zeta` lowers the degree in $`z_i`.* If {lean}`f` is entire and a
+polynomial of degree at most {lean}`e` in $`z_i`, in the sense that $`\partial_i^{e+1} f = 0`, then
+{lean}`partialDslope i f ζ` is a polynomial of degree less than {lean}`e` in $`z_i`:
+$`\partial_i^e (\operatorname{partialDslope}(i, f, \zeta)) = 0`. -/
 theorem iterate_partialDeriv_partialDslope_eq_zero (hf : Differentiable ℂ f) {e : ℕ}
     (he : (partialDeriv i)^[e + 1] f = 0) (ζ : ℂ) :
     (partialDeriv i)^[e] (partialDslope i f ζ) = 0 := by

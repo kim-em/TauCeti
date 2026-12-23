@@ -12,50 +12,58 @@ public import TauCeti.Analysis.Complex.Fuchsian.Cusp.Conj
 public import TauCeti.Geometry.Manifold.Complex.Chart
 public import TauCeti.Topology.Algebra.Group.Subgroup
 import TauCeti.Geometry.Manifold.Complex.Analytic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactified quotients of conjugate Fuchsian groups
 
-Let `Γ ≤ PSL(2, ℝ)` be discrete, `g ∈ PSL(2, ℝ)`, and let `Γ' = g Γ g⁻¹`, written
-`ConjAct.toConjAct g • Γ = Γ'`. Translation by `g` induces a map
-`Subgroup.compactifiedQuotientConj` of compactified quotients: on the coarse quotient it is the
-homeomorphism `Subgroup.quotientConjHomeomorph` sending the orbit of `z` to the orbit of `g • z`,
-and at the cusps it is the bijection `Subgroup.cuspOrbitConjEquiv` of cusp orbits.
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be discrete,
+$`g \in \operatorname{PSL}(2, \mathbb{R})`, and let $`\Gamma' = g \Gamma g^{-1}`, written
+$`\operatorname{toConjAct}(g) \cdot \Gamma = \Gamma'`. Translation by $`g` induces a map
+{forward}`Subgroup.compactifiedQuotientConj` of compactified quotients: on the coarse quotient it is
+the homeomorphism {name}`Subgroup.quotientConjHomeomorph` sending the orbit of $`z` to the orbit of
+$`g \cdot z`, and at the cusps it is the bijection {name}`Subgroup.cuspOrbitConjEquiv` of cusp
+orbits.
 
-This map is a biholomorphism, `Subgroup.CompactifiedQuotient.conjBiholomorph`, whose inverse is the
-map induced by `g⁻¹`. Along the coarse quotient this is holomorphic descent. At a cusp, transport
-the cusp datum `D` to the cusp datum `D.conj h` of `Γ'`: it maps the cusp neighbourhood of `D` at
-height `A` into that of `D.conj h` at the same height, and the cusp charts of the two data agree
-after the map (`Subgroup.CompactifiedQuotient.cuspChart_conj_compactifiedQuotientConj`), because
-the q-coordinate of `D.conj h` at `g • z` is the q-coordinate of `D` at `z`. So, read in these
-charts, the map is the identity of a disc. In particular conjugate Fuchsian groups have
-biholomorphic compactified quotients, and every element of the normalizer of `Γ` acts on the
-compactified quotient of `Γ` by biholomorphisms. The construction is functorial: `g = 1` gives the
-identity (`Subgroup.CompactifiedQuotient.conjBiholomorph_one`), and conjugating by `g` and then by
-`g'` is conjugating by `g' * g` (`Subgroup.CompactifiedQuotient.conjBiholomorph_trans`). Only `Γ`
-is assumed discrete: discreteness of `Γ'` follows
-(`TauCeti.discreteTopology_of_conjAct_smul_eq`).
+This map is a biholomorphism, {forward}`Subgroup.CompactifiedQuotient.conjBiholomorph`, whose
+inverse is the map induced by $`g^{-1}`. Along the coarse quotient this is holomorphic descent. At a
+cusp, transport the cusp datum $`D` to the cusp datum $`\operatorname{conj}(D, h)` of $`\Gamma'`: it
+maps the cusp neighbourhood of $`D` at height $`A` into that of $`\operatorname{conj}(D, h)` at the
+same height, and the cusp charts of the two data agree after the map
+({forward}`Subgroup.CompactifiedQuotient.cuspChart_conj_compactifiedQuotientConj`), because the
+q-coordinate of $`\operatorname{conj}(D, h)` at $`g \cdot z` is the q-coordinate of $`D` at $`z`.
+So, read in these charts, the map is the identity of a disc. In particular conjugate Fuchsian groups
+have biholomorphic compactified quotients, and every element of the normalizer of $`\Gamma` acts on
+the compactified quotient of $`\Gamma` by biholomorphisms. The construction is functorial: $`g = 1`
+gives the identity ({forward}`Subgroup.CompactifiedQuotient.conjBiholomorph_one`), and conjugating
+by $`g` and then by $`g'` is conjugating by $`g' \cdot g`
+({forward}`Subgroup.CompactifiedQuotient.conjBiholomorph_trans`). Only $`\Gamma` is assumed
+discrete: discreteness of $`\Gamma'` follows ({name}`TauCeti.discreteTopology_of_conjAct_smul_eq`).
 
 ## Main declarations
 
-* `Subgroup.compactifiedQuotientConj`: the map of compactified quotients induced by conjugation,
-  with the identity and composition laws `Subgroup.compactifiedQuotientConj_one` and
-  `Subgroup.compactifiedQuotientConj_comp`. Conjugation by an element of `Γ` induces the identity
-  (`Subgroup.compactifiedQuotientConj_of_mem`), and conjugation commutes with the maps induced by
-  inclusions (`Subgroup.compactifiedQuotientMap_compactifiedQuotientConj`).
-* `Subgroup.CompactifiedQuotient.continuous_compactifiedQuotientConj` and
-  `Subgroup.CompactifiedQuotient.mdifferentiable_compactifiedQuotientConj`: it is continuous and
-  holomorphic.
-* `Subgroup.CompactifiedQuotient.conjBiholomorph`: the biholomorphism of compactified quotients,
-  with `Subgroup.CompactifiedQuotient.conjBiholomorph_symm`,
-  `Subgroup.CompactifiedQuotient.conjBiholomorph_one` and
-  `Subgroup.CompactifiedQuotient.conjBiholomorph_trans`.
+* {forward}`Subgroup.compactifiedQuotientConj`: the map of compactified quotients induced by
+  conjugation, with the identity and composition laws
+  {forward}`Subgroup.compactifiedQuotientConj_one` and
+  {forward}`Subgroup.compactifiedQuotientConj_comp`. Conjugation by an element of $`\Gamma` induces
+  the identity ({forward}`Subgroup.compactifiedQuotientConj_of_mem`), and conjugation commutes with
+  the maps induced by inclusions
+  ({forward}`Subgroup.compactifiedQuotientMap_compactifiedQuotientConj`).
+* {forward}`Subgroup.CompactifiedQuotient.continuous_compactifiedQuotientConj` and
+  {forward}`Subgroup.CompactifiedQuotient.mdifferentiable_compactifiedQuotientConj`: it is
+  continuous and holomorphic.
+* {forward}`Subgroup.CompactifiedQuotient.conjBiholomorph`: the biholomorphism of compactified
+  quotients, with {forward}`Subgroup.CompactifiedQuotient.conjBiholomorph_symm`,
+  {forward}`Subgroup.CompactifiedQuotient.conjBiholomorph_one` and
+  {forward}`Subgroup.CompactifiedQuotient.conjBiholomorph_trans`.
 
 ## References
 
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago
   Press, 1992, Chapter 4.
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, §§2.4–2.5.
 -/
 
@@ -68,8 +76,9 @@ namespace Subgroup
 
 variable {Γ Γ' : Subgroup PSL(2, ℝ)} {g : PSL(2, ℝ)}
 
-/-- The map of compactified quotients induced by conjugation: if `Γ' = g Γ g⁻¹`, it sends the
-orbit of `z` to the orbit of `g • z`, and the cusp orbit of `c` to the cusp orbit of `g • c`. -/
+/-- The map of compactified quotients induced by conjugation: if $`\Gamma' = g \Gamma g^{-1}`, it
+sends the orbit of $`z` to the orbit of $`g \cdot z`, and the cusp orbit of $`c` to the cusp orbit
+of $`g \cdot c`. -/
 def compactifiedQuotientConj (h : ConjAct.toConjAct g • Γ = Γ') :
     Γ.CompactifiedQuotient → Γ'.CompactifiedQuotient
   | .ofQuotient p => .ofQuotient (quotientConjHomeomorph h p)
@@ -86,7 +95,7 @@ theorem compactifiedQuotientConj_ofCusp (h : ConjAct.toConjAct g • Γ = Γ') (
     compactifiedQuotientConj h (.ofCusp C) = .ofCusp (cuspOrbitConjEquiv h C) :=
   (rfl)
 
-/-- The map induced by `g⁻¹` is a left inverse of the map induced by `g`. -/
+/-- The map induced by $`g^{-1}` is a left inverse of the map induced by {lean}`g`. -/
 @[simp]
 theorem compactifiedQuotientConj_compactifiedQuotientConj (h : ConjAct.toConjAct g • Γ = Γ')
     (x : Γ.CompactifiedQuotient) :
@@ -100,15 +109,15 @@ theorem compactifiedQuotientConj_compactifiedQuotientConj (h : ConjAct.toConjAct
     rw [compactifiedQuotientConj_ofCusp, compactifiedQuotientConj_ofCusp,
       ← cuspOrbitConjEquiv_symm h, Equiv.symm_apply_apply]
 
-/-- Conjugation by `1` induces the identity of the compactified quotient. -/
+/-- Conjugation by $`1` induces the identity of the compactified quotient. -/
 @[simp]
 theorem compactifiedQuotientConj_one (h : ConjAct.toConjAct (1 : PSL(2, ℝ)) • Γ = Γ) :
     compactifiedQuotientConj h = id := by
   funext x
   cases x <;> simp
 
-/-- Conjugating by `g` and then by `g'` induces the same map of compactified quotients as
-conjugating by `g' * g`. -/
+/-- Conjugating by {lean}`g` and then by {lean}`g'` induces the same map of compactified quotients
+as conjugating by $`g' \cdot g`. -/
 @[simp]
 theorem compactifiedQuotientConj_comp {Γ'' : Subgroup PSL(2, ℝ)} {g' : PSL(2, ℝ)}
     (h : ConjAct.toConjAct g • Γ = Γ') (h' : ConjAct.toConjAct g' • Γ' = Γ'') :
@@ -124,8 +133,8 @@ theorem compactifiedQuotientConj_comp {Γ'' : Subgroup PSL(2, ℝ)} {g' : PSL(2,
       simp only [comp_apply, compactifiedQuotientConj_ofCusp]
       rw [← Equiv.trans_apply, cuspOrbitConjEquiv_trans]
 
-/-- Conjugation by an element of `Γ` induces the identity of the compactified quotient of `Γ`:
-`g • z` lies in the orbit of `z`, and `g • c` in the orbit of `c`. -/
+/-- Conjugation by an element of {lean}`Γ` induces the identity of the compactified quotient of
+{lean}`Γ`: $`g \cdot z` lies in the orbit of $`z`, and $`g \cdot c` in the orbit of $`c`. -/
 theorem compactifiedQuotientConj_of_mem (hg : g ∈ Γ) (h : ConjAct.toConjAct g • Γ = Γ) :
     compactifiedQuotientConj h = id := by
   funext x
@@ -141,9 +150,10 @@ theorem compactifiedQuotientConj_of_mem (hg : g ∈ Γ) (h : ConjAct.toConjAct g
       rw [compactifiedQuotientConj_ofCusp, id, cuspOrbitConjEquiv_cuspOrbitMk]
       exact congrArg _ ((cuspOrbitMk_eq_iff _ _).mpr (mem_orbit (c : OnePoint ℝ) (⟨g, hg⟩ : Γ)))
 
-/-- **Conjugation commutes with the maps induced by inclusions.** If `g` conjugates `Δ ≤ Γ` to
-`Δ' ≤ Γ'`, then mapping to the compactified quotient of `Γ` and conjugating there agrees with
-conjugating on the compactified quotient of `Δ` and then mapping to that of `Γ'`. -/
+/-- *Conjugation commutes with the maps induced by inclusions.* If {lean}`g` conjugates
+$`\Delta \le \Gamma` to $`\Delta' \le \Gamma'`, then mapping to the compactified quotient of
+{lean}`Γ` and conjugating there agrees with conjugating on the compactified quotient of {lean}`Δ`
+and then mapping to that of {lean}`Γ'`. -/
 theorem compactifiedQuotientMap_compactifiedQuotientConj {Δ Δ' : Subgroup PSL(2, ℝ)}
     (hΔ : ConjAct.toConjAct g • Δ = Δ') (hΓ : ConjAct.toConjAct g • Γ = Γ') (hle : Δ ≤ Γ)
     (hle' : Δ' ≤ Γ') (x : Δ.CompactifiedQuotient) :
@@ -159,8 +169,9 @@ theorem compactifiedQuotientMap_compactifiedQuotientConj {Δ Δ' : Subgroup PSL(
 
 namespace CompactifiedQuotient
 
-/-- The map induced by conjugation sends the cusp neighbourhood of a cusp datum `D` at height `A`
-into the cusp neighbourhood of the transported datum `D.conj h` at the same height. -/
+/-- The map induced by conjugation sends the cusp neighbourhood of a cusp datum {lean}`D` at height
+{lean}`A` into the cusp neighbourhood of the transported datum {lean}`D.conj h` at the same height.
+-/
 theorem mapsTo_compactifiedQuotientConj_cuspNhd (h : ConjAct.toConjAct g • Γ = Γ')
     (D : Γ.CuspDatum) (A : ℝ) :
     MapsTo (compactifiedQuotientConj h) (cuspNhd D A) (cuspNhd (D.conj h) A) := by
@@ -178,9 +189,9 @@ theorem mapsTo_compactifiedQuotientConj_cuspNhd (h : ConjAct.toConjAct g • Γ 
 
 variable [DiscreteTopology Γ]
 
-/-- **The cusp charts are compatible with conjugation**: on the cusp neighbourhood of `D`, the cusp
-chart of the transported datum `D.conj h` after the map induced by conjugation is the cusp chart of
-`D`. -/
+/-- *The cusp charts are compatible with conjugation*: on the cusp neighbourhood of {lean}`D`, the
+cusp chart of the transported datum {lean}`D.conj h` after the map induced by conjugation is the
+cusp chart of {lean}`D`. -/
 theorem cuspChart_conj_compactifiedQuotientConj (h : ConjAct.toConjAct g • Γ = Γ')
     (D : Γ.CuspDatum) {A : ℝ} (hA : D.width ≤ A) {x : Γ.CompactifiedQuotient}
     (hx : x ∈ cuspNhd D A) :
@@ -217,7 +228,7 @@ theorem continuous_compactifiedQuotientConj (h : ConjAct.toConjAct g • Γ = Γ
       exact (nhds_basis_cuspNhd (D.conj h) 0).tendsto_right_iff.mpr fun A _ ↦
         mem_of_superset (cuspNhd_mem_nhds D A) (mapsTo_compactifiedQuotientConj_cuspNhd h D A)
 
-/-- **The map of compactified quotients induced by conjugation is holomorphic.** Along the coarse
+/-- *The map of compactified quotients induced by conjugation is holomorphic.* Along the coarse
 quotient this is holomorphic descent; at a cusp, read in the cusp charts of a cusp datum and of
 its transport, the map is the identity. -/
 theorem mdifferentiable_compactifiedQuotientConj (h : ConjAct.toConjAct g • Γ = Γ') :
@@ -252,10 +263,10 @@ theorem mdifferentiable_compactifiedQuotientConj (h : ConjAct.toConjAct g • Γ
       rw [cuspChart_conj_compactifiedQuotientConj h D le_rfl (by simpa [e] using e.map_target hq),
         e.right_inv hq]
 
-/-- **Conjugate Fuchsian groups have biholomorphic compactified quotients.** If `Γ' = g Γ g⁻¹` for
-a discrete `Γ`, translation by `g` induces a biholomorphism between the compactified quotients of
-`Γ` and `Γ'`, sending the orbit of `z` to the orbit of `g • z` and the cusp orbit of `c` to the
-cusp orbit of `g • c`. -/
+/-- *Conjugate Fuchsian groups have biholomorphic compactified quotients.* If
+$`\Gamma' = g \Gamma g^{-1}` for a discrete {lean}`Γ`, translation by {lean}`g` induces a
+biholomorphism between the compactified quotients of {lean}`Γ` and {lean}`Γ'`, sending the orbit of
+$`z` to the orbit of $`g \cdot z` and the cusp orbit of $`c` to the cusp orbit of $`g \cdot c`. -/
 def conjBiholomorph (h : ConjAct.toConjAct g • Γ = Γ') :
     letI := TauCeti.discreteTopology_of_conjAct_smul_eq h
     Γ.CompactifiedQuotient ≃ₘ⟮𝓘(ℂ), 𝓘(ℂ)⟯ Γ'.CompactifiedQuotient :=
@@ -281,7 +292,7 @@ theorem coe_conjBiholomorph (h : ConjAct.toConjAct g • Γ = Γ') :
     ⇑(conjBiholomorph h) = compactifiedQuotientConj h :=
   (rfl)
 
-/-- The inverse of the biholomorphism induced by `g` is the one induced by `g⁻¹`. -/
+/-- The inverse of the biholomorphism induced by {lean}`g` is the one induced by $`g^{-1}`. -/
 @[simp]
 theorem conjBiholomorph_symm (h : ConjAct.toConjAct g • Γ = Γ') :
     letI := TauCeti.discreteTopology_of_conjAct_smul_eq h
@@ -290,14 +301,14 @@ theorem conjBiholomorph_symm (h : ConjAct.toConjAct g • Γ = Γ') :
   have := TauCeti.discreteTopology_of_conjAct_smul_eq h
   exact Diffeomorph.ext fun _ ↦ rfl
 
-/-- Conjugation by `1` induces the identity biholomorphism. -/
+/-- Conjugation by $`1` induces the identity biholomorphism. -/
 @[simp]
 theorem conjBiholomorph_one (h : ConjAct.toConjAct (1 : PSL(2, ℝ)) • Γ = Γ) :
     conjBiholomorph h = Diffeomorph.refl _ _ _ :=
   Diffeomorph.ext fun x ↦ congrFun (compactifiedQuotientConj_one h) x
 
-/-- Conjugating by `g` and then by `g'` induces the same biholomorphism as conjugating by
-`g' * g`. -/
+/-- Conjugating by {lean}`g` and then by {lean}`g'` induces the same biholomorphism as conjugating
+by $`g' \cdot g`. -/
 @[simp]
 theorem conjBiholomorph_trans {Γ'' : Subgroup PSL(2, ℝ)} {g' : PSL(2, ℝ)}
     (h : ConjAct.toConjAct g • Γ = Γ') (h' : ConjAct.toConjAct g' • Γ' = Γ'') :

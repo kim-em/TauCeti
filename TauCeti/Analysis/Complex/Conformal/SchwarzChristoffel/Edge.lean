@@ -9,25 +9,29 @@ public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Primitive
 import Mathlib.Analysis.Complex.Convex
 import TauCeti.Analysis.Complex.HasPrimitives.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Straight boundary arcs of the Schwarz--Christoffel map
 
 The Schwarz--Christoffel map is the primitive on the upper half-plane of the product
-`∏ i, (z - a i) ^ (e i)` of principal powers with real prevertices `a i`.  This file proves a
-boundary step toward identifying its image as a polygon: on a real interval containing no
-prevertex, the map extends continuously and its boundary values run along a straight line, in the
-direction `exp (i π ∑_{a i > x} e i)`.  Only prevertices with nonzero exponent have to be avoided,
-since a factor with zero exponent is the constant `1`.
+$`\prod_i (z - a(i))^{e(i)}` of principal powers with real prevertices $`a(i)`. This file proves a
+boundary step toward identifying its image as a polygon: on a real interval containing no prevertex,
+the map extends continuously and its boundary values run along a straight line, in the direction
+$`\exp\left(i \pi \sum_{a(i) > x} e(i)\right)`. Only prevertices with nonzero exponent have to be
+avoided, since a factor with zero exponent is the constant $`1`.
 
-The obstacle is that the principal power is cut along the negative reals, so the integrand itself
-is discontinuous across the part of the real axis to the left of a prevertex.  It is only the
-branch that is wrong: replacing the factor `(z - a i) ^ (e i)` by `(a i - z) ^ (e i)` for every
-prevertex lying to the right of a reference point `c` produces
-`schwarzChristoffelContinuedIntegrand`, which differs from the integrand on the upper half-plane
-by the unimodular constant `exp (i · schwarzChristoffelEdgeAngle a e c)` and, when `c` is taken to
-be the left endpoint of a prevertex-free interval, is holomorphic on the whole vertical strip that
-interval cuts out.  On the interval itself it is real and positive, since every factor is then a
+The obstacle is that the principal power is cut along the negative reals, so the integrand itself is
+discontinuous across the part of the real axis to the left of a prevertex. It is only the branch
+that is wrong: replacing the factor $`(z - a i)^{e i}` by $`(a i - z)^{e i}` for every prevertex
+lying to the right of a reference point $`c` produces
+{forward (full := TauCeti.schwarzChristoffelContinuedIntegrand)}`schwarzChristoffelContinuedIntegrand`,
+which differs from the integrand on the upper half-plane by the unimodular constant
+$`\exp(i \cdot \operatorname{schwarzChristoffelEdgeAngle}(a, e, c))` and, when $`c` is taken to be
+the left endpoint of a prevertex-free interval, is holomorphic on the whole vertical strip that
+interval cuts out. On the interval itself it is real and positive, since every factor is then a
 positive real raised to a real power.
 
 Integrating the continued integrand over the disc whose diameter is the interval — a disc which
@@ -37,48 +41,50 @@ half of the disc.  Its restriction to the interval is therefore the continuous b
 and the fundamental theorem of calculus writes an increment of it as a real multiple of the
 direction constant.  That is the straight boundary arc.
 
-The turning of the direction at a prevertex is `schwarzChristoffelEdgeAngle_sub`: passing a
-prevertex `a i` rotates the edge direction by `-π · e i`, which for the classical choice
-`e i = α i / π - 1` is the exterior angle `π - α i` of a polygon with interior angle `α i`.
+The turning of the direction at a prevertex is
+{forward (full := TauCeti.schwarzChristoffelEdgeAngle_sub)}`schwarzChristoffelEdgeAngle_sub`:
+passing a prevertex $`a(i)` rotates the edge direction by $`-\pi \cdot e i`, which for the classical
+choice $`e i = \alpha i / \pi - 1` is the exterior angle $`\pi - \alpha i` of a polygon with
+interior angle $`\alpha i`.
 
 ## Main definitions
 
-* `TauCeti.schwarzChristoffelDensity` -- the nonnegative real density obtained by taking the norm
-  of the Schwarz--Christoffel integrand on the boundary; it is positive away from prevertices
-  carrying nonzero exponent.
-* `TauCeti.schwarzChristoffelContinuedIntegrand` -- the Schwarz--Christoffel integrand with the
-  branch of every factor to the right of a reference point reflected, so that, as long as no
+* {forward}`TauCeti.schwarzChristoffelDensity` -- the nonnegative real density obtained by taking
+  the norm of the Schwarz--Christoffel integrand on the boundary; it is positive away from
+  prevertices carrying nonzero exponent.
+* {forward}`TauCeti.schwarzChristoffelContinuedIntegrand` -- the Schwarz--Christoffel integrand with
+  the branch of every factor to the right of a reference point reflected, so that, as long as no
   prevertex equals that point, it continues holomorphically across the real axis near it.
-* `TauCeti.schwarzChristoffelEdgeAngle` -- the argument `π ∑_{a i > c} e i` of the resulting
-  edge direction.
+* {forward}`TauCeti.schwarzChristoffelEdgeAngle` -- the argument $`\pi \sum_{a i > c} e i` of the
+  resulting edge direction.
 
 ## Main results
 
-* `TauCeti.schwarzChristoffelEdgeAngle_sub_eq_pi_mul_exponent_sum_of_adjacent` -- across
-  adjacent reference points `p < q`, the edge angle at `p` minus the edge angle at `q` is `π`
-  times the total exponent carried by `q`; moving from left to right therefore changes the edge
-  angle by `-π` times that total.
-* `TauCeti.schwarzChristoffelIntegrand_eq_exp_mul_continued` -- on the upper half-plane the
+* {forward}`TauCeti.schwarzChristoffelEdgeAngle_sub_eq_pi_mul_exponent_sum_of_adjacent` -- across
+  adjacent reference points $`p < q`, the edge angle at $`p` minus the edge angle at $`q` is $`\pi`
+  times the total exponent carried by $`q`; moving from left to right therefore changes the edge
+  angle by $`-\pi` times that total.
+* {forward}`TauCeti.schwarzChristoffelIntegrand_eq_exp_mul_continued` -- on the upper half-plane the
   integrand is the continued integrand times the unimodular edge-direction constant.
-* `TauCeti.schwarzChristoffelContinuedIntegrand_ofReal` -- on a prevertex-free real interval the
-  continued integrand is the positive real `∏ i, |x - a i| ^ e i`.
-* `TauCeti.schwarzChristoffelContinuedIntegrand_ne_zero` -- the continued integrand does not vanish
-  at a complex point avoiding the prevertices with nonzero exponent.
-* `TauCeti.tendsto_schwarzChristoffelIntegrand_nhdsWithin` -- the boundary value of the integrand
-  at a point of such an interval, whose argument is the edge angle.
-* `TauCeti.exists_tendsto_schwarzChristoffelPrimitive_sub_eq` -- the Schwarz--Christoffel map
-  extends continuously to a prevertex-free real interval, and an increment of the extension is a
+* {forward}`TauCeti.schwarzChristoffelContinuedIntegrand_ofReal` -- on a prevertex-free real
+  interval the continued integrand is the positive real $`\prod_i |x - a(i)|^{e(i)}`.
+* {forward}`TauCeti.schwarzChristoffelContinuedIntegrand_ne_zero` -- the continued integrand does
+  not vanish at a complex point avoiding the prevertices with nonzero exponent.
+* {forward}`TauCeti.tendsto_schwarzChristoffelIntegrand_nhdsWithin` -- the boundary value of the
+  integrand at a point of such an interval, whose argument is the edge angle.
+* {forward}`TauCeti.exists_tendsto_schwarzChristoffelPrimitive_sub_eq` -- the Schwarz--Christoffel
+  map extends continuously to a prevertex-free real interval, and an increment of the extension is a
   real multiple of the edge direction.
-* `TauCeti.exists_hasDerivAt_schwarzChristoffelPrimitive_continuation` -- on a disc around a
-  regular edge interval, the primitive has a holomorphic continuation with explicit derivative.
-* `TauCeti.exists_tendsto_schwarzChristoffelPrimitive_injOn_collinear` -- consequently the
+* {forward}`TauCeti.exists_hasDerivAt_schwarzChristoffelPrimitive_continuation` -- on a disc around
+  a regular edge interval, the primitive has a holomorphic continuation with explicit derivative.
+* {forward}`TauCeti.exists_tendsto_schwarzChristoffelPrimitive_injOn_collinear` -- consequently the
   interval is carried injectively onto a collinear set: the boundary arc runs along a straight
   line.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -152,15 +158,15 @@ theorem schwarzChristoffelDensity_eq_norm_integrand (a e : ι → ℝ) (x : ℝ)
   intro k _
   rw [Complex.dist_eq, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
 
-/-- The **Schwarz--Christoffel integrand continued across a reference point** `c`.
+/-- The *Schwarz--Christoffel integrand continued across a reference point* {lean}`c`.
 
-Each factor `(z - a i) ^ (e i)` of `schwarzChristoffelIntegrand` whose prevertex `a i` lies to the
-right of `c` is replaced by `(a i - z) ^ (e i)`, moving its branch cut from the real half-line to
-the left of `a i` to the one to the right.  Provided no prevertex equals `c`, all the cuts then
-avoid a neighbourhood of `c` in the real axis, so the product continues holomorphically across it
-(`differentiableAt_schwarzChristoffelContinuedIntegrand`), while on the upper half-plane it still
-agrees with the integrand up to the unimodular constant of
-`schwarzChristoffelIntegrand_eq_exp_mul_continued`. -/
+Each factor $`(z - a i)^{e i}` of {name}`schwarzChristoffelIntegrand` whose prevertex $`a(i)` lies
+to the right of {lean}`c` is replaced by $`(a i - z)^{e i}`, moving its branch cut from the real
+half-line to the left of $`a(i)` to the one to the right. Provided no prevertex equals {lean}`c`,
+all the cuts then avoid a neighbourhood of {lean}`c` in the real axis, so the product continues
+holomorphically across it ({forward}`differentiableAt_schwarzChristoffelContinuedIntegrand`), while
+on the upper half-plane it still agrees with the integrand up to the unimodular constant of
+{forward}`schwarzChristoffelIntegrand_eq_exp_mul_continued`. -/
 def schwarzChristoffelContinuedIntegrand (a e : ι → ℝ) (c : ℝ) (z : ℂ) : ℂ :=
   ∏ i, (if a i ≤ c then z - (a i : ℂ) else (a i : ℂ) - z) ^ (e i : ℂ)
 
@@ -171,9 +177,9 @@ theorem schwarzChristoffelContinuedIntegrand_def (a e : ι → ℝ) (c : ℝ) (z
       ∏ i, (if a i ≤ c then z - (a i : ℂ) else (a i : ℂ) - z) ^ (e i : ℂ) :=
   (rfl)
 
-/-- The **Schwarz--Christoffel edge angle** at a reference point `c`: the argument `π ∑_{a i > c}
-e i` of the direction in which the map runs along the image of the boundary interval containing
-`c`. -/
+/-- The *Schwarz--Christoffel edge angle* at a reference point {lean}`c`: the argument
+$`\pi \sum_{a(i) > c} e(i)` of the direction in which the map runs along the image of the boundary
+interval containing {lean}`c`. -/
 def schwarzChristoffelEdgeAngle (a e : ι → ℝ) (c : ℝ) : ℝ :=
   Real.pi * ∑ i, if c < a i then e i else 0
 
@@ -191,7 +197,7 @@ theorem schwarzChristoffelEdgeAngle_eq_zero_of_forall_le (a e : ι → ℝ) {c :
   rw [schwarzChristoffelEdgeAngle_eq_sum_filter]
   simp [not_lt.mpr (hc _)]
 
-/-- To the left of every prevertex, the Schwarz--Christoffel edge angle is `π` times the total
+/-- To the left of every prevertex, the Schwarz--Christoffel edge angle is $`\pi` times the total
 exponent. -/
 theorem schwarzChristoffelEdgeAngle_eq_pi_mul_sum_of_forall_lt (a e : ι → ℝ) {c : ℝ}
     (hc : ∀ i, c < a i) :
@@ -200,9 +206,9 @@ theorem schwarzChristoffelEdgeAngle_eq_pi_mul_sum_of_forall_lt (a e : ι → ℝ
   simp only [hc, Finset.filter_true]
 
 /-- The edge angle drops, as the reference point moves to the right past a set of prevertices, by
-`π` times the total of their exponents.  For the classical choice `e i = α i / π - 1` attached to a
-polygon with interior angle `α i`, passing a single prevertex therefore turns the edge direction by
-`-π * e i = π - α i`, the exterior angle at that vertex. -/
+$`\pi` times the total of their exponents. For the classical choice $`e i = \alpha i / \pi - 1`
+attached to a polygon with interior angle $`\alpha i`, passing a single prevertex therefore turns
+the edge direction by $`-\pi \cdot e(i) = \pi - \alpha(i)`, the exterior angle at that vertex. -/
 theorem schwarzChristoffelEdgeAngle_sub (a e : ι → ℝ) {c d : ℝ} (hcd : c ≤ d) :
     schwarzChristoffelEdgeAngle a e c - schwarzChristoffelEdgeAngle a e d =
       Real.pi * ∑ i ∈ Finset.univ.filter fun i => a i ∈ Ioc c d, e i := by
@@ -216,13 +222,13 @@ theorem schwarzChristoffelEdgeAngle_sub (a e : ι → ℝ) {c d : ℝ} (hcd : c 
     · simp [h₁, not_lt.mpr h₂, Set.mem_Ioc, h₂]
     · simp [h₁, h₂, Set.mem_Ioc, not_le.mpr h₂]
 
-/-- Across two adjacent real reference points `p < q` -- that is, with no prevertex of nonzero
-exponent strictly between them -- the Schwarz--Christoffel edge angle at `p` minus the edge angle
-at `q` is exactly `π` times the total exponent carried by `q`; equivalently, moving from left to
-right changes the edge angle by `-π` times that total.  For the classical choice
-`e i = α i / π - 1`, every index `i` with `a i = q` contributes the exterior angle `π - α i` to
-that left-to-right change, which is therefore the sum of those contributions and equals a single
-exterior angle exactly when one index sits at `q`. -/
+/-- Across two adjacent real reference points $`p < q` -- that is, with no prevertex of nonzero
+exponent strictly between them -- the Schwarz--Christoffel edge angle at {lean}`p` minus the edge
+angle at {lean}`q` is exactly $`\pi` times the total exponent carried by {lean}`q`; equivalently,
+moving from left to right changes the edge angle by $`-\pi` times that total. For the classical
+choice $`e i = \alpha i / \pi - 1`, every index $`i` with $`a(i) = q` contributes the exterior angle
+$`\pi - \alpha i` to that left-to-right change, which is therefore the sum of those contributions
+and equals a single exterior angle exactly when one index sits at {lean}`q`. -/
 theorem schwarzChristoffelEdgeAngle_sub_eq_pi_mul_exponent_sum_of_adjacent (a e : ι → ℝ)
     {p q : ℝ} (hpq : p < q) (ha : ∀ i, e i ≠ 0 → a i ∉ Ioo p q) :
     schwarzChristoffelEdgeAngle a e p - schwarzChristoffelEdgeAngle a e q =
@@ -265,8 +271,8 @@ theorem schwarzChristoffelIntegrand_eq_exp_mul_continued (a e : ι → ℝ) (c :
   exact Finset.sum_congr rfl fun i _ => by split <;> simp
 
 /-- The continued Schwarz--Christoffel integrand is holomorphic at any point where each reflected
-principal-power factor with nonzero exponent lies in `Complex.slitPlane`.  A factor with zero
-exponent is the constant `1`, so it is unrestricted. -/
+principal-power factor with nonzero exponent lies in {name}`Complex.slitPlane`.  A factor with zero
+exponent is the constant $`1`, so it is unrestricted. -/
 theorem differentiableAt_schwarzChristoffelContinuedIntegrand (a e : ι → ℝ) {c : ℝ} {z : ℂ}
     (hz : ∀ i, e i ≠ 0 →
       (if a i ≤ c then z - (a i : ℂ) else (a i : ℂ) - z) ∈ Complex.slitPlane) :
@@ -299,10 +305,10 @@ theorem differentiableOn_schwarzChristoffelContinuedIntegrand (a e : ι → ℝ)
     exact mem_slitPlane_iff.mpr (Or.inl (by
       simpa using sub_pos.mpr (hz.2.trans_le (not_lt.mp fun h => ha i he ⟨lt_of_not_ge hi, h⟩))))
 
-/-- At a real point separated in the expected direction from every prevertex with nonzero
-exponent, the continued Schwarz--Christoffel integrand takes the positive real value
-`∏ i, |x - a i| ^ e i`: every such factor is a positive real raised to a real power, and a factor
-with zero exponent is `1` on both sides. -/
+/-- At a real point separated in the expected direction from every prevertex with nonzero exponent,
+the continued Schwarz--Christoffel integrand takes the positive real value
+{lean}`∏ i, |x - a i| ^ e i`: every such factor is a positive real raised to a real power, and a
+factor with zero exponent is $`1` on both sides. -/
 theorem schwarzChristoffelContinuedIntegrand_ofReal (a e : ι → ℝ) {c x : ℝ}
     (hlo : ∀ i, e i ≠ 0 → a i ≤ c → a i < x) (hhi : ∀ i, e i ≠ 0 → c < a i → x < a i) :
     schwarzChristoffelContinuedIntegrand a e c (x : ℂ) =
@@ -322,7 +328,7 @@ theorem schwarzChristoffelContinuedIntegrand_ofReal (a e : ι → ℝ) {c x : �
 
 /-- The continued Schwarz--Christoffel integrand does not vanish at any complex point avoiding
 the prevertices with nonzero exponent, whatever the reference point: each factor is a nonzero
-base raised to a complex power, or the constant `1` if its exponent is zero. -/
+base raised to a complex power, or the constant $`1` if its exponent is zero. -/
 theorem schwarzChristoffelContinuedIntegrand_ne_zero (a e : ι → ℝ) (c : ℝ) {z : ℂ}
     (hz : ∀ i, e i ≠ 0 → z ≠ (a i : ℂ)) :
     schwarzChristoffelContinuedIntegrand a e c z ≠ 0 := by
@@ -336,10 +342,10 @@ theorem schwarzChristoffelContinuedIntegrand_ne_zero (a e : ι → ℝ) (c : ℝ
       · exact sub_ne_zero.mpr (hz i he).symm
     exact fun h => hbase ((Complex.cpow_eq_zero_iff _ _).mp h).1
 
-/-- The **boundary value of the Schwarz--Christoffel integrand** at a point of a real interval
-free of prevertices with nonzero exponent: approaching from the upper half-plane, the integrand
-tends to the positive real `∏ i, |x - a i| ^ e i` rotated by the edge angle.  In particular its
-argument is constant along the interval. -/
+/-- The *boundary value of the Schwarz--Christoffel integrand* at a point of a real interval free of
+prevertices with nonzero exponent: approaching from the upper half-plane, the integrand tends to the
+positive real {lean}`∏ i, |x - a i| ^ e i` rotated by the edge angle. In particular its argument is
+constant along the interval. -/
 theorem tendsto_schwarzChristoffelIntegrand_nhdsWithin (a e : ι → ℝ) {p q x : ℝ}
     (ha : ∀ i, e i ≠ 0 → a i ∉ Ioo p q) (hx : x ∈ Ioo p q) :
     Tendsto (schwarzChristoffelIntegrand a e) (𝓝[upperHalfPlaneSet] (x : ℂ))
@@ -401,13 +407,14 @@ theorem exists_hasDerivAt_schwarzChristoffelPrimitive_continuation
   rw [schwarzChristoffelIntegrand_eq_exp_mul_continued a e p hz.2] at h
   exact h.hasDerivWithinAt
 
-/-- **The Schwarz--Christoffel map has straight image edges.**  Let every prevertex `a i` with
-nonzero exponent avoid the real interval `Ioo p q`; a prevertex with zero exponent contributes the
-constant factor `1` and is harmless.  Then the Schwarz--Christoffel primitive extends continuously
-from the upper half-plane to that interval, and any increment of the extension along it is a real
-multiple of the unimodular direction with argument `schwarzChristoffelEdgeAngle a e p`.  The image
-of the interval is therefore contained in a line with that direction; see
-`exists_tendsto_schwarzChristoffelPrimitive_injOn_collinear`. -/
+/-- *The Schwarz--Christoffel map has straight image edges.* Let every prevertex $`a(i)` with
+nonzero exponent avoid the real interval {lean}`Ioo p q`; a prevertex with zero exponent contributes
+the constant factor $`1` and is harmless. Then the Schwarz--Christoffel primitive extends
+continuously from the upper half-plane to that interval, and any increment of the extension along it
+is a real multiple of the unimodular direction with argument
+{lean}`schwarzChristoffelEdgeAngle a e p`. The image of the interval is therefore contained in a
+line with that direction; see {forward}`exists_tendsto_schwarzChristoffelPrimitive_injOn_collinear`.
+-/
 theorem exists_tendsto_schwarzChristoffelPrimitive_sub_eq (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     {p q : ℝ} (ha : ∀ i, e i ≠ 0 → a i ∉ Ioo p q) :
     ∃ L : ℝ → ℂ,
@@ -463,8 +470,8 @@ theorem exists_tendsto_schwarzChristoffelPrimitive_sub_eq (a e : ι → ℝ) (z�
       _ = ((∫ t in y..x, schwarzChristoffelDensity a e t : ℝ) : ℂ) * C := by
           rw [intervalIntegral.integral_ofReal]
 
-/-- **The Schwarz--Christoffel map carries a boundary interval free of prevertices with nonzero
-exponent injectively into a line.**  The boundary values of the map along such an interval are
+/-- *The Schwarz--Christoffel map carries a boundary interval free of prevertices with nonzero
+exponent injectively into a line.*  The boundary values of the map along such an interval are
 collinear, and distinct points of the interval have distinct boundary values, so the interval is
 carried injectively onto a subset of a line — a candidate edge for a later polygon
 identification. -/

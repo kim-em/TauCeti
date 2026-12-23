@@ -7,24 +7,27 @@ module
 
 public import Mathlib.Analysis.Complex.IntegerCompl
 import Mathlib.Topology.Algebra.Module.Cardinality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The complement of the integers in `ℂ`
+# The complement of the integers in $`\mathbb{C}`
 
-The set `Complex.integerComplement` of complex numbers that are not integers is dense in `ℂ`
-(`Complex.dense_integerComplement`), since the integers form a countable set. Two continuous
-functions on `ℂ` with values in a Hausdorff space that agree off the integers therefore agree
-everywhere (`Complex.eq_of_forall_ne_intCast`).
-The complement contains every nonzero real number of absolute value below one, and each of its
-points differs from every integer (`Complex.integerComplement.ne_intCast`); conversely, a point
-that differs from every integer lies in it (`Complex.mem_integerComplement_of_forall_ne_intCast`).
+The set {name}`Complex.integerComplement` of complex numbers that are not integers is dense in
+$`\mathbb{C}` ({forward}`Complex.dense_integerComplement`), since the integers form a countable set.
+Two continuous functions on $`\mathbb{C}` with values in a Hausdorff space that agree off the
+integers therefore agree everywhere ({forward}`Complex.eq_of_forall_ne_intCast`). The complement
+contains every nonzero real number of absolute value below one, and each of its points differs from
+every integer ({forward}`Complex.integerComplement.ne_intCast`); conversely, a point that differs
+from every integer lies in it ({forward}`Complex.mem_integerComplement_of_forall_ne_intCast`).
 -/
 
 public section
 
 namespace Complex
 
-/-- The complement of the integers is dense in `ℂ`. -/
+/-- The complement of the integers is dense in $`\mathbb{C}`. -/
 theorem dense_integerComplement : Dense integerComplement :=
   (Set.countable_range ((↑) : ℤ → ℂ)).dense_compl ℂ
 
@@ -37,8 +40,8 @@ theorem mem_integerComplement_of_forall_ne_intCast {x : ℂ} (hx : ∀ n : ℤ, 
     x ∈ integerComplement :=
   fun ⟨n, hn⟩ => hx n hn.symm
 
-/-- Two continuous functions from `ℂ` to a Hausdorff space that agree off the integers agree
-everywhere. -/
+/-- Two continuous functions from $`\mathbb{C}` to a Hausdorff space that agree off the integers
+agree everywhere. -/
 theorem eq_of_forall_ne_intCast {X : Type*} [TopologicalSpace X] [T2Space X]
     {f g : ℂ → X} (hf : Continuous f) (hg : Continuous g)
     (h : ∀ b : ℂ, (∀ n : ℤ, b ≠ n) → f b = g b) : f = g :=

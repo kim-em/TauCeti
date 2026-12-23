@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.MultipleEnds.BoundarySheet
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 
+set_option doc.verso true
+
 /-!
 # A separated boundary side determines one Schwarz--Christoffel sheet
 
@@ -24,8 +26,8 @@ resulting criterion feeds directly into the single-boundary-sheet mapping theore
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section
@@ -44,7 +46,7 @@ sphere-valued boundary if it occurs on no other integrable side and is different
 finite value at parameter infinity.  Values on the chosen side are already unique there by
 strict monotonicity of the boundary parametrization.
 
-The second separation hypothesis matters only when the total exponent is less than `-1`,
+The second separation hypothesis matters only when the total exponent is less than $`-1`,
 which is exactly when the parameter at infinity has a finite boundary value. -/
 theorem eq_coe_of_schwarzChristoffelSphereBoundary_eq_of_separated_edge
     (a e : ι → ℝ) (z₀ : UpperHalfPlane)
@@ -91,7 +93,7 @@ theorem eq_coe_of_schwarzChristoffelSphereBoundary_eq_of_separated_edge
         exact congrArg ((↑) : ℝ → OnePoint ℝ)
           (schwarzChristoffelBoundary_injOn a e z₀ ha hy hx hboundary)
 
-/-- **Univalence from a separated regular side.**  If the primitive image avoids its finite
+/-- *Univalence from a separated regular side.*  If the primitive image avoids its finite
 boundary trace, a regular side disjoint from all other finite sides and from the finite value
 at parameter infinity forces global injectivity. -/
 theorem injOn_schwarzChristoffelPrimitive_of_separated_edge
@@ -113,7 +115,7 @@ theorem injOn_schwarzChristoffelPrimitive_of_separated_edge
   exact eq_coe_of_schwarzChristoffelSphereBoundary_eq_of_separated_edge
     a e z₀ hfinite ha hx hother hinfty ht
 
-/-- **Component mapping from a separated regular side.**  Under boundary avoidance, the
+/-- *Component mapping from a separated regular side.*  Under boundary avoidance, the
 primitive maps the upper half-plane bijectively onto the complementary component of its finite
 boundary trace containing the base-point image as soon as one regular side is disjoint from the
 remaining finite boundary. -/

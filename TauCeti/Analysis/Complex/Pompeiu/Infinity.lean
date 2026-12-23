@@ -17,43 +17,53 @@ import TauCeti.Analysis.Normed.Field.Inversion
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.Topology.MetricSpace.Pseudo.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy transform at infinity
 
-Let `f : ℂ → F` be integrable and supported in the closed disc `closedBall c r`, and write
-`M = π⁻¹ ∫ f` for its normalized mass. Outside the disc the Cauchy transform
-`T f w = π⁻¹ ∫ (w - z)⁻¹ • f z` is holomorphic (indeed it is holomorphic off the closed support of
-any integrable `f`, by `TauCeti.hasDerivAt_cauchyTransform_of_notMem_tsupport`), and it is the
-reciprocal tail `M / (w - c)` up to an error of order `‖w‖⁻²`:
+Let $`f : \mathbb{C} \to F` be integrable and supported in the closed disc
+$`\operatorname{closedBall}(c, r)`, and write $`M = \pi^{-1} \int f` for its normalized mass.
+Outside the disc the Cauchy transform $`T f(w) = \pi^{-1} \int (w - z)^{-1} \cdot f(z)` is
+holomorphic (indeed it is holomorphic off the closed support of any integrable $`f`, by
+{name}`TauCeti.hasDerivAt_cauchyTransform_of_notMem_tsupport`), and it is the reciprocal tail
+$`M / (w - c)` up to an error of order $`\|w\|^{-2}`:
 
-* `‖T f w - (w - c)⁻¹ • M‖ ≤ 2 π⁻¹ r ‖f‖₁ / ‖w - c‖²` for `2 r < ‖w - c‖`;
-* `‖(T f)' w + ((w - c)²)⁻¹ • M‖ ≤ 6 π⁻¹ r ‖f‖₁ / ‖w - c‖³` for `2 r < ‖w - c‖`.
+* $`\|T f(w) - (w - c)^{-1} \cdot M\| \le 2 \pi^{-1} r \|f\|_1 / \|w - c\|^2` for
+  $`2 r < \|w - c\|`;
+* $`\|(T f)'(w) + ((w - c)^2)^{-1} \cdot M\| \le 6 \pi^{-1} r \|f\|_1 / \|w - c\|^3` for
+  $`2 r < \|w - c\|`.
 
-In particular `T f → 0` at infinity (`HasCompactSupport.tendsto_cauchyTransform_cobounded`),
-while for nonzero mass `T f` belongs to no `Lᵖ`, `0 < p ≤ 2`, on the complement of any disc, in
-particular not to `Lᵖ(ℂ)`. In contrast its derivative is in `Lᵖ` of the complement of every
-disc `ball c R` with `r < R`, for every `1 < p < ∞`. This is why the global `Lᵖ` estimate for the
-Cauchy transform concerns only its derivative.
+In particular $`T f \to 0` at infinity
+({name}`HasCompactSupport.tendsto_cauchyTransform_cobounded`), while for nonzero mass $`T f` belongs
+to no $`L^p`, $`0 < p \le 2`, on the complement of any disc, in particular not to
+$`L^p(\mathbb{C})`. In contrast its derivative is in $`L^p` of the complement of every disc
+$`\operatorname{ball}(c, R)` with $`r < R`, for every $`1 < p < \infty`. This is why the global
+$`L^p` estimate for the Cauchy transform concerns only its derivative.
 
-The explicit disc indicator computations of `Pompeiu.Disc.Basic` and `Pompeiu.Disc.Lp` are
-instances: there `M = r²` and the remainder vanishes identically outside the disc.
+The explicit disc indicator computations of the module Pompeiu.Disc.Basic and the module
+Pompeiu.Disc.Lp are instances: there $`M = r^2` and the remainder vanishes identically outside the
+disc.
 
 ## Main results
 
-* `TauCeti.cauchyTransform_sub_inv_smul_isBigO`: `T f w - (w - c)⁻¹ • M = O(w⁻²)` at infinity.
-* `TauCeti.deriv_cauchyTransform_add_inv_sq_smul_isBigO`:
-  `(T f)' w + ((w - c)²)⁻¹ • M = O(w⁻³)` at infinity.
-* `TauCeti.not_memLp_cauchyTransform_compl_closedBall` and `TauCeti.not_memLp_cauchyTransform`:
-  for `∫ f ≠ 0` and `0 < p ≤ 2`, `T f ∉ Lᵖ`.
-* `TauCeti.memLp_deriv_cauchyTransform_compl_ball` and
-  `TauCeti.memLp_wirtingerDeriv_cauchyTransform_compl_ball`: `∂ (T f) ∈ Lᵖ((ball c R)ᶜ)` for
-  `r < R` and `1 < p < ∞`.
+* {forward}`TauCeti.cauchyTransform_sub_inv_smul_isBigO`:
+  $`T f w - (w - c)^{-1} \cdot M = O(w^{-2})` at infinity.
+* {forward}`TauCeti.deriv_cauchyTransform_add_inv_sq_smul_isBigO`:
+  $`(T f)' w + ((w - c)^2)^{-1} \cdot M = O(w^{-3})` at infinity.
+* {forward}`TauCeti.not_memLp_cauchyTransform_compl_closedBall` and
+  {forward}`TauCeti.not_memLp_cauchyTransform`: for $`\int f \ne 0` and $`0 < p \le 2`,
+  $`T f \notin L^p`.
+* {forward}`TauCeti.memLp_deriv_cauchyTransform_compl_ball` and
+  {forward}`TauCeti.memLp_wirtingerDeriv_cauchyTransform_compl_ball`:
+  $`\partial (T f) \in L^p((\operatorname{ball}(c, R))^c)` for $`r < R` and $`1 < p < \infty`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix B.2.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix B.2.
 -/
 
 public section
@@ -66,7 +76,7 @@ namespace TauCeti
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] {f : ℂ → F} {c w : ℂ} {r : ℝ≥0}
 
 /-- Outside the disc the Cauchy transform minus its reciprocal tail is the transform against the
-difference of kernels `(w - z)⁻¹ - (w - c)⁻¹`. -/
+difference of kernels $`(w - z)^{-1} - (w - c)^{-1}`. -/
 theorem cauchyTransform_sub_inv_smul_eq (hf : Integrable f) (hsupp : support f ⊆ closedBall c r)
     (hw : (r : ℝ) < ‖w - c‖) :
     cauchyTransform f w - (w - c)⁻¹ • ((Real.pi : ℂ)⁻¹ • ∫ z, f z) =
@@ -79,7 +89,7 @@ theorem cauchyTransform_sub_inv_smul_eq (hf : Integrable f) (hsupp : support f �
     integral_smul, cauchyTransform_apply, smul_sub,
     smul_comm (w - c)⁻¹]
 
-/-- **The reciprocal tail of the Cauchy transform**, with the exact kernel constant. -/
+/-- *The reciprocal tail of the Cauchy transform*, with the exact kernel constant. -/
 theorem norm_cauchyTransform_sub_inv_smul_le (hf : Integrable f)
     (hsupp : support f ⊆ closedBall c r) (hw : (r : ℝ) < ‖w - c‖) :
     ‖cauchyTransform f w - (w - c)⁻¹ • ((Real.pi : ℂ)⁻¹ • ∫ z, f z)‖ ≤
@@ -90,7 +100,7 @@ theorem norm_cauchyTransform_sub_inv_smul_le (hf : Integrable f)
     norm_inv_sub_sub_inv_sub_le_of_mem_closedBall hz hw
 
 /-- The reciprocal tail of the Cauchy transform beyond twice the support radius:
-`‖T f w - (w - c)⁻¹ • M‖ ≤ 2 π⁻¹ r ‖f‖₁ / ‖w - c‖²`. -/
+$`\|T f(w) - (w - c)^{-1} \cdot M\| \le 2 \pi^{-1} r \|f\|_1 / \|w - c\|^2`. -/
 theorem norm_cauchyTransform_sub_inv_smul_le_of_two_mul_lt (hf : Integrable f)
     (hsupp : support f ⊆ closedBall c r) (hw : 2 * (r : ℝ) < ‖w - c‖) :
     ‖cauchyTransform f w - (w - c)⁻¹ • ((Real.pi : ℂ)⁻¹ • ∫ z, f z)‖ ≤
@@ -102,8 +112,8 @@ theorem norm_cauchyTransform_sub_inv_smul_le_of_two_mul_lt (hf : Integrable f)
       ≤ π⁻¹ * (2 * r / ‖w - c‖ ^ 2 * ∫ z, ‖f z‖) := by gcongr
     _ = 2 * π⁻¹ * r * (∫ z, ‖f z‖) / ‖w - c‖ ^ 2 := by ring
 
-/-- **A lower bound for the Cauchy transform at infinity.** Far enough from the disc, the
-reciprocal tail dominates the remainder: `‖M‖ / (2 ‖w - c‖) ≤ ‖T f w‖`. -/
+/-- *A lower bound for the Cauchy transform at infinity.* Far enough from the disc, the
+reciprocal tail dominates the remainder: $`\|M\| / (2 \|w - c\|) \le \|T f w\|`. -/
 theorem div_le_norm_cauchyTransform_of_two_mul_lt (hf : Integrable f)
     (hsupp : support f ⊆ closedBall c r) (hw : 2 * (r : ℝ) < ‖w - c‖)
     (hwM : 4 * π⁻¹ * r * (∫ z, ‖f z‖) / ‖(Real.pi : ℂ)⁻¹ • ∫ z, f z‖ < ‖w - c‖) :
@@ -124,8 +134,8 @@ theorem div_le_norm_cauchyTransform_of_two_mul_lt (hf : Integrable f)
     field_simp; ring
   linarith
 
-/-- **The Cauchy transform at infinity.** For integrable data supported in `closedBall c r`,
-`T f w = (w - c)⁻¹ • π⁻¹ ∫ f + O(‖w‖⁻²)` along `cobounded ℂ`. -/
+/-- *The Cauchy transform at infinity.* For integrable data supported in {lean}`closedBall c r`,
+$`T f(w) = (w - c)^{-1} \cdot \pi^{-1} \int f + O(\|w\|^{-2})` along {lean}`cobounded ℂ`. -/
 theorem cauchyTransform_sub_inv_smul_isBigO (hf : Integrable f)
     (hsupp : support f ⊆ closedBall c r) :
     (fun w ↦ cauchyTransform f w - (w - c)⁻¹ • ((Real.pi : ℂ)⁻¹ • ∫ z, f z)) =O[cobounded ℂ]
@@ -134,7 +144,7 @@ theorem cauchyTransform_sub_inv_smul_isBigO (hf : Integrable f)
     norm_cauchyTransform_sub_inv_smul_le_of_two_mul_lt hf hsupp hw
 
 /-- A pointwise bound for the derivative off the disc:
-`‖(T f)' w‖ ≤ π⁻¹ ‖f‖₁ / (‖w - c‖ - r)²`. -/
+$`\|(T f)'(w)\| \le \pi^{-1} \|f\|_1 / (\|w - c\| - r)^2`. -/
 theorem norm_deriv_cauchyTransform_le (hf : Integrable f) (hsupp : support f ⊆ closedBall c r)
     (hw : (r : ℝ) < ‖w - c‖) :
     ‖deriv (cauchyTransform f) w‖ ≤ π⁻¹ * (((‖w - c‖ - r) ^ 2)⁻¹ * ∫ z, ‖f z‖) := by
@@ -171,7 +181,7 @@ theorem norm_deriv_cauchyTransform_add_inv_sq_smul_le (hf : Integrable f)
     (norm_nonneg _) (by have := sub_pos.mpr hw; have := r.coe_nonneg; positivity)
 
 /-- The derivative of the Cauchy transform beyond twice the support radius:
-`‖(T f)' w + ((w - c)²)⁻¹ • M‖ ≤ 6 π⁻¹ r ‖f‖₁ / ‖w - c‖³`. -/
+$`\|(T f)'(w) + ((w - c)^2)^{-1} \cdot M\| \le 6 \pi^{-1} r \|f\|_1 / \|w - c\|^3`. -/
 theorem norm_deriv_cauchyTransform_add_inv_sq_smul_le_of_two_mul_lt (hf : Integrable f)
     (hsupp : support f ⊆ closedBall c r) (hw : 2 * (r : ℝ) < ‖w - c‖) :
     ‖deriv (cauchyTransform f) w + ((w - c) ^ 2)⁻¹ • ((Real.pi : ℂ)⁻¹ • ∫ z, f z)‖ ≤
@@ -195,8 +205,10 @@ theorem norm_deriv_cauchyTransform_add_inv_sq_smul_le_of_two_mul_lt (hf : Integr
       ≤ π⁻¹ * (6 * r / ‖w - c‖ ^ 3 * ∫ z, ‖f z‖) := by gcongr
     _ = 6 * π⁻¹ * r * (∫ z, ‖f z‖) / ‖w - c‖ ^ 3 := by ring
 
-/-- **The derivative of the Cauchy transform at infinity.** For integrable data supported in
-`closedBall c r`, `(T f)' w = -((w - c)²)⁻¹ • π⁻¹ ∫ f + O(‖w‖⁻³)` along `cobounded ℂ`. -/
+/-- *The derivative of the Cauchy transform at infinity.* For integrable data supported in
+{lean}`closedBall c r`, $`(T f)'(w) = -((w - c)^2)^{-1} \cdot \pi^{-1} \int f + O(\|w\|^{-3})` along
+{lean}`cobounded ℂ`.
+-/
 theorem deriv_cauchyTransform_add_inv_sq_smul_isBigO (hf : Integrable f)
     (hsupp : support f ⊆ closedBall c r) :
     (fun w ↦ deriv (cauchyTransform f) w + ((w - c) ^ 2)⁻¹ • ((Real.pi : ℂ)⁻¹ • ∫ z, f z))
@@ -206,9 +218,11 @@ theorem deriv_cauchyTransform_add_inv_sq_smul_isBigO (hf : Integrable f)
 
 section Lp
 
-/-- **The Cauchy transform is not `Lᵖ` at infinity for `p ≤ 2`.** If `∫ f ≠ 0`, then on the
-complement of every disc `closedBall c R` the transform belongs to no `Lᵖ` with `0 < p ≤ 2`:
-outside a sufficiently large disc it is bounded below by a multiple of `‖w - c‖⁻¹`. -/
+/-- *The Cauchy transform is not $`L^p` at infinity for $`p \le 2`.* If $`\int f \ne 0`, then on the
+complement of every disc {lean}`closedBall c R` the transform belongs to no $`L^p` with
+$`0 < p \le 2`: outside a sufficiently large disc it is bounded below by a multiple of
+$`\|w - c\|^{-1}`.
+-/
 theorem not_memLp_cauchyTransform_compl_closedBall (hf : Integrable f)
     (hsupp : support f ⊆ closedBall c r) (hf0 : ∫ z, f z ≠ 0) (R : ℝ) {p : ℝ≥0∞}
     (hp0 : p ≠ 0) (hp_top : p ≠ ∞) (hp : p.toReal ≤ 2) :
@@ -239,15 +253,15 @@ theorem not_memLp_cauchyTransform_compl_closedBall (hf : Integrable f)
   push_cast at hlow
   linarith
 
-/-- If `∫ f ≠ 0` then the Cauchy transform is not in `Lᵖ(ℂ)` for `0 < p ≤ 2`. -/
+/-- If $`\int f \ne 0` then the Cauchy transform is not in $`L^p(\mathbb{C})` for $`0 < p \le 2`. -/
 theorem not_memLp_cauchyTransform (hf : Integrable f) (hsupp : support f ⊆ closedBall c r)
     (hf0 : ∫ z, f z ≠ 0) {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp_top : p ≠ ∞) (hp : p.toReal ≤ 2) :
     ¬ MemLp (cauchyTransform f) p volume := fun h ↦
   not_memLp_cauchyTransform_compl_closedBall hf hsupp hf0 0 hp0 hp_top hp (h.restrict _)
 
-/-- **The derivative of the Cauchy transform is `Lᵖ` at infinity for `p > 1`.** On the
-complement of every disc `ball c R` with `r < R`, the derivative is bounded by a multiple of
-`‖w - c‖⁻²`, so it belongs to every `Lᵖ` with `1 < p < ∞`. -/
+/-- *The derivative of the Cauchy transform is $`L^p` at infinity for $`p > 1`.* On the
+complement of every disc {lean}`ball c R` with $`r < R`, the derivative is bounded by a multiple of
+$`\|w - c\|^{-2}`, so it belongs to every $`L^p` with $`1 < p < \infty`. -/
 theorem memLp_deriv_cauchyTransform_compl_ball [CompleteSpace F] (hf : Integrable f)
     (hsupp : support f ⊆ closedBall c r) {R : ℝ} (hR : r < R) {p : ℝ≥0∞} (hp : 1 < p.toReal) :
     MemLp (deriv (cauchyTransform f)) p (volume.restrict (ball c R)ᶜ) := by
@@ -291,8 +305,8 @@ theorem memLp_deriv_cauchyTransform_compl_ball [CompleteSpace F] (hf : Integrabl
     _ = (K - 1) / ‖w - c‖ ^ 2 := by simp only [K]; ring
     _ ≤ K / ‖w - c‖ ^ 2 := by gcongr; linarith
 
-/-- The holomorphic Wirtinger derivative `∂ (T f)` is `Lᵖ` on the complement of every disc
-`ball c R` with `r < R`, for every `1 < p < ∞`. -/
+/-- The holomorphic Wirtinger derivative $`\partial (T f)` is $`L^p` on the complement of every disc
+{lean}`ball c R` with $`r < R`, for every $`1 < p < \infty`. -/
 theorem memLp_wirtingerDeriv_cauchyTransform_compl_ball [CompleteSpace F] (hf : Integrable f)
     (hsupp : support f ⊆ closedBall c r) {R : ℝ} (hR : r < R) {p : ℝ≥0∞} (hp : 1 < p.toReal) :
     MemLp (fun w ↦ wirtingerDeriv (cauchyTransform f) w 1) p (volume.restrict (ball c R)ᶜ) := by

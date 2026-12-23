@@ -13,34 +13,39 @@ import TauCeti.Analysis.Complex.Fuchsian.Cusp.DirichletDomain
 import TauCeti.Analysis.Complex.Fuchsian.Cusp.Finite
 import TauCeti.Analysis.Complex.Fuchsian.DirichletDomain.Thick
 import TauCeti.Analysis.Complex.Fuchsian.Systole
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The non-elliptic thin part of a Dirichlet domain of a cofinite group
 
-Let `Γ ≤ PSL(2, ℝ)` be cofinite, let `p ∈ ℍ` and `ε > 0`. We show that, apart from finitely many
-cusp horodiscs, every point of the Dirichlet domain of `Γ` centred at `p` lies in a bounded set or
-is moved less than `ε` by a nonidentity element of `Γ` fixing a point of `ℍ`. The horodiscs may be
-taken at any common height.
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be cofinite, let $`p \in \mathbb{H}` and
+$`\varepsilon > 0`. We show that, apart from finitely many cusp horodiscs, every point of the
+Dirichlet domain of $`\Gamma` centred at $`p` lies in a bounded set or is moved less than
+$`\varepsilon` by a nonidentity element of $`\Gamma` fixing a point of $`\mathbb{H}`. The horodiscs
+may be taken at any common height.
 
 This is the thick-thin decomposition behind Siegel's theorem that the Dirichlet domain of a
 cofinite group is a finite-sided polygon, with only the elliptic thin part left open.
 
 If moreover the elliptic thin part of the Dirichlet domain is bounded, this gives the bounded cusp
 truncation consumed by
-`Subgroup.exists_convexPolygon_carrier_eq_dirichletDomain_of_isBounded_truncation` and
-`Subgroup.compactSpace_compactifiedQuotient_of_isBounded_truncation`.
+{name (scope := "TauCeti.Analysis.Complex.Fuchsian.DirichletDomain.Polygon")}`Subgroup.exists_convexPolygon_carrier_eq_dirichletDomain_of_isBounded_truncation`
+and
+{name (scope := "TauCeti.Analysis.Complex.Fuchsian.DirichletDomain.Polygon")}`Subgroup.compactSpace_compactifiedQuotient_of_isBounded_truncation`.
 
 ## Main results
 
-* `Subgroup.IsCofinite.exists_finset_isBounded_dirichletDomain_diff_iUnion_horodisc_diff`: apart
-  from finitely many cusp horodiscs of any common height and from its elliptic thin part, a
+* {forward}`Subgroup.IsCofinite.exists_finset_isBounded_dirichletDomain_diff_iUnion_horodisc_diff`:
+  apart from finitely many cusp horodiscs of any common height and from its elliptic thin part, a
   Dirichlet domain of a cofinite group is bounded.
 
 ## References
 
-* Riccardo Benedetti and Carlo Petronio, *Lectures on Hyperbolic Geometry*, Universitext,
+* Riccardo Benedetti and Carlo Petronio, _Lectures on Hyperbolic Geometry_, Universitext,
   Springer, 1992, Chapter D (the thick-thin decomposition of a finite-volume hyperbolic manifold).
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago
   Press, 1992, §4.1 (Dirichlet regions of cofinite groups).
 -/
 
@@ -126,11 +131,12 @@ private theorem IsCofinite.exists_finset_pos_isBounded_dirichletDomain_diff_iUni
   rw [TauCeti.Subgroup.CuspDatum.horodisc_conj]
   exact hzγ'
 
-/-- **The non-elliptic thin part of a Dirichlet domain of a cofinite group.** For a cofinite
-`Γ ≤ PSL(2, ℝ)`, a centre `p` and `ε > 0`, there are finitely many cusp data such that, for every
-height `A`, the points of the Dirichlet domain centred at `p` outside their horodiscs of height
-`A` form a bounded set, apart from the points moved less than `ε` by a nonidentity element of `Γ`
-fixing a point of `ℍ`. -/
+/-- *The non-elliptic thin part of a Dirichlet domain of a cofinite group.* For a cofinite
+$`\Gamma \le \operatorname{PSL}(2, \mathbb{R})`, a centre {lean}`p` and $`\varepsilon > 0`, there
+are finitely many cusp data such that, for every height $`A`, the points of the Dirichlet domain
+centred at {lean}`p` outside their horodiscs of height $`A` form a bounded set, apart from the
+points moved less than {lean}`ε` by a nonidentity element of {lean}`Γ` fixing a point of
+$`\mathbb{H}`. -/
 theorem IsCofinite.exists_finset_isBounded_dirichletDomain_diff_iUnion_horodisc_diff
     (hΓ : Γ.IsCofinite) (p : ℍ) {ε : ℝ} (hε : 0 < ε) :
     ∃ s : Finset Γ.CuspDatum, ∀ A : ℝ, Bornology.IsBounded

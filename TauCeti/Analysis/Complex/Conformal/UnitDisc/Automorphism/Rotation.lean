@@ -11,25 +11,27 @@ public import TauCeti.Analysis.Complex.Conformal.SchwarzPick.Isometry
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import TauCeti.Analysis.Calculus.DSlope.Basic
 
+set_option doc.verso true
+
 /-!
 # A holomorphic automorphism of the unit disc fixing the origin is a rotation
 
-This file records the Schwarz-lemma rigidity for the complex unit disc: a holomorphic self-map
-`f` of `Metric.ball (0 : ℂ) 1` that admits a holomorphic left inverse which is itself a self-map
-of the disc, and that fixes the origin, is a rotation `z ↦ c * z` for a constant `c` of modulus
-one.  Equivalently, the rotation factor is `deriv f 0`, and such a map with derivative `1` at
-the origin is the identity.  (The left inverse gives injectivity; that `f` is in fact a genuine
-automorphism is part of the conclusion, since a rotation is bijective.)
+This file records the Schwarz-lemma rigidity for the complex unit disc: a holomorphic self-map $`f`
+of {lean}`Metric.ball (0 : ℂ) 1` that admits a holomorphic left inverse which is itself a self-map
+of the disc, and that fixes the origin, is a rotation $`z \mapsto c \cdot z` for a constant $`c` of
+modulus one. Equivalently, the rotation factor is $`\operatorname{deriv}(f, 0)`, and such a map with
+derivative $`1` at the origin is the identity. (The left inverse gives injectivity; that $`f` is in
+fact a genuine automorphism is part of the conclusion, since a rotation is bijective.)
 
-The proof is the classical two-sided Schwarz argument.  Applying Mathlib's Schwarz lemma
-(`Complex.norm_le_norm_of_mapsTo_ball`) to `f` and to its inverse gives `‖f z‖ = ‖z‖` on the
-whole disc; the equality case of the Schwarz lemma
-(`Complex.affine_of_mapsTo_ball_of_norm_dslope_eq_div`) then forces `f` to be linear.
+The proof is the classical two-sided Schwarz argument. Applying Mathlib's Schwarz lemma
+({name}`Complex.norm_le_norm_of_mapsTo_ball`) to $`f` and to its inverse gives $`\|f z\| = \|z\|` on
+the whole disc; the equality case of the Schwarz lemma
+({name}`Complex.affine_of_mapsTo_ball_of_norm_dslope_eq_div`) then forces $`f` to be linear.
 
-This is the rotation rigidity that pins down the automorphisms
-fixing the origin, and is the step Mathlib's `Analysis/Complex/Schwarz.lean` lists as an open
-TODO ("Prove that any diffeomorphism of the unit disk to itself is a Möbius map").  It reuses
-Mathlib's Schwarz lemma throughout and adds no new complex-analytic input.
+This is the rotation rigidity that pins down the automorphisms fixing the origin, and is the step
+Mathlib's {module}`Mathlib.Analysis.Complex.Schwarz` lists as an open TODO ("Prove that any
+diffeomorphism of the unit disk to itself is a Möbius map"). It reuses Mathlib's Schwarz lemma
+throughout and adds no new complex-analytic input.
 -/
 
 public section
@@ -43,11 +45,11 @@ variable {f g : ℂ → ℂ}
 
 /--
 A holomorphic self-map of the open unit disc fixing the origin and admitting a holomorphic left
-inverse that is itself a self-map of the disc preserves the modulus: `‖f z‖ = ‖z‖` for every
-`z` in the disc.
+inverse that is itself a self-map of the disc preserves the modulus: {lean}`‖f z‖ = ‖z‖` for every
+{lean}`z` in the disc.
 
-This is the `w = 0` case of the Schwarz--Pick equality `pseudoHyperbolicExpr_map_eq`, where the
-pseudo-hyperbolic expression to the origin is just the norm.
+This is the $`w = 0` case of the Schwarz--Pick equality {name}`pseudoHyperbolicExpr_map_eq`, where
+the pseudo-hyperbolic expression to the origin is just the norm.
 -/
 theorem norm_map_of_leftInvOn_ball_of_map_zero
     (hf : DifferentiableOn ℂ f (ball (0 : ℂ) 1))
@@ -60,9 +62,9 @@ theorem norm_map_of_leftInvOn_ball_of_map_zero
   rwa [hf0, pseudoHyperbolicExpr_zero_right, pseudoHyperbolicExpr_zero_right] at h
 
 /--
-**Rotation rigidity for the unit disc.** A holomorphic self-map `f` of the open unit disc with a
-holomorphic left inverse `g` that is also a self-map of the disc, fixing the origin, is a
-rotation: there is a constant `c` of modulus one with `f z = c * z` throughout the disc.
+*Rotation rigidity for the unit disc.* A holomorphic self-map {lean}`f` of the open unit disc with a
+holomorphic left inverse {lean}`g` that is also a self-map of the disc, fixing the origin, is a
+rotation: there is a constant $`c` of modulus one with $`f(z) = c \cdot z` throughout the disc.
 -/
 theorem exists_eqOn_const_mul_of_leftInvOn_ball_of_map_zero
     (hf : DifferentiableOn ℂ f (ball (0 : ℂ) 1))
@@ -100,8 +102,8 @@ theorem exists_eqOn_const_mul_of_leftInvOn_ball_of_map_zero
 /--
 The rotation factor of an origin-fixing self-map of the disc with a holomorphic self-map left
 inverse is its derivative at the origin: with the hypotheses of
-`exists_eqOn_const_mul_of_leftInvOn_ball_of_map_zero`, the map equals `z ↦ deriv f 0 * z` on the
-disc, and `‖deriv f 0‖ = 1`.
+{name}`exists_eqOn_const_mul_of_leftInvOn_ball_of_map_zero`, the map equals
+{lean}`fun z : ℂ => deriv f 0 * z` on the disc, and {lean}`‖deriv f 0‖ = 1`.
 -/
 theorem eqOn_deriv_zero_mul_of_leftInvOn_ball_of_map_zero
     (hf : DifferentiableOn ℂ f (ball (0 : ℂ) 1))
@@ -123,8 +125,8 @@ theorem eqOn_deriv_zero_mul_of_leftInvOn_ball_of_map_zero
   exact ⟨hc, hEqOn⟩
 
 /--
-**Uniqueness of the identity.** An origin-fixing holomorphic self-map of the unit disc with a
-holomorphic self-map left inverse, whose derivative at the origin is `1`, is the identity on the
+*Uniqueness of the identity.* An origin-fixing holomorphic self-map of the unit disc with a
+holomorphic self-map left inverse, whose derivative at the origin is $`1`, is the identity on the
 disc.
 -/
 theorem eqOn_id_of_leftInvOn_ball_of_map_zero_of_deriv_zero_eq_one

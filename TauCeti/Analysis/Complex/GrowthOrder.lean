@@ -10,37 +10,44 @@ public import Mathlib.Analysis.Polynomial.Basic
 public import Mathlib.Analysis.SpecificLimits.RCLike
 public import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 public import Mathlib.Topology.Algebra.Order.Floor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order of growth of a complex function
 
-A function `f : ℂ → ℂ` has *order at most `A`*, `TauCeti.OrderLE f A`, when for every `A' > A`
-it is `O(exp ‖s‖ ^ A')` as `‖s‖ → ∞`. This is the classical order of an entire function
-(Davenport, *Multiplicative Number Theory*, §11; Titchmarsh, *The Theory of Functions*,
-Chapter VIII), phrased through upper bounds only: no numeric order is defined. Entirety is not
-part of the predicate; it is a hypothesis of the theorems that need it. The predicate is the
-growth input of Hadamard's factorization and of the convexity bounds for L-functions.
+A function $`f : \mathbb{C} \to \mathbb{C}` has _order at most $`A`_,
+{forward_lean}`TauCeti.OrderLE f A`, when for every $`A' > A` it is $`O(\exp \|s\|^{A'})` as
+$`\|s\| \to \infty`. This is the classical order of an entire function (Davenport, _Multiplicative
+Number Theory_, §11; Titchmarsh, _The Theory of Functions_, Chapter VIII), phrased through upper
+bounds only: no numeric order is defined. Entirety is not part of the predicate; it is a hypothesis
+of the theorems that need it. The predicate is the growth input of Hadamard's factorization and of
+the convexity bounds for L-functions.
 
 ## Main results
 
-* `TauCeti.OrderLE.mono`, `TauCeti.OrderLE.add`, `TauCeti.OrderLE.mul`, `TauCeti.OrderLE.sum`,
-  `TauCeti.OrderLE.multisetProd`, `TauCeti.OrderLE.prod`: the predicate is monotone in the
-  exponent and closed under the ring operations at a common exponent.
-* `TauCeti.orderLE_of_forall_exists_norm_le_mul_exp_rpow`: global bounds
-  `‖f z‖ ≤ C * exp (‖z‖ ^ b)` at every `b > A` give order at most `A`.
-* `TauCeti.OrderLE.one_le_of_not_isBigO_exp`: a function of order less than one is of
+* {forward}`TauCeti.OrderLE.mono`, {forward}`TauCeti.OrderLE.add`, {forward}`TauCeti.OrderLE.mul`,
+  {forward}`TauCeti.OrderLE.sum`, {forward}`TauCeti.OrderLE.multisetProd`,
+  {forward}`TauCeti.OrderLE.prod`: the predicate is monotone in the exponent and closed under the
+  ring operations at a common exponent.
+* {forward}`TauCeti.orderLE_of_forall_exists_norm_le_mul_exp_rpow`: global bounds
+  $`\|f(z)\| \le C \cdot \exp(\|z\|^b)` at every $`b > A` give order at most $`A`.
+* {forward}`TauCeti.OrderLE.one_le_of_not_isBigO_exp`: a function of order less than one is of
   exponential type.
-* `TauCeti.not_isBigO_exp_mul_norm_of_factorial_le`: a function that is at least `n!` up to a
-  geometric factor along points of linearly growing norm is not of exponential type.
-* `TauCeti.OrderLE.comp_mul_add`: the order does not increase under an affine substitution
-  `s ↦ a * s + b`.
-* `Polynomial.orderLE_eval`: polynomials have order at most `0`; constants have every order.
-* `Polynomial.orderLE_cexp_eval`: the exponential of a polynomial has order at most its
+* {forward}`TauCeti.not_isBigO_exp_mul_norm_of_factorial_le`: a function that is at least $`n!` up
+  to a geometric factor along points of linearly growing norm is not of exponential type.
+* {forward}`TauCeti.OrderLE.comp_mul_add`: the order does not increase under an affine substitution
+  $`s \mapsto a \cdot s + b`.
+* {forward}`Polynomial.orderLE_eval`: polynomials have order at most $`0`; constants have every
+  order.
+* {forward}`Polynomial.orderLE_cexp_eval`: the exponential of a polynomial has order at most its
   natural degree.
-* `TauCeti.orderLE_cexp_mul_pow`: `exp (a * s ^ n)` has order at most `n`, and
-  `TauCeti.orderLE_cexp_pow_iff` shows that `exp (s ^ n)` has no smaller order when `n ≠ 0`.
-  In particular `exp` has order exactly `1` (`TauCeti.orderLE_cexp_iff`).
-* `TauCeti.orderLE_iff_isConst`: an entire function of negative order is constant (Liouville).
+* {forward}`TauCeti.orderLE_cexp_mul_pow`: $`\exp (a \cdot s^n)` has order at most $`n`, and
+  {forward}`TauCeti.orderLE_cexp_pow_iff` shows that $`\exp (s^n)` has no smaller order when
+  $`n \ne 0`. In particular $`\exp` has order exactly $`1` ({forward}`TauCeti.orderLE_cexp_iff`).
+* {forward}`TauCeti.orderLE_iff_isConst`: an entire function of negative order is constant
+  (Liouville).
 -/
 
 public section
@@ -51,21 +58,21 @@ namespace TauCeti
 
 /-! ### The order predicate -/
 
-/-- `f` has order at most `A`: for every `A' > A`, `f s = O(exp ‖s‖ ^ A')` as `‖s‖ → ∞`.
-Entirety is not part of the predicate. -/
+/-- {lean}`f` has order at most {lean}`A`: for every $`A' > A`, $`f(s) = O(\exp \|s\|^{A'})` as
+$`\|s\| \to \infty`. Entirety is not part of the predicate. -/
 def OrderLE (f : ℂ → ℂ) (A : ℝ) : Prop :=
   ∀ A' > A, f =O[cobounded ℂ] fun s ↦ Real.exp (‖s‖ ^ A')
 
 variable {f g : ℂ → ℂ} {A B : ℝ}
 
-/-- The defining property of `OrderLE`. -/
+/-- The defining property of {name}`OrderLE`. -/
 theorem orderLE_def :
     OrderLE f A ↔ ∀ A' > A, f =O[cobounded ℂ] fun s ↦ Real.exp (‖s‖ ^ A') :=
   Iff.rfl
 
 namespace OrderLE
 
-/-- A function of order at most `A` is `O(exp ‖s‖ ^ A')` for every `A' > A`. -/
+/-- A function of order at most {lean}`A` is $`O(\exp \|s\|^{A'})` for every $`A' > A`. -/
 theorem isBigO (h : OrderLE f A) {A' : ℝ} (hA' : A < A') :
     f =O[cobounded ℂ] fun s ↦ Real.exp (‖s‖ ^ A') :=
   h A' hA'
@@ -105,7 +112,7 @@ theorem exists_norm_le_mul_exp_rpow (h : OrderLE f A) (hf : Continuous f)
         (by rw [← Real.exp_add]; exact Real.exp_le_exp.mpr hp) hCpos.le
     _ = max C 1 * Real.exp 1 * Real.exp (‖z‖ ^ B) := (mul_assoc _ _ _).symm
 
-/-- A continuous function of order at most `A` has a global logarithmic power bound at every
+/-- A continuous function of order at most {lean}`A` has a global logarithmic power bound at every
 larger nonnegative exponent. -/
 theorem exists_log_one_add_norm_le_rpow (h : OrderLE f A) (hf : Continuous f)
     {B : ℝ} (hAB : A < B) (hB : 0 ≤ B) :
@@ -126,31 +133,34 @@ theorem exists_log_one_add_norm_le_rpow (h : OrderLE f A) (hf : Continuous f)
       nlinarith [mul_le_mul_of_nonneg_left hpow hlog.le]
 
 /-- A function of order less than one is of exponential type. Hence a function of order at most
-`A` that is not `O(exp ‖s‖)` has `1 ≤ A`. -/
+{lean}`A` that is not $`O(\exp \|s\|)` has $`1 \le A`. -/
 theorem one_le_of_not_isBigO_exp (h : OrderLE f A)
     (hf : ¬ f =O[cobounded ℂ] fun s ↦ Real.exp ‖s‖) : 1 ≤ A := by
   by_contra! hA
   exact hf (by simpa using h.isBigO hA)
 
-/-- Order at most `A` implies order at most every `B ≥ A`. -/
+/-- Order at most {lean}`A` implies order at most every $`B \ge A`. -/
 theorem mono (h : OrderLE f A) (hAB : A ≤ B) : OrderLE f B :=
   fun A' hA' ↦ h A' (hAB.trans_lt hA')
 
 end OrderLE
 
-/-- A global bound `‖f z‖ ≤ C * exp (‖z‖ ^ b)` at every exponent `b > A` gives order at most `A`.
-For continuous `f` this is the converse of `TauCeti.OrderLE.exists_norm_le_mul_exp_rpow`. -/
+/-- A global bound $`\|f(z)\| \le C \cdot \exp(\|z\|^b)` at every exponent $`b > A` gives order at
+most {lean}`A`. For continuous {lean}`f` this is the converse of
+{name}`TauCeti.OrderLE.exists_norm_le_mul_exp_rpow`. -/
 theorem orderLE_of_forall_exists_norm_le_mul_exp_rpow
     (h : ∀ b > A, ∃ C, ∀ z, ‖f z‖ ≤ C * Real.exp (‖z‖ ^ b)) : OrderLE f A := fun b hb ↦ by
   obtain ⟨C, hC⟩ := h b hb
   exact IsBigO.of_bound C (.of_forall fun z ↦ by simpa using hC z)
 
-/-- A function dominated at infinity by a function of order at most `A` has order at most `A`. -/
+/-- A function dominated at infinity by a function of order at most {lean}`A` has order at most
+{lean}`A`. -/
 theorem _root_.Asymptotics.IsBigO.orderLE (hfg : f =O[cobounded ℂ] g) (hg : OrderLE g A) :
     OrderLE f A :=
   fun A' hA' ↦ hfg.trans (hg A' hA')
 
-/-- Constants have order at most `A` for every real `A`, including negative `A`. -/
+/-- Constants have order at most {lean}`A` for every real {lean}`A`, including negative {lean}`A`.
+-/
 @[simp]
 theorem orderLE_const (c : ℂ) (A : ℝ) : OrderLE (fun _ ↦ c) A := fun A' _ ↦
   (isBigO_const_one ℝ c _).trans <| isBigO_of_le _ fun s ↦ by
@@ -158,19 +168,19 @@ theorem orderLE_const (c : ℂ) (A : ℝ) : OrderLE (fun _ ↦ c) A := fun A' _ 
 
 namespace OrderLE
 
-/-- A sum of two functions of order at most `A` has order at most `A`. -/
+/-- A sum of two functions of order at most {lean}`A` has order at most {lean}`A`. -/
 theorem add (hf : OrderLE f A) (hg : OrderLE g A) : OrderLE (fun s ↦ f s + g s) A :=
   fun A' hA' ↦ (hf A' hA').add (hg A' hA')
 
-/-- The negative of a function of order at most `A` has order at most `A`. -/
+/-- The negative of a function of order at most {lean}`A` has order at most {lean}`A`. -/
 theorem neg (hf : OrderLE f A) : OrderLE (fun s ↦ -f s) A :=
   fun A' hA' ↦ (hf A' hA').neg_left
 
-/-- A difference of two functions of order at most `A` has order at most `A`. -/
+/-- A difference of two functions of order at most {lean}`A` has order at most {lean}`A`. -/
 theorem sub (hf : OrderLE f A) (hg : OrderLE g A) : OrderLE (fun s ↦ f s - g s) A :=
   fun A' hA' ↦ (hf A' hA').sub (hg A' hA')
 
-/-- A product of two functions of order at most `A` has order at most `A`. -/
+/-- A product of two functions of order at most {lean}`A` has order at most {lean}`A`. -/
 theorem mul (hf : OrderLE f A) (hg : OrderLE g A) : OrderLE (fun s ↦ f s * g s) A := by
   intro A' hA'
   have h₁ : A < (A + A') / 2 := by linarith
@@ -179,22 +189,23 @@ theorem mul (hf : OrderLE f A) (hg : OrderLE g A) : OrderLE (fun s ↦ f s * g s
     (isBigO_exp_mul_norm_rpow 2 h₂).congr_left fun s ↦ ?_
   rw [← Real.exp_add, two_mul]
 
-/-- A constant multiple of a function of order at most `A` has order at most `A`. -/
+/-- A constant multiple of a function of order at most {lean}`A` has order at most {lean}`A`. -/
 theorem const_mul (hf : OrderLE f A) (c : ℂ) : OrderLE (fun s ↦ c * f s) A :=
   (orderLE_const c A).mul hf
 
-/-- A power of a function of order at most `A` has order at most `A`. -/
+/-- A power of a function of order at most {lean}`A` has order at most {lean}`A`. -/
 theorem pow (hf : OrderLE f A) (n : ℕ) : OrderLE (fun s ↦ f s ^ n) A := by
   induction n with
   | zero => simp
   | succ n ih => simpa [pow_succ] using ih.mul hf
 
-/-- A finite sum of functions of order at most `A` has order at most `A`. -/
+/-- A finite sum of functions of order at most {lean}`A` has order at most {lean}`A`. -/
 theorem sum {ι : Type*} {t : Finset ι} {F : ι → ℂ → ℂ} (h : ∀ i ∈ t, OrderLE (F i) A) :
     OrderLE (fun s ↦ ∑ i ∈ t, F i s) A :=
   fun A' hA' ↦ (IsBigO.sum fun i hi ↦ h i hi A' hA').congr_left fun s ↦ Finset.sum_apply s t F
 
-/-- A product over a multiset of functions of order at most `A` has order at most `A`. -/
+/-- A product over a multiset of functions of order at most {lean}`A` has order at most {lean}`A`.
+-/
 theorem multisetProd {ι : Type*} {m : Multiset ι} {F : ι → ℂ → ℂ}
     (h : ∀ i ∈ m, OrderLE (F i) A) : OrderLE (fun s ↦ (m.map fun i ↦ F i s).prod) A := by
   induction m using Multiset.induction_on with
@@ -204,12 +215,12 @@ theorem multisetProd {ι : Type*} {m : Multiset ι} {F : ι → ℂ → ℂ}
     exact (h i (Multiset.mem_cons_self i m)).mul
       (ih fun j hj ↦ h j (Multiset.mem_cons_of_mem hj))
 
-/-- A finite product of functions of order at most `A` has order at most `A`. -/
+/-- A finite product of functions of order at most {lean}`A` has order at most {lean}`A`. -/
 theorem prod {ι : Type*} {t : Finset ι} {F : ι → ℂ → ℂ} (h : ∀ i ∈ t, OrderLE (F i) A) :
     OrderLE (fun s ↦ ∏ i ∈ t, F i s) A :=
   multisetProd (m := t.val) h
 
-/-- The order does not increase under an affine substitution `s ↦ a * s + b`. -/
+/-- The order does not increase under an affine substitution $`s \mapsto a \cdot s + b`. -/
 theorem comp_mul_add (h : OrderLE f A) (a b : ℂ) : OrderLE (fun s ↦ f (a * s + b)) A := by
   rcases eq_or_ne a 0 with rfl | ha
   · simp
@@ -239,8 +250,8 @@ theorem comp_mul_add (h : OrderLE f A) (a b : ℂ) : OrderLE (fun s ↦ f (a * s
       _ ≤ ‖a‖ * ‖s‖ + ‖b‖ * ‖s‖ := by gcongr
       _ = (‖a‖ + ‖b‖) * ‖s‖ := by ring
 
-/-- **Liouville's theorem for functions of negative order.** An entire function of order at most
-`A < 0` is constant. -/
+/-- *Liouville's theorem for functions of negative order.* An entire function of order at most
+$`A < 0` is constant. -/
 theorem isConst (h : OrderLE f A) (hf : Differentiable ℂ f) (hA : A < 0) : f.IsConst := by
   refine hf.isConst_of_isBigO_one ?_
   rw [← Metric.cobounded_eq_cocompact]
@@ -249,7 +260,7 @@ theorem isConst (h : OrderLE f A) (hf : Differentiable ℂ f) (hA : A < 0) : f.I
 
 end OrderLE
 
-/-- An entire function has order at most a negative `A` if and only if it is constant. -/
+/-- An entire function has order at most a negative {lean}`A` if and only if it is constant. -/
 theorem orderLE_iff_isConst (hf : Differentiable ℂ f) (hA : A < 0) :
     OrderLE f A ↔ f.IsConst := by
   refine ⟨fun h ↦ h.isConst hf hA, fun hc ↦ ?_⟩
@@ -259,12 +270,12 @@ theorem orderLE_iff_isConst (hf : Differentiable ℂ f) (hA : A < 0) :
 
 /-! ### Polynomials and exponentials -/
 
-/-- A function that is `O(s ^ n)` at infinity has order at most `0`. -/
+/-- A function that is $`O(s^n)` at infinity has order at most $`0`. -/
 theorem orderLE_zero_of_isBigO_pow {n : ℕ} (h : f =O[cobounded ℂ] (· ^ n)) : OrderLE f 0 :=
   fun _ hA' ↦ h.trans <| (isBigO_of_le _ fun s ↦ by simp).trans
     (isBigO_norm_pow_exp_norm_rpow n hA')
 
-/-- A polynomial has order at most `0`. -/
+/-- A polynomial has order at most $`0`. -/
 theorem _root_.Polynomial.orderLE_eval (p : Polynomial ℂ) : OrderLE p.eval 0 :=
   orderLE_zero_of_isBigO_pow p.isBigO_cobounded_pow_natDegree
 
@@ -280,7 +291,7 @@ theorem _root_.Polynomial.orderLE_cexp_eval (P : Polynomial ℂ) :
     Real.rpow_natCast]
   exact (Complex.re_le_norm _).trans (by simpa only [norm_pow] using hz)
 
-/-- `exp (a * s ^ n)` has order at most `n`, for every `a : ℂ`. -/
+/-- $`\exp (a \cdot s^n)` has order at most {lean}`n`, for every $`a : \mathbb{C}`. -/
 theorem orderLE_cexp_mul_pow (a : ℂ) (n : ℕ) : OrderLE (fun s ↦ cexp (a * s ^ n)) n := by
   intro A' hA'
   refine (isBigO_of_le _ fun s ↦ ?_).trans (isBigO_exp_mul_norm_rpow ‖a‖ hA')
@@ -288,12 +299,12 @@ theorem orderLE_cexp_mul_pow (a : ℂ) (n : ℕ) : OrderLE (fun s ↦ cexp (a * 
   calc (a * s ^ n).re ≤ ‖a * s ^ n‖ := re_le_norm _
     _ = ‖a‖ * ‖s‖ ^ n := by rw [norm_mul, norm_pow]
 
-/-- `exp (a * s)` has order at most `1`, for every `a : ℂ`. -/
+/-- $`\exp (a \cdot s)` has order at most $`1`, for every $`a : \mathbb{C}`. -/
 theorem orderLE_cexp_mul (a : ℂ) : OrderLE (fun s ↦ cexp (a * s)) 1 := by
   simpa using orderLE_cexp_mul_pow a 1
 
-/-- `b ^ (c * s)` has order at most `1`, for every base `b` and every `c : ℂ`. For `b = 0` the
-function only takes the values `0` and `1`. -/
+/-- $`b^{c \cdot s}` has order at most $`1`, for every base {lean}`b` and every $`c : \mathbb{C}`.
+For $`b = 0` the function only takes the values $`0` and $`1`. -/
 theorem orderLE_cpow_mul (b c : ℂ) : OrderLE (fun s ↦ b ^ (c * s)) 1 := by
   rcases eq_or_ne b 0 with rfl | hb
   · refine (isBigO_of_le _ fun s ↦ ?_).orderLE (orderLE_const 1 1)
@@ -301,8 +312,8 @@ theorem orderLE_cpow_mul (b c : ℂ) : OrderLE (fun s ↦ b ^ (c * s)) 1 := by
   convert orderLE_cexp_mul (Complex.log b * c) using 2 with s
   rw [cpow_def_of_ne_zero hb, mul_assoc]
 
-/-- For `n ≠ 0`, `exp (s ^ n)` has order at most `A` exactly when `n ≤ A`: along the positive
-reals `exp (x ^ n)` outgrows `exp (x ^ A')` for every `A' < n`. -/
+/-- For $`n \ne 0`, $`\exp (s^n)` has order at most {lean}`A` exactly when $`n \le A`: along the
+positive reals $`\exp (x^n)` outgrows {forward_lean}`exp (x ^ A')` for every $`A' < n`. -/
 @[simp]
 theorem orderLE_cexp_pow_iff {n : ℕ} (hn : n ≠ 0) :
     OrderLE (fun s ↦ cexp (s ^ n)) A ↔ (n : ℝ) ≤ A := by
@@ -332,15 +343,16 @@ theorem orderLE_cexp_pow_iff {n : ℕ} (hn : n ≠ 0) :
   simp only [Function.comp_apply, Pi.sub_apply]
   ring
 
-/-- The exponential function has order at most `A` exactly when `1 ≤ A`. -/
+/-- The exponential function has order at most {lean}`A` exactly when $`1 \le A`. -/
 @[simp]
 theorem orderLE_cexp_iff : OrderLE cexp A ↔ 1 ≤ A := by
   simpa using orderLE_cexp_pow_iff (A := A) one_ne_zero
 
 /-! ### Lower bounds from factorial growth -/
 
-/-- If `f` is at least `n! / (L K ^ n)` along points `z n → ∞` with `‖z n‖ ≤ a n + b`, then `f`
-is not `O(exp (C ‖s‖))` for any `C`, since `n!` outgrows every geometric sequence. -/
+/-- If {lean}`f` is at least $`n! / (L K^n)` along points $`z n \to \infty` with
+$`\|z n\| \le a n + b`, then {lean}`f` is not $`O(\exp (C \|s\|))` for any {lean}`C`, since $`n!`
+outgrows every geometric sequence. -/
 theorem not_isBigO_exp_mul_norm_of_factorial_le {z : ℕ → ℂ} {a b K L : ℝ}
     (hz : Tendsto z atTop (cobounded ℂ)) (hnorm : ∀ n, ‖z n‖ ≤ a * n + b) (hK : 0 ≤ K)
     (hL : 0 ≤ L) (hf : ∀ n, 1 ≤ n → (n.factorial : ℝ) ≤ L * K ^ n * ‖f (z n)‖) (C : ℝ) :

@@ -13,69 +13,77 @@ import TauCeti.Analysis.Complex.Conformal.Area
 import TauCeti.Analysis.Complex.OperatorNorm
 import TauCeti.Analysis.Complex.RootsOfUnity.Quotient
 import Mathlib.Analysis.Normed.Group.Pointwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Branches through a power substitution and their `Lᵖ` margin
+# Branches through a power substitution and their $`L^p` margin
 
-Near a point `x` where `d` sheets of a curve over the complex plane come together, the curve is
-parametrized after the substitution `y = x + zᵈ`: its sheets are the values of a single function
-`u` of `z`, and a branch over a region of `y` is a function `V` with `V (x + zᵈ) = u z` for `z` in
-a sheet `s` of the substitution. Such a branch is no worse than `y ↦ (y - x) ^ (1 / d)`: its
-derivative is `(‖du‖ / d) ‖y - x‖ ^ (1 / d - 1)`, which is at most `C ‖y - x‖ ^ (1 / d - 1)` when
-`du` is bounded and blows up at exactly that rate at `x` when `‖du‖` is bounded below. This file
-computes that singularity and the resulting integrability of the derivative.
+Near a point $`x` where $`d` sheets of a curve over the complex plane come together, the curve is
+parametrized after the substitution $`y = x + z^d`: its sheets are the values of a single function
+$`u` of $`z`, and a branch over a region of $`y` is a function $`V` with $`V (x + z^d) = u z` for
+$`z` in a sheet $`s` of the substitution. Such a branch is no worse than
+$`y \mapsto (y - x)^{1 / d}`: its derivative is $`(\|du\| / d) \|y - x\|^{1 / d - 1}`, which is at
+most $`C \|y - x\|^{1 / d - 1}` when $`du` is bounded and blows up at exactly that rate at $`x` when
+$`\|du\|` is bounded below. This file computes that singularity and the resulting integrability of
+the derivative.
 
-* **The branch point.** The substitution maps the disc `B(0, ρ)` onto the disc `B(x, ρᵈ)`
-  (`TauCeti.image_add_pow_ball`), so it maps the neighbourhoods of `0` onto those of `x`
-  (`TauCeti.map_add_pow_nhds_zero`), and a branch `V` over `B(x, ρᵈ)` with `V (x + zᵈ) = u z`, with
-  values in any topological space, is continuous at `x` when `u` is continuous at `0`
-  (`TauCeti.continuousAt_of_forall_add_pow_eq`).
-* **The branch derivative.** If `s` is a neighbourhood of `z ≠ 0` and `u` is real differentiable
-  at `z`, then `V` is real differentiable at `x + zᵈ`, and its derivative is the derivative of
-  `u` composed with multiplication by `(d z ^ (d - 1))⁻¹`, the inverse of the derivative of the
-  substitution (`TauCeti.hasFDerivAt_of_forall_add_pow_eq`); so a branch over the image of an
-  open set on which `u` is differentiable is differentiable off `x`
-  (`TauCeti.differentiableAt_of_forall_add_pow_eq`). Multiplication by a complex number
-  is a similarity (`ContinuousLinearMap.norm_comp_restrictScalars_smulRight_one`), so
-  `‖dV‖ = ‖du‖ / ‖d z ^ (d - 1)‖ = (‖du‖ / d) ‖y - x‖ ^ (1 / d - 1)` exactly
-  (`TauCeti.norm_fderiv_add_pow_eq_mul_rpow`).
-* **Change of variables.** If the substitution is injective on `s`,
-  `∫_{x + sᵈ} ‖dV‖ᵖ = ∫_s ‖du‖ᵖ ‖d z ^ (d - 1)‖^(2 - p)`
-  (`TauCeti.lintegral_image_add_pow_enorm_fderiv_rpow`): the factor `‖d z ^ (d - 1)‖²` is the
-  Jacobian of the substitution.
-* **The margin.** If `‖du‖` is bounded on `s` and the image of `s` is bounded, `‖dV‖` is `Lʳ` on
-  that image whenever `r (1 - 1 / d) < 2` (`TauCeti.memLp_norm_fderiv_image_add_pow`).
-  Conversely, if `‖du‖` is bounded below by a positive constant and the image covers a disc about
-  `x` up to a null set, then `‖dV‖ ∈ Lʳ` forces `r (1 - 1 / d) < 2`
-  (`TauCeti.toReal_mul_one_sub_inv_lt_two_of_memLp_norm_fderiv_image_add_pow`); together they give
-  `TauCeti.memLp_norm_fderiv_image_add_pow_iff`. In particular, if `u` is `C¹` on a disc
-  `B(0, ρ')`, then `dV` is `Lʳ` on `B(x, ρᵈ)` for `ρ < ρ'` and every such `r`
-  (`TauCeti.memLp_fderiv_ball_of_forall_add_pow_eq`).
+* *The branch point.* The substitution maps the disc $`B(0, \rho)` onto the disc $`B(x, \rho^d)`
+  ({forward}`TauCeti.image_add_pow_ball`), so it maps the neighbourhoods of $`0` onto those of $`x`
+  ({forward}`TauCeti.map_add_pow_nhds_zero`), and a branch $`V` over $`B(x, \rho^d)` with
+  $`V (x + z^d) = u z`, with values in any topological space, is continuous at $`x` when $`u` is
+  continuous at $`0` ({forward}`TauCeti.continuousAt_of_forall_add_pow_eq`).
+* *The branch derivative.* If $`s` is a neighbourhood of $`z \ne 0` and $`u` is real differentiable
+  at $`z`, then $`V` is real differentiable at $`x + z^d`, and its derivative is the derivative of
+  $`u` composed with multiplication by $`(d z^{d - 1})^{-1}`, the inverse of the derivative of the
+  substitution ({forward}`TauCeti.hasFDerivAt_of_forall_add_pow_eq`); so a branch over the image of
+  an open set on which $`u` is differentiable is differentiable off $`x`
+  ({forward}`TauCeti.differentiableAt_of_forall_add_pow_eq`). Multiplication by a complex number is
+  a similarity ({name}`ContinuousLinearMap.norm_comp_restrictScalars_smulRight_one`), so
+  $`\|dV\| = \|du\| / \|d z^{d - 1}\| = (\|du\| / d) \|y - x\|^{1 / d - 1}` exactly
+  ({forward}`TauCeti.norm_fderiv_add_pow_eq_mul_rpow`).
+* *Change of variables.* If the substitution is injective on $`s`,
+  $`\int_{x + s^d} \|dV\|^p = \int_s \|du\|^p \|d z^{d - 1}\|^{2 - p}`
+  ({forward}`TauCeti.lintegral_image_add_pow_enorm_fderiv_rpow`): the factor $`\|d z^{d - 1}\|^2` is
+  the Jacobian of the substitution.
+* *The margin.* If $`\|du\|` is bounded on $`s` and the image of $`s` is bounded, $`\|dV\|` is
+  $`L^r` on that image whenever $`r(1 - 1 / d) < 2`
+  ({forward}`TauCeti.memLp_norm_fderiv_image_add_pow`). Conversely, if $`\|du\|` is bounded below by
+  a positive constant and the image covers a disc about $`x` up to a null set, then
+  $`\|dV\| \in L^r` forces $`r(1 - 1 / d) < 2`
+  ({forward}`TauCeti.toReal_mul_one_sub_inv_lt_two_of_memLp_norm_fderiv_image_add_pow`); together
+  they give {forward}`TauCeti.memLp_norm_fderiv_image_add_pow_iff`. In particular, if $`u` is $`C^1`
+  on a disc $`B(0, \rho')`, then $`dV` is $`L^r` on $`B(x, \rho^d)` for $`\rho < \rho'` and every
+  such $`r` ({forward}`TauCeti.memLp_fderiv_ball_of_forall_add_pow_eq`).
 
-The exponent `p_m = 2 + 2 / m` of the coefficient estimates for `m` sheets has
-`p_m (1 - 1 / m) = 2 - 2 / m² < 2` (`TauCeti.two_add_two_div_mul_one_sub_inv`), hence
-`p_m (1 - 1 / d) < 2` for every `0 < d ≤ m` (`TauCeti.two_add_two_div_mul_one_sub_inv_lt_two`), so
-the derivative of a branch through a substitution of degree `d ≤ m` lies in `L^{p_m}`
-(`TauCeti.memLp_norm_fderiv_image_add_pow_two_add_two_div`). If a distortion factor `K`
-multiplies the exponent, the margin survives exactly when `K (m² - 1) < m²`
-(`TauCeti.mul_two_add_two_div_mul_one_sub_inv_lt_two_iff`); for the distortion
-`K = (1 + k) / (1 - k)` of a Beltrami bound `k < 1` this is `k (2m² - 1) < 1`
-(`TauCeti.one_add_div_one_sub_mul_two_add_two_div_mul_one_sub_inv_lt_two_iff`). The Morrey
-exponent of `p_m` is `1 - 2 / p_m = 1 / (m + 1)` (`TauCeti.one_sub_two_div_two_add_two_div`), and
-for `0 < k ≤ m`, `p_m (1 - 2 / k) ≤ p_m (1 - 2 / m) = 2 - 2 / m - 4 / m² < 2`
-(`TauCeti.two_add_two_div_mul_one_sub_two_div_le`, `TauCeti.two_add_two_div_mul_one_sub_two_div`,
-`TauCeti.two_add_two_div_mul_one_sub_two_div_lt_two`).
+The exponent $`p_m = 2 + 2 / m` of the coefficient estimates for $`m` sheets has
+$`p_m (1 - 1 / m) = 2 - 2 / m^2 < 2` ({forward}`TauCeti.two_add_two_div_mul_one_sub_inv`), hence
+$`p_m (1 - 1 / d) < 2` for every $`0 < d \le m`
+({forward}`TauCeti.two_add_two_div_mul_one_sub_inv_lt_two`), so the derivative of a branch through a
+substitution of degree $`d \le m` lies in $`L^{p_m}`
+({forward}`TauCeti.memLp_norm_fderiv_image_add_pow_two_add_two_div`). If a distortion factor $`K`
+multiplies the exponent, the margin survives exactly when $`K (m^2 - 1) < m^2`
+({forward}`TauCeti.mul_two_add_two_div_mul_one_sub_inv_lt_two_iff`); for the distortion
+$`K = (1 + k) / (1 - k)` of a Beltrami bound $`k < 1` this is $`k (2m^2 - 1) < 1`
+({forward}`TauCeti.one_add_div_one_sub_mul_two_add_two_div_mul_one_sub_inv_lt_two_iff`). The Morrey
+exponent of $`p_m` is $`1 - 2 / p_m = 1 / (m + 1)`
+({forward}`TauCeti.one_sub_two_div_two_add_two_div`), and for $`0 < k \le m`,
+$`p_m (1 - 2 / k) \le p_m (1 - 2 / m) = 2 - 2 / m - 4 / m^2 < 2`
+({forward}`TauCeti.two_add_two_div_mul_one_sub_two_div_le`,
+{forward}`TauCeti.two_add_two_div_mul_one_sub_two_div`,
+{forward}`TauCeti.two_add_two_div_mul_one_sub_two_div_lt_two`).
 
-The branch `u` is only assumed real differentiable, so the statements are not limited to
+The branch $`u` is only assumed real differentiable, so the statements are not limited to
 holomorphic branches. The local branches of the roots of the Newton coefficient equation through a
-collision, parametrized after the substitution `y = x + t ^ k` with `k ≤ m`, are `C¹` across the
+collision, parametrized after the substitution $`y = x + t^k` with $`k \le m`, are $`C^1` across the
 centre when the coefficients of the equation are Hölder, so their derivatives are bounded near the
 centre and the margin applies to them
-(`TauCeti.exists_eq_sum_map_nthRoots_contDiffOn`).
+({name (scope := "TauCeti.Analysis.Complex.Wirtinger.Root.Regularity")}`TauCeti.exists_eq_sum_map_nthRoots_contDiffOn`).
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -93,16 +101,16 @@ variable {d : ℕ} {x : ℂ} {s : Set ℂ} {u V : ℂ → E}
 
 /-! ### The margin exponent -/
 
-/-- The exponent `p_m = 2 + 2 / m` of the coefficient estimates for `m` sheets satisfies
-`p_m (1 - 1 / m) = 2 - 2 / m²`. -/
+/-- The exponent $`p_m = 2 + 2 / m` of the coefficient estimates for {lean}`m` sheets satisfies
+$`p_m (1 - 1 / m) = 2 - 2 / m^2`. -/
 theorem two_add_two_div_mul_one_sub_inv {m : ℝ} (hm : m ≠ 0) :
     (2 + 2 / m) * (1 - m⁻¹) = 2 - 2 / m ^ 2 := by
   field_simp
   ring
 
-/-- The margin of the exponent `p_m = 2 + 2 / m` for branches of at most `m` sheets:
-`p_m (1 - 1 / d) < 2` whenever `0 < d ≤ m`. For `d = m` this is
-`p_m (1 - 1 / m) = 2 - 2 / m² < 2`. -/
+/-- The margin of the exponent $`p_m = 2 + 2 / m` for branches of at most {lean}`m` sheets:
+$`p_m (1 - 1 / d) < 2` whenever $`0 < d \le m`. For $`d = m` this is
+$`p_m (1 - 1 / m) = 2 - 2 / m^2 < 2`. -/
 theorem two_add_two_div_mul_one_sub_inv_lt_two {m d : ℝ} (hd : 0 < d) (hdm : d ≤ m) :
     (2 + 2 / m) * (1 - d⁻¹) < 2 := by
   have hm : 0 < m := hd.trans_le hdm
@@ -111,8 +119,8 @@ theorem two_add_two_div_mul_one_sub_inv_lt_two {m d : ℝ} (hd : 0 < d) (hdm : d
     _ < 2 := by have : 0 < 2 / m ^ 2 := by positivity
                 linarith
 
-/-- A factor `K` multiplying the exponent `p_m (1 - 1 / m)` keeps it below `2` exactly when
-`K (m² - 1) < m²`, that is, when `K < m² / (m² - 1)` for `m² > 1`. -/
+/-- A factor {lean}`K` multiplying the exponent $`p_m (1 - 1 / m)` keeps it below $`2` exactly when
+$`K (m^2 - 1) < m^2`, that is, when $`K < m^2 / (m^2 - 1)` for $`m^2 > 1`. -/
 theorem mul_two_add_two_div_mul_one_sub_inv_lt_two_iff {m : ℝ} (hm : m ≠ 0) (K : ℝ) :
     K * ((2 + 2 / m) * (1 - m⁻¹)) < 2 ↔ K * (m ^ 2 - 1) < m ^ 2 := by
   have hm2 : 0 < m ^ 2 := by positivity
@@ -120,8 +128,8 @@ theorem mul_two_add_two_div_mul_one_sub_inv_lt_two_iff {m : ℝ} (hm : m ≠ 0) 
   have : K * (2 - 2 / m ^ 2) * m ^ 2 = 2 * (K * (m ^ 2 - 1)) := by field_simp
   constructor <;> intro h <;> nlinarith
 
-/-- For `k < 1`, the distortion `K = (1 + k) / (1 - k)` of a Beltrami bound `k` keeps the exponent
-`p_m (1 - 1 / m)` below `2` exactly when `k (2m² - 1) < 1`. -/
+/-- For $`k < 1`, the distortion $`K = (1 + k) / (1 - k)` of a Beltrami bound {lean}`k` keeps the
+exponent $`p_m (1 - 1 / m)` below $`2` exactly when $`k (2m^2 - 1) < 1`. -/
 theorem one_add_div_one_sub_mul_two_add_two_div_mul_one_sub_inv_lt_two_iff {m k : ℝ} (hm : m ≠ 0)
     (hk : k < 1) :
     (1 + k) / (1 - k) * ((2 + 2 / m) * (1 - m⁻¹)) < 2 ↔ k * (2 * m ^ 2 - 1) < 1 := by
@@ -130,13 +138,13 @@ theorem one_add_div_one_sub_mul_two_add_two_div_mul_one_sub_inv_lt_two_iff {m k 
   -- `(1 + k) (m² - 1) < m² (1 - k)` is `k (2m² - 1) < 1` after expanding.
   constructor <;> intro h <;> linarith
 
-/-- The Morrey exponent of `p_m = 2 + 2 / m` is `1 - 2 / p_m = 1 / (m + 1)`. -/
+/-- The Morrey exponent of $`p_m = 2 + 2 / m` is $`1 - 2 / p_m = 1 / (m + 1)`. -/
 theorem one_sub_two_div_two_add_two_div {m : ℝ} (hm : m ≠ 0) (hm₁ : m + 1 ≠ 0) :
     1 - 2 / (2 + 2 / m) = 1 / (m + 1) := by
   field_simp
   ring
 
-/-- The exponent `p_m = 2 + 2 / m` satisfies `p_m (1 - 2 / m) = 2 - 2 / m - 4 / m²`. -/
+/-- The exponent $`p_m = 2 + 2 / m` satisfies $`p_m (1 - 2 / m) = 2 - 2 / m - 4 / m^2`. -/
 theorem two_add_two_div_mul_one_sub_two_div (m : ℝ) :
     (2 + 2 / m) * (1 - 2 / m) = 2 - 2 / m - 4 / m ^ 2 := by
   rcases eq_or_ne m 0 with rfl | hm
@@ -144,17 +152,17 @@ theorem two_add_two_div_mul_one_sub_two_div (m : ℝ) :
   field_simp
   ring
 
-/-- Monotonicity of the exponent `p_m = 2 + 2 / m` in the degree: for `0 < k ≤ m`,
-`p_m (1 - 2 / k) ≤ p_m (1 - 2 / m)`. -/
+/-- Monotonicity of the exponent $`p_m = 2 + 2 / m` in the degree: for $`0 < k \le m`,
+$`p_m (1 - 2 / k) \le p_m (1 - 2 / m)`. -/
 theorem two_add_two_div_mul_one_sub_two_div_le {m k : ℝ} (hk : 0 < k) (hkm : k ≤ m) :
     (2 + 2 / m) * (1 - 2 / k) ≤ (2 + 2 / m) * (1 - 2 / m) := by
   have hm : 0 < m := hk.trans_le hkm
   gcongr
 
-/-- The margin of the exponent `p_m = 2 + 2 / m` against `1 - 2 / k` for `0 < k ≤ m`:
-`p_m (1 - 2 / k) ≤ p_m (1 - 2 / m) < 2`. Since `‖y‖ ^ (-a)` is `p`-integrable near `0` in the plane
-exactly when `a p < 2`, this is the room the exponent `p_m` leaves for a singularity of order
-`1 - 2 / k`, for every `k ≤ m`. -/
+/-- The margin of the exponent $`p_m = 2 + 2 / m` against $`1 - 2 / k` for $`0 < k \le m`:
+$`p_m (1 - 2 / k) \le p_m (1 - 2 / m) < 2`. Since $`\|y\|^{-a}` is $`p`-integrable near $`0` in the
+plane exactly when $`a p < 2`, this is the room the exponent $`p_m` leaves for a singularity of
+order $`1 - 2 / k`, for every $`k \le m`. -/
 theorem two_add_two_div_mul_one_sub_two_div_lt_two {k m : ℝ} (hk : 0 < k) (hkm : k ≤ m) :
     (2 + 2 / m) * (1 - 2 / k) < 2 := by
   have hm : 0 < m := hk.trans_le hkm
@@ -165,18 +173,18 @@ theorem two_add_two_div_mul_one_sub_two_div_lt_two {k m : ℝ} (hk : 0 < k) (hkm
 
 /-! ### The branch point -/
 
-/-- **The image of a disc under the substitution.** For `d ≠ 0` and `0 ≤ ρ`, the substitution
-`z ↦ x + zᵈ` maps the disc `B(0, ρ)` onto the disc `B(x, ρᵈ)`: the translate by `x` of the image
-`TauCeti.image_pow_ball` of `B(0, ρ)` under `z ↦ zᵈ`. -/
+/-- *The image of a disc under the substitution.* For $`d \ne 0` and $`0 \le \rho`, the substitution
+$`z \mapsto x + z^d` maps the disc $`B(0, \rho)` onto the disc $`B(x, \rho^d)`: the translate by
+{lean}`x` of the image {name}`TauCeti.image_pow_ball` of $`B(0, \rho)` under $`z \mapsto z^d`. -/
 theorem image_add_pow_ball (hd : d ≠ 0) (x : ℂ) {ρ : ℝ} (hρ : 0 ≤ ρ) :
     (fun z : ℂ ↦ x + z ^ d) '' ball 0 ρ = ball x (ρ ^ d) := by
   have : NeZero d := ⟨hd⟩
   rw [← image_image (x + ·) (· ^ d), image_pow_ball hρ]
   exact image_vadd.trans (vadd_ball_zero (δ := ρ ^ d) x)
 
-/-- **The substitution near the branch point.** For `d ≠ 0`, the substitution `z ↦ x + zᵈ` maps
-the neighbourhoods of `0` onto the neighbourhoods of `x`: it is continuous, and it maps each disc
-`B(0, ρ)` onto the disc `B(x, ρᵈ)` (`TauCeti.image_add_pow_ball`). -/
+/-- *The substitution near the branch point.* For $`d \ne 0`, the substitution $`z \mapsto x + z^d`
+maps the neighbourhoods of $`0` onto the neighbourhoods of {lean}`x`: it is continuous, and it maps
+each disc $`B(0, \rho)` onto the disc $`B(x, \rho^d)` ({name}`TauCeti.image_add_pow_ball`). -/
 theorem map_add_pow_nhds_zero (hd : d ≠ 0) (x : ℂ) :
     map (fun z : ℂ ↦ x + z ^ d) (𝓝 0) = 𝓝 x := by
   refine le_antisymm ((continuous_const.add (continuous_pow d)).tendsto' 0 x
@@ -184,9 +192,10 @@ theorem map_add_pow_nhds_zero (hd : d ≠ 0) (x : ℂ) :
   rw [image_add_pow_ball hd x hρ.le]
   exact ball_mem_nhds x (pow_pos hρ d)
 
-/-- **Continuity of a branch at the branch point.** If `V (x + zᵈ) = u z` on a disc `B(0, ρ)` and
-`u` is continuous at `0`, then `V` is continuous at `x`: the substitution `z ↦ x + zᵈ` maps the
-neighbourhoods of `0` onto those of `x` (`TauCeti.map_add_pow_nhds_zero`). -/
+/-- *Continuity of a branch at the branch point.* If $`V (x + z^d) = u z` on a disc $`B(0, \rho)`
+and {lean}`u` is continuous at $`0`, then {lean}`V` is continuous at {lean}`x`: the substitution
+$`z \mapsto x + z^d` maps the neighbourhoods of $`0` onto those of {lean}`x`
+({name}`TauCeti.map_add_pow_nhds_zero`). -/
 theorem continuousAt_of_forall_add_pow_eq {Y : Type*} [TopologicalSpace Y] {V u : ℂ → Y}
     (hd : d ≠ 0) {ρ : ℝ} (hρ : 0 < ρ) (hV : ∀ z ∈ ball 0 ρ, V (x + z ^ d) = u z)
     (hu : ContinuousAt u 0) : ContinuousAt V x := by
@@ -198,7 +207,7 @@ theorem continuousAt_of_forall_add_pow_eq {Y : Type*} [TopologicalSpace Y] {V u 
 
 /-! ### The branch derivative -/
 
-/-- The derivative of the substitution `z ↦ x + zᵈ`. -/
+/-- The derivative of the substitution $`z \mapsto x + z^d`. -/
 private theorem hasStrictDerivAt_add_pow (x z : ℂ) (d : ℕ) :
     HasStrictDerivAt (fun z ↦ x + z ^ d) ((d : ℂ) * z ^ (d - 1)) z :=
   (hasStrictDerivAt_pow d z).const_add x
@@ -207,10 +216,10 @@ private theorem natCast_mul_pow_sub_one_ne_zero (hd : d ≠ 0) {z : ℂ} (hz : z
     (d : ℂ) * z ^ (d - 1) ≠ 0 :=
   mul_ne_zero (Nat.cast_ne_zero.2 hd) (pow_ne_zero _ hz)
 
-/-- **The derivative of a branch through a power substitution.** Let `V (x + zᵈ) = u z` for all
-`z` in a set `s`. At a point `z ≠ 0` of which `s` is a neighbourhood and where `u` has derivative
-`u'`, the branch `V` has derivative `u'` composed with multiplication by `(d z ^ (d - 1))⁻¹`, the
-inverse of the derivative of the substitution. -/
+/-- *The derivative of a branch through a power substitution.* Let $`V (x + z^d) = u z` for all
+{lean}`z` in a set {lean}`s`. At a point $`z \ne 0` of which {lean}`s` is a neighbourhood and where
+{lean}`u` has derivative {lean}`u'`, the branch {lean}`V` has derivative {lean}`u'` composed with
+multiplication by $`(d z^{d - 1})^{-1}`, the inverse of the derivative of the substitution. -/
 theorem hasFDerivAt_of_forall_add_pow_eq (hd : d ≠ 0) (hV : ∀ z ∈ s, V (x + z ^ d) = u z)
     {z : ℂ} (hs : s ∈ 𝓝 z) (hz0 : z ≠ 0) {u' : ℂ →L[ℝ] E}
     (hu : HasFDerivAt u u' z) :
@@ -231,9 +240,9 @@ theorem hasFDerivAt_of_forall_add_pow_eq (hd : d ≠ 0) (hV : ∀ z ∈ s, V (x 
   have hu' : HasFDerivAt u u' (g (x + z ^ d)) := by rwa [hgz]
   exact (hu'.comp (x + z ^ d) (hg.hasFDerivAt.restrictScalars ℝ)).congr_of_eventuallyEq heq
 
-/-- **Differentiability of a branch off the branch point.** If `V (x + zᵈ) = u z` on an open set
-`s` on which `u` is differentiable, then `V` is differentiable at every point of the image of `s`
-other than the branch point `x`. -/
+/-- *Differentiability of a branch off the branch point.* If $`V (x + z^d) = u z` on an open set
+{lean}`s` on which {lean}`u` is differentiable, then {lean}`V` is differentiable at every point of
+the image of {lean}`s` other than the branch point {lean}`x`. -/
 theorem differentiableAt_of_forall_add_pow_eq (hd : d ≠ 0) (hs : IsOpen s)
     (hu : ∀ z ∈ s, DifferentiableAt ℝ u z) (hV : ∀ z ∈ s, V (x + z ^ d) = u z) {y : ℂ}
     (hy : y ∈ (fun z ↦ x + z ^ d) '' s) (hyx : y ≠ x) : DifferentiableAt ℝ V y := by
@@ -244,17 +253,18 @@ theorem differentiableAt_of_forall_add_pow_eq (hd : d ≠ 0) (hs : IsOpen s)
   exact (hasFDerivAt_of_forall_add_pow_eq hd hV (hs.mem_nhds hz) hz0
     (hu z hz).hasFDerivAt).differentiableAt
 
-/-- **The size of the branch derivative.** If `V (x + zᵈ) = u z` on a neighbourhood `s` of
-`z ≠ 0` and `u` is differentiable at `z`, then `‖dV‖ = ‖du‖ / ‖d z ^ (d - 1)‖` at `x + zᵈ`. -/
+/-- *The size of the branch derivative.* If $`V (x + z^d) = u z` on a neighbourhood {lean}`s` of
+$`z \ne 0` and {lean}`u` is differentiable at {lean}`z`, then $`\|dV\| = \|du\| / \|d z^{d - 1}\|`
+at $`x + z^d`. -/
 theorem norm_fderiv_add_pow_eq (hd : d ≠ 0) (hV : ∀ z ∈ s, V (x + z ^ d) = u z) {z : ℂ}
     (hs : s ∈ 𝓝 z) (hz0 : z ≠ 0) (hu : DifferentiableAt ℝ u z) :
     ‖fderiv ℝ V (x + z ^ d)‖ = ‖fderiv ℝ u z‖ / ‖(d : ℂ) * z ^ (d - 1)‖ := by
   rw [(hasFDerivAt_of_forall_add_pow_eq hd hV hs hz0 hu.hasFDerivAt).fderiv,
     ContinuousLinearMap.norm_comp_restrictScalars_smulRight_one, norm_inv, div_eq_mul_inv]
 
-/-- The inverse of the stretching factor `‖d z ^ (d - 1)‖` of the substitution, as a power of the
-distance `‖zᵈ‖` from the branch point in the target. This holds for every `d` and `z`, including
-`z = 0`, where both sides vanish when `d ≥ 2`. -/
+/-- The inverse of the stretching factor $`\|d z^{d - 1}\|` of the substitution, as a power of the
+distance $`\|z^d\|` from the branch point in the target. This holds for every {lean}`d` and
+{lean}`z`, including $`z = 0`, where both sides vanish when $`d \ge 2`. -/
 private theorem inv_norm_natCast_mul_pow_sub_one (d : ℕ) (z : ℂ) :
     ‖(d : ℂ) * z ^ (d - 1)‖⁻¹ = (d : ℝ)⁻¹ * ‖z ^ d‖ ^ ((d : ℝ)⁻¹ - 1) := by
   rcases eq_or_ne d 0 with rfl | hd
@@ -266,9 +276,9 @@ private theorem inv_norm_natCast_mul_pow_sub_one (d : ℕ) (z : ℂ) :
   rw [norm_mul, norm_pow, norm_pow, Complex.norm_natCast, mul_inv, ← Real.rpow_natCast ‖z‖ d,
     ← Real.rpow_mul (norm_nonneg z), hexp, Real.rpow_neg (norm_nonneg z), Real.rpow_natCast]
 
-/-- **The singularity of the branch derivative.** If `V (x + zᵈ) = u z` on a neighbourhood `s` of
-`z ≠ 0` and `u` is differentiable at `z`, then at `y = x + zᵈ`,
-`‖dV(y)‖ = (‖du(z)‖ / d) ‖y - x‖ ^ (1 / d - 1)`, with `‖y - x‖ = ‖zᵈ‖`. -/
+/-- *The singularity of the branch derivative.* If $`V (x + z^d) = u z` on a neighbourhood {lean}`s`
+of $`z \ne 0` and {lean}`u` is differentiable at {lean}`z`, then at $`y = x + z^d`,
+$`\|dV(y)\| = (\|du(z)\| / d) \|y - x\|^{1 / d - 1}`, with $`\|y - x\| = \|z^d\|`. -/
 theorem norm_fderiv_add_pow_eq_mul_rpow (hd : d ≠ 0) (hV : ∀ z ∈ s, V (x + z ^ d) = u z) {z : ℂ}
     (hs : s ∈ 𝓝 z) (hz0 : z ≠ 0) (hu : DifferentiableAt ℝ u z) :
     ‖fderiv ℝ V (x + z ^ d)‖ = ‖fderiv ℝ u z‖ / d * ‖z ^ d‖ ^ ((d : ℝ)⁻¹ - 1) := by
@@ -277,11 +287,11 @@ theorem norm_fderiv_add_pow_eq_mul_rpow (hd : d ≠ 0) (hV : ∀ z ∈ s, V (x +
 
 /-! ### Change of variables -/
 
-/-- **Change of variables for a branch.** Let `V (x + zᵈ) = u z` on an open set `s` on which the
-substitution `z ↦ x + zᵈ` is injective, with `u` differentiable on `s`. Then for every real `p`
-the `p`-th power of `‖dV‖` integrates over the image of `s` to the integral of
-`‖du‖ᵖ ‖d z ^ (d - 1)‖^(2 - p)` over `s`; the factor `‖d z ^ (d - 1)‖²` is the Jacobian of
-the substitution. -/
+/-- *Change of variables for a branch.* Let $`V (x + z^d) = u z` on an open set {lean}`s` on which
+the substitution $`z \mapsto x + z^d` is injective, with {lean}`u` differentiable on {lean}`s`. Then
+for every real {lean}`p` the {lean}`p`-th power of $`\|dV\|` integrates over the image of {lean}`s`
+to the integral of $`\|du\|^p \|d z^{d - 1}\|^{2 - p}` over {lean}`s`; the factor
+$`\|d z^{d - 1}\|^2` is the Jacobian of the substitution. -/
 theorem lintegral_image_add_pow_enorm_fderiv_rpow (hs : IsOpen s)
     (hinj : InjOn (fun z ↦ x + z ^ d) s) (hu : ∀ z ∈ s, DifferentiableAt ℝ u z)
     (hV : ∀ z ∈ s, V (x + z ^ d) = u z) (p : ℝ) :
@@ -309,16 +319,16 @@ theorem lintegral_image_add_pow_enorm_fderiv_rpow (hs : IsOpen s)
     ENNReal.rpow_sub _ _ hc0 eNorm_ne_top, ← ENNReal.rpow_natCast, Nat.cast_ofNat, div_eq_mul_inv]
   ring
 
-/-! ### The `Lᵖ` margin -/
+/-! ### The $`L^p` margin -/
 
-/-- For `d = 0` the substitution is constant, so the image of any set is at most a point. -/
+/-- For $`d = 0` the substitution is constant, so the image of any set is at most a point. -/
 private theorem subsingleton_image_add_pow_zero (x : ℂ) (s : Set ℂ) :
     ((fun z ↦ x + z ^ 0) '' s).Subsingleton := by
   rintro _ ⟨_, -, rfl⟩ _ ⟨_, -, rfl⟩
   simp
 
-/-- The image of an open set under the substitution `z ↦ x + zᵈ` is measurable: off the origin the
-substitution is open, and the origin contributes at most the point `x`. -/
+/-- The image of an open set under the substitution $`z \mapsto x + z^d` is measurable: off the
+origin the substitution is open, and the origin contributes at most the point {lean}`x`. -/
 private theorem measurableSet_image_add_pow (hs : IsOpen s) :
     MeasurableSet ((fun z ↦ x + z ^ d) '' s) := by
   have hsub : ((fun z ↦ x + z ^ d) '' (s ∩ {0})).Subsingleton :=
@@ -333,7 +343,8 @@ private theorem measurableSet_image_add_pow (hs : IsOpen s) :
     (natCast_mul_pow_sub_one_ne_zero hd hz0)]
   exact image_mem_map ((hs.sdiff isClosed_singleton).mem_nhds ⟨hz, hz0⟩)
 
-/-- Almost every point `y` of the image of `s` is `x + zᵈ` for some `z ∈ s` other than `0`. -/
+/-- Almost every point $`y` of the image of {lean}`s` is $`x + z^d` for some $`z \in s` other than
+$`0`. -/
 private theorem ae_restrict_image_add_pow (hd : d ≠ 0) (hs : IsOpen s) :
     ∀ᵐ y ∂volume.restrict ((fun z ↦ x + z ^ d) '' s), ∃ z ∈ s, z ≠ 0 ∧ x + z ^ d = y := by
   have hx : ∀ᵐ y ∂(volume : Measure ℂ), y ≠ x := by
@@ -343,9 +354,10 @@ private theorem ae_restrict_image_add_pow (hd : d ≠ 0) (hs : IsOpen s) :
   refine ⟨z, hz, fun hz0 ↦ hyx ?_, hzy⟩
   simp only [← hzy, hz0, zero_pow hd, add_zero]
 
-/-- **The `Lᵖ` margin of a branch derivative.** Let `V (x + zᵈ) = u z` on an open set `s`, with
-`u` differentiable on `s` and `‖du‖ ≤ M` there, and let the image of `s` be bounded. Then
-`‖dV‖` is `Lʳ` on the image of `s` for every finite `r` with `r (1 - 1 / d) < 2`. -/
+/-- *The $`L^p` margin of a branch derivative.* Let $`V (x + z^d) = u z` on an open set {lean}`s`,
+with {lean}`u` differentiable on {lean}`s` and $`\|du\| \le M` there, and let the image of {lean}`s`
+be bounded. Then $`\|dV\|` is $`L^r` on the image of {lean}`s` for every finite {lean}`r` with
+$`r(1 - 1 / d) < 2`. -/
 theorem memLp_norm_fderiv_image_add_pow [CompleteSpace E] (hs : IsOpen s)
     (hu : ∀ z ∈ s, DifferentiableAt ℝ u z) (hV : ∀ z ∈ s, V (x + z ^ d) = u z) {M : ℝ}
     (hM : ∀ z ∈ s, ‖fderiv ℝ u z‖ ≤ M) (hb : IsBounded ((fun z ↦ x + z ^ d) '' s))
@@ -366,10 +378,11 @@ theorem memLp_norm_fderiv_image_add_pow [CompleteSpace E] (hs : IsOpen s)
   gcongr
   exact hM z hz
 
-/-- **Sharpness of the `Lᵖ` margin.** Let `V (x + zᵈ) = u z` on an open set `s`, with
-`c ≤ ‖du‖` on `s` for some `c > 0` (so `u` is differentiable on `s`), and let the image of `s`
-contain a disc about `x` up to a null set. If `‖dV‖` is `Lʳ` on the image of `s`, then
-`r (1 - 1 / d) < 2`; this is automatic for `r = 0` and `r = ∞`, where `r.toReal = 0`. -/
+/-- *Sharpness of the $`L^p` margin.* Let $`V (x + z^d) = u z` on an open set {lean}`s`, with
+$`c \le \|du\|` on {lean}`s` for some $`c > 0` (so {lean}`u` is differentiable on {lean}`s`), and
+let the image of {lean}`s` contain a disc about {lean}`x` up to a null set. If $`\|dV\|` is $`L^r`
+on the image of {lean}`s`, then $`r(1 - 1 / d) < 2`; this is automatic for $`r = 0` and
+$`r = \infty`, where {lean}`r.toReal = 0`. -/
 theorem toReal_mul_one_sub_inv_lt_two_of_memLp_norm_fderiv_image_add_pow (hs : IsOpen s)
     (hV : ∀ z ∈ s, V (x + z ^ d) = u z) {c : ℝ}
     (hc : 0 < c) (hcu : ∀ z ∈ s, c ≤ ‖fderiv ℝ u z‖) {ρ : ℝ} (hρ : 0 < ρ)
@@ -409,10 +422,11 @@ theorem toReal_mul_one_sub_inv_lt_two_of_memLp_norm_fderiv_image_add_pow (hs : I
   push_cast at hball'
   linarith
 
-/-- **The `Lᵖ` margin of a branch derivative, both directions.** Let `V (x + zᵈ) = u z` on an open
-set `s`, with `c ≤ ‖du‖ ≤ M` on `s` for some `c > 0` (so `u` is differentiable on `s`), and let
-the image of `s` be bounded and contain a disc about `x` up to a null set. Then for a finite `r`,
-`‖dV‖` is `Lʳ` on the image of `s` exactly when `r (1 - 1 / d) < 2`. -/
+/-- *The $`L^p` margin of a branch derivative, both directions.* Let $`V (x + z^d) = u z` on an open
+set {lean}`s`, with $`c \le \|du\| \le M` on {lean}`s` for some $`c > 0` (so {lean}`u` is
+differentiable on {lean}`s`), and let the image of {lean}`s` be bounded and contain a disc about
+{lean}`x` up to a null set. Then for a finite {lean}`r`, $`\|dV\|` is $`L^r` on the image of
+{lean}`s` exactly when $`r(1 - 1 / d) < 2`. -/
 theorem memLp_norm_fderiv_image_add_pow_iff [CompleteSpace E] (hs : IsOpen s)
     (hV : ∀ z ∈ s, V (x + z ^ d) = u z) {c M : ℝ}
     (hc : 0 < c) (hcu : ∀ z ∈ s, c ≤ ‖fderiv ℝ u z‖) (hM : ∀ z ∈ s, ‖fderiv ℝ u z‖ ≤ M)
@@ -425,10 +439,11 @@ theorem memLp_norm_fderiv_image_add_pow_iff [CompleteSpace E] (hs : IsOpen s)
       (fun z hz ↦ differentiableAt_of_fderiv_ne_zero (norm_pos_iff.1 (hc.trans_le (hcu z hz))))
       hV hM hb hr⟩
 
-/-- **Branch derivatives lie in `L^{p_m}`.** Let `V (x + zᵈ) = u z` on an open set `s`, with `u`
-differentiable on `s` and `‖du‖ ≤ M` there, and let the image of `s` be bounded. Then for every
-`m ≥ d`, `‖dV‖` is `L^{p_m}` on the image of `s` for the exponent `p_m = 2 + 2 / m` of `m` sheets,
-by the margin `p_m (1 - 1 / d) ≤ p_m (1 - 1 / m) = 2 - 2 / m² < 2`. -/
+/-- *Branch derivatives lie in $`L^{p_m}`.* Let $`V (x + z^d) = u z` on an open set {lean}`s`, with
+{lean}`u` differentiable on {lean}`s` and $`\|du\| \le M` there, and let the image of {lean}`s` be
+bounded. Then for every $`m \ge d`, $`\|dV\|` is $`L^{p_m}` on the image of {lean}`s` for the
+exponent $`p_m = 2 + 2 / m` of {lean}`m` sheets, by the margin
+$`p_m (1 - 1 / d) \le p_m (1 - 1 / m) = 2 - 2 / m^2 < 2`. -/
 theorem memLp_norm_fderiv_image_add_pow_two_add_two_div [CompleteSpace E] {m : ℕ} (hdm : d ≤ m)
     (hs : IsOpen s) (hu : ∀ z ∈ s, DifferentiableAt ℝ u z) (hV : ∀ z ∈ s, V (x + z ^ d) = u z)
     {M : ℝ} (hM : ∀ z ∈ s, ‖fderiv ℝ u z‖ ≤ M) (hb : IsBounded ((fun z ↦ x + z ^ d) '' s)) :
@@ -442,10 +457,11 @@ theorem memLp_norm_fderiv_image_add_pow_two_add_two_div [CompleteSpace E] {m : �
   exact two_add_two_div_mul_one_sub_inv_lt_two (Nat.cast_pos.2 (Nat.pos_of_ne_zero hd))
     (Nat.cast_le.2 hdm)
 
-/-- **The `Lʳ` margin on a disc about the branch point.** Let `0 ≤ ρ < ρ'` and let
-`V (x + zᵈ) = u z` on the disc `B(0, ρ')`, for a map `u` of class `C¹` there. Then `dV` is `Lʳ` on
-the disc `B(x, ρᵈ)` for every finite `r` with `r (1 - 1 / d) < 2`: the derivative of `u` is bounded
-on the closed disc of radius `ρ` about `0`, inside its domain. -/
+/-- *The $`L^r` margin on a disc about the branch point.* Let $`0 \le \rho < \rho'` and let
+$`V (x + z^d) = u z` on the disc $`B(0, \rho')`, for a map {lean}`u` of class $`C^1` there. Then
+$`dV` is $`L^r` on the disc $`B(x, \rho^d)` for every finite {lean}`r` with $`r(1 - 1 / d) < 2`: the
+derivative of {lean}`u` is bounded on the closed disc of radius {lean}`ρ` about $`0`, inside its
+domain. -/
 theorem memLp_fderiv_ball_of_forall_add_pow_eq [CompleteSpace E] [SecondCountableTopology E]
     (hd : d ≠ 0) {ρ ρ' : ℝ} (hρ : 0 ≤ ρ) (hρρ' : ρ < ρ') (hu : ContDiffOn ℝ 1 u (ball 0 ρ'))
     (hV : ∀ z ∈ ball 0 ρ', V (x + z ^ d) = u z) {r : ℝ≥0∞} (hr : r ≠ ∞)

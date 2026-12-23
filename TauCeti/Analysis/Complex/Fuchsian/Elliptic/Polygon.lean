@@ -12,6 +12,8 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Ellipt
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Vertex.Orbit
 public import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
 
+set_option doc.verso true
+
 /-!
 # Elliptic orbits extracted from a fundamental polygon
 
@@ -30,8 +32,8 @@ Thus a positive meridian lifts to that cycle transformation, with no inversion.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Chapter 9.
-* Svetlana Katok, *Fuchsian Groups*, Chapters 3–4.
+* Alan Beardon, _The Geometry of Discrete Groups_, Chapter 9.
+* Svetlana Katok, _Fuchsian Groups_, Chapters 3–4.
 -/
 
 public section

@@ -11,49 +11,55 @@ public import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Order.Field.GeomSum
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.FejerSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power sums with a dominant term
 
-Let `y_1, …, y_N` be complex numbers, `N ≤ L`, one of which has modulus at least `1/(1 + x)`.
-If the real parts of their power sums are small for every exponent,
-`re ∑ y_i ^ j ≤ j δ + L r ^ j` for `j ≥ 1` with `(1 + x) r ≤ ρ₀ < 1`, then `x` cannot be small:
-`x ≥ log (1/(C L δ))/(C L)` with `C = 144 (1 + ρ₀)/(1 - ρ₀)`. This one-sided power-sum
-inequality, which tolerates the error `L r ^ j` at every `j`, is the power-sum input of the
-Deuring–Heilbronn repulsion of the zeros of Dirichlet `L`-functions.
+Let $`y_1, \ldots, y_N` be complex numbers, $`N \le L`, one of which has modulus at least
+$`1/(1 + x)`. If the real parts of their power sums are small for every exponent,
+$`\operatorname{re} \sum_i y_i^j \le j \delta + L r^j` for $`j \ge 1` with
+$`(1 + x) r \le \rho_0 < 1`, then $`x` cannot be small: $`x \ge \log (1/(C L \delta))/(C L)` with
+$`C = 144 (1 + \rho_0)/(1 - \rho_0)`. This one-sided power-sum inequality, which tolerates the error
+$`L r^j` at every $`j`, is the power-sum input of the Deuring–Heilbronn repulsion of the zeros of
+Dirichlet $`L`-functions.
 
 The proof averages the hypothesis against the Fejér weights
-`c_j = (1 - j/(J+1)) (1 + cos jθ)`, `1 ≤ j ≤ J`, where `θ` is the argument of a point of largest
-modulus. By the bounds of `TauCeti.Analysis.SpecialFunctions.Trigonometric.FejerSum`, the
-weighted sum `∑_j c_j re (w ^ j)` is at least `-1` on the closed unit disc
-(`Complex.neg_one_le_sum_one_sub_div_mul_one_add_cos_mul_re_pow`) and at least `J/4 - 3/4` at
-`w = e^{iθ}` (`Real.div_four_sub_le_sum_one_sub_div_mul_one_add_cos_mul_cos`). Applied to the
-points rescaled by the largest modulus, these bounds are compared with the hypothesis for
-`J = ⌈8 L (1 + ρ₀)/(1 - ρ₀)⌉`.
+$`c_j = (1 - j/(J+1)) (1 + \cos j\theta)`, $`1 \le j \le J`, where $`\theta` is the argument of a
+point of largest modulus. By the bounds of
+{module}`TauCeti.Analysis.SpecialFunctions.Trigonometric.FejerSum`, the weighted sum
+$`\sum_j c_j re (w^j)` is at least $`-1` on the closed unit disc
+({name}`Complex.neg_one_le_sum_one_sub_div_mul_one_add_cos_mul_re_pow`) and at least $`J/4 - 3/4` at
+$`w = e^{i\theta}` ({name}`Real.div_four_sub_le_sum_one_sub_div_mul_one_add_cos_mul_cos`). Applied
+to the points rescaled by the largest modulus, these bounds are compared with the hypothesis for
+$`J = \lceil8 L (1 + \rho_0)/(1 - \rho_0)\rceil`.
 
-Multisets represent the points with repetitions, as for the zeros of an analytic function
-counted with multiplicity (`AnalyticOnNhd.zeroMultiset` in
-`TauCeti.Analysis.Analytic.ZeroCount`). The bound `L` is real, as in the application,
-where it is a multiple of `log (q (|γ| + 2))`.
+Multisets represent the points with repetitions, as for the zeros of an analytic function counted
+with multiplicity
+({name (scope := "TauCeti.Analysis.Analytic.ZeroCount")}`AnalyticOnNhd.zeroMultiset` in
+{module -checked}`TauCeti.Analysis.Analytic.ZeroCount`). The bound $`L` is real, as in the
+application, where it is a multiple of $`\log (q (|\gamma| + 2))`.
 
 ## Main results
 
-* `Complex.sum_map_sum_mul_re_pow`: summing a weighted sum of real parts of powers over a
+* {forward}`Complex.sum_map_sum_mul_re_pow`: summing a weighted sum of real parts of powers over a
   rescaled multiset gives the weighted sum of the real parts of its power sums.
-* `Complex.one_le_mul_exp_of_re_sum_pow_le`: power sums with a dominant term, in the form
-  `1 ≤ 144 K L δ exp (9 K L x)` with `K = (1 + ρ₀)/(1 - ρ₀)`.
-* `Complex.log_one_div_div_le_of_re_sum_pow_le`: power sums with a dominant term, solved for
-  `x`.
-* `Complex.log_one_div_div_le_of_re_sum_pow_le_of_le_half`: the form with `r = 1/2`,
-  `x ≤ 1/2` and the constant `2016`.
+* {forward}`Complex.one_le_mul_exp_of_re_sum_pow_le`: power sums with a dominant term, in the form
+  $`1 \le 144 K L \delta \exp (9 K L x)` with $`K = (1 + \rho_0)/(1 - \rho_0)`.
+* {forward}`Complex.log_one_div_div_le_of_re_sum_pow_le`: power sums with a dominant term, solved
+  for $`x`.
+* {forward}`Complex.log_one_div_div_le_of_re_sum_pow_le_of_le_half`: the form with $`r = 1/2`,
+  $`x \le 1/2` and the constant $`2016`.
 
 ## References
 
-* L. Alpöge's Lean formalization of the Riemann hypothesis for Dirichlet `L`-functions,
-  <https://github.com/leanprover-community/riemann-hypothesis>, is the source of the form with
-  `r = 1/2` (there with the constant `2080`) and of the route through the Fejér weights; it
+* L. Alpöge's Lean formalization of the Riemann hypothesis for Dirichlet $`L`-functions,
+  {url}`https://github.com/leanprover-community/riemann-hypothesis`, is the source of the form with
+  $`r = 1/2` (there with the constant $`2080`) and of the route through the Fejér weights; it
   derives the Deuring–Heilbronn repulsion from them.
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, AMS Colloquium Publications 53 (2004),
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, AMS Colloquium Publications 53 (2004),
   Chapter 18 (the Deuring–Heilbronn phenomenon).
 -/
 
@@ -63,8 +69,8 @@ open Finset Complex
 
 namespace Complex
 
-/-- Summing `∑_{j ∈ S} c_j re ((t y) ^ j)` over the points `y` of a multiset `s`, for a real
-scale `t`, gives `∑_{j ∈ S} c_j t ^ j re (∑_{y ∈ s} y ^ j)`. -/
+/-- Summing $`\sum_{j \in S} c_j re ((t y)^j)` over the points $`y` of a multiset {lean}`s`, for a
+real scale {lean}`t`, gives $`\sum_{j \in S} c_j t^j re (\sum_{y \in s} y^j)`. -/
 theorem sum_map_sum_mul_re_pow (s : Multiset ℂ) (S : Finset ℕ) (c : ℕ → ℝ) (t : ℝ) :
     (s.map fun y ↦ ∑ j ∈ S, c j * (((t : ℂ) * y) ^ j).re).sum =
       ∑ j ∈ S, c j * t ^ j * ((s.map (· ^ j)).sum).re := by
@@ -77,19 +83,19 @@ theorem sum_map_sum_mul_re_pow (s : Multiset ℂ) (S : Finset ℕ) (c : ℕ → 
     rw [mul_pow, ← ofReal_pow, re_ofReal_mul, add_re]
     ring
 
-/-- A multiset with a point and at most `L` elements has `1 ≤ L`. -/
+/-- A multiset with a point and at most {lean}`L` elements has $`1 \le L`. -/
 private theorem one_le_of_card_le {s : Multiset ℂ} {L : ℝ} {y : ℂ} (hy : y ∈ s)
     (hs : (Multiset.card s : ℝ) ≤ L) : 1 ≤ L :=
   le_trans (by exact_mod_cast Multiset.card_pos_iff_exists_mem.2 ⟨y, hy⟩) hs
 
-/-- `(1 + x) r ≤ ρ₀` with `0 ≤ x` and `0 ≤ r` forces `0 ≤ ρ₀`. -/
+/-- $`(1 + x) r \le \rho_0` with $`0 \le x` and $`0 \le r` forces $`0 \le \rho_0`. -/
 private theorem nonneg_of_one_add_mul_le {r ρ₀ x : ℝ} (hx : 0 ≤ x) (hr : 0 ≤ r)
     (hxr : (1 + x) * r ≤ ρ₀) : 0 ≤ ρ₀ :=
   (mul_nonneg (by linarith) hr).trans hxr
 
 /-- The lower bound of the Fejér-weighted power sums: rescaled by the largest
-modulus `‖y₁‖`, the dominant point contributes at least `J/4 - 3/4` and every other point at
-least `-1`. -/
+modulus $`\|y_1\|`, the dominant point contributes at least $`J/4 - 3/4` and every other point at
+least $`-1`. -/
 private theorem le_sum_map_sum_fejer_cos_mul_re_pow (s : Multiset ℂ) (J : ℕ) {y₁ : ℂ}
     (hy₁ : y₁ ∈ s) (hmax : ∀ y ∈ s, ‖y‖ ≤ ‖y₁‖) (hR : 0 < ‖y₁‖) :
     (J : ℝ) / 4 - 3 / 4 - (Multiset.card s - 1) ≤
@@ -135,9 +141,9 @@ private theorem fejer_term_le {c t p r ρ₀ x L δ : ℝ} {j J : ℕ} (hj : j �
     _ ≤ 2 * (J * δ * (1 + x) ^ J) + 2 * (L * ρ₀ ^ j) := by
         rw [mul_add]; gcongr
 
-/-- The upper bound of the Fejér-weighted power sums: with weights in `[0, 2]` and the rescaling
-factor at most `1 + x`, the hypothesis on the power sums bounds the weighted sum by
-`2 J² δ (1 + x)^J + 2 L ρ₀/(1 - ρ₀)`. -/
+/-- The upper bound of the Fejér-weighted power sums: with weights in $`[0, 2]` and the rescaling
+factor at most $`1 + x`, the hypothesis on the power sums bounds the weighted sum by
+$`2 J^2 \delta (1 + x)^J + 2 L \rho_0/(1 - \rho_0)`. -/
 private theorem sum_fejer_mul_re_sum_pow_le (s : Multiset ℂ) (c : ℕ → ℝ) (J : ℕ)
     {t r ρ₀ x L δ : ℝ}
     (hc₀ : ∀ j ∈ Icc 1 J, 0 ≤ c j) (hc : ∀ j ∈ Icc 1 J, c j ≤ 2) (ht₀ : 0 ≤ t) (ht : t ≤ 1 + x)
@@ -159,8 +165,8 @@ private theorem sum_fejer_mul_re_sum_pow_le (s : Multiset ℂ) (c : ℕ → ℝ)
         ring
     _ ≤ 2 * J ^ 2 * δ * (1 + x) ^ J + 2 * L * (ρ₀ / (1 - ρ₀)) := by gcongr
 
-/-- The final bookkeeping: if `J/4 - 3/4 - (N - 1) ≤ 2 J² δ (1 + x)^J + L (K - 1)` with
-`N ≤ L` and `8 K L ≤ J ≤ 9 K L`, then `1 ≤ 144 K L δ exp (9 K L x)`. -/
+/-- The final bookkeeping: if $`J/4 - 3/4 - (N - 1) \le 2 J^2 \delta (1 + x)^J + L (K - 1)` with
+$`N \le L` and $`8 K L \le J \le 9 K L`, then $`1 \le 144 K L \delta \exp (9 K L x)`. -/
 private theorem one_le_mul_exp_of_le {J : ℕ} {K L N δ x : ℝ} (hJ₁ : 8 * K * L ≤ J)
     (hJ₂ : (J : ℝ) ≤ 9 * K * L) (hx : 0 ≤ x) (hN : N ≤ L)
     (h : (J : ℝ) / 4 - 3 / 4 - (N - 1) ≤ 2 * J ^ 2 * δ * (1 + x) ^ J + L * (K - 1)) :
@@ -188,14 +194,15 @@ private theorem one_le_mul_exp_of_le {J : ℕ} {K L N δ x : ℝ} (hJ₁ : 8 * K
         exact mul_nonneg (by linarith) hδ
     _ = 144 * K * L * δ * Real.exp (9 * K * L * x) := by ring
 
-/-- **Power sums with a dominant term, exponential form.** Let `0 ≤ r`, `0 ≤ x` and `ρ₀ < 1`
-with `(1 + x) r ≤ ρ₀`, and put `K = (1 + ρ₀)/(1 - ρ₀)`. Let `s` be a multiset of complex numbers
-with at most `L` elements, one of modulus at least `1/(1 + x)`. If
-`re ∑_{y ∈ s} y ^ j ≤ j δ + L r ^ j` for every `j ≥ 1`, then `1 ≤ 144 K L δ exp (9 K L x)`.
+/-- *Power sums with a dominant term, exponential form.* Let $`0 \le r`, $`0 \le x` and
+$`\rho_0 < 1` with $`(1 + x) r \le \rho_0`, and put $`K = (1 + \rho_0)/(1 - \rho_0)`. Let {lean}`s`
+be a multiset of complex numbers with at most {lean}`L` elements, one of modulus at least
+$`1/(1 + x)`. If $`re \sum_{y \in s} y^j \le j \delta + L r^j` for every $`j \ge 1`, then
+$`1 \le 144 K L \delta \exp (9 K L x)`.
 
-With `C = 144 K` and `δ > 0` this reads `x ≥ 16 log (1/(C L δ))/(C L)`, the bound of
-`log_one_div_div_le_of_re_sum_pow_le` with `16 log (1/(C L δ))` in place of `log (1/(C L δ))`.
-The hypotheses force `δ > 0` and `L ≥ 1`. -/
+With $`C = 144 K` and $`\delta > 0` this reads $`x \ge 16 \log (1/(C L \delta))/(C L)`, the bound of
+{forward}`log_one_div_div_le_of_re_sum_pow_le` with $`16 \log (1/(C L \delta))` in place of
+$`\log (1/(C L \delta))`. The hypotheses force $`\delta > 0` and $`L \ge 1`. -/
 theorem one_le_mul_exp_of_re_sum_pow_le {s : Multiset ℂ} {r ρ₀ x L δ : ℝ} (hr : 0 ≤ r)
     (hx : 0 ≤ x) (hxr : (1 + x) * r ≤ ρ₀) (hρ₀ : ρ₀ < 1) (hs : (Multiset.card s : ℝ) ≤ L)
     (hmax : ∃ y ∈ s, (1 + x)⁻¹ ≤ ‖y‖)
@@ -233,15 +240,16 @@ theorem one_le_mul_exp_of_re_sum_pow_le {s : Multiset ℂ} {r ρ₀ x L δ : ℝ
     linarith
   · rwa [max_eq_left hδ] at key
 
-/-- **Power sums with a dominant term.** Let `0 ≤ r`, `0 ≤ x` and `ρ₀ < 1` with
-`(1 + x) r ≤ ρ₀`, and put `C = 144 (1 + ρ₀)/(1 - ρ₀)`. Let `s` be a multiset of complex numbers
-with at most `L` elements, one of modulus at least `1/(1 + x)`. If
-`re ∑_{y ∈ s} y ^ j ≤ j δ + L r ^ j` for every `j ≥ 1`, then `x ≥ log (1/(C L δ))/(C L)`.
+/-- *Power sums with a dominant term.* Let $`0 \le r`, $`0 \le x` and $`\rho_0 < 1` with
+$`(1 + x) r \le \rho_0`, and put $`C = 144 (1 + \rho_0)/(1 - \rho_0)`. Let {lean}`s` be a multiset
+of complex numbers with at most {lean}`L` elements, one of modulus at least $`1/(1 + x)`. If
+$`re \sum_{y \in s} y^j \le j \delta + L r^j` for every $`j \ge 1`, then
+$`x \ge \log (1/(C L \delta))/(C L)`.
 
-For `0 ≤ x ≤ x₀` and `(1 + x₀) r < 1` one may take `ρ₀ = (1 + x₀) r`. No hypothesis `L ≥ 1` or
-`δ > 0` is needed: the first follows from `s ≠ 0`, and for `δ ≤ 0` the hypotheses are
-contradictory. The exponential form `one_le_mul_exp_of_re_sum_pow_le` gives the same bound with
-`16 log (1/(C L δ))` in place of `log (1/(C L δ))`. -/
+For $`0 \le x \le x_0` and $`(1 + x_0) r < 1` one may take $`\rho_0 = (1 + x_0) r`. No hypothesis
+$`L \ge 1` or $`\delta > 0` is needed: the first follows from $`s \ne 0`, and for $`\delta \le 0`
+the hypotheses are contradictory. The exponential form {name}`one_le_mul_exp_of_re_sum_pow_le` gives
+the same bound with $`16 \log (1/(C L \delta))` in place of $`\log (1/(C L \delta))`. -/
 theorem log_one_div_div_le_of_re_sum_pow_le {s : Multiset ℂ} {r ρ₀ x L δ : ℝ} (hr : 0 ≤ r)
     (hx : 0 ≤ x) (hxr : (1 + x) * r ≤ ρ₀) (hρ₀ : ρ₀ < 1) (hs : (Multiset.card s : ℝ) ≤ L)
     (hmax : ∃ y ∈ s, (1 + x)⁻¹ ≤ ‖y‖)
@@ -265,11 +273,11 @@ theorem log_one_div_div_le_of_re_sum_pow_le {s : Multiset ℂ} {r ρ₀ x L δ :
     Real.log_inv]
   linarith
 
-/-- **Power sums with a dominant term, the case `r = 1/2`.** Let
-`0 ≤ x ≤ 1/2` and let `s` be a multiset of complex numbers with at most `L` elements, one of
-modulus at least `1/(1 + x)`. If `re ∑_{y ∈ s} y ^ j ≤ 2 j δ + L 2^(-j)` for every `j ≥ 1`, then
-`x ≥ log (1/(2016 L δ))/(2016 L)`. This is `log_one_div_div_le_of_re_sum_pow_le` at `r = 1/2`,
-`ρ₀ = 3/4` (where `C = 1008`) with `2 δ` in place of `δ`. -/
+/-- *Power sums with a dominant term, the case $`r = 1/2`.* Let $`0 \le x \le 1/2` and let {lean}`s`
+be a multiset of complex numbers with at most {lean}`L` elements, one of modulus at least
+$`1/(1 + x)`. If $`re \sum_{y \in s} y^j \le 2 j \delta + L 2^{-j}` for every $`j \ge 1`, then
+$`x \ge \log (1/(2016 L \delta))/(2016 L)`. This is {name}`log_one_div_div_le_of_re_sum_pow_le` at
+$`r = 1/2`, $`\rho_0 = 3/4` (where $`C = 1008`) with $`2 \delta` in place of {lean}`δ`. -/
 theorem log_one_div_div_le_of_re_sum_pow_le_of_le_half {s : Multiset ℂ} {x L δ : ℝ}
     (hx : 0 ≤ x) (hx₂ : x ≤ 1 / 2) (hs : (Multiset.card s : ℝ) ≤ L)
     (hmax : ∃ y ∈ s, (1 + x)⁻¹ ≤ ‖y‖)

@@ -18,52 +18,59 @@ import Mathlib.Analysis.Normed.Group.FunctionSeries
 import TauCeti.Analysis.Calculus.Deriv.Slope
 import TauCeti.Analysis.Calculus.IteratedDeriv.Basic
 import TauCeti.Analysis.Calculus.IteratedDeriv.Leibniz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated derivatives of holomorphic functions and series of one complex variable
 
 This file records that every iterated derivative of a complex differentiable function
-`g : ℂ → E` is again complex differentiable (`Differentiable.iteratedDeriv`), the iterated form of
-Mathlib's `Differentiable.deriv`. For `f : ℂ → ℂ` holomorphic on an open set, the iterated
-derivatives of the real function `x ↦ Re f(x)` on the real line are the real parts of the complex
-ones (`DifferentiableOn.iteratedDeriv_re_comp_ofReal`, and
-`Differentiable.iteratedDeriv_re_comp_ofReal` for entire `f`). If the `(e + 1)`-th derivative
-of an entire function `h` vanishes, so does the `e`-th derivative of `dslope h ζ`
-(`Differentiable.iteratedDeriv_dslope_eq_zero`): dividing a polynomial by a linear factor lowers
-its degree. It also computes the norms of the real iterated derivatives of the powers `z ^ m`
-(`TauCeti.Complex.norm_iteratedFDeriv_pow`).
+$`g : \mathbb{C} \to E` is again complex differentiable ({forward}`Differentiable.iteratedDeriv`),
+the iterated form of Mathlib's {name}`Differentiable.deriv`. For $`f : \mathbb{C} \to \mathbb{C}`
+holomorphic on an open set, the iterated derivatives of the real function
+$`x \mapsto \operatorname{Re} f(x)` on the real line are the real parts of the complex ones
+({forward}`DifferentiableOn.iteratedDeriv_re_comp_ofReal`, and
+{forward}`Differentiable.iteratedDeriv_re_comp_ofReal` for entire $`f`). If the $`(e + 1)`-th
+derivative of an entire function $`h` vanishes, so does the $`e`-th derivative of
+$`\operatorname{dslope}(h, \zeta)` ({forward}`Differentiable.iteratedDeriv_dslope_eq_zero`):
+dividing a polynomial by a linear factor lowers its degree. It also computes the norms of the real
+iterated derivatives of the powers $`z^m` ({forward}`TauCeti.Complex.norm_iteratedFDeriv_pow`).
 
-On an open set `U`, the iterated derivatives over any field below `ℂ`, such as `ℝ`, of a map
-holomorphic on `U` are the restrictions of scalars of its complex iterated derivatives
-(`DifferentiableOn.iteratedFDeriv_eq_restrictScalars`). Moreover, a function holomorphic on an
-open subset `U ⊆ ℂ` that agrees with `(g · : ℂ)` on a real subset restricts to a `C^n` real
-function `g` whose real iterated derivatives coerce to its complex iterated derivatives
-(`DifferentiableOn.contDiffOn_ofReal`, `DifferentiableOn.iteratedDeriv_comp_ofReal`,
-`DifferentiableOn.iteratedDeriv_ofReal`). At a real point where `F` is analytic, the restriction
-`x ↦ F x` has first and second derivatives `F′`, `F′′`
-(`AnalyticAt.hasDerivAt_and_hasDerivAt_deriv_comp_ofReal`). For any real function `g`, the iterated
-derivatives within a set of `t ↦ (g t : ℂ)` are the coercions of those of `g`
-(`TauCeti.iteratedDerivWithin_ofReal_comp`). Weierstrass's theorem upgrades locally
-uniform convergence of holomorphic maps on `U` to locally uniform convergence of all iterated
-derivatives (`TendstoLocallyUniformlyOn.iteratedDeriv`), and hence of all real iterated derivatives
-(`TendstoLocallyUniformlyOn.iteratedFDeriv`). It also records the resulting Weierstrass M-test
-formulas for differentiating holomorphic series (`Complex.hasDerivAt_tsum_of_summable_norm`,
-`Complex.hasSum_iteratedDeriv_of_summable_norm`).
+On an open set $`U`, the iterated derivatives over any field below $`\mathbb{C}`, such as
+$`\mathbb{R}`, of a map holomorphic on $`U` are the restrictions of scalars of its complex iterated
+derivatives ({forward}`DifferentiableOn.iteratedFDeriv_eq_restrictScalars`). Moreover, a function
+holomorphic on an open subset $`U \subseteq \mathbb{C}` that agrees with $`(g \cdot : \mathbb{C})`
+on a real subset restricts to a $`C^n` real function $`g` whose real iterated derivatives coerce to
+its complex iterated derivatives ({forward}`DifferentiableOn.contDiffOn_ofReal`,
+{forward}`DifferentiableOn.iteratedDeriv_comp_ofReal`,
+{forward}`DifferentiableOn.iteratedDeriv_ofReal`). At a real point where $`F` is analytic, the
+restriction $`x \mapsto F x` has first and second derivatives $`F'`, $`F''`
+({forward}`AnalyticAt.hasDerivAt_and_hasDerivAt_deriv_comp_ofReal`). For any real function $`g`, the
+iterated derivatives within a set of $`t \mapsto (g t : \mathbb{C})` are the coercions of those of
+$`g` ({forward}`TauCeti.iteratedDerivWithin_ofReal_comp`). Weierstrass's theorem upgrades locally
+uniform convergence of holomorphic maps on $`U` to locally uniform convergence of all iterated
+derivatives ({forward}`TendstoLocallyUniformlyOn.iteratedDeriv`), and hence of all real iterated
+derivatives ({forward}`TendstoLocallyUniformlyOn.iteratedFDeriv`). It also records the resulting
+Weierstrass M-test formulas for differentiating holomorphic series
+({forward}`Complex.hasDerivAt_tsum_of_summable_norm`,
+{forward}`Complex.hasSum_iteratedDeriv_of_summable_norm`).
 
-An entire solution of `z w'' + b w' + c z w = 0` vanishing at `0` vanishes identically when `b` is
-not a nonpositive integer (`Complex.eq_zero_of_hasDerivAt_of_mul_add_mul_add_mul`): differentiating
-the equation `n` times and setting `z = 0` gives `(b + n) w⁽ⁿ⁺¹⁾(0) + c n w⁽ⁿ⁻¹⁾(0) = 0`, so every
-Taylor coefficient of `w` at `0` vanishes.
+An entire solution of $`z w'' + b w' + c z w = 0` vanishing at $`0` vanishes identically when $`b`
+is not a nonpositive integer ({forward}`Complex.eq_zero_of_hasDerivAt_of_mul_add_mul_add_mul`):
+differentiating the equation $`n` times and setting $`z = 0` gives
+$`(b + n) w^{(n+1)}(0) + c n w^{(n-1)}(0) = 0`, so every Taylor coefficient of $`w` at $`0`
+vanishes.
 
-For a family `f t` of maps holomorphic on `U`, depending on a real variable `t` with derivative
-`f' t` in `t`, Weierstrass's theorem applied to the difference quotients
-`(t - x)⁻¹ (f t - f x)`, which are holomorphic on `U` (`TauCeti.eventually_differentiableOn_slope`),
-shows that `f' x` is again holomorphic on `U` and that the complex derivatives of `f t` are
-differentiable in `t` at `x`, with derivatives those of `f' x`, provided `f' t` converges to `f' x`
-uniformly on `U`
-(`TauCeti.differentiableOn_of_hasDerivAt_of_tendstoUniformlyOn`,
-`TauCeti.hasDerivAt_iteratedDeriv_of_tendstoUniformlyOn`). No joint regularity in `t` and the
-complex variable is assumed.
+For a family $`f(t)` of maps holomorphic on $`U`, depending on a real variable $`t` with derivative
+$`f'(t)` in $`t`, Weierstrass's theorem applied to the difference quotients
+$`(t - x)^{-1} (f t - f x)`, which are holomorphic on $`U`
+({forward}`TauCeti.eventually_differentiableOn_slope`), shows that $`f'(x)` is again holomorphic on
+$`U` and that the complex derivatives of $`f(t)` are differentiable in $`t` at $`x`, with
+derivatives those of $`f'(x)`, provided $`f'(t)` converges to $`f'(x)` uniformly on $`U`
+({forward}`TauCeti.differentiableOn_of_hasDerivAt_of_tendstoUniformlyOn`,
+{forward}`TauCeti.hasDerivAt_iteratedDeriv_of_tendstoUniformlyOn`). No joint regularity in $`t` and
+the complex variable is assumed.
 -/
 
 public section
@@ -72,15 +79,16 @@ open scoped ContDiff Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
 
-/-- An iterated derivative of a complex differentiable function `g : ℂ → E` is complex
-differentiable. This is the iterated form of `Differentiable.deriv`. -/
+/-- An iterated derivative of a complex differentiable function $`g : \mathbb{C} \to E` is complex
+differentiable. This is the iterated form of {name}`Differentiable.deriv`. -/
 theorem Differentiable.iteratedDeriv {g : ℂ → E} (hg : Differentiable ℂ g) (k : ℕ) :
     Differentiable ℂ (iteratedDeriv k g) :=
   (hg.contDiff (n := ⊤)).differentiable_iteratedDeriv k (by simp)
 
-/-- **Iterated derivatives on the real line.** For `f : ℂ → ℂ` holomorphic on an open set `U`
-and a real `x` with `(x : ℂ) ∈ U`, the `k`-th derivative at `x` of the real function
-`y ↦ Re f(y)` is the real part of the complex `k`-th derivative of `f` at `x`. -/
+/-- *Iterated derivatives on the real line.* For $`f : \mathbb{C} \to \mathbb{C}` holomorphic on an
+open set {lean}`U` and a real {lean}`x` with $`(x : \mathbb{C}) \in U`, the {lean}`k`-th derivative
+at {lean}`x` of the real function $`y \mapsto \operatorname{Re} f(y)` is the real part of the
+complex {lean}`k`-th derivative of {lean}`f` at {lean}`x`. -/
 theorem DifferentiableOn.iteratedDeriv_re_comp_ofReal {f : ℂ → ℂ} {U : Set ℂ}
     (hf : DifferentiableOn ℂ f U) (hU : IsOpen U) (k : ℕ) {x : ℝ} (hx : (x : ℂ) ∈ U) :
     _root_.iteratedDeriv k (fun y : ℝ => (f y).re) x = (_root_.iteratedDeriv k f x).re := by
@@ -96,18 +104,20 @@ theorem DifferentiableOn.iteratedDeriv_re_comp_ofReal {f : ℂ → ℂ} {U : Set
       exact (((hf.analyticOnNhd hU).iterated_deriv k) x hx).differentiableAt.hasDerivAt
     rw [iteratedDeriv_succ, heq.deriv_eq, hd.real_of_complex.deriv]
 
-/-- **Iterated derivatives on the real line.** For an entire function `f : ℂ → ℂ`, the `k`-th
-derivative of the real function `x ↦ Re f(x)` is the real part of the complex `k`-th derivative
-of `f` at `x`. -/
+/-- *Iterated derivatives on the real line.* For an entire function
+$`f : \mathbb{C} \to \mathbb{C}`, the {lean}`k`-th derivative of the real function
+$`x \mapsto \operatorname{Re} f(x)` is the real part of the complex {lean}`k`-th derivative of
+{lean}`f` at $`x`. -/
 theorem Differentiable.iteratedDeriv_re_comp_ofReal {f : ℂ → ℂ} (hf : Differentiable ℂ f)
     (k : ℕ) :
     _root_.iteratedDeriv k (fun x : ℝ => (f x).re) =
       fun x : ℝ => (_root_.iteratedDeriv k f x).re :=
   funext fun _ => hf.differentiableOn.iteratedDeriv_re_comp_ofReal isOpen_univ k trivial
 
-/-- **Dividing out a root lowers the degree.** If the `(e + 1)`-th derivative of an entire
-function `h : ℂ → E` vanishes, that is, if `h` is a polynomial of degree at most `e`, then the
-`e`-th derivative of `dslope h ζ` vanishes: `dslope h ζ` is a polynomial of degree less than `e`.
+/-- *Dividing out a root lowers the degree.* If the $`(e + 1)`-th derivative of an entire function
+$`h : \mathbb{C} \to E` vanishes, that is, if {lean}`h` is a polynomial of degree at most {lean}`e`,
+then the {lean}`e`-th derivative of {lean}`dslope h ζ` vanishes: {lean}`dslope h ζ` is a polynomial
+of degree less than {lean}`e`.
 -/
 theorem Differentiable.iteratedDeriv_dslope_eq_zero {h : ℂ → E} (hh : Differentiable ℂ h)
     {e : ℕ} (he : _root_.iteratedDeriv (e + 1) h = 0) (ζ : ℂ) :
@@ -128,9 +138,10 @@ theorem Differentiable.iteratedDeriv_dslope_eq_zero {h : ℂ → E} (hh : Differ
   rw [← Complex.taylorSeries_eq_of_entire (hD.iteratedDeriv e) ζ z]
   simp [TauCeti.iteratedDeriv_iteratedDeriv, hcoeff]
 
-/-- On an open set `U`, the `k`-th iterated derivative over a field `𝕜` below `ℂ` of a map
-holomorphic on `U` is the restriction of scalars of its complex `k`-th iterated derivative, which
-is the multilinear map `(v₁, …, v_k) ↦ v₁ ⋯ v_k • iteratedDeriv k f z`. -/
+/-- On an open set {lean}`U`, the {lean}`k`-th iterated derivative over a field {lean}`𝕜` below
+$`\mathbb{C}` of a map holomorphic on {lean}`U` is the restriction of scalars of its complex
+{lean}`k`-th iterated derivative, which is the multilinear map
+$`(v_1, \ldots, v_k) \mapsto v_1 \cdots v_k \cdot d` with $`d =` {lean}`iteratedDeriv k f z`. -/
 theorem DifferentiableOn.iteratedFDeriv_eq_restrictScalars (𝕜 : Type*)
     [NontriviallyNormedField 𝕜] [NormedAlgebra 𝕜 ℂ] [NormedSpace 𝕜 E] [IsScalarTower 𝕜 ℂ E]
     {f : ℂ → E} {U : Set ℂ} (hf : DifferentiableOn ℂ f U) (hU : IsOpen U) (k : ℕ) {z : ℂ}
@@ -142,9 +153,9 @@ theorem DifferentiableOn.iteratedFDeriv_eq_restrictScalars (𝕜 : Type*)
     iteratedFDeriv_eq_equiv_comp]
   rfl
 
-/-- **Weierstrass's theorem for iterated derivatives.** If holomorphic maps `F n` converge to `f`
-locally uniformly on an open set `U ⊆ ℂ`, then so do their iterated derivatives. This is the
-iterated form of Mathlib's `TendstoLocallyUniformlyOn.deriv`. -/
+/-- *Weierstrass's theorem for iterated derivatives.* If holomorphic maps $`F(n)` converge to
+{lean}`f` locally uniformly on an open set $`U \subseteq \mathbb{C}`, then so do their iterated
+derivatives. This is the iterated form of Mathlib's {name}`TendstoLocallyUniformlyOn.deriv`. -/
 theorem TendstoLocallyUniformlyOn.iteratedDeriv {ι : Type*} {l : Filter ι} {F : ι → ℂ → E}
     {f : ℂ → E} {U : Set ℂ} (hf : TendstoLocallyUniformlyOn F f l U)
     (hF : ∀ᶠ n in l, DifferentiableOn ℂ (F n) U) (hU : IsOpen U) (k : ℕ) :
@@ -155,9 +166,10 @@ theorem TendstoLocallyUniformlyOn.iteratedDeriv {ι : Type*} {l : Filter ι} {F 
     simp only [iteratedDeriv_succ']
     exact ih (hf.deriv hF hU) (hF.mono fun n hn => hn.deriv hU)
 
-/-- **Weierstrass's theorem for real iterated derivatives.** If holomorphic maps `F n` converge
-to `f` locally uniformly on an open set `U ⊆ ℂ`, then so do their iterated derivatives over any
-field `𝕜` below `ℂ`; for `𝕜 = ℝ`, the convergence is `C^∞` on compact subsets of `U`. -/
+/-- *Weierstrass's theorem for real iterated derivatives.* If holomorphic maps $`F(n)` converge to
+{lean}`f` locally uniformly on an open set $`U \subseteq \mathbb{C}`, then so do their iterated
+derivatives over any field {lean}`𝕜` below $`\mathbb{C}`; for $`\mathbb{k} = \mathbb{R}`, the
+convergence is $`C^{\infty}` on compact subsets of {lean}`U`. -/
 theorem TendstoLocallyUniformlyOn.iteratedFDeriv (𝕜 : Type*) [NontriviallyNormedField 𝕜]
     [NormedAlgebra 𝕜 ℂ] [NormedSpace 𝕜 E] [IsScalarTower 𝕜 ℂ E] {ι : Type*} {l : Filter ι}
     {F : ι → ℂ → E} {f : ℂ → E} {U : Set ℂ} (hf : TendstoLocallyUniformlyOn F f l U)
@@ -175,8 +187,9 @@ theorem TendstoLocallyUniformlyOn.iteratedFDeriv (𝕜 : Type*) [NontriviallyNor
   · exact (hn.iteratedFDeriv_eq_restrictScalars 𝕜 hU k hz).symm
   · exact (hf'.iteratedFDeriv_eq_restrictScalars 𝕜 hU k hz).symm
 
-/-- A function holomorphic on an open set `U ⊆ ℂ` that agrees with `(g · : ℂ)` on a real subset
-`s` with `(↑) '' s ⊆ U` restricts to a `C^n` real function `g` on `s`. -/
+/-- A function holomorphic on an open set $`U \subseteq \mathbb{C}` that agrees with
+$`(g \cdot : \mathbb{C})` on a real subset {lean}`s` with {lean}`(↑) '' s ⊆ U` restricts to a $`C^n`
+real function {lean}`g` on {lean}`s`. -/
 theorem DifferentiableOn.contDiffOn_ofReal {f : ℂ → ℂ} {g : ℝ → ℝ} {U : Set ℂ} {s : Set ℝ}
     {n : WithTop ℕ∞} (hf : DifferentiableOn ℂ f U) (hU : IsOpen U)
     (hmaps : Set.MapsTo ((↑) : ℝ → ℂ) s U) (hfg : ∀ x ∈ s, f (x : ℂ) = (g x : ℂ)) :
@@ -188,9 +201,9 @@ theorem DifferentiableOn.contDiffOn_ofReal {f : ℂ → ℂ} {g : ℝ → ℝ} {
   exact hcomp.congr fun x hx ↦ by
     simp only [Complex.reCLM_apply, Complex.ofRealCLM_apply, hfg x hx, Complex.ofReal_re]
 
-/-- If `f : ℂ → E` is holomorphic on an open set `U ⊆ ℂ` and `(x : ℂ) ∈ U`, then the real
-iterated derivative of `t ↦ f (t : ℂ)` at `x` equals the complex iterated derivative of `f` at
-`x`. -/
+/-- If $`f : \mathbb{C} \to E` is holomorphic on an open set $`U \subseteq \mathbb{C}` and
+$`(x : \mathbb{C}) \in U`, then the real iterated derivative of $`t \mapsto f (t : \mathbb{C})` at
+{lean}`x` equals the complex iterated derivative of {lean}`f` at {lean}`x`. -/
 theorem DifferentiableOn.iteratedDeriv_comp_ofReal {f : ℂ → E} {U : Set ℂ}
     (hf : DifferentiableOn ℂ f U) (hU : IsOpen U) (k : ℕ) {x : ℝ} (hx : (x : ℂ) ∈ U) :
     iteratedDeriv k (fun t : ℝ ↦ f (t : ℂ)) x = iteratedDeriv k f (x : ℂ) := by
@@ -207,9 +220,9 @@ theorem DifferentiableOn.iteratedDeriv_comp_ofReal {f : ℂ → E} {U : Set ℂ}
     Complex.ofReal_one] at h1
   simpa [ContinuousMultilinearMap.piFieldEquiv, Function.comp_def] using h1
 
-/-- **Restriction to the real axis.** If `F : ℂ → E` is analytic at a real point `u`, the real
-function `x ↦ F x` has derivative `F′(u)` at `u`, and its derivative has derivative `F′′(u)`
-there. -/
+/-- *Restriction to the real axis.* If $`F : \mathbb{C} \to E` is analytic at a real point
+{lean}`u`, the real function $`x \mapsto F x` has derivative $`F'(u)` at {lean}`u`, and its
+derivative has derivative $`F''(u)` there. -/
 theorem AnalyticAt.hasDerivAt_and_hasDerivAt_deriv_comp_ofReal {F : ℂ → E} {u : ℝ}
     (hF : AnalyticAt ℂ F u) :
     HasDerivAt (fun x : ℝ ↦ F x) (deriv F u) u ∧
@@ -225,9 +238,10 @@ theorem AnalyticAt.hasDerivAt_and_hasDerivAt_deriv_comp_ofReal {F : ℂ → E} {
     (hF.deriv.differentiableAt.hasDerivAt.scomp u Complex.ofRealCLM.hasDerivAt
       ).congr_of_eventuallyEq he
 
-/-- If `f : ℂ → ℂ` is holomorphic on an open set `U ⊆ ℂ` and agrees with `(g · : ℂ)` on an open
-real set `s` mapped into `U`, then every complex iterated derivative of `f` on `s` is the coercion
-of the real iterated derivative of `g`. -/
+/-- If $`f : \mathbb{C} \to \mathbb{C}` is holomorphic on an open set $`U \subseteq \mathbb{C}` and
+agrees with $`(g \cdot : \mathbb{C})` on an open real set {lean}`s` mapped into {lean}`U`, then
+every complex iterated derivative of {lean}`f` on {lean}`s` is the coercion of the real iterated
+derivative of {lean}`g`. -/
 theorem DifferentiableOn.iteratedDeriv_ofReal {f : ℂ → ℂ} {g : ℝ → ℝ} {U : Set ℂ} {s : Set ℝ}
     (hf : DifferentiableOn ℂ f U) (hU : IsOpen U) (hs : IsOpen s)
     (hmaps : Set.MapsTo ((↑) : ℝ → ℂ) s U) (hfg : ∀ x ∈ s, f (x : ℂ) = (g x : ℂ))
@@ -245,8 +259,9 @@ theorem DifferentiableOn.iteratedDeriv_ofReal {f : ℂ → ℂ} {g : ℝ → ℝ
 
 namespace Complex
 
-/-- If holomorphic functions `F i` on an open set `U ⊆ ℂ` satisfy a uniform summable norm bound
-`‖F i w‖ ≤ u i`, then their sum has derivative `∑' i, deriv (F i) z` at every `z ∈ U`. -/
+/-- If holomorphic functions $`F(i)` on an open set $`U \subseteq \mathbb{C}` satisfy a uniform
+summable norm bound $`\|F i w\| \le u i`, then their sum has derivative {lean}`∑' i, deriv (F i) z`
+at every $`z \in U`. -/
 theorem hasDerivAt_tsum_of_summable_norm {ι : Type*} {F : ι → ℂ → E} {U : Set ℂ} {u : ι → ℝ}
     (hu : Summable u) (hF : ∀ i, DifferentiableOn ℂ (F i) U) (hU : IsOpen U)
     (hF_le : ∀ i, ∀ w ∈ U, ‖F i w‖ ≤ u i) {z : ℂ} (hz : z ∈ U) :
@@ -255,9 +270,10 @@ theorem hasDerivAt_tsum_of_summable_norm {ι : Type*} {F : ι → ℂ → E} {U 
     (hU.mem_nhds hz)).hasDerivAt
   rwa [← (Complex.hasSum_deriv_of_summable_norm hu hF hU hF_le hz).tsum_eq] at hd
 
-/-- If holomorphic functions `F i` on an open set `U ⊆ ℂ` satisfy a uniform summable norm bound
-`‖F i w‖ ≤ u i`, then for every `k : ℕ` and `z ∈ U`, the `k`-th iterated derivatives
-`iteratedDeriv k (F i) z` sum to `iteratedDeriv k (fun w => ∑' i, F i w) z`. -/
+/-- If holomorphic functions $`F(i)` on an open set $`U \subseteq \mathbb{C}` satisfy a uniform
+summable norm bound $`\|F i w\| \le u i`, then for every $`k : \mathbb{N}` and $`z \in U`, the
+{lean}`k`-th iterated derivatives {lean}`fun i => iteratedDeriv k (F i) z` sum to
+{lean}`iteratedDeriv k (fun w => ∑' i, F i w) z`. -/
 theorem hasSum_iteratedDeriv_of_summable_norm {ι : Type*} {F : ι → ℂ → E} {U : Set ℂ}
     {u : ι → ℝ} (hu : Summable u) (hF : ∀ i, DifferentiableOn ℂ (F i) U) (hU : IsOpen U)
     (hF_le : ∀ i, ∀ w ∈ U, ‖F i w‖ ≤ u i) (k : ℕ) {z : ℂ} (hz : z ∈ U) :
@@ -268,8 +284,9 @@ theorem hasSum_iteratedDeriv_of_summable_norm {ι : Type*} {F : ι → ℂ → E
     DifferentiableOn.fun_sum fun i _ => hF i) hU k).tendsto_at hz).congr fun s => ?_
   exact iteratedDeriv_fun_sum fun i _ => ((hF i).analyticOnNhd hU z hz).contDiffAt
 
-/-- An entire solution of `z w'' + b w' + c z w = 0` that vanishes at `0` vanishes identically,
-when `b` is not a nonpositive integer. The derivatives are given as `w'` and `w''`. -/
+/-- An entire solution of $`z w'' + b w' + c z w = 0` that vanishes at $`0` vanishes identically,
+when {lean}`b` is not a nonpositive integer. The derivatives are given as {lean}`w'` and
+{lean}`w''`. -/
 theorem eq_zero_of_hasDerivAt_of_mul_add_mul_add_mul {w w' w'' : ℂ → ℂ} {b c : ℂ}
     (hb : ∀ n : ℕ, b + n ≠ 0) (hw : ∀ z, HasDerivAt w (w' z) z)
     (hw' : ∀ z, HasDerivAt w' (w'' z) z) (hode : ∀ z, z * w'' z + b * w' z + c * z * w z = 0)
@@ -321,11 +338,12 @@ end Complex
 
 namespace TauCeti
 
-/-! ### Real functions viewed as complex functions -/
+/-! ## Real functions viewed as complex functions -/
 
-/-- For a real function `f`, the derivative within `s` of `t ↦ (f t : ℂ)` is the coercion of that
-of `f`. No hypothesis is needed: `f` is differentiable within `s` exactly when its coercion is,
-and where `s` lacks unique derivatives both derivatives are `0`. -/
+/-- For a real function {lean}`f`, the derivative within {lean}`s` of
+$`t \mapsto (f t : \mathbb{C})` is the coercion of that of {lean}`f`. No hypothesis is needed:
+{lean}`f` is differentiable within {lean}`s` exactly when its coercion is, and where {lean}`s` lacks
+unique derivatives both derivatives are $`0`. -/
 @[simp]
 theorem derivWithin_ofReal_comp (f : ℝ → ℝ) (s : Set ℝ) (x : ℝ) :
     derivWithin (fun t ↦ (f t : ℂ)) s x = derivWithin f s x := by
@@ -340,8 +358,8 @@ theorem derivWithin_ofReal_comp (f : ℝ → ℝ) (s : Set ℝ) (x : ℝ) :
   · rw [derivWithin_zero_of_not_uniqueDiffWithinAt hs,
       derivWithin_zero_of_not_uniqueDiffWithinAt hs, Complex.ofReal_zero]
 
-/-- For a real function `f`, the iterated derivatives within `s` of `t ↦ (f t : ℂ)` are the
-coercions of those of `f`. -/
+/-- For a real function {lean}`f`, the iterated derivatives within {lean}`s` of
+$`t \mapsto (f t : \mathbb{C})` are the coercions of those of {lean}`f`. -/
 @[simp]
 theorem iteratedDerivWithin_ofReal_comp (f : ℝ → ℝ) (s : Set ℝ) (n : ℕ) (x : ℝ) :
     iteratedDerivWithin n (fun t ↦ (f t : ℂ)) s x = iteratedDerivWithin n f s x := by
@@ -360,8 +378,9 @@ open Filter Metric Topology
 variable {f f' : ℝ → ℂ → E} {U : Set ℂ} {x δ : ℝ}
 
 omit [CompleteSpace E] in
-/-- If `f t` is holomorphic on `U` for every real `t` near `x`, then so are the difference
-quotients `r ↦ (t - x)⁻¹ (f t r - f x r)` for every `t ≠ x` near `x`. -/
+/-- If $`f(t)` is holomorphic on {lean}`U` for every real $`t` near {lean}`x`, then so are the
+difference quotients $`r \mapsto (t - x)^{-1} (f(t, r) - f(x, r))` for every $`t \ne x` near
+{lean}`x`. -/
 theorem eventually_differentiableOn_slope (hδ : 0 < δ)
     (hF : ∀ t ∈ ball x δ, DifferentiableOn ℂ (f t) U) :
     ∀ᶠ t in 𝓝[≠] x, DifferentiableOn ℂ (fun r ↦ slope (f · r) x t) U := by
@@ -369,10 +388,10 @@ theorem eventually_differentiableOn_slope (hδ : 0 < δ)
   simp only [slope_def_module]
   exact ((hF t ht).sub (hF x (mem_ball_self hδ))).const_smul (t - x)⁻¹
 
-/-- **Differentiating a holomorphic family in a real variable.** Let `f t` be holomorphic on an
-open set `U ⊆ ℂ` for every real `t` near `x`, and let `t ↦ f t r` have derivative `f' t r`, with
-`f' t → f' x` uniformly on `U` as `t → x`. Then the derivative `f' x` at `t = x` is holomorphic
-on `U`. -/
+/-- *Differentiating a holomorphic family in a real variable.* Let $`f(t)` be holomorphic on an open
+set $`U \subseteq \mathbb{C}` for every real $`t` near {lean}`x`, and let $`t \mapsto f t r` have
+derivative $`f'(t, r)`, with $`f' t \to f' x` uniformly on {lean}`U` as $`t \to x`. Then the
+derivative $`f'(x)` at $`t = x` is holomorphic on {lean}`U`. -/
 theorem differentiableOn_of_hasDerivAt_of_tendstoUniformlyOn (hU : IsOpen U) (hδ : 0 < δ)
     (hF : ∀ t ∈ ball x δ, DifferentiableOn ℂ (f t) U)
     (hf : ∀ r ∈ U, ∀ t ∈ ball x δ, HasDerivAt (f · r) (f' t r) t)
@@ -381,10 +400,10 @@ theorem differentiableOn_of_hasDerivAt_of_tendstoUniformlyOn (hU : IsOpen U) (h�
   (tendstoUniformlyOn_slope_of_tendstoUniformlyOn hδ hf hf').tendstoLocallyUniformlyOn
     |>.differentiableOn (eventually_differentiableOn_slope hδ hF) hU
 
-/-- **The real and the complex derivatives of a holomorphic family commute.** Under the
-hypotheses of `TauCeti.differentiableOn_of_hasDerivAt_of_tendstoUniformlyOn`, for every `k` and
-`r ∈ U` the `k`-th complex derivative `∂_r^k f t r` has derivative `∂_r^k f' x r` in `t` at
-`t = x`. -/
+/-- *The real and the complex derivatives of a holomorphic family commute.* Under the hypotheses of
+{name}`TauCeti.differentiableOn_of_hasDerivAt_of_tendstoUniformlyOn`, for every {lean}`k` and
+$`r \in U` the {lean}`k`-th complex derivative $`\partial_r^k f(t, r)` has derivative
+$`\partial_r^k f'(x, r)` in $`t` at $`t = x`. -/
 theorem hasDerivAt_iteratedDeriv_of_tendstoUniformlyOn (hU : IsOpen U) (hδ : 0 < δ)
     (hF : ∀ t ∈ ball x δ, DifferentiableOn ℂ (f t) U)
     (hf : ∀ r ∈ U, ∀ t ∈ ball x δ, HasDerivAt (f · r) (f' t r) t)
@@ -406,8 +425,8 @@ end TauCeti
 
 namespace TauCeti.Complex
 
-/-- The real iterated derivatives of `z ^ m` have the norms of the complex ones:
-`‖D^k (z ^ m)‖ = m (m - 1) ⋯ (m - k + 1) ‖z‖ ^ (m - k)`. -/
+/-- The real iterated derivatives of $`z^m` have the norms of the complex ones:
+$`\|D^k (z^m)\| = m (m - 1) \cdots (m - k + 1) \|z\|^{m - k}`. -/
 theorem norm_iteratedFDeriv_pow (k m : ℕ) (z : ℂ) :
     ‖iteratedFDeriv ℝ k (fun w : ℂ => w ^ m) z‖ = m.descFactorial k * ‖z‖ ^ (m - k) := by
   have h : ContDiffAt ℂ k (fun w : ℂ => w ^ m) z := by fun_prop

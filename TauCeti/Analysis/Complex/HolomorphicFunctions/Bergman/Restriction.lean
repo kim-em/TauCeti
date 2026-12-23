@@ -10,11 +10,14 @@ public import TauCeti.Analysis.Complex.HolomorphicFunctions.Bounded
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import TauCeti.Analysis.Normed.Operator.Compact.Pi
 import TauCeti.MeasureTheory.Function.Lp.CastMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact restriction from Bergman spaces
 
-Restriction from the native `L²` Bergman space to bounded holomorphic functions on a
+Restriction from the native $`L^2` Bergman space to bounded holomorphic functions on a
 relatively compact open set is continuous. For finite-dimensional values it is compact:
 factor through an intermediate relatively compact open set and use native Montel compactness
 for bounded holomorphic functions.
@@ -23,10 +26,10 @@ These are actual analytic bonding maps, rather than compactness assumptions on a
 cochain space. Finite-dimensional sheaf cohomology additionally needs the Čech comparison,
 lifting and iteration arguments.
 
-The componentwise restrictions `TauCeti.BergmanSpace.restrictPi` and
-`TauCeti.BergmanSpace.restrictPi₂` of singly and doubly indexed families of Bergman classes, as
-used for Čech cochains, carry the identity and composition laws, and are compact for finite
-families shrunk relatively compactly with proper values.
+The componentwise restrictions {forward}`TauCeti.BergmanSpace.restrictPi` and
+{forward}`TauCeti.BergmanSpace.restrictPi₂` of singly and doubly indexed families of Bergman
+classes, as used for Čech cochains, carry the identity and composition laws, and are compact for
+finite families shrunk relatively compactly with proper values.
 -/
 
 public noncomputable section
@@ -164,7 +167,7 @@ def ofBounded [IsFiniteMeasure (volume.restrict (V : Set ℂ))] :
       rw [hx]
       exact BoundedHolomorphicFunctions.norm_extend_apply_le f x)
 
-/-- The inclusion from the supremum norm to `L²` has the explicit finite-measure bound. -/
+/-- The inclusion from the supremum norm to $`L^2` has the explicit finite-measure bound. -/
 theorem norm_ofBounded_le [IsFiniteMeasure (volume.restrict (V : Set ℂ))] :
     ‖ofBounded (F := F) (V := V)‖ ≤
       (measureUnivNNReal (volume.restrict (V : Set ℂ))) ^ (2 : ℝ≥0∞).toReal⁻¹ := by
@@ -182,7 +185,7 @@ theorem coeFn_ofBounded [IsFiniteMeasure (volume.restrict (V : Set ℂ))]
 
 
 /-- Restriction of native Bergman classes along any inclusion of open sets. It is the native
-`L²` restriction, and does not require compactness, finite measure or complete values. -/
+$`L^2` restriction, and does not require compactness, finite measure or complete values. -/
 def restrict (hVU : V ≤ U) : bergmanSpace F U →L[ℂ] bergmanSpace F V := by
   have hμ : (volume.restrict (U : Set ℂ)).restrict (V : Set ℂ) =
       volume.restrict (V : Set ℂ) :=
@@ -205,7 +208,7 @@ def restrict (hVU : V ≤ U) : bergmanSpace F U →L[ℂ] bergmanSpace F V := by
   exact hL.trans ((coeFn_ae_eq_representative u).filter_mono
     (ae_mono (Measure.restrict_mono_set volume (SetLike.coe_subset_coe.mpr hVU))))
 
-/-- Restriction preserves the original `L²` representative on the smaller open set. -/
+/-- Restriction preserves the original $`L^2` representative on the smaller open set. -/
 theorem coeFn_restrict (hVU : V ≤ U) (u : bergmanSpace F U) :
     (restrict hVU u : Lp F 2 (volume.restrict (V : Set ℂ))) =ᵐ[volume.restrict (V : Set ℂ)]
       (u : Lp F 2 (volume.restrict (U : Set ℂ))) := by
@@ -218,7 +221,7 @@ theorem coeFn_restrict (hVU : V ≤ U) (u : bergmanSpace F U) :
     Submodule.subtypeL_apply, ContinuousLinearEquiv.coe_coe,
     LinearIsometryEquiv.coe_toContinuousLinearEquiv, coeFn_castLpₗᵢ] using hx
 
-/-- Restriction does not increase the actual Bergman `L²` norm. -/
+/-- Restriction does not increase the actual Bergman $`L^2` norm. -/
 theorem norm_restrict_apply_le (hVU : V ≤ U) (u : bergmanSpace F U) :
     ‖restrict hVU u‖ ≤ ‖u‖ := by
   rw [← Submodule.norm_coe (restrict hVU u), ← Submodule.norm_coe u]
@@ -302,7 +305,7 @@ theorem isCompactOperator_restrict {U V : Opens ℂ} [ProperSpace F]
   rw [← ofBounded_comp_restrictBounded hV hVU]
   exact (isCompactOperator_restrictBounded (F := F) hV hVU).clm_comp ofBounded
 
-/-! ### Componentwise restriction of families of Bergman classes -/
+/-! ## Componentwise restriction of families of Bergman classes -/
 
 section Pi
 

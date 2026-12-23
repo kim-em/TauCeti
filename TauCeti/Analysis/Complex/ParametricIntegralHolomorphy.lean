@@ -9,33 +9,40 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 public import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Complex.Liouville
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic dependence of integrals on parameters
 
-An integral `x ↦ ∫ a, F x a ∂μ` whose integrand is holomorphic in the parameter `x` and locally
-bounded by an integrable function of `a` is holomorphic in `x`. No bound on the derivatives of the
-integrand is needed: on a disc, the Cauchy estimates bound the derivative by the integrand itself.
+An integral $`x \mapsto \int F(x, a)\, d\mu(a)` whose integrand is holomorphic in the parameter $`x`
+and locally bounded by an integrable function of $`a` is holomorphic in $`x`. No bound on the
+derivatives of the integrand is needed: on a disc, the Cauchy estimates bound the derivative by the
+integrand itself.
 
 ## Main results
 
-* `TauCeti.hasDerivAt_integral_of_dominated_of_differentiableOn`: for a complex parameter, the
-  integral is differentiable with derivative the integral of the derivatives.
-* `TauCeti.analyticOnNhd_integral_of_dominated`: for a parameter in a finite-dimensional complex
-  normed space, the integral is analytic.
-* `TauCeti.differentiableOn_integral_mul_cpow`: `s ↦ ∫ F(x) a(x) ^ s dν` is holomorphic on every
-  half-plane `α < re s` on which `‖F‖ a ^ σ` is integrable for all `σ > α`.
+* {forward}`TauCeti.hasDerivAt_integral_of_dominated_of_differentiableOn`: for a complex parameter,
+  the integral is differentiable with derivative the integral of the derivatives.
+* {forward}`TauCeti.analyticOnNhd_integral_of_dominated`: for a parameter in a finite-dimensional
+  complex normed space, the integral is analytic.
+* {forward}`TauCeti.differentiableOn_integral_mul_cpow`: $`s \mapsto \int F(x) a(x)^s \, d\nu` is
+  holomorphic on every half-plane $`\alpha < re s` on which $`\|F\| a^{\sigma}` is integrable for
+  all $`\sigma > \alpha`.
 
 ## Implementation notes
 
 The several-variable statement follows from the one-variable one by Osgood's lemma
-`ContinuousOn.analyticAt_of_lineDifferentiableAt`, with continuity from the dominated
+{name}`ContinuousOn.analyticAt_of_lineDifferentiableAt`, with continuity from the dominated
 convergence theorem. The integrand need not be jointly measurable or differentiable in the
 integration variable, and the bounds may be singular in it, as for Euler's integral at the ends
-of `[0, 1]`.
+of $`[0, 1]`.
 
-The results are adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMFMathlib/Analysis/Complex/ParametricHolomorphy.lean`, with a new proof by Osgood's lemma.
+The results are adapted from the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`),
+file
+[DLMFMathlib/Analysis/Complex/ParametricHolomorphy.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMFMathlib/Analysis/Complex/ParametricHolomorphy.lean),
+with a new proof by Osgood's lemma.
 -/
 
 public section
@@ -47,10 +54,10 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
-/-- **Differentiation under the integral sign for a holomorphic integrand.** If `F w a` is
-complex differentiable in `w` on an open set `U` for almost every `a`, and bounded there by an
-integrable function of `a`, then at every point of `U` the integral `w ↦ ∫ a, F w a ∂μ` has
-derivative the integral of the derivatives. -/
+/-- *Differentiation under the integral sign for a holomorphic integrand.* If $`F(w, a)` is complex
+differentiable in $`w` on an open set {lean}`U` for almost every $`a`, and bounded there by an
+integrable function of $`a`, then at every point of {lean}`U` the integral
+{lean}`fun w ↦ ∫ a, F w a ∂μ` has derivative the integral of the derivatives. -/
 theorem hasDerivAt_integral_of_dominated_of_differentiableOn {F : ℂ → α → E} {U : Set ℂ}
     {w₀ : ℂ} {bound : α → ℝ} (hU : IsOpen U) (hw₀ : w₀ ∈ U)
     (hF_meas : ∀ w ∈ U, AEStronglyMeasurable (F w) μ)
@@ -100,10 +107,10 @@ theorem hasDerivAt_integral_of_dominated_of_differentiableOn {F : ℂ → α →
   · filter_upwards [h_diff] with a hd w hw
     exact (hd.differentiableAt (hU.mem_nhds (hsub w hw (mem_closedBall_self hr2.le)))).hasDerivAt
 
-/-- **Analytic dependence of an integral on parameters.** Let `F x a` be complex differentiable
-in `x` on an open subset `s` of a finite-dimensional complex normed space, for almost every `a`,
-and let every point of `s` have a neighbourhood on which `F` is bounded by an integrable function
-of `a`. Then `x ↦ ∫ a, F x a ∂μ` is analytic on `s`. -/
+/-- *Analytic dependence of an integral on parameters.* Let $`F(x, a)` be complex differentiable in
+{lean}`x` on an open subset {lean}`s` of a finite-dimensional complex normed space, for almost every
+$`a`, and let every point of {lean}`s` have a neighbourhood on which {lean}`F` is bounded by an
+integrable function of $`a`. Then $`x \mapsto \int F(x, a)\, d\mu(a)` is analytic on {lean}`s`. -/
 theorem analyticOnNhd_integral_of_dominated {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
     [FiniteDimensional ℂ V] {F : V → α → E} {s : Set V} (hs : IsOpen s)
     (hF_meas : ∀ x ∈ s, AEStronglyMeasurable (F x) μ)
@@ -132,11 +139,11 @@ theorem analyticOnNhd_integral_of_dominated {V : Type*} [NormedAddCommGroup V] [
     ?_).differentiableAt
   exact h_diff.mono fun a ha ↦ ha.comp hℓ.differentiableOn fun w hw ↦ hw.2
 
-/-- **Holomorphy of a Mellin-type integral under weighted integrability.** Let `a` be a positive
-a.e. measurable function and `F` a function on a measure space such that `‖F‖ a ^ σ` is
-integrable for every `σ > α`. Then `s ↦ ∫ F(x) a(x) ^ s dν` is holomorphic on the half-plane
-`α < re s`. If `F` is not a.e. strongly measurable, no integrand is, and by Mathlib's convention
-the integral is identically `0`. -/
+/-- *Holomorphy of a Mellin-type integral under weighted integrability.* Let {lean}`a` be a positive
+a.e. measurable function and {lean}`F` a function on a measure space such that $`\|F\| a^{\sigma}`
+is integrable for every $`\sigma > \alpha`. Then $`s \mapsto \int F(x) a(x)^s \, d\nu` is
+holomorphic on the half-plane $`\alpha < re s`. If {lean}`F` is not a.e. strongly measurable, no
+integrand is, and by Mathlib's convention the integral is identically $`0`. -/
 theorem differentiableOn_integral_mul_cpow {X : Type*} [MeasurableSpace X] (ν : Measure X)
     {F : X → ℂ} {a : X → ℝ} (ha : ∀ x, 0 < a x) (ham : AEMeasurable a ν) {α : ℝ}
     (hint : ∀ σ : ℝ, α < σ → Integrable (fun x ↦ ‖F x‖ * a x ^ σ) ν) :

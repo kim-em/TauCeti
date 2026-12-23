@@ -7,28 +7,31 @@ module
 
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Meromorphic
 public import TauCeti.Analysis.Complex.RiemannSurface.FunctionField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Meromorphic functions on a compactified Fuchsian quotient, read on the upper half-plane
 
-Let `Γ ≤ PSL(2, ℝ)` be discrete and let `F` be a meromorphic function on the compactified quotient
-`Subgroup.CompactifiedQuotient Γ`. Since the coarse quotient is dense in it and `F` is a continuous
-map to the Riemann sphere, `F` is determined by its values at the orbits of the points of the upper
-half-plane.
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be discrete and let $`F` be a meromorphic
+function on the compactified quotient {forward_lean}`Subgroup.CompactifiedQuotient Γ`. Since the
+coarse quotient is dense in it and $`F` is a continuous map to the Riemann sphere, $`F` is
+determined by its values at the orbits of the points of the upper half-plane.
 
-Near the cusp of a cusp datum `D` with scaling `σ` and width `w`, `F` is read through the function
-`z ↦ F (σ⁻¹ • z)` on the upper half-plane. Its finite part is `w`-periodic, and its cusp function
-in `q = exp (2 π i z / w)` is `F` read in the cusp chart of `D` off `q = 0`, so it is meromorphic
-at `q = 0`.
+Near the cusp of a cusp datum $`D` with scaling $`\sigma` and width $`w`, $`F` is read through the
+function $`z \mapsto F (\sigma^{-1} \cdot z)` on the upper half-plane. Its finite part is
+$`w`-periodic, and its cusp function in $`q = \exp(2 \pi i z / w)` is $`F` read in the cusp chart of
+$`D` off $`q = 0`, so it is meromorphic at $`q = 0`.
 
 ## Main declarations
 
-* `Subgroup.CompactifiedQuotient.meromorphicFunction_ext`: meromorphic functions on the
+* {forward}`Subgroup.CompactifiedQuotient.meromorphicFunction_ext`: meromorphic functions on the
   compactified quotient are determined by their values on the coarse quotient.
-* `Subgroup.CompactifiedQuotient.periodic_finitePart`: the pullback read in the scaling of `D` has
-  the width of `D` as a period.
-* `Subgroup.CompactifiedQuotient.meromorphicAt_cuspFunction_finitePart`: its cusp function is
-  meromorphic at `q = 0`.
+* {forward}`Subgroup.CompactifiedQuotient.periodic_finitePart`: the pullback read in the scaling of
+  $`D` has the width of $`D` as a period.
+* {forward}`Subgroup.CompactifiedQuotient.meromorphicAt_cuspFunction_finitePart`: its cusp function
+  is meromorphic at $`q = 0`.
 -/
 
 public noncomputable section
@@ -40,7 +43,7 @@ namespace Subgroup.CompactifiedQuotient
 
 variable {Γ : Subgroup PSL(2, ℝ)} [DiscreteTopology Γ]
 
-/-- **Meromorphic functions are determined on the coarse quotient.** Two meromorphic functions on
+/-- *Meromorphic functions are determined on the coarse quotient.* Two meromorphic functions on
 the compactified quotient that agree at the orbit of every point of the upper half-plane are equal,
 since the coarse quotient is dense and meromorphic functions are continuous maps to the Riemann
 sphere. -/
@@ -54,7 +57,7 @@ theorem meromorphicFunction_ext {F G : MeromorphicFunction Γ.CompactifiedQuotie
 variable (D : Γ.CuspDatum)
 
 /-- The pullback of a meromorphic function on the compactified quotient, read in the scaling of
-`D`, is periodic with the width of `D` as a period. -/
+{lean}`D`, is periodic with the width of {lean}`D` as a period. -/
 theorem periodic_finitePart (F : MeromorphicFunction Γ.CompactifiedQuotient) :
     Periodic ((fun z ↦ F.finitePart (ofQuotient (Quotient.mk _ (D.scaling⁻¹ • z)))) ∘ ofComplex)
       D.width :=
@@ -63,7 +66,7 @@ theorem periodic_finitePart (F : MeromorphicFunction Γ.CompactifiedQuotient) :
       apply_smul_of_forall_eq (fun _ ↦ rfl) (g : Γ)
 
 /-- The cusp function of the pullback of a meromorphic function on the compactified quotient,
-read in the scaling of `D`, is meromorphic at `0`. -/
+read in the scaling of {lean}`D`, is meromorphic at $`0`. -/
 theorem meromorphicAt_cuspFunction_finitePart (F : MeromorphicFunction Γ.CompactifiedQuotient) :
     _root_.MeromorphicAt (cuspFunction D.width
       (fun z ↦ F.finitePart (ofQuotient (Quotient.mk _ (D.scaling⁻¹ • z))))) 0 := by

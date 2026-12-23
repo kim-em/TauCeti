@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.Complex.PowerSeries.Log.Deriv
 import TauCeti.Analysis.Complex.BranchLogRoot
 import Mathlib.Analysis.Normed.Module.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal logarithms of zero-free complex power series
@@ -18,15 +21,15 @@ exponentiating the evaluated formal logarithm recovers the original analytic sum
 
 ## Main results
 
-* `PowerSeries.summable_norm_coeff_logOf_mul_pow_of_zeroFree`: absolute convergence of the
+* {forward}`PowerSeries.summable_norm_coeff_logOf_mul_pow_of_zeroFree`: absolute convergence of the
   formal logarithm throughout a zero-free disk.
-* `PowerSeries.exp_tsum_coeff_logOf_mul_pow_of_zeroFree`: exponentiation recovers the original
-  power series.
-* `PowerSeries.le_radius_ofScalars_logOf_of_zeroFree` and
-  `PowerSeries.differentiableOn_tsum_coeff_logOf_mul_pow_of_zeroFree`: the formal logarithm
+* {forward}`PowerSeries.exp_tsum_coeff_logOf_mul_pow_of_zeroFree`: exponentiation recovers the
+  original power series.
+* {forward}`PowerSeries.le_radius_ofScalars_logOf_of_zeroFree` and
+  {forward}`PowerSeries.differentiableOn_tsum_coeff_logOf_mul_pow_of_zeroFree`: the formal logarithm
   converges, and is holomorphic, throughout a zero-free disk.
-* `PowerSeries.hasSum_coeff_logOf_mul_pow_of_slitPlane`: on a disk that the original series maps
-  into the slit plane, the evaluated formal logarithm is the principal logarithm.
+* {forward}`PowerSeries.hasSum_coeff_logOf_mul_pow_of_slitPlane`: on a disk that the original series
+  maps into the slit plane, the evaluated formal logarithm is the principal logarithm.
 -/
 
 public section
@@ -38,7 +41,7 @@ open scoped Topology
 
 /-- The formal logarithm of a complex power series with constant coefficient one converges
 absolutely throughout every disk about the origin on which the analytic sum of the series has no
-zero. The analytic sum is `0` wherever the series diverges, so such a disk lies in the disk of
+zero. The analytic sum is $`0` wherever the series diverges, so such a disk lies in the disk of
 convergence. -/
 theorem summable_norm_coeff_logOf_mul_pow_of_zeroFree (f : ℂ⟦X⟧)
     (hf0 : constantCoeff f = 1) {r : ENNReal}
@@ -80,7 +83,7 @@ private theorem coeff_logOf_eq_iteratedDeriv_of_deriv_eq (f : ℂ⟦X⟧)
       exact hb
 
 /-- An analytic sum with no zero on a ball about the origin has a holomorphic logarithm there:
-some `L` with `exp ∘ L` equal to the sum. -/
+some $`L` with $`\exp \circ L` equal to the sum. -/
 private theorem exists_differentiableOn_exp_comp_ofScalarsSum_of_zeroFree (f : ℂ⟦X⟧)
     {R : NNReal} (hRpos : 0 < R)
     (hne : ∀ z : ℂ, ‖z‖ₑ < R →
@@ -114,8 +117,8 @@ private theorem exists_differentiableOn_exp_comp_ofScalarsSum_of_zeroFree (f : �
     exact SimplyConnectedSpace.ofContractible _
   exact TauCeti.exists_differentiableOn_eqOn_exp_comp hsc Metric.isOpen_ball hFd hFzero
 
-/-- Normalising a holomorphic logarithm of the analytic sum of `f` at zero gives a logarithm `L₀`
-vanishing at zero whose derivative is the logarithmic derivative of the sum near zero. -/
+/-- Normalising a holomorphic logarithm of the analytic sum of {lean}`f` at zero gives a logarithm
+$`L_0` vanishing at zero whose derivative is the logarithmic derivative of the sum near zero. -/
 private theorem exists_normalized_log_ofScalarsSum (f : ℂ⟦X⟧) (hf0 : constantCoeff f = 1)
     {R : NNReal} (hRpos : 0 < R) {L : ℂ → ℂ} (hLd : DifferentiableOn ℂ L (Metric.ball 0 R))
     (hLexp : Set.EqOn (Complex.exp ∘ L)
@@ -141,9 +144,9 @@ private theorem exists_normalized_log_ofScalarsSum (f : ℂ⟦X⟧) (hf0 : const
     rw [(hLdw.hasDerivAt.sub_const (L 0)).deriv]
     exact TauCeti.deriv_eq_logDeriv_of_eqOn_exp_comp Metric.isOpen_ball hLd hLexp hw
 
-/-- If `L₀` is a holomorphic function on a disk vanishing at zero and with the logarithmic
-derivative of the sum of `f` as derivative near zero, then the formal logarithm of `f` is its
-Taylor series, which sums to `L₀ z` for every `z` in a smaller open disk. -/
+/-- If {lean}`L₀` is a holomorphic function on a disk vanishing at zero and with the logarithmic
+derivative of the sum of {lean}`f` as derivative near zero, then the formal logarithm of {lean}`f`
+is its Taylor series, which sums to {lean}`L₀ z` for every {lean}`z` in a smaller open disk. -/
 private theorem hasSum_coeff_logOf_mul_pow_of_deriv_eq (f : ℂ⟦X⟧) (hf0 : constantCoeff f = 1)
     (hfr : 0 < (FormalMultilinearSeries.ofScalars ℂ fun n ↦ coeff n f).radius)
     {R₁ R₂ : NNReal} (hR₂pos : 0 < R₂) (hR₁R₂ : (R₁ : ENNReal) < R₂) {L₀ : ℂ → ℂ}
@@ -177,12 +180,12 @@ private theorem hasSum_coeff_logOf_mul_pow_of_deriv_eq (f : ℂ⟦X⟧) (hf0 : c
     exact hzR₁
   simpa [mul_comm] using hlogSeries.hasSum hzBall
 
-/-- **The evaluated formal logarithm exponentiates to the original power series.** If a complex
-power series has constant coefficient one and its analytic sum has no zero in a disk about the
-origin, then at every point of that disk the exponential of the evaluated formal logarithm is the
-analytic sum of the original series. Convergence of the formal logarithm there is
-`PowerSeries.summable_norm_coeff_logOf_mul_pow_of_zeroFree`. Apply this theorem with an explicit
-radius `r`; the left-hand side does not determine it for simplification. -/
+/-- *The evaluated formal logarithm exponentiates to the original power series.* If a complex power
+series has constant coefficient one and its analytic sum has no zero in a disk about the origin,
+then at every point of that disk the exponential of the evaluated formal logarithm is the analytic
+sum of the original series. Convergence of the formal logarithm there is
+{name}`PowerSeries.summable_norm_coeff_logOf_mul_pow_of_zeroFree`. Apply this theorem with an
+explicit radius {lean}`r`; the left-hand side does not determine it for simplification. -/
 theorem exp_tsum_coeff_logOf_mul_pow_of_zeroFree (f : ℂ⟦X⟧)
     (hf0 : constantCoeff f = 1) {r : ENNReal}
     (hne : ∀ z : ℂ, ‖z‖ₑ < r →
@@ -212,8 +215,8 @@ theorem exp_tsum_coeff_logOf_mul_pow_of_zeroFree (f : ℂ⟦X⟧)
     exact_mod_cast hzR₂)
 
 
-/-- **The formal logarithm converges on every zero-free disk.** Its radius of convergence is at
-least the radius of any disk about the origin on which the analytic sum of `f` has no zero. -/
+/-- *The formal logarithm converges on every zero-free disk.* Its radius of convergence is at
+least the radius of any disk about the origin on which the analytic sum of {lean}`f` has no zero. -/
 theorem le_radius_ofScalars_logOf_of_zeroFree (f : ℂ⟦X⟧)
     (hf0 : constantCoeff f = 1) {r : ENNReal}
     (hne : ∀ z : ℂ, ‖z‖ₑ < r →
@@ -226,7 +229,7 @@ theorem le_radius_ofScalars_logOf_of_zeroFree (f : ℂ⟦X⟧)
   simpa [FormalMultilinearSeries.ofScalars_norm] using h
 
 /-- The evaluated formal logarithm is holomorphic on every disk about the origin on which the
-analytic sum of `f` has no zero. -/
+analytic sum of {lean}`f` has no zero. -/
 theorem differentiableOn_tsum_coeff_logOf_mul_pow_of_zeroFree (f : ℂ⟦X⟧)
     (hf0 : constantCoeff f = 1) {r : ENNReal}
     (hne : ∀ z : ℂ, ‖z‖ₑ < r →
@@ -241,10 +244,10 @@ theorem differentiableOn_tsum_coeff_logOf_mul_pow_of_zeroFree (f : ℂ⟦X⟧)
     fun z _ ↦ ?_
   simp only [FormalMultilinearSeries.sum, FormalMultilinearSeries.ofScalars_apply_eq, smul_eq_mul]
 
-/-- **The evaluated formal logarithm is the principal logarithm on a disk mapped into the slit
-plane.** If the analytic sum of `f` sends a disk about the origin into `Complex.slitPlane`, then
-on that disk the formal logarithm of `f` sums to the principal value `Complex.log` of the analytic
-sum, rather than to some other logarithm of it. -/
+/-- *The evaluated formal logarithm is the principal logarithm on a disk mapped into the slit
+plane.* If the analytic sum of {lean}`f` sends a disk about the origin into
+{name}`Complex.slitPlane`, then on that disk the formal logarithm of {lean}`f` sums to the principal
+value {name}`Complex.log` of the analytic sum, rather than to some other logarithm of it. -/
 theorem hasSum_coeff_logOf_mul_pow_of_slitPlane (f : ℂ⟦X⟧)
     (hf0 : constantCoeff f = 1) {r : ENNReal}
     (hslit : ∀ z : ℂ, ‖z‖ₑ < r →

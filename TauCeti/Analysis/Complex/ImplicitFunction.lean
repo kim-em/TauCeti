@@ -7,31 +7,36 @@ module
 
 public import TauCeti.Analysis.Calculus.JointImplicitFunction
 public import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The holomorphic implicit function theorem
 
-Let `G (z, v)` be holomorphic near `(z₀, v₀)` on a product of finite-dimensional complex normed
-spaces, with invertible partial derivative in `v` at `(z₀, v₀)`. Then there is a holomorphic map
-`ψ (z, w)`, defined near `(z₀, G (z₀, v₀))`, with `ψ (z₀, G (z₀, v₀)) = v₀` and
-`G (z, ψ (z, w)) = w`, and near `((z₀, v₀), G (z₀, v₀))` the equation `G (z, v) = w` holds exactly
-when `v = ψ (z, w)`. For each `z`, `w ↦ ψ (z, w)` is the local inverse of `v ↦ G (z, v)`, and it
-depends holomorphically on the parameter `z` and the value `w` jointly.
+Let $`G(z, v)` be holomorphic near $`(z_0, v_0)` on a product of finite-dimensional complex normed
+spaces, with invertible partial derivative in $`v` at $`(z_0, v_0)`. Then there is a holomorphic map
+$`\psi (z, w)`, defined near $`(z_0, G (z_0, v_0))`, with $`\psi (z_0, G (z_0, v_0)) = v_0` and
+$`G (z, \psi (z, w)) = w`, and near $`((z_0, v_0), G (z_0, v_0))` the equation $`G(z, v) = w` holds
+exactly when $`v = \psi (z, w)`. For each $`z`, $`w \mapsto \psi (z, w)` is the local inverse of
+$`v \mapsto G (z, v)`, and it depends holomorphically on the parameter $`z` and the value $`w`
+jointly.
 
 Holomorphy here is complex differentiability on a neighbourhood, with no smoothness assumption. In
 finite dimensions it already gives analyticity
-(`DifferentiableOn.analyticAt_of_finiteDimensional`, a consequence of the polydisc Cauchy
-formula), and the map `ψ` is then the joint implicit function
-`HasStrictFDerivAt.jointImplicitFunctionOfProdDomain` of the analytic equation, which is analytic.
+({name}`DifferentiableOn.analyticAt_of_finiteDimensional`, a consequence of the polydisc Cauchy
+formula), and the map $`\psi` is then the joint implicit function
+{name}`HasStrictFDerivAt.jointImplicitFunctionOfProdDomain` of the analytic equation, which is
+analytic.
 
 ## Main results
 
-* `TauCeti.exists_jointImplicitFunction_of_eventually_differentiableAt`: the **joint holomorphic
-  implicit function theorem**.
+* {forward}`TauCeti.exists_jointImplicitFunction_of_eventually_differentiableAt`: the *joint
+  holomorphic implicit function theorem*.
 
 ## References
 
-* R. C. Gunning, H. Rossi, *Analytic Functions of Several Complex Variables*, Prentice-Hall
+* R. C. Gunning, H. Rossi, _Analytic Functions of Several Complex Variables_, Prentice-Hall
   (1965), Chapter I (the holomorphic inverse and implicit function theorems).
 -/
 
@@ -48,14 +53,15 @@ variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℂ E₁] [Finite
   {E₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace ℂ E₂] [FiniteDimensional ℂ E₂]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- **The joint holomorphic implicit function theorem.** Let `G : E₁ × E₂ → F` be complex
-differentiable near `u`, with invertible partial derivative `∂₂G(u) : E₂ →L[ℂ] F`. Then there is a
-map `ψ : E₁ × F → E₂`, holomorphic (indeed analytic) near `(u.1, G u)`, with `ψ (u.1, G u) = u.2`
-and `G (z, ψ (z, w)) = w` near `(u.1, G u)`; moreover, for `(z, v)` near `u` and `w` near `G u`,
-`G (z, v) = w` holds exactly when `ψ (z, w) = v`. One choice of `ψ` is
-`HasStrictFDerivAt.jointImplicitFunctionOfProdDomain`, and any two maps with these properties
-agree near `(u.1, G u)`
-(`HasStrictFDerivAt.eventuallyEq_jointImplicitFunctionOfProdDomain_of_continuousAt`). -/
+/-- *The joint holomorphic implicit function theorem.* Let $`G : E_1 \times E_2 \to F` be complex
+differentiable near {lean}`u`, with invertible partial derivative $`\partial_2 G(u)`, a continuous
+$`\mathbb{C}`-linear map from $`E_2` to $`F`. Then there is a map $`\psi : E_1 \times F \to E_2`,
+holomorphic (indeed analytic) near {lean}`(u.1, G u)`, with $`\psi` sending {lean}`(u.1, G u)` to
+{lean}`u.2` and $`G (z, \psi (z, w)) = w` near {lean}`(u.1, G u)`; moreover, for $`(z, v)` near
+{lean}`u` and $`w` near {lean}`G u`, $`G(z, v) = w` holds exactly when $`\psi (z, w) = v`. One
+choice of $`\psi` is {name}`HasStrictFDerivAt.jointImplicitFunctionOfProdDomain`, and any two maps
+with these properties agree near {lean}`(u.1, G u)`
+({name}`HasStrictFDerivAt.eventuallyEq_jointImplicitFunctionOfProdDomain_of_continuousAt`). -/
 theorem exists_jointImplicitFunction_of_eventually_differentiableAt {G : E₁ × E₂ → F}
     {u : E₁ × E₂} (hG : ∀ᶠ x in 𝓝 u, DifferentiableAt ℂ G x)
     (hinv : (fderiv ℂ G u ∘L .inr ℂ E₁ E₂).IsInvertible) :

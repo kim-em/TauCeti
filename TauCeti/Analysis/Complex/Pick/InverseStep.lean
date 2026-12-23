@@ -8,36 +8,43 @@ module
 public import TauCeti.Analysis.Complex.Pick.Schur
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import TauCeti.Analysis.Complex.Conformal.Moebius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inverse Schur step
 
-The inverse Schur step `schurUnstep γ g` is `z ↦ (γ + z g z) / (1 + conj γ z g z)`. It undoes the
-Schur step `schurStep`: for `‖γ‖ < 1` and a Schur function `g`, it is a Schur function with value
-`γ` at `0` whose Schur step is `g` on the open unit disc, and a Schur function `f` with
-`‖f 0‖ < 1` is the inverse step at `f 0` of its own Schur step on the disc.
+The inverse Schur step {forward_lean (ns := TauCeti.IsSchurFunction)}`schurUnstep γ g` is
+$`z \mapsto \frac{\gamma + z g(z)}{1 + \overline{\gamma} z g(z)}`. It undoes the Schur step
+{forward_lean (ns := TauCeti.IsSchurFunction)}`schurStep`: for $`\|\gamma\| < 1` and a Schur
+function $`g`, it is a Schur function with value $`\gamma` at $`0` whose Schur step is $`g` on the
+open unit disc, and a Schur function $`f` with $`\|f 0\| < 1` is the inverse step at $`f(0)` of its
+own Schur step on the disc.
 
 ## Main definitions
 
-* `TauCeti.schurUnstep`: the inverse Schur step.
+* {forward}`TauCeti.schurUnstep`: the inverse Schur step.
 
 ## Main statements
 
-* `TauCeti.IsSchurFunction.schurUnstep`: for `‖γ‖ < 1`, the inverse step of a Schur function is a
-  Schur function.
-* `TauCeti.schurUnstep_apply_zero`: its value at `0` is `γ`.
-* `TauCeti.schurStep_schurUnstep_apply`: for `g` continuous at `0`, its Schur step takes the
-  value `g z` at each `z` with `z * g z` in the open unit disc.
-* `TauCeti.eventuallyEq_schurStep_schurUnstep`: for `g` continuous at `0`, its Schur step equals
-  `g` near `0`.
-* `TauCeti.eqOn_schurStep_schurUnstep`: its Schur step is `g` on the open unit disc.
-* `TauCeti.eqOn_schurUnstep_iff`: the inverse step is injective on functions on the open unit disc.
-* `TauCeti.eqOn_schurUnstep_schurStep`: conversely, `schurUnstep (f 0) (schurStep f)` equals `f`
-  on the open unit disc when `‖f 0‖ < 1` and `f` maps the disc into the closed disc.
+* {forward}`TauCeti.IsSchurFunction.schurUnstep`: for $`\|\gamma\| < 1`, the inverse step of a Schur
+  function is a Schur function.
+* {forward}`TauCeti.schurUnstep_apply_zero`: its value at $`0` is $`\gamma`.
+* {forward}`TauCeti.schurStep_schurUnstep_apply`: for $`g` continuous at $`0`, its Schur step takes
+  the value $`g(z)` at each $`z` with $`z \cdot g(z)` in the open unit disc.
+* {forward}`TauCeti.eventuallyEq_schurStep_schurUnstep`: for $`g` continuous at $`0`, its Schur step
+  equals $`g` near $`0`.
+* {forward}`TauCeti.eqOn_schurStep_schurUnstep`: its Schur step is $`g` on the open unit disc.
+* {forward}`TauCeti.eqOn_schurUnstep_iff`: the inverse step is injective on functions on the open
+  unit disc.
+* {forward}`TauCeti.eqOn_schurUnstep_schurStep`: conversely,
+  {forward_lean (ns := TauCeti)}`schurUnstep (f 0) (schurStep f)` equals $`f` on the open unit disc
+  when $`\|f 0\| < 1` and $`f` maps the disc into the closed disc.
 
 ## References
 
-* B. Simon, *OPUC on one foot*, arXiv:math/0502485, version 1 (February 2005), published in
+* B. Simon, _OPUC on one foot_, arXiv:math/0502485, version 1 (February 2005), published in
   Bull. Amer. Math. Soc. 42 (2005): the Schur algorithm (3.1), p. 7.
 -/
 
@@ -47,8 +54,8 @@ open Metric Set Filter Topology
 
 namespace TauCeti
 
-/-- The inverse Schur step `z ↦ (γ + z g z) / (1 + conj γ z g z)`. For `‖γ‖ < 1` it inverts the
-Schur step (Simon, *OPUC on one foot*, (3.1)). -/
+/-- The inverse Schur step $`z \mapsto \frac{\gamma + z g(z)}{1 + \overline{\gamma} z g(z)}`. For
+$`\|\gamma\| < 1` it inverts the Schur step (Simon, _OPUC on one foot_, (3.1)). -/
 noncomputable def schurUnstep (γ : ℂ) (g : ℂ → ℂ) (z : ℂ) : ℂ :=
   (γ + z * g z) / (1 + (starRingEnd ℂ) γ * z * g z)
 
@@ -57,23 +64,24 @@ theorem schurUnstep_apply (γ : ℂ) (g : ℂ → ℂ) (z : ℂ) :
     schurUnstep γ g z = (γ + z * g z) / (1 + (starRingEnd ℂ) γ * z * g z) := by
   rw [schurUnstep]
 
-/-- The inverse Schur step of a function continuous at `0` is continuous at `0`. -/
+/-- The inverse Schur step of a function continuous at $`0` is continuous at $`0`. -/
 theorem continuousAt_schurUnstep_zero (γ : ℂ) {g : ℂ → ℂ} (hg : ContinuousAt g 0) :
     ContinuousAt (schurUnstep γ g) 0 :=
   ContinuousAt.div (by fun_prop) (by fun_prop) (by simp)
 
-/-- The inverse Schur step at `γ` takes the value `γ` at `0`. -/
+/-- The inverse Schur step at {lean}`γ` takes the value {lean}`γ` at $`0`. -/
 @[simp]
 theorem schurUnstep_apply_zero (γ : ℂ) (g : ℂ → ℂ) : schurUnstep γ g 0 = γ := by
   simp [schurUnstep_apply]
 
-/-- The inverse Schur step at `0` multiplies `g` by the variable. -/
+/-- The inverse Schur step at $`0` multiplies {lean}`g` by the variable. -/
 @[simp]
 theorem schurUnstep_zero (g : ℂ → ℂ) : schurUnstep 0 g = fun z ↦ z * g z := by
   ext z
   simp [schurUnstep_apply]
 
-/-- The inverse Schur step at `γ` is the Moebius formula centred at `-γ` applied to `z * g z`. -/
+/-- The inverse Schur step at {lean}`γ` is the Moebius formula centred at $`-\gamma` applied to
+$`z \cdot g(z)`. -/
 theorem schurUnstep_eq_unitDiscMoebiusFormula (γ : ℂ) (g : ℂ → ℂ) :
     schurUnstep γ g =
       fun z ↦ (z * g z - -γ) / (1 - (starRingEnd ℂ) (-γ) * (z * g z)) := by
@@ -81,7 +89,7 @@ theorem schurUnstep_eq_unitDiscMoebiusFormula (γ : ℂ) (g : ℂ → ℂ) :
   rw [schurUnstep_apply, sub_neg_eq_add, add_comm (z * g z), map_neg, neg_mul, sub_neg_eq_add,
     mul_assoc]
 
-/-- For `‖γ‖ < 1`, the inverse Schur step of a Schur function is a Schur function. -/
+/-- For $`\|\gamma\| < 1`, the inverse Schur step of a Schur function is a Schur function. -/
 theorem IsSchurFunction.schurUnstep {γ : ℂ} (hγ : ‖γ‖ < 1) {g : ℂ → ℂ}
     (hg : IsSchurFunction g) : IsSchurFunction (schurUnstep γ g) := by
   rw [schurUnstep_eq_unitDiscMoebiusFormula]
@@ -89,13 +97,15 @@ theorem IsSchurFunction.schurUnstep {γ : ℂ} (hγ : ‖γ‖ < 1) {g : ℂ →
     (differentiableOn_id.mul hg.differentiableOn)
     (mapsTo_ball_id_mul_of_mapsTo_closedBall hg.mapsTo)
 
-/-- If `g` is continuous at `0`, then `z * g z` lies in the open unit disc for `z` near `0`. -/
+/-- If {lean}`g` is continuous at $`0`, then $`z \cdot g(z)` lies in the open unit disc for $`z`
+near $`0`. -/
 private theorem eventually_mul_mem_ball {g : ℂ → ℂ} (hg₀ : ContinuousAt g 0) :
     ∀ᶠ z in 𝓝 0, z * g z ∈ ball (0 : ℂ) 1 :=
   (continuousAt_id.mul hg₀).eventually_mem (by simpa using ball_mem_nhds (0 : ℂ) one_pos)
 
-/-- For `‖γ‖ < 1`, a function `g` that is continuous at `0`, and a point `z` with `z * g z` in the
-open unit disc, the Schur step of `schurUnstep γ g` takes the value `g z` at `z`. -/
+/-- For $`\|\gamma\| < 1`, a function {lean}`g` that is continuous at $`0`, and a point {lean}`z`
+with {lean}`z * g z` in the open unit disc, the Schur step of {lean}`schurUnstep γ g` takes the
+value {lean}`g z` at {lean}`z`. -/
 theorem schurStep_schurUnstep_apply {γ : ℂ} (hγ : ‖γ‖ < 1) {g : ℂ → ℂ}
     (hg₀ : ContinuousAt g 0) {z : ℂ} (hz : z * g z ∈ ball (0 : ℂ) 1) :
     schurStep (schurUnstep γ g) z = g z := by
@@ -120,23 +130,24 @@ theorem schurStep_schurUnstep_apply {γ : ℂ} (hγ : ‖γ‖ < 1) {g : ℂ →
   · simp only [dslope_of_ne _ hne, slope_def_field, hconj z hz, schwarzPickConjugate_apply_zero,
       sub_zero, mul_div_cancel_left₀ _ hne]
 
-/-- For `‖γ‖ < 1` and a function `g` that is continuous at `0`, the Schur step of
-`schurUnstep γ g` equals `g` near `0`. -/
+/-- For $`\|\gamma\| < 1` and a function {lean}`g` that is continuous at $`0`, the Schur step of
+{lean}`schurUnstep γ g` equals {lean}`g` near $`0`. -/
 theorem eventuallyEq_schurStep_schurUnstep {γ : ℂ} (hγ : ‖γ‖ < 1) {g : ℂ → ℂ}
     (hg₀ : ContinuousAt g 0) : schurStep (schurUnstep γ g) =ᶠ[𝓝 0] g :=
   (eventually_mul_mem_ball hg₀).mono fun _ hz ↦ schurStep_schurUnstep_apply hγ hg₀ hz
 
-/-- For `‖γ‖ < 1` and a function `g` that maps the open unit disc into the closed unit disc and
-is continuous at `0`, the Schur step of `schurUnstep γ g` equals `g` on the open unit disc. -/
+/-- For $`\|\gamma\| < 1` and a function {lean}`g` that maps the open unit disc into the closed unit
+disc and is continuous at $`0`, the Schur step of {lean}`schurUnstep γ g` equals {lean}`g` on the
+open unit disc. -/
 theorem eqOn_schurStep_schurUnstep {γ : ℂ} (hγ : ‖γ‖ < 1) {g : ℂ → ℂ}
     (hg : MapsTo g (ball 0 1) (closedBall 0 1)) (hg₀ : ContinuousAt g 0) :
     EqOn (schurStep (schurUnstep γ g)) g (ball 0 1) := fun _ hz ↦
   schurStep_schurUnstep_apply hγ hg₀ (mapsTo_ball_id_mul_of_mapsTo_closedBall hg hz)
 
-/-- **The inverse Schur step is injective on the disc.** For `‖γ‖ < 1` and functions `f`, `g`
-that map the open unit disc into the closed unit disc and are continuous at `0`, the inverse Schur
-steps `schurUnstep γ f` and `schurUnstep γ g` agree on the open unit disc exactly when `f` and `g`
-do. -/
+/-- *The inverse Schur step is injective on the disc.* For $`\|\gamma\| < 1` and functions
+{lean}`f`, {lean}`g` that map the open unit disc into the closed unit disc and are continuous at
+$`0`, the inverse Schur steps {lean}`schurUnstep γ f` and {lean}`schurUnstep γ g` agree on the open
+unit disc exactly when {lean}`f` and {lean}`g` do. -/
 theorem eqOn_schurUnstep_iff {γ : ℂ} (hγ : ‖γ‖ < 1) {f g : ℂ → ℂ}
     (hf : MapsTo f (ball 0 1) (closedBall 0 1)) (hf₀ : ContinuousAt f 0)
     (hg : MapsTo g (ball 0 1) (closedBall 0 1)) (hg₀ : ContinuousAt g 0) :
@@ -151,8 +162,9 @@ theorem eqOn_schurUnstep_iff {γ : ℂ} (hγ : ‖γ‖ < 1) {f g : ℂ → ℂ}
       h.deriv isOpen_ball (mem_ball_self one_pos)]
   · rw [schurStep_apply_of_ne hz₀, schurStep_apply_of_ne hz₀, h₀, h hz]
 
-/-- At a point `z` where `1 - conj (f 0) * f 0` and `1 - conj (f 0) * f z` do not vanish, the
-inverse Schur step at `f 0` of the Schur step of `f` takes the value `f z`. -/
+/-- At a point {lean}`z` where $`1 - \operatorname{conj}(f(0)) \cdot f(0)` and
+$`1 - \operatorname{conj}(f(0)) \cdot f(z)` do not vanish, the inverse Schur step at {lean}`f 0` of
+the Schur step of {lean}`f` takes the value {lean}`f z`. -/
 theorem schurUnstep_schurStep_apply {f : ℂ → ℂ} {z : ℂ}
     (h₀ : 1 - (starRingEnd ℂ) (f 0) * f 0 ≠ 0) (hz : 1 - (starRingEnd ℂ) (f 0) * f z ≠ 0) :
     schurUnstep (f 0) (schurStep f) z = f z := by
@@ -163,8 +175,9 @@ theorem schurUnstep_schurStep_apply {f : ℂ → ℂ} {z : ℂ}
       sub_neg_eq_add]
     exact unitDiscMoebiusFormula_neg_apply_unitDiscMoebiusFormula hz h₀
 
-/-- If `f` maps the open unit disc into the closed unit disc and `‖f 0‖ < 1`, then the inverse
-Schur step at `f 0` of the Schur step of `f` equals `f` on the open unit disc. -/
+/-- If {lean}`f` maps the open unit disc into the closed unit disc and {lean}`‖f 0‖ < 1`, then the
+inverse Schur step at {lean}`f 0` of the Schur step of {lean}`f` equals {lean}`f` on the open unit
+disc. -/
 theorem eqOn_schurUnstep_schurStep {f : ℂ → ℂ} (hf : MapsTo f (ball 0 1) (closedBall 0 1))
     (h₀ : ‖f 0‖ < 1) : EqOn (schurUnstep (f 0) (schurStep f)) f (ball 0 1) := fun _ hz ↦
   schurUnstep_schurStep_apply (one_sub_conj_mul_ne_zero_of_norm_le_one_of_norm_lt_one h₀.le h₀)

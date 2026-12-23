@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Polygon.Edge
 import TauCeti.Analysis.Complex.PlaneSeparation.Segment
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 
+set_option doc.verso true
+
 /-!
 # Closing-side separation from vertex heights
 
@@ -21,8 +23,8 @@ construction of the vertices.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section

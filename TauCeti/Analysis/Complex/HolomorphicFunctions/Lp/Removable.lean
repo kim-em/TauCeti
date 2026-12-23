@@ -22,52 +22,58 @@ import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Complex.Liouville
 import TauCeti.Analysis.Complex.RemovableSingularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removable singularities of square-integrable holomorphic functions
 
-A function holomorphic on a punctured neighbourhood of a point `c` of the plane whose squared norm
-is integrable there extends holomorphically across `c`. This is the `L²` form of Riemann's removable
-singularity theorem: the Bergman space of a punctured disc is that of the disc.
+A function holomorphic on a punctured neighbourhood of a point $`c` of the plane whose squared norm
+is integrable there extends holomorphically across $`c`. This is the $`L^2` form of Riemann's
+removable singularity theorem: the Bergman space of a punctured disc is that of the disc.
 
 The proof reduces to Riemann's theorem in the form
-`Complex.differentiableOn_update_limUnder_of_isLittleO`, which asks for `f(z) = o(|z - c|⁻¹)`. For a
-point `z` at distance `d` from `c`, the disc of radius `d / 2` about `z` avoids `c`, and `f` is
-harmonic there, so the pointwise `L²` bound for harmonic functions
-`InnerProductSpace.HarmonicOnNhd.measureReal_ball_mul_norm_sq_le_setIntegral` gives
+{name}`Complex.differentiableOn_update_limUnder_of_isLittleO`, which asks for
+$`f(z) = o(|z - c|^{-1})`. For a point $`z` at distance $`d` from $`c`, the disc of radius $`d / 2`
+about $`z` avoids $`c`, and $`f` is harmonic there, so the pointwise $`L^2` bound for harmonic
+functions {name}`InnerProductSpace.HarmonicOnNhd.measureReal_ball_mul_norm_sq_le_setIntegral` gives
 
-`‖f z‖² ≤ 4 (π d²)⁻¹ ∫_{0 < |y - c| < 3d/2} ‖f y‖²`,
+$`\|f(z)\|^2 \le 4 (\pi d^2)^{-1} \int_{0 < |y - c| < 3d/2} \|f(y)\|^2`,
 
-and the integral tends to zero with `d` because `‖f‖²` is integrable
-(`TauCeti.HolomorphicFunctions.isLittleO_sub_inv_of_integrableOn_sq_norm`). The integrability of
-`‖f‖²` cannot be weakened to that of `‖f‖ ^ p` for a `p < 2`: the function `(z - c)⁻¹` is
-holomorphic off `c` and `‖·‖ ^ p`-integrable near `c` for every `p < 2`, but has a pole there.
+and the integral tends to zero with $`d` because $`\|f\|^2` is integrable
+({forward}`TauCeti.HolomorphicFunctions.isLittleO_sub_inv_of_integrableOn_sq_norm`). The
+integrability of $`\|f\|^2` cannot be weakened to that of $`\|f\|^p` for a $`p < 2`: the function
+$`(z - c)^{-1}` is holomorphic off $`c` and $`\|\cdot\|^p`-integrable near $`c` for every $`p < 2`,
+but has a pole there.
 
-At the point at infinity, a function `G` holomorphic on `|w| > T` with `‖G‖²` integrable there is
-read through the holomorphic `1`-form `G dw` in the coordinate `q = w⁻¹`. Since `dw = -q⁻² dq` and
-the inversion distorts area by `|q|⁻⁴`
-(`TauCeti.integrableOn_image_iff_integrableOn_norm_deriv_sq_smul`), the coefficient
-`(q²)⁻¹ • G q⁻¹` is again square-integrable on a punctured disc about `0`, so the theorem at a
-point extends it across `q = 0`
-(`TauCeti.HolomorphicFunctions.exists_differentiableOn_eq_inv_sq_smul_comp_inv`).
+At the point at infinity, a function $`G` holomorphic on $`|w| > T` with $`\|G\|^2` integrable there
+is read through the holomorphic $`1`-form $`G \, dw` in the coordinate $`q = w^{-1}`. Since
+$`dw = -q^{-2} dq` and the inversion distorts area by $`|q|^{-4}`
+({name}`TauCeti.integrableOn_image_iff_integrableOn_norm_deriv_sq_smul`), the coefficient
+$`(q^2)^{-1} \cdot G q^{-1}` is again square-integrable on a punctured disc about $`0`, so the
+theorem at a point extends it across $`q = 0`
+({forward}`TauCeti.HolomorphicFunctions.exists_differentiableOn_eq_inv_sq_smul_comp_inv`).
 
 ## Main results
 
-* `TauCeti.HolomorphicFunctions.isLittleO_sub_inv_of_integrableOn_sq_norm`: a holomorphic function
-  with square-integrable norm on a punctured neighbourhood of `c` is `o(|z - c|⁻¹)` at `c`.
-* `TauCeti.HolomorphicFunctions.differentiableOn_update_limUnder_of_integrableOn_sq_norm`: **the
-  `L²` removable singularity theorem.**
-* `TauCeti.HolomorphicFunctions.exists_differentiableOn_eq_inv_sq_smul_comp_inv`: the version at
-  infinity, for the `1`-form `G dw` read in the coordinate `q = w⁻¹`.
-* `TauCeti.HolomorphicFunctions.tendsto_cocompact_of_integrableOn_sq_norm_div_one_add_norm_sq`: a
-  holomorphic function near infinity, square-integrable for the weight `(1 + ‖w‖)⁻²`, tends to
-  `0` there.
-* `TauCeti.HolomorphicFunctions.eqOn_zero_of_integrableOn_sq_norm_div_one_add_norm_sq`: a
-  holomorphic function off a finite set, square-integrable for the weight `(1 + ‖w‖)⁻²`, vanishes.
+* {forward}`TauCeti.HolomorphicFunctions.isLittleO_sub_inv_of_integrableOn_sq_norm`: a holomorphic
+  function with square-integrable norm on a punctured neighbourhood of $`c` is $`o(|z - c|^{-1})` at
+  $`c`.
+* {forward}`TauCeti.HolomorphicFunctions.differentiableOn_update_limUnder_of_integrableOn_sq_norm`:
+  *the $`L^2` removable singularity theorem.*
+* {forward}`TauCeti.HolomorphicFunctions.exists_differentiableOn_eq_inv_sq_smul_comp_inv`: the
+  version at infinity, for the $`1`-form $`G \, dw` read in the coordinate $`q = w^{-1}`.
+* {forward}`TauCeti.HolomorphicFunctions.tendsto_cocompact_of_integrableOn_sq_norm_div_one_add_norm_sq`:
+  a holomorphic function near infinity, square-integrable for the weight $`(1 + \|w\|)^{-2}`, tends
+  to $`0` there.
+* {forward}`TauCeti.HolomorphicFunctions.eqOn_zero_of_integrableOn_sq_norm_div_one_add_norm_sq`: a
+  holomorphic function off a finite set, square-integrable for the weight $`(1 + \|w\|)^{-2}`,
+  vanishes.
 
 ## References
 
-* J. B. Conway, *Functions of One Complex Variable II*, Chapter I, on Bergman spaces.
+* J. B. Conway, _Functions of One Complex Variable II_, Chapter I, on Bergman spaces.
 -/
 
 public section
@@ -79,8 +85,8 @@ namespace TauCeti.HolomorphicFunctions
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
   {f : ℂ → F} {s : Set ℂ} {c : ℂ}
 
-/-- A holomorphic function whose squared norm is integrable on a punctured neighbourhood of `c` is
-`o(|z - c|⁻¹)` at `c`. -/
+/-- A holomorphic function whose squared norm is integrable on a punctured neighbourhood of
+{lean}`c` is $`o(|z - c|^{-1})` at {lean}`c`. -/
 theorem isLittleO_sub_inv_of_integrableOn_sq_norm (hs : s ∈ 𝓝 c)
     (hd : DifferentiableOn ℂ f (s \ {c})) (hi : IntegrableOn (fun z ↦ ‖f z‖ ^ 2) (s \ {c})) :
     f =o[𝓝[≠] c] fun z ↦ (z - c)⁻¹ := by
@@ -125,9 +131,9 @@ theorem isLittleO_sub_inv_of_integrableOn_sq_norm (hs : s ∈ 𝓝 c)
     nlinarith [hmv.trans (hmono.trans hρI.le), Real.pi_pos]
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 hsq
 
-/-- **The `L²` removable singularity theorem.** If `s` is a neighbourhood of `c`, and `f` is
-holomorphic on `s \ {c}` with `‖f‖²` integrable there, then `f`, redefined at `c` to be its limit
-`limUnder (𝓝[≠] c) f`, is holomorphic on `s`. -/
+/-- *The $`L^2` removable singularity theorem.* If {lean}`s` is a neighbourhood of {lean}`c`, and
+{lean}`f` is holomorphic on {lean}`s \ {c}` with $`\|f\|^2` integrable there, then {lean}`f`,
+redefined at {lean}`c` to be its limit {lean}`limUnder (𝓝[≠] c) f`, is holomorphic on {lean}`s`. -/
 theorem differentiableOn_update_limUnder_of_integrableOn_sq_norm (hs : s ∈ 𝓝 c)
     (hd : DifferentiableOn ℂ f (s \ {c})) (hi : IntegrableOn (fun z ↦ ‖f z‖ ^ 2) (s \ {c})) :
     DifferentiableOn ℂ (Function.update f c (limUnder (𝓝[≠] c) f)) s :=
@@ -135,11 +141,11 @@ theorem differentiableOn_update_limUnder_of_integrableOn_sq_norm (hs : s ∈ �
     (isLittleO_sub_inv_of_integrableOn_sq_norm hs hd hi).sub
       (IsBoundedUnder.isLittleO_sub_self_inv isBoundedUnder_const)
 
-/-- **The `L²` removable singularity at infinity.** If `G` is holomorphic on `|w| > T` and `‖G‖²`
-is integrable there, then the holomorphic `1`-form `G dw` read in the coordinate `q = w⁻¹` of the
-point at infinity has a coefficient, `q ↦ (q²)⁻¹ • G q⁻¹` up to sign, that extends holomorphically
-across `q = 0` to the disc `|q| < T⁻¹`. The statement has content only for `0 < T`: for `T ≤ 0`
-Lean's `T⁻¹ ≤ 0` makes that disc empty. -/
+/-- *The $`L^2` removable singularity at infinity.* If {lean}`G` is holomorphic on $`|w| > T` and
+$`\|G\|^2` is integrable there, then the holomorphic $`1`-form $`G \, dw` read in the coordinate
+$`q = w^{-1}` of the point at infinity has a coefficient, $`q \mapsto (q^2)^{-1} \cdot G q^{-1}` up
+to sign, that extends holomorphically across $`q = 0` to the disc $`|q| < T^{-1}`. The statement has
+content only for $`0 < T`: for $`T \le 0` Lean's $`T^{-1} \le 0` makes that disc empty. -/
 theorem exists_differentiableOn_eq_inv_sq_smul_comp_inv {G : ℂ → F} {T : ℝ}
     (hd : DifferentiableOn ℂ G {w | T < ‖w‖})
     (hi : IntegrableOn (fun w ↦ ‖G w‖ ^ 2) {w | T < ‖w‖}) :
@@ -178,9 +184,10 @@ theorem exists_differentiableOn_eq_inv_sq_smul_comp_inv {G : ℂ → F} {T : ℝ
       hHd hHi, fun q _ hq ↦ ?_⟩
   rw [Function.update_of_ne hq]
 
-/-- **Decay at infinity in weighted `L²`.** If `G` is holomorphic on `|w| > T` and
-`‖G w‖² / (1 + ‖w‖)²` is integrable there, then `G` tends to `0` at infinity: the holomorphic
-`1`-form `w⁻¹ G dw`, square-integrable near infinity, extends across the point at infinity. -/
+/-- *Decay at infinity in weighted $`L^2`.* If {lean}`G` is holomorphic on $`|w| > T` and
+$`\|G(w)\|^2 / (1 + \|w\|)^2` is integrable there, then {lean}`G` tends to $`0` at infinity: the
+holomorphic $`1`-form $`w^{-1} G dw`, square-integrable near infinity, extends across the point at
+infinity. -/
 theorem tendsto_cocompact_of_integrableOn_sq_norm_div_one_add_norm_sq {G : ℂ → F} {T : ℝ}
     (hd : DifferentiableOn ℂ G {w | T < ‖w‖})
     (hi : IntegrableOn (fun w ↦ ‖G w‖ ^ 2 / (1 + ‖w‖) ^ 2) {w | T < ‖w‖}) :
@@ -222,8 +229,9 @@ theorem tendsto_cocompact_of_integrableOn_sq_norm_div_one_add_norm_sq {G : ℂ �
   rw [hgq w⁻¹ hq (inv_ne_zero hw0), inv_inv, smul_smul, smul_smul,
     show w⁻¹ * (w⁻¹ ^ 2)⁻¹ * w⁻¹ = 1 by field_simp, one_smul, inv_inv]
 
-/-- **Liouville's theorem in weighted `L²` off a finite set.** If `f` is holomorphic off a finite
-set `S ⊆ ℂ` and `‖f w‖² / (1 + ‖w‖)²` is integrable there, then `f` vanishes off `S`. -/
+/-- *Liouville's theorem in weighted $`L^2` off a finite set.* If {lean}`f` is holomorphic off a
+finite set $`S \subseteq \mathbb{C}` and $`\|f(w)\|^2 / (1 + \|w\|)^2` is integrable there, then
+{lean}`f` vanishes off {lean}`S`. -/
 theorem eqOn_zero_of_integrableOn_sq_norm_div_one_add_norm_sq {S : Set ℂ} (hS : S.Finite)
     (hd : DifferentiableOn ℂ f Sᶜ) (hi : IntegrableOn (fun w ↦ ‖f w‖ ^ 2 / (1 + ‖w‖) ^ 2) Sᶜ) :
     EqOn f 0 Sᶜ := by

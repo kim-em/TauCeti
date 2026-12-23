@@ -10,12 +10,15 @@ import TauCeti.Topology.MetricSpace.Holder
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import Mathlib.Analysis.Normed.Operator.Bilinear
 
+set_option doc.verso true
+
 /-!
 # Uniform smooth-data Hölder gain for the actual Cauchy transform
 
-The normalized integral `π⁻¹ ∫ (w-z)⁻¹ f(z)` gains one derivative, with a fixed-disc estimate
-depending only on the supremum and Hölder constant of the source. The smooth-data estimate is
-obtained from the actual Newtonian potential through `T = -4∂N`, with all normalizations fixed.
+The normalized integral $`\pi^{-1} \int (w-z)^{-1} f(z)` gains one derivative, with a fixed-disc
+estimate depending only on the supremum and Hölder constant of the source. The smooth-data estimate
+is obtained from the actual Newtonian potential through $`T = -4\partial N`, with all normalizations
+fixed.
 -/
 
 public noncomputable section

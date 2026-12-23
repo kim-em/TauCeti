@@ -9,17 +9,20 @@ public import TauCeti.Analysis.Complex.HolomorphicFunctions.Basic
 public import Mathlib.Analysis.Analytic.Order
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.Isomorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite jets of holomorphic functions
 
-The first `n` derivatives at a point give a linear map from holomorphic functions on an
-open domain to `Fin n → ℂ`. Its kernel consists of functions vanishing to order at least
-`n`, and has finite codimension. These kernels let one impose finitely many local conditions
-before estimating restriction to a smaller domain.
+The first $`n` derivatives at a point give a linear map from holomorphic functions on an open domain
+to {forward_lean}`Fin n → ℂ`. Its kernel consists of functions vanishing to order at least $`n`, and
+has finite codimension. These kernels let one impose finitely many local conditions before
+estimating restriction to a smaller domain.
 
 The derivative criterion for vanishing order is Mathlib's
-`natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero`.
+{name}`natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero`.
 -/
 
 public noncomputable section
@@ -34,7 +37,7 @@ local instance (U : Opens ℂ) : AddCommGroup (holomorphicFunctions U) := inferI
 
 variable {U : Opens ℂ} {a : ℂ}
 
-/-- The first `n` derivatives at a point of an open domain, without factorial normalization.
+/-- The first {lean}`n` derivatives at a point of an open domain, without factorial normalization.
 The zeroth derivative is the value of the function. -/
 def jet (ha : a ∈ U) (n : ℕ) : holomorphicFunctions U →ₗ[ℂ] (Fin n → ℂ) where
   toFun f i := iteratedDeriv i (extend f) a
@@ -67,7 +70,7 @@ theorem jet_of (ha : a ∈ U) (n : ℕ) (f : ℂ → ℂ) (hf : DifferentiableOn
 theorem jet_apply (ha : a ∈ U) (n : ℕ) (f : holomorphicFunctions U) (i : Fin n) :
     jet ha n f i = iteratedDeriv i (extend f) a := (rfl)
 
-/-- The `n`-jet vanishes exactly when the function has vanishing order at least `n`. -/
+/-- The {lean}`n`-jet vanishes exactly when the function has vanishing order at least {lean}`n`. -/
 @[simp]
 theorem jet_eq_zero_iff (ha : a ∈ U) (n : ℕ) (f : holomorphicFunctions U) :
     jet ha n f = 0 ↔ (n : ℕ∞) ≤ analyticOrderAt (extend f) a := by
@@ -91,7 +94,8 @@ instance finiteDimensional_quotient_ker_jet (ha : a ∈ U) (n : ℕ) :
   FiniteDimensional.of_injective (jet ha n).quotKerEquivRange.toLinearMap
     (jet ha n).quotKerEquivRange.injective
 
-/-- Imposing the first `n` vanishing derivatives imposes at most `n` independent conditions. -/
+/-- Imposing the first {lean}`n` vanishing derivatives imposes at most {lean}`n` independent
+conditions. -/
 theorem finrank_quotient_ker_jet_le (ha : a ∈ U) (n : ℕ) :
     Module.finrank ℂ (holomorphicFunctions U ⧸ (jet ha n).ker) ≤ n := by
   rw [(jet ha n).quotKerEquivRange.finrank_eq]

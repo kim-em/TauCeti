@@ -13,70 +13,80 @@ public import TauCeti.Analysis.Complex.RiemannSurface.PowerMap
 public import TauCeti.Combinatorics.PermutationTriple.IsoClass
 
 import TauCeti.AlgebraicTopology.ThricePuncturedSphere.RestrictOver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic Belyi pairs
 
-An **analytic Belyi pair** `(X, β)` is a compact connected Riemann surface `X` together with a
-nonconstant holomorphic map `β : X → ℙ¹(ℂ)` to the Riemann sphere `OnePoint ℂ` whose branch values
-lie in `{0, 1, ∞}`; `β` is then a *Belyi map*. Equivalently, `β` is a covering map over the
-complement of `{0, 1, ∞}` (`TauCeti.AnalyticBelyiPair.isCoveringMapOn`, and the constructor
-`TauCeti.AnalyticBelyiPair.ofIsCoveringMapOn`), since a finite holomorphic map of a compact
+An *analytic Belyi pair* $`(X, \beta)` is a compact connected Riemann surface
+{forward (full := TauCeti.AnalyticBelyiPair.X)}`X` together with a nonconstant holomorphic map
+$`\beta : X \to \mathbb{P}^1(\mathbb{C})` to the Riemann sphere {lean}`OnePoint ℂ` whose branch
+values lie in `{0, 1, ∞}`; {forward (full := TauCeti.AnalyticBelyiPair.β)}`β` is then a _Belyi map_.
+Equivalently, {forward (full := TauCeti.AnalyticBelyiPair.β)}`β` is a covering map over the
+complement of `{0, 1, ∞}` ({forward}`TauCeti.AnalyticBelyiPair.isCoveringMapOn`, and the constructor
+{forward}`TauCeti.AnalyticBelyiPair.ofIsCoveringMapOn`), since a finite holomorphic map of a compact
 surface is a covering exactly away from its branch values.
 
-Restricting `β` over the thrice-punctured sphere `ℂ ∖ {0, 1}` gives a finite covering map
-`TauCeti.AnalyticBelyiPair.restrict`, of degree the degree of `β`. Its total space, the surface
-`X` with the finitely many points over `0`, `1` and `∞` removed, is path connected. Its monodromy
-triple, for any numbering of the fibre over the basepoint `1/2`, is therefore a connected
-permutation triple of that degree, and its isomorphism class
-`TauCeti.AnalyticBelyiPair.connectedIsoClass` does not depend on the numbering. This is
-the combinatorial datum attached to the pair, the one through which analytic Belyi pairs are
+Restricting {forward (full := TauCeti.AnalyticBelyiPair.β)}`β` over the thrice-punctured sphere
+`ℂ ∖ {0, 1}` gives a finite covering map {forward}`TauCeti.AnalyticBelyiPair.restrict`, of degree
+the degree of {forward (full := TauCeti.AnalyticBelyiPair.β)}`β`. Its total space, the surface
+{forward (full := TauCeti.AnalyticBelyiPair.X)}`X` with the finitely many points over $`0`, $`1` and
+$`\infty` removed, is path connected. Its monodromy triple, for any numbering of the fibre over the
+basepoint $`1/2`, is therefore a connected permutation triple of that degree, and its isomorphism
+class {forward}`TauCeti.AnalyticBelyiPair.connectedIsoClass` does not depend on the numbering. This
+is the combinatorial datum attached to the pair, the one through which analytic Belyi pairs are
 compared with permutation triples and dessins d'enfants.
 
 ## Main declarations
 
-* `TauCeti.AnalyticBelyiPair`: the carrier, a compact connected Riemann surface with a finite
-  holomorphic map to the sphere whose branch values lie in `{0, 1, ∞}`.
-* `TauCeti.AnalyticBelyiPair.ofIsCoveringMapOn`: a nonconstant holomorphic map to the sphere that
-  is a covering map over the complement of `{0, 1, ∞}` is a Belyi map.
-* `TauCeti.AnalyticBelyiPair.ncard_preimage_singleton`: the fibres of `β` away from `{0, 1, ∞}`
-  have as many points as the degree.
-* `TauCeti.AnalyticBelyiPair.restrict`, `TauCeti.AnalyticBelyiPair.isCoveringMap_restrict`: the
-  restriction of `β` over `ℂ ∖ {0, 1}` is a covering map, with
-  `TauCeti.AnalyticBelyiPair.ncard_restrict_preimage_singleton` points in each fibre.
-* `TauCeti.AnalyticBelyiPair.instPathConnectedSpacePreimageRange`: the total space of this cover
-  is path connected.
-* `TauCeti.AnalyticBelyiPair.isoClass`, `TauCeti.AnalyticBelyiPair.isoClass_eq`: the isomorphism
-  class of the monodromy triple, computed by any numbering of the fibre over `1/2`.
-* `TauCeti.AnalyticBelyiPair.connectedIsoClass`, `TauCeti.AnalyticBelyiPair.connectedIsoClass_eq`:
-  the same class among connected triples (`TauCeti.AnalyticBelyiPair.isConnected_isoClass`).
-* `TauCeti.AnalyticBelyiPair.toTopBranchedCover`: the underlying topological branched cover, whose
-  ramification partitions are formed by the local multiplicities of the Belyi map
-  (`TauCeti.AnalyticBelyiPair.parts_ramificationPartition_toTopBranchedCover`) and whose unbranched
-  part has the monodromy of the pair
-  (`TauCeti.AnalyticBelyiPair.isoClass_monodromyTriple_toTopBranchedCover`).
-* `TauCeti.AnalyticBelyiPair.eq_of_β_of_apply_eq`: two continuous maps over the sphere agree
-  everywhere if they agree at one point over the thrice-punctured sphere.
-* `TauCeti.AnalyticBelyiPair.mdifferentiable_of_β`: a continuous map over the sphere between
-  analytic Belyi pairs is holomorphic.
-* `TauCeti.AnalyticBelyiPair.pow`: the power map `z ↦ z ^ n` of the sphere, of degree `n`
-  (`TauCeti.AnalyticBelyiPair.degree_β_pow`), unramified over `1`
-  (`TauCeti.AnalyticBelyiPair.one_notMem_branchValues_β_pow`).
-* `TauCeti.AnalyticBelyiPair.chebyshev`: the map `z ↦ 4z(1 - z)` of the sphere, of degree `2`
-  (`TauCeti.AnalyticBelyiPair.degree_β_chebyshev`), with branch values `1` and `∞`
-  (`TauCeti.AnalyticBelyiPair.branchValues_β_chebyshev`); its fibres and local multiplicities
-  over `0`, `1` and `∞` are `TauCeti.RiemannSurface.preimage_onePointMap_four_mul_mul_one_sub_zero`
-  and its companions in `TauCeti.Analysis.Complex.RiemannSurface.ChebyshevMap`.
+* {forward}`TauCeti.AnalyticBelyiPair`: the carrier, a compact connected Riemann surface with a
+  finite holomorphic map to the sphere whose branch values lie in `{0, 1, ∞}`.
+* {forward}`TauCeti.AnalyticBelyiPair.ofIsCoveringMapOn`: a nonconstant holomorphic map to the
+  sphere that is a covering map over the complement of `{0, 1, ∞}` is a Belyi map.
+* {forward}`TauCeti.AnalyticBelyiPair.ncard_preimage_singleton`: the fibres of
+  {forward (full := TauCeti.AnalyticBelyiPair.β)}`β` away from `{0, 1, ∞}` have as many points as
+  the degree.
+* {forward}`TauCeti.AnalyticBelyiPair.restrict`,
+  {forward}`TauCeti.AnalyticBelyiPair.isCoveringMap_restrict`: the restriction of
+  {forward (full := TauCeti.AnalyticBelyiPair.β)}`β` over `ℂ ∖ {0, 1}` is a covering map, with
+  {forward}`TauCeti.AnalyticBelyiPair.ncard_restrict_preimage_singleton` points in each fibre.
+* {forward}`TauCeti.AnalyticBelyiPair.instPathConnectedSpacePreimageRange`: the total space of this
+  cover is path connected.
+* {forward}`TauCeti.AnalyticBelyiPair.isoClass`, {forward}`TauCeti.AnalyticBelyiPair.isoClass_eq`:
+  the isomorphism class of the monodromy triple, computed by any numbering of the fibre over $`1/2`.
+* {forward}`TauCeti.AnalyticBelyiPair.connectedIsoClass`,
+  {forward}`TauCeti.AnalyticBelyiPair.connectedIsoClass_eq`: the same class among connected triples
+  ({forward}`TauCeti.AnalyticBelyiPair.isConnected_isoClass`).
+* {forward}`TauCeti.AnalyticBelyiPair.toTopBranchedCover`: the underlying topological branched
+  cover, whose ramification partitions are formed by the local multiplicities of the Belyi map
+  ({forward}`TauCeti.AnalyticBelyiPair.parts_ramificationPartition_toTopBranchedCover`) and whose
+  unbranched part has the monodromy of the pair
+  ({forward}`TauCeti.AnalyticBelyiPair.isoClass_monodromyTriple_toTopBranchedCover`).
+* {forward}`TauCeti.AnalyticBelyiPair.eq_of_β_of_apply_eq`: two continuous maps over the sphere
+  agree everywhere if they agree at one point over the thrice-punctured sphere.
+* {forward}`TauCeti.AnalyticBelyiPair.mdifferentiable_of_β`: a continuous map over the sphere
+  between analytic Belyi pairs is holomorphic.
+* {forward}`TauCeti.AnalyticBelyiPair.pow`: the power map $`z \mapsto z^n` of the sphere, of degree
+  $`n` ({forward}`TauCeti.AnalyticBelyiPair.degree_β_pow`), unramified over $`1`
+  ({forward}`TauCeti.AnalyticBelyiPair.one_notMem_branchValues_β_pow`).
+* {forward}`TauCeti.AnalyticBelyiPair.chebyshev`: the map $`z \mapsto 4z(1 - z)` of the sphere, of
+  degree $`2` ({forward}`TauCeti.AnalyticBelyiPair.degree_β_chebyshev`), with branch values $`1` and
+  $`\infty` ({forward}`TauCeti.AnalyticBelyiPair.branchValues_β_chebyshev`); its fibres and local
+  multiplicities over $`0`, $`1` and $`\infty` are
+  {name}`TauCeti.RiemannSurface.preimage_onePointMap_four_mul_mul_one_sub_zero` and its companions
+  in {module}`TauCeti.Analysis.Complex.RiemannSurface.ChebyshevMap`.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer 1981,
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer 1981,
   §8, Theorem 8.5 (uniqueness of the extension of an unbranched covering across a finite set).
 * E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
   d'Enfants*, London Mathematical Society Student Texts 79, Cambridge University Press, 2012,
   §2.7 (the monodromy and the covering group of a morphism), Chapter 3 (Belyi functions and Belyi
   pairs) and §4.3 (the monodromy of a Belyi pair).
-* L. Schneps, *Dessins d'enfants on the Riemann sphere*, in *The Grothendieck Theory of Dessins
+* L. Schneps, _Dessins d'enfants on the Riemann sphere_, in *The Grothendieck Theory of Dessins
   d'Enfants*, London Mathematical Society Lecture Note Series 200, Cambridge University Press,
   1994.
 -/
@@ -94,14 +104,17 @@ namespace TauCeti
 open RiemannSurface ThricePuncturedSphere
 
 open scoped ContDiff in
-/-- An **analytic Belyi pair**: a compact connected Riemann surface `X`, carried by the unbundled
-instances on its type, together with a finite holomorphic map `β : X → OnePoint ℂ` to the Riemann
-sphere, the **Belyi map**, all of whose branch values lie in `{0, 1, ∞}`.
+/-- An *analytic Belyi pair*: a compact connected Riemann surface
+{forward (full := TauCeti.AnalyticBelyiPair.X)}`X`, carried by the unbundled instances on its type,
+together with a finite holomorphic map `β : X → OnePoint ℂ` to the Riemann sphere, the *Belyi map*,
+all of whose branch values lie in `{0, 1, ∞}`.
 
-On a compact connected surface every nonconstant holomorphic map is finite, so `β` is just a
-nonconstant holomorphic map (`TauCeti.AnalyticBelyiPair.ofIsCoveringMapOn` builds a pair from
-these data). The condition on the branch values says that `β` is a covering map over the
-complement of `{0, 1, ∞}` (`TauCeti.AnalyticBelyiPair.isCoveringMapOn`). -/
+On a compact connected surface every nonconstant holomorphic map is finite, so
+{forward (full := TauCeti.AnalyticBelyiPair.β)}`β` is just a nonconstant holomorphic map
+({forward}`TauCeti.AnalyticBelyiPair.ofIsCoveringMapOn` builds a pair from these data). The
+condition on the branch values says that {forward (full := TauCeti.AnalyticBelyiPair.β)}`β` is a
+covering map over the complement of `{0, 1, ∞}`
+({forward}`TauCeti.AnalyticBelyiPair.isCoveringMapOn`). -/
 structure AnalyticBelyiPair : Type (u + 1) where
   /-- The Riemann surface of the pair. -/
   X : Type u
@@ -113,7 +126,7 @@ structure AnalyticBelyiPair : Type (u + 1) where
   [instConnectedSpace : ConnectedSpace X]
   /-- The Belyi map of the pair. -/
   β : FiniteHolomorphicMap X (OnePoint ℂ)
-  /-- The Belyi map is unramified over every point other than `0`, `1` and `∞`. -/
+  /-- The Belyi map is unramified over every point other than $`0`, $`1` and $`\infty`. -/
   branchValues_subset : β.branchValues ⊆ marked
 
 attribute [instance] AnalyticBelyiPair.instTopologicalSpace AnalyticBelyiPair.instChartedSpace
@@ -138,8 +151,8 @@ theorem isCoveringMapOn :
     simpa [mem_marked] using P.branchValues_subset hy
 
 open scoped ContDiff in
-/-- An analytic Belyi pair from a nonconstant holomorphic map `f` from a compact connected Riemann
-surface to the sphere which is a covering map over the complement of `{0, 1, ∞}`. -/
+/-- An analytic Belyi pair from a nonconstant holomorphic map {lean}`f` from a compact connected
+Riemann surface to the sphere which is a covering map over the complement of `{0, 1, ∞}`. -/
 -- The body is exposed so that the surface of the pair is `X` by definition.
 @[expose]
 def ofIsCoveringMapOn (X : Type u) [TopologicalSpace X] [ChartedSpace ℂ X]
@@ -182,10 +195,10 @@ theorem isLocalPowerAt_localMultiplicity (P : AnalyticBelyiPair.{u}) (z : P.X) :
   RiemannSurface.isLocalPowerAt_localMultiplicity
     (.of_forall fun y ↦ P.β.holomorphic y) (P.β.not_eventuallyConst z)
 
-/-- **The topological branched cover underlying an analytic Belyi pair.** The supplied equality
+/-- *The topological branched cover underlying an analytic Belyi pair.* The supplied equality
 records the degree in the index. Its local power models are the holomorphic local normal forms,
 and its topological local degree agrees with analytic local multiplicity
-(`TauCeti.AnalyticBelyiPair.localDegree_toTopBranchedCover`). -/
+({forward}`TauCeti.AnalyticBelyiPair.localDegree_toTopBranchedCover`). -/
 -- The body is exposed so that the total space of the branched cover is `P.X` by definition.
 @[expose]
 def toTopBranchedCover (P : AnalyticBelyiPair.{u}) {n : ℕ}
@@ -221,8 +234,8 @@ theorem localDegree_toTopBranchedCover (P : AnalyticBelyiPair.{u}) {n : ℕ}
     (P.toTopBranchedCover hdegree).localDegree z = localMultiplicity P.β z :=
   (P.toTopBranchedCover hdegree).localDegree_eq_iff.2 (P.isLocalPowerAt_localMultiplicity z)
 
-/-- The ramification partition over `y` of the topological branched cover underlying a pair is
-formed by the analytic local multiplicities of its Belyi map at the points over `y`. -/
+/-- The ramification partition over {lean}`y` of the topological branched cover underlying a pair is
+formed by the analytic local multiplicities of its Belyi map at the points over {lean}`y`. -/
 theorem parts_ramificationPartition_toTopBranchedCover (P : AnalyticBelyiPair.{u}) {n : ℕ}
     (hdegree : degree P.β = n) (y : OnePoint ℂ) :
     ((P.toTopBranchedCover hdegree).ramificationPartition y).parts =
@@ -232,19 +245,21 @@ theorem parts_ramificationPartition_toTopBranchedCover (P : AnalyticBelyiPair.{u
   -- (`TauCeti.AnalyticBelyiPair.toTopBranchedCover_π_apply` is `rfl`).
   exact Multiset.map_congr rfl fun z _ ↦ P.localDegree_toTopBranchedCover hdegree z
 
-/-- The ordered triple of analytic ramification partitions of `P.β` over `0`, `1` and `∞`. -/
+/-- The ordered triple of analytic ramification partitions of {lean}`P.β` over $`0`, $`1` and
+$`\infty`. -/
 def ramificationPartitions (P : AnalyticBelyiPair.{u}) : Multiset ℕ × Multiset ℕ × Multiset ℕ :=
   ((P.β.finite_fiber ((0 : ℂ) : OnePoint ℂ)).toFinset.val.map (localMultiplicity P.β),
     (P.β.finite_fiber ((1 : ℂ) : OnePoint ℂ)).toFinset.val.map (localMultiplicity P.β),
     (P.β.finite_fiber (∞ : OnePoint ℂ)).toFinset.val.map (localMultiplicity P.β))
 
-/-- Unfold `AnalyticBelyiPair.ramificationPartitions` into its `0`, `1` and `∞` components. -/
+/-- Unfold {name}`AnalyticBelyiPair.ramificationPartitions` into its $`0`, $`1` and $`\infty`
+components. -/
 theorem ramificationPartitions_def (P : AnalyticBelyiPair.{u}) : P.ramificationPartitions =
     ((P.β.finite_fiber ((0 : ℂ) : OnePoint ℂ)).toFinset.val.map (localMultiplicity P.β),
       (P.β.finite_fiber ((1 : ℂ) : OnePoint ℂ)).toFinset.val.map (localMultiplicity P.β),
       (P.β.finite_fiber (∞ : OnePoint ℂ)).toFinset.val.map (localMultiplicity P.β)) := (rfl)
 
-/-- `P.toTopBranchedCover h` has the same ramification partitions as `P`. -/
+/-- {lean}`P.toTopBranchedCover h` has the same ramification partitions as {lean}`P`. -/
 @[simp] theorem ramificationPartitions_toTopBranchedCover (P : AnalyticBelyiPair.{u}) {n : ℕ}
     (h : degree P.β = n) :
     (P.toTopBranchedCover h).ramificationPartitions = P.ramificationPartitions := by
@@ -253,10 +268,11 @@ theorem ramificationPartitions_def (P : AnalyticBelyiPair.{u}) : P.ramificationP
 
 /-! ### Maps over the sphere are holomorphic -/
 
-/-- **A continuous map over the sphere between analytic Belyi pairs is holomorphic.** Away from
-the points over `0`, `1` and `∞`, `f` lifts the Belyi map of `P` through that of `Q`, which is a
-local biholomorphism there; the finitely many points over `0`, `1` and `∞` are removable
-singularities. So the complex structure of a pair is determined by its Belyi map. -/
+/-- *A continuous map over the sphere between analytic Belyi pairs is holomorphic.* Away from the
+points over $`0`, $`1` and $`\infty`, {lean}`f` lifts the Belyi map of {lean}`P` through that of
+{lean}`Q`, which is a local biholomorphism there; the finitely many points over $`0`, $`1` and
+$`\infty` are removable singularities. So the complex structure of a pair is determined by its Belyi
+map. -/
 theorem mdifferentiable_of_β {P : AnalyticBelyiPair.{u}} {Q : AnalyticBelyiPair.{v}}
     {f : P.X → Q.X} (hf : Continuous f) (hβ : ∀ x, Q.β (f x) = P.β x) :
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f := by
@@ -285,9 +301,9 @@ theorem mdifferentiable_of_β {P : AnalyticBelyiPair.{u}} {Q : AnalyticBelyiPair
 
 /-! ### The cover of the thrice-punctured sphere -/
 
-/-- The Belyi map restricted to the points of `X` over the thrice-punctured sphere `ℂ ∖ {0, 1}`,
-as a map to `ℂ ∖ {0, 1}`: this is the finite cover of the thrice-punctured sphere attached to the
-pair (`TauCeti.AnalyticBelyiPair.isCoveringMap_restrict`). -/
+/-- The Belyi map restricted to the points of {name}`X` over the thrice-punctured sphere
+`ℂ ∖ {0, 1}`, as a map to `ℂ ∖ {0, 1}`: this is the finite cover of the thrice-punctured sphere
+attached to the pair ({forward}`TauCeti.AnalyticBelyiPair.isCoveringMap_restrict`). -/
 def restrict : P.β ⁻¹' range toOnePoint → ThricePuncturedSphere :=
   restrictOver P.β
 
@@ -297,7 +313,7 @@ theorem coe_restrict_apply (x : P.β ⁻¹' range toOnePoint) :
     (((P.restrict x : ThricePuncturedSphere) : ℂ) : OnePoint ℂ) = P.β x :=
   coe_restrictOver_apply P.β x
 
-/-- **The cover attached to an analytic Belyi pair.** The Belyi map restricted over the
+/-- *The cover attached to an analytic Belyi pair.* The Belyi map restricted over the
 thrice-punctured sphere `ℂ ∖ {0, 1}` is a covering map. -/
 theorem isCoveringMap_restrict : IsCoveringMap P.restrict :=
   isCoveringMap_restrictOver <| by
@@ -315,7 +331,8 @@ theorem restrict_toTopBranchedCover {n : ℕ} (hdegree : degree P.β = n) :
   funext fun z ↦ Subtype.ext <| OnePoint.coe_injective <|
     ((P.toTopBranchedCover hdegree).coe_restrict_apply z).trans (P.coe_restrict_apply z).symm
 
-/-- The points of `X` over a point `z` of `ℂ ∖ {0, 1}` are the fibre of the Belyi map over `z`. -/
+/-- The points of {name}`X` over a point {lean}`z` of `ℂ ∖ {0, 1}` are the fibre of the Belyi map
+over {lean}`z`. -/
 theorem image_val_restrict_preimage_singleton (z : ThricePuncturedSphere) :
     (↑) '' (P.restrict ⁻¹' {z}) = P.β ⁻¹' {toOnePoint z} :=
   image_val_restrictOver_preimage_singleton P.β z
@@ -337,14 +354,14 @@ theorem ncard_restrict_preimage_singleton (z : ThricePuncturedSphere) :
   simpa only [mem_compl_iff, mem_marked, mem_insert_iff, mem_singleton_iff] using hz
 
 /-- A numbering of a fibre of the cover of `ℂ ∖ {0, 1}` attached to an analytic Belyi pair by
-`Fin n` determines the degree of the pair: it is `n`. -/
+{lean}`Fin n` determines the degree of the pair: it is {lean}`n`. -/
 theorem degree_β_eq_of_restrict_preimage_singleton_equiv {z : ThricePuncturedSphere} {n : ℕ}
     (ν : P.restrict ⁻¹' {z} ≃ Fin n) : degree P.β = n := by
   rw [← P.ncard_restrict_preimage_singleton z, ← Nat.card_coe_set_eq, Nat.card_congr ν,
     Nat.card_fin]
 
 /-- Every fibre of the cover of `ℂ ∖ {0, 1}` attached to an analytic Belyi pair can be numbered by
-`Fin (degree P.β)`. -/
+{lean}`Fin (degree P.β)`. -/
 theorem nonempty_restrict_preimage_singleton_equiv (z : ThricePuncturedSphere) :
     Nonempty (P.restrict ⁻¹' {z} ≃ Fin (degree P.β)) := by
   have := (P.finite_restrict_preimage_singleton z).to_subtype
@@ -353,15 +370,15 @@ theorem nonempty_restrict_preimage_singleton_equiv (z : ThricePuncturedSphere) :
 
 /-! ### The monodromy triple -/
 
-/-- **The permutation triple of an analytic Belyi pair**, up to isomorphism: the isomorphism class
+/-- *The permutation triple of an analytic Belyi pair*, up to isomorphism: the isomorphism class
 of the monodromy triple of the cover of `ℂ ∖ {0, 1}` attached to the pair. It is computed by any
-numbering of the fibre over `1/2` (`TauCeti.AnalyticBelyiPair.isoClass_eq`). -/
+numbering of the fibre over $`1/2` ({forward}`TauCeti.AnalyticBelyiPair.isoClass_eq`). -/
 def isoClass : PermutationTriple.IsoClass (degree P.β) :=
   .mk (P.isCoveringMap_restrict.monodromyTriple
     (P.nonempty_restrict_preimage_singleton_equiv basePt).some)
 
 /-- The permutation triple of an analytic Belyi pair is the class of the monodromy triple for any
-numbering of the fibre over `1/2`. -/
+numbering of the fibre over $`1/2`. -/
 theorem isoClass_eq (ν : P.restrict ⁻¹' {basePt} ≃ Fin (degree P.β)) :
     P.isoClass = .mk (P.isCoveringMap_restrict.monodromyTriple ν) :=
   P.isCoveringMap_restrict.isoClass_monodromyTriple_eq _ _
@@ -383,8 +400,8 @@ theorem isoClass_monodromyTriple_toTopBranchedCover {n : ℕ} (hdegree : degree 
 
 /-! ### Connectedness of the cover -/
 
-/-- **The cover attached to an analytic Belyi pair is path connected.** Its total space is the
-connected surface `X` with the finitely many points over `0`, `1` and `∞` removed. -/
+/-- *The cover attached to an analytic Belyi pair is path connected.* Its total space is the
+connected surface {name}`X` with the finitely many points over $`0`, $`1` and $`\infty` removed. -/
 instance instPathConnectedSpacePreimageRange :
     PathConnectedSpace (P.β ⁻¹' range toOnePoint) :=
   -- The projection of `P.toTopBranchedCover rfl` is `⟨P.β, _⟩`, whose coercion is `P.β` by
@@ -411,7 +428,7 @@ theorem eq_of_β_of_apply_eq {P : AnalyticBelyiPair.{u}} {Q : AnalyticBelyiPair.
     fun z hz ↦ congrArg Subtype.val (congrFun he ⟨z, hz⟩)
 
 /-- Evaluating a family of continuous maps over the sphere at an unbranched point and
-numbering its target fibre embeds the family into `Fin (degree Q.β)`. -/
+numbering its target fibre embeds the family into {lean}`Fin (degree Q.β)`. -/
 theorem nonempty_embedding_fin_degree {P : AnalyticBelyiPair.{u}} {Q : AnalyticBelyiPair.{v}}
     {F : Type*} [FunLike F P.X Q.X] (hc : ∀ f : F, Continuous f)
     (hβ : ∀ (f : F) x, Q.β (f x) = P.β x) : Nonempty (F ↪ Fin (degree Q.β)) := by
@@ -431,9 +448,9 @@ theorem isConnected_isoClass : P.isoClass.IsConnected := by
     PermutationTriple.IsoClass.isConnected_mk]
   exact P.isCoveringMap_restrict.isConnected_monodromyTriple _
 
-/-- **The connected permutation triple of an analytic Belyi pair**, up to isomorphism: the class
-`TauCeti.AnalyticBelyiPair.isoClass`, as a class of connected triples. It is computed by any
-numbering of the fibre over `1/2` (`TauCeti.AnalyticBelyiPair.connectedIsoClass_eq`). -/
+/-- *The connected permutation triple of an analytic Belyi pair*, up to isomorphism: the class
+{name}`TauCeti.AnalyticBelyiPair.isoClass`, as a class of connected triples. It is computed by any
+numbering of the fibre over $`1/2` ({forward}`TauCeti.AnalyticBelyiPair.connectedIsoClass_eq`). -/
 def connectedIsoClass : ConnectedIsoClass (degree P.β) :=
   .mk ⟨P.isCoveringMap_restrict.monodromyTriple
       (P.nonempty_restrict_preimage_singleton_equiv basePt).some,
@@ -446,7 +463,7 @@ theorem forget_connectedIsoClass : P.connectedIsoClass.forget = P.isoClass := by
   rw [connectedIsoClass, ConnectedIsoClass.forget_mk, P.isoClass_eq]
 
 /-- The connected permutation triple of an analytic Belyi pair is the class of the monodromy
-triple for any numbering of the fibre over `1/2`. -/
+triple for any numbering of the fibre over $`1/2`. -/
 theorem connectedIsoClass_eq (ν : P.restrict ⁻¹' {basePt} ≃ Fin (degree P.β)) :
     P.connectedIsoClass = .mk ⟨P.isCoveringMap_restrict.monodromyTriple ν,
       P.isCoveringMap_restrict.isConnected_monodromyTriple ν⟩ :=
@@ -455,9 +472,10 @@ theorem connectedIsoClass_eq (ν : P.restrict ⁻¹' {basePt} ≃ Fin (degree P.
 
 /-! ### The power maps -/
 
-/-- **The power maps are Belyi maps.** For `n ≠ 0`, the Riemann sphere with the power map
-`z ↦ z ^ n` is an analytic Belyi pair; it is ramified of index `n` over `0` and `∞` and
-unramified elsewhere. For `n = 1` it is the trivial pair, the identity of the sphere. -/
+/-- *The power maps are Belyi maps.* For $`n \ne 0`, the Riemann sphere with the power map
+$`z \mapsto z^n` is an analytic Belyi pair; it is ramified of index {lean}`n` over $`0` and
+$`\infty` and unramified elsewhere. For $`n = 1` it is the trivial pair, the identity of the sphere.
+-/
 -- The body is exposed so that the surface of the pair is `OnePoint ℂ` by definition.
 @[expose]
 def pow {n : ℕ} (hn : n ≠ 0) : AnalyticBelyiPair.{0} where
@@ -470,11 +488,11 @@ def pow {n : ℕ} (hn : n ≠ 0) : AnalyticBelyiPair.{0} where
 theorem coe_β_pow {n : ℕ} (hn : n ≠ 0) : ⇑(pow hn).β = OnePoint.map fun z : ℂ ↦ z ^ n :=
   FiniteHolomorphicMap.coe_spherePow hn
 
-/-- The power map `z ↦ z ^ n` of the sphere is a Belyi map of degree `n`. -/
+/-- The power map $`z \mapsto z^n` of the sphere is a Belyi map of degree {lean}`n`. -/
 theorem degree_β_pow {n : ℕ} (hn : n ≠ 0) : degree (pow hn).β = n :=
   (congrArg degree (coe_β_pow hn)).trans degree_onePointMap_pow
 
-/-- The power map `z ↦ z ^ n` is unramified over `1`. -/
+/-- The power map $`z \mapsto z^n` is unramified over $`1`. -/
 theorem one_notMem_branchValues_β_pow {n : ℕ} (hn : n ≠ 0) :
     ((1 : ℂ) : OnePoint ℂ) ∉ (pow hn).β.branchValues := fun h ↦ by
   -- `(pow hn).β` is `spherePow hn` by definition.
@@ -482,11 +500,12 @@ theorem one_notMem_branchValues_β_pow {n : ℕ} (hn : n ≠ 0) :
 
 end AnalyticBelyiPair
 
-/-- **The map `z ↦ 4z(1 - z)` is a Belyi map.** The Riemann sphere with the map `z ↦ 4z(1 - z)`,
-sending `∞` to `∞`, is an analytic Belyi pair of degree `2`. It is unramified over `0`, whose
-preimages are `0` and `1`, and ramified of index `2` over `1`, at `1/2`, and over `∞`, at `∞`, so
-its ramification partitions over `0`, `1` and `∞` are `[1, 1]`, `[2]` and `[2]`. The map is
-`z ↦ (1 - T₂(1 - 2z)) / 2` for the Chebyshev polynomial `T₂ = 2x² - 1`. -/
+/-- *The map $`z \mapsto 4z(1 - z)` is a Belyi map.* The Riemann sphere with the map
+$`z \mapsto 4z(1 - z)`, sending $`\infty` to $`\infty`, is an analytic Belyi pair of degree $`2`. It
+is unramified over $`0`, whose preimages are $`0` and $`1`, and ramified of index $`2` over $`1`, at
+$`1/2`, and over $`\infty`, at $`\infty`, so its ramification partitions over $`0`, $`1` and
+$`\infty` are $`[1, 1]`, $`[2]` and $`[2]`. The map is $`z \mapsto (1 - T_2(1 - 2z)) / 2` for the
+Chebyshev polynomial $`T_2 = 2x^2 - 1`. -/
 -- The body is exposed so that the surface of the pair is `OnePoint ℂ` by definition.
 @[expose]
 def AnalyticBelyiPair.chebyshev : AnalyticBelyiPair.{0} where
@@ -498,18 +517,19 @@ def AnalyticBelyiPair.chebyshev : AnalyticBelyiPair.{0} where
 
 namespace AnalyticBelyiPair
 
-/-- The Belyi map of `chebyshev` is the map `z ↦ 4z(1 - z)` of the sphere. -/
+/-- The Belyi map of {name}`chebyshev` is the map $`z \mapsto 4z(1 - z)` of the sphere. -/
 @[simp]
 theorem coe_β_chebyshev : ⇑chebyshev.β = OnePoint.map fun z : ℂ ↦ 4 * z * (1 - z) :=
   (FiniteHolomorphicMap.coe_spherePolynomial _).trans
     RiemannSurface.onePointMap_eval_four_mul_X_mul_one_sub_X
 
-/-- The Belyi map `z ↦ 4z(1 - z)` has degree `2`. -/
+/-- The Belyi map $`z \mapsto 4z(1 - z)` has degree $`2`. -/
 theorem degree_β_chebyshev : degree chebyshev.β = 2 :=
   -- The surface of `chebyshev` is `OnePoint ℂ` by definition, so `coe_β_chebyshev` applies.
   (congrArg degree coe_β_chebyshev).trans degree_onePointMap_four_mul_mul_one_sub
 
-/-- The branch values of `z ↦ 4z(1 - z)` are exactly `1` and `∞`: it is unramified over `0`. -/
+/-- The branch values of $`z \mapsto 4z(1 - z)` are exactly $`1` and $`\infty`: it is unramified
+over $`0`. -/
 @[simp]
 theorem branchValues_β_chebyshev : chebyshev.β.branchValues = {((1 : ℂ) : OnePoint ℂ), ∞} :=
   -- `chebyshev.β` is the polynomial map of `4X(1 - X)` by definition.

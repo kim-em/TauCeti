@@ -11,19 +11,22 @@ import TauCeti.Analysis.Calculus.FDeriv.RestrictScalars
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Prod
 import TauCeti.Analysis.Calculus.ParametricFDeriv
 import TauCeti.Analysis.Complex.Wirtinger.Holomorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parameter derivatives of holomorphic families
 
-Let `h : E → V → W` be a family of maps from a complex normed space `V` to a complex normed space
-`W`, depending on a parameter in a real normed space `E`. If `h` is jointly `C^(k+1)` and each
-`h y` is holomorphic, then every parameter derivative `w ↦ D_yᵏ h (y, w)` is again holomorphic in
-`w`, as a map into the complex normed space of `k`-multilinear maps on `E`.
+Let $`h : E \to V \to W` be a family of maps from a complex normed space $`V` to a complex normed
+space $`W`, depending on a parameter in a real normed space $`E`. If $`h` is jointly $`C^{k+1}` and
+each $`h(y)` is holomorphic, then every parameter derivative $`w \mapsto D_y^k h (y, w)` is again
+holomorphic in $`w`, as a map into the complex normed space of $`k`-multilinear maps on $`E`.
 
-For `k = 1` this is the symmetry of mixed second derivatives: the derivative in `w` of
-`D_y h (y, w)` in the direction `u` is `D_y (D_w h (y, w) u)`, and `D_w h (y, w)` commutes with
-multiplication by `i` for every `y`, hence so does its derivative in `y`. The higher derivatives
-follow by induction, since `D_y^(k+1) h` is the derivative in `y` of `D_yᵏ h`.
+For $`k = 1` this is the symmetry of mixed second derivatives: the derivative in $`w` of
+$`D_y h (y, w)` in the direction $`u` is $`D_y (D_w h (y, w) u)`, and $`D_w h (y, w)` commutes with
+multiplication by $`i` for every $`y`, hence so does its derivative in $`y`. The higher derivatives
+follow by induction, since $`D_y^{k+1} h` is the derivative in $`y` of $`D_y^k h`.
 
 This is what lets an operator built from point evaluations and fixed holomorphic functions, such
 as a finite-rank Runge approximation operator in one variable, be applied to every parameter
@@ -31,16 +34,16 @@ derivative of a smooth family of holomorphic functions.
 
 ## Main results
 
-* `TauCeti.differentiableAt_fderiv_slice`: the parameter derivative of a jointly `C²` family that
-  is holomorphic at `z` for nearby parameters is holomorphic at `z`.
-* `TauCeti.differentiableAt_iteratedFDeriv_slice`: the same for the `k`-th parameter derivative of
-  a jointly `C^(k+1)` family.
-* `ContDiffOn.differentiableOn_iteratedFDeriv_slice`: on open sets, the `k`-th parameter
-  derivative of a jointly `C^n` family of holomorphic maps, `k + 1 ≤ n`, is holomorphic.
+* {forward}`TauCeti.differentiableAt_fderiv_slice`: the parameter derivative of a jointly $`C^2`
+  family that is holomorphic at $`z` for nearby parameters is holomorphic at $`z`.
+* {forward}`TauCeti.differentiableAt_iteratedFDeriv_slice`: the same for the $`k`-th parameter
+  derivative of a jointly $`C^{k+1}` family.
+* {forward}`ContDiffOn.differentiableOn_iteratedFDeriv_slice`: on open sets, the $`k`-th parameter
+  derivative of a jointly $`C^n` family of holomorphic maps, $`k + 1 \le n`, is holomorphic.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed.,
   North-Holland, 1990, Chapter I, §1.2 (differentiation of holomorphic families in a parameter).
 -/
 
@@ -53,9 +56,10 @@ namespace TauCeti
 variable {E V W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W]
 
-/-- **Parameter derivatives of holomorphic families are holomorphic.** Let `h : E → V → W` be
-jointly `C²` at `(x, z)`, and let `h y` be complex differentiable at `z` for every `y` near `x`.
-Then the parameter derivative `w ↦ D_y h (x, w)` is complex differentiable at `z`. -/
+/-- *Parameter derivatives of holomorphic families are holomorphic.* Let $`h : E \to V \to W` be
+jointly $`C^2` at $`(x, z)`, and let $`h(y)` be complex differentiable at {lean}`z` for every $`y`
+near {lean}`x`. Then the parameter derivative $`w \mapsto D_y h (x, w)` is complex differentiable at
+{lean}`z`. -/
 theorem differentiableAt_fderiv_slice {h : E → V → W} {x : E} {z : V}
     (hh : ContDiffAt ℝ 2 (Function.uncurry h) (x, z))
     (hz : ∀ᶠ y in 𝓝 x, DifferentiableAt ℂ (h y) z) :
@@ -82,10 +86,11 @@ theorem differentiableAt_fderiv_slice {h : E → V → W} {x : E} {z : V}
   ext u v
   simp [conjWirtingerDeriv_apply, hD.fderiv, hφI, φ, smul_smul, mul_assoc]
 
-/-- **Iterated parameter derivatives of holomorphic families are holomorphic.** Let
-`h : E → V → W` be jointly `C^(k+1)` at `(x, z)`, and let `h y` be complex differentiable at `z`
-for every `y` near `x`. Then the `k`-th parameter derivative `w ↦ D_yᵏ h (x, w)` is complex
-differentiable at `z`, as a map into the complex normed space of `k`-multilinear maps on `E`. -/
+/-- *Iterated parameter derivatives of holomorphic families are holomorphic.* Let
+$`h : E \to V \to W` be jointly $`C^{k+1}` at $`(x, z)`, and let $`h(y)` be complex differentiable
+at {lean}`z` for every $`y` near {lean}`x`. Then the {lean}`k`-th parameter derivative
+$`w \mapsto D_y^k h (x, w)` is complex differentiable at {lean}`z`, as a map into the complex normed
+space of {lean}`k`-multilinear maps on {lean}`E`. -/
 theorem differentiableAt_iteratedFDeriv_slice {k : ℕ} {h : E → V → W} {x : E} {z : V}
     (hh : ContDiffAt ℝ (k + 1) (Function.uncurry h) (x, z))
     (hz : ∀ᶠ y in 𝓝 x, DifferentiableAt ℂ (h y) z) :
@@ -131,10 +136,10 @@ theorem differentiableAt_iteratedFDeriv_slice {k : ℕ} {h : E → V → W} {x :
       (X := E →L[ℝ] ContinuousMultilinearMap ℝ (fun _ : Fin k ↦ E) W)
       (Y := ContinuousMultilinearMap ℝ (fun _ : Fin (k + 1) ↦ E) W) T hT hHz
 
-/-- **Parameter derivatives of holomorphic families on open sets.** Let `h : E → V → W` be jointly
-`C^n` on `s ×ˢ U` for open sets `s` and `U`, with each `h y`, `y ∈ s`, holomorphic on `U`. Then
-for `k + 1 ≤ n` and `x ∈ s`, the `k`-th parameter derivative `w ↦ D_yᵏ h (x, w)` is holomorphic
-on `U`. -/
+/-- *Parameter derivatives of holomorphic families on open sets.* Let $`h : E \to V \to W` be
+jointly $`C^n` on {lean}`s ×ˢ U` for open sets {lean}`s` and {lean}`U`, with each $`h(y)`,
+$`y \in s`, holomorphic on {lean}`U`. Then for $`k + 1 \le n` and $`x \in s`, the {lean}`k`-th
+parameter derivative $`w \mapsto D_y^k h (x, w)` is holomorphic on {lean}`U`. -/
 theorem _root_.ContDiffOn.differentiableOn_iteratedFDeriv_slice {n : WithTop ℕ∞} {k : ℕ}
     {h : E → V → W} {s : Set E} {U : Set V} (hh : ContDiffOn ℝ n (Function.uncurry h) (s ×ˢ U))
     (hs : IsOpen s) (hU : IsOpen U) (hhU : ∀ y ∈ s, DifferentiableOn ℂ (h y) U)

@@ -10,11 +10,14 @@ public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Polygon.Supp
 import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Covering
 import Mathlib.Analysis.Convex.Contractible
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The convex Schwarz--Christoffel polygon mapping theorem
 
-For strictly ordered real prevertices and turning exponents in `(-1, 0)` summing to `-2`, the
+For strictly ordered real prevertices and turning exponents in $`(-1, 0)` summing to $`-2`, the
 Schwarz--Christoffel primitive maps the upper half-plane bijectively onto the interior of the
 closed convex hull of its polygonal boundary.
 
@@ -25,15 +28,15 @@ trivial over this interior and gives the desired bijection.
 
 ## Main results
 
-* `TauCeti.disjoint_interior_closedConvexHull_schwarzChristoffelPolygon_boundary` -- the convex
-  polygon interior misses its boundary.
-* `TauCeti.bijOn_schwarzChristoffelPrimitive_interior_closedConvexHull` -- the primitive maps the
-  upper half-plane bijectively onto that interior.
+* {forward}`TauCeti.disjoint_interior_closedConvexHull_schwarzChristoffelPolygon_boundary` -- the
+  convex polygon interior misses its boundary.
+* {forward}`TauCeti.bijOn_schwarzChristoffelPrimitive_interior_closedConvexHull` -- the primitive
+  maps the upper half-plane bijectively onto that interior.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -46,7 +49,7 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- **The convex Schwarz--Christoffel polygon interior is disjoint from its boundary.**  The
+/-- *The convex Schwarz--Christoffel polygon interior is disjoint from its boundary.*  The
 interior is represented as the interior of the closed convex hull of the polygonal boundary. -/
 theorem disjoint_interior_closedConvexHull_schwarzChristoffelPolygon_boundary
     (a e : Fin (n + 1) → ℝ) (z₀ : UpperHalfPlane) (ha : StrictMono a)
@@ -75,8 +78,8 @@ theorem disjoint_interior_closedConvexHull_schwarzChristoffelPolygon_boundary
       schwarzChristoffelPolygon_edgeSet_last, Set.disjoint_left] at hd
     exact hd hz (Or.inr hzside)
 
-/-- **The Schwarz--Christoffel primitive maps the upper half-plane bijectively onto its convex
-polygon interior.**  The target is the interior of the closed convex hull of the polygonal
+/-- *The Schwarz--Christoffel primitive maps the upper half-plane bijectively onto its convex
+polygon interior.*  The target is the interior of the closed convex hull of the polygonal
 boundary. -/
 theorem bijOn_schwarzChristoffelPrimitive_interior_closedConvexHull
     (a e : Fin (n + 1) → ℝ) (z₀ : UpperHalfPlane) (ha : StrictMono a)

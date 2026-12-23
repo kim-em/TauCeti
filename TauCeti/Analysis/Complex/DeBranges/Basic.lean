@@ -13,6 +13,8 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Analytic.Uniqueness
 import TauCeti.Analysis.Complex.UpperHalfPlane.Hardy.Multiplier
 
+set_option doc.verso true
+
 /-!
 # The de Branges submodule and its Hardy norm
 
@@ -24,8 +26,8 @@ the upper half-plane. Hermite–Biehler denominators have this nonvanishing prop
 
 ## References
 
-* L. de Branges, *Hilbert spaces of entire functions*, Prentice–Hall, 1968, §19.
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* L. de Branges, _Hilbert spaces of entire functions_, Prentice–Hall, 1968, §19.
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §2.
 -/
 
@@ -39,7 +41,7 @@ namespace TauCeti
 variable {E F G : ℂ → ℂ}
 
 /-- The de Branges space consists of entire functions for which both normalized Hardy
-quotients belong to `H²` of the upper half-plane. -/
+quotients belong to $`H^2` of the upper half-plane. -/
 def MemDeBranges (E F : ℂ → ℂ) : Prop :=
   Differentiable ℂ F ∧
     MemUpperHalfPlaneHardy 2 (fun z ↦ F z / E z) ∧
@@ -54,11 +56,11 @@ theorem memDeBranges_iff : MemDeBranges E F ↔
 /-- A de Branges function is entire. -/
 theorem MemDeBranges.differentiable (hF : MemDeBranges E F) : Differentiable ℂ F := hF.1
 
-/-- The quotient of a de Branges function by the denominator `E` is in `H²`. -/
+/-- The quotient of a de Branges function by the denominator {lean}`E` is in $`H^2`. -/
 theorem MemDeBranges.memUpperHalfPlaneHardy_div (hF : MemDeBranges E F) :
     MemUpperHalfPlaneHardy 2 (fun z ↦ F z / E z) := hF.2.1
 
-/-- The reflected quotient of a de Branges function is in `H²`. -/
+/-- The reflected quotient of a de Branges function is in $`H^2`. -/
 theorem MemDeBranges.memUpperHalfPlaneHardy_conj_div (hF : MemDeBranges E F) :
     MemUpperHalfPlaneHardy 2 (fun z ↦ conj (F (conj z)) / E z) := hF.2.2
 
@@ -74,8 +76,8 @@ theorem memDeBranges_conj_iff :
     MemDeBranges E (fun z ↦ conj (F (conj z))) ↔ MemDeBranges E F :=
   ⟨fun h ↦ by simpa only [conj_conj] using h.conj, MemDeBranges.conj⟩
 
-/-- The de Branges submodule of all functions `ℂ → ℂ`. Its members are entire
-and both normalized Hardy quotients lie in `H²` of the upper half-plane. -/
+/-- The de Branges submodule of all functions $`\mathbb{C} \to \mathbb{C}`. Its members are entire
+and both normalized Hardy quotients lie in $`H^2` of the upper half-plane. -/
 def deBrangesSubmodule (E : ℂ → ℂ) : Submodule ℂ (ℂ → ℂ) where
   carrier := {F | MemDeBranges E F}
   zero_mem' := by

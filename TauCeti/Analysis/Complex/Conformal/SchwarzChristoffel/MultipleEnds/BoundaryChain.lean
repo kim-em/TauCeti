@@ -10,6 +10,9 @@ public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.LogarithmicE
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Infinity.Ray
 -- Infinity.Ray imports this privately; the interval covering lemmas are needed below.
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite boundary chains with logarithmic Schwarz--Christoffel ends
@@ -19,18 +22,18 @@ rays, and affine lines. Between consecutive real cut points, an integrable endpo
 included and a logarithmic endpoint is excluded. Two finite endpoints give a segment,
 one finite endpoint gives a ray, and two logarithmic endpoints give a line.
 
-`schwarzChristoffelFiniteBoundary_eq_union_edges` assembles these pieces. The ordered cuts
-must include all prevertices with nonzero exponent; the first and last cuts must be
-integrable. They may be chosen outside all prevertices, so logarithmic extreme prevertices
-are allowed. The two outer pieces are segments meeting at the finite vertex at parameter
-infinity, or rays when that vertex is infinite. This description does not assume boundary
-simplicity or interior univalence. It provides the geometric exceptional set for covering
-and separation arguments with several ends.
+{forward (full := TauCeti.schwarzChristoffelFiniteBoundary_eq_union_edges)}`schwarzChristoffelFiniteBoundary_eq_union_edges`
+assembles these pieces. The ordered cuts must include all prevertices with nonzero exponent; the
+first and last cuts must be integrable. They may be chosen outside all prevertices, so logarithmic
+extreme prevertices are allowed. The two outer pieces are segments meeting at the finite vertex at
+parameter infinity, or rays when that vertex is infinite. This description does not assume boundary
+simplicity or interior univalence. It provides the geometric exceptional set for covering and
+separation arguments with several ends.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section
@@ -45,7 +48,7 @@ variable {ι : Type*} [Fintype ι]
 
 /-- The geometric finite side between two real parameters. Integrable endpoints contribute
 boundary values; logarithmic endpoints contribute ends at infinity. With no nonzero
-prevertex between the parameters and endpoint exponent sums at least `-1`, the four cases
+prevertex between the parameters and endpoint exponent sums at least $`-1`, the four cases
 are a segment, a positive ray, a negative ray, and an affine line. In the last case the
 midpoint supplies a finite origin. -/
 def schwarzChristoffelFiniteEdge (a e : ι → ℝ) (z₀ : UpperHalfPlane) (p q : ℝ) : Set ℂ :=
@@ -142,8 +145,8 @@ theorem schwarzChristoffelFiniteEdge_of_logarithmic_logarithmic (a e : ι → �
         (t : ℂ) * exp (schwarzChristoffelEdgeAngle a e ((p + q) / 2) * Complex.I)) := by
   simp [schwarzChristoffelFiniteEdge, hp, hq]
 
-/-- **Exact geometric side image.** On a prevertex-free interval whose endpoint exponent
-sums are at least `-1`, the finite side is exactly the image of the integrable parameters.
+/-- *Exact geometric side image.* On a prevertex-free interval whose endpoint exponent
+sums are at least $`-1`, the finite side is exactly the image of the integrable parameters.
 In particular, the arbitrary ordinary value assigned at a logarithmic endpoint is excluded. -/
 theorem schwarzChristoffelFiniteEdge_eq_image (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     {p q : ℝ} (hpq : p < q) (ha : ∀ i, e i ≠ 0 → a i ∉ Ioo p q)
@@ -205,7 +208,7 @@ theorem schwarzChristoffelFiniteEdge_eq_image (a e : ι → ℝ) (z₀ : UpperHa
     rw [hdom, schwarzChristoffelFiniteEdge_of_integrable_integrable a e z₀ hp hq]
     exact (schwarzChristoffelBoundary_image_Icc a e z₀ hpq.le ha hp hq).symm
 
-/-- **The finite boundary as images of the outer parameter rays and the consecutive sides.**
+/-- *The finite boundary as images of the outer parameter rays and the consecutive sides.*
 For strictly increasing cuts containing every nonzero prevertex, with integrable extreme cuts,
 the finite trace is the image of the two outer parameter rays together with the consecutive finite
 sides, plus the vertex at parameter infinity when it is finite. -/
@@ -259,7 +262,7 @@ theorem schwarzChristoffelFiniteBoundary_eq_image_union_edges {n : ℕ}
     simp [mem_schwarzChristoffelFiniteBoundary, B, D]
   rw [htrace, hdecomp]
 
-/-- **Finite boundary assembly with several logarithmic ends.** Choose strictly increasing
+/-- *Finite boundary assembly with several logarithmic ends.* Choose strictly increasing
 cuts containing every nonzero prevertex and with integrable extreme cuts. The complete finite
 trace is the union of the consecutive finite sides and two outer pieces. When parameter
 infinity has a finite image, the outer pieces are closed segments including that vertex;

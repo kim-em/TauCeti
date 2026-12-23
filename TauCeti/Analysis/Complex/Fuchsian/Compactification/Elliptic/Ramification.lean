@@ -9,13 +9,15 @@ public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Map
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Manifold
 public import TauCeti.Analysis.Complex.Fuchsian.Elliptic.Ramification
 
+set_option doc.verso true
+
 /-!
 # Elliptic ramification of maps between Fuchsian quotients
 
-For an inclusion `Δ ≤ Γ` of discrete subgroups of `PSL(2, ℝ)`, the compactified
-quotient map has the same elliptic power-map expression as the coarse quotient map.
+For an inclusion $`\Delta \le \Gamma` of discrete subgroups of $`\operatorname{PSL}(2, \mathbb{R})`,
+the compactified quotient map has the same elliptic power-map expression as the coarse quotient map.
 
-The local model is the cyclic disc quotient of Farkas--Kra, *Riemann Surfaces*, Chapter I,
+The local model is the cyclic disc quotient of Farkas--Kra, _Riemann Surfaces_, Chapter I,
 §§4--5.
 -/
 
@@ -55,7 +57,7 @@ namespace Subgroup.CompactifiedQuotient
 
 variable {Δ Γ : Subgroup PSL(2, ℝ)} (h : Δ ≤ Γ) (z : ℍ)
 
-/-- The compactified quotient map has elliptic local expression `u ↦ u ^ e` in the
+/-- The compactified quotient map has elliptic local expression $`u \mapsto u^e` in the
 transported charts at points of the uncompactified quotient. -/
 theorem ofQuotientChart_compactifiedQuotientMap_eq_pow_ellipticRamificationIndex
     [DiscreteTopology Γ]

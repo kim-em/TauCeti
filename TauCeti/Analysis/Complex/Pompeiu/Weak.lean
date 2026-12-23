@@ -14,71 +14,80 @@ import TauCeti.Analysis.Calculus.FDeriv.OfReal
 import TauCeti.Analysis.Complex.CauchyKernel
 import TauCeti.Analysis.Complex.Pompeiu.Pointwise
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy transform of integrable data
 
-The normalized Cauchy transform `TauCeti.cauchyTransform f w = π⁻¹ ∫ z, (w - z)⁻¹ • f z` is a
-right inverse of `bar∂ = (∂ₛ + i ∂ₜ) / 2` on compactly supported `C¹` data
-(`HasCompactSupport.conjWirtingerDeriv_cauchyTransform`). This file extends the identity
-`bar∂ (T f) = f` to every integrable `f`, in particular to every compactly supported `Lᵖ` map with
-`1 ≤ p ≤ ∞`, as a distributional equation on every open subset of the plane
-(`TauCeti.hasWeakConjWirtingerDerivOn_cauchyTransform`). Such data is too rough for the classical
-derivative of `T f` to exist, and the equation is the one tested against smooth compactly
-supported functions, `TauCeti.HasWeakConjWirtingerDerivOn`.
+The normalized Cauchy transform
+$`\operatorname{cauchyTransform}(f, w) = \pi^{-1} \int (w - z)^{-1} \cdot f(z) \, dz` is a right
+inverse of $`\bar\partial = (\partial_s + i \partial_t) / 2` on compactly supported $`C^1` data
+({name}`HasCompactSupport.conjWirtingerDeriv_cauchyTransform`). This file extends the identity
+$`\bar\partial (T f) = f` to every integrable $`f`, in particular to every compactly supported
+$`L^p` map with $`1 \le p \le \infty`, as a distributional equation on every open subset of the
+plane ({forward}`TauCeti.hasWeakConjWirtingerDerivOn_cauchyTransform`). Such data is too rough for
+the classical derivative of $`T f` to exist, and the equation is the one tested against smooth
+compactly supported functions, {name}`TauCeti.HasWeakConjWirtingerDerivOn`.
 
-The proof is Fubini's theorem. The reciprocal kernel is integrable over any set `s` of finite
-measure uniformly in its pole: `∫_s |w - z|⁻¹ dw ≤ 2π + |s|`, by comparison with its integral
-`2π` over the unit disc about the pole and with `1` outside that disc
-(`TauCeti.setLIntegral_enorm_sub_inv_le`). Hence `(w, z) ↦ (w - z)⁻¹ • f z` is integrable on
-`s × ℂ`, so `T f` is locally integrable (`TauCeti.locallyIntegrable_cauchyTransform`), and against
-a test function `φ` the order of integration may be exchanged:
+The proof is Fubini's theorem. The reciprocal kernel is integrable over any set $`s` of finite
+measure uniformly in its pole: $`\int_s |w - z|^{-1} \, dw \le 2\pi + |s|`, by comparison with its
+integral $`2\pi` over the unit disc about the pole and with $`1` outside that disc
+({name}`TauCeti.setLIntegral_enorm_sub_inv_le`). Hence $`(w, z) \mapsto (w - z)^{-1} \cdot f z` is
+integrable on $`s \times \mathbb{C}`, so $`T f` is locally integrable
+({forward}`TauCeti.locallyIntegrable_cauchyTransform`), and against a test function $`\varphi` the
+order of integration may be exchanged:
 
-`∫ (bar∂ φ) (T f) = ∫ z, (π⁻¹ ∫ w, (w - z)⁻¹ bar∂ φ w) f z = -∫ φ f`,
+$`\int (\bar\partial \varphi)(T f) = \int \left(\pi^{-1} \int (w - z)^{-1} \bar\partial \varphi(w) \, dw\right) f(z) \, dz = -\int \varphi f`,
 
-the inner integral being `-φ z` by the left-inverse identity
-`HasCompactSupport.cauchyTransform_conjWirtingerDeriv` for the smooth compactly supported `φ`.
+the inner integral being $`-\varphi z` by the left-inverse identity
+{name}`HasCompactSupport.cauchyTransform_conjWirtingerDeriv` for the smooth compactly supported
+$`\varphi`.
 
-Combined with Weyl's lemma for `bar∂`, every distributional solution of `bar∂ u = f` with
-integrable `f` and finite-dimensional coefficients is `T f` plus a holomorphic function, almost
-everywhere on its domain
-(`TauCeti.HasWeakConjWirtingerDerivOn.exists_differentiableOn_ae_eq_cauchyTransform_add`). This
-is the representation through which interior regularity for `bar∂` is read off from the mapping
-properties of the Cauchy transform.
+Combined with Weyl's lemma for $`\bar\partial`, every distributional solution of
+$`\bar\partial u = f` with integrable $`f` and finite-dimensional coefficients is $`T f` plus a
+holomorphic function, almost everywhere on its domain
+({forward}`TauCeti.HasWeakConjWirtingerDerivOn.exists_differentiableOn_ae_eq_cauchyTransform_add`).
+This is the representation through which interior regularity for $`\bar\partial` is read off from
+the mapping properties of the Cauchy transform.
 
 ## Main results
 
-* `TauCeti.integrable_prod_sub_inv_smul`: integrability of the Cauchy kernel against integrable
-  data on `s × ℂ`.
-* `TauCeti.integrableOn_cauchyTransform` and `TauCeti.locallyIntegrable_cauchyTransform`: the
-  Cauchy transform of integrable data is integrable on sets of finite measure.
-* `TauCeti.integral_conjWirtingerDeriv_smul_cauchyTransform`: `∫ bar∂ψ • T f = -∫ ψ • f` for a
-  compactly supported complex `C¹` function `ψ`.
-* `TauCeti.integral_lineDeriv_smul_cauchyTransform_add_I_smul_eq_neg_two_smul_integral_smul`:
-  its form against a compactly supported real `C¹` function.
-* `TauCeti.hasWeakConjWirtingerDerivOn_cauchyTransform`: `bar∂ (T f) = f` distributionally, and
-  `TauCeti.hasWeakConjWirtingerDerivOn_cauchyTransform_of_memLp` its form for compactly supported
-  `Lᵖ` data.
-* `TauCeti.integral_cauchyTransform_apply_conjWirtingerDeriv`: `∫ (T f) (bar∂ψ) = -∫ f ψ` for
-  operator-valued `f` and a compactly supported vector-valued `C¹` map `ψ`. The scalar pairing
-  `TauCeti.integral_conjWirtingerDeriv_smul_cauchyTransform` is its special case.
-* `TauCeti.hasWeakConjWirtingerDerivOn_cauchyTransform_apply`: the Leibniz rule
-  `bar∂ ((T f) ξ) = f ξ + (T f) (bar∂ξ)` on `Ω` for operator-valued `f` and a map `ξ` of class
-  `C¹` on `Ω`.
-* `TauCeti.HasWeakConjWirtingerDerivOn.exists_differentiableOn_ae_eq_cauchyTransform_add`: every
-  distributional solution on `Ω` of `bar∂ u = f` with integrable `f` and finite-dimensional
-  coefficients agrees a.e. on `Ω` with `T f` plus a holomorphic function.
-* `TauCeti.HasWeakConjWirtingerDerivOn.of_diff_singleton`: **removable points.** A continuous
-  distributional solution of `bar∂ u = g` on a bounded open set punctured at one point, with `g` in
-  `Lᵖ`, `p > 2`, on the whole set, solves the equation on the whole set. The proof subtracts the
-  continuous Cauchy transform of `g`, which leaves a function holomorphic off the point and
-  continuous at it, and applies Riemann's removable singularity theorem.
+* {forward}`TauCeti.integrable_prod_sub_inv_smul`: integrability of the Cauchy kernel against
+  integrable data on $`s \times \mathbb{C}`.
+* {forward}`TauCeti.integrableOn_cauchyTransform` and
+  {forward}`TauCeti.locallyIntegrable_cauchyTransform`: the Cauchy transform of integrable data is
+  integrable on sets of finite measure.
+* {forward}`TauCeti.integral_conjWirtingerDeriv_smul_cauchyTransform`:
+  $`\int \bar\partial\psi \cdot T f = -\int \psi \cdot f` for a compactly supported complex $`C^1`
+  function $`\psi`.
+* {forward}`TauCeti.integral_lineDeriv_smul_cauchyTransform_add_I_smul_eq_neg_two_smul_integral_smul`:
+  its form against a compactly supported real $`C^1` function.
+* {forward}`TauCeti.hasWeakConjWirtingerDerivOn_cauchyTransform`: $`\bar\partial (T f) = f`
+  distributionally, and {forward}`TauCeti.hasWeakConjWirtingerDerivOn_cauchyTransform_of_memLp` its
+  form for compactly supported $`L^p` data.
+* {forward}`TauCeti.integral_cauchyTransform_apply_conjWirtingerDeriv`:
+  $`\int (T f)(\bar\partial\psi) = -\int f \psi` for operator-valued $`f` and a compactly supported
+  vector-valued $`C^1` map $`\psi`. The scalar pairing
+  {forward}`TauCeti.integral_conjWirtingerDeriv_smul_cauchyTransform` is its special case.
+* {forward}`TauCeti.hasWeakConjWirtingerDerivOn_cauchyTransform_apply`: the Leibniz rule
+  $`\bar\partial ((T f) \xi) = f \xi + (T f)(\bar\partial\xi)` on $`\Omega` for operator-valued $`f`
+  and a map $`\xi` of class $`C^1` on $`\Omega`.
+* {forward}`TauCeti.HasWeakConjWirtingerDerivOn.exists_differentiableOn_ae_eq_cauchyTransform_add`:
+  every distributional solution on $`\Omega` of $`\bar\partial u = f` with integrable $`f` and
+  finite-dimensional coefficients agrees a.e. on $`\Omega` with $`T f` plus a holomorphic function.
+* {forward}`TauCeti.HasWeakConjWirtingerDerivOn.of_diff_singleton`: *removable points.* A continuous
+  distributional solution of $`\bar\partial u = g` on a bounded open set punctured at one point,
+  with $`g` in $`L^p`, $`p > 2`, on the whole set, solves the equation on the whole set. The proof
+  subtracts the continuous Cauchy transform of $`g`, which leaves a function holomorphic off the
+  point and continuous at it, and applies Riemann's removable singularity theorem.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix B.2 (the Cauchy transform on `Lᵖ` data).
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix B.2 (the Cauchy transform on $`L^p` data).
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed.,
   North-Holland, 1990, Theorem 1.2.2.
 -/
 
@@ -92,9 +101,9 @@ namespace TauCeti
 variable {F V W : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
   [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W]
 
-/-- The Cauchy kernel against integrable data, `(w, z) ↦ (w - z)⁻¹ • f z`, is integrable on
-`s × ℂ` for every set `s` of finite measure. This is what licenses Fubini's theorem for the
-Cauchy transform of rough data. -/
+/-- The Cauchy kernel against integrable data, $`(w, z) \mapsto (w - z)^{-1} \cdot f z`, is
+integrable on $`s \times \mathbb{C}` for every set {lean}`s` of finite measure. This is what
+licenses Fubini's theorem for the Cauchy transform of rough data. -/
 theorem integrable_prod_sub_inv_smul {f : ℂ → F} (hf : Integrable f) {s : Set ℂ}
     (hs : volume s ≠ ∞) :
     Integrable (fun q : ℂ × ℂ ↦ (q.1 - q.2)⁻¹ • f q.2) ((volume.restrict s).prod volume) := by
@@ -129,8 +138,8 @@ theorem locallyIntegrable_cauchyTransform {f : ℂ → F} (hf : Integrable f) :
   locallyIntegrable_iff.2 fun _ hk ↦ integrableOn_cauchyTransform hf hk.measure_lt_top.ne
 
 
-/-- The transposed Cauchy kernel against `bar∂ ψ` returns `-π ψ`, for a compactly supported `C¹`
-map `ψ` into a complex Banach space. -/
+/-- The transposed Cauchy kernel against $`\bar\partial \psi` returns $`-\pi \psi`, for a compactly
+supported $`C^1` map {lean}`ψ` into a complex Banach space. -/
 private theorem integral_sub_inv_smul_conjWirtingerDeriv [CompleteSpace V] {ψ : ℂ → V}
     (hc : HasCompactSupport ψ) (hψ : ContDiff ℝ 1 ψ) (z : ℂ) :
     ∫ w, (w - z)⁻¹ • conjWirtingerDeriv ψ w 1 = -((π : ℂ) • ψ z) := by
@@ -141,10 +150,11 @@ private theorem integral_sub_inv_smul_conjWirtingerDeriv [CompleteSpace V] {ψ :
   congr 1 with w
   rw [← neg_sub z w, inv_neg, neg_smul]
 
-/-- **Integration by parts against an operator-valued Cauchy transform.** For integrable `f` with
-values in continuous complex-linear maps and a compactly supported `C¹` map `ψ`,
-`∫ (T f) (bar∂ ψ) = -∫ f ψ`. This is the weak form of `bar∂ (T f) = f` tested against vector
-valued test maps, through the bilinear pairing of an operator with a vector. -/
+/-- *Integration by parts against an operator-valued Cauchy transform.* For integrable {lean}`f`
+with values in continuous complex-linear maps and a compactly supported $`C^1` map {lean}`ψ`,
+$`\int (T f)(\bar\partial \psi) = -\int f \psi`. This is the weak form of $`\bar\partial (T f) = f`
+tested against vector valued test maps, through the bilinear pairing of an operator with a vector.
+-/
 theorem integral_cauchyTransform_apply_conjWirtingerDeriv [CompleteSpace V] [CompleteSpace W]
     {f : ℂ → V →L[ℂ] W} (hf : Integrable f) {ψ : ℂ → V} (hc : HasCompactSupport ψ)
     (hψ : ContDiff ℝ 1 ψ) :
@@ -189,9 +199,9 @@ theorem integral_cauchyTransform_apply_conjWirtingerDeriv [CompleteSpace V] [Com
     _ = -∫ z, f z (ψ z) := by
         simp only [map_neg, map_smul, integral_neg, integral_smul, smul_neg, inv_smul_smul₀ hπ]
 
-/-- The pairing of the Cauchy transform of integrable data with `bar∂` of a compactly supported
-complex `C¹` function `ψ` is `-∫ ψ f`: the weak form of `bar∂ (T f) = f` against complex test
-functions. -/
+/-- The pairing of the Cauchy transform of integrable data with $`\bar\partial` of a compactly
+supported complex $`C^1` function {lean}`ψ` is $`-\int \psi f`: the weak form of
+$`\bar\partial (T f) = f` against complex test functions. -/
 theorem integral_conjWirtingerDeriv_smul_cauchyTransform [CompleteSpace F] {f : ℂ → F}
     (hf : Integrable f) {ψ : ℂ → ℂ} (hc : HasCompactSupport ψ) (hψ : ContDiff ℝ 1 ψ) :
     ∫ w, conjWirtingerDeriv ψ w 1 • cauchyTransform f w = -∫ z, ψ z • f z := by
@@ -201,9 +211,10 @@ theorem integral_conjWirtingerDeriv_smul_cauchyTransform [CompleteSpace F] {f : 
   simp only [L.cauchyTransform_comp_comm] at h
   simpa only [L, ContinuousLinearMap.toSpanSingletonCLE_apply_apply] using h
 
-/-- **Integration by parts against the Cauchy transform.** For integrable `f` and a compactly
-supported real `C¹` function `φ`,
-`∫ ∂ₛφ • T f + i ∫ ∂ₜφ • T f = -2 ∫ φ • f`, the weak form of `bar∂ (T f) = f`. -/
+/-- *Integration by parts against the Cauchy transform.* For integrable {lean}`f` and a compactly
+supported real $`C^1` function {lean}`φ`,
+$`\int \partial_s\varphi \cdot T f + i \int \partial_t\varphi \cdot T f = -2 \int \varphi \cdot f`,
+the weak form of $`\bar\partial (T f) = f`. -/
 theorem integral_lineDeriv_smul_cauchyTransform_add_I_smul_eq_neg_two_smul_integral_smul
     [CompleteSpace F] {f : ℂ → F} (hf : Integrable f) {φ : ℂ → ℝ} (hc : HasCompactSupport φ)
     (hφ : ContDiff ℝ 1 φ) :
@@ -239,9 +250,9 @@ theorem integral_lineDeriv_smul_cauchyTransform_add_I_smul_eq_neg_two_smul_integ
         rw [integral_smul, integral_conjWirtingerDeriv_smul_cauchyTransform hf hψc hψ, smul_neg,
           neg_smul]
 
-/-- **`bar∂ (T f) = f` for integrable data.** The Cauchy transform of an integrable map into a
-complex Banach space solves the Cauchy–Riemann equation `bar∂ (T f) = f` in the distributional
-sense on every open subset of the plane. -/
+/-- *$`\bar\partial (T f) = f` for integrable data.* The Cauchy transform of an integrable map into
+a complex Banach space solves the Cauchy–Riemann equation $`\bar\partial (T f) = f` in the
+distributional sense on every open subset of the plane. -/
 theorem hasWeakConjWirtingerDerivOn_cauchyTransform [CompleteSpace F] {f : ℂ → F}
     (hf : Integrable f) (Ω : Opens ℂ) :
     HasWeakConjWirtingerDerivOn volume Ω (cauchyTransform f) f :=
@@ -251,9 +262,9 @@ theorem hasWeakConjWirtingerDerivOn_cauchyTransform [CompleteSpace F] {f : ℂ �
       integral_lineDeriv_smul_cauchyTransform_add_I_smul_eq_neg_two_smul_integral_smul hf
         φ.hasCompactSupport (φ.contDiff.of_le (by simp))⟩
 
-/-- **`bar∂ (T f) = f` for compactly supported `Lᵖ` data.** For `1 ≤ p ≤ ∞` and `f` in `Lᵖ` with
-support in a closed disc, the Cauchy transform solves `bar∂ (T f) = f` distributionally on every
-open subset of the plane. -/
+/-- *$`\bar\partial (T f) = f` for compactly supported $`L^p` data.* For $`1 \le p \le \infty` and
+{lean}`f` in $`L^p` with support in a closed disc, the Cauchy transform solves
+$`\bar\partial (T f) = f` distributionally on every open subset of the plane. -/
 theorem hasWeakConjWirtingerDerivOn_cauchyTransform_of_memLp [CompleteSpace F] {f : ℂ → F}
     {c : ℂ} {r : ℝ≥0} {p : ℝ≥0∞} (hp : 1 ≤ p)
     (hf : MemLp f p (volume.restrict (closedBall c (r : ℝ))))
@@ -266,8 +277,9 @@ theorem hasWeakConjWirtingerDerivOn_cauchyTransform_of_memLp [CompleteSpace F] {
   rw [indicator_eq_self.2 hs] at h
   exact hasWeakConjWirtingerDerivOn_cauchyTransform h Ω
 
-/-- The pointwise identity behind the Leibniz rule: against a continuous linear map `A`,
-`∂ₛφ • A ξ + i ∂ₜφ • A ξ = 2 A (bar∂ (φ ξ)) - 2 φ A (bar∂ξ)`. -/
+/-- The pointwise identity behind the Leibniz rule: against a continuous linear map {lean}`A`,
+$`\partial_s\varphi \cdot A \xi + i \partial_t\varphi \cdot A \xi = 2 A(\bar\partial (\varphi \xi)) - 2 \varphi A(\bar\partial\xi)`.
+-/
 private theorem lineDeriv_smul_add_I_smul_lineDeriv_smul_eq {Ω : Set ℂ} (hΩ : IsOpen Ω)
     {φ : ℂ → ℝ} (hφ : ContDiff ℝ 1 φ) (hφΩ : tsupport φ ⊆ Ω) {ξ : ℂ → V}
     (hξ : ContDiffOn ℝ 1 ξ Ω) (A : V →L[ℂ] W) (z : ℂ) :
@@ -280,10 +292,11 @@ private theorem lineDeriv_smul_add_I_smul_lineDeriv_smul_eq {Ω : Set ℂ} (hΩ 
   simp_rw [← Complex.coe_smul]
   module
 
-/-- **The Leibniz rule for a Cauchy transform applied to a `C¹` map.** For integrable `f` with
-values in continuous complex-linear maps and a map `ξ` of class `C¹` on an open set `Ω`, the map
-`z ↦ (T f z) (ξ z)` has weak conjugate Wirtinger derivative `f ξ + (T f) (bar∂ ξ)` on `Ω`. Only
-the weak `bar∂`-derivative `f` of `T f` enters, not its full weak derivative. -/
+/-- *The Leibniz rule for a Cauchy transform applied to a $`C^1` map.* For integrable {lean}`f` with
+values in continuous complex-linear maps and a map {lean}`ξ` of class $`C^1` on an open set
+{lean}`Ω`, the map $`z \mapsto (T f z) (\xi z)` has weak conjugate Wirtinger derivative
+$`f \xi + (T f)(\bar\partial \xi)` on {lean}`Ω`. Only the weak $`\bar\partial`-derivative {lean}`f`
+of $`T f` enters, not its full weak derivative. -/
 theorem hasWeakConjWirtingerDerivOn_cauchyTransform_apply [CompleteSpace V] [CompleteSpace W]
     {f : ℂ → V →L[ℂ] W} (hf : Integrable f) {Ω : Opens ℂ} {ξ : ℂ → V}
     (hξ : ContDiffOn ℝ 1 ξ Ω) :
@@ -341,9 +354,10 @@ theorem hasWeakConjWirtingerDerivOn_cauchyTransform_apply [CompleteSpace V] [Com
         module
 
 
-/-- **Representation of weak solutions of `bar∂ u = f`.** A distributional solution of
-`bar∂ u = f` on `Ω`, with integrable `f` and finite-dimensional complex coefficients, agrees almost
-everywhere on `Ω` with the Cauchy transform of `f` plus a holomorphic function. -/
+/-- *Representation of weak solutions of $`\bar\partial u = f`.* A distributional solution of
+$`\bar\partial u = f` on {lean}`Ω`, with integrable {lean}`f` and finite-dimensional complex
+coefficients, agrees almost everywhere on {lean}`Ω` with the Cauchy transform of {lean}`f` plus a
+holomorphic function. -/
 theorem HasWeakConjWirtingerDerivOn.exists_differentiableOn_ae_eq_cauchyTransform_add
     [FiniteDimensional ℂ F] {Ω : Opens ℂ} {u f : ℂ → F}
     (hu : HasWeakConjWirtingerDerivOn volume Ω u f) (hf : Integrable f) :
@@ -355,10 +369,11 @@ theorem HasWeakConjWirtingerDerivOn.exists_differentiableOn_ae_eq_cauchyTransfor
   refine ⟨v, hv, huv.mono fun z hz ↦ ?_⟩
   rw [Pi.add_apply, ← hz, Pi.sub_apply, add_sub_cancel]
 
-/-- **Removable points for the weak `bar∂` equation.** Let `Ω` be a bounded open set, `u` continuous
-on `Ω` with finite-dimensional complex values, and `g` in `Lᵖ(Ω)` for some `p` conjugate to `q < 2`,
-so `p > 2`. If `bar∂ u = g` distributionally on `Ω ∖ {z₀}`, then `bar∂ u = g` distributionally on
-all of `Ω`: a continuous solution acquires no point mass at `z₀`. -/
+/-- *Removable points for the weak $`\bar\partial` equation.* Let {lean}`Ω` be a bounded open set,
+{lean}`u` continuous on {lean}`Ω` with finite-dimensional complex values, and {lean}`g` in
+$`L^p(\Omega)` for some {lean}`p` conjugate to $`q < 2`, so $`p > 2`. If $`\bar\partial u = g`
+distributionally on {lean}`(Ω : Set ℂ) \ {z₀}`, then $`\bar\partial u = g` distributionally on all
+of {lean}`Ω`: a continuous solution acquires no point mass at {lean}`z₀`. -/
 theorem HasWeakConjWirtingerDerivOn.of_diff_singleton [FiniteDimensional ℂ F] {Ω : Opens ℂ}
     (hΩ : Bornology.IsBounded (Ω : Set ℂ)) {z₀ : ℂ} {u g : ℂ → F} {p q : ℝ≥0∞}
     [p.HolderConjugate q] (hq : q < 2) (hu : ContinuousOn u Ω)

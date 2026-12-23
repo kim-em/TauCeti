@@ -16,66 +16,75 @@ import TauCeti.Geometry.Manifold.Complex.Analytic
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Opens
 import TauCeti.NumberTheory.ModularForms.Basic
 import TauCeti.Topology.MetricSpace.ProperlyDiscontinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The weight-`k` automorphy sheaf is invertible
+# The weight-$`k` automorphy sheaf is invertible
 
-Let `Γ ≤ PSL(2, ℝ)` be discrete and let `Γ' ≤ SL(2, ℝ)` have image `Γ`. This file proves that the
-weight-`k` automorphy sheaf `Subgroup.CompactifiedQuotient.automorphySheafOfModules` of `Γ'` on the
-compactified quotient `X(Γ)` is invertible, that is, locally free of rank one over the holomorphic
-structure sheaf, as soon as the ineffective stabilizer acts trivially: `k` is even or `-1 ∉ Γ'`
-(`Subgroup.CompactifiedQuotient.isInvertible_automorphySheafOfModules`). When `-1 ∈ Γ'` and `k` is
-odd the sheaf is zero (`Subgroup.CompactifiedQuotient.IsAutomorphySection.eq_zero_of_neg_one_mem`),
-and no rank-one descent is asserted.
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be discrete and let
+$`\Gamma' \le \operatorname{SL}(2, \mathbb{R})` have image $`\Gamma`. This file proves that the
+weight-$`k` automorphy sheaf {name}`Subgroup.CompactifiedQuotient.automorphySheafOfModules` of
+$`\Gamma'` on the compactified quotient $`X(\Gamma)` is invertible, that is, locally free of rank
+one over the holomorphic structure sheaf, as soon as the ineffective stabilizer acts trivially: $`k`
+is even or $`-1 \notin \Gamma'`
+({forward}`Subgroup.CompactifiedQuotient.isInvertible_automorphySheafOfModules`). When
+$`-1 \in \Gamma'` and $`k` is odd the sheaf is zero
+({name}`Subgroup.CompactifiedQuotient.IsAutomorphySection.eq_zero_of_neg_one_mem`), and no rank-one
+descent is asserted.
 
-The trivializations are built by explicit local descent, chart by chart of `X(Γ)`:
+The trivializations are built by explicit local descent, chart by chart of $`X(\Gamma)`:
 
-* At the orbit of a point `z` of `ℍ`, on a precisely invariant disc whose local orbit space is a
-  chart, the chart is the local quotient coordinate `w = u ^ m` of the disc coordinate `u` at `z`,
-  where `m` is the order of the stabilizer of `z`. The frame is the automorphic extension
-  (`Subgroup.automorphyExtension`) of `(τ - conj z) ^ (-k) * u ^ r`, where `0 ≤ r < m` and
-  `denom g z ^ (2 * r + k) = 1` for the lifts `g ∈ Γ'` of the stabilizer
-  (`Subgroup.exists_lt_forall_denom_zpow_eq_one`). The invariant sections are the frame times the
-  holomorphic functions of `w`
-  (`Subgroup.LinearizingCoordinate.automorphyFrame_mul_automorphyDescent_of_mem`). For `r ≠ 0` the
-  frame vanishes on the orbit of `z`, and a section is still determined there by continuity.
-* At a cusp orbit, represented by a cusp datum `D`, the chart is the cusp coordinate `q`, and the
-  frame is the automorphic extension of `denom s τ ^ (-k) * q₂ ^ r` in the width parameter `q₂`,
-  with `q₂ ^ 2 = q`, where `r < 2` is fixed by the sign condition
-  (`TauCeti.Subgroup.CuspDatum.exists_lt_two_forall_zpow_eq_neg_one_pow`). So `r = 1` exactly at an
-  irregular cusp in odd weight: the order of a section there is `1 / 2` plus the order of its
+* At the orbit of a point $`z` of $`\mathbb{H}`, on a precisely invariant disc whose local orbit
+  space is a chart, the chart is the local quotient coordinate $`w = u^m` of the disc coordinate
+  $`u` at $`z`, where $`m` is the order of the stabilizer of $`z`. The frame is the automorphic
+  extension ({name}`Subgroup.automorphyExtension`) of
+  $`(\tau - \operatorname{conj}(z))^{-k} \cdot u^r`, where $`0 \le r < m` and
+  $`\operatorname{denom}(g, z)^{2 \cdot r + k} = 1` for the lifts $`g \in \Gamma'` of the stabilizer
+  ({name}`Subgroup.exists_lt_forall_denom_zpow_eq_one`). The invariant sections are the frame times
+  the holomorphic functions of $`w`
+  ({name}`Subgroup.LinearizingCoordinate.automorphyFrame_mul_automorphyDescent_of_mem`). For
+  $`r \ne 0` the frame vanishes on the orbit of $`z`, and a section is still determined there by
+  continuity.
+* At a cusp orbit, represented by a cusp datum $`D`, the chart is the cusp coordinate $`q`, and the
+  frame is the automorphic extension of $`\operatorname{denom}(s, \tau)^{-k} \cdot q_2^r` in the
+  width parameter $`q_2`, with $`q_2^2 = q`, where $`r < 2` is fixed by the sign condition
+  ({name}`TauCeti.Subgroup.CuspDatum.exists_lt_two_forall_zpow_eq_neg_one_pow`). So $`r = 1` exactly
+  at an irregular cusp in odd weight: the order of a section there is $`1 / 2` plus the order of its
   coefficient, the order convention of the Diamond–Shurman errata. The sections are the frame times
-  the holomorphic functions of `q`; holomorphy of the coefficient at `q = 0` comes from boundedness
-  at the cusp (`TauCeti.Subgroup.CuspDatum.differentiableOn_automorphyDescent`).
+  the holomorphic functions of $`q`; holomorphy of the coefficient at $`q = 0` comes from
+  boundedness at the cusp ({name}`TauCeti.Subgroup.CuspDatum.differentiableOn_automorphyDescent`).
 
 In each chart every local section over an open subset is the frame times a unique holomorphic
 function on that subset: the frame is a local frame of the automorphy sheaf in the sense of
-`Subgroup.CompactifiedQuotient.IsAutomorphyFrame`, and one exists about every point
-(`Subgroup.CompactifiedQuotient.exists_isAutomorphyFrame`). This is the local basis criterion
-`TauCeti.SheafOfModules.IsInvertible.of_bijective_smul`.
+{forward}`Subgroup.CompactifiedQuotient.IsAutomorphyFrame`, and one exists about every point
+({forward}`Subgroup.CompactifiedQuotient.exists_isAutomorphyFrame`). This is the local basis
+criterion {name}`TauCeti.SheafOfModules.IsInvertible.of_bijective_smul`.
 
 ## Main declarations
 
-* `Subgroup.CompactifiedQuotient.IsAutomorphyFrame`: a local frame of the automorphy sheaf, with
-  unique coefficients (`Subgroup.CompactifiedQuotient.IsAutomorphyFrame.eqOn_of_mul_eq`).
-* `Subgroup.CompactifiedQuotient.IsAutomorphyFrame.coeff`: the coefficient of a local section in a
-  local frame, with the change of frame law
-  `Subgroup.CompactifiedQuotient.IsAutomorphyFrame.coeff_mul_coeff`.
-* `Subgroup.CompactifiedQuotient.exists_isAutomorphyFrame`: the automorphy sheaf has a local frame
-  about every point.
-* `Subgroup.CompactifiedQuotient.isInvertible_automorphySheafOfModules`: the weight-`k` automorphy
-  sheaf is invertible.
-* `Subgroup.CompactifiedQuotient.analyticAt_automorphyDescent_zero`: the coefficient of a section at
-  a cusp is analytic at the cusp.
-* `Subgroup.CompactifiedQuotient.meromorphicOrderAt_automorphyDescent_mul_self`: the order at the
-  cusp of the coefficient of the square of a section.
+* {forward}`Subgroup.CompactifiedQuotient.IsAutomorphyFrame`: a local frame of the automorphy sheaf,
+  with unique coefficients
+  ({forward}`Subgroup.CompactifiedQuotient.IsAutomorphyFrame.eqOn_of_mul_eq`).
+* {forward}`Subgroup.CompactifiedQuotient.IsAutomorphyFrame.coeff`: the coefficient of a local
+  section in a local frame, with the change of frame law
+  {forward}`Subgroup.CompactifiedQuotient.IsAutomorphyFrame.coeff_mul_coeff`.
+* {forward}`Subgroup.CompactifiedQuotient.exists_isAutomorphyFrame`: the automorphy sheaf has a
+  local frame about every point.
+* {forward}`Subgroup.CompactifiedQuotient.isInvertible_automorphySheafOfModules`: the weight-$`k`
+  automorphy sheaf is invertible.
+* {forward}`Subgroup.CompactifiedQuotient.analyticAt_automorphyDescent_zero`: the coefficient of a
+  section at a cusp is analytic at the cusp.
+* {forward}`Subgroup.CompactifiedQuotient.meromorphicOrderAt_automorphyDescent_mul_self`: the order
+  at the cusp of the coefficient of the square of a section.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, §§2.3–2.4 and 3.1–3.6, with the corrected irregular-cusp order
   convention of the errata to pp. 74–75.
-* Goro Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Princeton
+* Goro Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, Princeton
   University Press, 1971, §§2.1, 2.6.
 -/
 
@@ -95,9 +104,10 @@ section Extension
 
 variable {W : Set ℍ} {F₀ : ℍ → ℂ}
 
-/-- The automorphic extension of a compatible holomorphic function `F₀` on an open set `W ⊆ ℍ` is
-a local section over every subset `U` of the compactified quotient whose preimage in `ℍ` is the
-saturation of `W`, as soon as it is bounded at the cusps in `U`. -/
+/-- The automorphic extension of a compatible holomorphic function {lean}`F₀` on an open set
+$`W \subseteq \mathbb{H}` is a local section over every subset {lean}`U` of the compactified
+quotient whose preimage in $`\mathbb{H}` is the saturation of {lean}`W`, as soon as it is bounded at
+the cusps in {lean}`U`. -/
 private theorem isAutomorphySection_automorphyExtension (hW : IsOpen W)
     (hF₀ : ∀ g ∈ Γ', ∀ σ ∈ W, g • σ ∈ W →
       F₀ (g • σ) = denom (Matrix.SpecialLinearGroup.mapGL ℝ g) σ ^ k * F₀ σ)
@@ -112,8 +122,9 @@ private theorem isAutomorphySection_automorphyExtension (hW : IsOpen W)
     (hW.smul_left.mem_nhds ((hU τ).mp hτ))
   isBoundedAt := hb
 
-/-- If a local section `G` over `V ⊆ U` is `c` times `F₀` on the points of `W` over `V`, then it is
-`c` times the automorphic extension of `F₀` on the whole preimage of `V`. -/
+/-- If a local section {lean}`G` over $`V \subseteq U` is {lean}`c` times {lean}`F₀` on the points
+of {lean}`W` over {lean}`V`, then it is {lean}`c` times the automorphic extension of {lean}`F₀` on
+the whole preimage of {lean}`V`. -/
 private theorem eq_mul_automorphyExtension
     (hΓ : Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2, ℝ))) ≤ Γ)
     (hF₀ : ∀ g ∈ Γ', ∀ σ ∈ W, g • σ ∈ W →
@@ -141,8 +152,8 @@ end Extension
 
 section Charts
 
-/-- The preimage in `ℍ` of a cusp neighbourhood of `X(Γ)` is the saturation of the horodisc under
-`Γ'`. -/
+/-- The preimage in $`\mathbb{H}` of a cusp neighbourhood of $`X(\Gamma)` is the saturation of the
+horodisc under {lean}`Γ'`. -/
 private theorem ofQuotient_mem_cuspNhd_iff_mem_smul_horodisc
     (hΓ : Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2, ℝ))) = Γ) (D : Γ.CuspDatum)
     (A : ℝ) (τ : ℍ) :
@@ -154,7 +165,7 @@ private theorem ofQuotient_mem_cuspNhd_iff_mem_smul_horodisc
   obtain ⟨γ, hγ⟩ := mem_orbit_iff.mp (orbitRel_apply.mp (Quotient.exact hστ))
   exact ⟨γ, hγ ▸ hσ⟩
 
-/-- Every point of a cusp neighbourhood of `X(Γ)` other than the cusp orbit is the orbit of a
+/-- Every point of a cusp neighbourhood of $`X(\Gamma)` other than the cusp orbit is the orbit of a
 point of the horodisc. -/
 private theorem exists_mem_horodisc_of_mem_cuspNhd {D : Γ.CuspDatum} {A : ℝ}
     {y : Γ.CompactifiedQuotient} (hy : y ∈ cuspNhd D A) (hyD : y ≠ ofCusp D.cuspOrbit) :
@@ -193,8 +204,8 @@ private theorem isBoundedAt_automorphyExtension_automorphyFrame {D : Γ.CuspDatu
 
 variable [DiscreteTopology Γ]
 
-/-- A radius at which the disc about `z` is precisely invariant under `Γ` and its local orbit
-space is a chart of the coarse quotient. -/
+/-- A radius at which the disc about {lean}`z` is precisely invariant under {lean}`Γ` and its local
+orbit space is a chart of the coarse quotient. -/
 private theorem exists_pos_isOpenEmbedding_and_smul_eq_self (Γ : Subgroup PSL(2, ℝ))
     [DiscreteTopology Γ] (z : ℍ) :
     ∃ ε > 0, IsOpenEmbedding (stabilizerBall Γ z ε).orbitRelQuotientMap ∧
@@ -204,8 +215,8 @@ private theorem exists_pos_isOpenEmbedding_and_smul_eq_self (Γ : Subgroup PSL(2
       self_mem_nhdsWithin |>.exists
   exact ⟨ε, hε, h⟩
 
-/-- The preimage in `ℍ` of the chart of `X(Γ)` given by the local orbit space of a disc is the
-saturation of the disc under `Γ'`. -/
+/-- The preimage in $`\mathbb{H}` of the chart of $`X(\Gamma)` given by the local orbit space of a
+disc is the saturation of the disc under {lean}`Γ'`. -/
 private theorem ofQuotient_mem_ofQuotientChart_source_iff_mem_smul_ball
     (hΓ : Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2, ℝ))) = Γ) {z : ℍ} {ε : ℝ}
     [Finite (stabilizer Γ z)] (hε : 0 < ε)
@@ -217,8 +228,8 @@ private theorem ofQuotient_mem_ofQuotientChart_source_iff_mem_smul_ball
     ← exists_smul_mem_iff_mem_smul_set_of_map_eq hΓ]
   simp only [mem_ball]
 
-/-- Every point of the chart of `X(Γ)` given by the local orbit space of a disc is the orbit of a
-point of the disc. -/
+/-- Every point of the chart of $`X(\Gamma)` given by the local orbit space of a disc is the orbit
+of a point of the disc. -/
 private theorem exists_mem_ball_of_mem_ofQuotientChart_source {z : ℍ} {ε : ℝ}
     [Finite (stabilizer Γ z)] (hε : 0 < ε)
     (hopen : IsOpenEmbedding (stabilizerBall Γ z ε).orbitRelQuotientMap)
@@ -238,20 +249,21 @@ end Charts
 
 variable [DiscreteTopology Γ]
 
-/-- **A local frame of the automorphy sheaf** over an open set `U` of the compactified quotient: a
-local section `F` over `U` such that the points of `U` over which `F` is nonzero somewhere are dense
-in `U`, and every local section over an open `V ⊆ U` is, on the preimage of `V`, `F` times a
-function on the compactified quotient holomorphic on `V`. This coefficient is unique on `V`
-(`Subgroup.CompactifiedQuotient.IsAutomorphyFrame.eqOn_of_mul_eq`). -/
+/-- *A local frame of the automorphy sheaf* over an open set {lean}`U` of the compactified quotient:
+a local section {lean}`F` over {lean}`U` such that the points of {lean}`U` over which {lean}`F` is
+nonzero somewhere are dense in {lean}`U`, and every local section over an open $`V \subseteq U` is,
+on the preimage of $`V`, {lean}`F` times a function on the compactified quotient holomorphic on
+$`V`. This coefficient is unique on $`V`
+({forward}`Subgroup.CompactifiedQuotient.IsAutomorphyFrame.eqOn_of_mul_eq`). -/
 structure IsAutomorphyFrame (Γ' : _root_.Subgroup SL(2, ℝ)) (k : ℤ)
     (U : Opens Γ.CompactifiedQuotient) (F : ℍ → ℂ) : Prop where
-  /-- The frame is a local section over `U`. -/
+  /-- The frame is a local section over {lean}`U`. -/
   isAutomorphySection : IsAutomorphySection Γ' k (U : Set Γ.CompactifiedQuotient) F
-  /-- The points over which the frame is nonzero somewhere are dense in `U`. -/
+  /-- The points over which the frame is nonzero somewhere are dense in {lean}`U`. -/
   subset_closure_ne_zero : (U : Set Γ.CompactifiedQuotient) ⊆
     _root_.closure {y | ∃ τ : ℍ, ofQuotient (Quotient.mk (orbitRel Γ ℍ) τ) = y ∧ F τ ≠ 0}
-  /-- Every local section over an open subset `V` of `U` is a multiple of the frame by a function
-  holomorphic on `V`. -/
+  /-- Every local section over an open subset {lean}`V` of {lean}`U` is a multiple of the frame by a
+  function holomorphic on {lean}`V`. -/
   exists_eq_mul : ∀ V : Opens Γ.CompactifiedQuotient, V ≤ U → ∀ G : ℍ → ℂ,
     IsAutomorphySection Γ' k (V : Set Γ.CompactifiedQuotient) G →
     ∃ c : Γ.CompactifiedQuotient → ℂ, (∀ y ∈ V, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) c y) ∧
@@ -262,10 +274,10 @@ namespace IsAutomorphyFrame
 
 variable {U U' V W : Opens Γ.CompactifiedQuotient} {F F' G : ℍ → ℂ}
 
-/-- **Coefficients with respect to a local frame are unique.** If two functions continuous at the
-points of an open `V ⊆ U` multiply a local frame over `U` to the same function on the preimage of
-`V`, they agree on `V`: by cancellation over the points where the frame is nonzero somewhere, which
-are dense in `V`, and on all of `V` by continuity. -/
+/-- *Coefficients with respect to a local frame are unique.* If two functions continuous at the
+points of an open $`V \subseteq U` multiply a local frame over {lean}`U` to the same function on the
+preimage of {lean}`V`, they agree on {lean}`V`: by cancellation over the points where the frame is
+nonzero somewhere, which are dense in {lean}`V`, and on all of {lean}`V` by continuity. -/
 theorem eqOn_of_mul_eq (hF : IsAutomorphyFrame Γ' k U F) (hVU : V ≤ U)
     {c c' : Γ.CompactifiedQuotient → ℂ} (hc : ∀ y ∈ V, ContinuousAt c y)
     (hc' : ∀ y ∈ V, ContinuousAt c' y)
@@ -282,8 +294,8 @@ theorem eqOn_of_mul_eq (hF : IsAutomorphyFrame Γ' k U F) (hVU : V ≤ U)
 variable (hΓ : Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2, ℝ))) ≤ Γ)
 
 include hΓ in
-/-- The restriction of a local section over `V` to `V ⊓ U` is a multiple of a local frame over
-`U`. -/
+/-- The restriction of a local section over {lean}`V` to $`V \sqcap U` is a multiple of a local
+frame over {lean}`U`. -/
 private theorem exists_eq_mul_inf (hF : IsAutomorphyFrame Γ' k U F)
     (hG : IsAutomorphySection Γ' k (V : Set Γ.CompactifiedQuotient) G) :
     ∃ c : Γ.CompactifiedQuotient → ℂ, (∀ y ∈ V ⊓ U, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) c y) ∧
@@ -293,12 +305,15 @@ private theorem exists_eq_mul_inf (hF : IsAutomorphyFrame Γ' k U F)
             c (ofQuotient (Quotient.mk (orbitRel Γ ℍ) τ)) * F τ :=
   hF.exists_eq_mul (V ⊓ U) inf_le_right _ (hG.indicator hΓ (V ⊓ U).isOpen inter_subset_left)
 
-/-- **The coefficient of a local section in a local frame.** For a local section `G` over an open
-`V` and a local frame `F` over `U`, the function on the compactified quotient that is holomorphic on
-`V ⊓ U`, has product `G` with `F` on the preimage of `V ⊓ U`, and vanishes off `V ⊓ U`. It is
-unique (`Subgroup.CompactifiedQuotient.IsAutomorphyFrame.eqOn_coeff`). For a second local frame
-`F'` over `U'`, `hF'.coeff hΓ hF.isAutomorphySection` is the transition function from `F` to `F'`,
-and coefficients change by it (`Subgroup.CompactifiedQuotient.IsAutomorphyFrame.coeff_mul_coeff`).
+/-- *The coefficient of a local section in a local frame.* For a local section {lean}`G` over an
+open {lean}`V` and a local frame {lean}`F` over {lean}`U`, the function on the compactified quotient
+that is holomorphic on $`V \sqcap U`, has product {lean}`G` with {lean}`F` on the preimage of
+$`V \sqcap U`, and vanishes off $`V \sqcap U`. It is unique
+({forward}`Subgroup.CompactifiedQuotient.IsAutomorphyFrame.eqOn_coeff`). For a second local frame
+$`F'` over $`U'`, {forward}`Subgroup.CompactifiedQuotient.IsAutomorphyFrame.coeff` applied to the
+frame proof hF' for $`F'`, to {lean}`hΓ` and to {lean}`hF.isAutomorphySection` is the transition
+function from {lean}`F` to $`F'`, and coefficients change by it
+({forward}`Subgroup.CompactifiedQuotient.IsAutomorphyFrame.coeff_mul_coeff`).
 -/
 def coeff (hF : IsAutomorphyFrame Γ' k U F)
     (hG : IsAutomorphySection Γ' k (V : Set Γ.CompactifiedQuotient) G) :
@@ -342,9 +357,9 @@ theorem eq_coeff_mul (hF : IsAutomorphyFrame Γ' k U F)
     rwa [indicator_of_mem (mem_preimage.2 hτ' : τ ∈ _), ← hF.coeff_of_mem hΓ hG hτ'] at h
   · rw [hG.eq_zero_of_notMem τ hτV, hF.coeff_of_notMem hΓ hG fun h ↦ hτV h.1, zero_mul]
 
-/-- **Uniqueness of coefficients.** A function continuous at the points of an open `W ≤ V ⊓ U`,
-whose product with the local frame is the local section on the preimage of `W`, is the coefficient
-of the section on `W`. -/
+/-- *Uniqueness of coefficients.* A function continuous at the points of an open
+$`W \le V \sqcap U`, whose product with the local frame is the local section on the preimage of
+{lean}`W`, is the coefficient of the section on {lean}`W`. -/
 theorem eqOn_coeff (hF : IsAutomorphyFrame Γ' k U F)
     (hG : IsAutomorphySection Γ' k (V : Set Γ.CompactifiedQuotient) G) (hW : W ≤ V ⊓ U)
     {c : Γ.CompactifiedQuotient → ℂ} (hc : ∀ y ∈ W, ContinuousAt c y)
@@ -355,16 +370,16 @@ theorem eqOn_coeff (hF : IsAutomorphyFrame Γ' k U F)
     (fun _ hy ↦ (hF.mdifferentiableAt_coeff hΓ hG (hW hy)).continuousAt) hc
     fun τ hτ ↦ (hF.eq_coeff_mul hΓ hG (hW hτ).2).symm.trans (h τ hτ)
 
-/-- The coefficient of a local frame in itself is `1` on its domain. -/
+/-- The coefficient of a local frame in itself is $`1` on its domain. -/
 @[simp]
 theorem coeff_self (hF : IsAutomorphyFrame Γ' k U F) {y : Γ.CompactifiedQuotient} (hy : y ∈ U) :
     hF.coeff hΓ hF.isAutomorphySection y = 1 :=
   hF.eqOn_coeff hΓ hF.isAutomorphySection (le_inf le_rfl le_rfl) (c := 1)
     (fun _ _ ↦ continuousAt_const) (fun τ _ ↦ (one_mul (F τ)).symm) hy
 
-/-- **Change of frame.** Over the domain of a local frame `F`, the coefficient of a local section in
-a local frame `F'` is the transition function from `F` to `F'`, the coefficient of `F` in `F'`,
-times the coefficient of the section in `F`. -/
+/-- *Change of frame.* Over the domain of a local frame {lean}`F`, the coefficient of a local
+section in a local frame {lean}`F'` is the transition function from {lean}`F` to {lean}`F'`, the
+coefficient of {lean}`F` in {lean}`F'`, times the coefficient of the section in {lean}`F`. -/
 theorem coeff_mul_coeff (hF : IsAutomorphyFrame Γ' k U F) (hF' : IsAutomorphyFrame Γ' k U' F')
     (hG : IsAutomorphySection Γ' k (V : Set Γ.CompactifiedQuotient) G)
     {y : Γ.CompactifiedQuotient} (hy : y ∈ U) :
@@ -384,8 +399,8 @@ theorem coeff_mul_coeff (hF : IsAutomorphyFrame Γ' k U F) (hF' : IsAutomorphyFr
       mul_zero]
 
 /-- The order of a local form upstairs is the ramification-weighted order of its coefficient
-downstairs plus the order of the local frame upstairs. The image of `τ` must lie in both the
-form domain `U` and the frame domain `V`. -/
+downstairs plus the order of the local frame upstairs. The image of {lean}`τ` must lie in both the
+form domain {lean}`U` and the frame domain {lean}`V`. -/
 theorem analyticOrderAt_section {V : Opens Γ.CompactifiedQuotient}
     {F G : ℍ → ℂ} (hF : IsAutomorphyFrame Γ' k V F)
     (hle : Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2, ℝ))) ≤ Γ)
@@ -422,9 +437,9 @@ theorem analyticOrderAt_section {V : Opens Γ.CompactifiedQuotient}
   have hord := analyticOrderAt_comp_ofQuotient_quotientMk_comp_chartAt_symm τ hc
   rw [analyticOrderAt_congr heq, analyticOrderAt_mul ha hf, hord]
 
-/-- A local frame has finite analytic order in the chart at every lift of its domain
-when the image of `Γ'` in `PSL(2, ℝ)` contains `Γ`, so the transformation law propagates
-vanishing across each `Γ`-orbit. -/
+/-- A local frame has finite analytic order in the chart at every lift of its domain when the image
+of {lean}`Γ'` in $`\operatorname{PSL}(2, \mathbb{R})` contains {lean}`Γ`, so the transformation law
+propagates vanishing across each {lean}`Γ`-orbit. -/
 theorem analyticOrderAt_ne_top {F : ℍ → ℂ}
     (hF : IsAutomorphyFrame Γ' k U F)
     (hle : Γ ≤ Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2, ℝ))))
@@ -450,9 +465,9 @@ end IsAutomorphyFrame
 
 /-! ### Local frames are local bases -/
 
-/-- **A local frame is a local basis.** If `F` is a local frame over `U`, then over every open
-`V ⊆ U` every local section is a unique multiple of the restriction of `F` by a holomorphic
-function on `V`. -/
+/-- *A local frame is a local basis.* If {lean}`F` is a local frame over {lean}`U`, then over every
+open $`V \subseteq U` every local section is a unique multiple of the restriction of {lean}`F` by a
+holomorphic function on {lean}`V`. -/
 private theorem bijective_smul_map
     (hΓ : Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2, ℝ))) ≤ Γ)
     {U : Opens Γ.CompactifiedQuotient} {F : ℍ → ℂ} (hF : IsAutomorphyFrame Γ' k U F)
@@ -509,14 +524,15 @@ private theorem bijective_smul_map
 
 /-! ### The local frames at points and at cusps -/
 
-/-- **Local frames by automorphic extension.** Let `e` be a chart of `X(Γ)` about `x` whose source
-has as preimage in `ℍ` the saturation of an open set `W`, and let `F₀` be holomorphic on `W` and
-compatible with the weight-`k` action of `Γ'`, with automorphic extension bounded at the cusps in
-the source. Suppose every point of the source other than `x₀` is the orbit of a point of `W` at
-which `F₀` does not vanish, so that these points are dense in the source, and every local section
-over an open subset `V` of the source is, on the points of `W` over `V`, a coefficient holomorphic
-in the chart times `F₀`. Then the automorphic extension of `F₀` is a local frame over the source of
-`e`. -/
+/-- *Local frames by automorphic extension.* Let {lean}`e` be a chart of $`X(\Gamma)` about
+{lean}`x` whose source has as preimage in $`\mathbb{H}` the saturation of an open set {lean}`W`, and
+let {lean}`F₀` be holomorphic on {lean}`W` and compatible with the weight-{lean}`k` action of
+{lean}`Γ'`, with automorphic extension bounded at the cusps in the source. Suppose every point of
+the source other than {lean}`x₀` is the orbit of a point of {lean}`W` at which {lean}`F₀` does not
+vanish, so that these points are dense in the source, and every local section over an open subset
+$`V` of the source is, on the points of {lean}`W` over $`V`, a coefficient holomorphic in the chart
+times {lean}`F₀`. Then the automorphic extension of {lean}`F₀` is a local frame over the source of
+{lean}`e`. -/
 private theorem hasLocalFrame_of_automorphyExtension
     (hΓ : Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2, ℝ))) ≤ Γ)
     {x x₀ : Γ.CompactifiedQuotient} {e : OpenPartialHomeomorph Γ.CompactifiedQuotient ℂ}
@@ -549,11 +565,11 @@ private theorem hasLocalFrame_of_automorphyExtension
       (mdifferentiableAt_atlas he (hVU hy)), fun τ hτ ↦
         eq_mul_automorphyExtension hΓ hF₀ hU hVU hG (c := fun y ↦ c (e y)) hc hτ⟩
 
-/-- **The local frame at a point of the coarse quotient.** About the orbit of `z ∈ ℍ`, on a
-precisely invariant disc whose local orbit space is a chart, the automorphic extension of the frame
-`(τ - conj z) ^ (-k) * u ^ r` of the disc coordinate `u` is a local frame: it vanishes at most on
-the orbit of `z`, and the coefficient of a section with respect to it is its descent through
-`u ↦ u ^ m`, a holomorphic function of the chart. -/
+/-- *The local frame at a point of the coarse quotient.* About the orbit of $`z \in \mathbb{H}`, on
+a precisely invariant disc whose local orbit space is a chart, the automorphic extension of the
+frame $`(\tau - \operatorname{conj}(z))^{-k} \cdot u^r` of the disc coordinate $`u` is a local
+frame: it vanishes at most on the orbit of $`z`, and the coefficient of a section with respect to it
+is its descent through $`u \mapsto u^m`, a holomorphic function of the chart. -/
 private theorem hasLocalFrame_ofQuotient
     (hΓ : Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2, ℝ))) = Γ)
     (hk : -1 ∈ Γ' → Even k) (p : orbitRel.Quotient Γ ℍ) :
@@ -614,8 +630,8 @@ private theorem hasLocalFrame_ofQuotient
       exact (ψ.automorphyFrame_mul_automorphyDescent_of_mem hΓ.ge hkr hVo hf hfd hr
         (τ := ⟨σ, hσ' hσ⟩) hσV).symm
 
-/-- A local section over a neighbourhood of the cusp orbit of `D` is holomorphic on a horodisc of
-`D` of nonnegative height. -/
+/-- A local section over a neighbourhood of the cusp orbit of {lean}`D` is holomorphic on a horodisc
+of {lean}`D` of nonnegative height. -/
 theorem exists_mdifferentiableOn_horodisc {D : Γ.CuspDatum} {V : Opens Γ.CompactifiedQuotient}
     (hV : ofCusp D.cuspOrbit ∈ V) {G : ℍ → ℂ}
     (hG : IsAutomorphySection Γ' k (V : Set Γ.CompactifiedQuotient) G) :
@@ -626,10 +642,10 @@ theorem exists_mdifferentiableOn_horodisc {D : Γ.CuspDatum} {V : Opens Γ.Compa
     ⟨σ, TauCeti.Subgroup.CuspDatum.horodisc_antitone D (le_max_left A 0) hσ, rfl⟩)))
       |>.mdifferentiableWithinAt
 
-/-- **The coefficient of a section at a cusp is holomorphic at the cusp.** If `G` is a local
-section over a neighbourhood `V` of the cusp orbit of `D`, its coefficient with respect to the frame
-at the cusp is analytic at `q = 0`: on a high horodisc `G` is holomorphic and it is bounded at
-the cusp, so the singularity at the cusp is removable. -/
+/-- *The coefficient of a section at a cusp is holomorphic at the cusp.* If {lean}`G` is a local
+section over a neighbourhood {lean}`V` of the cusp orbit of {lean}`D`, its coefficient with respect
+to the frame at the cusp is analytic at $`q = 0`: on a high horodisc {lean}`G` is holomorphic and it
+is bounded at the cusp, so the singularity at the cusp is removable. -/
 theorem analyticAt_automorphyDescent_zero {D : Γ.CuspDatum} {s g : SL(2, ℝ)}
     {r : ℕ} (hs : (s : PSL(2, ℝ)) = D.scaling) (hg : (g : PSL(2, ℝ)) = D.generator)
     (hk : ((s * g * s⁻¹) 1 1 : ℝ) ^ k = (-1) ^ r) (hr : r < 2) (hgΓ : g ∈ Γ')
@@ -642,11 +658,12 @@ theorem analyticAt_automorphyDescent_zero {D : Γ.CuspDatum} {s g : SL(2, ℝ)}
       (CuspDatum.mapGL_inv_smul_infty hs)).mp (hG.isBoundedAt D hV)) hA hr.le).analyticAt
         (ball_mem_nhds 0 (Real.exp_pos _))
 
-/-- **The coefficient of the square of a section at a cusp.** Let `F` be a local section of weight
-`k` over a neighbourhood of the cusp orbit of `D`, and let `s` and `g ∈ Γ'` lift the scaling and
-the generator of `D`, with `ε ^ k = (-1) ^ r` for the sign `ε` of `s * g * s⁻¹` and `r < 2`. Near
-`q = 0`, the coefficient of `F ^ 2` in the frame of weight `2 k` and exponent `0` is `q ^ r` times
-the square of the coefficient of `F` in the frame of weight `k` and exponent `r`. -/
+/-- *The coefficient of the square of a section at a cusp.* Let {lean}`F` be a local section of
+weight {lean}`k` over a neighbourhood of the cusp orbit of {lean}`D`, and let {lean}`s` and
+$`g \in \Gamma'` lift the scaling and the generator of {lean}`D`, with $`\varepsilon^k = (-1)^r` for
+the sign $`\varepsilon` of $`s \cdot g \cdot s^{-1}` and $`r < 2`. Near $`q = 0`, the coefficient of
+$`F^2` in the frame of weight {lean}`2 * k` and exponent $`0` is $`q^r` times the square of the
+coefficient of {lean}`F` in the frame of weight {lean}`k` and exponent {lean}`r`. -/
 theorem automorphyDescent_mul_self_eventuallyEq {D : Γ.CuspDatum} {s g : SL(2, ℝ)} {r : ℕ}
     (hs : (s : PSL(2, ℝ)) = D.scaling) (hg : (g : PSL(2, ℝ)) = D.generator)
     (hk : ((s * g * s⁻¹) 1 1 : ℝ) ^ k = (-1) ^ r) (hr : r < 2) (hgΓ : g ∈ Γ')
@@ -674,7 +691,7 @@ theorem automorphyDescent_mul_self_eventuallyEq {D : Γ.CuspDatum} {s g : SL(2, 
   rw [mul_mul_mul_comm, TauCeti.Subgroup.CuspDatum.automorphyFrame_mul_automorphyFrame,
     show (r + r) % 2 = 0 by omega, show (r + r) / 2 = r by omega, ← two_mul k, mul_assoc]
 
-/-- **The order of the coefficient of the square of a section at a cusp** is `r` plus twice the
+/-- *The order of the coefficient of the square of a section at a cusp* is {lean}`r` plus twice the
 order of the coefficient of the section. -/
 theorem meromorphicOrderAt_automorphyDescent_mul_self {D : Γ.CuspDatum} {s g : SL(2, ℝ)} {r : ℕ}
     (hs : (s : PSL(2, ℝ)) = D.scaling) (hg : (g : PSL(2, ℝ)) = D.generator)
@@ -691,11 +708,12 @@ theorem meromorphicOrderAt_automorphyDescent_mul_self {D : Γ.CuspDatum} {s g : 
   congr 1
   simpa using fun_meromorphicOrderAt_pow_id_sub_const (x := (0 : ℂ)) (n := r)
 
-/-- **The local frame at a cusp.** About the cusp orbit of a cusp datum `D`, with the horodisc of
-height the width of `D`, the automorphic extension of the frame `denom s τ ^ (-k) * q₂ ^ r` in the
-width parameter `q₂` is a local frame: it vanishes nowhere on `ℍ`, it is bounded at the cusp, and
-the coefficient of a section with respect to it is its descent through `q₂ ↦ q₂ ^ 2`, a holomorphic
-function of the cusp coordinate `q`, also at `q = 0`. -/
+/-- *The local frame at a cusp.* About the cusp orbit of a cusp datum $`D`, with the horodisc of
+height the width of $`D`, the automorphic extension of the frame
+$`\operatorname{denom}(s, \tau)^{-k} \cdot q_2^r` in the width parameter $`q_2` is a local frame: it
+vanishes nowhere on $`\mathbb{H}`, it is bounded at the cusp, and the coefficient of a section with
+respect to it is its descent through $`q_2 \mapsto q_2^2`, a holomorphic function of the cusp
+coordinate $`q`, also at $`q = 0`. -/
 private theorem hasLocalFrame_ofCusp
     (hΓ : Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2, ℝ))) = Γ)
     (hk : -1 ∈ Γ' → Even k) (C : Γ.CuspOrbit) :
@@ -745,13 +763,14 @@ private theorem hasLocalFrame_ofCusp
       exact (TauCeti.Subgroup.CuspDatum.automorphyFrame_mul_automorphyDescent hs hg₀gen' hkr₀
         (fun τ _ ↦ hG.apply_smul g₀ hg₀ τ) hr hσ).symm
 
-/-- **The automorphy sheaf has local frames.** Let `Γ ≤ PSL(2, ℝ)` be discrete and let
-`Γ' ≤ SL(2, ℝ)` have image `Γ`. If `k` is even or `-1 ∉ Γ'`, then every point of the compactified
-quotient `X(Γ)` has an open neighbourhood over which the weight-`k` automorphy sheaf has a local
-frame. The proof exhibits examples: near the orbit of a point `z` of `ℍ` the automorphic extension
-of `(τ - conj z) ^ (-k) * u ^ r` in the disc coordinate `u` at `z`, and near a cusp that of
-`denom s τ ^ (-k) * q₂ ^ r` in the width parameter `q₂`. The statement asserts only existence, so a
-frame chosen from it need not be one of these. -/
+/-- *The automorphy sheaf has local frames.* Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be
+discrete and let $`\Gamma' \le \operatorname{SL}(2, \mathbb{R})` have image {lean}`Γ`. If {lean}`k`
+is even or $`-1 \notin \Gamma'`, then every point of the compactified quotient $`X(\Gamma)` has an
+open neighbourhood over which the weight-{lean}`k` automorphy sheaf has a local frame. The proof
+exhibits examples: near the orbit of a point $`z` of $`\mathbb{H}` the automorphic extension of
+$`(\tau - \operatorname{conj}(z))^{-k} \cdot u^r` in the disc coordinate $`u` at $`z`, and near a
+cusp that of $`\operatorname{denom}(s, \tau)^{-k} \cdot q_2^r` in the width parameter $`q_2`. The
+statement asserts only existence, so a frame chosen from it need not be one of these. -/
 theorem exists_isAutomorphyFrame
     (hΓ : Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2, ℝ))) = Γ)
     (hk : -1 ∈ Γ' → Even k) (x : Γ.CompactifiedQuotient) :
@@ -760,16 +779,19 @@ theorem exists_isAutomorphyFrame
   | ofQuotient p => exact hasLocalFrame_ofQuotient hΓ hk p
   | ofCusp C => exact hasLocalFrame_ofCusp hΓ hk C
 
-/-- **The weight-`k` automorphy sheaf is invertible.** Let `Γ ≤ PSL(2, ℝ)` be discrete and let
-`Γ' ≤ SL(2, ℝ)` have image `Γ`. If the ineffective stabilizer acts trivially, that is, if `k` is
-even or `-1 ∉ Γ'`, then the sheaf of local weight-`k` automorphic forms for `Γ'` on the compactified
-quotient `X(Γ)` is locally free of rank one over its holomorphic structure sheaf. Near the orbit of
-a point `z` of `ℍ` it is trivialized by the frame `(τ - conj z) ^ (-k) * u ^ r` in the disc
-coordinate `u` at `z`, and near a cusp by the frame `denom s τ ^ (-k) * q₂ ^ r` in the width
-parameter `q₂`, with the exponents `r` of `Subgroup.exists_lt_forall_denom_zpow_eq_one` and
-`TauCeti.Subgroup.CuspDatum.exists_lt_two_forall_zpow_eq_neg_one_pow`. If instead `-1 ∈ Γ'` and `k`
-is odd, the sheaf is zero
-(`Subgroup.CompactifiedQuotient.IsAutomorphySection.eq_zero_of_neg_one_mem`). -/
+/-- *The weight-{lean}`k` automorphy sheaf is invertible.* Let
+$`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be discrete and let
+$`\Gamma' \le \operatorname{SL}(2, \mathbb{R})` have image {lean}`Γ`. If the ineffective stabilizer
+acts trivially, that is, if {lean}`k` is even or $`-1 \notin \Gamma'`, then the sheaf of local
+weight-{lean}`k` automorphic forms for {lean}`Γ'` on the compactified quotient $`X(\Gamma)` is
+locally free of rank one over its holomorphic structure sheaf. Near the orbit of a point $`z` of
+$`\mathbb{H}` it is trivialized by the frame $`(\tau - \operatorname{conj}(z))^{-k} \cdot u^r` in
+the disc coordinate $`u` at $`z`, and near a cusp by the frame
+$`\operatorname{denom}(s, \tau)^{-k} \cdot q_2^r` in the width parameter $`q_2`, with the exponents
+$`r` of {name}`Subgroup.exists_lt_forall_denom_zpow_eq_one` and
+{name}`TauCeti.Subgroup.CuspDatum.exists_lt_two_forall_zpow_eq_neg_one_pow`. If instead
+$`-1 \in \Gamma'` and {lean}`k` is odd, the sheaf is zero
+({name}`Subgroup.CompactifiedQuotient.IsAutomorphySection.eq_zero_of_neg_one_mem`). -/
 theorem isInvertible_automorphySheafOfModules
     (hΓ : Γ'.map (QuotientGroup.mk' (_root_.Subgroup.center SL(2, ℝ))) = Γ)
     (hk : -1 ∈ Γ' → Even k) :

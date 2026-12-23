@@ -11,20 +11,22 @@ public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.FilledInteri
 import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Polygon.EdgeIntersection.Converse
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 
+set_option doc.verso true
+
 /-!
 # A Schwarz--Christoffel map onto a nonconvex polygon
 
-Finite signed-height checks on the Schwarz--Christoffel vertices certify that the bounded sides
-do not cross and that the bounded arc stays above the closing side. With interior turning
-exponents in `(-1, 1) \ {0}`, endpoint exponents greater than `-1`, and total exponent `-2`,
-these checks make the compactified boundary a Jordan curve.
-The primitive then maps the upper half-plane bijectively onto the filled interior of that polygon.
-Positive exponents, and hence reentrant corners, are allowed.
+Finite signed-height checks on the Schwarz--Christoffel vertices certify that the bounded sides do
+not cross and that the bounded arc stays above the closing side. With interior turning exponents in
+$`(-1, 1) \setminus \{0\}`, endpoint exponents greater than $`-1`, and total exponent $`-2`, these
+checks make the compactified boundary a Jordan curve. The primitive then maps the upper half-plane
+bijectively onto the filled interior of that polygon. Positive exponents, and hence reentrant
+corners, are allowed.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section

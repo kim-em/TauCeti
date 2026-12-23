@@ -6,15 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Complex.Conformal.UnitDisc.Automorphism.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit-disc automorphisms as homeomorphisms
 
 This file packages the standard unit-disc automorphisms from
-`TauCeti.Analysis.Complex.Conformal.UnitDisc.Automorphism.Basic` as homeomorphisms of
-`Complex.UnitDisc`.  The underlying map is the existing equivalence
-`unitDiscStandardAutomorphismEquiv`; this file adds the continuity API needed to treat
-the disc automorphisms as a topological automorphism group.
+{module}`TauCeti.Analysis.Complex.Conformal.UnitDisc.Automorphism.Basic` as homeomorphisms of
+{name}`Complex.UnitDisc`. The underlying map is the existing equivalence
+{forward_lean (ns := TauCeti)}`unitDiscStandardAutomorphismEquiv`; this file adds the continuity API
+needed to treat the disc automorphisms as a topological automorphism group.
 -/
 
 public section
@@ -27,8 +30,8 @@ open scoped ComplexConjugate
 /--
 The standard automorphism of the complex unit disc, bundled as a homeomorphism.
 
-It is the composition of the Moebius homeomorphism sending `a` to `0` with the fixed
-circle rotation by `u`.
+It is the composition of the Moebius homeomorphism sending {lean}`a` to $`0` with the fixed
+circle rotation by {lean}`u`.
 -/
 noncomputable def unitDiscStandardAutomorphismHomeomorph
     (u : Circle) (a : Complex.UnitDisc) : Complex.UnitDisc ≃ₜ Complex.UnitDisc :=

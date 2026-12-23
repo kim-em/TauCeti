@@ -10,10 +10,12 @@ public import TauCeti.Analysis.Complex.Fuchsian.Compactification.AutomorphySheaf
 import TauCeti.Analysis.Complex.Fuchsian.Compactification.Compactness
 import TauCeti.Analysis.Complex.Fuchsian.Elliptic.Finite
 
+set_option doc.verso true
+
 /-!
 # Adding even weights in the automorphy divisor
 
-For weights twice `m` and twice `n`, the two floor corrections can leave a full unit
+For weights twice $`m` and twice $`n`, the two floor corrections can leave a full unit
 unaccounted for in the sum. The extra divisor is reduced and independent of the reference
 differential. Its points are exactly those where the fractional parts of the two scaled
 orbifold defects sum to at least one. In particular, no cusp contributes.

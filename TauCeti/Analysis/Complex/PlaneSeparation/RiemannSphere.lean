@@ -10,37 +10,41 @@ public import TauCeti.Topology.JordanCurve.Basic
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Topology.Compactification.OnePoint.Sphere
 import TauCeti.AlgebraicTopology.Singular.JordanBrouwer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jordan separation on the Riemann sphere
 
-A Jordan curve `J` in the Riemann sphere `OnePoint ℂ` separates it: `Jᶜ` is not preconnected. This
-is the Jordan–Brouwer separation theorem for the two-sphere,
-`TauCeti.natCard_zerothHomotopy_sphere_compl_range_eq_two`, transported along Mathlib's
-stereographic homeomorphism `onePointEquivSphereOfFinrankEq`, in the connected form
-`TauCeti.not_isPreconnected_compl_range_sphere` that holds because the sphere is a manifold.
-Transported the same way, the count itself says that `Jᶜ` has exactly two path components.
+A Jordan curve $`J` in the Riemann sphere {lean}`OnePoint ℂ` separates it: $`J^c` is not
+preconnected. This is the Jordan–Brouwer separation theorem for the two-sphere,
+{name}`TauCeti.natCard_zerothHomotopy_sphere_compl_range_eq_two`, transported along Mathlib's
+stereographic homeomorphism {name}`onePointEquivSphereOfFinrankEq`, in the connected form
+{name}`TauCeti.not_isPreconnected_compl_range_sphere` that holds because the sphere is a manifold.
+Transported the same way, the count itself says that $`J^c` has exactly two path components.
 
-The consequence used for unbounded Jordan domains is an exterior point. If `U ⊆ ℂ` is open and
-connected and its frontier, together with the point at infinity, is a Jordan curve of the Riemann
-sphere, then some point of `ℂ` lies outside `closure U`. Otherwise `U` is dense, its frontier is
-`Uᶜ`, and the complement of the curve is the image of the connected set `U`. Inverting `U` about
-such a point turns it into a bounded Jordan domain of the plane.
+The consequence used for unbounded Jordan domains is an exterior point. If $`U \subseteq \mathbb{C}`
+is open and connected and its frontier, together with the point at infinity, is a Jordan curve of
+the Riemann sphere, then some point of $`\mathbb{C}` lies outside $`\operatorname{closure}(U)`.
+Otherwise $`U` is dense, its frontier is $`U^c`, and the complement of the curve is the image of the
+connected set $`U`. Inverting $`U` about such a point turns it into a bounded Jordan domain of the
+plane.
 
 ## Main results
 
-* `TauCeti.IsJordanCurve.not_isPreconnected_compl_onePoint` — a Jordan curve separates the Riemann
-  sphere.
-* `TauCeti.IsJordanCurve.natCard_zerothHomotopy_compl_eq_two_onePoint` — **the Jordan curve
-  theorem on the Riemann sphere**: the complement of a Jordan curve has exactly two path
+* {forward}`TauCeti.IsJordanCurve.not_isPreconnected_compl_onePoint` — a Jordan curve separates the
+  Riemann sphere.
+* {forward}`TauCeti.IsJordanCurve.natCard_zerothHomotopy_compl_eq_two_onePoint` — *the Jordan curve
+  theorem on the Riemann sphere*: the complement of a Jordan curve has exactly two path
   components.
-* `TauCeti.exists_notMem_closure_of_isJordanCurve_insert_infty` — an open connected set whose
-  frontier, together with the point at infinity, is a Jordan curve of the Riemann sphere has a
+* {forward}`TauCeti.exists_notMem_closure_of_isJordanCurve_insert_infty` — an open connected set
+  whose frontier, together with the point at infinity, is a Jordan curve of the Riemann sphere has a
   point outside its closure.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.B, Corollary 2B.2.
+* A. Hatcher, _Algebraic Topology_, Section 2.B, Corollary 2B.2.
 -/
 
 public section
@@ -50,8 +54,8 @@ namespace TauCeti
 open Metric Set Topology
 open scoped OnePoint
 
-/-- **The Jordan separation theorem on the Riemann sphere.** The complement of a Jordan curve in
-`OnePoint ℂ` is not preconnected. -/
+/-- *The Jordan separation theorem on the Riemann sphere.* The complement of a Jordan curve in
+{lean}`OnePoint ℂ` is not preconnected. -/
 theorem IsJordanCurve.not_isPreconnected_compl_onePoint {J : Set (OnePoint ℂ)}
     (hJ : IsJordanCurve J) : ¬ IsPreconnected Jᶜ := by
   intro hconn
@@ -66,8 +70,8 @@ theorem IsJordanCurve.not_isPreconnected_compl_onePoint {J : Set (OnePoint ℂ)}
   rw [range_comp, range_comp, φ.range_coe, image_univ, range_jordanParam, ← Φ.image_compl]
   exact hconn.image _ Φ.continuous.continuousOn
 
-/-- **The Jordan curve theorem on the Riemann sphere.** The complement of a Jordan curve in
-`OnePoint ℂ` has exactly two path components. -/
+/-- *The Jordan curve theorem on the Riemann sphere.* The complement of a Jordan curve in
+{lean}`OnePoint ℂ` has exactly two path components. -/
 theorem IsJordanCurve.natCard_zerothHomotopy_compl_eq_two_onePoint {J : Set (OnePoint ℂ)}
     (hJ : IsJordanCurve J) : Nat.card (ZerothHomotopy ↥Jᶜ) = 2 := by
   obtain ⟨e⟩ := isJordanCurve_iff.mp hJ
@@ -91,9 +95,9 @@ theorem IsJordanCurve.natCard_zerothHomotopy_compl_eq_two_onePoint {J : Set (One
       left_inv := fun c => by induction c with | mk x => simp
       right_inv := fun c => by induction c with | mk x => simp }
 
-/-- **An unbounded Jordan domain has an exterior point.** If `U ⊆ ℂ` is open and preconnected and
-its frontier, together with the point at infinity, is a Jordan curve of the Riemann sphere, then
-some point of `ℂ` lies outside the closure of `U`. -/
+/-- *An unbounded Jordan domain has an exterior point.* If $`U \subseteq \mathbb{C}` is open and
+preconnected and its frontier, together with the point at infinity, is a Jordan curve of the Riemann
+sphere, then some point of $`\mathbb{C}` lies outside the closure of {lean}`U`. -/
 theorem exists_notMem_closure_of_isJordanCurve_insert_infty {U : Set ℂ} (hUo : IsOpen U)
     (hUc : IsPreconnected U)
     (hUJ : IsJordanCurve (insert ∞ (((↑) : ℂ → OnePoint ℂ) '' frontier U))) :

@@ -9,58 +9,69 @@ public import TauCeti.Analysis.Complex.Conformal.Koebe
 public import TauCeti.Analysis.Complex.Conformal.RiemannMapping.Uniqueness
 public import Mathlib.Analysis.Complex.Order
 import Mathlib.Analysis.Complex.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized Riemann map
 
-The Riemann mapping theorem of `RiemannMapping/Existence.lean` produces *some* biholomorphism of a
-simply connected proper domain onto the unit disc, and `RiemannMapping/Uniqueness.lean` shows any
-two such maps differ by a disc automorphism. Neither statement singles out a map. This file adds
-the classical normalization that does: fixing a base point `z₀ ∈ Ω`, there is exactly one
-biholomorphism `Ω → 𝔻` with
+The Riemann mapping theorem of
+{module -checked}`TauCeti.Analysis.Complex.Conformal.RiemannMapping.Existence` produces _some_
+biholomorphism of a simply connected proper domain onto the unit disc, and
+{module}`TauCeti.Analysis.Complex.Conformal.RiemannMapping.Uniqueness` shows any two such maps
+differ by a disc automorphism. Neither statement singles out a map. This file adds the classical
+normalization that does: fixing a base point $`z_0 \in \Omega`, there is exactly one biholomorphism
+$`\Omega \to \mathbb{D}` with
 
-`f z₀ = 0` and `deriv f z₀ > 0`,
+$`f z_0 = 0` and $`\operatorname{deriv}(f, z_0) > 0`,
 
-the second condition being an inequality in the scoped order `ComplexOrder` on `ℂ`, so that it says
-precisely that `deriv f z₀` is a *positive real number*. With `Ω` and `z₀` fixed, this pins the
-Riemann map down on `Ω`: the maps here are total functions `ℂ → ℂ`, whose values off `Ω` no
-condition constrains, and what is proved is that any two normalized maps agree *on* `Ω` — that is,
-that the biholomorphism `Ω → 𝔻` they restrict to is unique.
+the second condition being an inequality in the scoped order ComplexOrder on $`\mathbb{C}`, so
+that it says precisely that $`\operatorname{deriv}(f, z_0)` is a _positive real number_. With
+$`\Omega` and $`z_0` fixed, this pins the Riemann map down on $`\Omega`: the maps here are total
+functions $`\mathbb{C} \to \mathbb{C}`, whose values off $`\Omega` no condition constrains, and what
+is proved is that any two normalized maps agree _on_ $`\Omega` — that is, that the biholomorphism
+$`\Omega \to \mathbb{D}` they restrict to is unique.
 
 ## The argument
 
 Both halves reduce to the existing ones by a rotation.
 
-* **Existence.** The extremal map of `ExtremalFamily.lean` is already a bijection onto the disc
-  sending `z₀` to `0` (`Koebe.lean` supplies the surjectivity), and its derivative `c` at `z₀` is
-  nonzero. Multiplying it by the unimodular constant `‖c‖ / c` leaves both of those properties
-  intact — rotations preserve the disc — and turns the derivative at `z₀` into `‖c‖ > 0`.
-* **Uniqueness.** Two normalized maps differ by a rotation `u` of the disc by
-  `TauCeti.exists_eqOn_const_mul_of_image_eq_ball_of_apply_eq_zero`. Differentiating at `z₀` gives
-  `deriv g z₀ = u * deriv f z₀` with both derivatives positive reals of the same modulus, so `u = 1`
-  and the two maps agree on `Ω`.
+* *Existence.* The extremal map of {module}`TauCeti.Analysis.Complex.Conformal.ExtremalFamily` is
+  already a bijection onto the disc sending $`z_0` to $`0`
+  ({module}`TauCeti.Analysis.Complex.Conformal.Koebe` supplies the surjectivity), and its derivative
+  $`c` at $`z_0` is nonzero. Multiplying it by the unimodular constant $`\|c\| / c` leaves both of
+  those properties intact — rotations preserve the disc — and turns the derivative at $`z_0` into
+  $`\|c\| > 0`.
+* *Uniqueness.* Two normalized maps differ by a rotation $`u` of the disc by
+  {name}`TauCeti.exists_eqOn_const_mul_of_image_eq_ball_of_apply_eq_zero`. Differentiating at $`z_0`
+  gives $`\operatorname{deriv}(g, z_0) = u \cdot \operatorname{deriv}(f, z_0)` with both derivatives
+  positive reals of the same modulus, so $`u = 1` and the two maps agree on $`\Omega`.
 
 ## A note on "normalized"
 
-`TauCeti.IsPointedDiscInjectionOn` in `ExtremalFamily.lean` deliberately avoids the word
-*normalized*, reserving it for the schlicht-function normalization `deriv f z₀ = 1`. The
-normalization used here is the other classical one, the *Riemann-map* normalization
-`f z₀ = 0`, `deriv f z₀ > 0` of Ahlfors, Ch. 6 §1: it is the one that is achievable for every
-domain, since the size of `deriv f z₀` is not free once the image is required to be the unit disc.
+{name}`TauCeti.IsPointedDiscInjectionOn` in
+{module}`TauCeti.Analysis.Complex.Conformal.ExtremalFamily` deliberately avoids the word
+_normalized_, reserving it for the schlicht-function normalization
+$`\operatorname{deriv}(f, z_0) = 1`. The normalization used here is the other classical one, the
+_Riemann-map_ normalization $`f z_0 = 0`, $`\operatorname{deriv}(f, z_0) > 0` of Ahlfors, Ch. 6 §1:
+it is the one that is achievable for every domain, since the size of $`\operatorname{deriv}(f, z_0)`
+is not free once the image is required to be the unit disc.
 
 ## Main statements
 
-* `TauCeti.IsNormalizedRiemannMapOn` — the normalization, as a predicate.
-* `TauCeti.exists_isNormalizedRiemannMapOn` — existence of the normalized Riemann map.
-* `TauCeti.IsNormalizedRiemannMapOn.eqOn` — uniqueness: two normalized maps agree on the domain.
-* `TauCeti.riemannMapping_normalized` — the two combined.
-* `TauCeti.eqOn_id_of_isNormalizedRiemannMapOn_ball` — the normalized Riemann map of the disc at
-  the origin is the identity.
+* {forward}`TauCeti.IsNormalizedRiemannMapOn` — the normalization, as a predicate.
+* {forward}`TauCeti.exists_isNormalizedRiemannMapOn` — existence of the normalized Riemann map.
+* {forward}`TauCeti.IsNormalizedRiemannMapOn.eqOn` — uniqueness: two normalized maps agree on the
+  domain.
+* {forward}`TauCeti.riemannMapping_normalized` — the two combined.
+* {forward}`TauCeti.eqOn_id_of_isNormalizedRiemannMapOn_ball` — the normalized Riemann map of the
+  disc at the origin is the identity.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6 §1.
-* J. B. Conway, *Functions of One Complex Variable I* (GTM 11), Ch. VII §4.
+* L. Ahlfors, _Complex Analysis_, Ch. 6 §1.
+* J. B. Conway, _Functions of One Complex Variable I_ (GTM 11), Ch. VII §4.
 -/
 
 public section
@@ -86,8 +97,8 @@ private theorem bijOn_ball_const_mul {α : Type*} {s : Set α} {F : α → ℂ} 
     rwa [LinearIsometryEquiv.image_ball, map_zero] at h
   exact hrot.comp hF
 
-/-- A unimodular constant carrying one positive real to another is `1`: the modulus forces the two
-positive reals to be equal, and cancelling them leaves `u = 1`. This is the rigidity behind the
+/-- A unimodular constant carrying one positive real to another is $`1`: the modulus forces the two
+positive reals to be equal, and cancelling them leaves $`u = 1`. This is the rigidity behind the
 uniqueness of the normalized Riemann map. -/
 private theorem eq_one_of_norm_eq_one_of_mul_pos {u a b : ℂ} (hu : ‖u‖ = 1) (ha : 0 < a)
     (hb : 0 < b) (hab : u * a = b) : u = 1 := by
@@ -100,20 +111,22 @@ private theorem eq_one_of_norm_eq_one_of_mul_pos {u a b : ℂ} (hu : ‖u‖ = 1
   rw [hab'] at hab
   exact mul_right_cancel₀ ha.ne' (by rw [hab, one_mul])
 
-/-- A **normalized Riemann map** of a domain `Ω` at a base point `z₀ ∈ Ω`: a holomorphic bijection
-of `Ω` onto the open unit disc that sends `z₀` to the origin and has a *positive real* derivative
-there.
+/-- A *normalized Riemann map* of a domain {lean}`Ω` at a base point $`z_0 \in \Omega`: a
+holomorphic bijection of {lean}`Ω` onto the open unit disc that sends {lean}`z₀` to the origin and
+has a _positive real_ derivative there.
 
-The order on `deriv f z₀` is the scoped `ComplexOrder` one, so `0 < deriv f z₀` unfolds to
-`0 < (deriv f z₀).re ∧ 0 = (deriv f z₀).im`.
+The order on {lean}`deriv f z₀` is the scoped ComplexOrder one, so {lean}`0 < deriv f z₀` unfolds
+to {lean}`0 < (deriv f z₀).re ∧ 0 = (deriv f z₀).im`.
 
-This normalization is what makes the Riemann map unique: `TauCeti.riemannMapping` produces a map
-only up to a disc automorphism, whereas by `TauCeti.riemannMapping_normalized` any two functions
-satisfying the predicate below agree on `Ω`. Uniqueness can only be uniqueness on `Ω`, since the
-predicate says nothing about the values of `f` outside `Ω`. -/
+This normalization is what makes the Riemann map unique:
+{name (scope := "TauCeti.Analysis.Complex.Conformal.RiemannMapping.Existence")}`TauCeti.riemannMapping`
+produces a map only up to a disc automorphism, whereas by
+{forward}`TauCeti.riemannMapping_normalized` any two functions satisfying the predicate below agree
+on {lean}`Ω`. Uniqueness can only be uniqueness on {lean}`Ω`, since the predicate says nothing about
+the values of {lean}`f` outside {lean}`Ω`. -/
 structure IsNormalizedRiemannMapOn (f : ℂ → ℂ) (Ω : Set ℂ) (z₀ : ℂ) : Prop where
   /-- The base point of a normalized Riemann map lies in its domain, so that the conditions at the
-  base point really do constrain the map on `Ω`. -/
+  base point really do constrain the map on {lean}`Ω`. -/
   base_mem : z₀ ∈ Ω
   /-- A normalized Riemann map is holomorphic on its domain. -/
   differentiableOn : DifferentiableOn ℂ f Ω
@@ -137,8 +150,9 @@ theorem surjOn : SurjOn f Ω (ball (0 : ℂ) 1) := hf.bijOn.surjOn
 
 theorem image_eq : f '' Ω = ball (0 : ℂ) 1 := hf.bijOn.image_eq
 
-/-- A normalized Riemann map competes in the extremal family of `ExtremalFamily.lean`: it is a
-holomorphic injection into the disc fixing the base point. -/
+/-- A normalized Riemann map competes in the extremal family of
+{module}`TauCeti.Analysis.Complex.Conformal.ExtremalFamily`: it is a holomorphic injection into the
+disc fixing the base point. -/
 theorem isPointedDiscInjectionOn : IsPointedDiscInjectionOn f Ω z₀ :=
   ⟨hf.differentiableOn, hf.mapsTo, hf.injOn, hf.map_base⟩
 
@@ -152,13 +166,13 @@ theorem coe_norm_deriv : ((‖deriv f z₀‖ : ℝ) : ℂ) = deriv f z₀ := by
 
 end IsNormalizedRiemannMapOn
 
-/-- **Existence of the normalized Riemann map.** Every nonempty, simply connected, open, proper
-subset `Ω` of `ℂ` carries, at each of its points `z₀`, a holomorphic bijection onto the open unit
-disc sending `z₀` to `0` with positive real derivative there.
+/-- *Existence of the normalized Riemann map.* Every nonempty, simply connected, open, proper subset
+{lean}`Ω` of $`\mathbb{C}` carries, at each of its points {lean}`z₀`, a holomorphic bijection onto
+the open unit disc sending {lean}`z₀` to $`0` with positive real derivative there.
 
-The extremal map of `TauCeti.exists_isMaxOn_norm_deriv_of_hasHolomorphicSquareRoots` already fixes
-the base point and is onto by `TauCeti.surjOn_ball_of_isMaxOn`; only a rotation is needed to make
-its derivative positive. -/
+The extremal map of {name}`TauCeti.exists_isMaxOn_norm_deriv_of_hasHolomorphicSquareRoots` already
+fixes the base point and is onto by {name}`TauCeti.surjOn_ball_of_isMaxOn`; only a rotation is
+needed to make its derivative positive. -/
 theorem exists_isNormalizedRiemannMapOn (hΩo : IsOpen Ω) (hΩc : IsSimplyConnected Ω)
     (hΩ : Ω ≠ univ) (hz₀ : z₀ ∈ Ω) :
     ∃ f : ℂ → ℂ, IsNormalizedRiemannMapOn f Ω z₀ := by
@@ -180,13 +194,14 @@ theorem exists_isNormalizedRiemannMapOn (hΩo : IsOpen Ω) (hΩc : IsSimplyConne
   · rw [deriv_const_mul_field, hu_def, div_mul_cancel₀ _ hc]
     exact Complex.zero_lt_real.mpr hcpos
 
-/-- **Uniqueness of the normalized Riemann map.** Two normalized Riemann maps of the same domain at
+/-- *Uniqueness of the normalized Riemann map.* Two normalized Riemann maps of the same domain at
 the same base point agree on that domain.
 
-Together with `TauCeti.exists_isNormalizedRiemannMapOn` this makes the normalized Riemann map a
-genuinely well-defined function of `(Ω, z₀)` *on* `Ω`: what is determined is the restriction
-`Ω → 𝔻`, not the values of a representative off `Ω`. Note that neither simple connectivity nor
-properness of `Ω` is needed here: uniqueness holds wherever two such maps happen to exist. -/
+Together with {name}`TauCeti.exists_isNormalizedRiemannMapOn` this makes the normalized Riemann map
+a genuinely well-defined function of $`(\Omega, z_0)` _on_ {lean}`Ω`: what is determined is the
+restriction $`\Omega \to \mathbb{D}`, not the values of a representative off {lean}`Ω`. Note that
+neither simple connectivity nor properness of {lean}`Ω` is needed here: uniqueness holds wherever
+two such maps happen to exist. -/
 theorem IsNormalizedRiemannMapOn.eqOn (hg : IsNormalizedRiemannMapOn g Ω z₀)
     (hf : IsNormalizedRiemannMapOn f Ω z₀) (hΩo : IsOpen Ω) : EqOn g f Ω := by
   obtain ⟨u, hu⟩ :=
@@ -204,12 +219,14 @@ theorem IsNormalizedRiemannMapOn.eqOn (hg : IsNormalizedRiemannMapOn g Ω z₀)
   have hz' := hu hz
   simpa only [hu1, one_mul] using hz'
 
-/-- **The Riemann mapping theorem, normalized.** A nonempty, simply connected, open, proper subset
-`Ω` of `ℂ` with a base point `z₀` carries a holomorphic bijection onto the open unit disc that
-sends `z₀` to `0` with positive real derivative there, and that map is unique: any other one agrees
-with it on `Ω`.
+/-- *The Riemann mapping theorem, normalized.* A nonempty, simply connected, open, proper subset
+{lean}`Ω` of $`\mathbb{C}` with a base point {lean}`z₀` carries a holomorphic bijection onto the
+open unit disc that sends {lean}`z₀` to $`0` with positive real derivative there, and that map is
+unique: any other one agrees with it on {lean}`Ω`.
 
-This is the pinned-down form of `TauCeti.riemannMapping`, which asserts existence only. -/
+This is the pinned-down form of
+{name (scope := "TauCeti.Analysis.Complex.Conformal.RiemannMapping.Existence")}`TauCeti.riemannMapping`,
+which asserts existence only. -/
 theorem riemannMapping_normalized (hΩo : IsOpen Ω) (hΩc : IsSimplyConnected Ω) (hΩ : Ω ≠ univ)
     (hz₀ : z₀ ∈ Ω) :
     ∃ f : ℂ → ℂ, IsNormalizedRiemannMapOn f Ω z₀ ∧
@@ -225,11 +242,11 @@ theorem isNormalizedRiemannMapOn_id_ball : IsNormalizedRiemannMapOn id (ball (0 
   map_base := rfl
   deriv_pos := by rw [deriv_id, Complex.lt_def]; norm_num
 
-/-- **Rigidity of the disc.** A holomorphic bijection of the open unit disc onto itself that fixes
+/-- *Rigidity of the disc.* A holomorphic bijection of the open unit disc onto itself that fixes
 the origin and has positive real derivative there is the identity.
 
-This strengthens `TauCeti.eqOn_id_of_leftInvOn_ball_of_map_zero_of_deriv_zero_eq_one`, which
-assumes the derivative at the origin is exactly `1`: here it is only assumed to be a positive real,
+This strengthens {name}`TauCeti.eqOn_id_of_leftInvOn_ball_of_map_zero_of_deriv_zero_eq_one`, which
+assumes the derivative at the origin is exactly $`1`: here it is only assumed to be a positive real,
 and uniqueness of the normalized Riemann map supplies the rest. -/
 theorem eqOn_id_of_isNormalizedRiemannMapOn_ball
     (hf : IsNormalizedRiemannMapOn f (ball (0 : ℂ) 1) 0) : EqOn f id (ball (0 : ℂ) 1) :=

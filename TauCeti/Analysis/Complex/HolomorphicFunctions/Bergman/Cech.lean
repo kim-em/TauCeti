@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Complex.HolomorphicFunctions.Bergman.Restriction
 
+set_option doc.verso true
+
 /-!
 # Square-integrable holomorphic Čech cocycles
 
@@ -15,19 +17,19 @@ its pairwise and triple intersections are Banach spaces with the finite-product 
 The Čech maps in degrees zero and one are continuous: each restriction is a contraction.
 The space of square-integrable holomorphic one-cocycles is closed and complete.
 Repetitions of indices are allowed, as in the full Čech complex; the differential has the convention
-`(δc)ᵢⱼₖ = cⱼₖ - cᵢₖ + cᵢⱼ` after restriction to the triple intersection.
+$`(\delta c)_{ijk} = c_{jk} - c_{ik} + c_{ij}` after restriction to the triple intersection.
 
-The restriction of one-cochains is the componentwise restriction `BergmanSpace.restrictPi₂` on
-pairwise intersections.
-For finite families and proper values `F` (equivalently, finite-dimensional values over `ℂ`),
-shrinking each open set relatively compactly gives a compact map on one-cochains and on the
-closed cocycle spaces. These provide analytic Banach stages for Čech arguments; they do not
-assert that coboundaries are closed or that sheaf cohomology is finite-dimensional. No covering
-hypothesis is needed for these constructions.
+The restriction of one-cochains is the componentwise restriction
+{name (full := TauCeti.BergmanSpace.restrictPi₂)}`BergmanSpace.restrictPi₂` on pairwise
+intersections. For finite families and proper values $`F` (equivalently, finite-dimensional values
+over $`\mathbb{C}`), shrinking each open set relatively compactly gives a compact map on
+one-cochains and on the closed cocycle spaces. These provide analytic Banach stages for Čech
+arguments; they do not assert that coboundaries are closed or that sheaf cohomology is
+finite-dimensional. No covering hypothesis is needed for these constructions.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, GTM 81, §§12 and 14.
+* O. Forster, _Lectures on Riemann Surfaces_, GTM 81, §§12 and 14.
 -/
 
 public noncomputable section
@@ -178,7 +180,7 @@ theorem restrictCochains₁_comp_restrictCochains₁ (hVU : ∀ i, V i ≤ U i)
       restrictCochains₁ (fun i ↦ (hWV i).trans (hVU i)) :=
   restrictPi₂_comp_restrictPi₂ _ _
 
-/-- Restriction does not increase the finite-product (sup of componentwise `L²`) norm. -/
+/-- Restriction does not increase the finite-product (sup of componentwise $`L^2`) norm. -/
 theorem norm_restrictCochains₁_apply_le [Fintype ι] (h : ∀ i, V i ≤ U i)
     (c : (i j : ι) → bergmanSpace F (U i ⊓ U j)) : ‖restrictCochains₁ h c‖ ≤ ‖c‖ := by
   apply (pi_norm_le_iff_of_nonneg (norm_nonneg c)).2

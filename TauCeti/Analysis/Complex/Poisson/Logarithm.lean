@@ -13,53 +13,62 @@ import TauCeti.Analysis.Complex.Herglotz.Basic
 import TauCeti.Analysis.Complex.Poisson.Basic
 import TauCeti.Analysis.Complex.Poisson.InverseSquare
 import TauCeti.MeasureTheory.Integral.Circle.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Herglotz representations of analytic logarithms and logarithmic derivatives
 
-Let `g : ℂ → ℂ` be analytic and zero-free on a neighbourhood of a closed disc `closedBall c R`.
-By `AnalyticOnNhd.exists_eqOn_exp_comp_closedBall` and `ContinuousOn.eqOn_of_eqOn_exp_comp` (in
-`TauCeti.Analysis.Complex.BranchLogRoot`), `g` admits a holomorphic logarithm `L` on a
-neighbourhood of `closedBall c R`, unique among continuous branches on `closedBall c R` once its
-value at a single point of the closed disc is fixed.
+Let $`g : \mathbb{C} \to \mathbb{C}` be analytic and zero-free on a neighbourhood of a closed disc
+$`\operatorname{closedBall}(c, R)`. By {name}`AnalyticOnNhd.exists_eqOn_exp_comp_closedBall` and
+{name}`ContinuousOn.eqOn_of_eqOn_exp_comp` (in {module}`TauCeti.Analysis.Complex.BranchLogRoot`),
+$`g` admits a holomorphic logarithm $`L` on a neighbourhood of $`\operatorname{closedBall}(c, R)`,
+unique among continuous branches on $`\operatorname{closedBall}(c, R)` once its value at a single
+point of the closed disc is fixed.
 
-Because `(L w).re = Real.log ‖g w‖` wherever `Complex.exp (L w) = g w`, applying the Herglotz
-formula `DiffContOnCl.circleAverage_herglotzRieszKernel_smul_re_add` to `L` expresses `L`, `g`,
-and `logDeriv g` on the open disc `ball c R` purely in terms of the boundary modulus `‖g‖` on
-`sphere c R`:
+Because {forward_lean}`((L : ℂ → ℂ) w).re = Real.log ‖(g : ℂ → ℂ) w‖` wherever
+{forward_lean}`Complex.exp ((L : ℂ → ℂ) w) = (g : ℂ → ℂ) w`, applying the Herglotz formula
+{name}`DiffContOnCl.circleAverage_herglotzRieszKernel_smul_re_add` to $`L` expresses $`L`, $`g`, and
+$`\operatorname{logDeriv}(g)` on the open disc $`\operatorname{ball}(c, R)` purely in terms of the
+boundary modulus $`\|g\|` on $`\operatorname{sphere}(c, R)`:
 
-* `DiffContOnCl.circleAverage_herglotzRieszKernel_smul_log_norm_add` and
-  `AnalyticOnNhd.exists_eqOn_exp_comp_and_circleAverage`: any holomorphic function `L` on `ball c R`
-  continuous on the closure with `Complex.exp ∘ L = g` on `sphere c R` satisfies
-  `circleAverage (fun w ↦ herglotzRieszKernel c z w • (Real.log ‖g w‖ : ℂ)) c R + (L c).im * I =`
-  `L z` for `z ∈ ball c R`; when `g c = 1`, this constructs the analytic logarithm near
-  `closedBall c R` normalized by `L c = 0` (unique among continuous branches on `closedBall c R`),
-  satisfying `(L z).re = Real.log ‖g z‖` on `closedBall c R` and represented on `ball c R` by the
-  Herglotz integral of `Real.log ‖g‖`.
-* `AnalyticOnNhd.exp_circleAverage_herglotzRieszKernel_smul_log_norm`: exponentiating the
+* {forward}`DiffContOnCl.circleAverage_herglotzRieszKernel_smul_log_norm_add` and
+  {forward}`AnalyticOnNhd.exists_eqOn_exp_comp_and_circleAverage`: any holomorphic function $`L` on
+  $`\operatorname{ball}(c, R)` continuous on the closure with {forward_lean}`Complex.exp ∘ L = g` on
+  $`\operatorname{sphere}(c, R)` satisfies
+  $`\operatorname{circleAverage}(w \mapsto \operatorname{herglotzRieszKernel}(c, z, w) \cdot \log \|g(w)\|, c, R) + \operatorname{Im}(L(c)) \cdot I =`
+  $`L(z)` for $`z \in \operatorname{ball}(c, R)`; when {forward_lean}`(g : ℂ → ℂ) c = 1`, this
+  constructs the analytic logarithm near $`\operatorname{closedBall}(c, R)` normalized by
+  {forward_lean}`(L : ℂ → ℂ) c = 0` (unique among continuous branches on
+  $`\operatorname{closedBall}(c, R)`), satisfying
+  {forward_lean}`((L : ℂ → ℂ) z).re = Real.log ‖(g : ℂ → ℂ) z‖` on
+  $`\operatorname{closedBall}(c, R)` and represented on $`\operatorname{ball}(c, R)` by the Herglotz
+  integral of $`\log \|g\|`.
+* {forward}`AnalyticOnNhd.exp_circleAverage_herglotzRieszKernel_smul_log_norm`: exponentiating the
   Herglotz integral gives
-  `Complex.exp (circleAverage (fun w ↦ herglotzRieszKernel c z w • (Real.log ‖g w‖ : ℂ)) c R) =`
-  `g z * ‖g c‖ / g c`, recovering `g z` after multiplication by the unimodular centre phase
-  `g c / ‖g c‖`.
-* `AnalyticOnNhd.logDeriv_eq_circleAverage_smul_log_norm`: differentiating under the circle
-  average (via `CircleIntegrable.hasDerivAt_circleAverage_herglotzRieszKernel_smul`) expresses the
-  logarithmic derivative on `ball c R` as
-  `logDeriv g z = circleAverage (fun w ↦ (2 * (w - c) / (w - z) ^ 2) • (Real.log ‖g w‖ : ℂ)) c R`,
-  without requiring `g c = 1`.
-* `AnalyticOnNhd.circleIntegrable_norm_logDeriv`: `‖logDeriv g‖` is circle integrable over every
-  circle on which `g` is analytic and zero-free.
-* `AnalyticOnNhd.circleAverage_norm_logDeriv_le`: averaging the norm of the derivative Herglotz
-  integrand over a smaller circle `sphere c |r|`, `|r| < R`, Fubini's theorem
-  (`TauCeti.circleAverage_circleAverage_swap`) and the exact mean
-  `TauCeti.circleAverage_inv_norm_sub_sq_of_notMem_closedBall` of `‖z - w‖⁻²` give
-  `circleAverage ‖logDeriv g‖ c r ≤ 2 R / (R ^ 2 - r ^ 2) * circleAverage |log ‖g‖| c R`.
+  $`\exp(\operatorname{circleAverage}(w \mapsto \operatorname{herglotzRieszKernel}(c, z, w) \cdot \log \|g(w)\|, c, R)) =`
+  $`g(z) \cdot \|g(c)\| / g(c)`, recovering $`g(z)` after multiplication by the unimodular centre
+  phase $`g c / \|g c\|`.
+* {forward}`AnalyticOnNhd.logDeriv_eq_circleAverage_smul_log_norm`: differentiating under the circle
+  average (via {name}`CircleIntegrable.hasDerivAt_circleAverage_herglotzRieszKernel_smul`) expresses
+  the logarithmic derivative on $`\operatorname{ball}(c, R)` as
+  $`\operatorname{logDeriv}(g)(z) = \operatorname{circleAverage}(w \mapsto (2 (w - c) / (w - z)^2) \cdot \log \|g(w)\|, c, R)`,
+  without requiring {forward_lean}`(g : ℂ → ℂ) c = 1`.
+* {forward}`AnalyticOnNhd.circleIntegrable_norm_logDeriv`: $`\|\operatorname{logDeriv}(g)\|` is
+  circle integrable over every circle on which $`g` is analytic and zero-free.
+* {forward}`AnalyticOnNhd.circleAverage_norm_logDeriv_le`: averaging the norm of the derivative
+  Herglotz integrand over a smaller circle $`\operatorname{sphere}(c, |r|)`, $`|r| < R`, Fubini's
+  theorem ({name}`TauCeti.circleAverage_circleAverage_swap`) and the exact mean
+  {name}`TauCeti.circleAverage_inv_norm_sub_sq_of_notMem_closedBall` of $`\|z - w\|^{-2}` give
+  $`\operatorname{circleAverage}(\|\operatorname{logDeriv}(g)\|, c, r) \le 2 R / (R^2 - r^2) \cdot \operatorname{circleAverage}(|\log \|g\||, c, R)`.
 
 ## References
 
-* F. Calegari, V. Dimitrov and Y. Tang, *The unbounded denominators conjecture*,
-  J. Amer. Math. Soc. **38** (2025), proof of Lemma 2.3.1 (pp. 640–641) and Lemma 6.1.7 and its
+* F. Calegari, V. Dimitrov and Y. Tang, _The unbounded denominators conjecture_,
+  J. Amer. Math. Soc. *38* (2025), proof of Lemma 2.3.1 (pp. 640–641) and Lemma 6.1.7 and its
   proof (pp. 680–681).
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., McGraw–Hill (1987), Chapter 11.
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., McGraw–Hill (1987), Chapter 11.
 -/
 
 public section
@@ -68,10 +77,10 @@ open Complex Filter Metric Real Set Topology
 
 /-! ### Herglotz formula for holomorphic branches of the logarithm -/
 
-/-- **Herglotz formula for a holomorphic logarithm on a disc.** If `L` is holomorphic on `ball c R`
-and continuous on its closure, and `Complex.exp ∘ L = g` on `sphere c R`, then on `ball c R`
-`L` is the Herglotz–Riesz integral of `Real.log ‖g‖` plus `(L c).im * I`. When `L c = 0`, the
-imaginary constant vanishes. -/
+/-- *Herglotz formula for a holomorphic logarithm on a disc.* If {lean}`L` is holomorphic on
+{lean}`ball c R` and continuous on its closure, and {lean}`Complex.exp ∘ L = g` on
+{lean}`sphere c R`, then on {lean}`ball c R` {lean}`L` is the Herglotz–Riesz integral of
+$`\log \|g\|` plus {lean}`(L c).im * I`. When {lean}`L c = 0`, the imaginary constant vanishes. -/
 theorem DiffContOnCl.circleAverage_herglotzRieszKernel_smul_log_norm_add
     {L g : ℂ → ℂ} {c z : ℂ} {R : ℝ} (hL : DiffContOnCl ℂ L (ball c R))
     (hexp : EqOn (Complex.exp ∘ L) g (sphere c R)) (hz : z ∈ ball c R) :
@@ -92,13 +101,14 @@ namespace AnalyticOnNhd
 
 variable {g G : ℂ → ℂ} {c z : ℂ} {R : ℝ}
 
-/-- **Normalized analytic logarithm and Herglotz representation on a closed disc.** If `g` is
-analytic and zero-free on a neighbourhood of `closedBall c R` with `g c = 1`, there exists `L`
-analytic on a neighbourhood of `closedBall c R` (unique among continuous branches on
-`closedBall c R`) such that `L c = 0`, `Complex.exp ∘ L = g` and `(L z).re = Real.log ‖g z‖` on
-`closedBall c R`, and
-`L z = circleAverage (fun w ↦ herglotzRieszKernel c z w • (Real.log ‖g w‖ : ℂ)) c R` for every
-`z ∈ ball c R`. -/
+/-- *Normalized analytic logarithm and Herglotz representation on a closed disc.* If {lean}`g` is
+analytic and zero-free on a neighbourhood of {lean}`closedBall c R` with {lean}`g c = 1`, there
+exists $`L` analytic on a neighbourhood of {lean}`closedBall c R` (unique among continuous branches
+on {lean}`closedBall c R`) such that {forward_lean}`(L : ℂ → ℂ) c = 0`,
+{forward_lean}`Complex.exp ∘ L = g` and
+{forward_lean}`((L : ℂ → ℂ) z).re = Real.log ‖(g : ℂ → ℂ) z‖` on {lean}`closedBall c R`, and
+$`L(z) = \operatorname{circleAverage}(w \mapsto \operatorname{herglotzRieszKernel}(c, z, w) \cdot \log \|g(w)\|, c, R)`
+for every $`z \in \operatorname{ball}(c, R)`. -/
 theorem exists_eqOn_exp_comp_and_circleAverage (hg : AnalyticOnNhd ℂ g (closedBall c R))
     (hn : ∀ z ∈ closedBall c R, g z ≠ 0) (hgc : g c = 1) :
     ∃ L : ℂ → ℂ, AnalyticOnNhd ℂ L (closedBall c R) ∧ L c = 0 ∧
@@ -121,11 +131,11 @@ theorem exists_eqOn_exp_comp_and_circleAverage (hg : AnalyticOnNhd ℂ g (closed
         (fun _ hz ↦ (hL'exp hz).trans (hLexp hz).symm) (mem_closedBall_self hR)
         (hL'c.trans hLc.symm)
 
-/-- **Exponentiated Herglotz formula for a zero-free analytic function.** If `G` is analytic and
-zero-free on a neighbourhood of `closedBall c R` and `z ∈ ball c R`, the exponential of the
-Herglotz–Riesz integral of `Real.log ‖G‖` over `sphere c R` equals `G z * ‖G c‖ / G c`. When
-`G c = 1`, the right-hand side is `G z`; in general, multiplying by the unimodular phase
-`G c / ‖G c‖` reconstructs `G z`. -/
+/-- *Exponentiated Herglotz formula for a zero-free analytic function.* If {lean}`G` is analytic and
+zero-free on a neighbourhood of {lean}`closedBall c R` and {lean}`z ∈ ball c R`, the exponential of
+the Herglotz–Riesz integral of $`\log \|G\|` over {lean}`sphere c R` equals
+{lean}`G z * ‖G c‖ / G c`. When {lean}`G c = 1`, the right-hand side is {lean}`G z`; in general,
+multiplying by the unimodular phase {lean}`G c / ‖G c‖` reconstructs {lean}`G z`. -/
 theorem exp_circleAverage_herglotzRieszKernel_smul_log_norm
     (hG : AnalyticOnNhd ℂ G (closedBall c R)) (hn : ∀ w ∈ closedBall c R, G w ≠ 0)
     (hz : z ∈ ball c R) :
@@ -151,10 +161,10 @@ theorem exp_circleAverage_herglotzRieszKernel_smul_log_norm
   rw [havg, Complex.exp_sub, hexp_z, hexp_im]
   field_simp
 
-/-- **Derivative Herglotz formula for the logarithmic derivative.** If `g` is analytic and
-zero-free on a neighbourhood of `closedBall c R`, then at every `z ∈ ball c R`
-`logDeriv g z = circleAverage (fun w ↦ (2 * (w - c) / (w - z) ^ 2) • (Real.log ‖g w‖ : ℂ)) c R`.
-No normalization `g c = 1` is required. -/
+/-- *Derivative Herglotz formula for the logarithmic derivative.* If {lean}`g` is analytic and
+zero-free on a neighbourhood of {lean}`closedBall c R`, then at every {lean}`z ∈ ball c R`
+{lean}`logDeriv g z = circleAverage (fun w ↦ (2 * (w - c) / (w - z) ^ 2) • (Real.log ‖g w‖ : ℂ)) c R`.
+No normalization {lean}`g c = 1` is required. -/
 theorem logDeriv_eq_circleAverage_smul_log_norm (hg : AnalyticOnNhd ℂ g (closedBall c R))
     (hn : ∀ w ∈ closedBall c R, g w ≠ 0) (hz : z ∈ ball c R) :
     logDeriv g z =
@@ -190,17 +200,18 @@ theorem logDeriv_eq_circleAverage_smul_log_norm (hg : AnalyticOnNhd ℂ g (close
   exact (hderiv_rhs.congr_of_eventuallyEq heq_ball.symm).deriv
 
 /-- The norm of the logarithmic derivative of a function analytic and zero-free on a
-neighbourhood of the circle `sphere c |r|` is circle integrable over that circle. -/
+neighbourhood of the circle {lean}`sphere c |r|` is circle integrable over that circle. -/
 theorem circleIntegrable_norm_logDeriv {r : ℝ} (hg : AnalyticOnNhd ℂ g (sphere c |r|))
     (hn : ∀ w ∈ sphere c |r|, g w ≠ 0) :
     CircleIntegrable (fun w ↦ ‖logDeriv g w‖) c r :=
   ContinuousOn.circleIntegrable' fun w hw ↦
     ((hg w hw).logDeriv (hn w hw)).continuousAt.norm.continuousWithinAt
 
-/-- The circle mean of the norm of a logarithmic derivative is controlled by the boundary `L¹`
-norm of `log ‖g‖`: if `g` is analytic and zero-free on a neighbourhood of `closedBall c R` and
-`|r| < R`, then the mean of `‖logDeriv g‖` over `sphere c |r|` is at most `2 R / (R ^ 2 - r ^ 2)`
-times the mean of `|log ‖g‖|` over `sphere c R`. -/
+/-- The circle mean of the norm of a logarithmic derivative is controlled by the boundary $`L^1`
+norm of $`\log \|g\|`: if {lean}`g` is analytic and zero-free on a neighbourhood of
+{lean}`closedBall c R` and $`|r| < R`, then the mean of $`\|\operatorname{logDeriv}(g)\|` over
+{lean}`sphere c |r|` is at most $`2 R / (R^2 - r^2)` times the mean of $`|\log \|g\||` over
+{lean}`sphere c R`. -/
 theorem circleAverage_norm_logDeriv_le {r : ℝ} (hg : AnalyticOnNhd ℂ g (closedBall c R))
     (hn : ∀ w ∈ closedBall c R, g w ≠ 0) (hr : |r| < R) :
     circleAverage (fun z ↦ ‖logDeriv g z‖) c r ≤
@@ -255,9 +266,9 @@ end AnalyticOnNhd
 
 /-! ### Check: constant unimodular phase
 
-For the constant `G = fun _ ↦ I` on the closed unit disc, `Real.log ‖G w‖ = 0` on the unit circle,
-so the Herglotz integral vanishes and its exponential is `1 = I * ‖I‖ / I`; multiplying by the
-centre phase `G 0 / ‖G 0‖ = I` reconstructs `G`. -/
+For the constant {forward_lean}`G = fun _ ↦ I` on the closed unit disc, $`\log \|G(w)\| = 0` on the
+unit circle, so the Herglotz integral vanishes and its exponential is $`1 = I \cdot \|I\| / I`;
+multiplying by the centre phase $`G 0 / \|G 0\| = I` reconstructs $`G`. -/
 
 example {z : ℂ} (hz : z ∈ ball (0 : ℂ) 1) :
     ((I : ℂ) / ‖(I : ℂ)‖) * Complex.exp (circleAverage

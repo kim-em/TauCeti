@@ -13,37 +13,42 @@ import TauCeti.GroupTheory.JorgensenSequence
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Transvection.FinTwo
 import TauCeti.Topology.Algebra.Matrix.SpecialLinearGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shimizu's lemma
 
-Let `Γ ≤ PSL(2, ℝ)` be a discrete subgroup containing the translation `z ↦ z + w` with `w ≠ 0`.
-Shimizu's lemma says that the lower-left entry `c` of any element of `Γ` satisfies `c = 0` or
-`|c| ≥ |w|⁻¹`: the elements of `Γ` that do not fix `∞` are bounded away from the parabolic ones.
-Equivalently, in geometric form, an element of `Γ` that does not fix `∞` satisfies
-`(g • z).im * z.im ≤ w ^ 2` for every `z` in the upper half-plane, so it cannot map a point high
-above the real axis to another such point. This is what makes sufficiently high horodiscs at a
-cusp precisely invariant under the cusp stabilizer.
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be a discrete subgroup containing the
+translation $`z \mapsto z + w` with $`w \ne 0`. Shimizu's lemma says that the lower-left entry $`c`
+of any element of $`\Gamma` satisfies $`c = 0` or $`|c| \ge |w|^{-1}`: the elements of $`\Gamma`
+that do not fix $`\infty` are bounded away from the parabolic ones. Equivalently, in geometric form,
+an element of $`\Gamma` that does not fix $`\infty` satisfies
+$`\operatorname{Im}(g \cdot z) \cdot \operatorname{Im}(z) \le w^2` for every $`z` in the upper
+half-plane, so it cannot map a point high above the real axis to another such point. This is what
+makes sufficiently high horodiscs at a cusp precisely invariant under the cusp stabilizer.
 
-The proof is Jørgensen's: if `w * |c| < 1`, the iteration `A ↦ A T A⁻¹` starting from a lift `A`
-of `g`, where `T = !![1, w; 0, 1]`, stays in `Γ`, its lower-left entries satisfy
-`c_{n+1} = -w * c_n ^ 2` and hence tend to `0` very fast, and the whole sequence converges to `T`.
-Discreteness forces the sequence to reach `T`, whose lower-left entry vanishes, while
-`c_{n+1} = -w * c_n ^ 2` keeps every `c_n` nonzero.
+The proof is Jørgensen's: if $`w \cdot |c| < 1`, the iteration $`A \mapsto A T A^{-1}` starting from
+a lift $`A` of $`g`, where {forward_lean}`T = !![1, w; 0, 1]`, stays in $`\Gamma`, its lower-left
+entries satisfy $`c_{n+1} = -w \cdot c_n^2` and hence tend to $`0` very fast, and the whole sequence
+converges to $`T`. Discreteness forces the sequence to reach $`T`, whose lower-left entry vanishes,
+while $`c_{n+1} = -w \cdot c_n^2` keeps every $`c_n` nonzero.
 
 ## Main results
 
-* `Subgroup.inv_le_abs_apply_one_zero_of_upperRightHom_mem`: Shimizu's lemma in coordinates.
-* `Subgroup.im_smul_mul_im_le_sq_of_upperRightHom_mem`: its geometric form.
-* `Subgroup.im_smul_mul_im_le_abs_mul_of_upperRightHom_mem`: the geometric form for a
-  transformation conjugating a second translation into `Γ`, which compares the heights above
+* {forward}`Subgroup.inv_le_abs_apply_one_zero_of_upperRightHom_mem`: Shimizu's lemma in
+  coordinates.
+* {forward}`Subgroup.im_smul_mul_im_le_sq_of_upperRightHom_mem`: its geometric form.
+* {forward}`Subgroup.im_smul_mul_im_le_abs_mul_of_upperRightHom_mem`: the geometric form for a
+  transformation conjugating a second translation into $`\Gamma`, which compares the heights above
   two cusps.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91,
+* Alan Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91,
   Springer, 1983, §5.4.
-* Hideo Shimizu, *On discontinuous groups operating on the product of the upper half planes*,
+* Hideo Shimizu, _On discontinuous groups operating on the product of the upper half planes_,
   Annals of Mathematics 77 (1963), 33–71.
 -/
 
@@ -58,7 +63,8 @@ open Matrix.ProjectiveSpecialLinearGroup Matrix.SpecialLinearGroup TauCeti
 
 attribute [local simp] Matrix.adjugate_fin_two
 
-/-- The transvection `!![1, w; 0, 1]`, the canonical lift of the translation `upperRightHom w`. -/
+/-- The transvection {lean}`!![1, w; 0, 1]`, the canonical lift of the translation
+{lean}`upperRightHom w`. -/
 private noncomputable def transSL (w : ℝ) : SL(2, ℝ) :=
   SpecialLinearGroup.transvection (zero_ne_one' (Fin 2)) w
 
@@ -103,8 +109,8 @@ private theorem conj_transSL_apply_one_one (w : ℝ) (A : SL(2, ℝ)) :
 
 variable {Γ : Subgroup PSL(2, ℝ)} {w : ℝ} {A : SL(2, ℝ)}
 
-/-! Jørgensen's iteration `A ↦ A T A⁻¹` starting from `A`, where `T` is the transvection of
-parameter `w`, is `TauCeti.jorgensenSeq (transSL w) A`. -/
+/-! Jørgensen's iteration $`A \mapsto A T A^{-1}` starting from $`A`, where $`T` is the transvection
+of parameter $`w`, is {lean}`TauCeti.jorgensenSeq (transSL w) A`. -/
 
 private theorem jorgensen_apply_one_zero_ne_zero (hw : w ≠ 0) (hA : A 1 0 ≠ 0) (n : ℕ) :
     jorgensenSeq (transSL w) A n 1 0 ≠ 0 := by
@@ -126,8 +132,9 @@ private theorem abs_jorgensen_apply_one_zero (hw : 0 ≤ w) (n : ℕ) :
 
 /-! ### Convergence of the iteration -/
 
-/-- The upper-left entries of Jørgensen's iteration stay bounded when `w * |A 1 0| < 1`, because
-they satisfy `a_{n+1} = 1 - w * a_n * c_n` and the lower-left entries decay geometrically. -/
+/-- The upper-left entries of Jørgensen's iteration stay bounded when {lean}`w * |A 1 0| < 1`,
+because they satisfy $`a_{n+1} = 1 - w \cdot a_n \cdot c_n` and the lower-left entries decay
+geometrically. -/
 private theorem abs_jorgensen_apply_zero_zero_le (hw : 0 < w) (hlt : w * |A 1 0| < 1) (n : ℕ) :
     |jorgensenSeq (transSL w) A n 0 0| ≤ max |A 0 0| (1 - w * |A 1 0|)⁻¹ := by
   set ε := w * |A 1 0| with hεdef
@@ -161,9 +168,9 @@ private theorem abs_jorgensen_apply_zero_zero_le (hw : 0 < w) (hlt : w * |A 1 0|
             linarith
         _ ≤ C := hCε
 
-/-- If the lower-left entry of `A` is small enough, Jørgensen's iteration converges to the
-transvection `T`. The lower-left entries are squared at each step, and the upper-left entries
-stay bounded because they satisfy `a_{n+1} = 1 - w * a_n * c_n`. -/
+/-- If the lower-left entry of {lean}`A` is small enough, Jørgensen's iteration converges to the
+transvection $`T`. The lower-left entries are squared at each step, and the upper-left entries
+stay bounded because they satisfy $`a_{n+1} = 1 - w \cdot a_n \cdot c_n`. -/
 private theorem tendsto_jorgensen (hw : 0 < w) (hlt : w * |A 1 0| < 1) :
     Tendsto (jorgensenSeq (transSL w) A) atTop (𝓝 (transSL w)) := by
   set ε := w * |A 1 0| with hεdef
@@ -235,10 +242,11 @@ private theorem inv_le_abs_apply_one_zero_of_upperRightHom_mem_of_pos [DiscreteT
   rwa [OnePoint.pslMk_smul, OnePoint.smul_infty_eq_self_iff,
     SpecialLinearGroup.coe_GL_coe_matrix] at hinfty
 
-/-- **Shimizu's lemma.** Let `Γ ≤ PSL(2, ℝ)` be a discrete subgroup containing the translation
-`z ↦ z + w` with `w ≠ 0`, and let `A ∈ SL(2, ℝ)` lift an element of `Γ`. If the lower-left entry
-of `A` does not vanish, that is, if the element does not fix `∞`, then that entry has absolute
-value at least `|w|⁻¹`. Both lifts of the element give the same absolute value. -/
+/-- *Shimizu's lemma.* Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be a discrete subgroup
+containing the translation $`z \mapsto z + w` with $`w \ne 0`, and let
+$`A \in \operatorname{SL}(2, \mathbb{R})` lift an element of {lean}`Γ`. If the lower-left entry of
+{lean}`A` does not vanish, that is, if the element does not fix $`\infty`, then that entry has
+absolute value at least {lean}`|w|⁻¹`. Both lifts of the element give the same absolute value. -/
 theorem inv_le_abs_apply_one_zero_of_upperRightHom_mem [DiscreteTopology Γ] (hw : w ≠ 0)
     (hT : upperRightHom w ∈ Γ) (hA : (A : PSL(2, ℝ)) ∈ Γ) (hA0 : A 1 0 ≠ 0) :
     |w|⁻¹ ≤ |A 1 0| := by
@@ -251,14 +259,16 @@ theorem inv_le_abs_apply_one_zero_of_upperRightHom_mem [DiscreteTopology Γ] (hw
   · simpa [abs_of_pos hwpos] using
       inv_le_abs_apply_one_zero_of_upperRightHom_mem_of_pos hwpos hT hA hA0
 
-/-- **Shimizu's lemma for two parabolic fixed points, geometric form.** Let `Γ ≤ PSL(2, ℝ)` be
-a discrete subgroup containing the translation `z ↦ z + w` with `w ≠ 0`, and let
-`h ∈ PSL(2, ℝ)` conjugate the translation `z ↦ z + w'`, `w' ≠ 0`, into `Γ`. If `h` does not fix
-`∞`, then `(h • z).im * z.im ≤ |w * w'|` for every `z` in the upper half-plane.
+/-- *Shimizu's lemma for two parabolic fixed points, geometric form.* Let
+$`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be a discrete subgroup containing the translation
+$`z \mapsto z + w` with $`w \ne 0`, and let $`h \in \operatorname{PSL}(2, \mathbb{R})` conjugate the
+translation $`z \mapsto z + w'`, $`w' \ne 0`, into {lean}`Γ`. If {lean}`h` does not fix $`\infty`,
+then {lean}`(h • z).im * z.im ≤ |w * w'|` for every {lean}`z` in the upper half-plane.
 
-Applied to `h = σ g σ'⁻¹`, where `σ` and `σ'` send two cusps of `Γ` to `∞` and `g ∈ Γ`, this
-bounds the heights above two cusps simultaneously; for `h ∈ Γ` and `w' = w` it is
-`Subgroup.im_smul_mul_im_le_sq_of_upperRightHom_mem`. -/
+Applied to $`h = \sigma g \sigma'^{-1}`, where {name}`σ` and $`\sigma'` send two cusps of {lean}`Γ`
+to $`\infty` and $`g \in \Gamma`, this bounds the heights above two cusps simultaneously; for
+$`h \in \Gamma` and $`w' = w` it is {forward}`Subgroup.im_smul_mul_im_le_sq_of_upperRightHom_mem`.
+-/
 theorem im_smul_mul_im_le_abs_mul_of_upperRightHom_mem [DiscreteTopology Γ] {w' : ℝ}
     (hw : w ≠ 0) (hw' : w' ≠ 0) (hT : upperRightHom w ∈ Γ) {h : PSL(2, ℝ)}
     (hh : h * upperRightHom w' * h⁻¹ ∈ Γ) (hinf : h • (∞ : OnePoint ℝ) ≠ ∞) (z : ℍ) :
@@ -296,10 +306,11 @@ theorem im_smul_mul_im_le_abs_mul_of_upperRightHom_mem [DiscreteTopology Γ] {w'
     _ ≤ |w * w'| * Complex.normSq (denom (mapGL ℝ A) z) :=
         mul_le_mul_of_nonneg_left hdenom (abs_nonneg _)
 
-/-- **Shimizu's lemma, geometric form.** Let `Γ ≤ PSL(2, ℝ)` be a discrete subgroup containing
-the translation `z ↦ z + w` with `w ≠ 0`. An element of `Γ` that does not fix `∞` moves every
-point `z` of the upper half-plane to a point with `(g • z).im * z.im ≤ w ^ 2`; in particular it
-cannot keep a point of imaginary part greater than `|w|` that high. -/
+/-- *Shimizu's lemma, geometric form.* Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be a
+discrete subgroup containing the translation $`z \mapsto z + w` with $`w \ne 0`. An element of
+{lean}`Γ` that does not fix $`\infty` moves every point {lean}`z` of the upper half-plane to a point
+with {lean}`(g • z).im * z.im ≤ w ^ 2`; in particular it cannot keep a point of imaginary part
+greater than $`|w|` that high. -/
 theorem im_smul_mul_im_le_sq_of_upperRightHom_mem [DiscreteTopology Γ] (hw : w ≠ 0)
     (hT : upperRightHom w ∈ Γ) {g : PSL(2, ℝ)} (hg : g ∈ Γ)
     (hginf : g • (∞ : OnePoint ℝ) ≠ ∞) (z : ℍ) :

@@ -11,53 +11,59 @@ import Mathlib.Order.Interval.Set.Infinite
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.Topology.Codiscrete
 import TauCeti.Topology.MetricSpace.Pseudo.NearestPoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A point of a vertical line with a unique nearest point in a discrete set
 
-Let `Z ⊆ ℂ` be closed and discrete in the half-plane `θ < re s`, in the sense
-`Zᶜ ∈ Filter.codiscreteWithin {s | θ < s.re}`: every point of the half-plane has a neighbourhood
-meeting `Z` in finitely many points (`codiscreteWithin_iff_locallyFiniteComplementWithin`). Let
-every point of `Z` have real part `≤ σ`, and let some point of `Z` have real part `> θ`. Then a
-ball of radius `r ≤ σ - θ` about a point of the vertical line `re s = σ` meets `Z` in a single
+Let $`Z \subseteq \mathbb{C}` be closed and discrete in the half-plane $`\theta < re s`, in the
+sense $`Z^c \in \operatorname{codiscreteWithin}\{s \mid \theta < \operatorname{re} s\}`: every point
+of the half-plane has a neighbourhood meeting $`Z` in finitely many points
+({name}`codiscreteWithin_iff_locallyFiniteComplementWithin`). Let every point of $`Z` have real part
+$`\le \sigma`, and let some point of $`Z` have real part $`> \theta`. Then a ball of radius
+$`r \le \sigma - \theta` about a point of the vertical line $`re s = \sigma` meets $`Z` in a single
 point, in one of two forms:
 
-* (A) the ball about a point `σ + γ i` meets `Z` in a single point `ρ ≠ σ + γ i`, and the ball of
-  the same radius about the real point `σ` does not meet `Z`; or
-* (B) `Z` has a real point `β > θ` of largest real part, and the ball about `σ` meets `Z` in `β`
-  alone.
+* (A) the ball about a point $`\sigma + \gamma i` meets $`Z` in a single point
+  $`\rho \ne \sigma + \gamma i`, and the ball of the same radius about the real point $`\sigma` does
+  not meet $`Z`; or
+* (B) $`Z` has a real point $`\beta > \theta` of largest real part, and the ball about $`\sigma`
+  meets $`Z` in $`\beta` alone.
 
-This is the choice of the expansion point in the windowed form of Landau's theorem, where `Z` is
-the set of poles of a meromorphic function in a half-plane: the ball of radius `r` about the
+This is the choice of the expansion point in the windowed form of Landau's theorem, where $`Z` is
+the set of poles of a meromorphic function in a half-plane: the ball of radius $`r` about the
 expansion point contains exactly one pole, so subtracting its principal part leaves a function
 holomorphic on that ball.
 
-The proof fixes a point `ρ₁ ∈ Z` with `θ < re ρ₁` and a radius `a` with
-`σ - re ρ₁ < a < σ - θ`, and looks at `Z` in the closed ball of radius `a` about `σ`. If that
-ball meets no point of `Z`, put `D = a`; otherwise let `w₀` be the point of `Z` in it nearest to
-`σ` and put `D = dist σ w₀`. In both cases no point of `Z` is closer than `D` to `σ`. If some
-point of `Z` (`ρ₁` itself when the ball is empty) is closer than `D` to the line `re s = σ`,
-moving along the line to its height gives (A): the height `γ` is chosen off the finitely many
-heights at which two distinct points of `Z` in a closed ball about `σ + (im ρ₁) i` are
-equidistant from `σ + γ i` (`TauCeti.subsingleton_setOfPred_dist_eq_dist`), and off the heights
-of these points, so that the centre `σ + γ i` is not itself in `Z`. Otherwise `w₀` is real
-and of largest real part, which is (B). Each closed ball used lies in the half-plane
-(`Complex.closedBall_subset_setOfPred_lt_re`), so it meets `Z` in finitely many points
-(`IsCompact.finite_inter_of_compl_mem_codiscreteWithin`, the local finiteness of `Z`).
+The proof fixes a point $`\rho_1 \in Z` with $`\theta < re \rho_1` and a radius $`a` with
+$`\sigma - re \rho_1 < a < \sigma - \theta`, and looks at $`Z` in the closed ball of radius $`a`
+about $`\sigma`. If that ball meets no point of $`Z`, put $`D = a`; otherwise let $`w_0` be the
+point of $`Z` in it nearest to $`\sigma` and put $`D = \operatorname{dist} \sigma w_0`. In both
+cases no point of $`Z` is closer than $`D` to $`\sigma`. If some point of $`Z` ($`\rho_1` itself
+when the ball is empty) is closer than $`D` to the line $`re s = \sigma`, moving along the line to
+its height gives (A): the height $`\gamma` is chosen off the finitely many heights at which two
+distinct points of $`Z` in a closed ball about $`\sigma + (im \rho_1) i` are equidistant from
+$`\sigma + \gamma i` ({forward}`TauCeti.subsingleton_setOfPred_dist_eq_dist`), and off the heights
+of these points, so that the centre $`\sigma + \gamma i` is not itself in $`Z`. Otherwise $`w_0` is
+real and of largest real part, which is (B). Each closed ball used lies in the half-plane
+({name}`Complex.closedBall_subset_setOfPred_lt_re`), so it meets $`Z` in finitely many points
+({name}`IsCompact.finite_inter_of_compl_mem_codiscreteWithin`, the local finiteness of $`Z`).
 
 ## Main results
 
-* `TauCeti.subsingleton_setOfPred_dist_eq_dist`: at most one point of a vertical line is
+* {forward}`TauCeti.subsingleton_setOfPred_dist_eq_dist`: at most one point of a vertical line is
   equidistant from two distinct points that are not mirror images in that line (their real parts
   are not symmetric about the line, or their imaginary parts differ).
-* `TauCeti.exists_ball_inter_eq_singleton_or_exists_real_ball_inter_eq_singleton`: the dichotomy
-  (A)/(B).
+* {forward}`TauCeti.exists_ball_inter_eq_singleton_or_exists_real_ball_inter_eq_singleton`: the
+  dichotomy (A)/(B).
 
 ## References
 
-* The statements follow `Deduction.landau_finite`, `Deduction.landau_dichotomy` and
-  `Deduction.landau_nearest` of L. Alpöge's Lean formalization of the Riemann hypothesis for
-  Dirichlet L-functions, <https://github.com/leanprover-community/riemann-hypothesis>. That
+* The statements follow the source's finiteness lemma, the source's dichotomy lemma and
+  the source's nearest-point lemma of L. Alpöge's Lean formalization of the Riemann hypothesis for
+  Dirichlet L-functions, {url}`https://github.com/leanprover-community/riemann-hypothesis`. That
   repository has no licence file and was not read; the proofs here are independent.
 -/
 
@@ -67,9 +73,10 @@ open Complex Filter Metric Set
 
 namespace TauCeti
 
-/-- At most one point `σ + γ i` of the vertical line `re s = σ` is equidistant from two distinct
-points `p`, `q` that are not mirror images of each other in that line: either their real parts
-are not symmetric about `σ` (`p.re + q.re ≠ 2 σ`) or their imaginary parts differ. -/
+/-- At most one point $`\sigma + \gamma i` of the vertical line $`re s = \sigma` is equidistant from
+two distinct points {lean}`p`, {lean}`q` that are not mirror images of each other in that line:
+either their real parts are not symmetric about {lean}`σ` ({lean}`p.re + q.re ≠ 2 * σ`) or their
+imaginary parts differ. -/
 theorem subsingleton_setOfPred_dist_eq_dist {σ : ℝ} {p q : ℂ} (hpq : p ≠ q)
     (hσ : p.re + q.re ≠ 2 * σ ∨ p.im ≠ q.im) :
     {γ : ℝ | dist ((σ : ℂ) + γ * I) p = dist ((σ : ℂ) + γ * I) q}.Subsingleton := by
@@ -92,20 +99,21 @@ theorem subsingleton_setOfPred_dist_eq_dist {σ : ℝ} {p q : ℂ} (hpq : p ≠ 
   · exact hpq (Complex.ext (by linarith) him)
   · exact hσ.elim (fun h' ↦ h' (by linarith)) (fun h' ↦ h' him)
 
-/-- If `Z` is discrete in the half-plane `θ < re s`, it meets every closed ball
-`closedBall c R` with `θ + R < c.re` in finitely many points: the ball lies in the half-plane
-(`Complex.closedBall_subset_setOfPred_lt_re`) and is compact. -/
+/-- If {lean}`Z` is discrete in the half-plane $`\theta < re s`, it meets every closed ball
+{lean}`closedBall c R` with {lean}`θ + R < c.re` in finitely many points: the ball lies in the
+half-plane ({name}`Complex.closedBall_subset_setOfPred_lt_re`) and is compact. -/
 private theorem finite_closedBall_inter {Z : Set ℂ} {θ : ℝ}
     (hZ : Zᶜ ∈ codiscreteWithin {s : ℂ | θ < s.re}) {c : ℂ} {R : ℝ} (hR : θ + R < c.re) :
     (closedBall c R ∩ Z).Finite :=
   (isCompact_closedBall c R).finite_inter_of_compl_mem_codiscreteWithin
     (closedBall_subset_setOfPred_lt_re hR) hZ
 
-/-- Case (B) of the dichotomy. Let `w₀ ∈ Z` be at distance `< σ - θ` from `σ`, and let every
-`w ∈ Z` satisfy the signed bound `dist σ w₀ ≤ σ - w.re`: it lies to the left of the line
-`re s = σ`, at horizontal distance at least `dist σ w₀`. Then `w₀` is a real point `β > θ` of
-largest real part, and a ball about `σ` of radius `r` with `σ - β < r ≤ σ - θ` meets `Z` in `β`
-alone. -/
+/-- Case (B) of the dichotomy. Let $`w_0 \in Z` be at distance $`< \sigma - \theta` from {lean}`σ`,
+and let every $`w \in Z` satisfy the signed bound {lean}`∀ w ∈ Z, dist (σ : ℂ) w₀ ≤ σ - w.re`: it
+lies to the left of the line $`re s = \sigma`, at horizontal distance at least
+$`\operatorname{dist} \sigma w_0`. Then {lean}`w₀` is a real point $`\beta > \theta` of largest real
+part, and a ball about {lean}`σ` of radius $`r` with $`\sigma - \beta < r \le \sigma - \theta` meets
+{lean}`Z` in $`\beta` alone. -/
 private theorem exists_real_ball_inter_eq_singleton {Z : Set ℂ} {θ σ : ℝ}
     (hZ : Zᶜ ∈ codiscreteWithin {s : ℂ | θ < s.re}) {w₀ : ℂ} (hw₀ : w₀ ∈ Z)
     (hθ : dist (σ : ℂ) w₀ < σ - θ) (hre : ∀ w ∈ Z, dist (σ : ℂ) w₀ ≤ σ - w.re) :
@@ -126,11 +134,13 @@ private theorem exists_real_ball_inter_eq_singleton {Z : Set ℂ} {θ σ : ℝ}
   exact ⟨β, hw₀β ▸ hw₀, by linarith, fun ρ hρ ↦ by linarith [hre ρ hρ], r, by linarith,
     by linarith, hw₀β ▸ hball⟩
 
-/-- Case (A) of the dichotomy. Let every point of `Z` have real part `≤ σ`, let no point of `Z`
-lie at distance `< D` from `σ`, with `D < σ - θ`, and let `ρ₁ ∈ Z` satisfy `σ - ρ₁.re < D`. Then
-some point `σ + γ i` of the line `re s = σ` has a unique nearest point `ρ` in `Z`, with
-`0 < dist (σ + γ i) ρ`, isolated by a ball of radius `r ≤ σ - θ` that `Z` meets in `ρ` alone; the
-ball of radius `r` about `σ` does not meet `Z`. -/
+/-- Case (A) of the dichotomy. Let every point of {lean}`Z` have real part $`\le \sigma`, let no
+point of {lean}`Z` lie at distance $`< D` from {lean}`σ`, with $`D < \sigma - \theta`, and let
+$`\rho_1 \in Z` satisfy {lean}`σ - ρ₁.re < D`. Then some point $`\sigma + \gamma i` of the line
+$`re s = \sigma` has a unique nearest point $`\rho` in {lean}`Z`, with
+$`0 < \operatorname{dist}(\sigma + \gamma(i), \rho)`, isolated by a ball of radius
+$`r \le \sigma - \theta` that {lean}`Z` meets in $`\rho` alone; the ball of radius $`r` about
+{lean}`σ` does not meet {lean}`Z`. -/
 private theorem exists_ball_inter_eq_singleton_of_re_lt {Z : Set ℂ} {θ σ D : ℝ}
     (hZ : Zᶜ ∈ codiscreteWithin {s : ℂ | θ < s.re}) (hσ : ∀ ρ ∈ Z, ρ.re ≤ σ) {ρ₁ : ℂ}
     (hρ₁ : ρ₁ ∈ Z) (hD₁ : σ - ρ₁.re < D) (hDθ : D < σ - θ)
@@ -187,19 +197,22 @@ private theorem exists_ball_inter_eq_singleton_of_re_lt {Z : Set ℂ} {θ σ D :
   exact ⟨γ, ρ, hρZ, r, hpos, hr, by linarith, hball,
     eq_empty_of_forall_notMem fun w hw ↦ by linarith [mem_ball'.1 hw.1, hD w hw.2]⟩
 
-/-- **Choosing the expansion point.** Let `Z ⊆ ℂ` be closed and discrete in the half-plane
-`θ < re s` (`Zᶜ ∈ codiscreteWithin {s | θ < s.re}`), let every point of `Z` have real part `≤ σ`,
-and let some point of `Z` have real part `> θ`. Then either
-* (A) there are a real `γ`, a point `ρ ∈ Z` and a radius `r ≤ σ - θ` with
-  `0 < dist (σ + γ i) ρ < r`, such that the ball of radius `r` about `σ + γ i` meets `Z` in `ρ`
-  alone and the ball of radius `r` about `σ` does not meet `Z`; or
-* (B) there are a real `β > θ` in `Z`, of largest real part among the points of `Z`, and a radius
-  `r` with `σ - β < r ≤ σ - θ` such that the ball of radius `r` about `σ` meets `Z` in `β`
-  alone.
+/-- *Choosing the expansion point.* Let $`Z \subseteq \mathbb{C}` be closed and discrete in the
+half-plane $`\theta < re s` ({lean}`Zᶜ ∈ codiscreteWithin {s | θ < s.re}`), let every point of
+{lean}`Z` have real part $`\le \sigma`, and let some point of {lean}`Z` have real part $`> \theta`.
+Then either
+* (A) there are a real $`\gamma`, a point $`\rho \in Z` and a radius $`r \le \sigma - \theta` with
+  $`0 < \operatorname{dist}(\sigma + \gamma(i), \rho) < r`, such that the ball of radius $`r` about
+  $`\sigma + \gamma i` meets {lean}`Z` in $`\rho` alone and the ball of radius $`r` about {lean}`σ`
+  does not meet {lean}`Z`; or
+* (B) there are a real $`\beta > \theta` in {lean}`Z`, of largest real part among the points of
+  {lean}`Z`, and a radius $`r` with $`\sigma - \beta < r \le \sigma - \theta` such that the ball of
+  radius $`r` about {lean}`σ` meets {lean}`Z` in $`\beta` alone.
 
-Points of `Z` may lie on the line `re s = σ`; in (A) the centre `σ + γ i` is still not in `Z`
-(`0 < dist (σ + γ i) ρ`). The conjunct `θ < β` of (B) follows from `σ - β < r ≤ σ - θ` and is
-stated for convenience. -/
+Points of {lean}`Z` may lie on the line $`re s = \sigma`; in (A) the centre $`\sigma + \gamma i` is
+still not in {lean}`Z` ($`0 < \operatorname{dist}(\sigma + \gamma(i), \rho)`). The conjunct
+$`\theta < \beta` of (B) follows from $`\sigma - \beta < r \le \sigma - \theta` and is stated for
+convenience. -/
 theorem exists_ball_inter_eq_singleton_or_exists_real_ball_inter_eq_singleton {Z : Set ℂ}
     {θ σ : ℝ} (hZ : Zᶜ ∈ codiscreteWithin {s : ℂ | θ < s.re}) (hσ : ∀ ρ ∈ Z, ρ.re ≤ σ)
     (hθ : ∃ ρ ∈ Z, θ < ρ.re) :

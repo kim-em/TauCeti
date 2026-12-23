@@ -36,21 +36,25 @@ produces a nonvanishing derivative there for the extension.
 
 Purely a matter of which half-plane each branch lands in, once the sign bookkeeping is recorded:
 
-* on $`\Omega \cap \{0 < \operatorname{im}\}` the extension is $`f`, which lands in $`\{0 < \operatorname{im}\}` by hypothesis;
+* on $`\Omega \cap \{0 < \operatorname{im}\}` the extension is $`f`, which lands in
+  $`\{0 < \operatorname{im}\}` by hypothesis;
 * on $`\Omega \cap \mathbb{R}` the extension is $`f`, which is real by hypothesis — for injectivity
   alone only the weaker $`0 \le \operatorname{im}(f(z))` is used there;
-* on $`\Omega \cap \{\operatorname{im} < 0\}` the extension is $`\operatorname{conj} \circ f \circ \operatorname{conj}`, and conjugation twice reverses the sign of
-  the imaginary part, so it lands in $`\{\operatorname{im} < 0\}`.
+* on $`\Omega \cap \{\operatorname{im} < 0\}` the extension is
+  $`\operatorname{conj} \circ f \circ \operatorname{conj}`, and conjugation twice reverses the sign
+  of the imaginary part, so it lands in $`\{\operatorname{im} < 0\}`.
 
-So the two branches have images in the two _open_ half-planes and cannot collide with each other;
-a coincidence of values must therefore happen inside one branch, where injectivity of $`f` on the
+So the two branches have images in the two _open_ half-planes and cannot collide with each other; a
+coincidence of values must therefore happen inside one branch, where injectivity of $`f` on the
 closed upper part settles it — directly on the upper branch, and after cancelling the two
-conjugations on the lower one. The strictness of $`0 < \operatorname{im}(f(z))` for $`0 < \operatorname{im}(z)` is what
-separates the branches, and it is genuinely needed: without it $`f` could map an interior point to
-the real axis, where the two branches meet.
+conjugations on the lower one. The strictness of $`0 < \operatorname{im}(f(z))` for
+$`0 < \operatorname{im}(z)` is what separates the branches, and it is genuinely needed: without it
+$`f` could map an interior point to the real axis, where the two branches meet.
 
 The reflection hypotheses here are exactly those of the reflection principle, plus the two extra
-ones (the hypothesis that $`f` maps the open upper part into the open upper half-plane and `hinj`); the holomorphy of the extension is quoted from
+ones (the hypothesis that $`f` maps the open upper part into the open upper half-plane and the
+hypothesis that $`f` is injective on the closed upper part); the holomorphy of the extension is
+quoted from
 {name (full := TauCeti.differentiableOn_schwarzReflection_of_symmetric)}`differentiableOn_schwarzReflection_of_symmetric`,
 its pointwise conformality from {name}`DifferentiableOn.conformalAt_of_isOpen_of_injOn`, and the
 holomorphy of the inverse from {name}`DifferentiableOn.invFunOn`.
@@ -131,7 +135,8 @@ The two branches take values in the two open half-planes, so they cannot meet; w
 branch the injectivity of {lean}`f` applies, on the lower branch after cancelling the conjugations.
 
 Injectivity alone does not need {lean}`f` to be _real_ on the axis, only to stay in the closed upper
-half-plane there; the corollaries below feed {lean}`haxis` from the reflection principle's hypothesis that $`f` is real on the real axis.
+half-plane there; the corollaries below feed {lean}`haxis` from the reflection principle's
+hypothesis that $`f` is real on the real axis.
 -/
 theorem injOn_schwarzReflection_of_symmetric (hΩ : Set.MapsTo (starRingEnd ℂ) Ω Ω)
     (hupper : Set.MapsTo f (Ω ∩ {z : ℂ | 0 < z.im}) {z : ℂ | 0 < z.im})

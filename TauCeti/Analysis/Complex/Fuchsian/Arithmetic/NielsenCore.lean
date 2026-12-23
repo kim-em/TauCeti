@@ -7,29 +7,34 @@ module
 
 public import TauCeti.Analysis.Complex.Fuchsian.Arithmetic.Basic
 public import TauCeti.Analysis.Complex.Fuchsian.NielsenCore
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limit sets and Nielsen cores of finite-index modular groups
 
-The cusp points of a finite-index subgroup of `SL(2, ℤ)`, acting through its effective image in
-`PSL(2, ℝ)`, are the rational points of the ideal boundary `∂ℍ = OnePoint ℝ`, together with `∞`.
-They are dense, and cusp points are limit points, so the limit set of such a group is the whole
-circle: it is a Fuchsian group of the first kind. Its Nielsen hull is therefore the whole upper
-half-plane, and its coarse Nielsen core is the whole quotient, with no boundary. At level one this
-is the full modular group, whose quotient has no funnels.
+The cusp points of a finite-index subgroup of $`\operatorname{SL}(2, \mathbb{Z})`, acting through
+its effective image in $`\operatorname{PSL}(2, \mathbb{R})`, are the rational points of the ideal
+boundary $`\partial \mathbb{H} =` {lean}`OnePoint ℝ`, together with $`\infty`. They are dense, and
+cusp points are limit points, so the limit set of such a group is the whole circle: it is a Fuchsian
+group of the first kind. Its Nielsen hull is therefore the whole upper half-plane, and its coarse
+Nielsen core is the whole quotient, with no boundary. At level one this is the full modular group,
+whose quotient has no funnels.
 
 ## Main statements
 
-* `Subgroup.limitSet_map_sl2zToPSL2R`: the limit set is the whole ideal boundary.
-* `Subgroup.nielsenCore_map_sl2zToPSL2R`: the coarse Nielsen core is the whole quotient.
-* `TauCeti.ModularGroup.limitSet_psl2zToPSL2RRange`,
-  `TauCeti.ModularGroup.nielsenCore_psl2zToPSL2RRange`: the same for the effective level-one group.
+* {forward}`Subgroup.limitSet_map_sl2zToPSL2R`: the limit set is the whole ideal boundary.
+* {forward}`Subgroup.nielsenCore_map_sl2zToPSL2R`: the coarse Nielsen core is the whole quotient.
+* {forward}`TauCeti.ModularGroup.limitSet_psl2zToPSL2RRange`,
+  {forward}`TauCeti.ModularGroup.nielsenCore_psl2zToPSL2RRange`: the same for the effective
+  level-one group.
 
 ## References
 
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago
   Press, 1992, §§3.4 and 4.5 (groups of the first kind).
-* W. Duke, Ö. Imamoglu and Á. Tóth, *Geometric invariants for real quadratic fields*, Ann. of
+* W. Duke, Ö. Imamoglu and Á. Tóth, _Geometric invariants for real quadratic fields_, Ann. of
   Math. 184 (2016), 949–990, §2 (the Nielsen region of a group of the first kind).
 -/
 
@@ -42,13 +47,13 @@ namespace Subgroup
 
 variable (H : Subgroup SL(2, ℤ)) [H.FiniteIndex]
 
-/-- **A finite-index modular group is of the first kind**: the limit set of the effective image
-of a finite-index subgroup of `SL(2, ℤ)` is the whole ideal boundary. -/
+/-- *A finite-index modular group is of the first kind*: the limit set of the effective image
+of a finite-index subgroup of $`\operatorname{SL}(2, \mathbb{Z})` is the whole ideal boundary. -/
 theorem limitSet_map_sl2zToPSL2R : (H.map sl2zToPSL2R).limitSet = univ :=
   limitSet_eq_univ_of_dense_setOf_isCuspPoint H.dense_setOf_isCuspPoint_map_sl2zToPSL2R
 
-/-- The coarse Nielsen core of the effective image of a finite-index subgroup of `SL(2, ℤ)` is the
-whole quotient of the upper half-plane. -/
+/-- The coarse Nielsen core of the effective image of a finite-index subgroup of
+$`\operatorname{SL}(2, \mathbb{Z})` is the whole quotient of the upper half-plane. -/
 theorem nielsenCore_map_sl2zToPSL2R : (H.map sl2zToPSL2R).nielsenCore = univ :=
   (nielsenCore_eq_univ_iff _).2 H.limitSet_map_sl2zToPSL2R
 
@@ -56,8 +61,8 @@ end Subgroup
 
 namespace TauCeti.ModularGroup
 
-/-- **The limit set of the modular group is the whole circle**: the effective level-one group
-`PSL(2, ℤ) ≤ PSL(2, ℝ)` is of the first kind. -/
+/-- *The limit set of the modular group is the whole circle*: the effective level-one group
+$`\operatorname{PSL}(2, \mathbb{Z}) \le \operatorname{PSL}(2, \mathbb{R})` is of the first kind. -/
 theorem limitSet_psl2zToPSL2RRange : psl2zToPSL2R.range.limitSet = univ := by
   rw [← TauCeti.range_sl2zToPSL2R_eq_range_psl2zToPSL2R, MonoidHom.range_eq_map]
   exact Subgroup.limitSet_map_sl2zToPSL2R ⊤

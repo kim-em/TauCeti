@@ -12,15 +12,18 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
 import TauCeti.Topology.Algebra.ConstMulAction.TorsionFree
 
+set_option doc.verso true
+
 /-!
 # Elliptic exclusion in discrete torsion-free projective subgroups
 
 The free action on the upper half-plane excludes elliptic elements. In terms of an
-`SL(2, ℝ)` lift this gives an absolute trace of at least two.
+$`\operatorname{SL}(2, \mathbb{R})` lift this gives an absolute trace of at least two.
 
-The argument is adapted from PaperLib's TwoGeneratorFree.lean under Apache 2.0.
-[Public adaptation](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/PaperLib/Analysis/Complex/Fuchsian/TwoGeneratorFree.lean#L186),
-[original file](https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/Analysis/Complex/Fuchsian/TwoGeneratorFree.lean).
+The argument is adapted from PaperLib's TwoGeneratorFree.lean under Apache 2.0. [Public
+adaptation](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/PaperLib/Analysis/Complex/Fuchsian/TwoGeneratorFree.lean#L186),
+[original
+file](https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/Analysis/Complex/Fuchsian/TwoGeneratorFree.lean).
 -/
 
 public section

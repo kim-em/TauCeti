@@ -7,30 +7,35 @@ module
 
 public import Mathlib.Analysis.Complex.Basic
 import TauCeti.Analysis.Normed.Module.HalfSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Points of large norm in a coordinate half-plane of `ℂ`
+# Points of large norm in a coordinate half-plane of $`\mathbb{C}`
 
-Each of the four inequalities `z.im < c`, `c < z.im`, `z.re < c` and `c < z.re` cuts out an open
-half-plane of `ℂ` — two horizontal, two vertical — and each holds points of arbitrarily large
-norm. These are the specialisations of `TauCeti.exists_apply_lt_and_lt_norm` and
-`TauCeti.exists_lt_apply_and_lt_norm` to `Complex.reLm` and `Complex.imLm`.
+Each of the four inequalities {forward_lean}`(z : ℂ).im < c`, {forward_lean}`c < (z : ℂ).im`,
+{forward_lean}`(z : ℂ).re < c` and {forward_lean}`c < (z : ℂ).re` cuts out an open half-plane of
+$`\mathbb{C}` — two horizontal, two vertical — and each holds points of arbitrarily large norm.
+These are the specialisations of {name}`TauCeti.exists_apply_lt_and_lt_norm` and
+{name}`TauCeti.exists_lt_apply_and_lt_norm` to {name}`Complex.reLm` and {name}`Complex.imLm`.
 
 This is what a winding-number vanishing argument needs: to transport a winding number through an
 unbounded connected region one must exhibit, for each radius, a point of the region beyond it.
 
-Every horizontal translate `z + R` of a point lies, for all large real `R`, in any given open
-right half-plane `{w | c < w.re}` (`Complex.eventually_lt_re_add_ofReal`).
+Every horizontal translate $`z + R` of a point lies, for all large real $`R`, in any given open
+right half-plane {forward_lean}`{w : ℂ | c < w.re}`
+({forward}`Complex.eventually_lt_re_add_ofReal`).
 
 ## Main results
 
-* `Complex.reLm_ne_zero`, `Complex.imLm_ne_zero` — the two coordinate functionals of `ℂ` are
-  nonzero.
-* `Complex.eventually_lt_re_add_ofReal` — horizontal translates eventually enter every open right
-  half-plane.
-* `TauCeti.exists_im_lt_and_lt_norm`, `TauCeti.exists_lt_im_and_lt_norm`,
-  `TauCeti.exists_re_lt_and_lt_norm`, `TauCeti.exists_lt_re_and_lt_norm` — the four coordinate
-  half-planes.
+* {forward}`Complex.reLm_ne_zero`, {forward}`Complex.imLm_ne_zero` — the two coordinate functionals
+  of $`\mathbb{C}` are nonzero.
+* {forward}`Complex.eventually_lt_re_add_ofReal` — horizontal translates eventually enter every open
+  right half-plane.
+* {forward}`TauCeti.exists_im_lt_and_lt_norm`, {forward}`TauCeti.exists_lt_im_and_lt_norm`,
+  {forward}`TauCeti.exists_re_lt_and_lt_norm`, {forward}`TauCeti.exists_lt_re_and_lt_norm` — the
+  four coordinate half-planes.
 -/
 
 public section
@@ -47,8 +52,8 @@ namespace Complex
   intro h
   simpa using congrArg (fun ψ => ψ 1) h
 
-/-- The horizontal translate `z + R` lies in the open right half-plane `{w | c < w.re}` for all
-large real `R`. -/
+/-- The horizontal translate $`z + R` lies in the open right half-plane
+{forward_lean}`{w : ℂ | c < w.re}` for all large real $`R`. -/
 theorem eventually_lt_re_add_ofReal (z : ℂ) (c : ℝ) :
     ∀ᶠ R : ℝ in Filter.atTop, c < (z + R).re := by
   filter_upwards [Filter.eventually_gt_atTop (c - z.re)] with R hR
@@ -59,19 +64,23 @@ end Complex
 
 namespace TauCeti
 
-/-- The open lower half-plane `{z | z.im < c}` contains points of arbitrarily large norm. -/
+/-- The open lower half-plane {lean}`{z : ℂ | z.im < c}` contains points of arbitrarily large norm.
+-/
 theorem exists_im_lt_and_lt_norm (c R : ℝ) : ∃ z : ℂ, z.im < c ∧ R < ‖z‖ :=
   exists_apply_lt_and_lt_norm Complex.imLm_ne_zero c R
 
-/-- The open upper half-plane `{z | c < z.im}` contains points of arbitrarily large norm. -/
+/-- The open upper half-plane {lean}`{z : ℂ | c < z.im}` contains points of arbitrarily large norm.
+-/
 theorem exists_lt_im_and_lt_norm (c R : ℝ) : ∃ z : ℂ, c < z.im ∧ R < ‖z‖ :=
   exists_lt_apply_and_lt_norm Complex.imLm_ne_zero c R
 
-/-- The open left half-plane `{z | z.re < c}` contains points of arbitrarily large norm. -/
+/-- The open left half-plane {lean}`{z : ℂ | z.re < c}` contains points of arbitrarily large norm.
+-/
 theorem exists_re_lt_and_lt_norm (c R : ℝ) : ∃ z : ℂ, z.re < c ∧ R < ‖z‖ :=
   exists_apply_lt_and_lt_norm Complex.reLm_ne_zero c R
 
-/-- The open right half-plane `{z | c < z.re}` contains points of arbitrarily large norm. -/
+/-- The open right half-plane {lean}`{z : ℂ | c < z.re}` contains points of arbitrarily large norm.
+-/
 theorem exists_lt_re_and_lt_norm (c R : ℝ) : ∃ z : ℂ, c < z.re ∧ R < ‖z‖ :=
   exists_lt_apply_and_lt_norm Complex.reLm_ne_zero c R
 

@@ -8,10 +8,12 @@ module
 public import TauCeti.Analysis.Complex.Pompeiu.Holder.Gain
 public import TauCeti.Analysis.Complex.Wirtinger.Holder
 
+set_option doc.verso true
+
 /-!
 # Hölder bounds for the complex derivative of the Cauchy transform
 
-For finite-dimensional complex normed targets, the complex-linear derivative `∂T` of the
+For finite-dimensional complex normed targets, the complex-linear derivative $`\partial T` of the
 actual normalized Cauchy integral has a fixed-disc
 Hölder and supremum bound depending only on the source Hölder norm. This is the derivative
 form of the Beurling estimate; identifying it with the principal-value kernel is a separate
@@ -25,7 +27,7 @@ open scoped NNReal ContDiff
 
 namespace TauCeti
 
-/-- The complex-linear derivative of the actual Cauchy transform is bounded in `C^{0,α}` on
+/-- The complex-linear derivative of the actual Cauchy transform is bounded in $`C^{0,\alpha}` on
 each fixed output disc, while its conjugate Wirtinger derivative is the original source. -/
 theorem exists_holderOnWith_wirtingerDeriv_pi_inv_smul_integral_sub_inv_smul
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]

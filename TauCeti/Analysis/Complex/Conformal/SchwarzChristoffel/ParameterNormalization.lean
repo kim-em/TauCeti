@@ -7,14 +7,17 @@ module
 
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.AffineCovariance
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.JordanPolygon
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized Schwarz--Christoffel parameters
 
 Positive affine changes of the real line do not change the polygonal domain represented by a
 Schwarz--Christoffel map.  This file uses that covariance to remove the two real affine degrees of
-freedom from the prevertices: one chosen prevertex is placed at `0`, and the distance to a second
-chosen prevertex is normalized to `1`.  Its sign is the remaining real-order choice under this
+freedom from the prevertices: one chosen prevertex is placed at $`0`, and the distance to a second
+chosen prevertex is normalized to $`1`.  Its sign is the remaining real-order choice under this
 positive affine normalization.
 
 The main theorem gives this normalization for the Schwarz--Christoffel representation of a
@@ -23,14 +26,14 @@ slice rather than carrying a redundant translation and positive scaling.
 
 ## Main results
 
-* `TauCeti.exists_bijOn_normalized_schwarzChristoffelPrimitive_of_isJordanCurve_frontier` -- the
-  Schwarz--Christoffel representation of a polygonal Jordan domain can be chosen with one
-  prevertex equal to `0` and a second at distance `1`.
+* {forward}`TauCeti.exists_bijOn_normalized_schwarzChristoffelPrimitive_of_isJordanCurve_frontier`
+  -- the Schwarz--Christoffel representation of a polygonal Jordan domain can be chosen with one
+  prevertex equal to $`0` and a second at distance $`1`.
 
 ## References
 
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
 -/
 
 public section
@@ -43,12 +46,12 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **Normalized Schwarz--Christoffel parameters for a polygonal Jordan domain.**
+/-- *Normalized Schwarz--Christoffel parameters for a polygonal Jordan domain.*
 
-Under the polygonal boundary hypotheses, choose two distinct labelled vertices `i` and `j`.
-There is a Schwarz--Christoffel representation of the domain whose `i`-th prevertex is `0` and
-whose `j`-th prevertex has absolute value `1`.  Its sign is the remaining real-order choice under
-positive affine normalization. -/
+Under the polygonal boundary hypotheses, choose two distinct labelled vertices {lean}`i` and
+{lean}`j`. There is a Schwarz--Christoffel representation of the domain whose {lean}`i`-th prevertex
+is $`0` and whose {lean}`j`-th prevertex has absolute value $`1`. Its sign is the remaining
+real-order choice under positive affine normalization. -/
 theorem exists_bijOn_normalized_schwarzChristoffelPrimitive_of_isJordanCurve_frontier
     (e : ι → ℝ) (he : ∀ k, e k ∈ Ioo (-1 : ℝ) 1) (z₀ : UpperHalfPlane)
     {U : Set ℂ} (hUo : IsOpen U) (hUb : IsBounded U)

@@ -7,24 +7,28 @@ module
 
 public import Mathlib.Analysis.Complex.PhragmenLindelof
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Phragmén–Lindelöf principle on half-planes
 
 A function that is bounded on the open upper half-plane, holomorphic there and continuous up to
 the real axis is bounded on the closed upper half-plane by any bound it satisfies on the real
-axis. This is the rotation by `I` of Mathlib's right half-plane principle
-`PhragmenLindelof.right_half_plane_of_bounded_on_real`, specialised to bounded functions.
+axis. This is the rotation by $`I` of Mathlib's right half-plane principle
+{name}`PhragmenLindelof.right_half_plane_of_bounded_on_real`, specialised to bounded functions.
 
 It is the form of the maximum principle used for correlation functions that continue
 analytically into the upper half-plane, such as those of ground states of C⋆-dynamics.
 
 The file also proves the uniqueness statement behind Watson's lemma: a function holomorphic on a
-half-plane `a < Re z` with `‖f z‖ ≤ K exp (-A ‖z‖)` there for some `A > 0` vanishes
-(`TauCeti.PhragmenLindelof.eqOn_zero_of_norm_le_mul_exp_neg_mul_norm`). Multiplication by
-`exp (-(2 A / π) z log (1 + z))`, of norm at most `exp (A ‖z‖)` on the right half-plane, leaves a
-bounded function that decays faster than every exponential on the positive real axis, to which
-Mathlib's `PhragmenLindelof.eq_zero_on_right_half_plane_of_superexponential_decay` applies.
+half-plane $`a < \operatorname{Re} z` with $`\|f z\| \le K \exp (-A \|z\|)` there for some $`A > 0`
+vanishes ({forward}`TauCeti.PhragmenLindelof.eqOn_zero_of_norm_le_mul_exp_neg_mul_norm`).
+Multiplication by $`\exp (-(2 A / \pi) z \log (1 + z))`, of norm at most $`\exp (A \|z\|)` on the
+right half-plane, leaves a bounded function that decays faster than every exponential on the
+positive real axis, to which Mathlib's
+{name}`PhragmenLindelof.eq_zero_on_right_half_plane_of_superexponential_decay` applies.
 -/
 
 public section
@@ -36,9 +40,9 @@ namespace TauCeti.PhragmenLindelof
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {f : ℂ → E} {C : ℝ} {z : ℂ}
 
-/-- **Phragmén–Lindelöf principle on the upper half-plane.** If `f` is bounded on the open upper
-half-plane, holomorphic there, continuous on its closure, and bounded by `C` on the real axis,
-then `f` is bounded by `C` on the closed upper half-plane. -/
+/-- *Phragmén–Lindelöf principle on the upper half-plane.* If {lean}`f` is bounded on the open upper
+half-plane, holomorphic there, continuous on its closure, and bounded by {lean}`C` on the real axis,
+then {lean}`f` is bounded by {lean}`C` on the closed upper half-plane. -/
 theorem upper_half_plane_of_isBounded (hd : DiffContOnCl ℂ f {z | 0 < z.im})
     (hb : Bornology.IsBounded (f '' {z | 0 < z.im})) (hre : ∀ x : ℝ, ‖f x‖ ≤ C)
     (hz : 0 ≤ z.im) : ‖f z‖ ≤ C := by
@@ -89,9 +93,9 @@ private theorem norm_twist_le_on_real {a B : ℝ} (hB : ∀ w : ℂ, ‖f w‖ �
       mul_le_mul_of_nonneg_left hb (Real.exp_pos _).le
     _ = B := by rw [mul_left_comm, ← Real.exp_add, neg_mul, neg_add_cancel, Real.exp_zero, mul_one]
 
-/-- An entire function of exponential type bounded by `C` on the real axis is bounded by
-`C exp(a Im z)` in the closed upper half-plane, provided it has radial growth at most
-`B exp(a ‖z‖)`. -/
+/-- An entire function of exponential type bounded by {lean}`C` on the real axis is bounded by
+$`C \exp(a \operatorname{Im} z)` in the closed upper half-plane, provided it has radial growth at
+most $`B \exp(a \|z\|)`. -/
 theorem norm_le_mul_exp_im_of_norm_le_exp {a B : ℝ} (hf : Differentiable ℂ f)
     (hB : ∀ w : ℂ, ‖f w‖ ≤ B * Real.exp (a * ‖w‖)) (hre : ∀ x : ℝ, ‖f x‖ ≤ C)
     (hz : 0 ≤ z.im) : ‖f z‖ ≤ C * Real.exp (a * z.im) := by
@@ -119,8 +123,8 @@ theorem norm_le_mul_exp_im_of_norm_le_exp {a B : ℝ} (hf : Differentiable ℂ f
   rw [neg_mul, Real.exp_neg, mul_comm, ← div_eq_mul_inv] at hright
   exact (div_le_iff₀ (Real.exp_pos _)).mp hright
 
-/-- An entire function with radial exponential growth at most `B exp(a ‖z‖)` and real-axis
-bound `C` satisfies the uniform horizontal bound `C exp(a |Im z|)`. -/
+/-- An entire function with radial exponential growth at most $`B \exp(a \|z\|)` and real-axis
+bound {lean}`C` satisfies the uniform horizontal bound $`C \exp(a |\operatorname{Im} z|)`. -/
 theorem norm_le_mul_exp_abs_im_of_norm_le_exp {a B : ℝ} (hf : Differentiable ℂ f)
     (hB : ∀ w : ℂ, ‖f w‖ ≤ B * Real.exp (a * ‖w‖)) (hre : ∀ x : ℝ, ‖f x‖ ≤ C)
     (z : ℂ) : ‖f z‖ ≤ C * Real.exp (a * |z.im|) := by
@@ -134,7 +138,7 @@ theorem norm_le_mul_exp_abs_im_of_norm_le_exp {a B : ℝ} (hf : Differentiable �
       norm_le_mul_exp_im_of_norm_le_exp hneg hgrowth hreal (z := -z) (by simpa using h)
 
 /-- The sharp horizontal bound for an entire function bounded on the real axis whose radial
-exponential growth has type at most `a`. -/
+exponential growth has type at most {lean}`a`. -/
 theorem norm_le_mul_exp_abs_im_of_forall_pos_norm_le_exp {a : ℝ} (hf : Differentiable ℂ f)
     (h : ∀ ε > 0, ∃ B : ℝ, ∀ w : ℂ, ‖f w‖ ≤ B * Real.exp ((a + ε) * ‖w‖))
     (hre : ∀ x : ℝ, ‖f x‖ ≤ C) (z : ℂ) :
@@ -148,8 +152,8 @@ theorem norm_le_mul_exp_abs_im_of_forall_pos_norm_le_exp {a : ℝ} (hf : Differe
   obtain ⟨B, hB⟩ := h ε hε
   exact norm_le_mul_exp_abs_im_of_norm_le_exp hf hB hre z
 
-/-- On the closed right half-plane `z log (1 + z)` has real part at least `-(π / 2) ‖z‖`, since
-`log ‖1 + z‖ ≥ 0` and `|arg (1 + z)| ≤ π / 2` there. -/
+/-- On the closed right half-plane {lean}`z * log (1 + z)` has real part at least
+$`-(\pi / 2) \|z\|`, since $`\log \|1 + z\| \ge 0` and {lean}`|arg (1 + z)| ≤ π / 2` there. -/
 private theorem neg_mul_norm_le_re_mul_log_one_add (hz : 0 ≤ z.re) :
     -(π / 2 * ‖z‖) ≤ (z * log (1 + z)).re := by
   have hre : 1 ≤ (1 + z).re := by simpa using hz
@@ -163,8 +167,8 @@ private theorem neg_mul_norm_le_re_mul_log_one_add (hz : 0 ≤ z.re) :
   rw [mul_re]
   linarith [le_abs_self (z.im * (log (1 + z)).im)]
 
-/-- For `c > 0` the function `exp (-c x log (1 + x))` decays faster than every exponential as
-`x → ∞`. -/
+/-- For $`c > 0` the function $`\exp(-c x \log(1 + x))` decays faster than every exponential as
+$`x \to \infty`. -/
 private theorem superpolynomialDecay_exp_neg_mul_mul_log_one_add {c : ℝ} (hc : 0 < c) :
     Asymptotics.SuperpolynomialDecay atTop Real.exp
       fun x : ℝ ↦ Real.exp (-c * (x * Real.log (1 + x))) := fun n ↦ by
@@ -177,8 +181,8 @@ private theorem superpolynomialDecay_exp_neg_mul_mul_log_one_add {c : ℝ} (hc :
   refine Real.exp_le_exp.2 ?_
   linarith [mul_le_mul_of_nonneg_left hx hx0]
 
-/-- The closed right half-plane version of `eqOn_zero_of_norm_le_mul_exp_neg_mul_norm`, with
-differentiability within the closed half-plane and the bound up to the boundary. -/
+/-- The closed right half-plane version of {forward}`eqOn_zero_of_norm_le_mul_exp_neg_mul_norm`,
+with differentiability within the closed half-plane and the bound up to the boundary. -/
 private theorem eqOn_zero_of_norm_le_mul_exp_neg_mul_norm_aux {K A : ℝ} (hA : 0 < A)
     (hd : DifferentiableOn ℂ f {z | 0 ≤ z.re})
     (hb : ∀ z : ℂ, 0 ≤ z.re → ‖f z‖ ≤ K * Real.exp (-A * ‖z‖)) : EqOn f 0 {z | 0 ≤ z.re} := by
@@ -230,9 +234,9 @@ private theorem eqOn_zero_of_norm_le_mul_exp_neg_mul_norm_aux {K A : ℝ} (hA : 
     hgre ⟨K, fun x ↦ hgK _ (by simp)⟩
   exact fun z hz ↦ (smul_eq_zero.1 (hzero hz)).resolve_left (exp_ne_zero _)
 
-/-- **Uniqueness for exponentially small functions on a half-plane.** If `f` is holomorphic on the
-half-plane `a < Re z` and `‖f z‖ ≤ K exp (-A ‖z‖)` there with `A > 0`, then `f` vanishes there. No
-continuity up to the boundary line is assumed. -/
+/-- *Uniqueness for exponentially small functions on a half-plane.* If {lean}`f` is holomorphic on
+the half-plane $`a < \operatorname{Re} z` and $`\|f z\| \le K \exp (-A \|z\|)` there with $`A > 0`,
+then {lean}`f` vanishes there. No continuity up to the boundary line is assumed. -/
 theorem eqOn_zero_of_norm_le_mul_exp_neg_mul_norm {a K A : ℝ} (hA : 0 < A)
     (hd : DifferentiableOn ℂ f {z | a < z.re})
     (hb : ∀ z : ℂ, a < z.re → ‖f z‖ ≤ K * Real.exp (-A * ‖z‖)) : EqOn f 0 {z | a < z.re} := by

@@ -12,38 +12,47 @@ import TauCeti.Analysis.Complex.Fuchsian.MinimalArea
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjGenLinGroup.SignDet
 import TauCeti.Topology.Algebra.ConstMulAction.TorsionFree
 
+set_option doc.verso true
+
 /-!
 # Indices of discrete overgroups of a closed hyperbolic surface group
 
-For a discrete torsion-free cocompact subgroup `Γ ≤ PSL(2, ℝ)`, the compactified quotient has
-topological genus `g` and hyperbolic area `4π (g - 1)`. A discrete overgroup has finite index,
-and Siegel's lower bound `π / 21` for its covolume bounds the index by `84 (g - 1)`.
+For a discrete torsion-free cocompact subgroup $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})`, the
+compactified quotient has topological genus $`g` and hyperbolic area $`4\pi (g - 1)`. A discrete
+overgroup has finite index, and Siegel's lower bound $`\pi / 21` for its covolume bounds the index
+by $`84 (g - 1)`.
 
-For a discrete subgroup `Λ ≤ PGL(2, ℝ)` containing the image of `Γ`, its positive part
-`Λ ∩ range(toPGL)` pulls back to a discrete subgroup of `PSL(2, ℝ)`. The positive part has index
-at most two in `Λ`, giving the bound `168 (g - 1)` for the full index. A proper overgroup has
-index at least two. Neither the overgroup nor its positive part needs to be torsion free or to
-normalize `Γ`.
+For a discrete subgroup $`\Lambda \le \operatorname{PGL}(2, \mathbb{R})` containing the image of
+$`\Gamma`, its positive part $`\Lambda \cap \operatorname{range}(\operatorname{toPGL})` pulls back
+to a discrete subgroup of $`\operatorname{PSL}(2, \mathbb{R})`. The positive part has index at most
+two in $`\Lambda`, giving the bound $`168 (g - 1)` for the full index. A proper overgroup has index
+at least two. Neither the overgroup nor its positive part needs to be torsion free or to normalize
+$`\Gamma`.
 
-The compact coarse quotient and compactified quotient are biholomorphic: the cocompact group has
-no cusps (`Subgroup.CompactifiedQuotient.ofQuotientBiholomorph`). Thus `g` is the genus of the
+The compact coarse quotient and compactified quotient are biholomorphic: the cocompact group has no
+cusps ({name}`Subgroup.CompactifiedQuotient.ofQuotientBiholomorph`). Thus $`g` is the genus of the
 original closed quotient. Cofiniteness and finite index are derived before applying the
 index-multiplicativity formula for covolume.
 
 The standalone natural-number upper bounds also hold for nondiscrete overgroups:
-`Subgroup.relIndex` is zero for an infinite index, and a finite-index overgroup of a discrete
+{name}`Subgroup.relIndex` is zero for an infinite index, and a finite-index overgroup of a discrete
 subgroup is discrete. The finite-index theorem and final two-sided bound require a discrete
 overgroup.
 
 ## References
 
-The geometric index/area and positive-subgroup arguments are also formulated in
-`fuchsian_subgroup_fundamentalDomain_index_area` and `fullMobiusPositiveSubgroup_index_two` in
+The geometric index/area and positive-subgroup arguments are also formulated in the source's lemma
+fuchsian\_subgroup\_fundamentalDomain\_index\_area and the source's lemma
+fullMobiusPositiveSubgroup\_index\_two in
 [shuxuezhuyi/lean-low-dimensional-topology](https://github.com/shuxuezhuyi/lean-low-dimensional-topology),
-revision `32410dd4a6d25ba4f63e21e4a71680a7dfb45d85`, respectively
-`LowDimensionalTopology/Geometry/Fuchsian/TriangleGroup/TriangleSupergroups.lean` and
-`LowDimensionalTopology/Geometry/Mobius/Full/FullIsometryGroups.lean` (Apache 2.0).
-Here the proofs use the native projective groups and covolume APIs.
+revision [32410dd4a6d25ba4f63e21e4a71680a7dfb45d85][leanlowdimensionaltopology-32410dd],
+respectively [Geometry/Fuchsian/TriangleGroup/TriangleSupergroups.lean][TriangleSupergroups]
+and [Geometry/Mobius/Full/FullIsometryGroups.lean][FullIsometryGroups]
+(Apache 2.0). Here the proofs use the native projective groups and covolume APIs.
+
+[leanlowdimensionaltopology-32410dd]: https://github.com/shuxuezhuyi/lean-low-dimensional-topology/tree/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85
+[TriangleSupergroups]: https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Fuchsian/TriangleGroup/TriangleSupergroups.lean
+[FullIsometryGroups]: https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Mobius/Full/FullIsometryGroups.lean
 -/
 
 public section
@@ -56,8 +65,8 @@ namespace Subgroup
 
 variable (Γ : Subgroup PSL(2, ℝ))
 
-/-- A discrete overgroup of a cofinite Fuchsian group, embedded in `PGL(2, ℝ)`, contains its
-image with finite index. -/
+/-- A discrete overgroup of a cofinite Fuchsian group, embedded in
+$`\operatorname{PGL}(2, \mathbb{R})`, contains its image with finite index. -/
 theorem IsCofinite.isFiniteRelIndex_map_toPGL {Γ : Subgroup PSL(2, ℝ)} (hΓ : Γ.IsCofinite)
     (Λ : Subgroup PGL(2, ℝ)) [DiscreteTopology Λ] (h : Γ.map toPGL ≤ Λ) :
     (Γ.map toPGL).IsFiniteRelIndex Λ := by
@@ -77,7 +86,7 @@ theorem IsCofinite.isFiniteRelIndex_map_toPGL {Γ : Subgroup PSL(2, ℝ)} (hΓ :
 variable [DiscreteTopology Γ] [CompactSpace (orbitRel.Quotient Γ ℍ)]
 
 /-- The natural relative index of a freely acting cocompact Fuchsian group in an overgroup is at
-most `84 (g - 1)`, where `g` is the topological genus of the compactified surface quotient.
+most $`84 (g - 1)`, where $`g` is the topological genus of the compactified surface quotient.
 An infinite index has natural relative index zero. -/
 theorem relIndex_le_eightyFour_mul_genus_sub_one [IsCancelSMul Γ ℍ]
     {Δ : Subgroup PSL(2, ℝ)} (h : Γ ≤ Δ) :
@@ -112,7 +121,7 @@ theorem relIndex_le_eightyFour_mul_genus_sub_one [IsCancelSMul Γ ℍ]
 variable [IsCancelSMul Γ ℍ]
 
 /-- The image of a discrete freely acting cocompact Fuchsian group has natural relative index at
-most `84 (g - 1)` in the positive part of any projective overgroup.
+most $`84 (g - 1)` in the positive part of any projective overgroup.
 An infinite index has natural relative index zero. -/
 theorem relIndex_map_toPGL_inf_range_le_eightyFour_mul_genus_sub_one
     (Λ : Subgroup PGL(2, ℝ)) (h : Γ.map toPGL ≤ Λ) :
@@ -122,7 +131,7 @@ theorem relIndex_map_toPGL_inf_range_le_eightyFour_mul_genus_sub_one
   exact Γ.relIndex_le_eightyFour_mul_genus_sub_one ((map_le_iff_le_comap).mp h)
 
 /-- The image of a discrete freely acting cocompact Fuchsian group has natural relative index at
-most `168 (g - 1)` in any projective overgroup.
+most $`168 (g - 1)` in any projective overgroup.
 An infinite index has natural relative index zero. -/
 theorem relIndex_map_toPGL_le_oneHundredSixtyEight_mul_genus_sub_one
     (Λ : Subgroup PGL(2, ℝ)) (h : Γ.map toPGL ≤ Λ) :
@@ -138,7 +147,7 @@ theorem relIndex_map_toPGL_le_oneHundredSixtyEight_mul_genus_sub_one
 
 omit [IsCancelSMul Γ ℍ] in
 /-- The image of a discrete torsion-free cocompact Fuchsian group has finite relative index
-between `2` and `168 (g - 1)` in any proper discrete projective overgroup. -/
+between $`2` and $`168 (g - 1)` in any proper discrete projective overgroup. -/
 theorem isFiniteRelIndex_map_toPGL_and_relIndex_bounds
     [IsMulTorsionFree Γ] (Λ : Subgroup PGL(2, ℝ)) [DiscreteTopology Λ] (h : Γ.map toPGL < Λ) :
     (Γ.map toPGL).IsFiniteRelIndex Λ ∧ 2 ≤ (Γ.map toPGL).relIndex Λ ∧

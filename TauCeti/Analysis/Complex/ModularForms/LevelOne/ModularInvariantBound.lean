@@ -11,43 +11,52 @@ import TauCeti.Analysis.SpecialFunctions.Exp.NegPiMulSqrt
 import TauCeti.Analysis.SpecialFunctions.QPochhammer
 import TauCeti.NumberTheory.ArithmeticFunction.Sigma.Evaluation
 import TauCeti.NumberTheory.ModularForms.DedekindEta.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An explicit bound for the modular invariant
 
-On the half-plane `Im τ ≥ √3 / 2`, which contains the standard fundamental domain, the modular
-invariant `j` stays within an absolute constant of the leading term `q⁻¹` of its `q`-expansion,
-`q = e^{2πiτ}`:
+On the half-plane $`\operatorname{Im} \tau \ge \sqrt{3} / 2`, which contains the standard
+fundamental domain, the modular invariant $`j` stays within an absolute constant of the leading term
+$`q^{-1}` of its $`q`-expansion, $`q = e^{2\pi i \tau}`:
 
-  `‖j τ - q⁻¹‖ ≤ 2114567 / 1000`, hence `‖j τ‖ ≤ e^{2π Im τ} + 2114567 / 1000`.
+  $`\|j \tau - q^{-1}\| \le 2114567 / 1000`, hence
+  $`\|j \tau\| \le e^{2\pi \operatorname{Im} \tau} + 2114567 / 1000`.
 
-At the root `τ = (-b + i √D) / (2a)` of a reduced positive definite form `a x² + b x y + c y²`
-of discriminant `-D`, which satisfies `Im τ ≥ √3 / 2`, this reads
-`|j(τ)| ≤ e^{π √D / a} + 2114.567` (`TauCeti.BinaryQuadraticForm.norm_j_root_le`). This is the
-unconditional bound on singular moduli used to bound the coefficients of Hilbert class
+At the root $`\tau = (-b + i \sqrt{D}) / (2a)` of a reduced positive definite form
+$`a x^2 + b x y + c y^2` of discriminant $`-D`, which satisfies
+$`\operatorname{Im} \tau \ge \sqrt{3} / 2`, this reads
+$`|j(\tau)| \le e^{\pi \sqrt{D} / a} + 2114.567`
+({name (scope := "TauCeti.NumberTheory.BinaryQuadraticForm.HilbertClassPolynomial")}`TauCeti.BinaryQuadraticForm.norm_j_root_le`).
+This is the unconditional bound on singular moduli used to bound the coefficients of Hilbert class
 polynomials, and hence the precision needed to recover them from approximate roots or from
 reductions modulo primes.
 
 ## Main results
 
-* `TauCeti.ModularForm.norm_j_sub_inv_qParam_le`: `‖j τ - q⁻¹‖ ≤ 2114567 / 1000` for
-  `√3 / 2 ≤ Im τ`.
-* `TauCeti.ModularForm.norm_j_le`: `‖j τ‖ ≤ exp (2π Im τ) + 2114567 / 1000` for `√3 / 2 ≤ Im τ`.
+* {forward}`TauCeti.ModularForm.norm_j_sub_inv_qParam_le`: $`\|j \tau - q^{-1}\| \le 2114567 / 1000`
+  for $`\sqrt{3} / 2 \le \operatorname{Im} \tau`.
+* {forward}`TauCeti.ModularForm.norm_j_le`:
+  $`\|j \tau\| \le \exp (2\pi \operatorname{Im} \tau) + 2114567 / 1000` for
+  $`\sqrt{3} / 2 \le \operatorname{Im} \tau`.
 
 ## Implementation notes
 
-The estimate uses only `Δ = q ∏ₙ (1 - qⁿ)²⁴` (Mathlib's `ModularForm.discriminant_eq_q_prod`)
-and `E₄ = 1 + 240 ∑ σ₃(n) qⁿ`, with `|q| ≤ e^{-π√3} < 1/230`. Writing `P = ∏ₙ (1 - qⁿ)²⁴`, one
-has `j - q⁻¹ = (E₄³ - P) / (q P)`. The Lambert bound for the divisor sum gives
-`‖E₄ - 1‖ ≤ 250 |q|`, and the bound for the `q`-Pochhammer product
-(`TauCeti.norm_tprod_one_sub_pow_mul_sub_one_le_div`) gives
-`‖∏ₙ (1 - qⁿ) - 1‖ ≤ 1.01 |q|`. Expanding the cube and the twenty-fourth power then bounds
-`‖E₄³ - P‖ / (|q| ‖P‖)` by about `2098`. Only the constant `2114567 / 1000` is taken from
-Sutherland's lemma, so that the bound has the form in which it is quoted there.
+The estimate uses only $`\Delta = q \prod_n (1 - q^n)^{24}` (Mathlib's
+{name}`ModularForm.discriminant_eq_q_prod`) and $`E_4 = 1 + 240 \sum \sigma_3(n) q^n`, with
+$`|q| \le e^{-\pi\sqrt{3}} < 1/230`. Writing $`P = \prod_n (1 - q^n)^{24}`, one has
+$`j - q^{-1} = (E_4^3 - P) / (q P)`. The Lambert bound for the divisor sum gives
+$`\|E_4 - 1\| \le 250 |q|`, and the bound for the $`q`-Pochhammer product
+({name}`TauCeti.norm_tprod_one_sub_pow_mul_sub_one_le_div`) gives
+$`\|\prod_n (1 - q^n) - 1\| \le 1.01 |q|`. Expanding the cube and the twenty-fourth power then
+bounds $`\|E_4^3 - P\| / (|q| \|P\|)` by about $`2098`. Only the constant $`2114567 / 1000` is taken
+from Sutherland's lemma, so that the bound has the form in which it is quoted there.
 
 ## References
 
-* A. V. Sutherland, *Computing Hilbert class polynomials with the Chinese Remainder Theorem*,
+* A. V. Sutherland, _Computing Hilbert class polynomials with the Chinese Remainder Theorem_,
   Math. Comp. 80 (2011), Appendix 1, Lemma 8.
 -/
 
@@ -60,7 +69,7 @@ local notation "𝕢" => Function.Periodic.qParam
 
 namespace TauCeti.ModularForm
 
-/-- On `Im τ ≥ √3 / 2` the nome satisfies `|q| ≤ 1/230`. -/
+/-- On $`\operatorname{Im} \tau \ge \sqrt{3} / 2` the nome satisfies $`|q| \le 1/230`. -/
 private theorem norm_qParam_le {τ : ℍ} (hτ : √3 / 2 ≤ τ.im) : ‖𝕢 1 (τ : ℂ)‖ ≤ 1 / 230 := by
   rw [Function.Periodic.norm_qParam, coe_im, div_one]
   calc Real.exp (-2 * π * τ.im) ≤ Real.exp (-(π * √3)) :=
@@ -69,7 +78,8 @@ private theorem norm_qParam_le {τ : ℍ} (hτ : √3 / 2 ≤ τ.im) : ‖𝕢 1
         (by norm_num) (by norm_num) (by norm_num) (by norm_num)
         (by norm_num [Finset.sum_range_succ, Nat.factorial])
 
-/-- `‖E₄ τ - 1‖ ≤ 250 |q|` when `|q| ≤ 1/230`: the Lambert bound for `E₄ - 1 = 240 s₃(q)`. -/
+/-- $`\|E_4 \tau - 1\| \le 250 |q|` when $`|q| \le 1/230`: the Lambert bound for
+$`E_4 - 1 = 240 s_3(q)`. -/
 private theorem norm_E₄_sub_one_le {τ : ℍ} (hq : ‖𝕢 1 (τ : ℂ)‖ ≤ 1 / 230) :
     ‖E₄ τ - 1‖ ≤ 250 * ‖𝕢 1 (τ : ℂ)‖ := by
   have hexp : Complex.exp (2 * π * Complex.I * τ) = 𝕢 1 (τ : ℂ) := by
@@ -103,7 +113,7 @@ private theorem norm_E₄_sub_one_le {τ : ℍ} (hq : ‖𝕢 1 (τ : ℂ)‖ �
       6 * (1 / 230) ^ 2 * (230 / 229) ^ 5) ≤ 250 := by norm_num
   nlinarith [mul_le_mul_of_nonneg_left hpoly hr0, hnum]
 
-/-- `‖∏ₙ (1 - qⁿ⁺¹) - 1‖ ≤ 1.01 |q|` when `|q| ≤ 1/230`. -/
+/-- $`\|\prod_n (1 - q^{n+1}) - 1\| \le 1.01 |q|` when $`|q| \le 1/230`. -/
 private theorem norm_tprod_one_sub_eta_q_sub_one_le {τ : ℍ} (hq : ‖𝕢 1 (τ : ℂ)‖ ≤ 1 / 230) :
     ‖∏' n, (1 - eta_q n τ) - 1‖ ≤ 101 / 100 * ‖𝕢 1 (τ : ℂ)‖ := by
   have h := TauCeti.norm_tprod_one_sub_pow_mul_sub_one_le_div (q := 𝕢 1 (τ : ℂ)) (by linarith)
@@ -113,7 +123,8 @@ private theorem norm_tprod_one_sub_eta_q_sub_one_le {τ : ℍ} (hq : ‖𝕢 1 (
   rw [div_le_iff₀ (by linarith)]
   nlinarith [norm_nonneg (𝕢 1 (τ : ℂ))]
 
-/-- `j - q⁻¹ = (E₄³ - Q²⁴) / (q Q²⁴)` for the eta product `Q = ∏ₙ (1 - qⁿ⁺¹)`. -/
+/-- $`j - q^{-1} = (E_4^3 - Q^{24}) / (q Q^{24})` for the eta product $`Q = \prod_n (1 - q^{n+1})`.
+-/
 private theorem j_sub_inv_qParam_eq (τ : ℍ) :
     j τ - (𝕢 1 (τ : ℂ))⁻¹ = (E₄ τ ^ 3 - (∏' n, (1 - eta_q n τ)) ^ 24) /
       (𝕢 1 (τ : ℂ) * (∏' n, (1 - eta_q n τ)) ^ 24) := by
@@ -122,7 +133,7 @@ private theorem j_sub_inv_qParam_eq (τ : ℍ) :
   rw [j_apply, TauCeti.ModularForm.discriminant_eq_qParam_mul_tprod_pow]
   field_simp
 
-/-- The bound `‖j τ - q⁻¹‖ ≤ 2114567 / 1000` whenever `|q| ≤ 1/230`. -/
+/-- The bound $`\|j \tau - q^{-1}\| \le 2114567 / 1000` whenever $`|q| \le 1/230`. -/
 private theorem norm_j_sub_inv_qParam_le_of_norm_qParam_le {τ : ℍ}
     (hq : ‖𝕢 1 (τ : ℂ)‖ ≤ 1 / 230) : ‖j τ - (𝕢 1 (τ : ℂ))⁻¹‖ ≤ 2114567 / 1000 := by
   have hQ0 : ∏' n, (1 - eta_q n τ) ≠ 0 := eta_tprod_ne_zero τ.coe_im_pos
@@ -172,15 +183,16 @@ private theorem norm_j_sub_inv_qParam_le_of_norm_qParam_le {τ : ℍ}
   rw [hj, norm_div, div_le_iff₀ (norm_pos_iff.2 (mul_ne_zero hq0 (pow_ne_zero _ hQ0)))]
   linarith [hnum, hE3, hP, hden, mul_le_mul_of_nonneg_left hconst hr0.le]
 
-/-- **The modular invariant near the cusp.** On `Im τ ≥ √3 / 2`, a region containing the
-standard fundamental domain, `j` differs from `q⁻¹`, `q = e^{2πiτ}`, by at most
-`2114567 / 1000`. -/
+/-- *The modular invariant near the cusp.* On $`\operatorname{Im} \tau \ge \sqrt{3} / 2`, a region
+containing the standard fundamental domain, {name}`j` differs from $`q^{-1}`,
+$`q = e^{2\pi i \tau}`, by at most $`2114567 / 1000`. -/
 theorem norm_j_sub_inv_qParam_le {τ : ℍ} (hτ : √3 / 2 ≤ τ.im) :
     ‖j τ - (𝕢 1 (τ : ℂ))⁻¹‖ ≤ 2114567 / 1000 :=
   norm_j_sub_inv_qParam_le_of_norm_qParam_le (norm_qParam_le hτ)
 
-/-- **An explicit bound for the modular invariant.** On `Im τ ≥ √3 / 2`, a region containing the
-standard fundamental domain, `|j(τ)| ≤ e^{2π Im τ} + 2114567 / 1000`. -/
+/-- *An explicit bound for the modular invariant.* On $`\operatorname{Im} \tau \ge \sqrt{3} / 2`, a
+region containing the standard fundamental domain,
+$`|j(\tau)| \le e^{2\pi \operatorname{Im} \tau} + 2114567 / 1000`. -/
 theorem norm_j_le {τ : ℍ} (hτ : √3 / 2 ≤ τ.im) :
     ‖j τ‖ ≤ Real.exp (2 * π * τ.im) + 2114567 / 1000 := by
   have h := norm_j_sub_inv_qParam_le hτ

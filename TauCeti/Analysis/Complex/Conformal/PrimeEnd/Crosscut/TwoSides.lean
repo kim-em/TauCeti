@@ -31,8 +31,8 @@ crosscut that leaves the annulus connected.
 Move to the Riemann sphere through Mathlib's stereographic homeomorphism
 {name}`onePointEquivSphereOfFinrankEq`, here of type
 {lean}`OnePoint ℂ ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1`. There the image $`A` of $`U`
-and the complement $`B` of the closed crosscut are open and path-connected: the complement of an arc in $`S^2` has
-vanishing reduced homology
+and the complement $`B` of the closed crosscut are open and path-connected: the complement of an
+arc in $`S^2` has vanishing reduced homology
 ({name}`TauCeti.isZero_reducedSingularHomologyFunctor_sphere_compl_range_cube`, Hatcher, Proposition
 2B.1(a)). The crosscut meets the complement of $`U` exactly in its two endpoints, so $`A \cup B` is
 the sphere with these two points removed, and $`A \cap B` is the image of

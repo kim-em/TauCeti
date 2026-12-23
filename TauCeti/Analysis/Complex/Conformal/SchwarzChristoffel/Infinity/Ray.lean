@@ -9,37 +9,41 @@ public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Infinity.Div
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.UnboundedEdge
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The infinite rays of a Schwarz--Christoffel boundary
 
-When the total turning exponent is at least `-1`, the two outer boundary edges have infinite
+When the total turning exponent is at least $`-1`, the two outer boundary edges have infinite
 length. Each traces an entire closed ray from its finite endpoint: the right ray points in the
-positive real direction, and the left ray points in direction `-exp (π * (∑ i, e i) * I)`.
-The local exponent sum at the finite endpoint must exceed `-1`, so that the endpoint is attained.
+positive real direction, and the left ray points in direction
+$`-\exp(\pi \cdot (\sum_i e(i)) \cdot I)`. The local exponent sum at the finite endpoint must exceed
+$`-1`, so that the endpoint is attained.
 
 For ordered prevertices, these two rays and the segments between consecutive finite vertices
 give the complete range of the boundary map. This identifies the polygonal chain parametrized
 by that map; it does not assert simplicity, interior injectivity, or equality with the frontier
 of the interior image.
 
-When the total exponent is `-1` or `1`, both rays point to the right, so far enough to the right
+When the total exponent is $`-1` or $`1`, both rays point to the right, so far enough to the right
 the boundary range is a pair of horizontal lines. This describes the boundary of an end with
-parallel outer sides, of opening `0` or `2π`.
+parallel outer sides, of opening $`0` or $`2\pi`.
 
 ## Main results
 
-* `TauCeti.schwarzChristoffelBoundary_image_Ici_eq_ray` and
-  `TauCeti.schwarzChristoffelBoundary_image_Iic_eq_ray` identify the two outer edge images.
-* `TauCeti.range_schwarzChristoffelBoundary_of_neg_one_le_sum` identifies the entire boundary
-  range as the union of the finite sides and the two infinite rays.
-* `TauCeti.exists_mem_range_schwarzChristoffelBoundary_iff_of_sum_eq_neg_one_or_eq_one`
+* {forward}`TauCeti.schwarzChristoffelBoundary_image_Ici_eq_ray` and
+  {forward}`TauCeti.schwarzChristoffelBoundary_image_Iic_eq_ray` identify the two outer edge images.
+* {forward}`TauCeti.range_schwarzChristoffelBoundary_of_neg_one_le_sum` identifies the entire
+  boundary range as the union of the finite sides and the two infinite rays.
+* {forward}`TauCeti.exists_mem_range_schwarzChristoffelBoundary_iff_of_sum_eq_neg_one_or_eq_one`
   describes the boundary range far to the right when both rays point to the right.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -52,10 +56,10 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **The right outer Schwarz--Christoffel edge is an infinite ray.** If the total exponent
-is at least `-1`, all prevertices with nonzero exponent lie at or to the left of `p`, and the
-exponent sum at `p` is greater than `-1`, the boundary map on `Ici p` traces the full positive
-horizontal ray starting at its value at `p`. -/
+/-- *The right outer Schwarz--Christoffel edge is an infinite ray.* If the total exponent is at
+least $`-1`, all prevertices with nonzero exponent lie at or to the left of {lean}`p`, and the
+exponent sum at {lean}`p` is greater than $`-1`, the boundary map on {lean}`Ici p` traces the full
+positive horizontal ray starting at its value at {lean}`p`. -/
 theorem schwarzChristoffelBoundary_image_Ici_eq_ray (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     {p : ℝ} (hp : -1 < ∑ i with a i = p, e i)
     (ha : ∀ i, e i ≠ 0 → a i ≤ p) (hS : -1 ≤ ∑ i, e i) :
@@ -102,10 +106,10 @@ theorem schwarzChristoffelBoundary_image_Ici_eq_ray_prevertex (a e : ι → ℝ)
   rw [schwarzChristoffelBoundary_image_Ici_eq_ray a e z₀ hj ha hS,
     schwarzChristoffelBoundary_apply_prevertex a e z₀ j hj]
 
-/-- **The left outer Schwarz--Christoffel edge is an infinite ray.** If the total exponent
-is at least `-1`, all prevertices with nonzero exponent lie at or to the right of `p`, and the
-exponent sum at `p` is greater than `-1`, the boundary map on `Iic p` traces the full ray from
-its value at `p` in direction `-exp (π * (∑ i, e i) * I)`. -/
+/-- *The left outer Schwarz--Christoffel edge is an infinite ray.* If the total exponent is at least
+$`-1`, all prevertices with nonzero exponent lie at or to the right of {lean}`p`, and the exponent
+sum at {lean}`p` is greater than $`-1`, the boundary map on {lean}`Iic p` traces the full ray from
+its value at {lean}`p` in direction $`-\exp(\pi \cdot (\sum_i e(i)) \cdot I)`. -/
 theorem schwarzChristoffelBoundary_image_Iic_eq_ray (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     {p : ℝ} (hp : -1 < ∑ i with a i = p, e i)
     (ha : ∀ i, e i ≠ 0 → p ≤ a i) (hS : -1 ≤ ∑ i, e i) :
@@ -148,11 +152,11 @@ theorem schwarzChristoffelBoundary_image_Iic_eq_ray_prevertex (a e : ι → ℝ)
   rw [schwarzChristoffelBoundary_image_Iic_eq_ray a e z₀ hj ha hS,
     schwarzChristoffelBoundary_apply_prevertex a e z₀ j hj]
 
-/-- **An unbounded Schwarz--Christoffel boundary is a chain of finite sides and two rays.**
-For ordered prevertices with integrable finite exponent sums and total exponent at least `-1`,
-the complete boundary range consists of the consecutive vertex segments, a horizontal ray
-from the last vertex, and a ray from the first vertex in direction `-exp (π * (∑ i, e i) * I)`.
-The formula does not require the chain to be simple. -/
+/-- *An unbounded Schwarz--Christoffel boundary is a chain of finite sides and two rays.* For
+ordered prevertices with integrable finite exponent sums and total exponent at least $`-1`, the
+complete boundary range consists of the consecutive vertex segments, a horizontal ray from the last
+vertex, and a ray from the first vertex in direction $`-\exp(\pi \cdot (\sum_i e(i)) \cdot I)`. The
+formula does not require the chain to be simple. -/
 theorem range_schwarzChristoffelBoundary_of_neg_one_le_sum {n : ℕ}
     (a e : Fin (n + 1) → ℝ) (z₀ : UpperHalfPlane) (ha : Monotone a)
     (hfinite : ∀ j, -1 < ∑ i with a i = a j, e i) (hS : -1 ≤ ∑ i, e i) :
@@ -176,11 +180,12 @@ theorem range_schwarzChristoffelBoundary_of_neg_one_le_sum {n : ℕ}
   rw [← image_univ, hcover, image_union, image_union, image_iUnion, hleft, hright]
   simp_rw [hbounded]
 
-/-- **Far to the right, a boundary with two rightward outer rays is a pair of lines.** When the
-total exponent is `-1` or `1`, both outer rays point in the positive real direction. If every
-finite prevertex is integrable and all prevertices with nonzero exponent lie between `p` and `q`,
-then sufficiently far to the right the boundary range consists exactly of the points at the
-heights of the boundary values at `q` and `p`. The boundary chain need not be simple. -/
+/-- *Far to the right, a boundary with two rightward outer rays is a pair of lines.* When the total
+exponent is $`-1` or $`1`, both outer rays point in the positive real direction. If every finite
+prevertex is integrable and all prevertices with nonzero exponent lie between {lean}`p` and
+{lean}`q`, then sufficiently far to the right the boundary range consists exactly of the points at
+the heights of the boundary values at {lean}`q` and {lean}`p`. The boundary chain need not be
+simple. -/
 theorem exists_mem_range_schwarzChristoffelBoundary_iff_of_sum_eq_neg_one_or_eq_one
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) (hfinite : ∀ j, -1 < ∑ i with a i = a j, e i)
     {p q : ℝ} (hleft : ∀ i, e i ≠ 0 → p ≤ a i) (hright : ∀ i, e i ≠ 0 → a i ≤ q)

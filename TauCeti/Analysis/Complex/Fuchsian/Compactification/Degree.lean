@@ -9,29 +9,32 @@ public import TauCeti.Analysis.Complex.Fuchsian.Compactification.InteriorDegree
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Cusp.LocalMultiplicity
 public import TauCeti.Analysis.Complex.RiemannSurface.Degree
 import TauCeti.Analysis.Complex.Fuchsian.Compactification.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree of a finite-index map of compactified Fuchsian quotients
 
-For a finite-index inclusion `Δ ≤ Γ` of discrete subgroups of `PSL(2, ℝ)`, every fibre of the
-induced map of compactified quotients has `[Γ : Δ]` points counted with local multiplicity.
-Over an interior point this is
-`Subgroup.sum_localMultiplicity_compactifiedQuotientMap_fiber_ofQuotient`.
-Over an adjoined cusp, the cosets of `Δ` in `Γ` are partitioned by the cusp orbits of `Δ` they
-translate the cusp into; the part belonging to the orbit of `c` has
-`[stabilizer Γ c : stabilizer Δ c]` elements, which is the local multiplicity there, the ratio
-of cusp widths. Consequently the degree of the map, the supremum of its fibre sums, is the index.
-No compactness of the quotients is needed.
+For a finite-index inclusion $`\Delta \le \Gamma` of discrete subgroups of
+$`\operatorname{PSL}(2, \mathbb{R})`, every fibre of the induced map of compactified quotients has
+$`[\Gamma : \Delta]` points counted with local multiplicity. Over an interior point this is
+{name}`Subgroup.sum_localMultiplicity_compactifiedQuotientMap_fiber_ofQuotient`. Over an adjoined
+cusp, the cosets of $`\Delta` in $`\Gamma` are partitioned by the cusp orbits of $`\Delta` they
+translate the cusp into; the part belonging to the orbit of $`c` has
+$`[\operatorname{stabilizer}(\Gamma, c) : \operatorname{stabilizer}(\Delta, c)]` elements, which is
+the local multiplicity there, the ratio of cusp widths. Consequently the degree of the map, the
+supremum of its fibre sums, is the index. No compactness of the quotients is needed.
 
-The computation follows the degree and ramification count for the projection `X(Γ) → X(1)` in
-Diamond and Shurman, *A First Course in Modular Forms*, §3.1.
+The computation follows the degree and ramification count for the projection $`X(\Gamma) \to X(1)`
+in Diamond and Shurman, _A First Course in Modular Forms_, §3.1.
 
 ## Main statements
 
-* `Subgroup.sum_localMultiplicity_compactifiedQuotientMap_fiber_ofCusp`: local multiplicities over
-  an adjoined cusp sum to the index.
-* `Subgroup.fiberMultiplicitySum_compactifiedQuotientMap`: every fibre sum is the index.
-* `Subgroup.degree_compactifiedQuotientMap`: the degree is the index.
+* {forward}`Subgroup.sum_localMultiplicity_compactifiedQuotientMap_fiber_ofCusp`: local
+  multiplicities over an adjoined cusp sum to the index.
+* {forward}`Subgroup.fiberMultiplicitySum_compactifiedQuotientMap`: every fibre sum is the index.
+* {forward}`Subgroup.degree_compactifiedQuotientMap`: the degree is the index.
 -/
 
 public noncomputable section
@@ -124,9 +127,9 @@ theorem fiberMultiplicitySum_compactifiedQuotientMap
   | ofQuotient p => exact sum_localMultiplicity_compactifiedQuotientMap_fiber_ofQuotient h p
   | ofCusp C => exact sum_localMultiplicity_compactifiedQuotientMap_fiber_ofCusp h C
 
-/-- **The degree of a finite-index map of compactified Fuchsian quotients is the index.** For
-`Δ ≤ Γ` discrete of finite index, the map `X(Δ) → X(Γ)` induced by the inclusion has degree
-`[Γ : Δ]`. -/
+/-- *The degree of a finite-index map of compactified Fuchsian quotients is the index.* For
+$`\Delta \le \Gamma` discrete of finite index, the map $`X(\Delta) \to X(\Gamma)` induced by the
+inclusion has degree $`[\Gamma : \Delta]`. -/
 @[simp]
 theorem degree_compactifiedQuotientMap
     [DiscreteTopology Γ] (h : Δ ≤ Γ) [Δ.IsFiniteRelIndex Γ] :

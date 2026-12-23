@@ -7,40 +7,44 @@ module
 
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import TauCeti.Analysis.Complex.Conformal.Reflection.Arc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conformal continuation across an analytic boundary arc
 
-Let `f` be a conformal map of the upper half-plane onto `U` which extends continuously and
+Let $`f` be a conformal map of the upper half-plane onto $`U` which extends continuously and
 injectively to the closed upper half-plane. By Carathéodory's theorem the Riemann map of a Jordan
 domain has this form; see
-`TauCeti.exists_continuousOn_bijOn_upperHalfPlaneSet_of_isJordanCurve_frontier`.
+{name (scope := "TauCeti.Analysis.Complex.Conformal.Jordan.UpperHalfPlane")}`TauCeti.exists_continuousOn_bijOn_upperHalfPlaneSet_of_isJordanCurve_frontier`.
 
-Suppose that near the boundary value `f x` at a real point `x`, the domain `U` is the positive
-side of an analytic arc. Concretely, there is a holomorphic open partial homeomorphism `d` with
-`f x ∈ d.source` and conjugation-invariant target, such that
-`d.source ∩ U = d.source ∩ d ⁻¹' {w | 0 < w.im}`. The arc is then `d.source ∩ d ⁻¹' ℝ`. Under
-these hypotheses `f` continues to a holomorphic injection of a disc about `x`, and the derivative
-of the continuation vanishes nowhere on that disc. In particular, the continuation is conformal at
-the boundary point `x` itself. This is the boundary regularity of conformal maps along analytic
-boundary arcs.
+Suppose that near the boundary value $`f(x)` at a real point $`x`, the domain $`U` is the positive
+side of an analytic arc. Concretely, there is a holomorphic open partial homeomorphism $`d` with
+$`f(x)` in the source $`S` of $`d` and conjugation-invariant target, such that
+$`S \cap U = S \cap d^{-1}(\{w \mid 0 < \operatorname{Im} w\})`. The arc is then
+$`S \cap d^{-1}(\mathbb{R})`.
+Under these hypotheses $`f` continues to a holomorphic injection of a disc about $`x`, and the
+derivative of the continuation vanishes nowhere on that disc. In particular, the continuation is
+conformal at the boundary point $`x` itself. This is the boundary regularity of conformal maps along
+analytic boundary arcs.
 
-The continuation is the charted Schwarz reflection `TauCeti.chartedSchwarzReflection` of `f`. Its
-source chart is the identity on a small disc about `x`, and its target chart is `d`. Near `x`, the
-boundary values of `f` lie on the arc. They lie in the closure of `U` by continuity, and they lie
-outside `U` because `f` is injective up to the real axis.
+The continuation is the charted Schwarz reflection {name}`TauCeti.chartedSchwarzReflection` of $`f`.
+Its source chart is the identity on a small disc about $`x`, and its target chart is $`d`. Near
+$`x`, the boundary values of $`f` lie on the arc. They lie in the closure of $`U` by continuity, and
+they lie outside $`U` because $`f` is injective up to the real axis.
 
 ## Main results
 
-* `TauCeti.exists_differentiableOn_injOn_eqOn_ball_of_analyticArc`: a conformal map of the closed
-  upper half-plane continues across every real point whose boundary value lies on an analytic arc
-  of the frontier. The continuation is holomorphic and injective with nonvanishing derivative, and
-  it intertwines conjugation with the reflection in the arc.
+* {forward}`TauCeti.exists_differentiableOn_injOn_eqOn_ball_of_analyticArc`: a conformal map of the
+  closed upper half-plane continues across every real point whose boundary value lies on an analytic
+  arc of the frontier. The continuation is holomorphic and injective with nonvanishing derivative,
+  and it intertwines conjugation with the reflection in the arc.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapters 4 and 6.
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Springer, 1992, Ch. 3.
+* L. Ahlfors, _Complex Analysis_, Chapters 4 and 6.
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Springer, 1992, Ch. 3.
 -/
 
 public section
@@ -50,8 +54,10 @@ open Complex Metric Set UpperHalfPlane
 namespace TauCeti
 
 /-- Near a real point whose boundary value lies in the chart domain, the boundary values of a
-conformal map of the closed upper half-plane lie on the arc `d ⁻¹' ℝ`. They lie in the closure of
-the positive side by continuity, and outside it because `f` is injective up to the real axis. -/
+conformal map of the closed upper half-plane lie on the arc $`d^{-1}(\mathbb{R})`. They lie in the
+closure of the positive side by continuity, and outside it because {lean}`f` is injective up to the
+real axis.
+-/
 private theorem im_apply_eq_zero_of_analyticArc {f : ℂ → ℂ} {U : Set ℂ}
     (d : OpenPartialHomeomorph ℂ ℂ)
     (hdU : d.source ∩ U = d.source ∩ d ⁻¹' {w : ℂ | 0 < w.im})
@@ -89,17 +95,18 @@ private theorem im_apply_eq_zero_of_analyticArc {f : ℂ → ℂ} {U : Set ℂ}
       (hcont.mem_closure_image hzcl)
   exact le_antisymm (not_lt.mp hnot) hge
 
-/-- **Conformal continuation across an analytic boundary arc.** Let `f` be holomorphic on the
-upper half-plane with image `U`, and continuous and injective on the closed upper half-plane. Let
-`d` be a holomorphic open partial homeomorphism with conjugation-invariant target, such that near
-the arc `d ⁻¹' ℝ` the domain `U` is the positive side `d ⁻¹' {w | 0 < w.im}`. If the boundary value
-`f x` at a real point `x` lies in the chart domain, then `f` continues across `x`: on some disc
-about `x` there is a holomorphic injection `F` that agrees with `f` on the closed upper half of the
-disc, has nonvanishing derivative throughout the disc, and intertwines conjugation with the
-reflection `v ↦ d.symm (conj (d v))` in the arc.
+/-- *Conformal continuation across an analytic boundary arc.* Let {lean}`f` be holomorphic on the
+upper half-plane with image {lean}`U`, and continuous and injective on the closed upper half-plane.
+Let {lean}`d` be a holomorphic open partial homeomorphism with conjugation-invariant target, such
+that near the arc $`d^{-1}(\mathbb{R})` the domain {lean}`U` is the positive side
+{lean}`d ⁻¹' {w | 0 < w.im}`. If the boundary value {lean}`f x` at a real point {lean}`x` lies in
+the chart domain, then {lean}`f` continues across {lean}`x`: on some disc about {lean}`x` there is a
+holomorphic injection $`F` that agrees with {lean}`f` on the closed upper half of the disc, has
+nonvanishing derivative throughout the disc, and intertwines conjugation with the reflection
+$`v \mapsto d^{-1}(\overline{d(v)})` in the arc.
 
-The derivative of `F` does not vanish at the real points of the disc either, although `f` is only
-assumed continuous there. -/
+The derivative of $`F` does not vanish at the real points of the disc either, although {lean}`f` is
+only assumed continuous there. -/
 theorem exists_differentiableOn_injOn_eqOn_ball_of_analyticArc {f : ℂ → ℂ} {U : Set ℂ}
     (d : OpenPartialHomeomorph ℂ ℂ) (hd : DifferentiableOn ℂ d d.source)
     (hd_symm : MapsTo (starRingEnd ℂ) d.target d.target)

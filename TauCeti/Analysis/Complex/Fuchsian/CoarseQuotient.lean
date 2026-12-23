@@ -8,48 +8,53 @@ module
 public import TauCeti.Analysis.Complex.Fuchsian.Elliptic.Basic
 public import TauCeti.Analysis.Complex.Fuchsian.ProperAction
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coarse quotient of a Fuchsian group is a Riemann surface
 
-Let `Γ ≤ PSL(2, ℝ)` act properly discontinuously on the upper half-plane, as every discrete
-subgroup does. This file puts complex charts on the whole orbit space `Γ \ ℍ`, elliptic orbits
-included, and proves that they make it a Riemann surface with a holomorphic orbit projection.
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` act properly discontinuously on the upper
+half-plane, as every discrete subgroup does. This file puts complex charts on the whole orbit space
+$`\Gamma \backslash \mathbb{H}`, elliptic orbits included, and proves that they make it a Riemann
+surface with a holomorphic orbit projection.
 
-The atlas consists of the charts `Subgroup.stabilizerBallQuotientChart` at every point of the
+The atlas consists of the charts {name}`Subgroup.stabilizerBallQuotientChart` at every point of the
 upper half-plane and every admissible radius; the chart at an orbit is the chart at a chosen
-representative with the radius `Subgroup.chartRadius`, which exists because the local orbit space
-of a small enough disc embeds openly into `Γ \ ℍ`. The transition maps between these charts are
-holomorphic (`Subgroup.differentiableOn_stabilizerBallQuotientChart_symm_trans`), so the atlas is
+representative with the radius {forward}`Subgroup.chartRadius`, which exists because the local orbit
+space of a small enough disc embeds openly into $`\Gamma \backslash \mathbb{H}`. The transition maps
+between these charts are holomorphic
+({name}`Subgroup.differentiableOn_stabilizerBallQuotientChart_symm_trans`), so the atlas is
 analytic, and the local formula for a chart along the orbit projection makes the projection
-`ℍ → Γ \ ℍ` holomorphic.
+{forward_lean}`ℍ → Γ \ ℍ` holomorphic.
 
-The chart centred at an orbit of stabilizer order `m` is the cyclic quotient model `u ↦ u ^ m`:
-near a point of the disc about the centre, the chart composed with the orbit projection is the
-`m`-th power of the disc coordinate
-(`Subgroup.exists_stabilizerBallQuotientChart_quotientMk_eventuallyEq`). At a free orbit `m = 1`,
-so the chart centred there is a disc coordinate pushed forward along the orbit projection.
+The chart centred at an orbit of stabilizer order $`m` is the cyclic quotient model
+$`u \mapsto u^m`: near a point of the disc about the centre, the chart composed with the orbit
+projection is the $`m`-th power of the disc coordinate
+({name}`Subgroup.exists_stabilizerBallQuotientChart_quotientMk_eventuallyEq`). At a free orbit
+$`m = 1`, so the chart centred there is a disc coordinate pushed forward along the orbit projection.
 
 ## Main declarations
 
-* `Subgroup.chartRadius`: a positive radius at which the chart at the orbit of `z` exists.
-* `Subgroup.instChartedSpaceOrbitRelQuotient`: the atlas of all charts
-  `Subgroup.stabilizerBallQuotientChart` on `Γ \ ℍ`, with `Subgroup.chartAt_eq`,
-  `Subgroup.mem_atlas_orbitRelQuotient_iff` and `Subgroup.stabilizerBallQuotientChart_mem_atlas`
-  describing it.
-* `Subgroup.instIsManifoldOrbitRelQuotient`: this atlas is analytic, so `Γ \ ℍ` is a Riemann
-  surface. It is Hausdorff and second countable by
-  `t2Space_of_properlyDiscontinuousSMul_of_t2Space` and
-  `Subgroup.instSecondCountableTopologyOrbitRelQuotient`.
-* `Subgroup.mdifferentiable_quotientMk`: the orbit projection is holomorphic.
+* {forward}`Subgroup.chartRadius`: a positive radius at which the chart at the orbit of $`z` exists.
+* {forward}`Subgroup.instChartedSpaceOrbitRelQuotient`: the atlas of all charts
+  {name}`Subgroup.stabilizerBallQuotientChart` on $`\Gamma \backslash \mathbb{H}`, with
+  {forward}`Subgroup.chartAt_eq`, {forward}`Subgroup.mem_atlas_orbitRelQuotient_iff` and
+  {forward}`Subgroup.stabilizerBallQuotientChart_mem_atlas` describing it.
+* {forward}`Subgroup.instIsManifoldOrbitRelQuotient`: this atlas is analytic, so
+  $`\Gamma \backslash \mathbb{H}` is a Riemann surface. It is Hausdorff and second countable by
+  {name}`t2Space_of_properlyDiscontinuousSMul_of_t2Space` and
+  {forward}`Subgroup.instSecondCountableTopologyOrbitRelQuotient`.
+* {forward}`Subgroup.mdifferentiable_quotientMk`: the orbit projection is holomorphic.
 
 ## References
 
-* Hershel Farkas and Irwin Kra, *Riemann Surfaces*, Graduate Texts in Mathematics 71, Springer,
+* Hershel Farkas and Irwin Kra, _Riemann Surfaces_, Graduate Texts in Mathematics 71, Springer,
   second edition, 1992, Chapter I §§4–5.
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Graduate Studies in Mathematics 5,
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Graduate Studies in Mathematics 5,
   American Mathematical Society, 1995, Chapter III §§3–4.
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago
   Press, 1992, §2.4.
 -/
 
@@ -64,14 +69,14 @@ namespace Subgroup
 variable (Γ : Subgroup PSL(2, ℝ)) [ProperlyDiscontinuousSMul Γ ℍ]
 
 /-- For a properly discontinuous action there is a positive radius whose local orbit space embeds
-openly into `Γ \ ℍ`, so the chart at the orbit of `z` exists. -/
+openly into $`\Gamma \backslash \mathbb{H}`, so the chart at the orbit of {lean}`z` exists. -/
 theorem exists_pos_isOpenEmbedding_orbitRelQuotientMap_stabilizerBall (z : ℍ) :
     ∃ ε : ℝ, 0 < ε ∧ IsOpenEmbedding (stabilizerBall Γ z ε).orbitRelQuotientMap :=
   (eventually_mem_nhdsWithin.and
     (eventually_isOpenEmbedding_orbitRelQuotientMap_stabilizerBall Γ z)).exists
 
-/-- A positive radius at which the chart `Subgroup.stabilizerBallQuotientChart` at the orbit of `z`
-exists. -/
+/-- A positive radius at which the chart {name}`Subgroup.stabilizerBallQuotientChart` at the orbit
+of {lean}`z` exists. -/
 def chartRadius (z : ℍ) : ℝ :=
   (exists_pos_isOpenEmbedding_orbitRelQuotientMap_stabilizerBall Γ z).choose
 
@@ -82,9 +87,9 @@ theorem isOpenEmbedding_orbitRelQuotientMap_stabilizerBall_chartRadius (z : ℍ)
     IsOpenEmbedding (stabilizerBall Γ z (chartRadius Γ z)).orbitRelQuotientMap :=
   (exists_pos_isOpenEmbedding_orbitRelQuotientMap_stabilizerBall Γ z).choose_spec.2
 
-/-- **The atlas of `Γ \ ℍ`.** It consists of the charts `Subgroup.stabilizerBallQuotientChart` at
-every point and every admissible radius; the chart at an orbit is the chart at a chosen
-representative with the radius `Subgroup.chartRadius`. -/
+/-- *The atlas of $`\Gamma \backslash \mathbb{H}`.* It consists of the charts
+{name}`Subgroup.stabilizerBallQuotientChart` at every point and every admissible radius; the chart
+at an orbit is the chart at a chosen representative with the radius {name}`Subgroup.chartRadius`. -/
 instance instChartedSpaceOrbitRelQuotient : ChartedSpace ℂ (orbitRel.Quotient Γ ℍ) where
   atlas := {e | ∃ (z : ℍ) (ε : ℝ) (hε : 0 < ε)
     (hopen : IsOpenEmbedding (stabilizerBall Γ z ε).orbitRelQuotientMap),
@@ -103,8 +108,8 @@ theorem chartAt_eq (q : orbitRel.Quotient Γ ℍ) :
       (isOpenEmbedding_orbitRelQuotientMap_stabilizerBall_chartRadius Γ q.out) :=
   (rfl)
 
-/-- A chart of `Γ \ ℍ` belongs to the atlas exactly when it is the chart
-`Subgroup.stabilizerBallQuotientChart` at some point and some admissible radius. -/
+/-- A chart of $`\Gamma \backslash \mathbb{H}` belongs to the atlas exactly when it is the chart
+{name}`Subgroup.stabilizerBallQuotientChart` at some point and some admissible radius. -/
 theorem mem_atlas_orbitRelQuotient_iff (e : OpenPartialHomeomorph (orbitRel.Quotient Γ ℍ) ℂ) :
     e ∈ atlas ℂ (orbitRel.Quotient Γ ℍ) ↔ ∃ (z : ℍ) (ε : ℝ) (hε : 0 < ε)
       (hopen : IsOpenEmbedding (stabilizerBall Γ z ε).orbitRelQuotientMap),
@@ -116,8 +121,8 @@ theorem stabilizerBallQuotientChart_mem_atlas {z : ℍ} {ε : ℝ} (hε : 0 < ε
     stabilizerBallQuotientChart hε hopen ∈ atlas ℂ (orbitRel.Quotient Γ ℍ) :=
   (mem_atlas_orbitRelQuotient_iff Γ _).2 ⟨_, _, _, _, rfl⟩
 
-/-- The coarse orbit quotient `Γ \ ℍ` is second countable, as the orbit space of a second
-countable space under a continuous group action. -/
+/-- The coarse orbit quotient $`\Gamma \backslash \mathbb{H}` is second countable, as the orbit
+space of a second countable space under a continuous group action. -/
 instance instSecondCountableTopologyOrbitRelQuotient :
     SecondCountableTopology (orbitRel.Quotient Γ ℍ) :=
   ContinuousConstSMul.secondCountableTopology
@@ -125,7 +130,7 @@ instance instSecondCountableTopologyOrbitRelQuotient :
 -- The coarse quotient is Hausdorff by Mathlib's instance for properly discontinuous actions.
 example : T2Space (orbitRel.Quotient Γ ℍ) := inferInstance
 
-/-- **The coarse quotient of a Fuchsian group is a Riemann surface**: the transition maps between
+/-- *The coarse quotient of a Fuchsian group is a Riemann surface*: the transition maps between
 the charts of the atlas are holomorphic. -/
 instance instIsManifoldOrbitRelQuotient : IsManifold 𝓘(ℂ) ω (orbitRel.Quotient Γ ℍ) := by
   refine isManifold_of_contDiffOn 𝓘(ℂ) ω _ fun e e' he he' ↦ ?_
@@ -137,7 +142,7 @@ instance instIsManifoldOrbitRelQuotient : IsManifold 𝓘(ℂ) ω (orbitRel.Quot
 
 example : IsManifold 𝓘(ℂ) ∞ (orbitRel.Quotient Γ ℍ) := inferInstance
 
-/-- **The orbit projection is holomorphic.** In the chart at the orbit of `τ` it is a power of a
+/-- *The orbit projection is holomorphic.* In the chart at the orbit of $`\tau` it is a power of a
 disc coordinate. -/
 theorem mdifferentiable_quotientMk :
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (Quotient.mk (orbitRel Γ ℍ)) := fun τ ↦ by
@@ -149,8 +154,8 @@ theorem mdifferentiable_quotientMk :
 variable {Γ}
 
 omit [ProperlyDiscontinuousSMul Γ ℍ] in
-/-- The pullback of a map on the orbit space along the orbit projection is `Γ`-invariant, so it is
-holomorphic at `g • z` as soon as it is holomorphic at `z`. -/
+/-- The pullback of a map on the orbit space along the orbit projection is {lean}`Γ`-invariant, so
+it is holomorphic at $`g \cdot z` as soon as it is holomorphic at {lean}`z`. -/
 theorem mdifferentiableAt_comp_quotientMk_smul {E' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℂ E'] {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℂ E' H'}
     {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M'] {F : orbitRel.Quotient Γ ℍ → M'} {z : ℍ}
@@ -165,7 +170,7 @@ theorem mdifferentiableAt_comp_quotientMk_smul {E' : Type*} [NormedAddCommGroup 
     ((contMDiff_const_smul (I := 𝓘(ℂ)) (n := ∞) g⁻¹).mdifferentiable (by simp) (g • z))
   rwa [inv_smul_smul]
 
-/-- **Holomorphic descent at a free orbit.** A map from the orbit space is holomorphic at the orbit
+/-- *Holomorphic descent at a free orbit.* A map from the orbit space is holomorphic at the orbit
 of a point with trivial stabilizer as soon as its pullback along the orbit projection is
 holomorphic at that point. -/
 theorem mdifferentiableAt_of_comp_quotientMk {E' : Type*} [NormedAddCommGroup E']

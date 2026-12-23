@@ -8,13 +8,15 @@ module
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Boundary
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.LogarithmicEnd.Basic
 
+set_option doc.verso true
+
 /-!
 # The two boundary levels of a logarithmic Schwarz--Christoffel end
 
-Near a real prevertex of total exponent `-1`, the two adjacent boundary sides lie on
+Near a real prevertex of total exponent $`-1`, the two adjacent boundary sides lie on
 distinct parallel lines. Dividing by the prevertex coefficient and translating by the
-constant term of the logarithmic remainder puts the right side at height `0` and the
-left side at height `π`. Both sides extend to negative real infinity in these coordinates.
+constant term of the logarithmic remainder puts the right side at height $`0` and the
+left side at height $`\pi`. Both sides extend to negative real infinity in these coordinates.
 
 The exact separation of the lines is needed to identify the strip between them as the
 local image of the end. The results here concern the boundary; they assume neither global
@@ -22,8 +24,8 @@ univalence nor integrability at other prevertices, and allow coincident preverti
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section
@@ -65,7 +67,7 @@ private theorem boundary_eq_log_add (a e : ι → ℝ) (z₀ : UpperHalfPlane)
   exact (sub_eq_iff_eq_add'.mp (hF z ⟨hzr, hz⟩)).symm
 
 /-- At a logarithmic prevertex, the two adjacent boundary sides have exactly the normalized
-heights `0` and `π`, for a common target translation. The boundary map is continuous on the
+heights $`0` and $`\pi`, for a common target translation. The boundary map is continuous on the
 punctured interval, and its normalized real coordinate tends to negative infinity from either
 side. -/
 theorem exists_boundary_levels_schwarzChristoffel_of_sum_eq_neg_one
@@ -132,9 +134,9 @@ theorem exists_boundary_levels_schwarzChristoffel_of_sum_eq_neg_one
     rw [hN (by simpa [Real.dist_eq] using hxr) (by simpa using hxp)]
     simp [log_re, Complex.norm_real, ← ofReal_sub]
 
-/-- **The boundary of a logarithmic end is a pair of strip edges.** After a translation and
+/-- *The boundary of a logarithmic end is a pair of strip edges.* After a translation and
 division by the nonzero prevertex coefficient, sufficiently far to the left the boundary values
-on a punctured interval about the prevertex are exactly the two lines at heights `0` and `π`.
+on a punctured interval about the prevertex are exactly the two lines at heights $`0` and $`\pi`.
 No conditions on the other exponents or on boundary simplicity are needed. -/
 theorem exists_mem_image_normalized_schwarzChristoffelBoundary_iff_of_sum_eq_neg_one
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) (p : ℝ)

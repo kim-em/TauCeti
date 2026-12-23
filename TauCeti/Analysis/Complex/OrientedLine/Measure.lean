@@ -9,16 +9,20 @@ public import TauCeti.Analysis.Complex.OrientedLine.Basic
 public import TauCeti.MeasureTheory.Group.Circle
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.MeasureTheory.Measure.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The measure `dθ ⊗ dc` on oriented lines
+# The measure $`d\theta \otimes dc` on oriented lines
 
-An oriented line of the plane is a pair `(e, c) ∈ Circle × ℝ` (`TauCeti.orientedLineSet`), and the
-space of oriented lines carries the measure `dθ ⊗ dc`, the product of the arclength measure
-`TauCeti.circleArcLength` with Lebesgue measure. This file proves:
+An oriented line of the plane is a pair $`(e, c) \in \operatorname{Circle} \times \mathbb{R}`
+({name}`TauCeti.orientedLineSet`), and the space of oriented lines carries the measure
+$`d\theta \otimes dc`, the product of the arclength measure {name}`TauCeti.circleArcLength` with
+Lebesgue measure. This file proves:
 
-* `TauCeti.measurePreserving_orientedLineReversal`: reversing the orientation of lines,
-  `(e, c) ↦ (−e, −c)`, preserves `dθ ⊗ dc` on the lines meeting an open set.
+* {forward}`TauCeti.measurePreserving_orientedLineReversal`: reversing the orientation of lines,
+  $`(e, c) \mapsto (-e, -c)`, preserves $`d\theta \otimes dc` on the lines meeting an open set.
 
 ## References
 
@@ -32,9 +36,10 @@ open Set MeasureTheory
 
 namespace TauCeti
 
-/-- **Reversing lines preserves `dθ ⊗ dc`.** For an open set `U ⊆ ℂ`, the reversal
-`(e, c) ↦ (−e, −c)` of the oriented lines meeting `U` (`TauCeti.orientedLineReversal`) preserves
-the restriction of `dθ ⊗ dc` to them. -/
+/-- *Reversing lines preserves $`d\theta \otimes dc`.* For an open set $`U \subseteq \mathbb{C}`,
+the reversal $`(e, c) \mapsto (-e, -c)` of the oriented lines meeting {lean}`U`
+({name}`TauCeti.orientedLineReversal`) preserves the restriction of $`d\theta \otimes dc` to them.
+-/
 theorem measurePreserving_orientedLineReversal {U : Set ℂ} (hU : IsOpen U) :
     MeasurePreserving (orientedLineReversal U)
       ((circleArcLength.prod volume).comap Subtype.val)

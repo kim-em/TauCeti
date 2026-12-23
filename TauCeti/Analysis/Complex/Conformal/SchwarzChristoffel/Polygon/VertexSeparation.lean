@@ -9,14 +9,16 @@ public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Polygon.Boun
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Polygon.Nonconvex.Separation
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 
+set_option doc.verso true
+
 /-!
 # A vertex separation criterion for a Schwarz--Christoffel boundary arc
 
-For a polygon with reentrant corners, ordered prevertices and integrable exponents alone do not
-make its boundary simple. The criterion here checks the bounded arc using only the finite
+For a polygon with reentrant corners, ordered prevertices and integrable exponents alone do not make
+its boundary simple. The criterion here checks the bounded arc using only the finite
 Schwarz--Christoffel vertices. At each nonadjacent pair of sides, the two endpoints of the later
-side must lie strictly on the same side of the earlier side's supporting line. With strictly
-ordered prevertices, turning exponents in `(-1, 1) \ {0}` at the interior vertices make each
+side must lie strictly on the same side of the earlier side's supporting line. With strictly ordered
+prevertices, turning exponents in $`(-1, 1) \setminus \{0\}` at the interior vertices make each
 adjacent pair meet only at its common vertex.
 
 The criterion is sufficient for injectivity between the first and last prevertices. To obtain a
@@ -24,8 +26,8 @@ simple compactified boundary, the two sides incident to infinity must also be ch
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -38,8 +40,8 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- Strict signed heights at the endpoints of every nonadjacent later side, together with
-strictly ordered prevertices and turning exponents in `(-1, 1) \ {0}` at the interior vertices,
+/-- Strict signed heights at the endpoints of every nonadjacent later side, together with strictly
+ordered prevertices and turning exponents in $`(-1, 1) \setminus \{0\}` at the interior vertices,
 make the bounded Schwarz--Christoffel boundary arc injective. Heights are measured after rotating
 each earlier side to the real axis. The condition allows both positive and negative turning
 exponents. -/

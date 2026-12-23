@@ -12,6 +12,8 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.Compactification
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 import TauCeti.Topology.Compactification.OnePoint.Map
 
+set_option doc.verso true
+
 /-!
 # Sphere-valued Schwarz--Christoffel boundary extension
 
@@ -20,19 +22,19 @@ continuously to the closed upper half-plane in the Riemann sphere. This includes
 at infinity, whether its image is finite or infinite. Restricting this extension to the real
 projective line gives a continuous boundary parametrization for data with several ends.
 
-Finite prevertices of total exponent greater than `-1` retain their ordinary boundary values;
-those of exponent `-1` map to infinity. The parameter at infinity has a finite image in the
+Finite prevertices of total exponent greater than $`-1` retain their ordinary boundary values;
+those of exponent $`-1` map to infinity. The parameter at infinity has a finite image in the
 decaying range of the total exponent, and maps to infinity otherwise. No global injectivity or
 boundary simplicity is assumed. In particular, several parameters can map to infinity, so
 continuity does not assert that this parametrization is a Jordan curve.
 
-The construction uses Mathlib's `extendFrom` into `OnePoint ℂ` to assemble the finite-vertex,
-logarithmic-end and infinity limits of the primitive.
+The construction uses Mathlib's {name}`extendFrom` into {lean}`OnePoint ℂ` to assemble the
+finite-vertex, logarithmic-end and infinity limits of the primitive.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section
@@ -48,7 +50,7 @@ variable {ι : Type*} [Fintype ι]
 
 /-- The canonical sphere-valued extension of the Schwarz--Christoffel primitive from the
 upper half-plane. Its values on the compactified closed upper half-plane are genuine limits
-when every finite prevertex has total exponent at least `-1`. -/
+when every finite prevertex has total exponent at least $`-1`. -/
 def schwarzChristoffelSphereExtension (a e : ι → ℝ) (z₀ : UpperHalfPlane) :
     OnePoint ℂ → OnePoint ℂ :=
   extendFrom (((↑) : ℂ → OnePoint ℂ) '' upperHalfPlaneSet)
@@ -232,8 +234,8 @@ theorem tendsto_schwarzChristoffelPrimitive_sphereBoundary (a e : ι → ℝ)
   · simpa only [ite_eq_right (ne_of_gt he),
       schwarzChristoffelSphereBoundary_coe_of_exponent_sum_gt_neg_one a e z₀ p he] using h
 
-/-- **Continuous spherical extension with multiple logarithmic ends.** If every finite
-prevertex has total exponent at least `-1`, the sphere extension is continuous on the
+/-- *Continuous spherical extension with multiple logarithmic ends.* If every finite
+prevertex has total exponent at least $`-1`, the sphere extension is continuous on the
 compactified closed upper half-plane. Neither ordering nor global univalence is required. -/
 theorem continuousOn_schwarzChristoffelSphereExtension (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) (hfinite : ∀ j, -1 ≤ ∑ i with a i = a j, e i) :
@@ -256,7 +258,7 @@ theorem continuousOn_schwarzChristoffelSphereExtension (a e : ι → ℝ)
         forall_sum_filter_eq_of_forall_apply (by norm_num) hfinite z.re
       exact ⟨_, tendsto_schwarzChristoffelPrimitive_sphereBoundary a e z₀ z.re he⟩
 
-/-- **Continuous sphere boundary for several ends.** Integrable finite vertices and any
+/-- *Continuous sphere boundary for several ends.* Integrable finite vertices and any
 number of logarithmic prevertices assemble into a continuous map on the real projective line.
 The total exponent is unrestricted, so its compactifying parameter may have finite or
 infinite image. -/

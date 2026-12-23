@@ -9,27 +9,31 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
 import Mathlib.Analysis.Complex.Harmonic.Analytic
 import TauCeti.Analysis.Complex.HasPrimitives.SimplyConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Harmonic conjugates on simply connected domains
 
-A harmonic function `u` on a simply connected open set `U ⊆ ℂ` is the real part of an analytic
-function on `U`
-(`InnerProductSpace.HarmonicOnNhd.exists_analyticOnNhd_re_eq_of_isSimplyConnected`).
+A harmonic function $`u` on a simply connected open set $`U \subseteq \mathbb{C}` is the real part
+of an analytic function on $`U`
+({forward}`InnerProductSpace.HarmonicOnNhd.exists_analyticOnNhd_re_eq_of_isSimplyConnected`).
 
-The complex partial `∂ₓu - i ∂ᵧu` of `u` is holomorphic on `U`
-(`HarmonicAt.differentiableAt_complex_partial`), so it has a primitive there
-(`DifferentiableOn.isExactOn_of_isSimplyConnected`); the real part of the primitive has the
-gradient of `u`, so the primitive, suitably normalized, is an analytic `F` with `Re F = u`. This
-generalizes Mathlib's `InnerProductSpace.HarmonicOnNhd.exists_analyticOnNhd_ball_re_eq` and
-`InnerProductSpace.HarmonicOnNhd.exists_analyticOnNhd_univ_re_eq` (the same statement on a ball
-and on `ℂ`), and its proof adapts the ball case, replacing the primitive on a ball
-(`DifferentiableOn.isExactOn_ball`) by the primitive on a simply connected domain.
+The complex partial $`\partial_x u - i \partial_y u` of $`u` is holomorphic on $`U`
+({name}`HarmonicAt.differentiableAt_complex_partial`), so it has a primitive there
+({name}`DifferentiableOn.isExactOn_of_isSimplyConnected`); the real part of the primitive has the
+gradient of $`u`, so the primitive, suitably normalized, is an analytic $`F` with
+$`\operatorname{Re} F = u`. This generalizes Mathlib's
+{name}`InnerProductSpace.HarmonicOnNhd.exists_analyticOnNhd_ball_re_eq` and
+{name}`InnerProductSpace.HarmonicOnNhd.exists_analyticOnNhd_univ_re_eq` (the same statement on a
+ball and on $`\mathbb{C}`), and its proof adapts the ball case, replacing the primitive on a ball
+({name}`DifferentiableOn.isExactOn_ball`) by the primitive on a simply connected domain.
 
 ## Main results
 
-* `InnerProductSpace.HarmonicOnNhd.exists_analyticOnNhd_re_eq_of_isSimplyConnected`: a harmonic
-  function on a simply connected open set is the real part of an analytic function there.
+* {forward}`InnerProductSpace.HarmonicOnNhd.exists_analyticOnNhd_re_eq_of_isSimplyConnected`: a
+  harmonic function on a simply connected open set is the real part of an analytic function there.
 -/
 
 public section
@@ -40,10 +44,10 @@ open Complex Set InnerProductSpace
 
 namespace InnerProductSpace.HarmonicOnNhd
 
-/-- **A harmonic function on a simply connected domain is the real part of an analytic function.**
-This generalizes Mathlib's `InnerProductSpace.HarmonicOnNhd.exists_analyticOnNhd_ball_re_eq` and
-`InnerProductSpace.HarmonicOnNhd.exists_analyticOnNhd_univ_re_eq` from a ball and `ℂ` to any
-simply connected open set. -/
+/-- *A harmonic function on a simply connected domain is the real part of an analytic function.*
+This generalizes Mathlib's {name}`InnerProductSpace.HarmonicOnNhd.exists_analyticOnNhd_ball_re_eq`
+and {name}`InnerProductSpace.HarmonicOnNhd.exists_analyticOnNhd_univ_re_eq` from a ball and
+$`\mathbb{C}` to any simply connected open set. -/
 theorem exists_analyticOnNhd_re_eq_of_isSimplyConnected {u : ℂ → ℝ} {U : Set ℂ}
     (hu : HarmonicOnNhd u U) (hU : IsOpen U) (hUc : IsSimplyConnected U) :
     ∃ F : ℂ → ℂ, AnalyticOnNhd ℂ F U ∧ EqOn (fun z ↦ (F z).re) u U := by

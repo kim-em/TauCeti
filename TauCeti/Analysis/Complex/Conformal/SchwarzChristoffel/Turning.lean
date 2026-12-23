@@ -9,42 +9,47 @@ public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.UnboundedEdg
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Convex.Between
 import TauCeti.LinearAlgebra.AffineSpace.Independent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Turning at Schwarz--Christoffel vertices
 
 The direction of a Schwarz--Christoffel boundary edge is
-`exp (schwarzChristoffelEdgeAngle a e p * I)`.  When two consecutive edge intervals meet at a
-prevertex `q`, their angle difference is `-π` times the total exponent at `q`.  Thus an exponent in
-`(-1, 0)` makes the boundary turn strictly through an angle less than `π`. More generally, any
-nonzero exponent in `(-1, 1)` gives a noncollinear corner, including an inward turn.
+$`\exp(\operatorname{schwarzChristoffelEdgeAngle}(a, e, p) \cdot I)`. When two consecutive edge
+intervals meet at a prevertex $`q`, their angle difference is $`-\pi` times the total exponent at
+$`q`. Thus an exponent in $`(-1, 0)` makes the boundary turn strictly through an angle less than
+$`\pi`. More generally, any nonzero exponent in $`(-1, 1)` gives a noncollinear corner, including an
+inward turn.
 
 This file combines that angle calculation with the straight-edge description of
-`SchwarzChristoffel.ClosedEdge`.  The main result says that the boundary values at three
-consecutive prevertices are affinely independent.  In particular, the middle vertex is a genuine
-corner rather than a subdivision point of a straight side.  This is the local nondegeneracy input
-for proving that a Schwarz--Christoffel boundary chain is a simple polygon.
+{module}`TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.ClosedEdge`.  The main result says
+that the boundary values at three consecutive prevertices are affinely independent.  In
+particular, the middle vertex is a genuine corner rather than a subdivision point of a straight
+side.  This is the local nondegeneracy input for proving that a Schwarz--Christoffel boundary
+chain is a simple polygon.
 
 ## Main results
 
-* `TauCeti.schwarzChristoffelEdgeAngle_mem_Ioo_of_adjacent` -- the right-hand edge direction at a
-  convex prevertex lies strictly between the left-hand direction and its half-turn.
-* `TauCeti.affineIndependent_schwarzChristoffelBoundary_of_adjacent` -- three consecutive boundary
-  values around a nonflat convex or reentrant prevertex are affinely independent.
-* `TauCeti.affineIndependent_schwarzChristoffelVertex_of_adjacent` -- the corresponding indexed
-  prevertex statement.
-* `TauCeti.affineIndependent_schwarzChristoffelVertex_of_consecutive_of_ne_zero` -- the
+* {forward}`TauCeti.schwarzChristoffelEdgeAngle_mem_Ioo_of_adjacent` -- the right-hand edge
+  direction at a convex prevertex lies strictly between the left-hand direction and its half-turn.
+* {forward}`TauCeti.affineIndependent_schwarzChristoffelBoundary_of_adjacent` -- three consecutive
+  boundary values around a nonflat convex or reentrant prevertex are affinely independent.
+* {forward}`TauCeti.affineIndependent_schwarzChristoffelVertex_of_adjacent` -- the corresponding
+  indexed prevertex statement.
+* {forward}`TauCeti.affineIndependent_schwarzChristoffelVertex_of_consecutive_of_ne_zero` -- the
   consecutive-index corner statement.
-* `TauCeti.schwarzChristoffelVertex_adjacent_segments_inter_eq` -- adjacent sides meet only at
-  their common vertex.
-* `TauCeti.affineIndependent_schwarzChristoffelBoundary_left_endpoint` and
-  `TauCeti.affineIndependent_schwarzChristoffelBoundary_right_endpoint` -- the first and last
-  finite boundary vertices remain genuine corners where the boundary meets its closing sides.
+* {forward}`TauCeti.schwarzChristoffelVertex_adjacent_segments_inter_eq` -- adjacent sides meet only
+  at their common vertex.
+* {forward}`TauCeti.affineIndependent_schwarzChristoffelBoundary_left_endpoint` and
+  {forward}`TauCeti.affineIndependent_schwarzChristoffelBoundary_right_endpoint` -- the first and
+  last finite boundary vertices remain genuine corners where the boundary meets its closing sides.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -58,8 +63,8 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- At two adjacent prevertices, a middle exponent in `(-1, 0)` makes the boundary edge angle
-increase strictly by less than `π` from the left-hand edge to the right-hand edge.
+/-- At two adjacent prevertices, a middle exponent in $`(-1, 0)` makes the boundary edge angle
+increase strictly by less than $`\pi` from the left-hand edge to the right-hand edge.
 
 The exponent is the sum over every index carried by the right endpoint, so the statement also
 covers coincident prevertices without selecting a distinguished representative. -/
@@ -76,11 +81,11 @@ theorem schwarzChristoffelEdgeAngle_mem_Ioo_of_adjacent (a e : ι → ℝ) {p q 
 /-- Three consecutive Schwarz--Christoffel boundary values around a non-flat prevertex are
 affinely independent.
 
-The hypotheses ask that the open intervals `(p, q)` and `(q, r)` contain no prevertex with
-nonzero exponent, that the endpoint exponent sums at `p` and `r` exceed `-1`, and that the middle
-exponent sum exceeds `-1` with a nonzero sine of its `π` multiple. The three boundary values are
-therefore not collinear, so
-`schwarzChristoffelBoundary a e z₀ q` is a genuine corner of the boundary chain. -/
+The hypotheses ask that the open intervals $`(p, q)` and $`(q, r)` contain no prevertex with nonzero
+exponent, that the endpoint exponent sums at {lean}`p` and {lean}`r` exceed $`-1`, and that the
+middle exponent sum exceeds $`-1` with a nonzero sine of its $`\pi` multiple. The three boundary
+values are therefore not collinear, so {lean}`schwarzChristoffelBoundary a e z₀ q` is a genuine
+corner of the boundary chain. -/
 theorem affineIndependent_schwarzChristoffelBoundary_of_adjacent (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) {p q r : ℝ} (hpq : p < q) (hqr : q < r)
     (hpqFree : ∀ i, e i ≠ 0 → a i ∉ Ioo p q)
@@ -135,7 +140,7 @@ theorem affineIndependent_schwarzChristoffelBoundary_of_adjacent (a e : ι → �
   simp [Complex.real_smul, ← hpqEq, ← hqrEq, B]
 
 /-- Three indexed Schwarz--Christoffel vertices at consecutive ordered prevertices are affinely
-independent when the total exponent at the middle prevertex exceeds `-1` and its `π` multiple
+independent when the total exponent at the middle prevertex exceeds $`-1` and its $`\pi` multiple
 has nonzero sine. -/
 theorem affineIndependent_schwarzChristoffelVertex_of_adjacent (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) (j k l : ι) (hjk : a j < a k) (hkl : a k < a l)
@@ -208,11 +213,12 @@ theorem schwarzChristoffelVertex_adjacent_segments_inter_eq
 
 /-! ### Corners beside the vertex at infinity -/
 
-/-- The first finite Schwarz--Christoffel boundary vertex is a genuine corner.  The left-hand
-unbounded edge joins the vertex at infinity to `B p`, while the next finite edge joins `B p` to
-`B q`; if the total exponent at `p` lies in `(-1, 0)`, these three points are affinely independent.
+/-- The first finite Schwarz--Christoffel boundary vertex is a genuine corner. The left-hand
+unbounded edge joins the vertex at infinity to $`B(p)`, while the next finite edge joins $`B(p)` to
+$`B(q)`; if the total exponent at {lean}`p` lies in $`(-1, 0)`, these three points are affinely
+independent.
 
-The hypothesis `ha` says that `p` is the leftmost prevertex with nonzero exponent. -/
+The hypothesis {lean}`ha` says that {lean}`p` is the leftmost prevertex with nonzero exponent. -/
 theorem affineIndependent_schwarzChristoffelBoundary_left_endpoint (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) {p q : ℝ} (hpq : p < q)
     (ha : ∀ i, e i ≠ 0 → p ≤ a i)
@@ -260,12 +266,12 @@ theorem affineIndependent_schwarzChristoffelBoundary_left_endpoint (a e : ι →
     affineIndependent_of_affineIndependent_collinear_ne haff.reverse_of_three hcol hpV
   exact hout.reverse_of_three
 
-/-- The last finite Schwarz--Christoffel boundary vertex is a genuine corner.  The preceding
-finite edge joins `B q` to `B p`, while the right-hand unbounded edge joins `B p` to the vertex at
-infinity; if the total exponent at `p` lies in `(-1, 0)`, these three points are affinely
+/-- The last finite Schwarz--Christoffel boundary vertex is a genuine corner. The preceding finite
+edge joins $`B(q)` to $`B(p)`, while the right-hand unbounded edge joins $`B(p)` to the vertex at
+infinity; if the total exponent at {lean}`p` lies in $`(-1, 0)`, these three points are affinely
 independent.
 
-The hypothesis `ha` says that `p` is the rightmost prevertex with nonzero exponent. -/
+The hypothesis {lean}`ha` says that {lean}`p` is the rightmost prevertex with nonzero exponent. -/
 theorem affineIndependent_schwarzChristoffelBoundary_right_endpoint (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) {q p : ℝ} (hqp : q < p)
     (ha : ∀ i, e i ≠ 0 → a i ≤ p)

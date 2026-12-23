@@ -14,17 +14,19 @@ import TauCeti.Analysis.InnerProductSpace.Harmonic.MeanValue.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 import TauCeti.MeasureTheory.Measure.OpenPos
 
+set_option doc.verso true
+
 /-!
 # Local integral and L² bounds for holomorphic functions
 
-Holomorphic functions with values in a complete complex normed space satisfy the mean-value
-norm bound and a local evaluation estimate in terms of their class in `L²(μ)`, for any measure `μ`
-that dominates Lebesgue measure near the point up to a finite factor; for instance Lebesgue
-measure restricted to the open domain, which need not have finite measure.
+Holomorphic functions with values in a complete complex normed space satisfy the mean-value norm
+bound and a local evaluation estimate in terms of their class in $`L^2(\mu)`, for any measure $`\mu`
+that dominates Lebesgue measure near the point up to a finite factor; for instance Lebesgue measure
+restricted to the open domain, which need not have finite measure.
 
 ## References
 
-* J. B. Conway, *Functions of One Complex Variable II*, Chapter I.
+* J. B. Conway, _Functions of One Complex Variable II_, Chapter I.
 -/
 
 public noncomputable section
@@ -54,9 +56,9 @@ theorem norm_le_ball_integral {f : ℂ → F} (hf : DifferentiableOn ℂ f U)
       mul_le_mul_of_nonneg_left (norm_integral_le_integral_norm _) (inv_nonneg.2 hpos.le)
     _ = _ := by rw [Measure.addHaar_real_ball_center]
 
-/-- Local evaluation of a holomorphic representative is controlled by the `L²(μ)` norm of its
-class, with an explicit constant depending on the radius and on `c`, whenever Lebesgue measure on
-the ball is at most `c • μ`. -/
+/-- Local evaluation of a holomorphic representative is controlled by the $`L^2(\mu)` norm of its
+class, with an explicit constant depending on the radius and on {lean}`c`, whenever Lebesgue measure
+on the ball is at most $`c \cdot \mu`. -/
 theorem norm_le_Lp_norm {μ : Measure ℂ} {u : Lp F 2 μ} {f : ℂ → F} (hf : DifferentiableOn ℂ f U)
     (hu : u =ᵐ[μ] f) {x : ℂ} {r : ℝ} (hr : 0 < r) (hball : closedBall x r ⊆ U) {c : ℝ≥0∞}
     (hc : c ≠ ∞) (hle : volume.restrict (ball x r) ≤ c • μ) :
@@ -93,10 +95,11 @@ theorem norm_le_Lp_norm {μ : Measure ℂ} {u : Lp F 2 μ} {f : ℂ → F} (hf :
         mul_le_mul_of_nonneg_left hone (by positivity)
     _ = _ := by ring
 
-/-- **Uniform local evaluation on compact sets.** If Lebesgue measure on each compact subset of
-`U` is at most a finite multiple of `μ`, the values on a compact subset `K` of `U` of holomorphic
-representatives of classes `u ∈ L²(μ)` are bounded by a constant, depending only on `K`, `U` and
-`μ` (not on `u` or the representative), times `‖u‖`. -/
+/-- *Uniform local evaluation on compact sets.* If Lebesgue measure on each compact subset of
+{lean}`U` is at most a finite multiple of {lean}`μ`, the values on a compact subset {lean}`K` of
+{lean}`U` of holomorphic representatives of classes $`u \in L^2(\mu)` are bounded by a constant,
+depending only on {lean}`K`, {lean}`U` and {lean}`μ` (not on $`u` or the representative), times
+$`\|u\|`. -/
 theorem exists_norm_le_mul_Lp_norm {μ : Measure ℂ}
     (hμ : ∀ K, IsCompact K → K ⊆ U → ∃ c ≠ ∞, volume.restrict K ≤ c • μ)
     {K : Set ℂ} (hK : IsCompact K) (hKU : K ⊆ U) :

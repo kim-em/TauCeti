@@ -8,19 +8,21 @@ module
 public import TauCeti.Analysis.Analytic.Inverse
 public import TauCeti.Analysis.Complex.BranchLogRoot
 
+set_option doc.verso true
+
 /-!
 # Local power coordinates for a holomorphic germ
 
-A holomorphic function whose difference from its value at a point has finite positive order `m`
-is, after subtracting that value, the `m`th power of a biholomorphic coordinate centered at
+A holomorphic function whose difference from its value at a point has finite positive order $`m`
+is, after subtracting that value, the $`m`th power of a biholomorphic coordinate centered at
 the point. The coordinate and its inverse are analytic on their domains, and the power identity
 holds throughout the coordinate domain, which can be chosen inside any prescribed neighbourhood.
 This is the planar local model for ramification of holomorphic maps between Riemann surfaces.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, §2, the local normal form theorem.
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Chapter II, §4.
+* Otto Forster, _Lectures on Riemann Surfaces_, §2, the local normal form theorem.
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Chapter II, §4.
 -/
 
 public noncomputable section

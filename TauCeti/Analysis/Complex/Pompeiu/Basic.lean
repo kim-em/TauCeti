@@ -21,90 +21,104 @@ import TauCeti.LinearAlgebra.Complex.Module
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Analysis.Convolution.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy–Pompeiu formula
 
-The Cauchy kernel `1 / (π z)` is a fundamental solution of the Cauchy–Riemann operator
-`\bar∂ = (∂ₓ + i ∂ᵧ) / 2` on `ℂ`. Writing the operator as `D u = ∂ₓ u + i ∂ᵧ u = 2 \bar∂ u`, that is
-`fun z ↦ fderiv ℝ u z 1 + I • fderiv ℝ u z I`, this file proves both halves of that statement for
-compactly supported `C¹` maps `u : ℂ → F` into a complex Banach space.
+The Cauchy kernel $`1 / (\pi z)` is a fundamental solution of the Cauchy–Riemann operator
+$`\bar\partial = (\partial_x + i \partial_y) / 2` on $`\mathbb{C}`. Writing the operator as
+$`D u = \partial_x u + i \partial_y u = 2 \bar\partial u`, that is
+$`z \mapsto \operatorname{fderiv}_{\mathbb{R}}(u)(z)(1) + I \cdot \operatorname{fderiv}_{\mathbb{R}}(u)(z)(I)`,
+this file proves both halves of that statement for compactly supported $`C^1` maps
+$`u : \mathbb{C} \to F` into a complex Banach space.
 
-* The **Cauchy–Pompeiu formula**: every such `u` is the Cauchy transform of `D u`,
-  `u w = (2π)⁻¹ ∫ (w - z)⁻¹ • D u z`, the integral being over the whole plane. This is the
-  Cauchy–Pompeiu formula on a disc containing the support of `u`, whose boundary term (the
-  Cauchy integral of `u` over the boundary circle) vanishes.
-* The Cauchy transform `w ↦ (2π)⁻¹ ∫ (w - z)⁻¹ • f z` of a compactly supported `C¹` map `f` is
-  differentiable, its derivative is the Cauchy transform of the derivative of `f`, and
-  `D` of it is `f`. With the conjugate Wirtinger derivative, `\bar∂_w ∫ (w - z)⁻¹ • f z = π f w`,
-  so the transform is complex differentiable at every point where `f` vanishes, and holomorphic
-  off the support of `f`.
+* The *Cauchy–Pompeiu formula*: every such $`u` is the Cauchy transform of $`D u`,
+  $`u(w) = (2\pi)^{-1} \int (w - z)^{-1} \cdot D u(z)`, the integral being over the whole plane.
+  This is the Cauchy–Pompeiu formula on a disc containing the support of $`u`, whose boundary term
+  (the Cauchy integral of $`u` over the boundary circle) vanishes.
+* The Cauchy transform $`w \mapsto (2\pi)^{-1} \int (w - z)^{-1} \cdot f(z)` of a compactly
+  supported $`C^1` map $`f` is differentiable, its derivative is the Cauchy transform of the
+  derivative of $`f`, and $`D` of it is $`f`. With the conjugate Wirtinger derivative,
+  $`\bar\partial_w \int (w - z)^{-1} \cdot f(z) = \pi f(w)`, so the transform is complex
+  differentiable at every point where $`f` vanishes, and holomorphic off the support of $`f`.
 
-So the Cauchy transform inverts `D = 2 \bar∂` on both sides on compactly supported `C¹` maps. This
-representation is the starting point of the elliptic estimates for the Cauchy–Riemann operator:
-differentiating it expresses `∂ u` through `\bar∂ u` by the Beurling transform, a singular integral
-operator, and the Calderón–Zygmund inequality `‖∇u‖_{Lᵖ} ≤ C ‖\bar∂ u‖_{Lᵖ}` for compactly supported
-`u` is the `Lᵖ` boundedness of that operator.
+So the Cauchy transform inverts $`D = 2 \bar\partial` on both sides on compactly supported $`C^1`
+maps. This representation is the starting point of the elliptic estimates for the Cauchy–Riemann
+operator: differentiating it expresses $`\partial u` through $`\bar\partial u` by the Beurling
+transform, a singular integral operator, and the Calderón–Zygmund inequality
+$`\|\nabla u\|_{L^p} \le C \|\bar\partial u\|_{L^p}` for compactly supported $`u` is the $`L^p`
+boundedness of that operator.
 
-The proof of the formula passes to polar coordinates `z = w + r e^{iθ}` about `w`. There the
-integrand `(z - w)⁻¹ • D u z dz` becomes `∂ᵣ v + i r⁻¹ ∂_θ v` for `v (r, θ) = u (w + r e^{iθ})`.
-The angular term integrates to zero over each circle, and the radial term integrates to `-u w`
-along each ray.
+The proof of the formula passes to polar coordinates $`z = w + r e^{i\theta}` about $`w`. There the
+integrand $`(z - w)^{-1} \cdot D u z dz` becomes $`\partial_r v + i r^{-1} \partial_\theta v` for
+$`v(r, \theta) = u(w + r e^{i\theta})`. The angular term integrates to zero over each circle, and
+the radial term integrates to $`-u(w)` along each ray.
 
-The normalized `TauCeti.cauchyTransform f w = π⁻¹ ∫ z, (w - z)⁻¹ • f z` inverts
-`bar∂` itself. Its basic integral and convolution formulas, almost-everywhere congruence, and
-compact-support left and right inverse identities are available in this module. For merely
-integrable `f` it is holomorphic off the closed support `tsupport f`, with complex derivative
-`-π⁻¹ ∫ ((w - z)²)⁻¹ • f z`.
+The normalized $`\operatorname{cauchyTransform}(f)(w) = \pi^{-1} \int (w - z)^{-1} \cdot f(z)\, dz`
+inverts $`\bar\partial` itself. Its basic integral and convolution formulas, almost-everywhere
+congruence, and compact-support left and right inverse identities are available in this module. For
+merely integrable $`f` it is holomorphic off the closed support $`\operatorname{tsupport}(f)`, with
+complex derivative $`-\pi^{-1} \int ((w - z)^2)^{-1} \cdot f(z)\, dz`.
 
 ## Main results
 
-* `TauCeti.cauchyTransform` and `TauCeti.cauchyTransform_apply`: the normalized integral.
-* `TauCeti.hasDerivAt_cauchyTransform_of_notMem_tsupport`,
-  `TauCeti.differentiableOn_cauchyTransform_compl_tsupport` and
-  `TauCeti.wirtingerDeriv_cauchyTransform_apply_one_of_notMem_tsupport`: the Cauchy transform of
-  integrable data is holomorphic off its closed support.
-* `HasCompactSupport.conjWirtingerDeriv_cauchyTransform` and
-  `HasCompactSupport.cauchyTransform_conjWirtingerDeriv`: normalized right and left inverses.
-* `HasCompactSupport.cauchyTransform_conjWirtingerDeriv_smul`: the Cauchy–Pompeiu formula with a
-  cutoff, recovering `χ • f` from `\bar∂χ • f` for `f` holomorphic near the support of `χ`.
-* `TauCeti.two_pi_inv_smul_integral_sub_inv_smul_fderiv_apply_one_add_I_smul_apply_I_eq`: the
-  Cauchy–Pompeiu normalisation `(2π)⁻¹` with `D` is the normalisation `π⁻¹` with `\bar∂`.
-* `TauCeti.pi_inv_smul_integral_swap_sub_inv_smul_eq_neg_cauchyTransform` and
-  `HasCompactSupport.conjWirtingerDeriv_pi_inv_smul_integral_swap_sub_inv_smul`: the transposed
-  kernel `(z - w)⁻¹` gives the negative transform, so `\bar∂` of it is `-f`.
-* `HasCompactSupport.two_pi_inv_smul_integral_sub_inv_smul_fderiv_apply_one_add_I_smul_apply_I`:
+* {forward}`TauCeti.cauchyTransform` and {forward}`TauCeti.cauchyTransform_apply`: the normalized
+  integral.
+* {forward}`TauCeti.hasDerivAt_cauchyTransform_of_notMem_tsupport`,
+  {forward}`TauCeti.differentiableOn_cauchyTransform_compl_tsupport` and
+  {forward}`TauCeti.wirtingerDeriv_cauchyTransform_apply_one_of_notMem_tsupport`: the Cauchy
+  transform of integrable data is holomorphic off its closed support.
+* {forward}`HasCompactSupport.conjWirtingerDeriv_cauchyTransform` and
+  {forward}`HasCompactSupport.cauchyTransform_conjWirtingerDeriv`: normalized right and left
+  inverses.
+* {forward}`HasCompactSupport.cauchyTransform_conjWirtingerDeriv_smul`: the Cauchy–Pompeiu formula
+  with a cutoff, recovering $`\chi \cdot f` from $`\bar\partial\chi \cdot f` for $`f` holomorphic
+  near the support of $`\chi`.
+* {forward}`TauCeti.two_pi_inv_smul_integral_sub_inv_smul_fderiv_apply_one_add_I_smul_apply_I_eq`:
+  the Cauchy–Pompeiu normalisation $`(2\pi)^{-1}` with $`D` is the normalisation $`\pi^{-1}` with
+  $`\bar\partial`.
+* {forward}`TauCeti.pi_inv_smul_integral_swap_sub_inv_smul_eq_neg_cauchyTransform` and
+  {forward}`HasCompactSupport.conjWirtingerDeriv_pi_inv_smul_integral_swap_sub_inv_smul`: the
+  transposed kernel $`(z - w)^{-1}` gives the negative transform, so $`\bar\partial` of it is $`-f`.
+* {forward}`HasCompactSupport.two_pi_inv_smul_integral_sub_inv_smul_fderiv_apply_one_add_I_smul_apply_I`:
   the Cauchy–Pompeiu formula.
-* `HasCompactSupport.hasFDerivAt_integral_sub_inv_smul`: the Cauchy transform of a compactly
-  supported `C¹` map is differentiable, with derivative the transform of the derivative.
-* `HasCompactSupport.fderiv_cauchyTransform` and `HasCompactSupport.fderiv_cauchyTransform_apply`:
-  the same commutation `D (T f) = T (D f)` for the normalized transform, also in directional form.
-* `TauCeti.cauchyTransform_add` and `TauCeti.cauchyTransform_smul`: the normalized transform is
-  additive on continuous compactly supported data and commutes with scalar multiplication.
-* `ContinuousLinearEquiv.cauchyTransform_comp_comm`: it commutes with complex-linear equivalences
-  of the codomain, for arbitrary data.
-* `HasCompactSupport.fderiv_apply_one_add_I_smul_apply_I_two_pi_inv_smul_integral_sub_inv_smul`:
-  `D = 2 \bar∂` of the Cauchy transform of a compactly supported `C¹` map `f` is `f`.
-* `HasCompactSupport.conjWirtingerDeriv_integral_sub_inv_smul_apply_one`:
-  `\bar∂ (∫ (w - z)⁻¹ • f z) = π f`.
-* `HasCompactSupport.differentiableAt_integral_sub_inv_smul_of_eq_zero`: holomorphy where `f`
-  vanishes.
-* `HasCompactSupport.contDiff_cauchyTransform` and
-  `HasCompactSupport.tendsto_cauchyTransform_cobounded`: the normalized transform of compactly
-  supported smooth data is smooth, and that of compactly supported integrable data tends to `0`
-  at infinity.
-* `TauCeti.eq_pi_inv_smul_setIntegral_of_differentiableOn`: cutoff Cauchy–Pompeiu representation of
-  a holomorphic function on `V` as a set integral over `tsupport α \ V`.
-* `TauCeti.integrableOn_sub_inv_smul_conjWirtingerDeriv`: area integrability of
-  `z ↦ (z - ξ)⁻¹ • \bar∂ f(z)` on bounded sets `Δ` with `closure Δ ⊆ Ω` for real `C¹` `f` on `Ω`.
+* {forward}`HasCompactSupport.hasFDerivAt_integral_sub_inv_smul`: the Cauchy transform of a
+  compactly supported $`C^1` map is differentiable, with derivative the transform of the derivative.
+* {forward}`HasCompactSupport.fderiv_cauchyTransform` and
+  {forward}`HasCompactSupport.fderiv_cauchyTransform_apply`: the same commutation
+  $`D(T f) = T(D f)` for the normalized transform, also in directional form.
+* {forward}`TauCeti.cauchyTransform_add` and {forward}`TauCeti.cauchyTransform_smul`: the normalized
+  transform is additive on continuous compactly supported data and commutes with scalar
+  multiplication.
+* {forward}`ContinuousLinearEquiv.cauchyTransform_comp_comm`: it commutes with complex-linear
+  equivalences of the codomain, for arbitrary data.
+* {forward}`HasCompactSupport.fderiv_apply_one_add_I_smul_apply_I_two_pi_inv_smul_integral_sub_inv_smul`:
+  $`D = 2 \bar\partial` of the Cauchy transform of a compactly supported $`C^1` map $`f` is $`f`.
+* {forward}`HasCompactSupport.conjWirtingerDeriv_integral_sub_inv_smul_apply_one`:
+  $`\bar\partial \left(\int (w - z)^{-1} \cdot f(z)\right) = \pi f`.
+* {forward}`HasCompactSupport.differentiableAt_integral_sub_inv_smul_of_eq_zero`: holomorphy where
+  $`f` vanishes.
+* {forward}`HasCompactSupport.contDiff_cauchyTransform` and
+  {forward}`HasCompactSupport.tendsto_cauchyTransform_cobounded`: the normalized transform of
+  compactly supported smooth data is smooth, and that of compactly supported integrable data tends
+  to $`0` at infinity.
+* {forward}`TauCeti.eq_pi_inv_smul_setIntegral_of_differentiableOn`: cutoff Cauchy–Pompeiu
+  representation of a holomorphic function on $`V` as a set integral over
+  $`\operatorname{tsupport}(\alpha) \setminus V`.
+* {forward}`TauCeti.integrableOn_sub_inv_smul_conjWirtingerDeriv`: area integrability of
+  $`z \mapsto (z - \xi)^{-1} \cdot \bar\partial f(z)` on bounded sets $`\Delta` with
+  $`\operatorname{closure}(\Delta) \subseteq \Omega` for real $`C^1` $`f` on $`\Omega`.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed.,
   North-Holland, 1990, Theorem 1.2.1 and Theorem 1.2.2.
-* A. Rainer, *Advanced Complex Analysis*, Theorem 10.3.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix B.2 (the Calderón–Zygmund inequality).
+* A. Rainer, _Advanced Complex Analysis_, Theorem 10.3.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix B.2 (the Calderón–Zygmund inequality).
 -/
 
 public section
@@ -116,8 +130,8 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- The planar Cauchy transform with the normalization inverting `bar∂`, using the kernel
-`(w - z)⁻¹`. For rough compactly supported `Lᵖ` data the integral exists almost everywhere. -/
+/-- The planar Cauchy transform with the normalization inverting $`\bar\partial`, using the kernel
+$`(w - z)^{-1}`. For rough compactly supported $`L^p` data the integral exists almost everywhere. -/
 noncomputable def cauchyTransform (f : ℂ → F) (w : ℂ) : F :=
   (Real.pi : ℂ)⁻¹ • ∫ z, (w - z)⁻¹ • f z
 
@@ -125,12 +139,12 @@ noncomputable def cauchyTransform (f : ℂ → F) (w : ℂ) : F :=
 theorem cauchyTransform_apply (f : ℂ → F) (w : ℂ) :
     cauchyTransform f w = (Real.pi : ℂ)⁻¹ • ∫ z, (w - z)⁻¹ • f z := (rfl)
 
-/-- The norm of the Cauchy-transform normalization `π⁻¹ • x`. -/
+/-- The norm of the Cauchy-transform normalization $`\pi^{-1} \cdot x`. -/
 theorem norm_pi_inv_smul (x : F) : ‖(Real.pi : ℂ)⁻¹ • x‖ = π⁻¹ * ‖x‖ := by
   rw [norm_smul, norm_inv, norm_real, Real.norm_of_nonneg Real.pi_pos.le]
 
 /-- In convolution coordinates the Cauchy transform uses the reciprocal kernel with the same
-positive sign. The variable substitution gives `ξ⁻¹ • f (w - ξ)`. -/
+positive sign. The variable substitution gives $`\xi^{-1} \cdot f (w - \xi)`. -/
 theorem cauchyTransform_eq_convolution (f : ℂ → F) :
     cauchyTransform f = fun w ↦ (Real.pi : ℂ)⁻¹ •
       ((fun z : ℂ ↦ z⁻¹) ⋆[ContinuousLinearMap.lsmul ℝ ℂ] f) w := by
@@ -180,8 +194,9 @@ theorem cauchyTransform_eq_integral_closedBall {f : ℂ → F} {c : ℂ} {r : �
   intro z hz
   rw [notMem_support.mp (fun h ↦ hz (hf h)), smul_zero]
 
-/-- **Decay of the Cauchy transform.** If `f` is integrable and supported in the disc of radius
-`r` about the origin, then `‖w‖ ‖T f w‖ ≤ 2 π⁻¹ ‖f‖_{L¹}` for `‖w‖ ≥ 2 r`. -/
+/-- *Decay of the Cauchy transform.* If {lean}`f` is integrable and supported in the disc of radius
+{lean}`r` about the origin, then $`\|w\| \|T f w\| \le 2 \pi^{-1} \|f\|_{L^1}` for $`\|w\| \ge 2 r`.
+-/
 theorem norm_mul_norm_cauchyTransform_le {f : ℂ → F} {r : ℝ}
     (hf : support f ⊆ closedBall 0 r) (hfi : Integrable f) {w : ℂ} (hw : 2 * r ≤ ‖w‖) :
     ‖w‖ * ‖cauchyTransform f w‖ ≤ 2 * π⁻¹ * ∫ z, ‖f z‖ := by
@@ -222,8 +237,8 @@ theorem cauchyTransform_zero : cauchyTransform (0 : ℂ → F) = 0 := by
   ext w
   simp only [cauchyTransform_apply, Pi.zero_apply, smul_zero, integral_zero]
 
-/-- **Holomorphy off the support.** At every point outside the closed support of integrable data,
-the Cauchy transform has complex derivative `-π⁻¹ ∫ ((w - z)²)⁻¹ • f z`. -/
+/-- *Holomorphy off the support.* At every point outside the closed support of integrable data,
+the Cauchy transform has complex derivative $`-\pi^{-1} \int ((w - z)^2)^{-1} \cdot f(z)\, dz`. -/
 theorem hasDerivAt_cauchyTransform_of_notMem_tsupport {f : ℂ → F} {w : ℂ} (hf : Integrable f)
     (hw : w ∉ tsupport f) :
     HasDerivAt (cauchyTransform f) (-((Real.pi : ℂ)⁻¹ • ∫ z, ((w - z) ^ 2)⁻¹ • f z)) w := by
@@ -302,9 +317,10 @@ theorem _root_.ContinuousLinearEquiv.cauchyTransform_comp_comm {G : Type*} [Norm
     cauchyTransform (fun z ↦ A (f z)) w = A (cauchyTransform f w) := by
   simp only [cauchyTransform_apply, ← map_smul, A.integral_comp_comm]
 
-/-- **The two normalisations agree.** The Cauchy–Pompeiu integral `(2π)⁻¹ ∫ (w - z)⁻¹ • D u z`,
-with `D = 2 \bar∂`, is the normalised Cauchy transform `π⁻¹ ∫ (w - z)⁻¹ • \bar∂ u z` of `\bar∂ u`.
-No hypothesis on `u` is needed: the identity holds for the integrals themselves. -/
+/-- *The two normalisations agree.* The Cauchy–Pompeiu integral
+$`(2\pi)^{-1} \int (w - z)^{-1} \cdot D u(z)`, with $`D = 2 \bar\partial`, is the normalised Cauchy
+transform $`\pi^{-1} \int (w - z)^{-1} \cdot \bar\partial u(z)` of $`\bar\partial u`. No hypothesis
+on {lean}`u` is needed: the identity holds for the integrals themselves. -/
 theorem two_pi_inv_smul_integral_sub_inv_smul_fderiv_apply_one_add_I_smul_apply_I_eq
     (u : ℂ → F) (w : ℂ) :
     (2 * Real.pi : ℂ)⁻¹ • ∫ z, (w - z)⁻¹ • (fderiv ℝ u z 1 + I • fderiv ℝ u z I) =
@@ -314,7 +330,7 @@ theorem two_pi_inv_smul_integral_sub_inv_smul_fderiv_apply_one_add_I_smul_apply_
   congr 1
   field_simp
 
-/-- The transposed kernel `(z - w)⁻¹` gives the negative of the Cauchy transform. -/
+/-- The transposed kernel $`(z - w)^{-1}` gives the negative of the Cauchy transform. -/
 theorem pi_inv_smul_integral_swap_sub_inv_smul_eq_neg_cauchyTransform (f : ℂ → F) (w : ℂ) :
     (Real.pi : ℂ)⁻¹ • ∫ z, (z - w)⁻¹ • f z = -cauchyTransform f w := by
   simp_rw [← neg_sub w, inv_neg, neg_smul]
@@ -322,7 +338,7 @@ theorem pi_inv_smul_integral_swap_sub_inv_smul_eq_neg_cauchyTransform (f : ℂ �
 
 section Polar
 
-/-- The unit vector `e^{iθ}`, written as in `Complex.polarCoord_symm_apply`. -/
+/-- The unit vector $`e^{i\theta}`, written as in {name}`Complex.polarCoord_symm_apply`. -/
 private noncomputable abbrev expI (θ : ℝ) : ℂ := Real.cos θ + Real.sin θ * I
 
 private lemma norm_expI (θ : ℝ) : ‖expI θ‖ = 1 := by
@@ -333,9 +349,11 @@ private lemma hasDerivAt_expI (θ : ℝ) : HasDerivAt expI (I * expI θ) θ := b
   simp only [id_eq, ofReal_one, one_mul, Complex.exp_mul_I, ← ofReal_cos, ← ofReal_sin] at h
   exact h.congr_deriv (mul_comm _ _)
 
-/-- In polar coordinates `(r, θ)` about `w`, the integrand `r • (r e^{iθ})⁻¹ • (L 1 + I • L I)`
-of the Cauchy transform becomes `L e^{iθ} + I • L (I e^{iθ})`. For `L` the derivative of `u` at
-`w + r e^{iθ}`, these are `∂ᵣ v` and `r⁻¹ ∂_θ v` for `v (r, θ) = u (w + r e^{iθ})`. -/
+/-- In polar coordinates $`(r, \theta)` about $`w`, the integrand
+$`r \cdot (r e^{i\theta})^{-1} \cdot (L(1) + I \cdot L(I))` of the Cauchy transform becomes
+$`L(e^{i\theta}) + I \cdot L(I e^{i\theta})`. For {lean}`L` the derivative of $`u` at
+$`w + r e^{i\theta}`, these are $`\partial_r v` and $`r^{-1} \partial_\theta v` for
+$`v(r, \theta) = u(w + r e^{i\theta})`. -/
 private lemma smul_polarCoord_symm_inv_smul {G : Type*} [SeminormedAddCommGroup G]
     [NormedSpace ℂ G] (L : ℂ →L[ℝ] G) {r : ℝ} (hr : r ≠ 0) (θ : ℝ) :
     r • ((Complex.polarCoord.symm (r, θ))⁻¹ • (L 1 + I • L I)) =
@@ -350,9 +368,9 @@ private lemma smul_polarCoord_symm_inv_smul {G : Type*} [SeminormedAddCommGroup 
 
 variable {u : ℂ → F}
 
-/-- In polar coordinates about `w`, the derivative of a compactly supported `C¹` map `u` at
-`w + r e^{iθ}`, applied to a continuous direction `v θ`, is integrable over
-`polarCoord.target`: it is continuous and vanishes for large radius. -/
+/-- In polar coordinates about {lean}`w`, the derivative of a compactly supported $`C^1` map
+{lean}`u` at $`w + r e^{i\theta}`, applied to a continuous direction $`v \theta`, is integrable over
+{lean}`polarCoord.target`: it is continuous and vanishes for large radius. -/
 private lemma integrableOn_polarCoord_target_fderiv (hc : HasCompactSupport u)
     (hu : ContDiff ℝ 1 u) (w : ℂ) {v : ℝ → ℂ} (hv : Continuous v) :
     IntegrableOn (fun p : ℝ × ℝ => fderiv ℝ u (w + p.1 * expI p.2) (v p.2))
@@ -374,7 +392,8 @@ private lemma integrableOn_polarCoord_target_fderiv (hc : HasCompactSupport u)
 
 variable [CompleteSpace F]
 
-/-- Integrating the angular derivative of a `C¹` map around a circle about `w` gives zero. -/
+/-- Integrating the angular derivative of a $`C^1` map around a circle about {lean}`w` gives zero.
+-/
 private lemma integral_Ioo_fderiv_apply_circle (hu : ContDiff ℝ 1 u) (w : ℂ) {r : ℝ}
     (hr : r ≠ 0) :
     ∫ θ in Ioo (-π) π, fderiv ℝ u (w + r * expI θ) (I * expI θ) = 0 := by
@@ -400,9 +419,10 @@ end Polar
 
 variable [CompleteSpace F]
 
-/-- **The Cauchy–Pompeiu formula** for a compactly supported `C¹` map `u : ℂ → F`: `u` is the
-Cauchy transform of `∂ₓ u + i ∂ᵧ u = 2 \bar∂ u`,
-`u w = (2π)⁻¹ ∫ (w - z)⁻¹ • (∂ₓ u z + i ∂ᵧ u z)`, the integral being over the whole plane. -/
+/-- *The Cauchy–Pompeiu formula* for a compactly supported $`C^1` map $`u : \mathbb{C} \to F`:
+{lean}`u` is the Cauchy transform of $`\partial_x u + i \partial_y u = 2 \bar\partial u`,
+$`u(w) = (2\pi)^{-1} \int (w - z)^{-1} \cdot (\partial_x u(z) + i \partial_y u(z))`, the integral
+being over the whole plane. -/
 theorem
   _root_.HasCompactSupport.two_pi_inv_smul_integral_sub_inv_smul_fderiv_apply_one_add_I_smul_apply_I
     {u : ℂ → F}
@@ -458,8 +478,9 @@ theorem
   simp
 
 omit [CompleteSpace F] in
-/-- The Cauchy transform `w ↦ ∫ (w - z)⁻¹ • f z` of a compactly supported `C¹` map `f` is
-differentiable, and its derivative is the Cauchy transform of the derivative of `f`. -/
+/-- The Cauchy transform $`w \mapsto \int (w - z)^{-1} \cdot f(z)` of a compactly supported $`C^1`
+map {lean}`f` is differentiable, and its derivative is the Cauchy transform of the derivative of
+{lean}`f`. -/
 theorem _root_.HasCompactSupport.hasFDerivAt_integral_sub_inv_smul {f : ℂ → F}
     (hc : HasCompactSupport f) (hf : ContDiff ℝ 1 f) (w : ℂ) :
     HasFDerivAt (fun w => ∫ z, (w - z)⁻¹ • f z) (∫ z, (w - z)⁻¹ • fderiv ℝ f z) w := by
@@ -472,9 +493,10 @@ theorem _root_.HasCompactSupport.hasFDerivAt_integral_sub_inv_smul {f : ℂ → 
     ext v
     simp
 
-/-- The Cauchy transform inverts `D = 2 \bar∂` from the other side: for a compactly supported
-`C¹` map `f : ℂ → F`, the transform `T f w = (2π)⁻¹ ∫ (w - z)⁻¹ • f z` satisfies
-`∂ₓ (T f) + i ∂ᵧ (T f) = f`, that is `2 \bar∂ (T f) = f`. -/
+/-- The Cauchy transform inverts $`D = 2 \bar\partial` from the other side: for a compactly
+supported $`C^1` map $`f : \mathbb{C} \to F`, the transform
+$`T f(w) = (2\pi)^{-1} \int (w - z)^{-1} \cdot f(z)` satisfies
+$`\partial_x (T f) + i \partial_y (T f) = f`, that is $`2 \bar\partial (T f) = f`. -/
 theorem
   _root_.HasCompactSupport.fderiv_apply_one_add_I_smul_apply_I_two_pi_inv_smul_integral_sub_inv_smul
     {f : ℂ → F}
@@ -499,9 +521,10 @@ theorem
   congr 2 with z
   rw [smul_add, smul_comm I]
 
-/-- **The Cauchy transform solves `\bar∂ u = f`.** For a compactly supported `C¹` map `f`, the
-conjugate Wirtinger derivative of `w ↦ ∫ (w - z)⁻¹ • f z` is `π • f`, so the Cauchy transform
-`π⁻¹ ∫ (w - z)⁻¹ • f z` satisfies `\bar∂ u = f`. -/
+/-- *The Cauchy transform solves $`\bar\partial u = f`.* For a compactly supported $`C^1` map
+{lean}`f`, the conjugate Wirtinger derivative of $`w \mapsto \int (w - z)^{-1} \cdot f(z)` is
+$`\pi \cdot f`, so the Cauchy transform $`\pi^{-1} \int (w - z)^{-1} \cdot f(z)` satisfies
+$`\bar\partial u = f`. -/
 theorem _root_.HasCompactSupport.conjWirtingerDeriv_integral_sub_inv_smul_apply_one {f : ℂ → F}
     (hc : HasCompactSupport f) (hf : ContDiff ℝ 1 f) (w : ℂ) :
     conjWirtingerDeriv (fun w ↦ ∫ z, (w - z)⁻¹ • f z) w 1 = (π : ℂ) • f w := by
@@ -515,8 +538,8 @@ theorem _root_.HasCompactSupport.conjWirtingerDeriv_integral_sub_inv_smul_apply_
   match_scalars <;> field_simp
 
 omit [CompleteSpace F] in
-/-- The Cauchy transform of a compactly supported `C¹` map `f` is complex differentiable at every
-point where `f` vanishes. -/
+/-- The Cauchy transform of a compactly supported $`C^1` map {lean}`f` is complex differentiable at
+every point where {lean}`f` vanishes. -/
 theorem _root_.HasCompactSupport.differentiableAt_integral_sub_inv_smul_of_eq_zero {f : ℂ → F}
     (hc : HasCompactSupport f) (hf : ContDiff ℝ 1 f) {w : ℂ} (hw : f w = 0) :
     DifferentiableAt ℂ (fun w ↦ ∫ z, (w - z)⁻¹ • f z) w := by
@@ -528,7 +551,7 @@ theorem _root_.HasCompactSupport.differentiableAt_integral_sub_inv_smul_of_eq_ze
     hc.conjWirtingerDeriv_integral_sub_inv_smul_apply_one hf, hw, smul_zero]
 
 omit [CompleteSpace F] in
-/-- The real derivative of the Cauchy transform on compactly supported `C¹` data is obtained
+/-- The real derivative of the Cauchy transform on compactly supported $`C^1` data is obtained
 by applying the same kernel to the derivative of the source. -/
 theorem _root_.HasCompactSupport.hasFDerivAt_cauchyTransform {f : ℂ → F}
     (hc : HasCompactSupport f) (hf : ContDiff ℝ 1 f) (w : ℂ) :
@@ -545,8 +568,8 @@ theorem _root_.HasCompactSupport.contDiff_cauchyTransform {n : ℕ∞} {f : ℂ 
     Complex.locallyIntegrable_inv hf).const_smul _
 
 omit [CompleteSpace F] in
-/-- The Wirtinger derivative `∂ (T f)` of the Cauchy transform of compactly supported `C¹` data is
-continuous. -/
+/-- The Wirtinger derivative $`\partial (T f)` of the Cauchy transform of compactly supported $`C^1`
+data is continuous. -/
 theorem _root_.HasCompactSupport.continuous_wirtingerDeriv_cauchyTransform {f : ℂ → F}
     (hc : HasCompactSupport f) (hf : ContDiff ℝ 1 f) :
     Continuous fun w ↦ wirtingerDeriv (cauchyTransform f) w 1 := by
@@ -555,8 +578,8 @@ theorem _root_.HasCompactSupport.continuous_wirtingerDeriv_cauchyTransform {f : 
   simp only [wirtingerDeriv_apply]
   fun_prop
 
-/-- On compactly supported `C¹` data the normalized Cauchy transform is a right inverse of
-`bar∂ = (∂ₛ + i ∂ₜ) / 2`. -/
+/-- On compactly supported $`C^1` data the normalized Cauchy transform is a right inverse of
+$`\bar\partial = (\partial_s + i \partial_t) / 2`. -/
 theorem _root_.HasCompactSupport.conjWirtingerDeriv_cauchyTransform {f : ℂ → F}
     (hc : HasCompactSupport f) (hf : ContDiff ℝ 1 f) (w : ℂ) :
     conjWirtingerDeriv (cauchyTransform f) w 1 = f w := by
@@ -570,17 +593,18 @@ theorem _root_.HasCompactSupport.conjWirtingerDeriv_cauchyTransform {f : ℂ →
     zero_smul, add_zero, he, smul_smul, inv_mul_cancel₀ (by exact_mod_cast Real.pi_ne_zero),
     one_smul]
 
-/-- The normalized Cauchy transform is also a left inverse on compactly supported `C¹` maps:
-applying it to `bar∂ u` recovers `u`, with no boundary term. -/
+/-- The normalized Cauchy transform is also a left inverse on compactly supported $`C^1` maps:
+applying it to $`\bar\partial u` recovers {lean}`u`, with no boundary term. -/
 theorem _root_.HasCompactSupport.cauchyTransform_conjWirtingerDeriv {u : ℂ → F}
     (hc : HasCompactSupport u) (hu : ContDiff ℝ 1 u) (w : ℂ) :
     cauchyTransform (fun z ↦ conjWirtingerDeriv u z 1) w = u w := by
   rw [← two_pi_inv_smul_integral_sub_inv_smul_fderiv_apply_one_add_I_smul_apply_I_eq]
   exact hc.two_pi_inv_smul_integral_sub_inv_smul_fderiv_apply_one_add_I_smul_apply_I hu w
 
-/-- **The Cauchy–Pompeiu formula with a cutoff.** If `χ` is a compactly supported `C¹` function
-whose topological support lies in an open set `V` on which `f : ℂ → F` is holomorphic, then
-`χ w • f w` is the Cauchy transform of `\bar∂χ • f`, for every `w ∈ ℂ`. -/
+/-- *The Cauchy–Pompeiu formula with a cutoff.* If {lean}`χ` is a compactly supported $`C^1`
+function whose topological support lies in an open set {lean}`V` on which $`f : \mathbb{C} \to F` is
+holomorphic, then {lean}`χ w • f w` is the Cauchy transform of $`\bar\partial\chi \cdot f`, for
+every $`w \in \mathbb{C}`. -/
 theorem _root_.HasCompactSupport.cauchyTransform_conjWirtingerDeriv_smul {χ : ℂ → ℂ}
     {f : ℂ → F} {V : Set ℂ} (hχ : HasCompactSupport χ) (hχd : ContDiff ℝ 1 χ) (hV : IsOpen V)
     (hχV : tsupport χ ⊆ V) (hf : DifferentiableOn ℂ f V) (w : ℂ) :
@@ -607,8 +631,8 @@ theorem _root_.HasCompactSupport.cauchyTransform_conjWirtingerDeriv_smul {χ : �
   simp_rw [← hdg]
   exact (hχ.smul_right).cauchyTransform_conjWirtingerDeriv hg w
 
-/-- **The plausible wrong kernel.** For compactly supported `C¹` data `f`, the transform with the
-transposed kernel `(z - w)⁻¹` satisfies `\bar∂ T' f = -f`, not `f`. -/
+/-- *The plausible wrong kernel.* For compactly supported $`C^1` data {lean}`f`, the transform with
+the transposed kernel $`(z - w)^{-1}` satisfies $`\bar\partial T' f = -f`, not {lean}`f`. -/
 theorem _root_.HasCompactSupport.conjWirtingerDeriv_pi_inv_smul_integral_swap_sub_inv_smul
     {f : ℂ → F} (hc : HasCompactSupport f) (hf : ContDiff ℝ 1 f) (w : ℂ) :
     conjWirtingerDeriv (fun w ↦ (Real.pi : ℂ)⁻¹ • ∫ z, (z - w)⁻¹ • f z) w 1 = -f w := by
@@ -622,7 +646,7 @@ theorem _root_.HasCompactSupport.conjWirtingerDeriv_pi_inv_smul_integral_swap_su
     neg_one_smul]
 
 omit [CompleteSpace F] in
-/-- On compactly supported `C¹` data the real derivative of the Cauchy transform is the Cauchy
+/-- On compactly supported $`C^1` data the real derivative of the Cauchy transform is the Cauchy
 transform of the real derivative. -/
 theorem _root_.HasCompactSupport.fderiv_cauchyTransform {f : ℂ → F} (hc : HasCompactSupport f)
     (hf : ContDiff ℝ 1 f) :
@@ -631,8 +655,8 @@ theorem _root_.HasCompactSupport.fderiv_cauchyTransform {f : ℂ → F} (hc : Ha
     rw [(hc.hasFDerivAt_cauchyTransform hf w).fderiv, cauchyTransform_apply]
 
 omit [CompleteSpace F] in
-/-- The directional derivative of the Cauchy transform of compactly supported `C¹` data in the
-direction `v` is the Cauchy transform of the directional derivative of the data. -/
+/-- The directional derivative of the Cauchy transform of compactly supported $`C^1` data in the
+direction {lean}`v` is the Cauchy transform of the directional derivative of the data. -/
 theorem _root_.HasCompactSupport.fderiv_cauchyTransform_apply {f : ℂ → F}
     (hc : HasCompactSupport f) (hf : ContDiff ℝ 1 f) (w v : ℂ) :
     fderiv ℝ (cauchyTransform f) w v = cauchyTransform (fun z ↦ fderiv ℝ f z v) w := by
@@ -650,7 +674,7 @@ open Bornology
 variable {c : ℂ → F}
 
 omit [CompleteSpace F] in
-/-- The Cauchy transform of a compactly supported integrable map tends to `0` at infinity. -/
+/-- The Cauchy transform of a compactly supported integrable map tends to $`0` at infinity. -/
 theorem _root_.HasCompactSupport.tendsto_cauchyTransform_cobounded (hc : HasCompactSupport c)
     (hi : Integrable c) :
     Tendsto (cauchyTransform c) (cobounded ℂ) (𝓝 0) := by
@@ -669,11 +693,12 @@ theorem _root_.HasCompactSupport.tendsto_cauchyTransform_cobounded (hc : HasComp
 
 end Regularity
 
-/-- **Cutoff Cauchy–Pompeiu representation.** For an open set `V`, a compactly supported `C¹`
-cutoff `α : ℂ → ℝ` equal to `1` on `V` with `tsupport α ⊆ U` (`U` open), and any function
-`f : ℂ → F` holomorphic on `U` into a complex Banach space, the values of `f` on `V` are given by
-`π⁻¹` times the area integral over `tsupport α \ V` of
-`(w - z)⁻¹ • conjWirtingerDeriv (fun y ↦ (α y : ℂ)) z 1 • f z`. -/
+/-- *Cutoff Cauchy–Pompeiu representation.* For an open set {lean}`V`, a compactly supported $`C^1`
+cutoff $`\alpha : \mathbb{C} \to \mathbb{R}` equal to $`1` on {lean}`V` with {lean}`tsupport α ⊆ U`
+({lean}`U` open), and any function $`f : \mathbb{C} \to F` holomorphic on {lean}`U` into a complex
+Banach space, the values of {lean}`f` on {lean}`V` are given by $`\pi^{-1}` times the area integral
+over {lean}`tsupport α \ V` of
+{lean}`fun z : ℂ ↦ (w - z)⁻¹ • conjWirtingerDeriv (fun y ↦ (α y : ℂ)) z 1 • f z`. -/
 theorem eq_pi_inv_smul_setIntegral_of_differentiableOn {V U : Set ℂ} {α : ℂ → ℝ}
     (hV : IsOpen V) (hU : IsOpen U) (hα : ContDiff ℝ 1 α) (hα_cpt : HasCompactSupport α)
     (hα_one : EqOn α 1 V) (hα_U : tsupport α ⊆ U) {f : ℂ → F}
@@ -726,8 +751,10 @@ theorem eq_pi_inv_smul_setIntegral_of_differentiableOn {V U : Set ℂ} {α : ℂ
       simp
 
 open Bornology in
-/-- If `Δ` is a bounded plane set with `closure Δ ⊆ Ω` (`Ω` open) and `f : ℂ → E` is real `C¹`
-on `Ω`, then `z ↦ (z - ξ)⁻¹ • conjWirtingerDeriv f z 1` is integrable on `Δ` for every `ξ : ℂ`. -/
+/-- If {lean}`Δ` is a bounded plane set with {lean}`closure Δ ⊆ Ω` ({lean}`Ω` open) and
+$`f : \mathbb{C} \to E` is real $`C^1` on {lean}`Ω`, then
+{lean}`fun z ↦ (z - ξ)⁻¹ • conjWirtingerDeriv f z 1` is integrable on {lean}`Δ` for every
+$`\xi : \mathbb{C}`. -/
 theorem integrableOn_sub_inv_smul_conjWirtingerDeriv {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {Ω Δ : Set ℂ} (hΩ : IsOpen Ω) (hbounded : IsBounded Δ)
     (hclosure : closure Δ ⊆ Ω) {f : ℂ → E} (hf : ContDiffOn ℝ 1 f Ω) (ξ : ℂ) :

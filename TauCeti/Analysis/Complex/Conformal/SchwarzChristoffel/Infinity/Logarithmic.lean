@@ -17,28 +17,29 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Complex.ProductTaylor
 import Mathlib.Analysis.Complex.RemovableSingularity
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
+set_option doc.verso true
+
 /-!
 # Logarithmic growth of Schwarz--Christoffel primitives
 
-When the total turning exponent is `-1`, the Schwarz--Christoffel primitive grows
-logarithmically. Subtracting the principal logarithm leaves a function holomorphic in the
-reciprocal coordinate at zero for points in the upper half-plane. Consequently the difference
-has a finite limit at infinity,
-with first correction `(∑ i, e i * a i) / z`, and the primitive escapes every bounded set.
-All limits hold through the whole upper half-plane, including tangential approaches to its
-real boundary. This is the logarithmic endpoint of the growth estimates used to establish
+When the total turning exponent is $`-1`, the Schwarz--Christoffel primitive grows logarithmically.
+Subtracting the principal logarithm leaves a function holomorphic in the reciprocal coordinate at
+zero for points in the upper half-plane. Consequently the difference has a finite limit at infinity,
+with first correction $`\left(\sum_i e(i) \cdot a(i)\right) / z`, and the primitive escapes every
+bounded set. All limits hold through the whole upper half-plane, including tangential approaches to
+its real boundary. This is the logarithmic endpoint of the growth estimates used to establish
 properness of maps onto unbounded polygonal domains.
 
-The same asymptotic holds for the canonical boundary values on the real axis beyond every
-prevertex: the right end is asymptotic to `log x + c` and the left end to
-`log (-x) + c + pi * I`, where `c` is the logarithmic constant at infinity. The term `pi * I`
-is for the normalized primitive, whose integrand has leading coefficient one at infinity; an
-affine postcomposition rotates and rescales it.
+The same asymptotic holds for the canonical boundary values on the real axis beyond every prevertex:
+the right end is asymptotic to $`\log x + c` and the left end to $`\log(-x) + c + \pi \cdot I`,
+where $`c` is the logarithmic constant at infinity. The term $`\pi \cdot I` is for the normalized
+primitive, whose integrand has leading coefficient one at infinity; an affine postcomposition
+rotates and rescales it.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section
@@ -51,8 +52,8 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- If the total exponent is `-1`, subtracting the principal logarithm from the
-Schwarz--Christoffel primitive gives a holomorphic function of `-1 / z` near infinity
+/-- If the total exponent is $`-1`, subtracting the principal logarithm from the
+Schwarz--Christoffel primitive gives a holomorphic function of $`-1 / z` near infinity
 in the upper half-plane.
 Its reciprocal-coordinate derivative at zero is the negative weighted sum of prevertices. -/
 private theorem
@@ -107,10 +108,10 @@ private theorem
   · intro z hz hzr
     simpa using (heq ⟨by simpa [mem_ball_zero_iff] using hzr, im_neg_inv_pos.mpr hz⟩).symm
 
-/-- **Logarithmic asymptotic at infinity.** If the total turning exponent is `-1`, there
-is a constant `c` such that `F(z) = log z + c + (∑ i, e i * a i) / z + o(1 / z)`.
-Both limits hold throughout the upper half-plane, without restrictions on its approach
-directions or on the individual prevertices and exponents. -/
+/-- *Logarithmic asymptotic at infinity.* If the total turning exponent is $`-1`, there is a
+constant $`c` such that $`F(z) = \log(z) + c + \left(\sum_i e(i) \cdot a(i)\right) / z + o(1 / z)`.
+Both limits hold throughout the upper half-plane, without restrictions on its approach directions or
+on the individual prevertices and exponents. -/
 private theorem
     exists_tendsto_schwarzChristoffelPrimitive_sub_log_and_tendsto_mul_sub_atInfinity
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) (hsum : ∑ i, e i = -1) :
@@ -147,7 +148,7 @@ private theorem
 
 /-- The constant term after subtracting the principal logarithm from the
 Schwarz--Christoffel primitive at infinity. It is a genuine limit through the upper half-plane
-when the total turning exponent is `-1`. -/
+when the total turning exponent is $`-1`. -/
 def schwarzChristoffelLogConstantAtInfinity (a e : ι → ℝ) (z₀ : UpperHalfPlane) : ℂ :=
   limUnder (cobounded ℂ ⊓ 𝓟 upperHalfPlaneSet)
     (fun z => schwarzChristoffelPrimitive a e z₀ z - log z)
@@ -201,8 +202,8 @@ theorem tendsto_re_schwarzChristoffelPrimitive_atTop_of_sum_eq_neg_one
     (continuous_re.tendsto (schwarzChristoffelLogConstantAtInfinity a e z₀) |>.comp hc)
   simpa [log_re] using h
 
-/-- **Uniform escape in the logarithmic case.** A Schwarz--Christoffel primitive with total
-turning exponent `-1` tends to infinity through the entire upper half-plane. -/
+/-- *Uniform escape in the logarithmic case.* A Schwarz--Christoffel primitive with total
+turning exponent $`-1` tends to infinity through the entire upper half-plane. -/
 theorem tendsto_schwarzChristoffelPrimitive_atInfinity_cobounded_of_sum_eq_neg_one
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) (hsum : ∑ i, e i = -1) :
     Tendsto (schwarzChristoffelPrimitive a e z₀)
@@ -214,7 +215,7 @@ theorem tendsto_schwarzChristoffelPrimitive_atInfinity_cobounded_of_sum_eq_neg_o
 /-! ### Logarithmic asymptotics on the boundary -/
 
 /-- Far from the prevertices, the normalized primitive moves little along the vertical segment
-from height `s` up to height `1` above a real point. -/
+from height {lean}`s` up to height $`1` above a real point. -/
 private theorem norm_schwarzChristoffelPrimitive_add_I_sub_add_mul_I_le
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) {C R : ℝ} (hC : 0 < C)
     (hbound : ∀ z : ℂ, R ≤ ‖z‖ →
@@ -276,7 +277,7 @@ private theorem norm_schwarzChristoffelBoundary_sub_primitive_add_I_le
     norm_schwarzChristoffelPrimitive_add_I_sub_add_mul_I_le a e z₀ hC hbound hx (hεpos n)
       (hεle n))
 
-/-- Along any filter on which `|x|` tends to infinity, the normalized boundary value minus the
+/-- Along any filter on which $`|x|` tends to infinity, the normalized boundary value minus the
 principal logarithm one unit above it tends to the logarithmic constant at infinity. -/
 private theorem tendsto_schwarzChristoffelBoundary_sub_log_add_I
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) (hsum : ∑ i, e i = -1) {l : Filter ℝ}
@@ -308,7 +309,7 @@ private theorem tendsto_schwarzChristoffelBoundary_sub_log_add_I
     herror.add ((tendsto_schwarzChristoffelPrimitive_sub_log_atInfinity a e z₀ hsum).comp hpath)
 
 /-- On the right outer edge, the normalized Schwarz--Christoffel boundary has the asymptotic
-`log x + c`, where `c` is its logarithmic constant at infinity. -/
+$`\log x + c`, where $`c` is its logarithmic constant at infinity. -/
 theorem tendsto_schwarzChristoffelBoundary_sub_log_atTop_of_sum_eq_neg_one
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) (hsum : ∑ i, e i = -1) :
     Tendsto (fun x : ℝ => schwarzChristoffelBoundary a e z₀ x - (Real.log x : ℂ))
@@ -324,8 +325,8 @@ theorem tendsto_schwarzChristoffelBoundary_sub_log_atTop_of_sum_eq_neg_one
       hlog
 
 /-- On the left outer edge, the normalized Schwarz--Christoffel boundary has the asymptotic
-`log (-x) + c + pi * I`. The extra term comes from the argument `pi` of the principal logarithm's
-boundary value from the upper half-plane on the negative real axis. -/
+$`\log(-x) + c + \pi \cdot I`. The extra term comes from the argument $`\pi` of the principal
+logarithm's boundary value from the upper half-plane on the negative real axis. -/
 theorem tendsto_schwarzChristoffelBoundary_sub_log_neg_atBot_of_sum_eq_neg_one
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) (hsum : ∑ i, e i = -1) :
     Tendsto (fun x : ℝ => schwarzChristoffelBoundary a e z₀ x - (Real.log (-x) : ℂ))

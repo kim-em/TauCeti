@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness from truncated fundamental sets
@@ -26,10 +29,10 @@ neighbourhoods.
 
 ## Main results
 
-* `Subgroup.CompactifiedQuotient.compactSpace_of_compact_truncations`: compactness from a
+* {forward}`Subgroup.CompactifiedQuotient.compactSpace_of_compact_truncations`: compactness from a
   compact truncated fundamental set at every family of cusp heights.
-* `Subgroup.CompactifiedQuotient.finite_cuspOrbit`: a compact compactified quotient has only
-  finitely many cusp orbits.
+* {forward}`Subgroup.CompactifiedQuotient.finite_cuspOrbit`: a compact compactified quotient has
+  only finitely many cusp orbits.
 -/
 
 public section
@@ -64,7 +67,7 @@ variable [Finite Γ.CuspOrbit]
 
 /-- If every truncation of the orbit space outside horodiscs has a compact set of
 representatives in the upper half-plane, then adjoining the finitely many cusp orbits makes the
-quotient compact. The datum `D C` may use any scaling at each cusp orbit. -/
+quotient compact. The datum $`D(C)` may use any scaling at each cusp orbit. -/
 theorem compactSpace_of_compact_truncations
     (D : Γ.CuspOrbit → Γ.CuspDatum) (hD : ∀ C, (D C).cuspOrbit = C)
     (htrunc : ∀ A : Γ.CuspOrbit → ℝ, ∃ K : Set ℍ, IsCompact K ∧

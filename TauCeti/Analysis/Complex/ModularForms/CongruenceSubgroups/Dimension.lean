@@ -15,38 +15,47 @@ import TauCeti.Analysis.Complex.RiemannSurface.Differential.Residue.Duality
 import TauCeti.Analysis.Complex.UpperHalfPlane.MoebiusAction
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.MapGL
 import TauCeti.NumberTheory.ModularForms.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimension formulas for modular forms of even weight
 
-Let `H ≤ SL(2, ℤ)` have finite index and let `X(H)` be its modular curve, of genus `g`, with `ε₂`
-and `ε₃` elliptic points of orders `2` and `3` and `ε∞` cusps. The modular forms of weight `k` on
-`H` are the global sections of weight `k` of the automorphy sheaf on `X(H)`
-(`Subgroup.modularFormEquivAutomorphySections`). For even `k = 2 n` these are the global sections
-of `𝒪(D_k)`, of degree `k (g - 1) + ⌊k / 4⌋ ε₂ + ⌊k / 3⌋ ε₃ + (k / 2) ε∞`, and the cusp forms are
-the global sections of `𝒪(D_k - C)` for the sum `C` of the cusps
-(`Subgroup.cuspFormEquivDivisorSections`), a cusp form being the lift of the meromorphic function
-of its section (`Subgroup.coe_cuspFormEquivDivisorSections_symm_apply`). In any
-weight, an injective map from the global sections to the meromorphic functions on `X(H)`, with a
+Let $`H \le \operatorname{SL}(2, \mathbb{Z})` have finite index and let $`X(H)` be its modular
+curve, of genus $`g`, with $`\varepsilon_2` and $`\varepsilon_3` elliptic points of orders $`2` and
+$`3` and $`\varepsilon_\infty` cusps. The modular forms of weight $`k` on $`H` are the global
+sections of weight $`k` of the automorphy sheaf on $`X(H)`
+({forward}`Subgroup.modularFormEquivAutomorphySections`). For even $`k = 2 n` these are the global
+sections of $`\mathcal{O}(D_k)`, of degree
+$`k (g - 1) + \lfloor k / 4\rfloor \varepsilon_2 + \lfloor k / 3\rfloor \varepsilon_3 + (k / 2) \varepsilon_\infty`,
+and the cusp forms are the global sections of $`\mathcal{O}(D_k - C)` for the sum $`C` of the cusps
+({forward}`Subgroup.cuspFormEquivDivisorSections`), a cusp form being the lift of the meromorphic
+function of its section ({forward}`Subgroup.coe_cuspFormEquivDivisorSections_symm_apply`). In any
+weight, an injective map from the global sections to the meromorphic functions on $`X(H)`, with a
 criterion for vanishing at the cusps, identifies the cusp forms with the global sections of a
-divisor (`CuspForm.equivDivisorSections`); the odd weights use it too. The genus formula
-`12 g + 3 ε₂ + 4 ε₃ + 6 ε∞ = 12 + d` shows `deg D_k > 2 g - 2` for `k ≥ 2`, and
-`deg (D_k - C) > 2 g - 2` for `k ≥ 4`, so that Riemann–Roch computes both dimensions:
+divisor ({forward}`CuspForm.equivDivisorSections`); the odd weights use it too. The genus formula
+$`12 g + 3 \varepsilon_2 + 4 \varepsilon_3 + 6 \varepsilon_\infty = 12 + d` shows
+$`\deg D_k > 2 g - 2` for $`k \ge 2`, and $`\deg (D_k - C) > 2 g - 2` for $`k \ge 4`, so that
+Riemann–Roch computes both dimensions:
 
-* `dim M_k = (k - 1) (g - 1) + ⌊k / 4⌋ ε₂ + ⌊k / 3⌋ ε₃ + (k / 2) ε∞` for even `k ≥ 2`
-  (`Subgroup.finrank_modularForm_map_mapGL`);
-* `dim S_k = (k - 1) (g - 1) + ⌊k / 4⌋ ε₂ + ⌊k / 3⌋ ε₃ + (k / 2 - 1) ε∞` for even `k ≥ 4`
-  (`Subgroup.finrank_cuspForm_map_mapGL`);
-* `dim S_2 = g`, since `D_2 - C` is a canonical divisor
-  (`Subgroup.finrank_cuspForm_map_mapGL_two`).
+* $`\dim M_k = (k - 1) (g - 1) + \lfloor k / 4\rfloor \varepsilon_2 + \lfloor k / 3\rfloor \varepsilon_3 + (k / 2) \varepsilon_\infty`
+  for even $`k \ge 2` ({forward}`Subgroup.finrank_modularForm_map_mapGL`);
+* $`\dim S_k = (k - 1) (g - 1) + \lfloor k / 4\rfloor \varepsilon_2 + \lfloor k / 3\rfloor \varepsilon_3 + (k / 2 - 1) \varepsilon_\infty`
+  for even $`k \ge 4` ({forward}`Subgroup.finrank_cuspForm_map_mapGL`);
+* $`\dim S_2 = g`, since $`D_2 - C` is a canonical divisor
+  ({forward}`Subgroup.finrank_cuspForm_map_mapGL_two`).
 
-In weight `0` the modular forms are the constants and there are no cusp forms, and there are no
-modular forms of negative weight (`ModularForm.finrank_weight_zero`,
-`CuspForm.finrank_eq_zero_of_weight_nonpos` and `ModularForm.finrank_eq_zero_of_neg_weight`).
+In weight $`0` the modular forms are the constants and there are no cusp forms, and there are no
+modular forms of negative weight
+({name (scope := "TauCeti.NumberTheory.ModularForms.FiniteDimensional")}`ModularForm.finrank_weight_zero`,
+{name (scope := "TauCeti.NumberTheory.ModularForms.FiniteDimensional")}`CuspForm.finrank_eq_zero_of_weight_nonpos`
+and
+{name (scope := "TauCeti.NumberTheory.ModularForms.FiniteDimensional")}`ModularForm.finrank_eq_zero_of_neg_weight`).
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, Theorem 3.5.1.
 -/
 
@@ -63,9 +72,9 @@ variable (H : Subgroup SL(2, ℤ))
 /-! ### Modular forms as automorphy sections -/
 
 variable {H} in
-/-- **A modular form is a global automorphy section**: a modular form of weight `k` on `H` is a
-global section of weight `k` of the automorphy sheaf of the lift of `H` to `SL(2, ℝ)` on
-`X(H)`. -/
+/-- *A modular form is a global automorphy section*: a modular form of weight {lean}`k` on {lean}`H`
+is a global section of weight {lean}`k` of the automorphy sheaf of the lift of {lean}`H` to
+$`\operatorname{SL}(2, \mathbb{R})` on $`X(H)`. -/
 theorem _root_.ModularForm.isAutomorphySection {k : ℤ} (f : ModularForm H k) :
     IsAutomorphySection (H.map (Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ))) k
       (univ : Set (H.map sl2zToPSL2R).CompactifiedQuotient) f := by
@@ -76,10 +85,11 @@ theorem _root_.ModularForm.isAutomorphySection {k : ℤ} (f : ModularForm H k) :
     Matrix.SpecialLinearGroup.mapGL_map_algebraMap]
   exact SlashInvariantForm.slash_action_eqn'' f (mem_map_of_mem _ hγ) τ
 
-/-- **Modular forms are the global automorphy sections.** The modular forms of weight `k` on `H`
-are the global sections of weight `k` of the automorphy sheaf of the lift of `H` to `SL(2, ℝ)` on
-the modular curve `X(H)`: the conditions agree, the cusps of `H` in the sense of Mathlib being
-the cusp points of `X(H)` (`Subgroup.isCusp_map_mapGL_iff`). -/
+/-- *Modular forms are the global automorphy sections.* The modular forms of weight {lean}`k` on
+{lean}`H` are the global sections of weight {lean}`k` of the automorphy sheaf of the lift of
+{lean}`H` to $`\operatorname{SL}(2, \mathbb{R})` on the modular curve $`X(H)`: the conditions agree,
+the cusps of {lean}`H` in the sense of Mathlib being the cusp points of $`X(H)`
+({name}`Subgroup.isCusp_map_mapGL_iff`). -/
 def modularFormEquivAutomorphySections (k : ℤ) :
     ModularForm H k ≃ₗ[ℂ]
       automorphySections (H.map (Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ))) k
@@ -131,8 +141,8 @@ variable {H} {k : ℤ}
       Φ F ∈ LinearMap.range (divisorSections.toMeromorphic D))
 
 variable (Φ) in
-/-- A cusp form of weight `k` on `H` as the meromorphic function on `X(H)` that `Φ` attaches to
-it as a global automorphy section. -/
+/-- A cusp form of weight {lean}`k` on {lean}`H` as the meromorphic function on $`X(H)` that
+{lean}`Φ` attaches to it as a global automorphy section. -/
 private def cuspFormToMeromorphic :
     CuspForm H k →ₗ[ℂ] MeromorphicFunction (H.map sl2zToPSL2R).CompactifiedQuotient :=
   Φ ∘ₗ (modularFormEquivAutomorphySections H k).toLinearMap ∘ₗ CuspForm.toModularFormₗ
@@ -171,18 +181,19 @@ private theorem range_cuspFormToMeromorphic :
     rw [cuspFormToMeromorphic_apply, ← CuspForm.toModularFormₗ_eq_coe, hf,
       LinearEquiv.apply_symm_apply]
 
-/-- **Cusp forms as divisor sections.** Let `Φ` be an injective linear map from the global
-sections of weight `k` of the automorphy sheaf on `X(H)` to the meromorphic functions on `X(H)`,
-whose range contains the global sections of `𝒪(D)`, such that a section vanishes at every cusp
-exactly when its image is a global section of `𝒪(D)`. Then `Φ` identifies the cusp forms of
-weight `k` on `H` with the global sections of `𝒪(D)`. -/
+/-- *Cusp forms as divisor sections.* Let {lean}`Φ` be an injective linear map from the global
+sections of weight {lean}`k` of the automorphy sheaf on $`X(H)` to the meromorphic functions on
+$`X(H)`, whose range contains the global sections of $`\mathcal{O}(D)`, such that a section vanishes
+at every cusp exactly when its image is a global section of $`\mathcal{O}(D)`. Then {lean}`Φ`
+identifies the cusp forms of weight {lean}`k` on {lean}`H` with the global sections of
+$`\mathcal{O}(D)`. -/
 def _root_.CuspForm.equivDivisorSections : CuspForm H k ≃ₗ[ℂ] divisorSections D ⊤ :=
   (LinearEquiv.ofInjective _ (cuspFormToMeromorphic_injective hΦ)).trans
     ((LinearEquiv.ofEq _ _ (range_cuspFormToMeromorphic hD hcusp)).trans
       (LinearEquiv.ofInjective _ (divisorSections.toMeromorphic_injective _)).symm)
 
-/-- The global section of `𝒪(D)` attached to a cusp form `f` is, as a meromorphic function on
-`X(H)`, the image under `Φ` of `f` as a global automorphy section. -/
+/-- The global section of $`\mathcal{O}(D)` attached to a cusp form {lean}`f` is, as a meromorphic
+function on $`X(H)`, the image under {lean}`Φ` of {lean}`f` as a global automorphy section. -/
 @[simp]
 theorem _root_.CuspForm.toMeromorphic_equivDivisorSections (f : CuspForm H k) :
     divisorSections.toMeromorphic D (CuspForm.equivDivisorSections hΦ hD hcusp f) =
@@ -193,17 +204,17 @@ theorem _root_.CuspForm.toMeromorphic_equivDivisorSections (f : CuspForm H k) :
 
 end CuspForm
 
-/-! ### Cusp forms as sections of `𝒪(D_k - C)` -/
+/-! ### Cusp forms as sections of $`\mathcal{O}(D_k - C)` -/
 
 section CuspDivisor
 
 variable {H} {ω : OneForm (H.map sl2zToPSL2R).CompactifiedQuotient}
   (hω : ∀ x, ω.MeromorphicAt x) (hω₀ : ∀ x, ω.order x ≠ ⊤) (n : ℕ) [H.FiniteIndex]
 
-/-- **Cusp forms are the global sections of `𝒪(D_k - C)`.** For a `1`-form `ω` on `X(H)`,
-meromorphic and of finite order everywhere, with `π^* ω = f(τ) dτ`, dividing by `f ^ n`
-identifies the cusp forms of weight `2 n` on `H` with the global sections of
-`𝒪(D_{2 n} - C)`, for the cusp divisor `C`. -/
+/-- *Cusp forms are the global sections of $`\mathcal{O}(D_k - C)`.* For a $`1`-form {lean}`ω` on
+$`X(H)`, meromorphic and of finite order everywhere, with $`\pi^* \omega = f(\tau)\, d\tau`,
+dividing by $`f^n` identifies the cusp forms of weight $`2 n` on {lean}`H` with the global sections
+of $`\mathcal{O}(D_{2 n} - C)`, for the cusp divisor $`C`. -/
 def cuspFormEquivDivisorSections :
     CuspForm H (2 * n) ≃ₗ[ℂ]
       divisorSections (automorphyDivisor ω n - cuspDivisor (H.map sl2zToPSL2R)) ⊤ :=
@@ -214,8 +225,8 @@ def cuspFormEquivDivisorSections :
       exact divisorSections.range_toMeromorphic_mono (sub_le_self _ cuspDivisor_nonneg))
     (forall_isZeroAt_iff ω H.map_mk'_map_specialLinearGroupMap hω hω₀)
 
-/-- The global section of `𝒪(D_{2 n} - C)` attached to a cusp form `F` is, as a meromorphic
-function on `X(H)`, the descent of `F / f ^ n`. -/
+/-- The global section of $`\mathcal{O}(D_{2 n} - C)` attached to a cusp form $`F` is, as a
+meromorphic function on $`X(H)`, the descent of $`F / f^n`. -/
 @[simp]
 theorem toMeromorphic_cuspFormEquivDivisorSections (f : CuspForm H (2 * n)) :
     divisorSections.toMeromorphic _ (cuspFormEquivDivisorSections hω hω₀ n f) =
@@ -223,8 +234,9 @@ theorem toMeromorphic_cuspFormEquivDivisorSections (f : CuspForm H (2 * n)) :
         (modularFormEquivAutomorphySections H _ (f : ModularForm H (2 * n))) :=
   CuspForm.toMeromorphic_equivDivisorSections _ _ _ f
 
-/-- The cusp form attached to a global section `s` of `𝒪(D_{2 n} - C)` is the lift
-`(φ ∘ π) f_ω ^ n` of the meromorphic function `φ` of `s`, where `π^* ω = f_ω(τ) dτ`. -/
+/-- The cusp form attached to a global section {lean}`s` of $`\mathcal{O}(D_{2 n} - C)` is the lift
+$`(\varphi \circ \pi) f_{\omega}^n` of the meromorphic function $`\varphi` of {lean}`s`, where
+$`\pi^* \omega = f_{\omega}(\tau)\, d\tau`. -/
 @[simp]
 theorem coe_cuspFormEquivDivisorSections_symm_apply
     (s : divisorSections (automorphyDivisor ω n - cuspDivisor (H.map sl2zToPSL2R)) ⊤) :
@@ -246,9 +258,9 @@ section Dimension
 
 variable [H.FiniteIndex]
 
-/-- On the modular curve of `H`, `12 (deg D_{2 n} - (2 g - 2))` is
-`(2 n - 2) d + 6 ε₂ (2 ⌊n / 2⌋ - n + 1) + 4 ε₃ (3 ⌊2 n / 3⌋ - 2 n + 2) + 12 ε∞` for the
-degree `d` of `X(H) → X(1)`, by the genus formula. -/
+/-- On the modular curve of {lean}`H`, $`12 (\deg D_{2 n} - (2 g - 2))` is
+$`(2 n - 2) d + 6 \varepsilon_2 (2 \lfloor n / 2\rfloor - n + 1) + 4 \varepsilon_3 (3 \lfloor 2 n / 3\rfloor - 2 n + 2) + 12 \varepsilon_\infty`
+for the degree $`d` of $`X(H) \to X(1)`, by the genus formula. -/
 private theorem twelve_mul_degree_automorphyDivisor_sub
     {ω : OneForm (H.map sl2zToPSL2R).CompactifiedQuotient} (hω : ∀ x, ω.MeromorphicAt x)
     (hω₀ : ∀ x, ω.order x ≠ ⊤) (n : ℕ) :
@@ -269,8 +281,9 @@ private theorem twelve_mul_degree_automorphyDivisor_sub
   rw [H.degree_automorphyDivisor_map_sl2zToPSL2R hω hω₀, analyticGenus_eq_genus]
   linear_combination (2 * (n : ℤ) - 2) * h
 
-/-- **The degree bound for Riemann–Roch.** `12 (deg D_{2 n} - (2 g - 2))` is at least
-`(2 n - 2) d + 12 ε∞`, since `2 ⌊n / 2⌋ ≥ n - 1` and `3 ⌊2 n / 3⌋ ≥ 2 n - 2`. -/
+/-- *The degree bound for Riemann–Roch.* $`12 (\deg D_{2 n} - (2 g - 2))` is at least
+$`(2 n - 2) d + 12 \varepsilon_\infty`, since $`2 \lfloor n / 2\rfloor \ge n - 1` and
+$`3 \lfloor2 n / 3\rfloor \ge 2 n - 2`. -/
 private theorem le_twelve_mul_degree_automorphyDivisor_sub
     {ω : OneForm (H.map sl2zToPSL2R).CompactifiedQuotient} (hω : ∀ x, ω.MeromorphicAt x)
     (hω₀ : ∀ x, ω.order x ≠ ⊤) (n : ℕ) :
@@ -288,10 +301,11 @@ private theorem le_twelve_mul_degree_automorphyDivisor_sub
   rw [H.twelve_mul_degree_automorphyDivisor_sub hω hω₀ n]
   linarith
 
-/-- **The dimension of the modular forms of even weight** (Diamond–Shurman, Theorem 3.5.1). For
-even `k ≥ 2`, `dim M_k(H) = (k - 1) (g - 1) + ⌊k / 4⌋ ε₂ + ⌊k / 3⌋ ε₃ + (k / 2) ε∞`, where `g` is
-the genus of `X(H)`, `ε₂` and `ε₃` count its elliptic points of orders `2` and `3`, and `ε∞`
-counts its cusps. -/
+/-- *The dimension of the modular forms of even weight* (Diamond–Shurman, Theorem 3.5.1). For even
+$`k \ge 2`,
+$`\dim M_k(H) = (k - 1) (g - 1) + \lfloor k / 4\rfloor \varepsilon_2 + \lfloor k / 3\rfloor \varepsilon_3 + (k / 2) \varepsilon_\infty`,
+where $`g` is the genus of $`X(H)`, $`\varepsilon_2` and $`\varepsilon_3` count its elliptic points
+of orders $`2` and $`3`, and $`\varepsilon_\infty` counts its cusps. -/
 theorem finrank_modularForm_map_mapGL {k : ℤ} (hk : Even k) (hk₂ : 2 ≤ k) :
     (Module.finrank ℂ (ModularForm H k) : ℤ) =
       (k - 1) * (genus (H.map sl2zToPSL2R).CompactifiedQuotient - 1) +
@@ -321,10 +335,10 @@ theorem finrank_modularForm_map_mapGL {k : ℤ} (hk : Even k) (hk₂ : 2 ≤ k) 
     H.degree_automorphyDivisor_map_sl2zToPSL2R hω hω₀, analyticGenus_eq_genus, h4, h3, h2]
   ring
 
-/-- **The dimension of the cusp forms of even weight `k ≥ 4`** (Diamond–Shurman, Theorem 3.5.1):
-`dim S_k(H) = (k - 1) (g - 1) + ⌊k / 4⌋ ε₂ + ⌊k / 3⌋ ε₃ + (k / 2 - 1) ε∞`, where `g` is the genus
-of `X(H)`, `ε₂` and `ε₃` count its elliptic points of orders `2` and `3`, and `ε∞` counts its
-cusps. -/
+/-- *The dimension of the cusp forms of even weight $`k \ge 4`* (Diamond–Shurman, Theorem 3.5.1):
+$`\dim S_k(H) = (k - 1) (g - 1) + \lfloor k / 4\rfloor \varepsilon_2 + \lfloor k / 3\rfloor \varepsilon_3 + (k / 2 - 1) \varepsilon_\infty`,
+where $`g` is the genus of $`X(H)`, $`\varepsilon_2` and $`\varepsilon_3` count its elliptic points
+of orders $`2` and $`3`, and $`\varepsilon_\infty` counts its cusps. -/
 theorem finrank_cuspForm_map_mapGL {k : ℤ} (hk : Even k) (hk₄ : 4 ≤ k) :
     (Module.finrank ℂ (CuspForm H k) : ℤ) =
       (k - 1) * (genus (H.map sl2zToPSL2R).CompactifiedQuotient - 1) +
@@ -357,8 +371,8 @@ theorem finrank_cuspForm_map_mapGL {k : ℤ} (hk : Even k) (hk₄ : 4 ≤ k) :
     H.degree_automorphyDivisor_map_sl2zToPSL2R hω hω₀, analyticGenus_eq_genus, h4, h3, h2]
   ring
 
-/-- **The cusp forms of weight `2` are the holomorphic differentials**: `dim S_2(H) = g`, the
-genus of `X(H)`, since `D_2 - C` is a canonical divisor. -/
+/-- *The cusp forms of weight $`2` are the holomorphic differentials*: $`\dim S_2(H) = g`, the
+genus of $`X(H)`, since $`D_2 - C` is a canonical divisor. -/
 theorem finrank_cuspForm_map_mapGL_two :
     Module.finrank ℂ (CuspForm H 2) =
       genus (H.map sl2zToPSL2R).CompactifiedQuotient := by

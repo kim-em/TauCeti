@@ -17,78 +17,85 @@ import TauCeti.Analysis.Complex.DivisorFactorization
 import TauCeti.Analysis.Complex.JensenFormula
 import TauCeti.Analysis.Meromorphic.FactorizedRational
 import TauCeti.Analysis.RCLike.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Landau's local logarithmic-derivative lemma
 
-Let `f` be analytic on `closedBall z₀ R`, with a relative bound
-`‖f w‖ ≤ M ‖f z₀‖` on `sphere z₀ R`. For every `0 < r < R` and `d = ‖z - z₀‖ < r`, away
-from the zeros of `f`, its logarithmic derivative differs from the partial-fraction sum over the
-zeros in `closedBall z₀ r` by at most
-`(4 (r + d) / (r - d)² + r / ((R² - r d) log(R/r))) log M`.
-Multiplicities are Mathlib's divisor values. When `2 r ≤ R`, ordinary zero removal gives the
-sharper bound `4 (r + d) / (r - d)² log M`. The classical radii `R/2` and `R/4` retain the bound
-`48 log M / R`. Jensen's companion zero count is `AnalyticOnNhd.sum_divisor_le_log_div_log`.
+Let $`f` be analytic on $`\operatorname{closedBall}(z_0, R)`, with a relative bound
+$`\|f w\| \le M \|f z_0\|` on $`\operatorname{sphere}(z_0, R)`. For every $`0 < r < R` and
+$`d = \|z - z_0\| < r`, away from the zeros of $`f`, its logarithmic derivative differs from the
+partial-fraction sum over the zeros in $`\operatorname{closedBall}(z_0, r)` by at most
+$`(4 (r + d) / (r - d)^2 + r / ((R^2 - r d) \log(R/r))) \log M`. Multiplicities are Mathlib's
+divisor values. When $`2 r \le R`, ordinary zero removal gives the sharper bound
+$`4 (r + d) / (r - d)^2 \log M`. The classical radii $`R/2` and $`R/4` retain the bound
+$`48 \log M / R`. Jensen's companion zero count is {name}`AnalyticOnNhd.sum_divisor_le_log_div_log`.
 
-The lemma turns an upper bound for `‖f‖` on a circle, relative to the value at a single point
-where `f` does not vanish, into a local description of `logDeriv f` by its nearby zeros, without
-any lower bound for `‖f‖`. This is how growth bounds for entire functions of finite order, and
-for L-functions in particular, become bounds for their logarithmic derivatives: the zeros near a
-point are counted by Jensen's formula, and the remaining part of `logDeriv f` is bounded.
+The lemma turns an upper bound for $`\|f\|` on a circle, relative to the value at a single point
+where $`f` does not vanish, into a local description of $`\operatorname{logDeriv}(f)` by its nearby
+zeros, without any lower bound for $`\|f\|`. This is how growth bounds for entire functions of
+finite order, and for L-functions in particular, become bounds for their logarithmic derivatives:
+the zeros near a point are counted by Jensen's formula, and the remaining part of
+$`\operatorname{logDeriv}(f)` is bounded.
 
 ## Main results
 
-* `AnalyticOnNhd.norm_logDeriv_sub_finsum_divisor_le`: arbitrary nested radii `r < R`.
-* `AnalyticOnNhd.norm_logDeriv_sub_finsum_divisor_le_of_two_mul_le`: the sharper bound when
-  `2 r ≤ R`, with bound `4 (r + ‖z - z₀‖) / (r - ‖z - z₀‖) ^ 2 * log M`.
-* `AnalyticOnNhd.norm_logDeriv_sub_finsum_divisor_half_le`: the classical `48 / R * log M` bound
-  at `R / 2` and `R / 4`.
-* `AnalyticOnNhd.neg_re_logDeriv_add_sum_divisor_le_of_norm_le`,
-  `AnalyticOnNhd.neg_re_logDeriv_add_sum_divisor_le`,
-  `AnalyticOnNhd.neg_re_logDeriv_add_sum_divisor_half_le`,
-  `AnalyticOnNhd.sub_inv_re_le_divisor_mul`, and
-  `AnalyticOnNhd.neg_re_logDeriv_add_sub_inv_le`: the retained-zero real-part inequalities summing
-  over an arbitrary `S : Finset ℂ` when all omitted zeros in the inner disc (`ρ ∉ S`) have real
-  part at most `z.re`, for general `2 r ≤ R` and at `r = R / 2`, together with the single-zero term
-  bound `((z - ρ)⁻¹).re ≤ m_ρ ((z - ρ)⁻¹).re` and its horizontal-line specialization.
-* `TauCeti.exists_neg_re_logDeriv_add_sum_divisor_half_le` and
-  `TauCeti.exists_neg_re_logDeriv_add_sum_divisor_half_le_ofReal_add_mul_I`: the uniform disc form
-  and its horizontal-strip specialization converting a centre lower bound `b ≤ ‖f z₀‖` and sphere
-  bound `‖f w‖ ≤ c * K` (`1 < K₀ ≤ K`) into an upper bound `A * log K` for the retained-zero sum,
-  with `A` depending only on `(R, b, c, K₀)`.
-* `TauCeti.exists_norm_logDeriv_sub_finsum_divisor_le`: the nested-radii lemma with a constant
-  depending only on the radii, uniformly for `‖z - z₀‖ ≤ r`.
-* `TauCeti.neg_re_logDeriv_add_sub_inv_le_max_mul`: local-to-global single-zero extension
+* {forward}`AnalyticOnNhd.norm_logDeriv_sub_finsum_divisor_le`: arbitrary nested radii $`r < R`.
+* {forward}`AnalyticOnNhd.norm_logDeriv_sub_finsum_divisor_le_of_two_mul_le`: the sharper bound when
+  $`2 r \le R`, with bound $`4 (r + \|z - z_0\|) / (r - \|z - z_0\|)^2 \cdot \log M`.
+* {forward}`AnalyticOnNhd.norm_logDeriv_sub_finsum_divisor_half_le`: the classical
+  $`48 / R \cdot \log M` bound at $`R / 2` and $`R / 4`.
+* {forward}`AnalyticOnNhd.neg_re_logDeriv_add_sum_divisor_le_of_norm_le`,
+  {forward}`AnalyticOnNhd.neg_re_logDeriv_add_sum_divisor_le`,
+  {forward}`AnalyticOnNhd.neg_re_logDeriv_add_sum_divisor_half_le`,
+  {forward}`AnalyticOnNhd.sub_inv_re_le_divisor_mul`, and
+  {forward}`AnalyticOnNhd.neg_re_logDeriv_add_sub_inv_le`: the retained-zero real-part inequalities
+  summing over an arbitrary $`S`, a {name}`Finset` of elements of $`\mathbb{C}` when all omitted
+  zeros in the inner disc ($`\rho \notin S`) have real part at most $`\operatorname{Re}(z)`, for
+  general $`2 r \le R` and at $`r = R / 2`, together with the single-zero term bound
+  $`\operatorname{Re}((z - \rho)^{-1}) \le m_{\rho} \operatorname{Re}((z - \rho)^{-1})` and its
+  horizontal-line specialization.
+* {forward}`TauCeti.exists_neg_re_logDeriv_add_sum_divisor_half_le` and
+  {forward}`TauCeti.exists_neg_re_logDeriv_add_sum_divisor_half_le_ofReal_add_mul_I`: the uniform
+  disc form and its horizontal-strip specialization converting a centre lower bound
+  $`b \le \|f z_0\|` and sphere bound $`\|f(w)\| \le c \cdot K` ($`1 < K_0 \le K`) into an upper
+  bound $`A \cdot \log K` for the retained-zero sum, with $`A` depending only on $`(R, b, c, K_0)`.
+* {forward}`TauCeti.exists_norm_logDeriv_sub_finsum_divisor_le`: the nested-radii lemma with a
+  constant depending only on the radii, uniformly for $`\|z - z_0\| \le r`.
+* {forward}`TauCeti.neg_re_logDeriv_add_sub_inv_le_max_mul`: local-to-global single-zero extension
   combining a local retained-zero bound with a half-plane bound.
-* `AnalyticOnNhd.exists_logDeriv_sub_finsum_divisor_extension`: after subtracting the
-  partial fractions of the zeros in a closed disc, `logDeriv f` extends analytically across them.
+* {forward}`AnalyticOnNhd.exists_logDeriv_sub_finsum_divisor_extension`: after subtracting the
+  partial fractions of the zeros in a closed disc, $`\operatorname{logDeriv}(f)` extends
+  analytically across them.
 
 ## Implementation notes
 
-`AnalyticOnNhd.finprod_zpow_factorization` writes `f = P G`, removing the inner-disc zeros.
-For arbitrary radii, multiply `G` by the numerators of `Complex.canonicalFactor`; their circle
-norm agrees with that of `P`, and their central norm dominates it. The maximum modulus principle
-transfers the relative bound to this product.
-`Complex.norm_logDeriv_le_of_forall_mem_ball_norm_le_mul` bounds its logarithmic derivative using
-a normalized holomorphic logarithm and the Borel–Carathéodory derivative estimate.
-`Function.FactorizedRational.logDeriv_eq_finsum` identifies the divisor contribution;
-`AnalyticOnNhd.sum_divisor_le_log_div_log` bounds the reflected-factor error. If `2 r ≤ R`, the
-ordinary factors of `P` already dominate their central values on the outer sphere, and the
+{name}`AnalyticOnNhd.finprod_zpow_factorization` writes $`f = P G`, removing the inner-disc zeros.
+For arbitrary radii, multiply $`G` by the numerators of {name}`Complex.canonicalFactor`; their
+circle norm agrees with that of $`P`, and their central norm dominates it. The maximum modulus
+principle transfers the relative bound to this product.
+{name}`Complex.norm_logDeriv_le_of_forall_mem_ball_norm_le_mul` bounds its logarithmic derivative
+using a normalized holomorphic logarithm and the Borel–Carathéodory derivative estimate.
+{name}`Function.FactorizedRational.logDeriv_eq_finsum` identifies the divisor contribution;
+{name}`AnalyticOnNhd.sum_divisor_le_log_div_log` bounds the reflected-factor error. If $`2 r \le R`,
+the ordinary factors of $`P` already dominate their central values on the outer sphere, and the
 reflected-factor error is unnecessary; this gives the sharper companion theorem.
 
 ## References
 
-* Preston Walker's `FinalBound` in Alex Kontorovich, Terence Tao and contributors,
+* Preston Walker's theorem FinalBound in Alex Kontorovich, Terence Tao and contributors,
   [PrimeNumberTheoremAnd](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd), commit
   [7302b6c9ad6eec18a2107f21dbb75c5ff496e4d7](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/7302b6c9ad6eec18a2107f21dbb75c5ff496e4d7/PrimeNumberTheoremAnd/StrongPNT.lean).
   The arbitrary-radius theorem adapts its finite-Blaschke reflected-zero argument to Mathlib's
   divisor and canonical-factor APIs.
-* D. Koukoulopoulos, *The Distribution of Prime Numbers*, Lemma 8.5, pp.89–90:
+* D. Koukoulopoulos, _The Distribution of Prime Numbers_, Lemma 8.5, pp.89–90:
   Borel–Carathéodory derivative bounds; Lemma 8.6, pp.90–91: fixed-ratio Landau and Jensen
   arguments with reflected factors.
-* H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I*, Lemma 6.3, pp.170–171:
+* H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I_, Lemma 6.3, pp.170–171:
   finite Blaschke products for arbitrary fixed nested radii, with an implicit constant.
-* E. C. Titchmarsh, rev. D. R. Heath-Brown, *The Theory of the Riemann Zeta-Function*, 2nd ed.,
+* E. C. Titchmarsh, rev. D. R. Heath-Brown, _The Theory of the Riemann Zeta-Function_, 2nd ed.,
   §3.9, Lemma α, p.56: the classical fixed-ratio estimate.
 
 The explicit coefficients in the statements below are established by the Lean proofs.
@@ -127,8 +134,8 @@ private lemma logDeriv_sub_finsum_divisor_eq_logDeriv_cofactor {z : ℂ}
     (fun ρ hρ ↦ hfin.mem_toFinset.mpr fun hzero ↦ hρ (by simp [hzero]))] at h
   simpa only [D] using h
 
-/-- Subtracting the fractions `m / (z - ρ)` for zeros `ρ` in the closed disc, with
-multiplicity `m`, gives a logarithmic derivative that extends analytically across those zeros. -/
+/-- Subtracting the fractions $`m / (z - \rho)` for zeros $`\rho` in the closed disc, with
+multiplicity $`m`, gives a logarithmic derivative that extends analytically across those zeros. -/
 theorem exists_logDeriv_sub_finsum_divisor_extension
     (hf : AnalyticOnNhd ℂ f (closedBall z₀ r)) :
     ∃ g : ℂ → ℂ, AnalyticOnNhd ℂ g (closedBall z₀ r) ∧
@@ -295,11 +302,13 @@ private lemma exists_reflected_cofactor {z : ℂ} {M : ℝ}
     ring
   · simpa only [← Int.cast_sum, ← finsum_eq_sum D hfin] using hQbound
 
-/-- Let `f` be analytic on `closedBall z₀ R` and satisfy
-`‖f w‖ ≤ M * ‖f z₀‖` on `sphere z₀ R`. If `‖z - z₀‖ < r < R` and `f z ≠ 0`, then
-`logDeriv f z` minus the divisor sum over `closedBall z₀ r` has norm at most
-`(4 * (r + d) / (r - d)^2 + r / ((R^2 - r*d) * log (R/r))) * log M`, where `d = ‖z - z₀‖`.
-Zeros on the inner boundary are included with their full analytic multiplicity. -/
+/-- Let {lean}`f` be analytic on {lean}`closedBall z₀ R` and satisfy
+$`\|f(w)\| \le M \cdot \|f(z_0)\|` on {lean}`sphere z₀ R`. If $`\|z - z_0\| < r < R` and
+{lean}`f z ≠ 0`, then {lean}`logDeriv f z` minus the divisor sum over {lean}`closedBall z₀ r` has
+norm at most
+$`(4 \cdot (r + d) / (r - d)^2 + r / ((R^2 - r\cdot d) \cdot \log (R/r))) \cdot \log M`, where
+$`d = \|z - z_0\|`. Zeros on the inner boundary are included with their full analytic multiplicity.
+-/
 theorem norm_logDeriv_sub_finsum_divisor_le {f : ℂ → ℂ} {z₀ z : ℂ} {r R M : ℝ}
     (hf : AnalyticOnNhd ℂ f (closedBall z₀ R)) (hrR : r < R)
     (hM : ∀ w ∈ sphere z₀ R, ‖f w‖ ≤ M * ‖f z₀‖)
@@ -323,11 +332,12 @@ theorem norm_logDeriv_sub_finsum_divisor_le {f : ℂ → ℂ} {z₀ z : ℂ} {r 
       (fun w hw ↦ hB0 w (ball_subset_closedBall hw))
       (fun w hw ↦ hBM w (ball_subset_closedBall hw)) hz) hQB).trans_eq (by ring))
 
-/-- **Landau's local logarithmic-derivative lemma.** Let `f` be analytic on `closedBall z₀ R`
-with `‖f w‖ ≤ M ‖f z₀‖` on `sphere z₀ R`, and let `2 r ≤ R`. At every `z` with
-`‖z - z₀‖ < r` and `f z ≠ 0`, the logarithmic derivative of `f` differs from `∑ m_ρ / (z - ρ)`
-over the zeros `ρ` in `closedBall z₀ r`, with multiplicities `m_ρ` given by the divisor, by at
-most `4 (r + ‖z - z₀‖) / (r - ‖z - z₀‖) ^ 2 * log M`. -/
+/-- *Landau's local logarithmic-derivative lemma.* Let {lean}`f` be analytic on
+{lean}`closedBall z₀ R` with $`\|f w\| \le M \|f z_0\|` on {lean}`sphere z₀ R`, and let
+$`2 r \le R`. At every {lean}`z` with $`\|z - z_0\| < r` and {lean}`f z ≠ 0`, the logarithmic
+derivative of {lean}`f` differs from $`\sum m_{\rho} / (z - \rho)` over the zeros $`\rho` in
+{lean}`closedBall z₀ r`, with multiplicities $`m_{\rho}` given by the divisor, by at most
+$`4 (r + \|z - z_0\|) / (r - \|z - z_0\|)^2 \cdot \log M`. -/
 theorem norm_logDeriv_sub_finsum_divisor_le_of_two_mul_le (hf : AnalyticOnNhd ℂ f (closedBall z₀ R))
     (hrR : 2 * r ≤ R) {M : ℝ}
     (hM : ∀ w ∈ sphere z₀ R, ‖f w‖ ≤ M * ‖f z₀‖) {z : ℂ} (hz : ‖z - z₀‖ < r) (hfz : f z ≠ 0) :
@@ -374,12 +384,13 @@ theorem norm_logDeriv_sub_finsum_divisor_le_of_two_mul_le (hf : AnalyticOnNhd �
     (fun w hw ↦ hGle w (closedBall_subset_closedBall (by linarith)
       (ball_subset_closedBall hw))) hz
 
-/-- **Landau's local logarithmic-derivative lemma** in the classical normalization. Let `f` be
-analytic on `closedBall z₀ R` with `0 < R` and `‖f w‖ ≤ M ‖f z₀‖` on `sphere z₀ R`.
-At every `z` with `‖z - z₀‖ ≤ R / 4` and `f z ≠ 0`, the logarithmic derivative of `f` differs
-from `∑ m_ρ / (z - ρ)` over the zeros `ρ` in `closedBall z₀ (R / 2)`, with multiplicities `m_ρ`
-given by the divisor, by at most `48 / R * log M`. This is
-`AnalyticOnNhd.norm_logDeriv_sub_finsum_divisor_le_of_two_mul_le` with `r = R / 2`. -/
+/-- *Landau's local logarithmic-derivative lemma* in the classical normalization. Let {lean}`f` be
+analytic on {lean}`closedBall z₀ R` with $`0 < R` and $`\|f w\| \le M \|f z_0\|` on
+{lean}`sphere z₀ R`. At every {lean}`z` with $`\|z - z_0\| \le R / 4` and {lean}`f z ≠ 0`, the
+logarithmic derivative of {lean}`f` differs from $`\sum m_{\rho} / (z - \rho)` over the zeros
+$`\rho` in {lean}`closedBall z₀ (R / 2)`, with multiplicities $`m_{\rho}` given by the divisor, by
+at most $`48 / R \cdot \log M`. This is
+{name}`AnalyticOnNhd.norm_logDeriv_sub_finsum_divisor_le_of_two_mul_le` with $`r = R / 2`. -/
 theorem norm_logDeriv_sub_finsum_divisor_half_le (hf : AnalyticOnNhd ℂ f (closedBall z₀ R))
     (hR : 0 < R) {M : ℝ} (hM : ∀ w ∈ sphere z₀ R, ‖f w‖ ≤ M * ‖f z₀‖)
     {z : ℂ} (hz : ‖z - z₀‖ ≤ R / 4) (hfz : f z ≠ 0) :
@@ -402,9 +413,9 @@ theorem norm_logDeriv_sub_finsum_divisor_half_le (hf : AnalyticOnNhd ℂ f (clos
         field_simp
         ring
 
-/-- At a zero `ρ ∈ U` of an analytic function `f` on a preconnected set `U` where `f` is not
-identically zero, if `ρ.re ≤ z.re` then `((z - ρ)⁻¹).re` is bounded above by the divisor-weighted
-term `(divisor f U ρ : ℝ) * ((z - ρ)⁻¹).re`. -/
+/-- At a zero $`\rho \in U` of an analytic function {lean}`f` on a preconnected set {lean}`U` where
+{lean}`f` is not identically zero, if {lean}`ρ.re ≤ z.re` then {lean}`((z - ρ)⁻¹).re` is bounded
+above by the divisor-weighted term {lean}`(divisor f U ρ : ℝ) * ((z - ρ)⁻¹).re`. -/
 theorem sub_inv_re_le_divisor_mul {U : Set ℂ} (hf : AnalyticOnNhd ℂ f U) (hU : IsPreconnected U)
     (h0 : ∃ w ∈ U, f w ≠ 0) {ρ z : ℂ} (hρ : ρ ∈ U) (hfρ : f ρ = 0) (hre : ρ.re ≤ z.re) :
     ((z - ρ)⁻¹).re ≤ (divisor f U ρ : ℝ) * ((z - ρ)⁻¹).re := by
@@ -414,10 +425,11 @@ theorem sub_inv_re_le_divisor_mul {U : Set ℂ} (hf : AnalyticOnNhd ℂ f U) (hU
     Complex.inv_re_nonneg.2 (by simpa using sub_nonneg.2 hre)
   exact le_mul_of_one_le_left hnonneg hD
 
-/-- Converts a norm bound on `logDeriv f z - ∑ᶠ ρ, divisor f U ρ / (z - ρ)` into a real-part
-upper bound retaining the divisor-weighted zero terms over any finite set `S : Finset ℂ`, provided
-`f` is analytic on `U`, its divisor on `U` has finite support, and every omitted zero
-`ρ ∈ U \ S` satisfies `ρ.re ≤ z.re`. -/
+/-- Converts a norm bound on {lean}`logDeriv f z - ∑ᶠ ρ, divisor f U ρ / (z - ρ)` into a real-part
+upper bound retaining the divisor-weighted zero terms over any finite set {lean}`S : Finset ℂ`,
+provided {lean}`f` is analytic on {lean}`U`, its divisor on {lean}`U` has finite support, and every
+omitted zero $`\rho \in U \setminus S` satisfies
+$`\operatorname{Re}(\rho) \le \operatorname{Re}(z)`. -/
 theorem neg_re_logDeriv_add_sum_divisor_le_of_norm_le
     {f : ℂ → ℂ} {U : Set ℂ} {z : ℂ} {B : ℝ}
     (hf : AnalyticOnNhd ℂ f U) (hfin : (MeromorphicOn.divisor f U).support.Finite) (S : Finset ℂ)
@@ -454,12 +466,13 @@ theorem neg_re_logDeriv_add_sum_divisor_le_of_norm_le
   rw [Complex.sub_re, hre_finsum] at h1
   linarith
 
-/-- **Retained-zero real-part form of Landau's lemma.** Let `f` be analytic on `closedBall z₀ R`
-with `2 r ≤ R` and `‖f w‖ ≤ M * ‖f z₀‖` on `sphere z₀ R`. Suppose `‖z - z₀‖ < r`, `f z ≠ 0`, and
-for a finite set `S : Finset ℂ`, every omitted zero `ρ ∈ closedBall z₀ r` (`ρ ∉ S`) of `f`
-satisfies `ρ.re ≤ z.re`. Then
-`-(logDeriv f z).re + ∑ ρ ∈ S, (divisor f (closedBall z₀ r) ρ : ℝ) * ((z - ρ)⁻¹).re ≤
-  4 * (r + ‖z - z₀‖) / (r - ‖z - z₀‖) ^ 2 * Real.log M`. -/
+/-- *Retained-zero real-part form of Landau's lemma.* Let {lean}`f` be analytic on
+{lean}`closedBall z₀ R` with $`2 r \le R` and $`\|f(w)\| \le M \cdot \|f(z_0)\|` on
+{lean}`sphere z₀ R`. Suppose $`\|z - z_0\| < r`, {lean}`f z ≠ 0`, and for a finite set
+{lean}`S : Finset ℂ`, every omitted zero $`\rho \in \operatorname{closedBall}(z_0, r)`
+($`\rho \notin S`) of {lean}`f` satisfies $`\operatorname{Re}(\rho) \le \operatorname{Re}(z)`. Then
+{lean}`-(logDeriv f z).re + ∑ ρ ∈ S, (divisor f (closedBall z₀ r) ρ : ℝ) * ((z - ρ)⁻¹).re ≤ 4 * (r + ‖z - z₀‖) / (r - ‖z - z₀‖) ^ 2 * Real.log M`.
+-/
 theorem neg_re_logDeriv_add_sum_divisor_le (hf : AnalyticOnNhd ℂ f (closedBall z₀ R))
     (hrR : 2 * r ≤ R) {M : ℝ} (hM : ∀ w ∈ sphere z₀ R, ‖f w‖ ≤ M * ‖f z₀‖)
     {z : ℂ} (hz : ‖z - z₀‖ < r) (hfz : f z ≠ 0) (S : Finset ℂ)
@@ -473,12 +486,13 @@ theorem neg_re_logDeriv_add_sum_divisor_le (hf : AnalyticOnNhd ℂ f (closedBall
     ((divisor f _).finiteSupport (isCompact_closedBall _ _)) S hre
     (hf.norm_logDeriv_sub_finsum_divisor_le_of_two_mul_le hrR hM hz hfz)
 
-/-- **Retained-zero real-part form of Landau's lemma** in the classical normalization. Let `f` be
-analytic on `closedBall z₀ R` with `R ≠ 0` and `‖f w‖ ≤ M * ‖f z₀‖` on `sphere z₀ R`. Suppose
-`‖z - z₀‖ ≤ R / 4`, `f z ≠ 0`, and for a finite set `S : Finset ℂ`, every omitted zero
-`ρ ∈ closedBall z₀ (R / 2)` (`ρ ∉ S`) of `f` satisfies `ρ.re ≤ z.re`. Then
-`-(logDeriv f z).re + ∑ ρ ∈ S, (divisor f (closedBall z₀ (R / 2)) ρ : ℝ) * ((z - ρ)⁻¹).re ≤
-  48 / R * Real.log M`. This is `AnalyticOnNhd.neg_re_logDeriv_add_sum_divisor_le` at `r = R / 2`.
+/-- *Retained-zero real-part form of Landau's lemma* in the classical normalization. Let {lean}`f`
+be analytic on {lean}`closedBall z₀ R` with $`R \ne 0` and $`\|f(w)\| \le M \cdot \|f(z_0)\|` on
+{lean}`sphere z₀ R`. Suppose $`\|z - z_0\| \le R / 4`, {lean}`f z ≠ 0`, and for a finite set
+{lean}`S : Finset ℂ`, every omitted zero $`\rho \in \operatorname{closedBall}(z_0, R / 2)`
+($`\rho \notin S`) of {lean}`f` satisfies $`\operatorname{Re}(\rho) \le \operatorname{Re}(z)`. Then
+{lean}`-(logDeriv f z).re + ∑ ρ ∈ S, (divisor f (closedBall z₀ (R / 2)) ρ : ℝ) * ((z - ρ)⁻¹).re ≤ 48 / R * Real.log M`.
+This is {name}`AnalyticOnNhd.neg_re_logDeriv_add_sum_divisor_le` at $`r = R / 2`.
 -/
 theorem neg_re_logDeriv_add_sum_divisor_half_le (hf : AnalyticOnNhd ℂ f (closedBall z₀ R))
     (hR : R ≠ 0) {M : ℝ} (hM : ∀ w ∈ sphere z₀ R, ‖f w‖ ≤ M * ‖f z₀‖)
@@ -493,10 +507,11 @@ theorem neg_re_logDeriv_add_sum_divisor_half_le (hf : AnalyticOnNhd ℂ f (close
     ((divisor f _).finiteSupport (isCompact_closedBall _ _)) S hre
     (hf.norm_logDeriv_sub_finsum_divisor_half_le hRpos hM hz hfz)
 
-/-- Retaining a single zero `ρ` on the horizontal line `Im = ρ.im` inside a divisor-sum upper
-bound: if `f` is analytic on `closedBall (σ₀ + ρ.im * I) r`, nonzero at the centre, and vanishes at
-`ρ` with `|ρ.re - σ₀| ≤ r` and `ρ.re ≤ σ`, then the `S = {ρ}` sum contributes at least
-`(σ - ρ.re)⁻¹`. -/
+/-- Retaining a single zero {lean}`ρ` on the horizontal line
+$`\operatorname{Im} = \operatorname{Im}(\rho)` inside a divisor-sum upper bound: if {lean}`f` is
+analytic on {lean}`closedBall (σ₀ + ρ.im * I) r`, nonzero at the centre, and vanishes at {lean}`ρ`
+with {lean}`|ρ.re - σ₀| ≤ r` and {lean}`ρ.re ≤ σ`, then the $`S = \{\rho\}` sum contributes at least
+{lean}`(σ - ρ.re)⁻¹`. -/
 theorem neg_re_logDeriv_add_sub_inv_le {σ₀ σ B : ℝ} {ρ : ℂ}
     (hf : AnalyticOnNhd ℂ f (closedBall ((σ₀ : ℂ) + ρ.im * Complex.I) r))
     (hfz₀ : f ((σ₀ : ℂ) + ρ.im * Complex.I) ≠ 0) (hρ : |ρ.re - σ₀| ≤ r) (hfρ : f ρ = 0)
@@ -524,11 +539,12 @@ end AnalyticOnNhd
 
 namespace TauCeti
 
-/-- **Uniform form of Landau's local lemma for nested radii.** For radii `r < r' < R` there is a
-constant `A`, depending only on `r, r', R`, with the following property. Let `f` be analytic on
-`closedBall z₀ R` with `f z₀ ≠ 0` and `‖f w‖ ≤ M ‖f z₀‖` on `sphere z₀ R`. Then at every `z` with
-`‖z - z₀‖ ≤ r` and `f z ≠ 0`, `logDeriv f z` differs from the divisor sum over
-`closedBall z₀ r'` by at most `A log M`. -/
+/-- *Uniform form of Landau's local lemma for nested radii.* For radii $`r < r' < R` there is a
+constant $`A`, depending only on $`r, r', R`, with the following property. Let $`f` be analytic on
+$`\operatorname{closedBall}(z_0, R)` with $`f z_0 \ne 0` and $`\|f w\| \le M \|f z_0\|` on
+$`\operatorname{sphere}(z_0, R)`. Then at every $`z` with $`\|z - z_0\| \le r` and $`f z \ne 0`,
+$`\operatorname{logDeriv}(f, z)` differs from the divisor sum over
+$`\operatorname{closedBall}(z_0, r')` by at most $`A \log M`. -/
 theorem exists_norm_logDeriv_sub_finsum_divisor_le {r r' R : ℝ} (hrr' : r < r') (hr'R : r' < R) :
     ∃ A : ℝ, ∀ {f : ℂ → ℂ} {z₀ z : ℂ} {M : ℝ}, AnalyticOnNhd ℂ f (closedBall z₀ R) →
       (∀ w ∈ sphere z₀ R, ‖f w‖ ≤ M * ‖f z₀‖) → f z₀ ≠ 0 → ‖z - z₀‖ ≤ r → f z ≠ 0 →
@@ -546,14 +562,16 @@ theorem exists_norm_logDeriv_sub_finsum_divisor_le {r r' R : ℝ} (hrr' : r < r'
     (mul_le_mul_of_nonneg_right ?_ (Real.log_nonneg hM1))
   gcongr <;> nlinarith
 
-/-- **Uniform disc form of Landau's retained-zero inequality.** Fix a nonzero radius `R ≠ 0`, a
-centre lower bound `b > 0`, a growth factor `c`, and a base `K₀ > 1`. There is a constant `A > 0`
-depending only on `(R, b, c, K₀)` such that for every `f` analytic on `closedBall z₀ R` with
-`b ≤ ‖f z₀‖` and `‖f w‖ ≤ c * K` on `sphere z₀ R` (`K₀ ≤ K`), at every `z` with `‖z - z₀‖ ≤ R / 4`,
-`f z ≠ 0`, and for every finite set `S : Finset ℂ` such that every omitted zero
-`ρ ∈ closedBall z₀ (R / 2)` (`ρ ∉ S`) satisfies `ρ.re ≤ z.re`,
-`-(logDeriv f z).re + ∑ ρ ∈ S, (divisor f (closedBall z₀ (R / 2)) ρ : ℝ) * ((z - ρ)⁻¹).re ≤
-  A * Real.log K`. -/
+/-- *Uniform disc form of Landau's retained-zero inequality.* Fix a nonzero radius $`R \ne 0`, a
+centre lower bound $`b > 0`, a growth factor {lean}`c`, and a base $`K_0 > 1`. There is a constant
+$`A > 0` depending only on $`(R, b, c, K_0)` such that for every $`f` analytic on
+$`\operatorname{closedBall}(z_0, R)` with $`b \le \|f z_0\|` and $`\|f(w)\| \le c \cdot K` on
+$`\operatorname{sphere}(z_0, R)` ($`K_0 \le K`), at every $`z` with $`\|z - z_0\| \le R / 4`,
+$`f z \ne 0`, and for every finite set $`S`, a {name}`Finset` of elements of $`\mathbb{C}` such that
+every omitted zero $`\rho \in \operatorname{closedBall}(z_0, R / 2)` ($`\rho \notin S`) satisfies
+$`\operatorname{Re}(\rho) \le \operatorname{Re}(z)`,
+$`-\operatorname{Re}(\operatorname{logDeriv}(f, z)) + \sum_{\rho \in S} \operatorname{divisor}(f, \operatorname{closedBall}(z_0, R / 2))(\rho) \cdot \operatorname{Re}((z - \rho)^{-1}) \le A \cdot \log K`.
+-/
 theorem exists_neg_re_logDeriv_add_sum_divisor_half_le
     {R b c K₀ : ℝ} (hR : R ≠ 0) (hb : 0 < b) (hK₀ : 1 < K₀) :
     ∃ A : ℝ, 0 < A ∧ ∀ {f : ℂ → ℂ} {z₀ z : ℂ} {K : ℝ},
@@ -592,17 +610,19 @@ theorem exists_neg_re_logDeriv_add_sum_divisor_half_le
     (by positivity : (0 : ℝ) ≤ 48 / R)
   linarith
 
-/-- **Horizontal-strip specialization of Landau's retained-zero inequality.** Fix a real
-coordinate `x₀`, a radius `R > 0`, a centre lower bound `b > 0`, a growth factor `c`, a base
-`K₀ > 1`, and a norm slack `a ≥ |x₀| + R`. There is a constant `A > 0` such that for every `t`,
-every `f` analytic on `closedBall (x₀ + t * I) R` with `b ≤ ‖f (x₀ + t * I)‖` and
-`‖f w‖ ≤ c * K` (`K₀ ≤ K`) at every `w ∈ sphere (x₀ + t * I) R` with `x₀ - R ≤ w.re` and
-`‖w‖ ≤ |t| + a`, at every `σ` with `x₀ - R / 4 ≤ σ ≤ x₀` and `f (σ + t * I) ≠ 0`, and for every
-finite set `S : Finset ℂ` such that every omitted zero `ρ ∈ closedBall (x₀ + t * I) (R / 2)`
-(`ρ ∉ S`) satisfies `ρ.re ≤ σ`,
-`-(logDeriv f (σ + t * I)).re +
-  ∑ ρ ∈ S, (divisor f (closedBall (x₀ + t * I) (R / 2)) ρ : ℝ) * ((σ + t * I - ρ)⁻¹).re ≤
-  A * Real.log K`. -/
+/-- *Horizontal-strip specialization of Landau's retained-zero inequality.* Fix a real coordinate
+{lean}`x₀`, a radius $`R > 0`, a centre lower bound $`b > 0`, a growth factor {lean}`c`, a base
+$`K_0 > 1`, and a norm slack $`a \ge |x_0| + R`. There is a constant $`A > 0` such that for every
+$`t`, every $`f` analytic on $`\operatorname{closedBall}(x_0 + t \cdot I, R)` with
+$`b \le \|f(x_0 + t \cdot I)\|` and $`\|f(w)\| \le c \cdot K` ($`K_0 \le K`) at every
+$`w \in \operatorname{sphere}(x_0 + t \cdot I, R)` with $`x_0 - R \le \operatorname{Re}(w)` and
+$`\|w\| \le |t| + a`, at every $`\sigma` with $`x_0 - R / 4 \le \sigma \le x_0` and
+$`f(\sigma + t \cdot I) \ne 0`, and for every finite set $`S`, a {name}`Finset` of elements of
+$`\mathbb{C}` such that every omitted zero
+$`\rho \in \operatorname{closedBall}(x_0 + t \cdot I, R / 2)` ($`\rho \notin S`) satisfies
+$`\operatorname{Re}(\rho) \le \sigma`,
+$`-\operatorname{Re}(\operatorname{logDeriv}(f, \sigma + t \cdot I)) + \sum_{\rho \in S} \operatorname{divisor}(f, \operatorname{closedBall}(x_0 + t \cdot I, R / 2))(\rho) \cdot \operatorname{Re}((\sigma + t \cdot I - \rho)^{-1}) \le A \cdot \log K`.
+-/
 theorem exists_neg_re_logDeriv_add_sum_divisor_half_le_ofReal_add_mul_I
     {x₀ R b c K₀ a : ℝ} (hR : 0 < R) (hb : 0 < b) (hK₀ : 1 < K₀) (ha : |x₀| + R ≤ a) :
     ∃ A : ℝ, 0 < A ∧ ∀ {f : ℂ → ℂ} {σ t K : ℝ},
@@ -633,12 +653,15 @@ theorem exists_neg_re_logDeriv_add_sum_divisor_half_le_ofReal_add_mul_I
     simpa [abs_le] using ⟨by linarith, by linarith⟩
   exact hLandau hf hb₀ hM hz hfz S (fun ρ hρ hρS hfρ ↦ by simpa using hre ρ hρ hρS hfρ) hK
 
-/-- **Local-to-global single-zero extension for `-Re (logDeriv f)`.** Given a local retained-zero
-bound on `σ₁ ≤ σ ≤ σ₀` with `σ₀ - r ≤ ρ.re` (on `closedBall (σ₀ + ρ.im * I) r`), a half-plane
-bound `-(logDeriv f (σ + ρ.im * I)).re ≤ A₂ * L` for `σ₁ ≤ σ`, and a positive lower bound
-`0 < L₀ ≤ L` on the growth scale, if `ρ` is a zero of `f` with `ρ.re ≤ σ₁` and `0 < d` satisfies
-`d ≤ σ₀ - σ₁` and `d ≤ σ₁ - (σ₀ - r)`, then
-`-(logDeriv f (σ + ρ.im * I)).re + (σ - ρ.re)⁻¹ ≤ max A₁ (A₂ + d⁻¹ / L₀) * L`. -/
+/-- *Local-to-global single-zero extension for $`-\operatorname{Re}(\operatorname{logDeriv}(f))`.*
+Given a local retained-zero bound on $`\sigma_1 \le \sigma \le \sigma_0` with {lean}`σ₀ - r ≤ ρ.re`
+(on {lean}`closedBall ((σ₀ : ℂ) + ρ.im * Complex.I) r`), a half-plane bound
+{lean}`-(logDeriv f ((σ : ℂ) + ρ.im * Complex.I)).re ≤ A₂ * L` for $`\sigma_1 \le \sigma`, and a
+positive lower bound $`0 < L_0 \le L` on the growth scale, if {lean}`ρ` is a zero of {lean}`f` with
+{lean}`ρ.re ≤ σ₁` and $`0 < d` satisfies $`d \le \sigma_0 - \sigma_1` and
+$`d \le \sigma_1 - (\sigma_0 - r)`, then
+{lean}`-(logDeriv f ((σ : ℂ) + ρ.im * Complex.I)).re + (σ - ρ.re)⁻¹ ≤ max A₁ (A₂ + d⁻¹ / L₀) * L`.
+-/
 theorem neg_re_logDeriv_add_sub_inv_le_max_mul
     {f : ℂ → ℂ} {ρ : ℂ} {σ₁ σ₀ σ r d A₁ A₂ L₀ L : ℝ}
     (hσ₁ : σ₁ ≤ σ) (hd : 0 < d) (hd₁ : d ≤ σ₀ - σ₁) (hd₂ : d ≤ σ₁ - (σ₀ - r))
@@ -673,9 +696,9 @@ end TauCeti
 
 /-! ### Example
 
-For the polynomial `f z = z - 1` on `closedBall 0 4` one may take `M = 5`, since
-`‖w - 1‖ ≤ 5 = 5 ‖f 0‖` on `sphere 0 4`. Near `0` the logarithmic derivative is then its
-partial-fraction part over the zeros in `closedBall 0 2` up to `12 log 5`. -/
+For the polynomial $`f(z) = z - 1` on {lean}`closedBall 0 4` one may take $`M = 5`, since
+$`\|w - 1\| \le 5 = 5 \|f 0\|` on {lean}`sphere 0 4`. Near $`0` the logarithmic derivative is then
+its partial-fraction part over the zeros in {lean}`closedBall 0 2` up to $`12 \log 5`. -/
 
 example {z : ℂ} (hz : ‖z‖ ≤ 1) (hz1 : z ≠ 1) :
     ‖logDeriv (· - 1) z - ∑ᶠ ρ, (divisor (· - 1 : ℂ → ℂ) (closedBall 0 2) ρ : ℂ) / (z - ρ)‖ ≤

@@ -16,45 +16,48 @@ import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import TauCeti.Topology.Covering.Proper
 import TauCeti.Topology.Homotopy.Covering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwarz--Christoffel primitive as a covering map
 
-Let `F = schwarzChristoffelPrimitive a e z₀` and let `P` be the range of the compactified boundary
-path `schwarzChristoffelCompactifiedBoundary a e z₀`.  Assume, as in
-`TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Image`, that every finite prevertex is
-integrable and that the total exponent is less than `-1`.
+Let $`F = \operatorname{schwarzChristoffelPrimitive}(a, e, z_0)` and let $`P` be the range of the
+compactified boundary path $`\operatorname{schwarzChristoffelCompactifiedBoundary}(a, e, z_0)`.
+Assume, as in {module}`TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Image`, that every
+finite prevertex is integrable and that the total exponent is less than $`-1`.
 
-The primitive has nonvanishing derivative, so on the upper half-plane it is a local
-homeomorphism.  It is also proper over the complement of `P`
-(`isCompact_upperHalfPlaneSet_inter_preimage_schwarzChristoffelPrimitive`).  A proper local
-homeomorphism is a covering map, so `F`, viewed on `ℍ`, is a covering map over the complement of
-`P`.
+The primitive has nonvanishing derivative, so on the upper half-plane it is a local homeomorphism.
+It is also proper over the complement of $`P`
+({name (full := TauCeti.isCompact_upperHalfPlaneSet_inter_preimage_schwarzChristoffelPrimitive)}`isCompact_upperHalfPlaneSet_inter_preimage_schwarzChristoffelPrimitive`).
+A proper local homeomorphism is a covering map, so $`F`, viewed on $`\mathbb{H}`, is a covering map
+over the complement of $`P`.
 
 This is the topological core of the argument that the Schwarz--Christoffel map is univalent.  If
-a simply connected set `W` avoids `P` and contains the image of the upper half-plane, then the
-upper half-plane is a path-connected covering space of `W`.  Such a covering is trivial, so `F` is
-injective, and by connectedness its image is all of `W`.  For a convex polygon, the interior of
-the polygon is a natural choice of `W`.  To use it, one must know that the image lies inside the
+a simply connected set $`W` avoids $`P` and contains the image of the upper half-plane, then the
+upper half-plane is a path-connected covering space of $`W`.  Such a covering is trivial, so $`F` is
+injective, and by connectedness its image is all of $`W`.  For a convex polygon, the interior of
+the polygon is a natural choice of $`W`.  To use it, one must know that the image lies inside the
 polygon and does not meet its sides.
 
 ## Main results
 
-* `TauCeti.isLocalHomeomorphOn_schwarzChristoffelPrimitive` -- the primitive is a local
+* {forward}`TauCeti.isLocalHomeomorphOn_schwarzChristoffelPrimitive` -- the primitive is a local
   homeomorphism on the upper half-plane.
-* `TauCeti.isCoveringMapOn_schwarzChristoffelPrimitive_of_isCompact_preimage` -- on `ℍ`, the
-  primitive is a covering map over every open set where it is proper.
-* `TauCeti.isCoveringMapOn_schwarzChristoffelPrimitive` -- on `ℍ`, the primitive is a covering
-  map over the complement of the compactified boundary path.
-* `TauCeti.bijOn_schwarzChristoffelPrimitive_of_subset` -- the primitive maps the upper
+* {forward}`TauCeti.isCoveringMapOn_schwarzChristoffelPrimitive_of_isCompact_preimage` -- on
+  $`\mathbb{H}`, the primitive is a covering map over every open set where it is proper.
+* {forward}`TauCeti.isCoveringMapOn_schwarzChristoffelPrimitive` -- on $`\mathbb{H}`, the primitive
+  is a covering map over the complement of the compactified boundary path.
+* {forward}`TauCeti.bijOn_schwarzChristoffelPrimitive_of_subset` -- the primitive maps the upper
   half-plane bijectively onto every simply connected set that avoids the boundary path and
   contains the image.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
-* O. Forster, *Lectures on Riemann Surfaces*, Section 4.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
+* O. Forster, _Lectures on Riemann Surfaces_, Section 4.
 -/
 
 public section
@@ -67,7 +70,7 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **The Schwarz--Christoffel primitive is a local homeomorphism on the upper half-plane.**
+/-- *The Schwarz--Christoffel primitive is a local homeomorphism on the upper half-plane.*
 Its derivative is nonzero throughout this domain. -/
 theorem isLocalHomeomorphOn_schwarzChristoffelPrimitive (a e : ι → ℝ) (z₀ : UpperHalfPlane) :
     IsLocalHomeomorphOn (schwarzChristoffelPrimitive a e z₀) upperHalfPlaneSet := by
@@ -81,10 +84,10 @@ theorem isLocalHomeomorphOn_schwarzChristoffelPrimitive (a e : ι → ℝ) (z₀
   exact ⟨hf.toOpenPartialHomeomorph _, hf.mem_toOpenPartialHomeomorph_source, fun w _ => by
     rw [hf.toOpenPartialHomeomorph_coe]⟩
 
-/-- **The Schwarz--Christoffel primitive is a covering map over an open set where it is
-proper.**  Viewed as a map on `ℍ`, the primitive is a covering map over every open set `U` such
-that the points of the upper half-plane sent into any compact subset of `U` form a compact set.
-No assumption on the exponents is needed: the primitive is always a local homeomorphism. -/
+/-- *The Schwarz--Christoffel primitive is a covering map over an open set where it is proper.*
+Viewed as a map on $`\mathbb{H}`, the primitive is a covering map over every open set {lean}`U` such
+that the points of the upper half-plane sent into any compact subset of {lean}`U` form a compact
+set. No assumption on the exponents is needed: the primitive is always a local homeomorphism. -/
 theorem isCoveringMapOn_schwarzChristoffelPrimitive_of_isCompact_preimage (a e : ι → ℝ)
     (z₀ : UpperHalfPlane) {U : Set ℂ} (hU : IsOpen U)
     (hK : ∀ K ⊆ U, IsCompact K →
@@ -106,9 +109,9 @@ theorem isCoveringMapOn_schwarzChristoffelPrimitive_of_isCompact_preimage (a e :
   rw [himage]
   exact hK K hKU hK'
 
-/-- **The Schwarz--Christoffel primitive is a covering map off its boundary path.**  Viewed as a
-map on `ℍ`, the primitive is a covering map over the complement of the compactified boundary
-path, provided every finite prevertex is integrable and the total exponent is less than `-1`. -/
+/-- *The Schwarz--Christoffel primitive is a covering map off its boundary path.* Viewed as a map on
+$`\mathbb{H}`, the primitive is a covering map over the complement of the compactified boundary
+path, provided every finite prevertex is integrable and the total exponent is less than $`-1`. -/
 theorem isCoveringMapOn_schwarzChristoffelPrimitive (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     (hfinite : ∀ j, -1 < ∑ i with a i = a j, e i) (hinfty : ∑ i, e i < -1) :
     IsCoveringMapOn (fun τ : ℍ => schwarzChristoffelPrimitive a e z₀ τ)
@@ -120,10 +123,10 @@ theorem isCoveringMapOn_schwarzChristoffelPrimitive (a e : ι → ℝ) (z₀ : U
     fun K hKP hK => isCompact_upperHalfPlaneSet_inter_preimage_schwarzChristoffelPrimitive a e z₀
       hfinite hinfty hK.isClosed (subset_compl_iff_disjoint_right.mp hKP)
 
-/-- **The Schwarz--Christoffel primitive is a bijection onto a simply connected region avoiding
-its boundary path.**  If the image of the upper half-plane lies in a simply connected set `W`
+/-- *The Schwarz--Christoffel primitive is a bijection onto a simply connected region avoiding
+its boundary path.*  If the image of the upper half-plane lies in a simply connected set {lean}`W`
 disjoint from the compactified boundary path, then the primitive maps the upper half-plane
-bijectively onto `W`. -/
+bijectively onto {lean}`W`. -/
 theorem bijOn_schwarzChristoffelPrimitive_of_subset (a e : ι → ℝ) (z₀ : UpperHalfPlane)
     (hfinite : ∀ j, -1 < ∑ i with a i = a j, e i) (hinfty : ∑ i, e i < -1) {W : Set ℂ}
     [SimplyConnectedSpace W]

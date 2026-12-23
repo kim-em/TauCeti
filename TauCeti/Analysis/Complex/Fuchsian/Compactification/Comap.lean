@@ -12,64 +12,71 @@ public import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Holomorphic
 import TauCeti.Analysis.Complex.Fuchsian.Compactification.Meromorphic
 import TauCeti.Analysis.Complex.Fuchsian.Covolume
 import TauCeti.Analysis.Complex.RiemannSurface.LocalNormalForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling meromorphic functions back along maps of compactified quotients
 
-An inclusion `Δ ≤ Γ` of discrete subgroups of `PSL(2, ℝ)` induces a holomorphic map
-`Subgroup.compactifiedQuotientMap` of their compactified quotients. It is never constant: a
-discrete subgroup is countable, so its orbits in the uncountable upper half-plane are countable,
-and points in different orbits have different images. Pulling back along it therefore embeds the
-field of meromorphic functions on the compactified quotient of `Γ` into that of `Δ`. For
-congruence subgroups these are the level maps between fields of modular functions, for example
-the inclusion of the field of the level-one curve `X(1)` into that of `X(N)`.
+An inclusion $`\Delta \le \Gamma` of discrete subgroups of $`\operatorname{PSL}(2, \mathbb{R})`
+induces a holomorphic map {name}`Subgroup.compactifiedQuotientMap` of their compactified quotients.
+It is never constant: a discrete subgroup is countable, so its orbits in the uncountable upper
+half-plane are countable, and points in different orbits have different images. Pulling back along
+it therefore embeds the field of meromorphic functions on the compactified quotient of $`\Gamma`
+into that of $`\Delta`. For congruence subgroups these are the level maps between fields of modular
+functions, for example the inclusion of the field of the level-one curve $`X(1)` into that of
+$`X(N)`.
 
-For a discrete subgroup `Γ`, pulling back along the orbit projection restricts each meromorphic
-function on its compactified quotient to a meromorphic function on the upper half-plane.
+For a discrete subgroup $`\Gamma`, pulling back along the orbit projection restricts each
+meromorphic function on its compactified quotient to a meromorphic function on the upper half-plane.
 
-If `Γ' = g Γ g⁻¹`, translation by `g` induces a biholomorphism of compactified quotients
-(`Subgroup.CompactifiedQuotient.conjBiholomorph`), and pulling back along it is an isomorphism of
-function fields `M(X_Γ') ≃ M(X_Γ)`. For `g` in the normalizer of `Γ` this is an automorphism of
-`M(X_Γ)`, `F ↦ F ∘ g`. These automorphisms form a right action of the normalizer, trivial on `Γ`
-itself, and they fix the pullbacks of functions from the compactified quotient of any larger group
-containing `g`. For `Γ(N) ⊴ SL(2, ℤ)` this is the action of `SL(2, ℤ/Nℤ) / {±1}` on the function
-field of `X(N)` by fractional linear maps, which fixes the functions pulled back from `X(1)`.
+If $`\Gamma' = g \Gamma g^{-1}`, translation by $`g` induces a biholomorphism of compactified
+quotients ({name}`Subgroup.CompactifiedQuotient.conjBiholomorph`), and pulling back along it is an
+isomorphism of function fields $`M(X_{\Gamma}') \simeq M(X_{\Gamma})`. For $`g` in the normalizer of
+$`\Gamma` this is an automorphism of $`M(X_{\Gamma})`, $`F \mapsto F \circ g`. These automorphisms
+form a right action of the normalizer, trivial on $`\Gamma` itself, and they fix the pullbacks of
+functions from the compactified quotient of any larger group containing $`g`. For
+$`\Gamma(N) \trianglelefteq \operatorname{SL}(2, \mathbb{Z})` this is the action of
+$`\operatorname{SL}(2, \mathbb{Z}/N\mathbb{Z}) / \{\pm 1\}` on the function field of $`X(N)` by
+fractional linear maps, which fixes the functions pulled back from $`X(1)`.
 
 ## Main declarations
 
-* `Subgroup.exists_compactifiedQuotientMap_ne`: the map of compactified quotients is not
+* {forward}`Subgroup.exists_compactifiedQuotientMap_ne`: the map of compactified quotients is not
   constant.
-* `Subgroup.tendsto_ofQuotient_mk_nhdsNE`: the orbit projection `ℍ → X(Γ)` sends punctured
-  neighbourhoods of `τ` to punctured neighbourhoods of the orbit of `τ`.
-* `Subgroup.compactifiedQuotientUpperHalfPlaneComap` restricts a meromorphic function to the
-  upper half-plane. `Subgroup.compactifiedQuotientUpperHalfPlaneComap_apply` gives its value at
-  a point by evaluation at the corresponding orbit, and
-  `Subgroup.order_compactifiedQuotientUpperHalfPlaneComap` its order at `τ`: the order at the orbit
-  times the order of the stabilizer of `τ`.
-* `Subgroup.compactifiedQuotientComap`: the pullback of meromorphic functions, as a homomorphism of
-  `ℂ`-algebras.
-* `Subgroup.compactifiedQuotientComap_injective`: the pullback is a field embedding.
-* `Subgroup.compactifiedQuotientComap_mem_holomorphicSubalgebra_iff`: the pullback is holomorphic
-  on the image of the upper half-plane exactly when the original function is.
-* `Subgroup.compactifiedQuotientComap_refl` and `Subgroup.compactifiedQuotientComap_trans`: it is
-  functorial in the subgroup inclusion.
-* `Subgroup.compactifiedQuotientConjComap`: the pullback along the biholomorphism induced by a
-  conjugation, as an isomorphism of `ℂ`-algebras, with its composition law
-  `Subgroup.compactifiedQuotientConjComap_trans` and its compatibility
-  `Subgroup.compactifiedQuotientConjComap_compactifiedQuotientComap` with the pullbacks along
-  inclusions.
-* `Subgroup.compactifiedQuotientNormalizerComap`: the right action of the normalizer of `Γ` on the
-  function field, trivial on `Γ` (`Subgroup.compactifiedQuotientNormalizerComap_eq_one`) and fixing
-  pullbacks from larger groups
-  (`Subgroup.unop_compactifiedQuotientNormalizerComap_compactifiedQuotientComap`).
+* {forward}`Subgroup.tendsto_ofQuotient_mk_nhdsNE`: the orbit projection $`\mathbb{H} \to X(\Gamma)`
+  sends punctured neighbourhoods of $`\tau` to punctured neighbourhoods of the orbit of $`\tau`.
+* {forward}`Subgroup.compactifiedQuotientUpperHalfPlaneComap` restricts a meromorphic function to
+  the upper half-plane. {forward}`Subgroup.compactifiedQuotientUpperHalfPlaneComap_apply` gives its
+  value at a point by evaluation at the corresponding orbit, and
+  {forward}`Subgroup.order_compactifiedQuotientUpperHalfPlaneComap` its order at $`\tau`: the order
+  at the orbit times the order of the stabilizer of $`\tau`.
+* {forward}`Subgroup.compactifiedQuotientComap`: the pullback of meromorphic functions, as a
+  homomorphism of $`\mathbb{C}`-algebras.
+* {forward}`Subgroup.compactifiedQuotientComap_injective`: the pullback is a field embedding.
+* {forward}`Subgroup.compactifiedQuotientComap_mem_holomorphicSubalgebra_iff`: the pullback is
+  holomorphic on the image of the upper half-plane exactly when the original function is.
+* {forward}`Subgroup.compactifiedQuotientComap_refl` and
+  {forward}`Subgroup.compactifiedQuotientComap_trans`: it is functorial in the subgroup inclusion.
+* {forward}`Subgroup.compactifiedQuotientConjComap`: the pullback along the biholomorphism induced
+  by a conjugation, as an isomorphism of $`\mathbb{C}`-algebras, with its composition law
+  {forward}`Subgroup.compactifiedQuotientConjComap_trans` and its compatibility
+  {forward}`Subgroup.compactifiedQuotientConjComap_compactifiedQuotientComap` with the pullbacks
+  along inclusions.
+* {forward}`Subgroup.compactifiedQuotientNormalizerComap`: the right action of the normalizer of
+  $`\Gamma` on the function field, trivial on $`\Gamma`
+  ({forward}`Subgroup.compactifiedQuotientNormalizerComap_eq_one`) and fixing pullbacks from larger
+  groups ({forward}`Subgroup.unop_compactifiedQuotientNormalizerComap_compactifiedQuotientComap`).
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, §7.5 (the function fields of modular curves and the maps
   between them).
-* Goro Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Princeton
-  University Press, 1971, §6.1 (the action of `SL(2, ℤ)` on the modular functions of level `N`).
+* Goro Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, Princeton
+  University Press, 1971, §6.1 (the action of $`\operatorname{SL}(2, \mathbb{Z})` on the modular
+  functions of level $`N`).
 -/
 
 public noncomputable section
@@ -81,9 +88,10 @@ namespace Subgroup
 
 variable {Δ Γ Θ : Subgroup PSL(2, ℝ)}
 
-/-- **The map of compactified quotients is not constant.** For an inclusion `Δ ≤ Γ` with `Γ`
-discrete, the orbit of `I` under the countable group `Γ` is countable, so it misses a point of the
-uncountable upper half-plane, and the orbits of these two points have different images. -/
+/-- *The map of compactified quotients is not constant.* For an inclusion $`\Delta \le \Gamma` with
+{lean}`Γ` discrete, the orbit of $`I` under the countable group {lean}`Γ` is countable, so it misses
+a point of the uncountable upper half-plane, and the orbits of these two points have different
+images. -/
 theorem exists_compactifiedQuotientMap_ne [DiscreteTopology Γ] (h : Δ ≤ Γ) :
     ∃ x₁ x₂ : Δ.CompactifiedQuotient,
       compactifiedQuotientMap h x₁ ≠ compactifiedQuotientMap h x₂ := by
@@ -104,8 +112,9 @@ theorem exists_ofQuotient_mk_ne (Γ : Subgroup PSL(2, ℝ)) [Countable Γ] :
     orbitRel_apply.mp (Quotient.exact (ofQuotient_injective h))⟩
 
 open CompactifiedQuotient Filter Topology in
-/-- The orbit projection `π : ℍ → X(Γ)` sends punctured neighbourhoods of `τ` to punctured
-neighbourhoods of `π τ`: it is holomorphic and not constant, so its fibres are discrete. -/
+/-- The orbit projection $`\pi : \mathbb{H} \to X(\Gamma)` sends punctured neighbourhoods of
+{lean}`τ` to punctured neighbourhoods of $`\pi \tau`: it is holomorphic and not constant, so its
+fibres are discrete. -/
 theorem tendsto_ofQuotient_mk_nhdsNE (Γ : Subgroup PSL(2, ℝ)) [DiscreteTopology Γ] (τ : ℍ) :
     Tendsto (fun σ : ℍ ↦ (ofQuotient (Quotient.mk (orbitRel Γ ℍ) σ) : Γ.CompactifiedQuotient))
       (𝓝[≠] τ) (𝓝[≠] (ofQuotient (Quotient.mk _ τ))) := by
@@ -134,7 +143,7 @@ theorem compactifiedQuotientUpperHalfPlaneComap_apply (Γ : Subgroup PSL(2, ℝ)
   MeromorphicFunction.comap_apply ..
 
 open CompactifiedQuotient in
-/-- The finite part of the pullback is the finite part of `F` at the compactified image. -/
+/-- The finite part of the pullback is the finite part of {lean}`F` at the compactified image. -/
 @[simp]
 theorem finitePart_compactifiedQuotientUpperHalfPlaneComap (Γ : Subgroup PSL(2, ℝ))
     [DiscreteTopology Γ] (F : MeromorphicFunction Γ.CompactifiedQuotient) :
@@ -143,8 +152,8 @@ theorem finitePart_compactifiedQuotientUpperHalfPlaneComap (Γ : Subgroup PSL(2,
   rw [compactifiedQuotientUpperHalfPlaneComap, MeromorphicFunction.finitePart_comap]
 
 open CompactifiedQuotient in
-/-- **The order of the pullback.** At `τ`, the order of the pullback of `F` is the order of `F` at
-the orbit of `τ` times the order of the stabilizer of `τ`. -/
+/-- *The order of the pullback.* At {lean}`τ`, the order of the pullback of {lean}`F` is the order
+of {lean}`F` at the orbit of {lean}`τ` times the order of the stabilizer of {lean}`τ`. -/
 theorem order_compactifiedQuotientUpperHalfPlaneComap (Γ : Subgroup PSL(2, ℝ))
     [DiscreteTopology Γ] (F : MeromorphicFunction Γ.CompactifiedQuotient) (τ : ℍ) :
     MeromorphicFunction.order τ (compactifiedQuotientUpperHalfPlaneComap Γ F) =
@@ -152,9 +161,9 @@ theorem order_compactifiedQuotientUpperHalfPlaneComap (Γ : Subgroup PSL(2, ℝ)
   rw [MeromorphicFunction.order_apply, MeromorphicFunction.order_apply,
     finitePart_compactifiedQuotientUpperHalfPlaneComap, meromorphicOrderAt_comp_ofQuotient_mk]
 
-/-- **The pullback of meromorphic functions** along the map of compactified quotients induced by
-an inclusion `Δ ≤ Γ` of discrete subgroups of `PSL(2, ℝ)`, as a homomorphism of `ℂ`-algebras
-`F ↦ F ∘ compactifiedQuotientMap h`. -/
+/-- *The pullback of meromorphic functions* along the map of compactified quotients induced by an
+inclusion $`\Delta \le \Gamma` of discrete subgroups of $`\operatorname{PSL}(2, \mathbb{R})`, as a
+homomorphism of $`\mathbb{C}`-algebras $`F \mapsto F \circ` {lean}`compactifiedQuotientMap h`. -/
 def compactifiedQuotientComap [DiscreteTopology Δ] [DiscreteTopology Γ] (h : Δ ≤ Γ) :
     MeromorphicFunction Γ.CompactifiedQuotient →ₐ[ℂ] MeromorphicFunction Δ.CompactifiedQuotient :=
   MeromorphicFunction.comap (compactifiedQuotientMap h)
@@ -163,20 +172,21 @@ def compactifiedQuotientComap [DiscreteTopology Δ] [DiscreteTopology Γ] (h : �
 
 variable [DiscreteTopology Δ] [DiscreteTopology Γ] (h : Δ ≤ Γ)
 
-/-- The pullback of `F` takes the value of `F` at the image point. -/
+/-- The pullback of {lean}`F` takes the value of {lean}`F` at the image point. -/
 @[simp]
 theorem compactifiedQuotientComap_apply (F : MeromorphicFunction Γ.CompactifiedQuotient)
     (x : Δ.CompactifiedQuotient) :
     compactifiedQuotientComap h F x = F (compactifiedQuotientMap h x) := by
   rw [compactifiedQuotientComap, MeromorphicFunction.comap_apply]
 
-/-- The finite part of the pullback of `F` is the finite part of `F` at the image point. -/
+/-- The finite part of the pullback of {lean}`F` is the finite part of {lean}`F` at the image point.
+-/
 @[simp]
 theorem finitePart_compactifiedQuotientComap (F : MeromorphicFunction Γ.CompactifiedQuotient) :
     (compactifiedQuotientComap h F).finitePart = F.finitePart ∘ compactifiedQuotientMap h := by
   rw [compactifiedQuotientComap, MeromorphicFunction.finitePart_comap]
 
-/-- **The pullback is a field embedding.** -/
+/-- *The pullback is a field embedding.* -/
 theorem compactifiedQuotientComap_injective : Function.Injective (compactifiedQuotientComap h) :=
   MeromorphicFunction.comap_injective _ _ _
 
@@ -186,17 +196,17 @@ theorem compactifiedQuotientComap_refl (F : MeromorphicFunction Γ.CompactifiedQ
     compactifiedQuotientComap (le_refl Γ) F = F :=
   MeromorphicFunction.ext fun x ↦ by simp
 
-/-- **Functoriality of the pullback.** Pulling back along `Δ ≤ Θ` is pulling back along `Γ ≤ Θ`
-and then along `Δ ≤ Γ`. -/
+/-- *Functoriality of the pullback.* Pulling back along $`\Delta \le \Theta` is pulling back along
+$`\Gamma \le \Theta` and then along $`\Delta \le \Gamma`. -/
 theorem compactifiedQuotientComap_trans [DiscreteTopology Θ] (k : Γ ≤ Θ)
     (F : MeromorphicFunction Θ.CompactifiedQuotient) :
     compactifiedQuotientComap (h.trans k) F =
       compactifiedQuotientComap h (compactifiedQuotientComap k F) :=
   MeromorphicFunction.ext fun x ↦ by simp
 
-/-- **Holomorphy on the open curve.** The pullback of `F` has no pole at the orbit of any point of
-the upper half-plane exactly when `F` has none, since the map of compactified quotients sends the
-orbit of `τ` under `Δ` to its orbit under `Γ`. -/
+/-- *Holomorphy on the open curve.* The pullback of {lean}`F` has no pole at the orbit of any point
+of the upper half-plane exactly when {lean}`F` has none, since the map of compactified quotients
+sends the orbit of $`\tau` under {lean}`Δ` to its orbit under {lean}`Γ`. -/
 @[simp]
 theorem compactifiedQuotientComap_mem_holomorphicSubalgebra_iff
     {F : MeromorphicFunction Γ.CompactifiedQuotient} :
@@ -215,16 +225,17 @@ section Conj
 
 variable {Γ' Δ' : Subgroup PSL(2, ℝ)} [DiscreteTopology Γ'] {g g' : PSL(2, ℝ)}
 
-/-- **The pullback along a conjugation.** If `Γ' = g Γ g⁻¹`, pulling back along the
-biholomorphism of compactified quotients induced by `g`
-(`Subgroup.CompactifiedQuotient.conjBiholomorph`) is an isomorphism of function fields
-`M(X_Γ') ≃ₐ[ℂ] M(X_Γ)`. It sends `F` to the function whose value at the orbit of `z` is the
-value of `F` at the orbit of `g • z`. -/
+/-- *The pullback along a conjugation.* If $`\Gamma' = g \Gamma g^{-1}`, pulling back along the
+biholomorphism of compactified quotients induced by {lean}`g`
+({name}`Subgroup.CompactifiedQuotient.conjBiholomorph`) is an isomorphism of function fields
+$`M(X_{\Gamma'}) \simeq_{\mathbb{C}} M(X_{\Gamma})` (of $`\mathbb{C}`-algebras). It sends $`F` to
+the function whose value at the orbit of $`z` is the value of $`F` at the orbit of $`g \cdot z`. -/
 def compactifiedQuotientConjComap (h : ConjAct.toConjAct g • Γ = Γ') :
     MeromorphicFunction Γ'.CompactifiedQuotient ≃ₐ[ℂ] MeromorphicFunction Γ.CompactifiedQuotient :=
   MeromorphicFunction.comapAlgEquiv (CompactifiedQuotient.conjBiholomorph h)
 
-/-- The pullback of `F` along a conjugation takes the value of `F` at the image point. -/
+/-- The pullback of {lean}`F` along a conjugation takes the value of {lean}`F` at the image point.
+-/
 @[simp]
 theorem compactifiedQuotientConjComap_apply (h : ConjAct.toConjAct g • Γ = Γ')
     (F : MeromorphicFunction Γ'.CompactifiedQuotient) (x : Γ.CompactifiedQuotient) :
@@ -232,8 +243,8 @@ theorem compactifiedQuotientConjComap_apply (h : ConjAct.toConjAct g • Γ = Γ
   rw [compactifiedQuotientConjComap, MeromorphicFunction.comapAlgEquiv_apply,
     CompactifiedQuotient.coe_conjBiholomorph]
 
-/-- The finite part of the pullback of `F` along a conjugation is the finite part of `F` at the
-image point. -/
+/-- The finite part of the pullback of {lean}`F` along a conjugation is the finite part of {lean}`F`
+at the image point. -/
 @[simp]
 theorem finitePart_compactifiedQuotientConjComap (h : ConjAct.toConjAct g • Γ = Γ')
     (F : MeromorphicFunction Γ'.CompactifiedQuotient) :
@@ -241,8 +252,8 @@ theorem finitePart_compactifiedQuotientConjComap (h : ConjAct.toConjAct g • Γ
   rw [compactifiedQuotientConjComap, MeromorphicFunction.finitePart_comapAlgEquiv,
     CompactifiedQuotient.coe_conjBiholomorph]
 
-/-- The inverse of the pullback along the conjugation by `g` is the pullback along the
-conjugation by `g⁻¹`. -/
+/-- The inverse of the pullback along the conjugation by {lean}`g` is the pullback along the
+conjugation by $`g^{-1}`. -/
 @[simp]
 theorem compactifiedQuotientConjComap_symm (h : ConjAct.toConjAct g • Γ = Γ') :
     (compactifiedQuotientConjComap h).symm =
@@ -251,7 +262,7 @@ theorem compactifiedQuotientConjComap_symm (h : ConjAct.toConjAct g • Γ = Γ'
   rw [compactifiedQuotientConjComap, MeromorphicFunction.comapAlgEquiv_symm,
     CompactifiedQuotient.conjBiholomorph_symm, compactifiedQuotientConjComap]
 
-/-- Pulling back along the conjugation by an element of `Γ` does nothing. -/
+/-- Pulling back along the conjugation by an element of {lean}`Γ` does nothing. -/
 @[simp]
 theorem compactifiedQuotientConjComap_of_mem (hg : g ∈ Γ) (h : ConjAct.toConjAct g • Γ = Γ) :
     compactifiedQuotientConjComap h = AlgEquiv.refl :=
@@ -259,8 +270,9 @@ theorem compactifiedQuotientConjComap_of_mem (hg : g ∈ Γ) (h : ConjAct.toConj
     rw [compactifiedQuotientConjComap_apply, compactifiedQuotientConj_of_mem hg, id,
       AlgEquiv.coe_refl, id]
 
-/-- **Functoriality of the pullback along conjugations.** Pulling back along the conjugation by
-`g' * g` is pulling back along the conjugation by `g'` and then along the conjugation by `g`. -/
+/-- *Functoriality of the pullback along conjugations.* Pulling back along the conjugation by
+$`g' \cdot g` is pulling back along the conjugation by {lean}`g'` and then along the conjugation by
+{lean}`g`. -/
 theorem compactifiedQuotientConjComap_trans {Γ'' : Subgroup PSL(2, ℝ)} [DiscreteTopology Γ'']
     (h : ConjAct.toConjAct g • Γ = Γ') (h' : ConjAct.toConjAct g' • Γ' = Γ'') :
     compactifiedQuotientConjComap (by rw [map_mul, mul_smul, h, h'] :
@@ -271,9 +283,10 @@ theorem compactifiedQuotientConjComap_trans {Γ'' : Subgroup PSL(2, ℝ)} [Discr
       compactifiedQuotientConjComap_apply, compactifiedQuotientConjComap_apply,
       ← compactifiedQuotientConj_comp h h', Function.comp_apply]
 
-/-- **Pulling back along conjugations commutes with the level maps.** If `g` conjugates `Δ ≤ Γ` to
-`Δ' ≤ Γ'`, then pulling back from `Γ'` to `Δ'` and then along the conjugation of `Δ` agrees with
-pulling back along the conjugation of `Γ` and then from `Γ` to `Δ`. -/
+/-- *Pulling back along conjugations commutes with the level maps.* If {lean}`g` conjugates
+$`\Delta \le \Gamma` to $`\Delta' \le \Gamma'`, then pulling back from {lean}`Γ'` to {lean}`Δ'` and
+then along the conjugation of {lean}`Δ` agrees with pulling back along the conjugation of {lean}`Γ`
+and then from {lean}`Γ` to {lean}`Δ`. -/
 theorem compactifiedQuotientConjComap_compactifiedQuotientComap [DiscreteTopology Δ']
     (hΔ : ConjAct.toConjAct g • Δ = Δ') (hΓ : ConjAct.toConjAct g • Γ = Γ') (hle : Δ ≤ Γ)
     (hle' : Δ' ≤ Γ') (F : MeromorphicFunction Γ'.CompactifiedQuotient) :
@@ -289,11 +302,12 @@ end Conj
 section Normalizer
 
 variable (Γ) in
-/-- **The normalizer acts on the function field.** An element `g` of the normalizer of a discrete
-`Γ` acts on the meromorphic functions on the compactified quotient of `Γ` by pulling back along
-the biholomorphism induced by `g`, sending `F` to the function `Γ z ↦ F (Γ (g • z))`. This is a
-right action, `F ↦ F ∘ g`: acting by `g * g'` is acting by `g` and then by `g'`. So it is a
-homomorphism to the opposite of the automorphism group of the function field. -/
+/-- *The normalizer acts on the function field.* An element $`g` of the normalizer of a discrete
+{lean}`Γ` acts on the meromorphic functions on the compactified quotient of {lean}`Γ` by pulling
+back along the biholomorphism induced by $`g`, sending $`F` to the function
+$`\Gamma z \mapsto F (\Gamma (g \cdot z))`. This is a right action, $`F \mapsto F \circ g`: acting
+by $`g \cdot g'` is acting by $`g` and then by $`g'`. So it is a homomorphism to the opposite of the
+automorphism group of the function field. -/
 def compactifiedQuotientNormalizerComap :
     normalizer (Γ : Set PSL(2, ℝ)) →*
       (MeromorphicFunction Γ.CompactifiedQuotient ≃ₐ[ℂ]
@@ -304,21 +318,22 @@ def compactifiedQuotientNormalizerComap :
     rw [← op_mul, AlgEquiv.aut_mul]
     exact congrArg op (compactifiedQuotientConjComap_trans _ _)
 
-/-- The action of an element `g` of the normalizer sends `F` to its pullback along the conjugation
-by `g`. -/
+/-- The action of an element {lean}`g` of the normalizer sends $`F` to its pullback along the
+conjugation by {lean}`g`. -/
 theorem unop_compactifiedQuotientNormalizerComap (g : normalizer (Γ : Set PSL(2, ℝ)))
     (h : ConjAct.toConjAct (g : PSL(2, ℝ)) • Γ = Γ) :
     unop (compactifiedQuotientNormalizerComap Γ g) = compactifiedQuotientConjComap h :=
   (rfl)
 
-/-- Elements of `Γ` act trivially on the function field of the compactified quotient of `Γ`. -/
+/-- Elements of {lean}`Γ` act trivially on the function field of the compactified quotient of
+{lean}`Γ`. -/
 theorem compactifiedQuotientNormalizerComap_eq_one {g : normalizer (Γ : Set PSL(2, ℝ))}
     (hg : (g : PSL(2, ℝ)) ∈ Γ) : compactifiedQuotientNormalizerComap Γ g = 1 :=
   congrArg op (compactifiedQuotientConjComap_of_mem hg _)
 
-/-- **Pullbacks from a larger group are invariant.** If `Δ ≤ Γ` and `g ∈ Γ` normalizes `Δ`, then
-the pullback to the compactified quotient of `Δ` of a meromorphic function on that of `Γ` is fixed
-by `g`. -/
+/-- *Pullbacks from a larger group are invariant.* If $`\Delta \le \Gamma` and $`g \in \Gamma`
+normalizes {lean}`Δ`, then the pullback to the compactified quotient of {lean}`Δ` of a meromorphic
+function on that of {lean}`Γ` is fixed by {lean}`g`. -/
 theorem unop_compactifiedQuotientNormalizerComap_compactifiedQuotientComap (h : Δ ≤ Γ)
     {g : normalizer (Δ : Set PSL(2, ℝ))} (hg : (g : PSL(2, ℝ)) ∈ Γ)
     (F : MeromorphicFunction Γ.CompactifiedQuotient) :

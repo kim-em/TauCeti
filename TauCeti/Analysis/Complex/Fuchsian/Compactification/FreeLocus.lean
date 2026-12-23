@@ -10,28 +10,31 @@ public import TauCeti.Topology.CWComplex.Classical.FiniteCWType
 import TauCeti.Analysis.Complex.Fuchsian.Compactification.Compactness
 import TauCeti.Analysis.Complex.Fuchsian.Compactification.Manifold
 import TauCeti.Geometry.Manifold.Complex.FiniteCWType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The free locus inside the compactified quotient
 
-Let `Γ ≤ PSL(2, ℝ)` be discrete. Deleting the elliptic orbits and the adjoined cusps from the
-compactified quotient `X(Γ)` leaves exactly the orbit space of the free locus of `Γ`, the
-points of `ℍ` with trivial stabilizer. When `X(Γ)` is compact, only finitely many points are
-deleted, so the free-locus quotient has finite CW type by the punctured complex-manifold theorem
-(`TauCeti.ComplexManifold.instFiniteCWTypeCompl`).
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be discrete. Deleting the elliptic orbits and
+the adjoined cusps from the compactified quotient $`X(\Gamma)` leaves exactly the orbit space of the
+free locus of $`\Gamma`, the points of $`\mathbb{H}` with trivial stabilizer. When $`X(\Gamma)` is
+compact, only finitely many points are deleted, so the free-locus quotient has finite CW type by the
+punctured complex-manifold theorem ({name}`TauCeti.ComplexManifold.instFiniteCWTypeCompl`).
 
 ## Main results
 
-* `Subgroup.CompactifiedQuotient.range_ofFreeLocusQuotient`: the free-locus quotient fills the
-  compactified quotient outside its elliptic orbits and cusps.
-* `Subgroup.CompactifiedQuotient.isOpenEmbedding_ofFreeLocusQuotient`: the free-locus quotient
-  is an open subspace of the compactified quotient.
-* `Subgroup.CompactifiedQuotient.freeLocusQuotientHomeomorph`: the free-locus quotient is
+* {forward}`Subgroup.CompactifiedQuotient.range_ofFreeLocusQuotient`: the free-locus quotient fills
+  the compactified quotient outside its elliptic orbits and cusps.
+* {forward}`Subgroup.CompactifiedQuotient.isOpenEmbedding_ofFreeLocusQuotient`: the free-locus
+  quotient is an open subspace of the compactified quotient.
+* {forward}`Subgroup.CompactifiedQuotient.freeLocusQuotientHomeomorph`: the free-locus quotient is
   homeomorphic to the compactified quotient punctured at its elliptic orbits and cusps.
-* `Subgroup.CompactifiedQuotient.finite_ellipticOrbits_union_cusps`: in a compact compactified
-  quotient there are finitely many elliptic orbits and cusps.
-* `Subgroup.finiteCWType_orbitRel_quotient_freeLocus`: when `X(Γ)` is compact, the orbit space of
-  the free locus of `Γ` has finite CW type.
+* {forward}`Subgroup.CompactifiedQuotient.finite_ellipticOrbits_union_cusps`: in a compact
+  compactified quotient there are finitely many elliptic orbits and cusps.
+* {forward}`Subgroup.finiteCWType_orbitRel_quotient_freeLocus`: when $`X(\Gamma)` is compact, the
+  orbit space of the free locus of $`\Gamma` has finite CW type.
 -/
 
 public noncomputable section
@@ -56,14 +59,15 @@ theorem ofFreeLocusQuotient_mk (z : freeLocus Γ ℍ) :
     ofFreeLocusQuotient Γ (Quotient.mk _ z) = ofQuotient (Quotient.mk (orbitRel Γ ℍ) (z : ℍ)) :=
   (rfl)
 
-/-- Two free points in the same orbit of `Γ` on `ℍ` are in the same orbit on the free locus. -/
+/-- Two free points in the same orbit of {lean}`Γ` on $`\mathbb{H}` are in the same orbit on the
+free locus. -/
 theorem ofFreeLocusQuotient_injective : Injective (ofFreeLocusQuotient Γ) := by
   rintro ⟨a⟩ ⟨b⟩ hab
   obtain ⟨g, hg⟩ := mem_orbit_iff.mp (orbitRel_apply.mp (Quotient.exact (ofQuotient_injective hab)))
   exact Quotient.sound (orbitRel_apply.mpr ⟨g, Subtype.ext hg⟩)
 
-/-- **The free-locus quotient fills the compactified quotient outside its elliptic orbits and
-cusps.** An interior orbit comes from the free locus exactly when it is not elliptic, and no cusp
+/-- *The free-locus quotient fills the compactified quotient outside its elliptic orbits and
+cusps.* An interior orbit comes from the free locus exactly when it is not elliptic, and no cusp
 does. -/
 theorem range_ofFreeLocusQuotient :
     range (ofFreeLocusQuotient Γ) = (ofQuotient '' Γ.ellipticOrbits ∪ range ofCusp)ᶜ := by
@@ -90,8 +94,8 @@ theorem continuous_ofFreeLocusQuotient : Continuous (ofFreeLocusQuotient Γ) :=
   (continuous_ofQuotient.comp (continuous_quotient_mk'.comp continuous_subtypeVal)).quotient_lift
     _
 
-/-- The inclusion of the free-locus quotient is open: the free locus is open in `ℍ`, and both
-orbit projections and the inclusion of the coarse quotient are open maps. -/
+/-- The inclusion of the free-locus quotient is open: the free locus is open in $`\mathbb{H}`, and
+both orbit projections and the inclusion of the coarse quotient are open maps. -/
 theorem isOpenMap_ofFreeLocusQuotient : IsOpenMap (ofFreeLocusQuotient Γ) :=
   .of_comp continuous_quotient_mk' Quotient.mk_surjective <| isOpenMap_ofQuotient.comp <|
     isOpenMap_quotient_mk'_mul.comp (isOpen_freeLocus Γ ℍ).isOpenMap_subtypeVal
@@ -102,8 +106,8 @@ theorem isOpenEmbedding_ofFreeLocusQuotient : IsOpenEmbedding (ofFreeLocusQuotie
     ofFreeLocusQuotient_injective isOpenMap_ofFreeLocusQuotient
 
 variable (Γ) in
-/-- **The free-locus quotient is the compactified quotient punctured at its elliptic orbits and
-cusps.** -/
+/-- *The free-locus quotient is the compactified quotient punctured at its elliptic orbits and
+cusps.* -/
 def freeLocusQuotientHomeomorph :
     orbitRel.Quotient Γ (freeLocus Γ ℍ) ≃ₜ ↥(ofQuotient '' Γ.ellipticOrbits ∪ range ofCusp)ᶜ :=
   isOpenEmbedding_ofFreeLocusQuotient.isEmbedding.toHomeomorph.trans
@@ -126,9 +130,9 @@ end Subgroup.CompactifiedQuotient
 namespace Subgroup
 
 open CompactifiedQuotient in
-/-- **The free-locus quotient of a cofinite Fuchsian group has finite CW type.** When `X(Γ)` is
-compact, the orbit space of the free locus of `Γ` is homeomorphic to `X(Γ)` with the finitely many
-elliptic orbits and cusps deleted. -/
+/-- *The free-locus quotient of a cofinite Fuchsian group has finite CW type.* When $`X(\Gamma)` is
+compact, the orbit space of the free locus of {lean}`Γ` is homeomorphic to $`X(\Gamma)` with the
+finitely many elliptic orbits and cusps deleted. -/
 instance finiteCWType_orbitRel_quotient_freeLocus {Γ : Subgroup PSL(2, ℝ)}
     [DiscreteTopology Γ] [CompactSpace Γ.CompactifiedQuotient] :
     FiniteCWType (orbitRel.Quotient Γ (freeLocus Γ ℍ)) :=

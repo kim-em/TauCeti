@@ -10,34 +10,40 @@ import TauCeti.Algebra.BigOperators.Field
 import TauCeti.Analysis.Normed.Field.AtInfinity
 import Mathlib.Analysis.Complex.BranchLogRoot
 import Mathlib.Analysis.LocallyConvex.WithSeminorms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero multiplicities and the winding degree at infinity
 
-Suppose that near every point `z` a function `f : ℂ → ℂ` factors as
-`f w = (w - z) ^ n z * v w`, with `v` continuous at `z` and `v z ≠ 0`. Such an `f` is continuous
-(`TauCeti.continuous_of_eventually_eq_pow_mul`), but no holomorphy is assumed: this is the local
-form that the similarity principle gives for solutions of `∂bar f = a f`, for instance for the
-section of a plane vortex. The exponent `n z` is then the local multiplicity of `f` at `z`, and
-`n z = 0` wherever `f z ≠ 0`. The zeros are isolated, so there are finitely many if `f` has none
-near infinity (`TauCeti.finite_setOfPred_eq_zero_of_eventually_eq_pow_mul`).
+Suppose that near every point $`z` a function $`f : \mathbb{C} \to \mathbb{C}` factors as
+$`f(w) = (w - z)^{n(z)} v(w)`, with $`v` continuous at $`z` and $`v z \ne 0`. Such an $`f` is
+continuous ({forward}`TauCeti.continuous_of_eventually_eq_pow_mul`), but no holomorphy is assumed:
+this is the local form that the similarity principle gives for solutions of
+$`\partial\operatorname{bar}(f) = a(f)`, for instance for the section of a plane vortex. The
+exponent $`n(z)` is then the local multiplicity of $`f` at $`z`, and $`n(z) = 0` wherever
+$`f z \ne 0`. The zeros are isolated, so there are finitely many if $`f` has none near infinity
+({forward}`TauCeti.finite_setOfPred_eq_zero_of_eventually_eq_pow_mul`).
 
 This file proves the topological argument principle for such functions:
 
-* `TauCeti.exists_continuous_eq_exp_mul_prod_pow`: if the zeros of `f` lie in a finite set `s`,
-  then `f w = exp (L w) * ∏ z ∈ s, (w - z) ^ n z` for a continuous `L : ℂ → ℂ`. The quotient of
-  `f` by the product extends continuously and without zeros across `s`
-  (`TauCeti.exists_continuous_ne_zero_eq_mul_prod_pow`), and its logarithm comes from Mathlib's
-  `Complex.exists_continuousOn_eqOn_exp_comp` on the simply connected plane.
-* `TauCeti.natCast_finsum_eq_of_tendsto_mul_inv_zpow`: if `f z * ((z / |z|) ^ m)⁻¹ → 1` at
-  infinity, then `∑ᶠ z, n z = m`, a sum over the finitely many zeros of `f`. On a large circle the
-  factorization above leaves `z ^ (∑ n - m)` with a continuous logarithm, which is impossible
-  unless the exponent vanishes (`TauCeti.natCast_sum_eq_of_eq_exp_mul_prod_pow`, using
-  `TauCeti.not_hasContinuousLogOn_zpow_sub_sphere`).
+* {forward}`TauCeti.exists_continuous_eq_exp_mul_prod_pow`: if the zeros of $`f` lie in a finite set
+  $`s`, then $`f(w) = \exp(L(w)) \prod_{z \in s} (w - z)^{n(z)}` for a continuous
+  $`L : \mathbb{C} \to \mathbb{C}`. The quotient of $`f` by the product extends continuously and
+  without zeros across $`s` ({forward}`TauCeti.exists_continuous_ne_zero_eq_mul_prod_pow`), and its
+  logarithm comes from Mathlib's {name}`Complex.exists_continuousOn_eqOn_exp_comp` on the simply
+  connected plane.
+* {forward}`TauCeti.natCast_finsum_eq_of_tendsto_mul_inv_zpow`: if
+  $`f(z) \cdot ((z / |z|)^m)^{-1} \to 1` at infinity, then $`\sum_z n(z) = m`, a sum over the
+  finitely many zeros of $`f`. On a large circle the factorization above leaves $`z^{\sum n - m}`
+  with a continuous logarithm, which is impossible unless the exponent vanishes
+  ({forward}`TauCeti.natCast_sum_eq_of_eq_exp_mul_prod_pow`, using
+  {name}`TauCeti.not_hasContinuousLogOn_zpow_sub_sphere`).
 
 In particular the end framing of such a section determines its total number of zeros, counted
 with multiplicity, and that number is the degree of the framing. A continuous function framed in
-positive degree therefore has a zero (`TauCeti.exists_eq_zero_of_tendsto_mul_inv_pow`).
+positive degree therefore has a zero ({forward}`TauCeti.exists_eq_zero_of_tendsto_mul_inv_pow`).
 -/
 
 public section
@@ -48,8 +54,8 @@ open Complex Filter Metric Set Topology
 
 variable {f : ℂ → ℂ} {n : ℂ → ℕ}
 
-/-- A function with a local power factorization `(w - z) ^ n z * v w` at every point, with `v`
-continuous at `z`, is continuous. -/
+/-- A function with a local power factorization $`(w - z)^{n(z)} v(w)` at every point, with $`v`
+continuous at $`z`, is continuous. -/
 theorem continuous_of_eventually_eq_pow_mul
     (hn : ∀ z, ∃ v : ℂ → ℂ, ContinuousAt v z ∧ ∀ᶠ w in 𝓝 z, f w = (w - z) ^ n z * v w) :
     Continuous f :=
@@ -92,10 +98,11 @@ theorem finite_support_of_eventually_eq_pow_mul
   (finite_setOfPred_eq_zero_of_eventually_eq_pow_mul hn htail).subset
     (support_subset_setOf_eq_zero_of_eventually_eq_pow_mul fun z ↦ (hn z).imp fun _ hv ↦ hv.2.2)
 
-/-- **Zero-free quotient by the zeros.** A continuous function whose zeros lie in a finite set
-`s`, and which factors as `(w - z) ^ n z * v w` near each `z ∈ s` with `v` continuous at `z` and
-nonzero there, is `g w * ∏ z ∈ s, (w - z) ^ n z` for a continuous nowhere-zero `g`: the quotient
-of `f` by the product, continued across `s` by the quotients of the local factors. -/
+/-- *Zero-free quotient by the zeros.* A continuous function whose zeros lie in a finite set
+{lean}`s`, and which factors as $`(w - z)^{n(z)} v(w)` near each $`z \in s` with $`v` continuous at
+$`z` and nonzero there, is $`g(w) \prod_{z \in s} (w - z)^{n(z)}` for a continuous nowhere-zero
+$`g`: the quotient of {lean}`f` by the product, continued across {lean}`s` by the quotients of the
+local factors. -/
 theorem exists_continuous_ne_zero_eq_mul_prod_pow (hf : Continuous f) (s : Finset ℂ)
     (hn : ∀ z ∈ s, ∃ v : ℂ → ℂ, ContinuousAt v z ∧ v z ≠ 0 ∧
       ∀ᶠ w in 𝓝 z, f w = (w - z) ^ n z * v w)
@@ -145,11 +152,11 @@ theorem exists_continuous_ne_zero_eq_mul_prod_pow (hf : Continuous f) (s : Finse
     · simp only [hgdef, hw, ite_false]
       field_simp [hP0 w hw]
 
-/-- **Global factorization off the zeros.** A continuous function whose zeros lie in a finite set
-`s`, and which factors as `(w - z) ^ n z * v w` near each `z ∈ s` with `v` continuous at `z` and
-nonzero there, is `exp (L w) * ∏ z ∈ s, (w - z) ^ n z` for a continuous `L`. The logarithm of the
-zero-free quotient `TauCeti.exists_continuous_ne_zero_eq_mul_prod_pow` comes from Mathlib's
-`Complex.exists_continuousOn_eqOn_exp_comp` on the simply connected plane. -/
+/-- *Global factorization off the zeros.* A continuous function whose zeros lie in a finite set
+{lean}`s`, and which factors as $`(w - z)^{n(z)} v(w)` near each $`z \in s` with $`v` continuous at
+$`z` and nonzero there, is $`\exp(L(w)) \prod_{z \in s} (w - z)^{n(z)}` for a continuous $`L`. The
+logarithm of the zero-free quotient {name}`TauCeti.exists_continuous_ne_zero_eq_mul_prod_pow` comes
+from Mathlib's {name}`Complex.exists_continuousOn_eqOn_exp_comp` on the simply connected plane. -/
 theorem exists_continuous_eq_exp_mul_prod_pow (hf : Continuous f) (s : Finset ℂ)
     (hn : ∀ z ∈ s, ∃ v : ℂ → ℂ, ContinuousAt v z ∧ v z ≠ 0 ∧
       ∀ᶠ w in 𝓝 z, f w = (w - z) ^ n z * v w)
@@ -163,10 +170,11 @@ theorem exists_continuous_eq_exp_mul_prod_pow (hf : Continuous f) (s : Finset �
   refine ⟨L, continuousOn_univ.mp hLc, fun w ↦ ?_⟩
   rw [hfg w, ← hL (mem_univ w), Function.comp_apply]
 
-/-- **The winding degree of a global factorization.** If `f w = exp (L w) * ∏ z ∈ s, (w - z) ^ n z`
-with `L` continuous, and `f z * ((z / |z|) ^ m)⁻¹ → 1` at infinity, then the multiplicities add up
-to `m`. On a large circle the framed function is `exp L * q * ρ ^ m * w ^ (∑ n - m)` with `q`
-close to one, so `w ^ (∑ n - m)` has a continuous logarithm there. -/
+/-- *The winding degree of a global factorization.* If
+$`f(w) = \exp(L(w)) \prod_{z \in s} (w - z)^{n(z)}` with {lean}`L` continuous, and
+$`f(z) \cdot ((z / |z|)^m)^{-1} \to 1` at infinity, then the multiplicities add up to {lean}`m`. On
+a large circle the framed function is $`\exp(L) \cdot q \cdot \rho^m \cdot w^{\sum n - m}` with $`q`
+close to one, so $`w^{\sum n - m}` has a continuous logarithm there. -/
 theorem natCast_sum_eq_of_eq_exp_mul_prod_pow (s : Finset ℂ) {L : ℂ → ℂ} (hLc : Continuous L)
     (hL : ∀ w, f w = exp (L w) * ∏ z ∈ s, (w - z) ^ n z)
     {m : ℤ} (hm : Tendsto (fun z ↦ f z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1)) :
@@ -210,11 +218,12 @@ theorem natCast_sum_eq_of_eq_exp_mul_prod_pow (s : Finset ℂ) {L : ℂ → ℂ}
   by_contra hNm
   exact not_hasContinuousLogOn_zpow_sub_sphere hρ.le 0 (sub_ne_zero.mpr hNm) hlog
 
-/-- **The argument principle for functions with continuous local power factorizations.** If `f`
-factors as `(w - z) ^ n z * v w` near every `z` with `v` continuous at `z` and
-nonzero there, and `f z * ((z / |z|) ^ m)⁻¹ → 1` at infinity, then the multiplicities add up to
-the winding degree `m`; in particular `m ≥ 0`. The same hypotheses force `n` to have finite
-support (`TauCeti.finite_support_of_eventually_eq_pow_mul`), so the sum is a finite one. -/
+/-- *The argument principle for functions with continuous local power factorizations.* If {lean}`f`
+factors as $`(w - z)^{n(z)} v(w)` near every $`z` with $`v` continuous at $`z` and nonzero there,
+and $`f(z) \cdot ((z / |z|)^m)^{-1} \to 1` at infinity, then the multiplicities add up to the
+winding degree {lean}`m`; in particular $`m \ge 0`. The same hypotheses force {lean}`n` to have
+finite support ({name}`TauCeti.finite_support_of_eventually_eq_pow_mul`), so the sum is a finite
+one. -/
 theorem natCast_finsum_eq_of_tendsto_mul_inv_zpow
     (hn : ∀ z, ∃ v : ℂ → ℂ, ContinuousAt v z ∧ v z ≠ 0 ∧
       ∀ᶠ w in 𝓝 z, f w = (w - z) ^ n z * v w)
@@ -235,8 +244,9 @@ theorem natCast_finsum_eq_of_tendsto_mul_inv_zpow
   rw [finsum_eq_sum_of_support_subset n hsupp]
   exact natCast_sum_eq_of_eq_exp_mul_prod_pow s hLc hL hm
 
-/-- The natural-number form of `TauCeti.natCast_finsum_eq_of_tendsto_mul_inv_zpow`: if
-`f z * ((z / |z|) ^ m)⁻¹ → 1` at infinity, the local multiplicities of `f` add up to `m`. -/
+/-- The natural-number form of {name}`TauCeti.natCast_finsum_eq_of_tendsto_mul_inv_zpow`: if
+$`f(z) \cdot ((z / |z|)^m)^{-1} \to 1` at infinity, the local multiplicities of {lean}`f` add up to
+{lean}`m`. -/
 theorem finsum_eq_of_tendsto_mul_inv_pow
     (hn : ∀ z, ∃ v : ℂ → ℂ, ContinuousAt v z ∧ v z ≠ 0 ∧
       ∀ᶠ w in 𝓝 z, f w = (w - z) ^ n z * v w)
@@ -244,8 +254,9 @@ theorem finsum_eq_of_tendsto_mul_inv_pow
     ∑ᶠ z, n z = m := by
   exact_mod_cast natCast_finsum_eq_of_tendsto_mul_inv_zpow hn (m := m) (by simpa using hm)
 
-/-- **A continuous function of positive degree at infinity has a zero.** If `f` is continuous and
-`f z * ((z / |z|) ^ m)⁻¹ → 1` at infinity with `m ≠ 0`, then `f` vanishes somewhere. -/
+/-- *A continuous function of positive degree at infinity has a zero.* If {lean}`f` is continuous
+and $`f(z) \cdot ((z / |z|)^m)^{-1} \to 1` at infinity with $`m \ne 0`, then {lean}`f` vanishes
+somewhere. -/
 theorem exists_eq_zero_of_tendsto_mul_inv_pow (hf : Continuous f) {m : ℕ} (hm₀ : m ≠ 0)
     (hm : Tendsto (fun z ↦ f z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1)) :
     ∃ z, f z = 0 := by

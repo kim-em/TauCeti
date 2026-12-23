@@ -9,32 +9,37 @@ public import TauCeti.Analysis.Complex.PlaneSeparation.Isoperimetric
 public import TauCeti.Analysis.Complex.Rectangle
 import TauCeti.Analysis.Complex.PlaneSeparation.Inside
 import Mathlib.Analysis.Convex.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isoperimetric inequality for planar convex sets
 
-Let `s ⊆ ℂ` be a bounded convex set with nonempty interior. Its frontier is a Jordan curve
-(`TauCeti.isJordanCurve_frontier_of_convex`), whose filled hull is the closure of `s` and whose
-inside is the interior of `s` (`Convex.filledHull_frontier` and
-`Convex.filledHull_frontier_sdiff_frontier`). Since the frontier of a convex set is Lebesgue-null,
-the isoperimetric inequality for Jordan curves becomes
+Let $`s \subseteq \mathbb{C}` be a bounded convex set with nonempty interior. Its frontier is a
+Jordan curve ({name}`TauCeti.isJordanCurve_frontier_of_convex`), whose filled hull is the closure of
+$`s` and whose inside is the interior of $`s` ({forward}`Convex.filledHull_frontier` and
+{forward}`Convex.filledHull_frontier_sdiff_frontier`). Since the frontier of a convex set is
+Lebesgue-null, the isoperimetric inequality for Jordan curves becomes
 
-`4π |s| ≤ H¹(frontier s)²`,
+$`4\pi |s| \le \mathcal{H}^1(\operatorname{frontier} s)^2`,
 
-with equality exactly when the closure of `s` is a closed disc of positive radius
-(`Convex.ofReal_four_pi_mul_volume_le` and `Convex.ofReal_four_pi_mul_volume_eq_iff`). Both are
-stated in `ℝ≥0∞`, so no rectifiability of the frontier is assumed. The inequality needs no
-interior point: a convex set with empty interior is null.
+with equality exactly when the closure of $`s` is a closed disc of positive radius
+({forward}`Convex.ofReal_four_pi_mul_volume_le` and
+{forward}`Convex.ofReal_four_pi_mul_volume_eq_iff`). Both are stated in $`\mathbb{R}\ge0\infty`, so
+no rectifiability of the frontier is assumed. The inequality needs no interior point: a convex set
+with empty interior is null.
 
-So every bounded convex set with nonempty interior whose closure is not a disc satisfies the
-strict inequality (`Convex.ofReal_four_pi_mul_volume_lt_iff`). This applies to every closed
+So every bounded convex set with nonempty interior whose closure is not a disc satisfies the strict
+inequality ({forward}`Convex.ofReal_four_pi_mul_volume_lt_iff`). This applies to every closed
 rectangle with sides of positive length, squares included
-(`Complex.ofReal_four_pi_mul_volume_rectangle_lt`): a closed disc is strictly convex, while the
-midpoint of an edge of a rectangle is not an interior point (`Complex.rectangle_ne_closedBall`).
+({forward}`Complex.ofReal_four_pi_mul_volume_rectangle_lt`): a closed disc is strictly convex, while
+the midpoint of an edge of a rectangle is not an interior point
+({name}`Complex.rectangle_ne_closedBall`).
 
 ## References
 
-* R. Osserman, *The isoperimetric inequality*, Bull. Amer. Math. Soc. **84** (1978), 1182–1238.
+* R. Osserman, _The isoperimetric inequality_, Bull. Amer. Math. Soc. *84* (1978), 1182–1238.
 -/
 
 public section
@@ -46,8 +51,8 @@ namespace Convex
 
 variable {s : Set ℂ}
 
-/-- The filled hull of the frontier of a bounded convex set `s ⊆ ℂ` with nonempty interior is
-the closure of `s`. -/
+/-- The filled hull of the frontier of a bounded convex set $`s \subseteq \mathbb{C}` with nonempty
+interior is the closure of {lean}`s`. -/
 theorem filledHull_frontier (hs : Convex ℝ s) (hne : (interior s).Nonempty)
     (hb : Bornology.IsBounded s) : filledHull (frontier s) = closure s := by
   have hfr : frontier (closure s) = frontier s := by
@@ -57,14 +62,14 @@ theorem filledHull_frontier (hs : Convex ℝ s) (hne : (interior s).Nonempty)
   exact (hfr ▸ isJordanCurve_frontier_of_convex hs hne hb).filledHull_frontier_eq
     hb.isCompact_closure (hne.mono (interior_mono subset_closure))
 
-/-- The inside of the frontier of a bounded convex set `s ⊆ ℂ` with nonempty interior, as a
-Jordan curve, is the interior of `s`. -/
+/-- The inside of the frontier of a bounded convex set $`s \subseteq \mathbb{C}` with nonempty
+interior, as a Jordan curve, is the interior of {lean}`s`. -/
 theorem filledHull_frontier_sdiff_frontier (hs : Convex ℝ s) (hne : (interior s).Nonempty)
     (hb : Bornology.IsBounded s) : filledHull (frontier s) \ frontier s = interior s := by
   rw [hs.filledHull_frontier hne hb, closure_sdiff_frontier]
 
-/-- The frontier of a bounded convex set `s ⊆ ℂ` with nonempty interior is a circle exactly when
-the closure of `s` is the closed disc it bounds. -/
+/-- The frontier of a bounded convex set $`s \subseteq \mathbb{C}` with nonempty interior is a
+circle exactly when the closure of {lean}`s` is the closed disc it bounds. -/
 theorem frontier_eq_sphere_iff (hs : Convex ℝ s) (hne : (interior s).Nonempty)
     (hb : Bornology.IsBounded s) {c : ℂ} {r : ℝ} :
     frontier s = sphere c r ↔ closure s = closedBall c r := by
@@ -77,17 +82,18 @@ theorem frontier_eq_sphere_iff (hs : Convex ℝ s) (hne : (interior s).Nonempty)
   · rw [← (isJordanCurve_frontier_of_convex hs hne hb).frontier_filledHull,
       hs.filledHull_frontier hne hb, h, frontier_closedBall' c r]
 
-/-- The volume of a convex set `s ⊆ ℂ` is the area of the inside of its frontier, provided `s` is
-bounded with nonempty interior. -/
+/-- The volume of a convex set $`s \subseteq \mathbb{C}` is the area of the inside of its frontier,
+provided {lean}`s` is bounded with nonempty interior. -/
 private theorem volume_eq_volume_filledHull_frontier_sdiff (hs : Convex ℝ s)
     (hne : (interior s).Nonempty) (hb : Bornology.IsBounded s) :
     volume s = volume (filledHull (frontier s) \ frontier s) := by
   rw [hs.filledHull_frontier_sdiff_frontier hne hb,
     measure_interior_of_null_frontier (hs.addHaar_frontier volume)]
 
-/-- **The isoperimetric inequality for a planar convex set.** A bounded convex set `s ⊆ ℂ`
-satisfies `4π |s| ≤ H¹(frontier s)²` in `ℝ≥0∞`. No rectifiability of the frontier is assumed, and
-a convex set with empty interior is null. -/
+/-- *The isoperimetric inequality for a planar convex set.* A bounded convex set
+$`s \subseteq \mathbb{C}` satisfies $`4\pi |s| \le \mathcal{H}^1(\operatorname{frontier} s)^2` in
+$`\mathbb{R}\ge0\infty`. No rectifiability of the frontier is assumed, and a convex set with empty
+interior is null. -/
 theorem ofReal_four_pi_mul_volume_le (hs : Convex ℝ s) (hb : Bornology.IsBounded s) :
     ENNReal.ofReal (4 * π) * volume s ≤ μHE[1] (frontier s) ^ 2 := by
   rcases (interior s).eq_empty_or_nonempty with hint | hne
@@ -99,8 +105,9 @@ theorem ofReal_four_pi_mul_volume_le (hs : Convex ℝ s) (hb : Bornology.IsBound
   · rw [hs.volume_eq_volume_filledHull_frontier_sdiff hne hb]
     exact (isJordanCurve_frontier_of_convex hs hne hb).ofReal_four_pi_mul_volume_filledHull_sdiff_le
 
-/-- **Equality in the isoperimetric inequality for a planar convex set.** A bounded convex set
-`s ⊆ ℂ` with nonempty interior satisfies `4π |s| = H¹(frontier s)²` in `ℝ≥0∞` exactly when its
+/-- *Equality in the isoperimetric inequality for a planar convex set.* A bounded convex set
+$`s \subseteq \mathbb{C}` with nonempty interior satisfies
+$`4\pi |s| = \mathcal{H}^1(\operatorname{frontier} s)^2` in $`\mathbb{R}\ge0\infty` exactly when its
 closure is a closed disc of positive radius. -/
 theorem ofReal_four_pi_mul_volume_eq_iff (hs : Convex ℝ s) (hne : (interior s).Nonempty)
     (hb : Bornology.IsBounded s) :
@@ -110,8 +117,9 @@ theorem ofReal_four_pi_mul_volume_eq_iff (hs : Convex ℝ s) (hne : (interior s)
     (isJordanCurve_frontier_of_convex hs hne hb).ofReal_four_pi_mul_volume_filledHull_sdiff_eq_iff]
   simp_rw [hs.frontier_eq_sphere_iff hne hb]
 
-/-- **The strict isoperimetric inequality for a planar convex set.** A bounded convex set
-`s ⊆ ℂ` with nonempty interior satisfies `4π |s| < H¹(frontier s)²` in `ℝ≥0∞` exactly when its
+/-- *The strict isoperimetric inequality for a planar convex set.* A bounded convex set
+$`s \subseteq \mathbb{C}` with nonempty interior satisfies
+$`4\pi |s| < \mathcal{H}^1(\operatorname{frontier} s)^2` in $`\mathbb{R}\ge0\infty` exactly when its
 closure is not a closed disc of positive radius. -/
 theorem ofReal_four_pi_mul_volume_lt_iff (hs : Convex ℝ s) (hne : (interior s).Nonempty)
     (hb : Bornology.IsBounded s) :
@@ -126,8 +134,9 @@ namespace Complex
 
 variable {z w : ℂ}
 
-/-- **The isoperimetric inequality is strict for rectangles.** A closed rectangle `R ⊆ ℂ` with
-sides of positive length satisfies `4π |R| < H¹(frontier R)²`. -/
+/-- *The isoperimetric inequality is strict for rectangles.* A closed rectangle
+$`R \subseteq \mathbb{C}` with sides of positive length satisfies
+$`4\pi |R| < \mathcal{H}^1(\operatorname{frontier} R)^2`. -/
 theorem ofReal_four_pi_mul_volume_rectangle_lt (hre : z.re ≠ w.re) (him : z.im ≠ w.im) :
     ENNReal.ofReal (4 * π) * volume (Rectangle z w) < μHE[1] (frontier (Rectangle z w)) ^ 2 := by
   rw [(convex_rectangle z w).ofReal_four_pi_mul_volume_lt_iff

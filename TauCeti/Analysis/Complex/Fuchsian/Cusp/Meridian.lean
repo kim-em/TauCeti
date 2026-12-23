@@ -8,14 +8,17 @@ module
 public import TauCeti.Analysis.Complex.Fuchsian.Cusp.Coordinate
 public import Mathlib.Topology.Path
 
+set_option doc.verso true
+
 /-!
 # Cusp meridians and their lifts
 
-For a normalized cusp datum `D`, the horizontal path in scaling coordinates from `σ(z)`
-to `σ(z) + n w` projects under the q-coordinate to the loop
-`q(z) exp (2 π i n t)`. For `n = 1` this traverses its circle counterclockwise once.
-Its unique lift starting at `z` ends at `D.generator • z`, not at its inverse. More generally,
-the endpoint for `n` signed turns is `D.generator ^ n • z`.
+For a normalized cusp datum $`D`, the horizontal path in scaling coordinates from $`\sigma(z)` to
+$`\sigma(z) + n w` projects under the q-coordinate to the loop $`q(z) \exp(2 \pi i n t)`. For
+$`n = 1` this traverses its circle counterclockwise once. Its unique lift starting at $`z` ends at
+{name}`Subgroup.CuspDatum.generator` of $`D` acting on $`z`, not at its inverse. More generally, the
+endpoint for $`n` signed turns is the $`n`-th power of {name}`Subgroup.CuspDatum.generator` of $`D`
+acting on $`z`.
 
 These paths stay at constant scaled height, so they lie in every horodisc containing their
 basepoint. Reversing a meridian negates the number of turns and inverts its endpoint
@@ -28,8 +31,8 @@ is supplied.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, §2.4.
-* Otto Forster, *Lectures on Riemann Surfaces*, §19.
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, §2.4.
+* Otto Forster, _Lectures on Riemann Surfaces_, §19.
 -/
 
 public noncomputable section
@@ -41,8 +44,8 @@ namespace TauCeti.Subgroup.CuspDatum
 
 variable {Γ : Subgroup PSL(2, ℝ)} (D : Γ.CuspDatum)
 
-/-- The lift of `n` signed turns around a cusp: horizontal translation through `n` widths
-in the scaling coordinate. -/
+/-- The lift of {lean}`n` signed turns around a cusp: horizontal translation through {lean}`n`
+widths in the scaling coordinate. -/
 def meridianLift (n : ℤ) (z : ℍ) : Path z (D.generator ^ n • z) where
   toFun t := D.scaling⁻¹ • (((t : ℝ) * (n : ℝ) * D.width) +ᵥ (D.scaling • z))
   continuous_toFun := by
@@ -67,7 +70,7 @@ theorem scaling_smul_meridianLift (n : ℤ) (z : ℍ) (t : unitInterval) :
       ((t : ℝ) * (n : ℝ) * D.width) +ᵥ (D.scaling • z) := by
   rw [meridianLift_apply, smul_inv_smul]
 
-/-- The cusp meridian with `n` signed turns, based at the q-coordinate of `z`. -/
+/-- The cusp meridian with {lean}`n` signed turns, based at the q-coordinate of {lean}`z`. -/
 def meridian (n : ℤ) (z : ℍ) : Path (qCoordinate D z) (qCoordinate D z) :=
   ((meridianLift D n z).map (isOpenQuotientMap_qCoordinate D).continuous).cast rfl
     (qCoordinate_smul_of_mem D (D.mem_stabilizer_iff.mpr ⟨n, rfl⟩) z).symm
@@ -77,7 +80,7 @@ def meridian (n : ℤ) (z : ℍ) : Path (qCoordinate D z) (qCoordinate D z) :=
 theorem meridian_apply (n : ℤ) (z : ℍ) (t : unitInterval) :
     meridian D n z t = qCoordinate D (meridianLift D n z t) := (rfl)
 
-/-- The meridian makes exactly `n` signed turns about zero. Positive turns are
+/-- The meridian makes exactly {lean}`n` signed turns about zero. Positive turns are
 counterclockwise in the complex q-plane. -/
 @[simp↓]
 theorem coe_meridian (n : ℤ) (z : ℍ) (t : unitInterval) :
@@ -92,8 +95,8 @@ theorem coe_meridian (n : ℤ) (z : ℍ) (t : unitInterval) :
   field_simp [D.width_pos.ne']
   ring
 
-/-- The horizontal path is the unique continuous lift of the meridian starting at `z`.
-In particular its endpoint is the `n`th power of the selected primitive generator. -/
+/-- The horizontal path is the unique continuous lift of the meridian starting at {lean}`z`.
+In particular its endpoint is the {lean}`n`th power of the selected primitive generator. -/
 theorem eq_meridianLift_of_qCoordinate_eq (n : ℤ) (z : ℍ) {f : unitInterval → ℍ}
     (hf : Continuous f) (h₀ : f 0 = z)
     (hq : ∀ t, qCoordinate D (f t) = meridian D n z t) :
@@ -103,7 +106,8 @@ theorem eq_meridianLift_of_qCoordinate_eq (n : ℤ) (z : ℍ) {f : unitInterval 
       congrArg (fun q : {q : 𝔻 // q ≠ 0} ↦ ((q : 𝔻) : ℂ)) (hq t)
   · simpa using h₀
 
-/-- A lift of an `n`-turn meridian starting at `z` ends at `generator ^ n • z`. -/
+/-- A lift of an {lean}`n`-turn meridian starting at {lean}`z` ends at {lean}`D.generator ^ n • z`.
+-/
 theorem meridian_lift_endpoint (n : ℤ) (z : ℍ) {f : unitInterval → ℍ}
     (hf : Continuous f) (h₀ : f 0 = z)
     (hq : ∀ t, qCoordinate D (f t) = meridian D n z t) :

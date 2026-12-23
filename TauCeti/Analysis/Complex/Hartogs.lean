@@ -21,6 +21,9 @@ import Mathlib.Topology.Piecewise
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.Topology.DiscreteSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hartogs' extension theorem across product shells and isolated singularities
@@ -30,49 +33,53 @@ a complete complex normed space that is complex differentiable on a punctured ne
 point has a limit there and extends analytically across the point, with no boundedness assumption.
 
 This file proves the local Cauchy-integral form of Hartogs' extension theorem on product shells in
-`V × ℂ`, for a nontrivial finite-dimensional complex normed space `V`, and deduces the removable
-singularity theorems for isolated, finite, and closed discrete sets in any finite-dimensional
-complex normed space `E` of dimension at least two, together with two classical consequences:
-holomorphic functions in dimension at least two have no isolated zeros, whereas on `ℂ` the function
-`z ↦ z⁻¹` on `{0}ᶜ` admits no continuous (hence no holomorphic) extension across `0`.
+$`V \times \mathbb{C}`, for a nontrivial finite-dimensional complex normed space $`V`, and deduces
+the removable singularity theorems for isolated, finite, and closed discrete sets in any
+finite-dimensional complex normed space $`E` of dimension at least two, together with two classical
+consequences: holomorphic functions in dimension at least two have no isolated zeros, whereas on
+$`\mathbb{C}` the function $`z \mapsto z^{-1}` on {lean}`({0}ᶜ : Set ℂ)` admits no continuous (hence
+no holomorphic) extension across $`0`.
 
-Near a shell `(ball w₀ R₁ ×ˢ ball c R₂) \ (closedBall w₀ r₁ ×ˢ closedBall c r₂)` with
-`0 ≤ r₁ < R₁` and `0 ≤ r₂ < ρ < R₂`, the extension on `ball w₀ R₁ ×ˢ ball c ρ` is given by the
-one-variable Cauchy integral
-`(w, z) ↦ (2πi)⁻¹ • ∮ ζ in C(c, ρ), (ζ - z)⁻¹ • f (w, ζ)`,
-which is jointly analytic by `TauCeti.analyticAt_circleIntegral`, agrees with `f` when
-`w ∈ ball w₀ R₁ \ closedBall w₀ r₁` by `DifferentiableOn.circleIntegral_sub_inv_smul`, and agrees
-with `f` on the rest of the overlap by analytic continuation in `w` along the convex ball
-`ball w₀ R₁`.
+Near a shell
+$`(\operatorname{ball}(w_0, R_1) \times \operatorname{ball}(c, R_2)) \setminus (\operatorname{closedBall}(w_0, r_1) \times \operatorname{closedBall}(c, r_2))`
+with $`0 \le r_1 < R_1` and $`0 \le r_2 < \rho < R_2`, the extension on
+$`\operatorname{ball}(w_0, R_1) \times \operatorname{ball}(c, \rho)` is given by the one-variable
+Cauchy integral
+$`(w, z) \mapsto (2\pi i)^{-1} \cdot \oint_{\zeta \in C(c, \rho)} (\zeta - z)^{-1} \cdot f(w, \zeta)`,
+which is jointly analytic by {name}`TauCeti.analyticAt_circleIntegral`, agrees with $`f` when
+$`w \in \operatorname{ball}(w_0, R_1) \setminus \operatorname{closedBall}(w_0, r_1)` by
+{name}`DifferentiableOn.circleIntegral_sub_inv_smul`, and agrees with $`f` on the rest of the
+overlap by analytic continuation in $`w` along the convex ball $`\operatorname{ball}(w_0, R_1)`.
 
 ## Main results
 
-* `TauCeti.exists_analyticOnNhd_prod_ball_eqOn_sdiff_prod_closedBall`: **Hartogs' extension theorem
-  on product shells** in `V × ℂ` for nontrivial finite-dimensional `V`.
-* `TauCeti.eqOn_prod_ball_of_eqOn_sdiff_prod_closedBall`: uniqueness of analytic extensions across a
-  product shell.
-* `TauCeti.exists_analyticAt_and_eventuallyEq_nhdsNE`,
-  `TauCeti.analyticAt_update_limUnder_of_eventually_differentiableAt`,
-  `TauCeti.tendsto_limUnder_of_eventually_differentiableAt`: **local Hartogs removable
-  singularity** at a single point when `2 ≤ Module.finrank ℂ E`.
-* `TauCeti.exists_analyticOnNhd_eqOn_sdiff_of_isDiscrete`,
-  `TauCeti.exists_analyticOnNhd_eqOn_sdiff_of_finite`,
-  `TauCeti.exists_analyticOnNhd_eqOn_sdiff_singleton`,
-  `TauCeti.exists_differentiable_eqOn_compl_of_codiscrete`,
-  `TauCeti.exists_differentiable_eqOn_compl_singleton`: extension across closed discrete, finite,
-  and singleton subsets of open sets in `E`, and globally across closed discrete sets.
-* `TauCeti.frequently_nhdsNE_eq_zero_of_analyticAt`: **holomorphic functions in dimension at least
-  two have no isolated zeros.**
-* `TauCeti.not_exists_continuousAt_and_eqOn_inv_compl_zero`,
-  `TauCeti.not_exists_differentiable_and_eqOn_inv_compl_zero`: in dimension one, `z ↦ z⁻¹` on
-  `{0}ᶜ` has no continuous or complex-differentiable extension across `0`.
+* {forward}`TauCeti.exists_analyticOnNhd_prod_ball_eqOn_sdiff_prod_closedBall`: *Hartogs' extension
+  theorem on product shells* in $`V \times \mathbb{C}` for nontrivial finite-dimensional $`V`.
+* {forward}`TauCeti.eqOn_prod_ball_of_eqOn_sdiff_prod_closedBall`: uniqueness of analytic extensions
+  across a product shell.
+* {forward}`TauCeti.exists_analyticAt_and_eventuallyEq_nhdsNE`,
+  {forward}`TauCeti.analyticAt_update_limUnder_of_eventually_differentiableAt`,
+  {forward}`TauCeti.tendsto_limUnder_of_eventually_differentiableAt`: *local Hartogs removable
+  singularity* at a single point when $`2 \le \operatorname{finrank}_{\mathbb{C}}(E)`.
+* {forward}`TauCeti.exists_analyticOnNhd_eqOn_sdiff_of_isDiscrete`,
+  {forward}`TauCeti.exists_analyticOnNhd_eqOn_sdiff_of_finite`,
+  {forward}`TauCeti.exists_analyticOnNhd_eqOn_sdiff_singleton`,
+  {forward}`TauCeti.exists_differentiable_eqOn_compl_of_codiscrete`,
+  {forward}`TauCeti.exists_differentiable_eqOn_compl_singleton`: extension across closed discrete,
+  finite, and singleton subsets of open sets in $`E`, and globally across closed discrete sets.
+* {forward}`TauCeti.frequently_nhdsNE_eq_zero_of_analyticAt`: *holomorphic functions in dimension at
+  least two have no isolated zeros.*
+* {forward}`TauCeti.not_exists_continuousAt_and_eqOn_inv_compl_zero`,
+  {forward}`TauCeti.not_exists_differentiable_and_eqOn_inv_compl_zero`: in dimension one,
+  $`z \mapsto z^{-1}` on {lean}`({0}ᶜ : Set ℂ)` has no continuous or complex-differentiable
+  extension across $`0`.
 
 ## References
 
-* R. C. Gunning, H. Rossi, *Analytic Functions of Several Complex Variables*, Chapter I, §B,
+* R. C. Gunning, H. Rossi, _Analytic Functions of Several Complex Variables_, Chapter I, §B,
   Theorem 5.
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, §2.3, Theorem 2.3.2.
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter II, §4.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, §2.3, Theorem 2.3.2.
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter II, §4.
 -/
 
 public section
@@ -88,9 +95,9 @@ section ProdShell
 variable {V F : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [Nontrivial V]
   [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- **Uniqueness of analytic extensions across a product shell.** Two functions analytic on
-`ball w₀ R₁ ×ˢ ball c R₂`, with `V` nontrivial and `r₁ < R₁`, that agree outside
-`closedBall w₀ r₁ ×ˢ closedBall c r₂` agree on the entire product ball. -/
+/-- *Uniqueness of analytic extensions across a product shell.* Two functions analytic on
+{lean}`ball w₀ R₁ ×ˢ ball c R₂`, with {lean}`V` nontrivial and $`r_1 < R_1`, that agree outside
+{lean}`closedBall w₀ r₁ ×ˢ closedBall c r₂` agree on the entire product ball. -/
 theorem eqOn_prod_ball_of_eqOn_sdiff_prod_closedBall {g₁ g₂ : V × ℂ → F} {w₀ : V} {c : ℂ}
     {r₁ R₁ r₂ R₂ : ℝ} (hR₁ : r₁ < R₁)
     (hg₁ : AnalyticOnNhd ℂ g₁ (ball w₀ R₁ ×ˢ ball c R₂))
@@ -145,11 +152,11 @@ private theorem shellCauchy_eq_of_notMem_closedBall [CompleteSpace F] {f : V × 
 
 variable [FiniteDimensional ℂ V] [CompleteSpace F]
 
-/-- **Hartogs' extension theorem on product shells.** Let `V` be a nontrivial finite-dimensional
-complex normed space and `F` a complete complex normed space. For `r₁ < R₁` and `r₂ < R₂`, every
-map `f : V × ℂ → F` complex differentiable on
-`(ball w₀ R₁ ×ˢ ball c R₂) \ (closedBall w₀ r₁ ×ˢ closedBall c r₂)` extends to an analytic map on
-`ball w₀ R₁ ×ˢ ball c R₂`. -/
+/-- *Hartogs' extension theorem on product shells.* Let {lean}`V` be a nontrivial finite-dimensional
+complex normed space and {lean}`F` a complete complex normed space. For $`r_1 < R_1` and
+$`r_2 < R_2`, every map $`f : V \times \mathbb{C} \to F` complex differentiable on
+{lean}`(ball w₀ R₁ ×ˢ ball c R₂) \ (closedBall w₀ r₁ ×ˢ closedBall c r₂)` extends to an analytic map
+on {lean}`ball w₀ R₁ ×ˢ ball c R₂`. -/
 theorem exists_analyticOnNhd_prod_ball_eqOn_sdiff_prod_closedBall {f : V × ℂ → F} {w₀ : V} {c : ℂ}
     {r₁ R₁ r₂ R₂ : ℝ} (hR₁ : r₁ < R₁) (hR₂ : r₂ < R₂)
     (hf : DifferentiableOn ℂ f
@@ -209,10 +216,10 @@ section IsolatedSingularity
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
 
-/-- **Hartogs' local removable singularity theorem.** In a finite-dimensional complex normed space
-`E` of dimension at least two, any map `f : E → F` into a complete complex normed space that is
-complex differentiable on a punctured neighbourhood of `p` agrees on a punctured neighbourhood of
-`p` with a function analytic at `p`. -/
+/-- *Hartogs' local removable singularity theorem.* In a finite-dimensional complex normed space
+{lean}`E` of dimension at least two, any map $`f : E \to F` into a complete complex normed space
+that is complex differentiable on a punctured neighbourhood of {lean}`p` agrees on a punctured
+neighbourhood of {lean}`p` with a function analytic at {lean}`p`. -/
 theorem exists_analyticAt_and_eventuallyEq_nhdsNE (hE : 2 ≤ Module.finrank ℂ E) {f : E → F}
     {p : E} (hf : ∀ᶠ z in 𝓝[≠] p, DifferentiableAt ℂ f z) :
     ∃ g : E → F, AnalyticAt ℂ g p ∧ g =ᶠ[𝓝[≠] p] f := by
@@ -262,8 +269,8 @@ theorem exists_analyticAt_and_eventuallyEq_nhdsNE (hE : 2 ≤ Module.finrank ℂ
   have hLz0 : L (z - p) ≠ 0 := by simp [sub_eq_zero, mem_compl_singleton_iff.1 hzp]
   simpa [g, φ] using hG_eq ⟨hz, hLz0⟩
 
-/-- In complex dimension at least two, updating `f` at `p` by its punctured limit produces a map
-analytic at `p`, without any boundedness hypothesis. -/
+/-- In complex dimension at least two, updating {lean}`f` at {lean}`p` by its punctured limit
+produces a map analytic at {lean}`p`, without any boundedness hypothesis. -/
 theorem analyticAt_update_limUnder_of_eventually_differentiableAt [DecidableEq E]
     (hE : 2 ≤ Module.finrank ℂ E) {f : E → F} {p : E}
     (hf : ∀ᶠ z in 𝓝[≠] p, DifferentiableAt ℂ f z) :
@@ -278,7 +285,7 @@ theorem analyticAt_update_limUnder_of_eventually_differentiableAt [DecidableEq E
     (by simp [hlim.limUnder_eq]))
 
 /-- In complex dimension at least two, a map into a complete complex normed space that is complex
-differentiable on a punctured neighbourhood of `p` automatically has a limit at `p`. -/
+differentiable on a punctured neighbourhood of {lean}`p` automatically has a limit at {lean}`p`. -/
 theorem tendsto_limUnder_of_eventually_differentiableAt (hE : 2 ≤ Module.finrank ℂ E) {f : E → F}
     {p : E} (hf : ∀ᶠ z in 𝓝[≠] p, DifferentiableAt ℂ f z) :
     Tendsto f (𝓝[≠] p) (𝓝 (limUnder (𝓝[≠] p) f)) := by
@@ -286,11 +293,13 @@ theorem tendsto_limUnder_of_eventually_differentiableAt (hE : 2 ≤ Module.finra
   exact continuousAt_update_same.1
     (analyticAt_update_limUnder_of_eventually_differentiableAt hE hf).continuousAt
 
-/-- **Hartogs' extension theorem across a closed discrete set.** Let `E` be a finite-dimensional
-complex normed space with `2 ≤ Module.finrank ℂ E`, `U ⊆ E` an open set, and `S ⊆ E` a set such
-that `U \ S` is open and `U ∩ S` is discrete. Every map `f : E → F` into a complete complex normed
-space that is complex differentiable on `U \ S` extends to an analytic map on `U`. Such an
-extension is unique on `U` by `IsOpen.eqOn_of_continuousOn_of_eqOn_sdiff_of_isDiscrete`. -/
+/-- *Hartogs' extension theorem across a closed discrete set.* Let {lean}`E` be a finite-dimensional
+complex normed space with {lean}`2 ≤ Module.finrank ℂ E`, $`U \subseteq E` an open set, and
+$`S \subseteq E` a set such that {lean}`U \ S` is open and $`U \cap S` is discrete. Every map
+$`f : E \to F` into a complete complex normed space that is complex differentiable on {lean}`U \ S`
+extends to an analytic map on {lean}`U`. Such an extension is unique on {lean}`U` by
+{name (scope := "TauCeti.Topology.Perfect")}`IsOpen.eqOn_of_continuousOn_of_eqOn_sdiff_of_isDiscrete`.
+-/
 theorem exists_analyticOnNhd_eqOn_sdiff_of_isDiscrete (hE : 2 ≤ Module.finrank ℂ E) {f : E → F}
     {U S : Set E} (hU : IsOpen U) (hUS : IsOpen (U \ S)) (hS : IsDiscrete (U ∩ S))
     (hf : DifferentiableOn ℂ f (U \ S)) :
@@ -313,26 +322,26 @@ theorem exists_analyticOnNhd_eqOn_sdiff_of_isDiscrete (hE : 2 ≤ Module.finrank
     filter_upwards [hUS.mem_nhds ⟨hx, hxS⟩] with y hy
     exact (hgf hy).symm
 
-/-- **Hartogs' extension theorem across a finite set.** If `2 ≤ Module.finrank ℂ E`, `U ⊆ E` is
-open, and `S ⊆ E` is finite, every map `f : E → F` complex differentiable on `U \ S` extends to an
-analytic map on `U`. -/
+/-- *Hartogs' extension theorem across a finite set.* If {lean}`2 ≤ Module.finrank ℂ E`,
+$`U \subseteq E` is open, and $`S \subseteq E` is finite, every map $`f : E \to F` complex
+differentiable on {lean}`U \ S` extends to an analytic map on {lean}`U`. -/
 theorem exists_analyticOnNhd_eqOn_sdiff_of_finite (hE : 2 ≤ Module.finrank ℂ E) {f : E → F}
     {U S : Set E} (hU : IsOpen U) (hS : S.Finite) (hf : DifferentiableOn ℂ f (U \ S)) :
     ∃ g : E → F, AnalyticOnNhd ℂ g U ∧ EqOn g f (U \ S) :=
   exists_analyticOnNhd_eqOn_sdiff_of_isDiscrete hE hU (hU.sdiff hS.isClosed)
     (hS.subset inter_subset_right).isDiscrete hf
 
-/-- **Hartogs' extension theorem across a point in an open set.** If `2 ≤ Module.finrank ℂ E` and
-`U ⊆ E` is open, every map `f : E → F` complex differentiable on `U \ {p}` extends to an analytic
-map on `U`. -/
+/-- *Hartogs' extension theorem across a point in an open set.* If {lean}`2 ≤ Module.finrank ℂ E`
+and $`U \subseteq E` is open, every map $`f : E \to F` complex differentiable on {lean}`U \ {p}`
+extends to an analytic map on {lean}`U`. -/
 theorem exists_analyticOnNhd_eqOn_sdiff_singleton (hE : 2 ≤ Module.finrank ℂ E) {f : E → F}
     {U : Set E} (hU : IsOpen U) (p : E) (hf : DifferentiableOn ℂ f (U \ {p})) :
     ∃ g : E → F, AnalyticOnNhd ℂ g U ∧ EqOn g f (U \ {p}) :=
   exists_analyticOnNhd_eqOn_sdiff_of_finite hE hU (finite_singleton p) hf
 
-/-- **Global Hartogs extension across a closed discrete set.** If `2 ≤ Module.finrank ℂ E` and
-`Sᶜ ∈ codiscrete E`, every map `f : E → F` complex differentiable on `Sᶜ` extends to a globally
-complex-differentiable map on `E`. -/
+/-- *Global Hartogs extension across a closed discrete set.* If {lean}`2 ≤ Module.finrank ℂ E` and
+{lean}`Sᶜ ∈ codiscrete E`, every map $`f : E \to F` complex differentiable on $`S^c` extends to a
+globally complex-differentiable map on {lean}`E`. -/
 theorem exists_differentiable_eqOn_compl_of_codiscrete (hE : 2 ≤ Module.finrank ℂ E) {f : E → F}
     {S : Set E} (hS : Sᶜ ∈ codiscrete E) (hf : DifferentiableOn ℂ f Sᶜ) :
     ∃ g : E → F, Differentiable ℂ g ∧ EqOn g f Sᶜ := by
@@ -342,9 +351,9 @@ theorem exists_differentiable_eqOn_compl_of_codiscrete (hE : 2 ≤ Module.finran
     (isOpen_univ.sdiff hS_closed) (by simpa using hS_disc) hf'
   exact ⟨g, differentiableOn_univ.1 hg.differentiableOn, by simpa [compl_eq_univ_sdiff] using hgf⟩
 
-/-- **Global Hartogs extension across a point.** If `2 ≤ Module.finrank ℂ E`, every map
-`f : E → F` complex differentiable on `{p}ᶜ` extends to a globally complex-differentiable map on
-`E`. -/
+/-- *Global Hartogs extension across a point.* If {lean}`2 ≤ Module.finrank ℂ E`, every map
+$`f : E \to F` complex differentiable on {lean}`({p}ᶜ : Set E)` extends to a globally
+complex-differentiable map on {lean}`E`. -/
 theorem exists_differentiable_eqOn_compl_singleton (hE : 2 ≤ Module.finrank ℂ E) {f : E → F}
     (p : E) (hf : DifferentiableOn ℂ f {p}ᶜ) :
     ∃ g : E → F, Differentiable ℂ g ∧ EqOn g f {p}ᶜ :=
@@ -356,9 +365,9 @@ end IsolatedSingularity
 
 section ZerosAndSharpness
 
-/-- **Holomorphic functions in complex dimension at least two have no isolated zeros.** If
-`2 ≤ Module.finrank ℂ E`, `f : E → ℂ` is analytic at `p`, and `f p = 0`, then `p` is an
-accumulation point of `{z | f z = 0}`. -/
+/-- *Holomorphic functions in complex dimension at least two have no isolated zeros.* If
+{lean}`2 ≤ Module.finrank ℂ E`, $`f : E \to \mathbb{C}` is analytic at {lean}`p`, and
+{lean}`f p = 0`, then {lean}`p` is an accumulation point of {lean}`{z | f z = 0}`. -/
 theorem frequently_nhdsNE_eq_zero_of_analyticAt {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [FiniteDimensional ℂ E] (hE : 2 ≤ Module.finrank ℂ E) {f : E → ℂ} {p : E}
     (hf : AnalyticAt ℂ f p) (hfp : f p = 0) : ∃ᶠ z in 𝓝[≠] p, f z = 0 := by
@@ -378,8 +387,9 @@ theorem frequently_nhdsNE_eq_zero_of_analyticAt {E : Type*} [NormedAddCommGroup 
   have h10 : (1 : ℂ) = g p * f p := tendsto_nhds_unique (tendsto_const_nhds.congr' hone.symm) hmul
   simp [hfp] at h10
 
-/-- **Sharpness in complex dimension one:** no function continuous at `0` agrees with `z ↦ z⁻¹` on
-`{0}ᶜ ⊆ ℂ` (where `z ↦ z⁻¹` is complex differentiable by `differentiableOn_inv`). -/
+/-- *Sharpness in complex dimension one:* no function continuous at $`0` agrees with
+$`z \mapsto z^{-1}` on {lean}`({0}ᶜ : Set ℂ)` (where $`z \mapsto z^{-1}` is complex differentiable
+by {name}`differentiableOn_inv`). -/
 theorem not_exists_continuousAt_and_eqOn_inv_compl_zero :
     ¬ ∃ g : ℂ → ℂ, ContinuousAt g 0 ∧ EqOn g Inv.inv {(0 : ℂ)}ᶜ := by
   rintro ⟨g, hg, hgf⟩
@@ -388,8 +398,8 @@ theorem not_exists_continuousAt_and_eqOn_inv_compl_zero :
     (hg.tendsto.mono_left nhdsWithin_le_nhds).congr' hgf.eventuallyEq_nhdsWithin
   exact not_tendsto_atTop_of_tendsto_nhds hlim.norm tendsto_norm_inv_nhdsNE_zero_atTop
 
-/-- In complex dimension one, no globally complex-differentiable map `g : ℂ → ℂ` agrees with
-`z ↦ z⁻¹` on `{0}ᶜ`. -/
+/-- In complex dimension one, no globally complex-differentiable map
+$`g : \mathbb{C} \to \mathbb{C}` agrees with $`z \mapsto z^{-1}` on {lean}`({0}ᶜ : Set ℂ)`. -/
 theorem not_exists_differentiable_and_eqOn_inv_compl_zero :
     ¬ ∃ g : ℂ → ℂ, Differentiable ℂ g ∧ EqOn g Inv.inv {(0 : ℂ)}ᶜ := by
   rintro ⟨g, hg, hgf⟩

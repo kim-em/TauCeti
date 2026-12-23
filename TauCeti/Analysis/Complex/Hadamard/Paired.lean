@@ -16,50 +16,58 @@ import TauCeti.Analysis.Complex.GrowthOrder.Zero.Factorization
 import TauCeti.Analysis.Complex.GrowthOrder.Zero.Summability
 import TauCeti.Analysis.Complex.Hadamard.OrderOne
 import TauCeti.Analysis.Normed.Module.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Paired Hadamard factorization and positivity of derivatives
 
-Let `f : ℂ → ℂ` be an entire function of order at most one (`TauCeti.IsCenteredOrderOne f`)
-satisfying `f (-z) = δ * f z`, having every zero on the imaginary axis, and taking strictly
-positive real values at all sufficiently large real arguments. Following Yun and Zhang
-(*Shtukas and the Taylor expansion of L-functions*, Appendix B.1, Proposition B.1), this file
-proves:
+Let $`f : \mathbb{C} \to \mathbb{C}` be an entire function of order at most one
+({forward_lean}`TauCeti.IsCenteredOrderOne f`) satisfying $`f(-z) = \delta \cdot f(z)`, having every
+zero on the imaginary axis, and taking strictly positive real values at all sufficiently large real
+arguments. Following Yun and Zhang (_Shtukas and the Taylor expansion of L-functions_, Appendix B.1,
+Proposition B.1), this file proves:
 
-1. **Paired Hadamard factorization (`TauCeti.pairedHadamard_factorization`).** Writing
-   `m = (analyticOrderAt f 0).toNat` for the analytic order of `f` at `0`, the functional equation
-   and eventual positivity automatically force `δ = (-1) ^ m`, and there exist `c > 0` and a
-   nonnegative sequence `γ : ℕ → ℝ` with `∑ (γ n)⁻¹ ^ 2 < ∞` (using `0` entries to pad unused
-   indices when the zero multiset is finite; under totalized division `z ^ 2 / 0 = 0`, those
-   factors equal `1` automatically) such that
-   `f z = c * z ^ m * ∏' n, (1 + z ^ 2 / (γ n) ^ 2)`
-   with uniform convergence of the finite partial products on every compact subset of `ℂ`.
+1. *Paired Hadamard factorization ({forward}`TauCeti.pairedHadamard_factorization`).* Writing
+   {forward_lean (ns := TauCeti)}`m = (analyticOrderAt (f : ℂ → ℂ) 0).toNat` for the analytic order
+   of $`f` at $`0`, the functional equation and eventual positivity automatically force
+   $`\delta = (-1)^m`, and there exist $`c > 0` and a nonnegative sequence
+   $`\gamma : \mathbb{N} \to \mathbb{R}` with $`\sum_n (\gamma(n)^{-1})^2 < \infty` (using $`0`
+   entries to pad unused indices when the zero multiset is finite; under totalized division
+   $`z^2 / 0 = 0`, those factors equal $`1` automatically) such that
+   $`f(z) = c \cdot z^m \cdot \prod_n \left(1 + \frac{z^2}{\gamma(n)^2}\right)` with uniform
+   convergence of the finite partial products on every compact subset of $`\mathbb{C}`.
 
-2. **Nonnegative real derivatives (`TauCeti.pairedHadamard_derivatives_nonnegative`).** Because each
-   partial product is a real polynomial with nonnegative coefficients, locally uniform convergence
-   of all iterated derivatives implies that `iteratedDeriv k f x` is real and nonnegative for every
-   `k : ℕ` and every real `x ≥ 0` (including the Taylor coefficients at `x = 0`).
+2. *Nonnegative real derivatives ({forward}`TauCeti.pairedHadamard_derivatives_nonnegative`).*
+   Because each partial product is a real polynomial with nonnegative coefficients, locally uniform
+   convergence of all iterated derivatives implies that $`\operatorname{iteratedDeriv}(k, f, x)` is
+   real and nonnegative for every $`k : \mathbb{N}` and every real $`x \ge 0` (including the Taylor
+   coefficients at $`x = 0`).
 
-3. **Strict derivative positivity for nonpolynomials
-   (`TauCeti.pairedHadamard_derivatives_positive`).** When `f` is not a polynomial, infinitely many
-   entries `γ n` are positive; every Taylor coefficient of degree `m + 2 * j` (`j ≥ 0`) is strictly
-   positive (`TauCeti.pairedHadamard_iteratedDeriv_zero_pos`), and expanding `iteratedDeriv k f` in
-   its global Taylor series about `0` shows that `(iteratedDeriv k f x).re > 0` for every `k : ℕ`
-   and every real `x > 0`.
+3. *Strict derivative positivity for nonpolynomials
+   ({forward}`TauCeti.pairedHadamard_derivatives_positive`).* When $`f` is not a polynomial,
+   infinitely many entries $`\gamma n` are positive; every Taylor coefficient of degree
+   $`m + 2 \cdot j` ($`j \ge 0`) is strictly positive
+   ({forward}`TauCeti.pairedHadamard_iteratedDeriv_zero_pos`), and expanding
+   $`\operatorname{iteratedDeriv}(k, f)` in its global Taylor series about $`0` shows that
+   {forward_lean (ns := TauCeti)}`(iteratedDeriv k (f : ℂ → ℂ) (x : ℂ)).re > 0` for every
+   $`k : \mathbb{N}` and every real $`x > 0`.
 
 ## Main results
 
-* `TauCeti.pairedHadamard_factorization`: paired Hadamard product with uniform convergence on
-  compact sets.
-* `TauCeti.pairedHadamard_derivatives_nonnegative`: reality and nonnegativity of all iterated
-  derivatives on `[0, ∞)`.
-* `TauCeti.pairedHadamard_iteratedDeriv_zero_pos` and `TauCeti.pairedHadamard_derivatives_positive`:
-  strict positivity of same-parity Taylor coefficients from degree `m` upward and of every iterated
-  derivative on `(0, ∞)` when `f` is not a polynomial.
+* {forward}`TauCeti.pairedHadamard_factorization`: paired Hadamard product with uniform convergence
+  on compact sets.
+* {forward}`TauCeti.pairedHadamard_derivatives_nonnegative`: reality and nonnegativity of all
+  iterated derivatives on $`[0, \infty)`.
+* {forward}`TauCeti.pairedHadamard_iteratedDeriv_zero_pos` and
+  {forward}`TauCeti.pairedHadamard_derivatives_positive`: strict positivity of same-parity Taylor
+  coefficients from degree $`m` upward and of every iterated derivative on $`(0, \infty)` when $`f`
+  is not a polynomial.
 
 ## References
 
-* Z. Yun and W. Zhang, *Shtukas and the Taylor expansion of L-functions*, Ann. of Math. (2) **186**
+* Z. Yun and W. Zhang, _Shtukas and the Taylor expansion of L-functions_, Ann. of Math. (2) *186*
   (2017), no. 3, 767–911, Appendix B.1, (B.3) and Proposition B.1, pp. 902–903.
 -/
 
@@ -74,13 +82,15 @@ namespace TauCeti
 
 variable {f : ℂ → ℂ} {δ : ℂ}
 
-/-- **The paired Hadamard factorization theorem.** An entire function `f` satisfying
-`IsCenteredOrderOne f`, `f (-z) = δ * f z`, with all zeros on the imaginary axis and strictly
-positive real values for large positive reals, admits a locally uniformly convergent factorization
-`f z = c * z ^ m * ∏' n, (1 + z ^ 2 / γ_n ^ 2)` where `m = (analyticOrderAt f 0).toNat` (with `0`
-entries of `γ` encoding unused indices when the zero multiset is finite), `c > 0`, and
-`δ = (-1) ^ m`. Note that `δ ∈ {1, -1}` does not need to be assumed separately: eventual positivity
-implies `f ≠ 0`, so `f (-z) = δ * f z` automatically forces `δ = (-1) ^ m`. -/
+/-- *The paired Hadamard factorization theorem.* An entire function {lean}`f` satisfying
+{lean}`IsCenteredOrderOne f`, $`f(-z) = \delta \cdot f(z)`, with all zeros on the imaginary axis and
+strictly positive real values for large positive reals, admits a locally uniformly convergent
+factorization $`f(z) = c \cdot z^m \cdot \prod_n \left(1 + \frac{z^2}{\gamma_n^2}\right)` where
+{forward_lean (ns := TauCeti)}`m = (analyticOrderAt (f : ℂ → ℂ) 0).toNat` (with $`0` entries of
+$`\gamma` encoding unused indices when the zero multiset is finite), $`c > 0`, and
+$`\delta = (-1)^m`. Note that {lean}`δ ∈ ({1, -1} : Set ℂ)` does not need to be assumed separately:
+eventual positivity implies $`f \ne 0`, so $`f(-z) = \delta \cdot f(z)` automatically forces
+$`\delta = (-1)^m`. -/
 theorem pairedHadamard_factorization
     (hf : IsCenteredOrderOne f)
     (hparity : ∀ z, f (-z) = δ * f z)
@@ -133,9 +143,9 @@ theorem pairedHadamard_factorization
 
 /-! ### Derivative positivity for paired Hadamard products -/
 
-/-- **Nonnegative derivatives of the paired product.** Under the hypotheses of
-`TauCeti.pairedHadamard_factorization`, every iterated derivative `iteratedDeriv k f x` at a
-nonnegative real point `x ≥ 0` is real and nonnegative. -/
+/-- *Nonnegative derivatives of the paired product.* Under the hypotheses of
+{name}`TauCeti.pairedHadamard_factorization`, every iterated derivative {lean}`iteratedDeriv k f x`
+at a nonnegative real point $`x \ge 0` is real and nonnegative. -/
 theorem pairedHadamard_derivatives_nonnegative
     (hf : IsCenteredOrderOne f)
     (hparity : ∀ z, f (-z) = δ * f z)
@@ -148,9 +158,9 @@ theorem pairedHadamard_derivatives_nonnegative
   exact iteratedDeriv_im_eq_zero_and_re_nonneg_of_eq_mul_pow_tprod_one_add_div_sq
     hc.le hsum hprod_eq k hx
 
-/-- **Strict positivity of same-parity Taylor coefficients for nonpolynomial paired products.** If
-`f` is not a polynomial, then for every `j : ℕ` the derivative of order
-`(analyticOrderAt f 0).toNat + 2 * j` at the origin has strictly positive real part. -/
+/-- *Strict positivity of same-parity Taylor coefficients for nonpolynomial paired products.* If
+{lean}`f` is not a polynomial, then for every $`j : \mathbb{N}` the derivative of order
+{lean}`(analyticOrderAt f 0).toNat + 2 * j` at the origin has strictly positive real part. -/
 theorem pairedHadamard_iteratedDeriv_zero_pos
     (hf : IsCenteredOrderOne f)
     (hparity : ∀ z, f (-z) = δ * f z)
@@ -168,9 +178,9 @@ theorem pairedHadamard_iteratedDeriv_zero_pos
   exact re_iteratedDeriv_zero_pos_of_eq_mul_pow_tprod_one_add_div_sq
     hc hsum hprod_eq (fun _ hn ↦ ht_sub hn)
 
-/-- **Strict positivity of derivatives for nonpolynomial paired Hadamard products.** Under the
-paired Hadamard hypotheses, if `f` is not a polynomial, then `(iteratedDeriv k f x).re > 0` for
-every `k : ℕ` and every strictly positive real `x > 0`. -/
+/-- *Strict positivity of derivatives for nonpolynomial paired Hadamard products.* Under the paired
+Hadamard hypotheses, if {lean}`f` is not a polynomial, then {lean}`(iteratedDeriv k f x).re > 0` for
+every $`k : \mathbb{N}` and every strictly positive real $`x > 0`. -/
 theorem pairedHadamard_derivatives_positive
     (hf : IsCenteredOrderOne f)
     (hparity : ∀ z, f (-z) = δ * f z)

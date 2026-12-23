@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Degree
 import TauCeti.Analysis.Complex.Fuchsian.Compactification.Fiber
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
 
+set_option doc.verso true
+
 /-!
 # Interior fibres with trivial source stabilizers
 
@@ -66,8 +68,8 @@ theorem localMultiplicity_compactifiedQuotientMap_eq_card_stabilizer_of_stabiliz
     simpa only [hf w hw, card_bot, one_mul, card_stabilizer_of_orbitRel hw] using
       card_stabilizer_mul_ellipticRamificationIndex h w
 
-/-- For a finite-index subgroup acting freely on the orbit of `z`, the size of the fibre
-times the stabilizer order at `z` equals the degree. -/
+/-- For a finite-index subgroup acting freely on the orbit of {lean}`z`, the size of the fibre
+times the stabilizer order at {lean}`z` equals the degree. -/
 theorem ncard_fiber_compactifiedQuotientMap_mul_card_stabilizer_eq_degree
     (h : Δ ≤ Γ) [Δ.IsFiniteRelIndex Γ]
     (z : ℍ) (hf : ∀ w : ℍ, orbitRel Γ ℍ w z → stabilizer Δ w = ⊥) :

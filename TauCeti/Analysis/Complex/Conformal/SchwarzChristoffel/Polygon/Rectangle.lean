@@ -8,35 +8,39 @@ module
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Polygon.Mapping
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.SideLength
 import Mathlib.Analysis.Complex.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwarz--Christoffel map onto a rectangle
 
-For a modulus `0 < k < 1`, the four prevertices `-k⁻¹ < -1 < 1 < k⁻¹`, each with turning exponent
-`-1 / 2`, give the classical Schwarz--Christoffel map of the upper half-plane onto a rectangle.
-Up to the affine normalization `z ↦ (m - F z) / k`, where `F` is the normalized primitive and `m`
-is the midpoint of the vertices at `-1` and `1`, its image is the open rectangle
-`(-K, K) × (0, K')` with
+For a modulus $`0 < k < 1`, the four prevertices $`-k^{-1} < -1 < 1 < k^{-1}`, each with turning
+exponent $`-1 / 2`, give the classical Schwarz--Christoffel map of the upper half-plane onto a
+rectangle. Up to the affine normalization $`z \mapsto (m - F z) / k`, where $`F` is the normalized
+primitive and $`m` is the midpoint of the vertices at $`-1` and $`1`, its image is the open
+rectangle $`(-K, K) \times (0, K')` with
 
-* `K = ∫₀¹ dx / √((1 - x²)(1 - k²x²))`, the complete elliptic integral of the first kind, and
-* `K' = ∫₁^{1/k} dx / √((x² - 1)(1 - k²x²))`, the height of the rectangle.
+* $`K = \int_0^1 \frac{dx}{\sqrt{(1 - x^2)(1 - k^2x^2)}}`, the complete elliptic integral of the
+  first kind, and
+* $`K' = \int_1^{1/k} \frac{dx}{\sqrt{(x^2 - 1)(1 - k^2x^2)}}`, the height of the rectangle.
 
-Since every exponent lies in `(-1, 0)` and the exponents sum to `-2`, the convex polygon mapping
-theorem `TauCeti.bijOn_schwarzChristoffelPrimitive_interior_closedConvexHull` applies. What
+Since every exponent lies in $`(-1, 0)` and the exponents sum to $`-2`, the convex polygon mapping
+theorem {name}`TauCeti.bijOn_schwarzChristoffelPrimitive_interior_closedConvexHull` applies. What
 remains is to identify the polygon. The density on the boundary is even, and it equals
-`k / √(|1 - x²| (1 - k²x²))` between `-k⁻¹` and `k⁻¹`. So the side lengths are `kK'`, `2kK` and
-`kK'`, and the edge angles turn the sides by right angles.
+$`\frac{k}{\sqrt{|1 - x^2| (1 - k^2x^2)}}` between $`-k^{-1}` and $`k^{-1}`. So the side lengths are
+$`kK'`, $`2kK` and $`kK'`, and the edge angles turn the sides by right angles.
 
 ## Main results
 
-* `TauCeti.schwarzChristoffelVertex_succ_sub_rectangle` -- the side vectors of the polygon.
-* `TauCeti.bijOn_sub_schwarzChristoffelPrimitive_div_rectangle` -- the normalized map is a
-  bijection of the upper half-plane onto `(-K, K) × (0, K')`.
+* {forward}`TauCeti.schwarzChristoffelVertex_succ_sub_rectangle` -- the side vectors of the polygon.
+* {forward}`TauCeti.bijOn_sub_schwarzChristoffelPrimitive_div_rectangle` -- the normalized map is a
+  bijection of the upper half-plane onto $`(-K, K) \times (0, K')`.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -168,10 +172,10 @@ private lemma schwarzChristoffelSideIntegral_rectangle (hk0 : 0 < k) (hk1 : k < 
     (hint.mono_set (by simp [uIcc_of_le, Icc_subset_Icc])), hleft, hin]
   ring
 
-/-- **The sides of the Schwarz--Christoffel rectangle.** For `0 < k < 1`, the vertices at the
-prevertices `-k⁻¹`, `-1`, `1`, `k⁻¹` with exponents `-1 / 2` differ successively by `k K' i`,
-`-2 k K` and `-k K' i`, where `K = ∫₀¹ dx / √((1 - x²)(1 - k²x²))` and
-`K' = ∫₁^{1/k} dx / √((x² - 1)(1 - k²x²))`. -/
+/-- *The sides of the Schwarz--Christoffel rectangle.* For $`0 < k < 1`, the vertices at the
+prevertices $`-k^{-1}`, $`-1`, $`1`, $`k^{-1}` with exponents $`-1 / 2` differ successively by
+$`k K' i`, $`-2 k K` and $`-k K' i`, where $`K = \int_0^1 \frac{dx}{\sqrt{(1 - x^2)(1 - k^2x^2)}}`
+and $`K' = \int_1^{1/k} \frac{dx}{\sqrt{(x^2 - 1)(1 - k^2x^2)}}`. -/
 theorem schwarzChristoffelVertex_succ_sub_rectangle (hk0 : 0 < k) (hk1 : k < 1)
     (z₀ : UpperHalfPlane) :
     schwarzChristoffelVertex ![-k⁻¹, -1, 1, k⁻¹] (fun _ => -(1 / 2)) z₀ 1 -
@@ -205,9 +209,10 @@ theorem schwarzChristoffelVertex_succ_sub_rectangle (hk0 : 0 < k) (hk1 : k < 1)
   rw [hv₀, hv₁, hv₂, hθ₀, hθ₁, hθ₂, hL₀, hL₁, hL₂, mul_neg_one, mul_neg]
   exact ⟨rfl, rfl, rfl⟩
 
-/-- If the four finite vertices of a Schwarz--Christoffel polygon are the corners `c + L`,
-`c + L + M * I`, `c + M * I`, `c` of a closed rectangle, in this order, and the vertex at infinity
-lies in that rectangle, then the closed convex hull of the polygon boundary is the rectangle. -/
+/-- If the four finite vertices of a Schwarz--Christoffel polygon are the corners $`c + L`,
+$`c + L + M \cdot I`, $`c + M \cdot I`, {lean}`c` of a closed rectangle, in this order, and the
+vertex at infinity lies in that rectangle, then the closed convex hull of the polygon boundary is
+the rectangle. -/
 private lemma closedConvexHull_schwarzChristoffelPolygon_boundary_rectangle
     {a e : Fin 4 → ℝ} {z₀ : UpperHalfPlane} {c : ℂ} {L M : ℝ} (hL : 0 ≤ L) (hM : 0 ≤ M)
     (h₀ : schwarzChristoffelVertex a e z₀ 0 = c + L)
@@ -257,8 +262,8 @@ private lemma closedConvexHull_schwarzChristoffelPolygon_boundary_rectangle
   exact isClosed_Icc.reProdIm isClosed_Icc
 
 /-- Before normalization, the Schwarz--Christoffel primitive of the rectangle data maps the upper
-half-plane bijectively onto the open rectangle with lower left corner the vertex at `k⁻¹`, width
-`2 k K` and height `k K'`. -/
+half-plane bijectively onto the open rectangle with lower left corner the vertex at $`k^{-1}`, width
+$`2 k K` and height $`k K'`. -/
 private lemma bijOn_schwarzChristoffelPrimitive_rectangle (hk0 : 0 < k) (hk1 : k < 1)
     (z₀ : UpperHalfPlane) :
     BijOn (schwarzChristoffelPrimitive ![-k⁻¹, -1, 1, k⁻¹] (fun _ => -(1 / 2)) z₀)
@@ -301,12 +306,13 @@ private lemma bijOn_schwarzChristoffelPrimitive_rectangle (hk0 : 0 < k) (hk1 : k
   rwa [closedConvexHull_schwarzChristoffelPolygon_boundary_rectangle hK.le hK'.le hw₀ hw₁ hw₂ rfl
     hv, interior_reProdIm, interior_Icc, interior_Icc] at hF
 
-/-- **The Schwarz--Christoffel map onto a rectangle.** For `0 < k < 1`, let `F` be the normalized
-Schwarz--Christoffel primitive with prevertices `-k⁻¹`, `-1`, `1`, `k⁻¹`, each of exponent `-1 / 2`,
-and let `m` be the midpoint of its vertices at `-1` and `1`. Then `z ↦ (m - F z) / k` maps the
-upper half-plane bijectively onto the open rectangle `(-K, K) × (0, K')`, where
-`K = ∫₀¹ dx / √((1 - x²)(1 - k²x²))` is the complete elliptic integral of the first kind and
-`K' = ∫₁^{1/k} dx / √((x² - 1)(1 - k²x²))`. -/
+/-- *The Schwarz--Christoffel map onto a rectangle.* For $`0 < k < 1`, let $`F` be the normalized
+Schwarz--Christoffel primitive with prevertices $`-k^{-1}`, $`-1`, $`1`, $`k^{-1}`, each of exponent
+$`-1 / 2`, and let $`m` be the midpoint of its vertices at $`-1` and $`1`. Then
+$`z \mapsto (m - F z) / k` maps the upper half-plane bijectively onto the open rectangle
+$`(-K, K) \times (0, K')`, where $`K = \int_0^1 \frac{dx}{\sqrt{(1 - x^2)(1 - k^2x^2)}}` is the
+complete elliptic integral of the first kind and
+$`K' = \int_1^{1/k} \frac{dx}{\sqrt{(x^2 - 1)(1 - k^2x^2)}}`. -/
 theorem bijOn_sub_schwarzChristoffelPrimitive_div_rectangle (hk0 : 0 < k) (hk1 : k < 1)
     (z₀ : UpperHalfPlane) :
     BijOn (fun z => ((schwarzChristoffelVertex ![-k⁻¹, -1, 1, k⁻¹] (fun _ => -(1 / 2)) z₀ 1 +

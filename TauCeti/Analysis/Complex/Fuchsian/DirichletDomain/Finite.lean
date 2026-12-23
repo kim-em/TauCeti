@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Complex.Fuchsian.Cusp.DirichletDomain
 public import TauCeti.Analysis.Complex.UpperHalfPlane.DirichletDomain.Finite
 import TauCeti.Analysis.Complex.Fuchsian.ProperAction
 
+set_option doc.verso true
+
 /-!
 # Finite descriptions of cusp-truncated Dirichlet domains
 
@@ -22,7 +24,7 @@ Boundedness of the truncation is independent of its positive heights: the constr
 cusp generator bound the horizontal coordinate, so changing a height only adds bounded bands.
 The finite constraints on the bounded core and the cusp ends agree with the domain on an open
 neighbourhood. Geodesic convexity then gives equality globally, via
-`UpperHalfPlane.dirichletDomain_eq_iInter_of_inter_eq`.
+{name}`UpperHalfPlane.dirichletDomain_eq_iInter_of_inter_eq`.
 
 No finite-area hypothesis is used, and no assertion that finite area alone provides a bounded
 truncation is made. The cusp data need not have distinct cusp orbits, and the index type may be
@@ -30,11 +32,11 @@ empty, in which case the hypothesis is boundedness of the whole domain.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, §9.4.
-* Svetlana Katok, *Fuchsian Groups*, §§3.2 and 4.2.
+* Alan Beardon, _The Geometry of Discrete Groups_, §9.4.
+* Svetlana Katok, _Fuchsian Groups_, §§3.2 and 4.2.
 
-We combine `TauCeti.exists_finset_dirichletDomain_inter_eq` with
-`TauCeti.Subgroup.CuspDatum.exists_finset_dirichletDomain_inter_horodisc_eq`.
+We combine {name}`TauCeti.exists_finset_dirichletDomain_inter_eq` with
+{name}`TauCeti.Subgroup.CuspDatum.exists_finset_dirichletDomain_inter_horodisc_eq`.
 -/
 
 public section
@@ -66,7 +68,7 @@ theorem isBounded_dirichletDomain_diff_iUnion_horodisc (p : ℍ) (D : ι → Γ.
 variable [DiscreteTopology Γ]
 
 /-- If a Dirichlet domain has a bounded truncation outside finitely many cusp horodiscs of
-positive heights, finitely many of its distance inequalities define it on all of `ℍ`.
+positive heights, finitely many of its distance inequalities define it on all of $`\mathbb{H}`.
 The result omits elements fixing the centre and expresses the remaining constraints as closed
 geodesic half-planes. Neither a trivial centre stabilizer nor distinct cusp data is required. -/
 theorem exists_finset_dirichletDomain_eq_iInter_closure_leftHalfPlane_of_isBounded_truncation

@@ -12,49 +12,53 @@ public import Mathlib.MeasureTheory.Integral.IntegrableOn
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import TauCeti.Analysis.Complex.HolomorphicFunctions.Lp.Removable
 import TauCeti.Analysis.Complex.Wirtinger.Similarity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Liouville's theorem for fields that are holomorphic up to a real exponential factor
 
-Let `F` be a complex inner product space, `g : ℂ → ℝ` a differentiable function with derivative
-`g'`, and `ξ : ℂ → F` a real-differentiable field solving the Cauchy–Riemann equation twisted by
-`g`,
+Let $`F` be a complex inner product space, $`g : \mathbb{C} \to \mathbb{R}` a differentiable
+function with derivative $`g'`, and $`\xi : \mathbb{C} \to F` a real-differentiable field solving
+the Cauchy–Riemann equation twisted by $`g`,
 
-`∂ₓ ξ + i ∂_y ξ = (∂ₓ g) ξ + (∂_y g) (i ξ)`,
+$`\partial_x \xi + i \partial_y \xi = (\partial_x g) \xi + (\partial_y g)(i \xi)`,
 
-that is `∂_{\bar z} ξ = (∂_{\bar z} g) ξ`. Then `ξ = e^g θ` for a holomorphic `θ`: for every
-vector `v` the function `w ↦ e^{-g(w)} ⟪v, ξ(w)⟫` is holomorphic
-(`TauCeti.HolomorphicFunctions.differentiableAt_exp_neg_mul_inner`): `e^{-g}` is the integrating
-factor of the scalar similarity principle
-(`TauCeti.differentiableAt_exp_neg_mul_of_conjWirtingerDeriv_apply_one_eq_mul`), applied to the
-components `⟪v, ξ⟫`. Linearized Floer operators of
-quadratic Hamiltonians `(c / 2) ‖y‖²` with the complex structure `i` take this form along the
-constant map `0`: their zeroth-order coefficient is multiplication by the complex scalar
-`-(∂ₓ g + i ∂_y g)` for an exponent `g` built from the slopes `c` and the longitudinal coordinates
-of the ends.
+that is $`\partial_{\bar z} \xi = (\partial_{\bar z} g) \xi`. Then $`\xi = e^g \theta` for a
+holomorphic $`\theta`: for every vector $`v` the function
+$`w \mapsto e^{-g(w)} \langle v, \xi(w) \rangle` is holomorphic
+({forward}`TauCeti.HolomorphicFunctions.differentiableAt_exp_neg_mul_inner`): $`e^{-g}` is the
+integrating factor of the scalar similarity principle
+({name}`TauCeti.differentiableAt_exp_neg_mul_of_conjWirtingerDeriv_apply_one_eq_mul`), applied to
+the components $`\langle v, \xi \rangle`. Linearized Floer operators of quadratic Hamiltonians
+$`(c / 2) \|y\|^2` with the complex structure $`i` take this form along the constant map $`0`: their
+zeroth-order coefficient is multiplication by the complex scalar $`-(\partial_x g + i \partial_y g)`
+for an exponent $`g` built from the slopes $`c` and the longitudinal coordinates of the ends.
 
-Combined with Liouville's theorem in weighted `L²` off a finite set
-(`TauCeti.HolomorphicFunctions.eqOn_zero_of_integrableOn_sq_norm_div_one_add_norm_sq`), this gives a
-vanishing theorem: if `ξ` solves the twisted equation off a finite set `S` and
-`e^{-2g} ‖ξ‖² / (1 + |w|)²` is integrable off `S`, then `ξ` vanishes off `S`
-(`TauCeti.HolomorphicFunctions.eqOn_zero_of_integrableOn_exp_mul_sq_norm_div_one_add_norm_sq`).
+Combined with Liouville's theorem in weighted $`L^2` off a finite set
+({name}`TauCeti.HolomorphicFunctions.eqOn_zero_of_integrableOn_sq_norm_div_one_add_norm_sq`), this
+gives a vanishing theorem: if $`\xi` solves the twisted equation off a finite set $`S` and
+$`e^{-2g} \|\xi\|^2 / (1 + |w|)^2` is integrable off $`S`, then $`\xi` vanishes off $`S`
+({forward}`TauCeti.HolomorphicFunctions.eqOn_zero_of_integrableOn_exp_mul_sq_norm_div_one_add_norm_sq`).
 
 ## Main results
 
-* `TauCeti.HolomorphicFunctions.differentiableAt_exp_neg_mul_inner`: the `e^{-g}`-weighted
-  components of a solution of `∂_{\bar z} ξ = (∂_{\bar z} g) ξ` are holomorphic.
-* `TauCeti.HolomorphicFunctions.eqOn_zero_of_integrableOn_exp_mul_sq_norm_div_one_add_norm_sq`:
-  the vanishing theorem in weighted `L²`, with its form in the real coordinates `ℝ × ℝ ≃ ℂ`
-  `HolomorphicFunctions.eqOn_zero_preimage_of_integrableOn_exp_mul_sq_norm_div_one_add_norm_sq`.
-* `HolomorphicFunctions.eqOn_zero_preimage_of_integrableOn_mul_sq_norm_of_exp_le`: the same for
-  `ξ` square integrable for a weight `ρ` with `e^{-2g} ≤ K (1 + |w|)² ρ`, the form in which the
-  quadratic model operators of Floer theory use it.
+* {forward}`TauCeti.HolomorphicFunctions.differentiableAt_exp_neg_mul_inner`: the $`e^{-g}`-weighted
+  components of a solution of $`\partial_{\bar z} \xi = (\partial_{\bar z} g) \xi` are holomorphic.
+* {forward}`TauCeti.HolomorphicFunctions.eqOn_zero_of_integrableOn_exp_mul_sq_norm_div_one_add_norm_sq`:
+  the vanishing theorem in weighted $`L^2`, with its form in the real coordinates
+  $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`
+  {forward (full := TauCeti.HolomorphicFunctions.eqOn_zero_preimage_of_integrableOn_exp_mul_sq_norm_div_one_add_norm_sq)}`HolomorphicFunctions.eqOn_zero_preimage_of_integrableOn_exp_mul_sq_norm_div_one_add_norm_sq`.
+* {forward (full := TauCeti.HolomorphicFunctions.eqOn_zero_preimage_of_integrableOn_mul_sq_norm_of_exp_le)}`HolomorphicFunctions.eqOn_zero_preimage_of_integrableOn_mul_sq_norm_of_exp_le`:
+  the same for $`\xi` square integrable for a weight $`\rho` with $`e^{-2g} \le K (1 + |w|)^2 \rho`,
+  the form in which the quadratic model operators of Floer theory use it.
 
 ## References
 
-* I. N. Vekua, *Generalized Analytic Functions*, Chapter I, on the similarity principle.
+* I. N. Vekua, _Generalized Analytic Functions_, Chapter I, on the similarity principle.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, where
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, where
   the linearized operators of quadratic Hamiltonians serve as models for the index.
 -/
 
@@ -67,10 +71,12 @@ namespace TauCeti.HolomorphicFunctions
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
 
-/-- **The weighted components of a solution of `∂_{\bar z} ξ = (∂_{\bar z} g) ξ` are
-holomorphic.** Let `g : ℂ → ℝ` have derivative `g'` at `w`, and let `ξ : ℂ → F` be
-real-differentiable at `w` with `∂ₓ ξ + i ∂_y ξ = g'(1) ξ + g'(i) (i ξ)` there. Then for every
-vector `v` the function `w ↦ e^{-g(w)} ⟪v, ξ(w)⟫` is complex differentiable at `w`. -/
+/-- *The weighted components of a solution of $`\partial_{\bar z} \xi = (\partial_{\bar z} g) \xi`
+are holomorphic.* Let $`g : \mathbb{C} \to \mathbb{R}` have derivative {lean}`g'` at {lean}`w`, and
+let $`\xi : \mathbb{C} \to F` be real-differentiable at {lean}`w` with
+$`\partial_x \xi + i \partial_y \xi = g'(1) \xi + g'(i)(i \xi)` there. Then for every vector
+{lean}`v` the function $`w \mapsto e^{-g(w)} \langle v, \xi(w) \rangle` is complex differentiable at
+{lean}`w`. -/
 theorem differentiableAt_exp_neg_mul_inner {g : ℂ → ℝ} {g' : ℂ →L[ℝ] ℝ} {ξ : ℂ → F} {w : ℂ}
     (hg : HasFDerivAt g g' w) (hξ : DifferentiableAt ℝ ξ w)
     (hD : fderiv ℝ ξ w 1 + I • fderiv ℝ ξ w I = g' 1 • ξ w + g' I • (I • ξ w)) (v : F) :
@@ -94,11 +100,14 @@ theorem differentiableAt_exp_neg_mul_inner {g : ℂ → ℝ} {g' : ℂ →L[ℝ]
     ContinuousLinearMap.coe_restrictScalars', innerSL_apply_apply, smul_eq_mul, mul_one]
   linear_combination 2⁻¹ * hv
 
-/-- **Vanishing of square-integrable solutions of `∂_{\bar z} ξ = (∂_{\bar z} g) ξ`.** Let `S ⊆ ℂ`
-be finite, let `g : ℂ → ℝ` have derivative `g' w` at every `w ∉ S`, and let `ξ : ℂ → F` be
-real-differentiable off `S` with `∂ₓ ξ + i ∂_y ξ = g'(1) ξ + g'(i) (i ξ)` there. If
-`e^{-2g} ‖ξ‖² / (1 + |w|)²` is integrable off `S`, then `ξ` vanishes off `S`: Liouville's theorem
-in weighted `L²` applies to the holomorphic functions `e^{-g} ⟪ξ(z), ξ⟫`. -/
+/-- *Vanishing of square-integrable solutions of
+$`\partial_{\bar z} \xi = (\partial_{\bar z} g) \xi`.* Let $`S \subseteq \mathbb{C}` be finite, let
+$`g : \mathbb{C} \to \mathbb{R}` have derivative $`g'(w)` at every $`w \notin S`, and let
+$`\xi : \mathbb{C} \to F` be real-differentiable off {lean}`S` with
+$`\partial_x \xi + i \partial_y \xi = g'(1) \xi + g'(i)(i \xi)` there. If
+$`e^{-2g} \|\xi\|^2 / (1 + |w|)^2` is integrable off {lean}`S`, then {lean}`ξ` vanishes off
+{lean}`S`: Liouville's theorem in weighted $`L^2` applies to the holomorphic functions
+$`e^{-g} \langle \xi(z), \xi \rangle`. -/
 theorem eqOn_zero_of_integrableOn_exp_mul_sq_norm_div_one_add_norm_sq
     {S : Set ℂ} (hS : S.Finite) {g : ℂ → ℝ} {g' : ℂ → ℂ →L[ℝ] ℝ}
     (hg : ∀ w ∉ S, HasFDerivAt g (g' w) w) {ξ : ℂ → F} (hξ : ∀ w ∉ S, DifferentiableAt ℝ ξ w)
@@ -132,10 +141,12 @@ theorem eqOn_zero_of_integrableOn_exp_mul_sq_norm_div_one_add_norm_sq
     inner_self_eq_zero] at h0
   exact h0
 
-/-- **Vanishing of square-integrable solutions of `∂_{\bar z} ξ = (∂_{\bar z} g) ξ`, in real
-coordinates.** The form of `eqOn_zero_of_integrableOn_exp_mul_sq_norm_div_one_add_norm_sq` for a
-field `ξ` on `ℂ` read in the real coordinates `ℝ × ℝ ≃ ℂ` (`Complex.equivRealProdCLM`), with the
-derivatives `∂ₓ ξ = dξ(1, 0)` and `∂_y ξ = dξ(0, 1)`. -/
+/-- *Vanishing of square-integrable solutions of
+$`\partial_{\bar z} \xi = (\partial_{\bar z} g) \xi`, in real coordinates.* The form of
+{name}`eqOn_zero_of_integrableOn_exp_mul_sq_norm_div_one_add_norm_sq` for a field {lean}`ξ` on
+$`\mathbb{C}` read in the real coordinates $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`
+({name}`Complex.equivRealProdCLM`), with the derivatives $`\partial_x \xi = d\xi(1, 0)` and
+$`\partial_y \xi = d\xi(0, 1)`. -/
 theorem eqOn_zero_preimage_of_integrableOn_exp_mul_sq_norm_div_one_add_norm_sq
     {S : Set ℂ} (hS : S.Finite) {g : ℂ → ℝ} {g' : ℂ → ℂ →L[ℝ] ℝ}
     (hg : ∀ w ∉ S, HasFDerivAt g (g' w) w) {ξ : ℝ × ℝ → F}
@@ -174,11 +185,13 @@ theorem eqOn_zero_preimage_of_integrableOn_exp_mul_sq_norm_div_one_add_norm_sq
   refine h.congr_fun (fun w _ ↦ ?_) hS.isClosed.isOpen_compl.measurableSet
   simp only [Function.comp_apply, ContinuousLinearEquiv.symm_apply_apply]
 
-/-- **Vanishing of solutions of `∂_{\bar z} ξ = (∂_{\bar z} g) ξ` square integrable for a dominating
-weight, in real coordinates.** Let `ξ`, read in the real coordinates `ℝ × ℝ ≃ ℂ`, solve the
-equation of `eqOn_zero_preimage_of_integrableOn_exp_mul_sq_norm_div_one_add_norm_sq` off a finite
-set `S`. If `e^{-2g(w)} ≤ K (1 + |w|)² ρ` off `S` and `ρ ‖ξ‖²` is integrable off `S`, then `ξ`
-vanishes off `S`: `e^{-2g} ‖ξ‖² / (1 + |w|)²` is dominated by `K ρ ‖ξ‖²`. -/
+/-- *Vanishing of solutions of $`\partial_{\bar z} \xi = (\partial_{\bar z} g) \xi` square
+integrable for a dominating weight, in real coordinates.* Let {lean}`ξ`, read in the real
+coordinates $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, solve the equation of
+{name}`eqOn_zero_preimage_of_integrableOn_exp_mul_sq_norm_div_one_add_norm_sq` off a finite set
+{lean}`S`. If $`e^{-2g(w)} \le K (1 + |w|)^2 \rho` off {lean}`S` and $`\rho \|\xi\|^2` is integrable
+off {lean}`S`, then {lean}`ξ` vanishes off {lean}`S`: $`e^{-2g} \|\xi\|^2 / (1 + |w|)^2` is
+dominated by $`K \rho \|\xi\|^2`. -/
 theorem eqOn_zero_preimage_of_integrableOn_mul_sq_norm_of_exp_le
     {S : Set ℂ} (hS : S.Finite) {g : ℂ → ℝ} {g' : ℂ → ℂ →L[ℝ] ℝ}
     (hg : ∀ w ∉ S, HasFDerivAt g (g' w) w) {ξ : ℝ × ℝ → F}

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.Fiber
 
+set_option doc.verso true
+
 /-!
 # Unramified interior fibres of Fuchsian quotient maps
 
@@ -14,9 +16,9 @@ When the stabilizer acts trivially on the subgroup cosets, the fibre of an induc
 compactified quotients has exactly the subgroup index many points. In particular, this holds
 at points with trivial stabilizer in the larger group. Such fibres give the unramified count
 used in the global degree formula. For an infinite index, both sides of the cardinality theorem
-are zero by Mathlib's `Nat.card` and subgroup-index conventions. The group-theoretic coset
+are zero by Mathlib's {name}`Nat.card` and subgroup-index conventions. The group-theoretic coset
 equivalence is in
-`TauCeti.GroupTheory.DoubleCoset.Fiber`.
+{module}`TauCeti.GroupTheory.DoubleCoset.Fiber`.
 -/
 
 public noncomputable section
@@ -28,8 +30,8 @@ namespace Subgroup
 
 variable {Δ Γ : Subgroup PSL(2, ℝ)}
 
-/-- Over an interior orbit, the compactified fibre has cardinality `[Γ : Δ]` when
-the stabilizer acts trivially on the cosets of `Δ` in `Γ`. -/
+/-- Over an interior orbit, the compactified fibre has cardinality $`[\Gamma : \Delta]` when
+the stabilizer acts trivially on the cosets of {lean}`Δ` in {lean}`Γ`. -/
 theorem card_fiber_compactifiedQuotientMap_of_stabilizer_le_normalCore (h : Δ ≤ Γ)
     (z : ℍ) (hz : stabilizer Γ z ≤ (Δ.subgroupOf Γ).normalCore) :
     Nat.card {y : Δ.CompactifiedQuotient //
@@ -39,7 +41,7 @@ theorem card_fiber_compactifiedQuotientMap_of_stabilizer_le_normalCore (h : Δ �
   exact TauCeti.card_fiber_orbitRel_map_of_stabilizer_le_normalCore h z hz
 
 /-- The fibre of the compactified quotient map over a free interior point has cardinality
-`[Γ : Δ]`. -/
+$`[\Gamma : \Delta]`. -/
 theorem card_fiber_compactifiedQuotientMap_of_stabilizer_eq_bot (h : Δ ≤ Γ)
     (z : ℍ) (hz : stabilizer Γ z = ⊥) :
     Nat.card {y : Δ.CompactifiedQuotient //

@@ -7,31 +7,34 @@ module
 
 public import TauCeti.Analysis.Complex.Herglotz.Basic
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Cayley
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pick functions in Cayley coordinates
 
 A Pick function is holomorphic on the upper half-plane and has nonnegative imaginary part there.
-The Cayley coordinate `z ↦ (z - i) / (z + i)` carries the upper half-plane to the unit disc,
-and multiplication by `-i` carries nonnegative imaginary part to nonnegative real part.  The
+The Cayley coordinate $`z \mapsto (z - i) / (z + i)` carries the upper half-plane to the unit disc,
+and multiplication by $`-i` carries nonnegative imaginary part to nonnegative real part.  The
 Herglotz representation on the disc therefore gives
 
-`F z = i · ∫ ζ, (ζ + w) / (ζ - w) ∂μ(ζ) + Re F(i)`,
+$`F(z) = i \cdot \int \frac{\zeta + w}{\zeta - w} \, d\mu(\zeta) + \operatorname{Re} F(i)`,
 
-where `w = (z - i) / (z + i)` and `μ` is a finite positive measure on the unit circle.  The
+where $`w = (z - i) / (z + i)` and $`\mu` is a finite positive measure on the unit circle.  The
 converse holds as well.  This is the Cayley-coordinate form of the Pick representation; moving
 the circle measure to the real line gives the usual Nevanlinna representation.
 
 ## Main declarations
 
-* `TauCeti.exists_isFiniteMeasure_eq_I_mul_herglotzTransform_cayley_add`: existence of the
+* {forward}`TauCeti.exists_isFiniteMeasure_eq_I_mul_herglotzTransform_cayley_add`: existence of the
   Cayley-coordinate Herglotz representation of a Pick function.
-* `TauCeti.differentiableOn_and_im_nonneg_iff_exists_eq_I_mul_herglotzTransform_cayley_add`:
+* {forward}`TauCeti.differentiableOn_and_im_nonneg_iff_exists_eq_I_mul_herglotzTransform_cayley_add`:
   the characterization of Pick functions by this representation.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*,
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_,
   2nd ed., Chapter 6.
 -/
 
@@ -44,10 +47,10 @@ open scoped ComplexConjugate
 
 namespace TauCeti
 
-/-- **Cayley-coordinate Herglotz representation of a Pick function.** A function holomorphic on
-the upper half-plane with nonnegative imaginary part is, after the Cayley coordinate
-`z ↦ (z - i) / (z + i)`, `i` times the Herglotz transform of a finite positive measure on the
-unit circle, plus the real constant `Re F(i)`. -/
+/-- *Cayley-coordinate Herglotz representation of a Pick function.* A function holomorphic on the
+upper half-plane with nonnegative imaginary part is, after the Cayley coordinate
+$`z \mapsto (z - i) / (z + i)`, $`i` times the Herglotz transform of a finite positive measure on
+the unit circle, plus the real constant $`\operatorname{Re} F(i)`. -/
 theorem exists_isFiniteMeasure_eq_I_mul_herglotzTransform_cayley_add {F : ℂ → ℂ}
     (hF : DifferentiableOn ℂ F UpperHalfPlane.upperHalfPlaneSet)
     (him : ∀ z ∈ UpperHalfPlane.upperHalfPlaneSet, 0 ≤ (F z).im) :
@@ -87,8 +90,8 @@ theorem exists_isFiniteMeasure_eq_I_mul_herglotzTransform_cayley_add {F : ℂ �
       rw [← mul_assoc, mul_comm I ((-(F I).re : ℝ) : ℂ), mul_assoc, I_mul_I]
       simp
 
-/-- **Characterization of Pick functions in Cayley coordinates.** A function is holomorphic on
-the upper half-plane with nonnegative imaginary part if and only if it is `i` times the Herglotz
+/-- *Characterization of Pick functions in Cayley coordinates.* A function is holomorphic on
+the upper half-plane with nonnegative imaginary part if and only if it is $`i` times the Herglotz
 transform of a finite positive circle measure in the Cayley coordinate, plus a real constant. -/
 theorem differentiableOn_and_im_nonneg_iff_exists_eq_I_mul_herglotzTransform_cayley_add
     {F : ℂ → ℂ} :

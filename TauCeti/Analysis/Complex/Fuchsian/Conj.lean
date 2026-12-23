@@ -9,37 +9,46 @@ public import TauCeti.Analysis.Complex.Fuchsian.Descent
 public import TauCeti.GroupTheory.GroupAction.ConjAct
 public import TauCeti.Topology.Algebra.ConstMulAction
 public import TauCeti.Topology.Homeomorph.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coarse quotients of conjugate Fuchsian groups
 
-Let `Γ ≤ PSL(2, ℝ)`, `g ∈ PSL(2, ℝ)`, and let `Γ' = g Γ g⁻¹`, written
-`ConjAct.toConjAct g • Γ = Γ'`. The biholomorphism `z ↦ g • z` of the upper half-plane carries
-`Γ`-orbits onto `Γ'`-orbits, so it descends to a homeomorphism
-`Subgroup.quotientConjHomeomorph` of the coarse quotients `Γ \ ℍ ≃ₜ Γ' \ ℍ`, sending the orbit of
-`z` to the orbit of `g • z`. For properly discontinuous (equivalently, discrete) groups it is
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})`, $`g \in \operatorname{PSL}(2, \mathbb{R})`, and
+let $`\Gamma' = g \Gamma g^{-1}`, written $`\operatorname{toConjAct}(g) \bullet \Gamma = \Gamma'`
+(via {name}`ConjAct.toConjAct`). The biholomorphism $`z \mapsto g \cdot z` of the upper half-plane
+carries $`\Gamma`-orbits onto $`\Gamma'`-orbits, so it descends to a homeomorphism
+{forward}`Subgroup.quotientConjHomeomorph` of the coarse quotients
+$`\Gamma \backslash \mathbb{H} \simeq_{t} \Gamma' \backslash \mathbb{H}`, sending the orbit of $`z`
+to the orbit of $`g \cdot z`. For properly discontinuous (equivalently, discrete) groups it is
 holomorphic, including at elliptic orbits, by holomorphic descent through the orbit projection
-(`Subgroup.mdifferentiableAt_of_eventually_mdifferentiableAt_comp_quotientMk`). Its inverse is the
-same construction for `g⁻¹` (`Subgroup.quotientConjHomeomorph_symm`), so it is holomorphic in both
-directions. The construction is functorial: `g = 1` gives the identity
-(`Subgroup.quotientConjHomeomorph_one`), and conjugating by `g` and then by `g'` is conjugating by
-`g' * g` (`Subgroup.quotientConjHomeomorph_trans`).
+({name}`Subgroup.mdifferentiableAt_of_eventually_mdifferentiableAt_comp_quotientMk`). Its inverse is
+the same construction for $`g^{-1}` ({forward}`Subgroup.quotientConjHomeomorph_symm`), so it is
+holomorphic in both directions. The construction is functorial: $`g = 1` gives the identity
+({forward}`Subgroup.quotientConjHomeomorph_one`), and conjugating by $`g` and then by $`g'` is
+conjugating by $`g' \cdot g` ({forward}`Subgroup.quotientConjHomeomorph_trans`).
 
-The conjugate is passed as a subgroup `Γ'` together with the equation
-`ConjAct.toConjAct g • Γ = Γ'`, so that the inverse is again of this form and an element of the
-normalizer of `Γ` acts on `Γ \ ℍ` itself.
+The conjugate is passed as a subgroup $`\Gamma'` together with the equation
+$`\operatorname{toConjAct}(g) \bullet \Gamma = \Gamma'` (via {name}`ConjAct.toConjAct`), so that the
+inverse is again of this form and an element of the normalizer of $`\Gamma` acts on
+$`\Gamma \backslash \mathbb{H}` itself.
 
 ## Main declarations
 
-* `Subgroup.quotientConjHomeomorph`: the homeomorphism `Γ \ ℍ ≃ₜ Γ' \ ℍ`, with
-  `Subgroup.quotientConjHomeomorph_mk`, `Subgroup.quotientConjHomeomorph_symm`,
-  `Subgroup.quotientConjHomeomorph_one` and `Subgroup.quotientConjHomeomorph_trans`.
-* `Subgroup.mdifferentiable_quotientConjHomeomorph` and
-  `Subgroup.mdifferentiable_quotientConjHomeomorph_symm`: it and its inverse are holomorphic.
+* {forward}`Subgroup.quotientConjHomeomorph`: the homeomorphism
+  $`\Gamma \backslash \mathbb{H} \simeq_{t} \Gamma' \backslash \mathbb{H}`, with
+  {forward}`Subgroup.quotientConjHomeomorph_mk`, {forward}`Subgroup.quotientConjHomeomorph_symm`,
+  {forward}`Subgroup.quotientConjHomeomorph_one` and
+  {forward}`Subgroup.quotientConjHomeomorph_trans`.
+* {forward}`Subgroup.mdifferentiable_quotientConjHomeomorph` and
+  {forward}`Subgroup.mdifferentiable_quotientConjHomeomorph_symm`: it and its inverse are
+  holomorphic.
 
 ## References
 
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago
   Press, 1992, §2.2.
 -/
 
@@ -52,9 +61,10 @@ namespace Subgroup
 
 variable {Γ Γ' : Subgroup PSL(2, ℝ)} {g : PSL(2, ℝ)}
 
-/-- **The coarse quotients of conjugate groups are homeomorphic.** If `Γ' = g Γ g⁻¹`, the
-translation `z ↦ g • z` of the upper half-plane descends to a homeomorphism `Γ \ ℍ ≃ₜ Γ' \ ℍ`
-sending the orbit of `z` to the orbit of `g • z`. -/
+/-- *The coarse quotients of conjugate groups are homeomorphic.* If $`\Gamma' = g \Gamma g^{-1}`,
+the translation $`z \mapsto g \cdot z` of the upper half-plane descends to a homeomorphism
+$`\Gamma \backslash \mathbb{H} \simeq_{t} \Gamma' \backslash \mathbb{H}` sending the orbit of $`z`
+to the orbit of $`g \cdot z`. -/
 def quotientConjHomeomorph (h : ConjAct.toConjAct g • Γ = Γ') :
     orbitRel.Quotient Γ ℍ ≃ₜ orbitRel.Quotient Γ' ℍ :=
   Homeomorph.Quotient.congr (Homeomorph.smul g) fun z w ↦
@@ -65,8 +75,8 @@ theorem quotientConjHomeomorph_mk (h : ConjAct.toConjAct g • Γ = Γ') (z : �
     quotientConjHomeomorph h (Quotient.mk _ z) = Quotient.mk _ (g • z) :=
   (rfl)
 
-/-- The inverse of the homeomorphism of coarse quotients induced by `g` is the one induced by
-`g⁻¹`. -/
+/-- The inverse of the homeomorphism of coarse quotients induced by {lean}`g` is the one induced by
+$`g^{-1}`. -/
 @[simp]
 theorem quotientConjHomeomorph_symm (h : ConjAct.toConjAct g • Γ = Γ') :
     (quotientConjHomeomorph h).symm =
@@ -74,15 +84,15 @@ theorem quotientConjHomeomorph_symm (h : ConjAct.toConjAct g • Γ = Γ') :
         ConjAct.toConjAct g⁻¹ • Γ' = Γ) :=
   Homeomorph.ext fun p ↦ Quotient.inductionOn p fun _ ↦ (rfl)
 
-/-- Conjugation by `1` induces the identity of the coarse quotient. -/
+/-- Conjugation by $`1` induces the identity of the coarse quotient. -/
 @[simp]
 theorem quotientConjHomeomorph_one (h : ConjAct.toConjAct (1 : PSL(2, ℝ)) • Γ = Γ) :
     quotientConjHomeomorph h = Homeomorph.refl _ :=
   Homeomorph.ext fun p ↦ Quotient.inductionOn p fun z ↦ by
     rw [quotientConjHomeomorph_mk, one_smul, Homeomorph.refl_apply, id]
 
-/-- Conjugating by `g` and then by `g'` induces the same homeomorphism of coarse quotients as
-conjugating by `g' * g`. -/
+/-- Conjugating by {lean}`g` and then by {lean}`g'` induces the same homeomorphism of coarse
+quotients as conjugating by $`g' \cdot g`. -/
 @[simp]
 theorem quotientConjHomeomorph_trans {Γ'' : Subgroup PSL(2, ℝ)} {g' : PSL(2, ℝ)}
     (h : ConjAct.toConjAct g • Γ = Γ') (h' : ConjAct.toConjAct g' • Γ' = Γ'') :
@@ -93,9 +103,10 @@ theorem quotientConjHomeomorph_trans {Γ'' : Subgroup PSL(2, ℝ)} {g' : PSL(2, 
     rw [Homeomorph.trans_apply, quotientConjHomeomorph_mk, quotientConjHomeomorph_mk,
       quotientConjHomeomorph_mk, mul_smul]
 
-/-- **The homeomorphism of coarse quotients induced by conjugation is holomorphic**, also at the
-elliptic orbits: its pullback to the upper half-plane is the orbit projection of `Γ'` composed with
-the biholomorphism `z ↦ g • z`. Proper discontinuity of `Γ'` follows from that of `Γ`. -/
+/-- *The homeomorphism of coarse quotients induced by conjugation is holomorphic*, also at the
+elliptic orbits: its pullback to the upper half-plane is the orbit projection of {lean}`Γ'` composed
+with the biholomorphism $`z \mapsto g \cdot z`. Proper discontinuity of {lean}`Γ'` follows from that
+of {lean}`Γ`. -/
 theorem mdifferentiable_quotientConjHomeomorph [ProperlyDiscontinuousSMul Γ ℍ]
     (h : ConjAct.toConjAct g • Γ = Γ') :
     letI := TauCeti.properlyDiscontinuousSMul_of_conjAct_smul_eq (X := ℍ) h
@@ -110,8 +121,8 @@ theorem mdifferentiable_quotientConjHomeomorph [ProperlyDiscontinuousSMul Γ ℍ
   exact (mdifferentiable_quotientMk Γ' _).comp w
     ((contMDiff_const_smul (I := 𝓘(ℂ)) (n := ∞) (M := ℍ) g).mdifferentiable (by simp) w)
 
-/-- **The inverse of the homeomorphism of coarse quotients induced by conjugation is
-holomorphic**: it is the homeomorphism induced by `g⁻¹` (`Subgroup.quotientConjHomeomorph_symm`).
+/-- *The inverse of the homeomorphism of coarse quotients induced by conjugation is holomorphic*: it
+is the homeomorphism induced by $`g^{-1}` ({name}`Subgroup.quotientConjHomeomorph_symm`).
 -/
 theorem mdifferentiable_quotientConjHomeomorph_symm [ProperlyDiscontinuousSMul Γ ℍ]
     (h : ConjAct.toConjAct g • Γ = Γ') :

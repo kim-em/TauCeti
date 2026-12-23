@@ -9,48 +9,54 @@ public import TauCeti.Analysis.Complex.Fuchsian.CoarseQuotient
 public import TauCeti.Analysis.Complex.RiemannSurface.LocalMultiplicity
 public import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramification of the orbit projection of a Fuchsian group
 
-Let `Γ ≤ PSL(2, ℝ)` act properly discontinuously on the upper half-plane, as every discrete
-subgroup does, so that the coarse orbit quotient `Γ \ ℍ` is a Riemann surface and the orbit
-projection `ℍ → Γ \ ℍ` is holomorphic. This file computes the ramification index of that
-projection: its local multiplicity at `z` is the order `m` of the stabilizer of `z`
-(`Subgroup.localMultiplicity_quotientMk`). So the projection is unramified exactly at the points
-of the free locus, and ramifies exactly at the elliptic points, where its local model is the
-cyclic quotient map `u ↦ u ^ m`.
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` act properly discontinuously on the upper
+half-plane, as every discrete subgroup does, so that the coarse orbit quotient
+$`\Gamma \backslash \mathbb{H}` is a Riemann surface and the orbit projection
+{forward_lean}`ℍ → Γ \ ℍ` is holomorphic. This file computes the ramification index of that
+projection: its local multiplicity at $`z` is the order $`m` of the stabilizer of $`z`
+({forward}`Subgroup.localMultiplicity_quotientMk`). So the projection is unramified exactly at the
+points of the free locus, and ramifies exactly at the elliptic points, where its local model is the
+cyclic quotient map $`u \mapsto u^m`.
 
-The ramification formula for descent follows: a holomorphic map `F` on `Γ \ ℍ` and its pullback
-to the upper half-plane satisfy
-`localMultiplicity (F ∘ π) z = m * localMultiplicity F (π z)`
-(`Subgroup.localMultiplicity_comp_quotientMk`). Read from right to left, this computes the local
-multiplicity of an invariant holomorphic map upstairs from that of its unique descent
-(`Subgroup.existsUnique_mdifferentiable_quotientMk`) downstairs. Both sides are local
-multiplicities: `localMultiplicity F q` is the vanishing order of the chart representative of `F`
-recentred at `F q`, not the order of vanishing of `F` itself, so the formula says nothing on its
-own about the zeros of `F`. When `F` is nonconstant near the orbit of `z` these two multiplicities
-are the ramification indices of `F` and of `F ∘ π`; when `F` is constant there both sides vanish.
+The ramification formula for descent follows: a holomorphic map $`F` on
+$`\Gamma \backslash \mathbb{H}` and its pullback to the upper half-plane satisfy
+$`\operatorname{localMultiplicity}(F \circ \pi, z) = m \cdot \operatorname{localMultiplicity}(F, \pi(z))`
+({forward}`Subgroup.localMultiplicity_comp_quotientMk`). Read from right to left, this computes the
+local multiplicity of an invariant holomorphic map upstairs from that of its unique descent
+({name (scope := "TauCeti.Analysis.Complex.Fuchsian.Descent")}`Subgroup.existsUnique_mdifferentiable_quotientMk`)
+downstairs. Both sides are local multiplicities: $`\operatorname{localMultiplicity}(F, q)` is the
+vanishing order of the chart representative of $`F` recentred at $`F(q)`, not the order of vanishing
+of $`F` itself, so the formula says nothing on its own about the zeros of $`F`. When $`F` is
+nonconstant near the orbit of $`z` these two multiplicities are the ramification indices of $`F` and
+of $`F \circ \pi`; when $`F` is constant there both sides vanish.
 
 ## Main declarations
 
-* `Subgroup.localMultiplicity_quotientMk`: the local multiplicity of the orbit projection at `z`
-  is the order of the stabilizer of `z`.
-* `Subgroup.localMultiplicity_quotientMk_eq_one_iff` and
-  `Subgroup.one_lt_localMultiplicity_quotientMk_iff`: the projection is unramified exactly at a
-  point with trivial stabilizer and ramified exactly at an elliptic point.
-* `Subgroup.exists_injOn_nhds_quotientMk_iff_stabilizer_eq_bot`: the projection is locally
+* {forward}`Subgroup.localMultiplicity_quotientMk`: the local multiplicity of the orbit projection
+  at $`z` is the order of the stabilizer of $`z`.
+* {forward}`Subgroup.localMultiplicity_quotientMk_eq_one_iff` and
+  {forward}`Subgroup.one_lt_localMultiplicity_quotientMk_iff`: the projection is unramified exactly
+  at a point with trivial stabilizer and ramified exactly at an elliptic point.
+* {forward}`Subgroup.exists_injOn_nhds_quotientMk_iff_stabilizer_eq_bot`: the projection is locally
   injective, hence a local homeomorphism, exactly at such a point.
-* `Subgroup.localMultiplicity_comp_quotientMk`: the local multiplicity of a holomorphic map on
-  `Γ \ ℍ` is multiplied by the stabilizer order when it is pulled back to the upper half-plane.
+* {forward}`Subgroup.localMultiplicity_comp_quotientMk`: the local multiplicity of a holomorphic map
+  on $`\Gamma \backslash \mathbb{H}` is multiplied by the stabilizer order when it is pulled back to
+  the upper half-plane.
 
 ## References
 
-* Hershel Farkas and Irwin Kra, *Riemann Surfaces*, Graduate Texts in Mathematics 71, Springer,
+* Hershel Farkas and Irwin Kra, _Riemann Surfaces_, Graduate Texts in Mathematics 71, Springer,
   second edition, 1992, Chapter I §§4–5.
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Graduate Studies in Mathematics 5,
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Graduate Studies in Mathematics 5,
   American Mathematical Society, 1995, Chapter III §§3–4.
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago
   Press, 1992, §2.4.
 -/
 
@@ -64,8 +70,8 @@ namespace Subgroup
 
 variable (Γ : Subgroup PSL(2, ℝ)) [ProperlyDiscontinuousSMul Γ ℍ]
 
-/-- **The orbit projection of a Fuchsian group has ramification index the stabilizer order.** Its
-local multiplicity at `z` is the order of the stabilizer of `z`. -/
+/-- *The orbit projection of a Fuchsian group has ramification index the stabilizer order.* Its
+local multiplicity at {lean}`z` is the order of the stabilizer of {lean}`z`. -/
 @[simp]
 theorem localMultiplicity_quotientMk (z : ℍ) :
     localMultiplicity (Quotient.mk (orbitRel Γ ℍ)) z = Nat.card (stabilizer Γ z) := by
@@ -129,16 +135,16 @@ theorem localMultiplicity_quotientMk_smul (g : Γ) (z : ℍ) :
       = localMultiplicity (Quotient.mk (orbitRel Γ ℍ)) z := by
   rw [localMultiplicity_quotientMk, localMultiplicity_quotientMk, card_stabilizer_smul]
 
-/-- **The orbit projection is unramified exactly on the free locus**: its local multiplicity at
-`z` is one exactly when the stabilizer of `z` is trivial, that is, when `z` lies in
-`TauCeti.freeLocus Γ ℍ`. -/
+/-- *The orbit projection is unramified exactly on the free locus*: its local multiplicity at
+{lean}`z` is one exactly when the stabilizer of {lean}`z` is trivial, that is, when {lean}`z` lies
+in {lean}`TauCeti.freeLocus Γ ℍ`. -/
 -- Not `@[simp]`: `Subgroup.localMultiplicity_quotientMk` already rewrites the left-hand side, so a
 -- `simp` lemma of this shape could never fire and `simpNF` rejects it.
 theorem localMultiplicity_quotientMk_eq_one_iff (z : ℍ) :
     localMultiplicity (Quotient.mk (orbitRel Γ ℍ)) z = 1 ↔ stabilizer Γ z = ⊥ := by
   rw [localMultiplicity_quotientMk, Subgroup.card_eq_one]
 
-/-- **The orbit projection is locally injective exactly on the free locus.** Near an elliptic
+/-- *The orbit projection is locally injective exactly on the free locus.* Near an elliptic
 point every neighbourhood contains a pair of distinct points of one stabilizer orbit, so the
 projection is not a local homeomorphism, hence not a covering map, there. -/
 @[simp]
@@ -147,8 +153,8 @@ theorem exists_injOn_nhds_quotientMk_iff_stabilizer_eq_bot (z : ℍ) :
   rw [← localMultiplicity_eq_one_iff (.of_forall (mdifferentiable_quotientMk Γ)),
     localMultiplicity_quotientMk_eq_one_iff]
 
-/-- **The orbit projection ramifies exactly at the elliptic points**: its local multiplicity at
-`z` exceeds one exactly when the stabilizer of `z` is nontrivial. -/
+/-- *The orbit projection ramifies exactly at the elliptic points*: its local multiplicity at
+{lean}`z` exceeds one exactly when the stabilizer of {lean}`z` is nontrivial. -/
 -- Not `@[simp]`, for the same reason as `Subgroup.localMultiplicity_quotientMk_eq_one_iff`.
 theorem one_lt_localMultiplicity_quotientMk_iff (z : ℍ) :
     1 < localMultiplicity (Quotient.mk (orbitRel Γ ℍ)) z ↔ stabilizer Γ z ≠ ⊥ := by
@@ -156,15 +162,16 @@ theorem one_lt_localMultiplicity_quotientMk_iff (z : ℍ) :
   rw [ne_eq, ← localMultiplicity_quotientMk_eq_one_iff]
   omega
 
-/-- **The ramification formula for descent.** Pulling a holomorphic map on the coarse quotient back
-to the upper half-plane multiplies its local multiplicity by the order of the stabilizer. Applied
-to the unique descent of an invariant holomorphic map
-(`Subgroup.existsUnique_mdifferentiable_quotientMk`), this computes the local multiplicity of the
-map upstairs from that of its descent downstairs. Recall that the local multiplicity of `F` at `q`
-is the vanishing order of the chart representative of `F` recentred at `F q`, so this is a
-statement about local multiplicities, not about the zeros of `F`; they are the ramification indices
-of `F` and of `F ∘ π` when `F` is nonconstant near the orbit of `z`, and both are `0` when `F` is
-constant there. -/
+/-- *The ramification formula for descent.* Pulling a holomorphic map on the coarse quotient back to
+the upper half-plane multiplies its local multiplicity by the order of the stabilizer. Applied to
+the unique descent of an invariant holomorphic map
+({name (scope := "TauCeti.Analysis.Complex.Fuchsian.Descent")}`Subgroup.existsUnique_mdifferentiable_quotientMk`),
+this computes the local multiplicity of the map upstairs from that of its descent downstairs. Recall
+that the local multiplicity of {lean}`F` at $`q` is the vanishing order of the chart representative
+of {lean}`F` recentred at $`F(q)`, so this is a statement about local multiplicities, not about the
+zeros of {lean}`F`; they are the ramification indices of {lean}`F` and of $`F \circ \pi` when
+{lean}`F` is nonconstant near the orbit of {lean}`z`, and both are $`0` when {lean}`F` is constant
+there. -/
 theorem localMultiplicity_comp_quotientMk {Y : Type*} [TopologicalSpace Y] [ChartedSpace ℂ Y]
     [IsManifold 𝓘(ℂ) 1 Y] {F : orbitRel.Quotient Γ ℍ → Y} {z : ℍ}
     (hF : ∀ᶠ q in 𝓝 (Quotient.mk (orbitRel Γ ℍ) z), MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) F q) :

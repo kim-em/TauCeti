@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Complex.Fuchsian.Cusp.Meridian
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Relations
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Vertex.Ideal
 
+set_option doc.verso true
+
 /-!
 # Positive cusp generators from polygon cycles
 
@@ -26,13 +28,15 @@ to parabolicity of the cycle transformation.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Chapter 9 (parabolic vertex cycles).
-* Svetlana Katok, *Fuchsian Groups*, Chapters 3–4 (cycles and cusp stabilizers).
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, §2.4 (cusp coordinates).
+* Alan Beardon, _The Geometry of Discrete Groups_, Chapter 9 (parabolic vertex cycles).
+* Svetlana Katok, _Fuchsian Groups_, Chapters 3–4 (cycles and cusp stabilizers).
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, §2.4 (cusp coordinates).
 
-The construction combines `SidePairing.map_stabilizer_eq_zpowers_cycleMap_of_vertex_eq_inr`
-with `SidePairing.exists_pos_conj_cycleMap_eq_upperRightHom` and the normalized cusp datum
-and meridian APIs.
+The construction combines
+{name (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.map_stabilizer_eq_zpowers_cycleMap_of_vertex_eq_inr)}`SidePairing.map_stabilizer_eq_zpowers_cycleMap_of_vertex_eq_inr`
+with
+{name (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.exists_pos_conj_cycleMap_eq_upperRightHom)}`SidePairing.exists_pos_conj_cycleMap_eq_upperRightHom`
+and the normalized cusp datum and meridian APIs.
 -/
 
 public section
@@ -84,8 +88,8 @@ theorem cuspDatum_generator_eq_cycleMap {j : Fin n} {ξ : OnePoint ℝ}
   have hED : E = D := Subgroup.CuspDatum.ext hEs
   exact hED ▸ hEg
 
-/-- A lift of a cusp meridian with `k` signed turns at an ideal polygon vertex ends at the
-evaluation of the `k`th power of its cycle word. Positive turns are counterclockwise in the
+/-- A lift of a cusp meridian with {lean}`k` signed turns at an ideal polygon vertex ends at the
+evaluation of the {lean}`k`th power of its cycle word. Positive turns are counterclockwise in the
 q-plane, so one positive turn evaluates the cycle word rather than its inverse. -/
 theorem meridian_lift_endpoint_eq_pairingHom_cycleWord_zpow_smul {j : Fin n} {ξ : OnePoint ℝ}
     (hj : P.vertex j = .inr ξ) (hmap : ∀ i, σ.map i ∈ Γ)

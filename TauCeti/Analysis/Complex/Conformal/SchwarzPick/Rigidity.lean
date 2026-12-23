@@ -8,45 +8,51 @@ module
 public import TauCeti.Analysis.Complex.Conformal.Hyperbolic.Distance
 public import TauCeti.Analysis.Complex.Conformal.UnitDisc.Automorphism.Classification
 import TauCeti.Analysis.Calculus.DSlope.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rigidity in the Schwarz--Pick theorem
 
-The Schwarz--Pick theorem (`TauCeti.pseudoHyperbolicExpr_map_le`) says a holomorphic self-map
-`f` of the open unit disc contracts the pseudo-hyperbolic expression
-`pseudoHyperbolicExpr z w = ‖(z - w) / (1 - conj w * z)‖`.  This file proves the **equality
-case**: if the contraction is an equality at a *single* pair of distinct points, then `f` is a
-disc automorphism, and in particular the contraction is an equality everywhere.
+The Schwarz--Pick theorem ({name}`TauCeti.pseudoHyperbolicExpr_map_le`) says a holomorphic self-map
+$`f` of the open unit disc contracts the pseudo-hyperbolic expression
+{name}`TauCeti.pseudoHyperbolicExpr` $`z`, $`w`
+$`= \|(z - w) / (1 - \operatorname{conj}(w) \cdot z)\|`. This file proves the *equality case*: if
+the contraction is an equality at a _single_ pair of distinct points, then $`f` is a disc
+automorphism, and in particular the contraction is an equality everywhere.
 
-The proof runs on the shared `TauCeti.schwarzPickConjugate` construction, which conjugates `f`
-by the Moebius factors that send `w` to `0` on the source and `f w` to `0` on the target,
-exactly as the contraction estimate does.  The conjugate `g = schwarzPickConjugate f w` is a
-holomorphic self-map of the disc fixing the origin, and the hypothesis says `‖g ξ‖ = ‖ξ‖` at
-the nonzero point `ξ = (z - w) / (1 - conj w * z)`.  Mathlib's equality case of the Schwarz
-lemma in its existence form, `Complex.affine_of_mapsTo_ball_of_exists_norm_dslope_eq_div'`,
-consumes exactly that one equality point, supplied as an existential, and forces `g` to be the
-rotation `ζ ↦ C * ζ` for a unimodular constant `C`.  Unwinding the conjugation gives the
-identity `(f ζ - f w) / (1 - conj (f w) * f ζ) = C * ((ζ - w) / (1 - conj w * ζ))` on the whole
-disc, from which the inverse map is read off explicitly as a Moebius factor, an inverse
+The proof runs on the shared {name}`TauCeti.schwarzPickConjugate` construction, which conjugates
+$`f` by the Moebius factors that send $`w` to $`0` on the source and $`f(w)` to $`0` on the target,
+exactly as the contraction estimate does. The conjugate
+{forward_lean (ns := TauCeti)}`g = schwarzPickConjugate f w` is a holomorphic self-map of the disc
+fixing the origin, and the hypothesis says $`\|g \xi\| = \|\xi\|` at the nonzero point
+$`\xi = (z - w) / (1 - \operatorname{conj}(w) \cdot z)`. Mathlib's equality case of the Schwarz
+lemma in its existence form, {name}`Complex.affine_of_mapsTo_ball_of_exists_norm_dslope_eq_div'`,
+consumes exactly that one equality point, supplied as an existential, and forces $`g` to be the
+rotation $`\zeta \mapsto C \cdot \zeta` for a unimodular constant $`C`. Unwinding the conjugation
+gives the identity
+$`(f(\zeta) - f(w)) / (1 - \operatorname{conj}(f(w)) \cdot f(\zeta)) = C \cdot ((\zeta - w) / (1 - \operatorname{conj}(w) \cdot \zeta))`
+on the whole disc, from which the inverse map is read off explicitly as a Moebius factor, an inverse
 rotation and a Moebius factor.
 
 ## Main results
 
-* `TauCeti.exists_norm_eq_one_forall_eq_of_pseudoHyperbolicExpr_map_eq` — the unwound identity
-  above: `f` is the Moebius conjugate of a rotation;
-* `TauCeti.exists_differentiableOn_mapsTo_invOn_of_pseudoHyperbolicExpr_map_eq` — the explicit
-  holomorphic two-sided inverse of `f` on the disc;
-* `TauCeti.bijOn_ball_of_pseudoHyperbolicExpr_map_eq` — `f` is a bijection of the disc;
-* `TauCeti.forall_pseudoHyperbolicExpr_map_eq_of_pseudoHyperbolicExpr_map_eq` — one equality
-  propagates to every pair of points, so `f` is a pseudo-hyperbolic isometry;
-* `exists_forall_unitDisc_eq_unitDiscStandardAutomorphismEquiv_of_pseudoHyperbolicExpr_map_eq`
-  — `f` has the standard form `u * (ζ - a) / (1 - conj a * ζ)`;
-* `TauCeti.forall_hyperbolicDist_map_eq_of_hyperbolicDist_map_eq` and
-  `exists_forall_unitDisc_eq_unitDiscStandardAutomorphismEquiv_of_hyperbolicDist_map_eq` — the
-  same rigidity stated for the hyperbolic (Poincaré) distance.
+* {forward}`TauCeti.exists_norm_eq_one_forall_eq_of_pseudoHyperbolicExpr_map_eq` — the unwound
+  identity above: $`f` is the Moebius conjugate of a rotation;
+* {forward}`TauCeti.exists_differentiableOn_mapsTo_invOn_of_pseudoHyperbolicExpr_map_eq` — the
+  explicit holomorphic two-sided inverse of $`f` on the disc;
+* {forward}`TauCeti.bijOn_ball_of_pseudoHyperbolicExpr_map_eq` — $`f` is a bijection of the disc;
+* {forward}`TauCeti.forall_pseudoHyperbolicExpr_map_eq_of_pseudoHyperbolicExpr_map_eq` — one
+  equality propagates to every pair of points, so $`f` is a pseudo-hyperbolic isometry;
+* {forward (full := TauCeti.exists_forall_unitDisc_eq_unitDiscStandardAutomorphismEquiv_of_pseudoHyperbolicExpr_map_eq)}`exists_forall_unitDisc_eq_unitDiscStandardAutomorphismEquiv_of_pseudoHyperbolicExpr_map_eq`
+  — $`f` has the standard form $`u \cdot (\zeta - a) / (1 - \operatorname{conj}(a) \cdot \zeta)`;
+* {forward}`TauCeti.forall_hyperbolicDist_map_eq_of_hyperbolicDist_map_eq` and
+  {forward (full := TauCeti.exists_forall_unitDisc_eq_unitDiscStandardAutomorphismEquiv_of_hyperbolicDist_map_eq)}`exists_forall_unitDisc_eq_unitDiscStandardAutomorphismEquiv_of_hyperbolicDist_map_eq`
+  — the same rigidity stated for the hyperbolic (Poincaré) distance.
 
-Together with `TauCeti.pseudoHyperbolicExpr_unitDiscStandardAutomorphismEquiv`, which says the
-standard automorphisms *are* pseudo-hyperbolic isometries, these results identify the isometry
+Together with {name}`TauCeti.pseudoHyperbolicExpr_unitDiscStandardAutomorphismEquiv`, which says the
+standard automorphisms _are_ pseudo-hyperbolic isometries, these results identify the isometry
 group of the pseudo-hyperbolic expression among the holomorphic self-maps of the disc.
 
 It reuses Mathlib's Schwarz-lemma equality case and Tau Ceti's
@@ -62,9 +68,10 @@ open scoped ComplexConjugate
 
 variable {f : ℂ → ℂ} {z w : ℂ}
 
-/-- **Preserving the pseudo-hyperbolic expression makes the Schwarz estimate an equality.** If
-`f` matches the pseudo-hyperbolic expression at two distinct points `z ≠ w` of the disc, then the
-Schwarz--Pick conjugate at `w` has unit difference quotient at some point of the disc. -/
+/-- *Preserving the pseudo-hyperbolic expression makes the Schwarz estimate an equality.* If
+{lean}`f` matches the pseudo-hyperbolic expression at two distinct points $`z \ne w` of the disc,
+then the Schwarz--Pick conjugate at {lean}`w` has unit difference quotient at some point of the
+disc. -/
 private theorem
     exists_mem_ball_norm_dslope_schwarzPickConjugate_eq_one_of_pseudoHyperbolicExpr_map_eq
     (hz : z ∈ ball (0 : ℂ) 1) (hw_norm : ‖w‖ < 1) (hne : z ≠ w)
@@ -89,11 +96,11 @@ private theorem
   exact hg_ξ
 
 /--
-**Rigidity in the Schwarz--Pick theorem.**  If a holomorphic self-map `f` of the open unit disc
-preserves the pseudo-hyperbolic expression at one pair of distinct points `z ≠ w`, then on the
-whole disc `f` is the Moebius conjugate of a rotation: there is a unimodular `C` with
+*Rigidity in the Schwarz--Pick theorem.*  If a holomorphic self-map {lean}`f` of the open unit disc
+preserves the pseudo-hyperbolic expression at one pair of distinct points $`z \ne w`, then on the
+whole disc {lean}`f` is the Moebius conjugate of a rotation: there is a unimodular $`C` with
 
-`(f ζ - f w) / (1 - conj (f w) * f ζ) = C * ((ζ - w) / (1 - conj w * ζ))`.
+$`(f(\zeta) - f(w)) / (1 - \operatorname{conj}(f(w)) \cdot f(\zeta)) = C \cdot ((\zeta - w) / (1 - \operatorname{conj}(w) \cdot \zeta))`.
 -/
 theorem exists_norm_eq_one_forall_eq_of_pseudoHyperbolicExpr_map_eq
     (hf : DifferentiableOn ℂ f (ball (0 : ℂ) 1))
@@ -128,14 +135,16 @@ theorem exists_norm_eq_one_forall_eq_of_pseudoHyperbolicExpr_map_eq
   simp only [hgζ, hg0, zero_add, sub_zero, smul_eq_mul] at hval
   exact hval.trans (mul_comm _ _)
 
-/-- **The explicit inverse undoes `f` from the right.** If the Moebius factor at `a` conjugates
-`f` into the rotation by `C` composed with the Moebius factor at `w`, then the composite
-`M₋w ∘ (C⁻¹ · ) ∘ M_a` is a right inverse of `f` on the disc.
+/-- *The explicit inverse undoes {lean}`f` from the right.* If the Moebius factor at {lean}`a`
+conjugates {lean}`f` into the rotation by {lean}`C` composed with the Moebius factor at {lean}`w`,
+then the composite $`M_-w \circ (C^{-1} \cdot ) \circ M_a` is a right inverse of {lean}`f` on the
+disc.
 
-Only the conjugation identity, the two norm bounds and the self-map properties of `f` and of the
-inverse rotation are used; differentiability of `f` and of the factors plays no part in this half.
-The scalar `C` enters only through `C ≠ 0` and through `hR_maps`, so the caller may supply any
-nonzero `C` whose inverse contracts the disc — in particular a unimodular one. -/
+Only the conjugation identity, the two norm bounds and the self-map properties of {lean}`f` and of
+the inverse rotation are used; differentiability of {lean}`f` and of the factors plays no part in
+this half. The scalar {lean}`C` enters only through $`C \ne 0` and through {lean}`hR_maps`, so the
+caller may supply any nonzero {lean}`C` whose inverse contracts the disc — in particular a
+unimodular one. -/
 private lemma rightInvOn_moebius_rotate_moebius_of_forall_eq {a C : ℂ} (ha : ‖a‖ < 1)
     (hw : ‖w‖ < 1) (hC0 : C ≠ 0)
     (hR_maps : MapsTo (fun η : ℂ => C⁻¹ * η) (ball (0 : ℂ) 1) (ball (0 : ℂ) 1))
@@ -168,10 +177,10 @@ private lemma rightInvOn_moebius_rotate_moebius_of_forall_eq {a C : ℂ} (ha : �
   rw [hCeq ζ hζ, hmoebius, mul_inv_cancel_left₀ hC0]
 
 /--
-**The inverse map produced by Schwarz--Pick rigidity.**  Under the hypotheses of
-`TauCeti.exists_norm_eq_one_forall_eq_of_pseudoHyperbolicExpr_map_eq`, the map `f` has an
-explicit holomorphic two-sided inverse on the open unit disc, namely the composite of the
-Moebius factor centred at `f w`, the inverse rotation, and the Moebius factor centred at `-w`.
+*The inverse map produced by Schwarz--Pick rigidity.* Under the hypotheses of
+{name}`TauCeti.exists_norm_eq_one_forall_eq_of_pseudoHyperbolicExpr_map_eq`, the map {lean}`f` has
+an explicit holomorphic two-sided inverse on the open unit disc, namely the composite of the Moebius
+factor centred at {lean}`f w`, the inverse rotation, and the Moebius factor centred at $`-w`.
 -/
 theorem exists_differentiableOn_mapsTo_invOn_of_pseudoHyperbolicExpr_map_eq
     (hf : DifferentiableOn ℂ f (ball (0 : ℂ) 1))
@@ -211,7 +220,7 @@ theorem exists_differentiableOn_mapsTo_invOn_of_pseudoHyperbolicExpr_map_eq
   · exact rightInvOn_moebius_rotate_moebius_of_forall_eq hfw_norm hw_norm hC0 hR_maps hmaps hCeq
 
 /--
-**Schwarz--Pick rigidity, bijectivity form.**  A holomorphic self-map of the open unit disc
+*Schwarz--Pick rigidity, bijectivity form.*  A holomorphic self-map of the open unit disc
 that preserves the pseudo-hyperbolic expression at one pair of distinct points is a bijection
 of the disc, hence a conformal automorphism.
 -/
@@ -226,7 +235,7 @@ theorem bijOn_ball_of_pseudoHyperbolicExpr_map_eq
   exact InvOn.bijOn ⟨hgf, hfg⟩ hmaps hgmaps
 
 /--
-**Schwarz--Pick rigidity, isometry form.**  One equality in the Schwarz--Pick estimate
+*Schwarz--Pick rigidity, isometry form.*  One equality in the Schwarz--Pick estimate
 propagates to every pair of points: the map preserves the pseudo-hyperbolic expression on the
 whole disc.
 -/
@@ -242,9 +251,9 @@ theorem forall_pseudoHyperbolicExpr_map_eq_of_pseudoHyperbolicExpr_map_eq
   exact fun p hp q hq => pseudoHyperbolicExpr_map_eq hf hmaps hg hgmaps hgf hp hq
 
 /--
-**Schwarz--Pick rigidity, classification form.**  A holomorphic self-map of the open unit disc
-that preserves the pseudo-hyperbolic expression at one pair of distinct points is one of the
-standard disc automorphisms `ζ ↦ u * (ζ - a) / (1 - conj a * ζ)`.
+*Schwarz--Pick rigidity, classification form.* A holomorphic self-map of the open unit disc that
+preserves the pseudo-hyperbolic expression at one pair of distinct points is one of the standard
+disc automorphisms $`\zeta \mapsto u \cdot (\zeta - a) / (1 - \operatorname{conj}(a) \cdot \zeta)`.
 -/
 theorem exists_forall_unitDisc_eq_unitDiscStandardAutomorphismEquiv_of_pseudoHyperbolicExpr_map_eq
     (hf : DifferentiableOn ℂ f (ball (0 : ℂ) 1))
@@ -260,7 +269,7 @@ theorem exists_forall_unitDisc_eq_unitDiscStandardAutomorphismEquiv_of_pseudoHyp
   exact ⟨u, a, hfa⟩
 
 /--
-**Schwarz--Pick rigidity, hyperbolic-distance form.**  A holomorphic self-map of the open unit
+*Schwarz--Pick rigidity, hyperbolic-distance form.*  A holomorphic self-map of the open unit
 disc that preserves the hyperbolic (Poincaré) distance between one pair of distinct points is a
 hyperbolic isometry of the disc.
 -/
@@ -279,7 +288,7 @@ theorem forall_hyperbolicDist_map_eq_of_hyperbolicDist_map_eq
       p hp q hq)
 
 /--
-**Schwarz--Pick rigidity, hyperbolic-distance classification form.**  A holomorphic self-map of
+*Schwarz--Pick rigidity, hyperbolic-distance classification form.*  A holomorphic self-map of
 the open unit disc that preserves the hyperbolic distance between one pair of distinct points
 is one of the standard disc automorphisms.
 -/

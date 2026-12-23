@@ -11,20 +11,25 @@ public import Mathlib.Data.Set.Function
 public import TauCeti.Analysis.Complex.Conformal.SchwarzPick.Basic
 import Mathlib.Analysis.Complex.Schwarz
 import TauCeti.Analysis.Complex.Conformal.Moebius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The infinitesimal Schwarz--Pick inequality
 
-This file proves the differential (infinitesimal) form of the Schwarz--Pick lemma for
-holomorphic self-maps of the complex unit disc: if `f` is holomorphic on `ball 0 1` and maps
-it into itself, then at every point `z` of the disc
-`‖deriv f z‖ / (1 - ‖f z‖ ^ 2) ≤ 1 / (1 - ‖z‖ ^ 2)`, i.e. `f` contracts the Poincaré
-(hyperbolic) metric `|dz| / (1 - |z| ^ 2)`.  The bundled `Complex.UnitDisc` form is
-`norm_deriv_div_one_sub_norm_sq_le_unitDisc`.
+This file proves the differential (infinitesimal) form of the Schwarz--Pick lemma for holomorphic
+self-maps of the complex unit disc: if $`f` is holomorphic on $`\operatorname{ball}(0, 1)` and maps
+it into itself, then at every point $`z` of the disc
+{forward_lean (ns := TauCeti)}`‖deriv (f : ℂ → ℂ) z‖ / (1 - ‖f z‖ ^ 2) ≤ 1 / (1 - ‖z‖ ^ 2)`, i.e.
+$`f` contracts the Poincaré (hyperbolic) metric $`|dz| / (1 - |z|^2)`. The bundled
+{name}`Complex.UnitDisc` form is
+{forward (full := TauCeti.norm_deriv_div_one_sub_norm_sq_le_unitDisc)}`norm_deriv_div_one_sub_norm_sq_le_unitDisc`.
 
-This complements Tau Ceti's finite Schwarz--Pick estimate `pseudoHyperbolicExpr_map_le`.  It
-reuses Mathlib's Schwarz lemma (`Complex.norm_deriv_le_one_of_mapsTo_ball`) and Tau Ceti's
-unit-disc Moebius API.
+This complements Tau Ceti's finite Schwarz--Pick estimate
+{name (full := TauCeti.pseudoHyperbolicExpr_map_le)}`pseudoHyperbolicExpr_map_le`. It reuses
+Mathlib's Schwarz lemma ({name}`Complex.norm_deriv_le_one_of_mapsTo_ball`) and Tau Ceti's unit-disc
+Moebius API.
 -/
 
 public section
@@ -34,17 +39,17 @@ namespace TauCeti
 open Complex Filter Metric Set
 open scoped ComplexConjugate Topology
 
-/-- **Chain rule for the Schwarz--Pick conjugate at the origin.** The Schwarz--Pick conjugate
-`schwarzPickConjugate f z` sandwiches `f` between the unit-disc Moebius factors centred at `-z`
-and at `f z`, whose derivatives are `1 - conj z * z` (the source factor at `0`, where it takes
-the value `z`) and `1 / (1 - conj (f z) * f z)` (the target factor at `f z`).  So the derivative
-of the conjugate at the origin is the derivative of `f` at `z`, rescaled by the two Poincaré
-defects.
+/-- *Chain rule for the Schwarz--Pick conjugate at the origin.* The Schwarz--Pick conjugate
+{lean}`schwarzPickConjugate f z` sandwiches {lean}`f` between the unit-disc Moebius factors centred
+at $`-z` and at {lean}`f z`, whose derivatives are {lean}`1 - conj z * z` (the source factor at
+$`0`, where it takes the value {lean}`z`) and {lean}`1 / (1 - conj (f z) * f z)` (the target factor
+at {lean}`f z`). So the derivative of the conjugate at the origin is the derivative of {lean}`f` at
+{lean}`z`, rescaled by the two Poincaré defects.
 
-All the target factor needs is that its denominator `1 - conj (f z) * f z` at `f z` — the
-Poincaré defect `1 - ‖f z‖ ^ 2` — does not vanish, which for `‖f z‖ < 1` is
-`one_sub_conj_mul_ne_zero_of_norm_le_one_of_norm_lt_one`; the source factor is differentiated at
-the origin, where its denominator is `1`, so no bound on `z` is required. -/
+All the target factor needs is that its denominator {lean}`1 - conj (f z) * f z` at {lean}`f z` —
+the Poincaré defect {lean}`1 - ‖f z‖ ^ 2` — does not vanish, which for {lean}`‖f z‖ < 1` is
+{name}`one_sub_conj_mul_ne_zero_of_norm_le_one_of_norm_lt_one`; the source factor is differentiated
+at the origin, where its denominator is $`1`, so no bound on {lean}`z` is required. -/
 lemma hasDerivAt_schwarzPickConjugate_zero {f : ℂ → ℂ} {df z : ℂ}
     (hp_outer : (1 : ℂ) - (starRingEnd ℂ) (f z) * f z ≠ 0) (hf : HasDerivAt f df z) :
     HasDerivAt (schwarzPickConjugate f z)
@@ -76,16 +81,17 @@ lemma hasDerivAt_schwarzPickConjugate_zero {f : ℂ → ℂ} {df z : ℂ}
   rw [hconj, ← hval]
   exact ht'.comp (0 : ℂ) (hf'.comp (0 : ℂ) hs)
 
-/-- **The Poincaré distortion of `f` is the norm of the derivative of its Schwarz--Pick
-conjugate at the origin.** Taking norms in `hasDerivAt_schwarzPickConjugate_zero` and using
-`‖1 - conj w * w‖ = 1 - ‖w‖ ^ 2` turns the two Moebius defects into the real factors of the
-Poincaré metric. Schwarz's lemma at `0` for the conjugate is therefore exactly the
-infinitesimal Schwarz--Pick estimate for `f` at `z`.
+/-- *The Poincaré distortion of {lean}`f` is the norm of the derivative of its Schwarz--Pick
+conjugate at the origin.* Taking norms in {name}`hasDerivAt_schwarzPickConjugate_zero` and using
+{lean}`∀ w : ℂ, ‖1 - conj w * w‖ = 1 - ‖w‖ ^ 2` turns the two Moebius defects into the real factors
+of the Poincaré metric. Schwarz's lemma at $`0` for the conjugate is therefore exactly the
+infinitesimal Schwarz--Pick estimate for {lean}`f` at {lean}`z`.
 
-Only the closed-disc bounds `‖z‖ ≤ 1` and `‖f z‖ ≤ 1` are needed to identify the two Moebius
-defects with `1 - ‖z‖ ^ 2` and `1 - ‖f z‖ ^ 2`, on top of the nonvanishing
-`1 - conj (f z) * f z ≠ 0` that `hasDerivAt_schwarzPickConjugate_zero` itself asks for; for a
-disc point that nonvanishing is `one_sub_conj_mul_ne_zero_of_norm_le_one_of_norm_lt_one`. -/
+Only the closed-disc bounds $`\|z\| \le 1` and {lean}`‖f z‖ ≤ 1` are needed to identify the two
+Moebius defects with $`1 - \|z\|^2` and {lean}`1 - ‖f z‖ ^ 2`, on top of the nonvanishing
+{lean}`1 - conj (f z) * f z ≠ 0` that {name}`hasDerivAt_schwarzPickConjugate_zero` itself asks for;
+for a disc point that nonvanishing is
+{name}`one_sub_conj_mul_ne_zero_of_norm_le_one_of_norm_lt_one`. -/
 private lemma norm_deriv_schwarzPickConjugate_zero {f : ℂ → ℂ} {df z : ℂ}
     (hp_outer : (1 : ℂ) - (starRingEnd ℂ) (f z) * f z ≠ 0) (hz : ‖z‖ ≤ 1) (hfz : ‖f z‖ ≤ 1)
     (hf : HasDerivAt f df z) :
@@ -95,7 +101,7 @@ private lemma norm_deriv_schwarzPickConjugate_zero {f : ℂ → ℂ} {df z : ℂ
     norm_one_sub_conj_mul_self_of_norm_le_one hfz]
 
 /-- A Schwarz–Pick conjugate centered at zero with nonzero derivative at zero recovers
-`f` near zero by the inverse Möbius formula, whose denominator is nonzero near zero. -/
+{lean}`f` near zero by the inverse Möbius formula, whose denominator is nonzero near zero. -/
 private lemma eventuallyEq_inv_schwarzPickConjugate_zero_of_deriv_ne_zero {f : ℂ → ℂ}
     (h : deriv (schwarzPickConjugate f 0) 0 ≠ 0) :
     (f =ᶠ[𝓝 0] fun w ↦
@@ -124,9 +130,9 @@ private lemma eventuallyEq_inv_schwarzPickConjugate_zero_of_deriv_ne_zero {f : �
   · simp only [schwarzPickConjugate_apply_zero, zero_add, mul_zero, add_zero, div_one]
 
 /-- At source center zero, the derivative of the Schwarz–Pick conjugate at zero is the
-normalized derivative of `f`. This holds for totalized derivatives: a nonzero conjugate
+normalized derivative of {lean}`f`. This holds for totalized derivatives: a nonzero conjugate
 derivative gives a local inverse Möbius formula, even without a differentiability hypothesis
-on `f`. -/
+on {lean}`f`. -/
 lemma deriv_schwarzPickConjugate_zero_center (f : ℂ → ℂ) :
     deriv (schwarzPickConjugate f 0) 0 = deriv f 0 / (1 - (starRingEnd ℂ) (f 0) * f 0) := by
   let g := schwarzPickConjugate f 0
@@ -155,9 +161,9 @@ lemma deriv_schwarzPickConjugate_zero_center (f : ℂ → ℂ) :
     simp only [g, schwarzPickConjugate_zero_apply, he, sub_self, zero_div, Pi.zero_apply]
   exact h (hvanish.deriv_eq.trans (congrFun deriv_zero 0))
 
-/-- **The infinitesimal Schwarz--Pick inequality.** A holomorphic self-map `f` of the open
-unit disc contracts the Poincaré metric: at every point `z` of the disc,
-`‖deriv f z‖ / (1 - ‖f z‖ ^ 2) ≤ 1 / (1 - ‖z‖ ^ 2)`. -/
+/-- *The infinitesimal Schwarz--Pick inequality.* A holomorphic self-map {lean}`f` of the open
+unit disc contracts the Poincaré metric: at every point {lean}`z` of the disc,
+{lean}`‖deriv f z‖ / (1 - ‖f z‖ ^ 2) ≤ 1 / (1 - ‖z‖ ^ 2)`. -/
 theorem norm_deriv_div_one_sub_norm_sq_le {f : ℂ → ℂ}
     (hf : DifferentiableOn ℂ f (ball (0 : ℂ) 1))
     (hmaps : MapsTo f (ball (0 : ℂ) 1) (ball (0 : ℂ) 1))
@@ -188,8 +194,8 @@ theorem norm_deriv_div_one_sub_norm_sq_le {f : ℂ → ℂ}
   rw [div_le_div_iff₀ hden_fz hden_z, one_mul]
   exact hkey
 
-/-- Bundled unit-disc form of the infinitesimal Schwarz--Pick inequality: a holomorphic
-self-map `f` of the open unit disc contracts the Poincaré metric at every disc point `z`. -/
+/-- Bundled unit-disc form of the infinitesimal Schwarz--Pick inequality: a holomorphic self-map
+{lean}`f` of the open unit disc contracts the Poincaré metric at every disc point {lean}`z`. -/
 theorem norm_deriv_div_one_sub_norm_sq_le_unitDisc {f : ℂ → ℂ}
     (hf : DifferentiableOn ℂ f (ball (0 : ℂ) 1))
     (hmaps : MapsTo f (ball (0 : ℂ) 1) (ball (0 : ℂ) 1))

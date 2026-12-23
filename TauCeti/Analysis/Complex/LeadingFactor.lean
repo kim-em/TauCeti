@@ -12,36 +12,41 @@ public import Mathlib.Analysis.Analytic.Order
 public import TauCeti.Analysis.Normed.Operator.LeadingFactor
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Leading factors of real-linear maps out of `ℂ` under a change of coordinates
+# Leading factors of real-linear maps out of $`\mathbb{C}` under a change of coordinates
 
-A family `z ↦ L z` of real-linear maps out of `ℂ` factors near `a` through a power of `z - a`
-when `L z = F z ∘ (z - a) ^ k`, multiplication by `(z - a) ^ k` followed by `F z`, with `F`
-continuous and nonzero at `a`. This is the shape of the derivative of a pseudoholomorphic curve
-at a critical point of order `k`: `F z` spans the tangent line of the curve, including at the
-critical point itself. Off `a`, the exponent `k` and the leading value `F a` of such a
-factorization are unique (`ContinuousAt.eq_and_eq_of_eventuallyEq_comp_lsmul_sub_pow`, in
-`TauCeti.Analysis.Normed.Operator.LeadingFactor`).
+A family $`z \mapsto L z` of real-linear maps out of $`\mathbb{C}` factors near $`a` through a power
+of $`z - a` when $`L z = F z \circ (z - a)^k`, multiplication by $`(z - a)^k` followed by $`F z`,
+with $`F` continuous and nonzero at $`a`. This is the shape of the derivative of a pseudoholomorphic
+curve at a critical point of order $`k`: $`F z` spans the tangent line of the curve, including at
+the critical point itself. Off $`a`, the exponent $`k` and the leading value $`F a` of such a
+factorization are unique ({name}`ContinuousAt.eq_and_eq_of_eventuallyEq_comp_lsmul_sub_pow`, in
+{module}`TauCeti.Analysis.Normed.Operator.LeadingFactor`).
 
-A holomorphic change of coordinates `φ` with `φ b = a` transports a factorization of the
-derivative of `u` at `a` to one of the derivative of `u ∘ φ` at `b` with the same exponent
-(`TauCeti.eventually_hasFDerivAt_comp_lsmul_sub_pow_of_analyticAt`). When `φ' b ≠ 0`, every
-factorization of the derivative of `u ∘ φ` at `b` therefore has the exponent `k` and the leading
-value `F a ∘ φ' b ^ (k + 1)` (`TauCeti.eq_and_eq_of_hasFDerivAt_comp_lsmul_sub_pow_of_analyticAt`),
-whose range is the range of `F a` (`ContinuousLinearMap.range_comp_lsmul`). So both the order of a
-critical point and its tangent line are independent of the holomorphic coordinate.
+A holomorphic change of coordinates $`\varphi` with $`\varphi b = a` transports a factorization of
+the derivative of $`u` at $`a` to one of the derivative of $`u \circ \varphi` at $`b` with the same
+exponent ({forward}`TauCeti.eventually_hasFDerivAt_comp_lsmul_sub_pow_of_analyticAt`). When
+$`\varphi' b \ne 0`, every factorization of the derivative of $`u \circ \varphi` at $`b` therefore
+has the exponent $`k` and the leading value $`F a \circ \varphi' b^{k + 1}`
+({forward}`TauCeti.eq_and_eq_of_hasFDerivAt_comp_lsmul_sub_pow_of_analyticAt`), whose range is the
+range of $`F a` ({name}`ContinuousLinearMap.range_comp_lsmul`). So both the order of a critical
+point and its tangent line are independent of the holomorphic coordinate.
 
-Composing with a holomorphic map `φ` that has local degree `e ≥ 1` at `b`, with `φ b = a`, turns a
-factorization with exponent `k` at `a` into one with exponent `(e - 1) + e * k` at `b`
-(`TauCeti.exists_hasFDerivAt_comp_comp_lsmul_sub_pow_of_analyticOrderAt`,
-`TauCeti.leadingOrder_fderiv_comp_of_analyticOrderAt`): a critical point of order `k` pulled back
-by a branch point of multiplicity `e` has order `(e - 1) + e * k`.
+Composing with a holomorphic map $`\varphi` that has local degree $`e \ge 1` at $`b`, with
+$`\varphi b = a`, turns a factorization with exponent $`k` at $`a` into one with exponent
+$`(e - 1) + e \cdot k` at $`b`
+({forward}`TauCeti.exists_hasFDerivAt_comp_comp_lsmul_sub_pow_of_analyticOrderAt`,
+{forward}`TauCeti.leadingOrder_fderiv_comp_of_analyticOrderAt`): a critical point of order $`k`
+pulled back by a branch point of multiplicity $`e` has order $`(e - 1) + e \cdot k`.
 
-For a holomorphic map `f : ℂ → W` into a complex normed space, the derivative is
-`df_z w = w • f' z`, and a factorization `f' z = (z - a) ^ n • g z` with `g a ≠ 0` is one of `df`.
-So the leading order of `df` at `a` is the order of vanishing of `f'` at `a`
-(`TauCeti.leadingOrder_fderiv_eq_analyticOrderNatAt_deriv`).
+For a holomorphic map $`f : \mathbb{C} \to W` into a complex normed space, the derivative is
+$`df_z w = w \cdot f' z`, and a factorization $`f' z = (z - a)^n \cdot g z` with $`g a \ne 0` is one
+of $`df`. So the leading order of $`df` at $`a` is the order of vanishing of $`f'` at $`a`
+({forward}`TauCeti.leadingOrder_fderiv_eq_analyticOrderNatAt_deriv`).
 
 ## References
 
@@ -59,10 +64,11 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 namespace TauCeti
 
-/-- **Reparametrizing a factorization of a derivative.** If the derivative of `u` factors near `a`
-as `F z ∘ (z - a) ^ k` and `φ` is holomorphic at `b` with `φ b = a`, then the derivative of
-`u ∘ φ` factors near `b` as `(F (φ w) ∘ h w) ∘ (w - b) ^ k`, with the holomorphic multiplier
-`h w = (dslope φ b w) ^ k * φ' w`. -/
+/-- *Reparametrizing a factorization of a derivative.* If the derivative of {lean}`u` factors near
+{lean}`a` as $`F z \circ (z - a)^k` and {lean}`φ` is holomorphic at {lean}`b` with {lean}`φ b = a`,
+then the derivative of $`u \circ \varphi` factors near {lean}`b` as
+$`(F (\varphi w) \circ h w) \circ (w - b)^k`, with the holomorphic multiplier
+$`h w = (\operatorname{dslope}(\varphi, b, w))^k \cdot \varphi' w`. -/
 theorem eventually_hasFDerivAt_comp_lsmul_sub_pow_of_analyticAt {u : ℂ → V} {F : ℂ → ℂ →L[ℝ] V}
     {φ : ℂ → ℂ} {a b : ℂ} {k : ℕ}
     (hu : ∀ᶠ z in 𝓝 a, HasFDerivAt u (F z ∘L lsmul ℝ ℂ ((z - a) ^ k)) z)
@@ -83,12 +89,13 @@ theorem eventually_hasFDerivAt_comp_lsmul_sub_pow_of_analyticAt {u : ℂ → V} 
   congr 1
   ring
 
-/-- **The order and leading value of a factorization are independent of the coordinate.**
-Let the derivative of `u` factor near `a` as `F z ∘ (z - a) ^ k` with `F` continuous and nonzero at
-`a`, and let `φ` be holomorphic at `b` with `φ b = a` and `φ' b ≠ 0`. Then every factorization
-`G w ∘ (w - b) ^ n` off `b` of the derivative of `u ∘ φ`, with `G` continuous and nonzero at `b`,
-has the same exponent `n = k` and the leading value `G b = F a ∘ φ' b ^ (k + 1)`, which has the
-range of `F a` by `ContinuousLinearMap.range_comp_lsmul`. -/
+/-- *The order and leading value of a factorization are independent of the coordinate.* Let the
+derivative of {lean}`u` factor near {lean}`a` as $`F z \circ (z - a)^k` with {lean}`F` continuous
+and nonzero at {lean}`a`, and let {lean}`φ` be holomorphic at {lean}`b` with {lean}`φ b = a` and
+$`\varphi' b \ne 0`. Then every factorization $`G w \circ (w - b)^n` off {lean}`b` of the derivative
+of $`u \circ \varphi`, with {lean}`G` continuous and nonzero at {lean}`b`, has the same exponent
+$`n = k` and the leading value $`G b = F a \circ \varphi' b^{k + 1}`, which has the range of
+{lean}`F a` by {name}`ContinuousLinearMap.range_comp_lsmul`. -/
 theorem eq_and_eq_of_hasFDerivAt_comp_lsmul_sub_pow_of_analyticAt {u : ℂ → V}
     {F G : ℂ → ℂ →L[ℝ] V} {φ : ℂ → ℂ} {a b : ℂ} {k n : ℕ}
     (hu : ∀ᶠ z in 𝓝 a, HasFDerivAt u (F z ∘L lsmul ℝ ℂ ((z - a) ^ k)) z)
@@ -120,11 +127,12 @@ theorem eq_and_eq_of_hasFDerivAt_comp_lsmul_sub_pow_of_analyticAt {u : ℂ → V
     (huφ.mono fun w hw ↦ hw.fderiv)
   exact ⟨hk.symm, hb.symm.trans hFb⟩
 
-/-- **Composing a factorization of a derivative with a holomorphic map.** Let the derivative of
-`u` factor near `a` as `F z ∘ (z - a) ^ k`, with `F` continuous at `a`, and let `φ - a` vanish to
-order `e ≥ 1` at `b`, so that `φ` is analytic at `b` with `φ b = a`. Then the derivative of
-`u ∘ φ` factors near `b` as `G w ∘ (w - b) ^ ((e - 1) + e * k)`, with `G` continuous at `b`, and
-nonzero there when `F a` is. -/
+/-- *Composing a factorization of a derivative with a holomorphic map.* Let the derivative of
+{lean}`u` factor near {lean}`a` as $`F z \circ (z - a)^k`, with {lean}`F` continuous at {lean}`a`,
+and let $`\varphi - a` vanish to order $`e \ge 1` at {lean}`b`, so that {lean}`φ` is analytic at
+{lean}`b` with {lean}`φ b = a`. Then the derivative of $`u \circ \varphi` factors near {lean}`b` as
+$`G w \circ (w - b)^{(e - 1) + e \cdot k}`, with $`G` continuous at {lean}`b`, and nonzero there
+when {lean}`F a` is. -/
 theorem exists_hasFDerivAt_comp_comp_lsmul_sub_pow_of_analyticOrderAt {u : ℂ → V}
     {F : ℂ → ℂ →L[ℝ] V} {φ : ℂ → ℂ} {a b : ℂ} {k e : ℕ}
     (hu : ∀ᶠ z in 𝓝 a, HasFDerivAt u (F z ∘L lsmul ℝ ℂ ((z - a) ^ k)) z)
@@ -164,11 +172,11 @@ theorem exists_hasFDerivAt_comp_comp_lsmul_sub_pow_of_analyticOrderAt {u : ℂ �
     congr 1
     ring
 
-/-- **The leading order of a composite with a holomorphic map.** Let the derivative of `u` factor
-near `a` as `F z ∘ (z - a) ^ k`, with `F` continuous and nonzero at `a`, and let `φ - a` vanish to
-order `e ≥ 1` at `b`. Then the leading order at `b` of the derivative of `u ∘ φ` is
-`(e - 1) + e * k`. For `e = 1` the order is unchanged, as in
-`TauCeti.eq_and_eq_of_hasFDerivAt_comp_lsmul_sub_pow_of_analyticAt`. -/
+/-- *The leading order of a composite with a holomorphic map.* Let the derivative of {lean}`u`
+factor near {lean}`a` as $`F z \circ (z - a)^k`, with {lean}`F` continuous and nonzero at {lean}`a`,
+and let $`\varphi - a` vanish to order $`e \ge 1` at {lean}`b`. Then the leading order at {lean}`b`
+of the derivative of $`u \circ \varphi` is $`(e - 1) + e \cdot k`. For $`e = 1` the order is
+unchanged, as in {name}`TauCeti.eq_and_eq_of_hasFDerivAt_comp_lsmul_sub_pow_of_analyticAt`. -/
 theorem leadingOrder_fderiv_comp_of_analyticOrderAt {u : ℂ → V} {F : ℂ → ℂ →L[ℝ] V}
     {φ : ℂ → ℂ} {a b : ℂ} {k e : ℕ}
     (hu : ∀ᶠ z in 𝓝 a, HasFDerivAt u (F z ∘L lsmul ℝ ℂ ((z - a) ^ k)) z)
@@ -180,10 +188,10 @@ theorem leadingOrder_fderiv_comp_of_analyticOrderAt {u : ℂ → V} {F : ℂ →
   exact leadingOrder_eq hG (hG₀ hF₀)
     ((hG'.filter_mono nhdsWithin_le_nhds).mono fun w hw ↦ hw.fderiv)
 
-/-- **The leading order of the derivative of a holomorphic map.** Let `f : ℂ → W`, a map into a
-complex Banach space, be analytic at `a`. Then the leading order at `a` of the real derivative of
-`f` is the order of vanishing of its complex derivative `f'` at `a`; both are `0` when `f'`
-vanishes identically near `a`. -/
+/-- *The leading order of the derivative of a holomorphic map.* Let $`f : \mathbb{C} \to W`, a map
+into a complex Banach space, be analytic at {lean}`a`. Then the leading order at {lean}`a` of the
+real derivative of {lean}`f` is the order of vanishing of its complex derivative $`f'` at {lean}`a`;
+both are $`0` when $`f'` vanishes identically near {lean}`a`. -/
 theorem leadingOrder_fderiv_eq_analyticOrderNatAt_deriv {W : Type*} [NormedAddCommGroup W]
     [NormedSpace ℂ W] [CompleteSpace W] {f : ℂ → W} {a : ℂ} (hf : AnalyticAt ℂ f a) :
     leadingOrder (fderiv ℝ f) a = analyticOrderNatAt (deriv f) a := by

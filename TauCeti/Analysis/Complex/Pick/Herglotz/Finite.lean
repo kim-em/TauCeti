@@ -9,45 +9,52 @@ public import TauCeti.Analysis.Complex.Pick.Herglotz.Basic
 public import TauCeti.MeasureTheory.Measure.ResolventTransform.Atoms
 public import TauCeti.MeasureTheory.Measure.ResolventTransform.Expansion
 import TauCeti.Analysis.Asymptotics.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Herglotz representations with a decaying imaginary-axis bound
 
-Let `F z = a + b z + ∫ ((t - z)⁻¹ - t / (1 + t ^ 2)) dν(t)` on the upper half-plane be a Herglotz
-representation (`TauCeti.exists_eq_subtractedResolventKernel_add`). If `y |Im F(i y)|` stays
-bounded as `y → ∞`, then
+Let $`F(z) = a + b z + \int \left((t - z)^{-1} - \frac{t}{1 + t^2}\right) d\nu(t)` on the upper
+half-plane be a Herglotz representation ({name}`TauCeti.exists_eq_subtractedResolventKernel_add`).
+If $`y |\operatorname{Im} F(i y)|` stays bounded as $`y \to \infty`, then
 
-* the linear coefficient vanishes, `b = 0` (this needs only `Im F(i y) / y → 0`);
-* `ν` is a finite measure when it has finite weighted mass `∫ (1 + t ^ 2)⁻¹ dν`, as in the
-  Herglotz representation, and then its total mass is `ν(ℝ) = lim y Im F(i y)`.
+* the linear coefficient vanishes, $`b = 0` (this needs only $`\operatorname{Im} F(i y) / y \to 0`);
+* $`\nu` is a finite measure when it has finite weighted mass $`\int (1 + t^2)^{-1} \, d\nu`, as in
+  the Herglotz representation, and then its total mass is
+  $`\nu(\mathbb{R}) = \lim y \operatorname{Im} F(i y)`.
 
-If moreover `y ‖F(i y)‖` stays bounded, as it does for the function `⟪v, (A - z)⁻¹ v⟫` of a
-self-adjoint operator `A`, then `F` is the resolvent transform of `ν`: `F z = ∫ (t - z)⁻¹ dν(t)`.
-Without finite weighted mass, the real total mass `ν.real univ` and the integral are zero by
-convention, and the statements still hold.
+If moreover $`y \|F(i y)\|` stays bounded, as it does for the function
+$`\langle v, (A - z)^{-1} v \rangle` of a self-adjoint operator $`A`, then $`F` is the resolvent
+transform of $`\nu`: $`F(z) = \int (t - z)^{-1} \, d\nu(t)`. Without finite weighted mass, the real
+total mass $`\nu_{\mathrm{real}}(\mathbb{R})` and the integral are zero by convention, and the
+statements still hold.
 
-Finiteness follows from `y Im F(i y) = ∫ y ^ 2 / (t ^ 2 + y ^ 2) dν(t)` by Fatou's lemma, and the
-total mass is then the total-mass asymptotic `MeasureTheory.tendsto_mul_I_mul_resolventTransform`.
-For the resolvent transform, a finite `ν` splits the subtracted kernel, so
-`F z = c + ∫ (t - z)⁻¹ dν(t)` for a constant `c`, and both `F(i y)` and the transform tend to `0`.
+Finiteness follows from $`y \operatorname{Im} F(i y) = \int \frac{y^2}{t^2 + y^2} \, d\nu(t)` by
+Fatou's lemma, and the total mass is then the total-mass asymptotic
+{name}`MeasureTheory.tendsto_mul_I_mul_resolventTransform`. For the resolvent transform, a finite
+$`\nu` splits the subtracted kernel, so $`F(z) = c + \int (t - z)^{-1} \, d\nu(t)` for a constant
+$`c`, and both $`F(i y)` and the transform tend to $`0`.
 
 ## Main results
 
-* `TauCeti.eq_zero_of_eq_subtractedResolventKernel_add_of_tendsto`: `b = 0` as soon as
-  `Im F(i y) / y → 0`, and `TauCeti.eq_zero_of_eq_subtractedResolventKernel_add_of_bound` under
-  the bound on `y |Im F(i y)|`.
-* `TauCeti.isFiniteMeasure_of_eq_subtractedResolventKernel_add_of_bound`: `ν` is finite when it
-  has finite weighted mass.
-* `TauCeti.tendsto_mul_im_of_eq_subtractedResolventKernel_add_of_bound`:
-  `y Im F(i y) → ν.real univ`.
-* `TauCeti.integral_subtractedResolventKernel_eq`: for finite `ν`, the unsubtracted form
-  `∫ ((t - z)⁻¹ - t / (1 + t ^ 2)) dν(t) = ∫ (t - z)⁻¹ dν(t) - ∫ t / (1 + t ^ 2) dν(t)`.
-* `TauCeti.eq_resolventTransform_of_eq_subtractedResolventKernel_add_of_bound`:
-  `F z = ∫ (t - z)⁻¹ dν(t)` on the upper half-plane.
+* {forward}`TauCeti.eq_zero_of_eq_subtractedResolventKernel_add_of_tendsto`: $`b = 0` as soon as
+  $`\operatorname{Im} F(i y) / y \to 0`, and
+  {forward}`TauCeti.eq_zero_of_eq_subtractedResolventKernel_add_of_bound` under the bound on
+  $`y |\operatorname{Im} F(i y)|`.
+* {forward}`TauCeti.isFiniteMeasure_of_eq_subtractedResolventKernel_add_of_bound`: $`\nu` is finite
+  when it has finite weighted mass.
+* {forward}`TauCeti.tendsto_mul_im_of_eq_subtractedResolventKernel_add_of_bound`:
+  $`y \operatorname{Im} F(i y) \to \nu_{\mathrm{real}}(\mathbb{R})`.
+* {forward}`TauCeti.integral_subtractedResolventKernel_eq`: for finite $`\nu`, the unsubtracted form
+  $`\int \left((t - z)^{-1} - \frac{t}{1 + t^2}\right) d\nu(t) = \int (t - z)^{-1} \, d\nu(t) - \int \frac{t}{1 + t^2} \, d\nu(t)`.
+* {forward}`TauCeti.eq_resolventTransform_of_eq_subtractedResolventKernel_add_of_bound`:
+  $`F(z) = \int (t - z)^{-1} \, d\nu(t)` on the upper half-plane.
 
 ## References
 
-* G. Teschl, *Mathematical Methods in Quantum Mechanics*, §3.4, Theorem 3.20 (finiteness of the
+* G. Teschl, _Mathematical Methods in Quantum Mechanics_, §3.4, Theorem 3.20 (finiteness of the
   measure and the resolvent-transform form) and Theorem 3.21 (the total-mass limit).
 -/
 
@@ -61,16 +68,16 @@ namespace TauCeti
 
 variable {F : ℂ → ℂ} {a b C : ℝ} {nu : Measure ℝ}
 
-/-- If `Im F(i y) / y → 0` as `y → ∞`, the linear coefficient of a Herglotz representation of `F`
-vanishes. -/
+/-- If $`\operatorname{Im} F(i y) / y \to 0` as $`y \to \infty`, the linear coefficient of a
+Herglotz representation of {lean}`F` vanishes. -/
 theorem eq_zero_of_eq_subtractedResolventKernel_add_of_tendsto
     (hrep : ∀ z ∈ UpperHalfPlane.upperHalfPlaneSet,
       F z = a + b * z + ∫ t, subtractedResolventKernel z t ∂nu)
     (h : Tendsto (fun y : ℝ ↦ (F (y * I)).im / y) atTop (𝓝 0)) : b = 0 :=
   tendsto_nhds_unique (tendsto_im_div_of_eq_subtractedResolventKernel_add hrep) h
 
-/-- If `y |Im F(i y)|` is eventually bounded, the linear coefficient of a Herglotz representation
-of `F` vanishes. -/
+/-- If $`y |\operatorname{Im} F(i y)|` is eventually bounded, the linear coefficient of a Herglotz
+representation of {lean}`F` vanishes. -/
 theorem eq_zero_of_eq_subtractedResolventKernel_add_of_bound
     (hrep : ∀ z ∈ UpperHalfPlane.upperHalfPlaneSet,
       F z = a + b * z + ∫ t, subtractedResolventKernel z t ∂nu)
@@ -84,7 +91,7 @@ theorem eq_zero_of_eq_subtractedResolventKernel_add_of_bound
   nlinarith
 
 /-- On the imaginary axis, a Herglotz representation gives
-`y Im F(i y) = b y ^ 2 + ∫ y ^ 2 / (t ^ 2 + y ^ 2) dν(t)`. -/
+$`y \operatorname{Im} F(i y) = b y^2 + \int \frac{y^2}{t^2 + y^2} \, d\nu(t)`. -/
 theorem mul_im_eq_of_eq_subtractedResolventKernel_add
     (hrep : ∀ z ∈ UpperHalfPlane.upperHalfPlaneSet,
       F z = a + b * z + ∫ t, subtractedResolventKernel z t ∂nu) {y : ℝ} (hy : 0 < y) :
@@ -105,8 +112,9 @@ theorem mul_im_eq_of_eq_subtractedResolventKernel_add
   · congr 1 with t
     ring
 
-/-- If `y |Im F(i y)|` is eventually bounded, the measure `ν` of a Herglotz representation of `F`
-of finite weighted mass `∫ (1 + t ^ 2)⁻¹ dν < ∞` is finite. -/
+/-- If $`y |\operatorname{Im} F(i y)|` is eventually bounded, the measure $`\nu` of a Herglotz
+representation of {lean}`F` of finite weighted mass $`\int (1 + t^2)^{-1} \, d\nu < \infty` is
+finite. -/
 theorem isFiniteMeasure_of_eq_subtractedResolventKernel_add_of_bound
     (hnu : ∫⁻ t, ENNReal.ofReal (1 + t ^ 2)⁻¹ ∂nu < ⊤)
     (hrep : ∀ z ∈ UpperHalfPlane.upperHalfPlaneSet,
@@ -145,9 +153,10 @@ theorem isFiniteMeasure_of_eq_subtractedResolventKernel_add_of_bound
     _ ≤ ENNReal.ofReal C := Filter.liminf_le_of_frequently_le' hle.frequently
     _ < ⊤ := ENNReal.ofReal_lt_top
 
-/-- If `y |Im F(i y)|` is eventually bounded, the real total mass `ν.real univ` of the measure of
-a Herglotz representation of `F` is `lim y Im F(i y)`. This is the total mass `ν(ℝ)` when `ν` has
-finite weighted mass `∫ (1 + t ^ 2)⁻¹ dν < ∞`; otherwise both sides are `0`. -/
+/-- If $`y |\operatorname{Im} F(i y)|` is eventually bounded, the real total mass
+$`\nu_{\mathrm{real}}(\mathbb{R})` of the measure of a Herglotz representation of {lean}`F` is
+$`\lim y \operatorname{Im} F(i y)`. This is the total mass $`\nu(\mathbb{R})` when $`\nu` has finite
+weighted mass $`\int (1 + t^2)^{-1} \, d\nu < \infty`; otherwise both sides are $`0`. -/
 theorem tendsto_mul_im_of_eq_subtractedResolventKernel_add_of_bound
     (hrep : ∀ z ∈ UpperHalfPlane.upperHalfPlaneSet,
       F z = a + b * z + ∫ t, subtractedResolventKernel z t ∂nu)
@@ -188,9 +197,10 @@ theorem tendsto_mul_im_of_eq_subtractedResolventKernel_add_of_bound
   simp only [ofReal_zero, zero_add, sub_zero] at hm
   simp [← hm]
 
-/-- **The unsubtracted form.** For a finite measure `ν` and a nonreal `z`, the integral of the
-subtracted resolvent kernel splits as
-`∫ ((t - z)⁻¹ - t / (1 + t ^ 2)) dν(t) = ∫ (t - z)⁻¹ dν(t) - ∫ t / (1 + t ^ 2) dν(t)`. -/
+/-- *The unsubtracted form.* For a finite measure $`\nu` and a nonreal {lean}`z`, the integral of
+the subtracted resolvent kernel splits as
+$`\int \left((t - z)^{-1} - \frac{t}{1 + t^2}\right) d\nu(t) = \int (t - z)^{-1} \, d\nu(t) - \int \frac{t}{1 + t^2} \, d\nu(t)`.
+-/
 theorem integral_subtractedResolventKernel_eq [IsFiniteMeasure nu] {z : ℂ} (hz : z.im ≠ 0) :
     ∫ t, subtractedResolventKernel z t ∂nu =
       resolventTransform nu z - ∫ t, (t : ℂ) / (1 + (t : ℂ) ^ 2) ∂nu := by
@@ -214,9 +224,9 @@ theorem integral_subtractedResolventKernel_eq [IsFiniteMeasure nu] {z : ℂ} (hz
   rw [resolventTransform_apply, hk, integral_sub hi hint]
   simp_rw [resolvent_real_eq_inv]
 
-/-- **The resolvent case.** If `y ‖F(i y)‖` is eventually bounded, a function with a Herglotz
-representation with measure `ν` is the resolvent transform `∫ (t - z)⁻¹ dν(t)` of `ν` on the upper
-half-plane. -/
+/-- *The resolvent case.* If $`y \|F(i y)\|` is eventually bounded, a function with a Herglotz
+representation with measure $`\nu` is the resolvent transform $`\int (t - z)^{-1} \, d\nu(t)` of
+$`\nu` on the upper half-plane. -/
 theorem eq_resolventTransform_of_eq_subtractedResolventKernel_add_of_bound
     (hrep : ∀ z ∈ UpperHalfPlane.upperHalfPlaneSet,
       F z = a + b * z + ∫ t, subtractedResolventKernel z t ∂nu)

@@ -14,51 +14,62 @@ import TauCeti.Analysis.Complex.RiemannSurface.Differential.Residue.Duality
 import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Divisor
 import TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
 import TauCeti.NumberTheory.ModularForms.BoundedAtCusp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automorphy sections of odd weight
 
-Let `Γ ≤ PSL(2, ℝ)` be discrete with compact compactified quotient `X(Γ)`, let `Γ' ≤ SL(2, ℝ)` be
-a subgroup with image `Γ`, and let `ω` be a `1`-form on `X(Γ)`, meromorphic and of finite order
-everywhere, with `π^* ω = f(τ) dτ` on `ℍ`. For odd `k` a meromorphic reference
-section `r` of weight `k` identifies the global sections of weight `k` with the global sections of
-`𝒪(D_k)`, for `D_k = ⌊(div ψ + D_{2 k}) / 2⌋`, where `ψ` is the descent of `r ^ 2 / f ^ k`
-(`Subgroup.CompactifiedQuotient.IsMeromorphicReference.automorphySectionsEquivDivisorSections`).
-This file computes the parity of `s = div ψ + D_{2 k}`, and from it the degree of `D_k`, the
-sections vanishing at the cusps, and a canonical divisor in weight one.
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be discrete with compact compactified quotient
+$`X(\Gamma)`, let $`\Gamma' \le \operatorname{SL}(2, \mathbb{R})` be a subgroup with image
+$`\Gamma`, and let $`\omega` be a $`1`-form on $`X(\Gamma)`, meromorphic and of finite order
+everywhere, with $`\pi^* \omega = f(\tau)\, d\tau` on $`\mathbb{H}`. For odd $`k` a meromorphic
+reference section $`r` of weight $`k` identifies the global sections of weight $`k` with the global
+sections of $`\mathcal{O}(D_k)`, for
+$`D_k = \lfloor(\operatorname{div}(\psi) + D_{2 k}) / 2\rfloor`, where $`\psi` is the descent of
+$`r^2 / f^k`
+({name}`Subgroup.CompactifiedQuotient.IsMeromorphicReference.automorphySectionsEquivDivisorSections`).
+This file computes the parity of $`s = \operatorname{div}(\psi) + D_{2 k}`, and from it the degree
+of $`D_k`, the sections vanishing at the cusps, and a canonical divisor in weight one.
 
-* At an orbit of `ℍ` whose stabilizer has order `e`, the pullback of `ψ` is `r ^ 2 / f ^ k` and
-  `f` has order `e ord ω + e - 1`, so `e (ord ψ + k ord ω) + k (e - 1)` is twice the order of `r`.
-  In odd weight `r ≠ 0` forces `-1 ∉ Γ'`, so `e` is odd
-  (`Subgroup.odd_card_stabilizer_of_le_map_of_neg_one_notMem`), and `s` has the parity of the
-  floor correction `⌊k (e - 1) / e⌋`. So it has in even weight, where `ψ` is the square of the
-  descent of `r / f ^ (k / 2)`.
-* At a cusp, `s` is the order at `q = 0` of the coefficient of `r ^ 2` in the frame of weight
-  `2 k`, which is `q ^ ρ` times the square of the coefficient of `r` in the frame of weight `k`
-  and exponent `ρ`; here `ρ = 0` at a regular cusp and `ρ = 1` at an irregular one
-  (`Subgroup.CuspOrbit.IsRegular`). Hence `s` is even exactly at the regular cusps.
+* At an orbit of $`\mathbb{H}` whose stabilizer has order $`e`, the pullback of $`\psi` is
+  $`r^2 / f^k` and $`f` has order $`e \operatorname{ord} \omega + e - 1`, so
+  $`e (\operatorname{ord} \psi + k \operatorname{ord} \omega) + k (e - 1)` is twice the order of
+  $`r`. In odd weight $`r \ne 0` forces $`-1 \notin \Gamma'`, so $`e` is odd
+  ({name}`Subgroup.odd_card_stabilizer_of_le_map_of_neg_one_notMem`), and $`s` has the parity of the
+  floor correction $`\lfloor k (e - 1) / e\rfloor`. So it has in even weight, where $`\psi` is the
+  square of the descent of $`r / f^{k / 2}`.
+* At a cusp, $`s` is the order at $`q = 0` of the coefficient of $`r^2` in the frame of weight
+  $`2 k`, which is $`q^{\rho}` times the square of the coefficient of $`r` in the frame of weight
+  $`k` and exponent $`\rho`; here $`\rho = 0` at a regular cusp and $`\rho = 1` at an irregular one
+  ({name}`Subgroup.CuspOrbit.IsRegular`). Hence $`s` is even exactly at the regular cusps.
 
-So `2 D_k = div ψ + k div ω + 2 Σ_x ⌊⌊k δ(x)⌋ / 2⌋ [x] + C_reg` for the divisor `C_reg` of the
-regular cusps (`Subgroup.CompactifiedQuotient.regularCuspDivisor`), and
-`2 deg D_k = k (2 g - 2) + (k - 1) ε∞ + c_reg + 2 Σ_e ⌊⌊k (e - 1) / e⌋ / 2⌋`, summed over the
-elliptic orbits. A global section vanishes at a cusp exactly when its square
-does (`OnePoint.isZeroAt_mul_self_iff`); at an irregular cusp this always holds, and at a regular
-cusp it says that `F / r` has order at least `1 - D_k`. So the global sections vanishing at the
-cusps are the global sections of `𝒪(D_k - C_reg)`. In weight one, `2 D_1 - C_reg = div ψ + div ω`
-is a canonical divisor.
+So
+$`2 D_k = \operatorname{div}(\psi) + k \operatorname{div}(\omega) + 2 \sum_x \lfloor\lfloor k \delta(x)\rfloor / 2\rfloor [x] + C_{\mathrm{reg}}`
+for the divisor $`C_{\mathrm{reg}}` of the regular cusps
+({name}`Subgroup.CompactifiedQuotient.regularCuspDivisor`), and
+$`2 \deg D_k = k (2 g - 2) + (k - 1) \varepsilon_\infty + c_{\mathrm{reg}} + 2 \sum_e \lfloor\lfloor k (e - 1) / e\rfloor / 2\rfloor`,
+summed over the elliptic orbits. A global section vanishes at a cusp exactly when its square does
+({name}`OnePoint.isZeroAt_mul_self_iff`); at an irregular cusp this always holds, and at a regular
+cusp it says that $`F / r` has order at least $`1 - D_k`. So the global sections vanishing at the
+cusps are the global sections of $`\mathcal{O}(D_k - C_{\mathrm{reg}})`. In weight one,
+$`2 D_1 - C_{\mathrm{reg}} = \operatorname{div}(\psi) + \operatorname{div}(\omega)` is a canonical
+divisor.
 
 ## Main results
 
-* `Subgroup.CompactifiedQuotient.IsMeromorphicReference.two_mul_degree_referenceDivisor`: the
-  degree of `D_k`.
-* `Subgroup.CompactifiedQuotient.IsMeromorphicReference.forall_isZeroAt_iff`: the global sections
-  vanishing at the cusps go to the global sections of `𝒪(D_k - C_reg)`.
-* `Subgroup.CompactifiedQuotient.IsMeromorphicReference.isCanonicalDivisor_two_nsmul_sub`: in
-  weight one, `2 D_1 - C_reg` is canonical.
+* {forward}`Subgroup.CompactifiedQuotient.IsMeromorphicReference.two_mul_degree_referenceDivisor`:
+  the degree of $`D_k`.
+* {forward}`Subgroup.CompactifiedQuotient.IsMeromorphicReference.forall_isZeroAt_iff`: the global
+  sections vanishing at the cusps go to the global sections of
+  $`\mathcal{O}(D_k - C_{\mathrm{reg}})`.
+* {forward}`Subgroup.CompactifiedQuotient.IsMeromorphicReference.isCanonicalDivisor_two_nsmul_sub`:
+  in weight one, $`2 D_1 - C_{\mathrm{reg}}` is canonical.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, §§3.6 and 3.8, with the author errata for pp. 74–75 and 90.
 -/
 
@@ -77,7 +88,7 @@ variable {Γ : Subgroup PSL(2, ℝ)} {Γ' : _root_.Subgroup SL(2, ℝ)} [Discret
 -- a compact `X(Γ)` has finitely many cusps, so its regular cusp divisor is defined
 attribute [local instance] finite_cuspOrbit
 
-/-! ### The parity of `div ψ + D_{2 k}` -/
+/-! ### The parity of $`\operatorname{div}(\psi) + D_{2 k}` -/
 
 namespace IsMeromorphicReference
 
@@ -87,9 +98,10 @@ variable {k : ℕ} {V : TopologicalSpace.Opens Γ.CompactifiedQuotient} {r : ℍ
   (hω : ∀ x, ω.MeromorphicAt x) (hω₀ : ∀ x, ω.order x ≠ ⊤)
   (hr : IsMeromorphicReference Γ' k V r)
 
-/-- **The orders at an orbit of `ℍ`.** At `x = [τ]`, where the stabilizer of `τ` has order `e`,
-`e (ord_x ψ + k ord_x ω) + k (e - 1)` is twice the order of `r` at `τ`: the pullback of `ψ` is
-`r ^ 2 / f ^ k`, and `f` has order `e ord_x ω + e - 1` at `τ`. -/
+/-- *The orders at an orbit of $`\mathbb{H}`.* At $`x = [\tau]`, where the stabilizer of {lean}`τ`
+has order $`e`, $`e (\operatorname{ord}_x \psi + k \operatorname{ord}_x \omega) + k (e - 1)` is
+twice the order of {lean}`r` at {lean}`τ`: the pullback of $`\psi` is $`r^2 / f^k`, and $`f` has
+order $`e \operatorname{ord}_x \omega + e - 1` at {lean}`τ`. -/
 theorem exists_card_stabilizer_mul_add_eq_two_mul (τ : ℍ) :
     ∃ a : ℤ, (Nat.card (stabilizer Γ τ) : ℤ) *
         (hr.referenceFunctionDivisor ω hΓ hω hω₀ (ofQuotient (Quotient.mk _ τ)) +
@@ -110,9 +122,9 @@ theorem exists_card_stabilizer_mul_add_eq_two_mul (τ : ℍ) :
     rw [Int.subNatNat_eq_coe, nsmul_eq_mul] at h
     linear_combination h
 
-/-- **In even weight `div ψ` is even**: for `k = 2 l`, `ψ` is the square of the descent `φ` of
-`r / f ^ l`, since the pullback of `φ` times `f ^ l` is `r` and that of `ψ` times `f ^ (2 l)` is
-`r ^ 2`. -/
+/-- *In even weight $`\operatorname{div}(\psi)` is even*: for $`k = 2 l`, $`\psi` is the square of
+the descent $`\varphi` of $`r / f^l`, since the pullback of $`\varphi` times $`f^l` is {lean}`r` and
+that of $`\psi` times $`f^{2 l}` is $`r^2`. -/
 theorem even_referenceFunctionDivisor (hk : Even k) (x : Γ.CompactifiedQuotient) :
     Even (hr.referenceFunctionDivisor ω hΓ hω hω₀ x) := by
   obtain ⟨l, rfl⟩ := hk
@@ -143,9 +155,10 @@ theorem even_referenceFunctionDivisor (hk : Even k) (x : Γ.CompactifiedQuotient
     rw [← WithTop.coe_nsmul, WithTop.coe_inj] at h
     exact ⟨b, by rw [h, two_nsmul]⟩
 
-/-- **The parity at an orbit of `ℍ`**: `div ψ + D_{2 k}` has the parity of the floor correction
-`⌊k δ(x)⌋ = ⌊k (e - 1) / e⌋`. In odd weight `e` is odd, since `r ≠ 0` forces `-1 ∉ Γ'`; in even
-weight `div ψ` and `k div ω` are even. -/
+/-- *The parity at an orbit of $`\mathbb{H}`*: $`\operatorname{div}(\psi) + D_{2 k}` has the parity
+of the floor correction $`\lfloor k \delta(x)\rfloor = \lfloor k (e - 1) / e\rfloor`. In odd weight
+$`e` is odd, since $`r \ne 0` forces $`-1 \notin \Gamma'`; in even weight
+$`\operatorname{div}(\psi)` and $`k \operatorname{div}(\omega)` are even. -/
 theorem referenceFunctionDivisor_add_automorphyDivisor_ofQuotient_emod_two (τ : ℍ) :
     (hr.referenceFunctionDivisor ω hΓ hω hω₀ (ofQuotient (Quotient.mk _ τ)) +
         automorphyDivisor ω k (ofQuotient (Quotient.mk _ τ))) % 2 =
@@ -175,11 +188,12 @@ theorem referenceFunctionDivisor_add_automorphyDivisor_ofQuotient_emod_two (τ :
   rw [automorphyDivisor_apply]
   omega
 
-/-- **The parity at a cusp.** Let `s` and `g ∈ Γ'` lift the scaling and the generator of a cusp
-datum `D`, with `ε ^ k = (-1) ^ ρ` for the sign `ε` of `s * g * s⁻¹`. Then `div ψ + D_{2 k}` at
-the cusp orbit of `D` has the parity of `ρ`: it is the order at `q = 0` of the coefficient of
-`r ^ 2` in the frame of weight `2 k`, which is `ρ % 2` plus twice the order of the coefficient of
-`r` in the frame of exponent `ρ % 2`. -/
+/-- *The parity at a cusp.* Let {lean}`s` and $`g \in \Gamma'` lift the scaling and the generator of
+a cusp datum {lean}`D`, with $`\varepsilon^k = (-1)^{\rho}` for the sign $`\varepsilon` of
+$`s \cdot g \cdot s^{-1}`. Then $`\operatorname{div}(\psi) + D_{2 k}` at the cusp orbit of {lean}`D`
+has the parity of {name}`ρ`: it is the order at $`q = 0` of the coefficient of $`r^2` in the frame
+of weight $`2 k`, which is {lean}`ρ % 2` plus twice the order of the coefficient of {lean}`r` in the
+frame of exponent {lean}`ρ % 2`. -/
 theorem exists_referenceFunctionDivisor_add_automorphyDivisor_ofCusp_eq (D : Γ.CuspDatum)
     {s g : SL(2, ℝ)} (hs : (s : PSL(2, ℝ)) = D.scaling) (hg : (g : PSL(2, ℝ)) = D.generator)
     (hgΓ : g ∈ Γ') {ρ : ℕ} (hkρ : ((s * g * s⁻¹) 1 1 : ℝ) ^ (k : ℤ) = (-1) ^ ρ) :
@@ -200,8 +214,8 @@ theorem exists_referenceFunctionDivisor_add_automorphyDivisor_ofCusp_eq (D : Γ.
       ← WithTop.coe_add, WithTop.coe_inj] at h
     omega
 
-/-- **At a regular cusp `div ψ + D_{2 k}` is even**: the lift of trace `2` of the generator is
-conjugate to a translation matrix, so `ρ = 0`. -/
+/-- *At a regular cusp $`\operatorname{div}(\psi) + D_{2 k}` is even*: the lift of trace $`2` of the
+generator is conjugate to a translation matrix, so $`\rho = 0`. -/
 theorem referenceFunctionDivisor_add_automorphyDivisor_ofCusp_emod_two_of_isRegular
     {C : Γ.CuspOrbit} (hC : C.IsRegular Γ') :
     (hr.referenceFunctionDivisor ω hΓ hω hω₀ (ofCusp C) +
@@ -213,8 +227,8 @@ theorem referenceFunctionDivisor_add_automorphyDivisor_ofCusp_emod_two_of_isRegu
   rw [C.cuspOrbit_cuspDatum] at hm
   omega
 
-/-- **At an irregular cusp `div ψ + D_{2 k}` is odd**, in odd weight: the conjugated lift of the
-generator is the negative of a translation matrix, so `ρ = 1`. -/
+/-- *At an irregular cusp $`\operatorname{div}(\psi) + D_{2 k}` is odd*, in odd weight: the
+conjugated lift of the generator is the negative of a translation matrix, so $`\rho = 1`. -/
 theorem referenceFunctionDivisor_add_automorphyDivisor_ofCusp_emod_two_of_not_isRegular
     (hk : Odd k) {C : Γ.CuspOrbit} (hC : ¬C.IsRegular Γ') :
     (hr.referenceFunctionDivisor ω hΓ hω hω₀ (ofCusp C) +
@@ -228,8 +242,9 @@ theorem referenceFunctionDivisor_add_automorphyDivisor_ofCusp_emod_two_of_not_is
   rw [C.cuspOrbit_cuspDatum] at hm
   omega
 
-/-- **The parity at a cusp**, in odd weight: `div ψ + D_{2 k}` is even at the regular cusps and odd
-at the irregular ones, `(div ψ + D_{2 k})(c) % 2 = 1 - C_reg(c)`. -/
+/-- *The parity at a cusp*, in odd weight: $`\operatorname{div}(\psi) + D_{2 k}` is even at the
+regular cusps and odd at the irregular ones,
+$`(\operatorname{div}(\psi) + D_{2 k})(c) \bmod 2 = 1 - C_{\mathrm{reg}}(c)`. -/
 theorem referenceFunctionDivisor_add_automorphyDivisor_ofCusp_emod_two (hk : Odd k)
     (C : Γ.CuspOrbit) :
     (hr.referenceFunctionDivisor ω hΓ hω hω₀ (ofCusp C) +
@@ -242,10 +257,11 @@ theorem referenceFunctionDivisor_add_automorphyDivisor_ofCusp_emod_two (hk : Odd
 
 /-! ### The degree of the divisor of odd weight -/
 
-/-- **Twice the divisor of odd weight.** In odd weight, `2 D_k(x)` is
-`ord_x ψ + k ord_x ω`, plus twice `⌊⌊k δ(x)⌋ / 2⌋`, plus `1` at the regular cusps:
-`ord ψ + D_{2 k}` is odd exactly at the irregular cusps and where `⌊k δ(x)⌋` is odd off the
-cusps. -/
+/-- *Twice the divisor of odd weight.* In odd weight, $`2 D_k(x)` is
+$`\operatorname{ord}_x \psi + k \operatorname{ord}_x \omega`, plus twice
+$`\lfloor\lfloor k \delta(x)\rfloor / 2\rfloor`, plus $`1` at the regular cusps:
+$`\operatorname{ord} \psi + D_{2 k}` is odd exactly at the irregular cusps and where
+$`\lfloor k \delta(x)\rfloor` is odd off the cusps. -/
 theorem two_mul_referenceDivisor_apply (hk : Odd k) (x : Γ.CompactifiedQuotient) :
     2 * hr.referenceDivisor ω hΓ hω hω₀ x =
       hr.referenceFunctionDivisor ω hΓ hω hω₀ x + k * ω.divisor x +
@@ -267,9 +283,10 @@ theorem two_mul_referenceDivisor_apply (hk : Odd k) (x : Γ.CompactifiedQuotient
     omega
 
 include hω hω₀ in
-/-- **The degree of the divisor of odd weight.** In odd weight,
-`2 deg D_k = k (2 g - 2) + (k - 1) ε∞ + c_reg + 2 Σ_e ⌊⌊k (e - 1) / e⌋ / 2⌋`, for `ε∞` cusps of
-which `c_reg` are regular, the sum running over the elliptic orbits, of orders `e`. -/
+/-- *The degree of the divisor of odd weight.* In odd weight,
+$`2 \deg D_k = k (2 g - 2) + (k - 1) \varepsilon_\infty + c_{\mathrm{reg}} + 2 \sum_e \lfloor\lfloor k (e - 1) / e\rfloor / 2\rfloor`,
+for $`\varepsilon_\infty` cusps of which $`c_{\mathrm{reg}}` are regular, the sum running over the
+elliptic orbits, of orders $`e`. -/
 theorem two_mul_degree_referenceDivisor (hk : Odd k) :
     2 * WeilDivisor.degree (hr.referenceDivisor ω hΓ hω hω₀) =
       k * (2 * analyticGenus Γ.CompactifiedQuotient - 2) + (k - 1) * Nat.card Γ.CuspOrbit +
@@ -299,10 +316,10 @@ theorem two_mul_degree_referenceDivisor (hk : Odd k) :
 
 /-! ### Sections vanishing at the cusps -/
 
-/-- **Vanishing at a cusp in odd weight.** A global section `F` of odd weight `k`
-vanishes at the cusp of `D` exactly when `F / r` has order at least `-(D_k - C_reg)` at its cusp
-orbit `c`. Both say that `F ^ 2` vanishes there: at an irregular cusp this holds for every global
-section, and at a regular cusp it says that `F / r` has order at least `1 - D_k(c)`. -/
+/-- *Vanishing at a cusp in odd weight.* A global section {lean}`F` of odd weight {lean}`k` vanishes
+at the cusp of {lean}`D` exactly when $`F / r` has order at least $`-(D_k - C_{\mathrm{reg}})` at
+its cusp orbit $`c`. Both say that $`F^2` vanishes there: at an irregular cusp this holds for every
+global section, and at a regular cusp it says that $`F / r` has order at least $`1 - D_k(c)`. -/
 theorem isZeroAt_iff_le_order_ofCusp (hk : Odd k)
     (F : automorphySections Γ' k (univ : Set Γ.CompactifiedQuotient)) (D : Γ.CuspDatum) :
     OnePoint.IsZeroAt D.cusp F k ↔
@@ -326,9 +343,10 @@ theorem isZeroAt_iff_le_order_ofCusp (hk : Odd k)
       D.cuspOrbit
     omega
 
-/-- **The sections vanishing at the cusps are the sections of `𝒪(D_k - C_reg)`.** A global
-section `F` of odd weight `k` vanishes at every cusp exactly when `F / r` is a global section of
-`𝒪(D_k - C_reg)`, for the regular cusp divisor `C_reg`. -/
+/-- *The sections vanishing at the cusps are the sections of
+$`\mathcal{O}(D_k - C_{\mathrm{reg}})`.* A global section {lean}`F` of odd weight {lean}`k` vanishes
+at every cusp exactly when $`F / r` is a global section of $`\mathcal{O}(D_k - C_{\mathrm{reg}})`,
+for the regular cusp divisor $`C_{\mathrm{reg}}`. -/
 theorem forall_isZeroAt_iff (hk : Odd k)
     (F : automorphySections Γ' k (univ : Set Γ.CompactifiedQuotient)) :
     (∀ D : Γ.CuspDatum, OnePoint.IsZeroAt D.cusp F k) ↔
@@ -348,7 +366,7 @@ theorem forall_isZeroAt_iff (hk : Odd k)
 
 /-! ### Weight one -/
 
-/-- **The correction to squaring the weight-one descent** is the reduced irregular cusp
+/-- *The correction to squaring the weight-one descent* is the reduced irregular cusp
 divisor. The principal term expresses the square in the weight-two reference frame. -/
 theorem referenceFunctionDivisor_add_automorphyDivisor_one
     (hr : IsMeromorphicReference Γ' 1 V r) :
@@ -393,9 +411,9 @@ theorem referenceFunctionDivisor_add_automorphyDivisor_one_eq_iff
     | ofQuotient q => rw [cuspDivisor_ofQuotient, regularCuspDivisor_ofQuotient]
 
 include hω hω₀ in
-/-- **In weight one, `2 D_1 - C_reg` is a canonical divisor**: it is
-`div ψ + div ω`, the divisor of the `1`-form `ψ ω`, since the floor corrections `⌊δ(x)⌋` are at
-most `1`. -/
+/-- *In weight one, $`2 D_1 - C_{\mathrm{reg}}` is a canonical divisor*: it is
+$`\operatorname{div}(\psi) + \operatorname{div}(\omega)`, the divisor of the $`1`-form
+$`\psi \omega`, since the floor corrections $`\lfloor\delta(x)\rfloor` are at most $`1`. -/
 theorem isCanonicalDivisor_two_nsmul_sub (hr : IsMeromorphicReference Γ' 1 V r) :
     IsCanonicalDivisor (2 • hr.referenceDivisor ω hΓ hω hω₀ - regularCuspDivisor Γ') := by
   have h : 2 • hr.referenceDivisor ω hΓ hω hω₀ - regularCuspDivisor Γ' =

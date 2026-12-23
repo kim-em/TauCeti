@@ -11,13 +11,15 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.MoebiusAction
 public import TauCeti.Analysis.Complex.HorizontalStrip
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
+set_option doc.verso true
+
 /-!
 # A Schwarz--Christoffel strip with two logarithmic ends
 
-Two distinct real prevertices, each of exponent `-1`, give a conformal map onto a
-strip. For `a 0 < a 1`, the logarithm of `(z - a 1) / (z - a 0)` is an affine image
+Two distinct real prevertices, each of exponent $`-1`, give a conformal map onto a
+strip. For $`a(0) < a(1)`, the logarithm of $`(z - a(1)) / (z - a(0))` is an affine image
 of the normalized Schwarz--Christoffel primitive. It maps the upper half-plane
-bijectively onto the strip `0 < im w < π`.
+bijectively onto the strip $`0 < im w < \pi`.
 
 Both finite prevertices represent ends at infinity; the parameter at infinity
 represents a regular boundary point. Thus this is a polygon with two ends, rather
@@ -26,8 +28,8 @@ simplicity or boundary-avoidance assumption.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section
@@ -37,8 +39,8 @@ open UpperHalfPlane (upperHalfPlaneSet)
 
 namespace TauCeti
 
-/-- **The explicit Schwarz--Christoffel formula for a strip.** Two distinct prevertices
-of exponent `-1` give the principal logarithm of their fractional-linear ratio, after
+/-- *The explicit Schwarz--Christoffel formula for a strip.* Two distinct prevertices
+of exponent $`-1` give the principal logarithm of their fractional-linear ratio, after
 scaling by their separation and translating by the value at the base point. -/
 @[simp]
 theorem const_mul_schwarzChristoffelPrimitive_two_neg_one_add_eq_log (a : Fin 2 → ℝ)
@@ -81,9 +83,9 @@ theorem const_mul_schwarzChristoffelPrimitive_two_neg_one_add_eq_log (a : Fin 2 
   apply (div_eq_iff hsep).mp at h
   linear_combination -h
 
-/-- **The Schwarz--Christoffel map onto a strip with two logarithmic ends.**
+/-- *The Schwarz--Christoffel map onto a strip with two logarithmic ends.*
 The affine image of the normalized primitive for two ordered prevertices, both of
-exponent `-1`, is a bijection onto the entire strip of height `π`. -/
+exponent $`-1`, is a bijection onto the entire strip of height $`\pi`. -/
 theorem bijOn_const_mul_schwarzChristoffelPrimitive_two_neg_one_add
     (a : Fin 2 → ℝ) (ha : a 0 < a 1) (z₀ : UpperHalfPlane) :
     BijOn (fun z => ((a 1 : ℂ) - (a 0 : ℂ)) *
@@ -94,9 +96,9 @@ theorem bijOn_const_mul_schwarzChristoffelPrimitive_two_neg_one_add
     (fun _ hz =>
       (const_mul_schwarzChristoffelPrimitive_two_neg_one_add_eq_log a (ne_of_lt ha) z₀ hz).symm)
 
-/-- **Every horizontal strip has a two-ended Schwarz--Christoffel representation.**
+/-- *Every horizontal strip has a two-ended Schwarz--Christoffel representation.*
 For any two distinct real prevertices and any base point, an affine image of their
-normalized primitive with exponents `-1` maps the upper half-plane bijectively onto
+normalized primitive with exponents $`-1` maps the upper half-plane bijectively onto
 any prescribed nonempty horizontal strip. The multiplicative constant is nonzero. -/
 theorem exists_bijOn_const_mul_schwarzChristoffelPrimitive_add_strip
     (a : Fin 2 → ℝ) (ha : Function.Injective a) (z₀ : UpperHalfPlane)

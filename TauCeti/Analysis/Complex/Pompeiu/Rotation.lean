@@ -7,21 +7,26 @@ module
 
 public import TauCeti.Analysis.Complex.Pompeiu.Basic
 import TauCeti.MeasureTheory.Measure.Haar.ComplexRotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy transform commutes with rotations
 
-Multiplication by a complex number `c` of modulus one is a rotation of `ℂ`, so it preserves
-Lebesgue measure (`MeasureTheory.Measure.integral_comp_smul_of_norm_eq_one`). Substituting `c z`
-for `z` in the Cauchy integral `T f(w) = π⁻¹ ∫ (w - z)⁻¹ f(z) dz` gives
+Multiplication by a complex number $`c` of modulus one is a rotation of $`\mathbb{C}`, so it
+preserves Lebesgue measure ({name}`MeasureTheory.Measure.integral_comp_smul_of_norm_eq_one`).
+Substituting $`c z` for $`z` in the Cauchy integral
+$`T f(w) = \pi^{-1} \int (w - z)^{-1} f(z) \, dz` gives
 
-`T (f ∘ (c ·))(w) = c T f(c w)`
+$`T (f \circ (c \cdot))(w) = c T f(c w)`
 
-(`TauCeti.cauchyTransform_comp_mul_left`). Equivalently, `T` intertwines the action
-`f ↦ c⁻¹ f(c ·)` of the circle group on sources with the action `g ↦ g(c ·)` on solutions of
-`\bar∂ g = f`, as it must, since `\bar∂ (g(c ·)) = conj c (\bar∂ g)(c ·)`
-(`TauCeti.conjWirtingerDeriv_comp_mul_left`) and `conj c = c⁻¹`.
-This is the symmetry behind rotation-equivariant constructions with the Cauchy transform, such as
+({forward}`TauCeti.cauchyTransform_comp_mul_left`). Equivalently, $`T` intertwines the action
+$`f \mapsto c^{-1} f(c \cdot)` of the circle group on sources with the action
+$`g \mapsto g(c \cdot)` on solutions of $`\bar\partial g = f`, as it must, since
+$`\bar\partial (g(c \cdot)) = \operatorname{conj}(c) (\bar\partial g)(c \cdot)`
+({name}`TauCeti.conjWirtingerDeriv_comp_mul_left`) and $`\operatorname{conj}(c) = c^{-1}`. This is
+the symmetry behind rotation-equivariant constructions with the Cauchy transform, such as
 pseudoholomorphic discs normalized by their first jet.
 -/
 
@@ -33,9 +38,9 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- **The Cauchy transform commutes with rotations.** For `‖c‖ = 1`,
-`T (f ∘ (c ·))(w) = c T f(c w)`. No integrability of `f` is needed: both sides use the same
-integral up to the measure-preserving substitution `z ↦ c z`. -/
+/-- *The Cauchy transform commutes with rotations.* For $`\|c\| = 1`,
+$`T (f \circ (c \cdot))(w) = c T f(c w)`. No integrability of {lean}`f` is needed: both sides use
+the same integral up to the measure-preserving substitution $`z \mapsto c z`. -/
 theorem cauchyTransform_comp_mul_left {c : ℂ} (hc : ‖c‖ = 1) (f : ℂ → F) (w : ℂ) :
     cauchyTransform (fun z ↦ f (c * z)) w = c • cauchyTransform f (c * w) := by
   have hc0 : c ≠ 0 := by

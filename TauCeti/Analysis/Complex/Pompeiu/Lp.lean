@@ -12,39 +12,46 @@ public import TauCeti.Analysis.Sobolev.Local.Basic
 import TauCeti.MeasureTheory.Integral.SchurTest
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 
+set_option doc.verso true
+
 /-!
 # The Cauchy transform on fixed input and output discs
 
-The normalization `TauCeti.cauchyTransform f w = π⁻¹ ∫ z, (w - z)⁻¹ • f z` corresponds to
-`bar∂ = (∂ₛ + i ∂ₜ) / 2`. For input supported in the closed disc of radius `r` about `c`, the
-transform belongs to `Lᵖ` on the output disc of radius `R`, for every `1 ≤ p ≤ ∞`.
-The operator `TauCeti.cauchyTransformLp` has norm at most `2 * (r + R)`. Consequently the
-transform of compactly supported `Lᵖ` data is locally `Lᵖ` (`TauCeti.memLpLoc_cauchyTransform`).
+The normalization of {name}`TauCeti.cauchyTransform`,
+$`\operatorname{cauchyTransform}(f)(w) = \pi^{-1} \int (w - z)^{-1} \cdot f(z)\, dz`, corresponds to
+$`\bar\partial = (\partial_s + i \partial_t) / 2`. For input supported in the closed disc of
+radius $`r` about $`c`, the transform belongs to $`L^p` on the output disc of radius $`R`, for
+every $`1 \le p \le \infty`. The operator {forward}`TauCeti.cauchyTransformLp` has norm at most
+$`2(r + R)`. Consequently the transform of compactly supported $`L^p` data is locally $`L^p`
+({forward}`TauCeti.memLpLoc_cauchyTransform`).
 
 The proof applies the existing operator-valued Schur test. Integrating the reciprocal kernel over
-the input or output disc gives the common bound `2π(r + R)` before normalization. The result
-controls the function term on bounded discs; no global `Lᵖ` bound for the transform is asserted.
+the input or output disc gives the common bound $`2\pi(r + R)` before normalization. The result
+controls the function term on bounded discs; no global $`L^p` bound for the transform is asserted.
 
 On data supported in the input disc the operator is the Cauchy transform
-(`TauCeti.cauchyTransformLp_toLp`). Its continuity therefore gives, for data with a common support
-disc, `Lᵖ` convergence of the transforms on each output disc from `Lᵖ` convergence of the data
-(`TauCeti.tendsto_toLp_cauchyTransform`), and continuous dependence of the transform on data that
-depends continuously on a parameter (`TauCeti.continuous_toLp_cauchyTransform`).
+({forward}`TauCeti.cauchyTransformLp_toLp`). Its continuity therefore gives, for data with a
+common support disc, $`L^p` convergence of the transforms on each output disc from $`L^p`
+convergence of the data ({forward}`TauCeti.tendsto_toLp_cauchyTransform`), and continuous
+dependence of the transform on data that depends continuously on a parameter
+({forward}`TauCeti.continuous_toLp_cauchyTransform`).
 
-`TauCeti.cauchyTransform_comp_ae` states that Cauchy integration commutes almost everywhere
-with continuous complex-linear coefficient maps.
+{forward}`TauCeti.cauchyTransform_comp_ae` states that Cauchy integration commutes almost
+everywhere with continuous complex-linear coefficient maps.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.2 (Cauchy–Riemann estimates).
-* G. B. Folland, *Real Analysis*, second edition, Theorem 6.18 (integral operator bounds).
-* t4v1/damian_formalizare, `MorseFloer/Part2/CauchyPompeiu.lean` and `CauchyHolder.lean`,
-  revision `545ebb1a7d4c55299b1f59787a7ff0d4d703af27` (an independent Cauchy/Beurling
-  Hölder-scale development). Its `dbar` and `dz` are twice the Wirtinger derivatives here;
-  its Cauchy transform has factor `(2π)⁻¹`. After the change of variables `z = w - ξ`,
-  `cauchyTransform` here is twice that transform. Its unnormalized Beurling integral becomes
-  `∂ cauchyTransform` after multiplication by `-π⁻¹`. This file imports no code from that project.
+* G. B. Folland, _Real Analysis_, second edition, Theorem 6.18 (integral operator bounds).
+* t4v1/damian\_formalizare, files MorseFloer/Part2/CauchyPompeiu.lean and CauchyHolder.lean,
+  revision 545ebb1a7d4c55299b1f59787a7ff0d4d703af27 (an independent Cauchy/Beurling
+  Hölder-scale development). Its operators $`\bar\partial` and $`\partial` are twice the
+  Wirtinger derivatives here; its Cauchy transform has factor $`(2\pi)^{-1}`. After the change of
+  variables $`z = w - \xi`, {name (full := TauCeti.cauchyTransform)}`cauchyTransform` here is twice
+  that transform. Its unnormalized Beurling integral becomes
+  $`\partial \operatorname{cauchyTransform}` after multiplication by $`-\pi^{-1}`. This file
+  imports no code from that project.
 -/
 
 public noncomputable section
@@ -133,8 +140,9 @@ private theorem cauchyKernelL_column (c : ℂ) (r R : ℝ≥0) :
     _ ≤ (2 * (r + R) : ℝ≥0) := by
         simpa only [add_comm] using lintegral_cauchyKernelL_le (F := F) R r hz
 
-/-- The Cauchy transform from `Lᵖ` on the input disc of radius `r` to `Lᵖ` on the output disc of
-radius `R`, both centred at `c`. The source is integrated only over its input disc. -/
+/-- The Cauchy transform from $`L^p` on the input disc of radius {lean}`r` to $`L^p` on the output
+disc of radius {lean}`R`, both centred at {lean}`c`. The source is integrated only over its input
+disc. -/
 def cauchyTransformLp (c : ℂ) (r R : ℝ≥0) (p : ℝ≥0∞) [Fact (1 ≤ p)] :
     Lp F p (volume.restrict (closedBall c (r : ℝ))) →L[ℂ]
       Lp F p (volume.restrict (closedBall c (R : ℝ))) :=
@@ -143,7 +151,7 @@ def cauchyTransformLp (c : ℂ) (r R : ℝ≥0) (p : ℝ≥0∞) [Fact (1 ≤ p)
     (cauchyKernelL_row c r R) (cauchyKernelL_column c r R)
 
 /-- The fixed-disc Cauchy operator has norm at most twice the sum of the input and output radii.
-The estimate includes `p = 1` and `p = ∞`. -/
+The estimate includes $`p = 1` and $`p = \infty`. -/
 theorem norm_cauchyTransformLp_le (c : ℂ) (r R : ℝ≥0) (p : ℝ≥0∞) [Fact (1 ≤ p)] :
     ‖cauchyTransformLp (F := F) c r R p‖ ≤ 2 * ((r : ℝ) + R) := by
   simpa only [cauchyTransformLp, max_self, NNReal.coe_mul, NNReal.coe_add, NNReal.coe_ofNat]
@@ -166,8 +174,8 @@ private theorem cauchyTransform_eq_kernel_integral {f : ℂ → F} {c : ℂ} {r 
   funext w
   simp only [cauchyTransform_eq_integral_closedBall hs, cauchyKernelL_apply, integral_smul]
 
-/-- The Cauchy transform of compactly supported `Lᵖ` data belongs to `Lᵖ` on each output disc,
-including the endpoints `p = 1` and `p = ∞`. -/
+/-- The Cauchy transform of compactly supported $`L^p` data belongs to $`L^p` on each output disc,
+including the endpoints $`p = 1` and $`p = \infty`. -/
 theorem memLp_cauchyTransform {f : ℂ → F} {c : ℂ} {r R : ℝ≥0} {p : ℝ≥0∞}
     (hp : 1 ≤ p) (hf : MemLp f p (volume.restrict (closedBall c (r : ℝ))))
     (hs : support f ⊆ closedBall c (r : ℝ)) :
@@ -178,8 +186,8 @@ theorem memLp_cauchyTransform {f : ℂ → F} {c : ℂ} {r R : ℝ≥0} {p : ℝ
   rw [cauchyTransform_eq_kernel_integral hs]
   exact h
 
-/-- The Cauchy transform of compactly supported `Lᵖ` data, `1 ≤ p ≤ ∞`, is locally `Lᵖ` on every
-subset of the plane. -/
+/-- The Cauchy transform of compactly supported $`L^p` data, $`1 \le p \le \infty`, is locally
+$`L^p` on every subset of the plane. -/
 theorem memLpLoc_cauchyTransform {p : ℝ≥0∞} (hp : 1 ≤ p) {h : ℂ → F} (hh : MemLp h p)
     (hc : HasCompactSupport h) {U : Set ℂ} : MemLpLoc p U (cauchyTransform h) := by
   have hball (s : Set ℂ) (hs : Bornology.IsBounded s) : ∃ R : ℝ≥0, s ⊆ closedBall 0 R := by
@@ -206,7 +214,7 @@ theorem eLpNorm_cauchyTransform_le {f : ℂ → F} {c : ℂ} {r R : ℝ≥0} {p 
   rw [cauchyTransform_eq_kernel_integral hs]
   exact h
 
-/-- For fixed-support `Lᵖ` data the Cauchy integral is integrable at almost every output point. -/
+/-- For fixed-support $`L^p` data the Cauchy integral is integrable at almost every output point. -/
 theorem ae_integrable_cauchyTransform {f : ℂ → F} {c : ℂ} {r R : ℝ≥0} {p : ℝ≥0∞}
     (hp : 1 ≤ p) (hf : MemLp f p (volume.restrict (closedBall c (r : ℝ))))
     (hs : support f ⊆ closedBall c (r : ℝ)) :
@@ -247,8 +255,8 @@ theorem cauchyTransform_comp_ae (L : F →L[ℂ] G) {f : ℂ → F} {c : ℂ} {r
 
 end CoefficientMaps
 
-/-- On data supported in the input disc, the bounded Cauchy operator `TauCeti.cauchyTransformLp`
-is the Cauchy transform. -/
+/-- On data supported in the input disc, the bounded Cauchy operator
+{name}`TauCeti.cauchyTransformLp` is the Cauchy transform. -/
 theorem cauchyTransformLp_toLp {f : ℂ → F} {c : ℂ} {r R : ℝ≥0} {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hf : MemLp f p (volume.restrict (closedBall c (r : ℝ))))
     (hs : support f ⊆ closedBall c (r : ℝ)) :
@@ -259,8 +267,8 @@ theorem cauchyTransformLp_toLp {f : ℂ → F} {c : ℂ} {r R : ℝ≥0} {p : �
   rw [cauchyTransform_eq_integral_closedBall hs]
   exact congrArg _ (integral_congr_ae (hf.coeFn_toLp.mono fun z hz ↦ by simp only [hz]))
 
-/-- If data `g i` with a common support disc tends to `f` in `Lᵖ(ℂ)`, then the Cauchy transforms
-`T (g i)` tend to `T f` in `Lᵖ` of every output disc. -/
+/-- If data $`g_i` with a common support disc tends to {lean}`f` in $`L^p(\mathbb{C})`, then the
+Cauchy transforms $`T(g_i)` tend to $`T(f)` in $`L^p` of every output disc. -/
 theorem tendsto_toLp_cauchyTransform {p : ℝ≥0∞} [Fact (1 ≤ p)] {ι : Type*} {l : Filter ι}
     {f : ℂ → F} {g : ι → ℂ → F} (hf : MemLp f p volume) (hg : ∀ i, MemLp (g i) p volume)
     {c : ℂ} {r : ℝ≥0} (hfs : support f ⊆ closedBall c r) (hgs : ∀ i, support (g i) ⊆ closedBall c r)
@@ -278,9 +286,10 @@ theorem tendsto_toLp_cauchyTransform {p : ℝ≥0∞} [Fact (1 ≤ p)] {ι : Typ
   exact (((cauchyTransformLp c r R p).continuous.comp
     (LpToLpRestrictCLM ℂ F ℂ volume p _).continuous).tendsto _).comp h
 
-/-- **Continuity in parameters of the Cauchy transform.** For a family `f x` of `Lᵖ` data with a
-common support disc of radius `r` about `c`, depending continuously on `x` in `Lᵖ(ℂ)`, the Cauchy
-transforms `T (f x)` depend continuously on `x` in `Lᵖ` of the closed disc of radius `R`. -/
+/-- *Continuity in parameters of the Cauchy transform.* For a family $`f(x)` of $`L^p` data with a
+common support disc of radius {lean}`r` about {lean}`c`, depending continuously on $`x` in
+$`L^p(\mathbb{C})`, the Cauchy transforms $`T(f(x))` depend continuously on $`x` in $`L^p` of the
+closed disc of radius {lean}`R`. -/
 theorem continuous_toLp_cauchyTransform {p : ℝ≥0∞} [Fact (1 ≤ p)] {X : Type*}
     [TopologicalSpace X] {f : X → ℂ → F} (hf : ∀ x, MemLp (f x) p volume) {c : ℂ} {r : ℝ≥0}
     (hs : ∀ x, support (f x) ⊆ closedBall c r) (hcont : Continuous fun x ↦ (hf x).toLp (f x))

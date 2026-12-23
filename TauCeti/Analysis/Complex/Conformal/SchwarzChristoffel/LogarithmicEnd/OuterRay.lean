@@ -11,10 +11,12 @@ public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.UnboundedEdg
 import TauCeti.Algebra.BigOperators.Finset.Filter
 import TauCeti.Topology.Order.Interval.Basic
 
+set_option doc.verso true
+
 /-!
 # Outer boundary rays at logarithmic Schwarz--Christoffel prevertices
 
-Suppose the total exponent is less than `-1`, so the parameter at infinity has a finite
+Suppose the total exponent is less than $`-1`, so the parameter at infinity has a finite
 Schwarz--Christoffel boundary value. If the leftmost or rightmost prevertex is logarithmic,
 the outer real interval between that prevertex and parameter infinity traces an open affine
 ray from this finite value. Adding the value at parameter infinity closes the ray.
@@ -25,8 +27,8 @@ logarithmic ends.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section
@@ -39,9 +41,9 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **A right outer edge issuing from a logarithmic prevertex is an open ray.**
-If every nonzero prevertex lies at or to the left of `p`, the boundary values for parameters
-strictly larger than `p` form the horizontal ray extending left from the finite value at
+/-- *A right outer edge issuing from a logarithmic prevertex is an open ray.*
+If every nonzero prevertex lies at or to the left of {lean}`p`, the boundary values for parameters
+strictly larger than {lean}`p` form the horizontal ray extending left from the finite value at
 parameter infinity. The latter endpoint is not attained at a finite parameter. -/
 theorem schwarzChristoffelBoundary_image_Ioi_of_prevertex_sum_eq_neg_one
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) {p : ℝ}
@@ -96,10 +98,11 @@ theorem schwarzChristoffelBoundary_image_Ioi_of_prevertex_sum_eq_neg_one
       linear_combination -(hdir hx)
     _ = (fun t : ℝ => V - (t : ℂ)) '' Ioi 0 := by rw [hdimage]
 
-/-- **A left outer edge ending at a logarithmic prevertex is an open ray.**
-If every nonzero prevertex lies at or to the right of `p`, the boundary values for parameters
-strictly smaller than `p` form the ray from the finite value at parameter infinity in direction
-`exp (π * (∑ i, e i) * I)`. The finite endpoint at parameter infinity is not attained. -/
+/-- *A left outer edge ending at a logarithmic prevertex is an open ray.* If every nonzero prevertex
+lies at or to the right of {lean}`p`, the boundary values for parameters strictly smaller than
+{lean}`p` form the ray from the finite value at parameter infinity in direction
+$`\exp(\pi \cdot (\sum_i e(i)) \cdot I)`. The finite endpoint at parameter infinity is not attained.
+-/
 theorem schwarzChristoffelBoundary_image_Iio_of_prevertex_sum_eq_neg_one
     (a e : ι → ℝ) (z₀ : UpperHalfPlane) {p : ℝ}
     (hp : ∑ i with a i = p, e i = -1)

@@ -15,54 +15,62 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.Cayley
 import TauCeti.Analysis.Complex.UpperHalfPlane.Log
 import TauCeti.Analysis.Normed.Ring.Basic
 import TauCeti.Order.Filter.Tendsto
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic automorphisms of the strip fixing its two ends
 
-The real translations `z ↦ z + c` are holomorphic automorphisms of the strip
-`ℝ × (0, 1) = {z | 0 < z.im < 1}` which fix its two ends: they send `re z → -∞` to `re z → -∞`
-and `re z → ∞` to `re z → ∞`. This file proves that they are the only ones
-(`TauCeti.exists_eqOn_add_of_bijOn_strip`). In particular a holomorphic automorphism of the strip
-fixing both ends maps each of the two boundary lines to itself: it cannot exchange them, as the
-antiholomorphic reflection `z ↦ conj z + i` does.
+The real translations $`z \mapsto z + c` are holomorphic automorphisms of the strip
+$`\mathbb{R} \times (0, 1) = \{z \mid 0 < \operatorname{im} z < 1\}` which fix its two ends: they
+send $`re z \to -\infty` to $`re z \to -\infty` and $`re z \to \infty` to $`re z \to \infty`. This
+file proves that they are the only ones ({forward}`TauCeti.exists_eqOn_add_of_bijOn_strip`). In
+particular a holomorphic automorphism of the strip fixing both ends maps each of the two boundary
+lines to itself: it cannot exchange them, as the antiholomorphic reflection
+$`z \mapsto \overline{z} + i` does.
 
-This is the rigidity behind the translation action of `ℝ` on holomorphic strips in Lagrangian and
-Heegaard Floer theory: two holomorphic parametrizations of the same strip-like domain by
-`ℝ × [0, 1]`, with the same ends, differ by a translation in the `ℝ` direction.
+This is the rigidity behind the translation action of $`\mathbb{R}` on holomorphic strips in
+Lagrangian and Heegaard Floer theory: two holomorphic parametrizations of the same strip-like domain
+by $`\mathbb{R} \times [0, 1]`, with the same ends, differ by a translation in the $`\mathbb{R}`
+direction.
 
 The proof transports the question to the unit disc. The coordinate
-`z ↦ (exp (π z) - i) / (exp (π z) + i)`, the Cayley transform of the exponential coordinate
-`z ↦ exp (π z)` of `TauCeti.bijOn_exp_pi_mul_add_strip`, is a holomorphic bijection of the strip
-onto the disc with inverse `ζ ↦ log (i (1 + ζ) / (1 - ζ)) / π`. It sends the negative end of the
-strip to `-1` and the positive end to `1`. Conjugated by it, an automorphism `φ` of the strip
-fixing both ends becomes a holomorphic automorphism of the disc, of the form
-`ζ ↦ u (ζ - a) / (1 - conj a ζ)` by
-`TauCeti.exists_forall_unitDisc_eq_unitDiscStandardAutomorphismEquiv`, which extends continuously
-to `±1` and fixes these two boundary points. Fixing `1` and `-1` forces `u = 1` and `a` real
-(`TauCeti.coe_eq_one_and_conj_eq_of_tendsto`), and the automorphism `ζ ↦ (ζ - a) / (1 - a ζ)` of
-the disc with real `a` is the conjugate of the translation of the strip by
-`log ((1 - a) / (1 + a)) / π` (`TauCeti.sub_ofReal_div_one_sub_ofReal_mul_sub_I_div_add_I`).
+$`z \mapsto (\exp(\pi z) - i) / (\exp(\pi z) + i)`, the Cayley transform of the exponential
+coordinate $`z \mapsto \exp(\pi z)` of {name}`TauCeti.bijOn_exp_pi_mul_add_strip`, is a holomorphic
+bijection of the strip onto the disc with inverse
+$`\zeta \mapsto \log (i (1 + \zeta) / (1 - \zeta)) / \pi`. It sends the negative end of the strip to
+$`-1` and the positive end to $`1`. Conjugated by it, an automorphism $`\varphi` of the strip fixing
+both ends becomes a holomorphic automorphism of the disc, of the form
+$`\zeta \mapsto u (\zeta - a) / (1 - \overline{a} \zeta)` by
+{name}`TauCeti.exists_forall_unitDisc_eq_unitDiscStandardAutomorphismEquiv`, which extends
+continuously to $`\pm1` and fixes these two boundary points. Fixing $`1` and $`-1` forces $`u = 1`
+and $`a` real ({name}`TauCeti.coe_eq_one_and_conj_eq_of_tendsto`), and the automorphism
+$`\zeta \mapsto (\zeta - a) / (1 - a \zeta)` of the disc with real $`a` is the conjugate of the
+translation of the strip by $`\log ((1 - a) / (1 + a)) / \pi`
+({name}`TauCeti.sub_ofReal_div_one_sub_ofReal_mul_sub_I_div_add_I`).
 
-Consequently two holomorphic parametrizations `u` and `v` of the same domain by the strip, with
-the same limits `x ≠ y` at the two ends, differ by a real translation as soon as `v` extends
-continuously to the closed strip without taking the values `x` and `y`
-(`TauCeti.exists_eqOn_add_of_bijOn_of_notMem_image`): then `v⁻¹ ∘ u` is an automorphism of the
-strip fixing both ends, because a compactness argument shows that `v z` can only approach `x`
-(respectively `y`) as `z` runs to the negative (respectively positive) end. This holds for the
-strip maps of a Jordan bigon of `TauCeti.exists_continuousOn_bijOn_strip_of_isJordanCurve_frontier`,
+Consequently two holomorphic parametrizations $`u` and $`v` of the same domain by the strip, with
+the same limits $`x \ne y` at the two ends, differ by a real translation as soon as $`v` extends
+continuously to the closed strip without taking the values $`x` and $`y`
+({forward}`TauCeti.exists_eqOn_add_of_bijOn_of_notMem_image`): then $`v^{-1} \circ u` is an
+automorphism of the strip fixing both ends, because a compactness argument shows that $`v(z)` can
+only approach $`x` (respectively $`y`) as $`z` runs to the negative (respectively positive) end.
+This holds for the strip maps of a Jordan bigon of
+{name (scope := "TauCeti.Analysis.Complex.Conformal.Jordan.Strip")}`TauCeti.exists_continuousOn_bijOn_strip_of_isJordanCurve_frontier`,
 which map the closed strip bijectively onto the closure of the bigon with its two corners removed.
 
 ## Main results
 
-* `TauCeti.exists_eqOn_add_of_bijOn_strip`: a holomorphic bijection of the strip onto itself
-  which fixes both ends is a real translation.
-* `TauCeti.exists_eqOn_add_of_bijOn_of_notMem_image`: two holomorphic parametrizations of a domain
-  by the strip with the same ends differ by a real translation, provided one of them extends
+* {forward}`TauCeti.exists_eqOn_add_of_bijOn_strip`: a holomorphic bijection of the strip onto
+  itself which fixes both ends is a real translation.
+* {forward}`TauCeti.exists_eqOn_add_of_bijOn_of_notMem_image`: two holomorphic parametrizations of a
+  domain by the strip with the same ends differ by a real translation, provided one of them extends
   continuously to the closed strip without taking the end values there.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, 3rd ed., McGraw–Hill, 1979, Ch. 4, Section 3 (the
+* L. Ahlfors, _Complex Analysis_, 3rd ed., McGraw–Hill, 1979, Ch. 4, Section 3 (the
   automorphisms of the disc) and Ch. 3, Section 4 (elementary conformal mappings, among them the
   maps of the strip).
 -/
@@ -77,21 +85,21 @@ namespace TauCeti
 
 /-! ### A coordinate identifying the strip with the disc -/
 
-/-- The holomorphic bijection `z ↦ (exp (π z) - i) / (exp (π z) + i)` of the strip onto the unit
-disc, the Cayley transform of the exponential coordinate of the strip. -/
+/-- The holomorphic bijection $`z \mapsto (\exp(\pi z) - i) / (\exp(\pi z) + i)` of the strip onto
+the unit disc, the Cayley transform of the exponential coordinate of the strip. -/
 private noncomputable def stripToDisc (z : ℂ) : ℂ :=
   (cexp (π * z) - I) / (cexp (π * z) + I)
 
-/-- Its inverse `ζ ↦ log (i (1 + ζ) / (1 - ζ)) / π`. -/
+/-- Its inverse $`\zeta \mapsto \log (i (1 + \zeta) / (1 - \zeta)) / \pi`. -/
 private noncomputable def discToStrip (ζ : ℂ) : ℂ :=
   log (I * (1 + ζ) / (1 - ζ)) / π
 
-/-- The exponential coordinate `z ↦ exp (π z)` maps the strip onto the upper half-plane. -/
+/-- The exponential coordinate $`z \mapsto \exp(\pi z)` maps the strip onto the upper half-plane. -/
 private theorem bijOn_exp_pi_mul_strip :
     BijOn (fun z : ℂ => cexp (π * z)) {z : ℂ | z.im ∈ Ioo 0 1} upperHalfPlaneSet := by
   simpa using bijOn_exp_pi_mul_add_strip 0
 
-/-- The logarithmic coordinate `w ↦ log w / π` inverts it. -/
+/-- The logarithmic coordinate $`w \mapsto \log w / \pi` inverts it. -/
 private theorem invOn_log_div_pi_exp_pi_mul_strip :
     InvOn (fun w : ℂ => log w / π) (fun z : ℂ => cexp (π * z))
       {z : ℂ | z.im ∈ Ioo 0 1} upperHalfPlaneSet := by
@@ -143,7 +151,7 @@ private theorem differentiableOn_discToStrip :
 
 /-! ### The two ends -/
 
-/-- The coordinate sends the negative end of the strip to `-1`. -/
+/-- The coordinate sends the negative end of the strip to $`-1`. -/
 private theorem tendsto_stripToDisc_atBot :
     Tendsto stripToDisc (comap re atBot ⊓ 𝓟 {z : ℂ | z.im ∈ Ioo 0 1}) (𝓝 (-1)) := by
   have h : Tendsto (fun z : ℂ => (cexp (π * z) + ((0 : ℝ) : ℂ) - I) /
@@ -156,29 +164,29 @@ private theorem tendsto_stripToDisc_atBot :
   rw [hI] at h
   exact h.congr fun z => by simp [stripToDisc]
 
-/-- The coordinate sends the positive end of the strip to `1`. -/
+/-- The coordinate sends the positive end of the strip to $`1`. -/
 private theorem tendsto_stripToDisc_atTop :
     Tendsto stripToDisc (comap re atTop ⊓ 𝓟 {z : ℂ | z.im ∈ Ioo 0 1}) (𝓝 1) :=
   (tendsto_sub_I_div_add_I_cobounded.comp
     ((tendsto_exp_pi_mul_add_comap_re_atTop 0).mono_left inf_le_left)).congr fun z => by
       simp [stripToDisc]
 
-/-- The real part of the inverse coordinate is `log (|1 + ζ| / |1 - ζ|) / π`. -/
+/-- The real part of the inverse coordinate is $`\log (|1 + \zeta| / |1 - \zeta|) / \pi`. -/
 private theorem re_discToStrip (ζ : ℂ) :
     (discToStrip ζ).re = Real.log (‖1 + ζ‖ / ‖1 - ζ‖) / π := by
   rw [discToStrip, div_ofReal_re, log_re, norm_div, norm_mul, norm_I, one_mul]
 
-/-- `|1 + ζ|` tends to `|1 + ζ₀|` as `ζ` tends to `ζ₀` in the disc. -/
+/-- $`|1 + \zeta|` tends to $`|1 + \zeta_0|` as $`\zeta` tends to {lean}`ζ₀` in the disc. -/
 private theorem tendsto_norm_one_add (ζ₀ : ℂ) :
     Tendsto (fun ζ : ℂ => ‖1 + ζ‖) (𝓝[ball 0 1] ζ₀) (𝓝 ‖1 + ζ₀‖) :=
   ((continuous_const.add continuous_id).norm.tendsto ζ₀).mono_left nhdsWithin_le_nhds
 
-/-- `|1 - ζ|` tends to `|1 - ζ₀|` as `ζ` tends to `ζ₀` in the disc. -/
+/-- $`|1 - \zeta|` tends to $`|1 - \zeta_0|` as $`\zeta` tends to {lean}`ζ₀` in the disc. -/
 private theorem tendsto_norm_one_sub (ζ₀ : ℂ) :
     Tendsto (fun ζ : ℂ => ‖1 - ζ‖) (𝓝[ball 0 1] ζ₀) (𝓝 ‖1 - ζ₀‖) :=
   ((continuous_const.sub continuous_id).norm.tendsto ζ₀).mono_left nhdsWithin_le_nhds
 
-/-- The inverse coordinate sends `-1` to the negative end of the strip. -/
+/-- The inverse coordinate sends $`-1` to the negative end of the strip. -/
 private theorem tendsto_discToStrip_neg_one :
     Tendsto discToStrip (𝓝[ball 0 1] (-1)) (comap re atBot ⊓ 𝓟 {z : ℂ | z.im ∈ Ioo 0 1}) := by
   refine (tendsto_comap_iff.mpr ?_).inf_principal_of_mapsTo
@@ -196,7 +204,7 @@ private theorem tendsto_discToStrip_neg_one :
   exact ((Real.tendsto_log_nhdsNE_zero.comp hq).atBot_div_const Real.pi_pos).congr fun ζ => by
     simp [re_discToStrip]
 
-/-- The inverse coordinate sends `1` to the positive end of the strip. -/
+/-- The inverse coordinate sends $`1` to the positive end of the strip. -/
 private theorem tendsto_discToStrip_one :
     Tendsto discToStrip (𝓝[ball 0 1] 1) (comap re atTop ⊓ 𝓟 {z : ℂ | z.im ∈ Ioo 0 1}) := by
   refine (tendsto_comap_iff.mpr ?_).inf_principal_of_mapsTo
@@ -216,8 +224,9 @@ private theorem tendsto_discToStrip_one :
 
 /-! ### Automorphisms of the strip -/
 
-/-- Conjugated to the disc by the coordinate `stripToDisc`, a holomorphic automorphism of the strip
-becomes a standard disc automorphism `ζ ↦ u (ζ - a) / (1 - conj a ζ)`. -/
+/-- Conjugated to the disc by the coordinate {name}`stripToDisc`, a holomorphic automorphism of the
+strip becomes a standard disc automorphism
+$`\zeta \mapsto u (\zeta - a) / (1 - \overline{a} \zeta)`. -/
 private theorem exists_eqOn_stripToDisc_comp {φ : ℂ → ℂ}
     (hφ : DifferentiableOn ℂ φ {z | z.im ∈ Ioo 0 1})
     (hφS : BijOn φ {z | z.im ∈ Ioo 0 1} {z | z.im ∈ Ioo 0 1}) :
@@ -258,10 +267,11 @@ private theorem exists_eqOn_stripToDisc_comp {φ : ℂ → ℂ}
   have h := hua (Complex.UnitDisc.mk ζ (by simpa using hζ))
   rwa [coe_unitDiscStandardAutomorphismEquiv_apply, Complex.UnitDisc.coe_mk] at h
 
-/-- **Automorphisms of the strip fixing both ends are translations.** Let `φ` be a holomorphic
-bijection of the strip `0 < z.im < 1` onto itself which sends the negative end `re z → -∞` of the
-strip to the negative end and the positive end `re z → ∞` to the positive end. Then `φ` is a real
-translation: `φ z = z + c` on the strip for some real `c`. -/
+/-- *Automorphisms of the strip fixing both ends are translations.* Let {lean}`φ` be a holomorphic
+bijection of the strip $`0 < \operatorname{im} z < 1` onto itself which sends the negative end
+$`re z \to -\infty` of the strip to the negative end and the positive end $`re z \to \infty` to the
+positive end. Then {lean}`φ` is a real translation: $`\varphi z = z + c` on the strip for some real
+$`c`. -/
 theorem exists_eqOn_add_of_bijOn_strip {φ : ℂ → ℂ}
     (hφ : DifferentiableOn ℂ φ {z | z.im ∈ Ioo 0 1})
     (hφS : BijOn φ {z | z.im ∈ Ioo 0 1} {z | z.im ∈ Ioo 0 1})
@@ -300,9 +310,9 @@ theorem exists_eqOn_add_of_bijOn_strip {φ : ℂ → ℂ}
 
 /-! ### Strip parametrizations of a domain -/
 
-/-- If `v` is continuous on the closed strip, tends to `y` at the positive end and does not take
-the value `x ≠ y` on the closed strip, then `v z` can only approach `x` as `z` runs to the
-negative end of the strip. -/
+/-- If {lean}`v` is continuous on the closed strip, tends to {lean}`y` at the positive end and does
+not take the value $`x \ne y` on the closed strip, then $`v(z)` can only approach {lean}`x` as $`z`
+runs to the negative end of the strip. -/
 private theorem tendsto_re_comap_inf_closedStrip_atBot {v : ℂ → ℂ} {x y : ℂ} (hxy : x ≠ y)
     (hvc : ContinuousOn v {z | z.im ∈ Icc 0 1})
     (hvy : Tendsto v (comap re atTop ⊓ 𝓟 {z | z.im ∈ Icc 0 1}) (𝓝 y))
@@ -335,9 +345,10 @@ private theorem tendsto_re_comap_inf_closedStrip_atBot {v : ℂ → ℂ} {x y : 
     rw [mem_ball] at h₁ h₂
     linarith [dist_triangle_left x y (v z)]
 
-/-- The mirror image of `tendsto_re_comap_inf_closedStrip_atBot`: if `v` is continuous on the
-closed strip, tends to `x` at the negative end and does not take the value `y ≠ x` on the closed
-strip, then `v z` can only approach `y` as `z` runs to the positive end of the strip. -/
+/-- The mirror image of {name}`tendsto_re_comap_inf_closedStrip_atBot`: if {lean}`v` is continuous
+on the closed strip, tends to {lean}`x` at the negative end and does not take the value $`y \ne x`
+on the closed strip, then $`v(z)` can only approach {lean}`y` as $`z` runs to the positive end of
+the strip. -/
 private theorem tendsto_re_comap_inf_closedStrip_atTop {v : ℂ → ℂ} {x y : ℂ} (hxy : x ≠ y)
     (hvc : ContinuousOn v {z | z.im ∈ Icc 0 1})
     (hvx : Tendsto v (comap re atBot ⊓ 𝓟 {z | z.im ∈ Icc 0 1}) (𝓝 x))
@@ -359,11 +370,12 @@ private theorem tendsto_re_comap_inf_closedStrip_atTop {v : ℂ → ℂ} {x y : 
           (tendsto_comap (f := v) (x := 𝓝 y)).mono_left inf_le_left)) hρC
   simpa [comp_def, hρre] using tendsto_neg_atBot_atTop.comp (h.comp hmap)
 
-/-- **Strip parametrizations of a domain are unique up to translation.** Let `u` and `v` be
-holomorphic bijections of the open strip `0 < z.im < 1` onto a set `Ω`, continuous on the closed
-strip, which both tend to `x` as `re z → -∞` and to `y ≠ x` as `re z → ∞`, the limits of `v` being
-taken along the closed strip. If `v` does not take the values `x` and `y` on the closed strip,
-then `u` and `v` differ by a real translation on the closed strip. -/
+/-- *Strip parametrizations of a domain are unique up to translation.* Let {lean}`u` and {lean}`v`
+be holomorphic bijections of the open strip $`0 < \operatorname{im} z < 1` onto a set {lean}`Ω`,
+continuous on the closed strip, which both tend to {lean}`x` as $`re z \to -\infty` and to
+$`y \ne x` as $`re z \to \infty`, the limits of {lean}`v` being taken along the closed strip. If
+{lean}`v` does not take the values {lean}`x` and {lean}`y` on the closed strip, then {lean}`u` and
+{lean}`v` differ by a real translation on the closed strip. -/
 theorem exists_eqOn_add_of_bijOn_of_notMem_image {Ω : Set ℂ} {u v : ℂ → ℂ}
     (huc : ContinuousOn u {z | z.im ∈ Icc 0 1}) (hvc : ContinuousOn v {z | z.im ∈ Icc 0 1})
     (hu : DifferentiableOn ℂ u {z | z.im ∈ Ioo 0 1})

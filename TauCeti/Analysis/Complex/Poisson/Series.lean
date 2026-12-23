@@ -8,25 +8,28 @@ module
 public import Mathlib.Analysis.Complex.Poisson
 public import Mathlib.Analysis.SpecificLimits.Normed
 
+set_option doc.verso true
+
 /-!
 # Geometric series for the Herglotz–Riesz and Poisson kernels
 
-When the pole `w` is strictly closer to the center `c` than the boundary point `z`, the
-Herglotz–Riesz kernel `((z - c) + (w - c)) / ((z - c) - (w - c))` is a geometric series in the
-ratio `q = (w - c) / (z - c)`:
+When the pole $`w` is strictly closer to the center $`c` than the boundary point $`z`, the
+Herglotz–Riesz kernel $`((z - c) + (w - c)) / ((z - c) - (w - c))` is a geometric series in the
+ratio $`q = (w - c) / (z - c)`:
 
-`herglotzRieszKernel c w z = 1 + 2 * ∑ n ≥ 1, q ^ n`.
+$`\operatorname{herglotzRieszKernel}(c, w, z) = 1 + 2 \sum_{n \ge 1} q^n`.
 
-Taking real parts gives the corresponding expansion of the Poisson kernel. On the unit circle,
-with `w = r * exp (i * φ)` and `z = exp (i * θ)`, this is the classical Fourier series
+Taking real parts gives the corresponding expansion of the Poisson kernel. On the unit circle, with
+$`w = r \cdot \exp (i \cdot \varphi)` and $`z = \exp (i \cdot \theta)`, this is the classical
+Fourier series
 
-`(1 - r ^ 2) / (1 + r ^ 2 - 2 * r * cos (θ - φ)) = 1 + 2 * ∑ n ≥ 1, r ^ n * cos (n * (θ - φ))`,
+$`\frac{1 - r^2}{1 + r^2 - 2 r \cos(\theta - \varphi)} = 1 + 2 \sum_{n \ge 1} r^n \cos(n(\theta - \varphi))`,
 
 which identifies, for instance, the Fourier coefficients of wrapped Cauchy densities.
 
 ## References
 
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., McGraw–Hill (1987), section 11.5.
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., McGraw–Hill (1987), section 11.5.
 -/
 
 public section
@@ -37,8 +40,8 @@ namespace TauCeti
 
 open Complex
 
-/-- **Geometric series of the Herglotz–Riesz kernel.** If `‖w - c‖ < ‖z - c‖`, then
-`herglotzRieszKernel c w z = 1 + 2 * ∑ n ≥ 1, ((w - c) / (z - c)) ^ n`. -/
+/-- *Geometric series of the Herglotz–Riesz kernel.* If $`\|w - c\| < \|z - c\|`, then
+{lean}`herglotzRieszKernel c w z` $`= 1 + 2 \sum_{n \ge 1} \left(\frac{w - c}{z - c}\right)^n`. -/
 theorem hasSum_herglotzRieszKernel {c w z : ℂ} (h : ‖w - c‖ < ‖z - c‖) :
     HasSum (fun n : ℕ ↦ 2 * ((w - c) / (z - c)) ^ (n + 1))
       (herglotzRieszKernel c w z - 1) := by
@@ -59,8 +62,9 @@ theorem hasSum_herglotzRieszKernel {c w z : ℂ} (h : ‖w - c‖ < ‖z - c‖)
     field_simp
     ring
 
-/-- **Fourier series of the Poisson kernel.** If `‖w - c‖ < ‖z - c‖`, then
-`poissonKernel c w z = 1 + 2 * ∑ n ≥ 1, re (((w - c) / (z - c)) ^ n)`. -/
+/-- *Fourier series of the Poisson kernel.* If $`\|w - c\| < \|z - c\|`, then
+{lean}`poissonKernel c w z`
+$`= 1 + 2 \sum_{n \ge 1} \operatorname{re}\left(\left(\frac{w - c}{z - c}\right)^n\right)`. -/
 theorem hasSum_poissonKernel {c w z : ℂ} (h : ‖w - c‖ < ‖z - c‖) :
     HasSum (fun n : ℕ ↦ 2 * (((w - c) / (z - c)) ^ (n + 1)).re)
       (poissonKernel c w z - 1) := by

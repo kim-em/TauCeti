@@ -9,13 +9,15 @@ public import TauCeti.Analysis.Complex.Fuchsian.Elliptic.Basic
 public import Mathlib.Topology.Path
 import Mathlib.Analysis.Complex.CoveringMap
 
+set_option doc.verso true
+
 /-!
 # Elliptic meridians and their lifts
 
-For a finite point stabilizer of order `m`, choose its positive generator by requiring its
-rotation in the disc coordinate to be `exp (2πi/m)`. A counterclockwise meridian in the local
-quotient coordinate `u = w^m` lifts from `w` to this generator applied to `w`, not its inverse.
-More generally, `n` signed turns end at the `n`th power of the positive generator.
+For a finite point stabilizer of order $`m`, choose its positive generator by requiring its
+rotation in the disc coordinate to be $`\exp(2\pi i/m)`. A counterclockwise meridian in the local
+quotient coordinate $`u = w^m` lifts from $`w` to this generator applied to $`w`, not its inverse.
+More generally, $`n` signed turns end at the $`n`th power of the positive generator.
 
 The explicit lifts stay at constant hyperbolic distance from the fixed point. Consequently they
 stay in any invariant disc containing their starting point, and the quotient-chart formula
@@ -23,13 +25,13 @@ applies throughout the path. These lifts are unique, including at the fixed poin
 are constant. Reversing the meridian inverts its endpoint transformation. These conventions
 specify the elliptic peripheral elements used alongside cusp meridians in oriented quotient
 presentations. The comparison with finite vertex-cycle transformations of side-paired polygons
-is in `TauCeti.Analysis.Complex.Fuchsian.Elliptic.Polygon`.
+is in {module -checked}`TauCeti.Analysis.Complex.Fuchsian.Elliptic.Polygon`.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Chapter 8.
-* Svetlana Katok, *Fuchsian Groups*, §§2.4 and 4.3.
-* Otto Forster, *Lectures on Riemann Surfaces*, §4 (the local power-map model).
+* Alan Beardon, _The Geometry of Discrete Groups_, Chapter 8.
+* Svetlana Katok, _Fuchsian Groups_, §§2.4 and 4.3.
+* Otto Forster, _Lectures on Riemann Surfaces_, §4 (the local power-map model).
 -/
 
 public noncomputable section
@@ -41,8 +43,8 @@ namespace Subgroup
 
 variable (Γ : Subgroup PSL(2, ℝ)) (z : ℍ) [Finite (stabilizer Γ z)]
 
-/-- The lift of `n` signed turns about an elliptic orbit. Its disc coordinate rotates through
-`2πn/m`, where `m` is the stabilizer order. -/
+/-- The lift of {lean}`n` signed turns about an elliptic orbit. Its disc coordinate rotates through
+$`2\pi n/m`, where $`m` is the stabilizer order. -/
 def ellipticMeridianLift (n : ℤ) (τ : ℍ) :
     Path τ (positiveStabilizerGenerator Γ z ^ n • τ) where
   toFun t := (discCoordinateHomeomorph z).symm (.mk
@@ -81,7 +83,7 @@ theorem dist_ellipticMeridianLift (n : ℤ) (τ : ℍ) (t : unitInterval) :
   rw [norm_discCoordinate, norm_discCoordinate] at hnorm
   exact (div_left_inj₀ (by norm_num : (2 : ℝ) ≠ 0)).mp (Real.tanh_injective hnorm)
 
-/-- The local power-map projection of an elliptic lift is the circular loop with `n` signed
+/-- The local power-map projection of an elliptic lift is the circular loop with {lean}`n` signed
 turns. Positive turns are counterclockwise in the quotient coordinate. -/
 theorem discCoordinate_ellipticMeridianLift_pow (n : ℤ) (τ : ℍ) (t : unitInterval) :
     discCoordinate z (ellipticMeridianLift Γ z n τ t) ^ Nat.card (stabilizer Γ z) =
@@ -110,8 +112,8 @@ theorem ellipticMeridian_apply (n : ℤ) (τ : ℍ) (t : unitInterval) :
     ellipticMeridian Γ z n τ t =
       discCoordinate z (ellipticMeridianLift Γ z n τ t) ^ Nat.card (stabilizer Γ z) := (rfl)
 
-/-- Away from the fixed point, the elliptic meridian is the circular loop with `n` signed turns
-around zero. The formula also holds at the fixed point, where both sides vanish. -/
+/-- Away from the fixed point, the elliptic meridian is the circular loop with {lean}`n` signed
+turns around zero. The formula also holds at the fixed point, where both sides vanish. -/
 @[simp]
 theorem ellipticMeridian_eq_exp (n : ℤ) (τ : ℍ) (t : unitInterval) :
     ellipticMeridian Γ z n τ t = discCoordinate z τ ^ Nat.card (stabilizer Γ z) *

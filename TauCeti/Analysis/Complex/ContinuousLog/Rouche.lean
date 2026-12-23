@@ -13,65 +13,71 @@ import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Data.Multiset.Filter
 import TauCeti.Data.Multiset.Rel
 import TauCeti.Topology.MetricSpace.SeparatedBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rouché's and Hurwitz's theorems for functions with local power factorizations
 
-Let `f : ℂ → ℂ` have finitely many zeros, with multiplicities given by a multiset `D`: near every
-point `z` it factors as `f w = (w - z) ^ (count z D) * v w` with `v` continuous at `z` and nonzero
-there (`TauCeti.IsZeroMultiplicity f (D.count ·)`). No holomorphy is assumed; this is the local
-form that the similarity principle gives for solutions of `∂bar f = a f`, such as the section of a
-plane vortex. This file proves the two classical consequences of the argument principle for such
-functions.
+Let $`f : \mathbb{C} \to \mathbb{C}` have finitely many zeros, with multiplicities given by a
+multiset $`D`: near every point $`z` it factors as
+$`f(w) = (w - z)^{\operatorname{count}(z, D)} \cdot v(w)` with $`v` continuous at $`z` and nonzero
+there (that is, $`f` satisfies {name}`TauCeti.IsZeroMultiplicity` with multiplicities
+$`z \mapsto \operatorname{count}(z, D)`). No holomorphy is assumed; this is the local form that the
+similarity principle gives for solutions of $`\partial\operatorname{bar}(f) = a(f)`, such as the
+section of a plane vortex. This file proves the two classical consequences of the argument principle
+for such functions.
 
-* **Rouché's theorem.** If `g` is another such function, with zero divisor `E`, and
-  `‖f w - g w‖ < ‖f w‖ + ‖g w‖` on the circle of radius `r` about `c`, then `f` and `g` have the
-  same number of zeros, counted with multiplicity, in the open disc bounded by that circle
-  (`TauCeti.IsZeroMultiplicity.countP_dist_lt_eq_of_norm_sub_lt_add`). The classical hypothesis
-  `‖g w - f w‖ < ‖f w‖` implies this one
-  (`TauCeti.IsZeroMultiplicity.countP_dist_lt_eq_of_norm_sub_lt`).
-* **Hurwitz's theorem.** If a family `g i` of such functions, with zero divisors `E i` of the same
-  cardinality as `D`, converges to `f` locally uniformly, then the divisors `E i` converge to `D`:
-  for every `ε > 0` their points are eventually matched one-to-one with those of `D`, matched points
-  being at distance less than `ε`
-  (`TauCeti.IsZeroMultiplicity.eventually_rel_dist_lt_of_tendstoLocallyUniformly`). For divisors
-  of degree `m`, read as points of the symmetric power `Sym ℂ m`, this is convergence in its
-  quotient topology (`TauCeti.IsZeroMultiplicity.tendsto_of_tendstoLocallyUniformly`).
-* **Rouché's theorem for polynomials.** Under the boundary inequality, two complex polynomials
+* *Rouché's theorem.* If $`g` is another such function, with zero divisor $`E`, and
+  $`\|f w - g w\| < \|f w\| + \|g w\|` on the circle of radius $`r` about $`c`, then $`f` and $`g`
+  have the same number of zeros, counted with multiplicity, in the open disc bounded by that circle
+  ({forward}`TauCeti.IsZeroMultiplicity.countP_dist_lt_eq_of_norm_sub_lt_add`). The classical
+  hypothesis $`\|g w - f w\| < \|f w\|` implies this one
+  ({forward}`TauCeti.IsZeroMultiplicity.countP_dist_lt_eq_of_norm_sub_lt`).
+* *Hurwitz's theorem.* If a family $`g(i)` of such functions, with zero divisors $`E(i)` of the same
+  cardinality as $`D`, converges to $`f` locally uniformly, then the divisors $`E(i)` converge to
+  $`D`: for every $`\varepsilon > 0` their points are eventually matched one-to-one with those of
+  $`D`, matched points being at distance less than $`\varepsilon`
+  ({forward}`TauCeti.IsZeroMultiplicity.eventually_rel_dist_lt_of_tendstoLocallyUniformly`). For
+  divisors of degree $`m`, read as points of the symmetric power $`\operatorname{Sym} \mathbb{C} m`,
+  this is convergence in its quotient topology
+  ({forward}`TauCeti.IsZeroMultiplicity.tendsto_of_tendstoLocallyUniformly`).
+* *Rouché's theorem for polynomials.* Under the boundary inequality, two complex polynomials
   have equal root counts in the open disc, including multiplicities
-  (`Polynomial.countP_roots_dist_lt_eq_of_norm_sub_lt_add`).
+  ({forward}`Polynomial.countP_roots_dist_lt_eq_of_norm_sub_lt_add`).
 
-For the section of a framed degree-`m` plane vortex the divisor has `m` points
-(`TauCeti.IsZeroMultiplicity.card_eq_of_tendsto_mul_inv_pow`), so Hurwitz's theorem says that the
-zero divisor in `Sym ℂ m` depends continuously on the section, for the topology of locally uniform
-convergence.
+For the section of a framed degree-$`m` plane vortex the divisor has $`m` points
+({name}`TauCeti.IsZeroMultiplicity.card_eq_of_tendsto_mul_inv_pow`), so Hurwitz's theorem says that
+the zero divisor in $`\operatorname{Sym} \mathbb{C} m` depends continuously on the section, for the
+topology of locally uniform convergence.
 
 ## Proof
 
-The zeros of `f` are finite, so `f w = exp (L w) * ∏ z ∈ s, (w - z) ^ n z` for a continuous `L`
-(`TauCeti.IsZeroMultiplicity.exists_continuous_eq_exp_mul_prod_pow`). On a circle about `c`
-avoiding `s`, each factor `w - z` with `z` outside the circle has a continuous logarithm, and each
-factor with `z` inside is `w - c` times a function with a continuous logarithm; so the product is
-`(w - c) ^ N` times a function with a continuous logarithm, where `N` counts the zeros inside
-(`TauCeti.hasContinuousLogOn_prod_pow_div_pow_sphere`). Under the hypothesis of Rouché's theorem,
-`g / f` takes values in the slit plane (`TauCeti.div_mem_slitPlane_of_norm_sub_lt_add`), hence
-has the principal logarithm, so
-`(w - c) ^ (N' - N)` has a continuous logarithm on the circle. That forces `N' = N`
-(`TauCeti.not_hasContinuousLogOn_zpow_sub_sphere`).
+The zeros of $`f` are finite, so $`f(w) = \exp(L(w)) \cdot \prod_{z \in s} (w - z)^{n(z)}` for a
+continuous $`L` ({name}`TauCeti.IsZeroMultiplicity.exists_continuous_eq_exp_mul_prod_pow`). On a
+circle about $`c` avoiding $`s`, each factor $`w - z` with $`z` outside the circle has a continuous
+logarithm, and each factor with $`z` inside is $`w - c` times a function with a continuous
+logarithm; so the product is $`(w - c)^N` times a function with a continuous logarithm, where $`N`
+counts the zeros inside ({name}`TauCeti.hasContinuousLogOn_prod_pow_div_pow_sphere`). Under the
+hypothesis of Rouché's theorem, $`g / f` takes values in the slit plane
+({name}`TauCeti.div_mem_slitPlane_of_norm_sub_lt_add`), hence has the principal logarithm, so
+$`(w - c)^{N' - N}` has a continuous logarithm on the circle. That forces $`N' = N`
+({name}`TauCeti.not_hasContinuousLogOn_zpow_sub_sphere`).
 
-For Hurwitz's theorem, choose `ρ ≤ ε` below half the distance between distinct points of `D`
-(`TauCeti.exists_pos_closedBall_subset_and_lt_dist`).
-On the circles of radius `ρ` about the points of `D`, `|f|` is bounded below by some `δ > 0`, and
-locally uniform convergence makes `‖g i - f‖ < δ` there eventually. Rouché's theorem then puts
-exactly `count z D` points of `E i` in the disc of radius `ρ` about each `z ∈ D`; since the discs
-are disjoint and `E i` has as many points as `D`, no point of `E i` lies outside them
-(`Multiset.rel_iff_forall_countP_eq_count_and_card_eq`).
+For Hurwitz's theorem, choose $`\rho \le \varepsilon` below half the distance between distinct
+points of $`D` ({name}`TauCeti.exists_pos_closedBall_subset_and_lt_dist`). On the circles of radius
+$`\rho` about the points of $`D`, $`|f|` is bounded below by some $`\delta > 0`, and locally uniform
+convergence makes $`\|g i - f\| < \delta` there eventually. Rouché's theorem then puts exactly
+$`\operatorname{count}(z, D)` points of $`E(i)` in the disc of radius $`\rho` about each
+$`z \in D`; since the discs are disjoint and $`E(i)` has as many points as $`D`, no point of
+$`E(i)` lies outside them ({name}`Multiset.rel_iff_forall_countP_eq_count_and_card_eq`).
 
 ## References
 
-* L. V. Ahlfors, *Complex Analysis*, third edition, McGraw–Hill, 1979, Chapter 4, §5.2 and
+* L. V. Ahlfors, _Complex Analysis_, third edition, McGraw–Hill, 1979, Chapter 4, §5.2 and
   Chapter 5, §1.1 (Rouché's and Hurwitz's theorems for analytic functions).
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Birkhäuser, 1980, Chapter III.
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Birkhäuser, 1980, Chapter III.
 -/
 
 public section
@@ -80,16 +86,17 @@ open Complex Filter Metric Set Topology
 
 namespace TauCeti
 
-/-! ### Rouché's theorem -/
+/-! # Rouché's theorem -/
 
 namespace IsZeroMultiplicity
 
 variable {f : ℂ → ℂ} {D : Multiset ℂ}
 
-/-- **Rouché's theorem for functions with local power factorizations**, symmetric form. Let `f`
-and `g` have finitely many zeros, with multiplicities the counts of multisets `D` and `E`. If
-`‖f w - g w‖ < ‖f w‖ + ‖g w‖` on the circle of radius `r` about `c`, then `f` and `g` have the
-same number of zeros in the open disc bounded by that circle, counted with multiplicity. -/
+/-- *Rouché's theorem for functions with local power factorizations*, symmetric form. Let {lean}`f`
+and {lean}`g` have finitely many zeros, with multiplicities the counts of multisets {lean}`D` and
+{lean}`E`. If $`\|f w - g w\| < \|f w\| + \|g w\|` on the circle of radius {lean}`r` about
+{lean}`c`, then {lean}`f` and {lean}`g` have the same number of zeros in the open disc bounded by
+that circle, counted with multiplicity. -/
 theorem countP_dist_lt_eq_of_norm_sub_lt_add {g : ℂ → ℂ} {E : Multiset ℂ}
     (hf : IsZeroMultiplicity f fun z ↦ D.count z) (hg : IsZeroMultiplicity g fun z ↦ E.count z)
     {c : ℂ} {r : ℝ} (hlt : ∀ w ∈ sphere c r, ‖f w - g w‖ < ‖f w‖ + ‖g w‖) :
@@ -138,10 +145,11 @@ theorem countP_dist_lt_eq_of_norm_sub_lt_add {g : ℂ → ℂ} {E : Multiset ℂ
   exact not_hasContinuousLogOn_zpow_sub_sphere hr.le c
     (sub_ne_zero.2 fun h ↦ hne (by exact_mod_cast h)) hlog
 
-/-- **Rouché's theorem for functions with local power factorizations.** Let `f` and `g` have
-finitely many zeros, with multiplicities the counts of multisets `D` and `E`. If
-`‖g w - f w‖ < ‖f w‖` on the circle of radius `r` about `c`, then `f` and `g` have the same number
-of zeros in the open disc bounded by that circle, counted with multiplicity. -/
+/-- *Rouché's theorem for functions with local power factorizations.* Let {lean}`f` and {lean}`g`
+have finitely many zeros, with multiplicities the counts of multisets {lean}`D` and {lean}`E`. If
+$`\|g w - f w\| < \|f w\|` on the circle of radius {lean}`r` about {lean}`c`, then {lean}`f` and
+{lean}`g` have the same number of zeros in the open disc bounded by that circle, counted with
+multiplicity. -/
 theorem countP_dist_lt_eq_of_norm_sub_lt {g : ℂ → ℂ} {E : Multiset ℂ}
     (hf : IsZeroMultiplicity f fun z ↦ D.count z) (hg : IsZeroMultiplicity g fun z ↦ E.count z)
     {c : ℂ} {r : ℝ} (hlt : ∀ w ∈ sphere c r, ‖g w - f w‖ < ‖f w‖) :
@@ -150,13 +158,14 @@ theorem countP_dist_lt_eq_of_norm_sub_lt {g : ℂ → ℂ} {E : Multiset ℂ}
     rw [norm_sub_rev]
     exact (hlt w hw).trans_le (le_add_of_nonneg_right (norm_nonneg _))
 
-/-! ### Hurwitz's theorem -/
+/-! # Hurwitz's theorem -/
 
-/-- **Hurwitz's theorem for functions with local power factorizations**, matching form. Let `f`
-have finitely many zeros, with multiplicities the counts of a multiset `D`, and let `g i` be
-functions with zero multiplicities the counts of multisets `E i` with as many points as `D`. If
-`g i → f` locally uniformly, then for every `ε > 0` the points of `E i` are eventually matched
-one-to-one with those of `D`, matched points being at distance less than `ε`. -/
+/-- *Hurwitz's theorem for functions with local power factorizations*, matching form. Let {lean}`f`
+have finitely many zeros, with multiplicities the counts of a multiset {lean}`D`, and let $`g(i)` be
+functions with zero multiplicities the counts of multisets $`E(i)` with as many points as {lean}`D`.
+If $`g i \to f` locally uniformly, then for every $`\varepsilon > 0` the points of $`E(i)` are
+eventually matched one-to-one with those of {lean}`D`, matched points being at distance less than
+{lean}`ε`. -/
 theorem eventually_rel_dist_lt_of_tendstoLocallyUniformly {ι : Type*} {l : Filter ι}
     {g : ι → ℂ → ℂ} {E : ι → Multiset ℂ} (hf : IsZeroMultiplicity f fun z ↦ D.count z)
     (hg : ∀ᶠ i in l, IsZeroMultiplicity (g i) fun z ↦ (E i).count z)
@@ -215,10 +224,11 @@ theorem eventually_rel_dist_lt_of_tendstoLocallyUniformly {ι : Type*} {l : Filt
           ⟨fun h ↦ eq_of_dist_lt_of_dist_lt (hsep z hz b hb) h (by simpa using hρ),
             fun h ↦ by simp [← h, hρ]⟩
 
-/-- **Hurwitz's theorem for functions with local power factorizations.** Let `f` and `g i` have
-finitely many zeros, with multiplicities the counts of `D` and `E i` in the symmetric power
-`Sym ℂ m`. If `g i → f` locally uniformly, then `E i → D` in `Sym ℂ m`: the zero divisor depends
-continuously on the function, for the topology of locally uniform convergence. -/
+/-- *Hurwitz's theorem for functions with local power factorizations.* Let {lean}`f` and $`g(i)`
+have finitely many zeros, with multiplicities the counts of {lean}`D` and $`E(i)` in the symmetric
+power {lean}`Sym ℂ m`. If $`g i \to f` locally uniformly, then $`E i \to D` in {lean}`Sym ℂ m`: the
+zero divisor depends continuously on the function, for the topology of locally uniform convergence.
+-/
 theorem tendsto_of_tendstoLocallyUniformly {m : ℕ} {ι : Type*} {l : Filter ι}
     {g : ι → ℂ → ℂ} {D : Sym ℂ m} {E : ι → Sym ℂ m}
     (hf : IsZeroMultiplicity f fun z ↦ (D : Multiset ℂ).count z)
@@ -229,9 +239,10 @@ theorem tendsto_of_tendstoLocallyUniformly {m : ℕ} {ι : Type*} {l : Filter ι
 
 end IsZeroMultiplicity
 
-/-- **Rouché's theorem for complex polynomials.** If `‖p w - q w‖ < ‖p w‖ + ‖q w‖` on the circle
-of radius `r` about `c`, then `p` and `q` have the same number of roots in the open disc
-`dist z c < r`, counted with multiplicity. For `r ≤ 0` both counts are zero. -/
+/-- *Rouché's theorem for complex polynomials.* If $`\|p w - q w\| < \|p w\| + \|q w\|` on the
+circle of radius {lean}`r` about {lean}`c`, then {lean}`p` and {lean}`q` have the same number of
+roots in the open disc $`\operatorname{dist}(z, c) < r`, counted with multiplicity. For $`r \le 0`
+both counts are zero. -/
 theorem _root_.Polynomial.countP_roots_dist_lt_eq_of_norm_sub_lt_add (p : Polynomial ℂ)
     {q : Polynomial ℂ} {c : ℂ} {r : ℝ}
     (hlt : ∀ w ∈ sphere c r, ‖p.eval w - q.eval w‖ < ‖p.eval w‖ + ‖q.eval w‖) :

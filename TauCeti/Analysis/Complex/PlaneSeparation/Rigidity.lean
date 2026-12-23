@@ -8,15 +8,18 @@ module
 public import TauCeti.Analysis.Complex.PlaneSeparation.Inside
 public import TauCeti.MeasureTheory.Measure.OpenPos
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # From almost-everywhere disk equality to a circular Jordan curve
 
-The inside `filledHull C \ C` of a planar Jordan curve is regular open: its closure is the
-filled hull, whose interior is the inside again. Consequently, if it agrees almost everywhere
-with an open disk, it is literally that disk, and its frontier, the original curve, is literally
-the corresponding circle. This upgrades measure-theoretic ball rigidity to point-set rigidity
-for Jordan curves, without imposing smoothness or even rectifiability on the curve.
+The inside $`\operatorname{filledHull}(C) \setminus C` of a planar Jordan curve is regular open: its
+closure is the filled hull, whose interior is the inside again. Consequently, if it agrees almost
+everywhere with an open disk, it is literally that disk, and its frontier, the original curve, is
+literally the corresponding circle. This upgrades measure-theoretic ball rigidity to point-set
+rigidity for Jordan curves, without imposing smoothness or even rectifiability on the curve.
 
 The results hold for any measure positive on nonempty open sets, in particular planar Lebesgue
 measure. No nullity assumption on the curve is needed. The converse is also included: a circular
@@ -24,10 +27,10 @@ trace has exactly the open disk as its inside, hence agrees with it almost every
 
 ## Main results
 
-* `TauCeti.IsJordanCurve.filledHull_sdiff_eq_ball_of_ae_eq`: a.e. disk equality of a Jordan
+* {forward}`TauCeti.IsJordanCurve.filledHull_sdiff_eq_ball_of_ae_eq`: a.e. disk equality of a Jordan
   inside implies literal disk equality.
-* `TauCeti.IsJordanCurve.filledHull_sdiff_ae_eq_ball_iff_eq_sphere`: a Jordan inside agrees a.e.
-  with a positive-radius disk exactly when its trace is the corresponding circle.
+* {forward}`TauCeti.IsJordanCurve.filledHull_sdiff_ae_eq_ball_iff_eq_sphere`: a Jordan inside agrees
+  a.e. with a positive-radius disk exactly when its trace is the corresponding circle.
 -/
 
 public section

@@ -12,30 +12,33 @@ import Mathlib.MeasureTheory.Function.UniformIntegrable
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.Topology.UniformSpace.UniformApproximation
 import TauCeti.Data.ENNReal.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise bounds for the Cauchy transform of supercritical data
 
-For compactly supported `Lᵖ` data with `p > 2`, the Cauchy integrand is integrable at every pole
-by `HasCompactSupport.integrable_sub_inv_smul_of_memLp`. On an output disc its norm is bounded
-by the input `Lᵖ` norm times the `L^q` norm of the reciprocal kernel truncated at the sum of
-the input and output radii, where `q` is conjugate to `p`. This norm is finite because `q < 2`.
-These bounds are useful for Cauchy integral equations with rough zeroth-order coefficients.
-The exponent hypotheses are expressed by a Hölder conjugate pair, allowing `p = ∞`, `q = 1`.
-For bounded data the transform is moreover continuous on the whole plane
-(`TauCeti.continuous_cauchyTransform_of_norm_le`), since moving the pole moves the reciprocal
-kernel continuously in `L¹` on the support disc. On supercritical data supported in discs the
-transform is subtractive (`TauCeti.cauchyTransform_sub_of_memLp`) and continuous
-(`TauCeti.continuous_cauchyTransform_of_memLp`): cutting off the large values of the data leaves
-bounded data, and changes the transform uniformly on each disc by at most the pointwise bound
-applied to the `Lᵖ` norm of the removed part.
+For compactly supported $`L^p` data with $`p > 2`, the Cauchy integrand is integrable at every pole
+by {forward}`HasCompactSupport.integrable_sub_inv_smul_of_memLp`. On an output disc its norm is
+bounded by the input $`L^p` norm times the $`L^q` norm of the reciprocal kernel truncated at the sum
+of the input and output radii, where $`q` is conjugate to $`p`. This norm is finite because
+$`q < 2`. These bounds are useful for Cauchy integral equations with rough zeroth-order
+coefficients. The exponent hypotheses are expressed by a Hölder conjugate pair, allowing
+$`p = \infty`, $`q = 1`. For bounded data the transform is moreover continuous on the whole plane
+({forward}`TauCeti.continuous_cauchyTransform_of_norm_le`), since moving the pole moves the
+reciprocal kernel continuously in $`L^1` on the support disc. On supercritical data supported in
+discs the transform is subtractive ({forward}`TauCeti.cauchyTransform_sub_of_memLp`) and continuous
+({forward}`TauCeti.continuous_cauchyTransform_of_memLp`): cutting off the large values of the data
+leaves bounded data, and changes the transform uniformly on each disc by at most the pointwise bound
+applied to the $`L^p` norm of the removed part.
 
-The normalization is `T f = π⁻¹ ∫ (w - z)⁻¹ • f z`, inverting
-`bar∂ = (∂ₛ + i ∂ₜ)/2`.
+The normalization is $`T(f) = \pi^{-1} \int (w - z)^{-1} \cdot f(z)`, inverting
+$`\bar{\partial} = (\partial_s + i \partial_t)/2`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem 2.3.5 (the Cauchy integral equation in the similarity principle).
 -/
 
@@ -62,8 +65,8 @@ theorem integrable_sub_inv_smul_of_memLp [p.HolderConjugate q] (hq : q < 2)
   have hi' := hi.congr (ae_of_all _ (truncatedCauchyKernel_smul_eq hs hw))
   simpa only [sub_sub_cancel] using hi'.comp_sub_left w
 
-/-- The planar Cauchy integrand of compactly supported `Lᵖ` data is integrable at each pole
-for every `p > 2`, including `p = ∞`. -/
+/-- The planar Cauchy integrand of compactly supported $`L^p` data is integrable at each pole
+for every $`p > 2`, including $`p = \infty`. -/
 theorem _root_.HasCompactSupport.integrable_sub_inv_smul_of_memLp
     (hc : HasCompactSupport f) {p : ℝ≥0∞} (hp : 2 < p)
     (hf : MemLp f p volume) (z : ℂ) :
@@ -76,7 +79,7 @@ theorem _root_.HasCompactSupport.integrable_sub_inv_smul_of_memLp
     hf ((subset_tsupport f).trans hR) z
 
 /-- The pointwise Cauchy-transform bound on a fixed output disc. Its explicit kernel factor
-is finite for `q < 2`; the constant is independent of the data and of the pole in that disc. -/
+is finite for $`q < 2`; the constant is independent of the data and of the pole in that disc. -/
 theorem enorm_cauchyTransform_le [p.HolderConjugate q] (hf : AEStronglyMeasurable f volume)
     (hs : support f ⊆ closedBall c r) (hw : w ∈ closedBall c R) :
     ‖cauchyTransform f w‖ₑ ≤ ENNReal.ofReal Real.pi⁻¹ *
@@ -137,9 +140,9 @@ theorem cauchyTransform_sub_cauchyTransform_eq_setIntegral [p.HolderConjugate q]
   rw [integral_sub (integrable_sub_inv_smul_of_memLp hq hf hs w')
     (integrable_sub_inv_smul_of_memLp hq hf hs w)]
 
-/-- **Continuity of the Cauchy transform of bounded data.** The Cauchy transform of an essentially
+/-- *Continuity of the Cauchy transform of bounded data.* The Cauchy transform of an essentially
 bounded measurable map supported in a closed disc is continuous on the whole plane: moving the
-pole moves the reciprocal kernel continuously in `L¹` on the disc. -/
+pole moves the reciprocal kernel continuously in $`L^1` on the disc. -/
 theorem continuous_cauchyTransform_of_norm_le (hf : AEStronglyMeasurable f volume)
     (hs : support f ⊆ closedBall c r) {M : ℝ} (hM : ∀ᵐ z, ‖f z‖ ≤ M) :
     Continuous (cauchyTransform f) := by
@@ -172,10 +175,10 @@ theorem continuous_cauchyTransform_of_norm_le (hf : AEStronglyMeasurable f volum
   simp only [mul_zero] at hlim
   exact squeeze_zero (fun _ ↦ norm_nonneg _) (fun w' ↦ hbound w w') hlim
 
-/-- **Continuity of the Cauchy transform of supercritical data.** The Cauchy transform of `Lᵖ`
-data supported in a closed disc, with `p` conjugate to some `q < 2`, so `p > 2`, is continuous on
-the whole plane. The data are bounded data plus a part of small `Lᵖ` norm, whose transform is
-uniformly small on every disc by `TauCeti.norm_cauchyTransform_le`. -/
+/-- *Continuity of the Cauchy transform of supercritical data.* The Cauchy transform of $`L^p` data
+supported in a closed disc, with {lean}`p` conjugate to some $`q < 2`, so $`p > 2`, is continuous on
+the whole plane. The data are bounded data plus a part of small $`L^p` norm, whose transform is
+uniformly small on every disc by {name}`TauCeti.norm_cauchyTransform_le`. -/
 theorem continuous_cauchyTransform_of_memLp [p.HolderConjugate q] (hq : q < 2)
     (hf : MemLp f p volume) (hs : support f ⊆ closedBall c r) :
     Continuous (cauchyTransform f) := by

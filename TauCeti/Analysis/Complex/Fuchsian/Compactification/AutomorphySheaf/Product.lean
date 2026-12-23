@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Complex.Fuchsian.Compactification.AutomorphySheaf.Basic
 
+set_option doc.verso true
+
 /-!
 # Multiplication of automorphy sheaves on the compactified quotient
 
@@ -29,7 +31,8 @@ variable {Γ : Subgroup PSL(2, ℝ)} [DiscreteTopology Γ] {Γ' : Subgroup SL(2,
 local notation "A" => automorphySheafOfModules hΓ
 local notation "E" => automorphySheafOfModulesSectionsEquiv hΓ
 
-/-- The bilinear multiplication pairing of weights `k` and `l` over an open set `U`. -/
+/-- The bilinear multiplication pairing of weights {lean}`k` and {lean}`l` over an open set
+{lean}`U`. -/
 def automorphySheafOfModulesMul (k l : ℤ) (U : Opens Γ.CompactifiedQuotient) :
     (A k).val.obj (op U) →ₗ[(holomorphicStructureSheaf 𝓘(ℂ) Γ.CompactifiedQuotient).obj.obj (op U)]
     (A l).val.obj (op U) →ₗ[(holomorphicStructureSheaf 𝓘(ℂ) Γ.CompactifiedQuotient).obj.obj (op U)]

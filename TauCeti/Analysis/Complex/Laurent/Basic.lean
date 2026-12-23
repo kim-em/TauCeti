@@ -7,29 +7,34 @@ module
 
 public import Mathlib.Analysis.Complex.CauchyIntegral
 import TauCeti.Topology.MetricSpace.EBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Circle Laurent coefficients
 
-The circle integral defining a Laurent coefficient is independent of its positive radius
-provided the function is continuous on the intervening closed annulus and complex
-differentiable outside a countable exceptional set in its open interior.
-This result does not assume that the function extends across the center: isolated essential
-singularities are allowed. When the function is instead continuous on the whole closed disc
-bounded by the circle and complex differentiable off a countable set in the open disc, its
-negative-degree coefficients vanish
-(`circleLaurentCoeff_eq_zero_of_differentiable_on_off_countable_of_neg`). When `f` is
-complex-differentiable on a circle with circle-integrable derivative, integrating around the
-circle also expresses the Laurent coefficients of `deriv f` in terms of those of `f`
-(`circleLaurentCoeff_deriv_of_differentiableAt`, `circleLaurentCoeff_deriv`).
-Iterating, the coefficient of degree `n - m` of the `m`-th derivative is the falling factorial
-`n (n - 1) ⋯ (n - m + 1)` times the coefficient of degree `n` (`circleLaurentCoeff_iteratedDeriv`).
+The circle integral defining a Laurent coefficient is independent of its positive radius provided
+the function is continuous on the intervening closed annulus and complex differentiable outside a
+countable exceptional set in its open interior. This result does not assume that the function
+extends across the center: isolated essential singularities are allowed. When the function is
+instead continuous on the whole closed disc bounded by the circle and complex differentiable off a
+countable set in the open disc, its negative-degree coefficients vanish
+({forward (full := TauCeti.circleLaurentCoeff_eq_zero_of_differentiable_on_off_countable_of_neg)}`circleLaurentCoeff_eq_zero_of_differentiable_on_off_countable_of_neg`).
+When $`f` is complex-differentiable on a circle with circle-integrable derivative, integrating
+around the circle also expresses the Laurent coefficients of $`\operatorname{deriv}(f)` in terms of
+those of $`f`
+({forward (full := TauCeti.circleLaurentCoeff_deriv_of_differentiableAt)}`circleLaurentCoeff_deriv_of_differentiableAt`,
+{forward (full := TauCeti.circleLaurentCoeff_deriv)}`circleLaurentCoeff_deriv`). Iterating, the
+coefficient of degree $`n - m` of the $`m`-th derivative is the falling factorial
+$`n (n - 1) \cdots (n - m + 1)` times the coefficient of degree $`n`
+({forward (full := TauCeti.circleLaurentCoeff_iteratedDeriv)}`circleLaurentCoeff_iteratedDeriv`).
 
 The construction uses Mathlib's Cauchy-Goursat theorem for annuli,
-`Complex.circleIntegral_eq_of_differentiable_on_annulus_off_countable`.
+{name}`Complex.circleIntegral_eq_of_differentiable_on_annulus_off_countable`.
 
 For the classical Cauchy and Laurent formulas, see John B. Conway,
-*Functions of One Complex Variable I*, Chapters IV (Complex Integration) and V (Singularities).
+_Functions of One Complex Variable I_, Chapters IV (Complex Integration) and V (Singularities).
 -/
 
 public section
@@ -41,10 +46,11 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- The coefficient of degree `n` extracted by a circle of radius `R` centered at `c`.
-For functions continuous on a closed annulus and complex differentiable outside a countable
-set in its interior, `circleLaurentCoeff_eq_of_differentiable_on_annulus_off_countable`
-makes this independent of the choice of circle within that annulus. -/
+/-- The coefficient of degree {lean}`n` extracted by a circle of radius {lean}`R` centered at
+{lean}`c`. For functions continuous on a closed annulus and complex differentiable outside a
+countable set in its interior,
+{forward}`circleLaurentCoeff_eq_of_differentiable_on_annulus_off_countable` makes this independent
+of the choice of circle within that annulus. -/
 noncomputable def circleLaurentCoeff (f : ℂ → E) (c : ℂ) (R : ℝ) (n : ℤ) : E :=
   (2 * π * I : ℂ)⁻¹ • ∮ z in C(c, R), (z - c) ^ (-n - 1) • f z
 
@@ -69,8 +75,8 @@ theorem circleLaurentCoeff_natCast (f : ℂ → E) (c : ℂ) (R : ℝ) (n : ℕ)
     show -(n : ℤ) - 1 = -((n + 1 : ℕ) : ℤ) by omega,
     zpow_neg, zpow_natCast, pow_succ, mul_inv, inv_pow]
 
-/-- On a closed disc on which `g` is complex differentiable, the nonnegative circle Laurent
-coefficients of `g` are its Taylor coefficients at the centre. -/
+/-- On a closed disc on which {lean}`g` is complex differentiable, the nonnegative circle Laurent
+coefficients of {lean}`g` are its Taylor coefficients at the centre. -/
 theorem _root_.DifferentiableOn.circleLaurentCoeff_natCast_eq_iteratedDeriv [CompleteSpace E]
     {g : ℂ → E} {c : ℂ} {R : ℝ} (hg : DifferentiableOn ℂ g (closedBall c R)) (hR : 0 < R)
     (n : ℕ) : circleLaurentCoeff g c R n = (n.factorial : ℂ)⁻¹ • iteratedDeriv n g c := by
@@ -100,8 +106,8 @@ theorem circleLaurentCoeff_congr {f g : ℂ → E} {c : ℂ} {R : ℝ} (hR : 0 �
     circleLaurentCoeff (fun z => a • f z) c R n = a • circleLaurentCoeff f c R n := by
   simp only [circleLaurentCoeff_def, smul_comm _ a, circleIntegral.integral_smul]
 
-/-- Multiplying a function by `(z - c) ^ m` shifts its coefficients by `m`: the coefficient of
-degree `n` of `(z - c) ^ m • f z` is the coefficient of degree `n - m` of `f`. -/
+/-- Multiplying a function by $`(z - c)^m` shifts its coefficients by {lean}`m`: the coefficient of
+degree {lean}`n` of $`(z - c)^m \cdot f z` is the coefficient of degree $`n - m` of {lean}`f`. -/
 theorem circleLaurentCoeff_sub_zpow_smul_apply (f : ℂ → E) (c : ℂ) (R : ℝ) (m n : ℤ) :
     circleLaurentCoeff (fun z => (z - c) ^ m • f z) c R n = circleLaurentCoeff f c R (n - m) := by
   rcases eq_or_ne R 0 with (rfl | hR)
@@ -177,9 +183,9 @@ theorem circleLaurentCoeff_eq_of_differentiable_on_annulus_off_countable
       ⟨ball_subset_closedBall hz.1.1, fun h => hz.1.2 (ball_subset_closedBall h)⟩
     exact ((differentiableAt_id.sub_const c).zpow (Or.inl (hn z hzA))).smul (hd z hz)
 
-/-- On an open concentric annulus `Metric.eball c R \ Metric.closedBall c r`, any two interior
-radii `ρ₁, ρ₂ ∈ (r, R)` yield identical `circleLaurentCoeff` values when `f` is continuous on the
-open annulus and complex-differentiable outside a countable subset. -/
+/-- On an open concentric annulus {lean}`Metric.eball c R \ Metric.closedBall c r`, any two interior
+radii $`\rho_1, \rho_2 \in (r, R)` yield identical {name}`circleLaurentCoeff` values when {lean}`f`
+is continuous on the open annulus and complex-differentiable outside a countable subset. -/
 theorem circleLaurentCoeff_eq_of_differentiable_on_open_annulus_off_countable
     {f : ℂ → E} {c : ℂ} {r ρ₁ ρ₂ : ℝ} {R : ℝ≥0∞} {s : Set ℂ}
     (hr : 0 ≤ r) (hr₁ : r < ρ₁) (hr₂ : r < ρ₂)
@@ -207,8 +213,8 @@ theorem circleLaurentCoeff_eq_of_differentiable_on_open_annulus_off_countable
 /-- The negative-degree Laurent coefficients vanish on a circle bounding a closed disc on which the
 function is continuous and complex differentiable away from a countable exceptional set in the open
 disc. This is Mathlib's Cauchy-Goursat theorem for discs,
-`Complex.circleIntegral_eq_zero_of_differentiable_on_off_countable`, applied to
-`(z - c) ^ (-n - 1) • f z`. -/
+{name}`Complex.circleIntegral_eq_zero_of_differentiable_on_off_countable`, applied to
+$`(z - c)^{-n - 1} \cdot f z`. -/
 theorem circleLaurentCoeff_eq_zero_of_differentiable_on_off_countable_of_neg
     {f : ℂ → E} {c : ℂ} {R : ℝ} {s : Set ℂ} (hR : 0 ≤ R) (hs : s.Countable)
     (hc : ContinuousOn f (closedBall c R)) (hd : ∀ z ∈ ball c R \ s, DifferentiableAt ℂ f z)
@@ -242,9 +248,9 @@ variable [CompleteSpace E]
       inv_smul_smul₀ (by simp [Real.pi_ne_zero])]
   · rw [circleIntegral.integral_sub_zpow_of_ne (by omega), zero_smul, smul_zero]
 
-/-- If `f` is complex-differentiable at every point of `Metric.sphere c R` (`0 < R`) and `deriv f`
-is circle-integrable on `C(c, R)`, then the `n`-th circle Laurent coefficient of `deriv f` equals
-`(n + 1) • circleLaurentCoeff f c R (n + 1)`. -/
+/-- If {lean}`f` is complex-differentiable at every point of {lean}`Metric.sphere c R` ($`0 < R`)
+and {lean}`deriv f` is circle-integrable on $`C(c, R)`, then the {lean}`n`-th circle Laurent
+coefficient of {lean}`deriv f` equals {lean}`(n + 1) • circleLaurentCoeff f c R (n + 1)`. -/
 theorem circleLaurentCoeff_deriv_of_differentiableAt {f : ℂ → E} {c : ℂ} {R : ℝ}
     (hR : 0 < R) (hd : ∀ z ∈ sphere c R, DifferentiableAt ℂ f z)
     (hderiv : CircleIntegrable (deriv f) c R) (n : ℤ) :
@@ -282,9 +288,10 @@ theorem circleLaurentCoeff_deriv_of_differentiableAt {f : ℂ → E} {c : ℂ} {
   rw [hpull, neg_smul, neg_add_eq_zero] at hzero
   rw [circleLaurentCoeff_def, circleLaurentCoeff_def, ← hzero, smul_comm]
 
-/-- For `f` complex-differentiable on an open concentric annulus
-`Metric.eball c R \ Metric.closedBall c r` and any interior circle radius `ρ ∈ (r, R)`, the `n`-th
-circle Laurent coefficient of `deriv f` equals `(n + 1) • circleLaurentCoeff f c ρ (n + 1)`. -/
+/-- For {lean}`f` complex-differentiable on an open concentric annulus
+{lean}`Metric.eball c R \ Metric.closedBall c r` and any interior circle radius $`\rho \in (r, R)`,
+the {lean}`n`-th circle Laurent coefficient of {lean}`deriv f` equals
+{lean}`(n + 1) • circleLaurentCoeff f c ρ (n + 1)`. -/
 theorem circleLaurentCoeff_deriv {f : ℂ → E} {c : ℂ} {r ρ : ℝ} {R : ℝ≥0∞}
     (hf : DifferentiableOn ℂ f (eball c R \ closedBall c r))
     (hr : 0 ≤ r) (hrρ : r < ρ) (hρR : ENNReal.ofReal ρ < R) (n : ℤ) :
@@ -298,9 +305,10 @@ theorem circleLaurentCoeff_deriv {f : ℂ → E} {c : ℂ} {r ρ : ℝ} {R : ℝ
     (fun z hz => (hf z (hsphere hz)).differentiableAt (hopen.mem_nhds (hsphere hz)))
     ((hdf.continuousOn.mono hsphere).circleIntegrable hρ_pos.le) n
 
-/-- For `f` complex-differentiable on an open set `U` containing the circle `|z - c| = ρ`
-(`0 < ρ`), the coefficient of degree `n - m` of the `m`-th derivative of `f` is the falling
-factorial `n (n - 1) ⋯ (n - m + 1)` times the coefficient of degree `n` of `f`. -/
+/-- For {lean}`f` complex-differentiable on an open set {lean}`U` containing the circle
+$`|z - c| = \rho` ($`0 < \rho`), the coefficient of degree $`n - m` of the {lean}`m`-th derivative
+of {lean}`f` is the falling factorial $`n (n - 1) \cdots (n - m + 1)` times the coefficient of
+degree {lean}`n` of {lean}`f`. -/
 theorem circleLaurentCoeff_iteratedDeriv {f : ℂ → E} {c : ℂ} {ρ : ℝ} {U : Set ℂ}
     (hU : IsOpen U) (hf : DifferentiableOn ℂ f U) (hρ : 0 < ρ) (hsph : sphere c ρ ⊆ U) (m : ℕ)
     (n : ℤ) :

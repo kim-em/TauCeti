@@ -13,28 +13,32 @@ import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.NumberTheory.Harmonic.Bounds
 import TauCeti.Analysis.Complex.Polynomial.Fejer
 import TauCeti.Analysis.SpecificLimits.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Fejér's disc-algebra power series diverging at `1`
+# Fejér's disc-algebra power series diverging at $`1`
 
-Superposing disjointly shifted Fejér polynomials (`TauCeti.fejerPoly`) with geometric weights
-`(1 / 2) ^ k` and rapidly growing degrees `m_k = 2 ^ ((k + 1) * 2 ^ k)` produces a function `P`
-in the disc algebra (continuous on `closedBall 0 1`, holomorphic on `ball 0 1`) whose Taylor
-coefficients `c : ℕ → ℝ` satisfy `|c n| ≤ 1` and `c n → 0`, while the partial sums
-`∑ n ∈ range N, c n` at `w = 1` are unbounded above
-(`TauCeti.exists_continuousOn_closedBall_hasSum_unbounded_sum_range`).
+Superposing disjointly shifted Fejér polynomials ({name}`TauCeti.fejerPoly`) with geometric weights
+$`(1 / 2)^k` and rapidly growing degrees $`m_k = 2^{(k + 1) \cdot 2^k}` produces a function $`P` in
+the disc algebra (continuous on $`\operatorname{closedBall}(0, 1)`, holomorphic on
+$`\operatorname{ball}(0, 1)`) whose Taylor coefficients $`c : \mathbb{N} \to \mathbb{R}` satisfy
+$`|c n| \le 1` and $`c n \to 0`, while the partial sums $`\sum_{n \in \operatorname{range}(N)} c(n)`
+at $`w = 1` are unbounded above
+({forward}`TauCeti.exists_continuousOn_closedBall_hasSum_unbounded_sum_range`).
 
 ## Main declarations
 
-* `TauCeti.exists_continuousOn_closedBall_hasSum_unbounded_sum_range`: Fejér's disc-algebra power
-  series with real coefficients tending to `0` and unbounded partial sums at `1`.
+* {forward}`TauCeti.exists_continuousOn_closedBall_hasSum_unbounded_sum_range`: Fejér's disc-algebra
+  power series with real coefficients tending to $`0` and unbounded partial sums at $`1`.
 
 ## References
 
-* L. Fejér, *Sur les singularités de la série de Fourier des fonctions continues*, Ann. Sci.
+* L. Fejér, _Sur les singularités de la série de Fourier des fonctions continues_, Ann. Sci.
   École Norm. Sup. (3) 28 (1911), 63–104.
-* Y. Katznelson, *An Introduction to Harmonic Analysis*, 3rd ed., Ch. II, §2.
-* A. Zygmund, *Trigonometric Series*, 3rd ed., Vol. I, Ch. VIII, §1.
+* Y. Katznelson, _An Introduction to Harmonic Analysis_, 3rd ed., Ch. II, §2.
+* A. Zygmund, _Trigonometric Series_, 3rd ed., Vol. I, Ch. VIII, §1.
 -/
 
 public section
@@ -44,12 +48,14 @@ open scoped Topology Real
 
 namespace TauCeti
 
-/-- Rapidly growing degree schedule `2 ^ ((k + 1) * 2 ^ k)` chosen so that
-`(2⁻¹) ^ k * harmonic (fejerDeg k) ≥ (k + 1) * log 2 → ∞`. -/
+/-- Rapidly growing degree schedule $`2^{(k + 1) \cdot 2^k}` chosen so that
+$`(2^{-1})^k \cdot \operatorname{harmonic}(\operatorname{fejerDeg}(k)) \ge (k + 1) \log 2 \to \infty`.
+-/
 private def fejerDeg (k : ℕ) : ℕ :=
   2 ^ ((k + 1) * 2 ^ k)
 
-/-- Starting index of the `k`-th disjoint Fejér block of length `2 * fejerDeg k + 1`. -/
+/-- Starting index of the $`k`-th disjoint Fejér block of length
+$`2 \cdot \operatorname{fejerDeg}(k) + 1`. -/
 private def fejerStart : ℕ → ℕ
   | 0 => 0
   | k + 1 => fejerStart k + (2 * fejerDeg k + 1)
@@ -59,8 +65,8 @@ private theorem fejerStart_strictMono : StrictMono fejerStart :=
     simp only [fejerStart]
     omega
 
-/-- Block index `k` of `n` in Fejér's superposed series: the unique `k` with
-`fejerStart k ≤ n < fejerStart (k + 1)`. -/
+/-- Block index $`k` of {lean}`n` in Fejér's superposed series: the unique $`k` with
+$`\operatorname{fejerStart}(k) \le n < \operatorname{fejerStart}(k + 1)`. -/
 private def fejerBlock (n : ℕ) : ℕ :=
   Nat.findGreatest (fun k ↦ fejerStart k ≤ n) n
 
@@ -77,9 +83,10 @@ private theorem tendsto_fejerBlock_atTop : Tendsto fejerBlock atTop atTop :=
   tendsto_atTop.mpr fun K ↦ eventually_atTop.mpr
     ⟨fejerStart K, fun _ hn ↦ Nat.le_findGreatest ((fejerStart_strictMono.id_le K).trans hn) hn⟩
 
-/-- The `n`-th Taylor coefficient of Fejér's superposed series: on the unique block
-`[fejerStart k, fejerStart (k + 1))` containing `n`, it equals
-`(2⁻¹) ^ k * fejerPolyCoeff (fejerDeg k) (n - fejerStart k)`. -/
+/-- The {lean}`n`-th Taylor coefficient of Fejér's superposed series: on the unique block
+$`[\operatorname{fejerStart}(k), \operatorname{fejerStart}(k + 1))` containing {lean}`n`, it equals
+$`(2^{-1})^k \cdot \operatorname{fejerPolyCoeff}(\operatorname{fejerDeg}(k), n - \operatorname{fejerStart}(k))`.
+-/
 private noncomputable def fejerSeriesCoeff (n : ℕ) : ℝ :=
   (2 : ℝ)⁻¹ ^ fejerBlock n *
     fejerPolyCoeff (fejerDeg (fejerBlock n)) (n - fejerStart (fejerBlock n))
@@ -190,11 +197,12 @@ private theorem hasSum_fejerSeriesCoeff_mul_pow {w : ℂ} (hw : ‖w‖ < 1)
     exact hsumm_f.hasSum.tendsto_sum_nat
   exact (tendsto_nhds_unique hlim1 hlim2) ▸ hsumm.hasSum
 
-/-- **Fejér's disc-algebra counterexample (1911).** There exist real coefficients `c : ℕ → ℝ`
-bounded by `1` and tending to `0`, and a function `P : ℂ → ℂ` continuous on the closed unit disc
-and holomorphic on the open unit disc, such that `∑' n, (c n : ℂ) * w ^ n = P w` for `‖w‖ < 1`,
-yet the partial sums `∑ n ∈ range N, c n` at `w = 1` are unbounded above (and hence fail to
-converge). -/
+/-- *Fejér's disc-algebra counterexample (1911).* There exist real coefficients
+$`c : \mathbb{N} \to \mathbb{R}` bounded by $`1` and tending to $`0`, and a function
+$`P : \mathbb{C} \to \mathbb{C}` continuous on the closed unit disc and holomorphic on the open unit
+disc, such that {forward_lean}`∑' n, ((c : ℕ → ℝ) n : ℂ) * (w : ℂ) ^ n = (P : ℂ → ℂ) w` for
+$`\|w\| < 1`, yet the partial sums $`\sum_{n \in \operatorname{range}(N)} c(n)` at $`w = 1` are
+unbounded above (and hence fail to converge). -/
 theorem exists_continuousOn_closedBall_hasSum_unbounded_sum_range :
     ∃ (c : ℕ → ℝ) (P : ℂ → ℂ),
       (∀ n, |c n| ≤ 1) ∧

@@ -8,14 +8,17 @@ module
 public import TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Boundary
 public import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Side lengths in the Schwarz--Christoffel formula
 
 The bounded side between two consecutive prevertices has length equal to the integral of the
-absolute value of the Schwarz--Christoffel integrand over the interval between them.  This file
-packages that integral as `TauCeti.schwarzChristoffelSideIntegral` and identifies it with the
-distance between the corresponding vertices.
+absolute value of the Schwarz--Christoffel integrand over the interval between them. This file
+packages that integral as {forward}`TauCeti.schwarzChristoffelSideIntegral` and identifies it with
+the distance between the corresponding vertices.
 
 This is the real equation in the Schwarz--Christoffel parameter problem: after the turning
 exponents have fixed the directions of the sides, the prevertices must be chosen so that these
@@ -25,16 +28,16 @@ those two factors reduces integrability to Euler's beta integral.
 
 ## Main results
 
-* `TauCeti.intervalIntegrable_schwarzChristoffelDensity` -- the density is integrable between
-  consecutive prevertices.
-* `TauCeti.schwarzChristoffelSideIntegral_pos` -- every such side integral is positive.
-* `TauCeti.dist_schwarzChristoffelVertex_succ_eq_sideIntegral` -- the integral is the geometric
-  length of the corresponding polygon side.
+* {forward}`TauCeti.intervalIntegrable_schwarzChristoffelDensity` -- the density is integrable
+  between consecutive prevertices.
+* {forward}`TauCeti.schwarzChristoffelSideIntegral_pos` -- every such side integral is positive.
+* {forward}`TauCeti.dist_schwarzChristoffelVertex_succ_eq_sideIntegral` -- the integral is the
+  geometric length of the corresponding polygon side.
 
 ## References
 
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
 -/
 
 public section
@@ -47,8 +50,8 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- The oriented candidate side-length integral between consecutive prevertices `a i` and
-`a (i + 1)`.  For strictly ordered prevertices and integrable endpoint singularities it is
+/-- The oriented candidate side-length integral between consecutive prevertices $`a(i)` and
+$`a(i + 1)`.  For strictly ordered prevertices and integrable endpoint singularities it is
 positive and equals the geometric side length, as proved below. -/
 noncomputable def schwarzChristoffelSideIntegral (a e : Fin (n + 1) → ℝ) (i : Fin n) : ℝ :=
   ∫ x in a i.castSucc..a i.succ, schwarzChristoffelDensity a e x
@@ -61,7 +64,7 @@ theorem schwarzChristoffelSideIntegral_def (a e : Fin (n + 1) → ℝ) (i : Fin 
 
 /-- The Schwarz--Christoffel density is interval integrable between two distinct endpoints when
 there is no nonzero-exponent prevertex in the open interval and the total exponent at each
-endpoint is greater than `-1`. -/
+endpoint is greater than $`-1`. -/
 theorem intervalIntegrable_schwarzChristoffelDensity {ι : Type*} [Fintype ι]
     (a e : ι → ℝ) {p q : ℝ} (hpq : p < q)
     (ha : ∀ k, e k ≠ 0 → a k ∉ Ioo p q)
@@ -115,7 +118,7 @@ theorem intervalIntegrable_schwarzChristoffelDensity {ι : Type*} [Fintype ι]
   · simp [hkp, hkq]
 
 /-- For strictly ordered prevertices, the density is integrable between consecutive prevertices
-when the two endpoint exponents are greater than `-1`. -/
+when the two endpoint exponents are greater than $`-1`. -/
 theorem intervalIntegrable_schwarzChristoffelDensity_succ (a e : Fin (n + 1) → ℝ)
     (ha : StrictMono a) (i : Fin n) (hleft : -1 < e i.castSucc)
     (hright : -1 < e i.succ) :

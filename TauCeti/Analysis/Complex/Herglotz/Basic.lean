@@ -11,14 +11,17 @@ public import TauCeti.MeasureTheory.Group.Circle
 import Mathlib.Analysis.Complex.OpenMapping
 import Mathlib.Analysis.Normed.Module.Connected
 import TauCeti.MeasureTheory.Measure.Prokhorov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Herglotz representation of holomorphic functions with nonnegative real part
 
-A function `F` holomorphic on the unit disc with `0 ≤ re F` is the **Herglotz transform** of a
-finite positive measure `μ` on the unit circle, up to an imaginary constant:
+A function $`F` holomorphic on the unit disc with $`0 \le re F` is the *Herglotz transform* of a
+finite positive measure $`\mu` on the unit circle, up to an imaginary constant:
 
-`F w = ∫ (z + w) / (z - w) dμ(z) + (im F(0)) i`,
+$`F(w) = \int \frac{z + w}{z - w} \, d\mu(z) + \operatorname{im}(F(0))\, i`,
 
 and conversely every such transform is holomorphic on the disc with nonnegative real part.
 The representation is the basic structure theorem for holomorphic functions of positive real
@@ -28,28 +31,29 @@ complete Bernstein functions.
 
 ## Main results
 
-* `DiffContOnCl.circleAverage_herglotzRieszKernel_smul_re_add`: the Herglotz formula on a disc,
-  recovering a holomorphic function from the boundary values of its real part.
-* `MeasureTheory.Measure.herglotzTransform`: the Herglotz transform of a measure on the circle.
-* `MeasureTheory.Measure.hasDerivAt_herglotzTransform`: the derivative of the transform of a finite
-  measure at a point of the disc.
-* `MeasureTheory.Measure.differentiableOn_herglotzTransform` and
-  `MeasureTheory.Measure.re_herglotzTransform_nonneg`: the transform of a finite measure is
+* {forward}`DiffContOnCl.circleAverage_herglotzRieszKernel_smul_re_add`: the Herglotz formula on a
+  disc, recovering a holomorphic function from the boundary values of its real part.
+* {forward}`MeasureTheory.Measure.herglotzTransform`: the Herglotz transform of a measure on the
+  circle.
+* {forward}`MeasureTheory.Measure.hasDerivAt_herglotzTransform`: the derivative of the transform of
+  a finite measure at a point of the disc.
+* {forward}`MeasureTheory.Measure.differentiableOn_herglotzTransform` and
+  {forward}`MeasureTheory.Measure.re_herglotzTransform_nonneg`: the transform of a finite measure is
   holomorphic on the disc with nonnegative real part.
-* `TauCeti.continuous_herglotzTransform_finiteMeasure`: evaluation of the transform at a point
-  off the unit circle is continuous for weak convergence of finite measures.
-* `TauCeti.exists_isFiniteMeasure_eq_herglotzTransform_add`: **the Herglotz representation
-  theorem**.
-* `TauCeti.differentiableOn_and_re_nonneg_iff_exists_eq_herglotzTransform_add`: the resulting
-  characterization of holomorphic functions on the disc with nonnegative real part.
+* {forward}`TauCeti.continuous_herglotzTransform_finiteMeasure`: evaluation of the transform at a
+  point off the unit circle is continuous for weak convergence of finite measures.
+* {forward}`TauCeti.exists_isFiniteMeasure_eq_herglotzTransform_add`: *the Herglotz representation
+  theorem*.
+* {forward}`TauCeti.differentiableOn_and_re_nonneg_iff_exists_eq_herglotzTransform_add`: the
+  resulting characterization of holomorphic functions on the disc with nonnegative real part.
 
 ## References
 
-* G. Herglotz, *Über Potenzreihen mit positivem, reellem Teil im Einheitskreis*, Ber. Verh.
-  Sächs. Akad. Wiss. Leipzig **63** (1911), 501–511.
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., Chapter 11 (positive harmonic functions and
+* G. Herglotz, _Über Potenzreihen mit positivem, reellem Teil im Einheitskreis_, Ber. Verh.
+  Sächs. Akad. Wiss. Leipzig *63* (1911), 501–511.
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., Chapter 11 (positive harmonic functions and
   the Herglotz representation).
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*, 2nd ed.,
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_, 2nd ed.,
   Chapter 6 (the Nevanlinna–Pick representation, via the Herglotz theorem).
 -/
 
@@ -64,7 +68,7 @@ namespace TauCeti
 
 variable {f : ℂ → ℂ} {c w : ℂ} {R : ℝ}
 
-/-- The centre-zero case of `DiffContOnCl.circleAverage_herglotzRieszKernel_smul_re_add`;
+/-- The centre-zero case of {forward}`DiffContOnCl.circleAverage_herglotzRieszKernel_smul_re_add`;
 the general case is obtained by translation. -/
 private lemma circleAverage_herglotzRieszKernel_smul_re_add_of_center_zero
     (hf : DiffContOnCl ℂ f (ball 0 R)) (hw : w ∈ ball 0 R) :
@@ -121,10 +125,10 @@ private lemma circleAverage_herglotzRieszKernel_smul_re_add_of_center_zero
   simp only [Pi.sub_apply] at e₁ e₀
   linear_combination e₁ - e₀ + hG₀ + re_add_im (f 0)
 
-/-- **The Herglotz formula** on a disc: a function holomorphic on a disc and continuous up to its
+/-- *The Herglotz formula* on a disc: a function holomorphic on a disc and continuous up to its
 boundary is the Herglotz–Riesz integral of its boundary real part, plus the imaginary constant
-`(f c).im * I`. Unlike the Poisson formula, which recovers `f` from all of its boundary values,
-this recovers `f` from the boundary values of its real part alone. -/
+{lean}`(f c).im * I`. Unlike the Poisson formula, which recovers {lean}`f` from all of its boundary
+values, this recovers {lean}`f` from the boundary values of its real part alone. -/
 theorem _root_.DiffContOnCl.circleAverage_herglotzRieszKernel_smul_re_add
     (hf : DiffContOnCl ℂ f (ball c R)) (hw : w ∈ ball c R) :
     circleAverage (fun ζ ↦ herglotzRieszKernel c w ζ • ((f ζ).re : ℂ)) c R + (f c).im * I =
@@ -148,9 +152,9 @@ theorem _root_.MeasureTheory.Measure.herglotzTransform_def (μ : Measure Circle)
     μ.herglotzTransform w = ∫ z : Circle, ((z : ℂ) + w) / ((z : ℂ) - w) ∂μ := by
   rw [Measure.herglotzTransform]
 
-/-- The value at zero of the Herglotz transform is `μ.real univ`. For a finite measure this is
-its total mass; for an infinite measure both sides are `0`, since `μ.real univ = 0` and the
-Bochner integral of the non-integrable constant `1` is `0` by convention. -/
+/-- The value at zero of the Herglotz transform is {lean}`μ.real univ`. For a finite measure this is
+its total mass; for an infinite measure both sides are $`0`, since {lean}`μ.real univ = 0` and the
+Bochner integral of the non-integrable constant $`1` is $`0` by convention. -/
 @[simp]
 theorem _root_.MeasureTheory.Measure.herglotzTransform_zero (μ : Measure Circle) :
     μ.herglotzTransform 0 = ((μ.real univ : ℝ) : ℂ) := by
@@ -165,8 +169,8 @@ private lemma coe_sub_ne_zero (hw : w ∉ sphere (0 : ℂ) 1) (z : Circle) : (z 
   rintro rfl
   simp at hw
 
-/-- Off the unit circle, the Herglotz–Riesz kernel `(z + w) / (z - w)` is continuous in the
-circle variable `z`. -/
+/-- Off the unit circle, the Herglotz–Riesz kernel $`(z + w) / (z - w)` is continuous in the
+circle variable $`z`. -/
 lemma continuous_herglotzRieszKernel_circle (hw : w ∉ sphere (0 : ℂ) 1) :
     Continuous fun z : Circle ↦ ((z : ℂ) + w) / ((z : ℂ) - w) :=
   (continuous_subtypeVal.add continuous_const).div (continuous_subtypeVal.sub continuous_const)
@@ -181,8 +185,8 @@ theorem continuous_herglotzTransform_finiteMeasure (hw : w ∉ sphere (0 : ℂ) 
       (FiniteMeasure.tendsto_iff_forall_integral_rclike_tendsto ℂ).1 tendsto_id
         (.mkOfCompact ⟨_, continuous_herglotzRieszKernel_circle hw⟩)
 
-/-- The derivative of the Herglotz transform of a finite measure at a point `w₀` of the unit disc
-is `∫ 2 z / (z - w₀) ^ 2 dμ(z)`. -/
+/-- The derivative of the Herglotz transform of a finite measure at a point {lean}`w₀` of the unit
+disc is $`\int \frac{2 z}{(z - w_0)^2} \, d\mu(z)`. -/
 theorem _root_.MeasureTheory.Measure.hasDerivAt_herglotzTransform
     (μ : Measure Circle) [IsFiniteMeasure μ] {w₀ : ℂ} (hw₀ : w₀ ∈ ball (0 : ℂ) 1) :
     HasDerivAt μ.herglotzTransform (∫ z : Circle, 2 * (z : ℂ) / ((z : ℂ) - w₀) ^ 2 ∂μ) w₀ := by
@@ -225,8 +229,8 @@ theorem _root_.MeasureTheory.Measure.hasDerivAt_herglotzTransform
     gcongr
     exact hdist w hw z
 
-/-- The Herglotz transform `w ↦ ∫ (z + w) / (z - w) dμ(z)` of a finite measure on the unit
-circle is holomorphic on the unit disc. -/
+/-- The Herglotz transform $`w \mapsto \int \frac{z + w}{z - w} \, d\mu(z)` of a finite measure on
+the unit circle is holomorphic on the unit disc. -/
 theorem _root_.MeasureTheory.Measure.differentiableOn_herglotzTransform
     (μ : Measure Circle) [IsFiniteMeasure μ] :
     DifferentiableOn ℂ μ.herglotzTransform (ball 0 1) := fun _ hw ↦
@@ -250,7 +254,7 @@ theorem _root_.MeasureTheory.Measure.re_herglotzTransform_nonneg
 
 /-! ### The Herglotz representation -/
 
-/-- On the unit disc the Herglotz transform does not take the value `-1`. -/
+/-- On the unit disc the Herglotz transform does not take the value $`-1`. -/
 theorem _root_.MeasureTheory.Measure.herglotzTransform_add_one_ne_zero
     (μ : Measure Circle) {z : ℂ}
     (hz : z ∈ ball 0 1) : μ.herglotzTransform z + 1 ≠ 0 := fun h ↦ by
@@ -258,9 +262,9 @@ theorem _root_.MeasureTheory.Measure.herglotzTransform_add_one_ne_zero
   rw [add_re, one_re, zero_re] at h1
   linarith [μ.re_herglotzTransform_nonneg hz]
 
-/-- The dilations `w ↦ F (r * w)`, `0 ≤ r < 1`, of a holomorphic function on the unit disc with
-nonnegative real part are Herglotz transforms: the representing measure has density
-`(F (r * z)).re` with respect to normalized arc length on the circle. -/
+/-- The dilations {lean}`fun w : ℂ ↦ F (r * w)`, $`0 \le r < 1`, of a holomorphic function on the
+unit disc with nonnegative real part are Herglotz transforms: the representing measure has density
+{lean}`fun z : ℂ ↦ (F (r * z)).re` with respect to normalized arc length on the circle. -/
 private lemma exists_isFiniteMeasure_comp_mul_eq_integral_add_div_sub
     {F : ℂ → ℂ} (hF : DifferentiableOn ℂ F (ball 0 1))
     (hre : ∀ w ∈ ball (0 : ℂ) 1, 0 ≤ (F w).re) {r : ℝ} (hr₀ : 0 ≤ r) (hr₁ : r < 1) :
@@ -289,9 +293,9 @@ private lemma exists_isFiniteMeasure_comp_mul_eq_integral_add_div_sub
   ext ζ
   simp [herglotzRieszKernel_def, Complex.real_smul, mul_comm]
 
-/-- **The Herglotz representation theorem.** A function holomorphic on the unit disc with
-nonnegative real part is the Herglotz transform `∫ (z + w) / (z - w) dμ(z)` of a finite positive
-measure `μ` on the unit circle, plus the imaginary constant `(F 0).im * I`. -/
+/-- *The Herglotz representation theorem.* A function holomorphic on the unit disc with nonnegative
+real part is the Herglotz transform $`\int \frac{z + w}{z - w} \, d\mu(z)` of a finite positive
+measure $`\mu` on the unit circle, plus the imaginary constant {lean}`(F 0).im * I`. -/
 theorem exists_isFiniteMeasure_eq_herglotzTransform_add
     {F : ℂ → ℂ} (hF : DifferentiableOn ℂ F (ball 0 1))
     (hre : ∀ w ∈ ball (0 : ℂ) 1, 0 ≤ (F w).re) :
@@ -338,7 +342,7 @@ theorem exists_isFiniteMeasure_eq_herglotzTransform_add
     exact ((hF.continuousOn.continuousAt (isOpen_ball.mem_nhds hw)).tendsto.comp h).mono_left hU
   exact tendsto_nhds_unique hFlim ((hconv.add_const _).congr fun n ↦ (hrep n w hw).symm)
 
-/-- **The Herglotz representation theorem**, as a characterization: a function on the unit disc
+/-- *The Herglotz representation theorem*, as a characterization: a function on the unit disc
 is holomorphic with nonnegative real part if and only if it is the Herglotz transform of a finite
 positive measure on the unit circle plus an imaginary constant. -/
 theorem differentiableOn_and_re_nonneg_iff_exists_eq_herglotzTransform_add {F : ℂ → ℂ} :

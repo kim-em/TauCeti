@@ -8,17 +8,19 @@ module
 public import TauCeti.Analysis.Complex.HolomorphicFunctions.Lp.Estimates
 public import Mathlib.Analysis.Complex.LocallyUniformLimit
 
+set_option doc.verso true
+
 /-!
 # Locally uniform holomorphic limits of L² Cauchy sequences
 
-Sequences Cauchy in `L²(μ)` with holomorphic representatives are uniformly Cauchy on compact
+Sequences Cauchy in $`L^2(\mu)` with holomorphic representatives are uniformly Cauchy on compact
 subsets of their domain and converge locally uniformly to a holomorphic function, whenever
-Lebesgue measure on each compact subset of the domain is at most a finite multiple of `μ`. The
+Lebesgue measure on each compact subset of the domain is at most a finite multiple of $`\mu`. The
 values may lie in any complete complex normed space; the domain may have infinite measure.
 
 ## References
 
-* J. B. Conway, *Functions of One Complex Variable II*, Chapter I.
+* J. B. Conway, _Functions of One Complex Variable II_, Chapter I.
 -/
 
 public noncomputable section
@@ -32,9 +34,9 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F
 
 variable {μ : Measure ℂ}
 
-/-- If Lebesgue measure on each compact subset of `U` is at most a finite multiple of `μ`, a
-sequence of holomorphic representatives Cauchy in `L²(μ)` is uniformly Cauchy on every compact
-subset of its holomorphic domain. -/
+/-- If Lebesgue measure on each compact subset of {lean}`U` is at most a finite multiple of
+{lean}`μ`, a sequence of holomorphic representatives Cauchy in $`L^2(\mu)` is uniformly Cauchy on
+every compact subset of its holomorphic domain. -/
 theorem uniformCauchySeqOn_of_cauchySeq
     (hμ : ∀ K, IsCompact K → K ⊆ U → ∃ c ≠ ∞, volume.restrict K ≤ c • μ)
     {u : ℕ → Lp F 2 μ} {f : ℕ → ℂ → F} (hf : ∀ n, DifferentiableOn ℂ (f n) U)
@@ -53,9 +55,9 @@ theorem uniformCauchySeqOn_of_cauchySeq
     _ < (C + 1) * (ε / (C + 1)) := mul_lt_mul_of_pos_left (hN m hm n hn) (by positivity)
     _ = ε := mul_div_cancel₀ ε (by positivity)
 
-/-- If Lebesgue measure on each compact subset of `U` is at most a finite multiple of `μ`, a
-sequence of holomorphic representatives that is Cauchy in `L²(μ)` converges locally uniformly to a
-holomorphic function. No finite measure assumption is needed. -/
+/-- If Lebesgue measure on each compact subset of {lean}`U` is at most a finite multiple of
+{lean}`μ`, a sequence of holomorphic representatives that is Cauchy in $`L^2(\mu)` converges locally
+uniformly to a holomorphic function. No finite measure assumption is needed. -/
 theorem exists_tendstoLocallyUniformlyOn_of_cauchySeq
     (hμ : ∀ K, IsCompact K → K ⊆ U → ∃ c ≠ ∞, volume.restrict K ≤ c • μ)
     {u : ℕ → Lp F 2 μ} {f : ℕ → ℂ → F} (hf : ∀ n, DifferentiableOn ℂ (f n) U)

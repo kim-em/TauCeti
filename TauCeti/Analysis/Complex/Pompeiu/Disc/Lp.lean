@@ -11,17 +11,20 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
 
+set_option doc.verso true
+
 /-!
 # Sharp global integrability for the disc indicator Cauchy integral
 
-For a nonzero disc the actual normalized Cauchy integral belongs to finite positive `Lp`
-exactly when `p>2`; its actual holomorphic Wirtinger derivative belongs exactly when `p>1`.
-The borderline divergence comes from the exact reciprocal and reciprocal square tails.
+For a nonzero disc the actual normalized Cauchy integral belongs to finite positive
+{name (full := MeasureTheory.Lp)}`Lp` exactly when $`p>2`; its actual holomorphic Wirtinger
+derivative belongs exactly when $`p>1`. The borderline divergence comes from the exact reciprocal
+and reciprocal square tails.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix B.2. The explicit disc calculation gives
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix B.2. The explicit disc calculation gives
   the sharp endpoint examples for this Cauchy–Beurling framework.
 -/
 
@@ -32,7 +35,7 @@ open scoped Real ENNReal Topology ComplexConjugate
 
 namespace TauCeti
 
-/-- On a nondegenerate disc the actual Cauchy integral is globally `Lp` exactly above exponent
+/-- On a nondegenerate disc the actual Cauchy integral is globally {name}`Lp` exactly above exponent
 two. Exponent zero and infinity are deliberately excluded from this finite positive assertion. -/
 theorem memLp_pi_inv_mul_integral_sub_inv_ball_iff {r : ℝ} (hr : 0 < r) (c : ℂ)
     {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp_top : p ≠ ∞) :
@@ -75,7 +78,7 @@ theorem memLp_pi_inv_mul_integral_sub_inv_ball_iff {r : ℝ} (hr : 0 < r) (c : �
     (pow_ne_zero 2 (Complex.ofReal_ne_zero.mpr hr.ne')) hr 1 hp0 hp_top
 
 /-- The actual holomorphic Wirtinger derivative has the sharp finite positive integrability
-range `p>1`, independently of any separately constructed Beurling realization. -/
+range $`p>1`, independently of any separately constructed Beurling realization. -/
 theorem memLp_wirtingerDeriv_pi_inv_mul_integral_sub_inv_ball_iff {r : ℝ} (hr : 0 < r) (c : ℂ)
     {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp_top : p ≠ ∞) :
     MemLp (fun w => wirtingerDeriv
@@ -116,7 +119,7 @@ theorem memLp_top_wirtingerDeriv_pi_inv_mul_integral_sub_inv_ball {r : ℝ} (hr 
     nlinarith
   · simp [indicator_of_notMem hw]
 
-/-- A radius-zero disc gives the zero Cauchy integral, hence belongs to every `Lp`, including
+/-- A radius-zero disc gives the zero Cauchy integral, hence belongs to every {name}`Lp`, including
 exponents zero and infinity. -/
 theorem _root_.Complex.memLp_pi_inv_mul_integral_sub_inv_ball_radius_zero (c : ℂ) (p : ℝ≥0∞) :
     MemLp (fun w => (π : ℂ)⁻¹ * ∫ z in ball c 0, (w-z)⁻¹) p volume := by
@@ -134,8 +137,8 @@ theorem _root_.Complex.memLp_wirtingerDeriv_pi_inv_mul_integral_sub_inv_ball_rad
   rw [heq]
   exact MemLp.zero
 
-/-- No native `L¹` output can agree with the actual holomorphic derivative of a nonzero disc
-potential. Thus an `L¹` extension agreeing on this indicator input is impossible. -/
+/-- No native $`L^1` output can agree with the actual holomorphic derivative of a nonzero disc
+potential. Thus an $`L^1` extension agreeing on this indicator input is impossible. -/
 theorem not_exists_L1_ae_eq_wirtingerDeriv_pi_inv_mul_integral_sub_inv_ball
     {r : ℝ} (hr : 0 < r) (c : ℂ) :
     ¬ ∃ g : Lp ℂ 1 volume, (g : ℂ → ℂ) =ᵐ[volume] (fun w => wirtingerDeriv

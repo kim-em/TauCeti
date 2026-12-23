@@ -31,7 +31,7 @@ under conjugation. The main theorem proves that this explicit extension is holom
 the source of $`e`; its packaged form also records agreement with the original branch and the
 induced reflection symmetry. If the original branch is injective up to the source arc and maps the
 positive side of that arc to the positive side of the target arc, the extension is injective, so its
-derivative vanishes nowhere on `e.source`, the points of the source arc included.
+derivative vanishes nowhere on the source of $`e`, the points of the source arc included.
 
 This is the Schwarz reflection principle across an analytic arc. It follows the standard reduction
 of reflection across an analytic arc to reflection across the real axis; see Ahlfors, *Complex

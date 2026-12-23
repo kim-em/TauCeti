@@ -8,50 +8,56 @@ module
 public import TauCeti.Analysis.Analytic.OfScalars
 public import TauCeti.Analysis.Complex.PowerSeries.Moments
 import TauCeti.Analysis.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hayman's saddle-point quantities
 
-For a function `G` on the complex plane, Hayman's saddle-point quantities on the positive axis are
-`a(r) = r G′(r)/G(r)` (`TauCeti.haymanA`, the real part of that quotient) and `b(r) = r a′(r)`
-(`TauCeti.haymanB`); `TauCeti.leftNhdsRadius ρ` is the filter of real `r → ρ⁻` for a radius
-`ρ ∈ (0, ∞]`, equal to `atTop` for `ρ = ∞` (`TauCeti.leftNhdsRadius_top`) and to `𝓝[<] R` at a
-positive finite radius `R` (`TauCeti.leftNhdsRadius_ofReal`, `TauCeti.leftNhdsRadius_coe`); the
-intervals `R < r < ρ` with `0 ≤ R < ρ` form a basis of it (`TauCeti.hasBasis_leftNhdsRadius`).
+For a function $`G` on the complex plane, Hayman's saddle-point quantities on the positive axis are
+$`a(r) = r G'(r)/G(r)` ({forward}`TauCeti.haymanA`, the real part of that quotient) and
+$`b(r) = r a'(r)` ({forward}`TauCeti.haymanB`); {forward_lean}`TauCeti.leftNhdsRadius ρ` is the
+filter of real $`r \to \rho^-` for a radius $`\rho \in (0, \infty]`, equal to {name}`Filter.atTop`
+for $`\rho = \infty` ({forward}`TauCeti.leftNhdsRadius_top`) and to $`\mathcal{N}[<] R` at a
+positive finite radius $`R` ({forward}`TauCeti.leftNhdsRadius_ofReal`,
+{forward}`TauCeti.leftNhdsRadius_coe`); the intervals $`R < r < \rho` with $`0 \le R < \rho` form a
+basis of it ({forward}`TauCeti.hasBasis_leftNhdsRadius`).
 
-When `G z = ∑ aₙ zⁿ` on the disc of radius `ρ` with real `aₙ`, `G` is real at the real
-points `r` of the disc, with `r G′(r) = ∑ n aₙ rⁿ` by termwise differentiation
-(`TauCeti.ofReal_mul_deriv_eq_tsum` in `TauCeti.Analysis.Analytic.OfScalars`). For `aₙ ≥ 0`,
-`r ≥ 0` and `G(r) ≠ 0`,
-`a(r)` is the mean of the Boltzmann law `n ↦ aₙ rⁿ / G(r)` (`TauCeti.haymanA_eq_tsum_div`).
-If `aₙ ≥ 0` and two coefficients are nonzero,
-`a` is strictly increasing on `(0, ρ)` (`TauCeti.haymanA_strictMonoOn`): for `r < s`, the
-difference `(∑ n aₙ sⁿ)(∑ aₘ rᵐ) - (∑ n aₙ rⁿ)(∑ aₘ sᵐ)` is a double series whose symmetrization
-`½ ∑ aₙ aₘ (n - m)(sⁿ rᵐ - rⁿ sᵐ)` has nonnegative terms, positive at the two nonzero
-coefficients (`TauCeti.tsum_natCast_mul_mul_pow_mul_tsum_lt`). For `aₙ ≥ 0`, the saddle-point
-bound is `aₙ ≤ G(r)/rⁿ` at every `r > 0` where the series converges
-(`TauCeti.le_div_pow_of_hasSum` in `TauCeti.Analysis.Complex.PowerSeries.Moments`).
+When $`G(z) = \sum a_n z^n` on the disc of radius $`\rho` with real $`a_n`, $`G` is real at the real
+points $`r` of the disc, with $`r G'(r) = \sum n a_n r^n` by termwise differentiation
+({name}`TauCeti.ofReal_mul_deriv_eq_tsum` in {module}`TauCeti.Analysis.Analytic.OfScalars`). For
+$`a_n \ge 0`, $`r \ge 0` and $`G(r) \ne 0`, $`a(r)` is the mean of the Boltzmann law
+$`n \mapsto a_n r^n / G(r)` ({forward}`TauCeti.haymanA_eq_tsum_div`). If $`a_n \ge 0` and two
+coefficients are nonzero, $`a` is strictly increasing on $`(0, \rho)`
+({forward}`TauCeti.haymanA_strictMonoOn`): for $`r < s`, the difference
+$`(\sum n a_n s^n)(\sum a_m r^m) - (\sum n a_n r^n)(\sum a_m s^m)` is a double series whose
+symmetrization $`\frac{1}{2} \sum a_n a_m (n - m)(s^n r^m - r^n s^m)` has nonnegative terms,
+positive at the two nonzero coefficients ({name}`TauCeti.tsum_natCast_mul_mul_pow_mul_tsum_lt`). For
+$`a_n \ge 0`, the saddle-point bound is $`a_n \le G(r)/r^n` at every $`r > 0` where the series
+converges ({name}`TauCeti.le_div_pow_of_hasSum` in
+{module}`TauCeti.Analysis.Complex.PowerSeries.Moments`).
 
 ## Main definitions
 
-* `TauCeti.leftNhdsRadius`: the filter of `r → ρ⁻`.
-* `TauCeti.haymanA`: Hayman's `a(r) = Re (r G′(r)/G(r))`.
-* `TauCeti.haymanB`: Hayman's `b(r) = r a′(r)`.
+* {forward}`TauCeti.leftNhdsRadius`: the filter of $`r \to \rho^-`.
+* {forward}`TauCeti.haymanA`: Hayman's $`a(r) = \operatorname{Re} (r G'(r)/G(r))`.
+* {forward}`TauCeti.haymanB`: Hayman's $`b(r) = r a'(r)`.
 
 ## Main results
 
-* `TauCeti.hasBasis_leftNhdsRadius`, `TauCeti.mem_leftNhdsRadius_iff`: basis and membership for the
-  filter `r → ρ⁻`.
-* `TauCeti.haymanA_eq_tsum_div`: `a(r) = (∑ n aₙ rⁿ)/G(r)` for a power series with real
-  coefficients.
-* `TauCeti.haymanA_strictMonoOn`: `a` is strictly increasing on `(0, ρ)` for `aₙ ≥ 0`
-  with at least two nonzero coefficients.
+* {forward}`TauCeti.hasBasis_leftNhdsRadius`, {forward}`TauCeti.mem_leftNhdsRadius_iff`: basis and
+  membership for the filter $`r \to \rho^-`.
+* {forward}`TauCeti.haymanA_eq_tsum_div`: $`a(r) = (\sum n a_n r^n)/G(r)` for a power series with
+  real coefficients.
+* {forward}`TauCeti.haymanA_strictMonoOn`: $`a` is strictly increasing on $`(0, \rho)` for
+  $`a_n \ge 0` with at least two nonzero coefficients.
 
 ## References
 
-* P. Flajolet and R. Sedgewick, *Analytic Combinatorics*, Cambridge University Press, 2009,
+* P. Flajolet and R. Sedgewick, _Analytic Combinatorics_, Cambridge University Press, 2009,
   Chapter VIII: (47)–(48), p. 564; Note VIII.4, p. 550.
-* R. Wong, *Asymptotic Approximations of Integrals*, Academic Press, 1989, Chapter II, § 7.
+* R. Wong, _Asymptotic Approximations of Integrals_, Academic Press, 1989, Chapter II, § 7.
 -/
 
 public section
@@ -63,30 +69,30 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- The filter of real `r` tending to `ρ` from below, for `ρ ∈ (0, ∞]`; it is `atTop` when
-`ρ = ∞` (`TauCeti.leftNhdsRadius_top`). -/
+/-- The filter of real $`r` tending to {lean}`ρ` from below, for $`\rho \in (0, \infty]`; it is
+{name}`atTop` when $`\rho = \infty` ({forward}`TauCeti.leftNhdsRadius_top`). -/
 def leftNhdsRadius (ρ : ℝ≥0∞) : Filter ℝ :=
   comap ENNReal.ofReal (𝓝[<] ρ)
 
-/-- Hayman's `a(r) = r G′(r)/G(r)` on the positive axis (its real part). -/
+/-- Hayman's $`a(r) = r G'(r)/G(r)` on the positive axis (its real part). -/
 def haymanA (G : ℂ → ℂ) (r : ℝ) : ℝ :=
   ((r : ℂ) * deriv G r / G r).re
 
-/-- Hayman's `b(r) = r a′(r)`. -/
+/-- Hayman's $`b(r) = r a'(r)`. -/
 def haymanB (G : ℂ → ℂ) (r : ℝ) : ℝ :=
   r * deriv (haymanA G) r
 
-/-- Defining equation of `TauCeti.leftNhdsRadius`. -/
+/-- Defining equation of {name}`TauCeti.leftNhdsRadius`. -/
 theorem leftNhdsRadius_def (ρ : ℝ≥0∞) :
     leftNhdsRadius ρ = comap ENNReal.ofReal (𝓝[<] ρ) := (rfl)
 
-/-- Defining equation of `TauCeti.haymanA`. -/
+/-- Defining equation of {name}`TauCeti.haymanA`. -/
 theorem haymanA_def (G : ℂ → ℂ) (r : ℝ) : haymanA G r = ((r : ℂ) * deriv G r / G r).re := (rfl)
 
-/-- Defining equation of `TauCeti.haymanB`. -/
+/-- Defining equation of {name}`TauCeti.haymanB`. -/
 theorem haymanB_def (G : ℂ → ℂ) (r : ℝ) : haymanB G r = r * deriv (haymanA G) r := (rfl)
 
-/-- For `ρ = ∞`, `r → ρ⁻` is `r → ∞`. -/
+/-- For $`\rho = \infty`, $`r \to \rho^-` is $`r \to \infty`. -/
 @[simp] theorem leftNhdsRadius_top : leftNhdsRadius ⊤ = atTop := by
   refine le_antisymm (fun t ht ↦ ?_) (tendsto_iff_comap.1 (tendsto_nhdsWithin_iff.2
     ⟨ENNReal.tendsto_ofReal_atTop, .of_forall fun _ ↦ ENNReal.ofReal_lt_top⟩))
@@ -109,16 +115,19 @@ theorem haymanB_def (G : ℂ → ℂ) (r : ℝ) : haymanB G r = r * deriv (hayma
       (ENNReal.ofReal_lt_ofReal_iff hR).1 hx.2⟩
   · exact eventually_mem_nhdsWithin.mono fun _ hx ↦ (ENNReal.ofReal_lt_ofReal_iff hR).2 hx
 
-/-- At a positive finite radius `R : ℝ≥0` the filter is the ordinary left neighbourhood. -/
+/-- At a positive finite radius $`R : \mathbb{R}\ge0` the filter is the ordinary left neighbourhood.
+-/
 @[simp] theorem leftNhdsRadius_coe {R : ℝ≥0} (hR : 0 < R) :
     leftNhdsRadius R = 𝓝[<] (R : ℝ) := by
   rw [← ENNReal.ofReal_coe_nnreal, leftNhdsRadius_ofReal (NNReal.coe_pos.2 hR)]
 
-/-- For `ρ = 1`, `r → ρ⁻` is the left neighbourhood of `1`. -/
+/-- For $`\rho = 1`, $`r \to \rho^-` is the left neighbourhood of $`1`. -/
 @[simp] theorem leftNhdsRadius_one : leftNhdsRadius 1 = 𝓝[<] 1 := by
   simpa using leftNhdsRadius_coe one_pos
 
-/-- At radius `0` there is no real `r` with `0 ≤ r < 0` to approach from, so the filter is `⊥`. -/
+/-- At radius $`0` there is no real $`r` with $`0 \le r < 0` to approach from, so the filter is
+{lean}`(⊥ : Filter ℝ)`.
+-/
 @[simp] theorem leftNhdsRadius_zero : leftNhdsRadius 0 = ⊥ := by
   simp [leftNhdsRadius]
 
@@ -129,7 +138,8 @@ instance leftNhdsRadius_neBot {ρ : ℝ≥0∞} [NeZero ρ] : (leftNhdsRadius ρ
   rw [← ENNReal.ofReal_toReal ht, leftNhdsRadius_ofReal (ENNReal.toReal_pos NeZero.out ht)]
   infer_instance
 
-/-- For `ρ ≠ 0`, the sets `{r | R < r < ρ}` with `0 ≤ R < ρ` form a basis of `r → ρ⁻`. -/
+/-- For $`\rho \ne 0`, the sets $`\{r \mid R < r < \rho\}` with $`0 \le R < \rho` form a basis of
+$`r \to \rho^-`. -/
 theorem hasBasis_leftNhdsRadius {ρ : ℝ≥0∞} (hρ : ρ ≠ 0) :
     (leftNhdsRadius ρ).HasBasis (fun R : ℝ ↦ 0 ≤ R ∧ ENNReal.ofReal R < ρ)
       fun R ↦ {r | R < r ∧ ENNReal.ofReal r < ρ} := by
@@ -141,16 +151,16 @@ theorem hasBasis_leftNhdsRadius {ρ : ℝ≥0∞} (hρ : ρ ≠ 0) :
   exact hx'.symm.trans_lt
     ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg ENNReal.toReal_nonneg).2 hr.1)
 
-/-- Membership in the filter `r → ρ⁻`, for `ρ ≠ 0`: a set belongs to it exactly when it contains
-all real `r` with `R < r < ρ`, for some real `0 ≤ R < ρ`. -/
+/-- Membership in the filter $`r \to \rho^-`, for $`\rho \ne 0`: a set belongs to it exactly when it
+contains all real $`r` with $`R < r < \rho`, for some real $`0 \le R < \rho`. -/
 theorem mem_leftNhdsRadius_iff {ρ : ℝ≥0∞} (hρ : ρ ≠ 0) {t : Set ℝ} :
     t ∈ leftNhdsRadius ρ ↔ ∃ R : ℝ, 0 ≤ R ∧ ENNReal.ofReal R < ρ ∧
       ∀ r, R < r → ENNReal.ofReal r < ρ → r ∈ t := by
   simp only [(hasBasis_leftNhdsRadius hρ).mem_iff, Set.subset_def, Set.mem_ofPred_eq,
     and_imp, and_assoc]
 
-/-- Eventually, as `r → ρ⁻`, the real argument is positive and inside the disc of radius `ρ`. At
-`ρ = 0` the filter is trivial and the statement is vacuous. -/
+/-- Eventually, as $`r \to \rho^-`, the real argument is positive and inside the disc of radius
+{lean}`ρ`. At $`\rho = 0` the filter is trivial and the statement is vacuous. -/
 theorem eventually_pos_and_ofReal_lt_leftNhdsRadius (ρ : ℝ≥0∞) :
     ∀ᶠ r in leftNhdsRadius ρ, 0 < r ∧ ENNReal.ofReal r < ρ := by
   rcases eq_or_ne ρ 0 with rfl | hρ
@@ -160,9 +170,9 @@ theorem eventually_pos_and_ofReal_lt_leftNhdsRadius (ρ : ℝ≥0∞) :
 
 variable {a : ℕ → ℝ} {ρ : ℝ≥0∞} {G : ℂ → ℂ}
 
-/-- For a power series with real coefficients, `a(r) = (∑ n aₙ rⁿ)/G(r)` at every real `r` in the
-disc of radius `ρ`; for `aₙ ≥ 0`, `r ≥ 0` and `G(r) ≠ 0` this is the mean of the Boltzmann law
-`n ↦ aₙ rⁿ/G(r)`. -/
+/-- For a power series with real coefficients, $`a(r) = (\sum n a_n r^n)/G(r)` at every real
+{lean}`r` in the disc of radius {lean}`ρ`; for $`a_n \ge 0`, $`r \ge 0` and $`G(r) \ne 0` this is
+the mean of the Boltzmann law $`n \mapsto a_n r^n/G(r)`. -/
 theorem haymanA_eq_tsum_div
     (hG : ∀ z ∈ eball (0 : ℂ) ρ, HasSum (fun n ↦ (a n : ℂ) * z ^ n) (G z)) {r : ℝ}
     (hz : (r : ℂ) ∈ eball (0 : ℂ) ρ) :
@@ -170,9 +180,10 @@ theorem haymanA_eq_tsum_div
   rw [haymanA, ofReal_mul_deriv_eq_tsum hG hz, ← (hG r hz).ofReal_re_eq_of_mul_pow,
     ← Complex.ofReal_div, Complex.ofReal_re, Complex.ofReal_re]
 
-/-- **Hayman's `a(r)` is strictly increasing** on `(0, ρ)` for coefficients `aₙ ≥ 0`, at least two
-of them nonzero (Flajolet–Sedgewick, Note VIII.4). So the saddle-point equation `a(r) = x` has at
-most one root in `(0, ρ)`, and the roots, when they exist, increase with `x`. -/
+/-- *Hayman's $`a(r)` is strictly increasing* on $`(0, \rho)` for coefficients $`a_n \ge 0`, at
+least two of them nonzero (Flajolet–Sedgewick, Note VIII.4). So the saddle-point equation
+$`a(r) = x` has at most one root in $`(0, \rho)`, and the roots, when they exist, increase with
+$`x`. -/
 theorem haymanA_strictMonoOn {a : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n)
     (hmono : ∃ m n, m ≠ n ∧ a m ≠ 0 ∧ a n ≠ 0) {ρ : ℝ≥0∞} {G : ℂ → ℂ}
     (hG : ∀ z ∈ Metric.eball (0 : ℂ) ρ, HasSum (fun n ↦ (a n : ℂ) * z ^ n) (G z)) :

@@ -14,45 +14,49 @@ import Mathlib.Analysis.Calculus.Deriv.ZPow
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import TauCeti.Analysis.Complex.Conformal.PreSchwarzian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwarzian derivative
 
-The **Schwarzian derivative** of a holomorphic function `f` is
-`S(f) = f''' / f' - (3 / 2) * (f'' / f') ^ 2`.  In terms of the pre-Schwarzian derivative
-`P(f) = f'' / f'` it is `S(f) = P(f)' - P(f) ^ 2 / 2`.  Unlike the pre-Schwarzian, which is
-invariant only under postcomposition with affine maps, the Schwarzian is invariant under
-postcomposition with every Möbius transformation `w ↦ (a * w + b) / (c * w + d)` with
-`a * d - b * c ≠ 0`.  Consequently the Schwarzian of a local inverse of a holomorphic covering
-does not depend on the chosen branch whenever two branches differ by a Möbius map, which is how it
-enters the differential equations satisfied by inverses of universal coverings of punctured
+The *Schwarzian derivative* of a holomorphic function $`f` is
+$`S(f) = f''' / f' - (3 / 2) \cdot (f'' / f')^2`. In terms of the pre-Schwarzian derivative
+$`P(f) = f'' / f'` it is $`S(f) = P(f)' - P(f)^2 / 2`. Unlike the pre-Schwarzian, which is invariant
+only under postcomposition with affine maps, the Schwarzian is invariant under postcomposition with
+every Möbius transformation $`w \mapsto (a \cdot w + b) / (c \cdot w + d)` with
+$`a \cdot d - b \cdot c \ne 0`. Consequently the Schwarzian of a local inverse of a holomorphic
+covering does not depend on the chosen branch whenever two branches differ by a Möbius map, which is
+how it enters the differential equations satisfied by inverses of universal coverings of punctured
 spheres.
 
-The definition `TauCeti.schwarzian` is totalized: at a critical point of `f`, Lean's division
-by zero makes it zero.  The analytic identities below therefore carry nonvanishing hypotheses on
-the relevant first derivatives where they are needed.
+The definition {forward}`TauCeti.schwarzian` is totalized: at a critical point of $`f`, Lean's
+division by zero makes it zero. The analytic identities below therefore carry nonvanishing
+hypotheses on the relevant first derivatives where they are needed.
 
 ## Main results
 
-* `TauCeti.schwarzian_eq_div_sub_sq` -- the classical formula
-  `S(f) = f''' / f' - (3 / 2) * (f'' / f') ^ 2`, valid everywhere for the totalized definition.
-* `TauCeti.schwarzian_eq_deriv_logDeriv_deriv_sub` -- the Schwarzian in terms of the
-  pre-Schwarzian derivative `logDeriv (deriv f)`.
-* `TauCeti.schwarzian_eq_of_sq_eq_deriv` -- the Schwarzian through a square root `s` of `f'`,
-  `S(f) = 2 * s'' / s - 4 * (s' / s) ^ 2`.
-* `TauCeti.schwarzian_comp` -- the chain rule
-  `S(f ∘ g) = (S(f) ∘ g) * (g') ^ 2 + S(g)`.
-* `TauCeti.schwarzian_const_mul_add`, `TauCeti.schwarzian_fun_inv` and
-  `TauCeti.schwarzian_moebius` -- invariance under postcomposition with affine maps, inversion and
-  Möbius maps.
-* `TauCeti.schwarzian_affine`, `TauCeti.schwarzian_zpow`, `TauCeti.schwarzian_pow` and
-  `TauCeti.schwarzian_inv` -- the Schwarzians of affine maps and of integer powers; in
-  particular `S(x ↦ x ^ 2) = -3 / (2 * x ^ 2)` and `S(x ↦ 1 / x) = 0`.
+* {forward}`TauCeti.schwarzian_eq_div_sub_sq` -- the classical formula
+  $`S(f) = f''' / f' - (3 / 2) \cdot (f'' / f')^2`, valid everywhere for the totalized definition.
+* {forward}`TauCeti.schwarzian_eq_deriv_logDeriv_deriv_sub` -- the Schwarzian in terms of the
+  pre-Schwarzian derivative $`\operatorname{logDeriv}(\operatorname{deriv}(f))`.
+* {forward}`TauCeti.schwarzian_eq_of_sq_eq_deriv` -- the Schwarzian through a square root $`s` of
+  $`f'`, $`S(f) = 2 \cdot s'' / s - 4 \cdot (s' / s)^2`.
+* {forward}`TauCeti.schwarzian_comp` -- the chain rule
+  $`S(f \circ g) = (S(f) \circ g) \cdot (g')^2 + S(g)`.
+* {forward}`TauCeti.schwarzian_const_mul_add`, {forward}`TauCeti.schwarzian_fun_inv` and
+  {forward}`TauCeti.schwarzian_moebius` -- invariance under postcomposition with affine maps,
+  inversion and Möbius maps.
+* {forward}`TauCeti.schwarzian_affine`, {forward}`TauCeti.schwarzian_zpow`,
+  {forward}`TauCeti.schwarzian_pow` and {forward}`TauCeti.schwarzian_inv` -- the Schwarzians of
+  affine maps and of integer powers; in particular $`S(x \mapsto x^2) = -3 / (2 \cdot x^2)` and
+  $`S(x \mapsto 1 / x) = 0`.
 
 ## References
 
-* O. Lehto, *Univalent Functions and Teichmüller Spaces*, Chapter II, Section 1.
-* F. Calegari, V. Dimitrov and Y. Tang, *The unbounded denominators conjecture*,
+* O. Lehto, _Univalent Functions and Teichmüller Spaces_, Chapter II, Section 1.
+* F. Calegari, V. Dimitrov and Y. Tang, _The unbounded denominators conjecture_,
   J. Amer. Math. Soc. 38 (2025), Remark 5.1.10.
 -/
 
@@ -64,13 +68,13 @@ open Filter Topology
 
 variable {f g : ℂ → ℂ} {x : ℂ}
 
-/-- The **Schwarzian derivative** `S(f) = f''' / f' - (3 / 2) * (f'' / f') ^ 2`, written over the
-common denominator `2 * f' ^ 2`.  It is totalized: at a point where `f' = 0` it is zero, and it
+/-- The *Schwarzian derivative* $`S(f) = f''' / f' - (3 / 2) \cdot (f'' / f')^2`, written over the
+common denominator $`2 \cdot f'^2`.  It is totalized: at a point where $`f' = 0` it is zero, and it
 carries no geometric meaning there. -/
 noncomputable def schwarzian (f : ℂ → ℂ) (x : ℂ) : ℂ :=
   (2 * iteratedDeriv 3 f x * deriv f x - 3 * iteratedDeriv 2 f x ^ 2) / (2 * deriv f x ^ 2)
 
-/-- The defining formula of `TauCeti.schwarzian`. -/
+/-- The defining formula of {name}`TauCeti.schwarzian`. -/
 theorem schwarzian_def (f : ℂ → ℂ) (x : ℂ) :
     schwarzian f x =
       (2 * iteratedDeriv 3 f x * deriv f x - 3 * iteratedDeriv 2 f x ^ 2) /
@@ -78,7 +82,7 @@ theorem schwarzian_def (f : ℂ → ℂ) (x : ℂ) :
   (rfl)
 
 /-- The classical form of the Schwarzian derivative,
-`S(f) = f''' / f' - (3 / 2) * (f'' / f') ^ 2`.  Both sides vanish at a critical point, so the
+$`S(f) = f''' / f' - (3 / 2) \cdot (f'' / f')^2`.  Both sides vanish at a critical point, so the
 identity holds everywhere. -/
 theorem schwarzian_eq_div_sub_sq (f : ℂ → ℂ) (x : ℂ) :
     schwarzian f x =
@@ -92,13 +96,14 @@ theorem schwarzian_eq_div_sub_sq (f : ℂ → ℂ) (x : ℂ) :
 theorem schwarzian_of_deriv_eq_zero (h : deriv f x = 0) : schwarzian f x = 0 := by
   simp [schwarzian_def, h]
 
-/-- The Schwarzian derivative at `x` depends only on the germ of the function at `x`. -/
+/-- The Schwarzian derivative at {lean}`x` depends only on the germ of the function at {lean}`x`. -/
 theorem _root_.Filter.EventuallyEq.schwarzian_eq (h : f =ᶠ[𝓝 x] g) :
     schwarzian f x = schwarzian g x := by
   simp only [schwarzian_def, h.deriv_eq, h.iteratedDeriv_eq]
 
-/-- **The Schwarzian derivative through the pre-Schwarzian derivative.**  For `f` holomorphic at
-`x` with `f' x ≠ 0`, `S(f) = P(f)' - P(f) ^ 2 / 2`, where `P(f) = logDeriv (deriv f)`. -/
+/-- *The Schwarzian derivative through the pre-Schwarzian derivative.* For {lean}`f` holomorphic at
+{lean}`x` with $`f' x \ne 0`, $`S(f) = P(f)' - P(f)^2 / 2`, where
+$`P(f) = \operatorname{logDeriv}(\operatorname{deriv}(f))`. -/
 theorem schwarzian_eq_deriv_logDeriv_deriv_sub (hf : AnalyticAt ℂ f x) (hfx : deriv f x ≠ 0) :
     schwarzian f x = deriv (logDeriv (deriv f)) x - logDeriv (deriv f) x ^ 2 / 2 := by
   have hP : logDeriv (deriv f) = deriv (deriv f) / deriv f :=
@@ -108,17 +113,18 @@ theorem schwarzian_eq_deriv_logDeriv_deriv_sub (hf : AnalyticAt ℂ f x) (hfx : 
   field_simp
   ring
 
-/-- The Schwarzian derivative at `x` depends only on the germ of `f'` at `x`: if `f' = g` near
-`x`, then `S(f)(x) = (2 * g'' * g - 3 * g' ^ 2) / (2 * g ^ 2)` at `x`. -/
+/-- The Schwarzian derivative at {lean}`x` depends only on the germ of $`f'` at {lean}`x`: if
+$`f' = g` near {lean}`x`, then $`S(f)(x) = (2 \cdot g'' \cdot g - 3 \cdot g'^2) / (2 \cdot g^2)` at
+{lean}`x`. -/
 theorem schwarzian_eq_of_deriv_eventuallyEq {g : ℂ → ℂ} (h : deriv f =ᶠ[𝓝 x] g) :
     schwarzian f x =
       (2 * deriv (deriv g) x * g x - 3 * deriv g x ^ 2) / (2 * g x ^ 2) := by
   rw [schwarzian_def, iteratedDeriv_succ, iteratedDeriv_succ, iteratedDeriv_one, h.eq_of_nhds,
     h.deriv_eq, h.deriv.deriv_eq]
 
-/-- **The Schwarzian derivative through a square root of the derivative.** If `s` is holomorphic
-near `x` and `s ^ 2 = f'` near `x`, then `S(f) = 2 * s'' / s - 4 * (s' / s) ^ 2` at `x`. If
-`s x = 0`, both sides vanish by totalization. -/
+/-- *The Schwarzian derivative through a square root of the derivative.* If {lean}`s` is holomorphic
+near {lean}`x` and $`s^2 = f'` near {lean}`x`, then $`S(f) = 2 \cdot s'' / s - 4 \cdot (s' / s)^2`
+at {lean}`x`. If {lean}`s x = 0`, both sides vanish by totalization. -/
 theorem schwarzian_eq_of_sq_eq_deriv {s : ℂ → ℂ}
     (hs : ∀ᶠ y in 𝓝 x, AnalyticAt ℂ s y ∧ s y ^ 2 = deriv f y) :
     schwarzian f x = 2 * deriv (deriv s) x / s x - 4 * (deriv s x / s x) ^ 2 := by
@@ -161,9 +167,10 @@ theorem _root_.AnalyticOnNhd.schwarzian {s : Set ℂ} (hf : AnalyticOnNhd ℂ f 
     (hs : ∀ x ∈ s, deriv f x ≠ 0) : AnalyticOnNhd ℂ (TauCeti.schwarzian f) s :=
   fun x hx => (hf x hx).schwarzian (hs x hx)
 
-/-- **The chain rule for the Schwarzian derivative.**  If `g` is holomorphic at `x` and `f` is
-holomorphic at `g x` with `f' (g x) ≠ 0`, then `S(f ∘ g) = (S(f) ∘ g) * (g') ^ 2 + S(g)` at
-`x`.  No hypothesis on `g' x` is needed: if it vanishes, both sides vanish. -/
+/-- *The chain rule for the Schwarzian derivative.* If {lean}`g` is holomorphic at {lean}`x` and
+{lean}`f` is holomorphic at {lean}`g x` with $`f'(g(x)) \neq 0`, then
+$`S(f \circ g) = (S(f) \circ g) \cdot (g')^2 + S(g)` at {lean}`x`. No hypothesis on $`g'(x)` is
+needed: if it vanishes, both sides vanish. -/
 theorem schwarzian_comp (hf : AnalyticAt ℂ f (g x)) (hg : AnalyticAt ℂ g x)
     (hfn : deriv f (g x) ≠ 0) :
     schwarzian (f ∘ g) x = schwarzian f (g x) * deriv g x ^ 2 + schwarzian g x := by
@@ -202,8 +209,8 @@ theorem schwarzian_comp (hf : AnalyticAt ℂ f (g x)) (hg : AnalyticAt ℂ g x)
     schwarzian_eq_deriv_logDeriv_deriv_sub hg hgn, hg2]
   ring
 
-/-- **Invariance of the Schwarzian derivative under affine postcomposition.**  For `a ≠ 0`,
-`S(a * f + b) = S(f)`; no regularity of `f` is needed. -/
+/-- *Invariance of the Schwarzian derivative under affine postcomposition.*  For $`a \ne 0`,
+$`S(a \cdot f + b) = S(f)`; no regularity of {lean}`f` is needed. -/
 theorem schwarzian_const_mul_add {a : ℂ} (ha : a ≠ 0) (b : ℂ) :
     schwarzian (fun y => a * f y + b) x = schwarzian f x := by
   have hd : deriv (fun y => a * f y + b) = fun y => a * deriv f y := by
@@ -232,7 +239,7 @@ theorem schwarzian_affine (a b x : ℂ) : schwarzian (fun y => a * y + b) x = 0 
   simp [schwarzian_def, h2, h3]
 
 /-- The Schwarzian derivative of a nonzero integer power:
-`S(x ↦ x ^ m) = (1 - m ^ 2) / (2 * x ^ 2)`.  At `x = 0` both sides vanish. -/
+$`S(x \mapsto x^m) = (1 - m^2) / (2 \cdot x^2)`.  At $`x = 0` both sides vanish. -/
 theorem schwarzian_zpow {m : ℤ} (hm : m ≠ 0) (x : ℂ) :
     schwarzian (fun y => y ^ m) x = (1 - (m : ℂ) ^ 2) / (2 * x ^ 2) := by
   have hm' : (m : ℂ) ≠ 0 := by exact_mod_cast hm
@@ -251,7 +258,7 @@ theorem schwarzian_zpow {m : ℤ} (hm : m ≠ 0) (x : ℂ) :
     ring
 
 /-- The Schwarzian derivative of a nonzero natural power:
-`S(x ↦ x ^ n) = (1 - n ^ 2) / (2 * x ^ 2)`.  For `n = 2` this is `-3 / (2 * x ^ 2)`. -/
+$`S(x \mapsto x^n) = (1 - n^2) / (2 \cdot x^2)`.  For $`n = 2` this is $`-3 / (2 \cdot x^2)`. -/
 theorem schwarzian_pow {n : ℕ} (hn : n ≠ 0) (x : ℂ) :
     schwarzian (fun y => y ^ n) x = (1 - (n : ℂ) ^ 2) / (2 * x ^ 2) := by
   simpa using schwarzian_zpow (m := n) (by exact_mod_cast hn) x
@@ -261,16 +268,17 @@ theorem schwarzian_pow {n : ℕ} (hn : n ≠ 0) (x : ℂ) :
 theorem schwarzian_inv (x : ℂ) : schwarzian (fun y => y⁻¹) x = 0 := by
   simpa using schwarzian_zpow (m := -1) (by norm_num) x
 
-/-- **Invariance of the Schwarzian derivative under inversion.**  If `f` is holomorphic at `x`
-and `f x ≠ 0`, then `S(1 / f) = S(f)` at `x`. -/
+/-- *Invariance of the Schwarzian derivative under inversion.* If {lean}`f` is holomorphic at
+{lean}`x` and {lean}`f x ≠ 0`, then $`S(1 / f) = S(f)` at {lean}`x`. -/
 theorem schwarzian_fun_inv (hf : AnalyticAt ℂ f x) (hx : f x ≠ 0) :
     schwarzian (fun y => (f y)⁻¹) x = schwarzian f x := by
   have h := schwarzian_comp (f := fun w : ℂ => w⁻¹) (analyticAt_inv hx) hf (by simp [hx])
   simpa [Function.comp_def] using h
 
-/-- **Möbius invariance of the Schwarzian derivative.**  If `a * d - b * c ≠ 0`, `f` is
-holomorphic at `x` and `c * f x + d ≠ 0`, then postcomposing `f` with the Möbius map
-`w ↦ (a * w + b) / (c * w + d)` does not change its Schwarzian derivative at `x`. -/
+/-- *Möbius invariance of the Schwarzian derivative.* If $`a \cdot d - b \cdot c \ne 0`, {lean}`f`
+is holomorphic at {lean}`x` and {lean}`c * f x + d ≠ 0`, then postcomposing {lean}`f` with the
+Möbius map $`w \mapsto (a \cdot w + b) / (c \cdot w + d)` does not change its Schwarzian derivative
+at {lean}`x`. -/
 theorem schwarzian_moebius {a b c d : ℂ} (hD : a * d - b * c ≠ 0) (hf : AnalyticAt ℂ f x)
     (hx : c * f x + d ≠ 0) :
     schwarzian (fun y => (a * f y + b) / (c * f y + d)) x = schwarzian f x := by
